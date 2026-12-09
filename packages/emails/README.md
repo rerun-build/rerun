@@ -30,8 +30,8 @@ pnpm --filter rerun test lib/email/templates.test.ts   # every preview renders, 
 pnpm --filter @rerun/emails ts-check
 ```
 
-The tests live in the hub and walk `EMAIL_PREVIEWS` (`src/previews.tsx`): a new template gets a preview
-there. They refuse flexbox, colors with alpha and colors missing from `theme.ts`, which mail clients
+The tests live in the hub and walk `EMAIL_PREVIEWS` (`src/previews.tsx`): a new template gets a preview in the file of its group
+under `src/previews/`. They refuse flexbox, colors with alpha and colors missing from `theme.ts`, which mail clients
 render badly.
 
 ## Rules

@@ -1,60 +1,49 @@
-import { streamText, wrapLanguageModel, type LanguageModelUsage, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
+import { streamText, wrapLanguageModel, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
 import { bestEffort, RERUN_CONNECTION_ID, providerSwitchEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, runContextWindow } from './compaction/compact.js'
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
-import { createInRunCompactor, keepInRunSummary } from './compaction/in-run.js'
+import { createInRunCompactor } from './compaction/in-run.js'
 import { wholeWorkspaceState, workspaceStateUpdate } from '../agents/workspace-state.js'
-import { fileAuthorOf, fileRunWrites } from '../brain/files.js'
 import { pruneToolOutputs } from './compaction/prune.js'
-import { canonicalHitlName, findPendingHitl, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, type PendingHitl } from '../tools/builtin/hitl.js'
+import { hitlStepLacksMessage, hitlTurnIsOver } from '../tools/builtin/hitl.js'
 import { resolveModel, type ModelOverride, type ResolvedModel } from '../agents/providers.js'
 import { providerRuntime } from '../agents/provider-registry.js'
 import type { ClaudeCompaction } from '../agents/claude-context.js'
-import { offersQuickReplies, quickRepliesCall, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
+import { offersQuickReplies, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
 import { forgetCodexThread, rememberCodexThread } from '../agents/codex-threads.js'
 import { toOverride, type RunModel } from '../agents/availability.js'
-import { limitReached, pickBackup } from '../agents/backups.js'
+import { limitReached } from '../agents/backups.js'
 import { claudeTokenOf } from '../connections/claude-token.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
-import { forgetCredentialRejected } from '../connections/credential-rejections.js'
-import { clearPlanLimitLatch } from '../connections/plan-limits.js'
 import { planLimitsReaderOf } from '../connections/plan-limit-readers.js'
 import { behaviourOf } from '../agents/opencode.js'
 import type { LoadedAgent } from '../agents/types.js'
-import { setAgentStatus } from '../db/repos/agents.js'
 import { appendMessage, deleteMessage, lastMessageId, setMessageToolCalls } from '../db/repos/messages.js'
 import type { MessageRow } from '../db/schema.js'
-import { bumpRunStep, cancelRun, failRun, finishRun, setRunStarter, startRun } from '../db/repos/runs.js'
-import { touchSession } from '../db/repos/sessions.js'
+import { bumpRunStep, setRunStarter, startRun } from '../db/repos/runs.js'
 import { settledWithin } from '../lib/abort.js'
 import { logger } from '../lib/logger.js'
-import { newId, nowIso } from '../lib/ids.js'
+import { newId } from '../lib/ids.js'
 import { heldCallMiddleware } from '../tools/held-wire.js'
 import { mcpWire } from '../tools/mcp-wire.js'
 import { toolWire } from '../tools/tool-search.js'
 import { starterOf } from './run-starter.js'
 import { runsReadOnly, type PartialResult, type RunTrigger, type SkillProposalNotice } from './context.js'
-import { partialResultsNote } from './partial-results.js'
-import { memoryNoteForTurn, workOomKills } from './resources/monitor.js'
-import { stoppedTurn } from './stopped-turn.js'
+import { workOomKills } from './resources/monitor.js'
 import { streamedTurn } from './streamed-turn.js'
 import { toolLoopGuard } from './tool-loop.js'
-import { registerRunAbort, setRunCancel, setRunProgress, unregisterRunAbort } from './run-control.js'
-import { runCurator } from './curator.js'
+import { registerRunAbort, setRunCancel, setRunProgress } from './run-control.js'
 import { repairToolCall } from './tool-repair.js'
 import { acrossScreenStretches } from './screen-stretches.js'
 import { stepWithScreenshots } from './screenshots.js'
 import { costMicrosFrom } from './step-cost.js'
 import { sendNotification } from './notify.js'
-import { emitRunTerminal } from './run-events.js'
-import { forgetLimitResume, pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from './limit-resume.js'
+import { forgetLimitResume, type LimitResume } from './limit-resume.js'
 import { classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, ProviderStreamCutError } from './provider-errors.js'
-import { clearBudgetLatch } from './budget-latch.js'
-import { emitHitlEvent, emitSkillProposalEvent } from './run/hitl-notifications.js'
 import { prepareRun } from './run/preparation.js'
-import { applyRunErrorEffects, explainRunError } from './run/run-error.js'
+import { settleRun, type Settlement } from './run/settlement.js'
 import type { AttemptState } from './run/state.js'
 import { recordStepTelemetry } from './run/step-telemetry.js'
 import { continuationTurn, modelTurnText, turnContext, userTurn } from './run/turn-message.js'
@@ -94,32 +83,9 @@ export type { RunTrigger }
 // claim all matter more than a clean CLI exit.
 const CLOSE_TIMEOUT_MS = 15_000
 
-function canonicalizeHitlNames(messages: ModelMessage[]): ModelMessage[] {
-    return messages.map(m => {
-        if (!Array.isArray(m.content)) return m
-        let changed = false
-        const content = m.content.map(part => {
-            const p = part as { type?: string; toolName?: string }
-            if ((p.type === 'tool-call' || p.type === 'tool-result') && isHitlToolName(p.toolName) && p.toolName !== canonicalHitlName(p.toolName)) {
-                changed = true
-                return { ...part, toolName: canonicalHitlName(p.toolName) }
-            }
-            return part
-        })
-        return changed ? ({ ...m, content } as ModelMessage) : m
-    })
-}
-
 export async function runAgent(agent: LoadedAgent, sessionId: string, userText: string, override?: ModelOverride, writer?: UIMessageStreamWriter, runId?: string, trigger: RunTrigger = { source: 'chat' }, resume?: LimitResume): Promise<AgentRun> {
     return runTurn(agent, sessionId, userText, override, writer, runId, trigger, undefined, resume)
 }
-
-// How a turn ends. Everything terminal about a run is expressed as one of these three and handed to
-// `settle`, which is the single place that writes the row, frees the session and tells the hub.
-type Settlement =
-    | { kind: 'done'; text: string; usage: LanguageModelUsage | undefined; costMicros: number | null; messages: ModelMessage[] }
-    | { kind: 'error'; error: unknown; errorCode?: RunErrorCode | null; messages?: ModelMessage[] }
-    | { kind: 'cancelled' }
 
 async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: string, override: ModelOverride | undefined, writer: UIMessageStreamWriter | undefined, runId: string | undefined, trigger: RunTrigger, handover: Handover | undefined, resume?: LimitResume): Promise<AgentRun> {
     // The run row and its abort controller exist before any preparation step can throw: for chat
@@ -273,125 +239,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         return outcome
     }
 
-    const endRun = async (settlement: Settlement): Promise<AttemptOutcome> => {
-        await state.appendP.catch(() => {})
-        if (!readOnly) await fileRunWrites({ agentId: state.agent.id, author: fileAuthorOf(state.agent.config.name, trigger.source === 'schedule' ? trigger.name : undefined), sinceMs: startedAt })
-
-        let outcome: RunOutcome
-        let pending: PendingHitl | null = null
-        let text: string | undefined
-        let usage: LanguageModelUsage | undefined
-        let costMicros: number | null = null
-        let pausedSince: string | null = null
-
-        if (settlement.kind === 'done') {
-            const messages = canonicalizeHitlNames(settlement.messages)
-            const rows = await storeMessages(messages)
-            const answerRow = rows.findLast(row => row.role === 'assistant')
-            pending = findPendingHitl(messages)
-            // A turn that ends on a card still waits on its request: a summary saved as answered would
-            // tell the model, once the card is answered, that the work is already done.
-            if (state.inRunSummary && !pending) {
-                const requestRow = (await state.appendP.catch(() => undefined)) ?? undefined
-                await keepInRunSummary(state.agent.id, sessionId, state.inRunSummary, requestRow).catch(err => logger.warn({ err, agent: state.agent.id, session: sessionId }, 'keeping the summary of the run failed'))
-            }
-            const sidecar = await storeSwitches(rows)
-            // A turn that ends on a card ignores the replies: the card already says how to answer.
-            const replies = state.quickReplies?.()
-            if (replies && answerRow && !pending) sidecar.set(answerRow.id, [...(sidecar.get(answerRow.id) ?? []), quickRepliesCall(replies)])
-            await writeSidecar(sidecar)
-            if (providerRuntime(state.provider).billsRerunCredit) clearBudgetLatch()
-            // A check-in's thread holds its read-only prompt: a reply in the thread it opened starts
-            // a new one, on the chat's brief.
-            if (providerRuntime(state.provider).keepsThread) await (readOnly ? Promise.resolve(forgetCodexThread(state.agent.id, sessionId)) : keepCodexThread()).catch(() => forgetCodexThread(state.agent.id, sessionId))
-            await finishRun(state.agent.id, run.id, settlement.usage, state.steps, settlement.costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
-            await touchSession(state.agent.id, sessionId).catch(failed('touching the session'))
-            text = settlement.text
-            usage = settlement.usage
-            costMicros = settlement.costMicros
-            if (state.connection) {
-                forgetCredentialRejected(state.connection.id)
-                clearPlanLimitLatch(state.connection.id)
-            }
-            outcome = pending ? { kind: 'done', awaitingHuman: true } : { kind: 'done' }
-        } else if (settlement.kind === 'cancelled') {
-            forgetCodexThread(state.agent.id, sessionId)
-            const stoppedBy = trigger.source === 'chat' && trigger.calledBy !== undefined ? 'the user or the calling coworker' : 'the user'
-            await writeSidecar(await storeSwitches(await storeMessages(stoppedTurn(streamed.messages(), stoppedBy))))
-            if (partialResults.length) await appendMessage(state.agent.id, sessionId, { role: 'assistant', content: partialResultsNote(partialResults) }).catch(failed('storing the partial results note'))
-            await cancelRun(state.agent.id, run.id).catch(failed('cancelling the run', 'error'))
-            outcome = { kind: 'cancelled' }
-        } else {
-            const { error, errorCode, outOfCredits } = explainRunError(settlement, { provider: state.provider, connection: state.connection }, state.spawnToken)
-            const errorMessage = errorMessageOf(error)
-            forgetCodexThread(state.agent.id, sessionId)
-            logger.error({ err: errorMessage, errorCode, agent: state.agent.id, run: run.id }, 'run error')
-            await applyRunErrorEffects(errorCode, { provider: state.provider, connection: state.connection, model: state.model })
-            // A turn that failed mid-flight still said things worth keeping; without this the user
-            // loses everything the agent had already produced.
-            await writeSidecar(await storeSwitches(await storeMessages(canonicalizeHitlNames(settlement.messages ?? []))))
-            const backup = errorCode === RUN_ERROR_CODES.usageLimit && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups) : null
-            if (backup) return handOver(backup)
-            // No backup to take over: a plan that refills on its own is waited for rather than failed on.
-            // Credits or a spend cap that ran out do not come back with the plan's window.
-            const since = resume?.pausedSince ?? nowIso()
-            if (errorCode === RUN_ERROR_CODES.usageLimit && !outOfCredits && state.connection && state.connection.id !== RERUN_CONNECTION_ID && !controller.signal.aborted && pausesOnLimit(trigger) && withinLimitPause(since)) pausedSince = since
-            await failRun(state.agent.id, run.id, errorMessage).catch(failed('failing the run', 'error'))
-            outcome = { kind: 'error', error: errorMessage, errorCode }
-        }
-        const memoryNote = memoryNoteForTurn(state.provider, oomKillsAtStart)
-        if (memoryNote) await appendMessage(state.agent.id, sessionId, { role: 'assistant', content: memoryNote }).catch(failed('storing the memory note'))
-        resolveStored()
-
-        await setAgentStatus(state.agent.id, 'idle').catch(failed('setting the agent idle'))
-        // Codex only writes its rotated token to auth.json once the CLI has exited, so the next run
-        // must not be able to start before this returns. Capped rather than awaited outright: a
-        // teardown that hangs used to be enough to keep the whole conversation busy forever.
-        await closeOrForgetThread()
-        void state.cliAuthP?.then(release => release(), () => {})
-        const pausedUntil = pausedSince
-            ? await pauseForLimit({ agentId: state.agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), override, trigger, pausedSince }).catch(err => {
-                  logger.warn({ err, agent: state.agent.id, run: run.id }, 'pausing the run on the plan limit failed')
-                  return null
-              })
-            : null
-        if (pausedUntil) logger.info({ agent: state.agent.id, run: run.id, tried: [...tried], resumesAt: pausedUntil }, 'subscription limit reached with no backup, run paused until a plan resets')
-        // Last, not first: freeing the session claim before the transcript is written and before
-        // the provider is down let a second send in on a history missing this turn.
-        unregisterRunAbort(run.id)
-        resolveSettled(outcome)
-
-        if (pending) {
-            // A run waiting on a human stays "awaiting" only because no terminal event is sent.
-            await emitHitlEvent(state.agent, sessionId, run.id, pending, author)
-        } else {
-            await emitRunTerminal({
-                agentId: state.agent.id,
-                sessionId,
-                runId: run.id,
-                trigger,
-                kind: outcome.kind === 'error' ? 'error' : 'done',
-                cancelled: outcome.kind === 'cancelled',
-                text,
-                error: outcome.error,
-                errorCode: outcome.errorCode,
-                usage,
-                stepCount: state.steps,
-                provider: state.provider,
-                model: state.model,
-                costMicros,
-                paused: pausedUntil ? { resumesAt: pausedUntil } : undefined,
-            })
-            const proposed = skillProposals.at(-1)
-            if (outcome.kind === 'done' && proposed) await emitSkillProposalEvent(state.agent, sessionId, run.id, proposed, author)
-        }
-
-        if (outcome.kind === 'done' && !pending && state.agent.config.selfImprovement.enabled && userText && !readOnly) {
-            void runCurator(state.agent, sessionId, userText, text ?? '', state.runOverride).catch(e => logger.warn({ err: e }, 'curator failed'))
-        }
-
-        return outcome
-    }
+    const endRun = (settlement: Settlement): Promise<AttemptOutcome> =>
+        settleRun({ state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled }, settlement)
 
     // The one and only terminal path of a run. `streamText` gives no guarantee that `onFinish` or
     // `onError` is ever called -- a CLI provider that wedges on an expired token simply stops

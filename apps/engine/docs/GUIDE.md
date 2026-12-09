@@ -596,7 +596,7 @@ curl -s $B/agents/$AID/skills
 | Vault | `src/vault/` |
 | Linked computers | `src/remote/` (`socket.ts`, `connection.ts`, `registry.ts`, `store.ts`, `ticket.ts`) |
 | Brain | `src/brain/` |
-| Run loop | `src/runtime/` (`loop.ts`, `stream.ts`, `curator.ts`, `context.ts`, `scheduler.ts`, `notify.ts`, `run-events.ts`) |
+| Run loop | `src/runtime/` (`loop.ts`, `run/` (preparation and settlement of a run), `stream.ts`, `curator.ts`, `context.ts`, `scheduler.ts`, `notify.ts`, `run-events.ts`) |
 | Tools | `src/tools/` (`catalog.ts`, `registry.ts`, `sandbox.ts`, `mcp.ts`, `mcp-pool.ts`, `mcp-search.ts`, `mcp-wire.ts`, `builtin/`) |
 | Files store | `src/files/store.ts` (root-scoped fs ops shared by tools and HTTP) |
 | Skills | `src/skills/` |

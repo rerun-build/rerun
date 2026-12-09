@@ -1,0 +1,212 @@
+import type { LanguageModelUsage, ModelMessage } from 'ai'
+import { RERUN_CONNECTION_ID, RUN_ERROR_CODES, type MessageAuthor, type RunErrorCode } from '@rerun/contracts'
+import type { RunModel } from '../../agents/availability.js'
+import { pickBackup } from '../../agents/backups.js'
+import { forgetCodexThread } from '../../agents/codex-threads.js'
+import { providerRuntime } from '../../agents/provider-registry.js'
+import type { ModelOverride } from '../../agents/providers.js'
+import { quickRepliesCall } from '../../agents/quick-replies-stream.js'
+import type { LoadedAgent } from '../../agents/types.js'
+import { fileAuthorOf, fileRunWrites } from '../../brain/files.js'
+import { forgetCredentialRejected } from '../../connections/credential-rejections.js'
+import { clearPlanLimitLatch } from '../../connections/plan-limits.js'
+import { setAgentStatus } from '../../db/repos/agents.js'
+import { appendMessage } from '../../db/repos/messages.js'
+import { cancelRun, failRun, finishRun } from '../../db/repos/runs.js'
+import { touchSession } from '../../db/repos/sessions.js'
+import type { MessageRow } from '../../db/schema.js'
+import { nowIso } from '../../lib/ids.js'
+import { logger } from '../../lib/logger.js'
+import { canonicalHitlName, findPendingHitl, isHitlToolName, type PendingHitl } from '../../tools/builtin/hitl.js'
+import { clearBudgetLatch } from '../budget-latch.js'
+import { keepInRunSummary } from '../compaction/in-run.js'
+import { routineOf, type PartialResult, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { runCurator } from '../curator.js'
+import { pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from '../limit-resume.js'
+import type { AttemptOutcome, RunOutcome } from '../loop.js'
+import { partialResultsNote } from '../partial-results.js'
+import { errorMessageOf } from '../provider-errors.js'
+import { memoryNoteForTurn, type workOomKills } from '../resources/monitor.js'
+import { unregisterRunAbort } from '../run-control.js'
+import { emitRunTerminal } from '../run-events.js'
+import { stoppedTurn } from '../stopped-turn.js'
+import type { streamedTurn } from '../streamed-turn.js'
+import { emitHitlEvent, emitSkillProposalEvent } from './hitl-notifications.js'
+import { applyRunErrorEffects, explainRunError } from './run-error.js'
+import type { AttemptState } from './state.js'
+
+// How a turn ends. Everything terminal about a run is expressed as one of these three and handed to
+// `settle`, which is the single place that writes the row, frees the session and tells the hub.
+export type Settlement =
+    | { kind: 'done'; text: string; usage: LanguageModelUsage | undefined; costMicros: number | null; messages: ModelMessage[] }
+    | { kind: 'error'; error: unknown; errorCode?: RunErrorCode | null; messages?: ModelMessage[] }
+    | { kind: 'cancelled' }
+
+// What the end of a run reads of the turn that ran: `runTurn` hands it over when the turn settles.
+type RunEnd = {
+    state: AttemptState
+    baseAgent: LoadedAgent
+    sessionId: string
+    run: { id: string }
+    userText: string
+    trigger: RunTrigger
+    author: MessageAuthor | undefined
+    readOnly: boolean
+    startedAt: number
+    override: ModelOverride | undefined
+    resume: LimitResume | undefined
+    controller: AbortController
+    tried: Set<string>
+    streamed: ReturnType<typeof streamedTurn>
+    partialResults: PartialResult[]
+    skillProposals: SkillProposalNotice[]
+    oomKillsAtStart: ReturnType<typeof workOomKills>
+    failed: (what: string, level?: 'warn' | 'error') => (err: unknown) => undefined
+    storeMessages: (messages: ModelMessage[]) => Promise<MessageRow[]>
+    storeSwitches: (rows: MessageRow[]) => Promise<Map<string, unknown[]>>
+    writeSidecar: (sidecar: Map<string, unknown[]>) => Promise<void>
+    keepCodexThread: () => Promise<void>
+    closeOrForgetThread: () => Promise<void>
+    handOver: (to: RunModel) => Promise<AttemptOutcome>
+    resolveStored: () => void
+    resolveSettled: (outcome: AttemptOutcome) => void
+}
+
+function canonicalizeHitlNames(messages: ModelMessage[]): ModelMessage[] {
+    return messages.map(m => {
+        if (!Array.isArray(m.content)) return m
+        let changed = false
+        const content = m.content.map(part => {
+            const p = part as { type?: string; toolName?: string }
+            if ((p.type === 'tool-call' || p.type === 'tool-result') && isHitlToolName(p.toolName) && p.toolName !== canonicalHitlName(p.toolName)) {
+                changed = true
+                return { ...part, toolName: canonicalHitlName(p.toolName) }
+            }
+            return part
+        })
+        return changed ? ({ ...m, content } as ModelMessage) : m
+    })
+}
+
+// Writes what the turn leaves behind (the transcript, the run row, the session), frees the agent
+// and tells the hub, in that order.
+export async function settleRun(end: RunEnd, settlement: Settlement): Promise<AttemptOutcome> {
+    const { state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled } = end
+    await state.appendP.catch(() => {})
+    if (!readOnly) await fileRunWrites({ agentId: state.agent.id, author: fileAuthorOf(state.agent.config.name, routineOf(trigger)), sinceMs: startedAt })
+
+    let outcome: RunOutcome
+    let pending: PendingHitl | null = null
+    let text: string | undefined
+    let usage: LanguageModelUsage | undefined
+    let costMicros: number | null = null
+    let pausedSince: string | null = null
+
+    if (settlement.kind === 'done') {
+        const messages = canonicalizeHitlNames(settlement.messages)
+        const rows = await storeMessages(messages)
+        const answerRow = rows.findLast(row => row.role === 'assistant')
+        pending = findPendingHitl(messages)
+        // A turn that ends on a card still waits on its request: a summary saved as answered would
+        // tell the model, once the card is answered, that the work is already done.
+        if (state.inRunSummary && !pending) {
+            const requestRow = (await state.appendP.catch(() => undefined)) ?? undefined
+            await keepInRunSummary(state.agent.id, sessionId, state.inRunSummary, requestRow).catch(err => logger.warn({ err, agent: state.agent.id, session: sessionId }, 'keeping the summary of the run failed'))
+        }
+        const sidecar = await storeSwitches(rows)
+        // A turn that ends on a card ignores the replies: the card already says how to answer.
+        const replies = state.quickReplies?.()
+        if (replies && answerRow && !pending) sidecar.set(answerRow.id, [...(sidecar.get(answerRow.id) ?? []), quickRepliesCall(replies)])
+        await writeSidecar(sidecar)
+        if (providerRuntime(state.provider).billsRerunCredit) clearBudgetLatch()
+        // A check-in's thread holds its read-only prompt: a reply in the thread it opened starts
+        // a new one, on the chat's brief.
+        if (providerRuntime(state.provider).keepsThread) await (readOnly ? Promise.resolve(forgetCodexThread(state.agent.id, sessionId)) : keepCodexThread()).catch(() => forgetCodexThread(state.agent.id, sessionId))
+        await finishRun(state.agent.id, run.id, settlement.usage, state.steps, settlement.costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
+        await touchSession(state.agent.id, sessionId).catch(failed('touching the session'))
+        text = settlement.text
+        usage = settlement.usage
+        costMicros = settlement.costMicros
+        if (state.connection) {
+            forgetCredentialRejected(state.connection.id)
+            clearPlanLimitLatch(state.connection.id)
+        }
+        outcome = pending ? { kind: 'done', awaitingHuman: true } : { kind: 'done' }
+    } else if (settlement.kind === 'cancelled') {
+        forgetCodexThread(state.agent.id, sessionId)
+        const stoppedBy = trigger.source === 'chat' && trigger.calledBy !== undefined ? 'the user or the calling coworker' : 'the user'
+        await writeSidecar(await storeSwitches(await storeMessages(stoppedTurn(streamed.messages(), stoppedBy))))
+        if (partialResults.length) await appendMessage(state.agent.id, sessionId, { role: 'assistant', content: partialResultsNote(partialResults) }).catch(failed('storing the partial results note'))
+        await cancelRun(state.agent.id, run.id).catch(failed('cancelling the run', 'error'))
+        outcome = { kind: 'cancelled' }
+    } else {
+        const { error, errorCode, outOfCredits } = explainRunError(settlement, { provider: state.provider, connection: state.connection }, state.spawnToken)
+        const errorMessage = errorMessageOf(error)
+        forgetCodexThread(state.agent.id, sessionId)
+        logger.error({ err: errorMessage, errorCode, agent: state.agent.id, run: run.id }, 'run error')
+        await applyRunErrorEffects(errorCode, { provider: state.provider, connection: state.connection, model: state.model })
+        // A turn that failed mid-flight still said things worth keeping; without this the user
+        // loses everything the agent had already produced.
+        await writeSidecar(await storeSwitches(await storeMessages(canonicalizeHitlNames(settlement.messages ?? []))))
+        const backup = errorCode === RUN_ERROR_CODES.usageLimit && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups) : null
+        if (backup) return handOver(backup)
+        // No backup to take over: a plan that refills on its own is waited for rather than failed on.
+        // Credits or a spend cap that ran out do not come back with the plan's window.
+        const since = resume?.pausedSince ?? nowIso()
+        if (errorCode === RUN_ERROR_CODES.usageLimit && !outOfCredits && state.connection && state.connection.id !== RERUN_CONNECTION_ID && !controller.signal.aborted && pausesOnLimit(trigger) && withinLimitPause(since)) pausedSince = since
+        await failRun(state.agent.id, run.id, errorMessage).catch(failed('failing the run', 'error'))
+        outcome = { kind: 'error', error: errorMessage, errorCode }
+    }
+    const memoryNote = memoryNoteForTurn(state.provider, oomKillsAtStart)
+    if (memoryNote) await appendMessage(state.agent.id, sessionId, { role: 'assistant', content: memoryNote }).catch(failed('storing the memory note'))
+    resolveStored()
+
+    await setAgentStatus(state.agent.id, 'idle').catch(failed('setting the agent idle'))
+    // Codex only writes its rotated token to auth.json once the CLI has exited, so the next run
+    // must not be able to start before this returns. Capped rather than awaited outright: a
+    // teardown that hangs used to be enough to keep the whole conversation busy forever.
+    await closeOrForgetThread()
+    void state.cliAuthP?.then(release => release(), () => {})
+    const pausedUntil = pausedSince
+        ? await pauseForLimit({ agentId: state.agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), override, trigger, pausedSince }).catch(err => {
+              logger.warn({ err, agent: state.agent.id, run: run.id }, 'pausing the run on the plan limit failed')
+              return null
+          })
+        : null
+    if (pausedUntil) logger.info({ agent: state.agent.id, run: run.id, tried: [...tried], resumesAt: pausedUntil }, 'subscription limit reached with no backup, run paused until a plan resets')
+    // Last, not first: freeing the session claim before the transcript is written and before
+    // the provider is down let a second send in on a history missing this turn.
+    unregisterRunAbort(run.id)
+    resolveSettled(outcome)
+
+    if (pending) {
+        // A run waiting on a human stays "awaiting" only because no terminal event is sent.
+        await emitHitlEvent(state.agent, sessionId, run.id, pending, author)
+    } else {
+        await emitRunTerminal({
+            agentId: state.agent.id,
+            sessionId,
+            runId: run.id,
+            trigger,
+            kind: outcome.kind === 'error' ? 'error' : 'done',
+            cancelled: outcome.kind === 'cancelled',
+            text,
+            error: outcome.error,
+            errorCode: outcome.errorCode,
+            usage,
+            stepCount: state.steps,
+            provider: state.provider,
+            model: state.model,
+            costMicros,
+            paused: pausedUntil ? { resumesAt: pausedUntil } : undefined,
+        })
+        const proposed = skillProposals.at(-1)
+        if (outcome.kind === 'done' && proposed) await emitSkillProposalEvent(state.agent, sessionId, run.id, proposed, author)
+    }
+
+    if (outcome.kind === 'done' && !pending && state.agent.config.selfImprovement.enabled && userText && !readOnly) {
+        void runCurator(state.agent, sessionId, userText, text ?? '', state.runOverride).catch(e => logger.warn({ err: e }, 'curator failed'))
+    }
+
+    return outcome
+}

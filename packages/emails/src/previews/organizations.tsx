@@ -1,0 +1,75 @@
+import OrganizationCreditOut from "../../emails/organization-credit-out";
+import OrganizationBilling from "../../emails/organization-billing";
+import { type EmailPreview, APP_URL } from "./shared";
+
+// An organization and the workspaces it runs: their credit, and what it pays Rerun.
+export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
+  {
+    id: "organization-credit-out",
+    group: "Organization credit",
+    label: "One of its workspaces",
+    element: (
+      <OrganizationCreditOut
+        workspaceName="Acme"
+        consoleUrl={`${APP_URL}/organization`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/welcome",
+    group: "Organization billing",
+    label: "Welcome",
+    element: (
+      <OrganizationBilling
+        kind="welcome"
+        organizationName="Nordlys"
+        workspaces={10}
+        actionUrl={`${APP_URL}/organization/billing`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/paymentFailed",
+    group: "Organization billing",
+    label: "Payment declined",
+    element: (
+      <OrganizationBilling
+        kind="paymentFailed"
+        organizationName="Nordlys"
+        amountLabel="$150.00"
+        actionUrl={`${APP_URL}/organization/billing`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/suspended",
+    group: "Organization billing",
+    label: "Suspended",
+    element: (
+      <OrganizationBilling
+        kind="suspended"
+        organizationName="Nordlys"
+        deletionLabel="28 February 2027"
+        actionUrl={`${APP_URL}/organization/billing`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "organization-billing/deletion",
+    group: "Organization billing",
+    label: "Deletion notice",
+    element: (
+      <OrganizationBilling
+        kind="deletion"
+        organizationName="Nordlys"
+        deletionLabel="28 February 2027"
+        actionUrl={`${APP_URL}/organization/billing`}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+];

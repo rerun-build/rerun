@@ -43,6 +43,9 @@ export const offersTeamRequests = (trigger: RunTrigger): boolean => trigger.sour
 // A check-in only reads and suggests: its tools, its CLI sandbox and its end all follow from this.
 export const runsReadOnly = (trigger: RunTrigger): boolean => trigger.source === 'checkin'
 
+// The routine a run carries out, by its name: the author its files are filed under.
+export const routineOf = (trigger: RunTrigger): string | undefined => (trigger.source === 'schedule' ? trigger.name : undefined)
+
 export type PartialResult = { label: string; text: string }
 
 export type SkillProposalNotice = { proposalId: string; mode: string; title: string }
