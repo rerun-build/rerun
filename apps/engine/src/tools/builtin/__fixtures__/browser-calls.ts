@@ -13,6 +13,14 @@ export function ctxWith(id = agentId, config: Record<string, unknown> = {}): Run
 // The line saying where the whole page is saved is asserted on its own, in the saved-page tests.
 const withoutSavedLine = (text: string): string => text.replace(/\nSaved whole: [^\n]*/, '')
 
-export async function navigate(ctx: any, args: Record<string, unknown>): Promise<string> {
-    return withoutSavedLine((await (browserTools(ctx).browser_navigate as any).execute({ timeoutMs: 30_000, ...args }, { toolCallId: 'c', messages: [] })) as string)
+type NavigateArgs = Parameters<NonNullable<ReturnType<typeof browserTools>['browser_navigate']['execute']>>[0]
+
+// The answer of browser_navigate as the model reads it, the line of the saved page included.
+export async function navigateWhole(ctx: RunContext, args: Partial<NavigateArgs>): Promise<string> {
+    const { execute } = browserTools(ctx).browser_navigate
+    return String(await execute?.({ timeoutMs: 30_000, ...args } as NavigateArgs, { toolCallId: 'c', messages: [] }))
+}
+
+export async function navigate(ctx: RunContext, args: Partial<NavigateArgs>): Promise<string> {
+    return withoutSavedLine(await navigateWhole(ctx, args))
 }

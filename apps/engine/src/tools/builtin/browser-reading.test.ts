@@ -20,9 +20,9 @@ process.env.RERUN_PORT = '3000'
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { CLOUDFLARE, showing, resetBrowserFakes } = await import('./__fixtures__/fake-chromium.js')
-const { agentId, ctxWith, navigate } = await import('./__fixtures__/browser-calls.js')
+const { agentId, ctxWith, navigate, navigateWhole } = await import('./__fixtures__/browser-calls.js')
 const { workspaceDir } = await import('../../config/paths.js')
-const { browserTools, launchContext } = await import('./browser.js')
+const { launchContext } = await import('./browser.js')
 
 beforeEach(() => resetBrowserFakes(fakes))
 
@@ -167,7 +167,7 @@ describe('browser_navigate', () => {
     it('keeps the rendered HTML in the workspace and says where, right under the status', async () => {
         pw.page.views = showing('Pricing', '<html><body><nav><a href="/compare">Compare</a></nav>Pricing</body></html>')
 
-        const out = (await (browserTools(ctxWith()).browser_navigate as any).execute({ url: 'https://render.example/pricing', timeoutMs: 30_000 }, { toolCallId: 'c', messages: [] })) as string
+        const out = await navigateWhole(ctxWith(), { url: 'https://render.example/pricing', timeoutMs: 30_000 })
 
         expect(out.split('\n').slice(0, 2)).toEqual(['[200] https://render.example/pricing', 'Saved whole: .rerun/pages/render.example/pricing.browser.html (the rendered HTML: read or grep it for anything this text leaves out)'])
         expect(readFileSync(resolve(workspaceDir(agentId), '.rerun/pages/render.example/pricing.browser.html'), 'utf8')).toBe('<html><body><nav><a href="/compare">Compare</a></nav>Pricing</body></html>')
@@ -176,7 +176,7 @@ describe('browser_navigate', () => {
     it('saves no page behind a bot wall', async () => {
         pw.page.views = [CLOUDFLARE]
 
-        const out = (await (browserTools(ctxWith()).browser_navigate as any).execute({ url: 'https://walled.example/', timeoutMs: 1000 }, { toolCallId: 'c', messages: [] })) as string
+        const out = await navigateWhole(ctxWith(), { url: 'https://walled.example/', timeoutMs: 1000 })
 
         expect(out).not.toContain('Saved whole')
     })
