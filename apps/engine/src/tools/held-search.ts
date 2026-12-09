@@ -54,26 +54,33 @@ function limitOf(limit: number | undefined): number {
 
 // Full names give exactly those tools. Otherwise the tools are ranked by the words of the query they
 // carry, a word of the name weighing more than one of the description, the tool named like the query
-// first. `shortName` is the other name a tool answers to, when it has one.
-export function rankTools<T extends SearchableTool>(tools: T[], query: string, limit?: number, shortName: (tool: T) => string = tool => tool.name): { matches: T[]; total: number } {
+// first. `shortName` is the other name a tool answers to, when it has one: it names the tool when the
+// query is made of names only. `named` are the matches asked for by a name rather than found by words.
+export function rankTools<T extends SearchableTool>(tools: T[], query: string, limit?: number, shortName: (tool: T) => string = tool => tool.name): { matches: T[]; total: number; named: T[] } {
     const asked = query.trim()
-    if (!asked) return { matches: [], total: 0 }
+    if (!asked) return { matches: [], total: 0, named: [] }
     // The pieces keep their case: `getChannelMessages` is still three words once it is not a full name.
-    const pieces = asked.split(/[\s,]+/).filter(Boolean)
+    // Names come quoted, in backticks or as a JSON array too.
+    const pieces = asked.split(/[\s,"'`[\]]+/).filter(Boolean)
+    if (pieces.length === 0) return { matches: [], total: 0, named: [] }
     const askedNames = new Set(pieces.map(piece => piece.toLowerCase()))
-    const named = tools.filter(tool => askedNames.has(tool.name.toLowerCase()))
-    const foundNames = new Set(named.map(tool => tool.name.toLowerCase()))
+    const answersTo = (tool: T, name: string) => tool.name.toLowerCase() === name || shortName(tool).toLowerCase() === name
+    const onlyNames = [...askedNames].every(name => tools.some(tool => answersTo(tool, name)))
+    const fullyNamed = tools.filter(tool => askedNames.has(tool.name.toLowerCase()))
+    const foundNames = new Set(fullyNamed.map(tool => tool.name.toLowerCase()))
     const words = pieces.filter(piece => !foundNames.has(piece.toLowerCase()))
-    if (words.length === 0) return { matches: named.slice(0, limitOf(limit)), total: named.length }
+    if (words.length === 0) {
+        const matches = fullyNamed.slice(0, limitOf(limit))
+        return { matches, total: fullyNamed.length, named: matches }
+    }
     const queryWords = queryWordsOf(words.join(' '))
+    const isNamed = (tool: T) => fullyNamed.includes(tool) || (onlyNames && askedNames.has(shortName(tool).toLowerCase()))
     const ranked = tools
-        .map((tool, position) => {
-            const isNamed = named.includes(tool) || shortName(tool).toLowerCase() === asked.toLowerCase()
-            return { tool, position, score: isNamed ? Number.POSITIVE_INFINITY : scoreOf(tool, queryWords) }
-        })
+        .map((tool, position) => ({ tool, position, score: isNamed(tool) ? Number.POSITIVE_INFINITY : scoreOf(tool, queryWords) }))
         .filter(candidate => candidate.score > 0)
         .sort((a, b) => (a.score === b.score ? a.position - b.position : b.score - a.score))
-    return { matches: ranked.slice(0, limitOf(limit)).map(candidate => candidate.tool), total: ranked.length }
+    const matches = ranked.slice(0, limitOf(limit)).map(candidate => candidate.tool)
+    return { matches, total: ranked.length, named: matches.filter(isNamed) }
 }
 
 // The tools the model is sent, the same on every step of every run of the conversation: everything

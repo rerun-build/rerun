@@ -6,7 +6,7 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { extractWWWAuthenticateParams } from '@modelcontextprotocol/sdk/client/auth.js'
 import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import type { FetchLike, Transport } from '@modelcontextprotocol/sdk/shared/transport.js'
-import { CallToolResultSchema } from '@modelcontextprotocol/sdk/types.js'
+import { CallToolResultSchema, ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
 import type { Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS, type McpServer } from '../agents/types.js'
 import { agentMcpCredentialsDir, vaultMcpCredentialsDir, workspaceDir } from '../config/paths.js'
@@ -128,15 +128,37 @@ export function modelReadyMcpTool(serverName: string, tool: McpTool): McpTool {
     return { ...tool, description: note ? `${description}\n\n${note}` : description, inputSchema: schema as McpTool['inputSchema'] }
 }
 
+// A tool the model is not sent is sometimes called before its schema was read: with `schemaOnError`
+// its first refusal in the run carries the schema, so the next call is the right one. The refusals
+// after it find the schema in the conversation already, and leave it out.
+function callCarryingSchema(call: McpCall, tool: McpTool): (args: Record<string, unknown>) => Promise<string> {
+    let schemaGiven = false
+    const refused = (error: unknown): string => {
+        const answer = schemaGiven ? { error } : { error, inputSchema: tool.inputSchema }
+        schemaGiven = true
+        return JSON.stringify(answer)
+    }
+    return async args => {
+        try {
+            const result = await call(tool.name, args)
+            return result.isError ? refused(result.content) : JSON.stringify(result.content)
+        } catch (error) {
+            if (error instanceof McpError && error.code === ErrorCode.InvalidParams) return refused(error.message)
+            throw error
+        }
+    }
+}
+
 // The server's tools as AI SDK tools named `<server>_<tool>`, for the providers the engine drives itself.
-export function mcpToolSet(serverName: string, tools: McpTool[], call: McpCall): ToolSet {
+export function mcpToolSet(serverName: string, tools: McpTool[], call: McpCall, schemaOnError = false): ToolSet {
     const set: ToolSet = {}
     for (const original of tools) {
         const t = modelReadyMcpTool(serverName, original)
+        const run = schemaOnError ? callCarryingSchema(call, t) : async (args: Record<string, unknown>) => JSON.stringify((await call(t.name, args)).content)
         set[mcpToolNameFor(undefined, serverName, t.name)] = dynamicTool({
             description: t.description ?? t.name,
             inputSchema: jsonSchema(t.inputSchema),
-            execute: async args => JSON.stringify((await call(t.name, args as Record<string, unknown>)).content),
+            execute: async args => run(args as Record<string, unknown>),
         })
     }
     return set

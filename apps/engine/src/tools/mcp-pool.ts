@@ -183,12 +183,12 @@ export async function pooledMcpServers(agent: LoadedAgent): Promise<PooledMcp[]>
 }
 
 // For the providers the engine drives itself: the servers' tools, served by the pooled connections.
-export function pooledMcpToolSet(servers: PooledMcp[]): ToolSet {
+export function pooledMcpToolSet(servers: PooledMcp[], schemaOnError = false): ToolSet {
     const tools: ToolSet = {}
     for (const server of servers)
         Object.assign(
             tools,
-            mcpToolSet(server.name, server.tools, (name, args) => server.call(name, args, MCP_TOOL_CALL_OPTIONS))
+            mcpToolSet(server.name, server.tools, (name, args) => server.call(name, args, MCP_TOOL_CALL_OPTIONS), schemaOnError)
         )
     return tools
 }

@@ -215,10 +215,11 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
         for (const server of servers) for (const t of server.tools) mcpToolServers.set(mcpToolNameFor(undefined, server.name, t.name), server.name)
         Object.assign(tools, mcpTools)
         // Too heavy to ride along on every step, or too many for the list a provider takes: the model
-        // finds them with a search and runs them through one call, both always in its list.
+        // finds them with a search and runs them through one call, both always in its list. A refusal
+        // of a tool it is not sent carries the schema it may not have read.
         if (mcpToolsAreDeferred(mcpTools) || Object.keys(tools).length - heldOwn + ownRouting > MAX_SENT_TOOLS) {
             heldBackMcp = mcpToolCatalog(servers).filter(entry => !ROUTING_TOOL_NAMES.has(entry.name))
-            Object.assign(tools, mcpSearchTool(heldBackMcp), mcpCallTool())
+            Object.assign(tools, pooledMcpToolSet(servers, true), mcpSearchTool(heldBackMcp), mcpCallTool())
         }
     }
     // Last, so that a server's tool of the same name never takes their place.

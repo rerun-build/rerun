@@ -13,6 +13,7 @@ const state = vi.hoisted(() => ({
     connected: [] as string[],
     mcpTools: {} as Record<string, unknown>,
     mcpServer: 'linear',
+    schemaOnError: [] as boolean[],
     dbClosed: [] as string[],
     desktop: true,
     capture: true,
@@ -27,7 +28,10 @@ vi.mock('./mcp-pool.js', () => ({
         const prefix = `${state.mcpServer}_`
         return [{ agentId: agent.id, name: state.mcpServer, tools: Object.entries(state.mcpTools).map(([name, t]) => ({ name: name.slice(prefix.length), description: (t as { description?: string }).description, inputSchema: { type: 'object' } })), call: async () => ({ content: [] }) }]
     },
-    pooledMcpToolSet: () => state.mcpTools,
+    pooledMcpToolSet: (_servers: unknown, schemaOnError = false) => {
+        state.schemaOnError.push(schemaOnError)
+        return state.mcpTools
+    },
 }))
 
 vi.mock('../db/agentDb.js', async importOriginal => ({
@@ -80,6 +84,7 @@ beforeEach(() => {
     state.connected.length = 0
     state.mcpTools = {}
     state.mcpServer = 'linear'
+    state.schemaOnError.length = 0
     state.dbClosed.length = 0
     state.desktop = true
     state.capture = true
@@ -246,6 +251,7 @@ describe('buildTools', () => {
             expect(Object.keys(tools)).toEqual(expect.arrayContaining(['linear_tool_0', 'linear_tool_4']))
             expect(tools).not.toHaveProperty(MCP_SEARCH_TOOL)
             expect(tools).not.toHaveProperty(MCP_CALL_TOOL)
+            expect(state.schemaOnError).toEqual([false])
         })
 
         it('holds a heavy set back behind the search and the call, every tool still in the set to run', async () => {
@@ -260,6 +266,8 @@ describe('buildTools', () => {
             expect(sent).toEqual(expect.arrayContaining([MCP_SEARCH_TOOL, MCP_CALL_TOOL, 'fs_read']))
             expect(sent.filter(name => name.startsWith('linear_'))).toEqual([])
             expect(toolPayloadChars(Object.fromEntries(sent.map(name => [name, tools[name]])))).toBeLessThan(toolPayloadChars(tools) - 50_000)
+            // The tools held back answer a refusal with their schema, which the model may not have read.
+            expect(state.schemaOnError).toEqual([false, true])
         })
 
         it('sends the same list after a search as before it', async () => {

@@ -9,8 +9,8 @@ const { describe, expect, it } = await import('vitest')
 const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
 const { Server } = await import('@modelcontextprotocol/sdk/server/index.js')
 const { InMemoryTransport } = await import('@modelcontextprotocol/sdk/inMemory.js')
-const { CallToolRequestSchema, ListToolsRequestSchema } = await import('@modelcontextprotocol/sdk/types.js')
-const { callMcpTool } = await import('./mcp.js')
+const { CallToolRequestSchema, ErrorCode, ListToolsRequestSchema, McpError } = await import('@modelcontextprotocol/sdk/types.js')
+const { callMcpTool, mcpToolSet } = await import('./mcp.js')
 const { relayMcpServer } = await import('./mcp-relay.js')
 const { MCP_TOOL_CALL_OPTIONS } = await import('./mcp-pool.js')
 
@@ -102,5 +102,51 @@ describe('the wait on a call', () => {
     it('gives up on a server that stays silent', async () => {
         const client = await jobClient(null)
         await expect(callMcpTool(client, 'call-actor', {}, { ...MCP_TOOL_CALL_OPTIONS, timeout: SILENCE_MS })).rejects.toThrow('Request timed out')
+    })
+})
+
+// RER-867: a tool held back behind mcp_search is often called on its one-line description alone.
+describe('the refusal of a tool called before its schema was read', () => {
+    const LIST_EVENTS = { name: 'list_events', inputSchema: { type: 'object' as const, properties: { start: { type: 'string' } }, required: ['start'] } }
+
+    async function calendarClient(answer: () => Promise<CallResult>) {
+        const server = new Server({ name: 'calendar', version: '1.0.0' }, { capabilities: { tools: {} } })
+        server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: [LIST_EVENTS] }))
+        server.setRequestHandler(CallToolRequestSchema, answer)
+        return link(server)
+    }
+
+    async function listEvents(answer: () => Promise<CallResult>, schemaOnError: boolean): Promise<() => Promise<unknown>> {
+        const client = await calendarClient(answer)
+        const set = mcpToolSet('calendar', [LIST_EVENTS], (name, args) => callMcpTool(client, name, args), schemaOnError)
+        const execute = (set.calendar_list_events as unknown as { execute: (input: unknown, options: unknown) => Promise<string> }).execute
+        return async () => JSON.parse(await execute({}, { toolCallId: 'c', messages: [] }))
+    }
+
+    async function run(answer: () => Promise<CallResult>, schemaOnError: boolean): Promise<unknown> {
+        return (await listEvents(answer, schemaOnError))()
+    }
+
+    const missing = async (): Promise<CallResult> => ({ isError: true, content: [{ type: 'text', text: 'Missing required parameter: start' }] })
+    const invalid = async (): Promise<CallResult> => {
+        throw new McpError(ErrorCode.InvalidParams, 'Invalid arguments for tool list_events')
+    }
+
+    it("carries the tool's schema, with the server's reason, for a tool held back", async () => {
+        expect(await run(missing, true)).toEqual({ error: [{ type: 'text', text: 'Missing required parameter: start' }], inputSchema: LIST_EVENTS.inputSchema })
+        expect(await run(invalid, true)).toEqual({ error: expect.stringContaining('Invalid arguments for tool list_events'), inputSchema: LIST_EVENTS.inputSchema })
+    })
+
+    it('carries the schema on the first refusal of the run only', async () => {
+        const call = await listEvents(missing, true)
+        expect(await call()).toEqual({ error: [{ type: 'text', text: 'Missing required parameter: start' }], inputSchema: LIST_EVENTS.inputSchema })
+        expect(await call()).toEqual({ error: [{ type: 'text', text: 'Missing required parameter: start' }] })
+    })
+
+    it('leaves an answer as the server gave it, and a refusal of a tool the model is sent without the schema it already has', async () => {
+        const events = async (): Promise<CallResult> => ({ content: [{ type: 'text', text: '[]' }] })
+        expect(await run(events, true)).toEqual([{ type: 'text', text: '[]' }])
+        expect(await run(missing, false)).toEqual([{ type: 'text', text: 'Missing required parameter: start' }])
+        await expect(run(invalid, false)).rejects.toThrow('Invalid arguments for tool list_events')
     })
 })

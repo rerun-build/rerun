@@ -78,7 +78,7 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
         : ''
     const toolName = `\`${mcpToolNameFor(provider, '<name>', '<tool>')}\``
     const reaching = heldBack
-        ? `Their tools are named ${toolName} and are not in your tool list: call ${MCP_SEARCH_TOOL} with a few words of what you need and the server's name to get their names and input schemas, then run one with ${MCP_CALL_TOOL}. A schema you already got in this conversation still holds: search again only for a tool whose schema is no longer in it.`
+        ? `Their tools are named ${toolName} and are not in your tool list: call ${MCP_SEARCH_TOOL} with a few words of what you need and the server's name to find their names, then with the exact names of the ones you will run to get their input schemas, then run one with ${MCP_CALL_TOOL}. A schema you already got in this conversation still holds: search again only for a tool whose schema is no longer in it.`
         : `Their tools are loaded as ${toolName}.`
     return `These MCP servers are already configured. ${reaching} For a server marked connected or authenticated, do NOT claim you lack credentials or session info; just call the tools.${pendingNote} Check live status with mcp_status.\n\n${lines.join('\n')}`
 }

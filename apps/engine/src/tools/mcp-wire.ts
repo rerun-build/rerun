@@ -9,7 +9,7 @@ export function mcpWire(catalog: McpCatalogEntry[]): HeldWire {
 export function mcpCallTool(): ToolSet {
     return {
         [MCP_CALL_TOOL]: heldCallTool({
-            description: `Run a tool of your connected MCP servers. Give its exact name as ${MCP_SEARCH_TOOL} returned it, and its arguments as the input schema ${MCP_SEARCH_TOOL} returned for it describes them.`,
+            description: `Run a tool of your connected MCP servers. Give its exact name as ${MCP_SEARCH_TOOL} returned it, and its arguments as the input schema ${MCP_SEARCH_TOOL} gives when asked for that name describes them.`,
             nameDescription: 'Exact name of the tool, "<server>_<tool>".',
             notFound: asked => `No tool of your MCP servers is named "${asked}". Nothing was run. Call ${MCP_SEARCH_TOOL} to find the tool and its input schema.`,
         }),

@@ -91,6 +91,25 @@ Notes on the lines marked "loses" or "not proven":
   p9): a habit of that model on that scenario, not of the stack. Sonnet and Haiku: no French turn. The
   Haiku research line (+13 %) is the spread of two runs on each side.
 
+## MCP tools on demand (RER-867, 09/12/2026)
+
+`mcp_search` used to return the input schema of every tool a search by words found. It now returns the
+name and the first line of their descriptions, and a schema only for the tools asked for by their exact
+name. Scenario `mcp`: the agenda of the day on a Microsoft 365 connector as heavy as the real ones
+(`fixtures/graph-mcp.mjs`, 46 tools), measured on the step below and on the change, the same day.
+
+| scenario | provider | before $ (n) | after $ (n) | change | checks before → after | verdict |
+|---|---|---|---|---|---|---|
+| mcp | openrouter:claude-haiku-5.5 | 0.0104 (3) | 0.0078 (3) | -25.1 % | 3/3 → 3/3 | keep |
+| mcp | openrouter:gpt-6.2-sol | 0.0669 (3) | 0.0568 (3) | -15.1 % | 3/3 → 3/3 | keep |
+
+- The result of a search by words went from about 25,000 characters to 1,672. Every run then asked for
+  the one tool it ran by its exact name (2,733 characters with its schema) and called it right the first time.
+- The largest prompt fell from 44.7K to 32.8K tokens on Haiku and from 23.6K to 19.0K on GPT-6.2 Sol,
+  even though GPT-6.2 Sol now makes one more call (the search by name). The scenario is a single question; a
+  run that goes on for many steps after its search carries the old 25,000 characters on every one of
+  them, and saves more.
+
 ## Tried, not kept
 
 - A new Codex thread after a summary (the old p9): Codex compacts at 204K of its own gauge, and no run

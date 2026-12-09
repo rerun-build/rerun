@@ -94,6 +94,22 @@ describe('searchMcpTools', () => {
         expect(namesOf({ query: 'discord_send_message, LINEAR_SAVE_COMMENT' })).toEqual(['linear_save_comment', 'discord_send_message'])
     })
 
+    it('tells the tools asked for by a name from the ones found by words', () => {
+        const namedOf = (query: Parameters<typeof searchMcpTools>[1]) => searchMcpTools(catalog, query).named.map(entry => entry.name)
+        expect(namedOf({ query: 'discord_send_message, LINEAR_SAVE_COMMENT' })).toEqual(['linear_save_comment', 'discord_send_message'])
+        expect(namedOf({ query: 'linear_list_teams comment' })).toEqual(['linear_list_teams'])
+        expect(namedOf({ query: 'list_teams', server: 'linear' })).toEqual(['linear_list_teams'])
+        expect(namedOf({ query: 'channel message' })).toEqual([])
+    })
+
+    it('reads names quoted, in a JSON array, or several names a tool has on its server', () => {
+        const namedOf = (query: Parameters<typeof searchMcpTools>[1]) => searchMcpTools(catalog, query).named.map(entry => entry.name)
+        expect(namedOf({ query: 'list_teams, save_comment', server: 'linear' })).toEqual(['linear_list_teams', 'linear_save_comment'])
+        expect(namedOf({ query: '"linear_list_teams", `discord_send_message`' })).toEqual(['linear_list_teams', 'discord_send_message'])
+        expect(namedOf({ query: '["linear_save_comment"]' })).toEqual(['linear_save_comment'])
+        expect(namedOf({ query: 'list_teams comment' })).toEqual([])
+    })
+
     it('puts a tool named like the query first, then the ones carrying its words', () => {
         expect(namesOf({ query: 'LIST_TEAMS' })).toEqual(['linear_list_teams', 'linear_list_issues', 'discord_list_guilds', 'linear_create_issue'])
         expect(namesOf({ query: 'linear_list_teams comment' }).slice(0, 2)).toEqual(['linear_list_teams', 'linear_save_comment'])
@@ -105,12 +121,12 @@ describe('searchMcpTools', () => {
     })
 
     it('finds nothing without a query', () => {
-        expect(searchMcpTools(catalog, {})).toEqual({ matches: [], total: 0 })
-        expect(searchMcpTools(catalog, { query: '   ', server: 'discord' })).toEqual({ matches: [], total: 0 })
+        expect(searchMcpTools(catalog, {})).toEqual({ matches: [], total: 0, named: [] })
+        expect(searchMcpTools(catalog, { query: '   ', server: 'discord' })).toEqual({ matches: [], total: 0, named: [] })
     })
 
     it('finds nothing for words no tool carries', () => {
-        expect(searchMcpTools(catalog, { query: 'invoice refund' })).toEqual({ matches: [], total: 0 })
+        expect(searchMcpTools(catalog, { query: 'invoice refund' })).toEqual({ matches: [], total: 0, named: [] })
     })
 
     it('caps the matches and still counts them all', () => {
@@ -156,18 +172,52 @@ describe('mcp_search', () => {
         return (input: Record<string, unknown>) => search.execute(input, { toolCallId: 'c', messages: [] })
     }
 
-    it('gives the name, the description and the input schema of the tools it finds', async () => {
+    const ONE_LINE_NOTE = `One-line descriptions only: call ${MCP_SEARCH_TOOL} again with the exact names of the tools you will run, several at once, to get their input schemas.`
+
+    it('gives the name and one line of the tools found by words, without their input schemas', async () => {
         expect(await searchWith()({ query: 'send message', server: 'discord', limit: 1 })).toEqual({
-            tools: [{ name: 'discord_send_message', description: 'Send a message to a channel.', inputSchema: { type: 'object' } }],
+            tools: [{ name: 'discord_send_message', description: 'Send a message to a channel.' }],
             total: 2,
-            note: '1 more match: narrow the query or raise the limit to get them.',
+            note: `${ONE_LINE_NOTE} 1 more match: narrow the query or raise the limit to get them.`,
         })
     })
 
-    it('gives a description whole, whatever its length', async () => {
-        const long = `${'a'.repeat(300)}\nSecond line.`
-        const { tools } = (await searchWith(mcpToolCatalog([{ name: 'big', tools: [tool('export', long)] }]))({ query: 'export' })) as { tools: Array<{ description: string }> }
-        expect(tools[0].description).toBe(long)
+    it('gives the whole description and the input schema of the tools asked for by name', async () => {
+        const readPage = { name: 'read_page', description: 'Read a page.\n\nGive its id or its url.', inputSchema: { type: 'object' as const, properties: { id: { type: 'string' } } } }
+        const run = searchWith(mcpToolCatalog([{ name: 'notion', tools: [readPage, tool('search', 'Search the workspace.')] }]))
+        expect(await run({ query: 'notion_read_page' })).toEqual({
+            tools: [{ name: 'notion_read_page', description: 'Read a page.\n\nGive its id or its url.', inputSchema: { type: 'object', properties: { id: { type: 'string' } } } }],
+            total: 1,
+        })
+        expect(await run({ query: 'read_page', server: 'notion' })).toMatchObject({ tools: [{ name: 'notion_read_page', inputSchema: { type: 'object' } }] })
+    })
+
+    it('gives a schema only to the tools named, when names and words are mixed', async () => {
+        const { tools, note } = (await searchWith()({ query: 'linear_list_teams comment' })) as { tools: Array<Record<string, unknown>>; note: string }
+        expect(tools.slice(0, 2)).toEqual([
+            { name: 'linear_list_teams', description: 'List the teams of the workspace.', inputSchema: { type: 'object' } },
+            { name: 'linear_save_comment', description: 'Post a comment on an issue.' },
+        ])
+        expect(note).toBe(ONE_LINE_NOTE)
+    })
+
+    it('cuts a description found by words to its first line, and a long line to a few hundred characters', async () => {
+        const run = searchWith(mcpToolCatalog([{ name: 'big', tools: [tool('export_csv', '\n  Export a table as CSV.\nThe columns follow the view.'), tool('export_pdf', `${'a'.repeat(300)} pdf`)] }]))
+        const { tools } = (await run({ query: 'export' })) as { tools: Array<{ description: string }> }
+        expect(tools[0].description).toBe('Export a table as CSV.')
+        expect(tools[1].description).toBe(`${'a'.repeat(199)}…`)
+    })
+
+    it('answers a search by words over a heavy connector in a fraction of the schemas it used to carry', async () => {
+        const property = (i: number) => [`$param${i}`, { type: 'string', description: `An OData query parameter of the request, with a long explanation of its syntax and its limits number ${i}.` }]
+        const heavy = (name: string) => ({ name, description: `Microsoft Graph: ${name.replaceAll('-', ' ')}.\nSee the Graph documentation.`, inputSchema: { type: 'object' as const, properties: Object.fromEntries(Array.from({ length: 30 }, (_, i) => property(i))) } })
+        const graph = mcpToolCatalog([{ name: 'ms365', tools: ['list-calendar-events', 'get-calendar-view', 'create-calendar-event', 'update-calendar-event', 'delete-calendar-event', 'accept-calendar-event', 'decline-calendar-event', 'list-calendars'].map(heavy) }])
+        const schemas = JSON.stringify(graph.map(entry => entry.inputSchema)).length
+        const found = JSON.stringify(await searchWith(graph)({ query: 'calendar event' }))
+        expect(schemas).toBeGreaterThan(30_000)
+        expect(found).not.toContain('inputSchema')
+        expect(found.length).toBeLessThan(1_500)
+        expect(JSON.stringify(await searchWith(graph)({ query: 'ms365_get-calendar-view' })).length).toBeLessThan(schemas / 6)
     })
 
     it('lists the names of a server, without their schemas', async () => {
