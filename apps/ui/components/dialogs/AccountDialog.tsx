@@ -45,13 +45,12 @@ import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 import { DesktopAppPanel } from '@/components/account/DesktopAppPanel'
 import { DisplayPanel } from '@/components/account/DisplayPanel'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { toast } from 'sonner'
-
-const noSubscription = () => () => {}
 
 function unwrap(result: ActionResult, errorText: ReturnType<typeof useErrorText>) {
     if (!result.ok) throw new Error(errorText(result))
@@ -285,7 +284,7 @@ const TAB_CONTENT: Record<AccountTab, () => ReactNode> = {
 export function AccountDialog() {
     const { open, tab: requestedTab, setOpen, setTab } = useAccountStore()
     const t = useTranslations('account')
-    const showDesktop = useSyncExternalStore(noSubscription, () => desktopShell('settings') !== null, () => false)
+    const showDesktop = useClientValue(() => desktopShell('settings') !== null, false)
     const tab = requestedTab === 'desktop' && !showDesktop ? 'profile' : requestedTab
     const { label, description } = useAccountTabText(tab)
     const TabContent = TAB_CONTENT[tab]

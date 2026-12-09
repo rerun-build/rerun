@@ -45,10 +45,7 @@ vi.mock('@/app/api/_auth/ownership', async importOriginal => {
     }
 })
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
-vi.mock('@/supabase/server', () => ({
-    createClient: async () => ({ ...state.db?.client, auth: { getUser: async () => ({ data: { user: state.ctx?.authUser } }) } }),
-    getRequestAccessToken: async () => 'token',
-}))
+vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
 // Rerun Cloud's plans, whatever the build resolves @rerun/cloud/billing to: a self-hosted install has
 // no plan to lack, so the no_plan refusal only exists there.
 vi.mock('@rerun/cloud/billing', async () => ({

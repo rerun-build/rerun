@@ -2,9 +2,7 @@
 
 import { triggerPath } from '@/lib/triggers/trigger-path'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { useSyncExternalStore } from 'react'
-
-const neverChanges = () => () => {}
+import { useClientValue } from '@rerun/ui/primitives'
 
 // Built client-side rather than fetched: the token already came down with the trigger, and the
 // origin the user is browsing is the one they should paste into the other service.
@@ -14,10 +12,6 @@ const neverChanges = () => () => {}
 // is empty instead, so both sides start from the same relative path.
 export function useTriggerUrl(agentId: string, slug: string, token: string): string {
     const path = triggerPath(agentId, useSession().workspace?.id ?? 0, slug, token)
-    const origin = useSyncExternalStore(
-        neverChanges,
-        () => window.location.origin,
-        () => '',
-    )
+    const origin = useClientValue(() => window.location.origin, '')
     return `${origin}${path}`
 }

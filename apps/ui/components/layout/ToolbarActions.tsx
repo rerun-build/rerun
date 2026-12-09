@@ -10,12 +10,11 @@ import { useInstallPrompt } from '@/components/pwa/useInstallPrompt'
 import { selectHasEntries, selectUnreadCount, useChangelogStore } from '@/stores/changelog.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
-import { Badge } from '@rerun/ui/primitives'
+import { Badge, useClientValue } from '@rerun/ui/primitives'
 import { BookOpenIcon, DownloadIcon, KeyboardIcon, ListTodoIcon, MegaphoneIcon, MonitorIcon, UsersIcon } from '@/lib/icons'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { detectMobileOs } from '@/lib/in-app-browser'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
-import { useSyncExternalStore } from 'react'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { brandDocsUrl } from '@/lib/brand/links'
@@ -44,8 +43,6 @@ export function WhatsNewMenuItem() {
     )
 }
 
-const noSubscription = () => () => {}
-
 export function HelpMenuItems({ onOpenGettingStarted }: { onOpenGettingStarted: () => void }) {
     const t = useTranslations('layout.menu')
     const brand = useBrand()
@@ -54,7 +51,7 @@ export function HelpMenuItems({ onOpenGettingStarted }: { onOpenGettingStarted: 
     const { canInstall, promptInstall } = useInstallPrompt()
     const gettingStartedAvailable = useForemanStore(s => s.gettingStartedAvailable)
     // Rerun Cloud publishes the desktop app; it is offered on a computer's browser, never inside it.
-    const offerDesktopApp = useSyncExternalStore(noSubscription, () => RERUN_CLOUD && !isWhiteLabel(brand) && !isDesktopShell() && detectMobileOs(navigator.userAgent) === null, () => false)
+    const offerDesktopApp = useClientValue(() => RERUN_CLOUD && !isWhiteLabel(brand) && !isDesktopShell() && detectMobileOs(navigator.userAgent) === null, false)
 
     return (
         <>

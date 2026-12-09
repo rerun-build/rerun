@@ -1,7 +1,7 @@
 import type { AuthMethod } from '@/lib/auth/auth-method'
 import { isOAuthProvider, type OAuthProvider } from '@/lib/auth/oauth-providers'
 import { LAST_SIGN_IN_COOKIE, LAST_SIGN_IN_MAX_AGE_SECONDS } from '@/lib/auth/last-sign-in-cookie'
-import { useSyncExternalStore } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 
 export type LastSignInMethod = OAuthProvider | AuthMethod | 'passkey'
 
@@ -22,9 +22,7 @@ function readLastSignInMethod(): LastSignInMethod | null {
     return isLastSignInMethod(value) ? value : null
 }
 
-const neverChanges = () => () => {}
-
 // Null on the server and during hydration: the badge only joins in once the page is live.
 export function useLastSignInMethod(): LastSignInMethod | null {
-    return useSyncExternalStore(neverChanges, readLastSignInMethod, () => null)
+    return useClientValue(readLastSignInMethod, null)
 }

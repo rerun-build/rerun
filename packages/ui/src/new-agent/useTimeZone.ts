@@ -1,17 +1,11 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
-
-const subscribe = () => () => {}
+import { useClientValue } from '../primitives/use-client-value'
 
 // The browser's time zone, which every hour of the planner is told in. Null on the server, whose
 // own zone would say nothing about the user's.
 export function useTimeZone(): string | null {
-    return useSyncExternalStore(
-        subscribe,
-        () => Intl.DateTimeFormat().resolvedOptions().timeZone,
-        () => null
-    )
+    return useClientValue<string | null>(() => Intl.DateTimeFormat().resolvedOptions().timeZone, null)
 }
 
 export function timeZoneOffset(timeZone: string): string | null {

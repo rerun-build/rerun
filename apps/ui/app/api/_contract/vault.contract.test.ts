@@ -11,10 +11,7 @@ const vault = vi.hoisted(() => ({ coworkerVault: vi.fn(), attachVaultEntry: vi.f
 const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null }))
 
 vi.mock('@/app/api/_services/vault.service', () => vault)
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 
 const AGENT_ID = '5b0f8f7e-3c1d-4b8a-9f62-0d7c1e4a2b91'
 const GMAIL = 'vlt_01JD8Q2W4X'

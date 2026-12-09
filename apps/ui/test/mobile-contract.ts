@@ -123,3 +123,34 @@ export function contractContext(db: FakeSupabase, overrides: Partial<WorkspaceCo
         ...overrides,
     }
 }
+
+// What a contract test stands in for the signed-in caller, read from its hoisted state. `vi.mock` is
+// hoisted above the imports, so a test reaches these through the module itself:
+// `vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))`.
+type ContractState = { db?: FakeSupabase | null; ctx: WorkspaceContext | null }
+type ImportOriginal = <T>() => Promise<T>
+
+export async function ownershipMock(state: ContractState, importOriginal: ImportOriginal, { admin = false } = {}) {
+    const original = await importOriginal<typeof import('@/app/api/_auth/ownership')>()
+    const requireContext = async () => state.ctx
+    return { ...original, requireWorkspaceContext: requireContext, ...(admin ? { requireAdminContext: requireContext } : {}) }
+}
+
+export function serverClientMock(state: ContractState) {
+    return {
+        createClient: async () => ({ ...state.db?.client, auth: { getUser: async () => ({ data: { user: state.ctx?.authUser } }) } }),
+        getRequestAccessToken: async () => 'token',
+    }
+}
+
+export async function workspaceSessionMock(state: ContractState, importOriginal: ImportOriginal) {
+    const original = await importOriginal<typeof import('@/supabase/session/getServerSession')>()
+    return {
+        ...original,
+        getAuthUser: async () => state.ctx?.authUser,
+        getSessionWorkspace: async (): ReturnType<typeof original.getSessionWorkspace> => {
+            const ctx = state.ctx!
+            return { supabase: ctx.supabase, user: contractSessionUser(ctx.userId, ctx.workspace.id), workspaceRefused: false, membership: { role: ctx.role, box_scope: ctx.boxScope, organization_staff: false } }
+        },
+    }
+}

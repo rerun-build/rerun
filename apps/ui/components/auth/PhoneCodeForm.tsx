@@ -19,7 +19,8 @@ import { StepTransition } from '@rerun/ui/steps'
 import { REGEXP_ONLY_DIGITS } from 'input-otp'
 import type { CountryCode } from 'libphonenumber-js/min'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 import { useForm, useWatch } from 'react-hook-form'
 import { toast } from 'sonner'
 import { z } from 'zod'
@@ -42,7 +43,6 @@ const phoneSchemaFor = (t: PhoneTranslator) => z.object({ phone: z.string().trim
 const codeSchemaFor = (t: PhoneTranslator) => z.object({ code: z.string().length(VERIFICATION_CODE_LENGTH, t('errors.codeLength', { length: VERIFICATION_CODE_LENGTH })) })
 
 const FALLBACK_COUNTRY = countryFromLocale(undefined)
-const neverChanges = () => () => {}
 
 const errorMessage = (error: unknown, t: PhoneTranslator, tCaptcha: ReturnType<typeof useTranslations<'auth.captcha'>>, errorText: ReturnType<typeof useErrorText>) => {
     if (error instanceof CaptchaError) return tCaptcha(error.inAppBrowser ? 'failedInApp' : 'failed')
@@ -96,11 +96,7 @@ export function PhoneCodeForm({
     const codeSchema = useMemo(() => codeSchemaFor(t), [t])
     const [step, setStep] = useState<PhoneCodeStep>(initialSent ? 'code' : 'phone')
     // The server has no idea where the visitor is, so the guess only joins in on the client.
-    const localeCountry = useSyncExternalStore(
-        neverChanges,
-        () => countryFromLocale(navigator.language),
-        () => FALLBACK_COUNTRY
-    )
+    const localeCountry = useClientValue(() => countryFromLocale(navigator.language), FALLBACK_COUNTRY)
     const [pickedCountry, setPickedCountry] = useState<CountryCode | null>(null)
     const country = pickedCountry ?? localeCountry
     const [sent, setSent] = useState<PhoneCodeRequest | null>(initialSent)

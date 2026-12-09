@@ -10,18 +10,18 @@ import { rememberSignInMethod, useLastSignInMethod } from '@/lib/auth/last-sign-
 import { AlertCircleIcon, KeyIcon } from '@/lib/icons'
 import { browserSupportsWebAuthn, browserSupportsWebAuthnAutofill, startAuthentication, WebAuthnAbortService } from '@simplewebauthn/browser'
 import { useTranslations } from 'next-intl'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 
 // Asked again before the hub's challenge runs out, so a page left open still offers a good one.
 const AUTOFILL_RENEW_MS = 4 * 60 * 1000
 
-const neverChanges = () => () => {}
 // The desktop app's window has no reliable passkeys: its sign-in goes through the browser.
 const passkeysHere = () => browserSupportsWebAuthn() && !desktopBrowserSignInAvailable()
 
 // Whether the button shows, for a page that lays the other ways in out around it.
 export function usePasskeySignInOffered(): boolean {
-    return useSyncExternalStore(neverChanges, passkeysHere, () => false)
+    return useClientValue(passkeysHere, false)
 }
 
 // The email field offers this device's passkeys among its suggestions while it is on screen.

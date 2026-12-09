@@ -2,7 +2,7 @@
 
 import type { Brand } from '@rerun/contracts'
 import { useTheme } from 'next-themes'
-import { useSyncExternalStore } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 
 import type { PreviewSurface, PreviewTheme } from '@/ee/lib/organizations/console-routes'
 import { APP_URL } from '@/lib/app-url'
@@ -12,12 +12,10 @@ import { PreviewFrame } from './PreviewFrame'
 
 export const addressOf = ({ appUrl }: Brand) => new URL(appUrl ?? APP_URL).host
 
-const subscribe = () => () => {}
-
 // The theme the page is read in, unknown on the server.
 function usePageTheme(): PreviewTheme | null {
     const { resolvedTheme } = useTheme()
-    const mounted = useSyncExternalStore(subscribe, () => true, () => false)
+    const mounted = useClientValue(() => true, false)
     if (!mounted) return null
     return resolvedTheme === 'dark' ? 'dark' : 'light'
 }

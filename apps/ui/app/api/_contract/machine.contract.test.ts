@@ -8,10 +8,7 @@ import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-
 // The banner of the mobile Home: what the machine of the workspace has left, read as the app reads it.
 const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, health: null as unknown, reading: null as unknown, pressure: null as unknown }))
 
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 vi.mock('@rerun/cloud/engines', () => ({ readMachine: async () => state.reading, readMachinePressure: async () => state.pressure }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: async () => ({ conn: { baseUrl: 'http://engine.test', apiKey: 'k' } }) }))

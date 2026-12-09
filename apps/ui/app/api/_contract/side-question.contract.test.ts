@@ -1,4 +1,4 @@
-import { callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
+import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
 import { isPhoneStepPending } from '@rerun/cloud/phone.server'
 import { FOREMAN_AGENT_ID, mobileApi, SIDE_QUESTION_ERRORS } from '@rerun/contracts'
@@ -21,26 +21,10 @@ const engine = vi.hoisted(() => ({
     supportsSideQuestion: vi.fn<typeof import('@/lib/engine/client').supportsSideQuestion>(),
 }))
 
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
-vi.mock('@/supabase/server', () => ({
-    createClient: async () => ({ ...state.db?.client, auth: { getUser: async () => ({ data: { user: state.ctx?.authUser } }) } }),
-    getRequestAccessToken: async () => 'token',
-}))
-vi.mock('@/supabase/session/getServerSession', async importOriginal => {
-    const original = await importOriginal<typeof import('@/supabase/session/getServerSession')>()
-    return {
-        ...original,
-        getAuthUser: async () => state.ctx?.authUser,
-        getSessionWorkspace: async (): ReturnType<typeof original.getSessionWorkspace> => {
-            const ctx = state.ctx!
-            return { supabase: ctx.supabase, user: contractSessionUser(ctx.userId, ctx.workspace.id), workspaceRefused: false, membership: { role: ctx.role, box_scope: ctx.boxScope, organization_staff: false } }
-        },
-    }
-})
+vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
+vi.mock('@/supabase/session/getServerSession', async importOriginal => (await import('@/test/mobile-contract')).workspaceSessionMock(state, importOriginal))
 vi.mock('@rerun/cloud/phone.server', () => ({ isPhoneStepPending: vi.fn() }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
 

@@ -3,7 +3,8 @@
 import { COWORKER_DOCK_FOREMAN_ID, type CoworkerDockCoworker, type CoworkerDockState } from '@rerun/contracts'
 import { buddyMoodOfStatus } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 
 import { useForemanName } from '@/hooks/useForemanName'
 import { inboxCount, useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
@@ -18,9 +19,7 @@ import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
-const subscribe = () => () => {}
 const hasDock = () => desktopShell('coworkerDock') !== null
-const onServer = () => false
 
 // A question or an approval first, then the last run that finished.
 function mostUrgent(items: readonly InboxItem[], agentId: string): InboxItem | undefined {
@@ -121,5 +120,5 @@ function Publisher() {
 
 /** Tells the desktop app's coworker dock who is in this workspace, what each coworker is doing and what it has for the person; opens what the dock asks for. */
 export function CoworkerDockPublisher() {
-    return useSyncExternalStore(subscribe, hasDock, onServer) ? <Publisher /> : null
+    return useClientValue(hasDock, false) ? <Publisher /> : null
 }

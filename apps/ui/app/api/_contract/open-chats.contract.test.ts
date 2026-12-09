@@ -13,10 +13,7 @@ type Rows<T extends keyof Tables> = Partial<Tables[T]['Row']>[]
 // service runs for real on a fake database that keeps what is written to it.
 const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, rows: {} as Record<string, Record<string, unknown>[]> }))
 
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 
 const SPACE = '3f2b8c1e-6a4d-4e9b-8f7a-2c5d1e9b0a47'

@@ -7,15 +7,14 @@ import { countryFromLocale, toE164 } from '@/lib/phone/normalize'
 import { zodResolver } from '@hookform/resolvers/zod'
 import type { CountryCode } from 'libphonenumber-js/min'
 import { useTranslations } from 'next-intl'
-import { useMemo, useState, useSyncExternalStore } from 'react'
+import { useMemo, useState } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 
 export type PhoneNumberRequest = { phone: string; country: CountryCode }
 
-
 const FALLBACK_COUNTRY = countryFromLocale(undefined)
-const neverChanges = () => () => {}
 
 // A phone number taken in as typed, without a code. `submit` rejects with the message to show under
 // the field; `skip` is the way past without a number.
@@ -24,11 +23,7 @@ export function PhoneNumberForm({ submit, skip }: { submit: (request: PhoneNumbe
     const phoneSchema = useMemo(() => z.object({ phone: z.string().trim().min(1, t('errors.phoneRequired')) }), [t])
     const [skipping, setSkipping] = useState(false)
     // The server has no idea where the visitor is, so the guess only joins in on the client.
-    const localeCountry = useSyncExternalStore(
-        neverChanges,
-        () => countryFromLocale(navigator.language),
-        () => FALLBACK_COUNTRY
-    )
+    const localeCountry = useClientValue(() => countryFromLocale(navigator.language), FALLBACK_COUNTRY)
     const [pickedCountry, setPickedCountry] = useState<CountryCode | null>(null)
     const country = pickedCountry ?? localeCountry
     const form = useForm<z.infer<typeof phoneSchema>>({ resolver: zodResolver(phoneSchema), defaultValues: { phone: '' } })

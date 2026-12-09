@@ -8,10 +8,7 @@ import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-
 // The reminder of the mobile Home: how long the machine was saturated over the last 24 hours, read as the app reads it.
 const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null, samples: null as unknown }))
 
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 vi.mock('@rerun/cloud/engines', () => ({ readMachineSaturation: async () => state.samples }))
 

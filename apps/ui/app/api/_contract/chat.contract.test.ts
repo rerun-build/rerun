@@ -1,4 +1,4 @@
-import { callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
+import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { ENGINE_SESSION_NOT_FOUND, FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
 import { createUIMessageStream, createUIMessageStreamResponse, type UIMessage, type UIMessageChunk } from 'ai'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
@@ -34,26 +34,10 @@ const engine = vi.hoisted(() => ({
     supportsServiceTarget: vi.fn(async () => false),
 }))
 
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
-vi.mock('@/supabase/server', () => ({
-    createClient: async () => ({ ...state.db?.client, auth: { getUser: async () => ({ data: { user: state.ctx?.authUser } }) } }),
-    getRequestAccessToken: async () => 'token',
-}))
-vi.mock('@/supabase/session/getServerSession', async importOriginal => {
-    const original = await importOriginal<typeof import('@/supabase/session/getServerSession')>()
-    return {
-        ...original,
-        getAuthUser: async () => state.ctx?.authUser,
-        getSessionWorkspace: async (): ReturnType<typeof original.getSessionWorkspace> => {
-            const ctx = state.ctx!
-            return { supabase: ctx.supabase, user: contractSessionUser(ctx.userId, ctx.workspace.id), workspaceRefused: false, membership: { role: ctx.role, box_scope: ctx.boxScope, organization_staff: false } }
-        },
-    }
-})
+vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
+vi.mock('@/supabase/session/getServerSession', async importOriginal => (await import('@/test/mobile-contract')).workspaceSessionMock(state, importOriginal))
 // An engine that predates paging answers the whole conversation, which the hub cuts the same way.
 beforeEach(() => {
     engine.getSessionMessagePage.mockImplementation(async (conn, agentId, sessionId, query) => pageOfMessages(await engine.getSessionMessages(conn, agentId, sessionId), query))

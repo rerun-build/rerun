@@ -5,14 +5,13 @@ import { z } from 'zod'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import type { ServiceRegistry } from '@/lib/services/registry'
-import { CONTRACT_WORKSPACE, callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
+import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { shippedIosAgentModelsSchema, shippedIosAgentViewSchema } from '@/test/shipped-ios'
 import { fakeSupabase, tableResolver, type FakeSupabase, type SupabaseResolver } from '@/test/supabase-fake'
 
 type Tables = Database['public']['Tables']
 type Rows<T extends keyof Tables> = Partial<Tables[T]['Row']>[]
 type Engine = typeof import('@/lib/engine/client')
-type SessionWorkspace = Awaited<ReturnType<typeof import('@/supabase/session/getServerSession').getSessionWorkspace>>
 
 // One coworker as the app opens it: its sheet, its model, its keys, its files, its apps, its
 // routines, its conversations and its screen. The services and actions run for real on a fake
@@ -47,25 +46,11 @@ const engine = vi.hoisted(() => ({
 }))
 
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<Engine>()), ...engine }))
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-    requireAdminContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal, { admin: true }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
-vi.mock('@/supabase/server', () => ({
-    createClient: async () => ({ ...state.db?.client, auth: { getUser: async () => ({ data: { user: state.ctx?.authUser } }) } }),
-    getRequestAccessToken: async () => 'token',
-}))
+vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
 // The actions (desktop, sub-run) and the kickoff resolve their caller from the session, as the web does.
-vi.mock('@/supabase/session/getServerSession', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/supabase/session/getServerSession')>()),
-    getAuthUser: async () => state.ctx?.authUser,
-    getSessionWorkspace: async (): Promise<SessionWorkspace> => {
-        const ctx = state.ctx as WorkspaceContext
-        return { supabase: ctx.supabase, user: contractSessionUser(ctx.userId, ctx.workspace.id), workspaceRefused: false, membership: { role: ctx.role, box_scope: ctx.boxScope, organization_staff: false } }
-    },
-}))
+vi.mock('@/supabase/session/getServerSession', async importOriginal => (await import('@/test/mobile-contract')).workspaceSessionMock(state, importOriginal))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({
     ...(await importOriginal<typeof import('@rerun/cloud/billing')>()),
     activeAgentLimitFor: ((maxAgents: number | null) => maxAgents) satisfies typeof import('@rerun/cloud/billing').activeAgentLimitFor,

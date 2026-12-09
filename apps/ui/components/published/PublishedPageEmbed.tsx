@@ -1,7 +1,8 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useState, useSyncExternalStore } from 'react'
+import { useState } from 'react'
+import { useClientValue } from '@rerun/ui/primitives'
 
 import { AddressBar, DesktopBrowserDialog, IconAction } from '@/components/desktop-shell/browser/DesktopBrowserDialog'
 import { Button } from '@/components/ui/button'
@@ -30,13 +31,11 @@ export type PublishedPageEmbedProps = {
 // The page keeps its own origin: scripts, its forms and its data calls run there, never in the app's.
 const FRAME_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads'
 
-const subscribeNothing = () => () => {}
-
 // The frame is drawn once the page is hydrated: a frame from the server's HTML can finish loading
 // before React listens, and its skeleton would never go. Every fresh ticket is a new `src`, which
 // loads the frame again.
 function PageFrame({ src, title, className }: { src: string | null; title: string; className?: string }) {
-    const hydrated = useSyncExternalStore(subscribeNothing, () => true, () => false)
+    const hydrated = useClientValue(() => true, false)
     const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
     return (
         <div className={cn('relative overflow-hidden bg-white', className)}>

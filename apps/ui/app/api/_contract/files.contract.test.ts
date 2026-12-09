@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } fr
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { forgetMachine } from '@/lib/engine/engine-memory'
-import { callRoute, contractContext, contractSessionUser, expectContract } from '@/test/mobile-contract'
+import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 
 type Tables = Database['public']['Tables']
@@ -23,22 +23,9 @@ const engine = vi.hoisted(() => ({
     fetchRawFile: vi.fn<typeof import('@/lib/engine/client').fetchRawFile>(),
 }))
 
-vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
-    ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
-    requireWorkspaceContext: async () => state.ctx,
-}))
+vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/test/mobile-contract')).ownershipMock(state, importOriginal))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
-vi.mock('@/supabase/session/getServerSession', async importOriginal => {
-    const original = await importOriginal<typeof import('@/supabase/session/getServerSession')>()
-    return {
-        ...original,
-        getAuthUser: async () => state.ctx?.authUser,
-        getSessionWorkspace: async (): ReturnType<typeof original.getSessionWorkspace> => {
-            const ctx = state.ctx!
-            return { supabase: ctx.supabase, user: contractSessionUser(ctx.userId, ctx.workspace.id), workspaceRefused: false, membership: { role: ctx.role, box_scope: ctx.boxScope, organization_staff: false } }
-        },
-    }
-})
+vi.mock('@/supabase/session/getServerSession', async importOriginal => (await import('@/test/mobile-contract')).workspaceSessionMock(state, importOriginal))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
 
 type AgentRow = Row<'agents'> & { space: Pick<Tables['spaces']['Row'], 'visibility'> }
