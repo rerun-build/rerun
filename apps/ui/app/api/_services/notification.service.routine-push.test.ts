@@ -21,13 +21,13 @@ vi.mock('@/lib/webhooks/emit', () => ({ emitWebhookEvent: async () => {}, worksp
 const WORKSPACE = 24
 const MEMBER = '00000000-0000-4000-8000-0000000c0001'
 
-function world() {
+function world(otherSessions: Record<string, unknown>[] = []) {
     const db = memoryDatabase(
         {
             workspace_members: [memberRow(MEMBER, WORKSPACE)],
             users: [{ id: MEMBER, email_notification_prefs: { scope: 'all', email: true, coworkers: { 'agent-1': { follow: true } } } }],
             agents: [{ id: 'agent-1', name: 'SEO Writer', workspace_id: WORKSPACE, space_id: null, kind: 'coworker', engine_agent_id: 'writer' }],
-            sessions: [{ id: 'session-1', agent_id: 'agent-1', engine_session_id: 'engine-1', owner_user_id: null, source: 'schedule', status: 'working', title: 'Work approved briefs', automation_name: null }],
+            sessions: [{ id: 'session-1', agent_id: 'agent-1', engine_session_id: 'engine-1', owner_user_id: null, source: 'schedule', status: 'working', title: 'Work approved briefs', automation_name: null }, ...otherSessions.map(row => ({ ...row }))],
             session_participants: [],
             notifications: [],
             notification_incidents: [],
@@ -86,5 +86,28 @@ describe('the push of a routine that ended', () => {
         world()
         await record({ ...routineEnd, sessionId: null, metadata: { ...routineEnd.metadata, script: true, exitCode: 0, timedOut: false } })
         expect(state.pushed).toEqual([null])
+    })
+})
+
+// RER-884: an error says how a coworker is doing only while it is the last thing it did.
+describe('the end of a run on the coworker\'s earlier errors', () => {
+    const failedCall = { id: 'session-failed', agent_id: 'agent-1', engine_session_id: 'engine-0', status: 'error' }
+    const waiting = { id: 'session-asks', agent_id: 'agent-1', engine_session_id: 'engine-2', status: 'awaiting_question' }
+    const statuses = (db: MemoryDatabase) => Object.fromEntries(db.rows('sessions').map(row => [row.id, row.status]))
+
+    it('puts them aside once a run of it ended well, and leaves what waits on someone', async () => {
+        const db = world([failedCall, waiting])
+        await record(routineEnd)
+        expect(statuses(db)).toEqual({ 'session-1': 'idle', 'session-failed': 'idle', 'session-asks': 'awaiting_question' })
+    })
+
+    it.each([
+        ['failed', { kind: 'error', metadata: { ...routineEnd.metadata, status: 'error', error: 'timeout' } }],
+        ['was stopped', { metadata: { ...routineEnd.metadata, status: 'cancelled' } }],
+        ['paused on its plan', { kind: 'error', metadata: { ...routineEnd.metadata, status: 'paused', resumesAt: '2026-12-01T12:00:00.000Z' } }],
+    ])('keeps them when the run %s', async (_case, end) => {
+        const db = world([failedCall])
+        await record({ ...routineEnd, ...end })
+        expect(statuses(db)['session-failed']).toBe('error')
     })
 })

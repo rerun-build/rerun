@@ -48,6 +48,15 @@ export function limitResumesAt(notification: Pick<StoredNotification, 'event' | 
     return status === 'paused' && typeof resumesAt === 'string' && Number.isFinite(Date.parse(resumesAt)) ? resumesAt : null
 }
 
+export function isCancelled(notification: Pick<StoredNotification, 'metadata'>): boolean {
+    return (notification.metadata as { status?: unknown } | null)?.status === 'cancelled'
+}
+
+// A run that went to its end without failing: neither stopped by someone nor paused on its plan.
+export function endsWell(notification: Pick<StoredNotification, 'event' | 'kind' | 'metadata'>): boolean {
+    return isRunCompletion(notification.event) && notification.kind === 'done' && !isCancelled(notification) && !limitResumesAt(notification)
+}
+
 export function completionStatus(notification: StoredNotification): SessionStatus | null {
     if (notification.event === 'agent.notification') {
         if (notification.kind === 'question') return 'awaiting_question'

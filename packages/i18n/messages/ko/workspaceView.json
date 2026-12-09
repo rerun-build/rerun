@@ -18,7 +18,8 @@
         "allConversations": "모든 대화",
         "card": "동료 카드",
         "pin": "맨 위에 고정",
-        "unpin": "고정 해제"
+        "unpin": "고정 해제",
+        "clearError": "오류 지우기"
     },
     "chat": {
         "allConversations": "모든 대화",

@@ -20,7 +20,7 @@ const preview = (patch: Partial<CoworkerPreview> = {}): CoworkerPreview => ({ se
 let container: HTMLDivElement
 let root: Root
 const onOpen = vi.fn()
-const actions = { onNewConversation: vi.fn(), onAllConversations: vi.fn(), onOpenCard: vi.fn(), onDuplicate: vi.fn(), onMoveToBox: vi.fn(), onDelete: vi.fn() }
+const actions = { onNewConversation: vi.fn(), onAllConversations: vi.fn(), onOpenCard: vi.fn(), onDuplicate: vi.fn(), onMoveToBox: vi.fn(), onDelete: vi.fn(), onClearError: vi.fn() }
 
 async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; selected?: boolean; unseen?: boolean; unseenCount?: number }) {
     await act(async () => root.render(createElement(CoworkerTile, { agent: props.agent ?? agent(), preview: props.preview, viewerId: 'me', selected: props.selected ?? false, unseen: props.unseen ?? false, unseenCount: props.unseenCount, onOpen, actions })))
@@ -39,6 +39,7 @@ beforeEach(() => {
     root = createRoot(container)
     onOpen.mockReset()
     actions.onDelete.mockReset()
+    actions.onClearError.mockReset()
     access.canManage = true
 })
 
@@ -161,6 +162,28 @@ describe('CoworkerTile', () => {
         await render({ preview: preview() })
         await openMoreMenu()
         expect(menuItem('Delete')?.hasAttribute('data-disabled')).toBe(true)
+    })
+})
+
+describe('a coworker in error', () => {
+    // RER-884: the mark stayed until a later run went fine, with nothing to clear it by hand.
+    it('offers to clear the error from its menu', async () => {
+        await render({ agent: agent({ status: 'error' }), preview: preview() })
+        await openMoreMenu()
+        await act(async () => menuItem('Clear the error')!.click())
+        expect(actions.onClearError).toHaveBeenCalledOnce()
+    })
+
+    it('offers nothing to clear on a coworker that is not in error', async () => {
+        await render({ preview: preview() })
+        await openMoreMenu()
+        expect(menuItem('Clear the error')).toBeUndefined()
+    })
+
+    it('offers nothing to clear on a paused coworker', async () => {
+        await render({ agent: agent({ status: 'error', disabledAt: '2026-11-01T00:00:00Z' }), preview: preview() })
+        await openMoreMenu()
+        expect(menuItem('Clear the error')).toBeUndefined()
     })
 })
 

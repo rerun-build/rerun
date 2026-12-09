@@ -18,7 +18,8 @@
         "allConversations": "Toate conversațiile",
         "card": "Fișa coworkerului",
         "pin": "Fixați sus",
-        "unpin": "Anulați fixarea"
+        "unpin": "Anulați fixarea",
+        "clearError": "Șterge eroarea"
     },
     "chat": {
         "allConversations": "Toate conversațiile",

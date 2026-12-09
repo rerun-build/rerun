@@ -18,7 +18,8 @@
         "allConversations": "Alle Unterhaltungen",
         "card": "Coworker-Karte",
         "pin": "Oben anheften",
-        "unpin": "Lösen"
+        "unpin": "Lösen",
+        "clearError": "Fehler ausblenden"
     },
     "chat": {
         "allConversations": "Alle Unterhaltungen",

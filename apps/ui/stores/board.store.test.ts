@@ -899,3 +899,41 @@ describe('reset', () => {
         expect(state).toMatchObject({ recenterSignal: 3, cameraFocus: { agentId: 'a1', nonce: 2 }, creationFrame: 'list' })
     })
 })
+
+// RER-884: the error of a coworker is put aside by hand, its other conversations left as they are.
+describe('a coworker in error', () => {
+    const failed = { id: 'failed', agentId: 'a1', originAgentId: 'a0', status: 'error' as const }
+
+    beforeEach(() => {
+        useBoardStore.setState({ agents: [{ ...agent('a1', 's1', 1, 1), status: 'error' }], sessions: [failed, { id: 'run', agentId: 'a1', originAgentId: null, status: 'idle' }] })
+        useBoardStore.getState()._recomputeAgentStatus('a1')
+    })
+
+    it('is cleared by hand on its conversations in error alone, never on one at work', () => {
+        useBoardStore.setState(state => ({ sessions: [...state.sessions, { id: 'asks', agentId: 'a1', originAgentId: null, status: 'awaiting_question' }] }))
+        useBoardStore.getState().clearAgentErrors('a1')
+
+        expect(useBoardStore.getState().sessions.map(s => [s.id, s.status])).toEqual([
+            ['failed', 'idle'],
+            ['run', 'idle'],
+            ['asks', 'awaiting_question'],
+        ])
+        expect(db.fake.writes('sessions')).toEqual([
+            {
+                method: 'update',
+                payload: { status: 'idle' },
+                filters: [
+                    { table: 'sessions', method: 'in', args: ['id', ['failed']] },
+                    { table: 'sessions', method: 'in', args: ['status', ['error']] },
+                ],
+            },
+        ])
+    })
+
+    it('shows again when a conversation of its fails after it was cleared', () => {
+        useBoardStore.getState().clearAgentErrors('a1')
+        expect(useBoardStore.getState().agents[0].status).toBe('idle')
+        useBoardStore.getState()._onSessionUpdate({ id: 'run', agentId: 'a1', originAgentId: null, status: 'error' })
+        expect(useBoardStore.getState().agents[0].status).toBe('error')
+    })
+})

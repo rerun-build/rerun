@@ -1,7 +1,7 @@
 import { deleteAgentAction, moveAgentAction, renameAgentAction, setAgentLookAction } from '@/app/api/_actions/agent.actions'
 import { uploadCoworkerImageAction, wearCoworkerImageAction } from '@/app/api/_actions/coworker-image.actions'
 import type { Database } from '@/app/api/database.types'
-import { ATTENTION_STATUSES } from '@/lib/board/attention'
+import { ATTENTION_STATUSES, ERROR_STATUS } from '@/lib/board/attention'
 import type { BoxViewer } from '@/lib/board/box-access'
 import type { GridPosition, SessionStatus } from '@/lib/board/types'
 import { refusalText, translated } from '@/lib/i18n/toast-text'
@@ -29,6 +29,7 @@ export type AgentWritesSlice = {
     removeAgent: (id: string) => void
     setSessionStatus: (sessionId: string, status: SessionStatus) => void
     markSessionsHandled: (sessionIds: string[], statuses?: ReadonlySet<SessionStatus>) => void
+    clearAgentErrors: (agentId: string) => void
 }
 
 // A colour dragged across the picker changes a look many times a second: the board wears each one at
@@ -225,5 +226,11 @@ export const createAgentWritesSlice: BoardSlice<AgentWritesSlice> = (set, get) =
             sessions: state.sessions.map(s => (cleared.has(s.id) ? { ...s, status: 'idle' as SessionStatus } : s)),
         }))
         recompute()
+    },
+
+    // « Clear the error » of a coworker: only its conversations in error, the rest still waits on someone.
+    clearAgentErrors: agentId => {
+        const failed = get().sessions.filter(s => s.agentId === agentId && s.status === 'error')
+        if (failed.length > 0) get().markSessionsHandled(failed.map(s => s.id), ERROR_STATUS)
     },
 })

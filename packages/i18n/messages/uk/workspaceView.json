@@ -18,7 +18,8 @@
         "allConversations": "Усі розмови",
         "card": "Картка колеги",
         "pin": "Закріпити вгорі",
-        "unpin": "Відкріпити"
+        "unpin": "Відкріпити",
+        "clearError": "Прибрати помилку"
     },
     "chat": {
         "allConversations": "Усі розмови",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, isQuietCompletion, isSilentRoutineEnd, limitResumesAt, scriptRoutineSlugOf, storedKind, type StoredNotification } from './inbound'
+import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isQuietCompletion, isSilentRoutineEnd, limitResumesAt, scriptRoutineSlugOf, storedKind, type StoredNotification } from './inbound'
 import type { NotificationPayload } from '@/lib/engine/types'
 
 const BASE = {
@@ -58,6 +58,20 @@ describe('completionStatus', () => {
 
     it('keeps a run paused on its plan out of the errors', () => {
         expect(completionStatus(stored({ event: 'agent.message.completed', kind: 'error', metadata: { status: 'paused', resumesAt: '2026-12-04T16:40:00.000Z' } }))).toBe('idle')
+    })
+})
+
+describe('endsWell', () => {
+    it('reads a run that went to its end without failing', () => {
+        expect(endsWell(stored({ event: 'agent.message.completed', kind: 'done' }))).toBe(true)
+        expect(endsWell(stored({ event: 'agent.schedule.completed', kind: 'done', metadata: { status: 'done' } }))).toBe(true)
+    })
+
+    it('reads no failure, no stop, no pause on the plan and no notification as one', () => {
+        expect(endsWell(stored({ event: 'agent.message.completed', kind: 'error' }))).toBe(false)
+        expect(endsWell(stored({ event: 'agent.message.completed', kind: 'done', metadata: { status: 'cancelled' } }))).toBe(false)
+        expect(endsWell(stored({ event: 'agent.message.completed', kind: 'error', metadata: { status: 'paused', resumesAt: '2026-12-04T16:40:00.000Z' } }))).toBe(false)
+        expect(endsWell(stored({ event: 'agent.notification', kind: 'done' }))).toBe(false)
     })
 })
 

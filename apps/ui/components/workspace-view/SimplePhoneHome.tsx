@@ -92,6 +92,7 @@ export function SimplePhoneHome() {
         },
         onMoveToBox: spaceId => useBoardStore.getState().moveAgentToBox(agentId, spaceId, viewer),
         onDelete: () => setDeleteAgentId(agentId),
+        onClearError: () => useBoardStore.getState().clearAgentErrors(agentId),
         pin: { pinned: pins.includes(agentId), onToggle: () => changePins(togglePin(pins, agentId)) },
     })
 

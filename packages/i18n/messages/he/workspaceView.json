@@ -18,7 +18,8 @@
         "allConversations": "כל השיחות",
         "card": "כרטיס העמית",
         "pin": "להצמיד למעלה",
-        "unpin": "לבטל הצמדה"
+        "unpin": "לבטל הצמדה",
+        "clearError": "ניקוי השגיאה"
     },
     "chat": {
         "allConversations": "כל השיחות",

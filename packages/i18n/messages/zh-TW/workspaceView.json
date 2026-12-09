@@ -18,7 +18,8 @@
         "allConversations": "所有對話",
         "card": "同事卡片",
         "pin": "置頂",
-        "unpin": "取消置頂"
+        "unpin": "取消置頂",
+        "clearError": "清除錯誤"
     },
     "chat": {
         "allConversations": "所有對話",

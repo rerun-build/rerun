@@ -16,7 +16,7 @@ import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanManageAgent, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
 import type { IsoAgent } from '@/lib/board/types'
-import { ArrowRightIcon, CopyPlusIcon, EllipsisIcon, Library, MessageCircle, MessageCircleQuestionIcon, PanelRightIcon, PlusIcon, StarIcon, Trash2Icon, TriangleAlertIcon } from '@/lib/icons'
+import { ArrowRightIcon, CheckCheckIcon, CopyPlusIcon, EllipsisIcon, Library, MessageCircle, MessageCircleQuestionIcon, PanelRightIcon, PlusIcon, StarIcon, Trash2Icon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
@@ -35,6 +35,8 @@ export type CoworkerTileActions = {
     onDelete?: () => void
     // On the phone's list, where a coworker is pinned to the top.
     pin?: { pinned: boolean; onToggle: () => void }
+    // Puts its conversations in error aside, offered while it shows one.
+    onClearError?: () => void
 }
 
 type CoworkerTileProps = {
@@ -191,6 +193,12 @@ function TileItems({ agent, actions, kit: { Item, Separator, Sub, SubTrigger, Su
                 <Item onSelect={actions.onOpenCard} className="gap-2 whitespace-nowrap">
                     <PanelRightIcon className="size-4" />
                     {t('card')}
+                </Item>
+            )}
+            {actions.onClearError && agent.status === 'error' && !agent.disabledAt && (
+                <Item onSelect={actions.onClearError} className="gap-2 whitespace-nowrap">
+                    <CheckCheckIcon className="size-4" />
+                    {t('clearError')}
                 </Item>
             )}
             {actions.pin && (

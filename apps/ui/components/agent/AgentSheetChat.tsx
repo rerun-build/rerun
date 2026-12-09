@@ -6,7 +6,9 @@ import type { MentionAgent, MentionPeople } from '@/components/chat/MentionAutoc
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useMentionMembers } from '@/hooks/useMentionMembers'
+import { usePageAttention } from '@/hooks/usePageAttention'
 import { NEW_THREAD_TITLE } from '@/hooks/useSessionTabs'
+import { ERROR_STATUS } from '@/lib/board/attention'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { createClient } from '@/supabase/client'
@@ -20,6 +22,8 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 type AgentSheetChatProps = {
     uid: string
     active: boolean
+    // Active and in front of the person: a coworker's panel stays mounted, hidden, once another is opened.
+    onScreen: boolean
     agentId: string
     sessionId: string | null
     sessionPending?: boolean
@@ -40,7 +44,7 @@ type AgentSheetChatProps = {
     aboveComposer?: ReactNode
 }
 
-export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, onOpenThread, aboveComposer }: AgentSheetChatProps) {
+export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, onOpenThread, aboveComposer }: AgentSheetChatProps) {
     const t = useTranslations('agent')
     const boardAgents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
@@ -96,6 +100,13 @@ export function AgentSheetChat({ uid, active, agentId, sessionId, sessionPending
     const sessionWorking = useBoardStore(s => s.sessions.some(entry => entry.id === sessionId && entry.status === 'working'))
     const alertPending = useBoardStore(s => s.sessions.some(entry => entry.id === sessionId && entry.status === 'awaiting_ack'))
     const sessionIdle = useBoardStore(s => s.sessions.some(entry => entry.id === sessionId && entry.status === 'idle'))
+    const errorPending = useBoardStore(s => s.sessions.some(entry => entry.id === sessionId && entry.status === 'error'))
+    // The chat replays the error of the run that failed: once someone has it in front of them, the coworker's mark has said what it had to (RER-884).
+    const pageFocused = usePageAttention() === 'focused'
+    const seen = onScreen && pageFocused
+    useEffect(() => {
+        if (seen && errorPending && sessionId) useBoardStore.getState().markSessionsHandled([sessionId], ERROR_STATUS)
+    }, [seen, errorPending, sessionId])
 
     const body = useMemo(() => ({ source: 'builder' as const, ...(kind === 'general' && { kind }) }), [kind])
     const agentName = boardAgents.find(a => a.id === agentId)?.name ?? t('panelsShared.yourCoworker')

@@ -344,6 +344,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                         <AgentSheetChat
                             uid={tab.uid}
                             active={active}
+                            onScreen={active && selected}
                             agentId={agentId}
                             sessionId={tab.id}
                             sessionPending={isGeneralTab(tab) && !tab.id && !generalLookedUp}

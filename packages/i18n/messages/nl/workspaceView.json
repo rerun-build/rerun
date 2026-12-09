@@ -18,7 +18,8 @@
         "allConversations": "Alle gesprekken",
         "card": "Coworker-kaart",
         "pin": "Bovenaan vastzetten",
-        "unpin": "Losmaken"
+        "unpin": "Losmaken",
+        "clearError": "Fout wissen"
     },
     "chat": {
         "allConversations": "Alle gesprekken",

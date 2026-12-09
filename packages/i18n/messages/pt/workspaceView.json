@@ -18,7 +18,8 @@
         "allConversations": "Todas as conversas",
         "card": "Ficha do coworker",
         "pin": "Fixar no topo",
-        "unpin": "Desafixar"
+        "unpin": "Desafixar",
+        "clearError": "Limpar o erro"
     },
     "chat": {
         "allConversations": "Todas as conversas",

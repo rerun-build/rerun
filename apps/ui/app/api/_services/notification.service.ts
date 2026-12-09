@@ -15,7 +15,7 @@ import { suppressesErrorEmail } from '@/lib/notifications/budget-notice'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { ALERT_STATE_OF_KIND, awaitedApp, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
 import { incidentKeyFor, resolvedIncidentKeysFor } from '@/lib/notifications/incidents'
-import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
+import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isCancelled, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { isPresent } from '@/lib/notifications/presence'
 import { emailReasonSentence } from '@/lib/notifications/reason-copy'
@@ -251,10 +251,6 @@ export async function liftLimitPause(workspaceId: number, engineAgentId: string,
     if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
 }
 
-function isCancelled(notification: StoredNotification): boolean {
-    return (notification.metadata as { status?: unknown } | null)?.status === 'cancelled'
-}
-
 async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: string; kind: AgentKind } | null, notification: StoredNotification): Promise<void> {
     const status = completionStatus(notification)
     const agentId = agent?.id
@@ -273,9 +269,19 @@ async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: stri
         // Postgres does not fail an UPDATE that matches nothing, so an unmirrored session would
         // silently keep whatever status it ends up with.
         else if (count === 0 && status !== 'idle') console.warn('[notification] no session row for', { agentId, engineSessionId: notification.sessionId, status })
+        if (agent.kind !== 'foreman' && endsWell(notification)) await releaseEarlierErrors(supabase, agentId)
     } catch (err) {
         console.error('[notification] failed to update session status', err)
     }
+}
+
+// An error says how a coworker is doing only while it is the last thing it did, as the Chief of Staff
+// reads it (teamMemberStatus): a run that ended well puts its conversations in error behind it, which
+// would otherwise stay red until someone opened each of them (RER-884). The Chief of Staff keeps its
+// own: each conversation of its is one member's, and another member's run says nothing about it.
+async function releaseEarlierErrors(supabase: ServiceRoleClient, agentId: string): Promise<void> {
+    const { error } = await supabase.from('sessions').update<SessionUpdate>({ status: 'idle' }).eq('agent_id', agentId).eq('status', 'error')
+    if (error) console.error('[notification] failed to release the earlier errors', error)
 }
 
 // A schedule or a trigger opens its session under the routine's name, and every run of it would

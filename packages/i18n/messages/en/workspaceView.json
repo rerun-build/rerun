@@ -54,7 +54,8 @@
         "allConversations": "All conversations",
         "card": "Coworker card",
         "pin": "Pin to top",
-        "unpin": "Unpin"
+        "unpin": "Unpin",
+        "clearError": "Clear the error"
     },
     "chat": {
         "allConversations": "All conversations",

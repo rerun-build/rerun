@@ -18,7 +18,8 @@
         "allConversations": "Tüm konuşmalar",
         "card": "Coworker kartı",
         "pin": "Başa sabitle",
-        "unpin": "Sabitlemeyi kaldır"
+        "unpin": "Sabitlemeyi kaldır",
+        "clearError": "Hatayı temizle"
     },
     "chat": {
         "allConversations": "Tüm konuşmalar",

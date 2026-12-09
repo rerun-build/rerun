@@ -18,7 +18,8 @@
         "allConversations": "كل المحادثات",
         "card": "بطاقة الزميل",
         "pin": "تثبيت في الأعلى",
-        "unpin": "إلغاء التثبيت"
+        "unpin": "إلغاء التثبيت",
+        "clearError": "مسح الخطأ"
     },
     "chat": {
         "allConversations": "كل المحادثات",

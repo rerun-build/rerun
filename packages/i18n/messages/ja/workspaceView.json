@@ -18,7 +18,8 @@
         "allConversations": "すべての会話",
         "card": "コワーカーのカード",
         "pin": "上部に固定",
-        "unpin": "固定を解除"
+        "unpin": "固定を解除",
+        "clearError": "エラーを消去"
     },
     "chat": {
         "allConversations": "すべての会話",

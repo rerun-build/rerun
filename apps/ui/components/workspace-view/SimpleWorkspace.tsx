@@ -153,6 +153,7 @@ export function SimpleWorkspace() {
             },
             onMoveToBox: spaceId => useBoardStore.getState().moveAgentToBox(agentId, spaceId, viewer),
             onDelete: () => setDeleteAgentId(agentId),
+            onClearError: () => useBoardStore.getState().clearAgentErrors(agentId),
             ...(canSaveAsTemplate ? { onSaveAsTemplate: () => setTemplateAgentId(agentId) } : {}),
         }),
         [openCoworker, viewer, canSaveAsTemplate]
