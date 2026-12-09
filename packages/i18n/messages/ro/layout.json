@@ -16,7 +16,8 @@
         "shortcuts": "Scurtături",
         "installApp": "Instalați aplicația",
         "desktopApp": "Descărcați aplicația desktop",
-        "hireExpert": "Angajați un expert"
+        "hireExpert": "Angajați un expert",
+        "mobileApp": "Descărcați aplicația mobilă"
     },
     "power": {
         "menuItem": "Reporniți mașina",
@@ -287,5 +288,13 @@
         "summary": "<strong>Mașină saturată timp de {duration}</strong><extra> în ultimele 24 de ore{count, plural, =0 {} one { · # sarcină eșuată} few { · # sarcini eșuate} other { · # de sarcini eșuate}}</extra>",
         "action": "Treceți la {size}",
         "dismiss": "Închideți"
+    },
+    "mobileApp": {
+        "title": "Descărcați aplicația mobilă",
+        "description": "Coworkerii dvs., pe telefon",
+        "scan": "Scanați cu camera telefonului",
+        "qrLabel": "Cod QR pentru descărcarea aplicației mobile",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

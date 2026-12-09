@@ -16,7 +16,8 @@
         "shortcuts": "快捷键",
         "installApp": "安装应用",
         "desktopApp": "获取桌面应用",
-        "hireExpert": "聘请专家"
+        "hireExpert": "聘请专家",
+        "mobileApp": "获取移动应用"
     },
     "power": {
         "menuItem": "重启机器",
@@ -287,5 +288,13 @@
         "summary": "<strong>机器累计饱和 {duration}</strong><extra>（近 24 小时）{count, plural, =0 {} other { · # 个任务失败}}</extra>",
         "action": "切换到{size}",
         "dismiss": "关闭"
+    },
+    "mobileApp": {
+        "title": "获取移动应用",
+        "description": "您的同事，就在手机上",
+        "scan": "用手机相机扫描",
+        "qrLabel": "下载移动应用的二维码",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

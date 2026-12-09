@@ -16,7 +16,8 @@
         "shortcuts": "ショートカット",
         "installApp": "アプリをインストール",
         "desktopApp": "デスクトップアプリを入手",
-        "hireExpert": "エキスパートに依頼"
+        "hireExpert": "エキスパートに依頼",
+        "mobileApp": "モバイルアプリを入手"
     },
     "power": {
         "menuItem": "マシンを再起動",
@@ -287,5 +288,13 @@
         "summary": "<strong>マシン飽和 {duration}</strong><extra>（過去24時間）{count, plural, =0 {} other { · #件のタスクが失敗}}</extra>",
         "action": "{size}に切り替え",
         "dismiss": "閉じる"
+    },
+    "mobileApp": {
+        "title": "モバイルアプリを入手",
+        "description": "あなたのコワーカーを、スマホで",
+        "scan": "スマホのカメラでスキャン",
+        "qrLabel": "モバイルアプリをダウンロードする QR コード",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

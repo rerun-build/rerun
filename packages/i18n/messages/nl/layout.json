@@ -16,7 +16,8 @@
         "shortcuts": "Sneltoetsen",
         "installApp": "App installeren",
         "desktopApp": "Desktop-app downloaden",
-        "hireExpert": "Een expert inhuren"
+        "hireExpert": "Een expert inhuren",
+        "mobileApp": "Mobiele app downloaden"
     },
     "power": {
         "menuItem": "Machine herstarten",
@@ -287,5 +288,13 @@
         "summary": "<strong>Machine {duration} overbelast</strong><extra> in de afgelopen 24 uur{count, plural, =0 {} one { · # taak mislukt} other { · # taken mislukt}}</extra>",
         "action": "Overstappen naar {size}",
         "dismiss": "Sluiten"
+    },
+    "mobileApp": {
+        "title": "Mobiele app downloaden",
+        "description": "Je coworkers op je telefoon",
+        "scan": "Scan met de camera van je telefoon",
+        "qrLabel": "QR-code om de mobiele app te downloaden",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

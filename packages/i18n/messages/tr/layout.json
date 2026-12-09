@@ -16,7 +16,8 @@
         "shortcuts": "Kısayollar",
         "installApp": "Uygulamayı yükle",
         "desktopApp": "Masaüstü uygulamasını edinin",
-        "hireExpert": "Uzman tut"
+        "hireExpert": "Uzman tut",
+        "mobileApp": "Mobil uygulamayı edinin"
     },
     "power": {
         "menuItem": "Makineyi yeniden başlat",
@@ -287,5 +288,13 @@
         "summary": "<strong>Makine {duration} boyunca aşırı yüklü kaldı</strong><extra> (son 24 saat){count, plural, =0 {} one { · # görev başarısız oldu} other { · # görev başarısız oldu}}</extra>",
         "action": "{size} boyutuna geçin",
         "dismiss": "Kapat"
+    },
+    "mobileApp": {
+        "title": "Mobil uygulamayı edinin",
+        "description": "Coworker'larınız telefonunuzda",
+        "scan": "Telefonunuzun kamerasıyla tarayın",
+        "qrLabel": "Mobil uygulamayı indirmek için QR kodu",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

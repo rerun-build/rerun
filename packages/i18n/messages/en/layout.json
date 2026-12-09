@@ -3,6 +3,8 @@
         "theme": "Row of the workspace menu holding the light/dark/system theme switch.",
         "language": "Row of the workspace menu opening the list of languages the app can speak.",
         "signIn": "Button for an anonymous visitor to sign in.",
+        "mobileApp.appStore": "Button opening the app's page on Apple's store: the store's own name, usually left as is.",
+        "mobileApp.playStore": "Button opening the app's page on Google's store: the store's own name, usually left as is.",
         "power.menuItem": "Admin menu item: restart the machine (server) the workspace runs on.",
         "paused.savedUntil": "{date} is a short date (\"Nov 12\").",
         "sandboxArchived.savedUntil": "{date} is a short date (\"Nov 12\").",
@@ -68,7 +70,8 @@
         "shortcuts": "Shortcuts",
         "installApp": "Install app",
         "desktopApp": "Get the desktop app",
-        "hireExpert": "Hire an expert"
+        "hireExpert": "Hire an expert",
+        "mobileApp": "Get the mobile app"
     },
     "power": {
         "menuItem": "Restart machine",
@@ -339,5 +342,13 @@
         "summary": "<strong>Machine full {duration}</strong><extra> in the last 24 h{count, plural, =0 {} one { · # task failed} other { · # tasks failed}}</extra>",
         "action": "Switch to {size}",
         "dismiss": "Dismiss"
+    },
+    "mobileApp": {
+        "title": "Get the mobile app",
+        "description": "Your coworkers, on your phone",
+        "scan": "Scan with your phone's camera",
+        "qrLabel": "QR code to download the mobile app",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

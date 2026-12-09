@@ -16,7 +16,8 @@
         "shortcuts": "الاختصارات",
         "installApp": "تثبيت التطبيق",
         "desktopApp": "احصل على تطبيق سطح المكتب",
-        "hireExpert": "استعن بخبير"
+        "hireExpert": "استعن بخبير",
+        "mobileApp": "احصل على تطبيق الجوال"
     },
     "power": {
         "menuItem": "إعادة تشغيل الجهاز",
@@ -287,5 +288,13 @@
         "summary": "<strong>الجهاز مُثقل لمدة {duration}</strong><extra> خلال آخر 24 ساعة{count, plural, =0 {} zero {} one { · فشلت مهمة واحدة} two { · فشلت مهمتان} few { · فشلت # مهام} many { · فشلت # مهمة} other { · فشلت # مهمة}}</extra>",
         "action": "انتقل إلى {size}",
         "dismiss": "إغلاق"
+    },
+    "mobileApp": {
+        "title": "احصل على تطبيق الجوال",
+        "description": "زملاؤك، على هاتفك",
+        "scan": "امسحه بكاميرا هاتفك",
+        "qrLabel": "رمز QR لتنزيل تطبيق الجوال",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

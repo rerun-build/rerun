@@ -16,7 +16,8 @@
         "shortcuts": "Atajos",
         "installApp": "Instalar app",
         "desktopApp": "Descargar la app de escritorio",
-        "hireExpert": "Contratar a un experto"
+        "hireExpert": "Contratar a un experto",
+        "mobileApp": "Descargar la app móvil"
     },
     "power": {
         "menuItem": "Reiniciar máquina",
@@ -287,5 +288,13 @@
         "summary": "<strong>Máquina saturada durante {duration}</strong><extra> en las últimas 24 h{count, plural, =0 {} one { · # tarea falló} other { · # tareas fallaron}}</extra>",
         "action": "Cambiar a {size}",
         "dismiss": "Cerrar"
+    },
+    "mobileApp": {
+        "title": "Descargar la app móvil",
+        "description": "Tus coworkers, en tu teléfono",
+        "scan": "Escanéalo con la cámara de tu teléfono",
+        "qrLabel": "Código QR para descargar la app móvil",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

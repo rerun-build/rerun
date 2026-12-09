@@ -16,7 +16,8 @@
         "shortcuts": "Tastenkürzel",
         "installApp": "App installieren",
         "desktopApp": "Desktop-App herunterladen",
-        "hireExpert": "Experten buchen"
+        "hireExpert": "Experten buchen",
+        "mobileApp": "Mobile App herunterladen"
     },
     "power": {
         "menuItem": "Maschine neu starten",
@@ -287,5 +288,13 @@
         "summary": "<strong>Maschine {duration} lang überlastet</strong><extra> (letzte 24 Std.){count, plural, =0 {} one { · # Aufgabe fehlgeschlagen} other { · # Aufgaben fehlgeschlagen}}</extra>",
         "action": "Auf {size} wechseln",
         "dismiss": "Ausblenden"
+    },
+    "mobileApp": {
+        "title": "Mobile App herunterladen",
+        "description": "Deine Coworker auf deinem Handy",
+        "scan": "Mit der Kamera deines Handys scannen",
+        "qrLabel": "QR-Code zum Herunterladen der mobilen App",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

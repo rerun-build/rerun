@@ -16,7 +16,8 @@
         "shortcuts": "Atalhos",
         "installApp": "Instalar o app",
         "desktopApp": "Baixar o app para desktop",
-        "hireExpert": "Contratar um expert"
+        "hireExpert": "Contratar um expert",
+        "mobileApp": "Baixar o app para celular"
     },
     "power": {
         "menuItem": "Reiniciar a máquina",
@@ -287,5 +288,13 @@
         "summary": "<strong>Máquina saturada por {duration}</strong><extra> nas últimas 24 h{count, plural, =0 {} one { · # tarefa falhou} other { · # tarefas falharam}}</extra>",
         "action": "Mudar para {size}",
         "dismiss": "Fechar"
+    },
+    "mobileApp": {
+        "title": "Baixar o app para celular",
+        "description": "Seus coworkers, no seu celular",
+        "scan": "Escaneie com a câmera do celular",
+        "qrLabel": "QR code para baixar o app para celular",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

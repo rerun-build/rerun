@@ -16,7 +16,8 @@
         "shortcuts": "Phím tắt",
         "installApp": "Cài đặt ứng dụng",
         "desktopApp": "Tải ứng dụng máy tính",
-        "hireExpert": "Thuê chuyên gia"
+        "hireExpert": "Thuê chuyên gia",
+        "mobileApp": "Tải ứng dụng di động"
     },
     "power": {
         "menuItem": "Khởi động lại máy",
@@ -287,5 +288,13 @@
         "summary": "<strong>Máy chủ đầy tải {duration}</strong><extra> trong 24 giờ qua{count, plural, =0 {} other { · # tác vụ thất bại}}</extra>",
         "action": "Chuyển sang {size}",
         "dismiss": "Đóng"
+    },
+    "mobileApp": {
+        "title": "Tải ứng dụng di động",
+        "description": "Coworker của bạn, ngay trên điện thoại",
+        "scan": "Quét bằng camera điện thoại",
+        "qrLabel": "Mã QR để tải ứng dụng di động",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

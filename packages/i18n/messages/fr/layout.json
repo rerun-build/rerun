@@ -16,7 +16,8 @@
         "shortcuts": "Raccourcis",
         "installApp": "Installer l'app",
         "desktopApp": "Télécharger l’app de bureau",
-        "hireExpert": "Engager un expert"
+        "hireExpert": "Engager un expert",
+        "mobileApp": "Télécharger l’app mobile"
     },
     "power": {
         "menuItem": "Redémarrer la machine",
@@ -287,5 +288,13 @@
         "summary": "<strong>Machine saturée pendant {duration}</strong><extra> sur les dernières 24 h{count, plural, =0 {} one { · # tâche a échoué} other { · # tâches ont échoué}}</extra>",
         "action": "Passer à la taille {size}",
         "dismiss": "Fermer"
+    },
+    "mobileApp": {
+        "title": "Télécharger l’app mobile",
+        "description": "Vos coworkers, sur votre téléphone",
+        "scan": "Scannez avec l’appareil photo de votre téléphone",
+        "qrLabel": "QR code pour télécharger l’app mobile",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }

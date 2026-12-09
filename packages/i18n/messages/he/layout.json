@@ -16,7 +16,8 @@
         "shortcuts": "קיצורי מקלדת",
         "installApp": "להתקין את האפליקציה",
         "desktopApp": "להוריד את אפליקציית המחשב",
-        "hireExpert": "לשכור מומחה"
+        "hireExpert": "לשכור מומחה",
+        "mobileApp": "להוריד את האפליקציה לנייד"
     },
     "power": {
         "menuItem": "להפעיל מחדש את המכונה",
@@ -287,5 +288,13 @@
         "summary": "<strong>המכונה עמוסה מדי במשך {duration}</strong><extra> ב-24 השעות האחרונות{count, plural, =0 {} one { · משימה אחת נכשלה} two { · שתי משימות נכשלו} other { · # משימות נכשלו}}</extra>",
         "action": "לעבור למכונה {size}",
         "dismiss": "לסגור"
+    },
+    "mobileApp": {
+        "title": "להוריד את האפליקציה לנייד",
+        "description": "העמיתים שלך, בטלפון שלך",
+        "scan": "לסרוק במצלמה של הטלפון",
+        "qrLabel": "קוד QR להורדת האפליקציה לנייד",
+        "appStore": "App Store",
+        "playStore": "Google Play"
     }
 }
