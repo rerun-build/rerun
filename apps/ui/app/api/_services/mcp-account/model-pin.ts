@@ -1,9 +1,10 @@
-import { effortFor, providerSchema, verbositySchema, type ReasoningEffort } from '@rerun/contracts'
+import { boxDefaultModelSchema, effortFor, MAX_BOX_BACKUPS, providerSchema, RERUN_CONNECTION_ID, verbositySchema, type ReasoningEffort } from '@rerun/contracts'
+import { z } from 'zod'
 
-import { getAgent as engineGetAgent, supportsAutomationEffort } from '@/lib/engine/client'
-import type { BoxConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineConnection } from '@/lib/engine/types'
+import { getAgent as engineGetAgent, supportsAgentBackups, supportsAutomationEffort } from '@/lib/engine/client'
+import type { BoxBackupModels, BoxConnection, BoxConnectionsList, BoxDefault, EngineAgentConfigPatch, EngineAgentDetail, EngineConnection } from '@/lib/engine/types'
 import { asBooleanRecord, asString } from '@/lib/mcp/args'
-import { checkEffort, parseEffort, readEffort, readModelPin, type EffortTarget, type ModelPin } from '@/lib/mcp/model-pin'
+import { checkEffort, connectionModels, describeConnections, parseEffort, readEffort, readModelPin, servedModel, type EffortTarget, type ModelPin } from '@/lib/mcp/model-pin'
 
 import { getWorkspaceConnection, NoEngineError } from '../workspace-engine.service'
 import type { AccountToolContext } from './context'
@@ -96,6 +97,55 @@ export function projectRunsOn(detail: EngineAgentDetail, connections: BoxConnect
         effort: effortFor(provider, model, model === detail.config.model ? detail.config.effort : null),
         followsWorkspaceDefault: detail.config.model === null,
     }
+}
+
+const backupChainSchema = z.array(boxDefaultModelSchema).max(MAX_BOX_BACKUPS)
+
+// A chain of backups as a tool passes it: the connection ids of list_ai_connections with a model each,
+// in order. The engine checks each pair against its connections.
+export function readBackupChain(value: unknown, field = 'backups'): BoxDefault[] {
+    const parsed = backupChainSchema.safeParse(value)
+    if (!parsed.success) throw new Error(`${field} must be a list of up to ${MAX_BOX_BACKUPS} { connectionId, model } pairs from list_ai_connections, tried in that order.`)
+    return parsed.data
+}
+
+// `backups` of update_agent, read by presence: null follows the workspace chain again, [] keeps none.
+// Checked here with the engine's rules, before the call renames or moves anything.
+export async function readCoworkerBackups(conn: EngineConnection, args: Record<string, unknown>, listConnections: ListConnections): Promise<BoxDefault[] | null | undefined> {
+    if (!('backups' in args)) return undefined
+    if (!(await supportsAgentBackups(conn))) throw new Error('This workspace runs an engine too old to keep backup models per coworker: update it first, or set the workspace chain with set_backup_models.')
+    if (args.backups === null) return null
+    return checkedBackupChain(readBackupChain(args.backups), (await listConnections(conn)).connections)
+}
+
+function checkedBackupChain(chain: BoxDefault[], connections: BoxConnection[]): BoxDefault[] {
+    const seen = new Set<string>()
+    return chain.map(({ connectionId, model }) => {
+        if (connectionId === RERUN_CONNECTION_ID) throw new Error(`"${RERUN_CONNECTION_ID}" is never a backup: its credit is the workspace switch that comes after the chain.`)
+        const connection = connections.find(entry => entry.id === connectionId)
+        if (!connection) throw new Error(`Unknown AI connection "${connectionId}". This workspace has: ${describeConnections(connections)}.`)
+        const served = servedModel(connection, model)
+        if (!served) throw new Error(`Connection "${connection.name}" does not serve "${model}". It serves: ${connectionModels(connection).join(', ') || 'nothing'}.`)
+        const key = `${connectionId}\n${served}`
+        if (seen.has(key)) throw new Error(`${served} on "${connection.name}" is listed twice: each backup appears once.`)
+        seen.add(key)
+        return { connectionId, model: served }
+    })
+}
+
+function backupChainView(chain: readonly BoxDefault[], connections: BoxConnection[]) {
+    return chain.map(step => ({ connectionId: step.connectionId, connectionName: connections.find(connection => connection.id === step.connectionId)?.name ?? null, model: step.model }))
+}
+
+export function workspaceBackupsView(backups: BoxBackupModels, connections: BoxConnection[]) {
+    return { chain: backupChainView(backups.backups, connections), creditLastResort: backups.rerunCreditLastResort }
+}
+
+// The chain the coworker's runs really move along once their subscription is out: its own, or the
+// workspace's it follows. The Rerun credit is the workspace's switch either way.
+export function coworkerBackupsView(detail: EngineAgentDetail, list: BoxConnectionsList) {
+    const own = detail.config.backups
+    return { followsWorkspace: own === null, chain: backupChainView(own ?? list.backups.backups, list.connections), creditLastResort: list.backups.rerunCreditLastResort }
 }
 
 // The effort a scheduled task or a trigger keeps, checked against the model it will run: the one the

@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { CONVERSATION_TOOL_DEFS } from './conversation-tools'
 import { KNOWLEDGE_TOOL_DEFS, MAX_MEMORY_CHARS } from './knowledge-tools'
 import { LIBRARY_TOOL_DEFS } from './library-tools'
+import { COWORKER_BACKUPS_PROPERTY, MODEL_TOOL_DEFS } from './model-tools'
 import { PUBLISH_TOOL_DEFS } from './publish-tools'
 import { SHARE_TOOL_DEFS } from './share-tools'
 import { TEMPLATE_TOOL_DEFS } from './template-tools'
@@ -208,6 +209,7 @@ const AGENT_TOOL_DEFS = [
                 description: { type: 'string' },
                 soul: { type: 'string', description: 'Full replacement of the system prompt, in markdown. An empty soul is refused: leave it out to keep the current one.' },
                 ...MODEL_PIN_PROPERTIES,
+                ...COWORKER_BACKUPS_PROPERTY,
                 verbosity: { type: 'string', description: 'How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does.' },
                 tools: {
                     type: 'object',
@@ -245,25 +247,7 @@ const AGENT_TOOL_DEFS = [
             required: ['agentId'],
         },
     },
-    {
-        name: 'list_ai_connections',
-        description:
-            'The AI connections of the workspace, which is what every coworker runs on: the subscriptions (Claude, ChatGPT, Grok, OpenCode) and API keys plugged into it, plus the keyless Rerun one. For each: its `id`, the name the user gave it (often the account email), its provider, the models it serves, whether it is signed in, and whether it holds the workspace default. `default` is the connection and model every coworker that picked nothing runs on. Read this before changing what a coworker runs on, and whenever the user names a subscription or an account: the id is the only way to tell two accounts of the same provider apart. Connections are added and removed by the user, in AI providers.',
-        inputSchema: { type: 'object', properties: {} },
-    },
-    {
-        name: 'set_default_model',
-        description:
-            'Set the workspace default: the AI connection and model every coworker that picked no model of its own runs on, along with their scheduled tasks and triggers. It moves all of them at once, and with them which account is billed, so say which coworkers follow the default before calling it when the user asked about a few of them only. A coworker pinned to a model of its own is not touched: pass model null to update_agent to put it back on the default. The pair is checked the same way as on update_agent.',
-        inputSchema: {
-            type: 'object',
-            properties: {
-                connectionId: { type: 'string', description: 'The id of the connection, from list_ai_connections.' },
-                model: { type: 'string', description: 'A model that connection serves.' },
-            },
-            required: ['connectionId', 'model'],
-        },
-    },
+    ...MODEL_TOOL_DEFS,
     {
         name: 'delete_agent',
         description: 'Permanently delete a coworker, with its skills, scheduled tasks, memory and workspace files. Irreversible. Requires confirm: true.',

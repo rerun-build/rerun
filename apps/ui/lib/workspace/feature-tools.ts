@@ -36,6 +36,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
 
     list_ai_connections: feature('aiProviders'),
     set_default_model: feature('modelPicker'),
+    set_backup_models: feature('aiProviders'),
 
     invite_members: feature('inviteMembers'),
 
@@ -94,7 +95,7 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
 }
 
 // Choosing a model rides along a call that is otherwise allowed: creating a coworker, a routine.
-const MODEL_ARGS = ['model', 'connectionId', 'effort'] as const
+const MODEL_ARGS = ['model', 'connectionId', 'effort', 'backups'] as const
 const TOOLS_WITH_MODEL_ARGS = new Set(['create_agent', 'update_agent', 'upsert_schedule', 'upsert_trigger'])
 
 export function toolFeatureNeeds(tool: string, args: Record<string, unknown> = {}): FeatureNeed[] {
@@ -111,7 +112,8 @@ const CONFIG_FIELDS_OPEN_TO_ALL: ReadonlySet<string> = new Set(['paidDataAlwaysA
 export function agentConfigNeeds(patch: Record<string, unknown>): FeatureNeed[] {
     const fields = Object.keys(patch)
     const needs: FeatureNeed[] = []
-    if (fields.some(field => AGENT_MODEL_FIELDS.has(field))) needs.push(feature('modelPicker'))
+    // Its backup models are the model picker's too, but a coworker's own make-up: they also take `edits`.
+    if (fields.some(field => AGENT_MODEL_FIELDS.has(field) || field === 'backups')) needs.push(feature('modelPicker'))
     if (fields.some(field => !AGENT_MODEL_FIELDS.has(field) && !CONFIG_FIELDS_OPEN_TO_ALL.has(field))) needs.push(edits)
     return needs
 }

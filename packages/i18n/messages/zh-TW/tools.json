@@ -104,6 +104,7 @@
         "delete_agent": "刪除同事",
         "list_ai_connections": "列出 AI 供應商",
         "set_default_model": "設定預設模型",
+        "set_backup_models": "設定備用模型",
         "list_skills": "列出技能",
         "get_skill": "讀取技能",
         "upsert_skill": "寫入技能",

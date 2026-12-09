@@ -104,6 +104,7 @@
         "delete_agent": "Excluir coworker",
         "list_ai_connections": "Listar provedores de IA",
         "set_default_model": "Definir modelo padrão",
+        "set_backup_models": "Definir modelos de reserva",
         "list_skills": "Listar skills",
         "get_skill": "Ler skill",
         "upsert_skill": "Gravar skill",

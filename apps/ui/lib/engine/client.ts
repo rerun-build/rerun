@@ -13,6 +13,7 @@ export {
     supportsBrowserAllowedSites,
     supportsBrowserFreshSession,
     supportsBrowserKeepConsentBanners,
+    supportsAgentBackups,
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsDesktop,

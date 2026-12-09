@@ -130,6 +130,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     delete_agent: 'trash',
     list_ai_connections: 'list',
     set_default_model: 'pencil',
+    set_backup_models: 'pencil',
     list_skills: 'list',
     get_skill: 'book',
     upsert_skill: 'book',

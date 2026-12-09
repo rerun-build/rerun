@@ -104,6 +104,7 @@
         "delete_agent": "동료 삭제",
         "list_ai_connections": "AI 제공업체 목록",
         "set_default_model": "기본 모델 설정",
+        "set_backup_models": "백업 모델 설정",
         "list_skills": "스킬 목록",
         "get_skill": "스킬 읽기",
         "upsert_skill": "스킬 쓰기",

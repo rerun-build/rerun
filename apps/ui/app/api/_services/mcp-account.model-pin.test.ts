@@ -2,9 +2,10 @@ import type { ReasoningEffort } from '@rerun/contracts'
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxDefault, supportsAutomationEffort, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
+import { createSchedule, getAgent, getSchedule, listConnections, listSchedules, listSkills, listTriggers, patchAgent, setBoxBackups, setBoxDefault, supportsAgentBackups, supportsAutomationEffort, supportsScriptRoutines, updateSchedule, updateTrigger } from '@/lib/engine/client'
 import type { BoxConnection, EngineAgentDetail } from '@/lib/engine/types'
 
+import { renameAgent } from './agent.service'
 import { resolveAgentTarget } from './chat.service'
 import { dispatchAccountTool } from './mcp-account.service'
 import { listInstalledServices } from './services.service'
@@ -57,6 +58,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
                 { id: 'claude-clem', name: 'Claude Clem', provider: 'claude', models: ['claude-opus-5-5'], connected: true, isDefault: false },
                 { id: 'claude-rerun', name: 'Rerun (person@example.com)', provider: 'claude', models: ['claude-opus-5-5'], connected: true, isDefault: true },
             ],
+            backups: { chain: [], creditLastResort: false },
         })
     })
 
@@ -233,6 +235,82 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         await dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'upsert_trigger', { agentId: 'agent-own', slug: 'hook', connectionId: 'codex-clem', model: 'gpt-6-sol' })
 
         expect(updateTrigger).toHaveBeenCalledWith(CONN, 'engine-agent', 'hook', expect.objectContaining({ connectionId: 'codex-clem', provider: 'codex', model: 'gpt-6-sol' }))
+    })
+})
+
+describe('dispatchAccountTool, backup models', () => {
+    const WORKSPACE_CHAIN = { backups: [{ connectionId: 'codex-clem', model: 'gpt-6-sol' }], rerunCreditLastResort: true }
+    const OWN = [{ connectionId: 'claude-clem', model: 'claude-opus-5-5' }]
+    const withBackups = (backups: EngineAgentDetail['config']['backups']) =>
+        ({ ...onCodex(null), soul: '', install: '', config: { ...onCodex(null).config, name: 'dev', description: '', setup: { required: null, completedAt: null }, mcpServers: [], tools: {}, selfImprovement: {}, backups } }) as unknown as EngineAgentDetail
+
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: CONN, engineAgentId: 'engine-agent' })
+        vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: WORKSPACE_CHAIN })
+        vi.mocked(supportsAgentBackups).mockResolvedValue(true)
+        vi.mocked(listSkills).mockResolvedValue([])
+        vi.mocked(listSchedules).mockResolvedValue([])
+        vi.mocked(listTriggers).mockResolvedValue([])
+        vi.mocked(listInstalledServices).mockResolvedValue({ services: [] } as never)
+    })
+
+    it("reads the chain a coworker follows, its own or the workspace's", async () => {
+        vi.mocked(getAgent).mockResolvedValue(withBackups(null))
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'get_agent', { agentId: 'agent-own' })).resolves.toMatchObject({
+            backups: { followsWorkspace: true, chain: [{ connectionId: 'codex-clem', connectionName: 'Codex Clem', model: 'gpt-6-sol' }], creditLastResort: true },
+        })
+
+        vi.mocked(getAgent).mockResolvedValue(withBackups(OWN))
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'get_agent', { agentId: 'agent-own' })).resolves.toMatchObject({
+            backups: { followsWorkspace: false, chain: [{ connectionId: 'claude-clem', connectionName: 'Claude Clem', model: 'claude-opus-5-5' }] },
+        })
+    })
+
+    it('gives a coworker its own chain, and reports the chain it now follows', async () => {
+        vi.mocked(patchAgent).mockResolvedValue(withBackups(OWN))
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', backups: OWN })).resolves.toMatchObject({
+            updated: ['backups'],
+            backups: { followsWorkspace: false, chain: [{ connectionId: 'claude-clem', model: 'claude-opus-5-5' }], creditLastResort: true },
+        })
+        expect(patchAgent).toHaveBeenCalledWith(CONN, 'engine-agent', { backups: OWN })
+    })
+
+    it('puts a coworker back on the workspace chain with null', async () => {
+        vi.mocked(patchAgent).mockResolvedValue(withBackups(null))
+
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', backups: null })).resolves.toMatchObject({ backups: { followsWorkspace: true } })
+        expect(patchAgent).toHaveBeenCalledWith(CONN, 'engine-agent', { backups: null })
+    })
+
+    it('refuses a chain on an engine that would drop it, and a chain that is not a list of pairs, writing nothing', async () => {
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', backups: 'gpt-6-sol' })).rejects.toThrow(/connectionId, model/)
+        vi.mocked(supportsAgentBackups).mockResolvedValue(false)
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', backups: OWN })).rejects.toThrow(/too old/)
+        expect(patchAgent).not.toHaveBeenCalled()
+    })
+
+    it('refuses an unknown connection, a model it does not serve, the Rerun one and a pair listed twice, before renaming anything', async () => {
+        const call = (backups: unknown) => dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'update_agent', { agentId: 'agent-own', name: 'Dev', backups })
+        await expect(call([{ connectionId: 'nope', model: 'gpt-6-sol' }])).rejects.toThrow(/Unknown AI connection "nope"/)
+        await expect(call([{ connectionId: 'codex-clem', model: 'claude-opus-5-5' }])).rejects.toThrow(/does not serve "claude-opus-5-5"/)
+        await expect(call([{ connectionId: 'rerun', model: 'rerun' }])).rejects.toThrow(/never a backup/)
+        await expect(call([...OWN, ...OWN])).rejects.toThrow(/listed twice/)
+        expect(renameAgent).not.toHaveBeenCalled()
+        expect(patchAgent).not.toHaveBeenCalled()
+    })
+
+    it('sets the workspace chain and keeps the Rerun credit switch the call leaves out', async () => {
+        await expect(dispatchAccountTool(workspaceActor(WORKSPACE_ID), 'set_backup_models', { backups: OWN })).resolves.toHaveProperty('backups')
+        expect(setBoxBackups).toHaveBeenCalledWith(CONN, { backups: OWN, rerunCreditLastResort: true })
+    })
+
+    it('leaves the workspace chain to admins', async () => {
+        const member = { kind: 'user', userId: 'u', workspaceId: WORKSPACE_ID, role: 'member', boxScope: null, organizationStaff: false } as never
+        await expect(dispatchAccountTool(member, 'set_backup_models', { backups: OWN })).rejects.toThrow()
+        expect(setBoxBackups).not.toHaveBeenCalled()
     })
 })
 

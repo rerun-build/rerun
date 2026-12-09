@@ -112,6 +112,7 @@
         "delete_agent": "Delete Coworker",
         "list_ai_connections": "List AI Providers",
         "set_default_model": "Set Default Model",
+        "set_backup_models": "Set Backup Models",
         "list_skills": "List Skills",
         "get_skill": "Read Skill",
         "upsert_skill": "Write Skill",

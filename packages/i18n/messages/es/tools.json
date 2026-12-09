@@ -104,6 +104,7 @@
         "delete_agent": "Eliminar coworker",
         "list_ai_connections": "Listar proveedores de IA",
         "set_default_model": "Definir modelo predeterminado",
+        "set_backup_models": "Definir modelos de respaldo",
         "list_skills": "Listar skills",
         "get_skill": "Leer skill",
         "upsert_skill": "Escribir skill",

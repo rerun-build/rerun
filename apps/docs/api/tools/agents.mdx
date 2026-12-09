@@ -117,11 +117,13 @@ The full picture of one coworker in a single call. Read this before changing any
 
 <ParamField body="agentId" type="string" required />
 
-Returns the coworker identity (`id`, `handle`, `name`, `description`), its `soul` (the system prompt), its model settings (`provider`, `model`, `verbosity`, and `runsOn`: the connection it resolves to, the reasoning `effort` its conversations run at when they pick none (`null` for the provider's default), and whether it follows the workspace default), its enabled `tools` families, its `selfImprovement` flags, its `setup` answer with the install instructions behind it, its custom `mcpServers`, and summaries of its `skills`, `schedules`, `triggers` and `connectors` (the apps it declares).
+Returns the coworker identity (`id`, `handle`, `name`, `description`), its `soul` (the system prompt), its model settings (`provider`, `model`, `verbosity`, and `runsOn`: the connection it resolves to, the reasoning `effort` its conversations run at when they pick none (`null` for the provider's default), and whether it follows the workspace default), its `backups` (see below), its enabled `tools` families, its `selfImprovement` flags, its `setup` answer with the install instructions behind it, its custom `mcpServers`, and summaries of its `skills`, `schedules`, `triggers` and `connectors` (the apps it declares).
+
+`backups` is the chain of backup models its runs move along, in order, once the subscription they run on hits its usage limit: `{ followsWorkspace, chain, creditLastResort }`. `followsWorkspace` is `true` when the coworker has no chain of its own and `chain` is then the workspace's; each step is `{ connectionId, connectionName, model }`. `creditLastResort` says whether the Rerun credit comes after the chain: the workspace's switch, the same for every coworker.
 
 Skills and scheduled tasks are summarised here. Use [`get_skill`](/api/tools/skills) and [`list_schedules`](/api/tools/schedules) for their full text.
 
-When a part cannot be read, the call still answers: that part comes back empty and is named in `unavailable`, for example `["schedules"]`. For `runsOn` the provider and model are still there, only `connectionName` is lost. The field is absent when everything was read, so an empty list outside `unavailable` really is empty.
+When a part cannot be read, the call still answers: that part comes back empty and is named in `unavailable`, for example `["schedules"]`. For `runsOn` the provider and model are still there, only `connectionName` is lost, and `backups` is left out. The field is absent when everything was read, so an empty list outside `unavailable` really is empty.
 
 <Note>
   `get_agent` deliberately omits trigger URLs, because a trigger URL carries a secret. Use [`list_triggers`](/api/tools/triggers) to read them on purpose.
@@ -255,6 +257,10 @@ Updates a coworker. Every field is optional and only what you pass changes.
   How long the model thinks before it answers: `low`, `medium`, `high`, `xhigh`, `max` or `ultra`, or `null` for the provider's default. It goes with a model of the coworker's own: on a coworker that follows the workspace default, pass `model` with it. A level the model does not take is refused with the ones it does. Changing `model` without `effort` keeps the level already saved, brought down to the deepest one the new model takes.
 </ParamField>
 
+<ParamField body="backups" type="array | null">
+  The coworker's own backup models, used instead of the workspace chain: up to 5 `{ "connectionId", "model" }` pairs from [`list_ai_connections`](#list_ai_connections), tried in this order once the subscription it runs on hits its usage limit. Pass `[]` for no backup of its own, and `null` to follow the workspace chain again. The Rerun connection, a duplicate pair or a model the connection does not serve is refused with a 400, an unknown connection with a 404. The Rerun credit stays the workspace's last resort either way. A workspace whose machine is too old to keep a chain per coworker is refused until it is updated.
+</ParamField>
+
 <ParamField body="verbosity" type="string">
   How long its answers to the user are: `minimal`, `concise`, `normal` (the default) or `detailed`. It shapes the prose only, never how much work the coworker does.
 </ParamField>
@@ -287,13 +293,13 @@ Renaming moves the handle. It is re-derived from the new `name`, and every `@old
 
 The response lists the fields that were actually written in `updated`. A rename also returns the new `name` and `handle`, and a move returns the `spaceId` and the `position` the coworker landed on.
 
-When the call changed what the coworker runs on or its effort, the response also carries `runsOn`: the connection, provider, model and `effort` it now resolves to, and whether it follows the workspace default. Report that rather than what you asked for.
+When the call changed what the coworker runs on or its effort, the response also carries `runsOn`: the connection, provider, model and `effort` it now resolves to, and whether it follows the workspace default. Report that rather than what you asked for. When it changed `backups`, the response carries `backups`, the chain the coworker now follows, shaped as in [`get_agent`](#get_agent).
 
 ## list_ai_connections
 
 Lists the AI connections of the workspace, which is what every coworker runs on: the subscriptions and API keys plugged into it, plus the keyless Rerun one. No parameter.
 
-Each entry carries its `id`, the `name` the user gave it, its `provider`, the `models` it serves, whether it is `connected` and whether it holds the workspace default (`isDefault`). `default` is the connection and model every coworker that picked nothing runs on, as `{ connectionId, model, connectionName }`, or `null` when none is set.
+Each entry carries its `id`, the `name` the user gave it, its `provider`, the `models` it serves, whether it is `connected` and whether it holds the workspace default (`isDefault`). `default` is the connection and model every coworker that picked nothing runs on, as `{ connectionId, model, connectionName }`, or `null` when none is set. `backups` is the workspace chain, `{ chain, creditLastResort }`: the models every coworker without a chain of its own moves to, in order, once its subscription hits its usage limit, each as `{ connectionId, connectionName, model }`, then the Rerun credit when `creditLastResort` is `true`.
 
 Read it before changing what a coworker runs on: the id is the only way to tell two accounts of the same provider apart. Connections are added and removed in the app, under AI providers.
 
@@ -322,6 +328,26 @@ The pair is checked the same way as on `update_agent`: an unknown connection, on
 <Warning>
   It moves every coworker that follows the default at once, and with them which account is billed. A coworker pinned to a model of its own is not touched: pass `model: null` to `update_agent` to put it back on the default.
 </Warning>
+
+## set_backup_models
+
+Sets the workspace chain of backup models: where a run goes, in this order, once the subscription it runs on hits its usage limit, for every coworker that has no chain of its own. A coworker with one keeps it: [`get_agent`](#get_agent) says which do, and [`update_agent`](#update_agent) with `backups` sets or clears one.
+
+Only an admin can call it. A key whose creator is no longer an admin is refused with "Only an admin can change the backup models of the workspace."
+
+<ParamField body="backups" type="array" required>
+  The whole chain, in its new order: up to 5 `{ "connectionId", "model" }` pairs from `list_ai_connections`. `[]` leaves the workspace without backups. The Rerun connection, a duplicate pair or a model the connection does not serve is refused, and so is an unknown connection.
+</ParamField>
+
+<ParamField body="creditLastResort" type="boolean">
+  Whether the Rerun credit is spent once every backup is out. Left out, it stays as it is.
+</ParamField>
+
+```json Response
+{
+  "backups": { "chain": [{ "connectionId": "…", "connectionName": "me@example.com", "model": "gpt-6-sol" }], "creditLastResort": false }
+}
+```
 
 ## delete_agent
 

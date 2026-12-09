@@ -104,6 +104,7 @@
         "delete_agent": "Coworker löschen",
         "list_ai_connections": "KI-Anbieter auflisten",
         "set_default_model": "Standardmodell festlegen",
+        "set_backup_models": "Ausweichmodelle festlegen",
         "list_skills": "Skills auflisten",
         "get_skill": "Skill lesen",
         "upsert_skill": "Skill schreiben",

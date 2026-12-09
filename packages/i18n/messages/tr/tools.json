@@ -104,6 +104,7 @@
         "delete_agent": "Coworker sil",
         "list_ai_connections": "AI sağlayıcılarını listele",
         "set_default_model": "Varsayılan modeli ayarla",
+        "set_backup_models": "Yedek modelleri ayarla",
         "list_skills": "Skill'leri listele",
         "get_skill": "Skill oku",
         "upsert_skill": "Skill yaz",

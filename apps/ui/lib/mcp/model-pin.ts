@@ -19,7 +19,7 @@ export function connectionModels(connection: BoxConnection): string[] {
 
 // The id as the connection spells it: a box written by an older build still lists a renamed model
 // under its former id, and that spelling is the one its runs resolve.
-function servedModel(connection: BoxConnection, model: string): string | undefined {
+export function servedModel(connection: BoxConnection, model: string): string | undefined {
     return connectionModels(connection).find(id => id === model || canonicalModelId(id, connection.provider) === canonicalModelId(model, connection.provider))
 }
 
@@ -27,7 +27,7 @@ function describeConnection(connection: BoxConnection): string {
     return `${connection.id} ("${connection.name}", ${connection.provider}${connection.connected ? '' : ', not signed in'})`
 }
 
-function describeConnections(connections: BoxConnection[]): string {
+export function describeConnections(connections: BoxConnection[]): string {
     return connections.length > 0 ? connections.map(describeConnection).join(', ') : 'none'
 }
 

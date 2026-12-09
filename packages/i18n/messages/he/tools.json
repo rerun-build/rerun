@@ -104,6 +104,7 @@
         "delete_agent": "מחיקת עמית",
         "list_ai_connections": "רשימת ספקי AI",
         "set_default_model": "הגדרת מודל ברירת מחדל",
+        "set_backup_models": "הגדרת מודלי גיבוי",
         "list_skills": "רשימת מיומנויות",
         "get_skill": "קריאת מיומנות",
         "upsert_skill": "כתיבת מיומנות",

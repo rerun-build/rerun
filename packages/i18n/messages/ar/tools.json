@@ -104,6 +104,7 @@
         "delete_agent": "حذف زميل",
         "list_ai_connections": "عرض مزوّدي الذكاء الاصطناعي",
         "set_default_model": "تعيين النموذج الافتراضي",
+        "set_backup_models": "تعيين النماذج الاحتياطية",
         "list_skills": "عرض المهارات",
         "get_skill": "قراءة مهارة",
         "upsert_skill": "كتابة مهارة",

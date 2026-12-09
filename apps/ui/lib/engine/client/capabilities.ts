@@ -1,5 +1,6 @@
 import {
     commonReasoningEffort,
+    ENGINE_CAPABILITY_AGENT_BACKUPS,
     ENGINE_CAPABILITY_AUTOMATION_EFFORT,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES,
@@ -111,6 +112,8 @@ const CAPABILITY_CHECKS = {
     supportsBrowserKeepConsentBanners: ENGINE_CAPABILITY_BROWSER_KEEP_CONSENT_BANNERS,
     // The coworker's browser may open each visit without cookies: an older box drops the setting without a word.
     supportsBrowserFreshSession: ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
+    // The coworker keeps a backup chain of its own: an older box drops it from the PATCH without a word.
+    supportsAgentBackups: ENGINE_CAPABILITY_AGENT_BACKUPS,
 } as const
 
 type CapabilityCheck = (conn: EngineConnection) => Promise<boolean>
@@ -153,6 +156,7 @@ export const {
     supportsBrowserAllowedSites,
     supportsBrowserKeepConsentBanners,
     supportsBrowserFreshSession,
+    supportsAgentBackups,
 } = capabilityChecks(CAPABILITY_CHECKS)
 
 // A box older than ENGINE_CAPABILITY_DEEP_EFFORT refuses an effort past `high`, in an agent's config as

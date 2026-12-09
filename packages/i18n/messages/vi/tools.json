@@ -104,6 +104,7 @@
         "delete_agent": "Xóa coworker",
         "list_ai_connections": "Liệt kê nhà cung cấp AI",
         "set_default_model": "Đặt model mặc định",
+        "set_backup_models": "Đặt model dự phòng",
         "list_skills": "Liệt kê skill",
         "get_skill": "Đọc skill",
         "upsert_skill": "Ghi skill",

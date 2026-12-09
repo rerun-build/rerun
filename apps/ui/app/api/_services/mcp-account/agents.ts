@@ -20,7 +20,7 @@ import { resolveAgentTarget } from '../chat.service'
 import { listInstalledServices } from '../services.service'
 import { readTeamStatus } from '../team-status.service'
 import { agentIdArgs, connectorView, listWorkspaceAgents, type AccountToolHandler } from './context'
-import { checkedModelPin, coworkerEffortTarget, namesModelPin, newAgentEffort, newAgentModelPin, projectRunsOn, readConfigPatch } from './model-pin'
+import { checkedModelPin, coworkerBackupsView, coworkerEffortTarget, namesModelPin, newAgentEffort, newAgentModelPin, projectRunsOn, readConfigPatch, readCoworkerBackups } from './model-pin'
 
 // Only the Boxes the caller manages are candidates: a coworker is created where it can be set up.
 async function resolveSpaceId(actor: Actor, requested?: string): Promise<string> {
@@ -144,9 +144,10 @@ export const agentTools: Record<string, AccountToolHandler> = {
         }
         const [detail, aiConnections, skills, schedules, triggers, connectors] = await Promise.all([
             engineGetAgent(conn, engineAgentId),
-            listConnections(conn)
-                .then(list => list.connections)
-                .catch(unreadable('runsOn')),
+            listConnections(conn).catch(() => {
+                unavailable.push('runsOn', 'backups')
+                return null
+            }),
             engineListSkills(conn, engineAgentId).catch(unreadable('skills')),
             engineListSchedules(conn, engineAgentId).catch(unreadable('schedules')),
             engineListTriggers(conn, engineAgentId).catch(unreadable('triggers')),
@@ -165,7 +166,8 @@ export const agentTools: Record<string, AccountToolHandler> = {
             // still has a provider and a model, they just come from the Box default.
             provider: detail.resolvedProvider ?? detail.config.provider,
             model: detail.resolvedModel ?? detail.config.model,
-            runsOn: projectRunsOn(detail, aiConnections),
+            runsOn: projectRunsOn(detail, aiConnections?.connections ?? []),
+            ...(aiConnections ? { backups: coworkerBackupsView(detail, aiConnections) } : {}),
             verbosity: detail.config.verbosity,
             tools: detail.config.tools,
             selfImprovement: detail.config.selfImprovement,
@@ -244,8 +246,10 @@ export const agentTools: Record<string, AccountToolHandler> = {
         const current = namesModelPin(args) || namesEffort ? await engineGetAgent(conn, engineAgentId) : null
         const checked = await checkedModelPin(conn, engineAgentId, args, listConnections, current)
         const effort = current ? readEffort(args, checked?.pin, coworkerEffortTarget(checked?.pin, current), current.config.model ? current.config.effort : null) : undefined
+        const backups = await readCoworkerBackups(conn, args, listConnections)
         const patch: EngineAgentConfigPatch & { soul?: string; install?: string } = readConfigPatch(args, checked?.pin)
         if (effort !== undefined) patch.effort = effort
+        if (backups !== undefined) patch.backups = backups
         if (description !== undefined) patch.description = description
         if (soul !== undefined) patch.soul = soul
         if (setup) {
@@ -285,6 +289,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
             ...(moved?.ok ? { spaceId: requestedSpaceId, position: moved.position } : {}),
             ...(identity ? { name: identity.name, handle: identity.handle } : {}),
             ...(patched && current ? { runsOn: projectRunsOn(patched, checked?.connections ?? (await listConnections(conn)).connections) } : {}),
+            ...(patched && backups !== undefined ? { backups: coworkerBackupsView(patched, await listConnections(conn)) } : {}),
         }
     },
 

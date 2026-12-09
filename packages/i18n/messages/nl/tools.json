@@ -104,6 +104,7 @@
         "delete_agent": "Coworker verwijderen",
         "list_ai_connections": "AI-providers tonen",
         "set_default_model": "Standaardmodel instellen",
+        "set_backup_models": "Reservemodellen instellen",
         "list_skills": "Skills tonen",
         "get_skill": "Skill lezen",
         "upsert_skill": "Skill schrijven",

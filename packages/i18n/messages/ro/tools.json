@@ -104,6 +104,7 @@
         "delete_agent": "Ștergere coworker",
         "list_ai_connections": "Listare furnizori AI",
         "set_default_model": "Setare model implicit",
+        "set_backup_models": "Setare modele de rezervă",
         "list_skills": "Listare skill-uri",
         "get_skill": "Citire skill",
         "upsert_skill": "Scriere skill",

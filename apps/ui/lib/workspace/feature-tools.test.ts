@@ -11,6 +11,11 @@ describe('toolFeatureNeeds', () => {
         expect(toolFeatureNeeds('update_agent', { name: 'x' })).toEqual([{ coworkerConfig: 'edit' }])
     })
 
+    it('asks the model choice of a chain of backups, not of a return to the workspace chain', () => {
+        expect(toolFeatureNeeds('update_agent', { backups: [{ connectionId: 'c', model: 'm' }] })).toEqual([{ coworkerConfig: 'edit' }, { feature: 'modelPicker' }])
+        expect(toolFeatureNeeds('update_agent', { backups: null })).toEqual([{ coworkerConfig: 'edit' }])
+    })
+
     it('reads a view of the make-up as enough to read it, not to change it', () => {
         const view = { ...FULL_ACCESS, coworkerConfig: 'view' as const }
         expect(toolAllowed(view, 'get_skill')).toBe(true)
@@ -35,6 +40,7 @@ describe('agentConfigNeeds', () => {
         expect(agentConfigNeeds({ connectionId: null, provider: null, model: null })).toEqual([{ feature: 'modelPicker' }])
         expect(agentConfigNeeds({ soul: 'x' })).toEqual([{ coworkerConfig: 'edit' }])
         expect(agentConfigNeeds({ model: 'x', verbosity: 'low' })).toEqual([{ feature: 'modelPicker' }, { coworkerConfig: 'edit' }])
+        expect(agentConfigNeeds({ backups: [] })).toEqual([{ feature: 'modelPicker' }, { coworkerConfig: 'edit' }])
     })
 
     it('leaves the card of a conversation its "always allow"', () => {
