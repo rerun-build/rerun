@@ -1,7 +1,7 @@
 import { mkdir, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { isAbsolute, join, resolve } from 'node:path'
-import { REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
+import { asksForSudo, REMOTE_METHOD_CAPABILITY, REMOTE_METHODS, type RemoteCapability, type RemoteFacts, type RemoteMethod, type RemoteRequestFrame, type RemoteScreenEndReason } from '@rerun/contracts'
 import type { ActivityEntry, WorkerLink, WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../shared/remote-worker'
 import { ActivityLog } from './activity'
 import { RemoteFailure } from './failure'
@@ -16,7 +16,7 @@ import { runCommand, shellFor, type ShellSpec } from './shell'
 
 // What this build of the worker can do. A capability the person switched off in the app is left out
 // of what the computer offers, and refused if the engine asks anyway.
-export const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen', 'mcp']
+const WORKER_CAPABILITIES: readonly RemoteCapability[] = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin']
 
 export type ComputerWorkerOptions = {
     dataDir: string
@@ -58,6 +58,7 @@ export class ComputerWorker {
             dir: join(options.dataDir, 'jobs'),
             shell: () => this.shell,
             env: () => this.env,
+            sudoPassword: command => this.sudoPasswordFor(command),
             platform: this.platform,
             onFinished: job => this.tellJobFinished(job.computerId, job.id),
             onCountChange: running => this.jobCountChanged(running),
@@ -94,6 +95,12 @@ export class ComputerWorker {
         clearTimeout(this.resendTimers.get(jobId))
         this.resendTimers.delete(jobId)
         void this.jobs.acknowledge(jobId)
+    }
+
+    // The sudo password, for a command that runs sudo where the person switched Admin commands on only.
+    private sudoPasswordFor(command: string): string | null {
+        const password = this.settings.sudoPassword
+        return password && this.capabilities().includes('admin') && asksForSudo(command) ? password : null
     }
 
     capabilities(): RemoteCapability[] {
@@ -319,7 +326,7 @@ export class ComputerWorker {
         const controller = new AbortController()
         this.running.set(params.execId, controller)
         try {
-            const result = await runCommand({ command: params.command, cwd, env: await this.env, shell: await this.shell, timeoutMs: params.timeoutMs, signal: controller.signal, platform: this.platform })
+            const result = await runCommand({ command: params.command, cwd, env: await this.env, shell: await this.shell, timeoutMs: params.timeoutMs, signal: controller.signal, platform: this.platform, sudoPassword: this.sudoPasswordFor(params.command) })
             this.record({ ...base, outcome: result.exitCode === 0 ? 'ok' : 'failed' })
             if (controller.signal.aborted) throw new RemoteFailure(this.settings.paused ? 'paused' : 'cancelled', this.settings.paused ? 'The person paused Rerun on this computer: the command was stopped.' : 'The command was stopped.')
             return result

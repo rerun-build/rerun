@@ -8,6 +8,7 @@ import { WebSocketServer, type WebSocket } from 'ws'
 import { REMOTE_CLOSE, type RemoteCapability } from '@rerun/contracts'
 import type { WorkerLinkState, WorkerToMain } from '../src/shared/remote-worker'
 import { ComputerWorker } from '../src/worker/computer-worker'
+import { fakeSudo } from './fake-sudo'
 
 // A hub that answers the connect route as told, and an engine that welcomes the computer and records
 // what it says, both on real sockets.
@@ -72,13 +73,13 @@ afterEach(async () => {
     await new Promise(done => hub.close(done))
 })
 
-function startWorker(overrides: { paused?: boolean; pingIntervalMs?: number; capabilities?: RemoteCapability[] } = {}) {
+function startWorker(overrides: { paused?: boolean; pingIntervalMs?: number; capabilities?: RemoteCapability[]; sudoPassword?: string; path?: string } = {}) {
     const worker = new ComputerWorker({
         dataDir,
         appVersion: '0.2.0',
-        settings: { paused: overrides.paused ?? false, workDir, capabilities: overrides.capabilities ?? ['shell'] },
+        settings: { paused: overrides.paused ?? false, workDir, capabilities: overrides.capabilities ?? ['shell'], sudoPassword: overrides.sudoPassword ?? null },
         send: message => messages.push(message),
-        env: Promise.resolve({ ...process.env, SHELL: '/bin/sh' }),
+        env: Promise.resolve({ ...process.env, SHELL: '/bin/sh', ...(overrides.path ? { PATH: overrides.path } : {}) }),
         pingIntervalMs: overrides.pingIntervalMs,
     })
     workers.push(worker)
@@ -111,7 +112,7 @@ describe('a linked computer', () => {
         startWorker()
         await vi.waitFor(() => expect(lastState()?.status).toBe('online'), { timeout: 10_000 })
         expect(hubCalls[0]).toEqual({ authorization: 'Bearer rrn_computer_secret', body: { appVersion: '0.2.0' } })
-        expect(hellos[0]).toMatchObject({ type: 'hello', protocol: { min: 1, max: 2 }, app: { version: '0.2.0' }, capabilities: ['shell'], paused: false, facts: { workDir, os: expect.any(String) } })
+        expect(hellos[0]).toMatchObject({ type: 'hello', protocol: { min: 1, max: 3 }, app: { version: '0.2.0' }, capabilities: ['shell'], paused: false, facts: { workDir, os: expect.any(String) } })
     })
 
     it.runIf(process.platform !== 'win32')('runs a command the engine sends in its working folder, and logs who asked', async () => {
@@ -318,6 +319,63 @@ describe('a linked computer', () => {
             startWorker({ capabilities: ['shell'] })
             await vi.waitFor(() => expect(lastState()?.status).toBe('online'), { timeout: 10_000 })
             expect(await request(sockets[0], 's', 'mcp.start', { procId: 'p1', command: process.execPath, args: echoServer })).toMatchObject({ ok: false, error: { code: 'capability_off' } })
+        })
+    })
+
+    // A `sudo` that keeps its credential per parent process, like the real one without a terminal (fake-sudo.ts).
+    describe.runIf(process.platform !== 'win32')('Admin commands', () => {
+        const sudo = fakeSudo('s3cret')
+
+        async function online(sudoPassword: string | undefined, capabilities: RemoteCapability[] = ['shell', 'jobs', 'admin']) {
+            welcomeProtocol = 3
+            startWorker({ capabilities, sudoPassword, path: sudo.path })
+            await vi.waitFor(() => expect(lastState()?.status).toBe('online'), { timeout: 10_000 })
+        }
+
+        it('are announced only once the engine said it speaks protocol 3', async () => {
+            await online('s3cret')
+            expect(hellos[0]).toMatchObject({ capabilities: ['shell', 'jobs'] })
+            await vi.waitFor(() => expect(frames).toContainEqual(expect.objectContaining({ type: 'event', event: 'status', capabilities: ['shell', 'jobs', 'admin'] })))
+        })
+
+        it('stay unannounced to an engine of protocol 2', async () => {
+            welcomeProtocol = 2
+            const worker = startWorker({ capabilities: ['shell', 'mcp', 'admin'], sudoPassword: 's3cret', path: sudo.path })
+            await vi.waitFor(() => expect(lastState()?.status).toBe('online'), { timeout: 10_000 })
+            await vi.waitFor(() => expect(frames).toContainEqual(expect.objectContaining({ type: 'event', event: 'status', capabilities: ['shell', 'mcp'] })))
+            worker.setSettings({ paused: true, workDir, capabilities: ['shell', 'mcp', 'admin'], sudoPassword: 's3cret' })
+            await vi.waitFor(() => expect(frames).toContainEqual({ type: 'event', event: 'status', paused: true, capabilities: ['shell', 'mcp'] }))
+        })
+
+        it('let the sudo a command writes run, sudo -n included, without the command reading the password', async () => {
+            await online('s3cret')
+            const answer = await request(sockets[0], 'r1', 'exec.run', { execId: 'e1', command: 'ls >/dev/null && sudo -n id -u', timeoutMs: 5_000 })
+            expect(answer).toMatchObject({ ok: true, result: { exitCode: 0, stdout: 'as root: -n id -u\n' } })
+            const reading = await request(sockets[0], 'r2', 'exec.run', { execId: 'e2', command: 'sudo -n true; cat <&3; env', timeoutMs: 5_000 })
+            const { stdout, stderr } = reading.result as { stdout: string; stderr: string }
+            expect(stdout + stderr).not.toContain('s3cret')
+        })
+
+        // `s"udo"` is sudo to the shell, not to the reading: such a command is not authenticated, so its sudo fails.
+        it('never authenticate a command that does not plainly run sudo', async () => {
+            await online('s3cret')
+            const answer = await request(sockets[0], 'r1', 'exec.run', { execId: 'e1', command: 's"udo" -n true', timeoutMs: 5_000 })
+            expect(answer).toMatchObject({ ok: true, result: { exitCode: 1, stderr: expect.stringContaining('a password is required') } })
+        })
+
+        it('give no password where the person switched them off', async () => {
+            await online('s3cret', ['shell', 'jobs'])
+            const answer = await request(sockets[0], 'r1', 'exec.run', { execId: 'e1', command: 'sudo -n true', timeoutMs: 5_000 })
+            expect(answer).toMatchObject({ ok: true, result: { exitCode: 1, stderr: expect.stringContaining('a password is required') } })
+        })
+
+        it('let the sudo of a job run', async () => {
+            await online('s3cret')
+            const started = await request(sockets[0], 'j1', 'job.start', { command: 'sudo -n whoami' })
+            const jobId = (started.result as { job: { id: string } }).job.id
+            await vi.waitFor(() => expect(frames).toContainEqual(expect.objectContaining({ event: 'job.finished', job: expect.objectContaining({ id: jobId, state: 'succeeded' }) })), { timeout: 10_000 })
+            const logs = await request(sockets[0], 'j2', 'job.logs', { jobId })
+            expect((logs.result as { output: string }).output).toBe('as root: -n whoami\n')
         })
     })
 })

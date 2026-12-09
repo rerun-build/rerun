@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { QUICK_ASK_SHORTCUT } from '@rerun/contracts'
-import type { CoworkerDockView, DesktopBrowserState, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
+import type { CoworkerDockView, DesktopAdminPasswordResult, DesktopBrowserState, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
 import { IPC, IPC_EVENTS, type FindRequest, type FindResult, type ScreenOverlayMessage, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
 
 // Runs before any script of the page, in an isolated world, in the main frame only. It asks the
@@ -154,6 +154,9 @@ if (bootstrap?.audience === 'app') {
             chooseWorkDir: () => ipcRenderer.invoke(IPC.remoteComputerChooseWorkDir) as Promise<DesktopRemoteComputerState>,
             setScreen: (enabled) => ipcRenderer.invoke(IPC.remoteComputerSetScreen, enabled === true) as Promise<DesktopRemoteComputerState>,
             openScreenPermission: (permission) => ipcRenderer.invoke(IPC.remoteComputerOpenScreenPermission, permission === 'accessibility' ? 'accessibility' : 'screenRecording') as Promise<void>,
+            setAdmin: (enabled) => ipcRenderer.invoke(IPC.remoteComputerSetAdmin, enabled === true) as Promise<DesktopRemoteComputerState>,
+            saveAdminPassword: (password) => ipcRenderer.invoke(IPC.remoteComputerSaveAdminPassword, String(password)) as Promise<DesktopAdminPasswordResult>,
+            forgetAdminPassword: () => ipcRenderer.invoke(IPC.remoteComputerForgetAdminPassword) as Promise<DesktopRemoteComputerState>,
         },
     }
     contextBridge.exposeInMainWorld('rerunShell', api)

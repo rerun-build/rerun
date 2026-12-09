@@ -23,7 +23,8 @@ export type ShellSettings = {
     explainedTray?: boolean
     // This computer, as the coworkers of the linked workspaces use it.
     // `screen`: coworkers may ask for a window of this screen (macOS), switched on here only.
-    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean }
+    // `admin`: Admin commands, sudo with the password kept by remote-computer/admin.ts, switched on here only.
+    remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean }
     // The coworker dock: on unless turned off, and where the person put it.
     coworkerDock?: StoredCoworkerDock
     // Where a link to another site opens; unset, the system's browser.

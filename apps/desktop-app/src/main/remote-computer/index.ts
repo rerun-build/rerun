@@ -1,7 +1,7 @@
 import { app, BrowserWindow, dialog, net, powerSaveBlocker, type MenuItemConstructorOptions } from 'electron'
 import { arch, homedir, hostname } from 'node:os'
 import { join } from 'node:path'
-import { errorMessage, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
+import { errorMessage, REMOTE_COMPUTER_TOKEN_PREFIX, type DesktopAdminPasswordResult, type DesktopRemoteComputerState, type DesktopRemoteLinkInput, type DesktopScreenPermission, type RemoteCapability, type RemoteErrorCode } from '@rerun/contracts'
 import { IPC, IPC_EVENTS } from '../../shared/ipc-channels'
 import type { WorkerLinkState, WorkerLocalSettings, WorkerToMain } from '../../shared/remote-worker'
 import { shellPlatform } from '../identity'
@@ -9,7 +9,9 @@ import { handle } from '../ipc'
 import { currentServer } from '../main-window'
 import { t } from '../messages'
 import { readSettings, updateSettings } from '../settings'
-import { keychainAvailable, readLinks, removeLink, saveLink, tokenOf, workerLinks } from './links'
+import { adminSupported, forgetSudoPassword, saveSudoPassword, sudoPassword } from './admin'
+import { readLinks, removeLink, saveLink, tokenOf, workerLinks } from './links'
+import { keychainAvailable } from './secrets'
 import { WorkerHost } from './worker-host'
 import { ScreenFailure } from './screen/controller'
 import { askScreenPermissions, openScreenPermission, screenController, screenPermissions, screenSupported } from './screen'
@@ -27,9 +29,13 @@ let runningJobs = 0
 let keepAwake: number | null = null
 const listeners = new Set<() => void>()
 
+// Admin commands are offered only switched on and with a password sudo took: the worker hands that
+// password to the commands that run sudo, and to no other.
 function localSettings(): WorkerLocalSettings {
     const saved = readSettings().remoteComputer
-    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities: screenEnabled() ? [...LOCAL_CAPABILITIES, 'screen'] : LOCAL_CAPABILITIES }
+    const password = saved?.admin === true ? sudoPassword() : null
+    const capabilities: RemoteCapability[] = [...LOCAL_CAPABILITIES, ...(screenEnabled() ? (['screen'] as const) : []), ...(password ? (['admin'] as const) : [])]
+    return { paused: saved?.paused ?? false, workDir: saved?.workDir ?? join(homedir(), 'Rerun'), capabilities, sudoPassword: password }
 }
 
 const host = new WorkerHost(
@@ -110,6 +116,8 @@ export function remoteComputerState(): DesktopRemoteComputerState {
         runningJobs,
         machine: { hostname: hostname(), os: shellPlatform(), arch: arch(), suggestedName: suggestedName() },
         screen: screenSupported() ? { enabled: screenEnabled(), permissions: screenPermissions(), session: screen().current } : null,
+        // The keychain is asked about only once a link is there, as above.
+        admin: links.length > 0 && adminSupported() ? { enabled: readSettings().remoteComputer?.admin === true, passwordSaved: sudoPassword() !== null } : null,
     }
 }
 
@@ -133,9 +141,14 @@ function syncWorker(): void {
     else host.post({ type: 'links', links: workerLinks() })
 }
 
+// The sudo password goes with the last link: a later link, to any workspace, starts without it.
 function forget(computerId: string): void {
     removeLink(computerId)
     linkStates.delete(computerId)
+    if (readLinks().length === 0 && readSettings().remoteComputer?.admin) {
+        forgetSudoPassword()
+        updateSettings({ remoteComputer: { ...readSettings().remoteComputer, admin: false } })
+    }
     syncWorker()
 }
 
@@ -183,7 +196,7 @@ async function unlink(computerId: string): Promise<DesktopRemoteComputerState> {
     return remoteComputerState()
 }
 
-function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean }): DesktopRemoteComputerState {
+function setLocal(patch: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean }): DesktopRemoteComputerState {
     const current = readSettings().remoteComputer ?? {}
     updateSettings({ remoteComputer: { ...current, ...patch } })
     host.post({ type: 'settings', settings: localSettings() })
@@ -206,6 +219,23 @@ function setScreen(enabled: boolean): DesktopRemoteComputerState {
 
 const SCREEN_PERMISSIONS: DesktopScreenPermission[] = ['screenRecording', 'accessibility']
 
+// Switched on here only, on the computer itself, like the screen. Off forgets the password too.
+function setAdmin(enabled: boolean): DesktopRemoteComputerState {
+    if (!adminSupported()) return remoteComputerState()
+    if (!enabled) forgetSudoPassword()
+    return setLocal({ admin: enabled })
+}
+
+async function saveAdminPassword(password: string): Promise<DesktopAdminPasswordResult> {
+    if (!(await saveSudoPassword(password))) return { ok: false, reason: 'wrong' }
+    return { ok: true, state: setLocal({}) }
+}
+
+function forgetAdminPassword(): DesktopRemoteComputerState {
+    forgetSudoPassword()
+    return setLocal({})
+}
+
 async function chooseWorkDir(window: BrowserWindow | null): Promise<DesktopRemoteComputerState> {
     const options = { title: t('computer.chooseFolder'), defaultPath: localSettings().workDir, properties: ['openDirectory', 'createDirectory'] as ('openDirectory' | 'createDirectory')[] }
     const picked = window ? await dialog.showOpenDialog(window, options) : await dialog.showOpenDialog(options)
@@ -221,6 +251,9 @@ export function registerRemoteComputerHandlers(): void {
     handle(IPC.remoteComputerChooseWorkDir, ['app'], event => chooseWorkDir(BrowserWindow.fromWebContents(event.sender)))
     handle(IPC.remoteComputerSetScreen, ['app'], (_event, enabled: boolean) => setScreen(enabled === true))
     handle(IPC.remoteComputerOpenScreenPermission, ['app'], (_event, permission: DesktopScreenPermission) => (SCREEN_PERMISSIONS.includes(permission) ? openScreenPermission(permission) : undefined))
+    handle(IPC.remoteComputerSetAdmin, ['app'], (_event, enabled: boolean) => setAdmin(enabled === true))
+    handle(IPC.remoteComputerSaveAdminPassword, ['app'], (_event, password: string) => saveAdminPassword(String(password)))
+    handle(IPC.remoteComputerForgetAdminPassword, ['app'], () => forgetAdminPassword())
     handle(IPC.localScreenStop, ['local'], () => screen().end('stopped'))
 }
 

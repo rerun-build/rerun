@@ -7,8 +7,9 @@ import type { RemoteCapability, RemoteErrorCode, RemoteScreenEndReason } from '@
 export type WorkerLink = { computerId: string; hubOrigin: string; token: string }
 
 // What the person set in the app. The worker applies it whatever the engine asks: a hub or an engine
-// that went wrong cannot switch back on what was switched off here.
-export type WorkerLocalSettings = { paused: boolean; workDir: string; capabilities: RemoteCapability[] }
+// that went wrong cannot switch back on what was switched off here. `sudoPassword`: the one Admin
+// commands lend, null when they are off; handed only to a command that runs sudo.
+export type WorkerLocalSettings = { paused: boolean; workDir: string; capabilities: RemoteCapability[]; sudoPassword?: string | null }
 
 // The screen is driven by the main process, which holds the windows and the system's permissions: the
 // worker hands it each `screen.*` request of an engine (`screen.call`) and sends back its answer.

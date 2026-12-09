@@ -1,6 +1,6 @@
-import { spawn } from 'node:child_process'
 import { OutputBuffer } from './output-buffer'
 import { killTree } from './process-tree'
+import { spawnInShell } from './sudo-preauth'
 
 export type ShellSpec = { program: string; args: (command: string) => string[]; name: string }
 
@@ -17,18 +17,19 @@ export function shellFor(platform: NodeJS.Platform, env: NodeJS.ProcessEnv): She
 
 export type RunResult = { exitCode: number | null; stdout: string; stderr: string; truncated: boolean; timedOut: boolean; durationMs: number }
 
-export type RunOptions = { command: string; cwd: string; env: NodeJS.ProcessEnv; shell: ShellSpec; timeoutMs: number; signal?: AbortSignal; platform?: NodeJS.Platform }
+// `sudoPassword`: handed to the sudo of this command only (sudo-preauth.ts), never readable by it.
+export type RunOptions = { command: string; cwd: string; env: NodeJS.ProcessEnv; shell: ShellSpec; timeoutMs: number; signal?: AbortSignal; platform?: NodeJS.Platform; sudoPassword?: string | null }
 
 // Runs one command to its end, or until its time limit or the abort, killing every process it started.
-export function runCommand({ command, cwd, env, shell, timeoutMs, signal, platform = process.platform }: RunOptions): Promise<RunResult> {
+export function runCommand({ command, cwd, env, shell, timeoutMs, signal, platform = process.platform, sudoPassword }: RunOptions): Promise<RunResult> {
     const started = Date.now()
     return new Promise((resolve, reject) => {
-        const child = spawn(shell.program, shell.args(command), { cwd, env, detached: platform !== 'win32', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'] })
+        const child = spawnInShell(shell, command, { cwd, env, detached: platform !== 'win32', sudoPassword })
         const stdout = new OutputBuffer()
         const stderr = new OutputBuffer()
         let timedOut = false
-        child.stdout.on('data', (chunk: Buffer) => stdout.push(chunk))
-        child.stderr.on('data', (chunk: Buffer) => stderr.push(chunk))
+        child.stdout?.on('data', (chunk: Buffer) => stdout.push(chunk))
+        child.stderr?.on('data', (chunk: Buffer) => stderr.push(chunk))
         const timer = setTimeout(() => {
             timedOut = true
             killTree(child, platform)
