@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
-import { markChangelogSeenAction, type ChangelogEntryView, type ChangelogFeed } from '@/app/api/_actions/changelog.actions'
+import { markChangelogSeenAction } from '@/app/api/_actions/changelog.actions'
+import type { ChangelogEntryView, ChangelogFeed, ChangelogFeedSide } from '@/lib/changelog/feed.server'
 
 // Beyond this it is no longer news, it is catching up. The rest waits in the menu.
 const MAX_SHOWN = 3
@@ -11,10 +12,12 @@ const CORNER_WINDOW_MS = 30 * DAY_MS
 type ChangelogState = {
     entries: ChangelogEntryView[]
     seenAt: string | null
+    side: ChangelogFeedSide | null
     // Frozen on open: an entry published while reading must not reorder the step-by-step.
     shown: ChangelogEntryView[]
     open: boolean
     setFeed: (feed: ChangelogFeed) => void
+    clear: () => void
     openUnread: () => void
     openAll: () => void
     close: () => void
@@ -26,7 +29,8 @@ export const useChangelogStore = create<ChangelogState>((set, get) => {
     // someone who closes at the first one feels like harassment, and the history is one click away in
     // the menu.
     const markSeen = (seen: ChangelogEntryView[]) => {
-        const { seenAt } = get()
+        const { seenAt, side } = get()
+        if (!side) return
         const newest = seen.reduce<ChangelogEntryView | undefined>(
             (latest, entry) => (!latest || Date.parse(entry.publishedAt) > Date.parse(latest.publishedAt) ? entry : latest),
             undefined,
@@ -38,15 +42,16 @@ export const useChangelogStore = create<ChangelogState>((set, get) => {
             seenAt: newest.publishedAt,
             entries: state.entries.map(entry => (Date.parse(entry.publishedAt) <= Date.parse(newest.publishedAt) ? { ...entry, unread: false } : entry)),
         }))
-        void markChangelogSeenAction(newest.publishedAt).catch(() => undefined)
+        void markChangelogSeenAction(newest.publishedAt, side).catch(() => undefined)
     }
 
+    const empty: Pick<ChangelogState, 'entries' | 'seenAt' | 'side' | 'shown' | 'open'> = { entries: [], seenAt: null, side: null, shown: [], open: false }
+
     return {
-        entries: [],
-        seenAt: null,
-        shown: [],
-        open: false,
-        setFeed: feed => set({ entries: feed.entries, seenAt: feed.seenAt }),
+        ...empty,
+        setFeed: feed => set({ entries: feed.entries, seenAt: feed.seenAt, side: feed.side }),
+        // The app and the console share this store: the feed of the one left behind must not show in the other.
+        clear: () => set(empty),
         // Most recent first: it is the one the clicked thumbnail showed.
         openUnread: () => {
             const unread = get().entries.filter(entry => entry.unread).slice(0, MAX_SHOWN)

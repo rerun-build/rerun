@@ -1,3 +1,4 @@
+import { CHANGELOG_AUDIENCES, type ChangelogAudience } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
@@ -16,6 +17,8 @@ export type ChangelogEntryInput = {
     dialog_image_url: string
     dialog_image_dark_url: string
     image_alt: string
+    // Left out, an entry keeps the audience it has, and a new one is for the Rerun app.
+    audience?: ChangelogAudience
     publish: boolean
     published_at?: string
 }
@@ -34,6 +37,7 @@ export const changelogEntrySchema = z
         dialog_image_url: z.string().default(''),
         dialog_image_dark_url: z.string().default(''),
         image_alt: z.string().default(''),
+        audience: z.enum(CHANGELOG_AUDIENCES).optional(),
         publish: z.boolean().default(false),
         published_at: z.iso.datetime({ offset: true }).optional(),
     })
@@ -41,7 +45,7 @@ export const changelogEntrySchema = z
     .refine(entry => !entry.published_at || entry.publish, { path: ['published_at'], message: 'published_at needs publish: true' })
     .refine(entry => !entry.published_at || Date.parse(entry.published_at) <= Date.now(), { path: ['published_at'], message: 'published_at cannot be in the future' })
 
-export type WriteResult = { ok: true; slug: string; entry: unknown } | { ok: false; status: number; error: string }
+export type WriteResult = { ok: true; slug: string; entry: Database['public']['Tables']['changelog_entries']['Row'] } | { ok: false; status: number; error: string }
 
 export function toRow(input: ChangelogEntryInput): Database['public']['Tables']['changelog_entries']['Insert'] {
     return {
@@ -53,6 +57,7 @@ export function toRow(input: ChangelogEntryInput): Database['public']['Tables'][
         dialog_image_url: input.dialog_image_url.trim() || null,
         dialog_image_dark_url: input.dialog_image_dark_url.trim() || null,
         image_alt: input.image_alt.trim() || null,
+        ...(input.audience ? { audience: input.audience } : {}),
     }
 }
 

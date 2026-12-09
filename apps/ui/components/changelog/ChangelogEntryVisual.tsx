@@ -2,7 +2,7 @@
 
 import { StepTransition } from '@rerun/ui/steps'
 
-import type { ChangelogEntryView } from '@/app/api/_actions/changelog.actions'
+import type { ChangelogEntryView } from '@/lib/changelog/feed.server'
 import { cn } from '@/lib/utils'
 
 // Under `sm` the frame is a single-column bottom sheet: the visual goes above the text instead of

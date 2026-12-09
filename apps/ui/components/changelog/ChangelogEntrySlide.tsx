@@ -4,7 +4,7 @@ import { formatDate } from '@rerun/i18n/format'
 import { Markdown } from '@rerun/ui/markdown'
 import { useLocale, useTranslations } from 'next-intl'
 
-import type { ChangelogEntryView } from '@/app/api/_actions/changelog.actions'
+import type { ChangelogEntryView } from '@/lib/changelog/feed.server'
 import { DialogTitle } from '@/components/ui/dialog'
 
 export function ChangelogEntrySlide({ entry }: { entry: ChangelogEntryView }) {

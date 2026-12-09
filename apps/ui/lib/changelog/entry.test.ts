@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { upsertChangelogEntry, type ChangelogEntryInput } from './entry'
+import { changelogEntrySchema, upsertChangelogEntry, type ChangelogEntryInput } from './entry'
 
 const { selectMaybeSingle } = vi.hoisted(() => ({ selectMaybeSingle: vi.fn() }))
 
@@ -59,5 +59,33 @@ describe('upsertChangelogEntry with draftsOnly', () => {
 
         expect(result.ok).toBe(true)
         expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ published_at: '2026-11-01T00:00:00.000Z' }), { onConflict: 'slug' })
+    })
+})
+
+describe('the audience of an entry', () => {
+    beforeEach(() => {
+        selectMaybeSingle.mockReset()
+        selectMaybeSingle.mockResolvedValue({ data: null, error: null })
+    })
+
+    it('writes the audience it is given', async () => {
+        const { client, upsert } = fakeClient()
+
+        await upsertChangelogEntry(client as never, { ...input, audience: 'white_label' })
+
+        expect(upsert).toHaveBeenCalledWith(expect.objectContaining({ audience: 'white_label' }), { onConflict: 'slug' })
+    })
+
+    it('leaves the column alone when none is given, so an upsert never sends an entry back to the app', async () => {
+        const { client, upsert } = fakeClient()
+
+        await upsertChangelogEntry(client as never, input)
+
+        expect(upsert).toHaveBeenCalledWith(expect.not.objectContaining({ audience: expect.anything() }), { onConflict: 'slug' })
+    })
+
+    it('refuses an audience it does not know', () => {
+        expect(changelogEntrySchema.safeParse({ ...input, audience: 'everyone' }).success).toBe(false)
+        expect(changelogEntrySchema.safeParse({ ...input, audience: 'both' }).success).toBe(true)
     })
 })

@@ -87,7 +87,7 @@ describe('a workspace an organization runs', () => {
     })
 
     it('reads none of Rerun’s announcements', async () => {
-        expect(await listChangelogAction()).toEqual({ entries: [], seenAt: null })
+        expect(await listChangelogAction()).toEqual({ entries: [], seenAt: null, side: 'app' })
         expect(db.chainsOn('changelog_entries')).toEqual([])
     })
 

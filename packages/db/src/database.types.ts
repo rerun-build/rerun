@@ -605,6 +605,7 @@ export type Database = {
       }
       changelog_entries: {
         Row: {
+          audience: string
           body_md: string
           created_at: string
           dialog_image_dark_url: string | null
@@ -619,6 +620,7 @@ export type Database = {
           updated_at: string
         }
         Insert: {
+          audience?: string
           body_md: string
           created_at?: string
           dialog_image_dark_url?: string | null
@@ -633,6 +635,7 @@ export type Database = {
           updated_at?: string
         }
         Update: {
+          audience?: string
           body_md?: string
           created_at?: string
           dialog_image_dark_url?: string | null
@@ -3988,6 +3991,7 @@ export type Database = {
           locale: string | null
           onboarding_answers: Json | null
           onboarding_completed_at: string | null
+          organization_changelog_seen_at: string
           signed_up_at: string | null
           support_token: string | null
           two_step: Json | null
@@ -4005,6 +4009,7 @@ export type Database = {
           locale?: string | null
           onboarding_answers?: Json | null
           onboarding_completed_at?: string | null
+          organization_changelog_seen_at?: string
           signed_up_at?: string | null
           support_token?: string | null
           two_step?: Json | null
@@ -4022,6 +4027,7 @@ export type Database = {
           locale?: string | null
           onboarding_answers?: Json | null
           onboarding_completed_at?: string | null
+          organization_changelog_seen_at?: string
           signed_up_at?: string | null
           support_token?: string | null
           two_step?: Json | null

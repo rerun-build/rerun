@@ -5,7 +5,7 @@ import { motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useMemo } from 'react'
 
-import type { ChangelogEntryView } from '@/app/api/_actions/changelog.actions'
+import type { ChangelogEntryView } from '@/lib/changelog/feed.server'
 import { Button } from '@/components/ui/button'
 import { XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'

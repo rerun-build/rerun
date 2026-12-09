@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ChangelogEntryView } from '@/app/api/_actions/changelog.actions'
+import type { ChangelogEntryView } from '@/lib/changelog/feed.server'
 
-const markChangelogSeenAction = vi.hoisted(() => vi.fn<(seenAt: string) => Promise<void>>(async () => undefined))
+const markChangelogSeenAction = vi.hoisted(() => vi.fn<(seenAt: string, side: 'app' | 'console') => Promise<void>>(async () => undefined))
 vi.mock('@/app/api/_actions/changelog.actions', () => ({ markChangelogSeenAction }))
 
 const { cornerEntries, useChangelogStore } = await import('./changelog.store')
@@ -51,7 +51,7 @@ describe('the corner card', () => {
 
 describe('opening and dismissing', () => {
     it('opens on the newest unread, the one the card shows', () => {
-        useChangelogStore.getState().setFeed({ entries: [entry('a', 1), entry('b', 2), entry('read', 3, false)], seenAt: null })
+        useChangelogStore.getState().setFeed({ entries: [entry('a', 1), entry('b', 2), entry('read', 3, false)], seenAt: null, side: 'app' })
         useChangelogStore.getState().openUnread()
         const { open, shown } = useChangelogStore.getState()
         expect(open).toBe(true)
@@ -60,18 +60,18 @@ describe('opening and dismissing', () => {
 
     it('marks everything read on dismiss without opening the dialog', () => {
         const newest = entry('a', 1)
-        useChangelogStore.getState().setFeed({ entries: [newest, entry('b', 2)], seenAt: null })
+        useChangelogStore.getState().setFeed({ entries: [newest, entry('b', 2)], seenAt: null, side: 'app' })
         useChangelogStore.getState().dismiss()
         const state = useChangelogStore.getState()
         expect(state.open).toBe(false)
         expect(state.entries.every(e => !e.unread)).toBe(true)
         expect(state.seenAt).toBe(newest.publishedAt)
-        expect(markChangelogSeenAction).toHaveBeenCalledWith(newest.publishedAt)
+        expect(markChangelogSeenAction).toHaveBeenCalledWith(newest.publishedAt, 'app')
     })
 
     it('never moves the cursor back', () => {
         const seenAt = new Date(NOW).toISOString()
-        useChangelogStore.getState().setFeed({ entries: [entry('a', 1, false)], seenAt })
+        useChangelogStore.getState().setFeed({ entries: [entry('a', 1, false)], seenAt, side: 'app' })
         useChangelogStore.getState().dismiss()
         expect(useChangelogStore.getState().seenAt).toBe(seenAt)
         expect(markChangelogSeenAction).not.toHaveBeenCalled()
@@ -79,10 +79,30 @@ describe('opening and dismissing', () => {
 
     it('marks what the dialog showed read when it closes', () => {
         const newest = entry('a', 1)
-        useChangelogStore.getState().setFeed({ entries: [newest, entry('b', 2)], seenAt: null })
+        useChangelogStore.getState().setFeed({ entries: [newest, entry('b', 2)], seenAt: null, side: 'app' })
         useChangelogStore.getState().openUnread()
         useChangelogStore.getState().close()
         expect(useChangelogStore.getState().entries.every(e => !e.unread)).toBe(true)
-        expect(markChangelogSeenAction).toHaveBeenCalledWith(newest.publishedAt)
+        expect(markChangelogSeenAction).toHaveBeenCalledWith(newest.publishedAt, 'app')
+    })
+})
+
+describe('two feeds, one store', () => {
+    it('moves the cursor of the feed it holds', () => {
+        const newest = entry('a', 1)
+        useChangelogStore.getState().setFeed({ entries: [newest], seenAt: null, side: 'console' })
+        useChangelogStore.getState().dismiss()
+        expect(markChangelogSeenAction).toHaveBeenCalledWith(newest.publishedAt, 'console')
+    })
+
+    it('forgets the feed once it is cleared, so the next screen does not show it', () => {
+        useChangelogStore.getState().setFeed({ entries: [entry('a', 1)], seenAt: null, side: 'console' })
+        useChangelogStore.getState().openUnread()
+        useChangelogStore.getState().clear()
+        const state = useChangelogStore.getState()
+        expect(state).toMatchObject({ entries: [], shown: [], open: false, seenAt: null, side: null })
+
+        state.dismiss()
+        expect(markChangelogSeenAction).not.toHaveBeenCalled()
     })
 })
