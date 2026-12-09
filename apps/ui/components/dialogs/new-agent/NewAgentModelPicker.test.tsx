@@ -1,88 +1,28 @@
 // @vitest-environment happy-dom
 import type { PinnedModel } from '@rerun/contracts'
 import { act, createElement } from 'react'
-import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { CLAUDE_DEFAULT, openPicker, renderInto, settle, unmount, view } from '@/components/agent/ModelSelector.harness'
 
 // What the New coworker dialog pins on the coworker it creates: nothing for the workspace default,
 // which the coworker then follows, and a level only on a model that takes one.
 
-const TRIALING = { id: 1, subscription_status: 'trialing', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 2_000_000 }
+const mocks = await vi.hoisted(async () => (await import('@/components/agent/ModelSelector.harness')).createModelSelectorMocks())
 
-const mocks = vi.hoisted(() => ({ loadModelPinsAction: vi.fn(async () => [] as { connectionId: string; model: string }[]), toggleModelPinAction: vi.fn(), listAiConnectionsAction: vi.fn() }))
-
-vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({
-    listAiConnectionsAction: mocks.listAiConnectionsAction,
-    refreshAiConnectionsAction: vi.fn(),
-    createAiConnectionAction: vi.fn(),
-    deleteAiConnectionAction: vi.fn(),
-    setDefaultModelAction: vi.fn(),
-    loadModelPinsAction: mocks.loadModelPinsAction,
-    toggleModelPinAction: mocks.toggleModelPinAction,
-    setBackupModelsAction: vi.fn(),
-    updateAiConnectionAction: vi.fn(),
-    updateAiConnectionKeysAction: vi.fn(),
-}))
-vi.mock('@/supabase/session/SessionProvider', () => ({
-    useSession: () => ({ workspace: TRIALING }),
-    useOptionalSession: () => null,
-}))
+vi.mock('@/app/api/_actions/workspace-connection.actions', async () => (await import('@/components/agent/ModelSelector.harness')).connectionActionsMock(mocks))
+vi.mock('@/supabase/session/SessionProvider', async () => (await import('@/components/agent/ModelSelector.harness')).sessionMock(mocks))
 vi.mock('@rerun/analytics/client', () => ({ track: vi.fn() }))
 // The list lives beside the chat's picker, whose module reads the board and the Box rights.
-vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => true, useCanPickAgentModel: () => true }))
-vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: { agents: { id: string }[] }) => unknown) => select({ agents: [] }) }))
-vi.mock('@rerun/cloud/billing', async () => ({
-    ...(await vi.importActual<object>('@/cloud-oss/billing')),
-    BILLING_ENABLED: true,
-    rerunCreditTotalMicros: (await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')).rerunCreditTotalMicros,
-}))
+vi.mock('@/hooks/useBoxAccess', async () => (await import('@/components/agent/ModelSelector.harness')).boxAccessMock(mocks))
+vi.mock('@/stores/board.store', async () => (await import('@/components/agent/ModelSelector.harness')).boardStoreMock(mocks))
+vi.mock('@rerun/cloud/billing', async () => (await import('@/components/agent/ModelSelector.harness')).billingMock())
 
-const connection = (id: string, provider: string, models: string[]) => ({
-    id,
-    name: id === 'rerun' ? 'Rerun' : 'Claude',
-    provider,
-    models,
-    extraModels: [],
-    createdAt: '2026-11-04T10:00:00.000Z',
-    connected: true,
-    credentialRejected: false,
-    planLimits: null,
-    cliModels: null,
-    providerModels: null,
-})
-
-const CLAUDE_DEFAULT = {
-    connections: [connection('rerun', 'rerun', ['rerun-max', 'rerun-fast', 'rerun-smart']), connection('claude-1', 'claude', ['claude-sonnet-5-5', 'claude-opus-5-5'])],
-    default: { connectionId: 'claude-1', model: 'claude-sonnet-5-5' },
-    opencodeOffered: false,
-    customOffered: false,
-}
-
-let root: Root | null = null
-let container: HTMLElement | null = null
 let picked: (PinnedModel | null)[] = []
-
-async function settle() {
-    for (let i = 0; i < 5; i++) await act(async () => new Promise(resolve => setTimeout(resolve, 0)))
-}
 
 async function mount(value: PinnedModel | null = null) {
     const { NewAgentModelPicker } = await import('./NewAgentModelPicker')
-    container = document.createElement('div')
-    document.body.appendChild(container)
-    root = createRoot(container)
-    await act(async () => {
-        root!.render(createElement(NewAgentModelPicker, { value, onChange: next => void picked.push(next) }))
-    })
-    await settle()
-}
-
-async function openPicker() {
-    const trigger = container!.querySelector('button')!
-    await act(async () => {
-        trigger.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0 }))
-        trigger.click()
-    })
+    await renderInto(createElement(NewAgentModelPicker, { value, onChange: next => void picked.push(next) }))
     await settle()
 }
 
@@ -101,7 +41,7 @@ async function pickEffort(model: string, level: string) {
     expect(gear).not.toBeNull()
     await act(async () => gear!.click())
     await settle()
-    const choice = [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => !container!.contains(button) && button.textContent?.startsWith(level) && button.querySelector('svg'))
+    const choice = [...document.querySelectorAll<HTMLButtonElement>('button')].find(button => !view().contains(button) && button.textContent?.startsWith(level) && button.querySelector('svg'))
     expect(choice).toBeDefined()
     await act(async () => choice!.click())
     await settle()
@@ -114,15 +54,11 @@ describe('NewAgentModelPicker', { timeout: 20_000 }, () => {
         picked = []
         mocks.listAiConnectionsAction.mockResolvedValue(CLAUDE_DEFAULT)
     })
-    afterEach(() => {
-        act(() => root?.unmount())
-        root = null
-        container?.remove()
-    })
+    afterEach(unmount)
 
     it('stands for the workspace default until a model is picked', async () => {
         await mount()
-        expect(container!.querySelector('button')!.getAttribute('aria-label')).toBe('Model: Sonnet 5.5')
+        expect(view().querySelector('button')!.getAttribute('aria-label')).toBe('Model: Sonnet 5.5')
         await openPicker()
         expect(option('Workspace default')?.getAttribute('data-checked')).toBe('true')
     })
@@ -157,7 +93,7 @@ describe('NewAgentModelPicker', { timeout: 20_000 }, () => {
 
     it('keeps the level on the picked row only', async () => {
         await mount({ connectionId: 'claude-1', model: 'claude-opus-5-5', effort: 'high' })
-        expect(container!.querySelector('button')!.getAttribute('aria-label')).toContain('High')
+        expect(view().querySelector('button')!.getAttribute('aria-label')).toContain('High')
         await openPicker()
         expect(option('Opus 5.5')?.textContent).toContain('High')
         expect(option('Sonnet 5.5')?.textContent).not.toContain('High')

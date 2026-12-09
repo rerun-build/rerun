@@ -23,6 +23,7 @@ export const connectionActionsMock = (mocks: Mocks) => ({
     setDefaultModelAction: vi.fn(),
     loadModelPinsAction: mocks.loadModelPinsAction,
     toggleModelPinAction: mocks.toggleModelPinAction,
+    setBackupModelsAction: vi.fn(),
     updateAiConnectionAction: vi.fn(),
     updateAiConnectionKeysAction: vi.fn(),
 })
@@ -39,7 +40,7 @@ export const billingMock = async () => ({
     rerunCreditTotalMicros: (await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')).rerunCreditTotalMicros,
 })
 
-export const boxAccessMock = (mocks: Mocks) => ({ useCanPickAgentModel: (agentId: string) => mocks.canManage || !mocks.boardAgentIds.includes(agentId) })
+export const boxAccessMock = (mocks: Mocks) => ({ useCanManageAgent: () => mocks.canManage, useCanPickAgentModel: (agentId: string) => mocks.canManage || !mocks.boardAgentIds.includes(agentId) })
 
 export const boardStoreMock = (mocks: Mocks) => ({ useBoardStore: (select: (state: { agents: { id: string }[] }) => unknown) => select({ agents: mocks.boardAgentIds.map(id => ({ id })) }) })
 
