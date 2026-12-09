@@ -135,6 +135,8 @@ function App() {
                                         <Stack.Screen name="coworker/[id]/index" />
                                         <Stack.Screen name="coworker/[id]/files" />
                                         <Stack.Screen name="coworker/[id]/apps" />
+                                        <Stack.Screen name="coworker/[id]/catalog" />
+                                        <Stack.Screen name="coworker/[id]/add-app" />
                                         <Stack.Screen name="coworker/[id]/routines" />
                                         <Stack.Screen name="coworker/[id]/notifications" />
                                         <Stack.Screen name="inbox" options={sheetOptions(scheme, [0.6, 1])} />

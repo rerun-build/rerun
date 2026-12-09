@@ -51,8 +51,8 @@
         "connect": "Bağla",
         "connectNew": "Yeni hesap",
         "empty": "Henüz uygulama yok.",
-        "askInChat": "Uygulama eklemek için sohbette {name} adlı coworker'a sorun.",
-        "connectFailed": "Bağlanamadı: {name}"
+        "connectFailed": "Bağlanamadı: {name}",
+        "add": "Uygulama ekle"
     },
     "files": {
         "title": "Dosyalar",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} duraklatıldı",
         "pausedMessage": "Planınızda boş coworker yeri yok. Sınırsız coworker için rerun.build adresinde Pro'yu başlatın.",
         "failed": "Coworker oluşturulamadı"
+    },
+    "catalog": {
+        "title": "{name} için uygulama ekle",
+        "back": "Geri",
+        "search": "Uygulama ara",
+        "add": "Ekle",
+        "added": "Eklendi",
+        "empty": "Eklenecek uygulama yok.",
+        "noMatch": "“{query}” ile eşleşen uygulama yok.",
+        "webOnly": "Bu uygulama hesabını web üzerinde seçer. {host} üzerinden ekleyin.",
+        "addFailed": "{name} eklenemedi",
+        "categories": {
+            "payments": "Ödemeler",
+            "ecommerce": "E-ticaret",
+            "crm": "CRM",
+            "marketing": "Pazarlama",
+            "seo": "SEO",
+            "analytics": "Analitik",
+            "dev": "Geliştirici",
+            "productivity": "Verimlilik",
+            "other": "Diğer"
+        }
     }
 }

@@ -51,8 +51,8 @@
         "connect": "Conectați",
         "connectNew": "Cont nou",
         "empty": "Încă nicio aplicație.",
-        "askInChat": "Cereți-i lui {name} în chat să adauge o aplicație.",
-        "connectFailed": "Nu s-a putut conecta {name}"
+        "connectFailed": "Nu s-a putut conecta {name}",
+        "add": "Adaugă o aplicație"
     },
     "files": {
         "title": "Fișiere",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} este suspendat",
         "pausedMessage": "Abonamentul nu mai are locuri libere pentru coworkeri. Treceți la Pro pe rerun.build pentru coworkeri nelimitați.",
         "failed": "Coworkerul nu a putut fi creat"
+    },
+    "catalog": {
+        "title": "Adaugă o aplicație la {name}",
+        "back": "Înapoi",
+        "search": "Caută aplicații",
+        "add": "Adaugă",
+        "added": "Adăugată",
+        "empty": "Nicio aplicație de adăugat.",
+        "noMatch": "Nicio aplicație nu se potrivește cu „{query}”.",
+        "webOnly": "Această aplicație își alege contul pe web. Adaug-o de pe {host}.",
+        "addFailed": "{name} nu a putut fi adăugată",
+        "categories": {
+            "payments": "Plăți",
+            "ecommerce": "E-commerce",
+            "crm": "CRM",
+            "marketing": "Marketing",
+            "seo": "SEO",
+            "analytics": "Analiză",
+            "dev": "Dezvoltare",
+            "productivity": "Productivitate",
+            "other": "Altele"
+        }
     }
 }

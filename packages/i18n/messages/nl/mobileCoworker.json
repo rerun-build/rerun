@@ -51,8 +51,8 @@
         "connect": "Koppelen",
         "connectNew": "Nieuw account",
         "empty": "Nog geen app.",
-        "askInChat": "Vraag {name} in de chat om een app toe te voegen.",
-        "connectFailed": "Kon {name} niet koppelen"
+        "connectFailed": "Kon {name} niet koppelen",
+        "add": "App toevoegen"
     },
     "files": {
         "title": "Bestanden",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} is gepauzeerd",
         "pausedMessage": "Je abonnement heeft geen vrije coworker-plek. Start Pro op rerun.build voor onbeperkt coworkers.",
         "failed": "Kon de coworker niet aanmaken"
+    },
+    "catalog": {
+        "title": "App toevoegen aan {name}",
+        "back": "Terug",
+        "search": "Apps zoeken",
+        "add": "Toevoegen",
+        "added": "Toegevoegd",
+        "empty": "Geen app om toe te voegen.",
+        "noMatch": "Geen app komt overeen met ‘{query}’.",
+        "webOnly": "Deze app kiest zijn account op het web. Voeg hem toe via {host}.",
+        "addFailed": "{name} kon niet worden toegevoegd",
+        "categories": {
+            "payments": "Betalingen",
+            "ecommerce": "E-commerce",
+            "crm": "CRM",
+            "marketing": "Marketing",
+            "seo": "SEO",
+            "analytics": "Analytics",
+            "dev": "Developer",
+            "productivity": "Productiviteit",
+            "other": "Overig"
+        }
     }
 }

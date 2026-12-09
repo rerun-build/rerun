@@ -51,8 +51,8 @@
         "connect": "Kết nối",
         "connectNew": "Tài khoản mới",
         "empty": "Chưa có ứng dụng nào.",
-        "askInChat": "Hãy nhờ {name} trong chat để thêm một ứng dụng.",
-        "connectFailed": "Không thể kết nối {name}"
+        "connectFailed": "Không thể kết nối {name}",
+        "add": "Thêm ứng dụng"
     },
     "files": {
         "title": "Tệp",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} đang tạm dừng",
         "pausedMessage": "Gói của bạn không còn chỗ trống cho coworker. Hãy bắt đầu Pro tại rerun.build để dùng coworker không giới hạn.",
         "failed": "Không thể tạo coworker"
+    },
+    "catalog": {
+        "title": "Thêm ứng dụng cho {name}",
+        "back": "Quay lại",
+        "search": "Tìm ứng dụng",
+        "add": "Thêm",
+        "added": "Đã thêm",
+        "empty": "Không có ứng dụng nào để thêm.",
+        "noMatch": "Không có ứng dụng nào khớp với “{query}”.",
+        "webOnly": "Ứng dụng này chọn tài khoản trên web. Hãy thêm nó từ {host}.",
+        "addFailed": "Không thể thêm {name}",
+        "categories": {
+            "payments": "Thanh toán",
+            "ecommerce": "Thương mại điện tử",
+            "crm": "CRM",
+            "marketing": "Marketing",
+            "seo": "SEO",
+            "analytics": "Phân tích",
+            "dev": "Nhà phát triển",
+            "productivity": "Năng suất",
+            "other": "Khác"
+        }
     }
 }

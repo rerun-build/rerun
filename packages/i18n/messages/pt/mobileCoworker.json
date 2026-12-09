@@ -51,8 +51,8 @@
         "connect": "Conectar",
         "connectNew": "Nova conta",
         "empty": "Nenhum app ainda.",
-        "askInChat": "Peça a {name} no chat para adicionar um app.",
-        "connectFailed": "Não foi possível conectar {name}"
+        "connectFailed": "Não foi possível conectar {name}",
+        "add": "Adicionar um app"
     },
     "files": {
         "title": "Arquivos",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} está pausado",
         "pausedMessage": "Seu plano não tem vaga livre para coworker. Assine o Pro em rerun.build para ter coworkers ilimitados.",
         "failed": "Não foi possível criar o coworker"
+    },
+    "catalog": {
+        "title": "Adicionar um app a {name}",
+        "back": "Voltar",
+        "search": "Buscar apps",
+        "add": "Adicionar",
+        "added": "Adicionado",
+        "empty": "Nenhum app para adicionar.",
+        "noMatch": "Nenhum app corresponde a “{query}”.",
+        "webOnly": "Este app escolhe a conta na web. Adicione-o em {host}.",
+        "addFailed": "Não foi possível adicionar {name}",
+        "categories": {
+            "payments": "Pagamentos",
+            "ecommerce": "E-commerce",
+            "crm": "CRM",
+            "marketing": "Marketing",
+            "seo": "SEO",
+            "analytics": "Analytics",
+            "dev": "Desenvolvedor",
+            "productivity": "Produtividade",
+            "other": "Outros"
+        }
     }
 }

@@ -51,8 +51,8 @@
         "connect": "ربط",
         "connectNew": "حساب جديد",
         "empty": "لا يوجد تطبيق بعد.",
-        "askInChat": "اطلب من {name} في المحادثة إضافة تطبيق.",
-        "connectFailed": "تعذّر ربط {name}"
+        "connectFailed": "تعذّر ربط {name}",
+        "add": "إضافة تطبيق"
     },
     "files": {
         "title": "الملفات",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} متوقف مؤقتًا",
         "pausedMessage": "لا تتضمن خطتك مكانًا متاحًا لزميل جديد. اشترك في Pro على rerun.build لزملاء بلا حدود.",
         "failed": "تعذّر إنشاء الزميل"
+    },
+    "catalog": {
+        "title": "إضافة تطبيق إلى {name}",
+        "back": "رجوع",
+        "search": "البحث في التطبيقات",
+        "add": "إضافة",
+        "added": "تمت الإضافة",
+        "empty": "لا يوجد تطبيق لإضافته.",
+        "noMatch": "لا يوجد تطبيق يطابق «{query}».",
+        "webOnly": "يختار هذا التطبيق حسابه على الويب. أضِفه من {host}.",
+        "addFailed": "تعذّرت إضافة {name}",
+        "categories": {
+            "payments": "المدفوعات",
+            "ecommerce": "التجارة الإلكترونية",
+            "crm": "CRM",
+            "marketing": "التسويق",
+            "seo": "SEO",
+            "analytics": "التحليلات",
+            "dev": "المطوّرون",
+            "productivity": "الإنتاجية",
+            "other": "أخرى"
+        }
     }
 }

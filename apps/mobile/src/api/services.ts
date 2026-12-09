@@ -1,8 +1,17 @@
-import { mobileApi, type ConnectTarget, type InstallResultView, type ResolvedService } from '@rerun/contracts'
+import { mobileApi, type ConnectTarget, type InstallResultView, type ResolvedService, type ServiceSearchResultView } from '@rerun/contracts'
 
 import { hub } from '@/api/client'
 
 type Caller = { accessToken: string; workspaceId: number }
+
+export async function searchServices(caller: Caller, agentId: string, query: string, signal?: AbortSignal): Promise<ServiceSearchResultView[]> {
+    return hub(mobileApi.searchServices, { ...caller, signal, query: { agentId, ...(query && { query }) } })
+}
+
+// Without a query, the endpoint reads the catalog by category, `limit` apps from `offset`.
+export async function browseServices(caller: Caller, agentId: string, page: { offset: number; limit: number }, signal?: AbortSignal): Promise<ServiceSearchResultView[]> {
+    return hub(mobileApi.searchServices, { ...caller, signal, query: { agentId, ...page } })
+}
 
 export async function resolveServices(caller: Caller, agentId: string, services: { slug: string; reason?: string }[]): Promise<ResolvedService[]> {
     return hub(mobileApi.resolveServices, { ...caller, params: { id: agentId }, body: { services } })

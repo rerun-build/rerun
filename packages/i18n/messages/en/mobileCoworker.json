@@ -51,8 +51,8 @@
         "connect": "Connect",
         "connectNew": "New account",
         "empty": "No app yet.",
-        "askInChat": "Ask {name} in the chat to add an app.",
-        "connectFailed": "Could not connect {name}"
+        "connectFailed": "Could not connect {name}",
+        "add": "Add an app"
     },
     "files": {
         "title": "Files",
@@ -89,7 +89,30 @@
         "pausedMessage": "Your plan has no free coworker slot. Start Pro at rerun.build for unlimited coworkers.",
         "failed": "Could not create the coworker"
     },
+    "catalog": {
+        "title": "Add an app to {name}",
+        "back": "Back",
+        "search": "Search apps",
+        "add": "Add",
+        "added": "Added",
+        "empty": "No app to add.",
+        "noMatch": "No app matches “{query}”.",
+        "webOnly": "This app picks its account on the web. Add it from {host}.",
+        "addFailed": "Could not add {name}",
+        "categories": {
+            "payments": "Payments",
+            "ecommerce": "E-commerce",
+            "crm": "CRM",
+            "marketing": "Marketing",
+            "seo": "SEO",
+            "analytics": "Analytics",
+            "dev": "Developer",
+            "productivity": "Productivity",
+            "other": "Other"
+        }
+    },
     "_context": {
+        "catalog.webOnly": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",
         "access.noManagedBox": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",
         "access.noBoxYet": "{host} is the web address of the Rerun server the app is connected to (rerun.build, or a self-hosted one).",
         "details.filesCount": "The number of files the coworker keeps, shown as the value of the Files row.",

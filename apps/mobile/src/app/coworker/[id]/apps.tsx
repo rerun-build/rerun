@@ -1,6 +1,6 @@
 import type { InstalledServiceView } from '@rerun/contracts'
-import { router, useLocalSearchParams } from 'expo-router'
-import { useCallback, useEffect, useState } from 'react'
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
+import { useCallback, useState } from 'react'
 import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -37,7 +37,7 @@ export default function CoworkerAppsScreen() {
         )
     }, [accessToken, workspaceId, agentId])
 
-    useEffect(load, [load])
+    useFocusEffect(load)
 
     const connect = async (app: InstalledServiceView) => {
         if (!accessToken || !workspaceId || connectingKey || lock.locked) return
@@ -48,5 +48,5 @@ export default function CoworkerAppsScreen() {
         if (outcome.status === 'connected') load()
     }
 
-    return <CoworkerApps name={name} apps={apps} failed={failed} lock={lock} connectingKey={connectingKey} onConnect={connect} vault={vault} onLent={load} onBack={() => router.back()} />
+    return <CoworkerApps apps={apps} failed={failed} lock={lock} connectingKey={connectingKey} onConnect={connect} vault={vault} onLent={load} onAdd={() => router.push({ pathname: '/coworker/[id]/catalog', params: { id: agentId, name } })} onBack={() => router.back()} />
 }

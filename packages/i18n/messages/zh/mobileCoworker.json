@@ -51,8 +51,8 @@
         "connect": "连接",
         "connectNew": "新账号",
         "empty": "还没有应用。",
-        "askInChat": "在聊天中让 {name} 添加应用。",
-        "connectFailed": "无法连接 {name}"
+        "connectFailed": "无法连接 {name}",
+        "add": "添加应用"
     },
     "files": {
         "title": "文件",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} 已暂停",
         "pausedMessage": "您的套餐没有空余的同事名额。前往 rerun.build 开通 Pro，即可拥有无限同事。",
         "failed": "无法创建同事"
+    },
+    "catalog": {
+        "title": "为 {name} 添加应用",
+        "back": "返回",
+        "search": "搜索应用",
+        "add": "添加",
+        "added": "已添加",
+        "empty": "没有可添加的应用。",
+        "noMatch": "没有与“{query}”匹配的应用。",
+        "webOnly": "此应用需在网页上选择账号。请在 {host} 上添加。",
+        "addFailed": "无法添加 {name}",
+        "categories": {
+            "payments": "支付",
+            "ecommerce": "电子商务",
+            "crm": "CRM",
+            "marketing": "营销",
+            "seo": "SEO",
+            "analytics": "分析",
+            "dev": "开发者",
+            "productivity": "效率",
+            "other": "其他"
+        }
     }
 }

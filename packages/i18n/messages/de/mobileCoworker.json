@@ -51,8 +51,8 @@
         "connect": "Verbinden",
         "connectNew": "Neues Konto",
         "empty": "Noch keine App.",
-        "askInChat": "Bitte {name} im Chat, eine App hinzuzufügen.",
-        "connectFailed": "{name} konnte nicht verbunden werden"
+        "connectFailed": "{name} konnte nicht verbunden werden",
+        "add": "App hinzufügen"
     },
     "files": {
         "title": "Dateien",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} ist pausiert",
         "pausedMessage": "Dein Plan hat keinen freien Coworker-Platz. Starte Pro auf rerun.build für unbegrenzt viele Coworker.",
         "failed": "Der Coworker konnte nicht erstellt werden"
+    },
+    "catalog": {
+        "title": "App zu {name} hinzufügen",
+        "back": "Zurück",
+        "search": "Apps suchen",
+        "add": "Hinzufügen",
+        "added": "Hinzugefügt",
+        "empty": "Keine App zum Hinzufügen.",
+        "noMatch": "Keine App passt zu „{query}“.",
+        "webOnly": "Diese App wählt ihr Konto im Web. Füge sie auf {host} hinzu.",
+        "addFailed": "{name} konnte nicht hinzugefügt werden",
+        "categories": {
+            "payments": "Zahlungen",
+            "ecommerce": "E-Commerce",
+            "crm": "CRM",
+            "marketing": "Marketing",
+            "seo": "SEO",
+            "analytics": "Analytics",
+            "dev": "Entwicklung",
+            "productivity": "Produktivität",
+            "other": "Sonstiges"
+        }
     }
 }

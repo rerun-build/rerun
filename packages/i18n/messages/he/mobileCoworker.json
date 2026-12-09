@@ -51,8 +51,8 @@
         "connect": "לחבר",
         "connectNew": "חשבון חדש",
         "empty": "עדיין אין אפליקציות.",
-        "askInChat": "אפשר לבקש מ-{name} בצ'אט להוסיף אפליקציה.",
-        "connectFailed": "לא ניתן לחבר את {name}"
+        "connectFailed": "לא ניתן לחבר את {name}",
+        "add": "הוספת אפליקציה"
     },
     "files": {
         "title": "קבצים",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name} מושהה",
         "pausedMessage": "בתוכנית שלך אין מקום פנוי לעמית. אפשר להתחיל Pro ב-rerun.build לעמיתים ללא הגבלה.",
         "failed": "לא ניתן ליצור את העמית"
+    },
+    "catalog": {
+        "title": "הוספת אפליקציה ל{name}",
+        "back": "חזרה",
+        "search": "חיפוש אפליקציות",
+        "add": "הוספה",
+        "added": "נוספה",
+        "empty": "אין אפליקציה להוספה.",
+        "noMatch": "אין אפליקציה שמתאימה ל“{query}”.",
+        "webOnly": "האפליקציה הזו בוחרת את החשבון שלה באתר. אפשר להוסיף אותה מ{host}.",
+        "addFailed": "לא ניתן להוסיף את {name}",
+        "categories": {
+            "payments": "תשלומים",
+            "ecommerce": "מסחר מקוון",
+            "crm": "CRM",
+            "marketing": "שיווק",
+            "seo": "SEO",
+            "analytics": "אנליטיקה",
+            "dev": "פיתוח",
+            "productivity": "פרודוקטיביות",
+            "other": "אחר"
+        }
     }
 }

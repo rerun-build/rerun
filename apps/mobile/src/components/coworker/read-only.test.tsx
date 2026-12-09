@@ -31,7 +31,7 @@ describe('a coworker the caller only uses', () => {
 
     it('shows the apps to connect with a greyed Connect that does nothing', async () => {
         const onConnect = jest.fn()
-        await render(<CoworkerApps name="Scout" apps={APPS_TO_CONNECT} connectingKey={null} lock={USE_ONLY} onConnect={onConnect} onBack={() => {}} />)
+        await render(<CoworkerApps apps={APPS_TO_CONNECT} connectingKey={null} lock={USE_ONLY} onConnect={onConnect} onAdd={() => {}} onBack={() => {}} />)
         expect(screen.getByText(BOX_MANAGE_TEXT)).toBeTruthy()
         const [connect] = screen.getAllByRole('button', { name: 'Connect' })
         expect(connect.props.accessibilityState).toMatchObject({ disabled: true })
@@ -51,7 +51,7 @@ describe('a coworker whose level is not known yet', () => {
 
     it('keeps Connect greyed without saying why', async () => {
         const onConnect = jest.fn()
-        await render(<CoworkerApps name="Scout" apps={APPS_TO_CONNECT} connectingKey={null} lock={UNKNOWN} onConnect={onConnect} onBack={() => {}} />)
+        await render(<CoworkerApps apps={APPS_TO_CONNECT} connectingKey={null} lock={UNKNOWN} onConnect={onConnect} onAdd={() => {}} onBack={() => {}} />)
         expect(screen.queryByText(BOX_MANAGE_TEXT)).toBeNull()
         const [connect] = screen.getAllByRole('button', { name: 'Connect' })
         expect(connect.props.accessibilityState).toMatchObject({ disabled: true })

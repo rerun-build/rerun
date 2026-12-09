@@ -1,17 +1,18 @@
 import type { InstalledServiceView } from '@rerun/contracts'
 import { Image } from 'expo-image'
 import { Fragment } from 'react'
-import { View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { OPEN_LOCK, type ManageLock } from '@/auth/access'
 import { AppText } from '@/components/ui/AppText'
 import { Badge } from '@/components/ui/Badge'
 import { Button } from '@/components/ui/Button'
-import { Card, GROUPED_ROW_HEIGHT, Separator } from '@/components/ui/GroupedList'
+import { Card, GROUPED_ROW_HEIGHT, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { FromVault } from '@/components/vault/FromVault'
 import type { VaultLending } from '@/data/useVaultAccounts'
+import { hubAssetUrl } from '@/lib/hub-asset'
 import { useTheme } from '@/theme/theme'
 import { radius, spacing } from '@/theme/tokens'
 import { webHost } from '@/config/environment'
@@ -28,12 +29,13 @@ const ATTENTION: Partial<Record<InstalledServiceView['status'], { label: 'needsS
     error: { label: 'error', tone: 'red' },
 }
 
-function AppIcon({ app }: { app: InstalledServiceView }) {
+export function AppIcon({ app, size = ICON_SIZE }: { app: { name: string; icon: string | null }; size?: number }) {
     const theme = useTheme()
+    const uri = hubAssetUrl(app.icon)
     return (
-        <View style={{ width: ICON_SIZE, height: ICON_SIZE, borderRadius: radius.sm, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: theme.muted, alignItems: 'center', justifyContent: 'center' }}>
-            {app.icon?.startsWith('http') ? (
-                <Image source={{ uri: app.icon }} contentFit="contain" style={{ width: 22, height: 22 }} />
+        <View style={{ width: size, height: size, borderRadius: size > ICON_SIZE ? radius.md : radius.sm, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: theme.muted, borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border, alignItems: 'center', justifyContent: 'center' }}>
+            {uri ? (
+                <Image source={{ uri }} contentFit="contain" style={{ width: Math.round(size * 0.68), height: Math.round(size * 0.68) }} />
             ) : (
                 <AppText variant="headline" tone="muted" maxFontSizeMultiplier={1}>
                     {app.name.charAt(0)}
@@ -93,7 +95,6 @@ function AppsSkeleton() {
 }
 
 type CoworkerAppsProps = {
-    name: string
     // Null while on its way.
     apps: InstalledServiceView[] | null
     connectingKey: string | null
@@ -104,16 +105,19 @@ type CoworkerAppsProps = {
     failed?: boolean
     // Whether the caller can change the coworker's apps, and why not when they cannot.
     lock?: ManageLock
+    onAdd: () => void
     onBack: () => void
 }
 
-// What the coworker is connected to. Adding an app goes through the chat: the coworker picks it, and
-// its card connects it.
-export function CoworkerApps({ name, apps, connectingKey, onConnect, vault, onLent = () => {}, failed, lock = OPEN_LOCK, onBack }: CoworkerAppsProps) {
+// What the coworker is connected to, and the way to the catalog to add one more.
+export function CoworkerApps({ apps, connectingKey, onConnect, vault, onLent = () => {}, failed, lock = OPEN_LOCK, onAdd, onBack }: CoworkerAppsProps) {
     const t = useTranslations('mobileCoworker.apps')
     const tAccess = useTranslations('mobileCoworker.access')
     return (
         <CoworkerPage title={t('title')} onBack={onBack}>
+            <Card>
+                <SettingsRow icon="plus" label={t('add')} accessory="chevron" disabled={lock.locked} onPress={onAdd} />
+            </Card>
             <View style={{ gap: spacing.sm }}>
                 {!apps ? (
                     failed ? <LoadFailed /> : <AppsSkeleton />
@@ -138,9 +142,11 @@ export function CoworkerApps({ name, apps, connectingKey, onConnect, vault, onLe
                         })}
                     </Card>
                 )}
-                <AppText variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
-                    {lock.reason ? tAccess(lock.reason, { host: webHost }) : t('askInChat', { name })}
-                </AppText>
+                {lock.reason ? (
+                    <AppText variant="footnote" tone="muted" style={{ paddingHorizontal: spacing.lg }}>
+                        {tAccess(lock.reason, { host: webHost })}
+                    </AppText>
+                ) : null}
             </View>
         </CoworkerPage>
     )

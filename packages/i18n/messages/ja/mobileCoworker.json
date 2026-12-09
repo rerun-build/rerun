@@ -51,8 +51,8 @@
         "connect": "接続",
         "connectNew": "新しいアカウント",
         "empty": "アプリはまだありません。",
-        "askInChat": "アプリを追加するには、チャットで{name}に依頼してください。",
-        "connectFailed": "{name}を接続できませんでした"
+        "connectFailed": "{name}を接続できませんでした",
+        "add": "アプリを追加"
     },
     "files": {
         "title": "ファイル",
@@ -88,5 +88,27 @@
         "pausedTitle": "{name}は一時停止中です",
         "pausedMessage": "ご利用のプランには空きのコワーカー枠がありません。rerun.buildでProを開始すると、コワーカーを無制限に使えます。",
         "failed": "コワーカーを作成できませんでした"
+    },
+    "catalog": {
+        "title": "{name}にアプリを追加",
+        "back": "戻る",
+        "search": "アプリを検索",
+        "add": "追加",
+        "added": "追加済み",
+        "empty": "追加できるアプリはありません。",
+        "noMatch": "「{query}」に一致するアプリはありません。",
+        "webOnly": "このアプリはウェブでアカウントを選びます。{host} から追加してください。",
+        "addFailed": "{name}を追加できませんでした",
+        "categories": {
+            "payments": "決済",
+            "ecommerce": "EC",
+            "crm": "CRM",
+            "marketing": "マーケティング",
+            "seo": "SEO",
+            "analytics": "分析",
+            "dev": "開発者",
+            "productivity": "生産性",
+            "other": "その他"
+        }
     }
 }

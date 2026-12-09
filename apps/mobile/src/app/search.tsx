@@ -1,7 +1,7 @@
 import { parseQuery, searchItems, type Box, type ConversationHit } from '@rerun/contracts'
 import { router } from 'expo-router'
 import { useEffect, useMemo, useState } from 'react'
-import { Pressable, ScrollView, TextInput, View } from 'react-native'
+import { Pressable, ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -18,10 +18,10 @@ import { SectionHeader } from '@/components/home/SectionHeader'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { AppText } from '@/components/ui/AppText'
 import { GlassButton } from '@/components/ui/GlassButton'
-import { Icon } from '@/components/ui/Icon'
+import { SearchField } from '@/components/ui/SearchField'
 import { cachedBoard } from '@/data/local-cache'
 import { useTimeAgo } from '@/lib/time'
-import { fonts, radius, spacing } from '@/theme/tokens'
+import { spacing } from '@/theme/tokens'
 import { useTheme } from '@/theme/theme'
 import { foremanNameValues, useForemanName } from '@/data/useForemanName'
 
@@ -133,10 +133,7 @@ export default function Search() {
         <View style={{ flex: 1, backgroundColor: theme.background, paddingTop: insets.top + spacing.sm, paddingLeft: pane.left, paddingRight: pane.right }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingBottom: spacing.md, marginLeft: topBar.left - pane.left, marginRight: topBar.right - pane.right }}>
                 <GlassButton symbol="chevron-left" label={t('search.back')} onPress={() => router.back()} />
-                <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: spacing.sm, height: 44, paddingHorizontal: spacing.md, borderRadius: radius.pill, backgroundColor: theme.muted }}>
-                    <Icon name="search" size={15} color={theme.mutedForeground} />
-                    <TextInput value={query} onChangeText={setQuery} placeholder={t('search.placeholder')} placeholderTextColor={theme.mutedForeground} autoFocus autoCorrect={false} autoCapitalize="none" returnKeyType="search" clearButtonMode="while-editing" style={{ flex: 1, fontFamily: fonts.regular, fontSize: 16, color: theme.foreground }} />
-                </View>
+                <SearchField value={query} onChangeText={setQuery} placeholder={t('search.placeholder')} autoFocus />
             </View>
             <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingBottom: insets.bottom + spacing.xl }}>
                 {asked.length > 0 && scope !== 'agents' && (
