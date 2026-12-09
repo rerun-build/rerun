@@ -1245,7 +1245,7 @@ Import a whole skill from raw markdown, with its bundled files.
 `name` and `description` fill a frontmatter that lacks them. `slug` names an existing skill to
 replace (`404` when there is none); `overwrite: true` replaces the skill that has the derived slug.
 `201` for a new skill, `200` for a replaced one, `400` on invalid markdown or an out-of-folder path,
-`409` if the name is taken. Limits: 200 reference files, 10 MB per file, 50 MB total including
+`409` if the name is taken or the skill belongs to an installed app. Limits: 200 reference files, 10 MB per file, 50 MB total including
 `SKILL.md`.
 
 ### `GET /agents/:id/skills/:slug`

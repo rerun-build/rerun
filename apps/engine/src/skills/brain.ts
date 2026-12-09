@@ -2,7 +2,7 @@ import { existsSync } from 'node:fs'
 import { cp, mkdir, readFile, rename, rm, stat } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { z } from 'zod'
-import { engineSlug, brainSkillAudienceSchema, type BrainSkill, type BrainSkillAudience } from '@rerun/contracts'
+import { brainSkillAudienceSchema, type BrainSkill, type BrainSkillAudience } from '@rerun/contracts'
 import { agentSpaceId } from '../brain/boxes.js'
 import { brainSkillsDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
@@ -19,6 +19,7 @@ import {
     readShelfSkill,
     shelfSkillDir,
     shelfSkillExists,
+    skillSlugFor,
     writeShelfSkillFolder,
     type Skill,
     type SkillShelf,
@@ -86,9 +87,7 @@ export async function readBrainSkill(slug: string): Promise<BrainSkill> {
 
 export function createBrainSkill(input: { name: string; description: string; body: string; author: string }): Promise<BrainSkill> {
     return withKeyedLock(LOCK, async () => {
-        // A name in a script engineSlug drops (Japanese, Cyrillic, emoji) still needs a folder, and is
-        // then told apart from the others by its name since the slug is drawn at random.
-        const slug = engineSlug(input.name) || `skill-${newId().slice(0, 8)}`
+        const slug = (await skillSlugFor(brainSkillShelf(), input.name)) || `skill-${newId().slice(0, 8)}`
         const taken = brainSkillExists(slug) || (await listBrainSkillSummaries()).some(skill => skill.name === input.name)
         if (taken) throw conflict(`A skill named "${input.name}" is already in the Brain`)
         await writeShelfSkillFolder(brainSkillShelf(), { slug, name: input.name, description: input.description, body: input.body, files: [] })

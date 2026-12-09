@@ -198,13 +198,16 @@ describe('skill_edit', () => {
 })
 
 describe('connector skills', () => {
+    let chineseSlug = ''
+
     beforeAll(async () => {
         await run('skill_create', { name: 'Stripe Payments', description: 'd', body: 'the connector procedure' })
         await run('skill_write_file', { slug: 'stripe-payments', path: 'references/api.md', content: 'endpoints' })
+        chineseSlug = (await run('skill_create', { name: '支付流程', description: 'd', body: 'the connector procedure' })).replace('Created skill ', '')
         await mkdir(resolve(ws, '.rerun'), { recursive: true })
         await writeFile(
             resolve(ws, '.rerun/services.json'),
-            JSON.stringify({ services: { stripe: { status: 'active', mcpServers: ['stripe'], envKeys: [], skills: ['stripe-payments'] } } }),
+            JSON.stringify({ services: { stripe: { status: 'active', mcpServers: ['stripe'], envKeys: [], skills: ['stripe-payments', chineseSlug] } } }),
             'utf8',
         )
     })
@@ -239,6 +242,12 @@ describe('connector skills', () => {
     it('refuses a skill_create whose name lands on the same slug', async () => {
         expect(await run('skill_create', { name: 'stripe payments', description: 'd', body: 'mine' })).toContain('read-only')
         expect(await body('stripe-payments')).toContain('the connector procedure')
+    })
+
+    it('refuses a skill_create whose name in Chinese lands on its folder', async () => {
+        expect(chineseSlug).toMatch(/^skill-[a-z0-9]{8}$/)
+        expect(await run('skill_create', { name: '支付流程', description: 'd', body: 'mine' })).toContain('read-only')
+        expect(await body(chineseSlug)).toContain('the connector procedure')
     })
 
     it('refuses a skill_import that would overwrite it', async () => {

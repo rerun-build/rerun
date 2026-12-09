@@ -134,6 +134,19 @@ export function shelfSkillExists(shelf: SkillShelf, slug: string): boolean {
     return existsSync(shelfSkillFile(shelf, slug))
 }
 
+// A name in a script engineSlug drops (Chinese, Japanese, Cyrillic, emoji) still needs a folder. One
+// made of punctuation alone comes back empty and the caller decides: a coworker refuses it, the Brain
+// draws a slug. Edits rewrite a skill from its name, so such a name first finds the folder a skill of
+// that name already has.
+export async function skillSlugFor(shelf: SkillShelf, name: string, proposed?: string | null): Promise<string> {
+    const derived = engineSlug(name)
+    if (derived || !/[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(name)) return derived
+    const named = (await listShelfSkillSummaries(shelf)).find(skill => skill.name === name)
+    if (named) return named.slug
+    const fallback = engineSlug(proposed ?? '')
+    return fallback && !shelfSkillExists(shelf, fallback) ? fallback : `skill-${newId().slice(0, 8)}`
+}
+
 export async function deleteShelfSkill(shelf: SkillShelf, slug: string): Promise<void> {
     await rm(shelfSkillDir(shelf, slug), { recursive: true, force: true })
 }
@@ -163,7 +176,7 @@ export function readSkill(agentId: string, slug: string): Promise<Skill> {
 
 export async function writeSkill(agentId: string, name: string, description: string, body: string): Promise<Skill> {
     const shelf = agentSkillShelf(agentId)
-    const slug = engineSlug(name)
+    const slug = await skillSlugFor(shelf, name)
     await mkdir(shelfSkillDir(shelf, slug), { recursive: true })
     const front = matter.stringify(`\n${body.trim()}\n`, { name, description })
     await writeFile(shelfSkillFile(shelf, slug), front, 'utf8')

@@ -27,11 +27,13 @@ function proposalResult(status: 'shown' | 'merged', proposalId: string, message:
 }
 
 export function proposalFingerprint(input: { mode: string; slug: string | null; title: string; instruction: string }): string {
-    const target = input.slug ?? engineSlug(input.title)
+    const target = input.slug ?? (engineSlug(input.title) || input.title.trim().toLowerCase())
     const rule = input.instruction
         .toLowerCase()
         .normalize('NFKD')
-        .replace(/[^a-z0-9\s]/g, '')
+        // Latin letters outside a-z (œ, ß, ø) are dropped as they always were, so a Latin rule keeps the
+        // fingerprint stored with its proposal, while every other script now counts.
+        .replace(/[^\p{L}\p{N}\s]|(?![a-z])\p{Script=Latin}/gu, '')
         .replace(/\s+/g, ' ')
         .trim()
     return createHash('sha256').update(`${input.mode}|${target}|${rule}`).digest('hex').slice(0, 32)

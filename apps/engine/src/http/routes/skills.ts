@@ -3,12 +3,13 @@ import type { Context } from 'hono'
 import { Readable } from 'node:stream'
 import { z } from 'zod'
 import { create } from 'tar'
-import { engineSlug, MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES, skillFilePayloadSchema } from '@rerun/contracts'
-import { deleteSkill, listSkills, parseSkillMarkdown, readSkill, skillExists, writeSkill, writeSkillFolder } from '../../skills/loader.js'
+import { connectorSkillReadOnlyError, MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES, skillFilePayloadSchema } from '@rerun/contracts'
+import { agentSkillShelf, deleteSkill, listSkills, parseSkillMarkdown, readSkill, skillExists, skillSlugFor, writeSkill, writeSkillFolder } from '../../skills/loader.js'
 import { skillDir, skillsDir } from '../../config/paths.js'
 import { createFilesRouter } from './files.js'
 import { listUsableSkillSummaries } from '../../skills/brain.js'
 import { agentExists } from '../../agents/loader.js'
+import { connectorSkillOwners } from '../../services/registry.js'
 import { badRequest, notFound } from '../../lib/errors.js'
 
 export const skillRoutes = new Hono()
@@ -91,10 +92,13 @@ skillRoutes.post('/import', async c => {
         return c.json({ error: err instanceof Error ? err.message : 'Invalid skill file' }, 400)
     }
 
-    const slug = input.slug ?? engineSlug(parsed.name)
+    const slug = input.slug ?? (await skillSlugFor(agentSkillShelf(agentId), parsed.name))
     const existed = skillExists(agentId, slug)
     if (input.slug && !existed) return c.json({ error: 'skill not found' }, 404)
     if (existed && !input.overwrite) return c.json({ error: `A skill named "${parsed.name}" already exists` }, 409)
+    // The hub cannot tell which folder a name in another script lands in, so the engine guards it here.
+    const service = (await connectorSkillOwners(agentId)).get(slug)
+    if (service) return c.json({ error: connectorSkillReadOnlyError(slug, service) }, 409)
 
     try {
         const skill = await writeSkillFolder(agentId, { slug, name: parsed.name, description: parsed.description, body: parsed.body, files: input.files })

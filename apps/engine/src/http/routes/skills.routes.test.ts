@@ -6,11 +6,11 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-skills-routes-
 process.env.RERUN_API_KEY = ''
 
 const { describe, expect, it, beforeAll } = await import('vitest')
-const { mkdir } = await import('node:fs/promises')
+const { mkdir, writeFile } = await import('node:fs/promises')
 const { createServer } = await import('../server.js')
 const { agentConfigSchema } = await import('../../agents/types.js')
 const { writeAgentConfig } = await import('../../agents/config-write.js')
-const { agentDir } = await import('../../config/paths.js')
+const { agentDir, workspaceDir } = await import('../../config/paths.js')
 
 const id = 'skillroutes'
 const app = createServer()
@@ -97,6 +97,16 @@ describe('skill routes', () => {
         const res = await send('POST', '/import', { content })
         expect(res.status).toBe(400)
         expect(await res.json()).toEqual({ error })
+    })
+
+    it('refuses to import over the skill of an app, whatever script its name is in', async () => {
+        const created = (await (await send('POST', '', { name: '支付流程', body: 'the connector procedure' })).json()) as Skill
+        await mkdir(resolve(workspaceDir(id), '.rerun'), { recursive: true })
+        await writeFile(resolve(workspaceDir(id), '.rerun/services.json'), JSON.stringify({ services: { stripe: { status: 'active', mcpServers: [], envKeys: [], skills: [created.slug] } } }), 'utf8')
+
+        const res = await send('POST', '/import', { content: '---\nname: 支付流程\n---\n\nmine\n', overwrite: true })
+        expect(res.status).toBe(409)
+        expect(((await (await send('GET', `/${created.slug}`)).json()) as Skill).body).toBe('the connector procedure')
     })
 
     it('404s on the skills of an unknown agent', async () => {

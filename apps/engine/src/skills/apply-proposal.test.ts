@@ -147,6 +147,43 @@ describe('applySkillProposal', () => {
     })
 })
 
+// engineSlug keeps only a-z and 0-9, so a name written in Chinese gives it nothing to file the skill under.
+describe('a new skill named in a non-Latin script', () => {
+    it('is filed under the slug the coworker proposed and keeps its name', async () => {
+        draft.value = { name: '固定安排不擅自顺延', description: '固定时段不顺延', body: '固定安排不擅自顺延到第二天。' }
+        const row = await accepted({ mode: 'create', slug: 'no-auto-postpone-fixed-slots', title: '固定安排不擅自顺延' })
+
+        await applySkillProposal(agent, row)
+
+        const after = await getSkillProposal(id, row.id)
+        expect({ status: after?.status, error: after?.error, appliedSlug: after?.appliedSlug }).toEqual({ status: 'applied', error: null, appliedSlug: 'no-auto-postpone-fixed-slots' })
+        expect(await readFile(resolve(skillDir(id, 'no-auto-postpone-fixed-slots'), 'SKILL.md'), 'utf8')).toContain('name: 固定安排不擅自顺延')
+    })
+
+    it('gets a folder of its own when the coworker proposed no slug', async () => {
+        draft.value = { name: '早报格式', description: '早报', body: '早报先列天气再列日程。' }
+        const row = await accepted({ mode: 'create', slug: null, title: '早报格式' })
+
+        await applySkillProposal(agent, row)
+
+        const after = await getSkillProposal(id, row.id)
+        expect(after?.status).toBe('applied')
+        expect(after?.appliedSlug).toMatch(/^skill-[a-z0-9]{8}$/)
+    })
+
+    it('never overwrites another skill sitting at the proposed slug', async () => {
+        await writeSkillFolder(id, { slug: 'taken-slug', name: 'Taken', description: 'Another skill', body: 'Keep me.', files: [] })
+        draft.value = { name: '排期不重叠', description: '排期', body: '日程之间不能重叠。' }
+        const row = await accepted({ mode: 'create', slug: 'taken-slug', title: '排期不重叠' })
+
+        await applySkillProposal(agent, row)
+
+        const after = await getSkillProposal(id, row.id)
+        expect(after?.appliedSlug).toMatch(/^skill-[a-z0-9]{8}$/)
+        expect(await readFile(resolve(skillDir(id, 'taken-slug'), 'SKILL.md'), 'utf8')).toContain('Keep me.')
+    })
+})
+
 // The agent follows the box default, which is the keyless Rerun connection, while the user chats
 // on a subscription picked in the composer: the case where the Rerun budget is spent.
 describe('the model the skill is written with', () => {

@@ -181,4 +181,27 @@ describe('proposalFingerprint', () => {
         const b = proposalFingerprint({ mode: 'edit', slug: 'newsletter', title: 'Newsletter', instruction: 'Every post ends with a CTA.' })
         expect(a).not.toBe(b)
     })
+
+    // A rule written in Latin letters hashes as it always has, so the proposals already on disk keep matching.
+    it('keeps the fingerprint a Latin rule with accents always had', () => {
+        const fingerprint = proposalFingerprint({ mode: 'create', slug: 'publishing', title: 'Publication', instruction: 'Chaque publication se termine par un CTA, même courte.' })
+        expect(fingerprint).toBe('474091770af82c4b743158059511f5a4')
+    })
+
+    it('keeps the fingerprint of a rule with Latin letters NFKD leaves whole', () => {
+        const fingerprint = proposalFingerprint({ mode: 'create', slug: 'oeuvres', title: 'Œuvres', instruction: 'Chaque œuvre se termine par un CTA. Immer mit Grüßen schließen.' })
+        expect(fingerprint).toBe('7566a9944f24c0974fbba228228d0189')
+    })
+
+    it('separates two different rules written in Chinese with no slug', () => {
+        const a = proposalFingerprint({ mode: 'create', slug: null, title: '排期不重叠', instruction: '日程之间不能重叠。' })
+        const b = proposalFingerprint({ mode: 'create', slug: null, title: '早报格式', instruction: '早报先列天气再列日程。' })
+        expect(a).not.toBe(b)
+    })
+
+    it('ignores the punctuation of the same rule written in Chinese', () => {
+        const a = proposalFingerprint({ mode: 'create', slug: null, title: '排期不重叠', instruction: '日程之间不能重叠。' })
+        const b = proposalFingerprint({ mode: 'create', slug: null, title: '排期不重叠', instruction: '日程之间，不能重叠！' })
+        expect(a).toBe(b)
+    })
 })

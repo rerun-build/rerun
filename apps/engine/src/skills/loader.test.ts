@@ -161,6 +161,22 @@ describe('writeSkillFolder', () => {
     })
 })
 
+describe('writeSkill with a name in a non-Latin script', () => {
+    it('creates the skill under a folder of its own', async () => {
+        const skill = await writeSkill(id, '训练计划顺延', '训练', '训练顺延到第二天。')
+        expect(skill.slug).toMatch(/^skill-[a-z0-9]{8}$/)
+        expect(skill.name).toBe('训练计划顺延')
+    })
+
+    it('rewrites the same folder on the next write of that name, as an edit does', async () => {
+        const first = await writeSkill(id, '训练计划顺延', '训练', 'v1')
+        const second = await writeSkill(id, '训练计划顺延', '训练', 'v2')
+        expect(second.slug).toBe(first.slug)
+        expect(second.body).toBe('v2')
+        expect((await listSkillSummaries(id)).length).toBe(1)
+    })
+})
+
 describe('parseSkillMarkdown', () => {
     it('reads name, description and a trimmed body from the frontmatter', () => {
         expect(parseSkillMarkdown('---\nname: "  Research  "\ndescription: Looks things up\n---\n\n  Do research.  \n')).toEqual({

@@ -60,6 +60,14 @@ describe('Brain skill routes', () => {
         expect((await send('POST', '/brain/skills', { name: 'Empty', body: '  ', author: 'user:ada@acme.test' })).status).toBe(400)
     })
 
+    it('takes a name made of punctuation alone under a slug of its own', async () => {
+        const res = await send('POST', '/brain/skills', { name: '!!!', body: 'Steps.', author: 'user:ada@acme.test' })
+        expect(res.status).toBe(201)
+        const skill = (await res.json()) as BrainSkill
+        expect(skill.slug).toMatch(/^skill-[0-9a-z]{8}$/)
+        expect((await send('DELETE', `/brain/skills/${skill.slug}`)).status).toBe(204)
+    })
+
     it('takes a name slugify cannot spell, once', async () => {
         const res = await send('POST', '/brain/skills', { name: '週次レポート', body: 'Steps.', author: 'user:ada@acme.test' })
         expect(res.status).toBe(201)
