@@ -2,6 +2,7 @@ import { FOREMAN_AGENT_ID, FOREMAN_HUB_TOKEN_HEADER } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { readRerunCredit } from '@/app/api/_services/ai-status-hub.service'
+import { dispatchBoardHubTool } from '@/app/api/_services/board-hub.service'
 import { dispatchCreateAgentHubTool } from '@/app/api/_services/create-agent-hub.service'
 import { dispatchAccountTool } from '@/app/api/_services/mcp-account.service'
 import { dispatchHubTool } from '@/app/api/_services/services.service'
@@ -19,6 +20,7 @@ vi.mock('@/app/api/_services/team-hub.service', async () => ({ dispatchTeamHubTo
 vi.mock('@/app/api/_services/ai-status-hub.service', () => ({ readRerunCredit: vi.fn(), isAiStatusHubTool: (name: string) => name === 'rerun_credit' }))
 vi.mock('@/app/api/_services/mcp-account.service', () => ({ dispatchAccountTool: vi.fn() }))
 vi.mock('@/app/api/_services/create-agent-hub.service', () => ({ dispatchCreateAgentHubTool: vi.fn(), isCreateAgentHubTool: (name: string) => name === 'create_agent' || name === 'list_spaces' }))
+vi.mock('@/app/api/_services/board-hub.service', () => ({ dispatchBoardHubTool: vi.fn(), isBoardHubTool: (name: string) => name.startsWith('board_') }))
 vi.mock('@/app/api/_auth/ownership', () => ({ workspaceFounderUserId: vi.fn().mockResolvedValue('founder') }))
 vi.mock('@/lib/foreman/onboarding-tools', () => ({ dispatchWorkspaceOnboardingTool: vi.fn() }))
 vi.mock('@/lib/foreman/search-docs', () => ({ searchDocs: vi.fn() }))
@@ -140,6 +142,24 @@ describe('POST /api/hub', () => {
 
         expect(response.status).toBe(200)
         expect(dispatchCreateAgentHubTool).not.toHaveBeenCalled()
+    })
+
+    it('lets a coworker move only itself on the board', async () => {
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { id: 'agent-1' }, error: null })
+        vi.mocked(dispatchBoardHubTool).mockResolvedValue({ box: 'Sales', position: { col: 2, row: 0 } })
+        const args = { col: 2, row: 0 }
+
+        const response = await POST(hubRequest({ agent: 'engine-agent', body: { tool: 'board_move', args } }))
+
+        expect(await response.json()).toEqual({ box: 'Sales', position: { col: 2, row: 0 } })
+        expect(dispatchBoardHubTool).toHaveBeenCalledWith('agent-1', WORKSPACE_ID, 'board_move', args)
+        expect(dispatchHubTool).not.toHaveBeenCalled()
+    })
+
+    it('never hands the board tools to the foreman, which has no cell', async () => {
+        await POST(hubRequest({ agent: FOREMAN_AGENT_ID, foremanToken: mintForemanHubToken(WORKSPACE_ID), body: { tool: 'board_move', args: { box: 'Sales' } } }))
+
+        expect(dispatchBoardHubTool).not.toHaveBeenCalled()
     })
 
     it('answers a coworker asking for the Rerun credit of the workspace its engine key names', async () => {

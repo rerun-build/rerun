@@ -15,8 +15,8 @@ import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
 import type { EngineAgentConfigPatch } from '@/lib/engine/types'
 import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImageRef, type CoworkerLook, reportBestEffortFailure } from '@rerun/contracts'
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
-import { AGENT_SPAN, UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
-import { grownSpaceRect, spaceBounds, type NewSpaceRect } from '@/lib/board/space-layout'
+import { UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
+import { agentAnchorRange, grownSpaceRect, spaceBounds, type NewSpaceRect } from '@/lib/board/space-layout'
 import type { GridPosition } from '@/lib/board/types'
 import { workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { coworkerLanguageFor } from '@/app/api/_services/coworker-language.service'
@@ -62,8 +62,9 @@ type ServiceRoleClient = ReturnType<typeof createServiceRoleClient>
 // The first free anchor (top/north cell) of `bounds` where a coworker's footprint fits without
 // overlapping one already there, read row by row.
 function firstFreeCell(bounds: NewSpaceRect, anchors: GridPosition[]): GridPosition | null {
-    for (let row = bounds.rowStart; row <= bounds.rowEnd - (AGENT_SPAN - 1); row++) {
-        for (let col = bounds.colStart; col <= bounds.colEnd - (AGENT_SPAN - 1); col++) {
+    const { colMin, colMax, rowMin, rowMax } = agentAnchorRange(bounds)
+    for (let row = rowMin; row <= rowMax; row++) {
+        for (let col = colMin; col <= colMax; col++) {
             if (!anchors.some(o => agentsOverlap({ col, row }, o))) return { col, row }
         }
     }

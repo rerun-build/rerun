@@ -19,6 +19,12 @@ export function spaceBounds(space: SpaceRect): NewSpaceRect {
     return { colStart: colMin, colEnd: colMax, rowStart: rowMin, rowEnd: rowMax }
 }
 
+// The anchor is the top cell of a coworker's 2 by 2 tile, so the tile stays inside `bounds` only up
+// to its far edge less one cell.
+export function agentAnchorRange(bounds: NewSpaceRect) {
+    return { colMin: bounds.colStart, colMax: bounds.colEnd - (AGENT_SPAN - 1), rowMin: bounds.rowStart, rowMax: bounds.rowEnd - (AGENT_SPAN - 1) }
+}
+
 // How many Boxes per row before starting the next. An organisation of six divisions stacked in a
 // column becomes, in iso, a diagonal of fifty rows: the camera zooms out until no tile is readable.
 // Three abreast fit in the frame.
