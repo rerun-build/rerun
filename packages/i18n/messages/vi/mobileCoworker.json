@@ -16,6 +16,8 @@
         "delete": "Xóa coworker",
         "edit": "Sửa",
         "model": "Model",
+        "backups": "Dự phòng",
+        "backupsWorkspace": "Workspace: {chain}",
         "files": "Tệp",
         "apps": "Ứng dụng",
         "routines": "Tác vụ định kỳ",

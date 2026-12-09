@@ -16,6 +16,8 @@
         "delete": "למחוק את העמית",
         "edit": "לערוך",
         "model": "מודל",
+        "backups": "גיבויים",
+        "backupsWorkspace": "סביבת העבודה: {chain}",
         "files": "קבצים",
         "apps": "אפליקציות",
         "routines": "שגרות",

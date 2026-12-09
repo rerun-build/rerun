@@ -16,6 +16,8 @@
         "delete": "동료 삭제",
         "edit": "편집",
         "model": "모델",
+        "backups": "백업",
+        "backupsWorkspace": "워크스페이스: {chain}",
         "files": "파일",
         "apps": "앱",
         "routines": "루틴",

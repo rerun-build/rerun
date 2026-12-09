@@ -16,6 +16,8 @@
         "delete": "Excluir coworker",
         "edit": "Editar",
         "model": "Modelo",
+        "backups": "Reservas",
+        "backupsWorkspace": "Workspace: {chain}",
         "files": "Arquivos",
         "apps": "Apps",
         "routines": "Rotinas",

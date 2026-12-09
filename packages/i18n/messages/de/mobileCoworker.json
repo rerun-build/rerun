@@ -16,6 +16,8 @@
         "delete": "Coworker löschen",
         "edit": "Bearbeiten",
         "model": "Modell",
+        "backups": "Ausweichmodelle",
+        "backupsWorkspace": "Workspace: {chain}",
         "files": "Dateien",
         "apps": "Apps",
         "routines": "Routinen",

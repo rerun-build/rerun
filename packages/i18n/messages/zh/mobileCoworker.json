@@ -16,6 +16,8 @@
         "delete": "删除同事",
         "edit": "编辑",
         "model": "模型",
+        "backups": "备用模型",
+        "backupsWorkspace": "工作区：{chain}",
         "files": "文件",
         "apps": "应用",
         "routines": "例行任务",

@@ -16,6 +16,8 @@
         "delete": "Ștergeți coworkerul",
         "edit": "Editați",
         "model": "Model",
+        "backups": "Rezerve",
+        "backupsWorkspace": "Spațiu de lucru: {chain}",
         "files": "Fișiere",
         "apps": "Aplicații",
         "routines": "Rutine",

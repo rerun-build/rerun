@@ -16,6 +16,8 @@
         "delete": "حذف الزميل",
         "edit": "تعديل",
         "model": "النموذج",
+        "backups": "الاحتياطية",
+        "backupsWorkspace": "مساحة العمل: {chain}",
         "files": "الملفات",
         "apps": "التطبيقات",
         "routines": "المهام الدورية",

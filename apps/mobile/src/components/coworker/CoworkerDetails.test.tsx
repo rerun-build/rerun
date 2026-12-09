@@ -44,6 +44,11 @@ describe('the Model row of the coworker details', () => {
         const labels = screen.getAllByText(/^(Model|Files)$/).map(node => node.props.children)
         expect(labels).toEqual(['Model', 'Files'])
     })
+
+    it('leaves out the backups while its models are not read, rather than loading for ever', async () => {
+        await renderDetails(undefined)
+        expect(screen.queryByTestId('row-backups')).toBeNull()
+    })
 })
 
 describe('a coworker in error', () => {

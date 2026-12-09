@@ -16,6 +16,8 @@
         "delete": "Coworker'ı sil",
         "edit": "Düzenle",
         "model": "Model",
+        "backups": "Yedekler",
+        "backupsWorkspace": "Çalışma alanı: {chain}",
         "files": "Dosyalar",
         "apps": "Uygulamalar",
         "routines": "Rutinler",

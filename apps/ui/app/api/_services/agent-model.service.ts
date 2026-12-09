@@ -51,6 +51,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         pinned: pinnedOf(detail.config.connectionId, detail.config.model, detail.config.effort),
         resolved: choiceOf(detail.resolvedConnectionId, detail.resolvedModel),
         boxDefault: boxDefaultPick(list.default, groups),
+        backups: { own: detail.config.backups !== null, chain: detail.config.backups ?? list.backups.backups, rerunCredit: list.backups.rerunCreditLastResort },
     }
 }
 

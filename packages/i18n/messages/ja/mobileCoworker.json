@@ -16,6 +16,8 @@
         "delete": "コワーカーを削除",
         "edit": "編集",
         "model": "モデル",
+        "backups": "バックアップ",
+        "backupsWorkspace": "ワークスペース：{chain}",
         "files": "ファイル",
         "apps": "アプリ",
         "routines": "ルーティン",

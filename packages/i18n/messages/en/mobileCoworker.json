@@ -16,6 +16,8 @@
         "delete": "Delete coworker",
         "edit": "Edit",
         "model": "Model",
+        "backups": "Backups",
+        "backupsWorkspace": "Workspace: {chain}",
         "files": "Files",
         "apps": "Apps",
         "routines": "Routines",

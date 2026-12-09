@@ -16,6 +16,8 @@
         "delete": "Supprimer le coworker",
         "edit": "Modifier",
         "model": "Modèle",
+        "backups": "Secours",
+        "backupsWorkspace": "Workspace : {chain}",
         "files": "Fichiers",
         "apps": "Apps",
         "routines": "Routines",

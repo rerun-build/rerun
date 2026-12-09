@@ -16,6 +16,8 @@
         "delete": "Coworker verwijderen",
         "edit": "Bewerken",
         "model": "Model",
+        "backups": "Reservemodellen",
+        "backupsWorkspace": "Workspace: {chain}",
         "files": "Bestanden",
         "apps": "Apps",
         "routines": "Routines",
