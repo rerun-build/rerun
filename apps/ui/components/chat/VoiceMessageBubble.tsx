@@ -4,7 +4,7 @@ import { VoiceWaveform } from '@/components/chat/VoiceWaveform'
 import type { VoicePlayback } from '@/components/chat/useVoicePlayback'
 import { Spinner } from '@/components/ui/spinner'
 import { PauseIcon, Play } from '@/lib/icons'
-import { formatVoiceDuration } from '@/lib/voice/duration'
+import { formatClock } from '@rerun/i18n/format'
 import { PEAK_COUNT } from '@/lib/voice/peaks'
 import { BorderBeam } from '@rerun/ui'
 import { useTranslations } from 'next-intl'
@@ -46,7 +46,7 @@ export function VoiceMessageBubble({ playback, durationMs, peaks }: VoiceMessage
                 <VoiceWaveform peaks={levels} progress={progress} />
             </button>
 
-            <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground in-data-ink:text-bubble-ink/70">{formatVoiceDuration(playing || elapsedMs > 0 ? elapsedMs : durationMs)}</span>
+            <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground in-data-ink:text-bubble-ink/70">{formatClock(playing || elapsedMs > 0 ? elapsedMs : durationMs)}</span>
 
             <audio {...audioProps} />
         </div>

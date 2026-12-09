@@ -14,6 +14,45 @@ export type Database = {
   }
   public: {
     Tables: {
+      academy_videos: {
+        Row: {
+          created_at: string
+          duration_seconds: number
+          id: string
+          published_at: string | null
+          slug: string
+          summary: string
+          title: string
+          topic: string
+          updated_at: string
+          video_url: string
+        }
+        Insert: {
+          created_at?: string
+          duration_seconds: number
+          id?: string
+          published_at?: string | null
+          slug: string
+          summary: string
+          title: string
+          topic: string
+          updated_at?: string
+          video_url: string
+        }
+        Update: {
+          created_at?: string
+          duration_seconds?: number
+          id?: string
+          published_at?: string | null
+          slug?: string
+          summary?: string
+          title?: string
+          topic?: string
+          updated_at?: string
+          video_url?: string
+        }
+        Relationships: []
+      }
       agent_shares: {
         Row: {
           archive_bytes: number

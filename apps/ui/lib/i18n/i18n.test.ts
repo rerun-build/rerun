@@ -1,6 +1,6 @@
 import { loadMessages } from '@rerun/i18n/messages'
 import { languageName, localeDirection, localeNativeName, matchLocale, parseAcceptLanguage, resolveLocale } from '@rerun/i18n'
-import { formatBytes, formatDuration, formatNumber, longDate, messageDayLabel, shortDate, shortRelativeTime, shortUntil, timeAgo } from '@rerun/i18n/format'
+import { formatBytes, formatClock, formatDuration, formatNumber, longDate, messageDayLabel, shortDate, shortRelativeTime, shortUntil, timeAgo } from '@rerun/i18n/format'
 import { pseudoLocalize } from '@rerun/i18n/pseudo'
 import { mergeMessages } from '@rerun/i18n'
 import { describe, expect, it } from 'vitest'
@@ -152,5 +152,19 @@ describe('messages', () => {
         expect(fr.account.title).toBe('Compte')
         expect('_context' in fr.account).toBe(false)
         expect((await loadMessages('en-XA')).common.save).toBe('[Šáṽé ~~]')
+    })
+})
+
+describe('formatClock', () => {
+    it('pads the seconds and keeps counting minutes past the hour', () => {
+        expect(formatClock(7_400)).toBe('0:07')
+        expect(formatClock(343_000)).toBe('5:43')
+        expect(formatClock(3_900_000)).toBe('65:00')
+    })
+
+    it('shows 0:00 for nothing, a negative, or NaN', () => {
+        expect(formatClock(0)).toBe('0:00')
+        expect(formatClock(-1)).toBe('0:00')
+        expect(formatClock(Number.NaN)).toBe('0:00')
     })
 })

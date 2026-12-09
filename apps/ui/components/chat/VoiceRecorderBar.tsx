@@ -3,7 +3,7 @@
 import { Shimmer } from '@/components/ai-elements/shimmer'
 import { LiveWaveform } from '@/components/ui/live-waveform'
 import type { VoiceLiveState } from '@/hooks/useVoiceRecorder'
-import { formatVoiceDuration } from '@/lib/voice/duration'
+import { formatClock } from '@rerun/i18n/format'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -68,7 +68,7 @@ export function VoiceRecorderBar({ status, stream, getLiveState, size = 'compose
             {recording && (
                 <div className="flex shrink-0 items-center gap-1.5">
                     <span className="size-1.5 animate-pulse rounded-full bg-destructive" />
-                    <span className="font-mono text-xs tabular-nums text-muted-foreground">{formatVoiceDuration(durationMs)}</span>
+                    <span className="font-mono text-xs tabular-nums text-muted-foreground">{formatClock(durationMs)}</span>
                 </div>
             )}
             {status === 'starting' && (

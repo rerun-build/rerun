@@ -178,6 +178,12 @@ export function formatDuration(ms: number, locale: string = DEFAULT_LOCALE): str
     return rest ? `${unit(hours, 'hour', 'narrow')} ${unit(rest, 'minute', 'narrow')}` : unit(hours, 'hour', 'narrow')
 }
 
+/** "0:07", "5:43", "65:00": a length as a player shows it. Minutes never roll into hours. */
+export function formatClock(ms: number): string {
+    const total = Number.isFinite(ms) && ms > 0 ? Math.round(ms / SECOND) : 0
+    return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
+}
+
 /** Any date with its own options: the English reading keeps the US form it always had. */
 export function formatDate(date: Date | string | number, locale: string = DEFAULT_LOCALE, options?: Intl.DateTimeFormatOptions): string {
     return new Date(date).toLocaleString(tag(locale, 'en-US'), options)
