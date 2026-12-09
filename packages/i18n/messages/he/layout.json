@@ -17,7 +17,8 @@
         "installApp": "להתקין את האפליקציה",
         "desktopApp": "להוריד את אפליקציית המחשב",
         "hireExpert": "לשכור מומחה",
-        "mobileApp": "להוריד את האפליקציה לנייד"
+        "mobileApp": "להוריד את האפליקציה לנייד",
+        "academy": "האקדמיה של {brand}"
     },
     "power": {
         "menuItem": "להפעיל מחדש את המכונה",
@@ -296,5 +297,16 @@
         "qrLabel": "קוד QR להורדת האפליקציה לנייד",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "האקדמיה של {brand}",
+        "description": "סרטונים קצרים כדי להפיק יותר מהעמיתים שלך.",
+        "openOnSite": "פתיחת האקדמיה",
+        "play": "הפעלת {title}",
+        "meta": "{topic} · {duration}",
+        "next": "הבא בתור",
+        "readGuide": "קריאת המדריך",
+        "empty": "עדיין אין סרטונים.",
+        "loadFailed": "לא ניתן לטעון את האקדמיה."
     }
 }

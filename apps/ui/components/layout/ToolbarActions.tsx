@@ -1,6 +1,7 @@
 'use client'
 
 import { BillingDialog } from '@rerun/cloud/billing.client'
+import { ToolbarAcademyDialog } from '@/components/academy/AcademyDialog'
 import { NotificationPermissionDialog } from '@/components/dialogs/NotificationPermissionDialog'
 import { NotificationsDialog } from '@/components/dialogs/NotificationsDialog'
 import { ShortcutsDialog } from '@/components/dialogs/ShortcutsDialog'
@@ -12,8 +13,9 @@ import { selectHasEntries, selectUnreadCount, useChangelogStore } from '@/stores
 import { useForemanStore } from '@/stores/foreman.store'
 import { useMobileAppStore } from '@/stores/mobile-app.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
+import { useAcademyStore } from '@/stores/academy.store'
 import { Badge, useClientValue } from '@rerun/ui/primitives'
-import { BookOpenIcon, DownloadIcon, KeyboardIcon, ListTodoIcon, MegaphoneIcon, MonitorIcon, Smartphone, UsersIcon } from '@/lib/icons'
+import { BookOpenIcon, DownloadIcon, GraduationCapIcon, KeyboardIcon, ListTodoIcon, MegaphoneIcon, MonitorIcon, Smartphone, UsersIcon } from '@/lib/icons'
 import { isDesktopShell } from '@/lib/desktop-shell/client'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { useBrand } from '@/components/brand/BrandProvider'
@@ -49,6 +51,7 @@ export function HelpMenuItems({ onOpenGettingStarted }: { onOpenGettingStarted: 
     const brand = useBrand()
     const docs = brandDocsUrl(brand)
     const openShortcuts = useShortcutsStore(s => s.openShortcuts)
+    const openAcademy = useAcademyStore(s => s.openAcademy)
     const { canInstall, promptInstall } = useInstallPrompt()
     const gettingStartedAvailable = useForemanStore(s => s.gettingStartedAvailable)
     // Rerun Cloud publishes the desktop app; it is offered on a computer's browser, never inside it.
@@ -76,6 +79,12 @@ export function HelpMenuItems({ onOpenGettingStarted }: { onOpenGettingStarted: 
                         <BookOpenIcon className="size-4" />
                         {t('docs')}
                     </a>
+                </DropdownMenuItem>
+            )}
+            {RERUN_CLOUD && !isWhiteLabel(brand) && (
+                <DropdownMenuItem onSelect={() => openAcademy()} className="gap-2 text-muted-foreground">
+                    <GraduationCapIcon className="size-4" />
+                    {t('academy', { brand: brand.name })}
                 </DropdownMenuItem>
             )}
             {!isWhiteLabel(brand) && (
@@ -131,6 +140,7 @@ export function ToolbarDialogs() {
             <NotificationPermissionDialog />
             <SubscriptionOfferDialog />
             <ShortcutsDialog />
+            {RERUN_CLOUD && <ToolbarAcademyDialog />}
         </>
     )
 }

@@ -17,7 +17,8 @@
         "installApp": "Uygulamayı yükle",
         "desktopApp": "Masaüstü uygulamasını edinin",
         "hireExpert": "Uzman tut",
-        "mobileApp": "Mobil uygulamayı edinin"
+        "mobileApp": "Mobil uygulamayı edinin",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "Makineyi yeniden başlat",
@@ -296,5 +297,16 @@
         "qrLabel": "Mobil uygulamayı indirmek için QR kodu",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Coworker'larınızdan daha fazlasını almak için kısa videolar.",
+        "openOnSite": "Academy'yi aç",
+        "play": "{title} oynat",
+        "meta": "{topic} · {duration}",
+        "next": "Sıradaki",
+        "readGuide": "Rehberi oku",
+        "empty": "Henüz video yok.",
+        "loadFailed": "Academy yüklenemedi."
     }
 }

@@ -17,7 +17,8 @@
         "installApp": "アプリをインストール",
         "desktopApp": "デスクトップアプリを入手",
         "hireExpert": "エキスパートに依頼",
-        "mobileApp": "モバイルアプリを入手"
+        "mobileApp": "モバイルアプリを入手",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "マシンを再起動",
@@ -296,5 +297,16 @@
         "qrLabel": "モバイルアプリをダウンロードする QR コード",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "コワーカーをもっと活用するための短い動画。",
+        "openOnSite": "Academy を開く",
+        "play": "{title} を再生",
+        "meta": "{topic} · {duration}",
+        "next": "次の動画",
+        "readGuide": "ガイドを読む",
+        "empty": "まだ動画はありません。",
+        "loadFailed": "Academy を読み込めませんでした。"
     }
 }

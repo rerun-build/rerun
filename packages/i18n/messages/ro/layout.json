@@ -17,7 +17,8 @@
         "installApp": "Instalați aplicația",
         "desktopApp": "Descărcați aplicația desktop",
         "hireExpert": "Angajați un expert",
-        "mobileApp": "Descărcați aplicația mobilă"
+        "mobileApp": "Descărcați aplicația mobilă",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "Reporniți mașina",
@@ -296,5 +297,16 @@
         "qrLabel": "Cod QR pentru descărcarea aplicației mobile",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Videoclipuri scurte ca să obții mai mult de la coworkerii tăi.",
+        "openOnSite": "Deschide Academy",
+        "play": "Redă {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Urmează",
+        "readGuide": "Citește ghidul",
+        "empty": "Încă nu există videoclipuri.",
+        "loadFailed": "Academy nu a putut fi încărcată."
     }
 }

@@ -17,7 +17,8 @@
         "installApp": "安裝 App",
         "desktopApp": "下載桌面版 App",
         "hireExpert": "聘請專家",
-        "mobileApp": "下載行動版 App"
+        "mobileApp": "下載行動版 App",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "重新啟動機器",
@@ -296,5 +297,16 @@
         "qrLabel": "下載行動版 App 的 QR 碼",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "簡短影片，幫你更善用同事。",
+        "openOnSite": "開啟 Academy",
+        "play": "播放 {title}",
+        "meta": "{topic} · {duration}",
+        "next": "接下來",
+        "readGuide": "閱讀指南",
+        "empty": "目前還沒有影片。",
+        "loadFailed": "無法載入 Academy。"
     }
 }

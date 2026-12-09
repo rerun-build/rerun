@@ -17,7 +17,8 @@
         "installApp": "Cài đặt ứng dụng",
         "desktopApp": "Tải ứng dụng máy tính",
         "hireExpert": "Thuê chuyên gia",
-        "mobileApp": "Tải ứng dụng di động"
+        "mobileApp": "Tải ứng dụng di động",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "Khởi động lại máy",
@@ -296,5 +297,16 @@
         "qrLabel": "Mã QR để tải ứng dụng di động",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Video ngắn giúp bạn tận dụng coworker tốt hơn.",
+        "openOnSite": "Mở Academy",
+        "play": "Phát {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Tiếp theo",
+        "readGuide": "Đọc hướng dẫn",
+        "empty": "Chưa có video nào.",
+        "loadFailed": "Không tải được Academy."
     }
 }

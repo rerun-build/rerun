@@ -17,7 +17,8 @@
         "installApp": "安装应用",
         "desktopApp": "获取桌面应用",
         "hireExpert": "聘请专家",
-        "mobileApp": "获取移动应用"
+        "mobileApp": "获取移动应用",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "重启机器",
@@ -296,5 +297,16 @@
         "qrLabel": "下载移动应用的二维码",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "简短视频，助你更好地发挥同事的作用。",
+        "openOnSite": "打开 Academy",
+        "play": "播放 {title}",
+        "meta": "{topic} · {duration}",
+        "next": "接下来",
+        "readGuide": "阅读指南",
+        "empty": "暂无视频。",
+        "loadFailed": "无法加载 Academy。"
     }
 }

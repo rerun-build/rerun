@@ -71,7 +71,8 @@
         "installApp": "Install app",
         "desktopApp": "Get the desktop app",
         "hireExpert": "Hire an expert",
-        "mobileApp": "Get the mobile app"
+        "mobileApp": "Get the mobile app",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "Restart machine",
@@ -350,5 +351,16 @@
         "qrLabel": "QR code to download the mobile app",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Short videos to get more out of your coworkers.",
+        "openOnSite": "Open the Academy",
+        "play": "Play {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Up next",
+        "readGuide": "Read the guide",
+        "empty": "No videos yet.",
+        "loadFailed": "Couldn't load the Academy."
     }
 }

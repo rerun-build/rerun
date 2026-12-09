@@ -17,7 +17,8 @@
         "installApp": "App installieren",
         "desktopApp": "Desktop-App herunterladen",
         "hireExpert": "Experten buchen",
-        "mobileApp": "Mobile App herunterladen"
+        "mobileApp": "Mobile App herunterladen",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "Maschine neu starten",
@@ -296,5 +297,16 @@
         "qrLabel": "QR-Code zum Herunterladen der mobilen App",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Kurze Videos, mit denen du mehr aus deinen Coworkern holst.",
+        "openOnSite": "Academy öffnen",
+        "play": "{title} abspielen",
+        "meta": "{topic} · {duration}",
+        "next": "Als Nächstes",
+        "readGuide": "Anleitung lesen",
+        "empty": "Noch keine Videos.",
+        "loadFailed": "Die Academy konnte nicht geladen werden."
     }
 }

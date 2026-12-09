@@ -17,7 +17,8 @@
         "installApp": "Instalar app",
         "desktopApp": "Descargar la app de escritorio",
         "hireExpert": "Contratar a un experto",
-        "mobileApp": "Descargar la app móvil"
+        "mobileApp": "Descargar la app móvil",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "Reiniciar máquina",
@@ -296,5 +297,16 @@
         "qrLabel": "Código QR para descargar la app móvil",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Vídeos cortos para sacar más partido a tus coworkers.",
+        "openOnSite": "Abrir la Academy",
+        "play": "Reproducir {title}",
+        "meta": "{topic} · {duration}",
+        "next": "A continuación",
+        "readGuide": "Leer la guía",
+        "empty": "Aún no hay vídeos.",
+        "loadFailed": "No se pudo cargar la Academy."
     }
 }

@@ -17,7 +17,8 @@
         "installApp": "Встановити застосунок",
         "desktopApp": "Застосунок для компʼютера",
         "hireExpert": "Найняти експерта",
-        "mobileApp": "Мобільний застосунок"
+        "mobileApp": "Мобільний застосунок",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "Перезапустити машину",
@@ -296,5 +297,16 @@
         "qrLabel": "QR-код для завантаження мобільного застосунку",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Короткі відео, щоб отримати більше від ваших колег.",
+        "openOnSite": "Відкрити Academy",
+        "play": "Відтворити {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Далі",
+        "readGuide": "Читати посібник",
+        "empty": "Відео поки немає.",
+        "loadFailed": "Не вдалося завантажити Academy."
     }
 }

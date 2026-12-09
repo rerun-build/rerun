@@ -17,7 +17,8 @@
         "installApp": "앱 설치",
         "desktopApp": "데스크톱 앱 받기",
         "hireExpert": "전문가 고용",
-        "mobileApp": "모바일 앱 받기"
+        "mobileApp": "모바일 앱 받기",
+        "academy": "{brand} Academy"
     },
     "power": {
         "menuItem": "머신 다시 시작",
@@ -296,5 +297,16 @@
         "qrLabel": "모바일 앱 다운로드 QR 코드",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "동료를 더 잘 활용하는 짧은 동영상.",
+        "openOnSite": "Academy 열기",
+        "play": "{title} 재생",
+        "meta": "{topic} · {duration}",
+        "next": "다음 영상",
+        "readGuide": "가이드 읽기",
+        "empty": "아직 동영상이 없습니다.",
+        "loadFailed": "Academy를 불러오지 못했습니다."
     }
 }

@@ -17,7 +17,8 @@
         "installApp": "تثبيت التطبيق",
         "desktopApp": "احصل على تطبيق سطح المكتب",
         "hireExpert": "استعن بخبير",
-        "mobileApp": "احصل على تطبيق الجوال"
+        "mobileApp": "احصل على تطبيق الجوال",
+        "academy": "أكاديمية {brand}"
     },
     "power": {
         "menuItem": "إعادة تشغيل الجهاز",
@@ -296,5 +297,16 @@
         "qrLabel": "رمز QR لتنزيل تطبيق الجوال",
         "appStore": "App Store",
         "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "أكاديمية {brand}",
+        "description": "فيديوهات قصيرة لتستفيد أكثر من زملائك.",
+        "openOnSite": "فتح الأكاديمية",
+        "play": "تشغيل {title}",
+        "meta": "{topic} · {duration}",
+        "next": "التالي",
+        "readGuide": "قراءة الدليل",
+        "empty": "لا توجد فيديوهات بعد.",
+        "loadFailed": "تعذّر تحميل الأكاديمية."
     }
 }
