@@ -1,7 +1,8 @@
 // The hands of a coworker on one window of this Mac, for the desktop app's main process. It speaks
 // JSON lines on stdin and stdout: a request `{"id":1,"cmd":"windows"}` gets `{"id":1,"ok":true,...}`
 // or `{"id":1,"ok":false,"error":"..."}`, and `{"event":"human"}` comes on its own when the person
-// moves the mouse, clicks, scrolls or types while it watches.
+// moves the mouse, clicks, scrolls or types while it watches. `{"event":"key"}` tells the app about
+// Ctrl while it watches for the double Ctrl of Quick ask.
 //
 // Every event it posts carries EVENT_TAG in its user data, which is how the watch tells the coworker's
 // events from the person's.
@@ -272,6 +273,60 @@ func stopWatch() {
     tap = nil
 }
 
+// MARK: - Watching Ctrl
+
+// Ctrl tapped twice opens Quick ask from any app. Only what the app's detector needs leaves the
+// helper: Ctrl going down or up, and `other` once for whatever else was pressed in between, never
+// which key. The same kind twice in a row is sent once.
+var keyTap: CFMachPort?
+var lastKey = ""
+
+func sendKey(_ kind: String) {
+    if kind == lastKey { return }
+    lastKey = kind
+    send(["event": "key", "kind": kind])
+}
+
+let CONTROL_KEYCODES: Set<Int64> = [59, 62]
+
+func startKeys() throws {
+    if keyTap != nil { return }
+    // A click or the wheel with Ctrl held (Ctrl+click, zoom) counts as another key.
+    let kinds: [CGEventType] = [.keyDown, .flagsChanged, .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel]
+    let mask = kinds.reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << CGEventMask($1.rawValue)) }
+    let callback: CGEventTapCallBack = { _, type, event, _ in
+        if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+            if let keyTap { CGEvent.tapEnable(tap: keyTap, enable: true) }
+            return Unmanaged.passUnretained(event)
+        }
+        if event.getIntegerValueField(.eventSourceUserData) == EVENT_TAG { return Unmanaged.passUnretained(event) }
+        if type == .flagsChanged && CONTROL_KEYCODES.contains(event.getIntegerValueField(.keyboardEventKeycode)) {
+            let others: CGEventFlags = [.maskShift, .maskAlternate, .maskCommand]
+            if event.flags.contains(.maskControl) && event.flags.intersection(others).isEmpty { sendKey("down") }
+            else if event.flags.contains(.maskControl) { sendKey("other") }
+            else { sendKey("up") }
+        } else {
+            sendKey("other")
+        }
+        return Unmanaged.passUnretained(event)
+    }
+    guard let created = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .tailAppendEventTap, options: .listenOnly, eventsOfInterest: mask, callback: callback, userInfo: nil) else {
+        throw Failure(message: "Accessibility is off for Rerun.")
+    }
+    keyTap = created
+    lastKey = ""
+    let loopSource = CFMachPortCreateRunLoopSource(kCFAllocatorDefault, created, 0)
+    CFRunLoopAddSource(CFRunLoopGetMain(), loopSource, .commonModes)
+    CGEvent.tapEnable(tap: created, enable: true)
+}
+
+func stopKeys() {
+    guard let current = keyTap else { return }
+    CGEvent.tapEnable(tap: current, enable: false)
+    CFMachPortInvalidate(current)
+    keyTap = nil
+}
+
 // MARK: - Requests
 
 func number(_ value: Any?) -> Double? { (value as? NSNumber)?.doubleValue }
@@ -312,6 +367,9 @@ func handle(_ request: [String: Any]) throws -> [String: Any] {
         return [:]
     case "watch":
         if (request["on"] as? Bool) ?? false { try startWatch() } else { stopWatch() }
+        return [:]
+    case "keys":
+        if (request["on"] as? Bool) ?? false { try startKeys() } else { stopKeys() }
         return [:]
     case "windowAt":
         guard let x = number(request["x"]), let y = number(request["y"]) else { throw Failure(message: "windowAt needs x and y") }

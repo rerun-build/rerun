@@ -66,9 +66,15 @@ export function parseAccelerator(accelerator: string): Shortcut | null {
     return { modifiers, key }
 }
 
-// What the shell accepts for Quick ask: a known key and a modifier, written in its canonical form.
+// Ctrl tapped twice on its own, ⌃⌃ on a Mac. Not an Electron accelerator: the shells with the
+// `quickAskDoubleControl` capability watch for it through their native helper.
+export const DOUBLE_CONTROL_SHORTCUT = 'Control+Control'
+
+// What the shell accepts for Quick ask: a known key and a modifier, written in its canonical form,
+// or the double Ctrl.
 export function quickAskAccelerator(value: unknown): string | null {
     if (typeof value !== 'string') return null
+    if (value.toLowerCase() === DOUBLE_CONTROL_SHORTCUT.toLowerCase()) return DOUBLE_CONTROL_SHORTCUT
     const shortcut = parseAccelerator(value)
     if (!shortcut || shortcutNeedsModifier(shortcut)) return null
     return formatAccelerator(shortcut)

@@ -1,4 +1,4 @@
-import { app, BrowserWindow, dialog, nativeTheme, shell, type WebContents } from 'electron'
+import { app, BrowserWindow, dialog, nativeTheme, shell, webContents, type WebContents } from 'electron'
 import { join } from 'node:path'
 import type { DesktopWindowState } from '@rerun/contracts'
 import { IPC_EVENTS } from '../shared/ipc-channels'
@@ -38,6 +38,15 @@ let currentOrigin: string | null = null
 // The last page of the server the window showed, to come back to after the offline page.
 let lastAppUrl: string | null = null
 let quitting = false
+
+// The pages that show the app itself (the main window, the windows of New window): they answer Ctrl
+// tapped twice on their own, unlike the in-app browser, Quick ask or the dock.
+const appPages = new WeakSet<WebContents>()
+
+export function appPageHasKeyboard(): boolean {
+    const focused = webContents.getFocusedWebContents()
+    return focused !== null && appPages.has(focused)
+}
 
 // Set before anything that quits: a window closed then really closes instead of hiding (Squirrel's
 // install closes every window first and never sends `before-quit`).
@@ -267,6 +276,7 @@ export function openNewWindow(): BrowserWindow | null {
     const from = BrowserWindow.getFocusedWindow() ?? main
     const { x, y, width, height } = from.getBounds()
     const window = new BrowserWindow(appWindowOptions(partitionFor(origin), { x: x + CASCADE, y: y + CASCADE, width, height }))
+    appPages.add(window.webContents)
     guardNavigation(window, origin)
     confirmUnload(window)
     broadcastWindowState(window)
@@ -290,6 +300,7 @@ export function createMainWindow(origin: string | null, options: { hidden?: bool
     const bounds = restoredBounds()
     const window = new BrowserWindow(appWindowOptions(partition, bounds))
     mainWindow = window
+    appPages.add(window.webContents)
     if (bounds.maximized) window.maximize()
     trackBounds(window)
     if (origin) {

@@ -60,10 +60,12 @@
             "typing": "ショートカットを入力",
             "tryAnother": "別のキーを試す",
             "recordingHint": "Escでキャンセル、⌫でオフ",
+            "recordingHintDoubleControl": "または{key}を2回タップ。Escでキャンセル、⌫でオフ",
             "change": "ショートカット {keys}、クリックして変更",
             "needsModifier": "{key}などの修飾キーを追加してください",
             "reserved": "{keys}は{owner, select, spotlight {Spotlight} finder {Finder検索} inputSources {入力ソース} appSwitcher {アプリ切り替え} screenshot {スクリーンショット} windowMenu {ウィンドウメニュー} system {システム} other {すべてのアプリ}}で使用されています",
-            "taken": "{keys}は別のアプリで使用されています"
+            "taken": "{keys}は別のアプリで使用されています",
+            "permission": "システム設定の「プライバシーとセキュリティ」>「アクセシビリティ」でRerunを許可してから、もう一度{key}を2回タップしてください"
         },
         "quickAskVoice": "音声クイック質問",
         "quickAskVoiceOn": "どのアプリからでもChief of Staffに話しかけられます。",

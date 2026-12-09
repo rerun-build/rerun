@@ -75,7 +75,7 @@ let controller: ScreenController | null = null
 
 export function screenController(hooks: Hooks): ScreenController {
     if (controller) return controller
-    const helper = new ScreenHelper(kind => controller?.human(kind))
+    const helper = new ScreenHelper({ onHuman: kind => controller?.human(kind) })
     const created = new ScreenController({
         os: shellPlatform(),
         helper,

@@ -93,10 +93,12 @@
             "typing": "Type a shortcut",
             "tryAnother": "Try another",
             "recordingHint": "Esc cancels, ⌫ turns it off",
+            "recordingHintDoubleControl": "Or tap {key} twice. Esc cancels, ⌫ turns it off",
             "change": "Shortcut {keys}, click to change",
             "needsModifier": "Add a modifier key, like {key}",
             "reserved": "{keys} is used by {owner, select, spotlight {Spotlight} finder {Finder search} inputSources {input sources} appSwitcher {the app switcher} screenshot {screenshots} windowMenu {the window menu} system {the system} other {every app}}",
-            "taken": "{keys} is used by another app"
+            "taken": "{keys} is used by another app",
+            "permission": "Allow Rerun in System Settings, Privacy & Security, Accessibility, then tap {key} twice again"
         },
         "quickAskVoice": "Voice quick ask",
         "quickAskVoiceOn": "Talk to your Chief of Staff from any app.",

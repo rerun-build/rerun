@@ -55,5 +55,7 @@ describe('acceleratorKeycaps', () => {
         expect(acceleratorKeycaps('Control+Shift+Space', 'win')).toEqual(['Ctrl', 'Shift', 'Space'])
         expect(acceleratorKeycaps('Control+Alt+Up', 'mac')).toEqual(['⌃', '⌥', '↑'])
         expect(acceleratorKeycaps('nonsense', 'mac')).toEqual([])
+        expect(acceleratorKeycaps('Control+Control', 'mac')).toEqual(['⌃', '⌃'])
+        expect(acceleratorKeycaps('Control+Control', 'win')).toEqual(['Ctrl', 'Ctrl'])
     })
 })

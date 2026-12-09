@@ -60,10 +60,12 @@
             "typing": "Tapez un raccourci",
             "tryAnother": "Essayez-en un autre",
             "recordingHint": "Échap annule, ⌫ le désactive",
+            "recordingHintDoubleControl": "Ou tapez deux fois sur {key}. Échap annule, ⌫ le désactive",
             "change": "Raccourci {keys}, cliquez pour le changer",
             "needsModifier": "Ajoutez une touche de modification, comme {key}",
             "reserved": "{keys} est utilisé par {owner, select, spotlight {Spotlight} finder {la recherche du Finder} inputSources {les sources de saisie} appSwitcher {le sélecteur d’apps} screenshot {les captures d’écran} windowMenu {le menu de la fenêtre} system {le système} other {toutes les apps}}",
-            "taken": "{keys} est utilisé par une autre app"
+            "taken": "{keys} est utilisé par une autre app",
+            "permission": "Autorisez Rerun dans Réglages Système, Confidentialité et sécurité, Accessibilité, puis tapez à nouveau deux fois sur {key}"
         },
         "quickAskVoice": "Question rapide vocale",
         "quickAskVoiceOn": "Parlez à votre Chief of Staff depuis n’importe quelle app.",

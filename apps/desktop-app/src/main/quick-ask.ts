@@ -1,7 +1,9 @@
-import { BrowserWindow, globalShortcut, screen, shell, type WebContents } from 'electron'
-import { QUICK_ASK_PATH, QUICK_ASK_SHORTCUT_KINDS, type QuickAskShortcutKind } from '@rerun/contracts'
+import { BrowserWindow, globalShortcut, screen, shell, systemPreferences, type WebContents } from 'electron'
+import { DOUBLE_CONTROL_SHORTCUT, QUICK_ASK_PATH, QUICK_ASK_SHORTCUT_KINDS, type QuickAskShortcutKind, type QuickAskShortcutResult } from '@rerun/contracts'
 import { IPC_EVENTS } from '../shared/ipc-channels'
-import { currentServer, getMainWindow, loadAppPath, openExternal, PRELOAD_PATH, showMainWindow } from './main-window'
+import { createDoubleControl } from './double-control'
+import { appPageHasKeyboard, currentServer, getMainWindow, loadAppPath, openExternal, PRELOAD_PATH, showMainWindow } from './main-window'
+import { helperAvailable, ScreenHelper } from './remote-computer/screen/helper'
 import { partitionFor } from './server'
 import { decideNavigation } from './url-policy'
 
@@ -149,6 +151,15 @@ export function quickAskSent(path: string): void {
 
 // --- the global shortcuts -----------------------------------------------------------------------------
 
+const doubleControl = createDoubleControl({
+    supported: helperAvailable,
+    permitted: () => process.platform !== 'darwin' || systemPreferences.isTrustedAccessibilityClient(false),
+    helper: events => new ScreenHelper(events),
+    appPageFocused: appPageHasKeyboard,
+})
+
+type ClaimStatus = QuickAskShortcutResult['status']
+
 // Per kind, `wanted` is the person's shortcut and `registered` what the system actually gave the app:
 // null while a new one is recorded, or when another app holds the keys.
 type Slot = { wanted: string | null; registered: string | null; press: () => void }
@@ -162,19 +173,25 @@ const listeners = new Set<() => void>()
 const watchedRequesters = new WeakSet<WebContents>()
 
 function release(slot: Slot): void {
-    if (slot.registered) globalShortcut.unregister(slot.registered)
+    if (slot.registered === DOUBLE_CONTROL_SHORTCUT) doubleControl.stop()
+    else if (slot.registered) globalShortcut.unregister(slot.registered)
     slot.registered = null
 }
 
-function claim(slot: Slot, accelerator: string | null): boolean {
-    if (!accelerator) return true
-    try {
-        if (!globalShortcut.register(accelerator, slot.press)) return false
-    } catch {
-        return false
+function claim(slot: Slot, accelerator: string | null): ClaimStatus {
+    if (!accelerator) return 'ok'
+    if (accelerator === DOUBLE_CONTROL_SHORTCUT) {
+        const started = doubleControl.start(slot.press)
+        if (started !== 'ok') return started === 'permission' ? 'permission' : 'invalid'
+    } else {
+        try {
+            if (!globalShortcut.register(accelerator, slot.press)) return 'taken'
+        } catch {
+            return 'taken'
+        }
     }
     slot.registered = accelerator
-    return true
+    return 'ok'
 }
 
 function endPause(): void {
@@ -185,6 +202,12 @@ function endPause(): void {
 
 export function quickAskShortcut(kind: QuickAskShortcutKind = 'text'): string | null {
     return slots[kind].wanted
+}
+
+// What a menu prints next to Quick ask: the double Ctrl is no accelerator a menu can show.
+export function quickAskMenuAccelerator(kind: QuickAskShortcutKind): string | undefined {
+    const shortcut = slots[kind].wanted
+    return shortcut && shortcut !== DOUBLE_CONTROL_SHORTCUT ? shortcut : undefined
 }
 
 export function onQuickAskShortcutChange(listener: () => void): void {
@@ -201,22 +224,25 @@ export function restoreQuickAskShortcuts(stored: Record<QuickAskShortcutKind, st
     }
 }
 
-// False when the keys are taken, by another app or by the other Quick ask shortcut: the previous
-// shortcut is registered again and stays the person's.
-export function setQuickAskShortcut(kind: QuickAskShortcutKind, accelerator: string | null): boolean {
+// `taken` when the keys are held by another app or by the other Quick ask shortcut, `permission` when
+// the double Ctrl needs Accessibility on a Mac (the system is asked for it): the previous shortcut is
+// registered again and stays the person's.
+export function setQuickAskShortcut(kind: QuickAskShortcutKind, accelerator: string | null): ClaimStatus {
     const slot = slots[kind]
     const other = slots[kind === 'text' ? 'voice' : 'text']
-    if (accelerator !== null && accelerator === other.wanted) return false
+    if (accelerator !== null && accelerator === other.wanted) return 'taken'
     endPause()
     release(slot)
-    if (!claim(slot, accelerator)) {
+    const status = claim(slot, accelerator)
+    if (status !== 'ok') {
         claim(slot, slot.wanted)
-        return false
+        if (status === 'permission') systemPreferences.isTrustedAccessibilityClient(true)
+        return status
     }
     const changed = slot.wanted !== accelerator
     slot.wanted = accelerator
     if (changed) for (const listener of listeners) listener()
-    return true
+    return 'ok'
 }
 
 // While the page records a new shortcut, pressing a current one must reach the page, not open

@@ -14,7 +14,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -133,8 +133,9 @@ export type DesktopBrowserState = { open: boolean; url: string; title?: string; 
 export type DesktopBrowserBounds = { x: number; y: number; width: number; height: number }
 
 // `taken`: the system or another app holds the keys, the previous shortcut stays. `invalid`: not a
-// shortcut the shell accepts (see `quickAskAccelerator`).
-export type QuickAskShortcutResult = { status: 'ok' | 'taken' | 'invalid'; settings: DesktopSettings }
+// shortcut the shell accepts (see `quickAskAccelerator`). `permission`: the double Ctrl needs
+// Accessibility on a Mac, the shell asked the system for it and kept the previous shortcut.
+export type QuickAskShortcutResult = { status: 'ok' | 'taken' | 'invalid' | 'permission'; settings: DesktopSettings }
 
 // The page the Quick ask window shows: one field, sent to the Chief of Staff.
 export const QUICK_ASK_PATH = '/quick-ask'
@@ -321,6 +322,7 @@ export type DesktopShellApi = {
         // The message left: the main window opens on `path`.
         sent(path: string): void
         // `quickAskShortcut` capability (`voice`: `quickAskVoiceShortcut`). Null turns that shortcut off.
+        // `DOUBLE_CONTROL_SHORTCUT` only with the `quickAskDoubleControl` capability (macOS, Windows).
         setShortcut(kind: QuickAskShortcutKind, accelerator: string | null): Promise<QuickAskShortcutResult>
         // While a new shortcut is being recorded, the current one must not open Quick ask. The shell
         // resumes by itself after 30 seconds, and as soon as `setShortcut` is called.

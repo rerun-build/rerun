@@ -60,10 +60,12 @@
             "typing": "단축키를 입력하세요",
             "tryAnother": "다른 키 시도",
             "recordingHint": "Esc는 취소, ⌫는 끄기",
+            "recordingHintDoubleControl": "또는 {key}를 두 번 누르세요. Esc는 취소, ⌫는 끄기",
             "change": "단축키 {keys}, 클릭해서 변경",
             "needsModifier": "보조 키를 추가하세요 (예: {key})",
             "reserved": "{keys} 단축키는 {owner, select, spotlight {Spotlight} finder {Finder 검색} inputSources {입력 소스} appSwitcher {앱 전환기} screenshot {스크린샷} windowMenu {윈도우 메뉴} system {시스템} other {모든 앱}}에서 사용 중이에요",
-            "taken": "{keys} 단축키는 다른 앱에서 사용 중이에요"
+            "taken": "{keys} 단축키는 다른 앱에서 사용 중이에요",
+            "permission": "시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용에서 Rerun을 허용한 다음 {key}를 다시 두 번 누르세요"
         },
         "quickAskVoice": "음성 빠른 질문",
         "quickAskVoiceOn": "어떤 앱에서든 Chief of Staff에게 말로 물어보세요.",

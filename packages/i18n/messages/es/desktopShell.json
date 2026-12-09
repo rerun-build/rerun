@@ -60,10 +60,12 @@
             "typing": "Escribe un atajo",
             "tryAnother": "Prueba otro",
             "recordingHint": "Esc cancela, ⌫ lo desactiva",
+            "recordingHintDoubleControl": "O pulsa {key} dos veces. Esc cancela, ⌫ lo desactiva",
             "change": "Atajo {keys}, haz clic para cambiarlo",
             "needsModifier": "Añade una tecla modificadora, como {key}",
             "reserved": "{keys} lo usa {owner, select, spotlight {Spotlight} finder {la búsqueda del Finder} inputSources {el cambio de fuente de entrada} appSwitcher {el selector de apps} screenshot {las capturas de pantalla} windowMenu {el menú de la ventana} system {el sistema} other {cualquier app}}",
-            "taken": "{keys} lo usa otra app"
+            "taken": "{keys} lo usa otra app",
+            "permission": "Permite Rerun en Ajustes del Sistema, Privacidad y seguridad, Accesibilidad, y luego vuelve a pulsar {key} dos veces"
         },
         "quickAskVoice": "Pregunta rápida por voz",
         "quickAskVoiceOn": "Habla con tu Chief of Staff desde cualquier app.",

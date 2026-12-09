@@ -60,10 +60,12 @@
             "typing": "Bir kısayol girin",
             "tryAnother": "Başkasını deneyin",
             "recordingHint": "Esc iptal eder, ⌫ kapatır",
+            "recordingHintDoubleControl": "Ya da {key} tuşuna iki kez basın. Esc iptal eder, ⌫ kapatır",
             "change": "Kısayol {keys}, değiştirmek için tıklayın",
             "needsModifier": "{key} gibi bir değiştirici tuş ekleyin",
             "reserved": "{keys} şunun tarafından kullanılıyor: {owner, select, spotlight {Spotlight} finder {Finder araması} inputSources {giriş kaynakları} appSwitcher {uygulama değiştirici} screenshot {ekran görüntüleri} windowMenu {pencere menüsü} system {sistem} other {tüm uygulamalar}}",
-            "taken": "{keys} başka bir uygulama tarafından kullanılıyor"
+            "taken": "{keys} başka bir uygulama tarafından kullanılıyor",
+            "permission": "Sistem Ayarları, Gizlilik ve Güvenlik, Erişilebilirlik bölümünde Rerun'a izin verin, sonra {key} tuşuna yeniden iki kez basın"
         },
         "quickAskVoice": "Sesli hızlı soru",
         "quickAskVoiceOn": "Herhangi bir uygulamadan Chief of Staff'ınızla konuşun.",

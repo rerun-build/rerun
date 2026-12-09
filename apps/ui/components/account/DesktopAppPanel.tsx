@@ -38,6 +38,7 @@ export function DesktopAppPanel() {
     const shortcutLabel = shell.platform === 'mac' ? '⌘⇧Space' : 'Ctrl+Shift+Space'
     const shortcuts = desktopShell('quickAskShortcut')
     const voiceShortcuts = desktopShell('quickAskVoiceShortcut')
+    const doubleControl = !!desktopShell('quickAskDoubleControl')
     const quickAskShortcut = settings?.quickAskShortcut ?? null
     const quickAskVoiceShortcut = settings?.quickAskVoiceShortcut ?? null
 
@@ -63,6 +64,7 @@ export function DesktopAppPanel() {
                         <Field orientation="row" label={t('quickAsk')} helperText={quickAskShortcut ? t('quickAskOn') : t('quickAskOff')} htmlFor="desktop-quick-ask">
                             <ShortcutRecorder
                                 id="desktop-quick-ask"
+                                allowDoubleControl={doubleControl}
                                 value={quickAskShortcut}
                                 platform={shell.platform}
                                 onRecordingChange={(recording) => shortcuts.quickAsk.pauseShortcuts(recording)}
@@ -78,6 +80,7 @@ export function DesktopAppPanel() {
                         <Field orientation="row" label={t('quickAskVoice')} helperText={quickAskVoiceShortcut ? t('quickAskVoiceOn') : t('quickAskOff')} htmlFor="desktop-quick-ask-voice">
                             <ShortcutRecorder
                                 id="desktop-quick-ask-voice"
+                                allowDoubleControl={doubleControl}
                                 value={quickAskVoiceShortcut}
                                 platform={shell.platform}
                                 onRecordingChange={(recording) => voiceShortcuts.quickAsk.pauseShortcuts(recording)}

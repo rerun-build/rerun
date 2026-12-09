@@ -1,4 +1,4 @@
-import { formatAccelerator, parseAccelerator, shortcutNeedsModifier, SHORTCUT_MODIFIERS, type DesktopShellPlatform, type Shortcut, type ShortcutModifier } from '@rerun/contracts'
+import { DOUBLE_CONTROL_SHORTCUT, formatAccelerator, parseAccelerator, shortcutNeedsModifier, SHORTCUT_MODIFIERS, type DesktopShellPlatform, type Shortcut, type ShortcutModifier } from '@rerun/contracts'
 
 // Turns the keys pressed in the shortcut recorder into an accelerator for the desktop app, and an
 // accelerator back into keycaps. Read from `event.code`, not `event.key`: on a Mac ⌥K types "˚",
@@ -114,6 +114,7 @@ export function shortcutKeycaps(shortcut: Shortcut, platform: DesktopShellPlatfo
 }
 
 export function acceleratorKeycaps(accelerator: string, platform: DesktopShellPlatform): string[] {
+    if (accelerator === DOUBLE_CONTROL_SHORTCUT) return [...modifierKeycaps(['Control'], platform), ...modifierKeycaps(['Control'], platform)]
     const shortcut = parseAccelerator(accelerator)
     return shortcut ? shortcutKeycaps(shortcut, platform) : []
 }

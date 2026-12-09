@@ -60,10 +60,12 @@
             "typing": "Nhập phím tắt",
             "tryAnother": "Thử phím khác",
             "recordingHint": "Esc để hủy, ⌫ để tắt",
+            "recordingHintDoubleControl": "Hoặc nhấn {key} hai lần. Esc để hủy, ⌫ để tắt",
             "change": "Phím tắt {keys}, nhấn để thay đổi",
             "needsModifier": "Hãy thêm một phím bổ trợ, như {key}",
             "reserved": "{keys} đang được dùng bởi {owner, select, spotlight {Spotlight} finder {tìm kiếm của Finder} inputSources {nguồn nhập} appSwitcher {trình chuyển app} screenshot {chụp màn hình} windowMenu {menu cửa sổ} system {hệ thống} other {mọi app}}",
-            "taken": "{keys} đang được dùng bởi app khác"
+            "taken": "{keys} đang được dùng bởi app khác",
+            "permission": "Hãy cho phép Rerun trong Cài đặt hệ thống, Quyền riêng tư & Bảo mật, Trợ năng, rồi nhấn {key} hai lần lần nữa"
         },
         "quickAskVoice": "Hỏi nhanh bằng giọng nói",
         "quickAskVoiceOn": "Trò chuyện với Chief of Staff của bạn từ bất kỳ app nào.",

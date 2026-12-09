@@ -3,6 +3,7 @@ import { spawn, type ChildProcessWithoutNullStreams } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
+import type { DoubleTapKey } from '@rerun/contracts'
 
 // The native helper that moves the mouse, types and watches the person: `native/mac/screen-helper.swift`
 // on a Mac, the Rust crate `native/win` on Windows, both speaking the same JSON lines. It runs as a child
@@ -12,6 +13,12 @@ import { createInterface } from 'node:readline'
 export type HelperWindow = { id: string; pid: number; app: string; title: string; x: number; y: number; width: number; height: number; elevated?: boolean }
 
 export type HelperState = { locked: boolean; displayAsleep: boolean; accessibility: boolean }
+
+// `key`: Ctrl went down or up, or another key was pressed, while `watchKeys` is on (the double Ctrl of
+// Quick ask). `exit`: the helper stopped, asked to or not.
+type HelperEvents = { onHuman?: (kind: 'mouse' | 'keyboard') => void; onKey?: (kind: DoubleTapKey) => void; onExit?: () => void }
+
+const KEY_KINDS: readonly DoubleTapKey[] = ['down', 'up', 'other']
 
 type Pending = { resolve: (value: Record<string, unknown>) => void; reject: (err: Error) => void; timer: NodeJS.Timeout }
 
@@ -32,7 +39,7 @@ export class ScreenHelper {
     private nextId = 1
     private readonly pending = new Map<number, Pending>()
 
-    constructor(private readonly onHuman: (kind: 'mouse' | 'keyboard') => void) {}
+    constructor(private readonly events: HelperEvents) {}
 
     private start(): ChildProcessWithoutNullStreams {
         if (this.child) return this.child
@@ -47,6 +54,7 @@ export class ScreenHelper {
                 entry.reject(new Error('The screen helper stopped.'))
                 this.pending.delete(id)
             }
+            this.events.onExit?.()
         })
         child.once('error', err => console.warn('[screen-helper] could not start', err))
         return child
@@ -59,7 +67,12 @@ export class ScreenHelper {
         } catch {
             return
         }
-        if (message.event === 'human') return this.onHuman(message.kind === 'keyboard' ? 'keyboard' : 'mouse')
+        if (message.event === 'human') return this.events.onHuman?.(message.kind === 'keyboard' ? 'keyboard' : 'mouse')
+        if (message.event === 'key') {
+            const kind = KEY_KINDS.find(known => known === message.kind)
+            if (kind) this.events.onKey?.(kind)
+            return
+        }
         const id = typeof message.id === 'number' ? message.id : null
         const entry = id === null ? undefined : this.pending.get(id)
         if (!entry || id === null) return

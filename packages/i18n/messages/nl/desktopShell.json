@@ -60,10 +60,12 @@
             "typing": "Typ een sneltoets",
             "tryAnother": "Probeer een andere",
             "recordingHint": "Esc annuleert, ⌫ zet hem uit",
+            "recordingHintDoubleControl": "Of tik twee keer op {key}. Esc annuleert, ⌫ zet hem uit",
             "change": "Sneltoets {keys}, klik om te wijzigen",
             "needsModifier": "Voeg een speciale toets toe, zoals {key}",
             "reserved": "{keys} wordt gebruikt door {owner, select, spotlight {Spotlight} finder {zoeken in Finder} inputSources {invoerbronnen} appSwitcher {de appwisselaar} screenshot {schermafbeeldingen} windowMenu {het venstermenu} system {het systeem} other {elke app}}",
-            "taken": "{keys} wordt gebruikt door een andere app"
+            "taken": "{keys} wordt gebruikt door een andere app",
+            "permission": "Sta Rerun toe in Systeeminstellingen, Privacy en beveiliging, Toegankelijkheid en tik daarna opnieuw twee keer op {key}"
         },
         "quickAskVoice": "Snelle vraag met stem",
         "quickAskVoiceOn": "Praat vanuit elke app met je Chief of Staff.",

@@ -60,10 +60,12 @@
             "typing": "להקיש קיצור",
             "tryAnother": "לנסות אחר",
             "recordingHint": "Esc מבטל, ⌫ מכבה",
+            "recordingHintDoubleControl": "או להקיש פעמיים על {key}. Esc מבטל, ⌫ מכבה",
             "change": "קיצור {keys}, ללחוץ כדי לשנות",
             "needsModifier": "יש להוסיף מקש שינוי, כמו {key}",
             "reserved": "{keys} בשימוש של {owner, select, spotlight {Spotlight} finder {החיפוש של Finder} inputSources {מקורות הקלט} appSwitcher {מחליף האפליקציות} screenshot {צילומי המסך} windowMenu {תפריט החלון} system {המערכת} other {כל האפליקציות}}",
-            "taken": "{keys} בשימוש של אפליקציה אחרת"
+            "taken": "{keys} בשימוש של אפליקציה אחרת",
+            "permission": "יש לאשר את Rerun בהגדרות המערכת, פרטיות ואבטחה, נגישות, ואז להקיש שוב פעמיים על {key}"
         },
         "quickAskVoice": "שאלה מהירה בקול",
         "quickAskVoiceOn": "לדבר עם ה-Chief of Staff שלך מכל אפליקציה.",

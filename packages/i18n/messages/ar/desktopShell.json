@@ -60,10 +60,12 @@
             "typing": "اكتب اختصارًا",
             "tryAnother": "جرّب اختصارًا آخر",
             "recordingHint": "Esc للإلغاء، ⌫ للإيقاف",
+            "recordingHintDoubleControl": "أو اضغط {key} مرتين. Esc للإلغاء، ⌫ للإيقاف",
             "change": "الاختصار {keys}، انقر للتغيير",
             "needsModifier": "أضف مفتاح تعديل، مثل {key}",
             "reserved": "{keys} مستخدم من قِبل {owner, select, spotlight {Spotlight} finder {بحث Finder} inputSources {مصادر الإدخال} appSwitcher {مبدّل التطبيقات} screenshot {لقطات الشاشة} windowMenu {قائمة النوافذ} system {النظام} other {كل التطبيقات}}",
-            "taken": "{keys} مستخدم من قِبل تطبيق آخر"
+            "taken": "{keys} مستخدم من قِبل تطبيق آخر",
+            "permission": "اسمح لـ Rerun في إعدادات النظام، الخصوصية والأمن، تسهيلات الاستخدام، ثم اضغط {key} مرتين من جديد"
         },
         "quickAskVoice": "سؤال سريع بالصوت",
         "quickAskVoiceOn": "تحدّث إلى Chief of Staff من أي تطبيق.",

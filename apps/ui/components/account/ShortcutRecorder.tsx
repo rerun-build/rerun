@@ -1,27 +1,30 @@
 'use client'
 
 import { Kbd } from '@/components/ui/kbd'
+import { doubleControlKey } from '@/lib/double-control'
 import { acceleratorKeycaps, modifierKeycaps, primaryModifierKeycap, readRecordedKeys, shortcutKeycaps, shortcutProblem, type ShortcutOwner } from '@/lib/desktop-shell/shortcut'
 import { cn } from '@/lib/utils'
-import { formatAccelerator, type DesktopShellPlatform, type ShortcutModifier } from '@rerun/contracts'
+import { createDoubleTapDetector, DOUBLE_CONTROL_SHORTCUT, formatAccelerator, type DesktopShellPlatform, type QuickAskShortcutResult, type ShortcutModifier } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
-export type ShortcutChangeStatus = 'ok' | 'taken' | 'invalid'
+type ShortcutChangeStatus = QuickAskShortcutResult['status']
 
 type ShortcutRecorderProps = {
     id?: string
     value: string | null
     platform: DesktopShellPlatform
+    // The desktop app can watch Ctrl tapped twice (`quickAskDoubleControl` capability).
+    allowDoubleControl?: boolean
     // While true, the desktop app keeps the current shortcut from firing.
     onRecordingChange: (recording: boolean) => void
     onChange: (accelerator: string | null) => Promise<ShortcutChangeStatus>
 }
 
-type Problem = { kind: 'needsModifier' } | { kind: 'reserved'; keys: string; owner: ShortcutOwner } | { kind: 'taken'; keys: string }
+type Problem = { kind: 'needsModifier' } | { kind: 'reserved'; keys: string; owner: ShortcutOwner } | { kind: 'taken'; keys: string } | { kind: 'permission' }
 
 /** A field that shows a global shortcut as keycaps; clicked, it records the next one. ⌫ clears it. */
-export function ShortcutRecorder({ id, value, platform, onRecordingChange, onChange }: ShortcutRecorderProps) {
+export function ShortcutRecorder({ id, value, platform, allowDoubleControl = false, onRecordingChange, onChange }: ShortcutRecorderProps) {
     const t = useTranslations('desktopShell.settings.shortcut')
     const [recording, setRecording] = useState(false)
     const [held, setHeld] = useState<ShortcutModifier[]>([])
@@ -46,14 +49,17 @@ export function ShortcutRecorder({ id, value, platform, onRecordingChange, onCha
             saving.current = false
             if (status === 'ok') return stop()
             setHeld([])
-            setProblem(status === 'taken' ? { kind: 'taken', keys } : { kind: 'needsModifier' })
+            setProblem(status === 'taken' ? { kind: 'taken', keys } : status === 'permission' ? { kind: 'permission' } : { kind: 'needsModifier' })
             // The desktop app put the previous shortcut back when it answered: keep it quiet while recording goes on.
             callbacks.current.onRecordingChange(true)
         }
+        const detectDoubleControl = createDoubleTapDetector()
         const onKeyDown = (event: KeyboardEvent) => {
             event.preventDefault()
             event.stopPropagation()
             if (saving.current || event.repeat) return
+            const tap = doubleControlKey(event)
+            if (allowDoubleControl && tap) detectDoubleControl(tap)
             const read = readRecordedKeys(event, platform)
             if (read.kind === 'cancel') return stop()
             if (read.kind === 'clear') return void save(null, '')
@@ -69,6 +75,8 @@ export function ShortcutRecorder({ id, value, platform, onRecordingChange, onCha
         }
         const onKeyUp = (event: KeyboardEvent) => {
             if (saving.current) return
+            const tap = doubleControlKey(event)
+            if (allowDoubleControl && tap && detectDoubleControl(tap)) return void save(DOUBLE_CONTROL_SHORTCUT, acceleratorKeycaps(DOUBLE_CONTROL_SHORTCUT, platform).join(' '))
             const read = readRecordedKeys(event, platform)
             setHeld(read.kind === 'held' ? read.modifiers : [])
         }
@@ -78,7 +86,7 @@ export function ShortcutRecorder({ id, value, platform, onRecordingChange, onCha
             window.removeEventListener('keydown', onKeyDown, true)
             window.removeEventListener('keyup', onKeyUp, true)
         }
-    }, [recording, platform])
+    }, [recording, platform, allowDoubleControl])
 
     // Leaving the dialog mid-recording gives the shortcut back at once.
     useEffect(() => () => callbacks.current.onRecordingChange(false), [])
@@ -100,9 +108,12 @@ export function ShortcutRecorder({ id, value, platform, onRecordingChange, onCha
     }
 
     const caps = value ? acceleratorKeycaps(value, platform) : []
+    const controlKeycap = modifierKeycaps(['Control'], platform)[0]
     const problemText =
         problem?.kind === 'needsModifier'
             ? t('needsModifier', { key: primaryModifierKeycap(platform) })
+            : problem?.kind === 'permission'
+              ? t('permission', { key: controlKeycap })
             : problem?.kind === 'reserved'
               ? t('reserved', { keys: problem.keys, owner: problem.owner })
               : problem?.kind === 'taken'
@@ -114,6 +125,7 @@ export function ShortcutRecorder({ id, value, platform, onRecordingChange, onCha
             <button
                 id={id}
                 type="button"
+                data-shortcut-recording={recording || undefined}
                 onClick={start}
                 onBlur={cancel}
                 aria-label={recording ? t('typing') : value ? t('change', { keys: caps.join(' ') }) : t('record')}
@@ -142,7 +154,7 @@ export function ShortcutRecorder({ id, value, platform, onRecordingChange, onCha
                     {problemText}
                 </span>
             ) : (
-                recording && <span className="text-end text-xs text-muted-foreground">{t('recordingHint')}</span>
+                recording && <span className="text-end text-xs text-muted-foreground">{allowDoubleControl ? t('recordingHintDoubleControl', { key: controlKeycap }) : t('recordingHint')}</span>
             )}
         </span>
     )

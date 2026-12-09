@@ -1,7 +1,7 @@
 import { app, Menu, type MenuItemConstructorOptions } from 'electron'
 import { devToolsAllowed, PRODUCT_NAME } from './identity'
 import { t } from './messages'
-import { quickAskShortcut } from './quick-ask'
+import { quickAskMenuAccelerator } from './quick-ask'
 
 export type MenuActions = {
     openLink: (url: string) => void
@@ -42,8 +42,8 @@ export function buildMenu(actions: MenuActions): Menu {
         submenu: [
             { id: 'new-window', label: t('menu.file.newWindow'), accelerator: 'CmdOrCtrl+Shift+N', click: actions.newWindow },
             // The shortcuts are global (registered by quick-ask.ts): the menu only shows them.
-            { id: 'quick-ask', label: t('tray.quickAsk'), accelerator: quickAskShortcut('text') ?? undefined, registerAccelerator: false, click: actions.quickAsk },
-            { id: 'quick-ask-voice', label: t('tray.quickAskVoice'), accelerator: quickAskShortcut('voice') ?? undefined, registerAccelerator: false, click: actions.voiceQuickAsk },
+            { id: 'quick-ask', label: t('tray.quickAsk'), accelerator: quickAskMenuAccelerator('text'), registerAccelerator: false, click: actions.quickAsk },
+            { id: 'quick-ask-voice', label: t('tray.quickAskVoice'), accelerator: quickAskMenuAccelerator('voice'), registerAccelerator: false, click: actions.voiceQuickAsk },
             { type: 'separator' },
             ...(mac ? [] : [{ label: t('menu.app.checkForUpdates'), click: actions.checkForUpdates }, { label: t('menu.app.changeServer'), click: actions.changeServer }, { type: 'separator' as const }]),
             mac ? { role: 'close' as const, label: t('menu.file.closeWindow') } : { role: 'quit' as const, label: t('menu.app.quit', { name }) },

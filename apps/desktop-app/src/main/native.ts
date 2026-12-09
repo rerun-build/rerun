@@ -14,7 +14,7 @@ import { PRODUCT_NAME, shellPlatform } from './identity'
 import { getMainWindow, openLink, showMainWindow } from './main-window'
 import { t } from './messages'
 import { readSettings, updateSettings } from './settings'
-import { quickAskShortcut, setQuickAskShortcut, toggleQuickAsk, voiceQuickAsk } from './quick-ask'
+import { quickAskMenuAccelerator, quickAskShortcut, setQuickAskShortcut, toggleQuickAsk, voiceQuickAsk } from './quick-ask'
 import { storedQuickAskShortcut, storedQuickAskVoiceShortcut } from './quick-ask-settings'
 import { isExternalUrl } from './url-policy'
 
@@ -122,7 +122,8 @@ export function changeDesktopSettings(patch: Partial<DesktopSettings>): DesktopS
 export function changeQuickAskShortcut(kind: QuickAskShortcutKind, accelerator: string | null): QuickAskShortcutResult {
     const shortcut = accelerator === null ? null : quickAskAccelerator(accelerator)
     if (accelerator !== null && !shortcut) return { status: 'invalid', settings: desktopSettings() }
-    if (!setQuickAskShortcut(kind, shortcut)) return { status: 'taken', settings: desktopSettings() }
+    const status = setQuickAskShortcut(kind, shortcut)
+    if (status !== 'ok') return { status, settings: desktopSettings() }
     updateSettings(kind === 'text' ? { quickAskShortcut: shortcut, quickAsk: shortcut !== null } : { quickAskVoiceShortcut: shortcut })
     refreshTray()
     return { status: 'ok', settings: desktopSettings() }
@@ -145,8 +146,8 @@ function trayImage(): Electron.NativeImage {
 function trayMenu(): Menu {
     const items: MenuItemConstructorOptions[] = [
         { label: t('tray.open', { name: PRODUCT_NAME }), click: () => showMainWindow() },
-        { label: t('tray.quickAsk'), accelerator: quickAskShortcut('text') ?? undefined, enabled: quickAskShortcut('text') !== null, click: () => toggleQuickAsk() },
-        { label: t('tray.quickAskVoice'), accelerator: quickAskShortcut('voice') ?? undefined, enabled: quickAskShortcut('voice') !== null, click: () => voiceQuickAsk() },
+        { label: t('tray.quickAsk'), accelerator: quickAskMenuAccelerator('text'), enabled: quickAskShortcut('text') !== null, click: () => toggleQuickAsk() },
+        { label: t('tray.quickAskVoice'), accelerator: quickAskMenuAccelerator('voice'), enabled: quickAskShortcut('voice') !== null, click: () => voiceQuickAsk() },
         ...(waiting > 0 ? [{ label: t('tray.waiting', { count: waiting }), enabled: false }] : []),
         { type: 'separator' },
         ...(trayActions?.extraItems?.() ?? []),

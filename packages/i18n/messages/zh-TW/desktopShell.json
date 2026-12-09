@@ -60,10 +60,12 @@
             "typing": "請按下快捷鍵",
             "tryAnother": "換一組試試",
             "recordingHint": "按 Esc 取消，按 ⌫ 關閉",
+            "recordingHintDoubleControl": "或連按兩下 {key}。按 Esc 取消，按 ⌫ 關閉",
             "change": "快捷鍵 {keys}，按一下即可變更",
             "needsModifier": "請加上輔助鍵，例如 {key}",
             "reserved": "{keys} 已被{owner, select, spotlight { Spotlight } finder { Finder 搜尋} inputSources {輸入法} appSwitcher { App 切換器} screenshot {螢幕截圖} windowMenu {視窗選單} system {系統} other {所有 App }}使用",
-            "taken": "{keys} 已被其他 App 使用"
+            "taken": "{keys} 已被其他 App 使用",
+            "permission": "請在「系統設定」>「隱私權與安全性」>「輔助使用」中允許 Rerun，然後再連按兩下 {key}"
         },
         "quickAskVoice": "語音快速提問",
         "quickAskVoiceOn": "在任何 App 中與您的 Chief of Staff 對話。",

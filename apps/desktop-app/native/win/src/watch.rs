@@ -1,4 +1,4 @@
-use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, AtomicU8, Ordering};
 use std::sync::mpsc::{channel, Sender};
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -7,9 +7,10 @@ use windows_sys::Win32::Foundation::{HWND, LPARAM, LRESULT, WPARAM};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::Power::{RegisterPowerSettingNotification, POWERBROADCAST_SETTING};
 use windows_sys::Win32::System::SystemServices::GUID_CONSOLE_DISPLAY_STATE;
+use windows_sys::Win32::UI::Input::KeyboardAndMouse::{GetAsyncKeyState, VK_CONTROL, VK_LCONTROL, VK_LWIN, VK_MENU, VK_RCONTROL, VK_RWIN, VK_SHIFT};
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, CreateWindowExW, DefWindowProcW, DispatchMessageW, GetMessageW, PostThreadMessageW, RegisterClassW, SetWindowsHookExW, TranslateMessage, UnhookWindowsHookEx, DEVICE_NOTIFY_WINDOW_HANDLE, HHOOK, KBDLLHOOKSTRUCT, LLKHF_INJECTED, LLMHF_INJECTED, MSG, MSLLHOOKSTRUCT, PBT_POWERSETTINGCHANGE, WH_KEYBOARD_LL,
-    WH_MOUSE_LL, WM_APP, WM_POWERBROADCAST, WNDCLASSW,
+    WH_MOUSE_LL, WM_APP, WM_KEYDOWN, WM_POWERBROADCAST, WM_SYSKEYDOWN, WNDCLASSW,
 };
 
 use crate::input::TAG;
@@ -19,6 +20,7 @@ use crate::send;
 // thread of their own whose message loop Windows calls the hooks from.
 
 const WM_WATCH: u32 = WM_APP + 1;
+const WM_KEYS: u32 = WM_APP + 2;
 // One "human" event at most this often: the app only needs the first.
 const HUMAN_EVERY_MS: u64 = 250;
 
@@ -33,6 +35,74 @@ struct Hooks {
 }
 // Only the watch thread touches them.
 static mut HOOKS: Option<Hooks> = None;
+static mut KEYS_HOOK: Option<HHOOK> = None;
+
+// Ctrl tapped twice opens Quick ask from any app. Only what the app's detector needs leaves the
+// helper: Ctrl going down or up, and `other` once for whatever else was pressed in between, never
+// which key. The same kind twice in a row is sent once (a held Ctrl repeats its keydown).
+const KEY_DOWN: u8 = 1;
+const KEY_UP: u8 = 2;
+const KEY_OTHER: u8 = 3;
+static LAST_KEY: AtomicU8 = AtomicU8::new(0);
+
+fn send_key(kind: u8) {
+    if LAST_KEY.swap(kind, Ordering::Relaxed) == kind {
+        return;
+    }
+    let name = match kind {
+        KEY_DOWN => "down",
+        KEY_UP => "up",
+        _ => "other",
+    };
+    send(&serde_json::json!({ "event": "key", "kind": name }));
+}
+
+fn held(key: u16) -> bool {
+    unsafe { (GetAsyncKeyState(key as i32) as u16 & 0x8000) != 0 }
+}
+
+unsafe extern "system" fn keys_hook(code: i32, wparam: WPARAM, lparam: LPARAM) -> LRESULT {
+    if code >= 0 {
+        let event = &*(lparam as *const KBDLLHOOKSTRUCT);
+        if !(event.flags & LLKHF_INJECTED != 0 && event.dwExtraInfo == TAG) {
+            let pressed = wparam as u32 == WM_KEYDOWN || wparam as u32 == WM_SYSKEYDOWN;
+            let control = [VK_LCONTROL, VK_RCONTROL, VK_CONTROL].iter().any(|key| event.vkCode == *key as u32);
+            if !control {
+                if pressed {
+                    send_key(KEY_OTHER);
+                }
+            } else if !pressed {
+                send_key(KEY_UP);
+            } else if [VK_SHIFT, VK_MENU, VK_LWIN, VK_RWIN].iter().any(|key| held(*key)) {
+                send_key(KEY_OTHER);
+            } else {
+                send_key(KEY_DOWN);
+            }
+        }
+    }
+    CallNextHookEx(std::ptr::null_mut(), code, wparam, lparam)
+}
+
+unsafe fn switch_keys(on: bool) -> Result<(), String> {
+    #[allow(static_mut_refs)]
+    let hook = &mut KEYS_HOOK;
+    if !on {
+        if let Some(current) = hook.take() {
+            UnhookWindowsHookEx(current);
+        }
+        return Ok(());
+    }
+    if hook.is_some() {
+        return Ok(());
+    }
+    let created = SetWindowsHookExW(WH_KEYBOARD_LL, Some(keys_hook), GetModuleHandleW(std::ptr::null()), 0);
+    if created.is_null() {
+        return Err("Windows did not let Rerun watch the keyboard.".into());
+    }
+    LAST_KEY.store(0, Ordering::Relaxed);
+    *hook = Some(created);
+    Ok(())
+}
 
 pub fn display_asleep() -> bool {
     DISPLAY_OFF.load(Ordering::Relaxed)
@@ -143,8 +213,9 @@ pub fn start() {
         THREAD.store(windows_sys::Win32::System::Threading::GetCurrentThreadId(), Ordering::SeqCst);
         let _ = ready.send(());
         while GetMessageW(&mut message, std::ptr::null_mut(), 0, 0) > 0 {
-            if message.hwnd.is_null() && message.message == WM_WATCH {
-                let result = switch(message.wParam != 0);
+            if message.hwnd.is_null() && (message.message == WM_WATCH || message.message == WM_KEYS) {
+                let on = message.wParam != 0;
+                let result = if message.message == WM_KEYS { switch_keys(on) } else { switch(on) };
                 if let Some(reply) = REPLY.lock().unwrap_or_else(|poisoned| poisoned.into_inner()).take() {
                     let _ = reply.send(result);
                 }
@@ -158,13 +229,21 @@ pub fn start() {
 }
 
 pub fn set(on: bool) -> Result<(), String> {
+    post(WM_WATCH, on)
+}
+
+pub fn set_keys(on: bool) -> Result<(), String> {
+    post(WM_KEYS, on)
+}
+
+fn post(message: u32, on: bool) -> Result<(), String> {
     let thread = THREAD.load(Ordering::SeqCst);
     if thread == 0 {
         return Err("The watch of the mouse and keyboard did not start.".into());
     }
     let (reply, answer) = channel();
     *REPLY.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) = Some(reply);
-    if unsafe { PostThreadMessageW(thread, WM_WATCH, on as usize, 0) } == 0 {
+    if unsafe { PostThreadMessageW(thread, message, on as usize, 0) } == 0 {
         return Err("The watch of the mouse and keyboard is gone.".into());
     }
     answer.recv_timeout(Duration::from_secs(5)).map_err(|_| "The watch of the mouse and keyboard did not answer.".to_string())?

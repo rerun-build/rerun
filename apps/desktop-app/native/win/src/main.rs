@@ -2,7 +2,7 @@
 // `native/mac/screen-helper.swift`, speaking the same JSON lines on stdin and stdout. A request
 // `{"id":1,"cmd":"windows"}` gets `{"id":1,"ok":true,...}` or `{"id":1,"ok":false,"error":"..."}`, and
 // `{"event":"human"}` comes on its own when the person moves the mouse, clicks, scrolls or types while
-// it watches.
+// it watches. `{"event":"key"}` tells the app about Ctrl while it watches for the double Ctrl of Quick ask.
 //
 // Every point is in physical pixels of the virtual screen (the process is per-monitor DPI aware), and a
 // window's id is its HWND in decimal, as Electron's `getMediaSourceId()` writes it. Every event it sends
@@ -131,6 +131,10 @@ fn handle(request: &serde_json::Map<String, serde_json::Value>, parent_pid: u32)
         }
         "watch" => {
             watch::set(request.get("on").and_then(|value| value.as_bool()).unwrap_or(false))?;
+            Ok(json!({}))
+        }
+        "keys" => {
+            watch::set_keys(request.get("on").and_then(|value| value.as_bool()).unwrap_or(false))?;
             Ok(json!({}))
         }
         "windowAt" => {

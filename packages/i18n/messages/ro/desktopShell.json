@@ -60,10 +60,12 @@
             "typing": "Apăsați o combinație",
             "tryAnother": "Încercați alta",
             "recordingHint": "Esc anulează, ⌫ dezactivează",
+            "recordingHintDoubleControl": "Sau apăsați de două ori {key}. Esc anulează, ⌫ dezactivează",
             "change": "Comanda rapidă {keys}, faceți clic pentru a o schimba",
             "needsModifier": "Adăugați o tastă modificatoare, de exemplu {key}",
             "reserved": "{keys} este folosită de {owner, select, spotlight {Spotlight} finder {căutarea din Finder} inputSources {sursele de intrare} appSwitcher {comutatorul de aplicații} screenshot {capturile de ecran} windowMenu {meniul ferestrei} system {sistem} other {toate aplicațiile}}",
-            "taken": "{keys} este folosită de altă aplicație"
+            "taken": "{keys} este folosită de altă aplicație",
+            "permission": "Permiteți Rerun în Setări de sistem, Confidențialitate și securitate, Accesibilitate, apoi apăsați din nou de două ori {key}"
         },
         "quickAskVoice": "Întrebare rapidă vocală",
         "quickAskVoiceOn": "Vorbiți cu Chief of Staff din orice aplicație.",

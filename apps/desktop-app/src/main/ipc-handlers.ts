@@ -17,12 +17,13 @@ import { checkServer } from './server-check'
 import { checkForUpdates, installUpdate, updatesEnabled, updateState } from './updater'
 import { normalizeServerUrl } from './url-policy'
 import { registerRemoteComputerHandlers } from './remote-computer'
+import { helperAvailable } from './remote-computer/screen/helper'
 
 export function registerIpcHandlers(): void {
     ipcMain.on(IPC.bootstrap, (event) => {
         const audience = audienceOf(event)
         let payload: ShellBootstrap = null
-        if (audience === 'app') payload = { audience, ...bootstrapPayload(updatesEnabled() ? ['update'] : []) }
+        if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperAvailable() ? (['quickAskDoubleControl'] as const) : [])]) }
         if (audience === 'local') payload = { audience, locale: shellLocale(), platform: shellPlatform() }
         event.returnValue = payload
     })
