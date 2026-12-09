@@ -242,5 +242,12 @@
             "codeLabel": "Код {code}",
             "qrAlt": "QR-код для привʼязки WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "надано {organization}",
+        "given": "Надано {organization}",
+        "full": "Усі облікові записи використано",
+        "askMore": "Попросіть {organization} додати обліковий запис",
+        "disconnectDescription": "Його coworker-и одразу втрачають інструменти {provider}. Місце залишається вільним для іншого облікового запису."
     }
 }

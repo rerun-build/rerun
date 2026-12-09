@@ -9,16 +9,13 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItemText, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
-import { arePaidAppsOffered } from '@/ee/lib/billing/plans'
 import { FilterIcon, ShieldAlertIcon } from '@/lib/icons'
 import type { CatalogFilters } from '@/lib/services/catalog-filters'
 import { cn } from '@/lib/utils'
-import { useSession } from '@/supabase/session/SessionProvider'
 
 // Premium only filters something when the catalog holds paid apps: never on a self-hosted install, nor on a plan without them.
 export function usePremiumFilterOffered(): boolean {
-    const { workspace } = useSession()
-    return useEnabledPaidApps().length > 0 && arePaidAppsOffered(workspace)
+    return useEnabledPaidApps().length > 0
 }
 
 type CatalogSearchBarProps = {

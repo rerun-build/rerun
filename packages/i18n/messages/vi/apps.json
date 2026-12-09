@@ -242,5 +242,12 @@
             "codeLabel": "Mã {code}",
             "qrAlt": "Mã QR để liên kết WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "do {organization} cấp",
+        "given": "Do {organization} cấp",
+        "full": "Tất cả tài khoản đang được dùng",
+        "askMore": "Nhờ {organization} thêm một tài khoản",
+        "disconnectDescription": "Các coworker của tài khoản này mất công cụ {provider} ngay lập tức. Chỗ của nó được để trống cho tài khoản khác."
     }
 }

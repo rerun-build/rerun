@@ -33,14 +33,19 @@ export type AppNotice = {
     email: boolean
 }
 
+// Slots, trials and what they cost: an organization's workspaces are sold none of it. An account
+// signed out or slowed down is news to them all the same.
+const SOLD_NOTICES: readonly NoticeCopy['key'][] = ['trialEndsSoon', 'trialEndedPlanInactive', 'trialEndedDeclined', 'slotsPaused']
+
 // The bell for the whole workspace, and an email to the members who keep billing emails on. Never
 // throws: a notice that fails must not undo the change it reports.
 export async function notifyWorkspace(supabase: Client, workspaceId: number, notice: AppNotice): Promise<void> {
     try {
-        // Slots, trials and what they cost: an organization's workspaces are sold none of it.
-        const { data: workspace, error: workspaceError } = await selectMaybeSingle(supabase, 'workspaces', ['organization_id'] as const, { id: workspaceId })
-        if (workspaceError) throw new Error(workspaceError.message)
-        if (isManagedWorkspace(workspace)) return
+        if (SOLD_NOTICES.includes(notice.copy.key)) {
+            const { data: workspace, error: workspaceError } = await selectMaybeSingle(supabase, 'workspaces', ['organization_id'] as const, { id: workspaceId })
+            if (workspaceError) throw new Error(workspaceError.message)
+            if (isManagedWorkspace(workspace)) return
+        }
 
         const { error } = await supabase.from('notifications').insert<NotificationInsert>({
             workspace_id: workspaceId,

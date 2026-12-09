@@ -242,5 +242,12 @@
             "codeLabel": "Cod {code}",
             "qrAlt": "Cod QR pentru asocierea WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "oferit de {organization}",
+        "given": "Oferit de {organization}",
+        "full": "Toate conturile sunt folosite",
+        "askMore": "Cereți-i lui {organization} să adauge un cont",
+        "disconnectDescription": "Coworkerii lui pierd imediat uneltele {provider}. Locul rămâne liber pentru alt cont."
     }
 }

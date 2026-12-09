@@ -33,6 +33,22 @@ export function appInfo(slug: AppSlug): AppInfo {
     return APP_INFO[slug]
 }
 
+// The paid app a catalogue row installs, null for a plain service.
+export function appOfService(serviceSlug: string): AppSlug | null {
+    return Object.values(APP_INFO).find(info => info.serviceSlug === serviceSlug)?.slug ?? null
+}
+
+// The paid apps a workspace is not offered (all of them for an AppSumo workspace, the ones its
+// organization gave it nothing of for a client workspace) are left out of its catalog rather than
+// shown with a Connect button that can never work.
+export function onlyOfferedPaidApps<Service extends { slug: string; paidApp?: boolean }>(results: Service[], offered: readonly AppSlug[]): Service[] {
+    return results.filter(result => {
+        if (!result.paidApp) return true
+        const app = appOfService(result.slug)
+        return !!app && offered.includes(app)
+    })
+}
+
 export function isWakeEventOf(slug: AppSlug, value: string): boolean {
     return Object.hasOwn(APP_INFO[slug].wakeEventLabels, value)
 }

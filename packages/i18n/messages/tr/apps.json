@@ -242,5 +242,12 @@
             "codeLabel": "Kod {code}",
             "qrAlt": "WhatsApp'ı bağlamak için QR kodu"
         }
+    },
+    "managed": {
+        "slots": "{organization} tarafından verildi",
+        "given": "{organization} tarafından verildi",
+        "full": "Tüm hesaplar kullanımda",
+        "askMore": "{organization} kuruluşundan hesap eklemesini isteyin",
+        "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yeri başka bir hesap için boş kalır."
     }
 }

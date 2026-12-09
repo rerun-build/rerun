@@ -132,8 +132,8 @@ export function isClaudePlanOffered(workspace: { plan: string | null } | null | 
 }
 
 // LinkedIn Pro and WhatsApp Pro: sold as slots on the plan, and to the full lifetime plan on a
-// subscription of their own. An AppSumo workspace stays without them, and so does an organization's,
-// which has no subscription to bill them on.
+// subscription of their own. An AppSumo workspace stays without them. An organization's workspace
+// buys none: it gets the ones its organization gives it (paidAppsOffered).
 export function arePaidAppsOffered(workspace: { plan: string | null } | null | undefined): boolean {
     return workspace?.plan !== LIFETIME_RESTRICTED_PLAN_SLUG && !isOrganizationPlan(workspace)
 }

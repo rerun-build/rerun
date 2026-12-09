@@ -242,5 +242,12 @@
             "codeLabel": "コード{code}",
             "qrAlt": "WhatsAppをリンクするためのQRコード"
         }
+    },
+    "managed": {
+        "slots": "{organization}から提供",
+        "given": "{organization}から提供",
+        "full": "すべてのアカウントが使用中",
+        "askMore": "{organization}にアカウントの追加を依頼してください",
+        "disconnectDescription": "そのコワーカーは{provider}のツールをすぐに使えなくなります。枠は別のアカウント用に空きます。"
     }
 }

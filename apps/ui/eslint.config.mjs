@@ -54,7 +54,6 @@ const EE_IMPORTERS = [
   'components/brand/ThemeSheet.tsx',
   'components/layout/HomeContent.tsx',
   'components/layout/MachineHealthBanner.tsx',
-  'components/services/ThirdPartyFilter.tsx',
   'components/workspace-view/SimpleWorkspace.tsx',
   'lib/apps/notify.ts',
   'lib/apps/stripe-slots.ts',

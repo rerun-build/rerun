@@ -242,5 +242,12 @@
             "codeLabel": "الرمز {code}",
             "qrAlt": "رمز QR لربط WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "قدّمتها {organization}",
+        "given": "قدّمتها {organization}",
+        "full": "كل الحسابات قيد الاستخدام",
+        "askMore": "اطلب من {organization} إضافة حساب",
+        "disconnectDescription": "يفقد الـ coworkers أدوات {provider} فورًا. ويبقى مكانه شاغرًا لحساب آخر."
     }
 }

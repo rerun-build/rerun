@@ -239,6 +239,49 @@ describe('slots of a lifetime workspace', () => {
     })
 })
 
+const CLIENT: WorkspaceRow = { plan: 'organization', stripe_subscription_id: null, stripe_addons_subscription_id: null, subscription_status: 'active', boxes_archived_at: null }
+
+function useClientWorkspace(given: number, connections: { id: string; status: string; pause_reason: string | null }[] = [], row: WorkspaceRow = CLIENT) {
+    supabase = fakeSupabase(table => {
+        if (table === 'workspaces') return { data: row }
+        if (table === 'workspace_apps') return { data: { slots: given, status: 'active', trial_ends_at: null, trial_settled_at: null } }
+        if (table === 'app_connections') return { data: connections }
+        return undefined
+    })
+    vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: 7 }, supabase: supabase.client } as never)
+}
+
+describe('the accounts an organization gives a client workspace', () => {
+    it('lets it connect up to what it was given, with no Stripe of its own and nothing to buy', async () => {
+        useClientWorkspace(2, [{ id: 'c1', status: 'connected', pause_reason: null }])
+
+        await expect(getAppsOverview('whatsapp')).resolves.toMatchObject({ managed: true, subscribed: true, stripeSlots: 2, allowance: 'free_slot', subscriberTrialEndsAt: null, lifetime: false })
+        expect(stripe.subscriptions.retrieve).not.toHaveBeenCalled()
+    })
+
+    it('asks for more once every account it was given is taken, never for a trial', async () => {
+        useClientWorkspace(1, [{ id: 'c1', status: 'connected', pause_reason: null }])
+        await expect(getAppsOverview('whatsapp')).resolves.toMatchObject({ managed: true, allowance: 'buy_slot' })
+
+        useClientWorkspace(0)
+        await expect(getAppsOverview('linkedin')).resolves.toMatchObject({ allowance: 'buy_slot' })
+    })
+
+    it('never buys a slot itself', async () => {
+        useClientWorkspace(1, [{ id: 'c1', status: 'connected', pause_reason: null }])
+
+        await expect(addAppSlot('whatsapp', 'req-1')).rejects.toThrow('managedWorkspace')
+        expect(addPaidSlot).not.toHaveBeenCalled()
+        expect(createLifetimeAddonsCheckout).not.toHaveBeenCalled()
+    })
+
+    it('connects nothing while its organization is suspended', async () => {
+        useClientWorkspace(2, [], { ...CLIENT, subscription_status: 'canceled' })
+
+        await expect(getAppsOverview('whatsapp')).resolves.toMatchObject({ managed: true, subscribed: false })
+    })
+})
+
 // Linkup keeps one account per WhatsApp number or LinkedIn profile and hands it back to a second
 // sign-in, which the unique index on provider_account_id then refuses (RER-171).
 describe('an account Linkup already holds', () => {

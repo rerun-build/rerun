@@ -15,7 +15,9 @@
         "linkedin.code.where.sentTo": "{sentTo} is where LinkedIn sent the code, as LinkedIn words it (\"email\", \"phone\").",
         "linkedin.code.description": "{where} is one of the linkedin.code.where.* phrases.",
         "whatsapp.link.onPhone": "{phone} is the phone number being linked.",
-        "slotPrice.monthly": "Price of one account slot per month. {price} is already formatted (\"$9\")."
+        "slotPrice.monthly": "Price of one account slot per month. {price} is already formatted (\"$9\").",
+        "managed.slots": "End of the sentence \"2 of 3 slots used, given by {organization}\". {organization} is the agency that runs the client workspace and gives it its WhatsApp/LinkedIn accounts.",
+        "managed.askMore": "{organization} is the agency (white-label partner) that runs this workspace: only it can add a paid app account."
     },
     "menu": {
         "label": "Apps"
@@ -260,5 +262,12 @@
             "codeLabel": "Code {code}",
             "qrAlt": "QR code to link WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "given by {organization}",
+        "given": "Given by {organization}",
+        "full": "Every account is in use",
+        "askMore": "Ask {organization} to add an account",
+        "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its place stays free for another account."
     }
 }

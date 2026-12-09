@@ -42,7 +42,12 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
     // Once per server process, on the first board anyone opens: the crons a self-hosted app runs itself.
     startBackgroundSchedules()
-    const [apps, session, hostBrand, hostScope] = await Promise.all([paidAppFlags(), getServerSession(), getBrand(), requestHostScope()])
+    // A client workspace's apps are read from the database: a failed read hides them, never the board.
+    const flags = paidAppFlags().catch((err): Awaited<ReturnType<typeof paidAppFlags>> => {
+        console.error('[apps] could not read the paid apps offered', err)
+        return {}
+    })
+    const [apps, session, hostBrand, hostScope] = await Promise.all([flags, getServerSession(), getBrand(), requestHostScope()])
     if (hostScope?.organizationId && session.session && !session.user) return <NoHostAccess organizationId={hostScope.organizationId} userId={session.session.id} />
     const cookieStore = await cookies()
     // The team on a customer's account must not open that customer's conversation. On Rerun's address the
@@ -68,7 +73,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         workspaceId: menuWorkspace?.id ?? null,
         vaultSignedOut: menuWorkspace ? vaultSignedOutCount() : Promise.resolve(0),
         appAccounts:
-            menuWorkspace && !menuWorkspace.is_sandbox && !managedWorkspace
+            menuWorkspace && !menuWorkspace.is_sandbox
                 ? readAppAccountCounts(createServiceRoleClient(), menuWorkspace.id, APP_SLUGS.filter(slug => apps[slug])).catch(() => ({}))
                 : Promise.resolve({}),
     }

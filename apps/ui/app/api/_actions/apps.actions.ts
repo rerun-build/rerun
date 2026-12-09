@@ -32,7 +32,7 @@ import { isLinkupSlug } from '@/lib/apps/registry'
 import { refreshTokenIn } from '@/lib/apps/slack/token-input'
 import { addCoworkerToSlack, connectSlackWorkspace, getSlackWorkspace, removeCoworkerFromSlack, type AddToSlackOutcome, type SlackWorkspaceView } from '@/app/api/_services/slack-apps.service'
 import type { LinkupLinkCode } from '@/lib/apps/linkup/client'
-import { APP_SLUGS, type AppSlug } from '@/lib/apps/types'
+import { APP_SLUGS, isOrganizationAppSlug, type AppSlug } from '@/lib/apps/types'
 import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 
 type Result<T> = { ok: true; value: T } | (ActionFailure & { reason?: AppActionError['reason'] })
@@ -42,7 +42,8 @@ type Result<T> = { ok: true; value: T } | (ActionFailure & { reason?: AppActionE
 async function run<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
     try {
         const app = appSlug.parse(slug)
-        await refuseManagedSession()
+        // A client workspace uses the apps its organization gives it accounts of, and never buys one.
+        if (!isOrganizationAppSlug(app)) await refuseManagedSession()
         if (!(await paidAppFlag(app))) throw new AppActionError('not_entitled', 'appNotAvailableYet', { app: appInfo(app).name })
         return { ok: true, value: await body() }
     } catch (err) {
@@ -58,6 +59,14 @@ async function run<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>
 async function runAsAdmin<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
     return run(slug, fallback, async () => {
         await requireAdminContext('adminOnlyPaidApps')
+        return body()
+    })
+}
+
+// A client workspace's accounts are given by its organization, from its console.
+async function runBuyingSlots<T>(slug: AppSlug, fallback: ErrorCode, body: () => Promise<T>): Promise<Result<T>> {
+    return runAsAdmin(slug, fallback, async () => {
+        await refuseManagedSession()
         return body()
     })
 }
@@ -82,17 +91,17 @@ export async function getAppsOverviewAction(slug: AppSlug): Promise<Result<AppsO
 // `requestId` is minted by the button, once per click: a retry of the same click is folded into one
 // charge, a new click is a new slot.
 export async function addAppSlotAction(slug: AppSlug, requestId: string): Promise<Result<AddSlotOutcome>> {
-    return runAsAdmin(slug, 'addSlotFailed', () => addAppSlot(slug, id.parse(requestId)))
+    return runBuyingSlots(slug, 'addSlotFailed', () => addAppSlot(slug, id.parse(requestId)))
 }
 
 export async function removeAppSlotAction(slug: AppSlug): Promise<Result<void>> {
-    return runAsAdmin(slug, 'removeSlotFailed', () => removeAppSlot(slug))
+    return runBuyingSlots(slug, 'removeSlotFailed', () => removeAppSlot(slug))
 }
 
 const checkoutSessionId = z.string().regex(/^cs_[A-Za-z0-9_]+$/)
 
 export async function settleSlotsCheckoutAction(slug: AppSlug, sessionId: string): Promise<Result<void>> {
-    return runAsAdmin(slug, 'addSlotFailed', () => settleSlotsCheckout(checkoutSessionId.parse(sessionId)))
+    return runBuyingSlots(slug, 'addSlotFailed', () => settleSlotsCheckout(checkoutSessionId.parse(sessionId)))
 }
 
 // The password goes to Linkup and nowhere else: it is neither stored nor logged here.

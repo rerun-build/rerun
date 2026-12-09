@@ -242,5 +242,12 @@
             "codeLabel": "Code {code}",
             "qrAlt": "QR-code om WhatsApp te koppelen"
         }
+    },
+    "managed": {
+        "slots": "gegeven door {organization}",
+        "given": "Gegeven door {organization}",
+        "full": "Alle accounts zijn in gebruik",
+        "askMore": "Vraag {organization} om een account toe te voegen",
+        "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. De plek blijft vrij voor een ander account."
     }
 }

@@ -2,9 +2,11 @@
 
 import { assertAgentAccess, assertSpaceAccess } from '@/app/api/_auth/access'
 import { createAgentWithSetup } from '@/app/api/_services/agent-setup.service'
-import { getCatalogServicesBySlugs, getServiceAlternatives, getServiceDetails, installService, listCatalogServices, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService, withoutPaidApps } from '@/app/api/_services/services.service'
+import { getCatalogServicesBySlugs, getServiceAlternatives, getServiceDetails, installService, listCatalogServices, markServiceAuthorized, resetServiceConnection, searchServices, uninstallService } from '@/app/api/_services/services.service'
+import { onlyOfferedPaidApps } from '@/lib/apps/catalog'
 import { getServerSession } from '@/supabase/session/getServerSession'
-import { arePaidAppsOffered } from '@/ee/lib/billing/plans'
+import { paidAppsOffered } from '@/ee/lib/billing/paid-apps-offered'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
 import type { InstallResult, ResetConnectionResult, ServiceAlternative, ServiceChecklistItem, ServiceDetails, ServiceSearchResult } from '@/lib/services/types'
 import { failureOf, refusalOf, type ActionFailure, type SuccessResult } from '@/lib/i18n/action-error'
 import { pinnedModelSchema, type PinnedModel } from '@rerun/contracts'
@@ -50,7 +52,7 @@ export async function searchServicesAction(agentId: string, query?: string, cate
 export async function listCatalogServicesAction(opts?: { category?: string; limit?: number; offset?: number }): Promise<ServiceSearchResult[]> {
     try {
         const [services, { workspace }] = await Promise.all([listCatalogServices(opts), getServerSession()])
-        return arePaidAppsOffered(workspace) ? services : withoutPaidApps(services)
+        return onlyOfferedPaidApps(services, await paidAppsOffered(createServiceRoleClient(), workspace))
     } catch {
         return []
     }

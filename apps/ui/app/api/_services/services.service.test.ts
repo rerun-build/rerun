@@ -105,6 +105,8 @@ const entry = (over: Partial<RegistryEntry> = {}): RegistryEntry => ({ status: '
 
 // The agent's workspace, read by the paid-apps rule: absent from the fake unless a test sets it.
 let workspacePlan: string | null = null
+// The apps an organization gave a client workspace accounts of.
+let appsGiven: string[] = []
 
 function useRegistry(reg: ServiceRegistry) {
     vi.mocked(readRegistry).mockResolvedValue(reg)
@@ -112,7 +114,8 @@ function useRegistry(reg: ServiceRegistry) {
 
 const catalog: SupabaseResolver = (table, calls) => {
     if (table === 'agents') return workspacePlan ? { data: { workspace_id: 1 } } : undefined
-    if (table === 'workspaces') return { data: { plan: workspacePlan } }
+    if (table === 'workspaces') return { data: { id: 1, plan: workspacePlan } }
+    if (table === 'workspace_apps') return { data: appsGiven.map(app_slug => ({ app_slug })) }
     if (table !== 'services') return undefined
     const slug = eqSlug(calls)
     if (typeof slug === 'string') return { data: MANIFESTS[slug] ? { manifest: MANIFESTS[slug], enabled: true } : null }
@@ -128,6 +131,7 @@ const catalog: SupabaseResolver = (table, calls) => {
 beforeEach(() => {
     vi.clearAllMocks()
     workspacePlan = null
+    appsGiven = []
     withServiceRole(fakeSupabase(catalog))
 })
 
@@ -511,6 +515,26 @@ describe('searchServices', () => {
         const { results } = await searchServices('agent')
 
         expect(results.map(r => r.slug)).toEqual(['gmail', 'notion'])
+    })
+})
+
+describe('the paid apps of a client workspace', () => {
+    it('lists only the apps its organization gave it accounts of', async () => {
+        useRegistry({ services: {} })
+        workspacePlan = 'organization'
+        expect((await searchServices('agent')).results.map(r => r.slug)).toEqual(['gmail', 'notion'])
+
+        appsGiven = ['whatsapp']
+        expect((await searchServices('agent')).results.map(r => r.slug)).toEqual(['gmail', 'notion', 'whatsapp-pro'])
+    })
+
+    it('installs one only once it was given an account of it', async () => {
+        useRegistry({ services: {} })
+        workspacePlan = 'organization'
+        await expect(installService('agent', 'whatsapp-pro')).rejects.toThrow('WhatsApp Pro is not available in this workspace.')
+
+        appsGiven = ['whatsapp']
+        await expect(installService('agent', 'whatsapp-pro')).resolves.toMatchObject({ slug: 'whatsapp-pro' })
     })
 })
 

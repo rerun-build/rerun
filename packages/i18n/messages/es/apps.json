@@ -242,5 +242,12 @@
             "codeLabel": "Código {code}",
             "qrAlt": "Código QR para vincular WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "cedido por {organization}",
+        "given": "Cedido por {organization}",
+        "full": "Todas las cuentas están en uso",
+        "askMore": "Pide a {organization} que añada una cuenta",
+        "disconnectDescription": "Sus coworkers pierden sus herramientas de {provider} al instante. Su lugar queda libre para otra cuenta."
     }
 }

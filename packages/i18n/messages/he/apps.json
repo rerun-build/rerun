@@ -242,5 +242,12 @@
             "codeLabel": "קוד {code}",
             "qrAlt": "קוד QR לקישור WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "ניתן על ידי {organization}",
+        "given": "ניתן על ידי {organization}",
+        "full": "כל החשבונות בשימוש",
+        "askMore": "בקשו מ-{organization} להוסיף חשבון",
+        "disconnectDescription": "ה-coworkers שלו מאבדים מיד את הכלים של {provider}. המקום שלו נשאר פנוי לחשבון אחר."
     }
 }

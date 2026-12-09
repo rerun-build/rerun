@@ -242,5 +242,12 @@
             "codeLabel": "代碼 {code}",
             "qrAlt": "用於連結 WhatsApp 的 QR 碼"
         }
+    },
+    "managed": {
+        "slots": "由 {organization} 提供",
+        "given": "由 {organization} 提供",
+        "full": "所有帳號皆已使用",
+        "askMore": "請 {organization} 新增一個帳號",
+        "disconnectDescription": "其 coworker 會立即失去 {provider} 工具。名額將空出給其他帳號。"
     }
 }

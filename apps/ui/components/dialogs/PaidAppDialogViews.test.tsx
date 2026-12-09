@@ -7,6 +7,7 @@ import type { AppsOverview } from '@/app/api/_services/apps.service'
 
 vi.mock('@/hooks/useCatalogServices', () => ({ useCatalogServices: () => ({ resolved: new Map() }) }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useIsWorkspaceAdmin: () => true }))
+vi.mock('@/components/brand/useWorkspaceManager', () => ({ useWorkspaceManager: () => ({ name: 'Nordlys', supportEmail: null, billingUrl: null }) }))
 
 const { WhatsappProDialogView } = await import('./WhatsappProDialogView')
 type SenderRoutingProps = NonNullable<Parameters<typeof WhatsappProDialogView>[0]['senderRouting']>
@@ -27,6 +28,7 @@ const overview = (slug: AppsOverview['slug']): AppsOverview => ({
     slotsEndAt: null,
     paused: false,
     subscriberTrialEndsAt: null,
+    managed: false,
     allowance: 'free_slot',
     slotsInUse: 0,
     canRemoveSlot: false,
@@ -108,6 +110,16 @@ describe('WhatsApp Pro dialog', () => {
             { id: 'a-sales', name: 'Sales' },
         ],
     }
+
+    // A client workspace of an agency: the agency gives its accounts, it never sees a price nor buys one.
+    it('asks the agency for another account once every one it gave is taken, with no price', () => {
+        const connection = { id: 'c1', label: 'Le Comptoir', status: 'connected' as const, pauseReason: null, pausedUntil: null, createdAt: '2026-12-01T00:00:00Z', agents: [] }
+        show({ kind: 'accounts' }, noop, undefined, { ...overview('whatsapp'), managed: true, allowance: 'buy_slot', connections: [connection] })
+        const text = document.body.textContent ?? ''
+        expect(text).toContain('Ask Nordlys to add an account')
+        expect(text).toContain('given by Nordlys')
+        expect(text).not.toMatch(/\$|\/mo/)
+    })
 
     it('opens who answers from a connected number', async () => {
         const senderRouting = routing(null)

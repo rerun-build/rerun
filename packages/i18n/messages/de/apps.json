@@ -242,5 +242,12 @@
             "codeLabel": "Code {code}",
             "qrAlt": "QR-Code zum Verknüpfen von WhatsApp"
         }
+    },
+    "managed": {
+        "slots": "vergeben von {organization}",
+        "given": "Vergeben von {organization}",
+        "full": "Alle Konten sind belegt",
+        "askMore": "Bitte {organization}, ein Konto hinzuzufügen",
+        "disconnectDescription": "Die Coworker verlieren sofort ihre {provider}-Tools. Der Platz bleibt für ein anderes Konto frei."
     }
 }

@@ -242,5 +242,12 @@
             "codeLabel": "코드 {code}",
             "qrAlt": "WhatsApp 연결용 QR 코드"
         }
+    },
+    "managed": {
+        "slots": "{organization} 제공",
+        "given": "{organization} 제공",
+        "full": "모든 계정이 사용 중입니다",
+        "askMore": "{organization}에 계정 추가를 요청하세요",
+        "disconnectDescription": "해당 코워커는 {provider} 도구를 즉시 잃습니다. 자리는 다른 계정을 위해 비워집니다."
     }
 }
