@@ -25,8 +25,6 @@
             "creditsLeft": "Còn {credits}"
         },
         "referrals": {
-            "title": "Giới thiệu bạn bè",
-            "pitch": "Khi bạn bè đăng ký qua liên kết của bạn, cả hai cùng được tặng một tháng miễn phí.",
             "linkLabel": "Liên kết giới thiệu của bạn",
             "copy": "Sao chép",
             "copied": "Đã sao chép",
@@ -34,11 +32,9 @@
             "freeMonths": "Tháng miễn phí",
             "monthsOf": "{earned}/{cap}",
             "progressLabel": "Đã nhận {earned}/{cap} tháng miễn phí",
-            "firstPayment": "Áp dụng cho lần thanh toán đầu tiên",
             "friends": "Bạn bè",
             "empty": "Bạn bè đăng ký qua liên kết của bạn sẽ hiện ở đây.",
             "more": "+{count} nữa",
-            "loadFailed": "Không thể tải danh sách giới thiệu của bạn.",
             "status": {
                 "subscribed": "+1 tháng",
                 "trial": "Dùng thử",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "Chưa có hóa đơn.",
             "emptyTrial": "Chưa có hóa đơn. Hóa đơn đầu tiên sẽ đến khi Pro bắt đầu."
-        },
-        "referral": {
-            "monthsEarned": "Số tháng miễn phí đã nhận",
-            "takenOff": "Được trừ vào hóa đơn Pro tiếp theo của bạn."
         },
         "cancel": {
             "periodEnd": "cuối kỳ của bạn",

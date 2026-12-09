@@ -25,8 +25,6 @@
             "creditsLeft": "{credits} rămase"
         },
         "referrals": {
-            "title": "Recomandați unui prieten",
-            "pitch": "Când un prieten se abonează cu linkul dvs., primiți amândoi o lună gratuită.",
             "linkLabel": "Linkul dvs. de recomandare",
             "copy": "Copiați",
             "copied": "Copiat",
@@ -34,11 +32,9 @@
             "freeMonths": "Luni gratuite",
             "monthsOf": "{earned} din {cap}",
             "progressLabel": "{earned} din {cap} luni gratuite obținute",
-            "firstPayment": "Aplicate la prima plată",
             "friends": "Prieteni",
             "empty": "Prietenii care se înscriu cu linkul dvs. apar aici.",
             "more": "+{count}",
-            "loadFailed": "Nu am putut încărca recomandările.",
             "status": {
                 "subscribed": "+1 lună",
                 "trial": "Probă",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "Nicio factură încă.",
             "emptyTrial": "Nicio factură încă. Prima vine când începe Pro."
-        },
-        "referral": {
-            "monthsEarned": "Luni gratuite obținute",
-            "takenOff": "Se scad din următoarea factură Pro."
         },
         "cancel": {
             "periodEnd": "sfârșitul perioadei",

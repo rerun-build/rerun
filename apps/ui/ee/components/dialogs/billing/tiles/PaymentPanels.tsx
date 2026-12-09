@@ -4,7 +4,6 @@ import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
-import { Progress } from '@/components/ui/progress'
 import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
@@ -17,7 +16,7 @@ import { BusinessDetailsForm, countryName, TaxIdStatusBadge } from '../BusinessD
 import { CardSetupForm } from '../CardSetup'
 import { invoiceStatusLabel } from '../InvoicesPane'
 import { SummaryRows, usd } from '../parts'
-import { FriendList, ReferralLinkField } from '../referrals/ReferralsPane'
+import { ReferralsPane, ReferralsSkeleton } from '../referrals/ReferralsPane'
 import { billingDate, CardLine, Explain, Panel, TILE_FRAME } from './bits'
 import type { PanelProps, TilesData } from './views'
 
@@ -188,34 +187,16 @@ export function InvoicesPanel({ state, data }: { state: Pick<SubscriptionState, 
     )
 }
 
-export function ReferralPanel({ data }: PanelProps) {
-    const t = useTranslations('billing.tiles.referral')
-    const tReferrals = useTranslations('billing.plan.referrals')
+export function ReferralPanel({ state, data }: PanelProps) {
     const { overview, error, retry } = data.referrals
 
     if (error) return <ReadError error={error} onRetry={retry} />
     if (!overview) {
         return (
             <Panel>
-                <Skeleton className="h-10 w-full rounded-lg" />
-                <Skeleton className="h-12 w-full rounded-lg" />
-                <Skeleton className="h-28 w-full rounded-xl" />
+                <ReferralsSkeleton />
             </Panel>
         )
     }
-    const capped = overview.monthsEarned >= overview.cap
-    return (
-        <Panel>
-            <ReferralLinkField link={overview.link} />
-            <div className="flex flex-col gap-2">
-                <div className="flex justify-between gap-3 text-sm">
-                    <span>{t('monthsEarned')}</span>
-                    <span className="tabular-nums">{tReferrals('monthsOf', { earned: overview.monthsEarned, cap: overview.cap })}</span>
-                </div>
-                <Progress value={(Math.min(overview.monthsEarned, overview.cap) / overview.cap) * 100} size="sm" label={tReferrals('progressLabel', { earned: overview.monthsEarned, cap: overview.cap })} />
-                {capped ? <p className="text-xs text-muted-foreground">{tReferrals('capped', { cap: overview.cap })}</p> : overview.monthsEarned > 0 && <p className="text-xs text-muted-foreground">{t('takenOff')}</p>}
-            </div>
-            {overview.friends.length > 0 ? <FriendList friends={overview.friends} more={overview.moreFriends} /> : <Explain>{tReferrals('empty')}</Explain>}
-        </Panel>
-    )
+    return <ReferralsPane overview={overview} nextInvoice={state.nextInvoice} />
 }

@@ -25,8 +25,6 @@
             "creditsLeft": "متبقٍ {credits}"
         },
         "referrals": {
-            "title": "ادعُ صديقًا",
-            "pitch": "عندما يشترك صديق عبر رابطك، تحصلان كلاكما على شهر مجاني.",
             "linkLabel": "رابط الإحالة الخاص بك",
             "copy": "نسخ",
             "copied": "تم النسخ",
@@ -34,11 +32,9 @@
             "freeMonths": "الأشهر المجانية",
             "monthsOf": "{earned} من {cap}",
             "progressLabel": "حصلت على {earned} من {cap} أشهر مجانية",
-            "firstPayment": "يُطبَّق على دفعتك الأولى",
             "friends": "الأصدقاء",
             "empty": "يظهر هنا الأصدقاء الذين يسجّلون عبر رابطك.",
             "more": "+{count} آخرين",
-            "loadFailed": "تعذّر تحميل إحالاتك.",
             "status": {
                 "subscribed": "+1 شهر",
                 "trial": "تجربة",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "لا توجد فواتير بعد.",
             "emptyTrial": "لا توجد فواتير بعد. تصدر الأولى عند بدء Pro."
-        },
-        "referral": {
-            "monthsEarned": "الأشهر المجانية المكتسبة",
-            "takenOff": "تُخصم من فاتورة Pro التالية."
         },
         "cancel": {
             "periodEnd": "نهاية فترتك",

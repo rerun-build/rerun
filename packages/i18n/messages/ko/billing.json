@@ -25,8 +25,6 @@
             "creditsLeft": "{credits} 남음"
         },
         "referrals": {
-            "title": "친구 추천",
-            "pitch": "친구가 내 링크로 구독하면 둘 다 한 달 무료예요.",
             "linkLabel": "내 추천 링크",
             "copy": "복사",
             "copied": "복사됨",
@@ -34,11 +32,9 @@
             "freeMonths": "무료 개월 수",
             "monthsOf": "{earned} / {cap}",
             "progressLabel": "무료 {cap}개월 중 {earned}개월 받음",
-            "firstPayment": "첫 결제 시 적용",
             "friends": "친구",
             "empty": "내 링크로 가입한 친구가 여기에 표시돼요.",
             "more": "+{count}명 더",
-            "loadFailed": "추천 내역을 불러오지 못했어요.",
             "status": {
                 "subscribed": "+1개월",
                 "trial": "체험 중",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "아직 청구서가 없어요.",
             "emptyTrial": "아직 청구서가 없어요. 첫 청구서는 Pro가 시작될 때 발행돼요."
-        },
-        "referral": {
-            "monthsEarned": "받은 무료 개월 수",
-            "takenOff": "다음 Pro 청구서에서 차감돼요."
         },
         "cancel": {
             "periodEnd": "현재 기간 종료일",

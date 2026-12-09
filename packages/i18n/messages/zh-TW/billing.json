@@ -25,8 +25,6 @@
             "creditsLeft": "剩餘 {credits}"
         },
         "referrals": {
-            "title": "推薦朋友",
-            "pitch": "朋友透過您的連結訂閱時，你們雙方都能免費獲得一個月。",
             "linkLabel": "您的推薦連結",
             "copy": "複製",
             "copied": "已複製",
@@ -34,11 +32,9 @@
             "freeMonths": "免費月數",
             "monthsOf": "{earned} / {cap}",
             "progressLabel": "已獲得 {earned} / {cap} 個免費月",
-            "firstPayment": "於您首次付款時折抵",
             "friends": "朋友",
             "empty": "透過您的連結註冊的朋友會顯示在這裡。",
             "more": "還有 {count} 位",
-            "loadFailed": "無法載入您的推薦紀錄。",
             "status": {
                 "subscribed": "+1 個月",
                 "trial": "試用中",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "尚無發票。",
             "emptyTrial": "尚無發票。第一張會在 Pro 開始時開立。"
-        },
-        "referral": {
-            "monthsEarned": "已獲得的免費月數",
-            "takenOff": "會從您下一張 Pro 帳單中折抵。"
         },
         "cancel": {
             "periodEnd": "本期結束時",

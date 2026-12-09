@@ -2,7 +2,6 @@
     "_context": {
         "plan.referrals.status.subscribed": "Badge on a referred friend who paid: both accounts got one free month.",
         "plan.referrals.monthsOf": "{earned} free months earned out of the {cap} maximum, like \"2 of 12\".",
-        "plan.referrals.firstPayment": "Where the next invoice date would be: the free months are taken off the first invoice once the person subscribes.",
         "trialOffer.limitsDuringTrial": "{agents} is how many coworkers can run during the trial, {credits} the credit it comes with.",
         "trialOffer.chargeLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
         "trialOffer.cardlessLine": "{price} is the monthly plan price like \"$49\", {date} a short date.",
@@ -139,8 +138,6 @@
             "creditsLeft": "{credits} left"
         },
         "referrals": {
-            "title": "Refer a friend",
-            "pitch": "When a friend subscribes with your link, you both get a month free.",
             "linkLabel": "Your referral link",
             "copy": "Copy",
             "copied": "Copied",
@@ -148,11 +145,9 @@
             "freeMonths": "Free months",
             "monthsOf": "{earned} of {cap}",
             "progressLabel": "{earned} of {cap} free months earned",
-            "firstPayment": "Applied on your first payment",
             "friends": "Friends",
             "empty": "Friends who sign up with your link show up here.",
             "more": "+{count} more",
-            "loadFailed": "Could not load your referrals.",
             "status": {
                 "subscribed": "+1 month",
                 "trial": "Trial",
@@ -1333,10 +1328,6 @@
         "invoices": {
             "empty": "No invoice yet.",
             "emptyTrial": "No invoice yet. The first one comes when Pro starts."
-        },
-        "referral": {
-            "monthsEarned": "Free months earned",
-            "takenOff": "Taken off your next Pro invoice."
         },
         "cancel": {
             "periodEnd": "the end of your period",

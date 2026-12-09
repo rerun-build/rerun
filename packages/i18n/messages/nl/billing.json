@@ -25,8 +25,6 @@
             "creditsLeft": "{credits} over"
         },
         "referrals": {
-            "title": "Nodig een vriend uit",
-            "pitch": "Neemt een vriend een abonnement via jouw link, dan krijgen jullie allebei een maand gratis.",
             "linkLabel": "Je uitnodigingslink",
             "copy": "Kopiëren",
             "copied": "Gekopieerd",
@@ -34,11 +32,9 @@
             "freeMonths": "Gratis maanden",
             "monthsOf": "{earned} van {cap}",
             "progressLabel": "{earned} van {cap} gratis maanden verdiend",
-            "firstPayment": "Verrekend bij je eerste betaling",
             "friends": "Vrienden",
             "empty": "Vrienden die zich via jouw link aanmelden, zie je hier.",
             "more": "+{count} meer",
-            "loadFailed": "Kan je uitnodigingen niet laden.",
             "status": {
                 "subscribed": "+1 maand",
                 "trial": "Proefperiode",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "Nog geen factuur.",
             "emptyTrial": "Nog geen factuur. De eerste komt als Pro start."
-        },
-        "referral": {
-            "monthsEarned": "Gratis maanden verdiend",
-            "takenOff": "Verrekend met je volgende Pro-factuur."
         },
         "cancel": {
             "periodEnd": "het einde van je periode",

@@ -77,8 +77,6 @@
             "checkoutFootnote": "Pagas en una página segura de Stripe y luego vuelves aquí."
         },
         "referrals": {
-            "title": "Invita a un amigo",
-            "pitch": "Cuando un amigo se suscribe con tu enlace, los dos tienen un mes gratis.",
             "linkLabel": "Tu enlace de invitación",
             "copy": "Copiar",
             "copied": "Copiado",
@@ -86,11 +84,9 @@
             "freeMonths": "Meses gratis",
             "monthsOf": "{earned} de {cap}",
             "progressLabel": "{earned} de {cap} meses gratis ganados",
-            "firstPayment": "Se aplica en tu primer pago",
             "friends": "Amigos",
             "empty": "Aquí aparecen los amigos que se registran con tu enlace.",
             "more": "+{count} más",
-            "loadFailed": "No se pudieron cargar tus invitaciones.",
             "status": {
                 "subscribed": "+1 mes",
                 "trial": "Prueba",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "Aún no hay facturas.",
             "emptyTrial": "Aún no hay facturas. La primera llega cuando empieza Pro."
-        },
-        "referral": {
-            "monthsEarned": "Meses gratis ganados",
-            "takenOff": "Se descuentan de tu próxima factura de Pro."
         },
         "cancel": {
             "periodEnd": "el final de tu periodo",

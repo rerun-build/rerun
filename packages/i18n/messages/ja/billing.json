@@ -25,8 +25,6 @@
             "creditsLeft": "残り{credits}"
         },
         "referrals": {
-            "title": "友だちを紹介",
-            "pitch": "友だちがあなたのリンクから購読すると、お二人とも1か月無料になります。",
             "linkLabel": "あなたの紹介リンク",
             "copy": "コピー",
             "copied": "コピーしました",
@@ -34,11 +32,9 @@
             "freeMonths": "無料期間",
             "monthsOf": "{earned}/{cap}",
             "progressLabel": "無料期間{cap}か月中{earned}か月を獲得",
-            "firstPayment": "初回のお支払いに適用されます",
             "friends": "友だち",
             "empty": "あなたのリンクから登録した友だちがここに表示されます。",
             "more": "ほか{count}人",
-            "loadFailed": "紹介情報を読み込めませんでした。",
             "status": {
                 "subscribed": "+1か月",
                 "trial": "トライアル",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "請求書はまだありません。",
             "emptyTrial": "請求書はまだありません。最初の請求書はProの開始時に発行されます。"
-        },
-        "referral": {
-            "monthsEarned": "獲得した無料期間",
-            "takenOff": "次回のProの請求から差し引かれます。"
         },
         "cancel": {
             "periodEnd": "期間の終了日",

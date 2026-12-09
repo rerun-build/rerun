@@ -25,8 +25,6 @@
             "creditsLeft": "剩余 {credits}"
         },
         "referrals": {
-            "title": "推荐好友",
-            "pitch": "好友通过您的链接订阅后，你们双方都可获得一个月免费。",
             "linkLabel": "您的推荐链接",
             "copy": "复制",
             "copied": "已复制",
@@ -34,11 +32,9 @@
             "freeMonths": "免费月数",
             "monthsOf": "{earned} / {cap}",
             "progressLabel": "已获得 {earned} / {cap} 个免费月",
-            "firstPayment": "在您首次付款时抵扣",
             "friends": "好友",
             "empty": "通过您的链接注册的好友会显示在这里。",
             "more": "还有 {count} 位",
-            "loadFailed": "无法加载您的推荐记录。",
             "status": {
                 "subscribed": "+1 个月",
                 "trial": "试用中",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "暂无发票。",
             "emptyTrial": "暂无发票。Pro 开始后会生成第一张。"
-        },
-        "referral": {
-            "monthsEarned": "已获得的免费月数",
-            "takenOff": "将从您下一张 Pro 发票中抵扣。"
         },
         "cancel": {
             "periodEnd": "本周期结束时",

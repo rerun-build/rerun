@@ -77,8 +77,6 @@
             "checkoutFootnote": "Güvenli bir Stripe sayfasında ödeyip buraya geri dönersiniz."
         },
         "referrals": {
-            "title": "Arkadaşını davet et",
-            "pitch": "Bir arkadaşınız bağlantınızla abone olduğunda ikiniz de bir ay ücretsiz kazanırsınız.",
             "linkLabel": "Davet bağlantınız",
             "copy": "Kopyala",
             "copied": "Kopyalandı",
@@ -86,11 +84,9 @@
             "freeMonths": "Ücretsiz aylar",
             "monthsOf": "{earned} / {cap}",
             "progressLabel": "Kazanılan ücretsiz ay: {earned} / {cap}",
-            "firstPayment": "İlk ödemenizde uygulanır",
             "friends": "Arkadaşlar",
             "empty": "Bağlantınızla kaydolan arkadaşlarınız burada görünür.",
             "more": "+{count} kişi daha",
-            "loadFailed": "Davetleriniz yüklenemedi.",
             "status": {
                 "subscribed": "+1 ay",
                 "trial": "Deneme",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "Henüz fatura yok.",
             "emptyTrial": "Henüz fatura yok. İlki Pro başladığında gelir."
-        },
-        "referral": {
-            "monthsEarned": "Kazanılan ücretsiz aylar",
-            "takenOff": "Sonraki Pro faturanızdan düşülür."
         },
         "cancel": {
             "periodEnd": "dönem sonu",

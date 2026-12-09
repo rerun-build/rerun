@@ -25,8 +25,6 @@
             "creditsLeft": "נותרו {credits}"
         },
         "referrals": {
-            "title": "להמליץ לחבר",
-            "pitch": "כשחבר נרשם למינוי דרך הקישור שלך, שניכם מקבלים חודש חינם.",
             "linkLabel": "קישור ההמלצה שלך",
             "copy": "להעתיק",
             "copied": "הועתק",
@@ -34,11 +32,9 @@
             "freeMonths": "חודשים חינם",
             "monthsOf": "{earned} מתוך {cap}",
             "progressLabel": "נצברו {earned} מתוך {cap} חודשים חינם",
-            "firstPayment": "יקוזז מהתשלום הראשון שלך",
             "friends": "חברים",
             "empty": "חברים שנרשמים דרך הקישור שלך יופיעו כאן.",
             "more": "+{count} נוספים",
-            "loadFailed": "לא ניתן לטעון את ההמלצות שלך.",
             "status": {
                 "subscribed": "+חודש",
                 "trial": "תקופת ניסיון",
@@ -1219,10 +1215,6 @@
         "invoices": {
             "empty": "אין עדיין חשבוניות.",
             "emptyTrial": "אין עדיין חשבוניות. הראשונה תגיע כש-Pro יתחיל."
-        },
-        "referral": {
-            "monthsEarned": "חודשים חינם שנצברו",
-            "takenOff": "יקוזז מחשבונית ה-Pro הבאה שלך."
         },
         "cancel": {
             "periodEnd": "סוף התקופה שלך",
