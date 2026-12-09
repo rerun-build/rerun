@@ -9,6 +9,8 @@
         "discardRecording": "Скасувати запис",
         "files": "Файли",
         "modelLabel": "Модель, {model}",
+        "modelUsageLabel": "Модель, {model}, {usage}",
+        "windowUsed": "{name}: використано {percent}%",
         "photos": "Фото",
         "recordVoice": "Записати голосове повідомлення",
         "removeAttachment": "Прибрати {name}",

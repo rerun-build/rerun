@@ -9,6 +9,8 @@
         "discardRecording": "Bỏ bản ghi âm",
         "files": "Tệp",
         "modelLabel": "Model, {model}",
+        "modelUsageLabel": "Model, {model}, {usage}",
+        "windowUsed": "{name}: đã dùng {percent}%",
         "photos": "Ảnh",
         "recordVoice": "Ghi tin nhắn thoại",
         "removeAttachment": "Xóa {name}",

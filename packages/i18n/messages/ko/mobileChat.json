@@ -6,6 +6,8 @@
         "discardRecording": "녹음 삭제",
         "files": "파일",
         "modelLabel": "모델, {model}",
+        "modelUsageLabel": "모델, {model}, {usage}",
+        "windowUsed": "{name}: {percent}% 사용",
         "photos": "사진",
         "recordVoice": "음성 메시지 녹음",
         "removeAttachment": "{name} 제거",

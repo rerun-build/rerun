@@ -9,6 +9,8 @@
         "discardRecording": "Renunțați la înregistrare",
         "files": "Fișiere",
         "modelLabel": "Model, {model}",
+        "modelUsageLabel": "Model, {model}, {usage}",
+        "windowUsed": "{name}: {percent}% folosit",
         "photos": "Fotografii",
         "recordVoice": "Înregistrați un mesaj vocal",
         "removeAttachment": "Eliminați {name}",

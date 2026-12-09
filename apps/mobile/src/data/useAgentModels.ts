@@ -16,7 +16,7 @@ export type ShownModel = Model | null | undefined
 // The models a coworker may run and the one it runs, shared by its chat and its details: a pick in the
 // model sheet shows on both. Opens on what the last visit read, and is read again each time the screen
 // comes back on show, the sheet having closed on a new pick. `models` is null until known, or without an agent.
-export function useAgentModels(agentId: string | null): { models: AgentModels | null; shown: ShownModel } {
+export function useAgentModels(agentId: string | null): { models: AgentModels | null; shown: ShownModel; reload: () => Promise<AgentModels | null> } {
     const { session, me } = useAuth()
     const t = useTranslations('mobileChat.pane')
     const accessToken = session?.access_token
@@ -37,5 +37,5 @@ export function useAgentModels(agentId: string | null): { models: AgentModels | 
     )
     const models = agentId === null ? null : value
     const shown = models ? modelChip(models, label => t('defaultModel', { model: label })) : failed || agentId === null ? undefined : null
-    return { models, shown }
+    return { models, shown, reload }
 }

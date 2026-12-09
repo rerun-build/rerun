@@ -148,15 +148,15 @@ function chatIs(state: Partial<ChatState>) {
     mockChat.state = { messages: conversation, busy: false, status: 'ready', history: 'ready', fresh: true, error: undefined, sessionId: 's1', ...state }
 }
 
-type PaneOptions = Partial<{ coworker: ChatCoworker; status: Parameters<typeof ConversationPane>[0]['status']; initialMessage: string; threads: ThreadItem[]; onStatusChange: () => void }>
+type PaneOptions = Partial<{ coworker: ChatCoworker; status: Parameters<typeof ConversationPane>[0]['status']; initialMessage: string; threads: ThreadItem[]; onStatusChange: () => void; onRunFinished: () => void }>
 
 function GeneralPane({ threads, ...props }: Parameters<typeof ConversationPane>[0] & { threads: ThreadItem[] }) {
     const threadFeed = useMemo(() => ({ threads, olderLeft: false, loadingOlder: false, loadOlder: async () => {} }), [threads])
     return <ConversationPane {...props} threadFeed={threadFeed} onOpenThread={() => {}} />
 }
 
-async function openPane({ coworker = PULSE, status = 'idle', initialMessage, threads, onStatusChange = () => {} }: PaneOptions = {}) {
-    const props = { coworker, makeEndpoints, initialSessionId: 's1', onSessionCreated: () => {}, models: null, status, onStatusChange, webUrl: 'https://app.rerun.build', initialMessage }
+async function openPane({ coworker = PULSE, status = 'idle', initialMessage, threads, onStatusChange = () => {}, onRunFinished }: PaneOptions = {}) {
+    const props = { coworker, makeEndpoints, initialSessionId: 's1', onSessionCreated: () => {}, models: null, status, onStatusChange, onRunFinished, webUrl: 'https://app.rerun.build', initialMessage }
     await render(<GestureHandlerRootView>{threads ? <GeneralPane {...props} threads={threads} /> : <ConversationPane {...props} />}</GestureHandlerRootView>)
     await act(async () => {})
 }
@@ -411,5 +411,24 @@ describeOnIos('the queue', () => {
         await openPane()
         expect(mockQueue.clear).not.toHaveBeenCalled()
         expect(mockChat.send).toHaveBeenCalledWith('Queued hello', undefined, { queued: true })
+    })
+})
+
+// A run that ends moves the plan's limits, so the chat reads the model chip's rings again, as the web does.
+describeOnIos('a run that ends', () => {
+    const runEnds = async (error?: Error) => {
+        const onRunFinished = jest.fn()
+        chatIs({ busy: true, status: 'streaming' })
+        await openPane({ onRunFinished })
+        await act(async () => mockChat.set({ ...mockChat.state, busy: false, status: 'ready', error }))
+        return onRunFinished
+    }
+
+    it('reads the model again once the run is over', async () => {
+        expect(await runEnds()).toHaveBeenCalledTimes(1)
+    })
+
+    it('leaves it as it was when the run failed', async () => {
+        expect(await runEnds(new Error('engine_down'))).not.toHaveBeenCalled()
     })
 })

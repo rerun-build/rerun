@@ -6,6 +6,8 @@
         "discardRecording": "حذف التسجيل",
         "files": "الملفات",
         "modelLabel": "النموذج، {model}",
+        "modelUsageLabel": "النموذج، {model}، {usage}",
+        "windowUsed": "{name}: تم استخدام {percent}%",
         "photos": "الصور",
         "recordVoice": "تسجيل رسالة صوتية",
         "removeAttachment": "إزالة {name}",

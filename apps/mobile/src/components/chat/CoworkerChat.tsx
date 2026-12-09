@@ -41,7 +41,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
     // The header opens on what the last visit read: name and title are there before the hub answers.
     const persistedView = useMemo(() => (workspaceId === undefined ? undefined : coworkerScreenPart(workspaceId, agentId, 'view')), [workspaceId, agentId])
     const viewRead = useHub(caller ? `view:${caller.workspaceId}:${agentId}` : null, () => fetchAgentView(caller!, agentId), { persisted: persistedView })
-    const { models } = useAgentModels(agentId)
+    const { models, reload: reloadModels } = useAgentModels(agentId)
     const coworker = coworkerOf(agentId, viewRead.value)
     const list = useCoworkerConversations(agentId)
     const pages = useConversationPages(list, { agentId, sessionId, knownGeneralId })
@@ -79,6 +79,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
                     limitResumesAt={conversation?.limitResumesAt ?? null}
                     updatedAt={list.fresh ? (conversation?.updatedAt ?? null) : null}
                     onStatusChange={list.reload}
+                    onRunFinished={reloadModels}
                     webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {}, { agent: agentId })}`}
                     startedBy={startedBy}
                     threadFeed={pages.threadFeed}

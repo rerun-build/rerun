@@ -98,6 +98,8 @@ type ConversationPaneProps = {
     // The version of the conversation in a list the hub just sent: a transcript kept at it is current.
     updatedAt?: string | null
     onStatusChange: () => void
+    // A run that ends moves the plan's limits: the rings of the model chip follow, as on the web.
+    onRunFinished?: () => void
     // Where the conversation opens on the web, which draws every block.
     webUrl: string
     // The coworker that opened this conversation on this one, when it was not a person.
@@ -126,7 +128,7 @@ export function ConversationPane(props: ConversationPaneProps) {
     )
 }
 
-function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, limitResumesAt = null, updatedAt = null, onStatusChange, webUrl, startedBy = null, initialMessage, canAttach = true, threadFeed, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
+function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSessionCreated, models, status, limitResumesAt = null, updatedAt = null, onStatusChange, onRunFinished, webUrl, startedBy = null, initialMessage, canAttach = true, threadFeed, onOpenThread, aboveComposer, focusMessageId }: ConversationPaneProps) {
     noteRender('ConversationPane')
     const { session, me } = useAuth()
     const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
@@ -169,6 +171,12 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const proposals = useSkillProposals(coworker.kind === 'coworker' ? chat.sessionId : null, chat.busy)
     // A decision lifts the wait the proposal raised on the session, as on the web.
     const statusChanged = useStableCallback(onStatusChange)
+    const runFinished = useStableCallback(() => onRunFinished?.())
+    const wasBusy = useRef(chat.busy)
+    useEffect(() => {
+        if (wasBusy.current && !chat.busy && !chat.error) runFinished()
+        wasBusy.current = chat.busy
+    }, [chat.busy, chat.error, runFinished])
     const { proposals: proposalsById, pinned: pinnedProposals, pinnedIds, pendingId: pendingProposalId, decide: decideProposal } = proposals
     const skillProposals = useMemo(() => ({ proposals: proposalsById, pinned: pinnedProposals, pinnedIds, pendingId: pendingProposalId, decide: (proposalId: string, decision: 'accept' | 'dismiss') => decideProposal(proposalId, decision).then(statusChanged) }), [proposalsById, pinnedProposals, pinnedIds, pendingProposalId, decideProposal, statusChanged])
     const feedback = useMessageFeedback(chat.sessionId, coworker.kind === 'foreman' ? 'foreman' : 'agent')

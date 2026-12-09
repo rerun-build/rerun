@@ -92,7 +92,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     // Read by the pane's endpoints at upload time, long after the render that built them.
     const filesOnEngineRef = useRef(false)
-    const { models } = useAgentModels(surface === 'engine' ? FOREMAN_AGENT_ID : null)
+    const { models, reload: reloadModels } = useAgentModels(surface === 'engine' ? FOREMAN_AGENT_ID : null)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const signedIn = Boolean(accessToken)
@@ -160,6 +160,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                     status={conversation?.status ?? null}
                     limitResumesAt={conversation?.limitResumesAt ?? null}
                     onStatusChange={list.reload}
+                    onRunFinished={reloadModels}
                     webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {})}`}
                     initialMessage={general ? (ask ?? greeting) : undefined}
                     canAttach={filesOnEngine}

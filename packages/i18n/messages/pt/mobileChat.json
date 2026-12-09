@@ -6,6 +6,8 @@
         "discardRecording": "Descartar gravação",
         "files": "Arquivos",
         "modelLabel": "Modelo, {model}",
+        "modelUsageLabel": "Modelo, {model}, {usage}",
+        "windowUsed": "{name}: {percent}% usado",
         "photos": "Fotos",
         "recordVoice": "Gravar uma mensagem de voz",
         "removeAttachment": "Remover {name}",

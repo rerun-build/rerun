@@ -6,6 +6,8 @@
         "discardRecording": "למחוק את ההקלטה",
         "files": "קבצים",
         "modelLabel": "מודל, {model}",
+        "modelUsageLabel": "מודל, {model}, {usage}",
+        "windowUsed": "{name}: נוצלו {percent}%",
         "photos": "תמונות",
         "recordVoice": "להקליט הודעה קולית",
         "removeAttachment": "להסיר את {name}",

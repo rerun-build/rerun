@@ -9,6 +9,8 @@
         "discardRecording": "録音を破棄",
         "files": "ファイル",
         "modelLabel": "モデル、{model}",
+        "modelUsageLabel": "モデル、{model}、{usage}",
+        "windowUsed": "{name}：{percent}% 使用済み",
         "photos": "写真",
         "recordVoice": "ボイスメッセージを録音",
         "removeAttachment": "{name}を削除",

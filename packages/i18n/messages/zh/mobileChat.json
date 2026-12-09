@@ -6,6 +6,8 @@
         "discardRecording": "放弃录音",
         "files": "文件",
         "modelLabel": "模型，{model}",
+        "modelUsageLabel": "模型，{model}，{usage}",
+        "windowUsed": "{name}：已用 {percent}%",
         "photos": "照片",
         "recordVoice": "录制语音消息",
         "removeAttachment": "移除 {name}",

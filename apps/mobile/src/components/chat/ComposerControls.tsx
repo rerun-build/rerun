@@ -1,6 +1,7 @@
 import type { SkillSummary } from '@rerun/contracts'
+import { formatList } from '@rerun/i18n/format'
 import { ActivityIndicator, Pressable, View } from 'react-native'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 
 import { AppText } from '@/components/ui/AppText'
 import { Icon, type IconName } from '@/components/ui/Icon'
@@ -14,6 +15,7 @@ import type { Model } from '@/types/model'
 
 import { ConfirmingModelLabel } from './ConfirmingModelLabel'
 import { COMMAND_KEY, type MentionTrigger } from './mentions'
+import { UsageRing } from './UsageRing'
 
 export const CONTROL = 36
 
@@ -99,11 +101,15 @@ export function ModelChip({ model, onPress, confirmation }: { model: Model; onPr
     const t = useTranslations('mobileChat.composer')
     const doneLabel = t('defaultFor', { name: confirmation?.name ?? '' })
     const confirming = useModelConfirmation(confirmation?.agentId, doneLabel)
+    const locale = useLocale()
+    const { usage } = model
+    const usageSummary = usage && formatList(usage.windows.map(window => t('windowUsed', { name: window.name, percent: Math.round(window.usedPercent) })), locale)
+    const accessibilityLabel = usageSummary ? t('modelUsageLabel', { model: model.label, usage: usageSummary }) : t('modelLabel', { model: model.label })
     return (
-        <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={t('modelLabel', { model: model.label })} hitSlop={6} style={({ pressed }) => ({ height: CONTROL, justifyContent: 'center', flexShrink: 1, opacity: pressed ? 0.6 : 1 })}>
+        <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={accessibilityLabel} hitSlop={6} style={({ pressed }) => ({ height: CONTROL, justifyContent: 'center', flexShrink: 1, opacity: pressed ? 0.6 : 1 })}>
             <ConfirmingModelLabel confirmation={confirming} label={doneLabel} variant="callout" tinted style={{ height: 28, borderRadius: radius.sm, borderCurve: 'continuous', paddingHorizontal: spacing.sm }}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
-                    <ProviderLogo provider={model.provider} size={15} />
+                    {usage ? <UsageRing usage={usage} logo={size => <ProviderLogo provider={model.provider} size={size} />} /> : <ProviderLogo provider={model.provider} size={15} />}
                     <AppText variant="callout" numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ flexShrink: 1 }}>
                         {model.label}
                     </AppText>

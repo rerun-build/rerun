@@ -6,6 +6,8 @@
         "discardRecording": "捨棄錄音",
         "files": "檔案",
         "modelLabel": "模型，{model}",
+        "modelUsageLabel": "模型，{model}，{usage}",
+        "windowUsed": "{name}：已使用 {percent}%",
         "photos": "照片",
         "recordVoice": "錄製語音訊息",
         "removeAttachment": "移除 {name}",

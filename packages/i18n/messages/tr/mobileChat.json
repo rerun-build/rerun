@@ -6,6 +6,8 @@
         "discardRecording": "Kaydı sil",
         "files": "Dosyalar",
         "modelLabel": "Model: {model}",
+        "modelUsageLabel": "Model: {model}, {usage}",
+        "windowUsed": "{name}: %{percent} kullanıldı",
         "photos": "Fotoğraflar",
         "recordVoice": "Sesli mesaj kaydet",
         "removeAttachment": "Kaldır: {name}",

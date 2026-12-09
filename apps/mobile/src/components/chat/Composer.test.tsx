@@ -127,3 +127,20 @@ describeOnIos('Composer mention menu', () => {
         expect(screen.queryByText('Run a saved how-to your coworker knows')).toBeNull()
     })
 })
+
+// The chip sits in the footer of the composer once it opens up, as a draft opens it.
+describeOnIos('the model chip', () => {
+    const withModel = (model: ComponentProps<typeof Composer>['model']) => render(<Composer value="Hello" onChangeText={() => {}} onSend={() => {}} onStop={() => {}} running={false} placeholder="Message Pulse" model={model} onOpenModel={() => {}} />)
+
+    it("reads the subscription's usage out with the model, as the web pill does", async () => {
+        const session = { name: 'Session', usedPercent: 42.4, reset: 'resets in 2h', kind: 'session' as const }
+        const weekly = { name: 'Weekly', usedPercent: 81, reset: null, kind: 'weekly' as const }
+        await withModel({ id: 'opus', label: 'Opus', provider: 'claude', usage: { inner: 42.4, outer: 81, windows: [session, weekly] } })
+        expect(screen.getByLabelText('Model, Opus, Session: 42% used and Weekly: 81% used')).toBeTruthy()
+    })
+
+    it('names the model alone while no usage is known', async () => {
+        await withModel({ id: 'opus', label: 'Opus', provider: 'claude' })
+        expect(screen.getByLabelText('Model, Opus')).toBeTruthy()
+    })
+})

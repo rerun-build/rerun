@@ -110,10 +110,15 @@ export function ReadOnlyNote({ reason }: { reason: AccessReason | null | undefin
     )
 }
 
-// The web's PlanLimitMeter and CreditMeter: brand, orange past 75 %, red past 90 %.
+// The web's planLimitTone: brand, orange past 75 %, red past 90 %.
+export function usageTone(theme: ReturnType<typeof useTheme>, percent: number): string {
+    return percent >= 90 ? theme.destructive : percent >= 75 ? TONES.orange[theme.scheme] : TONES.brand[theme.scheme]
+}
+
+// The web's PlanLimitMeter and CreditMeter.
 export function UsageBar({ percent }: { percent: number }) {
     const theme = useTheme()
-    const tone = percent >= 90 ? theme.destructive : percent >= 75 ? TONES.orange[theme.scheme] : TONES.brand[theme.scheme]
+    const tone = usageTone(theme, percent)
     return (
         <View style={{ height: 4, borderRadius: radius.pill, backgroundColor: theme.muted, overflow: 'hidden' }}>
             <View style={{ width: `${Math.max(2, Math.min(100, percent))}%`, height: '100%', borderRadius: radius.pill, backgroundColor: tone }} />

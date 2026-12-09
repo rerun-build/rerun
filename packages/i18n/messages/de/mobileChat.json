@@ -6,6 +6,8 @@
         "discardRecording": "Aufnahme verwerfen",
         "files": "Dateien",
         "modelLabel": "Modell, {model}",
+        "modelUsageLabel": "Modell, {model}, {usage}",
+        "windowUsed": "{name}: {percent} % genutzt",
         "photos": "Fotos",
         "recordVoice": "Sprachnachricht aufnehmen",
         "removeAttachment": "{name} entfernen",

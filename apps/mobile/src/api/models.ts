@@ -1,7 +1,7 @@
-import { mobileApi, type AgentModels, type ModelChoice, type ModelPinInput, type Provider, type SetAgentModelInput } from '@rerun/contracts'
+import { mobileApi, planRings, type AgentModels, type ModelChoice, type ModelPinInput, type Provider, type SetAgentModelInput } from '@rerun/contracts'
 
 import { hub } from '@/api/client'
-import type { ModelProvider } from '@/types/model'
+import type { Model, ModelProvider } from '@/types/model'
 
 type Caller = { accessToken: string; workspaceId: number }
 
@@ -31,16 +31,17 @@ export function logoOf(provider: Provider): ModelProvider {
 
 // The model a coworker runs today, as the chip names it. A connection this build is not sent (or one
 // removed since) still names its model, under the server mark of an endpoint the app cannot tell.
-export function runningModel(models: AgentModels | null): { id: string; label: string; provider: ModelProvider } | undefined {
+export function runningModel(models: AgentModels | null): Model | undefined {
     const running = models?.resolved ?? models?.boxDefault
     if (!models || !running?.model) return undefined
     const group = models.groups.find(entry => entry.connectionId === running.connectionId)
     const model = group?.models.find(entry => entry.id === running.model)
-    return { id: running.model, label: model?.label ?? running.model, provider: group ? logoOf(group.provider) : 'custom' }
+    const usage = group ? planRings(group.planWindows ?? []) : null
+    return { id: running.model, label: model?.label ?? running.model, provider: group ? logoOf(group.provider) : 'custom', ...(usage ? { usage } : {}) }
 }
 
 // The running model as the chat and the details name it: "Default (X)" while the coworker follows the workspace.
-export function modelChip(models: AgentModels | null, defaultLabel: (model: string) => string): { id: string; label: string; provider: ModelProvider } | undefined {
+export function modelChip(models: AgentModels | null, defaultLabel: (model: string) => string): Model | undefined {
     const chip = runningModel(models)
     return chip && !models?.pinned ? { ...chip, label: defaultLabel(chip.label) } : chip
 }

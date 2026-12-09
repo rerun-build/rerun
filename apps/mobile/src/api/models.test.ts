@@ -1,4 +1,4 @@
-import type { AgentModels } from '@rerun/contracts'
+import type { AgentModels, PlanWindowView } from '@rerun/contracts'
 
 import { modelChip, runningModel } from './models'
 
@@ -28,5 +28,40 @@ describe('the model a coworker runs', () => {
     it('names nothing before the hub says what runs', () => {
         expect(runningModel(null)).toBeUndefined()
         expect(runningModel(modelsOf({ boxDefault: null }))).toBeUndefined()
+    })
+})
+
+describe('the usage the chip rings, as on the web', () => {
+    const session = { name: 'Session', usedPercent: 42, reset: 'resets in 2h', kind: 'session' as const }
+    const weekly = { name: 'Weekly', usedPercent: 68, reset: null, kind: 'weekly' as const }
+    const opus = { name: 'Opus weekly', usedPercent: 88, reset: null, kind: 'model' as const }
+    const usageOf = (connectionId: string, planWindows?: PlanWindowView[]) => {
+        const group = { connectionId, label: 'Plan', provider: 'claude' as const, models: [{ id: 'opus', label: 'Opus' }], defaultModel: 'opus', planWindows }
+        const pinned = { connectionId, model: 'opus' }
+        return runningModel(modelsOf({ groups: [group], pinned, resolved: pinned }))?.usage ?? null
+    }
+    const claude = (planWindows: PlanWindowView[]) => usageOf('cnx-claude', planWindows)
+
+    it('rings the session inside and the fullest longer window outside', () => {
+        expect(claude([session, weekly])).toEqual({ inner: 42, outer: 68, windows: [session, weekly] })
+        expect(claude([session, weekly, opus])?.outer).toBe(88)
+    })
+
+    it('fills one ring when the plan has a single window, or when the hub does not name the kinds', () => {
+        expect(claude([session])).toEqual({ inner: 42, outer: null, windows: [session] })
+        expect(claude([weekly, opus])).toEqual({ inner: 88, outer: null, windows: [opus] })
+        const unnamed = [{ ...session, kind: undefined }, { ...weekly, kind: undefined }]
+        expect(claude(unnamed)).toEqual({ inner: 68, outer: null, windows: [unnamed[1]] })
+    })
+
+    it('rings the Rerun credit alone', () => {
+        const credit = { name: 'Monthly credit', usedPercent: 23, reset: 'resets Dec 19' }
+        expect(usageOf('rerun', [credit])).toEqual({ inner: 23, outer: null, windows: [credit] })
+    })
+
+    it('rings nothing before the plan has been read', () => {
+        expect(claude([])).toBeNull()
+        expect(usageOf('rerun')).toBeNull()
+        expect(runningModel(modelsOf({}))).not.toHaveProperty('usage')
     })
 })

@@ -9,6 +9,8 @@
         "discardRecording": "Opname weggooien",
         "files": "Bestanden",
         "modelLabel": "Model, {model}",
+        "modelUsageLabel": "Model, {model}, {usage}",
+        "windowUsed": "{name}: {percent}% gebruikt",
         "photos": "Foto's",
         "recordVoice": "Spraakbericht opnemen",
         "removeAttachment": "{name} verwijderen",
