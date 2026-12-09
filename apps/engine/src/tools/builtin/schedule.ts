@@ -65,7 +65,7 @@ async function settledScript(ctx: RunContext, command: string, input: AgentScrip
     if (!cfg.remoteComputers || !remoteComputersEnabled()) return { refusal: 'You do not reach the linked computers, so you cannot set up a command on one. A member sets it up from the routine in the app.' }
     const { view, known } = await scriptComputer(runsOnRef)
     if (!view) return { refusal: unknownComputer(runsOnRef, known) }
-    const refused = refusedCommand(command)
+    const refused = refusedCommand(command, view)
     if (refused) return { refusal: `Not set up on #${view.handle}: ${refused}.` }
     const script = scriptOfInput(input, current, view.id)
     if ('error' in script) return { refusal: `${script.error}; nothing changed.` }

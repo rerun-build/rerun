@@ -80,6 +80,12 @@ describe('whether a linked computer takes a script', () => {
         expect(computerRefusal(view(), 'rsync -a a b')).toMatch(/asks before running rsync/)
         expect(computerRefusal(view({}, { mode: 'full' }), 'rsync -a a b')).toBeNull()
     })
+
+    it('runs sudo only on a computer that lends its administrator rights, without a card on full access', () => {
+        expect(computerRefusal(view({}, { mode: 'full' }), 'sudo apt upgrade -y')).toMatch(/Admin commands in This computer/)
+        expect(computerRefusal(view({ capabilities: ['shell', 'jobs', 'admin'] }, { mode: 'full' }), 'sudo apt upgrade -y')).toBeNull()
+        expect(computerRefusal(view({ capabilities: ['shell', 'jobs', 'admin'] }), 'sudo apt upgrade -y')).toMatch(/asks before running this command, since it hides what it runs/)
+    })
 })
 
 describe('the end of a job', () => {

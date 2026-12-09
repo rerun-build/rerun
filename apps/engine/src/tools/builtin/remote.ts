@@ -72,7 +72,7 @@ function alwaysOffer(view: RemoteComputerView, commands: string[], paths: string
 function letsThrough(view: RemoteComputerView, commands: string[], paths: string[]): boolean {
     if (commands.length + paths.length === 0) return false
     if (paths.length > 0 && !view.facts) return false
-    return commands.every(command => !refusedCommand(command) && commandVerdict(view, command).allowed) && paths.every(path => fileDecision(view, path, []).kind === 'allowed')
+    return commands.every(command => !refusedCommand(command, view) && commandVerdict(view, command).allowed) && paths.every(path => fileDecision(view, path, []).kind === 'allowed')
 }
 
 export function remoteComputerTools(ctx: RunContext): ToolSet {
@@ -172,7 +172,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
             execute: async ({ computer, command, cwd, timeoutSeconds, background, label }) => {
                 const { view, known } = await findComputer(computer)
                 if (!view) return unknownComputer(computer, known)
-                const refused = refusedCommand(command)
+                const refused = refusedCommand(command, view)
                 if (refused) return `Not run: ${refused}. Tell the user to run it themselves on #${view.handle} if they want it.`
                 const busy = unavailable(view)
                 if (busy) return busy

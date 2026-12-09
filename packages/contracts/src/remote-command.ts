@@ -149,6 +149,12 @@ export function programName(word: string, shell: CommandShell = 'posix'): string
     return shell === 'powershell' ? (POWERSHELL_ALIASES[name] ?? name) : name
 }
 
+// A command that runs sudo, the one way a linked computer lends its administrator rights. The engine
+// refuses it unless the computer offers `admin`; the desktop app hands the password only to such a command.
+const SUDO = /(?:^|[\s;&|(`$])sudo\b/i
+
+export const asksForSudo = (command: string): boolean => SUDO.test(command)
+
 export const isInterpreterProgram = (program: string): boolean => INTERPRETERS.has(program.toLowerCase())
 
 export function analyzeCommand(command: string, shell: CommandShell = 'posix'): CommandAnalysis {

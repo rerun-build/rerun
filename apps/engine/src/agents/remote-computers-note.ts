@@ -1,5 +1,6 @@
 import type { RemoteComputerView } from '@rerun/contracts'
 import { remoteComputersEnabled } from '../config/env.js'
+import { lendsAdmin } from '../remote/command-policy.js'
 import { listComputerViews } from '../remote/registry.js'
 import { readComputers } from '../remote/store.js'
 import { boxBrand } from '../brand/brand.js'
@@ -13,7 +14,8 @@ function line(view: RemoteComputerView): string {
     const { mode, allowedPrograms, unattended } = view.settings
     const rules = mode === 'full' ? 'runs without asking' : mode === 'ask' ? 'asks before every command' : allowedPrograms.length ? `always allows ${allowedPrograms.join(', ')}, asks for anything else` : 'asks before each new program'
     const screen = view.online && view.capabilities.includes('screen') ? '; offers one window of its screen' : ''
-    return `- #${view.handle} (${view.name}): ${status}${machine}; ${rules}${unattended ? '' : '; only while someone is in the chat'}${screen}`
+    const admin = view.online && lendsAdmin(view) ? '; allows sudo written in the command itself, not inside a script it starts (its owner switched on Admin commands)' : ''
+    return `- #${view.handle} (${view.name}): ${status}${machine}; ${rules}${unattended ? '' : '; only while someone is in the chat'}${screen}${admin}`
 }
 
 // The box takes computers and nobody linked one yet: a coworker whose work needs the person's own

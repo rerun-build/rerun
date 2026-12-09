@@ -333,7 +333,10 @@ the computer is who the hub says, and a ticket opens one handshake only. The pro
 `packages/contracts/src/remote-computer.ts`: the computer sends `hello` (protocol range, app version,
 capabilities, facts), the engine answers `welcome` with the highest version both speak, then sends
 `req` frames the computer answers with `res`, while the computer sends `event` frames (`job.finished`,
-acknowledged with `ack`, and `status` when the person pauses it). Both ends ping every 25 s; two
+acknowledged with `ack`, and `status` when the person pauses it or switches a capability on or off).
+A capability newer than version 1 comes in a `status` event once the welcome names its version:
+`mcp` from version 2, `admin` from version 3 (the owner switched on Admin commands on the computer,
+its sudo password kept in that computer's keychain, never sent to the engine). Both ends ping every 25 s; two
 missed pings close the socket. Close codes: `4001` no hello, `4002` bad hello, `4003` no common
 protocol, `4004` replaced by a newer connection of the same computer, `4005` unlinked, `4006` unresponsive.
 
@@ -351,8 +354,11 @@ allowed and it hides nothing it runs: no substitution, no shell or relay like `b
 `analyzeCommand` of `@rerun/contracts` in the computer's own shell), and otherwise
 only once a yes in the conversation covers it, exactly as written and in the folder the card named
 (`cwd` of `request_computer_access`, the working folder without one): the yes of the latest card, for the run it starts and
-the cards that run raises, until the person's next free message. Privilege raising (`sudo`, `runas`,
-UAC) and the commands that wipe a disk or stop the machine never run, approved or not. The reply the
+the cards that run raises, until the person's next free message. Privilege raising (`runas`,
+UAC, `su`, `doas`, `pkexec`) and the commands that wipe a disk or stop the machine never run, approved
+or not. `sudo` runs only on a computer that offers the `admin` capability, under the same rules as any
+command that hides what it runs (a card each time, none on `full`); elsewhere it is refused with where
+to switch it on. The reply the
 card sends is `Computer access: **APPROVED** — #studio-pc` (or `DECLINED`), read by
 `parseComputerAccessDecision` of `@rerun/contracts`. The card's own result carries
 `card: { computerId, always }`, the program "Always allow" would keep. A computer whose `unattended`

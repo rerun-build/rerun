@@ -224,7 +224,15 @@ export type DesktopRemoteComputerState = {
     // `remoteScreen` capability: whether coworkers may ask for a window of this screen, switched on only
     // here, on the computer itself. Null where the app cannot drive the screen (Linux, or no helper).
     screen?: DesktopRemoteScreenState | null
+    // Admin commands: whether a coworker's command may run sudo here, with the password kept in this
+    // computer's keychain, switched on only here. Null where it cannot be (Windows, or no keychain).
+    admin?: DesktopRemoteAdminState | null
 }
+
+export type DesktopRemoteAdminState = { enabled: boolean; passwordSaved: boolean }
+
+// `wrong`: sudo refused the password, which was not kept.
+export type DesktopAdminPasswordResult = { ok: true; state: DesktopRemoteComputerState } | { ok: false; reason: 'wrong' }
 
 // What macOS lets the app do for screen control (Windows asks for neither). `granted` false: the person
 // has not turned Rerun on in that list of System Settings yet.
@@ -408,6 +416,11 @@ export type DesktopShellApi = {
         // permissions the first time; the state reads them again each time it is asked for.
         setScreen?(enabled: boolean): Promise<DesktopRemoteComputerState>
         openScreenPermission?(permission: DesktopScreenPermission): Promise<void>
+        // Admin commands, from here to the end (absent from an older shell). The password is checked
+        // with sudo before it is kept, and never leaves this computer.
+        setAdmin?(enabled: boolean): Promise<DesktopRemoteComputerState>
+        saveAdminPassword?(password: string): Promise<DesktopAdminPasswordResult>
+        forgetAdminPassword?(): Promise<DesktopRemoteComputerState>
     }
 }
 

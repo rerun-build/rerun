@@ -10,7 +10,8 @@ export const REMOTE_WS_PATH = '/remote/ws'
 
 export const REMOTE_PROTOCOL_MIN = 1
 // 2: the `mcp` capability, announced in a `status` event right after the welcome.
-export const REMOTE_PROTOCOL_MAX = 2
+// 3: the `admin` capability, the same way.
+export const REMOTE_PROTOCOL_MAX = 3
 
 export const REMOTE_TICKET_TTL_MS = 60_000
 
@@ -50,14 +51,16 @@ export const REMOTE_MCP_OUTPUT_CHUNK_CHARS = 512 * 1024
 export const remoteOsSchema = z.enum(['mac', 'win', 'linux'])
 export type RemoteOs = z.infer<typeof remoteOsSchema>
 
-export const REMOTE_CAPABILITIES = ['shell', 'files', 'jobs', 'screen', 'mcp'] as const
+// `admin`: the owner switched on Admin commands on the computer itself, with a sudo password in its
+// keychain, so a command that runs sudo may go to the card (or run, in full access).
+export const REMOTE_CAPABILITIES = ['shell', 'files', 'jobs', 'screen', 'mcp', 'admin'] as const
 export const remoteCapabilitySchema = z.enum(REMOTE_CAPABILITIES)
 export type RemoteCapability = z.infer<typeof remoteCapabilitySchema>
 
 // The protocol version that brought each capability. An engine reads capabilities as a closed list
 // and refuses a hello naming one it does not know, so the hello only names the first version's, and
 // the rest come in a `status` event once the welcome said the engine speaks their version.
-const REMOTE_CAPABILITY_SINCE: Record<RemoteCapability, number> = { shell: 1, files: 1, jobs: 1, screen: 1, mcp: 2 }
+const REMOTE_CAPABILITY_SINCE: Record<RemoteCapability, number> = { shell: 1, files: 1, jobs: 1, screen: 1, mcp: 2, admin: 3 }
 
 export function remoteCapabilitiesFor(capabilities: readonly RemoteCapability[], protocol: number): RemoteCapability[] {
     return capabilities.filter(capability => REMOTE_CAPABILITY_SINCE[capability] <= protocol)

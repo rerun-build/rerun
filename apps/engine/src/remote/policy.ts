@@ -30,7 +30,7 @@ export function computerSettingsRefusal(view: RemoteComputerView, command: strin
 // Why the computer cannot take the command now, said to whoever reads the run's output.
 export function computerRefusal(view: RemoteComputerView, command: string): string | null {
     const name = `#${view.handle}`
-    const refused = refusedCommand(command)
+    const refused = refusedCommand(command, view)
     if (refused) return `Not run on ${name}: ${refused}.`
     if (!view.online) return `${name} was offline: the ${productName()} app is not running on it, or it is asleep. Nothing was run.`
     if (view.paused) return `${name} is paused by its owner. Nothing was run.`
