@@ -237,7 +237,7 @@
     },
     "authors": {
         "seed": "{brand}, từ website của bạn",
-        "foreman": "Chief of Staff"
+        "routine": "{coworker} · {routine}"
     },
     "filing": {
         "box": "Box",

@@ -6,16 +6,18 @@ import { Button } from '@/components/ui/button'
 import { Command, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { boxOfItem, coworkerOfAuthor, type BrainBox, type BrainFiling } from '@/lib/brain/items'
+import { Orb } from '@/components/foreman/Orb'
+import { useForemanName } from '@/hooks/useForemanName'
+import { agentHandleOfAuthor, boxOfItem, coworkerOfAuthor, type BrainBox, type BrainFiling } from '@/lib/brain/items'
 import { brainAuthorLabel } from '@/lib/brain/labels'
 import { BoxIcon, PlusIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import type { BrainItemMetaPatch } from '@rerun/contracts'
-import { BRAIN_TAGS_MAX, normalizeBrainTag } from '@rerun/contracts'
+import { BRAIN_TAGS_MAX, FOREMAN_AGENT_ID, normalizeBrainTag, parseBrainAuthor } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 
 const EVERYONE = 'everyone'
 
@@ -158,18 +160,38 @@ export function useFilingCrumbs() {
     }
 }
 
-// Who put the item in the Brain: a coworker drawn as itself, a person, or the import from the website.
-export function BrainAddedBy({ author, filing }: { author: string | null; filing: BrainFiling }) {
+function useForemanDisplayName(): string {
+    return useTranslations('workspaceView.foreman')('name', useForemanName())
+}
+
+// Who wrote a page or a file, in words: the Chief of Staff under the name the workspace gave it.
+export function useBrainAuthorLabel(): (author: string) => string {
     const t = useTranslations('brain')
-    if (!author) return <span className="text-muted-foreground">{t('filing.unknownAuthor')}</span>
-    const coworker = coworkerOfAuthor(author, filing.coworkers)
-    if (!coworker) return <span className={cn('truncate', author === 'seed' ? 'text-muted-foreground' : 'text-foreground/80')}>{brainAuthorLabel(author, t)}</span>
+    const foremanName = useForemanDisplayName()
+    return author => brainAuthorLabel(author, t, foremanName)
+}
+
+function AuthorWithAvatar({ avatar, name }: { avatar: ReactNode; name: string }) {
     return (
         <span className="flex min-w-0 items-center gap-1.5">
-            <AgentBuddy agentId={coworker.id} size={20} animated={false} facing="right" />
-            <span className="truncate text-foreground/80">{coworker.name}</span>
+            <span className="flex size-5 shrink-0 items-center justify-center">{avatar}</span>
+            <span className="truncate text-foreground/80">{name}</span>
         </span>
     )
+}
+
+// Who put the item in the Brain: the Chief of Staff or a coworker drawn as itself (with the routine it
+// ran, if any), a person, or the import from the website.
+export function BrainAddedBy({ author, filing }: { author: string | null; filing: BrainFiling }) {
+    const t = useTranslations('brain')
+    const foremanName = useForemanDisplayName()
+    if (!author) return <span className="text-muted-foreground">{t('filing.unknownAuthor')}</span>
+    const parsed = parseBrainAuthor(author)
+    const named = (name: string) => (parsed.kind === 'routine' ? t('authors.routine', { coworker: name, routine: parsed.routine }) : name)
+    if (agentHandleOfAuthor(author) === FOREMAN_AGENT_ID) return <AuthorWithAvatar avatar={<Orb size={20} paused />} name={named(foremanName)} />
+    const coworker = coworkerOfAuthor(author, filing.coworkers)
+    if (!coworker) return <span className={cn('truncate', author === 'seed' ? 'text-muted-foreground' : 'text-foreground/80')}>{brainAuthorLabel(author, t, foremanName)}</span>
+    return <AuthorWithAvatar avatar={<AgentBuddy agentId={coworker.id} size={20} animated={false} facing="right" />} name={named(coworker.name)} />
 }
 
 type FilingPropertiesProps = {

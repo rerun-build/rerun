@@ -8,7 +8,7 @@ const english = englishTranslator('brain')
 const french = createTranslator({ locale: 'fr', messages: await loadMessages('fr'), namespace: 'brain' })
 const brainSourceLabel = (tag: string) => sourceIn(tag, english)
 const brainSourceLabels = (tags: string[]) => sourcesIn(tags, english)
-const brainAuthorLabel = (author: string) => authorIn(author, english)
+const brainAuthorLabel = (author: string, foremanName = 'Chief of Staff') => authorIn(author, english, foremanName)
 
 describe('brainSourceLabel', () => {
     it('names the research tags in plain words', () => {
@@ -30,7 +30,7 @@ describe('brainSourceLabel', () => {
     it('names the sources in the reader\'s language and keeps a cited source as written', () => {
         expect(sourceIn('site:pricing', french)).toBe('Page Tarifs')
         expect(sourceIn('Call with Marie', french)).toBe('Call with Marie')
-        expect(authorIn('seed', french)).toBe("Rerun, d'après votre site web")
+        expect(authorIn('seed', french, 'Chief of Staff')).toBe("Rerun, d'après votre site web")
     })
 
     it('shows a link by its host and path, shortened', () => {
@@ -57,6 +57,12 @@ describe('labels', () => {
         expect(brainAuthorLabel('agent:foreman')).toBe('Chief of Staff')
         expect(brainAuthorLabel('user:ana@acme.com')).toBe('ana@acme.com')
         expect(brainAuthorLabel('user')).toBe('user')
+    })
+
+    it('names the Chief of Staff as the workspace named it, and a routine with its coworker', () => {
+        expect(brainAuthorLabel('agent:foreman', 'ReRooster')).toBe('ReRooster')
+        expect(brainAuthorLabel('routine:foreman:Weekly export', 'ReRooster')).toBe('ReRooster · Weekly export')
+        expect(brainAuthorLabel('routine:sales:Daily digest')).toBe('sales · Daily digest')
     })
 
     it('turns a title into a page slug', () => {

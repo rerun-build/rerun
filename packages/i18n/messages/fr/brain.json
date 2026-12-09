@@ -237,7 +237,7 @@
     },
     "authors": {
         "seed": "{brand}, d'après votre site web",
-        "foreman": "Chief of Staff"
+        "routine": "{coworker} · {routine}"
     },
     "filing": {
         "box": "Box",

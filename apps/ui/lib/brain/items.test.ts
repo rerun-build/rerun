@@ -22,6 +22,7 @@ describe('filing in the Brain', () => {
     it('names the coworker behind an agent author, and falls back to the last author for an old page', () => {
         const coworkers = [{ id: 'a1', name: 'Lead Finder', handle: 'lead-finder', spaceId: 'sales' }]
         expect(coworkerOfAuthor('agent:lead-finder', coworkers)).toEqual(coworkers[0])
+        expect(coworkerOfAuthor('routine:lead-finder:Weekly export', coworkers)).toEqual(coworkers[0])
         expect(coworkerOfAuthor('user:theo', coworkers)).toBeNull()
         expect(addedByOf(page('x', null, { createdBy: 'agent:lead-finder' }))).toBe('agent:lead-finder')
         expect(addedByOf(page('x', null))).toBe('user:theo')

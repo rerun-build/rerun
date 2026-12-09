@@ -8,7 +8,8 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { ReadError } from '@/components/ui/read-error'
 import { Skeleton } from '@/components/ui/skeleton'
-import { brainAuthorLabel, isCardType } from '@/lib/brain/labels'
+import { isCardType } from '@/lib/brain/labels'
+import { useBrainAuthorLabel } from '@/components/brain/BrainItemProperties'
 import { BRAIN_PAGE_ICONS } from '@/lib/brain/page-icons'
 import { useActionRead } from '@/hooks/useActionRead'
 import { ArrowLeftIcon } from '@/lib/icons'
@@ -45,6 +46,7 @@ function PreviewSkeleton() {
 // left, who changed it and when on the right.
 export function BrainPageHistory({ page, revisions, titles, onBack, onOpenPage, onOpenFile, onRestore }: BrainPageHistoryProps) {
     const t = useTranslations('brain')
+    const authorLabel = useBrainAuthorLabel()
     const locale = useLocale()
     const [selectedId, setSelectedId] = useState<string | null>(revisions[0]?.id ?? null)
     const [restoring, setRestoring] = useState(false)
@@ -138,7 +140,7 @@ export function BrainPageHistory({ page, revisions, titles, onBack, onOpenPage, 
                                     {index === 0 && revision.hash === page.hash ? t('history.currentShort') : shortRelativeTime(revision.createdAt, locale)}
                                 </span>
                                 <span className="block truncate text-xs text-muted-foreground">
-                                    {revision.proposalId ? t('history.authorFromProposal', { author: brainAuthorLabel(revision.author, t) }) : brainAuthorLabel(revision.author, t)}
+                                    {revision.proposalId ? t('history.authorFromProposal', { author: authorLabel(revision.author) }) : authorLabel(revision.author)}
                                 </span>
                             </button>
                         ))}

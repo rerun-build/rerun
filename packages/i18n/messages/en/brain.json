@@ -31,7 +31,7 @@
         "sources.stack": "A source of facts: the tools detected on the company's website (analytics, CRM...).",
         "sources.registry": "A source of facts: the official register of companies.",
         "authors.seed": "Author of a page Rerun filled by reading the company's website.",
-        "authors.foreman": "Author of a page written by the Chief of Staff, the workspace's own assistant.",
+        "authors.routine": "Author of a file a routine wrote: {coworker} is the coworker (or the Chief of Staff) that runs it, {routine} is the routine's name.",
         "proposals.headlineEdit": "Title of a card proposing a change to a Brain page (the company's knowledge base). {title} is the page name.",
         "crumbs.everyone": "A section of the Brain: what is filed for the whole workspace rather than under one Box (a Box is a group of coworkers on the board).",
         "filing.box": "Label of the property saying which Box (a group of coworkers on the board) a page or a file is filed under. Keep \"Box\" as the product calls it.",
@@ -288,7 +288,7 @@
     },
     "authors": {
         "seed": "{brand}, from your website",
-        "foreman": "Chief of Staff"
+        "routine": "{coworker} · {routine}"
     },
     "filing": {
         "box": "Box",

@@ -1,4 +1,4 @@
-import { BRAIN_CARD_TYPES, FOREMAN_AGENT_ID, type BrainPageType } from '@rerun/contracts'
+import { BRAIN_CARD_TYPES, FOREMAN_AGENT_ID, parseBrainAuthor, type BrainPageType } from '@rerun/contracts'
 
 export const isCardType = (type: BrainPageType) => (BRAIN_CARD_TYPES as readonly string[]).includes(type)
 
@@ -32,16 +32,26 @@ const SOURCE_KEYS = {
 type BrainSourceKey = `sources.${'website' | (typeof SITE_PAGE_KEYS)[keyof typeof SITE_PAGE_KEYS] | (typeof SOURCE_KEYS)[keyof typeof SOURCE_KEYS]}`
 
 // The `brain` namespace, as far as these labels read it.
-export type BrainLabelCopy = (key: BrainSourceKey | 'authors.seed' | 'authors.foreman') => string
+export type BrainLabelCopy = (key: BrainSourceKey | 'authors.seed' | 'authors.routine', values?: { coworker: string; routine: string }) => string
 
-// The engine stores who wrote a page as `seed`, `user:<email>` or `agent:<name>`. The foreman
-// writes as `agent:foreman`, a name the user never sees.
-export function brainAuthorLabel(author: string, t: BrainLabelCopy): string {
-    if (author === 'seed') return t('authors.seed')
-    if (author === `agent:${FOREMAN_AGENT_ID}`) return t('authors.foreman')
-    if (author.startsWith('agent:')) return author.slice('agent:'.length)
-    if (author.startsWith('user:')) return author.slice('user:'.length)
-    return author
+// The Chief of Staff writes as `agent:foreman`, a name the user never sees: it reads as the name the
+// workspace gave it.
+const agentLabel = (handle: string, foremanName: string) => (handle === FOREMAN_AGENT_ID ? foremanName : handle)
+
+export function brainAuthorLabel(author: string, t: BrainLabelCopy, foremanName: string): string {
+    const parsed = parseBrainAuthor(author)
+    switch (parsed.kind) {
+        case 'seed':
+            return t('authors.seed')
+        case 'user':
+            return parsed.email
+        case 'agent':
+            return agentLabel(parsed.handle, foremanName)
+        case 'routine':
+            return t('authors.routine', { coworker: agentLabel(parsed.handle, foremanName), routine: parsed.routine })
+        case 'other':
+            return parsed.text
+    }
 }
 
 const URL_LABEL_MAX = 40

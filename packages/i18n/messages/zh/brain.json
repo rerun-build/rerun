@@ -237,7 +237,7 @@
     },
     "authors": {
         "seed": "{brand}，来自您的网站",
-        "foreman": "您的 Chief of Staff"
+        "routine": "{coworker} · {routine}"
     },
     "filing": {
         "box": "Box",

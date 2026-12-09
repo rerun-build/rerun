@@ -2,7 +2,7 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { BrainEditor, type BrainEditorHandle } from '@/components/brain/editor/BrainEditor'
-import { BrainFilingProperties, useFilingCrumbs } from '@/components/brain/BrainItemProperties'
+import { BrainFilingProperties, useBrainAuthorLabel, useFilingCrumbs } from '@/components/brain/BrainItemProperties'
 import { PageColumn, PageProperty, PageTitle, PageTypeIcon, PageTypeSelect, UnconfirmedSections } from '@/components/brain/BrainPageParts'
 import { BrainTopBar } from '@/components/brain/BrainTopBar'
 import type { SharedFileRef } from '@/components/brain/useSharedFilesTree'
@@ -12,7 +12,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { confirmBrainSectionsAction, setBrainPageMetaAction } from '@/app/api/_actions/brain.actions'
 import { useBrainAutosave, type AutosaveStatus } from '@/hooks/useBrainAutosave'
 import { addedByOf, type BrainFiling } from '@/lib/brain/items'
-import { brainAuthorLabel, brainSourceLabels } from '@/lib/brain/labels'
+import { brainSourceLabels } from '@/lib/brain/labels'
 import { BRAIN_PAGE_ICONS } from '@/lib/brain/page-icons'
 import type { BrainPageDetail } from '@/lib/engine/client'
 import { ChevronRightIcon, CopyIcon, EllipsisIcon, HistoryIcon, Trash2Icon } from '@/lib/icons'
@@ -77,6 +77,7 @@ function Backlinks({ links, onOpenPage }: { links: BrainPageData['backlinks']; o
 // they change, the way Notion does it.
 export function BrainPage({ detail, pages, titles, files, proposal, filing, tagSuggestions, onOpenPage, onOpenFile, onReviewProposals, onSaved, onHistory, onDelete }: BrainPageProps) {
     const t = useTranslations('brain')
+    const authorLabel = useBrainAuthorLabel()
     const tPage = useTranslations('brain.page')
     const errorText = useErrorText()
     const locale = useLocale()
@@ -169,7 +170,7 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, tagS
                 <div className="flex flex-wrap items-center gap-2 border-y border-warning/30 bg-warning/10 px-4 py-2 text-sm">
                     <span className="min-w-0 flex-1">
                         {tPage.rich('conflict', {
-                            name: autosave.conflictWith ? brainAuthorLabel(autosave.conflictWith.updatedBy, t) : tPage('someone'),
+                            name: autosave.conflictWith ? authorLabel(autosave.conflictWith.updatedBy) : tPage('someone'),
                             b: chunks => <span className="font-medium">{chunks}</span>,
                         })}
                     </span>
@@ -234,7 +235,7 @@ export function BrainPage({ detail, pages, titles, files, proposal, filing, tagS
                         {page.updatedAt && (
                             <PageProperty label={tPage('lastEdited')}>
                                 <span className="text-foreground/80">
-                                    {tPage('lastEditedValue', { time: shortRelativeTime(page.updatedAt, locale), author: brainAuthorLabel(page.updatedBy, t) })}
+                                    {tPage('lastEditedValue', { time: shortRelativeTime(page.updatedAt, locale), author: authorLabel(page.updatedBy) })}
                                 </span>
                             </PageProperty>
                         )}
