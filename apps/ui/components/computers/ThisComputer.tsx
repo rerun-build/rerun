@@ -20,6 +20,7 @@ import type { ComputerStatus } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { CheckIcon, ExternalLinkIcon, FolderIcon, MonitorIcon, PlusIcon } from '@/lib/icons'
 
+import { AdminCommandsSetting } from './AdminCommands'
 import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile } from './ComputerBits'
 import { desktopRefusal, remoteComputerShell, useLinkThisComputer, useThisComputer, type RemoteComputerShell } from './link-this-computer'
 
@@ -78,6 +79,22 @@ export function ScreenControlSetting({ state, shell }: { state: DesktopRemoteCom
                 </div>
             )}
         </div>
+    )
+}
+
+// Admin commands, where the app can keep a sudo password: macOS and Linux with a keychain, in a
+// desktop app recent enough to offer them.
+function AdminCommandsHere({ state, shell }: { state: DesktopRemoteComputerState; shell: RemoteComputerShell }) {
+    const { setAdmin, saveAdminPassword, forgetAdminPassword } = shell
+    if (!state.admin || !setAdmin || !saveAdminPassword || !forgetAdminPassword) return null
+    return (
+        <AdminCommandsSetting
+            enabled={state.admin.enabled}
+            onEnabledChange={enabled => void setAdmin(enabled)}
+            passwordSaved={state.admin.passwordSaved}
+            onSavePassword={async password => (await saveAdminPassword(password)).ok}
+            onForgetPassword={() => void forgetAdminPassword()}
+        />
     )
 }
 
@@ -192,6 +209,7 @@ export function ThisComputerSection() {
                         <Switch id="computer-pause" checked={state.paused} onCheckedChange={paused => void shell.setPaused(paused)} />
                     </Field>
                     <ScreenControlSetting state={state} shell={shell} />
+                    <AdminCommandsHere state={state} shell={shell} />
                     <Field orientation="row" label={t('folder')} helperText={state.workDir} htmlFor="computer-folder">
                         <Button id="computer-folder" size="sm" variant="outline" onClick={() => void shell.chooseWorkDir()}>
                             <FolderIcon className="size-3.5" />

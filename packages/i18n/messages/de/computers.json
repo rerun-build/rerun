@@ -30,6 +30,17 @@
                 "label": "Bedienungshilfen",
                 "why": "Um darin zu klicken und zu tippen"
             }
+        },
+        "admin": {
+            "label": "Admin-Befehle",
+            "hint": "sudo, Passwort im Schlüsselbund",
+            "password": "Passwort",
+            "wrong": "Falsches Passwort",
+            "save": "Speichern",
+            "cancel": "Abbrechen",
+            "saved": "Im Schlüsselbund",
+            "change": "Ändern",
+            "forget": "Entfernen"
         }
     },
     "linked": "Verknüpft",

@@ -30,6 +30,17 @@
                 "label": "Toegankelijkheid",
                 "why": "Om erin te klikken en te typen"
             }
+        },
+        "admin": {
+            "label": "Beheerdersopdrachten",
+            "hint": "sudo, wachtwoord in de sleutelhanger",
+            "password": "Wachtwoord",
+            "wrong": "Onjuist wachtwoord",
+            "save": "Opslaan",
+            "cancel": "Annuleren",
+            "saved": "In de sleutelhanger",
+            "change": "Wijzigen",
+            "forget": "Verwijderen"
         }
     },
     "linked": "Gekoppeld",

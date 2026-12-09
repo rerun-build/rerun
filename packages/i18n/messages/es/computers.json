@@ -30,6 +30,17 @@
                 "label": "Accesibilidad",
                 "why": "Para hacer clic y escribir en ella"
             }
+        },
+        "admin": {
+            "label": "Comandos de administrador",
+            "hint": "sudo, contraseña en el llavero",
+            "password": "Contraseña",
+            "wrong": "Contraseña incorrecta",
+            "save": "Guardar",
+            "cancel": "Cancelar",
+            "saved": "En el llavero",
+            "change": "Cambiar",
+            "forget": "Quitar"
         }
     },
     "linked": "Vinculadas",

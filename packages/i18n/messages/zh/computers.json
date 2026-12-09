@@ -30,6 +30,17 @@
                 "label": "辅助功能",
                 "why": "用于在其中点击和输入"
             }
+        },
+        "admin": {
+            "label": "管理员命令",
+            "hint": "sudo，密码保存在钥匙串中",
+            "password": "密码",
+            "wrong": "密码错误",
+            "save": "保存",
+            "cancel": "取消",
+            "saved": "已存入钥匙串",
+            "change": "更改",
+            "forget": "移除"
         }
     },
     "linked": "已关联",

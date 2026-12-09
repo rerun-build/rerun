@@ -30,6 +30,17 @@
                 "label": "Trợ năng",
                 "why": "Để nhấp và nhập trong cửa sổ đó"
             }
+        },
+        "admin": {
+            "label": "Lệnh quản trị",
+            "hint": "sudo, mật khẩu trong keychain",
+            "password": "Mật khẩu",
+            "wrong": "Sai mật khẩu",
+            "save": "Lưu",
+            "cancel": "Hủy",
+            "saved": "Trong keychain",
+            "change": "Đổi",
+            "forget": "Gỡ bỏ"
         }
     },
     "linked": "Đã liên kết",

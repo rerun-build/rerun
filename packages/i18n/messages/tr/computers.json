@@ -30,6 +30,17 @@
                 "label": "Erişilebilirlik",
                 "why": "İçinde tıklamak ve yazmak için"
             }
+        },
+        "admin": {
+            "label": "Yönetici komutları",
+            "hint": "sudo, parola anahtar zincirinde",
+            "password": "Parola",
+            "wrong": "Yanlış parola",
+            "save": "Kaydet",
+            "cancel": "İptal",
+            "saved": "Anahtar zincirinde",
+            "change": "Değiştir",
+            "forget": "Kaldır"
         }
     },
     "linked": "Bağlı",

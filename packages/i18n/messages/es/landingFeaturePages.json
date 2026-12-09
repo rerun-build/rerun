@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Tres modos de aprobación",
-                    "line": "Preguntar y recordar (el predeterminado), Preguntar siempre o Acceso completo. Nunca sudo, nunca un borrado de disco."
+                    "line": "Preguntar y recordar (el predeterminado), Preguntar siempre o Acceso completo. sudo solo si lo permites, nunca un borrado de disco."
                 },
                 "pause": {
                     "title": "Pausa con un clic",

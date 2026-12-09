@@ -45,7 +45,24 @@ Each computer has an approval mode, set in **Computers**:
 - **Ask every time**: every command waits for your yes.
 - **Full access**: commands run without asking.
 
-Whatever the mode, a coworker never runs a command that asks for administrator rights (`sudo`, `runas`, Windows' User Account Control) or that can wipe a disk or stop the computer.
+Whatever the mode, a coworker never runs a command that can wipe a disk or stop the computer, nor one that asks for administrator rights another way than `sudo` (`su`, `doas`, `pkexec`, `runas`, Windows' User Account Control).
+
+`sudo` is refused too, unless you switch on **Admin commands** on the computer itself (see [Run commands as an administrator](#run-commands-as-an-administrator)).
+
+## Run commands as an administrator
+
+On a Mac or a Linux computer, a coworker can run `sudo` commands once you allow it, on that computer:
+
+1. In your account, **Desktop app** tab, under **This computer**, switch **Admin commands** on.
+2. Type the password `sudo` asks you for, and click **Save**. The app checks it with `sudo` first, then keeps it in your system's keychain. It never leaves the computer: it is not sent to Rerun nor shown in a chat. A wrong password is not kept.
+
+A `sudo` command then follows the approval mode of the computer, like any command that hides what it runs: a card every time in **Ask, then remember** and **Ask every time**, no card in **Full access**, where a schedule can run it too. Like any card, anyone in the workspace who can see the conversation can approve it, and a workspace admin can give the computer **Full access**: with **Admin commands** on, they can all run commands as an administrator there. Switch it on only on a computer where that is fine with you.
+
+**Change** types a new password, **Remove** forgets it. Switching **Admin commands** off refuses `sudo` again at once and forgets the password, and so does unlinking the last workspace from the computer.
+
+Right before the command, the app hands the password to `sudo` itself, through a channel the command cannot read: the command never sees it, and it is never written to disk. `sudo` then runs without asking for the rest of that command, `sudo -n` included. Write `sudo` in the command itself: a script the command starts that calls `sudo` inside gets no password, so run the script with `sudo` (`sudo ./install.sh`) instead.
+
+Admin commands need a keychain: they are not offered on a Linux desktop without one, nor on Windows, which has no `sudo`.
 
 **Without anyone in the chat** lets schedules, triggers, other coworkers and a coworker woken by the end of a job use the computer. When one of them needs your yes, it reaches you as a notification, and the work goes on once you answer. Turn it off and the computer only takes work while someone is in the chat.
 
@@ -129,6 +146,7 @@ In the **Desktop** tab of the app, under **This computer**:
 
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The tray icon (menu bar on a Mac) pauses and resumes too.
 - **Screen control** (Mac and Windows) lets a coworker use one window of your screen, with your yes each time. See [Let a coworker use a window](#let-a-coworker-use-a-window).
+- **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain. See [Run commands as an administrator](#run-commands-as-an-administrator).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.
 - **Unlink this computer** removes it from the workspace, from the computer itself.
 

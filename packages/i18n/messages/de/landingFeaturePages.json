@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Drei Freigabemodi",
-                    "line": "Fragen, dann merken (Standard), Immer fragen oder Vollzugriff. Nie sudo, nie ein Löschen der Festplatte."
+                    "line": "Fragen, dann merken (Standard), Immer fragen oder Vollzugriff. sudo nur, wenn du es erlaubst, nie ein Löschen der Festplatte."
                 },
                 "pause": {
                     "title": "Pause mit einem Klick",

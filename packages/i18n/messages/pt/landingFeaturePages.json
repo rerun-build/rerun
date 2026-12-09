@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Três modos de aprovação",
-                    "line": "Perguntar e lembrar (o padrão), Perguntar sempre ou Acesso total. Nunca sudo, nunca apagar um disco."
+                    "line": "Perguntar e lembrar (o padrão), Perguntar sempre ou Acesso total. sudo só se você permitir, nunca apagar um disco."
                 },
                 "pause": {
                     "title": "Pause com um clique",

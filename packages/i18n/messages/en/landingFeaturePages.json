@@ -683,7 +683,7 @@
                 },
                 "approvals": {
                     "title": "Three approval modes",
-                    "line": "Ask, then remember (the default), Ask every time, or Full access. Never sudo, never a disk wipe."
+                    "line": "Ask, then remember (the default), Ask every time, or Full access. Sudo only if you allow it, never a disk wipe."
                 },
                 "pause": {
                     "title": "Pause in one click",

@@ -37,6 +37,17 @@
                 "label": "Accessibility",
                 "why": "To click and type in it"
             }
+        },
+        "admin": {
+            "label": "Admin commands",
+            "hint": "sudo, password in the keychain",
+            "password": "Password",
+            "wrong": "Wrong password",
+            "save": "Save",
+            "cancel": "Cancel",
+            "saved": "In the keychain",
+            "change": "Change",
+            "forget": "Remove"
         }
     },
     "linked": "Linked",

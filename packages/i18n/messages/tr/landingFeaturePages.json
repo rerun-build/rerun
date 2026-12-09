@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Üç onay modu",
-                    "line": "Sor, sonra hatırla (varsayılan), Her seferinde sor ya da Tam erişim. Asla sudo yok, asla disk silme yok."
+                    "line": "Sor, sonra hatırla (varsayılan), Her seferinde sor ya da Tam erişim. sudo yalnızca siz izin verirseniz, asla disk silme yok."
                 },
                 "pause": {
                     "title": "Tek tıkla duraklatın",

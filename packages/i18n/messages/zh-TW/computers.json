@@ -30,6 +30,17 @@
                 "label": "輔助使用",
                 "why": "用於在其中點擊和輸入"
             }
+        },
+        "admin": {
+            "label": "管理員指令",
+            "hint": "sudo，密碼存放在鑰匙圈中",
+            "password": "密碼",
+            "wrong": "密碼錯誤",
+            "save": "儲存",
+            "cancel": "取消",
+            "saved": "已存入鑰匙圈",
+            "change": "變更",
+            "forget": "移除"
         }
     },
     "linked": "已連結",

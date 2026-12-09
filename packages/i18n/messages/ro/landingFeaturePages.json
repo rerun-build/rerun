@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Trei moduri de aprobare",
-                    "line": "Întreabă, apoi reține (implicit), Întreabă de fiecare dată sau Acces complet. Niciodată sudo, niciodată ștergerea discului."
+                    "line": "Întreabă, apoi reține (implicit), Întreabă de fiecare dată sau Acces complet. sudo doar dacă îl permiți, niciodată ștergerea discului."
                 },
                 "pause": {
                     "title": "Pauză dintr-un clic",

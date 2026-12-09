@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Trois modes de validation",
-                    "line": "Demander puis retenir (par défaut), Toujours demander, ou Accès complet. Jamais de sudo, jamais d’effacement de disque."
+                    "line": "Demander puis retenir (par défaut), Toujours demander, ou Accès complet. sudo seulement si vous l’autorisez, jamais d’effacement de disque."
                 },
                 "pause": {
                     "title": "Pause en un clic",

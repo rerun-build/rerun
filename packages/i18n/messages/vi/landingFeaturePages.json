@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Ba chế độ phê duyệt",
-                    "line": "Hỏi rồi ghi nhớ (mặc định), Hỏi mỗi lần, hoặc Toàn quyền truy cập. Không bao giờ sudo, không bao giờ xóa sạch ổ đĩa."
+                    "line": "Hỏi rồi ghi nhớ (mặc định), Hỏi mỗi lần, hoặc Toàn quyền truy cập. Chỉ sudo khi bạn cho phép, không bao giờ xóa sạch ổ đĩa."
                 },
                 "pause": {
                     "title": "Tạm dừng chỉ với một cú nhấp",

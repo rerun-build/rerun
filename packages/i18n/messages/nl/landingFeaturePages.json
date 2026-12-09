@@ -513,7 +513,7 @@
                 },
                 "approvals": {
                     "title": "Drie goedkeuringsmodi",
-                    "line": "Vragen en onthouden (standaard), Elke keer vragen of Volledige toegang. Nooit sudo, nooit een schijf wissen."
+                    "line": "Vragen en onthouden (standaard), Elke keer vragen of Volledige toegang. sudo alleen als jij het toestaat, nooit een schijf wissen."
                 },
                 "pause": {
                     "title": "Pauzeren met één klik",

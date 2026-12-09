@@ -30,6 +30,17 @@
                 "label": "Accessibilité",
                 "why": "Pour y cliquer et y saisir du texte"
             }
+        },
+        "admin": {
+            "label": "Commandes admin",
+            "hint": "sudo, mot de passe dans le trousseau",
+            "password": "Mot de passe",
+            "wrong": "Mot de passe incorrect",
+            "save": "Enregistrer",
+            "cancel": "Annuler",
+            "saved": "Dans le trousseau",
+            "change": "Changer",
+            "forget": "Retirer"
         }
     },
     "linked": "Liés",
