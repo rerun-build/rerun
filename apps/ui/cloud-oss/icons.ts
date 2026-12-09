@@ -244,6 +244,7 @@ import {
     PictureInPicture2Icon as LucidePictureInPicture2Icon,
     PieChartIcon as LucidePieChartIcon,
     PiggyBank as LucidePiggyBank,
+    PinIcon as LucidePinIcon,
     PlaneTakeoff as LucidePlaneTakeoff,
     Play as LucidePlay,
     Plus as LucidePlus,
@@ -592,6 +593,7 @@ export const PartyPopper: LucideIcon = LucidePartyPopper
 export const PauseIcon: LucideIcon = LucidePauseIcon
 export const Play: LucideIcon = LucidePlay
 export const PawPrint: LucideIcon = LucidePawPrint
+export const PinIcon: LucideIcon = LucidePinIcon
 export const Pencil: LucideIcon = LucidePencil
 export const PencilIcon: LucideIcon = LucidePencilIcon
 export const PencilLine: LucideIcon = LucidePencilLine

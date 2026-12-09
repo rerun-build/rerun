@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const TRIALING = { id: 1, subscription_status: 'trialing', is_sandbox: false, rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 2_000_000 }
 
-const mocks = vi.hoisted(() => ({ listAiConnectionsAction: vi.fn() }))
+const mocks = vi.hoisted(() => ({ loadModelPinsAction: vi.fn(async () => [] as { connectionId: string; model: string }[]), toggleModelPinAction: vi.fn(), listAiConnectionsAction: vi.fn() }))
 
 vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({
     listAiConnectionsAction: mocks.listAiConnectionsAction,
@@ -17,6 +17,8 @@ vi.mock('@/app/api/_actions/workspace-connection.actions', () => ({
     createAiConnectionAction: vi.fn(),
     deleteAiConnectionAction: vi.fn(),
     setDefaultModelAction: vi.fn(),
+    loadModelPinsAction: mocks.loadModelPinsAction,
+    toggleModelPinAction: mocks.toggleModelPinAction,
     setBackupModelsAction: vi.fn(),
     updateAiConnectionAction: vi.fn(),
     updateAiConnectionKeysAction: vi.fn(),

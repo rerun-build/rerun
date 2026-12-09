@@ -10,6 +10,9 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { ModelPillTrigger, type PillConfirmation } from '@/components/agent/ModelPillTrigger'
 import { PlanLimitDetail, PlanLimitHint, RerunCreditHint, usePlanWindowsSummary, useRerunCreditDetail } from '@/components/agent/PlanLimitHint'
 import { ModelTierRow } from '@/components/agent/ModelTierRow'
+import { PinnedRowLabel, PinToggle, type PinnedRow } from '@/components/agent/ModelPickerPins'
+import { ModelRowMenu, useHoverSubmenu } from '@/components/agent/ModelRowMenu'
+import { usePinnedModels } from '@/hooks/usePinnedModels'
 import { useClaudePlanOffered } from '@/components/connections/NoPlanNotice'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { IntelligenceLevel } from '@/components/ui/intelligence-level'
@@ -24,105 +27,34 @@ import { pickedModelLabel, refusedModelReason } from '@/lib/engine/model-groups'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { creditGatesModels, pillUsage } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
-import { CheckIcon, ChevronDownIcon, Settings2Icon, StarIcon } from '@/lib/icons'
+import { CheckIcon, ChevronDownIcon, Settings2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useModelPickerStore } from '@/stores/model-picker.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { track } from '@rerun/analytics/client'
 import { effortFor, REASONING_EFFORT_KEY as EFFORT_KEY, reasoningEffortsOf, RERUN_CONNECTION_ID, type ReasoningEffort } from '@rerun/contracts'
-import { useIsMobile } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
-const EFFORT_HINT_KEY = {
-    default: 'effortDefaultHint',
-    low: 'effortLowHint',
-    medium: 'effortMediumHint',
-    high: 'effortHighHint',
-    xhigh: 'effortXhighHint',
-    max: 'effortMaxHint',
-    ultra: 'effortUltraHint',
-} as const
+// The check of the current pick leads the row, since the arrow to the reasoning levels holds the end:
+// the kit's own trailing check is turned off on these rows (`--command-check`).
+const LEADING_CHECK_ROW = '[--command-check:none]'
 
-// The submenu lives in a portal, but React still bubbles its events up to the model row beneath it:
-// a click would pick the row without its level, and cmdk would read the arrows and Enter.
-const keepInSubmenu = (e: SyntheticEvent) => e.stopPropagation()
-
-// The settings icon of a model row that takes an effort, and the Reasoning submenu it opens beside
-// the picker (under the row on a phone, where the side has no room). It lists the levels the model
-// takes, Default first. Picking a level picks the row.
-function ReasoningEffortMenu({ modelName, levels, effort, onPick }: { modelName: string; levels: readonly ReasoningEffort[]; effort: ReasoningEffort | null; onPick: (effort: ReasoningEffort | null) => void }) {
-    const t = useTranslations('agent.modelSelector')
-    const isMobile = useIsMobile()
-    const [open, setOpen] = useState(false)
-    return (
-        <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-                <button
-                    type="button"
-                    tabIndex={-1}
-                    aria-label={t('reasoningOf', { model: modelName })}
-                    className="inline-flex shrink-0 items-center rounded px-1 py-0.5 text-muted-foreground opacity-60 transition-opacity hover:bg-muted hover:text-foreground hover:opacity-100 aria-expanded:bg-muted aria-expanded:opacity-100"
-                    onClick={keepInSubmenu}
-                >
-                    <Settings2Icon className="size-3.5" />
-                </button>
-            </PopoverTrigger>
-            <PopoverContent
-                side={isMobile ? 'bottom' : 'right'}
-                align={isMobile ? 'end' : 'start'}
-                sideOffset={isMobile ? 4 : 12}
-                collisionPadding={8}
-                className="w-64 max-w-[calc(100vw-2rem)] gap-0 p-1"
-                onClick={keepInSubmenu}
-                onPointerMove={keepInSubmenu}
-                onKeyDown={keepInSubmenu}
-            >
-                <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">{t('reasoning')}</p>
-                {[null, ...levels].map(level => (
-                    <button
-                        key={level ?? 'default'}
-                        type="button"
-                        onClick={() => {
-                            setOpen(false)
-                            onPick(level)
-                        }}
-                        className="flex w-full items-center gap-3 rounded-sm px-2 py-1.5 text-start text-sm hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
-                    >
-                        <span className="flex-1 whitespace-nowrap">{t(EFFORT_KEY[level ?? 'default'])}</span>
-                        <span className="text-xs text-muted-foreground">{t(EFFORT_HINT_KEY[level ?? 'default'])}</span>
-                        <CheckIcon className={cn('size-3.5 shrink-0', level === effort ? 'opacity-100' : 'opacity-0')} />
-                    </button>
-                ))}
-            </PopoverContent>
-        </Popover>
-    )
+function LeadingCheck({ checked }: { checked: boolean }) {
+    return <CheckIcon className={cn('size-3.5 shrink-0', checked ? 'opacity-100' : 'opacity-0')} />
 }
 
-// The filled star of the model the coworker runs by default. The tooltip sits on a span: CommandItem
-// swallows the pointer events of an svg.
-export function CoworkerDefaultStar() {
-    const t = useTranslations('agent.modelSelector')
-    return (
-        <TooltipLabeled label={t('coworkerDefault')}>
-            <span className="inline-flex shrink-0">
-                <StarIcon className="size-3.5 text-primary [&_polygon]:fill-current" />
-            </span>
-        </TooltipLabeled>
-    )
-}
-
-// The star, the reasoning settings and the intelligence brain each keep a fixed column at the end of
-// every row, empty when the row has none, so they line up across rows.
-export function ModelRowControls({ star, effortMenu, power }: { star?: ReactNode; effortMenu?: ReactNode; power?: number }) {
+// The pin, the intelligence brain and, last, the arrow to the reasoning levels each keep a fixed
+// column at the end of every row, empty when the row has none, so they line up across rows.
+export function ModelRowControls({ pin, effortMenu, power }: { pin?: ReactNode; effortMenu?: ReactNode; power?: number }) {
     return (
         <span className="flex shrink-0 items-center gap-2">
-            <span className="flex w-3.5 justify-center">{star}</span>
-            <span className="flex w-6 justify-center">{effortMenu}</span>
+            {pin !== undefined && <span className="flex w-4 justify-end">{pin}</span>}
             <span className="flex w-4 justify-end">
                 <IntelligenceLevel power={power} />
             </span>
+            <span className="flex w-4 justify-end">{effortMenu}</span>
         </span>
     )
 }
@@ -408,7 +340,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     )
 }
 
-type ModelPickerDefaultRow = { model: string; checked: boolean; starred?: boolean; disabledReason?: string }
+type ModelPickerDefaultRow = { model: string; checked: boolean; disabledReason?: string }
 
 type ModelPickerListProps = {
     groups: ConnectionGroup[]
@@ -419,7 +351,6 @@ type ModelPickerListProps = {
     // The reasoning level a row shows and keeps when it is picked.
     rowEffort: (group: ConnectionGroup, model: string) => ReasoningEffort | null
     onPick: (group: ConnectionGroup, model: string, effort: ReasoningEffort | null) => void
-    renderStar?: (group: ConnectionGroup, model: { id: string; label: string }, effort: ReasoningEffort | null) => ReactNode
     // Why no model row can be picked here: the person may not change what the coworker runs.
     lockedReason?: string
     onAddProvider: (provider: AddableProvider) => void
@@ -428,7 +359,7 @@ type ModelPickerListProps = {
 
 // The list of the model picker, controlled: the chat's picker for a coworker that exists, and the New
 // coworker dialog for one that does not yet.
-export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, rowEffort, onPick, renderStar, lockedReason, onAddProvider, onManage }: ModelPickerListProps) {
+export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, rowEffort, onPick, lockedReason, onAddProvider, onManage }: ModelPickerListProps) {
     const t = useTranslations('agent.modelSelector')
     const tShared = useTranslations('agent.modelsShared')
     const tManaged = useTranslations('managed.credit')
@@ -440,6 +371,80 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
     const missingSubscriptions = SUBSCRIPTION_PROVIDERS.filter(provider => !connectedProviders.has(provider) && (claudePlanOffered || provider !== 'claude') && (grokOffered || provider !== 'grok'))
     const hasOwnConnection = groups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
     const aiProviders = useWorkspaceFeatures().aiProviders
+
+    const { pins, isPinned, togglePin } = usePinnedModels()
+    const hover = useHoverSubmenu()
+    const pinnedRows: PinnedRow[] = pins.flatMap(pin => {
+        const group = groups.find(candidate => candidate.connectionId === pin.connectionId)
+        const model = group?.models.find(candidate => candidate.id === pin.model)
+        return group && model ? [{ group, model }] : []
+    })
+    const sharedProviders = new Set(groups.filter((group, index) => groups.findIndex(other => other.provider === group.provider) !== index).map(group => group.provider))
+
+    const renderRow = (group: ConnectionGroup, m: ConnectionGroup['models'][number], inPinned: boolean) => {
+        const levelOfRow = rowEffort(group, m.id)
+        const value = `${inPinned ? 'pinned ' : ''}${group.label} ${m.label} ${m.id}`
+        const key = `${inPinned ? 'pinned:' : ''}${group.connectionId}:${m.id}`
+        const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID || !creditGatesModels(rerunCredit) ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
+        const label = inPinned ? <PinnedRowLabel row={{ group, model: m }} showConnection={sharedProviders.has(group.provider)} /> : null
+        const pinned = isPinned(group.connectionId, m.id)
+        const pin = <PinToggle modelName={m.label} pinned={pinned} onToggle={() => togglePin(group.connectionId, m.id)} />
+        if (disabledReason) {
+            // A pin is the person's own: they pin even what they may not pick, and take off a pin the
+            // credit or the provider greyed since.
+            return (
+                <TooltipDisabledReason key={key} reason={disabledReason} side="right" className="group/model flex w-full">
+                    <CommandItem className={cn('flex-1', LEADING_CHECK_ROW)} value={value} disabled>
+                        <LeadingCheck checked={false} />
+                        {label ?? <ModelTierRow label={m.label} description={m.description} />}
+                        <ModelRowControls pin={lockedReason || pinned ? pin : null} power={m.power} />
+                    </CommandItem>
+                </TooltipDisabledReason>
+            )
+        }
+        const levels = reasoningEffortsOf(group.provider, m.id)
+        const effortMenu = levels.length > 0 ? <ModelRowMenu menuKey={key} hover={hover} modelName={m.label} levels={levels} effort={levelOfRow} onPickEffort={level => onPick(group, m.id, level)} /> : null
+        const effortLabel = levelOfRow && <span className="shrink-0 text-[11px] text-muted-foreground">{t(EFFORT_KEY[levelOfRow])}</span>
+        const controls = <ModelRowControls pin={pin} effortMenu={effortMenu} power={m.power} />
+        const checked = isChecked(group, m.id)
+        const itemProps = { className: cn('group/model', LEADING_CHECK_ROW), value, 'data-checked': checked, onSelect: () => onPick(group, m.id, levelOfRow) }
+        const leading = <LeadingCheck checked={checked} />
+        if (label) {
+            return (
+                <CommandItem key={key} {...itemProps}>
+                    {leading}
+                    {label}
+                    {effortLabel}
+                    {controls}
+                </CommandItem>
+            )
+        }
+        if (m.description) {
+            return (
+                <CommandItem key={key} {...itemProps}>
+                    {leading}
+                    <ModelTierRow
+                        label={m.label}
+                        description={m.description}
+                        trailing={
+                            <>
+                                {effortLabel}
+                                {controls}
+                            </>
+                        }
+                    />
+                </CommandItem>
+            )
+        }
+        return (
+            <CommandItem key={key} {...itemProps}>
+                {leading}
+                <MarqueeText className="flex-1">{m.label}</MarqueeText>
+                {effortLabel}
+                {controls}
+            </CommandItem>
+        )
+    }
 
     const connectSubscription = (provider: SubscriptionProvider) => {
         track('connection_cta_clicked', { source: 'model_picker' })
@@ -453,70 +458,36 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
                 {defaultRow && (
                     <CommandGroup>
                         <TooltipDisabledReason reason={defaultRow.disabledReason} side="right" className="flex w-full">
-                            <CommandItem className="flex-1" value="workspace default model" data-checked={defaultRow.checked} disabled={Boolean(defaultRow.disabledReason)} onSelect={onPickDefault}>
+                            <CommandItem className={cn('flex-1', LEADING_CHECK_ROW)} value="workspace default model" data-checked={defaultRow.checked} disabled={Boolean(defaultRow.disabledReason)} onSelect={onPickDefault}>
+                                <LeadingCheck checked={defaultRow.checked} />
                                 <span className="flex min-w-0 flex-1 flex-col">
                                     <span className="truncate">{t('workspaceDefault')}</span>
                                     <MarqueeText className="text-[11px] text-muted-foreground">{pickedModelLabel(groups, null, defaultRow.model, brandName)}</MarqueeText>
                                 </span>
-                                <ModelRowControls star={defaultRow.starred && <CoworkerDefaultStar />} />
+                                <ModelRowControls />
                             </CommandItem>
                         </TooltipDisabledReason>
                     </CommandGroup>
                 )}
-                {groups.map(group => (
-                    <CommandGroup
-                        key={group.connectionId}
-                        heading={
-                            <span className="flex min-w-0 items-center gap-1.5">
-                                <ProviderIcon provider={group.provider} className="size-3.5 shrink-0" />
-                                <span className="truncate">{group.label}</span>
-                                {group.connectionId === RERUN_CONNECTION_ID ? <RerunCreditHint credit={rerunCredit} /> : <PlanLimitHint windows={group.planWindows} provider={group.provider} />}
-                            </span>
-                        }
-                    >
-                        {group.models.map(m => {
-                            const levelOfRow = rowEffort(group, m.id)
-                            const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID || !creditGatesModels(rerunCredit) ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
-                            if (disabledReason) {
-                                return (
-                                    <TooltipDisabledReason key={m.id} reason={disabledReason} side="right" className="flex w-full">
-                                        <CommandItem className="flex-1" value={`${group.label} ${m.label} ${m.id}`} disabled>
-                                            <ModelTierRow label={m.label} description={m.description} trailing={<ModelRowControls power={m.power} />} />
-                                        </CommandItem>
-                                    </TooltipDisabledReason>
-                                )
+                {pinnedRows.length > 0 && <CommandGroup heading={t('pinned')}>{pinnedRows.map(row => renderRow(row.group, row.model, true))}</CommandGroup>}
+                {groups.map(group => {
+                    const models = group.models.filter(m => !isPinned(group.connectionId, m.id))
+                    if (models.length === 0) return null
+                    return (
+                        <CommandGroup
+                            key={group.connectionId}
+                            heading={
+                                <span className="flex min-w-0 items-center gap-1.5">
+                                    <ProviderIcon provider={group.provider} className="size-3.5 shrink-0" />
+                                    <span className="truncate">{group.label}</span>
+                                    {group.connectionId === RERUN_CONNECTION_ID ? <RerunCreditHint credit={rerunCredit} /> : <PlanLimitHint windows={group.planWindows} provider={group.provider} />}
+                                </span>
                             }
-                            const levels = reasoningEffortsOf(group.provider, m.id)
-                            const effortMenu = levels.length > 0 ? <ReasoningEffortMenu modelName={m.label} levels={levels} effort={levelOfRow} onPick={level => onPick(group, m.id, level)} /> : null
-                            const effortLabel = levelOfRow && <span className="shrink-0 text-[11px] text-muted-foreground">{t(EFFORT_KEY[levelOfRow])}</span>
-                            const controls = <ModelRowControls star={renderStar?.(group, m, levelOfRow)} effortMenu={effortMenu} power={m.power} />
-                            const itemProps = { className: 'group/model', value: `${group.label} ${m.label} ${m.id}`, 'data-checked': isChecked(group, m.id), onSelect: () => onPick(group, m.id, levelOfRow) }
-                            if (m.description) {
-                                return (
-                                    <CommandItem key={m.id} {...itemProps}>
-                                        <ModelTierRow
-                                            label={m.label}
-                                            description={m.description}
-                                            trailing={
-                                                <>
-                                                    {effortLabel}
-                                                    {controls}
-                                                </>
-                                            }
-                                        />
-                                    </CommandItem>
-                                )
-                            }
-                            return (
-                                <CommandItem key={m.id} {...itemProps}>
-                                    <MarqueeText className="flex-1">{m.label}</MarqueeText>
-                                    {effortLabel}
-                                    {controls}
-                                </CommandItem>
-                            )
-                        })}
-                    </CommandGroup>
-                ))}
+                        >
+                            {models.map(m => renderRow(group, m, false))}
+                        </CommandGroup>
+                    )
+                })}
                 {aiProviders && missingSubscriptions.length > 0 &&
                     (hasOwnConnection ? <SubscriptionNudge providers={missingSubscriptions} onConnect={connectSubscription} /> : <SubscriptionPitch providers={missingSubscriptions} onConnect={connectSubscription} />)}
                 {aiProviders && (
