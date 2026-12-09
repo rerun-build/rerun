@@ -49,6 +49,14 @@ function form(): FormData {
     return data
 }
 
+// One picture of the Brand page, as the browser sends it.
+function imageForm(): FormData {
+    const data = new FormData()
+    data.append('folder', 'library')
+    data.append('image', new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47])], 'coworker.png', { type: 'image/png' }))
+    return data
+}
+
 // Every action of the console, what it takes and what it asks of the caller. An action missing here
 // fails the first test: it must say where it stands before it ships.
 const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'; workspace: boolean }> = {
@@ -82,6 +90,7 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     removeOrganizationTeamMemberAction: { args: (_id, person) => [person], min: 'owner', workspace: false },
     loadOrganizationBrandAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     updateOrganizationBrandAction: { args: () => [form()], min: 'owner', workspace: false },
+    uploadOrganizationCoworkerImageAction: { args: () => [imageForm()], min: 'owner', workspace: false },
     saveOrganizationThemeAction: { args: () => [form()], min: 'owner', workspace: false },
     listOrganizationDomainsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     addOrganizationDomainAction: { args: () => ['app.acme.com'], min: 'owner', workspace: false },
@@ -109,7 +118,7 @@ const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationIn
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'uploadOrganizationCoworkerImageAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')

@@ -129,6 +129,13 @@ export function declaredNames(changes) {
     return byName
 }
 
+// The `git grep -E` line of a declaration of `name`, at the start of a statement: the `type X` of an
+// `import { type X }` or an `export type { X } from` only names it.
+export function definitionPattern(name) {
+    const keywords = '(export[[:space:]]+(default[[:space:]]+)?)?(declare[[:space:]]+)?(async[[:space:]]+)?(function\\*?|const|let|class|type|interface|enum)'
+    return `^[[:space:]]*${keywords}[[:space:]]+${name.replace(/\$/g, '\\$')}([^A-Za-z0-9_$]|$)`
+}
+
 // `definitions`: name -> every file that declares the name, the change's own included.
 export function homonymFindings(declared, definitions) {
     const findings = []

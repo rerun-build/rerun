@@ -14,6 +14,7 @@ import {
     cloneFindings,
     deadCodeFindings,
     declaredNames,
+    definitionPattern,
     homonymFindings,
     isSourceFile,
     lintFindings,
@@ -84,7 +85,7 @@ function lint() {
 function definitionsOf(names) {
     const definitions = new Map()
     for (const name of names) {
-        const pattern = `(function\\*?|const|let|class|type|interface|enum)[[:space:]]+${name.replace(/\$/g, '\\$')}([^A-Za-z0-9_$]|$)`
+        const pattern = definitionPattern(name)
         const files = new Set()
         for (const { dir, prefix } of repos) {
             const found = run('git', ['-C', dir, 'grep', '-l', '-E', pattern, '--', '*.ts', '*.tsx', '*.mts', '*.mjs', '*.js'], { okStatuses: [0, 1] }).stdout
