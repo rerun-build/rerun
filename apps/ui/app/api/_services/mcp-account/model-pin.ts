@@ -1,9 +1,9 @@
-import { boxDefaultModelSchema, effortFor, MAX_BOX_BACKUPS, providerSchema, RERUN_CONNECTION_ID, verbositySchema, type ReasoningEffort } from '@rerun/contracts'
+import { boxDefaultModelSchema, effortFor, MAX_BOX_BACKUPS, providerSchema, RERUN_CONNECTION_ID, SELF_IMPROVEMENT_KEYS, TOOL_KEYS, verbositySchema, type ReasoningEffort } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { getAgent as engineGetAgent, supportsAgentBackups, supportsAutomationEffort } from '@/lib/engine/client'
 import type { BoxBackupModels, BoxConnection, BoxConnectionsList, BoxDefault, EngineAgentConfigPatch, EngineAgentDetail, EngineConnection } from '@/lib/engine/types'
-import { asBooleanRecord, asString } from '@/lib/mcp/args'
+import { asString, asSwitches } from '@/lib/mcp/args'
 import { checkEffort, connectionModels, describeConnections, parseEffort, readEffort, readModelPin, servedModel, type EffortTarget, type ModelPin } from '@/lib/mcp/model-pin'
 
 import { getWorkspaceConnection, NoEngineError } from '../workspace-engine.service'
@@ -20,8 +20,8 @@ type ListConnections = AccountToolContext['listConnections']
 export function readConfigPatch(args: Record<string, unknown>, pin: ModelPin | undefined): EngineAgentConfigPatch {
     const patch: EngineAgentConfigPatch = { ...pin }
     const verbosity = asString(args.verbosity)
-    const tools = asBooleanRecord(args.tools)
-    const selfImprovement = asBooleanRecord(args.selfImprovement)
+    const tools = asSwitches(args.tools, 'tools', TOOL_KEYS)
+    const selfImprovement = asSwitches(args.selfImprovement, 'selfImprovement', SELF_IMPROVEMENT_KEYS)
 
     if (verbosity !== undefined) {
         const parsed = verbositySchema.safeParse(verbosity)

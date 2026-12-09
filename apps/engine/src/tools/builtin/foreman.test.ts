@@ -30,6 +30,7 @@ vi.mock('../../runtime/hub.js', async importOriginal => ({
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { FOREMAN_INTENT_PART } = await import('@rerun/contracts')
+const { asSchema } = await import('ai')
 const { foremanTools } = await import('./foreman.js')
 
 type Spec = { name: string; description?: string; inputSchema?: Record<string, unknown>; kind?: 'hub' | 'intent'; serial?: boolean }
@@ -121,6 +122,18 @@ describe('foremanTools', () => {
         expect(hub.log).toEqual(['start slow', 'start quick', 'end quick'])
         slow.release()
         await a
+    })
+
+    // What the model is sent, not what zod accepts: the AI SDK closes every object, so a record the hub
+    // declares reaches the model with no key allowed and `{}` as its only value (RER-742). The hub lists
+    // the keys instead, and they survive.
+    it('sends the model the keys of an object only when the hub lists them', async () => {
+        const record = { type: 'object', additionalProperties: { type: 'boolean' } }
+        const listed = { type: 'object', properties: { callAgent: { type: 'boolean' }, browser: { type: 'boolean' } }, additionalProperties: false }
+        const tools = foremanTools(ctxWith([{ name: 'update_agent', inputSchema: { type: 'object', properties: { agentId: { type: 'string' }, record, listed }, required: ['agentId'] } }]).ctx)
+        const sent = (await asSchema(tools.update_agent.inputSchema).jsonSchema) as { properties: Record<string, unknown> }
+        expect(sent.properties.record).toEqual({ type: 'object', properties: {}, additionalProperties: false })
+        expect(sent.properties.listed).toEqual({ type: 'object', properties: { callAgent: { type: 'boolean' }, browser: { type: 'boolean' } }, additionalProperties: false })
     })
 
     it('answers an intent with an error when no browser is watching', async () => {

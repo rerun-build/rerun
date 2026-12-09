@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
-import { asBoolean, asBooleanRecord, asCsvList, asNumber, asRecordList, asString, asStringArray, asStringList, asStringOrEmpty, clamp, mcpArg, parseArgs, requireAgreement, requireConfirmation, requireString } from './args'
+import { asBoolean, asCsvList, asNumber, asRecordList, asString, asStringArray, asStringList, asStringOrEmpty, asSwitches, clamp, mcpArg, parseArgs, requireAgreement, requireConfirmation, requireString } from './args'
 
 describe('requireString', () => {
     it('returns a non-empty string and names the missing field otherwise', () => {
@@ -32,15 +32,20 @@ describe('asStringArray', () => {
     })
 })
 
-describe('asBooleanRecord', () => {
-    it('keeps the boolean entries only', () => {
-        expect(asBooleanRecord({ a: true, b: 'yes', c: false })).toEqual({ a: true, c: false })
+describe('asSwitches', () => {
+    const keys = ['callAgent', 'browser']
+
+    it('reads the switches named, and an absent field as absent', () => {
+        expect(asSwitches({ callAgent: true, browser: false }, 'tools', keys)).toEqual({ callAgent: true, browser: false })
+        expect(asSwitches(undefined, 'tools', keys)).toBeUndefined()
+        expect(asSwitches(null, 'tools', keys)).toBeUndefined()
     })
 
-    it('reads a record with no boolean, or no object at all, as absent', () => {
-        expect(asBooleanRecord({ a: 1 })).toBeUndefined()
-        expect(asBooleanRecord(null)).toBeUndefined()
-        expect(asBooleanRecord('x')).toBeUndefined()
+    it('refuses an empty object, an unknown switch, a value that is not a boolean and no object at all', () => {
+        expect(() => asSwitches({}, 'tools', keys)).toThrow('tools names no switch. Pass only the ones to change, among: callAgent, browser; or leave tools out.')
+        expect(() => asSwitches({ callagent: true }, 'tools', keys)).toThrow('Unknown tools switch "callagent". Expected one of: callAgent, browser')
+        expect(() => asSwitches({ callAgent: 'yes' }, 'tools', keys)).toThrow('tools.callAgent must be true or false.')
+        expect(() => asSwitches('{"callAgent": true}', 'tools', keys)).toThrow('tools must be an object of switches, e.g. {"<switch>": false}.')
     })
 })
 

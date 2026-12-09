@@ -1,4 +1,4 @@
-import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, REASONING_EFFORTS } from '@rerun/contracts'
+import { agentScriptInputSchema, COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, FOREMAN_AGENT_ID, REASONING_EFFORTS, SELF_IMPROVEMENT_KEYS, TOOL_KEYS } from '@rerun/contracts'
 import { z } from 'zod'
 import { CONVERSATION_TOOL_DEFS } from './conversation-tools'
 import { KNOWLEDGE_TOOL_DEFS, MAX_MEMORY_CHARS } from './knowledge-tools'
@@ -81,6 +81,12 @@ const SCRIPT_PROPERTY = {
     additionalProperties: scriptAdditional,
     description:
         'Run `body` as a shell command, as it is, with no model and no credit: for a fixed command that needs no judgement (a Python script, a backup, a sync). Never with `model`, `connectionId` or `effort`. Each run keeps its exit code and its output, and the team hears of a failure. On the workspace machine it runs with the coworker\'s rights; on a linked computer, only what its owner lets through without anyone in a chat. On an update, it changes where and how a script runs: a task stays an instruction or a script, delete and recreate to change that.',
+}
+
+// Every key listed, never `additionalProperties: { type: 'boolean' }`: the engine's AI SDK closes each object it
+// sends a model, so a record reaches the Chief of Staff with no key allowed and `{}` as its only value (RER-742).
+function switchesProperty(keys: readonly string[], description: string) {
+    return { type: 'object', description, properties: Object.fromEntries(keys.map(key => [key, { type: 'boolean' }])), additionalProperties: false }
 }
 
 // The Chief of Staff holds apps too, under its fixed id.
@@ -167,16 +173,14 @@ const AGENT_TOOL_DEFS = [
                 connectors: { type: 'array', items: { type: 'string' }, description: 'Optional catalog slugs to declare on the coworker (see attach_connector). The response gives each one its real status.' },
                 ...MODEL_PIN_PROPERTIES,
                 verbosity: { type: 'string', description: 'How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does.' },
-                tools: {
-                    type: 'object',
-                    description: 'Capability families, all on by default except createAgent (creating other coworkers). Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: the user said "no browser", pass {"browser": false}.',
-                    additionalProperties: { type: 'boolean' },
-                },
-                selfImprovement: {
-                    type: 'object',
-                    description: 'All on by default: the coworker improves its own prompt and installs the tools its work needs. Leave it out unless the user explicitly asks to switch allowSoulEdit or allowToolInstall off.',
-                    additionalProperties: { type: 'boolean' },
-                },
+                tools: switchesProperty(
+                    TOOL_KEYS,
+                    'Capability families, all on by default except createAgent (creating other coworkers). Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: the user said "no browser", pass {"browser": false}.',
+                ),
+                selfImprovement: switchesProperty(
+                    SELF_IMPROVEMENT_KEYS,
+                    'All on by default: the coworker improves its own prompt and installs the tools its work needs. Leave it out unless the user explicitly asks to switch allowSoulEdit or allowToolInstall off.',
+                ),
                 imageId: {
                     type: 'string',
                     description: 'Only in a workspace an organization runs under its own brand: the id of an image of its library (GET /organization/coworker-images of the organization API) the coworker wears instead of a character. Left out, it shows its initials.',
@@ -211,16 +215,8 @@ const AGENT_TOOL_DEFS = [
                 ...MODEL_PIN_PROPERTIES,
                 ...COWORKER_BACKUPS_PROPERTY,
                 verbosity: { type: 'string', description: 'How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does.' },
-                tools: {
-                    type: 'object',
-                    description: 'Capability families to switch, only when the user explicitly asks: the user said "give it the browser back", pass {"browser": true}; "take its shell away", {"shell": false}.',
-                    additionalProperties: { type: 'boolean' },
-                },
-                selfImprovement: {
-                    type: 'object',
-                    description: 'Only when the user explicitly asks to switch allowSoulEdit or allowToolInstall.',
-                    additionalProperties: { type: 'boolean' },
-                },
+                tools: switchesProperty(TOOL_KEYS, 'Capability families to switch, only when the user explicitly asks: the user said "give it the browser back", pass {"browser": true}; "take its shell away", {"shell": false}.'),
+                selfImprovement: switchesProperty(SELF_IMPROVEMENT_KEYS, 'Only when the user explicitly asks to switch allowSoulEdit or allowToolInstall.'),
                 setup: SETUP_PROPERTY,
                 imageId: {
                     type: ['string', 'null'],

@@ -47,11 +47,18 @@ export function asRecordList(v: unknown): Record<string, unknown>[] | undefined 
     return Array.isArray(v) ? v.filter(isRecord) : undefined
 }
 
-export function asBooleanRecord(v: unknown): Record<string, boolean> | undefined {
-    if (!v || typeof v !== 'object') return undefined
-    const out: Record<string, boolean> = {}
-    for (const [key, value] of Object.entries(v as Record<string, unknown>)) if (typeof value === 'boolean') out[key] = value
-    return Object.keys(out).length > 0 ? out : undefined
+// An object of on/off switches, each named in `keys`. Anything else is refused rather than dropped: an empty
+// change answers `updated: []`, which the calling model reads as done (RER-742).
+export function asSwitches(v: unknown, field: string, keys: readonly string[]): Record<string, boolean> | undefined {
+    if (v === undefined || v === null) return undefined
+    if (!isRecord(v)) throw new Error(`${field} must be an object of switches, e.g. {"<switch>": false}.`)
+    const entries = Object.entries(v)
+    if (entries.length === 0) throw new Error(`${field} names no switch. Pass only the ones to change, among: ${keys.join(', ')}; or leave ${field} out.`)
+    for (const [key, value] of entries) {
+        if (!keys.includes(key)) throw new Error(`Unknown ${field} switch "${key}". Expected one of: ${keys.join(', ')}`)
+        if (typeof value !== 'boolean') throw new Error(`${field}.${key} must be true or false.`)
+    }
+    return v as Record<string, boolean>
 }
 
 export function clamp(value: number | undefined, fallback: number, max: number): number {

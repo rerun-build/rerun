@@ -174,7 +174,7 @@ Creates a coworker and places it on the board. It is visible in the app immediat
 </ParamField>
 
 <ParamField body="tools" type="object">
-  Capability families, all on by default except `createAgent`. Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: they said "no browser", pass `{"browser": false}`. See [Configure a coworker](/agents/configure) for the list.
+  Capability families, all on by default except `createAgent`. Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: they said "no browser", pass `{"browser": false}`. Each key is a key of the [capabilities](/agents/configure#capabilities) table except `self`, which is `selfImprovement.enabled`, and each value is `true` or `false`. An empty object, a value that is not a boolean or an unknown key is refused, and the error for an unknown key lists the keys.
 </ParamField>
 
 <ParamField body="selfImprovement" type="object">
@@ -266,10 +266,10 @@ Updates a coworker. Every field is optional and only what you pass changes.
 </ParamField>
 
 <ParamField body="tools" type="object">
-  Capability families to switch, only when the user explicitly asks: they said "take its shell away", pass `{"shell": false}`.
+  Capability families to switch, only when the user explicitly asks: they said "take its shell away", pass `{"shell": false}`. Each key is a key of the [capabilities](/agents/configure#capabilities) table except `self`, which is `selfImprovement.enabled`, and each value is `true` or `false`. An empty object, a value that is not a boolean or an unknown key is refused rather than changing nothing, and the error for an unknown key lists the keys.
 </ParamField>
 <ParamField body="selfImprovement" type="object">
-  Only when the user explicitly asks to switch `allowSoulEdit` or `allowToolInstall`.
+  Only when the user explicitly asks to switch `allowSoulEdit` or `allowToolInstall`. The keys are `enabled`, `allowToolInstall`, `allowSoulEdit` and `autoMemory`, refused the same way as in `tools`.
 </ParamField>
 <ParamField body="setup" type="object" />
 

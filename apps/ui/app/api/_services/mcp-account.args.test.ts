@@ -1,7 +1,7 @@
 import { workspaceActor } from '@/app/api/_auth/access'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { createMemory, createTrigger, executeDb, getTrigger, listRuns, queryDb } from '@/lib/engine/client'
+import { createMemory, createTrigger, executeDb, getTrigger, listRuns, patchAgent as enginePatchAgent, queryDb } from '@/lib/engine/client'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
@@ -218,6 +218,24 @@ describe('dispatchAccountTool arguments', () => {
             await expect(call('update_agent', { agentId: AGENT_ID, soul: '  ' })).rejects.toThrow('soul cannot be empty.')
             await expect(call('update_agent', { agentId: AGENT_ID, setup: 'yes' })).rejects.toThrow('setup must be an object, e.g. {"required": true, "prompt": "..."}.')
             await expect(call('update_agent', { agentId: AGENT_ID, setup: { required: 'yes' } })).rejects.toThrow('setup.required must be true or false.')
+        })
+
+        // A model that follows a closed schema can only send `tools: {}`, which used to answer `updated: []`
+        // as if done (RER-742).
+        it('refuses capability switches that change nothing, and never patches the engine for them', async () => {
+            await expect(call('update_agent', { agentId: AGENT_ID, tools: {} })).rejects.toThrow('tools names no switch.')
+            await expect(call('update_agent', { agentId: AGENT_ID, tools: { callagent: true } })).rejects.toThrow('Unknown tools switch "callagent".')
+            await expect(call('update_agent', { agentId: AGENT_ID, tools: { callAgent: 'yes' } })).rejects.toThrow('tools.callAgent must be true or false.')
+            await expect(call('update_agent', { agentId: AGENT_ID, selfImprovement: {} })).rejects.toThrow('selfImprovement names no switch.')
+            await expect(call('create_agent', { name: 'Scout', tools: {} })).rejects.toThrow('tools names no switch.')
+            expect(enginePatchAgent).not.toHaveBeenCalled()
+        })
+
+        it('switches a capability on and says so', async () => {
+            vi.mocked(enginePatchAgent).mockResolvedValue({} as never)
+            const result = await call('update_agent', { agentId: AGENT_ID, tools: { callAgent: true } })
+            expect(enginePatchAgent).toHaveBeenCalledWith(CONN, 'eng-1', { tools: { callAgent: true } })
+            expect(result).toMatchObject({ agentId: AGENT_ID, updated: ['tools'] })
         })
     })
 })
