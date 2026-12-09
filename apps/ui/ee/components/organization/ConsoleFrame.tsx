@@ -3,6 +3,11 @@
 import { usePathname, useRouter } from 'next/navigation'
 import { Suspense, useEffect, type ComponentType, type ReactNode } from 'react'
 
+import type { ChangelogFeed } from '@/lib/changelog/feed.server'
+import { ChangelogDialog } from '@/components/changelog/ChangelogDialog'
+import { useChangelogFeed } from '@/components/changelog/useChangelogFeed'
+import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
+import { listOrganizationChangelogAction } from '@/ee/actions/organization.actions'
 import { CONSOLE_NEW_WORKSPACE, CONSOLE_SECTIONS, consoleSectionOf, consoleWorkspaceIdOf } from '@/ee/lib/organizations/console-routes'
 import { abortWorkspaceSwitch } from '@/lib/workspace/workspace-switch'
 
@@ -30,13 +35,19 @@ const SKELETONS: Record<ConsoleSection, ComponentType> = { workspaces: Workspace
 // the owners' alone; while the role is read, nobody's.
 const hrefsOf = (hosted: boolean, owner: boolean) => ({ ...CONSOLE_SECTIONS, ...(hosted ? {} : { domains: undefined }), ...(owner ? {} : { billing: undefined }) })
 
+const loadConsoleChangelog = async (): Promise<ChangelogFeed> => {
+    const answer = await listOrganizationChangelogAction()
+    return answer.ok ? answer : { entries: [], seenAt: null, side: 'console' }
+}
+
 type ConsoleFrameProps = { organization: OrganizationIdentity; hosted: boolean; children: ReactNode }
 
 export function ConsoleFrame({ organization, hosted, children }: ConsoleFrameProps) {
-    const { suspended, billingNotice, role, viewer, workspaces, reserveMicros } = useConsole()
+    const { userId, suspended, billingNotice, role, viewer, workspaces, reserveMicros } = useConsole()
     const pathname = usePathname()
     const workspaceId = consoleWorkspaceIdOf(pathname)
     const current = workspaces.find(workspace => workspace.id === workspaceId)
+    useChangelogFeed(userId, true, loadConsoleChangelog)
 
     return (
         <OrganizationShell
@@ -54,6 +65,11 @@ export function ConsoleFrame({ organization, hosted, children }: ConsoleFramePro
                 <CreditCheckoutReturn />
             </Suspense>
             {children}
+            {/* Above the cookie banner's inset, like the app's corner. No room for it on a phone. */}
+            <div className="fixed start-4 bottom-[calc(1rem+var(--chrome-bottom-inset,0px))] z-40 empty:hidden max-sm:hidden">
+                <WhatsNewCornerCard />
+            </div>
+            <ChangelogDialog publicPage={false} />
         </OrganizationShell>
     )
 }

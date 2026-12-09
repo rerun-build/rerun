@@ -36,6 +36,7 @@ import {
     type OrganizationWorkspaceDetail,
 } from '@/ee/services/organization-workspaces.service'
 import { startWorkspaceSetup } from '@/ee/lib/organization-api/setup'
+import { readChangelogFeed, type ChangelogFeed } from '@/lib/changelog/feed.server'
 import { hostOrganizationId } from '@/lib/brand/request-site'
 import { AppError, failure, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
@@ -76,6 +77,16 @@ function answered(result: { ok: true; inviteUrl?: string } | ActionFailure | { o
 export async function loadOrganizationOverviewAction(): Promise<Result<OrganizationOverview>> {
     try {
         return { ok: true, ...(await loadOrganizationOverview(await requireOrganizationContext())) }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
+// What Rerun ships for the organizations: the console's own "What's new", never shown to their clients.
+export async function listOrganizationChangelogAction(): Promise<Result<ChangelogFeed>> {
+    try {
+        const ctx = await requireOrganizationContext()
+        return { ok: true, ...(await readChangelogFeed(ctx.supabase, ctx.userId, 'console')) }
     } catch (err) {
         return refused(err)
     }

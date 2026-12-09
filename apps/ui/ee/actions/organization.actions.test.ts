@@ -53,6 +53,7 @@ function form(): FormData {
 // fails the first test: it must say where it stands before it ships.
 const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'; workspace: boolean }> = {
     loadOrganizationOverviewAction: { args: () => [], reads: true, min: 'admin', workspace: false },
+    listOrganizationChangelogAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     loadOrganizationWorkspaceAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     createOrganizationWorkspaceAction: { args: () => [form()], min: 'admin', workspace: false },
     archiveOrganizationWorkspaceAction: { args: id => [id], min: 'admin', workspace: true },
@@ -321,5 +322,30 @@ describe('an invitation to the team', () => {
         await expect(actions.acceptOrganizationInvitationAction('team-tok')).resolves.toMatchObject({ ok: false, code: 'invitationForEmail' })
         mocks.getAuthUser.mockResolvedValue({ id: STRANGER, email: 'x@havre.test', identities: [] })
         await expect(actions.acceptOrganizationInvitationAction('team-tok')).resolves.toEqual({ ok: true, organizationId: HAVRE })
+    })
+})
+
+describe("the console's What's new", () => {
+    const entry = (slug: string, audience: string, published_at: string | null) => ({ id: slug, slug, title: slug, body_md: 'Body.', image_url: null, image_dark_url: null, dialog_image_url: null, dialog_image_dark_url: null, image_alt: null, audience, published_at })
+
+    it('reads the entries meant for organizations, never the app’s nor a draft, with the console’s own cursor', async () => {
+        const seen = '2026-12-01T00:00:00.000Z'
+        // Read in the app after every entry here: the console keeps its own cursor.
+        Object.assign(world.rows('users').find(row => row.id === ADMIN)!, { signed_up_at: seen, changelog_seen_at: '2026-12-10T00:00:00.000Z', organization_changelog_seen_at: seen })
+        world.rows('changelog_entries').push(
+            entry('for-the-app', 'rerun', '2026-12-04T00:00:00.000Z'),
+            entry('for-agencies', 'white_label', '2026-12-03T00:00:00.000Z'),
+            entry('for-everyone', 'both', '2026-12-02T00:00:00.000Z'),
+            entry('a-draft', 'white_label', null),
+        )
+        signedIn(ADMIN)
+
+        const answer = await run('listOrganizationChangelogAction', [])
+
+        expect(answer).toMatchObject({ ok: true, seenAt: seen, side: 'console' })
+        expect((answer as unknown as { entries: { slug: string; unread: boolean }[] }).entries.map(({ slug, unread }) => [slug, unread])).toEqual([
+            ['for-agencies', true],
+            ['for-everyone', true],
+        ])
     })
 })
