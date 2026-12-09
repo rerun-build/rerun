@@ -1,6 +1,7 @@
 'use client'
 
 import { BASE_PLAN_CREDITS } from '@rerun/contracts'
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -14,7 +15,6 @@ import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, ZERO_QUANTITIES, machinePrice
 import { useErrorText } from '@/hooks/useErrorText'
 import { appInfo } from '@/lib/apps/catalog'
 import { APP_ADDON_KEYS, APP_SLUGS } from '@/lib/apps/types'
-import { CheckIcon } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
 
 import { IntervalToggle, PayFooter, SummaryRows, TermsConsent, UsdFlow, usd, type SummaryRow } from '../parts'
@@ -149,7 +149,7 @@ export function PlanPanel({ state, data, go, onDone }: PanelProps) {
                     <ul className="flex flex-col gap-2.5">
                         {INCLUDED.map(item => (
                             <li key={item} className="flex items-center gap-2.5 text-sm">
-                                <CheckIcon className="size-4 shrink-0 text-brand" />
+                                <GlassStatus size="sm" className="shrink-0" />
                                 {t(`included.${item}`, { credits: BASE_PLAN_CREDITS })}
                             </li>
                         ))}
