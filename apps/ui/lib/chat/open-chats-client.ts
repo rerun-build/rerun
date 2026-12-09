@@ -1,6 +1,5 @@
-import { isRefusedStatus, OpenChatsSync, parseOpenChatsMemo, type ChangeOpenChatsInput, type ChatDevice, type OpenChats, type OpenChatsMemo } from '@rerun/contracts'
+import { detectMobileOs, isRefusedStatus, OpenChatsSync, parseOpenChatsMemo, type ChangeOpenChatsInput, type ChatDevice, type OpenChats, type OpenChatsMemo } from '@rerun/contracts'
 
-import { detectMobileOs } from '@/lib/in-app-browser'
 import { randomUuid } from '@/lib/random-uuid'
 
 const DEVICE_KEY = 'rerun-chat-device'

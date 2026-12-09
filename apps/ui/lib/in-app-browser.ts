@@ -22,11 +22,3 @@ export function detectInAppBrowser(userAgent: string): InAppBrowser | null {
     if (/AppleWebKit/.test(userAgent) && !/Safari\//.test(userAgent)) return 'webview'
     return null
 }
-
-export type MobileOs = 'ios' | 'android'
-
-export function detectMobileOs(userAgent: string): MobileOs | null {
-    if (/Android/i.test(userAgent)) return 'android'
-    if (/iPhone|iPad|iPod/i.test(userAgent)) return 'ios'
-    return null
-}

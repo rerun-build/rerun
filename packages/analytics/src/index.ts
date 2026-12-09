@@ -91,8 +91,8 @@ export type HeroCta =
 
 export type AppDownloadPlatform = 'mac' | 'windows' | 'linux' | 'ios' | 'android'
 // Where the link sits: the top bar, a hero, a section's own button, the tiles of the download section
-// or of the /download page, the devices named under the workspace picture.
-export type AppDownloadPlacement = 'nav' | 'hero' | 'section' | 'tiles' | 'devices' | 'download_page'
+// or of the /download page, the devices named under the workspace picture, the web app's own dialog.
+export type AppDownloadPlacement = 'nav' | 'hero' | 'section' | 'tiles' | 'devices' | 'download_page' | 'web_app'
 
 // A paying customer, or a trial whose end charges a card.
 export type CancelFlowPhase = 'paid' | 'trial'
