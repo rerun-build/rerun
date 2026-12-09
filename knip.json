@@ -3,9 +3,9 @@
     "ignore": ["**/database.types.ts", "**/__fixtures__/**", "**/__snapshots__/**", "apps/mobile/api-contract/**"],
     "workspaces": {
         ".": {
-            "entry": ["scripts/*.mjs", "scripts/**/*.test.mjs"],
+            "entry": ["scripts/*.mjs", "scripts/**/*.test.mjs", "scripts/docs-media/scenes/*.mjs"],
             "project": ["scripts/**/*.{mjs,js,ts}"],
-            "ignoreDependencies": ["vitest"]
+            "ignoreDependencies": ["vitest", "jscpd", "@react-email/preview-server"]
         },
         "apps/ui": {
             "vitest": false,
@@ -16,11 +16,12 @@
                 "i18n/request.ts",
                 "scripts/**/*.{ts,mts}",
                 "test/**/*.{ts,tsx}",
-                "**/*.test.{ts,tsx}"
+                "**/*.test.{ts,tsx}",
+                "vitest.config.ts"
             ],
             "project": ["**/*.{ts,tsx,mts,mjs}"],
             "ignore": ["lib/hairline/*.js"],
-            "ignoreDependencies": ["aws4fetch", "modern-screenshot"]
+            "ignoreDependencies": ["aws4fetch", "modern-screenshot", "ssh2", "@types/ssh2", "tailwindcss", "tw-animate-css", "shadcn"]
         },
         "apps/engine": {
             "vitest": false,
@@ -48,10 +49,11 @@
                 "src/renderer/*.html",
                 "scripts/*.mjs",
                 "e2e/*.mjs",
-                "test/**/*.test.ts"
+                "test/**/*.test.ts",
+                "vitest.config.ts"
             ],
             "project": ["src/**/*.{ts,tsx}", "scripts/**/*.mjs", "e2e/**/*.mjs", "*.ts"],
-            "ignoreDependencies": ["@electron/fuses"]
+            "ignoreDependencies": ["@electron/fuses", "tailwindcss"]
         },
         "packages/contracts": {
             "entry": ["src/index.ts", "src/**/*.test.ts"],
@@ -62,6 +64,7 @@
             "project": ["**/*.{ts,tsx}"]
         },
         "packages/analytics": {
+            "entry": ["src/**/*.test.ts"],
             "project": ["src/**/*.ts"]
         },
         "packages/db": {
