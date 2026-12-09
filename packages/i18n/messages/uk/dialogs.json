@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "Відкрити центр керування",
             "askRerun": "{named, select, yes {Запитати {name} поза чатом} other {Запитати Chief of Staff поза чатом}}",
+            "askRerunAnywhere": "{named, select, yes {Запитати {name} звідусіль} other {Запитати Chief of Staff звідусіль}}",
             "holdToTalk": "{named, select, yes {Утримуйте, щоб говорити з {name}} other {Утримуйте, щоб говорити з Chief of Staff}}",
             "searchInPage": "Пошук на сторінці",
             "newConversation": "Нова розмова",

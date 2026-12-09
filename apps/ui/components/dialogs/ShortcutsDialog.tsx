@@ -9,7 +9,7 @@ import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useTranslations } from 'next-intl'
 
-type ShortcutAction = 'controlCenter' | 'askRerun' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
+type ShortcutAction = 'controlCenter' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
 type Shortcut = { keys: string[]; action: ShortcutAction }
 type ShortcutGroup = { title: 'general' | 'chat' | 'files' | 'board'; shortcuts: Shortcut[] }
 
@@ -20,6 +20,7 @@ function buildGroups(mod: string): ShortcutGroup[] {
             shortcuts: [
                 { keys: [mod, 'F'], action: 'controlCenter' },
                 { keys: [mod, 'K'], action: 'askRerun' },
+                { keys: [mod === '⌘' ? '⌃' : 'Ctrl', '×2'], action: 'askRerunAnywhere' },
                 { keys: ['Space'], action: 'holdToTalk' },
                 { keys: [mod, 'F', '×2'], action: 'searchInPage' },
             ],

@@ -748,6 +748,7 @@
         "actions": {
             "controlCenter": "Open the control center",
             "askRerun": "{named, select, yes {Ask {name}, outside a chat} other {Ask your Chief of Staff, outside a chat}}",
+            "askRerunAnywhere": "{named, select, yes {Ask {name}, from anywhere} other {Ask your Chief of Staff, from anywhere}}",
             "holdToTalk": "{named, select, yes {Hold to talk to {name}} other {Hold to talk to your Chief of Staff}}",
             "searchInPage": "Search in the page",
             "newConversation": "New conversation",

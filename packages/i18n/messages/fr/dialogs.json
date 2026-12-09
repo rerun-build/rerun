@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "Ouvrir le centre de contrôle",
             "askRerun": "{named, select, yes {Demander à {name}, hors d'un chat} other {Demander à votre Chief of Staff, hors d'un chat}}",
+            "askRerunAnywhere": "{named, select, yes {Demander à {name}, de n'importe où} other {Demander à votre Chief of Staff, de n'importe où}}",
             "holdToTalk": "{named, select, yes {Maintenir pour parler à {name}} other {Maintenir pour parler à votre Chief of Staff}}",
             "searchInPage": "Rechercher dans la page",
             "newConversation": "Nouvelle conversation",

@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "فتح مركز التحكم",
             "askRerun": "{named, select, yes {اسأل {name}، خارج الدردشة} other {اسأل Chief of Staff، خارج الدردشة}}",
+            "askRerunAnywhere": "{named, select, yes {اسأل {name}، من أي مكان} other {اسأل Chief of Staff، من أي مكان}}",
             "holdToTalk": "{named, select, yes {اضغط مطولًا للتحدث إلى {name}} other {اضغط مطولًا للتحدث إلى Chief of Staff}}",
             "searchInPage": "البحث في الصفحة",
             "newConversation": "محادثة جديدة",

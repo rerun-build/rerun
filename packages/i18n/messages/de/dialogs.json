@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "Kontrollzentrum öffnen",
             "askRerun": "{named, select, yes {{name} fragen, außerhalb eines Chats} other {Deinen Chief of Staff fragen, außerhalb eines Chats}}",
+            "askRerunAnywhere": "{named, select, yes {{name} fragen, von überall} other {Deinen Chief of Staff fragen, von überall}}",
             "holdToTalk": "{named, select, yes {Halten, um mit {name} zu sprechen} other {Halten, um mit deinem Chief of Staff zu sprechen}}",
             "searchInPage": "Auf der Seite suchen",
             "newConversation": "Neue Unterhaltung",

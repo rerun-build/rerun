@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "打开控制中心",
             "askRerun": "{named, select, yes {在聊天之外询问 {name}} other {在聊天之外询问您的 Chief of Staff}}",
+            "askRerunAnywhere": "{named, select, yes {随时随地询问 {name}} other {随时随地询问您的 Chief of Staff}}",
             "holdToTalk": "{named, select, yes {按住与 {name} 对话} other {按住与您的 Chief of Staff 对话}}",
             "searchInPage": "在页面中搜索",
             "newConversation": "新对话",

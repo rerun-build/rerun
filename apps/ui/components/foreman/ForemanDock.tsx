@@ -136,8 +136,8 @@ export function ForemanDock() {
     const voice = useForemanVoice(pillVisible && !working)
     const pillMode: ForemanDockPillMode = voice.status !== 'idle' ? { kind: 'voice', phase: voice.status, stream: voice.stream } : working ? { kind: 'ticker', label: dock.label } : { kind: 'field' }
 
-    // ⌘K. A request made while the column is open is the column's; one made while the control
-    // center covers the pill waits for it to come back.
+    // ⌘K, or Ctrl tapped twice. A request made while the column is open is the column's; one made
+    // while the control center covers the pill waits for it to come back.
     const inputRef = useRef<HTMLInputElement>(null)
     const focusRequest = useForemanStore(state => state.composerFocusRequest)
     const handledFocusRequest = useRef(focusRequest)

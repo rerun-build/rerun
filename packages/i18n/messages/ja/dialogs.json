@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "コントロールセンターを開く",
             "askRerun": "{named, select, yes {チャットの外から{name}に質問} other {チャットの外からChief of Staffに質問}}",
+            "askRerunAnywhere": "{named, select, yes {どこからでも{name}に質問} other {どこからでもChief of Staffに質問}}",
             "holdToTalk": "{named, select, yes {長押しで{name}に話しかける} other {長押しでChief of Staffに話しかける}}",
             "searchInPage": "ページ内を検索",
             "newConversation": "新しい会話",

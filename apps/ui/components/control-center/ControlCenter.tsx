@@ -12,6 +12,7 @@ import { buildControlCommands, type ControlCommand, type ControlCommandId } from
 import { useSupport } from '@/components/brand/useSupport'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { parseQuery, searchItems } from '@/lib/control-center/search'
+import { doubleControlKey } from '@/lib/double-control'
 import { searchHitAllowed } from '@/lib/workspace/feature-tools'
 import { MACHINE_SOURCES, SEARCH_FILTERS, splitPath, stillSearching, type SearchFilter, type SearchSource } from '@/lib/control-center/global-search'
 import { BellIcon, BoxIcon, BrainIcon, CirclePlusIcon, CreditCardIcon, FileTextIcon, FocusCenterIcon, FolderIcon, GridIcon, HeadsetIcon, KeyboardIcon, KeyIcon, LayersIcon, LockKeyholeIcon, MegaphoneIcon, MessageCircle, MessageCircleQuestionIcon, MonitorIcon, MoonIcon, SettingsIcon, SunIcon, TableIcon, UserRoundIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
@@ -37,7 +38,7 @@ import { ControlCenterView } from './ControlCenterView'
 import type { ControlRow, ControlSection, SourceChip } from './types'
 import { useConversationSearch } from './useConversationSearch'
 import { useWorkspaceSearch } from './useWorkspaceSearch'
-import { FOREMAN_AGENT_ID, type WorkspaceSearchHit } from '@rerun/contracts'
+import { createDoubleTapDetector, FOREMAN_AGENT_ID, type WorkspaceSearchHit } from '@rerun/contracts'
 import { shortRelativeTime } from '@rerun/ui/time'
 import { openForemanConversation } from '@/lib/notifications/open-inbox-item'
 import { isApplePlatform } from '@/lib/platform'
@@ -155,8 +156,27 @@ export function ControlCenter() {
     // Without an assistant to write to (a phone, the onboarding) it toggles the center as ⌘F does.
     // The chats of closed panels stay mounted and listen for ⌘K on the document, hence the
     // stopPropagation.
+    // Ctrl tapped twice (⌃ on a Mac too) goes to the same place as ⌘K, from anywhere: alone, Ctrl
+    // means nothing else. Not while a shortcut field of the desktop settings records one.
     useEffect(() => {
         if (!available) return
+        const goToChiefOfStaff = () => {
+            const center = useControlCenterStore.getState()
+            const foreman = useForemanStore.getState()
+            if (foreman.pillAvailable || (selectForemanOpen(foreman) && foreman.funnel === 'companion')) {
+                if (center.open) center.setOpen(false)
+                foreman.requestComposerFocus()
+                return
+            }
+            center.setOpen(!center.open)
+        }
+        const detectDoubleControl = createDoubleTapDetector()
+        const onControl = (event: KeyboardEvent) => {
+            const key = doubleControlKey(event)
+            if (key && detectDoubleControl(key) && !document.querySelector('[data-shortcut-recording]')) goToChiefOfStaff()
+        }
+        // Ctrl+click and Ctrl+wheel use Ctrl too: the taps around them are no double Ctrl.
+        const onPointer = () => detectDoubleControl('other')
         const onKey = (event: KeyboardEvent) => {
             // Chrome autofill fires keydown events without a key.
             const key = event.key?.toLowerCase()
@@ -168,13 +188,7 @@ export function ControlCenter() {
                 if (!center.open && (useBoardStore.getState().selectedAgentId || document.querySelector('[data-brain-workspace]'))) return
                 event.preventDefault()
                 event.stopPropagation()
-                const foreman = useForemanStore.getState()
-                if (foreman.pillAvailable || (selectForemanOpen(foreman) && foreman.funnel === 'companion')) {
-                    if (center.open) center.setOpen(false)
-                    foreman.requestComposerFocus()
-                    return
-                }
-                center.setOpen(!center.open)
+                goToChiefOfStaff()
                 return
             }
             if (center.open) {
@@ -185,7 +199,17 @@ export function ControlCenter() {
             center.setOpen(true)
         }
         window.addEventListener('keydown', onKey, true)
-        return () => window.removeEventListener('keydown', onKey, true)
+        window.addEventListener('keydown', onControl, true)
+        window.addEventListener('keyup', onControl, true)
+        window.addEventListener('pointerdown', onPointer, true)
+        window.addEventListener('wheel', onPointer, { capture: true, passive: true })
+        return () => {
+            window.removeEventListener('keydown', onKey, true)
+            window.removeEventListener('keydown', onControl, true)
+            window.removeEventListener('keyup', onControl, true)
+            window.removeEventListener('pointerdown', onPointer, true)
+            window.removeEventListener('wheel', onPointer, true)
+        }
     }, [available])
 
     useEffect(() => {

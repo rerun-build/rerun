@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "Controlecentrum openen",
             "askRerun": "{named, select, yes {{name} iets vragen, buiten een chat} other {Je Chief of Staff iets vragen, buiten een chat}}",
+            "askRerunAnywhere": "{named, select, yes {{name} iets vragen, waar je ook bent} other {Je Chief of Staff iets vragen, waar je ook bent}}",
             "holdToTalk": "{named, select, yes {Ingedrukt houden om met {name} te praten} other {Ingedrukt houden om met je Chief of Staff te praten}}",
             "searchInPage": "Zoeken op de pagina",
             "newConversation": "Nieuw gesprek",

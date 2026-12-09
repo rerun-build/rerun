@@ -656,6 +656,7 @@
         "actions": {
             "controlCenter": "לפתוח את מרכז הבקרה",
             "askRerun": "{named, select, yes {לשאול את {name}, מחוץ לצ׳אט} other {לשאול את ה-Chief of Staff שלך, מחוץ לצ׳אט}}",
+            "askRerunAnywhere": "{named, select, yes {לשאול את {name}, מכל מקום} other {לשאול את ה-Chief of Staff שלך, מכל מקום}}",
             "holdToTalk": "{named, select, yes {ללחוץ ממושכות כדי לדבר עם {name}} other {ללחוץ ממושכות כדי לדבר עם ה-Chief of Staff שלך}}",
             "searchInPage": "לחפש בדף",
             "newConversation": "שיחה חדשה",
