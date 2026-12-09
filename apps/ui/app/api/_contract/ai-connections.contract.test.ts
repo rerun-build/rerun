@@ -1,4 +1,4 @@
-import { aiConnectionsViewSchema, mobileApi, RERUN_MODELS, OPENCODE_DEFAULT_MODEL, type HubEndpoint } from '@rerun/contracts'
+import { aiConnectionsViewSchema, mobileApi, MODEL_PINS_MAX, RERUN_MODELS, OPENCODE_DEFAULT_MODEL, type HubEndpoint } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
@@ -81,10 +81,13 @@ const custom = boxConnection({ id: 'cnx-custom', name: 'Ollama', provider: 'cust
 
 const enginePool: Rows<'engine_pool'> = [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'key', provider_server_id: 'srv-1', claimed_by_workspace_id: 7 }]
 const workspace: Rows<'workspaces'>[number] = { id: 7, name: 'Atelier Nord', plan: 'pro', subscription_status: 'active', boxes_archived_at: null }
+// Ada keeps the Rerun model at the top of her pickers; a pin of a connection gone since stays saved.
+const ADA_PINS = [{ connectionId: 'rerun', model: RERUN_MODELS.balanced }, { connectionId: 'cnx-gone', model: 'gpt-5' }]
+const members: Rows<'workspace_members'> = [{ workspace_id: 7, user_id: 'user-ada', role: 'admin', pinned_models: ADA_PINS }]
 
-function openDatabase(overrides: { engine_pool?: Rows<'engine_pool'>; workspaces?: Rows<'workspaces'> } = {}, ctx: Partial<WorkspaceContext> = {}) {
+function openDatabase(overrides: { engine_pool?: Rows<'engine_pool'>; workspaces?: Rows<'workspaces'>; workspace_members?: Rows<'workspace_members'> } = {}, ctx: Partial<WorkspaceContext> = {}) {
     forgetMachine(7)
-    const db = fakeSupabase(tableResolver({ engine_pool: enginePool, workspaces: [workspace], users: [], ...overrides }))
+    const db = fakeSupabase(tableResolver({ engine_pool: enginePool, workspaces: [workspace], users: [], workspace_members: members, ...overrides }))
     state.db = db
     state.ctx = contractContext(db, { workspace: PRO_WORKSPACE, ...ctx })
 }
@@ -248,6 +251,32 @@ describe('the AI providers of the mobile app', () => {
         expect(engine.setBoxDefault).toHaveBeenLastCalledWith(expect.anything(), { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' })
         await expectContract(mobileApi.setWorkspaceDefaultModel, await callRoute(PUT, mobileApi.setWorkspaceDefaultModel, { body: { connectionId: null, model: null } }))
         expect(engine.setBoxDefault).toHaveBeenLastCalledWith(expect.anything(), null)
+    })
+
+    it('pins a model at the top for the caller alone, after the ones already pinned, without touching the machine', async () => {
+        const { PUT } = await import('@/app/api/v1/ai-connections/pins/route')
+        const answer = await expectContract(mobileApi.setModelPin, await callRoute(PUT, mobileApi.setModelPin, { body: { connectionId: 'cnx-oc', model: OPENCODE_DEFAULT_MODEL, pinned: true } }))
+        const pins = [...ADA_PINS, { connectionId: 'cnx-oc', model: OPENCODE_DEFAULT_MODEL }]
+        expect(answer).toEqual({ pins })
+        expect(state.db!.writes('workspace_members')).toEqual([expect.objectContaining({ method: 'update', payload: { pinned_models: pins }, filters: expect.arrayContaining([expect.objectContaining({ method: 'eq', args: ['user_id', 'user-ada'] })]) })])
+        expect(engine.setBoxDefault).not.toHaveBeenCalled()
+        expect(engine.patchConnection).not.toHaveBeenCalled()
+    })
+
+    it('refuses a pin past the limit, says how many fit and writes nothing', async () => {
+        const full = Array.from({ length: MODEL_PINS_MAX }, (_, index) => ({ connectionId: 'cnx-oc', model: `model-${index}` }))
+        openDatabase({ workspace_members: [{ workspace_id: 7, user_id: 'user-ada', role: 'admin', pinned_models: full }] })
+        const { PUT } = await import('@/app/api/v1/ai-connections/pins/route')
+        const res = await callRoute(PUT, mobileApi.setModelPin, { body: { connectionId: 'rerun', model: RERUN_MODELS.balanced, pinned: true } })
+        expect(res.status).toBe(422)
+        expect(await res.json()).toMatchObject({ code: 'modelPinsFull', params: { max: MODEL_PINS_MAX } })
+        expect(state.db!.writes('workspace_members')).toEqual([])
+    })
+
+    it('unpins a model', async () => {
+        const { PUT } = await import('@/app/api/v1/ai-connections/pins/route')
+        const answer = await expectContract(mobileApi.setModelPin, await callRoute(PUT, mobileApi.setModelPin, { body: { ...ADA_PINS[0], pinned: false } }))
+        expect(answer).toEqual({ pins: [ADA_PINS[1]] })
     })
 })
 

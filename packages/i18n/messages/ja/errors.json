@@ -236,6 +236,8 @@
     "endpointUnreachable": "このエンドポイントに接続できませんでした",
     "setDefaultModelFailed": "ワークスペースのデフォルトモデルを設定できませんでした",
     "setBackupModelsFailed": "バックアップモデルを保存できませんでした",
+    "setModelPinFailed": "モデルをピン留めできませんでした",
+    "modelPinsFull": "固定できるモデルは最大 {max} 個です。先にどれかの固定を解除してください。",
     "trialToConnectClaude": "自分のClaudeプランまたはAPIキーを接続するには、無料トライアルを開始してください。",
     "createConnectionFailed": "接続を作成できませんでした",
     "updateConnectionFailed": "接続を更新できませんでした",

@@ -4044,6 +4044,24 @@
                                             ],
                                             "type": "object"
                                         },
+                                        "pinnedToTop": {
+                                            "items": {
+                                                "properties": {
+                                                    "connectionId": {
+                                                        "type": "string"
+                                                    },
+                                                    "model": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "connectionId",
+                                                    "model"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
                                         "resolved": {
                                             "nullable": true,
                                             "properties": {
@@ -6954,6 +6972,83 @@
                     }
                 },
                 "x-mobile-api": "startGrokSignIn"
+            }
+        },
+        "/api/v1/ai-connections/pins": {
+            "put": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "connectionId": {
+                                        "type": "string"
+                                    },
+                                    "model": {
+                                        "type": "string"
+                                    },
+                                    "pinned": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "connectionId",
+                                    "model",
+                                    "pinned"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "pins": {
+                                            "items": {
+                                                "properties": {
+                                                    "connectionId": {
+                                                        "type": "string"
+                                                    },
+                                                    "model": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "connectionId",
+                                                    "model"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "pins"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setModelPin"
             }
         },
         "/api/v1/ai-connections/{id}": {

@@ -236,6 +236,8 @@
     "endpointUnreachable": "Не вдалося звʼязатися з цим ендпоінтом",
     "setDefaultModelFailed": "Не вдалося задати модель робочого простору за замовчуванням",
     "setBackupModelsFailed": "Не вдалося зберегти резервні моделі",
+    "setModelPinFailed": "Не вдалося закріпити модель",
+    "modelPinsFull": "Можна закріпити до {max} моделей. Спочатку відкріпіть одну.",
     "trialToConnectClaude": "Почніть безкоштовний пробний період, щоб підключити власний план Claude або API-ключ.",
     "createConnectionFailed": "Не вдалося створити зʼєднання",
     "updateConnectionFailed": "Не вдалося оновити зʼєднання",

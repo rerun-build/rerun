@@ -236,6 +236,8 @@
     "endpointUnreachable": "Không thể kết nối tới endpoint này",
     "setDefaultModelFailed": "Không thể đặt model mặc định của workspace",
     "setBackupModelsFailed": "Không thể lưu các model dự phòng",
+    "setModelPinFailed": "Không thể ghim mô hình",
+    "modelPinsFull": "Bạn có thể ghim tối đa {max} mô hình. Hãy bỏ ghim một mô hình trước.",
     "trialToConnectClaude": "Hãy bắt đầu dùng thử miễn phí để kết nối gói Claude hoặc khóa API của riêng bạn.",
     "createConnectionFailed": "Không thể tạo kết nối",
     "updateConnectionFailed": "Không thể cập nhật kết nối",

@@ -236,6 +236,8 @@
     "endpointUnreachable": "Bu uç noktaya ulaşılamadı",
     "setDefaultModelFailed": "Çalışma alanının varsayılan modeli ayarlanamadı",
     "setBackupModelsFailed": "Yedek modeller kaydedilemedi",
+    "setModelPinFailed": "Model sabitlenemedi",
+    "modelPinsFull": "En fazla {max} model sabitleyebilirsiniz. Önce birinin sabitlemesini kaldırın.",
     "trialToConnectClaude": "Kendi Claude planınızı veya API anahtarınızı bağlamak için ücretsiz denemenizi başlatın.",
     "createConnectionFailed": "Bağlantı oluşturulamadı",
     "updateConnectionFailed": "Bağlantı güncellenemedi",

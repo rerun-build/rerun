@@ -236,6 +236,8 @@
     "endpointUnreachable": "Acest endpoint nu a putut fi accesat",
     "setDefaultModelFailed": "Modelul implicit al spațiului de lucru nu a putut fi setat",
     "setBackupModelsFailed": "Modelele de rezervă nu au putut fi salvate",
+    "setModelPinFailed": "Modelul nu a putut fi fixat",
+    "modelPinsFull": "Poți fixa până la {max} modele. Anulează mai întâi fixarea unuia.",
     "trialToConnectClaude": "Începeți perioada de probă gratuită pentru a vă conecta propriul abonament Claude sau propria cheie API.",
     "createConnectionFailed": "Conexiunea nu a putut fi creată",
     "updateConnectionFailed": "Conexiunea nu a putut fi actualizată",

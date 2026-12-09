@@ -118,6 +118,7 @@ function database(): FakeSupabase {
         notifications,
         space_members: [],
         users: [{ id: 'user-ada', locale: null }] satisfies Rows<'users'>,
+        workspace_members: [{ workspace_id: 7, user_id: 'user-ada', role: 'admin', pinned_models: [{ connectionId: 'rerun', model: 'rerun-fast' }, { connectionId: 'cnx-gone', model: 'gpt-5' }] }] satisfies Rows<'workspace_members'>,
         services: [{ slug: 'hubspot', name: 'HubSpot', icon: 'https://cdn.rerun.build/services/hubspot.svg', category: 'crm', enabled: true }] satisfies Rows<'services'>,
         engine_pool: [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'box-key', provider_server_id: 'srv-1', host_id: 'host-01', box_index: 3, claimed_by_workspace_id: 7 }] satisfies Rows<'engine_pool'>,
         workspaces: [workspace(10)],
@@ -367,6 +368,14 @@ describe('a coworker in the mobile app', () => {
             expect(await backups()).toEqual({ own: false, chain: [], rerunCredit: false })
             vi.mocked(engine.getAgent).mockResolvedValueOnce({ ...scoutDetail, config: { ...scoutDetail.config, backups: [{ connectionId: 'cnx-oc', model: 'go/deepseek-v4-pro' }] } })
             expect(await backups()).toEqual({ own: true, chain: [{ connectionId: 'cnx-oc', model: 'go/deepseek-v4-pro' }], rerunCredit: false })
+        })
+
+        it('says which models the caller keeps at the top of the picker, a pin of a connection gone since included', async () => {
+            const { GET } = await import('@/app/api/v1/agents/[id]/models/route')
+            const models = (await expectContract(mobileApi.getAgentModels, await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: CURRENT_IOS }))) as z.infer<typeof agentModelsSchema>
+            expect(models.pinnedToTop).toEqual([{ connectionId: 'rerun', model: 'rerun-fast' }, { connectionId: 'cnx-gone', model: 'gpt-5' }])
+            const res = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
+            expect(shippedIosAgentModelsSchema.safeParse(await res.json()).success).toBe(true)
         })
 
         it('shows how much of each subscription and of the Rerun credit of the month is used, and when it resets', async () => {

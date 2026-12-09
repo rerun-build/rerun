@@ -369,8 +369,42 @@ export const agentModelsSchema = z.object({
     // Where its runs move, in order, once their subscription is out: its own chain, or the workspace's
     // it follows; then the Rerun credit when the workspace switched it on. Absent from an older hub.
     backups: z.object({ own: z.boolean(), chain: z.array(modelChoiceSchema), rerunCredit: z.boolean() }).optional(),
+    // The models the caller pinned at the top of every picker of the workspace, in pinning order. Not
+    // to be confused with `pinned`, the model set on the coworker.
+    pinnedToTop: z.array(modelChoiceSchema).optional(),
 })
 export type AgentModels = z.infer<typeof agentModelsSchema>
+
+// Each member keeps their own pins in a workspace, whatever the connection's provider.
+export const MODEL_PINS_MAX = 20
+
+export const modelPinInputSchema = modelChoiceSchema.extend({ pinned: z.boolean() })
+export type ModelPinInput = z.infer<typeof modelPinInputSchema>
+
+export const modelPinsSchema = z.object({ pins: z.array(modelChoiceSchema) })
+
+export const sameModelChoice = (a: ModelChoice, b: ModelChoice) => a.connectionId === b.connectionId && a.model === b.model
+
+// What the column holds, read leniently: an entry this version cannot read is dropped, a pin repeated
+// is kept once.
+export function normalizeModelPins(raw: unknown): ModelChoice[] {
+    if (!Array.isArray(raw)) return []
+    const pins: ModelChoice[] = []
+    for (const item of raw) {
+        const parsed = modelChoiceSchema.safeParse(item)
+        if (parsed.success && !pins.some(pin => sameModelChoice(pin, parsed.data))) pins.push({ connectionId: parsed.data.connectionId, model: parsed.data.model })
+    }
+    return pins.slice(0, MODEL_PINS_MAX)
+}
+
+// A new pin goes last, so the section reads in the order the models were pinned. Past the limit the
+// list stays as it was.
+export function withModelPin(pins: readonly ModelChoice[], { pinned, ...choice }: ModelPinInput): ModelChoice[] {
+    const others = pins.filter(pin => !sameModelChoice(pin, choice))
+    if (!pinned) return others
+    if (others.length !== pins.length) return [...pins]
+    return pins.length >= MODEL_PINS_MAX ? [...pins] : [...pins, choice]
+}
 
 // A pin, or both null to follow the box again.
 export const setAgentModelSchema = z.union([pinnedModelSchema, z.object({ connectionId: z.null(), model: z.null() })])

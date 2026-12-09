@@ -4722,6 +4722,7 @@ export type Database = {
           box_scope: string
           created_at: string
           organization_staff: boolean
+          pinned_models: Json
           role: Database["public"]["Enums"]["workspace_role"]
           run_alerts: Json
           user_id: string
@@ -4731,6 +4732,7 @@ export type Database = {
           box_scope?: string
           created_at?: string
           organization_staff?: boolean
+          pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
           run_alerts?: Json
           user_id: string
@@ -4740,6 +4742,7 @@ export type Database = {
           box_scope?: string
           created_at?: string
           organization_staff?: boolean
+          pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
           run_alerts?: Json
           user_id?: string

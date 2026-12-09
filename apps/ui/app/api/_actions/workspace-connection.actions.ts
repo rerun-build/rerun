@@ -1,6 +1,6 @@
 'use server'
 
-import { requireAdminContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { requireAdminContext, requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
 import {
     claudeKeysFromCode,
     codexKeysWhenApproved,
@@ -21,11 +21,12 @@ import {
     type AiConnectionsList,
 } from '@/app/api/_services/ai-connection.service'
 import { NoPlanError } from '@/app/api/_services/capacity.service'
+import { readModelPins, setModelPin } from '@/app/api/_services/model-pins.service'
 import type { ClaudeOAuthStart } from '@/lib/engine/claude-oauth'
 import type { CodexDeviceAuthStart } from '@/lib/engine/codex-oauth'
 import { mintGrokSignIn, openGrokSignIn } from '@/lib/engine/sign-in-ticket'
 import type { BoxBackupModels, BoxConnection, BoxConnectionUsage, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
-import { NO_BOX_BACKUPS, customProbeInputSchema, grokSignInPollInputSchema, type CustomProbeInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
+import { NO_BOX_BACKUPS, customProbeInputSchema, grokSignInPollInputSchema, modelPinInputSchema, type CustomProbeInput, type ModelChoice, type ModelPinInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
@@ -93,6 +94,28 @@ export async function setDefaultModelAction(pick: BoxDefault | null): Promise<Re
         return { success: true }
     } catch (err) {
         return refused(err, 'setDefaultModelFailed')
+    }
+}
+
+// The models the person signed in keeps at the top of every picker of this workspace.
+export async function loadModelPinsAction(): Promise<ModelChoice[] | null> {
+    try {
+        const ctx = await requireWorkspaceContext()
+        return await readModelPins(ctx.supabase, { workspaceId: ctx.workspace.id, userId: ctx.userId })
+    } catch {
+        return null
+    }
+}
+
+// Anyone pins for themselves, even on a coworker whose model they may not change.
+export async function toggleModelPinAction(input: ModelPinInput): Promise<{ success: true; pins: ModelChoice[] } | Refusal> {
+    const parsed = modelPinInputSchema.safeParse(input)
+    if (!parsed.success) return { success: false, ...refusal('setModelPinFailed') }
+    try {
+        const ctx = await requireWorkspaceContext()
+        return { success: true, pins: await setModelPin(ctx.supabase, { workspaceId: ctx.workspace.id, userId: ctx.userId }, parsed.data) }
+    } catch (err) {
+        return refused(err, 'setModelPinFailed')
     }
 }
 

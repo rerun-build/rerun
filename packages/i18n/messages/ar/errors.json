@@ -236,6 +236,8 @@
     "endpointUnreachable": "تعذّر الوصول إلى نقطة النهاية هذه",
     "setDefaultModelFailed": "تعذّر تعيين النموذج الافتراضي لمساحة العمل",
     "setBackupModelsFailed": "تعذّر حفظ النماذج الاحتياطية",
+    "setModelPinFailed": "تعذّر تثبيت النموذج",
+    "modelPinsFull": "يمكنك تثبيت ما يصل إلى {max} نماذج. ألغِ تثبيت أحدها أولًا.",
     "trialToConnectClaude": "ابدأ تجربتك المجانية لربط خطة Claude أو مفتاح API الخاص بك.",
     "createConnectionFailed": "تعذّر إنشاء الاتصال",
     "updateConnectionFailed": "تعذّر تحديث الاتصال",

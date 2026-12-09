@@ -1,11 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
+import { NO_BOX_BACKUPS } from '@rerun/contracts'
 
 const mocks = vi.hoisted(() => ({ getAgent: vi.fn(), listConnections: vi.fn(), patchAgent: vi.fn(), resolveRunTarget: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveRunTarget: mocks.resolveRunTarget }))
 vi.mock('@/lib/engine/client', () => ({ getAgent: mocks.getAgent, listConnections: mocks.listConnections, patchAgent: mocks.patchAgent }))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
+const readModelPins = vi.hoisted(() => vi.fn())
+vi.mock('@/app/api/_services/model-pins.service', () => ({ readModelPins }))
 // A workspace no organization runs: every Rerun model is offered.
 vi.mock('@/ee/services/organization-workspace-models.service', () => ({ assertModelOffered: vi.fn(async () => {}), runsOnOrganizationKey: vi.fn(async () => false), withOrganizationCatalog: async (list: unknown) => list }))
 // Rerun Cloud's credit, whatever the build resolves @rerun/cloud/billing to.
@@ -25,7 +28,8 @@ describe('agent models', () => {
     beforeEach(() => {
         Object.values(mocks).forEach(mock => mock.mockReset())
         mocks.resolveRunTarget.mockResolvedValue({ conn: { host: 'box' }, engineAgentId: 'eng-1' })
-        mocks.listConnections.mockResolvedValue({ connections: [connection({}), connection({ id: 'rerun', name: 'Rerun', provider: 'openrouter', models: ['rerun-fast', 'rerun-max'] }), connection({ id: 'gone', connected: false })], default: null })
+        readModelPins.mockReset().mockResolvedValue([])
+        mocks.listConnections.mockResolvedValue({ connections: [connection({}), connection({ id: 'rerun', name: 'Rerun', provider: 'openrouter', models: ['rerun-fast', 'rerun-max'] }), connection({ id: 'gone', connected: false })], default: null, backups: NO_BOX_BACKUPS })
         mocks.getAgent.mockResolvedValue({ config: { connectionId: 'claude', model: 'claude-opus-5-5' }, resolvedConnectionId: 'claude', resolvedModel: 'claude-opus-5-5' })
     })
 
@@ -35,6 +39,19 @@ describe('agent models', () => {
         expect(models.pinned).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5', effort: null })
         expect(models.resolved).toEqual({ connectionId: 'claude', model: 'claude-opus-5-5' })
         expect(models.boxDefault).toEqual({ connectionId: 'rerun', model: models.groups[0].defaultModel })
+    })
+
+    it("answers the caller's own pins, read for that member of the workspace", async () => {
+        readModelPins.mockResolvedValue([{ connectionId: 'claude', model: 'claude-opus-5-5' }])
+        expect((await readAgentModels(ctx, 'a1')).pinnedToTop).toEqual([{ connectionId: 'claude', model: 'claude-opus-5-5' }])
+        expect(readModelPins).toHaveBeenCalledWith(undefined, { workspaceId: 7, userId: 'u1' })
+    })
+
+    it('still answers the picker, with no pins, when they cannot be read', async () => {
+        readModelPins.mockRejectedValue(new Error('column "pinned_models" does not exist'))
+        const models = await readAgentModels(ctx, 'a1')
+        expect(models.pinnedToTop).toEqual([])
+        expect(models.groups.length).toBeGreaterThan(0)
     })
 
     // A build in the stores greys a locked row and keeps it from being picked (RER-498).

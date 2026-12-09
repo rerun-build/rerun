@@ -2,6 +2,7 @@ import 'server-only'
 import { actorFromContext, type AccessLevel } from '@/app/api/_auth/access'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { resolveRunTarget } from '@/app/api/_services/chat.service'
+import { readModelPins } from '@/app/api/_services/model-pins.service'
 import { ApiError } from '@/lib/api-error'
 import { getBrand } from '@/lib/brand/server'
 import { refusal } from '@/lib/i18n/action-error'
@@ -27,14 +28,16 @@ const pinnedOf = (connectionId: string | null | undefined, model: string | null 
 }
 
 // The app's model picker for one coworker: the same groups as the web picker, with what the coworker
-// pinned and what it runs today.
+// pinned, what it runs today and the models the caller keeps at the top.
 export async function readAgentModels(ctx: WorkspaceContext, agentId: string): Promise<AgentModels> {
     const { conn, engineAgentId } = await targetOf(ctx, agentId, 'use')
     const brand = await getBrand()
-    const [detail, list, { locale, t }] = await Promise.all([
+    const [detail, list, { locale, t }, pinnedToTop] = await Promise.all([
         engineGetAgent(conn, engineAgentId),
         listConnections(conn).then(list => withOrganizationCatalog(list, ctx.workspace.id)),
         recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id).then(async locale => ({ locale, t: await translatorFor(locale, 'connections', brand.name) })),
+        // The pins only order the list: without them the picker still answers.
+        readModelPins(ctx.supabase, { workspaceId: ctx.workspace.id, userId: ctx.userId }).catch(() => []),
     ])
     const groups = connectionGroups(brandConnections(list, brand).connections, t, brand.name)
     const credit = rerunCreditOf(ctx.workspace, { modelsOnOrganizationKey: await runsOnOrganizationKey(ctx.workspace) })
@@ -52,6 +55,7 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         resolved: choiceOf(detail.resolvedConnectionId, detail.resolvedModel),
         boxDefault: boxDefaultPick(list.default, groups),
         backups: { own: detail.config.backups !== null, chain: detail.config.backups ?? list.backups.backups, rerunCredit: list.backups.rerunCreditLastResort },
+        pinnedToTop,
     }
 }
 

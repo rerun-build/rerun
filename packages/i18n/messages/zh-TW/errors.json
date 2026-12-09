@@ -236,6 +236,8 @@
     "endpointUnreachable": "無法連線至此端點",
     "setDefaultModelFailed": "無法設定工作區的預設模型",
     "setBackupModelsFailed": "無法儲存備用模型",
+    "setModelPinFailed": "無法釘選此模型",
+    "modelPinsFull": "最多可釘選 {max} 個模型。請先取消釘選一個。",
     "trialToConnectClaude": "開始免費試用，即可連結您自己的 Claude 方案或 API 金鑰。",
     "createConnectionFailed": "無法建立連線",
     "updateConnectionFailed": "無法更新連線",

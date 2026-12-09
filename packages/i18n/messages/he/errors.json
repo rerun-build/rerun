@@ -236,6 +236,8 @@
     "endpointUnreachable": "לא ניתן היה להגיע לנקודת הקצה הזו",
     "setDefaultModelFailed": "הגדרת מודל ברירת המחדל של סביבת העבודה נכשלה",
     "setBackupModelsFailed": "שמירת מודלי הגיבוי נכשלה",
+    "setModelPinFailed": "לא ניתן להצמיד את המודל",
+    "modelPinsFull": "אפשר להצמיד עד {max} מודלים. בטלו קודם הצמדה של אחד מהם.",
     "trialToConnectClaude": "יש להתחיל את תקופת הניסיון החינמית כדי לחבר מינוי Claude או מפתח API משלך.",
     "createConnectionFailed": "יצירת החיבור נכשלה",
     "updateConnectionFailed": "עדכון החיבור נכשל",
