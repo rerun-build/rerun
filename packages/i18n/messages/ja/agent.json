@@ -407,6 +407,14 @@
             "label": "確認なしで支払う",
             "description": "費用の承認を省略し、あなたが不在の間もスケジュール実行や委任されたタスクが有料データを使えるようにします。"
         },
+        "keepConsentBanners": {
+            "label": "Cookie バナーを残す",
+            "description": "同意バナーをページに残し、何も承諾しません。初めての訪問者と同じようにサイトを確認できます。"
+        },
+        "freshSession": {
+            "label": "毎回 Cookie なしで訪問する",
+            "description": "ブラウザが保存している Cookie とログインを使わずに各ページを開きます。保存済みのものはそのまま残ります。"
+        },
         "allowedSites": {
             "title": "許可するサイト",
             "subdomains": "サブドメインも含まれます。Enterキーで追加します。",

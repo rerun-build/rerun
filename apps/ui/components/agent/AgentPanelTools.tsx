@@ -3,7 +3,7 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { BrowserAllowedSites } from '@/components/agent/BrowserAllowedSites'
 import { getAgentDetailAction, listAgentToolsAction, updateAgentConfigAction } from '@/app/api/_actions/agent.actions'
-import { getBrowserAllowedSitesSupportAction, updateBrowserAllowedSitesAction } from '@/app/api/_actions/browser-sites.actions'
+import { getBrowserSettingsSupportAction, updateBrowserAllowedSitesAction, updateBrowserSettingAction, type BrowserSetting, type BrowserSettingsSupport } from '@/app/api/_actions/browser-sites.actions'
 import { Icon } from '@/components/ui/icon'
 import { Switch } from '@/components/ui/switch'
 import { Tooltip, TooltipContent, TooltipDisabledReason, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -77,6 +77,36 @@ function useCapabilityMeta(): Record<string, CapabilityMeta> {
     )
 }
 
+type SettingSwitchProps = {
+    label: string
+    description: string
+    checked: boolean
+    pending: boolean
+    disabled: boolean
+    disabledReason?: string
+    onCheckedChange: (value: boolean) => void
+}
+
+function SettingSwitch({ label, description, checked, pending, disabled, disabledReason, onCheckedChange }: SettingSwitchProps) {
+    return (
+        <label className="flex items-center gap-2 py-1.5 px-1 rounded-md hover:bg-accent/40 transition-colors cursor-pointer">
+            <span className="flex-1 min-w-0">
+                <span className="text-sm block truncate">{label}</span>
+                <span className="text-xs text-muted-foreground block">{description}</span>
+            </span>
+            {pending ? (
+                <Loader2Icon className="size-3.5 animate-spin text-muted-foreground shrink-0" />
+            ) : (
+                <TooltipDisabledReason reason={disabledReason} className="shrink-0">
+                    <Switch checked={checked} disabled={disabled} onCheckedChange={onCheckedChange} className="shrink-0" />
+                </TooltipDisabledReason>
+            )}
+        </label>
+    )
+}
+
+const NO_BROWSER_SETTINGS: BrowserSettingsSupport = { allowedSites: false, keepConsentBanners: false, freshSession: false }
+
 function capitalize(value: string): string {
     return value.charAt(0).toUpperCase() + value.slice(1)
 }
@@ -94,7 +124,9 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     const [selfImprovement, setSelfImprovement] = useState<EngineSelfImprovement | null>(null)
     const [paidDataAlwaysAllow, setPaidDataAlwaysAllow] = useState(false)
     const [allowedSites, setAllowedSites] = useState<string[]>([])
-    const [allowedSitesSupported, setAllowedSitesSupported] = useState(false)
+    const [keepConsentBanners, setKeepConsentBanners] = useState(false)
+    const [freshSession, setFreshSession] = useState(false)
+    const [browserSupport, setBrowserSupport] = useState<BrowserSettingsSupport>(NO_BROWSER_SETTINGS)
     const [loading, setLoading] = useState(true)
     const [pending, setPending] = useState<Set<string>>(new Set())
     const [error, setError] = useState<string | null>(null)
@@ -108,8 +140,8 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
     useEffect(() => {
         setLoading(true)
         setError(null)
-        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserAllowedSitesSupportAction(agentId)])
-            .then(([tools, detail, sitesSupported]) => {
+        Promise.all([listAgentToolsAction(agentId), getAgentDetailAction(agentId), getBrowserSettingsSupportAction(agentId)])
+            .then(([tools, detail, support]) => {
                 if (tools.length === 0 || !detail) {
                     setError(t('unreachable'))
                     return
@@ -118,7 +150,9 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                 setSelfImprovement(detail.config.selfImprovement)
                 setPaidDataAlwaysAllow(detail.config.paidDataAlwaysAllow)
                 setAllowedSites(detail.config.browserAllowedSites)
-                setAllowedSitesSupported(sitesSupported)
+                setKeepConsentBanners(detail.config.browserKeepConsentBanners ?? false)
+                setFreshSession(detail.config.browserFreshSession ?? false)
+                setBrowserSupport(support)
             })
             .catch(() => setError(t('unreachable')))
             .finally(() => setLoading(false))
@@ -203,6 +237,19 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
         [agentId, allowedSites, withPending]
     )
 
+    const handleBrowserSetting = useCallback(
+        async (setting: BrowserSetting, value: boolean) => {
+            const set = setting === 'browserKeepConsentBanners' ? setKeepConsentBanners : setFreshSession
+            await withPending(
+                setting,
+                () => set(value),
+                () => set(!value),
+                () => updateBrowserSettingAction(agentId, setting, value)
+            )
+        },
+        [agentId, withPending]
+    )
+
     if (loading) {
         return <SkeletonCardGrid rows={6} className="p-3" />
     }
@@ -225,7 +272,7 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                     const meta = metaFor(family, capabilities)
                     const isSelf = family.family === 'self'
                     const isPaidData = family.family === 'paidData'
-                    const isBrowser = family.family === 'browser' && allowedSitesSupported
+                    const isBrowser = family.family === 'browser' && (browserSupport.allowedSites || browserSupport.keepConsentBanners || browserSupport.freshSession)
                     const expanded = (isSelf || isPaidData || isBrowser) && checked
                     return (
                         <div key={family.family} className={cn('flex flex-col gap-2 p-3', PANEL_CARD, PANEL_CARD_INTERACTIVE, expanded && 'col-span-2')}>
@@ -267,28 +314,50 @@ export function AgentPanelTools({ agentId }: AgentPanelToolsProps) {
                                 </div>
                                 <span className="text-xs text-muted-foreground block line-clamp-2">{meta.blurb}</span>
                             </div>
-                            {expanded && isBrowser && (
+                            {expanded && isBrowser && browserSupport.allowedSites && (
                                 <div className="mt-1 border-t border-border pt-3">
                                     <TooltipDisabledReason reason={manageReason} className="block">
                                         <BrowserAllowedSites sites={allowedSites} disabled={!canManage} onChange={handleAllowedSites} />
                                     </TooltipDisabledReason>
                                 </div>
                             )}
+                            {expanded && isBrowser && (browserSupport.keepConsentBanners || browserSupport.freshSession) && (
+                                <div className="mt-1 flex flex-col border-t border-border pt-1">
+                                    {browserSupport.keepConsentBanners && (
+                                        <SettingSwitch
+                                            label={t('keepConsentBanners.label')}
+                                            description={t('keepConsentBanners.description')}
+                                            checked={keepConsentBanners}
+                                            pending={pending.has('browserKeepConsentBanners')}
+                                            disabled={!canManage}
+                                            disabledReason={manageReason}
+                                            onCheckedChange={value => handleBrowserSetting('browserKeepConsentBanners', value)}
+                                        />
+                                    )}
+                                    {browserSupport.freshSession && (
+                                        <SettingSwitch
+                                            label={t('freshSession.label')}
+                                            description={t('freshSession.description')}
+                                            checked={freshSession}
+                                            pending={pending.has('browserFreshSession')}
+                                            disabled={!canManage}
+                                            disabledReason={manageReason}
+                                            onCheckedChange={value => handleBrowserSetting('browserFreshSession', value)}
+                                        />
+                                    )}
+                                </div>
+                            )}
                             {expanded && isPaidData && (
                                 <div className="mt-1 flex flex-col border-t border-border pt-1">
-                                    <label className="flex items-center gap-2 py-1.5 px-1 rounded-md hover:bg-accent/40 transition-colors cursor-pointer">
-                                        <span className="flex-1 min-w-0">
-                                            <span className="text-sm block truncate">{t('paidDataAlwaysAllow.label')}</span>
-                                            <span className="text-xs text-muted-foreground block">{t('paidDataAlwaysAllow.description')}</span>
-                                        </span>
-                                        {pending.has('paidDataAlwaysAllow') ? (
-                                            <Loader2Icon className="size-3.5 animate-spin text-muted-foreground shrink-0" />
-                                        ) : (
-                                            <TooltipDisabledReason reason={manageReason} className="shrink-0">
-                                                <Switch checked={paidDataAlwaysAllow} disabled={!canManage} onCheckedChange={handlePaidDataAlwaysAllow} className="shrink-0" />
-                                            </TooltipDisabledReason>
-                                        )}
-                                    </label>
+                                    <SettingSwitch
+                                        label={t('paidDataAlwaysAllow.label')}
+                                        description={t('paidDataAlwaysAllow.description')}
+                                        checked={paidDataAlwaysAllow}
+                                        pending={pending.has('paidDataAlwaysAllow')}
+                                        disabled={!canManage}
+                                        disabledReason={manageReason}
+                                        onCheckedChange={handlePaidDataAlwaysAllow}
+                                    />
                                 </div>
                             )}
                             {expanded && isSelf && selfImprovement && (

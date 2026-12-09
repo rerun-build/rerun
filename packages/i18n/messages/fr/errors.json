@@ -300,6 +300,7 @@
     "scriptRoutineNeedsUpdate": "Mettez à jour ce coworker pour lancer des commandes planifiées",
     "everyWeeksRoutineNeedsUpdate": "Mettez à jour ce coworker pour espacer une routine de plusieurs semaines",
     "browserSitesNeedUpdate": "La machine de votre workspace ne peut pas encore limiter le navigateur à une liste de sites. Elle le pourra après sa prochaine mise à jour.",
+    "browserSettingNeedsUpdate": "La machine de votre workspace ne peut pas encore changer la façon dont son navigateur gère les cookies. Elle le pourra après sa prochaine mise à jour.",
     "describeSchedule": "Décrivez quand la tâche doit tourner",
     "scheduleNotUnderstood": "Impossible de comprendre ce planning. Essayez de reformuler.",
     "runScheduleFailed": "Impossible de lancer la routine",

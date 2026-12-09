@@ -518,6 +518,14 @@
             "label": "Spend without asking",
             "description": "Skip the cost approval, so scheduled runs and delegated tasks can use paid data while you are away."
         },
+        "keepConsentBanners": {
+            "label": "Keep cookie banners",
+            "description": "Leave consent banners on the page and accept nothing, to see a site as a first visitor does."
+        },
+        "freshSession": {
+            "label": "Start each visit without cookies",
+            "description": "Open every page without the cookies and sign-ins the browser keeps, which stay as they are."
+        },
         "allowedSites": {
             "title": "Allowed sites",
             "subdomains": "Subdomains are included. Press Enter to add.",

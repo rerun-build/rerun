@@ -407,6 +407,14 @@
             "label": "Dépenser sans demander",
             "description": "Passe la validation du coût, pour que les tâches planifiées et déléguées utilisent les données payantes en votre absence."
         },
+        "keepConsentBanners": {
+            "label": "Garder les bannières de cookies",
+            "description": "Laisse les bannières de consentement sur la page sans rien accepter, pour voir un site comme un premier visiteur."
+        },
+        "freshSession": {
+            "label": "Commencer chaque visite sans cookies",
+            "description": "Ouvre chaque page sans les cookies ni les connexions que garde le navigateur, qui restent intacts."
+        },
         "allowedSites": {
             "title": "Sites autorisés",
             "subdomains": "Les sous-domaines sont inclus. Appuyez sur Entrée pour ajouter.",

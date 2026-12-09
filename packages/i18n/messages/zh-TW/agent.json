@@ -407,6 +407,14 @@
             "label": "無需詢問即可花費",
             "description": "略過費用核准，讓排程執行和委派任務在您不在時也能使用付費資料。"
         },
+        "keepConsentBanners": {
+            "label": "保留 Cookie 橫幅",
+            "description": "將同意橫幅留在頁面上，不接受任何內容，以首次造訪者的角度查看網站。"
+        },
+        "freshSession": {
+            "label": "每次造訪都不帶 Cookie",
+            "description": "開啟每個頁面時不使用瀏覽器保存的 Cookie 和登入資訊，它們維持不變。"
+        },
         "allowedSites": {
             "title": "允許的網站",
             "subdomains": "子網域也包含在內。按 Enter 鍵新增。",

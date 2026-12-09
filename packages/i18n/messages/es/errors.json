@@ -300,6 +300,7 @@
     "scriptRoutineNeedsUpdate": "Actualiza este coworker para ejecutar comandos programados",
     "everyWeeksRoutineNeedsUpdate": "Actualiza este coworker para ejecutar una rutina cada varias semanas",
     "browserSitesNeedUpdate": "La máquina de tu workspace todavía no puede limitar el navegador a una lista de sitios. Podrá con su próxima actualización.",
+    "browserSettingNeedsUpdate": "La máquina de tu workspace todavía no puede cambiar cómo su navegador gestiona las cookies. Podrá con su próxima actualización.",
     "describeSchedule": "Describe cuándo debe ejecutarse la tarea",
     "scheduleNotUnderstood": "No se entendió esa programación. Prueba a reformularla.",
     "runScheduleFailed": "No se pudo ejecutar la rutina",

@@ -300,6 +300,7 @@
     "scriptRoutineNeedsUpdate": "Zamanlanmış komutları çalıştırmak için bu coworker'ı güncelleyin",
     "everyWeeksRoutineNeedsUpdate": "Bir rutini birkaç haftada bir çalıştırmak için bu coworker'ı güncelleyin",
     "browserSitesNeedUpdate": "Çalışma alanınızın makinesi henüz tarayıcıyı bir site listesiyle sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
+    "browserSettingNeedsUpdate": "Çalışma alanınızın makinesi henüz tarayıcısının çerezleri nasıl ele aldığını değiştiremiyor. Bir sonraki güncellemeyle yapabilecek.",
     "describeSchedule": "Görevin ne zaman çalışacağını açıklayın",
     "scheduleNotUnderstood": "Bu zamanlama anlaşılamadı. Farklı ifade etmeyi deneyin.",
     "runScheduleFailed": "Zamanlama çalıştırılamadı",

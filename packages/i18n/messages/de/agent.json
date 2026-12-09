@@ -407,6 +407,14 @@
             "label": "Ohne Nachfrage ausgeben",
             "description": "Überspringt die Kostenfreigabe, damit geplante und delegierte Aufgaben kostenpflichtige Daten nutzen können, während du weg bist."
         },
+        "keepConsentBanners": {
+            "label": "Cookie-Banner stehen lassen",
+            "description": "Lässt Einwilligungsbanner auf der Seite und akzeptiert nichts, um eine Website wie ein Erstbesucher zu sehen."
+        },
+        "freshSession": {
+            "label": "Jeden Besuch ohne Cookies starten",
+            "description": "Öffnet jede Seite ohne die Cookies und Anmeldungen, die der Browser speichert. Diese bleiben unverändert."
+        },
         "allowedSites": {
             "title": "Erlaubte Websites",
             "subdomains": "Subdomains sind eingeschlossen. Zum Hinzufügen Enter drücken.",

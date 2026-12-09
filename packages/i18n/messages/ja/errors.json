@@ -300,6 +300,7 @@
     "scriptRoutineNeedsUpdate": "スケジュールでコマンドを実行するには、このコワーカーをアップデートしてください",
     "everyWeeksRoutineNeedsUpdate": "数週間ごとにルーティンを実行するには、このコワーカーをアップデートしてください",
     "browserSitesNeedUpdate": "このワークスペースのマシンは、まだブラウザをサイトのリストに制限できません。次回のアップデートで可能になります。",
+    "browserSettingNeedsUpdate": "このワークスペースのマシンは、まだブラウザの Cookie の扱いを変更できません。次回のアップデートで可能になります。",
     "describeSchedule": "タスクを実行するタイミングを説明してください",
     "scheduleNotUnderstood": "そのスケジュールを理解できませんでした。言い換えてみてください。",
     "runScheduleFailed": "スケジュールを実行できませんでした",

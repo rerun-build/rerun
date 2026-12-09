@@ -407,6 +407,14 @@
             "label": "Cheltuieli fără confirmare",
             "description": "Omite aprobarea costului, astfel încât rulările programate și sarcinile delegate pot folosi date plătite cât timp sunteți plecat."
         },
+        "keepConsentBanners": {
+            "label": "Păstrează bannerele de cookie-uri",
+            "description": "Lasă bannerele de consimțământ pe pagină fără să accepte nimic, ca să vezi un site așa cum îl vede un vizitator nou."
+        },
+        "freshSession": {
+            "label": "Începe fiecare vizită fără cookie-uri",
+            "description": "Deschide fiecare pagină fără cookie-urile și autentificările păstrate de browser, care rămân neschimbate."
+        },
         "allowedSites": {
             "title": "Site-uri permise",
             "subdomains": "Subdomeniile sunt incluse. Apăsați Enter pentru a adăuga.",

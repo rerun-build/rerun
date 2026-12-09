@@ -407,6 +407,14 @@
             "label": "Uitgeven zonder te vragen",
             "description": "Sla de goedkeuring van de kosten over, zodat geplande runs en gedelegeerde taken betaalde data kunnen gebruiken terwijl jij weg bent."
         },
+        "keepConsentBanners": {
+            "label": "Cookiebanners laten staan",
+            "description": "Laat toestemmingsbanners op de pagina staan en accepteert niets, zodat je een site ziet zoals een eerste bezoeker."
+        },
+        "freshSession": {
+            "label": "Elk bezoek zonder cookies starten",
+            "description": "Opent elke pagina zonder de cookies en aanmeldingen die de browser bewaart. Die blijven zoals ze zijn."
+        },
         "allowedSites": {
             "title": "Toegestane sites",
             "subdomains": "Subdomeinen zijn inbegrepen. Druk op Enter om toe te voegen.",

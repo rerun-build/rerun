@@ -300,6 +300,7 @@
     "scriptRoutineNeedsUpdate": "Hãy cập nhật coworker này để chạy lệnh theo lịch",
     "everyWeeksRoutineNeedsUpdate": "Hãy cập nhật coworker này để chạy tác vụ định kỳ cách vài tuần một lần",
     "browserSitesNeedUpdate": "Máy của workspace bạn chưa thể giới hạn trình duyệt trong một danh sách trang. Máy sẽ làm được sau bản cập nhật tiếp theo.",
+    "browserSettingNeedsUpdate": "Máy của workspace bạn chưa thể thay đổi cách trình duyệt xử lý cookie. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "describeSchedule": "Mô tả thời điểm tác vụ cần chạy",
     "scheduleNotUnderstood": "Không hiểu lịch này. Hãy thử diễn đạt lại.",
     "runScheduleFailed": "Không thể chạy lịch",

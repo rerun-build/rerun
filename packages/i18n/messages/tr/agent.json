@@ -407,6 +407,14 @@
             "label": "Sormadan harca",
             "description": "Maliyet onayını atlar; böylece siz yokken zamanlanmış çalıştırmalar ve devredilen görevler ücretli verileri kullanabilir."
         },
+        "keepConsentBanners": {
+            "label": "Çerez bannerlarını bırak",
+            "description": "Onay bannerlarını sayfada bırakır ve hiçbir şeyi kabul etmez; böylece siteyi ilk kez gelen bir ziyaretçi gibi görürsünüz."
+        },
+        "freshSession": {
+            "label": "Her ziyarete çerezsiz başla",
+            "description": "Her sayfayı tarayıcının sakladığı çerezler ve oturumlar olmadan açar; bunlar olduğu gibi kalır."
+        },
         "allowedSites": {
             "title": "İzin verilen siteler",
             "subdomains": "Alt alan adları dahildir. Eklemek için Enter'a basın.",

@@ -11,6 +11,8 @@ export {
     supportsBrainSearch,
     supportsBrainSkillAudience,
     supportsBrowserAllowedSites,
+    supportsBrowserFreshSession,
+    supportsBrowserKeepConsentBanners,
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsDesktop,

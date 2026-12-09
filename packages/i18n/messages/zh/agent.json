@@ -407,6 +407,14 @@
             "label": "无需询问即可消费",
             "description": "跳过费用审批，让定时运行和委派任务在您不在时也能使用付费数据。"
         },
+        "keepConsentBanners": {
+            "label": "保留 Cookie 横幅",
+            "description": "将同意横幅留在页面上，不接受任何内容，以首次访问者的视角查看网站。"
+        },
+        "freshSession": {
+            "label": "每次访问都不带 Cookie",
+            "description": "打开每个页面时不使用浏览器保存的 Cookie 和登录信息，它们保持不变。"
+        },
         "allowedSites": {
             "title": "允许的网站",
             "subdomains": "子域名也包含在内。按 Enter 键添加。",

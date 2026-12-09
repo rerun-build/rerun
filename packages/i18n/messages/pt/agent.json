@@ -407,6 +407,14 @@
             "label": "Gastar sem perguntar",
             "description": "Pula a aprovação do custo, para que tarefas agendadas e delegadas usem dados pagos enquanto você está fora."
         },
+        "keepConsentBanners": {
+            "label": "Manter os avisos de cookies",
+            "description": "Deixa os avisos de consentimento na página sem aceitar nada, para ver um site como um primeiro visitante."
+        },
+        "freshSession": {
+            "label": "Começar cada visita sem cookies",
+            "description": "Abre cada página sem os cookies e logins que o navegador guarda, que continuam como estão."
+        },
         "allowedSites": {
             "title": "Sites permitidos",
             "subdomains": "Os subdomínios estão incluídos. Pressione Enter para adicionar.",

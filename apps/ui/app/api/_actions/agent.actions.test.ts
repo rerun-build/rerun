@@ -67,6 +67,8 @@ vi.mock('@/lib/engine/client', () => ({
     supportsScriptRoutines: vi.fn(async () => true),
     supportsScheduleWeeks: vi.fn(async () => true),
     supportsBrowserAllowedSites: vi.fn(async () => true),
+    supportsBrowserKeepConsentBanners: vi.fn(async () => true),
+    supportsBrowserFreshSession: vi.fn(async () => true),
     createSchedule: vi.fn(async () => ({ slug: 'sync', kind: 'script' })),
     updateSchedule: vi.fn(async () => ({ slug: 'sync', name: 'Sync', kind: 'script' })),
 }))
@@ -202,15 +204,32 @@ describe('the sites a coworker\'s browser may open (RER-784)', () => {
     it('saves the list on a box that holds a browser to it', async () => {
         await expect(browserSites.updateBrowserAllowedSitesAction(AGENT, ['yorby.ai'])).resolves.toEqual({ success: true })
         expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { browserAllowedSites: ['yorby.ai'] })
-        await expect(browserSites.getBrowserAllowedSitesSupportAction(AGENT)).resolves.toBe(true)
+        await expect(browserSites.getBrowserSettingsSupportAction(AGENT)).resolves.toEqual({ allowedSites: true, keepConsentBanners: true, freshSession: true })
     })
 
     it('says the machine needs its update rather than a save an older box would drop', async () => {
         vi.mocked(engine.supportsBrowserAllowedSites).mockResolvedValue(false)
         await expect(browserSites.updateBrowserAllowedSitesAction(AGENT, ['yorby.ai'])).resolves.toMatchObject({ success: false, code: 'browserSitesNeedUpdate' })
         expect(engine.patchAgent).not.toHaveBeenCalled()
-        await expect(browserSites.getBrowserAllowedSitesSupportAction(AGENT)).resolves.toBe(false)
+        await expect(browserSites.getBrowserSettingsSupportAction(AGENT)).resolves.toMatchObject({ allowedSites: false })
         vi.mocked(engine.supportsBrowserAllowedSites).mockResolvedValue(true)
+    })
+})
+
+describe('how a coworker\'s browser handles cookies (RER-842)', () => {
+    it('saves each setting on a box that holds its browser to it', async () => {
+        await expect(browserSites.updateBrowserSettingAction(AGENT, 'browserKeepConsentBanners', true)).resolves.toEqual({ success: true })
+        expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { browserKeepConsentBanners: true })
+        await expect(browserSites.updateBrowserSettingAction(AGENT, 'browserFreshSession', true)).resolves.toEqual({ success: true })
+        expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { browserFreshSession: true })
+    })
+
+    it('says the machine needs its update rather than a save an older box would drop', async () => {
+        vi.mocked(engine.supportsBrowserKeepConsentBanners).mockResolvedValue(false)
+        await expect(browserSites.updateBrowserSettingAction(AGENT, 'browserKeepConsentBanners', true)).resolves.toMatchObject({ success: false, code: 'browserSettingNeedsUpdate' })
+        expect(engine.patchAgent).not.toHaveBeenCalled()
+        await expect(browserSites.getBrowserSettingsSupportAction(AGENT)).resolves.toEqual({ allowedSites: true, keepConsentBanners: false, freshSession: true })
+        vi.mocked(engine.supportsBrowserKeepConsentBanners).mockResolvedValue(true)
     })
 })
 

@@ -407,6 +407,14 @@
             "label": "Chi tiêu không cần hỏi",
             "description": "Bỏ qua bước duyệt chi phí, để các lượt chạy theo lịch và tác vụ được giao có thể dùng dữ liệu trả phí khi bạn vắng mặt."
         },
+        "keepConsentBanners": {
+            "label": "Giữ banner cookie",
+            "description": "Để nguyên banner xin đồng ý trên trang và không chấp nhận gì, để xem trang như một người truy cập lần đầu."
+        },
+        "freshSession": {
+            "label": "Bắt đầu mỗi lượt truy cập không có cookie",
+            "description": "Mở mỗi trang mà không dùng cookie và phiên đăng nhập trình duyệt đang lưu. Chúng vẫn được giữ nguyên."
+        },
         "allowedSites": {
             "title": "Trang được phép",
             "subdomains": "Bao gồm cả tên miền phụ. Nhấn Enter để thêm.",
