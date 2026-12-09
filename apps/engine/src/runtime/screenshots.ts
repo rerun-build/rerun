@@ -10,7 +10,8 @@ import { withoutReasoning } from './replayed-reasoning.js'
 const MAX_KEPT = 6
 const KEPT_AFTER_EVICTION = 3
 
-export type StoredScreenshot = { image: Buffer; mediaType: string }
+// A screenshot carries no caption; an image opened from a file names its path.
+export type StoredScreenshot = { image: Buffer; mediaType: string; caption?: string }
 
 export type ScreenshotStore = {
     add: (screenshot: StoredScreenshot) => string
@@ -72,7 +73,7 @@ export function withScreenshots(messages: ModelMessage[], store: ScreenshotStore
                 {
                     role: 'user',
                     content: pictures.flatMap(({ id, screenshot }) => [
-                        { type: 'text' as const, text: `Screenshot ${id}, your screen as that action left it:` },
+                        { type: 'text' as const, text: screenshot.caption ?? `Screenshot ${id}, your screen as that action left it:` },
                         { type: 'image' as const, image: screenshot.image, mediaType: screenshot.mediaType },
                     ]),
                 },

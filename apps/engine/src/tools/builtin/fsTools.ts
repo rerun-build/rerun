@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { resolveWithin } from '../sandbox.js'
+import { resolveWithin, resolveWithinReal } from '../sandbox.js'
 import * as store from '../../files/store.js'
 
 type FsToolsOptions = {
@@ -12,16 +12,20 @@ type FsToolsOptions = {
     scope?: z.ZodRawShape
     // Called once a file landed through `<prefix>_write`.
     onWrite?: (path: string) => Promise<void>
+    // What `<prefix>_read` hands back for an image rather than its bytes read as text.
+    images?: { description: string; is: (path: string) => boolean; open: (target: string, path: string) => Promise<unknown> }
 }
 
-export function makeFsTools({ prefix, label, rootDir, scope = {}, onWrite }: FsToolsOptions): ToolSet {
+export function makeFsTools({ prefix, label, rootDir, scope = {}, onWrite, images }: FsToolsOptions): ToolSet {
     const rootOf = async (input: Record<string, unknown>) => (typeof rootDir === 'string' ? rootDir : rootDir(input))
     return {
         [`${prefix}_read`]: tool({
-            description: `Read a UTF-8 file from the ${label}.`,
+            description: `Read a UTF-8 file from the ${label}.${images ? ` ${images.description}` : ''}`,
             inputSchema: z.object({ ...scope, path: z.string().describe('Path relative to the root') }),
             execute: async input => {
-                const content = await store.readText(await rootOf(input), input.path)
+                const root = await rootOf(input)
+                if (images?.is(input.path)) return images.open(await resolveWithinReal(root, input.path), input.path)
+                const content = await store.readText(root, input.path)
                 return content.slice(0, 100_000)
             },
         }),

@@ -18,6 +18,7 @@ import { EngineAddressError, WORKSPACE_PREVIEW_ORIGIN, assertOpenableUrl, isEngi
 import type { RunContext } from '../../runtime/context.js'
 import { holdOpenBrowser, joinableBrowser } from '../../desktop/takeover.js'
 import { savePage } from './page-file.js'
+import { runSeesImages } from './vision.js'
 
 const TEXT_LIMIT = 50_000
 const LINKS_LIMIT = 300
@@ -415,9 +416,10 @@ export function browserTools(ctx: RunContext): ToolSet {
     const breaker = ctx.hostBreaker ?? new HostBreaker()
     const allowedSites = ctx.agent.config.browserAllowedSites ?? []
     const onlySites = allowedSites.length ? ` You may only open these sites (their subdomains included): ${allowedSites.join(', ')}.` : ''
+    const screenshotNote = runSeesImages(ctx) ? 'then open it with fs_read to look at it' : 'to inspect with vision_analyze'
     return {
         browser_navigate: tool({
-            description: `Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works, and an HTML file of your workspace given by path instead of url: it opens privately at ${WORKSPACE_PREVIEW_ORIGIN}/<path> with the styles, fonts and images next to it, without being published. Optionally save a screenshot into your workspace to inspect later with vision_analyze.${onlySites}`,
+            description: `Open a URL in a real Chromium browser, wait for it to render (including JavaScript and bot-protection challenges, cookie banners accepted), and return the visible text, plus the links on the page when you ask for them. Cookies persist between your calls. Use this instead of web_fetch for pages that need JS to load or that block simple requests. It also opens a web app you run on this machine (http://127.0.0.1:<port>, http://localhost:<port>), to check it works, and an HTML file of your workspace given by path instead of url: it opens privately at ${WORKSPACE_PREVIEW_ORIGIN}/<path> with the styles, fonts and images next to it, without being published. Optionally save a screenshot into your workspace, ${screenshotNote}.${onlySites}`,
             inputSchema: z.object({
                 url: browserUrl.optional().describe('The page to open. Give url or path, not both'),
                 path: z.string().optional().describe('Workspace-relative path of an HTML file to open privately in your own browser, never published'),

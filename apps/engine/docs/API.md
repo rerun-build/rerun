@@ -550,8 +550,9 @@ served on (Anthropic messages, OpenAI responses, OpenAI chat, Google). Every req
 - A refusal is rewritten into a sentence the chat knows: `402` → "OpenCode Console credits used
   up", `429` on Go once the usage read taken on the spot says a window is spent → "OpenCode Go limit
   reached", `401` → "OpenCode key refused".
-- On a model without vision, the `vision_analyze` tool asks another model of the connection that
-  sees, and the computer tools are not offered.
+- On a model without vision, `fs_read` of an image says so instead of showing it, the
+  `vision_analyze` tool asks another model of the connection that sees, and the computer tools are
+  not offered.
 
 ### Grok connections
 
@@ -584,8 +585,8 @@ the proxy asks for.
   send the run to the backups, neither locks a model), a refusal of the allowance neither explains →
   "Grok usage limit reached", a model not served → "Grok plan does not include" and its id, a `401`
   after the refresh → "Grok sign-in refused (401)".
-- Grok 4.5 does not see images: `vision_analyze` asks the first model of the connection that does,
-  and the computer tools are not offered on it.
+- Grok 4.5 does not see images: `fs_read` of an image says so, `vision_analyze` asks the first model
+  of the connection that does, and the computer tools are not offered on it.
 
 ### Custom connections
 

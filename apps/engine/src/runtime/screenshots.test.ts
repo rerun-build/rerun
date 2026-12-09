@@ -30,6 +30,19 @@ describe('screenshot store', () => {
 })
 
 describe('withScreenshots', () => {
+    it('names the file an opened image came from, for a chat-completions provider', () => {
+        const store = createScreenshotStore()
+        const id = store.add({ ...picture('glyph'), caption: 'Image art/glyph.png:' })
+        const result = toolResult('c1', { image: 'art/glyph.png', screenshotId: id })
+        expect(withScreenshots([result], store, 'user-message')[1]).toEqual({
+            role: 'user',
+            content: [
+                { type: 'text', text: 'Image art/glyph.png:' },
+                { type: 'image', image: Buffer.from('glyph'), mediaType: 'image/jpeg' },
+            ],
+        })
+    })
+
     it('leaves a conversation without screenshots exactly as it is', () => {
         const store = createScreenshotStore()
         const messages: ModelMessage[] = [

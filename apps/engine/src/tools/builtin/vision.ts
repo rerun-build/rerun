@@ -11,6 +11,7 @@ import { grokVisionModel } from '../../agents/grok.js'
 import { ensureCliAuth } from '../../connections/cli-auth.js'
 import { deadlineSignal, raceAbort } from '../../lib/abort.js'
 import type { RunContext } from '../../runtime/context.js'
+import { createScreenshotStore } from '../../runtime/screenshots.js'
 
 const MEDIA_TYPES: Record<string, string> = {
     '.png': 'image/png',
@@ -38,20 +39,65 @@ const VISION_TIMEOUT_MS = 10 * 60 * 1000
 const VISION_MAX_EDGE = 2048
 const VISION_MAX_BYTES = 4 * 1024 * 1024
 
-async function downscaleForVision(image: Buffer, mediaType: string): Promise<{ image: Buffer; mediaType: string }> {
+// The type is read from the bytes: a provider takes the one it is told for a picture in a tool result,
+// and refuses a JPEG saved as `.png`.
+const SENT_AS_IS: Record<string, string> = { png: 'image/png', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp' }
+
+async function downscaleForVision(image: Buffer): Promise<{ image: Buffer; mediaType: string }> {
     const { default: sharp } = await import('sharp')
-    const { width = 0, height = 0 } = await sharp(image).metadata()
-    if (Math.max(width, height) <= VISION_MAX_EDGE && image.byteLength <= VISION_MAX_BYTES) return { image, mediaType }
+    const { width = 0, height = 0, format = '' } = await sharp(image).metadata()
+    const mediaType = SENT_AS_IS[format]
+    if (mediaType && Math.max(width, height) <= VISION_MAX_EDGE && image.byteLength <= VISION_MAX_BYTES) return { image, mediaType }
     const reduced = await sharp(image).rotate().resize(VISION_MAX_EDGE, VISION_MAX_EDGE, { fit: 'inside', withoutEnlargement: true }).webp({ quality: 85 }).toBuffer()
     return { image: reduced, mediaType: 'image/webp' }
 }
 
-async function imageMessages(ctx: RunContext, target: string, mediaType: string, prompt: string): Promise<ModelMessage[]> {
+async function imageMessages(ctx: RunContext, target: string, prompt: string): Promise<ModelMessage[]> {
     if (CLI_PROVIDERS.has(ctx.agent.resolved.provider)) {
         return [{ role: 'user', content: `Open the image file at ${target} with your file reader, then answer about what it shows and nothing else.\n\n${prompt}` }]
     }
-    const sent = await downscaleForVision(await readFile(target), mediaType)
+    const sent = await downscaleForVision(await readFile(target))
     return [{ role: 'user', content: [{ type: 'image', image: sent.image, mediaType: sent.mediaType }, { type: 'text', text: prompt }] }]
+}
+
+function imageMediaType(path: string): string | undefined {
+    return MEDIA_TYPES[extname(path).toLowerCase()]
+}
+
+type OpenedImage = { image: string; screenshotId: string; note: string } | { image: string; imagePath: string; next: string }
+
+// The picture itself, for the run's own model to look at: the run attaches it to this result, as it
+// does a screenshot of the screen. Codex's bridge carries text only, and Codex opens a file with a
+// tool of its own. A model that cannot see gets a word instead, never a picture it would drop.
+// The run keeps only the latest pictures in view, screenshots included: an image opened earlier may be gone.
+const OPENED_IMAGE_NOTE = 'The image follows this result. Only the latest images you opened stay in view, for this turn only: when no image follows, open it again with fs_read.'
+
+async function openImageForModel(ctx: RunContext, target: string, path: string, sees: boolean): Promise<OpenedImage | string> {
+    if (!sees) return `This model cannot see images. Ask vision_analyze about ${path} instead.`
+    if (!existsSync(target)) return `File not found: ${path}`
+    if (ctx.provider === 'codex') return { image: path, imagePath: target, next: 'Open imagePath with view_image to see it.' }
+    let sent: { image: Buffer; mediaType: string }
+    try {
+        sent = await downscaleForVision(await readFile(target))
+    } catch (e) {
+        return `Could not read ${path} as an image: ${(e as Error).message}`
+    }
+    ctx.screenshots ??= createScreenshotStore()
+    const screenshotId = ctx.screenshots.add({ ...sent, caption: `Image ${path}:` })
+    return { image: path, screenshotId, note: OPENED_IMAGE_NOTE }
+}
+
+export function runSeesImages(ctx: RunContext): boolean {
+    return modelSeesImages(ctx.provider, ctx.model, ctx.agent.resolved?.connection)
+}
+
+export function imagesForModel(ctx: RunContext) {
+    const sees = runSeesImages(ctx)
+    return {
+        description: sees ? 'A PNG, JPEG, GIF or WebP image is shown to you as the image itself.' : 'To know what an image shows, ask vision_analyze about it.',
+        is: (path: string) => imageMediaType(path) !== undefined,
+        open: (target: string, path: string) => openImageForModel(ctx, target, path, sees),
+    }
 }
 
 export const NO_VISION_MODEL =
@@ -72,7 +118,7 @@ export function visionTools(ctx: RunContext, timeoutMs = VISION_TIMEOUT_MS): Too
     const id = ctx.agent.id
     return {
         vision_analyze: tool({
-            description: 'Analyze an image file from your workspace with a multimodal model. Provide a prompt describing what to look for (e.g. extract text, describe the layout, read a chart). Useful on screenshots saved by browser_navigate.',
+            description: 'Ask a separate multimodal model about an image file from your workspace, and get its answer back as text. Provide a prompt describing what to look for (e.g. extract text, describe the layout, read a chart). To see an image yourself, open it with fs_read instead: this is for a model that cannot see images, or a second opinion.',
             inputSchema: z.object({
                 imagePath: z.string().describe('Workspace-relative path to a PNG, JPEG, GIF or WebP image'),
                 prompt: z.string().describe('What you want to know about the image'),
@@ -80,11 +126,10 @@ export function visionTools(ctx: RunContext, timeoutMs = VISION_TIMEOUT_MS): Too
             execute: async ({ imagePath, prompt }, { abortSignal }) => {
                 const target = await resolveInWorkspace(id, imagePath)
                 if (!existsSync(target)) return `Image not found: ${imagePath}`
-                const mediaType = MEDIA_TYPES[extname(imagePath).toLowerCase()]
-                if (!mediaType) return `Unsupported image type: ${imagePath}`
+                if (!imageMediaType(imagePath)) return `Unsupported image type: ${imagePath}`
                 let messages: ModelMessage[]
                 try {
-                    messages = await imageMessages(ctx, target, mediaType, prompt)
+                    messages = await imageMessages(ctx, target, prompt)
                 } catch (e) {
                     return `Could not read ${imagePath} as an image: ${(e as Error).message}`
                 }

@@ -14,6 +14,7 @@ import { buildMcpIndex } from '../../tools/mcp-index.js'
 import type { McpCatalogEntry } from '../../tools/mcp-search.js'
 import type { HeldGroup } from '../../tools/tool-search.js'
 import { buildTriggerIndex } from '../../triggers/index.js'
+import { modelSeesImages } from '../opencode.js'
 import { noComputerLinked, remoteComputersNote } from '../remote-computers-note.js'
 import type { TurnOrder } from '../turn-order.js'
 import type { LoadedAgent } from '../types.js'
@@ -38,6 +39,8 @@ export type PromptContext = Omit<PromptRun, 'heldBack'> & {
     // A sub-coworker talks to the coworker that called it, never to a person.
     conversational: boolean
     computer: boolean
+    // Whether the run's model is shown an image, or asks vision_analyze about it.
+    seesImages: boolean
     takeover: boolean
     paidDataShown: boolean
     computers: string | null
@@ -97,6 +100,7 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         learns: agent.config.selfImprovement.enabled,
         conversational,
         computer: runOffersComputer(agent.config, provider, agent.resolved.model, agent.resolved.connection),
+        seesImages: modelSeesImages(provider, agent.resolved.model, agent.resolved.connection),
         takeover: offersTakeover(agent.config),
         paidDataShown,
         computers,

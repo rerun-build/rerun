@@ -1,5 +1,6 @@
 import { type ToolSet } from 'ai'
 import { makeFsTools } from './fsTools.js'
+import { imagesForModel } from './vision.js'
 import { sharedDir } from '../../config/paths.js'
 import { agentSpaceId } from '../../brain/boxes.js'
 import { fileAuthorOf, recordFileCreated } from '../../brain/files.js'
@@ -14,5 +15,11 @@ export function sharedTools(ctx: RunContext): ToolSet {
         agentSpaceId(ctx.agent.id)
             .then(spaceId => recordFileCreated(path, fileAuthorOf(ctx.agent.config.name, ctx.routine), spaceId))
             .catch(err => logger.warn({ err, path }, 'shared file not filed in the brain'))
-    return makeFsTools({ prefix: 'shared', label: 'shared space every coworker can read and write', rootDir: sharedDir(), onWrite })
+    return makeFsTools({
+        prefix: 'shared',
+        label: 'shared space every coworker can read and write',
+        rootDir: sharedDir(),
+        onWrite,
+        images: imagesForModel(ctx),
+    })
 }
