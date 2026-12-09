@@ -2,12 +2,12 @@ import {
     GATE_EMAIL_PARAM,
     GATE_ERROR_PARAM,
     isSecureRequest,
+    frameAncestorsPolicy,
     loadPublished,
-    mayOpen,
+    mayOpenWithCookies,
     opensInViewer,
     PUBLISHED_GATE_ROUTE,
     PUBLISHED_VIEW_ROUTE,
-    readAccessCookie,
     RESERVED_PREFIX,
     siteFileExists,
 } from '@/lib/published/gate'
@@ -85,14 +85,19 @@ async function publishedHost(request: NextRequest, slug: string): Promise<NextRe
     if (pathname.startsWith('/_next/') && !(entry && siteFileExists(entry, pathname))) return NextResponse.next()
     if (!entry) return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: 'gone' }, 404)
 
-    if (!mayOpen(entry, readAccessCookie(request.headers.get('cookie'), isSecureRequest(request)))) {
+    const framing = await frameAncestorsPolicy(entry)
+    const answer = (response: NextResponse) => {
+        if (framing) response.headers.set('Content-Security-Policy', framing)
+        return response
+    }
+    if (!mayOpenWithCookies(entry, request.headers.get('cookie'), isSecureRequest(request))) {
         const next = new URL(request.nextUrl)
         next.searchParams.delete(GATE_ERROR_PARAM)
         next.searchParams.delete(GATE_EMAIL_PARAM)
-        return rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: entry.access, next: `${next.pathname}${next.search}` })
+        return answer(rewriteTo(request, `${PUBLISHED_GATE_ROUTE}/${slug}`, { gate: entry.access, next: `${next.pathname}${next.search}` }))
     }
-    if (pathname === '/' && opensInViewer(entry)) return rewriteTo(request, `${PUBLISHED_VIEW_ROUTE}/${slug}`)
-    return rewriteTo(request, `${PUBLISHED_SITE_ROUTE}/${slug}${pathname}`)
+    if (pathname === '/' && opensInViewer(entry)) return answer(rewriteTo(request, `${PUBLISHED_VIEW_ROUTE}/${slug}`))
+    return answer(rewriteTo(request, `${PUBLISHED_SITE_ROUTE}/${slug}${pathname}`))
 }
 
 // Whose app the host is decides before anything else: a page published by a coworker, an

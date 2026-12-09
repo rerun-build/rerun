@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mintAccessCookie } from './access-ticket'
-import { accessCookieHeader, mayOpen, readAccessCookie, safeNextPath, siteFileExists } from './gate'
+import { accessCookieHeader, clearAccessCookieHeaders, mayOpenWithCookies, safeNextPath, siteFileExists } from './gate'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 
@@ -8,6 +8,11 @@ const SLUG = 'weekly-kpis-p8d2hs0qva'
 
 function cookieFor(grant: 'member' | 'password' | 'invite' | 'shot', v = 3, slug = SLUG): string {
     return mintAccessCookie({ slug, v, grant, sub: 'someone' })
+}
+
+// The cookie a request carries, as the gate reads it on a secure host.
+function mayOpen(link: { slug: string; access: 'public' | 'workspace' | 'password' | 'invited'; access_version: number }, cookie: string | null): boolean {
+    return mayOpenWithCookies(link, cookie === null ? null : `__Host-rr_access=${cookie}`, true)
 }
 
 describe('mayOpen', () => {
@@ -47,7 +52,39 @@ describe('mayOpen', () => {
         expect(header).toContain('HttpOnly')
         expect(header).toContain('Secure')
         const value = header.split(';')[0]
-        expect(mayOpen(link('password'), readAccessCookie(`theme=dark; ${value}`, true))).toBe(true)
+        expect(mayOpenWithCookies(link('password'), `theme=dark; ${value}`, true)).toBe(true)
+    })
+})
+
+describe('the cookie of a page shown inside the app', () => {
+    beforeEach(() => vi.stubEnv('PUBLISHED_ACCESS_SECRET', 'test-secret'))
+    afterEach(() => vi.unstubAllEnvs())
+
+    const link = { slug: SLUG, access: 'workspace' as const, access_version: 3 }
+
+    it('is partitioned and crosses sites, a tab keeping its Lax cookie', () => {
+        const framed = accessCookieHeader(link, 'member', 'someone', true, 60, true)
+        expect(framed).toContain('__Host-rr_access=')
+        expect(framed).toContain('SameSite=None')
+        expect(framed).toContain('Partitioned')
+        expect(framed).toContain('Secure')
+        expect(accessCookieHeader(link, 'member', 'someone', true, 60)).toContain('SameSite=Lax')
+        // A dev host is a secure context: it keeps its plain name but takes the partitioned cookie.
+        expect(accessCookieHeader(link, 'member', 'someone', false, 60, true)).toMatch(/^rr_access=.*SameSite=None; Secure; Partitioned$/)
+    })
+
+    it('opens the page whichever of the two cookies is valid', () => {
+        const stale = `__Host-rr_access=${cookieFor('member', 2)}`
+        const fresh = `__Host-rr_access=${cookieFor('member')}`
+        expect(mayOpenWithCookies(link, `${stale}; ${fresh}`, true)).toBe(true)
+        expect(mayOpenWithCookies(link, stale, true)).toBe(false)
+        expect(mayOpenWithCookies({ ...link, access: 'public' }, null, true)).toBe(true)
+    })
+
+    it('signs out of both', () => {
+        const [plain, framed] = clearAccessCookieHeaders(true)
+        expect(plain).toContain('SameSite=Lax')
+        expect(framed).toContain('Partitioned')
     })
 })
 

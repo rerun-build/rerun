@@ -68,11 +68,20 @@ export function extractPublishedSlug(host: string | null | undefined): string | 
     return isValidSlugLabel(slug) ? slug : null
 }
 
+function isLocalHostname(name: string): boolean {
+    return name === 'localhost' || name.endsWith('.localhost')
+}
+
+// In dev the app itself answers on the publish host (`localhost:3050`), next to its `<slug>.` pages.
+export function localPublishHost(): string | null {
+    const base = publishHost()
+    return base && isLocalHostname(hostname(base)) ? base : null
+}
+
 export function publishedSiteOrigin(slug: string): string | null {
     const base = publishHost()
     if (!base) return null
-    const name = hostname(base)
-    const protocol = name === 'localhost' || name.endsWith('.localhost') ? 'http' : 'https'
+    const protocol = isLocalHostname(hostname(base)) ? 'http' : 'https'
     return `${protocol}://${slug}.${base}`
 }
 

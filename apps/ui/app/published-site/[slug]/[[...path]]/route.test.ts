@@ -6,6 +6,7 @@ const published = vi.hoisted(() => ({ entry: null as unknown }))
 const storage = vi.hoisted(() => ({ asStream: vi.fn(), whole: vi.fn() }))
 
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (key: string) => key }))
+vi.mock('@/lib/brand/root-domain', () => ({ organizationRootDomain: () => null }))
 vi.mock('@/lib/published/gate', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/published/gate')>()), loadPublished: async () => published.entry }))
 vi.mock('@/supabase/serviceRole', () => ({
     createServiceRoleClient: () => ({
@@ -17,6 +18,8 @@ vi.mock('@/supabase/serviceRole', () => ({
         },
     }),
 }))
+
+import { mintAccessTicket } from '@/lib/published/access-ticket'
 
 import { GET } from './route'
 
@@ -67,5 +70,40 @@ describe('a published file', () => {
 
         expect((await open([])).status).toBe(404)
         expect(storage.asStream).not.toHaveBeenCalled()
+    })
+})
+
+// The chat shows a page inside the app, another site: its cookie has to be one a frame may carry.
+describe('a ticket redeemed for a page shown inside the app', () => {
+    beforeEach(() => vi.stubEnv('PUBLISHED_ACCESS_SECRET', 'test-secret'))
+
+    const redeem = (framed: boolean) => {
+        const ticket = mintAccessTicket({ slug: 'demo', v: 1, grant: 'member', sub: 'u1' })
+        const query = `ticket=${encodeURIComponent(ticket)}&next=%2Fboard${framed ? '&frame=1' : ''}`
+        return GET(new Request(`https://demo.rerun.site/__rerun/auth?${query}`, { headers: { host: 'demo.rerun.site' } }), { params: Promise.resolve({ slug: 'demo', path: ['__rerun', 'auth'] }) })
+    }
+
+    it('sets a partitioned cookie on a page of its own, framed by the app only', async () => {
+        published.entry = entry({ access: 'workspace', kind: 'site', content_type: 'text/html' })
+        const response = await redeem(true)
+
+        expect(response.status).toBe(200)
+        expect(response.headers.get('set-cookie')).toContain('Partitioned')
+        expect(response.headers.get('content-security-policy')).toMatch(/^frame-ancestors 'self' /)
+        expect(await response.text()).toContain('url=https://demo.rerun.site/board')
+    })
+
+    it('keeps the plain redirect and its Lax cookie in a tab', async () => {
+        published.entry = entry({ access: 'workspace', kind: 'site', content_type: 'text/html' })
+        const response = await redeem(false)
+
+        expect(response.status).toBe(303)
+        expect(response.headers.get('set-cookie')).toContain('SameSite=Lax')
+    })
+
+    it('leaves a public page free to frame', async () => {
+        published.entry = entry({ access: 'public', kind: 'site', content_type: 'text/html' })
+
+        expect((await redeem(true)).headers.get('content-security-policy')).toBeNull()
     })
 })

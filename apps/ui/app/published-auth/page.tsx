@@ -5,9 +5,7 @@ import { SwitchAccountButton } from '@/components/published/SwitchAccountButton'
 import { Icon } from '@/components/ui/icon'
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { getBrand } from '@/lib/brand/server'
-import { mintAccessTicket } from '@/lib/published/access-ticket'
-import { loadPublished, loadWorkspaceBrand, safeNextPath } from '@/lib/published/gate'
-import { publishedSiteOrigin } from '@/lib/published/host'
+import { loadPublished, loadWorkspaceBrand, memberTicketUrl, safeNextPath } from '@/lib/published/gate'
 import { openPublishedHref } from '@/lib/published/links'
 import { UsersIcon } from '@/lib/icons'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -46,10 +44,7 @@ export default async function PublishedAuthPage({ searchParams }: { searchParams
 
     const { data: membership } = await selectMaybeSingle(createServiceRoleClient(), 'workspace_members', ['user_id'] as const, { user_id: user.id, workspace_id: entry.workspace_id })
     if (membership) {
-        const origin = publishedSiteOrigin(slug)
-        if (!origin) redirect(`/p/${slug}`)
-        const ticket = mintAccessTicket({ slug, v: entry.access_version, grant: 'member', sub: user.id })
-        redirect(`${origin}/__rerun/auth?ticket=${encodeURIComponent(ticket)}&next=${encodeURIComponent(next)}`)
+        redirect(memberTicketUrl(entry, user.id, { next }) ?? `/p/${slug}`)
     }
 
     const brand = await loadWorkspaceBrand(entry.workspace_id)

@@ -3,6 +3,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { callerIp } from '@/lib/auth/caller-ip'
 import { isInlineSafeContentType, siteContentType, withUtf8Charset } from '@/lib/files/content-type'
 import { cookieTtlMs, openAccessTicket } from '@/lib/published/access-ticket'
+import { escapeHtml } from '@/lib/escape-html'
 import { injectBadge } from '@/lib/published/badge'
 import { answerDataRequest } from '@/lib/published/data-api'
 import { injectDataClient } from '@/lib/published/data-client'
@@ -10,21 +11,22 @@ import { parseDataGrants } from '@/lib/published/data-grants'
 import { claimPasswordTry, normalizedEmail, sendAccessCode, verifyAccessCode } from '@/lib/published/codes'
 import {
     accessCookieHeader,
-    clearAccessCookieHeader,
+    clearAccessCookieHeaders,
+    FRAMED_PARAM,
+    frameAncestorsPolicy,
     GATE_EMAIL_PARAM,
     GATE_ERROR_PARAM,
     isHtmlContentType,
     isSecureRequest,
     loadPublished,
     loadWorkspaceBrand,
-    mayOpen,
+    mayOpenWithCookies,
     previewImageUrl,
-    readAccessCookie,
     safeNextPath,
     type GateError,
     type PublishedEntry,
 } from '@/lib/published/gate'
-import { extractPublishedSlug, publishedSiteOrigin, rendersAsPage } from '@/lib/published/host'
+import { extractPublishedSlug, localPublishHost, publishedSiteOrigin, rendersAsPage } from '@/lib/published/host'
 import { requestHost } from '@/lib/request-host'
 import { injectPreviewMeta } from '@/lib/published/meta'
 import { publishedOgImage } from '@/lib/published/og-image'
@@ -65,9 +67,9 @@ function originOf(slug: string, request: Request): string {
     return publishedSiteOrigin(slug) ?? new URL(request.url).origin
 }
 
-function seeOther(location: string, cookie?: string): Response {
+function seeOther(location: string, ...cookies: string[]): Response {
     const headers = new Headers({ ...BASE_HEADERS, Location: location, 'Cache-Control': 'no-store' })
-    if (cookie) headers.append('Set-Cookie', cookie)
+    for (const cookie of cookies) headers.append('Set-Cookie', cookie)
     return new Response(null, { status: 303, headers })
 }
 
@@ -242,13 +244,28 @@ async function serveOgImage(entry: PublishedEntry): Promise<Response> {
     return new Response(image.body, { status: 200, headers })
 }
 
+// Shown inside the app, the page takes its cookie on a page of its own rather than on a redirect:
+// Safari drops a partitioned cookie set in the middle of a chain of cross-site redirects.
+async function intoFramedPage(entry: PublishedEntry, request: Request, next: string, grant: 'member', sub: string): Promise<Response> {
+    const location = new URL(next, originOf(entry.slug, request)).toString()
+    const cookie = accessCookieHeader(entry, grant, sub, isSecureRequest(request), Math.floor(cookieTtlMs(grant) / 1000), true)
+    const headers = new Headers({ ...BASE_HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
+    headers.append('Set-Cookie', cookie)
+    const framing = await frameAncestorsPolicy(entry)
+    if (framing) headers.set('Content-Security-Policy', framing)
+    const target = escapeHtml(location)
+    return new Response(`<!doctype html><meta http-equiv="refresh" content="0;url=${target}"><a href="${target}">${escapeHtml(entry.title ?? entry.slug)}</a>`, { headers })
+}
+
 // A member's round trip through the app, or the capture service, lands here with a ticket minted a
 // minute ago for this link and this access version, and leaves with the cookie.
-function redeemTicket(entry: PublishedEntry, request: Request): Response {
+async function redeemTicket(entry: PublishedEntry, request: Request): Promise<Response> {
     const url = new URL(request.url)
     const next = safeNextPath(url.searchParams.get('next'))
     const ticket = openAccessTicket(url.searchParams.get('ticket'), entry.slug)
     if (!ticket || ticket.v !== entry.access_version) return seeOther(new URL(next, originOf(entry.slug, request)).toString())
+    const secureContext = isSecureRequest(request) || localPublishHost() !== null
+    if (url.searchParams.get(FRAMED_PARAM) === '1' && ticket.grant === 'member' && secureContext) return intoFramedPage(entry, request, next, ticket.grant, ticket.sub)
     return intoPage(entry.slug, request, next, entry, ticket.grant, ticket.sub)
 }
 
@@ -305,7 +322,7 @@ function isDataPath(path: string[]): boolean {
 }
 
 function mayOpenRequest(entry: PublishedEntry, request: Request): boolean {
-    return mayOpen(entry, readAccessCookie(request.headers.get('cookie'), isSecureRequest(request)))
+    return mayOpenWithCookies(entry, request.headers.get('cookie'), isSecureRequest(request))
 }
 
 // Only a page or a site runs the script that reads its tables: any other file has no data to serve.
@@ -320,7 +337,7 @@ export async function GET(request: Request, context: Params): Promise<Response> 
     const { entry, path } = target
     const action = reserved(path)
 
-    if (action === 'logout') return seeOther(new URL('/', originOf(target.slug, request)).toString(), clearAccessCookieHeader(isSecureRequest(request)))
+    if (action === 'logout') return seeOther(new URL('/', originOf(target.slug, request)).toString(), ...clearAccessCookieHeaders(isSecureRequest(request)))
     if (!entry) return notFound()
     if (action === 'og.png') return serveOgImage(entry)
     if (action === 'auth') return redeemTicket(entry, request)

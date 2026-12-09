@@ -1,10 +1,12 @@
 import { internalPath } from '@/lib/auth/internal-path'
 import 'server-only'
 import type { Database } from '@/app/api/database.types'
-import { workspaceBrand } from '@/lib/brand/workspace'
+import { APP_URL } from '@/lib/app-url'
+import { organizationRootDomain } from '@/lib/brand/root-domain'
+import { workspaceAppUrl, workspaceBrand, workspaceStableUrl } from '@/lib/brand/workspace'
 import { isPublishedAccess, type PublishedAccess } from '@/lib/published/access'
-import { mintAccessCookie, openAccessCookie, type AccessClaims, type AccessGrant } from '@/lib/published/access-ticket'
-import { publishedSiteOrigin } from '@/lib/published/host'
+import { mintAccessCookie, mintAccessTicket, openAccessCookie, type AccessClaims, type AccessGrant } from '@/lib/published/access-ticket'
+import { localPublishHost, publishedSiteOrigin } from '@/lib/published/host'
 import { resolveSitePath } from '@/lib/published/site-path'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -55,7 +57,7 @@ export function opensInViewer(entry: Pick<PublishedEntry, 'kind' | 'content_type
 
 // On a secure origin the cookie takes the `__Host-` prefix, which pins it to this host and path `/`
 // whatever a page's script tries. Plain-HTTP dev hosts (`<slug>.localhost`) cannot carry it.
-export function accessCookieName(secure: boolean): string {
+function accessCookieName(secure: boolean): string {
     return secure ? '__Host-rr_access' : 'rr_access'
 }
 
@@ -64,13 +66,21 @@ export function isSecureRequest(request: Request): boolean {
     return (forwarded ?? new URL(request.url).protocol.replace(':', '')) === 'https'
 }
 
-export function readAccessCookie(cookieHeader: string | null, secure: boolean): string | null {
+// A page opened in a tab and the same page shown in the chat's frame each hold a cookie of that name:
+// the frame's lives in the app's partition. A browser that lets both through sends both.
+function readAccessCookies(cookieHeader: string | null, secure: boolean): string[] {
     const name = accessCookieName(secure)
+    const values: string[] = []
     for (const part of (cookieHeader ?? '').split(';')) {
         const [key, ...value] = part.trim().split('=')
-        if (key === name) return value.join('=')
+        if (key === name) values.push(value.join('='))
     }
-    return null
+    return values
+}
+
+export function mayOpenWithCookies(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookieHeader: string | null, secure: boolean): boolean {
+    if (entry.access === 'public') return true
+    return readAccessCookies(cookieHeader, secure).some(cookie => mayOpen(entry, cookie))
 }
 
 export function grantFor(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookie: string | null): AccessClaims | null {
@@ -79,7 +89,7 @@ export function grantFor(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access
 }
 
 // Members pass whatever the mode: a link is always open to the workspace that published it.
-export function mayOpen(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookie: string | null): boolean {
+function mayOpen(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_version'>, cookie: string | null): boolean {
     if (entry.access === 'public') return true
     const grant = grantFor(entry, cookie)
     if (!grant) return false
@@ -89,13 +99,52 @@ export function mayOpen(entry: Pick<PublishedEntry, 'slug' | 'access' | 'access_
     return false
 }
 
-export function accessCookieHeader(entry: Pick<PublishedEntry, 'slug' | 'access_version'>, grant: AccessGrant, sub: string, secure: boolean, maxAgeSeconds: number): string {
-    const value = mintAccessCookie({ slug: entry.slug, v: entry.access_version, grant, sub })
-    return [`${accessCookieName(secure)}=${value}`, 'Path=/', `Max-Age=${maxAgeSeconds}`, 'HttpOnly', 'SameSite=Lax', ...(secure ? ['Secure'] : [])].join('; ')
+// `framed`: the page is shown inside the app, whose site is not this one. A `Lax` cookie never reaches
+// a frame of another site, so that one is `None` and `Partitioned`: kept under the app's site only, it
+// opens nothing for another site that would frame the same page.
+// A dev host (`<slug>.localhost`) is a secure context too: it takes the `Secure` a partitioned cookie needs.
+function cookieAttributes(secure: boolean, framed: boolean): string[] {
+    if (framed) return ['HttpOnly', 'SameSite=None', 'Secure', 'Partitioned']
+    return ['HttpOnly', 'SameSite=Lax', ...(secure ? ['Secure'] : [])]
 }
 
-export function clearAccessCookieHeader(secure: boolean): string {
-    return [`${accessCookieName(secure)}=`, 'Path=/', 'Max-Age=0', 'HttpOnly', 'SameSite=Lax', ...(secure ? ['Secure'] : [])].join('; ')
+export function accessCookieHeader(entry: Pick<PublishedEntry, 'slug' | 'access_version'>, grant: AccessGrant, sub: string, secure: boolean, maxAgeSeconds: number, framed = false): string {
+    const value = mintAccessCookie({ slug: entry.slug, v: entry.access_version, grant, sub })
+    return [`${accessCookieName(secure)}=${value}`, 'Path=/', `Max-Age=${maxAgeSeconds}`, ...cookieAttributes(secure, framed)].join('; ')
+}
+
+export function clearAccessCookieHeaders(secure: boolean): string[] {
+    const clear = (framed: boolean) => [`${accessCookieName(secure)}=`, 'Path=/', 'Max-Age=0', ...cookieAttributes(secure, framed)].join('; ')
+    return [clear(false), clear(true)]
+}
+
+export const FRAMED_PARAM = 'frame'
+
+// Where a member opens a page: its host, with a one-minute ticket it trades for its cookie. `framed`:
+// the page is shown inside the app (the chat), whose site is not the page's, and its cookie has to be
+// one a frame may carry. Null where pages have no host of their own.
+export function memberTicketUrl(entry: Pick<PublishedEntry, 'slug' | 'access_version'>, userId: string, options: { next?: string; framed?: boolean } = {}): string | null {
+    const origin = publishedSiteOrigin(entry.slug)
+    if (!origin) return null
+    const params = new URLSearchParams({ ticket: mintAccessTicket({ slug: entry.slug, v: entry.access_version, grant: 'member', sub: userId }) })
+    if (options.next && options.next !== '/') params.set('next', options.next)
+    if (options.framed) params.set(FRAMED_PARAM, '1')
+    return `${origin}/__rerun/auth?${params.toString()}`
+}
+
+// Who may show a protected page inside a frame: the app its workspace opens, nothing else. A public
+// page stays free to frame, as anyone may already embed it on their own site.
+export async function frameAncestorsPolicy(entry: Pick<PublishedEntry, 'access' | 'workspace_id'>): Promise<string | null> {
+    if (entry.access === 'public') return null
+    const origins = new Set([APP_URL])
+    if (organizationRootDomain()) {
+        origins.add(await workspaceAppUrl(entry.workspace_id))
+        const stable = await workspaceStableUrl(entry.workspace_id)
+        if (stable) origins.add(stable)
+    }
+    const devHost = localPublishHost()
+    if (devHost) origins.add(`http://${devHost}`)
+    return `frame-ancestors 'self' ${[...origins].map(origin => new URL(origin).origin).join(' ')}`
 }
 
 // Only a path on the same host, so a gate can never be turned into a redirect to anywhere else.

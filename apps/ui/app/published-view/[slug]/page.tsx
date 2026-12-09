@@ -10,7 +10,7 @@ import { MarkdownViewer } from '@/components/published/viewers/MarkdownViewer'
 import { MediaViewer } from '@/components/published/viewers/MediaViewer'
 import { PdfViewer } from '@/components/published/viewers/PdfViewer'
 import { workspaceBrand } from '@/lib/brand/workspace'
-import { loadPublished, loadWorkspaceBrand, mayOpen, opensInViewer, previewImageUrl, readAccessCookie, type PublishedEntry } from '@/lib/published/gate'
+import { loadPublished, loadWorkspaceBrand, mayOpenWithCookies, opensInViewer, previewImageUrl, type PublishedEntry } from '@/lib/published/gate'
 import { extractPublishedSlug, publishedSiteOrigin } from '@/lib/published/host'
 import { requestHost } from '@/lib/request-host'
 import { fileNameOf, isMarkdownDeck, viewerKindOf } from '@/lib/published/viewer-kind'
@@ -34,7 +34,7 @@ const openableEntry = cache(async (slug: string): Promise<PublishedEntry | null>
     const entry = await loadPublished(slug)
     if (!entry || !opensInViewer(entry)) return null
     const secure = requestHeaders.get('x-forwarded-proto')?.split(',')[0].trim() === 'https'
-    return mayOpen(entry, readAccessCookie(requestHeaders.get('cookie'), secure)) ? entry : null
+    return mayOpenWithCookies(entry, requestHeaders.get('cookie'), secure) ? entry : null
 })
 
 async function readText(entry: PublishedEntry): Promise<{ text: string; truncated: boolean } | null> {
