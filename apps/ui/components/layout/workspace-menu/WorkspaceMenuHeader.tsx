@@ -1,19 +1,24 @@
 'use client'
 
+import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
 import { DisabledWithReason } from '@/components/layout/workspace-menu/DisabledWithReason'
 import { DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
+import { EditableName } from '@/components/ui/editable-name'
+import { useErrorText } from '@/hooks/useErrorText'
 import type { RerunCredit } from '@/lib/engine/ai-sources'
 import { ChevronsUpDownIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
+import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import type { useSession } from '@/supabase/session/SessionProvider'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { activeAgentLimitFor, isLifetimePlan } from '@rerun/cloud/billing'
 import { CreditMeter } from '@rerun/cloud/billing.client'
 import { WorkspaceLogoImage } from '@rerun/ui/chrome'
 import { useTranslations } from 'next-intl'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type KeyboardEvent, type ReactNode, type RefObject, type SyntheticEvent } from 'react'
+import { toast } from 'sonner'
 
 type SessionWorkspace = NonNullable<ReturnType<typeof useSession>['workspace']>
 
@@ -27,6 +32,37 @@ function workspaceSummary(workspace: SessionWorkspace, t: WorkspaceMenuTranslato
     const limits = agents == null ? t('summary.limitsUnlimited', { seats }) : t('summary.limits', { agents, seats })
     if (trialing) return t('summary.trial', { limits })
     return isLifetimePlan(workspace) ? t('summary.lifetime', { limits }) : limits
+}
+
+// The name sits inside the menu item that opens the list of workspaces: a click, a move or a key on it
+// would open that list, take the focus back from the field or feed the menu's typeahead.
+const keepFromMenu = (event: SyntheticEvent) => event.stopPropagation()
+const keepKeysFromMenu = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape') event.stopPropagation()
+}
+
+// Escape in the name being edited only gives the edit up. Radix hears it on the document before the
+// field does, so the menu and the list beside it have to let it go themselves.
+export const keepEscapeForName = (event: globalThis.KeyboardEvent) => {
+    if (event.target instanceof HTMLInputElement) event.preventDefault()
+}
+
+// Radix moves the focus to whatever item the mouse moves over or leaves, which would blur the field
+// and save a half-typed name. A prevented pointer event makes Radix skip its handler; React builds
+// its events from the native one, so preventing it on the document, before React, reaches them all.
+function useHoldMenuWhileEditing(nameRef: RefObject<HTMLElement | null>) {
+    useEffect(() => {
+        const hold = (event: PointerEvent) => {
+            const active = document.activeElement
+            if (active instanceof HTMLInputElement && nameRef.current?.contains(active)) event.preventDefault()
+        }
+        document.addEventListener('pointermove', hold, true)
+        document.addEventListener('pointerout', hold, true)
+        return () => {
+            document.removeEventListener('pointermove', hold, true)
+            document.removeEventListener('pointerout', hold, true)
+        }
+    }, [nameRef])
 }
 
 // A sandbox has no settings, members nor billing of its own, but it runs on a machine of its own,
@@ -61,14 +97,33 @@ export function WorkspaceMenuHeader({
     const t = useTranslations('layout.workspaceMenu')
     const openBilling = useBillingStore(s => s.openBilling)
     const openWorkspacePanel = useWorkspaceSettingsStore(s => s.openWorkspacePanel)
+    const errorText = useErrorText()
+    const { refreshWorkspace } = useSession()
     const managed = manager !== null
     const trialing = workspace.subscription_status === 'trialing'
+    const renamable = workspaceAdmin && !workspace.is_sandbox
+    const nameRef = useRef<HTMLSpanElement>(null)
+    useHoldMenuWhileEditing(nameRef)
+
+    const rename = async (next: string) => {
+        const formData = new FormData()
+        formData.set('name', next)
+        const result = await updateWorkspaceAction(formData)
+        if (result.ok) await refreshWorkspace()
+        else toast.error(errorText(result))
+    }
 
     const identity = (
         <div className="flex min-w-0 flex-1 items-center gap-2.5 text-start">
             <WorkspaceLogoImage src={workspace.icon_url || activeIcon} fallbackSrc={activeIcon} className="size-8 shrink-0 rounded-full object-cover" />
             <div className="min-w-0">
-                <div className="truncate text-sm font-medium text-foreground">{name}</div>
+                {renamable ? (
+                    <span ref={nameRef} className="flex min-w-0" onPointerDown={keepFromMenu} onPointerUp={keepFromMenu} onPointerMove={keepFromMenu} onClick={keepFromMenu} onKeyDown={keepKeysFromMenu}>
+                        <EditableName name={name} onRename={next => void rename(next)} label={t('rename')} maxLength={WORKSPACE_NAME_MAX} className="text-foreground" inputClassName="h-5 rounded px-1 py-0 text-sm md:text-sm" />
+                    </span>
+                ) : (
+                    <div className="truncate text-sm font-medium text-foreground">{name}</div>
+                )}
                 <div className="truncate text-xs text-muted-foreground">{workspaceSummary(workspace, t)}</div>
             </div>
         </div>
@@ -90,7 +145,7 @@ export function WorkspaceMenuHeader({
     ) : (
         <DropdownMenuSub>
             <DropdownMenuSubTrigger className="p-1 [&>svg:last-child]:text-muted-foreground">{identity}</DropdownMenuSubTrigger>
-            <DropdownMenuSubContent className="w-60 max-h-[calc(100dvh-5rem)] overflow-y-auto">{workspacesSection}</DropdownMenuSubContent>
+            <DropdownMenuSubContent className="w-60 max-h-[calc(100dvh-5rem)] overflow-y-auto" onEscapeKeyDown={keepEscapeForName}>{workspacesSection}</DropdownMenuSubContent>
         </DropdownMenuSub>
     )
 

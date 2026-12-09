@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "Робочий простір",
+        "rename": "Перейменувати робочий простір",
         "summary": {
             "sandbox": "Пісочниця експерта",
             "seats": "{count, plural, one {# місце} few {# місця} many {# місць} other {# місця}}",

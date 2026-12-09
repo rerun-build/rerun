@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "סביבת עבודה",
+        "rename": "שינוי שם סביבת העבודה",
         "summary": {
             "sandbox": "Sandbox של מומחה",
             "seats": "{count, plural, one {מושב אחד} two {שני מושבים} other {# מושבים}}",

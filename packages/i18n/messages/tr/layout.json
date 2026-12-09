@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "Çalışma alanı",
+        "rename": "Çalışma alanını yeniden adlandır",
         "summary": {
             "sandbox": "Uzman sandbox'ı",
             "seats": "{count, plural, one {# kullanıcı} other {# kullanıcı}}",

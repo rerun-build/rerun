@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "Workspace",
+        "rename": "Workspace hernoemen",
         "summary": {
             "sandbox": "Expert-sandbox",
             "seats": "{count, plural, one {# plek} other {# plekken}}",

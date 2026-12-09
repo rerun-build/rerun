@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "Spațiu de lucru",
+        "rename": "Redenumește spațiul de lucru",
         "summary": {
             "sandbox": "Sandbox de expert",
             "seats": "{count, plural, one {# loc} few {# locuri} other {# de locuri}}",

@@ -371,9 +371,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         channelId: 'workspace-provider',
         filter: user?.workspace_id ? { column: 'id', value: user.workspace_id } : undefined,
         enabled: !!user?.workspace_id,
-        onUpdate: updatedWorkspace => {
-            setWorkspace(updatedWorkspace as Workspace)
-        },
+        onUpdate: updatedWorkspace => showWorkspace(updatedWorkspace as Workspace),
     })
 
     useRealtimeSubscription('workspace_members', {
@@ -459,9 +457,15 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         return data ?? []
     }
 
+    // The list of workspaces carries the open one too: a rename shows in both.
+    function showWorkspace(row: Workspace | null) {
+        setWorkspace(row)
+        if (row) setWorkspaces(list => list.map(item => (item.id === row.id ? row : item)))
+    }
+
     async function fetchWorkspace() {
         const { data } = await selectSingle(supabase, 'workspaces', SESSION_WORKSPACE_COLUMNS, { id: user?.workspace_id })
-        setWorkspace(data)
+        showWorkspace(data)
         setWorkspaceLoading(false)
     }
 

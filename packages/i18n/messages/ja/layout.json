@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "ワークスペース",
+        "rename": "ワークスペース名を変更",
         "summary": {
             "sandbox": "エキスパート用サンドボックス",
             "seats": "{count, plural, other {#席}}",

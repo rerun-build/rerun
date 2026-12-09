@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "工作区",
+        "rename": "重命名工作区",
         "summary": {
             "sandbox": "专家沙盒",
             "seats": "{count, plural, other {# 个席位}}",

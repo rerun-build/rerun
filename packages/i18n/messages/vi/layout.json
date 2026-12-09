@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "Workspace",
+        "rename": "Đổi tên workspace",
         "summary": {
             "sandbox": "Sandbox chuyên gia",
             "seats": "{count, plural, other {# chỗ}}",

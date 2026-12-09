@@ -20,7 +20,7 @@ import { WorkspaceMenuBilling } from '@/components/layout/workspace-menu/Workspa
 import { WorkspaceMenuDeveloper } from '@/components/layout/workspace-menu/WorkspaceMenuDeveloper'
 import { WorkspaceMenuDialogs } from '@/components/layout/workspace-menu/WorkspaceMenuDialogs'
 import { WorkspaceMenuFooter } from '@/components/layout/workspace-menu/WorkspaceMenuFooter'
-import { WorkspaceMenuHeader } from '@/components/layout/workspace-menu/WorkspaceMenuHeader'
+import { keepEscapeForName, WorkspaceMenuHeader } from '@/components/layout/workspace-menu/WorkspaceMenuHeader'
 import { WorkspaceMenuMachine } from '@/components/layout/workspace-menu/WorkspaceMenuMachine'
 import { WorkspaceMenuRoles } from '@/components/layout/workspace-menu/WorkspaceMenuRoles'
 import { WorkspaceMenuWorkspaces } from '@/components/layout/workspace-menu/WorkspaceMenuWorkspaces'
@@ -194,6 +194,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     align="start"
                     side="bottom"
                     className="w-64 max-h-[calc(100dvh-5rem)] overflow-y-auto"
+                    onEscapeKeyDown={keepEscapeForName}
                 >
                     {sections.map((section, index) => (
                         <Fragment key={index}>

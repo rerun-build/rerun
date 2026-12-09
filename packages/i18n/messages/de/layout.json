@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "Workspace",
+        "rename": "Workspace umbenennen",
         "summary": {
             "sandbox": "Experten-Sandbox",
             "seats": "{count, plural, one {# Platz} other {# Plätze}}",

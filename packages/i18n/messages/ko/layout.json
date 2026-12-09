@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "워크스페이스",
+        "rename": "워크스페이스 이름 바꾸기",
         "summary": {
             "sandbox": "전문가 샌드박스",
             "seats": "{count, plural, other {좌석 #개}}",

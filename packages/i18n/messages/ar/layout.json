@@ -83,6 +83,7 @@
     },
     "workspaceMenu": {
         "defaultName": "مساحة العمل",
+        "rename": "إعادة تسمية مساحة العمل",
         "summary": {
             "sandbox": "بيئة اختبار الخبير",
             "seats": "{count, plural, zero {لا مقاعد} one {مقعد واحد} two {مقعدان} few {# مقاعد} many {# مقعدًا} other {# مقعد}}",
