@@ -58,8 +58,9 @@ function requirePath(c: Context, key = 'path'): string {
     return path
 }
 
-// What else has to follow a file that moves or goes away: the Brain's filing of the shared folder.
+// What else has to follow a file that lands, moves or goes away: the Brain's filing of the shared folder.
 export type FileChangeHooks = {
+    written: (path: string) => Promise<void>
     moved: (from: string, to: string) => Promise<void>
     removed: (path: string) => Promise<void>
 }
@@ -123,6 +124,7 @@ export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileC
     router.put('/', async c => {
         const body = writeFileSchema.parse(await c.req.json())
         await store.writeText(getRoot(c), body.path, body.content)
+        await hooks?.written(body.path)
         return c.json({ path: body.path, bytes: body.content.length }, 201)
     })
 
@@ -134,6 +136,7 @@ export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileC
         const path = c.req.query('path') ?? (dir ? `${dir.replace(/\/$/, '')}/${file.name}` : file.name)
         const data = new Uint8Array(await file.arrayBuffer())
         await store.writeBytes(getRoot(c), path, data)
+        await hooks?.written(path)
         return c.json({ path, bytes: data.byteLength }, 201)
     })
 
@@ -154,6 +157,7 @@ export function createFilesRouter(getRoot: (c: Context) => string, hooks?: FileC
         if (declared > MAX_UPLOAD_FILE_BYTES) throw badRequest(`This file is larger than the ${MAX_UPLOAD_FILE_BYTES / 1024 / 1024} MB upload limit.`)
 
         const bytes = await store.writeStream(getRoot(c), path, body, MAX_UPLOAD_FILE_BYTES)
+        await hooks?.written(path)
         return c.json({ path, bytes }, 201)
     })
 

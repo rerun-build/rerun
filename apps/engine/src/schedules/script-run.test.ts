@@ -117,6 +117,16 @@ describe('firing a script routine', () => {
         expect((await listRunsByAgent(agent.id, { triggerSlug: 'hello' }))[0]).not.toHaveProperty('scriptOutput')
     })
 
+    it('files what the script wrote in the shared folder under the routine', async () => {
+        const { listFileMeta } = await import('../brain/files.js')
+        const named = { ...agent, config: { ...agent.config, name: 'scripter' } } as LoadedAgent
+        await mkdir(resolve(sharedDir(), 'exports'), { recursive: true })
+        const schedule = await writeSchedule(agent.id, { name: 'Weekly export', body: 'echo "a,b" > weekly.csv', cron: '0 * * * *', kind: 'script', script: { runsOn: null, folder: 'shared/exports', timeoutSec: 60, notify: 'failures' } })
+        const { settled } = await fireScript(named, schedule, { markFired: false })
+        await settled
+        expect(await listFileMeta()).toContainEqual(expect.objectContaining({ path: 'exports/weekly.csv', createdBy: 'routine:scripter:Weekly export' }))
+    })
+
     it('tells the hub of a failure, with the exit code and the last line', async () => {
         const schedule = await writeSchedule(agent.id, { name: 'Broken', body: 'echo boom; exit 2', cron: '0 * * * *', kind: 'script' })
         const { runId, settled } = await fireScript(agent, schedule, { markFired: false })

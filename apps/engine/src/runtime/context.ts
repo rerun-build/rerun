@@ -82,6 +82,8 @@ export type RunContext = {
     calledBy?: CalledBy
     // See `runsReadOnly`.
     readOnly?: boolean
+    // The routine that started the run: what it writes in the shared folder is filed under it.
+    routine?: string
     // See `offersTeamRequests`.
     teamRequests?: boolean
 }

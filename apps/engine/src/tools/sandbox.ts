@@ -1,6 +1,7 @@
 import { resolve, relative, isAbsolute, sep, dirname, basename, join } from 'node:path'
 import { lstat, readlink, realpath } from 'node:fs/promises'
 import { workspaceDir } from '../config/paths.js'
+import { isPathGone } from '../lib/errors.js'
 
 const MAX_LINK_HOPS = 40
 
@@ -17,11 +18,6 @@ export function resolveWithin(root: string, path: string): string {
     return target
 }
 
-const isMissing = (err: unknown): boolean => {
-    const code = (err as NodeJS.ErrnoException).code
-    return code === 'ENOENT' || code === 'ENOTDIR'
-}
-
 // Where `path` lands once every symlink is followed, including the part that does not exist yet:
 // the deepest existing ancestor goes through `realpath`, and a dangling link on the way is followed
 // by hand so a write that would create its target is judged on where that target would be.
@@ -29,7 +25,7 @@ async function realpathExisting(path: string, hops = 0): Promise<string> {
     try {
         return await realpath(path)
     } catch (err) {
-        if (!isMissing(err)) throw err
+        if (!isPathGone(err)) throw err
     }
     const parent = dirname(path)
     if (parent === path) throw new Error(`Cannot resolve ${path}`)

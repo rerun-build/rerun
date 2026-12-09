@@ -6,6 +6,7 @@ import { billedModel, compactionThreshold, runContextWindow } from './compaction
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
 import { createInRunCompactor, keepInRunSummary } from './compaction/in-run.js'
 import { wholeWorkspaceState, workspaceStateUpdate } from '../agents/workspace-state.js'
+import { fileAuthorOf, fileRunWrites } from '../brain/files.js'
 import { pruneToolOutputs } from './compaction/prune.js'
 import { canonicalHitlName, findPendingHitl, hitlStepLacksMessage, hitlTurnIsOver, isHitlToolName, type PendingHitl } from '../tools/builtin/hitl.js'
 import { resolveModel, type ModelOverride, type ResolvedModel } from '../agents/providers.js'
@@ -274,6 +275,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
 
     const endRun = async (settlement: Settlement): Promise<AttemptOutcome> => {
         await state.appendP.catch(() => {})
+        if (!readOnly) await fileRunWrites({ agentId: state.agent.id, author: fileAuthorOf(state.agent.config.name, trigger.source === 'schedule' ? trigger.name : undefined), sinceMs: startedAt })
 
         let outcome: RunOutcome
         let pending: PendingHitl | null = null

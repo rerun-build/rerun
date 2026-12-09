@@ -11,6 +11,12 @@ export class HttpError extends Error {
     }
 }
 
+// A file or folder that went away while it was being read, or whose parent became a file.
+export function isPathGone(err: unknown): boolean {
+    const code = (err as NodeJS.ErrnoException).code
+    return code === 'ENOENT' || code === 'ENOTDIR'
+}
+
 export const notFound = (what: string) => new HttpError(404, `${what} not found`)
 
 export const badRequest = (message: string) => new HttpError(400, message)

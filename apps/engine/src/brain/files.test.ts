@@ -6,7 +6,8 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-brain-files-')
 process.env.RERUN_API_KEY = ''
 
 const { describe, expect, it, beforeEach } = await import('vitest')
-const { mkdir, writeFile } = await import('node:fs/promises')
+const { mkdir, rm, stat, utimes, writeFile } = await import('node:fs/promises')
+const { sleep } = await import('@rerun/contracts')
 const { sharedDir } = await import('../config/paths.js')
 const { getBrainDb } = await import('../db/brainDb.js')
 const files = await import('./files.js')
@@ -85,6 +86,104 @@ describe('filing the shared folder', () => {
         await client.execute("UPDATE brain_files SET created_at = '2020-01-01T00:00:00.000Z' WHERE path = 'incoming.pdf'")
         await files.listFileMeta()
         expect((await client.execute("SELECT count(*) AS n FROM brain_files WHERE path = 'incoming.pdf'")).rows[0].n).toBe(0)
+    })
+})
+
+const birthTimeKept = await (async () => {
+    const probe = resolve(process.env.RERUN_DATA_DIR!, 'birth-probe')
+    await writeFile(probe, 'x')
+    return (await stat(probe)).birthtimeMs > 0
+})()
+
+describe('filing what a run wrote by path', () => {
+    const dayAgo = new Date(Date.now() - 24 * 60 * 60_000)
+
+    beforeEach(async () => {
+        await rm(sharedDir(), { recursive: true, force: true })
+    })
+
+    async function touchBefore(path: string) {
+        await touch(path)
+        await utimes(resolve(sharedDir(), path), dayAgo, dayAgo)
+    }
+
+    // A file made before the run: past the coarse clock the disk stamps it with, then the run starts.
+    async function startAfterSetup(): Promise<number> {
+        await sleep(50)
+        return Date.now() - 10
+    }
+
+    it('files the files changed since the run started under its author and Box, and leaves the older ones', async () => {
+        await touchBefore('old/report.csv')
+        const startedAt = await startAfterSetup()
+        await touch('exports/weekly.csv')
+        await setAgentBoxes({ a1: 'box-sales' })
+        await files.fileRunWrites({ agentId: 'a1', author: 'agent:ada', sinceMs: startedAt })
+        expect(await files.listFileMeta()).toEqual([expect.objectContaining({ path: 'exports/weekly.csv', createdBy: 'agent:ada', spaceId: 'box-sales' })])
+    })
+
+    it('keeps the author of a file already filed, and skips hidden folders and installed packages', async () => {
+        const startedAt = Date.now() - 1000
+        await touch('notes.md')
+        await files.recordFileCreated('notes.md', 'agent:scout', 'box-sales')
+        await touch('.cache/tmp.bin')
+        await touch('tool/node_modules/lib/index.js')
+        await touch('tool/run.sh')
+        await files.fileRunWrites({ agentId: 'a1', author: 'agent:ada', sinceMs: startedAt })
+        expect((await files.listFileMeta()).map(({ path, createdBy }) => ({ path, createdBy }))).toEqual([
+            { path: 'notes.md', createdBy: 'agent:scout' },
+            { path: 'tool/run.sh', createdBy: 'agent:ada' },
+        ])
+    })
+
+    it('leaves a file the hub sent to the person who sent it, even when a run ends meanwhile', async () => {
+        const startedAt = Date.now() - 1000
+        await touch('upload.pdf')
+        await files.recordFileSent('upload.pdf')
+        await files.fileRunWrites({ agentId: 'a1', author: 'agent:ada', sinceMs: startedAt })
+        expect(await files.listFileMeta()).toEqual([expect.objectContaining({ path: 'upload.pdf', createdBy: null })])
+        await files.setFileMeta({ paths: ['upload.pdf'], author: 'user:theo' })
+        expect(await files.listFileMeta()).toEqual([expect.objectContaining({ path: 'upload.pdf', createdBy: 'user:theo' })])
+    })
+
+    it.skipIf(!birthTimeKept)('files a file copied with its old date kept, by when it landed', async () => {
+        const startedAt = Date.now() - 1000
+        await touchBefore('downloads/data.zip')
+        await files.fileRunWrites({ agentId: 'a1', author: 'agent:ada', sinceMs: startedAt })
+        expect(await files.listFileMeta()).toEqual([expect.objectContaining({ path: 'downloads/data.zip', createdBy: 'agent:ada' })])
+    })
+
+    it('files what lands in a filed folder the way the folder is filed, the author of a sent file included', async () => {
+        await touch('brand/guide.pdf')
+        await files.setFileMeta({ paths: ['brand'], tags: ['acme'], spaceId: 'box-marketing', author: 'user:theo' })
+        await setAgentBoxes({ a1: 'box-sales' })
+        const startedAt = await startAfterSetup()
+        await touch('brand/logos/logo.svg')
+        await files.recordFileSent('brand/logos/logo.svg')
+        await touch('brand/new.csv')
+        await files.fileRunWrites({ agentId: 'a1', author: 'agent:ada', sinceMs: startedAt })
+        const filed = (await files.listFileMeta()).map(({ path, createdBy, spaceId, tags }) => ({ path, createdBy, spaceId, tags }))
+        expect(filed).toEqual([
+            { path: 'brand', createdBy: 'user:theo', spaceId: 'box-marketing', tags: ['acme'] },
+            { path: 'brand/logos/logo.svg', createdBy: 'user:theo', spaceId: 'box-marketing', tags: ['acme'] },
+            { path: 'brand/new.csv', createdBy: 'agent:ada', spaceId: 'box-marketing', tags: ['acme'] },
+        ])
+    })
+
+    it('files what a routine wrote under the routine', () => {
+        expect(files.fileAuthorOf('ada')).toBe('agent:ada')
+        expect(files.fileAuthorOf('ada', 'Weekly export')).toBe('routine:ada:Weekly export')
+    })
+
+    it('follows a coworker that is renamed, its routines included', async () => {
+        await touch('a.csv')
+        await touch('b.csv')
+        await touch('c.csv')
+        await files.recordFileCreated('a.csv', 'agent:ada', null)
+        await files.recordFileCreated('b.csv', 'routine:ada:Weekly export', null)
+        await files.recordFileCreated('c.csv', 'routine:adam:Daily', null)
+        await files.reattributeFiles('agent:ada', 'agent:grace')
+        expect((await files.listFileMeta()).map(file => file.createdBy)).toEqual(['agent:grace', 'routine:grace:Weekly export', 'routine:adam:Daily'])
     })
 })
 

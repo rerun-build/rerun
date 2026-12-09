@@ -5,6 +5,7 @@ import { resolve, sep } from 'node:path'
 import { errorMessage, SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_EXIT_CODE, scheduleScriptSchema, type ScheduleScript } from '@rerun/contracts'
 import { agentProcessEnv } from '../agents/process-env.js'
 import type { LoadedAgent } from '../agents/types.js'
+import { fileAuthorOf, fileRunWrites } from '../brain/files.js'
 import { sharedDir } from '../config/paths.js'
 import { startScriptRun } from '../db/repos/runs.js'
 import { childProcessEnv } from '../lib/child-env.js'
@@ -136,6 +137,7 @@ export async function fireScript(agent: LoadedAgent, schedule: Schedule, opts?: 
     const settled = execute
         .catch((err: unknown) => failure(errorMessage(err)))
         .then(async result => {
+            if (!script.runsOn) await fileRunWrites({ agentId: agent.id, author: fileAuthorOf(agent.config.name, schedule.name), sinceMs: Date.parse(firedAt) })
             await settleAndAnnounce(agent.id, run.id, { ...schedule, script }, result)
             if (result.cancelled) return
             if (result.exitCode !== 0) logger.warn({ agent: agent.id, schedule: schedule.slug, exitCode: result.exitCode, error: result.error }, 'script routine failed')

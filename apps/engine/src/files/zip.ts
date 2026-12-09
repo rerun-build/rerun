@@ -4,7 +4,7 @@ import { stat } from 'node:fs/promises'
 import { relative, sep } from 'node:path'
 import { Readable } from 'node:stream'
 import { Zip, ZipDeflate, ZipPassThrough } from 'fflate'
-import { HttpError, badRequest } from '../lib/errors.js'
+import { HttpError, badRequest, isPathGone } from '../lib/errors.js'
 import { resolveWithinReal } from '../tools/sandbox.js'
 import { walkFiles } from './store.js'
 
@@ -22,12 +22,6 @@ const COMPRESSED_EXTENSIONS = new Set([
 ])
 
 export type ZipEntry = { path: string; name: string; modifiedAt: Date; mode: number }
-
-// A folder a coworker works in changes while it is zipped: a file gone by the time it is reached is left out.
-function isGone(err: unknown): boolean {
-    const code = (err as NodeJS.ErrnoException).code
-    return code === 'ENOENT' || code === 'ENOTDIR'
-}
 
 function tooLarge(reason: string): HttpError {
     return new HttpError(413, `This folder is too large for one ZIP (${reason}). Download its subfolders one by one.`)
@@ -47,8 +41,9 @@ export async function listFolderForZip(root: string, rel: string, limits: ZipLim
     let totalBytes = 0
     const entries: ZipEntry[] = []
     for (const path of paths) {
+        // A folder a coworker works in changes while it is zipped: a file gone by the time it is reached is left out.
         const info = await stat(path).catch((err: unknown) => {
-            if (isGone(err)) return null
+            if (isPathGone(err)) return null
             throw err
         })
         if (!info) continue
@@ -74,7 +69,7 @@ async function openForZip(path: string): Promise<ReadStream | null> {
         return stream
     } catch (err) {
         stream.destroy()
-        if (isGone(err)) return null
+        if (isPathGone(err)) return null
         throw err
     }
 }

@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import type { RunContext } from '../../runtime/context.js'
 
 const dataDir = mkdtempSync(resolve(tmpdir(), 'rerun-shared-'))
 process.env.RERUN_DATA_DIR = dataDir
@@ -31,6 +32,15 @@ describe('shared tools', () => {
         const res = await run(toolsB, 'shared_edit', { path: 'handoff/data.txt', oldString: 'from a', newString: 'edited by b' })
         expect(res).toContain('Edited')
         expect(await run(toolsA, 'shared_read', { path: 'handoff/data.txt' })).toBe('edited by b')
+    })
+
+    it('files what it writes under the coworker, or under the routine that runs it', async () => {
+        const { listFileMeta } = await import('../../brain/files.js')
+        const ada = (routine?: string) => ({ agent: { id: 'agent-ada', config: { name: 'ada' } }, routine }) as unknown as RunContext
+        await run(sharedTools(ada()), 'shared_write', { path: 'ada/notes.md', content: 'x' })
+        await run(sharedTools(ada('Weekly export')), 'shared_write', { path: 'exports/weekly.csv', content: 'x' })
+        const authors = Object.fromEntries((await listFileMeta()).map(file => [file.path, file.createdBy]))
+        expect(authors).toMatchObject({ 'ada/notes.md': 'agent:ada', 'exports/weekly.csv': 'routine:ada:Weekly export' })
     })
 
     it('blocks paths that escape the shared root', async () => {
