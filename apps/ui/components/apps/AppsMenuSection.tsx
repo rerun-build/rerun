@@ -9,7 +9,7 @@ import type { AppSlug } from '@/lib/apps/types'
 
 const MENU_GLYPHS: Record<AppSlug, ComponentType<{ className?: string }>> = { linkedin: LinkedInIcon, whatsapp: WhatsAppIcon, slack: SlackIcon }
 
-// The workspace menu's own place for the paid apps it runs, each shown once it holds an account.
+// The workspace menu's own place for the paid apps offered to the workspace, with or without an account.
 export function AppsMenuSection({ apps, onOpen }: { apps: AppSlug[]; onOpen: (slug: AppSlug) => void }) {
     const t = useTranslations('apps.menu')
     return (

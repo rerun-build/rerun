@@ -10,7 +10,6 @@ import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { UpgradePill } from '@rerun/cloud/billing.client'
 import { OrganizationMenuItem } from '@rerun/cloud/organizations.client'
 import { usePaidAppsStore } from '@rerun/cloud/apps.client'
-import type { AppSlug } from '@rerun/cloud/apps'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WhatsNewMenuItem } from '@/components/layout/ToolbarActions'
@@ -40,29 +39,9 @@ import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvi
 import { ChevronDownIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { abortWorkspaceSwitch, beginWorkspaceSwitch, enterActiveWorkspace } from '@/lib/workspace/workspace-switch'
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useState } from 'react'
 import { toast } from 'sonner'
 import { useTranslations } from 'next-intl'
-
-// An app joins the Apps section of the menu with its first account: counted by the layout, and again
-// each time the menu opens or a dialog connects or removes one. Kept in this file: its swallowed
-// failures are frozen here by the `rerun/no-floating-catch` ratchet.
-function usePaidAppsCountedByMenu(paidApps: AppSlug[], sandbox: boolean) {
-    const appAccounts = usePaidAppsStore(s => s.accountCounts)
-    const appsRevision = usePaidAppsStore(s => s.revision)
-    const refreshAppAccounts = usePaidAppsStore(s => s.refreshAccountCount)
-
-    useEffect(() => {
-        if (sandbox || appsRevision === 0) return
-        for (const slug of paidApps) refreshAppAccounts(slug).catch(() => {})
-    }, [paidApps, sandbox, appsRevision, refreshAppAccounts])
-
-    function refreshAppsInMenu() {
-        if (!sandbox) for (const slug of paidApps) refreshAppAccounts(slug).catch(() => {})
-    }
-
-    return { appAccounts, refreshAppsInMenu }
-}
 
 // `column`: at the top of the Simple view's list, in the flow, alone: help and the offer sit at its foot.
 export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corner' | 'column' }) {
@@ -96,7 +75,6 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const credit = useRerunCredit()
     const isMobile = useIsMobile()
     const [switching, setSwitching] = useState(false)
-    const { appAccounts, refreshAppsInMenu } = usePaidAppsCountedByMenu(paidApps, workspace?.is_sandbox ?? true)
 
     if (!workspace) return null
 
@@ -153,8 +131,8 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             <WorkspaceMenuDeveloper features={features} workspaceAdmin={workspaceAdmin} apiEntitled={apiEntitled} apiPaused={apiPaused} managed={managed} needsPlanReason={needsPlanReason} onOpenServers={() => setServersOpen(true)} />
             <WorkspaceMenuBilling manager={manager} sandbox={workspace.is_sandbox} workspaceAdmin={workspaceAdmin} billingFeature={features.billing} canRefer={canRefer} />
             <WhatsNewMenuItem />
-            {!workspace.is_sandbox && <WorkspaceMenuApps apps={paidApps} countedByMenu={appAccounts} onOpen={slug => openApp(slug)} />}
             <OrganizationMenuItem offer={!managed && !workspace.is_sandbox} />
+            {!workspace.is_sandbox && <WorkspaceMenuApps apps={paidApps} onOpen={slug => openApp(slug)} />}
         </>
     )
 
@@ -190,7 +168,6 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
                     if (!open) return setSwitching(false)
                     void refreshBrainProposals()
                     refreshVaultSignedOut()
-                    refreshAppsInMenu()
                 }}
             >
                 {placement === 'column' ? (

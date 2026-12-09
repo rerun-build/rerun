@@ -17,8 +17,6 @@ import { isTeamSession, TEAM_SESSION_COOKIE } from '@/lib/auth/team-session'
 import { getServerSession } from '@/supabase/session/getServerSession'
 import { supportChatTokenOf } from '@/app/api/_services/support-token.service'
 import { vaultSignedOutCount } from '@/app/api/_services/vault.service'
-import { readAppAccountCounts } from '@/lib/apps/account-counts'
-import { APP_SLUGS } from '@/lib/apps/types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { SessionProvider, type InitialSession } from '@/supabase/session/SessionProvider'
 import { getBrand } from '@/lib/brand/server'
@@ -72,10 +70,6 @@ export default async function DashboardLayout({ children }: { children: React.Re
     const menuReads: WorkspaceMenuReads = {
         workspaceId: menuWorkspace?.id ?? null,
         vaultSignedOut: menuWorkspace ? vaultSignedOutCount() : Promise.resolve(0),
-        appAccounts:
-            menuWorkspace && !menuWorkspace.is_sandbox
-                ? readAppAccountCounts(createServiceRoleClient(), menuWorkspace.id, APP_SLUGS.filter(slug => apps[slug])).catch(() => ({}))
-                : Promise.resolve({}),
     }
 
     return (

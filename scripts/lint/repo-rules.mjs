@@ -43,7 +43,6 @@ export const FROZEN = {
         'apps/ui/components/desktop-shell/coworker-dock/useDockChat.ts',
         'apps/ui/components/desktop/DesktopViewer.tsx',
         'apps/ui/components/layout/WorkspacePausedBanner.tsx',
-        'apps/ui/components/layout/WorkspaceSwitcher.tsx',
         'apps/ui/components/pwa/RegisterSW.tsx',
         'apps/ui/components/workspace/WorkspaceFeaturesProvider.tsx',
         'apps/ui/ee/components/templates/SaveAsTemplate.tsx',

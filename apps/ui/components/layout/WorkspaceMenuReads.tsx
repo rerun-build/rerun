@@ -3,7 +3,6 @@
 import { createContext, use, useContext, type ReactNode } from 'react'
 
 import { useSession } from '@/supabase/session/SessionProvider'
-import type { AppSlug } from '@rerun/cloud/apps'
 
 // What the workspace menu shows the first time it opens, read by the dashboard layout with the page
 // instead of by a server action from the menu on every page. Promises: the page never waits for them,
@@ -12,11 +11,10 @@ import type { AppSlug } from '@rerun/cloud/apps'
 export type WorkspaceMenuReads = {
     workspaceId: number | null
     vaultSignedOut: Promise<number>
-    appAccounts: Promise<Partial<Record<AppSlug, number>>>
 }
 
-// Outside the dashboard (the brand kit reuses the menu): nothing waiting, no app.
-const NOTHING_READ: WorkspaceMenuReads = { workspaceId: null, vaultSignedOut: Promise.resolve(0), appAccounts: Promise.resolve({}) }
+// Outside the dashboard (the brand kit reuses the menu): nothing waiting.
+const NOTHING_READ: WorkspaceMenuReads = { workspaceId: null, vaultSignedOut: Promise.resolve(0) }
 
 const WorkspaceMenuReadsContext = createContext<WorkspaceMenuReads>(NOTHING_READ)
 
@@ -36,10 +34,4 @@ function useLayoutReads(): WorkspaceMenuReads {
 export function useVaultSignedOut(readByMenu: number | null): number {
     const { vaultSignedOut } = useLayoutReads()
     return readByMenu ?? use(vaultSignedOut)
-}
-
-// The accounts of each app: the layout's counts, with what the menu counted again since on top.
-export function useAppAccounts(countedByMenu: Partial<Record<AppSlug, number>>): Partial<Record<AppSlug, number>> {
-    const { appAccounts } = useLayoutReads()
-    return { ...use(appAccounts), ...countedByMenu }
 }

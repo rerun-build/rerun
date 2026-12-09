@@ -19,14 +19,10 @@ export function AppAccountPicker(_props: { slug: AppSlug; title: string; agentId
 
 type PaidAppsState = {
     revision: number
-    accountCounts: Partial<Record<AppSlug, number>>
     openApp: (slug: AppSlug, reconnectId?: string) => void
-    refreshAccountCount: (slug: AppSlug) => Promise<void>
 }
 
 export const usePaidAppsStore = create<PaidAppsState>(() => ({
     revision: 0,
-    accountCounts: {},
     openApp: () => {},
-    refreshAccountCount: async () => {},
 }))
