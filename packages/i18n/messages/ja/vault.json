@@ -135,7 +135,16 @@
         "add": "サーバーを追加",
         "addServers": "{count}件のサーバーを追加",
         "incomplete": "各サーバーに名前と、アドレスまたはコマンドを入力してください",
-        "partlyAdded": "{count, plural, other {#件のサーバーを追加しましたが、次のサーバーで失敗しました：{reason}}}"
+        "partlyAdded": "{count, plural, other {#件のサーバーを追加しましたが、次のサーバーで失敗しました：{reason}}}",
+        "addHeader": "ヘッダーを追加"
+    },
+    "editMcp": {
+        "title": "サーバー",
+        "edit": "編集",
+        "save": "保存",
+        "cancel": "キャンセル",
+        "unchanged": "変更なし",
+        "incomplete": "サーバーに名前と、アドレスまたはコマンドを入力してください"
     },
     "paid": {
         "managedInApp": "枠と請求は、アプリメニューの{provider}ウィンドウで管理します。",
