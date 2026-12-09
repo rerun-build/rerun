@@ -1,7 +1,7 @@
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { assertAgentInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { allowanceOf, claimSubscriberTrial, readSlotState } from '@/app/api/_services/apps.service'
+import { claimSubscriberTrial } from '@/app/api/_services/apps.service'
 import { installService } from '@/app/api/_services/services.service'
 import { unbindConnection } from '@/lib/apps/bindings'
 import { SlackApiError, createApp, exchangeOAuthCode, revokeToken } from '@/lib/apps/slack/client'
@@ -14,12 +14,13 @@ import { withServiceRole } from '@/test/service-role'
 import { addCoworkerToSlack, connectSlackWorkspace, finishSlackAuthorization, removeCoworkerFromSlack } from './slack-apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
+// The state of the paid slots lives under ee/, which this public test does not import: its mocks are held here.
+const slots = vi.hoisted(() => ({ readSlotState: vi.fn(), allowanceOf: vi.fn() }))
+vi.mock('@/ee/services/app-slots.service', () => slots)
 vi.mock('@/app/api/_auth/access', () => ({ assertAgentInWorkspace: vi.fn() }))
 vi.mock('@/app/api/_auth/ownership', () => ({ AuthorizationError: class AuthorizationError extends Error {}, requireWorkspaceContext: vi.fn() }))
 vi.mock('@/app/api/_services/apps.service', async importOriginal => ({
     AppActionError: (await importOriginal<typeof import('@/app/api/_services/apps.service')>()).AppActionError,
-    readSlotState: vi.fn(),
-    allowanceOf: vi.fn(),
     assertCanConnect: vi.fn(),
     claimLoginAttempt: vi.fn(),
     claimSubscriberTrial: vi.fn(),
@@ -79,8 +80,8 @@ function workspace(rows: Record<string, Row[]>) {
 beforeEach(() => {
     vi.clearAllMocks()
     vi.mocked(assertAgentInWorkspace).mockImplementation(async agentId => ({ id: agentId, kind: 'coworker', engine_agent_id: 'eng-1' }) as never)
-    vi.mocked(readSlotState).mockResolvedValue({ subscription: null, lifetime: false } as never)
-    vi.mocked(allowanceOf).mockReturnValue('free_slot')
+    slots.readSlotState.mockResolvedValue({ subscription: null, lifetime: false } as never)
+    slots.allowanceOf.mockReturnValue('free_slot')
     vi.mocked(freshConfigToken).mockResolvedValue('xoxe.xoxp-config')
 })
 
@@ -142,7 +143,7 @@ describe('addCoworkerToSlack', () => {
 
     it('asks for a slot when every slot is taken, before anything is created', async () => {
         workspace({})
-        vi.mocked(allowanceOf).mockReturnValue('buy_slot')
+        slots.allowanceOf.mockReturnValue('buy_slot')
         await expect(addCoworkerToSlack('agent-1')).rejects.toMatchObject({ reason: 'needs_slot', code: 'slackSlotsTaken' })
         expect(createApp).not.toHaveBeenCalled()
     })
@@ -198,7 +199,7 @@ describe('finishSlackAuthorization', () => {
     it('connects the coworker, keeps its bot token sealed and installs Slack Pro on it', async () => {
         const state = allowing()
         vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
-        vi.mocked(allowanceOf).mockReturnValue('subscriber_trial')
+        slots.allowanceOf.mockReturnValue('subscriber_trial')
         vi.mocked(claimSubscriberTrial).mockResolvedValue('2026-12-07T00:00:00.000Z')
 
         await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toEqual({ status: 'connected', agentName: 'Léa', trialEndsAt: '2026-12-07T00:00:00.000Z', workspaceId: 7 })
@@ -238,7 +239,7 @@ describe('finishSlackAuthorization', () => {
     it('gives the slot back when another coworker took it in the meantime', async () => {
         const state = allowing()
         vi.mocked(exchangeOAuthCode).mockResolvedValue(grant)
-        vi.mocked(allowanceOf).mockReturnValue('buy_slot')
+        slots.allowanceOf.mockReturnValue('buy_slot')
         await expect(finishSlackAuthorization({ state, code: 'code-1', error: null })).resolves.toMatchObject({ status: 'refused', code: 'slackSlotsTaken' })
         expect(revokeToken).toHaveBeenCalledWith('xoxb-1')
     })
