@@ -430,10 +430,42 @@ describe('computer', () => {
         expect(state.calls).toEqual([])
     })
 
-    it('refuses text and secret together instead of guessing which one to type', async () => {
+    it('refuses text next to a real variable instead of guessing which one to type, and says how to retry', async () => {
         const built = build(ctxWith('a1', {}, {}, { ATLANTIC_TOKEN: '839201' }))
-        expect(await settled(act(built, { action: 'type', text: 'hello', secret: 'ATLANTIC_TOKEN' }))).toEqual({ status: 'refused', reason: 'type takes text or secret, not both.' })
+        for (const secret of ['ATLANTIC_TOKEN', '${ATLANTIC_TOKEN}']) {
+            expect(await settled(act(built, { action: 'type', text: 'hello', secret }))).toEqual({ status: 'refused', reason: expect.stringMatching(/^type takes text or secret, not both: send only text .* or only secret with an empty text/) })
+        }
         expect(state.calls).toEqual([])
+    })
+
+    it('types the text next to the filler secret a model puts in every field', async () => {
+        const built = build(ctxWith('a1', {}, {}, { ATLANTIC_TOKEN: '839201' }))
+        for (const secret of ['', 'X', '.', ',', 'IGNORED', '/dev/null', 'toString']) {
+            expect(await settled(act(built, { action: 'type', text: 'https://yorby.ai', secret }))).toMatchObject({ status: 'done' })
+        }
+        expect(state.calls.filter(([name]) => name === 'type').map(([, typed]) => typed)).toEqual(Array(7).fill('https://yorby.ai'))
+    })
+
+    it('takes an empty secret in the schema, in a series too', () => {
+        const schema = (build(ctxWith()).tools.computer as any).inputSchema
+        expect(schema.safeParse({ action: 'type', text: 'hello', secret: '' }).success).toBe(true)
+        expect(schema.safeParse({ action: 'left_click', coordinate: [1, 1], followed_by: [{ action: 'type', text: 'hello', secret: '' }] }).success).toBe(true)
+    })
+
+    it('refuses a secret that is not the name of a variable and points to text', async () => {
+        const built = build(ctxWith('a1', {}, {}, { ATLANTIC_TOKEN: '839201' }))
+        for (const text of [undefined, '']) {
+            expect(await settled(act(built, { action: 'type', text, secret: 'https://yorby.ai' }))).toEqual({ status: 'refused', reason: 'secret takes the name of a variable. Put the text to type in text.' })
+        }
+        expect(state.calls).toEqual([])
+    })
+
+    it('types a variable next to an empty text without its value entering the result', async () => {
+        const built = build(ctxWith('a1', {}, {}, { ATLANTIC_TOKEN: '839201' }))
+        const result = await settled(act(built, { action: 'type', text: '', secret: 'ATLANTIC_TOKEN' }))
+        expect(result.status).toBe('done')
+        expect(state.calls).toEqual([['type', '839201']])
+        expect(JSON.stringify(result)).not.toContain('839201')
     })
 
     it('types a long secret in pieces and stops where a person takes the screen', async () => {
@@ -498,6 +530,14 @@ describe('computer', () => {
             const result = await settled(act(built, { action: 'left_click', coordinate: [1, 1], followed_by: [{ action: 'type', secret: 'ATLANTIC_TOKEN' }] }))
             expect(state.calls.at(-1)).toEqual(['type', '839201'])
             expect(JSON.stringify(result)).not.toContain('839201')
+        })
+
+        it('types the text of a step that fills every field with filler, as a model sent it', async () => {
+            const built = build(ctxWith('a1', {}, {}, { ATLANTIC_TOKEN: '839201' }))
+            const filled = { secret: 'X', duration: 0 }
+            const result = await settled(act(built, { action: 'key', text: 'ctrl+l', ...filled, coordinate: [0, 0], scroll_amount: 1, followed_by: [{ action: 'type', text: 'https://yorby.ai', ...filled }, { action: 'key', text: 'Return', ...filled }] }))
+            expect(result).toMatchObject({ status: 'done' })
+            expect(state.calls).toEqual([['key', 'ctrl+l'], ['type', 'https://yorby.ai'], ['key', 'Return']])
         })
 
         it('presses no key once a person has taken the screen', async () => {
