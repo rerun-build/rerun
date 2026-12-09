@@ -298,6 +298,7 @@ export const createBoardDataSlice: BoardSlice<BoardDataSlice> = (set, get) => ({
             agentDataFocus: state.agentDataFocus?.agentId === id ? null : state.agentDataFocus,
             agentSkillFocus: state.agentSkillFocus?.agentId === id ? null : state.agentSkillFocus,
             agentScheduleFocus: state.agentScheduleFocus?.agentId === id ? null : state.agentScheduleFocus,
+            agentTriggerFocus: state.agentTriggerFocus?.agentId === id ? null : state.agentTriggerFocus,
             justPlacedAgentId: state.justPlacedAgentId === id ? null : state.justPlacedAgentId,
             placingAgentId: state.placingAgentId === id ? null : state.placingAgentId,
         }))

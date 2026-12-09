@@ -20,6 +20,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
 import type { EngineRun, EngineSchedule } from '@/lib/engine/types'
 import { humanCron, routineFrequency } from '@/lib/schedules/cron'
 import { outcomeKey, type TaskOutcome } from '@/lib/schedules/outcomes'
@@ -39,7 +40,7 @@ import { ModeLink, newScriptDraft, ScriptFields, ScriptGlyph, ScriptLastRunCard,
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { formatDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
 type AgentPanelScheduledProps = {
     agentId: string
@@ -63,21 +64,7 @@ export function AgentPanelScheduled({ agentId, agentName, onOpenSession, focusSl
     const { computers } = useMentionComputers()
     const tPlace = useTranslations('computers.computerSelect')
 
-    // A routine opened from elsewhere lands on its editor, on the render that carries the request.
-    const requestedFocus = focusSlug ?? null
-    const [openedFocus, setOpenedFocus] = useState<string | null>(null)
-    if (requestedFocus !== openedFocus) {
-        setOpenedFocus(requestedFocus)
-        if (requestedFocus) setView({ mode: 'edit', slug: requestedFocus })
-    }
-    // In a ref: the callback may come inline, and in the deps it would clear the request each render.
-    const consumeFocusRef = useRef(onFocusConsumed)
-    useEffect(() => {
-        consumeFocusRef.current = onFocusConsumed
-    })
-    useEffect(() => {
-        if (requestedFocus) consumeFocusRef.current?.()
-    }, [requestedFocus])
+    usePanelFocusRequest(focusSlug, onFocusConsumed, slug => setView({ mode: 'edit', slug }))
 
     useEffect(() => {
         let cancelled = false

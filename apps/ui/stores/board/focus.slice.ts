@@ -11,6 +11,7 @@ export type AgentFocusSlice = {
     agentDataFocus: { agentId: string; table: string; view?: string } | null
     agentSkillFocus: { agentId: string; slug: string } | null
     agentScheduleFocus: { agentId: string; slug: string } | null
+    agentTriggerFocus: { agentId: string; slug: string } | null
     justPlacedAgentId: string | null
     // Which rectangle is lit on the board. A Box has no panel of its own: what it holds, the whole
     // workspace holds, and that lives in the dialogs of the workspace menu.
@@ -29,6 +30,8 @@ export type AgentFocusSlice = {
     clearAgentSkillFocus: () => void
     openAgentSchedule: (agentId: string, slug: string) => void
     clearAgentScheduleFocus: () => void
+    openAgentTrigger: (agentId: string, slug: string) => void
+    clearAgentTriggerFocus: () => void
     openAgentSettings: (id: string) => void
     openAgentTab: (id: string, tab: AgentFocusTab) => void
     selectAgentWhenReady: (id: string) => void
@@ -48,6 +51,7 @@ export const agentFocusInitialState = {
     agentDataFocus: null as { agentId: string; table: string; view?: string } | null,
     agentSkillFocus: null as { agentId: string; slug: string } | null,
     agentScheduleFocus: null as { agentId: string; slug: string } | null,
+    agentTriggerFocus: null as { agentId: string; slug: string } | null,
     justPlacedAgentId: null,
     selectedSpaceId: null,
     pendingSelectAgentId: null as string | null,
@@ -67,6 +71,7 @@ export const createAgentFocusSlice: BoardSlice<AgentFocusSlice> = (set, get) => 
             agentDataFocus: state.agentDataFocus?.agentId === id ? state.agentDataFocus : null,
             agentSkillFocus: state.agentSkillFocus?.agentId === id ? state.agentSkillFocus : null,
             agentScheduleFocus: state.agentScheduleFocus?.agentId === id ? state.agentScheduleFocus : null,
+            agentTriggerFocus: state.agentTriggerFocus?.agentId === id ? state.agentTriggerFocus : null,
         }))
     },
 
@@ -81,31 +86,36 @@ export const createAgentFocusSlice: BoardSlice<AgentFocusSlice> = (set, get) => 
     },
 
     openAgentTab: (id, tab) => {
-        set({ selectedAgentId: id, selectedSpaceId: null, agentFocusRequest: { agentId: id, tab }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null })
+        set({ selectedAgentId: id, selectedSpaceId: null, agentFocusRequest: { agentId: id, tab }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentTriggerFocus: null })
     },
 
     // File links in chat address the engine's absolute filesystem. The renderer strips that
     // prefix and sends the app-level agent id here, so the Files tab can use its authenticated
     // server actions rather than exposing an engine path to the browser.
     openAgentFile: (agentId, path) => {
-        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentFileFocus: { agentId, path } })
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentTriggerFocus: null, agentFileFocus: { agentId, path } })
     },
 
     // Where a table card in chat leads. Same contract as openAgentFile: the panel owns its tabs, so
     // this is the transient signal asking it to land on the Database tab, on that table.
     openAgentData: (agentId, table, view) => {
-        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: null, agentFileFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentDataFocus: { agentId, table, view } })
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: null, agentFileFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentTriggerFocus: null, agentDataFocus: { agentId, table, view } })
     },
 
     // Where the View of an applied skill proposal leads. The tab still travels through
     // agentFocusRequest, so this only carries which skill the list must drill into.
     openAgentSkill: (agentId, slug) => {
-        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'skills' }, agentFileFocus: null, agentDataFocus: null, agentScheduleFocus: null, agentSkillFocus: { agentId, slug } })
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'skills' }, agentFileFocus: null, agentDataFocus: null, agentScheduleFocus: null, agentTriggerFocus: null, agentSkillFocus: { agentId, slug } })
     },
 
     // Same contract as openAgentSkill, for the editor of one routine in the Scheduled tab.
     openAgentSchedule: (agentId, slug) => {
-        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'scheduled' }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: { agentId, slug } })
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'scheduled' }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentTriggerFocus: null, agentScheduleFocus: { agentId, slug } })
+    },
+
+    // Same contract, for the editor of one webhook in the Triggers tab.
+    openAgentTrigger: (agentId, slug) => {
+        set({ selectedAgentId: agentId, selectedSpaceId: null, agentFocusRequest: { agentId, tab: 'triggers' }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentTriggerFocus: { agentId, slug } })
     },
 
     // A template install answers with the ids created on the server, but the tiles only arrive
@@ -137,6 +147,10 @@ export const createAgentFocusSlice: BoardSlice<AgentFocusSlice> = (set, get) => 
 
     clearAgentScheduleFocus: () => {
         set({ agentScheduleFocus: null })
+    },
+
+    clearAgentTriggerFocus: () => {
+        set({ agentTriggerFocus: null })
     },
 
     selectSpace: id => {

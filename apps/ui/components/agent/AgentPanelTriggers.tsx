@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { usePanelFocusRequest } from '@/hooks/usePanelFocusRequest'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
@@ -23,12 +24,13 @@ import { useCallback, useEffect, useState } from 'react'
 type AgentPanelTriggersProps = {
     agentId: string
     onOpenSession: (sessionId: string, title: string, runId: string | null) => void
+    focusSlug?: string | null
+    onFocusConsumed?: () => void
 }
 
 type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; slug: string } | { mode: 'runs'; slug: string }
 
-
-export function AgentPanelTriggers({ agentId, onOpenSession }: AgentPanelTriggersProps) {
+export function AgentPanelTriggers({ agentId, onOpenSession, focusSlug, onFocusConsumed }: AgentPanelTriggersProps) {
     const boxManageReason = useBoxManageReason()
     const t = useTranslations('agent.agentPanelTriggers')
     const [triggers, setTriggers] = useState<EngineTrigger[]>([])
@@ -36,6 +38,7 @@ export function AgentPanelTriggers({ agentId, onOpenSession }: AgentPanelTrigger
     const [loading, setLoading] = useState(true)
     const [view, setView] = useState<View>({ mode: 'list' })
     const canManage = useCanManageAgent(agentId)
+    usePanelFocusRequest(focusSlug, onFocusConsumed, slug => setView({ mode: 'edit', slug }))
 
     const load = useCallback(async () => {
         setLoading(true)

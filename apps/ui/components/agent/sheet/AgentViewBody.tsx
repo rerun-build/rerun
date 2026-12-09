@@ -24,7 +24,7 @@ type AgentViewBodyProps = {
     onOpenSession: (sessionId: string, title: string, runId: string | null) => void
 }
 
-// A deep link into a file, a table, a skill or a routine is read here, where the list that drills into it lives.
+// A deep link into a file, a table, a skill, a routine or a webhook is read here, where the list that drills into it lives.
 export function AgentViewBody({ agent, tab, onOpenSession }: AgentViewBodyProps) {
     const agentFileFocus = useBoardStore(s => s.agentFileFocus)
     const clearAgentFileFocus = useBoardStore(s => s.clearAgentFileFocus)
@@ -34,6 +34,8 @@ export function AgentViewBody({ agent, tab, onOpenSession }: AgentViewBodyProps)
     const clearAgentSkillFocus = useBoardStore(s => s.clearAgentSkillFocus)
     const agentScheduleFocus = useBoardStore(s => s.agentScheduleFocus)
     const clearAgentScheduleFocus = useBoardStore(s => s.clearAgentScheduleFocus)
+    const agentTriggerFocus = useBoardStore(s => s.agentTriggerFocus)
+    const clearAgentTriggerFocus = useBoardStore(s => s.clearAgentTriggerFocus)
 
     switch (tab) {
         case 'services':
@@ -69,7 +71,15 @@ export function AgentViewBody({ agent, tab, onOpenSession }: AgentViewBodyProps)
                 />
             )
         case 'triggers':
-            return <AgentPanelTriggers agentId={agent.id} onOpenSession={onOpenSession} />
+            return (
+                <AgentPanelTriggers
+                    key={agent.id}
+                    agentId={agent.id}
+                    onOpenSession={onOpenSession}
+                    focusSlug={agentTriggerFocus?.agentId === agent.id ? agentTriggerFocus.slug : null}
+                    onFocusConsumed={clearAgentTriggerFocus}
+                />
+            )
         case 'monitoring':
             return <AgentPanelMonitoring agentId={agent.id} />
         case 'logs':
