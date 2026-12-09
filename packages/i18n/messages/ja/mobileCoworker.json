@@ -14,7 +14,6 @@
         "back": "戻る",
         "more": "その他",
         "delete": "コワーカーを削除",
-        "edit": "編集",
         "model": "モデル",
         "backups": "バックアップ",
         "backupsWorkspace": "ワークスペース：{chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "コワーカーとそのデータが完全に削除されます。この操作は元に戻せません。",
         "deleteConfirm": "削除",
         "deleteFailed": "削除できませんでした",
-        "openConversation": "会話を開く"
+        "openConversation": "会話を開く",
+        "chatWith": "{name}とチャット",
+        "addApp": "アプリを追加"
     },
     "apps": {
         "title": "アプリ",

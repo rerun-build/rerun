@@ -14,7 +14,6 @@
         "back": "Voltar",
         "more": "Mais",
         "delete": "Excluir coworker",
-        "edit": "Editar",
         "model": "Modelo",
         "backups": "Reservas",
         "backupsWorkspace": "Workspace: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Isso exclui permanentemente o coworker e os dados dele. Não é possível desfazer.",
         "deleteConfirm": "Excluir",
         "deleteFailed": "Não foi possível excluir",
-        "openConversation": "Abrir conversa"
+        "openConversation": "Abrir conversa",
+        "chatWith": "Conversar com {name}",
+        "addApp": "Adicionar app"
     },
     "apps": {
         "title": "Apps",

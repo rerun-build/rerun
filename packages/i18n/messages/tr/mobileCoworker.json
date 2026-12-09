@@ -14,7 +14,6 @@
         "back": "Geri",
         "more": "Daha fazla",
         "delete": "Coworker'ı sil",
-        "edit": "Düzenle",
         "model": "Model",
         "backups": "Yedekler",
         "backupsWorkspace": "Çalışma alanı: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Bu işlem coworker'ı ve verilerini kalıcı olarak siler. Geri alınamaz.",
         "deleteConfirm": "Sil",
         "deleteFailed": "Silinemedi",
-        "openConversation": "Sohbeti aç"
+        "openConversation": "Sohbeti aç",
+        "chatWith": "{name} ile sohbet et",
+        "addApp": "Uygulama ekle"
     },
     "apps": {
         "title": "Uygulamalar",

@@ -14,7 +14,6 @@
         "back": "뒤로",
         "more": "더 보기",
         "delete": "동료 삭제",
-        "edit": "편집",
         "model": "모델",
         "backups": "백업",
         "backupsWorkspace": "워크스페이스: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "동료와 데이터가 영구히 삭제돼요. 되돌릴 수 없어요.",
         "deleteConfirm": "삭제",
         "deleteFailed": "삭제하지 못했어요",
-        "openConversation": "대화 열기"
+        "openConversation": "대화 열기",
+        "chatWith": "{name}와(과) 채팅",
+        "addApp": "앱 추가"
     },
     "apps": {
         "title": "앱",

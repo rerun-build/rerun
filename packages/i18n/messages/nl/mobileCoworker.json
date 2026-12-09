@@ -14,7 +14,6 @@
         "back": "Terug",
         "more": "Meer",
         "delete": "Coworker verwijderen",
-        "edit": "Bewerken",
         "model": "Model",
         "backups": "Reservemodellen",
         "backupsWorkspace": "Workspace: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Hiermee verwijder je de coworker en zijn gegevens definitief. Dit kan niet ongedaan worden gemaakt.",
         "deleteConfirm": "Verwijderen",
         "deleteFailed": "Kon niet verwijderen",
-        "openConversation": "Gesprek openen"
+        "openConversation": "Gesprek openen",
+        "chatWith": "Chatten met {name}",
+        "addApp": "App toevoegen"
     },
     "apps": {
         "title": "Apps",

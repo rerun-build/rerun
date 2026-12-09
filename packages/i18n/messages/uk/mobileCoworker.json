@@ -14,7 +14,6 @@
         "back": "Назад",
         "more": "Більше",
         "delete": "Видалити колегу",
-        "edit": "Редагувати",
         "model": "Модель",
         "backups": "Резервні",
         "backupsWorkspace": "Робочий простір: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Колегу та його дані буде видалено назавжди. Цю дію не можна скасувати.",
         "deleteConfirm": "Видалити",
         "deleteFailed": "Не вдалося видалити",
-        "openConversation": "Відкрити розмову"
+        "openConversation": "Відкрити розмову",
+        "chatWith": "Чат з {name}",
+        "addApp": "Додати застосунок"
     },
     "apps": {
         "title": "Застосунки",

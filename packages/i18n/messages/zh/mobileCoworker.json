@@ -14,7 +14,6 @@
         "back": "返回",
         "more": "更多",
         "delete": "删除同事",
-        "edit": "编辑",
         "model": "模型",
         "backups": "备用模型",
         "backupsWorkspace": "工作区：{chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "这将永久删除该同事及其数据，且无法撤销。",
         "deleteConfirm": "删除",
         "deleteFailed": "无法删除",
-        "openConversation": "打开对话"
+        "openConversation": "打开对话",
+        "chatWith": "与 {name} 聊天",
+        "addApp": "添加应用"
     },
     "apps": {
         "title": "应用",

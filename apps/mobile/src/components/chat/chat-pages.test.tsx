@@ -225,7 +225,7 @@ describe('a coworker’s chat', () => {
         await act(async () => pane().onOpenThread!('t5'))
         expect(router.push).toHaveBeenLastCalledWith({ pathname: '/chat/[id]', params: { id: 't5', to: AGENT } })
         await act(async () => header().onOpenDetails!())
-        expect(router.push).toHaveBeenLastCalledWith({ pathname: '/coworker/[id]', params: { id: AGENT, name: 'Pulse' } })
+        expect(router.push).toHaveBeenLastCalledWith({ pathname: '/coworker/[id]', params: { id: AGENT, name: 'Pulse', from: 'chat' } })
         await act(async () => header().threads!.onOpen())
         expect(router.push).toHaveBeenLastCalledWith({ pathname: '/threads', params: { to: AGENT, name: 'Pulse' } })
     })
@@ -334,7 +334,7 @@ describe('the Chief of Staff’s chat', () => {
         await act(async () => header().threads!.onOpen())
         expect(router.push).toHaveBeenLastCalledWith({ pathname: '/threads', params: { name: 'Chief of Staff' } })
         await act(async () => header().onOpenDetails!())
-        expect(router.push).toHaveBeenLastCalledWith({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: 'Chief of Staff' } })
+        expect(router.push).toHaveBeenLastCalledWith({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: 'Chief of Staff', from: 'chat' } })
     })
 
     it('opens General from the older `last` links', async () => {

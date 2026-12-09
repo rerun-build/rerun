@@ -14,7 +14,6 @@
         "back": "Atrás",
         "more": "Más",
         "delete": "Eliminar coworker",
-        "edit": "Editar",
         "model": "Modelo",
         "backups": "Respaldos",
         "backupsWorkspace": "Workspace: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Esto elimina para siempre el coworker y sus datos. No se puede deshacer.",
         "deleteConfirm": "Eliminar",
         "deleteFailed": "No se pudo eliminar",
-        "openConversation": "Abrir conversación"
+        "openConversation": "Abrir conversación",
+        "chatWith": "Chatear con {name}",
+        "addApp": "Añadir app"
     },
     "apps": {
         "title": "Apps",

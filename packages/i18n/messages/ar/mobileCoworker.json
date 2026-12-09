@@ -14,7 +14,6 @@
         "back": "رجوع",
         "more": "المزيد",
         "delete": "حذف الزميل",
-        "edit": "تعديل",
         "model": "النموذج",
         "backups": "الاحتياطية",
         "backupsWorkspace": "مساحة العمل: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "سيؤدي هذا إلى حذف الزميل وبياناته نهائيًا. لا يمكن التراجع عن ذلك.",
         "deleteConfirm": "حذف",
         "deleteFailed": "تعذّر الحذف",
-        "openConversation": "فتح المحادثة"
+        "openConversation": "فتح المحادثة",
+        "chatWith": "الدردشة مع {name}",
+        "addApp": "إضافة تطبيق"
     },
     "apps": {
         "title": "التطبيقات",

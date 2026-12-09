@@ -93,7 +93,7 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
                 conversation={pages.header}
                 running={conversation?.status === 'working'}
                 onBack={general ? chatBack : pages.backToGeneral}
-                onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name } })}
+                onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name, from: 'chat' } })}
                 threads={general ? { waiting: pages.waitingThreads, onOpen: () => router.push({ pathname: '/threads', params: { to: agentId, name: coworker.name } }) } : undefined}
                 {...pages.threadActions}
             />

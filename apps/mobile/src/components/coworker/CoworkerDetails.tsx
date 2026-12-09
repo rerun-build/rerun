@@ -8,7 +8,6 @@ import { AgentBuddy } from '@/components/buddy/AgentBuddy'
 import { ErrorCard, errorCardActions } from '@/components/chat/ErrorCard'
 import { ForemanOrb } from '@/components/orb/ForemanOrb'
 import { AppText } from '@/components/ui/AppText'
-import { Button } from '@/components/ui/Button'
 import { moodOf } from '@/components/ui/CoworkerAvatar'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { GlassButton } from '@/components/ui/GlassButton'
@@ -19,6 +18,8 @@ import type { ShownModel } from '@/data/useAgentModels'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 import { webHost } from '@/config/environment'
+
+import { ChatButton, RenamableName } from './CoworkerHero'
 
 const BUDDY_SIZE = 96
 
@@ -45,9 +46,11 @@ type CoworkerDetailsProps = {
     // Whether the caller can change the coworker, and why not when they cannot.
     lock: ManageLock
     onBack: () => void
+    onChat: () => void
+    onAddApp: () => void
     onOpenConversation: (conversationId: string) => void
     onModel: () => void
-    onEdit: () => void
+    onRename: () => void
     onDelete: () => void
     onFiles: () => void
     onApps: () => void
@@ -89,7 +92,7 @@ function routinesValue(routines: RoutineView[], t: DetailsTranslator): string {
 
 // The coworker at a glance, from its conversation: the model it runs, what it made, what it is connected to, what runs on its own, its
 // screen, and what of it reaches you. Anything deeper stays on the web, or is asked in the chat.
-export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onOpenConversation, onModel, onEdit, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
+export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onChat, onAddApp, onOpenConversation, onModel, onRename, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
@@ -113,16 +116,14 @@ export function CoworkerDetails({ coworker, model, models, lastError, files, app
             <View style={{ alignItems: 'center', gap: spacing.sm }}>
                 {coworker.kind === 'foreman' ? <ForemanOrb size={BUDDY_SIZE} state={coworker.status === 'working' ? 'thinking' : 'idle'} /> : <AgentBuddy agentId={coworker.id} size={BUDDY_SIZE} mood={moodOf(coworker.status)} />}
                 <View style={{ alignItems: 'center', gap: 2, alignSelf: 'stretch' }}>
-                    <AppText variant="title" numberOfLines={2} style={{ textAlign: 'center' }}>
-                        {coworker.name}
-                    </AppText>
+                    <RenamableName name={coworker.name} canRename={!lock.locked} onRename={onRename} />
                     {coworker.boxName ? (
                         <AppText variant="footnote" tone="muted" numberOfLines={1}>
                             {coworker.boxName}
                         </AppText>
                     ) : null}
                 </View>
-                <Button label={t('edit')} variant="secondary" size="sm" onPress={onEdit} disabled={lock.locked} />
+                <ChatButton name={coworker.name} onChat={onChat} />
                 {lock.reason ? (
                     <AppText variant="footnote" tone="muted" style={{ textAlign: 'center' }}>
                         {tAccess(lock.reason, { host: webHost })}
@@ -146,6 +147,8 @@ export function CoworkerDetails({ coworker, model, models, lastError, files, app
                 <SettingsRow icon="folder" label={t('files')} value={files ? filesValue(files, t) : undefined} loading={!files && !unavailable.files} accessory="chevron" onPress={onFiles} />
                 <Separator inset={ICON_ROW_INSET} />
                 <SettingsRow icon="layout-grid" label={t('apps')} value={apps ? appsValue(apps, t) : undefined} loading={!apps && !unavailable.apps} accessory="chevron" onPress={onApps} />
+                <Separator inset={ICON_ROW_INSET} />
+                <SettingsRow icon="plus" label={t('addApp')} disabled={lock.locked} onPress={onAddApp} />
                 <Separator inset={ICON_ROW_INSET} />
                 <SettingsRow icon="clock" label={t('routines')} value={routines ? routinesValue(routines, t) : undefined} loading={!routines && !unavailable.routines} accessory="chevron" onPress={onRoutines} />
                 <Separator inset={ICON_ROW_INSET} />

@@ -14,7 +14,6 @@
         "back": "חזרה",
         "more": "עוד",
         "delete": "למחוק את העמית",
-        "edit": "לערוך",
         "model": "מודל",
         "backups": "גיבויים",
         "backupsWorkspace": "סביבת העבודה: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "פעולה זו מוחקת לצמיתות את העמית ואת הנתונים שלו. אי אפשר לבטל אותה.",
         "deleteConfirm": "למחוק",
         "deleteFailed": "לא ניתן למחוק",
-        "openConversation": "לפתוח שיחה"
+        "openConversation": "לפתוח שיחה",
+        "chatWith": "צ׳אט עם {name}",
+        "addApp": "הוספת אפליקציה"
     },
     "apps": {
         "title": "אפליקציות",

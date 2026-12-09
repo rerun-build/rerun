@@ -14,7 +14,6 @@
         "back": "Zurück",
         "more": "Mehr",
         "delete": "Coworker löschen",
-        "edit": "Bearbeiten",
         "model": "Modell",
         "backups": "Ausweichmodelle",
         "backupsWorkspace": "Workspace: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Der Coworker und seine Daten werden dauerhaft gelöscht. Das lässt sich nicht rückgängig machen.",
         "deleteConfirm": "Löschen",
         "deleteFailed": "Löschen fehlgeschlagen",
-        "openConversation": "Unterhaltung öffnen"
+        "openConversation": "Unterhaltung öffnen",
+        "chatWith": "Mit {name} chatten",
+        "addApp": "App hinzufügen"
     },
     "apps": {
         "title": "Apps",

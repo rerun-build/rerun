@@ -185,7 +185,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                 conversation={pages.header}
                 running={conversation?.status === 'working'}
                 onBack={general ? chatBack : pages.backToGeneral}
-                onOpenDetails={engine ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined}
+                onOpenDetails={engine ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name, from: 'chat' } }) : undefined}
                 threads={general && engine ? { waiting: pages.waitingThreads, onOpen: () => router.push({ pathname: '/threads', params: { name: foreman.name } }) } : undefined}
                 {...(engine ? pages.threadActions : undefined)}
             />

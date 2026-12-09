@@ -14,7 +14,6 @@
         "back": "Înapoi",
         "more": "Mai mult",
         "delete": "Ștergeți coworkerul",
-        "edit": "Editați",
         "model": "Model",
         "backups": "Rezerve",
         "backupsWorkspace": "Spațiu de lucru: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Coworkerul și datele lui vor fi șterse definitiv. Acțiunea nu poate fi anulată.",
         "deleteConfirm": "Ștergeți",
         "deleteFailed": "Ștergerea a eșuat",
-        "openConversation": "Deschideți conversația"
+        "openConversation": "Deschideți conversația",
+        "chatWith": "Discută cu {name}",
+        "addApp": "Adaugă o aplicație"
     },
     "apps": {
         "title": "Aplicații",

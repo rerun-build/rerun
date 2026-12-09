@@ -19,7 +19,7 @@ jest.mock('@/components/ui/NativeMenu', () => ({ NativeMenu: () => null, MenuIte
 const noop = () => {}
 
 function renderDetails(model: ShownModel, onModel = noop, lock: ManageLock = OPEN_LOCK, lastError: AgentView['lastError'] = null, onOpenConversation: (id: string) => void = noop) {
-    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={onModel} onEdit={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
+    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={onModel} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
 }
 
 describe('the Model row of the coworker details', () => {
@@ -70,5 +70,32 @@ describe('a coworker in error', () => {
         await renderDetails(null)
         expect(screen.queryByText('Open conversation')).toBeNull()
         expect(screen.queryByText('Switch model')).toBeNull()
+    })
+})
+
+describe('the actions under the name of the coworker', () => {
+    async function renderHero(lock: ManageLock = OPEN_LOCK) {
+        const calls = { onChat: jest.fn(), onAddApp: jest.fn(), onRename: jest.fn() }
+        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} {...calls} />)
+        return calls
+    }
+
+    it('opens the chat, the catalog and the rename in one touch, and has no Edit button', async () => {
+        const calls = await renderHero()
+        expect(screen.queryByText('Edit')).toBeNull()
+        await fireEvent.press(screen.getByRole('button', { name: 'Chat with Scout' }))
+        await fireEvent.press(screen.getByRole('button', { name: 'Add app' }))
+        await fireEvent.press(screen.getByRole('button', { name: 'Scout' }))
+        expect(calls.onChat).toHaveBeenCalledTimes(1)
+        expect(calls.onAddApp).toHaveBeenCalledTimes(1)
+        expect(calls.onRename).toHaveBeenCalledTimes(1)
+    })
+
+    it('keeps the chat open to a caller who only uses the coworker, not the rename nor Add app', async () => {
+        const calls = await renderHero({ locked: true, reason: BOX_MANAGE_REASON })
+        expect(screen.queryByRole('button', { name: 'Scout' })).toBeNull()
+        expect(screen.getByRole('button', { name: 'Add app' }).props.accessibilityState).toMatchObject({ disabled: true })
+        await fireEvent.press(screen.getByRole('button', { name: 'Chat with Scout' }))
+        expect(calls.onChat).toHaveBeenCalledTimes(1)
     })
 })

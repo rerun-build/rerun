@@ -14,7 +14,6 @@
         "back": "Quay lại",
         "more": "Thêm",
         "delete": "Xóa coworker",
-        "edit": "Sửa",
         "model": "Model",
         "backups": "Dự phòng",
         "backupsWorkspace": "Workspace: {chain}",
@@ -39,7 +38,9 @@
         "deleteMessage": "Thao tác này xóa vĩnh viễn coworker và dữ liệu của nó. Không thể hoàn tác.",
         "deleteConfirm": "Xóa",
         "deleteFailed": "Không thể xóa",
-        "openConversation": "Mở cuộc trò chuyện"
+        "openConversation": "Mở cuộc trò chuyện",
+        "chatWith": "Trò chuyện với {name}",
+        "addApp": "Thêm ứng dụng"
     },
     "apps": {
         "title": "Ứng dụng",
