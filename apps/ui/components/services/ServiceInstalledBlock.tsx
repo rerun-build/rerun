@@ -1,8 +1,7 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { IconBadge } from '@/components/ui/icon-badge'
-import { CheckIcon } from '@/lib/icons'
 import { invalidateConnectorServices } from '@/hooks/useConnectorServices'
 import { useEffect } from 'react'
 
@@ -24,7 +23,7 @@ export function ServiceInstalledBlock({ name, toolNames, agentId }: ServiceInsta
     return (
         <div className="space-y-1">
             <div className="flex items-center gap-2 text-sm">
-                <IconBadge tone="green" icon={CheckIcon} glow={false} />
+                <GlassStatus size="md" />
                 <span className="font-medium">{t('title', { name })}</span>
             </div>
             {toolNames && toolNames.length > 0 && <p className="text-xs text-muted-foreground">{t('nextTurn', { tools: toolNames.join(', ') })}</p>}

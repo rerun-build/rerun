@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { formatCredits } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
@@ -7,7 +8,6 @@ import type { ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { CheckIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { Section } from './parts'
@@ -55,7 +55,7 @@ export function WorkspaceSetup({ workspace, reason, resending, copying, onResend
         <Section title={t('title')} meta={t('progress', { done: steps.filter(step => step.done).length, total: steps.length })}>
             {steps.map(({ id, label, done, actions }) => (
                 <div key={id} className="flex min-h-13 flex-wrap items-center gap-x-3 gap-y-2 border-b border-border py-2">
-                    <span className="flex w-5 justify-center">{done ? <CheckIcon aria-label={t('done')} className="size-4 text-brand" /> : id === now?.id ? <Spinner className="size-4" /> : <span aria-hidden className="size-1.5 rounded-full bg-muted-foreground/40" />}</span>
+                    <span className="flex w-5 justify-center">{done ? <GlassStatus label={t('done')} /> : id === now?.id ? <Spinner className="size-4" /> : <span aria-hidden className="size-1.5 rounded-full bg-muted-foreground/40" />}</span>
                     <span className={cn('min-w-0 flex-1 basis-40 text-sm break-words', id === now?.id ? 'font-medium' : 'text-muted-foreground')}>{label}</span>
                     {actions && <span className="flex gap-2">{actions}</span>}
                 </div>

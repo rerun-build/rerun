@@ -1,7 +1,7 @@
 'use client'
 
-import { CheckIcon, MinusIcon, UserRoundIcon, XIcon } from '../icons'
 import { TextShimmer } from '../TextShimmer'
+import { GlassStatus } from '../primitives/glass-status'
 import { IconBadge } from '../primitives/icon-badge'
 import { useKitTranslations } from '../locale'
 
@@ -14,13 +14,13 @@ function AgentStatusIndicator({ status }: { status: AgentStatusValue }) {
         case 'working':
             return <IconBadge tone="brand" animated />
         case 'idle':
-            return <IconBadge tone="green" icon={CheckIcon} />
+            return <GlassStatus tone="success" size="md" />
         case 'error':
-            return <IconBadge tone="red" icon={XIcon} />
+            return <GlassStatus tone="destructive" size="md" />
         case 'waiting_human':
-            return <IconBadge tone="brand" icon={UserRoundIcon} />
+            return <GlassStatus tone="attention" size="md" />
         case 'offline':
-            return <IconBadge tone="neutral" icon={MinusIcon} />
+            return <GlassStatus tone="neutral" size="md" />
     }
 }
 

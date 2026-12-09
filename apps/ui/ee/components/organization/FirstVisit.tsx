@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import type { Brand } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
@@ -7,7 +8,7 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import type { ConsoleSetup } from '@/ee/lib/organizations/console.server'
 import { CONSOLE_NEW_WORKSPACE, CONSOLE_SECTIONS } from '@/ee/lib/organizations/console-routes'
-import { ArrowRightIcon, CheckIcon } from '@/lib/icons'
+import { ArrowRightIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { BrandScreenPreview } from './BrandScreenPreview'
@@ -34,7 +35,7 @@ export function FirstVisit({ brand, setup }: { brand: Brand; setup: ConsoleSetup
                             return (
                             <li key={id} className="border-b border-border">
                                 <Link href={href} className="group flex min-h-14 items-center gap-4">
-                                    <span className="flex w-5 justify-center text-sm text-muted-foreground tabular-nums">{done ? <CheckIcon aria-label={t('done')} className="size-4 text-brand" /> : index + 1}</span>
+                                    <span className="flex w-5 justify-center text-sm text-muted-foreground tabular-nums">{done ? <GlassStatus label={t('done')} /> : index + 1}</span>
                                     <span className={cn('min-w-0 flex-1 text-sm', done ? 'text-muted-foreground' : 'font-medium')}>{t(`steps.${id}`)}</span>
                                     {'optional' in step && !done && <span className="shrink-0 text-xs text-muted-foreground">{t('optional')}</span>}
                                     {index === next ? (

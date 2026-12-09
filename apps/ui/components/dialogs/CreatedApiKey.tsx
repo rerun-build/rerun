@@ -1,10 +1,10 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { CopyLine } from '@/components/dialogs/CopyLine'
 import { McpSnippets } from '@/components/dialogs/McpSnippets'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
-import { CircleCheckIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 
 // The only moment the full key exists on the client: the database keeps its hash and nothing else.
@@ -15,7 +15,7 @@ export function CreatedApiKey({ value, mcpUrl, onDismiss }: { value: string; mcp
     return (
         <Alert variant="success" className="min-w-0 gap-3 p-3">
             <p className="flex items-center gap-2 text-sm text-success">
-                <CircleCheckIcon className="size-4 shrink-0" />
+                <GlassStatus tone="success" />
                 {t('warning')}
             </p>
             <CopyLine value={value} label={t('copyKey')} />

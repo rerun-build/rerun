@@ -2,13 +2,13 @@
 
 import { CardAvatar } from '@rerun/ui/chat'
 import { TemplateBoardPreview, type BoardAgent } from '@rerun/ui/iso-grid'
-import { ScrollFade } from '@rerun/ui/primitives'
+import { GlassStatus, ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { CheckIcon, CopyIcon, SearchIcon } from '@/lib/icons'
+import { CopyIcon, SearchIcon } from '@/lib/icons'
 import { useCopy } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'
 
@@ -74,7 +74,7 @@ export function CopyButton({ value, label }: { value: string; label: string }) {
     const { copied, copy } = useCopy()
     return (
         <Button variant="ghost" size="icon-sm" aria-label={label} className="shrink-0 text-muted-foreground" onClick={() => copy(value)}>
-            {copied ? <CheckIcon className="text-success" /> : <CopyIcon />}
+            {copied ? <GlassStatus size="xs" animated /> : <CopyIcon />}
         </Button>
     )
 }

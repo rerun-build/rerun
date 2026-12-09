@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { isPublicStatus, type TemplateStatus } from '@rerun/contracts'
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
@@ -8,7 +9,7 @@ import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { Gauge } from '@/components/ui/gauge'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
-import { CircleCheckIcon, CircleIcon, RotateCwIcon, SendIcon, Trash2Icon } from '@/lib/icons'
+import { CircleIcon, RotateCwIcon, SendIcon, Trash2Icon } from '@/lib/icons'
 import type { TemplateFormValues } from '@/lib/templates/edit-schema'
 import { templateSubmitChecklist } from '@/lib/templates/submit'
 import { useCreatorStore } from '@/stores/creator.store'
@@ -135,7 +136,7 @@ export function TemplateSubmitFooter({
                             <span className="text-xs font-medium">{t('ready')}</span>
                             <span className={cn('flex items-center gap-1.5 text-xs font-medium tabular-nums', readyTone)}>
                                 {metCount}/{checklist.length}
-                                {ready && <CircleCheckIcon className="size-3.5" />}
+                                {ready && <GlassStatus />}
                             </span>
                         </div>
                         <p className="mb-2 text-xs text-muted-foreground">{t('checklistHint')}</p>
@@ -143,7 +144,7 @@ export function TemplateSubmitFooter({
                             {checklist.map(requirement => (
                                 <li key={requirement.id} className={cn('flex flex-col gap-0.5 text-xs', requirement.met ? 'text-foreground' : 'text-muted-foreground')}>
                                     <span className="flex items-center gap-2">
-                                        {requirement.met ? <CircleCheckIcon className="size-3.5 text-success" /> : <CircleIcon className="size-3.5" />}
+                                        {requirement.met ? <GlassStatus /> : <CircleIcon className="size-3.5" />}
                                         {requirement.label}
                                     </span>
                                     {!requirement.met && requirement.id === 'payouts' && (

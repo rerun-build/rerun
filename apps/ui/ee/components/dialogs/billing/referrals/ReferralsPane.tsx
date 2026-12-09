@@ -1,6 +1,6 @@
 'use client'
 
-import { Badge, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput, type BadgeTone } from '@rerun/ui/primitives'
+import { Badge, type BadgeTone, GlassStatus, InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
 import { Skeleton } from '@/components/ui/skeleton'
@@ -26,7 +26,7 @@ export function ReferralLinkField({ link }: { link: string }) {
             <InputGroupInput readOnly value={link.replace(/^https?:\/\//, '')} aria-label={t('linkLabel')} className="font-mono text-xs" onFocus={event => event.currentTarget.select()} />
             <InputGroupAddon align="inline-end">
                 <InputGroupButton size="sm" variant="secondary" onClick={() => copy(link)}>
-                    {copied ? <CheckIcon /> : <CopyIcon />}
+                    {copied ? <GlassStatus size="xs" animated /> : <CopyIcon />}
                     {copied ? t('copied') : t('copy')}
                 </InputGroupButton>
             </InputGroupAddon>

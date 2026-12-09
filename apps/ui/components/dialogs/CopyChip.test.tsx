@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { MotionGlobalConfig } from 'motion/react'
 import { act, createElement, createRef, type RefObject } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -11,6 +12,9 @@ vi.mock('next-intl', async () => {
 })
 
 const { CopyChip } = await import('./CopyChip')
+
+// The confirmation tile animates; happy-dom cancels each animation with an AbortError.
+MotionGlobalConfig.skipAnimations = true
 
 let container: HTMLDivElement
 let root: Root
@@ -37,7 +41,7 @@ async function mount(value: string, pasteTarget?: RefObject<HTMLInputElement | n
     return chip
 }
 
-const showsCheck = () => !!container.querySelector('svg.text-success')
+const showsCheck = () => !!container.querySelector('[style*="--glass"]')
 
 describe('CopyChip', () => {
     it('copies the exact value on click and confirms with a check', async () => {

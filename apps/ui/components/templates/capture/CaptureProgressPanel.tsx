@@ -2,7 +2,7 @@
 
 import * as React from 'react'
 import { useTranslations } from 'next-intl'
-import { Stripes } from '@rerun/ui/primitives'
+import { GlassStatus, Stripes } from '@rerun/ui/primitives'
 import { Icon } from '@/components/ui/icon'
 import { IconBadge } from '@/components/ui/icon-badge'
 import { CheckIcon, Package, PencilIcon, ShieldCheckIcon, UsersIcon, type LucideIcon } from '@/lib/icons'
@@ -120,7 +120,7 @@ function CaptureStageCard({ ref, stage, state, connected }: CaptureStageCardProp
                     <ul className="flex flex-col gap-2">
                         {stage.points.map(key => (
                             <li key={key} className="flex items-center gap-2">
-                                <IconBadge tone={state === 'done' ? 'green' : 'neutral'} icon={CheckIcon} glow={false} />
+                                {state === 'done' ? <GlassStatus size="md" /> : <IconBadge tone="neutral" glow={false} />}
                                 <p className="min-w-0 text-xs font-medium">{point(key)}</p>
                             </li>
                         ))}

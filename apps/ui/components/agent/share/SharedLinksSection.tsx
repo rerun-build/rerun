@@ -3,7 +3,7 @@
 import { RefusalError, useErrorText } from '@/hooks/useErrorText'
 import { useActionRead } from '@/hooks/useActionRead'
 import { toast } from 'sonner'
-import { Badge } from '@rerun/ui/primitives'
+import { Badge, GlassStatus } from '@rerun/ui/primitives'
 import { listAgentSharesAction, revokeAgentShareAction } from '@/app/api/_actions/agent-share.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
@@ -14,7 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
-import { CheckIcon, CopyIcon, Trash2Icon } from '@/lib/icons'
+import { CopyIcon, Trash2Icon } from '@/lib/icons'
 import type { WorkspaceShare } from '@/lib/agents/share-read'
 import { useCopy } from '@/lib/use-copy'
 import { useTranslations } from 'next-intl'
@@ -75,7 +75,7 @@ function ShareRow({ share, revokeDisabledReason, onRevoke }: { share: WorkspaceS
             actions={
                 <>
                     <Button size="icon-sm" variant="ghost" aria-label={t('copy')} onClick={() => copy(share.url)}>
-                        {copied ? <CheckIcon className="size-3.5 text-success" /> : <CopyIcon className="size-3.5" />}
+                        {copied ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-3.5" />}
                     </Button>
                     <TooltipDisabledReason reason={revokeDisabledReason}>
                         <ConfirmDialog

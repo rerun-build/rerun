@@ -3,10 +3,10 @@
 import { motion } from 'motion/react'
 import { useState } from 'react'
 
-import { Button, Icon, IconBadge, Stripes } from '../primitives'
+import { Button, GlassStatus, Icon, IconBadge, Stripes } from '../primitives'
 import { cn } from '../cn'
 import { TooltipDisabledReason } from '../primitives/tooltip'
-import { BrainIcon, CheckIcon, ChevronDownIcon, XIcon } from '../icons'
+import { BrainIcon, ChevronDownIcon } from '../icons'
 import { useKitTranslations } from '../locale'
 import type { KitTranslator } from '../kit-translator'
 
@@ -68,10 +68,10 @@ export function SkillProposalBlock(props: SkillProposalBlockProps) {
                     <span className={cn('block truncate text-xs', state === 'failed' ? 'text-destructive' : 'text-muted-foreground')}>{detail}</span>
                 </div>
                 {state === 'accepted' && <IconBadge tone="brand" animated />}
-                {state === 'dismissed' && <IconBadge tone="neutral" icon={XIcon} glow={false} />}
+                {state === 'dismissed' && <GlassStatus tone="neutral" size="md" />}
                 {done && (
                     <>
-                        <IconBadge tone="green" icon={CheckIcon} glow={false} />
+                        <GlassStatus size="md" />
                         {onOpenSkill && (
                             <Button size="xs" variant="ghost" onClick={onOpenSkill}>
                                 {t('chat.skillProposal.view')}

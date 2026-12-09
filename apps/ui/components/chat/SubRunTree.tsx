@@ -1,7 +1,7 @@
 'use client'
 
 import { TextShimmer } from '@rerun/ui'
-import { Badge, ScrollFade } from '@rerun/ui/primitives'
+import { Badge, GlassStatus, ScrollFade } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -81,10 +81,10 @@ function Branch({ tone, last, children, className }: { tone: Tone; last: boolean
 
 function TaskStatus({ task }: { task: SubRunTask }) {
     if (task.status === 'running') return <IconBadge tone={isSubRunFailing(task) ? 'red' : 'brand'} animated glow={false} />
-    if (task.status === 'error') return <IconBadge tone="red" icon={XIcon} glow={false} />
+    if (task.status === 'error') return <GlassStatus tone="destructive" size="md" />
     if (task.status === 'stopped') return <IconBadge tone="neutral" icon={SquareIcon} glow={false} />
     if (task.status === 'queued') return <IconBadge tone="neutral" icon={ClockIcon} glow={false} />
-    return <IconBadge tone="green" icon={CheckIcon} glow={false} />
+    return <GlassStatus tone="success" size="md" />
 }
 
 function TaskBranch({ task, last, toolDisplay, onStop }: { task: SubRunTask; last: boolean; toolDisplay: ToolDisplayOf; onStop?: (taskId: string) => void }) {

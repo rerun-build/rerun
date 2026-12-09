@@ -2,13 +2,13 @@
 
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible'
 import { Icon } from '@/components/ui/icon'
-import { CheckIcon, ChevronRightIcon, CopyIcon, WebhookIcon } from '@/lib/icons'
+import { ChevronRightIcon, CopyIcon, WebhookIcon } from '@/lib/icons'
 import { type TriggerPayload } from '@/lib/triggers/trigger-payload'
 import { formatBytes } from '@/lib/files/format'
 import { useCopy } from '@/lib/use-copy'
 import { cn } from '@/lib/utils'
 import { formatDate } from '@rerun/i18n/format'
-import { Badge, type BadgeTone } from '@rerun/ui/primitives'
+import { Badge, type BadgeTone, GlassStatus } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { type ReactNode, useState } from 'react'
 
@@ -103,7 +103,7 @@ function CopyPayloadButton({ text }: { text: string }) {
     const { copied, copy } = useCopy(1500)
     return (
         <button type="button" className="flex items-center gap-1 text-[11px] text-muted-foreground transition-colors hover:text-foreground" onClick={() => copy(text)}>
-            {copied ? <CheckIcon className="size-3" /> : <CopyIcon className="size-3" />}
+            {copied ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-3" />}
             {copied ? t('copied') : t('copy')}
         </button>
     )

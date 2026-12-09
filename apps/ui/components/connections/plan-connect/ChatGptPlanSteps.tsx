@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 
@@ -112,7 +113,7 @@ function CodeStep({ auth, primary, stuck, workspacePlan }: { auth: CodexDeviceAu
                     <div className="flex items-center gap-2 rounded-lg bg-muted/60 p-1.5 ps-4">
                         <code className="min-w-0 flex-1 truncate font-mono text-lg font-medium tracking-[0.2em]">{pending.userCode}</code>
                         <Button type="button" size="icon" variant="ghost" onClick={auth.copy} aria-label={t('copyCode')}>
-                            {auth.copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
+                            {auth.copied ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-4" />}
                         </Button>
                     </div>
                     <p className="text-xs leading-relaxed text-muted-foreground">
@@ -162,7 +163,7 @@ function CopyAdminMessage() {
     const { copied, copy } = useCopy(2000)
     return (
         <button type="button" onClick={() => copy(t('adminMessage'))} className="inline-flex items-center gap-1 font-medium text-foreground underline-offset-2 hover:underline">
-            {copied ? <CheckIcon className="size-3" /> : <CopyIcon className="size-3" />}
+            {copied ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-3" />}
             {copied ? t('copied') : t('copyMessage')}
         </button>
     )

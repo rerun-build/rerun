@@ -2,7 +2,7 @@ import { SquareIcon } from '@rerun/cloud/ui-icons'
 import { BorderBeam } from '@rerun/ui'
 import { CursorMark } from '@rerun/ui/cursors'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
-import { Button, GlassCheck } from '@rerun/ui/primitives'
+import { Button, GlassStatus } from '@rerun/ui/primitives'
 import { useEffect, useState } from 'react'
 import { useTranslations } from 'use-intl'
 import type { ScreenOverlayMessage } from '../../shared/ipc-channels'
@@ -31,7 +31,9 @@ function Banner({ view }: { view: ScreenOverlayMessage }) {
     if (view.phase !== 'driving') {
         return (
             <div className="flex max-w-full items-center gap-2 rounded-full bg-zinc-900/90 py-1.5 pr-3.5 pl-1.5 text-sm whitespace-nowrap text-white shadow-xl backdrop-blur">
-                <GlassCheck size={20} className="dark" />
+                <span className="dark contents">
+                    <GlassStatus size="md" />
+                </span>
                 <span className="min-w-0 truncate">{view.phase === 'done' ? t('done', { coworker: view.coworker.name }) : t('takenBack', { coworker: view.coworker.name })}</span>
             </div>
         )

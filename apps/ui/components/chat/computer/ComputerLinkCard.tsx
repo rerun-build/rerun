@@ -2,7 +2,7 @@
 
 import { remoteHandleFromName, type RemoteOs } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
-import { GlassCheck } from '@rerun/ui/primitives'
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -36,7 +36,7 @@ export function ComputerLinkReceipt({ outcome, coworkerName, className }: { outc
     if (outcome.step === 'skipped') return <p className={cn('text-sm text-muted-foreground', className)}>{t('skipped')}</p>
     return (
         <div className={cn('flex min-w-0 items-center gap-2 text-sm text-muted-foreground', className)}>
-            <GlassCheck />
+            <GlassStatus />
             <span className="min-w-0 truncate">{t.rich('linked', { coworker: coworkerName || 'none', handle: () => <ComputerHandle handle={outcome.handle} /> })}</span>
         </div>
     )

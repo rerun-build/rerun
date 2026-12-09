@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
@@ -12,7 +13,7 @@ import { IconBadge } from '@/components/ui/icon-badge'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
-import { ArrowRightIcon, CheckIcon, EyeOffIcon, TrophyIcon } from '@/lib/icons'
+import { ArrowRightIcon, EyeOffIcon, TrophyIcon } from '@/lib/icons'
 import { doneCount, GETTING_STARTED_REWARD_DAYS, nextStep, stepsOf, type GettingStartedProgress, type GettingStartedReward as Reward, type GettingStartedStep } from '@/lib/onboarding/getting-started'
 import { cn } from '@/lib/utils'
 
@@ -24,7 +25,7 @@ const PROGRESS_GRADIENT = ['var(--brand)', 'color-mix(in oklab, var(--brand), wh
 export function GettingStartedProgressMark({ progress, className }: { progress: GettingStartedProgress; className?: string }) {
     const done = doneCount(progress)
     const total = stepsOf(progress).length
-    if (done === total) return <IconBadge tone="green" icon={CheckIcon} className={className} />
+    if (done === total) return <GlassStatus size="md" className={className} />
     return <Gauge ratio={done / total} gradient={PROGRESS_GRADIENT} className={cn('size-5 text-brand', className)} />
 }
 
@@ -67,7 +68,7 @@ function StepRow({ step, done, highlighted, onStep }: { step: GettingStartedStep
                     highlighted && 'bg-muted/60'
                 )}
             >
-                <span className="pt-px">{done ? <IconBadge tone="green" icon={CheckIcon} /> : <IconBadge tone="neutral" glow={false} />}</span>
+                <span className="pt-px">{done ? <GlassStatus size="md" /> : <IconBadge tone="neutral" glow={false} />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className={cn('truncate text-sm transition-colors duration-300', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{t(`${step.id}.title`)}</span>
                     {!done && <span className="text-xs text-muted-foreground">{t(`${step.id}.description`)}</span>}

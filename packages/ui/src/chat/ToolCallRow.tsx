@@ -1,9 +1,9 @@
 'use client'
 
-import { Collapsible, CollapsibleContent, CollapsibleTrigger, Icon, IconBadge } from '../primitives'
+import { Collapsible, CollapsibleContent, CollapsibleTrigger, GlassStatus, Icon, IconBadge } from '../primitives'
 import { BorderBeam } from '../BorderBeam'
 import { cn } from '../cn'
-import { CheckIcon, ChevronRightIcon, WrenchIcon, XIcon, type LucideIcon } from '../icons'
+import { ChevronRightIcon, WrenchIcon, type LucideIcon } from '../icons'
 import { useState, type ReactNode } from 'react'
 
 export type ToolCallStatus = 'running' | 'done' | 'error'
@@ -26,8 +26,8 @@ export type ToolCallRowProps = {
 
 function StatusIndicator({ status }: { status: ToolCallStatus }) {
     if (status === 'running') return <IconBadge tone="brand" animated />
-    if (status === 'error') return <IconBadge tone="red" icon={XIcon} />
-    return <IconBadge tone="green" icon={CheckIcon} />
+    if (status === 'error') return <GlassStatus tone="destructive" size="md" />
+    return <GlassStatus tone="success" size="md" />
 }
 
 /**

@@ -1,6 +1,6 @@
 'use client'
 
-import { GlassCheck } from '@rerun/ui/primitives'
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -60,7 +60,7 @@ function KeychainPassword({ passwordSaved, onSavePassword, onForgetPassword }: A
         return (
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border bg-muted/20 px-3 py-2 text-xs">
                 <span className="flex items-center gap-1.5 text-muted-foreground">
-                    <GlassCheck />
+                    <GlassStatus />
                     {t('saved')}
                 </span>
                 <div className="flex gap-1.5">

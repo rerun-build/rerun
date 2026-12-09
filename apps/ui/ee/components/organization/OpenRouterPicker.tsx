@@ -7,7 +7,7 @@ import { useState, type ReactNode } from 'react'
 
 import { ModelLogo } from '@/components/usage/usage-directory'
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from '@/components/ui/command'
-import { GlassCheck } from '@/components/ui/glass-check'
+import { GlassStatus } from '@/components/ui/glass-status'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 
@@ -38,7 +38,7 @@ function OpenRouterList({ models, added, onPick, className, listClassName }: Ope
                             <span className="truncate font-mono text-[11px] text-muted-foreground">{model.id}</span>
                         </span>
                         <ModelFacts model={model} className="max-sm:hidden" />
-                        <span className="flex size-4 shrink-0 items-center justify-center">{added.has(model.id) && <GlassCheck size={16} />}</span>
+                        <span className="flex size-4 shrink-0 items-center justify-center">{added.has(model.id) && <GlassStatus animated />}</span>
                     </CommandItem>
                 ))}
             </CommandList>

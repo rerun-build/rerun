@@ -6,7 +6,7 @@ import { useCopy } from '@/lib/use-copy'
 import { routineFrequency } from '@/lib/schedules/cron'
 import type { Schedule, Trigger } from '@rerun/contracts'
 import { timeAgo } from '@rerun/i18n/format'
-import { Badge, GlassCheck } from '@rerun/ui/primitives'
+import { Badge, GlassStatus } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { type ComponentProps, type ReactNode } from 'react'
 
@@ -44,7 +44,7 @@ function CopyUrl({ url }: { url: string }) {
         <span className="flex min-w-0 items-center gap-1.5">
             <span className="min-w-0 truncate font-mono">{url}</span>
             <button type="button" aria-label={t('copyUrl')} className="shrink-0 text-muted-foreground transition-colors hover:text-foreground" onClick={() => copy(url)}>
-                {copied ? <GlassCheck size={12} /> : <CopyIcon className="size-3" />}
+                {copied ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-3" />}
             </button>
         </span>
     )

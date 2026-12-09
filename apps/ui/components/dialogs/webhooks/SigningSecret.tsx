@@ -1,12 +1,13 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useState } from 'react'
 
 import { WEBHOOK_SECRET_PREFIX } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
-import { CheckIcon, CopyIcon, EyeIcon, EyeOffIcon } from '@/lib/icons'
+import { CopyIcon, EyeIcon, EyeOffIcon } from '@/lib/icons'
 import { useCopy } from '@/lib/use-copy'
 
 import { WebhookBlock } from './WebhookBlock'
@@ -24,7 +25,7 @@ export function SigningSecret({ secret, onRotate }: { secret: string; onRotate: 
                 {shown ? <EyeOffIcon /> : <EyeIcon />}
             </Button>
             <Button variant="ghost" size="icon-xs" aria-label={copied ? t('secretCopied') : t('copySecret')} onClick={() => copy(secret)}>
-                {copied ? <CheckIcon /> : <CopyIcon />}
+                {copied ? <GlassStatus size="xs" animated /> : <CopyIcon />}
             </Button>
             <Button variant="ghost" size="xs" className="text-muted-foreground" onClick={onRotate}>
                 {t('rotate')}

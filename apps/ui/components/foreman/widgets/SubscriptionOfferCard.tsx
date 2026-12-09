@@ -2,7 +2,7 @@
 
 import { OPENCODE_PLAN } from '@/components/dialogs/subscription-offer/OfferConnect'
 import { Button } from '@/components/ui/button'
-import { GlassCheck } from '@/components/ui/glass-check'
+import { GlassStatus } from '@/components/ui/glass-status'
 import { Progress } from '@/components/ui/progress'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { KeyIcon } from '@/lib/icons'
@@ -112,7 +112,7 @@ function ConnectedLine({ name, className }: { name: string; className?: string }
     const t = useTranslations('foreman.subscriptionCard')
     return (
         <div className={cn('flex items-center gap-2.5 p-3', PANEL_CARD, className)}>
-            <GlassCheck size={20} />
+            <GlassStatus size="md" />
             <div className="flex min-w-0 flex-col">
                 <span className="truncate text-sm font-medium">{t('connected', { name })}</span>
                 <span className="text-xs text-muted-foreground">{t('connectedDetail')}</span>

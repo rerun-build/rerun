@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { getSandboxArchiveStateAction, getWorkspaceRestoreStageAction, type SandboxArchiveState } from '@/app/api/_actions/workspace-restore.actions'
 import { ContactManagerButton } from '@/components/brand/ContactManagerButton'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
@@ -10,7 +11,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { RestoreStage } from '@/lib/archive/restore-stage'
-import { AlertCircleIcon, ArchiveIcon, CircleCheckIcon, ClockIcon, ExternalLinkIcon, LoaderIcon } from '@/lib/icons'
+import { AlertCircleIcon, ArchiveIcon, ClockIcon, ExternalLinkIcon, LoaderIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
 import { useSandboxArchiveStore } from '@/stores/sandbox-archive.store'
@@ -207,7 +208,7 @@ function RestoringContent({ approved = false, managed = false }: { approved?: bo
                     const active = index === current
                     return (
                         <span key={step} className={cn('flex items-center gap-1.5 text-xs whitespace-nowrap', done || active ? 'text-foreground' : 'text-muted-foreground')}>
-                            {done ? <CircleCheckIcon className="size-3.5 text-success" /> : active ? <LoaderIcon className="size-3.5 animate-spin" /> : <span className="size-3.5 rounded-full border border-border" />}
+                            {done ? <GlassStatus /> : active ? <LoaderIcon className="size-3.5 animate-spin" /> : <span className="size-3.5 rounded-full border border-border" />}
                             {active && step === 'machine' ? t('steps.machineActive') : t(`steps.${step}`)}
                         </span>
                     )

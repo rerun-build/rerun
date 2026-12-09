@@ -1,7 +1,7 @@
 'use client'
 
 import { readSpendQuote, type ComputerAccessRequest } from '@rerun/contracts'
-import { Badge, GlassCheck, PANEL_CARD, type BadgeTone } from '@rerun/ui/primitives'
+import { Badge, GlassStatus, PANEL_CARD, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { Children, useEffect, useState, type ComponentType, type ReactNode } from 'react'
 
@@ -142,7 +142,7 @@ function ScreenSessionReceipt({ reply, session, coworker, onStop }: { reply: Ext
     }
     return (
         <div className="flex flex-wrap items-center gap-2 px-1.5 text-xs text-muted-foreground">
-            <GlassCheck />
+            <GlassStatus />
             <span className="min-w-0 flex-1">{running ? t('using', { coworker, window: session.window }) : t('used', { coworker, window: session.window, end: ended ?? 'done' })}</span>
             {running && onStop && (
                 <Button size="xs" variant="outline" onClick={stop}>

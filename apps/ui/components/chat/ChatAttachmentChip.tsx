@@ -3,8 +3,8 @@
 import { Progress } from '@/components/ui/progress'
 import type { UploadItem } from '@/hooks/useFileUploads'
 import { formatBytes, formatEta } from '@/lib/files/format'
-import { CheckIcon, FileIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
-import { IconBadge } from '@/components/ui/icon-badge'
+import { FileIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
+import { GlassStatus } from '@rerun/ui/primitives'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { FileUIPart } from 'ai'
 import { useLocale, useTranslations } from 'next-intl'
@@ -42,7 +42,11 @@ export function ChatAttachmentChip({ file, upload, onRemove, onRetry }: ChatAtta
                         <FileIcon className="size-4" />
                     </span>
                 )}
-                {upload?.status === 'done' && <IconBadge tone="green" icon={CheckIcon} className="absolute -end-1 -top-1 size-4 bg-background [&>svg]:size-2.5" />}
+                {upload?.status === 'done' && (
+                    <span className="absolute -end-1 -top-1 rounded-full bg-background">
+                        <GlassStatus />
+                    </span>
+                )}
             </span>
 
             <div className="flex min-w-0 flex-col gap-0.5">

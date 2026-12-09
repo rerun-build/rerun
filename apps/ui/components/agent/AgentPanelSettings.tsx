@@ -30,7 +30,8 @@ import { canSwitchBackOnReason, type IsoAgent } from '@/lib/board/types'
 import type { EngineAgentDetail, EngineVerbosity } from '@/lib/engine/types'
 import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
-import { BellIcon, CheckIcon } from '@/lib/icons'
+import { GlassStatus } from '@rerun/ui/primitives'
+import { BellIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -311,7 +312,7 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                     <Button type="submit" form={SETTINGS_FORM_ID} size="sm" className="flex-1" loading={isSubmitting} disabled={!canSave}>
                         {saved ? (
                             <>
-                                <CheckIcon className="size-3.5 me-1.5 text-success" /> {t('saved')}
+                                <GlassStatus animated className="me-1.5 [--brand-text:var(--primary-foreground)]" /> {t('saved')}
                             </>
                         ) : (
                             t('save')

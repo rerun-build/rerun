@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type ReactNode } from 'react'
 
@@ -7,15 +8,14 @@ import { featureRequestSentAction } from '@/app/api/_actions/feature-requests.ac
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { pendingFeatureRequest, type SentFeatureRequest } from '@/lib/chat-hitl'
-import { CircleCheckIcon, MegaphoneIcon } from '@/lib/icons'
-import { cn } from '@/lib/utils'
+import { MegaphoneIcon } from '@/lib/icons'
 
 import { FeatureRequestBlock } from './FeatureRequestBlock'
 
-function OutcomeRow({ icon, iconClassName, children, action }: { icon: typeof CircleCheckIcon; iconClassName?: string; children: ReactNode; action?: ReactNode }) {
+function OutcomeRow({ leading, children, action }: { leading: ReactNode; children: ReactNode; action?: ReactNode }) {
     return (
         <div className="flex min-w-0 items-center gap-2 rounded-lg border border-border bg-muted/20 px-3 py-2 text-sm">
-            <Icon icon={icon} size="xs" className={cn('bg-transparent', iconClassName ?? 'text-muted-foreground')} />
+            {leading}
             <span className="min-w-0 flex-1 truncate">{children}</span>
             {action ? <div className="shrink-0">{action}</div> : null}
         </div>
@@ -25,7 +25,7 @@ function OutcomeRow({ icon, iconClassName, children, action }: { icon: typeof Ci
 export function FeatureRequestSentRow({ request }: { request: SentFeatureRequest }) {
     const t = useTranslations('chat.featureRequest')
     return (
-        <OutcomeRow icon={CircleCheckIcon} iconClassName="text-success">
+        <OutcomeRow leading={<GlassStatus />}>
             {t.rich('sent', { title: request.title, muted: chunks => <span className="text-muted-foreground">{chunks}</span> })}
         </OutcomeRow>
     )
@@ -76,7 +76,7 @@ export function FeatureRequestSkippedRow({ call, onSendMessage }: SkippedProps) 
     }
     return (
         <OutcomeRow
-            icon={MegaphoneIcon}
+            leading={<Icon icon={MegaphoneIcon} size="xs" className="bg-transparent text-muted-foreground" />}
             action={
                 canReview ? (
                     <Button size="sm" variant="ghost" onClick={() => setReviewing(true)}>

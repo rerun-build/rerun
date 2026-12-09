@@ -2,7 +2,7 @@
 
 import { remoteHandleFromName, type DesktopRemoteComputerState, type DesktopRemoteLink } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
-import { GlassCheck, PanelRow, Skeleton, Stripes } from '@rerun/ui/primitives'
+import { GlassStatus, PanelRow, Skeleton, Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -38,7 +38,7 @@ function PermissionRow({ permission, granted, onOpen }: { permission: (typeof SC
             </div>
             {granted ? (
                 <span className="flex items-center gap-1.5 text-muted-foreground">
-                    <GlassCheck />
+                    <GlassStatus />
                     {t('allowed')}
                 </span>
             ) : (

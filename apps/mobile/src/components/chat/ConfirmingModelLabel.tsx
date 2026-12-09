@@ -3,7 +3,7 @@ import { View, type StyleProp, type ViewStyle } from 'react-native'
 import Animated, { interpolateColor, LinearTransition, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated'
 
 import { AppText, type TextVariant } from '@/components/ui/AppText'
-import { GlassCheck } from '@/components/ui/GlassCheck'
+import { GlassStatus } from '@/components/ui/GlassStatus'
 import type { ModelConfirmation } from '@/data/model-confirmation'
 import { useTheme } from '@/theme/theme'
 import { brand, withAlpha } from '@/theme/tokens'
@@ -41,7 +41,7 @@ export function ConfirmingModelLabel({ confirmation, label, variant, tinted = fa
                 {children}
             </Animated.View>
             <Animated.View accessibilityElementsHidden={!shown} importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'} style={[shown ? inFlow : overlaid, { gap: 4 }, doneSlide]}>
-                <GlassCheck size={15} replayKey={confirmation.key} />
+                <GlassStatus animated replayKey={confirmation.key} />
                 <View style={{ flexShrink: 1 }}>
                     <AppText variant={variant} medium numberOfLines={1} maxFontSizeMultiplier={1.2} style={{ color: theme.scheme === 'dark' ? brand.soft : brand.base }}>
                         {label}

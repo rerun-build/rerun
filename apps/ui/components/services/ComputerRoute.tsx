@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
-import { GlassCheck } from '@/components/ui/glass-check'
+import { GlassStatus } from '@/components/ui/glass-status'
 import { WaveDivider } from '@/components/ui/wave-divider'
 import { MonitorIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -28,7 +28,7 @@ export function ComputerChosen({ site, className }: { site: string; className?: 
     const t = useTranslations('services.suggestion.computer')
     return (
         <div className={cn('flex items-start gap-2 text-sm', className)}>
-            <GlassCheck size={18} className="mt-0.5" />
+            <GlassStatus className="mt-0.5" />
             <div className="min-w-0">
                 <p className="font-medium">{t('chosenTitle', { site })}</p>
                 <p className="text-xs text-muted-foreground">{t('chosenHint')}</p>

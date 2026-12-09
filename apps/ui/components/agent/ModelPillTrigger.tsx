@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'motion/react'
 import { useLayoutEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react'
 
 import { UsageRing } from '@/components/agent/UsageRing'
-import { GlassCheck } from '@/components/ui/glass-check'
+import { GlassStatus } from '@/components/ui/glass-status'
 import type { PillUsage } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { ChevronDownIcon } from '@/lib/icons'
@@ -109,7 +109,7 @@ function MorphingLabel({ confirmation, children }: { confirmation: PillConfirmat
                     transition={SLIDE}
                     className="col-start-1 row-start-1 inline-flex w-max items-center gap-1 whitespace-nowrap"
                 >
-                    <GlassCheck size={15} replayKey={confirmation.key} />
+                    <GlassStatus animated replayKey={confirmation.key} />
                     <span className="max-w-40 truncate">{confirmation.label}</span>
                 </motion.span>
             </motion.span>

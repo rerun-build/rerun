@@ -2,7 +2,7 @@
 
 import { SCRIPT_DEFAULT_FOLDER, SCRIPT_TIMEOUT_CHOICES_SEC, SCRIPT_TIMEOUT_EXIT_CODE, type ScheduleScript } from '@rerun/contracts'
 import { formatDuration, shortRelativeTime } from '@rerun/i18n/format'
-import { ScrollFade } from '@rerun/ui/primitives'
+import { GlassStatus, ScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
@@ -19,7 +19,7 @@ import { EmptyState } from '@/components/ui/empty-state'
 import { ComputerSelect } from '@/components/computers/ComputerSelect'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import type { EngineRun } from '@/lib/engine/types'
-import { CalendarClockIcon, ChevronRightIcon, CircleCheckIcon, TerminalIcon, TimerIcon, XCircleIcon } from '@/lib/icons'
+import { CalendarClockIcon, ChevronRightIcon, TerminalIcon, TimerIcon } from '@/lib/icons'
 import type { TaskOutcome } from '@/lib/schedules/outcomes'
 import { cn } from '@/lib/utils'
 
@@ -43,8 +43,8 @@ const timedOut = (run: RunEnd) => run.exitCode === SCRIPT_TIMEOUT_EXIT_CODE
 
 export function RunStatusIcon({ run }: { run: RunEnd }) {
     if (timedOut(run)) return <TimerIcon className="size-3.5 shrink-0 text-warning" />
-    if (failed(run)) return <XCircleIcon className="size-3.5 shrink-0 text-destructive" />
-    return <CircleCheckIcon className="size-3.5 shrink-0 text-success" />
+    if (failed(run)) return <GlassStatus tone="destructive" />
+    return <GlassStatus tone="success" />
 }
 
 export function ScriptGlyph() {

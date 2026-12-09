@@ -1,12 +1,11 @@
 'use client'
 
-import { IconBadge } from '@/components/ui/icon-badge'
 import { Progress } from '@/components/ui/progress'
 import { formatBytes, formatEta } from '@/lib/files/format'
 import type { UploadItem } from '@/hooks/useFileUploads'
-import { CheckIcon, ChevronDownIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
+import { ChevronDownIcon, RefreshCwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { Stripes } from '@rerun/ui/primitives'
+import { GlassStatus, Stripes } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
@@ -53,7 +52,7 @@ function UploadRow({ item, onCancel, onRetry }: { item: UploadItem; onCancel: (i
                 )}
             </div>
             {item.status === 'done' ? (
-                <IconBadge tone="green" icon={CheckIcon} />
+                <GlassStatus size="md" />
             ) : item.status === 'error' ? (
                 <button type="button" onClick={() => onRetry(item.id)} title={t('retry')} className="shrink-0 rounded p-1 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
                     <RefreshCwIcon className="size-3.5" />

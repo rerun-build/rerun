@@ -12,7 +12,8 @@ import { SkeletonForm } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
-import { CheckIcon, Loader2Icon } from '@/lib/icons'
+import { GlassStatus } from '@rerun/ui/primitives'
+import { Loader2Icon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -85,7 +86,7 @@ export function AgentPanelSetup({ agentId }: { agentId: string }) {
                 <Button type="button" size="sm" onClick={save} disabled={saving || !canManage || !isSetupAnswered(draft)} className="w-full">
                     {saved ? (
                         <>
-                            <CheckIcon className="me-1.5 size-3.5 text-success" /> {t('saved')}
+                            <GlassStatus animated className="me-1.5 [--brand-text:var(--primary-foreground)]" /> {t('saved')}
                         </>
                     ) : saving ? (
                         <>

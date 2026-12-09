@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
@@ -7,7 +8,7 @@ import type { GrokDeviceAuth } from '@/components/connections/use-grok-device-au
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
-import { CheckIcon, CopyIcon, ExternalLinkIcon } from '@/lib/icons'
+import { CopyIcon, ExternalLinkIcon } from '@/lib/icons'
 
 import { ForemanTrack, type TrackStep } from './ForemanTrack'
 import { StepError } from './step-bits'
@@ -58,7 +59,7 @@ function CodeStep({ auth }: { auth: GrokDeviceAuth }) {
                         {pending.userCode}
                     </code>
                     <Button type="button" size="icon" variant="ghost" onClick={auth.copy} aria-label={t('copyCode')}>
-                        {auth.copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
+                        {auth.copied ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-4" />}
                     </Button>
                 </div>
             ) : (

@@ -2,7 +2,7 @@
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { useErrorText } from '@/hooks/useErrorText'
-import { Stripes } from '@rerun/ui/primitives'
+import { GlassStatus, Stripes } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type KeyboardEvent } from 'react'
 import { toast } from 'sonner'
@@ -317,7 +317,7 @@ export function CopyLinkButton({ url, label, variant = 'outline', size }: { url:
     }
     return (
         <Button variant={variant} size={size} onClick={copyUrl} disabled={!url} className="shrink-0">
-            {copied ? <CheckIcon /> : <LinkIcon />}
+            {copied ? <GlassStatus size="xs" animated /> : <LinkIcon />}
             {copied ? t('copied') : (label ?? t('copyLink'))}
         </Button>
     )

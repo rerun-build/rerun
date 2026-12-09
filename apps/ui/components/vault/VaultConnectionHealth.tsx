@@ -2,14 +2,13 @@
 
 import { timeAgo } from '@rerun/i18n/format'
 import { TextShimmer } from '@rerun/ui'
-import { Badge, GlassCheck, IconBadge } from '@rerun/ui/primitives'
+import { Badge, GlassStatus, IconBadge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 
 import type { VaultEntryView } from '@/app/api/_services/vault.service'
 import { Group } from '@/components/connections/AiProvidersPanel'
 import { Button } from '@/components/ui/button'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { AlertTriangleIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { VAULT_HEALTH_STAGES, vaultHealthOf, type VaultHealthBlock, type VaultHealthStage, type VaultHealthVerdict, type VaultTestStage } from '@/lib/vault/health'
 
@@ -103,9 +102,9 @@ function RawError({ entry, block }: { entry: Entry; block: VaultHealthBlock }) {
 type RungState = 'passed' | 'failed' | 'warning' | 'running' | 'pending'
 
 function RungBadge({ state }: { state: RungState }) {
-    if (state === 'passed') return <GlassCheck size={20} />
-    if (state === 'failed') return <IconBadge tone="red" icon={XIcon} />
-    if (state === 'warning') return <IconBadge tone="yellow" icon={AlertTriangleIcon} />
+    if (state === 'passed') return <GlassStatus tone="success" size="md" />
+    if (state === 'failed') return <GlassStatus tone="destructive" size="md" />
+    if (state === 'warning') return <GlassStatus tone="warning" size="md" />
     if (state === 'running') return <IconBadge tone="neutral" animated />
     return <IconBadge tone="neutral" glow={false} />
 }

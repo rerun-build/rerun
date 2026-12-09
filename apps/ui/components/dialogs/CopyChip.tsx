@@ -1,9 +1,10 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import type { RefObject } from 'react'
 import { useTranslations } from 'next-intl'
 
-import { CheckIcon, CopyIcon } from '@/lib/icons'
+import { CopyIcon } from '@/lib/icons'
 import { useCopy } from '@/lib/use-copy'
 
 // A <button> is laid out as an inline-block and drops to its own line once the value is long: the
@@ -39,8 +40,8 @@ export function CopyChip({ value, pasteTarget }: { value: string; pasteTarget?: 
             {characters.join('')}
             <span className="whitespace-nowrap">
                 {lastCharacter}
-                <span className="ms-1.5 inline-block align-[-0.15em]">
-                    {copied ? <CheckIcon className="size-3.5 shrink-0 text-success" /> : <CopyIcon className="size-3.5 shrink-0 text-muted-foreground" />}
+                <span className="ms-1.5 inline-flex align-middle">
+                    {copied ? <GlassStatus size="xs" animated /> : <CopyIcon className="size-3.5 shrink-0 text-muted-foreground" />}
                 </span>
             </span>
         </span>

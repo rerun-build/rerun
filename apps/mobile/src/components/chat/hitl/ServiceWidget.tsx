@@ -9,7 +9,7 @@ import { useAuth } from '@/auth/AuthProvider'
 import { OrDivider } from '@/components/auth/OrDivider'
 import { AppText } from '@/components/ui/AppText'
 import { Button } from '@/components/ui/Button'
-import { GlassCheck } from '@/components/ui/GlassCheck'
+import { GlassStatus } from '@/components/ui/GlassStatus'
 import { TextField } from '@/components/ui/TextField'
 import { FromVault } from '@/components/vault/FromVault'
 import { useVaultAccounts } from '@/data/useVaultAccounts'
@@ -186,7 +186,7 @@ export function ServiceWidget({ pending, agentId: chatAgentId, onAnswer, webUrl 
                             <ServiceHeader service={step} />
                             {outcome === 'computer' ? (
                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                                    <GlassCheck size={18} />
+                                    <GlassStatus />
                                     <AppText variant="callout" tone="muted" style={{ flexShrink: 1 }}>
                                         {t('service.onComputer', { site: entries[at]?.site ?? '' })}
                                     </AppText>

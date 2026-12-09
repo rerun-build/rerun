@@ -7,7 +7,8 @@ import { Field } from '@/components/ui/field'
 import { Icon } from '@/components/ui/icon'
 import { Switch } from '@/components/ui/switch'
 import { EMAIL_CATEGORIES, type EmailCategory, type EmailPrefs, type NotificationPrefsPatch } from '@/lib/notifications/prefs'
-import { Check, CreditCard, Loader2, MailIcon, Package, type LucideIcon } from '@/lib/icons'
+import { GlassStatus } from '@rerun/ui/primitives'
+import { CreditCard, Loader2, MailIcon, Package, type LucideIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import { useForm } from 'react-hook-form'
@@ -88,7 +89,7 @@ export function EmailPreferencesForm({ initialPrefs, token }: { initialPrefs: Em
                 )}
                 {saveState === 'saved' && (
                     <>
-                        <Check className="size-3.5 text-success" />
+                        <GlassStatus animated />
                         <span>{t('saved')}</span>
                     </>
                 )}

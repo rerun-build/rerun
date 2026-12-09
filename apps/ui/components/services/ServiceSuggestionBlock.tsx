@@ -1,5 +1,6 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useErrorText } from '@/hooks/useErrorText'
 import { coworkerReachableAction, getCatalogServicesBySlugsAction, getServiceAlternativesAction, getServiceDetailsAction } from '@/app/api/_actions/services.actions'
 import { attachVaultEntryAction, coworkerVaultAction } from '@/app/api/_actions/vault.actions'
@@ -12,7 +13,6 @@ import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
-import { IconBadge } from '@/components/ui/icon-badge'
 import { Separator } from '@/components/ui/separator'
 import { StepDots } from '@/components/ui/step-dots'
 import { HITL_CANCELLED, serializeServiceSetupResult, type ServiceSetupOutcome, type ServiceSuggestionItem } from '@/lib/chat-hitl'
@@ -23,7 +23,7 @@ import { MAX_OFFERED_ALTERNATIVES } from '@/lib/services/alternatives'
 import type { AgentServiceStatus, AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget, ServiceAlternative, ServiceDetails } from '@/lib/services/types'
 import { BorderBeam } from '@rerun/ui'
 import { vaultAccounts, type VaultAccount } from '@rerun/contracts'
-import { ArrowRight, CheckIcon, Loader2Icon, RefreshCwIcon, TriangleAlertIcon } from '@/lib/icons'
+import { ArrowRight, Loader2Icon, RefreshCwIcon, TriangleAlertIcon } from '@/lib/icons'
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
@@ -472,7 +472,7 @@ export function ServiceSuggestionCard({ agentId, services, onDone, inline, defau
                     ) : status === 'connected' ? (
                         <>
                             <div className="flex flex-wrap items-center gap-2 text-sm">
-                                <IconBadge tone="green" icon={CheckIcon} glow={false} />
+                                <GlassStatus size="md" />
                                 <span className="min-w-32 flex-1 truncate font-medium">{t('suggestion.connected', { name: s.name })}</span>
                                 <div className="ms-auto flex shrink-0 items-center gap-2">
                                     <Button size="sm" variant="ghost" className="-my-1 shrink-0 text-muted-foreground" disabled={locked || resetting === s.slug || attaching !== null} onClick={reconnect}>

@@ -103,10 +103,10 @@ export function OfferCard({ headline, priceLabel, fullPriceLabel, billedOnLabel,
     )
 }
 
-export function CancelNote({ icon, title, description }: { icon: IconType; title: string; description: string }) {
+export function CancelNote({ icon, leading, title, description }: { title: string; description: string } & ({ icon: IconType; leading?: never } | { icon?: never; leading: ReactNode })) {
     return (
         <Alert stripes className="grid-cols-[auto_1fr] gap-x-3 gap-y-0">
-            <Icon icon={icon} size="sm" className="row-span-2 self-center" />
+            {icon ? <Icon icon={icon} size="sm" className="row-span-2 self-center" /> : <span className="row-span-2 flex size-8 items-center justify-center self-center">{leading}</span>}
             <AlertTitle className="col-start-2 leading-tight">{title}</AlertTitle>
             <AlertDescription className="col-start-2 leading-snug">{description}</AlertDescription>
         </Alert>

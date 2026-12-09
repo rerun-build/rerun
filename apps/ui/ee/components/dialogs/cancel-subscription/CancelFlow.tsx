@@ -20,6 +20,7 @@ import { track } from '@rerun/analytics/client'
 import { formatAmount } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { OptionRow } from '@rerun/ui/chat'
+import { GlassStatus } from '@rerun/ui/primitives'
 import { TemplateBoardPreview, type BoardAgent } from '@rerun/ui/iso-grid'
 import { StepTransition, useStepper } from '@rerun/ui/steps'
 import { useLocale, useTranslations } from 'next-intl'
@@ -451,7 +452,7 @@ function DoneBody({
         return <CancelNote icon={BellIcon} title={t('cancel.done.emailTitle', { date: reminderOn ?? '' })} description={trial ? t('cancel.done.emailTrialDescription') : t('cancel.done.emailPaidDescription', { date: endsOn })} />
     }
 
-    if (outcome === 'claimed' && claimedTitle && claimedDescription) return <CancelNote icon={CircleCheckIcon} title={claimedTitle} description={claimedDescription} />
+    if (outcome === 'claimed' && claimedTitle && claimedDescription) return <CancelNote leading={<GlassStatus size="lg" />} title={claimedTitle} description={claimedDescription} />
 
     return (
         <div className="flex flex-col gap-3">

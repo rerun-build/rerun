@@ -1,7 +1,7 @@
 'use client'
 
 import { formatBytes } from '@rerun/i18n/format'
-import { Badge, GlassCheck } from '@rerun/ui/primitives'
+import { Badge, GlassStatus } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { type ComponentProps, type ReactNode, useRef } from 'react'
 
@@ -51,7 +51,7 @@ export function AttachmentThumb({ attachment, className }: { attachment: RowAtta
 export function AttachmentStatusBadge({ status, fill, className }: { status: AttachmentStatus; fill?: 'soft' | 'media'; className?: string }) {
     const t = useTranslations('data.attachments.status')
     return (
-        <Badge size="xs" tone={ATTACHMENT_STATUS_TONES[status]} glow={false} fill={fill} leading={status === 'verified' ? <GlassCheck size={11} /> : undefined} className={className}>
+        <Badge size="xs" tone={ATTACHMENT_STATUS_TONES[status]} glow={false} fill={fill} leading={status === 'verified' ? <GlassStatus size="xs" /> : undefined} className={className}>
             {t(status)}
         </Badge>
     )

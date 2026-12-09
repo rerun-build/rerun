@@ -1,6 +1,6 @@
 'use client'
 
-import { GlassCheck } from '@rerun/ui/primitives'
+import { GlassStatus } from '@rerun/ui/primitives'
 
 export type ExplainerPoint = {
     label: string
@@ -30,5 +30,5 @@ export function ExplainerPanel({ title, points }: { title: string; points: reado
 
 // The house's glass check, the size of an explainer's lines.
 export function ExplainerCheck() {
-    return <GlassCheck size={20} className="mt-0.5" />
+    return <GlassStatus size="md" className="mt-0.5" />
 }
