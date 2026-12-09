@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { tool, type ToolSet } from 'ai'
-import { desktopAppSchema, errorMessage, type DesktopApp } from '@rerun/contracts'
+import { desktopAppSchema, errorMessage, VAULT_ENV_KEY_RE, type DesktopApp } from '@rerun/contracts'
 import { z } from 'zod'
 import type { LoadedConnection } from '../../connections/types.js'
 import type { AgentConfig } from '../../agents/types.js'
@@ -139,7 +139,6 @@ function need<T>(value: T | undefined, field: string, action: Action): T {
 
 // A model taught to write `${KEY}` elsewhere may pass the variable that way here too.
 const variableName = (name: string): string => name.replace(/^\$\{(.+)\}$/, '$1')
-const VARIABLE_NAME = /^[A-Za-z_][A-Za-z0-9_]*$/
 const TEXT_AND_SECRET = 'type takes text or secret, not both: send only text to type visible text, or only secret with an empty text to type a variable.'
 
 function secretValue(agent: RunContext['agent'], name: string): string {
@@ -156,7 +155,7 @@ function textToType(agent: RunContext['agent'], input: ScreenAction): string {
         if (Object.hasOwn(agentVariables(agent), variableName(input.secret))) throw new ControlRefusal(TEXT_AND_SECRET)
         return input.text
     }
-    if (!VARIABLE_NAME.test(variableName(input.secret))) throw new ControlRefusal('secret takes the name of a variable. Put the text to type in text.')
+    if (!VAULT_ENV_KEY_RE.test(variableName(input.secret))) throw new ControlRefusal('secret takes the name of a variable. Put the text to type in text.')
     return secretValue(agent, input.secret)
 }
 
