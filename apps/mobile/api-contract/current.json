@@ -12949,6 +12949,135 @@
                 "x-mobile-api": "openPublishedPage"
             }
         },
+        "/api/v1/services": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "agentId",
+                        "required": true,
+                        "schema": {
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "category",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "required": false,
+                        "schema": {
+                            "maximum": 9007199254740991,
+                            "minimum": 0,
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "required": false,
+                        "schema": {
+                            "maximum": 500,
+                            "minimum": 1,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "items": {
+                                        "properties": {
+                                            "category": {
+                                                "type": "string"
+                                            },
+                                            "icon": {
+                                                "nullable": true,
+                                                "type": "string"
+                                            },
+                                            "installStatus": {
+                                                "enum": [
+                                                    "active",
+                                                    "needs_config",
+                                                    "needs_auth",
+                                                    "error"
+                                                ],
+                                                "nullable": true,
+                                                "type": "string"
+                                            },
+                                            "installed": {
+                                                "type": "boolean"
+                                            },
+                                            "multiInstance": {
+                                                "default": false,
+                                                "type": "boolean"
+                                            },
+                                            "name": {
+                                                "type": "string"
+                                            },
+                                            "requiresSecrets": {
+                                                "type": "boolean"
+                                            },
+                                            "slug": {
+                                                "type": "string"
+                                            },
+                                            "summary": {
+                                                "type": "string"
+                                            },
+                                            "verified": {
+                                                "type": "boolean"
+                                            }
+                                        },
+                                        "required": [
+                                            "slug",
+                                            "name",
+                                            "category",
+                                            "summary",
+                                            "icon",
+                                            "requiresSecrets",
+                                            "installed",
+                                            "installStatus",
+                                            "verified"
+                                        ],
+                                        "type": "object"
+                                    },
+                                    "type": "array"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "searchServices"
+            }
+        },
         "/api/v1/sticker-icons/{name}": {
             "get": {
                 "parameters": [

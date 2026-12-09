@@ -54,7 +54,7 @@ import { paidDataAlwaysAllowSchema } from './paid-data.js'
 import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema, publishedPageOpenSchema } from './published.js'
 import { remoteComputerRuleSchema } from './remote-computer.js'
 import { routinesViewSchema, updateRoutineSchema } from './routine.js'
-import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, signInClaimSchema } from './service.js'
+import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, serviceSearchQuerySchema, serviceSearchResultSchema, signInClaimSchema } from './service.js'
 import { sessionSourceSchema } from './session.js'
 import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsListSchema } from './skill-proposal.js'
 import { skillSummariesViewSchema } from './skill.js'
@@ -217,6 +217,8 @@ export const mobileApi = {
     getMcpServer: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/mcp/{name}', response: mcpServerViewSchema }),
     connectMcpServer: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/mcp/{name}/connect', response: connectTargetSchema }),
     claimMcpSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/mcp/{name}/authorized', body: signInClaimSchema, response: 'none' }),
+    // The catalog an app is added from, each app marked when the coworker already has it.
+    searchServices: hubEndpoint({ method: 'GET', path: '/api/v1/services', query: serviceSearchQuerySchema, response: z.array(serviceSearchResultSchema) }),
     resolveServices: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/services/resolve', body: resolveServicesInputSchema, response: z.array(resolvedServiceSchema) }),
     getService: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/services/{slug}', response: resolvedServiceSchema }),
     installService: hubEndpoint({ method: 'POST', path: '/api/v1/agents/{id}/services/{slug}/install', body: installServiceInputSchema, response: installResultSchema }),

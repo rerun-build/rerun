@@ -280,6 +280,24 @@ describe('the apps of the catalog on a coworker', () => {
         await expectContract(mobileApi.resolveServices, res, 400)
     })
 
+    it('lists the catalog an app is added from, each app marked as the coworker holds it', async () => {
+        const { GET } = await import('@/app/api/v1/services/route')
+        const list = (await expectContract(mobileApi.searchServices, await callRoute(GET, mobileApi.searchServices, { query: { agentId: AGENT_ID } }))) as { slug: string; installed: boolean; installStatus: string | null; requiresSecrets: boolean }[]
+        expect(list.map(app => [app.slug, app.installed, app.installStatus, app.requiresSecrets])).toEqual([
+            ['stripe', true, 'active', true],
+            ['linear', false, 'needs_auth', false],
+            ['notion', false, null, false],
+        ])
+    })
+
+    it('reads the catalog a page at a time, an empty page past its end', async () => {
+        const { GET } = await import('@/app/api/v1/services/route')
+        const page = async (offset: number) => (await expectContract(mobileApi.searchServices, await callRoute(GET, mobileApi.searchServices, { query: { agentId: AGENT_ID, offset, limit: 2 } }))) as { slug: string }[]
+        expect((await page(0)).map(app => app.slug)).toEqual(['stripe', 'linear'])
+        expect((await page(2)).map(app => app.slug)).toEqual(['notion'])
+        expect(await page(4)).toEqual([])
+    })
+
     it('reads one app with the coworker’s own install of it', async () => {
         const { GET } = await import('@/app/api/v1/agents/[id]/services/[slug]/route')
         const card = await expectContract(mobileApi.getService, await callRoute(GET, mobileApi.getService, { params: { id: AGENT_ID, slug: 'stripe' } }))

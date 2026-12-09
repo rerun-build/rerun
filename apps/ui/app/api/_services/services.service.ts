@@ -177,6 +177,12 @@ export async function searchServices(agentId: string, query?: string, category?:
     return { results: onlyOfferedPaidApps(results, offered) }
 }
 
+// The whole catalog, a page at a time, each app marked as the coworker holds it.
+export async function browseServices(agentId: string, page: { category?: string; offset?: number; limit?: number }, actor?: Actor): Promise<{ results: ServiceSearchResult[] }> {
+    const [installed, { offered }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
+    return { results: onlyOfferedPaidApps(await listCatalogServices(page, installed), offered) }
+}
+
 // The row a paid app's account is bound to (app_connection_agents): a coworker's own, and the Chief
 // of Staff's, which the app calls by its address. Read once its caller passed the access check.
 async function appHolderOf(agentId: string, actor?: Actor): Promise<{ id: string; workspace_id: number } | null> {
@@ -337,14 +343,14 @@ export async function searchCatalogServices(query?: string, category?: string): 
 // Paginated catalog browse without an agent context. No per-agent install state, so `installed`
 // is always false. Ordered by (category, name) for a stable, groupable infinite scroll; the
 // caller keeps loading pages until a short one comes back.
-export async function listCatalogServices(opts?: { category?: string; limit?: number; offset?: number }): Promise<ServiceSearchResult[]> {
+export async function listCatalogServices(opts?: { category?: string; limit?: number; offset?: number }, installed: Map<string, AgentServiceStatus> = new Map()): Promise<ServiceSearchResult[]> {
     const supabase = createServiceRoleClient()
     const limit = opts?.limit ?? BROWSE_PAGE_SIZE
     const offset = opts?.offset ?? 0
 
     const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { enabled: true, category: opts?.category || undefined }, [{ column: 'category' }, { column: 'name' }], limit, offset)
 
-    return (data ?? []).map(s => toSearchResult(s, new Map()))
+    return (data ?? []).map(s => toSearchResult(s, installed))
 }
 
 // Resolve full catalog metadata for a specific set of slugs. Seeds the agent-creation

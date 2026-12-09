@@ -128,6 +128,19 @@ export const serviceSearchResultSchema = z.object({
 })
 export type ServiceSearchResultView = z.infer<typeof serviceSearchResultSchema>
 
+// The most apps one read of the catalog returns.
+export const SERVICE_BROWSE_MAX = 500
+
+// The catalog as one coworker sees it: without a query, every app page by page (by category, then
+// name); with one, the closest.
+export const serviceSearchQuerySchema = z.object({
+    agentId: z.string().min(1),
+    query: z.string().optional(),
+    category: z.string().optional(),
+    offset: z.coerce.number().int().min(0).optional(),
+    limit: z.coerce.number().int().min(1).max(SERVICE_BROWSE_MAX).optional(),
+})
+
 // Fixed set of catalog categories. Mirrored by the `services_category_check`
 // constraint in supabase/migrations/20260616000000_service_categories.sql.
 // 'other' is the neutral fallback default; no real service should use it.

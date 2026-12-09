@@ -96,7 +96,7 @@ export function keeps(row: Row, { method, args }: SupabaseCall): boolean {
 }
 
 // A resolver that answers reads from rows held per table, the way PostgREST would: the filters of the
-// chain, its order, its limit, one row for single() and maybeSingle(). A write answers its payload.
+// chain, its order, its limit or range, one row for single() and maybeSingle(). A write answers its payload.
 export function tableResolver(tables: Record<string, readonly object[]>): SupabaseResolver {
     return (table, calls) => {
         const write = calls.find(call => WRITE_METHODS.has(call.method))
@@ -115,6 +115,8 @@ export function tableResolver(tables: Record<string, readonly object[]>): Supaba
         if (orders.length > 0) rows = [...rows].sort(compare)
         const limit = calls.find(call => call.method === 'limit')
         if (limit) rows = rows.slice(0, limit.args[0] as number)
+        const range = calls.find(call => call.method === 'range')
+        if (range) rows = rows.slice(range.args[0] as number, (range.args[1] as number) + 1)
         const count = calls.some(call => call.method === 'select' && (call.args[1] as { count?: string } | undefined)?.count) ? rows.length : null
         if (calls.some(call => call.method === 'single' || call.method === 'maybeSingle')) return { data: rows[0] ?? null, count }
         return { data: rows, count }
