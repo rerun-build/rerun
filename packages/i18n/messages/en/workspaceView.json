@@ -43,6 +43,7 @@
     "list": {
         "label": "Coworkers",
         "search": "Search",
+        "templates": "Templates",
         "empty": "No coworkers yet",
         "newBox": "New Box",
         "emptyBox": "No coworkers",

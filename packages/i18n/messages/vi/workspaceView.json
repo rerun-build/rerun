@@ -7,6 +7,7 @@
     "list": {
         "label": "Coworker",
         "search": "Tìm kiếm",
+        "templates": "Mẫu",
         "empty": "Chưa có coworker nào",
         "newBox": "Box mới",
         "emptyBox": "Chưa có coworker",

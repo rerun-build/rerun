@@ -7,6 +7,7 @@
     "list": {
         "label": "עמיתים",
         "search": "חיפוש",
+        "templates": "תבניות",
         "empty": "עדיין אין עמיתים",
         "newBox": "Box חדש",
         "emptyBox": "אין עמיתים",

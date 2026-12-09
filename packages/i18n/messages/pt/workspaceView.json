@@ -7,6 +7,7 @@
     "list": {
         "label": "Coworkers",
         "search": "Buscar",
+        "templates": "Templates",
         "empty": "Nenhum coworker ainda",
         "newBox": "Nova Box",
         "emptyBox": "Nenhum coworker",

@@ -7,6 +7,7 @@
     "list": {
         "label": "同事",
         "search": "搜尋",
+        "templates": "範本",
         "empty": "還沒有同事",
         "newBox": "新增 Box",
         "emptyBox": "沒有同事",

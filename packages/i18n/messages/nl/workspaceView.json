@@ -7,6 +7,7 @@
     "list": {
         "label": "Coworkers",
         "search": "Zoeken",
+        "templates": "Templates",
         "empty": "Nog geen coworkers",
         "newBox": "Nieuwe Box",
         "emptyBox": "Geen coworkers",

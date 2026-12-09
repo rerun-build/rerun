@@ -7,6 +7,7 @@
     "list": {
         "label": "Coworkeri",
         "search": "Căutați",
+        "templates": "Șabloane",
         "empty": "Niciun coworker încă",
         "newBox": "Box nou",
         "emptyBox": "Niciun coworker",

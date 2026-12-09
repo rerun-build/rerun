@@ -7,6 +7,7 @@
     "list": {
         "label": "الزملاء",
         "search": "بحث",
+        "templates": "القوالب",
         "empty": "لا يوجد زملاء بعد",
         "newBox": "Box جديد",
         "emptyBox": "لا يوجد زملاء",

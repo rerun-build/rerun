@@ -40,6 +40,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
 
 const TILE_SKELETONS = 4
+const SIDEBAR_ROW = 'flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50'
 
 type SimpleSidebarProps = {
     onOpenCoworker: (agentId: string) => void
@@ -93,11 +94,19 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
             </div>
 
             <div className="space-y-0.5 px-3 pt-2 pb-2">
-                <button type="button" onClick={openControlCenter} className="flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground">
+                <button type="button" onClick={openControlCenter} className={SIDEBAR_ROW}>
                     <SearchIcon className="size-4 shrink-0" />
                     <span className="truncate">{t('search')}</span>
                 </button>
                 <WorkspaceInbox trigger="row" />
+                {createCoworkers && (
+                    <TooltipDisabledReason reason={needsMachineReason ?? undefined} className="flex w-full rounded-md">
+                        <button type="button" disabled={!!needsMachineReason} onClick={() => openLibrary()} className={SIDEBAR_ROW}>
+                            <GridIcon className="size-4 shrink-0" />
+                            <span className="truncate">{t('templates')}</span>
+                        </button>
+                    </TooltipDisabledReason>
+                )}
             </div>
 
             <div className="flex items-center gap-1 pt-2 pe-3 pb-1 ps-5">
