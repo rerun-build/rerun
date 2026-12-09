@@ -92,7 +92,7 @@
                 },
                 "2": {
                     "question": "Est-ce que ça tourne quand mon ordinateur est fermé ?",
-                    "answer": "Oui. Vos Coworkers tournent sur une machine dans le cloud, en Europe. L’exécution du lundi matin a lieu que vous soyez à votre bureau, chez un client ou en vacances."
+                    "answer": "Oui. Vos Coworkers tournent sur une machine dans le cloud. L’exécution du lundi matin a lieu que vous soyez à votre bureau, chez un client ou en vacances."
                 },
                 "3": {
                     "question": "Peut-il envoyer des choses en mon nom sans demander ?",
@@ -248,7 +248,7 @@
                 },
                 "3": {
                     "question": "Nos données servent-elles à entraîner un modèle ?",
-                    "answer": "Non. Votre workspace tourne sur sa propre machine en Europe, et ce que vos Coworkers lisent y reste. Vous pouvez aussi brancher l’abonnement Claude ou ChatGPT que vous payez déjà et garder votre relation avec le modèle."
+                    "answer": "Non. Votre workspace tourne sur sa propre machine, et ce que vos Coworkers lisent y reste. Vous pouvez aussi brancher l’abonnement Claude ou ChatGPT que vous payez déjà et garder votre relation avec le modèle."
                 }
             }
         },
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Où sont stockés les documents ?",
-                    "answer": "Dans vos propres drives et outils, que le Coworker lit avec les accès que vous lui donnez. Sa machine est en Europe, et les fichiers restent dans votre workspace."
+                    "answer": "Dans vos propres drives et outils, que le Coworker lit avec les accès que vous lui donnez. Il travaille sur la machine propre à votre workspace, et les fichiers restent dans votre workspace."
                 },
                 "3": {
                     "question": "Pouvons-nous intégrer nos propres standards de clauses ?",
@@ -320,7 +320,7 @@
                 },
                 "2": {
                     "question": "Comment traite-t-il les données des candidats ?",
-                    "answer": "Il lit les candidatures dans les outils que vous connectez, et il travaille sur une machine en Europe qui appartient à votre workspace. Rien n’est copié dans un pool partagé."
+                    "answer": "Il lit les candidatures dans les outils que vous connectez, et il travaille sur une machine qui appartient à votre workspace. Rien n’est copié dans un pool partagé."
                 },
                 "3": {
                     "question": "Peut-il écrire dans notre ATS ?",

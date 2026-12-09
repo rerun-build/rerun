@@ -92,7 +92,7 @@
                 },
                 "2": {
                     "question": "Dizüstü bilgisayarım kapalıyken çalışır mı?",
-                    "answer": "Evet. Coworker'larınız Avrupa'daki bir bulut makinesinde çalışır. Pazartesi sabahı çalıştırması, masanızda, bir müşteriyle ya da uzakta olsanız da gerçekleşir."
+                    "answer": "Evet. Coworker'larınız bir bulut makinesinde çalışır. Pazartesi sabahı çalıştırması, masanızda, bir müşteriyle ya da uzakta olsanız da gerçekleşir."
                 },
                 "3": {
                     "question": "Sormadan benim adıma bir şeyler gönderebilir mi?",
@@ -248,7 +248,7 @@
                 },
                 "3": {
                     "question": "Verilerimiz bir modeli eğitmek için kullanılıyor mu?",
-                    "answer": "Hayır. Çalışma alanınız Avrupa'da kendine ait bir makinede çalışır ve coworker'larınızın okudukları orada kalır. Zaten ödediğiniz Claude veya ChatGPT planını da bağlayabilir, mevcut model ilişkinizi koruyabilirsiniz."
+                    "answer": "Hayır. Çalışma alanınız kendine ait bir makinede çalışır ve coworker'larınızın okudukları orada kalır. Zaten ödediğiniz Claude veya ChatGPT planını da bağlayabilir, mevcut model ilişkinizi koruyabilirsiniz."
                 }
             }
         },
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Belgeler nerede duruyor?",
-                    "answer": "Coworker'ın, verdiğiniz erişimle okuduğu kendi sürücülerinizde ve araçlarınızda. Makinesi Avrupa'dadır ve dosyalar çalışma alanınızın içinde kalır."
+                    "answer": "Coworker'ın, verdiğiniz erişimle okuduğu kendi sürücülerinizde ve araçlarınızda. Çalışma alanınızın kendi makinesinde çalışır ve dosyalar çalışma alanınızın içinde kalır."
                 },
                 "3": {
                     "question": "Kendi madde standartlarımızı tanımlayabilir miyiz?",
@@ -320,7 +320,7 @@
                 },
                 "2": {
                     "question": "Aday verilerini nasıl ele alır?",
-                    "answer": "Başvuruları bağladığınız araçlarda okur ve Avrupa'da çalışma alanınıza ait bir makinede çalışır. Hiçbir şey ortak bir havuza kopyalanmaz."
+                    "answer": "Başvuruları bağladığınız araçlarda okur ve çalışma alanınıza ait bir makinede çalışır. Hiçbir şey ortak bir havuza kopyalanmaz."
                 },
                 "3": {
                     "question": "ATS'imize yazabilir mi?",

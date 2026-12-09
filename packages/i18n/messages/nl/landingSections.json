@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "Waar draaien mijn Coworkers eigenlijk?",
-                "answer": "Op hun eigen machine in de cloud, in Europa, één per workspace en afgeschermd van iedereen. Hij staat altijd aan, en zijn bestanden, zijn geheugen en zijn databases blijven daarbinnen."
+                "answer": "Op hun eigen machine in de cloud, in Europa of Noord-Amerika, één per workspace en afgeschermd van iedereen. Hij staat altijd aan, en zijn bestanden, zijn geheugen en zijn databases blijven daarbinnen."
             },
             "selfHost": {
                 "question": "Kan ik Rerun zelf hosten?",

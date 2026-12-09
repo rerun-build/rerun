@@ -161,7 +161,7 @@
                 },
                 "2": {
                     "question": "Funcționează când laptopul e închis?",
-                    "answer": "Da. Coworkerii rulează pe propria dumneavoastră mașină în cloud, în Europa. Rularea de luni are loc fie că sunteți la birou, la un client sau în concediu."
+                    "answer": "Da. Coworkerii rulează pe propria dumneavoastră mașină în cloud. Rularea de luni are loc fie că sunteți la birou, la un client sau în concediu."
                 },
                 "3": {
                     "question": "Poate trimite lucruri în numele meu fără să întrebe?",
@@ -440,7 +440,7 @@
                 "tools": "Stripe, GitHub, Slack și platforma de suport, plus orice server MCP rulați.",
                 "runs-24-7": "Un webhook îl trezește la o alertă nouă sau un tichet nou, la orice oră.",
                 "bring-your-own-ai": "Propria cheie API, abonamentul Claude sau ChatGPT ori un model propriu.",
-                "security": "Propria mașină în Europa, backupuri criptate în fiecare noapte, chei în Vault."
+                "security": "Propria mașină, backupuri criptate în fiecare noapte, chei în Vault."
             },
             "faq": {
                 "1": {
@@ -457,7 +457,7 @@
                 },
                 "4": {
                     "question": "Sunt datele noastre folosite la antrenarea unui model?",
-                    "answer": "Rerun nu antrenează modele pe spațiul dumneavoastră de lucru. Acesta rulează pe propria mașină în Europa, iar modelul îl alegeți dumneavoastră: propria cheie API, abonamentul Claude sau ChatGPT ori un model găzduit de dumneavoastră."
+                    "answer": "Rerun nu antrenează modele pe spațiul dumneavoastră de lucru. Acesta rulează pe propria mașină, iar modelul îl alegeți dumneavoastră: propria cheie API, abonamentul Claude sau ChatGPT ori un model găzduit de dumneavoastră."
                 }
             }
         },
@@ -509,7 +509,7 @@
             "features": {
                 "second-brain": "Pozițiile, liniile roșii și formulările de rezervă, citite înainte de fiecare verificare.",
                 "coworkers": "Procedura de verificare, învățată o dată și urmată la fel de fiecare dată.",
-                "security": "Propria mașină în Europa, backupuri criptate în fiecare noapte, open source.",
+                "security": "Propria mașină, backupuri criptate în fiecare noapte, open source.",
                 "human-in-the-loop": "Fiecare rezultat este o ciornă pentru un jurist, cu sursa fiecărui punct."
             },
             "faq": {
@@ -519,7 +519,7 @@
                 },
                 "2": {
                     "question": "Unde stau documentele noastre?",
-                    "answer": "În propriile drive-uri și instrumente, pe care coworkerul le citește cu accesul pe care i-l dați. Ce prelucrează rămâne pe mașina spațiului dumneavoastră de lucru din Europa, izolată de ceilalți clienți și salvată criptat în fiecare noapte."
+                    "answer": "În propriile drive-uri și instrumente, pe care coworkerul le citește cu accesul pe care i-l dați. Ce prelucrează rămâne pe mașina proprie a spațiului dumneavoastră de lucru, izolată de ceilalți clienți și salvată criptat în fiecare noapte."
                 },
                 "3": {
                     "question": "Cine altcineva ne vede fișierele?",
@@ -583,7 +583,7 @@
             "features": {
                 "human-in-the-loop": "Face lista scurtă cu dovezi. Cine merge mai departe rămâne decizia echipei.",
                 "coworkers": "Grila de evaluare scrisă o dată, aplicată la fel fiecărei candidaturi.",
-                "security": "Datele candidaților pe mașina proprie a spațiului de lucru, în Europa, salvate în fiecare noapte.",
+                "security": "Datele candidaților pe mașina proprie a spațiului de lucru, salvate în fiecare noapte.",
                 "tools": "Căutați candidați și scrieți-le din propriul LinkedIn, ca aplicație plătită."
             },
             "faq": {
@@ -593,7 +593,7 @@
                 },
                 "2": {
                     "question": "Cum tratează datele candidaților conform GDPR?",
-                    "answer": "Citește candidaturile din instrumentele pe care le conectați și lucrează pe mașina proprie a spațiului dumneavoastră de lucru, în Europa, separat de ceilalți clienți. Ce păstrează stă în baza de date și în dosarul lui, unde le puteți căuta, exporta și șterge."
+                    "answer": "Citește candidaturile din instrumentele pe care le conectați și lucrează pe mașina proprie a spațiului dumneavoastră de lucru, separat de ceilalți clienți. Ce păstrează stă în baza de date și în dosarul lui, unde le puteți căuta, exporta și șterge."
                 },
                 "3": {
                     "question": "Poate scrie în ATS-ul nostru?",
@@ -729,7 +729,7 @@
             "faq": {
                 "1": {
                     "question": "Informațiile clienților mei rămân confidențiale?",
-                    "answer": "Rămân pe mașina proprie a spațiului dumneavoastră de lucru, în Europa, separat de toți ceilalți clienți, iar cheile stau în Vault, pe care modelul nu îl citește niciodată. Pentru o separare completă între doi clienți, dați-i fiecăruia propriul spațiu de lucru."
+                    "answer": "Rămân pe mașina proprie a spațiului dumneavoastră de lucru, separat de toți ceilalți clienți, iar cheile stau în Vault, pe care modelul nu îl citește niciodată. Pentru o separare completă între doi clienți, dați-i fiecăruia propriul spațiu de lucru."
                 },
                 "2": {
                     "question": "Poate urma propria mea metodă?",
@@ -793,7 +793,7 @@
             "features": {
                 "human-in-the-loop": "Propune fiecare lot de plăți și vi-l aduce pe un card de aprobare.",
                 "computer-use": "Un portal bancar sau un site fiscal fără API, folosit pe propriul ecran.",
-                "security": "Propria mașină în Europa, cu backupuri criptate în fiecare noapte."
+                "security": "Propria mașină, cu backupuri criptate în fiecare noapte."
             },
             "faq": {
                 "1": {
@@ -810,7 +810,7 @@
                 },
                 "4": {
                     "question": "Unde stau datele noastre financiare?",
-                    "answer": "Pe mașina proprie a spațiului de lucru, în Europa, separată de a oricărui alt client, cu backup în fiecare noapte și criptată. Datele de autentificare rămân în Vault, pe care modelul nu îl citește niciodată. Rerun este open source dacă aveți nevoie de el pe propriile servere."
+                    "answer": "Pe mașina proprie a spațiului de lucru, separată de a oricărui alt client, cu backup în fiecare noapte și criptată. Datele de autentificare rămân în Vault, pe care modelul nu îl citește niciodată. Rerun este open source dacă aveți nevoie de el pe propriile servere."
                 },
                 "5": {
                     "question": "Poate o firmă să separe contabilitatea clienților?",

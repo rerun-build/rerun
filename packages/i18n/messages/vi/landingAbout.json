@@ -16,7 +16,7 @@
         "items": {
             "machine": {
                 "title": "Mỗi workspace một máy riêng",
-                "body": "Mỗi workspace có một máy riêng, đặt tại châu Âu. Các coworker của bạn chạy ở đó cả ngày lẫn đêm, tách biệt với mọi khách hàng khác."
+                "body": "Mỗi workspace có một máy riêng trên đám mây. Các coworker của bạn chạy ở đó cả ngày lẫn đêm, tách biệt với mọi khách hàng khác."
             },
             "openSource": {
                 "title": "Mã nguồn mở",

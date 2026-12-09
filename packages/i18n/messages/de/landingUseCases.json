@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "Läuft er nachts und am Wochenende?",
-                    "answer": "Ja. Er läuft auf seiner eigenen Maschine in Europa, also startet eine Routine pünktlich, auch bei zugeklapptem Laptop. Den Zeitplan legst du in einfachen Worten fest, etwa jeden Montag um 7 Uhr."
+                    "answer": "Ja. Er läuft auf seiner eigenen Maschine in der Cloud, also startet eine Routine pünktlich, auch bei zugeklapptem Laptop. Den Zeitplan legst du in einfachen Worten fest, etwa jeden Montag um 7 Uhr."
                 },
                 "5": {
                     "question": "Was kostet eine tägliche Ausführung?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Wo werden Bewerberdaten gespeichert?",
-                    "answer": "In der eigenen Datenbank und im Ordner des Coworkers, auf der Maschine deines Workspace in Europa. Lösch die Zeilen oder die ganze Tabelle, wenn die Stelle besetzt ist."
+                    "answer": "In der eigenen Datenbank und im Ordner des Coworkers, auf der eigenen Maschine deines Workspace. Lösch die Zeilen oder die ganze Tabelle, wenn die Stelle besetzt ist."
                 }
             }
         }

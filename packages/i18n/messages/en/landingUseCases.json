@@ -318,7 +318,7 @@
                 },
                 "4": {
                     "question": "Does it run at night and on weekends?",
-                    "answer": "Yes. It runs on its own machine in Europe, so a routine fires on time with your laptop shut. You set the schedule in plain words, like every Monday at 7am."
+                    "answer": "Yes. It runs on its own machine in the cloud, so a routine fires on time with your laptop shut. You set the schedule in plain words, like every Monday at 7am."
                 },
                 "5": {
                     "question": "What does a daily run cost?",
@@ -1022,7 +1022,7 @@
                 },
                 "5": {
                     "question": "Where is candidate data kept?",
-                    "answer": "In the Coworker’s own database and folder, on your workspace’s machine in Europe. Delete the rows or the whole table when the role closes."
+                    "answer": "In the Coworker’s own database and folder, on your workspace’s own machine. Delete the rows or the whole table when the role closes."
                 }
             }
         }

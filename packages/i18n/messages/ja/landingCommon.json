@@ -36,7 +36,7 @@
                 "description": "重要な操作の前には必ず確認します。"
             },
             "runs-24-7": {
-                "label": "ヨーロッパで24時間365日稼働",
+                "label": "クラウドで24時間365日稼働",
                 "description": "夜も週末も、ノートPCを閉じていても動き続けます。"
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone、iPad、Androidに対応。ウィジェット付き。"
             },
             "runs-24-7": {
-                "label": "ヨーロッパで24時間365日稼働",
+                "label": "クラウドで24時間365日稼働",
                 "description": "ルーティンとWebhookで、ノートPCを閉じていても動きます。"
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "セキュリティ",
-                "description": "毎晩の暗号化バックアップ、ヨーロッパのサーバー。"
+                "description": "ワークスペースごとのプライベートマシン、毎晩の暗号化バックアップ。"
             },
             "workspaces": {
                 "label": "ワークスペースとチーム",

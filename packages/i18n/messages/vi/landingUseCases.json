@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "Nó có chạy vào ban đêm và cuối tuần không?",
-                    "answer": "Có. Nó chạy trên máy riêng ở châu Âu, nên một tác vụ định kỳ luôn chạy đúng giờ dù laptop của bạn đã đóng. Bạn đặt lịch bằng lời thường, như mỗi thứ Hai lúc 7 giờ sáng."
+                    "answer": "Có. Nó chạy trên máy riêng trên đám mây, nên một tác vụ định kỳ luôn chạy đúng giờ dù laptop của bạn đã đóng. Bạn đặt lịch bằng lời thường, như mỗi thứ Hai lúc 7 giờ sáng."
                 },
                 "5": {
                     "question": "Một lượt chạy hằng ngày tốn bao nhiêu?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Dữ liệu ứng viên được lưu ở đâu?",
-                    "answer": "Trong cơ sở dữ liệu và thư mục riêng của Coworker, trên máy của workspace bạn tại châu Âu. Xóa các hàng hoặc cả bảng khi vị trí đã đóng."
+                    "answer": "Trong cơ sở dữ liệu và thư mục riêng của Coworker, trên máy riêng của workspace bạn. Xóa các hàng hoặc cả bảng khi vị trí đã đóng."
                 }
             }
         }

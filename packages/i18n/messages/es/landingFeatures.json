@@ -3,7 +3,7 @@
         "name": "Funciones",
         "metaTitle": "Funciones: todo lo que trae un Coworker de IA",
         "headline": "Todo lo que trae un Coworker.",
-        "description": "Un Coworker usa tus herramientas, trabaja en su pantalla, opera 24/7 en Europa y pregunta antes de lo importante. Una página para cada una de las diez.",
+        "description": "Un Coworker usa tus herramientas, trabaja en su pantalla, opera 24/7 en su propia máquina y pregunta antes de lo importante. Una página por capacidad.",
         "count": "{count, plural, one {# función} other {# funciones}}",
         "pickTitle": "Elige la que te trajo hasta aquí.",
         "pickLede": "Cada página la muestra funcionando, en el producto, no en un diagrama."
@@ -228,10 +228,10 @@
         },
         "runs-24-7": {
             "crumb": "Activo 24/7",
-            "title": "Activo 24/7, en servidores en Europa.",
-            "lede": "Tu workspace tiene su propia máquina, alojada en Europa. Nunca duerme, así que la ejecución de las 7:00 ocurre tengas el portátil abierto o no.",
-            "metaTitle": "Agentes de IA que funcionan 24/7 en servidores en Europa",
-            "metaDescription": "Cada workspace de Rerun tiene su máquina en Europa. Tus Coworkers siguen su horario de noche, en fin de semana y en vacaciones, portátil cerrado.",
+            "title": "Activo 24/7, en su propia máquina.",
+            "lede": "Tu workspace tiene su propia máquina en la nube. Nunca duerme, así que la ejecución de las 7:00 ocurre tengas el portátil abierto o no.",
+            "metaTitle": "Agentes de IA que funcionan 24/7 en una máquina privada",
+            "metaDescription": "Cada workspace de Rerun tiene su máquina en la nube. Tus Coworkers siguen su horario de noche, en fin de semana y en vacaciones, portátil cerrado.",
             "stageCaption": "El mismo workspace a las 7:00 y a las 3:00: la ejecución ocurre igual.",
             "points": {
                 "first": {
@@ -239,8 +239,8 @@
                     "body": "No una cola compartida: una máquina para tu workspace, donde tus Coworkers guardan sus archivos, sus sesiones y sus pantallas."
                 },
                 "second": {
-                    "title": "Alojado en Europa",
-                    "body": "Las máquinas están en Europa, que es donde se quedan tus datos mientras tus Coworkers trabajan con ellos."
+                    "title": "Europa o Norteamérica",
+                    "body": "Las máquinas están en centros de datos en Europa y Norteamérica, que es donde se quedan tus datos mientras tus Coworkers trabajan con ellos."
                 },
                 "third": {
                     "title": "Con horario o por evento",
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "¿Dónde están los servidores?",
-                    "answer": "En la Unión Europea: Alemania, Finlandia y Francia. Tu workspace tiene allí su propia máquina, y es donde tus Coworkers trabajan y guardan lo que necesitan entre ejecuciones."
+                    "answer": "En Hetzner u OVH, en Alemania, Finlandia, Francia, Canadá o Estados Unidos. Tu workspace tiene allí su propia máquina, y es donde tus Coworkers trabajan y guardan lo que necesitan entre ejecuciones."
                 },
                 "third": {
                     "question": "¿Puede un Coworker reaccionar a algo en vez de esperar a su hora?",

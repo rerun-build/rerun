@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "Where do my Coworkers actually run?",
-                "answer": "On their own machine in the cloud, in Europe, one per workspace and isolated from everyone else. It is always on, and its files, its memory and its databases stay inside it."
+                "answer": "On their own machine in the cloud, in Europe or North America, one per workspace and isolated from everyone else. It is always on, and its files, its memory and its databases stay inside it."
             },
             "selfHost": {
                 "question": "Can I host Rerun myself?",

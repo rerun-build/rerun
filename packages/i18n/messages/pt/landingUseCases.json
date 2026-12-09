@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "Ele roda à noite e nos fins de semana?",
-                    "answer": "Sim. Ele roda na própria máquina na Europa, então uma rotina dispara na hora certa com o seu notebook fechado. Você define o horário com palavras simples, como toda segunda às 7h."
+                    "answer": "Sim. Ele roda na própria máquina na nuvem, então uma rotina dispara na hora certa com o seu notebook fechado. Você define o horário com palavras simples, como toda segunda às 7h."
                 },
                 "5": {
                     "question": "Quanto custa uma execução diária?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Onde ficam os dados dos candidatos?",
-                    "answer": "No banco de dados e na pasta do próprio Coworker, na máquina do seu workspace na Europa. Apague as linhas ou a tabela inteira quando a vaga fechar."
+                    "answer": "No banco de dados e na pasta do próprio Coworker, na máquina própria do seu workspace. Apague as linhas ou a tabela inteira quando a vaga fechar."
                 }
             }
         }

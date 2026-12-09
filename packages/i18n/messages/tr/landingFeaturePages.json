@@ -883,10 +883,10 @@
         },
         "runs-24-7": {
             "crumb": "7/24 çalışır",
-            "title": "Avrupa'daki sunucularda 7/24 çalışır.",
-            "lede": "Çalışma alanınız, bulutta, Avrupa'da kendine özel bir makineye sahip olur. Coworker'larınız dizüstünüz açık olsun ya da olmasın programlarına ve olaylara göre çalışır.",
-            "metaTitle": "Avrupa'daki sunucularda 7/24 çalışan yapay zeka ajanları",
-            "metaDescription": "Her Rerun çalışma alanı Avrupa'da özel bir makinede çalışır. Coworker'lar program, webhook, LinkedIn ya da WhatsApp yanıtıyla, dizüstü kapalıyken başlar.",
+            "title": "Kendi makinesinde 7/24 çalışır.",
+            "lede": "Çalışma alanınız, bulutta kendine özel bir makineye sahip olur. Coworker'larınız dizüstünüz açık olsun ya da olmasın programlarına ve olaylara göre çalışır.",
+            "metaTitle": "Özel bir makinede 7/24 çalışan yapay zeka ajanları",
+            "metaDescription": "Her Rerun çalışma alanı bulutta özel bir makinede çalışır. Coworker'lar program, webhook, LinkedIn ya da WhatsApp yanıtıyla, dizüstü kapalıyken başlar.",
             "caption": "Aynı çalışma alanı sabah 7'de ve gece 3'te: çalıştırma her iki durumda da gerçekleşir.",
             "plate": {
                 "name": "Kesinti İzleyicisi",
@@ -928,8 +928,8 @@
                     "line": "Diğer tüm hesaplardan yalıtılmıştır; Coworker'larınızın dosyalarını, veritabanlarını, oturumlarını ve ekranlarını barındırır."
                 },
                 "europe": {
-                    "title": "Avrupa'da barındırılır",
-                    "line": "Çalışma alanınızın makinesi Avrupa'dadır ve Coworker'larınız verileriniz üzerinde orada çalışır."
+                    "title": "Avrupa veya Kuzey Amerika",
+                    "line": "Çalışma alanınızın makinesi Avrupa veya Kuzey Amerika'daki bir veri merkezindedir ve Coworker'larınız verileriniz üzerinde orada çalışır."
                 },
                 "schedules": {
                     "title": "Sade sözlerle programlar",
@@ -948,7 +948,7 @@
                 },
                 "2": {
                     "question": "Sunucular nerede?",
-                    "answer": "Avrupa'da. Her çalışma alanının orada, diğer tüm hesaplardan yalıtılmış özel bir makinesi vardır; Coworker'larınız orada çalışır ve çalıştırmalar arasında gerekenleri orada tutar."
+                    "answer": "Avrupa veya Kuzey Amerika'daki bir veri merkezinde. Her çalışma alanının orada, diğer tüm hesaplardan yalıtılmış özel bir makinesi vardır; Coworker'larınız orada çalışır ve çalıştırmalar arasında gerekenleri orada tutar."
                 },
                 "3": {
                     "question": "Zamanlanmış bir çalıştırma bir öncekini hatırlar mı?",
@@ -1135,9 +1135,9 @@
         "security": {
             "crumb": "Güvenlik",
             "title": "Verileriniz yedekli ve ayrı tutulur.",
-            "lede": "Her çalışma alanı Avrupa'da özel bir makinede çalışır, her gece yedeklenir ve şifrelenir. Anahtarlar asla modele ulaşmaz, harcamanın bir anahtarı vardır ve kod açık kaynaktır.",
+            "lede": "Her çalışma alanı özel bir makinede çalışır, her gece yedeklenir ve şifrelenir. Anahtarlar asla modele ulaşmaz, harcamanın bir anahtarı vardır ve kod açık kaynaktır.",
             "metaTitle": "Güvenlik: yedekler, gizli bilgiler ve açık kaynak",
-            "metaDescription": "Rerun her ücretli çalışma alanını her gece şifreli olarak, Avrupa'daki özel makinesinden ayrı yedekler. Gizli bilgiler modele ulaşmaz, kod AGPL-3.0.",
+            "metaDescription": "Rerun her ücretli çalışma alanını her gece şifreli olarak, özel makinesinden ayrı yedekler. Gizli bilgiler modele ulaşmaz, kod AGPL-3.0.",
             "caption": "Maskeli bir form: anahtar makineye gider, Coworker yalnızca adını öğrenir.",
             "plate": {
                 "name": "Bordro Sorumlusu",
@@ -1146,7 +1146,7 @@
             "steps": {
                 "1": {
                     "title": "Size ait bir makine",
-                    "body": "Çalışma alanınız Avrupa'da, diğer tüm hesaplardan yalıtılmış özel bir makinede çalışır. Çalışma alanları arasında hiçbir şey geçmez."
+                    "body": "Çalışma alanınız, diğer tüm hesaplardan yalıtılmış özel bir makinede çalışır. Çalışma alanları arasında hiçbir şey geçmez."
                 },
                 "2": {
                     "title": "Maskeli formlarda anahtarlar",
@@ -1185,7 +1185,7 @@
             "faq": {
                 "1": {
                     "question": "Verilerim nerede saklanır?",
-                    "answer": "Çalışma alanınızın Avrupa'daki, diğer tüm hesaplardan yalıtılmış özel makinesinde. Kimlik bilgileri o makinede kalır: Rerun'un veritabanı her değişkenin yalnızca adını tutar, asla değerini tutmaz."
+                    "answer": "Çalışma alanınızın, diğer tüm hesaplardan yalıtılmış özel makinesinde. Kimlik bilgileri o makinede kalır: Rerun'un veritabanı her değişkenin yalnızca adını tutar, asla değerini tutmaz."
                 },
                 "2": {
                     "question": "Yedekler nasıl yönetilir?",

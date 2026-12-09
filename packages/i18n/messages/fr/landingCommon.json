@@ -36,7 +36,7 @@
                 "description": "Ils demandent avant toute action qui engage."
             },
             "runs-24-7": {
-                "label": "Actif 24 h/24, en Europe",
+                "label": "Actif 24 h/24, dans le cloud",
                 "description": "La nuit, le week-end, ordinateur fermé : il tourne."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad et Android, avec widgets."
             },
             "runs-24-7": {
-                "label": "Actif 24 h/24, en Europe",
+                "label": "Actif 24 h/24, dans le cloud",
                 "description": "Routines et webhooks, même ordinateur fermé."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Sécurité",
-                "description": "Sauvegardes chiffrées chaque nuit, serveurs en Europe."
+                "description": "Une machine privée par workspace, sauvegardes chiffrées chaque nuit."
             },
             "workspaces": {
                 "label": "Workspaces et équipe",

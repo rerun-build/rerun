@@ -36,7 +36,7 @@
                 "description": "중요한 일 앞에서는 먼저 물어봐요."
             },
             "runs-24-7": {
-                "label": "유럽에서 연중무휴 실행",
+                "label": "클라우드에서 연중무휴 실행",
                 "description": "밤에도, 주말에도, 노트북을 닫아도 계속 일해요."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad, Android, 위젯까지."
             },
             "runs-24-7": {
-                "label": "유럽에서 연중무휴 실행",
+                "label": "클라우드에서 연중무휴 실행",
                 "description": "노트북을 닫아도 루틴과 웹훅이 실행돼요."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "보안",
-                "description": "매일 밤 암호화 백업, 유럽 서버."
+                "description": "워크스페이스마다 전용 머신, 매일 밤 암호화 백업."
             },
             "workspaces": {
                 "label": "워크스페이스와 팀",

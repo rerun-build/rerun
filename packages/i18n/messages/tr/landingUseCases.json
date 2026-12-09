@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "Gece ve hafta sonu da çalışır mı?",
-                    "answer": "Evet. Avrupa'daki kendi makinesinde çalışır; böylece bir rutin dizüstünüz kapalıyken de zamanında başlar. Takvimi sade sözlerle belirlersiniz, örneğin her pazartesi sabah 7'de."
+                    "answer": "Evet. Bulutta kendi makinesinde çalışır; böylece bir rutin dizüstünüz kapalıyken de zamanında başlar. Takvimi sade sözlerle belirlersiniz, örneğin her pazartesi sabah 7'de."
                 },
                 "5": {
                     "question": "Günlük bir çalıştırma ne kadar tutar?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Aday verileri nerede tutulur?",
-                    "answer": "Coworker'ın kendi veritabanında ve klasöründe, çalışma alanınızın Avrupa'daki makinesinde. Pozisyon kapandığında satırları ya da tüm tabloyu silin."
+                    "answer": "Coworker'ın kendi veritabanında ve klasöründe, çalışma alanınızın kendi makinesinde. Pozisyon kapandığında satırları ya da tüm tabloyu silin."
                 }
             }
         }

@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "Wo laufen meine Coworker eigentlich?",
-                "answer": "Auf ihrer eigenen Maschine in der Cloud, in Europa, eine pro Workspace und von allen anderen isoliert. Sie ist immer an, und ihre Dateien, ihr Gedächtnis und ihre Datenbanken bleiben darin."
+                "answer": "Auf ihrer eigenen Maschine in der Cloud, in Europa oder Nordamerika, eine pro Workspace und von allen anderen isoliert. Sie ist immer an, und ihre Dateien, ihr Gedächtnis und ihre Datenbanken bleiben darin."
             },
             "selfHost": {
                 "question": "Kann ich Rerun selbst hosten?",

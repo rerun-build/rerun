@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "¿Se ejecuta de noche y en fin de semana?",
-                    "answer": "Sí. Se ejecuta en su propia máquina en Europa, así que una rutina se dispara a su hora con tu portátil cerrado. Defines el calendario con palabras sencillas, como cada lunes a las 7 de la mañana."
+                    "answer": "Sí. Se ejecuta en su propia máquina en la nube, así que una rutina se dispara a su hora con tu portátil cerrado. Defines el calendario con palabras sencillas, como cada lunes a las 7 de la mañana."
                 },
                 "5": {
                     "question": "¿Cuánto cuesta una ejecución diaria?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "¿Dónde se guardan los datos de los candidatos?",
-                    "answer": "En la propia base de datos y carpeta del Coworker, en la máquina de tu workspace en Europa. Elimina las filas o la tabla entera cuando se cierre el puesto."
+                    "answer": "En la propia base de datos y carpeta del Coworker, en la propia máquina de tu workspace. Elimina las filas o la tabla entera cuando se cierre el puesto."
                 }
             }
         }

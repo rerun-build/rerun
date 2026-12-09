@@ -16,7 +16,7 @@
         "items": {
             "machine": {
                 "title": "Een machine per workspace",
-                "body": "Elke workspace krijgt een eigen machine, gehost in Europa. Je coworkers draaien daar dag en nacht, los van elke andere klant."
+                "body": "Elke workspace krijgt een eigen machine in de cloud. Je coworkers draaien daar dag en nacht, los van elke andere klant."
             },
             "openSource": {
                 "title": "Open source",

@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "Tourne-t-il la nuit et le week-end ?",
-                    "answer": "Oui. Il tourne sur sa propre machine en Europe : une routine se déclenche à l’heure, ordinateur fermé. Vous fixez le planning avec vos mots, par exemple tous les lundis à 7 h."
+                    "answer": "Oui. Il tourne sur sa propre machine dans le cloud : une routine se déclenche à l’heure, ordinateur fermé. Vous fixez le planning avec vos mots, par exemple tous les lundis à 7 h."
                 },
                 "5": {
                     "question": "Combien coûte une exécution quotidienne ?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Où sont conservées les données des candidats ?",
-                    "answer": "Dans la base et le dossier propres au Coworker, sur la machine de votre workspace en Europe. Supprimez les lignes ou la table entière à la clôture du poste."
+                    "answer": "Dans la base et le dossier propres au Coworker, sur la machine propre à votre workspace. Supprimez les lignes ou la table entière à la clôture du poste."
                 }
             }
         }

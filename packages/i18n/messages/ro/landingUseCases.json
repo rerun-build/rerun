@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "Rulează noaptea și în weekend?",
-                    "answer": "Da. Rulează pe propria mașină în Europa, așa că o rutină pornește la timp cu laptopul închis. Stabiliți programul în cuvinte simple, de exemplu în fiecare luni la 7 dimineața."
+                    "answer": "Da. Rulează pe propria mașină în cloud, așa că o rutină pornește la timp cu laptopul închis. Stabiliți programul în cuvinte simple, de exemplu în fiecare luni la 7 dimineața."
                 },
                 "5": {
                     "question": "Cât costă o rulare zilnică?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Unde sunt păstrate datele candidaților?",
-                    "answer": "În baza de date și în dosarul propriu ale coworkerului, pe mașina spațiului de lucru, în Europa. Ștergeți rândurile sau tot tabelul când postul se închide."
+                    "answer": "În baza de date și în dosarul propriu ale coworkerului, pe mașina proprie a spațiului de lucru. Ștergeți rândurile sau tot tabelul când postul se închide."
                 }
             }
         }

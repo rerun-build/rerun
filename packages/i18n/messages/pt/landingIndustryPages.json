@@ -161,7 +161,7 @@
                 },
                 "2": {
                     "question": "Funciona com o meu notebook fechado?",
-                    "answer": "Sim. Seus Coworkers rodam em uma máquina só sua na nuvem, na Europa. A execução de segunda acontece com você na mesa, com um cliente ou de férias."
+                    "answer": "Sim. Seus Coworkers rodam em uma máquina só sua na nuvem. A execução de segunda acontece com você na mesa, com um cliente ou de férias."
                 },
                 "3": {
                     "question": "Ele pode enviar coisas em meu nome sem perguntar?",
@@ -440,7 +440,7 @@
                 "tools": "Stripe, GitHub, Slack e a sua central de suporte, mais qualquer servidor MCP que você rode.",
                 "runs-24-7": "Um webhook o acorda com um novo alerta ou um novo ticket, a qualquer hora.",
                 "bring-your-own-ai": "Rode na sua chave de API, no seu plano do Claude ou do ChatGPT, ou no seu modelo.",
-                "security": "Máquina própria na Europa, backups criptografados toda noite, chaves no Vault."
+                "security": "Máquina própria, backups criptografados toda noite, chaves no Vault."
             },
             "faq": {
                 "1": {
@@ -457,7 +457,7 @@
                 },
                 "4": {
                     "question": "Nossos dados treinam algum modelo?",
-                    "answer": "O Rerun não treina modelos com o seu workspace. Ele roda na própria máquina na Europa, e você escolhe o modelo: a sua própria chave de API, o seu plano do Claude ou do ChatGPT, ou um modelo que você hospeda."
+                    "answer": "O Rerun não treina modelos com o seu workspace. Ele roda na própria máquina, e você escolhe o modelo: a sua própria chave de API, o seu plano do Claude ou do ChatGPT, ou um modelo que você hospeda."
                 }
             }
         },
@@ -509,7 +509,7 @@
             "features": {
                 "second-brain": "As suas posições, linhas vermelhas e redações alternativas, lidas antes de cada revisão.",
                 "coworkers": "O seu procedimento de revisão, aprendido uma vez e seguido do mesmo jeito toda vez.",
-                "security": "Máquina própria na Europa, backups criptografados toda noite, open source.",
+                "security": "Máquina própria, backups criptografados toda noite, open source.",
                 "human-in-the-loop": "Todo resultado é um rascunho para um advogado, com a fonte de cada ponto."
             },
             "faq": {
@@ -519,7 +519,7 @@
                 },
                 "2": {
                     "question": "Onde ficam os nossos documentos?",
-                    "answer": "Nos seus próprios drives e ferramentas, que o Coworker lê com o acesso que você der. O que ele trabalha fica na máquina do seu workspace na Europa, isolada dos outros clientes e com backup criptografado toda noite."
+                    "answer": "Nos seus próprios drives e ferramentas, que o Coworker lê com o acesso que você der. O que ele trabalha fica na máquina própria do seu workspace, isolada dos outros clientes e com backup criptografado toda noite."
                 },
                 "3": {
                     "question": "Quem mais vê os nossos arquivos?",
@@ -583,7 +583,7 @@
             "features": {
                 "human-in-the-loop": "Ele monta a shortlist com evidências. Quem segue continua sendo decisão do seu time.",
                 "coworkers": "O seu scorecard escrito uma vez, aplicado a cada candidatura do mesmo jeito.",
-                "security": "Dados dos candidatos na máquina do seu workspace na Europa, com backup toda noite.",
+                "security": "Dados dos candidatos na máquina própria do seu workspace, com backup toda noite.",
                 "tools": "Encontre candidatos e mande mensagens pelo seu próprio LinkedIn, como app pago."
             },
             "faq": {
@@ -593,7 +593,7 @@
                 },
                 "2": {
                     "question": "Como ele trata os dados dos candidatos pela GDPR?",
-                    "answer": "Ele lê as candidaturas nas ferramentas que você conecta e trabalha na máquina do seu workspace na Europa, separada dos outros clientes. O que ele guarda fica no banco de dados e na pasta dele, onde você pode buscar, exportar e apagar."
+                    "answer": "Ele lê as candidaturas nas ferramentas que você conecta e trabalha na máquina própria do seu workspace, separada dos outros clientes. O que ele guarda fica no banco de dados e na pasta dele, onde você pode buscar, exportar e apagar."
                 },
                 "3": {
                     "question": "Ele pode escrever no nosso ATS?",
@@ -729,7 +729,7 @@
             "faq": {
                 "1": {
                     "question": "As informações dos meus clientes ficam confidenciais?",
-                    "answer": "Elas ficam na máquina do seu workspace na Europa, separada de todos os outros clientes, e as chaves ficam no Vault, que o modelo nunca lê. Para uma separação total entre dois clientes, dê a cada um o seu próprio workspace."
+                    "answer": "Elas ficam na máquina própria do seu workspace, separada de todos os outros clientes, e as chaves ficam no Vault, que o modelo nunca lê. Para uma separação total entre dois clientes, dê a cada um o seu próprio workspace."
                 },
                 "2": {
                     "question": "Ele pode seguir o meu próprio método?",
@@ -793,7 +793,7 @@
             "features": {
                 "human-in-the-loop": "Ele propõe cada lote de pagamentos e o leva até você em um cartão de aprovação.",
                 "computer-use": "Um portal bancário ou um site de impostos sem API, usado na tela dele.",
-                "security": "Máquina própria na Europa, com backups criptografados toda noite."
+                "security": "Máquina própria, com backups criptografados toda noite."
             },
             "faq": {
                 "1": {
@@ -810,7 +810,7 @@
                 },
                 "4": {
                     "question": "Onde ficam os nossos dados financeiros?",
-                    "answer": "Na máquina do seu workspace na Europa, separada de todos os outros clientes, com backup criptografado toda noite. Os logins ficam no Vault, que o modelo nunca lê. O Rerun é open source se você precisar dele nos seus próprios servidores."
+                    "answer": "Na máquina própria do seu workspace, separada de todos os outros clientes, com backup criptografado toda noite. Os logins ficam no Vault, que o modelo nunca lê. O Rerun é open source se você precisar dele nos seus próprios servidores."
                 },
                 "5": {
                     "question": "Um escritório pode separar cada cliente?",

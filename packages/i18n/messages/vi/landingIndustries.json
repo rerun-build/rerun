@@ -92,7 +92,7 @@
                 },
                 "2": {
                     "question": "Nó có chạy khi laptop của tôi đóng không?",
-                    "answer": "Có. Các coworker của bạn chạy trên một máy trên đám mây, ở châu Âu. Lượt chạy sáng thứ Hai vẫn diễn ra dù bạn ở bàn làm việc, với khách hàng hay đang đi xa."
+                    "answer": "Có. Các coworker của bạn chạy trên một máy trên đám mây. Lượt chạy sáng thứ Hai vẫn diễn ra dù bạn ở bàn làm việc, với khách hàng hay đang đi xa."
                 },
                 "3": {
                     "question": "Nó có thể gửi đi nhân danh tôi mà không hỏi không?",
@@ -248,7 +248,7 @@
                 },
                 "3": {
                     "question": "Dữ liệu của chúng tôi có được dùng để huấn luyện model không?",
-                    "answer": "Không. Workspace của bạn chạy trên máy riêng ở châu Âu, và những gì coworker đọc đều ở lại trong đó. Bạn cũng có thể kết nối gói Claude hoặc ChatGPT đã trả tiền và giữ nguyên mối quan hệ với nhà cung cấp model của mình."
+                    "answer": "Không. Workspace của bạn chạy trên máy riêng, và những gì coworker đọc đều ở lại trong đó. Bạn cũng có thể kết nối gói Claude hoặc ChatGPT đã trả tiền và giữ nguyên mối quan hệ với nhà cung cấp model của mình."
                 }
             }
         },
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Tài liệu nằm ở đâu?",
-                    "answer": "Trong ổ đĩa và công cụ của chính bạn, mà coworker đọc bằng quyền truy cập bạn cấp. Máy của nó đặt ở châu Âu, và các tệp vẫn nằm trong workspace của bạn."
+                    "answer": "Trong ổ đĩa và công cụ của chính bạn, mà coworker đọc bằng quyền truy cập bạn cấp. Nó làm việc trên máy riêng của workspace, và các tệp vẫn nằm trong workspace của bạn."
                 },
                 "3": {
                     "question": "Chúng tôi có thể đưa tiêu chuẩn điều khoản riêng vào không?",
@@ -320,7 +320,7 @@
                 },
                 "2": {
                     "question": "Dữ liệu ứng viên được xử lý như thế nào?",
-                    "answer": "Nó đọc hồ sơ ứng tuyển trong các công cụ bạn kết nối, và làm việc trên một máy chủ tại châu Âu thuộc về workspace của bạn. Không có gì được sao chép vào một kho dùng chung."
+                    "answer": "Nó đọc hồ sơ ứng tuyển trong các công cụ bạn kết nối, và làm việc trên một máy thuộc về workspace của bạn. Không có gì được sao chép vào một kho dùng chung."
                 },
                 "3": {
                     "question": "Nó có ghi vào ATS của chúng tôi được không?",

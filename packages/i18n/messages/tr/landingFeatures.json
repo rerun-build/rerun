@@ -3,7 +3,7 @@
         "name": "Özellikler",
         "metaTitle": "Özellikler: bir yapay zeka Coworker'ının sunduğu her şey",
         "headline": "Bir Coworker'ın sunduğu her şey.",
-        "description": "Bir Coworker araçlarınıza erişir, kendi ekranında çalışır, Avrupa'da 7/24 çalışır ve önemli her işlemden önce sorar. On özelliğin her biri için bir sayfa.",
+        "description": "Bir Coworker araçlarınıza erişir, kendi ekranında çalışır, kendi makinesinde 7/24 çalışır ve önemli her işlemden önce sorar. Her özellik için bir sayfa.",
         "count": "{count, plural, one {# özellik} other {# özellik}}",
         "pickTitle": "Aradığınızı seçin.",
         "pickLede": "Her sayfa, özelliği bir şemada değil, ürünün içinde çalışırken gösterir."
@@ -228,10 +228,10 @@
         },
         "runs-24-7": {
             "crumb": "7/24 çalışır",
-            "title": "Avrupa'daki sunucularda 7/24 çalışır.",
-            "lede": "Çalışma alanınız Avrupa'da barındırılan kendi makinesini alır. Hiç uyumaz, bu yüzden saat 7'deki çalıştırma dizüstü bilgisayarınız açık olsa da olmasa da gerçekleşir.",
-            "metaTitle": "Avrupa'daki sunucularda 7/24 çalışan yapay zeka ajanları",
-            "metaDescription": "Her Rerun çalışma alanının Avrupa'da kendi makinesi var. Coworker'larınız gece, hafta sonu ve tatilde, dizüstü kapalıyken programa göre çalışır.",
+            "title": "Kendi makinesinde 7/24 çalışır.",
+            "lede": "Çalışma alanınız bulutta kendi makinesini alır. Hiç uyumaz, bu yüzden saat 7'deki çalıştırma dizüstü bilgisayarınız açık olsa da olmasa da gerçekleşir.",
+            "metaTitle": "Özel bir makinede 7/24 çalışan yapay zeka ajanları",
+            "metaDescription": "Her Rerun çalışma alanının bulutta kendi makinesi var. Coworker'larınız gece, hafta sonu ve tatilde, dizüstü kapalıyken programa göre çalışır.",
             "stageCaption": "Aynı çalışma alanı saat 7'de ve gece 3'te: çalıştırma her iki durumda da gerçekleşir.",
             "points": {
                 "first": {
@@ -239,8 +239,8 @@
                     "body": "Ortak bir kuyruk değil: Coworker'larınızın dosyalarını, oturumlarını ve ekranlarını tuttuğu, çalışma alanınıza ait bir makine."
                 },
                 "second": {
-                    "title": "Avrupa'da barındırılır",
-                    "body": "Makineler Avrupa'dadır; Coworker'larınız verileriniz üzerinde çalışırken veriler de orada kalır."
+                    "title": "Avrupa veya Kuzey Amerika",
+                    "body": "Makineler Avrupa ve Kuzey Amerika'daki veri merkezlerindedir; Coworker'larınız verileriniz üzerinde çalışırken veriler de orada kalır."
                 },
                 "third": {
                     "title": "Programla ya da bir olayla",
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Sunucular nerede?",
-                    "answer": "Avrupa Birliği'nde: Almanya, Finlandiya ve Fransa'da. Çalışma alanınızın orada kendi makinesi vardır; Coworker'larınız orada çalışır ve çalıştırmalar arasında ihtiyaç duyduklarını orada tutar."
+                    "answer": "Hetzner veya OVH'de, Almanya, Finlandiya, Fransa, Kanada veya Amerika Birleşik Devletleri'nde. Çalışma alanınızın orada kendi makinesi vardır; Coworker'larınız orada çalışır ve çalıştırmalar arasında ihtiyaç duyduklarını orada tutar."
                 },
                 "third": {
                     "question": "Bir Coworker saatini beklemek yerine bir olaya tepki verebilir mi?",

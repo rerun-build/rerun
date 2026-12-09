@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "Unde rulează de fapt Coworkerii mei?",
-                "answer": "Pe propria mașină în cloud, în Europa, una per spațiu de lucru și izolată de toți ceilalți. Este mereu pornită, iar fișierele, memoria și bazele de date rămân în ea."
+                "answer": "Pe propria mașină în cloud, în Europa sau America de Nord, una per spațiu de lucru și izolată de toți ceilalți. Este mereu pornită, iar fișierele, memoria și bazele de date rămân în ea."
             },
             "selfHost": {
                 "question": "Pot găzdui Rerun singur?",

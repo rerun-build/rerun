@@ -36,7 +36,7 @@
                 "description": "Hỏi bạn trước mọi việc quan trọng."
             },
             "runs-24-7": {
-                "label": "Chạy 24/7, tại châu Âu",
+                "label": "Chạy 24/7, trên đám mây",
                 "description": "Ban đêm, cuối tuần, laptop đã tắt: vẫn chạy."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad và Android, có widget."
             },
             "runs-24-7": {
-                "label": "Chạy 24/7, tại châu Âu",
+                "label": "Chạy 24/7, trên đám mây",
                 "description": "Tác vụ định kỳ và webhook, kể cả khi laptop đã tắt."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Bảo mật",
-                "description": "Sao lưu mã hóa mỗi đêm, máy chủ đặt tại châu Âu."
+                "description": "Mỗi workspace một máy riêng, sao lưu mã hóa mỗi đêm."
             },
             "workspaces": {
                 "label": "Workspace và đội nhóm",

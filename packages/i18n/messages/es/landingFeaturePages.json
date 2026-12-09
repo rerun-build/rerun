@@ -883,10 +883,10 @@
         },
         "runs-24-7": {
             "crumb": "Funciona 24/7",
-            "title": "Funciona 24/7, en servidores en Europa.",
-            "lede": "Tu workspace tiene su propia máquina privada en la nube, en Europa. Tus Coworkers funcionan según sus horarios y ante eventos, tengas el portátil abierto o no.",
-            "metaTitle": "Agentes de IA que funcionan 24/7 en servidores en Europa",
-            "metaDescription": "Cada workspace de Rerun corre en su propia máquina privada en Europa. Los Coworkers arrancan por horario, webhook o respuesta de LinkedIn o WhatsApp.",
+            "title": "Funciona 24/7, en su propia máquina.",
+            "lede": "Tu workspace tiene su propia máquina privada en la nube. Tus Coworkers funcionan según sus horarios y ante eventos, tengas el portátil abierto o no.",
+            "metaTitle": "Agentes de IA que funcionan 24/7 en una máquina privada",
+            "metaDescription": "Cada workspace de Rerun corre en su propia máquina privada en la nube. Los Coworkers arrancan por horario, webhook o respuesta de LinkedIn o WhatsApp.",
             "caption": "El mismo workspace a las 7:00 y a las 3:00: la ejecución ocurre igual.",
             "plate": {
                 "name": "Monitor de disponibilidad",
@@ -928,8 +928,8 @@
                     "line": "Aislada de todas las demás cuentas, guarda los archivos, bases de datos, sesiones y pantallas de tus Coworkers."
                 },
                 "europe": {
-                    "title": "Alojado en Europa",
-                    "line": "La máquina de tu workspace está en Europa, y ahí es donde tus Coworkers trabajan con tus datos."
+                    "title": "Europa o Norteamérica",
+                    "line": "La máquina de tu workspace está en un centro de datos en Europa o Norteamérica, y ahí es donde tus Coworkers trabajan con tus datos."
                 },
                 "schedules": {
                     "title": "Horarios en palabras sencillas",
@@ -948,7 +948,7 @@
                 },
                 "2": {
                     "question": "¿Dónde están los servidores?",
-                    "answer": "En Europa. Cada workspace tiene ahí una máquina privada, aislada de todas las demás cuentas, y es donde tus Coworkers trabajan y guardan lo que necesitan entre ejecuciones."
+                    "answer": "En un centro de datos en Europa o Norteamérica. Cada workspace tiene ahí una máquina privada, aislada de todas las demás cuentas, y es donde tus Coworkers trabajan y guardan lo que necesitan entre ejecuciones."
                 },
                 "3": {
                     "question": "¿Una ejecución programada recuerda la anterior?",
@@ -1135,9 +1135,9 @@
         "security": {
             "crumb": "Seguridad",
             "title": "Tus datos, respaldados y separados.",
-            "lede": "Cada workspace corre en una máquina privada en Europa, con copia cifrada cada noche. Las claves nunca llegan al modelo, el gasto tiene un interruptor y el código es open source.",
+            "lede": "Cada workspace corre en una máquina privada, con copia cifrada cada noche. Las claves nunca llegan al modelo, el gasto tiene un interruptor y el código es open source.",
             "metaTitle": "Seguridad: copias, secretos y open source",
-            "metaDescription": "Rerun hace cada noche una copia cifrada de cada workspace de pago, fuera de su máquina en Europa. Los secretos no llegan al modelo y el código es AGPL-3.0.",
+            "metaDescription": "Rerun hace cada noche una copia cifrada de cada workspace de pago, fuera de su máquina privada. Los secretos no llegan al modelo y el código es AGPL-3.0.",
             "caption": "Un formulario enmascarado: la clave va a la máquina y el Coworker solo conoce su nombre.",
             "plate": {
                 "name": "Gestor de nóminas",
@@ -1146,7 +1146,7 @@
             "steps": {
                 "1": {
                     "title": "Una máquina propia",
-                    "body": "Tu workspace corre en una máquina privada en Europa, aislada de todas las demás cuentas. Nada cruza de un workspace a otro."
+                    "body": "Tu workspace corre en una máquina privada, aislada de todas las demás cuentas. Nada cruza de un workspace a otro."
                 },
                 "2": {
                     "title": "Claves enmascaradas",
@@ -1185,7 +1185,7 @@
             "faq": {
                 "1": {
                     "question": "¿Dónde se guardan mis datos?",
-                    "answer": "En la máquina privada de tu workspace, en Europa, aislada de todas las demás cuentas. Las credenciales se quedan en esa máquina: la base de datos de Rerun solo guarda el nombre de cada variable, nunca el valor."
+                    "answer": "En la máquina privada de tu workspace, aislada de todas las demás cuentas. Las credenciales se quedan en esa máquina: la base de datos de Rerun solo guarda el nombre de cada variable, nunca el valor."
                 },
                 "2": {
                     "question": "¿Cómo funcionan las copias?",

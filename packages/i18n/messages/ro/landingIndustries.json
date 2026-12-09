@@ -92,7 +92,7 @@
                 },
                 "2": {
                     "question": "Funcționează când laptopul e închis?",
-                    "answer": "Da. Coworkerii rulează pe o mașină în cloud, în Europa. Rularea de luni dimineață are loc fie că sunteți la birou, la un client sau plecat."
+                    "answer": "Da. Coworkerii rulează pe o mașină în cloud. Rularea de luni dimineață are loc fie că sunteți la birou, la un client sau plecat."
                 },
                 "3": {
                     "question": "Poate trimite lucruri în numele meu fără să întrebe?",
@@ -248,7 +248,7 @@
                 },
                 "3": {
                     "question": "Sunt datele noastre folosite la antrenarea unui model?",
-                    "answer": "Nu. Spațiul dumneavoastră de lucru rulează pe propria mașină în Europa, iar ce citesc coworkerii rămâne acolo. Puteți conecta și abonamentul Claude sau ChatGPT pe care îl plătiți deja, păstrând relația pe care o aveți cu furnizorul modelului."
+                    "answer": "Nu. Spațiul dumneavoastră de lucru rulează pe propria mașină, iar ce citesc coworkerii rămâne acolo. Puteți conecta și abonamentul Claude sau ChatGPT pe care îl plătiți deja, păstrând relația pe care o aveți cu furnizorul modelului."
                 }
             }
         },
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Unde stau documentele?",
-                    "answer": "În propriile drive-uri și instrumente, pe care coworkerul le citește cu accesul pe care i-l dați. Mașina lui este în Europa, iar fișierele rămân în spațiul dumneavoastră de lucru."
+                    "answer": "În propriile drive-uri și instrumente, pe care coworkerul le citește cu accesul pe care i-l dați. Lucrează pe mașina proprie a spațiului dumneavoastră de lucru, iar fișierele rămân în spațiul dumneavoastră de lucru."
                 },
                 "3": {
                     "question": "Putem introduce propriile standarde de clauze?",
@@ -320,7 +320,7 @@
                 },
                 "2": {
                     "question": "Cum tratează datele candidaților?",
-                    "answer": "Citește candidaturile din instrumentele pe care le conectați și lucrează pe o mașină din Europa care aparține spațiului dumneavoastră de lucru. Nimic nu este copiat într-un depozit comun."
+                    "answer": "Citește candidaturile din instrumentele pe care le conectați și lucrează pe o mașină care aparține spațiului dumneavoastră de lucru. Nimic nu este copiat într-un depozit comun."
                 },
                 "3": {
                     "question": "Poate scrie în ATS-ul nostru?",

@@ -36,7 +36,7 @@
                 "description": "They ask before anything consequential."
             },
             "runs-24-7": {
-                "label": "Runs 24/7, in Europe",
+                "label": "Runs 24/7, in the cloud",
                 "description": "Nights, weekends, laptop shut: it still runs."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad and Android, with widgets."
             },
             "runs-24-7": {
-                "label": "Runs 24/7, in Europe",
+                "label": "Runs 24/7, in the cloud",
                 "description": "Routines and webhooks, even with your laptop shut."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Security",
-                "description": "Nightly encrypted backups, servers in Europe."
+                "description": "A private machine per workspace, encrypted nightly backups."
             },
             "workspaces": {
                 "label": "Workspaces & team",

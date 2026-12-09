@@ -883,10 +883,10 @@
         },
         "runs-24-7": {
             "crumb": "Rulează 24/7",
-            "title": "Rulează 24/7, pe servere din Europa.",
-            "lede": "Spațiul dumneavoastră de lucru primește propria mașină privată în cloud, în Europa. Coworkerii rulează după program și la evenimente, fie că laptopul este deschis, fie că nu.",
-            "metaTitle": "Agenți AI care rulează 24/7 pe servere din Europa",
-            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină privată în Europa. Coworkerii pornesc după program, la webhookuri și la răspunsuri LinkedIn sau WhatsApp.",
+            "title": "Rulează 24/7, pe propria mașină.",
+            "lede": "Spațiul dumneavoastră de lucru primește propria mașină privată în cloud. Coworkerii rulează după program și la evenimente, fie că laptopul este deschis, fie că nu.",
+            "metaTitle": "Agenți AI care rulează 24/7 pe o mașină privată",
+            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină privată în cloud. Coworkerii pornesc după program, la webhookuri și la răspunsuri LinkedIn sau WhatsApp.",
             "caption": "Același spațiu de lucru la 7 dimineața și la 3 noaptea: rularea are loc oricum.",
             "plate": {
                 "name": "Monitor de disponibilitate",
@@ -928,8 +928,8 @@
                     "line": "Izolată de orice alt cont, păstrează fișierele, bazele de date, sesiunile și ecranele coworkerilor."
                 },
                 "europe": {
-                    "title": "Găzduit în Europa",
-                    "line": "Mașina spațiului de lucru se află în Europa și acolo lucrează coworkerii cu datele dumneavoastră."
+                    "title": "Europa sau America de Nord",
+                    "line": "Mașina spațiului de lucru se află într-un centru de date din Europa sau America de Nord și acolo lucrează coworkerii cu datele dumneavoastră."
                 },
                 "schedules": {
                     "title": "Programe în cuvinte simple",
@@ -948,7 +948,7 @@
                 },
                 "2": {
                     "question": "Unde sunt serverele?",
-                    "answer": "În Europa. Fiecare spațiu de lucru are acolo o mașină privată, izolată de orice alt cont, iar acolo lucrează coworkerii și păstrează ce le trebuie între rulări."
+                    "answer": "Într-un centru de date din Europa sau America de Nord. Fiecare spațiu de lucru are acolo o mașină privată, izolată de orice alt cont, iar acolo lucrează coworkerii și păstrează ce le trebuie între rulări."
                 },
                 "3": {
                     "question": "O rulare programată își amintește de cea anterioară?",
@@ -1135,9 +1135,9 @@
         "security": {
             "crumb": "Securitate",
             "title": "Datele dumneavoastră, salvate și ținute separat.",
-            "lede": "Fiecare spațiu de lucru rulează pe o mașină privată în Europa, salvată și criptată în fiecare noapte. Cheile nu ajung niciodată la model, cheltuielile au un comutator, iar codul este open source.",
+            "lede": "Fiecare spațiu de lucru rulează pe o mașină privată, salvată și criptată în fiecare noapte. Cheile nu ajung niciodată la model, cheltuielile au un comutator, iar codul este open source.",
             "metaTitle": "Securitate: backupuri, secrete și open source",
-            "metaDescription": "Rerun face backup criptat în fiecare noapte fiecărui spațiu de lucru plătit, separat de mașina sa din Europa. Secretele nu ajung la model. Cod AGPL-3.0.",
+            "metaDescription": "Rerun face backup criptat în fiecare noapte fiecărui spațiu de lucru plătit, separat de mașina sa privată. Secretele nu ajung la model. Cod AGPL-3.0.",
             "caption": "Un formular mascat: cheia ajunge pe mașină, coworkerul află doar numele ei.",
             "plate": {
                 "name": "Contabil de salarii",
@@ -1146,7 +1146,7 @@
             "steps": {
                 "1": {
                     "title": "O mașină doar a dumneavoastră",
-                    "body": "Spațiul de lucru rulează pe o mașină privată în Europa, izolată de orice alt cont. Nimic nu trece dintr-un spațiu de lucru în altul."
+                    "body": "Spațiul de lucru rulează pe o mașină privată, izolată de orice alt cont. Nimic nu trece dintr-un spațiu de lucru în altul."
                 },
                 "2": {
                     "title": "Chei în formulare mascate",
@@ -1185,7 +1185,7 @@
             "faq": {
                 "1": {
                     "question": "Unde îmi sunt stocate datele?",
-                    "answer": "Pe mașina privată a spațiului de lucru, în Europa, izolată de orice alt cont. Datele de acces rămân pe acea mașină: baza de date Rerun păstrează doar numele fiecărei variabile, niciodată valoarea."
+                    "answer": "Pe mașina privată a spațiului de lucru, izolată de orice alt cont. Datele de acces rămân pe acea mașină: baza de date Rerun păstrează doar numele fiecărei variabile, niciodată valoarea."
                 },
                 "2": {
                     "question": "Cum se fac backupurile?",

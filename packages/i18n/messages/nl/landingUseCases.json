@@ -177,7 +177,7 @@
                 },
                 "4": {
                     "question": "Draait hij ook 's nachts en in het weekend?",
-                    "answer": "Ja. Hij draait op zijn eigen machine in Europa, dus een routine start op tijd met je laptop dicht. Je stelt het schema in gewone woorden in, zoals elke maandag om 7 uur."
+                    "answer": "Ja. Hij draait op zijn eigen machine in de cloud, dus een routine start op tijd met je laptop dicht. Je stelt het schema in gewone woorden in, zoals elke maandag om 7 uur."
                 },
                 "5": {
                     "question": "Wat kost een dagelijkse run?",
@@ -881,7 +881,7 @@
                 },
                 "5": {
                     "question": "Waar worden kandidaatgegevens bewaard?",
-                    "answer": "In de eigen database en map van de Coworker, op de machine van je workspace in Europa. Verwijder de rijen of de hele tabel als de vacature sluit."
+                    "answer": "In de eigen database en map van de Coworker, op de eigen machine van je workspace. Verwijder de rijen of de hele tabel als de vacature sluit."
                 }
             }
         }

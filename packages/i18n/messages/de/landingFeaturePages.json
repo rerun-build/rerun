@@ -883,10 +883,10 @@
         },
         "runs-24-7": {
             "crumb": "Läuft rund um die Uhr",
-            "title": "Läuft rund um die Uhr, auf Servern in Europa.",
-            "lede": "Dein Workspace bekommt eine eigene private Maschine in der Cloud, in Europa. Deine Coworker laufen nach Zeitplan und bei Ereignissen, ob dein Laptop offen ist oder nicht.",
-            "metaTitle": "KI-Agenten, die rund um die Uhr in Europa laufen",
-            "metaDescription": "Jeder Rerun-Workspace läuft auf eigener privater Maschine in Europa. Coworker starten per Zeitplan, Webhook oder LinkedIn-/WhatsApp-Antwort, ohne Laptop.",
+            "title": "Läuft rund um die Uhr, auf einer eigenen Maschine.",
+            "lede": "Dein Workspace bekommt eine eigene private Maschine in der Cloud. Deine Coworker laufen nach Zeitplan und bei Ereignissen, ob dein Laptop offen ist oder nicht.",
+            "metaTitle": "KI-Agenten, die 24/7 auf einer privaten Maschine laufen",
+            "metaDescription": "Jeder Rerun-Workspace läuft auf eigener Maschine in der Cloud. Coworker starten per Zeitplan, Webhook oder LinkedIn-/WhatsApp-Antwort, ohne Laptop.",
             "caption": "Derselbe Workspace um 7 Uhr und um 3 Uhr nachts: Die Ausführung passiert in beiden Fällen.",
             "plate": {
                 "name": "Uptime-Monitor",
@@ -928,8 +928,8 @@
                     "line": "Von jedem anderen Konto isoliert, hält sie die Dateien, Datenbanken, Sitzungen und Bildschirme deiner Coworker."
                 },
                 "europe": {
-                    "title": "In Europa gehostet",
-                    "line": "Die Maschine deines Workspace steht in Europa, und dort arbeiten deine Coworker mit deinen Daten."
+                    "title": "Europa oder Nordamerika",
+                    "line": "Die Maschine deines Workspace steht in einem Rechenzentrum in Europa oder Nordamerika, und dort arbeiten deine Coworker mit deinen Daten."
                 },
                 "schedules": {
                     "title": "Zeitpläne in einfachen Worten",
@@ -948,7 +948,7 @@
                 },
                 "2": {
                     "question": "Wo stehen die Server?",
-                    "answer": "In Europa. Jeder Workspace hat dort eine private Maschine, isoliert von jedem anderen Konto, und dort arbeiten deine Coworker und behalten, was sie zwischen den Ausführungen brauchen."
+                    "answer": "In einem Rechenzentrum in Europa oder Nordamerika. Jeder Workspace hat dort eine private Maschine, isoliert von jedem anderen Konto, und dort arbeiten deine Coworker und behalten, was sie zwischen den Ausführungen brauchen."
                 },
                 "3": {
                     "question": "Erinnert sich eine geplante Ausführung an die letzte?",
@@ -1135,9 +1135,9 @@
         "security": {
             "crumb": "Security",
             "title": "Your data, backed up and kept apart.",
-            "lede": "Each workspace runs on a private machine in Europe, backed up and encrypted every night. Keys never reach the model, spending has a switch, and the code is open source.",
+            "lede": "Jeder Workspace läuft auf einer privaten Maschine, die jede Nacht gesichert und verschlüsselt wird. Schlüssel erreichen das Modell nie, Ausgaben haben einen Schalter, und der Code ist Open Source.",
             "metaTitle": "Security: Backups, Secrets and Open Source",
-            "metaDescription": "Rerun backs up each paid workspace nightly, encrypted, away from its private machine in Europe. Secrets never reach the model, and the code is AGPL-3.0.",
+            "metaDescription": "Rerun sichert jeden bezahlten Workspace nachts verschlüsselt, getrennt von seiner Maschine. Geheimnisse erreichen das Modell nie. Code unter AGPL-3.0.",
             "caption": "A masked form: the key goes to the machine, the Coworker only learns its name.",
             "plate": {
                 "name": "Payroll Clerk",
@@ -1146,7 +1146,7 @@
             "steps": {
                 "1": {
                     "title": "A machine of your own",
-                    "body": "Your workspace runs on a private machine in Europe, isolated from every other account. Nothing crosses workspaces."
+                    "body": "Dein Workspace läuft auf einer privaten Maschine, isoliert von jedem anderen Konto. Nichts wird zwischen Workspaces ausgetauscht."
                 },
                 "2": {
                     "title": "Keys in masked forms",
@@ -1185,7 +1185,7 @@
             "faq": {
                 "1": {
                     "question": "Where is my data stored?",
-                    "answer": "On your workspace’s private machine, in Europe, isolated from every other account. Credentials stay on that machine: Rerun’s database keeps only the name of each variable, never the value."
+                    "answer": "Auf der privaten Maschine deines Workspace, isoliert von jedem anderen Konto. Zugangsdaten bleiben auf dieser Maschine: Die Datenbank von Rerun speichert nur den Namen jeder Variable, nie den Wert."
                 },
                 "2": {
                     "question": "How are backups handled?",

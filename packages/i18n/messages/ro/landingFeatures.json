@@ -3,7 +3,7 @@
         "name": "Funcționalități",
         "metaTitle": "Funcționalități: tot ce primește un coworker AI",
         "headline": "Tot ce primește un coworker.",
-        "description": "Un coworker ajunge la instrumentele dumneavoastră, lucrează pe propriul ecran, rulează 24/7 în Europa și întreabă înainte de orice acțiune importantă.",
+        "description": "Un coworker folosește instrumentele dumneavoastră, lucrează pe propriul ecran, rulează 24/7 pe propria mașină și întreabă înainte de orice pas important.",
         "count": "{count, plural, one {# funcționalitate} few {# funcționalități} other {# de funcționalități}}",
         "pickTitle": "Alegeți-o pe cea pentru care ați venit.",
         "pickLede": "Fiecare pagină arată funcționalitatea la lucru, în produs, nu într-o diagramă."
@@ -228,10 +228,10 @@
         },
         "runs-24-7": {
             "crumb": "Rulează 24/7",
-            "title": "Rulează 24/7, pe servere din Europa.",
-            "lede": "Spațiul dumneavoastră de lucru primește propria mașină, găzduită în Europa. Nu doarme niciodată, așa că rularea de la ora 7 are loc fie că laptopul este deschis, fie că nu.",
-            "metaTitle": "Agenți AI care rulează 24/7 pe servere din Europa",
-            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină, în Europa. Coworkerii rulează după program noaptea, în weekend și în concediu, cu laptopul închis.",
+            "title": "Rulează 24/7, pe propria mașină.",
+            "lede": "Spațiul dumneavoastră de lucru primește propria mașină în cloud. Nu doarme niciodată, așa că rularea de la ora 7 are loc fie că laptopul este deschis, fie că nu.",
+            "metaTitle": "Agenți AI care rulează 24/7 pe o mașină privată",
+            "metaDescription": "Fiecare spațiu de lucru Rerun are propria mașină, în cloud. Coworkerii rulează după program noaptea, în weekend și în concediu, cu laptopul închis.",
             "stageCaption": "Același spațiu de lucru la ora 7 și la ora 3 noaptea: rularea are loc oricum.",
             "points": {
                 "first": {
@@ -239,8 +239,8 @@
                     "body": "Nu o coadă comună: o mașină pentru spațiul dumneavoastră de lucru, unde coworkerii își păstrează fișierele, sesiunile și ecranele."
                 },
                 "second": {
-                    "title": "Găzduit în Europa",
-                    "body": "Mașinile se află în Europa, deci acolo rămân datele dumneavoastră cât timp coworkerii lucrează cu ele."
+                    "title": "Europa sau America de Nord",
+                    "body": "Mașinile se află în centre de date din Europa și America de Nord, deci acolo rămân datele dumneavoastră cât timp coworkerii lucrează cu ele."
                 },
                 "third": {
                     "title": "După program sau la un eveniment",
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Unde sunt serverele?",
-                    "answer": "În Uniunea Europeană: în Germania, Finlanda și Franța. Spațiul dumneavoastră de lucru are acolo propria mașină: acolo lucrează coworkerii și acolo păstrează ce le trebuie între rulări."
+                    "answer": "La Hetzner sau OVH, în Germania, Finlanda, Franța, Canada sau Statele Unite. Spațiul dumneavoastră de lucru are acolo propria mașină: acolo lucrează coworkerii și acolo păstrează ce le trebuie între rulări."
                 },
                 "third": {
                     "question": "Poate un coworker să reacționeze la ceva în loc să-și aștepte ora?",

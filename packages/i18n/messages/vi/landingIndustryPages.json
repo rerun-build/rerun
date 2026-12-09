@@ -161,7 +161,7 @@
                 },
                 "2": {
                     "question": "Nó có chạy khi laptop của tôi đã gập lại không?",
-                    "answer": "Có. Coworker của bạn chạy trên một máy riêng của bạn trên cloud, ở châu Âu. Lượt chạy sáng thứ Hai vẫn diễn ra dù bạn đang ở bàn làm việc, ở chỗ khách hàng hay đi nghỉ."
+                    "answer": "Có. Coworker của bạn chạy trên một máy riêng của bạn trên cloud. Lượt chạy sáng thứ Hai vẫn diễn ra dù bạn đang ở bàn làm việc, ở chỗ khách hàng hay đi nghỉ."
                 },
                 "3": {
                     "question": "Nó có thể tự gửi mọi thứ dưới tên tôi mà không hỏi không?",
@@ -440,7 +440,7 @@
                 "tools": "Stripe, GitHub, Slack và hệ thống hỗ trợ của bạn, cùng mọi MCP server bạn chạy.",
                 "runs-24-7": "Một webhook đánh thức nó khi có cảnh báo hoặc ticket mới, vào bất kỳ giờ nào.",
                 "bring-your-own-ai": "Chạy trên API key của bạn, gói Claude hoặc ChatGPT của bạn, hoặc model bạn tự host.",
-                "security": "Máy riêng tại châu Âu, sao lưu mã hóa mỗi đêm, khóa lưu trong Vault."
+                "security": "Máy riêng, sao lưu mã hóa mỗi đêm, khóa lưu trong Vault."
             },
             "faq": {
                 "1": {
@@ -457,7 +457,7 @@
                 },
                 "4": {
                     "question": "Dữ liệu của chúng tôi có được dùng để huấn luyện model không?",
-                    "answer": "Rerun không huấn luyện model trên workspace của bạn. Nó chạy trên máy riêng tại châu Âu, và bạn chọn model: API key của bạn, gói Claude hoặc ChatGPT của bạn, hoặc model bạn tự host."
+                    "answer": "Rerun không huấn luyện model trên workspace của bạn. Nó chạy trên máy riêng, và bạn chọn model: API key của bạn, gói Claude hoặc ChatGPT của bạn, hoặc model bạn tự host."
                 }
             }
         },
@@ -509,7 +509,7 @@
             "features": {
                 "second-brain": "Lập trường, giới hạn đỏ và cách diễn đạt dự phòng của bạn, được đọc trước mỗi lần rà soát.",
                 "coworkers": "Quy trình rà soát của bạn, học một lần và thực hiện y như nhau mỗi lần.",
-                "security": "Máy riêng tại châu Âu, sao lưu mã hóa mỗi đêm, mã nguồn mở.",
+                "security": "Máy riêng, sao lưu mã hóa mỗi đêm, mã nguồn mở.",
                 "human-in-the-loop": "Mọi kết quả đều là bản nháp cho luật sư, kèm nguồn của từng điểm."
             },
             "faq": {
@@ -519,7 +519,7 @@
                 },
                 "2": {
                     "question": "Tài liệu của chúng tôi nằm ở đâu?",
-                    "answer": "Trong ổ đĩa và công cụ của chính bạn, mà coworker đọc với quyền truy cập bạn cấp. Những gì nó xử lý nằm trên máy của workspace bạn tại châu Âu, tách biệt với các khách hàng khác và được sao lưu mã hóa mỗi đêm."
+                    "answer": "Trong ổ đĩa và công cụ của chính bạn, mà coworker đọc với quyền truy cập bạn cấp. Những gì nó xử lý nằm trên máy riêng của workspace bạn, tách biệt với các khách hàng khác và được sao lưu mã hóa mỗi đêm."
                 },
                 "3": {
                     "question": "Ai khác thấy tệp của chúng tôi?",
@@ -583,7 +583,7 @@
             "features": {
                 "human-in-the-loop": "Nó lập danh sách rút gọn kèm bằng chứng. Ai đi tiếp vẫn là quyết định của nhóm bạn.",
                 "coworkers": "Bảng tiêu chí của bạn viết một lần, áp dụng cho mọi hồ sơ theo cùng một cách.",
-                "security": "Dữ liệu ứng viên nằm trên máy riêng của workspace ở châu Âu, được sao lưu hằng đêm.",
+                "security": "Dữ liệu ứng viên nằm trên máy riêng của workspace, được sao lưu hằng đêm.",
                 "tools": "Tìm và nhắn tin cho ứng viên từ LinkedIn của chính bạn, dưới dạng một ứng dụng trả phí."
             },
             "faq": {
@@ -593,7 +593,7 @@
                 },
                 "2": {
                     "question": "Nó xử lý dữ liệu ứng viên theo GDPR như thế nào?",
-                    "answer": "Nó đọc hồ sơ trong các công cụ bạn kết nối và làm việc trên máy riêng của workspace ở châu Âu, tách biệt với các khách hàng khác. Những gì nó lưu nằm trong cơ sở dữ liệu và thư mục của nó, nơi bạn có thể tìm kiếm, xuất và xóa."
+                    "answer": "Nó đọc hồ sơ trong các công cụ bạn kết nối và làm việc trên máy riêng của workspace, tách biệt với các khách hàng khác. Những gì nó lưu nằm trong cơ sở dữ liệu và thư mục của nó, nơi bạn có thể tìm kiếm, xuất và xóa."
                 },
                 "3": {
                     "question": "Nó có ghi được vào ATS của chúng tôi không?",
@@ -729,7 +729,7 @@
             "faq": {
                 "1": {
                     "question": "Thông tin khách hàng của tôi có được giữ bí mật không?",
-                    "answer": "Thông tin nằm trên máy riêng của workspace bạn tại châu Âu, tách biệt với mọi khách hàng khác, và các khóa nằm trong Vault, nơi model không bao giờ đọc được. Muốn ngăn cách tuyệt đối giữa hai khách hàng, hãy cho mỗi người một workspace riêng."
+                    "answer": "Thông tin nằm trên máy riêng của workspace bạn, tách biệt với mọi khách hàng khác, và các khóa nằm trong Vault, nơi model không bao giờ đọc được. Muốn ngăn cách tuyệt đối giữa hai khách hàng, hãy cho mỗi người một workspace riêng."
                 },
                 "2": {
                     "question": "Nó có làm theo phương pháp của tôi được không?",
@@ -793,7 +793,7 @@
             "features": {
                 "human-in-the-loop": "Nó đề xuất từng đợt thanh toán và gửi bạn dưới dạng thẻ phê duyệt.",
                 "computer-use": "Cổng ngân hàng hoặc website thuế không có API, được dùng ngay trên màn hình riêng của nó.",
-                "security": "Máy riêng tại châu Âu, sao lưu mã hóa mỗi đêm."
+                "security": "Máy riêng, sao lưu mã hóa mỗi đêm."
             },
             "faq": {
                 "1": {
@@ -810,7 +810,7 @@
                 },
                 "4": {
                     "question": "Dữ liệu tài chính của chúng tôi nằm ở đâu?",
-                    "answer": "Trên máy riêng của workspace bạn tại châu Âu, tách biệt với mọi khách hàng khác, được sao lưu và mã hóa mỗi đêm. Thông tin đăng nhập nằm trong Vault, nơi model không bao giờ đọc được. Rerun là mã nguồn mở nếu bạn cần chạy trên máy chủ của riêng mình."
+                    "answer": "Trên máy riêng của workspace bạn, tách biệt với mọi khách hàng khác, được sao lưu và mã hóa mỗi đêm. Thông tin đăng nhập nằm trong Vault, nơi model không bao giờ đọc được. Rerun là mã nguồn mở nếu bạn cần chạy trên máy chủ của riêng mình."
                 },
                 "5": {
                     "question": "Một công ty kế toán có thể tách sổ sách của từng khách hàng không?",

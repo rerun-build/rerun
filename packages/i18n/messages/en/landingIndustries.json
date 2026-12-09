@@ -97,7 +97,7 @@
                 },
                 "2": {
                     "question": "Does it work while my laptop is shut?",
-                    "answer": "Yes. Your Coworkers run on a machine in the cloud, in Europe. The Monday morning run happens whether you are at your desk, with a client, or away."
+                    "answer": "Yes. Your Coworkers run on a machine in the cloud. The Monday morning run happens whether you are at your desk, with a client, or away."
                 },
                 "3": {
                     "question": "Can it send things in my name without asking?",
@@ -253,7 +253,7 @@
                 },
                 "3": {
                     "question": "Is our data used to train a model?",
-                    "answer": "No. Your workspace runs on its own machine in Europe, and what your Coworkers read stays in it. You can also plug in the Claude or ChatGPT plan you already pay for and keep the model relationship you have."
+                    "answer": "No. Your workspace runs on its own machine, and what your Coworkers read stays in it. You can also plug in the Claude or ChatGPT plan you already pay for and keep the model relationship you have."
                 }
             }
         },
@@ -287,7 +287,7 @@
                 },
                 "2": {
                     "question": "Where do the documents live?",
-                    "answer": "In your own drives and tools, which the Coworker reads with the access you give it. Its machine is in Europe, and the files stay inside your workspace."
+                    "answer": "In your own drives and tools, which the Coworker reads with the access you give it. It works on your workspace’s own machine, and the files stay inside your workspace."
                 },
                 "3": {
                     "question": "Can we encode our own clause standards?",
@@ -325,7 +325,7 @@
                 },
                 "2": {
                     "question": "How does it handle candidate data?",
-                    "answer": "It reads the applications in the tools you connect, and it works on a machine in Europe that belongs to your workspace. Nothing is copied into a shared pool."
+                    "answer": "It reads the applications in the tools you connect, and it works on a machine that belongs to your workspace. Nothing is copied into a shared pool."
                 },
                 "3": {
                     "question": "Can it write to our ATS?",

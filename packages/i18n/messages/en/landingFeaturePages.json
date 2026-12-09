@@ -1053,10 +1053,10 @@
         },
         "runs-24-7": {
             "crumb": "Runs 24/7",
-            "title": "Runs 24/7, on servers in Europe.",
-            "lede": "Your workspace gets its own private machine in the cloud, in Europe. Your Coworkers run on their schedules and on events, whether your laptop is open or not.",
-            "metaTitle": "AI Agents That Run 24/7 on Servers in Europe",
-            "metaDescription": "Each Rerun workspace runs on its own private machine in Europe. Coworkers start on schedules, webhooks and LinkedIn or WhatsApp replies, laptop shut.",
+            "title": "Runs 24/7, on a machine of its own.",
+            "lede": "Your workspace gets its own private machine in the cloud. Your Coworkers run on their schedules and on events, whether your laptop is open or not.",
+            "metaTitle": "AI Agents That Run 24/7 on a Private Machine",
+            "metaDescription": "Each Rerun workspace runs on its own private machine in the cloud. Coworkers start on schedules, webhooks and LinkedIn or WhatsApp replies, laptop shut.",
             "caption": "The same workspace at 7am and at 3am: the run happens either way.",
             "plate": {
                 "name": "Uptime Monitor",
@@ -1098,8 +1098,8 @@
                     "line": "Isolated from every other account, it holds your Coworkers’ files, databases, sessions and screens."
                 },
                 "europe": {
-                    "title": "Hosted in Europe",
-                    "line": "Your workspace’s machine sits in Europe, and that is where your Coworkers work on your data."
+                    "title": "Europe or North America",
+                    "line": "Your workspace’s machine sits in a data center in Europe or North America, and that is where your Coworkers work on your data."
                 },
                 "schedules": {
                     "title": "Schedules in plain words",
@@ -1118,7 +1118,7 @@
                 },
                 "2": {
                     "question": "Where are the servers?",
-                    "answer": "In Europe. Each workspace has a private machine there, isolated from every other account, and that is where your Coworkers work and keep what they need between runs."
+                    "answer": "In a data center in Europe or North America. Each workspace has a private machine there, isolated from every other account, and that is where your Coworkers work and keep what they need between runs."
                 },
                 "3": {
                     "question": "Does a scheduled run remember the last one?",
@@ -1305,9 +1305,9 @@
         "security": {
             "crumb": "Security",
             "title": "Your data, backed up and kept apart.",
-            "lede": "Each workspace runs on a private machine in Europe, backed up and encrypted every night. Keys never reach the model, spending has a switch, and the code is open source.",
+            "lede": "Each workspace runs on a private machine, backed up and encrypted every night. Keys never reach the model, spending has a switch, and the code is open source.",
             "metaTitle": "Security: Backups, Secrets and Open Source",
-            "metaDescription": "Rerun backs up each paid workspace nightly, encrypted, away from its private machine in Europe. Secrets never reach the model, and the code is AGPL-3.0.",
+            "metaDescription": "Rerun backs up each paid workspace nightly, encrypted, away from its private machine. Secrets never reach the model, and the code is AGPL-3.0.",
             "caption": "A masked form: the key goes to the machine, the Coworker only learns its name.",
             "plate": {
                 "name": "Payroll Clerk",
@@ -1316,7 +1316,7 @@
             "steps": {
                 "1": {
                     "title": "A machine of your own",
-                    "body": "Your workspace runs on a private machine in Europe, isolated from every other account. Nothing crosses workspaces."
+                    "body": "Your workspace runs on a private machine, isolated from every other account. Nothing crosses workspaces."
                 },
                 "2": {
                     "title": "Keys in masked forms",
@@ -1355,7 +1355,7 @@
             "faq": {
                 "1": {
                     "question": "Where is my data stored?",
-                    "answer": "On your workspace’s private machine, in Europe, isolated from every other account. Credentials stay on that machine: Rerun’s database keeps only the name of each variable, never the value."
+                    "answer": "On your workspace’s private machine, isolated from every other account. Credentials stay on that machine: Rerun’s database keeps only the name of each variable, never the value."
                 },
                 "2": {
                     "question": "How are backups handled?",

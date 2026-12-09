@@ -883,10 +883,10 @@
         },
         "runs-24-7": {
             "crumb": "Chạy 24/7",
-            "title": "Chạy 24/7, trên máy chủ tại châu Âu.",
-            "lede": "Workspace của bạn có một máy riêng trên đám mây, đặt tại châu Âu. Các coworker chạy theo lịch và theo sự kiện, dù laptop của bạn mở hay không.",
-            "metaTitle": "Agent AI chạy 24/7 trên máy chủ tại châu Âu",
-            "metaDescription": "Mỗi workspace Rerun chạy trên máy riêng tại châu Âu. Coworker khởi động theo lịch, webhook và phản hồi LinkedIn hay WhatsApp, kể cả khi laptop đóng.",
+            "title": "Chạy 24/7, trên máy riêng.",
+            "lede": "Workspace của bạn có một máy riêng trên đám mây. Các coworker chạy theo lịch và theo sự kiện, dù laptop của bạn mở hay không.",
+            "metaTitle": "Agent AI chạy 24/7 trên máy riêng",
+            "metaDescription": "Mỗi workspace Rerun chạy trên máy riêng trên đám mây. Coworker khởi động theo lịch, webhook và phản hồi LinkedIn hay WhatsApp, kể cả khi laptop đóng.",
             "caption": "Cùng một workspace lúc 7 giờ sáng và 3 giờ sáng: lượt chạy vẫn diễn ra.",
             "plate": {
                 "name": "Giám sát uptime",
@@ -928,8 +928,8 @@
                     "line": "Được cô lập khỏi mọi tài khoản khác, máy giữ tệp, cơ sở dữ liệu, phiên làm việc và màn hình của các coworker của bạn."
                 },
                 "europe": {
-                    "title": "Đặt tại châu Âu",
-                    "line": "Máy của workspace nằm ở châu Âu, và đó là nơi các coworker của bạn làm việc trên dữ liệu của bạn."
+                    "title": "Châu Âu hoặc Bắc Mỹ",
+                    "line": "Máy của workspace nằm trong trung tâm dữ liệu ở châu Âu hoặc Bắc Mỹ, và đó là nơi các coworker của bạn làm việc trên dữ liệu của bạn."
                 },
                 "schedules": {
                     "title": "Lịch chạy bằng lời thường",
@@ -948,7 +948,7 @@
                 },
                 "2": {
                     "question": "Máy chủ nằm ở đâu?",
-                    "answer": "Ở châu Âu. Mỗi workspace có một máy riêng ở đó, được cô lập khỏi mọi tài khoản khác, và đó là nơi các coworker của bạn làm việc và giữ những gì cần thiết giữa các lượt chạy."
+                    "answer": "Trong trung tâm dữ liệu ở châu Âu hoặc Bắc Mỹ. Mỗi workspace có một máy riêng ở đó, được cô lập khỏi mọi tài khoản khác, và đó là nơi các coworker của bạn làm việc và giữ những gì cần thiết giữa các lượt chạy."
                 },
                 "3": {
                     "question": "Một lượt chạy theo lịch có nhớ lượt trước không?",
@@ -1135,9 +1135,9 @@
         "security": {
             "crumb": "Bảo mật",
             "title": "Dữ liệu của bạn, được sao lưu và tách biệt.",
-            "lede": "Mỗi workspace chạy trên một máy riêng ở châu Âu, được sao lưu và mã hóa mỗi đêm. Key không bao giờ đến được model, chi tiêu có công tắc, và mã nguồn là mã nguồn mở.",
+            "lede": "Mỗi workspace chạy trên một máy riêng, được sao lưu và mã hóa mỗi đêm. Key không bao giờ đến được model, chi tiêu có công tắc, và mã nguồn là mã nguồn mở.",
             "metaTitle": "Bảo mật: sao lưu, bí mật và mã nguồn mở",
-            "metaDescription": "Rerun sao lưu mỗi workspace trả phí hằng đêm, được mã hóa, tách khỏi máy riêng ở châu Âu. Bí mật không đến được model, và mã nguồn là AGPL-3.0.",
+            "metaDescription": "Rerun sao lưu mỗi workspace trả phí hằng đêm, được mã hóa, tách khỏi máy riêng của nó. Bí mật không đến được model, và mã nguồn là AGPL-3.0.",
             "caption": "Một biểu mẫu được che: key đi đến máy, coworker chỉ biết tên của nó.",
             "plate": {
                 "name": "Nhân viên bảng lương",
@@ -1146,7 +1146,7 @@
             "steps": {
                 "1": {
                     "title": "Một máy riêng của bạn",
-                    "body": "Workspace của bạn chạy trên một máy riêng ở châu Âu, tách biệt với mọi tài khoản khác. Không có gì đi xuyên giữa các workspace."
+                    "body": "Workspace của bạn chạy trên một máy riêng, tách biệt với mọi tài khoản khác. Không có gì đi xuyên giữa các workspace."
                 },
                 "2": {
                     "title": "Key trong biểu mẫu được che",
@@ -1185,7 +1185,7 @@
             "faq": {
                 "1": {
                     "question": "Dữ liệu của tôi được lưu ở đâu?",
-                    "answer": "Trên máy riêng của workspace, ở châu Âu, tách biệt với mọi tài khoản khác. Thông tin xác thực ở lại trên máy đó: cơ sở dữ liệu của Rerun chỉ giữ tên của mỗi biến, không bao giờ giữ giá trị."
+                    "answer": "Trên máy riêng của workspace, tách biệt với mọi tài khoản khác. Thông tin xác thực ở lại trên máy đó: cơ sở dữ liệu của Rerun chỉ giữ tên của mỗi biến, không bao giờ giữ giá trị."
                 },
                 "2": {
                     "question": "Việc sao lưu được xử lý như thế nào?",

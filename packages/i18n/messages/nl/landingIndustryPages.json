@@ -161,7 +161,7 @@
                 },
                 "2": {
                     "question": "Werkt het terwijl mijn laptop dicht is?",
-                    "answer": "Ja. Je Coworkers draaien op een eigen machine in de cloud, in Europa. De run van maandag gebeurt of je nu aan je bureau zit, bij een klant of op vakantie."
+                    "answer": "Ja. Je Coworkers draaien op een eigen machine in de cloud. De run van maandag gebeurt of je nu aan je bureau zit, bij een klant of op vakantie."
                 },
                 "3": {
                     "question": "Kan hij zonder te vragen dingen in mijn naam versturen?",
@@ -440,7 +440,7 @@
                 "tools": "Stripe, GitHub, Slack en je supportdesk, plus elke MCP-server die je draait.",
                 "runs-24-7": "Een webhook maakt hem wakker bij een nieuwe alert of een nieuw ticket, op elk uur.",
                 "bring-your-own-ai": "Draai op je eigen API-sleutel, je Claude- of ChatGPT-abonnement, of een model dat je zelf host.",
-                "security": "Een eigen machine in Europa, versleutelde nachtelijke back-ups, sleutels in de Vault."
+                "security": "Een eigen machine, versleutelde nachtelijke back-ups, sleutels in de Vault."
             },
             "faq": {
                 "1": {
@@ -457,7 +457,7 @@
                 },
                 "4": {
                     "question": "Trainen jullie een model op onze gegevens?",
-                    "answer": "Rerun traint geen modellen op je workspace. Hij draait op een eigen machine in Europa, en jij kiest het model: je eigen API-sleutel, je Claude- of ChatGPT-abonnement, of een model dat je zelf host."
+                    "answer": "Rerun traint geen modellen op je workspace. Hij draait op een eigen machine, en jij kiest het model: je eigen API-sleutel, je Claude- of ChatGPT-abonnement, of een model dat je zelf host."
                 }
             }
         },
@@ -509,7 +509,7 @@
             "features": {
                 "second-brain": "Je standpunten, rode lijnen en terugvalformuleringen, gelezen vóór elke review.",
                 "coworkers": "Je reviewprocedure, één keer geleerd en elke keer op dezelfde manier gevolgd.",
-                "security": "Een eigen machine in Europa, versleutelde nachtelijke back-ups, open source.",
+                "security": "Een eigen machine, versleutelde nachtelijke back-ups, open source.",
                 "human-in-the-loop": "Elk resultaat is een concept voor een jurist, met de bron van elk punt."
             },
             "faq": {
@@ -519,7 +519,7 @@
                 },
                 "2": {
                     "question": "Waar staan onze documenten?",
-                    "answer": "In je eigen schijven en tools, die de Coworker leest met de toegang die je hem geeft. Waar hij aan werkt, blijft op de machine van je workspace in Europa, gescheiden van andere klanten en elke nacht versleuteld geback-upt."
+                    "answer": "In je eigen schijven en tools, die de Coworker leest met de toegang die je hem geeft. Waar hij aan werkt, blijft op de eigen machine van je workspace, gescheiden van andere klanten en elke nacht versleuteld geback-upt."
                 },
                 "3": {
                     "question": "Wie ziet onze bestanden nog meer?",
@@ -583,7 +583,7 @@
             "features": {
                 "human-in-the-loop": "Hij maakt een shortlist met onderbouwing. Wie doorgaat, blijft de beslissing van je team.",
                 "coworkers": "Je scorecard één keer uitgeschreven, op elke sollicitatie op dezelfde manier toegepast.",
-                "security": "Kandidaatgegevens op de eigen machine van je workspace in Europa, elke nacht geback-upt.",
+                "security": "Kandidaatgegevens op de eigen machine van je workspace, elke nacht geback-upt.",
                 "tools": "Zoek en benader kandidaten vanuit je eigen LinkedIn, als betaalde app."
             },
             "faq": {
@@ -593,7 +593,7 @@
                 },
                 "2": {
                     "question": "Hoe gaat hij om met kandidaatgegevens onder de AVG?",
-                    "answer": "Hij leest sollicitaties in de tools die je koppelt en werkt op de eigen machine van je workspace in Europa, los van andere klanten. Wat hij bewaart, staat in zijn database en map, waar je het kunt doorzoeken, exporteren en verwijderen."
+                    "answer": "Hij leest sollicitaties in de tools die je koppelt en werkt op de eigen machine van je workspace, los van andere klanten. Wat hij bewaart, staat in zijn database en map, waar je het kunt doorzoeken, exporteren en verwijderen."
                 },
                 "3": {
                     "question": "Kan hij in ons ATS schrijven?",
@@ -729,7 +729,7 @@
             "faq": {
                 "1": {
                     "question": "Blijft de informatie van mijn klanten vertrouwelijk?",
-                    "answer": "Ze blijft op de eigen machine van je workspace in Europa, los van elke andere klant, en de sleutels blijven in de Vault, die het model nooit leest. Voor een harde scheiding tussen twee klanten geef je elk een eigen workspace."
+                    "answer": "Ze blijft op de eigen machine van je workspace, los van elke andere klant, en de sleutels blijven in de Vault, die het model nooit leest. Voor een harde scheiding tussen twee klanten geef je elk een eigen workspace."
                 },
                 "2": {
                     "question": "Kan hij mijn eigen methode volgen?",
@@ -793,7 +793,7 @@
             "features": {
                 "human-in-the-loop": "Hij stelt elke betaalrun voor en legt hem je voor op een goedkeuringskaart.",
                 "computer-use": "Een bankportaal of een belastingsite zonder API, gebruikt op zijn eigen scherm.",
-                "security": "Een eigen machine in Europa, met elke nacht versleutelde back-ups."
+                "security": "Een eigen machine, met elke nacht versleutelde back-ups."
             },
             "faq": {
                 "1": {
@@ -810,7 +810,7 @@
                 },
                 "4": {
                     "question": "Waar staan onze financiële gegevens?",
-                    "answer": "Op de eigen machine van je workspace in Europa, los van elke andere klant, elke nacht geback-upt en versleuteld. Inloggegevens blijven in de Vault, die het model nooit leest. Rerun is open source als je het op eigen servers nodig hebt."
+                    "answer": "Op de eigen machine van je workspace, los van elke andere klant, elke nacht geback-upt en versleuteld. Inloggegevens blijven in de Vault, die het model nooit leest. Rerun is open source als je het op eigen servers nodig hebt."
                 },
                 "5": {
                     "question": "Kan een kantoor de boeken per klant gescheiden houden?",

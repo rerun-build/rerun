@@ -36,7 +36,7 @@
                 "description": "Întreabă înainte de orice acțiune importantă."
             },
             "runs-24-7": {
-                "label": "Rulează 24/7, în Europa",
+                "label": "Rulează 24/7, în cloud",
                 "description": "Noaptea, în weekend, cu laptopul închis: lucrează."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad și Android, cu widgeturi."
             },
             "runs-24-7": {
-                "label": "Rulează 24/7, în Europa",
+                "label": "Rulează 24/7, în cloud",
                 "description": "Rutine și webhookuri, chiar și cu laptopul închis."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Securitate",
-                "description": "Backupuri criptate în fiecare noapte, servere în Europa."
+                "description": "O mașină privată pentru fiecare spațiu de lucru, backupuri criptate în fiecare noapte."
             },
             "workspaces": {
                 "label": "Spații de lucru și echipă",

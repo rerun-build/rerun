@@ -161,7 +161,7 @@
                 },
                 "2": {
                     "question": "Fonctionne-t-il quand mon ordinateur est fermé ?",
-                    "answer": "Oui. Vos Coworkers tournent sur une machine à vous dans le cloud, en Europe. L’exécution du lundi a lieu que vous soyez à votre bureau, chez un client ou en vacances."
+                    "answer": "Oui. Vos Coworkers tournent sur une machine à vous dans le cloud. L’exécution du lundi a lieu que vous soyez à votre bureau, chez un client ou en vacances."
                 },
                 "3": {
                     "question": "Peut-il envoyer des choses en mon nom sans demander ?",
@@ -440,7 +440,7 @@
                 "tools": "Stripe, GitHub, Slack et votre outil de support, plus tout serveur MCP que vous faites tourner.",
                 "runs-24-7": "Un webhook le réveille à chaque nouvelle alerte ou nouveau ticket, à toute heure.",
                 "bring-your-own-ai": "Votre propre clé API, votre abonnement Claude ou ChatGPT, ou un modèle que vous hébergez.",
-                "security": "Sa propre machine en Europe, des sauvegardes chiffrées chaque nuit, les clés dans le Vault."
+                "security": "Sa propre machine, des sauvegardes chiffrées chaque nuit, les clés dans le Vault."
             },
             "faq": {
                 "1": {
@@ -457,7 +457,7 @@
                 },
                 "4": {
                     "question": "Nos données servent-elles à entraîner un modèle ?",
-                    "answer": "Rerun n’entraîne pas de modèles sur votre workspace. Il tourne sur sa propre machine en Europe, et vous choisissez le modèle : votre propre clé API, votre abonnement Claude ou ChatGPT, ou un modèle que vous hébergez."
+                    "answer": "Rerun n’entraîne pas de modèles sur votre workspace. Il tourne sur sa propre machine, et vous choisissez le modèle : votre propre clé API, votre abonnement Claude ou ChatGPT, ou un modèle que vous hébergez."
                 }
             }
         },
@@ -509,7 +509,7 @@
             "features": {
                 "second-brain": "Vos positions, vos lignes rouges et vos formulations de repli, lues avant chaque revue.",
                 "coworkers": "Votre procédure de revue, apprise une fois et suivie de la même façon à chaque fois.",
-                "security": "Une machine à lui en Europe, des sauvegardes chiffrées chaque nuit, open source.",
+                "security": "Une machine à lui, des sauvegardes chiffrées chaque nuit, open source.",
                 "human-in-the-loop": "Chaque livrable est un brouillon pour un juriste, avec la source de chaque point."
             },
             "faq": {
@@ -519,7 +519,7 @@
                 },
                 "2": {
                     "question": "Où se trouvent nos documents ?",
-                    "answer": "Dans vos propres drives et outils, que le Coworker lit avec les accès que vous lui donnez. Ce sur quoi il travaille reste sur la machine de votre workspace en Europe, isolée des autres clients et sauvegardée chaque nuit, chiffrée."
+                    "answer": "Dans vos propres drives et outils, que le Coworker lit avec les accès que vous lui donnez. Ce sur quoi il travaille reste sur la machine propre à votre workspace, isolée des autres clients et sauvegardée chaque nuit, chiffrée."
                 },
                 "3": {
                     "question": "Qui d’autre voit nos fichiers ?",
@@ -583,7 +583,7 @@
             "features": {
                 "human-in-the-loop": "Il fait une shortlist étayée. Qui passe à l’étape suivante reste la décision de votre équipe.",
                 "coworkers": "Votre grille d’évaluation écrite une fois, appliquée de la même façon à chaque candidature.",
-                "security": "Les données candidats sur la machine de votre workspace en Europe, sauvegardées chaque nuit.",
+                "security": "Les données candidats sur la machine propre à votre workspace, sauvegardées chaque nuit.",
                 "tools": "Sourcez et contactez des candidats depuis votre propre LinkedIn, avec une app payante."
             },
             "faq": {
@@ -593,7 +593,7 @@
                 },
                 "2": {
                     "question": "Comment traite-t-il les données candidats au regard du RGPD ?",
-                    "answer": "Il lit les candidatures dans les outils que vous connectez et travaille sur la machine de votre workspace en Europe, à l’écart des autres clients. Ce qu’il conserve se trouve dans sa base et son dossier, où vous pouvez le chercher, l’exporter et le supprimer."
+                    "answer": "Il lit les candidatures dans les outils que vous connectez et travaille sur la machine propre à votre workspace, à l’écart des autres clients. Ce qu’il conserve se trouve dans sa base et son dossier, où vous pouvez le chercher, l’exporter et le supprimer."
                 },
                 "3": {
                     "question": "Peut-il écrire dans notre ATS ?",
@@ -729,7 +729,7 @@
             "faq": {
                 "1": {
                     "question": "Les informations de mes clients restent-elles confidentielles ?",
-                    "answer": "Elles restent sur la machine de votre workspace en Europe, à l’écart de tous les autres clients, et leurs clés restent dans le Vault, que le modèle ne lit jamais. Pour une cloison étanche entre deux clients, donnez à chacun son propre workspace."
+                    "answer": "Elles restent sur la machine propre à votre workspace, à l’écart de tous les autres clients, et leurs clés restent dans le Vault, que le modèle ne lit jamais. Pour une cloison étanche entre deux clients, donnez à chacun son propre workspace."
                 },
                 "2": {
                     "question": "Peut-il suivre ma propre méthode ?",
@@ -793,7 +793,7 @@
             "features": {
                 "human-in-the-loop": "Il propose chaque campagne de paiements et vous la soumet sur une carte de validation.",
                 "computer-use": "Un portail bancaire ou un site fiscal sans API, utilisé sur son propre écran.",
-                "security": "Sa propre machine en Europe, avec des sauvegardes chiffrées chaque nuit."
+                "security": "Sa propre machine, avec des sauvegardes chiffrées chaque nuit."
             },
             "faq": {
                 "1": {
@@ -810,7 +810,7 @@
                 },
                 "4": {
                     "question": "Où se trouvent nos données financières ?",
-                    "answer": "Sur la machine de votre workspace en Europe, à l’écart de tous les autres clients, sauvegardées chaque nuit et chiffrées. Les identifiants restent dans le Vault, que le modèle ne lit jamais. Rerun est open source si vous en avez besoin sur vos propres serveurs."
+                    "answer": "Sur la machine propre à votre workspace, à l’écart de tous les autres clients, sauvegardées chaque nuit et chiffrées. Les identifiants restent dans le Vault, que le modèle ne lit jamais. Rerun est open source si vous en avez besoin sur vos propres serveurs."
                 },
                 "5": {
                     "question": "Un cabinet peut-il séparer les comptes de chaque client ?",

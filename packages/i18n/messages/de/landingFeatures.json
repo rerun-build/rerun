@@ -3,7 +3,7 @@
         "name": "Funktionen",
         "metaTitle": "Funktionen: alles, was ein KI-Coworker mitbringt",
         "headline": "Alles, was ein Coworker mitbringt.",
-        "description": "Ein Coworker nutzt deine Tools, hat einen eigenen Bildschirm, läuft 24/7 in Europa und fragt, bevor es ernst wird. Eine Seite für jede der zehn.",
+        "description": "Ein Coworker nutzt deine Tools, hat einen eigenen Bildschirm, läuft 24/7 auf eigener Maschine und fragt, bevor es ernst wird. Eine Seite pro Funktion.",
         "count": "{count, plural, one {# Funktion} other {# Funktionen}}",
         "pickTitle": "Wähl die, wegen der du hier bist.",
         "pickLede": "Jede Seite zeigt die Sache in Aktion, im Produkt, nicht in einem Diagramm."
@@ -228,10 +228,10 @@
         },
         "runs-24-7": {
             "crumb": "Läuft rund um die Uhr",
-            "title": "Läuft rund um die Uhr, auf Servern in Europa.",
-            "lede": "Dein Workspace bekommt seine eigene Maschine, gehostet in Europa. Sie schläft nie, also läuft die Ausführung um 7 Uhr, ob dein Laptop offen ist oder nicht.",
-            "metaTitle": "KI-Agenten, die rund um die Uhr auf Servern in Europa laufen",
-            "metaDescription": "Jeder Rerun-Workspace läuft auf einer eigenen Maschine in Europa. Deine Coworker arbeiten nach Plan nachts, am Wochenende und im Urlaub, Laptop zu.",
+            "title": "Läuft rund um die Uhr, auf einer eigenen Maschine.",
+            "lede": "Dein Workspace bekommt seine eigene Maschine in der Cloud. Sie schläft nie, also läuft die Ausführung um 7 Uhr, ob dein Laptop offen ist oder nicht.",
+            "metaTitle": "KI-Agenten, die 24/7 auf einer privaten Maschine laufen",
+            "metaDescription": "Jeder Rerun-Workspace bekommt eine eigene Maschine in der Cloud. Deine Coworker arbeiten nach Plan nachts, am Wochenende und im Urlaub, Laptop zu.",
             "stageCaption": "Derselbe Workspace um 7 Uhr und um 3 Uhr: Die Ausführung läuft so oder so.",
             "points": {
                 "first": {
@@ -239,8 +239,8 @@
                     "body": "Keine geteilte Warteschlange: eine Maschine für deinen Workspace, auf der deine Coworker ihre Dateien, Sitzungen und Bildschirme behalten."
                 },
                 "second": {
-                    "title": "Gehostet in Europa",
-                    "body": "Die Maschinen stehen in Europa, und dort bleiben deine Daten, während deine Coworker daran arbeiten."
+                    "title": "Europa oder Nordamerika",
+                    "body": "Die Maschinen stehen in Rechenzentren in Europa und Nordamerika, und dort bleiben deine Daten, während deine Coworker daran arbeiten."
                 },
                 "third": {
                     "title": "Nach Zeitplan oder Ereignis",
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Wo stehen die Server?",
-                    "answer": "In der Europäischen Union: in Deutschland, Finnland und Frankreich. Dein Workspace hat dort seine eigene Maschine, und dort arbeiten deine Coworker und behalten zwischen den Ausführungen, was sie brauchen."
+                    "answer": "Bei Hetzner oder OVH, in Deutschland, Finnland, Frankreich, Kanada oder den Vereinigten Staaten. Dein Workspace hat dort seine eigene Maschine, und dort arbeiten deine Coworker und behalten zwischen den Ausführungen, was sie brauchen."
                 },
                 "third": {
                     "question": "Kann ein Coworker auf etwas reagieren, statt auf seine Uhrzeit zu warten?",

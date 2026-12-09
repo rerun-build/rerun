@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "Coworker'larım gerçekte nerede çalışır?",
-                "answer": "Bulutta, Avrupa'da, kendi makinelerinde: her çalışma alanı için bir tane, herkesten yalıtılmış. Her zaman açıktır ve dosyaları, belleği ve veritabanları onun içinde kalır."
+                "answer": "Bulutta, Avrupa veya Kuzey Amerika'da, kendi makinelerinde: her çalışma alanı için bir tane, herkesten yalıtılmış. Her zaman açıktır ve dosyaları, belleği ve veritabanları onun içinde kalır."
             },
             "selfHost": {
                 "question": "Rerun'ı kendim barındırabilir miyim?",

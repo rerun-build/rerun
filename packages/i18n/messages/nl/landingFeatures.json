@@ -3,7 +3,7 @@
         "name": "Functies",
         "metaTitle": "Functies: alles wat een AI-Coworker meebrengt",
         "headline": "Alles wat een Coworker meebrengt.",
-        "description": "Een Coworker bereikt je tools, werkt op een eigen scherm, draait 24/7 in Europa en vraagt eerst bij alles wat telt. Eén pagina voor elk van de tien.",
+        "description": "Een Coworker bereikt je tools, werkt op een eigen scherm, draait 24/7 op een eigen machine en vraagt eerst bij alles wat telt. Eén pagina per functie.",
         "count": "{count, plural, one {# functie} other {# functies}}",
         "pickTitle": "Kies waarvoor je kwam.",
         "pickLede": "Elke pagina laat het echt werken zien, in het product, niet in een diagram."
@@ -228,10 +228,10 @@
         },
         "runs-24-7": {
             "crumb": "Draait 24/7",
-            "title": "Draait 24/7, op servers in Europa.",
-            "lede": "Je workspace krijgt een eigen machine, gehost in Europa. Die slaapt nooit, dus de run van 7 uur gebeurt of je laptop nu open is of niet.",
-            "metaTitle": "AI-agents die 24/7 draaien op servers in Europa",
-            "metaDescription": "Elke Rerun-workspace krijgt een eigen machine in Europa. Je Coworkers draaien volgens schema, 's nachts, in het weekend en op vakantie, je laptop dicht.",
+            "title": "Draait 24/7, op een eigen machine.",
+            "lede": "Je workspace krijgt een eigen machine in de cloud. Die slaapt nooit, dus de run van 7 uur gebeurt of je laptop nu open is of niet.",
+            "metaTitle": "AI-agents die 24/7 draaien op een eigen machine",
+            "metaDescription": "Elke Rerun-workspace krijgt een eigen machine in de cloud. Je Coworkers draaien volgens schema, 's nachts, in het weekend en op vakantie, je laptop dicht.",
             "stageCaption": "Dezelfde workspace om 7 uur 's ochtends en om 3 uur 's nachts: de run gebeurt hoe dan ook.",
             "points": {
                 "first": {
@@ -239,8 +239,8 @@
                     "body": "Geen gedeelde wachtrij: een machine voor je workspace, waar je Coworkers hun bestanden, sessies en schermen bewaren."
                 },
                 "second": {
-                    "title": "Gehost in Europa",
-                    "body": "De machines staan in Europa, en daar blijft je data terwijl je Coworkers ermee werken."
+                    "title": "Europa of Noord-Amerika",
+                    "body": "De machines staan in datacenters in Europa en Noord-Amerika, en daar blijft je data terwijl je Coworkers ermee werken."
                 },
                 "third": {
                     "title": "Volgens schema of bij een gebeurtenis",
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Waar staan de servers?",
-                    "answer": "In de Europese Unie: Duitsland, Finland en Frankrijk. Je workspace heeft daar een eigen machine, en daar werken je Coworkers en bewaren ze wat ze tussen runs nodig hebben."
+                    "answer": "Bij Hetzner of OVH, in Duitsland, Finland, Frankrijk, Canada of de Verenigde Staten. Je workspace heeft daar een eigen machine, en daar werken je Coworkers en bewaren ze wat ze tussen runs nodig hebben."
                 },
                 "third": {
                     "question": "Kan een Coworker op iets reageren in plaats van op zijn tijdstip te wachten?",

@@ -36,7 +36,7 @@
                 "description": "做任何重要的事之前，他们都会先问您。"
             },
             "runs-24-7": {
-                "label": "全天候运行，位于欧洲",
+                "label": "全天候运行，在云端",
                 "description": "夜晚、周末、合上电脑：它照样运行。"
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone、iPad 和 Android，支持小组件。"
             },
             "runs-24-7": {
-                "label": "全天候运行，位于欧洲",
+                "label": "全天候运行，在云端",
                 "description": "定时任务和 Webhook，合上电脑也照样运行。"
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "安全",
-                "description": "每晚加密备份，服务器位于欧洲。"
+                "description": "每个工作区一台私有机器，每晚加密备份。"
             },
             "workspaces": {
                 "label": "工作区与团队",

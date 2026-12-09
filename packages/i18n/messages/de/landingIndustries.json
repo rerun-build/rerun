@@ -92,7 +92,7 @@
                 },
                 "2": {
                     "question": "Funktioniert es, während mein Laptop zu ist?",
-                    "answer": "Ja. Deine Coworker laufen auf einer Maschine in der Cloud, in Europa. Die Ausführung am Montagmorgen findet statt, ob du am Schreibtisch sitzt, beim Kunden bist oder unterwegs."
+                    "answer": "Ja. Deine Coworker laufen auf einer Maschine in der Cloud. Die Ausführung am Montagmorgen findet statt, ob du am Schreibtisch sitzt, beim Kunden bist oder unterwegs."
                 },
                 "3": {
                     "question": "Kann es ohne Nachfrage in meinem Namen etwas verschicken?",
@@ -248,7 +248,7 @@
                 },
                 "3": {
                     "question": "Werden unsere Daten zum Training eines Modells genutzt?",
-                    "answer": "Nein. Dein Workspace läuft auf einer eigenen Maschine in Europa, und was deine Coworker lesen, bleibt dort. Du kannst auch den Claude- oder ChatGPT-Tarif verbinden, den du schon bezahlst, und deine bestehende Modellbeziehung behalten."
+                    "answer": "Nein. Dein Workspace läuft auf einer eigenen Maschine, und was deine Coworker lesen, bleibt dort. Du kannst auch den Claude- oder ChatGPT-Tarif verbinden, den du schon bezahlst, und deine bestehende Modellbeziehung behalten."
                 }
             }
         },
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Wo liegen die Dokumente?",
-                    "answer": "In deinen eigenen Laufwerken und Tools, die der Coworker mit dem Zugriff liest, den du ihm gibst. Seine Maschine steht in Europa, und die Dateien bleiben in deinem Workspace."
+                    "answer": "In deinen eigenen Laufwerken und Tools, die der Coworker mit dem Zugriff liest, den du ihm gibst. Er arbeitet auf der eigenen Maschine deines Workspace, und die Dateien bleiben in deinem Workspace."
                 },
                 "3": {
                     "question": "Können wir unsere eigenen Klauselstandards hinterlegen?",
@@ -320,7 +320,7 @@
                 },
                 "2": {
                     "question": "Wie geht es mit Bewerberdaten um?",
-                    "answer": "Er liest die Bewerbungen in den Tools, die du verbindest, und arbeitet auf einer Maschine in Europa, die deinem Workspace gehört. Nichts wird in einen gemeinsamen Pool kopiert."
+                    "answer": "Er liest die Bewerbungen in den Tools, die du verbindest, und arbeitet auf einer Maschine, die deinem Workspace gehört. Nichts wird in einen gemeinsamen Pool kopiert."
                 },
                 "3": {
                     "question": "Kann es in unser ATS schreiben?",

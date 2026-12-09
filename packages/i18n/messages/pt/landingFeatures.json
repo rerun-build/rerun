@@ -3,7 +3,7 @@
         "name": "Recursos",
         "metaTitle": "Recursos: tudo o que um Coworker de IA traz",
         "headline": "Tudo o que um Coworker traz.",
-        "description": "Um Coworker acessa suas ferramentas, trabalha na própria tela, roda 24/7 na Europa e pergunta antes de algo importante. Uma página para cada um dos dez.",
+        "description": "Um Coworker acessa suas ferramentas, trabalha na própria tela, roda 24/7 na própria máquina e pergunta antes de algo importante. Uma página por recurso.",
         "count": "{count, plural, one {# recurso} other {# recursos}}",
         "pickTitle": "Escolha o que você veio ver.",
         "pickLede": "Cada página mostra o recurso funcionando, no produto, não em um diagrama."
@@ -228,10 +228,10 @@
         },
         "runs-24-7": {
             "crumb": "Roda 24/7",
-            "title": "Roda 24/7, em servidores na Europa.",
-            "lede": "Seu workspace ganha uma máquina própria, hospedada na Europa. Ela nunca dorme, então a execução das 7h acontece com seu notebook aberto ou não.",
-            "metaTitle": "Agentes de IA que rodam 24/7 em servidores na Europa",
-            "metaDescription": "Cada workspace do Rerun tem sua máquina, hospedada na Europa. Seus Coworkers seguem a agenda à noite, no fim de semana e nas férias, notebook fechado.",
+            "title": "Roda 24/7, em uma máquina própria.",
+            "lede": "Seu workspace ganha uma máquina própria na nuvem. Ela nunca dorme, então a execução das 7h acontece com seu notebook aberto ou não.",
+            "metaTitle": "Agentes de IA que rodam 24/7 em uma máquina privada",
+            "metaDescription": "Cada workspace do Rerun tem sua máquina na nuvem. Seus Coworkers seguem a agenda à noite, no fim de semana e nas férias, notebook fechado.",
             "stageCaption": "O mesmo workspace às 7h e às 3h: a execução acontece de qualquer jeito.",
             "points": {
                 "first": {
@@ -239,8 +239,8 @@
                     "body": "Não é uma fila compartilhada: é uma máquina para o seu workspace, onde seus Coworkers guardam arquivos, sessões e telas."
                 },
                 "second": {
-                    "title": "Hospedado na Europa",
-                    "body": "As máquinas ficam na Europa, e é lá que seus dados ficam enquanto seus Coworkers trabalham com eles."
+                    "title": "Europa ou América do Norte",
+                    "body": "As máquinas ficam em data centers na Europa e na América do Norte, e é lá que seus dados ficam enquanto seus Coworkers trabalham com eles."
                 },
                 "third": {
                     "title": "Na agenda ou por evento",
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Onde ficam os servidores?",
-                    "answer": "Na União Europeia: Alemanha, Finlândia e França. Seu workspace tem uma máquina própria lá, e é ali que seus Coworkers trabalham e guardam o que precisam entre uma execução e outra."
+                    "answer": "Na Hetzner ou na OVH, na Alemanha, Finlândia, França, Canadá ou Estados Unidos. Seu workspace tem uma máquina própria lá, e é ali que seus Coworkers trabalham e guardam o que precisam entre uma execução e outra."
                 },
                 "third": {
                     "question": "Um Coworker pode reagir a algo em vez de esperar o horário?",

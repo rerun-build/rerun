@@ -175,7 +175,7 @@
                 },
                 "2": {
                     "question": "Does it work while my laptop is shut?",
-                    "answer": "Yes. Your Coworkers run on a machine of your own in the cloud, in Europe. The Monday run happens whether you are at your desk, with a client or on holiday."
+                    "answer": "Yes. Your Coworkers run on a machine of your own in the cloud. The Monday run happens whether you are at your desk, with a client or on holiday."
                 },
                 "3": {
                     "question": "Can it send things in my name without asking?",
@@ -454,7 +454,7 @@
                 "tools": "Stripe, GitHub, Slack and your support desk, plus any MCP server you run.",
                 "runs-24-7": "A webhook wakes it on a new alert or a new ticket, at any hour.",
                 "bring-your-own-ai": "Run on your own API key, your Claude or ChatGPT plan, or a model you host.",
-                "security": "Its own machine in Europe, encrypted nightly backups, keys in the Vault."
+                "security": "Its own machine, encrypted nightly backups, keys in the Vault."
             },
             "faq": {
                 "1": {
@@ -471,7 +471,7 @@
                 },
                 "4": {
                     "question": "Is our data used to train a model?",
-                    "answer": "Rerun does not train models on your workspace. It runs on its own machine in Europe, and you choose the model: your own API key, your Claude or ChatGPT plan, or a model you host."
+                    "answer": "Rerun does not train models on your workspace. It runs on its own machine, and you choose the model: your own API key, your Claude or ChatGPT plan, or a model you host."
                 }
             }
         },
@@ -523,7 +523,7 @@
             "features": {
                 "second-brain": "Your positions, red lines and fallback wording, read before every review.",
                 "coworkers": "Your review procedure, learnt once and followed the same way each time.",
-                "security": "A machine of its own in Europe, encrypted nightly backups, open source.",
+                "security": "A machine of its own, encrypted nightly backups, open source.",
                 "human-in-the-loop": "Every output is a draft for a lawyer, with the source of each point."
             },
             "faq": {
@@ -533,7 +533,7 @@
                 },
                 "2": {
                     "question": "Where do our documents live?",
-                    "answer": "In your own drives and tools, which the Coworker reads with the access you give it. What it works on stays on your workspace’s machine in Europe, isolated from other customers and backed up each night, encrypted."
+                    "answer": "In your own drives and tools, which the Coworker reads with the access you give it. What it works on stays on your workspace’s own machine, isolated from other customers and backed up each night, encrypted."
                 },
                 "3": {
                     "question": "Who else sees our files?",
@@ -597,7 +597,7 @@
             "features": {
                 "human-in-the-loop": "It shortlists with evidence. Who moves on stays your team’s decision.",
                 "coworkers": "Your scorecard written once, applied to every application the same way.",
-                "security": "Candidate data on your workspace’s own machine in Europe, backed up nightly.",
+                "security": "Candidate data on your workspace’s own machine, backed up nightly.",
                 "tools": "Source and message candidates from your own LinkedIn, as a paid app."
             },
             "faq": {
@@ -607,7 +607,7 @@
                 },
                 "2": {
                     "question": "How does it handle candidate data under GDPR?",
-                    "answer": "It reads applications in the tools you connect and works on your workspace’s own machine in Europe, apart from other customers. What it keeps sits in its database and folder, where you can search, export and delete it."
+                    "answer": "It reads applications in the tools you connect and works on your workspace’s own machine, apart from other customers. What it keeps sits in its database and folder, where you can search, export and delete it."
                 },
                 "3": {
                     "question": "Can it write to our ATS?",
@@ -743,7 +743,7 @@
             "faq": {
                 "1": {
                     "question": "Is my clients’ information kept confidential?",
-                    "answer": "It stays on your workspace’s own machine in Europe, apart from every other customer, and its keys stay in the Vault, which the model never reads. For a hard wall between two clients, give each one its own workspace."
+                    "answer": "It stays on your workspace’s own machine, apart from every other customer, and its keys stay in the Vault, which the model never reads. For a hard wall between two clients, give each one its own workspace."
                 },
                 "2": {
                     "question": "Can it follow my own method?",
@@ -807,7 +807,7 @@
             "features": {
                 "human-in-the-loop": "It proposes each payment run and brings it to you on an approval card.",
                 "computer-use": "A bank portal or a tax site with no API, used on its own screen.",
-                "security": "Its own machine in Europe, with encrypted backups every night."
+                "security": "Its own machine, with encrypted backups every night."
             },
             "faq": {
                 "1": {
@@ -824,7 +824,7 @@
                 },
                 "4": {
                     "question": "Where does our financial data live?",
-                    "answer": "On your workspace’s own machine in Europe, apart from every other customer, backed up each night and encrypted. Logins stay in the Vault, which the model never reads. Rerun is open source if you need it on your own servers."
+                    "answer": "On your workspace’s own machine, apart from every other customer, backed up each night and encrypted. Logins stay in the Vault, which the model never reads. Rerun is open source if you need it on your own servers."
                 },
                 "5": {
                     "question": "Can a firm keep each client’s books apart?",

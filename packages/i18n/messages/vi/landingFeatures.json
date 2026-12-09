@@ -3,7 +3,7 @@
         "name": "Tính năng",
         "metaTitle": "Tính năng: mọi thứ đi kèm một coworker AI",
         "headline": "Mọi thứ đi kèm một coworker.",
-        "description": "Một coworker kết nối công cụ của bạn, làm việc trên màn hình riêng, chạy 24/7 tại châu Âu và hỏi trước mọi việc quan trọng. Mỗi tính năng một trang riêng.",
+        "description": "Một coworker kết nối công cụ của bạn, làm việc trên màn hình riêng, chạy 24/7 trên máy riêng và hỏi trước mọi việc quan trọng. Mỗi tính năng một trang.",
         "count": "{count, plural, other {# tính năng}}",
         "pickTitle": "Chọn tính năng bạn quan tâm.",
         "pickLede": "Mỗi trang cho thấy tính năng chạy thật trong sản phẩm, không phải trong một sơ đồ."
@@ -228,10 +228,10 @@
         },
         "runs-24-7": {
             "crumb": "Chạy 24/7",
-            "title": "Chạy 24/7, trên máy chủ ở châu Âu.",
-            "lede": "Workspace của bạn có một máy riêng, đặt tại châu Âu. Nó không bao giờ ngủ, nên lượt chạy lúc 7 giờ sáng vẫn diễn ra dù laptop của bạn mở hay không.",
-            "metaTitle": "AI agent chạy 24/7 trên máy chủ tại châu Âu",
-            "metaDescription": "Mỗi workspace Rerun có một máy riêng đặt tại châu Âu. Coworker của bạn chạy theo lịch suốt đêm, cuối tuần và ngày nghỉ, kể cả khi laptop đã đóng.",
+            "title": "Chạy 24/7, trên máy riêng.",
+            "lede": "Workspace của bạn có một máy riêng trên đám mây. Nó không bao giờ ngủ, nên lượt chạy lúc 7 giờ sáng vẫn diễn ra dù laptop của bạn mở hay không.",
+            "metaTitle": "AI agent chạy 24/7 trên máy riêng",
+            "metaDescription": "Mỗi workspace Rerun có một máy riêng trên đám mây. Coworker của bạn chạy theo lịch suốt đêm, cuối tuần và ngày nghỉ, kể cả khi laptop đã đóng.",
             "stageCaption": "Cùng một workspace lúc 7 giờ sáng và 3 giờ sáng: lượt chạy vẫn diễn ra.",
             "points": {
                 "first": {
@@ -239,8 +239,8 @@
                     "body": "Không phải hàng đợi dùng chung: một máy dành cho workspace của bạn, nơi coworker giữ tệp, phiên làm việc và màn hình của chúng."
                 },
                 "second": {
-                    "title": "Đặt tại châu Âu",
-                    "body": "Các máy đặt tại châu Âu, nơi dữ liệu của bạn ở lại trong khi coworker xử lý nó."
+                    "title": "Châu Âu hoặc Bắc Mỹ",
+                    "body": "Các máy đặt trong trung tâm dữ liệu ở châu Âu và Bắc Mỹ, nơi dữ liệu của bạn ở lại trong khi coworker xử lý nó."
                 },
                 "third": {
                     "title": "Theo lịch hoặc theo sự kiện",
@@ -254,7 +254,7 @@
                 },
                 "second": {
                     "question": "Máy chủ ở đâu?",
-                    "answer": "Trong Liên minh châu Âu: Đức, Phần Lan và Pháp. Workspace của bạn có một máy riêng ở đó, và đó là nơi coworker làm việc và giữ những gì cần thiết giữa các lượt chạy."
+                    "answer": "Tại Hetzner hoặc OVH, ở Đức, Phần Lan, Pháp, Canada hoặc Hoa Kỳ. Workspace của bạn có một máy riêng ở đó, và đó là nơi coworker làm việc và giữ những gì cần thiết giữa các lượt chạy."
                 },
                 "third": {
                     "question": "Coworker có thể phản ứng với một sự kiện thay vì chờ đến giờ không?",

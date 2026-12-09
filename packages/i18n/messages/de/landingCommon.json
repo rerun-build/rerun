@@ -36,7 +36,7 @@
                 "description": "Sie fragen vor allem, was Folgen hat."
             },
             "runs-24-7": {
-                "label": "Läuft rund um die Uhr, in Europa",
+                "label": "Läuft rund um die Uhr, in der Cloud",
                 "description": "Nachts, am Wochenende, Laptop zu: Er läuft weiter."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad und Android, mit Widgets."
             },
             "runs-24-7": {
-                "label": "Läuft rund um die Uhr, in Europa",
+                "label": "Läuft rund um die Uhr, in der Cloud",
                 "description": "Routinen und Webhooks, auch bei geschlossenem Laptop."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Sicherheit",
-                "description": "Nächtliche verschlüsselte Backups, Server in Europa."
+                "description": "Eine private Maschine pro Workspace, nächtliche verschlüsselte Backups."
             },
             "workspaces": {
                 "label": "Workspaces & Team",

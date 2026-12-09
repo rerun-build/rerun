@@ -92,7 +92,7 @@
                 },
                 "2": {
                     "question": "Werkt het terwijl mijn laptop dicht is?",
-                    "answer": "Ja. Je Coworkers draaien op een machine in de cloud, in Europa. De run van maandagochtend gebeurt of je nu aan je bureau zit, bij een klant bent of weg bent."
+                    "answer": "Ja. Je Coworkers draaien op een machine in de cloud. De run van maandagochtend gebeurt of je nu aan je bureau zit, bij een klant bent of weg bent."
                 },
                 "3": {
                     "question": "Kan het zonder te vragen dingen in mijn naam versturen?",
@@ -248,7 +248,7 @@
                 },
                 "3": {
                     "question": "Wordt onze data gebruikt voor training?",
-                    "answer": "Nee. Je workspace draait op een eigen machine in Europa, en wat je Coworkers lezen blijft daar. Je kunt ook het Claude- of ChatGPT-abonnement koppelen waar je al voor betaalt, en je huidige afspraken met het model houden."
+                    "answer": "Nee. Je workspace draait op een eigen machine, en wat je Coworkers lezen blijft daar. Je kunt ook het Claude- of ChatGPT-abonnement koppelen waar je al voor betaalt, en je huidige afspraken met het model houden."
                 }
             }
         },
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Waar staan de documenten?",
-                    "answer": "In je eigen drives en tools, die de Coworker leest met de toegang die jij hem geeft. Zijn machine staat in Europa, en de bestanden blijven in je workspace."
+                    "answer": "In je eigen drives en tools, die de Coworker leest met de toegang die jij hem geeft. Hij werkt op de eigen machine van je workspace, en de bestanden blijven in je workspace."
                 },
                 "3": {
                     "question": "Kunnen we onze eigen clausulestandaarden vastleggen?",
@@ -320,7 +320,7 @@
                 },
                 "2": {
                     "question": "Hoe gaat het om met kandidaatgegevens?",
-                    "answer": "Het leest de sollicitaties in de tools die je koppelt, en het werkt op een machine in Europa die van jouw workspace is. Niets wordt naar een gedeelde pool gekopieerd."
+                    "answer": "Het leest de sollicitaties in de tools die je koppelt, en het werkt op een machine die van jouw workspace is. Niets wordt naar een gedeelde pool gekopieerd."
                 },
                 "3": {
                     "question": "Kan het in onze ATS schrijven?",

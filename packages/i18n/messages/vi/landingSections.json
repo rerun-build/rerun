@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "Coworker của tôi thực sự chạy ở đâu?",
-                "answer": "Trên máy riêng của chúng trên cloud, ở châu Âu, mỗi workspace một máy và cách ly với mọi người khác. Máy luôn bật, và tệp, bộ nhớ cùng cơ sở dữ liệu của chúng nằm lại bên trong."
+                "answer": "Trên máy riêng của chúng trên cloud, ở châu Âu hoặc Bắc Mỹ, mỗi workspace một máy và cách ly với mọi người khác. Máy luôn bật, và tệp, bộ nhớ cùng cơ sở dữ liệu của chúng nằm lại bên trong."
             },
             "selfHost": {
                 "question": "Tôi có thể tự lưu trữ Rerun không?",

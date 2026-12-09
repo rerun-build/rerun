@@ -36,7 +36,7 @@
                 "description": "做任何重要決定前都會先問您。"
             },
             "runs-24-7": {
-                "label": "全年無休，在歐洲執行",
+                "label": "全年無休，在雲端執行",
                 "description": "夜晚、週末、筆電闔上，它依然在執行。"
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone、iPad 和 Android，附小工具。"
             },
             "runs-24-7": {
-                "label": "全年無休，在歐洲執行",
+                "label": "全年無休，在雲端執行",
                 "description": "例行工作和 Webhook，筆電闔上也照常執行。"
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "安全性",
-                "description": "每晚加密備份，伺服器位於歐洲。"
+                "description": "每個工作區一台私人機器，每晚加密備份。"
             },
             "workspaces": {
                 "label": "工作區與團隊",

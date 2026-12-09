@@ -36,7 +36,7 @@
                 "description": "Eles perguntam antes de qualquer coisa importante."
             },
             "runs-24-7": {
-                "label": "Roda 24/7, na Europa",
+                "label": "Roda 24/7, na nuvem",
                 "description": "Noites, fins de semana, notebook fechado: continua rodando."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad e Android, com widgets."
             },
             "runs-24-7": {
-                "label": "Roda 24/7, na Europa",
+                "label": "Roda 24/7, na nuvem",
                 "description": "Rotinas e webhooks, mesmo com o notebook fechado."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Segurança",
-                "description": "Backups criptografados toda noite, servidores na Europa."
+                "description": "Uma máquina privada por workspace, backups criptografados toda noite."
             },
             "workspaces": {
                 "label": "Workspaces e equipe",

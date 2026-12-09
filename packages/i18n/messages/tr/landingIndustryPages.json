@@ -161,7 +161,7 @@
                 },
                 "2": {
                     "question": "Dizüstü bilgisayarım kapalıyken çalışır mı?",
-                    "answer": "Evet. Coworker'larınız, Avrupa'da bulutta size ait bir makinede çalışır. Pazartesi çalıştırması, masanızda, bir müşteriyle ya da tatilde olmanızdan bağımsız gerçekleşir."
+                    "answer": "Evet. Coworker'larınız, bulutta size ait bir makinede çalışır. Pazartesi çalıştırması, masanızda, bir müşteriyle ya da tatilde olmanızdan bağımsız gerçekleşir."
                 },
                 "3": {
                     "question": "Sormadan benim adıma bir şey gönderebilir mi?",
@@ -440,7 +440,7 @@
                 "tools": "Stripe, GitHub, Slack ve destek masanız, ayrıca çalıştırdığınız herhangi bir MCP sunucusu.",
                 "runs-24-7": "Yeni bir uyarı ya da talepte, günün her saatinde bir webhook onu uyandırır.",
                 "bring-your-own-ai": "Kendi API anahtarınızda, Claude ya da ChatGPT planınızda veya kendi barındırdığınız bir modelde çalıştırın.",
-                "security": "Avrupa'da kendi makinesi, her gece şifreli yedekler, anahtarlar Vault'ta."
+                "security": "Kendi makinesi, her gece şifreli yedekler, anahtarlar Vault'ta."
             },
             "faq": {
                 "1": {
@@ -457,7 +457,7 @@
                 },
                 "4": {
                     "question": "Verilerimiz bir modeli eğitmek için kullanılıyor mu?",
-                    "answer": "Rerun, çalışma alanınızdaki verilerle model eğitmez. Avrupa'da kendi makinesinde çalışır ve modeli siz seçersiniz: kendi API anahtarınız, Claude ya da ChatGPT planınız veya barındırdığınız bir model."
+                    "answer": "Rerun, çalışma alanınızdaki verilerle model eğitmez. Kendi makinesinde çalışır ve modeli siz seçersiniz: kendi API anahtarınız, Claude ya da ChatGPT planınız veya barındırdığınız bir model."
                 }
             }
         },
@@ -509,7 +509,7 @@
             "features": {
                 "second-brain": "Pozisyonlarınız, kırmızı çizgileriniz ve yedek ifadeleriniz, her incelemeden önce okunur.",
                 "coworkers": "İnceleme prosedürünüz bir kez öğrenilir, her seferinde aynı şekilde uygulanır.",
-                "security": "Avrupa'da kendi makinesi, her gece şifreli yedekler, açık kaynak.",
+                "security": "Kendi makinesi, her gece şifreli yedekler, açık kaynak.",
                 "human-in-the-loop": "Her çıktı, her noktanın kaynağıyla birlikte bir avukat için taslaktır."
             },
             "faq": {
@@ -519,7 +519,7 @@
                 },
                 "2": {
                     "question": "Belgelerimiz nerede duruyor?",
-                    "answer": "Kendi sürücülerinizde ve araçlarınızda; coworker bunları verdiğiniz erişimle okur. Üzerinde çalıştığı şey, çalışma alanınızın Avrupa'daki makinesinde kalır, diğer müşterilerden yalıtılmıştır ve her gece şifreli yedeklenir."
+                    "answer": "Kendi sürücülerinizde ve araçlarınızda; coworker bunları verdiğiniz erişimle okur. Üzerinde çalıştığı şey, çalışma alanınızın kendi makinesinde kalır, diğer müşterilerden yalıtılmıştır ve her gece şifreli yedeklenir."
                 },
                 "3": {
                     "question": "Dosyalarımızı başka kim görüyor?",
@@ -583,7 +583,7 @@
             "features": {
                 "human-in-the-loop": "Kanıtla kısa liste çıkarır. Kimin ilerleyeceği, ekibinizin kararı olarak kalır.",
                 "coworkers": "Skor kartınız bir kez yazılır, her başvuruya aynı şekilde uygulanır.",
-                "security": "Aday verileri, çalışma alanınızın Avrupa'daki kendi makinesinde, her gece yedeklenir.",
+                "security": "Aday verileri, çalışma alanınızın kendi makinesinde, her gece yedeklenir.",
                 "tools": "Adayları kendi LinkedIn hesabınızdan bulun ve mesaj atın, ücretli bir uygulamayla."
             },
             "faq": {
@@ -593,7 +593,7 @@
                 },
                 "2": {
                     "question": "Aday verilerini KVKK/GDPR kapsamında nasıl ele alır?",
-                    "answer": "Başvuruları bağladığınız araçlarda okur ve diğer müşterilerden ayrı, çalışma alanınızın Avrupa'daki kendi makinesinde çalışır. Tuttukları veritabanında ve klasöründe durur; orada arayabilir, dışa aktarabilir ve silebilirsiniz."
+                    "answer": "Başvuruları bağladığınız araçlarda okur ve diğer müşterilerden ayrı, çalışma alanınızın kendi makinesinde çalışır. Tuttukları veritabanında ve klasöründe durur; orada arayabilir, dışa aktarabilir ve silebilirsiniz."
                 },
                 "3": {
                     "question": "ATS'mize yazabilir mi?",
@@ -729,7 +729,7 @@
             "faq": {
                 "1": {
                     "question": "Müşterilerimin bilgileri gizli tutuluyor mu?",
-                    "answer": "Bilgiler, diğer tüm müşterilerden ayrı olarak çalışma alanınızın Avrupa'daki kendi makinesinde kalır; anahtarlar da modelin hiç okumadığı Vault'ta durur. İki müşteri arasında sert bir ayrım için her birine ayrı bir çalışma alanı verin."
+                    "answer": "Bilgiler, diğer tüm müşterilerden ayrı olarak çalışma alanınızın kendi makinesinde kalır; anahtarlar da modelin hiç okumadığı Vault'ta durur. İki müşteri arasında sert bir ayrım için her birine ayrı bir çalışma alanı verin."
                 },
                 "2": {
                     "question": "Kendi yöntemimi izleyebilir mi?",
@@ -793,7 +793,7 @@
             "features": {
                 "human-in-the-loop": "Her ödeme turunu önerir ve bir onay kartıyla size getirir.",
                 "computer-use": "API'si olmayan bir banka portalı ya da vergi sitesi, kendi ekranında kullanılır.",
-                "security": "Avrupa'da kendi makinesi, her gece şifreli yedeklerle."
+                "security": "Kendi makinesi, her gece şifreli yedeklerle."
             },
             "faq": {
                 "1": {
@@ -810,7 +810,7 @@
                 },
                 "4": {
                     "question": "Finansal verilerimiz nerede duruyor?",
-                    "answer": "Çalışma alanınızın Avrupa'daki kendi makinesinde, diğer tüm müşterilerden ayrı, her gece yedeklenir ve şifrelenir. Girişler modelin hiç okumadığı Vault'ta kalır. Kendi sunucularınızda ihtiyacınız olursa Rerun açık kaynaktır."
+                    "answer": "Çalışma alanınızın kendi makinesinde, diğer tüm müşterilerden ayrı, her gece yedeklenir ve şifrelenir. Girişler modelin hiç okumadığı Vault'ta kalır. Kendi sunucularınızda ihtiyacınız olursa Rerun açık kaynaktır."
                 },
                 "5": {
                     "question": "Bir büro her müşterinin defterlerini ayrı tutabilir mi?",

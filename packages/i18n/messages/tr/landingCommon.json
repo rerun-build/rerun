@@ -36,7 +36,7 @@
                 "description": "Önemli bir şey yapmadan önce size sorarlar."
             },
             "runs-24-7": {
-                "label": "7/24 çalışır, Avrupa'da",
+                "label": "7/24 çalışır, bulutta",
                 "description": "Gece, hafta sonu, dizüstü kapalı: çalışmaya devam eder."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad ve Android, widget'larla."
             },
             "runs-24-7": {
-                "label": "7/24 çalışır, Avrupa'da",
+                "label": "7/24 çalışır, bulutta",
                 "description": "Rutinler ve webhook'lar, dizüstünüz kapalıyken bile."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Güvenlik",
-                "description": "Gecelik şifreli yedekler, Avrupa'da sunucular."
+                "description": "Çalışma alanı başına özel bir makine, gecelik şifreli yedekler."
             },
             "workspaces": {
                 "label": "Çalışma alanları ve ekip",

@@ -36,7 +36,7 @@
                 "description": "Ze vragen het eerst bij alles wat ertoe doet."
             },
             "runs-24-7": {
-                "label": "Draait 24/7, in Europa",
+                "label": "Draait 24/7, in de cloud",
                 "description": "'s Nachts, in het weekend, laptop dicht: hij draait door."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad en Android, met widgets."
             },
             "runs-24-7": {
-                "label": "Draait 24/7, in Europa",
+                "label": "Draait 24/7, in de cloud",
                 "description": "Routines en webhooks, ook als je laptop dicht is."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Beveiliging",
-                "description": "Versleutelde back-ups elke nacht, servers in Europa."
+                "description": "Een eigen machine per workspace, versleutelde back-ups elke nacht."
             },
             "workspaces": {
                 "label": "Workspaces en team",

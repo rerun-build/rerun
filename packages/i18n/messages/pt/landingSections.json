@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "Onde meus Coworkers rodam de fato?",
-                "answer": "Na própria máquina deles na nuvem, na Europa, uma por workspace e isolada de todos os outros. Ela está sempre ligada, e os arquivos, a memória e os bancos de dados ficam dentro dela."
+                "answer": "Na própria máquina deles na nuvem, na Europa ou na América do Norte, uma por workspace e isolada de todos os outros. Ela está sempre ligada, e os arquivos, a memória e os bancos de dados ficam dentro dela."
             },
             "selfHost": {
                 "question": "Posso auto-hospedar o Rerun?",

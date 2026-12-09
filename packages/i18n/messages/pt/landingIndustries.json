@@ -92,7 +92,7 @@
                 },
                 "2": {
                     "question": "Funciona com meu notebook fechado?",
-                    "answer": "Sim. Seus Coworkers rodam em uma máquina na nuvem, na Europa. A execução de segunda de manhã acontece esteja você na sua mesa, com um cliente ou fora."
+                    "answer": "Sim. Seus Coworkers rodam em uma máquina na nuvem. A execução de segunda de manhã acontece esteja você na sua mesa, com um cliente ou fora."
                 },
                 "3": {
                     "question": "Ele pode enviar coisas em meu nome sem perguntar?",
@@ -248,7 +248,7 @@
                 },
                 "3": {
                     "question": "Nossos dados são usados para treinar um modelo?",
-                    "answer": "Não. Seu workspace roda em uma máquina própria na Europa, e o que seus Coworkers leem fica nela. Você também pode conectar o plano do Claude ou do ChatGPT que já paga e manter a relação que já tem com o modelo."
+                    "answer": "Não. Seu workspace roda em uma máquina própria, e o que seus Coworkers leem fica nela. Você também pode conectar o plano do Claude ou do ChatGPT que já paga e manter a relação que já tem com o modelo."
                 }
             }
         },
@@ -282,7 +282,7 @@
                 },
                 "2": {
                     "question": "Onde ficam os documentos?",
-                    "answer": "Nos seus próprios drives e ferramentas, que o Coworker lê com o acesso que você der. A máquina dele fica na Europa, e os arquivos ficam dentro do seu workspace."
+                    "answer": "Nos seus próprios drives e ferramentas, que o Coworker lê com o acesso que você der. Ele trabalha na máquina própria do seu workspace, e os arquivos ficam dentro do seu workspace."
                 },
                 "3": {
                     "question": "Podemos definir nossos padrões de cláusulas?",
@@ -320,7 +320,7 @@
                 },
                 "2": {
                     "question": "Como ele lida com os dados dos candidatos?",
-                    "answer": "Ele lê as candidaturas nas ferramentas que você conecta e trabalha em uma máquina na Europa que pertence ao seu workspace. Nada é copiado para um repositório compartilhado."
+                    "answer": "Ele lê as candidaturas nas ferramentas que você conecta e trabalha em uma máquina que pertence ao seu workspace. Nada é copiado para um repositório compartilhado."
                 },
                 "3": {
                     "question": "Ele pode escrever no nosso ATS?",

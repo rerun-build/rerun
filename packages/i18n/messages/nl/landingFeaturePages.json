@@ -883,10 +883,10 @@
         },
         "runs-24-7": {
             "crumb": "24/7 actief",
-            "title": "24/7 actief, op servers in Europa.",
-            "lede": "Je workspace krijgt een eigen machine in de cloud, in Europa. Je Coworkers werken volgens hun planning en op gebeurtenissen, of je laptop nu open is of niet.",
-            "metaTitle": "AI-agents die 24/7 draaien op servers in Europa",
-            "metaDescription": "Elke Rerun-workspace draait op een eigen machine in Europa. Coworkers starten op planningen, webhooks en antwoorden via LinkedIn of WhatsApp, laptop dicht.",
+            "title": "24/7 actief, op een eigen machine.",
+            "lede": "Je workspace krijgt een eigen machine in de cloud. Je Coworkers werken volgens hun planning en op gebeurtenissen, of je laptop nu open is of niet.",
+            "metaTitle": "AI-agents die 24/7 draaien op een eigen machine",
+            "metaDescription": "Elke Rerun-workspace draait op een eigen machine in de cloud. Coworkers starten op planningen, webhooks en antwoorden via LinkedIn of WhatsApp.",
             "caption": "Dezelfde workspace om 7 uur en om 3 uur 's nachts: de run gebeurt hoe dan ook.",
             "plate": {
                 "name": "Uptimebewaker",
@@ -928,8 +928,8 @@
                     "line": "Afgeschermd van elk ander account, met de bestanden, databases, sessies en schermen van je Coworkers."
                 },
                 "europe": {
-                    "title": "Gehost in Europa",
-                    "line": "De machine van je workspace staat in Europa, en daar werken je Coworkers met je data."
+                    "title": "Europa of Noord-Amerika",
+                    "line": "De machine van je workspace staat in een datacenter in Europa of Noord-Amerika, en daar werken je Coworkers met je data."
                 },
                 "schedules": {
                     "title": "Planningen in gewone woorden",
@@ -948,7 +948,7 @@
                 },
                 "2": {
                     "question": "Waar staan de servers?",
-                    "answer": "In Europa. Elke workspace heeft daar een eigen machine, afgeschermd van elk ander account, en daar werken je Coworkers en bewaren ze wat ze tussen runs nodig hebben."
+                    "answer": "In een datacenter in Europa of Noord-Amerika. Elke workspace heeft daar een eigen machine, afgeschermd van elk ander account, en daar werken je Coworkers en bewaren ze wat ze tussen runs nodig hebben."
                 },
                 "3": {
                     "question": "Onthoudt een geplande run de vorige?",
@@ -1135,9 +1135,9 @@
         "security": {
             "crumb": "Beveiliging",
             "title": "Je data, geback-upt en gescheiden gehouden.",
-            "lede": "Elke workspace draait op een eigen machine in Europa, elke nacht geback-upt en versleuteld. Sleutels bereiken het model nooit, uitgaven hebben een schakelaar, en de code is open source.",
+            "lede": "Elke workspace draait op een eigen machine, elke nacht geback-upt en versleuteld. Sleutels bereiken het model nooit, uitgaven hebben een schakelaar, en de code is open source.",
             "metaTitle": "Beveiliging: back-ups, geheimen en open source",
-            "metaDescription": "Rerun maakt elke nacht een versleutelde back-up van elke betaalde workspace in Europa. Geheimen bereiken het model nooit, en de code is AGPL-3.0.",
+            "metaDescription": "Rerun maakt elke nacht een versleutelde back-up van elke betaalde workspace, los van de eigen machine. Geheimen bereiken het model nooit. Code: AGPL-3.0.",
             "caption": "Een afgeschermd formulier: de sleutel gaat naar de machine, de Coworker leert alleen de naam.",
             "plate": {
                 "name": "Salarisadministrateur",
@@ -1146,7 +1146,7 @@
             "steps": {
                 "1": {
                     "title": "Een eigen machine",
-                    "body": "Je workspace draait op een eigen machine in Europa, afgeschermd van elk ander account. Niets gaat over naar een andere workspace."
+                    "body": "Je workspace draait op een eigen machine, afgeschermd van elk ander account. Niets gaat over naar een andere workspace."
                 },
                 "2": {
                     "title": "Afgeschermde sleutels",
@@ -1185,7 +1185,7 @@
             "faq": {
                 "1": {
                     "question": "Waar staan mijn gegevens?",
-                    "answer": "Op de eigen machine van je workspace, in Europa, afgeschermd van elk ander account. Inloggegevens blijven op die machine: de database van Rerun bewaart alleen de naam van elke variabele, nooit de waarde."
+                    "answer": "Op de eigen machine van je workspace, afgeschermd van elk ander account. Inloggegevens blijven op die machine: de database van Rerun bewaart alleen de naam van elke variabele, nooit de waarde."
                 },
                 "2": {
                     "question": "Hoe werken de back-ups?",

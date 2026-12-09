@@ -444,7 +444,7 @@
             },
             "where": {
                 "question": "¿Dónde se ejecutan mis Coworkers exactamente?",
-                "answer": "En su propia máquina en la nube, en Europa, una por workspace y aislada de todos los demás. Siempre está encendida, y sus archivos, su memoria y sus bases de datos se quedan dentro."
+                "answer": "En su propia máquina en la nube, en Europa o Norteamérica, una por workspace y aislada de todos los demás. Siempre está encendida, y sus archivos, su memoria y sus bases de datos se quedan dentro."
             },
             "selfHost": {
                 "question": "¿Puedo alojar Rerun yo mismo?",

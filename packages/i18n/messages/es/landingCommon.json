@@ -36,7 +36,7 @@
                 "description": "Preguntan antes de cualquier cosa importante."
             },
             "runs-24-7": {
-                "label": "Activo 24/7, en Europa",
+                "label": "Activo 24/7, en la nube",
                 "description": "Noches, fines de semana, portátil cerrado: sigue trabajando."
             },
             "second-brain": {
@@ -223,7 +223,7 @@
                 "description": "iPhone, iPad y Android, con widgets."
             },
             "runs-24-7": {
-                "label": "Funciona 24/7, en Europa",
+                "label": "Funciona 24/7, en la nube",
                 "description": "Rutinas y webhooks, aunque tu portátil esté cerrado."
             },
             "human-in-the-loop": {
@@ -236,7 +236,7 @@
             },
             "security": {
                 "label": "Seguridad",
-                "description": "Copias de seguridad cifradas cada noche, servidores en Europa."
+                "description": "Una máquina privada por workspace, copias de seguridad cifradas cada noche."
             },
             "workspaces": {
                 "label": "Workspaces y equipo",
