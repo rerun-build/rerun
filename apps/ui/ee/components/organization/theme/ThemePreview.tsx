@@ -5,9 +5,9 @@ import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { Segmented } from '@/components/ui/segmented'
 import type { PreviewSurface, PreviewTheme } from '@/ee/lib/organizations/console-routes'
 import { ChevronDownIcon, LayoutGridIcon, LockIcon, LogInIcon, MessageSquareIcon, MoonIcon, SquareIcon, SunIcon, SunMoonIcon } from '@/lib/icons'
-import { cn } from '@/lib/utils'
 
 import { addressOf } from '../BrandScreenPreview'
 import { Browser } from '../Browser'
@@ -19,7 +19,7 @@ export type PreviewMode = ThemeMode | 'split'
 const PREVIEW_SURFACES_SHOWN: PreviewSurface[] = ['app', 'components', 'dialog', 'auth']
 const SURFACE_ICON: Record<PreviewSurface, ReactNode> = { app: <MessageSquareIcon />, components: <LayoutGridIcon />, dialog: <SquareIcon />, auth: <LogInIcon /> }
 const SURFACE_PATH: Record<PreviewSurface, string> = { app: '/', components: '/components', dialog: '/invite', auth: '/sign-in' }
-const MODE_ICON: Record<PreviewMode, ReactNode> = { light: <SunIcon />, dark: <MoonIcon />, split: <SunMoonIcon /> }
+const MODE_ICON: Record<PreviewMode, typeof SunIcon> = { light: SunIcon, dark: MoonIcon, split: SunMoonIcon }
 const MODES: PreviewMode[] = ['light', 'dark', 'split']
 const PREVIEW_WIDTH = 1180
 
@@ -53,15 +53,7 @@ function useLabels() {
 
 function ModeIcons({ mode, onMode }: Pick<ThemePreviewProps, 'mode' | 'onMode'>) {
     const { mode: label, t } = useLabels()
-    return (
-        <div role="radiogroup" aria-label={t('previewMode')} className="flex items-center gap-0.5">
-            {MODES.map(value => (
-                <button key={value} type="button" role="radio" aria-checked={mode === value} aria-label={label(value)} title={label(value)} onClick={() => onMode(value)} className={cn('flex size-6 items-center justify-center rounded-md text-muted-foreground transition-colors hover:text-foreground [&_svg]:size-3.5', mode === value && 'bg-accent text-foreground')}>
-                    {MODE_ICON[value]}
-                </button>
-            ))}
-        </div>
-    )
+    return <Segmented variant="compact" label={t('previewMode')} value={mode} onChange={onMode} options={MODES.map(value => ({ value, label: label(value), icon: MODE_ICON[value] }))} />
 }
 
 // The address is the page picker, as a builder's page menu; the mode at the end of the bar.

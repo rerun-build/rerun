@@ -17,6 +17,7 @@ import { Field } from '@/components/ui/field'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { Progress } from '@/components/ui/progress'
+import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { BASE_PLAN_CREDITS, PLAN_CURRENCY, TRIAL_ACTIVE_AGENTS, TRIAL_CREDITS, TRIAL_DAYS, ZERO_QUANTITIES, perMonthCents, planPriceCents, yearlyDiscountPercent, type BillingInterval } from '@/ee/lib/billing/plans'
 import { ArrowLeft, BrainIcon, CheckIcon, ChevronDownIcon, CoinsIcon, CpuIcon, CreditCardIcon, KeyIcon, Loader2Icon, Package, Repeat, TriangleAlertIcon, UserPlus, XIcon, ZapIcon, type LucideIcon } from '@/lib/icons'
@@ -87,28 +88,27 @@ export function Timeline({ steps }: { steps: TimelineStep[] }) {
 export function IntervalToggle({ value, onChange, disabled }: { value: BillingInterval; onChange: (value: BillingInterval) => void; disabled?: boolean }) {
     const t = useTranslations('billing.parts.interval')
     return (
-        <div className="inline-flex w-fit gap-1 rounded-xl bg-muted/60 p-1 ring-1 ring-border">
-            {(['monthly', 'yearly'] as const).map(interval => (
-                <button
-                    key={interval}
-                    type="button"
-                    disabled={disabled}
-                    aria-pressed={value === interval}
-                    onClick={() => onChange(interval)}
-                    className={cn(
-                        'flex h-8 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors disabled:opacity-60',
-                        value === interval ? 'bg-foreground text-background shadow-[var(--relief-solid)]' : 'text-muted-foreground hover:text-foreground',
-                    )}
-                >
-                    {interval === 'monthly' ? t('monthly') : t('yearly')}
-                    {interval === 'yearly' && (
-                        <Badge size="xs" tone="green" className={cn(value === interval && 'dark:[--badge-fg:#047857]!')}>
-                            -{yearlyDiscountPercent()}%
-                        </Badge>
-                    )}
-                </button>
-            ))}
-        </div>
+        <Segmented
+            value={value}
+            onChange={onChange}
+            disabled={disabled}
+            className="w-fit whitespace-nowrap"
+            options={[
+                { value: 'monthly', label: t('monthly') },
+                {
+                    value: 'yearly',
+                    label: t('yearly'),
+                    content: (
+                        <>
+                            {t('yearly')}
+                            <Badge size="xs" tone="green">
+                                -{yearlyDiscountPercent()}%
+                            </Badge>
+                        </>
+                    ),
+                },
+            ]}
+        />
     )
 }
 
