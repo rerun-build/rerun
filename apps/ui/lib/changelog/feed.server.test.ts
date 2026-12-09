@@ -34,6 +34,14 @@ describe('readChangelogFeed', () => {
         expect(audienceFilter(console)).toEqual(['white_label', 'both'])
     })
 
+    it('reads only the announcements, on both sides: an improvement or a fix never shows in the app nor the console', async () => {
+        for (const side of ['app', 'console'] as const) {
+            const fake = db(account())
+            await readChangelogFeed(fake.client, 'user', side)
+            expect(fake.chainsOn('changelog_entries')[0]).toContainEqual(expect.objectContaining({ method: 'eq', args: ['level', 'highlight'] }))
+        }
+    })
+
     it('marks unread what was published after the cursor', async () => {
         const feed = await readChangelogFeed(db(account()).client, 'user', 'console')
         expect(feed.seenAt).toBe(SEEN)

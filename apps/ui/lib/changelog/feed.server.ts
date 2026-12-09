@@ -41,6 +41,7 @@ export const isChangelogFeedSide = (value: unknown): value is ChangelogFeedSide 
 
 export const changelogCursorOf = (side: ChangelogFeedSide) => FEED_SIDES[side].cursor
 
+// Only the announcements: an improvement or a fix is listed on the public page, never pushed in the app.
 // Newest first: the popup only shows what is unread, the menu reopens the latest ones, and one read
 // serves both. The client is a service role one, so RLS filters nothing: an account not yet signed up
 // has nothing to read, and an unpublished entry must not leak.
@@ -54,7 +55,7 @@ export async function readChangelogFeed(supabase: SupabaseClient<Database>, user
         supabase,
         'changelog_entries',
         ['id', 'slug', 'title', 'body_md', 'image_url', 'image_dark_url', 'dialog_image_url', 'dialog_image_dark_url', 'image_alt', 'published_at'] as const,
-        { published_at: { lte: new Date().toISOString() }, audience: audiences },
+        { published_at: { lte: new Date().toISOString() }, audience: audiences, level: 'highlight' },
         { column: 'published_at', ascending: false },
         MAX_ENTRIES,
     )

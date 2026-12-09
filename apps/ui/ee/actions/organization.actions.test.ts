@@ -326,9 +326,22 @@ describe('an invitation to the team', () => {
 })
 
 describe("the console's What's new", () => {
-    const entry = (slug: string, audience: string, published_at: string | null) => ({ id: slug, slug, title: slug, body_md: 'Body.', image_url: null, image_dark_url: null, dialog_image_url: null, dialog_image_dark_url: null, image_alt: null, audience, published_at })
+    const entry = (slug: string, audience: string, published_at: string | null, level = 'highlight') => ({
+        id: slug,
+        slug,
+        title: slug,
+        body_md: 'Body.',
+        image_url: null,
+        image_dark_url: null,
+        dialog_image_url: null,
+        dialog_image_dark_url: null,
+        image_alt: null,
+        audience,
+        level,
+        published_at,
+    })
 
-    it('reads the entries meant for organizations, never the app’s nor a draft, with the console’s own cursor', async () => {
+    it('reads the announcements meant for organizations, never the app’s, a draft nor a fix, with the console’s own cursor', async () => {
         const seen = '2026-12-01T00:00:00.000Z'
         // Read in the app after every entry here: the console keeps its own cursor.
         Object.assign(world.rows('users').find(row => row.id === ADMIN)!, { signed_up_at: seen, changelog_seen_at: '2026-12-10T00:00:00.000Z', organization_changelog_seen_at: seen })
@@ -337,6 +350,7 @@ describe("the console's What's new", () => {
             entry('for-agencies', 'white_label', '2026-12-03T00:00:00.000Z'),
             entry('for-everyone', 'both', '2026-12-02T00:00:00.000Z'),
             entry('a-draft', 'white_label', null),
+            entry('a-fix', 'both', '2026-12-03T12:00:00.000Z', 'fix'),
         )
         signedIn(ADMIN)
 

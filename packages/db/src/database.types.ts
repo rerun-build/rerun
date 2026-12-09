@@ -614,6 +614,7 @@ export type Database = {
           image_alt: string | null
           image_dark_url: string | null
           image_url: string | null
+          level: string
           published_at: string | null
           slug: string
           title: string
@@ -629,6 +630,7 @@ export type Database = {
           image_alt?: string | null
           image_dark_url?: string | null
           image_url?: string | null
+          level?: string
           published_at?: string | null
           slug: string
           title: string
@@ -644,6 +646,7 @@ export type Database = {
           image_alt?: string | null
           image_dark_url?: string | null
           image_url?: string | null
+          level?: string
           published_at?: string | null
           slug?: string
           title?: string

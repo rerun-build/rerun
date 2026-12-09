@@ -22,7 +22,8 @@ export async function getLatestChangelogEntries(): Promise<ChangelogOgEntry[]> {
         supabase,
         'changelog_entries',
         OG_ENTRY_COLUMNS,
-        { published_at: { lte: new Date().toISOString() }, audience: RERUN_SIDE },
+        // The card shows visuals, and only an announcement has one.
+        { published_at: { lte: new Date().toISOString() }, audience: RERUN_SIDE, level: 'highlight' },
         { column: 'published_at', ascending: false },
         OG_ENTRY_COUNT,
     )
