@@ -49,7 +49,7 @@ import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notific
 import { onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
 import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
 import { paidDataAlwaysAllowSchema } from './paid-data.js'
-import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema } from './published.js'
+import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema, publishedPageOpenSchema } from './published.js'
 import { remoteComputerRuleSchema } from './remote-computer.js'
 import { routinesViewSchema, updateRoutineSchema } from './routine.js'
 import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, signInClaimSchema } from './service.js'
@@ -250,6 +250,7 @@ export const mobileApi = {
     getPublishedLink: hubEndpoint({ method: 'GET', path: '/api/v1/published/{slug}', response: publishedLinkReadSchema }),
     makePublishedLinkPublic: hubEndpoint({ method: 'PATCH', path: '/api/v1/published/{slug}', body: makePublishedPublicSchema, response: publishedLinkChangedSchema }),
     dismissPublishedAccessRequest: hubEndpoint({ method: 'DELETE', path: '/api/v1/published/{slug}/access-request', response: 'none' }),
+    openPublishedPage: hubEndpoint({ method: 'GET', path: '/api/v1/published/{slug}/open', response: publishedPageOpenSchema }),
     listMessageFeedback: hubEndpoint({ method: 'GET', path: '/api/v1/conversations/{id}/feedback', query: messageFeedbackQuerySchema, response: messageFeedbackListSchema }),
     rateMessage: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/feedback', body: messageFeedbackRateRequestSchema, response: messageFeedbackRatedSchema }),
     updateMessageFeedback: hubEndpoint({ method: 'PATCH', path: '/api/v1/feedback/{id}', body: messageFeedbackDetailsRequestSchema, response: 'none' }),

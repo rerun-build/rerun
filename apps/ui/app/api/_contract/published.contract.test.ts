@@ -12,10 +12,11 @@ type SessionWorkspace = Awaited<ReturnType<typeof import('@/supabase/session/get
 // A link a coworker published, as the app's chat card reads it again and settles the public link the
 // coworker asked for. The actions of the web run for real; the links themselves are faked.
 const links = vi.hoisted(() => ({ getPublishedInWorkspace: vi.fn(), updatePublishedAccess: vi.fn(), dismissAccessRequest: vi.fn() }))
-const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null }))
+const state = vi.hoisted(() => ({ ctx: null as WorkspaceContext | null, entry: null as unknown }))
 
 vi.mock('@/lib/services/publish', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/services/publish')>()), ...links }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.ctx?.supabase }))
+vi.mock('@/lib/published/gate', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/published/gate')>()), loadPublished: async () => state.entry }))
 vi.mock('@/app/api/_auth/ownership', async importOriginal => ({
     ...(await importOriginal<typeof import('@/app/api/_auth/ownership')>()),
     requireWorkspaceContext: async () => state.ctx,
@@ -107,5 +108,38 @@ describe('a published link, from the chat card of the app', () => {
 
         expect(await expectContract(mobileApi.dismissPublishedAccessRequest, await callRoute(DELETE, mobileApi.dismissPublishedAccessRequest, { params: { slug: SLUG } }))).toBeUndefined()
         expect(links.dismissAccessRequest).toHaveBeenCalledWith(7, SLUG)
+    })
+})
+
+// The page shown live in the app's chat: its web view loads the page's host with a ticket.
+describe('a published page, opened live in the chat of the app', () => {
+    beforeEach(() => {
+        vi.stubEnv('PUBLISH_HOST', 'rerun.site')
+        vi.stubEnv('PUBLISHED_ACCESS_SECRET', 'test-secret')
+        state.entry = { slug: SLUG, workspace_id: 7, access_version: 2 }
+    })
+
+    it('answers the page with a one-minute ticket of the member', async () => {
+        links.getPublishedInWorkspace.mockResolvedValue(file({ kind: 'site' }))
+        const { GET } = await import('@/app/api/v1/published/[slug]/open/route')
+
+        const opened = await expectContract(mobileApi.openPublishedPage, await callRoute(GET, mobileApi.openPublishedPage, { params: { slug: SLUG } }))
+
+        expect(opened).toEqual({ url: expect.stringMatching(/^https:\/\/pricing-launch\.rerun\.site\/__rerun\/auth\?ticket=/) })
+    })
+
+    it('answers no address where pages have no host of their own, so the app shows the card', async () => {
+        vi.stubEnv('PUBLISH_HOST', '')
+        links.getPublishedInWorkspace.mockResolvedValue(file({ kind: 'site' }))
+        const { GET } = await import('@/app/api/v1/published/[slug]/open/route')
+
+        expect(await expectContract(mobileApi.openPublishedPage, await callRoute(GET, mobileApi.openPublishedPage, { params: { slug: SLUG } }))).toEqual({ url: null })
+    })
+
+    it('answers no address once the link is gone or out of reach', async () => {
+        links.getPublishedInWorkspace.mockResolvedValue(null)
+        const { GET } = await import('@/app/api/v1/published/[slug]/open/route')
+
+        expect(await expectContract(mobileApi.openPublishedPage, await callRoute(GET, mobileApi.openPublishedPage, { params: { slug: SLUG } }))).toEqual({ url: null })
     })
 })

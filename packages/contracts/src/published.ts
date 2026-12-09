@@ -29,6 +29,11 @@ export const makePublishedPublicSchema = z.object({ access: z.literal('public') 
 
 export const publishedLinkChangedSchema = z.object({ file: publishedLinkSchema })
 
+// Where the app's chat loads a page live: the page's own host with a one-minute ticket, which it trades
+// for its cookie on the first load. Null once the link was unpublished, is out of the person's reach, or
+// where pages have no host of their own: the link then shows as its card.
+export const publishedPageOpenSchema = z.object({ url: z.string().nullable() })
+
 // A link as a card names it: its host, and its path when it has one.
 export function publishedHostOf(url: string): string {
     try {

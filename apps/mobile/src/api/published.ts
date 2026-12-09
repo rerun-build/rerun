@@ -16,3 +16,9 @@ export async function makePublishedLinkPublic(caller: Caller, slug: string): Pro
 export async function dismissPublishedAccessRequest(caller: Caller, slug: string): Promise<void> {
     await hub(mobileApi.dismissPublishedAccessRequest, { ...caller, params: { slug } })
 }
+
+// Where the thread loads the page live: its host with a one-minute ticket of the person, so a page kept
+// for the workspace opens signed in. Null once the link is gone.
+export async function openPublishedPage(caller: Caller, slug: string): Promise<string | null> {
+    return (await hub(mobileApi.openPublishedPage, { ...caller, params: { slug } })).url
+}
