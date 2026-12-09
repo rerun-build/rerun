@@ -172,6 +172,51 @@ describe('POST /api/mcp/composio/[slug]', () => {
         expect(executeTool).not.toHaveBeenCalled()
     })
 
+    describe('an email sent from a chosen address', () => {
+        const SEND_AS = { sendAs: [{ sendAsEmail: 'hello@sprout.test', isPrimary: true }, { sendAsEmail: 'orders@sprout.test', verificationStatus: 'accepted' }] }
+
+        function sendFrom(from: string) {
+            return { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'GMAIL_SEND_EMAIL', arguments: { recipient_email: 'a@b.c', from_email: from } } }
+        }
+
+        beforeEach(() => {
+            vi.mocked(executeTool).mockImplementation(async tool => (tool === 'GMAIL_LIST_SEND_AS' ? { successful: true, data: SEND_AS, error: null } : { successful: true, data: { id: 'msg-1' }, error: null }))
+        })
+
+        it('sends from a verified alias of the account', async () => {
+            const response = await POST(request(sendFrom('orders@sprout.test')), context())
+
+            expect(await response.json()).toMatchObject({ result: { structuredContent: { id: 'msg-1' } } })
+            expect(executeTool).toHaveBeenCalledWith('GMAIL_LIST_SEND_AS', composioUserId('agent-own'), { user_id: 'me' })
+            expect(executeTool).toHaveBeenCalledWith('GMAIL_SEND_EMAIL', composioUserId('agent-own'), { recipient_email: 'a@b.c', from_email: 'orders@sprout.test' })
+        })
+
+        it('refuses an address the account cannot send as, and sends nothing', async () => {
+            const response = await POST(request(sendFrom('press@sprout.test')), context())
+
+            const body = await response.json()
+            expect(body.result.isError).toBe(true)
+            expect(JSON.parse(body.result.content[0].text).error).toContain('Send from one of: hello@sprout.test, orders@sprout.test.')
+            expect(executeTool).not.toHaveBeenCalledWith('GMAIL_SEND_EMAIL', expect.anything(), expect.anything())
+        })
+
+        it('answers a listing that fails as the send itself would have failed', async () => {
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: 'Rate limit reached' })
+
+            const response = await POST(request(sendFrom('orders@sprout.test')), context())
+
+            expect(JSON.parse((await response.json()).result.content[0].text)).toEqual({ error: 'Rate limit reached' })
+            expect(executeTool).toHaveBeenCalledTimes(1)
+        })
+
+        it('lists nothing for an email sent from the default address', async () => {
+            await POST(request(toolCall('GMAIL_SEND_EMAIL')), context())
+
+            expect(executeTool).toHaveBeenCalledTimes(1)
+            expect(executeTool).toHaveBeenCalledWith('GMAIL_SEND_EMAIL', composioUserId('agent-own'), { to: 'a@b.c' })
+        })
+    })
+
     describe('a Composio account that is not connected', () => {
         const NO_ACCOUNT = 'No connected account found for user local_agent_agent-own and toolkit gmail'
         const conn: EngineConnection = { baseUrl: 'https://box.test', apiKey: 'k' }
@@ -521,6 +566,17 @@ describe('POST /api/mcp/composio/[slug]', () => {
             expect(text).toBe('trip.mp4 is over 25 MB, too large to attach.')
             expect(uploadComposioFile).not.toHaveBeenCalled()
             expect(executeTool).not.toHaveBeenCalled()
+        })
+
+        it('refuses a sender the account cannot send as before reading any attachment', async () => {
+            vi.mocked(executeTool).mockResolvedValue({ successful: true, data: { sendAs: [{ sendAsEmail: 'hello@hotel.test', isPrimary: true }] }, error: null })
+
+            const text = await errorText(await POST(request({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'GMAIL_SEND_EMAIL', arguments: { recipient_email: 'press@hotel.test', from_email: 'press@elsewhere.test', attachment: 'verified-kit/kit.pdf' } } }), context()))
+
+            expect(text).toContain('"press@elsewhere.test" is not a verified')
+            expect(fetchRawFile).not.toHaveBeenCalled()
+            expect(uploadComposioFile).not.toHaveBeenCalled()
+            expect(executeTool).not.toHaveBeenCalledWith('GMAIL_SEND_EMAIL', expect.anything(), expect.anything())
         })
 
         it('refuses the workspace of another coworker without reading it', async () => {

@@ -15,7 +15,7 @@ export function senderName(name: string): string {
     return [...safe].slice(0, NAME_MAX_LENGTH).join('').trim()
 }
 
-function addressOf(from: string): string {
+export function addressOf(from: string): string {
     return from.match(/<([^<>]+)>\s*$/)?.[1] ?? from
 }
 

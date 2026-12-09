@@ -7,6 +7,7 @@ import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWork
 import { ComposioApiError, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile } from '@/lib/composio/client'
 import { missingRequestedScopes } from '@/lib/composio/connected-account'
 import { boxFileLocations, resolveFileArgs, withFilePaths, type BoxFileLocation, type ComposioFile } from '@/lib/composio/files'
+import { GMAIL_LIST_SEND_AS, requestedGmailSender, unverifiedSenderMessage } from '@/lib/composio/gmail-sender'
 import { fetchRawFile } from '@/lib/engine/client'
 import { readRegistry, upsertRegistryEntry } from '@/lib/services/registry'
 import { getVaultItem, patchVaultItem } from '@/lib/engine/vault-client'
@@ -284,28 +285,38 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         else if (agent) userId = composioUserId(agent.id, instanceId)
         else return rpcError(id, -32603, 'This coworker does not hold that Vault entry')
 
-        let toolArgs: Record<string, unknown>
-        try {
-            const fileRequest = { workspaceId: engine.workspaceId, engineAgentId, toolkit, tool: name }
-            toolArgs = await resolveFileArgs(await originalToolSchema(toolkit, name), args, path => uploadBoxFile(fileRequest, path))
-        } catch (err) {
-            if (err instanceof FileRefusal) return toolError(id, err.message)
-            console.error(`[composio:${slug}] tools/call ${name}: file upload failed:`, err instanceof Error ? err.message : err)
-            return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
+        const missingPermission = { workspaceId: engine.workspaceId, isSandbox: engine.isSandbox, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, authConfigId, vaultItem }
+        const failure = async (message: string): Promise<Response> => {
+            if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
+            if (isNotConnectedError(message)) {
+                if (vaultItem) return vaultNotConnected(id, engine, vaultItem, slug, manifest.name)
+                return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
+            }
+            return toolError(id, message)
         }
 
-        const missingPermission = { workspaceId: engine.workspaceId, isSandbox: engine.isSandbox, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, authConfigId, vaultItem }
         try {
-            const out = await executeTool(name, userId, toolArgs)
-            if (!out.successful) {
-                const message = out.error ?? 'Tool failed'
-                if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
-                if (isNotConnectedError(message)) {
-                    if (vaultItem) return vaultNotConnected(id, engine, vaultItem, slug, manifest.name)
-                    return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
-                }
-                return toolError(id, message)
+            // Checked before any attachment is uploaded, since a refused sender sends nothing.
+            const sender = requestedGmailSender(name, args)
+            if (sender) {
+                const listing = await executeTool(GMAIL_LIST_SEND_AS, userId, { user_id: args.user_id ?? 'me' })
+                if (!listing.successful) return failure(listing.error ?? 'Tool failed')
+                const refusal = unverifiedSenderMessage(listing.data, sender)
+                if (refusal) return toolError(id, refusal)
             }
+
+            let toolArgs: Record<string, unknown>
+            try {
+                const fileRequest = { workspaceId: engine.workspaceId, engineAgentId, toolkit, tool: name }
+                toolArgs = await resolveFileArgs(await originalToolSchema(toolkit, name), args, path => uploadBoxFile(fileRequest, path))
+            } catch (err) {
+                if (err instanceof FileRefusal) return toolError(id, err.message)
+                console.error(`[composio:${slug}] tools/call ${name}: file upload failed:`, err instanceof Error ? err.message : err)
+                return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
+            }
+
+            const out = await executeTool(name, userId, toolArgs)
+            if (!out.successful) return failure(out.error ?? 'Tool failed')
             return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(out.data) }], structuredContent: out.data })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Tool failed'

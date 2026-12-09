@@ -84,6 +84,16 @@ describe('the whole catalog', () => {
         expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
     })
 
+    it('lets a coworker list the Gmail sending addresses, never change one', () => {
+        const gmail = catalog.find(manifest => manifest.slug === 'gmail')
+        const allowedTools = gmail?.authMethods[0].composio?.allowedTools ?? []
+        expect(allowedTools).toEqual(expect.arrayContaining(['GMAIL_LIST_SEND_AS', 'GMAIL_SEND_EMAIL', 'GMAIL_CREATE_EMAIL_DRAFT']))
+        expect(allowedTools.filter(tool => tool.includes('SEND_AS') && tool !== 'GMAIL_LIST_SEND_AS')).toEqual([])
+        const namedTools = gmail?.skills.flatMap(skill => skill.body.match(/GMAIL_[A-Z_]+/g) ?? []) ?? []
+        expect(namedTools).toContain('GMAIL_LIST_SEND_AS')
+        expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
+    })
+
     it('lets a coworker add and fix the subtitle tracks of a YouTube video, never delete one', () => {
         const youtube = catalog.find(manifest => manifest.slug === 'youtube')
         const allowedTools = youtube?.authMethods[0].composio?.allowedTools ?? []
