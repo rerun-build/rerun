@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "新しいコワーカー",
-        "openChat": "チャットを開く",
         "rename": "名前を変更",
-        "settings": "設定",
         "share": "共有",
         "duplicate": "複製",
         "saveAsTemplate": "テンプレートとして保存",

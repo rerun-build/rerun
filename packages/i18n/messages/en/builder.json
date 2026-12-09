@@ -29,9 +29,7 @@
     },
     "contextMenu": {
         "newCoworker": "New coworker",
-        "openChat": "Open chat",
         "rename": "Rename",
-        "settings": "Settings",
         "share": "Share",
         "duplicate": "Duplicate",
         "saveAsTemplate": "Save as template",

@@ -1,12 +1,15 @@
 import type { AgentFocusTab, InteractionMode } from '@/lib/board/types'
 import type { BoardSlice } from './shared'
 
+// What a coworker's menu on the board asks its panel to show: a new conversation, or its card.
+type AgentSurface = 'newThread' | 'card'
+
 // What the board points at: the coworker or the Box selected, the tab or the item a panel must open
 // on, and where the camera goes.
 export type AgentFocusSlice = {
     mode: InteractionMode
     selectedAgentId: string | null
-    agentFocusRequest: { agentId: string; tab: AgentFocusTab } | null
+    agentFocusRequest: { agentId: string; tab: AgentFocusTab } | { agentId: string; surface: AgentSurface } | null
     agentFileFocus: { agentId: string; path: string } | null
     agentDataFocus: { agentId: string; table: string; view?: string } | null
     agentSkillFocus: { agentId: string; slug: string } | null
@@ -32,8 +35,8 @@ export type AgentFocusSlice = {
     clearAgentScheduleFocus: () => void
     openAgentTrigger: (agentId: string, slug: string) => void
     clearAgentTriggerFocus: () => void
-    openAgentSettings: (id: string) => void
     openAgentTab: (id: string, tab: AgentFocusTab) => void
+    openAgentSurface: (id: string, surface: AgentSurface) => void
     selectAgentWhenReady: (id: string) => void
     clearAgentFocus: () => void
     selectSpace: (id: string | null) => void
@@ -81,12 +84,12 @@ export const createAgentFocusSlice: BoardSlice<AgentFocusSlice> = (set, get) => 
         get().openAgentTab(id, 'chat')
     },
 
-    openAgentSettings: id => {
-        get().openAgentTab(id, 'settings')
-    },
-
     openAgentTab: (id, tab) => {
         set({ selectedAgentId: id, selectedSpaceId: null, agentFocusRequest: { agentId: id, tab }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentTriggerFocus: null })
+    },
+
+    openAgentSurface: (id, surface) => {
+        set({ selectedAgentId: id, selectedSpaceId: null, agentFocusRequest: { agentId: id, surface }, agentFileFocus: null, agentDataFocus: null, agentSkillFocus: null, agentScheduleFocus: null, agentTriggerFocus: null })
     },
 
     // File links in chat address the engine's absolute filesystem. The renderer strips that

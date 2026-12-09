@@ -52,7 +52,6 @@
     "tile": {
         "more": "More for {name}",
         "newConversation": "New conversation",
-        "allConversations": "All conversations",
         "card": "Coworker card",
         "pin": "Pin to top",
         "unpin": "Unpin",

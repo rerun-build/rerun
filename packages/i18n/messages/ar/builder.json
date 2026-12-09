@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "زميل جديد",
-        "openChat": "فتح المحادثة",
         "rename": "إعادة تسمية",
-        "settings": "الإعدادات",
         "share": "مشاركة",
         "duplicate": "تكرار",
         "saveAsTemplate": "حفظ كقالب",

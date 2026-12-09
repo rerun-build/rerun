@@ -12,7 +12,7 @@ type BoardState = {
     selectedAgentId: string | null
     selectAgent: (id: string | null) => void
     sessions: { id: string; agentId: string; status: string }[]
-    agentFocusRequest: null
+    agentFocusRequest: { agentId: string; surface: 'newThread' | 'card' } | null
     clearAgentFocus: () => void
     agentFileFocus: { agentId: string; path: string } | null
     agentDataFocus: null
@@ -155,6 +155,20 @@ describe('AgentPanel, a screen opened from the card', () => {
         expect(container.querySelector('[data-card]')).toBeNull()
         expect(container.querySelector('button[aria-label="Coworker card"]')).toBeNull()
         expect(find('[data-chat="a1"]').parentElement?.className).toBe('hidden')
+    })
+
+    // RER-918: on the board the screen covers the thread, so a new conversation from the menu folds it.
+    it('folds the screen for a new conversation asked from the coworker menu', async () => {
+        await mount()
+        await click('Coworker card')
+        await click('Apps')
+        await vi.waitFor(() => expect(underneath().scrim).toBeNull(), { timeout: 3000 })
+
+        mocks.board.agentFocusRequest = { agentId: 'a1', surface: 'newThread' }
+        await mount()
+
+        await vi.waitFor(() => expect(query('[data-screen]')).toBeNull(), { timeout: 3000 })
+        expect(painted(find('[data-chat="a1"]'))).toBe(true)
     })
 })
 

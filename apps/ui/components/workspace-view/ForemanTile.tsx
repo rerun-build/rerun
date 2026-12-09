@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 
 import { Orb } from '@/components/foreman/Orb'
 import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
-import { CoworkerTile, type CoworkerTileActions } from '@/components/workspace-view/CoworkerTile'
+import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
+import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
@@ -72,7 +73,7 @@ export function useForemanThreadsStatus(rowId: string | null): AgentStatus {
     return status
 }
 
-const ACTIONS: CoworkerTileActions = {
+const ACTIONS: CoworkerMenuActions = {
     onNewConversation: () => {
         const store = useForemanStore.getState()
         store.openInCenter()

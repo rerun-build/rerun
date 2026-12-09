@@ -47,3 +47,16 @@ describe('opening a webhook of a coworker', () => {
         expect(state().agentTriggerFocus).toBeNull()
     })
 })
+
+describe('opening a surface of a coworker from its menu', () => {
+    it('selects the coworker and asks its panel for a new conversation or its card, clearing any link', () => {
+        const state = focusSlice()
+        state().openAgentTrigger('agent-1', 'hook')
+        state().openAgentSurface('agent-2', 'newThread')
+        expect(state().selectedAgentId).toBe('agent-2')
+        expect(state().agentFocusRequest).toEqual({ agentId: 'agent-2', surface: 'newThread' })
+        expect(state().agentTriggerFocus).toBeNull()
+        state().openAgentSurface('agent-2', 'card')
+        expect(state().agentFocusRequest).toEqual({ agentId: 'agent-2', surface: 'card' })
+    })
+})

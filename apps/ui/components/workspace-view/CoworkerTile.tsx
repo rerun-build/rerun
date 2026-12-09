@@ -1,43 +1,21 @@
 'use client'
 
 import { formatNumber, shortRelativeTime } from '@rerun/i18n/format'
-import { agentKindPolicy, coworkerLine } from '@rerun/contracts'
+import { coworkerLine } from '@rerun/contracts'
 import { useCoworkerPortraits } from '@rerun/ui/inbox'
 import { AgentBuddy, type BuddyMood } from '@rerun/ui/iso-grid'
 import { StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
+import { CONTEXT_KIT, CoworkerMenuItems, DROPDOWN_KIT, type CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { Button } from '@/components/ui/button'
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { useCanManageAgent, useManageableSpaceIds } from '@/hooks/useBoxAccess'
-import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import type { IsoAgent } from '@/lib/board/types'
-import { ArrowRightIcon, CheckCheckIcon, CopyPlusIcon, EllipsisIcon, Library, MessageCircle, MessageCircleQuestionIcon, PanelRightIcon, PlusIcon, StarIcon, Trash2Icon, TriangleAlertIcon } from '@/lib/icons'
+import { EllipsisIcon, MessageCircleQuestionIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { useBoardStore } from '@/stores/board.store'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
-
-// What the tile's menus offer. The phone's list, where the chat and the card are the panel's, leaves
-// the first three out.
-export type CoworkerTileActions = {
-    onNewConversation?: () => void
-    onAllConversations?: () => void
-    onOpenCard?: () => void
-    // Absent for a coworker whose kind is never copied, moved between Boxes or deleted.
-    onDuplicate?: () => void
-    // Only for the team of the organization that runs the workspace.
-    onSaveAsTemplate?: () => void
-    onMoveToBox?: (spaceId: string) => void
-    onDelete?: () => void
-    // On the phone's list, where a coworker is pinned to the top.
-    pin?: { pinned: boolean; onToggle: () => void }
-    // Puts its conversations in error aside, offered while it shows one.
-    onClearError?: () => void
-}
 
 type CoworkerTileProps = {
     agent: IsoAgent
@@ -50,7 +28,7 @@ type CoworkerTileProps = {
     // How many runs finished unopened.
     unseenCount?: number
     onOpen: () => void
-    actions: CoworkerTileActions
+    actions: CoworkerMenuActions
     // `large`: the phone's list, at the sizes of the iOS and Android app.
     size?: 'compact' | 'large'
     // Who it is, when its kind is not drawn as a buddy (the Chief of Staff's orb), at the tile's size.
@@ -148,122 +126,12 @@ function AvatarMark({ state, count, locale }: { state: TileState; count: number;
     return null
 }
 
-// The same items in the right-click menu and in the "…" one, each from its own kit.
-type MenuKit = {
-    Item: typeof DropdownMenuItem | typeof ContextMenuItem
-    Separator: typeof DropdownMenuSeparator | typeof ContextMenuSeparator
-    Sub: typeof DropdownMenuSub | typeof ContextMenuSub
-    SubTrigger: typeof DropdownMenuSubTrigger | typeof ContextMenuSubTrigger
-    SubContent: typeof DropdownMenuSubContent | typeof ContextMenuSubContent
-}
-
-const DROPDOWN_KIT: MenuKit = { Item: DropdownMenuItem, Separator: DropdownMenuSeparator, Sub: DropdownMenuSub, SubTrigger: DropdownMenuSubTrigger, SubContent: DropdownMenuSubContent }
-const CONTEXT_KIT: MenuKit = { Item: ContextMenuItem, Separator: ContextMenuSeparator, Sub: ContextMenuSub, SubTrigger: ContextMenuSubTrigger, SubContent: ContextMenuSubContent }
-
-function TileItems({ agent, actions, kit: { Item, Separator, Sub, SubTrigger, SubContent } }: { agent: IsoAgent; actions: CoworkerTileActions; kit: MenuKit }) {
-    const t = useTranslations('workspaceView.tile')
-    const tMenu = useTranslations('builder.contextMenu')
-    const canManage = useCanManageAgent(agent.id)
-    const manageReason = useBoxManageReason()
-    const spaces = useBoardStore(s => s.spaces)
-    const manageable = useManageableSpaceIds()
-    const otherBoxes = spaces.filter(space => space.id !== agent.spaceId && manageable.has(space.id))
-    const reason = canManage ? undefined : manageReason
-    const policy = agentKindPolicy(agent.kind ?? 'coworker')
-    const createCoworkers = useWorkspaceFeature('createCoworkers')
-    const duplicable = policy.duplicable && createCoworkers && !!actions.onDuplicate
-    const onMoveToBox = policy.onBoard ? actions.onMoveToBox : undefined
-    const movable = !!onMoveToBox
-    const deletable = policy.deletable && createCoworkers && !!actions.onDelete
-    return (
-        <>
-            {actions.onNewConversation && (
-                <Item onSelect={actions.onNewConversation} className="gap-2 whitespace-nowrap">
-                    <PlusIcon className="size-4" />
-                    {t('newConversation')}
-                </Item>
-            )}
-            {actions.onAllConversations && (
-                <Item onSelect={actions.onAllConversations} className="gap-2 whitespace-nowrap">
-                    <MessageCircle className="size-4" />
-                    {t('allConversations')}
-                </Item>
-            )}
-            {actions.onOpenCard && (
-                <Item onSelect={actions.onOpenCard} className="gap-2 whitespace-nowrap">
-                    <PanelRightIcon className="size-4" />
-                    {t('card')}
-                </Item>
-            )}
-            {actions.onClearError && agent.status === 'error' && !agent.disabledAt && (
-                <Item onSelect={actions.onClearError} className="gap-2 whitespace-nowrap">
-                    <CheckCheckIcon className="size-4" />
-                    {t('clearError')}
-                </Item>
-            )}
-            {actions.pin && (
-                <Item onSelect={actions.pin.onToggle} className="gap-2 whitespace-nowrap">
-                    <StarIcon className="size-4" />
-                    {actions.pin.pinned ? t('unpin') : t('pin')}
-                </Item>
-            )}
-            {(duplicable || movable || actions.onSaveAsTemplate) && <Separator />}
-            {duplicable && (
-                <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                    <Item disabled={!canManage} onSelect={actions.onDuplicate} className="w-full gap-2 whitespace-nowrap">
-                        <CopyPlusIcon className="size-4" />
-                        {tMenu('duplicate')}
-                    </Item>
-                </TooltipDisabledReason>
-            )}
-            {actions.onSaveAsTemplate && (
-                <Item onSelect={actions.onSaveAsTemplate} className="w-full gap-2 whitespace-nowrap">
-                    <Library className="size-4" />
-                    {tMenu('saveAsTemplate')}
-                </Item>
-            )}
-            {movable && (
-                <Sub>
-                    <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                        <SubTrigger disabled={!canManage} className="w-full gap-2 whitespace-nowrap">
-                            <ArrowRightIcon className="size-4" />
-                            {tMenu('moveToBox')}
-                        </SubTrigger>
-                    </TooltipDisabledReason>
-                    <SubContent>
-                        {otherBoxes.length === 0 ? (
-                            <Item disabled>{tMenu('noOtherBox')}</Item>
-                        ) : (
-                            otherBoxes.map(space => (
-                                <Item key={space.id} className="max-w-56 truncate" onSelect={() => onMoveToBox(space.id)}>
-                                    {space.name?.trim() || tMenu('untitledBox')}
-                                </Item>
-                            ))
-                        )}
-                    </SubContent>
-                </Sub>
-            )}
-            {deletable && (
-                <>
-                    <Separator />
-                    <TooltipDisabledReason reason={reason} side="right" className="flex w-full">
-                        <Item variant="destructive" disabled={!canManage} onSelect={actions.onDelete} className="w-full gap-2 whitespace-nowrap">
-                            <Trash2Icon className="size-4" />
-                            {tMenu('delete')}
-                        </Item>
-                    </TooltipDisabledReason>
-                </>
-            )}
-        </>
-    )
-}
-
-function TileMenu({ agent, actions, children }: { agent: IsoAgent; actions: CoworkerTileActions; children: ReactNode }) {
+function TileMenu({ agent, actions, children }: { agent: IsoAgent; actions: CoworkerMenuActions; children: ReactNode }) {
     return (
         <ContextMenu>
             <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
             <ContextMenuContent>
-                <TileItems agent={agent} actions={actions} kit={CONTEXT_KIT} />
+                <CoworkerMenuItems agent={agent} actions={actions} kit={CONTEXT_KIT} />
             </ContextMenuContent>
         </ContextMenu>
     )
@@ -271,7 +139,7 @@ function TileMenu({ agent, actions, children }: { agent: IsoAgent; actions: Cowo
 
 // Where the time sits, on hover or focus: the same actions as a right click, for a mouse that does not
 // know about it and for a touch screen, where it is always there.
-function TileMoreMenu({ agent, actions, large }: { agent: IsoAgent; actions: CoworkerTileActions; large: boolean }) {
+function TileMoreMenu({ agent, actions, large }: { agent: IsoAgent; actions: CoworkerMenuActions; large: boolean }) {
     const t = useTranslations('workspaceView.tile')
     return (
         <DropdownMenu>
@@ -286,7 +154,7 @@ function TileMoreMenu({ agent, actions, large }: { agent: IsoAgent; actions: Cow
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" side="right" className="w-auto">
-                <TileItems agent={agent} actions={actions} kit={DROPDOWN_KIT} />
+                <CoworkerMenuItems agent={agent} actions={actions} kit={DROPDOWN_KIT} />
             </DropdownMenuContent>
         </DropdownMenu>
     )

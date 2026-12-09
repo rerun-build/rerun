@@ -16,7 +16,6 @@
     "tile": {
         "more": "Mais para {name}",
         "newConversation": "Nova conversa",
-        "allConversations": "Todas as conversas",
         "card": "Ficha do coworker",
         "pin": "Fixar no topo",
         "unpin": "Desafixar",

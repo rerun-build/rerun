@@ -12,7 +12,8 @@ import { useMemo } from 'react'
 import { PromptInput, PromptInputButton, PromptInputFooter, PromptInputSubmit, PromptInputTextarea } from '@/components/ai-elements/prompt-input'
 import { MessageView } from '@/components/chat/MessageView'
 import { Progress } from '@/components/ui/progress'
-import { CoworkerTile, type CoworkerTileActions } from '@/components/workspace-view/CoworkerTile'
+import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
+import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import type { IsoAgent } from '@/lib/board/types'
 import { ChevronDownIcon, InboxIcon, PaperclipIcon, SearchIcon } from '@/lib/icons'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
@@ -22,7 +23,7 @@ import { SquareLogo } from '../SquareLogo'
 const noop = () => {}
 const MINUTE_MS = 60_000
 const CREDIT_LEFT = 1240
-const ACTIONS: CoworkerTileActions = { onNewConversation: noop, onAllConversations: noop, onOpenCard: noop }
+const ACTIONS: CoworkerMenuActions = { onNewConversation: noop, onOpenCard: noop }
 
 const agentOf = (id: string, name: string, status: IsoAgent['status'] = 'idle'): IsoAgent => ({ id, name, handle: null, description: null, templateId: null, status, position: { col: 0, row: 0 }, workspaceId: 1, spaceId: 'preview', disabledAt: null, disabledReason: null })
 const previewOf = (minutes: number, text: string): CoworkerPreview => ({ sessionId: text, title: text, status: 'idle', updatedAt: new Date(Date.now() - minutes * MINUTE_MS).toISOString(), lastMessage: { text, from: 'agent', authorId: null } })

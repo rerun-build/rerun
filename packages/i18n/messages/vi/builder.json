@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "Coworker mới",
-        "openChat": "Mở chat",
         "rename": "Đổi tên",
-        "settings": "Cài đặt",
         "share": "Chia sẻ",
         "duplicate": "Nhân bản",
         "saveAsTemplate": "Lưu làm mẫu",

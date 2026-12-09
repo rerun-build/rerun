@@ -3,9 +3,10 @@
 import { useTranslations } from 'next-intl'
 import type { CSSProperties, HTMLAttributes, ReactNode, Ref } from 'react'
 
+import { CONTEXT_KIT, DROPDOWN_KIT, type MenuKit } from '@/components/agent/CoworkerMenuItems'
 import { Button } from '@/components/ui/button'
-import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { useCanManageSpace } from '@/hooks/useBoxAccess'
@@ -80,14 +81,6 @@ export function SidebarBoxSection({ box, members, collapsed, onToggle, onDialog,
         </section>
     )
 }
-
-type MenuKit = {
-    Item: typeof DropdownMenuItem | typeof ContextMenuItem
-    Separator: typeof DropdownMenuSeparator | typeof ContextMenuSeparator
-}
-
-const DROPDOWN_KIT: MenuKit = { Item: DropdownMenuItem, Separator: DropdownMenuSeparator }
-const CONTEXT_KIT: MenuKit = { Item: ContextMenuItem, Separator: ContextMenuSeparator }
 
 // The Box's menu on the board, in the list: rename, who can access it, delete.
 function BoxItems({ boxId, onDialog, kit: { Item, Separator } }: { boxId: string; onDialog: (kind: BoxDialogKind) => void; kit: MenuKit }) {

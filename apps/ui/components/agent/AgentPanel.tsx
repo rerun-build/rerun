@@ -57,7 +57,14 @@ export function AgentPanel() {
     useEffect(() => {
         setSurface(null)
     }, [selectedAgentId])
-    const { setViewTab, displayedTab } = useAgentSheetView(request => setSurface(request.kind === 'chats' ? { kind: 'chats', filter: request.filter } : null))
+    const [newThreadFor, setNewThreadFor] = useState<string | null>(null)
+    const { setViewTab, displayedTab } = useAgentSheetView(request => {
+        setSurface(request.kind === 'chats' ? { kind: 'chats', filter: request.filter } : request.kind === 'card' ? { kind: 'card' } : null)
+        if (request.kind === 'newThread') {
+            setViewTab(null)
+            setNewThreadFor(useBoardStore.getState().selectedAgentId)
+        }
+    })
     const [grownFrom, setGrownFrom] = useState<CardOrigin | null>(null)
     const openedAgentIds = useOpenedAgents()
     const [pendingOpenSession, setPendingOpenSession] = useState<{ sessionId: string; title: string; runId: string | null } | null>(null)
@@ -155,6 +162,8 @@ export function AgentPanel() {
                         onOpenSessionConsumed={() => setPendingOpenSession(null)}
                         chats={selectedAgentId === id && shownSurface?.kind === 'chats' ? shownSurface.filter : null}
                         onCloseChats={() => setSurface(null)}
+                        newThreadRequest={selectedAgentId === id && newThreadFor === id}
+                        onNewThreadConsumed={() => setNewThreadFor(null)}
                     />
                 </div>
             ))}

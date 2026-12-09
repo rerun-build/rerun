@@ -6,7 +6,7 @@ import { AgentBuddy, buddyMoodOfStatus } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
-import { DeleteAgentDialog } from '@/components/dialogs/DeleteAgentDialog'
+import { useCoworkerMenu, type CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { BoardCornerActions } from '@/components/layout/BoardCornerActions'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
@@ -15,9 +15,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Segmented } from '@/components/ui/segmented'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { CoworkerTile, type CoworkerTileActions } from '@/components/workspace-view/CoworkerTile'
+import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
-import { useBoxViewer } from '@/hooks/useBoxAccess'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { IsoAgent } from '@/lib/board/types'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
@@ -52,13 +51,12 @@ export function SimplePhoneHome() {
     const unseenRuns = useUnseenRunsStore(s => s.runs)
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
     const covered = useBoardCoverStore(s => s.covers > 0)
-    const viewer = useBoxViewer()
     const { needsMachineReason } = useWorkspaceAccess()
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const [pins, setPins] = useState<string[]>([])
     const [grouping, setGrouping] = useState<ListGrouping>('recent')
     const [collapsed, setCollapsed] = useState<string[]>([])
-    const [deleteAgentId, setDeleteAgentId] = useState<string | null>(null)
+    const menu = useCoworkerMenu()
 
     useEffect(() => {
         if (!workspaceId) return
@@ -85,14 +83,11 @@ export function SimplePhoneHome() {
     }
 
     const open = (agentId: string) => useBoardStore.getState().openAgentChat(agentId)
-    const actionsFor = (agentId: string): CoworkerTileActions => ({
-        onDuplicate: () => {
-            const agent = useBoardStore.getState().agents.find(a => a.id === agentId)
-            if (agent) useBoardStore.getState().requestCreation({ kind: 'duplicate', agentId, agentName: agent.name, spaceId: agent.spaceId }, viewer)
-        },
-        onMoveToBox: spaceId => useBoardStore.getState().moveAgentToBox(agentId, spaceId, viewer),
-        onDelete: () => setDeleteAgentId(agentId),
-        onClearError: () => useBoardStore.getState().clearAgentErrors(agentId),
+    // The chat and the card are the panel's here.
+    const actionsFor = (agentId: string): CoworkerMenuActions => ({
+        ...menu.actionsFor(agentId),
+        onNewConversation: undefined,
+        onOpenCard: undefined,
         pin: { pinned: pins.includes(agentId), onToggle: () => changePins(togglePin(pins, agentId)) },
     })
 
@@ -189,16 +184,7 @@ export function SimplePhoneHome() {
             <Button variant="outline" size="icon" aria-label={t('list.search')} onClick={openControlCenter} className="absolute end-4 bottom-[calc(1rem+var(--chrome-bottom-inset))] z-40 size-11 rounded-full bg-background/80 backdrop-blur-xl">
                 <SearchIcon className="size-5" />
             </Button>
-            {deleteAgentId && (
-                <DeleteAgentDialog
-                    agentId={deleteAgentId}
-                    agentName={agents.find(a => a.id === deleteAgentId)?.name}
-                    open
-                    onOpenChange={open => {
-                        if (!open) setDeleteAgentId(null)
-                    }}
-                />
-            )}
+            {menu.dialogs}
         </div>
     )
 }

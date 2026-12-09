@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "Neuer Coworker",
-        "openChat": "Chat öffnen",
         "rename": "Umbenennen",
-        "settings": "Einstellungen",
         "share": "Teilen",
         "duplicate": "Duplizieren",
         "saveAsTemplate": "Als Vorlage speichern",

@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "עמית חדש",
-        "openChat": "לפתוח צ'אט",
         "rename": "לשנות שם",
-        "settings": "הגדרות",
         "share": "לשתף",
         "duplicate": "לשכפל",
         "saveAsTemplate": "לשמור כתבנית",

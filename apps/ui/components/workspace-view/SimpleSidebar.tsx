@@ -18,7 +18,8 @@ import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
 import { BoxAccessDialog } from '@/components/dialogs/BoxAccessDialog'
 import { DeleteSpaceDialog } from '@/components/dialogs/DeleteSpaceDialog'
 import { RenameBoxDialog } from '@/components/dialogs/RenameBoxDialog'
-import { CoworkerTile, type CoworkerTileActions } from '@/components/workspace-view/CoworkerTile'
+import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
+import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { SidebarBoxList } from '@/components/workspace-view/SidebarBoxList'
 import type { BoxDialogKind } from '@/components/workspace-view/SidebarBoxSection'
@@ -44,7 +45,7 @@ const SIDEBAR_ROW = 'flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm 
 
 type SimpleSidebarProps = {
     onOpenCoworker: (agentId: string) => void
-    actionsFor: (agentId: string) => CoworkerTileActions
+    actionsFor: (agentId: string) => CoworkerMenuActions
 }
 
 /**

@@ -16,7 +16,6 @@
     "tile": {
         "more": "{name} 的更多操作",
         "newConversation": "新对话",
-        "allConversations": "所有对话",
         "card": "同事卡片",
         "pin": "置顶",
         "unpin": "取消置顶",

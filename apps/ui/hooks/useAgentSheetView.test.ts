@@ -7,7 +7,7 @@ import type { AgentSheetRequest } from '@/hooks/useAgentSheetView'
 
 type BoardState = {
     selectedAgentId: string | null
-    agentFocusRequest: { agentId: string; tab: string } | null
+    agentFocusRequest: { agentId: string; tab: string } | { agentId: string; surface: string } | null
     clearAgentFocus: () => void
     agentFileFocus: { agentId: string; path: string } | null
     agentDataFocus: { agentId: string; table: string } | null
@@ -63,6 +63,17 @@ describe('useAgentSheetView', () => {
         await render({ agentFocusRequest: { agentId: 'a', tab: 'chat' } })
         expect(requests).toEqual([{ kind: 'chats', filter: 'needs' }, { kind: 'thread' }])
         expect(shown).toBeNull()
+    })
+
+    // RER-918: the coworker menu on the board asks its panel for a new conversation or its card.
+    it('hands a new conversation to the frame with the screen as it was, and the card on no screen', async () => {
+        await render({ agentFocusRequest: { agentId: 'a', tab: 'skills' } })
+        await render({ agentFocusRequest: { agentId: 'a', surface: 'newThread' } })
+        expect(shown).toBe('skills')
+        await render({ agentFocusRequest: { agentId: 'a', surface: 'card' } })
+        expect(shown).toBeNull()
+        expect(requests).toEqual([{ kind: 'screen' }, { kind: 'newThread' }, { kind: 'card' }])
+        expect(mocks.board.agentFocusRequest).toBeNull()
     })
 
     it('opens Files on the very render a file link lands, and keeps it once the link is read', async () => {

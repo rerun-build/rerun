@@ -42,6 +42,8 @@ import { useMentionsSync } from '@/hooks/useMentionsSync'
 import { useAppBootStore } from '@/stores/app-boot.store'
 import { settleLifetimeMachineCheckoutAction } from '@/ee/actions/billing.actions'
 import { MACHINE_CHECKOUT_PARAM } from '@/ee/lib/billing/lifetime-addons'
+import { SaveAsTemplateDialog, useCanSaveAsTemplate } from '@/ee/components/templates/SaveAsTemplate'
+import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useAgentsRealtime } from '@/supabase/useAgentsRealtime'
@@ -53,6 +55,17 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { useEffect, useRef } from 'react'
 
 const MACHINE_CHECKOUT: MachineCheckout = { param: MACHINE_CHECKOUT_PARAM, settle: settleLifetimeMachineCheckoutAction }
+
+// The coworker menu of every view offers « Save as template » through the store, without reaching ee/.
+function SaveAsTemplateHost() {
+    const canSaveAsTemplate = useCanSaveAsTemplate()
+    const templateAgentId = useBuilderDialogsStore(s => s.templateAgentId)
+    const closeSaveAsTemplate = useBuilderDialogsStore(s => s.closeSaveAsTemplate)
+    useEffect(() => {
+        useBuilderDialogsStore.getState().setCanSaveAsTemplate(canSaveAsTemplate)
+    }, [canSaveAsTemplate])
+    return <SaveAsTemplateDialog agentId={templateAgentId} onClose={closeSaveAsTemplate} />
+}
 
 export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: { initialSpaces?: SpacePublic[]; initialWorkspaceId?: number | null }) {
     const { user, workspace, loading, phoneStep } = useSession()
@@ -187,6 +200,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
             <ChangelogDialog />
             <ControlCenter />
             <WorkspaceDialogs />
+            <SaveAsTemplateHost />
             {hydrated && <CoworkerDockPublisher />}
         </div>
     )

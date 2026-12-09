@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "Yeni coworker",
-        "openChat": "Sohbeti aç",
         "rename": "Yeniden adlandır",
-        "settings": "Ayarlar",
         "share": "Paylaş",
         "duplicate": "Çoğalt",
         "saveAsTemplate": "Şablon olarak kaydet",

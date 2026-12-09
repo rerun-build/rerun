@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "Coworker nou",
-        "openChat": "Deschideți chatul",
         "rename": "Redenumiți",
-        "settings": "Setări",
         "share": "Partajați",
         "duplicate": "Duplicați",
         "saveAsTemplate": "Salvați ca șablon",

@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "Новий колега",
-        "openChat": "Відкрити чат",
         "rename": "Перейменувати",
-        "settings": "Налаштування",
         "share": "Поділитися",
         "duplicate": "Дублювати",
         "saveAsTemplate": "Зберегти як шаблон",

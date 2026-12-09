@@ -1,9 +1,7 @@
 {
     "contextMenu": {
         "newCoworker": "新建同事",
-        "openChat": "打开聊天",
         "rename": "重命名",
-        "settings": "设置",
         "share": "分享",
         "duplicate": "复制",
         "saveAsTemplate": "另存为模板",

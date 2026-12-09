@@ -6,9 +6,9 @@ import type { ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
 import { isAgentViewTab, type AgentViewTab } from '@/lib/board/agent-sheet-views'
 import { useBoardStore } from '@/stores/board.store'
 
-// What a link asked the frame around the coworker to show: one of its screens, the list of its
-// conversations, or its thread.
-export type AgentSheetRequest = { kind: 'screen' } | { kind: 'chats'; filter: ChatsFilter } | { kind: 'thread' }
+// What a link or a menu asked the frame around the coworker to show: one of its screens, the list of
+// its conversations, its thread, a new conversation, or its card.
+export type AgentSheetRequest = { kind: 'screen' } | { kind: 'chats'; filter: ChatsFilter } | { kind: 'thread' } | { kind: 'newThread' } | { kind: 'card' }
 
 /**
  * Which screen of the selected coworker is on show (Apps, Files, Settings…), null for none. A file or
@@ -48,6 +48,13 @@ export function useAgentSheetView(onRequest: (request: AgentSheetRequest) => voi
     // External surfaces can open an agent on a precise tab without owning the frame's local state.
     useEffect(() => {
         if (!agentFocusRequest) return
+        if ('surface' in agentFocusRequest) {
+            // A new conversation leaves the screen to the frame: beside the chat it stays, over it it goes.
+            if (agentFocusRequest.surface === 'card') setViewTab(null)
+            onRequestRef.current({ kind: agentFocusRequest.surface })
+            clearAgentFocus()
+            return
+        }
         const tab = agentFocusRequest.tab
         if (isAgentViewTab(tab)) {
             setViewTab(tab)
