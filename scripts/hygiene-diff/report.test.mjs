@@ -78,9 +78,12 @@ describe('declaredNames and homonymFindings', () => {
     const changes = new Map([
         ['apps/ui/lib/a.ts', untrackedChange('export function sleepFor() {}\nfunction list() {}\nconst toSlug = (text) => text\nconst changes = new Map()\n    function nested() {}\nexport type Props = {}\n')],
         ['apps/ui/lib/a.test.ts', untrackedChange('export function testOnly() {}\n')],
+        ['apps/ui/lib/a.harness.ts', untrackedChange('export function harnessOnly() {}\n')],
+        ['apps/engine/src/tools/__fixtures__/wire.ts', untrackedChange('export function fixtureOnly() {}\n')],
+        ['apps/ui/test/agent-access-db.ts', untrackedChange('export function testSupportOnly() {}\n')],
     ])
 
-    it('keeps the exports and the file-private functions, not the values, the nested code, the tests or the conventions', () => {
+    it('keeps the exports and the file-private functions, not the values, the nested code, the tests and what only tests read, or the conventions', () => {
         const declared = declaredNames(changes)
         expect([...declared.keys()].sort()).toEqual(['list', 'sleepFor', 'toSlug'])
         expect(declared.get('sleepFor').exported).toBe(true)

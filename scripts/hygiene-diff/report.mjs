@@ -5,7 +5,8 @@ import { fileUsedByCloud, nameUsedByCloud } from '../audit-weekly/report.mjs'
 const SMALL_CHANGE_LINES = 150
 const DETAIL_LIMIT = 40
 const SOURCE_FILE = /\.(tsx?|mts|cts|mjs|cjs|jsx?)$/
-const TEST_FILE = /\.test\.[cm]?[jt]sx?$/
+// A test, or a file only tests read: the harness beside them, a fixtures folder, apps/ui/test.
+const TEST_FILE = /\.(test|harness)\.[cm]?[jt]sx?$|(^|\/)__fixtures__\/|^apps\/ui\/test\//
 // Files a person does not write: they say nothing about the size of a change.
 const GENERATED = [
     /(^|\/)pnpm-lock\.yaml$/,
