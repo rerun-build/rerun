@@ -627,16 +627,6 @@
         "confirm": "Dọn sạch"
     },
     "notifications": {
-        "tabs": {
-            "coworkers": "Coworker",
-            "alerts": "Cảnh báo",
-            "account": "Tài khoản"
-        },
-        "descriptions": {
-            "coworkers": "Những việc đáng để làm phiền bạn. Tự động lưu khi bạn chọn.",
-            "alerts": "Nhận tin khi các lượt chạy thất bại hoặc yêu cầu phê duyệt dồn lại.",
-            "account": "Chọn những email tài khoản bạn muốn nhận."
-        },
         "pickCoworker": "Chọn một coworker"
     },
     "notificationPermission": {

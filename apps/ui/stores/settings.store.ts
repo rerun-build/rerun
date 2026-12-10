@@ -2,8 +2,8 @@ import { create } from 'zustand'
 import type { SettingsPage } from '@/lib/settings/panels'
 
 // Where a page of the Settings dialog lands: a section further down the page (the ways to sign in,
-// closing the account), the phone editor of the sign-in methods, a tab of the developers' page.
-export type SettingsLanding = { section?: 'sign-in' | 'danger'; signInStart?: 'list' | 'phone'; tab?: 'api_keys' | 'webhooks' }
+// closing the account), the phone editor of the sign-in methods.
+export type SettingsLanding = { section?: 'sign-in' | 'danger'; signInStart?: 'list' | 'phone' }
 
 type SettingsState = {
     open: boolean

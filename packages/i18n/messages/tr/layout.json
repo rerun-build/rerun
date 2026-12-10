@@ -331,6 +331,16 @@
                 "label": "API ve MCP",
                 "description": "API anahtarları, MCP ve webhook'lar."
             },
+            "apiKeys": {
+                "label": "API anahtarları",
+                "title": "API anahtarları ve MCP",
+                "description": "Araçlarınız için anahtarlar ve MCP sunucusu."
+            },
+            "webhooks": {
+                "label": "Webhook'lar",
+                "title": "Webhook'lar",
+                "description": "Kendi uç noktalarınıza gönderilen olaylar."
+            },
             "auditLog": {
                 "label": "Denetim günlüğü",
                 "description": "Kim neyi ne zaman değiştirdi."
@@ -343,9 +353,23 @@
                 "label": "Güvenlik",
                 "description": "İki adımlı doğrulama, geçiş anahtarları ve oturumlar."
             },
+            "emails": {
+                "label": "E-postalar",
+                "description": "Hangi hesap e-postalarını alacağınızı seçin."
+            },
             "notifications": {
                 "label": "Bildirimler",
                 "description": "Size ne ulaşır ve nereden."
+            },
+            "coworkerNotifications": {
+                "label": "Coworker'lar",
+                "title": "Coworker bildirimleri",
+                "description": "Sizi rahatsız etmeye değecek şeyler. Siz değiştirdikçe kaydedilir."
+            },
+            "alerts": {
+                "label": "Uyarılar",
+                "title": "Çalıştırma uyarıları",
+                "description": "Çalıştırmalar başarısız olduğunda veya onaylar biriktiğinde haberdar olun."
             },
             "preferences": {
                 "label": "Tercihler",

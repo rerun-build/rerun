@@ -331,6 +331,16 @@
                 "label": "API e MCP",
                 "description": "Chaves de API, MCP e webhooks."
             },
+            "apiKeys": {
+                "label": "Chaves de API",
+                "title": "Chaves de API e MCP",
+                "description": "Chaves e servidor MCP para suas ferramentas."
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "title": "Webhooks",
+                "description": "Eventos enviados para seus próprios endpoints."
+            },
             "auditLog": {
                 "label": "Registro de auditoria",
                 "description": "Quem mudou o quê e quando."
@@ -343,9 +353,23 @@
                 "label": "Segurança",
                 "description": "Verificação em duas etapas, chaves de acesso e sessões."
             },
+            "emails": {
+                "label": "E-mails",
+                "description": "Escolha quais e-mails da conta você recebe."
+            },
             "notifications": {
                 "label": "Notificações",
                 "description": "O que chega até você e onde."
+            },
+            "coworkerNotifications": {
+                "label": "Coworkers",
+                "title": "Notificações de coworkers",
+                "description": "O que vale a pena interromper você. Salvo automaticamente."
+            },
+            "alerts": {
+                "label": "Alertas",
+                "title": "Alertas de execução",
+                "description": "Saiba quando execuções falharem ou aprovações se acumularem."
             },
             "preferences": {
                 "label": "Preferências",

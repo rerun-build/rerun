@@ -627,16 +627,6 @@
         "confirm": "Leegmaken"
     },
     "notifications": {
-        "tabs": {
-            "coworkers": "Coworkers",
-            "alerts": "Waarschuwingen",
-            "account": "Account"
-        },
-        "descriptions": {
-            "coworkers": "Waarvoor je gestoord mag worden. Wordt meteen opgeslagen.",
-            "alerts": "Hoor het als runs mislukken of goedkeuringen blijven liggen.",
-            "account": "Kies welke account-e-mails je ontvangt."
-        },
         "pickCoworker": "Kies een coworker"
     },
     "notificationPermission": {

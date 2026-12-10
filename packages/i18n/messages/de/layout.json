@@ -331,6 +331,16 @@
                 "label": "API & MCP",
                 "description": "API-Schlüssel, MCP und Webhooks."
             },
+            "apiKeys": {
+                "label": "API-Schlüssel",
+                "title": "API-Schlüssel & MCP",
+                "description": "Schlüssel und MCP-Server für deine Tools."
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "title": "Webhooks",
+                "description": "Ereignisse, die an deine eigenen Endpunkte gesendet werden."
+            },
             "auditLog": {
                 "label": "Audit-Log",
                 "description": "Wer was wann geändert hat."
@@ -343,9 +353,23 @@
                 "label": "Sicherheit",
                 "description": "Bestätigung in zwei Schritten, Passkeys und Sitzungen."
             },
+            "emails": {
+                "label": "E-Mails",
+                "description": "Wähle, welche Konto-E-Mails du erhältst."
+            },
             "notifications": {
                 "label": "Benachrichtigungen",
                 "description": "Was dich erreicht und wo."
+            },
+            "coworkerNotifications": {
+                "label": "Coworker",
+                "title": "Coworker-Benachrichtigungen",
+                "description": "Wofür es sich lohnt, dich zu unterbrechen. Wird automatisch gespeichert."
+            },
+            "alerts": {
+                "label": "Warnungen",
+                "title": "Ausführungswarnungen",
+                "description": "Erfahre, wenn Ausführungen fehlschlagen oder Freigaben liegen bleiben."
             },
             "preferences": {
                 "label": "Präferenzen",

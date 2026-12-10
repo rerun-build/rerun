@@ -627,16 +627,6 @@
         "confirm": "清空"
     },
     "notifications": {
-        "tabs": {
-            "coworkers": "同事",
-            "alerts": "提醒",
-            "account": "帳號"
-        },
-        "descriptions": {
-            "coworkers": "哪些事值得打擾您。變更會自動儲存。",
-            "alerts": "執行失敗或核准堆積時通知您。",
-            "account": "選擇您要接收哪些帳號電子郵件。"
-        },
         "pickCoworker": "選擇同事"
     },
     "notificationPermission": {

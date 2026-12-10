@@ -4,15 +4,14 @@ import { ApiKeysPage } from '@/components/dialogs/ApiKeysPage'
 import { WebhooksPage } from '@/components/dialogs/webhooks/WebhooksPage'
 import { AuditLogPage } from '@/components/audit/AuditLogPanel'
 import { SecurityTab } from '@/components/account/SecurityTab'
-import { NotificationsPage } from '@/components/notifications/settings/NotificationsPage'
-import { AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
-import { SettingsDialog, SettingsPageTabs, firstOpenEntry, type SettingsEntry } from '@/components/settings/SettingsDialog'
-import { SettingsSubPageProvider, SettingsSubPageRelay, type SettingsSubPage } from '@/components/settings/settings-sub-page'
+import { CoworkerNotificationsPage, RunAlertsPage } from '@/components/notifications/settings/NotificationsPage'
+import { AccountEmailsPage, AccountPreferencesPage, AccountProfilePage } from '@/components/settings/AccountSettingsPages'
+import { SettingsDialog, firstOpenEntry, resolveEntry, type SettingsEntry } from '@/components/settings/SettingsDialog'
+import { SettingsSubPageProvider, type SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useSettingsEntries } from '@/components/settings/useSettingsEntries'
 import { WorkspaceGeneralPage } from '@/components/settings/WorkspaceGeneralPage'
 import { WorkspaceMembersPage } from '@/components/settings/WorkspaceMembersPage'
 import { UsagePage } from '@/components/usage/UsagePage'
-import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readProfile } from '@/lib/auth/user-profile'
 import type { SettingsPage } from '@/lib/settings/panels'
@@ -37,11 +36,11 @@ export function SettingsDialogHost({ workspaceName, fallbackIconUrl }: { workspa
     const compact = useIsMobile()
     const [subPage, setSubPage] = useState<SettingsSubPage | null>(null)
 
-    const requested = entries.find(entry => entry.id === page && !entry.disabledReason && !entry.action)
-    const active = requested?.id ?? (compact ? null : firstOpenEntry(entries).id)
+    const requested = resolveEntry(entries, page)
+    const active = requested && !requested.disabledReason && !requested.action ? requested.id : compact ? null : firstOpenEntry(entries).id
 
     const select = (id: string | null) => {
-        const entry = entries.find(candidate => candidate.id === id)
+        const entry = resolveEntry(entries, id)
         setSubPage(null)
         if (entry?.action) {
             setOpen(false)
@@ -87,37 +86,25 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <WorkspaceMembersPage />
         case 'usage':
             return <UsagePage />
-        case 'developers':
-            return <DevelopersPage />
+        case 'api_keys':
+            return <ApiKeysPage />
+        case 'webhooks':
+            return <WebhooksPage />
         case 'audit_log':
             return <AuditLogPage workspaceName={workspaceName} />
         case 'profile':
             return <AccountProfilePage />
         case 'security':
             return <SecurityTab />
-        case 'notifications':
-            return <NotificationsPage />
+        case 'coworker_notifications':
+            return <CoworkerNotificationsPage />
+        case 'alerts':
+            return <RunAlertsPage />
+        case 'emails':
+            return <AccountEmailsPage />
         case 'preferences':
             return <AccountPreferencesPage />
         default:
             return null
     }
-}
-
-type DevelopersTab = 'api_keys' | 'webhooks'
-
-// API keys and MCP, then the webhooks: the two ways an outside program talks to the workspace.
-function DevelopersPage() {
-    const t = useTranslations('layout.workspaceMenu')
-    const features = useWorkspaceFeatures()
-    const landingTab = useSettingsStore(s => s.landing.tab)
-    const tabs = [features.apiKeys && { value: 'api_keys' as const, label: t('apiKeys') }, features.webhooks && { value: 'webhooks' as const, label: t('webhooks') }].filter(tab => tab !== false)
-    const [tab, setTab] = useState<DevelopersTab>(() => tabs.find(candidate => candidate.value === landingTab)?.value ?? tabs[0]?.value ?? 'api_keys')
-    const [inStep, setInStep] = useState(false)
-    return (
-        <>
-            {tabs.length > 1 && !inStep && <SettingsPageTabs tabs={tabs} tab={tab} onTabChange={setTab} />}
-            <SettingsSubPageRelay onStep={setInStep}>{tab === 'api_keys' ? <ApiKeysPage /> : <WebhooksPage />}</SettingsSubPageRelay>
-        </>
-    )
 }

@@ -331,6 +331,16 @@
                 "label": "API ו-MCP",
                 "description": "מפתחות API, MCP ו-Webhooks."
             },
+            "apiKeys": {
+                "label": "מפתחות API",
+                "title": "מפתחות API ו-MCP",
+                "description": "מפתחות ושרת MCP לכלים שלך."
+            },
+            "webhooks": {
+                "label": "וובהוקים",
+                "title": "וובהוקים",
+                "description": "אירועים שנשלחים לנקודות הקצה שלך."
+            },
             "auditLog": {
                 "label": "יומן ביקורת",
                 "description": "מי שינה מה, ומתי."
@@ -343,9 +353,23 @@
                 "label": "אבטחה",
                 "description": "אימות דו-שלבי, מפתחות גישה והתחברויות פעילות."
             },
+            "emails": {
+                "label": "אימיילים",
+                "description": "לבחור אילו אימיילים של החשבון לקבל."
+            },
             "notifications": {
                 "label": "התראות",
                 "description": "מה מגיע אליך, ולאן."
+            },
+            "coworkerNotifications": {
+                "label": "עמיתים",
+                "title": "התראות עמיתים",
+                "description": "על מה שווה להפריע לך. נשמר תוך כדי."
+            },
+            "alerts": {
+                "label": "התרעות",
+                "title": "התרעות הרצה",
+                "description": "לדעת מתי הרצות נכשלות או אישורים מצטברים."
             },
             "preferences": {
                 "label": "העדפות",

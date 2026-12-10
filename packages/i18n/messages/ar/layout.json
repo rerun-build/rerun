@@ -331,6 +331,16 @@
                 "label": "API و MCP",
                 "description": "مفاتيح API وMCP وخطافات الويب."
             },
+            "apiKeys": {
+                "label": "مفاتيح API",
+                "title": "مفاتيح API و MCP",
+                "description": "المفاتيح وخادم MCP لأدواتك."
+            },
+            "webhooks": {
+                "label": "خطافات الويب",
+                "title": "خطافات الويب",
+                "description": "أحداث تُرسل إلى نقاط النهاية الخاصة بك."
+            },
             "auditLog": {
                 "label": "سجل التدقيق",
                 "description": "من غيّر ماذا ومتى."
@@ -343,9 +353,23 @@
                 "label": "الأمان",
                 "description": "التحقق بخطوتين ومفاتيح المرور والجلسات."
             },
+            "emails": {
+                "label": "البريد الإلكتروني",
+                "description": "اختر رسائل الحساب التي تتلقاها."
+            },
             "notifications": {
                 "label": "الإشعارات",
                 "description": "ما يصلك وأين."
+            },
+            "coworkerNotifications": {
+                "label": "الزملاء",
+                "title": "إشعارات الزملاء",
+                "description": "ما يستحق مقاطعتك من أجله. يُحفظ تلقائيًا."
+            },
+            "alerts": {
+                "label": "التنبيهات",
+                "title": "تنبيهات التشغيل",
+                "description": "اعرف متى تفشل عمليات التشغيل أو تتراكم الموافقات."
             },
             "preferences": {
                 "label": "التفضيلات",

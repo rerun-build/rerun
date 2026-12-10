@@ -9,8 +9,8 @@ import { useSettingsStore } from '@/stores/settings.store'
 type NotificationsState = {
     // Agent the page should land on when it opens; null means the global "All agents" view.
     targetAgentId: string | null
-    // An alert that went off opens its rule on the Alerts tab: `alerts` with the id, or the list without.
-    landing: { tab: 'coworkers' } | { tab: 'alerts'; alertId: string | null }
+    // An alert that went off opens its rule on the Alerts page, or the list without an id.
+    alertId: string | null
     openNotifications: (agentId?: string) => void
     openAlerts: (alertId?: string) => void
     // The one-shot dialog asking to turn on browser notifications. Held back for the whole onboarding
@@ -31,14 +31,14 @@ export const useNotificationsStore = create<NotificationsState>()(
     persist(
         (set, get) => ({
             targetAgentId: null,
-            landing: { tab: 'coworkers' },
+            alertId: null,
             openNotifications: agentId => {
-                set({ targetAgentId: agentId ?? null, landing: { tab: 'coworkers' } })
-                useSettingsStore.getState().openSettings('notifications')
+                set({ targetAgentId: agentId ?? null, alertId: null })
+                useSettingsStore.getState().openSettings('coworker_notifications')
             },
             openAlerts: alertId => {
-                set({ targetAgentId: null, landing: { tab: 'alerts', alertId: alertId ?? null } })
-                useSettingsStore.getState().openSettings('notifications')
+                set({ targetAgentId: null, alertId: alertId ?? null })
+                useSettingsStore.getState().openSettings('alerts')
             },
             permissionPromptOpen: false,
             permissionAsked: false,

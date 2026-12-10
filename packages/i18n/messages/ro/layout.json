@@ -331,6 +331,16 @@
                 "label": "API și MCP",
                 "description": "Chei API, MCP și webhook-uri."
             },
+            "apiKeys": {
+                "label": "Chei API",
+                "title": "Chei API și MCP",
+                "description": "Chei și server MCP pentru instrumentele dvs."
+            },
+            "webhooks": {
+                "label": "Webhook-uri",
+                "title": "Webhook-uri",
+                "description": "Evenimente trimise către propriile endpoint-uri."
+            },
             "auditLog": {
                 "label": "Jurnal de audit",
                 "description": "Cine ce a schimbat și când."
@@ -343,9 +353,23 @@
                 "label": "Securitate",
                 "description": "Verificare în doi pași, chei de acces și sesiuni."
             },
+            "emails": {
+                "label": "E-mailuri",
+                "description": "Alegeți ce e-mailuri de cont primiți."
+            },
             "notifications": {
                 "label": "Notificări",
                 "description": "Ce vă ajunge și unde."
+            },
+            "coworkerNotifications": {
+                "label": "Coworkeri",
+                "title": "Notificări coworkeri",
+                "description": "Ce merită să vă întrerupă. Se salvează automat."
+            },
+            "alerts": {
+                "label": "Alerte",
+                "title": "Alerte de rulare",
+                "description": "Aflați când rulările eșuează sau aprobările se adună."
             },
             "preferences": {
                 "label": "Preferințe",

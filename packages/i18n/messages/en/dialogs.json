@@ -719,16 +719,6 @@
         "confirm": "Purge"
     },
     "notifications": {
-        "tabs": {
-            "coworkers": "Coworkers",
-            "alerts": "Alerts",
-            "account": "Account"
-        },
-        "descriptions": {
-            "coworkers": "What is worth interrupting you for. Saved as you go.",
-            "alerts": "Hear when runs fail or approvals pile up.",
-            "account": "Choose which account emails you receive."
-        },
         "pickCoworker": "Choose a coworker"
     },
     "notificationPermission": {

@@ -5,7 +5,6 @@ import type { SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Icon } from '@/components/ui/icon'
 import { PanelSteps } from '@/components/ui/panel-steps'
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { ChevronRight, LogOutIcon, Settings2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -21,11 +20,15 @@ export type SettingsEntry = {
     id: string
     scope: SettingsScope
     icon: ComponentType<{ className?: string }>
+    // In the list. A sub-entry has a short one there, and its `title` heads its page.
     label: string
+    title?: string
     description: string
     disabledReason?: string
     // An entry without a page of its own (billing): choosing it closes the dialog and does this.
     action?: () => void
+    // A group (the notifications, the API): no page of its own, choosing it opens its first sub-entry.
+    children?: SettingsEntry[]
 }
 
 type SettingsIdentity = { name: string; detail?: string; imageUrl?: string | null; fallbackImageUrl?: string }
@@ -83,9 +86,26 @@ function IdentityMark({ scope, identity, size }: { scope: SettingsScope; identit
     return <CardAvatar src={identity.imageUrl ?? undefined} name={identity.name} className={cn(box, 'shrink-0 rounded-full text-xs')} />
 }
 
+const isOpen = (entry: SettingsEntry) => !entry.disabledReason && !entry.action
+
+// A group the person may not open stays one greyed entry, its sub-entries out of sight.
+const subEntries = (entry: SettingsEntry) => (entry.children?.length && isOpen(entry) ? entry.children : null)
+
 // The page shown when none is asked for: the first one the person may open.
 export function firstOpenEntry(entries: SettingsEntry[]) {
-    return entries.find(entry => !entry.disabledReason && !entry.action) ?? entries[0]
+    const pages = entries.flatMap(entry => subEntries(entry) ?? [entry])
+    return pages.find(isOpen) ?? pages[0]
+}
+
+// What an id opens: its entry, or for a group the first of its sub-entries the person may open.
+export function resolveEntry(entries: SettingsEntry[], id: string | null): SettingsEntry | undefined {
+    for (const entry of entries) {
+        const children = subEntries(entry)
+        if (entry.id === id) return children ? (children.find(isOpen) ?? children[0]) : entry
+        const child = children?.find(candidate => candidate.id === id)
+        if (child) return child
+    }
+    return undefined
 }
 
 function EntryPageHeader({ entry, subPage, onBack, backLabel, depth }: { entry: SettingsEntry; subPage?: SettingsSubPage | null; onBack?: () => void; backLabel?: string; depth: number }) {
@@ -93,29 +113,13 @@ function EntryPageHeader({ entry, subPage, onBack, backLabel, depth }: { entry: 
     return (
         <DialogHeaderBar
             icon={step?.icon ?? entry.icon}
-            title={step?.title ?? entry.label}
+            title={step?.title ?? entry.title ?? entry.label}
             description={step ? step.description : (subPage?.description ?? entry.description)}
             actions={subPage?.actions}
             onBack={step?.onBack ?? onBack}
             backLabel={step ? (step.backLabel ?? entry.label) : backLabel}
             page={{ key: step ? `${entry.id}:${step.key}` : entry.id, depth: depth + (step ? 1 : 0) }}
         />
-    )
-}
-
-// The tabs of a page that holds several lists (the API keys and the webhooks, the kinds of
-// notifications), held at the top while the page scrolls under them.
-export function SettingsPageTabs<T extends string>({ tabs, tab, onTabChange }: { tabs: readonly { value: T; label: string }[]; tab: T; onTabChange: (tab: T) => void }) {
-    return (
-        <Tabs value={tab} onValueChange={value => onTabChange(value as T)} className="sticky top-0 z-10 shrink-0 border-b bg-background">
-            <TabsList className="max-w-full overflow-x-auto px-1 [scrollbar-width:none]">
-                {tabs.map(({ value, label }) => (
-                    <TabsTrigger key={value} value={value}>
-                        {label}
-                    </TabsTrigger>
-                ))}
-            </TabsList>
-        </Tabs>
     )
 }
 
@@ -148,7 +152,7 @@ function SignOutButton({ onSignOut, className }: { onSignOut: () => void; classN
     )
 }
 
-function SidebarItem({ entry, selected, onSelect }: { entry: SettingsEntry; selected: boolean; onSelect: () => void }) {
+function SidebarItem({ entry, selected, inGroup, onSelect }: { entry: SettingsEntry; selected: boolean; inGroup?: boolean; onSelect: () => void }) {
     const EntryIcon = entry.icon
     return (
         <TooltipDisabledReason reason={entry.disabledReason}>
@@ -157,7 +161,10 @@ function SidebarItem({ entry, selected, onSelect }: { entry: SettingsEntry; sele
                 disabled={!!entry.disabledReason}
                 aria-current={selected ? 'page' : undefined}
                 onClick={onSelect}
-                className={cn('flex h-8 w-full items-center gap-2 rounded-md px-2 text-start text-sm transition-colors disabled:opacity-50', selected ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground')}
+                className={cn(
+                    'flex h-8 w-full items-center gap-2 rounded-md px-2 text-start text-sm transition-colors disabled:opacity-50',
+                    selected ? 'bg-accent font-medium text-foreground' : inGroup ? 'font-medium text-foreground hover:bg-accent/60' : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground'
+                )}
             >
                 <EntryIcon className="size-4 shrink-0" />
                 <span className="truncate">{entry.label}</span>
@@ -166,12 +173,37 @@ function SidebarItem({ entry, selected, onSelect }: { entry: SettingsEntry; sele
     )
 }
 
+// The sub-entries hang under their group on a thin line, in line with the group's icon.
+function SidebarGroup({ entry, items, shownId, onSelect }: { entry: SettingsEntry; items: SettingsEntry[]; shownId: string; onSelect: (id: string) => void }) {
+    const inGroup = items.some(child => child.id === shownId)
+    return (
+        <>
+            <SidebarItem entry={entry} selected={false} inGroup={inGroup} onSelect={() => onSelect(entry.id)} />
+            <div className="ms-4 flex flex-col gap-0.5 border-s ps-2">
+                {items.map(child => (
+                    <TooltipDisabledReason key={child.id} reason={child.disabledReason}>
+                        <button
+                            type="button"
+                            disabled={!!child.disabledReason}
+                            aria-current={child.id === shownId ? 'page' : undefined}
+                            onClick={() => onSelect(child.id)}
+                            className={cn('flex h-7 w-full items-center rounded-md px-2 text-start text-sm transition-colors disabled:opacity-50', child.id === shownId ? 'bg-accent font-medium text-foreground' : 'text-muted-foreground hover:bg-accent/60 hover:text-foreground')}
+                        >
+                            <span className="truncate">{child.label}</span>
+                        </button>
+                    </TooltipDisabledReason>
+                ))}
+            </div>
+        </>
+    )
+}
+
 function SettingsSidebar({ entries, active, onSelect, workspace, account, onSignOut, subPage, children }: SettingsDialogBodyProps) {
     const { scopeLabel, t } = useScopeText()
-    const shown = entries.find(entry => entry.id === active) ?? firstOpenEntry(entries)
+    const shown = resolveEntry(entries, active) ?? firstOpenEntry(entries)
 
     return (
-        <div className="grid min-h-0 w-full flex-1 grid-cols-[14rem_minmax(0,1fr)] sm:h-[min(40rem,88dvh)]">
+        <div className="grid min-h-0 w-full min-w-0 flex-1 grid-cols-[14rem_minmax(0,1fr)] sm:h-[min(40rem,88dvh)]">
             <nav className="flex min-h-0 flex-col border-e bg-muted/30">
                 <ScrollFade className="min-h-0 flex-1">
                     <div className="flex flex-col gap-5 p-2 pt-4">
@@ -188,9 +220,10 @@ function SettingsSidebar({ entries, active, onSelect, workspace, account, onSign
                                 )}
                                 {entries
                                     .filter(entry => entry.scope === scope)
-                                    .map(entry => (
-                                        <SidebarItem key={entry.id} entry={entry} selected={entry.id === shown.id} onSelect={() => onSelect(entry.id)} />
-                                    ))}
+                                    .map(entry => {
+                                        const items = subEntries(entry)
+                                        return items ? <SidebarGroup key={entry.id} entry={entry} items={items} shownId={shown.id} onSelect={onSelect} /> : <SidebarItem key={entry.id} entry={entry} selected={entry.id === shown.id} onSelect={() => onSelect(entry.id)} />
+                                    })}
                             </section>
                         ))}
                     </div>
@@ -223,7 +256,7 @@ function PhoneRow({ entry, onSelect }: { entry: SettingsEntry; onSelect: () => v
             <button type="button" disabled={!!entry.disabledReason} onClick={onSelect} className="flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors hover:bg-accent/40 disabled:opacity-50">
                 <Icon size="sm" icon={entry.icon} />
                 <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium text-foreground">{entry.label}</span>
+                    <span className="block truncate text-sm font-medium text-foreground">{entry.title ?? entry.label}</span>
                     <span className="block truncate text-xs text-muted-foreground">{entry.description}</span>
                 </span>
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
@@ -234,12 +267,12 @@ function PhoneRow({ entry, onSelect }: { entry: SettingsEntry; onSelect: () => v
 
 function SettingsPhoneList({ entries, active, onSelect, workspace, account, onSignOut, subPage, children }: SettingsDialogBodyProps) {
     const { scopeLabel, t } = useScopeText()
-    const shown = entries.find(entry => entry.id === active)
+    const shown = resolveEntry(entries, active)
     const identities = { workspace, account }
 
     if (shown) {
         return (
-            <div className="flex min-h-0 w-full flex-1 flex-col sm:h-[min(40rem,88dvh)]">
+            <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col sm:h-[min(40rem,88dvh)]">
                 <EntryPageHeader entry={shown} subPage={subPage} depth={1} onBack={() => onSelect(null)} backLabel={t('title')} />
                 <PanelSteps stepKey={shown.id} depth={1}>
                     <EntryPage>{children}</EntryPage>
@@ -249,7 +282,7 @@ function SettingsPhoneList({ entries, active, onSelect, workspace, account, onSi
     }
 
     return (
-        <div className="flex min-h-0 w-full flex-1 flex-col sm:h-[min(40rem,88dvh)]">
+        <div className="flex min-h-0 w-full min-w-0 flex-1 flex-col sm:h-[min(40rem,88dvh)]">
             <DialogHeaderBar icon={Settings2Icon} title={t('title')} description={t('description')} page={{ key: 'list', depth: 0 }} />
             <PanelSteps stepKey="list" depth={0}>
                 <ScrollFade className="min-h-0 flex-1">
@@ -270,6 +303,7 @@ function SettingsPhoneList({ entries, active, onSelect, workspace, account, onSi
                                     <div className="divide-y">
                                         {entries
                                             .filter(entry => entry.scope === scope)
+                                            .flatMap(entry => subEntries(entry) ?? [entry])
                                             .map(entry => (
                                                 <PhoneRow key={entry.id} entry={entry} onSelect={() => onSelect(entry.id)} />
                                             ))}

@@ -627,16 +627,6 @@
         "confirm": "空にする"
     },
     "notifications": {
-        "tabs": {
-            "coworkers": "コワーカー",
-            "alerts": "アラート",
-            "account": "アカウント"
-        },
-        "descriptions": {
-            "coworkers": "通知を受け取る価値があるもの。変更は自動で保存されます。",
-            "alerts": "実行の失敗や承認の滞留を知らせます。",
-            "account": "受け取るアカウントのメールを選びます。"
-        },
         "pickCoworker": "コワーカーを選択"
     },
     "notificationPermission": {

@@ -331,6 +331,16 @@
                 "label": "API & MCP",
                 "description": "API key, MCP và webhook."
             },
+            "apiKeys": {
+                "label": "API key",
+                "title": "API key & MCP",
+                "description": "Key và máy chủ MCP cho công cụ của bạn."
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "title": "Webhook",
+                "description": "Sự kiện được gửi đến endpoint của riêng bạn."
+            },
             "auditLog": {
                 "label": "Nhật ký kiểm tra",
                 "description": "Ai đã thay đổi gì và khi nào."
@@ -343,9 +353,23 @@
                 "label": "Bảo mật",
                 "description": "Xác minh hai bước, passkey và phiên đăng nhập."
             },
+            "emails": {
+                "label": "Email",
+                "description": "Chọn những email tài khoản bạn muốn nhận."
+            },
             "notifications": {
                 "label": "Thông báo",
                 "description": "Bạn nhận được gì và ở đâu."
+            },
+            "coworkerNotifications": {
+                "label": "Coworker",
+                "title": "Thông báo coworker",
+                "description": "Những việc đáng để làm phiền bạn. Tự động lưu khi bạn chọn."
+            },
+            "alerts": {
+                "label": "Cảnh báo",
+                "title": "Cảnh báo lượt chạy",
+                "description": "Nhận tin khi các lượt chạy thất bại hoặc yêu cầu phê duyệt dồn lại."
             },
             "preferences": {
                 "label": "Tùy chọn",

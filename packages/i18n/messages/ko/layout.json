@@ -331,6 +331,16 @@
                 "label": "API 및 MCP",
                 "description": "API 키, MCP, 웹훅이에요."
             },
+            "apiKeys": {
+                "label": "API 키",
+                "title": "API 키 및 MCP",
+                "description": "도구에서 쓸 키와 MCP 서버예요."
+            },
+            "webhooks": {
+                "label": "웹훅",
+                "title": "웹훅",
+                "description": "내 엔드포인트로 보내는 이벤트예요."
+            },
             "auditLog": {
                 "label": "감사 로그",
                 "description": "누가 무엇을 언제 바꿨는지예요."
@@ -343,9 +353,23 @@
                 "label": "보안",
                 "description": "2단계 인증, 패스키, 세션이에요."
             },
+            "emails": {
+                "label": "이메일",
+                "description": "받을 계정 이메일을 고르세요."
+            },
             "notifications": {
                 "label": "알림",
                 "description": "어떤 알림을 어디로 받을지예요."
+            },
+            "coworkerNotifications": {
+                "label": "동료",
+                "title": "동료 알림",
+                "description": "알림을 받을 만한 일을 고르세요. 바로 저장돼요."
+            },
+            "alerts": {
+                "label": "알림 규칙",
+                "title": "실행 알림",
+                "description": "실행이 실패하거나 승인이 쌓이면 알려드려요."
             },
             "preferences": {
                 "label": "환경설정",

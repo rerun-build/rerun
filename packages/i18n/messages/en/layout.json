@@ -384,6 +384,16 @@
                 "label": "API & MCP",
                 "description": "API keys, MCP and webhooks."
             },
+            "apiKeys": {
+                "label": "API keys",
+                "title": "API keys & MCP",
+                "description": "Keys and the MCP server for your tools."
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "title": "Webhooks",
+                "description": "Events sent to your own endpoints."
+            },
             "auditLog": {
                 "label": "Audit log",
                 "description": "Who changed what, and when."
@@ -396,9 +406,23 @@
                 "label": "Security",
                 "description": "Two-step verification, passkeys and sessions."
             },
+            "emails": {
+                "label": "Emails",
+                "description": "Choose which account emails you receive."
+            },
             "notifications": {
                 "label": "Notifications",
                 "description": "What reaches you, and where."
+            },
+            "coworkerNotifications": {
+                "label": "Coworkers",
+                "title": "Coworker notifications",
+                "description": "What is worth interrupting you for. Saved as you go."
+            },
+            "alerts": {
+                "label": "Alerts",
+                "title": "Run alerts",
+                "description": "Hear when runs fail or approvals pile up."
             },
             "preferences": {
                 "label": "Preferences",

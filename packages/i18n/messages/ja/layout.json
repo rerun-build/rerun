@@ -331,6 +331,16 @@
                 "label": "APIとMCP",
                 "description": "APIキー、MCP、Webhook。"
             },
+            "apiKeys": {
+                "label": "APIキー",
+                "title": "APIキーとMCP",
+                "description": "ツール用のキーとMCPサーバー。"
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "title": "Webhook",
+                "description": "自分のエンドポイントに送信されるイベント。"
+            },
             "auditLog": {
                 "label": "監査ログ",
                 "description": "誰がいつ何を変更したか。"
@@ -343,9 +353,23 @@
                 "label": "セキュリティ",
                 "description": "2段階認証、パスキー、セッション。"
             },
+            "emails": {
+                "label": "メール",
+                "description": "受け取るアカウントのメールを選びます。"
+            },
             "notifications": {
                 "label": "通知",
                 "description": "届く内容と届け先。"
+            },
+            "coworkerNotifications": {
+                "label": "コワーカー",
+                "title": "コワーカーの通知",
+                "description": "通知を受け取る価値があるもの。変更は自動で保存されます。"
+            },
+            "alerts": {
+                "label": "アラート",
+                "title": "実行アラート",
+                "description": "実行の失敗や承認の滞留を知らせます。"
             },
             "preferences": {
                 "label": "環境設定",

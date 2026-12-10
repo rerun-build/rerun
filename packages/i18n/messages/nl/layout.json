@@ -331,6 +331,16 @@
                 "label": "API & MCP",
                 "description": "API-sleutels, MCP en webhooks."
             },
+            "apiKeys": {
+                "label": "API-sleutels",
+                "title": "API-sleutels & MCP",
+                "description": "Sleutels en MCP-server voor je tools."
+            },
+            "webhooks": {
+                "label": "Webhooks",
+                "title": "Webhooks",
+                "description": "Events die naar je eigen endpoints worden gestuurd."
+            },
             "auditLog": {
                 "label": "Auditlog",
                 "description": "Wie wat wanneer heeft gewijzigd."
@@ -343,9 +353,23 @@
                 "label": "Beveiliging",
                 "description": "Verificatie in twee stappen, passkeys en sessies."
             },
+            "emails": {
+                "label": "E-mails",
+                "description": "Kies welke account-e-mails je ontvangt."
+            },
             "notifications": {
                 "label": "Meldingen",
                 "description": "Wat je bereikt, en waar."
+            },
+            "coworkerNotifications": {
+                "label": "Coworkers",
+                "title": "Coworker-meldingen",
+                "description": "Waarvoor je gestoord mag worden. Wordt meteen opgeslagen."
+            },
+            "alerts": {
+                "label": "Waarschuwingen",
+                "title": "Waarschuwingen voor runs",
+                "description": "Hoor het als runs mislukken of goedkeuringen blijven liggen."
             },
             "preferences": {
                 "label": "Voorkeuren",

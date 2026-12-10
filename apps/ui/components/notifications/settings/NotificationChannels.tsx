@@ -50,12 +50,10 @@ export function AccountEmails({ categories, onChange }: { categories: Notificati
     // Rerun's news and its billing notices: neither is sent about a workspace an organization runs.
     if (isWhiteLabel(useBrand())) return null
     return (
-        <SettingsSection title={t('title')}>
-            <div className={SETTINGS_CARD}>
-                {EMAIL_CATEGORIES.map(category => (
-                    <SwitchRow key={category} icon={CATEGORY_ICONS[category]} label={t(`${category}.label`)} description={t(`${category}.description`)} checked={categories[category]} onChange={value => onChange(category, value)} />
-                ))}
-            </div>
-        </SettingsSection>
+        <div className={SETTINGS_CARD}>
+            {EMAIL_CATEGORIES.map(category => (
+                <SwitchRow key={category} icon={CATEGORY_ICONS[category]} label={t(`${category}.label`)} description={t(`${category}.description`)} checked={categories[category]} onChange={value => onChange(category, value)} />
+            ))}
+        </div>
     )
 }

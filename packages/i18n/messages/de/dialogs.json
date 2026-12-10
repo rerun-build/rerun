@@ -627,16 +627,6 @@
         "confirm": "Leeren"
     },
     "notifications": {
-        "tabs": {
-            "coworkers": "Coworker",
-            "alerts": "Warnungen",
-            "account": "Konto"
-        },
-        "descriptions": {
-            "coworkers": "Wofür es sich lohnt, dich zu unterbrechen. Wird automatisch gespeichert.",
-            "alerts": "Erfahre, wenn Ausführungen fehlschlagen oder Freigaben liegen bleiben.",
-            "account": "Wähle, welche Konto-E-Mails du erhältst."
-        },
         "pickCoworker": "Coworker wählen"
     },
     "notificationPermission": {

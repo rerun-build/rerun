@@ -627,16 +627,6 @@
         "confirm": "Boşalt"
     },
     "notifications": {
-        "tabs": {
-            "coworkers": "Coworker'lar",
-            "alerts": "Uyarılar",
-            "account": "Hesap"
-        },
-        "descriptions": {
-            "coworkers": "Sizi rahatsız etmeye değecek şeyler. Siz değiştirdikçe kaydedilir.",
-            "alerts": "Çalıştırmalar başarısız olduğunda veya onaylar biriktiğinde haberdar olun.",
-            "account": "Hangi hesap e-postalarını alacağınızı seçin."
-        },
         "pickCoworker": "Bir coworker seçin"
     },
     "notificationPermission": {

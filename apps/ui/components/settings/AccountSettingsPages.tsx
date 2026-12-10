@@ -21,12 +21,14 @@ import { ProfilePanel } from '@/components/account/ProfilePanel'
 import { SignInMethodsPanel } from '@/components/account/SignInMethodsPanel'
 import { useLanguageChoice } from '@/components/account/useLanguageChoice'
 import { EmailCodeForm } from '@/components/auth/EmailCodeForm'
+import { AccountEmails } from '@/components/notifications/settings/NotificationChannels'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { SettingsPageSection } from '@/components/settings/SettingsDialog'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { PanelEditorBody, PanelEditorShell } from '@/components/ui/panel-editor'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useErrorText } from '@/hooks/useErrorText'
+import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import type { AccountDeletionBlocker } from '@/lib/auth/account-deletion'
 import { forgetLinkIntent, rememberLinkIntent } from '@/lib/auth/link-intent'
 import { OAUTH_PROVIDER_CONFIG, type OAuthProvider } from '@/lib/auth/oauth-providers'
@@ -321,5 +323,15 @@ export function AccountPreferencesPage() {
                 </SettingsPageSection>
             )}
         </>
+    )
+}
+
+// The emails of the account itself (billing, Rerun's news): the same in every workspace.
+export function AccountEmailsPage() {
+    const { prefs, update } = useNotificationPrefs()
+    return (
+        <div className="px-4 py-5">
+            <AccountEmails categories={prefs.categories} onChange={(category, value) => update({ categories: { [category]: value } })} />
+        </div>
     )
 }

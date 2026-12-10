@@ -3,10 +3,8 @@
 import { Trash2 } from '@/lib/icons'
 import { AgentCombobox } from '@/components/agent/AgentCombobox'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { SettingsPageTabs } from '@/components/settings/SettingsDialog'
 import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { CoworkerNotificationSettings } from '@/components/notifications/settings/CoworkerNotificationSettings'
-import { AccountEmails } from '@/components/notifications/settings/NotificationChannels'
 import { RUN_ALERT_ICONS } from '@/components/notifications/settings/run-alerts'
 import { RunAlertEditor } from '@/components/notifications/settings/RunAlertEditor'
 import { RunAlertsLoadError, RunAlertsRuleList, RunAlertsSkeleton } from '@/components/notifications/settings/RunAlertsRuleList'
@@ -18,41 +16,50 @@ import { upsertAlert } from '@/lib/notifications/run-alerts'
 import { useBoardStore } from '@/stores/board.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useTranslations } from 'next-intl'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { useForemanName } from '@/hooks/useForemanName'
 
-type NotificationTab = 'coworkers' | 'alerts' | 'account'
-
-const TAB_VALUES = ['coworkers', 'alerts', 'account'] as const satisfies readonly NotificationTab[]
-
-// The Notifications page of the Settings dialog: what reaches this person, coworker by coworker, the
-// alerts on runs, and the emails of their account.
-export function NotificationsPage() {
+// What reaches this person in the workspace, coworker by coworker.
+export function CoworkerNotificationsPage() {
     const t = useTranslations('dialogs.notifications')
-    const ta = useTranslations('notifications.settings.alerts')
     const targetAgentId = useNotificationsStore(s => s.targetAgentId)
-    const landing = useNotificationsStore(s => s.landing)
     const agents = useBoardStore(s => s.agents)
     const { prefs, update, setCoworkerRule } = useNotificationPrefs()
-    const runAlerts = useRunAlerts()
-    const [activeTab, setActiveTab] = useState<NotificationTab>(landing.tab)
-    const [editingId, setEditingId] = useState<string | null>(landing.tab === 'alerts' ? landing.alertId : null)
-
-    const tabs = TAB_VALUES.map(value => ({ value, label: t(`tabs.${value}`) }))
     // The Chief of Staff's rules are kept under the name the apps call it by, beside the board's coworkers.
     const foremanName = useTranslations('workspaceView.foreman')('name', useForemanName())
     const coworkers = useMemo(() => [{ id: FOREMAN_AGENT_ID, name: foremanName }, ...agents.map(agent => ({ id: agent.id, name: agent.name }))], [agents, foremanName])
+
+    return (
+        <div className="px-4 py-5">
+            <CoworkerNotificationSettings
+                prefs={prefs}
+                coworkers={coworkers}
+                onUpdate={update}
+                onSetCoworkerRule={setCoworkerRule}
+                pinnedCoworkerId={targetAgentId}
+                renderPicker={({ exclude, onPick }) => <AgentCombobox value={undefined} onChange={onPick} exclude={exclude} placeholder={t('pickCoworker')} className="w-full" />}
+            />
+        </div>
+    )
+}
+
+// The alerts on runs: the list, then one alert as a step the header goes back from.
+export function RunAlertsPage() {
+    const ta = useTranslations('notifications.settings.alerts')
+    const agents = useBoardStore(s => s.agents)
+    const runAlerts = useRunAlerts()
+    // An alert that went off lands on its rule once: going back to the list stays there.
+    const [editingId, setEditingId] = useState<string | null>(() => useNotificationsStore.getState().alertId)
+    useEffect(() => {
+        useNotificationsStore.setState({ alertId: null })
+    }, [])
+
     // The Chief of Staff's conversations are each member's own: an alert counts the board's coworkers.
     const alertCoworkers = useMemo(() => agents.map(agent => ({ id: agent.id, name: agent.name })), [agents])
-
     const alerts = runAlerts.alerts
-    const editing = activeTab === 'alerts' ? alerts?.find(alert => alert.id === editingId) : undefined
+    const editing = alerts?.find(alert => alert.id === editingId)
     const estimate = useAlertEstimate(editing)
-    const changeTab = (tab: NotificationTab) => {
-        setActiveTab(tab)
-        setEditingId(null)
-    }
 
     useSettingsSubPage(
         editing
@@ -79,32 +86,16 @@ export function NotificationsPage() {
                       </ConfirmDialog>
                   ),
               }
-            : { key: `tab-${activeTab}`, description: t(`descriptions.${activeTab}`) }
+            : null
     )
 
     return (
-        <>
-            {!editing && <SettingsPageTabs tabs={tabs} tab={activeTab} onTabChange={changeTab} />}
-            <PanelSteps stepKey={editing ? 'alert' : `tab-${activeTab}`} depth={editing ? 1 : 0}>
-                <div className="px-4 py-5">
-                    {activeTab === 'coworkers' && (
-                        <CoworkerNotificationSettings
-                            prefs={prefs}
-                            coworkers={coworkers}
-                            onUpdate={update}
-                            onSetCoworkerRule={setCoworkerRule}
-                            pinnedCoworkerId={targetAgentId}
-                            renderPicker={({ exclude, onPick }) => <AgentCombobox value={undefined} onChange={onPick} exclude={exclude} placeholder={t('pickCoworker')} className="w-full" />}
-                        />
-                    )}
-
-                    {activeTab === 'alerts' && editing && <RunAlertEditor alert={editing} coworkers={alertCoworkers} estimate={estimate} onChange={next => runAlerts.update(upsertAlert(alerts ?? [], next))} />}
-                    {activeTab === 'alerts' && !editing && alerts && <RunAlertsRuleList alerts={alerts} coworkers={alertCoworkers} onChange={runAlerts.update} onEdit={setEditingId} fired={runAlerts.fired} />}
-                    {activeTab === 'alerts' && !alerts && (runAlerts.loadFailed ? <RunAlertsLoadError onRetry={runAlerts.retry} /> : <RunAlertsSkeleton />)}
-
-                    {activeTab === 'account' && <AccountEmails categories={prefs.categories} onChange={(category, value) => update({ categories: { [category]: value } })} />}
-                </div>
-            </PanelSteps>
-        </>
+        <PanelSteps stepKey={editing ? 'alert' : 'list'} depth={editing ? 1 : 0}>
+            <div className="px-4 py-5">
+                {editing && <RunAlertEditor alert={editing} coworkers={alertCoworkers} estimate={estimate} onChange={next => runAlerts.update(upsertAlert(alerts ?? [], next))} />}
+                {!editing && alerts && <RunAlertsRuleList alerts={alerts} coworkers={alertCoworkers} onChange={runAlerts.update} onEdit={setEditingId} fired={runAlerts.fired} />}
+                {!alerts && (runAlerts.loadFailed ? <RunAlertsLoadError onRetry={runAlerts.retry} /> : <RunAlertsSkeleton />)}
+            </div>
+        </PanelSteps>
     )
 }

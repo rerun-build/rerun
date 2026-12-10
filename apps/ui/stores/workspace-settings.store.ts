@@ -30,7 +30,7 @@ type WorkspaceSettingsState = {
 function openPanel(panel: WorkspaceDialogPanel | null): Pick<WorkspaceSettingsState, 'panel' | 'focus'> {
     const page = panel && PANEL_SETTINGS_PAGE[panel]
     if (!page) return { panel, focus: null }
-    useSettingsStore.getState().openSettings(page, panel === 'webhooks' || panel === 'api_keys' ? { tab: panel } : undefined)
+    useSettingsStore.getState().openSettings(page)
     return { panel: null, focus: null }
 }
 

@@ -38,17 +38,20 @@ describe('the openers of the Settings dialog', () => {
 
     it('opens the notifications on their page, keeping the coworker or the alert asked for', () => {
         useNotificationsStore.getState().openNotifications('agent-1')
-        expect(shown().page).toBe('notifications')
+        expect(shown().page).toBe('coworker_notifications')
         expect(useNotificationsStore.getState().targetAgentId).toBe('agent-1')
         useNotificationsStore.getState().openAlerts('alert-1')
-        expect(useNotificationsStore.getState().landing).toEqual({ tab: 'alerts', alertId: 'alert-1' })
+        expect(shown().page).toBe('alerts')
+        expect(useNotificationsStore.getState()).toMatchObject({ targetAgentId: null, alertId: 'alert-1' })
+        useNotificationsStore.getState().openNotifications()
+        expect(useNotificationsStore.getState().alertId).toBeNull()
     })
 
     it('counts every request, so one aimed at the page already shown starts it over', () => {
         useWorkspaceSettingsStore.getState().openWorkspacePanel('api_keys')
         const first = useSettingsStore.getState().request
         useWorkspaceSettingsStore.getState().openWorkspacePanel('webhooks')
-        expect(shown()).toEqual({ open: true, page: 'developers', landing: { tab: 'webhooks' } })
+        expect(shown()).toEqual({ open: true, page: 'webhooks', landing: {} })
         expect(useSettingsStore.getState().request).toBe(first + 1)
         useSettingsStore.getState().setPage('usage')
         expect(useSettingsStore.getState().request).toBe(first + 1)
@@ -59,7 +62,7 @@ describe('the openers of the Settings dialog', () => {
         expect(shown().page).toBe('general')
         expect(useWorkspaceSettingsStore.getState().panel).toBeNull()
         useWorkspaceSettingsStore.getState().openWorkspacePanel('webhooks')
-        expect(shown()).toEqual({ open: true, page: 'developers', landing: { tab: 'webhooks' } })
+        expect(shown()).toEqual({ open: true, page: 'webhooks', landing: {} })
         useWorkspaceSettingsStore.getState().setPanel('members')
         expect(shown().page).toBe('members')
 

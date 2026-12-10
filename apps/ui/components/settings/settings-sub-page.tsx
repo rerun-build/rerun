@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useCallback, useContext, useEffect, useEffectEvent, type ComponentType, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useEffectEvent, type ComponentType, type ReactNode } from 'react'
 
 // What a page of the Settings dialog tells its header. With `onBack`, a step inside the page (change
 // the email, open a member, edit an alert) that the header names and goes back from. Without it, the
@@ -24,17 +24,4 @@ export function useSettingsSubPage(page: SettingsSubPage | null) {
     const sync = useEffectEvent(() => report(page))
     useEffect(() => sync(), [page?.key, page?.title, page?.description])
     useEffect(() => () => report(null), [report])
-}
-
-// A page that holds others behind tabs hides its tabs while one of them is in a step.
-export function SettingsSubPageRelay({ onStep, children }: { onStep: (inStep: boolean) => void; children: ReactNode }) {
-    const report = useContext(SettingsSubPageContext)
-    const relay = useCallback(
-        (page: SettingsSubPage | null) => {
-            onStep(!!page?.onBack)
-            report(page)
-        },
-        [onStep, report]
-    )
-    return <SettingsSubPageContext.Provider value={relay}>{children}</SettingsSubPageContext.Provider>
 }

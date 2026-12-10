@@ -331,6 +331,16 @@
                 "label": "API 與 MCP",
                 "description": "API 金鑰、MCP 和 Webhook。"
             },
+            "apiKeys": {
+                "label": "API 金鑰",
+                "title": "API 金鑰與 MCP",
+                "description": "供您的工具使用的金鑰和 MCP 伺服器。"
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "title": "Webhook",
+                "description": "傳送到您自有端點的事件。"
+            },
             "auditLog": {
                 "label": "稽核記錄",
                 "description": "誰在何時變更了什麼。"
@@ -343,9 +353,23 @@
                 "label": "安全性",
                 "description": "兩步驟驗證、密碼金鑰和工作階段。"
             },
+            "emails": {
+                "label": "電子郵件",
+                "description": "選擇您要接收哪些帳號電子郵件。"
+            },
             "notifications": {
                 "label": "通知",
                 "description": "哪些內容會送達您，以及送到哪裡。"
+            },
+            "coworkerNotifications": {
+                "label": "同事",
+                "title": "同事通知",
+                "description": "哪些事值得打擾您。變更會自動儲存。"
+            },
+            "alerts": {
+                "label": "提醒",
+                "title": "執行提醒",
+                "description": "執行失敗或核准堆積時通知您。"
             },
             "preferences": {
                 "label": "偏好設定",
