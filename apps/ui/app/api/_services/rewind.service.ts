@@ -134,7 +134,9 @@ export async function readRewindView(ctx: WorkspaceContext): Promise<RewindView>
     return {
         year,
         shareUrl: url,
-        brand: { organizationId: brand.organizationId, name: brand.name, iconUrl: brand.iconUrl, color: brand.color, chiefOfStaffImageUrl: brand.chiefOfStaffImageUrl },
+        // A white label workspace has no Chief of Staff, so no picture of it: the field stays for the builds
+        // of the app that read it.
+        brand: { organizationId: brand.organizationId, name: brand.name, iconUrl: brand.iconUrl, color: brand.color, chiefOfStaffImageUrl: null },
     }
 }
 

@@ -335,13 +335,6 @@
             "name": "图片名称",
             "namePlaceholder": "名称",
             "remove": "移除 {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "显示在您运营的每个工作区中。",
-            "chiefOfStaffInitials": "没有图片时，显示其首字母。",
-            "upload": "上传",
-            "replace": "替换",
-            "useInitials": "使用首字母",
             "problems": {
                 "type": "{name} 不是 PNG、JPEG 或 WebP 图片。",
                 "tooLarge": "{name} 超过 {max} MB。"
@@ -583,7 +576,6 @@
         "admin": "管理员",
         "search": "搜索",
         "inbox": "收件箱",
-        "chief": "Chief of Staff",
         "credits": "积分",
         "creditsLeft": "剩余 {amount}",
         "tier": "均衡",
@@ -597,7 +589,6 @@
         "optionSmall": "38 个小团队",
         "optionHiring": "7 家正在招聘的公司",
         "lines": {
-            "chief": "早间例行查看已完成。",
             "nova": "草稿已就绪：900 字，三个部分。",
             "ledger": "十月发票",
             "pulse": "批准里昂的潜在客户",

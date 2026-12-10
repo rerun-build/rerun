@@ -404,13 +404,6 @@
             "name": "Image name",
             "namePlaceholder": "Name",
             "remove": "Remove {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Shown in every workspace you run.",
-            "chiefOfStaffInitials": "Without an image, it shows its initials.",
-            "upload": "Upload",
-            "replace": "Replace",
-            "useInitials": "Use initials",
             "problems": {
                 "type": "{name} is not a PNG, JPEG or WebP image.",
                 "tooLarge": "{name} is over {max} MB."
@@ -652,7 +645,6 @@
         "admin": "Admin",
         "search": "Search",
         "inbox": "Inbox",
-        "chief": "Chief of Staff",
         "credits": "Credits",
         "creditsLeft": "{amount} left",
         "tier": "Balanced",
@@ -666,7 +658,6 @@
         "optionSmall": "The 38 small teams",
         "optionHiring": "The 7 that are hiring",
         "lines": {
-            "chief": "Morning check-in done.",
             "nova": "The draft is ready: 900 words, three sections.",
             "ledger": "October invoices",
             "pulse": "Approve the Lyon prospects",

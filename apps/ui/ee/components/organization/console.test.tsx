@@ -728,7 +728,7 @@ describe('BrandView', () => {
     const view = (onSave = vi.fn(ok), block: 'ownerOnly' | null = null) => (
         <>
             <a href="#elsewhere">Elsewhere</a>
-            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} coworkerImages={[]} chiefOfStaffImageUrl={null} block={block} onSave={onSave} />
+            <BrandView fields={FIELDS} brand={BRAND} iconUrl={null} coworkerImages={[]} block={block} onSave={onSave} />
         </>
     )
 

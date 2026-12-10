@@ -335,13 +335,6 @@
             "name": "画像の名前",
             "namePlaceholder": "名前",
             "remove": "{name}を削除",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "運営するすべてのワークスペースに表示されます。",
-            "chiefOfStaffInitials": "画像がない場合はイニシャルが表示されます。",
-            "upload": "アップロード",
-            "replace": "置き換え",
-            "useInitials": "イニシャルを使用",
             "problems": {
                 "type": "{name}はPNG、JPEG、WebPの画像ではありません。",
                 "tooLarge": "{name}は{max} MBを超えています。"
@@ -583,7 +576,6 @@
         "admin": "管理者",
         "search": "検索",
         "inbox": "受信箱",
-        "chief": "Chief of Staff",
         "credits": "クレジット",
         "creditsLeft": "残り{amount}",
         "tier": "バランス",
@@ -597,7 +589,6 @@
         "optionSmall": "38社の小規模チーム",
         "optionHiring": "採用中の7社",
         "lines": {
-            "chief": "朝の確認が完了しました。",
             "nova": "下書きができました：900語、3セクションです。",
             "ledger": "10月の請求書",
             "pulse": "リヨンの見込み客を承認",

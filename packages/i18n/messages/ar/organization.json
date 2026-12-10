@@ -335,13 +335,6 @@
             "name": "اسم الصورة",
             "namePlaceholder": "الاسم",
             "remove": "إزالة {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "تظهر في كل مساحة عمل تديرها.",
-            "chiefOfStaffInitials": "بدون صورة، تظهر الأحرف الأولى منه.",
-            "upload": "رفع",
-            "replace": "استبدال",
-            "useInitials": "استخدام الأحرف الأولى",
             "problems": {
                 "type": "{name} ليست صورة PNG أو JPEG أو WebP.",
                 "tooLarge": "{name} أكبر من {max} ميغابايت."
@@ -583,7 +576,6 @@
         "admin": "مشرف",
         "search": "بحث",
         "inbox": "صندوق الوارد",
-        "chief": "Chief of Staff",
         "credits": "الأرصدة",
         "creditsLeft": "المتبقي {amount}",
         "tier": "متوازن",
@@ -597,7 +589,6 @@
         "optionSmall": "الفرق الصغيرة الـ38",
         "optionHiring": "الوكالات الـ7 التي توظّف",
         "lines": {
-            "chief": "اكتملت المتابعة الصباحية.",
             "nova": "المسودة جاهزة: 900 كلمة، ثلاثة أقسام.",
             "ledger": "فواتير أكتوبر",
             "pulse": "الموافقة على العملاء المحتملين في ليون",

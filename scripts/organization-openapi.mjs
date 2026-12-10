@@ -97,6 +97,7 @@ function operationOf(z, contracts, name, op) {
         responses: { [String(op.status)]: success, default: failure },
         'x-mint': { metadata: { title: titleOf(name), sidebarTitle: titleOf(name) }, content: contentOf(contracts, name, op) },
     }
+    if (op.deprecated) operation.deprecated = true
     if (op.body) operation.requestBody = { required: true, content: { 'application/json': { schema: schemaOf(z, op.body, 'input') } } }
     return operation
 }

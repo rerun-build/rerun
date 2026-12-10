@@ -335,13 +335,6 @@
             "name": "Назва зображення",
             "namePlaceholder": "Назва",
             "remove": "Видалити {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Показується в кожному робочому просторі, яким ви керуєте.",
-            "chiefOfStaffInitials": "Без зображення показує свої ініціали.",
-            "upload": "Завантажити",
-            "replace": "Замінити",
-            "useInitials": "Використати ініціали",
             "problems": {
                 "type": "{name}: це не зображення PNG, JPEG або WebP.",
                 "tooLarge": "{name}: розмір перевищує {max} МБ."
@@ -583,7 +576,6 @@
         "admin": "Адміністратор",
         "search": "Пошук",
         "inbox": "Вхідні",
-        "chief": "Chief of Staff",
         "credits": "Кредити",
         "creditsLeft": "Залишилось {amount}",
         "tier": "Збалансований",
@@ -597,7 +589,6 @@
         "optionSmall": "38 невеликим командам",
         "optionHiring": "7 агенціям, що наймають",
         "lines": {
-            "chief": "Ранкову перевірку завершено.",
             "nova": "Чернетка готова: 900 слів, три розділи.",
             "ledger": "Рахунки за жовтень",
             "pulse": "Схваліть потенційних клієнтів з Ліона",

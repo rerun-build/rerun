@@ -335,13 +335,6 @@
             "name": "이미지 이름",
             "namePlaceholder": "이름",
             "remove": "{name} 제거",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "운영하는 모든 워크스페이스에 표시돼요.",
-            "chiefOfStaffInitials": "이미지가 없으면 이니셜이 표시돼요.",
-            "upload": "업로드",
-            "replace": "바꾸기",
-            "useInitials": "이니셜 사용",
             "problems": {
                 "type": "PNG, JPEG, WebP 이미지가 아니에요: {name}",
                 "tooLarge": "{max}MB를 넘어요: {name}"
@@ -583,7 +576,6 @@
         "admin": "관리자",
         "search": "검색",
         "inbox": "받은편지함",
-        "chief": "Chief of Staff",
         "credits": "크레딧",
         "creditsLeft": "{amount} 남음",
         "tier": "균형",
@@ -597,7 +589,6 @@
         "optionSmall": "소규모 팀 38곳",
         "optionHiring": "채용 중인 7곳",
         "lines": {
-            "chief": "아침 점검 완료.",
             "nova": "초안이 준비됐어요. 900단어, 세 섹션이에요.",
             "ledger": "10월 청구서",
             "pulse": "리옹 잠재 고객 승인",

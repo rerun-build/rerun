@@ -366,6 +366,7 @@ type OperationInput = {
     status?: number
     // Only an owner of the organization may: the team, the brand.
     ownerOnly?: true
+    deprecated?: true
     // Runs this account tool in the workspace, its arguments the body: the same code as the workspace's
     // own MCP server, acting as the organization's team.
     accountTool?: string
@@ -441,7 +442,8 @@ export const organizationApi = {
         path: '/organization/chief-of-staff-image',
         access: 'write',
         ownerOnly: true,
-        description: 'Set the picture of the Chief of Staff in every workspace of the organization: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square. `image: null` goes back to its initials. Owner keys only.',
+        description: 'Deprecated, does nothing: a workspace the organization runs has no Chief of Staff, so there is no picture to set. Still accepted, and answers the library with `chiefOfStaffImageUrl: null`. Owner keys only.',
+        deprecated: true,
         body: z.object({ image: imageUploadSchema.nullable() }),
         response: coworkerImagesViewSchema,
     }),

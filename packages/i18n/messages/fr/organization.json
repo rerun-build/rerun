@@ -335,13 +335,6 @@
             "name": "Nom de l’image",
             "namePlaceholder": "Nom",
             "remove": "Retirer {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "Affiché dans chaque workspace que vous gérez.",
-            "chiefOfStaffInitials": "Sans image, il affiche ses initiales.",
-            "upload": "Importer",
-            "replace": "Remplacer",
-            "useInitials": "Utiliser les initiales",
             "problems": {
                 "type": "{name} n’est pas une image PNG, JPEG ou WebP.",
                 "tooLarge": "{name} dépasse {max} Mo."
@@ -583,7 +576,6 @@
         "admin": "Admin",
         "search": "Rechercher",
         "inbox": "Boîte de réception",
-        "chief": "Chief of Staff",
         "credits": "Crédits",
         "creditsLeft": "{amount} restants",
         "tier": "Équilibré",
@@ -597,7 +589,6 @@
         "optionSmall": "Les 38 petites équipes",
         "optionHiring": "Les 7 qui recrutent",
         "lines": {
-            "chief": "Check-in du matin terminé.",
             "nova": "Le brouillon est prêt : 900 mots, trois sections.",
             "ledger": "Factures d’octobre",
             "pulse": "Valider les prospects de Lyon",

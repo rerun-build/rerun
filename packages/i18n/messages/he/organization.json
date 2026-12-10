@@ -335,13 +335,6 @@
             "name": "שם התמונה",
             "namePlaceholder": "שם",
             "remove": "להסיר את {name}",
-            "chiefOfStaff": "Chief of Staff",
-            "chiefOfStaffName": "Chief of Staff",
-            "chiefOfStaffHint": "מוצג בכל סביבת עבודה שאתם מפעילים.",
-            "chiefOfStaffInitials": "בלי תמונה, יוצגו ראשי התיבות שלו.",
-            "upload": "להעלות",
-            "replace": "להחליף",
-            "useInitials": "להשתמש בראשי תיבות",
             "problems": {
                 "type": "{name} אינו קובץ תמונה מסוג PNG, JPEG או WebP.",
                 "tooLarge": "{name} גדול מ-{max}MB."
@@ -583,7 +576,6 @@
         "admin": "מנהל",
         "search": "חיפוש",
         "inbox": "תיבת דואר",
-        "chief": "Chief of Staff",
         "credits": "קרדיטים",
         "creditsLeft": "נשארו {amount}",
         "tier": "מאוזן",
@@ -597,7 +589,6 @@
         "optionSmall": "38 הצוותים הקטנים",
         "optionHiring": "7 הסוכנויות שמגייסות",
         "lines": {
-            "chief": "עדכון הבוקר הושלם.",
             "nova": "הטיוטה מוכנה: 900 מילים, שלושה חלקים.",
             "ledger": "חשבוניות אוקטובר",
             "pulse": "לאשר את הלידים מליון",

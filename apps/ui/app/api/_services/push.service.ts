@@ -87,13 +87,13 @@ export async function pushNotification(supabase: SupabaseClient<Database>, conte
     }
 }
 
-// The Chief of Staff wears no look: it is drawn as its orb. In a white label workspace a coworker
-// wears its picture or its initials, and the Chief of Staff its agency's picture. A look that cannot be
-// read costs the push its own portrait, never the push.
+// The Chief of Staff wears no look: it is drawn as its orb, and a white label workspace has none. There
+// a coworker wears its picture or its initials. A look that cannot be read costs the push its own
+// portrait, never the push.
 async function portraitOf(supabase: SupabaseClient<Database>, agentId: string | null, name: string, brand: Brand): Promise<string | null> {
     if (!agentId) return null
     const whiteLabel = isWhiteLabel(brand)
-    if (agentId === FOREMAN_AGENT_ID) return whiteLabel ? whiteLabelPortraitUrl({ imageUrl: brand.chiefOfStaffImageUrl, name, color: brand.color }, brandAppUrl(brand)) : coworkerPortraitUrl(agentId, null)
+    if (agentId === FOREMAN_AGENT_ID) return coworkerPortraitUrl(agentId, null)
     const { data: agent, error } = await selectMaybeSingle(supabase, 'agents', ['look'] as const, { id: agentId })
     if (error) console.error('[push] failed to read the look of a coworker', error)
     if (!agent) return null
