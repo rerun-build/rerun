@@ -48,10 +48,16 @@ export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: 
     const [busy, setBusy] = useState(false)
     const adminOnly = listing.isAdmin ? undefined : t('reasons.adminOnly')
 
-    const toggle = async (agentId: string, on: boolean) => {
+    // A Box's switch lends it to each of its coworkers in turn, then reads the Vault once.
+    const toggle = async (agentIds: string[], on: boolean) => {
         setBusy(true)
-        const res = on ? await attachVaultPaidAccountAction(account.slug, account.connectionId, agentId) : await detachVaultPaidAccountAction(account.slug, account.connectionId, agentId)
-        if (!res.ok) toast.error(errorText(res, t('errors.changeFailed')))
+        for (const agentId of agentIds) {
+            const res = on ? await attachVaultPaidAccountAction(account.slug, account.connectionId, agentId) : await detachVaultPaidAccountAction(account.slug, account.connectionId, agentId)
+            if (!res.ok) {
+                toast.error(errorText(res, t('errors.changeFailed')))
+                break
+            }
+        }
         await onChanged()
         setBusy(false)
     }
@@ -66,7 +72,8 @@ export function VaultPaidAccountDetail({ account, listing, onBack, onChanged }: 
                     <VaultCoworkersGroup
                         coworkers={listing.coworkers}
                         isOn={coworker => account.agentIds.includes(coworker.id)}
-                        onToggle={(coworker, on) => void toggle(coworker.id, on)}
+                        onToggle={(coworker, on) => void toggle([coworker.id], on)}
+                        onToggleMany={(coworkers, on) => void toggle(coworkers.map(coworker => coworker.id), on)}
                         everyone={false}
                         everyoneReason={t('reasons.paidAppEveryone')}
                         hiddenCoworkers={account.hiddenAgents}

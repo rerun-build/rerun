@@ -88,7 +88,9 @@
         "accountName": "Nombre de la cuenta",
         "namePlaceholder": "Ponle nombre a esta cuenta",
         "renameSecret": "Cambiar nombre del secreto",
-        "secretName": "Nombre del secreto"
+        "secretName": "Nombre del secreto",
+        "boxHolders": "{count, plural, =0 {Ningún coworker de esta Box lo tiene} other {{count} de {total} lo tienen}}",
+        "wholeBox": "Todos los coworkers de {box}"
     },
     "delete": {
         "button": "Eliminar",
@@ -152,5 +154,22 @@
         "connecting": "Conectando",
         "disconnectDescription": "Sus coworkers pierden sus herramientas de {provider} al instante. Su slot sigue en tu plan, listo para otra cuenta.",
         "disconnected": "{name} desconectada"
+    },
+    "list": {
+        "accounts": "{count, plural, one {# cuenta} other {# cuentas}}",
+        "others": "Servidores y claves",
+        "unnamed": "Cuenta sin nombre",
+        "attention": "Necesita ayuda"
+    },
+    "naming": {
+        "title": "Ponle nombre a esta cuenta",
+        "label": "Nombre de la cuenta",
+        "hint": "Tú y tus coworkers veis este nombre en todos los sitios donde aparece {app}, así que elige uno que la distinga.",
+        "work": "Trabajo",
+        "personal": "Personal",
+        "others": "Tus otras cuentas de {app}",
+        "required": "Ponle un nombre a esta cuenta.",
+        "taken": "Otra cuenta de {app} ya tiene este nombre.",
+        "save": "Guardar"
     }
 }

@@ -88,7 +88,9 @@
         "accountName": "שם החשבון",
         "namePlaceholder": "שם לחשבון הזה",
         "renameSecret": "שינוי שם הסוד",
-        "secretName": "שם הסוד"
+        "secretName": "שם הסוד",
+        "boxHolders": "{count, plural, =0 {אף עמית ב-Box הזה לא קיבל גישה} other {{count} מתוך {total} קיבלו גישה}}",
+        "wholeBox": "כל העמיתים של {box}"
     },
     "delete": {
         "button": "למחוק",
@@ -152,5 +154,22 @@
         "connecting": "מתחבר",
         "disconnectDescription": "העמיתים שלו מאבדים מיד את כלי ה-{provider} שלהם. המשבצת נשארת בתוכנית שלך, מוכנה לחשבון אחר.",
         "disconnected": "{name} נותק"
+    },
+    "list": {
+        "accounts": "{count, plural, one {חשבון אחד} two {שני חשבונות} other {# חשבונות}}",
+        "others": "שרתים ומפתחות",
+        "unnamed": "חשבון ללא שם",
+        "attention": "דרושה עזרה"
+    },
+    "naming": {
+        "title": "תן שם לחשבון הזה",
+        "label": "שם החשבון",
+        "hint": "אתה והעמיתים שלך רואים את השם הזה בכל מקום ש-{app} מופיע, אז בחר שם שמבדיל אותו.",
+        "work": "עבודה",
+        "personal": "אישי",
+        "others": "החשבונות האחרים שלך ב-{app}",
+        "required": "תן שם לחשבון הזה.",
+        "taken": "חשבון {app} אחר כבר משתמש בשם הזה.",
+        "save": "שמור"
     }
 }

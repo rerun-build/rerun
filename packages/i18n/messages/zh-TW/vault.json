@@ -88,7 +88,9 @@
         "accountName": "帳號名稱",
         "namePlaceholder": "為這個帳號命名",
         "renameSecret": "重新命名密鑰",
-        "secretName": "密鑰名稱"
+        "secretName": "密鑰名稱",
+        "boxHolders": "{count, plural, =0 {此 Box 中沒有同事擁有} other {{total} 位中有 {count} 位擁有}}",
+        "wholeBox": "{box} 的所有同事"
     },
     "delete": {
         "button": "刪除",
@@ -152,5 +154,22 @@
         "connecting": "連線中",
         "disconnectDescription": "使用此帳號的同事會立即失去 {provider} 工具。名額會保留在您的方案中，可供其他帳號使用。",
         "disconnected": "已中斷 {name} 的連線"
+    },
+    "list": {
+        "accounts": "{count, plural, other {# 個帳號}}",
+        "others": "伺服器和金鑰",
+        "unnamed": "未命名帳號",
+        "attention": "需要處理"
+    },
+    "naming": {
+        "title": "為此帳號命名",
+        "label": "帳號名稱",
+        "hint": "您和同事在 {app} 出現的任何地方都會看到這個名稱，請取一個便於區分的名稱。",
+        "work": "工作",
+        "personal": "個人",
+        "others": "您的其他 {app} 帳號",
+        "required": "請為此帳號命名。",
+        "taken": "另一個 {app} 帳號已使用此名稱。",
+        "save": "儲存"
     }
 }

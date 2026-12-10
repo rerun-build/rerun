@@ -104,7 +104,9 @@
         "accountName": "Account name",
         "namePlaceholder": "Name this account",
         "renameSecret": "Rename secret",
-        "secretName": "Secret name"
+        "secretName": "Secret name",
+        "boxHolders": "{count, plural, =0 {No coworker of this Box has it} other {{count} of {total} have it}}",
+        "wholeBox": "Every coworker of {box}"
     },
     "delete": {
         "button": "Delete",
@@ -168,5 +170,22 @@
         "connecting": "Connecting",
         "disconnectDescription": "Its coworkers lose their {provider} tools right away. Its slot stays on your plan, ready for another account.",
         "disconnected": "{name} disconnected"
+    },
+    "list": {
+        "accounts": "{count, plural, one {# account} other {# accounts}}",
+        "others": "Servers and keys",
+        "unnamed": "Unnamed account",
+        "attention": "Needs a hand"
+    },
+    "naming": {
+        "title": "Name this account",
+        "label": "Account name",
+        "hint": "You and your coworkers see this name wherever {app} shows, so pick one that tells it apart.",
+        "work": "Work",
+        "personal": "Personal",
+        "others": "Your other {app} accounts",
+        "required": "Give this account a name.",
+        "taken": "Another {app} account already has this name.",
+        "save": "Save"
     }
 }

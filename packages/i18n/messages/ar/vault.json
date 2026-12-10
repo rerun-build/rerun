@@ -88,7 +88,9 @@
         "accountName": "اسم الحساب",
         "namePlaceholder": "سمِّ هذا الحساب",
         "renameSecret": "إعادة تسمية السر",
-        "secretName": "اسم السر"
+        "secretName": "اسم السر",
+        "boxHolders": "{count, plural, =0 {لا أحد من زملاء هذا Box لديه حق الوصول} other {{count} من {total} لديهم حق الوصول}}",
+        "wholeBox": "كل زملاء {box}"
     },
     "delete": {
         "button": "حذف",
@@ -152,5 +154,22 @@
         "connecting": "جارٍ الربط",
         "disconnectDescription": "يفقد زملاؤه أدوات {provider} فورًا. تبقى الخانة في خطتك، جاهزة لحساب آخر.",
         "disconnected": "تم فصل {name}"
+    },
+    "list": {
+        "accounts": "{count, plural, zero {لا حسابات} one {حساب واحد} two {حسابان} few {# حسابات} many {# حسابًا} other {# حساب}}",
+        "others": "الخوادم والمفاتيح",
+        "unnamed": "حساب بلا اسم",
+        "attention": "يحتاج إلى مساعدة"
+    },
+    "naming": {
+        "title": "سمِّ هذا الحساب",
+        "label": "اسم الحساب",
+        "hint": "أنت وزملاؤك ترون هذا الاسم أينما ظهر {app}، فاختر اسمًا يميّزه.",
+        "work": "العمل",
+        "personal": "شخصي",
+        "others": "حساباتك الأخرى في {app}",
+        "required": "أعطِ هذا الحساب اسمًا.",
+        "taken": "حساب {app} آخر يحمل هذا الاسم بالفعل.",
+        "save": "حفظ"
     }
 }

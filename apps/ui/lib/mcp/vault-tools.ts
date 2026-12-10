@@ -15,7 +15,7 @@ export const VAULT_TOOL_DEFS = [
     {
         name: 'add_vault_entry',
         description:
-            'Add an entry to the Vault, lent at once to the coworkers you name, or to every coworker. kind "app" adds an app of the Rerun library by its slug (from search_connectors); kind "mcp" adds a custom MCP server, by its https address or by the command the machine starts. No credential ever goes through here. The answer is the entry as list_vault shows it: one whose status is needs_auth (a sign-in) or needs_config (a key) waits on the account owner, who finishes it in the Rerun app (workspace menu, Vault); never ask anyone for the credential yourself. A secret, an API key, a custom MCP server that needs a key in a header, and a paid app (LinkedIn Pro, WhatsApp Pro) are added in the app, not here. Lending to a coworker needs Can manage on its Box.',
+            'Add an entry to the Vault, lent at once to the coworkers you name, or to every coworker. kind "app" adds an app of the Rerun library by its slug (from search_connectors); kind "mcp" adds a custom MCP server, by its https address or by the command the machine starts. No credential ever goes through here. The answer is the entry as list_vault shows it: one whose status is needs_auth (a sign-in) or needs_config (a key) waits on the account owner, who finishes it in the Rerun app (workspace menu, Vault); never ask anyone for the credential yourself. A secret, an API key, a custom MCP server that needs a key in a header, and a paid app (LinkedIn Pro, WhatsApp Pro) are added in the app, not here. Lending to a coworker needs Can manage on its Box. Once an app account is signed in, if its name does not tell it apart from another account of the same app, name it with rename_vault_entry.',
         inputSchema: {
             type: 'object',
             properties: {
@@ -73,7 +73,7 @@ export const VAULT_TOOL_DEFS = [
     {
         name: 'rename_vault_entry',
         description:
-            'Rename an entry of the Vault. An app account gets a name of its own, like "Acme org" or "Personal", up to 60 characters: it replaces the account line wherever the app is shown, and signing in again keeps it; pass name null to give it back the name its sign-in reported. A secret takes the new name, up to 120 characters, and keeps its values and its coworkers; it always needs one, so null is refused. A custom MCP server and a paid app account are not renamed here. Needs the right to change the entry (canChange in list_vault). Returns the entry as list_vault shows it.',
+            'Rename an entry of the Vault. Do it unasked when two accounts of one app read alike, or one carries no name of its own, so people and coworkers tell them apart: pick what sets it apart (the email or org it signed in with, its team), then say so. An app account gets a name of its own, like "Acme org" or "Personal", up to 60 characters: it replaces the account line wherever the app is shown, and signing in again keeps it; pass name null to give it back the name its sign-in reported. A secret takes the new name, up to 120 characters, and keeps its values and its coworkers; it always needs one, so null is refused. A custom MCP server and a paid app account are not renamed here. Needs the right to change the entry (canChange in list_vault). Returns the entry as list_vault shows it.',
         inputSchema: {
             type: 'object',
             properties: {

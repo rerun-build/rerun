@@ -88,7 +88,9 @@
         "accountName": "Hesap adı",
         "namePlaceholder": "Bu hesaba bir ad verin",
         "renameSecret": "Gizli anahtarı yeniden adlandır",
-        "secretName": "Gizli anahtar adı"
+        "secretName": "Gizli anahtar adı",
+        "boxHolders": "{count, plural, =0 {Bu Box'ta hiçbir coworker'ın erişimi yok} other {{total} coworker'dan {count} tanesinin erişimi var}}",
+        "wholeBox": "{box} içindeki tüm coworker'lar"
     },
     "delete": {
         "button": "Sil",
@@ -152,5 +154,22 @@
         "connecting": "Bağlanıyor",
         "disconnectDescription": "Coworker'ları {provider} araçlarını hemen kaybeder. Yer planınızda kalır, başka bir hesaba hazır.",
         "disconnected": "{name} bağlantısı kesildi"
+    },
+    "list": {
+        "accounts": "{count, plural, one {# hesap} other {# hesap}}",
+        "others": "Sunucular ve anahtarlar",
+        "unnamed": "Adsız hesap",
+        "attention": "Yardım gerekiyor"
+    },
+    "naming": {
+        "title": "Bu hesaba ad verin",
+        "label": "Hesap adı",
+        "hint": "Siz ve coworker'larınız bu adı {app} her göründüğünde görürsünüz, bu yüzden hesabı ayırt edecek bir ad seçin.",
+        "work": "İş",
+        "personal": "Kişisel",
+        "others": "Diğer {app} hesaplarınız",
+        "required": "Bu hesaba bir ad verin.",
+        "taken": "Başka bir {app} hesabı zaten bu ada sahip.",
+        "save": "Kaydet"
     }
 }

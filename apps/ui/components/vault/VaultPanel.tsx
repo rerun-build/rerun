@@ -10,15 +10,14 @@ import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Icon } from '@/components/ui/icon'
 import { Input } from '@/components/ui/input'
 import { PanelScroller } from '@/components/ui/panel-list'
-import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
-import { useThrownText } from '@/hooks/useErrorText'
+import { RefusalError, useThrownText } from '@/hooks/useErrorText'
 import { KeyIcon, LockKeyholeIcon, PlusIcon, SearchIcon, ServerIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
-import { Badge, ScrollFade, StatusDot } from '@rerun/ui/primitives'
+import { Badge, ScrollFade, StatusDot, useIsMobile } from '@rerun/ui/primitives'
 import { ConnectionTestBadge, type ConnectionTestState } from '@/components/services/ConnectionTestSteps'
 import type { VaultSetupState } from './vault-setup-driver'
 import { VaultAddApp, VaultAppSetup, vaultAppTitle, type VaultAddKind } from './VaultAddApp'
@@ -28,18 +27,20 @@ import { AppIcon } from '@/components/apps/PaidAppViews'
 import { PaidAccountStatusBadge, VaultPaidAccountActions, VaultPaidAccountDetail } from './VaultPaidAccountDetail'
 import type { VaultPaidAccount } from '@/app/api/_services/vault-apps.service'
 import type { VaultCatalogApp } from '@/app/api/_services/vault-install.service'
-import { VaultAppTile } from './VaultAppTile'
 import { VaultHealthBadge } from './VaultConnectionHealth'
 import { neverSignedIn, type VaultEntryHealth, type VaultTestStage } from '@/lib/vault/health'
-import { VaultCoworkerFaces, type VaultUsage } from './VaultCoworkerFaces'
+import type { VaultUsage } from './VaultCoworkerFaces'
 import { matchesVaultQuery, vaultGroupOf } from './vault-text'
 import type { AppSlug } from '@/lib/apps/types'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
+import { renameVaultEntryAction } from '@/app/api/_actions/vault.actions'
+import { VaultAsideNav, VaultList, vaultNavOrder, type VaultListItem } from './VaultList'
+import { VaultNameAccount } from './VaultNameAccount'
 
 // `setup` is the app being set up, with the entry its form's first submit created; `fromCatalog` when it
 // was picked on the Add page, which back returns to.
 type AppSetup = { app: VaultCatalogApp; state: VaultSetupState; fromCatalog: boolean }
-type VaultPage = { kind: 'list' } | { kind: 'detail'; id: string } | { kind: 'paid'; connectionId: string } | { kind: 'add'; addKind?: VaultAddKind; setup?: AppSetup }
+type VaultPage = { kind: 'list' } | { kind: 'detail'; id: string } | { kind: 'name'; id: string } | { kind: 'paid'; connectionId: string } | { kind: 'add'; addKind?: VaultAddKind; setup?: AppSetup }
 
 const setUp = (app: VaultCatalogApp, fromCatalog: boolean): VaultPage => ({ kind: 'add', addKind: 'app', setup: { app, state: { itemId: null, agentIds: [], onItem: () => {} }, fromCatalog } })
 
@@ -57,6 +58,11 @@ type Props = {
     initialEntryId?: string
     // Tests an entry's connection on the box, and keeps what it found there.
     testEntry?: (id: string) => Promise<VaultEntryHealth>
+}
+
+async function renameEntryInVault(id: string, name: string) {
+    const res = await renameVaultEntryAction(id, name)
+    if (!res.ok) throw new RefusalError(res)
 }
 
 const HEALTH_STEP_MS = 700
@@ -98,7 +104,28 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
         }
     }
     const healthOf = (id: string) => (testEntry ? { running: running[id] ?? null, onTest: () => void runTest(id) } : undefined)
-    const [page, setPage] = useState<VaultPage>(initialEntryId ? { kind: 'detail', id: initialEntryId } : { kind: 'list' })
+    const slugs = useMemo(() => [...new Set((listing?.entries ?? []).flatMap(entry => (entry.slug ? [entry.slug] : [])))], [listing])
+    const { resolved: catalog } = useCatalogServices(slugs)
+    const iconOf = (entry: VaultEntryView, size: 'xs' | 'sm' | 'md' = 'sm') => {
+        const row = entry.slug ? catalog.get(entry.slug) : undefined
+        if (row) return <Icon {...serviceIconProps(row.icon, row.category)} size={size} />
+        return <Icon icon={entry.kind === 'secret' ? KeyIcon : ServerIcon} size={size} />
+    }
+    const [asked, setPage] = useState<VaultPage>(initialEntryId ? { kind: 'detail', id: initialEntryId } : { kind: 'list' })
+    const reloadThenOpen = async (next: VaultPage) => {
+        await onChanged()
+        setPage(next)
+    }
+    // Leaving a sign-in its form already stored goes through a reload, so the entry shows and is never added twice.
+    const go = (next: VaultPage) => (asked.kind === 'add' && asked.setup?.state.itemId ? void reloadThenOpen(next) : setPage(next))
+    // Past a phone's width the accounts stay listed beside the one open, so there is no list page: the
+    // first account opens, also in place of one the Vault no longer holds.
+    const aside = !useIsMobile()
+    const navItems = useVaultListItems({ listing, paid, query: '', iconOf, running, onOpen: id => go({ kind: 'detail', id }), onOpenPaid: connectionId => go({ kind: 'paid', connectionId }) })
+    const firstKey = aside ? vaultNavOrder(navItems)[0]?.key : undefined
+    const askedKey = asked.kind === 'detail' || asked.kind === 'name' ? asked.id : asked.kind === 'paid' ? asked.connectionId : null
+    const askedGone = askedKey !== null && !!listing && !listing.entries.some(entry => entry.id === askedKey) && !paid.some(account => account.connectionId === askedKey)
+    const page: VaultPage = (asked.kind === 'list' || askedGone) && firstKey ? { kind: 'detail', id: firstKey } : asked
     const [query, setQuery] = useState('')
     // Kept here rather than in the empty state, which unmounts on every trip to the Add page.
     const [popularApps, setPopularApps] = useState<VaultCatalogApp[] | null>(null)
@@ -112,37 +139,50 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
     }
 
     // Derived rather than synced: an entry deleted here, or gone on a reload, drops the panel back to the list.
-    const selected = page.kind === 'detail' ? listing?.entries.find(entry => entry.id === page.id) : undefined
+    const selected = page.kind === 'detail' || page.kind === 'name' ? listing?.entries.find(entry => entry.id === page.id) : undefined
+    // Only an app account is named after its sign-in, and only by a machine that can rename it: a server
+    // or a key opens on its own page.
+    const namingStep = page.kind === 'name' && selected?.kind === 'service' && listing?.canRename && listing
     const selectedPaid = page.kind === 'paid' || page.kind === 'detail' ? paid.find(account => account.connectionId === (page.kind === 'paid' ? page.connectionId : page.id)) : undefined
     const setup = page.kind === 'add' ? page.setup : undefined
-    const stepKey = page.kind === 'add' ? (setup ? `add:${setup.app.slug}` : 'add') : (selected?.id ?? selectedPaid?.connectionId ?? 'list')
-    const depth = stepKey === 'list' ? 0 : setup?.fromCatalog ? 2 : 1
+    const stepKey = page.kind === 'add' ? (setup ? `add:${setup.app.slug}` : 'add') : namingStep ? `name:${selected.id}` : (selected?.id ?? selectedPaid?.connectionId ?? 'list')
+    const depth = stepKey === 'list' || (aside && page.kind !== 'add') ? 0 : setup?.fromCatalog ? 2 : 1
     const back = () => setPage({ kind: 'list' })
     // What the page under the header is doing, kept here because the header shows it: the key a form
     // is testing, the sign-in under way. Each belongs to the page it was started on.
     const [test, setTest] = useState<{ step: string; state: ConnectionTestState } | null>(null)
     const [signIn, setSignIn] = useState<{ step: string; attempt: SignInAttempt } | null>(null)
-    const selectedRun = page.kind === 'detail' ? running[page.id] : undefined
+    const selectedRun = selected ? running[selected.id] : undefined
     const testHere = test?.step === stepKey ? test.state : selectedRun ? { phase: 'testing' as const, step: TEST_STEP[selectedRun] } : null
     const signInHere = signIn?.step === stepKey ? signIn.attempt : null
     const reportTest = (state: ConnectionTestState | null) => setTest(state ? { step: stepKey, state } : null)
     const reportSignIn = (attempt: SignInAttempt | null) => setSignIn(attempt ? { step: stepKey, attempt } : null)
     // An entry the form already stored (kept through an outage) opens on the way back, so it is never added twice.
     const leaveSetup = () => {
-        if (setup?.state.itemId) return void addedThenOpen(setup.state.itemId)
+        if (setup?.state.itemId) return void reloadThenOpen({ kind: 'detail', id: setup.state.itemId })
         setPage(setup?.fromCatalog ? { kind: 'add', addKind: 'app' } : { kind: 'list' })
     }
-    const addedThenOpen = async (id: string) => {
-        await onChanged()
-        setPage({ kind: 'detail', id })
+    // A connected account is named before anything else; leaving that page keeps the name its sign-in reported.
+    const addedThenOpen = (id: string) => reloadThenOpen({ kind: 'name', id })
+    const named = async (id: string, name: string) => {
+        try {
+            await renameEntryInVault(id, name)
+            await onChanged()
+            setPage({ kind: 'detail', id })
+        } catch (err) {
+            toast.error(thrownText(err, t('errors.changeFailed')))
+        }
     }
-
-    const slugs = useMemo(() => [...new Set((listing?.entries ?? []).flatMap(entry => (entry.slug ? [entry.slug] : [])))], [listing])
-    const { resolved: catalog } = useCatalogServices(slugs)
-    const iconOf = (entry: VaultEntryView, size: 'sm' | 'md' = 'sm') => {
-        const row = entry.slug ? catalog.get(entry.slug) : undefined
-        if (row) return <Icon {...serviceIconProps(row.icon, row.category)} size={size} />
-        return <Icon icon={entry.kind === 'secret' ? KeyIcon : ServerIcon} size={size} />
+    const namingProps = (entry: VaultEntryView) => {
+        const siblings = (listing?.entries ?? []).filter(other => other.slug === entry.slug && other.id !== entry.id)
+        return {
+            app: entry.name,
+            icon: iconOf(entry),
+            suggestion: entry.label ?? (siblings.length > 0 ? `${entry.name} ${siblings.length + 1}` : entry.name),
+            reported: entry.label,
+            others: siblings.flatMap(other => vaultAccountLabel(other) ?? []),
+            onSave: (name: string) => named(entry.id, name),
+        }
     }
 
     const addReason = listing && !listing.canAdd ? t('reasons.manageAny') : undefined
@@ -162,15 +202,16 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
             : page.kind === 'add'
               ? { icon: PlusIcon, title: t('addPage.title'), description: t('description'), onBack: back, ...toBack }
               : selectedPaid && listing
-                ? { icon: <AppIcon slug={selectedPaid.slug} size="md" />, title: selectedPaid.name, description: selectedPaid.label, actions: <VaultPaidAccountActions account={selectedPaid} listing={listing} />, onBack: back, ...toBack }
-                : selected && listing
+                ? { icon: <AppIcon slug={selectedPaid.slug} size="md" />, title: selectedPaid.name, description: selectedPaid.label, actions: <VaultPaidAccountActions account={selectedPaid} listing={listing} />, ...(aside ? {} : { onBack: back, ...toBack }) }
+                : namingStep
+                  ? { icon: iconOf(selected, 'md'), title: t('naming.title'), description: selected.name, ...(aside ? {} : { onBack: back, ...toBack }) }
+                  : selected && listing
                   ? {
                         icon: iconOf(selected, 'md'),
                         title: <VaultEntryTitle key={selected.id} entry={selected} onChanged={onChanged} />,
                         description: <VaultEntrySubtitle key={selected.id} entry={selected} listing={listing} onChanged={onChanged} />,
                         actions: <VaultEntryActions entry={selected} listing={listing} test={testHere} signIn={signInHere} onSignIn={reportSignIn} />,
-                        onBack: back,
-                        ...toBack,
+                        ...(aside ? {} : { onBack: back, ...toBack }),
                     }
                   : {
                         icon: LockKeyholeIcon,
@@ -183,7 +224,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
                         ),
                     }
 
-    return (
+    const pane = (
         <>
             <DialogHeaderBar {...header} page={{ key: stepKey, depth }} />
             <div className="flex min-h-0 flex-1 flex-col">
@@ -205,10 +246,21 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
                         />
                     ) : selectedPaid && listing ? (
                         <VaultPaidAccountDetail account={selectedPaid} listing={listing} onBack={back} onChanged={onChanged} />
+                    ) : namingStep ? (
+                        <VaultNameAccount key={selected.id} {...namingProps(selected)} />
                     ) : selected && listing ? (
-                        <VaultEntryDetail entry={selected} listing={listing} signIn={signInHere} onSignIn={reportSignIn} onTestChange={reportTest} onBack={back} onChanged={onChanged} health={healthOf(selected.id)} />
+                        <VaultEntryDetail
+                            entry={selected}
+                            listing={listing}
+                            signIn={signInHere}
+                            onSignIn={reportSignIn}
+                            onTestChange={reportTest}
+                            onBack={back}
+                            onChanged={onChanged}
+                            health={healthOf(selected.id)}
+                        />
                     ) : !listing ? (
-                        error ? <p className="p-4 text-sm text-muted-foreground">{error}</p> : <VaultSkeleton />
+                        error ? <p className="p-4 text-sm text-muted-foreground">{error}</p> : <VaultSkeleton aside={aside} />
                     ) : empty ? (
                         <PanelScroller className="flex flex-col p-4">
                             <VaultEmpty addReason={addReason} apps={popularApps} onApps={setPopularApps} loadApps={loadPopularApps} onPick={app => setPage(setUp(app, false))} onAdd={addKind => setPage({ kind: 'add', addKind })} />
@@ -222,7 +274,7 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
                                         <Input value={query} onChange={e => setQuery(e.target.value)} placeholder={t('search')} className="ps-8" aria-label={t('search')} />
                                     </div>
                                 )}
-                                <VaultGroups listing={listing} paid={paid} query={query} iconOf={iconOf} onOpen={id => setPage({ kind: 'detail', id })} onOpenPaid={connectionId => setPage({ kind: 'paid', connectionId })} running={running} />
+                                <VaultListShown listing={listing} paid={paid} query={query} iconOf={iconOf} onOpen={id => setPage({ kind: 'detail', id })} onOpenPaid={connectionId => setPage({ kind: 'paid', connectionId })} running={running} />
                             </div>
                         </ScrollFade>
                     )}
@@ -230,72 +282,72 @@ export function VaultPanel({ listing: loaded, paid = [], error, onChanged, loadP
             </div>
         </>
     )
+    if (!aside || (!listing && error)) return pane
+    return (
+        <div className="grid min-h-0 w-full flex-1 grid-cols-[15rem_minmax(0,1fr)]">
+            {listing ? (
+                <VaultAsideNav items={navItems} activeKey={page.kind === 'detail' || page.kind === 'name' ? page.id : page.kind === 'paid' ? page.connectionId : null} adding={page.kind === 'add'} addReason={addReason} onAdd={() => go({ kind: 'add' })} />
+            ) : (
+                <VaultAsideSkeleton />
+            )}
+            <div className="flex min-h-0 min-w-0 flex-col">{pane}</div>
+        </div>
+    )
 }
 
-type VaultGroupsProps = {
+type VaultListProps = {
     listing: VaultListing
     paid: VaultPaidAccount[]
     onOpenPaid: (connectionId: string) => void
     query: string
-    iconOf: (entry: VaultEntryView, size?: 'sm' | 'md') => React.ReactNode
+    iconOf: (entry: VaultEntryView, size?: 'xs' | 'sm' | 'md') => React.ReactNode
     onOpen: (id: string) => void
     running: Record<string, VaultTestStage>
 }
 
-// The apps as tiles, recognised by their logo; the MCP servers and the secrets, which have none, as rows below.
-function VaultGroups({ listing, paid, query, iconOf, onOpen, onOpenPaid, running }: VaultGroupsProps) {
+function VaultListShown({ listing, paid, query, iconOf, onOpen, onOpenPaid, running }: VaultListProps) {
     const t = useTranslations('vault')
-    const shown = listing.entries.filter(entry => matchesVaultQuery(entry, query))
-    const shownPaid = paid.filter(account => [account.name, account.label ?? ''].some(text => text.toLowerCase().includes(query.trim().toLowerCase())))
+    const items = useVaultListItems({ listing, paid, query, iconOf, onOpen, onOpenPaid, running })
+    if (items.length === 0) return <p className="py-6 text-center text-sm text-muted-foreground">{t('noMatch')}</p>
+    return <VaultList items={items} />
+}
+
+// Every entry and paid account the query keeps, as the lists of the Vault show them.
+function useVaultListItems({ listing, paid, query, iconOf, onOpen, onOpenPaid, running }: Omit<VaultListProps, 'listing'> & { listing: VaultListing | null }): VaultListItem[] {
+    const t = useTranslations('vault')
+    if (!listing) return []
     const coworkerName = new Map(listing.coworkers.map(coworker => [coworker.id, coworker.name]))
-    if (shown.length === 0 && shownPaid.length === 0) return <p className="py-6 text-center text-sm text-muted-foreground">{t('noMatch')}</p>
-
-    const apps = shown.filter(entry => vaultGroupOf(entry) === 'apps')
-    const others = shown.filter(entry => vaultGroupOf(entry) !== 'apps')
-
-    return (
-        <>
-            {(apps.length > 0 || shownPaid.length > 0) && (
-                <div className="@container">
-                    <div className="grid grid-cols-2 gap-2 @md:grid-cols-3">
-                        {apps.map(entry => (
-                            <VaultAppTile key={entry.id} icon={iconOf(entry, 'md')} name={entry.name} label={vaultAccountLabel(entry)} badges={<VaultStatusBadge entry={entry} running={!!running[entry.id]} dot />} usage={entry} onClick={() => onOpen(entry.id)} />
-                        ))}
-                        {shownPaid.map(account => (
-                            <VaultAppTile
-                                key={account.connectionId}
-                                icon={<AppIcon slug={account.slug} size="md" />}
-                                name={account.name}
-                                label={account.label}
-                                badges={<PaidAccountStatusBadge account={account} dot />}
-                                usage={paidUsage(account, coworkerName)}
-                                onClick={() => onOpenPaid(account.connectionId)}
-                            />
-                        ))}
-                    </div>
-                </div>
-            )}
-            {others.length > 0 && (
-                <div className="space-y-1.5">
-                    {others.map(entry => (
-                        <PanelRow
-                            key={entry.id}
-                            onClick={() => onOpen(entry.id)}
-                            leading={iconOf(entry)}
-                            title={entry.label ? `${entry.name} · ${entry.label}` : entry.name}
-                            description={entry.kind === 'mcp' ? t('addPage.mcp') : t('addPage.secret')}
-                            actions={
-                                <>
-                                    <VaultStatusBadge entry={entry} running={!!running[entry.id]} dot />
-                                    <VaultCoworkerFaces usage={entry} />
-                                </>
-                            }
-                        />
-                    ))}
-                </div>
-            )}
-        </>
-    )
+    return [
+        ...listing.entries
+            .filter(entry => matchesVaultQuery(entry, query))
+            .map(entry => ({
+                key: entry.id,
+                group: vaultGroupOf(entry) === 'apps' ? ('apps' as const) : ('others' as const),
+                appKey: entry.slug ?? entry.id,
+                app: entry.name,
+                account: entry.kind === 'service' ? vaultAccountLabel(entry) : undefined,
+                kindLabel: entry.kind === 'mcp' ? t('addPage.mcp') : t('addPage.secret'),
+                icon: (size: 'xs' | 'sm' | 'md') => iconOf(entry, size),
+                status: <VaultStatusBadge entry={entry} running={!!running[entry.id]} dot />,
+                attention: entry.status !== 'active' || !!entry.health?.lostAt,
+                usage: entry,
+                onOpen: () => onOpen(entry.id),
+            })),
+        ...paid
+            .filter(account => [account.name, account.label ?? ''].some(text => text.toLowerCase().includes(query.trim().toLowerCase())))
+            .map(account => ({
+                key: account.connectionId,
+                group: 'apps' as const,
+                appKey: account.slug,
+                app: account.name,
+                account: account.label ?? undefined,
+                icon: (size: 'xs' | 'sm' | 'md') => <AppIcon slug={account.slug} size={size} />,
+                status: <PaidAccountStatusBadge account={account} dot />,
+                attention: account.status !== 'connected',
+                usage: paidUsage(account, coworkerName),
+                onOpen: () => onOpenPaid(account.connectionId),
+            })),
+    ]
 }
 
 // A paid account names its coworkers by their hub id; the ones the reader cannot see are only counted.
@@ -338,29 +390,40 @@ export function VaultStatusBadge({ entry, running, dot }: { entry: VaultEntryVie
     return null
 }
 
-function VaultSkeleton() {
+// Laid out like what loads: the page of an account beside the column, or the list on a phone.
+function VaultSkeleton({ aside }: { aside: boolean }) {
+    if (!aside) return <div className="space-y-1.5 p-4">{Array.from({ length: 6 }, (_, i) => <SkeletonTwoLines key={i} framed />)}</div>
     return (
-        <div className="space-y-4 p-4">
-            <div className="@container">
-                <div className="grid grid-cols-2 gap-2 @md:grid-cols-3">
-                    {Array.from({ length: 6 }, (_, i) => (
-                        <div key={i} className="flex flex-col gap-3 rounded-md border p-3">
-                            <Skeleton className="size-10 rounded-lg" />
-                            <div className="space-y-1.5">
-                                <Skeleton className="h-3.5 w-20" />
-                                <Skeleton className="h-2.5 w-28 max-w-full" />
-                            </div>
-                            <Skeleton className="h-6 w-14" />
-                        </div>
-                    ))}
-                </div>
+        <div className="space-y-3 p-4">
+            <Skeleton className="h-3.5 w-24" />
+            <Skeleton className="h-14 w-full rounded-md" />
+            <div className="grid gap-2 sm:grid-cols-2">
+                {Array.from({ length: 4 }, (_, i) => (
+                    <Skeleton key={i} className="h-12 rounded-md" />
+                ))}
             </div>
-            <div className="flex items-center gap-3 rounded-md border p-3">
-                <Skeleton className="size-8 rounded-md" />
-                <div className="flex-1 space-y-1.5">
-                    <Skeleton className="h-3.5 w-28" />
-                    <Skeleton className="h-2.5 w-20" />
-                </div>
+        </div>
+    )
+}
+
+function VaultAsideSkeleton() {
+    return (
+        <div className="flex min-h-0 flex-col border-e bg-muted/30">
+            <div className="border-b p-2">
+                <Skeleton className="h-8 w-full rounded-md" />
+            </div>
+            <div className="space-y-1 p-2 pt-4">{Array.from({ length: 7 }, (_, i) => <SkeletonTwoLines key={i} />)}</div>
+        </div>
+    )
+}
+
+function SkeletonTwoLines({ framed }: { framed?: boolean }) {
+    return (
+        <div className={framed ? 'flex items-center gap-3 rounded-md border p-3' : 'flex items-center gap-2 px-2 py-1.5'}>
+            <Skeleton className="size-8 rounded-md" />
+            <div className="flex-1 space-y-1.5">
+                <Skeleton className="h-3.5 w-28 max-w-full" />
+                <Skeleton className="h-2.5 w-20 max-w-full" />
             </div>
         </div>
     )

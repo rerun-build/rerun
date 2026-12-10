@@ -88,7 +88,9 @@
         "accountName": "Tên tài khoản",
         "namePlaceholder": "Đặt tên cho tài khoản này",
         "renameSecret": "Đổi tên secret",
-        "secretName": "Tên secret"
+        "secretName": "Tên secret",
+        "boxHolders": "{count, plural, =0 {Không coworker nào của Box này có} other {{count} trên {total} coworker có}}",
+        "wholeBox": "Mọi coworker của {box}"
     },
     "delete": {
         "button": "Xóa",
@@ -152,5 +154,22 @@
         "connecting": "Đang kết nối",
         "disconnectDescription": "Các coworker sẽ mất ngay công cụ {provider}. Slot vẫn nằm trong gói của bạn, sẵn sàng cho tài khoản khác.",
         "disconnected": "Đã ngắt kết nối {name}"
+    },
+    "list": {
+        "accounts": "{count, plural, other {# tài khoản}}",
+        "others": "Máy chủ và khóa",
+        "unnamed": "Tài khoản chưa đặt tên",
+        "attention": "Cần hỗ trợ"
+    },
+    "naming": {
+        "title": "Đặt tên cho tài khoản này",
+        "label": "Tên tài khoản",
+        "hint": "Bạn và các coworker thấy tên này ở mọi nơi {app} xuất hiện, nên hãy chọn tên dễ phân biệt.",
+        "work": "Công việc",
+        "personal": "Cá nhân",
+        "others": "Các tài khoản {app} khác của bạn",
+        "required": "Hãy đặt tên cho tài khoản này.",
+        "taken": "Một tài khoản {app} khác đã dùng tên này.",
+        "save": "Lưu"
     }
 }

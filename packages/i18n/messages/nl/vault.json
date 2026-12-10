@@ -88,7 +88,9 @@
         "accountName": "Accountnaam",
         "namePlaceholder": "Geef dit account een naam",
         "renameSecret": "Secret hernoemen",
-        "secretName": "Naam van het secret"
+        "secretName": "Naam van het secret",
+        "boxHolders": "{count, plural, =0 {Geen coworker van deze Box heeft het} other {{count} van {total} hebben het}}",
+        "wholeBox": "Alle coworkers van {box}"
     },
     "delete": {
         "button": "Verwijderen",
@@ -152,5 +154,22 @@
         "connecting": "Verbinden…",
         "disconnectDescription": "De coworkers verliezen meteen hun {provider}-tools. Het slot blijft in je abonnement, klaar voor een ander account.",
         "disconnected": "{name} losgekoppeld"
+    },
+    "list": {
+        "accounts": "{count, plural, one {# account} other {# accounts}}",
+        "others": "Servers en sleutels",
+        "unnamed": "Naamloos account",
+        "attention": "Heeft hulp nodig"
+    },
+    "naming": {
+        "title": "Geef dit account een naam",
+        "label": "Accountnaam",
+        "hint": "Jij en je coworkers zien deze naam overal waar {app} verschijnt, dus kies een naam die het onderscheidt.",
+        "work": "Werk",
+        "personal": "Persoonlijk",
+        "others": "Je andere {app}-accounts",
+        "required": "Geef dit account een naam.",
+        "taken": "Een ander {app}-account heeft deze naam al.",
+        "save": "Opslaan"
     }
 }

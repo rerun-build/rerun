@@ -88,7 +88,9 @@
         "accountName": "Numele contului",
         "namePlaceholder": "Denumiți acest cont",
         "renameSecret": "Redenumește secretul",
-        "secretName": "Numele secretului"
+        "secretName": "Numele secretului",
+        "boxHolders": "{count, plural, =0 {Niciun coworker din acest Box nu îl are} other {{count} din {total} îl au}}",
+        "wholeBox": "Toți coworkerii din {box}"
     },
     "delete": {
         "button": "Ștergeți",
@@ -152,5 +154,22 @@
         "connecting": "Se conectează",
         "disconnectDescription": "Coworkerii săi pierd imediat instrumentele {provider}. Locul rămâne în planul dumneavoastră, pregătit pentru alt cont.",
         "disconnected": "{name} a fost deconectat"
+    },
+    "list": {
+        "accounts": "{count, plural, one {# cont} few {# conturi} other {# de conturi}}",
+        "others": "Servere și chei",
+        "unnamed": "Cont fără nume",
+        "attention": "Are nevoie de ajutor"
+    },
+    "naming": {
+        "title": "Dați un nume acestui cont",
+        "label": "Numele contului",
+        "hint": "Dumneavoastră și coworkerii dumneavoastră vedeți acest nume oriunde apare {app}, așa că alegeți unul care îl deosebește.",
+        "work": "Serviciu",
+        "personal": "Personal",
+        "others": "Celelalte conturi {app} ale dumneavoastră",
+        "required": "Dați un nume acestui cont.",
+        "taken": "Un alt cont {app} are deja acest nume.",
+        "save": "Salvați"
     }
 }

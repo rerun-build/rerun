@@ -88,7 +88,9 @@
         "accountName": "账号名称",
         "namePlaceholder": "为此账号命名",
         "renameSecret": "重命名密钥",
-        "secretName": "密钥名称"
+        "secretName": "密钥名称",
+        "boxHolders": "{count, plural, =0 {此 Box 中没有同事拥有} other {{total} 位中有 {count} 位拥有}}",
+        "wholeBox": "{box} 的所有同事"
     },
     "delete": {
         "button": "删除",
@@ -152,5 +154,22 @@
         "connecting": "正在连接",
         "disconnectDescription": "使用它的同事将立即失去其 {provider} 工具。该名额仍保留在您的套餐中，可供其他账号使用。",
         "disconnected": "已断开 {name}"
+    },
+    "list": {
+        "accounts": "{count, plural, other {# 个账号}}",
+        "others": "服务器和密钥",
+        "unnamed": "未命名账号",
+        "attention": "需要处理"
+    },
+    "naming": {
+        "title": "为此账号命名",
+        "label": "账号名称",
+        "hint": "您和同事在 {app} 出现的任何地方都会看到这个名称，请起一个便于区分的名称。",
+        "work": "工作",
+        "personal": "个人",
+        "others": "您的其他 {app} 账号",
+        "required": "请为此账号命名。",
+        "taken": "另一个 {app} 账号已使用此名称。",
+        "save": "保存"
     }
 }

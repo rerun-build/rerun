@@ -25,7 +25,7 @@ export function VaultDialog({ open, onOpenChange }: { open: boolean; onOpenChang
         <Dialog open={open} onOpenChange={onOpenChange}>
             {/* The dialog hears Escape on the document before the field renaming an entry does: there,
                 it cancels the rename and leaves the Vault open. */}
-            <PanelDialogContent className="sm:h-[min(48rem,90dvh)] sm:max-w-2xl" onEscapeKeyDown={event => event.target instanceof HTMLElement && event.target.closest('[data-vault-entry-name]') && event.preventDefault()}>
+            <PanelDialogContent className="sm:max-w-4xl" onEscapeKeyDown={event => event.target instanceof HTMLElement && event.target.closest('[data-vault-entry-name]') && event.preventDefault()}>
                 <VaultPanel key={entryId ?? 'list'} initialEntryId={entryId} listing={listing} paid={paid} error={error} onChanged={reload} testEntry={testEntry} />
             </PanelDialogContent>
         </Dialog>

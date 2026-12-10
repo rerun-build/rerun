@@ -88,7 +88,9 @@
         "accountName": "アカウント名",
         "namePlaceholder": "このアカウントに名前を付ける",
         "renameSecret": "シークレット名を変更",
-        "secretName": "シークレット名"
+        "secretName": "シークレット名",
+        "boxHolders": "{count, plural, =0 {このBoxのコワーカーは誰も使えません} other {{total}人中{count}人が使えます}}",
+        "wholeBox": "{box}のすべてのコワーカー"
     },
     "delete": {
         "button": "削除",
@@ -152,5 +154,22 @@
         "connecting": "接続中",
         "disconnectDescription": "コワーカーは{provider}のツールをすぐに使えなくなります。枠はプランに残り、別のアカウントで使用できます。",
         "disconnected": "{name}の接続を解除しました"
+    },
+    "list": {
+        "accounts": "{count, plural, other {#件のアカウント}}",
+        "others": "サーバーとキー",
+        "unnamed": "名前のないアカウント",
+        "attention": "対応が必要です"
+    },
+    "naming": {
+        "title": "このアカウントに名前を付ける",
+        "label": "アカウント名",
+        "hint": "あなたとコワーカーは、{app}が表示されるあらゆる場所でこの名前を見ます。区別しやすい名前にしてください。",
+        "work": "仕事",
+        "personal": "個人",
+        "others": "{app}のほかのアカウント",
+        "required": "アカウント名を入力してください。",
+        "taken": "同じ名前の{app}アカウントがすでにあります。",
+        "save": "保存"
     }
 }
