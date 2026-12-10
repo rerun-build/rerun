@@ -1889,7 +1889,7 @@ carries its `exitCode`; the list never carries what it printed. The runs of the 
 them out: it only holds the agent's own turns.
 
 ```json
-{ "runs": [ { "id": "...", "agentId": "abc...", "sessionId": "...", "status": "done", "stepCount": 4, "usageJson": "{\"inputTokens\":1200,\"outputTokens\":340}", "provider": "anthropic", "model": "claude-sonnet-4-6", "triggerSource": "schedule", "triggerSlug": "daily-digest", "costMicros": 1830, "inputTokens": 1200, "outputTokens": 340, "cachedInputTokens": 0, "reasoningTokens": 0, "totalTokens": 1540, "startedAt": "...", "finishedAt": "...", "error": null } ] }
+{ "runs": [ { "id": "...", "agentId": "abc...", "sessionId": "...", "status": "done", "stepCount": 4, "usageJson": "{\"inputTokens\":1200,\"outputTokens\":340}", "provider": "anthropic", "model": "claude-sonnet-4-6", "triggerSource": "schedule", "triggerSlug": "daily-digest", "costMicros": 1830, "inputTokens": 1200, "outputTokens": 340, "cachedInputTokens": 0, "reasoningTokens": 0, "totalTokens": 1540, "cacheWriteTokens": 0, "startedAt": "...", "finishedAt": "...", "error": null } ] }
 ```
 
 ### `GET /agents/:id/runs/:rid`
@@ -2026,7 +2026,9 @@ agents. At most 20,000 runs: `truncated` says when more matched. A window that e
 starts, or a date that is not one, answers `400 { "error": "invalid usage query" }`.
 
 `costMicros` is `null` when the provider reported no price (a subscription, the customer's own key,
-a custom endpoint), never `0`. `starterKind` says who started the run (`person`, `coworker`,
+a custom endpoint), never `0`. `cachedInputTokens` is the part of `inputTokens` the provider read from
+its prompt cache, `cacheWriteTokens` what it wrote into it (the `cache_write_tokens` column of `runs`,
+system.db v18), `0` when it said nothing. `starterKind` says who started the run (`person`, `coworker`,
 `schedule`, `webhook`, `checkin`, `job`, `api`), from the `starter_kind` and `starter_id` columns of
 `runs` (system.db v9). On an older run it is read from the run's trigger or its session, or `null`
 when nothing says it; `starterName` is the member's name for a `person`. A sub-agent of
@@ -2035,7 +2037,7 @@ delegated, with `starterKind: "coworker"` and that agent's id as `starterId`. Th
 with the sub-agent.
 
 ```json
-{ "runs": [ { "id": "r1", "agentId": "nova", "status": "done", "startedAt": "2026-11-25T10:00:00.000Z", "finishedAt": "2026-11-25T10:01:00.000Z", "provider": "rerun", "model": "anthropic/claude-sonnet-4.5", "inputTokens": 1200, "outputTokens": 80, "costMicros": 30000, "starterKind": "person", "starterId": "user-1", "starterName": "Noa Levi" } ], "truncated": false }
+{ "runs": [ { "id": "r1", "agentId": "nova", "status": "done", "startedAt": "2026-11-25T10:00:00.000Z", "finishedAt": "2026-11-25T10:01:00.000Z", "provider": "rerun", "model": "anthropic/claude-sonnet-4.5", "inputTokens": 1200, "outputTokens": 80, "cachedInputTokens": 900, "cacheWriteTokens": 0, "costMicros": 30000, "starterKind": "person", "starterId": "user-1", "starterName": "Noa Levi" } ], "truncated": false }
 ```
 
 ### `POST /audit/events`
