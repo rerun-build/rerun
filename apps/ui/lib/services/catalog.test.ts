@@ -103,6 +103,15 @@ describe('the whole catalog', () => {
         expect(namedTools.filter(tool => !allowedTools.includes(tool))).toEqual([])
     })
 
+    // Every carousel that failed with "Invalid parameter" passed both the app-scoped id GET_USER_INFO
+    // returns and share_to_feed, which Meta reads on Reels only (RER-945).
+    it('has a coworker pass "me" as the Instagram account and leave share_to_feed out of a carousel', () => {
+        const body = catalog.find(manifest => manifest.slug === 'instagram')?.skills[0]?.body ?? ''
+        expect(body).toContain('`ig_user_id: "me"` to every tool that asks for it, never the `id`')
+        expect(body).not.toContain('numeric account id it returns')
+        expect(body).toMatch(/Carousel .*CREATE_CAROUSEL_CONTAINER.* Never pass `share_to_feed`: it is for Reels only\./)
+    })
+
     const compiled = catalog.filter(usesInstances).flatMap(manifest => manifest.authMethods.map(method => ({ slug: manifest.slug, methodId: method.id, manifest })))
 
     it.each(compiled)('keeps two accounts of $slug ($methodId) apart', ({ manifest, methodId }) => {
