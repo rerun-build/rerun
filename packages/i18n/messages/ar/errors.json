@@ -504,7 +504,6 @@
     "noPlanSubscription": "لم يُعثر على اشتراك في خطة.",
     "invalidAddonQuantity": "كمية الإضافة غير صالحة.",
     "invalidMachineSize": "حجم الجهاز غير صالح.",
-    "machineAfterTrial": "تأتي أحجام الأجهزة والتخزين مع الخطة المدفوعة. ابدأ Pro الآن لاختيار أحدها.",
     "machineNotOffered": "لا تُباع أحجام الأجهزة في هذه الخطة.",
     "lifetimeMachineDuringTrial": "لا تزال تجربة التطبيقات جارية. اختر حجم الجهاز عند انتهائها.",
     "machineDataTooBig": "يحتوي جهازك على {used} غيغابايت، وهذا كثير على قرص بسعة {size} غيغابايت. حرّر بعض المساحة أولًا.",

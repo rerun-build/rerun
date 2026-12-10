@@ -504,7 +504,6 @@
     "noPlanSubscription": "プランのサブスクリプションが見つかりません。",
     "invalidAddonQuantity": "無効なアドオン数量です。",
     "invalidMachineSize": "無効なマシンサイズです。",
-    "machineAfterTrial": "マシンサイズとストレージは有料プランに含まれます。選ぶには今すぐProを開始してください。",
     "machineNotOffered": "このプランではマシンサイズを販売していません。",
     "lifetimeMachineDuringTrial": "アプリのトライアルはまだ継続中です。終了後にマシンサイズを選んでください。",
     "machineDataTooBig": "マシンには{used} GBのデータがあり、{size} GBのディスクには収まりません。先に空き容量を確保してください。",

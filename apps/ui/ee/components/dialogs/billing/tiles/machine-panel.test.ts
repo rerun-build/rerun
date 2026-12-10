@@ -1,6 +1,15 @@
-import { describe, expect, it } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { describe, expect, it, vi } from 'vitest'
 
-import { minPacksFor, tooFullFor } from './MachinePanel'
+import type { SubscriptionState } from '@/ee/services/billing'
+
+import { MachinePanel } from './MachinePanel'
+import { minPacksFor, tooFullFor, type MachineDraft } from './useMachineChange'
+import type { TilesData } from './views'
+
+vi.mock('@/ee/lib/billing/plan-payment', () => ({ runPlanChange: vi.fn() }))
+vi.mock('../usePlanQuote', () => ({ usePlanQuote: () => null }))
 
 const large = (usedDiskGib: number | null) => ({ size: 'large' as const, diskGib: 150, usedDiskGib })
 
@@ -32,5 +41,72 @@ describe('minPacksFor', () => {
         expect(minPacksFor(large(55), 'small', 10, 0)).toBe(2)
         expect(minPacksFor(large(120), 'medium', 10, 0)).toBe(2)
         expect(minPacksFor(large(55), 'small', 10, 10)).toBe(1)
+    })
+})
+
+const TRIAL: SubscriptionState = {
+    entitled: true,
+    status: 'trialing',
+    quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+    interval: 'monthly',
+    machineSize: 'small',
+    machine: null,
+    heldMachine: { machineSize: 'small', storagePacks: 0 },
+    giftedStorageGib: 0,
+    pendingSwitch: null,
+    monthlyDiscountCents: 0,
+    addonDiscountCents: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 },
+    pendingDowngrade: {},
+    periodEnd: '2026-12-27T18:17:53Z',
+    card: { brand: 'visa', last4: '4242', expMonth: 4, expYear: 2030 },
+    nextInvoice: null,
+    openInvoice: null,
+    hasPaymentMethod: true,
+    cancelAtPeriodEnd: false,
+    cancelPhase: 'trial',
+    retentionOffer: null,
+    business: { name: null, country: null, taxId: null },
+}
+
+function machinePage(state: SubscriptionState, draft: MachineDraft | null = null): string {
+    return renderToStaticMarkup(createElement(MachinePanel, { state, data: {} as TilesData, go: () => {}, onBack: () => {}, onDone: () => {}, draft }))
+}
+
+// RER-902: during the trial the larger sizes were locked behind Start Pro now, and a missing card was
+// only a red line with no way to add one.
+describe('MachinePanel', () => {
+    it('leaves every size open during the trial', () => {
+        const disabled = (page: string) => page.match(/disabled=""/g)?.length ?? 0
+        const page = machinePage(TRIAL)
+        expect(disabled(page)).toBeLessThan(disabled(machinePage({ ...TRIAL, status: 'past_due' })))
+        expect(page).not.toContain('Start Pro now')
+        expect(page).toContain('Pick a larger size to start Pro today')
+    })
+
+    it('says a larger size starts Pro today, with the whole plan as the bill', () => {
+        const page = machinePage(TRIAL, { size: 'medium', packs: 0 })
+        expect(page).toContain('Starts Pro today')
+        expect(page).toMatch(/Start Pro · pay/)
+        expect(page).toContain('Visa •••• 4242')
+    })
+
+    it('offers to add a payment method where one is missing, and holds the payment until then', () => {
+        const page = machinePage({ ...TRIAL, card: null, hasPaymentMethod: false }, { size: 'large', packs: 0 })
+        expect(page).toMatch(/>Add a payment method<\/button>/)
+        expect(page).toContain('Add a payment method first.')
+    })
+
+    it('bills a paid plan as an upgrade, without starting anything', () => {
+        const page = machinePage({ ...TRIAL, status: 'active', cancelPhase: 'paid' }, { size: 'large', packs: 0 })
+        expect(page).not.toContain('Starts Pro today')
+        expect(page).toMatch(/Upgrade/)
+    })
+
+    it('says the storage given back with a larger size stays until the renewal', () => {
+        const paid: SubscriptionState = { ...TRIAL, status: 'active', cancelPhase: 'paid', quantities: { ...TRIAL.quantities, storage_pack: 3 }, heldMachine: { machineSize: 'small', storagePacks: 3 } }
+        const page = machinePage(paid, { size: 'large', packs: 0 })
+        expect(page).toMatch(/Upgrade/)
+        expect(page).toContain('What you give back stays until')
+        expect(machinePage(paid, { size: 'large', packs: 3 })).not.toContain('What you give back stays until')
     })
 })

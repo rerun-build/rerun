@@ -504,7 +504,6 @@
     "noPlanSubscription": "Nenhuma assinatura de plano encontrada.",
     "invalidAddonQuantity": "Quantidade de complemento inválida.",
     "invalidMachineSize": "Tamanho de máquina inválido.",
-    "machineAfterTrial": "Os tamanhos de máquina e o armazenamento vêm com o plano pago. Comece o Pro agora para escolher um.",
     "machineNotOffered": "Os tamanhos de máquina não são vendidos neste plano.",
     "lifetimeMachineDuringTrial": "Seu teste de apps ainda está em andamento. Escolha um tamanho de máquina quando ele terminar.",
     "machineDataTooBig": "Sua máquina contém {used} GB, demais para um disco de {size} GB. Libere espaço primeiro.",

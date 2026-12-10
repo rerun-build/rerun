@@ -597,7 +597,6 @@
     "noPlanSubscription": "No plan subscription found.",
     "invalidAddonQuantity": "Invalid add-on quantity.",
     "invalidMachineSize": "Invalid machine size.",
-    "machineAfterTrial": "Machine sizes and storage come with the paid plan. Start Pro now to pick one.",
     "machineNotOffered": "Machine sizes are not sold on this plan.",
     "lifetimeMachineDuringTrial": "Your app trial is still running. Pick a machine size once it ends.",
     "machineDataTooBig": "Your machine holds {used} GB, too much for a {size} GB disk. Free some space first.",

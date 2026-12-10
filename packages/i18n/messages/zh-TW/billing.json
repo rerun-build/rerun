@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "機器",
                 "change": "變更規格",
-                "startPro": "立即開始 Pro",
-                "trialReason": "機器規格隨 Pro 提供。立即開始 Pro 即可選擇。",
                 "locked": {
                     "pastDue": "請先支付遭拒的款項。",
                     "canceling": "恢復 Pro 後即可變更機器。"
@@ -1261,9 +1259,7 @@
             "more": "增加一個儲存包",
             "max": "最多 {count} 個儲存包。"
         },
-        "trialReason": "機器規格隨 Pro 提供。立即開始 Pro 即可選擇。",
         "lifetimeTrialReason": "您的應用程式試用仍在進行中。結束後再選擇機器規格。",
-        "startPro": "立即開始 Pro",
         "locked": {
             "pastDue": "請先支付遭拒的款項。",
             "canceling": "恢復 Pro 後即可變更機器。"
@@ -1274,8 +1270,6 @@
         "nothingToday": "今天無須付款。",
         "rows": {
             "storage": "儲存空間",
-            "memory": "記憶體",
-            "processor": "處理器",
             "change": "{from} → {to} {unit}",
             "dueToday": "今日應付",
             "until": "至 {date}",
@@ -1285,7 +1279,6 @@
             "perMonth": "每月 {amount}"
         },
         "notes": {
-            "restart": "沒有同事在執行時，您的機器會重新啟動一次，不到一分鐘。檔案、同事和對話都維持原樣。",
             "diskLive": "磁碟直接擴充，不需重新啟動。",
             "partLater": "您減少的部分會保留到 {date}。",
             "move": "{date} 您的工作區會搬到該規格的新機器：離線幾分鐘，所有內容都會一起搬過去。",
@@ -1293,14 +1286,17 @@
             "resizing": "正在調整您的機器規格，幾分鐘後就會就緒。",
             "diskUsed": "磁碟已使用 {used} / {total} GB。更大的機器能放更多檔案，並同時執行更多同事。",
             "lifetimeCheckout": "從今天起，每月與應用程式名額一起計費。",
-            "lifetimeProrated": "今天按本月剩餘時間計費，之後每月與應用程式名額一起計費。"
+            "lifetimeProrated": "今天按本月剩餘時間計費，之後每月與應用程式名額一起計費。",
+            "restartShort": "您的機器會重新啟動一次，不到一分鐘。檔案、同事和聊天都會保留。"
         },
         "cta": {
             "upgrade": "升級 · 支付 <amount></amount>",
             "upgradePlain": "升級",
             "keep": "維持{size}",
             "switchOn": "{date} 切換",
-            "subscribe": "訂閱 · 每月 {amount}"
+            "subscribe": "訂閱 · 每月 {amount}",
+            "startPro": "啟用 Pro · 支付 <amount></amount>",
+            "startProPlain": "啟用 Pro"
         },
         "success": {
             "upTitle": "{size}機器即將就緒",
@@ -1308,8 +1304,21 @@
             "keptTitle": "已維持{size}機器",
             "keptBody": "您的帳單不會有任何變動。",
             "downTitle": "{date} 起改為{size}機器",
-            "downBody": "在此之前，您仍可使用較大的機器。"
+            "downBody": "在此之前，您仍可使用較大的機器。",
+            "proTitle": "Pro 已啟用，{size}機器即將就緒"
         },
-        "lifetimeTitle": "機器"
+        "lifetimeTitle": "機器",
+        "trial": {
+            "body": "選擇更大的規格即可今天啟用 Pro，費用一併扣款。"
+        },
+        "total": {
+            "then": "之後 <amount></amount>",
+            "startsProBadge": "今天啟用 Pro"
+        },
+        "payment": {
+            "needed": "請先新增付款方式。",
+            "add": "新增付款方式",
+            "change": "更換"
+        }
     }
 }

@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "Machine",
                 "change": "Grootte wijzigen",
-                "startPro": "Pro nu starten",
-                "trialReason": "Machinegroottes horen bij Pro. Start Pro nu om er een te kiezen.",
                 "locked": {
                     "pastDue": "Betaal eerst de geweigerde factuur.",
                     "canceling": "Hervat Pro om de machine te wijzigen."
@@ -1261,9 +1259,7 @@
             "more": "Eén opslagpakket meer",
             "max": "Maximaal {count} pakketten."
         },
-        "trialReason": "Machinegroottes horen bij Pro. Start Pro nu om er een te kiezen.",
         "lifetimeTrialReason": "Je app-proefperiode loopt nog. Kies een machinegrootte zodra die afloopt.",
-        "startPro": "Pro nu starten",
         "locked": {
             "pastDue": "Betaal eerst de geweigerde factuur.",
             "canceling": "Hervat Pro om de machine te wijzigen."
@@ -1274,8 +1270,6 @@
         "nothingToday": "Vandaag niets te betalen.",
         "rows": {
             "storage": "Opslag",
-            "memory": "Geheugen",
-            "processor": "Processor",
             "change": "{from} → {to} {unit}",
             "dueToday": "Vandaag te betalen",
             "until": "Tot {date}",
@@ -1285,7 +1279,6 @@
             "perMonth": "{amount} per maand"
         },
         "notes": {
-            "restart": "Je machine herstart één keer, binnen een minuut, zodra er geen coworker draait. Bestanden, coworkers en chats blijven zoals ze zijn.",
             "diskLive": "De schijf groeit ter plekke. Er herstart niets.",
             "partLater": "Wat je teruggeeft, blijft tot {date}.",
             "move": "Op {date} verhuist je workspace naar een nieuwe machine van die grootte: een paar minuten offline, en alles gaat mee.",
@@ -1293,14 +1286,17 @@
             "resizing": "De grootte van je machine wordt aangepast. Over een paar minuten is hij klaar.",
             "diskUsed": "Schijf {used} van {total} GB gebruikt. Een grotere machine geeft meer ruimte voor bestanden en meer coworkers tegelijk.",
             "lifetimeCheckout": "Vanaf vandaag elke maand gefactureerd met je app-plekken.",
-            "lifetimeProrated": "Vandaag gefactureerd voor de rest van de maand, daarna elke maand met je app-plekken."
+            "lifetimeProrated": "Vandaag gefactureerd voor de rest van de maand, daarna elke maand met je app-plekken.",
+            "restartShort": "Je machine herstart één keer, in minder dan een minuut. Bestanden, coworkers en chats blijven."
         },
         "cta": {
             "upgrade": "Upgraden · <amount></amount> betalen",
             "upgradePlain": "Upgraden",
             "keep": "{size} houden",
             "switchOn": "Overstappen op {date}",
-            "subscribe": "Abonneren · {amount} per maand"
+            "subscribe": "Abonneren · {amount} per maand",
+            "startPro": "Pro starten · <amount></amount> betalen",
+            "startProPlain": "Pro starten"
         },
         "success": {
             "upTitle": "Machine {size} onderweg",
@@ -1308,8 +1304,21 @@
             "keptTitle": "Machine {size} behouden",
             "keptBody": "Er verandert niets aan je rekening.",
             "downTitle": "Machine {size} vanaf {date}",
-            "downBody": "Tot dan houd je de grotere machine."
+            "downBody": "Tot dan houd je de grotere machine.",
+            "proTitle": "Pro gestart, machine {size} onderweg"
         },
-        "lifetimeTitle": "Machine"
+        "lifetimeTitle": "Machine",
+        "trial": {
+            "body": "Kies een grotere machine om vandaag Pro te starten, samen gefactureerd."
+        },
+        "total": {
+            "then": "Daarna <amount></amount>",
+            "startsProBadge": "Pro start vandaag"
+        },
+        "payment": {
+            "needed": "Voeg eerst een betaalmethode toe.",
+            "add": "Betaalmethode toevoegen",
+            "change": "Wijzigen"
+        }
     }
 }

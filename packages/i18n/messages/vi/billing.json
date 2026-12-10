@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "Máy",
                 "change": "Đổi cấu hình",
-                "startPro": "Bắt đầu Pro ngay",
-                "trialReason": "Các cấu hình máy đi kèm gói Pro. Hãy bắt đầu Pro ngay để chọn.",
                 "locked": {
                     "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
                     "canceling": "Hãy tiếp tục Pro để đổi máy."
@@ -1261,9 +1259,7 @@
             "more": "Thêm một gói lưu trữ",
             "max": "Tối đa {count} gói."
         },
-        "trialReason": "Kích cỡ máy đi kèm Pro. Hãy bắt đầu Pro ngay để chọn.",
         "lifetimeTrialReason": "Bản dùng thử ứng dụng của bạn vẫn đang chạy. Hãy chọn kích cỡ máy sau khi nó kết thúc.",
-        "startPro": "Bắt đầu Pro ngay",
         "locked": {
             "pastDue": "Hãy thanh toán hóa đơn bị từ chối trước.",
             "canceling": "Hãy tiếp tục Pro để đổi máy."
@@ -1274,8 +1270,6 @@
         "nothingToday": "Hôm nay không phải trả gì.",
         "rows": {
             "storage": "Lưu trữ",
-            "memory": "Bộ nhớ",
-            "processor": "Bộ xử lý",
             "change": "{from} → {to} {unit}",
             "dueToday": "Cần trả hôm nay",
             "until": "Đến {date}",
@@ -1285,7 +1279,6 @@
             "perMonth": "{amount} một tháng"
         },
         "notes": {
-            "restart": "Máy của bạn khởi động lại một lần, dưới một phút, ngay khi không còn coworker nào đang chạy. Tệp, coworker và các cuộc chat vẫn giữ nguyên.",
             "diskLive": "Ổ đĩa được mở rộng tại chỗ. Không có gì khởi động lại.",
             "partLater": "Phần bạn trả lại được giữ đến {date}.",
             "move": "Vào {date}, workspace của bạn sẽ chuyển sang một máy mới cùng kích cỡ: ngoại tuyến vài phút, và mọi thứ đi theo.",
@@ -1293,14 +1286,17 @@
             "resizing": "Máy của bạn đang được đổi kích cỡ. Sẽ sẵn sàng sau vài phút.",
             "diskUsed": "Đã dùng {used} trên {total} GB ổ đĩa. Máy lớn hơn có thêm chỗ cho tệp và chạy được nhiều coworker cùng lúc hơn.",
             "lifetimeCheckout": "Tính phí mỗi tháng cùng các suất ứng dụng của bạn, bắt đầu từ hôm nay.",
-            "lifetimeProrated": "Tính phí hôm nay cho phần còn lại của tháng, sau đó mỗi tháng cùng các suất ứng dụng của bạn."
+            "lifetimeProrated": "Tính phí hôm nay cho phần còn lại của tháng, sau đó mỗi tháng cùng các suất ứng dụng của bạn.",
+            "restartShort": "Máy của bạn khởi động lại một lần, trong chưa đầy một phút. Tệp, coworker và cuộc trò chuyện đều được giữ nguyên."
         },
         "cta": {
             "upgrade": "Nâng cấp · trả <amount></amount>",
             "upgradePlain": "Nâng cấp",
             "keep": "Giữ {size}",
             "switchOn": "Chuyển vào {date}",
-            "subscribe": "Đăng ký · {amount} một tháng"
+            "subscribe": "Đăng ký · {amount} một tháng",
+            "startPro": "Bắt đầu Pro · trả <amount></amount>",
+            "startProPlain": "Bắt đầu Pro"
         },
         "success": {
             "upTitle": "Máy {size} đang được chuẩn bị",
@@ -1308,8 +1304,21 @@
             "keptTitle": "Đã giữ máy {size}",
             "keptBody": "Hóa đơn của bạn không thay đổi.",
             "downTitle": "Máy {size} từ {date}",
-            "downBody": "Bạn giữ máy lớn hơn cho đến lúc đó."
+            "downBody": "Bạn giữ máy lớn hơn cho đến lúc đó.",
+            "proTitle": "Pro đã bắt đầu, máy {size} đang được chuẩn bị"
         },
-        "lifetimeTitle": "Máy"
+        "lifetimeTitle": "Máy",
+        "trial": {
+            "body": "Hãy chọn kích cỡ lớn hơn để bắt đầu Pro ngay hôm nay, tính phí cùng lúc."
+        },
+        "total": {
+            "then": "Sau đó <amount></amount>",
+            "startsProBadge": "Pro bắt đầu hôm nay"
+        },
+        "payment": {
+            "needed": "Hãy thêm phương thức thanh toán trước.",
+            "add": "Thêm phương thức thanh toán",
+            "change": "Đổi"
+        }
     }
 }

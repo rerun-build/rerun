@@ -11,7 +11,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { MachineSizeCards, StorageRow } from '../machine/MachinePicker'
 import { PayFooter, SummaryRows, TermsConsent, usd } from '../parts'
 import { billingDate, Note, Panel } from './bits'
-import { minPacksFor, tooFullFor } from './MachinePanel'
+import { minPacksFor, tooFullFor } from './useMachineChange'
 import type { Success } from './views'
 
 function monthlyCents(size: MachineSize, packs: number): number {

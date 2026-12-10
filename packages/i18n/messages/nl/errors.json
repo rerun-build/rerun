@@ -504,7 +504,6 @@
     "noPlanSubscription": "Geen abonnement gevonden.",
     "invalidAddonQuantity": "Ongeldig aantal voor de add-on.",
     "invalidMachineSize": "Ongeldige machinegrootte.",
-    "machineAfterTrial": "Machinegroottes en opslag horen bij het betaalde abonnement. Start nu Pro om er een te kiezen.",
     "machineNotOffered": "Machinegroottes worden bij dit abonnement niet verkocht.",
     "lifetimeMachineDuringTrial": "Je app-proefperiode loopt nog. Kies een machinegrootte zodra die afloopt.",
     "machineDataTooBig": "Je machine bevat {used} GB, te veel voor een schijf van {size} GB. Maak eerst ruimte vrij.",

@@ -833,6 +833,32 @@ describe('changePlan on the same interval', () => {
         })
     })
 
+    it('ends a trial on the spot with a larger machine and storage, billed with the plan', async () => {
+        useDb({ row: { ...editable, subscription_status: 'trialing' } })
+        const trial = sub({ status: 'trialing', default_payment_method: 'pm_1', items: [{ price: 'price_base', quantity: 1 }] })
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(trial as never)
+
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 1 }, interval: 'monthly', machineSize: 'medium' })).resolves.toEqual({ trialEnded: true, switchAt: null, paymentClientSecret: null })
+        expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', {
+            items: [
+                { id: 'si_price_base', price: 'price_base', quantity: 1 },
+                { price: 'price_machine_medium', quantity: 1 },
+                { price: 'price_storage_pack', quantity: 1 },
+            ],
+            trial_end: 'now',
+            proration_behavior: 'none',
+            payment_behavior: 'pending_if_incomplete',
+            expand: ['latest_invoice.confirmation_secret'],
+        })
+    })
+
+    it('refuses a larger machine during a trial without a card', async () => {
+        useDb({ row: { ...editable, subscription_status: 'trialing' } })
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ status: 'trialing', default_payment_method: null, items: [{ price: 'price_base', quantity: 1 }] }) as never)
+        await expect(changePlan({ quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly', machineSize: 'large' })).rejects.toThrow('Add a payment method first.')
+        expect(stripe.subscriptions.update).not.toHaveBeenCalled()
+    })
+
     it('hands the browser the invoice secret when the bank asks for 3-D Secure', async () => {
         useDb({ row: { ...editable, subscription_status: 'trialing' } })
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ ...current, status: 'trialing' } as never)
@@ -1917,15 +1943,12 @@ describe('the machine size and the storage packs', () => {
             expect(vi.mocked(stripe.subscriptions.update).mock.calls).toEqual([['sub_1', { items: [{ id: 'si_storage', quantity: 4 }], proration_behavior: 'always_invoice', ...UPDATE_WITH_PAYMENT }]])
         })
 
-        it('refuses a size or storage during a trial, the start-Pro-now path left open', async () => {
+        it('ends a trial with the storage picked during it', async () => {
             useDb({ row: { ...editable, subscription_status: 'trialing' } })
             vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(sub({ status: 'trialing', default_payment_method: 'pm_1', items: [{ price: 'price_base', quantity: 1, id: 'si_base' }] }) as never)
 
-            await expect(changePlan(select('medium'))).rejects.toThrow(/Start Pro now/)
-            await expect(changePlan(select('small', 1))).rejects.toThrow(/Start Pro now/)
-            expect(stripe.subscriptions.update).not.toHaveBeenCalled()
-
-            await expect(changePlan(select('small'))).resolves.toMatchObject({ trialEnded: true })
+            await expect(changePlan(select('small', 1))).resolves.toMatchObject({ trialEnded: true })
+            expect(vi.mocked(stripe.subscriptions.update).mock.calls[0]?.[1]).toMatchObject({ items: [{ id: 'si_base' }, { price: 'price_storage_pack', quantity: 1 }], trial_end: 'now' })
         })
 
         it('refuses a size nobody sells', async () => {

@@ -62,7 +62,6 @@ export function MachineTile({
     pending,
     lockedReason,
     onChange,
-    action,
 }: {
     held: SubscriptionState['heldMachine']
     giftedStorageGib: number
@@ -70,7 +69,6 @@ export function MachineTile({
     pending: { size: MachineSize; date: string } | null
     lockedReason?: string
     onChange: () => void
-    action?: ReactNode
 }) {
     const t = useTranslations('billing.tiles.home.machine')
     const tSize = useTranslations('billing.machine.sizes')
@@ -82,14 +80,11 @@ export function MachineTile({
             icon={ServerIcon}
             title={t('title')}
             actions={
-                <>
-                    <TooltipDisabledReason reason={lockedReason} className="flex flex-1">
-                        <Button size="sm" variant="outline" className="flex-1" disabled={!!lockedReason} onClick={onChange}>
-                            {t('change')}
-                        </Button>
-                    </TooltipDisabledReason>
-                    {action}
-                </>
+                <TooltipDisabledReason reason={lockedReason} className="flex flex-1">
+                    <Button size="sm" variant="outline" className="flex-1" disabled={!!lockedReason} onClick={onChange}>
+                        {t('change')}
+                    </Button>
+                </TooltipDisabledReason>
             }
         >
             <div className="flex flex-wrap items-center gap-2">
@@ -105,11 +100,9 @@ export function MachineTile({
     )
 }
 
-// A trial keeps the included machine: Pro comes first.
 function PlanMachineTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
     const t = useTranslations('billing.tiles.home.machine')
     const locale = useLocale()
-    const trial = state.status === 'trialing'
     const pending = state.pendingDowngrade.machine_size
     return (
         <MachineTile
@@ -117,15 +110,8 @@ function PlanMachineTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
             giftedStorageGib={state.giftedStorageGib}
             machine={state.machine}
             pending={pending ? { size: pending, date: state.periodEnd ? billingDate(state.periodEnd, locale) : '' } : null}
-            lockedReason={trial ? t('trialReason') : state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined}
+            lockedReason={state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined}
             onChange={() => go('machine')}
-            action={
-                trial && (
-                    <Button size="sm" onClick={() => go('plan')}>
-                        {t('startPro')}
-                    </Button>
-                )
-            }
         />
     )
 }

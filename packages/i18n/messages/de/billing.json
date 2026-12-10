@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "Maschine",
                 "change": "Größe ändern",
-                "startPro": "Pro jetzt starten",
-                "trialReason": "Maschinengrößen gibt es mit Pro. Starte jetzt Pro, um eine zu wählen.",
                 "locked": {
                     "pastDue": "Bezahle zuerst die abgelehnte Rechnung.",
                     "canceling": "Setze Pro fort, um die Maschine zu ändern."
@@ -1261,9 +1259,7 @@
             "more": "Ein Speicherpaket mehr",
             "max": "Höchstens {count} Pakete."
         },
-        "trialReason": "Maschinengrößen gibt es mit Pro. Starte jetzt Pro, um eine zu wählen.",
         "lifetimeTrialReason": "Deine App-Testphase läuft noch. Wähle eine Maschinengröße, sobald sie endet.",
-        "startPro": "Pro jetzt starten",
         "locked": {
             "pastDue": "Bezahle zuerst die abgelehnte Rechnung.",
             "canceling": "Setze Pro fort, um die Maschine zu ändern."
@@ -1274,8 +1270,6 @@
         "nothingToday": "Heute ist nichts zu zahlen.",
         "rows": {
             "storage": "Speicherplatz",
-            "memory": "Arbeitsspeicher",
-            "processor": "Prozessor",
             "change": "{from} → {to} {unit}",
             "dueToday": "Heute fällig",
             "until": "Bis {date}",
@@ -1285,7 +1279,6 @@
             "perMonth": "{amount} pro Monat"
         },
         "notes": {
-            "restart": "Deine Maschine startet einmal neu, in unter einer Minute, sobald kein Coworker läuft. Dateien, Coworker und Chats bleiben, wie sie sind.",
             "diskLive": "Die Festplatte wächst im laufenden Betrieb. Nichts startet neu.",
             "partLater": "Was du abgibst, bleibt dir bis {date}.",
             "move": "Ab {date} zieht dein Workspace auf eine neue Maschine dieser Größe um: ein paar Minuten offline, und alles kommt mit.",
@@ -1293,14 +1286,17 @@
             "resizing": "Deine Maschine wird gerade angepasst. In ein paar Minuten ist sie bereit.",
             "diskUsed": "Festplatte: {used} von {total} GB belegt. Eine größere Maschine bietet mehr Platz für Dateien und mehr Coworker gleichzeitig.",
             "lifetimeCheckout": "Ab heute jeden Monat mit deinen App-Slots abgerechnet.",
-            "lifetimeProrated": "Heute für den Rest des Monats abgerechnet, danach jeden Monat mit deinen App-Slots."
+            "lifetimeProrated": "Heute für den Rest des Monats abgerechnet, danach jeden Monat mit deinen App-Slots.",
+            "restartShort": "Deine Maschine startet einmal neu, in unter einer Minute. Dateien, Coworker und Chats bleiben erhalten."
         },
         "cta": {
             "upgrade": "Vergrößern · <amount></amount> zahlen",
             "upgradePlain": "Vergrößern",
             "keep": "{size} behalten",
             "switchOn": "Ab {date} wechseln",
-            "subscribe": "Abonnieren · {amount} pro Monat"
+            "subscribe": "Abonnieren · {amount} pro Monat",
+            "startPro": "Pro starten · <amount></amount> zahlen",
+            "startProPlain": "Pro starten"
         },
         "success": {
             "upTitle": "Maschine {size} ist unterwegs",
@@ -1308,8 +1304,21 @@
             "keptTitle": "Maschine {size} bleibt",
             "keptBody": "An deiner Rechnung ändert sich nichts.",
             "downTitle": "Maschine {size} ab {date}",
-            "downBody": "Bis dahin behältst du die größere Maschine."
+            "downBody": "Bis dahin behältst du die größere Maschine.",
+            "proTitle": "Pro gestartet, Maschine {size} ist unterwegs"
         },
-        "lifetimeTitle": "Maschine"
+        "lifetimeTitle": "Maschine",
+        "trial": {
+            "body": "Wähle eine größere Größe, um heute Pro zu starten, gemeinsam abgerechnet."
+        },
+        "total": {
+            "then": "Danach <amount></amount>",
+            "startsProBadge": "Pro startet heute"
+        },
+        "payment": {
+            "needed": "Füge zuerst eine Zahlungsmethode hinzu.",
+            "add": "Zahlungsmethode hinzufügen",
+            "change": "Ändern"
+        }
     }
 }

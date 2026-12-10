@@ -30,6 +30,7 @@ import { MachinePanel } from './MachinePanel'
 import { PlanPanel } from './PlanPanel'
 import { TilesFrame, type TilesHeader } from './TilesFrame'
 import { billingDate } from './bits'
+import type { MachineDraft } from './useMachineChange'
 import type { PanelProps, Success, TilesData, View } from './views'
 
 type Header = TilesHeader
@@ -39,6 +40,8 @@ type Header = TilesHeader
 const PARENT: Partial<Record<View, View>> = { usage: 'credits', card: 'payment', business: 'payment', cancelFlow: 'cancel' }
 
 type CancelOrigin = 'home' | 'plan'
+// A card added from the Machine page goes back to it, the size picked still there.
+type CardOrigin = 'payment' | 'machine'
 
 function depthOf(view: View, cancelDepth: number, cancelFrom: CancelOrigin): number {
     const cancelPageDepth = cancelFrom === 'plan' ? 2 : 1
@@ -102,6 +105,8 @@ export function BillingTilesDialog({ state, initialView = 'home', onChanged }: {
     const [success, setSuccess] = useState<Success | null>(null)
     const [cancelHeader, setCancelHeader] = useState<CancelFlowHeader | null>(null)
     const [cancelFrom, setCancelFrom] = useState<CancelOrigin>('home')
+    const [cardFrom, setCardFrom] = useState<CardOrigin>('payment')
+    const [machineDraft, setMachineDraft] = useState<MachineDraft | null>(null)
     const [reloads, setReloads] = useState(0)
     const [openedAt] = useState(() => Date.now())
     const trialEndsAt = state.status === 'trialing' ? (workspace?.trial_ends_at ?? null) : null
@@ -123,14 +128,23 @@ export function BillingTilesDialog({ state, initialView = 'home', onChanged }: {
     const go = (next: View) => {
         if (next === 'cancelFlow') setCancelHeader(null)
         if (next === 'cancel' && view !== 'cancelFlow') setCancelFrom(view === 'plan' ? 'plan' : 'home')
+        if (next === 'card') setCardFrom(view === 'machine' ? 'machine' : 'payment')
+        if (next === 'machine' && view !== 'card') setMachineDraft(null)
         setView(next)
     }
-    const back = () => go(view === 'cancel' ? cancelFrom : (PARENT[view] ?? 'home'))
-    const done = async (next: Success) => {
+    const back = () => go(view === 'cancel' ? cancelFrom : view === 'card' ? cardFrom : (PARENT[view] ?? 'home'))
+    const reload = async () => {
         await refreshWorkspace()
         await onChanged()
         setReloads(count => count + 1)
+    }
+    const done = async (next: Success) => {
+        await reload()
         setSuccess(next)
+    }
+    const cardSavedForMachine = async () => {
+        await reload()
+        setView('machine')
     }
     const refresh = () => {
         void refreshWorkspace()
@@ -141,7 +155,9 @@ export function BillingTilesDialog({ state, initialView = 'home', onChanged }: {
     const homeHeader = useHomeHeader(state, data.trialDaysLeft)
     const viewHeader = usePageHeader(view === 'home' ? 'plan' : view === 'cancelFlow' ? 'cancel' : view, state)
     const planHeader = usePageHeader('plan', state)
-    const pageHeader = view === 'cancel' && cancelFrom === 'plan' ? { ...viewHeader, backLabel: planHeader.title } : viewHeader
+    const machineHeader = usePageHeader('machine', state)
+    const pageHeader =
+        view === 'cancel' && cancelFrom === 'plan' ? { ...viewHeader, backLabel: planHeader.title } : view === 'card' && cardFrom === 'machine' ? { ...viewHeader, backLabel: machineHeader.title } : viewHeader
     const stepKey = success ? 'success' : view
     const depth = success ? depthOf(view, 0, cancelFrom) + 1 : depthOf(view, cancelHeader?.depth ?? 0, cancelFrom)
     // The cancellation's steps bring their own header; until the first one is read, the page's.
@@ -173,13 +189,13 @@ export function BillingTilesDialog({ state, initialView = 'home', onChanged }: {
     ) : view === 'usage' ? (
         <UsagePanel {...props} />
     ) : view === 'machine' ? (
-        <MachinePanel {...props} />
+        <MachinePanel {...props} draft={machineDraft} onDraft={setMachineDraft} />
     ) : view === 'apps' ? (
         <AppsPanel {...props} />
     ) : view === 'payment' ? (
         <PaymentPanel {...props} />
     ) : view === 'card' ? (
-        <CardPanel {...props} />
+        <CardPanel {...props} onDone={cardFrom === 'machine' ? cardSavedForMachine : done} />
     ) : view === 'business' ? (
         <BusinessPanel {...props} />
     ) : view === 'invoices' ? (

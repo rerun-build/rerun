@@ -504,7 +504,6 @@
     "noPlanSubscription": "Không tìm thấy gói đăng ký.",
     "invalidAddonQuantity": "Số lượng tiện ích bổ sung không hợp lệ.",
     "invalidMachineSize": "Kích thước máy không hợp lệ.",
-    "machineAfterTrial": "Kích thước máy và dung lượng lưu trữ đi kèm gói trả phí. Hãy bắt đầu Pro ngay để chọn.",
     "machineNotOffered": "Gói này không bán kích thước máy.",
     "lifetimeMachineDuringTrial": "Bản dùng thử ứng dụng của bạn vẫn đang chạy. Hãy chọn kích thước máy khi nó kết thúc.",
     "machineDataTooBig": "Máy của bạn đang chứa {used} GB, quá nhiều cho ổ đĩa {size} GB. Hãy giải phóng bớt dung lượng trước.",

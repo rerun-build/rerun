@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "Máquina",
                 "change": "Mudar tamanho",
-                "startPro": "Começar o Pro agora",
-                "trialReason": "Os tamanhos de máquina vêm com o Pro. Comece o Pro agora para escolher um.",
                 "locked": {
                     "pastDue": "Pague a fatura recusada primeiro.",
                     "canceling": "Retome o Pro para mudar a máquina."
@@ -1261,9 +1259,7 @@
             "more": "Mais um pacote de armazenamento",
             "max": "No máximo {count} pacotes."
         },
-        "trialReason": "Os tamanhos de máquina vêm com o Pro. Comece o Pro agora para escolher um.",
         "lifetimeTrialReason": "Seu teste de apps ainda está em andamento. Escolha um tamanho de máquina quando ele terminar.",
-        "startPro": "Começar o Pro agora",
         "locked": {
             "pastDue": "Pague a fatura recusada primeiro.",
             "canceling": "Retome o Pro para mudar a máquina."
@@ -1274,8 +1270,6 @@
         "nothingToday": "Nada a pagar hoje.",
         "rows": {
             "storage": "Armazenamento",
-            "memory": "Memória",
-            "processor": "Processador",
             "change": "{from} → {to} {unit}",
             "dueToday": "A pagar hoje",
             "until": "Até {date}",
@@ -1285,7 +1279,6 @@
             "perMonth": "{amount} por mês"
         },
         "notes": {
-            "restart": "Sua máquina reinicia uma vez, em menos de um minuto, assim que nenhum coworker estiver rodando. Arquivos, coworkers e conversas continuam como estão.",
             "diskLive": "O disco cresce no lugar. Nada reinicia.",
             "partLater": "O que você devolve continua disponível até {date}.",
             "move": "Em {date} seu workspace passa para uma máquina nova desse tamanho: alguns minutos offline, e tudo vai junto.",
@@ -1293,14 +1286,17 @@
             "resizing": "Sua máquina está sendo redimensionada. Ela fica pronta em alguns minutos.",
             "diskUsed": "Disco: {used} de {total} GB usados. Uma máquina maior dá mais espaço para arquivos e mais coworkers ao mesmo tempo.",
             "lifetimeCheckout": "Cobrado todo mês com suas vagas de apps, a partir de hoje.",
-            "lifetimeProrated": "Cobrado hoje pelo resto do mês, depois todo mês com suas vagas de apps."
+            "lifetimeProrated": "Cobrado hoje pelo resto do mês, depois todo mês com suas vagas de apps.",
+            "restartShort": "Sua máquina reinicia uma vez, em menos de um minuto. Arquivos, coworkers e chats continuam."
         },
         "cta": {
             "upgrade": "Fazer upgrade · pagar <amount></amount>",
             "upgradePlain": "Fazer upgrade",
             "keep": "Manter a máquina {size}",
             "switchOn": "Mudar em {date}",
-            "subscribe": "Assinar · {amount} por mês"
+            "subscribe": "Assinar · {amount} por mês",
+            "startPro": "Começar o Pro · pagar <amount></amount>",
+            "startProPlain": "Começar o Pro"
         },
         "success": {
             "upTitle": "Máquina {size} a caminho",
@@ -1308,8 +1304,21 @@
             "keptTitle": "Máquina {size} mantida",
             "keptBody": "Nada muda na sua fatura.",
             "downTitle": "Máquina {size} a partir de {date}",
-            "downBody": "Você mantém a máquina maior até lá."
+            "downBody": "Você mantém a máquina maior até lá.",
+            "proTitle": "Pro iniciado, máquina {size} a caminho"
         },
-        "lifetimeTitle": "Máquina"
+        "lifetimeTitle": "Máquina",
+        "trial": {
+            "body": "Escolha um tamanho maior para começar o Pro hoje, cobrado junto."
+        },
+        "total": {
+            "then": "Depois <amount></amount>",
+            "startsProBadge": "Começa o Pro hoje"
+        },
+        "payment": {
+            "needed": "Adicione antes uma forma de pagamento.",
+            "add": "Adicionar forma de pagamento",
+            "change": "Alterar"
+        }
     }
 }

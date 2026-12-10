@@ -1136,8 +1136,6 @@
             "machine": {
                 "title": "Machine",
                 "change": "Change size",
-                "startPro": "Start Pro now",
-                "trialReason": "Machine sizes come with Pro. Start Pro now to pick one.",
                 "locked": {
                     "pastDue": "Pay the declined invoice first.",
                     "canceling": "Resume Pro to change the machine."
@@ -1374,9 +1372,7 @@
             "more": "One more storage pack",
             "max": "{count} packs at most."
         },
-        "trialReason": "Machine sizes come with Pro. Start Pro now to pick one.",
         "lifetimeTrialReason": "Your app trial is still running. Pick a machine size once it ends.",
-        "startPro": "Start Pro now",
         "locked": {
             "pastDue": "Pay the declined invoice first.",
             "canceling": "Resume Pro to change the machine."
@@ -1387,8 +1383,6 @@
         "nothingToday": "Nothing to pay today.",
         "rows": {
             "storage": "Storage",
-            "memory": "Memory",
-            "processor": "Processor",
             "change": "{from} → {to} {unit}",
             "dueToday": "Due today",
             "until": "Until {date}",
@@ -1398,7 +1392,6 @@
             "perMonth": "{amount} a month"
         },
         "notes": {
-            "restart": "Your machine restarts once, under a minute, as soon as no coworker is running. Files, coworkers and chats stay as they are.",
             "diskLive": "The disk grows in place. Nothing restarts.",
             "partLater": "What you give back stays until {date}.",
             "move": "On {date} your workspace moves to a fresh machine of that size: a few minutes offline, and everything comes with it.",
@@ -1406,14 +1399,17 @@
             "resizing": "Your machine is being resized. It is ready in a few minutes.",
             "diskUsed": "Disk {used} of {total} GB used. A larger machine gives more room for files and more coworkers at once.",
             "lifetimeCheckout": "Billed every month with your app slots, from today.",
-            "lifetimeProrated": "Billed today for the rest of the month, then every month with your app slots."
+            "lifetimeProrated": "Billed today for the rest of the month, then every month with your app slots.",
+            "restartShort": "Your machine restarts once, in under a minute. Files, coworkers and chats stay."
         },
         "cta": {
             "upgrade": "Upgrade · pay <amount></amount>",
             "upgradePlain": "Upgrade",
             "keep": "Keep {size}",
             "switchOn": "Switch on {date}",
-            "subscribe": "Subscribe · {amount} a month"
+            "subscribe": "Subscribe · {amount} a month",
+            "startPro": "Start Pro · pay <amount></amount>",
+            "startProPlain": "Start Pro"
         },
         "success": {
             "upTitle": "{size} machine on its way",
@@ -1421,8 +1417,21 @@
             "keptTitle": "{size} machine kept",
             "keptBody": "Nothing changes on your bill.",
             "downTitle": "{size} machine from {date}",
-            "downBody": "You keep the larger machine until then."
+            "downBody": "You keep the larger machine until then.",
+            "proTitle": "Pro started, {size} machine on its way"
         },
-        "lifetimeTitle": "Machine"
+        "lifetimeTitle": "Machine",
+        "trial": {
+            "body": "Pick a larger size to start Pro today, billed with it."
+        },
+        "total": {
+            "then": "Then <amount></amount>",
+            "startsProBadge": "Starts Pro today"
+        },
+        "payment": {
+            "needed": "Add a payment method first.",
+            "add": "Add a payment method",
+            "change": "Change"
+        }
     }
 }

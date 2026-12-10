@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "マシン",
                 "change": "サイズを変更",
-                "startPro": "今すぐProを開始",
-                "trialReason": "マシンサイズはProで選べます。選ぶには今すぐProを開始してください。",
                 "locked": {
                     "pastDue": "先に拒否された請求をお支払いください。",
                     "canceling": "マシンを変更するにはProを再開してください。"
@@ -1261,9 +1259,7 @@
             "more": "ストレージパックを1つ増やす",
             "max": "最大{count}パックまで。"
         },
-        "trialReason": "マシンサイズはProで選べます。選ぶには今すぐProを開始してください。",
         "lifetimeTrialReason": "アプリのトライアルはまだ続いています。終了後にマシンサイズを選んでください。",
-        "startPro": "今すぐProを開始",
         "locked": {
             "pastDue": "先に拒否された請求をお支払いください。",
             "canceling": "マシンを変更するにはProを再開してください。"
@@ -1274,8 +1270,6 @@
         "nothingToday": "本日のお支払いはありません。",
         "rows": {
             "storage": "ストレージ",
-            "memory": "メモリ",
-            "processor": "プロセッサ",
             "change": "{from} → {to} {unit}",
             "dueToday": "本日のお支払い",
             "until": "{date}まで",
@@ -1285,7 +1279,6 @@
             "perMonth": "月額{amount}"
         },
         "notes": {
-            "restart": "コワーカーが稼働していないタイミングで、マシンが1回だけ再起動します（1分未満）。ファイル、コワーカー、チャットはそのまま残ります。",
             "diskLive": "ディスクはその場で拡張されます。再起動はありません。",
             "partLater": "減らした分は{date}まで使えます。",
             "move": "{date}に、ワークスペースはそのサイズの新しいマシンに移動します。数分間オフラインになりますが、すべてがそのまま移行されます。",
@@ -1293,14 +1286,17 @@
             "resizing": "マシンのサイズを変更しています。数分で準備が整います。",
             "diskUsed": "ディスク使用量：{total}GB中{used}GB。大きなマシンにすると、ファイル用の容量が増え、同時に稼働できるコワーカーも増えます。",
             "lifetimeCheckout": "本日から、アプリの枠と一緒に毎月請求されます。",
-            "lifetimeProrated": "今月の残り期間分を本日請求し、その後はアプリの枠と一緒に毎月請求します。"
+            "lifetimeProrated": "今月の残り期間分を本日請求し、その後はアプリの枠と一緒に毎月請求します。",
+            "restartShort": "マシンは1分以内に1回だけ再起動します。ファイル、コワーカー、チャットはそのまま残ります。"
         },
         "cta": {
             "upgrade": "アップグレード · <amount></amount>を支払う",
             "upgradePlain": "アップグレード",
             "keep": "{size}を維持",
             "switchOn": "{date}に切り替え",
-            "subscribe": "購読する · 月額{amount}"
+            "subscribe": "購読する · 月額{amount}",
+            "startPro": "Proを開始 · <amount></amount>を支払う",
+            "startProPlain": "Proを開始"
         },
         "success": {
             "upTitle": "{size}マシンを準備中",
@@ -1308,8 +1304,21 @@
             "keptTitle": "{size}マシンを維持しました",
             "keptBody": "請求額に変更はありません。",
             "downTitle": "{date}から{size}マシン",
-            "downBody": "それまでは大きいマシンをご利用いただけます。"
+            "downBody": "それまでは大きいマシンをご利用いただけます。",
+            "proTitle": "Proを開始しました、{size}マシンを準備中"
         },
-        "lifetimeTitle": "マシン"
+        "lifetimeTitle": "マシン",
+        "trial": {
+            "body": "大きいサイズを選ぶと、今日からProが始まり、一緒に請求されます。"
+        },
+        "total": {
+            "then": "その後は<amount></amount>",
+            "startsProBadge": "今日からPro開始"
+        },
+        "payment": {
+            "needed": "先に支払い方法を追加してください。",
+            "add": "支払い方法を追加",
+            "change": "変更"
+        }
     }
 }

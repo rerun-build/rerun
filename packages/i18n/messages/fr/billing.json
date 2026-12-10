@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "Machine",
                 "change": "Changer de taille",
-                "startPro": "Passer à Pro maintenant",
-                "trialReason": "Les tailles de machine sont incluses dans Pro. Passez à Pro maintenant pour en choisir une.",
                 "locked": {
                     "pastDue": "Payez d'abord la facture refusée.",
                     "canceling": "Reprenez Pro pour changer de machine."
@@ -1261,9 +1259,7 @@
             "more": "Un pack de stockage en plus",
             "max": "{count} packs au maximum."
         },
-        "trialReason": "Les tailles de machine sont incluses dans Pro. Passez à Pro maintenant pour en choisir une.",
         "lifetimeTrialReason": "Votre essai d'apps est encore en cours. Choisissez une taille de machine quand il se termine.",
-        "startPro": "Passer à Pro maintenant",
         "locked": {
             "pastDue": "Payez d'abord la facture refusée.",
             "canceling": "Reprenez Pro pour changer de machine."
@@ -1274,8 +1270,6 @@
         "nothingToday": "Rien à payer aujourd'hui.",
         "rows": {
             "storage": "Stockage",
-            "memory": "Mémoire",
-            "processor": "Processeur",
             "change": "{from} → {to} {unit}",
             "dueToday": "À payer aujourd'hui",
             "until": "Jusqu'au {date}",
@@ -1285,7 +1279,6 @@
             "perMonth": "{amount} par mois"
         },
         "notes": {
-            "restart": "Votre machine redémarre une fois, en moins d'une minute, dès qu'aucun coworker ne tourne. Les fichiers, les coworkers et les conversations restent tels quels.",
             "diskLive": "Le disque s'agrandit sur place. Rien ne redémarre.",
             "partLater": "Ce que vous rendez reste disponible jusqu'au {date}.",
             "move": "Le {date}, votre workspace passe sur une nouvelle machine de cette taille : quelques minutes hors ligne, et tout le suit.",
@@ -1293,14 +1286,17 @@
             "resizing": "Votre machine est en cours de redimensionnement. Elle sera prête dans quelques minutes.",
             "diskUsed": "Disque : {used} sur {total} Go utilisés. Une machine plus grande offre plus de place pour les fichiers et plus de coworkers en même temps.",
             "lifetimeCheckout": "Facturé chaque mois avec vos places d'apps, à partir d'aujourd'hui.",
-            "lifetimeProrated": "Facturé aujourd'hui pour le reste du mois, puis chaque mois avec vos places d'apps."
+            "lifetimeProrated": "Facturé aujourd'hui pour le reste du mois, puis chaque mois avec vos places d'apps.",
+            "restartShort": "Votre machine redémarre une fois, en moins d'une minute. Les fichiers, les coworkers et les conversations restent."
         },
         "cta": {
             "upgrade": "Agrandir · payer <amount></amount>",
             "upgradePlain": "Agrandir",
             "keep": "Garder la machine {size}",
             "switchOn": "Changer le {date}",
-            "subscribe": "S'abonner · {amount} par mois"
+            "subscribe": "S'abonner · {amount} par mois",
+            "startPro": "Démarrer Pro · payer <amount></amount>",
+            "startProPlain": "Démarrer Pro"
         },
         "success": {
             "upTitle": "Machine {size} en route",
@@ -1308,8 +1304,21 @@
             "keptTitle": "Machine {size} conservée",
             "keptBody": "Rien ne change sur votre facture.",
             "downTitle": "Machine {size} dès le {date}",
-            "downBody": "Vous gardez la machine plus grande jusque-là."
+            "downBody": "Vous gardez la machine plus grande jusque-là.",
+            "proTitle": "Pro démarré, machine {size} en route"
         },
-        "lifetimeTitle": "Machine"
+        "lifetimeTitle": "Machine",
+        "trial": {
+            "body": "Choisissez une taille supérieure pour démarrer Pro aujourd'hui, facturé avec elle."
+        },
+        "total": {
+            "then": "Puis <amount></amount>",
+            "startsProBadge": "Pro démarre aujourd'hui"
+        },
+        "payment": {
+            "needed": "Ajoutez d'abord un moyen de paiement.",
+            "add": "Ajouter un moyen de paiement",
+            "change": "Changer"
+        }
     }
 }

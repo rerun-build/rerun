@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "Mașină",
                 "change": "Schimbați dimensiunea",
-                "startPro": "Începeți Pro acum",
-                "trialReason": "Dimensiunile de mașină vin cu Pro. Începeți Pro acum pentru a alege una.",
                 "locked": {
                     "pastDue": "Plătiți mai întâi factura refuzată.",
                     "canceling": "Reluați Pro pentru a schimba mașina."
@@ -1261,9 +1259,7 @@
             "more": "Încă un pachet de stocare",
             "max": "Cel mult {count, plural, one {# pachet} few {# pachete} other {# de pachete}}."
         },
-        "trialReason": "Dimensiunile de mașină vin cu Pro. Începeți Pro acum pentru a alege una.",
         "lifetimeTrialReason": "Proba aplicațiilor este încă în curs. Alegeți o dimensiune de mașină după ce se încheie.",
-        "startPro": "Începeți Pro acum",
         "locked": {
             "pastDue": "Plătiți mai întâi factura refuzată.",
             "canceling": "Reluați Pro pentru a schimba mașina."
@@ -1274,8 +1270,6 @@
         "nothingToday": "Nimic de plată azi.",
         "rows": {
             "storage": "Stocare",
-            "memory": "Memorie",
-            "processor": "Procesor",
             "change": "{from} → {to} {unit}",
             "dueToday": "De plată azi",
             "until": "Până la {date}",
@@ -1285,7 +1279,6 @@
             "perMonth": "{amount} pe lună"
         },
         "notes": {
-            "restart": "Mașina repornește o singură dată, în mai puțin de un minut, imediat ce niciun coworker nu rulează. Fișierele, coworkerii și conversațiile rămân neschimbate.",
             "diskLive": "Discul crește pe loc. Nimic nu repornește.",
             "partLater": "Ce returnați rămâne disponibil până la {date}.",
             "move": "Pe {date}, spațiul de lucru se mută pe o mașină nouă de această dimensiune: câteva minute de indisponibilitate, iar totul vine cu el.",
@@ -1293,14 +1286,17 @@
             "resizing": "Mașina dvs. este redimensionată. Va fi gata în câteva minute.",
             "diskUsed": "Disc folosit: {used} din {total} GB. O mașină mai mare oferă mai mult spațiu pentru fișiere și mai mulți coworkeri simultan.",
             "lifetimeCheckout": "Facturat lunar împreună cu locurile pentru aplicații, de azi.",
-            "lifetimeProrated": "Facturat azi pentru restul lunii, apoi lunar împreună cu locurile pentru aplicații."
+            "lifetimeProrated": "Facturat azi pentru restul lunii, apoi lunar împreună cu locurile pentru aplicații.",
+            "restartShort": "Mașina dvs. repornește o singură dată, în mai puțin de un minut. Fișierele, coworkerii și conversațiile rămân."
         },
         "cta": {
             "upgrade": "Măriți · plătiți <amount></amount>",
             "upgradePlain": "Măriți",
             "keep": "Păstrați {size}",
             "switchOn": "Schimbați pe {date}",
-            "subscribe": "Abonați-vă · {amount} pe lună"
+            "subscribe": "Abonați-vă · {amount} pe lună",
+            "startPro": "Începeți Pro · plătiți <amount></amount>",
+            "startProPlain": "Începeți Pro"
         },
         "success": {
             "upTitle": "Mașina {size} este pe drum",
@@ -1308,8 +1304,21 @@
             "keptTitle": "Mașina {size} a fost păstrată",
             "keptBody": "Nimic nu se schimbă pe factură.",
             "downTitle": "Mașina {size} de la {date}",
-            "downBody": "Păstrați mașina mai mare până atunci."
+            "downBody": "Păstrați mașina mai mare până atunci.",
+            "proTitle": "Pro a început, mașina {size} este pe drum"
         },
-        "lifetimeTitle": "Mașină"
+        "lifetimeTitle": "Mașină",
+        "trial": {
+            "body": "Alegeți o dimensiune mai mare pentru a începe Pro azi, facturat împreună."
+        },
+        "total": {
+            "then": "Apoi <amount></amount>",
+            "startsProBadge": "Pro începe azi"
+        },
+        "payment": {
+            "needed": "Adăugați mai întâi o metodă de plată.",
+            "add": "Adăugați o metodă de plată",
+            "change": "Schimbați"
+        }
     }
 }

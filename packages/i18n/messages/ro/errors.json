@@ -504,7 +504,6 @@
     "noPlanSubscription": "Nu s-a găsit niciun abonament la un plan.",
     "invalidAddonQuantity": "Cantitate invalidă pentru supliment.",
     "invalidMachineSize": "Dimensiune de mașină invalidă.",
-    "machineAfterTrial": "Dimensiunile mașinii și spațiul de stocare sunt incluse în planul plătit. Activați Pro acum pentru a alege una.",
     "machineNotOffered": "Dimensiunile mașinii nu sunt disponibile în acest plan.",
     "lifetimeMachineDuringTrial": "Perioada de probă a aplicației este încă în curs. Alegeți o dimensiune a mașinii după ce se încheie.",
     "machineDataTooBig": "Mașina conține {used} GB, prea mult pentru un disc de {size} GB. Eliberați mai întâi spațiu.",

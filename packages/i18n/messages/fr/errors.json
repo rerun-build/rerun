@@ -504,7 +504,6 @@
     "noPlanSubscription": "Aucun abonnement trouvé.",
     "invalidAddonQuantity": "Quantité d'option invalide.",
     "invalidMachineSize": "Taille de machine invalide.",
-    "machineAfterTrial": "Les tailles de machine et le stockage viennent avec l'offre payante. Passez à Pro maintenant pour en choisir une.",
     "machineNotOffered": "Les tailles de machine ne sont pas vendues avec cette offre.",
     "lifetimeMachineDuringTrial": "Votre essai d'app est encore en cours. Choisissez une taille de machine une fois qu'il est terminé.",
     "machineDataTooBig": "Votre machine contient {used} Go, trop pour un disque de {size} Go. Libérez de la place d’abord.",

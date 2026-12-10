@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "머신",
                 "change": "크기 변경",
-                "startPro": "지금 Pro 시작",
-                "trialReason": "머신 크기는 Pro에서 고를 수 있어요. 지금 Pro를 시작하세요.",
                 "locked": {
                     "pastDue": "거절된 청구서를 먼저 결제하세요.",
                     "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요."
@@ -1261,9 +1259,7 @@
             "more": "스토리지 팩 하나 추가",
             "max": "최대 {count}팩까지 가능해요."
         },
-        "trialReason": "머신 크기는 Pro에서 고를 수 있어요. 지금 Pro를 시작하세요.",
         "lifetimeTrialReason": "앱 체험이 아직 진행 중이에요. 체험이 끝나면 머신 크기를 고르세요.",
-        "startPro": "지금 Pro 시작",
         "locked": {
             "pastDue": "거절된 청구서를 먼저 결제하세요.",
             "canceling": "머신을 바꾸려면 Pro를 다시 시작하세요."
@@ -1274,8 +1270,6 @@
         "nothingToday": "오늘은 결제할 금액이 없어요.",
         "rows": {
             "storage": "스토리지",
-            "memory": "메모리",
-            "processor": "프로세서",
             "change": "{from} → {to} {unit}",
             "dueToday": "오늘 결제 금액",
             "until": "{date}까지",
@@ -1285,7 +1279,6 @@
             "perMonth": "월 {amount}"
         },
         "notes": {
-            "restart": "실행 중인 동료가 없을 때 머신이 한 번 재시작돼요 (1분 미만). 파일, 동료, 대화는 그대로예요.",
             "diskLive": "디스크는 그 자리에서 늘어나요. 재시작되지 않아요.",
             "partLater": "반납한 부분은 {date}까지 유지돼요.",
             "move": "{date}에 워크스페이스가 해당 크기의 새 머신으로 옮겨져요. 몇 분간 오프라인이 되고, 모든 데이터가 함께 옮겨져요.",
@@ -1293,14 +1286,17 @@
             "resizing": "머신 크기를 바꾸고 있어요. 몇 분 뒤에 준비돼요.",
             "diskUsed": "디스크 {total}GB 중 {used}GB 사용 중. 더 큰 머신은 파일 공간이 넓고 더 많은 동료가 동시에 일할 수 있어요.",
             "lifetimeCheckout": "오늘부터 앱 슬롯과 함께 매달 청구돼요.",
-            "lifetimeProrated": "오늘은 이번 달 남은 기간만큼 청구되고, 이후 앱 슬롯과 함께 매달 청구돼요."
+            "lifetimeProrated": "오늘은 이번 달 남은 기간만큼 청구되고, 이후 앱 슬롯과 함께 매달 청구돼요.",
+            "restartShort": "머신은 1분 안에 한 번만 재시작돼요. 파일, 동료, 채팅은 그대로 유지돼요."
         },
         "cta": {
             "upgrade": "업그레이드 · <amount></amount> 결제",
             "upgradePlain": "업그레이드",
             "keep": "{size} 유지",
             "switchOn": "{date}에 전환",
-            "subscribe": "구독 · 월 {amount}"
+            "subscribe": "구독 · 월 {amount}",
+            "startPro": "Pro 시작 · <amount></amount> 결제",
+            "startProPlain": "Pro 시작"
         },
         "success": {
             "upTitle": "{size} 머신 준비 중",
@@ -1308,8 +1304,21 @@
             "keptTitle": "{size} 머신 유지",
             "keptBody": "청구 금액은 바뀌지 않아요.",
             "downTitle": "{date}부터 {size} 머신",
-            "downBody": "그때까지는 더 큰 머신을 그대로 써요."
+            "downBody": "그때까지는 더 큰 머신을 그대로 써요.",
+            "proTitle": "Pro를 시작했어요, {size} 머신 준비 중"
         },
-        "lifetimeTitle": "머신"
+        "lifetimeTitle": "머신",
+        "trial": {
+            "body": "더 큰 크기를 선택하면 오늘 Pro가 시작되고 함께 청구돼요."
+        },
+        "total": {
+            "then": "이후 <amount></amount>",
+            "startsProBadge": "오늘 Pro 시작"
+        },
+        "payment": {
+            "needed": "먼저 결제 수단을 추가하세요.",
+            "add": "결제 수단 추가",
+            "change": "변경"
+        }
     }
 }

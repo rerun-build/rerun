@@ -504,7 +504,6 @@
     "noPlanSubscription": "找不到方案訂閱。",
     "invalidAddonQuantity": "無效的加購數量。",
     "invalidMachineSize": "機器規格無效。",
-    "machineAfterTrial": "機器規格與儲存空間隨付費方案提供。立即開始 Pro 即可選擇。",
     "machineNotOffered": "此方案不提供機器規格。",
     "lifetimeMachineDuringTrial": "你的應用程式試用仍在進行中。試用結束後再選擇機器規格。",
     "machineDataTooBig": "你的機器已使用 {used} GB，超出 {size} GB 磁碟的容量。請先釋放一些空間。",

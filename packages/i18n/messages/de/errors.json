@@ -504,7 +504,6 @@
     "noPlanSubscription": "Kein Tarifabo gefunden.",
     "invalidAddonQuantity": "Ungültige Add-on-Menge.",
     "invalidMachineSize": "Ungültige Maschinengröße.",
-    "machineAfterTrial": "Maschinengrößen und Speicher gibt es mit dem bezahlten Plan. Starte jetzt Pro, um eine zu wählen.",
     "machineNotOffered": "Maschinengrößen werden in diesem Plan nicht verkauft.",
     "lifetimeMachineDuringTrial": "Deine App-Testphase läuft noch. Wähle eine Maschinengröße, sobald sie endet.",
     "machineDataTooBig": "Deine Maschine enthält {used} GB, zu viel für eine Festplatte mit {size} GB. Gib zuerst Speicher frei.",

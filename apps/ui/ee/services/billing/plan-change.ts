@@ -41,13 +41,6 @@ async function backToHeldMachine(workspaceId: number, subscription: Stripe.Subsc
     return withinHeldMachine({ machineSize: target.machineSize, storagePacks: target.quantities.storage_pack }, held)
 }
 
-// A trial runs on the included machine: a size or storage is bought once the plan is paid, from the
-// same dialog that ends the trial.
-function assertMachineOutsideTrial(subscription: Stripe.Subscription, target: FullPlanSelection): void {
-    if (subscription.status !== 'trialing') return
-    if (target.machineSize !== INCLUDED_MACHINE_SIZE || target.quantities.storage_pack > 0) throw new AppError('machineAfterTrial')
-}
-
 // What the card is about to be charged for a set of quantities, before anything is applied.
 export type PlanChangePreview = {
     // Total the invoice will carry, tax included: prices are tax-exclusive (TAX_BEHAVIOR), so
@@ -75,7 +68,6 @@ export async function previewSubscriptionUpdate(requested: Pick<PlanSelection, '
     const { subscription } = await requireEditablePlanSubscription()
     const target = selectionOfSubscription(subscription, { ...requested, interval: intervalOfItems(subscription.items.data) })
     assertValidSelection(target)
-    assertMachineOutsideTrial(subscription, target)
     const { increases, endingTrial } = planItemChanges(subscription, target)
     if (increases.length === 0) return null
 
@@ -252,7 +244,6 @@ export async function changePlan(requested: PlanSelection): Promise<PlanChangeRe
     const { workspaceId, subscription: loaded } = await requireEditablePlanSubscription()
     const selection = selectionOfSubscription(loaded, requested)
     assertValidSelection(selection)
-    assertMachineOutsideTrial(loaded, selection)
     await assertSlotRemovalLeavesConnections(workspaceId, loaded, selection.quantities)
     await assertMachineFits(workspaceId, { machineSize: selection.machineSize, storagePacks: selection.quantities.storage_pack }, loaded.items.data)
     const subscription = await releasePendingSwitch(loaded)
@@ -408,7 +399,6 @@ export async function previewPlanChange(requested: PlanSelection): Promise<PlanQ
     const { workspaceId, subscription } = await requireEditablePlanSubscription()
     const selection = selectionOfSubscription(subscription, requested)
     assertValidSelection(selection)
-    assertMachineOutsideTrial(subscription, selection)
     await assertMachineFits(workspaceId, { machineSize: selection.machineSize, storagePacks: selection.quantities.storage_pack }, subscription.items.data)
     if (await backToHeldMachine(workspaceId, subscription, selection)) return null
     const kind = planChangeKind(subscription.status, intervalOfItems(subscription.items.data), selection.interval)

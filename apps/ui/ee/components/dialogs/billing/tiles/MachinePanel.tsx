@@ -1,148 +1,197 @@
 'use client'
 
-import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { Badge } from '@rerun/ui/primitives'
+import { useTranslations } from 'next-intl'
 
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { runPlanChange } from '@/ee/lib/billing/plan-payment'
-import { MACHINE_SIZES, MACHINE_SPECS, MAX_STORAGE_PACKS, compareMachineSizes, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
-import { useErrorText } from '@/hooks/useErrorText'
-import { fitsOnDisk, type MachineReading } from '@rerun/contracts'
+import { INCLUDED_MACHINE_SIZE, PLAN_PRICES_CENTS, machineDiskGib, machinePriceCents } from '@/ee/lib/billing/plans'
+import { cardBrandName } from '@/ee/lib/billing/card-brand'
+import { cn } from '@/lib/utils'
 
 import { MachineSizeCards, StorageRow } from '../machine/MachinePicker'
-import { PayFooter, SummaryRows, TermsConsent, UsdFlow, type SummaryRow } from '../parts'
-import { usePlanQuote } from '../usePlanQuote'
-import { billingDate, CardLine, Note, Panel } from './bits'
+import { BilledFlow, PayFooter, SummaryRows, TermsConsent, UsdFlow, type SummaryRow } from '../parts'
+import { CardBrand, cardExpiry, Note, Panel, TILE_FRAME } from './bits'
+import { useMachineChange, type MachineChange, type MachineDraft } from './useMachineChange'
 import type { PanelProps } from './views'
 
-// The sizes and the storage a smaller machine could not take: what the machine holds today would
-// fill its disk. Unknown while the machine never reported its disk.
-export function tooFullFor(machine: MachineReading | null, size: MachineSize, packs: number, giftedStorageGib: number): boolean {
-    if (!machine) return false
-    const diskGib = machineDiskGib(size, packs, giftedStorageGib)
-    return diskGib < machine.diskGib && !fitsOnDisk(machine.usedDiskGib, diskGib)
-}
-
-export function minPacksFor(machine: MachineReading | null, size: MachineSize, maxPacks: number, giftedStorageGib: number): number {
-    for (let packs = 0; packs < maxPacks; packs++) if (!tooFullFor(machine, size, packs, giftedStorageGib)) return packs
-    return maxPacks
-}
-
-// The size of the workspace's machine and its storage. A larger one is billed today for the rest of
-// the period and the machine grows within minutes; a smaller one lands at the renewal, when the
-// workspace moves to a fresh machine of that size.
-export function MachinePanel({ state, go, onDone }: PanelProps) {
+// The size cards, and under them everything about paying for the change in one frame.
+export function MachinePanel({ draft, onDraft, ...props }: PanelProps & { draft?: MachineDraft | null; onDraft?: (draft: MachineDraft) => void }) {
     const t = useTranslations('billing.machine')
-    const tSize = useTranslations('billing.machine.sizes')
-    const locale = useLocale()
-    const errorText = useErrorText()
-    const held = state.heldMachine
-    const gifted = state.giftedStorageGib
-    const [size, setSize] = useState<MachineSize>(state.machineSize)
-    const [packs, setPacks] = useState(state.quantities.storage_pack)
-    const [accepted, setAccepted] = useState(false)
-    const [submitting, setSubmitting] = useState(false)
-    const [error, setError] = useState<string | null>(null)
-
-    const trial = state.status === 'trialing'
-    const lockedReason = trial ? t('trialReason') : state.status === 'past_due' ? t('locked.pastDue') : state.cancelAtPeriodEnd ? t('locked.canceling') : undefined
-    const renewal = state.periodEnd ? billingDate(state.periodEnd, locale) : t('yourRenewal')
-    const machine = state.machine
-    const usedGb = Math.ceil(machine?.usedDiskGib ?? 0)
-    const unavailable = Object.fromEntries(MACHINE_SIZES.filter(each => tooFullFor(machine, each, packs, gifted)).map(each => [each, t('tooFull', { used: usedGb, size: machineDiskGib(each, packs, gifted) })]))
-    const minPacks = minPacksFor(machine, size, MAX_STORAGE_PACKS, gifted)
-
-    const selection = { quantities: { ...state.quantities, storage_pack: packs }, interval: state.interval, machineSize: size }
-    const changed = size !== state.machineSize || packs !== state.quantities.storage_pack
-    const quote = usePlanQuote(selection, changed && !lockedReason)
-    const heldDisk = machineDiskGib(held.machineSize, held.storagePacks, gifted)
-    const targetDisk = machineDiskGib(size, packs, gifted)
-    const sizeChange = compareMachineSizes(size, held.machineSize)
-    const grows = sizeChange > 0 || targetDisk > heldDisk
-    const shrinks = sizeChange < 0 || targetDisk < heldDisk
-    const pending = state.pendingDowngrade.machine_size !== undefined || state.pendingDowngrade.storage_packs !== undefined
-    const resizing = !pending && !!machine && (machine.size !== held.machineSize || machine.diskGib < heldDisk)
-
-    const apply = async (success: { title: string; body: string }) => {
-        if (submitting) return
-        setSubmitting(true)
-        setError(null)
-        const result = await runPlanChange(selection)
-        setSubmitting(false)
-        if (!result.ok) return setError(errorText(result))
-        onDone(success)
-    }
-
-    const from = { size: tSize(held.machineSize), disk: heldDisk }
-    const to = { size: tSize(size), disk: targetDisk }
-    const specRows: SummaryRow[] = [
-        { label: t('rows.storage'), value: t('rows.change', { from: heldDisk, to: targetDisk, unit: 'GB' }) },
-        ...(sizeChange === 0
-            ? []
-            : [
-                  { label: t('rows.memory'), value: t('rows.change', { from: MACHINE_SPECS[held.machineSize].memoryGib, to: MACHINE_SPECS[size].memoryGib, unit: 'GB' }) },
-                  { label: t('rows.processor'), value: t('rows.change', { from: MACHINE_SPECS[held.machineSize].vcpus, to: MACHINE_SPECS[size].vcpus, unit: 'vCPU' }) },
-              ]),
-    ]
-
-    const footer = (() => {
-        if (!changed || lockedReason) return null
-        if (quote === 'loading') return <Skeleton className="h-24 w-full rounded-xl" />
-        // A preview that failed leaves the amount unsaid rather than the change unsold.
-        if (grows) {
-            const due = quote ? <UsdFlow cents={quote.dueTodayCents} /> : null
-            return (
-                <>
-                    <SummaryRows rows={[...specRows, ...(due ? [{ label: t('rows.dueToday'), value: due, strong: true }] : [])]} />
-                    <Note>{sizeChange > 0 ? t('notes.restart') : t('notes.diskLive')}</Note>
-                    {shrinks && <Note>{t('notes.partLater', { date: renewal })}</Note>}
-                    <CardLine card={state.card} />
-                    <PayFooter
-                        cta={due ? t.rich('cta.upgrade', { amount: () => due }) : t('cta.upgradePlain')}
-                        onClick={() => void apply({ title: t('success.upTitle', to), body: t('success.upBody') })}
-                        loading={submitting}
-                        disabled={!accepted}
-                        disabledReason={t('acceptTerms')}
-                        error={error}
-                    >
-                        <TermsConsent checked={accepted} onChange={setAccepted} />
-                    </PayFooter>
-                </>
-            )
-        }
-        if (!shrinks) {
-            return <PayFooter cta={t('cta.keep', from)} footnote={t('nothingToday')} onClick={() => void apply({ title: t('success.keptTitle', from), body: t('success.keptBody') })} loading={submitting} error={error} />
-        }
-        return (
-            <>
-                <SummaryRows
-                    rows={[
-                        { label: t('rows.until', { date: renewal }), value: t('rows.machine', from) },
-                        { label: t('rows.from', { date: renewal }), value: t('rows.machine', to), strong: true },
-                    ]}
-                />
-                <Note>{t('notes.move', { date: renewal })}</Note>
-                <PayFooter cta={t('cta.switchOn', { date: renewal })} footnote={t('nothingToday')} onClick={() => void apply({ title: t('success.downTitle', { ...to, date: renewal }), body: t('success.downBody') })} loading={submitting} error={error} />
-            </>
-        )
-    })()
-
+    const change = useMachineChange({ state: props.state, onDone: props.onDone, draft, onDraft })
+    const { state, lockedReason } = change
+    const paying = change.changed && !lockedReason && (change.grows || change.startsPro)
     return (
         <Panel>
-            {trial && (
-                <div className="flex flex-wrap items-center gap-3">
-                    <Note>{t('trialReason')}</Note>
-                    <Button size="sm" onClick={() => go('plan')}>
-                        {t('startPro')}
-                    </Button>
-                </div>
+            <MachineNotes change={change} />
+            <MachineSizeCards current={change.held.machineSize} selected={change.size} interval={state.interval} onSelect={change.setSize} unavailable={change.unavailable} disabledReason={lockedReason} />
+            <StorageRow packs={change.packs} onChange={change.setPacks} interval={state.interval} minPacks={change.minPacks} lessReason={change.lessReason} disabledReason={lockedReason} />
+            {!change.changed || lockedReason ? (
+                <>
+                    {change.trial && !lockedReason && <p className="text-center text-xs text-muted-foreground">{t('trial.body')}</p>}
+                    <IdleNote change={change} />
+                </>
+            ) : paying ? (
+                <>
+                    <Checkout change={change} go={props.go} />
+                    {change.shrinks && <Note>{t('notes.partLater', { date: change.renewal })}</Note>}
+                    <PayAction change={change} />
+                </>
+            ) : (
+                <LaterFooter change={change} />
             )}
-            {pending && <Note>{t('notes.pending', { size: tSize(state.machineSize), disk: machineDiskGib(state.machineSize, state.quantities.storage_pack, gifted), date: renewal })}</Note>}
-            {resizing && <Note>{t('notes.resizing')}</Note>}
-            <MachineSizeCards current={held.machineSize} selected={size} interval={state.interval} onSelect={setSize} unavailable={unavailable} disabledReason={lockedReason} />
-            <StorageRow packs={packs} onChange={setPacks} interval={state.interval} minPacks={minPacks} lessReason={t('tooFull', { used: usedGb, size: machineDiskGib(size, Math.max(0, packs - 1), gifted) })} disabledReason={lockedReason} />
-            {footer ?? (machine?.usedDiskGib != null && <Note>{t('notes.diskUsed', { used: usedGb, total: machine.diskGib })}</Note>)}
         </Panel>
     )
+}
+
+function MachineNotes({ change }: { change: MachineChange }) {
+    const t = useTranslations('billing.machine')
+    const tSize = useTranslations('billing.machine.sizes')
+    const { state, pending, resizing, lockedReason, renewal } = change
+    return (
+        <>
+            {lockedReason && <Note>{lockedReason}</Note>}
+            {pending && <Note>{t('notes.pending', { size: tSize(state.machineSize), disk: machineDiskGib(state.machineSize, state.quantities.storage_pack, state.giftedStorageGib), date: renewal })}</Note>}
+            {resizing && <Note>{t('notes.resizing')}</Note>}
+        </>
+    )
+}
+
+function Checkout({ change, go }: { change: MachineChange; go: PanelProps['go'] }) {
+    const t = useTranslations('billing.machine')
+    const tSize = useTranslations('billing.machine.sizes')
+    const tInvoice = useTranslations('billing.tiles.invoice')
+    return (
+        <div className={cn('flex flex-col divide-y divide-border', TILE_FRAME)}>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                <span className="text-sm font-medium">{t('rows.machine', change.to)}</span>
+                {change.startsPro && (
+                    <Badge size="sm" tone="brand">
+                        {t('total.startsProBadge')}
+                    </Badge>
+                )}
+            </div>
+            {change.startsPro && (
+                <div className="flex flex-col gap-1.5 px-4 py-3 text-sm">
+                    {checkoutRows(change, tInvoice, tSize).map(row => (
+                        <div key={row.label} className="flex justify-between gap-4 text-muted-foreground">
+                            <span>{row.label}</span>
+                            <span className="tabular-nums">{row.value}</span>
+                        </div>
+                    ))}
+                </div>
+            )}
+            <div className="flex items-baseline justify-between gap-4 px-4 py-3">
+                <span className="flex flex-col">
+                    <span className="text-sm font-medium">{t('rows.dueToday')}</span>
+                    <span className="text-xs text-muted-foreground">{t.rich('total.then', { amount: () => <BilledFlow cents={change.recurringCents} interval={change.state.interval} /> })}</span>
+                </span>
+                <span className="text-xl font-semibold tabular-nums">
+                    <DueToday change={change} />
+                </span>
+            </div>
+            <div className="px-4 py-2">
+                <PaymentLine change={change} go={go} />
+            </div>
+        </div>
+    )
+}
+
+// The card the change is charged on, or the way to add one right where it is missing.
+function PaymentLine({ change, go }: { change: MachineChange; go: PanelProps['go'] }) {
+    const t = useTranslations('billing.machine')
+    const tCard = useTranslations('billing.tiles.card')
+    const card = change.state.card
+    return (
+        <div className="flex flex-wrap items-center gap-3 py-1">
+            <CardBrand brand={card?.brand ?? null} />
+            <div className="min-w-0 flex-1 basis-40">
+                {card ? (
+                    <>
+                        <p className="truncate text-sm font-medium">{tCard('number', { network: cardBrandName(card.brand), last4: card.last4 })}</p>
+                        <p className="text-xs text-muted-foreground">{tCard('expires', { date: cardExpiry(card) })}</p>
+                    </>
+                ) : (
+                    <>
+                        <p className="text-sm font-medium">{tCard('none')}</p>
+                        {change.needsCard && <p className="text-xs text-muted-foreground">{t('payment.needed')}</p>}
+                    </>
+                )}
+            </div>
+            {change.needsCard ? (
+                <Button size="sm" onClick={() => go('card')}>
+                    {t('payment.add')}
+                </Button>
+            ) : (
+                <Button size="sm" variant="ghost" onClick={() => go('card')}>
+                    {card ? t('payment.change') : t('payment.add')}
+                </Button>
+            )}
+        </div>
+    )
+}
+
+// What the bill reads once the change is made: on a trial, the whole plan starting today.
+function checkoutRows(change: MachineChange, t: ReturnType<typeof useTranslations<'billing.tiles.invoice'>>, tSize: ReturnType<typeof useTranslations<'billing.machine.sizes'>>): SummaryRow[] {
+    const { size, packs, state, recurringCents } = change
+    const interval = state.interval
+    const machineCents = size === INCLUDED_MACHINE_SIZE ? 0 : machinePriceCents(size, interval)
+    const storageCents = packs * PLAN_PRICES_CENTS[interval].storage_pack
+    return [
+        { label: t('plan'), value: <UsdFlow cents={Math.max(0, recurringCents - machineCents - storageCents)} /> },
+        ...(machineCents ? [{ label: t('machine', { size: tSize(size) }), value: <UsdFlow cents={machineCents} /> }] : []),
+        ...(packs ? [{ label: t('storage', { count: packs }), value: <UsdFlow cents={storageCents} /> }] : []),
+    ]
+}
+
+function DueToday({ change }: { change: MachineChange }) {
+    if (change.quote === 'loading') return <Skeleton className="inline-block h-4 w-14" />
+    return change.dueCents === null ? null : <UsdFlow cents={change.dueCents} />
+}
+
+// A missing payment method disables the button with the reason; the button to add one sits above.
+function PayAction({ change }: { change: MachineChange }) {
+    const t = useTranslations('billing.machine')
+    const due = change.dueCents === null ? null : <UsdFlow cents={change.dueCents} />
+    const cta = change.startsPro ? (due ? t.rich('cta.startPro', { amount: () => due }) : t('cta.startProPlain')) : due ? t.rich('cta.upgrade', { amount: () => due }) : t('cta.upgradePlain')
+    return (
+        <PayFooter
+            cta={cta}
+            footnote={change.sizeChange > 0 ? t('notes.restartShort') : t('notes.diskLive')}
+            onClick={change.pay}
+            loading={change.submitting}
+            disabled={change.needsCard || !change.accepted || change.quote === 'loading'}
+            disabledReason={change.needsCard ? t('payment.needed') : !change.accepted ? t('acceptTerms') : undefined}
+            error={change.error}
+        >
+            <TermsConsent checked={change.accepted} onChange={change.setAccepted} />
+        </PayFooter>
+    )
+}
+
+// What a change that costs nothing today reads: the same size kept, or a smaller one from the renewal.
+function LaterFooter({ change }: { change: MachineChange }) {
+    const t = useTranslations('billing.machine')
+    const { from, to, renewal } = change
+    if (!change.shrinks) return <PayFooter cta={t('cta.keep', from)} footnote={t('nothingToday')} onClick={change.keep} loading={change.submitting} error={change.error} />
+    return (
+        <>
+            <SummaryRows
+                rows={[
+                    { label: t('rows.until', { date: renewal }), value: t('rows.machine', from) },
+                    { label: t('rows.from', { date: renewal }), value: t('rows.machine', to), strong: true },
+                ]}
+            />
+            <Note>{t('notes.move', { date: renewal })}</Note>
+            <PayFooter cta={t('cta.switchOn', { date: renewal })} footnote={t('nothingToday')} onClick={change.switchLater} loading={change.submitting} error={change.error} />
+        </>
+    )
+}
+
+// Under the picker before anything changed: how full the disk is.
+function IdleNote({ change }: { change: MachineChange }) {
+    const t = useTranslations('billing.machine')
+    const machine = change.machine
+    if (machine?.usedDiskGib == null) return null
+    return <Note>{t('notes.diskUsed', { used: change.usedGb, total: machine.diskGib })}</Note>
 }

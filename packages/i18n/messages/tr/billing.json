@@ -1023,8 +1023,6 @@
             "machine": {
                 "title": "Makine",
                 "change": "Boyutu değiştir",
-                "startPro": "Pro'yu şimdi başlat",
-                "trialReason": "Makine boyutları Pro ile gelir. Birini seçmek için Pro'yu şimdi başlatın.",
                 "locked": {
                     "pastDue": "Önce reddedilen faturayı ödeyin.",
                     "canceling": "Makineyi değiştirmek için Pro'yu sürdürün."
@@ -1261,9 +1259,7 @@
             "more": "Bir depolama paketi ekle",
             "max": "En fazla {count} paket."
         },
-        "trialReason": "Makine boyutları Pro ile gelir. Birini seçmek için Pro'yu şimdi başlatın.",
         "lifetimeTrialReason": "Uygulama denemeniz hâlâ sürüyor. Bittiğinde bir makine boyutu seçin.",
-        "startPro": "Pro'yu şimdi başlat",
         "locked": {
             "pastDue": "Önce reddedilen faturayı ödeyin.",
             "canceling": "Makineyi değiştirmek için Pro'yu sürdürün."
@@ -1274,8 +1270,6 @@
         "nothingToday": "Bugün ödenecek bir şey yok.",
         "rows": {
             "storage": "Depolama",
-            "memory": "Bellek",
-            "processor": "İşlemci",
             "change": "{from} → {to} {unit}",
             "dueToday": "Bugün ödenecek",
             "until": "{date} tarihine kadar",
@@ -1285,7 +1279,6 @@
             "perMonth": "Ayda {amount}"
         },
         "notes": {
-            "restart": "Hiçbir coworker çalışmadığı anda makineniz bir kez, bir dakikadan kısa sürede yeniden başlar. Dosyalar, coworker'lar ve sohbetler olduğu gibi kalır.",
             "diskLive": "Disk yerinde büyür. Hiçbir şey yeniden başlamaz.",
             "partLater": "Bıraktığınız kısım {date} tarihine kadar sizde kalır.",
             "move": "{date} tarihinde çalışma alanınız bu boyutta yeni bir makineye taşınır: birkaç dakika çevrimdışı kalır ve her şey onunla birlikte gelir.",
@@ -1293,14 +1286,17 @@
             "resizing": "Makinenizin boyutu değiştiriliyor. Birkaç dakika içinde hazır olur.",
             "diskUsed": "Disk: {used} / {total} GB kullanılıyor. Daha büyük bir makine, dosyalar için daha fazla yer ve aynı anda daha fazla coworker sağlar.",
             "lifetimeCheckout": "Bugünden itibaren uygulama yerlerinizle birlikte her ay faturalandırılır.",
-            "lifetimeProrated": "Bugün ayın geri kalanı için, ardından uygulama yerlerinizle birlikte her ay faturalandırılır."
+            "lifetimeProrated": "Bugün ayın geri kalanı için, ardından uygulama yerlerinizle birlikte her ay faturalandırılır.",
+            "restartShort": "Makineniz bir kez, bir dakikadan kısa sürede yeniden başlar. Dosyalar, coworker'lar ve sohbetler yerinde kalır."
         },
         "cta": {
             "upgrade": "Yükselt · <amount></amount> öde",
             "upgradePlain": "Yükselt",
             "keep": "{size} boyutunu koru",
             "switchOn": "{date} tarihinde geç",
-            "subscribe": "Abone ol · ayda {amount}"
+            "subscribe": "Abone ol · ayda {amount}",
+            "startPro": "Pro'yu başlat · <amount></amount> öde",
+            "startProPlain": "Pro'yu başlat"
         },
         "success": {
             "upTitle": "{size} makine yolda",
@@ -1308,8 +1304,21 @@
             "keptTitle": "{size} makine korundu",
             "keptBody": "Faturanızda hiçbir şey değişmez.",
             "downTitle": "{date} tarihinden itibaren {size} makine",
-            "downBody": "O zamana kadar daha büyük makine sizde kalır."
+            "downBody": "O zamana kadar daha büyük makine sizde kalır.",
+            "proTitle": "Pro başladı, {size} makine yolda"
         },
-        "lifetimeTitle": "Makine"
+        "lifetimeTitle": "Makine",
+        "trial": {
+            "body": "Pro'yu bugün başlatmak için daha büyük bir boyut seçin, ücret onunla birlikte alınır."
+        },
+        "total": {
+            "then": "Sonra <amount></amount>",
+            "startsProBadge": "Pro bugün başlıyor"
+        },
+        "payment": {
+            "needed": "Önce bir ödeme yöntemi ekleyin.",
+            "add": "Ödeme yöntemi ekle",
+            "change": "Değiştir"
+        }
     }
 }

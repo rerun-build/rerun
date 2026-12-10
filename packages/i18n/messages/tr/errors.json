@@ -504,7 +504,6 @@
     "noPlanSubscription": "Plan aboneliği bulunamadı.",
     "invalidAddonQuantity": "Geçersiz eklenti miktarı.",
     "invalidMachineSize": "Geçersiz makine boyutu.",
-    "machineAfterTrial": "Makine boyutları ve depolama ücretli planla gelir. Birini seçmek için Pro’yu şimdi başlatın.",
     "machineNotOffered": "Bu planda makine boyutları satılmıyor.",
     "lifetimeMachineDuringTrial": "Uygulama denemeniz hâlâ sürüyor. Bittiğinde bir makine boyutu seçin.",
     "machineDataTooBig": "Makinenizde {used} GB veri var, bu {size} GB boyutundaki bir disk için fazla. Önce yer açın.",
