@@ -13,6 +13,7 @@ import { embedTextShared } from '@/lib/services/embed'
 import { memberContext } from './checkin-context'
 import { copyToShippedForemanRow, engineSessionOf, startEngineConversation } from './conversation'
 import { foremanTurnParams } from './engine-turn'
+import { workspaceHasChiefOfStaff } from './availability.server'
 import { loadForemanState } from './state'
 import { resolveForemanSurface } from './surface.server'
 
@@ -22,6 +23,7 @@ export type MemberForemanTurn = { target: AgentChatTarget; runId: string; conver
 // chat would send, in a conversation of their own (a new thread, or one of theirs to continue).
 // Nothing streams back: the caller reads the run once it ends.
 export async function sendForemanTurnAsMember(actor: UserActor, message: string, conversationId?: string): Promise<MemberForemanTurn> {
+    if (!(await workspaceHasChiefOfStaff(actor.workspaceId))) throw new Error('This workspace has no Chief of Staff: talk to one of its coworkers instead.')
     const ctx = await memberContext(actor.workspaceId, actor.userId)
     if (!ctx || ctx.authUser.is_anonymous) throw new Error('The member who created this key is no longer in the workspace.')
     if (await isPhoneStepPending(ctx.supabase, ctx.userId)) throw new Error(PHONE_REQUIRED_MESSAGE)

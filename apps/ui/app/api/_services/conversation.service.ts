@@ -25,6 +25,7 @@ import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
@@ -154,8 +155,8 @@ export async function searchConversationsAs(actor: Actor, query: string, agentId
     if (!text && !agentId) return []
 
     const supabase = createServiceRoleClient()
-    // The Chief of Staff's conversations are the caller's own: found among theirs, under the name the apps call it by.
-    const ownerId = actor.kind === 'user' ? actor.userId : null
+    // The Chief of Staff's conversations are the caller's own, under the name the apps call it by; a white label workspace has none.
+    const ownerId = actor.kind === 'user' && (await workspaceHasChiefOfStaff(actor.workspaceId)) ? actor.userId : null
     const foremanId = ownerId && (!agentId || agentId === FOREMAN_AGENT_ID) ? await ensureForemanAgentRow(supabase, actor.workspaceId) : null
     const workspaceAgentIds = agentId === FOREMAN_AGENT_ID ? [] : (await agentsReachedBy(actor, supabase)).map(a => a.id)
     const agentIds = agentId && agentId !== FOREMAN_AGENT_ID ? workspaceAgentIds.filter(id => id === agentId) : workspaceAgentIds

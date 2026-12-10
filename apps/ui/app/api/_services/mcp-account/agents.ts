@@ -20,6 +20,7 @@ import { installServiceSlugs } from '../agent-setup.service'
 import { resolveAgentTarget } from '../chat.service'
 import { listInstalledServices } from '../services.service'
 import { readTeamStatus } from '../team-status.service'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { agentIdArgs, connectorView, listWorkspaceAgents, type AccountToolHandler } from './context'
 import { checkedModelPin, coworkerBackupsView, coworkerEffortTarget, namesModelPin, newAgentEffort, newAgentModelPin, projectRunsOn, readConfigPatch, readCoworkerBackups } from './model-pin'
 
@@ -122,9 +123,9 @@ const updateAgentArgs = z.object({
 export const agentTools: Record<string, AccountToolHandler> = {
     list_agents: async ({ actor, workspaceId, args }) => {
         const { spaceId } = parseArgs(listAgentsArgs, args)
-        const [agents, visible] = await Promise.all([listWorkspaceAgents(workspaceId, spaceId), visibleSpaceIds(actor)])
+        const [agents, visible, chiefOfStaffHere] = await Promise.all([listWorkspaceAgents(workspaceId, spaceId), visibleSpaceIds(actor), workspaceHasChiefOfStaff(workspaceId)])
         // Listed apart: it belongs to no Box, and its conversations are each member's own.
-        const chiefOfStaff = actor.kind === 'user' ? { chiefOfStaff: { agentId: FOREMAN_AGENT_ID, name: FOREMAN_DISPLAY_NAME, note: `Talk to it with send_message and agentId "${FOREMAN_AGENT_ID}": the conversation is yours alone.` } } : {}
+        const chiefOfStaff = actor.kind === 'user' && chiefOfStaffHere ? { chiefOfStaff: { agentId: FOREMAN_AGENT_ID, name: FOREMAN_DISPLAY_NAME, note: `Talk to it with send_message and agentId "${FOREMAN_AGENT_ID}": the conversation is yours alone.` } } : {}
         return { agents: keepVisible(agents, visible, agent => agent.space_id), ...chiefOfStaff }
     },
 

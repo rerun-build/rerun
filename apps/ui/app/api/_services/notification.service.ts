@@ -39,6 +39,7 @@ import { participantIdOf, recordSessionParticipant } from './notification-audien
 import { readMembersNotificationPrefs, writeNotificationPrefs } from './notification-prefs.service'
 import { loadPresence } from './presence.service'
 import { authenticateEngineToken } from './workspace-engine.service'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 import { resolveWorkspaceMemberEmail, resolveWorkspaceOwner } from './workspace-owner.service'
 import { emitWebhookEvent, workspaceHasWebhooks } from '@/lib/webhooks/emit'
@@ -62,6 +63,8 @@ export async function recordNotification(token: string, payload: NotificationPay
 
     const engine = await authenticateEngineToken(token)
     if (!engine) return { ok: false, status: 401, error: 'Unauthorized' }
+    // A white label workspace has no Chief of Staff to hear from, even on a machine that still runs one.
+    if (agentKindOfEngineId(payload.agentId) === 'foreman' && !(await workspaceHasChiefOfStaff(engine.workspaceId))) return { ok: true }
 
     const agent = await notifyingAgent(supabase, engine.workspaceId, payload.agentId)
     // The Chief of Staff's conversations are each member's own: without its row, nothing says whose

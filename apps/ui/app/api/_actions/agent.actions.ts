@@ -96,6 +96,7 @@ import { selectMany } from '@/supabase/supabase-helpers'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { AGENT_MODEL_FIELDS, agentConfigNeeds } from '@/lib/workspace/feature-tools'
 import { requireContextWith, requireCoworkerConfigContext, requireFeatureContext } from '@/lib/workspace/features.server'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 export async function deleteAgentAction(id: string) {
     await requireFeatureContext('createCoworkers')
@@ -684,16 +685,15 @@ export async function listWorkspaceRoutinesAction(): Promise<WorkspaceRoutines> 
     const workspaceId = actor.workspaceId
     const [{ data: agents }, visible] = await Promise.all([selectMany(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id', 'disabled_at'] as const, { workspace_id: workspaceId, kind: 'coworker' }), visibleAgentIds(actor)])
     const runnable = keepVisible(agents ?? [], visible, agent => agent.id).filter(agent => agent.engine_agent_id && !agent.disabled_at)
-
     // A workspace with no coworker and no machine has no routine to list, and nothing to fail on.
     const conn = await getWorkspaceConnection(workspaceId).catch(err => {
         if (runnable.length === 0) return null
         throw err
     })
     if (!conn) return { routines: [], canRename: false }
-    // The Chief of Staff's own routines sit with the coworkers', for a person at the screen.
+    // The Chief of Staff's own routines sit with the coworkers', for a person at the screen, where there is one.
     const owners = runnable.map(agent => ({ id: agent.id, engineAgentId: agent.engine_agent_id as string }))
-    if (actor.kind === 'user' && (await supportsForemanCoworker(conn))) owners.push({ id: FOREMAN_AGENT_ID, engineAgentId: FOREMAN_AGENT_ID })
+    if (actor.kind === 'user' && (await supportsForemanCoworker(conn)) && (await workspaceHasChiefOfStaff(workspaceId))) owners.push({ id: FOREMAN_AGENT_ID, engineAgentId: FOREMAN_AGENT_ID })
     if (owners.length === 0) return { routines: [], canRename: false }
 
     const now = new Date()

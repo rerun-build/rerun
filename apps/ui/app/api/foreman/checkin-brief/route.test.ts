@@ -10,6 +10,7 @@ vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEng
 vi.mock('@/lib/engine/client', () => ({ supportsForemanVault: vi.fn(), supportsBrainSkillAudience: vi.fn(async () => false), supportsServiceTarget: vi.fn(async () => false) }))
 vi.mock('@/lib/foreman/checkin-context', () => ({ founderContext: vi.fn() }))
 vi.mock('@/lib/foreman/state', () => ({ loadForemanState: vi.fn() }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const { POST } = await import('./route')
 

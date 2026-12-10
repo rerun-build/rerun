@@ -16,6 +16,7 @@ vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: mocks.ensureF
 vi.mock('@/lib/foreman/conversation', () => ({ copyToShippedForemanRow: vi.fn(), openForemanRoutineThread: mocks.openForemanRoutineThread }))
 vi.mock('@/lib/foreman/checkin-thread', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/foreman/checkin-thread')>()), openCheckinThread: mocks.openCheckinThread }))
 vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceMemberEmail: vi.fn(), resolveWorkspaceOwner: vi.fn() }))
+vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: vi.fn(async () => (await import('@rerun/contracts')).RERUN_BRAND) }))
 
 const { recordNotification } = await import('./notification.service')
 const { membersReachingBox } = await import('@/app/api/_auth/box-reach')
@@ -74,6 +75,16 @@ describe('recordNotification for the Chief of Staff', () => {
         mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7 })
         mocks.selectMaybeSingle.mockResolvedValue({ data: foremanRow, error: null })
         mocks.ensureForemanAgentRow.mockReset().mockResolvedValue('agent-cos')
+    })
+
+    it("drops what it says in a white label workspace, which has no Chief of Staff", async () => {
+        const { workspaceBrand } = await import('@/lib/brand/workspace')
+        const { RERUN_BRAND } = await import('@rerun/contracts')
+        vi.mocked(workspaceBrand).mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
+        expect(await recordNotification('token', { event: 'agent.session.created', agentId: 'foreman', sessionId: 'engine-2', title: 'check-in', source: 'checkin', timestamp: '2026-11-18T09:00:00.000Z' } as never)).toEqual({ ok: true })
+        expect(mocks.ensureForemanAgentRow).not.toHaveBeenCalled()
+        expect(mocks.openForemanRoutineThread).not.toHaveBeenCalled()
+        expect(mocks.openCheckinThread).not.toHaveBeenCalled()
     })
 
     // A routine of its own: the engine opened the session, nobody typed in it.

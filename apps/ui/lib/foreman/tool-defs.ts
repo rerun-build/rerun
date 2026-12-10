@@ -453,13 +453,6 @@ export const FOREMAN_CLIENT_TOOL_DEFS = [
     },
 ] as const
 
-// The clients of an organization have no bill of their own to open.
-export function withoutBillingPanel(def: ForemanToolDef): ForemanToolDef {
-    if (def.name !== 'open_settings') return def
-    const panels = SETTINGS_PANELS.filter(panel => panel !== 'billing')
-    return { ...def, description: openSettingsDescription(panels), inputSchema: { type: 'object', properties: { panel: { type: 'string', enum: panels } }, required: ['panel'] } }
-}
-
 export type ForemanClientToolName = (typeof FOREMAN_CLIENT_TOOL_DEFS)[number]['name']
 
 export const FOREMAN_CLIENT_TOOL_NAMES = FOREMAN_CLIENT_TOOL_DEFS.map(def => def.name) as readonly ForemanClientToolName[]

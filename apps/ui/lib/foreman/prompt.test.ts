@@ -1,4 +1,3 @@
-import { RERUN_BRAND } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 
@@ -180,13 +179,6 @@ describe('foremanEngineInstructions and the getting-started checklist', () => {
         expect(foremanEngineInstructions(stateWith({ subscriptionRelaunch: true }), { planCard: true })).toContain('call offer_subscription with moment low_credit')
         expect(foremanEngineInstructions(stateWith({}), { planCard: true })).not.toContain('moment low_credit')
         expect(foremanEngineInstructions(stateWith({ subscriptionRelaunch: true }))).not.toContain('offer_subscription')
-    })
-
-    it('names the brand of an organization in the checklist and the relaunch, never Rerun', () => {
-        const brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
-        const text = foremanEngineInstructions(stateWith({ brand, subscriptionRelaunch: true, gettingStarted: { phone: null, first_agent: false, ai_provider: false, invite: false, schedule: false, payment_method: false } }), { planCard: true })
-        expect(text).toContain('their Nordlys credit')
-        expect(text).not.toContain('Rerun credit')
     })
 
     it('says nothing of a checklist it was not handed', () => {

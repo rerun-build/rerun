@@ -40,6 +40,11 @@ export function isWhiteLabel(brand: Brand): boolean {
     return brand.organizationId !== null
 }
 
+// The Chief of Staff is Rerun's own: an organization that wants such an assistant makes it a coworker.
+export function hasChiefOfStaff(brand: Brand): boolean {
+    return !isWhiteLabel(brand)
+}
+
 // On <html>, for what runs before React: the page belongs to an organization, not to Rerun.
 export const WHITE_LABEL_ATTRIBUTE = 'data-white-label'
 
