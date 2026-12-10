@@ -51,11 +51,12 @@ async function fetchForemanPage(sessionId: string, before: string): Promise<Tran
 }
 
 // What the column does with a send the engine refused because the conversation still holds a run.
-type ForemanChatOptions = { onRefused?: (refused: RefusedSend) => void }
+// `simpleView`: the column sits in the middle of the Simple view, so its card opens in the column beside it.
+type ForemanChatOptions = { onRefused?: (refused: RefusedSend) => void; simpleView?: boolean }
 
 const isBusy = (status: string) => status === 'submitted' || status === 'streaming'
 
-export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
+export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOptions = {}) {
     const sessionId = useForemanStore(state => state.sessionId)
     const surface = useForemanStore(state => state.surface)
     const setActivity = useForemanStore(state => state.setActivity)
@@ -70,8 +71,8 @@ export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
     // it was given, and a workspace read there would be the one of the first render forever.
     const gates = useRef<ForemanClientGates>({ apiEntitled: false, isAdmin: false, vaultOpen: false, features })
     useEffect(() => {
-        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features }
-    }, [workspace, isAdmin, features])
+        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features, simpleView }
+    }, [workspace, isAdmin, features, simpleView])
 
     // The run the engine is streaming, so Stop can end it there and not only close the stream, and a
     // stream that drops can be picked up again. Kept in the store: the transport reads it when it

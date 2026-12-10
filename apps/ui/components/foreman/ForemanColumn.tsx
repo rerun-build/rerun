@@ -52,7 +52,7 @@ import { browserPermission } from '@/lib/notifications/browser'
 import { useHoldAppBoot } from '@/stores/app-boot.store'
 import { useBoardCoverStore } from '@/stores/board-cover.store'
 import { useBoardStore } from '@/stores/board.store'
-import { selectForemanInThread, useForemanStore } from '@/stores/foreman.store'
+import { selectForemanInThread, showForemanCardScreen, useForemanStore } from '@/stores/foreman.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
@@ -80,6 +80,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // goes back to waiting, it left on its own and will leave on its own again; a typed one goes back to
     // the composer the user is still looking at.
     const { messages, setMessages, readHistory, applyHistory, clearError, messageFeed, sendMessage, status, error, dismissError, stop, stopping, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing } = useForemanChat({
+        simpleView: pinned,
         onRefused: ({ text, queued: wasQueued }) => {
             if (wasQueued) enqueueMessage(text, null, { front: true })
             else composerRef.current?.restore(text)
@@ -103,10 +104,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const openCardSkill = useCallback(
         (slug: string) => {
             useBoardStore.setState({ agentSkillFocus: { agentId: FOREMAN_AGENT_ID, slug } })
-            const store = useForemanStore.getState()
-            store.setCardScreen('skills')
-            if (pinned) useSimpleDetailsStore.getState().setWanted(true)
-            else store.setTab('routines')
+            showForemanCardScreen('skills', pinned)
         },
         [pinned]
     )
@@ -116,10 +114,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         (card: TableCard) => {
             if (card.scope === 'shared') return useWorkspaceSettingsStore.getState().openKnowledgeBase('database', card.table, card.view)
             useBoardStore.setState({ agentDataFocus: { agentId: FOREMAN_AGENT_ID, table: card.table, view: card.view } })
-            const store = useForemanStore.getState()
-            store.setCardScreen('data')
-            if (pinned) useSimpleDetailsStore.getState().setWanted(true)
-            else store.setTab('routines')
+            showForemanCardScreen('data', pinned)
         },
         [pinned]
     )
@@ -343,9 +338,13 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // The Foreman's files do not live on a Box: thumbnails, the lightbox and voice playback go
     // through the hub's bucket, under this conversation's key.
     // On the engine they live in the foreman's own workspace there, once the engine can take them.
+    // Read as soon as it is called on from its pill too: a screen of its card it opens from there has to
+    // know the card is there, before the column is ever opened.
+    const engaged = useForemanStore(state => state.engaged)
+    const readsEngine = (open === true || engaged) && surface === 'engine'
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     useEffect(() => {
-        if (!open || surface !== 'engine') return
+        if (!readsEngine) return
         let cancelled = false
         void foremanEngineFilesAction().then(supported => {
             if (!cancelled) setFilesOnEngine(supported)
@@ -356,7 +355,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         return () => {
             cancelled = true
         }
-    }, [open, surface])
+    }, [readsEngine])
     const engineFiles = filesOnEngine
     const rawUrlFor = useCallback((path: string) => (engineFiles ? agentFileRawUrl(FOREMAN_AGENT_ID, path) : foremanFileRawUrl(sessionId, path)), [engineFiles, sessionId])
     const readFile = useCallback((path: string) => (engineFiles ? readFileAction(FOREMAN_AGENT_ID, path) : readForemanFileAction(sessionId, path)), [engineFiles, sessionId])
