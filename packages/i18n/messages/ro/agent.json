@@ -112,8 +112,7 @@
         "closeTab": "Închideți {title}",
         "closeTabMenu": "Închideți fila",
         "newThread": "Conversație nouă",
-        "general": "General",
-        "moreTabs": "{count, plural, one {încă # fir deschis} few {încă # fire deschise} other {încă # de fire deschise}}"
+        "general": "General"
     },
     "resumeChat": {
         "continue": "<verb>Continuați</verb> <name>{title}</name>",

@@ -112,8 +112,7 @@
         "closeTab": "{title} 닫기",
         "closeTabMenu": "탭 닫기",
         "newThread": "새 스레드",
-        "general": "일반",
-        "moreTabs": "{count, plural, other {열려 있는 스레드 #개 더}}"
+        "general": "일반"
     },
     "resumeChat": {
         "continue": "<verb>이어서 보기</verb> <name>{title}</name>",

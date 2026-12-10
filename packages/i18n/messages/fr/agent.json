@@ -112,8 +112,7 @@
         "closeTab": "Fermer {title}",
         "closeTabMenu": "Fermer l’onglet",
         "newThread": "Nouveau fil",
-        "general": "Général",
-        "moreTabs": "{count, plural, one {# fil ouvert de plus} other {# fils ouverts de plus}}"
+        "general": "Général"
     },
     "resumeChat": {
         "continue": "<verb>Continuer</verb> <name>{title}</name>",

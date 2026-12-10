@@ -112,8 +112,7 @@
         "closeTab": "إغلاق {title}",
         "closeTabMenu": "إغلاق علامة التبويب",
         "newThread": "محادثة جديدة",
-        "general": "عام",
-        "moreTabs": "{count, plural, zero {لا محادثات مفتوحة أخرى} one {محادثة مفتوحة أخرى} two {محادثتان مفتوحتان أخريان} few {# محادثات مفتوحة أخرى} many {# محادثة مفتوحة أخرى} other {# محادثة مفتوحة أخرى}}"
+        "general": "عام"
     },
     "resumeChat": {
         "continue": "<verb>متابعة</verb> <name>{title}</name>",

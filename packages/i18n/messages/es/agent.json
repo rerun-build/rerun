@@ -112,8 +112,7 @@
         "closeTab": "Cerrar {title}",
         "closeTabMenu": "Cerrar pestaña",
         "newThread": "Nuevo hilo",
-        "general": "General",
-        "moreTabs": "{count, plural, one {# hilo abierto más} other {# hilos abiertos más}}"
+        "general": "General"
     },
     "resumeChat": {
         "continue": "<verb>Continuar</verb> <name>{title}</name>",

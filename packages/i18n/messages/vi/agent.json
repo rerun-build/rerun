@@ -112,8 +112,7 @@
         "closeTab": "Đóng {title}",
         "closeTabMenu": "Đóng tab",
         "newThread": "Cuộc trò chuyện mới",
-        "general": "Chung",
-        "moreTabs": "{count, plural, other {Còn # cuộc trò chuyện đang mở}}"
+        "general": "Chung"
     },
     "resumeChat": {
         "continue": "<verb>Tiếp tục</verb> <name>{title}</name>",

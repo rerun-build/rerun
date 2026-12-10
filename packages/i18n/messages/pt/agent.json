@@ -112,8 +112,7 @@
         "closeTab": "Fechar {title}",
         "closeTabMenu": "Fechar aba",
         "newThread": "Novo tópico",
-        "general": "Geral",
-        "moreTabs": "{count, plural, one {mais # tópico aberto} other {mais # tópicos abertos}}"
+        "general": "Geral"
     },
     "resumeChat": {
         "continue": "<verb>Continuar</verb> <name>{title}</name>",

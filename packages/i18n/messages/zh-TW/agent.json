@@ -112,8 +112,7 @@
         "closeTab": "關閉 {title}",
         "closeTabMenu": "關閉分頁",
         "newThread": "新討論串",
-        "general": "一般",
-        "moreTabs": "{count, plural, other {還有 # 個開啟的討論串}}"
+        "general": "一般"
     },
     "resumeChat": {
         "continue": "<verb>繼續</verb> <name>{title}</name>",

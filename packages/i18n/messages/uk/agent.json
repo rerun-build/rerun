@@ -112,8 +112,7 @@
         "closeTab": "Закрити {title}",
         "closeTabMenu": "Закрити вкладку",
         "newThread": "Нова гілка",
-        "general": "Загальна",
-        "moreTabs": "{count, plural, one {ще # відкрита гілка} few {ще # відкриті гілки} many {ще # відкритих гілок} other {ще # відкритої гілки}}"
+        "general": "Загальна"
     },
     "resumeChat": {
         "continue": "<verb>Продовжити</verb> <name>{title}</name>",

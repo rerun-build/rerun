@@ -112,8 +112,7 @@
         "closeTab": "关闭 {title}",
         "closeTabMenu": "关闭标签页",
         "newThread": "新对话",
-        "general": "常规",
-        "moreTabs": "{count, plural, other {还有 # 个打开的对话}}"
+        "general": "常规"
     },
     "resumeChat": {
         "continue": "<verb>继续</verb> <name>{title}</name>",

@@ -112,8 +112,7 @@
         "closeTab": "לסגור את {title}",
         "closeTabMenu": "לסגור את הלשונית",
         "newThread": "שרשור חדש",
-        "general": "כללי",
-        "moreTabs": "{count, plural, one {שרשור פתוח נוסף} two {# שרשורים פתוחים נוספים} other {# שרשורים פתוחים נוספים}}"
+        "general": "כללי"
     },
     "resumeChat": {
         "continue": "<verb>להמשיך</verb> <name>{title}</name>",

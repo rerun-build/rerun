@@ -112,8 +112,7 @@
         "closeTab": "Kapat: {title}",
         "closeTabMenu": "Sekmeyi kapat",
         "newThread": "Yeni konu",
-        "general": "Genel",
-        "moreTabs": "{count, plural, one {# açık konu daha} other {# açık konu daha}}"
+        "general": "Genel"
     },
     "resumeChat": {
         "continue": "<verb>Devam et</verb> <name>{title}</name>",

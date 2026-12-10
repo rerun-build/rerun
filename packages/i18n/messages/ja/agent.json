@@ -112,8 +112,7 @@
         "closeTab": "{title}を閉じる",
         "closeTabMenu": "タブを閉じる",
         "newThread": "新しいスレッド",
-        "general": "全般",
-        "moreTabs": "{count, plural, other {開いているスレッドがほかに#件}}"
+        "general": "全般"
     },
     "resumeChat": {
         "continue": "<name>{title}</name>を<verb>続ける</verb>",

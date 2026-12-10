@@ -112,8 +112,7 @@
         "closeTab": "{title} sluiten",
         "closeTabMenu": "Tabblad sluiten",
         "newThread": "Nieuwe thread",
-        "general": "Algemeen",
-        "moreTabs": "{count, plural, one {# andere open thread} other {# andere open threads}}"
+        "general": "Algemeen"
     },
     "resumeChat": {
         "continue": "<verb>Verder met</verb> <name>{title}</name>",
