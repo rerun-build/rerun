@@ -1,8 +1,6 @@
 import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
 
-import { hub, hubConditional } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, hubConditional, type Caller } from '@/api/client'
 
 export async function fetchAgentView(caller: Caller, agentId: string): Promise<AgentView> {
     return hub(mobileApi.getAgent, { ...caller, params: { id: agentId } })

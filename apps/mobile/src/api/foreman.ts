@@ -1,8 +1,6 @@
 import { conversationListQueryOf, foremanEngineConversationSchema, mobileApi, type Conversation, type ConversationListPage, type ForemanStateResponse } from '@rerun/contracts'
 
-import { hub } from '@/api/client'
-
-type Caller = { accessToken: string; workspaceId: number }
+import { hub, type Caller } from '@/api/client'
 
 export type ForemanConversation = NonNullable<ReturnType<typeof foremanEngineConversationSchema.parse>>
 

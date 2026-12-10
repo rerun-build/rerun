@@ -1,11 +1,10 @@
 import { withNewestPage, type Conversation } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
+import type { Caller } from '@/api/client'
 import { fetchGeneralThreads } from '@/api/chat'
 
 import { generalThreadsOf, threadsIn, withOlderThreads, type ThreadFilter, type ThreadItem } from './general-threads'
-
-type Caller = { accessToken: string; workspaceId: number }
 
 export type GeneralThreadFeed = { threads: ThreadItem[]; olderLeft: boolean; loadingOlder: boolean; loadOlder: () => Promise<void> }
 

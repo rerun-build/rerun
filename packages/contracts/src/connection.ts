@@ -69,6 +69,15 @@ export function planRings<W extends MeteredWindow>(windows: W[]): PlanRings<W> |
     return { inner: inner.usedPercent, outer: outer?.usedPercent ?? null, windows: outer ? [inner, outer] : [inner] }
 }
 
+// The colour of a usage gauge, on the web and in the app: the brand, a warning from 75 %, an alarm from 90 %.
+export type PlanLimitTone = 'brand' | 'warning' | 'destructive'
+
+export function planLimitTone(usedPercent: number): PlanLimitTone {
+    if (usedPercent >= 90) return 'destructive'
+    if (usedPercent >= 75) return 'warning'
+    return 'brand'
+}
+
 // Where a subscription stands against its plan, as last reported by its own CLI. Named "limits"
 // because "usage" on a connection already means what points at it.
 export const planLimitsSchema = z.object({

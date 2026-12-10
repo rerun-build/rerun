@@ -2,15 +2,13 @@ import { arrive, isRefusedStatus, MAX_OPEN_CHATS, OpenChatsSync, type ArrivalKin
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 
-import { ApiError } from '@/api/client'
+import { ApiError, type Caller } from '@/api/client'
 import { changeOpenChats, fetchOpenChats } from '@/api/open-chats'
 import { useAuth } from '@/auth/AuthProvider'
 import { chatDevice, readOpenChats, writeOpenChats, type StoredOpenChats } from '@/data/open-chats-store'
 
 // Back and forth between two apps: one read covers it.
 const RETURN_THROTTLE_MS = 5000
-
-type Caller = { accessToken: string; workspaceId: number }
 
 // One per coworker and person, so a chat opened again goes on with the changes still on their way.
 // `caller` is the latest one known: a token may be refreshed while a change waits.
