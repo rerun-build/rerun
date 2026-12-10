@@ -1,3 +1,4 @@
+import { COWORKER_STATE_COLOR } from '@rerun/contracts'
 import { useId, type ReactNode, type Ref } from 'react'
 import { StyleSheet, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useReducedMotion } from 'react-native-reanimated'
@@ -36,8 +37,6 @@ const SMALL_EYES: Partial<Record<BuddyEyes, BuddyEyes>> = { glasses: 'round', sh
 const STICKER_MIN_SIZE = 18
 const MARGIN = 2
 
-const STATE_COLOR: Record<'working' | 'error' | 'waiting', string> = { working: '#f59e0b', error: '#ef4444', waiting: '#06b6d4' }
-
 // What tints a chrome block: the coworker's colour barely, a state hard enough to read.
 const CHROME_IDLE_SHARE = 0.2
 const CHROME_STATE_SHARE = 0.42
@@ -64,14 +63,17 @@ type AgentBuddyProps = {
     // The drawing itself, for whoever turns it into a picture (the widgets' faces): the one of a buddy
     // held still, a moving one being several.
     svgRef?: Ref<Svg>
+    // A look being tried on, in place of the one its coworker wears.
+    look?: BuddyLook
 }
 
-export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, facing = 'left', style, svgRef }: AgentBuddyProps) {
+export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, facing = 'left', style, svgRef, look: tried }: AgentBuddyProps) {
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const theme = useTheme()
     const reducedMotion = useReducedMotion()
     const small = size < SMALL_BELOW
-    const worn = useBuddyLookOf(agentId)
+    const given = useBuddyLookOf(agentId)
+    const worn = tried ?? given
     const look = small ? smallLook(agentId, worn) : worn
     const material = buddyMaterial(look)
     const classic = material === 'classic'
@@ -85,7 +87,7 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
 
     const resting = mood === 'idle' || mood === 'asleep'
     const identity = buddyColor(agentId, look)
-    const body = mood === 'idle' ? (classic ? theme.buddyBody : identity) : mood === 'asleep' ? theme.buddyAsleep : STATE_COLOR[mood]
+    const body = mood === 'idle' ? (classic ? theme.buddyBody : identity) : mood === 'asleep' ? theme.buddyAsleep : COWORKER_STATE_COLOR[mood]
     const chromeTint: ChromeTint = mood === 'idle' ? { color: identity, share: CHROME_IDLE_SHARE } : { color: body, share: CHROME_STATE_SHARE }
     const box: Box = {
         uid,

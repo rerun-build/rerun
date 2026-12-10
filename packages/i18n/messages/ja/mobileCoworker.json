@@ -41,6 +41,8 @@
         "openConversation": "会話を開く",
         "chatWith": "{name}とチャット",
         "addApp": "アプリを追加"
+,
+        "appearance": "外観を変更"
     },
     "apps": {
         "title": "アプリ",
@@ -110,6 +112,108 @@
             "dev": "開発者",
             "productivity": "生産性",
             "other": "その他"
+        }
+    },
+    "look": {
+        "title": "外観",
+        "cancel": "キャンセル",
+        "save": "保存",
+        "saveFailed": "外観を保存できませんでした",
+        "readFailed": "見た目を読み込めませんでした",
+        "close": "閉じる",
+        "shuffle": "シャッフル",
+        "reset": "デフォルト",
+        "color": "色",
+        "material": "素材",
+        "face": "顔",
+        "eyes": "目",
+        "mouth": "口",
+        "sticker": "ステッカー",
+        "none": "なし",
+        "noSticker": "ステッカーなし",
+        "sources": {
+            "icons": "アイコン",
+            "emoji": "絵文字",
+            "picture": "画像"
+        },
+        "searchIcons": "アイコンを検索",
+        "searchEmoji": "{count, number}個の絵文字を検索",
+        "stickerNothing": "「{query}」に一致するものはありません",
+        "tryAgain": "再試行",
+        "emoji": "絵文字",
+        "typedEmoji": "入力した絵文字",
+        "emojiCategories": {
+            "people": "スマイリーと人",
+            "nature": "動物と自然",
+            "food": "食べ物と飲み物",
+            "activities": "アクティビティ",
+            "travel": "旅行と場所",
+            "objects": "物と仕事",
+            "symbols": "記号",
+            "flags": "旗"
+        },
+        "choosePicture": "画像を選択",
+        "replacePicture": "画像を置き換え",
+        "remove": "削除",
+        "pictureHint": "背景が透明なPNGが最もきれいに表示されます。{size}×{size}に縮小されます。",
+        "pictureTooBig": "この画像は大きすぎます。小さい画像をお試しください。",
+        "pictureUnreadable": "このファイルは画像として読み込めません。",
+        "materials": {
+            "classic": "クラシック",
+            "fluffy": "ふわふわ",
+            "plush": "ぬいぐるみ",
+            "felt": "フェルト",
+            "knit": "ニット",
+            "clay": "粘土",
+            "rubber": "ゴム",
+            "glass": "ガラス",
+            "chrome": "クローム"
+        },
+        "eyesOptions": {
+            "pill": "楕円の目",
+            "round": "丸い目",
+            "happy": "にっこり目",
+            "googly": "ぎょろ目",
+            "visor": "バイザー",
+            "sleepy": "眠そうな目",
+            "wink": "ウインク",
+            "pixel": "ピクセルの目",
+            "star": "星の目",
+            "heart": "ハートの目",
+            "dot": "点の目",
+            "brows": "眉付きの目",
+            "cyclops": "ひとつ目",
+            "shades": "サングラス",
+            "glasses": "メガネ",
+            "sparkle": "キラキラの目",
+            "line": "閉じた目"
+        },
+        "mouths": {
+            "none": "口なし",
+            "smile": "笑顔",
+            "open": "開いた口",
+            "cat": "猫の口",
+            "flat": "まっすぐな口"
+        },
+        "tooClose": {
+            "working": "作業中のコワーカーの色に近い色です。それでも作業中は弾んで光ります。",
+            "error": "故障したコワーカーの色に近い色です。故障したときに見分けにくくなります。",
+            "waiting": "あなたを待っているコワーカーの色に近い色です。待っているときに見分けにくくなります。"
+        },
+        "colors": {
+            "sky": "スカイ",
+            "blue": "ブルー",
+            "indigo": "インディゴ",
+            "violet": "バイオレット",
+            "purple": "パープル",
+            "pink": "ピンク",
+            "rose": "ローズ",
+            "orange": "オレンジ",
+            "brown": "ブラウン",
+            "lime": "ライム",
+            "green": "グリーン",
+            "teal": "ティール",
+            "graphite": "グラファイト"
         }
     }
 }

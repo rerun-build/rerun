@@ -1,5 +1,5 @@
 import type { AgentModels, AgentStatus, AgentView, CoworkerFiles, InstalledServiceView, RoutineView } from '@rerun/contracts'
-import { ScrollView, View } from 'react-native'
+import { Pressable, ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -11,6 +11,7 @@ import { AppText } from '@/components/ui/AppText'
 import { moodOf } from '@/components/ui/CoworkerAvatar'
 import { usePaneInsets } from '@/components/layout/PaneSize'
 import { GlassButton } from '@/components/ui/GlassButton'
+import { Icon } from '@/components/ui/Icon'
 import { Card, ICON_ROW_INSET, Separator, SettingsRow } from '@/components/ui/GroupedList'
 import { CircleTrigger, MenuItem, NativeMenu } from '@/components/ui/NativeMenu'
 import { ProviderLogo } from '@/components/ui/ProviderLogo'
@@ -51,6 +52,7 @@ type CoworkerDetailsProps = {
     onOpenConversation: (conversationId: string) => void
     onModel: () => void
     onRename: () => void
+    onLook: () => void
     onDelete: () => void
     onFiles: () => void
     onApps: () => void
@@ -92,7 +94,7 @@ function routinesValue(routines: RoutineView[], t: DetailsTranslator): string {
 
 // The coworker at a glance, from its conversation: the model it runs, what it made, what it is connected to, what runs on its own, its
 // screen, and what of it reaches you. Anything deeper stays on the web, or is asked in the chat.
-export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onChat, onAddApp, onOpenConversation, onModel, onRename, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
+export function CoworkerDetails({ coworker, model, models, lastError, files, apps, routines, notifications, unavailable = {}, computerUnavailable, canDelete, lock, onBack, onChat, onAddApp, onOpenConversation, onModel, onRename, onLook, onDelete, onFiles, onApps, onRoutines, onComputer, onNotifications }: CoworkerDetailsProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets()
@@ -114,7 +116,18 @@ export function CoworkerDetails({ coworker, model, models, lastError, files, app
             </View>
 
             <View style={{ alignItems: 'center', gap: spacing.sm }}>
-                {coworker.kind === 'foreman' ? <ForemanOrb size={BUDDY_SIZE} state={coworker.status === 'working' ? 'thinking' : 'idle'} /> : <AgentBuddy agentId={coworker.id} size={BUDDY_SIZE} mood={moodOf(coworker.status)} />}
+                {coworker.kind === 'foreman' ? (
+                    <ForemanOrb size={BUDDY_SIZE} state={coworker.status === 'working' ? 'thinking' : 'idle'} />
+                ) : (
+                    <Pressable testID="change-look" accessibilityRole="button" accessibilityLabel={t('appearance')} disabled={lock.locked} onPress={onLook} style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}>
+                        <AgentBuddy agentId={coworker.id} size={BUDDY_SIZE} mood={moodOf(coworker.status)} />
+                        {!lock.locked && (
+                            <View style={{ position: 'absolute', right: 2, bottom: 6, width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: theme.card, borderWidth: 1, borderColor: theme.border }}>
+                                <Icon name="pencil" size={13} color={theme.foreground} />
+                            </View>
+                        )}
+                    </Pressable>
+                )}
                 <View style={{ alignItems: 'center', gap: 2, alignSelf: 'stretch' }}>
                     <RenamableName name={coworker.name} canRename={!lock.locked} onRename={onRename} />
                     {coworker.boxName ? (

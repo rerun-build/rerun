@@ -41,6 +41,8 @@
         "openConversation": "Abrir conversa",
         "chatWith": "Conversar com {name}",
         "addApp": "Adicionar app"
+,
+        "appearance": "Alterar aparência"
     },
     "apps": {
         "title": "Apps",
@@ -110,6 +112,108 @@
             "dev": "Desenvolvedor",
             "productivity": "Produtividade",
             "other": "Outros"
+        }
+    },
+    "look": {
+        "title": "Aparência",
+        "cancel": "Cancelar",
+        "save": "Salvar",
+        "saveFailed": "Não foi possível salvar a aparência",
+        "readFailed": "Não foi possível ler a aparência",
+        "close": "Fechar",
+        "shuffle": "Aleatório",
+        "reset": "Padrão",
+        "color": "Cor",
+        "material": "Material",
+        "face": "Rosto",
+        "eyes": "Olhos",
+        "mouth": "Boca",
+        "sticker": "Adesivo",
+        "none": "Nenhum",
+        "noSticker": "Sem adesivo",
+        "sources": {
+            "icons": "Ícones",
+            "emoji": "Emojis",
+            "picture": "Imagem"
+        },
+        "searchIcons": "Buscar ícones",
+        "searchEmoji": "Buscar {count, number} emojis",
+        "stickerNothing": "Nada corresponde a \"{query}\"",
+        "tryAgain": "Tentar de novo",
+        "emoji": "Emojis",
+        "typedEmoji": "Seu emoji",
+        "emojiCategories": {
+            "people": "Carinhas e pessoas",
+            "nature": "Animais e natureza",
+            "food": "Comida e bebida",
+            "activities": "Atividades",
+            "travel": "Viagens e lugares",
+            "objects": "Objetos e trabalho",
+            "symbols": "Símbolos",
+            "flags": "Bandeiras"
+        },
+        "choosePicture": "Escolher uma imagem",
+        "replacePicture": "Substituir a imagem",
+        "remove": "Remover",
+        "pictureHint": "Um PNG com fundo transparente fica melhor. Reduzida para {size}×{size}.",
+        "pictureTooBig": "Esta imagem é grande demais. Tente uma menor.",
+        "pictureUnreadable": "Este arquivo não pode ser lido como imagem.",
+        "materials": {
+            "classic": "Clássico",
+            "fluffy": "Fofinho",
+            "plush": "Pelúcia",
+            "felt": "Feltro",
+            "knit": "Tricô",
+            "clay": "Massinha",
+            "rubber": "Borracha",
+            "glass": "Vidro",
+            "chrome": "Cromado"
+        },
+        "eyesOptions": {
+            "pill": "Olhos de pílula",
+            "round": "Olhos redondos",
+            "happy": "Olhos felizes",
+            "googly": "Olhos esbugalhados",
+            "visor": "Viseira",
+            "sleepy": "Olhos sonolentos",
+            "wink": "Piscadela",
+            "pixel": "Olhos de pixel",
+            "star": "Olhos de estrela",
+            "heart": "Olhos de coração",
+            "dot": "Olhos de ponto",
+            "brows": "Olhos com sobrancelhas",
+            "cyclops": "Um olho só",
+            "shades": "Óculos de sol",
+            "glasses": "Óculos",
+            "sparkle": "Olhos brilhantes",
+            "line": "Olhos fechados"
+        },
+        "mouths": {
+            "none": "Sem boca",
+            "smile": "Sorriso",
+            "open": "Boca aberta",
+            "cat": "Boca de gato",
+            "flat": "Boca reta"
+        },
+        "tooClose": {
+            "working": "Parecida com a cor de um coworker trabalhando. Ele ainda vai pular e brilhar enquanto trabalha.",
+            "error": "Parecida com a cor de um coworker com falha: vai ser mais difícil perceber quando ele falhar.",
+            "waiting": "Parecida com a cor de um coworker esperando por você: vai ser mais difícil perceber quando ele estiver esperando."
+        },
+        "colors": {
+            "sky": "Céu",
+            "blue": "Azul",
+            "indigo": "Índigo",
+            "violet": "Violeta",
+            "purple": "Roxo",
+            "pink": "Rosa",
+            "rose": "Framboesa",
+            "orange": "Laranja",
+            "brown": "Marrom",
+            "lime": "Lima",
+            "green": "Verde",
+            "teal": "Verde-azulado",
+            "graphite": "Grafite"
         }
     }
 }

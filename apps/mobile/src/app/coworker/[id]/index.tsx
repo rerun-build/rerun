@@ -158,6 +158,7 @@ export default function CoworkerDetailsScreen() {
             onChat={openChat}
             onAddApp={() => page('catalog')}
             onRename={rename}
+            onLook={() => router.push({ pathname: '/coworker/[id]/look', params: { id: agentId } })}
             onDelete={remove}
             onFiles={() => page('files')}
             onApps={() => page('apps')}

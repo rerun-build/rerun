@@ -41,6 +41,8 @@
         "openConversation": "Mở cuộc trò chuyện",
         "chatWith": "Trò chuyện với {name}",
         "addApp": "Thêm ứng dụng"
+,
+        "appearance": "Đổi diện mạo"
     },
     "apps": {
         "title": "Ứng dụng",
@@ -110,6 +112,108 @@
             "dev": "Nhà phát triển",
             "productivity": "Năng suất",
             "other": "Khác"
+        }
+    },
+    "look": {
+        "title": "Diện mạo",
+        "cancel": "Hủy",
+        "save": "Lưu",
+        "saveFailed": "Không thể lưu diện mạo",
+        "readFailed": "Không thể đọc giao diện",
+        "close": "Đóng",
+        "shuffle": "Ngẫu nhiên",
+        "reset": "Mặc định",
+        "color": "Màu sắc",
+        "material": "Chất liệu",
+        "face": "Khuôn mặt",
+        "eyes": "Mắt",
+        "mouth": "Miệng",
+        "sticker": "Nhãn dán",
+        "none": "Không có",
+        "noSticker": "Không nhãn dán",
+        "sources": {
+            "icons": "Biểu tượng",
+            "emoji": "Emoji",
+            "picture": "Hình ảnh"
+        },
+        "searchIcons": "Tìm biểu tượng",
+        "searchEmoji": "Tìm trong {count, number} emoji",
+        "stickerNothing": "Không có kết quả cho “{query}”",
+        "tryAgain": "Thử lại",
+        "emoji": "Emoji",
+        "typedEmoji": "Emoji của bạn",
+        "emojiCategories": {
+            "people": "Mặt cười và con người",
+            "nature": "Động vật và thiên nhiên",
+            "food": "Đồ ăn và thức uống",
+            "activities": "Hoạt động",
+            "travel": "Du lịch và địa điểm",
+            "objects": "Đồ vật và công việc",
+            "symbols": "Ký hiệu",
+            "flags": "Cờ"
+        },
+        "choosePicture": "Chọn hình ảnh",
+        "replacePicture": "Thay hình ảnh",
+        "remove": "Gỡ",
+        "pictureHint": "PNG nền trong suốt sẽ in đẹp nhất. Được thu nhỏ về {size}×{size}.",
+        "pictureTooBig": "Hình ảnh này quá lớn. Hãy thử hình nhỏ hơn.",
+        "pictureUnreadable": "Không thể đọc tệp này như một hình ảnh.",
+        "materials": {
+            "classic": "Cổ điển",
+            "fluffy": "Bông xù",
+            "plush": "Nhung mềm",
+            "felt": "Nỉ",
+            "knit": "Len đan",
+            "clay": "Đất sét",
+            "rubber": "Cao su",
+            "glass": "Thủy tinh",
+            "chrome": "Chrome"
+        },
+        "eyesOptions": {
+            "pill": "Mắt viên nang",
+            "round": "Mắt tròn",
+            "happy": "Mắt vui",
+            "googly": "Mắt lồi",
+            "visor": "Kính che mặt",
+            "sleepy": "Mắt buồn ngủ",
+            "wink": "Nháy mắt",
+            "pixel": "Mắt pixel",
+            "star": "Mắt ngôi sao",
+            "heart": "Mắt trái tim",
+            "dot": "Mắt chấm",
+            "brows": "Mắt có lông mày",
+            "cyclops": "Một mắt",
+            "shades": "Kính râm",
+            "glasses": "Kính mắt",
+            "sparkle": "Mắt lấp lánh",
+            "line": "Mắt nhắm"
+        },
+        "mouths": {
+            "none": "Không miệng",
+            "smile": "Mỉm cười",
+            "open": "Miệng mở",
+            "cat": "Miệng mèo",
+            "flat": "Miệng thẳng"
+        },
+        "tooClose": {
+            "working": "Gần với màu của coworker đang làm việc. Nó vẫn sẽ nảy và tỏa sáng khi làm việc.",
+            "error": "Gần với màu của coworker bị hỏng: sẽ khó nhận ra hơn khi có sự cố.",
+            "waiting": "Gần với màu của coworker đang chờ bạn: sẽ khó nhận ra hơn khi nó chờ."
+        },
+        "colors": {
+            "sky": "Xanh da trời",
+            "blue": "Xanh dương",
+            "indigo": "Chàm",
+            "violet": "Tím violet",
+            "purple": "Tím",
+            "pink": "Hồng",
+            "rose": "Hồng đậm",
+            "orange": "Cam",
+            "brown": "Nâu",
+            "lime": "Xanh chanh",
+            "green": "Xanh lá",
+            "teal": "Xanh mòng két",
+            "graphite": "Xám than chì"
         }
     }
 }

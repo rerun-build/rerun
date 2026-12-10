@@ -41,6 +41,8 @@
         "openConversation": "Gesprek openen",
         "chatWith": "Chatten met {name}",
         "addApp": "App toevoegen"
+,
+        "appearance": "Uiterlijk wijzigen"
     },
     "apps": {
         "title": "Apps",
@@ -110,6 +112,108 @@
             "dev": "Developer",
             "productivity": "Productiviteit",
             "other": "Overig"
+        }
+    },
+    "look": {
+        "title": "Uiterlijk",
+        "cancel": "Annuleren",
+        "save": "Opslaan",
+        "saveFailed": "Kon het uiterlijk niet opslaan",
+        "readFailed": "Uiterlijk kon niet worden gelezen",
+        "close": "Sluiten",
+        "shuffle": "Willekeurig",
+        "reset": "Standaard",
+        "color": "Kleur",
+        "material": "Materiaal",
+        "face": "Gezicht",
+        "eyes": "Ogen",
+        "mouth": "Mond",
+        "sticker": "Sticker",
+        "none": "Geen",
+        "noSticker": "Geen sticker",
+        "sources": {
+            "icons": "Iconen",
+            "emoji": "Emoji",
+            "picture": "Afbeelding"
+        },
+        "searchIcons": "Iconen zoeken",
+        "searchEmoji": "Zoek in {count, number} emoji",
+        "stickerNothing": "Niets gevonden voor “{query}”",
+        "tryAgain": "Opnieuw proberen",
+        "emoji": "Emoji",
+        "typedEmoji": "Jouw emoji",
+        "emojiCategories": {
+            "people": "Smileys & mensen",
+            "nature": "Dieren & natuur",
+            "food": "Eten & drinken",
+            "activities": "Activiteiten",
+            "travel": "Reizen & plaatsen",
+            "objects": "Voorwerpen & werk",
+            "symbols": "Symbolen",
+            "flags": "Vlaggen"
+        },
+        "choosePicture": "Kies een afbeelding",
+        "replacePicture": "Afbeelding vervangen",
+        "remove": "Verwijderen",
+        "pictureHint": "Een PNG met een transparante achtergrond geeft het beste resultaat. Verkleind tot {size}×{size}.",
+        "pictureTooBig": "Deze afbeelding is te groot. Probeer een kleinere.",
+        "pictureUnreadable": "Dit bestand kan niet als afbeelding worden gelezen.",
+        "materials": {
+            "classic": "Klassiek",
+            "fluffy": "Pluizig",
+            "plush": "Pluche",
+            "felt": "Vilt",
+            "knit": "Gebreid",
+            "clay": "Klei",
+            "rubber": "Rubber",
+            "glass": "Glas",
+            "chrome": "Chroom"
+        },
+        "eyesOptions": {
+            "pill": "Pilogen",
+            "round": "Ronde ogen",
+            "happy": "Blije ogen",
+            "googly": "Wiebelogen",
+            "visor": "Vizier",
+            "sleepy": "Slaperige ogen",
+            "wink": "Knipoog",
+            "pixel": "Pixelogen",
+            "star": "Sterogen",
+            "heart": "Hartjesogen",
+            "dot": "Stipogen",
+            "brows": "Ogen met wenkbrauwen",
+            "cyclops": "Eén oog",
+            "shades": "Zonnebril",
+            "glasses": "Bril",
+            "sparkle": "Fonkelende ogen",
+            "line": "Gesloten ogen"
+        },
+        "mouths": {
+            "none": "Geen mond",
+            "smile": "Glimlach",
+            "open": "Open mond",
+            "cat": "Kattenmond",
+            "flat": "Rechte mond"
+        },
+        "tooClose": {
+            "working": "Lijkt op de kleur van een coworker aan het werk. Hij blijft wel stuiteren en glanzen terwijl hij werkt.",
+            "error": "Lijkt op de kleur van een vastgelopen coworker: je ziet minder goed wanneer dat gebeurt.",
+            "waiting": "Lijkt op de kleur van een coworker die op jou wacht: je ziet minder goed wanneer hij wacht."
+        },
+        "colors": {
+            "sky": "Hemelsblauw",
+            "blue": "Blauw",
+            "indigo": "Indigo",
+            "violet": "Violet",
+            "purple": "Paars",
+            "pink": "Roze",
+            "rose": "Rozerood",
+            "orange": "Oranje",
+            "brown": "Bruin",
+            "lime": "Limoen",
+            "green": "Groen",
+            "teal": "Blauwgroen",
+            "graphite": "Grafiet"
         }
     }
 }

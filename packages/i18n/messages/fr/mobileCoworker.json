@@ -41,6 +41,8 @@
         "openConversation": "Ouvrir la conversation",
         "chatWith": "Discuter avec {name}",
         "addApp": "Ajouter une app"
+,
+        "appearance": "Modifier l’apparence"
     },
     "apps": {
         "title": "Apps",
@@ -110,6 +112,108 @@
             "dev": "Développement",
             "productivity": "Productivité",
             "other": "Autre"
+        }
+    },
+    "look": {
+        "title": "Apparence",
+        "cancel": "Annuler",
+        "save": "Enregistrer",
+        "saveFailed": "Impossible d’enregistrer l’apparence",
+        "readFailed": "Impossible de lire l’apparence",
+        "close": "Fermer",
+        "shuffle": "Au hasard",
+        "reset": "Par défaut",
+        "color": "Couleur",
+        "material": "Matière",
+        "face": "Visage",
+        "eyes": "Yeux",
+        "mouth": "Bouche",
+        "sticker": "Sticker",
+        "none": "Aucun",
+        "noSticker": "Sans sticker",
+        "sources": {
+            "icons": "Icônes",
+            "emoji": "Emoji",
+            "picture": "Image"
+        },
+        "searchIcons": "Rechercher des icônes",
+        "searchEmoji": "Rechercher parmi {count, number} emoji",
+        "stickerNothing": "Aucun résultat pour « {query} »",
+        "tryAgain": "Réessayer",
+        "emoji": "Emoji",
+        "typedEmoji": "Votre emoji",
+        "emojiCategories": {
+            "people": "Smileys et personnes",
+            "nature": "Animaux et nature",
+            "food": "Nourriture et boissons",
+            "activities": "Activités",
+            "travel": "Voyages et lieux",
+            "objects": "Objets et travail",
+            "symbols": "Symboles",
+            "flags": "Drapeaux"
+        },
+        "choosePicture": "Choisir une image",
+        "replacePicture": "Remplacer l’image",
+        "remove": "Retirer",
+        "pictureHint": "Un PNG à fond transparent rend le mieux. Réduit à {size}×{size}.",
+        "pictureTooBig": "Cette image est trop grande. Essayez-en une plus petite.",
+        "pictureUnreadable": "Ce fichier n’est pas une image lisible.",
+        "materials": {
+            "classic": "Classique",
+            "fluffy": "Duveteux",
+            "plush": "Peluche",
+            "felt": "Feutre",
+            "knit": "Tricot",
+            "clay": "Pâte à modeler",
+            "rubber": "Caoutchouc",
+            "glass": "Verre",
+            "chrome": "Chrome"
+        },
+        "eyesOptions": {
+            "pill": "Yeux en pilule",
+            "round": "Yeux ronds",
+            "happy": "Yeux rieurs",
+            "googly": "Yeux globuleux",
+            "visor": "Visière",
+            "sleepy": "Yeux endormis",
+            "wink": "Clin d’œil",
+            "pixel": "Yeux pixel",
+            "star": "Yeux étoilés",
+            "heart": "Yeux en cœur",
+            "dot": "Yeux en point",
+            "brows": "Yeux à sourcils",
+            "cyclops": "Un seul œil",
+            "shades": "Lunettes de soleil",
+            "glasses": "Lunettes",
+            "sparkle": "Yeux pétillants",
+            "line": "Yeux fermés"
+        },
+        "mouths": {
+            "none": "Sans bouche",
+            "smile": "Sourire",
+            "open": "Bouche ouverte",
+            "cat": "Bouche de chat",
+            "flat": "Bouche droite"
+        },
+        "tooClose": {
+            "working": "Proche de la couleur d’un coworker au travail. Il rebondira et brillera quand même pendant qu’il travaille.",
+            "error": "Proche de la couleur d’un coworker en panne : vous verrez moins bien quand il tombe en panne.",
+            "waiting": "Proche de la couleur d’un coworker qui vous attend : vous verrez moins bien quand il attend."
+        },
+        "colors": {
+            "sky": "Ciel",
+            "blue": "Bleu",
+            "indigo": "Indigo",
+            "violet": "Violet",
+            "purple": "Pourpre",
+            "pink": "Rose",
+            "rose": "Framboise",
+            "orange": "Orange",
+            "brown": "Marron",
+            "lime": "Citron vert",
+            "green": "Vert",
+            "teal": "Bleu canard",
+            "graphite": "Graphite"
         }
     }
 }

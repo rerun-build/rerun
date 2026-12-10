@@ -41,6 +41,8 @@
         "openConversation": "開啟對話",
         "chatWith": "與 {name} 聊天",
         "addApp": "新增應用程式"
+,
+        "appearance": "變更外觀"
     },
     "apps": {
         "title": "App",
@@ -110,6 +112,108 @@
             "dev": "開發者",
             "productivity": "生產力",
             "other": "其他"
+        }
+    },
+    "look": {
+        "title": "外觀",
+        "cancel": "取消",
+        "save": "儲存",
+        "saveFailed": "無法儲存外觀",
+        "readFailed": "無法讀取外觀",
+        "close": "關閉",
+        "shuffle": "隨機",
+        "reset": "預設",
+        "color": "顏色",
+        "material": "材質",
+        "face": "臉部",
+        "eyes": "眼睛",
+        "mouth": "嘴巴",
+        "sticker": "貼紙",
+        "none": "無",
+        "noSticker": "無貼紙",
+        "sources": {
+            "icons": "圖示",
+            "emoji": "表情符號",
+            "picture": "圖片"
+        },
+        "searchIcons": "搜尋圖示",
+        "searchEmoji": "在 {count, number} 個表情符號中搜尋",
+        "stickerNothing": "沒有符合「{query}」的結果",
+        "tryAgain": "重試",
+        "emoji": "表情符號",
+        "typedEmoji": "你的表情符號",
+        "emojiCategories": {
+            "people": "笑臉與人物",
+            "nature": "動物與自然",
+            "food": "食物與飲料",
+            "activities": "活動",
+            "travel": "旅遊與地點",
+            "objects": "物品與工作",
+            "symbols": "符號",
+            "flags": "旗幟"
+        },
+        "choosePicture": "選擇圖片",
+        "replacePicture": "更換圖片",
+        "remove": "移除",
+        "pictureHint": "透明背景的 PNG 印出來效果最好。會縮小為 {size}×{size}。",
+        "pictureTooBig": "這張圖片太大了。請換一張小一點的。",
+        "pictureUnreadable": "無法將這個檔案讀取為圖片。",
+        "materials": {
+            "classic": "經典",
+            "fluffy": "毛茸茸",
+            "plush": "絨毛",
+            "felt": "毛氈",
+            "knit": "針織",
+            "clay": "黏土",
+            "rubber": "橡膠",
+            "glass": "玻璃",
+            "chrome": "鍍鉻"
+        },
+        "eyesOptions": {
+            "pill": "膠囊眼",
+            "round": "圓眼",
+            "happy": "開心眼",
+            "googly": "活動眼",
+            "visor": "護目鏡",
+            "sleepy": "睏睏眼",
+            "wink": "眨眼",
+            "pixel": "像素眼",
+            "star": "星星眼",
+            "heart": "愛心眼",
+            "dot": "豆豆眼",
+            "brows": "有眉毛的眼睛",
+            "cyclops": "獨眼",
+            "shades": "太陽眼鏡",
+            "glasses": "眼鏡",
+            "sparkle": "閃亮眼",
+            "line": "閉眼"
+        },
+        "mouths": {
+            "none": "沒有嘴巴",
+            "smile": "微笑",
+            "open": "張嘴",
+            "cat": "貓嘴",
+            "flat": "一字嘴"
+        },
+        "tooClose": {
+            "working": "接近同事工作時的顏色。它工作時仍會彈跳並發光。",
+            "error": "接近同事故障時的顏色：它故障時會比較難察覺。",
+            "waiting": "接近同事等你回覆時的顏色：它在等待時會比較難察覺。"
+        },
+        "colors": {
+            "sky": "天藍",
+            "blue": "藍色",
+            "indigo": "靛藍",
+            "violet": "紫羅蘭",
+            "purple": "紫色",
+            "pink": "粉紅",
+            "rose": "玫瑰紅",
+            "orange": "橘色",
+            "brown": "棕色",
+            "lime": "萊姆綠",
+            "green": "綠色",
+            "teal": "藍綠色",
+            "graphite": "石墨灰"
         }
     }
 }

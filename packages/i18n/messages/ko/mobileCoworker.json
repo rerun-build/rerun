@@ -41,6 +41,8 @@
         "openConversation": "대화 열기",
         "chatWith": "{name}와(과) 채팅",
         "addApp": "앱 추가"
+,
+        "appearance": "외형 변경"
     },
     "apps": {
         "title": "앱",
@@ -110,6 +112,108 @@
             "dev": "개발",
             "productivity": "생산성",
             "other": "기타"
+        }
+    },
+    "look": {
+        "title": "외형",
+        "cancel": "취소",
+        "save": "저장",
+        "saveFailed": "외형을 저장하지 못했어요",
+        "readFailed": "외형을 불러오지 못했어요",
+        "close": "닫기",
+        "shuffle": "무작위",
+        "reset": "기본값",
+        "color": "색상",
+        "material": "재질",
+        "face": "얼굴",
+        "eyes": "눈",
+        "mouth": "입",
+        "sticker": "스티커",
+        "none": "없음",
+        "noSticker": "스티커 없음",
+        "sources": {
+            "icons": "아이콘",
+            "emoji": "이모지",
+            "picture": "이미지"
+        },
+        "searchIcons": "아이콘 검색",
+        "searchEmoji": "이모지 {count, number}개 검색",
+        "stickerNothing": "“{query}”와 일치하는 항목이 없습니다",
+        "tryAgain": "다시 시도",
+        "emoji": "이모지",
+        "typedEmoji": "내 이모지",
+        "emojiCategories": {
+            "people": "스마일리 및 사람",
+            "nature": "동물 및 자연",
+            "food": "음식 및 음료",
+            "activities": "활동",
+            "travel": "여행 및 장소",
+            "objects": "사물 및 업무",
+            "symbols": "기호",
+            "flags": "깃발"
+        },
+        "choosePicture": "이미지 선택",
+        "replacePicture": "이미지 바꾸기",
+        "remove": "제거",
+        "pictureHint": "배경이 투명한 PNG가 가장 잘 인쇄됩니다. {size}×{size}로 축소됩니다.",
+        "pictureTooBig": "이 이미지는 너무 커요. 더 작은 이미지를 사용해 보세요.",
+        "pictureUnreadable": "이 파일은 이미지로 읽을 수 없어요.",
+        "materials": {
+            "classic": "클래식",
+            "fluffy": "보송보송",
+            "plush": "봉제",
+            "felt": "펠트",
+            "knit": "니트",
+            "clay": "점토",
+            "rubber": "고무",
+            "glass": "유리",
+            "chrome": "크롬"
+        },
+        "eyesOptions": {
+            "pill": "알약 눈",
+            "round": "동그란 눈",
+            "happy": "웃는 눈",
+            "googly": "왕눈이 눈",
+            "visor": "바이저",
+            "sleepy": "졸린 눈",
+            "wink": "윙크",
+            "pixel": "픽셀 눈",
+            "star": "별 눈",
+            "heart": "하트 눈",
+            "dot": "점 눈",
+            "brows": "눈썹 있는 눈",
+            "cyclops": "외눈",
+            "shades": "선글라스",
+            "glasses": "안경",
+            "sparkle": "반짝이는 눈",
+            "line": "감은 눈"
+        },
+        "mouths": {
+            "none": "입 없음",
+            "smile": "미소",
+            "open": "벌린 입",
+            "cat": "고양이 입",
+            "flat": "일자 입"
+        },
+        "tooClose": {
+            "working": "작업 중인 동료의 색과 비슷해요. 그래도 작업할 때는 통통 튀고 빛나요.",
+            "error": "고장 난 동료의 색과 비슷해서, 고장 났을 때 알아보기 어려워요.",
+            "waiting": "나를 기다리는 동료의 색과 비슷해서, 기다릴 때 알아보기 어려워요."
+        },
+        "colors": {
+            "sky": "하늘색",
+            "blue": "파랑",
+            "indigo": "남색",
+            "violet": "바이올렛",
+            "purple": "보라",
+            "pink": "분홍",
+            "rose": "장미색",
+            "orange": "주황",
+            "brown": "갈색",
+            "lime": "라임",
+            "green": "초록",
+            "teal": "청록",
+            "graphite": "그래파이트"
         }
     }
 }

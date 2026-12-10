@@ -41,6 +41,8 @@
         "openConversation": "打开对话",
         "chatWith": "与 {name} 聊天",
         "addApp": "添加应用"
+,
+        "appearance": "更改外观"
     },
     "apps": {
         "title": "应用",
@@ -110,6 +112,108 @@
             "dev": "开发者",
             "productivity": "效率",
             "other": "其他"
+        }
+    },
+    "look": {
+        "title": "外观",
+        "cancel": "取消",
+        "save": "保存",
+        "saveFailed": "无法保存外观",
+        "readFailed": "无法读取外观",
+        "close": "关闭",
+        "shuffle": "随机",
+        "reset": "默认",
+        "color": "颜色",
+        "material": "材质",
+        "face": "面部",
+        "eyes": "眼睛",
+        "mouth": "嘴巴",
+        "sticker": "贴纸",
+        "none": "无",
+        "noSticker": "无贴纸",
+        "sources": {
+            "icons": "图标",
+            "emoji": "表情",
+            "picture": "图片"
+        },
+        "searchIcons": "搜索图标",
+        "searchEmoji": "在 {count, number} 个表情中搜索",
+        "stickerNothing": "没有与“{query}”匹配的结果",
+        "tryAgain": "重试",
+        "emoji": "表情",
+        "typedEmoji": "你的表情",
+        "emojiCategories": {
+            "people": "笑脸与人物",
+            "nature": "动物与自然",
+            "food": "食物与饮料",
+            "activities": "活动",
+            "travel": "旅行与地点",
+            "objects": "物品与工作",
+            "symbols": "符号",
+            "flags": "旗帜"
+        },
+        "choosePicture": "选择图片",
+        "replacePicture": "替换图片",
+        "remove": "移除",
+        "pictureHint": "透明背景的 PNG 印出来效果最好。将缩小为 {size}×{size}。",
+        "pictureTooBig": "这张图片太大。请换一张小一点的。",
+        "pictureUnreadable": "无法将此文件读取为图片。",
+        "materials": {
+            "classic": "经典",
+            "fluffy": "蓬松",
+            "plush": "毛绒",
+            "felt": "毛毡",
+            "knit": "针织",
+            "clay": "黏土",
+            "rubber": "橡胶",
+            "glass": "玻璃",
+            "chrome": "镀铬"
+        },
+        "eyesOptions": {
+            "pill": "胶囊眼",
+            "round": "圆眼",
+            "happy": "笑眼",
+            "googly": "滚动眼",
+            "visor": "护目镜",
+            "sleepy": "困倦眼",
+            "wink": "眨眼",
+            "pixel": "像素眼",
+            "star": "星星眼",
+            "heart": "爱心眼",
+            "dot": "豆豆眼",
+            "brows": "带眉毛的眼睛",
+            "cyclops": "独眼",
+            "shades": "墨镜",
+            "glasses": "眼镜",
+            "sparkle": "闪亮眼",
+            "line": "闭眼"
+        },
+        "mouths": {
+            "none": "无嘴巴",
+            "smile": "微笑",
+            "open": "张嘴",
+            "cat": "猫咪嘴",
+            "flat": "一字嘴"
+        },
+        "tooClose": {
+            "working": "接近同事工作时的颜色。它工作时仍会跳动并发光。",
+            "error": "接近同事出错时的颜色：它出错时会更难察觉。",
+            "waiting": "接近同事等待您时的颜色：它在等待时会更难察觉。"
+        },
+        "colors": {
+            "sky": "天蓝",
+            "blue": "蓝色",
+            "indigo": "靛蓝",
+            "violet": "紫罗兰",
+            "purple": "紫色",
+            "pink": "粉色",
+            "rose": "玫瑰红",
+            "orange": "橙色",
+            "brown": "棕色",
+            "lime": "青柠绿",
+            "green": "绿色",
+            "teal": "蓝绿色",
+            "graphite": "石墨灰"
         }
     }
 }

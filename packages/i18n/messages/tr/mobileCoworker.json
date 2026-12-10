@@ -41,6 +41,8 @@
         "openConversation": "Sohbeti aç",
         "chatWith": "{name} ile sohbet et",
         "addApp": "Uygulama ekle"
+,
+        "appearance": "Görünümü değiştir"
     },
     "apps": {
         "title": "Uygulamalar",
@@ -110,6 +112,108 @@
             "dev": "Geliştirici",
             "productivity": "Verimlilik",
             "other": "Diğer"
+        }
+    },
+    "look": {
+        "title": "Görünüm",
+        "cancel": "İptal",
+        "save": "Kaydet",
+        "saveFailed": "Görünüm kaydedilemedi",
+        "readFailed": "Görünüm okunamadı",
+        "close": "Kapat",
+        "shuffle": "Rastgele",
+        "reset": "Varsayılan",
+        "color": "Renk",
+        "material": "Malzeme",
+        "face": "Yüz",
+        "eyes": "Gözler",
+        "mouth": "Ağız",
+        "sticker": "Çıkartma",
+        "none": "Yok",
+        "noSticker": "Çıkartma yok",
+        "sources": {
+            "icons": "Simgeler",
+            "emoji": "Emoji",
+            "picture": "Görsel"
+        },
+        "searchIcons": "Simge ara",
+        "searchEmoji": "{count, number} emojide ara",
+        "stickerNothing": "\"{query}\" ile eşleşen bir şey yok",
+        "tryAgain": "Tekrar dene",
+        "emoji": "Emoji",
+        "typedEmoji": "Senin emojin",
+        "emojiCategories": {
+            "people": "İfadeler ve insanlar",
+            "nature": "Hayvanlar ve doğa",
+            "food": "Yiyecek ve içecek",
+            "activities": "Etkinlikler",
+            "travel": "Seyahat ve yerler",
+            "objects": "Nesneler ve iş",
+            "symbols": "Semboller",
+            "flags": "Bayraklar"
+        },
+        "choosePicture": "Görsel seç",
+        "replacePicture": "Görseli değiştir",
+        "remove": "Kaldır",
+        "pictureHint": "Şeffaf arka planlı bir PNG en iyi sonucu verir. {size}×{size} boyutuna küçültülür.",
+        "pictureTooBig": "Bu görsel çok büyük. Daha küçük bir tane dene.",
+        "pictureUnreadable": "Bu dosya görsel olarak okunamıyor.",
+        "materials": {
+            "classic": "Klasik",
+            "fluffy": "Tüylü",
+            "plush": "Pelüş",
+            "felt": "Keçe",
+            "knit": "Örgü",
+            "clay": "Oyun hamuru",
+            "rubber": "Kauçuk",
+            "glass": "Cam",
+            "chrome": "Krom"
+        },
+        "eyesOptions": {
+            "pill": "Hap gözler",
+            "round": "Yuvarlak gözler",
+            "happy": "Mutlu gözler",
+            "googly": "Pörtlek gözler",
+            "visor": "Vizör",
+            "sleepy": "Uykulu gözler",
+            "wink": "Göz kırpma",
+            "pixel": "Piksel gözler",
+            "star": "Yıldız gözler",
+            "heart": "Kalp gözler",
+            "dot": "Nokta gözler",
+            "brows": "Kaşlı gözler",
+            "cyclops": "Tek göz",
+            "shades": "Güneş gözlüğü",
+            "glasses": "Gözlük",
+            "sparkle": "Parıldayan gözler",
+            "line": "Kapalı gözler"
+        },
+        "mouths": {
+            "none": "Ağız yok",
+            "smile": "Gülümseme",
+            "open": "Açık ağız",
+            "cat": "Kedi ağzı",
+            "flat": "Düz ağız"
+        },
+        "tooClose": {
+            "working": "Çalışan bir coworker'ın rengine yakın. Çalışırken yine de zıplayıp parlayacak.",
+            "error": "Arızalanan bir coworker'ın rengine yakın: arızalandığında fark etmek daha zor olacak.",
+            "waiting": "Sizi bekleyen bir coworker'ın rengine yakın: beklediğinde fark etmek daha zor olacak."
+        },
+        "colors": {
+            "sky": "Gök mavisi",
+            "blue": "Mavi",
+            "indigo": "Çivit",
+            "violet": "Menekşe",
+            "purple": "Mor",
+            "pink": "Pembe",
+            "rose": "Ahududu",
+            "orange": "Turuncu",
+            "brown": "Kahverengi",
+            "lime": "Misket limonu",
+            "green": "Yeşil",
+            "teal": "Petrol mavisi",
+            "graphite": "Grafit"
         }
     }
 }

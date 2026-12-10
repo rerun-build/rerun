@@ -41,6 +41,8 @@
         "openConversation": "Abrir conversación",
         "chatWith": "Chatear con {name}",
         "addApp": "Añadir app"
+,
+        "appearance": "Cambiar apariencia"
     },
     "apps": {
         "title": "Apps",
@@ -110,6 +112,108 @@
             "dev": "Desarrollo",
             "productivity": "Productividad",
             "other": "Otros"
+        }
+    },
+    "look": {
+        "title": "Apariencia",
+        "cancel": "Cancelar",
+        "save": "Guardar",
+        "saveFailed": "No se pudo guardar la apariencia",
+        "readFailed": "No se pudo leer la apariencia",
+        "close": "Cerrar",
+        "shuffle": "Al azar",
+        "reset": "Por defecto",
+        "color": "Color",
+        "material": "Material",
+        "face": "Cara",
+        "eyes": "Ojos",
+        "mouth": "Boca",
+        "sticker": "Sticker",
+        "none": "Ninguno",
+        "noSticker": "Sin sticker",
+        "sources": {
+            "icons": "Iconos",
+            "emoji": "Emojis",
+            "picture": "Imagen"
+        },
+        "searchIcons": "Buscar iconos",
+        "searchEmoji": "Buscar {count, number} emojis",
+        "stickerNothing": "Nada coincide con «{query}»",
+        "tryAgain": "Reintentar",
+        "emoji": "Emojis",
+        "typedEmoji": "Tu emoji",
+        "emojiCategories": {
+            "people": "Caras y personas",
+            "nature": "Animales y naturaleza",
+            "food": "Comida y bebida",
+            "activities": "Actividades",
+            "travel": "Viajes y lugares",
+            "objects": "Objetos y trabajo",
+            "symbols": "Símbolos",
+            "flags": "Banderas"
+        },
+        "choosePicture": "Elegir una imagen",
+        "replacePicture": "Reemplazar la imagen",
+        "remove": "Quitar",
+        "pictureHint": "Un PNG con fondo transparente queda mejor. Reducida a {size}×{size}.",
+        "pictureTooBig": "Esta imagen es demasiado grande. Prueba con una más pequeña.",
+        "pictureUnreadable": "Este archivo no se puede leer como imagen.",
+        "materials": {
+            "classic": "Clásico",
+            "fluffy": "Esponjoso",
+            "plush": "Peluche",
+            "felt": "Fieltro",
+            "knit": "Punto",
+            "clay": "Plastilina",
+            "rubber": "Goma",
+            "glass": "Cristal",
+            "chrome": "Cromo"
+        },
+        "eyesOptions": {
+            "pill": "Ojos de píldora",
+            "round": "Ojos redondos",
+            "happy": "Ojos felices",
+            "googly": "Ojos saltones",
+            "visor": "Visera",
+            "sleepy": "Ojos somnolientos",
+            "wink": "Guiño",
+            "pixel": "Ojos de píxel",
+            "star": "Ojos de estrella",
+            "heart": "Ojos de corazón",
+            "dot": "Ojos de punto",
+            "brows": "Ojos con cejas",
+            "cyclops": "Un solo ojo",
+            "shades": "Gafas de sol",
+            "glasses": "Gafas",
+            "sparkle": "Ojos brillantes",
+            "line": "Ojos cerrados"
+        },
+        "mouths": {
+            "none": "Sin boca",
+            "smile": "Sonrisa",
+            "open": "Boca abierta",
+            "cat": "Boca de gato",
+            "flat": "Boca recta"
+        },
+        "tooClose": {
+            "working": "Parecido al color de un coworker trabajando. Igual rebotará y brillará mientras trabaja.",
+            "error": "Parecido al color de un coworker averiado: te costará más notar cuando falle.",
+            "waiting": "Parecido al color de un coworker que te espera: te costará más notar cuando espere."
+        },
+        "colors": {
+            "sky": "Cielo",
+            "blue": "Azul",
+            "indigo": "Índigo",
+            "violet": "Violeta",
+            "purple": "Púrpura",
+            "pink": "Rosa",
+            "rose": "Frambuesa",
+            "orange": "Naranja",
+            "brown": "Marrón",
+            "lime": "Lima",
+            "green": "Verde",
+            "teal": "Verde azulado",
+            "graphite": "Grafito"
         }
     }
 }

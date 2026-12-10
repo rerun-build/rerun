@@ -19,7 +19,7 @@ jest.mock('@/components/ui/NativeMenu', () => ({ NativeMenu: () => null, MenuIte
 const noop = () => {}
 
 function renderDetails(model: ShownModel, onModel = noop, lock: ManageLock = OPEN_LOCK, lastError: AgentView['lastError'] = null, onOpenConversation: (id: string) => void = noop) {
-    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={onModel} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
+    return render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: lastError ? 'error' : 'idle', boxName: 'Sales' }} model={model} models={null} lastError={lastError} onOpenConversation={onOpenConversation} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={onModel} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
 }
 
 describe('the Model row of the coworker details', () => {
@@ -76,7 +76,7 @@ describe('a coworker in error', () => {
 describe('the actions under the name of the coworker', () => {
     async function renderHero(lock: ManageLock = OPEN_LOCK) {
         const calls = { onChat: jest.fn(), onAddApp: jest.fn(), onRename: jest.fn() }
-        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} {...calls} />)
+        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={lock} onBack={noop} onModel={noop} onLook={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} {...calls} />)
         return calls
     }
 

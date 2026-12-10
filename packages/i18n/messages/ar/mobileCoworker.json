@@ -41,6 +41,8 @@
         "openConversation": "فتح المحادثة",
         "chatWith": "الدردشة مع {name}",
         "addApp": "إضافة تطبيق"
+,
+        "appearance": "تغيير المظهر"
     },
     "apps": {
         "title": "التطبيقات",
@@ -110,6 +112,108 @@
             "dev": "المطوّرون",
             "productivity": "الإنتاجية",
             "other": "أخرى"
+        }
+    },
+    "look": {
+        "title": "المظهر",
+        "cancel": "إلغاء",
+        "save": "حفظ",
+        "saveFailed": "تعذّر حفظ المظهر",
+        "readFailed": "تعذّرت قراءة المظهر",
+        "close": "إغلاق",
+        "shuffle": "عشوائي",
+        "reset": "افتراضي",
+        "color": "اللون",
+        "material": "الخامة",
+        "face": "الوجه",
+        "eyes": "العينان",
+        "mouth": "الفم",
+        "sticker": "ملصق",
+        "none": "لا شيء",
+        "noSticker": "بلا ملصق",
+        "sources": {
+            "icons": "أيقونات",
+            "emoji": "رموز تعبيرية",
+            "picture": "صورة"
+        },
+        "searchIcons": "ابحث في الأيقونات",
+        "searchEmoji": "ابحث بين {count, number} رمز تعبيري",
+        "stickerNothing": "لا شيء يطابق \"{query}\"",
+        "tryAgain": "حاول مجددًا",
+        "emoji": "رموز تعبيرية",
+        "typedEmoji": "رمزك التعبيري",
+        "emojiCategories": {
+            "people": "وجوه وأشخاص",
+            "nature": "حيوانات وطبيعة",
+            "food": "طعام وشراب",
+            "activities": "أنشطة",
+            "travel": "سفر وأماكن",
+            "objects": "أشياء وعمل",
+            "symbols": "رموز",
+            "flags": "أعلام"
+        },
+        "choosePicture": "اختر صورة",
+        "replacePicture": "استبدل الصورة",
+        "remove": "إزالة",
+        "pictureHint": "تُطبع صورة PNG بخلفية شفافة بأفضل شكل. تُصغَّر إلى {size}×{size}.",
+        "pictureTooBig": "هذه الصورة كبيرة جدًا. جرّب صورة أصغر.",
+        "pictureUnreadable": "تعذّرت قراءة هذا الملف كصورة.",
+        "materials": {
+            "classic": "كلاسيكي",
+            "fluffy": "زغبي",
+            "plush": "قطيفة",
+            "felt": "لبّاد",
+            "knit": "صوف محبوك",
+            "clay": "صلصال",
+            "rubber": "مطاط",
+            "glass": "زجاج",
+            "chrome": "كروم"
+        },
+        "eyesOptions": {
+            "pill": "عيون بيضاوية",
+            "round": "عيون مستديرة",
+            "happy": "عيون سعيدة",
+            "googly": "عيون جاحظة",
+            "visor": "واقية",
+            "sleepy": "عيون ناعسة",
+            "wink": "غمزة",
+            "pixel": "عيون بكسلية",
+            "star": "عيون نجمية",
+            "heart": "عيون قلوب",
+            "dot": "عيون نقطية",
+            "brows": "عيون بحواجب",
+            "cyclops": "عين واحدة",
+            "shades": "نظارة شمسية",
+            "glasses": "نظارة",
+            "sparkle": "عيون لامعة",
+            "line": "عيون مغمضة"
+        },
+        "mouths": {
+            "none": "بلا فم",
+            "smile": "ابتسامة",
+            "open": "فم مفتوح",
+            "cat": "فم قطة",
+            "flat": "فم مستقيم"
+        },
+        "tooClose": {
+            "working": "قريب من لون زميل يعمل. سيظل يقفز ويلمع أثناء عمله.",
+            "error": "قريب من لون زميل متعطّل: سيصعب عليك ملاحظة تعطّله.",
+            "waiting": "قريب من لون زميل ينتظرك: سيصعب عليك ملاحظة انتظاره."
+        },
+        "colors": {
+            "sky": "سماوي",
+            "blue": "أزرق",
+            "indigo": "نيلي",
+            "violet": "بنفسجي",
+            "purple": "أرجواني",
+            "pink": "وردي",
+            "rose": "زهري",
+            "orange": "برتقالي",
+            "brown": "بني",
+            "lime": "ليموني",
+            "green": "أخضر",
+            "teal": "أزرق مخضر",
+            "graphite": "غرافيتي"
         }
     }
 }

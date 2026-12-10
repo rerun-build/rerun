@@ -41,6 +41,8 @@
         "openConversation": "Deschideți conversația",
         "chatWith": "Discută cu {name}",
         "addApp": "Adaugă o aplicație"
+,
+        "appearance": "Schimbați aspectul"
     },
     "apps": {
         "title": "Aplicații",
@@ -110,6 +112,108 @@
             "dev": "Dezvoltare",
             "productivity": "Productivitate",
             "other": "Altele"
+        }
+    },
+    "look": {
+        "title": "Aspect",
+        "cancel": "Anulați",
+        "save": "Salvați",
+        "saveFailed": "Nu am putut salva aspectul",
+        "readFailed": "Aspectul nu a putut fi citit",
+        "close": "Închideți",
+        "shuffle": "Aleatoriu",
+        "reset": "Implicit",
+        "color": "Culoare",
+        "material": "Material",
+        "face": "Față",
+        "eyes": "Ochi",
+        "mouth": "Gură",
+        "sticker": "Autocolant",
+        "none": "Niciunul",
+        "noSticker": "Fără autocolant",
+        "sources": {
+            "icons": "Pictograme",
+            "emoji": "Emoji",
+            "picture": "Imagine"
+        },
+        "searchIcons": "Căutați pictograme",
+        "searchEmoji": "Căutați printre {count, number} de emoji",
+        "stickerNothing": "Nimic nu corespunde cu „{query}”",
+        "tryAgain": "Reîncercați",
+        "emoji": "Emoji",
+        "typedEmoji": "Emoji-ul dumneavoastră",
+        "emojiCategories": {
+            "people": "Fețe și oameni",
+            "nature": "Animale și natură",
+            "food": "Mâncare și băutură",
+            "activities": "Activități",
+            "travel": "Călătorii și locuri",
+            "objects": "Obiecte și muncă",
+            "symbols": "Simboluri",
+            "flags": "Steaguri"
+        },
+        "choosePicture": "Alegeți o imagine",
+        "replacePicture": "Înlocuiți imaginea",
+        "remove": "Eliminați",
+        "pictureHint": "Un PNG cu fundal transparent arată cel mai bine. Redimensionat la {size}×{size}.",
+        "pictureTooBig": "Această imagine este prea mare. Încercați una mai mică.",
+        "pictureUnreadable": "Acest fișier nu poate fi citit ca imagine.",
+        "materials": {
+            "classic": "Clasic",
+            "fluffy": "Pufos",
+            "plush": "Pluș",
+            "felt": "Fetru",
+            "knit": "Tricotat",
+            "clay": "Lut",
+            "rubber": "Cauciuc",
+            "glass": "Sticlă",
+            "chrome": "Crom"
+        },
+        "eyesOptions": {
+            "pill": "Ochi ovali",
+            "round": "Ochi rotunzi",
+            "happy": "Ochi veseli",
+            "googly": "Ochi bulbucați",
+            "visor": "Vizor",
+            "sleepy": "Ochi somnoroși",
+            "wink": "Făcut cu ochiul",
+            "pixel": "Ochi pixelați",
+            "star": "Ochi-stea",
+            "heart": "Ochi-inimă",
+            "dot": "Ochi-punct",
+            "brows": "Ochi cu sprâncene",
+            "cyclops": "Un singur ochi",
+            "shades": "Ochelari de soare",
+            "glasses": "Ochelari",
+            "sparkle": "Ochi strălucitori",
+            "line": "Ochi închiși"
+        },
+        "mouths": {
+            "none": "Fără gură",
+            "smile": "Zâmbet",
+            "open": "Gură deschisă",
+            "cat": "Gură de pisică",
+            "flat": "Gură dreaptă"
+        },
+        "tooClose": {
+            "working": "Apropiată de culoarea unui coworker la lucru. Va sări și va străluci în continuare când lucrează.",
+            "error": "Apropiată de culoarea unui coworker defect: va fi mai greu de observat când se defectează.",
+            "waiting": "Apropiată de culoarea unui coworker care vă așteaptă: va fi mai greu de observat când așteaptă."
+        },
+        "colors": {
+            "sky": "Bleu",
+            "blue": "Albastru",
+            "indigo": "Indigo",
+            "violet": "Violet",
+            "purple": "Mov",
+            "pink": "Roz",
+            "rose": "Trandafiriu",
+            "orange": "Portocaliu",
+            "brown": "Maro",
+            "lime": "Verde crud",
+            "green": "Verde",
+            "teal": "Verde-albăstrui",
+            "graphite": "Grafit"
         }
     }
 }
