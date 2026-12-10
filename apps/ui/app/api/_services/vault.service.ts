@@ -320,6 +320,14 @@ export async function detachVaultEntry(itemId: string, agentId: string, actor?: 
     return detached
 }
 
+// A whole Box at once: each coworker in turn, as one by one, stopping at the first refusal. Returns the
+// entry as the last change left it.
+export async function setVaultEntryCoworkers(itemId: string, agentIds: string[], on: boolean, actor?: Actor): Promise<VaultItemSummary | null> {
+    let last: VaultItemSummary | null = null
+    for (const agentId of agentIds) last = on ? await attachVaultEntry(itemId, agentId, actor) : await detachVaultEntry(itemId, agentId, actor)
+    return last
+}
+
 export async function shareVaultEntry(itemId: string, sharedWithAll: boolean, actor?: Actor): Promise<VaultItemSummary> {
     const ctx = await vaultContext(actor)
     requireAdmin(ctx.actor)

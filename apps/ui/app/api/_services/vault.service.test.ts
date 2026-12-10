@@ -23,6 +23,7 @@ import {
     listVault,
     markVaultEntryAuthorized,
     renameVaultEntry,
+    setVaultEntryCoworkers,
     shareVaultEntry,
     testVaultEntry,
     vaultEntryUsage,
@@ -222,6 +223,21 @@ describe('attaching', () => {
     it('refuses an entry the engine no longer has', async () => {
         vi.mocked(getVaultItem).mockRejectedValue(new EngineRequestError('404', 404))
         await expect(attachVaultEntry('gone', 'alice', admin)).rejects.toMatchObject({ code: 'vaultItemNotFound' })
+    })
+
+    it('gives a whole Box the entry, or takes it back from all of it, one coworker after the other', async () => {
+        vi.mocked(attachVaultItem).mockResolvedValue(item() as never)
+        vi.mocked(detachVaultItem).mockResolvedValue(item() as never)
+        await setVaultEntryCoworkers('item-1', ['alice', 'bob'], true, admin)
+        expect(vi.mocked(attachVaultItem).mock.calls.map(call => call[2])).toEqual(['e-alice', 'e-bob'])
+
+        await setVaultEntryCoworkers('item-1', ['alice', 'bob'], false, admin)
+        expect(vi.mocked(detachVaultItem).mock.calls.map(call => call[2])).toEqual(['e-alice', 'e-bob'])
+    })
+
+    it('stops a whole Box at the first coworker it may not lend to', async () => {
+        await expect(setVaultEntryCoworkers('item-1', ['bob', 'alice'], true, managerOfA)).rejects.toMatchObject({ name: 'AccessDeniedError' })
+        expect(attachVaultItem).not.toHaveBeenCalled()
     })
 
     describe("an account lent over the coworker's own install still waiting on its sign-in", () => {

@@ -13,6 +13,7 @@ import {
     listVault,
     markVaultEntryAuthorized,
     renameVaultEntry,
+    setVaultEntryCoworkers,
     shareVaultEntry,
     testVaultEntry,
     vaultEntryUsage,
@@ -56,6 +57,11 @@ export async function attachVaultEntryAction(itemId: string, agentId: string): P
 export async function detachVaultEntryAction(itemId: string, agentId: string): Promise<Result<VaultItemSummary>> {
     await requireFeatureContext('vault')
     return attempt(() => detachVaultEntry(itemId, agentId))
+}
+
+export async function setVaultEntryCoworkersAction(itemId: string, agentIds: string[], on: boolean): Promise<Result<VaultItemSummary | null>> {
+    await requireFeatureContext('vault')
+    return attempt(() => setVaultEntryCoworkers(itemId, agentIds, on))
 }
 
 export async function shareVaultEntryAction(itemId: string, sharedWithAll: boolean): Promise<Result<VaultItemSummary>> {
