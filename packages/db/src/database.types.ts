@@ -5397,7 +5397,7 @@ export type Database = {
         | "failed"
       workspace_backup_kind: "daily" | "weekly"
       workspace_backup_restore_status: "restoring" | "restored" | "failed"
-      workspace_backup_status: "running" | "done" | "skipped" | "failed"
+      workspace_backup_status: "running" | "done" | "skipped" | "failed" | "suspect"
       workspace_role: "admin" | "member"
     }
     CompositeTypes: {
@@ -5608,7 +5608,7 @@ export const Constants = {
       ],
       workspace_backup_kind: ["daily", "weekly"],
       workspace_backup_restore_status: ["restoring", "restored", "failed"],
-      workspace_backup_status: ["running", "done", "skipped", "failed"],
+      workspace_backup_status: ["running", "done", "skipped", "failed", "suspect"],
       workspace_role: ["admin", "member"],
     },
   },
