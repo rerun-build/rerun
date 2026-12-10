@@ -53,7 +53,7 @@ export async function POST(req: Request): Promise<Response> {
     const key = searchCacheKey(query)
 
     const cached = await readCachedSearch(key)
-    if (cached) {
+    if (cached && cached.length >= maxResults) {
         const results = cached.slice(0, maxResults)
         await recordWebSearch({
             workspace_id: engine.workspaceId,
@@ -68,8 +68,8 @@ export async function POST(req: Request): Promise<Response> {
         return Response.json({ results })
     }
 
-    // Always the full page, so a later search asking for more results is served from the cache too.
-    const search = await searchTheWeb(query, WEB_SEARCH_PAGE_SIZE)
+    // At least a page, so a later search asking for a few more is served from the cache too.
+    const search = await searchTheWeb(query, Math.max(maxResults, WEB_SEARCH_PAGE_SIZE))
     if (!search) return Response.json({ error: 'Web search is not configured' }, { status: 503 })
 
     if (search.ok && search.results.length > 0) await storeSearch(key, search.results)

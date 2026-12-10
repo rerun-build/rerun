@@ -11,7 +11,7 @@ const from = vi.fn(() => ({ insert }))
 
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ authenticateEngineToken: vi.fn() }))
 vi.mock('@/lib/search/cache', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/search/cache')>()), readCachedSearch: vi.fn(), storeSearch: vi.fn() }))
-vi.mock('@/lib/search/web-search', () => ({ WEB_SEARCH_PAGE_SIZE: 20, searchTheWeb: vi.fn() }))
+vi.mock('@/lib/search/web-search', () => ({ WEB_SEARCH_PAGE_SIZE: 10, searchTheWeb: vi.fn() }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: vi.fn(() => ({ from })) }))
 
 const WORKSPACE_ID = 7
@@ -70,7 +70,7 @@ describe('POST /api/search', () => {
 
         expect(response.status).toBe(200)
         await expect(response.json()).resolves.toEqual({ results: RESULTS })
-        expect(searchTheWeb).toHaveBeenCalledWith('rerun', 20)
+        expect(searchTheWeb).toHaveBeenCalledWith('rerun', 10)
         expect(from).toHaveBeenCalledWith('web_search_events')
         expect(insert).toHaveBeenCalledWith(expect.objectContaining({ workspace_id: WORKSPACE_ID, engine_agent_id: 'surfer', query: 'rerun', outcome: 'ok', result_count: 1, provider_status: 200, cached: false }))
     })
@@ -127,11 +127,40 @@ describe('POST /api/search', () => {
         expect(insert).toHaveBeenCalledWith(expect.objectContaining({ workspace_id: WORKSPACE_ID, outcome: 'ok', result_count: 5, provider_status: null, cached: true }))
     })
 
+    it('asks the provider for more than a page when the coworker wants more', async () => {
+        vi.mocked(searchTheWeb).mockResolvedValue({ status: 200, ok: true, results: PAGE })
+
+        const response = await POST(searchRequest({ body: { query: 'rerun', maxResults: 15 } }))
+
+        await expect(response.json()).resolves.toEqual({ results: PAGE.slice(0, 15) })
+        expect(searchTheWeb).toHaveBeenCalledWith('rerun', 15)
+    })
+
+    it('searches again when the cache holds fewer results than asked, and keeps the bigger page', async () => {
+        vi.mocked(readCachedSearch).mockResolvedValue(PAGE.slice(0, 10))
+        vi.mocked(searchTheWeb).mockResolvedValue({ status: 200, ok: true, results: PAGE })
+
+        const response = await POST(searchRequest({ body: { query: 'rerun', maxResults: 15 } }))
+
+        await expect(response.json()).resolves.toEqual({ results: PAGE.slice(0, 15) })
+        expect(searchTheWeb).toHaveBeenCalledWith('rerun', 15)
+        expect(storeSearch).toHaveBeenCalledWith('rerun', PAGE)
+    })
+
+    it('serves a smaller search from a cached page of 10', async () => {
+        vi.mocked(readCachedSearch).mockResolvedValue(PAGE.slice(0, 10))
+
+        const response = await POST(searchRequest({ body: { query: 'rerun', maxResults: 5 } }))
+
+        await expect(response.json()).resolves.toEqual({ results: PAGE.slice(0, 5) })
+        expect(searchTheWeb).not.toHaveBeenCalled()
+    })
+
     it('answers from the cache even when no search key is configured', async () => {
         vi.mocked(readCachedSearch).mockResolvedValue(RESULTS)
         vi.mocked(searchTheWeb).mockResolvedValue(null)
 
-        const response = await POST(searchRequest())
+        const response = await POST(searchRequest({ body: { query: 'rerun', maxResults: 1 } }))
 
         expect(response.status).toBe(200)
         await expect(response.json()).resolves.toEqual({ results: RESULTS })
