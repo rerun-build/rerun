@@ -17,7 +17,7 @@ vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceCon
 vi.mock('@/lib/apps/analytics', () => ({ reportWorkspaceEvent: vi.fn() }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: vi.fn(async () => true), connectionScope: (id: string) => `connection:${id}`, markNeedsReconnect: vi.fn() }))
 vi.mock('@/lib/apps/slack/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/slack/client')>()), slackApi: vi.fn() }))
-vi.mock('@/app/api/_services/conversation.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } } }))
+vi.mock('@/app/api/_services/session-history.service', () => ({ NOT_ARCHIVED: { archived_at: { isNull: true } } }))
 vi.mock('@/lib/chat/start-chat', () => ({
     QUEUED_RETRY_DELAYS_MS: [],
     startChat: vi.fn(),

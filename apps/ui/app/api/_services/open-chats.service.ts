@@ -3,7 +3,7 @@ import 'server-only'
 import { MAX_OPEN_CHATS, type ChangeOpenChats, type DeviceKind, type OpenChats } from '@rerun/contracts'
 
 import { assertAgentAccess, type AccessedAgent, type Actor } from '@/app/api/_auth/access'
-import { ownerFilterOf } from '@/app/api/_services/conversation.service'
+import { ownerFilterOf } from '@/app/api/_services/session-history.service'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'

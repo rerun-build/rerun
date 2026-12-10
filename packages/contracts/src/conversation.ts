@@ -218,6 +218,42 @@ export const generalThreadPageQuerySchema = z.object({ before: z.string().option
 export const generalThreadPageSchema = z.object({ threads: z.array(generalThreadSchema), before: z.string().nullable() })
 export type GeneralThreadPage = z.infer<typeof generalThreadPageSchema>
 
+// A thread of General as the web app reads it, before the name of the coworker that opened it is added.
+export type ThreadRow = Omit<z.infer<typeof generalThreadSchema>, 'originAgentName'>
+
+// `before` reads the next page: the threads opened at or before it, the one on the edge coming back
+// on both pages. Null once there is nothing older.
+export type ThreadPage = { threads: ThreadRow[]; before: string | null }
+
+// A conversation in the history of a coworker; `id` is null for one that lives on the engine only,
+// opened by another coworker and not adopted yet.
+export type SessionHistoryEntry = {
+    id: string | null
+    agentId: string
+    engineSessionId: string
+    title: string
+    status: SessionStatus
+    updatedAt: string
+    source: SessionSource
+    originAgentId: string | null
+    originAgentName: string | null
+    automationName: string | null
+    outcome: SessionOutcome | null
+    kind: SessionKind
+    createdAt: string
+    firstMessage: string | null
+    // Absent on an entry drawn before archiving existed, which reads as a thread in use.
+    archivedAt?: string | null
+    // A conversation started from Slack, which answers there too.
+    fromSlack?: boolean
+    // When its run, paused on a spent plan, carries on by itself.
+    limitResumesAt?: string | null
+}
+
+// `before` reads the next page: the threads updated at or before it, the one on the edge coming back
+// on both pages. Null once there is nothing older.
+export type SessionHistoryPage = { entries: SessionHistoryEntry[]; before: string | null }
+
 // What one row of the Chats screen needs, so the app reads the whole workspace in one request
 // instead of one per agent. `latest` is null for an agent nobody has talked to yet.
 // `generalSessionId` is the coworker's General, the conversation a tap on its row opens: null before

@@ -7,7 +7,7 @@ import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useLayoutEffect, useState } from 'react'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+import type { ThreadRow } from '@rerun/contracts'
 import { StateDot } from '@/components/agent/sheet/OpenChatsTabs'
 import { PeekReceipt, PeekRequest, PeekSkeleton, usePeekAnswer } from '@/components/notifications/PendingRequestPeekBody'
 import { useInboxPeek } from '@/hooks/useInboxPeek'

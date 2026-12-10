@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl'
 import type { ReactNode, RefObject } from 'react'
 
 import type { ThreadRoutine } from '@rerun/contracts'
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry } from '@rerun/contracts'
 import { SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 

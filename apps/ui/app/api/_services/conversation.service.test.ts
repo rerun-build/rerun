@@ -11,7 +11,9 @@ import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptEngineSession, cancelSessionRuns, clearGeneralConversation, deleteConversation, finalizeSession, listAgentConversations, listAgentSessions, listPendingCards, listAgentThreads, listWorkspaceConversationOverview, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations, SESSION_HISTORY_LIMIT } from './conversation.service'
+import { adoptEngineSession, cancelSessionRuns, clearGeneralConversation, deleteConversation, finalizeSession, listAgentConversations, listPendingCards, listWorkspaceConversationOverview, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations } from './conversation.service'
+import { listAgentSessions, SESSION_HISTORY_LIMIT } from './session-history.service'
+import { listAgentThreads } from './general-threads.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMany: vi.fn(), selectMaybeSingle: vi.fn() }))

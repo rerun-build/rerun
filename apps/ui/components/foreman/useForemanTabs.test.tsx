@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
-import { MAX_OPEN_CHATS, type ChangeOpenChatsInput, type OpenChats } from '@rerun/contracts'
+import { MAX_OPEN_CHATS, type ChangeOpenChatsInput, type OpenChats, type ThreadRow } from '@rerun/contracts'
 import { act, createElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+
 import type { useForemanStore as ForemanStore } from '@/stores/foreman.store'
 
 import type { ForemanTabs } from './useForemanTabs'

@@ -1,12 +1,11 @@
 'use client'
 
-import { needsHuman, type SessionStatus } from '@rerun/contracts'
+import { needsHuman, type SessionStatus, type SessionHistoryEntry } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useRef, useState } from 'react'
 import { toast as notify } from 'sonner'
 
 import { clearGeneralConversationAction, renameSessionAction } from '@/app/api/_actions/session.actions'
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
 import { ChatListRow, ChatsSkeleton, groupByDay } from '@/components/agent/sheet/AgentChatsList'
 import { useSessionRename } from '@/components/agent/sheet/SessionRename'
 import { ArchivedThreads, useThreadArchive } from '@/components/agent/sheet/ThreadArchive'

@@ -1,9 +1,9 @@
 'use client'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type ThreadRow } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef } from 'react'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+
 import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
 import { isGeneralTab, loadFromStorage, useSessionTabs } from '@/hooks/useSessionTabs'
 import { useSession } from '@/supabase/session/SessionProvider'

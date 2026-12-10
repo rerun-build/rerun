@@ -3,8 +3,7 @@ import { act, createElement, type ReactNode, type RefObject } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { ThreadPlaces } from '@rerun/contracts'
-import type { SessionHistoryEntry, SessionHistoryPage } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry, SessionHistoryPage, ThreadPlaces } from '@rerun/contracts'
 import type { HistoryOptions } from '@/lib/chat/history-filter'
 
 vi.mock('next-intl', async () => {

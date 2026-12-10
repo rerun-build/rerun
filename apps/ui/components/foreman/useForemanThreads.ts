@@ -1,9 +1,8 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, type Conversation, type SessionStatus, type TimedMessage } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type Conversation, type SessionHistoryEntry, type SessionStatus, type ThreadRow, type TimedMessage } from '@rerun/contracts'
 import { useEffect, useMemo, useRef } from 'react'
 
-import type { SessionHistoryEntry, ThreadRow } from '@/app/api/_services/conversation.service'
 import { useAgentThreads } from '@/hooks/useAgentThreads'
 import { useGeneralWindow } from '@/hooks/useGeneralWindow'
 import { isThread, useForemanThreadsStore, type Thread } from '@/stores/foreman-threads.store'

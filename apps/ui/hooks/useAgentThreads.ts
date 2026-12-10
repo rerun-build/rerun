@@ -4,7 +4,7 @@ import { withNewestPage } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { listAgentThreadsAction } from '@/app/api/_actions/session.actions'
-import type { ThreadPage, ThreadRow } from '@/app/api/_services/conversation.service'
+import type { ThreadPage, ThreadRow } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { useBoardStore } from '@/stores/board.store'
 

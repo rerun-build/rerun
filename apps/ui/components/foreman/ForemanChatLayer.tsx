@@ -8,7 +8,7 @@ import { useEffect, useImperativeHandle, useMemo, useRef, useState, type ReactEl
 import { OlderMessagesEdge } from '@/components/chat/OlderMessagesEdge'
 import { useScrollFade } from '@rerun/ui/primitives'
 
-import type { ThreadRow } from '@/app/api/_services/conversation.service'
+
 import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { Conversation, ConversationContent, ConversationScrollButton, type ConversationHandle } from '@/components/ai-elements/conversation'
 import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
@@ -24,7 +24,7 @@ import type { ChatErrorKind } from '@/lib/chat-error'
 import { HITL_CANCELLED, hitlKindOf, pendingTakeover } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import { hitlCallBefore } from '@/lib/chat/hitl-receipts'
-import { FOREMAN_AGENT_ID, generalWindowOf, runUsesScreen, screenSite, type MessageFeedbackRating, type TableCard } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, generalWindowOf, runUsesScreen, screenSite, type MessageFeedbackRating, type TableCard, type ThreadRow } from '@rerun/contracts'
 import type { RawUrlFor } from '@/lib/files/raw-url'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { isEngineHitl, type PendingWidget } from '@/lib/foreman/pending-widget'
