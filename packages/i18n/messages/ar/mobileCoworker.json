@@ -40,8 +40,7 @@
         "deleteFailed": "تعذّر الحذف",
         "openConversation": "فتح المحادثة",
         "chatWith": "الدردشة مع {name}",
-        "addApp": "إضافة تطبيق"
-,
+        "addApp": "إضافة تطبيق",
         "appearance": "تغيير المظهر"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "زميل جديد",
         "nameLabel": "الاسم",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "ماذا يجب أن يفعل؟",
-        "descriptionPlaceholder": "ابحث عن وكالات تسويق في ليون وصِغ رسالة أولى لكل منها",
-        "descriptionHelp": "مهمته الأولى. يبدأ بها فورًا.",
-        "boxLabel": "Box",
-        "submit": "إنشاء",
+        "stage": {
+            "name": "ما اسمي؟",
+            "look": "كيف أبدو؟",
+            "box": "أين أعمل؟"
+        },
+        "next": "التالي",
+        "back": "رجوع",
+        "chatWith": "الدردشة مع {name}",
         "pausedTitle": "{name} متوقف مؤقتًا",
         "pausedMessage": "لا تتضمن خطتك مكانًا متاحًا لزميل جديد. اشترك في Pro على rerun.build لزملاء بلا حدود.",
         "failed": "تعذّر إنشاء الزميل"

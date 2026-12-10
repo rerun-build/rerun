@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildQuoteBlock, prependQuote } from '@rerun/contracts'
+import { buildQuoteBlock, COWORKER_INTRO_MARKER, prependQuote } from '@rerun/contracts'
 import { buildAttachmentsRef } from '@/lib/chat/attachments-marker'
 import { buildInstallMessage } from '@/lib/chat/install-marker'
 import { MAX_TOOL_OUTPUT_CHARS, type HistoryMessage, toApiMessages, transformEngineMessages } from '@/lib/chat/engine-history'
@@ -16,6 +16,11 @@ function toolCall(toolName: string, output: unknown): HistoryMessage {
 describe('toApiMessages', () => {
     it('keeps a plain user message as is', () => {
         expect(toApiMessages([user('Hello')])).toEqual([{ id: 'u1', role: 'user', parts: [{ type: 'text', text: 'Hello' }] }])
+    })
+
+    it('leaves out the cue that had a new coworker speak first', () => {
+        const greeting: HistoryMessage = { id: 'a1', role: 'assistant', parts: [{ type: 'text', text: 'Hi, I am Ada. What should I take care of?' }] }
+        expect(toApiMessages([user(COWORKER_INTRO_MARKER), greeting]).map(message => message.id)).toEqual(['a1'])
     })
 
     it('lifts the attachments marker into metadata', () => {

@@ -40,8 +40,7 @@
         "deleteFailed": "Impossible de supprimer",
         "openConversation": "Ouvrir la conversation",
         "chatWith": "Discuter avec {name}",
-        "addApp": "Ajouter une app"
-,
+        "addApp": "Ajouter une app",
         "appearance": "Modifier l’apparence"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "Nouveau coworker",
         "nameLabel": "Nom",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "Que doit-il faire ?",
-        "descriptionPlaceholder": "Trouver des agences marketing à Lyon et rédiger un premier e-mail pour chacune",
-        "descriptionHelp": "Sa première tâche. Il s'y met tout de suite.",
-        "boxLabel": "Box",
-        "submit": "Créer",
+        "stage": {
+            "name": "Comment je m'appelle ?",
+            "look": "À quoi je ressemble ?",
+            "box": "Où est-ce que je travaille ?"
+        },
+        "next": "Suivant",
+        "back": "Retour",
+        "chatWith": "Discuter avec {name}",
         "pausedTitle": "{name} est en pause",
         "pausedMessage": "Votre forfait n'a plus de place libre pour un coworker. Passez à Pro sur rerun.build pour des coworkers illimités.",
         "failed": "Impossible de créer le coworker"

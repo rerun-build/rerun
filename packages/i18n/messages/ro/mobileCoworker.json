@@ -40,8 +40,7 @@
         "deleteFailed": "Ștergerea a eșuat",
         "openConversation": "Deschideți conversația",
         "chatWith": "Discută cu {name}",
-        "addApp": "Adaugă o aplicație"
-,
+        "addApp": "Adaugă o aplicație",
         "appearance": "Schimbați aspectul"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "Coworker nou",
         "nameLabel": "Nume",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "Ce ar trebui să facă?",
-        "descriptionPlaceholder": "Agențiile de marketing din Cluj, cu un prim e-mail redactat pentru fiecare",
-        "descriptionHelp": "Prima lui sarcină. Începe imediat.",
-        "boxLabel": "Box",
-        "submit": "Creați",
+        "stage": {
+            "name": "Cum mă cheamă?",
+            "look": "Cum arăt?",
+            "box": "Unde lucrez?"
+        },
+        "next": "Înainte",
+        "back": "Înapoi",
+        "chatWith": "Discutați cu {name}",
         "pausedTitle": "{name} este suspendat",
         "pausedMessage": "Abonamentul nu mai are locuri libere pentru coworkeri. Treceți la Pro pe rerun.build pentru coworkeri nelimitați.",
         "failed": "Coworkerul nu a putut fi creat"

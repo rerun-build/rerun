@@ -15,13 +15,13 @@ import { refusalText, translated } from '@/lib/i18n/toast-text'
 import { clearPendingKickoff, readPendingKickoff, readPendingKickoffs, savePendingKickoff, type PendingKickoff } from '@/lib/onboarding/pending-kickoff'
 import { reportDuplicate, reportInstall, reportShareInstall } from '@/lib/templates/install-feedback'
 import { track } from '@rerun/analytics/client'
-import type { PinnedModel } from '@rerun/contracts'
+import type { CoworkerLook, PinnedModel } from '@rerun/contracts'
 import { toast } from 'sonner'
 import { boardDb, managesBoxes, refuseUnmanagedBox, type BoardSlice, type BoardState } from './shared'
 
 // A coworker waiting to be placed: the dialog collects these fields, then the board enters placement
 // mode. The coworker is only created (engine + database) on the drop, once its Box is read off the tile.
-export type PendingAgentDraft = { name: string; description?: string; serviceSlugs: string[]; kickoff?: string; model?: PinnedModel }
+export type PendingAgentDraft = { name: string; description?: string; look?: CoworkerLook; serviceSlugs: string[]; kickoff?: string; model?: PinnedModel }
 
 // What the placement puts down: a coworker started from scratch, the coworkers a template captured,
 // the single coworker a share link carries, or a copy of one.
@@ -77,7 +77,7 @@ export type PlacementSlice = {
     chooseBox: (spaceId: string | null, viewer: BoxViewer) => void
     placeInBox: (request: CreationRequest, spaceId: string, viewer: BoxViewer) => Promise<void>
     setStartingFirstAgent: (v: boolean) => void
-    finalizeAgentCreation: (agentId: string, description?: string, kickoff?: string) => void
+    finalizeAgentCreation: (agentId: string, description?: string, kickoff?: string, introName?: string) => void
     sendPendingKickoff: (agentId?: string) => Promise<{ agentId: string; sessionId: string } | null>
     setPendingOpenSession: (open: PendingOpenSession) => void
     clearPendingOpenSession: () => void
@@ -122,7 +122,7 @@ function deliverKickoff(pending: PendingKickoff): Promise<KickoffResult> {
     track('agent_run_started', { agent_id: pending.agentId })
     // A dropped connection rejects the action instead of answering: the same transient failure
     // as an unreachable engine, so the entry stays for the replay at boot.
-    const delivery = startKickoffAction(pending.agentId, { kickoff: pending.kickoff, description: pending.description })
+    const delivery = startKickoffAction(pending.agentId, { kickoff: pending.kickoff, description: pending.description, introName: pending.introName })
         .catch((err: unknown): KickoffResult => ({ ok: false, error: err instanceof Error ? err.message : 'Kickoff failed', agentGone: false }))
         .finally(() => kickoffsInFlight.delete(pending.agentId))
     kickoffsInFlight.set(pending.agentId, delivery)
@@ -139,7 +139,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
     try {
         if (source.kind === 'scratch') {
             const draft = source.draft
-            const res = await createAgentWithSetupAction({ serviceSlugs: draft.serviceSlugs, name: draft.name, description: draft.description, workspaceId: space.workspace_id as number, spaceId: space.id, col: position?.col, row: position?.row, model: draft.model })
+            const res = await createAgentWithSetupAction({ serviceSlugs: draft.serviceSlugs, name: draft.name, description: draft.description, look: draft.look, workspaceId: space.workspace_id as number, spaceId: space.id, col: position?.col, row: position?.row, model: draft.model })
             if (!res.ok) {
                 toast.error(translated('builder.boardToasts.addFailed'), { description: refusalText(res) })
                 return
@@ -147,7 +147,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
             // The plan caps active coworkers, not created ones: this one is complete but will not run
             // until a slot frees up.
             if (!res.active) toast.warning(translated('builder.boardToasts.createdInactive', { name: draft.name }), { description: translated('builder.boardToasts.createdInactiveHint') })
-            store.finalizeAgentCreation(res.agentId, draft.description, draft.kickoff)
+            store.finalizeAgentCreation(res.agentId, draft.description, draft.kickoff, draft.name)
             return
         }
 
@@ -300,12 +300,14 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
         set({ startingFirstAgent: v })
     },
 
-    finalizeAgentCreation: (agentId, description, kickoff) => {
+    finalizeAgentCreation: (agentId, description, kickoff, introName) => {
         // The first message (kickoff) is sent from the server by sendPendingKickoff: parked in
         // localStorage until a send succeeds, to survive a reload (replayed at boot by HomeContent).
         // It is sent at once and the coworker's panel opens. The services that need secrets are set
-        // up afterwards from the panel's Services tab (a reminder dot on the tab).
+        // up afterwards from the panel's Services tab (a reminder dot on the tab). A coworker with no
+        // job is sent nothing to do: it speaks first, under its name, to ask what it should do.
         if (kickoff || description) savePendingKickoff({ agentId, kickoff, description })
+        else if (introName) savePendingKickoff({ agentId, introName })
         // The rain of logos greets the coworker that really lands, not the drop on the ghost block:
         // in onboarding, that one is followed by the account creation and the payment.
         void fireRerunConfetti()

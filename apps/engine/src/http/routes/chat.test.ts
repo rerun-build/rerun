@@ -1,6 +1,7 @@
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import { COWORKER_INTRO_MARKER } from '@rerun/contracts'
 import { vi } from 'vitest'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-chat-'))
@@ -192,6 +193,11 @@ describe('POST /agents/:id/chat', () => {
         await (await chat(id, { message: 'hi', userLanguage: 'French' })).text()
 
         expect(state.calls.map(call => call.trigger?.userLanguage)).toEqual(['French', undefined])
+    })
+
+    it('hands the language of the user to the run a new coworker opens by introducing itself', async () => {
+        await (await chat(id, { message: COWORKER_INTRO_MARKER, userLanguage: 'French' })).text()
+        expect(state.calls.map(call => call.trigger?.userLanguage)).toEqual(['French'])
     })
 
     it('hands the run the coworkers its author reaches, and nothing when the hub names none', async () => {

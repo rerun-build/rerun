@@ -40,8 +40,7 @@
         "deleteFailed": "Không thể xóa",
         "openConversation": "Mở cuộc trò chuyện",
         "chatWith": "Trò chuyện với {name}",
-        "addApp": "Thêm ứng dụng"
-,
+        "addApp": "Thêm ứng dụng",
         "appearance": "Đổi diện mạo"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "Coworker mới",
         "nameLabel": "Tên",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "Nó nên làm gì?",
-        "descriptionPlaceholder": "Tìm các agency marketing ở Lyon và soạn email đầu tiên cho từng nơi",
-        "descriptionHelp": "Tác vụ đầu tiên của nó. Nó bắt đầu làm ngay.",
-        "boxLabel": "Box",
-        "submit": "Tạo",
+        "stage": {
+            "name": "Tên tôi là gì?",
+            "look": "Tôi trông thế nào?",
+            "box": "Tôi làm việc ở đâu?"
+        },
+        "next": "Tiếp theo",
+        "back": "Quay lại",
+        "chatWith": "Trò chuyện với {name}",
         "pausedTitle": "{name} đang tạm dừng",
         "pausedMessage": "Gói của bạn không còn chỗ trống cho coworker. Hãy bắt đầu Pro tại rerun.build để dùng coworker không giới hạn.",
         "failed": "Không thể tạo coworker"

@@ -337,7 +337,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                 const offsets = step.positions.map(p => ({ col: p.col - PLACEHOLDER_CONTAINER.col_start, row: p.row - PLACEHOLDER_CONTAINER.row_start }))
                 if (placement.source.kind === 'scratch') {
                     const draft = placement.source.draft
-                    setPendingFirstAgent({ name: draft.name, description: draft.description, serviceSlugs: draft.serviceSlugs, kickoff: draft.kickoff, model: draft.model, offset: offsets[0] })
+                    setPendingFirstAgent({ name: draft.name, description: draft.description, look: draft.look, serviceSlugs: draft.serviceSlugs, kickoff: draft.kickoff, model: draft.model, offset: offsets[0] })
                 } else if (placement.source.kind === 'share') {
                     // Nothing to park beyond the token: the sheet reloads by itself on return and goes
                     // through the placement gate again, this time on a real Space.

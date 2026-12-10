@@ -289,12 +289,24 @@
         "nameTooLong": "请控制在 {max} 个字符以内"
     },
     "newAgent": {
-        "title": "新同事",
-        "description": "描述这份工作，或从建议或模板开始。",
         "headingNamed": "{name} 应该做什么？",
         "heading": "您的新同事应该做什么？",
         "suggestionsForBox": "或从为 {boxName} 挑选的建议开始",
         "model": "模型：{model}"
+    },
+    "newCoworker": {
+        "title": "新同事",
+        "description": "为它取个名字，选个外观，再选一个 Box。接着它会在聊天中问您这份工作的具体内容。",
+        "nameLabel": "名称",
+        "namePlaceholder": "Ada",
+        "next": "下一步",
+        "back": "返回",
+        "create": "与 {name} 聊天",
+        "stage": {
+            "name": "我叫什么名字？",
+            "look": "我长什么样？",
+            "box": "我在哪里工作？"
+        }
     },
     "renameAgent": {
         "title": "重命名同事",

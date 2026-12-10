@@ -1,4 +1,4 @@
-import { messagePreview, messageText } from '@rerun/contracts'
+import { isCoworkerIntroMessage, messagePreview, messageText } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import type { HistoryMessage } from '@/lib/chat/engine-history'
@@ -26,9 +26,9 @@ export async function recordSentMessage(sessionId: string, text: string, authorI
 }
 
 // The line under the coworker once a message left its conversation: the last one still there, at the
-// time it was written, or nothing.
+// time it was written, or nothing. The cue that had a new coworker speak first is nobody's message.
 export async function recordTranscriptEnd(sessionId: string, messages: readonly HistoryMessage[]): Promise<void> {
-    const last = messages.findLast(message => messagePreview(messageText(message)))
+    const last = messages.findLast(message => !isCoworkerIntroMessage(message) && messagePreview(messageText(message)))
     const update: SessionUpdate = last
         ? { last_message: messagePreview(messageText(last)), last_message_from: last.role === 'user' ? 'user' : 'agent', last_message_author_id: last.role === 'user' ? (last.metadata?.authorId ?? null) : null, last_message_at: last.metadata?.createdAt ?? null }
         : { last_message: null, last_message_from: null, last_message_author_id: null, last_message_at: null }

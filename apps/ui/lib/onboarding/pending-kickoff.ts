@@ -9,6 +9,8 @@ const pendingKickoffSchema = z.object({
     kickoff: z.string().optional(),
     // Use-case description, reformulated server-side into a short first message.
     description: z.string().optional(),
+    // Neither: the coworker of that name introduces itself and asks what it should do.
+    introName: z.string().optional(),
 })
 
 export type PendingKickoff = z.infer<typeof pendingKickoffSchema>

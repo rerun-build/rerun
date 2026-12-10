@@ -40,8 +40,7 @@
         "deleteFailed": "Kon niet verwijderen",
         "openConversation": "Gesprek openen",
         "chatWith": "Chatten met {name}",
-        "addApp": "App toevoegen"
-,
+        "addApp": "App toevoegen",
         "appearance": "Uiterlijk wijzigen"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "Nieuwe coworker",
         "nameLabel": "Naam",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "Wat moet hij doen?",
-        "descriptionPlaceholder": "Zoek marketingbureaus in Lyon en schrijf voor elk een eerste e-mail",
-        "descriptionHelp": "Zijn eerste taak. Hij begint er meteen aan.",
-        "boxLabel": "Box",
-        "submit": "Aanmaken",
+        "stage": {
+            "name": "Hoe heet ik?",
+            "look": "Hoe zie ik eruit?",
+            "box": "Waar werk ik?"
+        },
+        "next": "Volgende",
+        "back": "Terug",
+        "chatWith": "Chat met {name}",
         "pausedTitle": "{name} is gepauzeerd",
         "pausedMessage": "Je abonnement heeft geen vrije coworker-plek. Start Pro op rerun.build voor onbeperkt coworkers.",
         "failed": "Kon de coworker niet aanmaken"

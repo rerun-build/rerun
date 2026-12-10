@@ -17,7 +17,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { generalWindowOf, paidDataSourcesByTurn } from '@rerun/contracts'
+import { generalWindowOf, isCoworkerIntroMessage, paidDataSourcesByTurn } from '@rerun/contracts'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
 type SkillProposals = ReturnType<typeof useSkillProposals>
@@ -118,8 +118,14 @@ function useSteadyMessages(messages: UIMessage[], streaming: boolean): UIMessage
     return streaming ? held : messages
 }
 
+// Rerun's cue for a new coworker to speak first is nobody's message: no row, no author, no time.
+function withoutIntro(messages: UIMessage[]): UIMessage[] {
+    return messages.some(isCoworkerIntroMessage) ? messages.filter(message => !isCoworkerIntroMessage(message)) : messages
+}
+
 export function ChatTranscript({ messages, streaming, ...props }: TranscriptProps) {
-    const shown = useSteadyMessages(messages, streaming)
+    const drawn = useMemo(() => withoutIntro(messages), [messages])
+    const shown = useSteadyMessages(drawn, streaming)
     return <TranscriptRows messages={shown} streaming={streaming} {...props} />
 }
 

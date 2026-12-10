@@ -1,60 +1,67 @@
 'use client'
 
 import type { PinnedModel } from '@rerun/contracts'
-import type { NewAgentRequest } from '@rerun/ui/new-agent'
-import { useTranslations } from 'next-intl'
-import { useState, type ComponentProps } from 'react'
+import { useCoworkerPortraits } from '@rerun/ui/inbox'
+import { useMemo, useState } from 'react'
 
-import { readAgentJobAction } from '@/app/api/_actions/onboarding.actions'
-import { NewAgentForm } from '@/components/dialogs/new-agent/NewAgentForm'
+import { NewCoworkerDialog, type NewCoworker, type NewCoworkerBox } from '@/components/dialogs/new-agent/NewCoworkerDialog'
 import { NewAgentModelPicker } from '@/components/dialogs/new-agent/NewAgentModelPicker'
-import { SplitDialogContent } from '@/components/dialogs/SplitDialogContent'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
-import { Dialog, DialogDescription, DialogTitle } from '@/components/ui/dialog'
-import { useCanManageSpace } from '@/hooks/useBoxAccess'
+import { useCanManageSpace, useManageableSpaceIds } from '@/hooks/useBoxAccess'
 import { useConnectorCatalog } from '@/lib/new-agent/useConnectorCatalog'
 import { useBoxAgentSuggestions } from '@/lib/onboarding/useBoxAgentSuggestions'
 import { useStartScratchAgent } from '@/lib/templates/useStartScratchAgent'
-import { useSession } from '@/supabase/session/SessionProvider'
+import { useBoardStore } from '@/stores/board.store'
 
-// The agent described in one sentence: Rerun reads its name, its apps and its timing in it. The
-// dialog writes nothing and calls no action to create anything: the agent is created on the tile
-// drop, with its apps and the model picked beside Create, and the description is its first message.
+// The New coworker dialog, fed from the board: the Boxes the caller manages, the suggestions of the
+// Box it was opened from, and the model picker when the workspace offers it. The coworker is created
+// in the Box picked, on a cell the server finds, and its chat opens.
 //
-// One column rather than the house form and aside: the description is the whole dialog, and the
-// templates the aside used to carry are one button under it. The frame keeps the house size.
-//
-// Opened from a Box, it carries that Box: the suggestions are the ones that belong there, and
-// the agent can only be dropped in it. A Box the caller only uses keeps its suggestions but is no
-// destination: the drop then goes to one they manage.
+// Opened from a Box, it carries that Box: the suggestions are the ones that belong there, and it is
+// picked already when the caller manages it.
 export function NewAgentDialog({ open, onOpenChange, onBrowseTemplates, spaceId = null }: { open: boolean; onOpenChange: (open: boolean) => void; onBrowseTemplates: (slug?: string) => void; spaceId?: string | null }) {
-    const t = useTranslations('dialogs.newAgent')
     const startScratchAgent = useStartScratchAgent()
     const { suggestions, heading } = useBoxAgentSuggestions(spaceId, open)
     const catalog = useConnectorCatalog(open)
-    const destination = useCanManageSpace(spaceId) ? spaceId : null
-    const timeZone = useSession().workspace?.timezone
+    const boxes = useManageableBoxes()
+    const asked = useCanManageSpace(spaceId) ? spaceId : null
+    const withLook = useCoworkerPortraits() === null
+    const modelPicker = useWorkspaceFeature('modelPicker')
+    // Reset with the dialog, however it closes: the next coworker starts again on the workspace default.
+    const [model, setModel] = useState<PinnedModel | null>(null)
 
-    function create(agent: NewAgentRequest, model: PinnedModel | null) {
-        startScratchAgent(agent, destination, model ?? undefined)
-        onOpenChange(false)
+    const change = (next: boolean) => {
+        if (!next) setModel(null)
+        onOpenChange(next)
+    }
+    const create = (coworker: NewCoworker) => {
+        startScratchAgent(coworker, model ?? undefined)
+        change(false)
     }
 
     return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <SplitDialogContent aside={null} gridClassName="sm:grid-cols-1">
-                <DialogTitle className="sr-only">{t('title')}</DialogTitle>
-                <DialogDescription className="sr-only">{t('description')}</DialogDescription>
-                <NewAgentFormWithModel suggestions={suggestions} suggestionsHeading={heading} catalog={catalog} onCreate={create} onBrowseTemplates={() => onBrowseTemplates()} timeZone={timeZone} />
-            </SplitDialogContent>
-        </Dialog>
+        <NewCoworkerDialog
+            open={open}
+            onOpenChange={change}
+            boxes={boxes}
+            boxId={asked}
+            suggestions={suggestions}
+            suggestionsHeading={heading}
+            catalog={catalog}
+            modelSlot={modelPicker && <NewAgentModelPicker value={model} onChange={setModel} />}
+            withLook={withLook}
+            onCreate={create}
+            onBrowseTemplates={() => {
+                change(false)
+                onBrowseTemplates()
+            }}
+        />
     )
 }
 
-// The model picked lives in the dialog's content, which closes with it however it is closed (the
-// cross, Create, Browse templates): the next coworker starts again on the workspace default.
-function NewAgentFormWithModel({ onCreate, ...form }: Omit<ComponentProps<typeof NewAgentForm>, 'read' | 'onCreate' | 'modelSlot'> & { onCreate: (agent: NewAgentRequest, model: PinnedModel | null) => void }) {
-    const [model, setModel] = useState<PinnedModel | null>(null)
-    const modelPicker = useWorkspaceFeature('modelPicker')
-    return <NewAgentForm {...form} read={readAgentJobAction} onCreate={agent => onCreate(agent, model)} modelSlot={modelPicker && <NewAgentModelPicker value={model} onChange={setModel} />} />
+function useManageableBoxes(): NewCoworkerBox[] {
+    const spaces = useBoardStore(s => s.spaces)
+    const agents = useBoardStore(s => s.agents)
+    const manageable = useManageableSpaceIds()
+    return useMemo(() => spaces.filter(space => manageable.has(space.id)).map(space => ({ id: space.id, name: space.name, coworkerIds: agents.filter(agent => agent.spaceId === space.id).map(agent => agent.id) })), [spaces, manageable, agents])
 }

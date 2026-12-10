@@ -289,12 +289,24 @@
         "nameTooLong": "Use menos de {max} caracteres"
     },
     "newAgent": {
-        "title": "Novo coworker",
-        "description": "Descreva o trabalho, ou comece de uma sugestão ou de um template.",
         "headingNamed": "O que {name} deve fazer?",
         "heading": "O que seu novo coworker deve fazer?",
         "suggestionsForBox": "Ou comece de um escolhido para {boxName}",
         "model": "Modelo: {model}"
+    },
+    "newCoworker": {
+        "title": "Novo coworker",
+        "description": "Dê a ele um nome, um visual e uma Box. Depois ele pergunta sobre o trabalho no chat dele.",
+        "nameLabel": "Nome",
+        "namePlaceholder": "Ada",
+        "next": "Próximo",
+        "back": "Voltar",
+        "create": "Conversar com {name}",
+        "stage": {
+            "name": "Qual é o meu nome?",
+            "look": "Como eu sou?",
+            "box": "Onde eu trabalho?"
+        }
     },
     "renameAgent": {
         "title": "Renomear coworker",

@@ -381,12 +381,24 @@
         "nameTooLong": "Keep it under {max} characters"
     },
     "newAgent": {
-        "title": "New coworker",
-        "description": "Describe the job, or start from a suggestion or a template.",
         "headingNamed": "What should {name} do?",
         "heading": "What should your new coworker do?",
         "suggestionsForBox": "Or start from one picked for {boxName}",
         "model": "Model: {model}"
+    },
+    "newCoworker": {
+        "title": "New coworker",
+        "description": "Give it a name, a look and a Box. Then it asks you about the job in its chat.",
+        "nameLabel": "Name",
+        "namePlaceholder": "Ada",
+        "next": "Next",
+        "back": "Back",
+        "create": "Chat with {name}",
+        "stage": {
+            "name": "What's my name?",
+            "look": "How do I look?",
+            "box": "Where do I work?"
+        }
     },
     "renameAgent": {
         "title": "Rename coworker",

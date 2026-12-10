@@ -289,12 +289,24 @@
         "nameTooLong": "Folosiți mai puțin de {max} caractere"
     },
     "newAgent": {
-        "title": "Coworker nou",
-        "description": "Descrieți sarcina sau porniți de la o sugestie ori de la un șablon.",
         "headingNamed": "Ce ar trebui să facă {name}?",
         "heading": "Ce ar trebui să facă noul coworker?",
         "suggestionsForBox": "Sau porniți de la unul ales pentru {boxName}",
         "model": "Model: {model}"
+    },
+    "newCoworker": {
+        "title": "Coworker nou",
+        "description": "Dați-i un nume, un aspect și un Box. Apoi vă întreabă despre job în chatul său.",
+        "nameLabel": "Nume",
+        "namePlaceholder": "Ada",
+        "next": "Înainte",
+        "back": "Înapoi",
+        "create": "Discutați cu {name}",
+        "stage": {
+            "name": "Cum mă cheamă?",
+            "look": "Cum arăt?",
+            "box": "Unde lucrez?"
+        }
     },
     "renameAgent": {
         "title": "Redenumiți coworkerul",

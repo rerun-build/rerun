@@ -57,7 +57,7 @@ const { beforeEach, describe, expect, it } = await import('vitest')
 const { agentConfigSchema } = await import('@rerun/contracts')
 const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, recallMemories, recallSection } = await import('./systemPrompt.js')
 const recallContext = async (agent: Parameters<typeof recallMemories>[0], userText: string, history?: ModelMessage[]) => recallSection(await recallMemories(agent, userText), history)
-const { contextTextPart } = await import('@rerun/contracts')
+const { contextTextPart, COWORKER_INTRO_MARKER } = await import('@rerun/contracts')
 
 // The tests read the prompt as the model does, both blocks joined.
 const buildSystemPrompt = async (...args: Parameters<typeof buildSystemPromptBlocks>) => systemPromptText(await buildSystemPromptBlocks(...args))
@@ -418,6 +418,15 @@ describe('buildSystemPrompt for the foreman', () => {
 
     it('does not take every unknown name for the Chief of Staff', async () => {
         for (const hub of [true, false]) expect(await vocabularyOf(hub)).toContain('Any other name you do not know may be a person or a Box')
+    })
+
+    // New coworker creates a coworker from a name, a look and a Box: the hub then opens its chat with
+    // a hidden cue, and the coworker speaks first to ask what it should do (RER-909).
+    it('has a coworker opened on the introduction cue speak first and ask what it should do', async () => {
+        const vocabulary = await vocabularyOf(true)
+        expect(vocabulary).toContain(`opens on the message ${COWORKER_INTRO_MARKER} was opened by Rerun`)
+        expect(vocabulary).toContain('ask what they want you to take care of')
+        expect(await buildSystemPrompt(foreman())).not.toContain(COWORKER_INTRO_MARKER)
     })
 
     // New coworker sends what the user typed ("a coworker that…") as the first message of a coworker

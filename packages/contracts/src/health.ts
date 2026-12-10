@@ -170,6 +170,10 @@ export const ENGINE_CAPABILITY_AGENT_BACKUPS = 'agent.backups'
 // PATCH without a word, so the hub only offers the read-only preset to a box that lists this.
 export const ENGINE_CAPABILITY_READ_ONLY = 'agent.readOnly'
 
+// A conversation that opens on COWORKER_INTRO_MARKER has the coworker introduce itself and ask what it
+// should do. An older engine reads the marker as a message and answers it, so the hub sends it only here.
+export const ENGINE_CAPABILITY_COWORKER_INTRO = 'agent.coworkerIntro'
+
 // The engine accepts linked computers on `/remote/ws` and answers `/remote/computers`.
 export const ENGINE_CAPABILITY_REMOTE_COMPUTERS = 'remote.computers'
 

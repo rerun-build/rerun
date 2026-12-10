@@ -289,12 +289,24 @@
         "nameTooLong": "{max}文字以内で入力してください"
     },
     "newAgent": {
-        "title": "新しいコワーカー",
-        "description": "仕事内容を説明するか、提案やテンプレートから始めてください。",
         "headingNamed": "{name}に何をしてもらいますか？",
         "heading": "新しいコワーカーに何をしてもらいますか？",
         "suggestionsForBox": "または、{boxName}向けの提案から始める",
         "model": "モデル：{model}"
+    },
+    "newCoworker": {
+        "title": "新しいコワーカー",
+        "description": "名前、見た目、Boxを決めましょう。そのあと、チャットでコワーカーが仕事について質問します。",
+        "nameLabel": "名前",
+        "namePlaceholder": "Ada",
+        "next": "次へ",
+        "back": "戻る",
+        "create": "{name}とチャット",
+        "stage": {
+            "name": "私の名前は？",
+            "look": "私の見た目は？",
+            "box": "私はどこで働く？"
+        }
     },
     "renameAgent": {
         "title": "コワーカー名を変更",

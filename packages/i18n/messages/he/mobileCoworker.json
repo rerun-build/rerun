@@ -40,8 +40,7 @@
         "deleteFailed": "לא ניתן למחוק",
         "openConversation": "לפתוח שיחה",
         "chatWith": "צ׳אט עם {name}",
-        "addApp": "הוספת אפליקציה"
-,
+        "addApp": "הוספת אפליקציה",
         "appearance": "שינוי מראה"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "עמית חדש",
         "nameLabel": "שם",
         "namePlaceholder": "סקאוט",
-        "descriptionLabel": "מה הוא צריך לעשות?",
-        "descriptionPlaceholder": "למצוא סוכנויות שיווק בליון ולנסח מייל ראשון לכל אחת",
-        "descriptionHelp": "המשימה הראשונה שלו. הוא מתחיל בה מיד.",
-        "boxLabel": "Box",
-        "submit": "ליצור",
+        "stage": {
+            "name": "איך קוראים לי?",
+            "look": "איך אני נראה?",
+            "box": "איפה אני עובד?"
+        },
+        "next": "הבא",
+        "back": "חזרה",
+        "chatWith": "צ'אט עם {name}",
         "pausedTitle": "{name} מושהה",
         "pausedMessage": "בתוכנית שלך אין מקום פנוי לעמית. אפשר להתחיל Pro ב-rerun.build לעמיתים ללא הגבלה.",
         "failed": "לא ניתן ליצור את העמית"

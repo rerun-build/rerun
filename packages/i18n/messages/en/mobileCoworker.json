@@ -40,8 +40,7 @@
         "deleteFailed": "Could not delete",
         "openConversation": "Open conversation",
         "chatWith": "Chat with {name}",
-        "addApp": "Add app"
-,
+        "addApp": "Add app",
         "appearance": "Change appearance"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "New coworker",
         "nameLabel": "Name",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "What should it do?",
-        "descriptionPlaceholder": "Find marketing agencies in Lyon and draft a first email to each",
-        "descriptionHelp": "Its first task. It starts on it right away.",
-        "boxLabel": "Box",
-        "submit": "Create",
+        "stage": {
+            "name": "What's my name?",
+            "look": "How do I look?",
+            "box": "Where do I work?"
+        },
+        "next": "Next",
+        "back": "Back",
+        "chatWith": "Chat with {name}",
         "pausedTitle": "{name} is paused",
         "pausedMessage": "Your plan has no free coworker slot. Start Pro at rerun.build for unlimited coworkers.",
         "failed": "Could not create the coworker"

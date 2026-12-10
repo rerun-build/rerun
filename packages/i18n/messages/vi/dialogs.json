@@ -289,12 +289,24 @@
         "nameTooLong": "Tên tối đa {max} ký tự"
     },
     "newAgent": {
-        "title": "Coworker mới",
-        "description": "Mô tả công việc, hoặc bắt đầu từ một gợi ý hay một mẫu.",
         "headingNamed": "{name} nên làm gì?",
         "heading": "Coworker mới của bạn nên làm gì?",
         "suggestionsForBox": "Hoặc bắt đầu từ gợi ý dành cho {boxName}",
         "model": "Model: {model}"
+    },
+    "newCoworker": {
+        "title": "Coworker mới",
+        "description": "Đặt tên, chọn diện mạo và Box cho coworker. Sau đó coworker sẽ hỏi bạn về công việc ngay trong khung chat.",
+        "nameLabel": "Tên",
+        "namePlaceholder": "Ada",
+        "next": "Tiếp theo",
+        "back": "Quay lại",
+        "create": "Trò chuyện với {name}",
+        "stage": {
+            "name": "Tên tôi là gì?",
+            "look": "Tôi trông thế nào?",
+            "box": "Tôi làm việc ở đâu?"
+        }
     },
     "renameAgent": {
         "title": "Đổi tên coworker",

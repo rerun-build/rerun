@@ -1,26 +1,27 @@
 'use client'
 
+import type { NewCoworker } from '@/components/dialogs/new-agent/NewCoworkerDialog'
 import { useBoxViewer } from '@/hooks/useBoxAccess'
 import { useBoardStore } from '@/stores/board.store'
 import { track } from '@rerun/analytics/client'
 import type { PinnedModel } from '@rerun/contracts'
 
-export type ScratchAgent = { name: string; serviceSlugs: string[]; kickoff: string; suggestionId: string | null }
-
-// The agent described in the New agent dialog, on its way to the board: a name, the apps it starts
-// with and its first job, then straight to grid placement, or into a Box from the Simple view.
-// Nothing is written anywhere until the tile is dropped or the Box picked.
+// The coworker of the New coworker dialog, created at once in the Box it picked, on a cell the server
+// finds, with its look, its apps and the model picked beside Next; then its chat opens. Its job, when
+// it came from a suggestion, is sent verbatim as the opening message.
 //
-// The kickoff rides on the draft and is sent verbatim as the opening chat message once the agent
-// exists; the apps are attached as it is created, and the model picked beside Create is pinned on it. `spaceId` is the Box the agent was asked for, when
-// it was asked from one: the tile then only drops there.
+// Without a Box to offer (a workspace that has none yet), it goes the way of any creation: the board
+// draws the first Box, a list makes one on the server.
 export function useStartScratchAgent() {
     const requestCreation = useBoardStore(s => s.requestCreation)
+    const placeInBox = useBoardStore(s => s.placeInBox)
     const viewer = useBoxViewer()
     const isFirstAgent = useBoardStore(s => s.spaces.length === 0)
 
-    return ({ name, serviceSlugs, kickoff, suggestionId }: ScratchAgent, spaceId: string | null = null, model?: PinnedModel) => {
-        requestCreation({ kind: 'scratch', draft: { name: name.trim(), serviceSlugs, kickoff, ...(model ? { model } : {}) }, spaceId }, viewer)
+    return ({ name, look, spaceId, serviceSlugs, job, suggestionId }: NewCoworker, model?: PinnedModel) => {
+        const request = { kind: 'scratch' as const, draft: { name: name.trim(), look, serviceSlugs, kickoff: job, ...(model ? { model } : {}) } }
+        if (spaceId) void placeInBox(request, spaceId, viewer)
+        else requestCreation({ ...request, spaceId: null }, viewer)
         if (isFirstAgent) track('first_agent_created', { template: suggestionId ? `suggestion:${suggestionId}` : 'scratch' })
     }
 }

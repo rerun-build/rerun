@@ -1,4 +1,4 @@
-import { chatRequestSchema, ENGINE_SESSION_NOT_FOUND, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type SessionSource } from '@rerun/contracts'
+import { chatRequestSchema, ENGINE_SESSION_NOT_FOUND, isCoworkerIntro, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, type SessionSource } from '@rerun/contracts'
 import { Hono } from 'hono'
 import { getAgent } from '../../agents/registry.js'
 import { claimInstallSession } from '../../agents/setup.js'
@@ -73,7 +73,7 @@ chatRoutes.post('/chat', async c => {
     })
     const response = toResumableStreamResponse(run.id, async writer => {
         try {
-            const agentRun = await runAgent(runAgentView, session.id, body.message, override, writer, run.id, { source: 'chat', author: body.author, userLanguage: claim ? body.userLanguage : undefined, callableAgentIds: body.callableAgentIds, teamRequests: body.teamRequests, privateSetup: body.privateSetup })
+            const agentRun = await runAgent(runAgentView, session.id, body.message, override, writer, run.id, { source: 'chat', author: body.author, userLanguage: claim || isCoworkerIntro(body.message) ? body.userLanguage : undefined, callableAgentIds: body.callableAgentIds, teamRequests: body.teamRequests, privateSetup: body.privateSetup })
             mergeRunStream(writer, agentRun)
         } catch (err) {
             // runAgent registers the run's abort controller itself, and unregistering it is what

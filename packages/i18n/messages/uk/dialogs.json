@@ -289,12 +289,24 @@
         "nameTooLong": "Не більше {max} символів"
     },
     "newAgent": {
-        "title": "Новий колега",
-        "description": "Опишіть роботу або почніть із пропозиції чи шаблону.",
         "headingNamed": "Що має робити {name}?",
         "heading": "Що має робити ваш новий колега?",
         "suggestionsForBox": "Або почніть з одного, підібраного для Box {boxName}",
         "model": "Модель: {model}"
+    },
+    "newCoworker": {
+        "title": "Новий колега",
+        "description": "Дайте йому імʼя, вигляд і Box. Потім у чаті він розпитає вас про роботу.",
+        "nameLabel": "Імʼя",
+        "namePlaceholder": "Ada",
+        "next": "Далі",
+        "back": "Назад",
+        "create": "Чат із {name}",
+        "stage": {
+            "name": "Як мене звати?",
+            "look": "Який у мене вигляд?",
+            "box": "Де я працюю?"
+        }
     },
     "renameAgent": {
         "title": "Перейменувати колегу",

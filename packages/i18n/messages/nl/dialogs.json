@@ -289,12 +289,24 @@
         "nameTooLong": "Houd het onder {max} tekens"
     },
     "newAgent": {
-        "title": "Nieuwe coworker",
-        "description": "Beschrijf de taak, of begin met een suggestie of een template.",
         "headingNamed": "Wat moet {name} doen?",
         "heading": "Wat moet je nieuwe coworker doen?",
         "suggestionsForBox": "Of begin met een suggestie voor {boxName}",
         "model": "Model: {model}"
+    },
+    "newCoworker": {
+        "title": "Nieuwe coworker",
+        "description": "Geef je coworker een naam, een uiterlijk en een Box. Daarna vraagt die je in de chat naar het werk.",
+        "nameLabel": "Naam",
+        "namePlaceholder": "Ada",
+        "next": "Volgende",
+        "back": "Terug",
+        "create": "Chat met {name}",
+        "stage": {
+            "name": "Hoe heet ik?",
+            "look": "Hoe zie ik eruit?",
+            "box": "Waar werk ik?"
+        }
     },
     "renameAgent": {
         "title": "Naam van coworker wijzigen",

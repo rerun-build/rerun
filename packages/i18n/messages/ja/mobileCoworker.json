@@ -40,8 +40,7 @@
         "deleteFailed": "削除できませんでした",
         "openConversation": "会話を開く",
         "chatWith": "{name}とチャット",
-        "addApp": "アプリを追加"
-,
+        "addApp": "アプリを追加",
         "appearance": "外観を変更"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "新しいコワーカー",
         "nameLabel": "名前",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "何をしてほしいですか？",
-        "descriptionPlaceholder": "大阪のマーケティング会社を探して、各社への最初のメールを下書きする",
-        "descriptionHelp": "最初のタスクです。すぐに取りかかります。",
-        "boxLabel": "Box",
-        "submit": "作成",
+        "stage": {
+            "name": "私の名前は？",
+            "look": "私の見た目は？",
+            "box": "私はどこで働く？"
+        },
+        "next": "次へ",
+        "back": "戻る",
+        "chatWith": "{name}とチャット",
         "pausedTitle": "{name}は一時停止中です",
         "pausedMessage": "ご利用のプランには空きのコワーカー枠がありません。rerun.buildでProを開始すると、コワーカーを無制限に使えます。",
         "failed": "コワーカーを作成できませんでした"

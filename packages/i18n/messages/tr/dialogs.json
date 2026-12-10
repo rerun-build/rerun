@@ -289,12 +289,24 @@
         "nameTooLong": "En fazla {max} karakter kullanın"
     },
     "newAgent": {
-        "title": "Yeni coworker",
-        "description": "İşi tarif edin veya bir öneriden ya da şablondan başlayın.",
         "headingNamed": "{name} ne yapmalı?",
         "heading": "Yeni coworker'ınız ne yapmalı?",
         "suggestionsForBox": "Veya {boxName} için seçilenlerden biriyle başlayın",
         "model": "Model: {model}"
+    },
+    "newCoworker": {
+        "title": "Yeni coworker",
+        "description": "Ona bir ad, bir görünüm ve bir Box verin. Ardından işi sohbetinde size sorar.",
+        "nameLabel": "Ad",
+        "namePlaceholder": "Ada",
+        "next": "İleri",
+        "back": "Geri",
+        "create": "{name} ile sohbet et",
+        "stage": {
+            "name": "Adım ne?",
+            "look": "Nasıl görünüyorum?",
+            "box": "Nerede çalışıyorum?"
+        }
     },
     "renameAgent": {
         "title": "Coworker'ı yeniden adlandır",

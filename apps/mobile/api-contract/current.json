@@ -1598,6 +1598,9 @@
                                         "maxLength": 2000,
                                         "type": "string"
                                     },
+                                    "intro": {
+                                        "type": "boolean"
+                                    },
                                     "look": {
                                         "properties": {
                                             "color": {

@@ -259,6 +259,9 @@ export const createCoworkerSchema = z.object({
     // Left out, its buddy is hashed from its id.
     look: coworkerLookSchema.optional(),
     spaceId: z.string().uuid(),
+    // Without a description, the coworker speaks first in its chat to ask what it should do. Sent
+    // only by the builds that hide the message opening that chat; an older build gets no chat.
+    intro: z.boolean().optional(),
 })
 export type CreateCoworkerInput = z.infer<typeof createCoworkerSchema>
 

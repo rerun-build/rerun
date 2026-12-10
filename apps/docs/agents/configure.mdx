@@ -20,6 +20,18 @@ The card shows the coworker's name and Box, a thumbnail of its computer, and a d
 | **Activity** | **Monitoring**, **Logs** | Runs, cost, tokens, errors and the detail of every tool call |
 | **Settings** | **General**, **Capabilities**, **Install** | Everything on this page. **Install** shows only to template authors, see [Create a template](/templates/create) |
 
+## Create a coworker
+
+Click **New coworker**, in the board's toolbar or the sidebar, or right-click a Box on the board. The coworker asks you three questions, one after the other:
+
+1. **What's my name?** Type its name, up to 60 characters, then press Enter or click **Next**. Under the field, pick a suggestion to start from a ready-made coworker: it takes that name, the look of its card and its apps, and its job becomes its first message. **Browse templates** opens the template library.
+2. **How do I look?** The same editor as on its card, see [Appearance](#appearance). Click **Next** to keep the look drawn for it.
+3. **Where do I work?** Pick its Box among the ones you manage. Opened from a Box, that Box is already picked, and so is the only one you manage.
+
+**Chat with** and its name creates the coworker on a free cell of that Box and opens its chat. Nothing is created before that. A coworker without a job speaks first: it says hello and asks what you want it to take care of, in the language you read the app in. Your answer becomes its job. A coworker started from a suggestion starts on that suggestion's job instead. **Back** returns to the question before, with your answers kept.
+
+In a workspace with no Box yet, the third question is skipped and the first Box is made as it is for any coworker. In a white label workspace, the second question is skipped: the coworker gets its picture from its card once it exists, see [Coworker images](/organizations#coworker-images). The [iPhone and Android app](/iphone-app) asks the same three questions.
+
 ## The soul
 
 The soul is the coworker system prompt. It is the single most important field: it defines who the coworker is, what it owns, how it works and what it must never do.
@@ -65,7 +77,7 @@ Click the model pill in the message box to change the model. The picker lists:
 - One group per AI connection of the workspace, under its name, with what is left of its credit or of its plan beside it. A brain at the end of each row rates the model's intelligence: the more of its four lines are lit, from the bottom up, the more capable the model. Hover it for the level (**Light**, **Balanced**, **Smart** or **Smartest**, out of 6).
 - **Add a provider**, to connect a **Subscription** (**Claude Pro or Max**, **ChatGPT Plus or Pro**, **SuperGrok**) or an **API key** (Anthropic, OpenAI, Google, OpenRouter, or a **Custom endpoint** for your own model), and **Manage connections**.
 
-When you create a coworker, the model on the left of **Create** is the one it runs by default, its first message included. Leave it on the workspace default and the coworker follows the workspace's default model. The list is the same as in the chat, and you can still change the model afterwards.
+When you create a coworker, the model on the left of **Next**, under its name, is the one it runs by default, its first message included. Leave it on the workspace default and the coworker follows the workspace's default model. The list is the same as in the chat, and you can still change the model afterwards.
 
 Picking a model from the chat changes the model the coworker runs, in every conversation with it, on the web, the desktop app and the [iPhone and Android app](/iphone-app). Pick **Workspace default** to make it follow the workspace again. For a few seconds the pill says **Default for** and the coworker's name, then shows the model again. If the change cannot be saved, the pill goes back to the model the coworker had and a message says why. Only an admin or a manager of the coworker's Box can change its model: for anyone else the rows of the picker are greyed, with the reason when you point at one.
 
@@ -373,7 +385,7 @@ Renaming a coworker moves its handle too: the handle is re-derived from the new 
 
 ## Appearance
 
-Every coworker is drawn as a small character, the same on the board, in the sidebar, in its chat, in the inbox, in notifications and in the iPhone app. Until you choose, its look is drawn from the coworker itself, so two coworkers rarely look alike.
+Every coworker is drawn as a small character, the same on the board, in the sidebar, in its chat, in the inbox, in notifications and in the iPhone app. **New coworker** asks for it as you [create one](#create-a-coworker). Until someone chooses, its look is drawn from the coworker itself, so two coworkers rarely look alike.
 
 Click the character at the top of the coworker's card to change it: it stands up and turns to face you, and the editor opens under it (from the bottom of the screen on a phone), in four tabs, **Color**, **Material**, **Face** (17 eyes and 5 mouths, including none) and **Sticker**. Every choice shows on the character as you make it, and everywhere else at once. **Shuffle** draws a look at random and keeps the sticker, **Default** gives back the one it was born with, without a sticker. A coworker nobody dressed yet says **Customize me!** on its card. Only the managers of its Box can change it: for anyone else the character stays still and says why.
 

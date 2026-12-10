@@ -40,8 +40,7 @@
         "deleteFailed": "Silinemedi",
         "openConversation": "Sohbeti aç",
         "chatWith": "{name} ile sohbet et",
-        "addApp": "Uygulama ekle"
-,
+        "addApp": "Uygulama ekle",
         "appearance": "Görünümü değiştir"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "Yeni coworker",
         "nameLabel": "Ad",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "Ne yapmalı?",
-        "descriptionPlaceholder": "Lyon'daki pazarlama ajanslarını bul ve her birine ilk e-postayı hazırla",
-        "descriptionHelp": "İlk görevi. Hemen başlar.",
-        "boxLabel": "Box",
-        "submit": "Oluştur",
+        "stage": {
+            "name": "Adım ne?",
+            "look": "Nasıl görünüyorum?",
+            "box": "Nerede çalışıyorum?"
+        },
+        "next": "İleri",
+        "back": "Geri",
+        "chatWith": "{name} ile sohbet et",
         "pausedTitle": "{name} duraklatıldı",
         "pausedMessage": "Planınızda boş coworker yeri yok. Sınırsız coworker için rerun.build adresinde Pro'yu başlatın.",
         "failed": "Coworker oluşturulamadı"

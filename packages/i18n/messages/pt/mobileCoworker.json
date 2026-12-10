@@ -40,8 +40,7 @@
         "deleteFailed": "Não foi possível excluir",
         "openConversation": "Abrir conversa",
         "chatWith": "Conversar com {name}",
-        "addApp": "Adicionar app"
-,
+        "addApp": "Adicionar app",
         "appearance": "Alterar aparência"
     },
     "apps": {
@@ -83,11 +82,14 @@
         "title": "Novo coworker",
         "nameLabel": "Nome",
         "namePlaceholder": "Scout",
-        "descriptionLabel": "O que ele deve fazer?",
-        "descriptionPlaceholder": "Encontre agências de marketing em Lyon e escreva um primeiro e-mail para cada uma",
-        "descriptionHelp": "A primeira tarefa dele. Ele começa na hora.",
-        "boxLabel": "Box",
-        "submit": "Criar",
+        "stage": {
+            "name": "Qual é o meu nome?",
+            "look": "Como eu sou?",
+            "box": "Onde eu trabalho?"
+        },
+        "next": "Próximo",
+        "back": "Voltar",
+        "chatWith": "Conversar com {name}",
         "pausedTitle": "{name} está pausado",
         "pausedMessage": "Seu plano não tem vaga livre para coworker. Assine o Pro em rerun.build para ter coworkers ilimitados.",
         "failed": "Não foi possível criar o coworker"

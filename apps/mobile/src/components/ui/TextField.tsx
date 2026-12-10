@@ -21,9 +21,11 @@ type TextFieldProps = {
     autoFocus?: boolean
     maxLength?: number
     disabled?: boolean
+    // The keyboard's return key goes on to what follows the field.
+    onSubmit?: () => void
 }
 
-export function TextField({ id, label, help, value, onChangeText, placeholder, secret, verbatim, multiline, autoFocus, maxLength, disabled }: TextFieldProps) {
+export function TextField({ id, label, help, value, onChangeText, placeholder, secret, verbatim, multiline, autoFocus, maxLength, disabled, onSubmit }: TextFieldProps) {
     const theme = useTheme()
     const [focused, setFocused] = useState(false)
     return (
@@ -45,6 +47,9 @@ export function TextField({ id, label, help, value, onChangeText, placeholder, s
                 autoFocus={autoFocus}
                 maxLength={maxLength}
                 editable={!disabled}
+                returnKeyType={onSubmit ? 'next' : undefined}
+                onSubmitEditing={onSubmit}
+                submitBehavior={onSubmit ? 'submit' : undefined}
                 accessibilityLabel={label}
                 accessibilityState={{ disabled }}
                 testID={`field-${id}`}

@@ -59,6 +59,12 @@ describe('onboarding store rehydration', () => {
         expect(useOnboardingStore.getState().pendingFirstAgent).toEqual(withModel)
     })
 
+    it('keeps the look picked in New coworker, so the first coworker wears it after the paywall', async () => {
+        const withLook = { ...DRAFT, look: { eyes: 'round', mouth: 'smile', color: '#0f52ff', material: 'felt' } }
+        const { useOnboardingStore } = await loadStore({ pendingFirstAgent: withLook, parkedAt: FRESH })
+        expect(useOnboardingStore.getState().pendingFirstAgent).toEqual(withLook)
+    })
+
     it('rejects an offset that is not a whole cell', async () => {
         const { useOnboardingStore } = await loadStore({ pendingFirstAgent: { ...DRAFT, offset: { col: 1.5, row: 0 } }, parkedAt: FRESH })
         expect(useOnboardingStore.getState().pendingFirstAgent).toBeNull()

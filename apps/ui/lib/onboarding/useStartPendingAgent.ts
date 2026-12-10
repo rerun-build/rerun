@@ -41,7 +41,7 @@ export function useStartPendingAgent() {
             // The agent lands where the user dropped it on the ghost block, rebased onto the Space just
             // claimed. With no anchor (a draft from before placement), the server chooses.
             const anchor = draft.offset ? rebaseOffset(draft.offset, claim) : undefined
-            const res = await createAgentWithSetupAction({ name: draft.name, description: draft.description, serviceSlugs: draft.serviceSlugs, workspaceId: workspace.id, spaceId: claim.spaceId, col: anchor?.col, row: anchor?.row, model: draft.model })
+            const res = await createAgentWithSetupAction({ name: draft.name, description: draft.description, look: draft.look, serviceSlugs: draft.serviceSlugs, workspaceId: workspace.id, spaceId: claim.spaceId, col: anchor?.col, row: anchor?.row, model: draft.model })
             if (!res.ok) {
                 toast.error(t('startCoworkerFailed'), { description: errorText(res) })
                 throw new Error(res.error)
@@ -49,7 +49,7 @@ export function useStartPendingAgent() {
 
             // Agent really placed: the only moment the draft is cleaned up (store + localStorage).
             useOnboardingStore.getState().clearPendingFirstAgent()
-            finalizeAgentCreation(res.agentId, draft.description, draft.kickoff)
+            finalizeAgentCreation(res.agentId, draft.description, draft.kickoff, draft.name)
             return true
         } catch (e) {
             setStartingFirstAgent(false)

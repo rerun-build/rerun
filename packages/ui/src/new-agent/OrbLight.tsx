@@ -1,4 +1,5 @@
 import { cn } from '../cn'
+import type { FloorLight } from './Floor'
 
 // The Orb's own colours, split the way its light would be: the indigo-violet of its body carries
 // far, the pink-lilac of its rim only reaches a short way before it melts into the rest.
@@ -16,6 +17,21 @@ const DITHER = `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 export function fall(spread: number, at = '50% 0%') {
     const edge = `min(${spread}deg, calc(88deg - var(--light-tilt, 0deg)))`
     return `conic-gradient(from calc(180deg - var(--light-angle, 0deg)) at ${at}, #000 0deg, #000 calc(${edge} * 0.6), transparent ${edge}, transparent calc(360deg - ${edge}), #000 calc(360deg - ${edge} * 0.6), #000 360deg)`
+}
+
+// The floor of the New coworker room shows across it and fades before the dialog's edges.
+export const ROOM_FADE = 'radial-gradient(ellipse 820px 520px at 50% calc(50% + 240px), #000 0%, rgba(0,0,0,0.6) 50%, transparent 100%)'
+
+// The light of what stands in the room (the Orb, or the coworker in its place) falls on the floor
+// too: the same cone from the same moving source, swung the same way, with a little brighter lines
+// where it lands.
+export function roomFloorLight(focused: boolean): FloorLight {
+    const source = 'calc(50% + var(--orb-x, 0px)) calc(50% + var(--orb-y, 0px))'
+    return {
+        masks: [fall(focused ? 60 : 80, source), `radial-gradient(760px 440px at ${source}, #000, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.18) 70%, transparent)`],
+        light: 'rgb(104 80 252 / 0.2)',
+        dark: 'rgb(200 190 255 / 0.18)',
+    }
 }
 
 // And it thins out with the distance to the Orb, gently first then for good, so it never draws a

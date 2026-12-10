@@ -289,12 +289,24 @@
         "nameTooLong": "עד {max} תווים"
     },
     "newAgent": {
-        "title": "עמית חדש",
-        "description": "לתאר את התפקיד, או להתחיל מהצעה או מתבנית.",
         "headingNamed": "מה {name} צריך לעשות?",
         "heading": "מה העמית החדש שלך צריך לעשות?",
         "suggestionsForBox": "או להתחיל מאחד שנבחר עבור {boxName}",
         "model": "מודל: {model}"
+    },
+    "newCoworker": {
+        "title": "עמית חדש",
+        "description": "אפשר לתת לו שם, מראה ו-Box. אחר כך הוא ישאל על העבודה בצ'אט שלו.",
+        "nameLabel": "שם",
+        "namePlaceholder": "Ada",
+        "next": "הבא",
+        "back": "חזרה",
+        "create": "צ'אט עם {name}",
+        "stage": {
+            "name": "איך קוראים לי?",
+            "look": "איך אני נראה?",
+            "box": "איפה אני עובד?"
+        }
     },
     "renameAgent": {
         "title": "לשנות את שם העמית",

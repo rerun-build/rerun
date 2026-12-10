@@ -15,6 +15,7 @@ export {
     supportsBrowserKeepConsentBanners,
     supportsAgentBackups,
     supportsReadOnly,
+    supportsCoworkerIntro,
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsDesktop,

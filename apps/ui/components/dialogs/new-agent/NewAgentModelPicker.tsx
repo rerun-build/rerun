@@ -17,7 +17,7 @@ import { ACTIVE_CHIP } from '@rerun/ui/new-agent'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 
-// The model a new coworker is made with, the chat's ghost pill against the Create button. Nothing
+// The model a new coworker is made with, the ghost pill beside Next while its name is asked. Nothing
 // picked, it stands for the workspace default, which the coworker then follows; a pick is pinned on
 // the coworker when it is created, so its first message already runs on it.
 export function NewAgentModelPicker({ value, onChange }: { value: PinnedModel | null; onChange: (model: PinnedModel | null) => void }) {

@@ -1,7 +1,7 @@
 'use client'
 
 import { Orb } from '@rerun/ui/foreman'
-import { type AgentSuggestion, BrowseTemplates, Composer, type ConnectorCatalog, fall, Floor, type FloorLight, ForYouCards, SUGGESTION_CARDS, type JobReader, type JobReading, type NewAgentDraft, type NewAgentRequest, OrbLight, useFollow, useNewAgentDraft } from '@rerun/ui/new-agent'
+import { type AgentSuggestion, BrowseTemplates, Composer, type ConnectorCatalog, Floor, ForYouCards, SUGGESTION_CARDS, type JobReader, type JobReading, type NewAgentDraft, type NewAgentRequest, OrbLight, ROOM_FADE, roomFloorLight, useFollow, useNewAgentDraft } from '@rerun/ui/new-agent'
 import { useTranslations } from 'next-intl'
 import { type ReactNode, type RefObject, useRef } from 'react'
 
@@ -10,20 +10,6 @@ const ORB_SIZE = 56
 // What a capture needs and a user never does: a draft and its reading to open on, the element the
 // pointer rests on, the cursor drawn in its place, and a caret drawn in the field.
 export type NewAgentStill = { draft: NewAgentDraft; reading?: JobReading; aim?: string; cursorRef?: RefObject<HTMLElement | null>; drawnCaret?: boolean; overlay?: ReactNode }
-
-// The floor shows across the room and fades before the dialog's edges, centred on the content.
-const FADE = 'radial-gradient(ellipse 820px 520px at 50% calc(50% + 240px), #000 0%, rgba(0,0,0,0.6) 50%, transparent 100%)'
-
-// The Orb's light falls on the floor too: the same cone from the same moving source, swung the same
-// way, with a little brighter lines where it lands.
-function floorLight(focused: boolean): FloorLight {
-    const source = 'calc(50% + var(--orb-x, 0px)) calc(50% + var(--orb-y, 0px))'
-    return {
-        masks: [fall(focused ? 60 : 80, source), `radial-gradient(760px 440px at ${source}, #000, rgba(0,0,0,0.55) 35%, rgba(0,0,0,0.18) 70%, transparent)`],
-        light: 'rgb(104 80 252 / 0.2)',
-        dark: 'rgb(200 190 255 / 0.18)',
-    }
-}
 
 // The Orb is the only light in the dialog, and it follows the pointer. The question and its field
 // are one block; the suggestions sit a clear step below, and the templates a step further, as the
@@ -43,7 +29,7 @@ export function NewAgentForm({ suggestions, suggestionsHeading, catalog, read, o
             {/* Sits a little above the middle of the dialog, where the eye puts the centre. */}
             <div className="relative flex w-full max-w-[700px] flex-col items-center pt-6 pb-8 sm:my-auto sm:pt-0 sm:pb-12">
                 <div className="hidden sm:contents">
-                    <Floor fade={FADE} lights={[floorLight(described)]} style={{ top: ORB_SIZE / 2 }} />
+                    <Floor fade={ROOM_FADE} lights={[roomFloorLight(described)]} style={{ top: ORB_SIZE / 2 }} />
                     <OrbLight focused={described} top={ORB_SIZE / 2} className="z-10" />
                 </div>
                 <div className="relative z-20">

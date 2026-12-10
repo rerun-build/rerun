@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import { COWORKER_INTRO_MARKER } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { act, createElement, useSyncExternalStore, type ReactElement, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
@@ -168,5 +169,12 @@ describe('ChatTranscript', () => {
 
         expect(container.querySelectorAll('[data-id]')).toHaveLength(CONVERSATION)
         expect(vi.getTimerCount()).toBe(0)
+    })
+
+    it('draws no row for the cue that had a new coworker speak first, only its answer', () => {
+        const store = conversationStore([textMessage('cue', 'user', COWORKER_INTRO_MARKER), textMessage('hello', 'assistant', 'Hi, I am Ada. What should I take care of?')])
+        act(() => root.render(createElement(Chat, { store, streaming: false })))
+
+        expect([...container.querySelectorAll('[data-id]')].map(node => node.getAttribute('data-id'))).toEqual(['hello'])
     })
 })
