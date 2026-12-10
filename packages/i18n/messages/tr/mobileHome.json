@@ -175,5 +175,17 @@
         "title": "Makine {duration} boyunca aşırı yüklü kaldı",
         "details": "son 24 saatte{count, plural, =0 {} one { · # görev başarısız oldu} other { · # görev başarısız oldu}}",
         "dismiss": "Kapat"
+    },
+    "rewind": {
+        "title": "{year} Rewind'iniz hazır",
+        "body": "Ekibinizin yılının hikâyesi, yaklaşık bir dakikada.",
+        "dismiss": "Gizle",
+        "failed": "Rewind'iniz açılamadı.",
+        "publicTitle": "Rewind herkese açık yapılsın mı?",
+        "publicBody": "Bağlantıya sahip olan herkes yılınızın hikâyesini görür: saatler, çalıştırmalar, coworker'lar ve uygulamalar. Yılın hafızası gizli kalır. Bağlantıyı istediğiniz zaman kapatabilirsiniz.",
+        "publicConfirm": "Herkese açık yap",
+        "cancel": "İptal",
+        "shareFailed": "Bağlantı güncellenemedi. Lütfen tekrar deneyin.",
+        "downloadFailed": "Kart oluşturulamadı. Lütfen tekrar deneyin."
     }
 }

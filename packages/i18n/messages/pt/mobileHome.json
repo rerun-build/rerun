@@ -175,5 +175,17 @@
         "title": "Máquina saturada por {duration}",
         "details": "nas últimas 24 h{count, plural, =0 {} one { · # tarefa falhou} other { · # tarefas falharam}}",
         "dismiss": "Fechar"
+    },
+    "rewind": {
+        "title": "Seu Rewind {year} está pronto",
+        "body": "A história do ano do seu time, em cerca de um minuto.",
+        "dismiss": "Ocultar",
+        "failed": "Não foi possível abrir seu Rewind.",
+        "publicTitle": "Tornar seu Rewind público?",
+        "publicBody": "Qualquer pessoa com o link vê a história do seu ano: horas, execuções, coworkers e apps. A memória do ano continua privada. Você pode desativar o link quando quiser.",
+        "publicConfirm": "Tornar público",
+        "cancel": "Cancelar",
+        "shareFailed": "Não foi possível atualizar o link. Tente novamente.",
+        "downloadFailed": "Não foi possível criar o cartão. Tente novamente."
     }
 }

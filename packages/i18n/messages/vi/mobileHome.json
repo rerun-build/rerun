@@ -175,5 +175,17 @@
         "title": "Máy đầy trong {duration}",
         "details": "trong 24 giờ qua{count, plural, =0 {} other { · # tác vụ thất bại}}",
         "dismiss": "Đóng"
+    },
+    "rewind": {
+        "title": "Rewind {year} của bạn đã sẵn sàng",
+        "body": "Câu chuyện về một năm của nhóm bạn, trong khoảng một phút.",
+        "dismiss": "Ẩn",
+        "failed": "Chúng tôi không thể mở Rewind của bạn.",
+        "publicTitle": "Công khai Rewind của bạn?",
+        "publicBody": "Bất kỳ ai có liên kết đều xem được câu chuyện của năm: giờ làm việc, lượt chạy, coworker và ứng dụng. Bộ nhớ của năm vẫn riêng tư. Bạn có thể tắt liên kết bất cứ lúc nào.",
+        "publicConfirm": "Công khai",
+        "cancel": "Hủy",
+        "shareFailed": "Không thể cập nhật liên kết. Hãy thử lại.",
+        "downloadFailed": "Không thể tạo thẻ. Hãy thử lại."
     }
 }

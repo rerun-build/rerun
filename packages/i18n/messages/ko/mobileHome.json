@@ -175,5 +175,17 @@
         "title": "머신 포화 누적 {duration}",
         "details": "최근 24시간 기준{count, plural, =0 {} other { · 작업 #개 실패}}",
         "dismiss": "닫기"
+    },
+    "rewind": {
+        "title": "{year} Rewind가 준비됐어요",
+        "body": "팀의 한 해 이야기를 1분 안에 만나 보세요.",
+        "dismiss": "숨기기",
+        "failed": "Rewind를 열지 못했어요.",
+        "publicTitle": "Rewind를 공개할까요?",
+        "publicBody": "링크가 있는 사람은 누구나 올해의 이야기를 볼 수 있어요. 일한 시간, 실행, 동료, 앱이 포함돼요. 올해의 메모리는 비공개로 유지돼요. 링크는 언제든 끌 수 있어요.",
+        "publicConfirm": "공개",
+        "cancel": "취소",
+        "shareFailed": "링크를 업데이트하지 못했어요. 다시 시도하세요.",
+        "downloadFailed": "카드를 만들지 못했어요. 다시 시도하세요."
     }
 }

@@ -175,5 +175,17 @@
         "title": "Maschine {duration} lang überlastet",
         "details": "in den letzten 24 Std.{count, plural, =0 {} one { · # Aufgabe fehlgeschlagen} other { · # Aufgaben fehlgeschlagen}}",
         "dismiss": "Ausblenden"
+    },
+    "rewind": {
+        "title": "Dein Rewind {year} ist fertig",
+        "body": "Die Geschichte des Jahres deines Teams, in etwa einer Minute.",
+        "dismiss": "Ausblenden",
+        "failed": "Wir konnten dein Rewind nicht öffnen.",
+        "publicTitle": "Rewind öffentlich machen?",
+        "publicBody": "Alle mit dem Link sehen die Geschichte deines Jahres: Stunden, Ausführungen, Coworker und Apps. Das Gedächtnis des Jahres bleibt privat. Du kannst den Link jederzeit deaktivieren.",
+        "publicConfirm": "Öffentlich machen",
+        "cancel": "Abbrechen",
+        "shareFailed": "Der Link konnte nicht aktualisiert werden. Versuche es erneut.",
+        "downloadFailed": "Die Karte konnte nicht erstellt werden. Versuche es erneut."
     }
 }
