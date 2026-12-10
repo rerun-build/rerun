@@ -2,7 +2,6 @@
     "_context": {
         "language.automatic": "Option of the language picker: the app follows the browser's language.",
         "language.automaticHint": "Under the picker when Automatic is selected. {language} is the name of the language the browser asks for, in that language.",
-        "tabs.signIn.label": "Tab of the account dialog listing the ways to sign in (email, Google, phone).",
         "signIn.onlyMethod": "Tooltip on a disabled Disconnect button. {provider} is Google or Apple.",
         "profile.photo": "Field label: the profile photo.",
         "delete.consequences.signIn.title": "Heading of what happens to sign-in once the account is deleted.",
@@ -14,44 +13,12 @@
         "security.sessions.device.desktopOn": "{brand} is the product name, {os} a system (macOS, Windows).",
         "security.passkeyNames": "Default names given to a new passkey, from the device it was made on. Touch ID, Face ID and Windows Hello are Apple and Microsoft feature names.",
         "security.setup.codes.fileHeading": "First line of the downloaded text file. {account} is the person's email address.",
-        "tabs.display.label": "Tab of the account dialog holding how the app looks on this device: theme, chat text size, reduce motion.",
         "display.chatTextSize": "Field label: how big the text of the chat messages is, for this person on this device only.",
         "display.small": "One of three options of the chat text size: smaller text than usual. Keep it one short word.",
         "display.default": "One of three options of the chat text size: the usual text size. Keep it one short word.",
         "display.large": "One of three options of the chat text size: bigger text than usual. Keep it one short word.",
         "display.theme": "Row label of the light/dark/system theme switch.",
-        "display.reduceMotion": "Label of a switch in the Display tab of the account dialog that stops the animations of the app, for this person on this device only."
-    },
-    "title": "Account",
-    "tabs": {
-        "profile": {
-            "label": "Profile",
-            "description": "Your photo and your name, as your teammates see them."
-        },
-        "signIn": {
-            "label": "Sign-in",
-            "description": "The ways you can sign into this account."
-        },
-        "security": {
-            "label": "Security",
-            "description": "Two-step verification, passkeys and where you are signed in."
-        },
-        "language": {
-            "label": "Language",
-            "description": "The language {brand} uses with you."
-        },
-        "display": {
-            "label": "Display",
-            "description": "How {brand} looks on this device."
-        },
-        "desktop": {
-            "label": "Desktop app",
-            "description": "How the Rerun app behaves on this computer."
-        },
-        "delete": {
-            "label": "Delete account",
-            "description": "Close your {brand} account for good."
-        }
+        "display.reduceMotion": "Label of a switch in the Display section of the Preferences settings page that stops the animations of the app, for this person on this device only."
     },
     "language": {
         "field": "Language",

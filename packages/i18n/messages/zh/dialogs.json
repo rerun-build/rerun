@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "API 密钥",
-        "description": "将 Claude Code 或任何 MCP 客户端连接到此工作区。",
         "connectSection": "连接客户端",
         "keysSection": "密钥",
         "docsLink": "API 密钥",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "Webhook",
-        "description": "将运行和审批事件发送到您自己的工具。",
         "adminOnly": "只有管理员可以管理 Webhook",
         "endpointsSection": "端点",
         "emptyTitle": "还没有 Webhook",
@@ -617,7 +615,6 @@
         "confirm": "清空"
     },
     "notifications": {
-        "title": "通知",
         "tabs": {
             "coworkers": "同事",
             "alerts": "提醒",

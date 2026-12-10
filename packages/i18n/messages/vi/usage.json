@@ -1,6 +1,4 @@
 {
-    "title": "Mức sử dụng",
-    "description": "Token, model và chi phí của mọi coworker, theo thời gian thực.",
     "live": "Trực tiếp",
     "truncated": "Chỉ hiển thị các lượt chạy gần nhất trong khoảng thời gian này. Hãy chọn khoảng ngắn hơn để xem tất cả.",
     "lessThan": "<{amount}",

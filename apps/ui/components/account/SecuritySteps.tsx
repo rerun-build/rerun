@@ -14,7 +14,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 const CODE_LENGTH = 6
 
 // The body every step of the Security tab opens on. Its title and its way back are in the dialog's
-// header (useAccountSubPage).
+// header (useSettingsSubPage).
 function Step({ children }: { children: ReactNode }) {
     return (
         <PanelEditorShell>

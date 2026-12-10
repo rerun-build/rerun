@@ -1,0 +1,66 @@
+'use client'
+
+import { useWorkspaceManager } from '@/components/brand/useWorkspaceManager'
+import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
+import type { SettingsEntry } from '@/components/settings/SettingsDialog'
+import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
+import { BarChart3Icon, BellIcon, CreditCardIcon, KeyIcon, ScrollTextIcon, Settings2Icon, ShieldCheck, SunMoonIcon, UserRoundIcon, UsersIcon } from '@/lib/icons'
+import type { SettingsPage } from '@/lib/settings/panels'
+import { useBillingStore } from '@/stores/billing.store'
+import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { BILLING_ENABLED, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
+import { useTranslations } from 'next-intl'
+
+type Entry = SettingsEntry & { id: SettingsPage }
+
+type EntryText = 'general' | 'members' | 'billing' | 'usage' | 'developers' | 'auditLog' | 'profile' | 'security' | 'notifications' | 'preferences'
+
+// The entries follow what the workspace menu used to offer, under the same conditions: an entry the
+// workspace cannot have is left out, one the person may not use is shown greyed with its reason.
+// Brain, the Vault, the AI providers and the Computers stay in the workspace menu: they are what the
+// coworkers work with, not settings.
+export function useSettingsEntries(): Entry[] {
+    const t = useTranslations('layout.settings.entries')
+    const menu = useTranslations('layout.workspaceMenu')
+    const tManaged = useTranslations('managed.paused')
+    const { workspace } = useSession()
+    const workspaceAdmin = useIsWorkspaceAdmin()
+    const features = useWorkspaceFeatures()
+    const manager = useWorkspaceManager()
+    const needsPlan = useNeedsPlanToConnect()
+    const openBilling = useBillingStore(s => s.openBilling)
+
+    const sandbox = workspace?.is_sandbox ?? true
+    const managed = manager !== null
+    const apiEntitled = workspace ? isWorkspaceApiEntitled(workspace) : false
+    const needsPlanReason = manager ? tManaged('reason', { manager: manager.name }) : menu('needsPlan')
+    const adminOnly = (key: 'settings' | 'billing' | 'apiKeys' | 'auditLog') => (workspaceAdmin ? undefined : menu(`adminOnly.${key}`))
+
+    const entry = (id: SettingsPage, scope: SettingsEntry['scope'], icon: SettingsEntry['icon'], key: EntryText, extra?: Pick<SettingsEntry, 'disabledReason' | 'action'>): Entry => ({ id, scope, icon, label: t(`${key}.label`), description: t(`${key}.description`), ...extra })
+
+    // A managed workspace pays its organization, on the page the organization names.
+    const billingUrl = features.billing ? manager?.billingUrl : undefined
+    const billingAction = billingUrl ? () => window.open(billingUrl, '_blank', 'noopener,noreferrer') : BILLING_ENABLED && !managed && !sandbox ? () => openBilling() : null
+
+    const workspaceEntries: (Entry | false)[] = [
+        !sandbox && entry('general', 'workspace', Settings2Icon, 'general', { disabledReason: adminOnly('settings') }),
+        !sandbox && entry('members', 'workspace', UsersIcon, 'members'),
+        !!billingAction && entry('billing', 'workspace', CreditCardIcon, 'billing', { disabledReason: adminOnly('billing'), action: billingAction }),
+        features.usage && entry('usage', 'workspace', BarChart3Icon, 'usage', { disabledReason: needsPlan ? needsPlanReason : undefined }),
+        // A workspace without API access is offered the plan that has it, from the same entry.
+        (features.apiKeys || features.webhooks) &&
+            entry('developers', 'workspace', KeyIcon, 'developers', {
+                disabledReason: adminOnly('apiKeys') ?? (managed && !apiEntitled ? needsPlanReason : undefined),
+                action: apiEntitled ? undefined : () => openBilling(undefined, features.apiKeys ? 'api_keys' : 'webhooks'),
+            }),
+        features.auditLog && entry('audit_log', 'workspace', ScrollTextIcon, 'auditLog', { disabledReason: adminOnly('auditLog') ?? (needsPlan ? needsPlanReason : undefined) }),
+    ]
+
+    return [
+        ...workspaceEntries.filter(item => item !== false),
+        entry('profile', 'account', UserRoundIcon, 'profile'),
+        entry('security', 'account', ShieldCheck, 'security'),
+        entry('notifications', 'account', BellIcon, 'notifications'),
+        entry('preferences', 'account', SunMoonIcon, 'preferences'),
+    ]
+}

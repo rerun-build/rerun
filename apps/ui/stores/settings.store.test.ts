@@ -1,0 +1,71 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+// The notifications store reads the onboarding funnel, whose store pulls in the board and its client.
+vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({ funnel: 'companion' }) } }))
+
+import { useAccountStore } from './account.store'
+import { useNotificationsStore } from './notifications.store'
+import { useSettingsStore } from './settings.store'
+import { useWorkspaceSettingsStore } from './workspace-settings.store'
+
+const INITIAL = useSettingsStore.getState()
+
+beforeEach(() => {
+    useSettingsStore.setState(INITIAL, true)
+    useWorkspaceSettingsStore.setState({ panel: null, focus: null })
+})
+
+const shown = () => {
+    const { open, page, landing } = useSettingsStore.getState()
+    return { open, page, landing }
+}
+
+describe('the openers of the Settings dialog', () => {
+    it('opens the account where each of its former tabs now lives', () => {
+        useAccountStore.getState().openAccount()
+        expect(shown()).toEqual({ open: true, page: 'profile', landing: { section: undefined, signInStart: undefined } })
+        useAccountStore.getState().openAccount('sign-in', 'phone')
+        expect(shown()).toEqual({ open: true, page: 'profile', landing: { section: 'sign-in', signInStart: 'phone' } })
+        useAccountStore.getState().openAccount('delete')
+        expect(shown().landing.section).toBe('danger')
+        useAccountStore.getState().openAccount('security')
+        expect(shown().page).toBe('security')
+        for (const tab of ['language', 'display', 'desktop'] as const) {
+            useAccountStore.getState().openAccount(tab)
+            expect(shown().page).toBe('preferences')
+        }
+    })
+
+    it('opens the notifications on their page, keeping the coworker or the alert asked for', () => {
+        useNotificationsStore.getState().openNotifications('agent-1')
+        expect(shown().page).toBe('notifications')
+        expect(useNotificationsStore.getState().targetAgentId).toBe('agent-1')
+        useNotificationsStore.getState().openAlerts('alert-1')
+        expect(useNotificationsStore.getState().landing).toEqual({ tab: 'alerts', alertId: 'alert-1' })
+    })
+
+    it('counts every request, so one aimed at the page already shown starts it over', () => {
+        useWorkspaceSettingsStore.getState().openWorkspacePanel('api_keys')
+        const first = useSettingsStore.getState().request
+        useWorkspaceSettingsStore.getState().openWorkspacePanel('webhooks')
+        expect(shown()).toEqual({ open: true, page: 'developers', landing: { tab: 'webhooks' } })
+        expect(useSettingsStore.getState().request).toBe(first + 1)
+        useSettingsStore.getState().setPage('usage')
+        expect(useSettingsStore.getState().request).toBe(first + 1)
+    })
+
+    it('turns the workspace panels that became pages into those pages, and leaves the others alone', () => {
+        useWorkspaceSettingsStore.getState().openWorkspacePanel('workspace')
+        expect(shown().page).toBe('general')
+        expect(useWorkspaceSettingsStore.getState().panel).toBeNull()
+        useWorkspaceSettingsStore.getState().openWorkspacePanel('webhooks')
+        expect(shown()).toEqual({ open: true, page: 'developers', landing: { tab: 'webhooks' } })
+        useWorkspaceSettingsStore.getState().setPanel('members')
+        expect(shown().page).toBe('members')
+
+        useSettingsStore.getState().setOpen(false)
+        useWorkspaceSettingsStore.getState().openWorkspacePanel('vault')
+        expect(useWorkspaceSettingsStore.getState().panel).toBe('vault')
+        expect(shown().open).toBe(false)
+    })
+})

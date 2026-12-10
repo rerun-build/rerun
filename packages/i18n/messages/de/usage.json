@@ -1,6 +1,4 @@
 {
-    "title": "Verbrauch",
-    "description": "Tokens, Modelle und Ausgaben jedes Coworkers, live.",
     "live": "Live",
     "truncated": "Nur die neuesten Ausführungen dieses Zeitraums werden angezeigt. Wähle einen kürzeren Zeitraum, um alle zu sehen.",
     "lessThan": "<{amount}",

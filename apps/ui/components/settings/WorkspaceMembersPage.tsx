@@ -14,9 +14,7 @@ import {
 import { grantSpaceAccessAction, listMemberAccessAction, revokeSpaceAccessAction, setSpaceVisibilityAction, type MemberBoxAccess } from '@/app/api/_actions/space-access.actions'
 import type { BoxAccess } from '@/app/api/_auth/access'
 import type { BoxScope } from '@/app/api/_auth/box-scope'
-import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { WorkspaceMembersView, type OpenedMember } from '@/components/dialogs/WorkspaceMembersView'
-import { Dialog } from '@/components/ui/dialog'
 import { useMemberDirectory } from '@/hooks/useMemberProfiles'
 import { syncBoardGrant, syncBoardVisibility } from '@/lib/board/sync-space-access'
 import { useSession, type WorkspaceRole } from '@/supabase/session/SessionProvider'
@@ -26,7 +24,8 @@ import { toast } from 'sonner'
 
 type Result = { ok: true } | { ok: false; error: string }
 
-export function WorkspaceMembersDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+// The Members page of the Settings dialog: who is in the workspace, their role and their Boxes.
+export function WorkspaceMembersPage() {
     const t = useTranslations('dialogs.members')
     const errorText = useErrorText()
     const [members, setMembers] = useState<WorkspaceMember[]>([])
@@ -55,9 +54,9 @@ export function WorkspaceMembersDialog({ open, onOpenChange }: { open: boolean; 
     }, [errorText])
 
     useEffect(() => {
-        if (!open) return
-        refresh()
-    }, [open, refresh])
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- loads the list once as the page opens
+        void refresh()
+    }, [refresh])
 
     const loadAccess = useCallback(async (member: WorkspaceMember) => {
         const result = await listMemberAccessAction(member.userId)
@@ -137,36 +136,26 @@ export function WorkspaceMembersDialog({ open, onOpenChange }: { open: boolean; 
     const label = (member: WorkspaceMember) => member.email ?? t('fallbackLabel')
 
     return (
-        <Dialog
-            open={open}
-            onOpenChange={next => {
-                if (!next) setOpened(null)
-                onOpenChange(next)
-            }}
-        >
-            <PanelDialogContent className="sm:h-[min(40rem,88dvh)] sm:max-w-lg">
-                <WorkspaceMembersView
-                    loading={loading}
-                    members={members}
-                    invites={invites}
-                    currentUserId={currentUserId}
-                    currentRole={currentRole}
-                    maxSeats={workspace?.max_seats ?? null}
-                    inviteLink={inviteLink}
-                    busy={busy}
-                    profileOf={profileOf}
-                    onInvite={invite}
-                    onRoleChange={(member, role) => run(() => setMemberRoleAction(member.userId, role), role === 'admin' ? t('nowAdmin', { name: label(member) }) : t('nowMember', { name: label(member) }))}
-                    onRemove={member => run(() => removeMemberAction(member.userId), t('removed', { name: label(member) }))}
-                    onRevoke={inv => run(() => revokeInvitationAction(inv.id))}
-                    opened={opened}
-                    onOpenMember={openMember}
-                    onCloseMember={() => setOpened(null)}
-                    onScopeChange={changeScope}
-                    onBoxLevelChange={changeLevel}
-                    onRestrictBox={restrictBox}
-                />
-            </PanelDialogContent>
-        </Dialog>
+        <WorkspaceMembersView
+            loading={loading}
+            members={members}
+            invites={invites}
+            currentUserId={currentUserId}
+            currentRole={currentRole}
+            maxSeats={workspace?.max_seats ?? null}
+            inviteLink={inviteLink}
+            busy={busy}
+            profileOf={profileOf}
+            onInvite={invite}
+            onRoleChange={(member, role) => run(() => setMemberRoleAction(member.userId, role), role === 'admin' ? t('nowAdmin', { name: label(member) }) : t('nowMember', { name: label(member) }))}
+            onRemove={member => run(() => removeMemberAction(member.userId), t('removed', { name: label(member) }))}
+            onRevoke={inv => run(() => revokeInvitationAction(inv.id))}
+            opened={opened}
+            onOpenMember={openMember}
+            onCloseMember={() => setOpened(null)}
+            onScopeChange={changeScope}
+            onBoxLevelChange={changeLevel}
+            onRestrictBox={restrictBox}
+        />
     )
 }

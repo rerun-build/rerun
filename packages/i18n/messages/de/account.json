@@ -1,35 +1,4 @@
 {
-    "title": "Konto",
-    "tabs": {
-        "profile": {
-            "label": "Profil",
-            "description": "Dein Foto und dein Name, so wie dein Team sie sieht."
-        },
-        "signIn": {
-            "label": "Anmeldung",
-            "description": "Wie du dich bei diesem Konto anmelden kannst."
-        },
-        "security": {
-            "label": "Sicherheit",
-            "description": "Bestätigung in zwei Schritten, Passkeys und wo du angemeldet bist."
-        },
-        "language": {
-            "label": "Sprache",
-            "description": "Die Sprache, in der {brand} mit dir spricht."
-        },
-        "display": {
-            "label": "Anzeige",
-            "description": "Wie {brand} auf diesem Gerät aussieht."
-        },
-        "desktop": {
-            "label": "Desktop-App",
-            "description": "Wie sich die Rerun-App auf diesem Computer verhält."
-        },
-        "delete": {
-            "label": "Konto löschen",
-            "description": "Schließe dein {brand}-Konto endgültig."
-        }
-    },
     "language": {
         "field": "Sprache",
         "automatic": "Automatisch",

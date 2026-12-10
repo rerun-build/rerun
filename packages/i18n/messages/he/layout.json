@@ -1,7 +1,5 @@
 {
     "loading": "טוען...",
-    "theme": "ערכת נושא",
-    "language": "שפה",
     "signIn": "התחברות",
     "purchaseCancelled": "הרכישה בוטלה",
     "help": {
@@ -98,8 +96,7 @@
             "settings": "רק מנהל יכול לשנות את הגדרות סביבת העבודה",
             "servers": "רק מנהל יכול לנהל שרתים",
             "billing": "רק מנהל יכול לנהל את החיוב",
-            "auditLog": "רק מנהל יכול לקרוא את יומן הביקורת",
-            "webhooks": "רק מנהל יכול לנהל וובהוקים"
+            "auditLog": "רק מנהל יכול לקרוא את יומן הביקורת"
         },
         "needsPlan": "זמין כשתקופת הניסיון החינמית שלך מתחילה",
         "apiKeys": "מפתחות API ו-MCP",
@@ -111,10 +108,7 @@
         "vault": "Vault",
         "vaultSignedOut": "אפליקציה ב-Vault מנותקת",
         "computers": "מחשבים",
-        "usage": "שימוש",
-        "auditLog": "יומן ביקורת",
         "servers": "שרתים",
-        "billing": "חיוב",
         "inviteFriends": "להזמין חברים",
         "freeMonth": "חודש חינם",
         "newWorkspace": "סביבת עבודה חדשה",
@@ -127,7 +121,6 @@
         "publicProfile": "פרופיל ציבורי",
         "admin": "ניהול",
         "adminPanel": "לוח ניהול",
-        "notifications": "התראות",
         "account": "חשבון",
         "signOut": "להתנתק",
         "webhooks": "וובהוקים"
@@ -309,5 +302,62 @@
         "readGuide": "קריאת המדריך",
         "empty": "עדיין אין סרטונים.",
         "loadFailed": "לא ניתן לטעון את האקדמיה."
+    },
+    "settings": {
+        "title": "הגדרות",
+        "description": "סביבת העבודה והחשבון שלך, במקום אחד.",
+        "scopes": {
+            "workspace": "סביבת העבודה",
+            "account": "החשבון שלי"
+        },
+        "entries": {
+            "general": {
+                "label": "כללי",
+                "description": "שם, לוגו, שפה ואזור זמן."
+            },
+            "members": {
+                "label": "חברים",
+                "description": "מי נמצא בסביבת העבודה, ומה התפקיד שלו."
+            },
+            "billing": {
+                "label": "חיוב",
+                "description": "תוכנית, קרדיט וחשבוניות."
+            },
+            "usage": {
+                "label": "שימוש",
+                "description": "כמה העמיתים הוציאו, יום אחרי יום."
+            },
+            "developers": {
+                "label": "API ו-MCP",
+                "description": "מפתחות API, MCP ו-Webhooks."
+            },
+            "auditLog": {
+                "label": "יומן ביקורת",
+                "description": "מי שינה מה, ומתי."
+            },
+            "profile": {
+                "label": "פרופיל",
+                "description": "התמונה והשם שלך ואיך אתה מתחבר."
+            },
+            "security": {
+                "label": "אבטחה",
+                "description": "אימות דו-שלבי, מפתחות גישה והתחברויות פעילות."
+            },
+            "notifications": {
+                "label": "התראות",
+                "description": "מה מגיע אליך, ולאן."
+            },
+            "preferences": {
+                "label": "העדפות",
+                "description": "שפה, ערכת נושא וגודל טקסט."
+            }
+        },
+        "signOut": "להתנתק",
+        "dangerZone": "אזור מסוכן",
+        "sections": {
+            "signIn": "התחברות",
+            "display": "תצוגה",
+            "desktop": "אפליקציית מחשב"
+        }
     }
 }

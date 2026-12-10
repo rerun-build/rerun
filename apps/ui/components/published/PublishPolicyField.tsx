@@ -17,6 +17,8 @@ const POLICY_ORDER: readonly PublishPolicy[] = ['people', 'anyone', 'never']
 export function usePublishPolicyDraft(enabled: boolean) {
     const [settings, setSettings] = useState<PublishSettings | null>(null)
     const [draft, setDraft] = useState<PublishPolicy | null>(null)
+    // Read again after a save, so what counts as changed is what the server now keeps.
+    const [version, setVersion] = useState(0)
 
     useEffect(() => {
         if (!enabled) return
@@ -29,9 +31,9 @@ export function usePublishPolicyDraft(enabled: boolean) {
         return () => {
             cancelled = true
         }
-    }, [enabled])
+    }, [enabled, version])
 
-    return { settings, draft, setDraft, changed: !!settings && !!draft && draft !== settings.policy }
+    return { settings, draft, setDraft, changed: !!settings && !!draft && draft !== settings.policy, reload: () => setVersion(current => current + 1) }
 }
 
 export function PublishPolicyField({ value, onChange, publicLinks, workspaceName }: { value: PublishPolicy | null; onChange: (policy: PublishPolicy) => void; publicLinks: number; workspaceName: string }) {

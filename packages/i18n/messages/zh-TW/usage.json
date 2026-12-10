@@ -1,6 +1,4 @@
 {
-    "title": "用量",
-    "description": "每位同事的 token、模型與花費，即時呈現。",
     "live": "即時",
     "truncated": "僅顯示此期間最近的執行。選擇較短的期間即可查看全部。",
     "lessThan": "<{amount}",

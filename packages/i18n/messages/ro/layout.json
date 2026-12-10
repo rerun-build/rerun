@@ -1,7 +1,5 @@
 {
     "loading": "Se încarcă...",
-    "theme": "Temă",
-    "language": "Limbă",
     "signIn": "Conectați-vă",
     "purchaseCancelled": "Achiziție anulată",
     "help": {
@@ -98,8 +96,7 @@
             "settings": "Doar un administrator poate modifica setările spațiului de lucru",
             "servers": "Doar un administrator poate gestiona serverele",
             "billing": "Doar un administrator poate gestiona facturarea",
-            "auditLog": "Doar un administrator poate citi jurnalul de audit",
-            "webhooks": "Doar un administrator poate gestiona webhook-urile"
+            "auditLog": "Doar un administrator poate citi jurnalul de audit"
         },
         "needsPlan": "Disponibil după începerea probei gratuite",
         "apiKeys": "Chei API și MCP",
@@ -111,10 +108,7 @@
         "vault": "Vault",
         "vaultSignedOut": "O aplicație din Vault este deconectată",
         "computers": "Calculatoare",
-        "usage": "Consum",
-        "auditLog": "Jurnal de audit",
         "servers": "Servere",
-        "billing": "Facturare",
         "inviteFriends": "Invitați prieteni",
         "freeMonth": "O lună gratuită",
         "newWorkspace": "Spațiu de lucru nou",
@@ -127,7 +121,6 @@
         "publicProfile": "Profil public",
         "admin": "Administrare",
         "adminPanel": "Panou de administrare",
-        "notifications": "Notificări",
         "account": "Cont",
         "signOut": "Deconectați-vă",
         "webhooks": "Webhook-uri"
@@ -309,5 +302,62 @@
         "readGuide": "Citește ghidul",
         "empty": "Încă nu există videoclipuri.",
         "loadFailed": "Academy nu a putut fi încărcată."
+    },
+    "settings": {
+        "title": "Setări",
+        "description": "Spațiul dumneavoastră de lucru și contul, într-un singur loc.",
+        "scopes": {
+            "workspace": "Spațiu de lucru",
+            "account": "Contul meu"
+        },
+        "entries": {
+            "general": {
+                "label": "General",
+                "description": "Nume, logo, limbă și fus orar."
+            },
+            "members": {
+                "label": "Membri",
+                "description": "Cine este în spațiul de lucru și ce rol are."
+            },
+            "billing": {
+                "label": "Facturare",
+                "description": "Plan, credit și facturi."
+            },
+            "usage": {
+                "label": "Consum",
+                "description": "Ce au cheltuit coworkerii, zi de zi."
+            },
+            "developers": {
+                "label": "API și MCP",
+                "description": "Chei API, MCP și webhook-uri."
+            },
+            "auditLog": {
+                "label": "Jurnal de audit",
+                "description": "Cine ce a schimbat și când."
+            },
+            "profile": {
+                "label": "Profil",
+                "description": "Fotografia, numele și modul dumneavoastră de conectare."
+            },
+            "security": {
+                "label": "Securitate",
+                "description": "Verificare în doi pași, chei de acces și sesiuni."
+            },
+            "notifications": {
+                "label": "Notificări",
+                "description": "Ce vă ajunge și unde."
+            },
+            "preferences": {
+                "label": "Preferințe",
+                "description": "Limbă, temă și dimensiunea textului."
+            }
+        },
+        "signOut": "Deconectați-vă",
+        "dangerZone": "Zonă periculoasă",
+        "sections": {
+            "signIn": "Conectare",
+            "display": "Afișare",
+            "desktop": "Aplicația desktop"
+        }
     }
 }

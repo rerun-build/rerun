@@ -1,7 +1,5 @@
 {
     "loading": "Đang tải...",
-    "theme": "Giao diện",
-    "language": "Ngôn ngữ",
     "signIn": "Đăng nhập",
     "purchaseCancelled": "Đã hủy giao dịch mua",
     "help": {
@@ -95,7 +93,6 @@
         },
         "adminOnly": {
             "apiKeys": "Chỉ quản trị viên mới quản lý được API key",
-            "webhooks": "Chỉ quản trị viên mới quản lý được webhook",
             "settings": "Chỉ quản trị viên mới đổi được cài đặt workspace",
             "servers": "Chỉ quản trị viên mới quản lý được máy chủ",
             "billing": "Chỉ quản trị viên mới quản lý được thanh toán",
@@ -112,10 +109,7 @@
         "vault": "Vault",
         "vaultSignedOut": "Một ứng dụng trong Vault đã bị đăng xuất",
         "computers": "Máy tính",
-        "usage": "Mức sử dụng",
-        "auditLog": "Nhật ký kiểm tra",
         "servers": "Máy chủ",
-        "billing": "Thanh toán",
         "inviteFriends": "Mời bạn bè",
         "freeMonth": "Tháng miễn phí",
         "newWorkspace": "Workspace mới",
@@ -128,7 +122,6 @@
         "publicProfile": "Hồ sơ công khai",
         "admin": "Quản trị",
         "adminPanel": "Bảng quản trị",
-        "notifications": "Thông báo",
         "account": "Tài khoản",
         "signOut": "Đăng xuất"
     },
@@ -309,5 +302,62 @@
         "readGuide": "Đọc hướng dẫn",
         "empty": "Chưa có video nào.",
         "loadFailed": "Không tải được Academy."
+    },
+    "settings": {
+        "title": "Cài đặt",
+        "description": "Workspace và tài khoản của bạn, ở cùng một nơi.",
+        "scopes": {
+            "workspace": "Workspace",
+            "account": "Tài khoản của tôi"
+        },
+        "entries": {
+            "general": {
+                "label": "Chung",
+                "description": "Tên, logo, ngôn ngữ và múi giờ."
+            },
+            "members": {
+                "label": "Thành viên",
+                "description": "Ai đang ở trong workspace và vai trò của họ."
+            },
+            "billing": {
+                "label": "Thanh toán",
+                "description": "Gói, credit và hóa đơn."
+            },
+            "usage": {
+                "label": "Mức sử dụng",
+                "description": "Các coworker đã tiêu bao nhiêu, theo từng ngày."
+            },
+            "developers": {
+                "label": "API & MCP",
+                "description": "API key, MCP và webhook."
+            },
+            "auditLog": {
+                "label": "Nhật ký kiểm tra",
+                "description": "Ai đã thay đổi gì và khi nào."
+            },
+            "profile": {
+                "label": "Hồ sơ",
+                "description": "Ảnh, tên và cách bạn đăng nhập."
+            },
+            "security": {
+                "label": "Bảo mật",
+                "description": "Xác minh hai bước, passkey và phiên đăng nhập."
+            },
+            "notifications": {
+                "label": "Thông báo",
+                "description": "Bạn nhận được gì và ở đâu."
+            },
+            "preferences": {
+                "label": "Tùy chọn",
+                "description": "Ngôn ngữ, giao diện và cỡ chữ."
+            }
+        },
+        "signOut": "Đăng xuất",
+        "dangerZone": "Vùng nguy hiểm",
+        "sections": {
+            "signIn": "Đăng nhập",
+            "display": "Hiển thị",
+            "desktop": "Ứng dụng máy tính"
+        }
     }
 }

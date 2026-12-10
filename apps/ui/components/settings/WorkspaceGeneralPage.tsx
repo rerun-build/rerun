@@ -1,6 +1,5 @@
 'use client'
 
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
@@ -11,7 +10,7 @@ import { PublishPolicyField, usePublishPolicyDraft } from '@/components/publishe
 import { TimezoneCombobox } from '@/components/agent/TimezoneCombobox'
 import { DeleteWorkspaceField } from '@/components/settings/DeleteWorkspaceField'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
+import { DialogFooter } from '@/components/ui/dialog'
 import { Field } from '@/components/ui/field'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Form, FormControl, FormField, FormItem, FormMessage } from '@/components/ui/form'
@@ -19,17 +18,17 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { BLOB_ILLUSTRATIONS, getBlobByFile } from '@/lib/blobs/catalog'
-import { CheckIcon, GlobeIcon, Loader2Icon, UploadIcon, Settings2Icon } from '@/lib/icons'
+import { CheckIcon, GlobeIcon, Loader2Icon, UploadIcon } from '@/lib/icons'
 import { WORKSPACE_NAME_MAX } from '@/lib/naming/workspace-name'
 import { cn } from '@/lib/utils'
 import { LOGO_ACCEPT, logoLinkImageUrl, NO_LOGO_FOUND, readLogoLink, type LogoLink } from '@/lib/workspace/logo-input'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
 import { DEFAULT_LOCALE, isStableLocale, localeNativeName, stableLocales, type Locale } from '@rerun/i18n'
-import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
+import { toast } from 'sonner'
 
 type FormValues = { name: string }
 
@@ -39,11 +38,13 @@ type LogoDraft = { kind: 'current' } | { kind: 'blob'; file: string } | { kind: 
 
 const VISIBLE_ILLUSTRATIONS = 10
 
-export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }: { open: boolean; onOpenChange: (open: boolean) => void; fallbackIconUrl?: string }) {
+// The General page of the Settings dialog: the workspace's name, logo, coworkers' language and time
+// zone, its public links and, last, deleting it. Saving keeps the page open.
+export function WorkspaceGeneralPage({ fallbackIconUrl, onClose }: { fallbackIconUrl?: string; onClose: () => void }) {
     const t = useTranslations('workspace.settings')
     const { workspace, refreshWorkspace } = useSession()
     const isAdmin = useIsWorkspaceAdmin()
-    const policy = usePublishPolicyDraft(open && !!workspace && !workspace.is_sandbox)
+    const policy = usePublishPolicyDraft(!!workspace && !workspace.is_sandbox)
     if (!workspace) return null
 
     const save = async (formData: FormData): Promise<ActionResult> => {
@@ -52,9 +53,10 @@ export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }:
         if (policy.changed && policy.draft) {
             const saved = await updatePublishPolicyAction(policy.draft)
             if (!saved.ok) return saved
+            policy.reload()
         }
         await refreshWorkspace()
-        onOpenChange(false)
+        toast.success(t('saved'))
         return result
     }
 
@@ -62,20 +64,14 @@ export function WorkspaceSettingsDialog({ open, onOpenChange, fallbackIconUrl }:
     const extra = (
         <>
             {policyField}
-            {!workspace.is_sandbox && <DeleteWorkspaceField workspaceName={workspace.name} onOpenBilling={() => onOpenChange(false)} />}
+            {!workspace.is_sandbox && <DeleteWorkspaceField workspaceName={workspace.name} onOpenBilling={onClose} />}
         </>
     )
 
-    return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="flex flex-col gap-0 overflow-hidden p-0 sm:max-w-lg">
-                {open && <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={() => onOpenChange(false)} extra={extra} showLanguage disabledReason={isAdmin ? undefined : t('adminOnly')} />}
-            </DialogContent>
-        </Dialog>
-    )
+    return <WorkspaceSettingsForm workspace={workspace} fallbackIconUrl={fallbackIconUrl} onSave={save} onCancel={onClose} extra={extra} showLanguage disabledReason={isAdmin ? undefined : t('adminOnly')} />
 }
 
-export function WorkspaceSettingsForm({
+function WorkspaceSettingsForm({
     workspace,
     fallbackIconUrl,
     onSave,
@@ -150,7 +146,12 @@ export function WorkspaceSettingsForm({
         if (showLanguage && timezone) formData.set('timezone', timezone)
 
         const result = await onSave(formData)
-        if (result.ok) return
+        // The page stays open: the logo just saved is now the current one, never sent again.
+        if (result.ok) {
+            setLogo({ kind: 'current' })
+            setLinkInput('')
+            return
+        }
         // The favicon service answers an unknown domain with a placeholder globe the browser shows
         // happily, so only the server can tell the link found nothing.
         if (logo.kind === 'link' && result.error === NO_LOGO_FOUND) setBrokenSrc(logoSrc)
@@ -160,9 +161,7 @@ export function WorkspaceSettingsForm({
     return (
         <Form {...form}>
             <form onSubmit={onSubmit} className="flex max-h-full min-h-0 flex-1 flex-col">
-                <DialogHeaderBar icon={Settings2Icon} title={t('title')} description={t('description')} />
-
-                <ScrollFade className="min-h-0 flex-1 p-4">
+                <div className="p-4">
                     <div className="space-y-6">
                         <div className="flex items-end gap-4">
                             <FileDropzone onFiles={files => upload(files[0])} accept={LOGO_ACCEPT} overlayLabel="" className="shrink-0">
@@ -212,9 +211,10 @@ export function WorkspaceSettingsForm({
 
                         {form.formState.errors.root && <p className="text-sm text-destructive">{form.formState.errors.root.message}</p>}
                     </div>
-                </ScrollFade>
+                </div>
 
-                <DialogFooter className="m-0 shrink-0">
+                {/* The Settings dialog scrolls the whole page: the buttons stay at the bottom of it. */}
+                <DialogFooter className="sticky bottom-0 m-0 shrink-0 bg-background">
                     <Button type="button" variant="outline" onClick={onCancel}>
                         {tCommon('cancel')}
                     </Button>

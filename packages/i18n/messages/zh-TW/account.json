@@ -1,35 +1,4 @@
 {
-    "title": "帳號",
-    "tabs": {
-        "profile": {
-            "label": "個人資料",
-            "description": "您的照片與名稱，也就是團隊成員看到的樣子。"
-        },
-        "signIn": {
-            "label": "登入方式",
-            "description": "您可用來登入此帳號的方式。"
-        },
-        "security": {
-            "label": "安全性",
-            "description": "兩步驟驗證、密碼金鑰，以及您目前在哪裡登入。"
-        },
-        "language": {
-            "label": "語言",
-            "description": "{brand} 與您溝通時使用的語言。"
-        },
-        "display": {
-            "label": "顯示",
-            "description": "{brand} 在此裝置上的外觀。"
-        },
-        "desktop": {
-            "label": "桌面應用程式",
-            "description": "Rerun 應用程式在這台電腦上的運作方式。"
-        },
-        "delete": {
-            "label": "刪除帳號",
-            "description": "永久關閉您的 {brand} 帳號。"
-        }
-    },
     "language": {
         "field": "語言",
         "automatic": "自動",

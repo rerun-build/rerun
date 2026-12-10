@@ -54,7 +54,7 @@ function Kpi({ label, value, detail }: { label: string; value: ReactNode; detail
 export function KpiRow({ totals, previous, format }: { totals: Totals; previous: Totals; format: UsageFormat }) {
     const t = useTranslations('usage.kpi')
     return (
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 @2xl:grid-cols-4">
             <Kpi label={t('runs')} value={format.count(totals.runs)} detail={<Delta now={totals.runs} before={previous.runs} />} />
             <Kpi label={t('tokens')} value={t('inOut', { input: format.tokens(totals.input), output: format.tokens(totals.output) })} detail={t('tokensDetail')} />
             <Kpi label={t('notPriced')} value={format.count(totals.unpriced)} detail={t('notPricedDetail')} />
@@ -158,8 +158,8 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                 </InputGroup>
             }
         >
-            <div className="min-w-0 overflow-hidden rounded-xl ring-1 ring-border">
-                <div className={cn('hidden gap-3 border-b bg-muted/40 px-3 py-2 text-[11px] font-medium text-muted-foreground md:grid', GRID)}>
+            <div className="@container min-w-0 overflow-hidden rounded-xl ring-1 ring-border">
+                <div className={cn('hidden gap-3 border-b bg-muted/40 px-3 py-2 text-[11px] font-medium text-muted-foreground @2xl:grid', GRID)}>
                     <SortHead label={t('when')} sortKey="when" sort={sort} onSort={onSort} />
                     <span>{t('coworker')}</span>
                     <span>{t('startedBy')}</span>
@@ -180,7 +180,7 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                         const model = labels.model(row.modelKey, row.provider)
                         return (
                             <li key={row.id} className={cn('px-3 py-2 text-sm', row.running && 'bg-success/5')}>
-                                <div className={cn('hidden items-center gap-3 md:grid', GRID)}>
+                                <div className={cn('hidden items-center gap-3 @2xl:grid', GRID)}>
                                     <span className="text-xs text-muted-foreground tabular-nums">{when(row)}</span>
                                     <span className="flex min-w-0 items-center gap-2">
                                         {labels.coworkerFace(row.coworkerId, 22)}
@@ -195,7 +195,7 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                                     <span className="text-end text-xs tabular-nums">{format.tokens(row.outputTokens)}</span>
                                     <RunCost row={row} className="justify-self-end text-xs" />
                                 </div>
-                                <div className="flex items-start gap-2.5 md:hidden">
+                                <div className="flex items-start gap-2.5 @2xl:hidden">
                                     {labels.coworkerFace(row.coworkerId, 28)}
                                     <div className="min-w-0 flex-1">
                                         <div className="flex items-center justify-between gap-2">

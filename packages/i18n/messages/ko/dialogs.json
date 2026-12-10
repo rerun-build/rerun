@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "API 키",
-        "description": "Claude Code나 MCP 클라이언트를 이 워크스페이스에 연결하세요.",
         "connectSection": "클라이언트 연결",
         "keysSection": "키",
         "docsLink": "API 키",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "웹훅",
-        "description": "실행과 승인 이벤트를 내 도구로 보내세요.",
         "adminOnly": "관리자만 웹훅을 관리할 수 있어요",
         "endpointsSection": "엔드포인트",
         "emptyTitle": "아직 웹훅이 없어요",
@@ -617,7 +615,6 @@
         "confirm": "비우기"
     },
     "notifications": {
-        "title": "알림",
         "tabs": {
             "coworkers": "동료",
             "alerts": "알림 규칙",

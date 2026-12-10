@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "מפתחות API",
-        "description": "לחבר את Claude Code או כל לקוח MCP לסביבת העבודה הזו.",
         "connectSection": "לחבר לקוח",
         "keysSection": "מפתחות",
         "docsLink": "מפתחות API",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "וובהוקים",
-        "description": "לשלוח אירועי הרצה ואישור לכלים שלך.",
         "adminOnly": "רק מנהל יכול לנהל וובהוקים",
         "endpointsSection": "נקודות קצה",
         "emptyTitle": "עדיין אין וובהוק",
@@ -617,7 +615,6 @@
         "confirm": "לרוקן"
     },
     "notifications": {
-        "title": "התראות",
         "tabs": {
             "coworkers": "עמיתים",
             "alerts": "התרעות",

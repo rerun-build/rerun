@@ -1,35 +1,4 @@
 {
-    "title": "账号",
-    "tabs": {
-        "profile": {
-            "label": "个人资料",
-            "description": "您的照片和姓名，即队友看到的样子。"
-        },
-        "signIn": {
-            "label": "登录方式",
-            "description": "您可以用来登录此账号的方式。"
-        },
-        "security": {
-            "label": "安全",
-            "description": "两步验证、通行密钥，以及您在哪些地方已登录。"
-        },
-        "language": {
-            "label": "语言",
-            "description": "{brand} 与您交流时使用的语言。"
-        },
-        "display": {
-            "label": "显示",
-            "description": "{brand} 在此设备上的外观。"
-        },
-        "desktop": {
-            "label": "桌面应用",
-            "description": "Rerun 应用在这台电脑上的行为。"
-        },
-        "delete": {
-            "label": "删除账号",
-            "description": "永久关闭您的 {brand} 账号。"
-        }
-    },
     "language": {
         "field": "语言",
         "automatic": "自动",

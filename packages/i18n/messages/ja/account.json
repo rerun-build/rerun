@@ -1,35 +1,4 @@
 {
-    "title": "アカウント",
-    "tabs": {
-        "profile": {
-            "label": "プロフィール",
-            "description": "チームメンバーに表示される写真と名前です。"
-        },
-        "signIn": {
-            "label": "サインイン",
-            "description": "このアカウントにサインインする方法です。"
-        },
-        "security": {
-            "label": "セキュリティ",
-            "description": "2段階認証、パスキー、サインイン中の場所。"
-        },
-        "language": {
-            "label": "言語",
-            "description": "{brand}で使用する言語です。"
-        },
-        "display": {
-            "label": "表示",
-            "description": "このデバイスでの{brand}の表示です。"
-        },
-        "desktop": {
-            "label": "デスクトップアプリ",
-            "description": "このコンピューターでのRerunアプリの動作です。"
-        },
-        "delete": {
-            "label": "アカウントを削除",
-            "description": "{brand}アカウントを完全に削除します。"
-        }
-    },
     "language": {
         "field": "言語",
         "automatic": "自動",

@@ -1,7 +1,5 @@
 {
     "loading": "불러오는 중…",
-    "theme": "테마",
-    "language": "언어",
     "signIn": "로그인",
     "purchaseCancelled": "구매가 취소되었어요",
     "help": {
@@ -98,8 +96,7 @@
             "settings": "관리자만 워크스페이스 설정을 바꿀 수 있어요",
             "servers": "관리자만 서버를 관리할 수 있어요",
             "billing": "관리자만 결제를 관리할 수 있어요",
-            "auditLog": "관리자만 감사 로그를 볼 수 있어요",
-            "webhooks": "관리자만 웹훅을 관리할 수 있어요"
+            "auditLog": "관리자만 감사 로그를 볼 수 있어요"
         },
         "needsPlan": "무료 체험을 시작하면 사용할 수 있어요",
         "apiKeys": "API 키 및 MCP",
@@ -111,10 +108,7 @@
         "vault": "Vault",
         "vaultSignedOut": "Vault의 앱 하나가 로그아웃되었어요",
         "computers": "컴퓨터",
-        "usage": "사용량",
-        "auditLog": "감사 로그",
         "servers": "서버",
-        "billing": "결제",
         "inviteFriends": "친구 초대",
         "freeMonth": "무료 1개월",
         "newWorkspace": "새 워크스페이스",
@@ -127,7 +121,6 @@
         "publicProfile": "공개 프로필",
         "admin": "관리자",
         "adminPanel": "관리자 패널",
-        "notifications": "알림",
         "account": "계정",
         "signOut": "로그아웃",
         "webhooks": "웹훅"
@@ -309,5 +302,62 @@
         "readGuide": "가이드 읽기",
         "empty": "아직 동영상이 없습니다.",
         "loadFailed": "Academy를 불러오지 못했습니다."
+    },
+    "settings": {
+        "title": "설정",
+        "description": "워크스페이스와 내 계정을 한곳에서 관리해요.",
+        "scopes": {
+            "workspace": "워크스페이스",
+            "account": "내 계정"
+        },
+        "entries": {
+            "general": {
+                "label": "일반",
+                "description": "이름, 로고, 언어, 시간대예요."
+            },
+            "members": {
+                "label": "멤버",
+                "description": "워크스페이스에 누가 있고 어떤 역할인지예요."
+            },
+            "billing": {
+                "label": "결제",
+                "description": "요금제, 크레딧, 청구서예요."
+            },
+            "usage": {
+                "label": "사용량",
+                "description": "동료가 하루하루 쓴 내역이에요."
+            },
+            "developers": {
+                "label": "API 및 MCP",
+                "description": "API 키, MCP, 웹훅이에요."
+            },
+            "auditLog": {
+                "label": "감사 로그",
+                "description": "누가 무엇을 언제 바꿨는지예요."
+            },
+            "profile": {
+                "label": "프로필",
+                "description": "사진, 이름, 로그인 방법이에요."
+            },
+            "security": {
+                "label": "보안",
+                "description": "2단계 인증, 패스키, 세션이에요."
+            },
+            "notifications": {
+                "label": "알림",
+                "description": "어떤 알림을 어디로 받을지예요."
+            },
+            "preferences": {
+                "label": "환경설정",
+                "description": "언어, 테마, 글자 크기예요."
+            }
+        },
+        "signOut": "로그아웃",
+        "dangerZone": "위험 구역",
+        "sections": {
+            "signIn": "로그인",
+            "display": "화면 표시",
+            "desktop": "데스크톱 앱"
+        }
     }
 }

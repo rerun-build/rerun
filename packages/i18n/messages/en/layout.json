@@ -1,7 +1,5 @@
 {
     "_context": {
-        "theme": "Row of the workspace menu holding the light/dark/system theme switch.",
-        "language": "Row of the workspace menu opening the list of languages the app can speak.",
         "signIn": "Button for an anonymous visitor to sign in.",
         "mobileApp.appStore": "Button opening the app's page on Apple's store: the store's own name, usually left as is.",
         "mobileApp.playStore": "Button opening the app's page on Google's store: the store's own name, usually left as is.",
@@ -51,11 +49,10 @@
         "controlCenter.hit.conversation": "Beside a conversation found by its title. {agent} is the coworker's name, {when} how long ago (\"2d ago\").",
         "machineRecap.summary": "One-line reminder at the top of the app: the machine of the workspace was saturated this long in total over the last 24 hours, then how many tasks of the coworkers failed meanwhile (nothing when none). {duration} is a duration such as \"7h 26m\". <strong> is the bold part, <extra> the part hidden on a narrow screen.",
         "machineRecap.action": "Button for an admin: opens billing on the next machine size. {size} is the name of that size (Medium, Large).",
-        "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away."
+        "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away.",
+        "settings.scopes.account": "Group of the settings dialog that holds the personal settings of the signed-in person, as opposed to the workspace."
     },
     "loading": "Loading...",
-    "theme": "Theme",
-    "language": "Language",
     "signIn": "Sign in",
     "purchaseCancelled": "Purchase cancelled",
     "help": {
@@ -149,7 +146,6 @@
         },
         "adminOnly": {
             "apiKeys": "Only an admin can manage API keys",
-            "webhooks": "Only an admin can manage webhooks",
             "settings": "Only an admin can change the workspace settings",
             "servers": "Only an admin can manage servers",
             "billing": "Only an admin can manage billing",
@@ -166,10 +162,7 @@
         "vault": "Vault",
         "vaultSignedOut": "An app of the Vault is signed out",
         "computers": "Computers",
-        "usage": "Usage",
-        "auditLog": "Audit log",
         "servers": "Servers",
-        "billing": "Billing",
         "inviteFriends": "Invite friends",
         "freeMonth": "Free month",
         "newWorkspace": "New workspace",
@@ -182,7 +175,6 @@
         "publicProfile": "Public profile",
         "admin": "Admin",
         "adminPanel": "Admin panel",
-        "notifications": "Notifications",
         "account": "Account",
         "signOut": "Sign out"
     },
@@ -363,5 +355,62 @@
         "readGuide": "Read the guide",
         "empty": "No videos yet.",
         "loadFailed": "Couldn't load the Academy."
+    },
+    "settings": {
+        "title": "Settings",
+        "description": "Your workspace and your account, in one place.",
+        "scopes": {
+            "workspace": "Workspace",
+            "account": "My account"
+        },
+        "entries": {
+            "general": {
+                "label": "General",
+                "description": "Name, logo, language and time zone."
+            },
+            "members": {
+                "label": "Members",
+                "description": "Who is in the workspace, and their role."
+            },
+            "billing": {
+                "label": "Billing",
+                "description": "Plan, credit and invoices."
+            },
+            "usage": {
+                "label": "Usage",
+                "description": "What the coworkers spent, day by day."
+            },
+            "developers": {
+                "label": "API & MCP",
+                "description": "API keys, MCP and webhooks."
+            },
+            "auditLog": {
+                "label": "Audit log",
+                "description": "Who changed what, and when."
+            },
+            "profile": {
+                "label": "Profile",
+                "description": "Your photo, your name and how you sign in."
+            },
+            "security": {
+                "label": "Security",
+                "description": "Two-step verification, passkeys and sessions."
+            },
+            "notifications": {
+                "label": "Notifications",
+                "description": "What reaches you, and where."
+            },
+            "preferences": {
+                "label": "Preferences",
+                "description": "Language, theme and text size."
+            }
+        },
+        "signOut": "Sign out",
+        "dangerZone": "Danger zone",
+        "sections": {
+            "signIn": "Sign-in",
+            "display": "Display",
+            "desktop": "Desktop app"
+        }
     }
 }

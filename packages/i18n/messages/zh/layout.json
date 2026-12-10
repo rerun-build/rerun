@@ -1,7 +1,5 @@
 {
     "loading": "加载中...",
-    "theme": "主题",
-    "language": "语言",
     "signIn": "登录",
     "purchaseCancelled": "购买已取消",
     "help": {
@@ -98,8 +96,7 @@
             "settings": "只有管理员可以更改工作区设置",
             "servers": "只有管理员可以管理服务器",
             "billing": "只有管理员可以管理账单",
-            "auditLog": "只有管理员可以查看审计日志",
-            "webhooks": "只有管理员可以管理 Webhook"
+            "auditLog": "只有管理员可以查看审计日志"
         },
         "needsPlan": "免费试用开始后可用",
         "apiKeys": "API 密钥和 MCP",
@@ -111,10 +108,7 @@
         "vault": "Vault",
         "vaultSignedOut": "Vault 中有应用已退出登录",
         "computers": "电脑",
-        "usage": "用量",
-        "auditLog": "审计日志",
         "servers": "服务器",
-        "billing": "账单",
         "inviteFriends": "邀请好友",
         "freeMonth": "免费一个月",
         "newWorkspace": "新建工作区",
@@ -127,7 +121,6 @@
         "publicProfile": "公开主页",
         "admin": "管理",
         "adminPanel": "管理后台",
-        "notifications": "通知",
         "account": "账号",
         "signOut": "退出登录",
         "webhooks": "Webhook"
@@ -309,5 +302,62 @@
         "readGuide": "阅读指南",
         "empty": "暂无视频。",
         "loadFailed": "无法加载 Academy。"
+    },
+    "settings": {
+        "title": "设置",
+        "description": "您的工作区和账号，集中在一处。",
+        "scopes": {
+            "workspace": "工作区",
+            "account": "我的账号"
+        },
+        "entries": {
+            "general": {
+                "label": "通用",
+                "description": "名称、标志、语言和时区。"
+            },
+            "members": {
+                "label": "成员",
+                "description": "工作区里有谁，以及他们的角色。"
+            },
+            "billing": {
+                "label": "账单",
+                "description": "套餐、积分和发票。"
+            },
+            "usage": {
+                "label": "用量",
+                "description": "同事每天的花费。"
+            },
+            "developers": {
+                "label": "API 和 MCP",
+                "description": "API 密钥、MCP 和 Webhook。"
+            },
+            "auditLog": {
+                "label": "审计日志",
+                "description": "谁在何时改了什么。"
+            },
+            "profile": {
+                "label": "个人资料",
+                "description": "您的照片、姓名和登录方式。"
+            },
+            "security": {
+                "label": "安全",
+                "description": "两步验证、通行密钥和会话。"
+            },
+            "notifications": {
+                "label": "通知",
+                "description": "哪些内容会送达您，以及送到哪里。"
+            },
+            "preferences": {
+                "label": "偏好设置",
+                "description": "语言、主题和文字大小。"
+            }
+        },
+        "signOut": "退出登录",
+        "dangerZone": "危险区域",
+        "sections": {
+            "signIn": "登录方式",
+            "display": "显示",
+            "desktop": "桌面应用"
+        }
     }
 }

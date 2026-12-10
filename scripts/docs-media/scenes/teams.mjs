@@ -2,7 +2,7 @@ import { dialog, visit } from '../steps.mjs'
 
 export default {
     page: 'teams',
-    watches: ['apps/ui/components/dialogs/WorkspaceMembersDialog.tsx', 'packages/i18n/messages/en/dialogs.json'],
+    watches: ['apps/ui/components/settings/WorkspaceMembersPage.tsx', 'packages/i18n/messages/en/dialogs.json'],
     shots: [
         {
             name: 'members',

@@ -1,17 +1,16 @@
 'use client'
 
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import { BellIcon, Trash2 } from '@/lib/icons'
+import { Trash2 } from '@/lib/icons'
 import { AgentCombobox } from '@/components/agent/AgentCombobox'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { DIALOG_TABS_CONTENT, DialogTabs } from '@/components/dialogs/DialogTabs'
+import { SettingsPageTabs } from '@/components/settings/SettingsDialog'
+import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { CoworkerNotificationSettings } from '@/components/notifications/settings/CoworkerNotificationSettings'
 import { AccountEmails } from '@/components/notifications/settings/NotificationChannels'
 import { RUN_ALERT_ICONS } from '@/components/notifications/settings/run-alerts'
 import { RunAlertEditor } from '@/components/notifications/settings/RunAlertEditor'
 import { RunAlertsLoadError, RunAlertsRuleList, RunAlertsSkeleton } from '@/components/notifications/settings/RunAlertsRuleList'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import { useAlertEstimate, useRunAlerts } from '@/hooks/useRunAlerts'
@@ -27,24 +26,9 @@ type NotificationTab = 'coworkers' | 'alerts' | 'account'
 
 const TAB_VALUES = ['coworkers', 'alerts', 'account'] as const satisfies readonly NotificationTab[]
 
-// The sheet's own safe-area padding is dropped by the p-0 of DIALOG_TABS_CONTENT, so the scrolling
-// body carries it itself.
-const TAB_BODY = 'flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-5 max-sm:pb-[calc(1.25rem+env(safe-area-inset-bottom))]'
-
-export function NotificationsDialog() {
-    const open = useNotificationsStore(s => s.open)
-    const setOpen = useNotificationsStore(s => s.setOpen)
-
-    return (
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className={DIALOG_TABS_CONTENT}>
-                <NotificationsDialogBody />
-            </DialogContent>
-        </Dialog>
-    )
-}
-
-function NotificationsDialogBody() {
+// The Notifications page of the Settings dialog: what reaches this person, coworker by coworker, the
+// alerts on runs, and the emails of their account.
+export function NotificationsPage() {
     const t = useTranslations('dialogs.notifications')
     const ta = useTranslations('notifications.settings.alerts')
     const targetAgentId = useNotificationsStore(s => s.targetAgentId)
@@ -70,38 +54,39 @@ function NotificationsDialogBody() {
         setEditingId(null)
     }
 
-    const header = editing ? (
-        <DialogHeaderBar
-            icon={RUN_ALERT_ICONS[editing.kind]}
-            title={ta(`kinds.${editing.kind}.label`)}
-            description={ta('editor.description')}
-            onBack={() => setEditingId(null)}
-            backLabel={ta('editor.back')}
-            page={{ key: 'alert', depth: 1 }}
-            actions={
-                <ConfirmDialog
-                    title={ta('editor.confirmTitle')}
-                    description={ta('editor.confirmDescription')}
-                    confirmLabel={ta('editor.delete')}
-                    onConfirm={() => {
-                        runAlerts.update((alerts ?? []).filter(alert => alert.id !== editing.id))
-                        setEditingId(null)
-                    }}
-                >
-                    <Button type="button" variant="ghost" size="icon-sm" aria-label={ta('editor.delete')} className="text-muted-foreground hover:text-destructive">
-                        <Trash2 />
-                    </Button>
-                </ConfirmDialog>
-            }
-        />
-    ) : (
-        <DialogHeaderBar icon={BellIcon} title={t('title')} description={t(`descriptions.${activeTab}`)} page={{ key: `tab-${activeTab}`, depth: 0 }} />
+    useSettingsSubPage(
+        editing
+            ? {
+                  key: `alert-${editing.id}`,
+                  icon: RUN_ALERT_ICONS[editing.kind],
+                  title: ta(`kinds.${editing.kind}.label`),
+                  description: ta('editor.description'),
+                  onBack: () => setEditingId(null),
+                  backLabel: ta('editor.back'),
+                  actions: (
+                      <ConfirmDialog
+                          title={ta('editor.confirmTitle')}
+                          description={ta('editor.confirmDescription')}
+                          confirmLabel={ta('editor.delete')}
+                          onConfirm={() => {
+                              runAlerts.update((alerts ?? []).filter(alert => alert.id !== editing.id))
+                              setEditingId(null)
+                          }}
+                      >
+                          <Button type="button" variant="ghost" size="icon-sm" aria-label={ta('editor.delete')} className="text-muted-foreground hover:text-destructive">
+                              <Trash2 />
+                          </Button>
+                      </ConfirmDialog>
+                  ),
+              }
+            : { key: `tab-${activeTab}`, description: t(`descriptions.${activeTab}`) }
     )
 
     return (
-        <DialogTabs tabs={tabs} tab={activeTab} onTabChange={changeTab} header={header}>
+        <>
+            {!editing && <SettingsPageTabs tabs={tabs} tab={activeTab} onTabChange={changeTab} />}
             <PanelSteps stepKey={editing ? 'alert' : `tab-${activeTab}`} depth={editing ? 1 : 0}>
-                <div className={TAB_BODY}>
+                <div className="px-4 py-5">
                     {activeTab === 'coworkers' && (
                         <CoworkerNotificationSettings
                             prefs={prefs}
@@ -120,6 +105,6 @@ function NotificationsDialogBody() {
                     {activeTab === 'account' && <AccountEmails categories={prefs.categories} onChange={(category, value) => update({ categories: { [category]: value } })} />}
                 </div>
             </PanelSteps>
-        </DialogTabs>
+        </>
     )
 }

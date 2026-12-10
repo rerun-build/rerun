@@ -1,5 +1,6 @@
 import { create } from 'zustand'
-import type { KnowledgeBaseTab, WorkspaceDialogPanel } from '@/lib/settings/panels'
+import { PANEL_SETTINGS_PAGE, type KnowledgeBaseTab, type WorkspaceDialogPanel } from '@/lib/settings/panels'
+import { useSettingsStore } from '@/stores/settings.store'
 import type { Provider } from '@rerun/contracts'
 
 // What a caller asks a dialog to land on, beyond opening it: a provider to sign back in, a table to
@@ -24,11 +25,20 @@ type WorkspaceSettingsState = {
     setPanel: (panel: WorkspaceDialogPanel | null) => void
 }
 
+// The workspace's own settings (general, members, usage, API keys and webhooks, audit log) are pages of
+// the Settings dialog: naming one of them opens that page instead.
+function openPanel(panel: WorkspaceDialogPanel | null): Pick<WorkspaceSettingsState, 'panel' | 'focus'> {
+    const page = panel && PANEL_SETTINGS_PAGE[panel]
+    if (!page) return { panel, focus: null }
+    useSettingsStore.getState().openSettings(page, panel === 'webhooks' || panel === 'api_keys' ? { tab: panel } : undefined)
+    return { panel: null, focus: null }
+}
+
 export const useWorkspaceSettingsStore = create<WorkspaceSettingsState>(set => ({
     panel: null,
     focus: null,
     // The menu never deep-links, so opening from it clears whatever a previous caller asked for.
-    openWorkspacePanel: panel => set({ panel, focus: null }),
+    openWorkspacePanel: panel => set(openPanel(panel)),
     openAiProviders: connectionId => set({ panel: 'ai_providers', focus: { connectionId } }),
     reconnectAiProvider: connectionId => set({ panel: 'ai_providers', focus: { connectionId, reconnect: true } }),
     addAiProvider: provider => set({ panel: 'ai_providers', focus: { addProvider: provider } }),
@@ -38,5 +48,5 @@ export const useWorkspaceSettingsStore = create<WorkspaceSettingsState>(set => (
     openBrainFile: path => set({ panel: 'knowledge_base', focus: { tab: 'files', file: path } }),
     openVault: entryId => set({ panel: 'vault', focus: entryId ? { entryId } : null }),
     clearFocus: () => set({ focus: null }),
-    setPanel: panel => set({ panel, focus: null }),
+    setPanel: panel => set(openPanel(panel)),
 }))

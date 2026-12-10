@@ -9,7 +9,7 @@ const studioMac = ({ base, demo }) => ({
 
 export default {
     page: 'desktop-app',
-    watches: ['apps/ui/components/account/DesktopAppPanel.tsx', 'apps/ui/components/computers/ThisComputer.tsx', 'apps/ui/app/quick-ask/', 'packages/i18n/messages/en/desktopShell.json'],
+    watches: ['apps/ui/components/account/DesktopAppPanel.tsx', 'apps/ui/components/settings/AccountSettingsPages.tsx', 'apps/ui/components/computers/ThisComputer.tsx', 'apps/ui/app/quick-ask/', 'packages/i18n/messages/en/desktopShell.json'],
     shots: [
         {
             name: 'desktop-settings',
@@ -17,9 +17,9 @@ export default {
             open: async ({ page, base, demo }) => {
                 await asDesktopApp(page, { remote: studioMac({ base, demo }) })
                 await openWorkspaceMenu(page, base)
-                await page.getByRole('menuitem', { name: 'Account', exact: true }).click()
-                await dialog({ page }).getByText('Desktop app', { exact: true }).click()
-                // The panel scrolls inside the dialog: brought down to its last settings, Open links included.
+                await page.getByRole('menuitem', { name: 'Settings', exact: true }).click()
+                await dialog({ page }).getByRole('button', { name: 'Preferences', exact: true }).click()
+                // The Desktop app section closes the Preferences page: brought down to its last settings, Open links included.
                 await dialog({ page }).getByText('Open links', { exact: true }).scrollIntoViewIfNeeded()
             },
             ready: ({ page }) => dialog({ page }).getByText('Open links', { exact: true }),

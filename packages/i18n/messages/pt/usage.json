@@ -1,6 +1,4 @@
 {
-    "title": "Consumo",
-    "description": "Tokens, modelos e gastos de cada coworker, em tempo real.",
     "live": "Ao vivo",
     "truncated": "Só as execuções mais recentes deste período aparecem. Escolha um período mais curto para ver todas.",
     "lessThan": "<{amount}",

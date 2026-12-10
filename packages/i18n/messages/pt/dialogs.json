@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "Chaves de API",
-        "description": "Conecte o Claude Code ou qualquer cliente MCP a este workspace.",
         "connectSection": "Conectar um cliente",
         "keysSection": "Chaves",
         "docsLink": "Chaves de API",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "Webhooks",
-        "description": "Envie eventos de execuções e aprovações para as suas próprias ferramentas.",
         "adminOnly": "Só um admin pode gerenciar os webhooks",
         "endpointsSection": "Endpoints",
         "emptyTitle": "Nenhum webhook ainda",
@@ -617,7 +615,6 @@
         "confirm": "Esvaziar"
     },
     "notifications": {
-        "title": "Notificações",
         "tabs": {
             "coworkers": "Coworkers",
             "alerts": "Alertas",

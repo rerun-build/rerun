@@ -19,7 +19,7 @@ import { WorkspaceMenuApps } from '@/components/layout/workspace-menu/WorkspaceM
 import { WorkspaceMenuBilling } from '@/components/layout/workspace-menu/WorkspaceMenuBilling'
 import { WorkspaceMenuDeveloper } from '@/components/layout/workspace-menu/WorkspaceMenuDeveloper'
 import { WorkspaceMenuDialogs } from '@/components/layout/workspace-menu/WorkspaceMenuDialogs'
-import { WorkspaceMenuFooter } from '@/components/layout/workspace-menu/WorkspaceMenuFooter'
+import { WorkspaceMenuAccount } from '@/components/layout/workspace-menu/WorkspaceMenuAccount'
 import { keepEscapeForName, WorkspaceMenuHeader } from '@/components/layout/workspace-menu/WorkspaceMenuHeader'
 import { WorkspaceMenuMachine } from '@/components/layout/workspace-menu/WorkspaceMenuMachine'
 import { WorkspaceMenuRoles } from '@/components/layout/workspace-menu/WorkspaceMenuRoles'
@@ -29,7 +29,7 @@ import { PRICING_ICONS, switchableWorkspaces } from '@/components/layout/Workspa
 import { Stripes, useIsMobile } from '@rerun/ui/primitives'
 import { useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { BILLING_ENABLED, isLifetimePlan, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
+import { BILLING_ENABLED, isLifetimePlan } from '@rerun/cloud/billing'
 import { useBrainProposalCount } from '@/hooks/useBrainProposalCount'
 import { useIsAdmin } from '@/hooks/useIsAdmin'
 import { useIsTemplateAuthor } from '@/hooks/useIsTemplateAuthor'
@@ -79,8 +79,6 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     if (!workspace) return null
 
     const isExpert = user?.account_role === 'expert'
-    const apiEntitled = isWorkspaceApiEntitled(workspace)
-    const apiPaused = managed && !apiEntitled
     const needsPlanReason = manager ? tManaged('reason', { manager: manager.name }) : t('needsPlan')
     const sorted = switchableWorkspaces(workspaces)
     const activeIndex = Math.max(0, sorted.findIndex(w => w.id === workspace.id))
@@ -127,9 +125,9 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
 
     const workspaceItemsSection = (
         <>
-            <WorkspaceMenuMachine features={features} whiteLabel={whiteLabel} needsPlan={needsPlan} needsPlanReason={needsPlanReason} workspaceAdmin={workspaceAdmin} brainProposals={brainProposals} vaultSignedOut={vaultSignedOut} />
-            <WorkspaceMenuDeveloper features={features} workspaceAdmin={workspaceAdmin} apiEntitled={apiEntitled} apiPaused={apiPaused} managed={managed} needsPlanReason={needsPlanReason} onOpenServers={() => setServersOpen(true)} />
-            <WorkspaceMenuBilling manager={manager} sandbox={workspace.is_sandbox} workspaceAdmin={workspaceAdmin} billingFeature={features.billing} canRefer={canRefer} />
+            <WorkspaceMenuMachine features={features} whiteLabel={whiteLabel} needsPlan={needsPlan} needsPlanReason={needsPlanReason} brainProposals={brainProposals} vaultSignedOut={vaultSignedOut} />
+            <WorkspaceMenuDeveloper workspaceAdmin={workspaceAdmin} onOpenServers={() => setServersOpen(true)} />
+            <WorkspaceMenuBilling workspaceAdmin={workspaceAdmin} canRefer={canRefer} />
             <WhatsNewMenuItem />
             <OrganizationMenuItem offer={!managed && !workspace.is_sandbox} />
             {!workspace.is_sandbox && <WorkspaceMenuApps apps={paidApps} onOpen={slug => openApp(slug)} />}
@@ -153,7 +151,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
         />
     )
 
-    const footerSection = <WorkspaceMenuFooter onSignOut={signOut} />
+    const footerSection = <WorkspaceMenuAccount onSignOut={signOut} />
 
     // From the workspace and what runs on it to the person using it. The other workspaces hang off the header.
     const sections = (listInPlace ? [headerSection, workspacesSection] : [headerSection, workspaceItemsSection, rolesSection, footerSection]).filter(Boolean)
@@ -215,7 +213,6 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             <WorkspaceMenuDialogs
                 features={features}
                 workspaceName={name}
-                workspaceAdmin={workspaceAdmin}
                 isExpert={isExpert}
                 activeIcon={activeIcon}
                 paidApps={paidApps}

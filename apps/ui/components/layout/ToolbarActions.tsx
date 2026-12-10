@@ -3,7 +3,6 @@
 import { BillingDialog } from '@rerun/cloud/billing.client'
 import { ToolbarAcademyDialog } from '@/components/academy/AcademyDialog'
 import { NotificationPermissionDialog } from '@/components/dialogs/NotificationPermissionDialog'
-import { NotificationsDialog } from '@/components/dialogs/NotificationsDialog'
 import { ShortcutsDialog } from '@/components/dialogs/ShortcutsDialog'
 import { MobileAppDialog } from '@/components/mobile-app/MobileAppDialog'
 import { SubscriptionOfferDialog } from '@/components/dialogs/SubscriptionOfferDialog'
@@ -136,7 +135,6 @@ export function ToolbarDialogs() {
         <>
             {billing && <BillingDialog />}
             {offerMobileApp && <MobileAppDialog />}
-            <NotificationsDialog />
             <NotificationPermissionDialog />
             <SubscriptionOfferDialog />
             <ShortcutsDialog />

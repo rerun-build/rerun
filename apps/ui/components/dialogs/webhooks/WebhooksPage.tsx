@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useState } from 'react'
 
 import { WEBHOOK_SIGNATURE_HEADER } from '@rerun/contracts'
-import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -23,15 +22,13 @@ import {
     type WebhookView,
 } from '@/app/api/_actions/webhooks.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Button } from '@/components/ui/button'
-import { Dialog } from '@/components/ui/dialog'
 import { DocsLink } from '@/components/ui/docs-link'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { PlusIcon, SendIcon, WebhookIcon } from '@/lib/icons'
+import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 
 import { CoworkerSelect } from './CoworkerSelect'
 import { DeliveryLog } from './DeliveryLog'
@@ -46,7 +43,9 @@ type Page = { key: 'list' } | { key: 'new' } | { key: 'detail'; id: string }
 // A delivery still being sent shows its answer a moment later: the log is read again until it has one.
 const PENDING_REFRESH_MS = 2500
 
-export function WebhooksDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
+// The Webhooks tab of the API & MCP page. The signing secret shown in clear goes away with the page,
+// like a fresh API key.
+export function WebhooksPage() {
     const t = useTranslations('dialogs.webhooks')
     const errorText = useErrorText()
     const [page, setPage] = useState<Page>({ key: 'list' })
@@ -79,8 +78,9 @@ export function WebhooksDialog({ open, onOpenChange }: { open: boolean; onOpenCh
     )
 
     useEffect(() => {
-        if (open) void refreshList()
-    }, [open, refreshList])
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- loads the list once as the page opens
+        void refreshList()
+    }, [refreshList])
 
     const detailId = page.key === 'detail' ? page.id : null
     const sending = detail?.deliveries.some(delivery => delivery.status === 'pending') ?? false
@@ -89,15 +89,6 @@ export function WebhooksDialog({ open, onOpenChange }: { open: boolean; onOpenCh
         const timer = setTimeout(() => void refreshDetail(detailId), PENDING_REFRESH_MS)
         return () => clearTimeout(timer)
     }, [detailId, sending, detail, refreshDetail])
-
-    // The secret shown in clear goes away with the dialog, like a fresh API key.
-    const handleOpenChange = (next: boolean) => {
-        if (!next) {
-            setPage({ key: 'list' })
-            setDetail(null)
-        }
-        onOpenChange(next)
-    }
 
     const openDetail = (id: string) => {
         setDetail(null)
@@ -145,98 +136,103 @@ export function WebhooksDialog({ open, onOpenChange }: { open: boolean; onOpenCh
         return true
     }
 
-    const title = page.key === 'new' ? t('new.title') : page.key === 'detail' ? (detail?.name ?? t('title')) : t('title')
-    const description = page.key === 'new' ? t('new.description') : page.key === 'detail' ? (detail?.url ?? '') : t('description')
     const depth = page.key === 'list' ? 0 : 1
+    useSettingsSubPage(
+        page.key === 'list'
+            ? null
+            : {
+                  key: page.key === 'detail' ? `detail-${page.id}` : 'new',
+                  icon: WebhookIcon,
+                  title: page.key === 'new' ? t('new.title') : (detail?.name ?? t('title')),
+                  description: page.key === 'new' ? t('new.description') : (detail?.url ?? ''),
+                  onBack: backToList,
+                  backLabel: t('title'),
+              }
+    )
 
     return (
-        <Dialog open={open} onOpenChange={handleOpenChange}>
-            <PanelDialogContent className="sm:h-[min(48rem,90dvh)] sm:max-w-[560px]">
-                <DialogHeaderBar icon={WebhookIcon} title={title} description={description} onBack={depth ? backToList : undefined} backLabel={depth ? t('title') : undefined} page={{ key: page.key, depth }} />
-                <PanelSteps stepKey={page.key} depth={depth}>
-                    <ScrollFade className="min-h-0 flex-1">
-                        <div className="space-y-4 p-4">
-                            {page.key === 'new' ? (
-                                <NewWebhookForm onCancel={backToList} onCreate={create} />
-                            ) : page.key === 'detail' ? (
-                                detail ? (
-                                    <WebhookDetailPage
-                                        key={detail.id}
-                                        webhook={detail}
-                                        busy={busy}
-                                        onRotate={() => setConfirming('rotate')}
-                                        onDelete={() => setConfirming('delete')}
-                                        onSendTest={() => void run(() => sendTestWebhookAction(detail.id), t('detail.testSent')).then(ok => {
-                                                if (ok) void refreshDetail(detail.id)
-                                            })}
-                                        onRedeliver={(delivery: WebhookDeliveryView) => void run(() => redeliverWebhookAction(delivery.id), t('detail.redelivered')).then(ok => {
-                                                if (ok) void refreshDetail(detail.id)
-                                            })}
-                                        onSave={(input: Pick<WebhookInput, 'events' | 'agentIds'>) => void run(() => updateWebhookAction(detail.id, input), t('detail.saved')).then(ok => {
-                                                if (ok) void refreshDetail(detail.id)
-                                            })}
-                                    />
-                                ) : (
-                                    <WebhookListSkeleton rows={4} />
-                                )
-                            ) : (
-                                <section className="space-y-2">
-                                    <SectionTitle
-                                        action={
-                                            <Button size="sm" variant="outline" onClick={() => setPage({ key: 'new' })}>
-                                                <PlusIcon />
-                                                {t('new.open')}
-                                            </Button>
-                                        }
-                                    >
-                                        {t('endpointsSection')}
-                                    </SectionTitle>
-                                    {loading ? <WebhookListSkeleton /> : <WebhookList webhooks={webhooks} onOpen={webhook => openDetail(webhook.id)} onToggle={(webhook, enabled) => void toggle(webhook, enabled)} />}
-                                    <div className="flex justify-end px-1">
-                                        <DocsLink path="/api/outgoing-webhooks">{t('docsLink')}</DocsLink>
-                                    </div>
-                                </section>
-                            )}
-                        </div>
-                    </ScrollFade>
-                </PanelSteps>
+        <>
+            <PanelSteps stepKey={page.key} depth={depth}>
+                <div className="space-y-4 p-4">
+                    {page.key === 'new' ? (
+                        <NewWebhookForm onCancel={backToList} onCreate={create} />
+                    ) : page.key === 'detail' ? (
+                        detail ? (
+                            <WebhookDetailPage
+                                key={detail.id}
+                                webhook={detail}
+                                busy={busy}
+                                onRotate={() => setConfirming('rotate')}
+                                onDelete={() => setConfirming('delete')}
+                                onSendTest={() => void run(() => sendTestWebhookAction(detail.id), t('detail.testSent')).then(ok => {
+                                        if (ok) void refreshDetail(detail.id)
+                                    })}
+                                onRedeliver={(delivery: WebhookDeliveryView) => void run(() => redeliverWebhookAction(delivery.id), t('detail.redelivered')).then(ok => {
+                                        if (ok) void refreshDetail(detail.id)
+                                    })}
+                                onSave={(input: Pick<WebhookInput, 'events' | 'agentIds'>) => void run(() => updateWebhookAction(detail.id, input), t('detail.saved')).then(ok => {
+                                        if (ok) void refreshDetail(detail.id)
+                                    })}
+                            />
+                        ) : (
+                            <WebhookListSkeleton rows={4} />
+                        )
+                    ) : (
+                        <section className="space-y-2">
+                            <SectionTitle
+                                action={
+                                    <Button size="sm" variant="outline" onClick={() => setPage({ key: 'new' })}>
+                                        <PlusIcon />
+                                        {t('new.open')}
+                                    </Button>
+                                }
+                            >
+                                {t('endpointsSection')}
+                            </SectionTitle>
+                            {loading ? <WebhookListSkeleton /> : <WebhookList webhooks={webhooks} onOpen={webhook => openDetail(webhook.id)} onToggle={(webhook, enabled) => void toggle(webhook, enabled)} />}
+                            <div className="flex justify-end px-1">
+                                <DocsLink path="/api/outgoing-webhooks">{t('docsLink')}</DocsLink>
+                            </div>
+                        </section>
+                    )}
+                </div>
+            </PanelSteps>
 
-                {detail && (
-                    <>
-                        <ConfirmDialog
-                            open={confirming === 'delete'}
-                            onOpenChange={next => !next && setConfirming(null)}
-                            title={t('delete.title')}
-                            description={t('delete.description', { name: detail.name })}
-                            confirmLabel={t('delete.confirm')}
-                            pending={busy}
-                            onConfirm={event => {
-                                event.preventDefault()
-                                void run(() => deleteWebhookAction(detail.id), t('delete.done', { name: detail.name })).then(ok => {
-                                    setConfirming(null)
-                                    if (ok) backToList()
-                                })
-                            }}
-                        />
-                        <ConfirmDialog
-                            open={confirming === 'rotate'}
-                            onOpenChange={next => !next && setConfirming(null)}
-                            title={t('rotate.title')}
-                            description={t('rotate.description')}
-                            confirmLabel={t('rotate.confirm')}
-                            pending={busy}
-                            onConfirm={event => {
-                                event.preventDefault()
-                                void run(() => rotateWebhookSecretAction(detail.id), t('rotate.done')).then(ok => {
-                                    setConfirming(null)
-                                    if (ok) void refreshDetail(detail.id)
-                                })
-                            }}
-                        />
-                    </>
-                )}
-            </PanelDialogContent>
-        </Dialog>
+            {detail && (
+                <>
+                    <ConfirmDialog
+                        open={confirming === 'delete'}
+                        onOpenChange={next => !next && setConfirming(null)}
+                        title={t('delete.title')}
+                        description={t('delete.description', { name: detail.name })}
+                        confirmLabel={t('delete.confirm')}
+                        pending={busy}
+                        onConfirm={event => {
+                            event.preventDefault()
+                            void run(() => deleteWebhookAction(detail.id), t('delete.done', { name: detail.name })).then(ok => {
+                                setConfirming(null)
+                                if (ok) backToList()
+                            })
+                        }}
+                    />
+                    <ConfirmDialog
+                        open={confirming === 'rotate'}
+                        onOpenChange={next => !next && setConfirming(null)}
+                        title={t('rotate.title')}
+                        description={t('rotate.description')}
+                        confirmLabel={t('rotate.confirm')}
+                        pending={busy}
+                        onConfirm={event => {
+                            event.preventDefault()
+                            void run(() => rotateWebhookSecretAction(detail.id), t('rotate.done')).then(ok => {
+                                setConfirming(null)
+                                if (ok) void refreshDetail(detail.id)
+                            })
+                        }}
+                    />
+                </>
+            )}
+        </>
     )
 }
 

@@ -29,3 +29,17 @@ export type WorkspaceDialogPanel = Extract<SettingsPanel, 'workspace' | 'members
 export const KNOWLEDGE_BASE_TABS = ['company', 'proposals', 'published', 'files', 'database'] as const
 
 export type KnowledgeBaseTab = (typeof KNOWLEDGE_BASE_TABS)[number]
+
+// The pages of the one Settings dialog: the workspace's on one side, the person's on the other.
+// Billing is an entry of its side without a page: it opens the billing dialog.
+export type SettingsPage = 'general' | 'members' | 'billing' | 'usage' | 'developers' | 'audit_log' | 'profile' | 'security' | 'notifications' | 'preferences'
+
+// The workspace panels that are now a page of the Settings dialog rather than a dialog of their own.
+export const PANEL_SETTINGS_PAGE: Partial<Record<WorkspaceDialogPanel, SettingsPage>> = {
+    workspace: 'general',
+    members: 'members',
+    api_keys: 'developers',
+    webhooks: 'developers',
+    usage: 'usage',
+    audit_log: 'audit_log',
+}

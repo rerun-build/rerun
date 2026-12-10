@@ -1,35 +1,4 @@
 {
-    "title": "Cont",
-    "tabs": {
-        "profile": {
-            "label": "Profil",
-            "description": "Fotografia și numele dumneavoastră, așa cum le văd colegii."
-        },
-        "signIn": {
-            "label": "Conectare",
-            "description": "Modurile în care vă puteți conecta la acest cont."
-        },
-        "security": {
-            "label": "Securitate",
-            "description": "Verificarea în doi pași, cheile de acces și dispozitivele pe care sunteți conectat."
-        },
-        "language": {
-            "label": "Limbă",
-            "description": "Limba în care vă vorbește {brand}."
-        },
-        "display": {
-            "label": "Afișare",
-            "description": "Cum arată {brand} pe acest dispozitiv."
-        },
-        "desktop": {
-            "label": "Aplicația desktop",
-            "description": "Cum se comportă aplicația Rerun pe acest computer."
-        },
-        "delete": {
-            "label": "Ștergeți contul",
-            "description": "Închideți definitiv contul {brand}."
-        }
-    },
     "language": {
         "field": "Limbă",
         "automatic": "Automat",

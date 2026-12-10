@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "API anahtarları",
-        "description": "Claude Code'u veya herhangi bir MCP istemcisini bu çalışma alanına bağlayın.",
         "connectSection": "İstemci bağla",
         "keysSection": "Anahtarlar",
         "docsLink": "API anahtarları",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "Webhook'lar",
-        "description": "Çalıştırma ve onay olaylarını kendi araçlarınıza gönderin.",
         "adminOnly": "Webhook'ları yalnızca bir yönetici yönetebilir",
         "endpointsSection": "Uç noktalar",
         "emptyTitle": "Henüz webhook yok",
@@ -617,7 +615,6 @@
         "confirm": "Boşalt"
     },
     "notifications": {
-        "title": "Bildirimler",
         "tabs": {
             "coworkers": "Coworker'lar",
             "alerts": "Uyarılar",

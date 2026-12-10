@@ -1,6 +1,5 @@
 {
     "_context": {
-        "title": "Title of the dialog that shows how much every AI coworker of the workspace used: tokens, models and spend, per run.",
         "live": "Badge next to the title: the numbers refresh on their own while the dialog is open.",
         "lessThan": "An amount too small to show, such as \"<$0.01\". {amount} is already formatted.",
         "noPrice": "Badge in place of a cost: the run used a model Rerun cannot price (a subscription billed by its provider, the customer's own API key, a custom endpoint). Never translate as \"free\".",
@@ -13,8 +12,6 @@
         "coverage": "Warning under the rankings about the runs whose cost or starter is unknown.",
         "model.subscription": "A model used through a Claude or ChatGPT subscription, billed flat by its provider. {model} is the model name."
     },
-    "title": "Usage",
-    "description": "Tokens, models and spend of every coworker, as they run.",
     "live": "Live",
     "truncated": "Only the most recent runs of this period are shown. Pick a shorter period to see them all.",
     "lessThan": "<{amount}",

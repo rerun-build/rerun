@@ -18,14 +18,14 @@ Content-Type: application/json
 
 ## Create a key
 
-Only an admin of the workspace creates or revokes a key. For any other member the menu entry is greyed out, with the reason "Only an admin can manage API keys".
+Only an admin of the workspace creates or revokes a key. For any other member the **API & MCP** entry of the settings is greyed out, with the reason "Only an admin can manage API keys".
 
 <Steps>
   <Step title="Open the workspace menu">
     In [the Rerun app](https://app.rerun.build), click the workspace pill in the top left corner.
   </Step>
-  <Step title="Choose API keys & MCP">
-    The **API keys** dialog lists your active keys and the connection snippets for every supported client. On Rerun Cloud, a workspace whose subscription is over sees a **PRO** badge on the entry, and clicking it opens the plan dialog instead.
+  <Step title="Open Settings, then API & MCP">
+    The **API keys & MCP** tab lists your active keys and the connection snippets for every supported client. On Rerun Cloud, a workspace whose subscription is over opens the plan dialog from that entry instead.
   </Step>
   <Step title="Click New key">
     The button sits on the right of the **Keys** title and opens the **New key** page.
@@ -44,7 +44,7 @@ Only an admin of the workspace creates or revokes a key. For any other member th
 | --- | --- |
 | Prefix | `rk_` |
 | Length | 43 characters |
-| Who creates it | An admin, in **API keys & MCP**, or by allowing an app that signs in by OAuth |
+| Who creates it | An admin, in **Settings**, then **API & MCP**, or by allowing an app that signs in by OAuth |
 | Acts as | The member who created it |
 | Tools | Those its type allows: read only, full access or custom. See [Key types](#key-types) |
 | Expiry | None. A key is valid until you revoke it |
@@ -59,7 +59,7 @@ Claude Desktop, claude.ai and the ChatGPT app sign in by OAuth instead of taking
 
 ## Revoke a key
 
-Open **API keys & MCP** again and click **Revoke this key** on the row. Revocation takes effect immediately: the next request with that key gets a `401`.
+Open **API & MCP** again and click **Revoke this key** on the row. Revocation takes effect immediately: the next request with that key gets a `401`.
 
 A key never expires, so rotate deliberately: create the replacement, update whatever holds the old key, then revoke.
 

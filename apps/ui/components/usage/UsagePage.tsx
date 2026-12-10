@@ -1,21 +1,19 @@
 'use client'
 
 import { CHART_PALETTE } from '@rerun/ui/monitoring'
-import { EmptyState, ScrollFade, Skeleton } from '@rerun/ui/primitives'
+import { EmptyState, Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react'
 
 import { readWorkspaceUsageAction } from '@/app/api/_actions/usage.actions'
 import type { UsageCoworker, UsagePerson } from '@/app/api/_services/usage.service'
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
-import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
-import { Dialog } from '@/components/ui/dialog'
+import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import type { FilterOption } from '@/components/ui/filter-select'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
 import { downloadBlob } from '@/lib/files/download-blob'
-import { BarChart3Icon, ServerIcon } from '@/lib/icons'
+import { ServerIcon } from '@/lib/icons'
 
 import { UsageChart, type ChartPoint } from './UsageChart'
 import { LiveDot, UsageDirectoryProvider, useUsageFormat, useUsageLabels, type UsageLabels } from './usage-directory'
@@ -217,11 +215,11 @@ function UsageBody({ rows, now, api, period, truncated }: { rows: UsageRow[]; no
     )
 
     return (
-        <div className="flex flex-col gap-5 p-4">
+        <div className="@container flex flex-col gap-5 p-4">
             <FilterBar api={api} period={period} now={now} earliest={now - HISTORY_DAYS * DAY} options={options} shown={current.length} total={all.length} format={format} onExport={onExport} />
             <KpiRow totals={totals} previous={previousTotals} format={format} />
             <ChartSection rows={current} previousRows={previous} period={period} now={now} labels={labels} />
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 @xl:grid-cols-3">
                 {ranking('coworker', 'coworkers', t('rankings.coworker'))}
                 {ranking('starter', 'starters', t('rankings.starter'))}
                 {ranking('model', 'models', t('rankings.model'))}
@@ -236,20 +234,20 @@ function UsageBody({ rows, now, api, period, truncated }: { rows: UsageRow[]; no
 // The same frame as the dialog, while the first read is on its way.
 function UsageSkeleton() {
     return (
-        <div className="flex flex-col gap-5 p-4">
+        <div className="@container flex flex-col gap-5 p-4">
             <div className="flex flex-wrap gap-2">
                 {[32, 28, 28, 24, 20].map((width, i) => (
                     <Skeleton key={i} className="h-9 rounded-lg" style={{ width: `${width * 4}px` }} />
                 ))}
             </div>
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2 @2xl:grid-cols-4">
                 {[0, 1, 2, 3].map(i => (
                     <Skeleton key={i} className="h-[5.5rem] rounded-xl" />
                 ))}
             </div>
             <Skeleton className="h-8 w-40 rounded-lg" />
             <Skeleton className="h-[22rem] rounded-xl" />
-            <div className="grid gap-5 md:grid-cols-3">
+            <div className="grid gap-5 @xl:grid-cols-3">
                 {[0, 1, 2].map(i => (
                     <Skeleton key={i} className="h-40 rounded-xl" />
                 ))}
@@ -258,7 +256,8 @@ function UsageSkeleton() {
     )
 }
 
-function UsageContent() {
+// The Usage page of the Settings dialog: what the coworkers spent, day by day.
+export function UsagePage() {
     const t = useTranslations('usage')
     const api = useUsageFilters('30d')
     const [opened] = useState(() => Date.now())
@@ -266,33 +265,20 @@ function UsageContent() {
     const span = useMemo(() => ({ from, to }), [from, to])
     const { state, now } = useWorkspaceUsage(span)
     const rows = useMemo(() => (state.status === 'ready' ? [...state.rows.values()] : []), [state])
+    const live = state.status === 'ready'
+    useSettingsSubPage({ key: live ? 'live' : 'loading', actions: live ? <LiveDot label={t('live')} /> : undefined })
 
     return (
         <>
-            <DialogHeaderBar icon={BarChart3Icon} title={t('title')} description={t('description')} actions={state.status === 'ready' ? <LiveDot label={t('live')} /> : undefined} />
             {state.status === 'error' ? (
                 <EmptyState icon={ServerIcon} title={t(`error.${state.reason}.title`)} description={t(`error.${state.reason}.description`)} />
+            ) : state.status === 'loading' ? (
+                <UsageSkeleton />
             ) : (
-                <ScrollFade className="min-h-0 flex-1">
-                    {state.status === 'loading' ? (
-                        <UsageSkeleton />
-                    ) : (
-                        <UsageDirectoryProvider coworkers={state.coworkers} people={state.people}>
-                            <UsageBody rows={rows} now={now} api={api} period={periodOf(api.filters, now)} truncated={state.truncated} />
-                        </UsageDirectoryProvider>
-                    )}
-                </ScrollFade>
+                <UsageDirectoryProvider coworkers={state.coworkers} people={state.people}>
+                    <UsageBody rows={rows} now={now} api={api} period={periodOf(api.filters, now)} truncated={state.truncated} />
+                </UsageDirectoryProvider>
             )}
         </>
-    )
-}
-
-export function UsageDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-    return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <PanelDialogContent showCloseButton className="sm:h-[min(56rem,94dvh)] sm:max-w-[min(64rem,96vw)]">
-                <UsageContent />
-            </PanelDialogContent>
-        </Dialog>
     )
 }

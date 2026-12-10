@@ -38,7 +38,7 @@ import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
+import { useSession } from '@/supabase/session/SessionProvider'
 
 const TILE_SKELETONS = 4
 const SIDEBAR_ROW = 'flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50'
@@ -213,7 +213,6 @@ function BoxDialogs({ dialog, onClose }: { dialog: { kind: BoxDialogKind; boxId:
 function SidebarFoot() {
     const tMenu = useTranslations('layout.workspaceMenu')
     const { session, workspace } = useSession()
-    const workspaceAdmin = useIsWorkspaceAdmin()
     const openAccount = useAccountStore(s => s.openAccount)
     const openWorkspacePanel = useWorkspaceSettingsStore(s => s.openWorkspacePanel)
     const authUser = session?.user
@@ -238,13 +237,11 @@ function SidebarFoot() {
                 <HelpButton trigger="icon" />
                 {/* A sandbox has no settings of its own, as in the workspace menu. */}
                 {!workspace?.is_sandbox && (
-                    <TooltipDisabledReason reason={workspaceAdmin ? undefined : tMenu('adminOnly.settings')}>
-                        <TooltipLabeled label={tMenu('settings')}>
-                            <Button variant="ghost" size="icon-sm" aria-label={tMenu('settings')} disabled={!workspaceAdmin} onClick={() => openWorkspacePanel('workspace')}>
-                                <SettingsIcon className="size-4" />
-                            </Button>
-                        </TooltipLabeled>
-                    </TooltipDisabledReason>
+                    <TooltipLabeled label={tMenu('settings')}>
+                        <Button variant="ghost" size="icon-sm" aria-label={tMenu('settings')} onClick={() => openWorkspacePanel('workspace')}>
+                            <SettingsIcon className="size-4" />
+                        </Button>
+                    </TooltipLabeled>
                 )}
             </div>
         </div>

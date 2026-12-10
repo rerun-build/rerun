@@ -1,6 +1,4 @@
 {
-    "title": "用量",
-    "description": "每位同事的 token、模型和花费，实时更新。",
     "live": "实时",
     "truncated": "仅显示此时间段内最近的运行。选择更短的时间段即可查看全部。",
     "lessThan": "<{amount}",

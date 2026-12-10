@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "Chei API",
-        "description": "Conectați Claude Code sau orice client MCP la acest spațiu de lucru.",
         "connectSection": "Conectați un client",
         "keysSection": "Chei",
         "docsLink": "Chei API",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "Webhook-uri",
-        "description": "Trimiteți evenimentele de rulare și de aprobare către propriile instrumente.",
         "adminOnly": "Doar un administrator poate gestiona webhook-urile",
         "endpointsSection": "Endpoint-uri",
         "emptyTitle": "Niciun webhook încă",
@@ -617,7 +615,6 @@
         "confirm": "Goliți"
     },
     "notifications": {
-        "title": "Notificări",
         "tabs": {
             "coworkers": "Coworkeri",
             "alerts": "Alerte",

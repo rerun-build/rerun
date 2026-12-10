@@ -1,7 +1,5 @@
 {
     "loading": "読み込み中...",
-    "theme": "テーマ",
-    "language": "言語",
     "signIn": "サインイン",
     "purchaseCancelled": "購入をキャンセルしました",
     "help": {
@@ -95,7 +93,6 @@
         },
         "adminOnly": {
             "apiKeys": "APIキーを管理できるのは管理者のみです",
-            "webhooks": "Webhookを管理できるのは管理者のみです",
             "settings": "ワークスペースの設定を変更できるのは管理者のみです",
             "servers": "サーバーを管理できるのは管理者のみです",
             "billing": "請求を管理できるのは管理者のみです",
@@ -112,10 +109,7 @@
         "vault": "Vault",
         "vaultSignedOut": "Vaultのアプリがログアウトしています",
         "computers": "コンピューター",
-        "usage": "使用状況",
-        "auditLog": "監査ログ",
         "servers": "サーバー",
-        "billing": "請求",
         "inviteFriends": "友達を招待",
         "freeMonth": "1か月無料",
         "newWorkspace": "新しいワークスペース",
@@ -128,7 +122,6 @@
         "publicProfile": "公開プロフィール",
         "admin": "管理",
         "adminPanel": "管理パネル",
-        "notifications": "通知",
         "account": "アカウント",
         "signOut": "サインアウト"
     },
@@ -309,5 +302,62 @@
         "readGuide": "ガイドを読む",
         "empty": "まだ動画はありません。",
         "loadFailed": "Academy を読み込めませんでした。"
+    },
+    "settings": {
+        "title": "設定",
+        "description": "ワークスペースとアカウントを、ひとつの場所で。",
+        "scopes": {
+            "workspace": "ワークスペース",
+            "account": "マイアカウント"
+        },
+        "entries": {
+            "general": {
+                "label": "一般",
+                "description": "名前、ロゴ、言語、タイムゾーン。"
+            },
+            "members": {
+                "label": "メンバー",
+                "description": "ワークスペースにいる人と、その役割。"
+            },
+            "billing": {
+                "label": "請求",
+                "description": "プラン、クレジット、請求書。"
+            },
+            "usage": {
+                "label": "使用状況",
+                "description": "コワーカーが使った量を、日ごとに表示します。"
+            },
+            "developers": {
+                "label": "APIとMCP",
+                "description": "APIキー、MCP、Webhook。"
+            },
+            "auditLog": {
+                "label": "監査ログ",
+                "description": "誰がいつ何を変更したか。"
+            },
+            "profile": {
+                "label": "プロフィール",
+                "description": "写真、名前、サインイン方法。"
+            },
+            "security": {
+                "label": "セキュリティ",
+                "description": "2段階認証、パスキー、セッション。"
+            },
+            "notifications": {
+                "label": "通知",
+                "description": "届く内容と届け先。"
+            },
+            "preferences": {
+                "label": "環境設定",
+                "description": "言語、テーマ、文字サイズ。"
+            }
+        },
+        "signOut": "サインアウト",
+        "dangerZone": "危険な操作",
+        "sections": {
+            "signIn": "サインイン",
+            "display": "表示",
+            "desktop": "デスクトップアプリ"
+        }
     }
 }

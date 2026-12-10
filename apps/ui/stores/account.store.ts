@@ -1,24 +1,32 @@
 import { create } from 'zustand'
+import type { SettingsLanding } from '@/stores/settings.store'
+import { useSettingsStore } from '@/stores/settings.store'
+import type { SettingsPage } from '@/lib/settings/panels'
 
-export type AccountTab = 'profile' | 'sign-in' | 'security' | 'language' | 'display' | 'desktop' | 'delete'
+// The tabs the account dialog used to have, still the names its callers (deep links, the foreman,
+// the getting-started steps) open it by. Each lands on a page of the Settings dialog.
+type AccountTab = 'profile' | 'sign-in' | 'security' | 'language' | 'display' | 'desktop' | 'delete'
 
-// The sign-in tab can open straight on its phone editor, for the getting-started step that asks for it.
-export type AccountSignInStart = 'list' | 'phone'
+// The sign-in methods can open straight on their phone editor, for the getting-started step that asks for it.
+type AccountSignInStart = NonNullable<SettingsLanding['signInStart']>
 
-type AccountState = {
-    open: boolean
-    tab: AccountTab
-    signInStart: AccountSignInStart
-    openAccount: (tab?: AccountTab, signInStart?: AccountSignInStart) => void
-    setOpen: (open: boolean) => void
-    setTab: (tab: AccountTab) => void
+const ACCOUNT_TAB_PAGE: Record<AccountTab, { page: SettingsPage; section?: SettingsLanding['section'] }> = {
+    profile: { page: 'profile' },
+    'sign-in': { page: 'profile', section: 'sign-in' },
+    delete: { page: 'profile', section: 'danger' },
+    security: { page: 'security' },
+    language: { page: 'preferences' },
+    display: { page: 'preferences' },
+    desktop: { page: 'preferences' },
 }
 
-export const useAccountStore = create<AccountState>(set => ({
-    open: false,
-    tab: 'profile',
-    signInStart: 'list',
-    openAccount: (tab, signInStart) => set({ open: true, tab: tab ?? 'profile', signInStart: signInStart ?? 'list' }),
-    setOpen: open => set({ open }),
-    setTab: tab => set({ tab, signInStart: 'list' }),
+type AccountState = {
+    openAccount: (tab?: AccountTab, signInStart?: AccountSignInStart) => void
+}
+
+export const useAccountStore = create<AccountState>(() => ({
+    openAccount: (tab, signInStart) => {
+        const { page, section } = ACCOUNT_TAB_PAGE[tab ?? 'profile']
+        useSettingsStore.getState().openSettings(page, { section, signInStart })
+    },
 }))

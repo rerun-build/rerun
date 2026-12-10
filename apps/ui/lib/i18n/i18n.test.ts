@@ -149,7 +149,7 @@ describe('messages', () => {
 
     it('loads the packs without the translator notes', async () => {
         const fr = await loadMessages('fr')
-        expect(fr.account.title).toBe('Compte')
+        expect(fr.account.language.field).toBe('Langue')
         expect('_context' in fr.account).toBe(false)
         expect((await loadMessages('en-XA')).common.save).toBe('[Šáṽé ~~]')
     })

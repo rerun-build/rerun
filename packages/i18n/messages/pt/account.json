@@ -1,35 +1,4 @@
 {
-    "title": "Conta",
-    "tabs": {
-        "profile": {
-            "label": "Perfil",
-            "description": "Sua foto e seu nome, como seus colegas os veem."
-        },
-        "signIn": {
-            "label": "Login",
-            "description": "As formas de entrar nesta conta."
-        },
-        "security": {
-            "label": "Segurança",
-            "description": "Verificação em duas etapas, chaves de acesso e onde você está conectado."
-        },
-        "language": {
-            "label": "Idioma",
-            "description": "O idioma que o {brand} usa com você."
-        },
-        "display": {
-            "label": "Exibição",
-            "description": "Como o {brand} aparece neste dispositivo."
-        },
-        "desktop": {
-            "label": "App para desktop",
-            "description": "Como o app do Rerun funciona neste computador."
-        },
-        "delete": {
-            "label": "Excluir conta",
-            "description": "Encerrar sua conta {brand} de vez."
-        }
-    },
     "language": {
         "field": "Idioma",
         "automatic": "Automático",

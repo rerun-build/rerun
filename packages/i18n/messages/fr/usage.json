@@ -1,6 +1,4 @@
 {
-    "title": "Consommation",
-    "description": "Tokens, modèles et dépenses de chaque coworker, en direct.",
     "live": "En direct",
     "truncated": "Seules les exécutions les plus récentes de la période sont affichées. Choisissez une période plus courte pour tout voir.",
     "lessThan": "<{amount}",

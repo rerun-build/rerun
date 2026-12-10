@@ -1,35 +1,4 @@
 {
-    "title": "الحساب",
-    "tabs": {
-        "profile": {
-            "label": "الملف الشخصي",
-            "description": "صورتك واسمك كما يراهما زملاؤك في الفريق."
-        },
-        "signIn": {
-            "label": "تسجيل الدخول",
-            "description": "طرق تسجيل الدخول إلى هذا الحساب."
-        },
-        "security": {
-            "label": "الأمان",
-            "description": "التحقق بخطوتين ومفاتيح المرور والأماكن التي سجّلت الدخول منها."
-        },
-        "language": {
-            "label": "اللغة",
-            "description": "اللغة التي يستخدمها {brand} معك."
-        },
-        "display": {
-            "label": "العرض",
-            "description": "مظهر {brand} على هذا الجهاز."
-        },
-        "desktop": {
-            "label": "تطبيق سطح المكتب",
-            "description": "كيف يعمل تطبيق Rerun على هذا الكمبيوتر."
-        },
-        "delete": {
-            "label": "حذف الحساب",
-            "description": "أغلق حسابك على {brand} نهائيًا."
-        }
-    },
     "language": {
         "field": "اللغة",
         "automatic": "تلقائي",

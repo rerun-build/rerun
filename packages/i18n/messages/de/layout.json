@@ -1,7 +1,5 @@
 {
     "loading": "Wird geladen...",
-    "theme": "Design",
-    "language": "Sprache",
     "signIn": "Anmelden",
     "purchaseCancelled": "Kauf abgebrochen",
     "help": {
@@ -98,8 +96,7 @@
             "settings": "Nur Admins können die Workspace-Einstellungen ändern",
             "servers": "Nur Admins können Server verwalten",
             "billing": "Nur Admins können die Abrechnung verwalten",
-            "auditLog": "Nur ein Admin kann den Audit-Log lesen",
-            "webhooks": "Nur Admins können Webhooks verwalten"
+            "auditLog": "Nur ein Admin kann den Audit-Log lesen"
         },
         "needsPlan": "Verfügbar, sobald deine kostenlose Testphase beginnt",
         "apiKeys": "API-Schlüssel & MCP",
@@ -111,10 +108,7 @@
         "vault": "Vault",
         "vaultSignedOut": "Eine App im Vault ist abgemeldet",
         "computers": "Computer",
-        "usage": "Verbrauch",
-        "auditLog": "Audit-Log",
         "servers": "Server",
-        "billing": "Abrechnung",
         "newWorkspace": "Neuer Workspace",
         "templates": "Vorlagen",
         "myTemplates": "Meine Vorlagen",
@@ -125,7 +119,6 @@
         "publicProfile": "Öffentliches Profil",
         "admin": "Admin",
         "adminPanel": "Admin-Bereich",
-        "notifications": "Benachrichtigungen",
         "account": "Konto",
         "signOut": "Abmelden",
         "inviteFriends": "Freunde einladen",
@@ -309,5 +302,62 @@
         "readGuide": "Anleitung lesen",
         "empty": "Noch keine Videos.",
         "loadFailed": "Die Academy konnte nicht geladen werden."
+    },
+    "settings": {
+        "title": "Einstellungen",
+        "description": "Dein Workspace und dein Konto, an einem Ort.",
+        "scopes": {
+            "workspace": "Workspace",
+            "account": "Mein Konto"
+        },
+        "entries": {
+            "general": {
+                "label": "Allgemein",
+                "description": "Name, Logo, Sprache und Zeitzone."
+            },
+            "members": {
+                "label": "Mitglieder",
+                "description": "Wer im Workspace ist und welche Rolle er hat."
+            },
+            "billing": {
+                "label": "Abrechnung",
+                "description": "Tarif, Guthaben und Rechnungen."
+            },
+            "usage": {
+                "label": "Verbrauch",
+                "description": "Was die Coworker ausgegeben haben, Tag für Tag."
+            },
+            "developers": {
+                "label": "API & MCP",
+                "description": "API-Schlüssel, MCP und Webhooks."
+            },
+            "auditLog": {
+                "label": "Audit-Log",
+                "description": "Wer was wann geändert hat."
+            },
+            "profile": {
+                "label": "Profil",
+                "description": "Dein Foto, dein Name und wie du dich anmeldest."
+            },
+            "security": {
+                "label": "Sicherheit",
+                "description": "Bestätigung in zwei Schritten, Passkeys und Sitzungen."
+            },
+            "notifications": {
+                "label": "Benachrichtigungen",
+                "description": "Was dich erreicht und wo."
+            },
+            "preferences": {
+                "label": "Präferenzen",
+                "description": "Sprache, Design und Textgröße."
+            }
+        },
+        "signOut": "Abmelden",
+        "dangerZone": "Gefahrenbereich",
+        "sections": {
+            "signIn": "Anmeldung",
+            "display": "Anzeige",
+            "desktop": "Desktop-App"
+        }
     }
 }

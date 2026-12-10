@@ -1,7 +1,5 @@
 {
     "loading": "Laden...",
-    "theme": "Thema",
-    "language": "Taal",
     "signIn": "Inloggen",
     "purchaseCancelled": "Aankoop geannuleerd",
     "help": {
@@ -95,7 +93,6 @@
         },
         "adminOnly": {
             "apiKeys": "Alleen een admin kan API-sleutels beheren",
-            "webhooks": "Alleen een admin kan webhooks beheren",
             "settings": "Alleen een admin kan de workspace-instellingen wijzigen",
             "servers": "Alleen een admin kan servers beheren",
             "billing": "Alleen een admin kan de facturering beheren",
@@ -112,10 +109,7 @@
         "vault": "Vault",
         "vaultSignedOut": "Een app in de Vault is uitgelogd",
         "computers": "Computers",
-        "usage": "Gebruik",
-        "auditLog": "Auditlog",
         "servers": "Servers",
-        "billing": "Facturatie",
         "inviteFriends": "Vrienden uitnodigen",
         "freeMonth": "Gratis maand",
         "newWorkspace": "Nieuwe workspace",
@@ -128,7 +122,6 @@
         "publicProfile": "Openbaar profiel",
         "admin": "Admin",
         "adminPanel": "Adminpaneel",
-        "notifications": "Meldingen",
         "account": "Account",
         "signOut": "Uitloggen"
     },
@@ -309,5 +302,62 @@
         "readGuide": "Lees de gids",
         "empty": "Nog geen video's.",
         "loadFailed": "De Academy kon niet worden geladen."
+    },
+    "settings": {
+        "title": "Instellingen",
+        "description": "Je workspace en je account, op één plek.",
+        "scopes": {
+            "workspace": "Workspace",
+            "account": "Mijn account"
+        },
+        "entries": {
+            "general": {
+                "label": "Algemeen",
+                "description": "Naam, logo, taal en tijdzone."
+            },
+            "members": {
+                "label": "Leden",
+                "description": "Wie er in de workspace zit, en welke rol."
+            },
+            "billing": {
+                "label": "Facturatie",
+                "description": "Abonnement, tegoed en facturen."
+            },
+            "usage": {
+                "label": "Gebruik",
+                "description": "Wat de coworkers hebben uitgegeven, dag voor dag."
+            },
+            "developers": {
+                "label": "API & MCP",
+                "description": "API-sleutels, MCP en webhooks."
+            },
+            "auditLog": {
+                "label": "Auditlog",
+                "description": "Wie wat wanneer heeft gewijzigd."
+            },
+            "profile": {
+                "label": "Profiel",
+                "description": "Je foto, je naam en hoe je inlogt."
+            },
+            "security": {
+                "label": "Beveiliging",
+                "description": "Verificatie in twee stappen, passkeys en sessies."
+            },
+            "notifications": {
+                "label": "Meldingen",
+                "description": "Wat je bereikt, en waar."
+            },
+            "preferences": {
+                "label": "Voorkeuren",
+                "description": "Taal, thema en tekstgrootte."
+            }
+        },
+        "signOut": "Uitloggen",
+        "dangerZone": "Gevarenzone",
+        "sections": {
+            "signIn": "Inloggen",
+            "display": "Weergave",
+            "desktop": "Desktop-app"
+        }
     }
 }

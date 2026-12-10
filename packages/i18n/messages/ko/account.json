@@ -1,35 +1,4 @@
 {
-    "title": "계정",
-    "tabs": {
-        "profile": {
-            "label": "프로필",
-            "description": "팀원에게 보이는 사진과 이름이에요."
-        },
-        "signIn": {
-            "label": "로그인",
-            "description": "이 계정에 로그인하는 방법이에요."
-        },
-        "security": {
-            "label": "보안",
-            "description": "2단계 인증, 패스키, 로그인된 기기."
-        },
-        "language": {
-            "label": "언어",
-            "description": "{brand}에서 사용할 언어예요."
-        },
-        "display": {
-            "label": "화면 표시",
-            "description": "이 기기에서 보이는 {brand}의 모습이에요."
-        },
-        "desktop": {
-            "label": "데스크톱 앱",
-            "description": "이 컴퓨터에서 Rerun 앱이 동작하는 방식이에요."
-        },
-        "delete": {
-            "label": "계정 삭제",
-            "description": "{brand} 계정을 영구적으로 닫아요."
-        }
-    },
     "language": {
         "field": "언어",
         "automatic": "자동",

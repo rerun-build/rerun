@@ -9,7 +9,7 @@ The server URL is the same for everyone:
 https://app.rerun.build/api/mcp/account
 ```
 
-It is an HTTP MCP server. Claude Desktop, claude.ai and the ChatGPT app take this URL alone and sign in by OAuth. Every other snippet below sends your key in an `Authorization` header. The app shows these same snippets with your real key already filled in, right after you create it, under the workspace pill then **API keys & MCP**.
+It is an HTTP MCP server. Claude Desktop, claude.ai and the ChatGPT app take this URL alone and sign in by OAuth. Every other snippet below sends your key in an `Authorization` header. The app shows these same snippets with your real key already filled in, right after you create it, under the workspace pill, then **Settings**, then **API & MCP**.
 
 <Info>
   Replace `rk_your_key` with the key you copied. See [Authentication](/api/authentication) if you do not have one yet.
@@ -39,7 +39,7 @@ These apps take a connector URL and nothing else, so they need no key: they sign
   </Step>
 </Steps>
 
-Only an admin of a workspace can connect an app to it, and the workspace needs API access, as for a key. The connection is a key named after the app (for example `Claude`) in **API keys & MCP**. Revoke it there to disconnect the app: its next call gets a `401` and it asks you to sign in again.
+Only an admin of a workspace can connect an app to it, and the workspace needs API access, as for a key. The connection is a key named after the app (for example `Claude`) in **Settings**, then **API & MCP**. Revoke it there to disconnect the app: its next call gets a `401` and it asks you to sign in again.
 
 ## Codex
 

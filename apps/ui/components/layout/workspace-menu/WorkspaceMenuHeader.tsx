@@ -2,7 +2,6 @@
 
 import { updateWorkspaceAction } from '@/app/api/_actions/workspace.actions'
 import type { WorkspaceManager } from '@/components/brand/useWorkspaceManager'
-import { DisabledWithReason } from '@/components/layout/workspace-menu/DisabledWithReason'
 import { DropdownMenuItem, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from '@/components/ui/dropdown-menu'
 import { EditableName } from '@/components/ui/editable-name'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -166,12 +165,11 @@ export function WorkspaceMenuHeader({
                     )}
                     {!workspace.is_sandbox && (
                         <div className="flex gap-1.5">
-                            <DisabledWithReason allowed={workspaceAdmin} reason={t('adminOnly.settings')} className="flex flex-1">
-                                <DropdownMenuItem disabled={!workspaceAdmin} onSelect={() => openWorkspacePanel('workspace')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
-                                    <SettingsIcon className="size-3.5" />
-                                    {t('settings')}
-                                </DropdownMenuItem>
-                            </DisabledWithReason>
+                            {/* Open to every member: the dialog lands on the first page they may use. */}
+                            <DropdownMenuItem onSelect={() => openWorkspacePanel('workspace')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
+                                <SettingsIcon className="size-3.5" />
+                                {t('settings')}
+                            </DropdownMenuItem>
                             <DropdownMenuItem onSelect={() => openWorkspacePanel('members')} className="h-7 flex-1 justify-center gap-1.5 rounded-md border border-border text-xs text-foreground">
                                 <UsersIcon className="size-3.5" />
                                 {t('members')}

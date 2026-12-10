@@ -1,35 +1,4 @@
 {
-    "title": "Account",
-    "tabs": {
-        "profile": {
-            "label": "Profiel",
-            "description": "Je foto en je naam, zoals je teamgenoten ze zien."
-        },
-        "signIn": {
-            "label": "Inloggen",
-            "description": "De manieren waarop je bij dit account inlogt."
-        },
-        "security": {
-            "label": "Beveiliging",
-            "description": "Verificatie in twee stappen, passkeys en waar je bent ingelogd."
-        },
-        "language": {
-            "label": "Taal",
-            "description": "De taal die {brand} met je spreekt."
-        },
-        "display": {
-            "label": "Weergave",
-            "description": "Hoe {brand} eruitziet op dit apparaat."
-        },
-        "desktop": {
-            "label": "Desktop-app",
-            "description": "Hoe de Rerun-app zich op deze computer gedraagt."
-        },
-        "delete": {
-            "label": "Account verwijderen",
-            "description": "Sluit je {brand}-account definitief."
-        }
-    },
     "language": {
         "field": "Taal",
         "automatic": "Automatisch",

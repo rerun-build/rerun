@@ -1,35 +1,4 @@
 {
-    "title": "Compte",
-    "tabs": {
-        "profile": {
-            "label": "Profil",
-            "description": "Votre photo et votre nom, tels que votre équipe les voit."
-        },
-        "signIn": {
-            "label": "Connexion",
-            "description": "Les moyens de vous connecter à ce compte."
-        },
-        "security": {
-            "label": "Sécurité",
-            "description": "Validation en deux étapes, clés d'accès et appareils où vous êtes connecté."
-        },
-        "language": {
-            "label": "Langue",
-            "description": "La langue que {brand} utilise avec vous."
-        },
-        "display": {
-            "label": "Affichage",
-            "description": "L'apparence de {brand} sur cet appareil."
-        },
-        "desktop": {
-            "label": "App de bureau",
-            "description": "Le comportement de l’app Rerun sur cet ordinateur."
-        },
-        "delete": {
-            "label": "Supprimer le compte",
-            "description": "Fermer définitivement votre compte {brand}."
-        }
-    },
     "language": {
         "field": "Langue",
         "automatic": "Automatique",

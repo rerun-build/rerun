@@ -2,7 +2,7 @@
 
 import { useBrand } from '@/components/brand/BrandProvider'
 import { exampleEmailDomain, isWhiteLabel } from '@rerun/contracts'
-import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
+import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import type { WorkspaceInviteRow, WorkspaceMember } from '@/app/api/_actions/members.actions'
 import type { MemberAccessView, MemberBoxAccess } from '@/app/api/_actions/space-access.actions'
 import type { BoxAccess } from '@/app/api/_auth/access'
@@ -22,7 +22,7 @@ import { SkeletonList } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import type { AuthorProfile } from '@/lib/chat/message-author'
-import { Loader2Icon, UsersIcon } from '@/lib/icons'
+import { Loader2Icon } from '@/lib/icons'
 import type { WorkspaceRole } from '@/supabase/session/SessionProvider'
 import { CardAvatar } from '@rerun/ui/chat'
 import { useTranslations } from 'next-intl'
@@ -64,20 +64,21 @@ export function WorkspaceMembersView(props: WorkspaceMembersViewProps) {
     const { opened, currentRole, busy, profileOf, onCloseMember, onScopeChange, onBoxLevelChange, onRestrictBox } = props
     const openedProfile = opened ? profileOf(opened.member.userId) : null
     const openedName = opened ? personLabel(openedProfile, opened.member.email, copy.teammate).title : ''
-    const header = opened
-        ? {
-              icon: <CardAvatar src={openedProfile?.photo} fileUrl={asIs} name={openedName} className="size-10" />,
-              title: t('boxes.title', { person: openedName }),
-              description: opened.member.email ?? undefined,
-              onBack: onCloseMember,
-              backLabel: t('title'),
-          }
-        : { icon: UsersIcon, title: t('title'), description: managed ? t('descriptionManaged') : t('description') }
+    useSettingsSubPage(
+        opened
+            ? {
+                  key: opened.member.userId,
+                  icon: <CardAvatar src={openedProfile?.photo} fileUrl={asIs} name={openedName} className="size-10" />,
+                  title: t('boxes.title', { person: openedName }),
+                  description: opened.member.email ?? undefined,
+                  onBack: onCloseMember,
+                  backLabel: t('title'),
+              }
+            : { key: 'list', description: managed ? t('descriptionManaged') : t('description') }
+    )
 
     return (
         <>
-            <DialogHeaderBar {...header} page={{ key: opened ? opened.member.userId : 'list', depth: opened ? 1 : 0 }} />
-
             <PanelSteps stepKey={opened ? opened.member.userId : 'list'} depth={opened ? 1 : 0}>
                 {opened ? (
                     <MemberBoxesView

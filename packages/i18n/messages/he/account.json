@@ -1,35 +1,4 @@
 {
-    "title": "חשבון",
-    "tabs": {
-        "profile": {
-            "label": "פרופיל",
-            "description": "התמונה והשם שלך, כפי שחברי הצוות רואים אותם."
-        },
-        "signIn": {
-            "label": "התחברות",
-            "description": "הדרכים שבהן אפשר להתחבר לחשבון הזה."
-        },
-        "security": {
-            "label": "אבטחה",
-            "description": "אימות דו-שלבי, מפתחות גישה והמקומות שבהם אתה מחובר."
-        },
-        "language": {
-            "label": "שפה",
-            "description": "השפה שבה {brand} פונה אליך."
-        },
-        "display": {
-            "label": "תצוגה",
-            "description": "איך {brand} נראה במכשיר הזה."
-        },
-        "desktop": {
-            "label": "אפליקציית מחשב",
-            "description": "איך אפליקציית Rerun מתנהגת במחשב הזה."
-        },
-        "delete": {
-            "label": "מחיקת החשבון",
-            "description": "לסגור את חשבון ה-{brand} שלך לצמיתות."
-        }
-    },
     "language": {
         "field": "שפה",
         "automatic": "אוטומטי",

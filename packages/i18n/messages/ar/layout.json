@@ -1,7 +1,5 @@
 {
     "loading": "جارٍ التحميل...",
-    "theme": "المظهر",
-    "language": "اللغة",
     "signIn": "تسجيل الدخول",
     "purchaseCancelled": "تم إلغاء الشراء",
     "help": {
@@ -98,8 +96,7 @@
             "settings": "وحده المسؤول يمكنه تغيير إعدادات مساحة العمل",
             "servers": "وحده المسؤول يمكنه إدارة الخوادم",
             "billing": "وحده المسؤول يمكنه إدارة الفوترة",
-            "auditLog": "وحده المسؤول يمكنه قراءة سجل التدقيق",
-            "webhooks": "لا يمكن إدارة خطافات الويب إلا لمشرف"
+            "auditLog": "وحده المسؤول يمكنه قراءة سجل التدقيق"
         },
         "needsPlan": "متاح بمجرد بدء تجربتك المجانية",
         "apiKeys": "مفاتيح API و MCP",
@@ -111,10 +108,7 @@
         "vault": "Vault",
         "vaultSignedOut": "تم تسجيل الخروج من أحد تطبيقات Vault",
         "computers": "أجهزة الكمبيوتر",
-        "usage": "الاستخدام",
-        "auditLog": "سجل التدقيق",
         "servers": "الخوادم",
-        "billing": "الفوترة",
         "inviteFriends": "ادعُ أصدقاءك",
         "freeMonth": "شهر مجاني",
         "newWorkspace": "مساحة عمل جديدة",
@@ -127,7 +121,6 @@
         "publicProfile": "الملف العام",
         "admin": "الإدارة",
         "adminPanel": "لوحة الإدارة",
-        "notifications": "الإشعارات",
         "account": "الحساب",
         "signOut": "تسجيل الخروج",
         "webhooks": "خطافات الويب"
@@ -309,5 +302,62 @@
         "readGuide": "قراءة الدليل",
         "empty": "لا توجد فيديوهات بعد.",
         "loadFailed": "تعذّر تحميل الأكاديمية."
+    },
+    "settings": {
+        "title": "الإعدادات",
+        "description": "مساحة عملك وحسابك في مكان واحد.",
+        "scopes": {
+            "workspace": "مساحة العمل",
+            "account": "حسابي"
+        },
+        "entries": {
+            "general": {
+                "label": "عام",
+                "description": "الاسم والشعار واللغة والمنطقة الزمنية."
+            },
+            "members": {
+                "label": "الأعضاء",
+                "description": "من في مساحة العمل ودور كل منهم."
+            },
+            "billing": {
+                "label": "الفوترة",
+                "description": "الخطة والرصيد والفواتير."
+            },
+            "usage": {
+                "label": "الاستخدام",
+                "description": "ما أنفقه الزملاء يومًا بيوم."
+            },
+            "developers": {
+                "label": "API و MCP",
+                "description": "مفاتيح API وMCP وخطافات الويب."
+            },
+            "auditLog": {
+                "label": "سجل التدقيق",
+                "description": "من غيّر ماذا ومتى."
+            },
+            "profile": {
+                "label": "الملف الشخصي",
+                "description": "صورتك واسمك وطريقة تسجيل دخولك."
+            },
+            "security": {
+                "label": "الأمان",
+                "description": "التحقق بخطوتين ومفاتيح المرور والجلسات."
+            },
+            "notifications": {
+                "label": "الإشعارات",
+                "description": "ما يصلك وأين."
+            },
+            "preferences": {
+                "label": "التفضيلات",
+                "description": "اللغة والمظهر وحجم النص."
+            }
+        },
+        "signOut": "تسجيل الخروج",
+        "dangerZone": "منطقة الخطر",
+        "sections": {
+            "signIn": "تسجيل الدخول",
+            "display": "العرض",
+            "desktop": "تطبيق سطح المكتب"
+        }
     }
 }

@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "API-ключі",
-        "description": "Підключіть Claude Code або будь-який MCP-клієнт до цього робочого простору.",
         "connectSection": "Підключити клієнт",
         "keysSection": "Ключі",
         "docsLink": "API-ключі",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "Вебхуки",
-        "description": "Надсилайте події запусків і схвалень у власні інструменти.",
         "adminOnly": "Лише адміністратор може керувати вебхуками",
         "endpointsSection": "Кінцеві точки",
         "emptyTitle": "Вебхуків ще немає",
@@ -617,7 +615,6 @@
         "confirm": "Очистити"
     },
     "notifications": {
-        "title": "Сповіщення",
         "tabs": {
             "coworkers": "Колеги",
             "alerts": "Попередження",

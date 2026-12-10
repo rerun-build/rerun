@@ -1,7 +1,5 @@
 {
     "loading": "Yükleniyor...",
-    "theme": "Tema",
-    "language": "Dil",
     "signIn": "Oturum aç",
     "purchaseCancelled": "Satın alma iptal edildi",
     "help": {
@@ -98,8 +96,7 @@
             "settings": "Çalışma alanı ayarlarını yalnızca bir yönetici değiştirebilir",
             "servers": "Sunucuları yalnızca bir yönetici yönetebilir",
             "billing": "Faturalandırmayı yalnızca bir yönetici yönetebilir",
-            "auditLog": "Denetim günlüğünü yalnızca bir yönetici okuyabilir",
-            "webhooks": "Webhook'ları yalnızca bir yönetici yönetebilir"
+            "auditLog": "Denetim günlüğünü yalnızca bir yönetici okuyabilir"
         },
         "needsPlan": "Ücretsiz denemeniz başladığında kullanılabilir",
         "apiKeys": "API anahtarları ve MCP",
@@ -111,10 +108,7 @@
         "vault": "Vault",
         "vaultSignedOut": "Vault'taki bir uygulamanın oturumu kapalı",
         "computers": "Bilgisayarlar",
-        "usage": "Kullanım",
-        "auditLog": "Denetim günlüğü",
         "servers": "Sunucular",
-        "billing": "Faturalandırma",
         "newWorkspace": "Yeni çalışma alanı",
         "templates": "Şablonlar",
         "myTemplates": "Şablonlarım",
@@ -125,7 +119,6 @@
         "publicProfile": "Herkese açık profil",
         "admin": "Yönetici",
         "adminPanel": "Yönetim paneli",
-        "notifications": "Bildirimler",
         "account": "Hesap",
         "signOut": "Oturumu kapat",
         "inviteFriends": "Arkadaşlarını davet et",
@@ -309,5 +302,62 @@
         "readGuide": "Rehberi oku",
         "empty": "Henüz video yok.",
         "loadFailed": "Academy yüklenemedi."
+    },
+    "settings": {
+        "title": "Ayarlar",
+        "description": "Çalışma alanınız ve hesabınız, tek yerde.",
+        "scopes": {
+            "workspace": "Çalışma alanı",
+            "account": "Hesabım"
+        },
+        "entries": {
+            "general": {
+                "label": "Genel",
+                "description": "Ad, logo, dil ve saat dilimi."
+            },
+            "members": {
+                "label": "Üyeler",
+                "description": "Çalışma alanında kimlerin olduğu ve rolleri."
+            },
+            "billing": {
+                "label": "Faturalandırma",
+                "description": "Plan, kredi ve faturalar."
+            },
+            "usage": {
+                "label": "Kullanım",
+                "description": "Coworker'ların günlük harcadıkları."
+            },
+            "developers": {
+                "label": "API ve MCP",
+                "description": "API anahtarları, MCP ve webhook'lar."
+            },
+            "auditLog": {
+                "label": "Denetim günlüğü",
+                "description": "Kim neyi ne zaman değiştirdi."
+            },
+            "profile": {
+                "label": "Profil",
+                "description": "Fotoğrafınız, adınız ve giriş yöntemleriniz."
+            },
+            "security": {
+                "label": "Güvenlik",
+                "description": "İki adımlı doğrulama, geçiş anahtarları ve oturumlar."
+            },
+            "notifications": {
+                "label": "Bildirimler",
+                "description": "Size ne ulaşır ve nereden."
+            },
+            "preferences": {
+                "label": "Tercihler",
+                "description": "Dil, tema ve metin boyutu."
+            }
+        },
+        "signOut": "Oturumu kapat",
+        "dangerZone": "Tehlikeli bölge",
+        "sections": {
+            "signIn": "Giriş",
+            "display": "Görünüm",
+            "desktop": "Masaüstü uygulaması"
+        }
     }
 }

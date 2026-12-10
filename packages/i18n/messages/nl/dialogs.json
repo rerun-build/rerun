@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "API-sleutels",
-        "description": "Koppel Claude Code of een andere MCP-client aan deze workspace.",
         "connectSection": "Client koppelen",
         "keysSection": "Sleutels",
         "docsLink": "API-sleutels",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "Webhooks",
-        "description": "Stuur gebeurtenissen over runs en goedkeuringen naar je eigen tools.",
         "adminOnly": "Alleen een admin kan webhooks beheren",
         "endpointsSection": "Endpoints",
         "emptyTitle": "Nog geen webhook",
@@ -617,7 +615,6 @@
         "confirm": "Leegmaken"
     },
     "notifications": {
-        "title": "Meldingen",
         "tabs": {
             "coworkers": "Coworkers",
             "alerts": "Waarschuwingen",

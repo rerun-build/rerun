@@ -1,0 +1,41 @@
+'use client'
+
+import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
+import { ViewMenuRow } from '@/components/workspace-view/ViewMenuRow'
+import { accountLabel } from '@/lib/auth/placeholder-email'
+import { readProfile } from '@/lib/auth/user-profile'
+import { LogOutIcon } from '@/lib/icons'
+import { useAccountStore } from '@/stores/account.store'
+import { useSession } from '@/supabase/session/SessionProvider'
+import { CardAvatar } from '@rerun/ui/chat'
+import { useTranslations } from 'next-intl'
+
+// The person at the foot of the menu: one row opens their side of the settings, where the theme, the
+// language and the notifications now live.
+export function WorkspaceMenuAccount({ onSignOut }: { onSignOut: () => void }) {
+    const t = useTranslations('layout.workspaceMenu')
+    const openAccount = useAccountStore(s => s.openAccount)
+    const { session } = useSession()
+    const authUser = session?.user
+    const profile = authUser ? readProfile(authUser) : null
+    const email = accountLabel(authUser?.email)
+    const name = profile?.name || email || t('account')
+    return (
+        <>
+            <ViewMenuRow />
+            <DropdownMenuItem onSelect={() => openAccount()} className="gap-2.5 p-1.5">
+                <CardAvatar src={profile?.avatarUrl ?? undefined} name={name} className="size-7 shrink-0 rounded-full text-xs" />
+                <span className="min-w-0 flex-1">
+                    <span dir="auto" className="block truncate text-sm font-medium text-foreground">
+                        {name}
+                    </span>
+                    {email && email !== name && <span className="block truncate text-xs text-muted-foreground">{email}</span>}
+                </span>
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={onSignOut} className="gap-2 text-muted-foreground">
+                <LogOutIcon className="size-4" />
+                {t('signOut')}
+            </DropdownMenuItem>
+        </>
+    )
+}

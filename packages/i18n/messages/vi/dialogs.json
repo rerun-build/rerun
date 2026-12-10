@@ -354,7 +354,6 @@
     },
     "apiKeys": {
         "title": "Khóa API",
-        "description": "Kết nối Claude Code hoặc bất kỳ ứng dụng khách MCP nào với workspace này.",
         "connectSection": "Kết nối một ứng dụng khách",
         "keysSection": "Khóa",
         "docsLink": "Khóa API",
@@ -418,7 +417,6 @@
     },
     "webhooks": {
         "title": "Webhook",
-        "description": "Gửi sự kiện lượt chạy và phê duyệt đến công cụ của riêng bạn.",
         "adminOnly": "Chỉ quản trị viên mới quản lý được webhook",
         "endpointsSection": "Endpoint",
         "emptyTitle": "Chưa có webhook nào",
@@ -617,7 +615,6 @@
         "confirm": "Dọn sạch"
     },
     "notifications": {
-        "title": "Thông báo",
         "tabs": {
             "coworkers": "Coworker",
             "alerts": "Cảnh báo",

@@ -17,7 +17,7 @@ import type { ActionResult } from '@/app/api/_actions/space.actions'
 import { SecurityPanel } from '@/components/account/SecurityPanel'
 import { syncWebPush } from '@/lib/notifications/web-push'
 import { AuthenticatorAppStep, BackupCodesStep, PasskeyNameStep } from '@/components/account/SecuritySteps'
-import { useAccountSubPage } from '@/components/account/account-sub-page'
+import { useSettingsSubPage } from '@/components/settings/settings-sub-page'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { useErrorText } from '@/hooks/useErrorText'
@@ -243,7 +243,7 @@ export function SecurityTab() {
         URL.revokeObjectURL(link.href)
     }
 
-    useAccountSubPage(
+    useSettingsSubPage(
         step.kind === 'app'
             ? { key: 'app', icon: Smartphone, title: t('setup.app.title'), onBack: () => void leaveAppSetup() }
             : step.kind === 'codes'

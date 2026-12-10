@@ -1,6 +1,4 @@
 {
-    "title": "Kullanım",
-    "description": "Her coworker'ın token, model ve harcama verileri, canlı.",
     "live": "Canlı",
     "truncated": "Bu dönemin yalnızca en son çalıştırmaları gösteriliyor. Hepsini görmek için daha kısa bir dönem seçin.",
     "lessThan": "<{amount}",

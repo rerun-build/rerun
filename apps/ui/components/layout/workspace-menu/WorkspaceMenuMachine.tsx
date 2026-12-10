@@ -3,7 +3,7 @@
 import { DisabledWithReason } from '@/components/layout/workspace-menu/DisabledWithReason'
 import { useVaultSignedOut } from '@/components/layout/WorkspaceMenuReads'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
-import { BarChart3Icon, BrainIcon, LockIcon, LockKeyholeIcon, MonitorIcon, ScrollTextIcon } from '@/lib/icons'
+import { BrainIcon, LockIcon, LockKeyholeIcon, MonitorIcon } from '@/lib/icons'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import type { WorkspaceFeatures } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
@@ -18,7 +18,6 @@ export function WorkspaceMenuMachine({
     whiteLabel,
     needsPlan,
     needsPlanReason,
-    workspaceAdmin,
     brainProposals,
     vaultSignedOut,
 }: {
@@ -26,7 +25,6 @@ export function WorkspaceMenuMachine({
     whiteLabel: boolean
     needsPlan: boolean
     needsPlanReason: string
-    workspaceAdmin: boolean
     brainProposals: number
     vaultSignedOut: number | null
 }) {
@@ -71,22 +69,6 @@ export function WorkspaceMenuMachine({
                     <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('computers')} className="gap-2 text-muted-foreground">
                         <MonitorIcon className="size-4" />
                         {t('computers')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {features.usage && (
-                <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
-                    <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('usage')} className="gap-2 text-muted-foreground">
-                        <BarChart3Icon className="size-4" />
-                        {t('usage')}
-                    </DropdownMenuItem>
-                </DisabledWithReason>
-            )}
-            {features.auditLog && (
-                <DisabledWithReason allowed={workspaceAdmin && !needsPlan} reason={workspaceAdmin ? needsPlanReason : t('adminOnly.auditLog')}>
-                    <DropdownMenuItem disabled={!workspaceAdmin || needsPlan} onSelect={() => openWorkspacePanel('audit_log')} className="gap-2 text-muted-foreground">
-                        <ScrollTextIcon className="size-4" />
-                        {t('auditLog')}
                     </DropdownMenuItem>
                 </DisabledWithReason>
             )}

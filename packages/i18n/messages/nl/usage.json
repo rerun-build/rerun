@@ -1,6 +1,4 @@
 {
-    "title": "Gebruik",
-    "description": "Tokens, modellen en kosten van elke coworker, live bijgehouden.",
     "live": "Live",
     "truncated": "Alleen de meest recente runs van deze periode worden getoond. Kies een kortere periode om ze allemaal te zien.",
     "lessThan": "<{amount}",
