@@ -4,6 +4,9 @@ import { dialog, openWorkspaceMenu } from '../steps.mjs'
 const invoiceChaserSwitch = ({ page }) =>
     dialog({ page }).getByText('Invoice Chaser', { exact: true }).locator('xpath=ancestor::*[.//button[@role="switch"]][1]').getByRole('switch')
 
+// The side column lists each account on two lines, its name then its app and who holds it.
+const gmailInColumn = ({ page }) => dialog({ page }).getByRole('navigation').getByRole('button', { name: /Gmail/ }).first()
+
 const openVault = async ({ page, base }) => {
     await openWorkspaceMenu(page, base)
     await page.getByRole('menuitem', { name: 'Vault', exact: true }).click()
@@ -16,7 +19,7 @@ export default {
         {
             name: 'vault-list',
             open: openVault,
-            ready: ({ page }) => dialog({ page }).getByText('Gmail', { exact: true }),
+            ready: gmailInColumn,
             frame: dialog,
             fit: true,
         },
@@ -27,9 +30,7 @@ export default {
             // The light pass leaves Invoice Chaser switched on: the dark pass starts from off again.
             open: async (ctx) => {
                 await openVault(ctx)
-                await dialog(ctx).getByText('Gmail', { exact: true }).click()
-                const finance = dialog(ctx).getByRole('button', { name: /^Finance/ })
-                if ((await finance.getAttribute('aria-expanded')) === 'false') await finance.click()
+                await gmailInColumn(ctx).click()
                 const toggle = invoiceChaserSwitch(ctx)
                 await toggle.waitFor()
                 if ((await toggle.getAttribute('aria-checked')) === 'true') {

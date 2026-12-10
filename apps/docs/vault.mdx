@@ -20,21 +20,23 @@ The Vault lives on your workspace's machine. On Rerun Cloud, the entry stays dis
 
 | Entry | What it is |
 | --- | --- |
-| **Apps** | Apps of the library you signed in to, shown as tiles with their logo, and the accounts of paid apps |
+| **Apps** | Apps of the library you signed in to, one entry per account, and the accounts of paid apps |
 | **MCP server** | A server of your own, by address or by command |
 | **Secret** | A key or a token your coworkers read as a variable |
 
-Each entry says who uses it: **Every coworker**, the names of the coworkers, or **No coworker yet**. From 8 entries on, a search field appears on top.
+The Vault lists its entries in a column on the left, with **Add** on top: first **Needs a hand**, the entries signed out or waiting on a setup, then **Apps**, then **Servers and keys**. Each entry reads on two lines: the account's name, then its app and who uses it, like `Gmail · Lea, Max`, `Notion · Every coworker` or `GitHub · No coworker yet`. The first entry opens beside the column; click another to open it.
 
-<Shot src="/images/vault/vault-list" alt="The Vault with three connected apps, Gmail, HubSpot and Stripe, and a secret, each tile showing the coworkers that use it" />
+On a phone, the Vault is a single list: one card per app, its accounts under it when it has several, then **Servers and keys**. From 8 entries on, a search field appears on top. An entry opens on its own page, with a back arrow.
+
+<Shot src="/images/vault/vault-list" alt="The Vault with its column of accounts on the left, each with its app and the coworkers that use it, and the first account open beside it" />
 
 ### Statuses
 
-Each app and each MCP server shows its status, on its tile and in its entry. A secret shows none while it works. The status is the one the Vault last recorded: run a [connection test](#test-a-connection) to check it now.
+Each app and each MCP server shows its status in its entry. The column of the Vault only shows the statuses that need a hand, like **Signed out**. A secret shows none while it works. The status is the one the Vault last recorded: run a [connection test](#test-a-connection) to check it now.
 
 | Badge | What it means |
 | --- | --- |
-| **Connected** | It is signed in and has not been tested yet, or it passed its last test but no coworker uses it. A paid app's account shows it once it is ready. Before any test, and for a paid app's account, the list shows it as a green dot, the entry as the word |
+| **Connected** | It is signed in and has not been tested yet, or it passed its last test but no coworker uses it. A paid app's account shows it once it is ready. Before any test, and for a paid app's account, the phone list shows it as a green dot, the entry as the word |
 | **Operational** | It passed its last test: its server listed tools, and at least one coworker uses it |
 | **No tools** | Its server answered its last test but listed no tool: its coworkers have nothing to call |
 | **No answer** | Its server was down or too slow at its last test. The key is kept: test it again later |
@@ -87,12 +89,15 @@ Signing in again, or a test that passes, closes the alert: the next time the con
   <Step title="Sign in or fill the form">
     For an app, search it with **Search apps**, or narrow the list with the filter button (a funnel icon) next to it: **Direct** hides the apps that [go through a third party](/agents/apps#apps-that-go-through-a-third-party), **Premium** keeps only the paid apps, when your plan offers them. Then sign in or paste its key. A key is [tested](/agents/apps#the-connection-test) before the app shows **Connected**. Apps like Gmail, Google Drive and Outlook sign in here too, with no coworker needed. In the [desktop app](/desktop-app), the sign-in opens in your browser and the app picks it up once you approve. LinkedIn Pro and WhatsApp Pro come first in the list and open their own window, where you connect the account and its slot: the account then opens in the Vault. See the forms below for a server or a secret.
   </Step>
+  <Step title="Name the account">
+    Once an app is signed in, **Name this account** asks for its **Account name**, filled with what the sign-in reported, like its email, or with the app and a number, like `Gmail 2`. Pick one that tells it apart, type your own or click **Work** or **Personal**, then **Save**. **Save** stays off while the name is empty or already taken by another account of the same app. Leave the page without saving and the account keeps the name its sign-in reported: you can [rename it](#rename-an-account) later.
+  </Step>
   <Step title="Pick its coworkers">
-    The entry opens once it is added: switch it on for the coworkers that should use it. See [Share an entry](#share-an-entry).
+    The entry opens once it is named (an MCP server or a secret opens once it is added): switch it on for the coworkers that should use it. See [Share an entry](#share-an-entry).
   </Step>
 </Steps>
 
-Any app with an account can be added several times, one entry per account, and a coworker can use them all: it goes by the name of each account, and asks you which one when several fit. The accounts of the [paid apps](#paid-apps) are connected in their own window. The second one is named after the app and a number, like `GitHub 2`, until its sign-in reports an email or a workspace name. To tell them apart, [rename them](#rename-an-account).
+Any app with an account can be added several times, one entry per account, and a coworker can use them all: it goes by the name of each account, and asks you which one when several fit. The accounts of the [paid apps](#paid-apps) are connected in their own window. Each new account of an app is [named](#add-to-the-vault) right after its sign-in, so two accounts never look alike; [rename them](#rename-an-account) any time.
 
 ### Add a secret
 
@@ -132,9 +137,10 @@ Open an entry to see its **Coworkers**:
 <Loop src="/images/vault/vault-share-entry" alt="The Gmail entry of the Vault, where switching on Invoice Chaser gives it the app" />
 
 - Switch on **Every coworker** to give it to the whole workspace. Coworkers added later get it too.
-- Or switch it on coworker by coworker. The Chief of Staff comes first, then the coworkers under the name of their Box, in the order of the **Classic** view.
+- Or switch it on coworker by coworker, one tile per coworker. The Chief of Staff and the coworkers outside a Box come first, then the coworkers under the name of their Box, in the order of the **Classic** view.
+- Or switch on a whole Box: the switch next to its name gives the entry to every coworker of the Box you manage, and switched off it takes it back from all of them. Under the name, a line says how many have it, like `2 of 3 have it`. The switch is on once they all have it.
 
-Click a Box to fold it or open it. The number next to its name says how many of its coworkers have the entry, like `1/4`. The Boxes with at least one open on their own, the others stay folded, and all of them do while **Every coworker** is on. A workspace whose coworkers all sit in one Box shows them in a plain list.
+While **Every coworker** is on, every switch below shows on and is locked. A workspace whose coworkers all sit in one Box shows them without its header.
 
 A coworker cannot get the same variable or the same server name from two entries: the Vault refuses with **already gets {name} from another Vault entry**. An account added while its app took a single account shares its names with the first one: delete it and add it again to give it names of its own.
 
@@ -144,7 +150,7 @@ The entry also lists the names of its **Variables**, never their values.
 
 Open an app's entry and click the pencil next to its name, at the top. Type a name, up to 60 characters, like `Acme org` or `Personal`, then press Enter or click elsewhere. Escape cancels.
 
-The name replaces the account line under the app's name everywhere: on its tile, in a coworker's **Apps** tab, on the **Use** button of an app card in the chat, and in what coworkers read about their apps. Signing in to the account again keeps it.
+The name replaces the account line under the app's name everywhere: in the Vault, in a coworker's **Apps** tab, on the **Use** button of an app card in the chat, and in what coworkers read about their apps. Signing in to the account again keeps it.
 
 To go back to the name the account had, empty the field and press Enter: the field shows that name while it is empty.
 
@@ -152,15 +158,15 @@ To go back to the name the account had, empty the field and press Enter: the fie
 
 Open the secret and click the pencil next to its name, at the top. Type the new name, up to 120 characters, then press Enter or click elsewhere. Escape cancels, and so does an empty field: a secret always keeps a name.
 
-Only the name changes. The values, the variable coworkers read them under, and the coworkers that use it stay as they are, so nothing has to be typed again and the coworkers keep working. The new name shows on its tile, in a coworker's **Apps** tab and in what coworkers read about their Vault.
+Only the name changes. The values, the variable coworkers read them under, and the coworkers that use it stay as they are, so nothing has to be typed again and the coworkers keep working. The new name shows in the Vault, in a coworker's **Apps** tab and in what coworkers read about their Vault.
 
 ### Delete an entry
 
-Click **Delete** at the bottom of an entry. The confirmation names the coworkers that lose it.
+Click **Delete** in the footer of an entry. The confirmation names the coworkers that lose it.
 
 ## Ask the Chief of Staff
 
-The [Chief of Staff](/chief-of-staff) manages the Vault for you. Ask it "what is in the Vault?", "give the Gmail account to Lea" or "take Notion back from the Support coworker": it reads the entries, lends them, takes them back and renames an account or a secret, with your rights. Ask it to "add Notion to the Vault" or "add our docs server": it adds the entry, then opens the Vault on it so you sign in or type the key yourself. It does the same for an entry whose sign-in expired. Ask it to "add our OpenAI key to the Vault and give it to Lea": it shows a masked form, and the key you type goes straight to the Vault, lent to Lea, without ever entering the chat. The [iPhone app](/iphone-app) does not show that form yet: it links to the conversation on the web. It asks you before it deletes an entry, naming the coworkers that lose it.
+The [Chief of Staff](/chief-of-staff) manages the Vault for you. Ask it "what is in the Vault?", "give the Gmail account to Lea" or "take Notion back from the Support coworker": it reads the entries, lends them, takes them back and renames an account or a secret, with your rights. When two accounts of an app read alike, it names them on its own, from the email or the organization they signed in with, and tells you. Ask it to "add Notion to the Vault" or "add our docs server": it adds the entry, then opens the Vault on it so you sign in or type the key yourself. It does the same for an entry whose sign-in expired. Ask it to "add our OpenAI key to the Vault and give it to Lea": it shows a masked form, and the key you type goes straight to the Vault, lent to Lea, without ever entering the chat. The [iPhone app](/iphone-app) does not show that form yet: it links to the conversation on the web. It asks you before it deletes an entry, naming the coworkers that lose it.
 
 ## From a coworker
 
