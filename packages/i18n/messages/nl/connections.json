@@ -140,9 +140,6 @@
         "planLimit": "{name}-limiet verbruikt",
         "monthlyCredits": "Maandtegoed verbruikt"
     },
-    "providerPicker": {
-        "added": "Toegevoegd"
-    },
     "status": {
         "paused": "Gepauzeerd",
         "notIncluded": "Niet inbegrepen",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Standaardmodel",
             "backups": "Reservemodellen",
-            "included": "Inbegrepen",
-            "plans": "Je abonnementen",
-            "keys": "Je API-sleutels",
-            "noPlan": "Je abonnementen en API-sleutels"
-        },
-        "pitch": {
-            "plans": "Gebruik je al {tools}? Je coworkers kunnen op je abonnement draaien.",
-            "keysWithCustom": "Betaal je provider direct, per token, of draai je eigen model.",
-            "keys": "Betaal je provider direct, per token."
+            "lastResort": "Laatste redmiddel"
         },
         "default": {
             "via": "Via {source}. Coworkers zonder eigen model draaien hierop.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Reservemodel toevoegen",
+            "addHint": "Neemt over als een abonnement op is",
             "rank": "{rank, selectordinal, other {#e}} · via {source}",
             "rankNotReady": "{rank, selectordinal, other {#e}} · {source} is niet klaar, overgeslagen",
             "moveUp": "{model} omhoog",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Abonnement toevoegen",
-        "addApiKey": "API-sleutel toevoegen"
+        "addApiKey": "API-sleutel toevoegen",
+        "sections": {
+            "models": {
+                "label": "Routering",
+                "description": "Welk model draait en wat neemt het over"
+            },
+            "plans": {
+                "label": "Abonnementen",
+                "description": "Draai op een abonnement waar je al voor betaalt"
+            },
+            "keys": {
+                "label": "API-sleutels",
+                "description": "Betaal je provider rechtstreeks, per token"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Inloggen met code toestaan in ChatGPT",

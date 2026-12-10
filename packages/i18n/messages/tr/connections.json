@@ -140,9 +140,6 @@
         "planLimit": "{name} limiti kullanımı",
         "monthlyCredits": "Kullanılan aylık krediler"
     },
-    "providerPicker": {
-        "added": "Eklendi"
-    },
     "status": {
         "paused": "Duraklatıldı",
         "notIncluded": "Dahil değil",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Varsayılan model",
             "backups": "Yedekler",
-            "included": "Dahil",
-            "plans": "Abonelikleriniz",
-            "keys": "API anahtarlarınız",
-            "noPlan": "Abonelikleriniz ve API anahtarlarınız"
-        },
-        "pitch": {
-            "plans": "Zaten {tools} kullanıyor musunuz? coworker'larınız planınızla çalışabilir.",
-            "keysWithCustom": "Sağlayıcınıza token başına doğrudan ödeyin ya da kendi modelinizi çalıştırın.",
-            "keys": "Sağlayıcınıza token başına doğrudan ödeyin."
+            "lastResort": "Son çare"
         },
         "default": {
             "via": "{source} üzerinden. Kendi modeli olmayan coworker'lar bununla çalışır.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Yedek ekle",
+            "addHint": "Bir plan tükendiğinde devreye girer",
             "rank": "{rank, selectordinal, other {#.}} · {source} üzerinden",
             "rankNotReady": "{rank, selectordinal, other {#.}} · {source} hazır değil, atlandı",
             "moveUp": "Yukarı taşı: {model}",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Abonelik ekle",
-        "addApiKey": "API anahtarı ekle"
+        "addApiKey": "API anahtarı ekle",
+        "sections": {
+            "models": {
+                "label": "Yönlendirme",
+                "description": "Hangi model çalışır, ne devralır"
+            },
+            "plans": {
+                "label": "Abonelikler",
+                "description": "Zaten ödediğiniz bir planla çalışın"
+            },
+            "keys": {
+                "label": "API anahtarları",
+                "description": "Sağlayıcınıza doğrudan, token başına ödeyin"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "ChatGPT'de kodla girişe izin verin",

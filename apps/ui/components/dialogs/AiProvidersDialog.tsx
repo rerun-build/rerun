@@ -3,6 +3,7 @@
 import { AiProvidersPanel, type InitialConnection } from '@/components/connections/AiProvidersPanel'
 import { PanelDialogContent } from '@/components/dialogs/PanelDialogContent'
 import { Dialog } from '@/components/ui/dialog'
+import type { AiSection } from '@/lib/settings/panels'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import type { Provider } from '@rerun/contracts'
 import { useEffect, useState } from 'react'
@@ -16,25 +17,29 @@ export function AiProvidersDialog({ open, onOpenChange }: { open: boolean; onOpe
     // next render, so what it carried is held here until that panel picks it up.
     const [initialConnection, setInitialConnection] = useState<InitialConnection | null>(null)
     const [initialAddProvider, setInitialAddProvider] = useState<Exclude<Provider, 'rerun'> | null>(null)
+    const [initialSection, setInitialSection] = useState<AiSection | null>(null)
 
     useEffect(() => {
-        if (!focus?.connectionId && !focus?.addProvider) return
+        if (!focus?.connectionId && !focus?.addProvider && !focus?.aiSection) return
         /* eslint-disable react-hooks/set-state-in-effect */
         if (focus.connectionId) setInitialConnection({ connectionId: focus.connectionId, reconnect: focus.reconnect ?? false })
         if (focus.addProvider) setInitialAddProvider(focus.addProvider)
+        if (focus.aiSection) setInitialSection(focus.aiSection)
         /* eslint-enable react-hooks/set-state-in-effect */
         clearFocus()
     }, [focus, clearFocus])
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
-            <PanelDialogContent className="sm:h-[min(48rem,90dvh)] sm:max-w-2xl">
+            <PanelDialogContent className="sm:h-[min(48rem,90dvh)] sm:max-w-4xl">
                 <div className="flex min-h-0 flex-1 flex-col">
                     <AiProvidersPanel
                         initialConnection={initialConnection}
                         onInitialConnectionConsumed={() => setInitialConnection(null)}
                         initialAddProvider={initialAddProvider}
                         onInitialAddProviderConsumed={() => setInitialAddProvider(null)}
+                        initialSection={initialSection}
+                        onInitialSectionConsumed={() => setInitialSection(null)}
                     />
                 </div>
             </PanelDialogContent>

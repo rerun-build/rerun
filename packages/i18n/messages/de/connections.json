@@ -140,9 +140,6 @@
         "planLimit": "{name}-Limit verbraucht",
         "monthlyCredits": "Monatsguthaben verbraucht"
     },
-    "providerPicker": {
-        "added": "Hinzugefügt"
-    },
     "status": {
         "paused": "Pausiert",
         "notIncluded": "Nicht enthalten",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Standardmodell",
             "backups": "Ausweichmodelle",
-            "included": "Inklusive",
-            "plans": "Deine Abos",
-            "keys": "Deine API-Schlüssel",
-            "noPlan": "Deine Abos und API-Schlüssel"
-        },
-        "pitch": {
-            "plans": "Du nutzt schon {tools}? Deine Coworker können mit deinem Abo laufen.",
-            "keysWithCustom": "Bezahl deinen Anbieter direkt, pro Token, oder betreibe dein eigenes Modell.",
-            "keys": "Bezahl deinen Anbieter direkt, pro Token."
+            "lastResort": "Letzter Ausweg"
         },
         "default": {
             "via": "Über {source}. Coworker ohne eigenes Modell laufen damit.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Ausweichmodell hinzufügen",
+            "addHint": "Springt ein, wenn ein Tarif aufgebraucht ist",
             "rank": "{rank, selectordinal, other {#.}} · über {source}",
             "rankNotReady": "{rank, selectordinal, other {#.}} · {source} ist nicht bereit, übersprungen",
             "moveUp": "{model} nach oben",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Abo hinzufügen",
-        "addApiKey": "API-Schlüssel hinzufügen"
+        "addApiKey": "API-Schlüssel hinzufügen",
+        "sections": {
+            "models": {
+                "label": "Routing",
+                "description": "Welches Modell läuft und was übernimmt"
+            },
+            "plans": {
+                "label": "Abos",
+                "description": "Nutze einen Tarif, den du bereits bezahlst"
+            },
+            "keys": {
+                "label": "API-Schlüssel",
+                "description": "Bezahle deinen Anbieter direkt, pro Token"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Anmeldung per Code in ChatGPT erlauben",

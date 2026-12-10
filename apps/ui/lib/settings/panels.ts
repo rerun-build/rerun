@@ -43,3 +43,9 @@ export const PANEL_SETTINGS_PAGE: Partial<Record<WorkspaceDialogPanel, SettingsP
     usage: 'usage',
     audit_log: 'audit_log',
 }
+
+// The sections of the AI providers dialog, in the order of its menu: the routing of models, the
+// subscriptions, the API keys, and the Rerun credit at its foot.
+export const AI_SECTIONS = ['models', 'plans', 'keys', 'included'] as const
+
+export type AiSection = (typeof AI_SECTIONS)[number]

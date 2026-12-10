@@ -9,6 +9,21 @@ import { RERUN_CONNECTION_ID, addableProviderSchema } from '@rerun/contracts'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
+import type { ComponentProps } from 'react'
+
+// A dashed empty slot where the next subscription, key or backup goes.
+export function AddSlot({ className, ...props }: ComponentProps<'button'>) {
+    return (
+        <button
+            type="button"
+            {...props}
+            className={cn(
+                'group flex w-full items-center gap-3 rounded-xl border border-dashed border-muted-foreground/30 p-3 text-start transition-colors hover:border-muted-foreground/60 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60',
+                className,
+            )}
+        />
+    )
+}
 
 export function SourceStatus({ source, credit }: { source: BoxConnection; credit: RerunCredit }) {
     const t = useTranslations('connections.status')
@@ -54,11 +69,6 @@ export function SourceAvatar({ provider, size = 'md' }: { provider: string; size
             <ProviderIcon provider={provider} className={size === 'sm' ? 'size-3.5' : 'size-4.5'} />
         </span>
     )
-}
-
-export function CreditMeter({ percent, className }: { percent: number; className?: string }) {
-    const t = useTranslations('connections.meter')
-    return <Progress value={percent} size="md" tone={percent >= 100 ? 'destructive' : 'brand'} label={t('monthlyCredits')} className={className} />
 }
 
 export function PlanLimitMeter({ percent, label, className }: { percent: number; label: string; className?: string }) {

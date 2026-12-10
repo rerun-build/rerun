@@ -218,7 +218,7 @@ function ManagedNotice({ manager, notGiven, onConnectProvider, ownConnection }: 
                             </Button>
                         </div>
                     )}
-                    <Button size="sm" variant="outline" className="w-full" onClick={() => openAiProviders()}>
+                    <Button size="sm" variant="outline" className="w-full" onClick={() => openAiProviders('keys')}>
                         <KeyIcon className="size-3.5" />
                         {t('lifetime.apiKeyTitle')}
                     </Button>
@@ -250,7 +250,7 @@ function LifetimeNotice({ onConnectProvider, ownConnection, claudePlanOffered }:
             ) : onConnectProvider ? (
                 <>
                     <p className="text-sm">{claudePlanOffered ? t('lifetime.connectProviderWithClaude') : t('lifetime.connectProvider')}</p>
-                    <NoticeActions actions={[{ key: 'api-key', leading: <Icon icon={KeyIcon} size="sm" />, title: t('lifetime.apiKeyTitle'), description: t('lifetime.apiKeyDescription'), cta: t('lifetime.apiKeyCta'), onClick: () => openAiProviders() }]} />
+                    <NoticeActions actions={[{ key: 'api-key', leading: <Icon icon={KeyIcon} size="sm" />, title: t('lifetime.apiKeyTitle'), description: t('lifetime.apiKeyDescription'), cta: t('lifetime.apiKeyCta'), onClick: () => openAiProviders('keys') }]} />
                     <div className="flex items-center gap-2 text-xs uppercase">
                         <span className="flex-1 border-t" />
                         <span className="text-muted-foreground">{t('or')}</span>
@@ -277,7 +277,7 @@ function LifetimeNotice({ onConnectProvider, ownConnection, claudePlanOffered }:
             ) : (
                 <>
                     <p className="text-sm">{t('lifetime.body')}</p>
-                    <NoticeActions actions={[{ key: 'connect', leading: <Icon icon={LinkIcon} size="sm" />, title: t('lifetime.connectTitle'), description: claudePlanOffered ? t('lifetime.connectDescriptionWithClaude') : t('lifetime.connectDescription'), cta: t('lifetime.connectCta'), onClick: () => openAiProviders() }]} />
+                    <NoticeActions actions={[{ key: 'connect', leading: <Icon icon={LinkIcon} size="sm" />, title: t('lifetime.connectTitle'), description: claudePlanOffered ? t('lifetime.connectDescriptionWithClaude') : t('lifetime.connectDescription'), cta: t('lifetime.connectCta'), onClick: () => openAiProviders('plans') }]} />
                 </>
             )}
         </div>

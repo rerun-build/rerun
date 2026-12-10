@@ -4,17 +4,15 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { AddProviderPage } from '@/components/connections/AddProviderPage'
 import { AddCustomProviderPage } from '@/components/connections/custom/AddCustomProviderPage'
-import { BackupsGroup } from '@/components/connections/BackupsGroup'
+import { AiProvidersAside, AiSectionBody, useSectionHeader } from '@/components/connections/AiProvidersList'
 import { ConnectionDetail } from '@/components/connections/ConnectionDetail'
 import { DefaultModelPicker } from '@/components/connections/DefaultModelPicker'
-import { NoPlanNotice, useClaudePlanOffered, useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
-import { ProviderPicker } from '@/components/connections/ProviderPicker'
-import { CreditMeter, PlanLimitMeter, SourceAvatar, SourceStatus, SourceSubtitle } from '@/components/connections/SourceBits'
+import { useClaudePlanOffered, useNeedsPlanToConnect } from '@/components/connections/NoPlanNotice'
+import { SourceAvatar, SourceStatus, SourceSubtitle } from '@/components/connections/SourceBits'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { EditableName } from '@/components/ui/editable-name'
 import { Icon } from '@/components/ui/icon'
-import { PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -24,32 +22,30 @@ import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import {
     keyProviders,
-    PLAN_LABELS,
     connectMethod,
     planProviders,
     providerPitch,
+    sourceKind,
     effectiveDefault,
     isCreditExhausted,
     isRerunNotIncluded,
     isRerunPaused,
     isUsable,
-    livePlanWindows,
     modelName,
-    planWindowName,
-    sourceKind,
     sourceSummary,
     type AddableProvider,
     type RerunCredit,
     type SourceKind,
 } from '@/lib/engine/ai-sources'
-import { ProviderIcon, providerGlyph } from '@/lib/engine/provider-icons'
+import { providerGlyph } from '@/lib/engine/provider-icons'
 import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/types'
-import { ChevronDownIcon, ChevronRightIcon, PlusIcon, Settings2Icon } from '@/lib/icons'
+import { AI_SECTIONS, type AiSection } from '@/lib/settings/panels'
+import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { RERUN_CONNECTION_ID, tightestPlanWindow } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { Stripes } from '@rerun/ui/primitives'
-import { formatList, shortDate } from '@rerun/i18n/format'
+import { shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState, type ComponentProps, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -63,14 +59,17 @@ type ConnectionsPage = { kind: 'list' } | { kind: 'add'; provider: AddableProvid
 // connection reads as connected and would otherwise offer no way to sign in again.
 export type InitialConnection = { connectionId: string; reconnect: boolean }
 
-// The workspace's AI providers: the default model on top, then every source its agents run on,
-// grouped by how it is paid for. Opening a source or adding one drills down into the panel, and the
-// dialog's header follows: it goes back, and shows the page's icon, title and description.
+// The workspace's AI providers: a menu of sections (the routing of models, the subscriptions, the API
+// keys) with the Rerun credit at its foot, and the page of the section beside it. Opening a source or
+// adding one drills down into the panel, and the dialog's header follows: it goes back, and shows the
+// page's icon, title and description.
 export function AiProvidersPanel({
     initialConnection,
     onInitialConnectionConsumed,
     initialAddProvider,
     onInitialAddProviderConsumed,
+    initialSection,
+    onInitialSectionConsumed,
 }: {
     // A chat error asking to sign a connection in again lands straight on that connection.
     initialConnection?: InitialConnection | null
@@ -78,10 +77,12 @@ export function AiProvidersPanel({
     // The model picker names a provider to add, so the panel opens on its form.
     initialAddProvider?: AddableProvider | null
     onInitialAddProviderConsumed?: () => void
+    // A shortcut that promises an addition (an API key, a plan) opens on the section that holds it.
+    initialSection?: AiSection | null
+    onInitialSectionConsumed?: () => void
 }) {
     const t = useTranslations('connections')
     const tDialog = useTranslations('dialogs.aiProviders')
-    const locale = useLocale()
     const errorText = useErrorText()
     const { connections, boxDefault, backups, opencodeOffered, customOffered, grokOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups } = useWorkspaceConnections({ revalidate: true })
     const credit = useRerunCredit()
@@ -90,6 +91,8 @@ export function AiProvidersPanel({
     const workspaceAdmin = useIsWorkspaceAdmin()
     const readOnlyReason = workspaceAdmin ? undefined : t('panel.adminOnly')
     const [page, setPage] = useState<ConnectionsPage>({ kind: 'list' })
+    const [section, setSection] = useState<AiSection>('models')
+    const sectionHeader = useSectionHeader(section === 'included' ? 'models' : section)
 
     useEffect(() => {
         if (!initialConnection) return
@@ -105,17 +108,32 @@ export function AiProvidersPanel({
         onInitialAddProviderConsumed?.()
     }, [initialAddProvider, onInitialAddProviderConsumed, claudePlanOffered])
 
+    useEffect(() => {
+        if (!initialSection) return
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setSection(initialSection)
+        setPage({ kind: 'list' })
+        onInitialSectionConsumed?.()
+    }, [initialSection, onInitialSectionConsumed])
+
     // Derived rather than synced: a connection that disappeared (deleted here, or gone on a
     // refresh) simply drops the panel back to the list.
     const selected = page.kind === 'detail' ? connections.find(c => c.id === page.connectionId) : undefined
     const stepKey = page.kind === 'add' ? `add:${page.provider}` : (selected?.id ?? 'list')
     const current = effectiveDefault(boxDefault)
+    const rerunConnection = connections.find(c => c.id === RERUN_CONNECTION_ID)
+    // The menu shows where the open page lives, a link straight onto a connection or a form included,
+    // and going back lands there.
+    const menuSection = page.kind === 'add' ? sectionOf(page.provider) : selected ? sectionOf(selected.provider) : section
     // Same rule as the engine's: the first connection plugged in adopts the default.
     const willBecomeBoxDefault = !boxDefault && connections.every(c => c.id === RERUN_CONNECTION_ID || !c.connected)
 
     const open = (connectionId: string) => setPage({ kind: 'detail', connectionId })
     const add = (provider: AddableProvider) => setPage({ kind: 'add', provider })
-    const back = () => setPage({ kind: 'list' })
+    const back = () => {
+        setSection(menuSection)
+        setPage({ kind: 'list' })
+    }
 
     const createFromPage = useCallback((params: Parameters<typeof create>[0]) => create(params, 'add_provider'), [create])
     const rename = useCallback((connectionId: string, name: string) => update(connectionId, { name }), [update])
@@ -127,25 +145,29 @@ export function AiProvidersPanel({
             if (!result.success) toast.error(errorText(result, t('errors.saveFailed')))
         })
 
-    const depth = stepKey === 'list' ? 0 : 1
+    // The sections sit side by side at the top level, a tenth apart, so moving through the menu slides
+    // down or up in its order while a page opened from one still goes forward.
+    const depth = stepKey === 'list' ? AI_SECTIONS.indexOf(menuSection) / 10 : 1
     const subPage = { onBack: back, backLabel: tDialog('title') }
+    // The Rerun credit's section is the page of its connection, so it wears that connection's header.
+    const shown = selected ?? (page.kind === 'list' && section === 'included' ? rerunConnection : undefined)
     const header =
         page.kind === 'add'
             ? { ...subPage, icon: <Icon size="md" icon={providerGlyph(page.provider)} />, title: providerPitch(page.provider, t).title, description: providerPitch(page.provider, t).hint }
-            : selected
+            : shown
               ? {
-                    ...subPage,
-                    icon: <Icon size="md" icon={providerGlyph(selected.provider)} />,
+                    ...(selected && subPage),
+                    icon: <Icon size="md" icon={providerGlyph(shown.provider)} />,
                     title:
-                        selected.id === RERUN_CONNECTION_ID || readOnlyReason ? (
-                            selected.name
+                        shown.id === RERUN_CONNECTION_ID || readOnlyReason ? (
+                            shown.name
                         ) : (
-                            <EditableName name={selected.name} onRename={name => renameFromHeader(selected.id, name)} className="text-base leading-snug" inputClassName="h-[1.375rem] rounded-md px-1.5 py-0 text-base md:text-base" />
+                            <EditableName name={shown.name} onRename={name => renameFromHeader(shown.id, name)} className="text-base leading-snug" inputClassName="h-[1.375rem] rounded-md px-1.5 py-0 text-base md:text-base" />
                         ),
-                    description: <SourceSubtitle source={selected} credit={credit} />,
-                    actions: <SourceStatus source={selected} credit={credit} />,
+                    description: <SourceSubtitle source={shown} credit={credit} />,
+                    actions: <SourceStatus source={shown} credit={credit} />,
                 }
-              : { icon: Settings2Icon, title: tDialog('title'), description: tDialog('description') }
+              : sectionHeader
 
     const pickDefault = (pick: BoxDefault) =>
         void setDefault(pick).then(result => {
@@ -158,14 +180,21 @@ export function AiProvidersPanel({
         })
 
     const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered })
-    const planPitch = t('panel.pitch.plans', { tools: formatList(offeredPlans.flatMap(provider => PLAN_LABELS[provider] ?? []), locale, 'disjunction') })
-    const byKind = (kind: SourceKind) => connections.filter(c => sourceKind(c.provider) === kind)
-    const taken = new Set(connections.map(c => c.provider))
+    // The list's step is the section, so moving through the menu slides the page and its header too.
+    const pageKey = stepKey === 'list' ? section : stepKey
 
     return (
-        <>
-        <DialogHeaderBar {...header} page={{ key: stepKey, depth }} />
-        <PanelSteps stepKey={stepKey} depth={depth}>
+        <AiProvidersAside
+            active={menuSection}
+            onSelect={next => {
+                setSection(next)
+                setPage({ kind: 'list' })
+            }}
+            connections={connections}
+            credit={credit}
+        >
+        <DialogHeaderBar {...header} page={{ key: pageKey, depth }} />
+        <PanelSteps stepKey={pageKey} depth={depth}>
             {page.kind === 'add' && page.provider === 'custom' ? (
                 <AddCustomProviderPage onCreate={createFromPage} onOpen={open} takenNames={connections.map(c => c.name)} willBecomeBoxDefault={willBecomeBoxDefault} />
             ) : page.kind === 'add' ? (
@@ -186,59 +215,36 @@ export function AiProvidersPanel({
                 />
             ) : loading ? (
                 <ConnectionsSkeleton />
+            ) : section === 'included' && rerunConnection ? (
+                <ConnectionDetail
+                    connection={rerunConnection}
+                    credit={credit}
+                    defaultModel={current.connectionId === RERUN_CONNECTION_ID ? current.model : null}
+                    onBack={back}
+                    onUpdate={update}
+                    onUpdateKeys={(id, body) => updateKeys(id, body, 'reconnect')}
+                    onSignedIn={signedInAgain}
+                    onDelete={remove}
+                    readOnlyReason={readOnlyReason}
+                />
             ) : (
-                <PanelScroller className="space-y-6 p-4">
-                    <Group title={t('panel.groups.default')}>
-                        <DefaultRow connections={connections} current={current} credit={credit} onPick={pickDefault} onFix={open} readOnlyReason={readOnlyReason} />
-                    </Group>
-
-                    <BackupsGroup connections={connections} backups={backups} current={current} credit={credit} onChange={saveBackups} readOnlyReason={readOnlyReason} />
-
-                    {!(credit.managed && credit.none) && (
-                        <Group title={t('panel.groups.included')}>
-                            {byKind('included').map(source => (
-                                <SourceRow key={source.id} source={source} credit={credit} onClick={() => open(source.id)}>
-                                    {!credit.none && <CreditMeter percent={credit.percent} className="mt-1.5 max-w-56" />}
-                                </SourceRow>
-                            ))}
-                        </Group>
-                    )}
-
-                    <SourceGroup
-                        title={t('panel.groups.plans')}
-                        only="plan"
-                        sources={byKind('plan')}
-                        credit={credit}
-                        taken={taken}
-                        onOpen={open}
-                        onAdd={needsPlan ? undefined : add}
-                        addDisabledReason={readOnlyReason}
-                        pitch={planPitch}
-                        providers={offeredPlans}
-                    />
-
-                    <SourceGroup
-                        title={t('panel.groups.keys')}
-                        only="key"
-                        sources={byKind('key')}
-                        credit={credit}
-                        taken={taken}
-                        onOpen={open}
-                        onAdd={needsPlan ? undefined : add}
-                        addDisabledReason={readOnlyReason}
-                        pitch={customOffered ? t('panel.pitch.keysWithCustom') : t('panel.pitch.keys')}
-                        providers={keyProviders(customOffered)}
-                    />
-
-                    {needsPlan && (
-                        <Group title={t('panel.groups.noPlan')}>
-                            <NoPlanNotice />
-                        </Group>
-                    )}
-                </PanelScroller>
+                <AiSectionBody
+                    section={section === 'included' ? 'models' : section}
+                    connections={connections}
+                    current={current}
+                    credit={credit}
+                    backups={backups}
+                    readOnlyReason={readOnlyReason}
+                    onAdd={needsPlan ? undefined : add}
+                    plans={offeredPlans}
+                    keys={keyProviders(customOffered)}
+                    onOpen={open}
+                    onPickDefault={pickDefault}
+                    onSaveBackups={saveBackups}
+                />
             )}
         </PanelSteps>
-        </>
+        </AiProvidersAside>
     )
 }
 
@@ -263,7 +269,7 @@ type DefaultRowProps = {
     readOnlyReason?: string
 }
 
-function DefaultRow({ connections, current, credit, onPick, onFix, readOnlyReason }: DefaultRowProps) {
+export function DefaultRow({ connections, current, credit, onPick, onFix, readOnlyReason }: DefaultRowProps) {
     const t = useTranslations('connections')
     const tManaged = useTranslations('managed.credit')
     const { name: brandName } = useBrand()
@@ -326,68 +332,7 @@ function DefaultRow({ connections, current, credit, onPick, onFix, readOnlyReaso
     )
 }
 
-type SourceGroupProps = {
-    title: string
-    only: 'plan' | 'key'
-    sources: BoxConnection[]
-    credit: RerunCredit
-    taken: Set<string>
-    onOpen: (connectionId: string) => void
-    // Absent for a workspace with no plan: what it already holds stays reachable, nothing new can be added.
-    onAdd?: (provider: AddableProvider) => void
-    // Set for a member: the buttons stay in place, disabled, with this reason.
-    addDisabledReason?: string
-    pitch: string
-    providers: AddableProvider[]
-}
-
-export function SourceGroup({ title, only, sources, credit, taken, onOpen, onAdd, addDisabledReason, pitch, providers }: SourceGroupProps) {
-    const t = useTranslations('connections')
-    if (!onAdd && sources.length === 0) return null
-
-    // The pitch already offers every provider, so the header's Add only shows once the group has entries.
-    const addLabel = only === 'plan' ? t('panel.addSubscription') : t('panel.addApiKey')
-    const addMenu =
-        onAdd && sources.length > 0 ? (
-            addDisabledReason ? (
-                <TooltipDisabledReason reason={addDisabledReason}>
-                    <AddButton label={addLabel} disabled />
-                </TooltipDisabledReason>
-            ) : (
-                <ProviderPicker taken={taken} onPick={onAdd} providers={providers}>
-                    <AddButton label={addLabel} />
-                </ProviderPicker>
-            )
-        ) : undefined
-
-    return (
-        <Group title={title} addMenu={addMenu}>
-            {sources.map(source => {
-                const tightest = source.connected ? tightestPlanWindow(livePlanWindows(source)) : null
-                return (
-                    <SourceRow key={source.id} source={source} credit={credit} onClick={() => onOpen(source.id)}>
-                        {tightest && <PlanLimitMeter percent={tightest.usedPercent} label={t('meter.planLimit', { name: planWindowName(tightest, t, source.provider) })} className="mt-1.5 max-w-56" />}
-                    </SourceRow>
-                )
-            })}
-            {onAdd && sources.length === 0 && (
-                <EmptyPitch
-                    text={pitch}
-                    actions={providers.map(provider => (
-                        <TooltipDisabledReason key={provider} reason={addDisabledReason}>
-                            <Button variant="outline" disabled={!!addDisabledReason} onClick={() => onAdd(provider)}>
-                                <ProviderIcon provider={provider} className="size-4" />
-                                {only === 'plan' ? PLAN_LABELS[provider] : providerPitch(provider, t).title}
-                            </Button>
-                        </TooltipDisabledReason>
-                    ))}
-                />
-            )}
-        </Group>
-    )
-}
-
-function SourceRow({ source, credit, onClick, children }: { source: BoxConnection; credit: RerunCredit; onClick: () => void; children?: ReactNode }) {
+export function SourceRow({ source, credit, onClick, children }: { source: BoxConnection; credit: RerunCredit; onClick: () => void; children?: ReactNode }) {
     const t = useTranslations('connections')
     const locale = useLocale()
     return (
@@ -424,6 +369,12 @@ export function AddButton({ label, ...props }: ComponentProps<typeof Button> & {
             {label}
         </Button>
     )
+}
+
+const SECTION_OF_KIND = { included: 'included', plan: 'plans', key: 'keys' } as const satisfies Record<SourceKind, AiSection>
+
+function sectionOf(provider: string): AiSection {
+    return SECTION_OF_KIND[sourceKind(provider)]
 }
 
 function ConnectionsSkeleton() {

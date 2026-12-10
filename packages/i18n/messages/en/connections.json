@@ -217,9 +217,6 @@
         "planLimit": "{name} limit used",
         "monthlyCredits": "Monthly credits used"
     },
-    "providerPicker": {
-        "added": "Added"
-    },
     "status": {
         "paused": "Paused",
         "notIncluded": "Not included",
@@ -340,15 +337,7 @@
         "groups": {
             "default": "Default model",
             "backups": "Backups",
-            "included": "Included",
-            "plans": "Your subscriptions",
-            "keys": "Your API keys",
-            "noPlan": "Your subscriptions and API keys"
-        },
-        "pitch": {
-            "plans": "Already use {tools}? Your coworkers can run on your plan.",
-            "keysWithCustom": "Pay your provider directly, per token, or run your own model.",
-            "keys": "Pay your provider directly, per token."
+            "lastResort": "Last resort"
         },
         "default": {
             "via": "Via {source}. Coworkers with no model of their own run on it.",
@@ -366,6 +355,7 @@
         },
         "backups": {
             "add": "Add backup",
+            "addHint": "Takes over when a plan runs out",
             "rank": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} · via {source}",
             "rankNotReady": "{rank, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} · {source} is not ready, skipped",
             "moveUp": "Move {model} up",
@@ -379,7 +369,21 @@
             }
         },
         "addSubscription": "Add subscription",
-        "addApiKey": "Add API key"
+        "addApiKey": "Add API key",
+        "sections": {
+            "models": {
+                "label": "Routing",
+                "description": "Which model runs, and what takes over"
+            },
+            "plans": {
+                "label": "Subscriptions",
+                "description": "Run on a plan you already pay for"
+            },
+            "keys": {
+                "label": "API keys",
+                "description": "Pay your provider directly, per token"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Allow sign-in by code in ChatGPT",

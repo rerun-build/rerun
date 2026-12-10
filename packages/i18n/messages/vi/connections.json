@@ -140,9 +140,6 @@
         "planLimit": "Đã dùng giới hạn {name}",
         "monthlyCredits": "Đã dùng credit hằng tháng"
     },
-    "providerPicker": {
-        "added": "Đã thêm"
-    },
     "status": {
         "paused": "Tạm dừng",
         "notIncluded": "Không bao gồm",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Model mặc định",
             "backups": "Dự phòng",
-            "included": "Đã bao gồm",
-            "plans": "Gói đăng ký của bạn",
-            "keys": "API key của bạn",
-            "noPlan": "Gói đăng ký và API key của bạn"
-        },
-        "pitch": {
-            "plans": "Đã dùng {tools}? Các coworker của bạn có thể chạy trên gói của bạn.",
-            "keysWithCustom": "Trả tiền trực tiếp cho nhà cung cấp theo token, hoặc chạy model của riêng bạn.",
-            "keys": "Trả tiền trực tiếp cho nhà cung cấp theo token."
+            "lastResort": "Phương án cuối"
         },
         "default": {
             "via": "Qua {source}. Các coworker không có model riêng sẽ chạy trên đó.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Thêm dự phòng",
+            "addHint": "Tiếp quản khi một gói đã hết",
             "rank": "{rank, selectordinal, other {thứ #}} · qua {source}",
             "rankNotReady": "{rank, selectordinal, other {thứ #}} · {source} chưa sẵn sàng, đã bỏ qua",
             "moveUp": "Chuyển {model} lên",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Thêm gói đăng ký",
-        "addApiKey": "Thêm API key"
+        "addApiKey": "Thêm API key",
+        "sections": {
+            "models": {
+                "label": "Định tuyến",
+                "description": "Model nào chạy và model nào tiếp quản"
+            },
+            "plans": {
+                "label": "Gói đăng ký",
+                "description": "Chạy trên gói bạn đã trả tiền"
+            },
+            "keys": {
+                "label": "API key",
+                "description": "Trả tiền trực tiếp cho nhà cung cấp, theo token"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Cho phép đăng nhập bằng mã trong ChatGPT",

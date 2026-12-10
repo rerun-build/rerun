@@ -3,6 +3,7 @@ import { dialog, openWorkspaceMenu } from '../steps.mjs'
 const openProviders = async ({ page, base }) => {
     await openWorkspaceMenu(page, base)
     await page.getByRole('menuitem', { name: 'AI providers', exact: true }).click()
+    await dialog({ page }).getByRole('button', { name: 'API keys' }).click()
 }
 
 export default {
@@ -13,7 +14,7 @@ export default {
             name: 'your-api-keys',
             open: openProviders,
             ready: ({ page }) => dialog({ page }).getByText('Custom endpoint', { exact: true }),
-            frame: ({ page }) => dialog({ page }).getByText('Your API keys', { exact: true }).locator('xpath=ancestor::*[.//*[text()="Custom endpoint"]][1]'),
+            frame: ({ page }) => dialog({ page }).getByText('Add API key', { exact: true }).locator('xpath=ancestor::*[.//*[text()="Custom endpoint"]][1]'),
         },
         {
             name: 'custom-endpoint',

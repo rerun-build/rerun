@@ -43,9 +43,6 @@ export function useChatModelControls({ pickerKey, agentId, sessionId, selectMode
     // Credentials belong to the workspace, so both the subscription strip and the error notices'
     // action cells leave the chat for the AI providers dialog.
     const openAiProviders = useWorkspaceSettingsStore(state => state.openAiProviders)
-    const manageModels = useCallback(() => {
-        openAiProviders()
-    }, [openAiProviders])
     // A plan that is out, or that does not include the model, is fixed by picking another model for
     // the coworker, which is the composer's picker rather than the credentials dialog. Someone who may
     // not change the coworker's model sees the way out greyed, with the reason.
@@ -81,11 +78,11 @@ export function useChatModelControls({ pickerKey, agentId, sessionId, selectMode
         if (activeConnectionId && activeConnectionId !== RERUN_CONNECTION_ID) reconnectAiProvider(activeConnectionId)
         else openAiProviders()
     }, [activeConnectionId, openAiProviders, reconnectAiProvider])
-    // Same destination as manageModels, tracked apart: this one is a discovery pitch, not a repair.
+    // A discovery pitch, not a repair: it lands on the subscriptions rather than on the routing.
     const connectSubscription = useCallback(() => {
         track('connection_cta_clicked', { source: 'chat_composer' })
-        manageModels()
-    }, [manageModels])
+        openAiProviders('plans')
+    }, [openAiProviders])
     const addAiProvider = useWorkspaceSettingsStore(state => state.addAiProvider)
     // A Claude or ChatGPT plan already plugged into the Box, the Box default first. A conversation
     // that ran into the Rerun credit while one is there was pinned to Rerun: the way out is to run it

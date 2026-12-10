@@ -140,9 +140,6 @@
         "planLimit": "Limite {name} utilisée",
         "monthlyCredits": "Crédits mensuels utilisés"
     },
-    "providerPicker": {
-        "added": "Ajouté"
-    },
     "status": {
         "paused": "En pause",
         "notIncluded": "Non inclus",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Modèle par défaut",
             "backups": "Secours",
-            "included": "Inclus",
-            "plans": "Vos abonnements",
-            "keys": "Vos clés API",
-            "noPlan": "Vos abonnements et clés API"
-        },
-        "pitch": {
-            "plans": "Vous utilisez déjà {tools} ? Vos coworkers peuvent tourner sur votre abonnement.",
-            "keysWithCustom": "Payez directement votre fournisseur, au jeton, ou faites tourner votre propre modèle.",
-            "keys": "Payez directement votre fournisseur, au jeton."
+            "lastResort": "Dernier recours"
         },
         "default": {
             "via": "Via {source}. Les coworkers sans modèle propre l’utilisent.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Ajouter un secours",
+            "addHint": "Prend le relais quand un forfait est épuisé",
             "rank": "{rank, selectordinal, one {#er} other {#e}} · via {source}",
             "rankNotReady": "{rank, selectordinal, one {#er} other {#e}} · {source} n’est pas prêt, ignoré",
             "moveUp": "Monter {model}",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Ajouter un abonnement",
-        "addApiKey": "Ajouter une clé API"
+        "addApiKey": "Ajouter une clé API",
+        "sections": {
+            "models": {
+                "label": "Routage",
+                "description": "Quel modèle tourne, et qui prend le relais"
+            },
+            "plans": {
+                "label": "Abonnements",
+                "description": "Utilisez un forfait que vous payez déjà"
+            },
+            "keys": {
+                "label": "Clés API",
+                "description": "Payez votre fournisseur directement, au jeton"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Autoriser la connexion par code dans ChatGPT",

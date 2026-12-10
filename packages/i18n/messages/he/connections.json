@@ -140,9 +140,6 @@
         "planLimit": "ניצול מגבלת {name}",
         "monthlyCredits": "ניצול הקרדיטים החודשיים"
     },
-    "providerPicker": {
-        "added": "נוסף"
-    },
     "status": {
         "paused": "מושהה",
         "notIncluded": "לא כלול",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "מודל ברירת מחדל",
             "backups": "גיבויים",
-            "included": "כלול",
-            "plans": "המנויים שלך",
-            "keys": "מפתחות ה-API שלך",
-            "noPlan": "המנויים ומפתחות ה-API שלך"
-        },
-        "pitch": {
-            "plans": "כבר משתמשים ב-{tools}? העמיתים שלכם יכולים לפעול על המינוי שלכם.",
-            "keysWithCustom": "לשלם ישירות לספק, לפי טוקן, או להריץ מודל משלך.",
-            "keys": "לשלם ישירות לספק, לפי טוקן."
+            "lastResort": "מוצא אחרון"
         },
         "default": {
             "via": "דרך {source}. עמיתים שאין להם מודל משלהם רצים עליו.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "להוסיף גיבוי",
+            "addHint": "נכנס לפעולה כשמנוי נגמר",
             "rank": "{rank, selectordinal, other {מס׳ #}} · דרך {source}",
             "rankNotReady": "{rank, selectordinal, other {מס׳ #}} · {source} לא מוכן, מדלגים",
             "moveUp": "להזיז את {model} למעלה",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "להוסיף מנוי",
-        "addApiKey": "להוסיף מפתח API"
+        "addApiKey": "להוסיף מפתח API",
+        "sections": {
+            "models": {
+                "label": "ניתוב",
+                "description": "איזה מודל רץ ומי ממשיך אחריו"
+            },
+            "plans": {
+                "label": "מנויים",
+                "description": "להריץ על מנוי שכבר משלמים עליו"
+            },
+            "keys": {
+                "label": "מפתחות API",
+                "description": "לשלם לספק ישירות, לפי טוקן"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "לאפשר התחברות עם קוד ב-ChatGPT",

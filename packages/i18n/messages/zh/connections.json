@@ -140,9 +140,6 @@
         "planLimit": "{name}限额已使用",
         "monthlyCredits": "本月积分已使用"
     },
-    "providerPicker": {
-        "added": "已添加"
-    },
     "status": {
         "paused": "已暂停",
         "notIncluded": "未包含",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "默认模型",
             "backups": "备用模型",
-            "included": "已包含",
-            "plans": "您的订阅",
-            "keys": "您的 API 密钥",
-            "noPlan": "您的订阅和 API 密钥"
-        },
-        "pitch": {
-            "plans": "已经在用 {tools}？你的同事可以使用你的套餐运行。",
-            "keysWithCustom": "按 token 直接向提供商付费，或运行您自己的模型。",
-            "keys": "按 token 直接向提供商付费。"
+            "lastResort": "最后手段"
         },
         "default": {
             "via": "通过 {source}。未单独设置模型的同事使用它运行。",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "添加备用模型",
+            "addHint": "当某个方案用完时接替运行",
             "rank": "{rank, selectordinal, other {第 # 位}} · 通过 {source}",
             "rankNotReady": "{rank, selectordinal, other {第 # 位}} · {source} 未就绪，已跳过",
             "moveUp": "上移 {model}",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "添加订阅",
-        "addApiKey": "添加 API 密钥"
+        "addApiKey": "添加 API 密钥",
+        "sections": {
+            "models": {
+                "label": "路由",
+                "description": "运行哪个模型，由谁接替"
+            },
+            "plans": {
+                "label": "订阅",
+                "description": "使用您已付费的方案"
+            },
+            "keys": {
+                "label": "API 密钥",
+                "description": "直接向服务商按 token 付费"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "在 ChatGPT 中允许通过代码登录",

@@ -25,7 +25,7 @@ The OpenRouter model behind each tier is set in `RERUN_UPSTREAM_MODELS`, in `app
 
 ## Your own API keys
 
-Open the workspace menu, the pill in the top left corner, and click **AI providers**. Add a key for any of these:
+Open the workspace menu, the pill in the top left corner, click **AI providers**, then **API keys**. Add a key for any of these:
 
 | Provider | Gives you |
 | --- | --- |
@@ -35,13 +35,13 @@ Open the workspace menu, the pill in the top left corner, and click **AI provide
 | **OpenRouter** | Every model OpenRouter carries. Also accepts a custom base URL and custom model ids, to point coworkers at your own router |
 | **Custom endpoint** | Any server that speaks the OpenAI chat format or the Responses API: your own model, or a provider not listed here. See below |
 
-<Shot src="/images/self-host/models/your-api-keys" alt="The Your API keys section of AI providers, with Anthropic, OpenAI, Google, OpenRouter and Custom endpoint" />
+<Shot src="/images/self-host/models/your-api-keys" alt="The API keys section of AI providers, with a tile for Anthropic, OpenAI, Google, OpenRouter and Custom endpoint" />
 
 Provider credentials belong to the workspace. They are stored on the workspace's server, in its data-dir, and never in Supabase. Every coworker of the workspace can use them.
 
 ## Your own model
 
-Under **Your API keys**, pick **Custom endpoint** to run coworkers on a model you host or on any OpenAI-compatible provider. Pick a server, check the address, paste a key if it needs one, and click **Connect**. The engine asks the server which models it serves and switches them on.
+Under **API keys**, pick **Custom endpoint** to run coworkers on a model you host or on any OpenAI-compatible provider. Pick a server, check the address, paste a key if it needs one, and click **Connect**. The engine asks the server which models it serves and switches them on.
 
 <Shot src="/images/self-host/models/custom-endpoint" alt="The Custom endpoint form: Server, Name, Base URL and an optional API key, then Connect" />
 
@@ -80,7 +80,7 @@ On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach
 
 ## Your Claude, ChatGPT or Grok plan
 
-In the same **AI providers** dialog, connect a plan you already pay for:
+In the same **AI providers** dialog, under **Subscriptions**, connect a plan you already pay for:
 
 - **Claude**, with a Pro or Max plan
 - **ChatGPT**, with a Plus or Pro plan

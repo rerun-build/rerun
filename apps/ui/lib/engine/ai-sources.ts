@@ -98,8 +98,6 @@ export function keyProviders(customOffered: boolean): AddableProvider[] {
     return customOffered ? [...KEY_PROVIDERS, 'custom'] : KEY_PROVIDERS
 }
 
-export const PLAN_LABELS: Partial<Record<AddableProvider, string>> = { claude: 'Claude Code', codex: 'Codex', grok: 'Grok Build', opencode: 'OpenCode' }
-
 const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', opencode: 'OpenCode' }
 
 // What a person calls the plan behind a connection: "Claude", "ChatGPT", or the connection's own name.

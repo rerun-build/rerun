@@ -140,9 +140,6 @@
         "planLimit": "{name} 한도 사용량",
         "monthlyCredits": "월간 크레딧 사용량"
     },
-    "providerPicker": {
-        "added": "추가됨"
-    },
     "status": {
         "paused": "일시 중지됨",
         "notIncluded": "포함되지 않음",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "기본 모델",
             "backups": "백업",
-            "included": "포함",
-            "plans": "내 구독",
-            "keys": "내 API 키",
-            "noPlan": "내 구독과 API 키"
-        },
-        "pitch": {
-            "plans": "이미 {tools} 사용자인가요? 동료가 내 요금제로 실행할 수 있어요.",
-            "keysWithCustom": "제공업체에 토큰당 직접 결제하거나, 내 모델을 직접 실행하세요.",
-            "keys": "제공업체에 토큰당 직접 결제하세요."
+            "lastResort": "최후의 수단"
         },
         "default": {
             "via": "연결: {source}. 자체 모델이 없는 동료가 이 모델로 실행돼요.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "백업 추가",
+            "addHint": "요금제가 소진되면 이어서 실행됩니다",
             "rank": "{rank, selectordinal, other {#순위}} · 연결: {source}",
             "rankNotReady": "{rank, selectordinal, other {#순위}} · {source} 준비 안 됨, 건너뜀",
             "moveUp": "{model} 위로 이동",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "구독 추가",
-        "addApiKey": "API 키 추가"
+        "addApiKey": "API 키 추가",
+        "sections": {
+            "models": {
+                "label": "라우팅",
+                "description": "어떤 모델이 실행되고 무엇이 이어받는지"
+            },
+            "plans": {
+                "label": "구독",
+                "description": "이미 결제 중인 요금제로 실행"
+            },
+            "keys": {
+                "label": "API 키",
+                "description": "제공업체에 토큰 단위로 직접 결제"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "ChatGPT에서 코드 로그인 허용",

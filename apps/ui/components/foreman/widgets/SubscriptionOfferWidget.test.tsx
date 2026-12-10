@@ -71,12 +71,12 @@ describe('SubscriptionOfferWidget', () => {
         expect(render().credit).toBeNull()
     })
 
-    it('opens AI providers on the plan picked, and on the list for a key', () => {
+    it('opens AI providers on the plan picked, and on the API keys for a key', () => {
         const card = render()
         card.onConnect('grok')
         expect(widget.settings.addAiProvider).toHaveBeenCalledWith('grok')
         card.onApiKey()
-        expect(widget.settings.openAiProviders).toHaveBeenCalled()
+        expect(widget.settings.openAiProviders).toHaveBeenCalledWith('keys')
     })
 
     it('reads as connected once a plan of their own is plugged in, whatever moment it was left at', () => {

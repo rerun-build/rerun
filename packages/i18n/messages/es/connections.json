@@ -140,9 +140,6 @@
         "planLimit": "Límite {name} usado",
         "monthlyCredits": "Créditos mensuales usados"
     },
-    "providerPicker": {
-        "added": "Añadido"
-    },
     "status": {
         "paused": "En pausa",
         "notIncluded": "No incluido",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Modelo predeterminado",
             "backups": "Respaldos",
-            "included": "Incluido",
-            "plans": "Tus suscripciones",
-            "keys": "Tus claves API",
-            "noPlan": "Tus suscripciones y claves API"
-        },
-        "pitch": {
-            "plans": "¿Ya usas {tools}? Tus coworkers pueden funcionar con tu plan.",
-            "keysWithCustom": "Paga directamente a tu proveedor, por token, o usa tu propio modelo.",
-            "keys": "Paga directamente a tu proveedor, por token."
+            "lastResort": "Último recurso"
         },
         "default": {
             "via": "Mediante {source}. Los coworkers sin modelo propio lo usan.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Añadir respaldo",
+            "addHint": "Toma el relevo cuando un plan se agota",
             "rank": "{rank, selectordinal, other {#.º}} · mediante {source}",
             "rankNotReady": "{rank, selectordinal, other {#.º}} · {source} no está listo, se omite",
             "moveUp": "Subir {model}",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Añadir suscripción",
-        "addApiKey": "Añadir clave API"
+        "addApiKey": "Añadir clave API",
+        "sections": {
+            "models": {
+                "label": "Enrutamiento",
+                "description": "Qué modelo se ejecuta y quién toma el relevo"
+            },
+            "plans": {
+                "label": "Suscripciones",
+                "description": "Usa un plan que ya pagas"
+            },
+            "keys": {
+                "label": "Claves API",
+                "description": "Paga directamente a tu proveedor, por token"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Permite el inicio de sesión con código en ChatGPT",

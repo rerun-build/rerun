@@ -140,9 +140,6 @@
         "planLimit": "Limite {name} usado",
         "monthlyCredits": "Créditos mensais usados"
     },
-    "providerPicker": {
-        "added": "Adicionado"
-    },
     "status": {
         "paused": "Pausado",
         "notIncluded": "Não incluído",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Modelo padrão",
             "backups": "Reservas",
-            "included": "Incluído",
-            "plans": "Suas assinaturas",
-            "keys": "Suas chaves de API",
-            "noPlan": "Suas assinaturas e chaves de API"
-        },
-        "pitch": {
-            "plans": "Já usa {tools}? Seus coworkers podem rodar no seu plano.",
-            "keysWithCustom": "Pague direto ao seu provedor, por token, ou rode seu próprio modelo.",
-            "keys": "Pague direto ao seu provedor, por token."
+            "lastResort": "Último recurso"
         },
         "default": {
             "via": "Via {source}. Os coworkers sem modelo próprio rodam nele.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Adicionar reserva",
+            "addHint": "Assume quando um plano se esgota",
             "rank": "{rank, selectordinal, other {#º}} · via {source}",
             "rankNotReady": "{rank, selectordinal, other {#º}} · {source} não está pronto, ignorado",
             "moveUp": "Subir {model}",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Adicionar assinatura",
-        "addApiKey": "Adicionar chave de API"
+        "addApiKey": "Adicionar chave de API",
+        "sections": {
+            "models": {
+                "label": "Roteamento",
+                "description": "Qual modelo roda e quem assume depois"
+            },
+            "plans": {
+                "label": "Assinaturas",
+                "description": "Use um plano que você já paga"
+            },
+            "keys": {
+                "label": "Chaves de API",
+                "description": "Pague seu provedor diretamente, por token"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Permita o login por código no ChatGPT",

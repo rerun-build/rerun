@@ -144,7 +144,7 @@ A model running in Ollama on your own computer can run your coworkers through a 
    ```
 
    A quick tunnel like this one gets a new address each time it starts, and the connection stops answering with "Could not reach" until you type the new one. A named tunnel on your own domain keeps its address.
-4. In **AI providers**, click **Add API key**, pick **Custom endpoint** and paste the tunnel's address followed by `/v1` (`https://your-tunnel.trycloudflare.com/v1`). Leave the key empty and click **Connect**. If you typed `http` or left out `/v1`, Rerun finds the address that answers and saves that one.
+4. In **AI providers**, open **API keys**, click the **Custom endpoint** tile and paste the tunnel's address followed by `/v1` (`https://your-tunnel.trycloudflare.com/v1`). Leave the key empty and click **Connect**. If you typed `http` or left out `/v1`, Rerun finds the address that answers and saves that one.
 
 Your computer has to stay on, with Ollama and the tunnel running, for your coworkers to work on it.
 
@@ -160,15 +160,15 @@ Rerun sends these headers with every request to the server: the model list, the 
 
 ### The AI providers dialog
 
-Open the workspace menu and click **AI providers**. Only an admin can change it. The [Chief of Staff](/chief-of-staff#run-your-coworkers-on-your-own-plan) also opens it on a plan, from the card it leaves after your first coworker. The dialog lists:
+Open the workspace menu and click **AI providers**. Only an admin can change it. The [Chief of Staff](/chief-of-staff#run-your-coworkers-on-your-own-plan) also opens it on a plan, from the card it leaves after your first coworker. A menu on the side (tabs on a phone) holds its sections:
 
 | Section | What it holds |
 | --- | --- |
-| **Default model** | What every coworker with no model of its own runs on. Click **Change** to pick another one |
-| **Backups** | Where a coworker carries on when a subscription hits its usage limit, in order. Click **Add backup**, then move or remove each one |
-| **Included** | On Rerun Cloud, the **Rerun** model, paid from the monthly credit of your plan. No key, nothing to set up |
-| **Your subscriptions** | A Claude, ChatGPT or Grok plan you already pay for. Click **Add subscription** and sign in once |
-| **Your API keys** | Your own Anthropic, OpenAI, Google or OpenRouter key, or a custom endpoint. Click **Add API key** |
+| **Routing** | **Default model**: what every coworker with no model of its own runs on, click **Change** to pick another one. **Backups**: where a coworker carries on when a subscription hits its usage limit, in order; click **Add backup**, then move or remove each one. **Last resort**: the **Rerun credit as last resort** switch |
+| **Subscriptions** | A Claude, ChatGPT or Grok plan you already pay for. Your plans, then one tile per provider under **Add subscription**: click one and sign in once |
+| **API keys** | Your own Anthropic, OpenAI, Google or OpenRouter key, or a custom endpoint. Your keys, then one tile per provider under **Add API key** |
+
+Each tile shows the strongest models of its provider. On Rerun Cloud, the foot of the menu shows the **Rerun** model and how much of the monthly credit of your plan is used: click it to open its page, with the credits of the month and **Top up**. No key, nothing to set up.
 
 Open a connection to rename it, sign in again or replace its key, and choose which of its models your coworkers can use. Its page shows them **In the model picker**, as coworkers see it, beside the models **Turned off**. Drag a model from one list to the other to turn it on or off, or click **+** on a turned-off one. Drag the models within the picker to set their order: every model picker lists them in it, and the first one is the model the connection runs when none is named. A subscription's page also shows how much of each of its limits is used and when it resets, at your own local time. Once you sign in again, the conversations its sign-out stopped are no longer in error: they leave **To handle** on their own, as soon as no other account of the same provider is still signed out. A fresh workspace has no default of its own and runs on Rerun. Removing a connection moves every coworker and automation that used it back to the workspace default.
 

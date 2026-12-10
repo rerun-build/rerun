@@ -172,7 +172,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
         if (hasAvailable) {
             openedOnRequestRef.current = true
             setOpen(true)
-        } else if (features.aiProviders) openAiProviders()
+        } else if (features.aiProviders) openAiProviders('plans')
     }, [pickerRequestedFor, pickerKey, loading, hasAvailable, consumePickerRequest, openAiProviders, features.aiProviders])
 
     const close = useCallback(() => {

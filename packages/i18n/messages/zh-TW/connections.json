@@ -140,9 +140,6 @@
         "planLimit": "{name}限制已使用量",
         "monthlyCredits": "本月點數已使用量"
     },
-    "providerPicker": {
-        "added": "已新增"
-    },
     "status": {
         "paused": "已暫停",
         "notIncluded": "未包含",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "預設模型",
             "backups": "備用",
-            "included": "已包含",
-            "plans": "您的訂閱",
-            "keys": "您的 API 金鑰",
-            "noPlan": "您的訂閱和 API 金鑰"
-        },
-        "pitch": {
-            "plans": "已經在使用 {tools}？您的同事可以使用您的方案執行。",
-            "keysWithCustom": "直接按 token 付費給供應商，或執行您自己的模型。",
-            "keys": "直接按 token 付費給供應商。"
+            "lastResort": "最後手段"
         },
         "default": {
             "via": "透過 {source}。沒有自己模型的同事會使用它執行。",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "新增備用模型",
+            "addHint": "當某個方案用完時接手",
             "rank": "{rank, selectordinal, other {第 # 順位}} · 透過 {source}",
             "rankNotReady": "{rank, selectordinal, other {第 # 順位}} · {source} 尚未就緒，已略過",
             "moveUp": "將 {model} 上移",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "新增訂閱",
-        "addApiKey": "新增 API 金鑰"
+        "addApiKey": "新增 API 金鑰",
+        "sections": {
+            "models": {
+                "label": "路由",
+                "description": "執行哪個模型，由誰接手"
+            },
+            "plans": {
+                "label": "訂閱",
+                "description": "使用您已付費的方案"
+            },
+            "keys": {
+                "label": "API 金鑰",
+                "description": "直接向供應商按 token 付費"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "在 ChatGPT 中允許以代碼登入",

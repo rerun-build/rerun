@@ -46,9 +46,9 @@ export function SubscriptionOfferWidget({ moment }: { moment: SubscriptionOfferM
             state={state}
             credit={metered ? { leftMicros: Math.max(0, credit.budgetMicros - credit.usedMicros), totalMicros: credit.budgetMicros } : null}
             onConnect={plan => settings().addAiProvider(plan)}
-            onApiKey={() => settings().openAiProviders()}
+            onApiKey={() => settings().openAiProviders('keys')}
             onDecline={decline}
-            onOpenProviders={() => settings().openAiProviders()}
+            onOpenProviders={() => settings().openAiProviders('plans')}
         />
     )
 }

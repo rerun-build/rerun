@@ -140,9 +140,6 @@
         "planLimit": "{name}の上限の使用量",
         "monthlyCredits": "今月のクレジットの使用量"
     },
-    "providerPicker": {
-        "added": "追加済み"
-    },
     "status": {
         "paused": "一時停止中",
         "notIncluded": "含まれていません",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "デフォルトモデル",
             "backups": "バックアップ",
-            "included": "付属",
-            "plans": "ご利用中のサブスクリプション",
-            "keys": "ご自身のAPIキー",
-            "noPlan": "ご利用中のサブスクリプションとAPIキー"
-        },
-        "pitch": {
-            "plans": "すでに{tools}をお使いですか？コワーカーをそのプランで動かせます。",
-            "keysWithCustom": "プロバイダーにトークン単位で直接支払うか、ご自身のモデルを動かせます。",
-            "keys": "プロバイダーにトークン単位で直接支払えます。"
+            "lastResort": "最後の手段"
         },
         "default": {
             "via": "{source}経由。モデルを個別に設定していないコワーカーはこのモデルで動作します。",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "バックアップを追加",
+            "addHint": "プランが上限に達したときに引き継ぎます",
             "rank": "{rank, selectordinal, other {#番目}} · {source}経由",
             "rankNotReady": "{rank, selectordinal, other {#番目}} · {source}が利用できないためスキップ",
             "moveUp": "{model}を上に移動",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "サブスクリプションを追加",
-        "addApiKey": "APIキーを追加"
+        "addApiKey": "APIキーを追加",
+        "sections": {
+            "models": {
+                "label": "ルーティング",
+                "description": "どのモデルが動き、何が引き継ぐか"
+            },
+            "plans": {
+                "label": "サブスクリプション",
+                "description": "すでに支払い中のプランで実行"
+            },
+            "keys": {
+                "label": "APIキー",
+                "description": "プロバイダーにトークン単位で直接支払い"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "ChatGPTでコードによるサインインを許可",

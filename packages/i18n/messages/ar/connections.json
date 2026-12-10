@@ -140,9 +140,6 @@
         "planLimit": "المستخدم من حد {name}",
         "monthlyCredits": "الرصيد الشهري المستخدم"
     },
-    "providerPicker": {
-        "added": "مضاف"
-    },
     "status": {
         "paused": "متوقف مؤقتًا",
         "notIncluded": "غير مضمَّن",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "النموذج الافتراضي",
             "backups": "الاحتياطية",
-            "included": "مضمَّن",
-            "plans": "اشتراكاتك",
-            "keys": "مفاتيح API الخاصة بك",
-            "noPlan": "اشتراكاتك ومفاتيح API الخاصة بك"
-        },
-        "pitch": {
-            "plans": "هل تستخدم {tools} بالفعل؟ يمكن لزملائك العمل على اشتراكك.",
-            "keysWithCustom": "ادفع لمزوّدك مباشرة، لكل رمز، أو شغّل نموذجك الخاص.",
-            "keys": "ادفع لمزوّدك مباشرة، لكل رمز."
+            "lastResort": "الملاذ الأخير"
         },
         "default": {
             "via": "عبر {source}. يعمل عليه الزملاء الذين ليس لهم نموذج خاص.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "أضف احتياطيًا",
+            "addHint": "يتولى المهمة عندما ينفد أحد الاشتراكات",
             "rank": "{rank, selectordinal, other {رقم #}} · عبر {source}",
             "rankNotReady": "{rank, selectordinal, other {رقم #}} · {source} غير جاهز، تم تخطيه",
             "moveUp": "انقل {model} للأعلى",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "أضف اشتراكًا",
-        "addApiKey": "أضف مفتاح API"
+        "addApiKey": "أضف مفتاح API",
+        "sections": {
+            "models": {
+                "label": "التوجيه",
+                "description": "أي نموذج يعمل وما الذي يتولى بعده"
+            },
+            "plans": {
+                "label": "الاشتراكات",
+                "description": "شغّل عملك على اشتراك تدفع ثمنه بالفعل"
+            },
+            "keys": {
+                "label": "مفاتيح API",
+                "description": "ادفع لمزوّدك مباشرة، لكل رمز"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "اسمح بتسجيل الدخول بالرمز في ChatGPT",

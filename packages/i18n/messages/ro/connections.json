@@ -140,9 +140,6 @@
         "planLimit": "Limită {name} folosită",
         "monthlyCredits": "Credite lunare folosite"
     },
-    "providerPicker": {
-        "added": "Adăugat"
-    },
     "status": {
         "paused": "Suspendat",
         "notIncluded": "Neinclus",
@@ -263,15 +260,7 @@
         "groups": {
             "default": "Model implicit",
             "backups": "Rezerve",
-            "included": "Inclus",
-            "plans": "Abonamentele dumneavoastră",
-            "keys": "Cheile dumneavoastră API",
-            "noPlan": "Abonamentele și cheile API"
-        },
-        "pitch": {
-            "plans": "Folosiți deja {tools}? Coworkerii pot rula pe planul dumneavoastră.",
-            "keysWithCustom": "Plătiți furnizorul direct, per token, sau rulați propriul model.",
-            "keys": "Plătiți furnizorul direct, per token."
+            "lastResort": "Ultima soluție"
         },
         "default": {
             "via": "Prin {source}. Coworkerii fără model propriu rulează pe el.",
@@ -289,6 +278,7 @@
         },
         "backups": {
             "add": "Adăugați o rezervă",
+            "addHint": "Preia când un plan se epuizează",
             "rank": "{rank, selectordinal, one {Primul} other {Al #-lea}} · prin {source}",
             "rankNotReady": "{rank, selectordinal, one {Primul} other {Al #-lea}} · {source} nu este pregătit, omis",
             "moveUp": "Mutați {model} mai sus",
@@ -302,7 +292,21 @@
             }
         },
         "addSubscription": "Adăugați un abonament",
-        "addApiKey": "Adăugați o cheie API"
+        "addApiKey": "Adăugați o cheie API",
+        "sections": {
+            "models": {
+                "label": "Rutare",
+                "description": "Ce model rulează și ce preia după el"
+            },
+            "plans": {
+                "label": "Abonamente",
+                "description": "Rulați pe un plan pe care îl plătiți deja"
+            },
+            "keys": {
+                "label": "Chei API",
+                "description": "Plătiți direct furnizorului, per token"
+            }
+        }
     },
     "chatgpt": {
         "allowStep": "Permiteți conectarea prin cod în ChatGPT",
