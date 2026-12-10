@@ -139,7 +139,10 @@ function openPaymentWindow(url: string, origin: string): void {
 
 function guardNavigation(window: BrowserWindow, origin: string): void {
     const contents = window.webContents
-    const away = (event: Electron.Event, url: string) => {
+    const away = (event: Electron.Event<{ isMainFrame: boolean }>, url: string) => {
+        // `will-redirect` also fires for a frame of the page: a published page the chat shows stays
+        // in its frame, only the window's own page leaves (RER-948).
+        if (!event.isMainFrame) return
         const decision = decideNavigation(url, origin)
         if (decision === 'stay') return
         event.preventDefault()

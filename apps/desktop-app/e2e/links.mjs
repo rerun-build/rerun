@@ -1,4 +1,5 @@
 import { mkdtempSync } from 'node:fs'
+import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
@@ -35,9 +36,9 @@ export default async function linksScenario({ app, page, step, base }) {
 
     // 1. ⌘F twice: the Control Center, then the shell's find bar.
     await page.locator('body').click({ position: { x: 600, y: 400 } }).catch(() => {})
-    await page.keyboard.press('Meta+f')
+    await page.keyboard.press('ControlOrMeta+f')
     await page.waitForTimeout(400)
-    await page.keyboard.press('Meta+f')
+    await page.keyboard.press('ControlOrMeta+f')
     await waitUntil(() => app.windows().some((candidate) => candidate.url().startsWith('rerun-shell://app/find.html')), Boolean, 'a second ⌘F opens the find bar')
     check(true, 'a second ⌘F opens the find bar')
     const findPage = app.windows().find((candidate) => candidate.url().startsWith('rerun-shell://app/find.html'))
@@ -97,4 +98,34 @@ export default async function linksScenario({ app, page, step, base }) {
     await app.evaluate(({ app: electronApp }) => electronApp.emit('open-url', { preventDefault() {} }, 'rerun-desktop://oauth/callback?status=success&claim=abcdefghijklmnopqrstuv'))
     await page.waitForTimeout(500)
     check((await page.evaluate(() => window.__oauth.length)) === 1, "another channel's link is ignored")
+
+    // 6. A redirect inside a frame of another site stays in the frame: a published page shown in the
+    // chat reloads with a ticket run out, and its host sends it on (RER-948).
+    const landed = []
+    const site = createServer((request, response) => {
+        if (request.url === '/hop') {
+            response.writeHead(303, { Location: '/landed' })
+            return response.end()
+        }
+        landed.push(request.url)
+        response.writeHead(200, { 'Content-Type': 'text/html' })
+        response.end('<!doctype html><p>landed</p>')
+    })
+    await new Promise((listening) => site.listen(0, '127.0.0.1', listening))
+    const siteOrigin = `http://127.0.0.1:${site.address().port}`
+    try {
+        const openedBefore = (await opened()).length
+        await page.evaluate((src) => {
+            const frame = document.createElement('iframe')
+            frame.src = src
+            document.body.appendChild(frame)
+        }, `${siteOrigin}/hop`)
+        const sentToBrowser = async () => (await opened()).slice(openedBefore).some((url) => url.startsWith(siteOrigin))
+        await waitUntil(async () => landed.length > 0 || (await sentToBrowser()), Boolean, 'the frame lands or leaves for the browser')
+        await page.waitForTimeout(500)
+        check(!(await sentToBrowser()), 'a redirect inside a frame opens nothing in the browser')
+        check(landed.includes('/landed'), 'the frame follows its redirect')
+    } finally {
+        site.close()
+    }
 }
