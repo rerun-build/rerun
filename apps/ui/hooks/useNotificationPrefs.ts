@@ -2,12 +2,12 @@
 
 import { useErrorText } from '@/hooks/useErrorText'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo } from 'react'
+import { useCallback, useEffect } from 'react'
 import { toast } from 'sonner'
 import { create } from 'zustand'
 
 import { updateNotificationPrefsAction } from '@/app/api/_actions/notifications.actions'
-import { coworkerRuleOf, mergeNotificationPrefs, normalizeNotificationPrefs, type CoworkerRule, type NotificationPrefs, type NotificationPrefsPatch } from '@/lib/notifications/prefs'
+import { coworkerRuleOf, mergeNotificationPrefs, prefsInWorkspace, type CoworkerRule, type NotificationPrefs, type NotificationPrefsPatch } from '@/lib/notifications/prefs'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 // What was just changed, shown before the users row comes back over realtime. Shared, so the bell,
@@ -19,9 +19,17 @@ const usePendingPrefs = create<{ pending: NotificationPrefs | null; basis: unkno
 
 let saving: Promise<void> = Promise.resolve()
 
+// One object per pair of stored rows, whichever surface asks: `basis` is compared by identity.
+let lastStored: { account: unknown; member: unknown; prefs: NotificationPrefs } | null = null
+
+export function storedNotificationPrefs(account: unknown, member: unknown): NotificationPrefs {
+    if (!lastStored || lastStored.account !== account || lastStored.member !== member) lastStored = { account, member, prefs: prefsInWorkspace(account, member) }
+    return lastStored.prefs
+}
+
 export function useNotificationPrefs() {
-    const { user } = useSession()
-    const stored = user?.email_notification_prefs
+    const { user, memberNotificationPrefs } = useSession()
+    const stored = storedNotificationPrefs(user?.email_notification_prefs, memberNotificationPrefs)
     const pending = usePendingPrefs(s => s.pending)
     const t = useTranslations('notifications.settings')
     const errorText = useErrorText()
@@ -32,11 +40,11 @@ export function useNotificationPrefs() {
         usePendingPrefs.setState(inFlight === 0 ? { pending: null, basis: stored } : { basis: stored })
     }, [stored])
 
-    const prefs = useMemo(() => pending ?? normalizeNotificationPrefs(stored), [pending, stored])
+    const prefs = pending ?? stored
 
     const update = useCallback(
         (patch: NotificationPrefsPatch) => {
-            const current = usePendingPrefs.getState().pending ?? normalizeNotificationPrefs(stored)
+            const current = usePendingPrefs.getState().pending ?? stored
             usePendingPrefs.setState(s => ({ pending: mergeNotificationPrefs(current, patch), basis: stored, inFlight: s.inFlight + 1 }))
             saving = saving
                 .then(async () => {

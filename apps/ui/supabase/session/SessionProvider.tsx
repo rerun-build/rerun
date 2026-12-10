@@ -58,6 +58,7 @@ type User = Pick<Database['public']['Tables']['users']['Row'], 'id' | 'created_a
 type WorkspaceAnswers = Database['public']['Tables']['workspace_onboarding']['Row']['answers']
 export type WorkspaceRole = Database['public']['Enums']['workspace_role']
 export type BoxScope = 'all' | 'assigned'
+type MemberNotificationPrefs = Database['public']['Tables']['workspace_members']['Row']['notification_prefs']
 
 function toBoxScope(value: string | null | undefined): BoxScope {
     return value === 'assigned' ? 'assigned' : 'all'
@@ -89,6 +90,9 @@ export type SessionContextValue = {
     // Here for the organization that runs the workspace, and invisible to its members. `undefined`
     // until it is read.
     organizationStaff?: boolean
+    // The caller's own notification settings in the tab's workspace: `null` while the account's apply,
+    // `undefined` until it is read.
+    memberNotificationPrefs?: MemberNotificationPrefs
     workspaces: Workspace[]
     session: Session | null
     phoneStep: PhoneStep
@@ -108,14 +112,14 @@ const SessionContext = createContext<SessionContextValue | null>(null)
 
 // What the server already read for the page it renders, so the board does not wait for the browser
 // to read it again.
-export type InitialSession = { user: User; workspace: Workspace; role: WorkspaceRole; boxScope: string; organizationStaff: boolean }
+export type InitialSession = { user: User; workspace: Workspace; role: WorkspaceRole; boxScope: string; organizationStaff: boolean; notificationPrefs: MemberNotificationPrefs }
 
 // `hostScope` is which workspaces the host opens, as the server said: the two pick by the same rule.
 export function SessionProvider({ children, initial = null, hostScope = null }: PropsWithChildren<{ initial?: InitialSession | null; hostScope?: HostScope | null }>) {
     const [user, setUser] = useState<User | null>(null)
     const [workspace, setWorkspace] = useState<Workspace | null>(null)
     const [loadedAnswers, setLoadedAnswers] = useState<{ workspaceId: number; answers: WorkspaceAnswers | null } | null>(null)
-    const [loadedRole, setLoadedRole] = useState<{ workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff: boolean } | null>(null)
+    const [loadedRole, setLoadedRole] = useState<{ workspaceId: number; role: WorkspaceRole; boxScope: BoxScope; organizationStaff: boolean; notificationPrefs: MemberNotificationPrefs } | null>(null)
     const [roleReads, setRoleReads] = useState(0)
     const [answersReads, setAnswersReads] = useState(0)
     const [workspaces, setWorkspaces] = useState<Workspace[]>([])
@@ -213,11 +217,12 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     const role = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.role : null
     const boxScope = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.boxScope : null
     const organizationStaff = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.organizationStaff : undefined
+    const memberNotificationPrefs = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.notificationPrefs : undefined
     useEffect(() => {
         if (!memberId || workspaceId === null) return
         let cancelled = false
-        void selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope', 'organization_staff'] as const, { user_id: memberId, workspace_id: workspaceId }).then(({ data }) => {
-            if (!cancelled && data) setLoadedRole({ workspaceId, role: data.role, boxScope: toBoxScope(data.box_scope), organizationStaff: data.organization_staff })
+        void selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope', 'organization_staff', 'notification_prefs'] as const, { user_id: memberId, workspace_id: workspaceId }).then(({ data }) => {
+            if (!cancelled && data) setLoadedRole({ workspaceId, role: data.role, boxScope: toBoxScope(data.box_scope), organizationStaff: data.organization_staff, notificationPrefs: data.notification_prefs })
         })
         return () => {
             cancelled = true
@@ -380,7 +385,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         enabled: !!user?.id,
         onInsert: () => fetchWorkspaces(),
         onUpdate: row => {
-            if (row.workspace_id === workspaceId) setLoadedRole({ workspaceId: row.workspace_id, role: row.role, boxScope: toBoxScope(row.box_scope), organizationStaff: row.organization_staff })
+            if (row.workspace_id === workspaceId) setLoadedRole({ workspaceId: row.workspace_id, role: row.role, boxScope: toBoxScope(row.box_scope), organizationStaff: row.organization_staff, notificationPrefs: row.notification_prefs })
         },
         // A DELETE reaches every tab of every workspace, unfiltered, with only its primary key (RER-796).
         onDelete: row => {
@@ -405,7 +410,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         setUserLoading(false)
         setWorkspace(given.workspace)
         setWorkspaceLoading(false)
-        setLoadedRole({ workspaceId: given.workspace.id, role: given.role, boxScope: toBoxScope(given.boxScope), organizationStaff: given.organizationStaff })
+        setLoadedRole({ workspaceId: given.workspace.id, role: given.role, boxScope: toBoxScope(given.boxScope), organizationStaff: given.organizationStaff, notificationPrefs: given.notificationPrefs })
     }
 
     // Only the latest read lands: an older one still in flight, the one SIGNED_IN fired before the
@@ -495,7 +500,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         router.push(routes.auth)
     }
 
-    return <SessionContext.Provider value={{ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading: userLoading || workspaceLoading, signOut, refreshWorkspace: fetchWorkspace, refreshUser: fetchUser }}>{children}</SessionContext.Provider>
+    return <SessionContext.Provider value={{ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading: userLoading || workspaceLoading, signOut, refreshWorkspace: fetchWorkspace, refreshUser: fetchUser }}>{children}</SessionContext.Provider>
 }
 
 // For the render labs, which draw session-bound components with no signed-in user behind them.

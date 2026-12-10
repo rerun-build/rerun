@@ -54,13 +54,13 @@ export function useSettingsEntries(): Entry[] {
                 action: apiEntitled ? undefined : () => openBilling(undefined, features.apiKeys ? 'api_keys' : 'webhooks'),
             }),
         features.auditLog && entry('audit_log', 'workspace', ScrollTextIcon, 'auditLog', { disabledReason: adminOnly('auditLog') ?? (needsPlan ? needsPlanReason : undefined) }),
+        entry('notifications', 'workspace', BellIcon, 'notifications'),
     ]
 
     return [
         ...workspaceEntries.filter(item => item !== false),
         entry('profile', 'account', UserRoundIcon, 'profile'),
         entry('security', 'account', ShieldCheck, 'security'),
-        entry('notifications', 'account', BellIcon, 'notifications'),
         entry('preferences', 'account', SunMoonIcon, 'preferences'),
     ]
 }

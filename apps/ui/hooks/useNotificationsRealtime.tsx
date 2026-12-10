@@ -20,7 +20,7 @@ import { lostVaultEntryOf } from '@/lib/vault/alert'
 import { openRunAlert } from '@/lib/notifications/open-run-alert'
 import { runAlertOf } from '@/lib/notifications/run-alerts'
 import { scriptRoutineSlugOf } from '@/lib/notifications/inbound'
-import { isScheduledSource, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
+import { isScheduledSource } from '@/lib/notifications/prefs'
 import { deliveryFor, recipientReason } from '@/lib/notifications/routing'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -30,12 +30,13 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
+import { storedNotificationPrefs } from '@/hooks/useNotificationPrefs'
 
 // Turns incoming `notifications` rows into a hub announcement, an optional sound, and (when the tab
 // is hidden) an OS notification. The hub already decided who a row reaches and why; this only picks
 // how loud, from the user's channels.
 export function useNotificationsRealtime(workspaceId: number | undefined) {
-    const { user } = useSession()
+    const { user, memberNotificationPrefs } = useSession()
     const iconUrl = appIconUrl(useBrand())
     const iconUrlRef = useRef(iconUrl)
     useEffect(() => {
@@ -46,10 +47,11 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
         if (user?.id) void syncWebPush()
     }, [user?.id])
     useEffect(() => answerPushesOf(workspaceId), [workspaceId])
-    const prefsRef = useRef(user?.email_notification_prefs)
+    const prefs = storedNotificationPrefs(user?.email_notification_prefs, memberNotificationPrefs)
+    const prefsRef = useRef(prefs)
     useEffect(() => {
-        prefsRef.current = user?.email_notification_prefs
-    }, [user?.email_notification_prefs])
+        prefsRef.current = prefs
+    }, [prefs])
     const userIdRef = useRef(user?.id)
     useEffect(() => {
         userIdRef.current = user?.id
@@ -86,7 +88,7 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
                 if (delivery === 'none') return
                 const title = copyRef.current.tMention('title', { name: firstNameOf(mention.authorName) })
                 const message = copyRef.current.tMention('body', { agent: mention.agentName, message: mention.message })
-                if (normalizeNotificationPrefs(prefsRef.current).toast) {
+                if (prefsRef.current.toast) {
                     useNotificationsStore.getState().announce({ id: row.id, agentId: mention.agentId, status: 'mentioned', headline: message, message, engineSessionId: mention.engineSessionId, engineRunId: null, createdAt: row.created_at, mention })
                 }
                 if (delivery === 'sound') playNotificationSoundOnce(row.id)
@@ -121,7 +123,7 @@ export function useNotificationsRealtime(workspaceId: number | undefined) {
             const message = noticeText(row, copyRef.current.tNotices)
 
             const status = kind === 'done' ? FINISHED_STATUS : ANNOUNCED_STATUS[kind]
-            const shown = normalizeNotificationPrefs(prefsRef.current).toast && !!status
+            const shown = prefsRef.current.toast && !!status
             const scriptSlug = scriptRoutineSlugOf(row.metadata)
             const openConversation = runAlert
                 ? () => openRunAlert(runAlert)
