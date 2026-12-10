@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} tokeni",
         "tokensShort": "{total} tok",
+        "cached": "{total} din cache",
+        "cacheWrite": "{total} scriși în cache",
         "stepCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
         "step": "Pasul {number}",
         "noSteps": "Niciun pas înregistrat pentru această rulare.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} tokeni",
+        "cached": "{total} din cache",
         "stepCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}"
     },
     "agentPanelMemories": {

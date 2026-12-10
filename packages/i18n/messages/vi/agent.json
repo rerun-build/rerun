@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} token",
         "tokensShort": "{total} tok",
+        "cached": "{total} đã lưu đệm",
+        "cacheWrite": "{total} đã ghi vào bộ đệm",
         "stepCount": "{count, plural, other {# bước}}",
         "step": "Bước {number}",
         "noSteps": "Lượt chạy này không có bước nào được ghi lại.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} token",
+        "cached": "{total} đã lưu đệm",
         "stepCount": "{count, plural, other {# bước}}"
     },
     "agentPanelMemories": {

@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} tokens",
         "tokensShort": "{total} tok",
+        "cached": "{total} gecachet",
+        "cacheWrite": "{total} naar cache geschreven",
         "stepCount": "{count, plural, one {# stap} other {# stappen}}",
         "step": "Stap {number}",
         "noSteps": "Geen stappen vastgelegd voor deze run.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} tokens",
+        "cached": "{total} gecachet",
         "stepCount": "{count, plural, one {# stap} other {# stappen}}"
     },
     "agentPanelMemories": {

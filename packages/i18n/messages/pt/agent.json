@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} tokens",
         "tokensShort": "{total} tok",
+        "cached": "{total} em cache",
+        "cacheWrite": "{total} gravados em cache",
         "stepCount": "{count, plural, one {# passo} other {# passos}}",
         "step": "Passo {number}",
         "noSteps": "Nenhum passo registrado nesta execução.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} tokens",
+        "cached": "{total} em cache",
         "stepCount": "{count, plural, one {# passo} other {# passos}}"
     },
     "agentPanelMemories": {

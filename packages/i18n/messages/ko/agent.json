@@ -1220,6 +1220,8 @@
         },
         "tokens": "토큰 {total}개",
         "tokensShort": "{total} 토큰",
+        "cached": "캐시 {total}",
+        "cacheWrite": "캐시에 기록 {total}",
         "stepCount": "{count, plural, other {#단계}}",
         "step": "{number}단계",
         "noSteps": "이 실행에 기록된 단계가 없어요.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "토큰 {total}개",
+        "cached": "캐시 {total}",
         "stepCount": "{count, plural, other {#단계}}"
     },
     "agentPanelMemories": {

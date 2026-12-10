@@ -103,7 +103,17 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
     const locale = useLocale()
     const tokens = runTokens(run)
     const usage = tokens ? t('tokens', { total: formatNumber(tokens, locale) }) : ''
+    const cached = run.cachedInputTokens ? t('cached', { total: formatNumber(run.cachedInputTokens, locale) }) : ''
+    const cacheWrite = run.cacheWriteTokens ? t('cacheWrite', { total: formatNumber(run.cacheWriteTokens, locale) }) : ''
     const trigger = run.triggerSlug ?? run.triggerSource
+    const meta = [
+        { key: 'steps', node: typeof run.stepCount === 'number' && t('stepCount', { count: run.stepCount }) },
+        { key: 'usage', node: usage },
+        { key: 'cached', node: cached },
+        { key: 'cacheWrite', node: cacheWrite },
+        { key: 'model', node: run.model && <span className="font-mono">{modelLogLabel(run.model, brandName)}</span> },
+        { key: 'trigger', node: trigger },
+    ].filter(part => part.node)
     return (
         <Collapsible onOpenChange={open => open && onOpen()} className={cn(PANEL_CARD, 'overflow-hidden')}>
             <CollapsibleTrigger className={cn('group flex w-full flex-col gap-0.5 p-3 text-start', PANEL_CARD_INTERACTIVE)}>
@@ -113,27 +123,12 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
                     <RunStatusBadge status={run.status} />
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 ps-6 text-[10px] text-muted-foreground">
-                    {typeof run.stepCount === 'number' && (
-                        <span>{t('stepCount', { count: run.stepCount })}</span>
-                    )}
-                    {usage && (
-                        <>
-                            <span>·</span>
-                            <span>{usage}</span>
-                        </>
-                    )}
-                    {run.model && (
-                        <>
-                            <span>·</span>
-                            <span className="font-mono">{modelLogLabel(run.model, brandName)}</span>
-                        </>
-                    )}
-                    {trigger && (
-                        <>
-                            <span>·</span>
-                            <span>{trigger}</span>
-                        </>
-                    )}
+                    {meta.map((part, index) => (
+                        <span key={part.key} className="flex items-center gap-1.5">
+                            {index > 0 && <span>·</span>}
+                            {part.node}
+                        </span>
+                    ))}
                 </div>
             </CollapsibleTrigger>
             <CollapsibleContent>
@@ -170,6 +165,7 @@ function StepRow({ step, tools }: { step: EngineRunStep; tools: EngineToolCall[]
                 {!compaction && step.finishReason && <span className="text-muted-foreground">{step.finishReason}</span>}
                 <span className="flex-1" />
                 {step.totalTokens != null && <span className="text-muted-foreground">{t('tokensShort', { total: formatNumber(step.totalTokens, locale) })}</span>}
+                {!!step.cachedInputTokens && <span className="text-muted-foreground">{t('cached', { total: formatNumber(step.cachedInputTokens, locale) })}</span>}
                 {step.durationMs != null && <span className="text-muted-foreground">{formatDuration(step.durationMs)}</span>}
             </div>
             {tools.length > 0 && (

@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} token",
         "tokensShort": "{total} tok",
+        "cached": "{total} önbellekte",
+        "cacheWrite": "{total} önbelleğe yazıldı",
         "stepCount": "{count, plural, one {# adım} other {# adım}}",
         "step": "Adım {number}",
         "noSteps": "Bu çalıştırma için kaydedilmiş adım yok.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} token",
+        "cached": "{total} önbellekte",
         "stepCount": "{count, plural, one {# adım} other {# adım}}"
     },
     "agentPanelMemories": {

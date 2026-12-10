@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} رمز",
         "tokensShort": "{total} رمز",
+        "cached": "{total} من الذاكرة المؤقتة",
+        "cacheWrite": "{total} كُتبت في الذاكرة المؤقتة",
         "stepCount": "{count, plural, zero {# خطوة} one {خطوة واحدة} two {خطوتان} few {# خطوات} many {# خطوة} other {# خطوة}}",
         "step": "الخطوة {number}",
         "noSteps": "لم تُسجّل أي خطوات لهذا التشغيل.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} رمز",
+        "cached": "{total} من الذاكرة المؤقتة",
         "stepCount": "{count, plural, zero {# خطوة} one {خطوة واحدة} two {خطوتان} few {# خطوات} many {# خطوة} other {# خطوة}}"
     },
     "agentPanelMemories": {

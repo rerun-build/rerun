@@ -22,21 +22,22 @@ export async function adoptRunSession(agentId: string, engineSessionId: string, 
 
 type RunHistoryTranslator = ReturnType<typeof useTranslations<'agent.agentRunHistory'>>
 
-function usageTokens(usageJson: string | null | undefined): number | undefined {
-    if (!usageJson) return undefined
+function usageTokens(usageJson: string | null | undefined): { total?: number; cached?: number } {
+    if (!usageJson) return {}
     try {
-        const u = JSON.parse(usageJson) as { totalTokens?: number; inputTokens?: number; outputTokens?: number }
-        return u.totalTokens ?? ((u.inputTokens ?? 0) + (u.outputTokens ?? 0) || undefined)
+        const u = JSON.parse(usageJson) as { totalTokens?: number; inputTokens?: number; outputTokens?: number; cachedInputTokens?: number }
+        return { total: u.totalTokens ?? ((u.inputTokens ?? 0) + (u.outputTokens ?? 0) || undefined), cached: u.cachedInputTokens }
     } catch {
-        return undefined
+        return {}
     }
 }
 
 function runMeta(run: { stepCount?: number | null; usageJson?: string | null }, locale: string, t: RunHistoryTranslator): string {
     const tokens = usageTokens(run.usageJson)
-    const usage = tokens ? t('tokens', { total: formatNumber(tokens, locale) }) : ''
+    const usage = tokens.total ? t('tokens', { total: formatNumber(tokens.total, locale) }) : ''
+    const cached = tokens.cached ? t('cached', { total: formatNumber(tokens.cached, locale) }) : ''
     const steps = typeof run.stepCount === 'number' ? t('stepCount', { count: run.stepCount }) : ''
-    return [steps, usage].filter(Boolean).join(' · ')
+    return [steps, usage, cached].filter(Boolean).join(' · ')
 }
 
 type RunHistoryListProps = {

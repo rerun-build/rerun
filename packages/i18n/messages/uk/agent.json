@@ -1220,6 +1220,8 @@
         },
         "tokens": "Токенів: {total}",
         "tokensShort": "{total} ток.",
+        "cached": "{total} з кешу",
+        "cacheWrite": "{total} записано в кеш",
         "stepCount": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}",
         "step": "Крок {number}",
         "noSteps": "Для цього запуску кроків не записано.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "Токенів: {total}",
+        "cached": "{total} з кешу",
         "stepCount": "{count, plural, one {# крок} few {# кроки} many {# кроків} other {# кроку}}"
     },
     "agentPanelMemories": {

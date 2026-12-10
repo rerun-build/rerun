@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total}トークン",
         "tokensShort": "{total} tok",
+        "cached": "キャッシュ{total}",
+        "cacheWrite": "キャッシュ書き込み{total}",
         "stepCount": "{count, plural, other {#ステップ}}",
         "step": "ステップ{number}",
         "noSteps": "この実行で記録されたステップはありません。",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total}トークン",
+        "cached": "キャッシュ{total}",
         "stepCount": "{count, plural, other {#ステップ}}"
     },
     "agentPanelMemories": {

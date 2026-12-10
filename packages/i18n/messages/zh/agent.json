@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} 个 token",
         "tokensShort": "{total} tok",
+        "cached": "缓存 {total}",
+        "cacheWrite": "写入缓存 {total}",
         "stepCount": "{count, plural, other {# 个步骤}}",
         "step": "第 {number} 步",
         "noSteps": "此次运行没有记录步骤。",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} 个 token",
+        "cached": "缓存 {total}",
         "stepCount": "{count, plural, other {# 个步骤}}"
     },
     "agentPanelMemories": {

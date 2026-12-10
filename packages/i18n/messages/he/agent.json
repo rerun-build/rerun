@@ -1220,6 +1220,8 @@
         },
         "tokens": "{total} טוקנים",
         "tokensShort": "{total} טוק'",
+        "cached": "{total} במטמון",
+        "cacheWrite": "{total} נכתבו למטמון",
         "stepCount": "{count, plural, one {שלב אחד} two {שני שלבים} other {# שלבים}}",
         "step": "שלב {number}",
         "noSteps": "לא תועדו שלבים בהרצה הזו.",
@@ -1228,6 +1230,7 @@
     },
     "agentRunHistory": {
         "tokens": "{total} טוקנים",
+        "cached": "{total} במטמון",
         "stepCount": "{count, plural, one {שלב אחד} two {שני שלבים} other {# שלבים}}"
     },
     "agentPanelMemories": {
