@@ -1,10 +1,10 @@
 import { after } from 'next/server'
 
-import { FOREMAN_AGENT_ID, SERVICE_INSTANCE_ID_RE, serviceRegistryKey } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, isRecord, SERVICE_INSTANCE_ID_RE, serviceRegistryKey } from '@rerun/contracts'
 import { loadManifest } from '@/app/api/_services/services.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWorkspace } from '@/app/api/_services/workspace-engine.service'
-import { ComposioApiError, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile } from '@/lib/composio/client'
+import { ComposioApiError, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile, type ComposioExecuteResult } from '@/lib/composio/client'
 import { missingRequestedScopes } from '@/lib/composio/connected-account'
 import { boxFileLocations, resolveFileArgs, withFilePaths, type BoxFileLocation, type ComposioFile } from '@/lib/composio/files'
 import { GMAIL_LIST_SEND_AS, requestedGmailSender, unverifiedSenderMessage } from '@/lib/composio/gmail-sender'
@@ -41,6 +41,20 @@ function rpcError(id: unknown, code: number, message: string): Response {
 
 function toolError(id: unknown, message: string): Response {
     return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify({ error: message }) }], isError: true })
+}
+
+// Composio can answer a failed call with an empty `error`, the provider's status left in `data`:
+// Reddit's 429s come back that way (RER-959).
+function toolFailureMessage(name: string, failedData: unknown): string {
+    const data = isRecord(failedData) ? failedData : {}
+    const status = typeof data.status_code === 'number' ? data.status_code : undefined
+    if (status === 429) return `${name} is rate limiting requests (HTTP 429). Wait a few minutes, then retry with fewer calls at once.`
+    const detail = [data.message, data.http_error]
+        .find((value): value is string => typeof value === 'string' && value.length > 0)
+        // http_error quotes the provider's full URL, whose path or query string can carry an API key.
+        ?.replace(/(https?:\/\/[^\s/?#]+)\S*/g, '$1')
+    if (status === undefined && !detail) return `${name} failed without giving a reason.`
+    return `${name} answered${status === undefined ? '' : ` HTTP ${status}`}${detail ? `: ${detail}` : ''}`
 }
 
 function isNotConnectedError(message: string): boolean {
@@ -294,13 +308,16 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             }
             return toolError(id, message)
         }
+        // Only Composio's own error is classified: the provider's text can say "expired" about anything.
+        const failed = (out: ComposioExecuteResult): Promise<Response> | Response =>
+            out.error ? failure(out.error) : toolError(id, toolFailureMessage(manifest.name, out.data))
 
         try {
             // Checked before any attachment is uploaded, since a refused sender sends nothing.
             const sender = requestedGmailSender(name, args)
             if (sender) {
                 const listing = await executeTool(GMAIL_LIST_SEND_AS, userId, { user_id: args.user_id ?? 'me' })
-                if (!listing.successful) return failure(listing.error ?? 'Tool failed')
+                if (!listing.successful) return failed(listing)
                 const refusal = unverifiedSenderMessage(listing.data, sender)
                 if (refusal) return toolError(id, refusal)
             }
@@ -316,7 +333,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             }
 
             const out = await executeTool(name, userId, toolArgs)
-            if (!out.successful) return failure(out.error ?? 'Tool failed')
+            if (!out.successful) return failed(out)
             return rpcResult(id, { content: [{ type: 'text', text: JSON.stringify(out.data) }], structuredContent: out.data })
         } catch (err) {
             const message = err instanceof Error ? err.message : 'Tool failed'

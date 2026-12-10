@@ -217,6 +217,17 @@ describe('POST /api/mcp/composio/[slug]', () => {
         })
     })
 
+    it.each([
+        [{ http_error: '429 Client Error: Too Many Requests for url: https://oauth.reddit.com/search.json?q=Aftershock', message: '', status_code: 429 }, 'Gmail is rate limiting requests (HTTP 429). Wait a few minutes, then retry with fewer calls at once.'],
+        [{ status_code: 500, http_error: '500 Server Error for url: https://api.example.com/v1/items?key=secret' }, 'Gmail answered HTTP 500: 500 Server Error for url: https://api.example.com'],
+        [{ status_code: 404, http_error: '404 Client Error: Not Found for url: https://api.telegram.org/bot123:SECRET/sendMessage' }, 'Gmail answered HTTP 404: 404 Client Error: Not Found for url: https://api.telegram.org'],
+    ])('names the HTTP status Composio leaves out of an empty error (RER-959): %j', async (data, error) => {
+        vi.mocked(executeTool).mockResolvedValue({ successful: false, error: '', data })
+        const body = await (await POST(request(toolCall('GMAIL_LIST_THREADS')), context())).json()
+        expect(body.result.isError).toBe(true)
+        expect(JSON.parse(body.result.content[0].text)).toEqual({ error })
+    })
+
     describe('a Composio account that is not connected', () => {
         const NO_ACCOUNT = 'No connected account found for user local_agent_agent-own and toolkit gmail'
         const conn: EngineConnection = { baseUrl: 'https://box.test', apiKey: 'k' }
@@ -246,6 +257,16 @@ describe('POST /api/mcp/composio/[slug]', () => {
             expect(text).toBe('Gmail is not connected yet. Call suggest_service with slug "gmail" so the user gets a Connect card, then end your turn.')
             expect(upsertRegistryEntry).not.toHaveBeenCalled()
             expect(console.warn).toHaveBeenCalledWith('[composio:gmail] tools/call GMAIL_LIST_THREADS: not connected (never):', NO_ACCOUNT)
+        })
+
+        it('leaves an active entry alone when only the provider says "expired", Composio giving no error', async () => {
+            registryWith({ status: 'active', composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_1' } })
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, error: '', data: { status_code: 410, message: 'The invite link has expired' } })
+
+            const text = await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))
+
+            expect(text).toBe('Gmail answered HTTP 410: The invite link has expired')
+            expect(upsertRegistryEntry).not.toHaveBeenCalled()
         })
 
         it('tells the agent a connected account was lost and sends the entry back to needs_auth', async () => {
