@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Центр керування",
         "description": "{named, select, yes {Перейдіть до колеги, налаштування чи розмови або спитайте {name}.} other {Перейдіть до колеги, налаштування чи розмови або спитайте Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Перейдіть до колеги, налаштування або розмови.",
         "back": "Назад",
         "askRerun": "{named, select, yes {Спитати {name}} other {Спитати Chief of Staff}}",
         "quotedQuery": "«{query}»",

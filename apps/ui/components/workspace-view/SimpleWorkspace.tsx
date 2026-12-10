@@ -18,7 +18,8 @@ import { FOREMAN_OPENED, SIMPLE_LIST_WIDTH, initialOpenOf } from '@/lib/workspac
 import { useBoardStore } from '@/stores/board.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
-import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 const lastOpenedKey = (workspaceId: number) => `rerun:simple-view-coworker:${workspaceId}`
@@ -82,7 +83,7 @@ export function SimpleWorkspace() {
     }, [])
     const { displayedTab, setViewTab } = useAgentSheetView(handleRequest)
 
-    const foremanVisible = useForemanStore(selectForemanVisible)
+    const foremanVisible = useForemanVisible()
     const foremanInCenter = useForemanInCenter()
 
     // Once per workspace: what was open last on this device (`initialOpenOf`). A coworker a link already

@@ -104,7 +104,8 @@
         "openSettings": "打开设置",
         "typeInstead": "改为输入",
         "toggleHint": "Enter 发送，Esc 取消",
-        "cancel": "取消"
+        "cancel": "取消",
+        "unavailable": "此工作区不提供快速提问。"
     },
     "server": {
         "otherServer": "使用其他 Rerun 服务器"

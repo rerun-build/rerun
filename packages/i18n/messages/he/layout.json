@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "מרכז הבקרה",
         "description": "{named, select, yes {לעבור לסוכן, להגדרה או לשיחה, או לשאול את {name}.} other {לעבור לסוכן, להגדרה או לשיחה, או לשאול את ה-Chief of Staff שלך.}}",
+        "descriptionWithoutAssistant": "מעבר לעמית, להגדרה או לשיחה.",
         "back": "חזרה",
         "askRerun": "{named, select, yes {לשאול את {name}} other {לשאול את ה-Chief of Staff שלך}}",
         "quotedQuery": "“{query}”",

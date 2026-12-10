@@ -22,7 +22,8 @@ import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { selectHasEntries, useChangelogStore } from '@/stores/changelog.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useDesktopStore } from '@/stores/desktop.store'
-import { selectForemanOpen, selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useNotificationsStore } from '@/stores/notifications.store'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
@@ -115,7 +116,8 @@ export function ControlCenter() {
     const support = useSupport()
     const workspaceAdmin = useIsWorkspaceAdmin()
     const { needsMachineReason, manager } = useWorkspaceAccess()
-    const assistantReady = useForemanStore(s => selectForemanVisible(s) && s.funnel === 'companion')
+    const foremanVisible = useForemanVisible()
+    const assistantReady = useForemanStore(s => s.funnel === 'companion') && foremanVisible
     const assistantOpen = useForemanStore(selectForemanOpen)
     const hasChangelog = useChangelogStore(selectHasEntries)
     const { resolvedTheme, setTheme } = useTheme()
@@ -151,7 +153,7 @@ export function ControlCenter() {
     // the center is open it only closes it, and the browser goes on to open its own search.
     // ⌘K goes to the assistant's composer, the pill of the parked one or the column's, except where
     // it already means something: an open agent panel (new conversation) and the Brain (its search).
-    // Without an assistant to write to (a phone, the onboarding) it toggles the center as ⌘F does.
+    // Without an assistant to write to (a phone, the onboarding, an organization's workspace) it toggles the center as ⌘F does.
     // The chats of closed panels stay mounted and listen for ⌘K on the document, hence the
     // stopPropagation.
     // Ctrl tapped twice (⌃ on a Mac too) goes to the same place as ⌘K, from anywhere: alone, Ctrl
@@ -161,7 +163,7 @@ export function ControlCenter() {
         const goToChiefOfStaff = () => {
             const center = useControlCenterStore.getState()
             const foreman = useForemanStore.getState()
-            if (foreman.pillAvailable || (selectForemanOpen(foreman) && foreman.funnel === 'companion')) {
+            if (foremanVisible && (foreman.pillAvailable || (selectForemanOpen(foreman) && foreman.funnel === 'companion'))) {
                 if (center.open) center.setOpen(false)
                 foreman.requestComposerFocus()
                 return
@@ -208,7 +210,7 @@ export function ControlCenter() {
             window.removeEventListener('pointerdown', onPointer, true)
             window.removeEventListener('wheel', onPointer, true)
         }
-    }, [available])
+    }, [available, foremanVisible])
 
     useEffect(() => {
         if (selectedAgentId) useControlCenterStore.getState().rememberAgent(selectedAgentId)

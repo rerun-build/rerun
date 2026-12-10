@@ -7,7 +7,8 @@ import { Switch } from '@/components/ui/switch'
 import { ShortcutRecorder } from '@/components/account/ShortcutRecorder'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import type { DesktopSettings, DesktopUpdateState, QuickAskShortcutKind } from '@rerun/contracts'
+import { useBrand } from '@/components/brand/BrandProvider'
+import { hasChiefOfStaff, type DesktopSettings, type DesktopUpdateState, type QuickAskShortcutKind } from '@rerun/contracts'
 import { Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -18,6 +19,7 @@ export function DesktopAppPanel() {
     const shell = desktopShell('settings')
     const [settings, setSettings] = useState<DesktopSettings | null>(null)
     const [update, setUpdate] = useState<DesktopUpdateState>({ status: 'idle' })
+    const chiefOfStaff = hasChiefOfStaff(useBrand())
 
     useEffect(() => {
         if (!shell) return
@@ -60,33 +62,38 @@ export function DesktopAppPanel() {
                     <Field orientation="row" label={t('openAtLogin')} helperText={shell.platform === 'mac' ? t('openAtLoginMac') : t('openAtLoginOther')} htmlFor="desktop-open-at-login">
                         <Switch id="desktop-open-at-login" checked={settings.openAtLogin} onCheckedChange={(openAtLogin) => void change({ openAtLogin })} />
                     </Field>
-                    {shortcuts ? (
-                        <Field orientation="row" label={t('quickAsk')} helperText={quickAskShortcut ? t('quickAskOn') : t('quickAskOff')} htmlFor="desktop-quick-ask">
-                            <ShortcutRecorder
-                                id="desktop-quick-ask"
-                                allowDoubleControl={doubleControl}
-                                value={quickAskShortcut}
-                                platform={shell.platform}
-                                onRecordingChange={(recording) => shortcuts.quickAsk.pauseShortcuts(recording)}
-                                onChange={(accelerator) => changeShortcut('text', accelerator)}
-                            />
-                        </Field>
-                    ) : (
-                        <Field orientation="row" label={t('quickAsk')} helperText={t('quickAskHint', { shortcut: shortcutLabel })} htmlFor="desktop-quick-ask">
-                            <Switch id="desktop-quick-ask" checked={settings.quickAsk} onCheckedChange={(quickAsk) => void change({ quickAsk })} />
-                        </Field>
-                    )}
-                    {voiceShortcuts && (
-                        <Field orientation="row" label={t('quickAskVoice')} helperText={quickAskVoiceShortcut ? t('quickAskVoiceOn') : t('quickAskOff')} htmlFor="desktop-quick-ask-voice">
-                            <ShortcutRecorder
-                                id="desktop-quick-ask-voice"
-                                allowDoubleControl={doubleControl}
-                                value={quickAskVoiceShortcut}
-                                platform={shell.platform}
-                                onRecordingChange={(recording) => voiceShortcuts.quickAsk.pauseShortcuts(recording)}
-                                onChange={(accelerator) => changeShortcut('voice', accelerator)}
-                            />
-                        </Field>
+                    {/* Quick ask speaks to the Chief of Staff, which an organization's workspace has none of. */}
+                    {chiefOfStaff && (
+                        <>
+                        {shortcuts ? (
+                            <Field orientation="row" label={t('quickAsk')} helperText={quickAskShortcut ? t('quickAskOn') : t('quickAskOff')} htmlFor="desktop-quick-ask">
+                                <ShortcutRecorder
+                                    id="desktop-quick-ask"
+                                    allowDoubleControl={doubleControl}
+                                    value={quickAskShortcut}
+                                    platform={shell.platform}
+                                    onRecordingChange={(recording) => shortcuts.quickAsk.pauseShortcuts(recording)}
+                                    onChange={(accelerator) => changeShortcut('text', accelerator)}
+                                />
+                            </Field>
+                        ) : (
+                            <Field orientation="row" label={t('quickAsk')} helperText={t('quickAskHint', { shortcut: shortcutLabel })} htmlFor="desktop-quick-ask">
+                                <Switch id="desktop-quick-ask" checked={settings.quickAsk} onCheckedChange={(quickAsk) => void change({ quickAsk })} />
+                            </Field>
+                        )}
+                        {voiceShortcuts && (
+                            <Field orientation="row" label={t('quickAskVoice')} helperText={quickAskVoiceShortcut ? t('quickAskVoiceOn') : t('quickAskOff')} htmlFor="desktop-quick-ask-voice">
+                                <ShortcutRecorder
+                                    id="desktop-quick-ask-voice"
+                                    allowDoubleControl={doubleControl}
+                                    value={quickAskVoiceShortcut}
+                                    platform={shell.platform}
+                                    onRecordingChange={(recording) => voiceShortcuts.quickAsk.pauseShortcuts(recording)}
+                                    onChange={(accelerator) => changeShortcut('voice', accelerator)}
+                                />
+                            </Field>
+                        )}
+                        </>
                     )}
                     {settings.coworkerDock !== undefined && (
                         <Field orientation="row" label={t('coworkerDock')} helperText={t('coworkerDockHint')} htmlFor="desktop-coworker-dock">

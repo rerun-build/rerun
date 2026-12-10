@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Centro de control",
         "description": "{named, select, yes {Ve a un agente, un ajuste o una conversación, o pregunta a {name}.} other {Ve a un agente, un ajuste o una conversación, o pregunta a tu Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Ve a un coworker, un ajuste o una conversación.",
         "back": "Atrás",
         "askRerun": "{named, select, yes {Pregunta a {name}} other {Pregunta a tu Chief of Staff}}",
         "quotedQuery": "“{query}”",

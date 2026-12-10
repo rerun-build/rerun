@@ -49,7 +49,8 @@
         "machineRecap.summary": "One-line reminder at the top of the app: the machine of the workspace was saturated this long in total over the last 24 hours, then how many tasks of the coworkers failed meanwhile (nothing when none). {duration} is a duration such as \"7h 26m\". <strong> is the bold part, <extra> the part hidden on a narrow screen.",
         "machineRecap.action": "Button for an admin: opens billing on the next machine size. {size} is the name of that size (Medium, Large).",
         "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away.",
-        "settings.scopes.account": "Group of the settings dialog that holds the personal settings of the signed-in person, as opposed to the workspace."
+        "settings.scopes.account": "Group of the settings dialog that holds the personal settings of the signed-in person, as opposed to the workspace.",
+        "controlCenter.descriptionWithoutAssistant": "Read by screen readers when the control center opens, in a workspace run by an organization, which has no Chief of Staff to ask."
     },
     "loading": "Loading...",
     "signIn": "Sign in",
@@ -170,6 +171,7 @@
     "controlCenter": {
         "title": "Control center",
         "description": "{named, select, yes {Jump to an agent, a setting or a conversation, or ask {name}.} other {Jump to an agent, a setting or a conversation, or ask your Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Jump to a coworker, a setting or a conversation.",
         "back": "Back",
         "askRerun": "{named, select, yes {Ask {name}} other {Ask your Chief of Staff}}",
         "quotedQuery": "“{query}”",

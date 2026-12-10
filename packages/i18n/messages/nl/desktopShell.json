@@ -104,7 +104,8 @@
         "openSettings": "Instellingen openen",
         "typeInstead": "Liever typen",
         "toggleHint": "Enter verstuurt, Esc annuleert",
-        "cancel": "Annuleren"
+        "cancel": "Annuleren",
+        "unavailable": "Snelle vraag is niet beschikbaar in deze workspace."
     },
     "server": {
         "otherServer": "Andere Rerun-server gebruiken"

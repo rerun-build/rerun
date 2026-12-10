@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Kontrol merkezi",
         "description": "{named, select, yes {Bir ajana, bir ayara veya bir konuşmaya gidin ya da {name} ile konuşun.} other {Bir ajana, bir ayara veya bir konuşmaya gidin ya da Chief of Staff'ınıza sorun.}}",
+        "descriptionWithoutAssistant": "Bir coworker’a, bir ayara veya bir konuşmaya gidin.",
         "back": "Geri",
         "askRerun": "{named, select, yes {{name} ile konuşun} other {Chief of Staff'ınıza sorun}}",
         "quotedQuery": "“{query}”",

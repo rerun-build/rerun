@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Trung tâm điều khiển",
         "description": "{named, select, yes {Chuyển nhanh đến một coworker, một cài đặt hoặc một cuộc trò chuyện, hoặc hỏi {name}.} other {Chuyển nhanh đến một coworker, một cài đặt hoặc một cuộc trò chuyện, hoặc hỏi Chief of Staff của bạn.}}",
+        "descriptionWithoutAssistant": "Chuyển đến một coworker, một cài đặt hoặc một cuộc trò chuyện.",
         "back": "Quay lại",
         "askRerun": "{named, select, yes {Hỏi {name}} other {Hỏi Chief of Staff của bạn}}",
         "quotedQuery": "“{query}”",

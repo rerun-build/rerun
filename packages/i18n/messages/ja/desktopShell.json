@@ -104,7 +104,8 @@
         "openSettings": "設定を開く",
         "typeInstead": "テキストで入力",
         "toggleHint": "Enterで送信、Escでキャンセル",
-        "cancel": "キャンセル"
+        "cancel": "キャンセル",
+        "unavailable": "このワークスペースではクイック質問を利用できません。"
     },
     "server": {
         "otherServer": "別のRerunサーバーを使用"

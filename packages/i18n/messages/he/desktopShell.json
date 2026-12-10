@@ -104,7 +104,8 @@
         "openSettings": "לפתוח את ההגדרות",
         "typeInstead": "להקליד במקום",
         "toggleHint": "Enter לשליחה, Esc לביטול",
-        "cancel": "ביטול"
+        "cancel": "ביטול",
+        "unavailable": "שאלה מהירה לא זמינה בסביבת העבודה הזו."
     },
     "server": {
         "otherServer": "להשתמש בשרת Rerun אחר"

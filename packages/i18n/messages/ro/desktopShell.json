@@ -104,7 +104,8 @@
         "openSettings": "Deschideți setările",
         "typeInstead": "Tastați în schimb",
         "toggleHint": "Enter trimite, Esc anulează",
-        "cancel": "Anulați"
+        "cancel": "Anulați",
+        "unavailable": "Întrebarea rapidă nu este disponibilă în acest spațiu de lucru."
     },
     "server": {
         "otherServer": "Folosiți alt server Rerun"

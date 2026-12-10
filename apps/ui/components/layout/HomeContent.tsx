@@ -48,7 +48,8 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { useAgentsRealtime } from '@/supabase/useAgentsRealtime'
 import { useAgentShareStore } from '@/stores/agent-share.store'
 import { useTemplateFlowStore } from '@/stores/template-flow.store'
-import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import type { SpacePublic } from '@/lib/board/types'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { RewindDialog } from '@/components/rewind/RewindDialog'
@@ -70,7 +71,7 @@ function SaveAsTemplateHost() {
 
 export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: { initialSpaces?: SpacePublic[]; initialWorkspaceId?: number | null }) {
     const { user, workspace, loading, phoneStep } = useSession()
-    const foremanVisible = useForemanStore(selectForemanVisible)
+    const foremanVisible = useForemanVisible()
     const foremanWaitlisted = useForemanStore(state => state.waitlisted)
     const phoneWallOpen = phoneStep === 'pending'
     const templateLinkSlug = useTemplateFlowStore(s => s.linkSlug)

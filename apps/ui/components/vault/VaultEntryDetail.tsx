@@ -1,6 +1,7 @@
 'use client'
 
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
+import { useBrand } from '@/components/brand/BrandProvider'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, hasChiefOfStaff, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
@@ -254,9 +255,10 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
     const t = useTranslations('vault')
     const errorText = useErrorText()
 
-    // The one coworker that uses the entry, or else the Chief of Staff, picks the app up in its browser.
+    // The one coworker that uses the entry, or else the Chief of Staff where there is one, picks the app up in its browser.
     const coworkers = entry.coworkers.filter(coworker => coworker.id !== FOREMAN_AGENT_ID)
     const helper = coworkers.length === 1 ? coworkers[0] : null
+    const chiefOfStaff = hasChiefOfStaff(useBrand())
     const askHelper = async (prompt: string) => {
         if (!helper) {
             useWorkspaceSettingsStore.getState().setPanel(null)
@@ -311,7 +313,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
                         agentId=""
                         vaultItemId={entry.id}
                         serverName={entry.oauth.serverName}
-                        askCoworker={{ app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) }}
+                        askCoworker={helper || chiefOfStaff ? { app: entry.name, name: helper?.name ?? FOREMAN_DISPLAY_NAME, send: prompt => void askHelper(prompt) } : undefined}
                         onAuthorized={async () => {
                             await markVaultEntryAuthorizedAction(entry.id)
                             onSignIn(null)

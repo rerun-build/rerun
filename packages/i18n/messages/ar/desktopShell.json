@@ -104,7 +104,8 @@
         "openSettings": "فتح الإعدادات",
         "typeInstead": "الكتابة بدلًا من ذلك",
         "toggleHint": "Enter للإرسال، Esc للإلغاء",
-        "cancel": "إلغاء"
+        "cancel": "إلغاء",
+        "unavailable": "السؤال السريع غير متاح في مساحة العمل هذه."
     },
     "server": {
         "otherServer": "استخدام خادم Rerun آخر"

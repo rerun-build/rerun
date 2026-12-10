@@ -104,7 +104,8 @@
         "openSettings": "Ayarları aç",
         "typeInstead": "Bunun yerine yazın",
         "toggleHint": "Göndermek için Enter, iptal için Esc",
-        "cancel": "İptal"
+        "cancel": "İptal",
+        "unavailable": "Hızlı soru bu çalışma alanında kullanılamıyor."
     },
     "server": {
         "otherServer": "Başka bir Rerun sunucusu kullan"

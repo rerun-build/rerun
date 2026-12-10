@@ -104,7 +104,8 @@
         "openSettings": "설정 열기",
         "typeInstead": "대신 입력하기",
         "toggleHint": "Enter로 보내기, Esc로 취소",
-        "cancel": "취소"
+        "cancel": "취소",
+        "unavailable": "이 워크스페이스에서는 빠른 질문을 사용할 수 없어요."
     },
     "server": {
         "otherServer": "다른 Rerun 서버 사용"

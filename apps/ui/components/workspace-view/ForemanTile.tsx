@@ -12,7 +12,8 @@ import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
-import { foremanOrbState, selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
+import { foremanOrbState, useForemanStore } from '@/stores/foreman.store'
+import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { createClient } from '@/supabase/client'
@@ -87,9 +88,13 @@ const ACTIONS: CoworkerMenuActions = {
 
 /** The Chief of Staff at the top of the list, in place of the orb that floats over the board: a coworker's tile, with its orb. */
 export function ForemanTile({ paused = false }: { paused?: boolean }) {
+    return useForemanVisible() ? <VisibleForemanTile paused={paused} /> : null
+}
+
+// Mounted only where the Chief of Staff shows, so a workspace without one reads none of its rows.
+function VisibleForemanTile({ paused }: { paused: boolean }) {
     const tView = useTranslations('workspaceView.foreman')
     const base = useForemanAsAgent()
-    const visible = useForemanStore(selectForemanVisible)
     const open = useForemanInCenter()
     const activity = useForemanStore(s => s.activity)
     const viewerId = useSession().user?.id ?? null
@@ -101,7 +106,6 @@ export function ForemanTile({ paused = false }: { paused?: boolean }) {
     const status: AgentStatus = activity !== 'idle' ? 'working' : threads
     // Its line until it has said something: what it is for.
     const agent = useMemo(() => ({ ...base, description: tView('line'), status }), [base, tView, status])
-    if (!visible) return null
 
     return (
         <CoworkerTile

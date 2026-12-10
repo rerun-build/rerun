@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Centru de control",
         "description": "{named, select, yes {Mergeți la un agent, o setare sau o conversație, ori întrebați-l pe {name}.} other {Mergeți la un agent, o setare sau o conversație, ori întrebați-l pe Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Mergeți la un coworker, o setare sau o conversație.",
         "back": "Înapoi",
         "askRerun": "{named, select, yes {Întrebați-l pe {name}} other {Întrebați-l pe Chief of Staff}}",
         "quotedQuery": "„{query}”",

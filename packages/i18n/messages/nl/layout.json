@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Controlecentrum",
         "description": "{named, select, yes {Ga naar een agent, een instelling of een gesprek, of vraag het {name}.} other {Ga naar een agent, een instelling of een gesprek, of vraag het je Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Ga naar een coworker, een instelling of een gesprek.",
         "back": "Terug",
         "askRerun": "{named, select, yes {Vraag het {name}} other {Vraag het je Chief of Staff}}",
         "quotedQuery": "“{query}”",

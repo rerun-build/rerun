@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "مركز التحكم",
         "description": "{named, select, yes {انتقل إلى وكيل أو إعداد أو محادثة، أو اسأل {name}.} other {انتقل إلى وكيل أو إعداد أو محادثة، أو اسأل الـ Chief of Staff.}}",
+        "descriptionWithoutAssistant": "انتقل إلى زميل أو إعداد أو محادثة.",
         "back": "رجوع",
         "askRerun": "{named, select, yes {اسأل {name}} other {اسأل الـ Chief of Staff}}",
         "quotedQuery": "«{query}»",

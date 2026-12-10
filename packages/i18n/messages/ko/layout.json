@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "컨트롤 센터",
         "description": "{named, select, yes {에이전트, 설정, 대화로 이동하거나 {name}에게 물어보세요.} other {에이전트, 설정, 대화로 이동하거나 Chief of Staff에게 물어보세요.}}",
+        "descriptionWithoutAssistant": "동료, 설정, 대화로 이동하세요.",
         "back": "뒤로",
         "askRerun": "{named, select, yes {{name}에게 물어보기} other {Chief of Staff에게 물어보기}}",
         "quotedQuery": "“{query}”",

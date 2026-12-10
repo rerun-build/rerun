@@ -104,7 +104,8 @@
         "openSettings": "Einstellungen öffnen",
         "typeInstead": "Lieber tippen",
         "toggleHint": "Enter zum Senden, Esc zum Abbrechen",
-        "cancel": "Abbrechen"
+        "cancel": "Abbrechen",
+        "unavailable": "Die Schnellfrage ist in diesem Workspace nicht verfügbar."
     },
     "server": {
         "otherServer": "Anderen Rerun-Server nutzen"

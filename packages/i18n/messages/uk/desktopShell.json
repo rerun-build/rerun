@@ -104,7 +104,8 @@
         "openSettings": "Відкрити налаштування",
         "typeInstead": "Ввести текстом",
         "toggleHint": "Enter, щоб надіслати, Esc, щоб скасувати",
-        "cancel": "Скасувати"
+        "cancel": "Скасувати",
+        "unavailable": "Швидкий запит недоступний у цьому робочому просторі."
     },
     "server": {
         "otherServer": "Інший сервер Rerun"

@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Kontrollzentrum",
         "description": "{named, select, yes {Spring zu einem Agenten, einer Einstellung oder einer Unterhaltung, oder frag {name}.} other {Spring zu einem Agenten, einer Einstellung oder einer Unterhaltung, oder frag deinen Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Spring zu einem Coworker, einer Einstellung oder einer Unterhaltung.",
         "back": "Zurück",
         "askRerun": "{named, select, yes {{name} fragen} other {Deinen Chief of Staff fragen}}",
         "quotedQuery": "„{query}“",

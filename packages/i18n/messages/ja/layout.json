@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "コントロールセンター",
         "description": "{named, select, yes {エージェント、設定、会話に移動するか、{name}に質問できます。} other {エージェント、設定、会話に移動するか、Chief of Staffに質問できます。}}",
+        "descriptionWithoutAssistant": "コワーカー、設定、会話に移動できます。",
         "back": "戻る",
         "askRerun": "{named, select, yes {{name}に質問} other {Chief of Staffに質問}}",
         "quotedQuery": "「{query}」",

@@ -104,7 +104,8 @@
         "openSettings": "Abrir ajustes",
         "typeInstead": "Escribir",
         "toggleHint": "Intro para enviar, Esc para cancelar",
-        "cancel": "Cancelar"
+        "cancel": "Cancelar",
+        "unavailable": "La pregunta rápida no está disponible en este workspace."
     },
     "server": {
         "otherServer": "Usar otro servidor de Rerun"

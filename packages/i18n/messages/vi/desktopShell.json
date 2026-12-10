@@ -104,7 +104,8 @@
         "openSettings": "Mở cài đặt",
         "typeInstead": "Gõ chữ thay thế",
         "toggleHint": "Enter để gửi, Esc để hủy",
-        "cancel": "Hủy"
+        "cancel": "Hủy",
+        "unavailable": "Hỏi nhanh không khả dụng trong workspace này."
     },
     "server": {
         "otherServer": "Dùng máy chủ Rerun khác"

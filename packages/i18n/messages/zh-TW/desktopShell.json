@@ -104,7 +104,8 @@
         "openSettings": "開啟設定",
         "typeInstead": "改用輸入",
         "toggleHint": "按 Enter 傳送，按 Esc 取消",
-        "cancel": "取消"
+        "cancel": "取消",
+        "unavailable": "此工作區無法使用快速提問。"
     },
     "server": {
         "otherServer": "使用其他 Rerun 伺服器"

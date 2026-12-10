@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "Centre de contrôle",
         "description": "{named, select, yes {Accédez à un agent, un paramètre ou une conversation, ou demandez à {name}.} other {Accédez à un agent, un paramètre ou une conversation, ou demandez à votre Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Accédez à un coworker, un paramètre ou une conversation.",
         "back": "Retour",
         "askRerun": "{named, select, yes {Demander à {name}} other {Demander à votre Chief of Staff}}",
         "quotedQuery": "« {query} »",

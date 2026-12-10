@@ -118,6 +118,7 @@
     "controlCenter": {
         "title": "控制中心",
         "description": "{named, select, yes {前往 AI 代理、設定或對話，或詢問 {name}。} other {前往 AI 代理、設定或對話，或詢問您的 Chief of Staff。}}",
+        "descriptionWithoutAssistant": "前往同事、設定或對話。",
         "back": "返回",
         "askRerun": "{named, select, yes {詢問 {name}} other {詢問您的 Chief of Staff}}",
         "quotedQuery": "「{query}」",
