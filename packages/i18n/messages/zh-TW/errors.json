@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "無法啟用這位同事",
     "deactivateCoworkerFailed": "無法關閉這位同事",
     "updateCoworkerFailed": "無法更新同事",
+    "stickerPictureUnreadable": "無法將這個檔案讀取為圖片。",
+    "stickerPictureTooLarge": "這張圖片細節太多，無法印上。請換一張簡單一點的。",
     "updateMcpServersFailed": "無法更新 MCP 伺服器",
     "updateCoworkerVariablesFailed": "無法更新同事變數",
     "saveCredentialsFailed": "無法儲存憑證",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "您工作區的機器還無法將瀏覽器限制在網站清單內，下次更新後即可。",
     "browserSettingNeedsUpdate": "您工作區的機器還無法變更其瀏覽器處理 Cookie 的方式，下次更新後即可。",
     "backupsNeedUpdate": "您工作區的機器還無法為每位同事單獨儲存備用模型，下次更新後即可。",
+    "readOnlyNeedsUpdate": "您工作區的機器還無法將同事限制為唯讀，下次更新後即可。",
     "describeSchedule": "請描述任務應在何時執行",
     "scheduleNotUnderstood": "無法理解該排程。請換個說法試試。",
     "runScheduleFailed": "無法執行排程",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "請至少允許一個模型。",
     "modelNotAllowed": "您的組織未在此工作區提供這個模型。",
     "organizationModelUnknown": "OpenRouter 沒有名為 {model} 的模型。請檢查名稱。",
-    "readOnlyNeedsUpdate": "您工作區的機器還無法將同事限制為唯讀，下次更新後即可。",
     "proAppsBelowAccounts": "此工作區已使用更多帳號。請先在工作區中斷一個帳號。"
 }

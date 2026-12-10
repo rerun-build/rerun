@@ -1,3 +1,4 @@
+import { stickerIconWords } from '@rerun/contracts'
 import type { ComponentType, SVGProps } from 'react'
 
 import { escapeHtml } from '../lib/escape-html'
@@ -16,8 +17,6 @@ export const POPULAR_STICKER_ICONS: readonly string[] = (
     'Brain Rocket Mail Megaphone Clapperboard Paintbrush Search Trophy Heart Star Lightbulb Target ChartNoAxesCombined Coins Calendar Globe Camera Bug Code ShieldCheck Settings Handshake Pen Book Zap Flame Crown Gift Flag Phone Users Mic Headphones Palette Truck Plane House Leaf Database SquareTerminal Newspaper ListMusic Gamepad2 Coffee Receipt Key Bell Compass'
 ).split(' ')
 
-const wordsOf = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase()
-
 // lucide keys its one-icon imports in kebab case (`gamepad-2`) and names the icon in PascalCase (`Gamepad2`).
 const pascalOf = (kebab: string) => kebab.replace(/(?:^|-)([a-z0-9])/g, (_, letter: string) => letter.toUpperCase())
 
@@ -29,7 +28,7 @@ export function loadStickerIconCatalog(): Promise<StickerIconEntry[]> {
         .then(({ icons }) =>
             Object.entries(icons)
                 .filter(([name]) => !BANNED.test(name))
-                .map(([name, Icon]) => ({ name, words: wordsOf(name), Icon: Icon as StickerIconGlyph }))
+                .map(([name, Icon]) => ({ name, words: stickerIconWords(name), Icon: Icon as StickerIconGlyph }))
                 .sort((a, b) => a.name.localeCompare(b.name)),
         )
         .catch(error => {
@@ -37,6 +36,12 @@ export function loadStickerIconCatalog(): Promise<StickerIconEntry[]> {
             throw error
         })
     return catalog
+}
+
+// The name of every icon, sorted, as the web's picker lists them: what a phone's picker lists, a page at
+// a time. Not lucide's import table, which also keys every icon under its older aliases.
+export async function loadStickerIconNames(): Promise<readonly string[]> {
+    return (await loadStickerIconCatalog()).map(icon => icon.name)
 }
 
 async function iconModuleOf(name: string) {

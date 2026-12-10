@@ -7,49 +7,16 @@ import { StickerPicker } from '@/components/agent/StickerPicker'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { HistoryIcon, PlusIcon, RefreshCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, coworkerColorDistance, type CoworkerLook, type CoworkerSticker } from '@rerun/contracts'
+import { COWORKER_EYES, COWORKER_MATERIALS, COWORKER_MOUTHS, COWORKER_PALETTE, COWORKER_STATE_COLOR, COWORKER_SWATCH_NAMES, coworkerStateTooClose, type CoworkerLook, type CoworkerSticker } from '@rerun/contracts'
 import { AgentBuddy, BUDDY_FACE_CENTER, BUDDY_GEOMETRY, BuddyFace, hashedBuddyLook } from '@rerun/ui/iso-grid'
-import { BUDDY_STATE_COLOR } from '@rerun/ui/iso-grid/buddy-look'
 import { useTranslations } from 'next-intl'
 import { useId, useState, type CSSProperties, type ReactNode } from 'react'
 
-type ColorName = 'sky' | 'blue' | 'indigo' | 'violet' | 'purple' | 'pink' | 'rose' | 'orange' | 'brown' | 'lime' | 'green' | 'teal' | 'graphite'
-
-// From cold to warm, the way the eye reads a row of swatches: two rows of seven with the free colour.
-// Keyed by the palette, so a colour added to it without its swatch does not compile.
-const SWATCH_NAMES = {
-    '#2b9bf4': 'sky',
-    '#0f52ff': 'blue',
-    '#3b32e8': 'indigo',
-    '#7a2cf5': 'violet',
-    '#a81fe0': 'purple',
-    '#e935c1': 'pink',
-    '#f0127f': 'rose',
-    '#ff6a13': 'orange',
-    '#8d5a3b': 'brown',
-    '#4fb800': 'lime',
-    '#00b862': 'green',
-    '#0e9f8e': 'teal',
-    '#5d6778': 'graphite',
-} satisfies Record<(typeof COWORKER_PALETTE)[number], ColorName>
-const SWATCHES = Object.entries(SWATCH_NAMES).map(([color, name]) => ({ color, name }))
+// Two rows of seven with the free colour.
+const SWATCHES = Object.entries(COWORKER_SWATCH_NAMES).map(([color, name]) => ({ color, name }))
 
 const PALETTE = new Set<string>(COWORKER_PALETTE)
 const RAINBOW = 'conic-gradient(from 180deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)'
-
-// Under this distance a body in the colour and one in a state's read as the same at board size.
-const STATE_TOO_CLOSE = 0.085
-const STATES = ['working', 'error', 'waiting'] as const
-type State = (typeof STATES)[number]
-
-function stateTooClose(color: string): State | null {
-    let closest: { state: State; distance: number } | null = null
-    for (const state of STATES) {
-        const distance = coworkerColorDistance(color, BUDDY_STATE_COLOR[state])
-        if (distance < STATE_TOO_CLOSE && (!closest || distance < closest.distance)) closest = { state, distance }
-    }
-    return closest?.state ?? null
-}
 
 const pick = <T,>(list: readonly T[]) => list[Math.floor(Math.random() * list.length)]
 
@@ -93,7 +60,7 @@ function ColorChoices({ look, choose, disabled }: SectionProps) {
     const { color } = look
     const custom = !PALETTE.has(color)
     const [pickerOpen, setPickerOpen] = useState(custom)
-    const tooClose = stateTooClose(color)
+    const tooClose = coworkerStateTooClose(color)
     const swatchClass = (selected: boolean) =>
         cn('relative size-8 justify-self-center rounded-full ring-offset-2 ring-offset-(--look-surface) transition-shadow disabled:pointer-events-none disabled:opacity-60', selected ? 'ring-2 ring-foreground' : 'hover:ring-2 hover:ring-foreground/30')
 
@@ -135,7 +102,7 @@ function ColorChoices({ look, choose, disabled }: SectionProps) {
             {pickerOpen && <ColorPicker value={color} onChange={next => choose({ color: next })} disabled={disabled} />}
             {tooClose && (
                 <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
-                    <span className="mt-0.5 size-2.5 shrink-0 rounded-full" style={{ background: BUDDY_STATE_COLOR[tooClose] }} />
+                    <span className="mt-0.5 size-2.5 shrink-0 rounded-full" style={{ background: COWORKER_STATE_COLOR[tooClose] }} />
                     <span>{t(`tooClose.${tooClose}`)}</span>
                 </p>
             )}

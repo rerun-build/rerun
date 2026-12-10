@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "Bu coworker etkinleştirilemedi",
     "deactivateCoworkerFailed": "Bu coworker kapatılamadı",
     "updateCoworkerFailed": "Coworker güncellenemedi",
+    "stickerPictureUnreadable": "Bu dosya görsel olarak okunamıyor.",
+    "stickerPictureTooLarge": "Bu görsel basılamayacak kadar ayrıntılı. Daha sade bir tane dene.",
     "updateMcpServersFailed": "MCP sunucuları güncellenemedi",
     "updateCoworkerVariablesFailed": "Coworker değişkenleri güncellenemedi",
     "saveCredentialsFailed": "Kimlik bilgileri kaydedilemedi",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "Çalışma alanınızın makinesi henüz tarayıcıyı bir site listesiyle sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
     "browserSettingNeedsUpdate": "Çalışma alanınızın makinesi henüz tarayıcısının çerezleri nasıl ele aldığını değiştiremiyor. Bir sonraki güncellemeyle yapabilecek.",
     "backupsNeedUpdate": "Çalışma alanınızın makinesi henüz coworker başına yedek model tutamıyor. Bir sonraki güncellemeyle tutabilecek.",
+    "readOnlyNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca okumayla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
     "describeSchedule": "Görevin ne zaman çalışacağını açıklayın",
     "scheduleNotUnderstood": "Bu zamanlama anlaşılamadı. Farklı ifade etmeyi deneyin.",
     "runScheduleFailed": "Zamanlama çalıştırılamadı",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
     "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
     "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin.",
-    "readOnlyNeedsUpdate": "Çalışma alanınızın makinesi henüz bir coworker'ı yalnızca okumayla sınırlayamıyor. Bir sonraki güncellemeyle yapabilecek.",
     "proAppsBelowAccounts": "Bu workspace zaten daha fazla hesap kullanıyor. Önce workspace içinde birini ayırın."
 }

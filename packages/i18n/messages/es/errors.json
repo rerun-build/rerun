@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "No se pudo activar este coworker",
     "deactivateCoworkerFailed": "No se pudo apagar este coworker",
     "updateCoworkerFailed": "No se pudo actualizar el coworker",
+    "stickerPictureUnreadable": "Este archivo no se puede leer como imagen.",
+    "stickerPictureTooLarge": "Esta imagen es demasiado detallada para imprimirla. Prueba con una más sencilla.",
     "updateMcpServersFailed": "No se pudieron actualizar los servidores MCP",
     "updateCoworkerVariablesFailed": "No se pudieron actualizar las variables del coworker",
     "saveCredentialsFailed": "No se pudieron guardar las credenciales",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "La máquina de tu workspace todavía no puede limitar el navegador a una lista de sitios. Podrá con su próxima actualización.",
     "browserSettingNeedsUpdate": "La máquina de tu workspace todavía no puede cambiar cómo su navegador gestiona las cookies. Podrá con su próxima actualización.",
     "backupsNeedUpdate": "La máquina de tu workspace todavía no puede guardar modelos de respaldo por coworker. Podrá con su próxima actualización.",
+    "readOnlyNeedsUpdate": "La máquina de tu workspace todavía no puede limitar a un coworker a la lectura. Podrá con su próxima actualización.",
     "describeSchedule": "Describe cuándo debe ejecutarse la tarea",
     "scheduleNotUnderstood": "No se entendió esa programación. Prueba a reformularla.",
     "runScheduleFailed": "No se pudo ejecutar la rutina",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "Permite al menos un modelo.",
     "modelNotAllowed": "Tu organización no ofrece este modelo en este workspace.",
     "organizationModelUnknown": "OpenRouter no tiene ningún modelo llamado {model}. Revisa su nombre.",
-    "readOnlyNeedsUpdate": "La máquina de tu workspace todavía no puede limitar a un coworker a la lectura. Podrá con su próxima actualización.",
     "proAppsBelowAccounts": "Este workspace ya usa más cuentas. Desconecta una en el workspace primero."
 }

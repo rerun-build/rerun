@@ -1,12 +1,21 @@
 import { describe, expect, it } from 'vitest'
 
-import { loadStickerIcon, loadStickerIconCatalog, loadStickerIconSvg, POPULAR_STICKER_ICONS, STICKER_ICON_COUNT } from './sticker-icons'
+import { loadStickerIcon, loadStickerIconCatalog, loadStickerIconNames, loadStickerIconSvg, POPULAR_STICKER_ICONS, STICKER_ICON_COUNT } from './sticker-icons'
 
 describe('the lucide icons of a sticker, self-hosted', () => {
     it('counts what the picker offers, without sparkles, bots or plugs', async () => {
         const names = (await loadStickerIconCatalog()).map(icon => icon.name)
         expect(names).toHaveLength(STICKER_ICON_COUNT)
         expect(names.filter(name => /Sparkle|^Bot(?:[A-Z]|$)|Plug/.test(name))).toEqual([])
+    })
+
+    it('lists the names of the picker once each, without the aliases of lucide, each one drawable', async () => {
+        const names = await loadStickerIconNames()
+        expect(names).toEqual((await loadStickerIconCatalog()).map(icon => icon.name))
+        expect(names).toHaveLength(STICKER_ICON_COUNT)
+        expect(new Set(names).size).toBe(names.length)
+        expect(names).not.toContain('AlarmCheck')
+        for (const name of [names[0], names.at(-1)!, 'XCircle']) expect(await loadStickerIconSvg(name)).toMatch(/^<svg /)
     })
 
     it('shows popular icons lucide has', async () => {

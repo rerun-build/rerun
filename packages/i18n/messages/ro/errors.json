@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "Acest coworker nu a putut fi activat",
     "deactivateCoworkerFailed": "Coworkerul nu a putut fi oprit",
     "updateCoworkerFailed": "Coworkerul nu a putut fi actualizat",
+    "stickerPictureUnreadable": "Acest fișier nu poate fi citit ca imagine.",
+    "stickerPictureTooLarge": "Această imagine are prea multe detalii pentru a fi imprimată. Încercați una mai simplă.",
     "updateMcpServersFailed": "Serverele MCP nu au putut fi actualizate",
     "updateCoworkerVariablesFailed": "Variabilele coworkerului nu au putut fi actualizate",
     "saveCredentialsFailed": "Datele de acces nu au putut fi salvate",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "Mașina spațiului de lucru nu poate încă limita browserul la o listă de site-uri. Va putea după următoarea actualizare.",
     "browserSettingNeedsUpdate": "Mașina spațiului de lucru nu poate încă schimba modul în care browserul gestionează cookie-urile. Va putea după următoarea actualizare.",
     "backupsNeedUpdate": "Mașina spațiului dumneavoastră de lucru nu poate încă păstra modele de rezervă pentru fiecare coworker. Va putea după următoarea actualizare.",
+    "readOnlyNeedsUpdate": "Mașina spațiului de lucru nu poate încă limita un coworker la citire. Va putea după următoarea actualizare.",
     "describeSchedule": "Descrieți când ar trebui să ruleze sarcina",
     "scheduleNotUnderstood": "Programarea nu a putut fi înțeleasă. Încercați să o reformulați.",
     "runScheduleFailed": "Programarea nu a putut fi rulată",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "Permiteți cel puțin un model.",
     "modelNotAllowed": "Organizația dumneavoastră nu oferă acest model în acest spațiu de lucru.",
     "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele.",
-    "readOnlyNeedsUpdate": "Mașina spațiului de lucru nu poate încă limita un coworker la citire. Va putea după următoarea actualizare.",
     "proAppsBelowAccounts": "Acest workspace folosește deja mai multe conturi. Deconectați mai întâi unul în workspace."
 }

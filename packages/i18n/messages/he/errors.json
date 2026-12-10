@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "הפעלת העמית הזה נכשלה",
     "deactivateCoworkerFailed": "לא ניתן היה לכבות את העמית הזה",
     "updateCoworkerFailed": "עדכון העמית נכשל",
+    "stickerPictureUnreadable": "לא ניתן לקרוא את הקובץ הזה כתמונה.",
+    "stickerPictureTooLarge": "התמונה הזו מפורטת מדי להדפסה. נסו תמונה פשוטה יותר.",
     "updateMcpServersFailed": "עדכון שרתי ה-MCP נכשל",
     "updateCoworkerVariablesFailed": "עדכון משתני העמית נכשל",
     "saveCredentialsFailed": "לא ניתן היה לשמור את פרטי הגישה",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה להגביל את הדפדפן לרשימת אתרים. היא תוכל בעדכון הבא שלה.",
     "browserSettingNeedsUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה לשנות את האופן שבו הדפדפן שלה מטפל בעוגיות. היא תוכל בעדכון הבא שלה.",
     "backupsNeedUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה לשמור מודלי גיבוי לכל עמית. היא תוכל בעדכון הבא שלה.",
+    "readOnlyNeedsUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה להגביל עמית לקריאה בלבד. היא תוכל בעדכון הבא שלה.",
     "describeSchedule": "יש לתאר מתי המשימה צריכה לרוץ",
     "scheduleNotUnderstood": "לא הצלחנו להבין את התזמון הזה. אפשר לנסח מחדש.",
     "runScheduleFailed": "הרצת התזמון נכשלה",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "יש לאפשר לפחות מודל אחד.",
     "modelNotAllowed": "הארגון שלך לא מציע את המודל הזה בסביבת העבודה הזו.",
     "organizationModelUnknown": "ל-OpenRouter אין מודל בשם {model}. כדאי לבדוק את השם.",
-    "readOnlyNeedsUpdate": "המכונה של סביבת העבודה שלך עדיין לא יכולה להגביל עמית לקריאה בלבד. היא תוכל בעדכון הבא שלה.",
     "proAppsBelowAccounts": "ב-workspace הזה כבר יש יותר חשבונות. נתקו קודם חשבון אחד ב-workspace."
 }

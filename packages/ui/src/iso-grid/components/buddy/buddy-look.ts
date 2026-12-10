@@ -1,4 +1,4 @@
-import { COWORKER_COLORS, COWORKER_EYES, COWORKER_MOUTHS, type CoworkerLook } from '@rerun/contracts'
+import { COWORKER_COLORS, COWORKER_EYES, COWORKER_MOUTHS, COWORKER_STATE_COLOR, type CoworkerLook } from '@rerun/contracts'
 import { hashUnit } from '../../iso'
 import type { AgentStatus } from '../../presets'
 import type { BuddyEyes, BuddyLook, BuddyMood, BuddyMouth, TileStyle } from '../../types'
@@ -15,9 +15,7 @@ const MOUTH_ODDS: BuddyMouth[] = ['none', 'none', 'none', 'smile', 'open', 'cat'
 // at work, red when broken, cyan when it waits for you. The two resting bodies follow the theme.
 export const BUDDY_STATE_COLOR: Record<BuddyMood, string> = {
     idle: 'var(--iso-buddy-body)',
-    working: '#f59e0b',
-    error: '#ef4444',
-    waiting: '#06b6d4',
+    ...COWORKER_STATE_COLOR,
     asleep: 'var(--iso-buddy-asleep)',
 }
 

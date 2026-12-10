@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "Dieser Coworker konnte nicht aktiviert werden",
     "deactivateCoworkerFailed": "Dieser Coworker konnte nicht ausgeschaltet werden",
     "updateCoworkerFailed": "Coworker konnte nicht aktualisiert werden",
+    "stickerPictureUnreadable": "Diese Datei lässt sich nicht als Bild lesen.",
+    "stickerPictureTooLarge": "Dieses Bild ist zu detailreich zum Drucken. Versuch ein einfacheres.",
     "updateMcpServersFailed": "MCP-Server konnten nicht aktualisiert werden",
     "updateCoworkerVariablesFailed": "Variablen des Coworkers konnten nicht aktualisiert werden",
     "saveCredentialsFailed": "Die Zugangsdaten konnten nicht gespeichert werden",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "Die Maschine deines Workspace kann den Browser noch nicht auf eine Liste von Websites beschränken. Mit dem nächsten Update geht es.",
     "browserSettingNeedsUpdate": "Die Maschine deines Workspace kann noch nicht ändern, wie ihr Browser mit Cookies umgeht. Mit dem nächsten Update geht es.",
     "backupsNeedUpdate": "Die Maschine deines Workspace kann Ausweichmodelle pro Coworker noch nicht speichern. Mit dem nächsten Update geht es.",
+    "readOnlyNeedsUpdate": "Die Maschine deines Workspace kann einen Coworker noch nicht aufs Lesen beschränken. Mit dem nächsten Update geht es.",
     "describeSchedule": "Beschreibe, wann die Aufgabe laufen soll",
     "scheduleNotUnderstood": "Dieser Zeitplan wurde nicht verstanden. Versuch es anders zu formulieren.",
     "runScheduleFailed": "Zeitplan konnte nicht ausgeführt werden",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "Erlaube mindestens ein Modell.",
     "modelNotAllowed": "Deine Organisation bietet dieses Modell in diesem Workspace nicht an.",
     "organizationModelUnknown": "OpenRouter hat kein Modell namens {model}. Prüfe den Namen.",
-    "readOnlyNeedsUpdate": "Die Maschine deines Workspace kann einen Coworker noch nicht aufs Lesen beschränken. Mit dem nächsten Update geht es.",
     "proAppsBelowAccounts": "Dieser Workspace nutzt bereits mehr Konten. Trenne zuerst eines im Workspace."
 }

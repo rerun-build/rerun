@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "이 동료를 활성화하지 못했어요",
     "deactivateCoworkerFailed": "이 동료를 끌 수 없습니다",
     "updateCoworkerFailed": "동료를 업데이트하지 못했어요",
+    "stickerPictureUnreadable": "이 파일은 이미지로 읽을 수 없습니다.",
+    "stickerPictureTooLarge": "이 이미지는 너무 복잡해서 인쇄할 수 없습니다. 더 단순한 이미지를 사용해 보세요.",
     "updateMcpServersFailed": "MCP 서버를 업데이트하지 못했어요",
     "updateCoworkerVariablesFailed": "동료 변수를 업데이트하지 못했어요",
     "saveCredentialsFailed": "인증 정보를 저장하지 못했어요",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "워크스페이스의 머신은 아직 브라우저를 사이트 목록으로 제한할 수 없어요. 다음 업데이트 후 가능해요.",
     "browserSettingNeedsUpdate": "워크스페이스의 머신은 아직 브라우저의 쿠키 처리 방식을 바꿀 수 없어요. 다음 업데이트 후 가능해요.",
     "backupsNeedUpdate": "워크스페이스의 머신은 아직 동료별 백업 모델을 보관할 수 없어요. 다음 업데이트 후 가능해요.",
+    "readOnlyNeedsUpdate": "워크스페이스의 머신은 아직 동료를 읽기만 하도록 제한할 수 없어요. 다음 업데이트 후 가능해요.",
     "describeSchedule": "작업을 언제 실행할지 설명하세요",
     "scheduleNotUnderstood": "일정을 이해하지 못했어요. 다르게 말해 보세요.",
     "runScheduleFailed": "일정을 실행하지 못했어요",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "모델을 하나 이상 허용하세요.",
     "modelNotAllowed": "조직에서 이 워크스페이스에 이 모델을 제공하지 않아요.",
     "organizationModelUnknown": "OpenRouter에 {model}(이)라는 모델이 없어요. 이름을 확인하세요.",
-    "readOnlyNeedsUpdate": "워크스페이스의 머신은 아직 동료를 읽기만 하도록 제한할 수 없어요. 다음 업데이트 후 가능해요.",
     "proAppsBelowAccounts": "이 워크스페이스는 이미 그보다 많은 계정을 사용 중입니다. 먼저 워크스페이스에서 계정 하나를 연결 해제하세요."
 }

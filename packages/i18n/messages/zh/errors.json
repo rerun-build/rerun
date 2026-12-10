@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "无法激活这位同事",
     "deactivateCoworkerFailed": "无法关闭这位同事",
     "updateCoworkerFailed": "无法更新同事",
+    "stickerPictureUnreadable": "无法将此文件读取为图片。",
+    "stickerPictureTooLarge": "这张图片细节太多，无法印上。请换一张更简单的。",
     "updateMcpServersFailed": "无法更新 MCP 服务器",
     "updateCoworkerVariablesFailed": "无法更新同事变量",
     "saveCredentialsFailed": "无法保存凭据",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "您工作区的机器暂时无法将浏览器限制在网站列表内，下次更新后即可。",
     "browserSettingNeedsUpdate": "您工作区的机器暂时无法更改其浏览器处理 Cookie 的方式，下次更新后即可。",
     "backupsNeedUpdate": "您工作区的机器暂时无法为每位同事单独保存备用模型，下次更新后即可。",
+    "readOnlyNeedsUpdate": "您工作区的机器暂时无法将同事限制为只读，下次更新后即可。",
     "describeSchedule": "请描述任务应在何时运行",
     "scheduleNotUnderstood": "无法理解该计划，请换种说法。",
     "runScheduleFailed": "无法运行计划",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "请至少允许一个模型。",
     "modelNotAllowed": "您的组织未在此工作区提供该模型。",
     "organizationModelUnknown": "OpenRouter 没有名为 {model} 的模型。请检查名称。",
-    "readOnlyNeedsUpdate": "您工作区的机器暂时无法将同事限制为只读，下次更新后即可。",
     "proAppsBelowAccounts": "此工作区已使用更多账号。请先在工作区中断开一个账号。"
 }

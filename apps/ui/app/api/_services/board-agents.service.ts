@@ -7,7 +7,7 @@ import { agentFromRow, computeAgentStatus } from '@/lib/board/types'
 import { getAgent as engineGetAgent } from '@/lib/engine/client'
 import { errorMessageOf } from '@/lib/notifications/attention-details'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
-import type { AgentView, BoardAgent } from '@rerun/contracts'
+import type { AgentView, BoardAgent, CoworkerLook } from '@rerun/contracts'
 import { sitsInABox } from '@/lib/agents/in-box'
 
 const AGENT_COLUMNS = ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'disabled_at', 'disabled_reason', 'look'] as const
@@ -55,6 +55,15 @@ export async function readAgentView(ctx: WorkspaceContext, agentId: string): Pro
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'use', actor)
     const [detail, lastError] = await Promise.all([engineGetAgent(conn, engineAgentId), readLastError(ctx, accessed.id, ownerFilterOf(accessed, caller))])
     return { agent, detail, locked: false, lastError }
+}
+
+// The look a coworker wears as it is saved, sticker and free colour included: what a phone's editor
+// starts from, so that saving never writes back the look adapted to an older build.
+export async function readSavedAgentLook(ctx: WorkspaceContext, agentId: string): Promise<CoworkerLook | null> {
+    const [{ data: row, error }, { access }] = await Promise.all([selectMaybeSingle(ctx.supabase, 'agents', AGENT_COLUMNS, { id: agentId }), assertAgentAccess(agentId, 'use', actorFromContext(ctx))])
+    if (error) throw error
+    if (!row || !sitsInABox(row) || row.workspace_id !== ctx.workspace.id || access === 'none') throw new AuthorizationError('coworkerNotFound')
+    return boardAgentFromRow(row).look ?? null
 }
 
 // Why the coworker shows in error: its latest conversation in error the caller reads, and the error of the run that

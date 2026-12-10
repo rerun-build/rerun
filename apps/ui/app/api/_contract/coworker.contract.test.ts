@@ -311,6 +311,14 @@ describe('a coworker in the mobile app', () => {
             expect(res.ok).toBe(false)
         })
 
+        it('reads the look as it is saved for the appearance editor, even for a build the board adapts it for', async () => {
+            const look = { eyes: 'star', mouth: 'smile', color: '#ff6a13', material: 'clay', sticker: { kind: 'icon', icon: 'Rocket' } } as const
+            Object.assign(state.rows.agents.find(row => (row as { id: string }).id === SCOUT)!, { look })
+            const { GET } = await import('@/app/api/v1/agents/[id]/look/route')
+            expect(await expectContract(mobileApi.getAgentLook, await callRoute(GET, mobileApi.getAgentLook, { params: { id: SCOUT }, client: OLD_IOS }))).toEqual({ look })
+            await expectContract(mobileApi.getAgentLook, await callRoute(GET, mobileApi.getAgentLook, { params: { id: STRANGER } }), 404)
+        })
+
         it('refuses a body that changes nothing, a colour that is not a hex, or a material it does not know', async () => {
             const { PATCH } = await import('@/app/api/v1/agents/[id]/route')
             await expectContract(mobileApi.renameAgent, await callRoute(PATCH, mobileApi.renameAgent, { params: { id: SCOUT }, body: {} }), 400)

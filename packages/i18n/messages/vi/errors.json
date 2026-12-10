@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "Không thể kích hoạt coworker này",
     "deactivateCoworkerFailed": "Không thể tắt coworker này",
     "updateCoworkerFailed": "Không thể cập nhật coworker",
+    "stickerPictureUnreadable": "Không thể đọc tệp này như một hình ảnh.",
+    "stickerPictureTooLarge": "Hình ảnh này quá chi tiết để in. Hãy thử hình đơn giản hơn.",
     "updateMcpServersFailed": "Không thể cập nhật các máy chủ MCP",
     "updateCoworkerVariablesFailed": "Không thể cập nhật biến của coworker",
     "saveCredentialsFailed": "Không thể lưu thông tin xác thực",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "Máy của workspace bạn chưa thể giới hạn trình duyệt trong một danh sách trang. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "browserSettingNeedsUpdate": "Máy của workspace bạn chưa thể thay đổi cách trình duyệt xử lý cookie. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "backupsNeedUpdate": "Máy của workspace bạn chưa thể giữ model dự phòng cho từng coworker. Máy sẽ làm được sau bản cập nhật tiếp theo.",
+    "readOnlyNeedsUpdate": "Máy của workspace bạn chưa thể giới hạn coworker ở chế độ chỉ đọc. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "describeSchedule": "Mô tả thời điểm tác vụ cần chạy",
     "scheduleNotUnderstood": "Không hiểu lịch này. Hãy thử diễn đạt lại.",
     "runScheduleFailed": "Không thể chạy lịch",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "Hãy cho phép ít nhất một model.",
     "modelNotAllowed": "Tổ chức của bạn không cung cấp model này trong workspace này.",
     "organizationModelUnknown": "OpenRouter không có model nào tên {model}. Hãy kiểm tra lại tên.",
-    "readOnlyNeedsUpdate": "Máy của workspace bạn chưa thể giới hạn coworker ở chế độ chỉ đọc. Máy sẽ làm được sau bản cập nhật tiếp theo.",
     "proAppsBelowAccounts": "Workspace này đang dùng nhiều tài khoản hơn mức đó. Hãy ngắt kết nối một tài khoản trong workspace trước."
 }

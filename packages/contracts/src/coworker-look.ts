@@ -11,6 +11,23 @@ export const COWORKER_COLORS = ['#0f52ff', '#4fb800', '#f0127f', '#7a2cf5', '#e9
 // orange, sky, teal, brown and graphite.
 const COWORKER_ADDED_COLORS = ['#ff6a13', '#2b9bf4', '#0e9f8e', '#8d5a3b', '#5d6778'] as const
 export const COWORKER_PALETTE = [...COWORKER_COLORS, ...COWORKER_ADDED_COLORS] as const
+// The name of each swatch a picker shows, from cold to warm, the way the eye reads a row of swatches.
+// Keyed by the palette, so a colour added to it without its swatch does not compile.
+export const COWORKER_SWATCH_NAMES = {
+    '#2b9bf4': 'sky',
+    '#0f52ff': 'blue',
+    '#3b32e8': 'indigo',
+    '#7a2cf5': 'violet',
+    '#a81fe0': 'purple',
+    '#e935c1': 'pink',
+    '#f0127f': 'rose',
+    '#ff6a13': 'orange',
+    '#8d5a3b': 'brown',
+    '#4fb800': 'lime',
+    '#00b862': 'green',
+    '#0e9f8e': 'teal',
+    '#5d6778': 'graphite',
+} as const satisfies Record<(typeof COWORKER_PALETTE)[number], string>
 // From the softest to the hardest. `classic` is the block drawn before materials existed, and what a
 // look without one wears: no id ever hashes to another.
 export const COWORKER_MATERIALS = ['classic', 'fluffy', 'plush', 'felt', 'knit', 'clay', 'rubber', 'glass', 'chrome'] as const
@@ -20,6 +37,8 @@ const coworkerColorSchema = z.string().regex(/^#[0-9a-fA-F]{6}$/).toLowerCase()
 
 export const COWORKER_STICKER_SIZE = 64
 export const COWORKER_STICKER_MAX_CHARS = 24000
+// The longest a sticker's emoji may be, in UTF-16 units.
+export const STICKER_EMOJI_MAX_LENGTH = 32
 // A single emoji and nothing else: a flag, a keycap, or pictographs joined by ZWJ, each with its
 // presentation or skin tone, and the tags of a subdivision flag. A regex and not Intl.Segmenter,
 // which Hermes lacks: the mobile app parses this schema too.
@@ -29,7 +48,7 @@ export const STICKER_EMOJI_PATTERN = /^(?:\p{Regional_Indicator}{1,2}|[#*0-9]\uF
 // install that saved it (Nucleo on Rerun Cloud, lucide self-hosted): a name it does not know draws nothing.
 export const coworkerStickerSchema = z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('icon'), icon: z.string().regex(/^[A-Za-z0-9]{1,64}$/) }),
-    z.object({ kind: z.literal('emoji'), emoji: z.string().min(1).max(32).regex(STICKER_EMOJI_PATTERN) }),
+    z.object({ kind: z.literal('emoji'), emoji: z.string().min(1).max(STICKER_EMOJI_MAX_LENGTH).regex(STICKER_EMOJI_PATTERN) }),
     z.object({ kind: z.literal('image'), src: z.string().max(COWORKER_STICKER_MAX_CHARS).regex(/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/) }),
 ])
 export type CoworkerSticker = z.infer<typeof coworkerStickerSchema>
@@ -87,6 +106,21 @@ export function coworkerColorDistance(a: string, b: string): number {
     const [l1, a1, b1] = oklab(a)
     const [l2, a2, b2] = oklab(b)
     return Math.hypot(l1 - l2, a1 - a2, b1 - b2)
+}
+
+// The body of a coworker at work, broken or waiting for you, on every board: amber, red, cyan.
+export const COWORKER_STATE_COLOR = { working: '#f59e0b', error: '#ef4444', waiting: '#06b6d4' } as const
+// Under this distance a body in the colour and one in a state read as the same at board size.
+const STATE_TOO_CLOSE = 0.085
+
+// The state a coworker in this colour would be taken for on the board, if any.
+export function coworkerStateTooClose(color: string): keyof typeof COWORKER_STATE_COLOR | null {
+    let closest: { state: keyof typeof COWORKER_STATE_COLOR; distance: number } | null = null
+    for (const state of Object.keys(COWORKER_STATE_COLOR) as (keyof typeof COWORKER_STATE_COLOR)[]) {
+        const distance = coworkerColorDistance(color, COWORKER_STATE_COLOR[state])
+        if (distance < STATE_TOO_CLOSE && (!closest || distance < closest.distance)) closest = { state, distance }
+    }
+    return closest?.state ?? null
 }
 
 // The hashed colour a free one looks most like: what a build that only knows those eight is sent.

@@ -1,4 +1,4 @@
-import { COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, STICKER_EMOJI_PATTERN, type CoworkerSticker } from '@rerun/contracts'
+import { COWORKER_STICKER_MAX_CHARS, COWORKER_STICKER_SIZE, type CoworkerSticker } from '@rerun/contracts'
 
 export type FitRect = { x: number; y: number; width: number; height: number }
 
@@ -9,22 +9,6 @@ export function fitInSquare(width: number, height: number, size = COWORKER_STICK
     const fitWidth = Math.round(width * scale)
     const fitHeight = Math.round(height * scale)
     return { x: Math.round((size - fitWidth) / 2), y: Math.round((size - fitHeight) / 2), width: fitWidth, height: fitHeight }
-}
-
-// The first character of what was typed, kept only when it is an emoji: a joined sequence or a flag
-// counts as one.
-export function firstEmoji(text: string): string | null {
-    const segment = new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text.trim())[Symbol.iterator]().next().value?.segment
-    return segment && STICKER_EMOJI_PATTERN.test(segment) ? segment : null
-}
-
-// Every word of the query is found in the words of an entry.
-export function matchesQuery(words: string, query: string): boolean {
-    return query
-        .trim()
-        .toLowerCase()
-        .split(/\s+/)
-        .every(term => words.includes(term))
 }
 
 export class StickerError extends Error {

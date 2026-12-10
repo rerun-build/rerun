@@ -1,8 +1,8 @@
-import { coworkerLookSchema } from '@rerun/contracts'
+import { coworkerLookSchema, matchesEveryWord, STICKER_EMOJI_COUNT } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { firstEmoji, fitInSquare, matchesQuery } from './sticker'
-import { loadStickerEmoji, STICKER_EMOJI_COUNT } from './sticker-emoji'
+import { fitInSquare } from './sticker'
+import { loadStickerEmoji } from './sticker-emoji'
 
 describe('fitInSquare', () => {
     it('keeps a square picture at full size', () => {
@@ -12,26 +12,6 @@ describe('fitInSquare', () => {
     it('centres a wide picture vertically and a tall one horizontally', () => {
         expect(fitInSquare(200, 100)).toEqual({ x: 0, y: 16, width: 64, height: 32 })
         expect(fitInSquare(50, 100)).toEqual({ x: 16, y: 0, width: 32, height: 64 })
-    })
-})
-
-describe('firstEmoji', () => {
-    it('keeps the first emoji, joined sequences and flags included', () => {
-        expect(firstEmoji(' 👩‍💻 and more')).toBe('👩‍💻')
-        expect(firstEmoji('🇫🇷')).toBe('🇫🇷')
-    })
-
-    it('refuses text that does not start with an emoji', () => {
-        expect(firstEmoji('ab')).toBeNull()
-        expect(firstEmoji('   ')).toBeNull()
-    })
-})
-
-describe('matchesQuery', () => {
-    it('finds an entry when every word of the query is in it', () => {
-        expect(matchesQuery('chart bar trend up', 'trend chart')).toBe(true)
-        expect(matchesQuery('chart bar trend up', 'chart pie')).toBe(false)
-        expect(matchesQuery('rocket', ' ROCK ')).toBe(true)
     })
 })
 
@@ -71,7 +51,7 @@ describe('the emoji of a sticker', () => {
 
     it('finds a rocket by its name and a laptop by its tags', async () => {
         const emoji = (await loadStickerEmoji()).flatMap(category => category.emoji)
-        expect(emoji.filter(entry => matchesQuery(entry.words, 'rocket')).map(entry => entry.emoji)).toContain('🚀')
-        expect(emoji.some(entry => entry.emoji === '👩‍💻' && matchesQuery(entry.words, 'developer'))).toBe(true)
+        expect(emoji.filter(entry => matchesEveryWord(entry.words, 'rocket')).map(entry => entry.emoji)).toContain('🚀')
+        expect(emoji.some(entry => entry.emoji === '👩‍💻' && matchesEveryWord(entry.words, 'developer'))).toBe(true)
     })
 })

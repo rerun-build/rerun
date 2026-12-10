@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "تعذّر تفعيل هذا الزميل",
     "deactivateCoworkerFailed": "تعذّر إيقاف هذا الزميل",
     "updateCoworkerFailed": "تعذّر تحديث الزميل",
+    "stickerPictureUnreadable": "تعذّرت قراءة هذا الملف كصورة.",
+    "stickerPictureTooLarge": "هذه الصورة مفصّلة جدًا بحيث لا يمكن طباعتها. جرّب صورة أبسط.",
     "updateMcpServersFailed": "تعذّر تحديث خوادم MCP",
     "updateCoworkerVariablesFailed": "تعذّر تحديث متغيرات الزميل",
     "saveCredentialsFailed": "تعذّر حفظ بيانات الاعتماد",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "لا يستطيع جهاز مساحة العمل بعد حصر المتصفح في قائمة مواقع. سيتمكن من ذلك مع تحديثه القادم.",
     "browserSettingNeedsUpdate": "لا يستطيع جهاز مساحة العمل بعد تغيير طريقة تعامل متصفحه مع ملفات تعريف الارتباط. سيتمكن من ذلك مع تحديثه القادم.",
     "backupsNeedUpdate": "لا يستطيع جهاز مساحة العمل بعد حفظ نماذج احتياطية لكل زميل. سيتمكن من ذلك مع تحديثه القادم.",
+    "readOnlyNeedsUpdate": "لا يستطيع جهاز مساحة العمل بعد حصر الزميل في القراءة فقط. سيتمكن من ذلك مع تحديثه القادم.",
     "describeSchedule": "صف متى يجب أن تعمل المهمة",
     "scheduleNotUnderstood": "تعذّر فهم هذا الجدول. جرّب صياغة أخرى.",
     "runScheduleFailed": "تعذّر تشغيل الجدول",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "اسمح بنموذج واحد على الأقل.",
     "modelNotAllowed": "لا توفّر منظمتك هذا النموذج في مساحة العمل هذه.",
     "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه.",
-    "readOnlyNeedsUpdate": "لا يستطيع جهاز مساحة العمل بعد حصر الزميل في القراءة فقط. سيتمكن من ذلك مع تحديثه القادم.",
     "proAppsBelowAccounts": "يستخدم مساحة العمل هذه حسابات أكثر من ذلك. افصل حسابًا واحدًا في مساحة العمل أولًا."
 }

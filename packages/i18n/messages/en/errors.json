@@ -368,6 +368,8 @@
     "activateCoworkerFailed": "Failed to activate this coworker",
     "deactivateCoworkerFailed": "Failed to switch off this coworker",
     "updateCoworkerFailed": "Failed to update coworker",
+    "stickerPictureUnreadable": "This file can't be read as a picture.",
+    "stickerPictureTooLarge": "This picture is too detailed to print. Try a simpler one.",
     "updateMcpServersFailed": "Failed to update MCP servers",
     "updateCoworkerVariablesFailed": "Failed to update coworker variables",
     "saveCredentialsFailed": "Could not save the credentials",

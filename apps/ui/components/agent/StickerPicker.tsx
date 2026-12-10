@@ -1,6 +1,6 @@
 'use client'
 
-import { COWORKER_STICKER_SIZE, type CoworkerSticker } from '@rerun/contracts'
+import { COWORKER_STICKER_SIZE, firstEmoji, matchesEveryWord, STICKER_EMOJI_COUNT, type CoworkerSticker, type StickerEmoji, type StickerEmojiCategory } from '@rerun/contracts'
 import { loadStickerIconCatalog, POPULAR_STICKER_ICONS, STICKER_ICON_COUNT, type StickerIconEntry } from '@rerun/cloud/sticker-icons'
 import { BorderBeam } from '@rerun/ui'
 import { ScrollFade } from '@rerun/ui/primitives'
@@ -12,8 +12,8 @@ import { Button } from '@/components/ui/button'
 import { FileDropzone } from '@/components/ui/file-dropzone'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import { firstEmoji, imageFileToSticker, matchesQuery, StickerError } from '@/lib/agents/sticker'
-import { loadStickerEmoji, STICKER_EMOJI_COUNT, type StickerEmoji, type StickerEmojiCategory } from '@/lib/agents/sticker-emoji'
+import { imageFileToSticker, StickerError } from '@/lib/agents/sticker'
+import { loadStickerEmoji } from '@/lib/agents/sticker-emoji'
 import { ImageIcon, SearchIcon, ShapesIcon, SmileIcon, UploadIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -152,7 +152,7 @@ function IconSections({ query, icons, ...props }: GridProps & { query: string; i
     const q = query.trim()
     const { matched, popular } = useMemo(() => {
         if (!icons) return { matched: [], popular: [] }
-        if (q) return { matched: icons.filter(icon => matchesQuery(icon.words, q)), popular: [] }
+        if (q) return { matched: icons.filter(icon => matchesEveryWord(icon.words, q)), popular: [] }
         const byName = new Map(icons.map(icon => [icon.name, icon]))
         return { matched: icons, popular: POPULAR_STICKER_ICONS.flatMap(name => byName.get(name) ?? []) }
     }, [icons, q])
@@ -179,7 +179,7 @@ function EmojiSections({ query, categories, ...props }: GridProps & { query: str
     const q = query.trim()
     const typed = firstEmoji(q)
     const shown = useMemo(
-        () => (categories ?? []).map(category => ({ ...category, emoji: q ? category.emoji.filter(entry => entry.emoji === typed || matchesQuery(entry.words, q)) : category.emoji })).filter(category => category.emoji.length > 0),
+        () => (categories ?? []).map(category => ({ ...category, emoji: q ? category.emoji.filter(entry => entry.emoji === typed || matchesEveryWord(entry.words, q)) : category.emoji })).filter(category => category.emoji.length > 0),
         [categories, q, typed],
     )
     if (!categories) return <GridSkeleton />

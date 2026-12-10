@@ -3510,6 +3510,211 @@
                 "x-mobile-api": "updateAgentKeys"
             }
         },
+        "/api/v1/agents/{id}/look": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "look": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "color": {
+                                                    "pattern": "^#[0-9a-fA-F]{6}$",
+                                                    "type": "string"
+                                                },
+                                                "eyes": {
+                                                    "enum": [
+                                                        "pill",
+                                                        "round",
+                                                        "happy",
+                                                        "googly",
+                                                        "visor",
+                                                        "sleepy",
+                                                        "wink",
+                                                        "pixel",
+                                                        "star",
+                                                        "heart",
+                                                        "dot",
+                                                        "brows",
+                                                        "cyclops",
+                                                        "shades",
+                                                        "glasses",
+                                                        "sparkle",
+                                                        "line"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "image": {
+                                                    "properties": {
+                                                        "id": {
+                                                            "maxLength": 64,
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "url": {
+                                                            "maxLength": 500,
+                                                            "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "url"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                "material": {
+                                                    "enum": [
+                                                        "classic",
+                                                        "fluffy",
+                                                        "plush",
+                                                        "felt",
+                                                        "knit",
+                                                        "clay",
+                                                        "rubber",
+                                                        "glass",
+                                                        "chrome"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "mouth": {
+                                                    "enum": [
+                                                        "none",
+                                                        "smile",
+                                                        "open",
+                                                        "cat",
+                                                        "flat"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "sticker": {
+                                                    "oneOf": [
+                                                        {
+                                                            "properties": {
+                                                                "icon": {
+                                                                    "pattern": "^[A-Za-z0-9]{1,64}$",
+                                                                    "type": "string"
+                                                                },
+                                                                "kind": {
+                                                                    "enum": [
+                                                                        "icon"
+                                                                    ],
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "kind",
+                                                                "icon"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "properties": {
+                                                                "emoji": {
+                                                                    "maxLength": 32,
+                                                                    "minLength": 1,
+                                                                    "pattern": "^(?:\\p{Regional_Indicator}{1,2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?(?:\\u200D\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?)*[\\u{E0020}-\\u{E007E}]*\\u{E007F}?)$",
+                                                                    "type": "string"
+                                                                },
+                                                                "kind": {
+                                                                    "enum": [
+                                                                        "emoji"
+                                                                    ],
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "kind",
+                                                                "emoji"
+                                                            ],
+                                                            "type": "object"
+                                                        },
+                                                        {
+                                                            "properties": {
+                                                                "kind": {
+                                                                    "enum": [
+                                                                        "image"
+                                                                    ],
+                                                                    "type": "string"
+                                                                },
+                                                                "src": {
+                                                                    "maxLength": 24000,
+                                                                    "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$",
+                                                                    "type": "string"
+                                                                }
+                                                            },
+                                                            "required": [
+                                                                "kind",
+                                                                "src"
+                                                            ],
+                                                            "type": "object"
+                                                        }
+                                                    ]
+                                                },
+                                                "upload": {
+                                                    "properties": {
+                                                        "id": {
+                                                            "maxLength": 64,
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "url": {
+                                                            "maxLength": 500,
+                                                            "pattern": "^(https?:\\/\\/|\\/coworker-images\\/)[^\\s\"'<>()]+$",
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "id",
+                                                        "url"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            },
+                                            "required": [
+                                                "eyes",
+                                                "mouth",
+                                                "color"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "look"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getAgentLook"
+            }
+        },
         "/api/v1/agents/{id}/mcp/{name}": {
             "get": {
                 "parameters": [
@@ -13078,6 +13283,84 @@
                 "x-mobile-api": "searchServices"
             }
         },
+        "/api/v1/sticker-icons": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "q",
+                        "required": false,
+                        "schema": {
+                            "maxLength": 64,
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "required": false,
+                        "schema": {
+                            "default": 0,
+                            "maximum": 9007199254740991,
+                            "minimum": 0,
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "icons": {
+                                            "items": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "svg": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "svg"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "total": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "required": [
+                                        "total",
+                                        "icons"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listStickerIcons"
+            }
+        },
         "/api/v1/sticker-icons/{name}": {
             "get": {
                 "parameters": [
@@ -13140,6 +13423,134 @@
                     }
                 },
                 "x-mobile-api": "getStickerIcon"
+            }
+        },
+        "/api/v1/sticker-pictures": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "data": {
+                                        "maxLength": 8000000,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "data"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "oneOf": [
+                                        {
+                                            "properties": {
+                                                "icon": {
+                                                    "pattern": "^[A-Za-z0-9]{1,64}$",
+                                                    "type": "string"
+                                                },
+                                                "kind": {
+                                                    "enum": [
+                                                        "icon"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "kind",
+                                                "icon"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "properties": {
+                                                "emoji": {
+                                                    "maxLength": 32,
+                                                    "minLength": 1,
+                                                    "pattern": "^(?:\\p{Regional_Indicator}{1,2}|[#*0-9]\\uFE0F?\\u20E3|\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?(?:\\u200D\\p{Extended_Pictographic}[\\uFE0F\\p{Emoji_Modifier}]?)*[\\u{E0020}-\\u{E007E}]*\\u{E007F}?)$",
+                                                    "type": "string"
+                                                },
+                                                "kind": {
+                                                    "enum": [
+                                                        "emoji"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "kind",
+                                                "emoji"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        {
+                                            "properties": {
+                                                "kind": {
+                                                    "enum": [
+                                                        "image"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "src": {
+                                                    "maxLength": 24000,
+                                                    "pattern": "^data:image\\/png;base64,[A-Za-z0-9+/]+={0,2}$",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "kind",
+                                                "src"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "422": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "shrinkStickerPicture"
             }
         },
         "/api/v1/workspaces": {

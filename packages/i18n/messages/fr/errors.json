@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "Impossible d'activer ce coworker",
     "deactivateCoworkerFailed": "Impossible d'éteindre ce coworker",
     "updateCoworkerFailed": "Impossible de mettre à jour le coworker",
+    "stickerPictureUnreadable": "Ce fichier n’est pas une image lisible.",
+    "stickerPictureTooLarge": "Cette image est trop détaillée pour être imprimée. Essayez-en une plus simple.",
     "updateMcpServersFailed": "Impossible de mettre à jour les serveurs MCP",
     "updateCoworkerVariablesFailed": "Impossible de mettre à jour les variables du coworker",
     "saveCredentialsFailed": "Impossible d'enregistrer les identifiants",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "La machine de votre workspace ne peut pas encore limiter le navigateur à une liste de sites. Elle le pourra après sa prochaine mise à jour.",
     "browserSettingNeedsUpdate": "La machine de votre workspace ne peut pas encore changer la façon dont son navigateur gère les cookies. Elle le pourra après sa prochaine mise à jour.",
     "backupsNeedUpdate": "La machine de votre workspace ne peut pas encore garder des modèles de secours par coworker. Elle le pourra après sa prochaine mise à jour.",
+    "readOnlyNeedsUpdate": "La machine de votre workspace ne peut pas encore limiter un coworker à la lecture. Elle le pourra après sa prochaine mise à jour.",
     "describeSchedule": "Décrivez quand la tâche doit tourner",
     "scheduleNotUnderstood": "Impossible de comprendre ce planning. Essayez de reformuler.",
     "runScheduleFailed": "Impossible de lancer la routine",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "Autorisez au moins un modèle.",
     "modelNotAllowed": "Votre organisation ne propose pas ce modèle dans ce workspace.",
     "organizationModelUnknown": "OpenRouter n'a aucun modèle nommé {model}. Vérifiez son nom.",
-    "readOnlyNeedsUpdate": "La machine de votre workspace ne peut pas encore limiter un coworker à la lecture. Elle le pourra après sa prochaine mise à jour.",
     "proAppsBelowAccounts": "Ce workspace utilise déjà plus de comptes. Déconnectez-en un dans le workspace d'abord."
 }

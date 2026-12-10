@@ -276,6 +276,8 @@
     "activateCoworkerFailed": "このコワーカーを有効にできませんでした",
     "deactivateCoworkerFailed": "このコワーカーをオフにできませんでした",
     "updateCoworkerFailed": "コワーカーを更新できませんでした",
+    "stickerPictureUnreadable": "このファイルは画像として読み込めません。",
+    "stickerPictureTooLarge": "この画像は細かすぎて表示できません。もっとシンプルな画像をお試しください。",
     "updateMcpServersFailed": "MCPサーバーを更新できませんでした",
     "updateCoworkerVariablesFailed": "コワーカーの変数を更新できませんでした",
     "saveCredentialsFailed": "認証情報を保存できませんでした",
@@ -305,6 +307,7 @@
     "browserSitesNeedUpdate": "このワークスペースのマシンは、まだブラウザをサイトのリストに制限できません。次回のアップデートで可能になります。",
     "browserSettingNeedsUpdate": "このワークスペースのマシンは、まだブラウザの Cookie の扱いを変更できません。次回のアップデートで可能になります。",
     "backupsNeedUpdate": "このワークスペースのマシンは、まだコワーカーごとのバックアップモデルを保持できません。次回のアップデートで可能になります。",
+    "readOnlyNeedsUpdate": "このワークスペースのマシンは、まだコワーカーを読み取りだけに制限できません。次回のアップデートで可能になります。",
     "describeSchedule": "タスクを実行するタイミングを説明してください",
     "scheduleNotUnderstood": "そのスケジュールを理解できませんでした。言い換えてみてください。",
     "runScheduleFailed": "スケジュールを実行できませんでした",
@@ -750,6 +753,5 @@
     "workspaceModelsNoneAllowed": "少なくとも1つのモデルを許可してください。",
     "modelNotAllowed": "組織はこのワークスペースでこのモデルを提供していません。",
     "organizationModelUnknown": "OpenRouterに{model}という名前のモデルはありません。名前を確認してください。",
-    "readOnlyNeedsUpdate": "このワークスペースのマシンは、まだコワーカーを読み取りだけに制限できません。次回のアップデートで可能になります。",
     "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上のアカウントを使用しています。先にワークスペースでアカウントを1つ切断してください。"
 }
