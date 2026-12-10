@@ -43,5 +43,5 @@ export function calledByBlock(trigger: RunTrigger): string {
     const callBack = reply ? ' This message answers a call you made to it: do not call it back, you could not reach it.' : byForeman ? '' : ' Call it back only when your instructions ask you to report to it.'
     const answer = waiting ? 'It is waiting: your final message is returned to it, so answer there.' : `It is not waiting for an answer.${callBack}`
     const noCheck = byForeman ? '' : ' Never call it back to check that it sent this.'
-    return section('called_by', `${caller} sent this message with call_agent. The user did not write it and is not in this conversation. ${answer}${noCheck}`)
+    return section('called_by', `${caller} sent this message with call_agent. The user did not write it and is not in this conversation. ${answer}${noCheck} Answer in the language of this message, unless your <language> rule gives another for a message from a coworker.`)
 }

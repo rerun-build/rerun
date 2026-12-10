@@ -400,6 +400,16 @@ describe('current time', () => {
         expect(block).not.toMatch(/call it back/i)
     })
 
+    it('tells a called coworker to answer in the language of the message, unless its <language> rule gives another', () => {
+        const calls = [
+            { id: 'agent-a', name: 'executive_assistant', waiting: true, chain: ['agent-a'], reply: false },
+            { id: 'agent-a', name: 'executive_assistant', waiting: false, chain: ['agent-a'], reply: false },
+            { id: 'agent-b', name: 'Bob', waiting: false, chain: ['agent-a', 'agent-b'], reply: true },
+            { id: 'foreman', name: 'foreman', waiting: false, chain: ['foreman'], reply: false },
+        ]
+        for (const calledBy of calls) expect(calledByBlock({ source: 'chat', calledBy })).toContain('Answer in the language of this message, unless your <language> rule gives another for a message from a coworker.')
+    })
+
     it('says nothing of a caller when the user, a schedule or a relayed answer started the turn', () => {
         expect(calledByBlock({ source: 'chat' })).toBe('')
         expect(calledByBlock({ source: 'chat', author: { id: 'u1', via: 'foreman' } })).toBe('')

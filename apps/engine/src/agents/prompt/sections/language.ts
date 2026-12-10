@@ -6,18 +6,33 @@ const LANGUAGE_NOTE =
 
 const languageNames = new Intl.DisplayNames(['en'], { type: 'language' })
 
+function languageName(workspaceLanguage: string | null | undefined): string | null {
+    if (!workspaceLanguage) return null
+    try {
+        return languageNames.of(workspaceLanguage) ?? workspaceLanguage
+    } catch {
+        return null
+    }
+}
+
+const COWORKER_NOTE =
+    'A message you send to another coworker with call_agent is read by the people here: write it in the language you write to the user in, never in that of your notes or of your instructions. Answer a message a coworker sent you in the language it is written in'
+
+// A coworker's soul may keep its notes in English (RER-951): a message to a colleague is not a note.
+// The coworker called has no person in its session, so the message is its only clue; one in English,
+// the language of every instruction, says nothing of a workspace that speaks another language.
+function coworkerNote(workspaceLanguage: string | null | undefined, name: string | null): string {
+    const english = workspaceLanguage?.toLowerCase().split('-')[0] === 'en'
+    return name && !english ? `${COWORKER_NOTE}, except one in English, the language of your instructions: answer that one in ${name}, the language of this workspace.` : `${COWORKER_NOTE}.`
+}
+
 // The workspace's language replaces the instruction's as the last resort of a run nobody started: a
 // routine written in English by a French team still reports in French. Stable for the agent, so it
 // sits in the cached part of the prompt.
 function languageNote(workspaceLanguage: string | null | undefined): string {
-    if (!workspaceLanguage) return LANGUAGE_NOTE
-    let name = workspaceLanguage
-    try {
-        name = languageNames.of(workspaceLanguage) ?? workspaceLanguage
-    } catch {
-        return LANGUAGE_NOTE
-    }
-    return LANGUAGE_NOTE.replace('and failing that the language its instruction is written in.', `and failing that ${name}, the language of this workspace, whatever language the instruction is written in.`)
+    const name = languageName(workspaceLanguage)
+    const note = name ? LANGUAGE_NOTE.replace('and failing that the language its instruction is written in.', `and failing that ${name}, the language of this workspace, whatever language the instruction is written in.`) : LANGUAGE_NOTE
+    return `${note} ${coworkerNote(workspaceLanguage, name)}`
 }
 
 export const languageSection: PromptSection = ({ agent, conversational }) => (conversational ? section('language', languageNote(agent.config.language)) : '')

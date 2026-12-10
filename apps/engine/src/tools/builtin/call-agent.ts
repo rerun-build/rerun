@@ -62,7 +62,7 @@ export function callAgentTools(ctx: RunContext): ToolSet {
                 (roster ? ` Coworkers you can call: ${roster}.` : ''),
             inputSchema: z.object({
                 agent: z.string().describe('Name or id of the target coworker, as mentioned by the user'),
-                message: z.string().describe('The message to send'),
+                message: z.string().describe('The message to send, in the language of the person you work for, never in the language of your instructions or your notes: the coworker answers in it, and that person reads the exchange'),
                 context: z.string().optional().describe('Optional background the target coworker needs'),
                 wait: z.boolean().default(false).describe('Wait for the answer and return it. Default false: dispatch and move on'),
             }),
