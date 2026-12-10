@@ -105,6 +105,7 @@ const createAgentArgs = z.object({
     description: mcpArg.string(),
     soul: mcpArg.string(),
     setup: mcpArg.read(readSetup),
+    imageId: mcpArg.string(),
 })
 
 const updateAgentArgs = z.object({
@@ -187,13 +188,13 @@ export const agentTools: Record<string, AccountToolHandler> = {
     },
 
     create_agent: async ({ actor, workspaceId, args, listConnections }) => {
-        const { name, spaceId: requestedSpaceId, connectors: slugs, description, soul, setup } = parseArgs(createAgentArgs, args)
+        const { name, spaceId: requestedSpaceId, connectors: slugs, description, soul, setup, imageId } = parseArgs(createAgentArgs, args)
         const spaceId = await resolveSpaceId(actor, requestedSpaceId)
         await Promise.all(slugs.map(slug => assertCatalogService(slug, workspaceId)))
 
         const named = await newAgentModelPin(workspaceId, args, listConnections)
         const effort = newAgentEffort(args, named)
-        const image = typeof args.imageId === 'string' ? await libraryImageOf(workspaceId, args.imageId) : null
+        const image = imageId ? await libraryImageOf(workspaceId, imageId) : null
         const agent = await createAgent({
             name,
             description,
