@@ -203,5 +203,17 @@
         "title": "Machine full {duration}",
         "details": "in the last 24 h{count, plural, =0 {} one { · # task failed} other { · # tasks failed}}",
         "dismiss": "Dismiss"
+    },
+    "rewind": {
+        "title": "Your Rewind {year} is ready",
+        "body": "The story of your team's year, in about a minute.",
+        "dismiss": "Hide",
+        "failed": "We could not open your Rewind.",
+        "publicTitle": "Make your Rewind public?",
+        "publicBody": "Anyone with the link sees the story of your year: hours, runs, coworkers and apps. The memory of the year stays private. You can turn the link off at any time.",
+        "publicConfirm": "Make public",
+        "cancel": "Cancel",
+        "shareFailed": "The link could not be updated. Try again.",
+        "downloadFailed": "The card could not be made. Try again."
     }
 }
