@@ -4,10 +4,11 @@ import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 
+import type { Caller } from '@/api/client'
 import { useAuth } from '@/auth/AuthProvider'
 import { BackgroundGrace } from '@/chat/background-grace'
 import type { ChatEndpoints } from '@/chat/endpoints'
-import { createChatTransport, type ChatCaller } from '@/chat/transport'
+import { createChatTransport } from '@/chat/transport'
 import { loadTranscript, loadTranscriptPage, readTranscript, sameTranscript } from '@/data/local-cache'
 
 export type HistoryState = 'loading' | 'ready' | 'error'
@@ -32,7 +33,7 @@ const OLDER_RETRY_MS = 5_000
 // with `loadOlder`; `seekId`, a message a link opened it on, is read back to.
 export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = null, onScreen = true, seekId, onSessionCreated, onRefused, onRunStarted }: { endpoints: ChatEndpoints; initialSessionId: string | null; knownUpdatedAt?: string | null; onScreen?: boolean; seekId?: string; onSessionCreated?: (sessionId: string) => void; onRefused?: (text: string, behindRunId: string | null) => void; onRunStarted?: (runId: string) => void }) {
     const { session, me } = useAuth()
-    const callerRef = useRef<ChatCaller | null>(null)
+    const callerRef = useRef<Caller | null>(null)
     const sessionRef = useRef(initialSessionId)
     const runRef = useRef<string | null>(null)
     const createdRef = useRef(onSessionCreated)

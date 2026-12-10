@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
 import { acknowledgeAlert, cancelSubRun } from '@/api/chat'
+import type { Caller } from '@/api/client'
 import { modelChip } from '@/api/models'
 import { transcribeRecording, uploadChatFile, uploadVoiceRecording } from '@/api/uploads'
 import { useAuth } from '@/auth/AuthProvider'
@@ -314,7 +315,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
 
     // Photos go to the coworker's folder first; the message then names their paths, as on the web, and
     // shows them from the phone until the transcript comes back.
-    const sendWithAttachments = async (caller: { accessToken: string; workspaceId: number }, text: string) => {
+    const sendWithAttachments = async (caller: Caller, text: string) => {
         const { paths, files } = await uploadAttachments(caller, coworker.id, attachments)
         setAttachments([])
         setQuote(null)

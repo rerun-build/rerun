@@ -3,7 +3,7 @@ import { create } from 'zustand'
 
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry } from '@rerun/contracts'
 
 // A run that ends writes its status, then its title: one read covers both.
 const REFRESH_DEBOUNCE_MS = 500

@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
-import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
+import type { SessionHistoryEntry } from '@rerun/contracts'
 import { useForemanThreadsStore } from '@/stores/foreman-threads.store'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
 
