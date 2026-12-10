@@ -2310,6 +2310,7 @@ export type Database = {
           failing_since: string | null
           hostname: string
           id: string
+          kind: string
           last_checked_at: string | null
           organization_id: string
           problem: string | null
@@ -2322,6 +2323,7 @@ export type Database = {
           failing_since?: string | null
           hostname: string
           id?: string
+          kind?: string
           last_checked_at?: string | null
           organization_id: string
           problem?: string | null
@@ -2334,6 +2336,7 @@ export type Database = {
           failing_since?: string | null
           hostname?: string
           id?: string
+          kind?: string
           last_checked_at?: string | null
           organization_id?: string
           problem?: string | null

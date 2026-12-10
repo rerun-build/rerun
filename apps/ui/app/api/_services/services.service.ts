@@ -11,7 +11,9 @@ import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { appOfService, onlyOfferedPaidApps } from '@/lib/apps/catalog'
 import type { AppSlug } from '@/lib/apps/types'
 import { agentConnections, heldAccountsSignedOut } from '@/lib/apps/connections'
-import { deleteConnectedAccount } from '@/lib/composio/client'
+import { deleteConnectedAccountOf } from '@/lib/composio/project'
+import { manifestForEdition, workspaceEdition } from '@/lib/services/editions'
+import { hiddenSlugsOf, onlyServedInWorkspace, workspaceOfAgent } from './service-editions.service'
 import { staleAccountLabel } from '@/lib/composio/connected-account'
 import { attachVaultItem, getVaultItem, listVaultItems, patchVaultItem, createVaultItem, deleteVaultItem, detachVaultItem, updateVaultItemEnv } from '@/lib/engine/vault-client'
 import { deleteConnectorToken } from '@/lib/vault/tokens'
@@ -83,6 +85,14 @@ export async function loadManifest(slugOrKey: string): Promise<ServiceManifest |
     const { data } = await selectSingle(supabase, 'services', ['manifest', 'enabled'] as const, { slug: parseServiceRegistryKey(slugOrKey).slug })
     if (!data || !data.enabled) return null
     return serviceManifestSchema.parse(data.manifest)
+}
+
+// The manifest as a workspace may use it: only the ways of connecting its edition offers, none at all
+// for an app it cannot connect.
+export async function loadWorkspaceManifest(slugOrKey: string, workspaceId: number | undefined): Promise<ServiceManifest | null> {
+    const manifest = await loadManifest(slugOrKey)
+    if (!manifest || workspaceId === undefined) return manifest
+    return manifestForEdition(manifest, await workspaceEdition(workspaceId))
 }
 
 // Client-safe view of a service's auth methods (never leaks mcpServers/envKeys).
@@ -172,15 +182,15 @@ function toSearchResult(s: CatalogRow, installed: Map<string, AgentServiceStatus
 // service surfaces even with no shared keywords. Falls back to substring matching when
 // there's no query or no embedding key configured — nothing breaks before the backfill.
 export async function searchServices(agentId: string, query?: string, category?: string, actor?: Actor): Promise<{ results: ServiceSearchResult[] }> {
-    const [installed, { offered }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
+    const [installed, { offered, workspaceId }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
     const results = await searchCatalog(installed, query, category)
-    return { results: onlyOfferedPaidApps(results, offered) }
+    return { results: await onlyServedInWorkspace(onlyOfferedPaidApps(results, offered), workspaceId) }
 }
 
 // The whole catalog, a page at a time, each app marked as the coworker holds it.
 export async function browseServices(agentId: string, page: { category?: string; offset?: number; limit?: number }, actor?: Actor): Promise<{ results: ServiceSearchResult[] }> {
-    const [installed, { offered }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
-    return { results: onlyOfferedPaidApps(await listCatalogServices(page, installed), offered) }
+    const [installed, { offered, workspaceId }] = await Promise.all([installedStatuses(agentId, actor), paidAppsOfferedTo(agentId, actor)])
+    return { results: onlyOfferedPaidApps(await listCatalogServices({ ...page, except: await hiddenSlugsOf(workspaceId) }, installed), offered) }
 }
 
 // The row a paid app's account is bound to (app_connection_agents): a coworker's own, and the Chief
@@ -194,11 +204,11 @@ async function appHolderOf(agentId: string, actor?: Actor): Promise<{ id: string
     return data
 }
 
-async function paidAppsOfferedTo(agentId: string, actor?: Actor): Promise<{ offered: AppSlug[]; workspace: { plan: string | null } | null }> {
+async function paidAppsOfferedTo(agentId: string, actor?: Actor): Promise<{ offered: AppSlug[]; workspace: { plan: string | null } | null; workspaceId: number | undefined }> {
     const agent = await appHolderOf(agentId, actor)
     const supabase = createServiceRoleClient()
     const workspace = agent ? (await selectMaybeSingle(supabase, 'workspaces', ['id', 'plan'] as const, { id: agent.workspace_id })).data : null
-    return { offered: await paidAppsOffered(supabase, workspace), workspace }
+    return { offered: await paidAppsOffered(supabase, workspace), workspace, workspaceId: agent?.workspace_id }
 }
 
 // Vector shortlist shared by search and use-case suggestion: embed the query, let pgvector
@@ -343,12 +353,13 @@ export async function searchCatalogServices(query?: string, category?: string): 
 // Paginated catalog browse without an agent context. No per-agent install state, so `installed`
 // is always false. Ordered by (category, name) for a stable, groupable infinite scroll; the
 // caller keeps loading pages until a short one comes back.
-export async function listCatalogServices(opts?: { category?: string; limit?: number; offset?: number }, installed: Map<string, AgentServiceStatus> = new Map()): Promise<ServiceSearchResult[]> {
+// `except`: the apps left out (hiddenSlugsOf), in the query so the page keeps its size.
+export async function listCatalogServices(opts?: { category?: string; limit?: number; offset?: number; except?: string[] }, installed: Map<string, AgentServiceStatus> = new Map()): Promise<ServiceSearchResult[]> {
     const supabase = createServiceRoleClient()
     const limit = opts?.limit ?? BROWSE_PAGE_SIZE
     const offset = opts?.offset ?? 0
 
-    const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { enabled: true, category: opts?.category || undefined }, [{ column: 'category' }, { column: 'name' }], limit, offset)
+    const { data } = await selectMany(supabase, 'services', ['slug', 'name', 'category', 'summary', 'icon', 'manifest', 'verified'] as const, { enabled: true, category: opts?.category || undefined, slug: { notIn: opts?.except ?? [] } }, [{ column: 'category' }, { column: 'name' }], limit, offset)
 
     return (data ?? []).map(s => toSearchResult(s, installed))
 }
@@ -382,8 +393,9 @@ export async function getServiceAlternatives(slugs: string[]): Promise<Record<st
 }
 
 export async function getServiceDetails(agentId: string, slugOrKey: string, actor?: Actor): Promise<ServiceDetails> {
-    const manifest = await loadManifest(slugOrKey)
-    if (!manifest) throw new Error(`Service not found: ${slugOrKey}`)
+    const [full, workspaceId] = await Promise.all([loadManifest(slugOrKey), workspaceOfAgent(agentId, 'use', actor)])
+    if (!full) throw new Error(`Service not found: ${slugOrKey}`)
+    const served = workspaceId === undefined ? full : manifestForEdition(full, await workspaceEdition(workspaceId))
 
     // A registry entry alone proves nothing: needs_config and needs_auth entries are declared
     // on the agent but unusable, and reporting them as installed leaves the user with no way
@@ -401,7 +413,7 @@ export async function getServiceDetails(agentId: string, slugOrKey: string, acto
         const reg = await readRegistry(conn, engineAgentId)
         const entry = resolveRegistryEntry(reg, slugOrKey)?.entry
         label = entry && vaultAccountLabel(entry)
-        instances = entriesOfSlug(reg, manifest.slug).map(({ key, entry: other }) => {
+        instances = entriesOfSlug(reg, full.slug).map(({ key, entry: other }) => {
             const otherLabel = vaultAccountLabel(other)
             return { key, status: other.status, ...(otherLabel ? { label: otherLabel } : {}) }
         })
@@ -418,6 +430,11 @@ export async function getServiceDetails(agentId: string, slugOrKey: string, acto
         if (err instanceof AuthorizationError) throw err
         console.warn(`[services] could not read ${slugOrKey} on agent ${agentId}:`, err instanceof Error ? err.message : err)
     }
+
+    // An app the edition hides still opens for the coworker that holds it, to be removed or to hear
+    // why it no longer signs in (assertSignInOffered).
+    const manifest = served ?? (installStatus !== null ? full : null)
+    if (!manifest) throw new Error(`Service not found: ${slugOrKey}`)
 
     return {
         key: slugOrKey,
@@ -456,7 +473,7 @@ export async function installService(
     actor?: Actor,
     opts?: { newInstance?: boolean; pending?: boolean; ownEntry?: boolean },
 ): Promise<InstallResult> {
-    const manifest = await loadManifest(slugOrKey)
+    const manifest = await loadWorkspaceManifest(slugOrKey, await workspaceOfAgent(agentId, 'manage', actor))
     if (!manifest) throw new Error(`Service not found: ${slugOrKey}`)
     if (isPaidApp(manifest)) {
         const app = appOfService(manifest.slug)
@@ -695,7 +712,7 @@ export async function resetServiceConnection(agentId: string, key: string, actor
     // account at Composio (best-effort) and sending the entry back to its sign-in step.
     if (entry.composio?.serverName && entry.composio.toolkit) {
         if (entry.composio.connectedAccountId) {
-            await deleteConnectedAccount(entry.composio.connectedAccountId).catch(err => {
+            await deleteConnectedAccountOf(conn.workspaceId, entry.composio.connectedAccountId).catch(err => {
                 console.warn(`[composio] could not delete connected account ${entry.composio?.connectedAccountId}:`, err instanceof Error ? err.message : err)
             })
         }

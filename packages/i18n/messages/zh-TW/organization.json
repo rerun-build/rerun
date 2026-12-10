@@ -402,6 +402,22 @@
             "seen": "我們偵測到網域指向這裡",
             "https": "可透過 HTTPS 開啟"
         },
+        "pages": {
+            "title": "已發布的頁面",
+            "add": "使用您的網域",
+            "address": "your-page.{hostname}",
+            "shared": "共用網域",
+            "own": "您的網域",
+            "removeDescription": "頁面將改回共用網域，其在您網域下的連結將失效。",
+            "dialog": {
+                "title": "在您的網域下發布頁面",
+                "description": "您的客戶發布的每個頁面，都會在此網域下取得自己的網址。",
+                "domain": "網域",
+                "invalid": "請輸入以 pages. 開頭的網域，例如 pages.acme.com",
+                "apex": "請使用子網域，例如 pages.{hostname}",
+                "submit": "新增網域"
+            }
+        },
         "email": {
             "title": "電子郵件",
             "add": "使用您的網域",

@@ -4,7 +4,7 @@ import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { createSkill, deleteMcpToken, deleteSkill, listSkills, patchMcpServers, updateAgentKeys, updateSkill } from '@/lib/engine/client'
 import type { EngineConnection, EngineMcpServer } from '@/lib/engine/types'
 import type { InputDef, McpServerTemplate, ServiceManifest, ServiceSkill } from './manifest'
-import { deleteConnectedAccount } from '@/lib/composio/client'
+import { deleteConnectedAccountOf } from '@/lib/composio/project'
 import { type ServiceInstanceTarget, defaultInstanceEnvVar, heldAccounts, instanceEnvVar, instanceServerName, ordinalInstanceLabel } from './instances'
 import { FILE_INPUT_PLACEHOLDER, appTarget, composioTarget, fileInputKeys, getMethod, managedTarget, oauthServer, skillQuotesAccount, variablePattern } from './manifest'
 import { type RegistryEntry, readRegistry, registryFootprint, upsertRegistryEntry } from './registry'
@@ -303,7 +303,7 @@ export async function decompileService(conn: EngineConnection, engineAgentId: st
     //    account at Composio. Best-effort — the engine teardown above must not be undone by
     //    a Composio outage; a residual account is removable from the Composio dashboard.
     if (entry.composio?.connectedAccountId) {
-        await deleteConnectedAccount(entry.composio.connectedAccountId).catch(err => {
+        await deleteConnectedAccountOf(conn.workspaceId, entry.composio.connectedAccountId).catch(err => {
             console.warn(`[composio] could not delete connected account ${entry.composio?.connectedAccountId}:`, err instanceof Error ? err.message : err)
         })
     }

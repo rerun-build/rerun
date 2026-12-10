@@ -31,7 +31,8 @@ vi.mock('@/lib/engine/vault-client', () => ({
     getVaultItemMcpStatuses: vi.fn(),
     putVaultItemHealth: vi.fn(),
 }))
-vi.mock('@/lib/composio/client', async importOriginal => ({ ComposioApiError: (await importOriginal<typeof import('@/lib/composio/client')>()).ComposioApiError, getConnectedAccount: vi.fn() }))
+vi.mock('@/lib/composio/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/composio/client')>()), getConnectedAccount: vi.fn(), composioConfigured: () => false }))
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => ({ organizationId: null, name: 'Rerun' }) }))
 vi.mock('./services.service', () => ({ loadManifest: vi.fn() }))
 
 export const WORKSPACE = 7

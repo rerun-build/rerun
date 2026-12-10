@@ -19,8 +19,10 @@ import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import type { AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
-import { loadManifest, toAuthMethodSummaries } from './services.service'
+import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
+import { composioProjectOf } from '@/lib/composio/project'
+import { type Edition, manifestForEdition, workspaceEdition } from '@/lib/services/editions'
 import { refuseMaskedKey, testConnection } from './connection-test.service'
 import type { EngineConnection } from '@/lib/engine/types'
 
@@ -77,11 +79,11 @@ export async function addVaultService(input: AddVaultServiceInput, actor?: Actor
     const ctx = await vaultContext(actor)
     await assertCanAdd(ctx.actor)
     const coworkers = await Promise.all((input.agentIds ?? []).map(id => assertManagesCoworker(ctx, id)))
-    const manifest = await loadManifest(input.slug)
+    const manifest = await loadWorkspaceManifest(input.slug, ctx.actor.workspaceId)
     if (!manifest) throw new Error(`Service not found: ${input.slug}`)
     const method = getMethod(manifest, input.authMethodId)
     if (!VAULT_METHOD_KINDS.has(method.kind)) throw new AccessDeniedError('vaultMethodUnsupported')
-    assertSignInConfigured(manifest, method)
+    assertSignInConfigured(manifest, method, await composioProjectOf(ctx.actor.workspaceId))
 
     const sameApp = (await listVaultItems(ctx.conn)).filter(item => item.slug === manifest.slug)
     const instance = sameApp.length > 0 ? nextServiceInstance(manifest, sameApp) : null
@@ -144,20 +146,21 @@ type CatalogRow = { slug: string; name: string; icon: string | null; category: s
 
 // The catalog as the Vault offers it: no coworker to read installs from, and only the sign-in methods
 // the Vault holds, plus the paid apps the plan sells.
-function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>): VaultCatalogApp[] {
+function toVaultCatalogApps(rows: CatalogRow[], paidApps: Set<AppSlug>, edition: Edition): VaultCatalogApp[] {
     return rows.flatMap(row => {
         const parsed = serviceManifestSchema.safeParse(row.manifest)
-        if (!parsed.success) return []
-        const app = { slug: row.slug, name: row.name, icon: row.icon, category: row.category, summary: row.summary, multiInstance: takesSeveralAccounts(parsed.data), thirdParty: goesThroughThirdParty(parsed.data.authMethods) }
-        const paidApp = parsed.data.authMethods.map(method => appTarget(method)?.appSlug).find(isAppSlug)
+        const manifest = parsed.success ? manifestForEdition(parsed.data, edition) : null
+        if (!manifest) return []
+        const app = { slug: row.slug, name: row.name, icon: row.icon, category: row.category, summary: row.summary, multiInstance: takesSeveralAccounts(manifest), thirdParty: goesThroughThirdParty(manifest.authMethods) }
+        const paidApp = manifest.authMethods.map(method => appTarget(method)?.appSlug).find(isAppSlug)
         if (paidApp) return paidApps.has(paidApp) ? [{ ...app, authMethods: [], paidApp }] : []
-        const authMethods = toAuthMethodSummaries(parsed.data).filter(method => VAULT_METHOD_KINDS.has(method.kind))
+        const authMethods = toAuthMethodSummaries(manifest).filter(method => VAULT_METHOD_KINDS.has(method.kind))
         if (authMethods.length === 0) return []
         return [{ ...app, authMethods }]
     })
 }
 
-export async function vaultCatalog(query?: string): Promise<VaultCatalogApp[]> {
+export async function vaultCatalog(workspaceId: number, query?: string): Promise<VaultCatalogApp[]> {
     const supabase = createServiceRoleClient()
     const text = sanitizeIlike(query ?? '')
     const pattern = `%${text}%`
@@ -171,16 +174,16 @@ export async function vaultCatalog(query?: string): Promise<VaultCatalogApp[]> {
         pinnedSlugs.length ? selectMany(supabase, 'services', CATALOG_COLUMNS, { enabled: true, slug: pinnedSlugs }) : Promise.resolve({ data: [] }),
     ])
     const rows = [...(pinned ?? []), ...(page ?? []).filter(row => !pinnedSlugs.includes(row.slug))]
-    return toVaultCatalogApps(rows, new Set(paidApps))
+    return toVaultCatalogApps(rows, new Set(paidApps), await workspaceEdition(workspaceId))
 }
 
 // What an empty Vault offers first. The catalog is sorted by name, so its own first apps would be
 // whatever starts with an A.
 const VAULT_POPULAR_SLUGS = ['notion', 'slack', 'hubspot', 'linear', 'github', 'airtable']
 
-export async function vaultPopularApps(): Promise<VaultCatalogApp[]> {
+export async function vaultPopularApps(workspaceId: number): Promise<VaultCatalogApp[]> {
     const { data } = await selectMany(createServiceRoleClient(), 'services', CATALOG_COLUMNS, { enabled: true, slug: VAULT_POPULAR_SLUGS })
-    const apps = toVaultCatalogApps(data ?? [], new Set())
+    const apps = toVaultCatalogApps(data ?? [], new Set(), await workspaceEdition(workspaceId))
     return VAULT_POPULAR_SLUGS.flatMap(slug => apps.filter(app => app.slug === slug))
 }
 

@@ -125,7 +125,7 @@ async function organizationDocument() {
             {
                 url: `https://{address}${contracts.ORGANIZATION_API_BASE}`,
                 description: 'The address of your organization, or a domain of your own',
-                variables: { address: { default: 'your-agency.rerun.work', description: 'The host your clients sign in at' } },
+                variables: { address: { default: 'your-agency.teamhq.cloud', description: 'The host your clients sign in at' } },
             },
         ],
         security: [{ organizationKey: [] }],

@@ -231,11 +231,11 @@
             },
             "domain": {
                 "question": "Wie funktioniert meine eigene Domain?",
-                "answer": "Deine Organisation kommt mit einer Adresse, die auf rerun.work endet. Du kannst bis zu 10 eigene Adressen hinzufügen, jede eine Subdomain wie app.youragency.com, mit zwei DNS-Einträgen, die dir die Konsole nennt. Rerun kümmert sich um HTTPS."
+                "answer": "Deine Organisation kommt mit einer Adresse, die auf teamhq.cloud endet, einer neutralen Domain, die Rerun nie nennt. Du kannst bis zu 10 eigene Adressen hinzufügen, jede eine Subdomain wie app.youragency.com, mit zwei DNS-Einträgen, die dir die Konsole nennt. Rerun kümmert sich um HTTPS."
             },
             "visible": {
                 "question": "Taucht der Name Rerun irgendwo auf?",
-                "answer": "Dein Name, dein Icon, deine Farbe, deine Links (Support, Hilfe-Center, Bedingungen, Datenschutz, Zahlung), die Bilder der Agenten und der Hintergrund ihres Computers gehören alle dir. Rerun erscheint noch an drei Stellen: in der mobilen App, in der rerun.work-Adresse, mit der du startest, und in den E-Mails, die vor der Einrichtung deiner eigenen Versanddomain verschickt werden."
+                "answer": "Dein Name, dein Icon, deine Farbe, deine Links (Support, Hilfe-Center, Bedingungen, Datenschutz, Zahlung), die Bilder der Agenten und der Hintergrund ihres Computers gehören alle dir. Rerun erscheint nur noch an einer Stelle: in der mobilen App. Die Adresse, mit der du startest, die Seiten, die deine Kunden veröffentlichen, und die E-Mails, die vor der Einrichtung deiner eigenen Versanddomain verschickt werden, nutzen alle neutrale Domains, und Apps verbinden sich über Bildschirme, die Rerun nie nennen."
             },
             "theme": {
                 "question": "Wie weit kann ich das Aussehen anpassen?",
@@ -243,7 +243,7 @@
             },
             "emails": {
                 "question": "Von welcher Adresse kommen die E-Mails an meine Kunden?",
-                "answer": "Verifiziere eine Versand-Subdomain mit drei DNS-Einträgen, und Anmeldecodes und Einladungen werden von hey@ dieser Domain verschickt, unter deinem Namen. Bis es eingerichtet ist, kommen sie von einer gemeinsamen rerun.work-Adresse."
+                "answer": "Verifiziere eine Versand-Subdomain mit drei DNS-Einträgen, und Anmeldecodes und Einladungen werden von hey@ dieser Domain verschickt, unter deinem Namen. Bis es eingerichtet ist, kommen sie von einer gemeinsamen teamhq.cloud-Adresse."
             },
             "mobile": {
                 "question": "Bekommen meine Kunden eine mobile App?",

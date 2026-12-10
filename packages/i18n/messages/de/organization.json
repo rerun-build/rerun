@@ -402,6 +402,22 @@
             "seen": "Wir sehen, dass sie hierher zeigt",
             "https": "Sie öffnet sich über HTTPS"
         },
+        "pages": {
+            "title": "Veröffentlichte Seiten",
+            "add": "Deine Domain nutzen",
+            "address": "deine-seite.{hostname}",
+            "shared": "Gemeinsame Domain",
+            "own": "Deine Domain",
+            "removeDescription": "Die Seiten kehren zur gemeinsamen Domain zurück. Ihre Links unter deiner Domain funktionieren dann nicht mehr.",
+            "dialog": {
+                "title": "Seiten unter deiner Domain veröffentlichen",
+                "description": "Jede Seite, die deine Kunden veröffentlichen, bekommt unter dieser Domain eine eigene Adresse.",
+                "domain": "Domain",
+                "invalid": "Gib eine Domain ein, die mit pages. beginnt, etwa pages.acme.com",
+                "apex": "Nimm eine Subdomain, etwa pages.{hostname}",
+                "submit": "Domain hinzufügen"
+            }
+        },
         "email": {
             "title": "E-Mails",
             "add": "Deine Domain nutzen",

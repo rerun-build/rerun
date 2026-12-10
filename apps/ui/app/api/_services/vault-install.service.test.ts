@@ -14,7 +14,11 @@ vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectAll: vi.fn(), selectMany: vi.fn() }))
 vi.mock('@rerun/cloud/apps.server', () => ({ paidAppFlags: vi.fn() }))
 vi.mock('@/lib/engine/vault-client', () => ({ createVaultItem: vi.fn(async (_c: unknown, input: Record<string, unknown>) => ({ id: 'new', ...input })), attachVaultItem: vi.fn(), getVaultItem: vi.fn(), listVaultItems: vi.fn(), updateVaultItemEnv: vi.fn(), patchVaultItem: vi.fn(), deleteVaultItem: vi.fn(), getVaultItemMcpStatuses: vi.fn(async () => null) }))
-vi.mock('./services.service', () => ({ loadManifest: vi.fn(), toAuthMethodSummaries: vi.fn() }))
+vi.mock('./services.service', () => {
+    const loadManifest = vi.fn()
+    return { loadManifest, loadWorkspaceManifest: (slug: string) => loadManifest(slug), toAuthMethodSummaries: vi.fn() }
+})
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: vi.fn(async () => ({ organizationId: null, name: 'Rerun' })) }))
 vi.mock('@/lib/net/public-fetch', () => ({ fetchPublic: vi.fn() }))
 vi.mock('./vault.service', async () => ({
     rethrowConflict: (await vi.importActual<typeof import('./vault.service')>('./vault.service')).rethrowConflict,
@@ -120,39 +124,39 @@ describe('vaultCatalog', () => {
     it('offers a paid app the plan sells, to be connected in its own window', async () => {
         vi.mocked(paidAppFlags).mockResolvedValue({ linkedin: true, whatsapp: true })
         catalogRows([WHATSAPP_PRO])
-        const apps = await vaultCatalog('whatsapp')
+        const apps = await vaultCatalog(7, 'whatsapp')
         expect(apps).toEqual([expect.objectContaining({ slug: 'whatsapp-pro', paidApp: 'whatsapp', authMethods: [] })])
     })
 
     it('leaves a paid app out where the plan does not sell it', async () => {
         catalogRows([WHATSAPP_PRO])
         vi.mocked(paidAppFlags).mockResolvedValue({})
-        expect(await vaultCatalog('whatsapp')).toEqual([])
-        expect(await vaultCatalog()).toEqual([])
+        expect(await vaultCatalog(7, 'whatsapp')).toEqual([])
+        expect(await vaultCatalog(7)).toEqual([])
     })
 
     it('offers an app that signs in through Composio, browsed or searched', async () => {
         vi.mocked(paidAppFlags).mockResolvedValue({ linkedin: true, whatsapp: true })
         const gmail = expect.objectContaining({ slug: 'gmail', authMethods: [expect.objectContaining({ kind: 'composio' })] })
-        expect(await vaultCatalog()).toContainEqual(gmail)
-        expect(await vaultCatalog('gmail')).toContainEqual(gmail)
+        expect(await vaultCatalog(7)).toContainEqual(gmail)
+        expect(await vaultCatalog(7, 'gmail')).toContainEqual(gmail)
     })
 
     it('puts the paid apps first when nothing is searched, even past the first page by name', async () => {
         vi.mocked(paidAppFlags).mockResolvedValue({ linkedin: true, whatsapp: true })
         catalogRows([])
-        expect((await vaultCatalog()).map(app => app.slug)).toEqual(['whatsapp-pro'])
+        expect((await vaultCatalog(7)).map(app => app.slug)).toEqual(['whatsapp-pro'])
     })
 
     it('lists a paid app once when the first page holds it too', async () => {
         vi.mocked(paidAppFlags).mockResolvedValue({ linkedin: true, whatsapp: true })
-        expect((await vaultCatalog()).filter(app => app.slug === 'whatsapp-pro')).toHaveLength(1)
+        expect((await vaultCatalog(7)).filter(app => app.slug === 'whatsapp-pro')).toHaveLength(1)
     })
 
     it('offers every app of a long catalog when browsed, down to the end of the alphabet', async () => {
         vi.mocked(paidAppFlags).mockResolvedValue({})
         catalogRows(LONG_CATALOG)
-        const slugs = (await vaultCatalog()).map(app => app.slug)
+        const slugs = (await vaultCatalog(7)).map(app => app.slug)
         expect(slugs).toHaveLength(LONG_CATALOG.length)
         expect(slugs).toContain('zapier')
     })
@@ -160,7 +164,7 @@ describe('vaultCatalog', () => {
     it('returns every match of a broad search', async () => {
         vi.mocked(paidAppFlags).mockResolvedValue({})
         catalogRows(LONG_CATALOG.filter(row => row.name.toLowerCase().includes('a')))
-        expect((await vaultCatalog('a')).map(app => app.slug)).toContain('zapier')
+        expect((await vaultCatalog(7, 'a')).map(app => app.slug)).toContain('zapier')
     })
 })
 

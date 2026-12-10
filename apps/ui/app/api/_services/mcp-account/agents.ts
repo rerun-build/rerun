@@ -2,6 +2,7 @@ import { agentKindPolicy, COWORKER_PALETTE, COWORKER_STICKER_MAX_CHARS, COWORKER
 import { z } from 'zod'
 
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
+import { isServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { assertAgentInWorkspace, keepVisible, manageableSpaceIds, visibleAgentIds, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
 import { followCoworkerInSlack } from '@/lib/apps/slack/profile'
@@ -40,10 +41,10 @@ async function resolveSpaceId(actor: Actor, requested?: string): Promise<string>
 
 // installServiceSlugs silently skips a slug the catalog doesn't know, which would otherwise
 // read as "connector installed" to the caller. Fail on it instead, before touching the agent.
-async function assertCatalogService(slug: string): Promise<void> {
+async function assertCatalogService(slug: string, workspaceId: number): Promise<void> {
     const supabase = createServiceRoleClient()
     const { data } = await selectMaybeSingle(supabase, 'services', ['enabled'] as const, { slug })
-    if (!data?.enabled) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
+    if (!data?.enabled || !(await isServedInWorkspace(slug, workspaceId))) throw new Error(`Unknown app "${slug}". Use search_connectors to find the right slug.`)
 }
 
 // The guided-setup answer, written exactly the way the app writes it (lib/templates/capture.ts and
@@ -188,7 +189,7 @@ export const agentTools: Record<string, AccountToolHandler> = {
     create_agent: async ({ actor, workspaceId, args, listConnections }) => {
         const { name, spaceId: requestedSpaceId, connectors: slugs, description, soul, setup } = parseArgs(createAgentArgs, args)
         const spaceId = await resolveSpaceId(actor, requestedSpaceId)
-        await Promise.all(slugs.map(assertCatalogService))
+        await Promise.all(slugs.map(slug => assertCatalogService(slug, workspaceId)))
 
         const named = await newAgentModelPin(workspaceId, args, listConnections)
         const effort = newAgentEffort(args, named)

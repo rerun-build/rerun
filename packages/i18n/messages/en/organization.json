@@ -37,7 +37,7 @@
         "credit.dialog.change": "Before and after a transfer, as two figures.",
         "preview.signIn": "Title of an agency's sign-in page, in a preview. {name} is the agency's brand.",
         "start.title": "Title of the page where an agency signs up to resell the product under its own brand.",
-        "start.slug": "The first part of the web address of the agency's app, like nordlys.rerun.work.",
+        "start.slug": "The first part of the web address of the agency's app, like nordlys.teamhq.cloud.",
         "start.terms": "Checkbox before paying. <terms> and <partner> are links to two legal documents; keep both tags.",
         "start.summary.line": "{price} is the price of one workspace per month, already formatted with its currency.",
         "start.summary.save": "Discount compared to the price of the smallest plan. {percent} is formatted, like 25%.",
@@ -470,6 +470,22 @@
             "records": "Add these records where you bought the domain",
             "seen": "We see it point here",
             "https": "It opens over HTTPS"
+        },
+        "pages": {
+            "title": "Published pages",
+            "add": "Use your domain",
+            "address": "your-page.{hostname}",
+            "shared": "Shared domain",
+            "own": "Your domain",
+            "removeDescription": "Pages go back to the shared domain. Their links under your domain stop working.",
+            "dialog": {
+                "title": "Publish pages under your domain",
+                "description": "Every page your clients publish gets its own address under it.",
+                "domain": "Domain",
+                "invalid": "Enter a domain that starts with pages., like pages.acme.com",
+                "apex": "Use a subdomain, like pages.{hostname}",
+                "submit": "Add domain"
+            }
         },
         "email": {
             "title": "Emails",

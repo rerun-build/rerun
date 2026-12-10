@@ -62,7 +62,7 @@ describe('the brand of an organization', () => {
     })
 })
 
-const domain = (overrides: object = {}) => ({ id: 'd1', organization_id: NORDLYS, hostname: 'app.nordlys.test', status: 'active', failing_since: null, created_at: '2026-11-02', ...overrides })
+const domain = (overrides: object = {}) => ({ id: 'd1', kind: 'app', organization_id: NORDLYS, hostname: 'app.nordlys.test', status: 'active', failing_since: null, created_at: '2026-11-02', ...overrides })
 
 describe('the address of an organization', () => {
     beforeEach(() => {

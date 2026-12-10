@@ -402,6 +402,22 @@
             "seen": "Vemos que ele aponta para cá",
             "https": "Ele abre em HTTPS"
         },
+        "pages": {
+            "title": "Páginas publicadas",
+            "add": "Usar seu domínio",
+            "address": "sua-pagina.{hostname}",
+            "shared": "Domínio compartilhado",
+            "own": "Seu domínio",
+            "removeDescription": "As páginas voltam ao domínio compartilhado. Os links delas sob o seu domínio deixam de funcionar.",
+            "dialog": {
+                "title": "Publique as páginas sob o seu domínio",
+                "description": "Cada página que seus clientes publicam recebe seu próprio endereço sob este domínio.",
+                "domain": "Domínio",
+                "invalid": "Digite um domínio que comece com pages., como pages.acme.com",
+                "apex": "Use um subdomínio, como pages.{hostname}",
+                "submit": "Adicionar domínio"
+            }
+        },
         "email": {
             "title": "E-mails",
             "add": "Usar seu domínio",

@@ -402,6 +402,22 @@
             "seen": "We zien dat het hierheen wijst",
             "https": "Het opent via HTTPS"
         },
+        "pages": {
+            "title": "Gepubliceerde pagina's",
+            "add": "Je domein gebruiken",
+            "address": "jouw-pagina.{hostname}",
+            "shared": "Gedeeld domein",
+            "own": "Je domein",
+            "removeDescription": "Pagina's gaan terug naar het gedeelde domein. Hun links onder je domein werken dan niet meer.",
+            "dialog": {
+                "title": "Pagina's publiceren onder je domein",
+                "description": "Elke pagina die je klanten publiceren krijgt onder dit domein een eigen adres.",
+                "domain": "Domein",
+                "invalid": "Vul een domein in dat met pages. begint, zoals pages.acme.com",
+                "apex": "Gebruik een subdomein, zoals pages.{hostname}",
+                "submit": "Domein toevoegen"
+            }
+        },
         "email": {
             "title": "E-mails",
             "add": "Je domein gebruiken",

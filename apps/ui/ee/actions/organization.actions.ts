@@ -416,6 +416,16 @@ export async function addOrganizationDomainAction(hostname: string): Promise<Res
     }
 }
 
+export async function addOrganizationPagesDomainAction(hostname: string): Promise<Result> {
+    try {
+        const ctx = await requireActiveOrganization('owner')
+        await addOrganizationDomain(ctx, hostnameSchema.parse(hostname), 'pages')
+        return { ok: true }
+    } catch (err) {
+        return refused(err)
+    }
+}
+
 export async function checkOrganizationDomainAction(domainId: string): Promise<Result> {
     try {
         const ctx = await requireActiveOrganization('owner')

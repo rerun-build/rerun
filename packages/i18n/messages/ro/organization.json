@@ -402,6 +402,22 @@
             "seen": "Vedem că indică aici",
             "https": "Se deschide prin HTTPS"
         },
+        "pages": {
+            "title": "Pagini publicate",
+            "add": "Folosiți domeniul dvs.",
+            "address": "pagina-dvs.{hostname}",
+            "shared": "Domeniu comun",
+            "own": "Domeniul dvs.",
+            "removeDescription": "Paginile revin la domeniul comun. Linkurile lor de pe domeniul dvs. nu vor mai funcționa.",
+            "dialog": {
+                "title": "Publicați paginile pe domeniul dvs.",
+                "description": "Fiecare pagină publicată de clienții dvs. primește propria adresă pe acest domeniu.",
+                "domain": "Domeniu",
+                "invalid": "Introduceți un domeniu care începe cu pages., de exemplu pages.acme.com",
+                "apex": "Folosiți un subdomeniu, de exemplu pages.{hostname}",
+                "submit": "Adăugați domeniul"
+            }
+        },
         "email": {
             "title": "E-mailuri",
             "add": "Folosiți domeniul dvs.",

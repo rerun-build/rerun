@@ -402,6 +402,22 @@
             "seen": "Chúng tôi thấy nó đã trỏ về đây",
             "https": "Mở được qua HTTPS"
         },
+        "pages": {
+            "title": "Trang đã xuất bản",
+            "add": "Dùng tên miền của bạn",
+            "address": "trang-cua-ban.{hostname}",
+            "shared": "Tên miền dùng chung",
+            "own": "Tên miền của bạn",
+            "removeDescription": "Các trang sẽ quay về tên miền dùng chung. Liên kết của chúng dưới tên miền của bạn sẽ ngừng hoạt động.",
+            "dialog": {
+                "title": "Xuất bản trang dưới tên miền của bạn",
+                "description": "Mỗi trang khách hàng của bạn xuất bản đều có địa chỉ riêng dưới tên miền này.",
+                "domain": "Tên miền",
+                "invalid": "Hãy nhập một tên miền bắt đầu bằng pages., như pages.acme.com",
+                "apex": "Hãy dùng tên miền phụ, như pages.{hostname}",
+                "submit": "Thêm tên miền"
+            }
+        },
         "email": {
             "title": "Email",
             "add": "Dùng tên miền của bạn",

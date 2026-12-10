@@ -18,7 +18,7 @@ Start from the price of the [white label page](https://rerun.build/white-label),
     Your Rerun account becomes the owner of the organization. Without one, you sign up first and come back to the form.
   </Step>
   <Step title="Name it and pick its address">
-    The **Organization name** is what your clients call the product. The **Address** is where they sign in, `<address>.rerun.work`: 3 to 40 lowercase letters, digits and single dashes, checked while you type. An address already taken, or one that borrows the name of a well-known brand (a bank, a payment service, a large platform), is refused. You can connect your own domain later.
+    The **Organization name** is what your clients call the product. The **Address** is where they sign in, `<address>.teamhq.cloud`: 3 to 40 lowercase letters, digits and single dashes, checked while you type. An address already taken, or one that borrows the name of a well-known brand (a bank, a payment service, a large platform), is refused. You can connect your own domain later.
   </Step>
   <Step title="Choose how many client workspaces">
     From 5 to 60: slide along the price tiers, or add and remove one workspace at a time. The price per workspace and the total per month follow your count, see [Billing](#billing). For more than 60, talk to our team.
@@ -243,7 +243,7 @@ If an active domain stops pointing to Rerun, it is still answered for 24 hours. 
 
 ### Emails
 
-The emails your clients receive (sign-in codes, invitations, alerts) carry your name as the sender, and their replies go to your support email. Under **Emails**, the page shows the address they leave from. Until you add a domain of your own, it is an address Rerun shares between organizations, on `rerun.work`.
+The emails your clients receive (sign-in codes, invitations, alerts) carry your name as the sender, and their replies go to your support email. Under **Emails**, the page shows the address they leave from. Until you add a domain of your own, it is an address shared between organizations, on `teamhq.cloud`, a domain that never names Rerun.
 
 <Steps>
   <Step title="Add the domain">
@@ -259,6 +259,30 @@ The emails your clients receive (sign-in codes, invitations, alerts) carry your 
 
 If the records of a sending domain stop being right, your emails go back to the shared address until you fix them. **Remove** is in the **...** menu of the domain, and sends your emails from the shared address again.
 
+### Published pages
+
+The pages and files your clients' coworkers publish each get an address of their own. Under **Published pages**, the page shows where they open: until you add a domain of your own, `your-page.sharedpage.space`, a domain shared between organizations that never names Rerun and is never the one your clients sign in at.
+
+<Steps>
+  <Step title="Add the domain">
+    Click **Use your domain**, then enter a subdomain that starts with `pages.`, like `pages.acme-sites.com`. Every page then opens one level under it, like `q1-report-k3m9xqw7pt.pages.acme-sites.com`. An organization has one pages domain.
+  </Step>
+  <Step title="Publish the records">
+    The console shows three DNS records: a wildcard CNAME, `*.pages.acme-sites.com`, that points every page to Rerun; a CNAME on `_acme-challenge.pages.acme-sites.com` that lets Rerun get the certificate of the domain; and a TXT record that proves the domain is yours.
+  </Step>
+  <Step title="Check">
+    Click **Check now**. Once the three records are read, every page of your workspaces opens under your domain, the links already shared included: their old address sends visitors on. A few minutes after the check, the domain gets one certificate for all its pages, which Rerun renews for you.
+  </Step>
+</Steps>
+
+The pages domain is never on the same domain as your app: with your app at `app.acme.com`, `pages.acme.com` is refused, since a page published there could set cookies on `acme.com`, which your app reads. Use another domain you own, like `acme-sites.com`.
+
+**Remove** is in the **...** menu of the domain, and sends the pages back to the shared domain. Their links under your domain stop working.
+
+### Addresses on rerun.work
+
+Organizations used to get their address on `rerun.work`. It now sends every visitor, and every link of an older email, to the same page on `teamhq.cloud`. People sign in again once there.
+
 ## What your clients see
 
 Your clients sign in at your address with a code sent to their email, and only once you or an admin of their workspace invited them.
@@ -270,6 +294,8 @@ Inside, the app, its emails and its coworkers carry your name, your icon and you
 Your clients' coworkers and their Chief of Staff wear the pictures of your [library](#coworker-images) or their initials, never Rerun's characters, in the app, in its push notifications and in its emails. Whoever may change a coworker gives it a picture once it exists, since **New coworker** asks only for its name and its Box there: they click it on its card, then pick one of your library, its initials, or **Upload** to give it a picture of its own, cut to a square the same way. The mobile app still shows Rerun's characters for now.
 
 A workspace you run always opens in the [Classic view](/concepts#classic-view): the Chief of Staff and the coworkers in a list, the chat in the middle and the coworker's card beside it. The isometric board, Rerun's own, never shows there and the **View** row is gone from the workspace pill, for your clients and for your team alike. A new coworker goes into the Box picked in its window, a template into the only Box there is or the one picked from a list, and the first Box is made on its own when there is none yet.
+
+The apps your clients connect sign in through screens that never name Rerun. Google, Microsoft, LinkedIn and the other apps that connect through [Composio](https://composio.dev) show a page of Composio with no name nor logo, then the app's own consent screen, which may name Composio. Facebook Pages, Typeform, GitHub, Asana and Dropbox connect the same way, instead of through Rerun's own app as in Rerun's own workspaces. WordPress.com, Xero and Nifty only sign in through an app registered by Rerun, so they are not offered in a workspace you run.
 
 What belongs to Rerun's own customers does not show in a workspace you run: plans and billing, the referral program, the paid apps you have not given it (see [Pro apps](#pro-apps)), Rerun's support chat and changelog, the thumbs under an answer, and requests to the Rerun team.
 

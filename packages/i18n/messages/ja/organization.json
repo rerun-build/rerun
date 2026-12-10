@@ -402,6 +402,22 @@
             "seen": "こちらを指していることを確認",
             "https": "HTTPSで開ける"
         },
+        "pages": {
+            "title": "公開したページ",
+            "add": "独自ドメインを使用",
+            "address": "your-page.{hostname}",
+            "shared": "共有ドメイン",
+            "own": "独自ドメイン",
+            "removeDescription": "ページは共有ドメインに戻ります。独自ドメインのリンクは使えなくなります。",
+            "dialog": {
+                "title": "独自ドメインでページを公開",
+                "description": "クライアントが公開するページごとに、このドメイン配下の専用アドレスが付きます。",
+                "domain": "ドメイン",
+                "invalid": "pages.acme.comのように、pages.で始まるドメインを入力してください",
+                "apex": "pages.{hostname}のようなサブドメインを使用してください",
+                "submit": "ドメインを追加"
+            }
+        },
         "email": {
             "title": "メール",
             "add": "独自ドメインを使用",

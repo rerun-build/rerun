@@ -9,7 +9,8 @@ import { AuthorizationError } from '@/app/api/_auth/ownership'
 import { EngineRequestError, supportsForemanCoworker, supportsVault, supportsVaultInstance, supportsVaultRename } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { attachVaultItem, deleteVaultItem, detachVaultItem, getVaultItem, getVaultItemMcpStatuses, getVaultItemUsage, instanceVaultItem, listVaultItems, patchVaultItem, putVaultItemHealth } from '@/lib/engine/vault-client'
-import { ComposioApiError, getConnectedAccount } from '@/lib/composio/client'
+import { ComposioApiError } from '@/lib/composio/client'
+import { findConnectedAccount } from '@/lib/composio/project'
 import { judgeConnection, type ConnectionVerdict } from '@/lib/services/connection-test'
 import { instanceRenames, nextServiceInstance } from '@/lib/services/instances'
 import { revokeVaultComposioAccount } from '@/lib/vault/composio'
@@ -413,7 +414,7 @@ export async function testVaultEntry(itemId: string, actor?: Actor): Promise<Vau
     const servers = item.mcpServers.filter(server => server.url)
     if (item.kind === 'secret' || servers.length === 0) throw new AppError('vaultTestNothingToDial', { name: item.name })
 
-    const verdict = (await composioVerdict(item)) ?? (await serverVerdict(ctx, item, servers))
+    const verdict = (await composioVerdict(ctx.actor.workspaceId, item)) ?? (await serverVerdict(ctx, item, servers))
     const now = new Date().toISOString()
     const previous = item.health
     // Lost: it passed a test since it was last signed in, or it was signed in and Composio no longer
@@ -442,11 +443,11 @@ export async function testVaultEntry(itemId: string, actor?: Actor): Promise<Vau
 type TestVerdict = ConnectionVerdict & { error?: string }
 
 // The hub's Composio proxy lists an app's tools whatever its account: only Composio tells a revoked one.
-async function composioVerdict(item: VaultItemSummary): Promise<TestVerdict | null> {
+async function composioVerdict(workspaceId: number, item: VaultItemSummary): Promise<TestVerdict | null> {
     const accountId = item.composio?.connectedAccountId
     if (!accountId) return null
     try {
-        const account = await getConnectedAccount(accountId)
+        const { account } = await findConnectedAccount(workspaceId, accountId)
         if (account.status === 'ACTIVE') return null
         return { outcome: 'refused', problem: 'rejected', host: null, error: `Composio account ${account.status}` }
     } catch (err) {

@@ -94,6 +94,7 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     saveOrganizationThemeAction: { args: () => [form()], min: 'owner', workspace: false },
     listOrganizationDomainsAction: { args: () => [], reads: true, min: 'admin', workspace: false },
     addOrganizationDomainAction: { args: () => ['app.acme.com'], min: 'owner', workspace: false },
+    addOrganizationPagesDomainAction: { args: () => ['pages.acme.com'], min: 'owner', workspace: false },
     checkOrganizationDomainAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
     removeOrganizationDomainAction: { args: (_id, _person, invitation) => [invitation], min: 'owner', workspace: false },
     setOrganizationEmailDomainAction: { args: () => ['mail.acme.com'], min: 'owner', workspace: false },
@@ -118,7 +119,7 @@ const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationIn
 
 const names = Object.keys(CONSOLE)
 // Act on the caller's own organization, whatever they are given.
-const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'uploadOrganizationCoworkerImageAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
+const ON_ITSELF = ['inviteOrganizationTeamMemberAction', 'updateOrganizationBrandAction', 'uploadOrganizationCoworkerImageAction', 'saveOrganizationThemeAction', 'addOrganizationDomainAction', 'addOrganizationPagesDomainAction', 'setOrganizationEmailDomainAction', 'checkOrganizationEmailDomainAction', 'removeOrganizationEmailDomainAction', 'createOrganizationApiKeyAction', 'saveOrganizationModelsAction', 'saveWorkspaceModelsAction', 'saveWorkspaceProAppsAction']
 const writes = names.filter(name => !CONSOLE[name].reads)
 const onWorkspaces = names.filter(name => CONSOLE[name].workspace)
 const ownerOnly = names.filter(name => CONSOLE[name].min === 'owner')
@@ -140,7 +141,7 @@ beforeEach(() => {
             { id: 'm2', organization_id: HAVRE, seq: 1, kind: 'purchase', micros: 10_000_000, balance_after: 10_000_000, request_id: 'seed-2' },
         ],
         workspace_invitations: [{ id: WORKSPACE_INVITE, workspace_id: RIVAL_WORKSPACE, email: 'x@rival.test', status: 'pending', role: 'member', box_scope: 'all', token: 'ws-tok', created_at: '1' }],
-        organization_domains: [{ id: TEAM_INVITE, organization_id: HAVRE, hostname: 'app.havre.test', status: 'active', verification_token: 'verify-x', problem: null, failing_since: null, verified_at: '1', last_checked_at: null, created_at: '1' }],
+        organization_domains: [{ id: TEAM_INVITE, organization_id: HAVRE, kind: 'app', hostname: 'app.havre.test', status: 'active', verification_token: 'verify-x', problem: null, failing_since: null, verified_at: '1', last_checked_at: null, created_at: '1' }],
         organization_invitations: [{ id: TEAM_INVITE, organization_id: HAVRE, email: 'x@havre.test', status: 'pending', role: 'admin', token: 'team-tok', expires_at: new Date(Date.now() + 3_600_000).toISOString(), created_at: '1' }],
     })
     Object.assign(world.rows('workspaces').find(row => row.id === RIVAL_WORKSPACE)!, { rerun_topup_micros: 5_000_000 })

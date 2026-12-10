@@ -402,6 +402,22 @@
             "seen": "Buraya işaret ettiğini görüyoruz",
             "https": "HTTPS üzerinden açılıyor"
         },
+        "pages": {
+            "title": "Yayınlanan sayfalar",
+            "add": "Alan adınızı kullanın",
+            "address": "sayfaniz.{hostname}",
+            "shared": "Ortak alan adı",
+            "own": "Alan adınız",
+            "removeDescription": "Sayfalar ortak alan adına geri döner. Alan adınız altındaki bağlantıları çalışmaz olur.",
+            "dialog": {
+                "title": "Sayfaları alan adınız altında yayınlayın",
+                "description": "Müşterilerinizin yayınladığı her sayfa, bu alan adı altında kendi adresini alır.",
+                "domain": "Alan adı",
+                "invalid": "pages. ile başlayan bir alan adı girin, örneğin pages.acme.com",
+                "apex": "Bir alt alan adı kullanın, örneğin pages.{hostname}",
+                "submit": "Alan adı ekle"
+            }
+        },
         "email": {
             "title": "E-postalar",
             "add": "Alan adınızı kullanın",

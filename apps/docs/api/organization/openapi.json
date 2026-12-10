@@ -9688,7 +9688,7 @@
             "url": "https://{address}/api/organization/v1",
             "variables": {
                 "address": {
-                    "default": "your-agency.rerun.work",
+                    "default": "your-agency.teamhq.cloud",
                     "description": "The host your clients sign in at"
                 }
             }

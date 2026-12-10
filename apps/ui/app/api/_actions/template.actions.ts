@@ -5,6 +5,7 @@ import { z } from 'zod'
 import { getAdminEmail } from '@/lib/auth/admin'
 import { assertSpaceAccess } from '@/app/api/_auth/access'
 import { getServerSession } from '@/supabase/session/getServerSession'
+import { onlyServedInWorkspace } from '@/app/api/_services/service-editions.service'
 import { loadServiceCatalog, type CatalogEntry } from '@/lib/templates/catalog'
 import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryRow, type LibraryTemplate } from '@/lib/templates/library'
 import { installTemplate, type TemplateInstallOutcome } from '@/lib/templates/install'
@@ -42,7 +43,8 @@ export async function listLibraryTemplatesAction(): Promise<LibraryTemplate[]> {
 // service role.
 export async function listConnectorCatalogAction(): Promise<CatalogEntry[]> {
     const supabase = await createClient()
-    return [...(await loadServiceCatalog(supabase)).values()]
+    const [catalog, { workspace }] = await Promise.all([loadServiceCatalog(supabase), getServerSession()])
+    return onlyServedInWorkspace([...catalog.values()], workspace?.id)
 }
 
 // A shared template link is not a listing: `show_in_library` gates the in-app browser and has no

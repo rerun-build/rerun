@@ -402,6 +402,22 @@
             "seen": "我们检测到它指向这里",
             "https": "可通过 HTTPS 打开"
         },
+        "pages": {
+            "title": "已发布的页面",
+            "add": "使用您的域名",
+            "address": "your-page.{hostname}",
+            "shared": "共享域名",
+            "own": "您的域名",
+            "removeDescription": "页面将回到共享域名，其在您域名下的链接将失效。",
+            "dialog": {
+                "title": "在您的域名下发布页面",
+                "description": "您的客户发布的每个页面，都会在此域名下获得自己的地址。",
+                "domain": "域名",
+                "invalid": "请输入以 pages. 开头的域名，例如 pages.acme.com",
+                "apex": "请使用子域名，例如 pages.{hostname}",
+                "submit": "添加域名"
+            }
+        },
         "email": {
             "title": "邮件",
             "add": "使用您的域名",
