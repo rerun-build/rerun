@@ -155,7 +155,7 @@ export const cachedMembers = (workspaceId: number): CacheEntry<MembersRead> =>
         return { members: memberProfileSchema.array().parse(members), readAt }
     })
 
-export const cachedNotificationPrefs = (userId: string): CacheEntry<NotificationPrefs> => entry(`notifs-${userId}`, value => notificationPrefsSchema.parse(value))
+export const cachedNotificationPrefs = (userId: string, workspaceId: number): CacheEntry<NotificationPrefs> => entry(`notifs-${userId}-${workspaceId}`, value => notificationPrefsSchema.parse(value))
 
 export const cachedAiConnections = (workspaceId: number): CacheEntry<AiConnectionsView> => entry(`ai-${workspaceId}`, value => aiConnectionsViewSchema.parse(value))
 

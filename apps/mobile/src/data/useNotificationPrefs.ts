@@ -9,11 +9,14 @@ import { cachedNotificationPrefs } from '@/data/local-cache'
 import { translatorFor } from '@/i18n/translator'
 
 type Caller = { accessToken: string; workspaceId: number }
-type Store = { userId: string | null; prefs: NotificationPrefs | null; failed: boolean }
+// The settings are the account's in one workspace: `owner` names both, so a switch never shows the
+// settings of the workspace left behind.
+type Owner = { userId: string; workspaceId: number; key: string }
+type Store = { owner: string | null; prefs: NotificationPrefs | null; failed: boolean }
 
 // One copy for every screen that shows a rule (the settings, a coworker's page, an inbox row), so a
 // change made on one is already there when the next opens.
-let store: Store = { userId: null, prefs: null, failed: false }
+let store: Store = { owner: null, prefs: null, failed: false }
 const listeners = new Set<() => void>()
 // Writes go out one after the other, and the hub's answer is only taken once none is left on its way:
 // an earlier answer would put back what a later tap just changed. A read that left before a write
@@ -32,25 +35,27 @@ const subscribe = (listener: () => void) => {
     return () => listeners.delete(listener)
 }
 
-function ownStore(userId: string) {
-    if (store.userId !== userId) set({ userId, prefs: cachedNotificationPrefs(userId).read(), failed: false })
+const cacheOf = (owner: Owner) => cachedNotificationPrefs(owner.userId, owner.workspaceId)
+
+function ownStore(owner: Owner) {
+    if (store.owner !== owner.key) set({ owner: owner.key, prefs: cacheOf(owner).read(), failed: false })
 }
 
-async function reload(userId: string, caller: Caller) {
-    ownStore(userId)
+async function reload(owner: Owner, caller: Caller) {
+    ownStore(owner)
     const writesBefore = writes
     try {
         const prefs = await fetchNotificationPrefs(caller)
-        if (store.userId !== userId || pending > 0 || writes !== writesBefore) return
-        cachedNotificationPrefs(userId).save(prefs)
+        if (store.owner !== owner.key || pending > 0 || writes !== writesBefore) return
+        cacheOf(owner).save(prefs)
         set({ prefs, failed: false })
     } catch {
-        if (store.userId === userId) set({ failed: true })
+        if (store.owner === owner.key) set({ failed: true })
     }
 }
 
-function update(userId: string, caller: Caller, patch: NotificationPrefsPatch) {
-    if (store.userId !== userId || !store.prefs) return
+function update(owner: Owner, caller: Caller, patch: NotificationPrefsPatch) {
+    if (store.owner !== owner.key || !store.prefs) return
     set({ prefs: mergeNotificationPrefs(store.prefs, patch) })
     pending += 1
     writes += 1
@@ -59,15 +64,15 @@ function update(userId: string, caller: Caller, patch: NotificationPrefsPatch) {
         .then(
             prefs => {
                 pending -= 1
-                if (pending > 0 || store.userId !== userId) return
-                cachedNotificationPrefs(userId).save(prefs)
+                if (pending > 0 || store.owner !== owner.key) return
+                cacheOf(owner).save(prefs)
                 set({ prefs })
             },
             err => {
                 pending -= 1
                 const t = translatorFor('mobileSettings')
                 Alert.alert(t('notifications.saveFailed'), err instanceof Error && err.message ? err.message : t('notifications.tryAgainShortly'))
-                if (pending === 0) reload(userId, caller)
+                if (pending === 0 && store.owner === owner.key) reload(owner, caller)
             }
         )
 }
@@ -78,21 +83,22 @@ export function useNotificationPrefs() {
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const caller = useMemo(() => (accessToken && workspaceId ? { accessToken, workspaceId } : null), [accessToken, workspaceId])
+    const owner = useMemo(() => (userId && workspaceId ? { userId, workspaceId, key: `${userId}:${workspaceId}` } : null), [userId, workspaceId])
     const snapshot = useSyncExternalStore(subscribe, () => store)
-    const mine = userId !== undefined && snapshot.userId === userId
-    const prefs = mine ? snapshot.prefs : userId ? cachedNotificationPrefs(userId).read() : null
+    const mine = owner !== null && snapshot.owner === owner.key
+    const prefs = mine ? snapshot.prefs : owner ? cacheOf(owner).read() : null
 
     useFocusEffect(
         useCallback(() => {
-            if (userId && caller) reload(userId, caller)
-        }, [userId, caller])
+            if (owner && caller) reload(owner, caller)
+        }, [owner, caller])
     )
 
     const patch = useCallback(
         (next: NotificationPrefsPatch) => {
-            if (userId && caller) update(userId, caller, next)
+            if (owner && caller) update(owner, caller, next)
         },
-        [userId, caller]
+        [owner, caller]
     )
 
     const setCoworkerRule = useCallback((agentId: string, rule: CoworkerRule) => patch({ coworkers: { [agentId]: rule } }), [patch])
