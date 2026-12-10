@@ -5,7 +5,7 @@ import type { Database } from '@/app/api/database.types'
 import { fetchRawFile, listFiles } from '@/lib/engine/client'
 import { siteContentType, withUtf8Charset } from '@/lib/files/content-type'
 import type { EngineConnection } from '@/lib/engine/types'
-import { isOpaqueToken, opaqueToken } from '@/lib/opaque-token'
+import { opaqueToken } from '@/lib/opaque-token'
 import {
     coworkerAccessMessage,
     effectivePolicy,
@@ -16,7 +16,7 @@ import {
     type PublishedAccess,
     type PublishPolicy,
 } from '@/lib/published/access'
-import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, publishedRawFileUrl, publishedSiteOrigin, rendersAsPage, slugPrefix, suffixedSlug } from '@/lib/published/host'
+import { extractPublishedSlug, PUBLISHED_SLUG_TOKEN_LENGTH, publishedRawFileUrl, publishedSiteOrigin, rendersAsPage, suffixedSlug } from '@/lib/published/host'
 import { SHARED_DATABASE, parseDataGrants } from '@/lib/published/data-grants'
 import { grantsForPage, publishedTables, type PageTableRequest } from '@/lib/published/page-tables'
 import { normalizeInvites } from '@/lib/published/invites'
@@ -123,15 +123,6 @@ async function generateFreeSlug(supabase: ServiceClient, customSlug?: string): P
         if (!data) return slug
     }
     throw new Error('Could not generate a unique slug, please try again')
-}
-
-// The coworker may pass back the name it chose or the full slug it was given: either way, a
-// republish keeps its URL. Links published before the suffix existed keep theirs too. A full slug
-// given for a path with no row left (unpublished, or another file) is re-suffixed once, never twice.
-function isSameCustomSlug(existingSlug: string, customSlug: string): boolean {
-    if (existingSlug === customSlug.trim().toLowerCase()) return true
-    const prefix = slugPrefix(customSlug)
-    return existingSlug.startsWith(`${prefix}-`) && isOpaqueToken(existingSlug.slice(prefix.length + 1), PUBLISHED_SLUG_TOKEN_LENGTH)
 }
 
 function joinPath(dir: string, name: string): string {
@@ -260,10 +251,12 @@ async function accessFields(next: AccessResolution, input: AccessInput, existing
     return { access: next.access, requested_access: next.requestedAccess, invited, password_hash: passwordHash, access_version: version }
 }
 
+const KEPT_ADDRESS = 'The link kept its address: a slug only names a first publish, so leave slug out when you publish this path again.'
+
 export type PublishOptions = AccessInput & { access?: PublishedAccess; tables?: readonly PageTableRequest[]; audit?: AuditAuthor }
 
 // Publish a workspace file, or a folder with an index.html served as a site. Re-publishing the same
-// path upserts in place and keeps the existing slug/URL (unless a new slug is given), and the access
+// path upserts in place and keeps the existing slug/URL, whatever slug is given, and the access
 // it had, password and invites included, whatever access the coworker passes.
 export async function publishFile(agentId: string, path: string, customSlug?: string, options: PublishOptions = {}): Promise<PublishResult> {
     const cleanPath = path.trim().replace(/(.)\/+$/, '$1')
@@ -287,9 +280,10 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
     const resolution = resolveCoworkerAccess({ policy, requested: options.access, current: currentAccess(existing) })
     const access = await accessFields(resolution, existing ? {} : options, existing)
     const ignoredSettings = !!existing && (!!options.password || (options.invite?.length ?? 0) > 0)
+    const ignoredSlug = !!existing && !!customSlug?.trim() && customSlug.trim().toLowerCase() !== existing.slug
 
-    const keepsExistingSlug = existing && (!customSlug || isSameCustomSlug(existing.slug, customSlug))
-    const slug = keepsExistingSlug ? existing.slug : await generateFreeSlug(supabase, customSlug)
+    // The slug a coworker passes only names a first publish: the name it invents changes from one run to the next.
+    const slug = existing ? existing.slug : await generateFreeSlug(supabase, customSlug)
     const url = shareUrlFor(slug)
 
     // The bytes go engine → Storage server-to-server, never through the LLM context.
@@ -353,7 +347,7 @@ export async function publishFile(agentId: string, path: string, customSlug?: st
         access: resolution.access,
         requestedAccess: resolution.requestedAccess,
         dataTables: pageTables.grants.map(grant => ({ table: grant.table, database: grant.database === SHARED_DATABASE ? 'shared' : grant.database === agentId ? 'own' : 'another coworker', access: grant.grant })),
-        message: [coworkerAccessMessage(options.access, resolution, access.invited ?? [], ignoredSettings), pageTables.message].filter(Boolean).join(' '),
+        message: [coworkerAccessMessage(options.access, resolution, access.invited ?? [], ignoredSettings), ignoredSlug ? KEPT_ADDRESS : '', pageTables.message].filter(Boolean).join(' '),
     }
 }
 

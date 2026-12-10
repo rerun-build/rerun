@@ -42,7 +42,7 @@ export const PUBLISHED_SLUG_TOKEN_LENGTH = 10
 const MAX_SLUG_PREFIX = 63 - 1 - PUBLISHED_SLUG_TOKEN_LENGTH
 
 // A full slug handed back (`q2-report-k3m9xqw7pt`) loses its token first, so it is never suffixed twice.
-export function slugPrefix(customSlug: string): string {
+function slugPrefix(customSlug: string): string {
     const name = customSlug.trim().toLowerCase()
     const dash = name.lastIndexOf('-')
     const tail = dash === -1 ? '' : name.slice(dash + 1)
