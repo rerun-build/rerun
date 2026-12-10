@@ -74,6 +74,7 @@ import type { GeneralThreadFeed } from './threads/useGeneralThreads'
 import { Transcript } from './Transcript'
 import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
+import { useReadAbove } from './useReadAbove'
 import { BLUR_ABOVE_FOOTER, useThreadScroll } from './useThreadScroll'
 
 // The Chief of Staff has no skill of its own: `/` is not one of its symbols.
@@ -221,6 +222,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const ownerKey = JSON.stringify(endpoints.fileOwner(chat.sessionId))
     const fileOwner = useMemo(() => JSON.parse(ownerKey) as FileOwner, [ownerKey])
     const transcriptWindow = useTranscriptWindow(shownMessages)
+    const above = useReadAbove(chat.sessionId, () => {
+        if (transcriptWindow.hasEarlier) transcriptWindow.showEarlier()
+        else if (chat.olderLeft || threadFeed?.olderLeft) readOlder()
+    })
     const [dismissedCallId, setDismissedCallId] = useState<string | null>(null)
     // A live call never reads `idle` (it goes `working`, then `awaiting_*`): an idle session is one whose
     // block was closed, and it stays closed across a reload, as on the web.
@@ -455,22 +460,24 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             const { contentOffset, layoutMeasurement } = nativeEvent
                             // A screen from the top of what is drawn, the stretch before it comes in above.
                             // Past what the phone holds, the turns before it are read from the hub, then drawn the same way.
-                            if (contentOffset.y < layoutMeasurement.height) {
-                                if (transcriptWindow.hasEarlier) transcriptWindow.showEarlier()
-                                else if (chat.olderLeft || threadFeed?.olderLeft) readOlder()
-                            }
+                            above.onScroll(contentOffset.y, nativeEvent.contentSize.height, layoutMeasurement.height)
                             liveScreen.onScroll(contentOffset.y, layoutMeasurement.height)
                         }}
-                        onScrollBeginDrag={thread.onDragStart}
+                        onScrollBeginDrag={() => {
+                            above.onDragStart()
+                            thread.onDragStart()
+                        }}
                         onScrollEndDrag={({ nativeEvent: { velocity } }) => thread.onDragEnd(velocity?.y)}
                         onMomentumScrollEnd={thread.onMomentumEnd}
                         onLayout={event => {
+                            above.onViewport(event.nativeEvent.layout.height)
                             thread.onViewport(event.nativeEvent.layout.height)
                             liveScreen.onViewport(event.nativeEvent.layout.height)
                         }}
                         onContentSizeChange={(_, height) => {
                             if (focused && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
                             thread.onContentHeight(height)
+                            if (chat.history === 'ready' && !loadingOlder) above.onContentHeight(height)
                         }}
                         contentContainerStyle={{ flexGrow: 1, justifyContent: empty ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: insets.top + CHAT_HEADER_HEIGHT + spacing.lg, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
                     >
