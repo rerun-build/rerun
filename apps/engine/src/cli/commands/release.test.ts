@@ -334,6 +334,7 @@ describe('layoutFiles and installLayout', () => {
         expect(unit.content).toContain('WorkingDirectory=/opt/rerun/current\n')
         expect(unit.content).toContain('ExecStart=/usr/bin/node /opt/rerun/current/dist/cli/bin.js run\n')
         expect(unit.content).toContain('EnvironmentFile=-/home/rerun/rerun/config.env\n')
+        expect(unit.content).toContain('Environment=TMPDIR=/tmp\n')
         expect(unit.content).toContain('User=rerun\n')
         expect(unit.content).toContain('OnFailure=rerun-rollback.service\n')
         expect(unit.content).toContain('StartLimitBurst=5\n')

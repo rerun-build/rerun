@@ -271,6 +271,8 @@ export function layoutFiles(root: string, options: LayoutOptions): LayoutFile[] 
                 `User=${options.user}`,
                 `WorkingDirectory=${current}`,
                 `EnvironmentFile=-${options.config}`,
+                // Unset, a coworker's `rm -rf $TMPDIR/*` is `rm -rf /*` (RER-979).
+                'Environment=TMPDIR=/tmp',
                 `ExecStart=${options.node} ${releaseBin(current)} run`,
                 // A command of a coworker that fills the memory is killed alone, the engine and its other runs stay.
                 'OOMPolicy=continue',
