@@ -187,5 +187,8 @@
         "cancel": "Anulați",
         "shareFailed": "Linkul nu a putut fi actualizat. Încercați din nou.",
         "downloadFailed": "Cardul nu a putut fi creat. Încercați din nou."
+    },
+    "split": {
+        "pick": "Alegeți un coworker din stânga."
     }
 }

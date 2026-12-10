@@ -187,5 +187,8 @@
         "cancel": "取消",
         "shareFailed": "無法更新連結，請再試一次。",
         "downloadFailed": "無法產生卡片，請再試一次。"
+    },
+    "split": {
+        "pick": "請從左側選擇一位同事。"
     }
 }

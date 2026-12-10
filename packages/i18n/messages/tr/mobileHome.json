@@ -187,5 +187,8 @@
         "cancel": "İptal",
         "shareFailed": "Bağlantı güncellenemedi. Lütfen tekrar deneyin.",
         "downloadFailed": "Kart oluşturulamadı. Lütfen tekrar deneyin."
+    },
+    "split": {
+        "pick": "Soldan bir coworker seçin."
     }
 }

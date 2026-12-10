@@ -187,5 +187,8 @@
         "cancel": "Hủy",
         "shareFailed": "Không thể cập nhật liên kết. Hãy thử lại.",
         "downloadFailed": "Không thể tạo thẻ. Hãy thử lại."
+    },
+    "split": {
+        "pick": "Chọn một coworker ở bên trái."
     }
 }

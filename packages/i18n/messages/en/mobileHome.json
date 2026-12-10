@@ -174,7 +174,8 @@
         "inbox.clearAllMessage": "{count} is how many requests still wait for an answer.",
         "machineRecap.title": "Reminder on the Home: the machine of the workspace was saturated this long in total over the last 24 hours. {duration} is a duration such as \"7h 26m\".",
         "machineRecap.details": "Second line of the reminder on the Home, under \"Machine full 7h 26m\": the period the duration covers, then how many tasks of the coworkers failed while the machine was saturated (nothing when none).",
-        "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away."
+        "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away.",
+        "split.pick": "Shown in the empty right-hand pane of the app on a tablet or a wide window, beside the list of coworkers, when no conversation is open."
     },
     "machine": {
         "saturated": {
@@ -215,5 +216,8 @@
         "cancel": "Cancel",
         "shareFailed": "The link could not be updated. Try again.",
         "downloadFailed": "The card could not be made. Try again."
+    },
+    "split": {
+        "pick": "Pick a coworker on the left."
     }
 }

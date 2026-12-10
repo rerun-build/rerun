@@ -33,7 +33,7 @@ import { cachedBoard } from '@/data/local-cache'
 import { useMentionComputers } from '@/data/useMentionComputers'
 import { useCoworkerSkills } from '@/data/useCoworkerSkills'
 import { useMentionMembers } from '@/data/useMentionMembers'
-import { foremanLabel, useForemanName } from '@/data/useForemanName'
+import { foremanLabel, useChiefOfStaff, useForemanName } from '@/data/useForemanName'
 import { useMemberProfiles } from '@/data/useMemberProfiles'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
@@ -380,9 +380,9 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const mentionComputers = useMentionComputers()
     const workspaceAgents = useWorkspaceAgents()
     const boxes = me ? (cachedBoard(me.workspace.id).read()?.boxes ?? []) : []
-    const foremanName = useForemanName()
+    const [foremanName, chiefOfStaff] = [useForemanName(), useChiefOfStaff()]
     const coworkerMentions = workspaceAgents ? mentionAgentsOf(workspaceAgents, boxes, isForeman ? null : coworker.id) : null
-    const mentionAgents = coworkerMentions && !isForeman ? [foremanMention(foremanLabel(foremanName)), ...coworkerMentions] : coworkerMentions
+    const mentionAgents = coworkerMentions && !isForeman && chiefOfStaff ? [foremanMention(foremanLabel(foremanName)), ...coworkerMentions] : coworkerMentions
     const mentionMembers = useMentionMembers(isForeman ? null : coworker.id)
     const coworkerBoxId = workspaceAgents?.find(agent => agent.id === coworker.id)?.spaceId
     const selfId = me?.user.id ?? null

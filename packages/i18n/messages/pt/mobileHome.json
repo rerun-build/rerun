@@ -187,5 +187,8 @@
         "cancel": "Cancelar",
         "shareFailed": "Não foi possível atualizar o link. Tente novamente.",
         "downloadFailed": "Não foi possível criar o cartão. Tente novamente."
+    },
+    "split": {
+        "pick": "Escolha um coworker à esquerda."
     }
 }

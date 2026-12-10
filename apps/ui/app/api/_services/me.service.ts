@@ -7,6 +7,7 @@ import { getAuthUser } from '@/supabase/session/getServerSession'
 import { supportChatTokenOf } from '@/app/api/_services/support-token.service'
 import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 export { displayNameOf, readProfile, type UserProfile } from '@/lib/auth/user-profile'
 
@@ -46,8 +47,8 @@ export function readMe(ctx: WorkspaceContext, locale: string | null = null): Me 
 // A token issued before the account had a name does not carry it until its next refresh: the auth
 // server is asked for that account, and only for it.
 export async function loadMe(ctx: WorkspaceContext): Promise<Me> {
-    const [authUser, supportChatToken] = await Promise.all([readProfile(ctx.authUser).name ? ctx.authUser : getAuthUser().then(user => user ?? ctx.authUser), supportChatTokenOf(ctx.supabase, ctx.userId)])
+    const [authUser, supportChatToken, chiefOfStaff] = await Promise.all([readProfile(ctx.authUser).name ? ctx.authUser : getAuthUser().then(user => user ?? ctx.authUser), supportChatTokenOf(ctx.supabase, ctx.userId), workspaceHasChiefOfStaff(ctx.workspace.id)])
     const me = readMe({ ...ctx, authUser }, ctx.userLocale)
     const features = isManagedWorkspace(ctx.workspace) && !ctx.organizationStaff ? await workspaceFeaturesOf(ctx.workspace.id) : null
-    return { ...me, user: { ...me.user, supportChatToken }, workspace: { ...me.workspace, ...(features ? { features } : {}) } }
+    return { ...me, user: { ...me.user, supportChatToken }, workspace: { ...me.workspace, chiefOfStaff, ...(features ? { features } : {}) } }
 }

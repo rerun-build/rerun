@@ -1,3 +1,4 @@
+import { RERUN_BRAND } from '@rerun/contracts'
 import { describe, expect, it, vi } from 'vitest'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -5,7 +6,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 
 import { loadMe, messageAuthorOf, readMe } from './me.service'
 const getAuthUser = vi.fn()
-const workspaceBrand = vi.hoisted(() => vi.fn(async () => ({ name: 'Nordlys' })))
+const workspaceBrand = vi.hoisted(() => vi.fn(async (): Promise<object> => ({ name: 'Nordlys' })))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getAuthUser: () => getAuthUser() }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
@@ -48,6 +49,14 @@ describe('loadMe', () => {
         const me = await loadMe(context({ user_metadata: {}, app_metadata: {} }))
 
         expect(me.user.name).toBe('Ada')
+    })
+
+    it("says whether the workspace has a Chief of Staff: an organization's has none", async () => {
+        getAuthUser.mockReset()
+        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND })
+        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.chiefOfStaff).toBe(true)
+        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
+        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.chiefOfStaff).toBe(false)
     })
 
     it('keeps what the token says when the auth server has nothing to add', async () => {

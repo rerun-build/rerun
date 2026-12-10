@@ -84,8 +84,9 @@ describe('the Home of the mobile app', () => {
 
     it('reads the account and its workspace', async () => {
         const { GET } = await import('@/app/api/v1/me/route')
-        const me = (await expectContract(mobileApi.getMe, await callRoute(GET, mobileApi.getMe))) as { user: { supportChatToken?: string | null }; workspace: { subscribed: boolean } }
+        const me = (await expectContract(mobileApi.getMe, await callRoute(GET, mobileApi.getMe))) as { user: { supportChatToken?: string | null }; workspace: { subscribed: boolean; chiefOfStaff?: boolean } }
         expect(me.workspace.subscribed).toBe(true)
+        expect(me.workspace.chiefOfStaff).toBe(true)
         expect(me.user.supportChatToken).toBe('0b6c1f3e-5a2d-4c8e-9f17-3d2a6b8e4c51')
     })
 

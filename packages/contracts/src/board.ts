@@ -24,6 +24,9 @@ export const workspaceSummarySchema = z.object({
     // What the organization that runs the workspace leaves its client, where one does. Absent
     // elsewhere, and from a server older than these settings: every feature is open.
     features: workspaceFeaturesSchema.optional(),
+    // Whether the workspace has a Chief of Staff: an organization's has none. Absent from a server
+    // older than this, and from the list of workspaces: it has one.
+    chiefOfStaff: z.boolean().optional(),
 })
 export type WorkspaceSummary = z.infer<typeof workspaceSummarySchema>
 

@@ -8986,6 +8986,9 @@
                                                     ],
                                                     "type": "string"
                                                 },
+                                                "chiefOfStaff": {
+                                                    "type": "boolean"
+                                                },
                                                 "features": {
                                                     "properties": {
                                                         "aiProviders": {
@@ -11804,6 +11807,9 @@
                                                     ],
                                                     "type": "string"
                                                 },
+                                                "chiefOfStaff": {
+                                                    "type": "boolean"
+                                                },
                                                 "features": {
                                                     "properties": {
                                                         "aiProviders": {
@@ -14279,6 +14285,9 @@
                                                     "assigned"
                                                 ],
                                                 "type": "string"
+                                            },
+                                            "chiefOfStaff": {
+                                                "type": "boolean"
                                             },
                                             "features": {
                                                 "properties": {

@@ -187,5 +187,8 @@
         "cancel": "Annuler",
         "shareFailed": "Le lien n’a pas pu être mis à jour. Réessayez.",
         "downloadFailed": "La carte n’a pas pu être créée. Réessayez."
+    },
+    "split": {
+        "pick": "Choisissez un coworker à gauche."
     }
 }

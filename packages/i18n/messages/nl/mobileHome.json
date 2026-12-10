@@ -187,5 +187,8 @@
         "cancel": "Annuleren",
         "shareFailed": "De link kon niet worden bijgewerkt. Probeer het opnieuw.",
         "downloadFailed": "De kaart kon niet worden gemaakt. Probeer het opnieuw."
+    },
+    "split": {
+        "pick": "Kies links een coworker."
     }
 }

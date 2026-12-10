@@ -40,7 +40,7 @@ import { layoutTransition as layout } from '@/theme/motion'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 import { WidgetSync } from '@/widgets/WidgetSync'
-import { useForemanName } from '@/data/useForemanName'
+import { useChiefOfStaff, useForemanName } from '@/data/useForemanName'
 
 // The Home has drawn and settled before anything is read in the background.
 const PRELOAD_AFTER_MS = 1500
@@ -84,11 +84,12 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
 
     const foreman = useForemanLast()
     const foremanName = useForemanName()
+    const chiefOfStaff = useChiefOfStaff()
     const pins = usePinnedAgents()
     const cell = usePinnedCell()
     const [reordering, setReordering] = useState(false)
     const foremanPinned = pins.pinned.includes(FOREMAN_AGENT_ID)
-    const { pinned, others } = withPinned(board.state === 'ready' ? board.coworkers : [], pins.pinned, board.state === 'ready' ? foremanOnBoard(foreman.running, foremanName) : undefined)
+    const { pinned, others } = withPinned(board.state === 'ready' ? board.coworkers : [], pins.pinned, board.state === 'ready' && chiefOfStaff ? foremanOnBoard(foreman.running, foremanName) : undefined)
     const sections = board.state === 'ready' && group === 'box' ? sectionsByBox(others, board.boxes, t('untitledBox')) : []
     const recent = board.state === 'ready' && group === 'recent' ? recentCoworkers(others) : []
 
@@ -166,7 +167,7 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
                             </Animated.View>
                         )}
 
-                        {board.state === 'ready' && !foremanPinned && (
+                        {board.state === 'ready' && chiefOfStaff && !foremanPinned && (
                             <Animated.View key="foreman" layout={layout} entering={fill.playing ? fill.rowEntering(0) : FadeIn.duration(180)} exiting={FadeOut.duration(120)}>
                                 <ForemanRow last={foreman} selected={openAgentId === FOREMAN_AGENT_ID} onPress={openForeman} pin={{ pinned: false, onToggle: () => pins.pin(FOREMAN_AGENT_ID) }} />
                             </Animated.View>
