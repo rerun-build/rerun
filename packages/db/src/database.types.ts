@@ -4939,6 +4939,8 @@ export type Database = {
           rerun_period_anchor: string | null
           rerun_topup_micros: number
           rerun_used_micros: number
+          rewind_share: Json | null
+          rewind_share_slug: string | null
           storage_packs: number
           stripe_addons_subscription_id: string | null
           stripe_customer_id: string | null
@@ -4991,6 +4993,8 @@ export type Database = {
           rerun_period_anchor?: string | null
           rerun_topup_micros?: number
           rerun_used_micros?: number
+          rewind_share?: Json | null
+          rewind_share_slug?: string | null
           storage_packs?: number
           stripe_addons_subscription_id?: string | null
           stripe_customer_id?: string | null
@@ -5043,6 +5047,8 @@ export type Database = {
           rerun_period_anchor?: string | null
           rerun_topup_micros?: number
           rerun_used_micros?: number
+          rewind_share?: Json | null
+          rewind_share_slug?: string | null
           storage_packs?: number
           stripe_addons_subscription_id?: string | null
           stripe_customer_id?: string | null

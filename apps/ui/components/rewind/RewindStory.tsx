@@ -8,12 +8,12 @@ import { ChevronLeftIcon, ChevronRightIcon, Music, Volume2, XIcon } from '@/lib/
 import { cn } from '@/lib/utils'
 
 import { rewindInkStyle, WRAPPED_PALETTES, type RewindPalette, type RewindPaletteSet } from './palettes'
-import { RewindStage, type RewindSystem } from './RewindStage'
+import { RewindStage } from './RewindStage'
 import type { RewindSlideId } from './slide-ids'
-import { RewindSoundtrack, type RewindMusic } from './soundtrack'
+import { RewindSoundtrack } from './soundtrack'
 import { MemorySlide, PersonaSlide, ReadingSlide } from './slides/closing'
 import { HoursSlide, IntroSlide, NightSlide } from './slides/opening'
-import { ShareSlide } from './slides/ShareSlide'
+import { ShareSlide, type RewindShareActions } from './slides/ShareSlide'
 import { AppsSlide, MarathonSlide, MvpSlide } from './slides/team'
 import type { RewindYear } from './types'
 
@@ -22,11 +22,9 @@ const SLIDE_MS = 7000
 const HOLD_MS = 220
 const INK_MS = 1.2
 
-export const DEFAULT_REWIND_SYSTEM: RewindSystem = 'mesh'
+type Slide = { id: RewindSlideId; render: (stage: { palette: RewindPalette }) => ReactElement; lasts: number | null }
 
-type Slide = { id: RewindSlideId; render: (stage: { system: RewindSystem; palette: RewindPalette }) => ReactElement; lasts: number | null }
-
-export function rewindSlides(year: RewindYear): Slide[] {
+function rewindSlides(year: RewindYear, share?: RewindShareActions): Slide[] {
     const slides: (Slide | null)[] = [
         { id: 'intro', render: () => <IntroSlide year={year} />, lasts: SLIDE_MS },
         { id: 'hours', render: () => <HoursSlide year={year} />, lasts: SLIDE_MS },
@@ -37,28 +35,23 @@ export function rewindSlides(year: RewindYear): Slide[] {
         { id: 'reading', render: () => <ReadingSlide year={year} />, lasts: SLIDE_MS },
         year.memory ? { id: 'memory', render: () => <MemorySlide year={year} />, lasts: SLIDE_MS + 2000 } : null,
         { id: 'persona', render: () => <PersonaSlide year={year} />, lasts: SLIDE_MS },
-        { id: 'share', render: stage => <ShareSlide year={year} system={stage.system} palette={stage.palette} />, lasts: null },
+        { id: 'share', render: stage => <ShareSlide year={year} palette={stage.palette} actions={share} />, lasts: null },
     ]
     return slides.filter(slide => slide !== null)
 }
 
 type RewindStoryProps = {
     year: RewindYear
-    system?: RewindSystem
     palettes?: RewindPaletteSet
-    music?: RewindMusic
-    initialSlide?: number
-    // False holds every slide until it is tapped: the lab looks at one slide at a time.
-    autoplay?: boolean
-    onSlideChange?: (index: number) => void
+    share?: RewindShareActions
     onClose?: () => void
     className?: string
 }
 
-export function RewindStory({ year, system = DEFAULT_REWIND_SYSTEM, palettes = WRAPPED_PALETTES, music = 'lofi', initialSlide = 0, autoplay = true, onSlideChange, onClose, className }: RewindStoryProps) {
+export function RewindStory({ year, palettes = WRAPPED_PALETTES, share, onClose, className }: RewindStoryProps) {
     const t = useTranslations('rewind.story')
-    const slides = rewindSlides(year)
-    const [index, setIndex] = useState(Math.min(initialSlide, slides.length - 1))
+    const slides = rewindSlides(year, share)
+    const [index, setIndex] = useState(0)
     const [held, setHeld] = useState(false)
     const pressedAt = useRef<number | null>(null)
     const slide = slides[index]
@@ -74,31 +67,16 @@ export function RewindStory({ year, system = DEFAULT_REWIND_SYSTEM, palettes = W
             setSound(false)
             return
         }
-        const track = new RewindSoundtrack(music)
+        const track = new RewindSoundtrack()
         track.start(slide.id, palette.energy)
         soundtrack.current = track
         setSound(true)
     }
 
     useEffect(() => soundtrack.current?.setChapter(slide.id, palette.energy), [slide.id, palette.energy])
-    useEffect(() => soundtrack.current?.setMusic(music), [music])
     useEffect(() => () => soundtrack.current?.stop(), [])
 
-    // A slide asked from outside (the lab's list) moves the story there, during the render.
-    const [asked, setAsked] = useState(initialSlide)
-    if (asked !== initialSlide) {
-        setAsked(initialSlide)
-        setIndex(Math.min(initialSlide, slides.length - 1))
-    }
-
-    const go = useCallback(
-        (next: number) => {
-            const clamped = Math.max(0, Math.min(slides.length - 1, next))
-            setIndex(clamped)
-            onSlideChange?.(clamped)
-        },
-        [slides.length, onSlideChange],
-    )
+    const go = useCallback((next: number) => setIndex(Math.max(0, Math.min(slides.length - 1, next))), [slides.length])
 
     useEffect(() => {
         const onKey = (event: KeyboardEvent) => {
@@ -137,7 +115,7 @@ export function RewindStory({ year, system = DEFAULT_REWIND_SYSTEM, palettes = W
                 onPointerUp={onPointerUp}
                 onPointerLeave={() => setHeld(false)}
             >
-                <RewindStage system={system} palette={palette} position={index} />
+                <RewindStage palette={palette} position={index} />
 
                 <AnimatePresence mode="wait">
                     <motion.div
@@ -148,7 +126,7 @@ export function RewindStory({ year, system = DEFAULT_REWIND_SYSTEM, palettes = W
                         exit={{ opacity: 0, y: -12, filter: 'blur(8px)' }}
                         transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        {slide.render({ system, palette })}
+                        {slide.render({ palette })}
                     </motion.div>
                 </AnimatePresence>
 
@@ -158,7 +136,7 @@ export function RewindStory({ year, system = DEFAULT_REWIND_SYSTEM, palettes = W
                             <ProgressBar
                                 key={item.id}
                                 state={position < index ? 'done' : position > index ? 'ahead' : 'current'}
-                                lasts={autoplay ? item.lasts : null}
+                                lasts={item.lasts}
                                 held={held}
                                 onDone={() => go(index + 1)}
                             />

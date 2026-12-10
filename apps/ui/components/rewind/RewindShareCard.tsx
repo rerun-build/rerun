@@ -10,7 +10,7 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { cn } from '@/lib/utils'
 
 import { rewindInkStyle, type RewindPalette } from './palettes'
-import { RewindStage, type RewindSystem } from './RewindStage'
+import { RewindStage } from './RewindStage'
 import { Chip } from './slides/parts'
 import type { RewindYear } from './types'
 
@@ -20,7 +20,7 @@ export type RewindShareFormat = 'story' | 'og'
 
 // The picture people post: numbers and coworker names only, never a memory nor a client's name.
 // 1080 x 1920 for a story, 1200 x 630 for the link preview of the public page.
-export function RewindShareCard({ year, system, palette, format, className, style }: { year: RewindYear; system: RewindSystem; palette: RewindPalette; format: RewindShareFormat; className?: string; style?: CSSProperties }) {
+export function RewindShareCard({ year, palette, format, className, style }: { year: RewindYear; palette: RewindPalette; format: RewindShareFormat; className?: string; style?: CSSProperties }) {
     const t = useTranslations('rewind')
     const locale = useLocale()
     const brand = useBrand()
@@ -64,13 +64,13 @@ export function RewindShareCard({ year, system, palette, format, className, styl
     const persona = <p className={cn('leading-none font-semibold tracking-tight', format === 'story' ? 'text-[11cqw]' : 'text-[5.5cqw]')}>{t(`persona.${year.persona}.title`)}</p>
     const footer = (
         <Chip className={format === 'story' ? 'px-[3cqw] py-[1.2cqw] text-[2.8cqw]' : 'px-[1.5cqw] py-[0.6cqw] text-[1.4cqw]'}>
-            {t('share.made', { brand: brand.name })} · {year.workspaceName}
+            {t('share.made', { maker: brand.name })} · {year.workspaceName}
         </Chip>
     )
 
     return (
         <div className={cn('@container relative isolate overflow-hidden bg-(--rw-plate) text-(--rw-ink)', format === 'story' ? 'aspect-[9/16]' : 'aspect-[1200/630]', className)} style={{ ...rewindInkStyle(palette), ...style }}>
-            <RewindStage system={system} palette={palette} />
+            <RewindStage palette={palette} />
             {format === 'story' ? (
                 <div className="relative flex h-full flex-col justify-between p-[7cqw]">
                     {header}

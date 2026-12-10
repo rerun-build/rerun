@@ -10,7 +10,7 @@
     "intro": {
         "kicker": "Rewind {year}",
         "title": "A year of {workspace}",
-        "firstDays": "Your first {days, plural, one {# day} other {# days}} with Rerun",
+        "firstDays": "Your first {days, plural, one {# day} other {# days}} with {maker}",
         "team": "{count, plural, one {# coworker} other {# coworkers}} on the team"
     },
     "hours": {
@@ -57,7 +57,7 @@
     },
     "persona": {
         "kicker": "Your team is",
-        "top": "Top {percent}% of Rerun workspaces",
+        "top": "Top {percent}% of {maker} workspaces",
         "night-shift": {
             "title": "The Night Shift",
             "line": "Most of the work happens while the lights are off."
@@ -84,6 +84,25 @@
         "runs": "runs",
         "mvp": "Coworker of the year",
         "apps": "Top apps",
-        "made": "Made with {brand}"
+        "made": "Made with {maker}",
+        "shareTitle": "Our {year} Rewind",
+        "copied": "Link copied",
+        "copyFailed": "The link could not be copied.",
+        "shareFailed": "The link could not be updated. Try again.",
+        "downloadFailed": "The card could not be made. Try again.",
+        "stopSharing": "Stop sharing",
+        "stopped": "The public link is off",
+        "publicTitle": "Make your Rewind public?",
+        "publicDescription": "Anyone with the link sees the story of your year: hours, runs, coworkers and apps. The memory of the year stays private. You can turn the link off at any time.",
+        "publicConfirm": "Make public"
+    },
+    "corner": {
+        "title": "Your Rewind {year} is ready",
+        "dismiss": "Hide",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "{workspace}'s {year} Rewind",
+        "description": "{hours, plural, one {# hour} other {# hours}} worked and {runs, plural, one {# run} other {# runs}}, told as a story."
     }
 }

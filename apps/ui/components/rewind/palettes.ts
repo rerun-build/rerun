@@ -1,3 +1,4 @@
+import { hexContrast } from '@rerun/contracts'
 import type { CSSProperties } from 'react'
 
 import type { RewindSlideId } from './slide-ids'
@@ -57,22 +58,9 @@ const DARK_INK = '#0b0b10'
 const LIGHT_INK = '#ffffff'
 
 // White or near black, whichever reads better on the back: contrast is decided, never hoped for.
-export function inkOn(back: string): { ink: string; plate: string } {
-    const dark = contrast(back, DARK_INK) > contrast(back, LIGHT_INK)
+function inkOn(back: string): { ink: string; plate: string } {
+    const dark = hexContrast(back, DARK_INK) > hexContrast(back, LIGHT_INK)
     return dark ? { ink: DARK_INK, plate: '#ffffff' } : { ink: LIGHT_INK, plate: '#000000' }
-}
-
-function luminance(hex: string): number {
-    const [r, g, b] = rgbOf(hex).map(channel => {
-        const value = channel / 255
-        return value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
-    })
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-
-function contrast(a: string, b: string): number {
-    const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x)
-    return (light + 0.05) / (dark + 0.05)
 }
 
 export function rgbOf(hex: string): [number, number, number] {

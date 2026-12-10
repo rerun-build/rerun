@@ -5,6 +5,8 @@ import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
+import { useBrand } from '@/components/brand/BrandProvider'
+
 import type { RewindYear } from '../types'
 import { BigCount, Kicker, Note, Plate, Rise, SlideBody } from './parts'
 
@@ -95,22 +97,25 @@ export function MemorySlide({ year }: { year: RewindYear }) {
 
 export function PersonaSlide({ year }: { year: RewindYear }) {
     const t = useTranslations('rewind.persona')
+    const brand = useBrand()
     const title = t(`${year.persona}.title`)
+    // Word by word: a letter cut out of its word loses its joins in Arabic, and a split surrogate pair breaks.
+    const words = title.split(' ')
 
     return (
         <SlideBody className="justify-center gap-[6cqw]">
             <Kicker>{t('kicker')}</Kicker>
             <h2 className="text-[16cqw] leading-[0.95] font-semibold tracking-tight" aria-label={title}>
-                {title.split('').map((letter, index) => (
+                {words.map((word, index) => (
                     <motion.span
                         key={index}
                         aria-hidden
                         className="inline-block whitespace-pre"
                         initial={{ opacity: 0, y: '0.4em', rotateX: 90 }}
                         animate={{ opacity: 1, y: 0, rotateX: 0 }}
-                        transition={{ delay: 0.4 + index * 0.05, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                        transition={{ delay: 0.4 + index * 0.18, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                     >
-                        {letter}
+                        {index < words.length - 1 ? `${word} ` : word}
                     </motion.span>
                 ))}
             </h2>
@@ -124,7 +129,7 @@ export function PersonaSlide({ year }: { year: RewindYear }) {
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 2 }}
                 >
-                    <span className="inline-flex rounded-full bg-(--rw-ink) px-[5cqw] py-[2.4cqw] text-[4.4cqw] font-semibold text-(--rw-plate)">{t('top', { percent: year.topPercent })}</span>
+                    <span className="inline-flex rounded-full bg-(--rw-ink) px-[5cqw] py-[2.4cqw] text-[4.4cqw] font-semibold text-(--rw-plate)">{t('top', { percent: year.topPercent, maker: brand.name })}</span>
                 </motion.div>
             )}
         </SlideBody>

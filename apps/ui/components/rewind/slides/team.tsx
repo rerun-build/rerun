@@ -34,7 +34,7 @@ export function MvpSlide({ year }: { year: RewindYear }) {
                 </Rise>
                 <Rise delay={1.2}>
                     <Plate className="text-[3.8cqw]">
-                        {t('busiest', { date: formatDate(year.busiestDay.date, locale, { month: 'long', day: 'numeric' }), runs: formatNumber(year.busiestDay.runs, locale) })}
+                        {t('busiest', { date: formatDate(year.busiestDay.date, locale, { month: 'long', day: 'numeric', timeZone: 'UTC' }), runs: formatNumber(year.busiestDay.runs, locale) })}
                     </Plate>
                 </Rise>
             </div>
@@ -95,11 +95,13 @@ export function MarathonSlide({ year }: { year: RewindYear }) {
             <Rise delay={1.4}>
                 <p className="text-[6cqw] text-(--rw-ink)/90">{t('on')}</p>
             </Rise>
-            <Rise delay={1.8}>
-                <Plate>
-                    <p className="text-[6cqw] leading-tight font-semibold text-balance">“{title}”</p>
-                </Plate>
-            </Rise>
+            {title && (
+                <Rise delay={1.8}>
+                    <Plate>
+                        <p className="text-[6cqw] leading-tight font-semibold text-balance">“{title}”</p>
+                    </Plate>
+                </Rise>
+            )}
         </SlideBody>
     )
 }

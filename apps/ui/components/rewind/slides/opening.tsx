@@ -4,6 +4,9 @@ import { calendarDaysBetween, formatNumber } from '@rerun/i18n/format'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { motion } from 'motion/react'
 import { useLocale, useTranslations } from 'next-intl'
+import { useState } from 'react'
+
+import { useBrand } from '@/components/brand/BrandProvider'
 
 import { NIGHT_HOURS, type RewindYear } from '../types'
 import { BigCount, Kicker, Note, Rise, SlideBody } from './parts'
@@ -48,7 +51,10 @@ const INTRO_BUDDIES = 5
 
 export function IntroSlide({ year }: { year: RewindYear }) {
     const t = useTranslations('rewind.intro')
-    const days = year.startedOn ? calendarDaysBetween(new Date(year.startedOn), new Date(`${year.year}-12-31`)) : null
+    const brand = useBrand()
+    // Counted up to today while the year still runs, the first day included.
+    const [today] = useState(() => Date.now())
+    const days = year.startedOn ? calendarDaysBetween(new Date(year.startedOn), new Date(Math.min(today, Date.parse(`${year.year}-12-31`)))) + 1 : null
     const digits = String(year.year).split('')
 
     return (
@@ -59,7 +65,7 @@ export function IntroSlide({ year }: { year: RewindYear }) {
                     <h2 className="text-[9cqw] leading-[1.05] font-semibold tracking-tight text-balance">{t('title', { workspace: year.workspaceName })}</h2>
                 </Rise>
                 {days !== null && (
-                    <Note delay={0.35}>{t('firstDays', { days })}</Note>
+                    <Note delay={0.35}>{t('firstDays', { days, maker: brand.name })}</Note>
                 )}
             </div>
 

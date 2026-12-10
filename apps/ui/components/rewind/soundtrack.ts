@@ -1,8 +1,5 @@
 import type { RewindSlideId } from './slide-ids'
 
-export const REWIND_MUSICS = ['lofi', 'house'] as const
-export type RewindMusic = (typeof REWIND_MUSICS)[number]
-
 // One song for the whole story: a four-bar loop in A minor (Am7, Fmaj7, Cmaj7, G6) that never
 // changes key nor tempo. The chapters only bring instruments in and out and open the filter, the
 // way a track builds and breathes.
@@ -54,14 +51,10 @@ type Style = {
     kick: number[]
     snare: number[]
     hats: number[]
-    // Ducks the music under every kick, the pump of a house track.
-    pump: boolean
 }
 
-const STYLES: Record<RewindMusic, Style> = {
-    lofi: { bpm: 84, swing: 0.3, keys: [0, 6, 10], keysDecay: 1.8, bass: [0, 10], kick: [0, 7, 10], snare: [4, 12], hats: [0, 2, 4, 6, 8, 10, 12, 14], pump: false },
-    house: { bpm: 118, swing: 0, keys: [3, 10], keysDecay: 0.45, bass: [2, 6, 10, 14], kick: [0, 4, 8, 12], snare: [4, 12], hats: [2, 6, 10, 14], pump: true },
-}
+const LOFI: Style = { bpm: 84, swing: 0.3, keys: [0, 6, 10], keysDecay: 1.8, bass: [0, 10], kick: [0, 7, 10], snare: [4, 12], hats: [0, 2, 4, 6, 8, 10, 12, 14] }
+const BASS_LENGTH_S = 0.5
 
 // From which energy of a chapter each part plays: the night and the memory keep only the keys.
 const LAYERS = { keys: 0, bass: 0.3, hats: 0.4, drums: 0.5, hook: 0.65 } as const
@@ -81,15 +74,12 @@ export class RewindSoundtrack {
     private context: AudioContext | null = null
     private output: GainNode | null = null
     private filter: BiquadFilterNode | null = null
-    private pump: GainNode | null = null
     private reverb: GainNode | null = null
     private layers: Record<Layer, GainNode> | null = null
     private noise: AudioBuffer | null = null
     private timer: ReturnType<typeof setInterval> | null = null
     private step = 0
     private nextAt = 0
-
-    constructor(private music: RewindMusic) {}
 
     start(_chapter: RewindSlideId, energy: number) {
         if (this.context) return
@@ -104,9 +94,6 @@ export class RewindSoundtrack {
         filter.frequency.value = cutoffFor(energy)
         filter.connect(output)
 
-        const pump = context.createGain()
-        pump.connect(filter)
-
         const reverb = context.createGain()
         reverb.gain.value = 0.22
         const convolver = context.createConvolver()
@@ -118,7 +105,7 @@ export class RewindSoundtrack {
             (Object.keys(LAYERS) as Layer[]).map(layer => {
                 const gain = context.createGain()
                 gain.gain.value = energy >= LAYERS[layer] ? 1 : 0
-                gain.connect(layer === 'drums' || layer === 'hats' ? filter : pump)
+                gain.connect(filter)
                 return [layer, gain]
             }),
         ) as Record<Layer, GainNode>
@@ -128,7 +115,7 @@ export class RewindSoundtrack {
         for (let index = 0; index < data.length; index += 1) data[index] = Math.random() * 2 - 1
 
         output.gain.linearRampToValueAtTime(0.9, context.currentTime + FADE_S)
-        Object.assign(this, { context, output, filter, pump, reverb, layers, noise })
+        Object.assign(this, { context, output, filter, reverb, layers, noise })
         this.nextAt = context.currentTime + 0.08
         this.timer = setInterval(() => this.schedule(), TICK_MS)
     }
@@ -145,10 +132,6 @@ export class RewindSoundtrack {
         setTimeout(() => void context.close(), 700)
     }
 
-    setMusic(music: RewindMusic) {
-        this.music = music
-    }
-
     setChapter(_chapter: RewindSlideId, energy: number) {
         const { context, filter, layers } = this
         if (!context || !filter || !layers) return
@@ -160,7 +143,7 @@ export class RewindSoundtrack {
     private schedule() {
         const context = this.context
         if (!context) return
-        const style = STYLES[this.music]
+        const style = LOFI
         const sixteenth = 60 / style.bpm / 4
         while (this.nextAt < context.currentTime + LOOKAHEAD_S) {
             const inBar = this.step % STEPS_PER_BAR
@@ -181,9 +164,9 @@ export class RewindSoundtrack {
             const soft = inBar === 0 ? 1 : 0.7
             bar.chord.forEach((midi, index) => this.electricPiano(frequency(midi), at + index * 0.008, style.keysDecay, 0.07 * soft, layers.keys))
         }
-        if (style.bass.includes(inBar)) this.bass(frequency(bar.bass), at, style.pump ? 0.22 : 0.5, layers.bass)
+        if (style.bass.includes(inBar)) this.bass(frequency(bar.bass), at, BASS_LENGTH_S, layers.bass)
         for (const [hookStep, midi] of hook) if (hookStep === inBar) this.lead(frequency(midi), at, layers.hook)
-        if (style.kick.includes(inBar)) this.kick(at, layers.drums, style.pump)
+        if (style.kick.includes(inBar)) this.kick(at, layers.drums)
         if (style.snare.includes(inBar)) this.snare(at, layers.drums)
         if (style.hats.includes(inBar)) this.hat(at, inBar % 4 === 2 ? 0.05 : 0.03, layers.hats)
     }
@@ -270,9 +253,9 @@ export class RewindSoundtrack {
         }
     }
 
-    private kick(at: number, destination: GainNode, pumps: boolean) {
-        const { context, pump } = this
-        if (!context || !pump) return
+    private kick(at: number, destination: GainNode) {
+        const context = this.context
+        if (!context) return
         const voice = context.createOscillator()
         const amp = context.createGain()
         voice.frequency.setValueAtTime(150, at)
@@ -283,9 +266,6 @@ export class RewindSoundtrack {
         amp.connect(destination)
         voice.start(at)
         voice.stop(at + 0.42)
-        if (!pumps) return
-        pump.gain.setValueAtTime(0.45, at)
-        pump.gain.linearRampToValueAtTime(1, at + 0.22)
     }
 
     private snare(at: number, destination: GainNode) {

@@ -13,6 +13,7 @@ import { usePaidAppsStore } from '@rerun/cloud/apps.client'
 import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WhatsNewMenuItem } from '@/components/layout/ToolbarActions'
+import { RewindMenuItem } from '@/components/rewind/RewindEntry'
 import type { PowerAction } from '@/components/layout/WorkspacePowerControl'
 import { useVaultSignedOutCount } from '@/components/layout/workspace-menu/useVaultSignedOutCount'
 import { WorkspaceMenuApps } from '@/components/layout/workspace-menu/WorkspaceMenuApps'
@@ -129,6 +130,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
             <WorkspaceMenuDeveloper workspaceAdmin={workspaceAdmin} onOpenServers={() => setServersOpen(true)} />
             <WorkspaceMenuBilling workspaceAdmin={workspaceAdmin} canRefer={canRefer} />
             <WhatsNewMenuItem />
+            <RewindMenuItem />
             <OrganizationMenuItem offer={!managed && !workspace.is_sandbox} />
             {!workspace.is_sandbox && <WorkspaceMenuApps apps={paidApps} onOpen={slug => openApp(slug)} />}
         </>

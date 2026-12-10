@@ -52,6 +52,8 @@ import { useTemplateFlowStore } from '@/stores/template-flow.store'
 import { selectForemanVisible, useForemanStore } from '@/stores/foreman.store'
 import type { SpacePublic } from '@/lib/board/types'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { RewindDialog } from '@/components/rewind/RewindDialog'
+import { useRewindLauncher } from '@/components/rewind/RewindEntry'
 import { useEffect, useRef } from 'react'
 
 const MACHINE_CHECKOUT: MachineCheckout = { param: MACHINE_CHECKOUT_PARAM, settle: settleLifetimeMachineCheckoutAction }
@@ -139,6 +141,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     const whiteLabel = isWhiteLabel(useBrand())
     const changelogReady = !whiteLabel && hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken && !purchase
     useChangelogFeed(user?.id, changelogReady)
+    // The Rewind waits for the same moment, and tells an organization's workspace its year too.
+    useRewindLauncher(workspace?.id, hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken && !purchase)
 
     useEnsureSandboxSpace()
     useAgentHealthSync(hydrated ? workspace?.id : undefined)
@@ -198,6 +202,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
             {templateLinkSlug && <TemplateDeepLinkDialog slug={templateLinkSlug} />}
             {shareLinkToken && <AgentShareDeepLinkDialog token={shareLinkToken} />}
             <ChangelogDialog />
+            <RewindDialog />
             <ControlCenter />
             <WorkspaceDialogs />
             <SaveAsTemplateHost />

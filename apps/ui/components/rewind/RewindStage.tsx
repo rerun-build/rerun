@@ -1,15 +1,12 @@
 'use client'
 
-import { Dithering, GrainGradient, MeshGradient } from '@paper-design/shaders-react'
+import { MeshGradient } from '@paper-design/shaders-react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { cn } from '@/lib/utils'
 
 import { hexOf, rgbOf, type RewindPalette } from './palettes'
-
-export const REWIND_SYSTEMS = ['mesh', 'grain', 'dither'] as const
-export type RewindSystem = (typeof REWIND_SYSTEMS)[number]
 
 const TWEEN_MS = 1400
 const MAX_PIXELS = 1600 * 1600
@@ -73,14 +70,13 @@ const drawsWebGl = () => (webGl ??= document.createElement('canvas').getContext(
 const noChange = () => () => {}
 
 type RewindStageProps = {
-    system: RewindSystem
     palette: RewindPalette
     // The slide's place in the story: where the stage is turned to.
     position?: number
     className?: string
 }
 
-export function RewindStage({ system, palette, position = 0, className }: RewindStageProps) {
+export function RewindStage({ palette, position = 0, className }: RewindStageProps) {
     const still = usePrefersReducedMotion()
     const frame = useStageTween(palette, position, still)
     // False on the server, which has no canvas, so the first client render matches it.
@@ -100,7 +96,7 @@ export function RewindStage({ system, palette, position = 0, className }: Rewind
 
     return (
         <div aria-hidden className={cn('pointer-events-none absolute inset-0 overflow-hidden', className)} style={{ backgroundColor: back }}>
-            {drawn && system === 'mesh' && (
+            {drawn && (
                 <MeshGradient
                     {...shared}
                     colors={[back, front, back, hexOf(mixRgb(frame.back, frame.accent, 0.35))]}
@@ -110,18 +106,6 @@ export function RewindStage({ system, palette, position = 0, className }: Rewind
                     grainOverlay={0.12}
                 />
             )}
-            {drawn && system === 'grain' && (
-                <GrainGradient
-                    {...shared}
-                    colorBack={back}
-                    colors={[front, hexOf(mixRgb(frame.front, frame.back, 0.5)), hexOf(mixRgb(frame.accent, frame.back, 0.5))]}
-                    shape="blob"
-                    softness={0.65}
-                    intensity={0.2 + frame.energy * 0.25}
-                    noise={0.3}
-                />
-            )}
-            {drawn && system === 'dither' && <Dithering {...shared} colorBack={back} colorFront={front} shape="warp" type="4x4" size={2} />}
         </div>
     )
 }

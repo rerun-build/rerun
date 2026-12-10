@@ -11,6 +11,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
+import { RewindCornerCard } from '@/components/rewind/RewindEntry'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WorkspaceInbox } from '@/components/notifications/WorkspaceInbox'
@@ -221,7 +222,8 @@ function SidebarFoot() {
 
     return (
         <div className="border-t border-border px-3 py-2">
-            <div className="pb-2 empty:hidden max-sm:hidden">
+            <div className="flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden">
+                <RewindCornerCard className="w-full" />
                 <WhatsNewCornerCard className="w-full" />
             </div>
             {/* Empty once both have nothing to show, and then it takes no room. */}

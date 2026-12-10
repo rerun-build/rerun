@@ -8,6 +8,7 @@ import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } 
 import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
+import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
 import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
@@ -180,6 +181,11 @@ export const mobileApi = {
     listMembers: hubEndpoint({ method: 'GET', path: '/api/v1/members', response: z.array(memberProfileSchema) }),
     // The banner of the Home when the machine of the workspace is saturated, out of memory or its disk fills up.
     getMachineHealth: hubEndpoint({ method: 'GET', path: '/api/v1/machine', response: machineHealthViewSchema }),
+    // The yearly Rewind of the workspace, its card as a picture, and its public page.
+    getRewind: hubEndpoint({ method: 'GET', path: '/api/v1/rewind', response: rewindViewSchema }),
+    getRewindCard: hubEndpoint({ method: 'GET', path: '/api/v1/rewind/card', query: rewindCardQuerySchema, response: 'bytes', errors: { 404: hubErrorSchema } }),
+    shareRewind: hubEndpoint({ method: 'POST', path: '/api/v1/rewind/share', response: rewindSharedSchema, errors: { 404: hubErrorSchema } }),
+    unshareRewind: hubEndpoint({ method: 'DELETE', path: '/api/v1/rewind/share', response: 'none' }),
     // The reminder of the Home when the machine was saturated long enough in the last 24 hours.
     getMachineSaturation: hubEndpoint({ method: 'GET', path: '/api/v1/machine/saturation', response: machineSaturationViewSchema }),
 
@@ -330,4 +336,6 @@ export const mobilePages = {
     // The viewer reads its socket and its mode from the fragment, which no request carries.
     desktopViewer: { method: 'GET', path: '/desktop-view' },
     webApp: { method: 'GET', path: '/', query: z.object({ agent: z.string().optional() }) },
+    // The Rewind story, drawn from the year the app hands it, with no session of its own.
+    rewindStory: { method: 'GET', path: '/rewind-embed' },
 } satisfies Record<string, HubPage>
