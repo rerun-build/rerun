@@ -473,7 +473,7 @@ async function connectorSkillError(conn: EngineConnection, engineAgentId: string
     return owner ? refusal('connectorSkillReadOnly', { slug, service: owner }) : null
 }
 
-export async function listSkillsAction(agentId: string): Promise<EngineSkillWithSource[]> {
+export async function listSkillsAction(agentId: string): Promise<EngineSkillWithSource[] | null> {
     try {
         await requireCoworkerConfigContext('view')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId)
@@ -481,7 +481,7 @@ export async function listSkillsAction(agentId: string): Promise<EngineSkillWith
         const fromConnector = connectorSkillSlugs(registry)
         return skills.map(s => ({ ...s, fromConnector: fromConnector.has(s.slug) }))
     } catch {
-        return []
+        return null
     }
 }
 
