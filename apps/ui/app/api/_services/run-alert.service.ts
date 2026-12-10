@@ -19,6 +19,7 @@ import { toJson } from '@rerun/db/json'
 
 import { sendRunAlertEmail } from './email.service'
 import { sendWithinCap } from './email-cap.service'
+import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 type Client = SupabaseClient<Database>
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
@@ -272,12 +273,11 @@ async function fire(supabase: Client, workspaceId: number, userId: string, alert
         .single()
     if (error || !stored) throw new Error(error?.message ?? 'run alert not stored')
 
-    const [{ data: user }, { data: session }, brand] = await Promise.all([
-        selectMaybeSingle(supabase, 'users', ['email_notification_prefs'] as const, { id: userId }),
+    const [members, { data: session }, brand] = await Promise.all([
+        readMembersNotificationPrefs(supabase, workspaceId, [userId]),
         firing.conversation ? selectMaybeSingle(supabase, 'sessions', ['id'] as const, { agent_id: firing.conversation.agentId, engine_session_id: firing.conversation.engineSessionId }) : Promise.resolve({ data: null }),
         workspaceBrand(workspaceId),
     ])
-    const prefs = user?.email_notification_prefs ?? null
     await pushNotification(supabase, {
         workspaceId,
         agentId: singleAgentId,
@@ -286,7 +286,7 @@ async function fire(supabase: Client, workspaceId: number, userId: string, alert
         sourceKey: `${STREAK_PREFIX}${alert.id}`,
         notification: { event: 'agent.notification', kind, agentId: '', message, metadata: { notice }, timestamp: notifiedAt },
         recipients,
-        members: [{ id: userId, prefs }],
+        members,
         notificationIds: { [userId]: stored.id },
     })
     if (alert.email) await emailAlert(supabase, { workspaceId, userId, alert, notice, notificationId: stored.id, kind, brand })

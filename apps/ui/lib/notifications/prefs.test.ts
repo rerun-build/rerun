@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { DEFAULT_NOTIFICATION_PREFS, mergeNotificationPrefs, normalizeNotificationPrefs, taskNotifies, type NotificationPrefs } from './prefs'
+import { DEFAULT_NOTIFICATION_PREFS, mergeNotificationPrefs, normalizeNotificationPrefs, prefsInWorkspace, taskNotifies, type NotificationPrefs } from './prefs'
 
 const LEGACY_DEFAULT_MATRIX = {
     interactive: { done: false, error: true, info: true, question: true, approval: true, connector: true },
@@ -39,6 +39,20 @@ describe('normalizeNotificationPrefs, from the v1 matrix', () => {
 
     it('reads nothing stored as the defaults', () => {
         expect(normalizeNotificationPrefs(null)).toEqual(DEFAULT_NOTIFICATION_PREFS)
+    })
+})
+
+describe('prefsInWorkspace', () => {
+    const account = { version: 2, scope: 'everything', email: true, categories: { billing: false, product: true } }
+
+    it('reads the account until the member sets the workspace apart', () => {
+        expect(prefsInWorkspace(account, null)).toEqual(normalizeNotificationPrefs(account))
+        expect(prefsInWorkspace(account, undefined)).toEqual(normalizeNotificationPrefs(account))
+    })
+
+    it('reads the member in the workspace, with the account emails of the account', () => {
+        const prefs = prefsInWorkspace(account, { version: 2, scope: 'nothing', email: false, categories: { billing: true, product: false } })
+        expect(prefs).toMatchObject({ scope: 'nothing', email: false, categories: { billing: false, product: true } })
     })
 })
 

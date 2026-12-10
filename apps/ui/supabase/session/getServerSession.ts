@@ -1,5 +1,5 @@
 import { createClient, getRequestAccessToken, getRequestWorkspaceId, isPageRequest } from '@/supabase/server'
-import type { Database, Enums } from '@/app/api/database.types'
+import type { Database, Enums, Json } from '@/app/api/database.types'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { awaitsSecondStep, readAccount, readSettledUser } from '@/lib/auth/two-step/gate'
 import { LAST_WORKSPACE_COOKIE, opensOnHost, pickHostWorkspace, readWorkspaceId, type HostMembership, type HostScope } from '@/lib/workspace/host-workspace'
@@ -48,7 +48,7 @@ function readStoredUser(supabase: SupabaseClient<Database>, userId: string | nul
 
 async function readMembership(supabase: SupabaseClient<Database>, userId: string, workspaceId: number) {
     if (Number.isNaN(workspaceId)) return null
-    const { data } = await selectMaybeSingle(supabase, 'workspace_members', ['workspace_id', 'role', 'box_scope', 'organization_staff'] as const, { user_id: userId, workspace_id: workspaceId })
+    const { data } = await selectMaybeSingle(supabase, 'workspace_members', ['workspace_id', 'role', 'box_scope', 'organization_staff', 'notification_prefs'] as const, { user_id: userId, workspace_id: workspaceId })
     return data
 }
 
@@ -104,13 +104,13 @@ const sessionWorkspaceOf = cache(async (base: SessionBase) => {
     // so every caller fails closed.
     let workspaceRefused = false
     let user = storedUser
-    let membership: { role: Enums<'workspace_role'>; box_scope: string; organization_staff: boolean } | null = null
+    let membership: { role: Enums<'workspace_role'>; box_scope: string; organization_staff: boolean; notification_prefs: Json | null } | null = null
     if (storedUser) {
         const opened = requestedWorkspaceId ?? (await unnamedWorkspaceOf(base, storedUser))
         const workspaceId = opened ?? storedUser.workspace_id
         const here = opened !== null && (requestedWorkspaceId === null || (await namedOpensHere(base, requestedWorkspaceId)))
         const row = !here ? null : named && identity?.id === storedUser.id ? await named : await readMembership(supabase, storedUser.id, workspaceId)
-        membership = row ? { role: row.role, box_scope: row.box_scope, organization_staff: row.organization_staff } : null
+        membership = row ? { role: row.role, box_scope: row.box_scope, organization_staff: row.organization_staff, notification_prefs: row.notification_prefs } : null
         workspaceRefused = !row
         user = row ? { ...storedUser, workspace_id: workspaceId } : null
     }

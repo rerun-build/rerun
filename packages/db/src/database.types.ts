@@ -4763,6 +4763,7 @@ export type Database = {
         Row: {
           box_scope: string
           created_at: string
+          notification_prefs: Json | null
           organization_staff: boolean
           pinned_models: Json
           role: Database["public"]["Enums"]["workspace_role"]
@@ -4773,6 +4774,7 @@ export type Database = {
         Insert: {
           box_scope?: string
           created_at?: string
+          notification_prefs?: Json | null
           organization_staff?: boolean
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]
@@ -4783,6 +4785,7 @@ export type Database = {
         Update: {
           box_scope?: string
           created_at?: string
+          notification_prefs?: Json | null
           organization_staff?: boolean
           pinned_models?: Json
           role?: Database["public"]["Enums"]["workspace_role"]

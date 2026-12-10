@@ -1,13 +1,9 @@
 import { NextResponse } from 'next/server'
-import type { Database } from '@/app/api/database.types'
 import { verifyUnsubscribeToken } from '@/lib/email/unsubscribeToken'
-import { EMAIL_CATEGORIES, normalizeNotificationPrefs, type EmailCategory } from '@/lib/notifications/prefs'
+import { EMAIL_CATEGORIES, type EmailCategory } from '@/lib/notifications/prefs'
+import { patchNotificationPrefsEverywhere } from '@/app/api/_services/notification-prefs.service'
 import { stopAlertEmails } from '@/app/api/_services/run-alert-settings.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectSingle } from '@/supabase/supabase-helpers'
-import { toJson } from '@rerun/db/json'
-
-type UserUpdate = Database['public']['Tables']['users']['Update']
 
 function isCategory(value: string | null): value is EmailCategory {
     return value !== null && (EMAIL_CATEGORIES as readonly string[]).includes(value)
@@ -28,28 +24,19 @@ export async function POST(request: Request): Promise<NextResponse> {
     const categoryParam = url.searchParams.get('category')
     const categories: EmailCategory[] = isCategory(categoryParam) ? [categoryParam] : [...EMAIL_CATEGORIES]
 
-    const supabase = createServiceRoleClient()
     if (target.scope === 'alerts') {
-        const stopped = await stopAlertEmails(supabase, target.userId).then(
+        const stopped = await stopAlertEmails(createServiceRoleClient(), target.userId).then(
             () => true,
             () => false
         )
         return NextResponse.json({ ok: stopped }, { status: stopped ? 200 : 500 })
     }
-    const { data: current } = await selectSingle(supabase, 'users', ['email_notification_prefs'] as const, { id: target.userId })
-    const prefs = normalizeNotificationPrefs(current?.email_notification_prefs)
-    let merged = prefs
-    if (target.scope === 'runs') {
-        merged = { ...prefs, email: false }
-    } else {
-        for (const category of categories) merged.categories[category] = false
-    }
-
-    const { error } = await supabase
-        .from('users')
-        .update<UserUpdate>({ email_notification_prefs: toJson(merged) })
-        .eq('id', target.userId)
-    if (error) return NextResponse.json({ ok: false }, { status: 500 })
+    const patch = target.scope === 'runs' ? { email: false } : { categories: Object.fromEntries(categories.map(category => [category, false])) }
+    const saved = await patchNotificationPrefsEverywhere(target.userId, patch).then(
+        () => true,
+        () => false
+    )
+    if (!saved) return NextResponse.json({ ok: false }, { status: 500 })
 
     return NextResponse.json({ ok: true })
 }

@@ -773,8 +773,8 @@ export async function supportsScriptRoutinesAction(agentId: string): Promise<boo
 }
 
 async function followAsCaller(agentId: string): Promise<void> {
-    const { user, membership } = await getServerSession()
-    if (user) await followCoworker(participantIdOf({ userId: user.id, organizationStaff: membership?.organization_staff }), agentId)
+    const { user, workspace, membership } = await getServerSession()
+    if (user && workspace) await followCoworker(participantIdOf({ userId: user.id, organizationStaff: membership?.organization_staff }), workspace.id, agentId)
 }
 
 // An engine that predates routines every N weeks would drop the cadence and run the routine every week.

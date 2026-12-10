@@ -35,7 +35,8 @@ import { ensureSessionRow } from './chat.service'
 import { attempted, sendWithinCap } from './email-cap.service'
 import { recordAgentReply } from './session-preview.service'
 import { alertOnRunEnd } from './run-alert.service'
-import { participantIdOf, recordSessionParticipant, writeNotificationPrefs } from './notification-audience.service'
+import { participantIdOf, recordSessionParticipant } from './notification-audience.service'
+import { readMembersNotificationPrefs, writeNotificationPrefs } from './notification-prefs.service'
 import { loadPresence } from './presence.service'
 import { authenticateEngineToken } from './workspace-engine.service'
 import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
@@ -326,9 +327,14 @@ async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number,
             ? (memberships ?? []).filter(m => m.user_id === session?.owner_user_id)
             : await membersReachingBox(supabase, workspaceId, agent?.space_id ?? null, memberships ?? [])
     const memberIds = new Set(reaching.map(m => m.user_id))
-    const [{ data: participants }, { data: users }] = await Promise.all([
+    const [{ data: participants }, members] = await Promise.all([
         session ? selectMany(supabase, 'session_participants', ['user_id'] as const, { session_id: session.id }, { column: 'last_message_at', ascending: false }) : Promise.resolve({ data: [] }),
-        memberIds.size ? selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: [...memberIds] }) : Promise.resolve({ data: [] }),
+        // Unread settings reach nobody: the account's in their place would send what a workspace turned
+        // off, and the owner's follow below would write them over its settings there.
+        readMembersNotificationPrefs(supabase, workspaceId, [...memberIds]).catch((err: unknown): RoutedMember[] => {
+            console.error('[notification] failed to read the settings of the members', workspaceId, err)
+            return []
+        }),
     ])
 
     const claimed = notification.metadata?.authorId
@@ -347,7 +353,6 @@ async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number,
 
     const slug = notification.metadata?.scheduleSlug ?? notification.metadata?.triggerSlug
     const event: RoutedEvent = { agentId: agent?.address ?? null, kind: notification.kind, source, authorId, participantIds, taskSlug: typeof slug === 'string' ? slug : null }
-    const members = (users ?? []).map(u => ({ id: u.id, prefs: u.email_notification_prefs }))
     return { event, source, members: await withOwnerFollow(workspaceId, event, members), conversationId: session?.id ?? null }
 }
 
@@ -360,7 +365,7 @@ async function withOwnerFollow(workspaceId: number, event: RoutedEvent, members:
         if (!member) return members
         const prefs = normalizeNotificationPrefs(member.prefs)
         const followed = { ...prefs, coworkers: { ...prefs.coworkers, [event.agentId]: { ...coworkerRuleOf(prefs, event.agentId), follow: true } } }
-        await writeNotificationPrefs(member.id, followed)
+        await writeNotificationPrefs(member.id, workspaceId, followed)
         return members.map(m => (m.id === member.id ? { ...m, prefs: followed } : m))
     } catch (err) {
         console.error('[notification] failed to hand the scheduled task to the owner', err)

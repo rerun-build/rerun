@@ -136,7 +136,7 @@ describe('listWorkspaceInbox', () => {
         expect(await read('needed', { a: { mode: 'everything' } })).toEqual(['s-ask', 'done:s-chat'])
         expect(await read('mine')).toEqual(['s-ask', 'done:s-chat'])
         expect(await read('nothing')).toEqual(['s-ask', 'done:s-chat'])
-        expect(readNotificationPrefs).toHaveBeenCalledWith('me')
+        expect(readNotificationPrefs).toHaveBeenCalledWith('me', 7)
     })
 
     it('answers empty without reading further when the workspace has no coworker', async () => {

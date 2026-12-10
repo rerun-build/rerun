@@ -54,6 +54,10 @@ const MEMBERS = ['user-1', 'user-2']
 let session: { id: string; source: string; title?: string; automation_name?: string | null; owner_user_id?: string | null } | null = null
 let participants: string[] = []
 let prefsOf: Record<string, unknown> = {}
+// A member's own settings in this workspace, over the account's.
+let memberPrefsOf: Record<string, unknown> = {}
+// The read of the members' own settings answers an error.
+let memberPrefsReadFails = false
 let incidentOpens = true
 let resolvedUsers: string[] = []
 // The emails of the day, the one about to leave included.
@@ -79,9 +83,11 @@ function resolve(table: string, calls: readonly SupabaseCall[]) {
     if (table === 'sessions' && !writeMethodOf(calls)) return { data: session }
     if (table === 'session_participants') return { data: participants.map(user_id => ({ user_id })) }
     if (table === 'workspace_members') {
+        const columns = String(calls.find(call => call.method === 'select')?.args[0] ?? '')
+        if (memberPrefsReadFails && columns.includes('notification_prefs') && !columns.includes('role')) return { data: null, error: { message: 'timeout' } }
         const asked = eqValue(calls, 'user_id')
-        if (asked) return { data: MEMBERS.includes(asked as string) ? { user_id: asked } : null }
-        return { data: MEMBERS.map(user_id => ({ user_id, role: 'member', box_scope: 'all' })) }
+        if (asked) return { data: MEMBERS.includes(asked as string) ? { user_id: asked, notification_prefs: memberPrefsOf[asked as string] ?? null } : null }
+        return { data: MEMBERS.map(user_id => ({ user_id, role: 'member', box_scope: 'all', notification_prefs: memberPrefsOf[user_id] ?? null })) }
     }
     if (table === 'spaces') return { data: { workspace_id: WORKSPACE_ID, visibility: 'workspace' } }
     if (table === 'space_members') return { data: [] }
@@ -121,6 +127,8 @@ describe('POST /api/webhooks/engine', () => {
         session = null
         participants = []
         prefsOf = Object.fromEntries(MEMBERS.map(id => [id, { version: 2, email: true }]))
+        memberPrefsOf = {}
+        memberPrefsReadFails = false
         incidentOpens = true
         resolvedUsers = []
         sentToday = 1
@@ -169,7 +177,8 @@ describe('POST /api/webhooks/engine', () => {
             const response = await POST(request({ event: 'agent.schedule.created', agentId: 'engine-own', metadata: { scheduleSlug: 'weekly', authorId: 'user-2' } }))
 
             expect(response.status).toBe(202)
-            expect(db.writes('users')).toEqual([expect.objectContaining({ payload: { email_notification_prefs: expect.objectContaining({ coworkers: { 'agent-own': { mode: 'default', follow: true } } }) } })])
+            expect(db.writes('workspace_members')).toEqual([expect.objectContaining({ payload: { notification_prefs: expect.objectContaining({ coworkers: { 'agent-own': { mode: 'default', follow: true } } }) } })])
+            expect(db.writes('users')).toEqual([])
         })
 
         it('never overrides a member who stopped following, nor follows for someone outside the workspace', async () => {
@@ -177,6 +186,7 @@ describe('POST /api/webhooks/engine', () => {
             await POST(request({ event: 'agent.trigger.created', agentId: 'engine-own', metadata: { triggerSlug: 'lead', authorId: 'user-2' } }))
             await POST(request({ event: 'agent.trigger.created', agentId: 'engine-own', metadata: { triggerSlug: 'lead', authorId: 'stranger' } }))
 
+            expect(db.writes('workspace_members')).toEqual([])
             expect(db.writes('users')).toEqual([])
         })
 
@@ -339,7 +349,22 @@ describe('POST /api/webhooks/engine', () => {
             await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', metadata: { scheduleSlug: 'weekly' } })))
 
             expect(db.writes('notifications')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ recipients: { 'user-1': 'followed' } }) })])
-            expect(db.writes('users')).toEqual([expect.objectContaining({ payload: { email_notification_prefs: expect.objectContaining({ coworkers: { 'agent-own': { mode: 'default', follow: true } } }) } })])
+            expect(db.writes('workspace_members')).toEqual([expect.objectContaining({ payload: { notification_prefs: expect.objectContaining({ coworkers: { 'agent-own': { mode: 'default', follow: true } } }) } })])
+        })
+
+        // A failed read must neither send the account's settings in place of this workspace's, nor write them over its settings there.
+        it('keeps the notification and writes no settings when the members\' settings cannot be read', async () => {
+            sandbox = false
+            session = { id: 'session-1', source: 'schedule' }
+            vi.mocked(resolveWorkspaceOwner).mockResolvedValue({ userId: 'user-1', email: 'owner@rerun.test' })
+            memberPrefsReadFails = true
+
+            const response = await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', metadata: { scheduleSlug: 'weekly' } })))
+
+            expect(response.status).toBe(202)
+            expect(db.writes('notifications')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ recipients: {} }) })])
+            expect(db.writes('workspace_members')).toEqual([])
+            expect(db.writes('users')).toEqual([])
         })
 
         it('emails a member who is away once per incident, saying why', async () => {
@@ -449,6 +474,20 @@ describe('POST /api/webhooks/engine', () => {
             await POST(request(notification({ event: 'agent.schedule.completed', kind: 'done', source: 'schedule', metadata: { scheduleSlug: 'weekly' } })))
 
             expect(db.chainsOn('rpc:resolve_notification_incidents').map(chain => chain[0].args[1])).toEqual([{ p_source_key: 'engine-own:schedule:weekly' }, { p_source_key: 'engine-own:session:engine-session' }])
+            expect(sendNotificationEmail).not.toHaveBeenCalled()
+        })
+
+        // RER-939: the settings chosen in another workspace used to decide for this one.
+        it('follows the settings the member chose in this workspace, not the account’s', async () => {
+            sandbox = false
+            session = { id: 'session-1', source: 'dashboard' }
+            participants = ['user-2']
+            prefsOf['user-2'] = { version: 2, email: true, scope: 'everything' }
+            memberPrefsOf['user-2'] = { version: 2, email: true, scope: 'nothing' }
+
+            await POST(request(notification({ kind: 'question' })))
+
+            expect(db.writes('notifications')).toHaveLength(1)
             expect(sendNotificationEmail).not.toHaveBeenCalled()
         })
 

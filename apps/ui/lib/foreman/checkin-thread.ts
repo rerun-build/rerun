@@ -10,6 +10,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { openForemanRoutineThread } from './conversation'
 import { sanitizeForemanName } from './name'
+import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 // A check-in of the Chief of Staff that decided to speak, as the engine announces it: the session it
 // ran in, opened as a thread of the member it is for. Every other session the engine opens on its
@@ -45,8 +46,8 @@ export async function openCheckinThread(workspaceId: number, payload: Notificati
     if (!thread || !push) return
     try {
         const supabase = createServiceRoleClient()
-        const { data: user } = await selectMaybeSingle(supabase, 'users', ['email_notification_prefs'] as const, { id: thread.userId })
-        const prefs = normalizeNotificationPrefs(user?.email_notification_prefs)
+        const members = await readMembersNotificationPrefs(supabase, workspaceId, [thread.userId])
+        const prefs = normalizeNotificationPrefs(members[0]?.prefs)
         if (prefs.scope === 'nothing' || coworkerRuleOf(prefs, FOREMAN_AGENT_ID).mode === 'muted') return
         await pushNotification(supabase, {
             workspaceId,
@@ -56,7 +57,7 @@ export async function openCheckinThread(workspaceId: number, payload: Notificati
             sourceKey: `checkin:${payload.sessionId}`,
             notification: { ...payload, kind: 'info' },
             recipients: { [thread.userId]: 'workspace' },
-            members: [{ id: thread.userId, prefs: user?.email_notification_prefs ?? null }],
+            members: [{ id: thread.userId, prefs }],
         })
     } catch (err) {
         console.error('[foreman] failed to push a check-in', err)

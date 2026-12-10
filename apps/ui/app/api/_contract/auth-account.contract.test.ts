@@ -460,21 +460,6 @@ describe('signing in from the mobile app and its account', () => {
         })
     })
 
-    describe('the notification settings', () => {
-        it('reads the saved settings', async () => {
-            const { GET } = await import('@/app/api/v1/me/notifications/route')
-            expect(await expectContract(mobileApi.getNotificationPrefs, await callRoute(GET, mobileApi.getNotificationPrefs))).toMatchObject({ scope: 'mine', sound: false, coworkers: { 'agent-ledger': { mode: 'muted' } }, categories: { billing: true, product: false } })
-        })
-
-        it('merges a change into them and answers the whole settings', async () => {
-            const { PATCH } = await import('@/app/api/v1/me/notifications/route')
-            const res = await callRoute(PATCH, mobileApi.updateNotificationPrefs, { body: { scope: 'needed', coworkers: { 'agent-scout': { mode: 'everything' } } } })
-            const prefs = await expectContract(mobileApi.updateNotificationPrefs, res)
-            expect(prefs).toMatchObject({ scope: 'needed', sound: false, coworkers: { 'agent-ledger': { mode: 'muted' }, 'agent-scout': { mode: 'everything' } } })
-            expect(state.db?.writes('users')[0].payload).toEqual({ email_notification_prefs: prefs })
-        })
-    })
-
     describe('the push token of the phone', () => {
         it('registers it on launch', async () => {
             const { POST } = await import('@/app/api/v1/me/devices/route')

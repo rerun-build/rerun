@@ -57,7 +57,7 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
         return { schedules }
     },
 
-    upsert_schedule: async ({ actor, args, followerId, listConnections }) => {
+    upsert_schedule: async ({ actor, workspaceId, args, followerId, listConnections }) => {
         const { agentId, slug, script: scriptInput, everyWeeks, name, description, body, cron, runAt, timezone, weeksFrom, enabled } = parseArgs(upsertScheduleArgs, args)
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
         if (scriptInput && (namesModelPin(args) || args.effort !== undefined)) throw new Error('A script runs no model: leave model, connectionId and effort out.')
@@ -98,7 +98,7 @@ export const scheduleTools: Record<string, AccountToolHandler> = {
             enabled,
             ...(scriptInput ? { kind: 'script' as const, script: scriptOf(scriptInput, null) } : {}),
         })
-        await followCoworker(followerId, agentId)
+        await followCoworker(followerId, workspaceId, agentId)
         return schedule
     },
 

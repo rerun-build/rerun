@@ -24,6 +24,7 @@ import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from './agent-row'
+import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 // A conversation with the Chief of Staff is a `sessions` row of its agent row, owned by the member who
 // holds it: the transcript stays on the engine, the row says whose it is and where to read it.
@@ -281,8 +282,8 @@ async function routineReaderOf(workspaceId: number): Promise<string | null> {
     const supabase = createServiceRoleClient()
     const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
     const idsByAge = (members ?? []).map(member => member.user_id)
-    const { data: users } = idsByAge.length ? await selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: idsByAge }) : { data: [] }
-    const followers = new Set((users ?? []).filter(user => coworkerRuleOf(normalizeNotificationPrefs(user.email_notification_prefs), FOREMAN_AGENT_ID).follow === true).map(user => user.id))
+    const prefsOfMembers = await readMembersNotificationPrefs(supabase, workspaceId, idsByAge)
+    const followers = new Set(prefsOfMembers.filter(member => coworkerRuleOf(normalizeNotificationPrefs(member.prefs), FOREMAN_AGENT_ID).follow === true).map(member => member.id))
     return idsByAge.find(id => followers.has(id)) ?? (await workspaceFounderUserId(workspaceId))
 }
 

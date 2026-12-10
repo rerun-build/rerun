@@ -116,7 +116,7 @@ export const triggerTools: Record<string, AccountToolHandler> = {
             methods,
             enabled,
         })
-        await followCoworker(followerId, agentId)
+        await followCoworker(followerId, workspaceId, agentId)
 
         return await projectTrigger(agentId, workspaceId, trigger)
     },

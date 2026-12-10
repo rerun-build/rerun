@@ -136,7 +136,7 @@ describe('coworker details', () => {
 
         await setCoworkerNotifications(ctx, 'a1', 'muted')
 
-        expect(mocks.patchNotificationPrefs).toHaveBeenCalledWith('u1', { coworkers: { a1: { mode: 'muted', follow: true } } })
+        expect(mocks.patchNotificationPrefs).toHaveBeenCalledWith('u1', 7, { coworkers: { a1: { mode: 'muted', follow: true } } })
     })
 
     it('lets a member who only uses the Box set their own notifications for its coworker', async () => {

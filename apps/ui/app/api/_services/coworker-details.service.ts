@@ -72,14 +72,14 @@ export async function setCoworkerRoutineEnabled(ctx: WorkspaceContext, agentId: 
 
 export async function readCoworkerNotifications(ctx: WorkspaceContext, agentId: string): Promise<CoworkerNotifications> {
     await assertAgentAccess(agentId, 'use', actorFromContext(ctx))
-    return { mode: coworkerRuleOf(await readNotificationPrefs(ctx.userId), agentId).mode }
+    return { mode: coworkerRuleOf(await readNotificationPrefs(ctx.userId, ctx.workspace.id), agentId).mode }
 }
 
 // Only the mode moves: whether the caller follows the coworker's scheduled tasks is kept as it was.
 export async function setCoworkerNotifications(ctx: WorkspaceContext, agentId: string, mode: CoworkerNotifyMode): Promise<void> {
     await assertAgentAccess(agentId, 'use', actorFromContext(ctx))
-    const rule = coworkerRuleOf(await readNotificationPrefs(ctx.userId), agentId)
-    await patchNotificationPrefs(ctx.userId, { coworkers: { [agentId]: { ...rule, mode } } })
+    const rule = coworkerRuleOf(await readNotificationPrefs(ctx.userId, ctx.workspace.id), agentId)
+    await patchNotificationPrefs(ctx.userId, ctx.workspace.id, { coworkers: { [agentId]: { ...rule, mode } } })
 }
 
 // The engine lists one folder at a time, so the walk is bounded: a coworker that cloned a repository

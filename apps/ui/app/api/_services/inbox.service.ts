@@ -53,7 +53,7 @@ export async function listWorkspaceInbox(ctx: WorkspaceContext, { foremanRuns }:
         agentIds.length ? selectCount(ctx.supabase, 'sessions', { agent_id: agentIds, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
         chief ? selectCount(ctx.supabase, 'sessions', { agent_id: chief.id, owner_user_id: ctx.userId, status: 'working', ...NOT_ARCHIVED }) : Promise.resolve({ data: 0, error: null }),
         Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
-        readNotificationPrefs(ctx.userId),
+        readNotificationPrefs(ctx.userId, ctx.workspace.id),
     ])
     if (attention.error) throw attention.error
     if (chiefAttention.error) throw chiefAttention.error

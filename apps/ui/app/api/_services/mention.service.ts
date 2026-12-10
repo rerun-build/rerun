@@ -20,6 +20,7 @@ import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-he
 import { toJson } from '@rerun/db/json'
 import { emitCoworkerEvent } from '@/lib/webhooks/hub-events'
 import { clipText, conversationUrl } from '@/lib/webhooks/payload'
+import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
 type NotificationUpdate = Database['public']['Tables']['notifications']['Update']
@@ -119,10 +120,10 @@ export async function notifyMentions(sent: SentMention): Promise<void> {
     const mentioned = reachable.filter(member => found.has(member.handle))
     if (mentioned.length === 0) return
 
-    const [{ data: session }, { data: space }, { data: users }] = await Promise.all([
+    const [{ data: session }, { data: space }, prefsOfMentioned] = await Promise.all([
         selectMaybeSingle(supabase, 'sessions', ['engine_session_id'] as const, { id: sent.conversationId }),
         agent.space_id ? selectMaybeSingle(supabase, 'spaces', ['name'] as const, { id: agent.space_id }) : Promise.resolve({ data: null }),
-        selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: mentioned.map(member => member.id) }),
+        readMembersNotificationPrefs(supabase, agent.workspace_id, mentioned.map(member => member.id)),
     ])
     const engineSessionId = session?.engine_session_id ?? null
     const [messageId, unread] = engineSessionId ? await Promise.all([findMessageId(sent.target, engineSessionId, sent.author.id, sent.text), unreadMentionRows(supabase, agent.workspace_id, engineSessionId, sent.author.id)]) : [null, new Map<string, string>()]
@@ -189,7 +190,7 @@ export async function notifyMentions(sent: SentMention): Promise<void> {
         sourceKey: `mention:${sent.conversationId}`,
         notification: { event: 'agent.notification', kind: 'info', agentId: sent.target.engineAgentId, sessionId: engineSessionId, message, timestamp: now },
         recipients,
-        members: (users ?? []).map(user => ({ id: user.id, prefs: user.email_notification_prefs })),
+        members: prefsOfMentioned,
         mention: { authorName, messageId },
         notificationIds,
     })

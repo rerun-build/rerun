@@ -4,6 +4,6 @@ import { mobileApi } from '@rerun/contracts'
 
 export const dynamic = 'force-dynamic'
 
-export const GET = apiRoute(mobileApi.getNotificationPrefs, { auth: 'user' }, async ({ ctx }) => readNotificationPrefs(ctx.user.id))
+export const GET = apiRoute(mobileApi.getNotificationPrefs, { auth: 'member' }, async ({ ctx }) => readNotificationPrefs(ctx.userId, ctx.workspace.id))
 
-export const PATCH = apiRoute(mobileApi.updateNotificationPrefs, { auth: 'user' }, async ({ ctx, body }) => patchNotificationPrefs(ctx.user.id, body))
+export const PATCH = apiRoute(mobileApi.updateNotificationPrefs, { auth: 'member' }, async ({ ctx, body }) => patchNotificationPrefs(ctx.userId, ctx.workspace.id, body))

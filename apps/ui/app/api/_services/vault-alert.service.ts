@@ -19,6 +19,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { adminsToAlert, resolveAlert, sendAlert } from './admin-alert.service'
 import { sendAccountSignedOutEmail } from './email.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
+import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 type Client = SupabaseClient<Database>
 type NotificationInsert = Database['public']['Tables']['notifications']['Insert']
@@ -86,7 +87,7 @@ async function notifyAdmins(supabase: Client, workspaceId: number, item: VaultIt
         .single()
     if (error || !stored) throw new Error(error?.message ?? 'notification not stored')
 
-    const { data: users } = await selectMany(supabase, 'users', ['id', 'email_notification_prefs'] as const, { id: adminIds })
+    const members = await readMembersNotificationPrefs(supabase, workspaceId, adminIds)
     await pushNotification(supabase, {
         workspaceId,
         agentId: null,
@@ -95,7 +96,7 @@ async function notifyAdmins(supabase: Client, workspaceId: number, item: VaultIt
         sourceKey: alertKey(workspaceId, item.id),
         notification: { event: 'agent.notification', kind: 'connector', agentId: '', message, metadata: { notice: copy }, timestamp: notifiedAt },
         recipients,
-        members: (users ?? []).map(user => ({ id: user.id, prefs: user.email_notification_prefs })),
+        members,
         notificationIds: Object.fromEntries(adminIds.map(id => [id, stored.id])),
     })
 }

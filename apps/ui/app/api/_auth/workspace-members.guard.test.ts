@@ -85,6 +85,7 @@ const LISTS_ALLOWED: Record<string, { reads: number; why: string }> = {
     'ee/services/organization-reach.service.ts': { reads: 1, why: "one account's own memberships, to tell whether it works beyond an organization; nothing is shown" },
     'ee/services/organization-staff.service.ts': { reads: 2, why: 'the staff rows of one person or one workspace, taken away with their team' },
     'app/api/_services/run-alert-settings.service.ts': { reads: 1, why: "one account's own memberships, whose alert emails its unsubscribe link stops" },
+    'app/api/_services/notification-prefs.service.ts': { reads: 2, why: "the settings of members a caller already chose, staff left out by its own reads; one account's own memberships, whose run email its unsubscribe link stops" },
 }
 
 // Whose name or address is read, and why it is never staff's in front of a client.

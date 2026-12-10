@@ -4,9 +4,7 @@ import { EmailPreferencesForm } from '@/components/settings/EmailPreferencesForm
 import { StopAlertEmails } from '@/components/settings/StopAlertEmails'
 import { SignInPillButton } from '@/components/layout/SignInPill'
 import { verifyUnsubscribeToken } from '@/lib/email/unsubscribeToken'
-import { normalizeEmailPrefs } from '@/lib/notifications/prefs'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectSingle } from '@/supabase/supabase-helpers'
+import { readEmailPrefsEverywhere } from '@/app/api/_services/notification-prefs.service'
 import { getTranslations } from 'next-intl/server'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,9 +17,7 @@ export const dynamic = 'force-dynamic'
 async function loadPrefs(token: string) {
     const target = verifyUnsubscribeToken(token)
     if (!target) return null
-    const supabase = createServiceRoleClient()
-    const { data } = await selectSingle(supabase, 'users', ['email_notification_prefs'] as const, { id: target.userId })
-    return { prefs: normalizeEmailPrefs(data?.email_notification_prefs), scope: target.scope }
+    return { prefs: await readEmailPrefsEverywhere(target.userId), scope: target.scope }
 }
 
 export default async function UnsubscribePage({ searchParams }: { searchParams: Promise<{ token?: string }> }) {

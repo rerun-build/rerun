@@ -4,14 +4,13 @@ import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 import type { UserActor } from '@/app/api/_auth/access'
 import type { Database } from '@/app/api/database.types'
+import { readNotificationPrefs, writeNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import type { EngineCreatedEvent } from '@/lib/engine/types'
-import { coworkerRuleOf, normalizeNotificationPrefs, type NotificationPrefs } from '@/lib/notifications/prefs'
+import { coworkerRuleOf } from '@/lib/notifications/prefs'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
-import { toJson } from '@rerun/db/json'
 
 type ParticipantInsert = Database['public']['Tables']['session_participants']['Insert']
-type UserUpdate = Database['public']['Tables']['users']['Update']
 type SessionReadInsert = Database['public']['Tables']['session_reads']['Insert']
 
 export type MessageSender = Pick<UserActor, 'userId' | 'organizationStaff'>
@@ -49,25 +48,15 @@ export async function recordSessionRead(sessionId: string | null | undefined, us
     }
 }
 
-export async function writeNotificationPrefs(userId: string, prefs: NotificationPrefs): Promise<void> {
-    const { error } = await createServiceRoleClient()
-        .from('users')
-        .update<UserUpdate>({ email_notification_prefs: toJson(prefs) })
-        .eq('id', userId)
-    if (error) throw new Error(error.message)
-}
-
 // The author of a scheduled task or a trigger follows its coworker, unless they already decided:
 // a « Stop following » stays a stop. Best-effort, like the participant above.
-export async function followCoworker(userId: string | null | undefined, agentId: string | null | undefined): Promise<void> {
+export async function followCoworker(userId: string | null | undefined, workspaceId: number, agentId: string | null | undefined): Promise<void> {
     if (!userId || !agentId) return
     try {
-        const { data } = await selectMaybeSingle(createServiceRoleClient(), 'users', ['email_notification_prefs'] as const, { id: userId })
-        if (!data) return
-        const prefs = normalizeNotificationPrefs(data.email_notification_prefs)
+        const prefs = await readNotificationPrefs(userId, workspaceId)
         const rule = coworkerRuleOf(prefs, agentId)
         if (rule.follow !== undefined) return
-        await writeNotificationPrefs(userId, { ...prefs, coworkers: { ...prefs.coworkers, [agentId]: { ...rule, follow: true } } })
+        await writeNotificationPrefs(userId, workspaceId, { ...prefs, coworkers: { ...prefs.coworkers, [agentId]: { ...rule, follow: true } } })
     } catch (err) {
         console.error('[notifications] failed to follow the coworker', err)
     }
@@ -88,7 +77,7 @@ export async function followAuthorOfCreatedTask(workspaceId: number, event: Engi
                 ? FOREMAN_AGENT_ID
                 : selectMaybeSingle(supabase, 'agents', ['id'] as const, { workspace_id: workspaceId, engine_agent_id: event.agentId }).then(({ data: agent }) => agent?.id ?? null),
         ])
-        if (member && followedId) await followCoworker(member.user_id, followedId)
+        if (member && followedId) await followCoworker(member.user_id, workspaceId, followedId)
     } catch (err) {
         console.error('[notifications] failed to follow the author of a scheduled task', err)
     }

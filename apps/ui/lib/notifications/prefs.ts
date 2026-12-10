@@ -1,4 +1,4 @@
-import { normalizeNotificationPrefs, type EmailCategory } from '@rerun/contracts'
+import { normalizeNotificationPrefs, type EmailCategory, type NotificationPrefs } from '@rerun/contracts'
 
 export {
     COWORKER_MODES,
@@ -24,14 +24,16 @@ export {
     type NotificationScope,
 } from '@rerun/contracts'
 
+// The settings that apply in one workspace: the member's own there once they changed one, the account's
+// until then. The account emails (billing, product) are the account's in every workspace.
+export function prefsInWorkspace(account: unknown, member: unknown): NotificationPrefs {
+    const prefs = normalizeNotificationPrefs(member ?? account)
+    return member == null ? prefs : { ...prefs, categories: normalizeNotificationPrefs(account).categories }
+}
+
 export function wantsCategoryEmail(prefs: unknown, category: EmailCategory): boolean {
     return normalizeNotificationPrefs(prefs).categories[category]
 }
 
 // What the unsubscribe page edits: the run email switch and the account categories.
 export type EmailPrefs = { email: boolean; categories: Record<EmailCategory, boolean> }
-
-export function normalizeEmailPrefs(value: unknown): EmailPrefs {
-    const prefs = normalizeNotificationPrefs(value)
-    return { email: prefs.email, categories: prefs.categories }
-}
