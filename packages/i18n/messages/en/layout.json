@@ -5,7 +5,6 @@
         "mobileApp.playStore": "Button opening the app's page on Google's store: the store's own name, usually left as is.",
         "power.menuItem": "Admin menu item: restart the machine (server) the workspace runs on.",
         "paused.savedUntil": "{date} is a short date (\"Nov 12\").",
-        "sandboxArchived.savedUntil": "{date} is a short date (\"Nov 12\").",
         "restoring.steps.machine": "Step of a workspace restore, done.",
         "restoring.steps.machineActive": "Same step, in progress.",
         "workspaceMenu.summary.trial": "{limits} is the summary.limits text.",
@@ -54,7 +53,6 @@
     },
     "loading": "Loading...",
     "signIn": "Sign in",
-    "purchaseCancelled": "Purchase cancelled",
     "help": {
         "label": "Help",
         "contactSupport": "Contact support"
@@ -107,23 +105,11 @@
         "updatePayment": "Update payment",
         "subscribe": "Subscribe to restore"
     },
-    "sandboxArchived": {
-        "title": "Sandbox archived after 30 days unused.",
-        "requested": "Reactivation requested.",
-        "declined": "Reactivation declined.",
-        "declinedHint": "Contact us if you think this is a mistake.",
-        "savedUntil": "Your coworkers and their data are saved until {date}.",
-        "expired": "Its saved data has expired, a reactivation starts from an empty sandbox.",
-        "requestedReason": "We are reviewing your request",
-        "request": "Request reactivation"
-    },
     "restoring": {
         "title": "Restoring your workspace…",
-        "waitingApproved": "Reactivation approved, you're first in line.",
         "waitingPaid": "Payment received, you're first in line.",
         "waitingHint": "It comes back on its own within minutes.",
         "failed": "Your restore needs a check on our side.",
-        "failedApproved": "We've been alerted and are bringing your sandbox back by hand.",
         "failedPaid": "Payment received. We've been alerted and are bringing your workspace back by hand.",
         "steps": {
             "machine": "Machine assigned",
@@ -136,7 +122,6 @@
         "defaultName": "Workspace",
         "rename": "Rename workspace",
         "summary": {
-            "sandbox": "Expert sandbox",
             "seats": "{count, plural, one {# seat} other {# seats}}",
             "unlimitedSeats": "unlimited seats",
             "limits": "{agents} coworkers · {seats}",
@@ -166,13 +151,6 @@
         "inviteFriends": "Invite friends",
         "freeMonth": "Free month",
         "newWorkspace": "New workspace",
-        "templates": "Templates",
-        "myTemplates": "My templates",
-        "newTemplate": "New template",
-        "expert": "Expert",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Preparing sandbox…",
-        "publicProfile": "Public profile",
         "admin": "Admin",
         "adminPanel": "Admin panel",
         "account": "Account",

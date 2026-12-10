@@ -36,7 +36,7 @@ describe('readCheckoutOutcome', () => {
 })
 
 describe('createPlanCheckoutSession', () => {
-    const FRESH_WORKSPACE = { id: WORKSPACE_ID, name: 'Acme', trial_ends_at: null, subscription_status: null, is_sandbox: false, stripe_customer_id: 'cus_1', stripe_subscription_id: null }
+    const FRESH_WORKSPACE = { id: WORKSPACE_ID, name: 'Acme', trial_ends_at: null, subscription_status: null, stripe_customer_id: 'cus_1', stripe_subscription_id: null }
     const BASE_SELECTION = { quantities: { linkedin_slot: 0, whatsapp_slot: 0, slack_slot: 0, storage_pack: 0 }, interval: 'monthly' } as const
 
     beforeEach(() => {

@@ -105,8 +105,7 @@
             "monitoring": "Giám sát",
             "logs": "Nhật ký",
             "settings": "Chung",
-            "tools": "Khả năng",
-            "setup": "Cài đặt"
+            "tools": "Khả năng"
         }
     },
     "openChatsTabs": {
@@ -938,10 +937,6 @@
             "label": "Nhật ký",
             "description": "Nhật ký hoạt động và lượt chạy"
         },
-        "setup": {
-            "label": "Cài đặt ban đầu",
-            "description": "Việc coworker này làm lần đầu tiên khi có người cài đặt"
-        },
         "settings": {
             "label": "Cài đặt",
             "description": "Cấu hình coworker này"
@@ -966,10 +961,6 @@
             "updatePaymentToResume": "Cập nhật thanh toán và {name} sẽ tiếp tục đúng chỗ đã dừng.",
             "updatePayment": "Cập nhật thanh toán",
             "subscribe": "Đăng ký để khôi phục"
-        },
-        "sandboxArchived": {
-            "title": "{name} đã được lưu trữ cùng sandbox của bạn",
-            "requestReactivation": "Hãy yêu cầu kích hoạt lại từ board và {name} sẽ tiếp tục đúng chỗ đã dừng."
         },
         "restoring": {
             "title": "{name} sắp quay lại",
@@ -1055,14 +1046,6 @@
     "agentPanelChat": {
         "notSetUp": "Coworker này chưa được thiết lập",
         "setUp": "Thiết lập"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Không thể kết nối với engine của coworker này.",
-        "saveFailed": "Lưu không thành công",
-        "intro": "Bản sao của coworker này sẽ đến tài khoản của người khác mà không có thông tin xác thực và chưa kết nối gì. Các hướng dẫn này là những gì nó tự chạy trong lần đầu họ mở nó.",
-        "saved": "Đã lưu",
-        "saving": "Đang lưu...",
-        "save": "Lưu"
     },
     "agentPanelSettings": {
         "unreachable": "Không thể kết nối với engine của coworker này.",

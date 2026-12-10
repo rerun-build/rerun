@@ -11,7 +11,6 @@ import { useAccountStore } from '@/stores/account.store'
 import { useBillingStore } from '@/stores/billing.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
-import { useSession } from '@/supabase/session/SessionProvider'
 
 /**
  * The checklist in the board's bottom-left corner. Steps without a settings panel are handed to the Foreman,
@@ -20,9 +19,8 @@ import { useSession } from '@/supabase/session/SessionProvider'
  */
 export function GettingStartedPill() {
     const t = useTranslations('foreman.gettingStarted.prompts')
-    const { workspace } = useSession()
     const companion = useForemanStore(state => state.funnel === 'companion' && state.surface === 'engine')
-    const enabled = companion && !workspace?.is_sandbox
+    const enabled = companion
 
     const [open, setOpen] = useState(false)
     const [pulse, setPulse] = useState(0)

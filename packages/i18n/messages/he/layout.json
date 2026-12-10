@@ -1,7 +1,6 @@
 {
     "loading": "טוען...",
     "signIn": "התחברות",
-    "purchaseCancelled": "הרכישה בוטלה",
     "help": {
         "label": "עזרה",
         "contactSupport": "לפנות לתמיכה"
@@ -54,23 +53,11 @@
         "updatePayment": "לעדכן את אמצעי התשלום",
         "subscribe": "להירשם למינוי כדי לשחזר"
     },
-    "sandboxArchived": {
-        "title": "ה-Sandbox הועבר לארכיון אחרי 30 ימים ללא שימוש.",
-        "requested": "התבקשה הפעלה מחדש.",
-        "declined": "ההפעלה מחדש נדחתה.",
-        "declinedHint": "אפשר לפנות אלינו אם נראה לך שזו טעות.",
-        "savedUntil": "העמיתים שלך והנתונים שלהם שמורים עד {date}.",
-        "expired": "תוקף הנתונים השמורים פג, הפעלה מחדש תתחיל מ-Sandbox ריק.",
-        "requestedReason": "אנחנו בודקים את הבקשה שלך",
-        "request": "לבקש הפעלה מחדש"
-    },
     "restoring": {
         "title": "משחזר את סביבת העבודה שלך…",
-        "waitingApproved": "ההפעלה מחדש אושרה, אתה ראשון בתור.",
         "waitingPaid": "התשלום התקבל, אתה ראשון בתור.",
         "waitingHint": "היא תחזור לבד תוך כמה דקות.",
         "failed": "השחזור שלך דורש בדיקה מצדנו.",
-        "failedApproved": "קיבלנו התראה ואנחנו מחזירים את ה-Sandbox שלך ידנית.",
         "failedPaid": "התשלום התקבל. קיבלנו התראה ואנחנו מחזירים את סביבת העבודה שלך ידנית.",
         "steps": {
             "machine": "הוקצתה מכונה",
@@ -83,7 +70,6 @@
         "defaultName": "סביבת עבודה",
         "rename": "שינוי שם סביבת העבודה",
         "summary": {
-            "sandbox": "Sandbox של מומחה",
             "seats": "{count, plural, one {מושב אחד} two {שני מושבים} other {# מושבים}}",
             "unlimitedSeats": "מושבים ללא הגבלה",
             "limits": "{agents} עמיתים · {seats}",
@@ -112,13 +98,6 @@
         "inviteFriends": "להזמין חברים",
         "freeMonth": "חודש חינם",
         "newWorkspace": "סביבת עבודה חדשה",
-        "templates": "תבניות",
-        "myTemplates": "התבניות שלי",
-        "newTemplate": "תבנית חדשה",
-        "expert": "מומחה",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "מכין את ה-Sandbox…",
-        "publicProfile": "פרופיל ציבורי",
         "admin": "ניהול",
         "adminPanel": "לוח ניהול",
         "account": "חשבון",

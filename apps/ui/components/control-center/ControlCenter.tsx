@@ -2,7 +2,6 @@
 
 import { useAgentTabs } from '@/components/agent/agent-tabs'
 import { useBoxViewer, useManageableSpaceIds } from '@/hooks/useBoxAccess'
-import { useIsTemplateAuthor } from '@/hooks/useIsTemplateAuthor'
 import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { isWorkspaceApiEntitled } from '@rerun/cloud/billing'
@@ -116,7 +115,6 @@ export function ControlCenter() {
     const support = useSupport()
     const workspaceAdmin = useIsWorkspaceAdmin()
     const { needsMachineReason, manager } = useWorkspaceAccess()
-    const isTemplateAuthor = useIsTemplateAuthor()
     const assistantReady = useForemanStore(s => selectForemanVisible(s) && s.funnel === 'companion')
     const assistantOpen = useForemanStore(selectForemanOpen)
     const hasChangelog = useChangelogStore(selectHasEntries)
@@ -367,7 +365,7 @@ export function ControlCenter() {
     }
 
     function rootSections(): ControlSection[] {
-        const commands = buildControlCommands({ features, isSandbox: workspace?.is_sandbox ?? false, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, workspaceAdmin, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { sandbox: tReasons('sandboxNone'), admin: tReasons('adminsOnly'), singleBox: tReasons('sandboxSingleBox') }).map(command => ({
+        const commands = buildControlCommands({ features, managed: manager !== null, apiPausedReason: manager && workspace && !isWorkspaceApiEntitled(workspace) ? needsMachineReason : null, workspaceAdmin, apiEntitled: workspace ? isWorkspaceApiEntitled(workspace) : false, needsMachineReason, assistantReady, hasChangelog, darkTheme, supportAvailable: support.available }, { admin: tReasons('adminsOnly') }).map(command => ({
             ...command,
             label: command.id === 'toggle_theme' ? t(darkTheme ? 'commands.toggle_theme_light' : 'commands.toggle_theme_dark') : t(`commands.${command.id}`, foremanName),
         }))
@@ -437,7 +435,7 @@ export function ControlCenter() {
         const board = useBoardStore.getState()
         // Same gate as the panel's rail: the agent's own status ranks `working` above what waits on a human.
         const hasToHandle = sessions.some(session => session.agentId === agent.id && ATTENTION_STATUSES.has(session.status))
-        const tabs = agentTabs.filter(tab => (tab.id !== 'actions' || hasToHandle) && (tab.id !== 'setup' || isTemplateAuthor))
+        const tabs = agentTabs.filter(tab => tab.id !== 'actions' || hasToHandle)
         const tabRows = searchItems(tabs, text).map((tab): ControlRow => ({ id: `tab-${tab.id}`, label: tab.label, detail: tab.description, leading: { kind: 'icon', icon: tab.icon }, onSelect: run(() => board.focusAgentOnBoard(agent.id, tab.id)) }))
 
         const actions: (ControlRow & { keywords?: string[] })[] = []

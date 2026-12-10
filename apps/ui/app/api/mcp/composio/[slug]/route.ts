@@ -109,7 +109,7 @@ async function lacksRequestedScopes(connectedAccountId: string, ctx: MissingPerm
     return (await missingRequestedScopes(account, ctx.authConfigId)).length > 0
 }
 
-type MissingPermissionContext = { workspaceId: number; isSandbox: boolean; engineAgentId: string; key: string; userId: string; toolkit: string; authConfigId: string; vaultItem: VaultItemSummary | null }
+type MissingPermissionContext = { workspaceId: number; engineAgentId: string; key: string; userId: string; toolkit: string; authConfigId: string; vaultItem: VaultItemSummary | null }
 
 // A connection made with a box left unticked on Google's consent screen, before the sign-in checked
 // what Google granted. The coworker's partial account is deleted, since a reconnect does not revoke
@@ -153,9 +153,9 @@ async function vaultEntryFor(workspaceId: number, itemId: string, engineAgentId:
 }
 
 // The admins hear of an entry that stopped working once the answer has left, as when the box reports
-// a refresh it was refused. A sandbox is told nothing, as there.
-function alertLost({ workspaceId, isSandbox }: AuthenticatedWorkspace, itemId: string): void {
-    if (!isSandbox) after(() => alertLostVaultEntry(workspaceId, itemId))
+// a refresh it was refused.
+function alertLost({ workspaceId }: AuthenticatedWorkspace, itemId: string): void {
+    after(() => alertLostVaultEntry(workspaceId, itemId))
 }
 
 // An entry that was connected and no longer answers goes back to needs_auth, for every coworker
@@ -284,7 +284,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         else if (agent) userId = composioUserId(agent.id, instanceId)
         else return rpcError(id, -32603, 'This coworker does not hold that Vault entry')
 
-        const missingPermission = { workspaceId: engine.workspaceId, isSandbox: engine.isSandbox, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, authConfigId, vaultItem }
+        const missingPermission = { workspaceId: engine.workspaceId, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, authConfigId, vaultItem }
         const failure = async (message: string): Promise<Response> => {
             if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
             if (isNotConnectedError(message)) {

@@ -56,7 +56,6 @@ type SimpleSidebarProps = {
 export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actionsFor }: SimpleSidebarProps) {
     const t = useTranslations('workspaceView.list')
     const tBuilder = useTranslations('builder.toolbar')
-    const tAccess = useTranslations('workspace.access')
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
@@ -71,7 +70,6 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const { user, workspace } = useSession()
     const workspaceId = workspace?.id ?? null
-    const singleBoxReason = workspace?.is_sandbox ? tAccess('sandboxSingleBox') : undefined
 
     const sections = useMemo(() => sidebarSections(agents, spaces), [agents, spaces])
     const [collapsed, setCollapsed] = useState<string[]>([])
@@ -116,13 +114,11 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                 <span className="flex-1" />
                 {createCoworkers && (
                     <>
-                        <TooltipDisabledReason reason={singleBoxReason}>
-                            <TooltipLabeled label={t('newBox')}>
-                                <Button variant="ghost" size="icon-sm" aria-label={t('newBox')} disabled={!!singleBoxReason} onClick={() => setNewBoxOpen(true)}>
-                                    <BoxIcon className="size-4" />
-                                </Button>
-                            </TooltipLabeled>
-                        </TooltipDisabledReason>
+                        <TooltipLabeled label={t('newBox')}>
+                            <Button variant="ghost" size="icon-sm" aria-label={t('newBox')} onClick={() => setNewBoxOpen(true)}>
+                                <BoxIcon className="size-4" />
+                            </Button>
+                        </TooltipLabeled>
                         <TooltipDisabledReason reason={needsMachineReason ?? undefined}>
                             <TooltipLabeled label={tBuilder('newCoworker')}>
                                 <Button variant="ghost" size="icon-sm" aria-label={tBuilder('newCoworker')} disabled={!!needsMachineReason} onClick={openNewAgent}>
@@ -213,7 +209,7 @@ function BoxDialogs({ dialog, onClose }: { dialog: { kind: BoxDialogKind; boxId:
 // Getting started and the offer while they show, then the person, help and the workspace's settings.
 function SidebarFoot() {
     const tMenu = useTranslations('layout.workspaceMenu')
-    const { session, workspace } = useSession()
+    const { session } = useSession()
     const openAccount = useAccountStore(s => s.openAccount)
     const openWorkspacePanel = useWorkspaceSettingsStore(s => s.openWorkspacePanel)
     const authUser = session?.user
@@ -237,14 +233,11 @@ function SidebarFoot() {
                     <span className="truncate">{label}</span>
                 </button>
                 <HelpButton trigger="icon" />
-                {/* A sandbox has no settings of its own, as in the workspace menu. */}
-                {!workspace?.is_sandbox && (
-                    <TooltipLabeled label={tMenu('settings')}>
-                        <Button variant="ghost" size="icon-sm" aria-label={tMenu('settings')} onClick={() => openWorkspacePanel('workspace')}>
-                            <SettingsIcon className="size-4" />
-                        </Button>
-                    </TooltipLabeled>
-                )}
+                <TooltipLabeled label={tMenu('settings')}>
+                    <Button variant="ghost" size="icon-sm" aria-label={tMenu('settings')} onClick={() => openWorkspacePanel('workspace')}>
+                        <SettingsIcon className="size-4" />
+                    </Button>
+                </TooltipLabeled>
             </div>
         </div>
     )

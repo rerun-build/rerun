@@ -105,8 +105,7 @@
             "monitoring": "İzleme",
             "logs": "Kayıtlar",
             "settings": "Genel",
-            "tools": "Yetenekler",
-            "setup": "Kurulum"
+            "tools": "Yetenekler"
         }
     },
     "openChatsTabs": {
@@ -938,10 +937,6 @@
             "label": "Kayıtlar",
             "description": "Etkinlik ve çalıştırma kayıtları"
         },
-        "setup": {
-            "label": "Kurulum",
-            "description": "Biri bu coworker'ı ilk kez kurduğunda yaptıkları"
-        },
         "settings": {
             "label": "Ayarlar",
             "description": "Bu coworker'ı yapılandırın"
@@ -966,10 +961,6 @@
             "updatePaymentToResume": "Ödeme bilgilerinizi güncelleyin, {name} tam kaldığı yerden devam etsin.",
             "updatePayment": "Ödemeyi güncelle",
             "subscribe": "Geri getirmek için abone ol"
-        },
-        "sandboxArchived": {
-            "title": "{name}, sandbox'ınızla birlikte arşivlendi",
-            "requestReactivation": "Panodan yeniden etkinleştirme isteyin, {name} tam kaldığı yerden devam etsin."
         },
         "restoring": {
             "title": "{name} geri dönüyor",
@@ -1055,14 +1046,6 @@
     "agentPanelChat": {
         "notSetUp": "Bu coworker henüz kurulmadı",
         "setUp": "Kur"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Bu coworker'ın engine'ine erişilemedi.",
-        "saveFailed": "Kaydedilemedi",
-        "intro": "Bu coworker'ın bir kopyası başka birinin hesabına kimlik bilgisi olmadan ve hiçbir şey bağlı olmadan gelir. Bu talimatlar, o kişi onu ilk kez açtığında kendi başına çalıştırdığı şeydir.",
-        "saved": "Kaydedildi",
-        "saving": "Kaydediliyor...",
-        "save": "Kaydet"
     },
     "agentPanelSettings": {
         "unreachable": "Bu coworker'ın engine'ine erişilemedi.",

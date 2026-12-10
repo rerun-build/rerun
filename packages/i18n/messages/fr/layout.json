@@ -1,7 +1,6 @@
 {
     "loading": "Chargement...",
     "signIn": "Se connecter",
-    "purchaseCancelled": "Achat annulé",
     "help": {
         "label": "Aide",
         "contactSupport": "Contacter le support"
@@ -54,23 +53,11 @@
         "updatePayment": "Mettre à jour le paiement",
         "subscribe": "S'abonner pour restaurer"
     },
-    "sandboxArchived": {
-        "title": "Sandbox archivé après 30 jours d'inactivité.",
-        "requested": "Réactivation demandée.",
-        "declined": "Réactivation refusée.",
-        "declinedHint": "Contactez-nous si vous pensez qu'il s'agit d'une erreur.",
-        "savedUntil": "Vos coworkers et leurs données sont conservés jusqu'au {date}.",
-        "expired": "Ses données conservées ont expiré, une réactivation repart d'un sandbox vide.",
-        "requestedReason": "Nous examinons votre demande",
-        "request": "Demander la réactivation"
-    },
     "restoring": {
         "title": "Restauration de votre workspace…",
-        "waitingApproved": "Réactivation approuvée, vous êtes le prochain.",
         "waitingPaid": "Paiement reçu, vous êtes le prochain.",
         "waitingHint": "Il revient tout seul en quelques minutes.",
         "failed": "Votre restauration demande une vérification de notre côté.",
-        "failedApproved": "Nous sommes prévenus et remettons votre sandbox en route à la main.",
         "failedPaid": "Paiement reçu. Nous sommes prévenus et remettons votre workspace en route à la main.",
         "steps": {
             "machine": "Machine attribuée",
@@ -83,7 +70,6 @@
         "defaultName": "Workspace",
         "rename": "Renommer le workspace",
         "summary": {
-            "sandbox": "Sandbox expert",
             "seats": "{count, plural, one {# siège} other {# sièges}}",
             "unlimitedSeats": "sièges illimités",
             "limits": "{agents} coworkers · {seats}",
@@ -110,13 +96,6 @@
         "computers": "Ordinateurs",
         "servers": "Serveurs",
         "newWorkspace": "Nouveau workspace",
-        "templates": "Templates",
-        "myTemplates": "Mes templates",
-        "newTemplate": "Nouveau template",
-        "expert": "Expert",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Préparation du sandbox…",
-        "publicProfile": "Profil public",
         "admin": "Admin",
         "adminPanel": "Panneau d'admin",
         "account": "Compte",

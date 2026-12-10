@@ -116,7 +116,7 @@ function industryDecision(choice: string, confidence: number): Response {
 describe('the onboarding of the mobile app', () => {
     beforeEach(() => {
         tables = {
-            workspaces: [{ id: 7, name: 'My workspace', icon_url: null, is_sandbox: false, subscription_status: null, trial_ends_at: null, boxes_archived_at: null, waitlisted_at: null, onboarded_at: null }],
+            workspaces: [{ id: 7, name: 'My workspace', icon_url: null, subscription_status: null, trial_ends_at: null, boxes_archived_at: null, waitlisted_at: null, onboarded_at: null }],
             workspace_members: [{ user_id: 'user-ada', workspace_id: 7, role: 'admin', box_scope: 'all', created_at: '2026-11-18T09:00:00.000Z' }],
             workspace_onboarding: [{ workspace_id: 7, answers: {}, company_findings: null }],
             engine_pool: [],

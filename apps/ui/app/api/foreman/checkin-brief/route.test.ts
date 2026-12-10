@@ -23,7 +23,7 @@ describe('POST /api/foreman/checkin-brief', () => {
     beforeEach(() => {
         vi.clearAllMocks()
         vi.stubEnv('FOREMAN_HUB_TOKEN_SECRET', 'test-secret')
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(founderContext).mockResolvedValue({ workspace: { id: WORKSPACE_ID } } as never)
         vi.mocked(loadForemanState).mockResolvedValue(state as never)
         vi.mocked(supportsForemanVault).mockResolvedValue(false)

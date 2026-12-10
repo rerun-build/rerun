@@ -10,7 +10,7 @@ vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getAuthUser: () => getAuthUser() }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
-const contextWith = (workspace: { subscription_status: string | null; is_sandbox: boolean }) =>
+const contextWith = (workspace: { subscription_status: string | null }) =>
     ({
         userId: 'user-1',
         userEmail: 'ada@example.com',
@@ -20,22 +20,18 @@ const contextWith = (workspace: { subscription_status: string | null; is_sandbox
 
 describe('readMe', () => {
     it('says the workspace is subscribed while a trial or a paid plan is in force', () => {
-        expect(readMe(contextWith({ subscription_status: 'trialing', is_sandbox: false })).workspace.subscribed).toBe(true)
-        expect(readMe(contextWith({ subscription_status: 'past_due', is_sandbox: false })).workspace.subscribed).toBe(true)
+        expect(readMe(contextWith({ subscription_status: 'trialing' })).workspace.subscribed).toBe(true)
+        expect(readMe(contextWith({ subscription_status: 'past_due' })).workspace.subscribed).toBe(true)
     })
 
     it('says it is not once the subscription is over, or before there was one', () => {
-        expect(readMe(contextWith({ subscription_status: 'canceled', is_sandbox: false })).workspace.subscribed).toBe(false)
-        expect(readMe(contextWith({ subscription_status: null, is_sandbox: false })).workspace.subscribed).toBe(false)
-    })
-
-    it('counts the expert sandbox as subscribed, as every other gate does', () => {
-        expect(readMe(contextWith({ subscription_status: null, is_sandbox: true })).workspace.subscribed).toBe(true)
+        expect(readMe(contextWith({ subscription_status: 'canceled' })).workspace.subscribed).toBe(false)
+        expect(readMe(contextWith({ subscription_status: null })).workspace.subscribed).toBe(false)
     })
 })
 
 describe('loadMe', () => {
-    const context = (authUser: object) => ({ ...contextWith({ subscription_status: 'trialing', is_sandbox: false }), userLocale: 'fr', authUser, supabase: fakeSupabase().client }) as unknown as WorkspaceContext
+    const context = (authUser: object) => ({ ...contextWith({ subscription_status: 'trialing' }), userLocale: 'fr', authUser, supabase: fakeSupabase().client }) as unknown as WorkspaceContext
 
     it('answers the language and the name the session already holds, with no read of its own', async () => {
         getAuthUser.mockReset()

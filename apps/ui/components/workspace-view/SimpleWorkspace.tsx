@@ -1,7 +1,6 @@
 'use client'
 
 import { byRecency } from '@rerun/contracts'
-import { Stripes } from '@rerun/ui/primitives'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { useCoworkerMenu } from '@/components/agent/CoworkerMenuItems'
@@ -132,7 +131,6 @@ export function SimpleWorkspace() {
 
     return (
         <div className="relative flex h-full min-h-0 w-full overflow-hidden">
-            {workspace?.is_sandbox && <Stripes fade="edges" edgeWidth={104} color="rgb(245 158 11 / 0.16)" />}
             {/* Its widths are the list's track in BoardChatSplit, where the Chief of Staff takes the rest. */}
             {/* With the Chief of Staff in the middle the card is the list's width: its own edge is the line. */}
             <div ref={listRef} className={cn('relative h-full w-[var(--simple-list-w,18rem)] shrink-0 bg-sidebar', !foremanInCenter && 'border-e border-border')}>

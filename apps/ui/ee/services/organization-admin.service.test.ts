@@ -51,7 +51,6 @@ const direct = (overrides: Record<string, unknown> = {}) =>
         organization_id: null,
         plan: 'base',
         subscription_status: 'canceled',
-        is_sandbox: false,
         stripe_customer_id: 'cus_1',
         stripe_subscription_id: 'sub_old',
         stripe_addons_subscription_id: null,
@@ -225,7 +224,7 @@ describe('the list', () => {
 })
 
 describe('what can be attached', () => {
-    const base = { organization_id: null, is_sandbox: false, plan: 'base', subscription_status: null, stripe_subscription_id: null, stripe_addons_subscription_id: null }
+    const base = { organization_id: null, plan: 'base', subscription_status: null, stripe_subscription_id: null, stripe_addons_subscription_id: null }
     it.each([
         [{}, null],
         [{ subscription_status: 'canceled', stripe_subscription_id: 'sub' }, null],
@@ -235,7 +234,6 @@ describe('what can be attached', () => {
         [{ subscription_status: 'trialing', stripe_subscription_id: 'sub' }, 'subscription'],
         [{ subscription_status: 'past_due', stripe_subscription_id: 'sub' }, 'subscription'],
         [{ stripe_addons_subscription_id: 'sub' }, 'subscription'],
-        [{ is_sandbox: true, subscription_status: 'active' }, 'sandbox'],
         [{ plan: 'lifetime', subscription_status: 'active' }, 'lifetime'],
         [{ plan: 'lifetime_restricted', subscription_status: 'active' }, 'lifetime'],
         [{ organization_id: HAVRE }, 'inOrganization'],
@@ -293,7 +291,6 @@ describe('attaching a workspace', () => {
     })
 
     it.each([
-        ['sandbox', { is_sandbox: true }],
         ['lifetime', { plan: 'lifetime', subscription_status: 'active', stripe_subscription_id: null }],
         ['subscription', { subscription_status: 'trialing' }],
         ['inOrganization', { organization_id: HAVRE }],

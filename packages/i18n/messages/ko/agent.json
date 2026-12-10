@@ -105,8 +105,7 @@
             "monitoring": "모니터링",
             "logs": "로그",
             "settings": "일반",
-            "tools": "기능",
-            "setup": "설치"
+            "tools": "기능"
         }
     },
     "openChatsTabs": {
@@ -938,10 +937,6 @@
             "label": "로그",
             "description": "활동 및 실행 로그"
         },
-        "setup": {
-            "label": "설치",
-            "description": "누군가 처음 설치할 때 이 동료가 하는 일"
-        },
         "settings": {
             "label": "설정",
             "description": "이 동료 구성"
@@ -966,10 +961,6 @@
             "updatePaymentToResume": "결제 정보를 업데이트하면 {name}님이 멈춘 곳에서 그대로 이어가요.",
             "updatePayment": "결제 정보 업데이트",
             "subscribe": "구독하고 복원"
-        },
-        "sandboxArchived": {
-            "title": "{name}님이 샌드박스와 함께 보관됐어요",
-            "requestReactivation": "보드에서 재활성화를 요청하면 {name}님이 멈춘 곳에서 그대로 이어가요."
         },
         "restoring": {
             "title": "{name}님이 돌아오는 중이에요",
@@ -1055,14 +1046,6 @@
     "agentPanelChat": {
         "notSetUp": "이 동료는 아직 설정되지 않았어요",
         "setUp": "설정하기"
-    },
-    "agentPanelSetup": {
-        "unreachable": "이 동료의 엔진에 연결할 수 없어요.",
-        "saveFailed": "저장하지 못했어요",
-        "intro": "이 동료의 복사본은 인증 정보도, 연결된 것도 없이 다른 사람 계정에 도착해요. 이 지침은 그 사람이 처음 열 때 동료가 스스로 실행하는 내용이에요.",
-        "saved": "저장됨",
-        "saving": "저장 중...",
-        "save": "저장"
     },
     "agentPanelSettings": {
         "unreachable": "이 동료의 엔진에 연결할 수 없어요.",

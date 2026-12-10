@@ -1,7 +1,6 @@
 {
     "loading": "読み込み中...",
     "signIn": "サインイン",
-    "purchaseCancelled": "購入をキャンセルしました",
     "help": {
         "label": "ヘルプ",
         "contactSupport": "サポートに問い合わせる"
@@ -54,23 +53,11 @@
         "updatePayment": "支払い情報を更新",
         "subscribe": "登録して復元"
     },
-    "sandboxArchived": {
-        "title": "30日間使用されなかったため、サンドボックスをアーカイブしました。",
-        "requested": "再開をリクエストしました。",
-        "declined": "再開のリクエストは承認されませんでした。",
-        "declinedHint": "誤りだと思われる場合はお問い合わせください。",
-        "savedUntil": "コワーカーとそのデータは{date}まで保存されます。",
-        "expired": "保存データの期限が切れたため、再開すると空のサンドボックスから始まります。",
-        "requestedReason": "リクエストを確認しています",
-        "request": "再開をリクエスト"
-    },
     "restoring": {
         "title": "ワークスペースを復元しています…",
-        "waitingApproved": "再開が承認されました。順番は最優先です。",
         "waitingPaid": "お支払いを確認しました。順番は最優先です。",
         "waitingHint": "数分以内に自動で復帰します。",
         "failed": "復元には当社での確認が必要です。",
-        "failedApproved": "通知を受け、サンドボックスを手動で復旧しています。",
         "failedPaid": "お支払いを確認しました。通知を受け、ワークスペースを手動で復旧しています。",
         "steps": {
             "machine": "マシンを割り当てました",
@@ -83,7 +70,6 @@
         "defaultName": "ワークスペース",
         "rename": "ワークスペース名を変更",
         "summary": {
-            "sandbox": "エキスパート用サンドボックス",
             "seats": "{count, plural, other {#席}}",
             "unlimitedSeats": "席数無制限",
             "limits": "コワーカー{agents}人 · {seats}",
@@ -113,13 +99,6 @@
         "inviteFriends": "友達を招待",
         "freeMonth": "1か月無料",
         "newWorkspace": "新しいワークスペース",
-        "templates": "テンプレート",
-        "myTemplates": "マイテンプレート",
-        "newTemplate": "新しいテンプレート",
-        "expert": "エキスパート",
-        "sandbox": "サンドボックス",
-        "preparingSandbox": "サンドボックスを準備中…",
-        "publicProfile": "公開プロフィール",
         "admin": "管理",
         "adminPanel": "管理パネル",
         "account": "アカウント",

@@ -1,7 +1,6 @@
 {
     "loading": "Yükleniyor...",
     "signIn": "Oturum aç",
-    "purchaseCancelled": "Satın alma iptal edildi",
     "help": {
         "label": "Yardım",
         "contactSupport": "Destekle iletişime geç"
@@ -54,23 +53,11 @@
         "updatePayment": "Ödemeyi güncelle",
         "subscribe": "Geri yüklemek için abone olun"
     },
-    "sandboxArchived": {
-        "title": "Sandbox, 30 gün kullanılmadığı için arşivlendi.",
-        "requested": "Yeniden etkinleştirme istendi.",
-        "declined": "Yeniden etkinleştirme reddedildi.",
-        "declinedHint": "Bunun bir hata olduğunu düşünüyorsanız bizimle iletişime geçin.",
-        "savedUntil": "Coworker'larınız ve verileri şu tarihe kadar kayıtlı: {date}.",
-        "expired": "Kayıtlı verilerinin süresi doldu, yeniden etkinleştirme boş bir sandbox ile başlar.",
-        "requestedReason": "İsteğinizi inceliyoruz",
-        "request": "Yeniden etkinleştirme iste"
-    },
     "restoring": {
         "title": "Çalışma alanınız geri yükleniyor…",
-        "waitingApproved": "Yeniden etkinleştirme onaylandı, sıradaki ilk sizsiniz.",
         "waitingPaid": "Ödeme alındı, sıradaki ilk sizsiniz.",
         "waitingHint": "Birkaç dakika içinde kendiliğinden geri gelir.",
         "failed": "Geri yüklemenizin bizim tarafımızda kontrol edilmesi gerekiyor.",
-        "failedApproved": "Uyarı aldık, sandbox'ınızı elle geri getiriyoruz.",
         "failedPaid": "Ödeme alındı. Uyarı aldık, çalışma alanınızı elle geri getiriyoruz.",
         "steps": {
             "machine": "Makine atandı",
@@ -83,7 +70,6 @@
         "defaultName": "Çalışma alanı",
         "rename": "Çalışma alanını yeniden adlandır",
         "summary": {
-            "sandbox": "Uzman sandbox'ı",
             "seats": "{count, plural, one {# kullanıcı} other {# kullanıcı}}",
             "unlimitedSeats": "sınırsız kullanıcı",
             "limits": "{agents} coworker · {seats}",
@@ -110,13 +96,6 @@
         "computers": "Bilgisayarlar",
         "servers": "Sunucular",
         "newWorkspace": "Yeni çalışma alanı",
-        "templates": "Şablonlar",
-        "myTemplates": "Şablonlarım",
-        "newTemplate": "Yeni şablon",
-        "expert": "Uzman",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Sandbox hazırlanıyor…",
-        "publicProfile": "Herkese açık profil",
         "admin": "Yönetici",
         "adminPanel": "Yönetim paneli",
         "account": "Hesap",

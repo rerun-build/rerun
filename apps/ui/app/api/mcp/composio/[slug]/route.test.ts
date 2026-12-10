@@ -77,7 +77,7 @@ describe('POST /api/mcp/composio/[slug]', () => {
         vi.spyOn(console, 'warn').mockImplementation(() => {})
         db = fakeSupabase(resolve)
         withServiceRole(db)
-        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID, isSandbox: false } : null))
+        vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === BOX_KEY ? { workspaceId: WORKSPACE_ID } : null))
         vi.mocked(loadManifest).mockResolvedValue(manifest)
         vi.mocked(executeTool).mockResolvedValue({ successful: true, data: { id: 'msg-1' }, error: null })
     })
@@ -485,7 +485,7 @@ describe('POST /api/mcp/composio/[slug]', () => {
             expect(upsertRegistryEntry).not.toHaveBeenCalled()
         })
 
-        it('tells the admins only once, and never from a sandbox nor when the box kept the entry signed in', async () => {
+        it('tells the admins only once, and never when the box kept the entry signed in', async () => {
             vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: 'No connected account found' })
             vi.mocked(getVaultItem).mockResolvedValue(entry({ status: 'needs_auth' }) as never)
             await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())
@@ -494,11 +494,6 @@ describe('POST /api/mcp/composio/[slug]', () => {
             vi.mocked(getVaultItem).mockResolvedValue(entry() as never)
             vi.mocked(patchVaultItem).mockRejectedValueOnce(new Error('box unreachable'))
             await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())
-            expect(alertLostVaultEntry).not.toHaveBeenCalled()
-
-            vi.mocked(authenticateEngineToken).mockResolvedValue({ workspaceId: WORKSPACE_ID, isSandbox: true })
-            await POST(request(toolCall('GMAIL_SEND_EMAIL'), { 'x-rerun-vault-item': 'item-1' }), context())
-            expect(patchVaultItem).toHaveBeenLastCalledWith(expect.anything(), 'item-1', { status: 'needs_auth' })
             expect(alertLostVaultEntry).not.toHaveBeenCalled()
         })
     })

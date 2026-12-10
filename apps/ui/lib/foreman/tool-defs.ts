@@ -232,7 +232,6 @@ const AGENT_TAB_HINTS: Record<AgentFocusTab, string> = {
     tools: 'the tools it is allowed to use',
     monitoring: 'its usage and cost',
     logs: 'its run history',
-    setup: 'its install script, only for a template author',
     settings: 'its name, model and SOUL',
 }
 
@@ -418,7 +417,7 @@ export const FOREMAN_CLIENT_TOOL_DEFS = [
     {
         name: 'open_template_card',
         description:
-            'Open the full card of a template in front of the user, with its coworkers, its apps and its install button. Use it for a template you cannot install yourself: a paid one, which install_template refuses on purpose, or one the user asked to read in detail before deciding.',
+            'Open the full card of a template in front of the user, with its coworkers, its apps and its install button. Use it for a template the user wants to read in detail before deciding.',
         inputSchema: {
             type: 'object',
             properties: { slug: { type: 'string', description: 'Slug of the template to open.' } },

@@ -1,7 +1,6 @@
 {
     "loading": "載入中...",
     "signIn": "登入",
-    "purchaseCancelled": "已取消購買",
     "help": {
         "label": "說明",
         "contactSupport": "聯絡客服"
@@ -54,23 +53,11 @@
         "updatePayment": "更新付款方式",
         "subscribe": "訂閱以恢復"
     },
-    "sandboxArchived": {
-        "title": "沙盒閒置 30 天後已封存。",
-        "requested": "已申請重新啟用。",
-        "declined": "重新啟用的申請未獲核准。",
-        "declinedHint": "如果您認為這是誤判，請與我們聯絡。",
-        "savedUntil": "您的同事及其資料會保留到 {date}。",
-        "expired": "保留的資料已過期，重新啟用後會是一個空的沙盒。",
-        "requestedReason": "我們正在審核您的申請",
-        "request": "申請重新啟用"
-    },
     "restoring": {
         "title": "正在還原您的工作區…",
-        "waitingApproved": "重新啟用已核准，您排在第一位。",
         "waitingPaid": "已收到付款，您排在第一位。",
         "waitingHint": "幾分鐘內就會自動恢復。",
         "failed": "您的還原需要我們這邊檢查一下。",
-        "failedApproved": "我們已收到通知，正在手動恢復您的沙盒。",
         "failedPaid": "已收到付款。我們已收到通知，正在手動恢復您的工作區。",
         "steps": {
             "machine": "已分配機器",
@@ -83,7 +70,6 @@
         "defaultName": "工作區",
         "rename": "重新命名工作區",
         "summary": {
-            "sandbox": "專家沙盒",
             "seats": "{count, plural, other {# 個席次}}",
             "unlimitedSeats": "不限席次",
             "limits": "{agents} 位同事 · {seats}",
@@ -112,13 +98,6 @@
         "inviteFriends": "邀請朋友",
         "freeMonth": "免費一個月",
         "newWorkspace": "新增工作區",
-        "templates": "範本",
-        "myTemplates": "我的範本",
-        "newTemplate": "新增範本",
-        "expert": "專家",
-        "sandbox": "沙盒",
-        "preparingSandbox": "正在準備沙盒…",
-        "publicProfile": "公開個人檔案",
         "admin": "管理",
         "adminPanel": "管理後台",
         "account": "帳號",

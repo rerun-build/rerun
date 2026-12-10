@@ -105,8 +105,7 @@
             "monitoring": "Monitorizare",
             "logs": "Jurnale",
             "settings": "General",
-            "tools": "Capabilități",
-            "setup": "Instalare"
+            "tools": "Capabilități"
         }
     },
     "openChatsTabs": {
@@ -938,10 +937,6 @@
             "label": "Jurnale",
             "description": "Jurnale de activitate și de rulare"
         },
-        "setup": {
-            "label": "Instalare",
-            "description": "Ce face acest coworker prima dată când cineva îl instalează"
-        },
         "settings": {
             "label": "Setări",
             "description": "Configurați acest coworker"
@@ -966,10 +961,6 @@
             "updatePaymentToResume": "Actualizați metoda de plată, iar {name} continuă exact de unde a rămas.",
             "updatePayment": "Actualizați plata",
             "subscribe": "Abonați-vă pentru restaurare"
-        },
-        "sandboxArchived": {
-            "title": "{name} este arhivat împreună cu mediul de test",
-            "requestReactivation": "Cereți reactivarea din panou, iar {name} continuă exact de unde a rămas."
         },
         "restoring": {
             "title": "{name} revine",
@@ -1055,14 +1046,6 @@
     "agentPanelChat": {
         "notSetUp": "Acest coworker nu a fost încă configurat",
         "setUp": "Configurați-l"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Motorul acestui coworker nu a putut fi contactat.",
-        "saveFailed": "Salvarea a eșuat",
-        "intro": "O copie a acestui coworker ajunge în contul altcuiva fără date de acces și fără nimic conectat. Aceste instrucțiuni sunt ce rulează, singur, prima dată când persoana îl deschide.",
-        "saved": "Salvat",
-        "saving": "Se salvează...",
-        "save": "Salvați"
     },
     "agentPanelSettings": {
         "unreachable": "Motorul acestui coworker nu a putut fi contactat.",

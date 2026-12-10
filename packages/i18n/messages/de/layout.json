@@ -1,7 +1,6 @@
 {
     "loading": "Wird geladen...",
     "signIn": "Anmelden",
-    "purchaseCancelled": "Kauf abgebrochen",
     "help": {
         "label": "Hilfe",
         "contactSupport": "Support kontaktieren"
@@ -54,23 +53,11 @@
         "updatePayment": "Zahlung aktualisieren",
         "subscribe": "Abo abschließen"
     },
-    "sandboxArchived": {
-        "title": "Sandbox nach 30 Tagen ohne Nutzung archiviert.",
-        "requested": "Reaktivierung angefragt.",
-        "declined": "Reaktivierung abgelehnt.",
-        "declinedHint": "Melde dich bei uns, wenn du das für einen Fehler hältst.",
-        "savedUntil": "Deine Coworker und ihre Daten sind bis {date} gespeichert.",
-        "expired": "Die gespeicherten Daten sind abgelaufen, eine Reaktivierung startet mit einer leeren Sandbox.",
-        "requestedReason": "Wir prüfen deine Anfrage",
-        "request": "Reaktivierung anfragen"
-    },
     "restoring": {
         "title": "Workspace wird wiederhergestellt…",
-        "waitingApproved": "Reaktivierung genehmigt, du bist als Nächstes dran.",
         "waitingPaid": "Zahlung erhalten, du bist als Nächstes dran.",
         "waitingHint": "Er kommt in wenigen Minuten von selbst zurück.",
         "failed": "Deine Wiederherstellung muss von uns geprüft werden.",
-        "failedApproved": "Wir wurden benachrichtigt und holen deine Sandbox manuell zurück.",
         "failedPaid": "Zahlung erhalten. Wir wurden benachrichtigt und holen deinen Workspace manuell zurück.",
         "steps": {
             "machine": "Maschine zugewiesen",
@@ -83,7 +70,6 @@
         "defaultName": "Workspace",
         "rename": "Workspace umbenennen",
         "summary": {
-            "sandbox": "Experten-Sandbox",
             "seats": "{count, plural, one {# Platz} other {# Plätze}}",
             "unlimitedSeats": "unbegrenzte Plätze",
             "limits": "{agents} Coworker · {seats}",
@@ -110,13 +96,6 @@
         "computers": "Computer",
         "servers": "Server",
         "newWorkspace": "Neuer Workspace",
-        "templates": "Vorlagen",
-        "myTemplates": "Meine Vorlagen",
-        "newTemplate": "Neue Vorlage",
-        "expert": "Experte",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Sandbox wird vorbereitet…",
-        "publicProfile": "Öffentliches Profil",
         "admin": "Admin",
         "adminPanel": "Admin-Bereich",
         "account": "Konto",

@@ -39,11 +39,11 @@ export async function foremanNameOf(workspaceId: number): Promise<string> {
 
 // Opens the thread waiting to be read, and tells its reader's phone, unless they muted the Chief of
 // Staff or asked for nothing at all. Never thrown, like everything the engine's webhook does.
-export async function openCheckinThread(workspaceId: number, payload: NotificationPayload, { push }: { push: boolean }): Promise<void> {
+export async function openCheckinThread(workspaceId: number, payload: NotificationPayload): Promise<void> {
     if (!payload.sessionId) return
     const reader = await checkinReaderOf(workspaceId, payload.metadata).catch(() => null)
     const thread = await openForemanRoutineThread(workspaceId, payload.sessionId, payload.title ?? FOREMAN_DISPLAY_NAME, { userId: reader, status: 'awaiting_ack' })
-    if (!thread || !push) return
+    if (!thread) return
     try {
         const supabase = createServiceRoleClient()
         const members = await readMembersNotificationPrefs(supabase, workspaceId, [thread.userId])

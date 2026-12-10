@@ -28,7 +28,7 @@ type ToolOutput = { ok: true; note?: string } | { ok: false; error: string }
 // `vaultOpen`: the workspace menu opens the Vault only on an active plan or trial.
 // `managed`: an organization runs the workspace and handles its plan.
 // `features`: what that organization leaves its client, all of it when left out.
-export type ForemanClientGates = { apiEntitled: boolean; isSandbox: boolean; isAdmin: boolean; vaultOpen: boolean; managed?: boolean; features?: WorkspaceFeatures }
+export type ForemanClientGates = { apiEntitled: boolean; isAdmin: boolean; vaultOpen: boolean; managed?: boolean; features?: WorkspaceFeatures }
 
 const PANEL_FEATURES: Partial<Record<SettingsPanel, WorkspaceFeature>> = {
     billing: 'billing',
@@ -96,9 +96,6 @@ export function runForemanClientTool(name: ForemanClientToolName, input: unknown
             }
             if (panel === 'api_keys' && !gates.apiEntitled) {
                 return { ok: false, error: 'API keys and the MCP client need an active subscription, and this workspace has none. Say so, and offer to open the billing panel instead.' }
-            }
-            if (gates.isSandbox && (panel === 'workspace' || panel === 'members' || panel === 'billing')) {
-                return { ok: false, error: 'This is the expert sandbox: it has no settings, no members and no billing of its own. Those belong to the real workspace.' }
             }
             switch (panel) {
                 case 'workspace':

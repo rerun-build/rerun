@@ -1,7 +1,6 @@
 {
     "loading": "Đang tải...",
     "signIn": "Đăng nhập",
-    "purchaseCancelled": "Đã hủy giao dịch mua",
     "help": {
         "label": "Trợ giúp",
         "contactSupport": "Liên hệ hỗ trợ"
@@ -54,23 +53,11 @@
         "updatePayment": "Cập nhật thanh toán",
         "subscribe": "Đăng ký để khôi phục"
     },
-    "sandboxArchived": {
-        "title": "Sandbox đã được lưu trữ sau 30 ngày không dùng.",
-        "requested": "Đã yêu cầu kích hoạt lại.",
-        "declined": "Yêu cầu kích hoạt lại bị từ chối.",
-        "declinedHint": "Hãy liên hệ chúng tôi nếu bạn cho rằng đây là nhầm lẫn.",
-        "savedUntil": "Các coworker và dữ liệu của bạn được lưu đến {date}.",
-        "expired": "Dữ liệu đã lưu đã hết hạn, việc kích hoạt lại sẽ bắt đầu từ một sandbox trống.",
-        "requestedReason": "Chúng tôi đang xem xét yêu cầu của bạn",
-        "request": "Yêu cầu kích hoạt lại"
-    },
     "restoring": {
         "title": "Đang khôi phục workspace của bạn…",
-        "waitingApproved": "Đã duyệt kích hoạt lại, bạn đang đứng đầu hàng chờ.",
         "waitingPaid": "Đã nhận thanh toán, bạn đang đứng đầu hàng chờ.",
         "waitingHint": "Nó sẽ tự quay lại trong vài phút.",
         "failed": "Việc khôi phục của bạn cần chúng tôi kiểm tra.",
-        "failedApproved": "Chúng tôi đã được báo và đang khôi phục sandbox của bạn thủ công.",
         "failedPaid": "Đã nhận thanh toán. Chúng tôi đã được báo và đang khôi phục workspace của bạn thủ công.",
         "steps": {
             "machine": "Đã gán máy",
@@ -83,7 +70,6 @@
         "defaultName": "Workspace",
         "rename": "Đổi tên workspace",
         "summary": {
-            "sandbox": "Sandbox chuyên gia",
             "seats": "{count, plural, other {# chỗ}}",
             "unlimitedSeats": "không giới hạn chỗ",
             "limits": "{agents} coworker · {seats}",
@@ -113,13 +99,6 @@
         "inviteFriends": "Mời bạn bè",
         "freeMonth": "Tháng miễn phí",
         "newWorkspace": "Workspace mới",
-        "templates": "Mẫu",
-        "myTemplates": "Mẫu của tôi",
-        "newTemplate": "Mẫu mới",
-        "expert": "Chuyên gia",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Đang chuẩn bị sandbox…",
-        "publicProfile": "Hồ sơ công khai",
         "admin": "Quản trị",
         "adminPanel": "Bảng quản trị",
         "account": "Tài khoản",

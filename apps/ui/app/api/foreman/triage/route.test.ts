@@ -16,7 +16,7 @@ const request = (body: unknown, token: string | null = 'engine-key') => new Requ
 beforeEach(() => {
     vi.clearAllMocks()
     workspaceId++
-    vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId, isSandbox: false } : null))
+    vi.mocked(authenticateEngineToken).mockImplementation(async token => (token === 'engine-key' ? { workspaceId } : null))
     vi.mocked(triageCheckin).mockResolvedValue({ checkin: true, probability: 0.74 })
 })
 

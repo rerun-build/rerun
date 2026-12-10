@@ -35,7 +35,7 @@ export function readMe(ctx: WorkspaceContext, locale: string | null = null): Me 
             name: ctx.workspace.name,
             iconUrl: ctx.workspace.icon_url,
             plan: ctx.workspace.plan,
-            subscribed: ctx.workspace.is_sandbox || isSubscriptionEntitled(ctx.workspace.subscription_status),
+            subscribed: isSubscriptionEntitled(ctx.workspace.subscription_status),
             role: ctx.role,
             boxScope: ctx.boxScope,
         },

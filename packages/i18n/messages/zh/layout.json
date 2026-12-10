@@ -1,7 +1,6 @@
 {
     "loading": "加载中...",
     "signIn": "登录",
-    "purchaseCancelled": "购买已取消",
     "help": {
         "label": "帮助",
         "contactSupport": "联系支持"
@@ -54,23 +53,11 @@
         "updatePayment": "更新付款方式",
         "subscribe": "订阅以恢复"
     },
-    "sandboxArchived": {
-        "title": "沙盒闲置 30 天后已归档。",
-        "requested": "已申请重新激活。",
-        "declined": "重新激活被拒绝。",
-        "declinedHint": "如果您认为这是误判，请联系我们。",
-        "savedUntil": "您的同事及其数据将保存至 {date}。",
-        "expired": "已保存的数据已过期，重新激活将从空沙盒开始。",
-        "requestedReason": "我们正在审核您的申请",
-        "request": "申请重新激活"
-    },
     "restoring": {
         "title": "正在恢复您的工作区…",
-        "waitingApproved": "重新激活已获批准，您排在第一位。",
         "waitingPaid": "已收到付款，您排在第一位。",
         "waitingHint": "几分钟内会自动恢复。",
         "failed": "您的恢复需要我们这边检查一下。",
-        "failedApproved": "我们已收到提醒，正在手动恢复您的沙盒。",
         "failedPaid": "已收到付款。我们已收到提醒，正在手动恢复您的工作区。",
         "steps": {
             "machine": "已分配机器",
@@ -83,7 +70,6 @@
         "defaultName": "工作区",
         "rename": "重命名工作区",
         "summary": {
-            "sandbox": "专家沙盒",
             "seats": "{count, plural, other {# 个席位}}",
             "unlimitedSeats": "不限席位",
             "limits": "{agents} 位同事 · {seats}",
@@ -112,13 +98,6 @@
         "inviteFriends": "邀请好友",
         "freeMonth": "免费一个月",
         "newWorkspace": "新建工作区",
-        "templates": "模板",
-        "myTemplates": "我的模板",
-        "newTemplate": "新建模板",
-        "expert": "专家",
-        "sandbox": "沙盒",
-        "preparingSandbox": "正在准备沙盒…",
-        "publicProfile": "公开主页",
         "admin": "管理",
         "adminPanel": "管理后台",
         "account": "账号",

@@ -13,7 +13,7 @@ describe('startCardlessTrial', () => {
     const ids = Array.from({ length: 200 }, (_, i) => i + 1)
     const cardlessId = ids.find(id => trialArm(id) === 'cardless')!
     const cardId = ids.find(id => trialArm(id) === 'card')!
-    const freshWorkspace = { id: cardlessId, name: 'Acme', trial_ends_at: null, subscription_status: null, is_sandbox: false, stripe_customer_id: 'cus_1', stripe_subscription_id: null, current_period_end: null, rerun_budget_micros: 0 }
+    const freshWorkspace = { id: cardlessId, name: 'Acme', trial_ends_at: null, subscription_status: null, stripe_customer_id: 'cus_1', stripe_subscription_id: null, current_period_end: null, rerun_budget_micros: 0 }
 
     beforeEach(() => {
         m.requireWorkspaceId.mockResolvedValue(cardlessId)
@@ -25,12 +25,6 @@ describe('startCardlessTrial', () => {
         m.getServerSession.mockResolvedValue({ session: { email: null, is_anonymous: true } })
         await expect(startCardlessTrial()).resolves.toBe(false)
         expect(m.requireWorkspaceId).not.toHaveBeenCalled()
-    })
-
-    it('refuses a sandbox', async () => {
-        useDb({ row: { ...freshWorkspace, is_sandbox: true } })
-        await expect(startCardlessTrial()).resolves.toBe(false)
-        expect(stripe.subscriptions.create).not.toHaveBeenCalled()
     })
 
     it('answers true without a second subscription when the workspace is already entitled', async () => {

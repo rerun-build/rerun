@@ -1,7 +1,6 @@
 {
     "loading": "불러오는 중…",
     "signIn": "로그인",
-    "purchaseCancelled": "구매가 취소되었어요",
     "help": {
         "label": "도움말",
         "contactSupport": "고객 지원 문의"
@@ -54,23 +53,11 @@
         "updatePayment": "결제 정보 업데이트",
         "subscribe": "구독하고 복원"
     },
-    "sandboxArchived": {
-        "title": "30일 동안 사용하지 않아 샌드박스가 보관되었어요.",
-        "requested": "재활성화를 요청했어요.",
-        "declined": "재활성화가 거절되었어요.",
-        "declinedHint": "잘못된 것 같다면 문의해 주세요.",
-        "savedUntil": "동료와 데이터는 {date}까지 저장돼요.",
-        "expired": "저장된 데이터가 만료되어, 재활성화하면 빈 샌드박스에서 시작해요.",
-        "requestedReason": "요청을 검토하고 있어요",
-        "request": "재활성화 요청"
-    },
     "restoring": {
         "title": "워크스페이스를 복원하는 중…",
-        "waitingApproved": "재활성화가 승인되었어요. 대기 순서 1번이에요.",
         "waitingPaid": "결제를 받았어요. 대기 순서 1번이에요.",
         "waitingHint": "몇 분 안에 자동으로 돌아와요.",
         "failed": "복원을 저희 쪽에서 확인해야 해요.",
-        "failedApproved": "알림을 받았고, 샌드박스를 직접 복구하고 있어요.",
         "failedPaid": "결제를 받았어요. 알림을 받았고, 워크스페이스를 직접 복구하고 있어요.",
         "steps": {
             "machine": "머신 할당됨",
@@ -83,7 +70,6 @@
         "defaultName": "워크스페이스",
         "rename": "워크스페이스 이름 바꾸기",
         "summary": {
-            "sandbox": "전문가 샌드박스",
             "seats": "{count, plural, other {좌석 #개}}",
             "unlimitedSeats": "좌석 무제한",
             "limits": "동료 {agents}명 · {seats}",
@@ -112,13 +98,6 @@
         "inviteFriends": "친구 초대",
         "freeMonth": "무료 1개월",
         "newWorkspace": "새 워크스페이스",
-        "templates": "템플릿",
-        "myTemplates": "내 템플릿",
-        "newTemplate": "새 템플릿",
-        "expert": "전문가",
-        "sandbox": "샌드박스",
-        "preparingSandbox": "샌드박스 준비 중…",
-        "publicProfile": "공개 프로필",
         "admin": "관리자",
         "adminPanel": "관리자 패널",
         "account": "계정",

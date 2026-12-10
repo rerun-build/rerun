@@ -13,7 +13,7 @@ import { useResolvedIsMobile } from '@rerun/ui/primitives'
 import { ForemanDock } from '@/components/foreman/ForemanDock'
 import { useForemanSurfaceOnFirstBox } from '@/components/foreman/useForemanSurfaceOnFirstBox'
 import { PhoneVerificationDialog } from '@rerun/cloud/phone.client'
-import { PostPaymentDialog, TemplatePurchaseSuccessDialog } from '@rerun/cloud/billing.client'
+import { PostPaymentDialog } from '@rerun/cloud/billing.client'
 import { AgentShareDeepLinkDialog } from '@/components/dialogs/AgentShareDeepLinkDialog'
 import { TemplateDeepLinkDialog } from '@/components/dialogs/TemplateDeepLinkDialog'
 import { useAgentLinks } from '@/components/layout/home/useAgentLinks'
@@ -29,7 +29,6 @@ import { ChangelogDialog } from '@/components/changelog/ChangelogDialog'
 import { ControlCenter } from '@/components/control-center/ControlCenter'
 import { CoworkerDockPublisher } from '@/components/desktop-shell/CoworkerDockPublisher'
 import { useChangelogFeed } from '@/components/changelog/useChangelogFeed'
-import { useEnsureSandboxSpace } from '@/lib/sandbox/useEnsureSandboxSpace'
 import { useAgentHealthSync } from '@/hooks/useAgentHealthSync'
 import { useAgentSchedulesSync } from '@/hooks/useAgentSchedulesSync'
 import { useCoworkerPreviewsSync } from '@/hooks/useCoworkerPreviewsSync'
@@ -76,7 +75,6 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     const phoneWallOpen = phoneStep === 'pending'
     const templateLinkSlug = useTemplateFlowStore(s => s.linkSlug)
     const shareLinkToken = useAgentShareStore(s => s.token)
-    const purchase = useTemplateFlowStore(s => s.purchase)
     const hydrated = useBoardStore(s => s.hydrated)
     const hydrate = useBoardStore(s => s.hydrate)
     const { view } = useWorkspaceView()
@@ -139,12 +137,11 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     // template or share deep link): its thumbnail does not arrive on top. It tells about Rerun: an
     // organization has none.
     const whiteLabel = isWhiteLabel(useBrand())
-    const changelogReady = !whiteLabel && hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken && !purchase
+    const changelogReady = !whiteLabel && hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken
     useChangelogFeed(user?.id, changelogReady)
     // The Rewind waits for the same moment, and tells an organization's workspace its year too.
-    useRewindLauncher(workspace?.id, hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken && !purchase)
+    useRewindLauncher(workspace?.id, hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken)
 
-    useEnsureSandboxSpace()
     useAgentHealthSync(hydrated ? workspace?.id : undefined)
     useAgentSchedulesSync(hydrated ? workspace?.id : undefined)
     useAgentsRealtime(hydrated ? workspace?.id : undefined)
@@ -198,7 +195,6 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                 empty. It falls by itself on the next load where a machine is available. */}
             <EngineWaitlistDialog open={foremanWaitlisted} />
             <PostPaymentDialog open={postPaymentOpen} onOpenChange={setPostPaymentOpen} />
-            {purchase && <TemplatePurchaseSuccessDialog slug={purchase.slug} sessionId={purchase.sessionId} onOpenChange={open => !open && useTemplateFlowStore.getState().closePurchase()} />}
             {templateLinkSlug && <TemplateDeepLinkDialog slug={templateLinkSlug} />}
             {shareLinkToken && <AgentShareDeepLinkDialog token={shareLinkToken} />}
             <ChangelogDialog />

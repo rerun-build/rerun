@@ -68,7 +68,7 @@ export async function installTemplate(supabase: SupabaseClient<Database>, slug: 
     for (const [index, archive] of archives.entries()) {
         try {
             const blob = await downloadPrivateFile(supabase, AGENT_ARCHIVE_BUCKET, archive.path)
-            // The template id rides along so a revoked purchase can name the agents it installed.
+            // The template id rides along so the agents a template installed can be named later.
             const { agent, imported: result } = await importAgent({
                 archive: blob,
                 name: names[index],

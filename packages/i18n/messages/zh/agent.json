@@ -105,8 +105,7 @@
             "monitoring": "监控",
             "logs": "日志",
             "settings": "常规",
-            "tools": "能力",
-            "setup": "安装"
+            "tools": "能力"
         }
     },
     "openChatsTabs": {
@@ -938,10 +937,6 @@
             "label": "日志",
             "description": "活动和运行日志"
         },
-        "setup": {
-            "label": "安装",
-            "description": "有人首次安装此同事时它要做的事"
-        },
         "settings": {
             "label": "设置",
             "description": "配置此同事"
@@ -966,10 +961,6 @@
             "updatePaymentToResume": "更新付款方式后，{name} 会从中断的地方继续。",
             "updatePayment": "更新付款方式",
             "subscribe": "订阅以恢复"
-        },
-        "sandboxArchived": {
-            "title": "{name} 已随您的沙盒归档",
-            "requestReactivation": "在看板上申请重新激活，{name} 会从中断的地方继续。"
         },
         "restoring": {
             "title": "{name} 正在恢复",
@@ -1055,14 +1046,6 @@
     "agentPanelChat": {
         "notSetUp": "此同事尚未设置",
         "setUp": "立即设置"
-    },
-    "agentPanelSetup": {
-        "unreachable": "无法连接此同事的引擎。",
-        "saveFailed": "保存失败",
-        "intro": "此同事的副本到达他人账号时没有任何凭据，也没有连接任何内容。对方首次打开时，它会自行执行这些说明。",
-        "saved": "已保存",
-        "saving": "正在保存...",
-        "save": "保存"
     },
     "agentPanelSettings": {
         "unreachable": "无法连接此同事的引擎。",

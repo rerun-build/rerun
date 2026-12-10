@@ -71,7 +71,7 @@ describe('recordNotification for the Chief of Staff', () => {
         mocks.selectMaybeSingle.mockReset()
         mocks.openForemanRoutineThread.mockReset()
         mocks.openCheckinThread.mockReset()
-        mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7, isSandbox: false })
+        mocks.authenticateEngineToken.mockResolvedValue({ workspaceId: 7 })
         mocks.selectMaybeSingle.mockResolvedValue({ data: foremanRow, error: null })
         mocks.ensureForemanAgentRow.mockReset().mockResolvedValue('agent-cos')
     })
@@ -89,10 +89,10 @@ describe('recordNotification for the Chief of Staff', () => {
         expect(mocks.openForemanRoutineThread).toHaveBeenCalledWith(7, 'engine-3', 'from scout: the figures', { userId: 'ana', status: 'working' }, 'agent')
     })
 
-    it('opens a check-in that decided to speak as a thread waiting to be read, pushed outside a sandbox', async () => {
+    it('opens a check-in that decided to speak as a thread waiting to be read', async () => {
         const announced = { event: 'agent.session.created', kind: 'info', agentId: 'foreman', sessionId: 'engine-5', message: 'Your invoices coworker failed three nights in a row.', title: 'Invoices keep failing', source: 'schedule', metadata: { checkin: { reason: 'pulse' }, memberId: 'ana', aboutAgentIds: [] }, timestamp: '2026-11-19T09:00:00.000Z' }
         expect(await recordNotification('token', announced as never)).toEqual({ ok: true })
-        expect(mocks.openCheckinThread).toHaveBeenCalledWith(7, announced, { push: true })
+        expect(mocks.openCheckinThread).toHaveBeenCalledWith(7, announced)
         expect(mocks.openForemanRoutineThread).not.toHaveBeenCalled()
     })
 

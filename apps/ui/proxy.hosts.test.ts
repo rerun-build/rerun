@@ -44,7 +44,7 @@ describe('an organization’s address', () => {
         expect(response.headers.get('content-security-policy')).toBe("frame-ancestors 'self'")
     })
 
-    it.each(['/auth/callback', '/auth/desktop', '/i/abc', '/redeem', '/welcome', '/creator/join', '/render/lab', '/api/oauth/mobile/start', '/api/webhooks/linkup'])('has no %s', async path => {
+    it.each(['/auth/callback', '/auth/desktop', '/i/abc', '/redeem', '/welcome', '/render/lab', '/api/oauth/mobile/start', '/api/webhooks/linkup'])('has no %s', async path => {
         expect((await proxy(request('nordlys.rerun.work', path))).status).toBe(404)
         expect(mocks.updateSession).not.toHaveBeenCalled()
     })

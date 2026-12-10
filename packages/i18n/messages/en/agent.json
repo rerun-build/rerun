@@ -43,7 +43,6 @@
         "coworkerLook.stickerPicker.dropHint": "Under the area where a picture is dropped; {size} is a number of pixels, like 64.",
         "coworkerLook.stickerPicker.counts": "Footer of the sticker picker: how many icons and emoji it offers.",
         "coworkerLook.stickerPicker.remove": "Button that takes the sticker off the coworker's character.",
-        "agentPanelSetup.intro": "Shown to the author of a coworker template, above the install instructions.",
         "agentPanelSkills.appBadge": "Badge on a skill provided by a connected app.",
         "agentPanelSkills.newSkill": "Button that creates a new skill.",
         "agentPanelSkills.upload": "Button opening a menu to import skills from files.",
@@ -57,7 +56,6 @@
         "agentTabs.memories.label": "Tab of what the coworker has learned and remembers.",
         "agentTabs.scheduled.label": "Tab of recurring tasks the coworker runs on a schedule.",
         "agentTabs.services.label": "Tab of the third-party apps (Gmail, Slack...) connected to the coworker.",
-        "agentTabs.setup.label": "Tab where a template author writes what happens when someone installs the coworker.",
         "agentTabs.tools.label": "Tab of built-in abilities the user can switch on or off (web search, browser...).",
         "agentView.tabs.scheduled": "Tab listing the scheduled tasks (routines) of the coworker.",
         "agentView.tabs.settings": "Tab of the coworker settings screen holding the general settings (name, model...).",
@@ -216,8 +214,7 @@
             "monitoring": "Monitoring",
             "logs": "Logs",
             "settings": "General",
-            "tools": "Capabilities",
-            "setup": "Install"
+            "tools": "Capabilities"
         }
     },
     "openChatsTabs": {
@@ -1049,10 +1046,6 @@
             "label": "Logs",
             "description": "Activity and run logs"
         },
-        "setup": {
-            "label": "Install",
-            "description": "What this coworker does the first time someone installs it"
-        },
         "settings": {
             "label": "Settings",
             "description": "Configure this coworker"
@@ -1077,10 +1070,6 @@
             "updatePaymentToResume": "Update your payment and {name} picks up exactly where it stopped.",
             "updatePayment": "Update payment",
             "subscribe": "Subscribe to restore"
-        },
-        "sandboxArchived": {
-            "title": "{name} is archived with your sandbox",
-            "requestReactivation": "Request a reactivation from the board and {name} picks up exactly where it stopped."
         },
         "restoring": {
             "title": "{name} is on its way back",
@@ -1166,14 +1155,6 @@
     "agentPanelChat": {
         "notSetUp": "This coworker has not been set up yet",
         "setUp": "Set it up"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Could not reach the engine for this coworker.",
-        "saveFailed": "Failed to save",
-        "intro": "A copy of this agent arrives on someone else's account with no credentials and nothing connected. These instructions are what it runs, on its own, the first time they open it.",
-        "saved": "Saved",
-        "saving": "Saving...",
-        "save": "Save"
     },
     "agentPanelSettings": {
         "unreachable": "Could not reach the engine for this coworker.",

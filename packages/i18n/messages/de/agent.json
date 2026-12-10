@@ -105,8 +105,7 @@
             "monitoring": "Monitoring",
             "logs": "Logs",
             "settings": "Allgemein",
-            "tools": "Fähigkeiten",
-            "setup": "Installation"
+            "tools": "Fähigkeiten"
         }
     },
     "openChatsTabs": {
@@ -938,10 +937,6 @@
             "label": "Logs",
             "description": "Aktivitäts- und Ausführungslogs"
         },
-        "setup": {
-            "label": "Installation",
-            "description": "Was dieser Coworker tut, wenn ihn jemand zum ersten Mal installiert"
-        },
         "settings": {
             "label": "Einstellungen",
             "description": "Diesen Coworker konfigurieren"
@@ -966,10 +961,6 @@
             "updatePaymentToResume": "Aktualisiere deine Zahlungsdaten, und {name} macht genau dort weiter, wo er aufgehört hat.",
             "updatePayment": "Zahlung aktualisieren",
             "subscribe": "Abonnieren und wiederherstellen"
-        },
-        "sandboxArchived": {
-            "title": "{name} ist mit deiner Sandbox archiviert",
-            "requestReactivation": "Beantrage auf dem Board eine Reaktivierung, und {name} macht genau dort weiter, wo er aufgehört hat."
         },
         "restoring": {
             "title": "{name} ist auf dem Rückweg",
@@ -1055,14 +1046,6 @@
     "agentPanelChat": {
         "notSetUp": "Dieser Coworker ist noch nicht eingerichtet",
         "setUp": "Einrichten"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Die Engine dieses Coworkers war nicht erreichbar.",
-        "saveFailed": "Speichern fehlgeschlagen",
-        "intro": "Eine Kopie dieses Agenten kommt ohne Zugangsdaten und ohne Verbindungen in einem fremden Konto an. Diese Anleitung führt sie selbstständig aus, wenn sie zum ersten Mal geöffnet wird.",
-        "saved": "Gespeichert",
-        "saving": "Wird gespeichert...",
-        "save": "Speichern"
     },
     "agentPanelSettings": {
         "unreachable": "Die Engine dieses Coworkers war nicht erreichbar.",

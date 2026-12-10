@@ -259,8 +259,8 @@ type ImportAgentParams = {
     spaceId: string
     // Grid anchor chosen by the user while placing this agent, same contract as createAgent.
     position?: GridPosition
-    // The template this folder came from. It is what makes a revoked purchase actionable: without
-    // it there is no way to name the agents a template installed.
+    // The template this folder came from: without it there is no way to name the agents a template
+    // installed, which is how the library opens them instead of installing the template twice.
     templateId?: string
 }
 
@@ -379,8 +379,7 @@ export async function duplicateAgent(params: DuplicateAgentParams): Promise<Dupl
             engine_agent_id: copy.id,
             workspace_id: workspaceId,
             space_id: spaceId,
-            // Inherited on purpose: a copy of a purchased agent is still that template's, and a
-            // revoked purchase has to be able to name every agent it installed.
+            // Inherited on purpose: a copy of a template's agent is still that template's.
             template_id: source.template_id,
             col: cell ? cell.col : UNPLACED_COL,
             row: cell ? cell.row : UNPLACED_COL,

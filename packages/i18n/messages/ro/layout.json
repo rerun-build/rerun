@@ -1,7 +1,6 @@
 {
     "loading": "Se încarcă...",
     "signIn": "Conectați-vă",
-    "purchaseCancelled": "Achiziție anulată",
     "help": {
         "label": "Ajutor",
         "contactSupport": "Contactați asistența"
@@ -54,23 +53,11 @@
         "updatePayment": "Actualizați plata",
         "subscribe": "Abonați-vă pentru restaurare"
     },
-    "sandboxArchived": {
-        "title": "Sandbox arhivat după 30 de zile de nefolosire.",
-        "requested": "Reactivare solicitată.",
-        "declined": "Reactivare refuzată.",
-        "declinedHint": "Contactați-ne dacă credeți că este o greșeală.",
-        "savedUntil": "Coworkerii și datele lor sunt salvate până la {date}.",
-        "expired": "Datele salvate au expirat, o reactivare pornește de la un sandbox gol.",
-        "requestedReason": "Analizăm solicitarea dumneavoastră",
-        "request": "Solicitați reactivarea"
-    },
     "restoring": {
         "title": "Se restaurează spațiul de lucru…",
-        "waitingApproved": "Reactivare aprobată, sunteți primul la rând.",
         "waitingPaid": "Plată primită, sunteți primul la rând.",
         "waitingHint": "Revine singur în câteva minute.",
         "failed": "Restaurarea necesită o verificare din partea noastră.",
-        "failedApproved": "Am fost alertați și readucem sandboxul manual.",
         "failedPaid": "Plată primită. Am fost alertați și readucem spațiul de lucru manual.",
         "steps": {
             "machine": "Mașină alocată",
@@ -83,7 +70,6 @@
         "defaultName": "Spațiu de lucru",
         "rename": "Redenumește spațiul de lucru",
         "summary": {
-            "sandbox": "Sandbox de expert",
             "seats": "{count, plural, one {# loc} few {# locuri} other {# de locuri}}",
             "unlimitedSeats": "locuri nelimitate",
             "limits": "{agents} coworkeri · {seats}",
@@ -112,13 +98,6 @@
         "inviteFriends": "Invitați prieteni",
         "freeMonth": "O lună gratuită",
         "newWorkspace": "Spațiu de lucru nou",
-        "templates": "Șabloane",
-        "myTemplates": "Șabloanele mele",
-        "newTemplate": "Șablon nou",
-        "expert": "Expert",
-        "sandbox": "Sandbox",
-        "preparingSandbox": "Se pregătește sandboxul…",
-        "publicProfile": "Profil public",
         "admin": "Administrare",
         "adminPanel": "Panou de administrare",
         "account": "Cont",

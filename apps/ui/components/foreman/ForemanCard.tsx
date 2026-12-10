@@ -26,7 +26,7 @@ import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvi
 
 // The Chief of Staff installs nothing. Its runs are its members' own conversations: its activity shows
 // their sum, never the list.
-const WITHOUT_TABS: readonly AgentViewTab[] = ['setup', 'logs']
+const WITHOUT_TABS: readonly AgentViewTab[] = ['logs']
 
 // An engine from before `foreman.agent` refuses the Chief of Staff's activity and settings.
 const WITHOUT_AGENT_SCREENS: readonly CardDestination[] = ['monitoring', 'settings']

@@ -68,9 +68,9 @@ export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
     // A client tool that opens a locked panel has to know it is locked, and the session is a React
     // context. Kept in a ref rather than read in the closure below: the chat holds on to the options
     // it was given, and a workspace read there would be the one of the first render forever.
-    const gates = useRef<ForemanClientGates>({ apiEntitled: false, isSandbox: false, isAdmin: false, vaultOpen: false, features })
+    const gates = useRef<ForemanClientGates>({ apiEntitled: false, isAdmin: false, vaultOpen: false, features })
     useEffect(() => {
-        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isSandbox: !!workspace?.is_sandbox, isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features }
+        gates.current = { apiEntitled: !!workspace && isWorkspaceApiEntitled(workspace), isAdmin, vaultOpen: !!workspace && isSubscriptionEntitled(workspace.subscription_status), managed: isManagedWorkspace(workspace), features }
     }, [workspace, isAdmin, features])
 
     // The run the engine is streaming, so Stop can end it there and not only close the stream, and a

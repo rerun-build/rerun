@@ -105,8 +105,7 @@
             "monitoring": "Monitoramento",
             "logs": "Logs",
             "settings": "Geral",
-            "tools": "Capacidades",
-            "setup": "Instalação"
+            "tools": "Capacidades"
         }
     },
     "openChatsTabs": {
@@ -938,10 +937,6 @@
             "label": "Logs",
             "description": "Logs de atividade e de execução"
         },
-        "setup": {
-            "label": "Instalação",
-            "description": "O que este coworker faz na primeira vez que alguém o instala"
-        },
         "settings": {
             "label": "Configurações",
             "description": "Configure este coworker"
@@ -966,10 +961,6 @@
             "updatePaymentToResume": "Atualize seu pagamento e {name} continua exatamente de onde parou.",
             "updatePayment": "Atualizar pagamento",
             "subscribe": "Assinar para restaurar"
-        },
-        "sandboxArchived": {
-            "title": "{name} está arquivado junto com seu sandbox",
-            "requestReactivation": "Peça a reativação pelo quadro e {name} continua exatamente de onde parou."
         },
         "restoring": {
             "title": "{name} está voltando",
@@ -1055,14 +1046,6 @@
     "agentPanelChat": {
         "notSetUp": "Este coworker ainda não foi configurado",
         "setUp": "Configurar"
-    },
-    "agentPanelSetup": {
-        "unreachable": "Não foi possível acessar o engine deste coworker.",
-        "saveFailed": "Falha ao salvar",
-        "intro": "Uma cópia deste agente chega na conta de outra pessoa sem credenciais e sem nada conectado. Estas instruções são o que ele executa, sozinho, na primeira vez que a pessoa o abre.",
-        "saved": "Salvo",
-        "saving": "Salvando...",
-        "save": "Salvar"
     },
     "agentPanelSettings": {
         "unreachable": "Não foi possível acessar o engine deste coworker.",

@@ -12,7 +12,7 @@ vi.mock('@/stores/template-flow.store', () => ({ useTemplateFlowStore: { getStat
 
 const { runForemanClientTool } = await import('./foremanClientTools')
 
-const admin = { apiEntitled: true, isSandbox: false, isAdmin: true, vaultOpen: true }
+const admin = { apiEntitled: true, isAdmin: true, vaultOpen: true }
 const member = { ...admin, isAdmin: false }
 
 describe('open_settings', () => {

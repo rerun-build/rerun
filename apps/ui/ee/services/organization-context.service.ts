@@ -6,7 +6,7 @@ import type { Database } from '@/app/api/database.types'
 import { realEmail } from '@/lib/auth/placeholder-email'
 import { getBrand } from '@/lib/brand/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { getSessionIdentity } from '@/supabase/session/getServerSession'
+import { getSessionIdentity, getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { ORGANIZATIONS_ENABLED } from '@rerun/cloud/organizations'
 
@@ -72,6 +72,17 @@ export async function organizationContextFor(organizationId: string, userId: str
     ])
     if (!membership || !organization) return null
     return { organization, role: toOrganizationRole(membership.role), userId, userEmail: null, supabase }
+}
+
+// Authoring a template of the organization that runs the workspace open, for that organization
+// alone. A client of the workspace, who is not of the team, is refused like any other account.
+export async function requireOrganizationTemplateAuthor(): Promise<{ ctx: OrganizationContext; workspaceId: number }> {
+    const { user, workspaceRefused, membership } = await getSessionWorkspace()
+    if (workspaceRefused || !user?.id || !user.workspace_id || !membership) throw new AuthorizationError('notAuthorized')
+    const { data: workspace } = await selectMaybeSingle(createServiceRoleClient(), 'workspaces', ['organization_id'] as const, { id: user.workspace_id })
+    const ctx = workspace?.organization_id ? await organizationContextFor(workspace.organization_id, user.id) : null
+    if (!ctx || ctx.organization.status !== 'active') throw new AuthorizationError('notAuthorized')
+    return { ctx, workspaceId: user.workspace_id }
 }
 
 // For anything that changes something: a suspended organization reads its console and no more.
