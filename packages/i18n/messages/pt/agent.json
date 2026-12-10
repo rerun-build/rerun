@@ -32,18 +32,24 @@
         "close": "Fechar",
         "filters": {
             "all": "Todos",
-            "chats": "Chats",
-            "automations": "Automações",
             "needs": "Precisa de você"
         },
+        "places": {
+            "needsYou": "Precisa de você",
+            "chats": "Chats",
+            "fromCoworkers": "De coworkers",
+            "automations": "Automações"
+        },
+        "search": "Buscar tópicos",
+        "noMatch": "Nenhum tópico corresponde.",
         "markAllRead": {
             "title": "Marcar tudo como lido?",
             "description": "{count, plural, one {# tópico sai} other {# tópicos saem}} desta lista. Pedidos que ainda esperam resposta também são limpos, sem serem respondidos.",
             "confirm": "Marcar tudo como lido"
         },
         "emptyNeeds": "Nada espera por você.",
+        "emptyChats": "Nenhum chat ainda.",
         "emptyThreads": "Nenhum tópico ainda.",
-        "emptyAutomations": "Nenhuma automação ainda.",
         "running": "Em execução",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Mais opções de {title}",
@@ -107,7 +113,8 @@
         "closeTab": "Fechar {title}",
         "closeTabMenu": "Fechar aba",
         "newThread": "Novo tópico",
-        "general": "Geral"
+        "general": "Geral",
+        "moreTabs": "{count, plural, one {mais # tópico aberto} other {mais # tópicos abertos}}"
     },
     "resumeChat": {
         "continue": "<verb>Continuar</verb> <name>{title}</name>",

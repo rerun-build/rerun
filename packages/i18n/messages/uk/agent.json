@@ -32,18 +32,24 @@
         "close": "Закрити",
         "filters": {
             "all": "Усі",
-            "chats": "Чати",
-            "automations": "Автоматизації",
             "needs": "Чекають на вас"
         },
+        "places": {
+            "needsYou": "Чекають на вас",
+            "chats": "Чати",
+            "fromCoworkers": "Від колег",
+            "automations": "Автоматизації"
+        },
+        "search": "Шукати в гілках",
+        "noMatch": "Жодна гілка не збігається.",
         "markAllRead": {
             "title": "Позначити все як прочитане?",
             "description": "{count, plural, one {# гілка зникне} few {# гілки зникнуть} many {# гілок зникнуть} other {# гілки зникнуть}} з цього списку. Запити, що ще чекають на відповідь, теж буде прибрано без відповіді.",
             "confirm": "Позначити все як прочитане"
         },
         "emptyNeeds": "Ніщо не чекає на вас.",
+        "emptyChats": "Чатів ще немає.",
         "emptyThreads": "Гілок ще немає.",
-        "emptyAutomations": "Автоматичних запусків ще немає.",
         "running": "Виконується",
         "startedBy": "Ініціатор: {name}",
         "moreFor": "Більше для {title}",
@@ -107,7 +113,8 @@
         "closeTab": "Закрити {title}",
         "closeTabMenu": "Закрити вкладку",
         "newThread": "Нова гілка",
-        "general": "Загальна"
+        "general": "Загальна",
+        "moreTabs": "{count, plural, one {ще # відкрита гілка} few {ще # відкриті гілки} many {ще # відкритих гілок} other {ще # відкритої гілки}}"
     },
     "resumeChat": {
         "continue": "<verb>Продовжити</verb> <name>{title}</name>",

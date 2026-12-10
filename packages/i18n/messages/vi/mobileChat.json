@@ -381,22 +381,15 @@
         "close": "Đóng",
         "emptyDescription": "Một luồng sẽ mở khi bạn bắt đầu một luồng, hoặc khi một tác vụ định kỳ hay một coworker khác giao việc cho coworker này.",
         "emptyTitle": "Chưa có luồng nào",
-        "sections": {
+        "places": {
             "needsYou": "Cần bạn",
-            "working": "Đang làm việc",
-            "done": "Xong"
+            "chats": "Chat",
+            "fromCoworkers": "Từ coworker"
         },
+        "placesLabel": "Vị trí của các luồng",
+        "emptyNeeds": "Không có gì đang chờ bạn",
+        "emptyPlace": "Chưa có luồng nào ở đây",
         "showOlder": "Hiện các luồng cũ hơn",
-        "title": "Luồng",
-        "origins": {
-            "all": "Tất cả luồng",
-            "chat": "Chat",
-            "routine": "Tác vụ định kỳ",
-            "webhook": "Webhook",
-            "coworker": "Coworker",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Lọc luồng theo nguồn, {current}",
-            "empty": "Không có luồng nào từ nguồn này"
-        }
+        "title": "Luồng"
     }
 }

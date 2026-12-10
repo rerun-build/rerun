@@ -254,7 +254,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     })
 
     const docked = presentation === 'docked'
-    const openChatsTabs = <OpenChatsTabs tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCreate={createNew} rename={tabRename} />
+    const openChatsTabs = <OpenChatsTabs tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCreate={createNew} rename={tabRename} maxVisible={3} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
     if (chats && chats !== lastChats) setLastChats(chats)
@@ -303,7 +303,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                             align="end"
                             onFocusOutside={event => event.preventDefault()}
                             onEscapeKeyDown={event => isTypingTarget(event.target) && event.preventDefault()}
-                            className="max-h-[min(36rem,var(--radix-popover-content-available-height))] w-[min(340px,calc(100vw-1.5rem))] gap-0 overflow-hidden p-0"
+                            className="max-h-[min(36rem,var(--radix-popover-content-available-height))] w-[min(620px,calc(100vw-1.5rem))] gap-0 overflow-hidden p-0"
                         >
                             {chatsList}
                         </PopoverContent>
@@ -368,7 +368,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
             })}
             <AnimatePresence>
                 {!docked && chats && (
-                    <FloatingSurface key="chats" className="top-16 start-3 w-[min(340px,calc(100%-1.5rem))]">
+                    <FloatingSurface key="chats" className="top-16 start-3 w-[min(620px,calc(100%-1.5rem))]">
                         {chatsList}
                     </FloatingSurface>
                 )}

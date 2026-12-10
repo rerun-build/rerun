@@ -381,22 +381,15 @@
         "close": "לסגור",
         "emptyDescription": "שרשור נפתח כשאתה מתחיל אחד, או כששגרה או עמית אחר נותנים לעמית הזה עבודה.",
         "emptyTitle": "אין עדיין שרשורים",
-        "sections": {
+        "places": {
             "needsYou": "מחכה לך",
-            "working": "בעבודה",
-            "done": "הסתיימו"
+            "chats": "צ'אטים",
+            "fromCoworkers": "מעמיתים"
         },
+        "placesLabel": "מקומות השרשורים",
+        "emptyNeeds": "שום דבר לא מחכה לך",
+        "emptyPlace": "עדיין אין כאן שרשורים",
         "showOlder": "להציג שרשורים ישנים יותר",
-        "title": "שרשורים",
-        "origins": {
-            "all": "כל השרשורים",
-            "chat": "צ'אטים",
-            "routine": "שגרות",
-            "webhook": "וובהוקים",
-            "coworker": "עמיתים",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "סינון שרשורים לפי מקור, {current}",
-            "empty": "אין שרשורים ממקור זה"
-        }
+        "title": "שרשורים"
     }
 }

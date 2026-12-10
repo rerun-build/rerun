@@ -86,6 +86,11 @@ const sessions: Rows<'sessions'> = [
     { id: GENERAL, agent_id: SCOUT, engine_session_id: 'eng-general', title: 'General', status: 'idle', source: 'dashboard', kind: 'general', origin_agent_id: null, automation_name: null, outcome: null, first_message: null, created_at: '2026-11-03T10:05:00.000Z', updated_at: '2026-11-18T08:00:00.000Z', limit_resumes_at: '2026-11-18T11:00:00.000Z' },
     { id: THREAD, agent_id: SCOUT, engine_session_id: 'eng-thread', title: 'Bakeries in Lyon', status: 'awaiting_question', source: 'dashboard', kind: 'thread', origin_agent_id: null, automation_name: null, outcome: null, first_message: 'Find bakeries in Lyon', created_at: '2026-11-18T09:00:00.000Z', updated_at: '2026-11-18T09:30:00.000Z' },
 ]
+// One run of a named routine, and one of a routine its runs only name by their title.
+const routineRuns: Rows<'sessions'> = [
+    { id: 'run-2', agent_id: SCOUT, engine_session_id: 'eng-run-2', title: 'Monday: 12 bakeries', status: 'idle', source: 'schedule', kind: 'thread', origin_agent_id: null, automation_name: 'Weekly leads', outcome: 'done', first_message: null, created_at: '2026-11-17T08:00:00.000Z', updated_at: '2026-11-17T08:05:00.000Z' },
+    { id: 'run-1', agent_id: SCOUT, engine_session_id: 'eng-run-1', title: 'Daily digest', status: 'idle', source: 'trigger', kind: 'thread', origin_agent_id: null, automation_name: null, outcome: 'failed', first_message: null, created_at: '2026-11-16T08:00:00.000Z', updated_at: '2026-11-16T08:05:00.000Z' },
+]
 const notifications: Rows<'notifications'> = [
     { id: '2c3d4e5f-6a7b-4c8d-9e0f-1a2b3c4d5e6f', workspace_id: 7, agent_id: SCOUT, engine_agent_id: 'scout', engine_session_id: 'eng-thread', event: 'agent.question', kind: 'question', message: 'Should I include the bakeries of Villeurbanne?', metadata: null, recipients: null, created_at: '2026-11-18T09:30:00.000Z' },
 ]
@@ -492,6 +497,28 @@ describe('a coworker in the mobile app', () => {
         expect(await expectContract(mobileApi.listGeneralThreads, chats)).toMatchObject({ threads: [{ id: THREAD }], before: null })
         const webhooks = await callRoute(GET, mobileApi.listGeneralThreads, { params: { id: SCOUT }, query: { origin: 'webhook' } })
         expect(await expectContract(mobileApi.listGeneralThreads, webhooks)).toEqual({ threads: [], before: null })
+    })
+
+    it('lists the runs of one routine, a page at a time', async () => {
+        state.rows.sessions.push(...routineRuns.map(row => ({ ...row })))
+        const { GET } = await import('@/app/api/v1/agents/[id]/threads/route')
+        const weekly = await callRoute(GET, mobileApi.listGeneralThreads, { params: { id: SCOUT }, query: { routine: 'Weekly leads' } })
+        expect(await expectContract(mobileApi.listGeneralThreads, weekly)).toMatchObject({ threads: [{ id: 'run-2', automationName: 'Weekly leads' }], before: null })
+        const byTitle = await callRoute(GET, mobileApi.listGeneralThreads, { params: { id: SCOUT }, query: { routine: 'Daily digest', routineByTitle: 'true' } })
+        expect(await expectContract(mobileApi.listGeneralThreads, byTitle)).toMatchObject({ threads: [{ id: 'run-1' }], before: null })
+    })
+
+    it('counts the threads of each place of its Threads sheet, one place per routine', async () => {
+        state.rows.sessions.push(...routineRuns.map(row => ({ ...row })))
+        const { GET } = await import('@/app/api/v1/agents/[id]/thread-places/route')
+        expect(await expectContract(mobileApi.listThreadPlaces, await callRoute(GET, mobileApi.listThreadPlaces, { params: { id: SCOUT } }))).toEqual({
+            chats: 1,
+            fromCoworkers: 0,
+            routines: [
+                { name: 'Weekly leads', byTitle: false, source: 'schedule', runs: 1, lastFailed: false },
+                { name: 'Daily digest', byTitle: true, source: 'trigger', runs: 1, lastFailed: true },
+            ],
+        })
     })
 
     it('lists its files, newest first, without the hidden folders nor the dependencies', async () => {

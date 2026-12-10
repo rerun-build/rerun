@@ -32,18 +32,24 @@
         "close": "Schließen",
         "filters": {
             "all": "Alle",
-            "chats": "Chats",
-            "automations": "Automationen",
             "needs": "Braucht dich"
         },
+        "places": {
+            "needsYou": "Braucht dich",
+            "chats": "Chats",
+            "fromCoworkers": "Von Coworkern",
+            "automations": "Automationen"
+        },
+        "search": "Threads durchsuchen",
+        "noMatch": "Kein Thread passt.",
         "markAllRead": {
             "title": "Alles als gelesen markieren?",
             "description": "{count, plural, one {# Thread verschwindet} other {# Threads verschwinden}} aus dieser Liste. Anfragen, die noch auf eine Antwort warten, werden ebenfalls entfernt, ohne beantwortet zu werden.",
             "confirm": "Alle als gelesen markieren"
         },
         "emptyNeeds": "Nichts wartet auf dich.",
+        "emptyChats": "Noch kein Chat.",
         "emptyThreads": "Noch kein Thread.",
-        "emptyAutomations": "Noch keine Automation.",
         "running": "Läuft",
         "startedBy": "Gestartet von {name}",
         "moreFor": "Mehr zu {title}",
@@ -107,7 +113,8 @@
         "closeTab": "{title} schließen",
         "closeTabMenu": "Tab schließen",
         "newThread": "Neuer Thread",
-        "general": "Allgemein"
+        "general": "Allgemein",
+        "moreTabs": "{count, plural, one {# weiterer offener Thread} other {# weitere offene Threads}}"
     },
     "resumeChat": {
         "continue": "<verb>Fortsetzen</verb> <name>{title}</name>",

@@ -381,22 +381,15 @@
         "close": "Schließen",
         "emptyDescription": "Ein Thread entsteht, wenn du einen startest oder wenn eine Routine oder ein anderer Coworker diesem Coworker Arbeit gibt.",
         "emptyTitle": "Noch keine Threads",
-        "sections": {
+        "places": {
             "needsYou": "Braucht dich",
-            "working": "In Arbeit",
-            "done": "Erledigt"
+            "chats": "Chats",
+            "fromCoworkers": "Von Coworkern"
         },
+        "placesLabel": "Orte der Threads",
+        "emptyNeeds": "Nichts wartet auf dich",
+        "emptyPlace": "Noch keine Threads hier",
         "showOlder": "Ältere Threads anzeigen",
-        "title": "Threads",
-        "origins": {
-            "all": "Alle Threads",
-            "chat": "Chats",
-            "routine": "Routinen",
-            "webhook": "Webhooks",
-            "coworker": "Coworker",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Threads nach Herkunft filtern, {current}",
-            "empty": "Keine Threads dieser Herkunft"
-        }
+        "title": "Threads"
     }
 }

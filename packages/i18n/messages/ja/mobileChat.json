@@ -381,22 +381,15 @@
         "close": "閉じる",
         "emptyDescription": "スレッドは、あなたが開始したとき、またはルーティンや別のコワーカーがこのコワーカーに仕事を任せたときに開きます。",
         "emptyTitle": "スレッドはまだありません",
-        "sections": {
+        "places": {
             "needsYou": "要対応",
-            "working": "作業中",
-            "done": "完了"
+            "chats": "チャット",
+            "fromCoworkers": "コワーカーから"
         },
+        "placesLabel": "スレッドの場所",
+        "emptyNeeds": "対応待ちのものはありません",
+        "emptyPlace": "ここにはまだスレッドがありません",
         "showOlder": "以前のスレッドを表示",
-        "title": "スレッド",
-        "origins": {
-            "all": "すべてのスレッド",
-            "chat": "チャット",
-            "routine": "ルーティン",
-            "webhook": "Webhook",
-            "coworker": "コワーカー",
-            "withCount": "{origin}・{count}",
-            "filterLabel": "スレッドを発生元で絞り込む：{current}",
-            "empty": "この発生元のスレッドはありません"
-        }
+        "title": "スレッド"
     }
 }

@@ -381,22 +381,15 @@
         "close": "Kapat",
         "emptyDescription": "Siz bir konu başlattığınızda ya da bir rutin veya başka bir coworker bu coworker'a iş verdiğinde bir konu açılır.",
         "emptyTitle": "Henüz konu yok",
-        "sections": {
+        "places": {
             "needsYou": "Sizi bekliyor",
-            "working": "Çalışıyor",
-            "done": "Tamamlandı"
+            "chats": "Sohbetler",
+            "fromCoworkers": "Coworker'lardan"
         },
+        "placesLabel": "Konuların bölümleri",
+        "emptyNeeds": "Sizi bekleyen bir şey yok",
+        "emptyPlace": "Burada henüz konu yok",
         "showOlder": "Eski konuları göster",
-        "title": "Konular",
-        "origins": {
-            "all": "Tüm konular",
-            "chat": "Sohbetler",
-            "routine": "Rutinler",
-            "webhook": "Webhook'lar",
-            "coworker": "Coworker'lar",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Konuları kaynağa göre filtrele, {current}",
-            "empty": "Bu kaynaktan konu yok"
-        }
+        "title": "Konular"
     }
 }

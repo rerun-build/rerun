@@ -32,18 +32,24 @@
         "close": "關閉",
         "filters": {
             "all": "全部",
-            "chats": "聊天",
-            "automations": "自動化",
             "needs": "需要您處理"
         },
+        "places": {
+            "needsYou": "需要您處理",
+            "chats": "聊天",
+            "fromCoworkers": "來自同事",
+            "automations": "自動化"
+        },
+        "search": "搜尋討論串",
+        "noMatch": "沒有符合的討論串。",
         "markAllRead": {
             "title": "要將全部標示為已讀嗎？",
             "description": "{count, plural, other {# 個討論串}}將從此清單移除。仍在等待回答的請求也會一併清除，且不會被回答。",
             "confirm": "全部標示為已讀"
         },
         "emptyNeeds": "沒有等待您處理的事項。",
+        "emptyChats": "還沒有聊天。",
         "emptyThreads": "還沒有討論串。",
-        "emptyAutomations": "還沒有自動執行。",
         "running": "執行中",
         "startedBy": "由 {name} 啟動",
         "moreFor": "{title} 的更多選項",
@@ -107,7 +113,8 @@
         "closeTab": "關閉 {title}",
         "closeTabMenu": "關閉分頁",
         "newThread": "新討論串",
-        "general": "一般"
+        "general": "一般",
+        "moreTabs": "{count, plural, other {還有 # 個開啟的討論串}}"
     },
     "resumeChat": {
         "continue": "<verb>繼續</verb> <name>{title}</name>",

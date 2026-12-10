@@ -32,18 +32,24 @@
         "close": "Închideți",
         "filters": {
             "all": "Toate",
-            "chats": "Discuții",
-            "automations": "Automatizări",
             "needs": "Vă așteaptă"
         },
+        "places": {
+            "needsYou": "Vă așteaptă",
+            "chats": "Discuții",
+            "fromCoworkers": "De la coworkeri",
+            "automations": "Automatizări"
+        },
+        "search": "Căutați în conversații",
+        "noMatch": "Nicio conversație nu se potrivește.",
         "markAllRead": {
             "title": "Marcați totul ca citit?",
             "description": "{count, plural, one {# conversație va dispărea} few {# conversații vor dispărea} other {# de conversații vor dispărea}} din această listă. Cererile care încă așteaptă un răspuns sunt și ele eliminate, fără să primească răspuns.",
             "confirm": "Marcați toate ca citite"
         },
         "emptyNeeds": "Nimic nu vă așteaptă.",
+        "emptyChats": "Nicio discuție încă.",
         "emptyThreads": "Nicio conversație încă.",
-        "emptyAutomations": "Nicio rulare automată încă.",
         "running": "În desfășurare",
         "startedBy": "Începută de {name}",
         "moreFor": "Mai multe pentru {title}",
@@ -107,7 +113,8 @@
         "closeTab": "Închideți {title}",
         "closeTabMenu": "Închideți fila",
         "newThread": "Conversație nouă",
-        "general": "General"
+        "general": "General",
+        "moreTabs": "{count, plural, one {încă # fir deschis} few {încă # fire deschise} other {încă # de fire deschise}}"
     },
     "resumeChat": {
         "continue": "<verb>Continuați</verb> <name>{title}</name>",

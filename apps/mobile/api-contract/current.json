@@ -5898,6 +5898,98 @@
                 "x-mobile-api": "listAgentSkills"
             }
         },
+        "/api/v1/agents/{id}/thread-places": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "chats": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "fromCoworkers": {
+                                            "maximum": 9007199254740991,
+                                            "minimum": -9007199254740991,
+                                            "type": "integer"
+                                        },
+                                        "routines": {
+                                            "items": {
+                                                "properties": {
+                                                    "byTitle": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "lastFailed": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "name": {
+                                                        "maxLength": 300,
+                                                        "minLength": 1,
+                                                        "type": "string"
+                                                    },
+                                                    "runs": {
+                                                        "maximum": 9007199254740991,
+                                                        "minimum": -9007199254740991,
+                                                        "type": "integer"
+                                                    },
+                                                    "source": {
+                                                        "enum": [
+                                                            "schedule",
+                                                            "trigger"
+                                                        ],
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "byTitle",
+                                                    "source",
+                                                    "runs",
+                                                    "lastFailed"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "chats",
+                                        "fromCoworkers",
+                                        "routines"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "listThreadPlaces"
+            }
+        },
         "/api/v1/agents/{id}/threads": {
             "get": {
                 "parameters": [
@@ -5927,6 +6019,26 @@
                                 "routine",
                                 "webhook",
                                 "coworker"
+                            ],
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "routine",
+                        "required": false,
+                        "schema": {
+                            "maxLength": 300,
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "routineByTitle",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "true"
                             ],
                             "type": "string"
                         }

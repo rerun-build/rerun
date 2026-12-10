@@ -2,32 +2,33 @@
 
 import { SlackIcon } from '@rerun/ui/experts'
 import { InboxRow } from '@rerun/ui/inbox'
-import { Badge, ScrollFade } from '@rerun/ui/primitives'
+import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
-import { adoptEngineSessionAction, listAgentSessionsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import type { ThreadPlaces } from '@rerun/contracts'
 import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
-import { Chip } from '@/components/ui/chip'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
-import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
-import { isAutomatedSource, sourcesOf } from '@/lib/chat/history-filter'
-import { ArchiveIcon, CalendarClock, CheckCheckIcon, EllipsisIcon, InboxIcon, LoaderIcon, MessageCircle, PencilIcon, PlusIcon, Trash2Icon, WebhookIcon, XIcon } from '@/lib/icons'
+import { isAutomatedSource } from '@/lib/chat/history-filter'
+import { ArchiveIcon, CalendarClock, CheckCheckIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
 import { messageDayLabel, messageTime } from '@/lib/time'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
 import { ChatRowRenameField, useSessionRename, type SessionRename } from './SessionRename'
 import { ArchivedThreads, InboxThreadActions, InboxThreadMenu, useThreadArchive, type ThreadRowActions } from './ThreadArchive'
+import { inPlace, requestOfPlace, type ThreadPlace } from './thread-groups'
+import { ThreadsRail } from './ThreadsRail'
+import { useThreadPages } from './useThreadPages'
 
-export type ChatsFilter = 'all' | 'chats' | 'automations' | 'needs'
-
-const NO_ENTRIES: SessionHistoryEntry[] = []
+// Where the list opens: on what waits for the person, or on the place that makes sense right now.
+export type ChatsFilter = 'all' | 'needs'
 
 const isAutomated = (entry: SessionHistoryEntry) => isAutomatedSource(entry.source)
 
@@ -45,54 +46,37 @@ type AgentChatsListProps = {
 }
 
 /**
- * One list for the coworker's threads and for what waits on the user: a request is a thread like
- * any other, only marked, and opening it leads back into it. General is not listed: it has its own
- * tab, always there. The filter replaces the inbox the panel used to carry beside the chat.
+ * The coworker's threads, sorted into places: what waits on the person, the chats, what another
+ * coworker opened, and one place per routine. Each place reads its own newest threads, then the
+ * older ones as the list scrolls. A request is a thread like any other, only marked, and opening it
+ * leads back into it. General is not listed: it has its own tab, always there.
  */
 export function AgentChatsList({ agentId, agentName, activeSessionId, initialFilter, onSelect, onRename, onThreadGone, onCreateNew, onClose }: AgentChatsListProps) {
     const t = useTranslations('agent.agentChatsList')
-    const [filter, setFilter] = useState<ChatsFilter>(initialFilter)
-    const [history, setHistory] = useState<SessionHistoryEntry[] | null>(null)
+    const locale = useLocale()
     const [adopting, setAdopting] = useState<string | null>(null)
     const attention = useAttentionSessions(agentId)
     const markSessionsHandled = useBoardStore(s => s.markSessionsHandled)
     // What runs right now comes from the board's live statuses, not from the history.
     const sessions = useBoardStore(s => s.sessions)
 
-    // Each chip reads its own newest conversations, then the older ones a page at a time as the list
-    // scrolls: a busy coworker has thousands of them.
-    const historyFilter = filter === 'needs' ? null : filter
-    const [olderBefore, setOlderBefore] = useState<string | null>(null)
-    const [loadingOlder, setLoadingOlder] = useState(false)
-    const [olderFailed, setOlderFailed] = useState(false)
-    // Bumped when the chip changes, so a page asked for the previous chip is dropped on arrival.
-    const requestRef = useRef(0)
-    const loadingOlderRef = useRef(false)
+    const [place, setPlace] = useState<ThreadPlace>(initialFilter === 'needs' || attention.length > 0 ? 'needs' : 'chats')
+    const [query, setQuery] = useState('')
     const scrollRef = useRef<HTMLDivElement | null>(null)
-    const sentinelRef = useRef<HTMLDivElement | null>(null)
+    const searched = query.trim()
+    const pages = useThreadPages(agentId, searched ? { filter: 'all', options: { query: searched } } : requestOfPlace(place), scrollRef)
+    const { sentinelRef } = pages
 
+    const [places, setPlaces] = useState<ThreadPlaces | null>(null)
     useEffect(() => {
-        if (!historyFilter) return
-        const request = ++requestRef.current
-        listAgentSessionsAction(agentId, historyFilter)
-            .then(page => {
-                if (requestRef.current !== request) return
-                setHistory(page.entries)
-                setOlderBefore(page.before)
-            })
-            .catch(() => requestRef.current === request && setHistory([]))
-    }, [agentId, historyFilter])
-    const chooseFilter = (next: ChatsFilter) => {
-        if (next !== filter) requestRef.current++
-        if (next !== filter && next !== 'needs') {
-            setHistory(null)
-            setOlderBefore(null)
-            setOlderFailed(false)
+        let alive = true
+        listAgentThreadPlacesAction(agentId).then(read => alive && setPlaces(read))
+        return () => {
+            alive = false
         }
-        setFilter(next)
-    }
+    }, [agentId])
 
-    // The archived ones fold at the bottom of every chip but Needs you, read once when the list opens.
+    // The archived ones fold at the bottom of Chats, read once when the list opens.
     const [archivedPage, setArchivedPage] = useState<{ entries: SessionHistoryEntry[]; total: number }>({ entries: [], total: 0 })
     useEffect(() => {
         let alive = true
@@ -102,55 +86,24 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         }
     }, [agentId])
 
-
-    const loadOlder = useCallback(async () => {
-        if (!historyFilter || !olderBefore || loadingOlderRef.current) return
-        loadingOlderRef.current = true
-        setLoadingOlder(true)
-        const request = requestRef.current
-        try {
-            const page = await listAgentSessionsAction(agentId, historyFilter, olderBefore)
-            if (requestRef.current !== request) return
-            // The thread on the edge of two pages comes back on both.
-            const known = new Set((history ?? []).map(entry => entry.engineSessionId))
-            const older = page.entries.filter(entry => entry.kind !== 'general' && !known.has(entry.engineSessionId))
-            setHistory(entries => {
-                const loaded = new Set((entries ?? []).map(entry => entry.engineSessionId))
-                return [...(entries ?? []), ...older.filter(entry => !loaded.has(entry.engineSessionId))]
-            })
-            setOlderBefore(older.length > 0 ? page.before : null)
-        } catch {
-            if (requestRef.current === request) setOlderFailed(true)
-        } finally {
-            loadingOlderRef.current = false
-            setLoadingOlder(false)
-        }
-    }, [agentId, historyFilter, olderBefore, history])
-    useLoadMoreOnScroll({ sentinelRef, rootRef: scrollRef, enabled: !!historyFilter && history !== null && !!olderBefore && !loadingOlder && !olderFailed, loaded: history?.length ?? 0, loadMore: loadOlder })
-
-    const waitingIds = useMemo(() => new Set(attention.map(item => item.id)), [attention])
     const runningIds = useMemo(() => new Set(sessions.filter(s => s.agentId === agentId && s.status === 'working').map(s => s.id)), [sessions, agentId])
-    const kept = historyFilter ? sourcesOf(historyFilter) : undefined
-    const inFilter = (entry: SessionHistoryEntry) => !kept || kept.includes(entry.source)
     const adopt = (entry: SessionHistoryEntry) => adoptEngineSessionAction(agentId, entry.engineSessionId, entry.title)
-    const threadArchive = useThreadArchive({ live: history ?? NO_ENTRIES, archived: archivedPage.entries.filter(inFilter), archivedTotal: archivedPage.total, resolveId: adopt, onGone: onThreadGone })
-    const threads = threadArchive
-    const others = threads.live.filter(entry => entry.kind !== 'general' && (!entry.id || !waitingIds.has(entry.id)))
-    const inboxItems = attention.filter(item => !threadArchive.isGone(item.engineSessionId ?? item.id)).map(item => ({ ...item, agentName }))
+    const threads = useThreadArchive({ live: pages.entries ?? [], archived: archivedPage.entries, archivedTotal: archivedPage.total, resolveId: adopt, onGone: onThreadGone })
+    const searchedIds = useMemo(() => new Set((pages.entries ?? []).map(entry => entry.engineSessionId)), [pages.entries])
+    // A thread restored from Archived goes back to its own place, and a search keeps what it found. One
+    // waiting on the person stays in its place too: Needs you is a shortcut to it, not where it lives.
+    const listed = pages.entries && threads.live.filter(entry => entry.kind !== 'general' && (searched ? searchedIds.has(entry.engineSessionId) : inPlace(entry, place)))
+    const inboxItems = attention.filter(item => !threads.isGone(item.engineSessionId ?? item.id)).map(item => ({ ...item, agentName }))
     // A thread waiting on the person, a failed one first among them, is archived like any other.
     const inboxActions = (sessionId: string) => {
         const item = attention.find(candidate => candidate.id === sessionId)
         if (!item) return null
-        const known = history?.find(entry => entry.id === sessionId)
+        const known = pages.entries?.find(entry => entry.id === sessionId)
         const entry: SessionHistoryEntry = known ?? { id: item.id, agentId, engineSessionId: item.engineSessionId ?? item.id, title: item.title, status: item.status, updatedAt: item.updatedAt ?? new Date().toISOString(), source: 'dashboard', originAgentId: null, originAgentName: null, automationName: null, outcome: null, kind: 'thread', createdAt: item.updatedAt ?? new Date().toISOString(), firstMessage: null, archivedAt: null }
-        return threadArchive.actionsFor(entry)
+        return threads.actionsFor(entry)
     }
-    const listsHistory = filter !== 'needs'
-    const shown = others.filter(inFilter)
-    // All counts every archived thread; a chip that narrows the list counts the ones it unfolds.
-    const archivedShown = threads.archived.filter(inFilter)
-    const locale = useLocale()
-    const days = groupByDay(shown, locale)
+    // The server's count, unless the place shown is all loaded: then what the list holds, archives made here included.
+    const countOf = (of: ThreadPlace, counted: number | undefined) => (!searched && place === of && pages.complete && listed ? listed.length : (counted ?? null))
 
     const open = async (entry: SessionHistoryEntry) => {
         if (entry.id) {
@@ -169,47 +122,49 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
 
     // The history is not read again while the list is open: the new title is written into it.
     const rename = useSessionRename(async (engineSessionId, title) => {
-        const entry = [...(history ?? []), ...archivedPage.entries].find(candidate => candidate.engineSessionId === engineSessionId)
+        const entry = [...(pages.entries ?? []), ...archivedPage.entries].find(candidate => candidate.engineSessionId === engineSessionId)
         if (!entry) return false
         // Like opening it: a conversation that lives on the engine only gets its row first.
         const sessionId = entry.id ?? (await adoptEngineSessionAction(agentId, engineSessionId, entry.title))
         if (!(await onRename(sessionId, title))) return false
-        setHistory(entries => entries?.map(candidate => (candidate.engineSessionId === engineSessionId ? { ...candidate, id: sessionId, title } : candidate)) ?? entries)
-        setArchivedPage(page => ({ ...page, entries: page.entries.map(candidate => (candidate.engineSessionId === engineSessionId ? { ...candidate, id: sessionId, title } : candidate)) }))
+        const renamed = (candidate: SessionHistoryEntry) => (candidate.engineSessionId === engineSessionId ? { ...candidate, id: sessionId, title } : candidate)
+        pages.update(entries => entries.map(renamed))
+        setArchivedPage(page => ({ ...page, entries: page.entries.map(renamed) }))
         return true
     })
 
+    const rowOf = (entry: SessionHistoryEntry) => (
+        <ChatListRow
+            key={entry.engineSessionId}
+            entry={entry}
+            active={!!entry.id && entry.id === activeSessionId}
+            running={!!entry.id && runningIds.has(entry.id)}
+            adopting={adopting === entry.engineSessionId}
+            onOpen={() => void open(entry)}
+            rename={rename}
+            actions={threads.actionsFor(entry)}
+        />
+    )
+    const byDay = (entries: SessionHistoryEntry[]) =>
+        groupByDay(entries, locale).map(({ day, entries: ofDay }) => (
+            <div key={day} className="pb-1">
+                <p className="px-2.5 pb-1 pt-2 text-[11px] font-medium text-muted-foreground">{day}</p>
+                {ofDay.map(rowOf)}
+            </div>
+        ))
+
     return (
         <div className="relative flex min-h-0 flex-col">
-            <div className="flex shrink-0 items-center justify-between gap-2 px-3 pb-1 pt-3">
-                <span className="flex items-center gap-2 ps-1 text-sm font-semibold">
-                    <MessageCircle className="size-4 text-muted-foreground" />
-                    {t('title')}
-                </span>
-                <div className="flex items-center gap-1.5">
-                    <Button variant="outline" size="sm" onClick={onCreateNew}>
-                        <PlusIcon className="size-3.5" />
-                        {t('newThread')}
-                    </Button>
-                    <Button aria-label={t('close')} variant="ghost" size="icon-sm" onClick={onClose}>
-                        <XIcon className="size-4" />
-                    </Button>
-                </div>
-            </div>
-            <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto px-3 py-2">
-                <Chip selected={filter === 'all'} onClick={() => chooseFilter('all')}>
-                    {t('filters.all')}
-                </Chip>
-                <Chip selected={filter === 'chats'} onClick={() => chooseFilter('chats')}>
-                    {t('filters.chats')}
-                </Chip>
-                <Chip selected={filter === 'automations'} onClick={() => chooseFilter('automations')}>
-                    {t('filters.automations')}
-                </Chip>
-                <Chip selected={filter === 'needs'} onClick={() => chooseFilter('needs')}>
-                    {t('filters.needs')} <span className={cn('ms-1 tabular-nums', filter === 'needs' ? 'text-background/60' : 'text-muted-foreground/70')}>{attention.length}</span>
-                </Chip>
-                {filter === 'needs' && attention.length > 0 && (
+            <ThreadsRail
+                place={place}
+                onPlaceChange={setPlace}
+                needs={inboxItems.map(item => (
+                    <InboxThreadActions key={item.id} value={inboxActions}>
+                        <InboxRow item={item} onOpen={() => onSelect(item.id, item.title)} onMarkRead={() => markSessionsHandled([item.id])} Menu={InboxThreadMenu} />
+                    </InboxThreadActions>
+                ))}
+                needsCount={inboxItems.length}
+                markAllRead={
                     <ConfirmDialog
                         title={t('markAllRead.title')}
                         description={t('markAllRead.description', { count: attention.length })}
@@ -217,76 +172,44 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
                         confirmVariant="default"
                         onConfirm={() => markSessionsHandled(attention.map(item => item.id))}
                     >
-                        <Button size="xs" variant="ghost" className="ms-auto text-muted-foreground">
+                        <Button size="xs" variant="ghost" className="h-6 text-muted-foreground">
                             <CheckCheckIcon className="size-3.5" />
                             {t('markAllRead.confirm')}
                         </Button>
                     </ConfirmDialog>
-                )}
-            </div>
-            <ScrollFade scrollRef={scrollRef} className="max-h-[420px] min-h-0 px-2 pb-2">
-                <div className="space-y-0.5">
-                    {(filter === 'all' || filter === 'needs') &&
-                        inboxItems.map(item => (
-                            <InboxThreadActions key={item.id} value={inboxActions}>
-                                <InboxRow item={item} onOpen={() => onSelect(item.id, item.title)} onMarkRead={() => markSessionsHandled([item.id])} Menu={InboxThreadMenu} />
-                            </InboxThreadActions>
+                }
+                chatsCount={countOf('chats', places?.chats)}
+                fromCoworkersCount={countOf('coworkers', places?.fromCoworkers)}
+                routines={places?.routines ?? []}
+                listed={listed}
+                archived={
+                    <ArchivedThreads count={threads.archivedCount}>
+                        {threads.archived.map(entry => (
+                            <ChatListRow key={entry.engineSessionId} entry={entry} active={false} running={false} adopting={false} onOpen={() => void open(entry)} rename={rename} actions={threads.actionsFor(entry)} />
                         ))}
-                    {filter === 'needs' && inboxItems.length === 0 && <p className="px-3 py-6 text-center text-xs text-muted-foreground">{t('emptyNeeds')}</p>}
-                    {listsHistory && history === null && <ChatsSkeleton />}
-                    {listsHistory &&
-                        days.map(({ day, entries }) => (
-                            <div key={day} className="pb-1">
-                                <p className="px-2.5 pb-1 pt-2 text-[11px] font-medium text-muted-foreground">{day}</p>
-                                {entries.map(entry => (
-                                    <ChatListRow
-                                        key={entry.engineSessionId}
-                                        entry={entry}
-                                        active={!!entry.id && entry.id === activeSessionId}
-                                        running={!!entry.id && runningIds.has(entry.id)}
-                                        adopting={adopting === entry.engineSessionId}
-                                        onOpen={() => void open(entry)}
-                                        rename={rename}
-                                        actions={threadArchive.actionsFor(entry)}
-                                    />
-                                ))}
-                            </div>
-                        ))}
-                    {listsHistory &&
-                        history !== null &&
-                        olderBefore &&
-                        (olderFailed ? (
-                            <Button variant="ghost" size="sm" className="mx-auto my-1 flex h-auto whitespace-normal text-center text-xs text-muted-foreground" onClick={() => setOlderFailed(false)}>
-                                {t('loadOlderFailed')}
-                            </Button>
-                        ) : (
-                            <div ref={sentinelRef} className="min-h-px">
-                                {loadingOlder && <ChatsSkeleton rows={2} />}
-                            </div>
-                        ))}
-                    {filter === 'all' && history !== null && shown.length === 0 && inboxItems.length === 0 && <p className="px-3 py-6 text-center text-xs text-muted-foreground">{t('emptyThreads')}</p>}
-                    {(filter === 'chats' || filter === 'automations') && history !== null && shown.length === 0 && (
-                        <p className="px-3 py-6 text-center text-xs text-muted-foreground">{filter === 'chats' ? t('emptyThreads') : t('emptyAutomations')}</p>
-                    )}
-                    {listsHistory && history !== null && (
-                        <ArchivedThreads count={filter === 'all' ? threads.archivedCount : archivedShown.length}>
-                            {archivedShown.map(entry => (
-                                <ChatListRow
-                                    key={entry.engineSessionId}
-                                    entry={entry}
-                                    active={!!entry.id && entry.id === activeSessionId}
-                                    running={false}
-                                    adopting={false}
-                                    onOpen={() => void open(entry)}
-                                    rename={rename}
-                                    actions={threadArchive.actionsFor(entry)}
-                                />
-                            ))}
-                        </ArchivedThreads>
-                    )}
-                </div>
-            </ScrollFade>
-            {threadArchive.dialogs}
+                    </ArchivedThreads>
+                }
+                byDay={byDay}
+                skeleton={<ChatsSkeleton />}
+                loadMore={
+                    pages.hasOlder &&
+                    (pages.failed ? (
+                        <Button variant="ghost" size="sm" className="mx-auto my-1 flex h-auto whitespace-normal text-center text-xs text-muted-foreground" onClick={pages.retry}>
+                            {t('loadOlderFailed')}
+                        </Button>
+                    ) : (
+                        <div ref={sentinelRef} className="min-h-px">
+                            {pages.loadingOlder && <ChatsSkeleton rows={2} />}
+                        </div>
+                    ))
+                }
+                query={query}
+                onQueryChange={setQuery}
+                scrollRef={scrollRef}
+                onCreateNew={onCreateNew}
+                onClose={onClose}
+            />
+            {threads.dialogs}
         </div>
     )
 }
@@ -427,7 +350,7 @@ function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
 
 const SKELETON_WIDTHS = ['w-3/4', 'w-1/2', 'w-2/3', 'w-3/5']
 
-export function ChatsSkeleton({ rows = SKELETON_WIDTHS.length }: { rows?: number }) {
+function ChatsSkeleton({ rows = SKELETON_WIDTHS.length }: { rows?: number }) {
     return (
         <>
             {SKELETON_WIDTHS.slice(0, rows).map((width, i) => (

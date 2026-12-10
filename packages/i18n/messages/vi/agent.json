@@ -32,18 +32,24 @@
         "close": "Đóng",
         "filters": {
             "all": "Tất cả",
-            "chats": "Chat",
-            "automations": "Tự động",
             "needs": "Cần bạn"
         },
+        "places": {
+            "needsYou": "Cần bạn",
+            "chats": "Chat",
+            "fromCoworkers": "Từ coworker",
+            "automations": "Tự động"
+        },
+        "search": "Tìm cuộc trò chuyện",
+        "noMatch": "Không có cuộc trò chuyện nào khớp.",
         "markAllRead": {
             "title": "Đánh dấu tất cả là đã đọc?",
             "description": "{count, plural, other {# cuộc trò chuyện}} sẽ rời khỏi danh sách này. Các yêu cầu còn đang chờ trả lời cũng bị xóa, mà không được trả lời.",
             "confirm": "Đánh dấu tất cả là đã đọc"
         },
         "emptyNeeds": "Không có gì đang chờ bạn.",
+        "emptyChats": "Chưa có chat nào.",
         "emptyThreads": "Chưa có cuộc trò chuyện nào.",
-        "emptyAutomations": "Chưa có lượt chạy tự động nào.",
         "running": "Đang chạy",
         "startedBy": "Bắt đầu bởi {name}",
         "moreFor": "Thêm tùy chọn cho {title}",
@@ -107,7 +113,8 @@
         "closeTab": "Đóng {title}",
         "closeTabMenu": "Đóng tab",
         "newThread": "Cuộc trò chuyện mới",
-        "general": "Chung"
+        "general": "Chung",
+        "moreTabs": "{count, plural, other {Còn # cuộc trò chuyện đang mở}}"
     },
     "resumeChat": {
         "continue": "<verb>Tiếp tục</verb> <name>{title}</name>",

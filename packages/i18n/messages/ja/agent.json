@@ -32,18 +32,24 @@
         "close": "閉じる",
         "filters": {
             "all": "すべて",
-            "chats": "チャット",
-            "automations": "自動化",
             "needs": "対応待ち"
         },
+        "places": {
+            "needsYou": "対応待ち",
+            "chats": "チャット",
+            "fromCoworkers": "コワーカーから",
+            "automations": "自動化"
+        },
+        "search": "スレッドを検索",
+        "noMatch": "一致するスレッドはありません。",
         "markAllRead": {
             "title": "すべて既読にしますか？",
             "description": "{count, plural, other {#件のスレッド}}がこの一覧から消えます。回答待ちのリクエストも、回答されないままクリアされます。",
             "confirm": "すべて既読にする"
         },
         "emptyNeeds": "対応待ちのものはありません。",
+        "emptyChats": "チャットはまだありません。",
         "emptyThreads": "スレッドはまだありません。",
-        "emptyAutomations": "自動実行はまだありません。",
         "running": "実行中",
         "startedBy": "{name}が開始",
         "moreFor": "{title}のその他の操作",
@@ -107,7 +113,8 @@
         "closeTab": "{title}を閉じる",
         "closeTabMenu": "タブを閉じる",
         "newThread": "新しいスレッド",
-        "general": "全般"
+        "general": "全般",
+        "moreTabs": "{count, plural, other {開いているスレッドがほかに#件}}"
     },
     "resumeChat": {
         "continue": "<name>{title}</name>を<verb>続ける</verb>",

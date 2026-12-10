@@ -381,22 +381,15 @@
         "close": "Închideți",
         "emptyDescription": "Un fir se deschide când porniți unul sau când o rutină ori alt coworker îi dă de lucru acestui coworker.",
         "emptyTitle": "Niciun fir deocamdată",
-        "sections": {
+        "places": {
             "needsYou": "Vă așteaptă",
-            "working": "În lucru",
-            "done": "Finalizate"
+            "chats": "Discuții",
+            "fromCoworkers": "De la coworkeri"
         },
+        "placesLabel": "Locurile firelor",
+        "emptyNeeds": "Nimic nu vă așteaptă",
+        "emptyPlace": "Niciun fir aici deocamdată",
         "showOlder": "Afișați firele mai vechi",
-        "title": "Fire",
-        "origins": {
-            "all": "Toate firele",
-            "chat": "Discuții",
-            "routine": "Rutine",
-            "webhook": "Webhook-uri",
-            "coworker": "Coworkeri",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Filtrează firele după origine, {current}",
-            "empty": "Niciun fir din această origine"
-        }
+        "title": "Fire"
     }
 }

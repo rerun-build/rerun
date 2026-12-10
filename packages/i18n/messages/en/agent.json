@@ -143,18 +143,24 @@
         "close": "Close",
         "filters": {
             "all": "All",
-            "chats": "Chats",
-            "automations": "Automations",
             "needs": "Needs you"
         },
+        "places": {
+            "needsYou": "Needs you",
+            "chats": "Chats",
+            "fromCoworkers": "From coworkers",
+            "automations": "Automations"
+        },
+        "search": "Search threads",
+        "noMatch": "No thread matches.",
         "markAllRead": {
             "title": "Mark everything as read?",
             "description": "{count, plural, one {# thread} other {# threads}} will leave this list. Requests still waiting on an answer are cleared too, without being answered.",
             "confirm": "Mark all as read"
         },
         "emptyNeeds": "Nothing waits on you.",
+        "emptyChats": "No chat yet.",
         "emptyThreads": "No thread yet.",
-        "emptyAutomations": "No automated run yet.",
         "running": "Running",
         "startedBy": "Started by {name}",
         "moreFor": "More for {title}",
@@ -218,7 +224,8 @@
         "closeTab": "Close {title}",
         "closeTabMenu": "Close tab",
         "newThread": "New thread",
-        "general": "General"
+        "general": "General",
+        "moreTabs": "{count, plural, one {# more open thread} other {# more open threads}}"
     },
     "resumeChat": {
         "continue": "<verb>Continue</verb> <name>{title}</name>",

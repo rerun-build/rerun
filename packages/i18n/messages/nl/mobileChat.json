@@ -381,22 +381,15 @@
         "close": "Sluiten",
         "emptyDescription": "Een thread start wanneer jij er een begint, of wanneer een routine of een andere coworker deze coworker werk geeft.",
         "emptyTitle": "Nog geen threads",
-        "sections": {
+        "places": {
             "needsYou": "Wacht op jou",
-            "working": "Aan het werk",
-            "done": "Klaar"
+            "chats": "Chats",
+            "fromCoworkers": "Van coworkers"
         },
+        "placesLabel": "Plekken van de threads",
+        "emptyNeeds": "Er wacht niets op jou",
+        "emptyPlace": "Hier staan nog geen threads",
         "showOlder": "Oudere threads tonen",
-        "title": "Threads",
-        "origins": {
-            "all": "Alle threads",
-            "chat": "Chats",
-            "routine": "Routines",
-            "webhook": "Webhooks",
-            "coworker": "Coworkers",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Threads filteren op herkomst, {current}",
-            "empty": "Geen threads van deze herkomst"
-        }
+        "title": "Threads"
     }
 }

@@ -32,18 +32,24 @@
         "close": "Fermer",
         "filters": {
             "all": "Tous",
-            "chats": "Discussions",
-            "automations": "Automatisations",
             "needs": "Pour vous"
         },
+        "places": {
+            "needsYou": "Pour vous",
+            "chats": "Discussions",
+            "fromCoworkers": "Des coworkers",
+            "automations": "Automatisations"
+        },
+        "search": "Rechercher des fils",
+        "noMatch": "Aucun fil ne correspond.",
         "markAllRead": {
             "title": "Tout marquer comme lu ?",
             "description": "{count, plural, one {# fil quittera} other {# fils quitteront}} cette liste. Les demandes qui attendent encore une réponse sont aussi effacées, sans réponse.",
             "confirm": "Tout marquer comme lu"
         },
         "emptyNeeds": "Rien ne vous attend.",
+        "emptyChats": "Aucune discussion pour l’instant.",
         "emptyThreads": "Aucun fil pour l’instant.",
-        "emptyAutomations": "Aucune exécution automatique pour l’instant.",
         "running": "En cours",
         "startedBy": "Lancé par {name}",
         "moreFor": "Plus d’actions pour {title}",
@@ -107,7 +113,8 @@
         "closeTab": "Fermer {title}",
         "closeTabMenu": "Fermer l’onglet",
         "newThread": "Nouveau fil",
-        "general": "Général"
+        "general": "Général",
+        "moreTabs": "{count, plural, one {# fil ouvert de plus} other {# fils ouverts de plus}}"
     },
     "resumeChat": {
         "continue": "<verb>Continuer</verb> <name>{title}</name>",

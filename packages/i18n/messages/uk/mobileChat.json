@@ -381,22 +381,15 @@
         "close": "Закрити",
         "emptyDescription": "Тред відкривається, коли ви його починаєте або коли рутина чи інший колега дає цьому колезі роботу.",
         "emptyTitle": "Тредів ще немає",
-        "sections": {
+        "places": {
             "needsYou": "Чекає на вас",
-            "working": "У роботі",
-            "done": "Завершені"
+            "chats": "Чати",
+            "fromCoworkers": "Від колег"
         },
+        "placesLabel": "Місця тредів",
+        "emptyNeeds": "Ніщо не чекає на вас",
+        "emptyPlace": "Тут ще немає тредів",
         "showOlder": "Показати старіші треди",
-        "title": "Треди",
-        "origins": {
-            "all": "Усі треди",
-            "chat": "Чати",
-            "routine": "Рутини",
-            "webhook": "Вебхуки",
-            "coworker": "Колеги",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Фільтрувати треди за джерелом, {current}",
-            "empty": "Немає тредів із цього джерела"
-        }
+        "title": "Треди"
     }
 }

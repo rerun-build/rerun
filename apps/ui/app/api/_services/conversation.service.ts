@@ -17,8 +17,8 @@ import { ApiError } from '@/lib/api-error'
 import { refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineSession, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
-import { sourcesOf, type SessionHistoryFilter } from '@/lib/chat/history-filter'
-import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type GeneralThreadPage, type SessionKind, type SessionOutcome, type SessionStatus, sourcesOfThreadOrigin, type ThreadOrigin, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
+import { routineFilter, sourcesOf, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
+import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type GeneralThreadPage, type SessionKind, type SessionOutcome, type SessionStatus, sourcesOfThreadOrigin, type ThreadOrigin, type ToHandleList, reportBestEffortFailure, type RoutineRef } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -72,7 +72,8 @@ export function ownerFilterOf(agent: { kind: AgentKind }, caller: Actor): { filt
 // Session history for an agent: Supabase-mirrored sessions merged with
 // engine-only sessions that were initiated by another agent (call_agent),
 // so those show up in the history like regular ones until adopted.
-export async function listAgentSessions(agentId: string, actor?: Actor, filter: SessionHistoryFilter = 'all', before?: string): Promise<SessionHistoryPage> {
+// `routine` keeps the runs of one routine, `query` the threads whose title, routine or first message holds it.
+export async function listAgentSessions(agentId: string, actor?: Actor, filter: SessionHistoryFilter = 'all', before?: string, options: HistoryOptions = {}): Promise<SessionHistoryPage> {
     const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
     const owner = ownerFilterOf(agent, caller)
     if (!owner) return { entries: [], before: null }
@@ -84,18 +85,20 @@ export async function listAgentSessions(agentId: string, actor?: Actor, filter: 
     const sources = sourcesOf(filter)
     // Only `call_agent` opens a session on the engine alone, always with the source `agent`: a filter
     // that leaves it out has nothing to ask the Box for.
-    const readsEngine = !sources || sources.includes('agent')
+    const readsEngine = !options.routine && (!sources || sources.includes('agent'))
+    const needle = options.query ? sanitizeIlike(options.query) : ''
+    const searched = needle ? { or: { title: { ilike: `%${needle}%` }, automation_name: { ilike: `%${needle}%` }, first_message: { ilike: `%${needle}%` } } } : {}
 
     const [threads, general, target] = await Promise.all([
-        selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'thread', ...NOT_ARCHIVED, source: sources, updated_at: before ? { lte: before } : undefined }, { column: 'updated_at', ascending: false }, SESSION_HISTORY_LIMIT),
-        filter === 'all' && !before ? selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'general' }) : { data: [], error: null },
+        selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'thread', ...NOT_ARCHIVED, source: sources, updated_at: before ? { lte: before } : undefined, ...routineFilter(options.routine), ...searched }, { column: 'updated_at', ascending: false }, SESSION_HISTORY_LIMIT),
+        filter === 'all' && !before && !needle ? selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'general' }) : { data: [], error: null },
         readsEngine && !perMember ? resolveAgentTarget(agentId, 'use', caller).catch(() => null) : null,
     ])
     if (threads.error) throw threads.error
     const threadRows = threads.data ?? []
     const supabaseRows = [...(general.data ?? []), ...threadRows]
 
-    const engineSessions = target ? await listSessions(target.conn, target.engineAgentId).catch(() => []) : []
+    const engineSessions = (target ? await listSessions(target.conn, target.engineAgentId).catch(() => []) : []).filter(s => !needle || s.title.toLowerCase().includes(needle.toLowerCase()))
     const unmirrored = await engineOnlySessions(supabase, agent.id, engineSessions, threadRows, sources, before)
 
     const engineOriginIds = [...new Set(unmirrored.map(s => s.originAgentId).filter((v): v is string => !!v))]
@@ -231,7 +234,7 @@ export type ThreadRow = {
     firstMessage: string | null
 }
 
-export const THREAD_COLUMNS = ['id', 'title', 'status', 'source', 'created_at', 'updated_at', 'origin_agent_id', 'automation_name', 'outcome', 'first_message'] as const
+const THREAD_COLUMNS = ['id', 'title', 'status', 'source', 'created_at', 'updated_at', 'origin_agent_id', 'automation_name', 'outcome', 'first_message'] as const
 
 // General reads its threads a page at a time, newest first, the way it reads its turns: a coworker
 // that a webhook wakes all day opens hundreds of them.
@@ -244,11 +247,11 @@ export type ThreadPage = { threads: ThreadRow[]; before: string | null }
 // The threads General hangs under its messages, newest first. Read from Supabase alone: the engine
 // mirrors every conversation it opens on its own (`agent.session.created`), and the live state
 // comes from the board store, so there is nothing to ask the Box for here.
-export async function listAgentThreads(agentId: string, actor?: Actor, before?: string, origin?: ThreadOrigin): Promise<ThreadPage> {
+export async function listAgentThreads(agentId: string, actor?: Actor, before?: string, origin?: ThreadOrigin, routine?: RoutineRef): Promise<ThreadPage> {
     const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
     const owner = ownerFilterOf(agent, caller)
     if (!owner) return { threads: [], before: null }
-    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', THREAD_COLUMNS, { agent_id: agent.id, kind: 'thread', ...NOT_ARCHIVED, ...owner.filter, source: origin ? sourcesOfThreadOrigin(origin) : undefined, created_at: before ? { lte: before } : undefined }, { column: 'created_at', ascending: false }, THREAD_PAGE_SIZE)
+    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', THREAD_COLUMNS, { agent_id: agent.id, kind: 'thread', ...NOT_ARCHIVED, ...owner.filter, source: origin ? sourcesOfThreadOrigin(origin) : undefined, created_at: before ? { lte: before } : undefined, ...routineFilter(routine) }, { column: 'created_at', ascending: false }, THREAD_PAGE_SIZE)
     if (error) throw error
     const rows = data ?? []
     const threads = rows.map(row => ({
@@ -268,8 +271,8 @@ export async function listAgentThreads(agentId: string, actor?: Actor, before?: 
 
 // The threads of General as the app reads them, a page at a time, each with the name of the
 // coworker that opened it.
-export async function listGeneralThreads(ctx: WorkspaceContext, agentId: string, before?: string, origin?: ThreadOrigin): Promise<GeneralThreadPage> {
-    const page = await listAgentThreads(agentId, actorFromContext(ctx), before, origin)
+export async function listGeneralThreads(ctx: WorkspaceContext, agentId: string, before?: string, origin?: ThreadOrigin, routine?: RoutineRef): Promise<GeneralThreadPage> {
+    const page = await listAgentThreads(agentId, actorFromContext(ctx), before, origin, routine)
     const namesById = await originNames(createServiceRoleClient(), [...new Set(page.threads.map(thread => thread.originAgentId).filter((id): id is string => !!id))])
     return { threads: page.threads.map(thread => ({ ...thread, originAgentName: thread.originAgentId ? (namesById.get(thread.originAgentId) ?? null) : null })), before: page.before }
 }

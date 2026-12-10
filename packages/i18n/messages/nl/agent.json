@@ -32,18 +32,24 @@
         "close": "Sluiten",
         "filters": {
             "all": "Alle",
-            "chats": "Chats",
-            "automations": "Automatiseringen",
             "needs": "Wacht op jou"
         },
+        "places": {
+            "needsYou": "Wacht op jou",
+            "chats": "Chats",
+            "fromCoworkers": "Van coworkers",
+            "automations": "Automatiseringen"
+        },
+        "search": "Threads zoeken",
+        "noMatch": "Geen thread komt overeen.",
         "markAllRead": {
             "title": "Alles als gelezen markeren?",
             "description": "{count, plural, one {# thread verdwijnt} other {# threads verdwijnen}} uit deze lijst. Verzoeken die nog op een antwoord wachten, worden ook gewist, zonder antwoord.",
             "confirm": "Alles als gelezen markeren"
         },
         "emptyNeeds": "Er wacht niets op jou.",
+        "emptyChats": "Nog geen chat.",
         "emptyThreads": "Nog geen thread.",
-        "emptyAutomations": "Nog geen automatische run.",
         "running": "Bezig",
         "startedBy": "Gestart door {name}",
         "moreFor": "Meer voor {title}",
@@ -107,7 +113,8 @@
         "closeTab": "{title} sluiten",
         "closeTabMenu": "Tabblad sluiten",
         "newThread": "Nieuwe thread",
-        "general": "Algemeen"
+        "general": "Algemeen",
+        "moreTabs": "{count, plural, one {# andere open thread} other {# andere open threads}}"
     },
     "resumeChat": {
         "continue": "<verb>Verder met</verb> <name>{title}</name>",

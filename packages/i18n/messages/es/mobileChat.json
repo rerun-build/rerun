@@ -381,22 +381,15 @@
         "close": "Cerrar",
         "emptyDescription": "Un hilo se abre cuando inicias uno, o cuando una rutina u otro coworker le da trabajo a este.",
         "emptyTitle": "Aún no hay hilos",
-        "sections": {
+        "places": {
             "needsYou": "Te necesita",
-            "working": "Trabajando",
-            "done": "Terminados"
+            "chats": "Chats",
+            "fromCoworkers": "De coworkers"
         },
+        "placesLabel": "Ubicaciones de los hilos",
+        "emptyNeeds": "Nada te espera",
+        "emptyPlace": "Aún no hay hilos aquí",
         "showOlder": "Ver hilos anteriores",
-        "title": "Hilos",
-        "origins": {
-            "all": "Todos los hilos",
-            "chat": "Chats",
-            "routine": "Rutinas",
-            "webhook": "Webhooks",
-            "coworker": "Coworkers",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Filtrar hilos por origen, {current}",
-            "empty": "No hay hilos de este origen"
-        }
+        "title": "Hilos"
     }
 }

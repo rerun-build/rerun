@@ -3,7 +3,9 @@ import { act, createElement, type ReactNode, type RefObject } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { ThreadPlaces } from '@rerun/contracts'
 import type { SessionHistoryEntry, SessionHistoryPage } from '@/app/api/_services/conversation.service'
+import type { HistoryOptions } from '@/lib/chat/history-filter'
 
 vi.mock('next-intl', async () => {
     const { createTranslator } = await import('use-intl')
@@ -12,13 +14,15 @@ vi.mock('next-intl', async () => {
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
 
-const listAgentSessionsAction = vi.hoisted(() => vi.fn<(agentId: string, filter?: string, before?: string) => Promise<SessionHistoryPage>>())
+const listAgentSessionsAction = vi.hoisted(() => vi.fn<(agentId: string, filter?: string, before?: string, options?: HistoryOptions) => Promise<SessionHistoryPage>>())
+const places = vi.hoisted(() => ({ current: null as ThreadPlaces | null }))
+const attention = vi.hoisted(() => ({ current: [] as { id: string; title: string; status: string }[] }))
 const archiveConversationAction = vi.hoisted(() => vi.fn(async () => ({ ok: true as const })))
 const restoreConversationAction = vi.hoisted(() => vi.fn(async () => ({ ok: true as const })))
 const listArchivedAgentSessionsAction = vi.hoisted(() => vi.fn(async () => ({ entries: [] as SessionHistoryEntry[], total: 0 })))
-vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction, adoptEngineSessionAction: vi.fn(), listArchivedAgentSessionsAction, archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true) }))
+vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction, listAgentThreadPlacesAction: vi.fn(async () => places.current), adoptEngineSessionAction: vi.fn(), listArchivedAgentSessionsAction, archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true) }))
 vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ markSeen: vi.fn() }) }))
-vi.mock('@/hooks/useAttentionSessions', () => ({ useAttentionSessions: () => [] }))
+vi.mock('@/hooks/useAttentionSessions', () => ({ useAttentionSessions: () => attention.current }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: unknown) => unknown) => select({ sessions: [], setSessionStatus: vi.fn(), markSessionsHandled: vi.fn() }) }))
 vi.mock('@/components/dialogs/ConfirmDialog', () => ({ ConfirmDialog: ({ children }: { children: ReactNode }) => children }))
 vi.mock('@rerun/ui/inbox', () => ({ InboxRow: () => null }))
@@ -74,6 +78,8 @@ beforeEach(() => {
     vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver)
     observers = []
     listAgentSessionsAction.mockReset()
+    places.current = { chats: 2, fromCoworkers: 1, routines: [{ name: 'Daily digest', byTitle: false, source: 'schedule', runs: 3, lastFailed: true }] }
+    attention.current = []
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
@@ -87,9 +93,9 @@ afterEach(() => {
 
 const onThreadGone = vi.fn()
 
-async function render() {
+async function render(initialFilter: 'all' | 'needs' = 'all') {
     await act(async () => {
-        root.render(createElement(AgentChatsList, { agentId: 'a', agentName: 'Closer', activeSessionId: null, initialFilter: 'all', onSelect: vi.fn(), onRename: vi.fn(), onThreadGone, onCreateNew: vi.fn(), onClose: vi.fn() }))
+        root.render(createElement(AgentChatsList, { agentId: 'a', agentName: 'Closer', activeSessionId: null, initialFilter, onSelect: vi.fn(), onRename: vi.fn(), onThreadGone, onCreateNew: vi.fn(), onClose: vi.fn() }))
     })
 }
 
@@ -99,7 +105,7 @@ async function scrollToTheEnd() {
     })
 }
 
-const titles = () => [...container.querySelectorAll('button span.truncate')].map(node => node.textContent)
+const titles = () => [...container.querySelectorAll('button span.truncate.text-sm')].map(node => node.textContent)
 
 const chip = (label: string) => [...container.querySelectorAll('button')].find(button => button.textContent?.startsWith(label))!
 
@@ -130,7 +136,7 @@ describe('AgentChatsList', () => {
 
         await scrollToTheEnd()
 
-        expect(listAgentSessionsAction).toHaveBeenLastCalledWith('a', 'all', minutesAgo(2))
+        expect(listAgentSessionsAction).toHaveBeenLastCalledWith('a', 'chats', minutesAgo(2), undefined)
         expect(titles()).toEqual(['t1 title', 't2 title', 't3 title'])
 
         await scrollToTheEnd()
@@ -148,19 +154,31 @@ describe('AgentChatsList', () => {
         expect(listAgentSessionsAction).toHaveBeenCalledTimes(2)
     })
 
-    it('drops an older page that arrives after the chip changed', async () => {
+    it('drops an older page that arrives after the place changed', async () => {
         let resolveOlder: (page: SessionHistoryPage) => void = () => {}
         listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: minutesAgo(1) })
         listAgentSessionsAction.mockReturnValueOnce(new Promise(resolve => (resolveOlder = resolve)))
-        listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('chat', minutesAgo(5))], before: null })
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [{ ...entry('peer', minutesAgo(5)), source: 'agent' }], before: null })
         await render()
         await scrollToTheEnd()
 
-        await act(async () => chip('Chats').click())
-        await act(async () => resolveOlder({ entries: [entry('stale', minutesAgo(9))], before: null }))
+        await act(async () => chip('From coworkers').click())
+        await act(async () => resolveOlder({ entries: [{ ...entry('stale', minutesAgo(9)), source: 'agent' }], before: null }))
 
-        expect(listAgentSessionsAction).toHaveBeenLastCalledWith('a', 'chats')
-        expect(titles()).toEqual(['chat title'])
+        expect(listAgentSessionsAction).toHaveBeenLastCalledWith('a', 'coworkers', undefined, undefined)
+        expect(titles()).toEqual(['peer title'])
+    })
+
+    it('keeps From coworkers when none is counted: a conversation left on the engine alone still shows there', async () => {
+        places.current = { ...places.current!, fromCoworkers: 0 }
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: null })
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [{ ...entry('peer', minutesAgo(5)), id: null, source: 'agent' }], before: null })
+        await render()
+
+        expect(chip('From coworkers').textContent?.trim()).toBe('From coworkers')
+        await act(async () => chip('From coworkers').click())
+
+        expect(titles()).toEqual(['peer title'])
     })
 
     it('offers to try again when an older page fails', async () => {
@@ -177,5 +195,55 @@ describe('AgentChatsList', () => {
         await scrollToTheEnd()
 
         expect(titles()).toEqual(['t1 title', 't2 title'])
+    })
+
+    it('opens on Chats, and lists the runs of one routine under its own line, counted', async () => {
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: null })
+        const run = { ...entry('r1', minutesAgo(3)), source: 'schedule' as const, automationName: 'Daily digest' }
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [run], before: null })
+        await render()
+
+        expect(listAgentSessionsAction).toHaveBeenCalledWith('a', 'chats', undefined, undefined)
+        expect(chip('Chats').getAttribute('aria-current')).toBe('page')
+        expect(chip('Daily digest').textContent).toBe('Daily digest3')
+
+        await act(async () => chip('Daily digest').click())
+
+        expect(listAgentSessionsAction).toHaveBeenLastCalledWith('a', 'automations', undefined, { routine: { name: 'Daily digest', byTitle: false } })
+        expect(titles()).toEqual(['r1 title'])
+        expect(container.textContent).not.toContain('Archived')
+    })
+
+    it('opens on Needs you when a request waits, without reading the history', async () => {
+        attention.current = [{ id: 'w1', title: 'Which discount?', status: 'awaiting_question' }]
+        await render()
+
+        expect(chip('Needs you').getAttribute('aria-current')).toBe('page')
+        expect(listAgentSessionsAction).not.toHaveBeenCalled()
+    })
+
+    it('searches every thread of the coworker once the typing pauses, and the field closes when left empty', async () => {
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: null })
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('old', minutesAgo(900))], before: null })
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: null })
+        await render()
+
+        await act(async () => container.querySelector<HTMLButtonElement>('button[aria-label="Search threads"]')!.click())
+        const field = container.querySelector<HTMLInputElement>('input[aria-label="Search threads"]')!
+        await act(async () => {
+            const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!
+            setValue.call(field, 'old')
+            field.dispatchEvent(new Event('input', { bubbles: true }))
+        })
+        await act(async () => new Promise(resolve => setTimeout(resolve, 300)))
+
+        expect(listAgentSessionsAction).toHaveBeenLastCalledWith('a', 'all', undefined, { query: 'old' })
+        expect(titles()).toEqual(['old title'])
+        expect(container.querySelector('[aria-current="page"]')).toBeNull()
+
+        await act(async () => field.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
+
+        expect(container.querySelector('input[aria-label="Search threads"]')).toBeNull()
+        expect(titles()).toEqual(['t1 title'])
     })
 })

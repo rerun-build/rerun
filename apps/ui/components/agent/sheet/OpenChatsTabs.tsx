@@ -6,6 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
@@ -33,6 +34,8 @@ type OpenChatsTabsProps = {
     rename?: SessionRename
     // Conversations that are not the board's sessions (the Chief of Staff's threads) say their own status.
     statusOf?: (tab: SessionTab) => SessionStatus | undefined
+    // Past it, the older threads fold into a menu; the active one always stays in the row.
+    maxVisible?: number
 }
 
 /**
@@ -41,7 +44,7 @@ type OpenChatsTabsProps = {
  * Too many to fit, the row scrolls and only the edge still hiding a tab fades. A thread is renamed
  * where its title stands: the tab turns into a field, and a save that failed says so under the row.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, rename, statusOf }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, rename, statusOf, maxVisible }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -56,6 +59,8 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
     const general = isGeneralTab(tabs[0]) ? tabs[0] : null
     const offset = general ? 1 : 0
     const threads = tabs.slice(offset)
+    const indexed = threads.map((tab, i) => ({ tab, index: i + offset }))
+    const { visible, hidden } = foldTabs(indexed, activeIndex, maxVisible)
 
     const stateOf = (tab: SessionTab): TabState => tabStateOf(statusOf ? statusOf(tab) : tab.id ? statusById.get(tab.id) : undefined)
 
@@ -73,8 +78,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
                 )}
                 <div ref={setScroller} className="min-w-0 overflow-x-auto [scrollbar-width:none]" style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}>
                     <div className="flex w-max items-center gap-1">
-                        {threads.map((tab, i) => {
-                            const index = i + offset
+                        {visible.map(({ tab, index }) => {
                             const sessionId = tab.id
                             if (rename && renaming && sessionId && renaming.id === sessionId) {
                                 return <TabRenameField key={tab.uid} title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
@@ -94,6 +98,29 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
                         })}
                     </div>
                 </div>
+                {hidden.length > 0 && (
+                    <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                            <button
+                                type="button"
+                                aria-label={t('moreTabs', { count: hidden.length })}
+                                className="flex h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs font-medium tabular-nums text-muted-foreground transition-colors hover:bg-muted/50 hover:text-foreground data-[state=open]:bg-muted"
+                            >
+                                {hidden.some(({ tab }) => stateOf(tab) === 'needs') && <StateDot state="needs" />}+{hidden.length}
+                            </button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="start" className="w-64">
+                            {hidden.map(({ tab, index }) => (
+                                <DropdownMenuItem key={tab.uid} onSelect={() => onSelect(index)}>
+                                    <span className="flex size-4 shrink-0 items-center justify-center">
+                                        <StateDot state={stateOf(tab)} />
+                                    </span>
+                                    <span className="truncate">{tab.title}</span>
+                                </DropdownMenuItem>
+                            ))}
+                        </DropdownMenuContent>
+                    </DropdownMenu>
+                )}
                 <button
                     type="button"
                     aria-label={t('newThread')}
@@ -110,6 +137,18 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
             )}
         </div>
     )
+}
+
+type IndexedTab = { tab: SessionTab; index: number }
+
+// The newest threads stay in the row (they open at the end), and the active one replaces the oldest
+// of them when it is among the folded ones.
+export function foldTabs(tabs: IndexedTab[], activeIndex: number, maxVisible?: number): { visible: IndexedTab[]; hidden: IndexedTab[] } {
+    if (!maxVisible || tabs.length <= maxVisible) return { visible: tabs, hidden: [] }
+    let visible = tabs.slice(-maxVisible)
+    const active = tabs.find(item => item.index === activeIndex)
+    if (active && !visible.includes(active)) visible = [active, ...visible.slice(1)]
+    return { visible, hidden: tabs.filter(item => !visible.includes(item)).reverse() }
 }
 
 type ThreadTabProps = {

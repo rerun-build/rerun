@@ -32,18 +32,24 @@
         "close": "Cerrar",
         "filters": {
             "all": "Todos",
-            "chats": "Chats",
-            "automations": "Automatizaciones",
             "needs": "Te necesita"
         },
+        "places": {
+            "needsYou": "Te necesita",
+            "chats": "Chats",
+            "fromCoworkers": "De coworkers",
+            "automations": "Automatizaciones"
+        },
+        "search": "Buscar hilos",
+        "noMatch": "Ningún hilo coincide.",
         "markAllRead": {
             "title": "¿Marcar todo como leído?",
             "description": "{count, plural, one {# hilo saldrá} other {# hilos saldrán}} de esta lista. Las solicitudes que aún esperan respuesta también se borran, sin responderse.",
             "confirm": "Marcar todo como leído"
         },
         "emptyNeeds": "Nada te espera.",
+        "emptyChats": "Aún no hay chats.",
         "emptyThreads": "Aún no hay hilos.",
-        "emptyAutomations": "Aún no hay ejecuciones automáticas.",
         "running": "En curso",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Más opciones de {title}",
@@ -107,7 +113,8 @@
         "closeTab": "Cerrar {title}",
         "closeTabMenu": "Cerrar pestaña",
         "newThread": "Nuevo hilo",
-        "general": "General"
+        "general": "General",
+        "moreTabs": "{count, plural, one {# hilo abierto más} other {# hilos abiertos más}}"
     },
     "resumeChat": {
         "continue": "<verb>Continuar</verb> <name>{title}</name>",

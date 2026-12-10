@@ -381,22 +381,15 @@
         "close": "إغلاق",
         "emptyDescription": "تُفتح سلسلة عندما تبدأ واحدة، أو عندما تُسند مهمة روتينية أو زميل آخر عملًا إلى هذا الزميل.",
         "emptyTitle": "لا سلاسل بعد",
-        "sections": {
+        "places": {
             "needsYou": "بانتظارك",
-            "working": "قيد العمل",
-            "done": "مكتملة"
+            "chats": "الدردشات",
+            "fromCoworkers": "من الزملاء"
         },
+        "placesLabel": "أماكن السلاسل",
+        "emptyNeeds": "لا شيء ينتظرك",
+        "emptyPlace": "لا سلاسل هنا بعد",
         "showOlder": "عرض السلاسل الأقدم",
-        "title": "السلاسل",
-        "origins": {
-            "all": "كل السلاسل",
-            "chat": "الدردشات",
-            "routine": "الروتينات",
-            "webhook": "خطافات الويب",
-            "coworker": "الزملاء",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "تصفية السلاسل حسب المصدر، {current}",
-            "empty": "لا سلاسل من هذا المصدر"
-        }
+        "title": "السلاسل"
     }
 }

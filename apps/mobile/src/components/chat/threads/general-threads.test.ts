@@ -1,6 +1,6 @@
 import type { Conversation } from '@rerun/contracts'
 
-import { generalThreadsOf, originChoices, threadGroups, threadOrigins, threadsFrom, waitingThreadCount, withOlderThreads, type ThreadItem } from '@/components/chat/threads/general-threads'
+import { generalThreadsOf, placesHeld, threadsIn, waitingThreadCount, waitingThreads, withOlderThreads, type ThreadItem } from '@/components/chat/threads/general-threads'
 
 const conversation = (id: string | null, createdAt: string | undefined, extra: Partial<Conversation> = {}): Conversation => ({ id, agentId: 'a', engineSessionId: `engine-${id}`, title: `${id} title`, status: 'idle', source: 'dashboard', updatedAt: '2026-11-10T09:00:00Z', originAgentName: null, kind: 'thread', createdAt, ...extra })
 
@@ -21,61 +21,43 @@ describe('generalThreadsOf', () => {
     })
 })
 
-describe('threadGroups', () => {
+describe('what waits on the person', () => {
     const thread = (id: string, status: ThreadItem['status']): ThreadItem => ({ id, title: id, status, source: 'dashboard', automationName: null, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z' })
 
-    it('puts what waits on the person first, a failure included, then what runs, then the rest', () => {
-        const groups = threadGroups([thread('done', 'idle'), thread('asks', 'awaiting_question'), thread('runs', 'working'), thread('failed', 'error'), thread('approve', 'awaiting_approval')])
-        expect(groups.map(group => [group.key, group.threads.map(item => item.id)])).toEqual([
-            ['needsYou', ['asks', 'failed', 'approve']],
-            ['working', ['runs']],
-            ['done', ['done']],
-        ])
-    })
-
-    it('leaves empty groups out and counts what waits', () => {
-        const threads = [thread('a', 'idle'), thread('b', 'error')]
-        expect(threadGroups(threads).map(group => group.key)).toEqual(['needsYou', 'done'])
-        expect(waitingThreadCount(threads)).toBe(1)
-        expect(threadGroups([])).toEqual([])
+    it('is a question, an approval or a failure, in the order they came', () => {
+        const threads = [thread('done', 'idle'), thread('asks', 'awaiting_question'), thread('runs', 'working'), thread('failed', 'error'), thread('approve', 'awaiting_approval')]
+        expect(waitingThreads(threads).map(item => item.id)).toEqual(['asks', 'failed', 'approve'])
+        expect(waitingThreadCount(threads)).toBe(3)
+        expect(waitingThreads([])).toEqual([])
     })
 })
 
-describe('the origin of a thread', () => {
-    const from = (id: string, source: ThreadItem['source']): ThreadItem => ({ id, title: id, status: 'idle', source, automationName: null, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z' })
+describe('the place of a thread', () => {
+    const from = (id: string, source: ThreadItem['source'], automationName: string | null = null): ThreadItem => ({ id, title: id, status: 'idle', source, automationName, outcome: null, originAgentName: null, createdAt: '2026-11-08T08:00:00Z' })
 
-    it('tells a chat, a routine, a webhook and another coworker apart', () => {
+    it('tells a chat and another coworker apart', () => {
         const threads = (['dashboard', 'builder', 'api', 'schedule', 'trigger', 'agent', 'delegate'] as const).map(source => from(source, source))
-        expect(threadsFrom(threads, 'chat').map(thread => thread.id)).toEqual(['dashboard', 'builder', 'api'])
-        expect(threadsFrom(threads, 'routine').map(thread => thread.id)).toEqual(['schedule'])
-        expect(threadsFrom(threads, 'webhook').map(thread => thread.id)).toEqual(['trigger'])
-        expect(threadsFrom(threads, 'coworker').map(thread => thread.id)).toEqual(['agent', 'delegate'])
+        expect(threadsIn(threads, { origin: 'chat' }).map(thread => thread.id)).toEqual(['dashboard', 'builder', 'api'])
+        expect(threadsIn(threads, { origin: 'coworker' }).map(thread => thread.id)).toEqual(['agent', 'delegate'])
+        expect(threadsIn(threads, {}).map(thread => thread.id)).toHaveLength(7)
     })
 
-    it('lists the origins the threads hold, in a fixed order, with how many each started', () => {
-        const threads = [from('w1', 'trigger'), from('c1', 'dashboard'), from('w2', 'trigger'), from('a1', 'delegate')]
-        expect(threadOrigins(threads)).toEqual([
-            { origin: 'chat', count: 1 },
-            { origin: 'webhook', count: 2 },
-            { origin: 'coworker', count: 1 },
-        ])
-        expect(threadOrigins([])).toEqual([])
+    it('keeps the runs of one routine, named by their routine or by their title', () => {
+        const threads = [from('r1', 'schedule', 'Weekly leads'), from('Daily digest', 'trigger'), from('r2', 'schedule', 'Weekly leads'), from('chat', 'dashboard', 'Weekly leads')]
+        expect(threadsIn(threads, { routine: { name: 'Weekly leads', byTitle: false } }).map(thread => thread.id)).toEqual(['r1', 'r2'])
+        expect(threadsIn(threads, { routine: { name: 'Daily digest', byTitle: true } }).map(thread => thread.id)).toEqual(['Daily digest'])
     })
 
-    it('offers every origin, uncounted, while the list does not hold every thread', () => {
-        const threads = [from('w1', 'trigger'), from('w2', 'trigger')]
-        expect(originChoices(threads, true)).toEqual([{ origin: 'webhook', count: 2 }])
-        expect(originChoices(threads, false)).toEqual([
-            { origin: 'chat', count: null },
-            { origin: 'routine', count: null },
-            { origin: 'webhook', count: null },
-            { origin: 'coworker', count: null },
-        ])
-    })
-
-    it('keeps the threads of one origin, or all of them', () => {
-        const threads = [from('w1', 'trigger'), from('r1', 'schedule'), from('w2', 'trigger')]
-        expect(threadsFrom(threads, 'webhook').map(thread => thread.id)).toEqual(['w1', 'w2'])
-        expect(threadsFrom(threads, 'all').map(thread => thread.id)).toEqual(['w1', 'r1', 'w2'])
+    it('finds the places in the threads it holds when the hub cannot count them, each routine from its newest run', () => {
+        const run = (id: string, source: ThreadItem['source'], automationName: string | null, outcome: ThreadItem['outcome'] = null): ThreadItem => ({ ...from(id, source, automationName), outcome })
+        const held = [run('r2', 'schedule', 'Weekly leads', 'failed'), from('chat', 'dashboard'), run('Daily digest', 'trigger', null), run('r1', 'schedule', 'Weekly leads')]
+        expect(placesHeld(held)).toEqual({
+            fromCoworkers: false,
+            routines: [
+                { name: 'Weekly leads', byTitle: false, source: 'schedule', lastFailed: true },
+                { name: 'Daily digest', byTitle: true, source: 'trigger', lastFailed: false },
+            ],
+        })
+        expect(placesHeld([from('d', 'delegate')]).fromCoworkers).toBe(true)
     })
 })

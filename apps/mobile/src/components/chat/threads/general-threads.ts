@@ -1,4 +1,4 @@
-import { needsHuman, threadOriginOf, threadOriginSchema, type Conversation, type SessionStatus, type ThreadOrigin } from '@rerun/contracts'
+import { isRunOf, needsHuman, routineRefOf, threadOriginOf, type Conversation, type RoutineRef, type SessionStatus, type ThreadOrigin, type ThreadRoutine } from '@rerun/contracts'
 
 export type ThreadItem = Pick<Conversation, 'title' | 'status' | 'source' | 'automationName' | 'outcome' | 'originAgentName'> & { id: string; createdAt: string; firstMessage?: string | null }
 
@@ -36,39 +36,34 @@ export function threadStateOf(status: SessionStatus): ThreadState {
     return 'done'
 }
 
-export type ThreadGroupKey = 'needsYou' | 'working' | 'done'
-
-const GROUP_ORDER: ThreadGroupKey[] = ['needsYou', 'working', 'done']
-
-function groupOf(thread: ThreadItem): ThreadGroupKey {
+function waitsOnPerson(thread: ThreadItem): boolean {
     const state = threadStateOf(thread.status)
-    if (state === 'needs' || state === 'error') return 'needsYou'
-    return state === 'live' ? 'working' : 'done'
+    return state === 'needs' || state === 'error'
 }
 
-// The Threads sheet: what waits on the person (a question, an approval, a failure), what runs, then
-// the rest, in the order they came. Empty groups are left out.
-export function threadGroups(threads: readonly ThreadItem[]): { key: ThreadGroupKey; threads: ThreadItem[] }[] {
-    return GROUP_ORDER.map(key => ({ key, threads: threads.filter(thread => groupOf(thread) === key) })).filter(group => group.threads.length > 0)
+// What waits on the person: a question, an approval, a failure.
+export const waitingThreads = (threads: readonly ThreadItem[]) => threads.filter(waitsOnPerson)
+
+export const waitingThreadCount = (threads: readonly ThreadItem[]) => waitingThreads(threads).length
+
+// The threads of one place of the Threads sheet: those one kind of event started, or the runs of one
+// routine. An empty filter keeps them all.
+export type ThreadFilter = { origin?: ThreadOrigin; routine?: RoutineRef }
+
+export const threadsIn = (threads: readonly ThreadItem[], filter: ThreadFilter) => threads.filter(thread => (!filter.origin || threadOriginOf(thread.source) === filter.origin) && (!filter.routine || isRunOf(thread, filter.routine)))
+
+export type HeldRoutine = Omit<ThreadRoutine, 'runs'>
+
+// The places the threads a list holds show by themselves, for when the hub could not count them (a hub
+// older than the places, no network): whether another coworker opened any, and each routine from its
+// newest run. No counts: the list may not hold every thread.
+export function placesHeld(threads: readonly ThreadItem[]): { fromCoworkers: boolean; routines: HeldRoutine[] } {
+    const routines = new Map<string, HeldRoutine>()
+    for (const thread of threads) {
+        if (thread.source !== 'schedule' && thread.source !== 'trigger') continue
+        const ref = routineRefOf(thread)
+        const key = `${ref.byTitle}:${ref.name}`
+        if (!routines.has(key)) routines.set(key, { ...ref, source: thread.source, lastFailed: thread.outcome === 'failed' })
+    }
+    return { fromCoworkers: threads.some(thread => threadOriginOf(thread.source) === 'coworker'), routines: [...routines.values()] }
 }
-
-export type OriginChoice = ThreadOrigin | 'all'
-
-// `count` is null while the hub still holds threads the list has not read: how many each origin
-// started is then unknown.
-export type OriginEntry = { origin: ThreadOrigin; count: number | null }
-
-// The origins the list holds, with how many threads each started, in a fixed order.
-export function threadOrigins(threads: readonly ThreadItem[]): { origin: ThreadOrigin; count: number }[] {
-    return threadOriginSchema.options.map(origin => ({ origin, count: threads.filter(thread => threadOriginOf(thread.source) === origin).length })).filter(entry => entry.count > 0)
-}
-
-// What the Threads sheet's filter offers: the origins of the threads when the list holds them all,
-// every origin, uncounted, when older ones are left on the hub.
-export function originChoices(threads: readonly ThreadItem[], complete: boolean): OriginEntry[] {
-    return complete ? threadOrigins(threads) : threadOriginSchema.options.map(origin => ({ origin, count: null }))
-}
-
-export const threadsFrom = (threads: readonly ThreadItem[], origin: OriginChoice) => (origin === 'all' ? [...threads] : threads.filter(thread => threadOriginOf(thread.source) === origin))
-
-export const waitingThreadCount = (threads: readonly ThreadItem[]) => threads.filter(thread => groupOf(thread) === 'needsYou').length

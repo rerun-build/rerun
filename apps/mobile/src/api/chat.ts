@@ -1,4 +1,4 @@
-import { TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type AgentView, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type SkillProposal, type SkillProposalDecision, type ThreadOrigin } from '@rerun/contracts'
+import { TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type AgentView, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
 
 import { hub, hubConditional } from '@/api/client'
 
@@ -10,8 +10,12 @@ export async function fetchAgentView(caller: Caller, agentId: string): Promise<A
 
 // The threads of a coworker's General opened at or before `before`, newest first, only those `origin`
 // started when it is given.
-export async function fetchGeneralThreads(caller: Caller, agentId: string, before?: string, origin?: ThreadOrigin): Promise<GeneralThreadPage> {
-    return hub(mobileApi.listGeneralThreads, { ...caller, params: { id: agentId }, query: { ...(before && { before }), ...(origin && { origin }) } })
+export async function fetchGeneralThreads(caller: Caller, agentId: string, before?: string, origin?: ThreadOrigin, routine?: RoutineRef): Promise<GeneralThreadPage> {
+    return hub(mobileApi.listGeneralThreads, { ...caller, params: { id: agentId }, query: { ...(before && { before }), ...(origin && { origin }), ...(routine && { routine: routine.name, ...(routine.byTitle && { routineByTitle: 'true' as const }) }) } })
+}
+
+export async function fetchThreadPlaces(caller: Caller, agentId: string): Promise<ThreadPlaces> {
+    return hub(mobileApi.listThreadPlaces, { ...caller, params: { id: agentId } })
 }
 
 export async function fetchAgentConversations(caller: Caller, agentId: string): Promise<Conversation[]> {

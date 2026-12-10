@@ -381,22 +381,15 @@
         "close": "Fechar",
         "emptyDescription": "Um tópico abre quando você inicia um, ou quando uma rotina ou outro coworker passa algum trabalho para este.",
         "emptyTitle": "Nenhum tópico ainda",
-        "sections": {
+        "places": {
             "needsYou": "Precisa de você",
-            "working": "Trabalhando",
-            "done": "Concluídos"
+            "chats": "Chats",
+            "fromCoworkers": "De coworkers"
         },
+        "placesLabel": "Locais dos tópicos",
+        "emptyNeeds": "Nada espera por você",
+        "emptyPlace": "Nenhum tópico aqui ainda",
         "showOlder": "Mostrar tópicos mais antigos",
-        "title": "Tópicos",
-        "origins": {
-            "all": "Todos os tópicos",
-            "chat": "Chats",
-            "routine": "Rotinas",
-            "webhook": "Webhooks",
-            "coworker": "Coworkers",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Filtrar tópicos por origem, {current}",
-            "empty": "Nenhum tópico desta origem"
-        }
+        "title": "Tópicos"
     }
 }

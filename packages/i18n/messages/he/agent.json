@@ -32,18 +32,24 @@
         "close": "סגירה",
         "filters": {
             "all": "הכול",
-            "chats": "צ'אטים",
-            "automations": "אוטומציות",
             "needs": "מחכה לך"
         },
+        "places": {
+            "needsYou": "מחכה לך",
+            "chats": "צ'אטים",
+            "fromCoworkers": "מעמיתים",
+            "automations": "אוטומציות"
+        },
+        "search": "חיפוש בשרשורים",
+        "noMatch": "אין שרשור תואם.",
         "markAllRead": {
             "title": "לסמן הכול כנקרא?",
             "description": "{count, plural, one {שרשור אחד ייצא} two {שני שרשורים ייצאו} other {# שרשורים ייצאו}} מהרשימה הזו. גם בקשות שעדיין ממתינות לתשובה יימחקו, בלי לקבל תשובה.",
             "confirm": "לסמן הכול כנקרא"
         },
         "emptyNeeds": "שום דבר לא מחכה לך.",
+        "emptyChats": "עדיין אין צ'אטים.",
         "emptyThreads": "עדיין אין שרשורים.",
-        "emptyAutomations": "עדיין אין הרצה אוטומטית.",
         "running": "פועל",
         "startedBy": "הותחל על ידי {name}",
         "moreFor": "עוד עבור {title}",
@@ -107,7 +113,8 @@
         "closeTab": "לסגור את {title}",
         "closeTabMenu": "לסגור את הלשונית",
         "newThread": "שרשור חדש",
-        "general": "כללי"
+        "general": "כללי",
+        "moreTabs": "{count, plural, one {שרשור פתוח נוסף} two {# שרשורים פתוחים נוספים} other {# שרשורים פתוחים נוספים}}"
     },
     "resumeChat": {
         "continue": "<verb>להמשיך</verb> <name>{title}</name>",

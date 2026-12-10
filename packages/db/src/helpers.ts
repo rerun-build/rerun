@@ -17,6 +17,8 @@ export type FilterValue<T> =
     | T
     | T[]
     | { in: T[] }
+    // NOT IN, which like SQL leaves out the rows where the column is null.
+    | { notIn: T[] }
     | { eq: T }
     | { neq: T }
     | { gt: T }
@@ -144,6 +146,7 @@ function orCondition(column: string, value: unknown): string {
     if (Array.isArray(value)) return `${column}.in.(${value.map(quoteOrValue).join(',')})`
     if (value !== null && typeof value === 'object') {
         if ('in' in value) return `${column}.in.(${(value.in as unknown[]).map(quoteOrValue).join(',')})`
+        if ('notIn' in value) return `${column}.not.in.(${(value.notIn as unknown[]).map(quoteOrValue).join(',')})`
         if ('eq' in value) return `${column}.eq.${quoteOrValue(value.eq)}`
         if ('neq' in value) return `${column}.neq.${quoteOrValue(value.neq)}`
         if ('gt' in value) return `${column}.gt.${quoteOrValue(value.gt)}`
@@ -184,6 +187,8 @@ function applyFilters<T extends TableName>(query: any, filters: Filters<T>) {
 
             if ('in' in value) {
                 query = query.in(key, value.in)
+            } else if ('notIn' in value) {
+                query = query.not(key, 'in', `(${(value.notIn as unknown[]).map(quoteOrValue).join(',')})`)
             } else if ('eq' in value) {
                 query = query.eq(key, value.eq)
             } else if ('neq' in value) {

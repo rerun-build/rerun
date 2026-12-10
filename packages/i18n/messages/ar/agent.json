@@ -32,18 +32,24 @@
         "close": "إغلاق",
         "filters": {
             "all": "الكل",
-            "chats": "الدردشات",
-            "automations": "الأتمتة",
             "needs": "تحتاجك"
         },
+        "places": {
+            "needsYou": "تحتاجك",
+            "chats": "الدردشات",
+            "fromCoworkers": "من الزملاء",
+            "automations": "الأتمتة"
+        },
+        "search": "ابحث في المحادثات",
+        "noMatch": "لا توجد محادثة مطابقة.",
         "markAllRead": {
             "title": "تعليم الكل كمقروء؟",
             "description": "{count, plural, zero {لن تغادر أي محادثة} one {ستغادر محادثة واحدة} two {ستغادر محادثتان} few {ستغادر # محادثات} many {ستغادر # محادثة} other {ستغادر # محادثة}} هذه القائمة. تُمسح أيضًا الطلبات التي لا تزال تنتظر إجابة، دون الرد عليها.",
             "confirm": "تعليم الكل كمقروء"
         },
         "emptyNeeds": "لا شيء ينتظرك.",
+        "emptyChats": "لا توجد دردشات بعد.",
         "emptyThreads": "لا توجد محادثات بعد.",
-        "emptyAutomations": "لا يوجد تشغيل آلي بعد.",
         "running": "قيد التشغيل",
         "startedBy": "بدأها {name}",
         "moreFor": "المزيد لـ {title}",
@@ -107,7 +113,8 @@
         "closeTab": "إغلاق {title}",
         "closeTabMenu": "إغلاق علامة التبويب",
         "newThread": "محادثة جديدة",
-        "general": "عام"
+        "general": "عام",
+        "moreTabs": "{count, plural, zero {لا محادثات مفتوحة أخرى} one {محادثة مفتوحة أخرى} two {محادثتان مفتوحتان أخريان} few {# محادثات مفتوحة أخرى} many {# محادثة مفتوحة أخرى} other {# محادثة مفتوحة أخرى}}"
     },
     "resumeChat": {
         "continue": "<verb>متابعة</verb> <name>{title}</name>",

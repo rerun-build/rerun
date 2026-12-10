@@ -3,21 +3,22 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { fetchGeneralThreads } from '@/api/chat'
 
-import { GENERAL_THREAD_PAGE, generalThreadsOf, originChoices, threadsFrom, withOlderThreads, type OriginChoice, type OriginEntry, type ThreadItem } from './general-threads'
+import { GENERAL_THREAD_PAGE, generalThreadsOf, threadsIn, withOlderThreads, type ThreadFilter, type ThreadItem } from './general-threads'
 
 type Caller = { accessToken: string; workspaceId: number }
 
 export type GeneralThreadFeed = { threads: ThreadItem[]; olderLeft: boolean; loadingOlder: boolean; loadOlder: () => Promise<void> }
 
-// `origins`: what the Threads sheet's filter offers. `settled`: false while the first page of the
-// origin picked is on its way.
-export type FilteredThreadFeed = GeneralThreadFeed & { origins: OriginEntry[]; settled: boolean }
+// `settled`: false while the first page of the place picked is on its way.
+export type FilteredThreadFeed = GeneralThreadFeed & { settled: boolean }
 
-// The pages read from the hub for one origin. `cursor`: the `before` of the next page, null at the
-// first thread, undefined until a page has been read.
-type Pages = { origin: OriginChoice; threads: ThreadItem[]; cursor: string | null | undefined; failed: boolean }
+// The pages read from the hub for one filter, by its key. `cursor`: the `before` of the next page, null
+// at the first thread, undefined until a page has been read.
+type Pages = { key: string; threads: ThreadItem[]; cursor: string | null | undefined; failed: boolean }
 
-const unread = (origin: OriginChoice): Pages => ({ origin, threads: [], cursor: undefined, failed: false })
+const unread = (key: string): Pages => ({ key, threads: [], cursor: undefined, failed: false })
+
+const NO_FILTER: ThreadFilter = {}
 
 const byNewest = (a: ThreadItem, b: ThreadItem) => b.createdAt.localeCompare(a.createdAt)
 
@@ -29,27 +30,33 @@ const RETRY_MS = 5_000
  * newest come from the list of conversations the screen already holds and follows live; the older ones
  * are read from the hub as the person scrolls up to them.
  *
- * With an `origin`, only the threads it started. A list that holds every thread of the coworker is
- * filtered where it is; otherwise the hub reads that origin's pages, from its newest.
+ * With a `filter`, only the threads one origin started or the runs of one routine. A list that holds
+ * every thread of the coworker is filtered where it is; otherwise the hub reads that place's pages,
+ * from its newest.
  */
-export function useGeneralThreads(caller: Caller | null, agentId: string, conversations: readonly Conversation[], origin: OriginChoice = 'all'): FilteredThreadFeed {
+export function useGeneralThreads(caller: Caller | null, agentId: string, conversations: readonly Conversation[], filter: ThreadFilter = NO_FILTER): FilteredThreadFeed {
     const listed = useMemo(() => generalThreadsOf(conversations), [conversations])
+    // The list holds every thread touched since its oldest conversation was: the hub reads a place's
+    // older threads from there, never again through the ones already shown.
+    const heldSince = useMemo(() => conversations.reduce<string | undefined>((min, conversation) => (conversation.kind !== 'thread' || (min !== undefined && conversation.updatedAt >= min) ? min : conversation.updatedAt), undefined), [conversations])
     const complete = listed.length <= GENERAL_THREAD_PAGE
-    const filtered = origin !== 'all'
+    // The filter is read through its key: an object in the deps would read the hub on every render.
+    const key = JSON.stringify(filter)
+    const filtered = !!filter.origin || !!filter.routine
     const readsHub = filtered && !complete
-    const newest = useMemo(() => (filtered ? threadsFrom(listed, origin) : listed.slice(0, GENERAL_THREAD_PAGE)), [listed, filtered, origin])
-    const [read, setRead] = useState<Pages>(() => unread(origin))
-    const pages = read.origin === origin ? read : unread(origin)
+    const newest = useMemo(() => (filtered ? threadsIn(listed, JSON.parse(key) as ThreadFilter) : listed.slice(0, GENERAL_THREAD_PAGE)), [listed, filtered, key])
+    const [read, setRead] = useState<Pages>(() => unread(key))
+    const pages = read.key === key ? read : unread(key)
     const [loadingOlder, setLoadingOlder] = useState(false)
     const loading = useRef(false)
     const failedAt = useRef(0)
     // Read when a page is asked for: a token refreshed meanwhile is not a new list.
     const callerRef = useRef(caller)
-    // A page that comes back once another origin is picked is dropped.
-    const originRef = useRef(origin)
+    // A page that comes back once another place is picked is dropped.
+    const keyRef = useRef(key)
     useEffect(() => {
         callerRef.current = caller
-        originRef.current = origin
+        keyRef.current = key
     })
 
     const threads = useMemo(() => {
@@ -62,16 +69,17 @@ export function useGeneralThreads(caller: Caller | null, agentId: string, conver
 
     const loadOlder = useCallback(async () => {
         const caller = callerRef.current
-        const before = filtered ? (cursor ?? undefined) : oldest
+        const before = filtered ? (cursor === undefined ? heldSince : (cursor ?? undefined)) : oldest
         if (!caller || !olderLeft || (!filtered && !before) || loading.current || Date.now() - failedAt.current < RETRY_MS) return
         loading.current = true
         setLoadingOlder(true)
-        const keep = (update: (current: Pages) => Pages) => setRead(current => (originRef.current === origin ? update(current.origin === origin ? current : unread(origin)) : current))
+        const keep = (update: (current: Pages) => Pages) => setRead(current => (keyRef.current === key ? update(current.key === key ? current : unread(key)) : current))
+        const asked = JSON.parse(key) as ThreadFilter
         try {
-            const page = await fetchGeneralThreads(caller, agentId, before, filtered ? origin : undefined)
+            const page = await fetchGeneralThreads(caller, agentId, before, asked.origin, asked.routine)
             const known = new Set(threads.map(thread => thread.id))
             // A hub older than the filter sends every thread: it is filtered here.
-            const fresh = threadsFrom(page.threads, origin).filter(thread => !known.has(thread.id))
+            const fresh = threadsIn(page.threads, asked).filter(thread => !known.has(thread.id))
             // Unfiltered, a page with nothing new (threads opened at the very same instant fill it) ends the
             // read. Filtered, the first page may hold only threads the list already shows: the read goes on
             // as long as the hub moves back.
@@ -84,17 +92,16 @@ export function useGeneralThreads(caller: Caller | null, agentId: string, conver
             loading.current = false
             setLoadingOlder(false)
         }
-    }, [agentId, olderLeft, oldest, threads, filtered, origin, cursor])
+    }, [agentId, olderLeft, oldest, threads, filtered, key, cursor, heldSince])
 
     const firstPageDue = readsHub && pages.cursor === undefined && !pages.failed
-    // A failure of the origin left behind does not hold back the first page of the one picked.
+    // A failure of the place left behind does not hold back the first page of the one picked.
     useEffect(() => {
         failedAt.current = 0
-    }, [origin])
+    }, [key])
     useEffect(() => {
         if (firstPageDue && !loadingOlder) void loadOlder()
     }, [firstPageDue, loadingOlder, loadOlder])
 
-    const origins = useMemo(() => originChoices(listed, complete), [listed, complete])
-    return useMemo(() => ({ threads, olderLeft, loadingOlder, loadOlder, origins, settled: !firstPageDue }), [threads, olderLeft, loadingOlder, loadOlder, origins, firstPageDue])
+    return useMemo(() => ({ threads, olderLeft, loadingOlder, loadOlder, settled: !firstPageDue }), [threads, olderLeft, loadingOlder, loadOlder, firstPageDue])
 }

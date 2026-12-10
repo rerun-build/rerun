@@ -381,23 +381,16 @@
         "close": "Close",
         "emptyDescription": "A thread opens when you start one, or when a routine or another coworker gives this one some work.",
         "emptyTitle": "No threads yet",
-        "sections": {
+        "places": {
             "needsYou": "Needs you",
-            "working": "Working",
-            "done": "Done"
+            "chats": "Chats",
+            "fromCoworkers": "From coworkers"
         },
+        "placesLabel": "Places of the threads",
+        "emptyNeeds": "Nothing waits on you",
+        "emptyPlace": "No threads here yet",
         "showOlder": "Show older threads",
-        "title": "Threads",
-        "origins": {
-            "all": "All threads",
-            "chat": "Chats",
-            "routine": "Routines",
-            "webhook": "Webhooks",
-            "coworker": "Coworkers",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Filter threads by origin, {current}",
-            "empty": "No threads from this origin"
-        }
+        "title": "Threads"
     },
     "_context": {
         "messageActions.editHint": "Above the message box while the user edits a message they sent: sending it removes every message after it and the coworker answers again.",
@@ -447,6 +440,7 @@
         "limitPause.resumesOn": "Same as limitPause.resumesAt when the reset is on another day: {date} is a short date (e.g. Dec 6).",
         "limitPause.resuming": "Same line, once the reset time has passed and the coworker is about to carry on.",
         "header.threadsWaiting": "Accessibility label of the button that opens the list of a coworker's threads, with how many need an answer, an approval or a fix from the person.",
-        "threadsSheet.sections.needsYou": "Section of threads waiting on the person: a question, an approval, or a run that failed."
+        "threadsSheet.places.needsYou": "Place of the threads waiting on the person: a question, an approval, or a run that failed.",
+        "threadsSheet.placesLabel": "Accessibility label of the row of chips that sorts a coworker’s threads (needs you, chats, from coworkers, one per routine)."
     }
 }

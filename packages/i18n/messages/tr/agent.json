@@ -32,18 +32,24 @@
         "close": "Kapat",
         "filters": {
             "all": "Tümü",
-            "chats": "Sohbetler",
-            "automations": "Otomasyonlar",
             "needs": "Sizi bekliyor"
         },
+        "places": {
+            "needsYou": "Sizi bekliyor",
+            "chats": "Sohbetler",
+            "fromCoworkers": "Coworker'lardan",
+            "automations": "Otomasyonlar"
+        },
+        "search": "Konularda ara",
+        "noMatch": "Eşleşen konu yok.",
         "markAllRead": {
             "title": "Tümü okundu olarak işaretlensin mi?",
             "description": "{count, plural, one {# konu} other {# konu}} bu listeden çıkacak. Yanıt bekleyen istekler de yanıtlanmadan temizlenir.",
             "confirm": "Tümünü okundu işaretle"
         },
         "emptyNeeds": "Sizi bekleyen bir şey yok.",
+        "emptyChats": "Henüz sohbet yok.",
         "emptyThreads": "Henüz konu yok.",
-        "emptyAutomations": "Henüz otomatik çalıştırma yok.",
         "running": "Çalışıyor",
         "startedBy": "Başlatan: {name}",
         "moreFor": "Diğer işlemler: {title}",
@@ -107,7 +113,8 @@
         "closeTab": "Kapat: {title}",
         "closeTabMenu": "Sekmeyi kapat",
         "newThread": "Yeni konu",
-        "general": "Genel"
+        "general": "Genel",
+        "moreTabs": "{count, plural, one {# açık konu daha} other {# açık konu daha}}"
     },
     "resumeChat": {
         "continue": "<verb>Devam et</verb> <name>{title}</name>",

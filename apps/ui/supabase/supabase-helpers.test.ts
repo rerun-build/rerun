@@ -38,6 +38,23 @@ describe('filters', () => {
         ])
     })
 
+    it('leaves out a list of values with notIn, quoting the ones that would break the list', async () => {
+        const db = fakeSupabase()
+        await selectMany(db.client, 'agents', ['id'] as const, { name: { notIn: ['Daily digest', 'a,b', 'plain'] }, or: { handle: { notIn: ['x'] } } })
+
+        expect(filtersOf(db.chains[0])).toEqual([
+            ['not', 'name', 'in', '("Daily digest","a,b",plain)'],
+            ['or', 'handle.not.in.(x)'],
+        ])
+    })
+
+    it('keeps the rows outside a notIn list, and never a null one', async () => {
+        const db = fakeSupabase(tableResolver({ agents: [{ id: '1', name: 'Daily digest' }, { id: '2', name: 'a,b' }, { id: '3', name: 'Weekly' }, { id: '4', name: null }] }))
+        const { data } = await selectMany(db.client, 'agents', ['id'] as const, { name: { notIn: ['Daily digest', 'a,b'] } })
+
+        expect(data).toEqual([{ id: '3', name: 'Weekly' }])
+    })
+
     it('reads a jsonb column holding a value with contains', async () => {
         const db = fakeSupabase()
         await selectMany(db.client, 'notifications', ['id'] as const, { recipients: { contains: { 'user-1': 'mentioned' } } })

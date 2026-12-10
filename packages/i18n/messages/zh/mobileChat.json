@@ -381,22 +381,15 @@
         "close": "关闭",
         "emptyDescription": "您发起话题，或例行任务、其他同事给这位同事分配工作时，就会开启一个话题。",
         "emptyTitle": "还没有话题",
-        "sections": {
+        "places": {
             "needsYou": "需要您处理",
-            "working": "工作中",
-            "done": "已完成"
+            "chats": "聊天",
+            "fromCoworkers": "来自同事"
         },
+        "placesLabel": "话题所在位置",
+        "emptyNeeds": "没有需要您处理的事项",
+        "emptyPlace": "这里还没有话题",
         "showOlder": "显示更早的话题",
-        "title": "话题",
-        "origins": {
-            "all": "全部话题",
-            "chat": "聊天",
-            "routine": "例行任务",
-            "webhook": "Webhook",
-            "coworker": "同事",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "按来源筛选话题：{current}",
-            "empty": "没有来自此来源的话题"
-        }
+        "title": "话题"
     }
 }

@@ -381,22 +381,15 @@
         "close": "關閉",
         "emptyDescription": "當您發起討論串，或例行任務、其他同事指派工作給這位同事時，就會開啟一個討論串。",
         "emptyTitle": "還沒有討論串",
-        "sections": {
+        "places": {
             "needsYou": "需要您處理",
-            "working": "工作中",
-            "done": "已完成"
+            "chats": "聊天",
+            "fromCoworkers": "來自同事"
         },
+        "placesLabel": "討論串所在位置",
+        "emptyNeeds": "沒有等待您處理的事項",
+        "emptyPlace": "這裡還沒有討論串",
         "showOlder": "顯示較早的討論串",
-        "title": "討論串",
-        "origins": {
-            "all": "所有討論串",
-            "chat": "聊天",
-            "routine": "例行任務",
-            "webhook": "Webhook",
-            "coworker": "同事",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "依來源篩選討論串：{current}",
-            "empty": "沒有來自此來源的討論串"
-        }
+        "title": "討論串"
     }
 }

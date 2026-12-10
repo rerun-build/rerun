@@ -381,22 +381,15 @@
         "close": "Fermer",
         "emptyDescription": "Un fil s’ouvre quand vous en lancez un, ou quand une routine ou un autre coworker confie du travail à celui-ci.",
         "emptyTitle": "Aucun fil pour l’instant",
-        "sections": {
+        "places": {
             "needsYou": "Pour vous",
-            "working": "Au travail",
-            "done": "Terminés"
+            "chats": "Discussions",
+            "fromCoworkers": "Des coworkers"
         },
+        "placesLabel": "Emplacements des fils",
+        "emptyNeeds": "Rien ne vous attend",
+        "emptyPlace": "Aucun fil ici pour l’instant",
         "showOlder": "Voir les fils plus anciens",
-        "title": "Fils",
-        "origins": {
-            "all": "Tous les fils",
-            "chat": "Discussions",
-            "routine": "Routines",
-            "webhook": "Webhooks",
-            "coworker": "Coworkers",
-            "withCount": "{origin} · {count}",
-            "filterLabel": "Filtrer les fils par origine, {current}",
-            "empty": "Aucun fil de cette origine"
-        }
+        "title": "Fils"
     }
 }

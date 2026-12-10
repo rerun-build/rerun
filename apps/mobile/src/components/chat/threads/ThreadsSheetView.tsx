@@ -10,19 +10,18 @@ import { PillButton } from '@/components/ui/PillButton'
 import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 
-import { threadGroups, type OriginChoice, type OriginEntry, type ThreadItem } from './general-threads'
-import { ThreadOriginFilter } from './ThreadOriginFilter'
+import type { ThreadItem } from './general-threads'
+import { ThreadPlaceChips, type PlaceChip } from './ThreadPlaceChips'
 import { ThreadRow } from './ThreadRow'
 
-// `threads`: those of the origin picked already, `origins` what the filter offers.
-type ThreadsSheetViewProps = { name: string; threads: ThreadItem[]; loaded: boolean; origins: OriginEntry[]; origin: OriginChoice; onOriginChange: (origin: OriginChoice) => void; olderLeft: boolean; loadingOlder: boolean; onLoadOlder: () => void; onOpen: (threadId: string) => void; onNew: () => void; onClose: () => void }
+// `threads`: those of the place picked already. `empty`: the coworker has no thread at all.
+type ThreadsSheetViewProps = { name: string; threads: ThreadItem[]; loaded: boolean; empty: boolean; chips: PlaceChip[]; place: string; onPlaceChange: (place: string) => void; olderLeft: boolean; loadingOlder: boolean; onLoadOlder: () => void; onOpen: (threadId: string) => void; onNew: () => void; onClose: () => void }
 
-export function ThreadsSheetView({ name, threads, loaded, origins, origin, onOriginChange, olderLeft, loadingOlder, onLoadOlder, onOpen, onNew, onClose }: ThreadsSheetViewProps) {
+export function ThreadsSheetView({ name, threads, loaded, empty, chips, place, onPlaceChange, olderLeft, loadingOlder, onLoadOlder, onOpen, onNew, onClose }: ThreadsSheetViewProps) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileChat.threadsSheet')
     const tHeader = useTranslations('mobileChat.header')
-    const groups = threadGroups(threads)
 
     // A form sheet lays out its scroll view itself: the header lives inside it, or the list covers it.
     return (
@@ -42,23 +41,23 @@ export function ThreadsSheetView({ name, threads, loaded, origins, origin, onOri
                 <GlassButton symbol="plus" label={tHeader('newThread')} onPress={onNew} />
             </View>
 
-            {origins.length > 1 && (
+            {!empty && (
                 <View style={{ marginBottom: spacing.md }}>
-                    <ThreadOriginFilter origins={origins} value={origin} onChange={onOriginChange} />
+                    <ThreadPlaceChips chips={chips} value={place} onChange={onPlaceChange} label={t('placesLabel')} />
                 </View>
             )}
 
             {!loaded && threads.length === 0 && <HomeSkeleton rows={4} />}
 
-            {loaded && threads.length === 0 && origin !== 'all' && (
+            {loaded && threads.length === 0 && !empty && (
                 <View style={{ alignItems: 'center', paddingHorizontal: spacing.xl, paddingTop: spacing.xxl }}>
                     <AppText variant="callout" tone="muted" style={{ textAlign: 'center' }}>
-                        {t('origins.empty')}
+                        {place === 'needs' ? t('emptyNeeds') : t('emptyPlace')}
                     </AppText>
                 </View>
             )}
 
-            {loaded && threads.length === 0 && origin === 'all' && (
+            {loaded && threads.length === 0 && empty && (
                 <View style={{ alignItems: 'center', gap: spacing.sm, paddingHorizontal: spacing.xl, paddingTop: spacing.xxl }}>
                     <Icon name="messages-square" size={28} color={theme.mutedForeground} />
                     <AppText variant="headline">{t('emptyTitle')}</AppText>
@@ -68,16 +67,8 @@ export function ThreadsSheetView({ name, threads, loaded, origins, origin, onOri
                 </View>
             )}
 
-            {groups.map((group, index) => (
-                <View key={group.key} style={{ marginTop: index === 0 ? 0 : spacing.md }}>
-                    <AppText variant="footnote" tone="muted" medium maxFontSizeMultiplier={1.4} style={{ paddingHorizontal: spacing.xl, paddingVertical: spacing.sm }}>
-                        {t(`sections.${group.key}`)}
-                        <AppText variant="footnote" tone="muted">{`  ${group.threads.length}`}</AppText>
-                    </AppText>
-                    {group.threads.map(thread => (
-                        <ThreadRow key={thread.id} thread={thread} onOpen={onOpen} />
-                    ))}
-                </View>
+            {threads.map(thread => (
+                <ThreadRow key={thread.id} thread={thread} onOpen={onOpen} />
             ))}
 
             {olderLeft && (

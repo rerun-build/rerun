@@ -76,7 +76,12 @@ function likePattern(pattern: string, flags: string): RegExp {
     return new RegExp(`^${pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.')}$`, flags)
 }
 
-export function keeps(row: Row, { method, args }: SupabaseCall): boolean {
+// The values of a PostgREST list, `(a,"b,c")`, unquoted.
+function inListValues(list: string): string[] {
+    return [...list.slice(1, -1).matchAll(/"((?:[^"\\]|\\.)*)"|([^,]+)/g)].map(([, quoted, bare]) => (quoted !== undefined ? quoted.replace(/\\(.)/g, '$1') : bare))
+}
+
+export function keeps(row: Row,{ method, args }: SupabaseCall): boolean {
     const [column, value] = args as [string, unknown]
     const cell = row[column]
     if (method === 'eq') return cell === value
@@ -84,6 +89,7 @@ export function keeps(row: Row, { method, args }: SupabaseCall): boolean {
     if (method === 'in') return (value as unknown[]).includes(cell)
     // A column a row of the test leaves out reads as null, as PostgREST reads one never written.
     if (method === 'is') return (cell ?? null) === value
+    if (method === 'not' && args[1] === 'in') return cell !== null && cell !== undefined && !inListValues(String(args[2])).includes(String(cell))
     if (method === 'not') return (cell ?? null) !== args[2]
     if (method === 'gt') return (cell as string | number) > (value as string | number)
     if (method === 'gte') return (cell as string | number) >= (value as string | number)
