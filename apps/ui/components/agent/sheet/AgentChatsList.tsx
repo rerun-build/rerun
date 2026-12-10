@@ -5,6 +5,7 @@ import { InboxRow } from '@rerun/ui/inbox'
 import { Badge } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { toast as notify } from 'sonner'
 
 import { adoptEngineSessionAction, listAgentThreadPlacesAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import type { SessionHistoryEntry, ThreadPlaces } from '@rerun/contracts'
@@ -52,6 +53,7 @@ type AgentChatsListProps = {
  */
 export function AgentChatsList({ agentId, agentName, activeSessionId, initialFilter, onSelect, onRename, onThreadGone, onCreateNew, onClose }: AgentChatsListProps) {
     const t = useTranslations('agent.agentChatsList')
+    const tErrors = useTranslations('errors')
     const locale = useLocale()
     const [adopting, setAdopting] = useState<string | null>(null)
     const attention = useAttentionSessions(agentId)
@@ -114,6 +116,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
         try {
             onSelect(await adoptEngineSessionAction(agentId, entry.engineSessionId, entry.title), entry.title)
         } catch {
+            notify.error(tErrors('generic'))
         } finally {
             setAdopting(null)
         }

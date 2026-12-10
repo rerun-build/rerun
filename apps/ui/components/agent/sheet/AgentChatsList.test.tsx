@@ -19,7 +19,10 @@ const attention = vi.hoisted(() => ({ current: [] as { id: string; title: string
 const archiveConversationAction = vi.hoisted(() => vi.fn(async () => ({ ok: true as const })))
 const restoreConversationAction = vi.hoisted(() => vi.fn(async () => ({ ok: true as const })))
 const listArchivedAgentSessionsAction = vi.hoisted(() => vi.fn(async () => ({ entries: [] as SessionHistoryEntry[], total: 0 })))
-vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction, listAgentThreadPlacesAction: vi.fn(async () => places.current), adoptEngineSessionAction: vi.fn(), listArchivedAgentSessionsAction, archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true) }))
+const adoptEngineSessionAction = vi.hoisted(() => vi.fn<(agentId: string, engineSessionId: string, title: string) => Promise<string>>())
+const toastError = vi.hoisted(() => vi.fn())
+vi.mock('sonner', () => ({ toast: { error: toastError } }))
+vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction, listAgentThreadPlacesAction: vi.fn(async () => places.current), adoptEngineSessionAction, listArchivedAgentSessionsAction, archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true) }))
 vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ markSeen: vi.fn() }) }))
 vi.mock('@/hooks/useAttentionSessions', () => ({ useAttentionSessions: () => attention.current }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: unknown) => unknown) => select({ sessions: [], setSessionStatus: vi.fn(), markSessionsHandled: vi.fn() }) }))
@@ -91,10 +94,11 @@ afterEach(() => {
 })
 
 const onThreadGone = vi.fn()
+const onSelect = vi.fn()
 
 async function render(initialFilter: 'all' | 'needs' = 'all') {
     await act(async () => {
-        root.render(createElement(AgentChatsList, { agentId: 'a', agentName: 'Closer', activeSessionId: null, initialFilter, onSelect: vi.fn(), onRename: vi.fn(), onThreadGone, onCreateNew: vi.fn(), onClose: vi.fn() }))
+        root.render(createElement(AgentChatsList, { agentId: 'a', agentName: 'Closer', activeSessionId: null, initialFilter, onSelect, onRename: vi.fn(), onThreadGone, onCreateNew: vi.fn(), onClose: vi.fn() }))
     })
 }
 
@@ -244,5 +248,21 @@ describe('AgentChatsList', () => {
 
         expect(container.querySelector('input[aria-label="Search threads"]')).toBeNull()
         expect(titles()).toEqual(['t1 title'])
+    })
+
+    it('says so when a conversation another coworker opened cannot be adopted, and lets it be clicked again', async () => {
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: null })
+        listAgentSessionsAction.mockResolvedValueOnce({ entries: [{ ...entry('peer', minutesAgo(5)), id: null, source: 'agent', originAgentId: 'scout', originAgentName: 'Scout' }], before: null })
+        adoptEngineSessionAction.mockRejectedValueOnce(new Error('engine unreachable'))
+        await render()
+        await act(async () => chip('From coworkers').click())
+        const row = () => [...container.querySelectorAll('button')].find(button => button.textContent?.includes('peer title'))!
+
+        await act(async () => row().click())
+
+        expect(adoptEngineSessionAction).toHaveBeenCalledWith('a', 'engine-peer', 'peer title')
+        expect(onSelect).not.toHaveBeenCalled()
+        expect(toastError).toHaveBeenCalledWith('Something went wrong. Please try again.')
+        expect(row().disabled).toBe(false)
     })
 })
