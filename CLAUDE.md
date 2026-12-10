@@ -271,7 +271,7 @@ of `apps/ui/vitest.config.ts` for the tests. A checkout without `cloud/` builds 
   reached only through `@rerun/cloud/<domain>`. A new symbol there gets its self-hosted twin in
   `apps/ui/cloud-oss/`, with the behaviour of a self-hosted install.
 - Directories named `ee` or `(ee)` (billing and plans, the Rerun credit and its managed models, the
-  template marketplace) are public under the commercial license of `apps/ui/ee/LICENSE`. The open
+  white label of organizations) are public under the commercial license of `apps/ui/ee/LICENSE`. The open
   source build never switches them on: its `@rerun/cloud/billing` sells nothing.
 - A test of public code that checks Rerun Cloud's behaviour pins the `@rerun/cloud/*` module it reads
   (`vi.mock`), so it passes with and without `cloud/`.
