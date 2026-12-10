@@ -356,7 +356,8 @@ export function useForemanChat({ onRefused }: ForemanChatOptions = {}) {
     // A stream being chased is not a failure yet: the error only shows once the chase gave up.
     const error = reconnecting ? undefined : chat.error
 
-    const older = useMemo(() => ({ olderLeft: conversationWindow.olderLeft, loading: conversationWindow.loadingOlder, failed: conversationWindow.olderFailed, onLoad: conversationWindow.loadOlder, onRetry: conversationWindow.retryOlder }), [conversationWindow.olderLeft, conversationWindow.loadingOlder, conversationWindow.olderFailed, conversationWindow.loadOlder, conversationWindow.retryOlder])
+    const { olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder } = conversationWindow
+    const messageFeed = useMemo(() => ({ olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder }), [olderLeft, loadingOlder, olderFailed, loadOlder, retryOlder])
 
-    return { messages, setMessages, status, clearError, older, readHistory, applyHistory, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
+    return { messages, setMessages, status, clearError, messageFeed, readHistory, applyHistory, error, dismissError, stop, stopping, sendMessage: send, regenerate, retryLastTurn, answerWidget, dismissWidget, pendingWidget, restoreDone, restoredProposals, contextStats, runError, reconnecting, activeRunId, sentRunId, runLeftGoing }
 }

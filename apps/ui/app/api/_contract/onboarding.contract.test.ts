@@ -278,5 +278,26 @@ describe('the onboarding of the mobile app', () => {
                 { id: 'fc-general', title: 'General', status: 'idle', kind: 'general', unseen: true, limitResumesAt: '2026-11-18T11:00:00.000Z' },
             ])
         })
+
+        it('reads them a page at a time, General, what waits on the person and the conversation on screen on the page whatever their date', async () => {
+            tables.agents = [{ id: 'agent-cos', name: 'Chief of Staff', kind: 'foreman', workspace_id: 7, space_id: null, engine_agent_id: 'foreman' }]
+            const thread = (id: string, updatedAt: string) => ({ id, agent_id: 'agent-cos', owner_user_id: 'user-ada', kind: 'thread' as 'thread' | 'general', title: id, status: 'idle' as const, first_message: null, engine_session_id: `engine-${id}`, created_at: updatedAt, updated_at: updatedAt })
+            const onScreen = '00000000-0000-4000-8000-000000000001'
+            tables.sessions = [
+                { ...thread('fc-general', '2026-11-01T09:00:00.000Z'), kind: 'general' as const, title: 'General' },
+                thread('fc-new', '2026-11-18T12:00:00.000Z'),
+                thread('fc-mid', '2026-11-18T11:00:00.000Z'),
+                thread(onScreen, '2026-11-02T09:00:00.000Z'),
+                { ...thread('fc-waiting', '2026-11-03T09:00:00.000Z'), status: 'awaiting_question' as const },
+            ]
+            tables['rpc:unseen_runs'] = []
+            const { GET } = await import('@/app/api/v1/foreman/conversations/route')
+
+            const first = (await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations, { query: { limit: '1', with: onScreen } }))) as { id: string }[]
+            expect(first.map(conversation => conversation.id).sort()).toEqual([onScreen, 'fc-general', 'fc-new', 'fc-waiting'].sort())
+
+            const next = (await expectContract(mobileApi.listForemanConversations, await callRoute(GET, mobileApi.listForemanConversations, { query: { limit: '1', before: '2026-11-18T11:30:00.000Z' } }))) as { id: string }[]
+            expect(next.map(conversation => conversation.id)).toEqual(['fc-mid'])
+        })
     })
 })

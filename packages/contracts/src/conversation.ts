@@ -184,6 +184,30 @@ export type ThreadRoutine = z.infer<typeof threadRoutineSchema>
 export const threadPlacesSchema = z.object({ chats: z.number().int(), fromCoworkers: z.number().int(), routines: z.array(threadRoutineSchema) })
 export type ThreadPlaces = z.infer<typeof threadPlacesSchema>
 
+// Every list of threads reads a page of this many at a time, newest first, the way a conversation
+// reads its turns: a coworker that a webhook wakes all day opens hundreds of them.
+export const THREAD_PAGE_SIZE = 30
+// The most a list of conversations reads at once, and all a build before paging ever reads.
+export const CONVERSATION_LIST_MAX = 200
+
+// A list of conversations read a page at a time: `limit` of them, those updated at or before `before`
+// (the oldest `updatedAt` the app holds, which comes back on both pages). Without `limit`, as many as
+// `CONVERSATION_LIST_MAX`, as a build before paging reads them. `with`: the id of the conversation on
+// screen, on the page whatever its date, so it is known however far back it sits.
+export const conversationListQuerySchema = z.object({ before: z.string().optional(), limit: z.string().optional(), with: z.string().optional() })
+export type ConversationListPage = { before?: string; limit?: number; with?: string }
+
+// The query of a page of a list of conversations, as the app sends it.
+export function conversationListQueryOf({ before, limit, with: shown }: ConversationListPage): z.infer<typeof conversationListQuerySchema> {
+    return { ...(before ? { before } : {}), ...(limit ? { limit: String(limit) } : {}), ...(shown ? { with: shown } : {}) }
+}
+
+// The `limit` a list was asked for, when it is a valid one.
+export function conversationListLimitOf(limit: string | undefined): number | undefined {
+    const asked = Number(limit)
+    return limit && Number.isInteger(asked) && asked >= 1 && asked <= CONVERSATION_LIST_MAX ? asked : undefined
+}
+
 // `origin` keeps the threads one kind of event started; a hub older than it lists them all.
 // `routine` keeps the runs of one routine (`routineByTitle` when it is named by their title); a hub
 // older than it ignores it.

@@ -18,7 +18,7 @@ import { refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineSession, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { routineFilter, sourcesOf, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
-import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, type AgentKind, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type GeneralThreadPage, type SessionKind, type SessionOutcome, type SessionStatus, sourcesOfThreadOrigin, type ThreadOrigin, type ToHandleList, reportBestEffortFailure, type RoutineRef } from '@rerun/contracts'
+import { ATTENTION_STATUSES, CONVERSATION_LIST_MAX, isUuid, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, agentKindPolicy, engineMessageIdOf, MESSAGE_PAGE_TURNS, THREAD_PAGE_SIZE, type AgentKind, type ConversationListPage, needsHuman, sessionStatusSchema, type AgentConversationsOverview, type Conversation, type ConversationHit, type GeneralThreadPage, type SessionKind, type SessionOutcome, type SessionStatus, sourcesOfThreadOrigin, type ThreadOrigin, type ToHandleList, reportBestEffortFailure, type RoutineRef } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -56,7 +56,7 @@ export const NOT_ARCHIVED = { archived_at: { isNull: true } } as const
 
 // PostgREST caps a select at 1000 rows, and a busy coworker runs thousands of routines: the history
 // is read a page of the newest threads of the filter at a time.
-export const SESSION_HISTORY_LIMIT = 200
+export const SESSION_HISTORY_LIMIT = CONVERSATION_LIST_MAX
 
 // `before` reads the next page: the threads updated at or before it, the one on the edge coming back
 // on both pages. Null once there is nothing older.
@@ -73,7 +73,7 @@ export function ownerFilterOf(agent: { kind: AgentKind }, caller: Actor): { filt
 // engine-only sessions that were initiated by another agent (call_agent),
 // so those show up in the history like regular ones until adopted.
 // `routine` keeps the runs of one routine, `query` the threads whose title, routine or first message holds it.
-export async function listAgentSessions(agentId: string, actor?: Actor, filter: SessionHistoryFilter = 'all', before?: string, options: HistoryOptions = {}): Promise<SessionHistoryPage> {
+export async function listAgentSessions(agentId: string, actor?: Actor, filter: SessionHistoryFilter = 'all', before?: string, options: HistoryOptions = {}, limit = SESSION_HISTORY_LIMIT): Promise<SessionHistoryPage> {
     const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
     const owner = ownerFilterOf(agent, caller)
     if (!owner) return { entries: [], before: null }
@@ -90,7 +90,7 @@ export async function listAgentSessions(agentId: string, actor?: Actor, filter: 
     const searched = needle ? { or: { title: { ilike: `%${needle}%` }, automation_name: { ilike: `%${needle}%` }, first_message: { ilike: `%${needle}%` } } } : {}
 
     const [threads, general, target] = await Promise.all([
-        selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'thread', ...NOT_ARCHIVED, source: sources, updated_at: before ? { lte: before } : undefined, ...routineFilter(options.routine), ...searched }, { column: 'updated_at', ascending: false }, SESSION_HISTORY_LIMIT),
+        selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'thread', ...NOT_ARCHIVED, source: sources, updated_at: before ? { lte: before } : undefined, ...routineFilter(options.routine), ...searched }, { column: 'updated_at', ascending: false }, limit),
         filter === 'all' && !before && !needle ? selectMany(supabase, 'sessions', HISTORY_COLUMNS, { agent_id: agent.id, ...owner.filter, kind: 'general' }) : { data: [], error: null },
         readsEngine && !perMember ? resolveAgentTarget(agentId, 'use', caller).catch(() => null) : null,
     ])
@@ -99,7 +99,7 @@ export async function listAgentSessions(agentId: string, actor?: Actor, filter: 
     const supabaseRows = [...(general.data ?? []), ...threadRows]
 
     const engineSessions = (target ? await listSessions(target.conn, target.engineAgentId).catch(() => []) : []).filter(s => !needle || s.title.toLowerCase().includes(needle.toLowerCase()))
-    const unmirrored = await engineOnlySessions(supabase, agent.id, engineSessions, threadRows, sources, before)
+    const unmirrored = await engineOnlySessions(supabase, agent.id, engineSessions, threadRows, sources, before, limit)
 
     const engineOriginIds = [...new Set(unmirrored.map(s => s.originAgentId).filter((v): v is string => !!v))]
     const supabaseOriginIds = [...new Set(supabaseRows.map(r => r.origin_agent_id).filter((v): v is string => !!v))]
@@ -139,9 +139,9 @@ export async function listAgentSessions(agentId: string, actor?: Actor, filter: 
 
     const byNewest = (a: SessionHistoryEntry, b: SessionHistoryEntry) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime()
     const allThreads = entries.filter(entry => entry.kind !== 'general').sort(byNewest)
-    const newestThreads = allThreads.slice(0, SESSION_HISTORY_LIMIT)
+    const newestThreads = allThreads.slice(0, limit)
     // What the cut leaves out is older than the last thread kept, so the next page brings it back.
-    const hasOlder = threadRows.length === SESSION_HISTORY_LIMIT || allThreads.length > SESSION_HISTORY_LIMIT
+    const hasOlder = threadRows.length === limit || allThreads.length > limit
     return {
         entries: [...entries.filter(entry => entry.kind === 'general'), ...newestThreads].sort(byNewest),
         before: hasOlder ? (newestThreads.at(-1)?.updatedAt ?? null) : null,
@@ -184,23 +184,38 @@ async function originNames(supabase: SupabaseClient<Database>, originIds: string
 // not newer than `before`, and not older than its oldest row when the page is full (the next one
 // reads those). The page leaves the archived rows out, so the candidates are always checked against
 // the table rather than against the page: an archived one would otherwise come back as unmirrored.
-async function engineOnlySessions(supabase: SupabaseClient<Database>, agentId: string, engineSessions: EngineSession[], page: { engine_session_id: string; updated_at: string }[], sources: SessionSource[] | undefined, before: string | undefined): Promise<EngineSession[]> {
+async function engineOnlySessions(supabase: SupabaseClient<Database>, agentId: string, engineSessions: EngineSession[], page: { engine_session_id: string; updated_at: string }[], sources: SessionSource[] | undefined, before: string | undefined, limit: number): Promise<EngineSession[]> {
     const onPage = new Set(page.map(row => row.engine_session_id))
     const newest = before ? new Date(before).getTime() : Infinity
     const candidates = engineSessions.filter(s => s.originAgentId && s.status !== ENGINE_SESSION_ARCHIVED && !onPage.has(s.id) && (!sources || sources.includes(s.source)) && new Date(s.updatedAt).getTime() <= newest)
-    const pageFull = page.length === SESSION_HISTORY_LIMIT
+    const pageFull = page.length === limit
     if (candidates.length === 0) return candidates
 
     const oldest = pageFull ? Math.min(...page.map(row => new Date(row.updated_at).getTime())) : -Infinity
     const inWindow = candidates
         .filter(s => new Date(s.updatedAt).getTime() >= oldest)
         .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())
-        .slice(0, SESSION_HISTORY_LIMIT)
+        .slice(0, limit)
     if (inWindow.length === 0) return []
     const { data, error } = await selectMany(supabase, 'sessions', ['engine_session_id'] as const, { agent_id: agentId, engine_session_id: inWindow.map(s => s.id) })
     if (error) throw error
     const mirrored = new Set((data ?? []).map(row => row.engine_session_id))
     return inWindow.filter(s => !mirrored.has(s.id))
+}
+
+// One conversation of a coworker as its history lists it, for the app to know the one on screen
+// however far back it sits. Null when it is not one of the caller's conversations of that coworker.
+async function historyEntryById(agentId: string, actor: Actor, id: string): Promise<SessionHistoryEntry | null> {
+    if (!isUuid(id)) return null
+    const { actor: caller, agent } = await assertAgentAccess(agentId, 'use', actor)
+    const owner = ownerFilterOf(agent, caller)
+    if (!owner) return null
+    const supabase = createServiceRoleClient()
+    const { data, error } = await selectMaybeSingle(supabase, 'sessions', HISTORY_COLUMNS, { id, agent_id: agent.id, ...owner.filter, ...NOT_ARCHIVED })
+    if (error) throw error
+    if (!data) return null
+    const namesById = await originNames(supabase, data.origin_agent_id ? [data.origin_agent_id] : [])
+    return historyEntryOf(data, agentId, namesById)
 }
 
 // The archived threads of a coworker, newest first, for the folded section at the bottom of its list,
@@ -235,10 +250,6 @@ export type ThreadRow = {
 }
 
 const THREAD_COLUMNS = ['id', 'title', 'status', 'source', 'created_at', 'updated_at', 'origin_agent_id', 'automation_name', 'outcome', 'first_message'] as const
-
-// General reads its threads a page at a time, newest first, the way it reads its turns: a coworker
-// that a webhook wakes all day opens hundreds of them.
-export const THREAD_PAGE_SIZE = 30
 
 // `before` reads the next page: the threads opened at or before it, the one on the edge coming back
 // on both pages. Null once there is nothing older.
@@ -279,8 +290,12 @@ export async function listGeneralThreads(ctx: WorkspaceContext, agentId: string,
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
 // whether a run finished since the caller last opened it, and what a waiting one asks.
-export async function listAgentConversations(ctx: WorkspaceContext, agentId: string): Promise<Conversation[]> {
-    const { entries } = await listAgentSessions(agentId, actorFromContext(ctx))
+// A page of them with `limit` (`before` the oldest `updatedAt` the app holds), all of them without, as
+// the builds before paging read it.
+export async function listAgentConversations(ctx: WorkspaceContext, agentId: string, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
+    const page = await listAgentSessions(agentId, actorFromContext(ctx), 'all', before, {}, limit)
+    const onScreen = shown && !page.entries.some(entry => entry.id === shown) ? await historyEntryById(agentId, actorFromContext(ctx), shown) : null
+    const entries = onScreen ? [...page.entries, onScreen] : page.entries
     const waiting = entries.flatMap(entry => (entry.id && needsHuman(entry.status) ? [{ id: entry.id, agent_id: entry.agentId, engine_session_id: entry.engineSessionId, title: entry.title, updated_at: entry.updatedAt }] : []))
     const filter = attentionNotificationsFilter(waiting)
 

@@ -2,12 +2,12 @@
 
 import { needsHuman, type SessionStatus } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { toast as notify } from 'sonner'
 
 import { clearGeneralConversationAction, renameSessionAction } from '@/app/api/_actions/session.actions'
 import type { SessionHistoryEntry } from '@/app/api/_services/conversation.service'
-import { ChatListRow, groupByDay } from '@/components/agent/sheet/AgentChatsList'
+import { ChatListRow, ChatsSkeleton, groupByDay } from '@/components/agent/sheet/AgentChatsList'
 import { useSessionRename } from '@/components/agent/sheet/SessionRename'
 import { ArchivedThreads, useThreadArchive } from '@/components/agent/sheet/ThreadArchive'
 import { Button } from '@/components/ui/button'
@@ -18,6 +18,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useForemanName } from '@/hooks/useForemanName'
+import { useLoadMoreOnScroll } from '@/hooks/useLoadMoreOnScroll'
+import type { OlderThreads } from '@/components/foreman/useForemanThreads'
 import { EllipsisIcon, HistoryIcon, MessageCircle, MessagesSquare, PlusIcon, Trash2Icon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
@@ -28,6 +30,9 @@ type ForemanHistoryProps = {
     waiting: boolean
     entries: SessionHistoryEntry[]
     archived: SessionHistoryEntry[]
+    archivedTotal: number
+    /** The threads older than `entries`, read as the list scrolls. */
+    older: OlderThreads
     /** The conversation on screen, null on General. */
     activeThreadId: string | null
     onOpenGeneral: () => void
@@ -48,7 +53,7 @@ type ForemanHistoryProps = {
 }
 
 /** Every conversation with the Chief of Staff, under its button in the header: General pinned on top, its threads by day. */
-export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntries, archived: archivedEntries, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, onThreadGone, onChanged, general, generalBusy, onGeneralCleared, inBar = false }: ForemanHistoryProps) {
+export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntries, archived: archivedEntries, archivedTotal, older, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, onThreadGone, onChanged, general, generalBusy, onGeneralCleared, inBar = false }: ForemanHistoryProps) {
     const t = useTranslations('foreman.history')
     const tThreads = useTranslations('foreman.threads')
     const tHeader = useTranslations('foreman.header')
@@ -56,7 +61,7 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
     const locale = useLocale()
     // As a coworker's list: every thread, or the ones waiting on the person.
     const [filter, setFilter] = useState<'all' | 'needs'>('all')
-    const threadArchive = useThreadArchive({ live: liveEntries, archived: archivedEntries, archivedTotal: archivedEntries.length, onGone: onThreadGone, onSettled: onChanged })
+    const threadArchive = useThreadArchive({ live: liveEntries, archived: archivedEntries, archivedTotal, onGone: onThreadGone, onSettled: onChanged })
     const threads = threadArchive
     const entries = threads.live
     const rename = useSessionRename(async (engineSessionId, title) => {
@@ -69,6 +74,16 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
     const waitingEntries = entries.filter(entry => needsHuman(entry.status))
     const days = groupByDay(filter === 'needs' ? waitingEntries : entries, locale)
     const onClose = () => onOpenChange(false)
+    const scrollRef = useRef<HTMLDivElement | null>(null)
+    const sentinelRef = useRef<HTMLDivElement | null>(null)
+    // The list mounts in the popover's portal after the render that opens it: the bottom is watched
+    // once it is there.
+    const [sentinelMounted, setSentinelMounted] = useState(false)
+    const holdSentinel = useCallback((node: HTMLDivElement | null) => {
+        sentinelRef.current = node
+        setSentinelMounted(node !== null)
+    }, [])
+    useLoadMoreOnScroll({ sentinelRef, rootRef: scrollRef, enabled: sentinelMounted && filter === 'all' && older.olderLeft && !older.loading && !older.failed, loaded: entries.length, loadMore: older.loadOlder })
 
     const errorText = useErrorText()
     const foremanName = useForemanName()
@@ -139,7 +154,7 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
                             {tList('filters.needs')} <span className={cn('ms-1 tabular-nums', filter === 'needs' ? 'text-background/60' : 'text-muted-foreground/70')}>{waitingEntries.length}</span>
                         </Chip>
                     </div>
-                    <div className="min-h-0 space-y-0.5 overflow-y-auto px-2 pb-2">
+                    <div ref={scrollRef} className="min-h-0 space-y-0.5 overflow-y-auto px-2 pb-2">
                         {filter === 'all' && (
                             <div className="group/row relative [@media(hover:none)]:pe-8">
                                 <button
@@ -182,6 +197,17 @@ export function ForemanHistory({ open, onOpenChange, waiting, entries: liveEntri
                                 ))}
                             </div>
                         ))}
+                        {filter === 'all' &&
+                            older.olderLeft &&
+                            (older.failed ? (
+                                <Button variant="ghost" size="sm" className="mx-auto my-1 flex h-auto whitespace-normal text-center text-xs text-muted-foreground" onClick={older.retry}>
+                                    {tList('loadOlderFailed')}
+                                </Button>
+                            ) : (
+                                <div ref={holdSentinel} className="min-h-px">
+                                    {older.loading && <ChatsSkeleton rows={2} />}
+                                </div>
+                            ))}
                         {days.length === 0 && <p className="px-3 py-6 text-center text-xs text-muted-foreground">{filter === 'needs' ? tList('emptyNeeds') : t('empty')}</p>}
                         {filter === 'all' && (
                             <ArchivedThreads count={threads.archivedCount}>

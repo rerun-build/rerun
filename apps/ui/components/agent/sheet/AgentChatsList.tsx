@@ -350,7 +350,7 @@ function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
 
 const SKELETON_WIDTHS = ['w-3/4', 'w-1/2', 'w-2/3', 'w-3/5']
 
-function ChatsSkeleton({ rows = SKELETON_WIDTHS.length }: { rows?: number }) {
+export function ChatsSkeleton({ rows = SKELETON_WIDTHS.length }: { rows?: number }) {
     return (
         <>
             {SKELETON_WIDTHS.slice(0, rows).map((width, i) => (

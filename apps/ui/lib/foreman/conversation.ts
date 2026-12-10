@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { bestEffort, engineMessageIdOf, FOREMAN_AGENT_ID, MESSAGE_PAGE_TURNS, type Conversation, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure } from '@rerun/contracts'
+import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -126,9 +126,6 @@ async function readEngineConversation(ctx: WorkspaceContext, data: EngineConvers
 
 const LIST_COLUMNS = ['id', 'kind', 'title', 'status', 'first_message', 'engine_session_id', 'created_at', 'updated_at', 'archived_at', 'limit_resumes_at'] as const
 
-// As many as a coworker's General shows.
-const CONVERSATION_LIST_LIMIT = 200
-
 type ListedRow = Pick<Database['public']['Tables']['sessions']['Row'], (typeof LIST_COLUMNS)[number]>
 
 // The same shape as a coworker's conversations, so General draws its threads with the same parts on
@@ -157,17 +154,42 @@ export function foremanConversationOf(row: ListedRow): Conversation {
 
 // General and its threads, the latest first.
 // `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen.
-// `withArchived` for the web's list, which folds them at its bottom; the app never shows them.
-export async function listForemanConversations(ctx: WorkspaceContext, { withArchived = false }: { withArchived?: boolean } = {}): Promise<Conversation[]> {
-    const owner = { ...(await ownedBy(ctx)), ...(withArchived ? {} : { archived_at: { isNull: true } as const }) }
+// The archived ones are left out: the web reads them apart, the app never shows them.
+// With `limit`, a page of the threads updated at or before `before`, General on the first one; without
+// it, as many as a build before paging reads.
+export async function listForemanConversations(ctx: WorkspaceContext, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
+    const owner = { ...(await ownedBy(ctx)), archived_at: { isNull: true } as const }
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
-    const [{ data }, unseen] = await Promise.all([
-        selectMany(createServiceRoleClient(), 'sessions', LIST_COLUMNS, owner, { column: 'updated_at', ascending: false }, CONVERSATION_LIST_LIMIT),
-        asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
-    ])
+    const [rows, unseen] = await Promise.all([limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown), asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id })])
     const unseenIds = unseen.error ? null : new Set((unseen.data ?? []).filter(run => run.agent_id === owner.agent_id).map(run => run.session_id))
-    return (data ?? []).map(row => ({ ...foremanConversationOf(row), ...(unseenIds && { unseen: unseenIds.has(row.id) }) }))
+    return rows.map(row => ({ ...foremanConversationOf(row), ...(unseenIds && { unseen: unseenIds.has(row.id) }) }))
+}
+
+type ListOwner = { agent_id: string; owner_user_id: string; archived_at: { isNull: true } }
+const BY_UPDATE = { column: 'updated_at', ascending: false } as const
+
+async function listedRows(owner: ListOwner): Promise<ListedRow[]> {
+    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', LIST_COLUMNS, owner, BY_UPDATE, CONVERSATION_LIST_MAX)
+    if (error) throw error
+    return data ?? []
+}
+
+// General and the threads waiting on the person come on the first page, whatever their date (what
+// waits shows apart, counted), and the conversation on screen (`shown`) on every one.
+async function pageOfRows(owner: ListOwner, before: string | undefined, limit: number, shown: string | undefined): Promise<ListedRow[]> {
+    const supabase = createServiceRoleClient()
+    const none = { data: [], error: null }
+    const [threads, general, waiting, onScreen] = await Promise.all([
+        selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, kind: 'thread', updated_at: before ? { lte: before } : undefined }, BY_UPDATE, limit),
+        before ? none : selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, kind: 'general' }, undefined, 1),
+        before ? none : selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, kind: 'thread', status: [...ATTENTION_STATUSES] }, BY_UPDATE, CONVERSATION_LIST_MAX),
+        shown && isUuid(shown) ? selectMany(supabase, 'sessions', LIST_COLUMNS, { ...owner, id: shown }, undefined, 1) : none,
+    ])
+    for (const read of [threads, general, waiting, onScreen]) if (read.error) throw read.error
+    const rows = [...(general.data ?? []), ...(threads.data ?? [])]
+    for (const row of [...(waiting.data ?? []), ...(onScreen.data ?? [])]) if (!rows.some(listed => listed.id === row.id)) rows.push(row)
+    return rows
 }
 
 async function readEngineTranscript(conn: EngineConnection, engineSessionId: string): Promise<UIMessage[]> {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { threadsByMessage } from './thread-rows'
+import { threadsByMessage, withNewestPage } from './thread-placement.js'
 
 const thread = (id: string, createdAt: string) => ({ id, createdAt })
 
@@ -26,5 +26,18 @@ describe('threadsByMessage', () => {
     it('keeps the threads of one message in the order they opened, whatever order they came in', () => {
         const placed = threadsByMessage(times, [thread('later', '2026-11-08T12:00:00Z'), thread('sooner', '2026-11-08T11:30:00Z')])
         expect(placed.after.get(2)?.map(t => t.id)).toEqual(['sooner', 'later'])
+    })
+})
+
+describe('withNewestPage', () => {
+    const held = [thread('new', '2026-11-08T12:00:00Z'), thread('archived', '2026-11-08T11:00:00Z'), thread('older', '2026-11-08T08:00:00Z')]
+
+    it('takes the page for its own stretch of time and keeps what was read below it', () => {
+        const page = { threads: [thread('new', '2026-11-08T12:00:00Z'), thread('mid', '2026-11-08T10:00:00Z')], before: '2026-11-08T10:00:00Z' }
+        expect(withNewestPage(held, page).map(t => t.id)).toEqual(['new', 'mid', 'older'])
+    })
+
+    it('is the page alone when it holds every thread', () => {
+        expect(withNewestPage(held, { threads: [thread('new', '2026-11-08T12:00:00Z')], before: null }).map(t => t.id)).toEqual(['new'])
     })
 })

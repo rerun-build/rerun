@@ -1,6 +1,6 @@
 'use server'
 
-import { reportBestEffortFailure, type ThreadPlaces } from '@rerun/contracts'
+import { reportBestEffortFailure, THREAD_PAGE_SIZE, type ThreadPlaces } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
@@ -31,7 +31,7 @@ export async function runHeldMessageAction(sessionId: string): Promise<{ ok: tru
 }
 
 export async function listAgentSessionsAction(agentId: string, filter: SessionHistoryFilter = 'all', before?: string, options?: HistoryOptions): Promise<SessionHistoryPage> {
-    return listAgentSessions(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before), historyOptionsSchema.parse(options))
+    return listAgentSessions(agentId, undefined, sessionHistoryFilterSchema.parse(filter), historyCursorSchema.parse(before), historyOptionsSchema.parse(options), THREAD_PAGE_SIZE)
 }
 
 // Null when the read failed: the places then show without their counts.
