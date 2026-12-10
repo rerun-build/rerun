@@ -1,3 +1,4 @@
+import { MESSAGE_PAGE_TURNS } from '@rerun/contracts'
 import { assertAgentAccess, assertSessionInWorkspace, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
@@ -566,7 +567,7 @@ describe('readSessionSnapshot', () => {
         vi.mocked(lastRunError).mockReturnValue(null)
 
         await expect(readSessionSnapshot('session-1')).resolves.toEqual({ messages: [{ id: 'h1' }], olderCursor: 'engine-m1', usage: { usage: { inputTokens: 3 }, provider: 'claude' }, lastError: null, activeRunId: 'r2', proposals: [{ id: 'p1' }] })
-        expect(getSessionMessagePage).toHaveBeenCalledWith(conn, 'engine-agent', 'es-1', { turns: 30 })
+        expect(getSessionMessagePage).toHaveBeenCalledWith(conn, 'engine-agent', 'es-1', { turns: MESSAGE_PAGE_TURNS })
         expect(getSessionMessages).not.toHaveBeenCalled()
         expect(getSessionEngineContext).toHaveBeenCalledTimes(1)
         expect(readUsageSeed).toHaveBeenCalledWith(conn, 'engine-agent', lastDone)
@@ -605,7 +606,7 @@ describe('readSessionPage and readSessionTail', () => {
         vi.mocked(getSessionMessagePage).mockResolvedValue({ messages: [{ id: 'u5' }, { id: 'a5' }], olderCursor: 'u5' } as never)
 
         await expect(readSessionPage('session-1', 'engine-u9')).resolves.toEqual({ messages: [{ id: 'engine-u5' }, { id: 'engine-a5' }], olderCursor: 'engine-u5' })
-        expect(getSessionMessagePage).toHaveBeenCalledWith(conn, 'engine-agent', 'es-1', { turns: 30, before: 'u9' })
+        expect(getSessionMessagePage).toHaveBeenCalledWith(conn, 'engine-agent', 'es-1', { turns: MESSAGE_PAGE_TURNS, before: 'u9' })
     })
 
     it('answers null for a message gone or not from the engine', async () => {
@@ -625,7 +626,7 @@ describe('readSessionPage and readSessionTail', () => {
         vi.mocked(getSessionMessagePage).mockResolvedValueOnce(null).mockResolvedValueOnce({ messages: [{ id: 'u1' }], olderCursor: null } as never)
 
         await expect(readSessionTail('session-1', 'engine-deleted')).resolves.toEqual({ messages: [{ id: 'engine-u1' }], olderCursor: null, from: null })
-        expect(getSessionMessagePage).toHaveBeenLastCalledWith(conn, 'engine-agent', 'es-1', { turns: 30 })
+        expect(getSessionMessagePage).toHaveBeenLastCalledWith(conn, 'engine-agent', 'es-1', { turns: MESSAGE_PAGE_TURNS })
     })
 
     it('reads as many turns as asked for a chat that holds no message of the engine', async () => {

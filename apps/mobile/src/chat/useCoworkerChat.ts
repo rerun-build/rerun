@@ -1,5 +1,5 @@
 import { useChat } from '@ai-sdk/react'
-import { engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, messageText, turnOpenerId, turnsToCover, withOlderPage } from '@rerun/contracts'
+import { engineMessageIdOf, FOREMAN_KICKOFF_MARKER, keepOlderTurns, MESSAGE_SEEK_PAGES, messageText, turnOpenerId, turnsToCover, withOlderPage } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { AppState } from 'react-native'
@@ -15,8 +15,6 @@ export type HistoryState = 'loading' | 'ready' | 'error'
 // Let go of the stream this long before iOS takes its time back, while the app can still run.
 const GRACE_MARGIN_S = 5
 
-// How far back a link to a message reads: 20 pages of turns, as on the web.
-const SEEK_PAGE_LIMIT = 20
 // A page of older turns that could not be read is asked again only after this long, at the next scroll.
 const OLDER_RETRY_MS = 5_000
 
@@ -157,7 +155,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
         if (!seekId || !engineMessageIdOf(seekId) || !olderLeft || loadingOlder) return
         if (chat.messages.some(message => message.id === seekId)) return
         if (seeking.current.id !== seekId) seeking.current = { id: seekId, pages: 0 }
-        if (seeking.current.pages >= SEEK_PAGE_LIMIT) return
+        if (seeking.current.pages >= MESSAGE_SEEK_PAGES) return
         seeking.current.pages++
         void loadOlder()
     }, [seekId, olderLeft, loadingOlder, chat.messages, loadOlder])
