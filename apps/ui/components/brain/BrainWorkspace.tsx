@@ -13,7 +13,8 @@ import { PageColumn } from '@/components/brain/BrainPageParts'
 import { BrainProposalsPanel } from '@/components/brain/BrainProposalsPanel'
 import { BrainPublishedView } from '@/components/brain/BrainPublishedView'
 import { BrainSeedForm } from '@/components/brain/BrainSeedForm'
-import { BrainSidebar } from '@/components/brain/BrainSidebar'
+import { BrainSidebar, useBrainTab } from '@/components/brain/BrainSidebar'
+import { BrainSidebarFrame, useBrainSidebarFrame } from '@/components/brain/BrainSidebarFrame'
 import { BrainNewSkill, BrainShareSkill, BrainSkillMissing, BrainSkillPage, BrainSkillsList } from '@/components/brain/BrainSkills'
 import { BrainChromeContext, BrainTopBar } from '@/components/brain/BrainTopBar'
 import { selectionDepth, selectionKey, type BrainSelection } from '@/components/brain/selection'
@@ -22,7 +23,6 @@ import { SharedDataPanel, useSharedTablesEmpty } from '@/components/data/SharedD
 import { Button } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelSteps } from '@/components/ui/panel-steps'
-import { Sheet, SheetContent, SheetTitle } from '@/components/ui/sheet'
 import { Skeleton, SkeletonList } from '@/components/ui/skeleton'
 import { UploadTray } from '@/components/ui/upload-tray'
 import { pendingBrainSave } from '@/hooks/useBrainAutosave'
@@ -38,7 +38,6 @@ import { BrainIcon, DatabaseIcon, RefreshCwIcon, TableIcon } from '@/lib/icons'
 import { invalidateAllAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { useBrainStore } from '@/stores/brain.store'
 import type { BrainFileMeta, BrainPageSummary, BrainProposal, BrainSkill } from '@rerun/contracts'
-import { useIsMobile } from '@rerun/ui/primitives/use-is-mobile'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
@@ -85,7 +84,8 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
     const errorText = useErrorText()
     const sharedTablesEmpty = useSharedTablesEmpty()
     const setOpenProposals = useBrainStore(s => s.setOpenProposals)
-    const isMobile = useIsMobile()
+    const sidebarFrame = useBrainSidebarFrame()
+    const { isMobile, closeAfterPick, openDrawer } = sidebarFrame
     const [overview, setOverview] = useState<Overview | null>(null)
     const [proposals, setProposals] = useState<BrainProposal[] | null>(null)
     const [selection, setSelection] = useState<BrainSelection | null>(null)
@@ -94,7 +94,6 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
     const [tables, setTables] = useState<EngineDbTable[] | null>(null)
     const [tablesError, setTablesError] = useState<string | null>(null)
     const [seeding, setSeeding] = useState(false)
-    const [sidebarOpen, setSidebarOpen] = useState(false)
     // Set while a new page is being written; null once it is created or left.
     const [newPageDraft, setNewPageDraft] = useState<BrainNewPageDraft | null>(null)
     const [uploadDir, setUploadDir] = useState('')
@@ -106,8 +105,6 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
         setImportSpaceId(spaceId)
         setImportRun(run => run + 1)
     }, [])
-    const searchRef = useRef<HTMLInputElement>(null)
-    const focusSearchOnOpenRef = useRef(false)
     const selectionRef = useRef(selection)
     useEffect(() => {
         selectionRef.current = selection
@@ -121,6 +118,7 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
     const titles = useMemo(() => new Map(pages.map(page => [page.slug, page.title])), [pages])
     const filing = useMemo<BrainFiling>(() => (overview?.available ? { boxes: overview.boxes, coworkers: overview.coworkers, files: overview.files } : EMPTY_FILING), [overview])
     const tagSuggestions = useMemo(() => allTags(pages, filing.files), [pages, filing.files])
+    const sidebarTab = useBrainTab(selection, filing)
 
     const reloadOverview = useCallback(async (): Promise<Overview> => {
         const next = await loadBrainAction().catch(() => UNREACHABLE)
@@ -160,17 +158,17 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
     }, [])
 
     const select = useCallback(
-        (next: BrainSelection) => {
+        (next: BrainSelection, { keepSidebar = false }: { keepSidebar?: boolean } = {}) => {
             if ((next.kind === 'page' || next.kind === 'new-page') && selectionKey(selectionRef.current) === selectionKey(next)) {
-                setSidebarOpen(false)
+                if (!keepSidebar) closeAfterPick()
                 return
             }
             setSelection(next)
             setNewPageDraft(next.kind === 'new-page' ? { title: '', type: 'note', spaceId: next.spaceId ?? null } : null)
-            setSidebarOpen(false)
+            if (!keepSidebar) closeAfterPick()
             if (next.kind === 'page') void loadPage(next.slug)
         },
-        [loadPage],
+        [loadPage, closeAfterPick],
     )
 
     const consumeRequest = useCallback(
@@ -230,22 +228,6 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
             setPageState(current => (current?.slug === open.slug ? { slug: open.slug, detail, missing: !detail, version: current.version + 1 } : current))
         })
     }, [brainVersion, reloadOverview, reloadProposals])
-
-    useEffect(() => {
-        const onKey = (event: KeyboardEvent) => {
-            if (event.key?.toLowerCase() !== 'k' || !(event.metaKey || event.ctrlKey)) return
-            // The agent chat under the dialog also listens for ⌘K, to open a new conversation.
-            event.preventDefault()
-            event.stopPropagation()
-            setSidebarOpen(true)
-            // On a phone the sidebar is a Sheet, not mounted until it opens: the search takes the focus once it is there.
-            if (!searchRef.current) focusSearchOnOpenRef.current = true
-            searchRef.current?.focus()
-            searchRef.current?.select()
-        }
-        window.addEventListener('keydown', onKey, true)
-        return () => window.removeEventListener('keydown', onKey, true)
-    }, [])
 
     const savedSkill = useCallback((skill: BrainSkill) => {
         invalidateAllAgentSkillSummaries()
@@ -410,7 +392,7 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
     // the sidebar goes and the main panel says why.
     const offline = overview && !overview.available && overview.reason !== 'outdated' ? overview.reason : null
 
-    const chrome = useMemo(() => ({ onClose, onToggleSidebar: isMobile && !offline ? () => setSidebarOpen(true) : null }), [onClose, isMobile, offline])
+    const chrome = useMemo(() => ({ onClose, onToggleSidebar: isMobile && !offline ? openDrawer : null }), [onClose, isMobile, offline, openDrawer])
 
     const available = overview?.available ?? false
     const noPagesYet = available && pages.length === 0
@@ -614,13 +596,16 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
             skillsAvailable={skillsAvailable}
             pagesAvailable={available}
             selection={selection}
+            tab={sidebarTab}
             openProposals={proposals?.length ?? (overview.available ? overview.openProposals : 0)}
             publishedEnabled={publishedEnabled}
             files={files}
             tables={tables}
             filing={filing}
             newPageDraft={selection?.kind === 'new-page' ? newPageDraft : null}
-            searchRef={searchRef}
+            searchRef={sidebarFrame.searchRef}
+            searchOpen={sidebarFrame.searchOpen}
+            onSearchOpenChange={sidebarFrame.setSearchOpen}
             onSelect={select}
             onImport={openImport}
         />
@@ -635,29 +620,11 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
     return (
         <BrainChromeContext.Provider value={chrome}>
             <div data-brain-workspace className="relative flex min-h-0 flex-1">
-                {!offline &&
-                    (isMobile ? (
-                        <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-                            <SheetContent
-                                side="left"
-                                showCloseButton={false}
-                                aria-describedby={undefined}
-                                onOpenAutoFocus={event => {
-                                    event.preventDefault()
-                                    if (!focusSearchOnOpenRef.current) return
-                                    focusSearchOnOpenRef.current = false
-                                    searchRef.current?.focus()
-                                    searchRef.current?.select()
-                                }}
-                                className="gap-0 p-0 data-[side=left]:w-[85%] data-[side=left]:max-w-[300px]"
-                            >
-                                <SheetTitle className="sr-only">{t('sidebar.title')}</SheetTitle>
-                                {sidebar}
-                            </SheetContent>
-                        </Sheet>
-                    ) : (
-                        <aside className="flex w-[248px] shrink-0 flex-col border-e border-border bg-muted/30">{sidebar}</aside>
-                    ))}
+                {!offline && (
+                    <BrainSidebarFrame frame={sidebarFrame} title={t('sidebar.title')}>
+                        {sidebar}
+                    </BrainSidebarFrame>
+                )}
 
                 <main className="flex min-h-0 min-w-0 flex-1 flex-col bg-background">
                     <PanelSteps stepKey={selectionKey(selection)} depth={selectionDepth(selection)}>

@@ -175,7 +175,6 @@
         "newPage": "새 페이지",
         "newPageIn": "새 페이지 ({name})",
         "products": "제품",
-        "database": "데이터베이스",
         "noTables": "아직 표가 없어요",
         "emptyFolder": "빈 폴더",
         "noFiles": "아직 파일이 없어요",
@@ -188,7 +187,19 @@
         "skills": "스킬",
         "shareSkill": "동료의 스킬 공유",
         "newSkill": "새 스킬",
-        "noSkills": "아직 스킬이 없어요"
+        "noSkills": "아직 스킬이 없어요",
+        "tabs": {
+            "label": "표시할 항목",
+            "pages": "페이지",
+            "skills": "스킬",
+            "files": "파일",
+            "data": "데이터"
+        },
+        "sharedOutside": "외부 공유",
+        "skillsHint": "모든 동료가 사용할 수 있어요",
+        "filesHint": "공유 폴더",
+        "dataHint": "공유 데이터베이스의 표",
+        "closeSearch": "검색 닫기"
     },
     "workspace": {
         "unreachableFallback": "이 워크스페이스의 머신에 연결하지 못했어요.",

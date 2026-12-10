@@ -19,6 +19,10 @@ export function fileIcon(file: BrainFileMeta): LucideIcon {
     return file.path.toLowerCase().endsWith('.zip') ? ArchiveIcon : FileIcon
 }
 
+export function Chevron({ open, className }: { open: boolean; className?: string }) {
+    return <ChevronRightIcon className={cn('size-3 transition-transform duration-150', open && 'rotate-90 rtl:-rotate-90', className)} />
+}
+
 export function SidebarRow({
     icon: Glyph,
     label,
@@ -99,6 +103,14 @@ export function SectionHeader({ label, action, active, onClick }: { label: strin
     )
 }
 
+export function Count({ value }: { value: number }) {
+    return <span className="min-w-4 text-center text-[11px] tabular-nums text-muted-foreground/70">{value}</span>
+}
+
+export function EmptyLine({ children }: { children: ReactNode }) {
+    return <p className="px-2 py-1 text-xs text-muted-foreground/70">{children}</p>
+}
+
 export function FolderRows({ dir, depth, files, selection, onSelect }: { dir: string; depth: number; files: SharedFilesTree; selection: BrainSelection | null; onSelect: (selection: BrainSelection) => void }) {
     const t = useTranslations('brain.sidebar')
     const entries = files.entriesOf(dir)
@@ -140,7 +152,7 @@ function FileTreeRow({ dir, entry, depth, files, selection, onSelect }: { dir: s
                         }}
                         className="-ms-0.5 flex size-4 shrink-0 items-center justify-center rounded hover:bg-foreground/10"
                     >
-                        <ChevronRightIcon className={cn('size-3 transition-transform duration-150', open && 'rotate-90 rtl:-rotate-90')} />
+                        <Chevron open={open} />
                     </button>
                 }
                 onClick={() => {

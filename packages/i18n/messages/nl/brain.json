@@ -175,7 +175,6 @@
         "newPage": "Nieuwe pagina",
         "newPageIn": "Nieuwe pagina in {name}",
         "products": "Producten",
-        "database": "Database",
         "noTables": "Nog geen tabellen",
         "emptyFolder": "Lege map",
         "noFiles": "Nog geen bestanden",
@@ -188,7 +187,19 @@
         "skills": "Skills",
         "shareSkill": "Skill van een coworker delen",
         "newSkill": "Nieuwe skill",
-        "noSkills": "Nog geen skills"
+        "noSkills": "Nog geen skills",
+        "tabs": {
+            "label": "Wat je ziet",
+            "pages": "Pagina's",
+            "skills": "Skills",
+            "files": "Bestanden",
+            "data": "Data"
+        },
+        "sharedOutside": "Extern gedeeld",
+        "skillsHint": "Elke coworker kan ze gebruiken",
+        "filesHint": "De gedeelde map",
+        "dataHint": "Tabellen van de gedeelde database",
+        "closeSearch": "Zoeken sluiten"
     },
     "workspace": {
         "unreachableFallback": "Kon de machine van deze workspace niet bereiken.",

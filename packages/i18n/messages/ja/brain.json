@@ -175,7 +175,6 @@
         "newPage": "新しいページ",
         "newPageIn": "{name}に新しいページ",
         "products": "製品",
-        "database": "データベース",
         "noTables": "テーブルはまだありません",
         "emptyFolder": "空のフォルダ",
         "noFiles": "ファイルはまだありません",
@@ -188,7 +187,19 @@
         "skills": "スキル",
         "shareSkill": "コワーカーのスキルを共有",
         "newSkill": "新しいスキル",
-        "noSkills": "スキルはまだありません"
+        "noSkills": "スキルはまだありません",
+        "tabs": {
+            "label": "表示する内容",
+            "pages": "ページ",
+            "skills": "スキル",
+            "files": "ファイル",
+            "data": "データ"
+        },
+        "sharedOutside": "外部に共有",
+        "skillsHint": "すべてのコワーカーが使えます",
+        "filesHint": "共有フォルダ",
+        "dataHint": "共有データベースのテーブル",
+        "closeSearch": "検索を閉じる"
     },
     "workspace": {
         "unreachableFallback": "このワークスペースのマシンに接続できませんでした。",

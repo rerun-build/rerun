@@ -175,7 +175,6 @@
         "newPage": "Pagină nouă",
         "newPageIn": "Pagină nouă în {name}",
         "products": "Produse",
-        "database": "Bază de date",
         "noTables": "Niciun tabel încă",
         "emptyFolder": "Dosar gol",
         "noFiles": "Niciun fișier încă",
@@ -188,7 +187,19 @@
         "skills": "Skill-uri",
         "shareSkill": "Partajați skill-ul unui coworker",
         "newSkill": "Skill nou",
-        "noSkills": "Niciun skill încă"
+        "noSkills": "Niciun skill încă",
+        "tabs": {
+            "label": "Ce se afișează",
+            "pages": "Pagini",
+            "skills": "Skill-uri",
+            "files": "Fișiere",
+            "data": "Date"
+        },
+        "sharedOutside": "Partajat în exterior",
+        "skillsHint": "Toți coworkerii le pot folosi",
+        "filesHint": "Folderul partajat",
+        "dataHint": "Tabelele bazei de date partajate",
+        "closeSearch": "Închideți căutarea"
     },
     "workspace": {
         "unreachableFallback": "Nu am putut contacta mașina acestui spațiu de lucru.",

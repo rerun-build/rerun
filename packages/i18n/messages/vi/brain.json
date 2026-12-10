@@ -175,7 +175,6 @@
         "newPage": "Trang mới",
         "newPageIn": "Trang mới trong {name}",
         "products": "Sản phẩm",
-        "database": "Cơ sở dữ liệu",
         "noTables": "Chưa có bảng nào",
         "emptyFolder": "Thư mục trống",
         "noFiles": "Chưa có tệp nào",
@@ -188,7 +187,19 @@
         "skills": "Skill",
         "shareSkill": "Chia sẻ skill của một coworker",
         "newSkill": "Skill mới",
-        "noSkills": "Chưa có skill nào"
+        "noSkills": "Chưa có skill nào",
+        "tabs": {
+            "label": "Nội dung hiển thị",
+            "pages": "Trang",
+            "skills": "Skill",
+            "files": "Tệp",
+            "data": "Dữ liệu"
+        },
+        "sharedOutside": "Đã chia sẻ ra ngoài",
+        "skillsHint": "Mọi coworker đều có thể dùng",
+        "filesHint": "Thư mục dùng chung",
+        "dataHint": "Các bảng của cơ sở dữ liệu dùng chung",
+        "closeSearch": "Đóng tìm kiếm"
     },
     "workspace": {
         "unreachableFallback": "Không thể kết nối đến máy của workspace này.",

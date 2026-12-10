@@ -175,7 +175,6 @@
         "newPage": "דף חדש",
         "newPageIn": "דף חדש ב{name}",
         "products": "מוצרים",
-        "database": "מסד נתונים",
         "noTables": "עדיין אין טבלאות",
         "emptyFolder": "תיקייה ריקה",
         "noFiles": "עדיין אין קבצים",
@@ -188,7 +187,19 @@
         "skills": "מיומנויות",
         "shareSkill": "לשתף מיומנות של עמית",
         "newSkill": "מיומנות חדשה",
-        "noSkills": "עדיין אין מיומנויות"
+        "noSkills": "עדיין אין מיומנויות",
+        "tabs": {
+            "label": "מה להציג",
+            "pages": "דפים",
+            "skills": "מיומנויות",
+            "files": "קבצים",
+            "data": "נתונים"
+        },
+        "sharedOutside": "משותף החוצה",
+        "skillsHint": "כל עמית יכול להשתמש בהן",
+        "filesHint": "התיקייה המשותפת",
+        "dataHint": "טבלאות של מסד הנתונים המשותף",
+        "closeSearch": "סגירת החיפוש"
     },
     "workspace": {
         "unreachableFallback": "לא ניתן להגיע למכונה של סביבת העבודה הזו.",

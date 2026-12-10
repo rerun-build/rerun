@@ -22,17 +22,16 @@ Every member of the workspace can open and edit the Brain.
 
 ## What is inside
 
-The sidebar holds everything, with a search field on top (<kbd>⌘</kbd> <kbd>K</kbd>, or <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows and Linux) that looks through pages, skills, files and tables at once.
+The sidebar shows one kind of thing at a time, in four tabs at its top: the open tab spells its name, the others show their icon. Picking a tab opens its view next to it. The magnifier at the end of the tabs (or <kbd>⌘</kbd> <kbd>K</kbd>, <kbd>Ctrl</kbd> <kbd>K</kbd> on Windows and Linux) turns into a search field that looks through pages, skills, files and tables at once; <kbd>Esc</kbd> clears it, then closes it.
 
-| Section | What it holds |
+| Tab | What it holds |
 | --- | --- |
-| **Proposals** | The changes your coworkers want to make, waiting for you. See [Proposals](#proposals) |
-| **Published** | The links your coworkers published, and who can open each. See [Data and files](/agents/data) |
-| **Everyone** | What is filed for the whole workspace: the identity card of your company (one page each for **Company**, **Offering**, **Market**, **Team**, **Voice**, **Tools** and **Priorities**), then every other page not filed under a Box: **Customer**, **Competitor**, **Person**, **Product**, **Decision** and **Note** pages. Product pages fold into a **Products** group. Click **New page** to write one |
-| **Skills** | The skills shared between coworkers, each used by the whole workspace or by the Boxes and coworkers you choose. Click **New skill** to write one, or the share button of the section header to share a coworker's skill. See [Skills](#skills) |
-| **Boxes** | One entry per Box you can open, with the number of pages and files filed under it. Unfold it to see them, click its name to open the Box, click **+** on its row or **New page** at the bottom of it to write a page filed under it. See [Filed by Box](#filed-by-box) |
-| **Files** | The shared folder of the workspace. Click the upload button of the section header to [import](#import-files-zip-archives-and-folders). The **...** menu of a file has **Download**, the one of a folder **Download as ZIP** |
-| **Database** | The shared database of the workspace, one row per table |
+| **Pages** | **Proposals** first: the changes your coworkers want to make, waiting for you, with their count. See [Proposals](#proposals). Then **Everyone**: what is filed for the whole workspace, the identity card of your company (one page each for **Company**, **Offering**, **Market**, **Team**, **Voice**, **Tools** and **Priorities**), then every other page not filed under a Box: **Customer**, **Competitor**, **Person**, **Product**, **Decision** and **Note** pages. Product pages fold into a **Products** group. Click **New page** to write one. Then **Boxes**: one entry per Box you can open, with the number of pages and files filed under it. Unfold it to see them, click its name to open the Box, click **+** on its row or **New page** at the bottom of it to write a page filed under it. See [Filed by Box](#filed-by-box). Last, under **Shared outside**, **Published**: the links your coworkers published, and who can open each. See [Data and files](/agents/data) |
+| **Skills** | The skills shared between coworkers, each used by the whole workspace or by the Boxes and coworkers you choose. Click **New skill** to write one, or the share button of the tab's header to share a coworker's skill. See [Skills](#skills) |
+| **Files** | The shared folder of the workspace. Click the upload button of the tab's header to [import](#import-files-zip-archives-and-folders). The **...** menu of a file has **Download**, the one of a folder **Download as ZIP** |
+| **Data** | The shared database of the workspace, one row per table |
+
+While proposals wait and another tab is open, a red dot on the **Pages** tab says so.
 
 The shared folder and the shared database belong to the whole workspace, whatever Box a coworker sits in. See [Data and files](/agents/data).
 
@@ -74,10 +73,10 @@ Pick a version and click **Restore this version**. The page goes back to what it
 
 ## Skills
 
-A [skill](/agents/skills) is a written procedure a coworker follows. The **Skills** section holds the ones shared between coworkers: write a procedure once here instead of giving each coworker its own copy. Each skill says who uses it: the whole workspace, or the Boxes and coworkers you choose.
+A [skill](/agents/skills) is a written procedure a coworker follows. The **Skills** tab holds the ones shared between coworkers: write a procedure once here instead of giving each coworker its own copy. Each skill says who uses it: the whole workspace, or the Boxes and coworkers you choose.
 
 - Click **New skill**, write its **Name**, a **Description** saying when to use it and its **Instructions**, then click **Add to the Brain**. A new skill is used by the whole workspace.
-- Click **Share a coworker's skill** (or the share button of the section header) to see the skills each coworker has of its own, then click **Share** on one. The dialog asks who uses it, starting with that coworker alone; click **Share** to move it to the Brain with its files. The coworker keeps using it, now from the Brain. Sharing takes the right to manage the coworker's Box. A skill an [app installed](/agents/skills#skills-an-app-installed) stays with the app and is not listed.
+- Click **Share a coworker's skill** (or the share button of the tab's header) to see the skills each coworker has of its own, then click **Share** on one. The dialog asks who uses it, starting with that coworker alone; click **Share** to move it to the Brain with its files. The coworker keeps using it, now from the Brain. Sharing takes the right to manage the coworker's Box. A skill an [app installed](/agents/skills#skills-an-app-installed) stays with the app and is not listed.
 - Open a skill to read it. **Used by** shows who uses it: **Whole workspace**, or a badge per Box and per coworker. Click **Edit** next to it to tick or untick **Whole workspace**, Boxes and coworkers, or click the cross of a badge to take it out. A Box covers every coworker in it, including the ones added to it later. **Added by** says who put it there and when, **Files** lists what it bundles. **Edit** at the top changes its description and its instructions, **Delete** takes it away from everyone who uses it. A workspace admin can also ask the [Chief of Staff](/chief-of-staff) to delete skills of the Brain, or do it through the [API](/api/tools/skills#delete_brain_skill).
 
 A Box only names a group of coworkers here: it hides nothing, and every coworker stays on the same machine. Boxes and coworkers you cannot open are not listed, and they keep their place when you change who uses a skill.
@@ -102,7 +101,7 @@ To write a page straight into a Box, point at its row in the sidebar and click *
 
 ## Import files, .zip archives and folders
 
-Click the upload button at the top of the sidebar, in the **Files** header, or **Import** in a Box. Drop files, a `.zip` or a folder, or click **Choose files** or **Choose a folder**.
+Click the upload button at the top of the sidebar, in the header of the **Files** tab, or **Import** in a Box. Drop files, a `.zip` or a folder, or click **Choose files** or **Choose a folder**.
 
 - A `.zip` is unpacked into a folder named after it, its own folders kept. The files a Mac adds (`__MACOSX`, `.DS_Store`) are left out.
 - A folder keeps its tree.
@@ -118,7 +117,7 @@ A proposal shows up three ways:
 
 - in the coworker's chat, as a card (**New Brain page** or **Change to the Brain**) with **Review**,
 - on the page it changes (**proposes a change to this page**, with **Review**),
-- under **Proposals** in the Brain, with the count in the workspace menu.
+- under **Proposals**, at the top of the **Pages** tab of the Brain, with the count in the workspace menu.
 
 Each proposal reads like a headline: who proposes it, the page, and the facts that move, before and after. Click **More details** for the reason and the sources, then **Accept** or **Dismiss**. A dismissed change is never proposed again. If the page changed while the proposal waited, it says so: check that nothing gets lost before you accept.
 

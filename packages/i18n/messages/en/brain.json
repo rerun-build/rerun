@@ -226,7 +226,6 @@
         "newPage": "New page",
         "newPageIn": "New page in {name}",
         "products": "Products",
-        "database": "Database",
         "noTables": "No tables yet",
         "emptyFolder": "Empty folder",
         "noFiles": "No files yet",
@@ -239,7 +238,19 @@
         "skills": "Skills",
         "shareSkill": "Share a coworker's skill",
         "newSkill": "New skill",
-        "noSkills": "No skills yet"
+        "noSkills": "No skills yet",
+        "tabs": {
+            "label": "What to show",
+            "pages": "Pages",
+            "skills": "Skills",
+            "files": "Files",
+            "data": "Data"
+        },
+        "sharedOutside": "Shared outside",
+        "skillsHint": "Every coworker can use these",
+        "filesHint": "The shared folder",
+        "dataHint": "Tables of the shared database",
+        "closeSearch": "Close the search"
     },
     "workspace": {
         "unreachableFallback": "Could not reach the machine of this workspace.",

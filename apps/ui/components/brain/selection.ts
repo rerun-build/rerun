@@ -51,6 +51,33 @@ export function selectionDepth(selection: BrainSelection | null): number {
     return 0
 }
 
+export type BrainTabValue = 'pages' | 'skills' | 'files' | 'data'
+
+// The sidebar tab that lists what is selected.
+export function brainTabOf(selection: BrainSelection | null): BrainTabValue {
+    switch (selection?.kind) {
+        case 'skills':
+        case 'skill':
+        case 'new-skill':
+        case 'share-skill':
+            return 'skills'
+        case 'folder':
+        case 'file':
+            return 'files'
+        case 'database':
+        case 'table':
+            return 'data'
+        default:
+            return 'pages'
+    }
+}
+
+// A file or folder filed under a Box is listed in Pages too: opened from there, the tab stays.
+export function brainTabFor(selection: BrainSelection | null, current: BrainTabValue, filedUnderBox: (path: string) => boolean): BrainTabValue {
+    if (current === 'pages' && (selection?.kind === 'file' || selection?.kind === 'folder') && filedUnderBox(selection.path)) return 'pages'
+    return brainTabOf(selection)
+}
+
 // The tabs the rest of the app still opens the Brain on.
 export function selectionForTab(tab: KnowledgeBaseTab): BrainSelection | null {
     if (tab === 'proposals') return { kind: 'proposals' }

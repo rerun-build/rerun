@@ -175,7 +175,6 @@
         "newPage": "Yeni sayfa",
         "newPageIn": "{name} içinde yeni sayfa",
         "products": "Ürünler",
-        "database": "Veritabanı",
         "noTables": "Henüz tablo yok",
         "emptyFolder": "Boş klasör",
         "noFiles": "Henüz dosya yok",
@@ -188,7 +187,19 @@
         "skills": "Skill'ler",
         "shareSkill": "Bir coworker'ın skill'ini paylaş",
         "newSkill": "Yeni skill",
-        "noSkills": "Henüz skill yok"
+        "noSkills": "Henüz skill yok",
+        "tabs": {
+            "label": "Ne gösterilsin",
+            "pages": "Sayfalar",
+            "skills": "Skill'ler",
+            "files": "Dosyalar",
+            "data": "Veriler"
+        },
+        "sharedOutside": "Dışarıyla paylaşılan",
+        "skillsHint": "Her coworker bunları kullanabilir",
+        "filesHint": "Paylaşılan klasör",
+        "dataHint": "Paylaşılan veritabanının tabloları",
+        "closeSearch": "Aramayı kapat"
     },
     "workspace": {
         "unreachableFallback": "Bu çalışma alanının makinesine ulaşılamadı.",

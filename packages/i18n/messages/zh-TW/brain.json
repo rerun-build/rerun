@@ -175,7 +175,6 @@
         "newPage": "新頁面",
         "newPageIn": "在 {name} 中新增頁面",
         "products": "產品",
-        "database": "資料庫",
         "noTables": "還沒有資料表",
         "emptyFolder": "空資料夾",
         "noFiles": "還沒有檔案",
@@ -188,7 +187,19 @@
         "skills": "技能",
         "shareSkill": "分享同事的技能",
         "newSkill": "新技能",
-        "noSkills": "還沒有技能"
+        "noSkills": "還沒有技能",
+        "tabs": {
+            "label": "顯示內容",
+            "pages": "頁面",
+            "skills": "技能",
+            "files": "檔案",
+            "data": "資料"
+        },
+        "sharedOutside": "對外分享",
+        "skillsHint": "每位同事都可以使用",
+        "filesHint": "共用資料夾",
+        "dataHint": "共用資料庫中的資料表",
+        "closeSearch": "關閉搜尋"
     },
     "workspace": {
         "unreachableFallback": "無法連線到此工作區的機器。",

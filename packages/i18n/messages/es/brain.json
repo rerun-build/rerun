@@ -175,7 +175,6 @@
         "newPage": "Nueva página",
         "newPageIn": "Nueva página en {name}",
         "products": "Productos",
-        "database": "Base de datos",
         "noTables": "Aún no hay tablas",
         "emptyFolder": "Carpeta vacía",
         "noFiles": "Aún no hay archivos",
@@ -188,7 +187,19 @@
         "skills": "Skills",
         "shareSkill": "Compartir la skill de un coworker",
         "newSkill": "Nueva skill",
-        "noSkills": "Aún no hay skills"
+        "noSkills": "Aún no hay skills",
+        "tabs": {
+            "label": "Qué mostrar",
+            "pages": "Páginas",
+            "skills": "Skills",
+            "files": "Archivos",
+            "data": "Datos"
+        },
+        "sharedOutside": "Compartido fuera",
+        "skillsHint": "Todos los coworkers pueden usarlas",
+        "filesHint": "La carpeta compartida",
+        "dataHint": "Tablas de la base de datos compartida",
+        "closeSearch": "Cerrar la búsqueda"
     },
     "workspace": {
         "unreachableFallback": "No se pudo conectar con la máquina de este workspace.",

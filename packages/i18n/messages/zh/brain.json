@@ -175,7 +175,6 @@
         "newPage": "新建页面",
         "newPageIn": "在 {name} 中新建页面",
         "products": "产品",
-        "database": "数据库",
         "noTables": "暂无数据表",
         "emptyFolder": "空文件夹",
         "noFiles": "暂无文件",
@@ -188,7 +187,19 @@
         "skills": "技能",
         "shareSkill": "共享同事的技能",
         "newSkill": "新建技能",
-        "noSkills": "暂无技能"
+        "noSkills": "暂无技能",
+        "tabs": {
+            "label": "显示内容",
+            "pages": "页面",
+            "skills": "技能",
+            "files": "文件",
+            "data": "数据"
+        },
+        "sharedOutside": "对外共享",
+        "skillsHint": "每位同事都可以使用",
+        "filesHint": "共享文件夹",
+        "dataHint": "共享数据库中的数据表",
+        "closeSearch": "关闭搜索"
     },
     "workspace": {
         "unreachableFallback": "无法连接到此工作区的机器。",
