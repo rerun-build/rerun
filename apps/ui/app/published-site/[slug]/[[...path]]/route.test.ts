@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { PublishedEntry } from '@/lib/published/gate'
 
@@ -77,8 +77,8 @@ describe('a published file', () => {
 describe('a ticket redeemed for a page shown inside the app', () => {
     beforeEach(() => vi.stubEnv('PUBLISHED_ACCESS_SECRET', 'test-secret'))
 
-    const redeem = (framed: boolean) => {
-        const ticket = mintAccessTicket({ slug: 'demo', v: 1, grant: 'member', sub: 'u1' })
+    const mint = () => mintAccessTicket({ slug: 'demo', v: 1, grant: 'member', sub: 'u1' })
+    const redeem = (framed: boolean, ticket = mint()) => {
         const query = `ticket=${encodeURIComponent(ticket)}&next=%2Fboard${framed ? '&frame=1' : ''}`
         return GET(new Request(`https://demo.rerun.site/__rerun/auth?${query}`, { headers: { host: 'demo.rerun.site' } }), { params: Promise.resolve({ slug: 'demo', path: ['__rerun', 'auth'] }) })
     }
@@ -105,5 +105,39 @@ describe('a ticket redeemed for a page shown inside the app', () => {
         published.entry = entry({ access: 'public', kind: 'site', content_type: 'text/html' })
 
         expect((await redeem(true)).headers.get('content-security-policy')).toBeNull()
+    })
+
+    // The app moves a coworker's chat back to the front, and the browser reloads its frames with the
+    // ticket of their first load. Desktop builds shipped before the fix of RER-948 hand any redirect of
+    // a frame to the system's browser, so a ticket run out never answers with one there.
+    describe('with a ticket that has run out', () => {
+        beforeEach(() => {
+            published.entry = entry({ access: 'workspace', kind: 'site', content_type: 'text/html' })
+            vi.useFakeTimers({ toFake: ['Date'] })
+        })
+        afterEach(() => vi.useRealTimers())
+
+        const runOut = () => {
+            const ticket = mint()
+            vi.setSystemTime(Date.now() + 61_000)
+            return ticket
+        }
+
+        it('answers the frame with the page, never a redirect, and grants nothing', async () => {
+            const response = await redeem(true, runOut())
+
+            expect(response.status).toBe(200)
+            expect(response.headers.get('location')).toBeNull()
+            expect(response.headers.get('set-cookie')).toBeNull()
+            expect(response.headers.get('content-security-policy')).toMatch(/^frame-ancestors 'self' /)
+            expect(await response.text()).toContain('url=https://demo.rerun.site/board')
+        })
+
+        it('keeps the redirect in a tab', async () => {
+            const response = await redeem(false, runOut())
+
+            expect(response.status).toBe(303)
+            expect(response.headers.get('set-cookie')).toBeNull()
+        })
     })
 })

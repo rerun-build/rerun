@@ -245,12 +245,14 @@ async function serveOgImage(entry: PublishedEntry): Promise<Response> {
 }
 
 // Shown inside the app, the page takes its cookie on a page of its own rather than on a redirect:
-// Safari drops a partitioned cookie set in the middle of a chain of cross-site redirects.
-async function intoFramedPage(entry: PublishedEntry, request: Request, next: string, grant: 'member', sub: string): Promise<Response> {
+// Safari drops a partitioned cookie set in the middle of a chain of cross-site redirects. A ticket
+// refused there gets the same page and no cookie, never a redirect: desktop builds shipped before
+// the fix of RER-948 hand a frame's redirect to the system's browser, and the chat reloads its
+// frames with tickets long run out.
+async function intoFramedPage(entry: PublishedEntry, request: Request, next: string, cookie: string | null): Promise<Response> {
     const location = new URL(next, originOf(entry.slug, request)).toString()
-    const cookie = accessCookieHeader(entry, grant, sub, isSecureRequest(request), Math.floor(cookieTtlMs(grant) / 1000), true)
     const headers = new Headers({ ...BASE_HEADERS, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' })
-    headers.append('Set-Cookie', cookie)
+    if (cookie) headers.append('Set-Cookie', cookie)
     const framing = await frameAncestorsPolicy(entry)
     if (framing) headers.set('Content-Security-Policy', framing)
     const target = escapeHtml(location)
@@ -263,9 +265,13 @@ async function redeemTicket(entry: PublishedEntry, request: Request): Promise<Re
     const url = new URL(request.url)
     const next = safeNextPath(url.searchParams.get('next'))
     const ticket = openAccessTicket(url.searchParams.get('ticket'), entry.slug)
-    if (!ticket || ticket.v !== entry.access_version) return seeOther(new URL(next, originOf(entry.slug, request)).toString())
+    const framed = url.searchParams.get(FRAMED_PARAM) === '1'
+    if (!ticket || ticket.v !== entry.access_version) return framed ? intoFramedPage(entry, request, next, null) : seeOther(new URL(next, originOf(entry.slug, request)).toString())
     const secureContext = isSecureRequest(request) || localPublishHost() !== null
-    if (url.searchParams.get(FRAMED_PARAM) === '1' && ticket.grant === 'member' && secureContext) return intoFramedPage(entry, request, next, ticket.grant, ticket.sub)
+    if (framed && ticket.grant === 'member' && secureContext) {
+        const cookie = accessCookieHeader(entry, ticket.grant, ticket.sub, isSecureRequest(request), Math.floor(cookieTtlMs(ticket.grant) / 1000), true)
+        return intoFramedPage(entry, request, next, cookie)
+    }
     return intoPage(entry.slug, request, next, entry, ticket.grant, ticket.sub)
 }
 
