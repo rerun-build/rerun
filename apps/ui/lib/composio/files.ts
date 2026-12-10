@@ -71,22 +71,3 @@ export async function resolveFileArgs(schema: unknown, args: Record<string, unkn
     const resolved = await resolveValue(schema, args, upload)
     return isRecord(resolved) ? resolved : args
 }
-
-export type BoxFileLocation = { base: string; path: string }
-
-// The engine tells a coworker the absolute paths of its workspace and of the shared space, so either
-// form comes back. A relative path is what its fs_ tools take as much as its shared_ tools, so it is
-// looked for in its workspace first, then in the shared space. The engine confines the path to the
-// root it is read from.
-export function boxFileLocations(path: string, engineAgentId: string): BoxFileLocation[] {
-    const ownFiles = `/agents/${engineAgentId}/files`
-    const sharedFiles = '/shared/files'
-    if (!path.startsWith('/')) return [{ base: ownFiles, path }, { base: sharedFiles, path }]
-    const workspaceMarker = `/agents/${engineAgentId}/workspace/`
-    const inWorkspace = path.indexOf(workspaceMarker)
-    if (inWorkspace >= 0) return [{ base: ownFiles, path: path.slice(inWorkspace + workspaceMarker.length) }]
-    if (path.includes('/agents/')) return []
-    const inShared = path.indexOf('/shared/')
-    if (inShared >= 0) return [{ base: sharedFiles, path: path.slice(inShared + '/shared/'.length) }]
-    return []
-}

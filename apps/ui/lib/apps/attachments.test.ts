@@ -1,7 +1,8 @@
+import { createHmac } from 'node:crypto'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { transcribeAudio } from '@/lib/ai/transcribe'
 import { LinkupError, downloadAttachment } from '@/lib/apps/linkup/client'
-import { ATTACHMENT_URL_TTL_MS, attachmentUrl, audioFormatOf, mintAttachmentTicket, parseAttachmentRef, readAttachmentTicket, readCapped, safeFileName, summarizeAttachments } from './attachments'
+import { ATTACHMENT_URL_TTL_MS, WORKSPACE_FILE_URL_TTL_MS, attachmentUrl, audioFormatOf, mintAttachmentTicket, parseAttachmentRef, readAttachmentTicket, readCapped, safeFileName, summarizeAttachments, workspaceFileUrl } from './attachments'
 
 vi.mock('@/lib/apps/linkup/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/linkup/client')>()), downloadAttachment: vi.fn() }))
 vi.mock('@/lib/ai/transcribe', () => ({ transcribeAudio: vi.fn() }))
@@ -56,6 +57,14 @@ describe('attachment tickets', () => {
         expect(readAttachmentTicket(`${payload}.${signature}`, 'other', 0)).toBeNull()
         expect(readAttachmentTicket('garbage', 'secret', 0)).toBeNull()
     })
+
+    it('reads a file of the workspace, and refuses a ticket that names no file', () => {
+        const file = { c: 'conn-1', f: { b: '/shared/files', p: 'quotes/q4.pdf' }, exp: 2_000_000 }
+        expect(readAttachmentTicket(mintAttachmentTicket(file, 'secret'), 'secret', 0)).toEqual(file)
+        const nameless = Buffer.from(JSON.stringify({ c: 'conn-1', exp: 2_000_000 })).toString('base64url')
+        const signed = `${nameless}.${createHmac('sha256', 'secret').update(nameless).digest('base64url')}`
+        expect(readAttachmentTicket(signed, 'secret', 0)).toBeNull()
+    })
 })
 
 describe('attachmentUrl', () => {
@@ -76,6 +85,16 @@ describe('attachmentUrl', () => {
     it('mints nothing without its secret', () => {
         vi.stubEnv('APP_ATTACHMENT_URL_SECRET', '')
         expect(attachmentUrl('conn-1', { message_id: '3EB0' }, { name: 'a.ogg', mimeType: null })).toBeNull()
+        expect(workspaceFileUrl('conn-1', { base: '/shared/files', path: 'a.pdf' }, { name: 'a.pdf', mimeType: null })).toBeNull()
+    })
+
+    it('lends a file of the workspace for an hour', () => {
+        vi.stubEnv('APP_ATTACHMENT_URL_SECRET', 'secret')
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://app.rerun.build')
+        const link = workspaceFileUrl('conn-1', { base: '/agents/xg97/files', path: 'quotes/q4 final.pdf' }, { name: 'q4 final.pdf', mimeType: 'application/pdf' }, 0)!
+        expect(link.url).toMatch(/\/q4%20final\.pdf$/)
+        expect(link.expiresAt).toBe(new Date(WORKSPACE_FILE_URL_TTL_MS).toISOString())
+        expect(readAttachmentTicket(link.url.split('/')[6], 'secret', 0)).toEqual({ c: 'conn-1', f: { b: '/agents/xg97/files', p: 'quotes/q4 final.pdf' }, exp: WORKSPACE_FILE_URL_TTL_MS, t: 'application/pdf' })
     })
 })
 

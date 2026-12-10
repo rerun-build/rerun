@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 
-import { boxFileLocations, resolveFileArgs, withFilePaths } from './files'
+import { resolveFileArgs, withFilePaths } from './files'
 
 const FILE_UPLOADABLE = {
     type: 'object',
@@ -96,27 +96,5 @@ describe('resolveFileArgs', () => {
 
         expect(args.attachment).toEqual(held)
         expect(upload).not.toHaveBeenCalled()
-    })
-})
-
-describe('boxFileLocations', () => {
-    it('looks for a relative path in the coworker files, then in the shared space', () => {
-        expect(boxFileLocations('verified-kit/kit.pdf', 'xg97')).toEqual([
-            { base: '/agents/xg97/files', path: 'verified-kit/kit.pdf' },
-            { base: '/shared/files', path: 'verified-kit/kit.pdf' },
-        ])
-    })
-
-    it('reads an absolute path of the coworker workspace in its files only', () => {
-        expect(boxFileLocations('/home/rerun/rerun/agents/xg97/workspace/verified-kit/kit.pdf', 'xg97')).toEqual([{ base: '/agents/xg97/files', path: 'verified-kit/kit.pdf' }])
-    })
-
-    it('reads an absolute path of the shared space in the shared files only', () => {
-        expect(boxFileLocations('/home/rerun/rerun/shared/content/media-kit.pdf', 'xg97')).toEqual([{ base: '/shared/files', path: 'content/media-kit.pdf' }])
-    })
-
-    it('refuses the workspace of another coworker and any other absolute path', () => {
-        expect(boxFileLocations('/home/rerun/rerun/agents/other/workspace/kit.pdf', 'xg97')).toEqual([])
-        expect(boxFileLocations('/etc/passwd', 'xg97')).toEqual([])
     })
 })

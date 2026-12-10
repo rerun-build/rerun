@@ -1,9 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { readAttachmentTicket } from '@/lib/apps/attachments'
 import { LinkupError, runAction } from '@/lib/apps/linkup/client'
-import { missingRequired, toolParams } from '@/lib/apps/tools'
+import { missingRequired, toolParams, type AppToolContext } from '@/lib/apps/tools'
+import { fetchRawFile } from '@/lib/engine/client'
 import { WHATSAPP_TOOLS, isNewConversation } from './tools'
 
 vi.mock('@/lib/apps/linkup/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/linkup/client')>()), runAction: vi.fn() }))
+vi.mock('@/lib/engine/client', () => ({ fetchRawFile: vi.fn() }))
 
 const tool = (name: string) => WHATSAPP_TOOLS.find(candidate => candidate.name === name)!
 
@@ -117,5 +120,91 @@ describe('isNewConversation', () => {
     it('lets a closed linked device fail the call instead of counting a new conversation', async () => {
         vi.mocked(runAction).mockRejectedValue(new LinkupError('CHANNEL_ERROR', 'Connection Closed', 400))
         await expect(isNewConversation('acc', { phone_number: '+33612345678' })).rejects.toThrow('Connection Closed')
+    })
+})
+
+describe('sending a file of the workspace', () => {
+    const send = WHATSAPP_TOOLS.find(candidate => candidate.name === 'send_message')!
+    const context: AppToolContext = { slug: 'whatsapp', accountId: 'acc', connectionId: 'conn-1', engineAgentId: 'xg97', engine: async () => ({ baseUrl: 'https://engine.test', apiKey: 'k' }) }
+    const pdf = (size = 3) => new Response(new Uint8Array(size), { headers: { 'Content-Type': 'application/pdf', 'Content-Length': String(size) } })
+    const sentParams = () => vi.mocked(runAction).mock.calls[0][3] as Record<string, unknown>
+
+    beforeEach(() => {
+        vi.stubEnv('APP_ATTACHMENT_URL_SECRET', 'secret')
+        vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://app.rerun.build')
+        vi.mocked(runAction).mockReset().mockResolvedValue({ message_id: 'm1' })
+        vi.mocked(fetchRawFile).mockReset()
+    })
+
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('sends a message without files exactly as before', async () => {
+        await send.run!(context, toolParams(send, { phone_number: '+33612345678', message_text: 'Hi', media_links: ['https://example.com/a.pdf'] }))
+        expect(runAction).toHaveBeenCalledWith('acc', 'messages', 'send', { phone_number: '+33612345678', message_text: 'Hi', media_links: ['https://example.com/a.pdf'] })
+        expect(fetchRawFile).not.toHaveBeenCalled()
+    })
+
+    it('lends a file of the shared space to Linkup by a signed link, after the public URLs', async () => {
+        vi.mocked(fetchRawFile).mockImplementation(async (_conn, base) => (base === '/shared/files' ? pdf() : new Response('', { status: 404 })))
+        await send.run!(context, toolParams(send, { phone_number: '+33612345678', message_text: 'Your quote', files: ['quotes/q4.pdf'], media_links: ['https://example.com/a.png'] }))
+
+        const params = sentParams()
+        expect(params).not.toHaveProperty('files')
+        const [online, lent] = params.media_links as string[]
+        expect(online).toBe('https://example.com/a.png')
+        expect(lent).toMatch(/^https:\/\/app\.rerun\.build\/api\/public\/attachments\/[\w-]+\.[\w-]+\/q4\.pdf$/)
+        expect(readAttachmentTicket(lent.split('/')[6], 'secret')).toMatchObject({ c: 'conn-1', f: { b: '/shared/files', p: 'quotes/q4.pdf' }, t: 'application/pdf' })
+    })
+
+    it('reads an absolute path of its own workspace in its files', async () => {
+        vi.mocked(fetchRawFile).mockResolvedValue(pdf())
+        await send.run!(context, { phone_number: '+33612345678', files: ['/home/rerun/rerun/agents/xg97/workspace/out/invoice.pdf'] })
+        expect(vi.mocked(fetchRawFile).mock.calls[0].slice(1)).toEqual(['/agents/xg97/files', 'out/invoice.pdf'])
+        expect((sentParams().media_links as string[])[0]).toMatch(/\/invoice\.pdf$/)
+    })
+
+    it('sends nothing when a file is missing, too large, or the files are too many', async () => {
+        vi.mocked(fetchRawFile).mockResolvedValue(new Response('', { status: 404 }))
+        await expect(send.run!(context, { phone_number: '+33612345678', files: ['missing.pdf'] })).rejects.toThrow('No file at missing.pdf in your files or the shared space. Nothing was sent.')
+
+        vi.mocked(fetchRawFile).mockResolvedValue(new Response('', { headers: { 'Content-Length': String(101 * 1024 * 1024) } }))
+        await expect(send.run!(context, { phone_number: '+33612345678', files: ['film.mp4'] })).rejects.toThrow('film.mp4 is over 100 MB')
+
+        await expect(send.run!(context, { phone_number: '+33612345678', files: ['a.pdf'], media_links: Array.from({ length: 10 }, (_, i) => `https://example.com/${i}.pdf`) })).rejects.toThrow('10 files at most')
+        expect(runAction).not.toHaveBeenCalled()
+    })
+
+    it('reads a single path or a list sent as JSON, and keeps a lone URL', async () => {
+        vi.mocked(fetchRawFile).mockResolvedValue(pdf())
+        await send.run!(context, { phone_number: '+33612345678', files: 'quotes/q4.pdf', media_links: 'https://example.com/a.png' })
+        const [online, lent] = sentParams().media_links as string[]
+        expect(online).toBe('https://example.com/a.png')
+        expect(lent).toMatch(/\/q4\.pdf$/)
+
+        vi.mocked(runAction).mockClear()
+        await send.run!(context, { phone_number: '+33612345678', files: '["quotes/q4.pdf"]' })
+        expect(sentParams().media_links as string[]).toHaveLength(1)
+    })
+
+    it('refuses files that name no path, and sends an empty list as a plain message', async () => {
+        await expect(send.run!(context, { phone_number: '+33612345678', files: [42] })).rejects.toThrow('files takes the paths of your files')
+        await expect(send.run!(context, { phone_number: '+33612345678', files: ['  '] })).rejects.toThrow('Nothing was sent.')
+        expect(runAction).not.toHaveBeenCalled()
+
+        await send.run!(context, { phone_number: '+33612345678', message_text: 'Hi', files: [] })
+        expect(runAction).toHaveBeenCalledWith('acc', 'messages', 'send', { phone_number: '+33612345678', message_text: 'Hi' })
+    })
+
+    it('warns the message may still arrive when Linkup times out on the files', async () => {
+        vi.mocked(fetchRawFile).mockResolvedValue(pdf())
+        vi.mocked(runAction).mockRejectedValue(new LinkupError('NETWORK_ERROR', 'The operation was aborted due to timeout', 0))
+        await expect(send.run!(context, { phone_number: '+33612345678', files: ['q4.pdf'] })).rejects.toThrow('may still arrive. Read the conversation with whatsapp_pro_get_conversation')
+    })
+
+    it('sends nothing on an install that cannot sign the link', async () => {
+        vi.stubEnv('APP_ATTACHMENT_URL_SECRET', '')
+        vi.mocked(fetchRawFile).mockResolvedValue(pdf())
+        await expect(send.run!(context, { phone_number: '+33612345678', files: ['q4.pdf'] })).rejects.toThrow('APP_ATTACHMENT_URL_SECRET')
+        expect(runAction).not.toHaveBeenCalled()
     })
 })

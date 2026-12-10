@@ -12,6 +12,9 @@ const LINKUP_HOST = 'api.linkupapi.com'
 
 export const ATTACHMENT_URL_TTL_MS = 24 * 60 * 60_000
 
+// A file of the workspace is only lent to the service that sends it, for the call that sends it.
+export const WORKSPACE_FILE_URL_TTL_MS = 60 * 60_000
+
 // The request bodies the transcription API takes; a voice note runs about 2 KB a second.
 export const TRANSCRIBE_MAX_BYTES = 10 * 1024 * 1024
 
@@ -42,7 +45,8 @@ export function parseAttachmentRef(input: Record<string, unknown>): AttachmentRe
 
 // --- The public link ---
 
-type AttachmentTicket = { c: string; r: AttachmentRef; exp: number; t?: string }
+// `r` names a file somebody sent to the account, `f` a file of the workspace the coworker sends.
+type AttachmentTicket = { c: string; exp: number; t?: string } & ({ r: AttachmentRef; f?: undefined } | { f: { b: string; p: string }; r?: undefined })
 
 function urlSecret(): string | null {
     return process.env.APP_ATTACHMENT_URL_SECRET || null
@@ -65,7 +69,8 @@ export function readAttachmentTicket(token: string, secret: string, now: number 
     if (expected.length !== given.length || !timingSafeEqual(expected, given)) return null
     try {
         const ticket = JSON.parse(Buffer.from(payload, 'base64url').toString()) as AttachmentTicket
-        if (typeof ticket.c !== 'string' || typeof ticket.exp !== 'number' || !ticket.r || ticket.exp < now) return null
+        const namesFile = ticket.r ? true : typeof ticket.f?.b === 'string' && typeof ticket.f.p === 'string'
+        if (typeof ticket.c !== 'string' || typeof ticket.exp !== 'number' || !namesFile || ticket.exp < now) return null
         return ticket
     } catch {
         return null
@@ -77,14 +82,21 @@ export function readAttachmentTicketFromEnv(token: string): AttachmentTicket | n
     return secret ? readAttachmentTicket(token, secret) : null
 }
 
+function publicLink(ticket: AttachmentTicket, name: string, secret: string): { url: string; expiresAt: string } {
+    return { url: `${appUrl()}/api/public/attachments/${mintAttachmentTicket(ticket, secret)}/${encodeURIComponent(name)}`, expiresAt: new Date(ticket.exp).toISOString() }
+}
+
 // The file name closes the URL because an API taking a link often reads the format from it.
 export function attachmentUrl(connectionId: string, ref: AttachmentRef, file: { name: string; mimeType: string | null }, now: number = Date.now()): { url: string; expiresAt: string } | null {
     const secret = urlSecret()
     if (!secret) return null
-    const exp = now + ATTACHMENT_URL_TTL_MS
-    const token = mintAttachmentTicket({ c: connectionId, r: ref, exp, ...(file.mimeType ? { t: file.mimeType } : {}) }, secret)
-    const base = appUrl()
-    return { url: `${base}/api/public/attachments/${token}/${encodeURIComponent(file.name)}`, expiresAt: new Date(exp).toISOString() }
+    return publicLink({ c: connectionId, r: ref, exp: now + ATTACHMENT_URL_TTL_MS, ...(file.mimeType ? { t: file.mimeType } : {}) }, file.name, secret)
+}
+
+export function workspaceFileUrl(connectionId: string, location: { base: string; path: string }, file: { name: string; mimeType: string | null }, now: number = Date.now()): { url: string; expiresAt: string } | null {
+    const secret = urlSecret()
+    if (!secret) return null
+    return publicLink({ c: connectionId, f: { b: location.base, p: location.path }, exp: now + WORKSPACE_FILE_URL_TTL_MS, ...(file.mimeType ? { t: file.mimeType } : {}) }, file.name, secret)
 }
 
 // --- Formats and names ---
