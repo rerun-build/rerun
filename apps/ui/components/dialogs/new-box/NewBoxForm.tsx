@@ -9,6 +9,7 @@ import { Form } from '@/components/ui/form'
 import { useThrownText } from '@/hooks/useErrorText'
 
 import { BoxComposer } from './BoxComposer'
+import { BoxFacts } from './BoxFacts'
 import { BoxPreview } from './BoxPreview'
 import { DEFAULT_PLACEHOLDER_EFFECT, type PlaceholderEffect } from './placeholder-effects'
 import { useBoxDraft } from './useBoxDraft'
@@ -61,7 +62,7 @@ export function NewBoxForm({
 
     return (
         <Form {...draft.form}>
-            <form ref={rootRef} onSubmit={onSubmit} className="relative isolate flex min-h-0 flex-1 flex-col items-center overflow-x-hidden overflow-y-auto bg-background px-4 [--stage:200px] sm:h-full sm:overflow-hidden sm:px-10 sm:[--stage:340px]">
+            <form ref={rootRef} onSubmit={onSubmit} className="relative isolate flex min-h-0 flex-1 flex-col items-center overflow-x-hidden overflow-y-auto bg-background px-4 [--stage:200px] sm:h-full sm:px-10 sm:[--stage:340px] [@media(max-height:820px)]:sm:[--stage:240px]">
                 <BoxPreview
                     name={draft.named ? draft.trimmed : null}
                     drawKey={draft.drawKey}
@@ -84,6 +85,7 @@ export function NewBoxForm({
                 <div className="relative z-20 flex w-full max-w-[640px] flex-col items-center pt-[calc(var(--stage)_-_16px)] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:pb-0">
                     <h2 className="text-center font-heading text-2xl font-medium tracking-tight">{heading}</h2>
                     <p className="mt-1.5 text-center text-sm text-muted-foreground">{description}</p>
+                    <BoxFacts className="mt-4" />
                     <BoxComposer draft={draft} suggestions={suggestions} placeholderEffect={still?.frozen ? 'static' : placeholderEffect} controls={controls} creating={isSubmitting} error={errors.root?.message} autoFocus={!still} drawnCaret={Boolean(still?.drawnCaret)} className="mt-6 w-full" />
                 </div>
                 {still?.overlay}
