@@ -55,9 +55,14 @@ export async function sendPhoneCode(request: PhoneCodeRequest): Promise<PhoneCha
     return channel
 }
 
+// The hub answers `too_many` for too many codes sent and for too many tries at one: here it is the tries.
+const triesRefusal = (failure: unknown) => (failure instanceof SignInError && failure.reason === 'too_many' ? new SignInError(failure.message, 'too_many_tries', failure.retryAfterSeconds, 'phone') : failure)
+
 // Returns whether the number had no account yet: this sign-in created it.
 export async function signInWithPhone(request: PhoneCodeRequest, code: string): Promise<boolean> {
-    const { created, session } = await hubCall('phone', () => hub(mobileApi.signInWithPhone, { body: { ...request, code } }))
+    const { created, session } = await hubCall('phone', () => hub(mobileApi.signInWithPhone, { body: { ...request, code } })).catch(failure => {
+        throw triesRefusal(failure)
+    })
     const { error } = await supabase.auth.setSession({ access_token: session.accessToken, refresh_token: session.refreshToken })
     if (error) throw new SignInError('We could not open your session. Try again.', 'session')
     return created

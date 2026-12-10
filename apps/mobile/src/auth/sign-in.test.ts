@@ -58,6 +58,15 @@ describe('sign-in calls', () => {
         await expect(sendPhoneCode(REQUEST)).rejects.toMatchObject({ reason: 'generic' })
     })
 
+    it('tells too many tries at a code apart from too many codes sent, and keeps the wait of each', async () => {
+        const refusal = (retryAfterSeconds: number) => new ApiError(429, 'Too many', { error: 'Too many codes requested for this number. Try again later.', reason: 'too_many', retryAfterSeconds })
+        mockApi.mockRejectedValue(refusal(900))
+        await expect(signInWithPhone(REQUEST, '123456')).rejects.toMatchObject({ reason: 'too_many_tries', method: 'phone', retryAfterSeconds: 900 })
+        mockApi.mockRejectedValue(refusal(2400))
+        await expect(sendPhoneCode(REQUEST)).rejects.toMatchObject({ reason: 'too_many', method: 'phone', retryAfterSeconds: 2400 })
+        expect(mockSetSession).not.toHaveBeenCalled()
+    })
+
     it('opens the session the hub handed back', async () => {
         mockApi.mockResolvedValue({ created: true, session: { accessToken: 'access', refreshToken: 'refresh' } })
         expect(await signInWithPhone(REQUEST, '123456')).toBe(true)

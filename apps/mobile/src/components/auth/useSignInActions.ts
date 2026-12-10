@@ -1,6 +1,7 @@
 import { reachableChannels, type PhoneChannel } from '@rerun/contracts'
+import { formatDuration } from '@rerun/i18n/format'
 import { useState } from 'react'
-import { useTranslations } from 'use-intl'
+import { useLocale, useTranslations } from 'use-intl'
 
 import { useSignInFlow } from '@/components/auth/SignInFlow'
 import { signInWithApple } from '@/auth/apple'
@@ -19,13 +20,19 @@ export function useChannelLabel(): (channel: PhoneChannel) => string {
 
 const REASON_KEYS = { network: 'errors.offline', generic: 'errors.generic', session: 'errors.session', apple: 'errors.apple', google: 'errors.google' } as const
 
+const PHONE_WAIT_KEYS = { too_many: 'errors.phone.tooManyCodesWait', too_many_tries: 'errors.phone.tooManyTriesWait' } as const
+
 // The sentence of a failed sign-in in the app's language. A refusal of the hub the app has no sentence
 // for yet keeps the hub's own words.
 export function useSignInErrorText(): (failure: unknown) => string {
     const t = useTranslations('mobileAuth')
+    const locale = useLocale()
     return failure => {
         if (!(failure instanceof SignInError)) return t('errors.generic')
         if (Object.hasOwn(REASON_KEYS, failure.reason)) return t(REASON_KEYS[failure.reason as keyof typeof REASON_KEYS])
+        if (failure.method === 'phone' && failure.retryAfterSeconds && Object.hasOwn(PHONE_WAIT_KEYS, failure.reason)) {
+            return t(PHONE_WAIT_KEYS[failure.reason as keyof typeof PHONE_WAIT_KEYS], { wait: formatDuration(failure.retryAfterSeconds * 1000, locale) })
+        }
         if (!failure.method) return failure.message
         const key = `errors.${failure.method}.${failure.reason}` as Parameters<typeof t>[0]
         return t.has(key) ? t(key) : failure.message
