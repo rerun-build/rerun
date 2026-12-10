@@ -91,6 +91,7 @@ const { prepareRunHistory } = await import('./compact.js')
 const { mkdir, writeFile } = await import('node:fs/promises')
 const { join } = await import('node:path')
 const { workspaceDir } = await import('../../config/paths.js')
+const { codexThreadToResume, forgetCodexThread, rememberCodexThread } = await import('../../agents/codex-threads.js')
 
 const CHUNK = 40_000
 
@@ -249,6 +250,47 @@ describe('prepareRunHistory', () => {
 
         expect(state.prompts).toHaveLength(0)
         expect(state.saved).toHaveLength(0)
+    })
+
+    // RER-954, a Codex coworker of a customer (04/12/2026): a resumed thread replays its whole history and
+    // ignores the summary, so five summaries were paid while its context kept climbing to 446K.
+    describe('a Codex thread', () => {
+        const codexRows = (count: number) => Array.from({ length: count }, (_, i) => row(i, i % 2 ? 'assistant' : 'user', `${i}`.padEnd(CHUNK, '.')))
+        const resumable = (count: number) => codexThreadToResume('compact-agent', 'sess', 'conn', `m${count - 1}`)
+        const keepThread = (count: number) => rememberCodexThread('compact-agent', 'sess', { threadId: 'thread-1', connectionId: 'conn', throughMessageId: `m${count - 1}` })
+        afterEach(() => forgetCodexThread('compact-agent', 'sess'))
+
+        it('is not resumed after a summary, so the run starts a new one from the summary', async () => {
+            state.rows = codexRows(18)
+            state.lastRun = { id: 'run-1', model: 'gpt-6-sol', provider: 'codex', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: JSON.stringify({ context: { usedTokens: 230_000, maxTokens: 272_000 } }) }
+            keepThread(18)
+
+            await prepareRunHistory(context('gpt-6-sol', { provider: 'codex' }).ctx, 'system')
+
+            expect(state.saved).toHaveLength(1)
+            expect(resumable(18)).toBeUndefined()
+        })
+
+        it('is not resumed when the summary is skipped because the thread alone measures past the threshold', async () => {
+            state.rows = codexRows(4)
+            state.lastRun = { id: 'run-1', model: 'gpt-6-sol', provider: 'codex', finishedAt: '2026-01-01T00:01:00.000Z', usageJson: JSON.stringify({ context: { usedTokens: 230_000, maxTokens: 272_000 } }) }
+            keepThread(4)
+
+            await prepareRunHistory(context('gpt-6-sol', { provider: 'codex' }).ctx, 'system')
+
+            expect(state.prompts).toHaveLength(0)
+            expect(resumable(4)).toBeUndefined()
+        })
+
+        it('is resumed when nothing was summarised', async () => {
+            state.rows = codexRows(4)
+            keepThread(4)
+
+            await prepareRunHistory(context('gpt-6-sol', { provider: 'codex' }).ctx, 'system')
+
+            expect(state.saved).toHaveLength(0)
+            expect(resumable(4)).toBe('thread-1')
+        })
     })
 
     it('leaves aside a measure taken before the latest summary, or on another model', async () => {
