@@ -5,7 +5,7 @@ pull request gets in.
 
 ## Run it from source
 
-You need Node 22, pnpm 8 (`corepack enable`), Docker (for the local Supabase) and an OpenRouter key.
+You need Node 22, pnpm 8 (`corepack enable`), Docker (for the local Supabase) and an OpenRouter key. Not the standalone pnpm, which embeds Node 18: it skips the native bindings and `pnpm install` stops to say so.
 Work from `dev`, the branch a plain `git clone` lands on.
 
 ```bash

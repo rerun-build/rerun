@@ -3,13 +3,11 @@
 // its iOS and desktop apps) and the keys about the company behind the product.
 const RERUN_NAMESPACES = /^(landing|mobile)[A-Z]|^desktop(App|Shell)$/
 
-const RERUN_KEYS = [
-    /^account\.tabs\.desktop\./,
+export const RERUN_KEYS = [
     /^billing\.lifetime\.title$/,
     /^billing\.checkout\.pay\.authorize$/,
     /^billing\.checkout\.card\.payLaterFootnote$/,
     /^billing\.parts\.terms$/,
-    /^dialogs\.createTemplate\.defaultDescription$/,
     /^emails\.(subjects\.)?(creatorPitch|lifetimeCode)\b/,
     /^errors\.(machineBelongsToCloud|serversManagedByCloud)$/,
     /^kit\.experts\./,
