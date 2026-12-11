@@ -190,5 +190,42 @@
     },
     "split": {
         "pick": "左側でコワーカーを選んでください。"
+    },
+    "machineState": {
+        "backup": {
+            "title": "夜間バックアップ中",
+            "description": "データを保存する間、コワーカーは眠っています。"
+        },
+        "updating": {
+            "title": "マシンを更新中",
+            "description": "コワーカーが最新のエンジンを受け取ります。"
+        },
+        "restarting": {
+            "title": "マシンを再起動中",
+            "description": "コワーカーはまもなく目を覚まします。"
+        },
+        "archived": {
+            "title": "マシンはアーカイブされています",
+            "description": "コワーカーとデータは安全に保管されています。"
+        },
+        "restoring": {
+            "title": "マシンを再有効化中",
+            "description": "データが戻り、そのあとコワーカーが目を覚まします。"
+        },
+        "back": {
+            "title": "マシンが復帰しました",
+            "description": "コワーカーが再び目を覚ましました。"
+        },
+        "eta": "あと約{minutes, plural, other {#分}}で復帰します",
+        "etaSoon": "まもなく復帰します",
+        "etaUnknown": "数分で復帰します",
+        "tile": {
+            "backup": "バックアップ中は休止中",
+            "updating": "更新中は休止中",
+            "restarting": "再起動後に起動中",
+            "archived": "マシンと一緒にアーカイブ済み",
+            "restoring": "起動中"
+        },
+        "composer": "マシンが復帰したらメッセージを送れます。"
     }
 }

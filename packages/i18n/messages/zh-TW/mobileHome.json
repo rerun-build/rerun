@@ -190,5 +190,42 @@
     },
     "split": {
         "pick": "請從左側選擇一位同事。"
+    },
+    "machineState": {
+        "backup": {
+            "title": "正在進行夜間備份",
+            "description": "備份資料時，你的同事正在休眠。"
+        },
+        "updating": {
+            "title": "正在更新你的機器",
+            "description": "你的同事將取得最新引擎。"
+        },
+        "restarting": {
+            "title": "正在重新啟動你的機器",
+            "description": "你的同事稍後就會醒來。"
+        },
+        "archived": {
+            "title": "你的機器已封存",
+            "description": "你的同事和他們的資料都安全保存。"
+        },
+        "restoring": {
+            "title": "正在重新啟用你的機器",
+            "description": "資料恢復後，你的同事就會醒來。"
+        },
+        "back": {
+            "title": "你的機器已恢復",
+            "description": "你的同事已重新醒來。"
+        },
+        "eta": "約 {minutes, plural, other {# 分鐘}}後恢復",
+        "etaSoon": "稍後恢復",
+        "etaUnknown": "幾分鐘內恢復",
+        "tile": {
+            "backup": "備份期間休眠",
+            "updating": "更新期間休眠",
+            "restarting": "重新啟動後正在醒來",
+            "archived": "隨機器一起封存",
+            "restoring": "正在醒來"
+        },
+        "composer": "機器恢復後，你就可以傳送訊息了。"
     }
 }

@@ -7,7 +7,7 @@ import { useWorkspaceManager, type WorkspaceManager } from '@/components/brand/u
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { formatKeptUntil } from '@/components/layout/WorkspacePausedBanner'
+import { formatKeptUntil } from '@/components/machine/MachineTransitionOverlay'
 import { useCanManageAgent } from '@/hooks/useBoxAccess'
 import { useEntitlements } from '@/hooks/useEntitlements'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'

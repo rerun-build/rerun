@@ -46,15 +46,11 @@
         "resize": "调整面板大小"
     },
     "paused": {
-        "title": "工作区已暂停。",
         "paymentFailed": "付款失败，工作区已暂停。",
-        "saved": "您的同事及其数据已保存。",
         "savedUntil": "您的同事及其数据将保存至 {date}。",
-        "updatePayment": "更新付款方式",
-        "subscribe": "订阅以恢复"
+        "updatePayment": "更新付款方式"
     },
     "restoring": {
-        "title": "正在恢复您的工作区…",
         "waitingPaid": "已收到付款，您排在第一位。",
         "waitingHint": "几分钟内会自动恢复。",
         "failed": "您的恢复需要我们这边检查一下。",
@@ -363,5 +359,44 @@
             "display": "显示",
             "desktop": "桌面应用"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "正在进行夜间备份",
+            "description": "备份数据时，你的同事在休眠。"
+        },
+        "updating": {
+            "title": "正在更新你的机器",
+            "description": "你的同事将获得最新引擎。"
+        },
+        "restarting": {
+            "title": "正在重启你的机器",
+            "description": "你的同事稍后就会醒来。"
+        },
+        "archived": {
+            "title": "你的机器已归档",
+            "description": "你的同事和他们的数据都安全保存。重新激活即可唤醒他们。"
+        },
+        "restoring": {
+            "title": "正在重新激活你的机器",
+            "description": "数据恢复后，你的同事就会醒来。"
+        },
+        "back": {
+            "title": "你的机器已恢复",
+            "description": "你的同事已重新醒来。"
+        },
+        "eta": "约 {minutes, plural, other {# 分钟}}后恢复",
+        "etaSoon": "稍后恢复",
+        "etaUnknown": "几分钟内恢复",
+        "reactivate": "重新激活",
+        "tile": {
+            "backup": "备份期间休眠",
+            "updating": "更新期间休眠",
+            "restarting": "重启后正在醒来",
+            "archived": "随机器一起归档",
+            "restoring": "正在醒来"
+        },
+        "modelWaiting": "正在等待机器",
+        "composer": "机器恢复后，你就可以发送消息了。"
     }
 }

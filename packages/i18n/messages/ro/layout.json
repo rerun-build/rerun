@@ -46,15 +46,11 @@
         "resize": "Redimensionați panoul"
     },
     "paused": {
-        "title": "Spațiu de lucru suspendat.",
         "paymentFailed": "Plată eșuată, spațiu de lucru suspendat.",
-        "saved": "Coworkerii și datele lor sunt salvate.",
         "savedUntil": "Coworkerii și datele lor sunt salvate până la {date}.",
-        "updatePayment": "Actualizați plata",
-        "subscribe": "Abonați-vă pentru restaurare"
+        "updatePayment": "Actualizați plata"
     },
     "restoring": {
-        "title": "Se restaurează spațiul de lucru…",
         "waitingPaid": "Plată primită, sunteți primul la rând.",
         "waitingHint": "Revine singur în câteva minute.",
         "failed": "Restaurarea necesită o verificare din partea noastră.",
@@ -363,5 +359,44 @@
             "display": "Afișare",
             "desktop": "Aplicația desktop"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Copie de siguranță nocturnă în curs",
+            "description": "Coworkerii dorm cât timp datele lor sunt salvate."
+        },
+        "updating": {
+            "title": "Se actualizează mașina",
+            "description": "Coworkerii primesc ultima versiune a motorului."
+        },
+        "restarting": {
+            "title": "Se repornește mașina",
+            "description": "Coworkerii se trezesc în scurt timp."
+        },
+        "archived": {
+            "title": "Mașina este arhivată",
+            "description": "Coworkerii și datele lor sunt în siguranță. Reactivați mașina pentru a-i trezi."
+        },
+        "restoring": {
+            "title": "Se reactivează mașina",
+            "description": "Datele revin, apoi coworkerii se trezesc."
+        },
+        "back": {
+            "title": "Mașina a revenit",
+            "description": "Coworkerii sunt din nou treji."
+        },
+        "eta": "Revine în aproximativ {minutes, plural, one {# minut} few {# minute} other {# de minute}}",
+        "etaSoon": "Revine în scurt timp",
+        "etaUnknown": "Revine în câteva minute",
+        "reactivate": "Reactivați",
+        "tile": {
+            "backup": "Doarme în timpul copierii",
+            "updating": "Doarme în timpul actualizării",
+            "restarting": "Se trezește după repornire",
+            "archived": "Arhivat odată cu mașina",
+            "restoring": "Se trezește"
+        },
+        "modelWaiting": "Se așteaptă mașina",
+        "composer": "Puteți trimite mesajul după ce mașina revine."
     }
 }

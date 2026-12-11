@@ -190,5 +190,42 @@
     },
     "split": {
         "pick": "Elige un coworker a la izquierda."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Copia de seguridad nocturna en curso",
+            "description": "Tus coworkers duermen mientras se guardan sus datos."
+        },
+        "updating": {
+            "title": "Actualizando tu máquina",
+            "description": "Tus coworkers reciben el último motor."
+        },
+        "restarting": {
+            "title": "Reiniciando tu máquina",
+            "description": "Tus coworkers despiertan en un momento."
+        },
+        "archived": {
+            "title": "Tu máquina está archivada",
+            "description": "Tus coworkers y sus datos están a salvo."
+        },
+        "restoring": {
+            "title": "Reactivando tu máquina",
+            "description": "Tus datos vuelven y luego tus coworkers despiertan."
+        },
+        "back": {
+            "title": "Tu máquina ha vuelto",
+            "description": "Tus coworkers están despiertos de nuevo."
+        },
+        "eta": "Volverá en unos {minutes, plural, one {# minuto} other {# minutos}}",
+        "etaSoon": "Volverá en un momento",
+        "etaUnknown": "Volverá en unos minutos",
+        "tile": {
+            "backup": "Dormido durante la copia de seguridad",
+            "updating": "Dormido durante la actualización",
+            "restarting": "Despertando tras el reinicio",
+            "archived": "Archivado con la máquina",
+            "restoring": "Despertando"
+        },
+        "composer": "Podrás enviar tu mensaje cuando la máquina vuelva."
     }
 }

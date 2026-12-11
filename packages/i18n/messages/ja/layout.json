@@ -46,15 +46,11 @@
         "resize": "パネルのサイズを変更"
     },
     "paused": {
-        "title": "ワークスペースは一時停止中です。",
         "paymentFailed": "支払いに失敗したため、ワークスペースを一時停止しました。",
-        "saved": "コワーカーとそのデータは保存されています。",
         "savedUntil": "コワーカーとそのデータは{date}まで保存されます。",
-        "updatePayment": "支払い情報を更新",
-        "subscribe": "登録して復元"
+        "updatePayment": "支払い情報を更新"
     },
     "restoring": {
-        "title": "ワークスペースを復元しています…",
         "waitingPaid": "お支払いを確認しました。順番は最優先です。",
         "waitingHint": "数分以内に自動で復帰します。",
         "failed": "復元には当社での確認が必要です。",
@@ -363,5 +359,44 @@
             "display": "表示",
             "desktop": "デスクトップアプリ"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "夜間バックアップ中",
+            "description": "データを保存する間、コワーカーは眠っています。"
+        },
+        "updating": {
+            "title": "マシンを更新中",
+            "description": "コワーカーが最新のエンジンを受け取ります。"
+        },
+        "restarting": {
+            "title": "マシンを再起動中",
+            "description": "コワーカーはまもなく目を覚まします。"
+        },
+        "archived": {
+            "title": "マシンはアーカイブされています",
+            "description": "コワーカーとデータは安全に保管されています。再有効化すると目を覚まします。"
+        },
+        "restoring": {
+            "title": "マシンを再有効化中",
+            "description": "データが戻り、そのあとコワーカーが目を覚まします。"
+        },
+        "back": {
+            "title": "マシンが復帰しました",
+            "description": "コワーカーが再び目を覚ましました。"
+        },
+        "eta": "あと約{minutes, plural, other {#分}}で復帰します",
+        "etaSoon": "まもなく復帰します",
+        "etaUnknown": "数分で復帰します",
+        "reactivate": "再有効化",
+        "tile": {
+            "backup": "バックアップ中は休止中",
+            "updating": "更新中は休止中",
+            "restarting": "再起動後に起動中",
+            "archived": "マシンと一緒にアーカイブ済み",
+            "restoring": "起動中"
+        },
+        "modelWaiting": "マシンを待っています",
+        "composer": "マシンが復帰したらメッセージを送れます。"
     }
 }

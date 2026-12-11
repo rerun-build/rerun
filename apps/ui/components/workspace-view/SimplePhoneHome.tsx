@@ -9,6 +9,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useCoworkerMenu, type CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { BoardCornerActions } from '@/components/layout/BoardCornerActions'
 import { HelpButton } from '@/components/layout/HelpButton'
+import { MachineTransitionOverlay } from '@/components/machine/MachineTransitionOverlay'
+import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
@@ -51,6 +53,7 @@ export function SimplePhoneHome() {
     const unseenRuns = useCountedUnseenRuns()
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
     const covered = useBoardCoverStore(s => s.covers > 0)
+    const machine = useMachineAway()
     const { needsMachineReason } = useWorkspaceAccess()
     const createCoworkers = useWorkspaceFeature('createCoworkers')
     const [pins, setPins] = useState<string[]>([])
@@ -99,7 +102,7 @@ export function SimplePhoneHome() {
 
     const tile = ({ agent, latest }: Listed) => (
         <li key={agent.id}>
-            <CoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} />
+            <CoworkerTile size="large" agent={agent} preview={latest ?? undefined} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => open(agent.id)} actions={actionsFor(agent.id)} machine={machine} />
         </li>
     )
 
@@ -133,6 +136,7 @@ export function SimplePhoneHome() {
                 )}
             </header>
 
+            <div className="relative flex min-h-0 flex-1 flex-col">
             <div className="min-h-0 flex-1 overflow-y-auto pb-28">
                 {pinned.length > 0 && (
                     <ul aria-label={t('phone.pinned')} className="grid grid-cols-3 px-3 pt-2 pb-4 min-[480px]:grid-cols-4">
@@ -183,6 +187,8 @@ export function SimplePhoneHome() {
                         )
                     })
                 )}
+            </div>
+            <MachineTransitionOverlay veil />
             </div>
 
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/80 to-transparent" />

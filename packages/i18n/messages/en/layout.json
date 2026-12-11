@@ -99,15 +99,11 @@
         "resize": "Resize panel"
     },
     "paused": {
-        "title": "Workspace paused.",
         "paymentFailed": "Payment failed, workspace paused.",
-        "saved": "Your coworkers and their data are saved.",
         "savedUntil": "Your coworkers and their data are saved until {date}.",
-        "updatePayment": "Update payment",
-        "subscribe": "Subscribe to restore"
+        "updatePayment": "Update payment"
     },
     "restoring": {
-        "title": "Restoring your workspace…",
         "waitingPaid": "Payment received, you're first in line.",
         "waitingHint": "It comes back on its own within minutes.",
         "failed": "Your restore needs a check on our side.",
@@ -416,5 +412,44 @@
             "display": "Display",
             "desktop": "Desktop app"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nightly backup in progress",
+            "description": "Your coworkers sleep while their data is saved."
+        },
+        "updating": {
+            "title": "Updating your machine",
+            "description": "Your coworkers get the latest engine."
+        },
+        "restarting": {
+            "title": "Restarting your machine",
+            "description": "Your coworkers wake up in a moment."
+        },
+        "archived": {
+            "title": "Your machine is archived",
+            "description": "Your coworkers and their data are kept safe. Reactivate it to wake them up."
+        },
+        "restoring": {
+            "title": "Reactivating your machine",
+            "description": "Your data comes back, then your coworkers wake up."
+        },
+        "back": {
+            "title": "Your machine is back",
+            "description": "Your coworkers are awake again."
+        },
+        "eta": "Back in about {minutes, plural, one {# minute} other {# minutes}}",
+        "etaSoon": "Back in a moment",
+        "etaUnknown": "Back within minutes",
+        "reactivate": "Reactivate",
+        "tile": {
+            "backup": "Asleep during the backup",
+            "updating": "Asleep during the update",
+            "restarting": "Waking up after the restart",
+            "archived": "Archived with the machine",
+            "restoring": "Waking up"
+        },
+        "modelWaiting": "Waiting for the machine",
+        "composer": "You can send your message once the machine is back."
     }
 }

@@ -22,7 +22,7 @@ import { usePanelLinks } from '@/components/layout/home/usePanelLinks'
 import { useShareLink } from '@/components/layout/home/useShareLink'
 import { useSignInLinks } from '@/components/layout/home/useSignInLinks'
 import { useTemplateLinks } from '@/components/layout/home/useTemplateLinks'
-import { WorkspacePausedBanner } from '@/components/layout/WorkspacePausedBanner'
+import { MachineTransitionOverlay } from '@/components/machine/MachineTransitionOverlay'
 import { WorkspaceDialogs } from '@/components/layout/WorkspaceDialogs'
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
 import { ChangelogDialog } from '@/components/changelog/ChangelogDialog'
@@ -78,6 +78,7 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
     const shareLinkToken = useAgentShareStore(s => s.token)
     const hydrated = useBoardStore(s => s.hydrated)
     const hydrate = useBoardStore(s => s.hydrate)
+    const agentPanelOpen = useBoardStore(s => !!s.selectedAgentId)
     const { view } = useWorkspaceView()
     // Under `md` the Simple view is the phone's Home, the coworker's panel opening over it as on the
     // board. Unknown until the window is measured, so neither frame mounts for a frame on the wrong side.
@@ -175,13 +176,12 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                     <>
                         <SimplePhoneHome />
                         <AgentPanel />
-                        <WorkspacePausedBanner />
                     </>
                 ) : (
                     <>
                         <BuilderView initialSpaces={serverBoardMatchesTab ? initialSpaces : []} />
                         <WorkspaceSwitcher />
-                        <WorkspacePausedBanner />
+                        <MachineTransitionOverlay besidePanel={agentPanelOpen} />
                     </>
                 )}
             </main>

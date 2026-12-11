@@ -39,7 +39,7 @@ vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: () => {}, push:
 const { BrandProvider, useBrand } = await import('./BrandProvider')
 const { WorkspaceBrandProvider } = await import('./WorkspaceBrandProvider')
 const { RerunOnly } = await import('./RerunOnly')
-const { WorkspacePausedBanner } = await import('@/components/layout/WorkspacePausedBanner')
+const { MachineTransitionOverlay } = await import('@/components/machine/MachineTransitionOverlay')
 const { AgentLockedOverlay } = await import('@/components/agent/AgentLockedOverlay')
 const { NoPlanNotice } = await import('@/components/connections/NoPlanNotice')
 const { SpendCard } = await import('@/components/chat/spend/SpendCard')
@@ -122,7 +122,7 @@ describe('a managed workspace put away by its organization', () => {
     })
 
     it.each([
-        ['the board', () => createElement(WorkspacePausedBanner)],
+        ['the board', () => createElement(MachineTransitionOverlay)],
         ['a coworker', () => createElement(AgentLockedOverlay, { agent: { id: 'a', name: 'Otto', disabledAt: null } as never })],
         ['the AI providers', () => createElement(NoPlanNotice)],
     ])('says who to contact on %s, and sells nothing', async (_where, node) => {
@@ -133,13 +133,13 @@ describe('a managed workspace put away by its organization', () => {
     })
 
     it('names the organization without an address to write to', async () => {
-        const text = await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, supportEmail: null })
+        const text = await draw(createElement(MachineTransitionOverlay), { ...NORDLYS, supportEmail: null })
         expect(text).toContain('Contact Nordlys')
         expect(mailto()).toEqual([])
     })
 
     it('offers its admins the payment page of the organization, beside Contact', async () => {
-        const text = await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
+        const text = await draw(createElement(MachineTransitionOverlay), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
         expect(text).toContain('Pay')
         expect(text).toContain('Contact Nordlys')
         const pay = document.body.querySelector<HTMLAnchorElement>('a[href="https://billing.nordlys.test"]')!
@@ -150,14 +150,14 @@ describe('a managed workspace put away by its organization', () => {
 
     it('shows the others why they cannot pay', async () => {
         mocks.role = 'member'
-        await draw(createElement(WorkspacePausedBanner), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
+        await draw(createElement(MachineTransitionOverlay), { ...NORDLYS, links: { ...NORDLYS.links, billing: 'https://billing.nordlys.test' } })
         const pay = [...document.body.querySelectorAll('button')].find(button => button.textContent === 'Pay')!
         expect(pay.disabled).toBe(true)
         expect(document.body.querySelector('a[href="https://billing.nordlys.test"]')).toBeNull()
     })
 
     it('has no Pay button without a payment page', async () => {
-        const text = await draw(createElement(WorkspacePausedBanner))
+        const text = await draw(createElement(MachineTransitionOverlay))
         expect(text).not.toContain('Pay')
     })
 

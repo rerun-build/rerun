@@ -190,5 +190,42 @@
     },
     "split": {
         "pick": "Alegeți un coworker din stânga."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Copie de siguranță nocturnă în curs",
+            "description": "Coworkerii dorm cât timp datele lor sunt salvate."
+        },
+        "updating": {
+            "title": "Se actualizează mașina",
+            "description": "Coworkerii primesc ultima versiune a motorului."
+        },
+        "restarting": {
+            "title": "Se repornește mașina",
+            "description": "Coworkerii se trezesc în scurt timp."
+        },
+        "archived": {
+            "title": "Mașina este arhivată",
+            "description": "Coworkerii și datele lor sunt în siguranță."
+        },
+        "restoring": {
+            "title": "Se reactivează mașina",
+            "description": "Datele revin, apoi coworkerii se trezesc."
+        },
+        "back": {
+            "title": "Mașina a revenit",
+            "description": "Coworkerii sunt din nou treji."
+        },
+        "eta": "Revine în aproximativ {minutes, plural, one {# minut} few {# minute} other {# de minute}}",
+        "etaSoon": "Revine în scurt timp",
+        "etaUnknown": "Revine în câteva minute",
+        "tile": {
+            "backup": "Doarme în timpul copierii",
+            "updating": "Doarme în timpul actualizării",
+            "restarting": "Se trezește după repornire",
+            "archived": "Arhivat odată cu mașina",
+            "restoring": "Se trezește"
+        },
+        "composer": "Puteți trimite mesajul după ce mașina revine."
     }
 }

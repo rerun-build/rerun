@@ -46,15 +46,11 @@
         "resize": "Panelgröße ändern"
     },
     "paused": {
-        "title": "Workspace pausiert.",
         "paymentFailed": "Zahlung fehlgeschlagen, Workspace pausiert.",
-        "saved": "Deine Coworker und ihre Daten sind gespeichert.",
         "savedUntil": "Deine Coworker und ihre Daten sind bis {date} gespeichert.",
-        "updatePayment": "Zahlung aktualisieren",
-        "subscribe": "Abo abschließen"
+        "updatePayment": "Zahlung aktualisieren"
     },
     "restoring": {
-        "title": "Workspace wird wiederhergestellt…",
         "waitingPaid": "Zahlung erhalten, du bist als Nächstes dran.",
         "waitingHint": "Er kommt in wenigen Minuten von selbst zurück.",
         "failed": "Deine Wiederherstellung muss von uns geprüft werden.",
@@ -363,5 +359,44 @@
             "display": "Anzeige",
             "desktop": "Desktop-App"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nächtliches Backup läuft",
+            "description": "Deine Coworker schlafen, während ihre Daten gesichert werden."
+        },
+        "updating": {
+            "title": "Deine Maschine wird aktualisiert",
+            "description": "Deine Coworker bekommen die neueste Engine."
+        },
+        "restarting": {
+            "title": "Deine Maschine startet neu",
+            "description": "Deine Coworker wachen gleich auf."
+        },
+        "archived": {
+            "title": "Deine Maschine ist archiviert",
+            "description": "Deine Coworker und ihre Daten sind sicher aufbewahrt. Reaktiviere sie, um die Coworker aufzuwecken."
+        },
+        "restoring": {
+            "title": "Deine Maschine wird reaktiviert",
+            "description": "Deine Daten kehren zurück, dann wachen deine Coworker auf."
+        },
+        "back": {
+            "title": "Deine Maschine ist zurück",
+            "description": "Deine Coworker sind wieder wach."
+        },
+        "eta": "Wieder da in etwa {minutes, plural, one {# Minute} other {# Minuten}}",
+        "etaSoon": "Gleich wieder da",
+        "etaUnknown": "In wenigen Minuten wieder da",
+        "reactivate": "Reaktivieren",
+        "tile": {
+            "backup": "Schläft während des Backups",
+            "updating": "Schläft während des Updates",
+            "restarting": "Wacht nach dem Neustart auf",
+            "archived": "Mit der Maschine archiviert",
+            "restoring": "Wacht auf"
+        },
+        "modelWaiting": "Wartet auf die Maschine",
+        "composer": "Du kannst deine Nachricht senden, sobald die Maschine zurück ist."
     }
 }

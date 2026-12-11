@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 
+import { useMachineAway } from '@/components/machine/useMachineTransition'
 import { Orb } from '@/components/foreman/Orb'
 import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
 import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
@@ -105,6 +106,7 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
     const unseenCount = rowId ? (unseenCountsByAgent(unseenRuns).get(rowId) ?? 0) : 0
     const newestUnseen = rowId ? unseenRuns.find(run => run.agent_id === rowId) : undefined
     const threads = useForemanThreadsStatus(rowId)
+    const machine = useMachineAway()
     const status: AgentStatus = activity !== 'idle' ? 'working' : threads
     // Its line until it has said something: what it is for.
     const agent = useMemo(() => ({ ...base, description: tView('line'), status }), [base, tView, status])
@@ -123,6 +125,7 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
                 if (newestUnseen) void showForemanConversation(newestUnseen.session_id)
             }}
             actions={ACTIONS}
+            machine={machine}
             avatar={size => <Orb size={size - 6} state={foremanOrbState({ open, activity })} paused={paused} facing="right" />}
         />
     )

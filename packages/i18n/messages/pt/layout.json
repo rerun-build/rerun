@@ -46,15 +46,11 @@
         "resize": "Redimensionar painel"
     },
     "paused": {
-        "title": "Workspace pausado.",
         "paymentFailed": "Pagamento recusado, workspace pausado.",
-        "saved": "Seus coworkers e os dados deles estão salvos.",
         "savedUntil": "Seus coworkers e os dados deles estão salvos até {date}.",
-        "updatePayment": "Atualizar pagamento",
-        "subscribe": "Assinar para restaurar"
+        "updatePayment": "Atualizar pagamento"
     },
     "restoring": {
-        "title": "Restaurando seu workspace…",
         "waitingPaid": "Pagamento recebido, você é o primeiro da fila.",
         "waitingHint": "Ele volta sozinho em poucos minutos.",
         "failed": "Sua restauração precisa de uma verificação do nosso lado.",
@@ -363,5 +359,44 @@
             "display": "Exibição",
             "desktop": "App para desktop"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Backup noturno em andamento",
+            "description": "Seus coworkers dormem enquanto os dados são salvos."
+        },
+        "updating": {
+            "title": "Atualizando sua máquina",
+            "description": "Seus coworkers recebem o motor mais recente."
+        },
+        "restarting": {
+            "title": "Reiniciando sua máquina",
+            "description": "Seus coworkers acordam em instantes."
+        },
+        "archived": {
+            "title": "Sua máquina está arquivada",
+            "description": "Seus coworkers e os dados deles estão seguros. Reative-a para acordá-los."
+        },
+        "restoring": {
+            "title": "Reativando sua máquina",
+            "description": "Seus dados voltam e depois seus coworkers acordam."
+        },
+        "back": {
+            "title": "Sua máquina voltou",
+            "description": "Seus coworkers estão acordados de novo."
+        },
+        "eta": "Volta em cerca de {minutes, plural, one {# minuto} other {# minutos}}",
+        "etaSoon": "Volta em instantes",
+        "etaUnknown": "Volta em alguns minutos",
+        "reactivate": "Reativar",
+        "tile": {
+            "backup": "Dormindo durante o backup",
+            "updating": "Dormindo durante a atualização",
+            "restarting": "Acordando após a reinicialização",
+            "archived": "Arquivado com a máquina",
+            "restoring": "Acordando"
+        },
+        "modelWaiting": "Aguardando a máquina",
+        "composer": "Você poderá enviar sua mensagem quando a máquina voltar."
     }
 }

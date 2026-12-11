@@ -190,5 +190,42 @@
     },
     "split": {
         "pick": "Soldan bir coworker seçin."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Gece yedeklemesi sürüyor",
+            "description": "Verileri kaydedilirken coworker'larınız uyuyor."
+        },
+        "updating": {
+            "title": "Makineniz güncelleniyor",
+            "description": "Coworker'larınız en yeni altyapıyı alıyor."
+        },
+        "restarting": {
+            "title": "Makineniz yeniden başlatılıyor",
+            "description": "Coworker'larınız birazdan uyanacak."
+        },
+        "archived": {
+            "title": "Makineniz arşivlendi",
+            "description": "Coworker'larınız ve verileri güvende."
+        },
+        "restoring": {
+            "title": "Makineniz yeniden etkinleştiriliyor",
+            "description": "Verileriniz geri geliyor, ardından coworker'larınız uyanıyor."
+        },
+        "back": {
+            "title": "Makineniz geri döndü",
+            "description": "Coworker'larınız yeniden uyanık."
+        },
+        "eta": "Yaklaşık {minutes, plural, one {# dakika} other {# dakika}} içinde geri dönecek",
+        "etaSoon": "Birazdan geri dönecek",
+        "etaUnknown": "Birkaç dakika içinde geri dönecek",
+        "tile": {
+            "backup": "Yedekleme sırasında uyuyor",
+            "updating": "Güncelleme sırasında uyuyor",
+            "restarting": "Yeniden başlatmanın ardından uyanıyor",
+            "archived": "Makineyle birlikte arşivlendi",
+            "restoring": "Uyanıyor"
+        },
+        "composer": "Makine geri döndüğünde mesajınızı gönderebilirsiniz."
     }
 }

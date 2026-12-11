@@ -46,15 +46,11 @@
         "resize": "Paneelgrootte wijzigen"
     },
     "paused": {
-        "title": "Workspace gepauzeerd.",
         "paymentFailed": "Betaling mislukt, workspace gepauzeerd.",
-        "saved": "Je coworkers en hun gegevens zijn bewaard.",
         "savedUntil": "Je coworkers en hun gegevens worden bewaard tot {date}.",
-        "updatePayment": "Betaling bijwerken",
-        "subscribe": "Abonneren om te herstellen"
+        "updatePayment": "Betaling bijwerken"
     },
     "restoring": {
-        "title": "Je workspace wordt hersteld…",
         "waitingPaid": "Betaling ontvangen, je bent als eerste aan de beurt.",
         "waitingHint": "Hij komt binnen een paar minuten vanzelf terug.",
         "failed": "Je herstel moet bij ons worden gecontroleerd.",
@@ -363,5 +359,44 @@
             "display": "Weergave",
             "desktop": "Desktop-app"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Nachtelijke back-up bezig",
+            "description": "Je coworkers slapen terwijl hun data wordt opgeslagen."
+        },
+        "updating": {
+            "title": "Je machine wordt bijgewerkt",
+            "description": "Je coworkers krijgen de nieuwste engine."
+        },
+        "restarting": {
+            "title": "Je machine wordt herstart",
+            "description": "Je coworkers worden zo wakker."
+        },
+        "archived": {
+            "title": "Je machine is gearchiveerd",
+            "description": "Je coworkers en hun data zijn veilig bewaard. Heractiveer de machine om ze wakker te maken."
+        },
+        "restoring": {
+            "title": "Je machine wordt heractiveerd",
+            "description": "Je data komt terug, daarna worden je coworkers wakker."
+        },
+        "back": {
+            "title": "Je machine is terug",
+            "description": "Je coworkers zijn weer wakker."
+        },
+        "eta": "Over ongeveer {minutes, plural, one {# minuut} other {# minuten}} terug",
+        "etaSoon": "Zo terug",
+        "etaUnknown": "Over een paar minuten terug",
+        "reactivate": "Heractiveren",
+        "tile": {
+            "backup": "Slaapt tijdens de back-up",
+            "updating": "Slaapt tijdens de update",
+            "restarting": "Wordt wakker na de herstart",
+            "archived": "Gearchiveerd met de machine",
+            "restoring": "Wordt wakker"
+        },
+        "modelWaiting": "Wachten op de machine",
+        "composer": "Je kunt je bericht versturen zodra de machine terug is."
     }
 }

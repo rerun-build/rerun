@@ -46,15 +46,11 @@
         "resize": "Redimensionner le panneau"
     },
     "paused": {
-        "title": "Workspace en pause.",
         "paymentFailed": "Paiement échoué, workspace en pause.",
-        "saved": "Vos coworkers et leurs données sont conservés.",
         "savedUntil": "Vos coworkers et leurs données sont conservés jusqu'au {date}.",
-        "updatePayment": "Mettre à jour le paiement",
-        "subscribe": "S'abonner pour restaurer"
+        "updatePayment": "Mettre à jour le paiement"
     },
     "restoring": {
-        "title": "Restauration de votre workspace…",
         "waitingPaid": "Paiement reçu, vous êtes le prochain.",
         "waitingHint": "Il revient tout seul en quelques minutes.",
         "failed": "Votre restauration demande une vérification de notre côté.",
@@ -363,5 +359,44 @@
             "display": "Affichage",
             "desktop": "App de bureau"
         }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Sauvegarde nocturne en cours",
+            "description": "Vos coworkers dorment pendant que leurs données sont sauvegardées."
+        },
+        "updating": {
+            "title": "Mise à jour de votre machine",
+            "description": "Vos coworkers reçoivent le dernier moteur."
+        },
+        "restarting": {
+            "title": "Redémarrage de votre machine",
+            "description": "Vos coworkers se réveillent dans un instant."
+        },
+        "archived": {
+            "title": "Votre machine est archivée",
+            "description": "Vos coworkers et leurs données sont en sécurité. Réactivez-la pour les réveiller."
+        },
+        "restoring": {
+            "title": "Réactivation de votre machine",
+            "description": "Vos données reviennent, puis vos coworkers se réveillent."
+        },
+        "back": {
+            "title": "Votre machine est de retour",
+            "description": "Vos coworkers sont de nouveau réveillés."
+        },
+        "eta": "De retour dans environ {minutes, plural, one {# minute} other {# minutes}}",
+        "etaSoon": "De retour dans un instant",
+        "etaUnknown": "De retour dans quelques minutes",
+        "reactivate": "Réactiver",
+        "tile": {
+            "backup": "Endormi pendant la sauvegarde",
+            "updating": "Endormi pendant la mise à jour",
+            "restarting": "Se réveille après le redémarrage",
+            "archived": "Archivé avec la machine",
+            "restoring": "Se réveille"
+        },
+        "modelWaiting": "En attente de la machine",
+        "composer": "Vous pourrez envoyer votre message quand la machine sera de retour."
     }
 }
