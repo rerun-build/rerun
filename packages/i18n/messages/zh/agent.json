@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "关闭 {title}",
         "closeTabMenu": "关闭标签页",
+        "closeOtherTabs": "关闭其他标签页",
         "newThread": "新对话",
         "general": "常规"
     },

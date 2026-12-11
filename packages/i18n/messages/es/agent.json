@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "Cerrar {title}",
         "closeTabMenu": "Cerrar pestaña",
+        "closeOtherTabs": "Cerrar las demás pestañas",
         "newThread": "Nuevo hilo",
         "general": "General"
     },

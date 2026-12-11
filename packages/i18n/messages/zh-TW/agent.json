@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "關閉 {title}",
         "closeTabMenu": "關閉分頁",
+        "closeOtherTabs": "關閉其他分頁",
         "newThread": "新討論串",
         "general": "一般"
     },

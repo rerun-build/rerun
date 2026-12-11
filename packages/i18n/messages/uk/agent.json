@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "Закрити {title}",
         "closeTabMenu": "Закрити вкладку",
+        "closeOtherTabs": "Закрити інші вкладки",
         "newThread": "Нова гілка",
         "general": "Загальна"
     },

@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "Kapat: {title}",
         "closeTabMenu": "Sekmeyi kapat",
+        "closeOtherTabs": "Diğer sekmeleri kapat",
         "newThread": "Yeni konu",
         "general": "Genel"
     },

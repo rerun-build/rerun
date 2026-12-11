@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "{title}を閉じる",
         "closeTabMenu": "タブを閉じる",
+        "closeOtherTabs": "他のタブを閉じる",
         "newThread": "新しいスレッド",
         "general": "全般"
     },

@@ -1,7 +1,6 @@
-import { MAX_OPEN_CHATS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptGeneralId, arriveTabs, loadFromStorage, moveTabs, remember, saveToStorage, wasOpenedHere, type SessionTab } from '@/hooks/useSessionTabs'
+import { adoptGeneralId, arriveTabs, closeOthers, loadFromStorage, moveTabs, saveToStorage, wasOpenedHere, type SessionTab } from '@/hooks/useSessionTabs'
 
 // The suite runs in a bare Node environment: the storage is a map standing in for the browser's.
 beforeEach(() => {
@@ -13,34 +12,13 @@ function tab(n: number): SessionTab {
     return { uid: `uid-${n}`, id: `session-${n}`, title: `Conversation ${n}` }
 }
 
-describe('remember', () => {
-    it('keeps a list under the ceiling as it is', () => {
-        const state = { tabs: [tab(1), tab(2)], activeIndex: 1 }
-        expect(remember(state)).toBe(state)
-    })
-
-    it('forgets the oldest tabs and follows the active one, appended last', () => {
-        const tabs = Array.from({ length: MAX_OPEN_CHATS + 3 }, (_, i) => tab(i))
-        const kept = remember({ tabs, activeIndex: tabs.length - 1 })
-        expect(kept.tabs).toHaveLength(MAX_OPEN_CHATS)
-        expect(kept.tabs[0]).toBe(tabs[3])
-        expect(kept.tabs[kept.activeIndex]).toBe(tabs[tabs.length - 1])
-    })
-
-    it('keeps an old active tab ahead of the newest ones', () => {
-        const tabs = Array.from({ length: MAX_OPEN_CHATS + 3 }, (_, i) => tab(i))
-        const kept = remember({ tabs, activeIndex: 1 })
-        expect(kept.tabs).toHaveLength(MAX_OPEN_CHATS)
-        expect(kept.tabs[kept.activeIndex]).toBe(tabs[1])
-        expect(kept.tabs.at(-1)).toBe(tabs[tabs.length - 1])
-    })
-
-    it('forgets the oldest opened, not the first in the row, and keeps the order the person chose', () => {
-        const dated = (n: number, minute: number): SessionTab => ({ ...tab(n), openedAt: `2026-12-11T10:${String(minute).padStart(2, '0')}:00.000Z` })
-        const tabs = [dated(0, 50), ...Array.from({ length: MAX_OPEN_CHATS }, (_, i) => dated(i + 1, i + 1))]
-        const kept = remember({ tabs, activeIndex: tabs.length - 1 })
-        expect(kept.tabs.map(t => t.id)).toEqual([tabs[0], ...tabs.slice(2)].map(t => t.id))
-        expect(kept.tabs[kept.activeIndex]).toBe(tabs.at(-1))
+describe('loadFromStorage', () => {
+    it('keeps every stored tab, however many, with the active one', () => {
+        const threads = Array.from({ length: 15 }, (_, i) => tab(i))
+        localStorage.setItem('session-tabs-a1', JSON.stringify({ tabs: threads, activeIndex: 2, pinned: 'general' }))
+        const loaded = loadFromStorage('a1')
+        expect(loaded?.tabs.map(t => t.kind ?? t.id)).toEqual(['general', ...threads.map(t => t.id)])
+        expect(loaded?.tabs[loaded.activeIndex].id).toBe('session-1')
     })
 })
 
@@ -60,6 +38,23 @@ describe('arriveTabs', () => {
     it('keeps a draft opened last at the end', () => {
         const state = { tabs: [general, tab(1), tab(2), draft(1)], activeIndex: 3 }
         expect(arriveTabs(state, arrival(['session-1', 'session-2']), [], keepNone).tabs.map(t => t.uid)).toEqual(['general:a1', 'uid-1', 'uid-2', 'draft-1'])
+    })
+})
+
+describe('closeOthers', () => {
+    const general: SessionTab = { uid: 'general:a1', id: null, title: 'General', kind: 'general' }
+
+    it('keeps General, the thread picked and the ones still working, and shows the one picked', () => {
+        const threads = Array.from({ length: 6 }, (_, i) => tab(i))
+        const closed = closeOthers({ tabs: [general, ...threads], activeIndex: 6 }, 2, t => t.id === 'session-4')
+        expect(closed.tabs).toEqual([general, threads[1], threads[4]])
+        expect(closed.activeIndex).toBe(1)
+    })
+
+    it('closes a draft nobody has written in, like any other thread', () => {
+        const draft: SessionTab = { uid: 'draft', id: null, title: 'New conversation' }
+        const closed = closeOthers({ tabs: [general, tab(1), draft], activeIndex: 2 }, 1, () => false)
+        expect(closed.tabs).toEqual([general, tab(1)])
     })
 })
 
@@ -84,18 +79,6 @@ describe('moveTabs', () => {
 
 describe('General', () => {
     const general: SessionTab = { uid: 'general:a1', id: null, title: 'General', kind: 'general' }
-
-    it('keeps General in front of the threads the ceiling trims, and never counts it', () => {
-        const threads = Array.from({ length: MAX_OPEN_CHATS + 2 }, (_, i) => tab(i))
-        const kept = remember({ tabs: [general, ...threads], activeIndex: 0 })
-        expect(kept.tabs[0]).toBe(general)
-        expect(kept.tabs).toHaveLength(MAX_OPEN_CHATS + 1)
-        expect(kept.tabs.at(-1)).toBe(threads.at(-1))
-        expect(kept.activeIndex).toBe(0)
-
-        const full = { tabs: [general, ...threads.slice(0, MAX_OPEN_CHATS)], activeIndex: 3 }
-        expect(remember(full)).toBe(full)
-    })
 
     it('comes back in front of a stored list, with the active thread shifted past it', () => {
         localStorage.setItem('session-tabs-a1', JSON.stringify({ tabs: [tab(1), tab(2)], activeIndex: 1 }))

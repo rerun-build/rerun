@@ -13,6 +13,7 @@
         "agentChatsList.filters.needs": "Filter chip: threads waiting on the user's answer.",
         "agentChatsList.moreFor": "Accessible name of the three-dot button opening the actions of one conversation; {title} is its title.",
         "openChatsTabs.closeTabMenu": "Right-click menu item on the tab of an open conversation.",
+        "openChatsTabs.closeOtherTabs": "Right-click menu item on the tab of an open conversation: closes every other open conversation tab, keeping this one.",
         "sessionRename.rename": "Menu item: give this conversation another title.",
         "sessionRename.label": "Accessible name of the field where the title of a conversation is typed.",
         "agentComputerThumbnail.computer": "Label above the preview of the coworker's virtual computer screen.",
@@ -218,6 +219,7 @@
     "openChatsTabs": {
         "closeTab": "Close {title}",
         "closeTabMenu": "Close tab",
+        "closeOtherTabs": "Close other tabs",
         "newThread": "New thread",
         "general": "General"
     },

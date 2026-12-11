@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "Fermer {title}",
         "closeTabMenu": "Fermer l’onglet",
+        "closeOtherTabs": "Fermer les autres onglets",
         "newThread": "Nouveau fil",
         "general": "Général"
     },

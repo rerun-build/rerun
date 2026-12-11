@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "{title} sluiten",
         "closeTabMenu": "Tabblad sluiten",
+        "closeOtherTabs": "Andere tabbladen sluiten",
         "newThread": "Nieuwe thread",
         "general": "Algemeen"
     },

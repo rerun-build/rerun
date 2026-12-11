@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "לסגור את {title}",
         "closeTabMenu": "לסגור את הלשונית",
+        "closeOtherTabs": "לסגור את שאר הלשוניות",
         "newThread": "שרשור חדש",
         "general": "כללי"
     },

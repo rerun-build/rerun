@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "{title} 닫기",
         "closeTabMenu": "탭 닫기",
+        "closeOtherTabs": "다른 탭 닫기",
         "newThread": "새 스레드",
         "general": "일반"
     },

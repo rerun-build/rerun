@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "Đóng {title}",
         "closeTabMenu": "Đóng tab",
+        "closeOtherTabs": "Đóng các tab khác",
         "newThread": "Cuộc trò chuyện mới",
         "general": "Chung"
     },

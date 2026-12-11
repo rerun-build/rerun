@@ -1,12 +1,12 @@
 import 'server-only'
 
-import { applyMoves, MAX_OPEN_CHATS, type ChangeOpenChats, type DeviceKind, type OpenChatChange, type OpenChats } from '@rerun/contracts'
+import { applyMoves, type ChangeOpenChats, type DeviceKind, type OpenChatChange, type OpenChats } from '@rerun/contracts'
 
 import { assertAgentAccess, type AccessedAgent, type Actor } from '@/app/api/_auth/access'
 import { ownerFilterOf } from '@/app/api/_services/session-history.service'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { inBatches, selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type OpenChatInsert = Database['public']['Tables']['open_chats']['Insert']
 type OpenChatStateInsert = Database['public']['Tables']['open_chat_states']['Insert']
@@ -26,14 +26,16 @@ async function callerOf(agentId: string, actor?: Actor): Promise<Caller | null> 
 async function readableThreads({ agent, actor }: Caller, sessionIds: string[]): Promise<Map<string, string | null>> {
     const owner = ownerFilterOf(agent, actor)
     if (!owner || sessionIds.length === 0) return new Map()
-    const { data, error } = await selectMany(createServiceRoleClient(), 'sessions', ['id', 'title'] as const, { id: sessionIds, agent_id: agent.id, kind: 'thread', ...owner.filter })
-    if (error) throw error
-    return new Map((data ?? []).map(row => [row.id, row.title]))
+    const supabase = createServiceRoleClient()
+    const batches = await Promise.all(inBatches(sessionIds).map(batch => selectMany(supabase, 'sessions', ['id', 'title'] as const, { id: batch, agent_id: agent.id, kind: 'thread', ...owner.filter })))
+    const failed = batches.find(({ error }) => error)
+    if (failed) throw failed.error
+    return new Map(batches.flatMap(({ data }) => data ?? []).map(row => [row.id, row.title]))
 }
 
 // In the order of the tabs.
 async function openRows({ userId, agent }: Caller): Promise<OpenRow[]> {
-    const { data, error } = await selectMany(createServiceRoleClient(), 'open_chats', ['session_id', 'opened_at', 'position'] as const, { user_id: userId, agent_id: agent.id }, { column: 'position', ascending: true })
+    const { data, error } = await selectAll(createServiceRoleClient(), 'open_chats', ['session_id', 'opened_at', 'position'] as const, { user_id: userId, agent_id: agent.id }, { column: 'position', ascending: true })
     if (error) throw error
     return data ?? []
 }
@@ -47,7 +49,7 @@ async function lastPicked({ userId, agent }: Caller) {
 async function readFor(caller: Caller): Promise<OpenChats> {
     const [rows, last] = await Promise.all([openRows(caller), lastPicked(caller)])
     const readable = await readableThreads(caller, rows.map(row => row.session_id))
-    const chats = rows.filter(row => readable.has(row.session_id)).map(row => ({ id: row.session_id, title: readable.get(row.session_id) ?? null, openedAt: row.opened_at }))
+    const chats = rows.filter(row => readable.has(row.session_id)).map(row => ({ id: row.session_id, title: readable.get(row.session_id) ?? null }))
     const activeId = chats.some(chat => chat.id === last?.active_session_id) ? (last?.active_session_id ?? null) : null
     return { chats, last: last ? { activeId, deviceId: last.device_id, deviceKind: last.device_kind as DeviceKind, changedAt: last.changed_at } : null }
 }
@@ -64,16 +66,11 @@ async function open(caller: Caller, sessionIds: string[]): Promise<void> {
 }
 
 async function close({ userId, agent }: Caller, sessionIds: string[]): Promise<void> {
-    if (sessionIds.length === 0) return
-    const { error } = await createServiceRoleClient().from('open_chats').delete().eq('user_id', userId).eq('agent_id', agent.id).in('session_id', sessionIds)
-    if (error) throw error
-}
-
-// The oldest go past the ceiling, wherever their tab stands, never the one picked last.
-async function closeOldest(caller: Caller, activeId: string | null): Promise<void> {
-    const ids = (await openRows(caller)).toSorted((a, b) => Date.parse(a.opened_at) - Date.parse(b.opened_at)).map(row => row.session_id)
-    const surplus = ids.length - MAX_OPEN_CHATS
-    if (surplus > 0) await close(caller, ids.filter(id => id !== activeId).slice(0, surplus))
+    const supabase = createServiceRoleClient()
+    for (const batch of inBatches(sessionIds)) {
+        const { error } = await supabase.from('open_chats').delete().eq('user_id', userId).eq('agent_id', agent.id).in('session_id', batch)
+        if (error) throw error
+    }
 }
 
 // The order the changes leave, made one after the other: a thread moved after one closed next keeps its place.
@@ -134,8 +131,7 @@ export async function changeOpenChats(agentId: string, { device, changes, merge 
     if (merge.length > 0) {
         const held = (await openRows(caller)).map(row => row.session_id)
         const missing = merge.filter(id => readable.has(id) && !held.includes(id) && !closed.has(id))
-        const room = Math.max(0, MAX_OPEN_CHATS - held.length)
-        await open(caller, room > 0 ? missing.slice(-room) : [])
+        await open(caller, missing)
     }
     await open(caller, [...opened])
     if (picked !== undefined) {
@@ -143,7 +139,6 @@ export async function changeOpenChats(agentId: string, { device, changes, merge 
         const { error } = await createServiceRoleClient().from('open_chat_states').upsert<OpenChatStateInsert>(state, { onConflict: 'user_id,agent_id' })
         if (error) throw error
     }
-    if (opened.size > 0) await closeOldest(caller, picked ?? null)
     if (wanted) await place(caller, wanted)
     return readFor(caller)
 }

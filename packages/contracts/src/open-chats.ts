@@ -3,9 +3,6 @@ import { z } from 'zod'
 // The threads a person left open on a coworker, the same on all their devices. General is never one of
 // them: it is always there, and stands as null wherever a conversation is named.
 
-// Past this many the oldest are closed, and reopened from the coworker's threads list.
-export const MAX_OPEN_CHATS = 8
-
 const MAX_CHANGES = 100
 
 // How many times an answer that crossed a change made here is asked for again.
@@ -25,8 +22,7 @@ export type DeviceKind = z.infer<typeof deviceKindSchema>
 export const chatDeviceSchema = z.object({ id: z.guid(), kind: deviceKindSchema })
 export type ChatDevice = z.infer<typeof chatDeviceSchema>
 
-// `openedAt`: when it was opened, which decides the one closed past the ceiling whatever its place.
-export const openChatSchema = z.object({ id: z.string(), title: z.string().nullable(), openedAt: z.string().optional() })
+export const openChatSchema = z.object({ id: z.string(), title: z.string().nullable() })
 export type OpenChat = z.infer<typeof openChatSchema>
 
 // `last`: the conversation picked last, and the device it was picked on. Null until a first one is.

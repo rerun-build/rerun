@@ -3,7 +3,7 @@ import { act, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { MAX_OPEN_CHATS } from '@rerun/contracts'
+import type { SessionRename } from '@/components/agent/sheet/SessionRename'
 import { NEW_THREAD_TITLE, type SessionTab } from '@/hooks/useSessionTabs'
 
 vi.mock('next-intl', async () => {
@@ -20,13 +20,13 @@ const { OpenChatsTabs } = await import('./OpenChatsTabs')
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
 const general: SessionTab = { uid: 'general:agent', id: null, title: 'General', kind: 'general' }
-const threads: SessionTab[] = Array.from({ length: MAX_OPEN_CHATS }, (_, i) => ({ uid: `t${i + 1}`, id: `s${i + 1}`, title: `Thread ${i + 1}` }))
+const threads: SessionTab[] = Array.from({ length: 15 }, (_, i) => ({ uid: `t${i + 1}`, id: `s${i + 1}`, title: `Thread ${i + 1}` }))
 const draft: SessionTab = { uid: 'draft', id: null, title: NEW_THREAD_TITLE }
 
 let unmount = () => {}
 afterEach(() => unmount())
 
-function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void } = {}) {
+function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename } = {}) {
     const host = document.createElement('div')
     document.body.appendChild(host)
     const root = createRoot(host)
@@ -56,6 +56,25 @@ describe('OpenChatsTabs', () => {
         expect(dot(renderRow([{ ...general, id: 'g1' }, threads[0]], new Set(['g1'])))).not.toBeNull()
         unmount()
         expect(dot(renderRow([{ ...general, id: 'g1' }, threads[0]], new Set(['s1'])))).toBeNull()
+    })
+
+    it('closes the other threads from the menu of a tab, and offers it only with another one open', () => {
+        const rename: SessionRename = { rename: null, start: vi.fn(), cancel: vi.fn(), submit: vi.fn() }
+        const onCloseOthers = vi.fn()
+        const menuOf = (host: HTMLElement, title: string) => {
+            const chip = [...host.querySelectorAll<HTMLElement>('[data-active]')].find(node => node.textContent === title)!
+            act(() => void chip.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 })))
+            return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(item => item.textContent === 'Close other tabs')!
+        }
+
+        const host = renderRow([general, ...threads.slice(0, 3)], undefined, { onCloseOthers, rename })
+        const entry = menuOf(host, 'Thread 2')
+        expect(entry.hasAttribute('data-disabled')).toBe(false)
+        act(() => entry.click())
+        expect(onCloseOthers).toHaveBeenCalledWith(2)
+        unmount()
+
+        expect(menuOf(renderRow([general, threads[0]], undefined, { onCloseOthers, rename }), 'Thread 1').hasAttribute('data-disabled')).toBe(true)
     })
 
     it('still opens a thread on a click once its tabs can be dragged, and moves nothing for it', () => {

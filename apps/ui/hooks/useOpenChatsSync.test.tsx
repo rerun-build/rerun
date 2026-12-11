@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { applyMoves, MAX_OPEN_CHATS, type ChangeOpenChatsInput, type OpenChats } from '@rerun/contracts'
+import { applyMoves, type ChangeOpenChatsInput, type OpenChats } from '@rerun/contracts'
 import { act, createElement, useEffect } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -87,12 +87,31 @@ describe('the open conversations of a coworker that comes on screen', () => {
     })
 
     it('closes none of them for a new conversation nobody has written in', async () => {
-        openOnHub = Array.from({ length: MAX_OPEN_CHATS }, (_, n) => `dddddddd-dddd-4ddd-8ddd-dddddddddd${String(n).padStart(2, '0')}`)
+        openOnHub = Array.from({ length: 15 }, (_, n) => `dddddddd-dddd-4ddd-8ddd-dddddddddd${String(n).padStart(2, '0')}`)
         await mount()
         await act(async () => tabs.createNew())
         await wait(1000)
         expect(changes).toEqual([])
         expect(threadIds()).toEqual([...openOnHub, null])
+    })
+
+    it('closes none of them when one more thread is opened, however many are open', async () => {
+        openOnHub = Array.from({ length: 15 }, (_, n) => `dddddddd-dddd-4ddd-8ddd-dddddddddd${String(n).padStart(2, '0')}`)
+        const held = [...openOnHub]
+        await mount()
+        await act(async () => tabs.openTab(THIRD, 'One more'))
+        await wait(1000)
+        expect(changes).toEqual([[{ type: 'select', sessionId: THIRD }]])
+        expect(threadIds()).toEqual([...held, THIRD])
+    })
+
+    it('tells the hub of each thread closed by closing the others, and keeps one still working', async () => {
+        openOnHub = [KEPT, ASKED, THIRD]
+        await mount()
+        await act(async () => tabs.closeOtherTabs(2, tab => tab.id === THIRD))
+        await wait(1000)
+        expect(changes).toEqual([[{ type: 'close', sessionId: KEPT }, { type: 'select', sessionId: ASKED }]])
+        expect(threadIds()).toEqual([ASKED, THIRD])
     })
 
     it('tells the hub of a tab dragged elsewhere in one move, and keeps it there when the hub answers', async () => {
@@ -134,7 +153,6 @@ describe('the open conversations of a coworker that comes on screen', () => {
         await wait(1000)
         expect(changes).toEqual([[{ type: 'select', sessionId: THIRD }, { type: 'move', sessionId: THIRD, afterId: null }]])
         expect(threadIds()).toEqual([THIRD, KEPT, ASKED])
-        expect(tabs.tabs[1].openedAt).not.toBe(draft.openedAt)
     })
 
     it('sends back none of the order the hub brings', async () => {

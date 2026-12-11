@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "Închideți {title}",
         "closeTabMenu": "Închideți fila",
+        "closeOtherTabs": "Închideți celelalte file",
         "newThread": "Conversație nouă",
         "general": "General"
     },

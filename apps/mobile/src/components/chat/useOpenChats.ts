@@ -1,4 +1,4 @@
-import { arrive, isRefusedStatus, MAX_OPEN_CHATS, OpenChatsSync, type ArrivalKind, type ResumeChat } from '@rerun/contracts'
+import { arrive, isRefusedStatus, OpenChatsSync, type ArrivalKind, type ResumeChat } from '@rerun/contracts'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 
@@ -50,7 +50,7 @@ function keepOpenIds(key: string, openIds: string[]) {
     entry.save()
 }
 
-const withOpen = (openIds: string[], id: string) => (openIds.includes(id) ? openIds : [...openIds, id].slice(-MAX_OPEN_CHATS))
+const withOpen = (openIds: string[], id: string) => (openIds.includes(id) ? openIds : [...openIds, id])
 
 type OpenChatsOptions = {
     // The thread the chat opened on; null on General or a new one.

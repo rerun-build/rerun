@@ -4370,9 +4370,6 @@
                                                     "id": {
                                                         "type": "string"
                                                     },
-                                                    "openedAt": {
-                                                        "type": "string"
-                                                    },
                                                     "title": {
                                                         "nullable": true,
                                                         "type": "string"
@@ -4582,9 +4579,6 @@
                                             "items": {
                                                 "properties": {
                                                     "id": {
-                                                        "type": "string"
-                                                    },
-                                                    "openedAt": {
                                                         "type": "string"
                                                     },
                                                     "title": {

@@ -108,6 +108,7 @@
     "openChatsTabs": {
         "closeTab": "إغلاق {title}",
         "closeTabMenu": "إغلاق علامة التبويب",
+        "closeOtherTabs": "إغلاق علامات التبويب الأخرى",
         "newThread": "محادثة جديدة",
         "general": "عام"
     },

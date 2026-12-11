@@ -31,6 +31,8 @@ type OpenChatsTabsProps = {
     activeIndex: number
     onSelect: (index: number) => void
     onClose: (index: number) => void
+    // Every other thread closes but the ones still working.
+    onCloseOthers?: (index: number) => void
     onCreate: () => void
     // Without it the threads keep their places: none is dragged.
     onMove?: (from: number, to: number) => void
@@ -49,7 +51,7 @@ type OpenChatsTabsProps = {
  * where its title stands: the tab turns into a field, and a save that failed says so under the row.
  * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, onMove, rename, statusOf, unseenIds }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -99,6 +101,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
                                         state={stateOf(tab)}
                                         onSelect={() => onSelect(index)}
                                         onClose={() => onClose(index)}
+                                        onCloseOthers={onCloseOthers && threads.length > 1 ? () => onCloseOthers(index) : undefined}
                                         onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
                                         renamable={!!rename}
                                     />
@@ -195,12 +198,14 @@ type ThreadTabProps = {
     state: TabState
     onSelect: () => void
     onClose: () => void
+    // Undefined when no other thread is open.
+    onCloseOthers?: () => void
     // Undefined on a tab nobody has spoken in yet: there is no conversation to rename.
     onRename?: () => void
     renamable: boolean
 }
 
-function ThreadTab({ tab, active, state, onSelect, onClose, onRename, renamable }: ThreadTabProps) {
+function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRename, renamable }: ThreadTabProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const chip = (
@@ -238,6 +243,10 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onRename, renamable 
                 <ContextMenuItem onSelect={onClose}>
                     <XIcon className="size-4" />
                     {t('closeTabMenu')}
+                </ContextMenuItem>
+                <ContextMenuItem disabled={!onCloseOthers} onSelect={onCloseOthers}>
+                    <XIcon className="size-4" />
+                    {t('closeOtherTabs')}
                 </ContextMenuItem>
             </ContextMenuContent>
         </ContextMenu>
