@@ -1,7 +1,7 @@
 import { MAX_OPEN_CHATS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptGeneralId, loadFromStorage, remember, saveToStorage, wasOpenedHere, type SessionTab } from '@/hooks/useSessionTabs'
+import { adoptGeneralId, arriveTabs, loadFromStorage, moveTabs, remember, saveToStorage, wasOpenedHere, type SessionTab } from '@/hooks/useSessionTabs'
 
 // The suite runs in a bare Node environment: the storage is a map standing in for the browser's.
 beforeEach(() => {
@@ -33,6 +33,52 @@ describe('remember', () => {
         expect(kept.tabs).toHaveLength(MAX_OPEN_CHATS)
         expect(kept.tabs[kept.activeIndex]).toBe(tabs[1])
         expect(kept.tabs.at(-1)).toBe(tabs[tabs.length - 1])
+    })
+
+    it('forgets the oldest opened, not the first in the row, and keeps the order the person chose', () => {
+        const dated = (n: number, minute: number): SessionTab => ({ ...tab(n), openedAt: `2026-12-11T10:${String(minute).padStart(2, '0')}:00.000Z` })
+        const tabs = [dated(0, 50), ...Array.from({ length: MAX_OPEN_CHATS }, (_, i) => dated(i + 1, i + 1))]
+        const kept = remember({ tabs, activeIndex: tabs.length - 1 })
+        expect(kept.tabs.map(t => t.id)).toEqual([tabs[0], ...tabs.slice(2)].map(t => t.id))
+        expect(kept.tabs[kept.activeIndex]).toBe(tabs.at(-1))
+    })
+})
+
+describe('arriveTabs', () => {
+    const general: SessionTab = { uid: 'general:a1', id: null, title: 'General', kind: 'general' }
+    const draft = (n: number): SessionTab => ({ uid: `draft-${n}`, id: null, title: 'New conversation' })
+    const arrival = (openIds: string[]) => ({ openIds, activeId: undefined, resume: null })
+    const keepNone = () => false
+
+    it('keeps a draft dragged first, and one between two threads, after the thread it followed', () => {
+        const state = { tabs: [general, draft(1), tab(1), draft(2), tab(2)], activeIndex: 1 }
+        const arrived = arriveTabs(state, arrival(['session-2', 'session-1', 'session-3']), [], keepNone)
+        expect(arrived.tabs.map(t => t.uid)).toEqual(['general:a1', 'draft-1', 'uid-2', 'uid-1', 'draft-2', expect.any(String)])
+        expect(arrived.tabs[arrived.activeIndex].uid).toBe('draft-1')
+    })
+
+    it('keeps a draft opened last at the end', () => {
+        const state = { tabs: [general, tab(1), tab(2), draft(1)], activeIndex: 3 }
+        expect(arriveTabs(state, arrival(['session-1', 'session-2']), [], keepNone).tabs.map(t => t.uid)).toEqual(['general:a1', 'uid-1', 'uid-2', 'draft-1'])
+    })
+})
+
+describe('moveTabs', () => {
+    const general: SessionTab = { uid: 'general:a1', id: null, title: 'General', kind: 'general' }
+    const state = { tabs: [general, tab(1), tab(2), tab(3), tab(4)], activeIndex: 2 }
+
+    it('puts a thread at its new place, the active one followed', () => {
+        const moved = moveTabs(state, 4, 1)
+        expect(moved.tabs.map(t => t.uid)).toEqual(['general:a1', 'uid-4', 'uid-1', 'uid-2', 'uid-3'])
+        expect(moved.tabs[moved.activeIndex]).toBe(state.tabs[2])
+        expect(moveTabs(state, 2, 4).activeIndex).toBe(4)
+    })
+
+    it('never moves General, nor anything before it or out of the row', () => {
+        expect(moveTabs(state, 0, 2)).toBe(state)
+        expect(moveTabs(state, 3, 0)).toBe(state)
+        expect(moveTabs(state, 3, 9)).toBe(state)
+        expect(moveTabs(state, 3, 3)).toBe(state)
     })
 })
 

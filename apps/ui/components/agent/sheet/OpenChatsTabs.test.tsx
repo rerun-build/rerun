@@ -26,11 +26,11 @@ const draft: SessionTab = { uid: 'draft', id: null, title: NEW_THREAD_TITLE }
 let unmount = () => {}
 afterEach(() => unmount())
 
-function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>) {
+function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void } = {}) {
     const host = document.createElement('div')
     document.body.appendChild(host)
     const root = createRoot(host)
-    act(() => root.render(createElement(OpenChatsTabs, { tabs, activeIndex: tabs.length - 1, onSelect: () => {}, onClose: () => {}, onCreate: () => {}, unseenIds })))
+    act(() => root.render(createElement(OpenChatsTabs, { tabs, activeIndex: tabs.length - 1, onSelect: () => {}, onClose: () => {}, onCreate: () => {}, unseenIds, ...handlers })))
     unmount = () => {
         act(() => root.unmount())
         host.remove()
@@ -56,5 +56,19 @@ describe('OpenChatsTabs', () => {
         expect(dot(renderRow([{ ...general, id: 'g1' }, threads[0]], new Set(['g1'])))).not.toBeNull()
         unmount()
         expect(dot(renderRow([{ ...general, id: 'g1' }, threads[0]], new Set(['s1'])))).toBeNull()
+    })
+
+    it('still opens a thread on a click once its tabs can be dragged, and moves nothing for it', () => {
+        const onSelect = vi.fn()
+        const onMove = vi.fn()
+        const host = renderRow([general, ...threads.slice(0, 3)], undefined, { onSelect, onMove })
+        const second = [...host.querySelectorAll<HTMLButtonElement>('[data-active] button')].find(button => button.textContent === 'Thread 2')!
+        act(() => {
+            second.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0, clientX: 10, clientY: 10 }))
+            second.dispatchEvent(new MouseEvent('mouseup', { bubbles: true, button: 0, clientX: 10, clientY: 10 }))
+            second.click()
+        })
+        expect(onSelect).toHaveBeenCalledWith(2)
+        expect(onMove).not.toHaveBeenCalled()
     })
 })

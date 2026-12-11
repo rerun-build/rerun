@@ -1,9 +1,12 @@
 'use client'
 
+import { closestCenter, DndContext, MouseSensor, TouchSensor, useSensor, useSensors, type DragEndEvent, type Modifier } from '@dnd-kit/core'
+import { horizontalListSortingStrategy, SortableContext, useSortable } from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
 import { BorderBeam } from '@rerun/ui'
 import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from '@/components/ui/context-menu'
 import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
@@ -29,6 +32,8 @@ type OpenChatsTabsProps = {
     onSelect: (index: number) => void
     onClose: (index: number) => void
     onCreate: () => void
+    // Without it the threads keep their places: none is dragged.
+    onMove?: (from: number, to: number) => void
     // Without it the tabs are read-only: no rename by double-click, no menu on right-click.
     rename?: SessionRename
     // Conversations that are not the board's sessions (the Chief of Staff's threads) say their own status.
@@ -42,8 +47,9 @@ type OpenChatsTabsProps = {
  * row that scrolls, then the open threads, the active one on a muted fill, the others as plain text.
  * Too many to fit, the row scrolls and only the edge still hiding a tab fades. A thread is renamed
  * where its title stands: the tab turns into a field, and a save that failed says so under the row.
+ * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, rename, statusOf, unseenIds }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, onMove, rename, statusOf, unseenIds }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -74,27 +80,32 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
                     </>
                 )}
                 <div ref={setScroller} className="min-w-0 overflow-x-auto [scrollbar-width:none]" style={{ maskImage: fadeMask, WebkitMaskImage: fadeMask }}>
-                    <div className="flex w-max items-center gap-1">
+                    <SortableThreads uids={threads.map(tab => tab.uid)} onMove={onMove && ((from, to) => onMove(from + offset, to + offset))}>
                         {threads.map((tab, i) => {
                             const index = i + offset
                             const sessionId = tab.id
                             if (rename && renaming && sessionId && renaming.id === sessionId) {
-                                return <TabRenameField key={tab.uid} title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
+                                return (
+                                    <SortableThread key={tab.uid} uid={tab.uid} sortable={!!onMove} disabled>
+                                        <TabRenameField title={tab.title} status={renaming.status} focus={renaming.focus} onSubmit={title => void rename.submit(sessionId, title)} onCancel={rename.cancel} />
+                                    </SortableThread>
+                                )
                             }
                             return (
-                                <ThreadTab
-                                    key={tab.uid}
-                                    tab={tab}
-                                    active={index === activeIndex}
-                                    state={stateOf(tab)}
-                                    onSelect={() => onSelect(index)}
-                                    onClose={() => onClose(index)}
-                                    onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
-                                    renamable={!!rename}
-                                />
+                                <SortableThread key={tab.uid} uid={tab.uid} sortable={!!onMove}>
+                                    <ThreadTab
+                                        tab={tab}
+                                        active={index === activeIndex}
+                                        state={stateOf(tab)}
+                                        onSelect={() => onSelect(index)}
+                                        onClose={() => onClose(index)}
+                                        onRename={rename && sessionId ? () => rename.start(sessionId) : undefined}
+                                        renamable={!!rename}
+                                    />
+                                </SortableThread>
                             )
                         })}
-                    </div>
+                    </SortableThreads>
                 </div>
                 <button
                     type="button"
@@ -110,6 +121,70 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
                     {tRename('failed')}
                 </p>
             )}
+        </div>
+    )
+}
+
+// Left and right only, and never past the first or last thread: held against the edge, the row scrolls
+// to its end and no further.
+const alongTheRow: Modifier = ({ transform, draggingNodeRect, containerNodeRect }) => {
+    if (!draggingNodeRect || !containerNodeRect) return { ...transform, y: 0 }
+    const x = Math.min(Math.max(transform.x, containerNodeRect.left - draggingNodeRect.left), containerNodeRect.right - draggingNodeRect.right)
+    return { ...transform, x, y: 0 }
+}
+
+// A click, a double-click and the close button still answer: the mouse drags once it has moved a few
+// pixels, a finger once it has held the tab a moment, so a swipe still scrolls the row.
+function SortableThreads({ uids, onMove, children }: { uids: string[]; onMove?: (from: number, to: number) => void; children: ReactNode }) {
+    const sensors = useSensors(useSensor(MouseSensor, { activationConstraint: { distance: 6 } }), useSensor(TouchSensor, { activationConstraint: { delay: 250, tolerance: 5 } }))
+    // The same id on the server and in the browser: dnd-kit counts its own otherwise, and they differ.
+    const id = useId()
+    const row = <div className="flex w-max items-center gap-1">{children}</div>
+    if (!onMove) return row
+    const end = ({ active, over }: DragEndEvent) => {
+        if (over && active.id !== over.id) onMove(uids.indexOf(String(active.id)), uids.indexOf(String(over.id)))
+    }
+    return (
+        <DndContext id={id} sensors={sensors} collisionDetection={closestCenter} modifiers={[alongTheRow]} onDragEnd={end}>
+            <SortableContext items={uids} strategy={horizontalListSortingStrategy}>
+                {row}
+            </SortableContext>
+        </DndContext>
+    )
+}
+
+function SortableThread({ uid, sortable, disabled = false, children }: { uid: string; sortable: boolean; disabled?: boolean; children: ReactNode }) {
+    if (!sortable) return children
+    return (
+        <DraggableThread uid={uid} disabled={disabled}>
+            {children}
+        </DraggableThread>
+    )
+}
+
+// The click that ends a drag opens nothing: the tab under the pointer is no longer the one pressed.
+function DraggableThread({ uid, disabled, children }: { uid: string; disabled: boolean; children: ReactNode }) {
+    const { listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: uid, disabled })
+    const dragged = useRef(false)
+    useEffect(() => {
+        if (isDragging) dragged.current = true
+    }, [isDragging])
+    const swallowClick = (event: MouseEvent) => {
+        if (!dragged.current) return
+        dragged.current = false
+        event.preventDefault()
+        event.stopPropagation()
+    }
+    return (
+        <div
+            ref={setNodeRef}
+            style={{ transform: CSS.Translate.toString(transform), transition }}
+            {...listeners}
+            onMouseDownCapture={() => (dragged.current = false)}
+            onClickCapture={swallowClick}
+            className={cn('relative shrink-0', isDragging && 'z-10 cursor-grabbing [&_*]:cursor-grabbing')}
+        >
+            {children}
         </div>
     )
 }

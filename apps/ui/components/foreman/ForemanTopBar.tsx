@@ -33,7 +33,7 @@ type ForemanTopBarProps = {
 export function ForemanTopBar({ conversations, onNewTask, start, history, active = true, generalId = null }: ForemanTopBarProps) {
     const t = useTranslations('foreman.threads')
     const generalTitle = t('general')
-    const { tabs, activeIndex, rowById, show, close, updateTabTitle } = conversations
+    const { tabs, activeIndex, rowById, show, close, move, updateTabTitle } = conversations
     const [pendingCloseIndex, setPendingCloseIndex] = useState<number | null>(null)
     const unseenIds = useCountedUnseenSessionIds(FOREMAN_AGENT_ID)
 
@@ -79,7 +79,7 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, active
         <div className="flex min-h-12 shrink-0 items-center gap-1 border-b border-border px-2">
             {start}
             <div className="min-w-0 flex-1">
-                <OpenChatsTabs tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCreate={onNewTask} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} />
+                <OpenChatsTabs tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCreate={onNewTask} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} />
             </div>
             {history}
             <CloseRunningTabDialog

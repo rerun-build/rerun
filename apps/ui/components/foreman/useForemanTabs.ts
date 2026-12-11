@@ -38,7 +38,7 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
     const workspaceId = useSession().workspace?.id
     const storageKey = `${FOREMAN_AGENT_ID}:${workspaceId ?? 'none'}`
     const sessionTabs = useSessionTabs(storageKey)
-    const { tabs, activeIndex, selectTab, closeTab, openTab, updateTabTitle } = sessionTabs
+    const { tabs, activeIndex, selectTab, closeTab, moveTab, openTab, updateTabTitle } = sessionTabs
 
     // The store opens on General after a reload, the tabs on the conversation left on this device (RER-679):
     // it comes back once, and the hub's arrival then moves it to General if another device was picked since,
@@ -117,7 +117,7 @@ export function useForemanTabs({ sessionId, inThread, draftId, blankDraft, threa
         [tabs, activeIndex, showGeneral, onOpenThread, closeTab]
     )
 
-    return { tabs, activeIndex, rowById, show, close, showGeneral, updateTabTitle, resume, dismissResume: dismiss }
+    return { tabs, activeIndex, rowById, show, close, move: moveTab, showGeneral, updateTabTitle, resume, dismissResume: dismiss }
 }
 
 export type ForemanTabs = ReturnType<typeof useForemanTabs>

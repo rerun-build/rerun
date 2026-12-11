@@ -1,5 +1,6 @@
 'use client'
 
+import { arrayMove } from '@dnd-kit/sortable'
 import { MAX_OPEN_CHATS, type Arrival, type OpenChat } from '@rerun/contracts'
 import { nanoid } from 'nanoid'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -11,6 +12,8 @@ export type SessionTab = {
     title: string
     // The coworker's main conversation: pinned first, never closed, never written to storage.
     kind?: 'general'
+    // When it was opened, here or on the hub: the oldest goes first past the ceiling, wherever it stands.
+    openedAt?: string
 }
 
 export type SessionTabsState = {
@@ -46,32 +49,51 @@ export function adoptGeneralId(state: SessionTabsState, sessionId: string): Sess
     return { ...state, tabs, activeIndex }
 }
 
-// Keeps the newest threads, and always the active one: a list saved under the old, higher ceiling
-// can hold it among the oldest. General, when it leads the list, is neither counted nor dropped.
+const openedTime = (tab: SessionTab) => (tab.openedAt ? Date.parse(tab.openedAt) : 0)
+
+// Keeps the newest threads where they stand, and always the active one: a list saved under the old,
+// higher ceiling can hold it among the oldest. A tab without a date counts as old, in the row's order.
+// General, when it leads the list, is neither counted nor dropped.
 export function remember(state: SessionTabsState): SessionTabsState {
     const pinned = isGeneralTab(state.tabs[0]) ? state.tabs.slice(0, 1) : []
     const threads = state.tabs.slice(pinned.length)
     if (threads.length <= MAX_OPEN_CHATS) return state
     const active = state.tabs[state.activeIndex]
-    const newest = threads.slice(-MAX_OPEN_CHATS)
-    const kept = !active || isGeneralTab(active) || newest.includes(active) ? newest : [active, ...newest.slice(1)]
-    const tabs = [...pinned, ...kept]
+    const oldestFirst = threads.map((tab, place) => ({ tab, place })).toSorted((a, b) => openedTime(a.tab) - openedTime(b.tab) || a.place - b.place)
+    const dropped = new Set(oldestFirst.filter(({ tab }) => tab !== active).slice(0, threads.length - MAX_OPEN_CHATS).map(({ tab }) => tab))
+    const tabs = [...pinned, ...threads.filter(tab => !dropped.has(tab))]
     return { ...state, tabs, activeIndex: Math.max(0, tabs.indexOf(active)) }
 }
 
-// The threads the hub holds, in its order, then what only this device knows: a draft, and a thread
-// `keep` says the hub has not heard of yet.
+// A thread dragged to another place in the row. General stays first: nothing moves to or from it.
+export function moveTabs(state: SessionTabsState, from: number, to: number): SessionTabsState {
+    const first = isGeneralTab(state.tabs[0]) ? 1 : 0
+    const last = state.tabs.length - 1
+    if (from === to || Math.min(from, to) < first || Math.max(from, to) > last) return state
+    const active = state.tabs[state.activeIndex]
+    const tabs = arrayMove(state.tabs, from, to)
+    return { ...state, tabs, activeIndex: tabs.indexOf(active) }
+}
+
+// The threads the hub holds, in its order, and what only this device knows (a draft, a thread `keep`
+// says the hub has not heard of yet) right after the thread it followed, first when none did.
 export function arriveTabs(state: SessionTabsState, arrival: Arrival, chats: OpenChat[], keep: (sessionId: string) => boolean): SessionTabsState {
     const pinned = isGeneralTab(state.tabs[0]) ? state.tabs.slice(0, 1) : []
     const threads = state.tabs.slice(pinned.length)
-    const titles = new Map(chats.map(chat => [chat.id, chat.title]))
+    const held = new Map(chats.map(chat => [chat.id, chat]))
     const open = arrival.openIds.map((id): SessionTab => {
         const tab = threads.find(thread => thread.id === id) ?? { uid: nanoid(), id, title: NEW_THREAD_TITLE }
-        const title = titles.get(id) ?? tab.title
-        return title === tab.title ? tab : { ...tab, title }
+        const title = held.get(id)?.title ?? tab.title
+        const openedAt = held.get(id)?.openedAt ?? tab.openedAt
+        return title === tab.title && openedAt === tab.openedAt ? tab : { ...tab, title, openedAt }
     })
-    const local = threads.filter(thread => thread.id === null || (!arrival.openIds.includes(thread.id) && keep(thread.id)))
-    const tabs = [...pinned, ...open, ...local]
+    const row = [...open]
+    let cursor = 0
+    for (const thread of threads) {
+        if (thread.id !== null && arrival.openIds.includes(thread.id)) cursor = row.findIndex(tab => tab.id === thread.id) + 1
+        else if (thread.id === null || keep(thread.id)) row.splice(cursor++, 0, thread)
+    }
+    const tabs = [...pinned, ...row]
     const stays = state.tabs[state.activeIndex]
     const active = arrival.activeId === undefined ? tabs.findIndex(tab => tab.uid === stays?.uid) : arrival.activeId === null ? 0 : tabs.findIndex(tab => tab.id === arrival.activeId)
     return { tabs, activeIndex: Math.max(0, active), hubRevision: (state.hubRevision ?? 0) + 1 }
@@ -82,7 +104,7 @@ function getStorageKey(agentId: string) {
 }
 
 function newTab(): SessionTab {
-    return { uid: nanoid(), id: null, title: NEW_THREAD_TITLE }
+    return { uid: nanoid(), id: null, title: NEW_THREAD_TITLE, openedAt: new Date().toISOString() }
 }
 
 // What the storage holds: the threads only. `pinned` says the saved `activeIndex` already counts
@@ -186,19 +208,23 @@ export function useSessionTabs(agentId: string) {
             if (existing !== -1) {
                 return { ...prev, activeIndex: existing }
             }
-            const opened = { ...prev, tabs: [...prev.tabs, { uid: nanoid(), id: sessionId, title }], activeIndex: prev.tabs.length }
+            const opened = { ...prev, tabs: [...prev.tabs, { uid: nanoid(), id: sessionId, title, openedAt: new Date().toISOString() }], activeIndex: prev.tabs.length }
             return draft ? opened : remember(opened)
         })
     }, [])
 
     // The pick moves before the tab learns its session: the first render that reads the session already
-    // finds it, and the picker has nothing to repair.
+    // finds it, and the picker has nothing to repair. A draft is opened when its conversation is, as the hub dates it.
     const updateTabByUid = useCallback(
         (uid: string, sessionId: string, title?: string) => {
             adoptDraftModel(agentId, draftConversationId(uid), sessionId)
             setState(prev => ({
                 ...prev,
-                tabs: prev.tabs.map(t => (t.uid === uid ? { ...t, id: sessionId, title: isGeneralTab(t) ? t.title : (title ?? t.title) } : t)),
+                tabs: prev.tabs.map(t => {
+                    if (t.uid !== uid) return t
+                    if (isGeneralTab(t)) return { ...t, id: sessionId }
+                    return { ...t, id: sessionId, title: title ?? t.title, openedAt: t.id === null ? new Date().toISOString() : t.openedAt }
+                }),
             }))
         },
         [agentId]
@@ -220,6 +246,10 @@ export function useSessionTabs(agentId: string) {
         [agentId]
     )
 
+    const moveTab = useCallback((from: number, to: number) => {
+        setState(prev => moveTabs(prev, from, to))
+    }, [])
+
     const applyArrival = useCallback((arrival: Arrival, chats: OpenChat[], keep: (sessionId: string) => boolean) => {
         setState(prev => arriveTabs(prev, arrival, chats, keep))
     }, [])
@@ -232,6 +262,7 @@ export function useSessionTabs(agentId: string) {
         createNew,
         selectTab,
         closeTab,
+        moveTab,
         openTab,
         updateTabByUid,
         updateTabTitle,
