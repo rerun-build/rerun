@@ -109,3 +109,21 @@ export function isMachineSaturated(pressure: MachinePressure | null, now: Date =
     if (!pressure || now.getTime() - new Date(pressure.sampledAt).getTime() > MACHINE_PRESSURE_FRESH_MS) return false
     return (pressure.cpuPressure ?? 0) >= 80 || (pressure.memoryPressure ?? 0) >= 40 || (pressure.memAvailableMb !== null && pressure.memAvailableMb < 300)
 }
+
+// What the machine of a workspace goes through while its coworkers cannot answer: the nightly
+// backup, an engine update and a restart stop the engine for a while; an archived machine waits for
+// its plan, and a restoring one comes back from its archive.
+export const MACHINE_TRANSITIONS = ['backup', 'updating', 'restarting', 'archived', 'restoring'] as const
+export type MachineTransition = (typeof MACHINE_TRANSITIONS)[number]
+
+// The ones that only stop the engine for a while: the rest of the app waits for it to answer again.
+export const ENGINE_TRANSITIONS = ['backup', 'updating', 'restarting'] as const satisfies readonly MachineTransition[]
+export type EngineTransition = (typeof ENGINE_TRANSITIONS)[number]
+
+export function isEngineTransition(transition: MachineTransition | null): transition is EngineTransition {
+    return (ENGINE_TRANSITIONS as readonly string[]).includes(transition ?? '')
+}
+
+// What Rerun Cloud knows of a machine whose engine is silent: what stopped it, since when, and how
+// long the same thing took last time. Null when it cannot tell.
+export type MachineTransitionReading = { kind: EngineTransition; startedAt: string | null; expectedMs: number | null }

@@ -11698,6 +11698,35 @@
                                                 "memoryLimitGb"
                                             ],
                                             "type": "object"
+                                        },
+                                        "transition": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "kind": {
+                                                    "enum": [
+                                                        "backup",
+                                                        "updating",
+                                                        "restarting",
+                                                        "archived",
+                                                        "restoring"
+                                                    ],
+                                                    "type": "string"
+                                                },
+                                                "minutesLeft": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                },
+                                                "progress": {
+                                                    "nullable": true,
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "kind",
+                                                "minutesLeft",
+                                                "progress"
+                                            ],
+                                            "type": "object"
                                         }
                                     },
                                     "required": [
