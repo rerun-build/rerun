@@ -19,7 +19,15 @@ jest.mock('@/components/ui/NativeMenu', () => {
 })
 jest.mock('@/components/home/WorkspaceMenu', () => ({ WorkspaceMenu: () => null, WorkspaceSubmenu: () => null }))
 jest.mock('@/components/orb/ForemanOrb', () => ({ ForemanOrb: () => null }))
-jest.mock('@/auth/AuthProvider', () => ({ useAuth: () => ({ me: { user: { name: 'Ada', email: 'ada@example.com' } }, signOut: jest.fn() }) }))
+jest.mock('@/auth/AuthProvider', () => ({
+    useAuth: () => ({
+        me: {
+            user: { name: 'Ada', email: 'ada@example.com' },
+            workspace: { id: 1, name: 'Acme', iconUrl: null, plan: 'pro', subscribed: true },
+        },
+        signOut: jest.fn(),
+    }),
+}))
 
 describe('the account menu', () => {
     beforeEach(() => jest.mocked(router.push).mockClear())
