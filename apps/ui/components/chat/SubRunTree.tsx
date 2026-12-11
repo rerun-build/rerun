@@ -1,7 +1,7 @@
 'use client'
 
 import { TextShimmer } from '@rerun/ui'
-import { Badge, GlassStatus, ScrollFade } from '@rerun/ui/primitives'
+import { Badge, GlassStatus, ScrollFade, TreeBranch } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
@@ -69,13 +69,15 @@ export function SubRunTree({ tasks, toolDisplay, onStopTask }: SubRunTreeProps) 
     )
 }
 
+// The trunk reaches the next task across the `gap-1` between them; the bend lands where the row's
+// first line sits.
+const TASK_BRANCH = { x: '0.625rem', bend: '0.5rem', radius: '0.375rem', reach: '0.75rem', gap: '0.25rem' }
+
 function Branch({ tone, last, children, className }: { tone: Tone; last: boolean; children: ReactNode; className?: string }) {
     return (
-        <div className={cn('relative ps-6', className)}>
-            {!last && <span aria-hidden className={cn('absolute top-0 -bottom-1 start-2.5 border-s transition-colors duration-500', BRANCH_TONE[tone])} />}
-            <span aria-hidden className={cn('absolute top-0 start-2.5 h-3.5 w-3 rounded-es-md border-b border-s transition-colors duration-500', BRANCH_TONE[tone])} />
+        <TreeBranch last={last} geometry={TASK_BRANCH} lineClassName={cn('transition-colors duration-500', BRANCH_TONE[tone])} className={cn('ps-6', className)}>
             {children}
-        </div>
+        </TreeBranch>
     )
 }
 

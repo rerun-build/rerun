@@ -1,11 +1,11 @@
 'use client'
 
-import { Badge, Button, Stripes } from '@rerun/ui/primitives'
+import { Badge, Button, Stripes, TreeBranch } from '@rerun/ui/primitives'
 import { AnimatedSize } from '@rerun/ui/steps'
 import { AnimatePresence, motion, type Transition } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useLocale, useTranslations } from 'next-intl'
-import { useCallback, useLayoutEffect, useState } from 'react'
+import { useCallback, useLayoutEffect, useState, type ReactNode, type Ref } from 'react'
 
 import type { ThreadRow } from '@rerun/contracts'
 import { StateDot } from '@/components/agent/sheet/OpenChatsTabs'
@@ -103,13 +103,12 @@ export function ThreadBranch({ thread, onOpen, owner }: { thread: ThreadRow; onO
             {owner && peeked ? (
                 <ThreadPeek thread={thread} state={state} peekable={peekable} owner={owner} title={title} onOpen={onOpen} />
             ) : (
-                <div className="relative w-full ps-7">
-                    <BranchCurve state={state} />
+                <ThreadCurve state={state}>
                     <button type="button" onClick={onOpen} title={title} className={cn(ROW, 'max-w-full rounded-lg border border-border transition-colors hover:border-foreground/20')}>
                         <RowStripes />
                         <ThreadRowContent thread={thread} state={state} badged open={false} />
                     </button>
-                </div>
+                </ThreadCurve>
             )}
         </div>
     )
@@ -171,8 +170,7 @@ function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread:
     }
 
     return (
-        <div ref={measureColumn} className="relative w-full ps-7">
-            <BranchCurve state={sent ? 'done' : state} />
+        <ThreadCurve columnRef={measureColumn} state={sent ? 'done' : state}>
             <motion.div initial={false} animate={width === null ? undefined : { width }} transition={reducedMotion ? INSTANT : open ? GROW : SHRINK_WIDTH} className={cn('relative w-fit max-w-full overflow-hidden rounded-lg border transition-[background-color,border-color,box-shadow] duration-300', open ? 'border-foreground/15 bg-card shadow-sm' : 'border-border hover:border-foreground/20')}>
                 {/* The row as it sits collapsed, on one line and never seen: its width is the one the element folds back to. */}
                 <div ref={measureRow} aria-hidden className={cn(ROW, 'invisible absolute top-0 start-0 w-max whitespace-nowrap')}>
@@ -212,7 +210,7 @@ function ThreadPeek({ thread, state, peekable, owner, title, onOpen }: { thread:
                     )}
                 </AnimatePresence>
             </motion.div>
-        </div>
+        </ThreadCurve>
     )
 }
 
@@ -232,8 +230,15 @@ function useMeasuredWidth(): [(element: HTMLDivElement | null) => void, number |
     return [setElement, value]
 }
 
-function BranchCurve({ state }: { state: ThreadState }) {
-    return <span aria-hidden className={cn('absolute -top-2 start-3.5 h-6 w-3 rounded-es-md border-b border-s transition-colors duration-500', BRANCH_TONE[state])} />
+// From the opener above, into the row: one bend, rising into the gap over the row.
+const THREAD_CURVE = { x: '0.875rem', top: '-0.5rem', bend: '0.625rem', radius: '0.375rem', reach: '0.75rem' }
+
+function ThreadCurve({ state, columnRef, children }: { state: ThreadState; columnRef?: Ref<HTMLDivElement>; children: ReactNode }) {
+    return (
+        <TreeBranch ref={columnRef} last geometry={THREAD_CURVE} lineClassName={cn('transition-colors duration-500', BRANCH_TONE[state])} className="w-full ps-7">
+            {children}
+        </TreeBranch>
+    )
 }
 
 // Turned half a turn, the hatch keeps its slant and fades toward the title instead of the chevron.
