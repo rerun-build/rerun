@@ -30,10 +30,6 @@
         "title": "المحادثات",
         "newThread": "محادثة جديدة",
         "close": "إغلاق",
-        "filters": {
-            "all": "الكل",
-            "needs": "تحتاجك"
-        },
         "places": {
             "needsYou": "تحتاجك",
             "chats": "الدردشات",

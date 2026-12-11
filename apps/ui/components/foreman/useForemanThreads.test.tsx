@@ -128,48 +128,11 @@ describe("a deleted session and the Chief of Staff's list", () => {
     })
 })
 
-describe("the Chief of Staff's list, a page at a time", () => {
+describe("the Chief of Staff's list, its newest page", () => {
     const minute = (m: number) => new Date(Date.UTC(2026, 11, 6, 9, m)).toISOString()
     const page = (from: number, count: number) => Array.from({ length: count }, (_, i) => conversation(`t${from + i}`, { updatedAt: minute(59 - from - i) }))
 
-    it('reads the next page from the oldest thread of a full one, and stops at a page with nothing new', async () => {
-        const first = page(0, THREAD_PAGE_SIZE)
-        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce([conversation('general', { kind: 'general' }), ...first])
-        await mount({ column: true })
-        expect(seen.column.older.olderLeft).toBe(true)
-
-        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce([first.at(-1)!, ...page(THREAD_PAGE_SIZE, 3)])
-        await act(async () => seen.column.older.loadOlder())
-        expect(listForemanConversationsAction).toHaveBeenLastCalledWith(minute(59 - THREAD_PAGE_SIZE + 1))
-        expect(seen.column.threads).toHaveLength(THREAD_PAGE_SIZE + 3)
-        expect(seen.column.older.olderLeft).toBe(false)
-    })
-
-    it('keeps the older pages under the newest one read again', async () => {
-        const first = page(0, THREAD_PAGE_SIZE)
-        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce(first)
-        await mount({ column: true })
-        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce(page(THREAD_PAGE_SIZE - 1, THREAD_PAGE_SIZE))
-        await act(async () => seen.column.older.loadOlder())
-        const held = seen.column.threads.length
-
-        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce(first)
-        act(() => subscription().onUpdate?.())
-        await act(async () => vi.advanceTimersByTime(600))
-        expect(seen.column.threads).toHaveLength(held)
-        expect(seen.column.older.olderLeft).toBe(true)
-    })
-
-    it('stays readable after a page the network dropped', async () => {
-        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce(page(0, THREAD_PAGE_SIZE))
-        await mount({ column: true })
-
-        vi.mocked(listForemanConversationsAction).mockRejectedValueOnce(new Error('Failed to fetch'))
-        await act(async () => seen.column.older.loadOlder())
-        expect(seen.column.older).toMatchObject({ loading: false, failed: true, olderLeft: true })
-    })
-
-    it('reads the thread on screen with the newest page, without moving the cursor', async () => {
+    it('reads the thread on screen with the newest page, and keeps it when the page is read again', async () => {
         await mount({ column: true })
         const first = page(0, THREAD_PAGE_SIZE)
         const onScreen = conversation('far-back', { updatedAt: minute(1) })
@@ -180,9 +143,10 @@ describe("the Chief of Staff's list, a page at a time", () => {
         expect(listForemanConversationsAction).toHaveBeenLastCalledWith(undefined, 'far-back')
         expect(seen.column.threads.map(thread => thread.id)).toContain('far-back')
 
-        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce([])
-        await act(async () => seen.column.older.loadOlder())
-        expect(listForemanConversationsAction).toHaveBeenLastCalledWith(minute(59 - THREAD_PAGE_SIZE + 1))
+        vi.mocked(listForemanConversationsAction).mockResolvedValueOnce(first)
+        act(() => subscription().onUpdate?.())
+        await act(async () => vi.advanceTimersByTime(600))
+        expect(seen.column.threads.map(thread => thread.id)).toContain('far-back')
     })
 
     it('hides a thread of an older page once it is archived', async () => {

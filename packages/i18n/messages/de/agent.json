@@ -30,10 +30,6 @@
         "title": "Threads",
         "newThread": "Neuer Thread",
         "close": "Schließen",
-        "filters": {
-            "all": "Alle",
-            "needs": "Braucht dich"
-        },
         "places": {
             "needsYou": "Braucht dich",
             "chats": "Chats",

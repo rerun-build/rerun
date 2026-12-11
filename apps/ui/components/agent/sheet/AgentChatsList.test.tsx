@@ -103,9 +103,9 @@ afterEach(() => {
 const onThreadGone = vi.fn()
 const onSelect = vi.fn()
 
-async function render(initialFilter: 'all' | 'needs' = 'all') {
+async function render(initialFilter: 'all' | 'needs' = 'all', extra: { pinned?: ReactNode; labels?: { title: string; create: string } } = {}) {
     await act(async () => {
-        root.render(createElement(AgentChatsList, { agentId: 'a', agentName: 'Closer', activeSessionId: null, initialFilter, onSelect, onRename: vi.fn(), onThreadGone, onCreateNew: vi.fn(), onClose: vi.fn() }))
+        root.render(createElement(AgentChatsList, { agentId: 'a', agentName: 'Closer', activeSessionId: null, initialFilter, onSelect, onRename: vi.fn(), onThreadGone, onCreateNew: vi.fn(), onClose: vi.fn(), ...extra }))
     })
 }
 
@@ -294,5 +294,34 @@ describe('AgentChatsList', () => {
         expect(onSelect).not.toHaveBeenCalled()
         expect(toastError).toHaveBeenCalledWith('Something went wrong. Please try again.')
         expect(row().disabled).toBe(false)
+    })
+
+    // RER-1025: the Chief of Staff's General has no tab of its own, so it sits on top of its chats.
+    describe('with a pinned row, as the Chief of Staff', () => {
+        const general = createElement('p', { 'data-testid': 'general' }, 'General')
+        const pinnedShown = () => container.querySelector('[data-testid="general"]') !== null
+
+        it('shows it on top of Chats, and in place of the line that says there is none', async () => {
+            listAgentSessionsAction.mockResolvedValueOnce({ entries: [], before: null })
+            await render('all', { pinned: general, labels: { title: 'Conversations', create: 'New conversation' } })
+
+            expect(pinnedShown()).toBe(true)
+            expect(container.textContent).not.toContain('No chat yet.')
+            expect(container.textContent).toContain('Conversations')
+            expect(container.querySelector('button[aria-label="New conversation"]')).not.toBeNull()
+        })
+
+        it('leaves it out of a routine and of Needs you', async () => {
+            listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1))], before: null })
+            listAgentSessionsAction.mockResolvedValueOnce({ entries: [{ ...entry('r1', minutesAgo(3)), source: 'schedule' as const, automationName: 'Daily digest' }], before: null })
+            await render('all', { pinned: general })
+
+            expect(titles()).toEqual(['t1 title'])
+            expect(pinnedShown()).toBe(true)
+            await act(async () => chip('Daily digest').click())
+            expect(pinnedShown()).toBe(false)
+            await act(async () => chip('Needs you').click())
+            expect(pinnedShown()).toBe(false)
+        })
     })
 })

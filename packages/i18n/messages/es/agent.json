@@ -30,10 +30,6 @@
         "title": "Hilos",
         "newThread": "Nuevo hilo",
         "close": "Cerrar",
-        "filters": {
-            "all": "Todos",
-            "needs": "Te necesita"
-        },
         "places": {
             "needsYou": "Te necesita",
             "chats": "Chats",

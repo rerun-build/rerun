@@ -30,10 +30,6 @@
         "title": "Гілки",
         "newThread": "Нова гілка",
         "close": "Закрити",
-        "filters": {
-            "all": "Усі",
-            "needs": "Чекають на вас"
-        },
         "places": {
             "needsYou": "Чекають на вас",
             "chats": "Чати",

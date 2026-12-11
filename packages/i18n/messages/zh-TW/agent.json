@@ -30,10 +30,6 @@
         "title": "討論串",
         "newThread": "新討論串",
         "close": "關閉",
-        "filters": {
-            "all": "全部",
-            "needs": "需要您處理"
-        },
         "places": {
             "needsYou": "需要您處理",
             "chats": "聊天",

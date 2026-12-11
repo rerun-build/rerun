@@ -140,10 +140,6 @@
         "title": "Threads",
         "newThread": "New thread",
         "close": "Close",
-        "filters": {
-            "all": "All",
-            "needs": "Needs you"
-        },
         "places": {
             "needsYou": "Needs you",
             "chats": "Chats",

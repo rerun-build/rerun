@@ -30,10 +30,6 @@
         "title": "שרשורים",
         "newThread": "שרשור חדש",
         "close": "סגירה",
-        "filters": {
-            "all": "הכול",
-            "needs": "מחכה לך"
-        },
         "places": {
             "needsYou": "מחכה לך",
             "chats": "צ'אטים",

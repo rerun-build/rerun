@@ -155,7 +155,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const tThreads = useTranslations('foreman.threads')
     const surface = useForemanStore(state => state.surface)
     const hasThreads = surface === 'engine'
-    const { threads, entries: threadEntries, archived: archivedThreadEntries, archivedTotal: archivedThreadTotal, older: olderThreadEntries, general: foremanGeneral, refresh: refreshThreads } = useForemanThreads(open === true && hasThreads)
+    const { threads, archived: archivedThreadEntries, general: foremanGeneral, refresh: refreshThreads } = useForemanThreads(open === true && hasThreads)
     const generalWindow = useForemanGeneralWindow(messages, messageFeed, { enabled: open === true && hasThreads, onGeneral: !inThread })
     useForemanThreadOnScreen(inThread ? sessionId : null)
     // A new id for General: its chat starts empty, and the next message opens a new one on the server.
@@ -386,7 +386,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     )
 
     // The same list of conversations in the top bar of the Simple view and in the header of the column.
-    const history = (inBar: boolean) => hasThreads && <ForemanHistory inBar={inBar} open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} entries={threadEntries} archived={archivedThreadEntries} archivedTotal={archivedThreadTotal} older={olderThreadEntries} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onGeneralCleared={startGeneralOver} />
+    const history = (inBar: boolean) => hasThreads && <ForemanHistory inBar={inBar} open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onGeneralCleared={startGeneralOver} />
 
     return (
         // `inert` rather than `hidden`: the folded column keeps its scroll position, it only has to

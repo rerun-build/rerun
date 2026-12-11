@@ -324,7 +324,8 @@ async function routineReaderOf(workspaceId: number): Promise<string | null> {
 // A check-in that spoke names who it is for, already checked (`target`), and is opened waiting to be
 // read: what its run said is a message for them. Hands back the thread it opened, null when it
 // opened none, the engine telling it a second time included.
-export type ForemanThreadTarget = { userId: string | null; status: SessionStatus }
+// `routine` groups the threads under one routine of the list rather than one per title.
+export type ForemanThreadTarget = { userId: string | null; status: SessionStatus; routine?: string }
 
 export async function openForemanRoutineThread(workspaceId: number, engineSessionId: string, title: string, target?: ForemanThreadTarget, source: SessionSource = 'schedule'): Promise<{ id: string; userId: string } | null> {
     const supabase = createServiceRoleClient()
@@ -336,7 +337,7 @@ export async function openForemanRoutineThread(workspaceId: number, engineSessio
         if (!userId) return null
         const { data, error } = await supabase
             .from('sessions')
-            .insert<SessionInsert>({ agent_id: agentId, owner_user_id: userId, engine_session_id: engineSessionId, kind: 'thread', status: target?.status ?? 'working', source, title: seedSessionTitle(title), automation_name: source === 'schedule' || source === 'trigger' ? title : null })
+            .insert<SessionInsert>({ agent_id: agentId, owner_user_id: userId, engine_session_id: engineSessionId, kind: 'thread', status: target?.status ?? 'working', source, title: seedSessionTitle(title), automation_name: source === 'schedule' || source === 'trigger' ? (target?.routine ?? title) : null })
             .select('id')
             .single()
         if (error || !data) {

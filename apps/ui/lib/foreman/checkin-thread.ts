@@ -12,6 +12,10 @@ import { openForemanRoutineThread } from './conversation'
 import { sanitizeForemanName } from './name'
 import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
+// The routine every check-in thread sits under, as the engine names a check-in (`CHECKIN_NAME`): its
+// title is what it found, a new one each time.
+const CHECKIN_ROUTINE_NAME = 'Check-in'
+
 // A check-in of the Chief of Staff that decided to speak, as the engine announces it: the session it
 // ran in, opened as a thread of the member it is for. Every other session the engine opens on its
 // own is one of its routines.
@@ -42,7 +46,7 @@ export async function foremanNameOf(workspaceId: number): Promise<string> {
 export async function openCheckinThread(workspaceId: number, payload: NotificationPayload): Promise<void> {
     if (!payload.sessionId) return
     const reader = await checkinReaderOf(workspaceId, payload.metadata).catch(() => null)
-    const thread = await openForemanRoutineThread(workspaceId, payload.sessionId, payload.title ?? FOREMAN_DISPLAY_NAME, { userId: reader, status: 'awaiting_ack' })
+    const thread = await openForemanRoutineThread(workspaceId, payload.sessionId, payload.title ?? FOREMAN_DISPLAY_NAME, { userId: reader, status: 'awaiting_ack', routine: CHECKIN_ROUTINE_NAME })
     if (!thread) return
     try {
         const supabase = createServiceRoleClient()

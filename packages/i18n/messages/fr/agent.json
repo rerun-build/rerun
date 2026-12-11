@@ -30,10 +30,6 @@
         "title": "Fils",
         "newThread": "Nouveau fil",
         "close": "Fermer",
-        "filters": {
-            "all": "Tous",
-            "needs": "Pour vous"
-        },
         "places": {
             "needsYou": "Pour vous",
             "chats": "Discussions",

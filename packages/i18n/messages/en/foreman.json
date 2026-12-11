@@ -47,8 +47,6 @@
     },
     "history": {
         "title": "Conversations",
-        "close": "Close",
-        "empty": "No thread yet.",
         "moreForGeneral": "More for General",
         "clear": "Clear conversation",
         "clearEmpty": "Nothing to clear yet",

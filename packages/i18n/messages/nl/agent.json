@@ -30,10 +30,6 @@
         "title": "Threads",
         "newThread": "Nieuwe thread",
         "close": "Sluiten",
-        "filters": {
-            "all": "Alle",
-            "needs": "Wacht op jou"
-        },
         "places": {
             "needsYou": "Wacht op jou",
             "chats": "Chats",

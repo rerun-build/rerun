@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "대화",
-        "close": "닫기",
-        "empty": "아직 스레드가 없어요.",
         "moreForGeneral": "일반 더보기",
         "clear": "대화 비우기",
         "clearEmpty": "아직 비울 내용이 없어요",

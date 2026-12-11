@@ -33,7 +33,6 @@ export const FROZEN = {
         'apps/ui/app/api/chat/route.ts',
         'apps/ui/cloud-oss/tasks.ts',
         'apps/ui/components/agent/sheet/CoworkerNotificationBell.tsx',
-        'apps/ui/components/agent/sheet/ThreadArchive.tsx',
         'apps/ui/components/brand/WorkspaceBrandProvider.tsx',
         'apps/ui/components/chat/ChatComposer.tsx',
         'apps/ui/components/chat/QuestionForm.tsx',

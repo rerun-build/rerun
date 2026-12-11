@@ -17,8 +17,6 @@
     },
     "history": {
         "title": "Conversas",
-        "close": "Fechar",
-        "empty": "Nenhum tópico ainda.",
         "moreForGeneral": "Mais para Geral",
         "clear": "Limpar conversa",
         "clearEmpty": "Ainda não há nada para limpar",

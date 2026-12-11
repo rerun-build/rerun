@@ -30,10 +30,6 @@
         "title": "Conversații",
         "newThread": "Conversație nouă",
         "close": "Închideți",
-        "filters": {
-            "all": "Toate",
-            "needs": "Vă așteaptă"
-        },
         "places": {
             "needsYou": "Vă așteaptă",
             "chats": "Discuții",

@@ -30,10 +30,6 @@
         "title": "스레드",
         "newThread": "새 스레드",
         "close": "닫기",
-        "filters": {
-            "all": "전체",
-            "needs": "확인 필요"
-        },
         "places": {
             "needsYou": "확인 필요",
             "chats": "대화",

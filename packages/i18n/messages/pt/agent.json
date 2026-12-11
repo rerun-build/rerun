@@ -30,10 +30,6 @@
         "title": "Tópicos",
         "newThread": "Novo tópico",
         "close": "Fechar",
-        "filters": {
-            "all": "Todos",
-            "needs": "Precisa de você"
-        },
         "places": {
             "needsYou": "Precisa de você",
             "chats": "Chats",

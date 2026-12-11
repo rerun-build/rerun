@@ -32,7 +32,12 @@ export type ThreadsBodyProps = {
     scrollRef: RefObject<HTMLDivElement | null>
     onCreateNew: () => void
     onClose: () => void
+    // Above the chats, out of a search: the Chief of Staff's General, which has no tab of its own.
+    pinned?: ReactNode
+    labels?: ThreadsLabels
 }
+
+export type ThreadsLabels = { title: string; create: string }
 
 export function ThreadsSearch({ query, onQueryChange, autoFocus, className, onDismiss }: { query: string; onQueryChange: (query: string) => void; autoFocus?: boolean; className?: string; onDismiss?: () => void }) {
     const t = useTranslations('agent.agentChatsList')

@@ -30,10 +30,6 @@
         "title": "Konular",
         "newThread": "Yeni konu",
         "close": "Kapat",
-        "filters": {
-            "all": "Tümü",
-            "needs": "Sizi bekliyor"
-        },
         "places": {
             "needsYou": "Sizi bekliyor",
             "chats": "Sohbetler",

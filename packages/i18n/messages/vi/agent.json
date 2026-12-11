@@ -30,10 +30,6 @@
         "title": "Cuộc trò chuyện",
         "newThread": "Cuộc trò chuyện mới",
         "close": "Đóng",
-        "filters": {
-            "all": "Tất cả",
-            "needs": "Cần bạn"
-        },
         "places": {
             "needsYou": "Cần bạn",
             "chats": "Chat",

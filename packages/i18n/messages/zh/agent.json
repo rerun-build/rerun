@@ -30,10 +30,6 @@
         "title": "对话",
         "newThread": "新对话",
         "close": "关闭",
-        "filters": {
-            "all": "全部",
-            "needs": "待您处理"
-        },
         "places": {
             "needsYou": "待您处理",
             "chats": "聊天",
