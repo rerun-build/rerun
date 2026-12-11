@@ -5,7 +5,7 @@ import { BorderBeam } from '@rerun/ui'
 import type { CSSProperties, ReactNode } from 'react'
 
 import { SpendCount } from '@/components/chat/spend/SpendCount'
-import { beamAngle } from '@/lib/brain/proposal-sections'
+import { beamAngle } from '@rerun/contracts'
 import { cn } from '@/lib/utils'
 
 // Sizes are in container width units: the same slide reads the same on a phone, in the desktop
