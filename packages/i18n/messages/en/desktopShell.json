@@ -31,6 +31,8 @@
         "coworkerDock.show": "Accessible name of the folded coworker dock, a small tab on the edge of the screen: a click unfolds it.",
         "coworkerDock.resize": "Accessible name of the thin band on the top or the bottom edge of the coworker dock, a small bar of coworker avatars on the edge of the screen: drag it to make the bar taller or shorter.",
         "settings.coworkerDock": "Setting of the desktop app: a small bar of the person's AI coworkers on the edge of the screen, above every other app.",
+        "settings.notchIsland": "Setting of the Mac desktop app: a black shape around the camera notch at the top of a MacBook screen, like the iPhone's Dynamic Island, that shows the person's AI coworkers.",
+        "notchIsland.needsGo": "Title of a card where an AI coworker asks the person to approve an action; 'go' means permission.",
         "quickAsk.unavailable": "Shown in the Quick ask window of the desktop app when the open workspace, run by an organization under its own brand, has no Chief of Staff to ask. What was typed stays in the field.",
         "settings.openAtLoginMac": "{app} is the name of the desktop app as the computer lists it (Rerun, Rerun Staging).",
         "settings.openAtLoginOther": "{app} is the name of the desktop app as the computer lists it (Rerun, Rerun Staging).",
@@ -110,6 +112,10 @@
         "quickAskVoiceOn": "Talk to your Chief of Staff from any app.",
         "coworkerDock": "Coworker dock",
         "coworkerDockHint": "Your coworkers on the edge of the screen, above every app.",
+        "notchIsland": "Island in the notch",
+        "notchIslandHint": "Your coworkers around the notch at the top of the screen.",
+        "notchIslandSounds": "Island sounds",
+        "notchIslandSoundsHint": "A short sound when a coworker needs you or finishes a task.",
         "links": "Open links",
         "linksHint": "Where a link of a chat opens. Signing in to an app always uses your browser.",
         "linksInApp": "In {brand}",
@@ -174,5 +180,16 @@
         "typing": "Typing",
         "waitingAbove": "{count, plural, one {# coworker needs you} other {# coworkers need you}} above",
         "waitingBelow": "{count, plural, one {# coworker needs you} other {# coworkers need you}} below"
+    },
+    "notchIsland": {
+        "label": "Rerun island",
+        "needsGo": "{name} needs your go",
+        "asks": "{name} asks",
+        "finished": "{name} finished",
+        "clickToOpen": "Click to open the chat",
+        "deny": "Deny",
+        "allow": "Allow",
+        "askChief": "Ask the Chief of Staff",
+        "openInRerun": "Open in Rerun"
     }
 }

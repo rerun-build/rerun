@@ -4,7 +4,7 @@ import type { CoworkerDockNote } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { dockEntryIdOf } from '@/lib/desktop-shell/coworker-dock'
-import { freshNotes } from '@/lib/desktop-shell/coworker-dock-notes'
+import { DOCK_CLOCK_SKEW_MS, freshNotes } from '@/lib/desktop-shell/coworker-dock-notes'
 
 export type DockFilter = string | 'all'
 
@@ -17,10 +17,6 @@ export type DockPanel = { filter: DockFilter; view: DockPanelView; note: Coworke
 
 const EMPTY: CoworkerDockNote[] = []
 
-// The inbox of the main window fills in over its first seconds: only what a coworker said since the
-// dock opened pops up, never what already waited.
-const CLOCK_SKEW_MS = 5_000
-
 const entryOf = (note: CoworkerDockNote | undefined) => (note ? dockEntryIdOf(note.agentId) : undefined)
 
 /** What opens from the rail: a bubble when a coworker says something new, a coworker's card (its chat, its notes) or everyone's notes, a note opened in it. */
@@ -32,7 +28,7 @@ export function useDockNotes(published: CoworkerDockNote[] | undefined) {
     const seen = useRef<Set<string>>(new Set())
 
     useEffect(() => {
-        const fresh = freshNotes(notes, seen.current, openedAt - CLOCK_SKEW_MS)
+        const fresh = freshNotes(notes, seen.current, openedAt - DOCK_CLOCK_SKEW_MS)
         const byId = new Map(notes.map(note => [note.id, note]))
         // One bubble per coworker, the last thing it said.
         const latest = new Map<string, string>()

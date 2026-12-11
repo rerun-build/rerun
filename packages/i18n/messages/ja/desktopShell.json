@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "どのアプリからでもChief of Staffに話しかけられます。",
         "coworkerDock": "コワーカードック",
         "coworkerDockHint": "画面の端に、すべてのアプリの前面にコワーカーを表示します。",
+        "notchIsland": "ノッチのアイランド",
+        "notchIslandHint": "画面上部のノッチの周りにコワーカーを表示します。",
+        "notchIslandSounds": "アイランドのサウンド",
+        "notchIslandSoundsHint": "コワーカーがあなたを必要としたり、タスクを終えたりすると短い音が鳴ります。",
         "links": "リンクを開く場所",
         "linksHint": "チャット内のリンクを開く場所です。アプリへのサインインには常にブラウザを使用します。",
         "linksInApp": "{brand}内",
@@ -135,5 +139,16 @@
         "typing": "入力中",
         "waitingAbove": "上に、あなたを待っているコワーカーが{count, plural, other {#人}}います",
         "waitingBelow": "下に、あなたを待っているコワーカーが{count, plural, other {#人}}います"
+    },
+    "notchIsland": {
+        "label": "Rerunアイランド",
+        "needsGo": "{name}があなたの許可を求めています",
+        "asks": "{name}から質問",
+        "finished": "{name}が完了しました",
+        "clickToOpen": "クリックしてチャットを開く",
+        "deny": "拒否",
+        "allow": "許可",
+        "askChief": "Chief of Staffに聞く",
+        "openInRerun": "Rerunで開く"
     }
 }

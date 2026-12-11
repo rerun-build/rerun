@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "Habla con tu Chief of Staff desde cualquier app.",
         "coworkerDock": "Dock de coworkers",
         "coworkerDockHint": "Tus coworkers en el borde de la pantalla, por encima de todas las apps.",
+        "notchIsland": "Isla en el notch",
+        "notchIslandHint": "Tus coworkers alrededor del notch, en la parte superior de la pantalla.",
+        "notchIslandSounds": "Sonidos de la isla",
+        "notchIslandSoundsHint": "Un sonido corto cuando un coworker te necesita o termina una tarea.",
         "links": "Abrir enlaces",
         "linksHint": "Dónde se abre un enlace de un chat. Para iniciar sesión en una app siempre se usa tu navegador.",
         "linksInApp": "En {brand}",
@@ -135,5 +139,16 @@
         "typing": "Escribiendo",
         "waitingAbove": "{count, plural, one {# coworker te espera arriba} other {# coworkers te esperan arriba}}",
         "waitingBelow": "{count, plural, one {# coworker te espera abajo} other {# coworkers te esperan abajo}}"
+    },
+    "notchIsland": {
+        "label": "Isla de Rerun",
+        "needsGo": "{name} necesita tu visto bueno",
+        "asks": "{name} pregunta",
+        "finished": "{name} ha terminado",
+        "clickToOpen": "Haz clic para abrir el chat",
+        "deny": "Rechazar",
+        "allow": "Permitir",
+        "askChief": "Preguntar al Chief of Staff",
+        "openInRerun": "Abrir en Rerun"
     }
 }

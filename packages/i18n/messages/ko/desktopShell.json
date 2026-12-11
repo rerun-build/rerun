@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "어떤 앱에서든 Chief of Staff에게 말로 물어보세요.",
         "coworkerDock": "동료 독",
         "coworkerDockHint": "화면 가장자리, 모든 앱 위에 동료가 표시돼요.",
+        "notchIsland": "노치 속 아일랜드",
+        "notchIslandHint": "화면 상단 노치 주변에 동료가 표시돼요.",
+        "notchIslandSounds": "아일랜드 소리",
+        "notchIslandSoundsHint": "동료가 도움이 필요하거나 작업을 마치면 짧은 소리가 나요.",
         "links": "링크 열기",
         "linksHint": "채팅의 링크가 열리는 곳입니다. 앱 로그인은 항상 브라우저에서 진행됩니다.",
         "linksInApp": "{brand}에서",
@@ -135,5 +139,16 @@
         "typing": "입력 중",
         "waitingAbove": "{count, plural, other {위에서 기다리는 동료 #명}}",
         "waitingBelow": "{count, plural, other {아래에서 기다리는 동료 #명}}"
+    },
+    "notchIsland": {
+        "label": "Rerun 아일랜드",
+        "needsGo": "{name}의 허락이 필요해요",
+        "asks": "{name}의 질문",
+        "finished": "{name} 완료",
+        "clickToOpen": "클릭해서 채팅 열기",
+        "deny": "거부",
+        "allow": "허용",
+        "askChief": "Chief of Staff에게 묻기",
+        "openInRerun": "Rerun에서 열기"
     }
 }

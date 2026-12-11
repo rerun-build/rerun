@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "Vorbiți cu Chief of Staff din orice aplicație.",
         "coworkerDock": "Bara de coworkeri",
         "coworkerDockHint": "Coworkerii dumneavoastră pe marginea ecranului, deasupra oricărei aplicații.",
+        "notchIsland": "Insulă în decupaj",
+        "notchIslandHint": "Coworkerii dumneavoastră în jurul decupajului din partea de sus a ecranului.",
+        "notchIslandSounds": "Sunetele insulei",
+        "notchIslandSoundsHint": "Un sunet scurt când un coworker are nevoie de dumneavoastră sau termină o sarcină.",
         "links": "Deschide linkurile",
         "linksHint": "Unde se deschide un link dintr-un chat. Conectarea la o aplicație folosește mereu browserul dumneavoastră.",
         "linksInApp": "În {brand}",
@@ -135,5 +139,16 @@
         "typing": "Scrie",
         "waitingAbove": "{count, plural, one {# coworker vă așteaptă mai sus} few {# coworkeri vă așteaptă mai sus} other {# de coworkeri vă așteaptă mai sus}}",
         "waitingBelow": "{count, plural, one {# coworker vă așteaptă mai jos} few {# coworkeri vă așteaptă mai jos} other {# de coworkeri vă așteaptă mai jos}}"
+    },
+    "notchIsland": {
+        "label": "Insula Rerun",
+        "needsGo": "{name} are nevoie de acordul dumneavoastră",
+        "asks": "{name} întreabă",
+        "finished": "{name} a terminat",
+        "clickToOpen": "Faceți clic pentru a deschide conversația",
+        "deny": "Refuzați",
+        "allow": "Permiteți",
+        "askChief": "Întrebați Chief of Staff",
+        "openInRerun": "Deschideți în Rerun"
     }
 }

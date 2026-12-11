@@ -100,6 +100,16 @@ export function DesktopAppPanel() {
                             <Switch id="desktop-coworker-dock" checked={settings.coworkerDock} onCheckedChange={(coworkerDock) => void change({ coworkerDock })} />
                         </Field>
                     )}
+                    {settings.notchIsland !== undefined && (
+                        <Field orientation="row" label={t('notchIsland')} helperText={t('notchIslandHint')} htmlFor="desktop-notch-island">
+                            <Switch id="desktop-notch-island" checked={settings.notchIsland} onCheckedChange={(notchIsland) => void change({ notchIsland })} />
+                        </Field>
+                    )}
+                    {settings.notchIsland && settings.notchIslandSounds !== undefined && (
+                        <Field orientation="row" label={t('notchIslandSounds')} helperText={t('notchIslandSoundsHint')} htmlFor="desktop-notch-island-sounds">
+                            <Switch id="desktop-notch-island-sounds" checked={settings.notchIslandSounds} onCheckedChange={(notchIslandSounds) => void change({ notchIslandSounds })} />
+                        </Field>
+                    )}
                     {settings.linkTarget !== undefined && <LinkTargetField value={settings.linkTarget} onChange={(linkTarget) => void change({ linkTarget })} />}
                     {shell.platform !== 'mac' && (
                         <Field orientation="row" label={t('closeToTray')} helperText={t('closeToTrayHint', { app: desktopAppName() })} htmlFor="desktop-close-to-tray">

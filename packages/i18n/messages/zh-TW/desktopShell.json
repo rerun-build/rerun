@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "在任何 App 中與您的 Chief of Staff 對話。",
         "coworkerDock": "同事 Dock",
         "coworkerDockHint": "您的同事會顯示在螢幕邊緣，位於所有 App 上方。",
+        "notchIsland": "瀏海中的動態島",
+        "notchIslandHint": "您的同事會顯示在螢幕頂端的瀏海周圍。",
+        "notchIslandSounds": "動態島提示音",
+        "notchIslandSoundsHint": "同事需要您或完成任務時，會播放短促的提示音。",
         "links": "開啟連結",
         "linksHint": "聊天中的連結在哪裡開啟。登入 App 一律使用您的瀏覽器。",
         "linksInApp": "在 {brand} 中",
@@ -135,5 +139,16 @@
         "typing": "正在輸入",
         "waitingAbove": "{count, plural, other {上方有 # 位同事等你處理}}",
         "waitingBelow": "{count, plural, other {下方有 # 位同事等你處理}}"
+    },
+    "notchIsland": {
+        "label": "Rerun 動態島",
+        "needsGo": "{name} 需要您的許可",
+        "asks": "{name} 提問",
+        "finished": "{name} 已完成",
+        "clickToOpen": "點擊以開啟對話",
+        "deny": "拒絕",
+        "allow": "允許",
+        "askChief": "詢問 Chief of Staff",
+        "openInRerun": "在 Rerun 中開啟"
     }
 }

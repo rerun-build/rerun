@@ -1,6 +1,6 @@
 'use client'
 
-import { COWORKER_DOCK_MIN_HEIGHT, parseCoworkerLook, type CoworkerDockCoworker, type CoworkerDockNote, type CoworkerDockRect, type CoworkerDockView, type CoworkerLook } from '@rerun/contracts'
+import { COWORKER_DOCK_MIN_HEIGHT, type CoworkerDockNote, type CoworkerDockRect, type CoworkerDockView } from '@rerun/contracts'
 import { BuddyLooksProvider } from '@rerun/ui/iso-grid'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react'
 
@@ -10,7 +10,7 @@ import { DOCK_RESIZE_HANDLE_OUTSET, DockResizeEdge } from '@/components/desktop-
 import { RailDock } from '@/components/desktop-shell/coworker-dock/RailDock'
 import { useDockNotes, type DockFilter } from '@/components/desktop-shell/coworker-dock/useDockNotes'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import { dockEntryIdOf, isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
+import { dockEntryIdOf, dockLooksOf, isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { cn } from '@/lib/utils'
 import { installWorkspaceHeader, pinTabWorkspace } from '@/lib/workspace/tab-workspace'
 
@@ -46,17 +46,6 @@ function inOrder<C extends { id: string }>(coworkers: C[], order: string[] | nul
     if (!order) return coworkers
     const rank = new Map(order.map((id, index) => [id, index]))
     return [...coworkers].sort((a, b) => (rank.get(a.id) ?? order.length) - (rank.get(b.id) ?? order.length))
-}
-
-// The dock's window has no board: the looks its buddies wear come with the coworkers the main window
-// publishes. The shell only bounds them, so one this page cannot draw keeps the hashed look.
-function looksOf(coworkers: readonly CoworkerDockCoworker[] | undefined): ReadonlyMap<string, CoworkerLook> {
-    return new Map(
-        (coworkers ?? []).flatMap(coworker => {
-            const look = parseCoworkerLook(coworker.look)
-            return look ? [[coworker.id, look] as const] : []
-        })
-    )
 }
 
 const contains = (rect: CoworkerDockRect, point: { x: number; y: number }) => point.x >= rect.x && point.x < rect.x + rect.width && point.y >= rect.y && point.y < rect.y + rect.height
@@ -238,7 +227,7 @@ export function CoworkerDock() {
         [closePanel]
     )
     const markRead = useCallback((note: CoworkerDockNote) => dockApi()?.markRead?.(note.id), [])
-    const looks = useMemo(() => looksOf(view?.state?.coworkers), [view])
+    const looks = useMemo(() => dockLooksOf(view?.state?.coworkers), [view])
 
     // The grip stays under the pointer: the rail moves by as much as the pointer does, within the edge.
     const grab = useCallback(

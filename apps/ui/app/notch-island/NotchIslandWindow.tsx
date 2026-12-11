@@ -1,0 +1,153 @@
+'use client'
+
+import type { CoworkerDockNote, CrewMember, NotchIslandView } from '@rerun/contracts'
+import { BuddyLooksProvider } from '@rerun/ui/iso-grid'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+
+import type { IslandAlert, IslandDone, IslandRequest } from '@/components/desktop-shell/notch-island/island-model'
+import { islandCrew } from '@/components/desktop-shell/notch-island/island-state'
+import { NotchIsland } from '@/components/desktop-shell/notch-island/NotchIsland'
+import { useIslandAlert, useIslandRequest } from '@/components/desktop-shell/notch-island/useIsland'
+import { desktopShell } from '@/lib/desktop-shell/client'
+import { dockEntryIdOf, dockLooksOf } from '@/lib/desktop-shell/coworker-dock'
+import { acceleratorKeycaps } from '@/lib/desktop-shell/shortcut'
+import { installWorkspaceHeader, pinTabWorkspace } from '@/lib/workspace/tab-workspace'
+
+// The island's window is no tab of the app: its requests name the main window's workspace, which it
+// pins as it is published.
+installWorkspaceHeader()
+
+const NO_COWORKERS: never[] = []
+
+function islandApi() {
+    return desktopShell('notchIsland')?.notchIsland ?? null
+}
+
+// ⌘Y allows, ⌘N denies, ⌘1 to ⌘3 pick an option: read only while the pointer is over the request.
+function shortcutAnswer(event: KeyboardEvent, request: IslandRequest): string | null {
+    if (!event.metaKey || event.altKey || event.ctrlKey) return null
+    const key = event.key.toLowerCase()
+    if (request.options?.length) {
+        // The key of the digit, whatever the layout prints on it (`&` on a French keyboard).
+        const index = Number(/^Digit(\d)$/.exec(event.code)?.[1] ?? key) - 1
+        return Number.isInteger(index) && index >= 0 ? (request.options[index] ?? null) : null
+    }
+    if (key === 'y') return 'allow'
+    if (key === 'n') return 'deny'
+    return null
+}
+
+/** The page of the desktop app's notch island: the state the main window publishes, drawn around the notch. */
+export function NotchIslandWindow() {
+    const [view, setView] = useState<NotchIslandView | null>(null)
+    const [over, setOver] = useState(false)
+
+    useEffect(() => {
+        const api = islandApi()
+        if (!api) return
+        void api.get().then(next => next && setView(next))
+        return api.onChange(setView)
+    }, [])
+
+    const workspaceKey = view?.state?.workspaceKey
+    useEffect(() => {
+        const workspaceId = Number(workspaceKey)
+        if (Number.isSafeInteger(workspaceId) && workspaceId > 0) pinTabWorkspace(workspaceId)
+    }, [workspaceKey])
+
+    // The window gets the pointer's moves even while it lets the clicks through: they say when the
+    // pointer comes over the island, which then takes the clicks.
+    useEffect(() => {
+        const move = (event: PointerEvent) => setOver(event.target instanceof Element && event.target.closest('[data-island-shape]') !== null)
+        const leave = () => setOver(false)
+        window.addEventListener('pointermove', move)
+        document.documentElement.addEventListener('pointerleave', leave)
+        return () => {
+            window.removeEventListener('pointermove', move)
+            document.documentElement.removeEventListener('pointerleave', leave)
+        }
+    }, [])
+    useEffect(() => islandApi()?.setInteractive(over), [over])
+
+    const coworkers = view?.state?.coworkers ?? NO_COWORKERS
+    const crew = useMemo(() => islandCrew(coworkers), [coworkers])
+    const looks = useMemo(() => dockLooksOf(coworkers), [coworkers])
+    const nameOf = useCallback((agentId: string) => coworkers.find(coworker => coworker.id === dockEntryIdOf(agentId))?.name ?? '', [coworkers])
+
+    const { note, dismiss } = useIslandAlert(view?.state?.notes, workspaceKey, over, view?.sounds === true)
+    const { request, send } = useIslandRequest(note, note ? nameOf(note.agentId) : '')
+
+    const alert = useMemo((): IslandAlert | null => {
+        if (!note) return null
+        if (note.status === 'done') return { kind: 'done', done: { id: note.id, agentId: dockEntryIdOf(note.agentId), name: nameOf(note.agentId), title: note.title } }
+        return request ? { kind: 'request', request } : null
+    }, [note, request, nameOf])
+
+    const openInApp = useCallback(
+        (shown: CoworkerDockNote) => {
+            islandApi()?.openNote(shown.id)
+            dismiss()
+        },
+        [dismiss]
+    )
+
+    // A request answered somewhere else first, or one the coworker moved past, is finished in the app.
+    const answer = useCallback(
+        async (_request: IslandRequest, value: string) => {
+            if (!note) return
+            const outcome = await send(value)
+            if (outcome === 'sent') dismiss()
+            else openInApp(note)
+        },
+        [note, send, dismiss, openInApp]
+    )
+
+    const openDone = useCallback(
+        (done: IslandDone) => {
+            const api = islandApi()
+            if (!api || !note) return
+            if (note.sessionId) api.openChat(done.agentId, note.sessionId)
+            else api.open(done.agentId)
+            api.markRead(note.id)
+            dismiss()
+        },
+        [note, dismiss]
+    )
+
+    const takesKeys = over && alert?.kind === 'request' && !alert.request.open && !alert.request.busy
+    useEffect(() => {
+        islandApi()?.setFocusable(takesKeys)
+        if (!takesKeys || alert?.kind !== 'request') return
+        const press = (event: KeyboardEvent) => {
+            const value = shortcutAnswer(event, alert.request)
+            if (!value) return
+            event.preventDefault()
+            void answer(alert.request, value)
+        }
+        window.addEventListener('keydown', press)
+        return () => window.removeEventListener('keydown', press)
+    }, [takesKeys, alert, answer])
+
+    const askShortcut = view?.quickAskShortcut ? acceleratorKeycaps(view.quickAskShortcut, 'mac').join('') : null
+
+    return (
+        <main data-notch-island className="flex h-dvh w-full justify-center overflow-hidden select-none">
+            {view?.state && (
+                <BuddyLooksProvider looks={looks}>
+                    <NotchIsland
+                        crew={crew}
+                        alert={alert}
+                        hasNotch={view.notch !== null}
+                        notch={view.notch ?? undefined}
+                        askShortcut={askShortcut}
+                        onOpenMember={(member: CrewMember) => islandApi()?.open(member.id)}
+                        onAnswer={(shown, value) => void answer(shown, value)}
+                        onOpenRequest={() => note && openInApp(note)}
+                        onOpenDone={openDone}
+                        onAsk={() => islandApi()?.ask()}
+                    />
+                </BuddyLooksProvider>
+            )}
+        </main>
+    )
+}

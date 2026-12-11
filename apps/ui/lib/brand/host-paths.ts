@@ -5,7 +5,7 @@ import { routes } from '@/lib/routes'
 // What belongs to Rerun's own address: its sign-in with Google, Apple and the desktop app, its codes,
 // its programs and its labs, and what the engine, the providers and the phone call there. On an
 // organization's address they do not exist.
-const RERUN_ONLY_PATHS = [routes.authCallback, DESKTOP_AUTH_PATH, REFERRAL_PATH, '/welcome', '/redeem', '/render', '/experts', '/quick-ask', '/coworker-dock', '/api/oauth/mobile', '/api/oauth/host', '/api/webhooks', '/api/engines', '/api/edge']
+const RERUN_ONLY_PATHS = [routes.authCallback, DESKTOP_AUTH_PATH, REFERRAL_PATH, '/welcome', '/redeem', '/render', '/experts', '/quick-ask', '/coworker-dock', '/notch-island', '/api/oauth/mobile', '/api/oauth/host', '/api/webhooks', '/api/engines', '/api/edge']
 
 // A coworker's Slack app of an agency's client is called on the agency's address: each call is checked
 // against the signing secret of its own app.

@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "تحدّث إلى Chief of Staff من أي تطبيق.",
         "coworkerDock": "شريط الزملاء",
         "coworkerDockHint": "زملاؤك على حافة الشاشة، فوق كل التطبيقات.",
+        "notchIsland": "الجزيرة في الحاجز",
+        "notchIslandHint": "زملاؤك حول الحاجز أعلى الشاشة.",
+        "notchIslandSounds": "أصوات الجزيرة",
+        "notchIslandSoundsHint": "صوت قصير عندما يحتاج إليك زميل أو ينهي مهمة.",
         "links": "فتح الروابط",
         "linksHint": "مكان فتح رابط من محادثة. تسجيل الدخول إلى تطبيق يتم دائمًا عبر متصفحك.",
         "linksInApp": "في {brand}",
@@ -135,5 +139,16 @@
         "typing": "يكتب",
         "waitingAbove": "{count, plural, zero {لا زميل بانتظارك} one {زميل واحد بانتظارك} two {زميلان بانتظارك} few {# زملاء بانتظارك} many {# زميلًا بانتظارك} other {# زميل بانتظارك}} في الأعلى",
         "waitingBelow": "{count, plural, zero {لا زميل بانتظارك} one {زميل واحد بانتظارك} two {زميلان بانتظارك} few {# زملاء بانتظارك} many {# زميلًا بانتظارك} other {# زميل بانتظارك}} في الأسفل"
+    },
+    "notchIsland": {
+        "label": "جزيرة Rerun",
+        "needsGo": "{name} ينتظر موافقتك",
+        "asks": "{name} يسأل",
+        "finished": "{name} أنهى المهمة",
+        "clickToOpen": "انقر لفتح المحادثة",
+        "deny": "رفض",
+        "allow": "سماح",
+        "askChief": "اسأل Chief of Staff",
+        "openInRerun": "فتح في Rerun"
     }
 }

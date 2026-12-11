@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "Herhangi bir uygulamadan Chief of Staff'ınızla konuşun.",
         "coworkerDock": "Coworker dock'u",
         "coworkerDockHint": "Coworker'larınız ekranın kenarında, tüm uygulamaların üstünde.",
+        "notchIsland": "Çentikte ada",
+        "notchIslandHint": "Coworker'larınız ekranın üstündeki çentiğin çevresinde.",
+        "notchIslandSounds": "Ada sesleri",
+        "notchIslandSoundsHint": "Bir coworker size ihtiyaç duyduğunda veya bir görevi bitirdiğinde kısa bir ses.",
         "links": "Bağlantıları aç",
         "linksHint": "Bir sohbetteki bağlantının açıldığı yer. Bir uygulamaya giriş her zaman tarayıcınızda yapılır.",
         "linksInApp": "{brand} içinde",
@@ -135,5 +139,16 @@
         "typing": "Yazıyor",
         "waitingAbove": "{count, plural, one {Yukarıda sizi bekleyen # coworker var} other {Yukarıda sizi bekleyen # coworker var}}",
         "waitingBelow": "{count, plural, one {Aşağıda sizi bekleyen # coworker var} other {Aşağıda sizi bekleyen # coworker var}}"
+    },
+    "notchIsland": {
+        "label": "Rerun adası",
+        "needsGo": "{name} onayınızı bekliyor",
+        "asks": "{name} soruyor",
+        "finished": "{name} tamamladı",
+        "clickToOpen": "Sohbeti açmak için tıklayın",
+        "deny": "Reddet",
+        "allow": "İzin ver",
+        "askChief": "Chief of Staff'a sor",
+        "openInRerun": "Rerun'da aç"
     }
 }

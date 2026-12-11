@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "在任何应用中与您的 Chief of Staff 对话。",
         "coworkerDock": "同事栏",
         "coworkerDockHint": "您的同事显示在屏幕边缘，位于所有应用之上。",
+        "notchIsland": "刘海中的灵动岛",
+        "notchIslandHint": "您的同事显示在屏幕顶部的刘海周围。",
+        "notchIslandSounds": "灵动岛提示音",
+        "notchIslandSoundsHint": "同事需要您或完成任务时播放短促的提示音。",
         "links": "打开链接",
         "linksHint": "聊天中的链接在哪里打开。登录应用始终使用您的浏览器。",
         "linksInApp": "在 {brand} 中",
@@ -135,5 +139,16 @@
         "typing": "正在输入",
         "waitingAbove": "{count, plural, other {上方有 # 位同事等待您处理}}",
         "waitingBelow": "{count, plural, other {下方有 # 位同事等待您处理}}"
+    },
+    "notchIsland": {
+        "label": "Rerun 灵动岛",
+        "needsGo": "{name} 需要您的许可",
+        "asks": "{name} 提问",
+        "finished": "{name} 已完成",
+        "clickToOpen": "点击打开对话",
+        "deny": "拒绝",
+        "allow": "允许",
+        "askChief": "询问 Chief of Staff",
+        "openInRerun": "在 Rerun 中打开"
     }
 }

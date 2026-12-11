@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "לדבר עם ה-Chief of Staff שלך מכל אפליקציה.",
         "coworkerDock": "מעגן העמיתים",
         "coworkerDockHint": "העמיתים שלך בקצה המסך, מעל כל האפליקציות.",
+        "notchIsland": "אי בחריץ",
+        "notchIslandHint": "העמיתים שלך סביב החריץ בראש המסך.",
+        "notchIslandSounds": "צלילי האי",
+        "notchIslandSoundsHint": "צליל קצר כשעמית צריך אותך או מסיים משימה.",
         "links": "פתיחת קישורים",
         "linksHint": "היכן נפתח קישור מצ׳אט. התחברות לאפליקציה תמיד עוברת דרך הדפדפן שלך.",
         "linksInApp": "ב־{brand}",
@@ -135,5 +139,16 @@
         "typing": "מקליד",
         "waitingAbove": "{count, plural, one {עמית אחד ממתין לך למעלה} two {# עמיתים ממתינים לך למעלה} other {# עמיתים ממתינים לך למעלה}}",
         "waitingBelow": "{count, plural, one {עמית אחד ממתין לך למטה} two {# עמיתים ממתינים לך למטה} other {# עמיתים ממתינים לך למטה}}"
+    },
+    "notchIsland": {
+        "label": "האי של Rerun",
+        "needsGo": "{name} צריך את האישור שלך",
+        "asks": "{name} שואל",
+        "finished": "{name} סיים",
+        "clickToOpen": "לחיצה לפתיחת השיחה",
+        "deny": "לדחות",
+        "allow": "לאשר",
+        "askChief": "לשאול את Chief of Staff",
+        "openInRerun": "לפתוח ב-Rerun"
     }
 }

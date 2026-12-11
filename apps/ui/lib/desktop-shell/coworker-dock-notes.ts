@@ -20,6 +20,10 @@ export function dockNotesOf(items: readonly InboxItem[]): CoworkerDockNote[] {
 
 const versionOf = (note: CoworkerDockNote) => `${note.id}|${note.updatedAt ?? ''}`
 
+// The inbox of the main window fills in over its first seconds: only what a coworker said since a
+// window opened pops up, never what already waited. This much earlier still counts, for the clocks.
+export const DOCK_CLOCK_SKEW_MS = 5_000
+
 /**
  * What a coworker said since `since` that the dock has not shown yet, newest first. `seen` only grows:
  * the main window publishes an empty inbox while it reloads, and what it held before must not pop up

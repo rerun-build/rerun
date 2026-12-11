@@ -71,6 +71,10 @@
         "quickAskVoiceOn": "Trò chuyện với Chief of Staff của bạn từ bất kỳ app nào.",
         "coworkerDock": "Dock coworker",
         "coworkerDockHint": "Các coworker của bạn ở cạnh màn hình, nằm trên mọi app.",
+        "notchIsland": "Đảo trong tai thỏ",
+        "notchIslandHint": "Các coworker của bạn quanh tai thỏ ở đầu màn hình.",
+        "notchIslandSounds": "Âm thanh của đảo",
+        "notchIslandSoundsHint": "Một âm ngắn khi coworker cần bạn hoặc hoàn tất một tác vụ.",
         "links": "Mở liên kết",
         "linksHint": "Nơi mở liên kết trong chat. Đăng nhập vào một app luôn dùng trình duyệt của bạn.",
         "linksInApp": "Trong {brand}",
@@ -135,5 +139,16 @@
         "typing": "Đang nhập",
         "waitingAbove": "{count, plural, other {# coworker cần bạn}} ở phía trên",
         "waitingBelow": "{count, plural, other {# coworker cần bạn}} ở phía dưới"
+    },
+    "notchIsland": {
+        "label": "Đảo Rerun",
+        "needsGo": "{name} cần bạn đồng ý",
+        "asks": "{name} hỏi",
+        "finished": "{name} đã xong",
+        "clickToOpen": "Nhấp để mở cuộc trò chuyện",
+        "deny": "Từ chối",
+        "allow": "Cho phép",
+        "askChief": "Hỏi Chief of Staff",
+        "openInRerun": "Mở trong Rerun"
     }
 }
