@@ -18,6 +18,7 @@
         "language": "Sprache",
         "notifications": "Benachrichtigungen",
         "pushOff": "Push aus",
+        "storage": "Speicher",
         "support": "Support",
         "contactSupport": "Support kontaktieren",
         "privacy": "Datenschutzerklärung",
@@ -140,6 +141,74 @@
             "failed": "Nicht gesendet: {reason}",
             "signedOut": "Öffne {brand}, um dich erneut anzumelden.",
             "fallbackAgent": "Dein Coworker"
+        }
+    },
+    "storage": {
+        "title": "Speicher",
+        "of": "von {total}",
+        "free": "{percent} · {free} frei",
+        "measured": "Gemessen {ago}",
+        "measuring": "Festplatte wird gemessen…",
+        "tabs": {
+            "overview": "Übersicht",
+            "files": "Größte Dateien"
+        },
+        "freeNow": "{size} jetzt freigeben",
+        "overview": "Was die Festplatte füllt",
+        "kinds": {
+            "coworker": "Coworker",
+            "shared": "Geteilte Dateien",
+            "brain": "Brain",
+            "uploads": "Chat-Uploads",
+            "caches": "Caches",
+            "logs": "Logs",
+            "system": "System"
+        },
+        "hints": {
+            "coworker": "Ihre Dateien, Datenbanken, Gedächtnis und Skills",
+            "shared": "Der geteilte Ordner und die Datenbank",
+            "brain": "Firmenseiten und geteilte Skills",
+            "uploads": "In den Chats gesendete Dateien",
+            "caches": "Installations-Downloads, bei Bedarf neu geladen",
+            "logs": "Was die Engine und die Befehle geschrieben haben",
+            "system": "Für den Betrieb der Maschine nötig"
+        },
+        "parts": {
+            "files": "Dateien",
+            "database": "Datenbank",
+            "memory": "Gedächtnis",
+            "skills": "Skills",
+            "browser": "Browser"
+        },
+        "otherCoworkers": "Andere Coworker",
+        "grew": "+{size} diese Woche",
+        "empty": "Hier ist nichts Großes",
+        "clear": "Leeren",
+        "delete": "Löschen",
+        "cancel": "Abbrechen",
+        "confirm": {
+            "deleteTitle": "{name} löschen?",
+            "deleteBody": "Das gibt {size} frei. Das lässt sich nicht rückgängig machen.",
+            "deleteFolderBody": "Der Ordner und sein ganzer Inhalt werden gelöscht, {size} werden frei. Das lässt sich nicht rückgängig machen.",
+            "clearTitle": "{name} leeren?",
+            "clearBody": "Das gibt {size} frei. Die Coworker laden bei ihrer nächsten Installation neu herunter, was sie brauchen.",
+            "clearLogsBody": "Das gibt {size} frei. Die Logs der letzten Stunden bleiben."
+        },
+        "freeAdminOnly": "Nur ein Admin des Workspace kann Speicher freigeben.",
+        "freeFailed": "Speicher konnte nicht freigegeben werden. Versuch es gleich noch einmal.",
+        "error": {
+            "noEngine": {
+                "title": "Noch keine Maschine",
+                "description": "Der Speicher erscheint, sobald die Maschine des Workspace ihren ersten Coworker ausführt."
+            },
+            "unreachable": {
+                "title": "Speicher ist gerade nicht verfügbar",
+                "description": "Die Maschine des Workspace hat nicht geantwortet. Versuch es gleich noch einmal."
+            },
+            "outdated": {
+                "title": "Speicher braucht eine neuere Maschine",
+                "description": "Die Maschine des Workspace läuft mit einer älteren Version. Der Speicher erscheint nach dem Update."
+            }
         }
     }
 }

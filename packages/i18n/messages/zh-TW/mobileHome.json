@@ -168,7 +168,8 @@
             "title": "你的機器磁碟已使用 {percent}"
         },
         "disk": {
-            "body": "已使用 {used} GB，共 {total} GB。刪除同事不再需要的檔案。"
+            "body": "已使用 {used} GB，共 {total} GB。刪除同事不再需要的檔案。",
+            "open": "開啟磁碟佔用詳情"
         }
     },
     "machineRecap": {

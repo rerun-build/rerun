@@ -18,6 +18,7 @@
         "language": "Language",
         "notifications": "Notifications",
         "pushOff": "Push off",
+        "storage": "Storage",
         "support": "Support",
         "contactSupport": "Contact support",
         "privacy": "Privacy Policy",
@@ -158,6 +159,76 @@
         "notifications.receipts.approve": "Notification shown after the person approved from the lock screen. {agent} is the coworker name.",
         "notifications.receipts.failed": "{reason} is the reason the hub gave, already translated.",
         "preferences.linksBrowser": "Option of the \"Open links in\" setting: links open in the phone's own web browser (Safari, Chrome).",
-        "preferences.linksRerun": "Option of the \"Open links in\" setting: links open inside the app. Keep {brand}: it becomes the product name."
+        "preferences.linksRerun": "Option of the \"Open links in\" setting: links open inside the app. Keep {brand}: it becomes the product name.",
+        "storage.grew": "Under a size: how much it grew over the last 7 days. {size} is already formatted, such as \"1.2 GB\".",
+        "storage.otherCoworkers": "One line for the coworkers of the Boxes the person cannot see: their names stay hidden."
+    },
+    "storage": {
+        "title": "Storage",
+        "of": "of {total}",
+        "free": "{percent} · {free} free",
+        "measured": "Measured {ago}",
+        "measuring": "Measuring the disk…",
+        "tabs": {
+            "overview": "Overview",
+            "files": "Largest files"
+        },
+        "freeNow": "Free {size} now",
+        "overview": "What fills the disk",
+        "kinds": {
+            "coworker": "Coworkers",
+            "shared": "Shared files",
+            "brain": "Brain",
+            "uploads": "Chat uploads",
+            "caches": "Caches",
+            "logs": "Logs",
+            "system": "System"
+        },
+        "hints": {
+            "coworker": "Their files, databases, memory and skills",
+            "shared": "The shared folder and database",
+            "brain": "Company pages and shared skills",
+            "uploads": "Files sent in the chats",
+            "caches": "Install downloads, fetched again when needed",
+            "logs": "What the engine and the commands wrote",
+            "system": "Needed to run the machine"
+        },
+        "parts": {
+            "files": "Files",
+            "database": "Database",
+            "memory": "Memory",
+            "skills": "Skills",
+            "browser": "Browser"
+        },
+        "otherCoworkers": "Other coworkers",
+        "grew": "+{size} this week",
+        "empty": "Nothing large here",
+        "clear": "Clear",
+        "delete": "Delete",
+        "cancel": "Cancel",
+        "confirm": {
+            "deleteTitle": "Delete {name}?",
+            "deleteBody": "This frees {size}. It cannot be undone.",
+            "deleteFolderBody": "The folder and everything in it go, freeing {size}. It cannot be undone.",
+            "clearTitle": "Clear {name}?",
+            "clearBody": "This frees {size}. Coworkers download what they need again on their next install.",
+            "clearLogsBody": "This frees {size}. The logs of the last hours stay."
+        },
+        "freeAdminOnly": "Only an admin of the workspace can free space.",
+        "freeFailed": "Could not free this space. Try again in a moment.",
+        "error": {
+            "noEngine": {
+                "title": "No machine yet",
+                "description": "Storage shows up once the workspace's machine runs its first coworker."
+            },
+            "unreachable": {
+                "title": "Storage is not available right now",
+                "description": "The workspace's machine did not answer. Try again in a moment."
+            },
+            "outdated": {
+                "title": "Storage needs a newer machine",
+                "description": "The workspace's machine runs an older version. Storage shows up once it is updated."
+            }
+        }
     }
 }

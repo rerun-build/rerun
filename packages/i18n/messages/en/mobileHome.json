@@ -197,7 +197,8 @@
             "title": "Your machine’s disk is {percent} full"
         },
         "disk": {
-            "body": "{used} of {total} GB used. Delete the files the coworkers no longer need."
+            "body": "{used} of {total} GB used. Delete the files the coworkers no longer need.",
+            "open": "Opens what fills the disk"
         }
     },
     "machineRecap": {

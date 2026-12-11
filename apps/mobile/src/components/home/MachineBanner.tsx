@@ -1,7 +1,7 @@
 import type { MachineHealthView, MachineSaturationRecap } from '@rerun/contracts'
 import { formatDuration, formatNumber } from '@rerun/i18n/format'
 import * as SecureStore from 'expo-secure-store'
-import { useFocusEffect } from 'expo-router'
+import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useRef, useState } from 'react'
 import { Pressable, View } from 'react-native'
 import { useLocale, useTranslations } from 'use-intl'
@@ -117,12 +117,26 @@ export function MachineBannerView({ alert }: { alert: Alert }) {
               ? t('memory.body', { limit: number(alert.memoryLimitGb) })
               : t(`${alert.kind}.body`)
 
-    return (
-        <View accessibilityRole="alert" style={{ gap: spacing.xs, marginHorizontal: spacing.lg, marginBottom: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, ...frame }}>
+    const style = { gap: spacing.xs, marginHorizontal: spacing.lg, marginBottom: spacing.md, padding: spacing.lg, borderRadius: radius.lg, borderCurve: 'continuous', borderWidth: 1, ...frame } as const
+    const text = (
+        <>
             <AppText variant="headline">{title}</AppText>
             <AppText variant="callout" tone="muted">
                 {body}
             </AppText>
+        </>
+    )
+    // A disk filling up opens what fills it.
+    if (alert.kind === 'disk')
+        return (
+            <Pressable testID="machine-disk-banner" accessibilityRole="button" accessibilityHint={t('disk.open')} onPress={() => router.push('/settings/storage')} style={({ pressed }) => [style, { flexDirection: 'row', alignItems: 'center', gap: spacing.md, opacity: pressed ? 0.7 : 1 }]}>
+                <View style={{ flex: 1, gap: spacing.xs }}>{text}</View>
+                <Icon name="chevron-right" size={13} color={theme.mutedForeground} />
+            </Pressable>
+        )
+    return (
+        <View accessibilityRole="alert" style={style}>
+            {text}
         </View>
     )
 }

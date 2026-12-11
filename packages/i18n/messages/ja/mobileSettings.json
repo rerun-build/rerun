@@ -18,6 +18,7 @@
         "language": "言語",
         "notifications": "通知",
         "pushOff": "プッシュオフ",
+        "storage": "ストレージ",
         "support": "サポート",
         "contactSupport": "サポートに連絡",
         "privacy": "プライバシーポリシー",
@@ -140,6 +141,74 @@
             "failed": "送信できませんでした：{reason}",
             "signedOut": "{brand}を開いて再度サインインしてください。",
             "fallbackAgent": "あなたのコワーカー"
+        }
+    },
+    "storage": {
+        "title": "ストレージ",
+        "of": "{total}中",
+        "free": "{percent} · 空き{free}",
+        "measured": "{ago}に測定",
+        "measuring": "ディスクを測定中…",
+        "tabs": {
+            "overview": "概要",
+            "files": "大きいファイル"
+        },
+        "freeNow": "今すぐ{size}を解放",
+        "overview": "ディスクの使用内容",
+        "kinds": {
+            "coworker": "コワーカー",
+            "shared": "共有ファイル",
+            "brain": "Brain",
+            "uploads": "チャットのアップロード",
+            "caches": "キャッシュ",
+            "logs": "ログ",
+            "system": "システム"
+        },
+        "hints": {
+            "coworker": "ファイル、データベース、メモリ、スキル",
+            "shared": "共有フォルダーとデータベース",
+            "brain": "会社のページと共有スキル",
+            "uploads": "チャットで送信されたファイル",
+            "caches": "インストール時のダウンロード。必要に応じて再取得されます",
+            "logs": "エンジンとコマンドが書き出した内容",
+            "system": "マシンの動作に必要です"
+        },
+        "parts": {
+            "files": "ファイル",
+            "database": "データベース",
+            "memory": "メモリ",
+            "skills": "スキル",
+            "browser": "ブラウザー"
+        },
+        "otherCoworkers": "他のコワーカー",
+        "grew": "今週+{size}",
+        "empty": "大きなものはありません",
+        "clear": "クリア",
+        "delete": "削除",
+        "cancel": "キャンセル",
+        "confirm": {
+            "deleteTitle": "{name}を削除しますか？",
+            "deleteBody": "{size}が解放されます。元に戻せません。",
+            "deleteFolderBody": "フォルダーとその中身がすべて削除され、{size}が解放されます。元に戻せません。",
+            "clearTitle": "{name}をクリアしますか？",
+            "clearBody": "{size}が解放されます。コワーカーは次回のインストール時に必要なものを再ダウンロードします。",
+            "clearLogsBody": "{size}が解放されます。直近数時間のログは残ります。"
+        },
+        "freeAdminOnly": "空き容量を確保できるのはワークスペースの管理者のみです。",
+        "freeFailed": "この容量を解放できませんでした。しばらくしてからもう一度お試しください。",
+        "error": {
+            "noEngine": {
+                "title": "マシンがまだありません",
+                "description": "ワークスペースのマシンが最初のコワーカーを実行すると、ストレージが表示されます。"
+            },
+            "unreachable": {
+                "title": "現在ストレージを表示できません",
+                "description": "ワークスペースのマシンが応答しませんでした。しばらくしてからもう一度お試しください。"
+            },
+            "outdated": {
+                "title": "ストレージには新しいマシンが必要です",
+                "description": "ワークスペースのマシンは古いバージョンで動作しています。更新されるとストレージが表示されます。"
+            }
         }
     }
 }

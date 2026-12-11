@@ -18,6 +18,7 @@
         "language": "Dil",
         "notifications": "Bildirimler",
         "pushOff": "Bildirim kapalı",
+        "storage": "Depolama",
         "support": "Destek",
         "contactSupport": "Destekle iletişime geçin",
         "privacy": "Gizlilik Politikası",
@@ -140,6 +141,74 @@
             "failed": "Gönderilmedi: {reason}",
             "signedOut": "Yeniden oturum açmak için {brand}’u açın.",
             "fallbackAgent": "Coworker’ınız"
+        }
+    },
+    "storage": {
+        "title": "Depolama",
+        "of": "toplam {total}",
+        "free": "{percent} · {free} boş",
+        "measured": "{ago} ölçüldü",
+        "measuring": "Disk ölçülüyor…",
+        "tabs": {
+            "overview": "Genel bakış",
+            "files": "En büyük dosyalar"
+        },
+        "freeNow": "Şimdi {size} yer aç",
+        "overview": "Diski neler dolduruyor",
+        "kinds": {
+            "coworker": "Coworker'lar",
+            "shared": "Paylaşılan dosyalar",
+            "brain": "Brain",
+            "uploads": "Sohbet dosyaları",
+            "caches": "Önbellekler",
+            "logs": "Kayıtlar",
+            "system": "Sistem"
+        },
+        "hints": {
+            "coworker": "Dosyaları, veritabanları, bellekleri ve skill'leri",
+            "shared": "Paylaşılan klasör ve veritabanı",
+            "brain": "Şirket sayfaları ve paylaşılan skill'ler",
+            "uploads": "Sohbetlerde gönderilen dosyalar",
+            "caches": "Kurulum indirmeleri, gerektiğinde yeniden alınır",
+            "logs": "Altyapının ve komutların yazdıkları",
+            "system": "Makinenin çalışması için gerekli"
+        },
+        "parts": {
+            "files": "Dosyalar",
+            "database": "Veritabanı",
+            "memory": "Bellek",
+            "skills": "Skill'ler",
+            "browser": "Tarayıcı"
+        },
+        "otherCoworkers": "Diğer coworker'lar",
+        "grew": "Bu hafta +{size}",
+        "empty": "Burada büyük bir şey yok",
+        "clear": "Temizle",
+        "delete": "Sil",
+        "cancel": "İptal",
+        "confirm": {
+            "deleteTitle": "{name} silinsin mi?",
+            "deleteBody": "Bu işlem {size} yer açar. Geri alınamaz.",
+            "deleteFolderBody": "Klasör ve içindeki her şey silinir, {size} yer açılır. Geri alınamaz.",
+            "clearTitle": "{name} temizlensin mi?",
+            "clearBody": "Bu işlem {size} yer açar. Coworker'lar ihtiyaç duyduklarını bir sonraki kurulumda yeniden indirir.",
+            "clearLogsBody": "Bu işlem {size} yer açar. Son saatlerin kayıtları kalır."
+        },
+        "freeAdminOnly": "Yalnızca çalışma alanının bir yöneticisi yer açabilir.",
+        "freeFailed": "Bu alan boşaltılamadı. Birazdan tekrar deneyin.",
+        "error": {
+            "noEngine": {
+                "title": "Henüz makine yok",
+                "description": "Depolama, çalışma alanının makinesi ilk coworker'ını çalıştırınca görünür."
+            },
+            "unreachable": {
+                "title": "Depolama şu anda kullanılamıyor",
+                "description": "Çalışma alanının makinesi yanıt vermedi. Birazdan tekrar deneyin."
+            },
+            "outdated": {
+                "title": "Depolama için daha yeni bir makine gerekiyor",
+                "description": "Çalışma alanının makinesi eski bir sürüm çalıştırıyor. Güncellenince depolama görünür."
+            }
         }
     }
 }

@@ -133,6 +133,8 @@ export function PreferencesSheet() {
 
             <Section>
                 <SettingsRow testID="row-notifications" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />
+                <Separator />
+                <SettingsRow testID="row-storage" label={t('storage')} accessory="chevron" onPress={() => router.push('/settings/storage')} />
             </Section>
 
             {supportRows.length > 0 && (

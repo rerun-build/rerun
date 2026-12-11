@@ -168,7 +168,8 @@
             "title": "Ổ đĩa máy của bạn đã đầy {percent}"
         },
         "disk": {
-            "body": "Đã dùng {used} trên {total} GB. Hãy xóa các tệp mà coworker không cần nữa."
+            "body": "Đã dùng {used} trên {total} GB. Hãy xóa các tệp mà coworker không cần nữa.",
+            "open": "Mở danh sách những gì đang chiếm ổ đĩa"
         }
     },
     "machineRecap": {

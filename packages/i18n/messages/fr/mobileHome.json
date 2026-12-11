@@ -168,7 +168,8 @@
             "title": "Le disque de votre machine est plein à {percent}"
         },
         "disk": {
-            "body": "{used} Go utilisés sur {total}. Supprimez les fichiers dont les coworkers n’ont plus besoin."
+            "body": "{used} Go utilisés sur {total}. Supprimez les fichiers dont les coworkers n’ont plus besoin.",
+            "open": "Ouvre ce qui remplit le disque"
         }
     },
     "machineRecap": {

@@ -168,7 +168,8 @@
             "title": "Die Festplatte deiner Maschine ist zu {percent} voll"
         },
         "disk": {
-            "body": "{used} von {total} GB belegt. Lösche die Dateien, die die Coworker nicht mehr brauchen."
+            "body": "{used} von {total} GB belegt. Lösche die Dateien, die die Coworker nicht mehr brauchen.",
+            "open": "Öffnet, was die Festplatte füllt"
         }
     },
     "machineRecap": {

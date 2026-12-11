@@ -168,7 +168,8 @@
             "title": "El disco de tu máquina está al {percent}"
         },
         "disk": {
-            "body": "{used} de {total} GB usados. Borra los archivos que los coworkers ya no necesitan."
+            "body": "{used} de {total} GB usados. Borra los archivos que los coworkers ya no necesitan.",
+            "open": "Abre lo que llena el disco"
         }
     },
     "machineRecap": {

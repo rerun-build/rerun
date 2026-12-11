@@ -168,7 +168,8 @@
             "title": "머신 디스크 사용량이 {percent}에 도달했어요"
         },
         "disk": {
-            "body": "전체 {total}GB 중 {used}GB 사용 중. 동료가 더 이상 필요로 하지 않는 파일을 삭제하세요."
+            "body": "전체 {total}GB 중 {used}GB 사용 중. 동료가 더 이상 필요로 하지 않는 파일을 삭제하세요.",
+            "open": "디스크를 채운 항목을 열어요"
         }
     },
     "machineRecap": {

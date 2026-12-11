@@ -18,6 +18,7 @@
         "language": "Ngôn ngữ",
         "notifications": "Thông báo",
         "pushOff": "Push đang tắt",
+        "storage": "Lưu trữ",
         "support": "Hỗ trợ",
         "contactSupport": "Liên hệ hỗ trợ",
         "privacy": "Chính sách quyền riêng tư",
@@ -140,6 +141,74 @@
             "failed": "Chưa gửi được: {reason}",
             "signedOut": "Mở {brand} để đăng nhập lại.",
             "fallbackAgent": "Coworker của bạn"
+        }
+    },
+    "storage": {
+        "title": "Lưu trữ",
+        "of": "trên {total}",
+        "free": "{percent} · còn trống {free}",
+        "measured": "Đo {ago}",
+        "measuring": "Đang đo ổ đĩa…",
+        "tabs": {
+            "overview": "Tổng quan",
+            "files": "Tệp lớn nhất"
+        },
+        "freeNow": "Giải phóng {size} ngay",
+        "overview": "Những gì đang chiếm ổ đĩa",
+        "kinds": {
+            "coworker": "Coworker",
+            "shared": "Tệp dùng chung",
+            "brain": "Brain",
+            "uploads": "Tệp gửi trong chat",
+            "caches": "Bộ nhớ đệm",
+            "logs": "Nhật ký",
+            "system": "Hệ thống"
+        },
+        "hints": {
+            "coworker": "Tệp, cơ sở dữ liệu, bộ nhớ và skill của họ",
+            "shared": "Thư mục và cơ sở dữ liệu dùng chung",
+            "brain": "Trang công ty và skill dùng chung",
+            "uploads": "Tệp được gửi trong các cuộc chat",
+            "caches": "Tệp tải về khi cài đặt, sẽ tải lại khi cần",
+            "logs": "Những gì engine và các lệnh đã ghi",
+            "system": "Cần thiết để máy hoạt động"
+        },
+        "parts": {
+            "files": "Tệp",
+            "database": "Cơ sở dữ liệu",
+            "memory": "Bộ nhớ",
+            "skills": "Skill",
+            "browser": "Trình duyệt"
+        },
+        "otherCoworkers": "Coworker khác",
+        "grew": "+{size} trong tuần này",
+        "empty": "Không có gì lớn ở đây",
+        "clear": "Dọn",
+        "delete": "Xóa",
+        "cancel": "Hủy",
+        "confirm": {
+            "deleteTitle": "Xóa {name}?",
+            "deleteBody": "Thao tác này giải phóng {size}. Không thể hoàn tác.",
+            "deleteFolderBody": "Thư mục và mọi thứ bên trong sẽ bị xóa, giải phóng {size}. Không thể hoàn tác.",
+            "clearTitle": "Dọn {name}?",
+            "clearBody": "Thao tác này giải phóng {size}. Coworker sẽ tải lại những gì cần trong lần cài đặt tiếp theo.",
+            "clearLogsBody": "Thao tác này giải phóng {size}. Nhật ký của vài giờ gần nhất vẫn được giữ."
+        },
+        "freeAdminOnly": "Chỉ quản trị viên của workspace mới có thể giải phóng dung lượng.",
+        "freeFailed": "Không thể giải phóng dung lượng này. Hãy thử lại sau giây lát.",
+        "error": {
+            "noEngine": {
+                "title": "Chưa có máy",
+                "description": "Mục lưu trữ sẽ hiện khi máy của workspace chạy coworker đầu tiên."
+            },
+            "unreachable": {
+                "title": "Hiện chưa xem được mục lưu trữ",
+                "description": "Máy của workspace không phản hồi. Hãy thử lại sau giây lát."
+            },
+            "outdated": {
+                "title": "Mục lưu trữ cần máy phiên bản mới hơn",
+                "description": "Máy của workspace đang chạy phiên bản cũ. Mục lưu trữ sẽ hiện sau khi máy được cập nhật."
+            }
         }
     }
 }

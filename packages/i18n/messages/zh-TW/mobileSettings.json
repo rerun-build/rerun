@@ -18,6 +18,7 @@
         "language": "語言",
         "notifications": "通知",
         "pushOff": "推播已關閉",
+        "storage": "儲存空間",
         "support": "支援",
         "contactSupport": "聯絡支援團隊",
         "privacy": "隱私權政策",
@@ -140,6 +141,74 @@
             "failed": "未傳送：{reason}",
             "signedOut": "請開啟 {brand} 重新登入。",
             "fallbackAgent": "您的同事"
+        }
+    },
+    "storage": {
+        "title": "儲存空間",
+        "of": "共 {total}",
+        "free": "{percent} · 可用 {free}",
+        "measured": "測量於 {ago}",
+        "measuring": "正在測量磁碟…",
+        "tabs": {
+            "overview": "總覽",
+            "files": "最大的檔案"
+        },
+        "freeNow": "立即釋放 {size}",
+        "overview": "磁碟被什麼佔用",
+        "kinds": {
+            "coworker": "同事",
+            "shared": "共用檔案",
+            "brain": "Brain",
+            "uploads": "聊天上傳",
+            "caches": "快取",
+            "logs": "記錄",
+            "system": "系統"
+        },
+        "hints": {
+            "coworker": "他們的檔案、資料庫、記憶和技能",
+            "shared": "共用資料夾和資料庫",
+            "brain": "公司頁面和共用技能",
+            "uploads": "在聊天中傳送的檔案",
+            "caches": "安裝時下載的內容，需要時會重新取得",
+            "logs": "引擎和指令寫入的內容",
+            "system": "執行機器所需"
+        },
+        "parts": {
+            "files": "檔案",
+            "database": "資料庫",
+            "memory": "記憶",
+            "skills": "技能",
+            "browser": "瀏覽器"
+        },
+        "otherCoworkers": "其他同事",
+        "grew": "本週 +{size}",
+        "empty": "這裡沒有大型檔案",
+        "clear": "清除",
+        "delete": "刪除",
+        "cancel": "取消",
+        "confirm": {
+            "deleteTitle": "刪除 {name}？",
+            "deleteBody": "這會釋放 {size}。此操作無法復原。",
+            "deleteFolderBody": "資料夾及其中所有內容都會刪除，釋放 {size}。此操作無法復原。",
+            "clearTitle": "清除 {name}？",
+            "clearBody": "這會釋放 {size}。同事下次安裝時會重新下載所需內容。",
+            "clearLogsBody": "這會釋放 {size}。最近幾小時的記錄會保留。"
+        },
+        "freeAdminOnly": "只有工作區管理員可以釋放空間。",
+        "freeFailed": "無法釋放這些空間。請稍後再試。",
+        "error": {
+            "noEngine": {
+                "title": "還沒有機器",
+                "description": "工作區的機器執行第一位同事後，這裡就會顯示儲存空間。"
+            },
+            "unreachable": {
+                "title": "儲存空間目前無法使用",
+                "description": "工作區的機器沒有回應。請稍後再試。"
+            },
+            "outdated": {
+                "title": "儲存空間需要較新的機器",
+                "description": "工作區的機器執行的是舊版本。更新後就會顯示儲存空間。"
+            }
         }
     }
 }

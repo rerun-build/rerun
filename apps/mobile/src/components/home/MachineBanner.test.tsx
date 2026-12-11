@@ -1,4 +1,5 @@
 import { fireEvent, render, screen } from '@testing-library/react-native'
+import { router } from 'expo-router'
 
 import { MachineBannerView, MachineRecapView } from '@/components/home/MachineBanner'
 
@@ -13,6 +14,12 @@ describe('MachineBannerView', () => {
         expect(screen.getByText('Your machine’s disk is 82% full')).toBeTruthy()
         expect(screen.getByText('17 of 20 GB used. Delete the files the coworkers no longer need.')).toBeTruthy()
         expect(screen.queryByText(/storage|larger|\$/i)).toBeNull()
+    })
+
+    it('opens what fills the disk when tapped', async () => {
+        await render(<MachineBannerView alert={alert} />)
+        await fireEvent.press(screen.getByTestId('machine-disk-banner'))
+        expect(router.push).toHaveBeenCalledWith('/settings/storage')
     })
 
     it('names a full memory with what the coworkers share, and a saturated machine', async () => {

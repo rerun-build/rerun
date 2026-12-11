@@ -168,7 +168,8 @@
             "title": "De schijf van je machine is voor {percent} vol"
         },
         "disk": {
-            "body": "{used} van {total} GB gebruikt. Verwijder de bestanden die de coworkers niet meer nodig hebben."
+            "body": "{used} van {total} GB gebruikt. Verwijder de bestanden die de coworkers niet meer nodig hebben.",
+            "open": "Opent wat de schijf vult"
         }
     },
     "machineRecap": {

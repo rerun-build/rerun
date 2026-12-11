@@ -168,7 +168,8 @@
             "title": "Makinenizin diski {percent} dolu"
         },
         "disk": {
-            "body": "{total} GB’ın {used} GB’ı kullanılıyor. Coworker'ların artık ihtiyaç duymadığı dosyaları silin."
+            "body": "{total} GB’ın {used} GB’ı kullanılıyor. Coworker'ların artık ihtiyaç duymadığı dosyaları silin.",
+            "open": "Diski neyin doldurduğunu gösterir"
         }
     },
     "machineRecap": {

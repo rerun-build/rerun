@@ -168,7 +168,8 @@
             "title": "O disco da sua máquina está {percent} cheio"
         },
         "disk": {
-            "body": "{used} de {total} GB usados. Apague os arquivos de que os coworkers não precisam mais."
+            "body": "{used} de {total} GB usados. Apague os arquivos de que os coworkers não precisam mais.",
+            "open": "Abre o que enche o disco"
         }
     },
     "machineRecap": {

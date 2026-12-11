@@ -1,6 +1,6 @@
 import { taskKey, type RoutineView } from '@rerun/contracts'
-import { router, useFocusEffect, useLocalSearchParams, useNavigation } from 'expo-router'
-import { useCallback, useState, type ReactNode } from 'react'
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router'
+import { useCallback, useState } from 'react'
 import { Linking } from 'react-native'
 import { useTranslations } from 'use-intl'
 
@@ -9,21 +9,11 @@ import { useAuth } from '@/auth/AuthProvider'
 import { CoworkerPage } from '@/components/coworker/CoworkerPage'
 import { CoworkerNotifications } from '@/components/notifications/CoworkerNotifications'
 import { NotificationCenter } from '@/components/notifications/NotificationCenter'
-import { SheetFrame } from '@/components/providers/bits'
+import { SettingsSheet } from '@/components/settings/SettingsSheet'
 import { loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
 import { useNotificationPrefs } from '@/data/useNotificationPrefs'
 import { useWorkspaceAgents } from '@/data/useWorkspaceAgents'
 import { usePushPermission } from '@/notifications/usePushPermission'
-
-// Opened straight from the inbox, the page is the first of its sheet: its button closes it.
-function SettingsSheet({ title, children }: { title: string; children: ReactNode }) {
-    const first = (useNavigation().getState()?.index ?? 0) === 0
-    return (
-        <SheetFrame title={title} onBack={first ? undefined : router.back} onClose={first ? router.back : undefined}>
-            {children}
-        </SheetFrame>
-    )
-}
 
 export function NotificationCenterScreen() {
     const { prefs, failed, update } = useNotificationPrefs()

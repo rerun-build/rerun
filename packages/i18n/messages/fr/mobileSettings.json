@@ -18,6 +18,7 @@
         "language": "Langue",
         "notifications": "Notifications",
         "pushOff": "Push désactivé",
+        "storage": "Stockage",
         "support": "Assistance",
         "contactSupport": "Contacter le support",
         "privacy": "Politique de confidentialité",
@@ -140,6 +141,74 @@
             "failed": "Non envoyé : {reason}",
             "signedOut": "Ouvrez {brand} pour vous reconnecter.",
             "fallbackAgent": "Votre coworker"
+        }
+    },
+    "storage": {
+        "title": "Stockage",
+        "of": "sur {total}",
+        "free": "{percent} · {free} libres",
+        "measured": "Mesuré {ago}",
+        "measuring": "Mesure du disque…",
+        "tabs": {
+            "overview": "Vue d’ensemble",
+            "files": "Plus gros fichiers"
+        },
+        "freeNow": "Libérer {size} maintenant",
+        "overview": "Ce qui remplit le disque",
+        "kinds": {
+            "coworker": "Coworkers",
+            "shared": "Fichiers partagés",
+            "brain": "Brain",
+            "uploads": "Fichiers du chat",
+            "caches": "Caches",
+            "logs": "Journaux",
+            "system": "Système"
+        },
+        "hints": {
+            "coworker": "Leurs fichiers, bases de données, mémoire et skills",
+            "shared": "Le dossier et la base de données partagés",
+            "brain": "Pages de l’entreprise et skills partagés",
+            "uploads": "Fichiers envoyés dans les chats",
+            "caches": "Téléchargements d’installation, récupérés au besoin",
+            "logs": "Ce qu’ont écrit l’engine et les commandes",
+            "system": "Nécessaire au fonctionnement de la machine"
+        },
+        "parts": {
+            "files": "Fichiers",
+            "database": "Base de données",
+            "memory": "Mémoire",
+            "skills": "Skills",
+            "browser": "Navigateur"
+        },
+        "otherCoworkers": "Autres coworkers",
+        "grew": "+{size} cette semaine",
+        "empty": "Rien de volumineux ici",
+        "clear": "Vider",
+        "delete": "Supprimer",
+        "cancel": "Annuler",
+        "confirm": {
+            "deleteTitle": "Supprimer {name} ?",
+            "deleteBody": "Cela libère {size}. Cette action est irréversible.",
+            "deleteFolderBody": "Le dossier et tout son contenu partent, ce qui libère {size}. Action irréversible.",
+            "clearTitle": "Vider {name} ?",
+            "clearBody": "Cela libère {size}. Les coworkers retéléchargeront ce dont ils ont besoin à leur prochaine installation.",
+            "clearLogsBody": "Cela libère {size}. Les journaux des dernières heures restent."
+        },
+        "freeAdminOnly": "Seul un admin du workspace peut libérer de l’espace.",
+        "freeFailed": "Impossible de libérer cet espace. Réessayez dans un instant.",
+        "error": {
+            "noEngine": {
+                "title": "Pas encore de machine",
+                "description": "Le stockage s’affiche dès que la machine du workspace lance son premier coworker."
+            },
+            "unreachable": {
+                "title": "Le stockage n’est pas disponible pour le moment",
+                "description": "La machine du workspace n’a pas répondu. Réessayez dans un instant."
+            },
+            "outdated": {
+                "title": "Le stockage demande une machine plus récente",
+                "description": "La machine du workspace utilise une ancienne version. Le stockage s’affiche une fois qu’elle est à jour."
+            }
         }
     }
 }

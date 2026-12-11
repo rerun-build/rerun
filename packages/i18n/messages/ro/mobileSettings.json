@@ -18,6 +18,7 @@
         "language": "Limbă",
         "notifications": "Notificări",
         "pushOff": "Push dezactivat",
+        "storage": "Stocare",
         "support": "Asistență",
         "contactSupport": "Contactați asistența",
         "privacy": "Politica de confidențialitate",
@@ -140,6 +141,74 @@
             "failed": "Netrimis: {reason}",
             "signedOut": "Deschideți {brand} ca să vă reconectați.",
             "fallbackAgent": "Coworkerul dumneavoastră"
+        }
+    },
+    "storage": {
+        "title": "Stocare",
+        "of": "din {total}",
+        "free": "{percent} · {free} liberi",
+        "measured": "Măsurat {ago}",
+        "measuring": "Se măsoară discul…",
+        "tabs": {
+            "overview": "Prezentare",
+            "files": "Cele mai mari fișiere"
+        },
+        "freeNow": "Eliberați {size} acum",
+        "overview": "Ce umple discul",
+        "kinds": {
+            "coworker": "Coworkeri",
+            "shared": "Fișiere partajate",
+            "brain": "Brain",
+            "uploads": "Încărcări din chat",
+            "caches": "Cache",
+            "logs": "Jurnale",
+            "system": "Sistem"
+        },
+        "hints": {
+            "coworker": "Fișierele, bazele de date, memoria și skill-urile lor",
+            "shared": "Folderul și baza de date partajate",
+            "brain": "Paginile companiei și skill-urile partajate",
+            "uploads": "Fișiere trimise în chaturi",
+            "caches": "Descărcări de instalare, preluate din nou la nevoie",
+            "logs": "Ce au scris engine-ul și comenzile",
+            "system": "Necesar pentru funcționarea mașinii"
+        },
+        "parts": {
+            "files": "Fișiere",
+            "database": "Bază de date",
+            "memory": "Memorie",
+            "skills": "Skill-uri",
+            "browser": "Browser"
+        },
+        "otherCoworkers": "Alți coworkeri",
+        "grew": "+{size} săptămâna aceasta",
+        "empty": "Nimic mare aici",
+        "clear": "Goliți",
+        "delete": "Ștergeți",
+        "cancel": "Anulați",
+        "confirm": {
+            "deleteTitle": "Ștergeți {name}?",
+            "deleteBody": "Se eliberează {size}. Acțiunea nu poate fi anulată.",
+            "deleteFolderBody": "Folderul și tot conținutul său dispar, eliberând {size}. Acțiunea nu poate fi anulată.",
+            "clearTitle": "Goliți {name}?",
+            "clearBody": "Se eliberează {size}. Coworkerii descarcă din nou ce le trebuie la următoarea instalare.",
+            "clearLogsBody": "Se eliberează {size}. Jurnalele din ultimele ore rămân."
+        },
+        "freeAdminOnly": "Doar un administrator al spațiului de lucru poate elibera spațiu.",
+        "freeFailed": "Spațiul nu a putut fi eliberat. Încercați din nou peste câteva momente.",
+        "error": {
+            "noEngine": {
+                "title": "Încă nicio mașină",
+                "description": "Stocarea apare după ce mașina spațiului de lucru rulează primul coworker."
+            },
+            "unreachable": {
+                "title": "Stocarea nu este disponibilă acum",
+                "description": "Mașina spațiului de lucru nu a răspuns. Încercați din nou peste câteva momente."
+            },
+            "outdated": {
+                "title": "Stocarea necesită o mașină mai nouă",
+                "description": "Mașina spațiului de lucru rulează o versiune mai veche. Stocarea apare după actualizare."
+            }
         }
     }
 }

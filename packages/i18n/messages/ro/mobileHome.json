@@ -168,7 +168,8 @@
             "title": "Discul mașinii este plin în proporție de {percent}"
         },
         "disk": {
-            "body": "{used} din {total} GB folosiți. Ștergeți fișierele de care coworkerii nu mai au nevoie."
+            "body": "{used} din {total} GB folosiți. Ștergeți fișierele de care coworkerii nu mai au nevoie.",
+            "open": "Deschide ce umple discul"
         }
     },
     "machineRecap": {

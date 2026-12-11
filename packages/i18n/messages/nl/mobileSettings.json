@@ -18,6 +18,7 @@
         "language": "Taal",
         "notifications": "Meldingen",
         "pushOff": "Push uit",
+        "storage": "Opslag",
         "support": "Support",
         "contactSupport": "Contact met support",
         "privacy": "Privacybeleid",
@@ -140,6 +141,74 @@
             "failed": "Niet verstuurd: {reason}",
             "signedOut": "Open {brand} om opnieuw in te loggen.",
             "fallbackAgent": "Je coworker"
+        }
+    },
+    "storage": {
+        "title": "Opslag",
+        "of": "van {total}",
+        "free": "{percent} · {free} vrij",
+        "measured": "Gemeten {ago}",
+        "measuring": "Schijf wordt gemeten…",
+        "tabs": {
+            "overview": "Overzicht",
+            "files": "Grootste bestanden"
+        },
+        "freeNow": "Nu {size} vrijmaken",
+        "overview": "Wat de schijf vult",
+        "kinds": {
+            "coworker": "Coworkers",
+            "shared": "Gedeelde bestanden",
+            "brain": "Brain",
+            "uploads": "Chat-uploads",
+            "caches": "Caches",
+            "logs": "Logs",
+            "system": "Systeem"
+        },
+        "hints": {
+            "coworker": "Hun bestanden, databases, geheugen en skills",
+            "shared": "De gedeelde map en database",
+            "brain": "Bedrijfspagina's en gedeelde skills",
+            "uploads": "Bestanden die in de chats zijn verstuurd",
+            "caches": "Installatiedownloads, opnieuw opgehaald als dat nodig is",
+            "logs": "Wat de engine en de opdrachten schreven",
+            "system": "Nodig om de machine te laten draaien"
+        },
+        "parts": {
+            "files": "Bestanden",
+            "database": "Database",
+            "memory": "Geheugen",
+            "skills": "Skills",
+            "browser": "Browser"
+        },
+        "otherCoworkers": "Andere coworkers",
+        "grew": "+{size} deze week",
+        "empty": "Niets groots hier",
+        "clear": "Leegmaken",
+        "delete": "Verwijderen",
+        "cancel": "Annuleren",
+        "confirm": {
+            "deleteTitle": "{name} verwijderen?",
+            "deleteBody": "Dit maakt {size} vrij. Dit kan niet ongedaan worden gemaakt.",
+            "deleteFolderBody": "De map en alles erin verdwijnen, wat {size} vrijmaakt. Dit kan niet ongedaan worden gemaakt.",
+            "clearTitle": "{name} leegmaken?",
+            "clearBody": "Dit maakt {size} vrij. Coworkers downloaden wat ze nodig hebben opnieuw bij hun volgende installatie.",
+            "clearLogsBody": "Dit maakt {size} vrij. De logs van de laatste uren blijven."
+        },
+        "freeAdminOnly": "Alleen een admin van de workspace kan ruimte vrijmaken.",
+        "freeFailed": "Kon deze ruimte niet vrijmaken. Probeer het zo opnieuw.",
+        "error": {
+            "noEngine": {
+                "title": "Nog geen machine",
+                "description": "Opslag verschijnt zodra de machine van de workspace zijn eerste coworker draait."
+            },
+            "unreachable": {
+                "title": "Opslag is nu niet beschikbaar",
+                "description": "De machine van de workspace antwoordde niet. Probeer het zo opnieuw."
+            },
+            "outdated": {
+                "title": "Opslag heeft een nieuwere machine nodig",
+                "description": "De machine van de workspace draait een oudere versie. Opslag verschijnt zodra hij is bijgewerkt."
+            }
         }
     }
 }
