@@ -19,6 +19,7 @@ import { HomeBottomBar, bottomBarInset } from '@/components/home/HomeBottomBar'
 import { HomeHeader } from '@/components/home/HomeHeader'
 import { HomeSkeleton } from '@/components/home/HomeSkeleton'
 import { MachineBanner } from '@/components/home/MachineBanner'
+import { useMachineAway } from '@/data/machine-transition'
 import { RewindBanner } from '@/components/home/RewindBanner'
 import { PinnedAvatar, PinnedGrid, usePinnedCell } from '@/components/home/PinnedGrid'
 import { SectionHeader } from '@/components/home/SectionHeader'
@@ -117,9 +118,11 @@ export function HomeScreen({ sidebar = false }: { sidebar?: boolean }) {
         loadTranscriptPage(caller.workspaceId, sessionId, query => readCoworkerPage(caller, sessionId, query)).catch(() => {})
     }
 
+    const machineAway = useMachineAway()
     const togglePin = (coworker: HomeCoworker) => (pins.pinned.includes(coworker.id) ? pins.unpin(coworker.id) : pins.pin(coworker.id))
 
-    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: moodStatus(coworker) }} line={lineOf(coworker, t)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} unread={coworker.pending > 0} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
+    // The machine is away: every coworker sleeps, and its line says why.
+    const coworkerRow = (coworker: HomeCoworker) => <CoworkerRow coworker={{ id: coworker.id, kind: 'coworker', name: coworker.name, status: machineAway ? 'offline' : moodStatus(coworker) }} line={machineAway ? { text: t(`machineState.tile.${machineAway}`), tone: 'muted' } : lineOf(coworker, t)} minutesAgo={minutesSince(coworker.latest?.updatedAt)} unread={coworker.pending > 0} selected={openAgentId === coworker.id} onPress={() => open(coworker)} onPressIn={() => warmUp(coworker)} pin={{ pinned: pins.pinned.includes(coworker.id), onToggle: () => togglePin(coworker) }} />
 
     const toggle = (key: string) => setCollapsed(current => (current.includes(key) ? current.filter(entry => entry !== key) : [...current, key]))
     const headerHeight = insets.top + spacing.sm + GLASS_BUTTON_SIZE

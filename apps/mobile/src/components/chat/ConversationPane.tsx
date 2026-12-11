@@ -46,6 +46,7 @@ import { uploadAttachments, type ComposerAttachment } from './attachments'
 import { PinnedSkillProposal } from './cards/SkillProposalRow'
 import { CHAT_HEADER_HEIGHT } from './ChatHeader'
 import { Composer, type ComposerHandle } from './Composer'
+import { useChatMachineGate } from './MachineComposerNotice'
 import { EditingBanner } from './EditingBanner'
 import { ErrorCard, errorCardActions } from './ErrorCard'
 import { LimitPauseDivider } from './LimitPauseDivider'
@@ -186,6 +187,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     queueRef.current = queue
     const [draft, setDraft, keptDraft] = useConversationDraft(me?.workspace.id, coworker.id, chat.sessionId ?? (threadFeed ? 'general' : 'new'))
     const composer = useRef<ComposerHandle>(null)
+    const machine = useChatMachineGate()
     const [attachments, setAttachments] = useState<ComposerAttachment[]>([])
     const [uploading, setUploading] = useState(false)
     const [footerHeight, setFooterHeight] = useState(0)
@@ -563,6 +565,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                             </Animated.View>
                         ))}
                         {aboveComposer}
+                        {machine.notice}
                         {replies.length > 0 && !draft && !queued && <Suggestions items={replies} onPick={pickReply} />}
                         {side.current && (
                             <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
@@ -586,7 +589,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         <MentionsReadOnScreen sessionId={chat.sessionId} shown={focused && chat.history === 'ready'} />
                         {!composerReplaced && (
                             <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} />
+                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked} />
                             </Animated.View>
                         )}
                     </View>
