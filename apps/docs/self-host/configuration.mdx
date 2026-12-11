@@ -57,6 +57,8 @@ The models behind the Chief of Staff and its helpers run on `OPENROUTER_API_KEY`
 | `RERUN_CHECKIN_TRIAGE_MODEL` | `typesafe/jev-1.14` | Deciding, on a quiet day, whether the Chief of Staff [checks in](/chief-of-staff#check-ins). Without `OPENROUTER_API_KEY` the server decides by its own rules |
 | `RERUN_SCREEN_MODEL` | `typesafe/jev-1.14` | Reading what a coworker brings from outside (a web page, what a connected app returns, a message that fires a trigger) for orders planted for it, before the coworker reads it. Without `OPENROUTER_API_KEY` nothing is screened |
 | `RERUN_SCREEN_THRESHOLD` | `0.7` | How sure the screening model has to be, between 0 and 1, before a passage is withheld |
+| `RERUN_ROUTE_MODEL` | `typesafe/jev-1.14` | Picking the route of a conversation, a routine or a trigger on [Smart routing](/agents/configure#smart-routing). Without `OPENROUTER_API_KEY` nothing is routed: every run keeps its coworker's model |
+| `RERUN_ROUTE_THRESHOLD` | `0.5` | How sure the routing model has to be, between 0 and 1, before a conversation leaves its coworker's model for a route |
 | `RERUN_AGENT_IDEAS_MODEL` | `anthropic/claude-sonnet-5.5` | Suggesting coworker ideas |
 | `RERUN_STARTER_NAMING_MODEL` | `anthropic/claude-haiku-4.5` | Naming the first team |
 | `RERUN_JOB_READER_MODEL` | `google/gemini-2.5-flash-lite` | Reading a coworker's job while you type it |

@@ -49,7 +49,9 @@ Click **New** on the **Scheduled** tab, or just ask the coworker to set it up.
 </ParamField>
 
 <ParamField path="Model" type="string">
-  **Coworker default**, or a model of its own. Useful when a nightly job should run on something cheaper than your daily driver.
+  **Coworker default**, **Smart routing**, or a model of its own. Useful when a nightly job should run on something cheaper than your daily driver.
+
+  **Smart routing** reads the instruction once, when you save, and picks one of the workspace's [routes](/agents/configure#smart-routing): the field then shows it, for example **Smart routing → Routine digests (Haiku 5.5)**. Its runs start on that model, and nothing is picked again until you save it again. Pick a model to set one yourself.
 
   A routine runs at the coworker's [reasoning effort](/agents/configure#reasoning-effort) while it runs the coworker's model. A routine or a webhook trigger can also keep a level of its own, set through the [API and the MCP tools](/api/tools/schedules#upsert_schedule) (`effort`); this form does not show it yet.
 </ParamField>

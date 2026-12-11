@@ -65,6 +65,8 @@ Everything lives under `RERUN_DATA_DIR` (default `~/.rerun`, `/data` in the Dock
     <id>/.env                   the credential (chmod 600, never returned)
     <id>/.codex/                Codex state, shared by the coworkers on that connection
     default.json                the engine default connection and model
+    backups.json                where runs move once their subscription is out
+    routes.json                 Smart routing: its switch and the routes a conversation picks from
   vault/<id>/                   Vault items: item.json, .env, tokens/<server>.json
   shared/                       files every coworker can read and write (shared_* tools)
   shared-db/shared.db           SQL database every coworker shares (shared_db_* tools)

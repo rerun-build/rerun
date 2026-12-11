@@ -72,6 +72,7 @@ A coworker your plan no longer covers stays on the board as inactive in the same
 
 Click the model pill in the message box to change the model. The picker lists:
 
+- **Smart routing**, when the workspace has routes: each conversation picks its model from its first message. See [Smart routing](#smart-routing).
 - **Workspace default**, with the model it stands for. A check on the left marks it when the coworker follows it.
 - **Pinned**, the models you pinned, whatever their provider. See [Pin your models to the top](#pin-your-models-to-the-top).
 - One group per AI connection of the workspace, under its name, with what is left of its credit or of its plan beside it. A brain at the end of each row rates the model's intelligence: the more of its four lines are lit, from the bottom up, the more capable the model. Hover it for the level (**Light**, **Balanced**, **Smart** or **Smartest**, out of 6).
@@ -164,7 +165,7 @@ Open the workspace menu and click **AI providers**. Only an admin can change it.
 
 | Section | What it holds |
 | --- | --- |
-| **Routing** | **Default model**: what every coworker with no model of its own runs on, click **Change** to pick another one. **Backups**: where a coworker carries on when a subscription hits its usage limit, in order; click **Add backup**, then move or remove each one. **Last resort**: the **Rerun credit as last resort** switch |
+| **Routing** | **Default model**: what every coworker with no model of its own runs on, click **Change** to pick another one. **Routes**: the kinds of task [Smart routing](#smart-routing) sends to another model. **Backups**: where a coworker carries on when a subscription hits its usage limit, in order; click **Add backup**, then move or remove each one. **Last resort**: the **Rerun credit as last resort** switch |
 | **Subscriptions** | A Claude, ChatGPT or Grok plan you already pay for. Your plans, then one tile per provider under **Add subscription**: click one and sign in once |
 | **API keys** | Your own Anthropic, OpenAI, Google or OpenRouter key, or a custom endpoint. Your keys, then one tile per provider under **Add API key** |
 
@@ -173,6 +174,36 @@ Each tile shows the strongest models of its provider. On Rerun Cloud, the foot o
 Open a connection to rename it, sign in again or replace its key, and choose which of its models your coworkers can use. Its page shows them **In the model picker**, as coworkers see it, beside the models **Turned off**. Drag a model from one list to the other to turn it on or off, or click **+** on a turned-off one. Drag the models within the picker to set their order: every model picker lists them in it, and the first one is the model the connection runs when none is named. A subscription's page also shows how much of each of its limits is used and when it resets, at your own local time. Once you sign in again, the conversations its sign-out stopped are no longer in error: they leave **To handle** on their own, as soon as no other account of the same provider is still signed out. A fresh workspace has no default of its own and runs on Rerun. Removing a connection moves every coworker and automation that used it back to the workspace default.
 
 A plan that includes no Rerun credit shows **Rerun** as **Not included**: its models stay in the model picker but greyed out, and coworkers run on a subscription or an API key you add. You can still buy Rerun credits with **Top up**, in the Rerun connection.
+
+### Smart routing
+
+Smart routing sends each conversation to the model its first message needs: a short question or a summary to a lighter model, code or an analysis to a stronger one. It saves a plan's quota or credits without losing quality where it matters.
+
+**Set the routes.** In **AI providers** > **Routing**, under **Routes**, switch on **Smart routing**, then click **Add route**. The menu offers ready-made routes, grouped under **Lighter** and **Stronger** with the model each one moves to, and **Custom route** at the bottom. A route has:
+
+- a name, such as **Code**;
+- under **When the first message…**, the end of that sentence, for example *asks to write, review or debug code or a script*;
+- a few examples of messages that belong to it (optional), added with **Enter**;
+- under **Run on**, the model and its reasoning, or **Workspace default** to keep the default model with the route's reasoning.
+
+A workspace starts with no route. It holds up to 6, and two routes cannot share a name. **Anything else**, at the end of the tree, is the model a conversation keeps when no route fits. Switched off, the routes stay saved and every coworker runs on its own model. Only an admin changes them.
+
+**Put a coworker on it.** Pick **Smart routing** at the top of its model picker. Its model stays as the one **Anything else** runs on. Picking a model takes it off Smart routing again. The entry is greyed, with the reason, until the workspace has a route. The Chief of Staff can be on Smart routing too, with the workspace's routes.
+
+**How a route is picked.** A small decision model reads the first message of the conversation, and only that: never a file or what a tool returned. It picks the route whose sentence fits, and the conversation stays on that model. When it is unsure, or does not answer, the conversation runs on the coworker's own model. A line in the chat says **Smart routing · Code · Opus 5.5**: click **Why** to see the sentence it matched and how sure it was. The route is also in the coworker's **Logs**, next to the model of each run.
+
+**When it changes.** Changing the model in the middle of a conversation makes the provider read the whole conversation again without its cache, which costs more than a lighter model saves. So a conversation keeps its route, and the route is only read again:
+
+- after the conversation was summarized because it grew too long;
+- after a pause longer than an hour, once the cache is gone.
+
+The line appears again only when the route changes. A conversation that started before its coworker was put on Smart routing keeps its model until one of these moments.
+
+**Its own routes.** In **Settings** > **General**, the **Routes** section shows the routes the coworker follows, with a **Workspace routes** or **Own routes** badge. **Customize** starts its own list from the workspace's, **Use the workspace routes** goes back to them. The workspace's switch decides for every coworker.
+
+**Routines, triggers and sub-tasks.** A [routine or a trigger](/agents/automations) on **Smart routing** is routed once, when you save it, on its instruction: its runs then start on that route without asking again. A coworker that splits its work into sub-tasks can send each one to a route; without one, a sub-task runs on the coworker's model.
+
+On a self-hosted install, Smart routing needs `OPENROUTER_API_KEY` (see [Configuration](/self-host/configuration)). Without it, the decision model never answers and every conversation runs on the coworker's own model.
 
 ### Backups
 
@@ -196,7 +227,7 @@ A coworker can have backups of its own instead of the workspace's: your develope
 - **Edit the workspace chain** opens the AI providers dialog, for an admin.
 - An admin or a manager of its Box changes it; everyone else sees it greyed. You can also ask the Chief of Staff, which reads and sets the backups of any coworker and the workspace's.
 - Removing a connection takes it out of every chain, and a chain it leaves empty follows the workspace again. A coworker copied into another workspace or imported starts on the workspace chain.
-- The mobile app shows its backups under **Model**, without changing them.
+- The mobile app shows its backups under **Model**, without changing them. It also offers **Smart routing** at the top of the model sheet, and shows the line of the route in the chat; the routes themselves are set on the web.
 
 On a ChatGPT plan, a coworker also generates and edits images with the image tool built into Codex. On a self-hosted install, the models and providers are set up as described in [AI models](/self-host/models).
 
