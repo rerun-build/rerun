@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'sonner'
 
-import { testScheduleAction, updateScheduleAction, type WorkspaceRoutine, type WorkspaceRoutines } from '@/app/api/_actions/agent.actions'
+import { testScheduleAction, updateScheduleAction, type WorkspaceRoutine, type WorkspaceRoutines } from '@/app/api/_actions/agent-routines.actions'
 import { adoptRunSession } from '@/components/agent/AgentRunHistory'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useNow } from '@/hooks/useNow'

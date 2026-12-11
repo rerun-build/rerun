@@ -19,7 +19,7 @@ const openBrainSkill = vi.hoisted(() => () => {})
 const translate = vi.hoisted(() => (key: string, values?: Record<string, unknown>) => (key === 'count' ? `${values?.count} skills` : key))
 const errorText = vi.hoisted(() => () => 'error')
 
-vi.mock('@/app/api/_actions/agent.actions', () => ({
+vi.mock('@/app/api/_actions/agent-skills.actions', () => ({
     listSkillsAction: vi.fn(() => (engine.listings.length > 1 ? engine.listings.shift()! : engine.listings[0])()),
     listSkillSummariesAction: vi.fn(async () => null),
     importSkillAction: vi.fn(),

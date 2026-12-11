@@ -3,7 +3,7 @@
 import { FOREMAN_AGENT_ID, sleep } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 
-import { listWorkspaceRoutinesAction, type WorkspaceRoutine } from '@/app/api/_actions/agent.actions'
+import { listWorkspaceRoutinesAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { findForemanThreadAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { EmptyState } from '@/components/ui/empty-state'
 import { RoutineMenu } from '@/components/routines/RoutineMenu'

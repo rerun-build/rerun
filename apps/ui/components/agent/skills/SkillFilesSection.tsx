@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { deleteSkillFileAction, writeSkillFileAction } from '@/app/api/_actions/agent.actions'
+import { deleteSkillFileAction, writeSkillFileAction } from '@/app/api/_actions/agent-skills.actions'
 import { PanelDeleteButton } from '@/components/ui/panel-editor'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'

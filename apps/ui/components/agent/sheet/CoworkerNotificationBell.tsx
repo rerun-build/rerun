@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 
-import { listTriggersAction } from '@/app/api/_actions/agent.actions'
+import { listTriggersAction } from '@/app/api/_actions/agent-routines.actions'
 import { CoworkerBellMenu } from '@/components/notifications/settings/CoworkerBellMenu'
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import { useBoardStore } from '@/stores/board.store'

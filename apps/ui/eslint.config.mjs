@@ -10,7 +10,6 @@ const MAX_LINES_ERROR = 1000;
 // number when a split makes it shorter, and drop the entry once the file is under MAX_LINES_ERROR.
 const FROZEN_LONG_FILES = {
   "lib/apps/linkedin/tools.ts": 1296,
-  "app/api/_actions/agent.actions.ts": 1047,
 };
 const TEST_FILES = ["**/*.test.{ts,tsx,mts,mjs}"];
 

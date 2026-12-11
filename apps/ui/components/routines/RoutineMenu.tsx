@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl'
 
-import type { WorkspaceRoutine } from '@/app/api/_actions/agent.actions'
+import type { WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { EllipsisIcon } from '@/lib/icons'

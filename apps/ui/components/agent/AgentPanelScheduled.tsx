@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { createScheduleAction, deleteScheduleAction, getScheduleAction, listAgentRoutinesAction, listScheduleRunsAction, listTaskOutcomesAction, parseScheduleAction, supportsScriptRoutinesAction, testScheduleAction, updateScheduleAction, type WorkspaceRoutine } from '@/app/api/_actions/agent.actions'
+import { createScheduleAction, deleteScheduleAction, getScheduleAction, listAgentRoutinesAction, listScheduleRunsAction, listTaskOutcomesAction, parseScheduleAction, supportsScriptRoutinesAction, testScheduleAction, updateScheduleAction, type WorkspaceRoutine } from '@/app/api/_actions/agent-routines.actions'
 import { adoptRunSession, RunHistoryList } from '@/components/agent/AgentRunHistory'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { RunModelField, useRunModel } from '@/components/agent/RunModelField'

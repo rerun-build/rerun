@@ -6,7 +6,7 @@ import { GlassStatus, ScrollFade } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
-import { getScriptRunOutputAction, listScriptRunsAction } from '@/app/api/_actions/agent.actions'
+import { getScriptRunOutputAction, listScriptRunsAction } from '@/app/api/_actions/agent-routines.actions'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'

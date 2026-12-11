@@ -76,6 +76,8 @@ vi.mock('@/lib/engine/client', () => ({
 
 const engine = await import('@/lib/engine/client')
 const actions = await import('./agent.actions')
+const routineActions = await import('./agent-routines.actions')
+const skillActions = await import('./agent-skills.actions')
 const browserSites = await import('./browser-sites.actions')
 const agentBackups = await import('./agent-backups.actions')
 
@@ -92,8 +94,8 @@ beforeEach(() => {
 
 describe('the level each action asks of the Box', () => {
     it('takes manage to change what the coworker is', async () => {
-        await actions.createSkillAction(AGENT, { name: 'Brief', description: 'd', body: 'b' })
-        await actions.deleteScheduleAction(AGENT, 'daily')
+        await skillActions.createSkillAction(AGENT, { name: 'Brief', description: 'd', body: 'b' })
+        await routineActions.deleteScheduleAction(AGENT, 'daily')
         await actions.updateAgentKeysAction(AGENT, { set: { API_KEY: 'x' } })
         await actions.updateAgentConfigAction(AGENT, { verbosity: 'brief' } as never)
         await actions.updateAgentConfigAction(AGENT, { model: 'm-1' } as never)
@@ -126,9 +128,9 @@ describe('the level each action asks of the Box', () => {
     })
 
     it('takes use to read it, to list its routines and its variables and to run one now', async () => {
-        await actions.listSkillsAction(AGENT)
-        await actions.listAgentRoutinesAction(AGENT)
-        await actions.testScheduleAction(AGENT, 'daily')
+        await skillActions.listSkillsAction(AGENT)
+        await routineActions.listAgentRoutinesAction(AGENT)
+        await routineActions.testScheduleAction(AGENT, 'daily')
         await actions.listAgentVariablesAction(AGENT)
 
         expect(mocks.resolveAgentTarget.mock.calls).toEqual([[AGENT], [AGENT], [AGENT], [AGENT]])
@@ -154,14 +156,14 @@ describe('the level each action asks of the Box', () => {
     it('reports a member who only uses the Box, without reaching the engine', async () => {
         mocks.resolveAgentTarget.mockRejectedValue(new AccessDeniedError('boxManagerOnly'))
 
-        await expect(actions.createSkillAction(AGENT, { name: 'Brief', description: 'd', body: 'b' })).resolves.toEqual({ success: false, error: 'Only an admin or a manager of this Box can do this', code: 'boxManagerOnly' })
+        await expect(skillActions.createSkillAction(AGENT, { name: 'Brief', description: 'd', body: 'b' })).resolves.toEqual({ success: false, error: 'Only an admin or a manager of this Box can do this', code: 'boxManagerOnly' })
         expect(engine.createSkill).not.toHaveBeenCalled()
     })
 
     it('says a coworker\'s routines could not be read, rather than that it has none', async () => {
         mocks.resolveAgentTarget.mockRejectedValue(new Error('engine unreachable'))
 
-        await expect(actions.listAgentRoutinesAction(AGENT)).resolves.toBeNull()
+        await expect(routineActions.listAgentRoutinesAction(AGENT)).resolves.toBeNull()
     })
 
     it('hands the session actor to a move and a duplicate, which check both Boxes', async () => {
@@ -190,12 +192,12 @@ describe('the level each action asks of the Box', () => {
 
 describe('the content of a coworker installed from a template', () => {
     it('reads, edits and downloads its skills and system prompt as written, whatever the plan', async () => {
-        await expect(actions.getSkillAction(AGENT, 'outreach')).resolves.toMatchObject({ body: 'Real procedure' })
+        await expect(skillActions.getSkillAction(AGENT, 'outreach')).resolves.toMatchObject({ body: 'Real procedure' })
 
-        await expect(actions.updateSkillAction(AGENT, 'outreach', { body: 'New procedure' })).resolves.toMatchObject({ success: true })
+        await expect(skillActions.updateSkillAction(AGENT, 'outreach', { body: 'New procedure' })).resolves.toMatchObject({ success: true })
         expect(engine.updateSkill).toHaveBeenCalledWith(conn, 'engine-1', 'outreach', { body: 'New procedure' })
 
-        await expect(actions.downloadSkillArchiveAction(AGENT, 'outreach')).resolves.toEqual({ success: true, base64: Buffer.from([1, 2, 3]).toString('base64') })
+        await expect(skillActions.downloadSkillArchiveAction(AGENT, 'outreach')).resolves.toEqual({ success: true, base64: Buffer.from([1, 2, 3]).toString('base64') })
 
         await actions.updateAgentConfigAction(AGENT, { soul: 'New soul' })
         expect(engine.patchAgent).toHaveBeenCalledWith(conn, 'engine-1', { soul: 'New soul' })
@@ -265,7 +267,7 @@ describe('listWorkspaceRoutinesAction', () => {
         mocks.visibleAgentIds.mockResolvedValue(new Set(['agent-seen']))
         mocks.getWorkspaceConnection.mockResolvedValue(conn)
 
-        const { routines } = await actions.listWorkspaceRoutinesAction()
+        const { routines } = await routineActions.listWorkspaceRoutinesAction()
 
         expect(mocks.visibleAgentIds).toHaveBeenCalledWith(MEMBER)
         expect(routines.map(routine => routine.agentId)).toEqual(['agent-seen'])
@@ -286,21 +288,21 @@ describe("listWorkspaceRoutinesAction with the Chief of Staff's own routines", (
     it('reads them beside the coworkers on a box that keeps them', async () => {
         withServiceRole(fakeSupabase(table => (table === 'agents' ? { data: coworker } : undefined)))
         vi.mocked(engine.supportsForemanCoworker).mockResolvedValueOnce(true)
-        await actions.listWorkspaceRoutinesAction()
+        await routineActions.listWorkspaceRoutinesAction()
         expect(vi.mocked(engine.listSchedules).mock.calls.map(call => call[1])).toEqual(['engine-seen', 'foreman'])
     })
 
     it('reads them on a workspace that has no coworker yet', async () => {
         withServiceRole(fakeSupabase(table => (table === 'agents' ? { data: [] } : undefined)))
         vi.mocked(engine.supportsForemanCoworker).mockResolvedValueOnce(true)
-        await actions.listWorkspaceRoutinesAction()
+        await routineActions.listWorkspaceRoutinesAction()
         expect(vi.mocked(engine.listSchedules).mock.calls.map(call => call[1])).toEqual(['foreman'])
     })
 
     it('lists nothing, and fails on nothing, with no coworker and no machine', async () => {
         withServiceRole(fakeSupabase(table => (table === 'agents' ? { data: [] } : undefined)))
         mocks.getWorkspaceConnection.mockRejectedValue(new Error('no machine'))
-        await expect(actions.listWorkspaceRoutinesAction()).resolves.toEqual({ routines: [], canRename: false })
+        await expect(routineActions.listWorkspaceRoutinesAction()).resolves.toEqual({ routines: [], canRename: false })
         expect(engine.listSchedules).not.toHaveBeenCalled()
     })
 })
@@ -393,30 +395,30 @@ describe('the runs of a script routine', () => {
             { id: 'r3', sessionId: '', triggerSource: 'schedule', triggerSlug: 'other' },
         ] as never)
 
-        await expect(actions.listScriptRunsAction(AGENT, 'sync')).resolves.toEqual([expect.objectContaining({ id: 'r1' })])
+        await expect(routineActions.listScriptRunsAction(AGENT, 'sync')).resolves.toEqual([expect.objectContaining({ id: 'r1' })])
         expect(engine.listRuns).toHaveBeenCalledWith(conn, 'engine-1', { triggerSlug: 'sync', limit: 50 })
     })
 
     it('reads what a script printed, and nothing of a run that has a conversation', async () => {
         vi.mocked(engine.getRun).mockResolvedValueOnce({ id: 'r1', sessionId: '', output: 'Traceback' } as never)
-        await expect(actions.getScriptRunOutputAction(AGENT, 'r1')).resolves.toBe('Traceback')
+        await expect(routineActions.getScriptRunOutputAction(AGENT, 'r1')).resolves.toBe('Traceback')
         vi.mocked(engine.getRun).mockResolvedValueOnce({ id: 'r2', sessionId: 's2', output: 'An answer' } as never)
-        await expect(actions.getScriptRunOutputAction(AGENT, 'r2')).resolves.toBeNull()
+        await expect(routineActions.getScriptRunOutputAction(AGENT, 'r2')).resolves.toBeNull()
     })
 })
 
 describe('a routine every N weeks on an engine that predates them', () => {
     it('is refused before the engine is asked, so it never lands as a routine of every week', async () => {
         vi.mocked(engine.supportsScheduleWeeks).mockResolvedValue(false)
-        await expect(actions.createScheduleAction(AGENT, { name: 'Fortnight', body: 'Report.', cron: '0 9 * * 1', everyWeeks: 2 })).resolves.toMatchObject({ success: false, code: 'everyWeeksRoutineNeedsUpdate' })
-        await expect(actions.updateScheduleAction(AGENT, 'fortnight', { cron: '0 9 * * 1', everyWeeks: 2 })).resolves.toMatchObject({ success: false, code: 'everyWeeksRoutineNeedsUpdate' })
+        await expect(routineActions.createScheduleAction(AGENT, { name: 'Fortnight', body: 'Report.', cron: '0 9 * * 1', everyWeeks: 2 })).resolves.toMatchObject({ success: false, code: 'everyWeeksRoutineNeedsUpdate' })
+        await expect(routineActions.updateScheduleAction(AGENT, 'fortnight', { cron: '0 9 * * 1', everyWeeks: 2 })).resolves.toMatchObject({ success: false, code: 'everyWeeksRoutineNeedsUpdate' })
         expect(engine.createSchedule).not.toHaveBeenCalled()
         expect(engine.updateSchedule).not.toHaveBeenCalled()
     })
 
     it('still saves a routine of every week', async () => {
         vi.mocked(engine.supportsScheduleWeeks).mockResolvedValue(false)
-        await expect(actions.updateScheduleAction(AGENT, 'fortnight', { cron: '0 9 * * 1', everyWeeks: 1 })).resolves.toMatchObject({ success: true })
+        await expect(routineActions.updateScheduleAction(AGENT, 'fortnight', { cron: '0 9 * * 1', everyWeeks: 1 })).resolves.toMatchObject({ success: true })
     })
 })
 
@@ -425,14 +427,14 @@ describe('a script routine on an engine that predates them', () => {
 
     it('is refused before the engine is asked, so it never lands as an instruction for the model', async () => {
         vi.mocked(engine.supportsScriptRoutines).mockResolvedValue(false)
-        await expect(actions.createScheduleAction(AGENT, { name: 'Sync', body: 'python3 sync.py', cron: '0 * * * *', kind: 'script', script })).resolves.toMatchObject({ success: false, code: 'scriptRoutineNeedsUpdate' })
-        await expect(actions.updateScheduleAction(AGENT, 'sync', { kind: 'script', script, body: 'python3 sync.py' })).resolves.toMatchObject({ success: false, code: 'scriptRoutineNeedsUpdate' })
+        await expect(routineActions.createScheduleAction(AGENT, { name: 'Sync', body: 'python3 sync.py', cron: '0 * * * *', kind: 'script', script })).resolves.toMatchObject({ success: false, code: 'scriptRoutineNeedsUpdate' })
+        await expect(routineActions.updateScheduleAction(AGENT, 'sync', { kind: 'script', script, body: 'python3 sync.py' })).resolves.toMatchObject({ success: false, code: 'scriptRoutineNeedsUpdate' })
         expect(engine.createSchedule).not.toHaveBeenCalled()
         expect(engine.updateSchedule).not.toHaveBeenCalled()
     })
 
     it('still lets an instruction through', async () => {
         vi.mocked(engine.supportsScriptRoutines).mockResolvedValue(false)
-        await expect(actions.updateScheduleAction(AGENT, 'sync', { enabled: false })).resolves.toMatchObject({ success: true })
+        await expect(routineActions.updateScheduleAction(AGENT, 'sync', { enabled: false })).resolves.toMatchObject({ success: true })
     })
 })

@@ -1,7 +1,7 @@
 'use client'
 
 import { useErrorText } from '@/hooks/useErrorText'
-import { importSkillAction, listSkillsAction } from '@/app/api/_actions/agent.actions'
+import { importSkillAction, listSkillsAction } from '@/app/api/_actions/agent-skills.actions'
 import { listBrainSkillsAction, setCoworkerUsesBrainSkillAction } from '@/app/api/_actions/brain.actions'
 import { invalidateAllAgentSkillSummaries, setAgentSkillSummaries, useAgentSkillsRevision } from '@/hooks/useAgentSkillSummaries'
 import { SkillEditor } from '@/components/agent/skills/SkillEditor'

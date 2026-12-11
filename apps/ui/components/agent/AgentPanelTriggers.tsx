@@ -1,6 +1,6 @@
 'use client'
 
-import { listTaskOutcomesAction, listTriggerRunsAction, listTriggersAction } from '@/app/api/_actions/agent.actions'
+import { listTaskOutcomesAction, listTriggerRunsAction, listTriggersAction } from '@/app/api/_actions/agent-routines.actions'
 import { adoptRunSession, RunHistoryList } from '@/components/agent/AgentRunHistory'
 import { TaskOutcomeFooter } from '@/components/agent/TaskOutcomeFooter'
 import { TriggerEditor } from '@/components/agent/TriggerEditor'

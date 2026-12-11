@@ -3,43 +3,20 @@
 import { z } from 'zod'
 import { assertModelOffered } from '@/ee/services/organization-workspace-models.service'
 
-import { AccessDeniedError, actorFromContext, assertAgentInWorkspace, assertRunInReach, assertSessionInWorkspace, keepVisible, requireLightSessionActor, runSessionsInReach, visibleAgentIds } from '@/app/api/_auth/access'
-import { requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
+import { AccessDeniedError, actorFromContext, assertAgentInWorkspace, assertRunInReach, assertSessionInWorkspace, requireLightSessionActor, runSessionsInReach } from '@/app/api/_auth/access'
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
-import { withAutomationRoute, type SmartRoutingAsk } from '@/app/api/_services/automation-route.service'
 import { resolveAgentTarget, resolveRunTarget, sessionRowOf } from '@/app/api/_services/chat.service'
-import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
-import { followCoworker, participantIdOf } from '@/app/api/_services/notification-audience.service'
-import { getServerSession } from '@/supabase/session/getServerSession'
+import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { deleteAgent, duplicateAgent, moveAgentToBox, renameAgent, setAgentLook } from '@/app/api/_services/agent.service'
 import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 import {
-    type ScheduleCreateParams,
-    type ScheduleUpdateParams,
-    type TriggerCreateParams,
-    type TriggerUpdateParams,
-    listTriggers as engineListTriggers,
-    getTrigger as engineGetTrigger,
-    createTrigger as engineCreateTrigger,
-    updateTrigger as engineUpdateTrigger,
-    deleteTrigger as engineDeleteTrigger,
-    rotateTriggerToken as engineRotateTriggerToken,
     clearMemories as engineClearMemories,
     createMemory as engineCreateMemory,
-    createSchedule as engineCreateSchedule,
-    createSkill as engineCreateSkill,
-    importSkill as engineImportSkill,
-    skillFilesBase,
-    fetchSkillArchive as engineFetchSkillArchive,
-    readFileText as engineReadFileText,
-    writeFileText as engineWriteFileText,
-    deleteFile as engineDeleteFile,
     cancelRun as engineCancelRun,
     cancelSubRun as engineCancelSubRun,
     deleteMemory as engineDeleteMemory,
-    deleteSchedule as engineDeleteSchedule,
-    deleteSkill as engineDeleteSkill,
     getAgent as engineGetAgent,
     getAgentKeys as engineGetAgentKeys,
     getRun as engineGetRun,
@@ -47,13 +24,7 @@ import {
     getRunTools as engineGetRunTools,
     getAgentUsage as engineGetAgentUsage,
     getAgentStats as engineGetAgentStats,
-    getSchedule as engineGetSchedule,
     getSessionMessages as engineGetSessionMessages,
-    supportsForemanCoworker,
-    supportsScheduleRename,
-    supportsScriptRoutines,
-    supportsScheduleWeeks,
-    getSkill as engineGetSkill,
     listAgentTools as engineListAgentTools,
     agentDataBase,
     type ReadDbTableRowsParams,
@@ -64,40 +35,26 @@ import {
     purgeDbTable as enginePurgeDbTable,
     listMemories as engineListMemories,
     listRuns as engineListRuns,
-    listSchedules as engineListSchedules,
-    listSessions as engineListSessions,
-    listSkills as engineListSkills,
-    listSkillSummaries as engineListSkillSummaries,
     patchAgent as enginePatchAgent,
     activateAgentAutomations as engineActivateAgentAutomations,
     patchMcpServers as enginePatchMcpServers,
     recallMemories as engineRecallMemories,
     updateAgentKeys as engineUpdateAgentKeys,
-    updateSchedule as engineUpdateSchedule,
-    runScheduleNow as engineRunScheduleNow,
-    updateSkill as engineUpdateSkill,
 } from '@/lib/engine/client'
-import { type ParsedSchedule, parseSchedule } from '@/lib/ai/parse-schedule'
 import type { TableListResult } from '@/lib/data/source'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
 import { findPendingHitl, pendingSecrets, pendingSecretVault } from '@/lib/chat-hitl'
 import { saveSecretsToVault } from '@/app/api/_services/vault-install.service'
 import type { Actor } from '@/app/api/_auth/access'
-import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineSchedule, EngineTrigger, EngineSkill, EngineSkillFilePayload, EngineSkillSummary, EngineSkillWithSource, EngineToolCall, EngineToolFamily, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
+import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineToolCall, EngineToolFamily, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
 import type { CoworkerLook, ModelRoute, ReasoningEffort, StatsQuery, UsageTimeRange } from '@rerun/contracts'
 import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, statsQuerySchema } from '@rerun/contracts'
 import { engineSessionOf } from '@/lib/foreman/conversation'
-import { connectorMcpServerNames, connectorSkillOwners, connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
+import { connectorMcpServerNames, readRegistry } from '@/lib/services/registry'
 import { agentVariableUsage, type AgentVariableItem } from '@/lib/services/agent-variables'
-import { TEXT_FILE_PAGE_CHARS } from '@rerun/contracts'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode, type SuccessResult } from '@/lib/i18n/action-error'
-import { nextRunAt } from '@/lib/schedules/cron'
-import { latestOutcomes, type TaskOutcome } from '@/lib/schedules/outcomes'
-import { selectMany } from '@/supabase/supabase-helpers'
-import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { AGENT_MODEL_FIELDS, agentConfigNeeds } from '@/lib/workspace/feature-tools'
 import { requireContextWith, requireCoworkerConfigContext, requireFeatureContext } from '@/lib/workspace/features.server'
-import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 
 export async function deleteAgentAction(id: string) {
     await requireFeatureContext('createCoworkers')
@@ -470,145 +427,6 @@ export async function readAgentMonitoringAction(agentId: string, usageRange: Usa
     }
 }
 
-// --- Skills tab ---
-
-// A connector's skill is the connector's: the panels open it read-only, and every write path has
-// to say the same thing, since the client flag is only a flag.
-async function connectorSkillError(conn: EngineConnection, engineAgentId: string, slug: string): Promise<ActionRefusal | null> {
-    const owner = connectorSkillOwners(await readRegistry(conn, engineAgentId)).get(slug)
-    return owner ? refusal('connectorSkillReadOnly', { slug, service: owner }) : null
-}
-
-export async function listSkillsAction(agentId: string): Promise<EngineSkillWithSource[] | null> {
-    try {
-        await requireCoworkerConfigContext('view')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const [skills, registry] = await Promise.all([engineListSkills(conn, engineAgentId), readRegistry(conn, engineAgentId)])
-        const fromConnector = connectorSkillSlugs(registry)
-        return skills.map(s => ({ ...s, fromConnector: fromConnector.has(s.slug) }))
-    } catch {
-        return null
-    }
-}
-
-// The shelf alone, for the `/` menu of the composer: no body, no file list, no registry read.
-// `null` when the engine could not answer, so the `/` menu does not claim the agent has no skill.
-export async function listSkillSummariesAction(agentId: string): Promise<EngineSkillSummary[] | null> {
-    try {
-        await requireCoworkerConfigContext('view')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineListSkillSummaries(conn, engineAgentId)
-    } catch {
-        return null
-    }
-}
-
-export async function getSkillAction(agentId: string, slug: string): Promise<EngineSkill | null> {
-    try {
-        await requireCoworkerConfigContext('view')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineGetSkill(conn, engineAgentId, slug)
-    } catch {
-        return null
-    }
-}
-
-export async function createSkillAction(agentId: string, params: { name: string; description: string; body: string }): Promise<SuccessResult & { skill?: EngineSkill }> {
-    try {
-        await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const skill = await engineCreateSkill(conn, engineAgentId, params)
-        return { success: true, skill }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'createSkillFailed') }
-    }
-}
-
-export async function importSkillAction(agentId: string, content: string, files: EngineSkillFilePayload[] = []): Promise<SuccessResult & { skill?: EngineSkill }> {
-    try {
-        await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const skill = await engineImportSkill(conn, engineAgentId, content, files)
-        return { success: true, skill }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'importSkillFailed') }
-    }
-}
-
-export async function readSkillFileAction(agentId: string, slug: string, path: string): Promise<{ content: string; truncated: boolean } | null> {
-    try {
-        await requireCoworkerConfigContext('view')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const page = await engineReadFileText(conn, skillFilesBase(engineAgentId, slug), path)
-        return { content: page.content, truncated: page.truncated ?? page.content.length >= TEXT_FILE_PAGE_CHARS }
-    } catch {
-        return null
-    }
-}
-
-export async function writeSkillFileAction(agentId: string, slug: string, path: string, content: string): Promise<SuccessResult> {
-    try {
-        await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const readOnly = await connectorSkillError(conn, engineAgentId, slug)
-        if (readOnly) return { success: false, ...readOnly }
-        await engineWriteFileText(conn, skillFilesBase(engineAgentId, slug), path, content)
-        return { success: true }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'saveFileFailed') }
-    }
-}
-
-export async function deleteSkillFileAction(agentId: string, slug: string, path: string): Promise<SuccessResult> {
-    try {
-        await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const readOnly = await connectorSkillError(conn, engineAgentId, slug)
-        if (readOnly) return { success: false, ...readOnly }
-        await engineDeleteFile(conn, skillFilesBase(engineAgentId, slug), path)
-        return { success: true }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'deleteFileFailed') }
-    }
-}
-
-export async function downloadSkillArchiveAction(agentId: string, slug: string): Promise<SuccessResult & { base64?: string }> {
-    try {
-        await requireCoworkerConfigContext('view')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const buffer = await engineFetchSkillArchive(conn, engineAgentId, slug)
-        return { success: true, base64: Buffer.from(buffer).toString('base64') }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'downloadSkillFailed') }
-    }
-}
-
-export async function updateSkillAction(agentId: string, slug: string, patch: { description?: string; body?: string }): Promise<SuccessResult & { skill?: EngineSkill }> {
-    try {
-        await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const readOnly = await connectorSkillError(conn, engineAgentId, slug)
-        if (readOnly) return { success: false, ...readOnly }
-        const skill = await engineUpdateSkill(conn, engineAgentId, slug, patch)
-        return { success: true, skill }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'updateSkillFailed') }
-    }
-}
-
-export async function deleteSkillAction(agentId: string, slug: string): Promise<SuccessResult> {
-    try {
-        await requireCoworkerConfigContext('edit')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const readOnly = await connectorSkillError(conn, engineAgentId, slug)
-        if (readOnly) return { success: false, ...readOnly }
-        await engineDeleteSkill(conn, engineAgentId, slug)
-        return { success: true }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'deleteSkillFailed') }
-    }
-}
-
 // --- Memories tab ---
 
 export async function listMemoriesAction(agentId: string): Promise<EngineMemory[]> {
@@ -665,276 +483,11 @@ export async function clearMemoriesAction(agentId: string): Promise<SuccessResul
     }
 }
 
-// --- Scheduled tasks tab (cron / one-shot) ---
-// rerun-engine exposes schedule CRUD under /agents/:id/schedules. Per-fire run
-// history is read via the /runs endpoints (see listRunsAction /
-// listScheduleRunsAction below).
-
-export type WorkspaceRoutine = Pick<EngineSchedule, 'slug' | 'name' | 'cron' | 'runAt' | 'timezone' | 'everyWeeks' | 'weeksFrom' | 'enabled' | 'lastRunAt' | 'kind'> & {
-    // The linked computer a script routine runs on, null on the workspace machine or for an instruction.
-    runsOn: string | null
-    agentId: string
-    nextRunAt: string | null
-    runningSince: string | null
-    // The coworker's install is still running: its routines stay off until it finishes, and turning
-    // one on would start a second install beside it.
-    setupPending: boolean
-}
-
-export type WorkspaceRoutines = { routines: WorkspaceRoutine[]; canRename: boolean }
-
-// The engine only lists schedules per agent, so this fans out over the workspace's agents on its one
-// machine, the ones the caller can see. An agent whose box call fails drops out rather than emptying
-// the whole list.
-export async function listWorkspaceRoutinesAction(): Promise<WorkspaceRoutines> {
-    const actor = await requireLightSessionActor()
-    const workspaceId = actor.workspaceId
-    const [{ data: agents }, visible] = await Promise.all([selectMany(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id', 'disabled_at'] as const, { workspace_id: workspaceId, kind: 'coworker' }), visibleAgentIds(actor)])
-    const runnable = keepVisible(agents ?? [], visible, agent => agent.id).filter(agent => agent.engine_agent_id && !agent.disabled_at)
-    // A workspace with no coworker and no machine has no routine to list, and nothing to fail on.
-    const conn = await getWorkspaceConnection(workspaceId).catch(err => {
-        if (runnable.length === 0) return null
-        throw err
-    })
-    if (!conn) return { routines: [], canRename: false }
-    // The Chief of Staff's own routines sit with the coworkers', for a person at the screen, where there is one.
-    const owners = runnable.map(agent => ({ id: agent.id, engineAgentId: agent.engine_agent_id as string }))
-    if (actor.kind === 'user' && (await supportsForemanCoworker(conn)) && (await workspaceHasChiefOfStaff(workspaceId))) owners.push({ id: FOREMAN_AGENT_ID, engineAgentId: FOREMAN_AGENT_ID })
-    if (owners.length === 0) return { routines: [], canRename: false }
-
-    const now = new Date()
-    const canRename = supportsScheduleRename(conn)
-    const perAgent = await Promise.allSettled(owners.map(owner => routinesOf(conn, owner.id, owner.engineAgentId, now)))
-
-    return { routines: perAgent.flatMap(result => (result.status === 'fulfilled' ? result.value : [])).sort(byNextRun), canRename: await canRename }
-}
-
-// One coworker's routines, read the way the workspace's list reads them. Null when they could not be
-// read, which is not a coworker without any: the list on screen stays.
-export async function listAgentRoutinesAction(agentId: string): Promise<WorkspaceRoutines | null> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const [routines, canRename] = await Promise.all([routinesOf(conn, agentId, engineAgentId, new Date()), supportsScheduleRename(conn)])
-        return { routines: routines.sort(byNextRun), canRename }
-    } catch {
-        return null
-    }
-}
-
-async function routinesOf(conn: EngineConnection, agentId: string, engineAgentId: string, now: Date): Promise<WorkspaceRoutine[]> {
-    const [schedules, runs, detail] = await Promise.all([
-        engineListSchedules(conn, engineAgentId),
-        engineListRuns(conn, engineAgentId, { status: 'running', limit: 20 }).catch(() => []),
-        engineGetAgent(conn, engineAgentId).catch(() => null),
-    ])
-    // A promise of the Chief of Staff runs as a check-in, under its routine's slug.
-    const scheduledRuns = runs.filter(run => run.status === 'running' && (run.triggerSource === 'schedule' || run.triggerSource === 'checkin'))
-    const setupPending = detail ? detail.config.setup.required === true && detail.config.setup.completedAt === null && detail.install.trim().length > 0 : false
-    return schedules.map(schedule => ({
-        agentId,
-        slug: schedule.slug,
-        name: schedule.name,
-        cron: schedule.cron,
-        runAt: schedule.runAt,
-        timezone: schedule.timezone,
-        everyWeeks: schedule.everyWeeks,
-        weeksFrom: schedule.weeksFrom,
-        enabled: schedule.enabled,
-        lastRunAt: schedule.lastRunAt,
-        kind: schedule.kind,
-        runsOn: schedule.script?.runsOn ?? null,
-        nextRunAt: nextRunAt(schedule, now),
-        runningSince: scheduledRuns.find(run => run.triggerSlug === schedule.slug)?.startedAt ?? null,
-        setupPending,
-    }))
-}
-
-function byNextRun(a: WorkspaceRoutine, b: WorkspaceRoutine): number {
-    if (a.nextRunAt === b.nextRunAt) return a.name.localeCompare(b.name)
-    if (!a.nextRunAt) return 1
-    if (!b.nextRunAt) return -1
-    return a.nextRunAt.localeCompare(b.nextRunAt)
-}
-
-export async function getScheduleAction(agentId: string, slug: string): Promise<{ schedule: EngineSchedule; canRename: boolean } | null> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const [schedule, canRename] = await Promise.all([engineGetSchedule(conn, engineAgentId, slug), supportsScheduleRename(conn)])
-        return { schedule, canRename }
-    } catch {
-        return null
-    }
-}
-
-// An engine older than script routines would keep the command as an instruction for the model.
-export async function supportsScriptRoutinesAction(agentId: string): Promise<boolean> {
-    try {
-        const { conn } = await resolveAgentTarget(agentId)
-        return await supportsScriptRoutines(conn)
-    } catch {
-        return false
-    }
-}
-
-async function followAsCaller(agentId: string): Promise<void> {
-    const { user, workspace, membership } = await getServerSession()
-    if (user && workspace) await followCoworker(participantIdOf({ userId: user.id, organizationStaff: membership?.organization_staff }), workspace.id, agentId)
-}
-
-// An engine that predates routines every N weeks would drop the cadence and run the routine every week.
-function namesEveryWeeks(params: { everyWeeks?: number | null }): boolean {
-    return (params.everyWeeks ?? 1) > 1
-}
-
-export async function createScheduleAction(agentId: string, input: ScheduleCreateParams & SmartRoutingAsk): Promise<SuccessResult & { schedule?: EngineSchedule }> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        if (input.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
-        if (namesEveryWeeks(input) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
-        const schedule = await engineCreateSchedule(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
-        await followAsCaller(agentId)
-        return { success: true, schedule }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'createScheduleFailed') }
-    }
-}
-
-export async function updateScheduleAction(agentId: string, slug: string, input: ScheduleUpdateParams & SmartRoutingAsk): Promise<SuccessResult & { schedule?: EngineSchedule }> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        if (input.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
-        if (namesEveryWeeks(input) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
-        const patch = await withAutomationRoute(conn, engineAgentId, input)
-        const schedule = await engineUpdateSchedule(conn, engineAgentId, slug, patch)
-        // A box that predates renaming drops the unknown field and still answers 200.
-        if (patch.name !== undefined && schedule.name !== patch.name.trim()) return { success: false, ...refusal('renameRoutineNeedsUpdate') }
-        return { success: true, schedule }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'updateScheduleFailed') }
-    }
-}
-
-export async function parseScheduleAction(input: string, ctx: { nowIso: string; timezone: string }): Promise<{ success: true; data: ParsedSchedule } | ({ success: false } & ActionRefusal)> {
-    await requireWorkspaceId()
-    const trimmed = input.trim().slice(0, 500)
-    if (!trimmed) return { success: false, ...refusal('describeSchedule') }
-    const data = await parseSchedule(trimmed, ctx)
-    if (!data) return { success: false, ...refusal('scheduleNotUnderstood') }
-    return { success: true, data }
-}
-
-export async function testScheduleAction(agentId: string, slug: string): Promise<SuccessResult & { runId?: string; sessionId?: string }> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const { runId, sessionId } = await engineRunScheduleNow(conn, engineAgentId, slug)
-        return { success: true, runId, sessionId }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'runScheduleFailed') }
-    }
-}
-
-export async function deleteScheduleAction(agentId: string, slug: string): Promise<SuccessResult> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        await engineDeleteSchedule(conn, engineAgentId, slug)
-        return { success: true }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'deleteScheduleFailed') }
-    }
-}
-
-// --- Triggers tab (public webhook URLs) ---
-// rerun-engine owns the trigger definitions under /agents/:id/triggers, exactly like schedules.
-// Firing one is not here: that happens on the public /api/t/... route, with no session at all.
-
-export async function listTriggersAction(agentId: string): Promise<EngineTrigger[]> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineListTriggers(conn, engineAgentId)
-    } catch {
-        return []
-    }
-}
-
-const OUTCOME_RUNS = 100
-
-// How each scheduled task and trigger of the coworker last ended, keyed by `outcomeKey`.
-export async function listTaskOutcomesAction(agentId: string): Promise<Record<string, TaskOutcome>> {
-    try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return latestOutcomes(await engineListRuns(conn, engineAgentId, { limit: OUTCOME_RUNS }))
-    } catch {
-        return {}
-    }
-}
-
-export async function getTriggerAction(agentId: string, slug: string): Promise<EngineTrigger | null> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        return await engineGetTrigger(conn, engineAgentId, slug)
-    } catch {
-        return null
-    }
-}
-
-export async function createTriggerAction(agentId: string, input: TriggerCreateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const trigger = await engineCreateTrigger(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
-        await followAsCaller(agentId)
-        return { success: true, trigger }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'createTriggerFailed') }
-    }
-}
-
-export async function updateTriggerAction(agentId: string, slug: string, input: TriggerUpdateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const trigger = await engineUpdateTrigger(conn, engineAgentId, slug, await withAutomationRoute(conn, engineAgentId, input))
-        return { success: true, trigger }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'updateTriggerFailed') }
-    }
-}
-
-export async function rotateTriggerTokenAction(agentId: string, slug: string): Promise<SuccessResult & { trigger?: EngineTrigger }> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const trigger = await engineRotateTriggerToken(conn, engineAgentId, slug)
-        return { success: true, trigger }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'rotateTriggerSecretFailed') }
-    }
-}
-
-export async function deleteTriggerAction(agentId: string, slug: string): Promise<SuccessResult> {
-    try {
-        await requireFeatureContext('routines')
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        await engineDeleteTrigger(conn, engineAgentId, slug)
-        return { success: true }
-    } catch (err) {
-        return { success: false, ...refusalOf(err, 'deleteTriggerFailed') }
-    }
-}
-
 // --- Runs (execution history) ---
 // Every fire (chat / one-off / scheduled / triggered) is audited in the engine's
 // `runs` table. The list is agent-wide; listScheduleRunsAction and
-// listTriggerRunsAction narrow it to one routine by matching the engine sessions
-// titled `schedule: <slug>` / `trigger: <slug>`.
+// listTriggerRunsAction (agent-routines.actions.ts) narrow it to one routine by
+// matching the engine sessions titled `schedule: <slug>` / `trigger: <slug>`.
 
 async function assertRunReachable(agentId: string, conn: EngineConnection, engineAgentId: string, runId: string): Promise<void> {
     const reach = await runSessionsInReach(agentId, [])
@@ -1007,48 +560,4 @@ export async function cancelSubRunAction(agentId: string, runId: string, taskId:
     } catch {
         return false
     }
-}
-
-async function runsForSessionTitle(agentId: string, title: string): Promise<EngineRun[]> {
-    try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const [runs, sessions] = await Promise.all([engineListRuns(conn, engineAgentId), engineListSessions(conn, engineAgentId)])
-        const sessionIds = new Set(sessions.filter(s => s.title === title).map(s => s.id))
-        return runs.filter(r => r.sessionId && sessionIds.has(r.sessionId)).sort((a, b) => (b.startedAt ?? '').localeCompare(a.startedAt ?? ''))
-    } catch {
-        return []
-    }
-}
-
-export async function listScheduleRunsAction(agentId: string, slug: string): Promise<EngineRun[]> {
-    return runsForSessionTitle(agentId, `schedule: ${slug}`)
-}
-
-// A script routine's runs have no conversation: they are read by their routine. An engine that does
-// not filter by routine answers every run, so the filter is applied here too.
-export async function listScriptRunsAction(agentId: string, slug: string): Promise<EngineRun[]> {
-    try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const runs = await engineListRuns(conn, engineAgentId, { triggerSlug: slug, limit: SCRIPT_HISTORY_RUNS })
-        return runs.filter(run => run.triggerSource === 'schedule' && run.triggerSlug === slug && !run.sessionId)
-    } catch {
-        return []
-    }
-}
-
-const SCRIPT_HISTORY_RUNS = 50
-
-// What a script printed, read one run at a time: the list never carries it.
-export async function getScriptRunOutputAction(agentId: string, runId: string): Promise<string | null> {
-    try {
-        const { conn, engineAgentId } = await resolveAgentTarget(agentId)
-        const run = await engineGetRun(conn, engineAgentId, runId)
-        return run.sessionId ? null : (run.output ?? '')
-    } catch {
-        return null
-    }
-}
-
-export async function listTriggerRunsAction(agentId: string, slug: string): Promise<EngineRun[]> {
-    return runsForSessionTitle(agentId, `trigger: ${slug}`)
 }
