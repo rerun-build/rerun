@@ -104,6 +104,11 @@ export class ScreenHelper {
         return { locked: answer.locked === true, displayAsleep: answer.displayAsleep === true, accessibility: answer.accessibility === true }
     }
 
+    // Each screen and the notch at its top, as `notch-island-placement` reads them.
+    async screens(): Promise<unknown> {
+        return (await this.request('screens')).screens
+    }
+
     stop(): void {
         this.child?.stdin.end()
         this.child = null

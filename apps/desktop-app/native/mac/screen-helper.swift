@@ -99,6 +99,23 @@ func screenState() -> [String: Any] {
     return ["locked": locked, "displayAsleep": CGDisplayIsAsleep(CGMainDisplayID()) != 0, "accessibility": AXIsProcessTrusted()]
 }
 
+// MARK: - The notch
+
+// Each screen by its display id (Electron's `display.id`) and the notch at the top of it, in points:
+// the gap between the two strips of menu bar either side of it. Electron cannot tell a notch from a
+// plain top edge.
+func screenList() -> [[String: Any]] {
+    return NSScreen.screens.compactMap { screen in
+        guard let id = (screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? NSNumber)?.uint32Value else { return nil }
+        var notch: Any = NSNull()
+        if screen.safeAreaInsets.top > 0, let left = screen.auxiliaryTopLeftArea, let right = screen.auxiliaryTopRightArea {
+            let width = right.minX - left.maxX
+            if width > 0 { notch = ["width": Double(width), "height": Double(screen.safeAreaInsets.top)] }
+        }
+        return ["id": Int(id), "notch": notch]
+    }
+}
+
 // MARK: - Bringing the window forward
 
 func raise(pid: Int32, title: String, x: Double, y: Double) {
@@ -375,6 +392,8 @@ func handle(_ request: [String: Any]) throws -> [String: Any] {
         guard let x = number(request["x"]), let y = number(request["y"]) else { throw Failure(message: "windowAt needs x and y") }
         let ignore = Set((request["ignore"] as? [String]) ?? [])
         return windowAt(CGPoint(x: x, y: y), ignore: ignore)
+    case "screens":
+        return ["screens": screenList()]
     case "cursor":
         let location = CGEvent(source: nil)?.location ?? .zero
         return ["x": location.x, "y": location.y]
