@@ -1201,8 +1201,6 @@
             "description": "동료의 모든 실행이 여기에 기록돼요. 무엇을 왜 했는지 단계별로 확인할 수 있어요."
         },
         "tokens": "토큰 {total}개",
-        "tokensShort": "{total} 토큰",
-        "cached": "캐시 {total}",
         "cacheWrite": "캐시에 기록 {total}",
         "stepCount": "{count, plural, other {#단계}}",
         "step": "{number}단계",
@@ -1212,7 +1210,6 @@
     },
     "agentRunHistory": {
         "tokens": "토큰 {total}개",
-        "cached": "캐시 {total}",
         "stepCount": "{count, plural, other {#단계}}"
     },
     "agentPanelMemories": {

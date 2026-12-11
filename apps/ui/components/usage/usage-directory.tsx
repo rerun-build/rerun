@@ -13,20 +13,27 @@ import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { AlertTriangleIcon, BellIcon, CalendarClockIcon, KeyIcon, MonitorIcon, UsersIcon, WebhookIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
-import { NOT_RECORDED, UNKNOWN_MODEL, readableModelId, splitModelKey, type Granularity, type UsageRow } from './usage-model'
+import { NOT_RECORDED, UNKNOWN_MODEL, readableModelId, splitModelKey, splitTokens, type Granularity, type TokenCounts, type UsageRow } from './usage-model'
 
 export function useUsageFormat() {
     const locale = useLocale()
     const t = useTranslations('usage')
     return useMemo(() => {
         const money = (dollars: number) => formatNumber(dollars, locale, { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        const tokens = (n: number) => formatNumber(n, locale, { notation: 'compact', maximumFractionDigits: 1 })
         return {
             usd: (micros: number) => {
                 if (micros === 0) return money(0)
                 if (micros < 10_000) return t('lessThan', { amount: money(0.01) })
                 return money(micros / 1_000_000)
             },
-            tokens: (n: number) => formatNumber(n, locale, { notation: 'compact', maximumFractionDigits: 1 }),
+            tokens,
+            tokenSplit: (counts: TokenCounts) => {
+                const split = splitTokens(counts, tokens)
+                if (!split) return null
+                const { input, cached, output } = split
+                return cached ? t('runs.inCachedOut', { input, cached, output }) : t('runs.inOut', { input, output })
+            },
             count: (n: number) => formatNumber(n, locale),
             ago: (ms: number, now: number) => shortRelativeTime(new Date(ms).toISOString(), locale, new Date(now)),
             bucket: (start: number, granularity: Granularity) => formatDate(start, locale, granularity === 'hour' ? { hour: 'numeric' } : { month: 'short', day: 'numeric' }),

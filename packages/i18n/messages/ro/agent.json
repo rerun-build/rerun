@@ -1201,8 +1201,6 @@
             "description": "Fiecare rulare a coworkerului este înregistrată aici, astfel încât puteți vedea pas cu pas ce a făcut și de ce."
         },
         "tokens": "{total} tokeni",
-        "tokensShort": "{total} tok",
-        "cached": "{total} din cache",
         "cacheWrite": "{total} scriși în cache",
         "stepCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}",
         "step": "Pasul {number}",
@@ -1212,7 +1210,6 @@
     },
     "agentRunHistory": {
         "tokens": "{total} tokeni",
-        "cached": "{total} din cache",
         "stepCount": "{count, plural, one {# pas} few {# pași} other {# de pași}}"
     },
     "agentPanelMemories": {

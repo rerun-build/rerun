@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DAY, HOUR, NOT_RECORDED, readableModelId, autoGranularity, bucketStarts, bucketize, granularitiesFor, groupRows, loadWindow, matches, presetPeriod, previousPeriod, rangePeriod, reachesNow, sortRows, spendOf, splitModelKey, toUsageRow, totalsOf, usageCsv, EMPTY_FILTER_VALUES, type UsageRow } from './usage-model'
+import { DAY, HOUR, NOT_RECORDED, readableModelId, autoGranularity, bucketStarts, bucketize, granularitiesFor, groupRows, loadWindow, matches, presetPeriod, previousPeriod, rangePeriod, reachesNow, sortRows, spendOf, splitModelKey, splitTokens, toUsageRow, totalsOf, usageCsv, EMPTY_FILTER_VALUES, type UsageRow } from './usage-model'
 import type { WorkspaceUsageRun } from '@/app/api/_services/usage.service'
 
 const NOW = new Date(2026, 10, 26, 14, 20).getTime()
@@ -173,5 +173,21 @@ describe('readableModelId', () => {
         expect(readableModelId('openai/gpt-5.1-mini')).toBe('GPT-5.1 Mini')
         expect(readableModelId('llama-3.3-70b')).toBe('Llama 3.3 70B')
         expect(readableModelId('z-ai/glm-4.6')).toBe('GLM-4.6')
+    })
+})
+
+describe('splitTokens', () => {
+    const format = (n: number) => `${n}`
+
+    it('shows the cached tokens as part of the input', () => {
+        expect(splitTokens({ inputTokens: 111_600, cachedInputTokens: 16_800, outputTokens: 3_200 }, format)).toEqual({ input: '111600', cached: '16800', output: '3200' })
+    })
+
+    it('leaves the cache out when nothing came from it', () => {
+        expect(splitTokens({ inputTokens: 900, cachedInputTokens: 0, outputTokens: 40 }, format)).toEqual({ input: '900', cached: null, output: '40' })
+    })
+
+    it('gives nothing when the run recorded neither input nor output', () => {
+        expect(splitTokens({ cachedInputTokens: 5 }, format)).toBeNull()
     })
 })

@@ -6,6 +6,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/component
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelList, PanelScroller } from '@/components/ui/panel-list'
 import { PANEL_CARD, PANEL_CARD_INTERACTIVE } from '@/components/ui/panel-row'
+import { useUsageFormat } from '@/components/usage/usage-directory'
 import { SkeletonPanelRows, SkeletonRows } from '@/components/ui/skeleton'
 import { cn } from '@/lib/utils'
 import { modelLogLabel } from '@/lib/engine/models'
@@ -18,10 +19,6 @@ import { CheckIcon, ChevronRightIcon, ScrollTextIcon, XIcon } from '@/lib/icons'
 import { useLocale, useTranslations } from 'next-intl'
 import { createElement, useCallback, useEffect, useRef, useState } from 'react'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
-
-function runTokens(run: EngineRun): number | undefined {
-    return run.totalTokens ?? (((run.inputTokens ?? 0) + (run.outputTokens ?? 0)) || undefined)
-}
 
 function formatDuration(ms: number | null): string {
     if (ms == null) return ''
@@ -101,15 +98,13 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
     const t = useTranslations('agent.agentPanelLogs')
     const { name: brandName } = useBrand()
     const locale = useLocale()
-    const tokens = runTokens(run)
-    const usage = tokens ? t('tokens', { total: formatNumber(tokens, locale) }) : ''
-    const cached = run.cachedInputTokens ? t('cached', { total: formatNumber(run.cachedInputTokens, locale) }) : ''
-    const cacheWrite = run.cacheWriteTokens ? t('cacheWrite', { total: formatNumber(run.cacheWriteTokens, locale) }) : ''
+    const { tokenSplit, tokens } = useUsageFormat()
+    const usage = tokenSplit(run) ?? (run.totalTokens ? t('tokens', { total: formatNumber(run.totalTokens, locale) }) : '')
+    const cacheWrite = run.cacheWriteTokens ? t('cacheWrite', { total: tokens(run.cacheWriteTokens) }) : ''
     const trigger = run.triggerSlug ?? run.triggerSource
     const meta = [
         { key: 'steps', node: typeof run.stepCount === 'number' && t('stepCount', { count: run.stepCount }) },
         { key: 'usage', node: usage },
-        { key: 'cached', node: cached },
         { key: 'cacheWrite', node: cacheWrite },
         { key: 'model', node: run.model && <span className="font-mono">{modelLogLabel(run.model, brandName)}</span> },
         { key: 'trigger', node: trigger },
@@ -157,6 +152,8 @@ function StepRow({ step, tools }: { step: EngineRunStep; tools: EngineToolCall[]
     const t = useTranslations('agent.agentPanelLogs')
     const tCompaction = useTranslations('chat.compaction')
     const locale = useLocale()
+    const { tokenSplit } = useUsageFormat()
+    const usage = tokenSplit(step) ?? (step.totalTokens != null ? t('tokens', { total: formatNumber(step.totalTokens, locale) }) : null)
     const compaction = step.finishReason === COMPACTION_FINISH_REASON
     return (
         <div className="divide-y divide-border/40">
@@ -164,8 +161,7 @@ function StepRow({ step, tools }: { step: EngineRunStep; tools: EngineToolCall[]
                 <span className="font-medium">{compaction ? tCompaction('done') : t('step', { number: step.stepNumber })}</span>
                 {!compaction && step.finishReason && <span className="text-muted-foreground">{step.finishReason}</span>}
                 <span className="flex-1" />
-                {step.totalTokens != null && <span className="text-muted-foreground">{t('tokensShort', { total: formatNumber(step.totalTokens, locale) })}</span>}
-                {!!step.cachedInputTokens && <span className="text-muted-foreground">{t('cached', { total: formatNumber(step.cachedInputTokens, locale) })}</span>}
+                {usage && <span className="text-muted-foreground tabular-nums">{usage}</span>}
                 {step.durationMs != null && <span className="text-muted-foreground">{formatDuration(step.durationMs)}</span>}
             </div>
             {tools.length > 0 && (

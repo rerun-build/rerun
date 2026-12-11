@@ -207,7 +207,7 @@ export function RunsTable({ rows, now, labels, format }: { rows: UsageRow[]; now
                                         <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
                                             {starterCell}
                                             <span className="shrink-0">·</span>
-                                            <span className="tabular-nums">{row.cachedInputTokens ? t('inCachedOut', { input: format.tokens(row.inputTokens), cached: format.tokens(row.cachedInputTokens), output: format.tokens(row.outputTokens) }) : t('inOut', { input: format.tokens(row.inputTokens), output: format.tokens(row.outputTokens) })}</span>
+                                            <span className="tabular-nums">{format.tokenSplit(row)}</span>
                                         </div>
                                         <div className="mt-0.5 flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
                                             <span className="flex min-w-0 items-center gap-1.5">

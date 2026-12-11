@@ -1201,8 +1201,6 @@
             "description": "同事的每次运行都会记录在这里，您可以逐步查看它做了什么以及原因。"
         },
         "tokens": "{total} 个 token",
-        "tokensShort": "{total} tok",
-        "cached": "缓存 {total}",
         "cacheWrite": "写入缓存 {total}",
         "stepCount": "{count, plural, other {# 个步骤}}",
         "step": "第 {number} 步",
@@ -1212,7 +1210,6 @@
     },
     "agentRunHistory": {
         "tokens": "{total} 个 token",
-        "cached": "缓存 {total}",
         "stepCount": "{count, plural, other {# 个步骤}}"
     },
     "agentPanelMemories": {

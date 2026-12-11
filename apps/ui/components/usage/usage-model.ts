@@ -308,3 +308,16 @@ export function usageCsv(rows: UsageRow[], labels: CsvLabels): string {
     )
     return [header.join(','), ...lines].join('\n')
 }
+
+export type TokenCounts = { inputTokens?: number | null; cachedInputTokens?: number | null; outputTokens?: number | null }
+
+// Input and output apart, the cached tokens shown as the part of the input they are. Null when the
+// run recorded neither, so the caller can fall back on a bare total.
+export function splitTokens(counts: TokenCounts, format: (n: number) => string): { input: string; cached: string | null; output: string } | null {
+    if (counts.inputTokens == null && counts.outputTokens == null) return null
+    return {
+        input: format(counts.inputTokens ?? 0),
+        cached: counts.cachedInputTokens ? format(counts.cachedInputTokens) : null,
+        output: format(counts.outputTokens ?? 0),
+    }
+}

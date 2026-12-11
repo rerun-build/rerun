@@ -1311,8 +1311,6 @@
             "description": "Every run of your coworker is recorded here, so you can inspect step by step what it did and why."
         },
         "tokens": "{total} tokens",
-        "tokensShort": "{total} tok",
-        "cached": "{total} cached",
         "cacheWrite": "{total} written to cache",
         "stepCount": "{count, plural, one {# step} other {# steps}}",
         "step": "Step {number}",
@@ -1322,7 +1320,6 @@
     },
     "agentRunHistory": {
         "tokens": "{total} tokens",
-        "cached": "{total} cached",
         "stepCount": "{count, plural, one {# step} other {# steps}}"
     },
     "agentPanelMemories": {

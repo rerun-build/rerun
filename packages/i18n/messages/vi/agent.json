@@ -1201,8 +1201,6 @@
             "description": "Mọi lượt chạy của coworker đều được ghi lại ở đây, để bạn xem từng bước nó đã làm gì và vì sao."
         },
         "tokens": "{total} token",
-        "tokensShort": "{total} tok",
-        "cached": "{total} đã lưu đệm",
         "cacheWrite": "{total} đã ghi vào bộ đệm",
         "stepCount": "{count, plural, other {# bước}}",
         "step": "Bước {number}",
@@ -1212,7 +1210,6 @@
     },
     "agentRunHistory": {
         "tokens": "{total} token",
-        "cached": "{total} đã lưu đệm",
         "stepCount": "{count, plural, other {# bước}}"
     },
     "agentPanelMemories": {
