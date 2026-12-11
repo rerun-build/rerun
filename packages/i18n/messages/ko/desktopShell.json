@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, other {아래에서 기다리는 동료 #명}}"
     },
     "notchIsland": {
-        "label": "Rerun 아일랜드",
+        "label": "{brand} 아일랜드",
         "needsGo": "{name}의 허락이 필요해요",
         "asks": "{name}의 질문",
         "finished": "{name} 완료",
@@ -149,6 +149,6 @@
         "deny": "거부",
         "allow": "허용",
         "askChief": "Chief of Staff에게 묻기",
-        "openInRerun": "Rerun에서 열기"
+        "openInRerun": "{brand}에서 열기"
     }
 }

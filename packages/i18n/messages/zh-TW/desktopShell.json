@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, other {下方有 # 位同事等你處理}}"
     },
     "notchIsland": {
-        "label": "Rerun 動態島",
+        "label": "{brand} 動態島",
         "needsGo": "{name} 需要您的許可",
         "asks": "{name} 提問",
         "finished": "{name} 已完成",
@@ -149,6 +149,6 @@
         "deny": "拒絕",
         "allow": "允許",
         "askChief": "詢問 Chief of Staff",
-        "openInRerun": "在 Rerun 中開啟"
+        "openInRerun": "在 {brand} 中開啟"
     }
 }

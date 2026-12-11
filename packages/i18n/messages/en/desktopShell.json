@@ -182,7 +182,7 @@
         "waitingBelow": "{count, plural, one {# coworker needs you} other {# coworkers need you}} below"
     },
     "notchIsland": {
-        "label": "Rerun island",
+        "label": "{brand} island",
         "needsGo": "{name} needs your go",
         "asks": "{name} asks",
         "finished": "{name} finished",
@@ -190,6 +190,6 @@
         "deny": "Deny",
         "allow": "Allow",
         "askChief": "Ask the Chief of Staff",
-        "openInRerun": "Open in Rerun"
+        "openInRerun": "Open in {brand}"
     }
 }

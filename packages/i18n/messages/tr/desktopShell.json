@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, one {Aşağıda sizi bekleyen # coworker var} other {Aşağıda sizi bekleyen # coworker var}}"
     },
     "notchIsland": {
-        "label": "Rerun adası",
+        "label": "{brand} adası",
         "needsGo": "{name} onayınızı bekliyor",
         "asks": "{name} soruyor",
         "finished": "{name} tamamladı",
@@ -149,6 +149,6 @@
         "deny": "Reddet",
         "allow": "İzin ver",
         "askChief": "Chief of Staff'a sor",
-        "openInRerun": "Rerun'da aç"
+        "openInRerun": "{brand}'da aç"
     }
 }

@@ -141,7 +141,7 @@
         "waitingBelow": "下に、あなたを待っているコワーカーが{count, plural, other {#人}}います"
     },
     "notchIsland": {
-        "label": "Rerunアイランド",
+        "label": "{brand}アイランド",
         "needsGo": "{name}があなたの許可を求めています",
         "asks": "{name}から質問",
         "finished": "{name}が完了しました",
@@ -149,6 +149,6 @@
         "deny": "拒否",
         "allow": "許可",
         "askChief": "Chief of Staffに聞く",
-        "openInRerun": "Rerunで開く"
+        "openInRerun": "{brand}で開く"
     }
 }

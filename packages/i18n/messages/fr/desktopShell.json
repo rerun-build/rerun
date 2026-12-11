@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, one {# coworker vous attend plus bas} other {# coworkers vous attendent plus bas}}"
     },
     "notchIsland": {
-        "label": "Île Rerun",
+        "label": "Île {brand}",
         "needsGo": "{name} attend votre feu vert",
         "asks": "{name} demande",
         "finished": "{name} a terminé",
@@ -149,6 +149,6 @@
         "deny": "Refuser",
         "allow": "Autoriser",
         "askChief": "Demander au Chief of Staff",
-        "openInRerun": "Ouvrir dans Rerun"
+        "openInRerun": "Ouvrir dans {brand}"
     }
 }

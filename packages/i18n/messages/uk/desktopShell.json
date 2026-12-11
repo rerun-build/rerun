@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, one {# колега чекає на вас нижче} few {# колеги чекають на вас нижче} many {# колег чекають на вас нижче} other {# колеги чекають на вас нижче}}"
     },
     "notchIsland": {
-        "label": "Острів Rerun",
+        "label": "Острів {brand}",
         "needsGo": "{name} потрібен ваш дозвіл",
         "asks": "{name} запитує",
         "finished": "{name} завершує",
@@ -149,6 +149,6 @@
         "deny": "Відхилити",
         "allow": "Дозволити",
         "askChief": "Запитати Chief of Staff",
-        "openInRerun": "Відкрити в Rerun"
+        "openInRerun": "Відкрити в {brand}"
     }
 }

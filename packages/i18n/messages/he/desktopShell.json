@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, one {עמית אחד ממתין לך למטה} two {# עמיתים ממתינים לך למטה} other {# עמיתים ממתינים לך למטה}}"
     },
     "notchIsland": {
-        "label": "האי של Rerun",
+        "label": "האי של {brand}",
         "needsGo": "{name} צריך את האישור שלך",
         "asks": "{name} שואל",
         "finished": "{name} סיים",
@@ -149,6 +149,6 @@
         "deny": "לדחות",
         "allow": "לאשר",
         "askChief": "לשאול את Chief of Staff",
-        "openInRerun": "לפתוח ב-Rerun"
+        "openInRerun": "לפתוח ב-{brand}"
     }
 }

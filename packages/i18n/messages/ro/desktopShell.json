@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, one {# coworker vă așteaptă mai jos} few {# coworkeri vă așteaptă mai jos} other {# de coworkeri vă așteaptă mai jos}}"
     },
     "notchIsland": {
-        "label": "Insula Rerun",
+        "label": "Insula {brand}",
         "needsGo": "{name} are nevoie de acordul dumneavoastră",
         "asks": "{name} întreabă",
         "finished": "{name} a terminat",
@@ -149,6 +149,6 @@
         "deny": "Refuzați",
         "allow": "Permiteți",
         "askChief": "Întrebați Chief of Staff",
-        "openInRerun": "Deschideți în Rerun"
+        "openInRerun": "Deschideți în {brand}"
     }
 }

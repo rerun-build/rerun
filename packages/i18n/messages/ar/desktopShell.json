@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, zero {لا زميل بانتظارك} one {زميل واحد بانتظارك} two {زميلان بانتظارك} few {# زملاء بانتظارك} many {# زميلًا بانتظارك} other {# زميل بانتظارك}} في الأسفل"
     },
     "notchIsland": {
-        "label": "جزيرة Rerun",
+        "label": "جزيرة {brand}",
         "needsGo": "{name} ينتظر موافقتك",
         "asks": "{name} يسأل",
         "finished": "{name} أنهى المهمة",
@@ -149,6 +149,6 @@
         "deny": "رفض",
         "allow": "سماح",
         "askChief": "اسأل Chief of Staff",
-        "openInRerun": "فتح في Rerun"
+        "openInRerun": "فتح في {brand}"
     }
 }

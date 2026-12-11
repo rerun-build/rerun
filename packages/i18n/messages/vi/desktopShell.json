@@ -141,7 +141,7 @@
         "waitingBelow": "{count, plural, other {# coworker cần bạn}} ở phía dưới"
     },
     "notchIsland": {
-        "label": "Đảo Rerun",
+        "label": "Đảo {brand}",
         "needsGo": "{name} cần bạn đồng ý",
         "asks": "{name} hỏi",
         "finished": "{name} đã xong",
@@ -149,6 +149,6 @@
         "deny": "Từ chối",
         "allow": "Cho phép",
         "askChief": "Hỏi Chief of Staff",
-        "openInRerun": "Mở trong Rerun"
+        "openInRerun": "Mở trong {brand}"
     }
 }
