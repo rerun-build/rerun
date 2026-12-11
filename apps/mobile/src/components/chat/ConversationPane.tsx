@@ -1,8 +1,8 @@
-import { FORMER_MEMBER, QUOTE_FROM_USER, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type SessionStatus, classifyChatError } from '@rerun/contracts'
+import { FORMER_MEMBER, QUOTE_FROM_USER, appendAttachmentsRef, authorShortName, prependQuote, generalWindowOf, generalWindowStart, feedsToExtend, authorIdOf, runUsesScreen, scrollCueOf, screenSite, buildAttachmentsRef, findPendingAlert, findPendingHitl, findUnknownPendingCall, needsHuman, paidDataSourcesByTurn, pendingTakeover, quickRepliesOf, quickReplyDraft, type AgentModels, type AgentView, type PendingAlert, type SessionStatus, classifyChatError } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Alert, ScrollView, StyleSheet, View } from 'react-native'
-import Animated, { FadeInDown, FadeOutDown, LayoutAnimationConfig, SlideOutDown } from 'react-native-reanimated'
+import Animated, { FadeInDown, LayoutAnimationConfig } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
@@ -43,38 +43,32 @@ import { PillButton } from '@/components/ui/PillButton'
 import { spacing } from '@/theme/tokens'
 
 import { uploadAttachments, type ComposerAttachment } from './attachments'
-import { PinnedSkillProposal } from './cards/SkillProposalRow'
 import { CHAT_HEADER_HEIGHT } from './ChatHeader'
 import { Composer, type ComposerHandle } from './Composer'
 import { useChatMachineGate } from './MachineComposerNotice'
-import { EditingBanner } from './EditingBanner'
 import { ErrorCard, errorCardActions } from './ErrorCard'
 import { LimitPauseDivider } from './LimitPauseDivider'
+import { ConversationFooter } from './ConversationFooter'
 import { ConversationSkeleton } from './ConversationSkeleton'
 import { CoworkerEmptyState, ForemanEmptyState } from './EmptyStates'
 import type { StartedBy } from './origins/StartedByBanner'
 import type { VoiceSender } from './useVoiceMessage'
-import { AlertWidget } from './hitl/AlertWidget'
 import { HitlBlock, UnknownCallBlock } from './hitl/HitlBlock'
 import { LinkAuthorScope } from './link-origin'
-import { MentionsReadOnScreen } from './MentionsReadOnScreen'
 import { PendingHitlPill } from './hitl/PendingHitlPill'
-import { QueuedMessagePill } from './QueuedMessagePill'
 import { RISE_IN, ScrollToEndButton, SINK_OUT } from './ScrollToEndButton'
 import { replacesComposer } from './hitl/registry'
 import { HITL_WIDGETS } from './hitl/widgets'
 import { foremanMention, mentionAgentsOf, type MentionPeople, type MentionTrigger } from './mentions'
-import { SideQuestionCard, SideQuestionStrip } from './SideQuestionCard'
 import { runPhase, stepGroupShowsActivity } from './run-phase'
 import { RunStatus } from './RunStatus'
 import { ChatScreen } from './screen/ChatScreen'
 import { FloatingScreen, ScreenMirror } from './screen/FloatingScreen'
 import { useScreenInThread } from './screen/useScreenInThread'
 import { useTakeoverRequest } from './screen/useTakeoverRequest'
-import { Suggestions } from './Suggestions'
 import type { GeneralThreadFeed } from './threads/useGeneralThreads'
 import { Transcript } from './Transcript'
-import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
+import { QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
 import { transcriptScrollProps } from './transcript-scroll'
 import { useReadAbove } from './useReadAbove'
@@ -246,6 +240,12 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const waitingOnHuman = status !== null && status !== 'error' && needsHuman(status)
     const pendingAlert = status === 'awaiting_ack' && settled ? findPendingAlert(chat.messages) : null
     const alert = pendingAlert && (pendingAlert.toolCallId ?? pendingAlert.message) !== acknowledged ? pendingAlert : null
+    const acknowledgeShownAlert = async (shown: PendingAlert) => {
+        if (!caller || !chat.sessionId) return
+        await acknowledgeAlert(caller, chat.sessionId)
+        setAcknowledged(shown.toolCallId ?? shown.message)
+        onStatusChange()
+    }
     const unknownCall = pending || alert || !settled || !waitingOnHuman ? null : findUnknownPendingCall(chat.messages)
     const replies = !settled || pending || unknownCall || lastAssistant < 0 || lastAssistant !== chat.messages.length - 1 ? [] : quickRepliesOf(chat.messages[lastAssistant])
     // A General with no message yet but threads already opened shows them, not the empty state, as on the web.
@@ -545,54 +545,14 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         </Animated.View>
                     )}
 
-                    <View onLayout={event => setFooterHeight(event.nativeEvent.layout.height)} style={{ gap: spacing.md, width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: composerReplaced && !alert ? 0 : spacing.sm }}>
-                        {alert && (
-                            <Animated.View entering={FadeInDown.duration(280)} exiting={FadeOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <AlertWidget
-                                    message={alert.message}
-                                    onAcknowledge={async () => {
-                                        if (!caller || !chat.sessionId) return
-                                        await acknowledgeAlert(caller, chat.sessionId)
-                                        setAcknowledged(alert.toolCallId ?? alert.message)
-                                        onStatusChange()
-                                    }}
-                                />
-                            </Animated.View>
-                        )}
-                        {skillProposals.pinned.map(proposal => (
-                            <Animated.View key={proposal.id} entering={FadeInDown.duration(280)} exiting={FadeOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <PinnedSkillProposal proposal={proposal} pending={skillProposals.pendingId === proposal.id} onDecide={skillProposals.decide} />
-                            </Animated.View>
-                        ))}
-                        {aboveComposer}
-                        {machine.notice}
-                        {replies.length > 0 && !draft && !queued && <Suggestions items={replies} onPick={pickReply} />}
-                        {side.current && (
-                            <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
-                                <SideQuestionCard side={side.current} name={coworker.name} onClose={side.close} />
-                            </Animated.View>
-                        )}
-                        {queued && (
-                            <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
-                                <QueuedMessagePill items={queue.queue} busy={chat.busy} pending={stopping} onSendNow={sendQueuedNow} onRemove={queue.remove} onClear={queue.clear} />
-                            </Animated.View>
-                        )}
-                        {/* The composer's glass goes blank under a parent below full opacity, and when it is laid while
-                            moving: it comes back in place once a block is answered, and only leaves with a slide. */}
-                        {messageActions.editingId && <EditingBanner onCancel={cancelEdit} />}
-                        {quote && !messageActions.editingId && !composerReplaced && <QuoteBanner quote={quote} onShowSource={() => showQuoteSource(quote)} onRemove={() => setQuote(null)} />}
-                        {side.mode && !composerReplaced && (
-                            <Animated.View entering={FadeInDown.duration(200)} exiting={FadeOutDown.duration(200)} style={{ paddingHorizontal: spacing.md }}>
-                                <SideQuestionStrip name={coworker.name} onExit={side.exit} />
-                            </Animated.View>
-                        )}
-                        <MentionsReadOnScreen sessionId={chat.sessionId} shown={focused && chat.history === 'ready'} />
-                        {!composerReplaced && (
-                            <Animated.View exiting={SlideOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
-                                <Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked} />
-                            </Animated.View>
-                        )}
-                    </View>
+                    <ConversationFooter
+                        onHeight={setFooterHeight} coworkerName={coworker.name} composerReplaced={composerReplaced} alert={alert} onAcknowledgeAlert={acknowledgeShownAlert}
+                        skillProposals={skillProposals} aboveComposer={aboveComposer} machineNotice={machine.notice} replies={draft || queued ? [] : replies} onPickReply={pickReply}
+                        side={side} queue={queue} queued={!!queued} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
+                        editing={!!messageActions.editingId} onCancelEdit={cancelEdit} quote={quote} onShowQuoteSource={showQuoteSource} onRemoveQuote={() => setQuote(null)}
+                        sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}
+                        composer={<Composer ref={composer} value={draft} onChangeText={setDraft} attachments={attachments} onAttachmentsChange={setAttachments} skills={skills} mentionAgents={mentionAgents} mentionComputers={mentionComputers} mentionPeople={mentionPeople} triggers={isForeman ? FOREMAN_MENTION_TRIGGERS : undefined} onSend={() => submit(draft)} onStop={stopRun} running={chat.busy || uploading} placeholder={placeholder} model={model} onOpenModel={openModel} modelOf={{ agentId: coworker.id, name: coworker.name }} canAttach={canAttach && !answersBlock} voice={voice} autoFocus={!initialSessionId} side={messageActions.editingId ? undefined : side} sendDisabled={machine.sendBlocked} />}
+                    />
                 </View>
             </Animated.View>
         </QuoteReplyContext>
