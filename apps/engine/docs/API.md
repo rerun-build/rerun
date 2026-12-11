@@ -1959,7 +1959,8 @@ runs on a charter written in the engine, with no hub tool.
 Its tools only read, with one exception, `report_to_member`: `fs_`, `shared_` and `agent_files_` `read`, `list` and `search`, `web_search`
 and `web_fetch`, `memory_recall`, `skill_list`, `skill_read` and `skill_read_file`, `brain_search`,
 `brain_read` and `brain_proposals`, `schedule_list` and `schedule_get`, `shared_db_query` and
-`shared_db_schema`, `tool_result_read` for a result cut at 40,000 characters, plus the hub tools of its brief. No shell, no sub-agent, no call to a coworker,
+`shared_db_schema`, `tool_result_read` for a result cut at 40,000 characters, `conversation_search` and
+`conversation_read` for its own conversation, plus the hub tools of its brief. No shell, no sub-agent, no call to a coworker,
 no browser or computer, no card that asks someone, no write and no MCP server. On Claude and Codex
 the CLI starts none of its own servers, and Codex runs its shell in its `read-only` sandbox. A check-in
 proposes no skill and runs no curator.

@@ -46,6 +46,8 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
 
     memory_write: 'brain',
     memory_recall: 'brain',
+    conversation_search: 'search',
+    conversation_read: 'book',
     brain_search: 'brain',
     brain_read: 'brain',
     brain_propose: 'brain',

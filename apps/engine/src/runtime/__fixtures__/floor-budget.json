@@ -1,6 +1,6 @@
 {
     "systemChars": 38524,
-    "toolsChars": 43553,
+    "toolsChars": 44724,
     "sections": {
         "identity": 693,
         "vocabulary": 2045,
@@ -74,6 +74,8 @@
         "request_secret": 2118,
         "request_computer_link": 1236,
         "tool_result_read": 506,
+        "conversation_search": 654,
+        "conversation_read": 517,
         "tool_search": 1039,
         "tool_call": 1411
     }

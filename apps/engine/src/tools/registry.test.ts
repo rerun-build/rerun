@@ -120,6 +120,14 @@ describe('buildTools', () => {
         expect(names.some(name => name.startsWith('agent_files_'))).toBe(false)
     })
 
+    // RER-1039: what a compaction summarised stays readable, for a coworker, the Chief of Staff and a check-in alike.
+    it('always gives the tools that read the conversation back', async () => {
+        const conversation = ['conversation_search', 'conversation_read']
+        expect(await namesOf(ctxWith({ tools: Object.fromEntries(TOOL_KEYS.map(key => [key, false])) }))).toEqual(expect.arrayContaining(conversation))
+        expect(await namesOf(ctxWith({ kind: 'foreman' }))).toEqual(expect.arrayContaining(conversation))
+        expect(await namesOf(ctxWith({ kind: 'foreman' }, { readOnly: true }))).toEqual(expect.arrayContaining(conversation))
+    })
+
     it('drops a family when its switch is off, and nothing else', async () => {
         const allOn = Object.fromEntries(TOOL_KEYS.map(key => [key, true]))
         const all = await namesOf(ctxWith({ tools: allOn }, { callTargets: [{ id: 'peer', name: 'Peer' }] }))

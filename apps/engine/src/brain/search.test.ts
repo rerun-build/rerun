@@ -26,7 +26,8 @@ vi.mock('../memory/embed.js', () => ({
 const { describe, expect, it, beforeAll } = await import('vitest')
 const { writePage } = await import('./pages.js')
 const { embedPendingChunks } = await import('./embedding.js')
-const { searchBrain, toMatchQuery } = await import('./search.js')
+const { searchBrain } = await import('./search.js')
+const { toMatchQuery } = await import('../lib/fts.js')
 
 const filler = (word: string) => `${word} lorem ipsum `.repeat(30).trim()
 

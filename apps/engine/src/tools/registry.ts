@@ -32,6 +32,7 @@ import { foremanToolGroups, foremanTools } from './builtin/foreman.js'
 import { memberInstructionsTools } from './builtin/member-instructions.js'
 import { reportToMemberTool } from './builtin/checkin.js'
 import { agentFilesTools } from './builtin/agent-files.js'
+import { conversationTools } from './builtin/conversation.js'
 import { hasPendingSetup } from '../agents/setup.js'
 import { pooledMcpServers, pooledMcpToolSet } from './mcp-pool.js'
 import { capToolSet, toolResultReadTool } from './builtin/tool-result-file.js'
@@ -75,6 +76,8 @@ export const CHECKIN_TOOL_NAMES: ReadonlySet<string> = new Set([
     'web_search',
     'web_fetch',
     'tool_result_read',
+    'conversation_search',
+    'conversation_read',
     'memory_recall',
     'skill_list',
     'skill_read',
@@ -103,6 +106,7 @@ function checkinTools(ctx: RunContext): ToolSet {
         ...sharedTools(ctx),
         ...agentFilesTools(),
         ...toolResultReadTool(ctx.agent.id),
+        ...conversationTools(ctx),
         ...(cfg.web ? webTools(ctx) : {}),
         ...(cfg.memory ? memoryTools(ctx) : {}),
         ...(cfg.skills ? skillTools(ctx) : {}),
@@ -199,6 +203,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (hasPendingSetup(ctx.agent)) Object.assign(tools, installTools(ctx))
     // Any tool's result can be cut and saved, so the way to read the rest is always there.
     Object.assign(tools, toolResultReadTool(ctx.agent.id, untrusted))
+    // A compaction replaces the start of a conversation with a summary: its messages stay readable.
+    Object.assign(tools, conversationTools(ctx))
     if (config.readOnly) withoutWritingTools(tools)
     // The hub names the foreman's account tools apart from the engine's (coworker_db_query beside
     // db_query): one sharing a name would be replaced here without a word.

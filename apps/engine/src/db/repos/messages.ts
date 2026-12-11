@@ -4,6 +4,7 @@ import { PROVIDER_SWITCH_ENTRY, readProviderSwitchEntry, visibleText, type Messa
 import { getSystemDb } from '../systemDb.js'
 import { compactionCheckpoints, messages, type MessageRow } from '../schema.js'
 import { newId, nowIso } from '../../lib/ids.js'
+import { matchTerms, toMatchQuery } from '../../lib/fts.js'
 
 // What was said, which is not everything that carries a `text`: a reasoning part does too, and so
 // does the context the engine appends to a user turn. It feeds both the search index and the
@@ -118,6 +119,89 @@ export async function listMessagesFrom(agentId: string, sessionId: string, from:
     const start = await positionOf(agentId, sessionId, from)
     if (!start) return null
     return pageFrom(agentId, sessionId, start, null)
+}
+
+export type MessageHit = { id: string; role: string; createdAt: string; authorName: string | null; excerpt: string }
+
+const EXCERPT_REACH = 100
+
+type HitRow = Record<string, unknown>
+
+function hitOf(r: HitRow, excerpt: string): MessageHit {
+    return { id: String(r.id), role: String(r.role), createdAt: String(r.created_at), authorName: r.author_name == null ? null : String(r.author_name), excerpt }
+}
+
+function excerptAround(text: string, terms: string[]): string {
+    const lower = text.toLowerCase()
+    const at = Math.min(...terms.map(term => lower.indexOf(term)).filter(index => index >= 0))
+    const start = Math.max(0, at - EXCERPT_REACH)
+    const end = Math.min(text.length, at + EXCERPT_REACH)
+    return `${start > 0 ? '…' : ''}${text.slice(start, end)}${end < text.length ? '…' : ''}`
+}
+
+// What was said in one conversation, compacted away or not: the index holds the visible text of
+// every message, never another conversation's. The index cuts words on spaces, so Chinese or
+// Japanese, written without them, is found by the words it contains when the index finds nothing.
+export async function searchSessionMessages(agentId: string, sessionId: string, query: string, limit: number): Promise<MessageHit[]> {
+    const terms = matchTerms(query)
+    if (terms.length === 0) return []
+    const { client } = await getSystemDb(agentId)
+    const matched = await client.execute({
+        sql: `SELECT m.id, m.role, m.created_at, m.author_name, snippet(messages_fts, 0, '', '', '…', 32) AS excerpt
+              FROM messages_fts f
+              JOIN messages m ON m.id = f.message_id
+              WHERE messages_fts MATCH ? AND m.session_id = ?
+              ORDER BY f.rank LIMIT ?`,
+        args: [toMatchQuery(query), sessionId, limit],
+    })
+    if (matched.rows.length > 0) return matched.rows.map(r => hitOf(r, String(r.excerpt)))
+    const contained = await client.execute({
+        sql: `SELECT m.id, m.role, m.created_at, m.author_name, f.content
+              FROM messages m
+              JOIN messages_fts f ON f.message_id = m.id
+              WHERE m.session_id = ? AND (${terms.map(() => 'instr(lower(f.content), ?) > 0').join(' OR ')})
+              ORDER BY m.created_at DESC, m.rowid DESC LIMIT ?`,
+        args: [sessionId, ...terms, limit],
+    })
+    return contained.rows.map(r => hitOf(r, excerptAround(String(r.content), terms)))
+}
+
+export type SpokenMessage = { id: string; role: string; createdAt: string; authorName: string | null; text: string }
+
+// A turn stores its tool calls and their results as rows of their own, which say nothing a person
+// can read: the neighbours are counted among the messages that carry text. The path is read off the
+// row itself, so a message stored as a plain string never has its text parsed as JSON.
+const CARRIES_TEXT = sql`(json_type(${messages.contentJson}) = 'text' OR EXISTS (SELECT 1 FROM json_each(${messages.contentJson}) AS part WHERE json_extract(${messages.contentJson}, part.fullkey || '.type') = 'text'))`
+
+function spokenOf(row: MessageRow): SpokenMessage | null {
+    const text = extractText(JSON.parse(row.contentJson))
+    return text ? { id: row.id, role: row.role, createdAt: row.createdAt, authorName: row.authorName, text } : null
+}
+
+// The message and up to `around` messages with text on each side of it. Null when it is not a message
+// of this conversation.
+export async function readMessageInContext(agentId: string, sessionId: string, messageId: string, around: number): Promise<SpokenMessage[] | null> {
+    const position = await positionOf(agentId, sessionId, messageId)
+    if (!position) return null
+    const { db } = await getSystemDb(agentId)
+    const [target] = await db.select().from(messages).where(eq(messages.id, messageId)).limit(1)
+    const own = spokenOf(target) ?? { id: target.id, role: target.role, createdAt: target.createdAt, authorName: target.authorName, text: '' }
+    if (around === 0) return [own]
+    const at = sql`(${position.createdAt}, ${position.rowid})`
+    const earlier = await db
+        .select()
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), sql`${ROW_POSITION} < ${at}`, CARRIES_TEXT))
+        .orderBy(desc(messages.createdAt), desc(sql`rowid`))
+        .limit(around)
+    const later = await db
+        .select()
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), sql`${ROW_POSITION} > ${at}`, CARRIES_TEXT))
+        .orderBy(asc(messages.createdAt), asc(sql`rowid`))
+        .limit(around)
+    const spoken = (rows: MessageRow[]) => rows.flatMap(row => spokenOf(row) ?? [])
+    return [...spoken(earlier).reverse(), own, ...spoken(later)]
 }
 
 // Two messages of one turn can share a millisecond, so the insertion order breaks the tie.

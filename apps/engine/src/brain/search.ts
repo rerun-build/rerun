@@ -1,6 +1,7 @@
 import type { BrainPageRef, BrainPageType } from '@rerun/contracts'
 import { getBrainDb } from '../db/brainDb.js'
 import { embedText } from '../memory/embed.js'
+import { toMatchQuery } from '../lib/fts.js'
 import { parseTags } from './pages.js'
 
 export type BrainPassage = { heading: string; content: string }
@@ -24,13 +25,6 @@ const MAX_RELATED = 8
 // a page of the coworker's own Box over its neighbour, never over a page two ranks up or found in
 // one more list.
 const OWN_BOX_BOOST = 1.02
-
-// Unicode-aware on purpose: the brain of a French company is written in French, and stripping
-// everything outside a-z would turn "procédure" into "proc dure".
-export function toMatchQuery(query: string): string {
-    const terms = query.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? []
-    return [...new Set(terms.filter(t => t.length > 1))].map(t => `"${t}"`).join(' OR ')
-}
 
 // Vector distances and FTS ranks live on different scales, so they are fused by rank rather than
 // by raw score.

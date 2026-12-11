@@ -186,6 +186,7 @@ describe('compaction in the middle of a run', () => {
 
         const checkpoint = await getLatestCheckpoint(id, session.id)
         expect(checkpoint?.summaryJson).toContain(SUMMARY_PREAMBLE)
+        expect(checkpoint?.summaryJson).toContain('conversation_search')
         expect(checkpoint?.summaryJson).toContain('RUN SUMMARY')
         expect(checkpoint?.summaryJson).not.toContain(IN_RUN_SUMMARY_PREAMBLE)
 
