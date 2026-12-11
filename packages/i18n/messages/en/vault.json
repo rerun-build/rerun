@@ -94,6 +94,7 @@
         "moreScopes": "A coworker needs {count, plural, one {a permission} other {# permissions}} {name} didn't grant. Connect again to allow {count, plural, one {it} other {them}}.",
         "notSetUp": "{name} is not set up yet.",
         "reconnect": "Reconnect",
+        "changeCredentials": "Change credentials",
         "everyone": "Every coworker",
         "everyoneHint": "Coworkers added later get it too.",
         "coworkers": "Coworkers",

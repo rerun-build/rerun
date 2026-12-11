@@ -78,6 +78,7 @@
         "moreScopes": "有同事需要 {name} 未授予的 {count, plural, other {# 項權限}}。重新連線即可授予。",
         "notSetUp": "{name} 尚未設定。",
         "reconnect": "重新連線",
+        "changeCredentials": "變更憑證",
         "everyone": "所有同事",
         "everyoneHint": "之後新增的同事也會取得。",
         "coworkers": "同事",

@@ -78,6 +78,7 @@
         "moreScopes": "Bir coworker, {name} uygulamasının vermediği {count, plural, one {bir izne} other {# izne}} ihtiyaç duyuyor. {count, plural, one {İzin vermek} other {İzinleri vermek}} için yeniden bağlanın.",
         "notSetUp": "{name} henüz kurulmadı.",
         "reconnect": "Yeniden bağlan",
+        "changeCredentials": "Kimlik bilgilerini değiştir",
         "everyone": "Tüm coworker'lar",
         "everyoneHint": "Sonradan eklenen coworker'lar da erişim alır.",
         "coworkers": "Coworker'lar",

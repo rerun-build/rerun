@@ -78,6 +78,7 @@
         "moreScopes": "Un coworker necesita {count, plural, one {un permiso} other {# permisos}} que {name} no concedió. Vuelve a conectarlo para {count, plural, one {permitirlo} other {permitirlos}}.",
         "notSetUp": "{name} todavía no está configurada.",
         "reconnect": "Volver a conectar",
+        "changeCredentials": "Cambiar credenciales",
         "everyone": "Todos los coworkers",
         "everyoneHint": "Los coworkers que se añadan después también la tendrán.",
         "coworkers": "Coworkers",

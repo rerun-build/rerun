@@ -78,6 +78,7 @@
         "moreScopes": "Un coworker are nevoie de {count, plural, one {o permisiune} few {# permisiuni} other {# de permisiuni}} pe care {name} nu le-a acordat. Conectați-vă din nou pentru a le permite.",
         "notSetUp": "{name} nu este încă configurat.",
         "reconnect": "Reconectați",
+        "changeCredentials": "Schimbați datele de autentificare",
         "everyone": "Toți coworkerii",
         "everyoneHint": "Și coworkerii adăugați ulterior îl primesc.",
         "coworkers": "Coworkeri",

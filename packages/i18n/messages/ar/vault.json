@@ -78,6 +78,7 @@
         "moreScopes": "يحتاج زميل إلى {count, plural, zero {أذونات} one {إذن واحد} two {إذنين} few {# أذونات} many {# إذنًا} other {# إذن}} لم يمنحها {name}. اتصل مرة أخرى للسماح بها.",
         "notSetUp": "{name} غير مُعَد بعد.",
         "reconnect": "إعادة الربط",
+        "changeCredentials": "تغيير بيانات الاعتماد",
         "everyone": "كل الزملاء",
         "everyoneHint": "يحصل عليه أيضًا الزملاء الذين يُضافون لاحقًا.",
         "coworkers": "الزملاء",

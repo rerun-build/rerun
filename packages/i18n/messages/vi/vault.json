@@ -78,6 +78,7 @@
         "moreScopes": "Một coworker cần {count, plural, other {# quyền}} mà {name} chưa cấp. Hãy kết nối lại để cho phép.",
         "notSetUp": "{name} chưa được thiết lập.",
         "reconnect": "Kết nối lại",
+        "changeCredentials": "Đổi thông tin đăng nhập",
         "everyone": "Mọi coworker",
         "everyoneHint": "Các coworker thêm sau cũng sẽ có.",
         "coworkers": "Coworker",

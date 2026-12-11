@@ -78,6 +78,7 @@
         "moreScopes": "Een coworker heeft {count, plural, one {een toestemming} other {# toestemmingen}} nodig die {name} niet heeft gegeven. Verbind opnieuw om {count, plural, one {die} other {ze}} toe te staan.",
         "notSetUp": "{name} is nog niet ingesteld.",
         "reconnect": "Opnieuw verbinden",
+        "changeCredentials": "Inloggegevens wijzigen",
         "everyone": "Elke coworker",
         "everyoneHint": "Coworkers die later bijkomen, krijgen het ook.",
         "coworkers": "Coworkers",
