@@ -139,7 +139,22 @@
         "addServers": "Ajouter {count} serveurs",
         "incomplete": "Donnez à chaque serveur un nom et une adresse ou une commande",
         "partlyAdded": "{count, plural, one {# serveur ajouté, le suivant a échoué : {reason}} other {# serveurs ajoutés, le suivant a échoué : {reason}}}",
-        "addHeader": "Ajouter un en-tête"
+        "addHeader": "Ajouter un en-tête",
+        "auth": {
+            "key": "Clé API",
+            "keyPlaceholder": "Collez la clé",
+            "keyHint": "Envoyée à chaque appel. Pas de connexion par le navigateur.",
+            "emptyKeyHint": "Laissez vide pour vous connecter depuis le navigateur si le serveur le demande.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "Dans l'adresse",
+                "bearerShort": "Bearer",
+                "queryShort": "Dans l'URL"
+            },
+            "param": "Nom du paramètre",
+            "useHeaders": "Utiliser des en-têtes personnalisés",
+            "useKey": "Utiliser une clé API"
+        }
     },
     "editMcp": {
         "title": "Serveur",
