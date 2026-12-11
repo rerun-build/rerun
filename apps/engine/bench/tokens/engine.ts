@@ -52,7 +52,8 @@ const { parseJsonEventStream, uiMessageChunkSchema } = await import('ai')
 
 await migrate()
 export const app = createServer()
-const json = { 'content-type': 'application/json' }
+// A bench linked to a hub sets RERUN_API_KEY, which the engine's own routes then ask for too.
+const json = { 'content-type': 'application/json', ...(process.env.RERUN_API_KEY ? { authorization: `Bearer ${process.env.RERUN_API_KEY}` } : {}) }
 
 export type Provider = 'openrouter' | 'claude' | 'codex'
 export const PROVIDER = (process.env.PROVIDER ?? 'openrouter') as Provider

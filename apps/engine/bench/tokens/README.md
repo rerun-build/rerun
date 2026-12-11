@@ -22,6 +22,7 @@ records.
 | `call` | `scenarios.ts` | a coworker that calls another one twice, each call a new session |
 | `mcp` | `scenarios.ts` | a Microsoft 365 connector too heavy to send (`fixtures/graph-mcp.mjs`): the agenda of the day through `mcp_search` and `mcp_call` |
 | `routine` | `routine.ts` | the same routine run cold, 2 minutes later, then 10 minutes later |
+| `routing` | `routing.ts` | 8 conversations on a fixed model, then on Smart routing (light routes on Haiku): the routed ones must cost less or as much, and never change model mid-conversation |
 | `floor` | `floor.ts` | one "Hello": the request split by section of the prompt and by tool schema |
 
 Each scenario checks its answers in code (an exact figure, a file written, a fact recalled), never with
@@ -35,6 +36,7 @@ From `apps/engine`:
 SCENARIO=research PROVIDER=openrouter LABEL=before npx tsx bench/tokens/session.ts
 SCENARIO=ops PROVIDER=claude MODEL=claude-sonnet-5-5 LABEL=before npx tsx bench/tokens/session.ts
 LABEL=before npx tsx bench/tokens/routine.ts
+LABEL=routing npx tsx bench/tokens/routing.ts --budget=5
 LABEL=before npx tsx bench/tokens/floor.ts
 npx tsx bench/tokens/compare.ts --before=before --after=after
 ```

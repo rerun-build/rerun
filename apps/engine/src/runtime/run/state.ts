@@ -1,4 +1,4 @@
-import type { ContextOccupancy, ProviderSwitch } from '@rerun/contracts'
+import type { ContextOccupancy, ProviderSwitch, RouteChoice } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
 import type { ModelOverride } from '../../agents/providers.js'
 import type { QuickRepliesCapture } from '../../agents/quick-replies-stream.js'
@@ -19,6 +19,9 @@ export type AttemptState = {
     providerSwitch: ProviderSwitch | undefined
     // The switch lines not stored yet beside a message of the run.
     unstoredSwitches: ProviderSwitch[]
+    // The route Smart routing picked for the turn, and its line while it is not stored yet.
+    route: RouteChoice | undefined
+    unstoredRoute: RouteChoice | undefined
     closeTools: () => Promise<void>
     closeModel: () => Promise<void>
     closeRelays: () => Promise<void>

@@ -1,5 +1,5 @@
 import { streamText, wrapLanguageModel, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
-import { bestEffort, RERUN_CONNECTION_ID, providerSwitchEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RunErrorCode } from '@rerun/contracts'
+import { bestEffort, RERUN_CONNECTION_ID, providerSwitchEntry, routeEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RouteChoice, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
 import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, runContextWindow } from './compaction/compact.js'
@@ -15,6 +15,7 @@ import { offersQuickReplies, type QuickRepliesCapture } from '../agents/quick-re
 import { forgetCodexThread, rememberCodexThread } from '../agents/codex-threads.js'
 import { toOverride, type RunModel } from '../agents/availability.js'
 import { limitReached } from '../agents/backups.js'
+import { routeTurn } from '../agents/routing.js'
 import { claudeTokenOf } from '../connections/claude-token.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
 import { planLimitsReaderOf } from '../connections/plan-limit-readers.js'
@@ -23,6 +24,7 @@ import type { LoadedAgent } from '../agents/types.js'
 import { appendMessage, deleteMessage, lastMessageId, setMessageToolCalls } from '../db/repos/messages.js'
 import type { MessageRow } from '../db/schema.js'
 import { bumpRunStep, setRunStarter, startRun } from '../db/repos/runs.js'
+import { clearSessionRoute } from '../db/repos/sessions.js'
 import { settledWithin } from '../lib/abort.js'
 import { logger } from '../lib/logger.js'
 import { newId } from '../lib/ids.js'
@@ -69,13 +71,15 @@ export type AgentRun = {
     // The line the chat shows before this attempt's answer, when it runs on another model than the
     // conversation's last one.
     providerSwitch?: ProviderSwitch
+    // The line the chat shows before this attempt's answer when Smart routing just picked its route.
+    route?: RouteChoice
     contextUsage?: () => ContextOccupancy | undefined
     quickReplies?: () => QuickRepliesCapture | undefined
 }
 
 // What a backup takes over from the attempt that hit the limit: the run's abort controller and
 // session claim, the subscriptions already tried, and the switch lines not yet stored with a message.
-type Handover = { controller: AbortController; tried: Set<string>; to: RunModel; change: ProviderSwitch; unstored: ProviderSwitch[]; steps: number }
+type Handover = { controller: AbortController; tried: Set<string>; to: RunModel; change: ProviderSwitch; unstored: ProviderSwitch[]; steps: number; route: RouteChoice | undefined; unstoredRoute: RouteChoice | undefined }
 
 export type { RunTrigger }
 
@@ -87,7 +91,23 @@ export async function runAgent(agent: LoadedAgent, sessionId: string, userText: 
     return runTurn(agent, sessionId, userText, override, writer, runId, trigger, undefined, resume)
 }
 
-async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: string, override: ModelOverride | undefined, writer: UIMessageStreamWriter | undefined, runId: string | undefined, trigger: RunTrigger, handover: Handover | undefined, resume?: LimitResume): Promise<AgentRun> {
+// Smart routing picks the model of a conversation a person writes in, unless a model was asked for this
+// turn: an automation's own (picked when it was saved), a peer's call, a backup or a resumed turn.
+function routesTurn(trigger: RunTrigger, override: ModelOverride | undefined, handover: Handover | undefined, resume: LimitResume | undefined): boolean {
+    return trigger.source === 'chat' && trigger.calledBy === undefined && !override?.connectionId && !override?.model && !handover && !resume
+}
+
+async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: string, askedOverride: ModelOverride | undefined, writer: UIMessageStreamWriter | undefined, runId: string | undefined, trigger: RunTrigger, handover: Handover | undefined, resume?: LimitResume): Promise<AgentRun> {
+    // Asked alongside the start of the run: the hub answers in ~210 ms, the run row and its event take
+    // about as long. Never rejects: a run that cannot be routed keeps its coworker's model. A Stop
+    // during the question aborts it (see `registerRunAbort` below).
+    const routing = new AbortController()
+    const routedP = routesTurn(trigger, askedOverride, handover, resume)
+        ? routeTurn({ agent: baseAgent, sessionId, message: userText, signal: routing.signal }).catch(err => {
+              if (!routing.signal.aborted) logger.warn({ err, agent: baseAgent.id, session: sessionId }, 'routing the conversation failed')
+              return null
+          })
+        : Promise.resolve(null)
     // The run row and its abort controller exist before any preparation step can throw: for chat
     // and headless callers the row was already inserted, and a throw in `resolveRunModel` or the
     // tool/MCP setup would otherwise leave it `running` forever with no terminal event for the hub.
@@ -109,7 +129,15 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // The hub lifts the pause on this start: it has to land before this run, if it pauses again, says so.
         if (resume || liftedPause) await started
     }
+    // Registered before the route is awaited, so a Stop sent while the hub answers finds the run.
     const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : undefined })
+    if (controller.signal.aborted) routing.abort()
+    else controller.signal.addEventListener('abort', () => routing.abort(), { once: true })
+    const routed = await routedP
+    // A turn that runs off its route leaves the conversation without one: a route held from before
+    // would otherwise come back mid-conversation, warm cache and all, once Smart routing is on again.
+    if (!routed && !handover && !controller.signal.aborted) bestEffort(clearSessionRoute(baseAgent.id, sessionId), 'clearing the route of the conversation failed', { agent: baseAgent.id, session: sessionId })
+    const override = routed?.override ?? askedOverride
     // Its own signal rather than the run's: a turn handed over to a backup goes on in the same run.
     const attempt = new AbortController()
     const attemptSignal = AbortSignal.any([controller.signal, attempt.signal])
@@ -130,6 +158,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         model: opening.model,
         providerSwitch: handover?.change,
         unstoredSwitches: [...(handover?.unstored ?? []), ...(handover ? [handover.change] : [])],
+        route: handover ? handover.route : routed?.choice,
+        unstoredRoute: handover ? handover.unstoredRoute : routed?.announce ? routed.choice : undefined,
         closeTools: async () => {},
         closeModel: async () => {},
         closeRelays: async () => {},
@@ -206,7 +236,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const storeSwitches = async (rows: MessageRow[]): Promise<Map<string, unknown[]>> => {
         const sidecar = new Map<string, unknown[]>()
         const first = rows.find(row => row.role === 'assistant')
-        if (first && state.unstoredSwitches.length) sidecar.set(first.id, state.unstoredSwitches.splice(0).map(providerSwitchEntry))
+        const route = first && state.unstoredRoute ? [routeEntry(state.unstoredRoute)] : []
+        if (route.length) state.unstoredRoute = undefined
+        if (first && (route.length || state.unstoredSwitches.length)) sidecar.set(first.id, [...route, ...state.unstoredSwitches.splice(0).map(providerSwitchEntry)])
         return sidecar
     }
     const writeSidecar = async (sidecar: Map<string, unknown[]>): Promise<void> => {
@@ -229,7 +261,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         logger.warn({ agent: state.agent.id, run: run.id, from: `${state.connection?.id}:${state.model}`, to: `${to.connection?.id}:${to.model}` }, 'subscription limit reached, handing the turn to a backup')
         let outcome: AttemptOutcome
         try {
-            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, to, change, unstored: state.unstoredSwitches, steps: state.steps }, resume)
+            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, to, change, unstored: state.unstoredSwitches, steps: state.steps, route: state.route, unstoredRoute: state.unstoredRoute }, resume)
             outcome = { kind: 'handover', next }
         } catch (err) {
             // The backup's own preparation failed and already closed the run, row and event included.
@@ -272,6 +304,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     })
 
     try {
+        // Stopped before it began (during the routing, or a coworker being deleted): closed as cancelled.
+        controller.signal.throwIfAborted()
         const prepared = await prepareRun(state, { baseAgent, sessionId, runId: run.id, userText, override, trigger, author, writer, handedTo: handover?.to, continuing, readOnly, tried, attemptSignal, partialResults, skillProposals, onBackup })
         const { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackMcp, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId } = prepared
         const { agent, connection, provider, model } = state
@@ -448,7 +482,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         })().catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'run drain failed'))
 
         const settledRun = settledPromise.then(outcome => (outcome.kind === 'handover' ? outcome.next.settled : outcome))
-        return { result, runId: run.id, settled: settledRun, attempt: settledPromise, provider, model, providerSwitch: state.providerSwitch, contextUsage: state.contextUsage, quickReplies: state.quickReplies }
+        return { result, runId: run.id, settled: settledRun, attempt: settledPromise, provider, model, providerSwitch: state.providerSwitch, route: routed?.announce ? routed.choice : undefined, contextUsage: state.contextUsage, quickReplies: state.quickReplies }
     } catch (err) {
         // Everything past `streamText` is handled by its own callbacks: the `return` above makes
         // this catch unreachable once the stream has started, so a run is closed exactly once.

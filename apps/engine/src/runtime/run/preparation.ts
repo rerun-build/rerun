@@ -123,7 +123,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
 
     ctx.runId = runId
     const triggerSlug = 'slug' in trigger ? trigger.slug : null
-    bestEffort(setRunContext(agent.id, runId, { provider, model, triggerSource: trigger.source, triggerSlug }), 'storing the run context failed', { agent: agent.id, run: runId })
+    bestEffort(setRunContext(agent.id, runId, { provider, model, triggerSource: trigger.source, triggerSlug, routeJson: state.route ? JSON.stringify(state.route) : null }), 'storing the run context failed', { agent: agent.id, run: runId })
 
     const instructing = setup.handedTo ? undefined : instructingMember(ctx)
     const memberInstructionsP = instructing

@@ -16,6 +16,7 @@ export const HUB_ROUTES = {
     search: '/api/search',
     fetch: '/api/fetch',
     screen: '/api/screen',
+    route: '/api/route',
     embed: '/api/embed',
     llm: '/api/llm',
     llmModels: '/api/llm/models',
