@@ -1,6 +1,7 @@
 'use server'
 
 import { ADDON_MAX_QUANTITIES, ORGANIZATION_API_ACCESS, ORGANIZATION_CREDIT_MAX_USD, ORGANIZATION_CREDIT_MIN_USD, THEME_FONT_ROLES, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, type OrganizationTheme, workspaceSettingsSchema, type OrganizationModels, type RerunTier, type UpdateOrganizationModels, type UpdateWorkspaceModels, type WorkspaceSettings } from '@rerun/contracts'
+import { getLocale } from 'next-intl/server'
 import { z } from 'zod'
 
 import { AuthorizationError } from '@/app/api/_auth/errors'
@@ -89,7 +90,7 @@ export async function loadOrganizationOverviewAction(): Promise<Result<Organizat
 export async function listOrganizationChangelogAction(): Promise<Result<ChangelogFeed>> {
     try {
         const ctx = await requireOrganizationContext()
-        return { ok: true, ...(await readChangelogFeed(ctx.supabase, ctx.userId, 'console')) }
+        return { ok: true, ...(await readChangelogFeed(ctx.supabase, ctx.userId, 'console', await getLocale())) }
     } catch (err) {
         return refused(err)
     }
