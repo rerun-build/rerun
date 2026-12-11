@@ -168,7 +168,36 @@
             "confirm": "להפעיל מחדש"
         },
         "restarting": "המכונה מופעלת מחדש",
-        "summary": "{state}, דיסק {percent}%"
+        "summary": "{state}, דיסק {percent}%",
+        "size": {
+            "title": "גודל המכונה",
+            "description": "המכונה של {name}: זיכרון, מעבדים ודיסק.",
+            "rows": {
+                "organization": "הארגון שלך משלם",
+                "machine": "המכונה"
+            },
+            "cost": {
+                "more": "{amount} יותר בחודש, החל מהיום",
+                "less": "{amount} פחות בחודש, החל מהחשבונית הבאה"
+            },
+            "grows": "מופעלת מחדש פעם אחת, בפחות מדקה",
+            "shrinks": "עוברת למכונה חדשה, כמה דקות במצב לא מקוון",
+            "keeps": "הקבצים, העמיתים והצ׳אטים נשארים.",
+            "move": "לעבור למכונה {size}",
+            "tooFull": "התוכן תופס {used} GB, יותר מדי בשביל {disk} GB.",
+            "resizing": "בשינוי גודל, מוכנה בעוד כמה דקות",
+            "changeSize": "לשנות גודל"
+        },
+        "perf": {
+            "title": "מכונה",
+            "now": "כרגע",
+            "day": "24 השעות האחרונות",
+            "overloaded": "עומס יתר במשך {duration} ב־24 השעות האחרונות{count, plural, =0 {} one { · משימה אחת נכשלה} two { · שתי משימות נכשלו} other { · # משימות נכשלו}}",
+            "calm": "אין עומס יתר ב־24 השעות האחרונות",
+            "notRunning": "הנתונים יוצגו כשהמכונה תפעל",
+            "ago": "לפני 24 שעות",
+            "nowTick": "עכשיו"
+        }
     },
     "danger": {
         "archive": "לארכב",
@@ -738,6 +767,8 @@
         "monthly": "{amount} לחודש",
         "perWorkspace": "{amount} לכל סביבת עבודה, לא כולל מסים",
         "perWorkspaceAndApps": "{workspace} לכל סביבת עבודה ו־{apps} לאפליקציות Pro, לא כולל מסים",
+        "perWorkspaceAndMachines": "{workspace} לכל סביבת עבודה ו־{machines} למכונות גדולות יותר, לא כולל מסים",
+        "perWorkspaceAppsAndMachines": "{workspace} לכל סביבת עבודה, {apps} לאפליקציות Pro ו־{machines} למכונות גדולות יותר, לא כולל מסים",
         "renews": "מתחדש ב-{date}",
         "pastDue": "התשלום האחרון שלך נכשל",
         "endsOn": "מסתיים ב-{date}",

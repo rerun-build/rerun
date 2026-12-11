@@ -338,6 +338,7 @@
     "removeServerFailed": "Der Server konnte nicht entfernt werden",
     "resetAppFailed": "App konnte nicht zurückgesetzt werden",
     "restartMachineFailed": "Die Maschine des Workspace konnte nicht neu gestartet werden",
+    "resizeMachineFailed": "Die Größe der Maschine des Workspace konnte nicht geändert werden",
     "resumeSubscriptionFailed": "Dein Abo konnte nicht fortgesetzt werden",
     "saveBusinessDetailsFailed": "Deine Unternehmensdaten konnten nicht gespeichert werden",
     "saveCardFailed": "Deine Karte konnte nicht gespeichert werden",

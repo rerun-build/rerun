@@ -37,7 +37,7 @@ const TAGS = [
 function tagOf(route) {
     const [first, , third] = route.split('/').filter(Boolean)
     if (first !== 'workspaces') return first === 'usage' ? 'credit' : first
-    if (third === undefined || third === 'archive' || third === 'restore') return 'workspaces'
+    if (third === undefined || third === 'archive' || third === 'restore' || third === 'resize') return 'workspaces'
     if (third === 'invitations') return 'members'
     if (third === 'usage') return 'credit'
     if (third === 'tools') return 'workspace-tools'

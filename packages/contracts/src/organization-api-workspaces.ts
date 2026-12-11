@@ -1,7 +1,8 @@
 import { z } from 'zod'
 
-import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, newWorkspaceMemberSchema, operation, organizationWorkspaceSchema, pageOf, queryBoolean, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath } from './organization-api-schemas.js'
+import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, newWorkspaceMemberSchema, operation, organizationWorkspaceSchema, pageOf, queryBoolean, resizeOrganizationWorkspaceSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath } from './organization-api-schemas.js'
 import { workspaceRoleSchema } from './board.js'
+import { MACHINE_DISK_FILL_LIMIT } from './machine.js'
 
 // The operations of the organization API on its clients' workspaces: the workspaces themselves, their
 // members and invitations, their Boxes and their coworkers. Assembled into `organizationApi`.
@@ -55,6 +56,16 @@ export const workspaceOperations = {
         access: 'write',
         description: 'Bring an archived workspace back, while the quantity paid for leaves room for it.',
         params: workspacePath,
+        response: organizationWorkspaceSchema,
+    }),
+    resizeWorkspace: operation({
+        method: 'POST',
+        path: '/workspaces/{workspaceId}/resize',
+        access: 'write',
+        ownerOnly: true,
+        description: `Change the size of the machine a workspace runs on. A larger one is charged to your card at once, prorated, and grows in place with one restart; a smaller one moves the workspace to a fresh machine, a few minutes offline, and costs less from the next invoice, with no refund. Files, coworkers and chats stay. Refused with \`refused\` and the reason \`machineDataTooBig\` when what the machine holds would fill more than ${MACHINE_DISK_FILL_LIMIT * 100}% of the smaller disk, \`chargeRefused\` when the card declines. Owner keys only.`,
+        params: workspacePath,
+        body: resizeOrganizationWorkspaceSchema,
         response: organizationWorkspaceSchema,
     }),
     deleteWorkspace: operation({

@@ -18,6 +18,7 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     readOrganizationMachine: async () => null,
     readOrganizationMachines: async () => new Map(),
 }))
+vi.mock('@rerun/cloud/engines', async importOriginal => ({ ...(await importOriginal<object>()), readMachine: async () => null, readMachineSaturation: async () => null }))
 vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: mocks.machine, subscriptionStillCharges: async () => false }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: false, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.test/og') }))

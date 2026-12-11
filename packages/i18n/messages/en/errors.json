@@ -434,6 +434,7 @@
     "removeServerFailed": "Failed to remove the server",
     "resetAppFailed": "Failed to reset app",
     "restartMachineFailed": "Failed to restart the workspace machine",
+    "resizeMachineFailed": "Failed to change the size of the workspace machine",
     "resumeSubscriptionFailed": "Failed to resume your subscription",
     "saveBusinessDetailsFailed": "Failed to save your business details",
     "saveCardFailed": "Failed to save your card",

@@ -89,7 +89,7 @@ afterEach(() => {
     vi.useRealTimers()
 })
 
-const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, ...overrides })
+const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, sizing: { size: 'small', storagePacks: 0, giftedStorageGib: 0, resizing: false, reading: null, saturation: null }, ...overrides })
 const overview = (workspaces = [workspace()], reserve = 1000) => ({ workspaces, maxWorkspaces: 3, reserveMicros: reserve * MICROS_PER_CREDIT })
 const people = () => ({
     members: [

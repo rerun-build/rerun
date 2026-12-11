@@ -168,7 +168,36 @@
             "confirm": "再起動"
         },
         "restarting": "マシンを再起動しています",
-        "summary": "{state}、ディスク{percent}%"
+        "summary": "{state}、ディスク{percent}%",
+        "size": {
+            "title": "マシンサイズ",
+            "description": "{name}が動くマシン：メモリ、プロセッサ、ディスク。",
+            "rows": {
+                "organization": "組織のお支払い",
+                "machine": "マシン"
+            },
+            "cost": {
+                "more": "本日から月額{amount}増",
+                "less": "次回の請求から月額{amount}減"
+            },
+            "grows": "1分以内に1回だけ再起動します",
+            "shrinks": "新しいマシンに移り、数分間オフラインになります",
+            "keeps": "ファイル、コワーカー、チャットはそのまま残ります。",
+            "move": "{size}に変更",
+            "tooFull": "{used}GBのデータがあり、{disk}GBには収まりません。",
+            "resizing": "サイズ変更中、数分で完了します",
+            "changeSize": "サイズを変更"
+        },
+        "perf": {
+            "title": "マシン",
+            "now": "現在",
+            "day": "過去24時間",
+            "overloaded": "過去24時間で{duration}過負荷{count, plural, =0 {} other { · #件のタスクが失敗}}",
+            "calm": "過去24時間に過負荷はありません",
+            "notRunning": "マシンが稼働すると数値が表示されます",
+            "ago": "24時間前",
+            "nowTick": "現在"
+        }
     },
     "danger": {
         "archive": "アーカイブ",
@@ -738,6 +767,8 @@
         "monthly": "月額{amount}",
         "perWorkspace": "ワークスペースあたり{amount}、税抜",
         "perWorkspaceAndApps": "ワークスペースあたり{workspace}、Proアプリ{apps}、税抜",
+        "perWorkspaceAndMachines": "ワークスペースあたり{workspace}、大きなマシン{machines}、税抜",
+        "perWorkspaceAppsAndMachines": "ワークスペースあたり{workspace}、Proアプリ{apps}、大きなマシン{machines}、税抜",
         "renews": "{date}に更新",
         "pastDue": "前回のお支払いに失敗しました",
         "endsOn": "{date}に終了",

@@ -5,6 +5,8 @@ import { workspaceRoleSchema } from './board.js'
 import { CREDITS_PER_USD } from './credits.js'
 import { workspaceModelSettingsSchema } from './organization-models.js'
 import { organizationThemeSchema } from './theme-variables.js'
+import { MACHINE_SIZES, MACHINE_SPECS, type MachineSize } from './machine.js'
+import { machinePriceCents } from './billing.js'
 
 // The constants, errors and schemas of the organization API (organization-api.ts), and how one of its
 // operations is declared.
@@ -145,6 +147,8 @@ export const organizationWorkspaceSchema = z.object({
     status: z.enum(['active', 'archived', 'suspended']),
     // `none` until a first Box claims a machine for it.
     machine: z.enum(['none', 'running', 'archiving', 'archived', 'restoring', 'error']),
+    // The size the organization pays for. A change takes a few minutes to reach the machine.
+    machineSize: z.enum(MACHINE_SIZES),
     createdAt: z.string(),
     lastActiveAt: z.string().nullable(),
     memberCount: z.number().int(),
@@ -154,6 +158,14 @@ export const organizationWorkspaceSchema = z.object({
     setup: workspaceSetupSchema.nullable(),
 })
 export type OrganizationWorkspace = z.infer<typeof organizationWorkspaceSchema>
+
+const machineSizeLine = (size: MachineSize) => {
+    const { vcpus, memoryGib, diskGib } = MACHINE_SPECS[size]
+    const cents = machinePriceCents(size)
+    return `${size} (${vcpus} vCPU, ${memoryGib} GB memory, ${diskGib} GB disk, ${cents === 0 ? 'included' : `$${cents / 100} a month`})`
+}
+
+export const resizeOrganizationWorkspaceSchema = z.object({ size: z.enum(MACHINE_SIZES).describe(MACHINE_SIZES.map(machineSizeLine).join(', ')) })
 
 export const newWorkspaceMemberSchema = z.object({
     email: emailSchema,

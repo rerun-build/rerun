@@ -338,6 +338,7 @@
     "removeServerFailed": "无法移除服务器",
     "resetAppFailed": "无法重置应用",
     "restartMachineFailed": "无法重启工作区机器",
+    "resizeMachineFailed": "无法更改工作区机器的规格",
     "resumeSubscriptionFailed": "无法恢复您的订阅",
     "saveBusinessDetailsFailed": "无法保存您的企业信息",
     "saveCardFailed": "无法保存您的银行卡",

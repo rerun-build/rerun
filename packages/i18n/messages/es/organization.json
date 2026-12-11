@@ -168,7 +168,36 @@
             "confirm": "Reiniciar"
         },
         "restarting": "La máquina se está reiniciando",
-        "summary": "{state}, disco al {percent} %"
+        "summary": "{state}, disco al {percent} %",
+        "size": {
+            "title": "Tamaño de la máquina",
+            "description": "Donde funciona {name}: memoria, procesadores y disco.",
+            "rows": {
+                "organization": "Tu organización paga",
+                "machine": "La máquina"
+            },
+            "cost": {
+                "more": "{amount} más al mes, desde hoy",
+                "less": "{amount} menos al mes, desde la próxima factura"
+            },
+            "grows": "Se reinicia una vez, en menos de un minuto",
+            "shrinks": "Pasa a una máquina nueva, unos minutos sin conexión",
+            "keeps": "Los archivos, los coworkers y los chats se quedan.",
+            "move": "Cambiar a {size}",
+            "tooFull": "Contiene {used} GB, demasiado para {disk} GB.",
+            "resizing": "Redimensionándose, lista en unos minutos",
+            "changeSize": "Cambiar tamaño"
+        },
+        "perf": {
+            "title": "Máquina",
+            "now": "Ahora mismo",
+            "day": "Últimas 24 horas",
+            "overloaded": "Saturada durante {duration} en las últimas 24 horas{count, plural, =0 {} one { · # tarea falló} other { · # tareas fallaron}}",
+            "calm": "Sin saturación en las últimas 24 horas",
+            "notRunning": "Las cifras aparecen cuando la máquina esté en marcha",
+            "ago": "Hace 24 h",
+            "nowTick": "Ahora"
+        }
     },
     "danger": {
         "archive": "Archivar",
@@ -738,6 +767,8 @@
         "monthly": "{amount} al mes",
         "perWorkspace": "{amount} por workspace, sin impuestos",
         "perWorkspaceAndApps": "{workspace} por workspace y {apps} por las Apps Pro, sin impuestos",
+        "perWorkspaceAndMachines": "{workspace} por workspace y {machines} por las máquinas más grandes, sin impuestos",
+        "perWorkspaceAppsAndMachines": "{workspace} por workspace, {apps} por las Apps Pro y {machines} por las máquinas más grandes, sin impuestos",
         "renews": "Se renueva el {date}",
         "pastDue": "Tu último pago falló",
         "endsOn": "Termina el {date}",

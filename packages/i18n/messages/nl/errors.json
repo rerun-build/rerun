@@ -338,6 +338,7 @@
     "removeServerFailed": "Kan de server niet verwijderen",
     "resetAppFailed": "Kan de app niet resetten",
     "restartMachineFailed": "Kan de machine van de workspace niet herstarten",
+    "resizeMachineFailed": "Kan de grootte van de machine van de workspace niet wijzigen",
     "resumeSubscriptionFailed": "Kan je abonnement niet hervatten",
     "saveBusinessDetailsFailed": "Kan je bedrijfsgegevens niet opslaan",
     "saveCardFailed": "Kan je kaart niet opslaan",

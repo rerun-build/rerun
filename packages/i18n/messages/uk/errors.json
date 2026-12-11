@@ -338,6 +338,7 @@
     "removeServerFailed": "Не вдалося вилучити сервер",
     "resetAppFailed": "Не вдалося скинути застосунок",
     "restartMachineFailed": "Не вдалося перезапустити машину робочого простору",
+    "resizeMachineFailed": "Не вдалося змінити розмір машини робочого простору",
     "resumeSubscriptionFailed": "Не вдалося відновити підписку",
     "saveBusinessDetailsFailed": "Не вдалося зберегти дані вашої компанії",
     "saveCardFailed": "Не вдалося зберегти картку",

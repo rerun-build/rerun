@@ -338,6 +338,7 @@
     "removeServerFailed": "Không thể xóa máy chủ",
     "resetAppFailed": "Không thể đặt lại ứng dụng",
     "restartMachineFailed": "Không thể khởi động lại máy của workspace",
+    "resizeMachineFailed": "Không thể đổi kích cỡ máy của workspace",
     "resumeSubscriptionFailed": "Không thể tiếp tục gói đăng ký của bạn",
     "saveBusinessDetailsFailed": "Không thể lưu thông tin doanh nghiệp của bạn",
     "saveCardFailed": "Không thể lưu thẻ của bạn",

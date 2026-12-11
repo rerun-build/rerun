@@ -168,7 +168,36 @@
             "confirm": "Herstarten"
         },
         "restarting": "De machine wordt herstart",
-        "summary": "{state}, schijf {percent}%"
+        "summary": "{state}, schijf {percent}%",
+        "size": {
+            "title": "Machinegrootte",
+            "description": "Waar {name} op draait: geheugen, processors en schijf.",
+            "rows": {
+                "organization": "Je organisatie betaalt",
+                "machine": "De machine"
+            },
+            "cost": {
+                "more": "{amount} meer per maand, vanaf vandaag",
+                "less": "{amount} minder per maand, vanaf de volgende factuur"
+            },
+            "grows": "Herstart één keer, in minder dan een minuut",
+            "shrinks": "Verhuist naar een nieuwe machine, een paar minuten offline",
+            "keeps": "Bestanden, coworkers en chats blijven.",
+            "move": "Naar {size}",
+            "tooFull": "Bevat {used} GB, te veel voor {disk} GB.",
+            "resizing": "Grootte wordt aangepast, over een paar minuten klaar",
+            "changeSize": "Grootte wijzigen"
+        },
+        "perf": {
+            "title": "Machine",
+            "now": "Nu",
+            "day": "Afgelopen 24 uur",
+            "overloaded": "{duration} overbelast in de afgelopen 24 uur{count, plural, =0 {} one { · # taak mislukt} other { · # taken mislukt}}",
+            "calm": "Geen overbelasting in de afgelopen 24 uur",
+            "notRunning": "Cijfers verschijnen zodra de machine draait",
+            "ago": "24 u geleden",
+            "nowTick": "Nu"
+        }
     },
     "danger": {
         "archive": "Archiveren",
@@ -738,6 +767,8 @@
         "monthly": "{amount} per maand",
         "perWorkspace": "{amount} per workspace, excl. btw",
         "perWorkspaceAndApps": "{workspace} per workspace en {apps} voor Pro-apps, excl. btw",
+        "perWorkspaceAndMachines": "{workspace} per workspace en {machines} voor grotere machines, excl. btw",
+        "perWorkspaceAppsAndMachines": "{workspace} per workspace, {apps} voor Pro-apps en {machines} voor grotere machines, excl. btw",
         "renews": "Wordt verlengd op {date}",
         "pastDue": "Je laatste betaling is mislukt",
         "endsOn": "Eindigt op {date}",

@@ -168,7 +168,36 @@
             "confirm": "Khởi động lại"
         },
         "restarting": "Máy đang khởi động lại",
-        "summary": "{state}, ổ đĩa {percent}%"
+        "summary": "{state}, ổ đĩa {percent}%",
+        "size": {
+            "title": "Kích cỡ máy",
+            "description": "Máy mà {name} đang chạy: bộ nhớ, bộ xử lý và ổ đĩa.",
+            "rows": {
+                "organization": "Tổ chức của bạn trả",
+                "machine": "Máy"
+            },
+            "cost": {
+                "more": "Thêm {amount} mỗi tháng, từ hôm nay",
+                "less": "Bớt {amount} mỗi tháng, từ hóa đơn tiếp theo"
+            },
+            "grows": "Khởi động lại một lần, chưa đầy một phút",
+            "shrinks": "Chuyển sang máy mới, ngoại tuyến vài phút",
+            "keeps": "Tệp, coworker và cuộc trò chuyện đều được giữ nguyên.",
+            "move": "Chuyển sang {size}",
+            "tooFull": "Đang chứa {used} GB, quá nhiều cho {disk} GB.",
+            "resizing": "Đang đổi kích cỡ, sẵn sàng sau vài phút",
+            "changeSize": "Đổi kích cỡ"
+        },
+        "perf": {
+            "title": "Máy",
+            "now": "Hiện tại",
+            "day": "24 giờ qua",
+            "overloaded": "Quá tải {duration} trong 24 giờ qua{count, plural, =0 {} other { · # tác vụ thất bại}}",
+            "calm": "Không quá tải trong 24 giờ qua",
+            "notRunning": "Số liệu hiển thị khi máy chạy",
+            "ago": "24 giờ trước",
+            "nowTick": "Bây giờ"
+        }
     },
     "danger": {
         "archive": "Lưu trữ",
@@ -738,6 +767,8 @@
         "monthly": "{amount} mỗi tháng",
         "perWorkspace": "{amount} mỗi workspace, chưa gồm thuế",
         "perWorkspaceAndApps": "{workspace} mỗi workspace và {apps} cho Ứng dụng Pro, chưa gồm thuế",
+        "perWorkspaceAndMachines": "{workspace} mỗi workspace và {machines} cho máy lớn hơn, chưa gồm thuế",
+        "perWorkspaceAppsAndMachines": "{workspace} mỗi workspace, {apps} cho Ứng dụng Pro và {machines} cho máy lớn hơn, chưa gồm thuế",
         "renews": "Gia hạn vào {date}",
         "pastDue": "Lần thanh toán gần nhất của bạn đã thất bại",
         "endsOn": "Kết thúc vào {date}",

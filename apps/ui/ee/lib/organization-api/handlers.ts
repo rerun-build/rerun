@@ -1,5 +1,5 @@
 import 'server-only'
-import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, parseCoworkerImageLibrary, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
 import type { z } from 'zod'
 
 import { workspaceActor } from '@/app/api/_auth/access'
@@ -30,6 +30,7 @@ import {
     updateOrganizationWorkspaceDetails,
     type OrganizationWorkspaceSummary,
 } from '@/ee/services/organization-workspaces.service'
+import { resizeOrganizationWorkspace } from '@/ee/services/organization-machines.service'
 import { organizationWorkspaceStatus } from '@/ee/lib/organizations/workspace-state'
 import { AppError, type ActionFailure, type ErrorCode } from '@/lib/i18n/action-error'
 import { keyAllows } from '@/lib/mcp/key-access'
@@ -103,6 +104,7 @@ function workspaceView(row: OrganizationWorkspaceRow, summary: OrganizationWorks
         locale: row.locale,
         status: summary.status,
         machine: summary.machine,
+        machineSize: parseMachineSize(row.machine_size),
         createdAt: row.created_at,
         lastActiveAt: row.last_active_at,
         memberCount: summary.memberCount,
@@ -224,6 +226,11 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
 
     restoreWorkspace: async ({ ctx }, { params }) => {
         await restoreOrganizationWorkspace(ctx, params.workspaceId)
+        return readWorkspace(ctx, params.workspaceId)
+    },
+
+    resizeWorkspace: async ({ ctx }, { params, body }) => {
+        await resizeOrganizationWorkspace(ctx, params.workspaceId, body.size, randomUuid())
         return readWorkspace(ctx, params.workspaceId)
     },
 

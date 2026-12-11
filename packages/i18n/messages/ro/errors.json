@@ -338,6 +338,7 @@
     "removeServerFailed": "Serverul nu a putut fi eliminat",
     "resetAppFailed": "Aplicația nu a putut fi resetată",
     "restartMachineFailed": "Mașina spațiului de lucru nu a putut fi repornită",
+    "resizeMachineFailed": "Dimensiunea mașinii spațiului de lucru nu a putut fi schimbată",
     "resumeSubscriptionFailed": "Abonamentul nu a putut fi reluat",
     "saveBusinessDetailsFailed": "Datele companiei nu au putut fi salvate",
     "saveCardFailed": "Cardul nu a putut fi salvat",

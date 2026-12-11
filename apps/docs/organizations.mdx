@@ -99,6 +99,25 @@ The **...** menu holds the rest:
 - **Archive** stops its coworkers and keeps its data. Its members lose access until you restore it.
 - **Delete** erases its coworkers, files and conversations for good, archives included. You type the name of the workspace to confirm. Credit you gave it that it has not spent goes back to your reserve.
 
+### Machine size
+
+Each workspace runs on a machine of its own. The **Machine** section of its page shows its size, how full its disk, memory and processors are right now, and a bar for each of the last 24 hours that fills with the minutes the machine was at its limit, with the tasks that failed meanwhile.
+
+**Change size**, for owners, opens the three sizes:
+
+| Size | Processors | Memory | Disk | Price |
+| --- | --- | --- | --- | --- |
+| Small | 2 vCPU | 8 GB | 20 GB | Included |
+| Medium | 4 vCPU | 16 GB | 60 GB | $20 a month |
+| Large | 8 vCPU | 32 GB | 150 GB | $70 a month |
+
+Pick one, read what changes, then click **Move to** the size. Files, coworkers and conversations stay.
+
+- **A larger size** is charged today for the rest of the month, prorated (from Medium to Large, only the difference), and added to your white label bill every month. The machine restarts once, in under a minute.
+- **A smaller size** moves the workspace to a fresh machine, a few minutes offline. It costs less from your next invoice, with no refund for this month. A size whose disk would be more than 75% full with what the machine holds today is off: free some space first.
+
+The section says **Being resized** until the machine runs at its new size. An archived or deleted workspace stops counting from your next invoice. If your organization is billed by our team, the size is added to the invoice of your contract instead. The same change is in the API: [Resize workspace](/api/organization/reference/workspaces/resize-workspace).
+
 ### Members of a workspace
 
 You invite and remove the members of a workspace under **People**, on its page in the console. Its own admins can invite people and change their role from inside the workspace. Removing someone is yours: in the workspace, **Remove** is off and says to ask you.
@@ -363,7 +382,7 @@ A workspace's settings follow your **Access** and **Models** pages each on their
 
 You pay every month, in US dollars and before tax, for the number of client workspaces you choose. Every workspace costs the price your total reaches: $20 a workspace at 5, $1 less for each one more up to $15 at 10, then 10 cents less for each one more, down to $10 from 60. For example, 10 workspaces cost $150 a month and 20 cost $280. Archived workspaces do not count.
 
-Model credit is not included: see [Credit](#credit). The [Pro apps](#pro-apps) slots you give your clients are added to the same bill: $9 a month for each WhatsApp Pro or LinkedIn Pro account, $3 for each coworker in Slack Pro.
+Model credit is not included: see [Credit](#credit). The [Pro apps](#pro-apps) slots you give your clients are added to the same bill: $9 a month for each WhatsApp Pro or LinkedIn Pro account, $3 for each coworker in Slack Pro. Their larger [machines](#machine-size) are added too: $20 a month for Medium and $70 for Large.
 
 ### Change the number of workspaces
 

@@ -338,6 +338,7 @@
     "removeServerFailed": "서버를 삭제하지 못했어요",
     "resetAppFailed": "앱을 초기화하지 못했어요",
     "restartMachineFailed": "워크스페이스 머신을 다시 시작하지 못했어요",
+    "resizeMachineFailed": "워크스페이스 머신 크기를 바꾸지 못했어요",
     "resumeSubscriptionFailed": "구독을 재개하지 못했어요",
     "saveBusinessDetailsFailed": "사업자 정보를 저장하지 못했어요",
     "saveCardFailed": "카드를 저장하지 못했어요",

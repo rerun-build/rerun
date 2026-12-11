@@ -7,7 +7,8 @@ vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOr
 
 const { stripe } = await import('@/ee/lib/billing/stripe')
 const { loadOrganizationBilling } = await import('./organization-billing.service')
-const { loadWorkspaceProApps, resyncOrganizationAppItems, saveWorkspaceProApps } = await import('./organization-pro-apps.service')
+const { loadWorkspaceProApps, saveWorkspaceProApps } = await import('./organization-pro-apps.service')
+const { resyncOrganizationItems } = await import('./organization-items.service')
 
 const OTHER = 21
 const REQUEST = '00000000-0000-4000-8000-0000000f0001'
@@ -168,7 +169,7 @@ describe('the accounts an organization gives a workspace', () => {
         vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(subscription([SEATS, { id: 'si_wa', price: 'price_whatsapp_slot', quantity: 3 }]) as never)
         world.rows('workspaces').find(row => row.id === CLIENT)!.organization_archived_at = '2026-12-09T10:00:00.000Z'
 
-        await resyncOrganizationAppItems(world.client, NORDLYS)
+        await resyncOrganizationItems(world.client, NORDLYS)
 
         expect(vi.mocked(stripe.subscriptions.update).mock.calls[0][1]).toEqual({ items: [{ id: 'si_wa', quantity: 1 }], proration_behavior: 'none' })
     })

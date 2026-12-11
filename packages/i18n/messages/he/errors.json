@@ -338,6 +338,7 @@
     "removeServerFailed": "הסרת השרת נכשלה",
     "resetAppFailed": "איפוס האפליקציה נכשל",
     "restartMachineFailed": "הפעלה מחדש של המכונה של סביבת העבודה נכשלה",
+    "resizeMachineFailed": "שינוי הגודל של המכונה של סביבת העבודה נכשל",
     "resumeSubscriptionFailed": "חידוש המינוי שלך נכשל",
     "saveBusinessDetailsFailed": "שמירת פרטי העסק שלך נכשלה",
     "saveCardFailed": "שמירת הכרטיס שלך נכשלה",

@@ -92,7 +92,7 @@ export async function requireActiveOrganization(min: OrganizationRole = 'admin')
     return ctx
 }
 
-const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'external_id', 'organization_setup'] as const
+const WORKSPACE_COLUMNS = ['id', 'name', 'icon_url', 'locale', 'max_seats', 'created_at', 'last_active_at', 'plan', 'subscription_status', 'organization_id', 'organization_archived_at', 'boxes_archived_at', 'boxes_disabled_at', 'stripe_customer_id', 'rerun_budget_micros', 'rerun_used_micros', 'rerun_topup_micros', 'rerun_period_anchor', 'external_id', 'organization_setup', 'machine_size', 'storage_packs', 'gifted_storage_gib'] as const
 
 export type OrganizationWorkspaceRow = Pick<Database['public']['Tables']['workspaces']['Row'], (typeof WORKSPACE_COLUMNS)[number]>
 

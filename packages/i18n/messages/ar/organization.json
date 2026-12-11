@@ -168,7 +168,36 @@
             "confirm": "إعادة التشغيل"
         },
         "restarting": "الجهاز قيد إعادة التشغيل",
-        "summary": "{state}، القرص {percent}%"
+        "summary": "{state}، القرص {percent}%",
+        "size": {
+            "title": "حجم الجهاز",
+            "description": "ما يعمل عليه {name}: الذاكرة والمعالجات والقرص.",
+            "rows": {
+                "organization": "تدفع مؤسستك",
+                "machine": "الجهاز"
+            },
+            "cost": {
+                "more": "{amount} إضافية شهريًا، بدءًا من اليوم",
+                "less": "{amount} أقل شهريًا، بدءًا من الفاتورة القادمة"
+            },
+            "grows": "يُعاد تشغيله مرة واحدة، خلال أقل من دقيقة",
+            "shrinks": "ينتقل إلى جهاز جديد، بضع دقائق دون اتصال",
+            "keeps": "تبقى الملفات والزملاء والمحادثات.",
+            "move": "الانتقال إلى جهاز {size}",
+            "tooFull": "يحتوي على {used} GB، وهذا أكثر من سعة {disk} GB.",
+            "resizing": "قيد تغيير الحجم، جاهز خلال بضع دقائق",
+            "changeSize": "تغيير الحجم"
+        },
+        "perf": {
+            "title": "الجهاز",
+            "now": "الآن",
+            "day": "آخر 24 ساعة",
+            "overloaded": "تحميل زائد لمدة {duration} خلال آخر 24 ساعة{count, plural, =0 {} zero {} one { · فشلت مهمة واحدة} two { · فشلت مهمتان} few { · فشلت # مهام} many { · فشلت # مهمة} other { · فشلت # مهمة}}",
+            "calm": "لا تحميل زائد خلال آخر 24 ساعة",
+            "notRunning": "تظهر الأرقام بعد تشغيل الجهاز",
+            "ago": "قبل 24 ساعة",
+            "nowTick": "الآن"
+        }
     },
     "danger": {
         "archive": "أرشفة",
@@ -738,6 +767,8 @@
         "monthly": "{amount} شهريًا",
         "perWorkspace": "{amount} لكل مساحة عمل، دون احتساب الضرائب",
         "perWorkspaceAndApps": "{workspace} لكل مساحة عمل و{apps} لتطبيقات Pro، دون احتساب الضرائب",
+        "perWorkspaceAndMachines": "{workspace} لكل مساحة عمل و{machines} للأجهزة الأكبر، دون احتساب الضرائب",
+        "perWorkspaceAppsAndMachines": "{workspace} لكل مساحة عمل، و{apps} لتطبيقات Pro، و{machines} للأجهزة الأكبر، دون احتساب الضرائب",
         "renews": "يتجدد في {date}",
         "pastDue": "فشلت آخر دفعة لك",
         "endsOn": "ينتهي في {date}",

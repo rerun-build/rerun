@@ -338,6 +338,7 @@
     "removeServerFailed": "Sunucu kaldırılamadı",
     "resetAppFailed": "Uygulama sıfırlanamadı",
     "restartMachineFailed": "Çalışma alanı makinesi yeniden başlatılamadı",
+    "resizeMachineFailed": "Çalışma alanı makinesinin boyutu değiştirilemedi",
     "resumeSubscriptionFailed": "Aboneliğiniz sürdürülemedi",
     "saveBusinessDetailsFailed": "Şirket bilgileriniz kaydedilemedi",
     "saveCardFailed": "Kartınız kaydedilemedi",

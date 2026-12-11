@@ -168,7 +168,36 @@
             "confirm": "重新啟動"
         },
         "restarting": "機器正在重新啟動",
-        "summary": "{state}，磁碟 {percent}%"
+        "summary": "{state}，磁碟 {percent}%",
+        "size": {
+            "title": "機器規格",
+            "description": "{name} 的運作配置：記憶體、處理器和磁碟。",
+            "rows": {
+                "organization": "您的組織支付",
+                "machine": "機器"
+            },
+            "cost": {
+                "more": "從今天起每月多付 {amount}",
+                "less": "從下一期帳單起每月少付 {amount}"
+            },
+            "grows": "重新啟動一次，不到一分鐘",
+            "shrinks": "搬到新機器，離線幾分鐘",
+            "keeps": "檔案、同事和聊天都會保留。",
+            "move": "改為{size}",
+            "tooFull": "已使用 {used} GB，超過 {disk} GB。",
+            "resizing": "正在調整規格，幾分鐘後就會就緒",
+            "changeSize": "變更規格"
+        },
+        "perf": {
+            "title": "機器",
+            "now": "目前",
+            "day": "過去 24 小時",
+            "overloaded": "過去 24 小時內超載 {duration}{count, plural, =0 {} other { · # 個任務失敗}}",
+            "calm": "過去 24 小時內沒有超載",
+            "notRunning": "機器運作後會顯示數值",
+            "ago": "24 小時前",
+            "nowTick": "現在"
+        }
     },
     "danger": {
         "archive": "封存",
@@ -738,6 +767,8 @@
         "monthly": "每月 {amount}",
         "perWorkspace": "每個工作區 {amount}，不含稅",
         "perWorkspaceAndApps": "每個工作區 {workspace}，Pro 應用程式 {apps}，不含稅",
+        "perWorkspaceAndMachines": "每個工作區 {workspace}，較大的機器 {machines}，不含稅",
+        "perWorkspaceAppsAndMachines": "每個工作區 {workspace}，Pro 應用程式 {apps}，較大的機器 {machines}，不含稅",
         "renews": "於 {date} 續訂",
         "pastDue": "您上一筆付款失敗",
         "endsOn": "於 {date} 結束",

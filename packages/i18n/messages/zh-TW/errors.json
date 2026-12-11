@@ -338,6 +338,7 @@
     "removeServerFailed": "無法移除伺服器",
     "resetAppFailed": "無法重設 App",
     "restartMachineFailed": "無法重新啟動工作區機器",
+    "resizeMachineFailed": "無法變更工作區機器的規格",
     "resumeSubscriptionFailed": "無法恢復您的訂閱",
     "saveBusinessDetailsFailed": "無法儲存您的公司資料",
     "saveCardFailed": "無法儲存您的信用卡",

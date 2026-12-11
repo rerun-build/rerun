@@ -338,6 +338,7 @@
     "removeServerFailed": "サーバーを削除できませんでした",
     "resetAppFailed": "アプリをリセットできませんでした",
     "restartMachineFailed": "ワークスペースのマシンを再起動できませんでした",
+    "resizeMachineFailed": "ワークスペースのマシンのサイズを変更できませんでした",
     "resumeSubscriptionFailed": "サブスクリプションを再開できませんでした",
     "saveBusinessDetailsFailed": "事業者情報を保存できませんでした",
     "saveCardFailed": "カードを保存できませんでした",

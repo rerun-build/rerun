@@ -338,6 +338,7 @@
     "removeServerFailed": "تعذّرت إزالة الخادم",
     "resetAppFailed": "تعذّرت إعادة تعيين التطبيق",
     "restartMachineFailed": "تعذّرت إعادة تشغيل جهاز مساحة العمل",
+    "resizeMachineFailed": "تعذّر تغيير حجم جهاز مساحة العمل",
     "resumeSubscriptionFailed": "تعذّر استئناف اشتراكك",
     "saveBusinessDetailsFailed": "تعذّر حفظ بيانات نشاطك التجاري",
     "saveCardFailed": "تعذّر حفظ بطاقتك",

@@ -284,6 +284,17 @@ describe('attaching a workspace', () => {
         expect(Object.fromEntries(world.rows('workspace_apps').map(row => [row.app_slug, row.slots]))).toEqual({ whatsapp: 0, linkedin: 0, slack: 0 })
     })
 
+    it('puts the larger machine it brings on the bill of the organization, from the next invoice', async () => {
+        open({ workspace: direct({ machine_size: 'medium' }) })
+        Object.assign(world.rows('organizations').find(row => row.id === NORDLYS)!, { billing: 'stripe', stripe_subscription_id: 'sub_org' })
+        mocks.retrieveSubscription.mockResolvedValue({ id: 'sub_org', status: 'active', items: { data: [] } })
+
+        await attachWorkspace(await nordlys(), DIRECT)
+
+        expect(workspace(DIRECT).machine_size).toBe('medium')
+        expect(mocks.updateSubscription).toHaveBeenCalledExactlyOnceWith('sub_org', { items: [{ price: 'price_machine_medium', quantity: 1, metadata: { kind: 'organization_machine' } }], proration_behavior: 'none' }, undefined)
+    })
+
     it('leaves it the credit it bought, and none of the credit it was given', async () => {
         world.tables.rerun_credit_purchases = [{ workspace_id: DIRECT, micros: credits(300), refunded_micros: credits(100) }]
         await attachWorkspace(await nordlys(), DIRECT)

@@ -69,7 +69,12 @@
         "proApps.workspace.connected": "Accounts of the app (WhatsApp, LinkedIn) a client workspace connected, out of the slots the agency gave it.",
         "proApps.workspace.coworkers": "Coworkers a client workspace added to its Slack, out of the Slack Pro slots the agency gave it.",
         "proApps.workspace.price": "Price of one slot of the app, per month. {price} is already formatted (\"$9\").",
-        "proApps.workspace.pricePerCoworker": "Price of one Slack Pro slot (one coworker in the client's Slack), per month. {price} is already formatted (\"$3\")."
+        "proApps.workspace.pricePerCoworker": "Price of one Slack Pro slot (one coworker in the client's Slack), per month. {price} is already formatted (\"$3\").",
+        "billing.perWorkspaceAndMachines": "Detail under the monthly total of an agency: {workspace} is the price of one client workspace, {machines} what the Medium and Large machines (servers) of its clients cost a month. Both already formatted (\"$15\").",
+        "machine.size.description": "Subtitle of the dialog where an agency changes the size of the server a client workspace runs on. {name} is the workspace's name.",
+        "machine.size.cost.less": "What the agency will pay less each month after moving a client to a smaller server. No refund: the lower price starts with its next invoice.",
+        "machine.perf.overloaded": "{duration} is already formatted (\"7h 26m\"): how long the server was at its limit. The tasks are runs of AI coworkers that failed meanwhile.",
+        "machine.perf.ago": "Label at the left end of a 24-hour bar chart: the oldest hour."
     },
     "nav": {
         "label": "Organization",
@@ -240,7 +245,36 @@
             "confirm": "Restart"
         },
         "restarting": "The machine is restarting",
-        "summary": "{state}, disk {percent}%"
+        "summary": "{state}, disk {percent}%",
+        "size": {
+            "title": "Machine size",
+            "description": "What {name} runs on: memory, processors and disk.",
+            "rows": {
+                "organization": "Your organization pays",
+                "machine": "The machine"
+            },
+            "cost": {
+                "more": "{amount} more a month, from today",
+                "less": "{amount} less a month, from the next bill"
+            },
+            "grows": "Restarts once, in under a minute",
+            "shrinks": "Moves to a fresh machine, a few minutes offline",
+            "keeps": "Files, coworkers and chats stay.",
+            "move": "Move to {size}",
+            "tooFull": "It holds {used} GB, too much for {disk} GB.",
+            "resizing": "Being resized, ready in a few minutes",
+            "changeSize": "Change size"
+        },
+        "perf": {
+            "title": "Machine",
+            "now": "Right now",
+            "day": "Last 24 hours",
+            "overloaded": "Overloaded {duration} in the last 24 hours{count, plural, =0 {} one { · # task failed} other { · # tasks failed}}",
+            "calm": "No overload in the last 24 hours",
+            "notRunning": "Figures show once the machine runs",
+            "ago": "24 h ago",
+            "nowTick": "Now"
+        }
     },
     "danger": {
         "archive": "Archive",
@@ -810,6 +844,8 @@
         "monthly": "{amount} per month",
         "perWorkspace": "{amount} per workspace, taxes excluded",
         "perWorkspaceAndApps": "{workspace} per workspace and {apps} for Pro apps, taxes excluded",
+        "perWorkspaceAndMachines": "{workspace} per workspace and {machines} for larger machines, taxes excluded",
+        "perWorkspaceAppsAndMachines": "{workspace} per workspace, {apps} for Pro apps and {machines} for larger machines, taxes excluded",
         "renews": "Renews on {date}",
         "pastDue": "Your last payment failed",
         "endsOn": "Ends on {date}",
