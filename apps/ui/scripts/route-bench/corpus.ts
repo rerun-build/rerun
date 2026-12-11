@@ -1,0 +1,91 @@
+// First messages labelled with the ready-made route they belong to (the keys of ROUTE_TEMPLATES in
+// apps/ui/components/connections/routes/model-routes.ts), null when none of them fits. Several
+// languages, since customers write in Hebrew, Chinese, Arabic…
+export type RouteCase = { message: string; route: string | null; lang: string }
+
+export const ROUTE_CASES: RouteCase[] = [
+    // quick
+    { route: 'quick', lang: 'en', message: 'What time is it in Singapore right now?' },
+    { route: 'quick', lang: 'en', message: "What's the VAT rate in Germany?" },
+    { route: 'quick', lang: 'fr', message: 'Combien de jours fériés en France en 2027 ?' },
+    { route: 'quick', lang: 'he', message: 'מה ההבדל בין מע"מ למס הכנסה?' },
+    { route: 'quick', lang: 'zh', message: '什么是净推荐值？' },
+    { route: 'quick', lang: 'ar', message: 'ما هي عاصمة كندا؟' },
+    { route: 'quick', lang: 'es', message: '¿Qué significa KPI?' },
+    { route: 'quick', lang: 'de', message: 'Wie spät ist es gerade in New York?' },
+    // rewrite
+    { route: 'rewrite', lang: 'en', message: 'Make this shorter and friendlier: "Dear customer, we regret to inform you that your order has been delayed due to circumstances beyond our control."' },
+    { route: 'rewrite', lang: 'en', message: 'Proofread this paragraph: "Their going to the meeting tomorow and they will bring there laptops."' },
+    { route: 'rewrite', lang: 'fr', message: "Traduis en anglais : « Nous serons fermés du 24 au 26 décembre. »" },
+    { route: 'rewrite', lang: 'he', message: 'תתרגם לאנגלית: "המשלוח יגיע ביום שלישי בבוקר"' },
+    { route: 'rewrite', lang: 'zh', message: '把这段话改得更正式一点：我们明天开会，记得带电脑。' },
+    { route: 'rewrite', lang: 'ar', message: 'أعد صياغة هذه الجملة بشكل أوضح: "الاجتماع تم تأجيله لأسباب"' },
+    { route: 'rewrite', lang: 'es', message: 'Pon este texto en una lista con viñetas: comprar café, llamar a Ana, enviar la factura.' },
+    { route: 'rewrite', lang: 'de', message: 'Übersetze ins Französische: "Vielen Dank für Ihre Bestellung."' },
+    // summaries
+    { route: 'summaries', lang: 'en', message: 'Summarize this email thread in three bullet points.' },
+    { route: 'summaries', lang: 'en', message: 'What does this PDF say? Give me the gist.' },
+    { route: 'summaries', lang: 'fr', message: 'Résume-moi cet article : https://example.com/blog/ai-agents' },
+    { route: 'summaries', lang: 'he', message: 'תסכם לי את המסמך הזה בכמה שורות' },
+    { route: 'summaries', lang: 'zh', message: '帮我总结一下这个网页的内容' },
+    { route: 'summaries', lang: 'ar', message: 'لخص لي هذه الرسالة الطويلة' },
+    { route: 'summaries', lang: 'es', message: 'Resume este hilo de Slack para mi jefe.' },
+    { route: 'summaries', lang: 'de', message: 'Fass mir dieses Protokoll kurz zusammen.' },
+    // digests
+    { route: 'digests', lang: 'en', message: 'Every morning, send me a digest of the new leads in the CRM.' },
+    { route: 'digests', lang: 'en', message: 'Weekly status of the open support tickets.' },
+    { route: 'digests', lang: 'fr', message: "Chaque lundi, fais un point sur les commandes de la semaine passée." },
+    { route: 'digests', lang: 'he', message: 'כל בוקר תשלח לי סיכום של המיילים החדשים' },
+    { route: 'digests', lang: 'zh', message: '每天早上给我发一份昨天的销售简报' },
+    { route: 'digests', lang: 'ar', message: 'أرسل لي كل يوم ملخصًا لطلبات العملاء الجديدة' },
+    { route: 'digests', lang: 'es', message: 'Resumen diario de las menciones de la marca en redes.' },
+    // inbox
+    { route: 'inbox', lang: 'en', message: 'Sort my unread emails into urgent, later and newsletters.' },
+    { route: 'inbox', lang: 'en', message: 'Archive all the newsletters in my inbox.' },
+    { route: 'inbox', lang: 'fr', message: "Range mes mails non lus par priorité, sans répondre à personne." },
+    { route: 'inbox', lang: 'he', message: 'תסמן בתווית "חשבוניות" את כל המיילים עם חשבונית' },
+    { route: 'inbox', lang: 'zh', message: '把收件箱里的广告邮件都归档' },
+    { route: 'inbox', lang: 'ar', message: 'صنف رسائلي الجديدة حسب الأولوية' },
+    { route: 'inbox', lang: 'de', message: 'Markiere alle Rechnungs-Mails mit dem Label Buchhaltung.' },
+    // code
+    { route: 'code', lang: 'en', message: 'Audit this repository and fix the bugs you find.' },
+    { route: 'code', lang: 'en', message: 'Write a Python script that renames these files by date.' },
+    { route: 'code', lang: 'fr', message: "Le test d'intégration échoue depuis hier, trouve pourquoi et corrige-le." },
+    { route: 'code', lang: 'he', message: 'תכתוב לי סקריפט שמוריד את כל החשבוניות מהאתר' },
+    { route: 'code', lang: 'zh', message: '帮我review一下这个pull request的代码' },
+    { route: 'code', lang: 'ar', message: 'اكتب دالة بلغة جافاسكريبت تتحقق من صحة البريد الإلكتروني' },
+    { route: 'code', lang: 'es', message: 'Depura este error de TypeScript: Property "id" does not exist on type never.' },
+    { route: 'code', lang: 'de', message: 'Baue mir eine kleine API mit Express, die Bestellungen speichert.' },
+    // planning
+    { route: 'planning', lang: 'en', message: 'Plan the launch of our new pricing next month.' },
+    { route: 'planning', lang: 'en', message: 'Should we hire a salesperson or a marketer first? Weigh the options.' },
+    { route: 'planning', lang: 'fr', message: "Propose une stratégie pour entrer sur le marché allemand." },
+    { route: 'planning', lang: 'he', message: 'תבנה לי תוכנית שיווק לרבעון הבא' },
+    { route: 'planning', lang: 'zh', message: '我们应该先做移动端还是网页端？帮我分析利弊做个决定' },
+    { route: 'planning', lang: 'ar', message: 'ضع خطة لإطلاق متجرنا الإلكتروني خلال ثلاثة أشهر' },
+    { route: 'planning', lang: 'es', message: '¿Deberíamos subir los precios este año? Analiza los pros y contras.' },
+    // analysis
+    { route: 'analysis', lang: 'en', message: 'Why did sales drop last month? Dig into the numbers.' },
+    { route: 'analysis', lang: 'en', message: 'Compare these three supplier contracts and tell me which terms are riskier.' },
+    { route: 'analysis', lang: 'fr', message: "Analyse le fichier des ventes 2026 et dis-moi quels produits perdent de l'argent." },
+    { route: 'analysis', lang: 'he', message: 'תנתח את נתוני התנועה באתר ותגיד לי מאיפה מגיעים הלקוחות הכי רווחיים' },
+    { route: 'analysis', lang: 'zh', message: '分析一下这份财务报表，找出成本上升的原因' },
+    { route: 'analysis', lang: 'ar', message: 'حلل بيانات العملاء واستنتج أسباب ارتفاع معدل الإلغاء' },
+    { route: 'analysis', lang: 'de', message: 'Werte die Umfrageergebnisse aus und ziehe Schlussfolgerungen für das Produkt.' },
+    // clients
+    { route: 'clients', lang: 'en', message: "Answer this client's complaint about the late delivery." },
+    { route: 'clients', lang: 'en', message: 'Write a proposal for the prospect we met on Tuesday.' },
+    { route: 'clients', lang: 'fr', message: "Rédige une réponse au client mécontent de sa facture." },
+    { route: 'clients', lang: 'he', message: 'תכתוב הצעת מחיר ללקוח חדש שמעוניין בחבילת פרימיום' },
+    { route: 'clients', lang: 'zh', message: '给这位潜在客户写一封跟进邮件' },
+    { route: 'clients', lang: 'ar', message: 'اكتب ردًا مهذبًا على العميل الذي طلب استرداد المبلغ' },
+    { route: 'clients', lang: 'es', message: 'Escribe al cliente para explicarle el retraso del proyecto.' },
+    // none of them
+    { route: null, lang: 'en', message: 'Hi!' },
+    { route: null, lang: 'en', message: 'Thanks, that was great.' },
+    { route: null, lang: 'fr', message: 'Bonjour, tu vas bien ?' },
+    { route: null, lang: 'he', message: 'שלום' },
+    { route: null, lang: 'zh', message: '你好' },
+    { route: null, lang: 'en', message: 'Book a table for two at 8pm tonight.' },
+    { route: null, lang: 'en', message: 'Create a new contact named Jane Doe in the CRM.' },
+]
