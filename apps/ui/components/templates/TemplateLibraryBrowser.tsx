@@ -168,6 +168,7 @@ export function TemplateLibraryBrowser({
                                 empty={listedCoworkers.length === 0}
                                 filtered={isFiltered}
                                 revealKey={revealKey}
+                                searching={searching}
                                 onScratch={onScratch}
                             />
                         )}
