@@ -236,16 +236,19 @@ async function replaceVaultKeys(entryId: string, values: Record<string, string>,
 }
 
 // What the Chief of Staff's form typed, sent where it asked, with the rights of the person who typed
-// it: the keys of an entry replaced, a custom MCP server whose headers they fill, or a new secret.
+// it: the keys of an entry replaced, a custom MCP server whose headers or address they fill, or a new
+// secret.
 // The share goes in with the creation, never after it: a refusal leaves the form answerable, so an
 // entry already kept would come back as a duplicate on the next try.
 export async function saveSecretsToVault(target: SecretVaultTarget, values: Record<string, string>, actor: Actor): Promise<VaultItemSummary> {
     if (target.entryId) return replaceVaultKeys(target.entryId, values, actor)
     const { agentIds, sharedWithAll, mcpServer: server } = target
-    if (server && (server.headers.some(({ key }) => !values[key]) || Object.keys(values).some(key => !server.headers.some(header => header.key === key)))) throw new AccessDeniedError('vaultHeaderValueMissing')
+    const filled = server ? [...server.headers, ...(server.params ?? [])].map(place => place.key) : []
+    if (server && (filled.some(key => !values[key]) || Object.keys(values).some(key => !filled.includes(key)))) throw new AccessDeniedError('vaultHeaderValueMissing')
     if (!server) return addVaultSecrets({ name: target.name ?? Object.keys(values).join(', '), env: values, agentIds, sharedWithAll }, actor)
     const headers = server.headers.map(({ header, key, prefix }) => ({ name: header, value: prefix ? `${prefix.trim()} ${values[key]}` : values[key] }))
-    return addVaultMcp({ name: target.name ?? 'MCP server', url: server.url, headers, agentIds, sharedWithAll }, actor)
+    const query = (server.params ?? []).map(({ param, key }) => ({ name: param, value: values[key] }))
+    return addVaultMcp({ name: target.name ?? 'MCP server', url: server.url, headers, query, agentIds, sharedWithAll }, actor)
 }
 
 export type AddVaultMcpInput = {

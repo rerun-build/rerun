@@ -550,6 +550,16 @@ describe('saveSecretsToVault', () => {
         expect(input.mcpServers[0].headers.Authorization).toMatch(/^\$\{VAULT_DOCS_AUTHORIZATION\}$/)
     })
 
+    it('makes a custom MCP server whose address the form fills, never a sign-in', async () => {
+        const target = { name: 'Docs', mcpServer: { url: 'https://docs.acme.test/mcp', headers: [], params: [{ param: 'api_key', key: 'DOCS_TOKEN' }] } }
+        await expect(saveSecretsToVault(target, {}, ACTOR)).rejects.toMatchObject({ code: 'vaultHeaderValueMissing' })
+        await saveSecretsToVault(target, { DOCS_TOKEN: 't' }, ACTOR)
+        const input = vi.mocked(createVaultItem).mock.calls[0][1]
+        expect(input.env).toEqual({ VAULT_DOCS_API_KEY: 't' })
+        expect(input.mcpServers).toEqual([{ name: 'docs', url: 'https://docs.acme.test/mcp?api_key=${VAULT_DOCS_API_KEY}', headers: {} }])
+        expect(input).not.toHaveProperty('oauth')
+    })
+
     it('replaces the one key of an entry, whatever the form named it', async () => {
         vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-openai', kind: 'secret', envKeys: ['OPENAI_KEY'], mcpServers: [] } as never)
         await saveSecretsToVault({ entryId: 'item-openai' }, { OPENAI_API_KEY: 'sk-2' }, ACTOR)
