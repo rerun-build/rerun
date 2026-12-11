@@ -70,6 +70,7 @@
         "organizationOwnerOnly": "Owner is the highest role in the team of an organization.",
         "managedWorkspace": "Refusal of anything to buy, in a workspace run by an organization (an agency) for its people.",
         "managedWorkspacePaused": "Same workspace, put away by its organization.",
+        "slackSlotsTakenManaged": "{organization} is the agency (white-label partner) that runs this workspace and gives it its Slack Pro slots.",
         "grokSignInOnly": "Grok is xAI's assistant; xAI is the company. A plan is a paid subscription.",
         "machineDataTooBig": "{used} and {size} are whole numbers of gigabytes: what the machine holds and the disk of the smaller size asked for.",
         "signInRedirectNotAllowed": "Shown when an MCP server refuses the address its sign-in would come back to. {server} is a host name (mcp.example.com), kept as is. A coworker is an AI agent of the workspace; \"its browser\" is the browser on that coworker's own computer.",
@@ -92,7 +93,7 @@
         "twoStepSetupUncertain": "Shown when turning two-step verification on failed half way and could not be undone: the account may ask for a second step the person never got backup codes for, so they must reach support before signing out.",
         "coworkerSwitchedOffByHand": "Shown in the chat when someone sends a message to a coworker a member switched off by hand.",
         "coworkerInactiveNoSlot": "Shown in the chat when someone sends a message to a coworker the plan switched off because it has no free coworker slot.",
-        "proAppsBelowAccounts": "Said to an agency that tries to give a client workspace fewer WhatsApp/LinkedIn accounts than the client has already connected."
+        "proAppsBelowAccounts": "Said to an agency that tries to give a client workspace fewer WhatsApp/LinkedIn accounts or Slack slots than the client already uses."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -216,6 +217,7 @@
     "slackAlreadyInSlack": "{name} is already in Slack.",
     "slackAppRefused": "Slack refused to create {name}'s app. Try again in a few minutes.",
     "slackSlotsTaken": "Every Slack slot is taken. Add a slot to add another coworker.",
+    "slackSlotsTakenManaged": "Every Slack slot is taken. Ask {organization} for another one to add this coworker.",
     "slackNotAllowed": "{name} was not allowed in Slack.",
     "slackLinkExpired": "This Slack link has expired. Add the coworker again from the app.",
     "slackAllowedInOtherSlack": "{name} was allowed in another Slack than the one connected here.",
@@ -785,5 +787,5 @@
     "workspaceModelsNoneAllowed": "Allow at least one model.",
     "modelNotAllowed": "Your organization does not offer this model in this workspace.",
     "organizationModelUnknown": "OpenRouter has no model named {model}. Check its name.",
-    "proAppsBelowAccounts": "This workspace already uses more accounts than that. Disconnect one in the workspace first."
+    "proAppsBelowAccounts": "This workspace already uses more slots than that. Disconnect an account, or take a coworker out of Slack, in the workspace first."
 }

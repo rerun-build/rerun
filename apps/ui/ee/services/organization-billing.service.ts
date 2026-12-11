@@ -145,7 +145,7 @@ export type OrganizationBilling =
           seats: number
           activeWorkspaces: number
           workspaceCents: number
-          // The WhatsApp Pro and LinkedIn Pro accounts it gives its workspaces, inside `monthlyCents`.
+          // The WhatsApp Pro, LinkedIn Pro and Slack Pro slots it gives its workspaces, inside `monthlyCents`.
           proAppsCents: number
           monthlyCents: number
           periodEnd: string | null

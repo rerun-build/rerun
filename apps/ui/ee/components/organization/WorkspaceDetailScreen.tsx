@@ -214,5 +214,5 @@ function ProAppsOfWorkspace({ workspaceId }: { workspaceId: number }) {
         if (result.ok) read.update(() => result.proApps)
         return result
     }
-    return <WorkspaceProApps apps={read.data.apps} slotCents={read.data.slotCents} manual={read.data.manual} blockReason={blockReason} onSave={save} />
+    return <WorkspaceProApps apps={read.data.apps} manual={read.data.manual} blockReason={blockReason} onSave={save} />
 }

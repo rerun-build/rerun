@@ -1203,11 +1203,17 @@
         "discard": "Descartar",
         "fewer": "Una cuenta menos para {app}",
         "more": "Una cuenta más para {app}",
+        "fewerCoworker": "Un coworker menos para {app}",
+        "moreCoworker": "Un coworker más para {app}",
         "workspace": {
             "connected": "{accounts} de {slots, plural, one {# cuenta conectada} other {# cuentas conectadas}}",
             "none": "Aún no hay ninguna cuenta conectada",
-            "hint": "{price} por cuenta al mes, añadidos a tu factura white label. Tu cliente conecta hasta ese número de cuentas, con tu marca.",
-            "hintManual": "{price} por cuenta al mes, añadidos a la factura de tu contrato. Tu cliente conecta hasta ese número de cuentas, con tu marca."
+            "coworkers": "{coworkers} de {slots, plural, one {# coworker} other {# coworkers}} en Slack",
+            "noCoworker": "Aún no hay ningún coworker en Slack",
+            "price": "{price} por cuenta al mes",
+            "pricePerCoworker": "{price} por coworker al mes",
+            "hint": "Se suma cada mes a tu factura white label. Tu cliente usa hasta lo que le des, con tu marca.",
+            "hintManual": "Se suma cada mes a la factura de tu contrato. Tu cliente usa hasta lo que le des, con tu marca."
         }
     }
 }

@@ -1203,11 +1203,17 @@
         "discard": "放弃",
         "fewer": "{app} 少一个账号",
         "more": "{app} 多一个账号",
+        "fewerCoworker": "{app} 少一位同事",
+        "moreCoworker": "{app} 多一位同事",
         "workspace": {
             "connected": "已连接 {accounts} / {slots, plural, other {# 个账号}}",
             "none": "尚未连接任何账号",
-            "hint": "每个账号每月 {price}，计入您的白标账单。您的客户最多可连接这么多账号，使用您的品牌。",
-            "hintManual": "每个账号每月 {price}，计入您的合同账单。您的客户最多可连接这么多账号，使用您的品牌。"
+            "coworkers": "Slack 中已有 {coworkers} / {slots, plural, other {# 位同事}}",
+            "noCoworker": "Slack 中还没有同事",
+            "price": "每个账号每月 {price}",
+            "pricePerCoworker": "每位同事每月 {price}",
+            "hint": "每月计入您的白标账单。您的客户最多可使用您提供的数量，使用您的品牌。",
+            "hintManual": "每月计入您的合同账单。您的客户最多可使用您提供的数量，使用您的品牌。"
         }
     }
 }

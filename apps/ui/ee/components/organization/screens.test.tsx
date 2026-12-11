@@ -66,7 +66,14 @@ beforeEach(() => {
     }))
     actions.loadWorkspaceProAppsAction.mockImplementation(async () => ({
         ok: true,
-        proApps: { apps: [{ slug: 'whatsapp', slots: 0, accounts: 0 }, { slug: 'linkedin', slots: 0, accounts: 0 }], slotCents: 900, manual: false },
+        proApps: {
+            apps: [
+                { slug: 'whatsapp', slots: 0, accounts: 0, slotCents: 900 },
+                { slug: 'linkedin', slots: 0, accounts: 0, slotCents: 900 },
+                { slug: 'slack', slots: 0, accounts: 0, slotCents: 300 },
+            ],
+            manual: false,
+        },
     }))
     place.pathname = '/organization'
     place.search = new URLSearchParams()
@@ -241,6 +248,16 @@ describe('WorkspaceDetailScreen', () => {
         await detail({}, { role: 'admin' })
         const more = [...document.querySelectorAll<HTMLButtonElement>('button')].find(named('One more account for WhatsApp Pro'))!
         expect(more.disabled).toBe(true)
+    })
+
+    it('prices each Pro app on its own row, Slack Pro per coworker, and totals the month as the owner raises them', async () => {
+        await detail()
+        expect(container.textContent).toContain('$9 per account per month')
+        expect(container.textContent).toContain('$3 per coworker per month')
+        const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
+        await act(async () => buttons().find(named('One more coworker for Slack Pro'))!.click())
+        await act(async () => buttons().find(named('One more account for WhatsApp Pro'))!.click())
+        expect(container.textContent).toContain('$12 per month')
     })
 
     it('gives credit once however fast it is clicked, then shows both balances', async () => {

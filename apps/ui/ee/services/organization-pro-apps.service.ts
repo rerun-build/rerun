@@ -13,7 +13,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { requireOrganizationWorkspace, type OrganizationContext } from './organization-context.service'
 
-// The WhatsApp Pro and LinkedIn Pro accounts an organization gives each of its workspaces, from the
+// The WhatsApp Pro, LinkedIn Pro and Slack Pro places an organization gives each of its workspaces, from the
 // workspace's page of its console. The workspace connects up to what it was given
 // (`workspace_apps.slots`, read by readSlotState); the organization pays for what it gives, one item
 // per app on its white label subscription whose quantity is the sum over its running workspaces. An
@@ -25,14 +25,16 @@ type WorkspaceAppUpdate = Database['public']['Tables']['workspace_apps']['Update
 
 export type ProAppSlots = Record<OrganizationAppSlug, number>
 
-export type WorkspaceProAppLine = { slug: OrganizationAppSlug; slots: number; accounts: number }
+export type WorkspaceProAppLine = { slug: OrganizationAppSlug; slots: number; accounts: number; slotCents: number }
 
-export type WorkspaceProAppsView = { apps: WorkspaceProAppLine[]; slotCents: number; manual: boolean }
+export type WorkspaceProAppsView = { apps: WorkspaceProAppLine[]; manual: boolean }
 
-// The price of one account a month, the same for both apps as for the slots a plan sells.
-const SLOT_CENTS = PLAN_PRICES_CENTS.monthly.whatsapp_slot
+// The price of one place a month, the same as for the slots a plan sells.
+function slotCentsOf(slug: OrganizationAppSlug): number {
+    return PLAN_PRICES_CENTS.monthly[APP_ADDON_KEYS[slug]]
+}
 
-const NO_SLOTS: ProAppSlots = { whatsapp: 0, linkedin: 0 }
+const NO_SLOTS = Object.fromEntries(ORGANIZATION_APP_SLUGS.map(slug => [slug, 0])) as ProAppSlots
 
 function sumByApp<Row extends { app_slug: string }>(rows: Row[], amount: (row: Row) => number): ProAppSlots {
     const sums = { ...NO_SLOTS }
@@ -68,8 +70,7 @@ export async function loadWorkspaceProApps(ctx: OrganizationContext, workspaceId
     await requireOrganizationWorkspace(ctx, workspaceId)
     const [slots, accounts] = await Promise.all([slotsOf(ctx.supabase, [workspaceId]), accountsOf(ctx.supabase, workspaceId)])
     return {
-        apps: ORGANIZATION_APP_SLUGS.map(slug => ({ slug, slots: slots[slug], accounts: accounts[slug] })),
-        slotCents: SLOT_CENTS,
+        apps: ORGANIZATION_APP_SLUGS.map(slug => ({ slug, slots: slots[slug], accounts: accounts[slug], slotCents: slotCentsOf(slug) })),
         manual: ctx.organization.billing !== 'stripe',
     }
 }
@@ -82,7 +83,7 @@ export async function proAppSlotsOf(supabase: Client, organizationId: string): P
 // What the organization pays a month for the accounts it gave, for its Billing page.
 export async function proAppsMonthlyCents(supabase: Client, organizationId: string): Promise<number> {
     const slots = await proAppSlotsOf(supabase, organizationId)
-    return ORGANIZATION_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * SLOT_CENTS, 0)
+    return ORGANIZATION_APP_SLUGS.reduce((sum, slug) => sum + slots[slug] * slotCentsOf(slug), 0)
 }
 
 function appItemOf(subscription: Stripe.Subscription, slug: OrganizationAppSlug): Stripe.SubscriptionItem | undefined {

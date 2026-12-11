@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} já está no Slack.",
     "slackAppRefused": "O Slack recusou criar o app de {name}. Tente de novo em alguns minutos.",
     "slackSlotsTaken": "Todas as vagas do Slack estão ocupadas. Adicione uma vaga para incluir outro coworker.",
+    "slackSlotsTakenManaged": "Todas as vagas do Slack estão ocupadas. Peça outra a {organization} para incluir este coworker.",
     "slackNotAllowed": "O app de {name} não foi autorizado no Slack.",
     "slackLinkExpired": "Este link do Slack expirou. Adicione o coworker de novo pelo app.",
     "slackAllowedInOtherSlack": "O app de {name} foi autorizado em outro Slack, não no que está conectado aqui.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "Permita pelo menos um modelo.",
     "modelNotAllowed": "Sua organização não oferece este modelo neste workspace.",
     "organizationModelUnknown": "O OpenRouter não tem nenhum modelo chamado {model}. Verifique o nome.",
-    "proAppsBelowAccounts": "Este workspace já usa mais contas. Desconecte uma no workspace primeiro."
+    "proAppsBelowAccounts": "Este workspace já usa mais vagas. Desconecte uma conta, ou tire um coworker do Slack, no workspace primeiro."
 }

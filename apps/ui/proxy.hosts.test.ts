@@ -55,6 +55,12 @@ describe('an organization’s address', () => {
         expect(mocks.updateSession).not.toHaveBeenCalled()
     })
 
+    it('takes the calls of the Slack coworkers of its clients', async () => {
+        const response = await proxy(request('nordlys.rerun.work', '/api/webhooks/slack/conn-1', { method: 'POST' }))
+        expect(response.status).not.toBe(404)
+        expect(mocks.updateSession).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ kind: 'organization' }))
+    })
+
     it('says a page is a page, and only a page', async () => {
         await proxy(request('nordlys.rerun.work', '/', { headers: { 'x-rerun-page': 'forged' } }))
         expect((mocks.updateSession.mock.calls[0][0] as NextRequest).headers.get('x-rerun-page')).toBe('1')

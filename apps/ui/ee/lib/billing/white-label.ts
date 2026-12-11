@@ -30,7 +30,7 @@ export function isOrganizationCheckoutSession(session: Pick<Stripe.Checkout.Sess
     return session.metadata?.kind === ORGANIZATION_SUBSCRIPTION_KIND
 }
 
-// The items of the WhatsApp Pro and LinkedIn Pro accounts an organization gives its workspaces, told
+// The items of the WhatsApp Pro, LinkedIn Pro and Slack Pro slots an organization gives its workspaces, told
 // apart from its seats by their metadata (organization-pro-apps.service).
 export const PRO_APP_ITEM_KIND = 'organization_pro_app'
 

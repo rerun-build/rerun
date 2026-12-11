@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name}はすでにSlackにいます。",
     "slackAppRefused": "Slackが{name}のアプリの作成を拒否しました。数分後に再試行してください。",
     "slackSlotsTaken": "Slackの枠はすべて使用中です。別のコワーカーを追加するには枠を追加してください。",
+    "slackSlotsTakenManaged": "Slackの枠はすべて使用中です。このコワーカーを追加するには、{organization}に枠の追加を依頼してください。",
     "slackNotAllowed": "{name}はSlackで許可されませんでした。",
     "slackLinkExpired": "このSlackリンクは期限切れです。アプリからコワーカーをもう一度追加してください。",
     "slackAllowedInOtherSlack": "{name}は、ここで接続しているものとは別のSlackで許可されました。",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "少なくとも1つのモデルを許可してください。",
     "modelNotAllowed": "組織はこのワークスペースでこのモデルを提供していません。",
     "organizationModelUnknown": "OpenRouterに{model}という名前のモデルはありません。名前を確認してください。",
-    "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上のアカウントを使用しています。先にワークスペースでアカウントを1つ切断してください。"
+    "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上の枠を使用しています。先にワークスペースでアカウントを切断するか、コワーカーをSlackから外してください。"
 }

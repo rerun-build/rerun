@@ -1203,11 +1203,17 @@
         "discard": "Verwerfen",
         "fewer": "Ein Konto weniger für {app}",
         "more": "Ein Konto mehr für {app}",
+        "fewerCoworker": "Ein Coworker weniger für {app}",
+        "moreCoworker": "Ein Coworker mehr für {app}",
         "workspace": {
             "connected": "{accounts} von {slots, plural, one {# Konto} other {# Konten}} verbunden",
             "none": "Noch kein Konto verbunden",
-            "hint": "{price} pro Konto und Monat, zusätzlich zu deiner White-Label-Rechnung. Dein Kunde verbindet bis zu so viele Konten, unter deiner Marke.",
-            "hintManual": "{price} pro Konto und Monat, zusätzlich zur Rechnung deines Vertrags. Dein Kunde verbindet bis zu so viele Konten, unter deiner Marke."
+            "coworkers": "{coworkers} von {slots, plural, one {# Coworker} other {# Coworkern}} in Slack",
+            "noCoworker": "Noch kein Coworker in Slack",
+            "price": "{price} pro Konto und Monat",
+            "pricePerCoworker": "{price} pro Coworker und Monat",
+            "hint": "Wird jeden Monat zu deiner White-Label-Rechnung addiert. Dein Kunde nutzt höchstens so viel, wie du ihm gibst, unter deiner Marke.",
+            "hintManual": "Wird jeden Monat zur Rechnung deines Vertrags addiert. Dein Kunde nutzt höchstens so viel, wie du ihm gibst, unter deiner Marke."
         }
     }
 }

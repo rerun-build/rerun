@@ -1203,11 +1203,17 @@
         "discard": "捨棄",
         "fewer": "{app} 少一個帳號",
         "more": "{app} 多一個帳號",
+        "fewerCoworker": "{app} 少一位同事",
+        "moreCoworker": "{app} 多一位同事",
         "workspace": {
             "connected": "已連線 {accounts} / {slots, plural, other {# 個帳號}}",
             "none": "尚未連線任何帳號",
-            "hint": "每個帳號每月 {price}，計入您的 White Label 帳單。您的客戶最多可連線這麼多帳號，使用您的品牌。",
-            "hintManual": "每個帳號每月 {price}，計入您的合約帳單。您的客戶最多可連線這麼多帳號，使用您的品牌。"
+            "coworkers": "Slack 中已有 {coworkers} / {slots, plural, other {# 位同事}}",
+            "noCoworker": "Slack 中還沒有同事",
+            "price": "每個帳號每月 {price}",
+            "pricePerCoworker": "每位同事每月 {price}",
+            "hint": "每月計入您的 White Label 帳單。您的客戶最多可使用您提供的數量，使用您的品牌。",
+            "hintManual": "每月計入您的合約帳單。您的客戶最多可使用您提供的數量，使用您的品牌。"
         }
     }
 }

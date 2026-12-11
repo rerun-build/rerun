@@ -112,7 +112,7 @@ const CONSOLE: Record<string, { args: Call; reads?: true; min: 'admin' | 'owner'
     loadWorkspaceModelsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
     saveWorkspaceModelsAction: { args: id => [id, { settings: null }], min: 'owner', workspace: true },
     loadWorkspaceProAppsAction: { args: id => [id], reads: true, min: 'admin', workspace: true },
-    saveWorkspaceProAppsAction: { args: id => [id, { whatsapp: 0, linkedin: 0 }, REQUEST], min: 'owner', workspace: true },
+    saveWorkspaceProAppsAction: { args: id => [id, { whatsapp: 0, linkedin: 0, slack: 0 }, REQUEST], min: 'owner', workspace: true },
 }
 // Open to whoever holds the link, and to the person it was sent to.
 const BY_INVITATION = ['loadOrganizationInvitationAction', 'acceptOrganizationInvitationAction']

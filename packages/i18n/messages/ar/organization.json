@@ -1203,11 +1203,17 @@
         "discard": "تجاهل",
         "fewer": "حساب أقل لـ {app}",
         "more": "حساب أكثر لـ {app}",
+        "fewerCoworker": "زميل أقل لـ {app}",
+        "moreCoworker": "زميل أكثر لـ {app}",
         "workspace": {
             "connected": "{accounts} من {slots, plural, zero {# حساب} one {حساب واحد} two {حسابين} few {# حسابات} many {# حسابًا} other {# حساب}} متصل",
             "none": "لا يوجد حساب متصل بعد",
-            "hint": "{price} لكل حساب شهريًا، يُضاف إلى فاتورة White label. يربط عميلك هذا العدد من الحسابات كحد أقصى، تحت علامتك.",
-            "hintManual": "{price} لكل حساب شهريًا، يُضاف إلى فاتورة عقدك. يربط عميلك هذا العدد من الحسابات كحد أقصى، تحت علامتك."
+            "coworkers": "{coworkers} من {slots, plural, zero {# زميل} one {زميل واحد} two {زميلين} few {# زملاء} many {# زميلًا} other {# زميل}} في Slack",
+            "noCoworker": "لا يوجد زميل في Slack بعد",
+            "price": "{price} لكل حساب شهريًا",
+            "pricePerCoworker": "{price} لكل زميل شهريًا",
+            "hint": "يُضاف إلى فاتورة White label كل شهر. يستخدم عميلك حتى الحد الذي تمنحه، تحت علامتك.",
+            "hintManual": "يُضاف إلى فاتورة عقدك كل شهر. يستخدم عميلك حتى الحد الذي تمنحه، تحت علامتك."
         }
     }
 }

@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} đã có trên Slack.",
     "slackAppRefused": "Slack từ chối tạo ứng dụng của {name}. Hãy thử lại sau vài phút.",
     "slackSlotsTaken": "Mọi chỗ Slack đều đã được dùng. Hãy thêm một chỗ để thêm coworker khác.",
+    "slackSlotsTakenManaged": "Mọi chỗ Slack đều đã được dùng. Hãy nhờ {organization} thêm một chỗ để thêm coworker này.",
     "slackNotAllowed": "{name} chưa được cho phép vào Slack.",
     "slackLinkExpired": "Liên kết Slack này đã hết hạn. Hãy thêm lại coworker từ ứng dụng.",
     "slackAllowedInOtherSlack": "{name} đã được cho phép vào một Slack khác với Slack đang kết nối tại đây.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "Hãy cho phép ít nhất một model.",
     "modelNotAllowed": "Tổ chức của bạn không cung cấp model này trong workspace này.",
     "organizationModelUnknown": "OpenRouter không có model nào tên {model}. Hãy kiểm tra lại tên.",
-    "proAppsBelowAccounts": "Workspace này đang dùng nhiều tài khoản hơn mức đó. Hãy ngắt kết nối một tài khoản trong workspace trước."
+    "proAppsBelowAccounts": "Workspace này đang dùng nhiều chỗ hơn mức đó. Hãy ngắt kết nối một tài khoản, hoặc đưa một coworker ra khỏi Slack, trong workspace trước."
 }

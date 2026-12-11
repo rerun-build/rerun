@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} 님은 이미 Slack에 있어요.",
     "slackAppRefused": "Slack이 {name}의 앱 생성을 거부했어요. 몇 분 후에 다시 시도하세요.",
     "slackSlotsTaken": "Slack 슬롯이 모두 찼어요. 동료를 더 추가하려면 슬롯을 추가하세요.",
+    "slackSlotsTakenManaged": "Slack 슬롯이 모두 찼어요. {organization}에 슬롯 추가를 요청해 이 동료를 추가하세요.",
     "slackNotAllowed": "Slack에서 {name} 님을 허용하지 않았어요.",
     "slackLinkExpired": "이 Slack 링크가 만료됐어요. 앱에서 동료를 다시 추가하세요.",
     "slackAllowedInOtherSlack": "{name} 님은 여기 연결된 Slack이 아닌 다른 Slack에서 허용됐어요.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "모델을 하나 이상 허용하세요.",
     "modelNotAllowed": "조직에서 이 워크스페이스에 이 모델을 제공하지 않아요.",
     "organizationModelUnknown": "OpenRouter에 {model}(이)라는 모델이 없어요. 이름을 확인하세요.",
-    "proAppsBelowAccounts": "이 워크스페이스는 이미 그보다 많은 계정을 사용 중입니다. 먼저 워크스페이스에서 계정 하나를 연결 해제하세요."
+    "proAppsBelowAccounts": "이 워크스페이스는 이미 그보다 많은 슬롯을 사용 중입니다. 먼저 워크스페이스에서 계정을 연결 해제하거나 동료를 Slack에서 빼세요."
 }

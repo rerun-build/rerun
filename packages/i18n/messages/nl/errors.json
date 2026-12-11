@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} zit al in Slack.",
     "slackAppRefused": "Slack weigerde de app van {name} aan te maken. Probeer het over een paar minuten opnieuw.",
     "slackSlotsTaken": "Elk Slack-slot is bezet. Voeg een slot toe om nog een coworker toe te voegen.",
+    "slackSlotsTakenManaged": "Elk Slack-slot is bezet. Vraag {organization} om er nog een om deze coworker toe te voegen.",
     "slackNotAllowed": "{name} is niet toegestaan in Slack.",
     "slackLinkExpired": "Deze Slack-link is verlopen. Voeg de coworker opnieuw toe vanuit de app.",
     "slackAllowedInOtherSlack": "{name} is toegestaan in een andere Slack dan de Slack die hier gekoppeld is.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "Sta minstens één model toe.",
     "modelNotAllowed": "Je organisatie biedt dit model niet aan in deze workspace.",
     "organizationModelUnknown": "OpenRouter heeft geen model met de naam {model}. Controleer de naam.",
-    "proAppsBelowAccounts": "Deze workspace gebruikt al meer accounts. Koppel eerst een account los in de workspace."
+    "proAppsBelowAccounts": "Deze workspace gebruikt al meer slots dan dat. Koppel eerst een account los of haal een coworker uit Slack in de workspace."
 }

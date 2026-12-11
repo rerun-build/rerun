@@ -64,9 +64,12 @@
         "access.features.computer.description": "Each AI coworker has its own computer, whose screen, files and terminal people can open.",
         "models.hint": "Subtitle of the page where an agency (a white-label partner) chooses who pays for the AI models of its clients' workspaces: Rerun credit or its own OpenRouter API key.",
         "models.tiers.fast": "Name of a speed/quality level of AI model the clients pick from (Fast, Balanced, Smart). Keep it short.",
-        "proApps.title": "WhatsApp Pro and LinkedIn Pro: paid apps the agency offers to its client workspaces.",
-        "billing.perWorkspaceAndApps": "Detail under the monthly total of an agency: {workspace} is the price of one client workspace, {apps} what the WhatsApp/LinkedIn accounts it gives its clients cost a month. Both already formatted (\"$15\").",
-        "proApps.workspace.connected": "Accounts of the app (WhatsApp, LinkedIn) a client workspace connected, out of the slots the agency gave it."
+        "proApps.title": "WhatsApp Pro, LinkedIn Pro and Slack Pro: paid apps the agency offers to its client workspaces.",
+        "billing.perWorkspaceAndApps": "Detail under the monthly total of an agency: {workspace} is the price of one client workspace, {apps} what the WhatsApp/LinkedIn/Slack slots it gives its clients cost a month. Both already formatted (\"$15\").",
+        "proApps.workspace.connected": "Accounts of the app (WhatsApp, LinkedIn) a client workspace connected, out of the slots the agency gave it.",
+        "proApps.workspace.coworkers": "Coworkers a client workspace added to its Slack, out of the Slack Pro slots the agency gave it.",
+        "proApps.workspace.price": "Price of one slot of the app, per month. {price} is already formatted (\"$9\").",
+        "proApps.workspace.pricePerCoworker": "Price of one Slack Pro slot (one coworker in the client's Slack), per month. {price} is already formatted (\"$3\")."
     },
     "nav": {
         "label": "Organization",
@@ -1272,11 +1275,17 @@
         "discard": "Discard",
         "fewer": "One account fewer for {app}",
         "more": "One more account for {app}",
+        "fewerCoworker": "One coworker fewer for {app}",
+        "moreCoworker": "One more coworker for {app}",
         "workspace": {
             "connected": "{accounts} of {slots, plural, one {# account} other {# accounts}} connected",
             "none": "No account connected yet",
-            "hint": "{price} per account per month, added to your white label bill. Your client connects up to this many accounts, under your brand.",
-            "hintManual": "{price} per account per month, added to the invoice of your contract. Your client connects up to this many accounts, under your brand."
+            "coworkers": "{coworkers} of {slots, plural, one {# coworker} other {# coworkers}} in Slack",
+            "noCoworker": "No coworker in Slack yet",
+            "price": "{price} per account per month",
+            "pricePerCoworker": "{price} per coworker per month",
+            "hint": "Added to your white label bill every month. Your client uses up to what you give, under your brand.",
+            "hintManual": "Added to the invoice of your contract every month. Your client uses up to what you give, under your brand."
         }
     }
 }

@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} este deja în Slack.",
     "slackAppRefused": "Slack a refuzat să creeze aplicația pentru {name}. Reîncercați peste câteva minute.",
     "slackSlotsTaken": "Toate locurile Slack sunt ocupate. Adăugați un loc pentru a adăuga alt coworker.",
+    "slackSlotsTakenManaged": "Toate locurile Slack sunt ocupate. Cereți-i lui {organization} încă unul pentru a adăuga acest coworker.",
     "slackNotAllowed": "Accesul în Slack nu a fost permis pentru {name}.",
     "slackLinkExpired": "Acest link Slack a expirat. Adăugați din nou coworkerul din aplicație.",
     "slackAllowedInOtherSlack": "Accesul pentru {name} a fost permis în alt Slack decât cel conectat aici.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "Permiteți cel puțin un model.",
     "modelNotAllowed": "Organizația dumneavoastră nu oferă acest model în acest spațiu de lucru.",
     "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele.",
-    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe conturi. Deconectați mai întâi unul în workspace."
+    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe locuri decât atât. Deconectați mai întâi un cont sau scoateți un coworker din Slack în workspace."
 }

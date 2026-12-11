@@ -59,7 +59,7 @@ const creditPurchaseSchema = z.object({ dollars: z.number().int().min(ORGANIZATI
 const stripeIdSchema = z.string().trim().min(1).max(200)
 const seqSchema = z.number().int().positive().optional()
 const proAppSlotSchema = z.number().int().min(0).max(ADDON_MAX_QUANTITIES.whatsapp_slot)
-const proAppSlotsSchema = z.object({ whatsapp: proAppSlotSchema, linkedin: proAppSlotSchema })
+const proAppSlotsSchema = z.object({ whatsapp: proAppSlotSchema, linkedin: proAppSlotSchema, slack: proAppSlotSchema })
 const newApiKeySchema = z.object({ name: z.string().max(1_000), access: z.enum(ORGANIZATION_API_ACCESS), expiresInDays: z.number().int().positive().nullable() })
 
 // What a person in an agency reads is one of ours: a database or a machine error stays in the logs.

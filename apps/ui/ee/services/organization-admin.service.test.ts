@@ -281,7 +281,7 @@ describe('attaching a workspace', () => {
             { workspace_id: DIRECT, app_slug: 'slack', slots: 1, status: 'active' },
         )
         await attachWorkspace(await nordlys(), DIRECT)
-        expect(Object.fromEntries(world.rows('workspace_apps').map(row => [row.app_slug, row.slots]))).toEqual({ whatsapp: 0, linkedin: 0, slack: 1 })
+        expect(Object.fromEntries(world.rows('workspace_apps').map(row => [row.app_slug, row.slots]))).toEqual({ whatsapp: 0, linkedin: 0, slack: 0 })
     })
 
     it('leaves it the credit it bought, and none of the credit it was given', async () => {

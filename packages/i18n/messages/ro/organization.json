@@ -1203,11 +1203,17 @@
         "discard": "Renunțați",
         "fewer": "Un cont în minus pentru {app}",
         "more": "Un cont în plus pentru {app}",
+        "fewerCoworker": "Un coworker în minus pentru {app}",
+        "moreCoworker": "Un coworker în plus pentru {app}",
         "workspace": {
             "connected": "{accounts} din {slots, plural, one {# cont conectat} few {# conturi conectate} other {# de conturi conectate}}",
             "none": "Niciun cont conectat încă",
-            "hint": "{price} pe cont pe lună, adăugat la factura white label. Clientul dvs. conectează până la acest număr de conturi, sub marca dvs.",
-            "hintManual": "{price} pe cont pe lună, adăugat la factura contractului dvs. Clientul dvs. conectează până la acest număr de conturi, sub marca dvs."
+            "coworkers": "{coworkers} din {slots, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} în Slack",
+            "noCoworker": "Niciun coworker în Slack încă",
+            "price": "{price} pe cont pe lună",
+            "pricePerCoworker": "{price} pe coworker pe lună",
+            "hint": "Adăugat lunar la factura white label. Clientul dvs. folosește cel mult ce îi oferiți, sub marca dvs.",
+            "hintManual": "Adăugat lunar la factura contractului dvs. Clientul dvs. folosește cel mult ce îi oferiți, sub marca dvs."
         }
     }
 }

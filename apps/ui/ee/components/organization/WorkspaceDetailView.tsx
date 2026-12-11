@@ -41,7 +41,7 @@ type WorkspaceDetailViewProps = {
     // What its client may do and which models it runs, absent where the view is drawn without a server behind it.
     access?: ReactNode
     models?: ReactNode
-    // The WhatsApp Pro and LinkedIn Pro accounts the organization gives it.
+    // The WhatsApp Pro, LinkedIn Pro and Slack Pro slots the organization gives it.
     proApps?: ReactNode
     // What is running right now, so its button waits and the others stay put.
     pending: DetailAction | null

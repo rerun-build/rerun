@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} כבר נמצא ב-Slack.",
     "slackAppRefused": "Slack סירב ליצור את האפליקציה של {name}. כדאי לנסות שוב בעוד כמה דקות.",
     "slackSlotsTaken": "כל משבצות Slack תפוסות. יש להוסיף משבצת כדי להוסיף עמית נוסף.",
+    "slackSlotsTakenManaged": "כל משבצות Slack תפוסות. בקשו מ-{organization} משבצת נוספת כדי להוסיף את העמית הזה.",
     "slackNotAllowed": "{name} לא קיבל אישור ב-Slack.",
     "slackLinkExpired": "התוקף של קישור ה-Slack הזה פג. יש להוסיף את העמית שוב מהאפליקציה.",
     "slackAllowedInOtherSlack": "{name} אושר ב-Slack אחר מזה שמחובר כאן.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "יש לאפשר לפחות מודל אחד.",
     "modelNotAllowed": "הארגון שלך לא מציע את המודל הזה בסביבת העבודה הזו.",
     "organizationModelUnknown": "ל-OpenRouter אין מודל בשם {model}. כדאי לבדוק את השם.",
-    "proAppsBelowAccounts": "ב-workspace הזה כבר יש יותר חשבונות. נתקו קודם חשבון אחד ב-workspace."
+    "proAppsBelowAccounts": "ב-workspace הזה כבר נעשה שימוש ביותר משבצות. נתקו קודם חשבון, או הוציאו עמית מ-Slack, ב-workspace."
 }

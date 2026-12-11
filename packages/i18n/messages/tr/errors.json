@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} zaten Slack'te.",
     "slackAppRefused": "Slack, {name} için uygulama oluşturmayı reddetti. Birkaç dakika sonra tekrar deneyin.",
     "slackSlotsTaken": "Tüm Slack yerleri dolu. Başka bir coworker eklemek için bir yer ekleyin.",
+    "slackSlotsTakenManaged": "Tüm Slack yerleri dolu. Bu coworker'ı eklemek için {organization} kuruluşundan bir tane daha isteyin.",
     "slackNotAllowed": "Slack'te {name} için izin verilmedi.",
     "slackLinkExpired": "Bu Slack bağlantısının süresi doldu. Coworker'ı uygulamadan yeniden ekleyin.",
     "slackAllowedInOtherSlack": "{name} için izin, burada bağlı olandan farklı bir Slack'te verildi.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
     "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
     "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin.",
-    "proAppsBelowAccounts": "Bu workspace zaten daha fazla hesap kullanıyor. Önce workspace içinde birini ayırın."
+    "proAppsBelowAccounts": "Bu workspace zaten daha fazla yer kullanıyor. Önce workspace içinde bir hesabı ayırın veya bir coworker'ı Slack'ten çıkarın."
 }

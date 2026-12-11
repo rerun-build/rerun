@@ -82,11 +82,11 @@ describe('the addresses', () => {
 })
 
 describe('what only Rerun’s address has', () => {
-    it.each(['/auth/callback', '/auth/desktop', '/i/clement', '/redeem', '/welcome', '/render/lab', '/api/oauth/mobile/start', '/api/oauth/host/start', '/api/webhooks/stripe', '/api/engines/pair', '/experts/x/card.png'])('%s', path => {
+    it.each(['/auth/callback', '/auth/desktop', '/i/clement', '/redeem', '/welcome', '/render/lab', '/api/oauth/mobile/start', '/api/oauth/host/start', '/api/webhooks/stripe', '/api/webhooks/slacker', '/api/engines/pair', '/experts/x/card.png'])('%s', path => {
         expect(isRerunOnlyPath(path)).toBe(true)
     })
 
-    it.each(['/', '/auth', '/auth/confirm', '/invite/tok', '/organization', '/organization/invite/tok', '/unsubscribe', '/api/oauth/claim', '/api/mcp/oauth/callback', '/api/oauth/composio/callback', '/api/chat', '/authors', '/inbox', '/redeemed'])('%s is not', path => {
+    it.each(['/', '/auth', '/auth/confirm', '/invite/tok', '/organization', '/organization/invite/tok', '/unsubscribe', '/api/oauth/claim', '/api/mcp/oauth/callback', '/api/oauth/composio/callback', '/api/chat', '/authors', '/inbox', '/redeemed', '/api/webhooks/slack/conn-1', '/api/webhooks/slack/conn-1/interactions', '/api/apps/slack/oauth/callback'])('%s is not', path => {
         expect(isRerunOnlyPath(path)).toBe(false)
     })
 })

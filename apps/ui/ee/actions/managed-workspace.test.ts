@@ -42,7 +42,11 @@ const actionsOf = (module: object, except: string[] = []) => Object.entries(modu
 
 // Reading where the credit went and pausing it stay the workspace's own.
 const BILLING = actionsOf(billing, ['getCreditUsageAction', 'setRerunCreditPausedAction'])
-const APPS = actionsOf(apps).map(([name, action]) => [name, (...rest: unknown[]) => (name === 'connectLinkedinAction' || name === 'connectWhatsappAction' ? action(...rest) : action('linkedin', ...rest))] as [string, Action])
+// A client workspace uses the apps its organization gives it slots of: it only never buys a slot.
+const BUYING_SLOTS = ['addAppSlotAction', 'removeAppSlotAction', 'settleSlotsCheckoutAction']
+const APPS = actionsOf(apps)
+    .filter(([name]) => BUYING_SLOTS.includes(name))
+    .map(([name, action]) => [name, (...rest: unknown[]) => action('linkedin', ...rest)] as [string, Action])
 const REFUSED = [...BILLING, ...actionsOf(referral), ...APPS, ['createWorkspaceAction', createWorkspaceAction as Action] as [string, Action]]
 
 let db: ReturnType<typeof fakeSupabase>
@@ -58,7 +62,7 @@ beforeEach(() => {
 describe('a workspace an organization runs', () => {
     it('covers every action of the billing dialogs, the referrals and the paid apps', () => {
         expect(BILLING.length).toBeGreaterThan(25)
-        expect(APPS.length).toBeGreaterThan(10)
+        expect(APPS.map(([name]) => name).sort()).toEqual([...BUYING_SLOTS].sort())
         expect(actionsOf(referral)).toHaveLength(2)
     })
 

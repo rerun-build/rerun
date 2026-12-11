@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} 已在 Slack 中。",
     "slackAppRefused": "Slack 拒絕為 {name} 建立應用程式。請幾分鐘後再試一次。",
     "slackSlotsTaken": "Slack 名額已全部用完。請新增名額，再加入更多同事。",
+    "slackSlotsTakenManaged": "Slack 名額已全部用完。請 {organization} 再新增一個名額，以加入這位同事。",
     "slackNotAllowed": "{name} 未獲准加入 Slack。",
     "slackLinkExpired": "這個 Slack 連結已過期。請在應用程式中重新新增同事。",
     "slackAllowedInOtherSlack": "{name} 獲准加入的是另一個 Slack，而不是這裡連結的 Slack。",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "請至少允許一個模型。",
     "modelNotAllowed": "您的組織未在此工作區提供這個模型。",
     "organizationModelUnknown": "OpenRouter 沒有名為 {model} 的模型。請檢查名稱。",
-    "proAppsBelowAccounts": "此工作區已使用更多帳號。請先在工作區中斷一個帳號。"
+    "proAppsBelowAccounts": "此工作區已使用更多名額。請先在工作區中斷一個帳號，或將一位同事移出 Slack。"
 }

@@ -1203,11 +1203,17 @@
         "discard": "버리기",
         "fewer": "{app} 계정 1개 줄이기",
         "more": "{app} 계정 1개 늘리기",
+        "fewerCoworker": "{app} 동료 1명 줄이기",
+        "moreCoworker": "{app} 동료 1명 늘리기",
         "workspace": {
             "connected": "{slots, plural, other {계정 #개}} 중 {accounts}개 연결됨",
             "none": "아직 연결된 계정이 없습니다",
-            "hint": "계정당 월 {price}이며 화이트 라벨 청구서에 추가됩니다. 고객은 이 수만큼의 계정을 귀사 브랜드로 연결할 수 있습니다.",
-            "hintManual": "계정당 월 {price}이며 계약 청구서에 추가됩니다. 고객은 이 수만큼의 계정을 귀사 브랜드로 연결할 수 있습니다."
+            "coworkers": "Slack에 {slots, plural, other {동료 #명}} 중 {coworkers}명",
+            "noCoworker": "Slack에 아직 동료가 없습니다",
+            "price": "계정당 월 {price}",
+            "pricePerCoworker": "동료당 월 {price}",
+            "hint": "매월 화이트 라벨 청구서에 추가됩니다. 고객은 귀사가 제공한 수만큼 귀사 브랜드로 사용할 수 있습니다.",
+            "hintManual": "매월 계약 청구서에 추가됩니다. 고객은 귀사가 제공한 수만큼 귀사 브랜드로 사용할 수 있습니다."
         }
     }
 }

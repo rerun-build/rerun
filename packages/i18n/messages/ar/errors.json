@@ -121,6 +121,7 @@
     "slackAlreadyInSlack": "{name} موجود في Slack بالفعل.",
     "slackAppRefused": "رفض Slack إنشاء تطبيق {name}. حاول مجددًا بعد بضع دقائق.",
     "slackSlotsTaken": "كل خانات Slack مشغولة. أضف خانة لإضافة زميل آخر.",
+    "slackSlotsTakenManaged": "كل خانات Slack مشغولة. اطلب من {organization} خانة أخرى لإضافة هذا الزميل.",
     "slackNotAllowed": "لم يُسمح لـ {name} بالدخول إلى Slack.",
     "slackLinkExpired": "انتهت صلاحية رابط Slack هذا. أضف الزميل مجددًا من التطبيق.",
     "slackAllowedInOtherSlack": "سُمح لـ {name} في Slack آخر غير المتصل هنا.",
@@ -690,5 +691,5 @@
     "workspaceModelsNoneAllowed": "اسمح بنموذج واحد على الأقل.",
     "modelNotAllowed": "لا توفّر منظمتك هذا النموذج في مساحة العمل هذه.",
     "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه.",
-    "proAppsBelowAccounts": "يستخدم مساحة العمل هذه حسابات أكثر من ذلك. افصل حسابًا واحدًا في مساحة العمل أولًا."
+    "proAppsBelowAccounts": "تستخدم مساحة العمل هذه خانات أكثر من ذلك. افصل حسابًا، أو أخرج زميلًا من Slack، في مساحة العمل أولًا."
 }
