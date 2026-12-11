@@ -82,8 +82,8 @@ function Icon({ size = 'md', tone = 'neutral', className, glyphClassName, loadin
     return (
         <span data-slot="icon" data-size={size} className={cn(iconVariants({ size }), className)} {...rest}>
             {size !== 'fill' && <BorderBeam tone={tone} animated={false} angle={beamAngleFrom(id)} />}
-            {/* faint square grid: currentColor inherits text-foreground, attenuated by --icon-grid-opacity (much
-                lower in light, see styles.css). Faded towards the edges via a radial mask (fade effect). */}
+            {/* faint square grid: currentColor inherits text-foreground, attenuated by --icon-grid-opacity (dark
+                only, see styles.css). Faded towards the edges via a radial mask (fade effect). */}
             <svg
                 aria-hidden
                 className="pointer-events-none absolute inset-0 size-full text-foreground"
