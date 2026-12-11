@@ -36,6 +36,6 @@ export function useAgentModels(agentId: string | null): { models: AgentModels | 
         }, [reload])
     )
     const models = agentId === null ? null : value
-    const shown = models ? modelChip(models, label => t('defaultModel', { model: label })) : failed || agentId === null ? undefined : null
+    const shown = models ? modelChip(models, label => t('defaultModel', { model: label }), t('smartRouting')) : failed || agentId === null ? undefined : null
     return { models, shown, reload }
 }

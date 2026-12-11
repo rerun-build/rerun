@@ -235,7 +235,21 @@
         "webhookReceived": "تم استلام خطاف ويب",
         "jobEnded": "انتهت المهمة على #{computer}",
         "viewReport": "عرض التقرير",
-        "reportOf": "ما أبلغ عنه #{computer}"
+        "reportOf": "ما أبلغ عنه #{computer}",
+        "smartRouting": "التوجيه الذكي",
+        "routeOtherwise": "أي شيء آخر",
+        "routeWhy": "لماذا",
+        "routeWhyTitle": "لماذا {route}",
+        "routeBoundary": {
+            "first-message": "قرأ التوجيه الذكي الرسالة الأولى في هذه المحادثة.",
+            "compaction": "أعاد التوجيه الذكي قراءة الرسالة بعد تلخيص هذه المحادثة.",
+            "idle": "أعاد التوجيه الذكي قراءة الرسالة بعد توقف أطول من مدة احتفاظ الذاكرة المؤقتة بالمحادثة."
+        },
+        "routeMatched": "طابقت الرسالة المسار:",
+        "routeMatchedSure": "طابقت الرسالة المسار، بثقة {percent}%:",
+        "routeUnsure": "لم يطابق أي مسار بوضوح، لذا تعمل هذه المحادثة على {model}، النموذج الاحتياطي.",
+        "routeUnavailable": "لم يستجب التوجيه الذكي في الوقت المحدد، لذا تعمل هذه المحادثة على {model}، النموذج الاحتياطي.",
+        "routeStays": "تبقى هذه المحادثة على {model} حتى التوقف أو التلخيص التالي، لتبقى ذاكرتها المؤقتة فعّالة."
     },
     "paidSources": {
         "count": "{count, plural, zero {لا مصادر} one {مصدر واحد} two {مصدران} few {# مصادر} many {# مصدرًا} other {# مصدر}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "أجب {name}",
         "attachFailed": "تعذّر إرفاق الملفات",
         "defaultModel": "افتراضي · {model}",
+        "smartRouting": "التوجيه الذكي",
         "loadFailed": "تعذّر علينا تحميل هذه المحادثة.",
         "loading": "جارٍ تحميل المحادثة",
         "openBrowser": "فتح المتصفح",

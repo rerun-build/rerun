@@ -5,7 +5,7 @@ import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useTranslations } from 'use-intl'
 
-import { fetchAgentModels, setAgentModel, setModelPin } from '@/api/models'
+import { fetchAgentModels, setAgentModel, setAgentSmartRouting, setModelPin } from '@/api/models'
 import { AI_PROVIDERS_ADMIN_ONLY, manageLock, type ManageLock } from '@/auth/access'
 import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
 import { PlanWindowRow, ReadOnlyNote } from '@/components/providers/bits'
@@ -102,12 +102,15 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
         }
     }
 
-    const pick = async (choice: SetAgentModelInput) => {
+    const pick = (choice: SetAgentModelInput) => save(() => setAgentModel(caller!, agentId, choice))
+    const pickSmartRouting = () => save(() => setAgentSmartRouting(caller!, agentId, true))
+
+    const save = async (write: () => Promise<void>) => {
         if (!caller || lock.locked) return
         Haptics.selectionAsync()
         // A refused save keeps the sheet open on its notice: the chat would read the old model as if
         // nothing had been asked.
-        const saved = await setAgentModel(caller, agentId, choice).then(
+        const saved = await write().then(
             () => true,
             () => false
         )
@@ -116,16 +119,19 @@ export function AgentModelSheet({ agentId }: { agentId: string }) {
         router.back()
     }
 
-    return <AgentModelPicker models={models} failed={failed} pinError={pinError} lock={lock} workspaceAdmin={workspaceAdmin} onPick={pick} onTogglePin={togglePin} onAddProvider={addProvider} onClose={() => router.back()} />
+    return <AgentModelPicker models={models} failed={failed} pinError={pinError} lock={lock} workspaceAdmin={workspaceAdmin} onPick={pick} onPickSmartRouting={pickSmartRouting} onTogglePin={togglePin} onAddProvider={addProvider} onClose={() => router.back()} />
 }
 
 // What the sheet draws, apart from where its models come from.
-function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPick, onTogglePin, onAddProvider, onClose }: { models: AgentModels | null; failed: boolean; pinError: string | null; lock: ManageLock; workspaceAdmin: boolean; onPick: (choice: SetAgentModelInput) => void; onTogglePin: (choice: ModelChoice) => void; onAddProvider: () => void; onClose: () => void }) {
+function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPick, onPickSmartRouting, onTogglePin, onAddProvider, onClose }: { models: AgentModels | null; failed: boolean; pinError: string | null; lock: ManageLock; workspaceAdmin: boolean; onPick: (choice: SetAgentModelInput) => void; onPickSmartRouting: () => void; onTogglePin: (choice: ModelChoice) => void; onAddProvider: () => void; onClose: () => void }) {
     const theme = useTheme()
     const insets = useSafeAreaInsets()
     const t = useTranslations('mobileProviders.modelSheet')
 
-    const pinned = models?.pinned
+    // On Smart routing the coworker's model is only its fallback: no model row reads as picked.
+    const smartRouting = models?.smartRouting
+    const routing = smartRouting?.on === true
+    const pinned = routing ? null : models?.pinned
     const boxDefault = models?.boxDefault
     const defaultGroup = models?.groups.find(group => group.connectionId === boxDefault?.connectionId)
     const groups = models?.groups ?? []
@@ -188,9 +194,21 @@ function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPi
 
                 <ReadOnlyNote reason={lock.reason} />
 
-                {models && boxDefault && (
+                {models && (smartRouting || boxDefault) && (
                     <Card>
-                        <ModelRow id="model-default" label={t('workspaceDefault')} description={defaultGroup?.models.find(model => model.id === boxDefault.model)?.label ?? boxDefault.model} selected={!pinned} disabled={lock.locked} leading={<Icon name="layers" size={16} color={theme.mutedForeground} />} onPress={() => onPick({ connectionId: null, model: null })} />
+                        {smartRouting && (
+                            <ModelRow
+                                id="model-smart-routing"
+                                label={t('smartRouting')}
+                                description={smartRouting.available || routing ? t('smartRoutingLead') : t('smartRoutingNoRoute')}
+                                selected={routing}
+                                disabled={lock.locked || (!smartRouting.available && !routing)}
+                                leading={<Icon name="zap" size={16} color={theme.mutedForeground} />}
+                                onPress={onPickSmartRouting}
+                            />
+                        )}
+                        {smartRouting && boxDefault && <Separator inset={spacing.lg + 20 + spacing.md} />}
+                        {boxDefault && <ModelRow id="model-default" label={t('workspaceDefault')} description={defaultGroup?.models.find(model => model.id === boxDefault.model)?.label ?? boxDefault.model} selected={!pinned && !routing} disabled={lock.locked} leading={<Icon name="layers" size={16} color={theme.mutedForeground} />} onPress={() => onPick({ connectionId: null, model: null })} />}
                     </Card>
                 )}
 

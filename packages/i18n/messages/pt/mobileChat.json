@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook recebido",
         "jobEnded": "Tarefa concluída em #{computer}",
         "viewReport": "Ver relatório",
-        "reportOf": "O que #{computer} informou"
+        "reportOf": "O que #{computer} informou",
+        "smartRouting": "Roteamento inteligente",
+        "routeOtherwise": "Todo o resto",
+        "routeWhy": "Por quê",
+        "routeWhyTitle": "Por que {route}",
+        "routeBoundary": {
+            "first-message": "O roteamento inteligente leu a primeira mensagem desta conversa.",
+            "compaction": "O roteamento inteligente releu a mensagem depois que esta conversa foi resumida.",
+            "idle": "O roteamento inteligente releu a mensagem após uma pausa maior que a duração do cache."
+        },
+        "routeMatched": "A mensagem corresponde à rota:",
+        "routeMatchedSure": "A mensagem corresponde à rota, com {percent}% de certeza:",
+        "routeUnsure": "Nenhuma rota correspondeu com clareza, então esta conversa usa o {model}, seu modelo de reserva.",
+        "routeUnavailable": "O roteamento inteligente não respondeu a tempo, então esta conversa usa o {model}, seu modelo de reserva.",
+        "routeStays": "Esta conversa fica no {model} até a próxima pausa ou resumo, para que o cache continue funcionando."
     },
     "paidSources": {
         "count": "{count, plural, one {# fonte} other {# fontes}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Responder a {name}",
         "attachFailed": "Não foi possível anexar os arquivos",
         "defaultModel": "Padrão · {model}",
+        "smartRouting": "Roteamento inteligente",
         "loadFailed": "Não conseguimos carregar esta conversa.",
         "loading": "Carregando a conversa",
         "openBrowser": "Abrir navegador",

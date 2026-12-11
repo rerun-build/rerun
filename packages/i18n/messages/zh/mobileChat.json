@@ -235,7 +235,21 @@
         "webhookReceived": "已收到 Webhook",
         "jobEnded": "#{computer} 上的任务已结束",
         "viewReport": "查看报告",
-        "reportOf": "#{computer} 的报告"
+        "reportOf": "#{computer} 的报告",
+        "smartRouting": "智能路由",
+        "routeOtherwise": "其他情况",
+        "routeWhy": "原因",
+        "routeWhyTitle": "为什么是 {route}",
+        "routeBoundary": {
+            "first-message": "智能路由读取了此对话的第一条消息。",
+            "compaction": "此对话被摘要后，智能路由重新读取了消息。",
+            "idle": "对话停顿超过缓存的保留时长后，智能路由重新读取了消息。"
+        },
+        "routeMatched": "匹配的路由：",
+        "routeMatchedSure": "匹配的路由（把握 {percent}%）：",
+        "routeUnsure": "没有明确匹配的路由，因此此对话使用回退模型 {model} 运行。",
+        "routeUnavailable": "智能路由未及时响应，因此此对话使用回退模型 {model} 运行。",
+        "routeStays": "在下次停顿或摘要之前，此对话会一直使用 {model}，让缓存持续有效。"
     },
     "paidSources": {
         "count": "{count, plural, other {# 个来源}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "回复 {name}",
         "attachFailed": "无法附加文件",
         "defaultModel": "默认 · {model}",
+        "smartRouting": "智能路由",
         "loadFailed": "我们无法加载此对话。",
         "loading": "正在加载对话",
         "openBrowser": "打开浏览器",

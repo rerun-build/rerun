@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook alındı",
         "jobEnded": "İş bitti: #{computer}",
         "viewReport": "Raporu gör",
-        "reportOf": "#{computer} raporu"
+        "reportOf": "#{computer} raporu",
+        "smartRouting": "Akıllı yönlendirme",
+        "routeOtherwise": "Diğer her şey",
+        "routeWhy": "Neden",
+        "routeWhyTitle": "Neden {route}",
+        "routeBoundary": {
+            "first-message": "Akıllı yönlendirme bu sohbetin ilk mesajını okudu.",
+            "compaction": "Akıllı yönlendirme, bu sohbet özetlendikten sonra mesajı yeniden okudu.",
+            "idle": "Akıllı yönlendirme, önbelleğin bir sohbeti tuttuğu süreden uzun bir aradan sonra mesajı yeniden okudu."
+        },
+        "routeMatched": "Eşleşen rota:",
+        "routeMatchedSure": "Eşleşen rota, %{percent} emin:",
+        "routeUnsure": "Hiçbir rota net bir eşleşme değildi, bu yüzden bu sohbet yedek model olan {model} ile çalışıyor.",
+        "routeUnavailable": "Akıllı yönlendirme zamanında yanıt vermedi, bu yüzden bu sohbet yedek model olan {model} ile çalışıyor.",
+        "routeStays": "Önbelleği çalışmaya devam etsin diye bu sohbet bir sonraki araya veya özete kadar {model} ile kalır."
     },
     "paidSources": {
         "count": "{count, plural, one {# kaynak} other {# kaynak}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Yanıtla: {name}",
         "attachFailed": "Dosyalar eklenemedi",
         "defaultModel": "Varsayılan · {model}",
+        "smartRouting": "Akıllı yönlendirme",
         "loadFailed": "Bu sohbeti yükleyemedik.",
         "loading": "Sohbet yükleniyor",
         "openBrowser": "Tarayıcıyı aç",

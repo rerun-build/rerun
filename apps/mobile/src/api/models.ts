@@ -11,6 +11,11 @@ export async function setAgentModel(caller: Caller, agentId: string, choice: Set
     await hub(mobileApi.setAgentModel, { ...caller, params: { id: agentId }, body: choice })
 }
 
+// Smart routing keeps the coworker's model as the fallback of each conversation no route fits.
+export async function setAgentSmartRouting(caller: Caller, agentId: string, on: boolean): Promise<void> {
+    await hub(mobileApi.setAgentSmartRouting, { ...caller, params: { id: agentId }, body: { on } })
+}
+
 // The caller's own pins, for every picker of the workspace: answers the whole list once saved.
 export async function setModelPin(caller: Caller, input: ModelPinInput): Promise<ModelChoice[]> {
     return (await hub(mobileApi.setModelPin, { ...caller, body: input })).pins
@@ -38,8 +43,11 @@ export function runningModel(models: AgentModels | null): Model | undefined {
     return { id: running.model, label: model?.label ?? running.model, provider: group ? logoOf(group.provider) : 'custom', ...(usage ? { usage } : {}) }
 }
 
-// The running model as the chat and the details name it: "Default (X)" while the coworker follows the workspace.
-export function modelChip(models: AgentModels | null, defaultLabel: (model: string) => string): Model | undefined {
+// The running model as the chat and the details name it: "Default (X)" while the coworker follows the
+// workspace, "Smart routing" while each conversation picks its own. With no route left to pick, every
+// conversation runs on the coworker's model, and the chip names it.
+export function modelChip(models: AgentModels | null, defaultLabel: (model: string) => string, smartRoutingLabel?: string): Model | undefined {
     const chip = runningModel(models)
+    if (chip && models?.smartRouting?.on && models.smartRouting.available && smartRoutingLabel) return { ...chip, label: smartRoutingLabel }
     return chip && !models?.pinned ? { ...chip, label: defaultLabel(chip.label) } : chip
 }

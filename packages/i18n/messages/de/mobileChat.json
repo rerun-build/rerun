@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook empfangen",
         "jobEnded": "Job auf #{computer} beendet",
         "viewReport": "Bericht ansehen",
-        "reportOf": "Was #{computer} gemeldet hat"
+        "reportOf": "Was #{computer} gemeldet hat",
+        "smartRouting": "Intelligentes Routing",
+        "routeOtherwise": "Alles andere",
+        "routeWhy": "Warum",
+        "routeWhyTitle": "Warum {route}",
+        "routeBoundary": {
+            "first-message": "Intelligentes Routing hat die erste Nachricht dieses Chats gelesen.",
+            "compaction": "Intelligentes Routing hat die Nachricht erneut gelesen, nachdem dieser Chat zusammengefasst wurde.",
+            "idle": "Intelligentes Routing hat die Nachricht nach einer Pause erneut gelesen, die länger war, als der Cache einen Chat hält."
+        },
+        "routeMatched": "Die Nachricht passte zur Route:",
+        "routeMatchedSure": "Die Nachricht passte zur Route, {percent} % sicher:",
+        "routeUnsure": "Keine Route passte eindeutig, daher läuft dieser Chat auf {model}, seinem Ausweichmodell.",
+        "routeUnavailable": "Intelligentes Routing hat nicht rechtzeitig geantwortet, daher läuft dieser Chat auf {model}, seinem Ausweichmodell.",
+        "routeStays": "Dieser Chat bleibt bis zur nächsten Pause oder Zusammenfassung bei {model}, damit sein Cache weiter funktioniert."
     },
     "paidSources": {
         "count": "{count, plural, one {# Quelle} other {# Quellen}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "{name} antworten",
         "attachFailed": "Die Dateien konnten nicht angehängt werden",
         "defaultModel": "Standard · {model}",
+        "smartRouting": "Intelligentes Routing",
         "loadFailed": "Diese Unterhaltung konnte nicht geladen werden.",
         "loading": "Unterhaltung wird geladen",
         "openBrowser": "Browser öffnen",

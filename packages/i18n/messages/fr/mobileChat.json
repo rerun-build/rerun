@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook reçu",
         "jobEnded": "Tâche terminée sur #{computer}",
         "viewReport": "Voir le rapport",
-        "reportOf": "Ce que #{computer} a renvoyé"
+        "reportOf": "Ce que #{computer} a renvoyé",
+        "smartRouting": "Routage intelligent",
+        "routeOtherwise": "Tout le reste",
+        "routeWhy": "Pourquoi",
+        "routeWhyTitle": "Pourquoi {route}",
+        "routeBoundary": {
+            "first-message": "Le routage intelligent a lu le premier message de cette conversation.",
+            "compaction": "Le routage intelligent a relu le message une fois cette conversation résumée.",
+            "idle": "Le routage intelligent a relu le message après une pause plus longue que la durée du cache."
+        },
+        "routeMatched": "Le message correspond à la route :",
+        "routeMatchedSure": "Le message correspond à la route, avec {percent} % de certitude :",
+        "routeUnsure": "Aucune route ne correspondait clairement : cette conversation utilise donc {model}, son modèle de secours.",
+        "routeUnavailable": "Le routage intelligent n’a pas répondu à temps : cette conversation utilise donc {model}, son modèle de secours.",
+        "routeStays": "Cette conversation reste sur {model} jusqu’à la prochaine pause ou au prochain résumé, pour que son cache continue de servir."
     },
     "paidSources": {
         "count": "{count, plural, one {# source} other {# sources}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Répondre à {name}",
         "attachFailed": "Impossible de joindre les fichiers",
         "defaultModel": "Par défaut · {model}",
+        "smartRouting": "Routage intelligent",
         "loadFailed": "Impossible de charger cette conversation.",
         "loading": "Chargement de la conversation",
         "openBrowser": "Ouvrir le navigateur",

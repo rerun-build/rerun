@@ -235,7 +235,21 @@
         "webhookReceived": "Đã nhận webhook",
         "jobEnded": "Tác vụ đã kết thúc trên #{computer}",
         "viewReport": "Xem báo cáo",
-        "reportOf": "Báo cáo của #{computer}"
+        "reportOf": "Báo cáo của #{computer}",
+        "smartRouting": "Định tuyến thông minh",
+        "routeOtherwise": "Mọi trường hợp khác",
+        "routeWhy": "Vì sao",
+        "routeWhyTitle": "Vì sao {route}",
+        "routeBoundary": {
+            "first-message": "Định tuyến thông minh đã đọc tin nhắn đầu tiên của cuộc trò chuyện này.",
+            "compaction": "Định tuyến thông minh đã đọc lại tin nhắn sau khi cuộc trò chuyện này được tóm tắt.",
+            "idle": "Định tuyến thông minh đã đọc lại tin nhắn sau một khoảng nghỉ lâu hơn thời gian bộ đệm giữ cuộc trò chuyện."
+        },
+        "routeMatched": "Khớp với tuyến:",
+        "routeMatchedSure": "Khớp với tuyến, chắc chắn {percent}%:",
+        "routeUnsure": "Không có tuyến nào khớp rõ, nên cuộc trò chuyện này chạy trên {model}, model dự phòng.",
+        "routeUnavailable": "Định tuyến thông minh không phản hồi kịp, nên cuộc trò chuyện này chạy trên {model}, model dự phòng.",
+        "routeStays": "Cuộc trò chuyện này giữ {model} đến lần nghỉ hoặc lần tóm tắt tiếp theo, để bộ đệm tiếp tục hoạt động."
     },
     "paidSources": {
         "count": "{count, plural, other {# nguồn}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Trả lời {name}",
         "attachFailed": "Không thể đính kèm file",
         "defaultModel": "Mặc định · {model}",
+        "smartRouting": "Định tuyến thông minh",
         "loadFailed": "Chúng tôi không thể tải cuộc trò chuyện này.",
         "loading": "Đang tải cuộc trò chuyện",
         "openBrowser": "Mở trình duyệt",

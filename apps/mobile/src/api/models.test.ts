@@ -14,6 +14,13 @@ describe('the model a coworker runs', () => {
         expect(modelChip(modelsOf({}), label => `Default · ${label}`)).toEqual({ id: 'rerun-max', label: 'Default · Rerun Max', provider: 'rerun' })
     })
 
+    it('says Smart routing only while a route can be picked', () => {
+        const pinned = { connectionId: 'rerun', model: 'rerun-max' }
+        const routed = (available: boolean) => modelChip(modelsOf({ pinned, resolved: pinned, smartRouting: { on: true, available } }), label => `Default · ${label}`, 'Smart routing')
+        expect(routed(true)?.label).toBe('Smart routing')
+        expect(routed(false)?.label).toBe('Rerun Max')
+    })
+
     it('names a pinned custom endpoint under the server mark', () => {
         const pinned = { connectionId: 'ollama', model: 'llama-4-70b' }
         expect(modelChip(modelsOf({ pinned, resolved: pinned }), label => `Default · ${label}`)).toEqual({ id: 'llama-4-70b', label: 'llama-4-70b', provider: 'custom' })

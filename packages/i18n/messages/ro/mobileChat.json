@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook primit",
         "jobEnded": "Sarcină încheiată pe #{computer}",
         "viewReport": "Vedeți raportul",
-        "reportOf": "Ce a raportat #{computer}"
+        "reportOf": "Ce a raportat #{computer}",
+        "smartRouting": "Rutare inteligentă",
+        "routeOtherwise": "Orice altceva",
+        "routeWhy": "De ce",
+        "routeWhyTitle": "De ce {route}",
+        "routeBoundary": {
+            "first-message": "Rutarea inteligentă a citit primul mesaj al acestui chat.",
+            "compaction": "Rutarea inteligentă a citit din nou mesajul după ce acest chat a fost rezumat.",
+            "idle": "Rutarea inteligentă a citit din nou mesajul după o pauză mai lungă decât păstrează cache-ul un chat."
+        },
+        "routeMatched": "S-a potrivit cu ruta:",
+        "routeMatchedSure": "S-a potrivit cu ruta, cu o încredere de {percent}%:",
+        "routeUnsure": "Nicio rută nu s-a potrivit clar, așa că acest chat rulează pe {model}, modelul de rezervă.",
+        "routeUnavailable": "Rutarea inteligentă nu a răspuns la timp, așa că acest chat rulează pe {model}, modelul de rezervă.",
+        "routeStays": "Acest chat rămâne pe {model} până la următoarea pauză sau următorul rezumat, astfel încât cache-ul să funcționeze în continuare."
     },
     "paidSources": {
         "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Răspundeți lui {name}",
         "attachFailed": "Fișierele nu au putut fi atașate",
         "defaultModel": "Implicit · {model}",
+        "smartRouting": "Rutare inteligentă",
         "loadFailed": "Nu am putut încărca această conversație.",
         "loading": "Se încarcă conversația",
         "openBrowser": "Deschideți browserul",

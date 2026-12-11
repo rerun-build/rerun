@@ -235,7 +235,21 @@
         "webhookReceived": "웹훅 수신됨",
         "jobEnded": "#{computer}에서 작업 종료",
         "viewReport": "보고서 보기",
-        "reportOf": "#{computer}의 보고 내용"
+        "reportOf": "#{computer}의 보고 내용",
+        "smartRouting": "스마트 라우팅",
+        "routeOtherwise": "그 밖의 경우",
+        "routeWhy": "이유",
+        "routeWhyTitle": "{route} 선택 이유",
+        "routeBoundary": {
+            "first-message": "스마트 라우팅이 이 대화의 첫 메시지를 읽었어요.",
+            "compaction": "이 대화가 요약된 뒤 스마트 라우팅이 메시지를 다시 읽었어요.",
+            "idle": "캐시가 대화를 유지하는 시간보다 긴 공백 후 스마트 라우팅이 메시지를 다시 읽었어요."
+        },
+        "routeMatched": "일치한 라우트:",
+        "routeMatchedSure": "일치한 라우트(확신도 {percent}%):",
+        "routeUnsure": "뚜렷하게 일치하는 라우트가 없어 이 대화는 대체 모델인 {model}에서 실행돼요.",
+        "routeUnavailable": "스마트 라우팅이 제때 응답하지 않아 이 대화는 대체 모델인 {model}에서 실행돼요.",
+        "routeStays": "캐시가 계속 작동하도록 이 대화는 다음 공백이나 요약 전까지 {model}에서 실행돼요."
     },
     "paidSources": {
         "count": "{count, plural, other {출처 #개}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "{name}에게 답하기",
         "attachFailed": "파일을 첨부하지 못했어요",
         "defaultModel": "기본값 · {model}",
+        "smartRouting": "스마트 라우팅",
         "loadFailed": "이 대화를 불러오지 못했어요.",
         "loading": "대화를 불러오는 중",
         "openBrowser": "브라우저 열기",

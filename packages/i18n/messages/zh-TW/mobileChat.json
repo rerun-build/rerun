@@ -235,7 +235,21 @@
         "webhookReceived": "已收到 Webhook",
         "jobEnded": "#{computer} 上的工作已結束",
         "viewReport": "檢視報告",
-        "reportOf": "#{computer} 回報的內容"
+        "reportOf": "#{computer} 回報的內容",
+        "smartRouting": "智慧路由",
+        "routeOtherwise": "其他情況",
+        "routeWhy": "原因",
+        "routeWhyTitle": "為什麼是 {route}",
+        "routeBoundary": {
+            "first-message": "智慧路由讀取了這段對話的第一則訊息。",
+            "compaction": "這段對話摘要後，智慧路由重新讀取了訊息。",
+            "idle": "對話停頓超過快取的保留時間後，智慧路由重新讀取了訊息。"
+        },
+        "routeMatched": "符合的路由：",
+        "routeMatchedSure": "符合的路由（把握 {percent}%）：",
+        "routeUnsure": "沒有明確相符的路由，因此這段對話改用備援模型 {model} 執行。",
+        "routeUnavailable": "智慧路由沒有及時回應，因此這段對話改用備援模型 {model} 執行。",
+        "routeStays": "在下次停頓或摘要之前，這段對話會一直使用 {model}，讓快取持續有效。"
     },
     "paidSources": {
         "count": "{count, plural, other {# 個來源}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "回覆 {name}",
         "attachFailed": "無法附加檔案",
         "defaultModel": "預設 · {model}",
+        "smartRouting": "智慧路由",
         "loadFailed": "無法載入此對話。",
         "loading": "正在載入對話",
         "openBrowser": "開啟瀏覽器",

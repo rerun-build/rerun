@@ -235,7 +235,21 @@
         "webhookReceived": "Webhookを受信",
         "jobEnded": "#{computer}でジョブが終了しました",
         "viewReport": "レポートを表示",
-        "reportOf": "#{computer}からの報告"
+        "reportOf": "#{computer}からの報告",
+        "smartRouting": "スマートルーティング",
+        "routeOtherwise": "その他すべて",
+        "routeWhy": "理由",
+        "routeWhyTitle": "{route}が選ばれた理由",
+        "routeBoundary": {
+            "first-message": "スマートルーティングがこのチャットの最初のメッセージを読みました。",
+            "compaction": "このチャットが要約された後、スマートルーティングがメッセージを読み直しました。",
+            "idle": "キャッシュがチャットを保持する時間より長い中断の後、スマートルーティングがメッセージを読み直しました。"
+        },
+        "routeMatched": "一致したルート：",
+        "routeMatchedSure": "一致したルート（確信度{percent}%）：",
+        "routeUnsure": "明確に一致するルートがなかったため、このチャットは代替モデルの{model}で動作します。",
+        "routeUnavailable": "スマートルーティングが時間内に応答しなかったため、このチャットは代替モデルの{model}で動作します。",
+        "routeStays": "キャッシュを有効に保つため、次の中断または要約まで、このチャットは{model}のままです。"
     },
     "paidSources": {
         "count": "{count, plural, other {#件のソース}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "{name}に回答",
         "attachFailed": "ファイルを添付できませんでした",
         "defaultModel": "デフォルト・{model}",
+        "smartRouting": "スマートルーティング",
         "loadFailed": "この会話を読み込めませんでした。",
         "loading": "会話を読み込んでいます",
         "openBrowser": "ブラウザを開く",

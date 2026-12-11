@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook ontvangen",
         "jobEnded": "Taak beëindigd op #{computer}",
         "viewReport": "Rapport bekijken",
-        "reportOf": "Wat #{computer} meldde"
+        "reportOf": "Wat #{computer} meldde",
+        "smartRouting": "Slimme routering",
+        "routeOtherwise": "Al het andere",
+        "routeWhy": "Waarom",
+        "routeWhyTitle": "Waarom {route}",
+        "routeBoundary": {
+            "first-message": "Slimme routering las het eerste bericht van deze chat.",
+            "compaction": "Slimme routering las het bericht opnieuw nadat deze chat was samengevat.",
+            "idle": "Slimme routering las het bericht opnieuw na een pauze die langer duurde dan de cache een chat bewaart."
+        },
+        "routeMatched": "Het paste bij de route:",
+        "routeMatchedSure": "Het paste bij de route, {percent}% zeker:",
+        "routeUnsure": "Geen route paste duidelijk, dus deze chat draait op {model}, het reservemodel.",
+        "routeUnavailable": "Slimme routering antwoordde niet op tijd, dus deze chat draait op {model}, het reservemodel.",
+        "routeStays": "Deze chat blijft op {model} tot de volgende pauze of samenvatting, zodat de cache blijft werken."
     },
     "paidSources": {
         "count": "{count, plural, one {# bron} other {# bronnen}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Antwoord {name}",
         "attachFailed": "Kon de bestanden niet bijvoegen",
         "defaultModel": "Standaard · {model}",
+        "smartRouting": "Slimme routering",
         "loadFailed": "We konden dit gesprek niet laden.",
         "loading": "Gesprek laden",
         "openBrowser": "Browser openen",

@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook recibido",
         "jobEnded": "Trabajo terminado en #{computer}",
         "viewReport": "Ver informe",
-        "reportOf": "Lo que informó #{computer}"
+        "reportOf": "Lo que informó #{computer}",
+        "smartRouting": "Enrutamiento inteligente",
+        "routeOtherwise": "Todo lo demás",
+        "routeWhy": "Por qué",
+        "routeWhyTitle": "Por qué {route}",
+        "routeBoundary": {
+            "first-message": "El enrutamiento inteligente leyó el primer mensaje de esta conversación.",
+            "compaction": "El enrutamiento inteligente volvió a leer el mensaje cuando se resumió esta conversación.",
+            "idle": "El enrutamiento inteligente volvió a leer el mensaje tras una pausa más larga que la duración de la caché."
+        },
+        "routeMatched": "Coincidió con la ruta:",
+        "routeMatchedSure": "Coincidió con la ruta, con un {percent} % de seguridad:",
+        "routeUnsure": "Ninguna ruta coincidió claramente, así que esta conversación usa {model}, su modelo de respaldo.",
+        "routeUnavailable": "El enrutamiento inteligente no respondió a tiempo, así que esta conversación usa {model}, su modelo de respaldo.",
+        "routeStays": "Esta conversación sigue en {model} hasta la próxima pausa o resumen, para que su caché siga funcionando."
     },
     "paidSources": {
         "count": "{count, plural, one {# fuente} other {# fuentes}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Responder a {name}",
         "attachFailed": "No se pudieron adjuntar los archivos",
         "defaultModel": "Predeterminado · {model}",
+        "smartRouting": "Enrutamiento inteligente",
         "loadFailed": "No pudimos cargar esta conversación.",
         "loading": "Cargando la conversación",
         "openBrowser": "Abrir el navegador",

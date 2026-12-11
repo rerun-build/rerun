@@ -235,7 +235,21 @@
         "webhookReceived": "Webhook received",
         "jobEnded": "Job ended on #{computer}",
         "viewReport": "View report",
-        "reportOf": "What #{computer} reported"
+        "reportOf": "What #{computer} reported",
+        "smartRouting": "Smart routing",
+        "routeOtherwise": "Anything else",
+        "routeWhy": "Why",
+        "routeWhyTitle": "Why {route}",
+        "routeBoundary": {
+            "first-message": "Smart routing read the first message of this chat.",
+            "compaction": "Smart routing read the message again once this chat was summarized.",
+            "idle": "Smart routing read the message again after a pause longer than the cache keeps a chat."
+        },
+        "routeMatched": "It matched the route:",
+        "routeMatchedSure": "It matched the route, {percent}% sure:",
+        "routeUnsure": "No route was a clear match, so this chat runs on {model}, the model it falls back to.",
+        "routeUnavailable": "Smart routing did not answer in time, so this chat runs on {model}, the model it falls back to.",
+        "routeStays": "This chat stays on {model} until the next pause or summary, so its cache keeps working."
     },
     "paidSources": {
         "count": "{count, plural, one {# source} other {# sources}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "Answer {name}",
         "attachFailed": "Could not attach the files",
         "defaultModel": "Default · {model}",
+        "smartRouting": "Smart routing",
         "loadFailed": "We could not load this conversation.",
         "loading": "Loading the conversation",
         "openBrowser": "Open browser",

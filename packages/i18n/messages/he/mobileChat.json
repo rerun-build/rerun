@@ -235,7 +235,21 @@
         "webhookReceived": "התקבל וובהוק",
         "jobEnded": "העבודה הסתיימה ב-#{computer}",
         "viewReport": "להציג דוח",
-        "reportOf": "מה ש-#{computer} דיווח"
+        "reportOf": "מה ש-#{computer} דיווח",
+        "smartRouting": "ניתוב חכם",
+        "routeOtherwise": "כל דבר אחר",
+        "routeWhy": "למה",
+        "routeWhyTitle": "למה {route}",
+        "routeBoundary": {
+            "first-message": "הניתוב החכם קרא את ההודעה הראשונה בשיחה הזו.",
+            "compaction": "הניתוב החכם קרא שוב את ההודעה אחרי שהשיחה הזו סוכמה.",
+            "idle": "הניתוב החכם קרא שוב את ההודעה אחרי הפסקה ארוכה מהזמן שהמטמון שומר שיחה."
+        },
+        "routeMatched": "ההודעה התאימה לנתיב:",
+        "routeMatchedSure": "ההודעה התאימה לנתיב, בוודאות של {percent}%:",
+        "routeUnsure": "אף נתיב לא התאים בבירור, ולכן השיחה הזו רצה על {model}, מודל הגיבוי.",
+        "routeUnavailable": "הניתוב החכם לא הגיב בזמן, ולכן השיחה הזו רצה על {model}, מודל הגיבוי.",
+        "routeStays": "השיחה הזו נשארת על {model} עד ההפסקה או הסיכום הבאים, כדי שהמטמון שלה ימשיך לעבוד."
     },
     "paidSources": {
         "count": "{count, plural, one {מקור אחד} two {# מקורות} other {# מקורות}}",
@@ -246,6 +260,7 @@
         "answerPlaceholder": "לענות ל-{name}",
         "attachFailed": "לא ניתן היה לצרף את הקבצים",
         "defaultModel": "ברירת מחדל · {model}",
+        "smartRouting": "ניתוב חכם",
         "loadFailed": "לא הצלחנו לטעון את השיחה הזו.",
         "loading": "טוען את השיחה",
         "openBrowser": "לפתוח דפדפן",

@@ -1,4 +1,4 @@
-import type { JobEnd, ScheduledRun, TriggerPayload } from '@rerun/contracts'
+import { modelLabel, REASONING_EFFORT_KEY, type JobEnd, type RouteChoice, type ScheduledRun, type TriggerPayload } from '@rerun/contracts'
 import { fullDateTime } from '@rerun/i18n/format'
 import * as Clipboard from 'expo-clipboard'
 import { useState, type ReactNode } from 'react'
@@ -141,6 +141,49 @@ export function WebhookRunDivider({ payload, owner }: { payload: TriggerPayload;
                         </View>
                     ) : null}
                     <PayloadDetails payload={payload} />
+                </View>
+            </OriginSheet>
+        </>
+    )
+}
+
+// Where Smart routing picked the model of the conversation, as on the web: why it did is a tap away.
+export function RouteDivider({ choice }: { choice: RouteChoice }) {
+    const t = useTranslations('mobileChat.origins')
+    const tSheet = useTranslations('mobileProviders.modelSheet')
+    const theme = useTheme()
+    const [open, setOpen] = useState(false)
+    const model = modelLabel(choice.model)
+    const runsOn = choice.effort ? `${model} · ${tSheet(REASONING_EFFORT_KEY[choice.effort])}` : model
+    const route = choice.name ?? t('routeOtherwise')
+    return (
+        <>
+            <ThreadDivider
+                symbol="zap"
+                pieces={[
+                    { kind: 'text', text: t('smartRouting') },
+                    { kind: 'name', text: route },
+                    { kind: 'text', text: runsOn },
+                    { kind: 'link', text: t('routeWhy'), onPress: () => setOpen(true) },
+                ]}
+            />
+            <OriginSheet open={open} onClose={() => setOpen(false)} symbol="zap" title={t('routeWhyTitle', { route })}>
+                <View style={{ gap: spacing.sm }}>
+                    <AppText variant="callout" tone="muted">
+                        {t(`routeBoundary.${choice.boundary}`)}
+                    </AppText>
+                    {choice.status === 'routed' && choice.criterion ? (
+                        <AppText variant="callout" tone="muted">
+                            {choice.confidence !== null ? t('routeMatchedSure', { percent: Math.round(choice.confidence * 100) }) : t('routeMatched')} <Text style={{ color: theme.foreground }}>{choice.criterion}</Text>
+                        </AppText>
+                    ) : (
+                        <AppText variant="callout" tone="muted">
+                            {t(choice.status === 'low-confidence' ? 'routeUnsure' : 'routeUnavailable', { model })}
+                        </AppText>
+                    )}
+                    <AppText variant="callout" tone="muted">
+                        {t('routeStays', { model: runsOn })}
+                    </AppText>
                 </View>
             </OriginSheet>
         </>

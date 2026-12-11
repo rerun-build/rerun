@@ -37,6 +37,7 @@ const engine = vi.hoisted(() => ({
     listSkillSummaries: vi.fn<Engine['listSkillSummaries']>(),
     cancelSubRun: vi.fn<Engine['cancelSubRun']>(),
     supportsDesktop: vi.fn<Engine['supportsDesktop']>(),
+    supportsModelRoutes: vi.fn<Engine['supportsModelRoutes']>(),
     startDesktop: vi.fn<Engine['startDesktop']>(),
     startTakeover: vi.fn<Engine['startTakeover']>(),
     finishTakeover: vi.fn<Engine['finishTakeover']>(),
@@ -162,10 +163,10 @@ const registry: ServiceRegistry = {
 }
 
 const schedules: Awaited<ReturnType<Engine['listSchedules']>> = [
-    { slug: 'weekly-leads', name: 'Weekly leads', description: '', enabled: true, cron: '0 9 * * 1', runAt: null, timezone: 'Europe/Paris', lastRunAt: '2026-11-17T08:00:00.000Z', connectionId: null, provider: null, model: null, effort: null, kind: 'instruction', script: null, body: 'List 20 new bakeries in Lyon.', createdAt: '2026-11-06T11:00:00.000Z' },
+    { slug: 'weekly-leads', name: 'Weekly leads', description: '', enabled: true, cron: '0 9 * * 1', runAt: null, timezone: 'Europe/Paris', lastRunAt: '2026-11-17T08:00:00.000Z', connectionId: null, provider: null, model: null, effort: null, smartRoute: null, kind: 'instruction', script: null, body: 'List 20 new bakeries in Lyon.', createdAt: '2026-11-06T11:00:00.000Z' },
 ]
 const triggers: Awaited<ReturnType<Engine['listTriggers']>> = [
-    { slug: 'new-lead', name: 'New lead', description: '', enabled: false, token: 'tok_9f8e7d', methods: ['POST'], lastFiredAt: null, fireCount: 0, connectionId: null, provider: null, model: null, effort: null, verification: null, unreadableVerification: false, deliveryHeader: null, conversationKey: null, body: 'Qualify the lead in the payload.', createdAt: '2026-11-07T11:00:00.000Z' },
+    { slug: 'new-lead', name: 'New lead', description: '', enabled: false, token: 'tok_9f8e7d', methods: ['POST'], lastFiredAt: null, fireCount: 0, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, verification: null, unreadableVerification: false, deliveryHeader: null, conversationKey: null, body: 'Qualify the lead in the payload.', createdAt: '2026-11-07T11:00:00.000Z' },
 ]
 
 const filesByFolder: Record<string, Awaited<ReturnType<Engine['listFiles']>>> = {
@@ -203,6 +204,7 @@ export function resetCoworkerContract() {
     engine.listSchedules.mockResolvedValue(schedules)
     engine.listTriggers.mockResolvedValue(triggers)
     engine.supportsDesktop.mockResolvedValue(true)
+    engine.supportsModelRoutes.mockResolvedValue(true)
     engine.startDesktop.mockResolvedValue({ available: true, screens: [{ agentId: 'scout', viewers: 0, takeover: false, dock: true, agentDriving: false }] })
     engine.chat.mockResolvedValue(new Response('', { headers: { 'x-session-id': 'eng-kickoff', 'x-run-id': 'run_01JDKICK' } }))
     const db = database()

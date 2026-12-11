@@ -377,7 +377,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
           }
         : undefined
 
-    const model = modelChip(models, label => t('defaultModel', { model: label }))
+    const model = modelChip(models, label => t('defaultModel', { model: label }), t('smartRouting'))
 
     const skills = useCoworkerSkills(isForeman ? null : coworker.id)
     const mentionComputers = useMentionComputers()

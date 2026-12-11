@@ -104,6 +104,35 @@ describe('a coworker in the mobile app', () => {
             expect(engine.patchAgent).toHaveBeenCalledWith(expect.anything(), 'scout', { connectionId: null, provider: null, model: null })
         })
 
+        it('says whether it is on Smart routing and whether the workspace has a route to offer, and an older build still reads the picker', async () => {
+            const { GET } = await import('@/app/api/v1/agents/[id]/models/route')
+            const read = async () => ((await expectContract(mobileApi.getAgentModels, await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: CURRENT_IOS }))) as z.infer<typeof agentModelsSchema>).smartRouting
+            expect(await read()).toEqual({ on: false, available: false })
+            const route = { id: 'r1', name: 'Code', description: 'asks for code', examples: [], pick: null, effort: null, template: null }
+            engine.listConnections.mockResolvedValue(connectionsListSchema.parse({ ...connections, routes: { enabled: true, routes: [route] } }))
+            engine.getAgent.mockResolvedValue(agentDetailSchema.parse({ ...scoutDetail, config: { ...scoutDetail.config, smartRouting: true } }))
+            expect(await read()).toEqual({ on: true, available: true })
+            const res = await callRoute(GET, mobileApi.getAgentModels, { params: { id: SCOUT }, client: OLD_IOS })
+            expect(shippedIosAgentModelsSchema.safeParse(await res.json()).success).toBe(true)
+        })
+
+        it('puts it on Smart routing and takes it off, keeping its model', async () => {
+            const { PUT } = await import('@/app/api/v1/agents/[id]/smart-routing/route')
+            expect(await expectContract(mobileApi.setAgentSmartRouting, await callRoute(PUT, mobileApi.setAgentSmartRouting, { params: { id: SCOUT }, body: { on: true } }))).toBeUndefined()
+            expect(engine.patchAgent).toHaveBeenLastCalledWith(expect.anything(), 'scout', { smartRouting: true })
+            await callRoute(PUT, mobileApi.setAgentSmartRouting, { params: { id: SCOUT }, body: { on: false } })
+            expect(engine.patchAgent).toHaveBeenLastCalledWith(expect.anything(), 'scout', { smartRouting: false })
+        })
+
+        it('refuses Smart routing on a machine too old to route', async () => {
+            engine.supportsModelRoutes.mockResolvedValue(false)
+            const { PUT } = await import('@/app/api/v1/agents/[id]/smart-routing/route')
+            const res = await callRoute(PUT, mobileApi.setAgentSmartRouting, { params: { id: SCOUT }, body: { on: true } })
+            expect(res.status).toBe(400)
+            await expectContract(mobileApi.setAgentSmartRouting, res, 400)
+            expect(engine.patchAgent).not.toHaveBeenCalled()
+        })
+
         it('refuses a connection the machine does not have', async () => {
             const { PUT } = await import('@/app/api/v1/agents/[id]/model/route')
             const res = await callRoute(PUT, mobileApi.setAgentModel, { params: { id: SCOUT }, body: { connectionId: 'cnx-gone', model: 'gpt-5' } })
