@@ -184,6 +184,12 @@ export function formatClock(ms: number): string {
     return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`
 }
 
+/** An audio player's clock: the length alone at rest, `0:07 / 0:18` once played, `–:––` (or the elapsed time alone) while the length is unknown. */
+export function formatPlaybackClock({ started, elapsedMs, durationMs }: { started: boolean; elapsedMs: number; durationMs: number }): string {
+    if (started) return durationMs > 0 ? `${formatClock(elapsedMs)} / ${formatClock(durationMs)}` : formatClock(elapsedMs)
+    return durationMs > 0 ? formatClock(durationMs) : '–:––'
+}
+
 /** Any date with its own options: the English reading keeps the US form it always had. */
 export function formatDate(date: Date | string | number, locale: string = DEFAULT_LOCALE, options?: Intl.DateTimeFormatOptions): string {
     return new Date(date).toLocaleString(tag(locale, 'en-US'), options)
