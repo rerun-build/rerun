@@ -18,7 +18,7 @@ import { ForemanCard } from '@/components/foreman/ForemanCard'
 import { ForemanDetails } from '@/components/foreman/ForemanDetails'
 import { DetailsColumn } from '@/components/workspace-view/DetailsColumn'
 import { DetailsToggle } from '@/components/workspace-view/DetailsToggle'
-import { useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
+import { useDetailsColumn, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { ForemanComposerSlot } from '@/components/foreman/ForemanComposerSlot'
 import { ForemanDockResizeHandle } from '@/components/foreman/ForemanDockResizeHandle'
 import { ForemanResizeHandle } from '@/components/foreman/ForemanResizeHandle'
@@ -187,10 +187,12 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const tChat = useTranslations('chat.agentChat')
     const foremanName = useForemanName()
     const tDetails = useTranslations('workspaceView.details')
-    const detailsShown = useDetailsOpen() && pinned && open === true
-    // Mounted the first time it opens, then kept: opening it again only slides it in.
-    const [details, setDetails] = useState({ mounted: false, slideIn: false })
-    if (detailsShown && !details.mounted) setDetails({ mounted: true, slideIn: restoreDone })
+    const detailsWanted = useDetailsOpen()
+    const detailsShown = detailsWanted && pinned && open === true
+    const details = useDetailsColumn(open === true, detailsWanted, detailsShown)
+    // `restoreDone` drops again while each conversation is read: only the first restore holds the slide back.
+    const [restoredOnce, setRestoredOnce] = useState(restoreDone)
+    if (restoreDone && !restoredOnce) setRestoredOnce(true)
     const framedPlaceholder = pinned && threadOnScreen && threadOnScreen.title !== tThreads('untitled') ? tAgent('replyPlaceholder', { title: threadOnScreen.title }) : undefined
 
     const askNotificationPermission = useNotificationsStore(state => state.askPermission)
@@ -547,7 +549,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     )}
                 </div>
                 {pinned && details.mounted && (
-                    <DetailsColumn label={tDetails('label', { name: tView('name', foremanName) })} open={detailsShown} slideIn={details.slideIn} onClose={() => useSimpleDetailsStore.getState().setWanted(false)}>
+                    <DetailsColumn label={tDetails('label', { name: tView('name', foremanName) })} open={detailsShown} slideIn={restoredOnce && details.slides} onClose={() => useSimpleDetailsStore.getState().setWanted(false)}>
                         <ForemanDetails shown={detailsShown} onClose={() => useSimpleDetailsStore.getState().setWanted(false)} />
                     </DetailsColumn>
                 )}

@@ -10,7 +10,7 @@ import { SidePanelResizeHandle } from '@/components/layout/SidePanelResizeHandle
 import { SimpleChatPane } from '@/components/workspace-view/SimpleChatPane'
 import { SimpleDetailsPane } from '@/components/workspace-view/SimpleDetailsPane'
 import { SimpleSidebar } from '@/components/workspace-view/SimpleSidebar'
-import { useDetailsBesideChat, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
+import { useDetailsBesideChat, useDetailsColumn, useDetailsOpen } from '@/components/workspace-view/useDetailsOpen'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useAgentSheetView, type AgentSheetRequest } from '@/hooks/useAgentSheetView'
 import { cn } from '@/lib/utils'
@@ -101,10 +101,7 @@ export function SimpleWorkspace() {
     }, [workspaceId, previewsLoaded, restoredFor, foremanVisible])
     const settled = !!workspaceId && restoredFor === workspaceId
 
-    // Mounted the first time it opens, then kept: opening it again only slides it in. Open with the
-    // page, it is simply there.
-    const [details, setDetails] = useState({ mounted: false, slideIn: false })
-    if (agent && detailsOpen && !details.mounted) setDetails({ mounted: true, slideIn: settled })
+    const details = useDetailsColumn(selectedAgentId, detailsOpen, !!agent && detailsOpen)
 
     // Written only once the workspace has been restored: before that, the Chief of Staff's column open
     // by default would replace what is about to be read.
@@ -153,11 +150,12 @@ export function SimpleWorkspace() {
                     settling={!settled}
                 />
             </div>
+            {/* Open with the page, before the workspace is restored, it is simply there. */}
             {agent && details.mounted && (
                 <SimpleDetailsPane
                     agent={agent}
                     open={detailsOpen}
-                    slideIn={details.slideIn}
+                    slideIn={settled && details.slides}
                     screen={displayedTab}
                     onScreenChange={setViewTab}
                     onClose={() => setDetailsWanted(false)}

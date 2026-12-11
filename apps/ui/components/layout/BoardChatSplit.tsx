@@ -110,9 +110,8 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
                     'grid flex-1 min-h-0 w-full grid-cols-1 grid-rows-[minmax(0,1fr)] duration-300 ease-in-out',
                     // Read from the hook rather than written `motion-reduce:md:transition-none`,
                     // whose two variants are only told apart by source order.
-                    visible && (reduceMotion ? 'md:transition-none' : 'md:transition-[grid-template-columns]'),
-                    // While the list is dragged its track follows the pointer, not an animation.
-                    'in-data-resizing:md:transition-none',
+                    // In the Simple view the Chief of Staff takes the middle in place, as a coworker does (RER-356).
+                    visible && (reduceMotion || simple ? 'md:transition-none' : 'md:transition-[grid-template-columns]'),
                     // Tracks, never a custom property: without `@property` a CSS variable is not
                     // interpolated and the column would jump instead of opening. Always three, one
                     // on each side of the board, so going from one dock to the other stays an
