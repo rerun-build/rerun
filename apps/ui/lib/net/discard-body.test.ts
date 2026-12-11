@@ -34,6 +34,17 @@ describe('discardBody', () => {
         await vi.waitFor(() => expect(cancelled).toBe(true))
     })
 
+    it('leaves alone a stream a reader already holds, without reporting anything', async () => {
+        const reporter = vi.fn()
+        setBestEffortReporter(reporter)
+        const stream = new ReadableStream()
+        stream.getReader()
+
+        expect(() => discardBody(stream)).not.toThrow()
+        await new Promise(resolve => setTimeout(resolve, 0))
+        expect(reporter).not.toHaveBeenCalled()
+    })
+
     it('does nothing for a response without a body', () => {
         expect(() => discardBody(new Response(null, { status: 204 }))).not.toThrow()
     })
