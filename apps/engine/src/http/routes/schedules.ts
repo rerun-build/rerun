@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { z } from 'zod'
-import { engineSlug, providerSchema, reasoningEffortSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
+import { automationRouteSchema, engineSlug, providerSchema, reasoningEffortSchema, scheduleKindSchema, scheduleScriptSchema, validTimeZone, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
@@ -46,6 +46,7 @@ const createSchema = z
         provider: providerSchema.nullable().default(null),
         model: z.string().nullable().default(null),
         effort: reasoningEffortSchema.nullable().optional(),
+        smartRoute: automationRouteSchema.nullable().optional(),
         // A script runs `body` as a shell command, with no model.
         kind: scheduleKindSchema.default('instruction'),
         script: scheduleScriptSchema.nullable().optional(),
@@ -101,6 +102,7 @@ scheduleRoutes.patch('/:slug', async c => {
             provider: providerSchema.nullable().optional(),
             model: z.string().nullable().optional(),
             effort: reasoningEffortSchema.nullable().optional(),
+            smartRoute: automationRouteSchema.nullable().optional(),
             kind: scheduleKindSchema.optional(),
             script: scheduleScriptSchema.nullable().optional(),
         })

@@ -1,4 +1,4 @@
-import { checkinStartedSchema, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
+import { checkinStartedSchema, type AutomationRoute, type ReasoningEffort, type ScheduleKind, type ScheduleScript } from '@rerun/contracts'
 
 import { engineScheduleSchema, engineSchedulesListSchema, type EngineConnection, type EngineProvider, type EngineSchedule } from '../types'
 import { buildHeaders, fetchEngine, refusedRequest, request } from './http'
@@ -6,8 +6,8 @@ import { buildHeaders, fetchEngine, refusedRequest, request } from './http'
 // A null model means "whatever the agent runs", which is itself the Box default when the agent
 // picked nothing. A routine only freezes a pair when someone chose one.
 // A script routine runs `body` as a shell command, with no model: `script` says where and how.
-export type ScheduleCreateParams = { name: string; description?: string; body: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; kind?: ScheduleKind; script?: ScheduleScript | null }
-export type ScheduleUpdateParams = { name?: string; description?: string; body?: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; kind?: ScheduleKind; script?: ScheduleScript | null }
+export type ScheduleCreateParams = { name: string; description?: string; body: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null; kind?: ScheduleKind; script?: ScheduleScript | null }
+export type ScheduleUpdateParams = { name?: string; description?: string; body?: string; cron?: string; runAt?: string; timezone?: string; everyWeeks?: number | null; weeksFrom?: string; enabled?: boolean; connectionId?: string | null; provider?: EngineProvider | null; model?: string | null; effort?: ReasoningEffort | null; smartRoute?: AutomationRoute | null; kind?: ScheduleKind; script?: ScheduleScript | null }
 
 const schedulesPath = (agentId: string) => `/agents/${encodeURIComponent(agentId)}/schedules`
 const schedulePath = (agentId: string, slug: string) => `${schedulesPath(agentId)}/${encodeURIComponent(slug)}`

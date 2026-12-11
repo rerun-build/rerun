@@ -6,12 +6,15 @@ import { ModelTierRow } from '@/components/agent/ModelTierRow'
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
+import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { useAvailableModels, type ConnectionGroup } from '@/hooks/useAvailableModels'
 import { modelName } from '@/lib/engine/ai-sources'
 import { modelLabel } from '@/lib/engine/models'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import type { EngineProvider } from '@/lib/engine/types'
+import { ZapIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { routableRoutes, type AutomationRoute } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
 
@@ -22,14 +25,19 @@ const SEPARATOR = '::'
 // Radix reserves the empty string for "no value", so "follow the agent" needs a sentinel of its own
 // rather than the empty encoding a null pair would otherwise produce.
 const AGENT_DEFAULT = 'agent-default'
+const SMART_ROUTING = 'smart-routing'
 
-export type RunModelPick = { connectionId: string | null; model: string | null }
+// `smartRoute`: on Smart routing, with the route the instruction got when it was last saved (none yet
+// on a pick not saved). Its pair is then that route's, written by the hub.
+export type RunModelPick = { connectionId: string | null; model: string | null; smartRoute?: AutomationRoute | null }
 
 function encode(pick: RunModelPick): string {
+    if (pick.smartRoute) return SMART_ROUTING
     return pick.model ? `${pick.connectionId ?? ''}${SEPARATOR}${pick.model}` : AGENT_DEFAULT
 }
 
 function decode(value: string): RunModelPick {
+    if (value === SMART_ROUTING) return { connectionId: null, model: null, smartRoute: { name: null } }
     if (value === AGENT_DEFAULT) return { connectionId: null, model: null }
     const at = value.indexOf(SEPARATOR)
     if (at === -1) return { connectionId: null, model: value }
@@ -50,7 +58,12 @@ export function useRunModel(agentId: string) {
         [availableGroups]
     )
 
-    return { pick, setPick, availableGroups, providerFor, agentModel: resolvedModel }
+    // The workspace's routes decide whether Smart routing can be picked; a coworker's own list is read
+    // when the routine is saved.
+    const { routes } = useWorkspaceConnections()
+    const smartRoutingAvailable = routes.enabled && routableRoutes(routes.routes).length > 0
+
+    return { pick, setPick, availableGroups, providerFor, agentModel: resolvedModel, smartRoutingAvailable }
 }
 
 type RunModelFieldProps = {
@@ -62,9 +75,11 @@ type RunModelFieldProps = {
     // What the agent's own model resolves to today, so the default entry is not a blind choice.
     agentModel?: string | null
     disabled?: boolean
+    // Offers Smart routing at the top, greyed with its reason while the workspace has no route.
+    smartRoutingAvailable?: boolean
 }
 
-export function RunModelField({ id, value, onChange, availableGroups, helperText, agentModel, disabled }: RunModelFieldProps) {
+export function RunModelField({ id, value, onChange, availableGroups, helperText, agentModel, disabled, smartRoutingAvailable }: RunModelFieldProps) {
     const t = useTranslations('agent.runModelField')
     const { name: brandName } = useBrand()
     const modelPicker = useWorkspaceFeature('modelPicker')
@@ -77,19 +92,37 @@ export function RunModelField({ id, value, onChange, availableGroups, helperText
 
     const agentDefaultLabel = agentModel ? t('coworkerDefaultWithModel', { model: modelLabel(agentModel, brandName) }) : t('coworkerDefault')
     // Spelled out rather than mirrored from the picked item: a tier's item is a two-line row.
-    const triggerLabel = value.model ? modelName(value.connectionId ?? '', value.model, brandName) : agentDefaultLabel
+    const pickedLabel = value.model ? modelName(value.connectionId ?? '', value.model, brandName) : agentDefaultLabel
+    const routedModel = value.model ? modelName(value.connectionId ?? '', value.model, brandName) : modelLabel(agentModel ?? '', brandName)
+    const smartLabel = !value.smartRoute ? null : value.smartRoute.name ? t('smartRoutingRoute', { route: value.smartRoute.name, model: routedModel }) : value.model || agentModel ? t('smartRoutingOther', { model: routedModel }) : t('smartRouting')
+    const triggerLabel = smartLabel ?? pickedLabel
+    // A routine already on Smart routing stays so even once the workspace has no route left to give it.
+    const smartOffered = smartRoutingAvailable !== undefined || !!value.smartRoute
+    const smartDisabledReason = smartRoutingAvailable || value.smartRoute ? undefined : t('smartRoutingNoRoute')
 
     const pick = (encoded: string) => onChange(decode(encoded))
 
     if (!modelPicker) return null
 
     return (
-        <Field label={t('label')} htmlFor={id} helperText={helperText}>
+        <Field label={t('label')} htmlFor={id} helperText={value.smartRoute && !value.smartRoute.name && !value.model ? t('smartRoutingHint') : helperText}>
             <Select value={encode(value)} onValueChange={pick} disabled={disabled}>
                 <SelectTrigger id={id} className="h-8 w-full text-sm">
                     <SelectValue placeholder={t('placeholder')}>{triggerLabel}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
+                    {smartOffered && (
+                        <SelectGroup>
+                            <TooltipDisabledReason reason={smartDisabledReason} side="right" className="flex w-full">
+                                <SelectItem value={SMART_ROUTING} disabled={!!smartDisabledReason} className="flex-1">
+                                    <span className="flex items-center gap-1.5">
+                                        <ZapIcon className="size-3.5" />
+                                        {t('smartRouting')}
+                                    </span>
+                                </SelectItem>
+                            </TooltipDisabledReason>
+                        </SelectGroup>
+                    )}
                     <SelectGroup>
                         <SelectItem value={AGENT_DEFAULT}>{agentDefaultLabel}</SelectItem>
                     </SelectGroup>

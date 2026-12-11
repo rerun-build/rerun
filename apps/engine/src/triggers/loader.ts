@@ -1,7 +1,7 @@
 import { readFile, readdir, mkdir, rm } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import matter from 'gray-matter'
-import { engineSlug, asReasoningEffort, providerSchema, triggerMethodSchema, triggerVerificationSchema, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
+import { engineSlug, asAutomationRoute, asReasoningEffort, keptAutomationRoute, providerSchema, triggerMethodSchema, triggerVerificationSchema, type AutomationRoute, type MessageAuthor, type Provider, type ReasoningEffort, type TriggerMethod, type TriggerVerification } from '@rerun/contracts'
 import { triggerFile, triggersDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
 import { newId, nowIso } from '../lib/ids.js'
@@ -22,6 +22,8 @@ export type Trigger = {
     model: string | null
     // How long the model thinks on this trigger's runs; null follows the agent.
     effort: ReasoningEffort | null
+    // The route Smart routing gave it when it was saved; null when it is not on Smart routing.
+    smartRoute: AutomationRoute | null
     verification: TriggerVerification | null
     // A block the contract refuses, kept as written: the trigger refuses every call, and the next
     // write of the file keeps it until someone sets a verification again.
@@ -43,6 +45,7 @@ export type TriggerInput = {
     provider?: Provider | null
     model?: string | null
     effort?: ReasoningEffort | null
+    smartRoute?: AutomationRoute | null
     verification?: TriggerVerification | null
     deliveryHeader?: string | null
     conversationKey?: string | null
@@ -102,6 +105,7 @@ function toTrigger(slug: string, raw: string): Trigger {
         provider: toProvider(data.provider),
         model: str(data.model),
         effort: asReasoningEffort(data.effort),
+        smartRoute: asAutomationRoute(data.smartRoute),
         ...toVerification(data.verification),
         deliveryHeader: str(data.deliveryHeader),
         conversationKey: str(data.conversationKey),
@@ -124,6 +128,7 @@ function serialize(trigger: Trigger): string {
         model: trigger.model,
         // Written only when set, so every other trigger keeps the file it had.
         ...(trigger.effort ? { effort: trigger.effort } : {}),
+        ...(trigger.smartRoute ? { smartRoute: trigger.smartRoute } : {}),
         ...(trigger.verification ? { verification: trigger.verification } : trigger.unreadableVerification !== undefined ? { verification: trigger.unreadableVerification } : {}),
         ...(trigger.deliveryHeader ? { deliveryHeader: trigger.deliveryHeader } : {}),
         ...(trigger.conversationKey ? { conversationKey: trigger.conversationKey } : {}),
@@ -198,6 +203,7 @@ export async function writeTrigger(agentId: string, input: TriggerInput, author?
             provider: input.provider !== undefined ? input.provider : (existing?.provider ?? null),
             model: input.model !== undefined ? input.model : (existing?.model ?? null),
             effort: input.effort !== undefined ? input.effort : (existing?.effort ?? null),
+            smartRoute: keptAutomationRoute(input, existing),
             ...(input.verification !== undefined ? { verification: input.verification } : { verification: existing?.verification ?? null, unreadableVerification: existing?.unreadableVerification }),
             deliveryHeader: input.deliveryHeader !== undefined ? input.deliveryHeader : (existing?.deliveryHeader ?? null),
             conversationKey: input.conversationKey !== undefined ? input.conversationKey : (existing?.conversationKey ?? null),

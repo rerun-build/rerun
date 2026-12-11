@@ -153,7 +153,7 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
     const t = useTranslations('agent.triggerEditor')
     const errorText = useErrorText()
     const isEdit = !!slug
-    const { pick, setPick, availableGroups, providerFor, agentModel } = useRunModel(agentId)
+    const { pick, setPick, availableGroups, providerFor, agentModel, smartRoutingAvailable } = useRunModel(agentId)
     const canManage = useCanManageAgent(agentId)
     const manageReason = canManage ? undefined : boxManageReason
     const [loading, setLoading] = useState(isEdit)
@@ -182,7 +182,7 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
                 setDescription(loaded.description ?? '')
                 setMethods(loaded.methods.length ? loaded.methods : DEFAULT_METHODS)
                 setEnabled(loaded.enabled ?? true)
-                setPick({ connectionId: loaded.connectionId ?? null, model: loaded.model })
+                setPick({ connectionId: loaded.connectionId ?? null, model: loaded.model, smartRoute: loaded.smartRoute })
                 setBody(loaded.body ?? '')
                 setVerification(draftOf(loaded.verification))
                 setDeliveryHeader(loaded.deliveryHeader ?? '')
@@ -204,8 +204,8 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
         const provider = providerFor(pick)
         const checks = { verification: verificationOf(verification), deliveryHeader: deliveryHeader.trim() || null, conversationKey: conversationKey.trim() || null }
         const result = isEdit
-            ? await updateTriggerAction(agentId, slug!, { description, body, methods, enabled, connectionId: pick.connectionId, provider, model: pick.model, ...checks })
-            : await createTriggerAction(agentId, { name, description, body, methods, connectionId: pick.connectionId, provider, model: pick.model, ...checks })
+            ? await updateTriggerAction(agentId, slug!, { description, body, methods, enabled, connectionId: pick.connectionId, provider, model: pick.model, smartRouting: !!pick.smartRoute, ...checks })
+            : await createTriggerAction(agentId, { name, description, body, methods, connectionId: pick.connectionId, provider, model: pick.model, smartRouting: !!pick.smartRoute, ...checks })
         setSaving(false)
         if (!result.success) return setError(errorText(result, t('saveFailed')))
         // An engine older than the fields drops them without a word: saying nothing would leave the
@@ -294,7 +294,7 @@ export function TriggerEditor({ agentId, slug, onDone, onBack, onShowHistory }: 
                     className="h-8 text-sm font-mono"
                 />
 
-                <RunModelField id="trigger-model" value={pick} onChange={setPick} availableGroups={availableGroups} agentModel={agentModel} disabled={!canManage} helperText={t('modelHelper')} />
+                <RunModelField id="trigger-model" value={pick} onChange={setPick} availableGroups={availableGroups} agentModel={agentModel} disabled={!canManage} helperText={t('modelHelper')} smartRoutingAvailable={smartRoutingAvailable} />
 
                 {isEdit && (
                     <Field orientation="row" label={t('enabled')}>

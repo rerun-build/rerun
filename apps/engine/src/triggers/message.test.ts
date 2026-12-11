@@ -16,6 +16,7 @@ const trigger: Trigger = {
     provider: null,
     model: null,
     effort: null,
+    smartRoute: null,
     verification: null,
     deliveryHeader: null,
     conversationKey: null,

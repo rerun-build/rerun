@@ -73,7 +73,7 @@ const { armPlanLimitLatch, clearPlanLimitLatch } = await import('../connections/
 const { logger } = await import('../lib/logger.js')
 type Trigger = import('../triggers/loader.js').Trigger
 
-const hook: Trigger = { slug: 'inbound', name: 'Inbound mail', description: '', enabled: true, token: 't', methods: ['POST'], lastFiredAt: null, fireCount: 0, connectionId: null, provider: null, model: null, effort: null, verification: null, deliveryHeader: null, conversationKey: null, body: '', createdAt: '2026-01-01T00:00:00.000Z' }
+const hook: Trigger = { slug: 'inbound', name: 'Inbound mail', description: '', enabled: true, token: 't', methods: ['POST'], lastFiredAt: null, fireCount: 0, connectionId: null, provider: null, model: null, effort: null, smartRoute: null, verification: null, deliveryHeader: null, conversationKey: null, body: '', createdAt: '2026-01-01T00:00:00.000Z' }
 
 const flush = async () => {
     for (let i = 0; i < 10; i++) await Promise.resolve()

@@ -298,7 +298,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
     const tErrors = useTranslations('errors')
     const errorText = useErrorText()
     const isEdit = !!slug
-    const { pick, setPick, availableGroups, providerFor, agentModel } = useRunModel(agentId)
+    const { pick, setPick, availableGroups, providerFor, agentModel, smartRoutingAvailable } = useRunModel(agentId)
     const canManage = useCanManageAgent(agentId)
     const manageReason = canManage ? undefined : boxManageReason
     const [loading, setLoading] = useState(isEdit)
@@ -357,7 +357,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                     setTimezone(s.timezone ?? '')
                     setEnabled(s.enabled ?? true)
                     setSavedEnabled(s.enabled ?? true)
-                    setPick({ connectionId: s.connectionId ?? null, model: s.model })
+                    setPick({ connectionId: s.connectionId ?? null, model: s.model, smartRoute: s.smartRoute })
                     setKind(s.kind)
                     if (s.kind === 'script') {
                         setCommand(s.body ?? '')
@@ -377,7 +377,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                 ? { cron: cron.trim(), runAt: undefined, everyWeeks: weeks.everyWeeks ?? 1, weeksFrom: weeks.weeksFrom }
                 : { runAt: runAtLocal ? localInputToIso(runAtLocal) : '', cron: undefined }
         // A script runs no model: it carries its command and its settings instead.
-        const run = kind === 'script' ? { kind, script, body: command, connectionId: null, provider: null, model: null } : { kind, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model }
+        const run = kind === 'script' ? { kind, script, body: command, connectionId: null, provider: null, model: null } : { kind, script: null, body, connectionId: pick.connectionId, provider: providerFor(pick), model: pick.model, smartRouting: !!pick.smartRoute }
         const result = isEdit
             ? await updateScheduleAction(agentId, slug!, { name: canRename ? name.trim() : undefined, description, timezone: timezone.trim() || undefined, enabled, ...run, ...scheduling })
             : await createScheduleAction(agentId, { name, description, timezone: timezone.trim() || undefined, ...run, ...scheduling })
@@ -481,7 +481,7 @@ function ScheduleEditor({ agentId, agentName, slug, onDone, onBack, onShowHistor
                     </>
                 ) : (
                     <>
-                        <RunModelField id="schedule-model" value={pick} onChange={setPick} availableGroups={availableGroups} agentModel={agentModel} disabled={!canManage} helperText={t('modelHelper')} />
+                        <RunModelField id="schedule-model" value={pick} onChange={setPick} availableGroups={availableGroups} agentModel={agentModel} disabled={!canManage} helperText={t('modelHelper')} smartRoutingAvailable={smartRoutingAvailable} />
 
                         {isEdit && (
                             <Field orientation="row" label={t('enabled')}>

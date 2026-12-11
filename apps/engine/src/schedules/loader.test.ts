@@ -51,6 +51,7 @@ describe('reading a schedule file', () => {
             provider: null,
             model: null,
             effort: null,
+            smartRoute: null,
             checkIn: false,
             kind: 'instruction',
             script: null,
@@ -149,6 +150,21 @@ describe('writeSchedule', () => {
         await updateScheduleAt(id, 'brief', { effort: null })
         expect(await readSchedule(id, 'brief')).toMatchObject({ effort: null })
         expect(await readFile(scheduleFile(id, 'brief'), 'utf8')).not.toContain('effort')
+    })
+
+    it('keeps the route of Smart routing until a pair is picked by hand, and writes none it was not given', async () => {
+        await writeSchedule(id, { name: 'Digest', body: 'Daily summary of new leads', cron: '0 8 * * *', connectionId: 'cnx1', model: 'claude-haiku-5-5', smartRoute: { name: 'Routine digests' } })
+        expect(await readSchedule(id, 'digest')).toMatchObject({ model: 'claude-haiku-5-5', smartRoute: { name: 'Routine digests' } })
+
+        await updateScheduleAt(id, 'digest', { enabled: false })
+        expect((await readSchedule(id, 'digest')).smartRoute).toEqual({ name: 'Routine digests' })
+
+        await updateScheduleAt(id, 'digest', { model: 'claude-opus-5-5', connectionId: 'cnx1' })
+        expect((await readSchedule(id, 'digest')).smartRoute).toBeNull()
+        expect(await readFile(scheduleFile(id, 'digest'), 'utf8')).not.toContain('smartRoute')
+
+        await updateScheduleAt(id, 'digest', { model: null, connectionId: null, smartRoute: { name: null } })
+        expect((await readSchedule(id, 'digest')).smartRoute).toEqual({ name: null })
     })
 
     it('reads a level it does not know as none', async () => {

@@ -1,5 +1,5 @@
 import { Hono } from 'hono'
-import { createTriggerSchema, SCREEN_MAX_CHARS, triggerFireSchema, updateTriggerSchema } from '@rerun/contracts'
+import { createTriggerSchema, keptAutomationRoute, SCREEN_MAX_CHARS, triggerFireSchema, updateTriggerSchema } from '@rerun/contracts'
 import { deleteTrigger, isSafeSlug, listTriggers, readTrigger, rotateTriggerToken, triggerExists, writeTrigger } from '../../triggers/loader.js'
 import { buildTriggerMessage, callerText } from '../../triggers/message.js'
 import { headerOf, tokenMatches, verifyTriggerCall } from '../../triggers/verify.js'
@@ -49,6 +49,7 @@ triggerRoutes.patch('/:slug', async c => {
         provider: body.provider !== undefined ? body.provider : current.provider,
         model: body.model !== undefined ? body.model : current.model,
         effort: body.effort !== undefined ? body.effort : current.effort,
+        smartRoute: keptAutomationRoute(body, current),
         // Left to writeTrigger, which keeps what the file has: falling back on `current` here would
         // drop a block it could not read.
         verification: body.verification,

@@ -18,6 +18,7 @@ function make(overrides: Partial<Schedule>): Schedule {
         provider: null,
         model: null,
         effort: null,
+        smartRoute: null,
         checkIn: false,
         kind: 'instruction',
         script: null,
