@@ -6,7 +6,7 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Line, LineChart, P
 import { STATS_METRIC_META } from '@rerun/contracts'
 import type { StatsChartType, StatsDataset, StatsGroupBy, StatsMetric, StatsPoint } from '@rerun/contracts'
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '../primitives/chart'
-import { CHART_FALLBACK_COLOR, CHART_PALETTE, chartColorAt } from './chart-palette'
+import { CHART_FALLBACK_COLOR, CHART_PALETTE, chartColorAt } from '@rerun/contracts'
 import { cn } from '../cn'
 import { useKitTranslations, useUiLocale } from '../locale'
 

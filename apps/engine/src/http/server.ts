@@ -27,6 +27,7 @@ import { toolRoutes } from './routes/tools.js'
 import { updateRoutes } from './routes/update.js'
 import { doctorRoutes } from './routes/doctor.js'
 import { resourceRoutes } from './routes/resources.js'
+import { storageRoutes } from './routes/storage.js'
 import { createFilesRouter } from './routes/files.js'
 import { sharedFileMetaHooks } from '../brain/files.js'
 import { brainRoutes } from './routes/brain.js'
@@ -57,6 +58,7 @@ export function createServer(): Hono {
     api.route('/update', updateRoutes)
     api.route('/doctor', doctorRoutes)
     api.route('/resources', resourceRoutes)
+    api.route('/storage', storageRoutes)
     api.route('/tools', toolRoutes)
     api.route('/connections', connectionRoutes)
     api.route('/vault', vaultRoutes)

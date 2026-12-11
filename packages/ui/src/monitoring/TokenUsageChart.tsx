@@ -5,7 +5,7 @@ import { useCallback, useMemo } from 'react'
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, XAxis, YAxis } from 'recharts'
 import type { EngineUsageBucket } from '@rerun/contracts'
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from '../primitives/chart'
-import { CHART_PALETTE, chartColorAt } from './chart-palette'
+import { CHART_PALETTE, chartColorAt } from '@rerun/contracts'
 import { cn } from '../cn'
 import { useKitTranslations, useUiLocale } from '../locale'
 
