@@ -375,6 +375,54 @@ describe('addVaultMcp', () => {
         expect(getVaultItemMcpStatuses).not.toHaveBeenCalled()
     })
 
+    // RER-1015: a key in the address went to the config in clear, and the server was probed for OAuth first.
+    it('keeps a key of the address in the variables, names it in the address and never tries a sign-in', async () => {
+        await addVaultMcp({ name: 'Company docs', url: 'https://docs.acme.test/mcp?team=7#top', query: [{ name: 'api_key', value: 'k-123' }] })
+        const input = vi.mocked(createVaultItem).mock.calls[0][1]
+        expect(input.env).toEqual({ VAULT_COMPANY_DOCS_API_KEY: 'k-123' })
+        expect(input.mcpServers).toEqual([{ name: 'company-docs', url: 'https://docs.acme.test/mcp?team=7&api_key=${VAULT_COMPANY_DOCS_API_KEY}#top', headers: {} }])
+        expect(input).not.toHaveProperty('oauth')
+        expect(JSON.stringify(input.mcpServers)).not.toContain('k-123')
+        expect(fetchPublic).not.toHaveBeenCalled()
+        await addVaultMcp({ name: 'Bare', url: 'https://bare.acme.test/mcp', query: [{ name: 'key', value: 'k' }] })
+        expect(vi.mocked(createVaultItem).mock.calls[1][1].mcpServers).toEqual([expect.objectContaining({ url: 'https://bare.acme.test/mcp?key=${VAULT_BARE_KEY}' })])
+    })
+
+    // RER-1015: the engine writes the variable into the address as it is, so `+` or `&` would reach the server changed.
+    it('keeps a key of the address encoded, the address unchanged', async () => {
+        await addVaultMcp({ name: 'Company docs', url: 'https://docs.acme.test/mcp', query: [{ name: 'api_key', value: 'a+b&c#d%' }] })
+        const input = vi.mocked(createVaultItem).mock.calls[0][1]
+        expect(input.env).toEqual({ VAULT_COMPANY_DOCS_API_KEY: 'a%2Bb%26c%23d%25' })
+        expect(input.mcpServers).toEqual([expect.objectContaining({ url: 'https://docs.acme.test/mcp?api_key=${VAULT_COMPANY_DOCS_API_KEY}' })])
+    })
+
+    it('never offers a sign-in to an address that already reads a variable', async () => {
+        await addVaultMcp({ name: 'Typed', url: 'https://typed.acme.test/mcp?token=${MY_TOKEN}' })
+        expect(vi.mocked(createVaultItem).mock.calls[0][1]).not.toHaveProperty('oauth')
+        expect(fetchPublic).not.toHaveBeenCalled()
+    })
+
+    it('refuses a masked key of the address', async () => {
+        await expect(addVaultMcp({ name: 'Acme CRM', url: 'https://mcp.acme-crm.test/mcp', query: [{ name: 'api_key', value: '••••abcd' }] })).rejects.toMatchObject({ code: 'serviceKeyMasked' })
+        expect(createVaultItem).not.toHaveBeenCalled()
+    })
+
+    it('reads a 401 to a key as that key refused', async () => {
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'acme-crm', status: 'needs_auth', transport: 'http', toolCount: 0, error: 'Unauthorized (HTTP 401)' }])
+        await expect(addVaultMcp({ name: 'Acme CRM', url: 'https://mcp.acme-crm.test/mcp', query: [{ name: 'api_key', value: 'wrong' }] })).rejects.toMatchObject({ code: 'serviceKeyRejected' })
+        expect(deleteVaultItem).toHaveBeenCalledWith({}, 'new')
+    })
+
+    // RER-1015: a server reached with no key at all read as "refused this key" and was taken back.
+    it('keeps a server called without a key that turns the call away, waiting on its sign-in', async () => {
+        vi.mocked(fetchPublic).mockResolvedValueOnce(new Response(null, { status: 405 }))
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'acme-crm', status: 'needs_auth', transport: 'http', toolCount: 0, error: 'Unauthorized (HTTP 401)' }])
+        vi.mocked(patchVaultItem).mockResolvedValueOnce({ id: 'new', status: 'needs_auth' } as never)
+        await expect(addTestedVaultMcp({ name: 'Acme CRM', url: 'https://mcp.acme-crm.test/mcp' })).resolves.toMatchObject({ item: { status: 'needs_auth' }, test: null })
+        expect(patchVaultItem).toHaveBeenCalledWith({}, 'new', { status: 'needs_auth' })
+        expect(deleteVaultItem).not.toHaveBeenCalled()
+    })
+
     it('takes any character in a variable of a command, which never travels in a header', async () => {
         await addVaultMcp({ name: 'Local DB', command: 'npx', args: ['db-mcp'], env: [{ name: 'DB_PASSWORD', value: 'mot€passe-数据库' }] })
         expect(createVaultItem).toHaveBeenCalledWith({}, expect.objectContaining({ kind: 'mcp', env: { VAULT_LOCAL_DB_DB_PASSWORD: 'mot€passe-数据库' } }))
@@ -503,9 +551,17 @@ describe('saveSecretsToVault', () => {
     })
 
     it('replaces the one key of an entry, whatever the form named it', async () => {
-        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-openai', kind: 'secret', envKeys: ['OPENAI_KEY'] } as never)
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-openai', kind: 'secret', envKeys: ['OPENAI_KEY'], mcpServers: [] } as never)
         await saveSecretsToVault({ entryId: 'item-openai' }, { OPENAI_API_KEY: 'sk-2' }, ACTOR)
         expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-openai', { set: { OPENAI_KEY: 'sk-2' } })
+    })
+
+    // RER-1015: the address reads the variable as it is, so a key with `+` or `&` has to be stored encoded.
+    it('replaces the key of an address encoded, a header key as typed', async () => {
+        const mcpServers = [{ name: 'docs', url: 'https://docs.acme.test/mcp?api_key=${VAULT_DOCS_API_KEY}', headers: { 'X-Team': '${VAULT_DOCS_X_TEAM}' }, env: {}, args: [] }]
+        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-docs', kind: 'mcp', envKeys: ['VAULT_DOCS_API_KEY', 'VAULT_DOCS_X_TEAM'], mcpServers } as never)
+        await saveSecretsToVault({ entryId: 'item-docs' }, { VAULT_DOCS_API_KEY: 'a+b&c', VAULT_DOCS_X_TEAM: 't+1' }, ACTOR)
+        expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-docs', { set: { VAULT_DOCS_API_KEY: 'a%2Bb%26c', VAULT_DOCS_X_TEAM: 't+1' } })
     })
 
     it('refuses keys an entry of several does not hold, and the key of an app', async () => {
