@@ -262,13 +262,15 @@ type ImportAgentParams = {
     // The template this folder came from: without it there is no way to name the agents a template
     // installed, which is how the library opens them instead of installing the template twice.
     templateId?: string
+    // Written by Rerun (one of its own templates): said under the workspace's brand once imported.
+    rerunTexts?: boolean
 }
 
 // The mirror of createAgent for a captured folder: the engine unpacks the archive instead of
 // scaffolding a new agent, and everything it needs to describe itself (soul, description) comes
 // back from the tarball rather than from the caller.
 export async function importAgent(params: ImportAgentParams) {
-    const { archive, name, handle, workspaceId, spaceId, position, templateId } = params
+    const { archive, name, handle, workspaceId, spaceId, position, templateId, rerunTexts } = params
     await assertCanCreateIn(params.actor, workspaceId, spaceId)
 
     const enabled = await hasFreeAgentSlot(workspaceId)
@@ -276,7 +278,7 @@ export async function importAgent(params: ImportAgentParams) {
     const conn = await getSpaceConnection(spaceId)
     const supabase = createServiceRoleClient()
 
-    const imported = await importAgentArchive(conn, archive, handle, name)
+    const imported = await importAgentArchive(conn, archive, handle, name, { rerunTexts })
     // The archive carries its own config, so unlike createAgent the flag has to be applied after
     // the unpack rather than passed into it.
     // The archive may carry the language and the time zone of the workspace it was captured in: this one's replace them.

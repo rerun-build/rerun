@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
 import { usePushToTalk } from '@/hooks/usePushToTalk'
 import { useVoiceRecorder } from '@/hooks/useVoiceRecorder'
-import { desktopShell } from '@/lib/desktop-shell/client'
+import { desktopAppName, desktopShell } from '@/lib/desktop-shell/client'
 import { handOverQuickAsk, QUICK_ASK_MAX_LENGTH } from '@/lib/desktop-shell/quick-ask'
 import { isTalkKey } from '@/lib/foreman/push-to-talk'
 import { CheckIcon, MicIcon, XIcon } from '@/lib/icons'
@@ -308,8 +308,8 @@ export function QuickAskComposer() {
                 {step === 'micDenied' && (
                     <>
                         <div className="flex min-h-0 flex-1 flex-col justify-center gap-1">
-                            <span className="text-sm font-medium">{t('micDeniedTitle')}</span>
-                            <span className="text-sm text-muted-foreground">{t('micDeniedBody')}</span>
+                            <span className="text-sm font-medium">{t('micDeniedTitle', { app: desktopAppName() })}</span>
+                            <span className="text-sm text-muted-foreground">{t('micDeniedBody', { app: desktopAppName() })}</span>
                         </div>
                         <div className="flex flex-wrap items-center justify-end gap-2">
                             <Button

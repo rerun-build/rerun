@@ -108,7 +108,7 @@ const CrewActivity = (props: CrewWidgetProps, environment: LiveActivityEnvironme
             <VStack alignment="leading" spacing={SIZE.gap} modifiers={[padding({ all: SIZE.pad })]}>
                 <HStack spacing={6}>
                     {logo}
-                    {headerText('Rerun')}
+                    {headerText(props.brandName || 'Rerun')}
                     <Spacer />
                     <Text modifiers={[font({ size: SIZE.header, weight: 'medium' }), lineLimit(1), foregroundStyle(SECONDARY), padding({ horizontal: 8, vertical: 2 }), background(FILL, shapes.capsule())]}>{props.headline}</Text>
                 </HStack>
@@ -121,7 +121,7 @@ const CrewActivity = (props: CrewWidgetProps, environment: LiveActivityEnvironme
         <VStack spacing={SIZE.gap} modifiers={[padding({ all: SIZE.pad })]}>
             <HStack spacing={6}>
                 {logo}
-                {headerText(`Rerun · ${props.headline}`)}
+                {headerText(`${props.brandName || 'Rerun'} · ${props.headline}`)}
             </HStack>
             {props.members.length ? <HStack spacing={0}>{props.members.map(column)}</HStack> : null}
         </VStack>

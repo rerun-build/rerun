@@ -929,7 +929,9 @@ or `needs_config`. No value and no item id leaves the engine.
 ### `POST /agents/import`
 
 The body is the gzipped archive itself (not multipart), streamed to disk. `?name=` (required) is the
-copy's `name`, `?displayName=` its display name.
+copy's `name`, `?displayName=` its display name. `?rerunTexts=1` says the archive is one of Rerun's own
+templates: on a machine running under an organization's brand, its SOUL and its skills then name the
+organization where they named Rerun. Without it, nothing the archive says is rewritten.
 
 ```bash
 curl -X POST "$B/agents/import?name=scout-copy&displayName=Scout" --data-binary @scout.tar.gz

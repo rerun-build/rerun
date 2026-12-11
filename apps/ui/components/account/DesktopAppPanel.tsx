@@ -6,7 +6,7 @@ import { Field } from '@/components/ui/field'
 import { Switch } from '@/components/ui/switch'
 import { ShortcutRecorder } from '@/components/account/ShortcutRecorder'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
-import { desktopShell } from '@/lib/desktop-shell/client'
+import { desktopAppName, desktopShell } from '@/lib/desktop-shell/client'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { hasChiefOfStaff, type DesktopSettings, type DesktopUpdateState, type QuickAskShortcutKind } from '@rerun/contracts'
 import { Skeleton } from '@rerun/ui/primitives'
@@ -52,14 +52,14 @@ export function DesktopAppPanel() {
     }
     const updates = desktopShell('update')
     const updateLine =
-        update.status === 'downloading' ? t('downloading', { percent: update.percent }) : update.status === 'checking' ? t('checking') : update.status === 'error' ? t('updateFailed') : t('version', { version: shell.version })
+        update.status === 'downloading' ? t('downloading', { percent: update.percent }) : update.status === 'checking' ? t('checking') : update.status === 'error' ? t('updateFailed') : t('version', { app: desktopAppName(), version: shell.version })
 
     return (
         <div className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-4 py-5">
             {desktopShell('remoteComputer') && <ThisComputerSection />}
             {settings ? (
                 <>
-                    <Field orientation="row" label={t('openAtLogin')} helperText={shell.platform === 'mac' ? t('openAtLoginMac') : t('openAtLoginOther')} htmlFor="desktop-open-at-login">
+                    <Field orientation="row" label={t('openAtLogin')} helperText={shell.platform === 'mac' ? t('openAtLoginMac', { app: desktopAppName() }) : t('openAtLoginOther', { app: desktopAppName() })} htmlFor="desktop-open-at-login">
                         <Switch id="desktop-open-at-login" checked={settings.openAtLogin} onCheckedChange={(openAtLogin) => void change({ openAtLogin })} />
                     </Field>
                     {/* Quick ask speaks to the Chief of Staff, which an organization's workspace has none of. */}
@@ -102,7 +102,7 @@ export function DesktopAppPanel() {
                     )}
                     {settings.linkTarget !== undefined && <LinkTargetField value={settings.linkTarget} onChange={(linkTarget) => void change({ linkTarget })} />}
                     {shell.platform !== 'mac' && (
-                        <Field orientation="row" label={t('closeToTray')} helperText={t('closeToTrayHint')} htmlFor="desktop-close-to-tray">
+                        <Field orientation="row" label={t('closeToTray')} helperText={t('closeToTrayHint', { app: desktopAppName() })} htmlFor="desktop-close-to-tray">
                             <Switch id="desktop-close-to-tray" checked={settings.closeToTray} onCheckedChange={(closeToTray) => void change({ closeToTray })} />
                         </Field>
                     )}

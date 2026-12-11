@@ -1,6 +1,8 @@
 import { reportBestEffortFailure } from '@rerun/contracts'
 import type { Actor } from '@/app/api/_auth/access'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
+import { brandText } from '@/lib/brand/text'
+import { workspaceBrand } from '@/lib/brand/workspace'
 import { createSkill, deleteMcpToken, deleteSkill, listSkills, patchMcpServers, updateAgentKeys, updateSkill } from '@/lib/engine/client'
 import type { EngineConnection, EngineMcpServer } from '@/lib/engine/types'
 import type { InputDef, McpServerTemplate, ServiceManifest, ServiceSkill } from './manifest'
@@ -233,9 +235,11 @@ export async function compileService(
     }
 
     // 3. Behavioural instructions → skills (shared across methods; collect slugs for clean uninstall).
+    //    Written by Rerun, so said under the workspace's brand. The name stays: it is what a re-install finds.
     const skillSlugs: string[] = []
+    const brand = compiled.skills.length > 0 && conn.workspaceId !== undefined ? await workspaceBrand(conn.workspaceId) : null
     for (const skill of compiled.skills) {
-        const slug = await upsertSkill(conn, engineAgentId, skill)
+        const slug = await upsertSkill(conn, engineAgentId, brand ? { ...skill, description: brandText(skill.description, brand), body: brandText(skill.body, brand) } : skill)
         if (slug) skillSlugs.push(slug)
     }
 

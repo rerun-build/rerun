@@ -1,7 +1,7 @@
 import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { brandText } from '@/lib/brand/text'
+import { brandStrings } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { workspaceEdition } from '@/lib/services/editions'
 import { asNumber, mcpArg, parseArgs, requireConfirmation } from '@/lib/mcp/args'
@@ -28,7 +28,7 @@ export const connectorTools: Record<string, AccountToolHandler> = {
         const { query, category } = parseArgs(searchArgs, args)
         const results = await onlyServedInWorkspace(await searchCatalogServices(query, category, await workspaceEdition(workspaceId)), workspaceId)
         const brand = await workspaceBrand(workspaceId)
-        return { connectors: results.map(({ slug, name, category, summary, setup, setupReason }) => ({ slug, name, category, summary, setup, setupReason: brandText(setupReason, brand) })) }
+        return { connectors: brandStrings(results.map(({ slug, name, category, summary, setup, setupReason }) => ({ slug, name, category, summary, setup, setupReason })), brand) }
     },
 
     list_connectors: async ({ workspaceId, args }) => {

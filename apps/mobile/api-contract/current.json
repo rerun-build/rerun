@@ -9019,6 +9019,32 @@
                                                     ],
                                                     "type": "string"
                                                 },
+                                                "brand": {
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "privacyUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "supportEmail": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "termsUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "supportEmail",
+                                                        "privacyUrl",
+                                                        "termsUrl"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "chiefOfStaff": {
                                                     "type": "boolean"
                                                 },
@@ -11869,6 +11895,32 @@
                                                     ],
                                                     "type": "string"
                                                 },
+                                                "brand": {
+                                                    "properties": {
+                                                        "name": {
+                                                            "type": "string"
+                                                        },
+                                                        "privacyUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "supportEmail": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        },
+                                                        "termsUrl": {
+                                                            "nullable": true,
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "name",
+                                                        "supportEmail",
+                                                        "privacyUrl",
+                                                        "termsUrl"
+                                                    ],
+                                                    "type": "object"
+                                                },
                                                 "chiefOfStaff": {
                                                     "type": "boolean"
                                                 },
@@ -14347,6 +14399,32 @@
                                                     "assigned"
                                                 ],
                                                 "type": "string"
+                                            },
+                                            "brand": {
+                                                "properties": {
+                                                    "name": {
+                                                        "type": "string"
+                                                    },
+                                                    "privacyUrl": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "supportEmail": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    },
+                                                    "termsUrl": {
+                                                        "nullable": true,
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "name",
+                                                    "supportEmail",
+                                                    "privacyUrl",
+                                                    "termsUrl"
+                                                ],
+                                                "type": "object"
                                             },
                                             "chiefOfStaff": {
                                                 "type": "boolean"

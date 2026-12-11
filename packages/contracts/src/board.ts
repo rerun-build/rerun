@@ -27,6 +27,10 @@ export const workspaceSummarySchema = z.object({
     // Whether the workspace has a Chief of Staff: an organization's has none. Absent from a server
     // older than this, and from the list of workspaces: it has one.
     chiefOfStaff: z.boolean().optional(),
+    // The organization that runs the workspace: the name the app gives the product there, the address
+    // that takes the questions, and its own legal pages (null where it has none, never Rerun's). Absent
+    // for Rerun's own, from the list of workspaces, and from a server older than this.
+    brand: z.object({ name: z.string(), supportEmail: z.string().nullable(), privacyUrl: z.string().nullable(), termsUrl: z.string().nullable() }).optional(),
 })
 export type WorkspaceSummary = z.infer<typeof workspaceSummarySchema>
 

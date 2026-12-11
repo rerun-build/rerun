@@ -1,5 +1,6 @@
 import type { Database, Json } from '@/app/api/database.types'
 import type { StoredNotification } from '@/lib/notifications/inbound'
+import { appIconUrl } from '@/lib/brand/icons'
 import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -66,7 +67,7 @@ function ringsFor(device: Device, workspaceId: number): boolean {
 
 // What the service worker reads (`public/sw.js`). A browser has no subtitle: the title carries the state.
 // A tab showing `workspaceId` on screen shows it as a toast instead; `mustShow` overrides that.
-type WebPushPayload = { title: string; body?: string; tag: string; icon?: string; url: string; silent: boolean; workspaceId: number; mustShow?: boolean }
+type WebPushPayload = { title: string; body?: string; tag: string; icon?: string; badge: string; url: string; silent: boolean; workspaceId: number; mustShow?: boolean }
 
 // Beside the email, and just as best-effort: the notification is already stored, and a push that
 // fails to leave must never fail the webhook that recorded it.
@@ -139,7 +140,7 @@ async function pushToUser(supabase: SupabaseClient<Database>, userId: string, no
     const phones = devices.filter(device => device.platform !== WEB_PUSH_PLATFORM)
     const browsers = devices.filter(device => device.platform === WEB_PUSH_PLATFORM)
     const notificationId = context.notificationIds?.[userId]
-    const webPayload: WebPushPayload = { title: androidTitle, body, tag: notificationId ?? context.sourceKey, ...(portrait ? { icon: portrait } : {}), url: webPushUrl(context, notificationId, brand), silent, workspaceId: context.workspaceId }
+    const webPayload: WebPushPayload = { title: androidTitle, body, tag: notificationId ?? context.sourceKey, ...(portrait ? { icon: portrait } : {}), badge: appIconUrl(brand), url: webPushUrl(context, notificationId, brand), silent, workspaceId: context.workspaceId }
     const [sentToPhones, sentToBrowsers] = await Promise.all([
         phones.length ? sendToExpo(supabase, phones.map(device => ({ ...(device.platform === 'android' ? androidMessage : iosMessage), to: device.token }))) : false,
         browsers.length ? sendToWebPush(supabase, browsers, webPayload) : false,

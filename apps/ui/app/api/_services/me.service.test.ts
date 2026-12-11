@@ -6,7 +6,7 @@ import { fakeSupabase } from '@/test/supabase-fake'
 
 import { loadMe, messageAuthorOf, readMe } from './me.service'
 const getAuthUser = vi.fn()
-const workspaceBrand = vi.hoisted(() => vi.fn(async (): Promise<object> => ({ name: 'Nordlys' })))
+const workspaceBrand = vi.hoisted(() => vi.fn(async (): Promise<object> => ({ organizationId: 'org-nordlys', name: 'Nordlys', supportEmail: null, links: { docs: null, terms: null, privacy: null, billing: null } })))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand }))
 vi.mock('@/supabase/session/getServerSession', () => ({ getAuthUser: () => getAuthUser() }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
@@ -57,6 +57,14 @@ describe('loadMe', () => {
         expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.chiefOfStaff).toBe(true)
         workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
         expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.chiefOfStaff).toBe(false)
+    })
+
+    it('names the organization that runs the workspace, for the app to speak under it, and nothing for Rerun', async () => {
+        getAuthUser.mockReset()
+        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND })
+        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.brand).toBeUndefined()
+        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys', supportEmail: 'help@nordlys.example', links: { docs: null, terms: 'https://nordlys.example/terms', privacy: null, billing: null } })
+        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.brand).toEqual({ name: 'Nordlys', supportEmail: 'help@nordlys.example', privacyUrl: null, termsUrl: 'https://nordlys.example/terms' })
     })
 
     it('keeps what the token says when the auth server has nothing to add', async () => {
