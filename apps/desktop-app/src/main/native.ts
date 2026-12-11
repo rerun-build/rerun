@@ -9,6 +9,7 @@ import trayTemplate from '../../resources/tray/trayTemplate.png?asset'
 import trayTemplate2x from '../../resources/tray/trayTemplate@2x.png?asset'
 import { IPC_EVENTS } from '../shared/ipc-channels'
 import { setCoworkerDockEnabled } from './coworker-dock'
+import { notchIslandSettings, setNotchIsland } from './notch-island'
 import { storedDockPlacement } from './coworker-dock-placement'
 import { PRODUCT_NAME, shellPlatform } from './identity'
 import { getMainWindow, openLink, showMainWindow } from './main-window'
@@ -96,6 +97,7 @@ export function desktopSettings(): DesktopSettings {
         quickAskShortcut: shortcut,
         quickAskVoiceShortcut: storedQuickAskVoiceShortcut(settings),
         coworkerDock: storedDockPlacement(settings.coworkerDock).enabled,
+        ...(process.platform === 'darwin' ? { notchIsland: notchIslandSettings().enabled, notchIslandSounds: notchIslandSettings().sounds } : {}),
         linkTarget: settings.linkTarget === 'app' ? 'app' : 'browser',
     }
 }
@@ -111,6 +113,11 @@ export function changeDesktopSettings(patch: Partial<DesktopSettings>): DesktopS
     if (typeof patch.coworkerDock === 'boolean' && patch.coworkerDock !== next.coworkerDock) {
         next.coworkerDock = patch.coworkerDock
         setCoworkerDockEnabled(patch.coworkerDock)
+    }
+    if (process.platform === 'darwin' && (typeof patch.notchIsland === 'boolean' || typeof patch.notchIslandSounds === 'boolean')) {
+        setNotchIsland({ ...(typeof patch.notchIsland === 'boolean' ? { enabled: patch.notchIsland } : {}), ...(typeof patch.notchIslandSounds === 'boolean' ? { sounds: patch.notchIslandSounds } : {}) })
+        next.notchIsland = notchIslandSettings().enabled
+        next.notchIslandSounds = notchIslandSettings().sounds
     }
     updateSettings({ openAtLogin: next.openAtLogin, closeToTray: next.closeToTray, linkTarget: next.linkTarget })
     // The switch of the web apps that predate the recorder: off clears the shortcut, on restores the default.
@@ -151,6 +158,9 @@ function trayMenu(): Menu {
         ...(waiting > 0 ? [{ label: t('tray.waiting', { count: waiting }), enabled: false }] : []),
         { type: 'separator' },
         ...(trayActions?.extraItems?.() ?? []),
+        ...(process.platform === 'darwin'
+            ? [{ label: t('tray.notchIsland'), type: 'checkbox' as const, checked: notchIslandSettings().enabled, click: (item: Electron.MenuItem) => changeDesktopSettings({ notchIsland: item.checked }) }]
+            : []),
         {
             label: t('tray.openAtLogin'),
             type: 'checkbox',

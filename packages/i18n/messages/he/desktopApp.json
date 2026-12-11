@@ -102,7 +102,8 @@
         "openAtLogin": "פתיחה בכניסה למערכת",
         "stillRunning": "{name} ממשיכה לפעול כאן. אפשר לצאת ממנה דרך הסמל הזה.",
         "quickAsk": "שאלה מהירה",
-        "quickAskVoice": "שאלה מהירה בקול"
+        "quickAskVoice": "שאלה מהירה בקול",
+        "notchIsland": "אי בחריץ"
     },
     "context": {
         "addToDictionary": "הוספה למילון",

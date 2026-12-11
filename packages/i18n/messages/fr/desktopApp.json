@@ -102,7 +102,8 @@
         "openAtLogin": "Ouvrir à la connexion",
         "stillRunning": "{name} continue de tourner ici. Quittez-le depuis cette icône.",
         "quickAsk": "Question rapide",
-        "quickAskVoice": "Question rapide vocale"
+        "quickAskVoice": "Question rapide vocale",
+        "notchIsland": "Île dans l’encoche"
     },
     "context": {
         "addToDictionary": "Ajouter au dictionnaire",

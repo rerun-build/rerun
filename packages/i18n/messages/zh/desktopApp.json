@@ -102,7 +102,8 @@
         "openAtLogin": "登录时打开",
         "stillRunning": "{name} 会在这里继续运行。可通过此图标退出。",
         "quickAsk": "快速提问",
-        "quickAskVoice": "语音快速提问"
+        "quickAskVoice": "语音快速提问",
+        "notchIsland": "刘海中的灵动岛"
     },
     "context": {
         "addToDictionary": "添加到词典",

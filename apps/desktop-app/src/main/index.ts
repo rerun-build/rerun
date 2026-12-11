@@ -4,6 +4,7 @@ import { completeFromLink } from './browser-sign-in'
 import { deepLinkInArgv, parseDeepLink } from './deep-links'
 import { APP_ID, CHANNEL, EXECUTABLE_NAME, PRODUCT_NAME, SCHEME, shellUserAgent } from './identity'
 import { registerIpcHandlers } from './ipc-handlers'
+import { startNotchIsland } from './notch-island'
 import { IPC_EVENTS } from '../shared/ipc-channels'
 import { registerLocalScheme } from './local-pages'
 import { closeFindBar, openFindBar } from './find-bar'
@@ -140,6 +141,7 @@ async function verifyServer(origin: string): Promise<void> {
 function start(): void {
     app.userAgentFallback = shellUserAgent(app.userAgentFallback)
     registerIpcHandlers()
+    startNotchIsland()
     // Before the menu and the tray: both print the shortcuts.
     const settings = desktopSettings()
     restoreQuickAskShortcuts({ text: settings.quickAskShortcut ?? null, voice: settings.quickAskVoiceShortcut ?? null })

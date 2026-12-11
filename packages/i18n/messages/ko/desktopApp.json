@@ -102,7 +102,8 @@
         "openAtLogin": "로그인 시 열기",
         "stillRunning": "{name} 앱은 여기서 계속 실행돼요. 이 아이콘에서 종료하세요.",
         "quickAsk": "빠른 질문",
-        "quickAskVoice": "음성 빠른 질문"
+        "quickAskVoice": "음성 빠른 질문",
+        "notchIsland": "노치 속 아일랜드"
     },
     "context": {
         "addToDictionary": "사전에 추가",

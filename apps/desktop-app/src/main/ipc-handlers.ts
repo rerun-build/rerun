@@ -3,6 +3,7 @@ import { isDesktopOpenPath, type DesktopNotification, type DesktopSettings, type
 import { IPC, type FindRequest, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
 import { completeFromPastedCode, startBrowserSignIn } from './browser-sign-in'
 import { coworkerDockHandlers, resetCoworkerDock } from './coworker-dock'
+import { notchIslandHandlers, resetNotchIsland } from './notch-island'
 import { showDownload } from './downloads'
 import { closeFindBar, find, openFindBar } from './find-bar'
 import { attachBrowserHost, browserNavigate, closeBrowserFor, openBrowserPageInSystem, setBrowserBounds } from './in-app-browser'
@@ -23,7 +24,7 @@ export function registerIpcHandlers(): void {
     ipcMain.on(IPC.bootstrap, (event) => {
         const audience = audienceOf(event)
         let payload: ShellBootstrap = null
-        if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperAvailable() ? (['quickAskDoubleControl'] as const) : [])]) }
+        if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperAvailable() ? (['quickAskDoubleControl'] as const) : []), ...(process.platform === 'darwin' ? (['notchIsland'] as const) : [])]) }
         if (audience === 'local') payload = { audience, locale: shellLocale(), brandName: brandName(), platform: shellPlatform() }
         event.returnValue = payload
     })
@@ -55,7 +56,7 @@ export function registerIpcHandlers(): void {
     handle(IPC.badgeSet, ['app'], (_event, count: number) => setBadge(Number(count)))
     handle(IPC.settingsGet, ['app'], () => desktopSettings())
     handle(IPC.settingsSet, ['app'], (_event, patch: Partial<DesktopSettings>) =>
-        changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock, linkTarget: patch?.linkTarget }),
+        changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock, notchIsland: patch?.notchIsland, notchIslandSounds: patch?.notchIslandSounds, linkTarget: patch?.linkTarget }),
     )
     handle(IPC.browserAttach, ['app'], (event) => attachBrowserHost(event.sender))
     handle(IPC.browserSetBounds, ['app'], (event, bounds: unknown) => setBrowserBounds(event.sender, bounds))
@@ -93,6 +94,14 @@ export function registerIpcHandlers(): void {
     handle(IPC.coworkerDockSetRegions, ['app'], coworkerDockHandlers.setRegions)
     handle(IPC.coworkerDockSetFocusable, ['app'], coworkerDockHandlers.setFocusable)
     handle(IPC.coworkerDockOpenChat, ['app'], coworkerDockHandlers.openChat)
+    handle(IPC.notchIslandGet, ['app'], notchIslandHandlers.get)
+    handle(IPC.notchIslandSetInteractive, ['app'], notchIslandHandlers.setInteractive)
+    handle(IPC.notchIslandSetFocusable, ['app'], notchIslandHandlers.setFocusable)
+    handle(IPC.notchIslandOpen, ['app'], notchIslandHandlers.open)
+    handle(IPC.notchIslandOpenNote, ['app'], notchIslandHandlers.openNote)
+    handle(IPC.notchIslandOpenChat, ['app'], notchIslandHandlers.openChat)
+    handle(IPC.notchIslandMarkRead, ['app'], notchIslandHandlers.markRead)
+    handle(IPC.notchIslandAsk, ['app'], notchIslandHandlers.ask)
     handle(IPC.localeSet, ['app'], (_event, locale: string) => setShellLocale(String(locale).slice(0, 16)))
     handle(IPC.brandSet, ['app'], (_event, name: string | null) => setShellBrand(typeof name === 'string' && name.trim() ? name.trim().slice(0, 80) : null))
 
@@ -127,6 +136,7 @@ export function registerIpcHandlers(): void {
         setTimeout(() => {
             resetQuickAsk()
             resetCoworkerDock()
+            resetNotchIsland()
             replaceMainWindow(origin)
         }, 50)
         return { ok: true }

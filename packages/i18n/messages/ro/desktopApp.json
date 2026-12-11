@@ -102,7 +102,8 @@
         "openAtLogin": "Deschideți la pornire",
         "stillRunning": "{name} continuă să ruleze aici. Ieșiți din aplicație din această pictogramă.",
         "quickAsk": "Întrebare rapidă",
-        "quickAskVoice": "Întrebare rapidă vocală"
+        "quickAskVoice": "Întrebare rapidă vocală",
+        "notchIsland": "Insulă în decupaj"
     },
     "context": {
         "addToDictionary": "Adăugați în dicționar",

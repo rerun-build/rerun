@@ -102,7 +102,8 @@
         "openAtLogin": "Bei der Anmeldung öffnen",
         "stillRunning": "{name} läuft hier weiter. Beende es über dieses Symbol.",
         "quickAsk": "Schnellfrage",
-        "quickAskVoice": "Schnellfrage per Sprache"
+        "quickAskVoice": "Schnellfrage per Sprache",
+        "notchIsland": "Insel in der Notch"
     },
     "context": {
         "addToDictionary": "Zum Wörterbuch hinzufügen",

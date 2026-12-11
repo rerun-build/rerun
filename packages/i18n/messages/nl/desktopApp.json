@@ -102,7 +102,8 @@
         "openAtLogin": "Open bij inloggen",
         "stillRunning": "{name} blijft hier draaien. Stop de app via dit pictogram.",
         "quickAsk": "Snel vragen",
-        "quickAskVoice": "Snel vragen met stem"
+        "quickAskVoice": "Snel vragen met stem",
+        "notchIsland": "Eiland in de Notch"
     },
     "context": {
         "addToDictionary": "Voeg toe aan woordenboek",

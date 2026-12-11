@@ -1,4 +1,4 @@
-import { COWORKER_DOCK_MAX_NOTES, COWORKER_DOCK_MOODS, type CoworkerDockCoworker, type CoworkerDockMood, type CoworkerDockNote, type CoworkerDockRect, type CoworkerDockState, type CoworkerLook } from '@rerun/contracts'
+import { COWORKER_DOCK_MAX_NOTES, COWORKER_DOCK_MOODS, type CoworkerDockActivity, type CoworkerDockCoworker, type CoworkerDockMood, type CoworkerDockNote, type CoworkerDockRect, type CoworkerDockState, type CoworkerLook } from '@rerun/contracts'
 
 // What the pages send the shell, read without Electron: anything a page publishes is bounded and
 // typed before the dock window sees it.
@@ -29,17 +29,26 @@ function cleanLook(raw: unknown): CoworkerLook | null {
     return { eyes, mouth, color: color.toLowerCase(), ...(material !== undefined ? { material } : {}) } as CoworkerLook
 }
 
+function cleanActivity(raw: unknown): CoworkerDockActivity | null {
+    if (!raw || typeof raw !== 'object') return null
+    const { line, since } = raw as Record<string, unknown>
+    if (typeof line !== 'string') return null
+    return { line: line.slice(0, 300), since: optionalText(since, 40) }
+}
+
 function cleanCoworker(raw: unknown): CoworkerDockCoworker | null {
     if (!raw || typeof raw !== 'object') return null
-    const { id, name, mood, pending, look: rawLook } = raw as Record<string, unknown>
+    const { id, name, mood, pending, look: rawLook, activity: rawActivity } = raw as Record<string, unknown>
     if (typeof id !== 'string' || !id) return null
     const look = cleanLook(rawLook)
+    const activity = cleanActivity(rawActivity)
     return {
         id: id.slice(0, 100),
         name: String(name ?? '').slice(0, 200),
         mood: (COWORKER_DOCK_MOODS as readonly string[]).includes(String(mood)) ? (mood as CoworkerDockMood) : 'idle',
         pending: Math.max(0, Math.min(9999, Math.floor(Number(pending)) || 0)),
         ...(look ? { look } : {}),
+        ...(activity ? { activity } : {}),
     }
 }
 

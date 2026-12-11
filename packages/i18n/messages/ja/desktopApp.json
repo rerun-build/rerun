@@ -102,7 +102,8 @@
         "openAtLogin": "ログイン時に開く",
         "stillRunning": "{name}はここで動作し続けます。終了するにはこのアイコンから操作してください。",
         "quickAsk": "クイック質問",
-        "quickAskVoice": "音声でクイック質問"
+        "quickAskVoice": "音声でクイック質問",
+        "notchIsland": "ノッチのアイランド"
     },
     "context": {
         "addToDictionary": "辞書に追加",

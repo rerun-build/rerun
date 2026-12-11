@@ -135,7 +135,8 @@
         "openAtLogin": "Open at Login",
         "stillRunning": "{name} keeps running here. Quit it from this icon.",
         "quickAsk": "Quick Ask",
-        "quickAskVoice": "Voice Quick Ask"
+        "quickAskVoice": "Voice Quick Ask",
+        "notchIsland": "Island in the Notch"
     },
     "context": {
         "addToDictionary": "Add to Dictionary",

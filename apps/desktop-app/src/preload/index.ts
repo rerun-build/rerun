@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer, type IpcRendererEvent } from 'electron'
 import { QUICK_ASK_SHORTCUT } from '@rerun/contracts'
-import type { CoworkerDockView, DesktopAdminPasswordResult, DesktopBrowserState, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
+import type { CoworkerDockView, DesktopAdminPasswordResult, DesktopBrowserState, DesktopDownloadEvent, DesktopOAuthReturn, DesktopRemoteComputerState, DesktopRemoteLinkInput, DesktopSettings, DesktopShellApi, DesktopSignInResult, DesktopUpdateState, DesktopWindowState, NotchIslandView, QuickAskShortcutKind, QuickAskShortcutResult } from '@rerun/contracts'
 import { IPC, IPC_EVENTS, type FindRequest, type FindResult, type ScreenOverlayMessage, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
 
 // Runs before any script of the page, in an isolated world, in the main frame only. It asks the
@@ -62,7 +62,7 @@ if (bootstrap?.audience === 'app') {
         },
         settings: {
             get: () => ipcRenderer.invoke(IPC.settingsGet) as Promise<DesktopSettings>,
-            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock, linkTarget: patch.linkTarget }) as Promise<DesktopSettings>,
+            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock, notchIsland: patch.notchIsland, notchIslandSounds: patch.notchIslandSounds, linkTarget: patch.linkTarget }) as Promise<DesktopSettings>,
         },
         locale: {
             set: (locale) => void ipcRenderer.invoke(IPC.localeSet, String(locale)),
@@ -97,7 +97,7 @@ if (bootstrap?.audience === 'app') {
                     IPC.coworkerDockPublish,
                     state
                         ? {
-                              coworkers: state.coworkers.map((coworker) => ({ id: String(coworker.id), name: String(coworker.name), mood: String(coworker.mood), pending: Number(coworker.pending) || 0, ...(coworker.look ? { look: { ...coworker.look } } : {}) })),
+                              coworkers: state.coworkers.map((coworker) => ({ id: String(coworker.id), name: String(coworker.name), mood: String(coworker.mood), pending: Number(coworker.pending) || 0, ...(coworker.look ? { look: { ...coworker.look } } : {}), ...(coworker.activity ? { activity: { ...coworker.activity } } : {}) })),
                               createBlockedReason: typeof state.createBlockedReason === 'string' ? state.createBlockedReason : null,
                               workspaceKey: typeof state.workspaceKey === 'string' ? state.workspaceKey : undefined,
                               notes: Array.isArray(state.notes) ? state.notes.map((note) => ({ ...note })) : undefined,
@@ -130,6 +130,17 @@ if (bootstrap?.audience === 'app') {
             setFocusable: (focusable) => void ipcRenderer.invoke(IPC.coworkerDockSetFocusable, focusable === true),
             onOpenChat: (callback) => subscribe<{ agentId: string; sessionId: string }>(IPC_EVENTS.coworkerDockOpenChat, ({ agentId, sessionId }) => callback(agentId, sessionId)),
             openChat: (agentId, sessionId) => void ipcRenderer.invoke(IPC.coworkerDockOpenChat, String(agentId), String(sessionId)),
+        },
+        notchIsland: {
+            get: () => ipcRenderer.invoke(IPC.notchIslandGet) as Promise<NotchIslandView>,
+            onChange: (callback) => subscribe<NotchIslandView>(IPC_EVENTS.notchIslandView, callback),
+            setInteractive: (interactive) => void ipcRenderer.invoke(IPC.notchIslandSetInteractive, interactive === true),
+            setFocusable: (focusable) => void ipcRenderer.invoke(IPC.notchIslandSetFocusable, focusable === true),
+            open: (agentId) => void ipcRenderer.invoke(IPC.notchIslandOpen, String(agentId)),
+            openNote: (noteId) => void ipcRenderer.invoke(IPC.notchIslandOpenNote, String(noteId)),
+            openChat: (agentId, sessionId) => void ipcRenderer.invoke(IPC.notchIslandOpenChat, String(agentId), String(sessionId)),
+            markRead: (noteId) => void ipcRenderer.invoke(IPC.notchIslandMarkRead, String(noteId)),
+            ask: () => void ipcRenderer.invoke(IPC.notchIslandAsk),
         },
         browser: {
             attach: () => void ipcRenderer.invoke(IPC.browserAttach),

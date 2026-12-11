@@ -29,12 +29,16 @@ export type ShellSettings = {
     remoteComputer?: { paused?: boolean; workDir?: string; screen?: boolean; admin?: boolean }
     // The coworker dock: on unless turned off, and where the person put it.
     coworkerDock?: StoredCoworkerDock
+    // The island hung from the notch (macOS), and its sounds: both on unless turned off.
+    notchIsland?: StoredNotchIsland
     // Where a link to another site opens; unset, the system's browser.
     linkTarget?: 'app' | 'browser'
 }
 
 // `arrangements`: the order and the hidden coworkers of each server and workspace (coworker-dock-arrangement).
 export type StoredCoworkerDock = { enabled?: boolean; edge?: 'left' | 'right'; y?: number; maxHeight?: number | null; displayId?: number; collapsed?: boolean; arrangements?: unknown }
+
+export type StoredNotchIsland = { enabled?: boolean; sounds?: boolean }
 
 const FILE_NAME = 'settings.json'
 

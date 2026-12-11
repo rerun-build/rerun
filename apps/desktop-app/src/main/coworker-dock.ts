@@ -30,6 +30,22 @@ let pageWantsInput = false
 let regions: CoworkerDockRect[] = []
 let pollTimer: ReturnType<typeof setInterval> | null = null
 let watchingDisplays = false
+const stateListeners = new Set<(state: CoworkerDockState) => void>()
+
+// The notch island shows what the main window publishes for the dock, whether the dock is on or not.
+export function onCoworkerDockState(listener: (state: CoworkerDockState) => void): () => void {
+    stateListeners.add(listener)
+    return () => stateListeners.delete(listener)
+}
+
+export function coworkerDockState(): CoworkerDockState {
+    return state
+}
+
+function setState(next: CoworkerDockState): void {
+    state = next
+    for (const listener of stateListeners) listener(next)
+}
 
 function placement(): DockPlacement {
     return storedDockPlacement(readSettings().coworkerDock)
@@ -181,7 +197,7 @@ function scheduleHide(): void {
     if (hideTimer) return
     hideTimer = setTimeout(() => {
         hideTimer = null
-        state = null
+        setState(null)
         liveWindow()?.hide()
         sendView()
     }, HIDE_DELAY_MS)
@@ -191,7 +207,7 @@ export function resetCoworkerDock(): void {
     cancelHide()
     liveWindow()?.destroy()
     dockWindow = null
-    state = null
+    setState(null)
     publisher = null
     regions = []
     pageWantsInput = false
@@ -273,7 +289,7 @@ function publish(event: IpcMainInvokeEvent, raw: unknown): void {
     }
     const next = cleanDockState(raw)
     if (!next) return scheduleHide()
-    state = next
+    setState(next)
     cancelHide()
     showDock()
     sendView()
@@ -284,7 +300,7 @@ function fromDock(event: IpcMainInvokeEvent): BrowserWindow | null {
     return window && event.sender === window.webContents ? window : null
 }
 
-function toMainWindow(channel: string, ...args: unknown[]): void {
+export function toMainWindow(channel: string, ...args: unknown[]): void {
     showMainWindow()
     getMainWindow()?.webContents.send(channel, ...args)
 }
@@ -353,18 +369,22 @@ export const coworkerDockHandlers = {
     },
     setFocusable: (event: IpcMainInvokeEvent, focusable: unknown) => {
         const window = fromDock(event)
-        if (!window) return
-        if (focusable === true) {
-            window.setFocusable(true)
-            // On Windows, Electron puts a focusable window back in the taskbar.
-            if (process.platform === 'win32') window.setSkipTaskbar(true)
-            window.focus()
-            window.webContents.focus()
-            return
-        }
-        if (window.isFocused()) window.blur()
-        window.setFocusable(false)
+        if (window) setPanelFocusable(window, focusable === true)
     },
+}
+
+// A floating panel takes the keys for its fields without bringing the app forward, then gives them back.
+export function setPanelFocusable(window: BrowserWindow, focusable: boolean): void {
+    if (focusable) {
+        window.setFocusable(true)
+        // On Windows, Electron puts a focusable window back in the taskbar.
+        if (process.platform === 'win32') window.setSkipTaskbar(true)
+        window.focus()
+        window.webContents.focus()
+        return
+    }
+    if (window.isFocused()) window.blur()
+    window.setFocusable(false)
 }
 
 function applyInteractive(wanted: boolean, next: CoworkerDockRect[]): void {

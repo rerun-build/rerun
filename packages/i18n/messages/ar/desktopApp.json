@@ -102,7 +102,8 @@
         "openAtLogin": "الفتح عند تسجيل الدخول",
         "stillRunning": "يستمر {name} في العمل هنا. أنهِه من هذه الأيقونة.",
         "quickAsk": "سؤال سريع",
-        "quickAskVoice": "سؤال سريع بالصوت"
+        "quickAskVoice": "سؤال سريع بالصوت",
+        "notchIsland": "الجزيرة في الحاجز"
     },
     "context": {
         "addToDictionary": "إضافة إلى القاموس",

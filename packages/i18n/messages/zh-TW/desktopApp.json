@@ -102,7 +102,8 @@
         "openAtLogin": "登入時開啟",
         "stillRunning": "{name} 會繼續在這裡執行。請從這個圖示結束它。",
         "quickAsk": "快速提問",
-        "quickAskVoice": "語音快速提問"
+        "quickAskVoice": "語音快速提問",
+        "notchIsland": "瀏海中的動態島"
     },
     "context": {
         "addToDictionary": "加入字典",

@@ -102,7 +102,8 @@
         "openAtLogin": "Відкривати під час входу",
         "stillRunning": "{name} і далі працює тут. Вийти можна через цей значок.",
         "quickAsk": "Швидкий запит",
-        "quickAskVoice": "Голосовий швидкий запит"
+        "quickAskVoice": "Голосовий швидкий запит",
+        "notchIsland": "Острів у вирізі"
     },
     "context": {
         "addToDictionary": "Додати до словника",

@@ -102,7 +102,8 @@
         "openAtLogin": "Abrir al iniciar sesión",
         "stillRunning": "{name} sigue funcionando aquí. Ciérralo desde este icono.",
         "quickAsk": "Pregunta rápida",
-        "quickAskVoice": "Pregunta rápida por voz"
+        "quickAskVoice": "Pregunta rápida por voz",
+        "notchIsland": "Isla en el notch"
     },
     "context": {
         "addToDictionary": "Añadir al diccionario",
