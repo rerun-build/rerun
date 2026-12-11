@@ -16,7 +16,7 @@ import { SESSION_LINK_PARAM } from '@rerun/contracts'
 
 type Client = SupabaseClient<Database>
 
-export type SlackRelay = { botToken: string; botUserId: string | null; address: SlackAddress; threadTs: string | undefined; conversationUrl: string; brandName: string; slackRunId: string | null }
+type SlackRelay = { botToken: string; botUserId: string | null; address: SlackAddress; threadTs: string | undefined; conversationUrl: string; brandName: string; slackRunId: string | null }
 
 // The Slack thread a conversation answers in, with what posting there takes. Null for a conversation
 // that did not start in Slack, or whose coworker is no longer in it.
@@ -73,7 +73,7 @@ async function settleReaction(relay: SlackRelay, message: ThreadMessage | null, 
     await slackApi('reactions.add', relay.botToken, { channel: relay.address.channel, timestamp: message.ts, name }).catch(() => {})
 }
 
-export async function postToThread(relay: SlackRelay, text: string, hops: number, blocks?: object[]): Promise<string | null> {
+async function postToThread(relay: SlackRelay, text: string, hops: number, blocks?: object[]): Promise<string | null> {
     const posted = await slackApi<{ ts: string }>('chat.postMessage', relay.botToken, {
         channel: relay.address.channel,
         thread_ts: relay.threadTs,

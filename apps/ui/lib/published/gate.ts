@@ -18,7 +18,6 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 export const PUBLISHED_GATE_ROUTE = '/published-gate'
 export const PUBLISHED_VIEW_ROUTE = '/published-view'
-export { PUBLISHED_PAGE_MARKER } from '@/lib/published/marker'
 
 // The paths a published host keeps for itself, out of any site's reach: a site file can never be
 // named `__rerun`, since a published folder skips nothing but dotfiles.

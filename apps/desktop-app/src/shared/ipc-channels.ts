@@ -101,7 +101,7 @@ export const IPC_EVENTS = {
     browserState: 'rerun-shell:event:browser-state',
 } as const
 
-export type AppBootstrap = {
+type AppBootstrap = {
     audience: 'app'
     apiVersion: number
     version: string

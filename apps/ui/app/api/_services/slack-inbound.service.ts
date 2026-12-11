@@ -59,7 +59,7 @@ async function react(botToken: string, channel: string, ts: string, name: string
     await slackApi('reactions.add', botToken, { channel, timestamp: ts, name }).catch(err => reportBestEffortFailure(err, 'slack reaction not set'))
 }
 
-export async function postInThread(botToken: string, channel: string, threadTs: string | undefined, text: string, hops = 0): Promise<void> {
+async function postInThread(botToken: string, channel: string, threadTs: string | undefined, text: string, hops = 0): Promise<void> {
     await slackApi('chat.postMessage', botToken, { channel, thread_ts: threadTs, text, metadata: { event_type: RERUN_METADATA_TYPE, event_payload: { hops } } })
 }
 
