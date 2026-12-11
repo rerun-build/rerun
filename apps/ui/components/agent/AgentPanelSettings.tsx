@@ -3,6 +3,7 @@
 import { useErrorText } from '@/hooks/useErrorText'
 import { activateAgentAction, deactivateAgentAction, getAgentDetailAction, listAgentVariablesAction, updateAgentConfigAction, updateAgentKeysAction } from '@/app/api/_actions/agent.actions'
 import { AgentVariables } from '@/components/agent/AgentVariables'
+import { CoworkerRoutesSection } from '@/components/agent/routes/CoworkerRoutesSection'
 import { CoworkerBackupsSection } from '@/components/agent/backups/CoworkerBackupsSection'
 import type { AgentVariableItem } from '@/lib/services/agent-variables'
 import { PanelDeleteButton, PanelEditorBody, PanelEditorFooter, PanelEditorShell } from '@/components/ui/panel-editor'
@@ -284,6 +285,8 @@ export function AgentPanelSettings({ agent }: AgentPanelSettingsProps) {
                         )}
                     </form>
                 </Form>
+
+                {!agent.disabledAt && detail && <CoworkerRoutesSection key={`routes-${agent.id}`} agentId={agent.id} detail={detail} manageReason={manageReason} />}
 
                 {!agent.disabledAt && detail && <CoworkerBackupsSection key={agent.id} agentId={agent.id} detail={detail} manageReason={manageReason} />}
 

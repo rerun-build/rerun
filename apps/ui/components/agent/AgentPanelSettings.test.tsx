@@ -31,6 +31,8 @@ vi.mock('@/stores/foreman.store', () => ({ useForemanStore: { getState: () => ({
 vi.mock('@/components/agent/AgentVariables', () => ({ AgentVariables: () => null }))
 vi.mock('@/components/agent/share/SharedLinksSection', () => ({ SharedLinksSection: () => null }))
 vi.mock('@/components/agent/AgentAccessRow', () => ({ AgentAccessRow: () => null }))
+vi.mock('@/components/agent/routes/CoworkerRoutesSection', () => ({ CoworkerRoutesSection: () => null }))
+vi.mock('@/components/agent/backups/CoworkerBackupsSection', () => ({ CoworkerBackupsSection: () => null }))
 vi.mock('@/components/dialogs/DeleteAgentDialog', () => ({ DeleteAgentDialog: ({ children }: { children: ReactNode }) => children }))
 vi.mock('@/components/ui/tooltip', () => ({ TooltipDisabledReason: ({ children }: { children: ReactNode }) => children }))
 vi.mock('@/components/ui/input', () => ({ Input: ({ label: _label, hideRequired: _hide, ...props }: Record<string, unknown>) => createElement('input', props) }))
