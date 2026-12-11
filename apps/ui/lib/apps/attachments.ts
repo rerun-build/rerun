@@ -149,7 +149,7 @@ function extensionOfName(name: string | null | undefined): string | null {
     return match ? match[1].toLowerCase() : null
 }
 
-export function extensionOf(mimeType: string | null | undefined, name?: string | null): string {
+export function attachmentExtension(mimeType: string | null | undefined, name?: string | null): string {
     return extensionOfName(name) ?? EXTENSION_BY_MIME[baseMime(mimeType) ?? ''] ?? 'bin'
 }
 
@@ -236,7 +236,7 @@ export function attachmentRefOf(attachment: LinkupAttachment, base: AttachmentRe
 
 function summaryOf(attachment: LinkupAttachment, ref: AttachmentRef | null, connectionId: string, index: number): AttachmentSummary {
     const mimeType = baseMime(attachment.mime_type)
-    const name = safeFileName(attachment.name ?? attachment.filename, `${attachment.type ?? 'attachment'}-${ref?.message_id ?? ref?.asset_urn ?? index + 1}`, extensionOf(mimeType, attachment.name ?? attachment.filename))
+    const name = safeFileName(attachment.name ?? attachment.filename, `${attachment.type ?? 'attachment'}-${ref?.message_id ?? ref?.asset_urn ?? index + 1}`, attachmentExtension(mimeType, attachment.name ?? attachment.filename))
     const link = ref ? attachmentUrl(connectionId, ref, { name, mimeType }) : null
     const downloadUrl = ref ? `${ATTACHMENT_PATH}?${new URLSearchParams(ref as Record<string, string>)}` : null
     return {

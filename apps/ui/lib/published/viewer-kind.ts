@@ -1,3 +1,5 @@
+import { fileExtension } from '@rerun/contracts'
+
 export type ViewerKind = 'markdown' | 'slides' | 'csv' | 'pdf' | 'image' | 'video' | 'audio' | 'file'
 
 // What the engine labels a file is often application/octet-stream, so the extension settles it.
@@ -24,10 +26,9 @@ const BY_EXTENSION: Record<string, ViewerKind> = {
     flac: 'audio',
 }
 
-export function extensionOf(path: string): string {
-    const name = path.split('/').pop() ?? ''
-    const dot = name.lastIndexOf('.')
-    return dot <= 0 ? '' : name.slice(dot + 1).toLowerCase()
+// A hidden file has no extension: `.md` is a name, not a Markdown file.
+function extensionOf(path: string): string {
+    return fileExtension((path.split('/').pop() ?? '').replace(/^\./, ''))
 }
 
 export function fileNameOf(path: string): string {

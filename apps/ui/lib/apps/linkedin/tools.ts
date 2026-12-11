@@ -1,5 +1,5 @@
 import { attachmentTool, copyToFiles } from '@/lib/apps/attachment-tool'
-import { extensionOf, safeFileName } from '@/lib/apps/attachments'
+import { attachmentExtension, safeFileName } from '@/lib/apps/attachments'
 import { runAction, runFlatEndpoint, type LinkupCategory } from '@/lib/apps/linkup/client'
 import type { AppScope, AppTool, AppToolContext } from '@/lib/apps/tools'
 import type { QuotaAction } from './quotas'
@@ -134,7 +134,7 @@ async function saveCv(context: AppToolContext, params: Record<string, unknown>) 
     const { cv, ...answer } = await runAction<CvAnswer>(context.accountId, 'recruiter', 'get_cv', params)
     if (!cv?.content) return answer
     const bytes = new Uint8Array(Buffer.from(cv.content, 'base64'))
-    const filename = safeFileName(cv.filename, `cv-${String(params.application_id)}`, extensionOf(cv.content_type, cv.filename))
+    const filename = safeFileName(cv.filename, `cv-${String(params.application_id)}`, attachmentExtension(cv.content_type, cv.filename))
     const copy = await copyToFiles(context, new Blob([bytes]).stream(), filename, bytes.byteLength)
     return { ...answer, cv: { filename, content_type: cv.content_type ?? null, size: bytes.byteLength, ...copy } }
 }

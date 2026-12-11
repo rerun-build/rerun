@@ -1,6 +1,6 @@
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 import * as engine from '@/lib/engine/client'
-import { attachmentUrl, audioFormatOf, baseMime, extensionOf, parseAttachmentRef, safeFileName, transcribeStream, type Transcription } from './attachments'
+import { attachmentExtension, attachmentUrl, audioFormatOf, baseMime, parseAttachmentRef, safeFileName, transcribeStream, type Transcription } from './attachments'
 import { downloadAttachment } from './linkup/client'
 import { AppToolRefusal, type AppTool, type AppToolContext } from './tools'
 import { discardBody } from '@/lib/net/discard-body'
@@ -40,7 +40,7 @@ async function runDownload(context: AppToolContext, params: Record<string, unkno
 
     const file = await downloadAttachment(context.accountId, ref)
     const mimeType = baseMime(file.contentType)
-    const name = safeFileName(file.filename ?? ref.filename, `attachment-${ref.message_id ?? ref.asset_urn ?? ref.attachment_id ?? ''}`, extensionOf(mimeType, file.filename ?? ref.filename))
+    const name = safeFileName(file.filename ?? ref.filename, `attachment-${ref.message_id ?? ref.asset_urn ?? ref.attachment_id ?? ''}`, attachmentExtension(mimeType, file.filename ?? ref.filename))
     const link = attachmentUrl(context.connectionId, ref, { name, mimeType })
 
     const format = params.transcribe === true ? audioFormatOf(mimeType, name) : null

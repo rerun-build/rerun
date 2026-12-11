@@ -1,4 +1,4 @@
-import { MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES } from '@rerun/contracts'
+import { fileExtension, MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES } from '@rerun/contracts'
 
 export { MAX_SKILL_FILE_BYTES, MAX_SKILL_FOLDER_BYTES, MAX_SKILL_REFERENCE_FILES } from '@rerun/contracts'
 
@@ -15,8 +15,10 @@ export type SkillFolderImport = {
 
 type Entry = { file: File; path: string }
 
-export function extensionOf(path: string): string {
-    return path.split('/').pop()?.split('.').pop()?.toLowerCase() ?? ''
+// A name without a dot stands for its own extension, so a file named `env` reads as text.
+function extensionOf(path: string): string {
+    const name = path.split('/').pop() ?? ''
+    return name.includes('.') ? fileExtension(name) : name.toLowerCase()
 }
 
 export function isTextSkillFile(path: string): boolean {

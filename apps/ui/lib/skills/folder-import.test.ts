@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { MAX_SKILL_FILE_BYTES, MAX_SKILL_REFERENCE_FILES, readSkillFolders } from './folder-import'
+import { MAX_SKILL_FILE_BYTES, MAX_SKILL_REFERENCE_FILES, isTextSkillFile, readSkillFolders } from './folder-import'
 
 function fakeFile(path: string, content: string): File {
     const file = new File([content], path.split('/').pop()!, { type: 'text/markdown' })
@@ -81,5 +81,20 @@ describe('readSkillFolders', () => {
     it('refuses more than 200 text references', async () => {
         const files = Array.from({ length: MAX_SKILL_REFERENCE_FILES + 1 }, (_, i) => fakeFile(`crowded/references/${i}.txt`, 'x'))
         await expect(readSkillFolders([fakeFile('crowded/SKILL.md', skillMarkdown), ...files])).rejects.toThrow('too many reference files')
+    })
+})
+
+describe('isTextSkillFile', () => {
+    it('reads the extension of the file name, a hidden file included', () => {
+        expect(isTextSkillFile('skill/notes.TXT')).toBe(true)
+        expect(isTextSkillFile('skill/.env')).toBe(true)
+        expect(isTextSkillFile('skill/archive.zip')).toBe(false)
+        expect(isTextSkillFile('skill/notes.')).toBe(false)
+        expect(isTextSkillFile('a.md/readme')).toBe(false)
+    })
+
+    it('takes a name without a dot for its own extension', () => {
+        expect(isTextSkillFile('skill/env')).toBe(true)
+        expect(isTextSkillFile('skill/README')).toBe(false)
     })
 })

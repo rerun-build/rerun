@@ -1,6 +1,6 @@
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 import { attachmentTool } from '@/lib/apps/attachment-tool'
-import { baseMime, extensionOf, safeFileName, workspaceFileUrl } from '@/lib/apps/attachments'
+import { attachmentExtension, baseMime, safeFileName, workspaceFileUrl } from '@/lib/apps/attachments'
 import { LinkupError, runAction } from '@/lib/apps/linkup/client'
 import { AppToolRefusal, type AppScope, type AppTool, type AppToolContext } from '@/lib/apps/tools'
 import { BoxFileRefusal, findBoxFile } from '@/lib/files/box-file'
@@ -60,7 +60,7 @@ async function lendWorkspaceFile(context: AppToolContext, requested: string): Pr
     const stem = location.path.split('/').pop() || 'file'
     if (Number(res.headers.get('Content-Length') ?? 0) > MAX_UPLOAD_FILE_BYTES) throw new AppToolRefusal(`${stem} is over ${MAX_UPLOAD_FILE_BYTES / 1024 / 1024} MB, too large to send on WhatsApp. Nothing was sent.`)
     const mimeType = baseMime(res.headers.get('Content-Type'))
-    const link = workspaceFileUrl(context.connectionId, location, { name: safeFileName(stem, 'file', extensionOf(mimeType, stem)), mimeType })
+    const link = workspaceFileUrl(context.connectionId, location, { name: safeFileName(stem, 'file', attachmentExtension(mimeType, stem)), mimeType })
     if (!link) throw new AppToolRefusal('Files of the workspace cannot be sent from this Rerun install: APP_ATTACHMENT_URL_SECRET is not set. Nothing was sent.')
     return link.url
 }

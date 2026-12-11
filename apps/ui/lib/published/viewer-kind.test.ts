@@ -14,6 +14,15 @@ describe('viewerKindOf', () => {
         expect(viewerKindOf('application/octet-stream', 'clip.MP4')).toBe('video')
         expect(viewerKindOf('application/zip', 'brand-assets.zip')).toBe('file')
     })
+
+    it('reads the extension of the file name only, never of a hidden name or a folder', () => {
+        expect(viewerKindOf('application/octet-stream', 'docs/.md')).toBe('file')
+        expect(viewerKindOf('application/octet-stream', 'docs/.hidden.md')).toBe('markdown')
+        expect(viewerKindOf('application/octet-stream', 'a.md/readme')).toBe('file')
+        expect(viewerKindOf('application/octet-stream', 'README')).toBe('file')
+        expect(viewerKindOf('application/octet-stream', 'notes.')).toBe('file')
+        expect(viewerKindOf('application/octet-stream', 'x.MD')).toBe('markdown')
+    })
 })
 
 describe('isMarkdownDeck', () => {
