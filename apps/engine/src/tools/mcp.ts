@@ -10,7 +10,7 @@ import { CallToolResultSchema, ErrorCode, McpError } from '@modelcontextprotocol
 import type { Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS, type McpServer } from '../agents/types.js'
 import { agentMcpCredentialsDir, vaultMcpCredentialsDir, workspaceDir } from '../config/paths.js'
-import { withAuth } from './mcp-auth.js'
+import { serverCarriesCredential, withAuth } from './mcp-auth.js'
 import { withHubHeaders } from './mcp-hub-headers.js'
 import { withInstalledPackage } from './mcp-packages.js'
 import { RemoteStdioTransport } from './mcp-remote-transport.js'
@@ -47,17 +47,35 @@ export function resolveTransport(server: McpServer): McpTransport {
 // A server that grants little at sign-in answers a call needing more with 403 insufficient_scope and
 // the scopes it wants in its challenge (MCP step-up authorization). The SDK reads it only for a client
 // that signs in by itself; the engine's bearer comes from the hub, so the scopes are handed up instead.
-export type McpDialHooks = { onInsufficientScope?: (scopes: string[]) => void }
+// A 401 is handed up too: some servers (Google's) open their handshake to anyone and only check the
+// caller on a tool call.
+export type McpDialHooks = { onInsufficientScope?: (scopes: string[]) => void; onUnauthorized?: () => void }
 
-function scopeChallengeFetch(onInsufficientScope: (scopes: string[]) => void): FetchLike {
+function challengeFetch({ onInsufficientScope, onUnauthorized }: McpDialHooks): FetchLike {
     return async (url, init) => {
         const res = await fetch(url, init)
-        if (res.status !== 403) return res
+        if (res.status === 401) onUnauthorized?.()
+        if (res.status !== 403 || !onInsufficientScope) return res
         const { error, scope } = extractWWWAuthenticateParams(res)
         const scopes = scope?.split(/\s+/).filter(Boolean) ?? []
         if (error === 'insufficient_scope' && scopes.length > 0) onInsufficientScope(scopes)
         return res
     }
+}
+
+// The addresses that refused a tool call made with no credential at all. Their handshake answering is
+// no sign they are connected: the probe reads them as a sign-in to make. Kept by address rather than
+// by coworker, so every coworker and Vault entry dialing it bare reads the same refusal.
+const refusedWithoutCredential = new Set<string>()
+
+const dialedBare = (server: McpServer): server is McpServer & { url: string } => resolveTransport(server) === 'http' && !!server.url && Object.keys(server.headers).length === 0
+
+export function noteRefusedCall(server: McpServer): void {
+    if (dialedBare(server)) refusedWithoutCredential.add(server.url)
+}
+
+export function clearRefusedCall(server: McpServer): void {
+    if (dialedBare(server)) refusedWithoutCredential.delete(server.url)
 }
 
 function buildTransport(server: McpServer, spawn: McpSpawn, hooks?: McpDialHooks): Transport | null {
@@ -73,8 +91,8 @@ function buildTransport(server: McpServer, spawn: McpSpawn, hooks?: McpDialHooks
     const url = new URL(server.url)
     const headers = Object.keys(server.headers).length > 0 ? server.headers : undefined
     if (kind === 'http') {
-        const onInsufficientScope = hooks?.onInsufficientScope
-        return new StreamableHTTPClientTransport(url, { ...(headers ? { requestInit: { headers } } : {}), ...(onInsufficientScope ? { fetch: scopeChallengeFetch(onInsufficientScope) } : {}) })
+        const hooked = hooks?.onInsufficientScope || hooks?.onUnauthorized
+        return new StreamableHTTPClientTransport(url, { ...(headers ? { requestInit: { headers } } : {}), ...(hooked ? { fetch: challengeFetch(hooks) } : {}) })
     }
     return new SSEClientTransport(url, headers ? { requestInit: { headers } } : undefined)
 }
@@ -238,10 +256,16 @@ function probeErrorMessage(e: unknown): string {
 export async function probeMcp(agentId: string, server: AgentMcpServer, env: Record<string, string>, opts: { spawn: McpSpawn; timeoutMs?: number }): Promise<McpProbe> {
     const transport = resolveTransport(server)
     try {
-        const opening = prepareMcpServer(agentId, server, env).then(prepared => openMcpClient(prepared, opts.spawn))
-        const { client, tools } = await withDeadline(opening, opts.timeoutMs)
+        const opening = prepareMcpServer(agentId, server, env).then(async prepared => ({
+            ...(await openMcpClient(prepared, opts.spawn)),
+            refused: dialedBare(prepared) && !serverCarriesCredential(server) && refusedWithoutCredential.has(prepared.url),
+        }))
+        const { client, tools, refused } = await withDeadline(opening, opts.timeoutMs)
         const toolNames = tools.map(t => t.name)
         await client.close().catch(() => {})
+        if (refused) {
+            return { ok: false, transport, toolNames: [], error: 'HTTP 401: the server refused a tool call made without credentials' }
+        }
         return { ok: true, transport, toolNames }
     } catch (e) {
         return { ok: false, transport, toolNames: [], error: probeErrorMessage(e) }

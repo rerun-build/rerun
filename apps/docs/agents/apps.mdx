@@ -134,7 +134,7 @@ A coworker with an app in `needs_auth` or `needs_config` tells you so rather tha
 
 Google lists each permission an app asks for with its own box on its sign-in screen. Tick every one: a Google app signed in with a box left unticked is not connected, and the sign-in window asks you to connect again. An app already connected with a box left unticked goes back to `needs_auth` the first time one of its tools is refused, and the coworker offers you a **Connect** card to sign in again.
 
-An MCP server of your own shows a live status instead: **Connected** with its number of tools, **Sign-in needed**, or **Unreachable**. Its menu offers **Connect** when it waits on a sign-in, **Edit** and **Remove**.
+An MCP server of your own shows a live status instead: **Connected** with its number of tools, **Sign-in needed**, or **Unreachable**. Its menu offers **Connect** when it waits on a sign-in, **Edit** and **Remove**. Some servers (Google's among them) list their tools to anyone and only ask for a sign-in when a tool is called: such a server shows **Connected** until one of its tools refuses a call, then **Sign-in needed**. **Connect** then signs it in only if its authorization server lets Rerun register a client, see [Missing an app](#missing-an-app).
 
 ## Paid apps
 

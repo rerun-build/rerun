@@ -9,7 +9,7 @@ import { agentProcessEnv } from '../agents/process-env.js'
 import { agentMcpServers, recordMissingScopes } from '../vault/runtime.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
-import { callMcpTool, mcpToolSet, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
+import { callMcpTool, clearRefusedCall, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
 
 // A CLI provider starts a new process for every message, and that process used to connect to every
 // MCP server of the agent before calling the model: up to several seconds per message. The engine
@@ -103,7 +103,11 @@ function entryFor(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwne
         const slot = callSlots.getStore()
         if (slot) slot.denied = { scopes, recorded }
     }
-    const entry: Entry = { fingerprint, opening: openMcpClient(server, spawn, { onInsufficientScope }), inFlight: 0 }
+    // Only a tool call's own 401 counts: the handshake and the SDK's listening GET run outside a slot.
+    const onUnauthorized = () => {
+        if (callSlots.getStore()) noteRefusedCall(server)
+    }
+    const entry: Entry = { fingerprint, opening: openMcpClient(server, spawn, { onInsufficientScope, onUnauthorized }), inFlight: 0 }
     entries.set(key, entry)
     entry.opening.then(
         ({ client }) => {
@@ -153,7 +157,9 @@ export async function acquireMcp(agentId: string, server: McpServer, spawn: McpS
             live.entry.inFlight++
             const slot: CallSlot = {}
             try {
-                return await callSlots.run(slot, () => callMcpTool(live.session.client, name, args, options))
+                const result = await callSlots.run(slot, () => callMcpTool(live.session.client, name, args, options))
+                clearRefusedCall(server)
+                return result
             } catch (error) {
                 throw (await deniedCall(server.name, error, slot.denied)) ?? droppedCall(server.name, error, options)
             } finally {

@@ -846,7 +846,11 @@ for the ones you need. The Vault's servers count, the bridge does not.
 { "servers": [{ "name": "linear", "status": "needs_auth", "transport": "http", "toolCount": 0, "error": "401" }] }
 ```
 
-`status` is `connected`, `needs_auth` or `error`.
+`status` is `connected`, `needs_auth` or `error`. An `http` server dialed with no credential (no token,
+header or key in its address) whose address answered `401` to a tool call reads `needs_auth` even when
+its handshake answers, whichever coworker or Vault entry made the call, until a call to that address
+goes through or a sign-in gives it a token. The engine keeps that refusal in memory: after a restart the
+server reads `connected` again until a call is refused. An `sse` server is never read this way.
 
 ### `PUT /agents/:id/mcp/:name/token` · `DELETE /agents/:id/mcp/:name/token`
 
