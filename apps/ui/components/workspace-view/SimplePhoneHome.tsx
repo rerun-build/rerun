@@ -22,6 +22,7 @@ import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { IsoAgent } from '@/lib/board/types'
+import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { ChevronDownIcon, CirclePlusIcon, GridIcon, PlusIcon, SearchIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
@@ -89,7 +90,7 @@ export function SimplePhoneHome() {
     const open = (agentId: string) => {
         const board = useBoardStore.getState()
         board.openAgentChat(agentId)
-        const newest = unseenRuns.find(run => run.agent_id === agentId)
+        const newest = openFromNumber(agentId, unseenRuns, () => board.showAgentGeneral(agentId))
         if (newest) board.setPendingOpenSession({ agentId, sessionId: newest.session_id, title: newest.title, runId: null })
     }
     // The chat and the card are the panel's here.

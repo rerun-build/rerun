@@ -6,10 +6,12 @@ vi.mock('@/lib/foreman-layout', () => ({ rememberForemanPlacement: vi.fn() }))
 vi.mock('@/supabase/client', () => ({ createClient: () => ({}) }))
 vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle: vi.fn() }))
 
+import type { UnseenRun } from '@/lib/notifications/unseen-runs'
 import { selectForemanInThread, useForemanStore } from '@/stores/foreman.store'
+import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
-import { showForemanConversation } from './open-inbox-item'
+import { openFromNumber, showForemanConversation } from './open-inbox-item'
 
 const INITIAL = useForemanStore.getState()
 
@@ -49,5 +51,45 @@ describe('showForemanConversation', () => {
         await showForemanConversation(generalId)
         expect(selectMaybeSingle).not.toHaveBeenCalled()
         expect(selectForemanInThread(useForemanStore.getState())).toBe(false)
+    })
+})
+
+const run = (session_id: string, source: UnseenRun['source'], agent_id = 'scout'): UnseenRun => ({
+    session_id,
+    agent_id,
+    source,
+    title: session_id,
+    slug: null,
+    message: 'Done.',
+    last_at: '2026-12-11T10:00:00Z',
+    run_count: 1,
+    automation_name: null,
+})
+
+// RER-1040: a routine or a webhook runs without anyone, and its conversation never becomes a tab of its
+// own by a click on the coworker's number. An `api` conversation is a person's (Slack, MCP): it opens.
+describe('openFromNumber', () => {
+    const markSeen = vi.fn()
+    const showGeneral = vi.fn()
+    beforeEach(() => useUnseenRunsStore.setState({ markSeen }))
+
+    it.each<UnseenRun['source']>(['schedule', 'trigger'])('opens General for a %s run, and reads the automated runs of that coworker', source => {
+        const runs = [run('newest', source), run('other-coworker', 'schedule', 'atlas'), run('webhook', 'trigger'), run('chat', 'dashboard'), run('slack', 'api')]
+        expect(openFromNumber('scout', runs, showGeneral)).toBeNull()
+        expect(showGeneral).toHaveBeenCalledOnce()
+        expect(markSeen).toHaveBeenCalledWith(['newest', 'webhook'])
+    })
+
+    it.each<UnseenRun['source']>(['dashboard', 'agent', 'delegate', 'api'])('opens the newest conversation when it is a %s one, as before', source => {
+        const runs = [run('newest', source), run('routine', 'schedule')]
+        expect(openFromNumber('scout', runs, showGeneral)?.session_id).toBe('newest')
+        expect(showGeneral).not.toHaveBeenCalled()
+        expect(markSeen).not.toHaveBeenCalled()
+    })
+
+    it('does nothing for a coworker its number does not count', () => {
+        expect(openFromNumber('scout', [run('elsewhere', 'schedule', 'atlas')], showGeneral)).toBeNull()
+        expect(showGeneral).not.toHaveBeenCalled()
+        expect(markSeen).not.toHaveBeenCalled()
     })
 })

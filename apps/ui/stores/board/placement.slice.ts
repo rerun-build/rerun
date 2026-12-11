@@ -67,6 +67,8 @@ export type PlacementSlice = {
     boxChoice: CreationRequest | null
     startingFirstAgent: boolean
     pendingOpenSession: PendingOpenSession | null
+    // The coworker whose chat is asked to show General, read and cleared by its panel.
+    pendingGeneralFor: string | null
 
     beginAgentPlacement: (draft: PendingAgentDraft, spaceId?: string | null) => void
     beginTemplatePlacement: (template: { slug: string; title: string; agentNames: string[]; again?: boolean }) => void
@@ -81,6 +83,8 @@ export type PlacementSlice = {
     sendPendingKickoff: (agentId?: string) => Promise<{ agentId: string; sessionId: string } | null>
     setPendingOpenSession: (open: PendingOpenSession) => void
     clearPendingOpenSession: () => void
+    showAgentGeneral: (agentId: string) => void
+    clearPendingGeneral: () => void
     pushPlacement: (pos: GridPosition, spaceId: string | null) => { positions: GridPosition[]; done: boolean } | null
     confirmPlacement: (pos: GridPosition, viewer: BoxViewer) => void
     cancelPlacement: () => void
@@ -92,6 +96,7 @@ export const placementInitialState = {
     boxChoice: null as CreationRequest | null,
     startingFirstAgent: false,
     pendingOpenSession: null as PendingOpenSession | null,
+    pendingGeneralFor: null as string | null,
 }
 
 export function placementLabel(queue: PlacementQueue): string {
@@ -345,6 +350,14 @@ export const createPlacementSlice: BoardSlice<PlacementSlice> = (set, get) => ({
 
     clearPendingOpenSession: () => {
         set({ pendingOpenSession: null })
+    },
+
+    showAgentGeneral: agentId => {
+        set({ pendingGeneralFor: agentId })
+    },
+
+    clearPendingGeneral: () => {
+        set({ pendingGeneralFor: null })
     },
 
     // Queues a drop and says whether the queue is complete. Creates nothing: the caller knows whether

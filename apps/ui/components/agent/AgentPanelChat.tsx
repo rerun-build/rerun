@@ -157,6 +157,15 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
         clearPendingOpenSession()
     }, [pendingOpenSession, agentId, openTab, clearPendingOpenSession, arriveAt])
 
+    const pendingGeneralFor = useBoardStore(s => s.pendingGeneralFor)
+    const clearPendingGeneral = useBoardStore(s => s.clearPendingGeneral)
+    useEffect(() => {
+        if (pendingGeneralFor !== agentId) return
+        stay()
+        selectTab(0)
+        clearPendingGeneral()
+    }, [pendingGeneralFor, agentId, stay, selectTab, clearPendingGeneral])
+
     // Keep-alive: the last visited tabs stay mounted so the stream/state in progress is not lost when
     // switching tabs. A tab is mounted only once displayed (lazy mounting), and ordered from oldest to
     // newest, the cap evicting the oldest. An unmounted tab reads its transcript again from the engine

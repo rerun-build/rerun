@@ -8,11 +8,12 @@ import { useClientValue } from '@rerun/ui/primitives'
 
 import { useForemanName } from '@/hooks/useForemanName'
 import { inboxCount, useInboxItems, type InboxItem } from '@/hooks/useInboxItems'
+import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { foremanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { dockNotesOf } from '@/lib/desktop-shell/coworker-dock-notes'
-import { markInboxItemRead, openForemanConversation, openInboxItem } from '@/lib/notifications/open-inbox-item'
+import { markInboxItemRead, openForemanConversation, openFromNumber, openInboxItem } from '@/lib/notifications/open-inbox-item'
 import { sidebarSections } from '@/lib/workspace-view'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
@@ -80,6 +81,11 @@ function Publisher() {
     useEffect(() => {
         itemsRef.current = items
     }, [items])
+    const unseenRuns = useCountedUnseenRuns()
+    const unseenRunsRef = useRef(unseenRuns)
+    useEffect(() => {
+        unseenRunsRef.current = unseenRuns
+    }, [unseenRuns])
     useEffect(() => {
         const dock = desktopShell('coworkerDock')?.coworkerDock
         if (!dock) return
@@ -87,8 +93,13 @@ function Publisher() {
             // Like the Chief of Staff's tile of the sidebar: the conversation on screen stays, with the question the dock counts.
             if (agentId === COWORKER_DOCK_FOREMAN_ID) return useForemanStore.getState().openInCenter()
             const item = mostUrgent(itemsRef.current, agentId)
-            if (item) openInboxItem(item)
-            else useBoardStore.getState().openAgentChat(agentId)
+            if (item && item.status !== 'done') return openInboxItem(item)
+            // A finished run: the newest the coworker's number counts, as its tile of the sidebar opens it.
+            const board = useBoardStore.getState()
+            if (item) board.focusAgentOnBoard(agentId, 'chat')
+            else board.openAgentChat(agentId)
+            const newest = openFromNumber(agentId, unseenRunsRef.current, () => board.showAgentGeneral(agentId))
+            if (newest) board.setPendingOpenSession({ agentId, sessionId: newest.session_id, title: newest.title, runId: null })
         })
         const stopCreate = dock.onCreate(() => useBuilderDialogsStore.getState().openNewAgent())
         const itemOf = (noteId: string) => itemsRef.current.find(item => item.id === noteId)

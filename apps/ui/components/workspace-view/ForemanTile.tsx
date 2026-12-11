@@ -12,7 +12,7 @@ import { useForemanInCenter } from '@/components/workspace-view/useForemanInCent
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
-import { showForemanConversation } from '@/lib/notifications/open-inbox-item'
+import { openFromNumber, showForemanConversation } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { foremanOrbState, useForemanStore } from '@/stores/foreman.store'
@@ -104,7 +104,6 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
     const preview = useCoworkerPreviewsStore(s => (rowId ? s.byAgent[rowId] : undefined))
     const unseenRuns = useCountedUnseenRuns(rowId)
     const unseenCount = rowId ? (unseenCountsByAgent(unseenRuns).get(rowId) ?? 0) : 0
-    const newestUnseen = rowId ? unseenRuns.find(run => run.agent_id === rowId) : undefined
     const threads = useForemanThreadsStatus(rowId)
     const machine = useMachineAway()
     const status: AgentStatus = activity !== 'idle' ? 'working' : threads
@@ -122,7 +121,13 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
             onOpen={() => {
                 const foreman = useForemanStore.getState()
                 foreman.openInCenter()
-                if (newestUnseen) void showForemanConversation(newestUnseen.session_id)
+                const newest = rowId
+                    ? openFromNumber(rowId, unseenRuns, () => {
+                          foreman.setTab('assistant')
+                          foreman.showGeneral()
+                      })
+                    : null
+                if (newest) void showForemanConversation(newest.session_id)
             }}
             actions={ACTIONS}
             machine={machine}

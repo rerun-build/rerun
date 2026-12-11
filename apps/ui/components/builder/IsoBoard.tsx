@@ -33,8 +33,9 @@ import { boxContainerFor, boxTileFor, emptyBoardOffersBox, placementNeedsBoxFirs
 import { flushCamera, readCamera, writeCamera } from '@/lib/camera-storage'
 import { attentionCountByAgent } from '@/lib/board/attention'
 import { useNextRuns } from '@/hooks/useNextRuns'
-import { useCountedUnseenGroups } from '@/hooks/useUnseenGroups'
+import { useCountedUnseenGroups, useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { wasOpenedHere } from '@/hooks/useSessionTabs'
+import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { containerFromSpace, linksFromSessions, tileFromAgent } from '@/lib/board/iso-adapter'
 import { useKitTranslations } from '@rerun/ui/locale'
@@ -226,23 +227,25 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
         if (foreman.open) foreman.close()
     }, [belowMd, guidedByForeman])
     const unseenGroups = useCountedUnseenGroups()
+    const unseenRuns = useCountedUnseenRuns()
     // A coworker opened in this browser before comes back on the conversation left on screen, its
-    // results still counted on its badge. Only the first time does it open on the newest result:
-    // opening it is what marks it read, and the runs of the same scheduled task go with it.
+    // results still counted on its badge. Only the first time does it open on the newest result, which
+    // opening marks read; a routine's or a webhook's opens General instead.
     const handleTileSelect = useCallback(
         (id: string | null) => {
             dismissForemanSheet()
-            const latest = id ? unseenGroups.find(group => group.agentId === id) : undefined
-            if (!id || !latest || wasOpenedHere(id)) {
+            if (!id || wasOpenedHere(id) || !unseenRuns.some(run => run.agent_id === id)) {
                 selectAgent(id)
                 return
             }
             const board = useBoardStore.getState()
             board.openAgentChat(id)
-            board.setPendingOpenSession({ agentId: id, sessionId: latest.latestSessionId, runId: null })
-            void useUnseenRunsStore.getState().markSeen(latest.sessionIds)
+            const newest = openFromNumber(id, unseenRuns, () => board.showAgentGeneral(id))
+            if (!newest) return
+            board.setPendingOpenSession({ agentId: id, sessionId: newest.session_id, runId: null })
+            void useUnseenRunsStore.getState().markSeen([newest.session_id])
         },
-        [dismissForemanSheet, selectAgent, unseenGroups]
+        [dismissForemanSheet, selectAgent, unseenRuns]
     )
 
     const handleSelectSpace = useCallback(

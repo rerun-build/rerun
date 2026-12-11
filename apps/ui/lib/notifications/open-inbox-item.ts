@@ -1,8 +1,9 @@
 'use client'
 
-import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, isScheduledSource } from '@rerun/contracts'
 
 import type { InboxItem } from '@/hooks/useInboxItems'
+import type { UnseenRun } from '@/lib/notifications/unseen-runs'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useMentionsStore, type WaitingMention } from '@/stores/mentions.store'
@@ -19,6 +20,19 @@ export function openInboxItem(item: Pick<InboxItem, 'id' | 'agentId' | 'latestSe
     const board = useBoardStore.getState()
     board.focusAgentOnBoard(item.agentId, 'chat')
     board.setPendingOpenSession({ agentId: item.agentId, sessionId: item.latestSessionId ?? item.id, runId: null })
+}
+
+// A coworker clicked while it shows a number: the newest conversation that number counts, to open as a
+// tab. A run nobody started by hand (a routine, a webhook) never becomes a tab this way: the coworker
+// shows General instead, where its runs are listed, and those runs count as read. `api` is a person
+// writing from Slack, MCP or the Chief of Staff, so its conversation opens.
+export function openFromNumber(agentId: string, runs: readonly UnseenRun[], showGeneral: () => void): UnseenRun | null {
+    const own = runs.filter(run => run.agent_id === agentId)
+    const newest = own[0]
+    if (!newest || !isScheduledSource(newest.source)) return newest ?? null
+    void useUnseenRunsStore.getState().markSeen(own.filter(run => isScheduledSource(run.source)).map(run => run.session_id))
+    showGeneral()
+    return null
 }
 
 // A finished run is marked seen with the other runs of its task; a request is put aside, as « Mark as read » of the inbox does.
