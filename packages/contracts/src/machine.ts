@@ -63,9 +63,9 @@ export function machineDiskGib(size: MachineSize, storagePacks: number, giftedSt
 // just bought shows here once the resize is done. `usedDiskGib` is null until the machine reported it.
 // `usage` is the memory and CPU of the last minute, null while the machine is stopped or its last sample is stale.
 // Its `memoryGib` is what the machine was given, a little more than its kernel reports.
-export type MachineUsage = { usedMemoryGib: number; memoryGib: number; cpuShare: number; vcpus: number }
+export type MachineLoad = { usedMemoryGib: number; memoryGib: number; cpuShare: number; vcpus: number }
 
-export type MachineReading = { size: MachineSize; diskGib: number; usedDiskGib: number | null; usage?: MachineUsage | null }
+export type MachineReading = { size: MachineSize; diskGib: number; usedDiskGib: number | null; usage?: MachineLoad | null }
 
 // Paid for one size, still running on another or on a smaller disk: the machine is on its way there.
 export function isMachineResizing(machine: MachineReading | null, size: MachineSize, diskGib: number): boolean {

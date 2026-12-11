@@ -30,11 +30,11 @@ export function defaultEntry(plan: Pick<WorkspaceModelPlan, 'catalog' | 'setting
     return allowed.find(entry => entry.id === plan.settings?.defaultModel) ?? allowed.find(entry => entry.id === RERUN_MODELS.balanced) ?? allowed[0] ?? null
 }
 
-export type ModelRoute = { entry: CatalogEntry } | { refused: 'not_allowed' }
+export type ServedModel = { entry: CatalogEntry } | { refused: 'not_allowed' }
 
 // The entry a box asks for by its id. An id the catalogue does not hold reads as a tier, as it always
 // has (a box provisioned before the aliases asks under an OpenRouter id), and is held to the same rule.
-export function routeModel(plan: Pick<WorkspaceModelPlan, 'catalog' | 'settings'>, requested: unknown): ModelRoute {
+export function routeModel(plan: Pick<WorkspaceModelPlan, 'catalog' | 'settings'>, requested: unknown): ServedModel {
     const entry = plan.catalog.find(candidate => candidate.id === requested) ?? tierEntry(plan.catalog, rerunTierOf(requested))
     if (!entry || !allowedEntries(plan).includes(entry)) return { refused: 'not_allowed' }
     return { entry }
