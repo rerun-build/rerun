@@ -8,3 +8,8 @@ export function discardBody(source: Response | ReadableStream): void {
     const body = source instanceof ReadableStream ? source : source.body
     if (body && !body.locked) bestEffort(body.cancel(), 'discard a response body')
 }
+
+// The same for a body read up to a cap: the reader that holds it lets go, without waiting either.
+export function discardReader(reader: ReadableStreamDefaultReader): void {
+    bestEffort(reader.cancel(), 'discard a capped read')
+}

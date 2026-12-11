@@ -1,3 +1,4 @@
+import { discardReader } from '@/lib/net/discard-body'
 import { fetchPublic } from '@/lib/net/public-fetch'
 
 import { failure, type ActionFailure } from '@/lib/i18n/action-error'
@@ -28,7 +29,7 @@ export async function fetchLogoBytes(url: string): Promise<FetchedLogo> {
     for (let chunk = await reader.read(); !chunk.done; chunk = await reader.read()) {
         total += chunk.value.byteLength
         if (total > LOGO_MAX_BYTES) {
-            await reader.cancel()
+            discardReader(reader)
             return failure('imageTooLarge', { max: LOGO_MAX_BYTES / (1024 * 1024) })
         }
         chunks.push(chunk.value)

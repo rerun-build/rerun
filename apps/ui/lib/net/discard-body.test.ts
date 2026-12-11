@@ -1,7 +1,7 @@
 import { setBestEffortReporter } from '@rerun/contracts'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import { discardBody } from './discard-body'
+import { discardBody, discardReader } from './discard-body'
 
 function responseWithCancel(cancel: () => Promise<void>): Response {
     return { body: { cancel } } as unknown as Response
@@ -47,5 +47,31 @@ describe('discardBody', () => {
 
     it('does nothing for a response without a body', () => {
         expect(() => discardBody(new Response(null, { status: 204 }))).not.toThrow()
+    })
+})
+
+describe('discardReader', () => {
+    it('starts the cancel without waiting for it to settle', () => {
+        const cancel = vi.fn(() => new Promise<void>(() => {}))
+
+        expect(discardReader({ cancel } as unknown as ReadableStreamDefaultReader)).toBeUndefined()
+        expect(cancel).toHaveBeenCalledOnce()
+    })
+
+    it('reports a cancel that fails instead of losing it', async () => {
+        const reporter = vi.fn()
+        setBestEffortReporter(reporter)
+        const failure = new Error('stream already errored')
+
+        discardReader({ cancel: () => Promise.reject(failure) } as unknown as ReadableStreamDefaultReader)
+        await vi.waitFor(() => expect(reporter).toHaveBeenCalledWith(failure, 'discard a capped read', undefined))
+    })
+
+    it('cancels the stream the reader holds', async () => {
+        let cancelled = false
+        const stream = new ReadableStream({ cancel: () => void (cancelled = true) })
+
+        discardReader(stream.getReader())
+        await vi.waitFor(() => expect(cancelled).toBe(true))
     })
 })

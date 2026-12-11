@@ -3,6 +3,7 @@ import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/works
 import { callerIp } from '@/lib/auth/caller-ip'
 import { agentDataBase, EngineRequestError, EngineUnreachableError, engineRefusal, insertDbTableRow, listDbTables, readDbTableRows, SPACE_DATA_BASE, updateDbTableRow } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
+import { discardReader } from '@/lib/net/discard-body'
 import { claimDataRead, claimDataWrite } from '@/lib/published/codes'
 import { findDataGrant, parseDataGrants, SHARED_DATABASE, type DataGrant } from '@/lib/published/data-grants'
 import type { PublishedEntry } from '@/lib/published/gate'
@@ -136,7 +137,7 @@ async function readCappedText(request: Request): Promise<string | null> {
         if (done) break
         size += value.byteLength
         if (size > MAX_BODY_BYTES) {
-            await reader.cancel().catch(() => {})
+            discardReader(reader)
             return null
         }
         chunks.push(value)

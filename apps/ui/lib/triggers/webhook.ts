@@ -1,5 +1,6 @@
 import { getAppOrigin } from '@/lib/app-origin'
 import { workspaceStableUrl } from '@/lib/brand/workspace'
+import { discardReader } from '@/lib/net/discard-body'
 import { triggerPath } from './trigger-path'
 
 export const MAX_TRIGGER_BODY_BYTES = 1_048_576
@@ -24,7 +25,7 @@ export async function readBodyCapped(req: Request, maxBytes: number): Promise<st
         return ''
     }
     if (total > maxBytes) {
-        await reader.cancel().catch(() => {})
+        discardReader(reader)
         return null
     }
     return text + decoder.decode()
