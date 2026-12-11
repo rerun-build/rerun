@@ -1,9 +1,10 @@
 import type { MessageQuote, PendingAlert } from '@rerun/contracts'
-import type { ComponentProps, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { View } from 'react-native'
 import Animated, { FadeInDown, FadeOutDown, SlideOutDown } from 'react-native-reanimated'
 
 import type { SideQuestionController } from '@/chat/useSideQuestion'
+import type { SkillProposals } from '@/chat/useSkillProposals'
 import type { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
 import { spacing } from '@/theme/tokens'
@@ -17,8 +18,6 @@ import { QuoteBanner } from './QuoteReply'
 import { SideQuestionCard, SideQuestionStrip } from './SideQuestionCard'
 import { Suggestions } from './Suggestions'
 
-type ProposalProps = ComponentProps<typeof PinnedSkillProposal>
-
 type ConversationFooterProps = {
     onHeight: (height: number) => void
     coworkerName: string
@@ -26,7 +25,7 @@ type ConversationFooterProps = {
     composerReplaced: boolean
     alert: PendingAlert | null
     onAcknowledgeAlert: (alert: PendingAlert) => Promise<void>
-    skillProposals: { pinned: ProposalProps['proposal'][]; pendingId: string | null; decide: ProposalProps['onDecide'] }
+    skillProposals: Pick<SkillProposals, 'pinned' | 'pendingId' | 'decide'>
     aboveComposer?: ReactNode
     machineNotice: ReactNode
     // Already empty while something is typed or queued.
