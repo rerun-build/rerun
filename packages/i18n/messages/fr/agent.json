@@ -51,6 +51,7 @@
         "emptyChats": "Aucune discussion pour l’instant.",
         "emptyThreads": "Aucun fil pour l’instant.",
         "running": "En cours",
+        "notOpened": "Pas encore ouvert",
         "startedBy": "Lancé par {name}",
         "moreFor": "Plus d’actions pour {title}",
         "loadOlderFailed": "Impossible de charger les fils plus anciens. Réessayer",

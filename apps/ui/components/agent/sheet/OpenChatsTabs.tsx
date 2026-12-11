@@ -1,7 +1,7 @@
 'use client'
 
 import { BorderBeam } from '@rerun/ui'
-import { useScrollFade } from '@rerun/ui/primitives'
+import { StatusDot, useScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useMemo, useState } from 'react'
 
@@ -33,6 +33,8 @@ type OpenChatsTabsProps = {
     rename?: SessionRename
     // Conversations that are not the board's sessions (the Chief of Staff's threads) say their own status.
     statusOf?: (tab: SessionTab) => SessionStatus | undefined
+    // The conversations its coworker's number counts: General, behind another tab, says it holds one.
+    unseenIds?: ReadonlySet<string>
 }
 
 /**
@@ -41,7 +43,7 @@ type OpenChatsTabsProps = {
  * Too many to fit, the row scrolls and only the edge still hiding a tab fades. A thread is renamed
  * where its title stands: the tab turns into a field, and a save that failed says so under the row.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, rename, statusOf }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, rename, statusOf, unseenIds }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -67,7 +69,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCreate, 
             <div className="flex w-full items-center gap-1 px-3">
                 {general && (
                     <>
-                        <MainChatTab active={activeIndex === 0} onSelect={() => onSelect(0)} />
+                        <MainChatTab active={activeIndex === 0} unseen={!!general.id && !!unseenIds?.has(general.id)} onSelect={() => onSelect(0)} />
                         <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />
                     </>
                 )}
@@ -173,8 +175,9 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onRename, renamable 
  * and pauses where it is in the default color otherwise. Two beams fade into each other, so the
  * color changes without the ring jumping.
  */
-function MainChatTab({ active, onSelect }: { active: boolean; onSelect: () => void }) {
+function MainChatTab({ active, unseen, onSelect }: { active: boolean; unseen: boolean; onSelect: () => void }) {
     const t = useTranslations('agent.openChatsTabs')
+    const tList = useTranslations('agent.agentChatsList')
     const animationPlayState = active ? 'running' : 'paused'
     return (
         <button
@@ -188,6 +191,7 @@ function MainChatTab({ active, onSelect }: { active: boolean; onSelect: () => vo
             <BorderBeam pattern="arcs" tone="brand" animated glow className={cn('transition-opacity duration-500', !active && 'opacity-0')} style={{ animationPlayState }} />
             <MessagesSquare className={cn('size-3.5 transition-colors', active && 'text-brand-text')} />
             {t('general')}
+            {unseen && <StatusDot tone="brand" label={tList('notOpened')} />}
         </button>
     )
 }

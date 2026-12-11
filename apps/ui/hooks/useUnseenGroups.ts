@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 
 import { useNotificationPrefs } from '@/hooks/useNotificationPrefs'
 import { isScheduledSource } from '@/lib/notifications/prefs'
+import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { countedUnseenRuns, groupUnseenRuns, unseenGroupLabel, type UnseenGroup, type UnseenRun } from '@/lib/notifications/unseen-runs'
 import { useBoardStore } from '@/stores/board.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
@@ -30,6 +31,16 @@ export function useCountedUnseenRuns(foremanRowId: string | null = null): Unseen
     const runs = useUnseenRunsStore(state => state.runs)
     const { prefs } = useNotificationPrefs()
     return useMemo(() => countedUnseenRuns(runs, prefs, foremanRowId), [runs, prefs, foremanRowId])
+}
+
+// The conversations a list marks as not opened yet: the ones its coworker's tile counts. None when the
+// reader keeps that coworker's finished runs quiet. `ruleAgentId` is `FOREMAN_AGENT_ID` for the Chief of
+// Staff, as its settings are keyed.
+export function useCountedUnseenSessionIds(ruleAgentId: string): ReadonlySet<string> {
+    const runs = useUnseenRunsStore(state => state.runs)
+    const { prefs } = useNotificationPrefs()
+    const counted = inboxShowsFinishedRuns(prefs, ruleAgentId)
+    return useMemo(() => new Set(counted ? runs.map(run => run.session_id) : []), [runs, counted])
 }
 
 // The board's results on each coworker, under the same rule as the tiles.

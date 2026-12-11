@@ -23,7 +23,12 @@ const adoptEngineSessionAction = vi.hoisted(() => vi.fn<(agentId: string, engine
 const toastError = vi.hoisted(() => vi.fn())
 vi.mock('sonner', () => ({ toast: { error: toastError } }))
 vi.mock('@/app/api/_actions/session.actions', () => ({ listAgentSessionsAction, listAgentThreadPlacesAction: vi.fn(async () => places.current), adoptEngineSessionAction, listArchivedAgentSessionsAction, archiveConversationAction, restoreConversationAction, deleteConversationAction: vi.fn(), conversationsDeletableAction: vi.fn(async () => true) }))
-vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ markSeen: vi.fn() }) }))
+const unseen = vi.hoisted(() => ({ runs: [] as { session_id: string; agent_id: string }[], prefs: {} as unknown }))
+vi.mock('@/stores/unseen-runs.store', () => ({ useUnseenRunsStore: (select: (state: unknown) => unknown) => select({ runs: unseen.runs, markSeen: vi.fn() }) }))
+vi.mock('@/hooks/useNotificationPrefs', async () => {
+    const { normalizeNotificationPrefs } = await import('@rerun/contracts')
+    return { useNotificationPrefs: () => ({ prefs: normalizeNotificationPrefs(unseen.prefs) }) }
+})
 vi.mock('@/hooks/useAttentionSessions', () => ({ useAttentionSessions: () => attention.current }))
 vi.mock('@/stores/board.store', () => ({ useBoardStore: (select: (state: unknown) => unknown) => select({ sessions: [], setSessionStatus: vi.fn(), markSessionsHandled: vi.fn() }) }))
 vi.mock('@/components/dialogs/ConfirmDialog', () => ({ ConfirmDialog: ({ children }: { children: ReactNode }) => children }))
@@ -82,6 +87,8 @@ beforeEach(() => {
     listAgentSessionsAction.mockReset()
     places.current = { chats: 2, fromCoworkers: 1, routines: [{ name: 'Daily digest', byTitle: false, source: 'schedule', runs: 3, lastFailed: true }] }
     attention.current = []
+    unseen.runs = []
+    unseen.prefs = {}
     container = document.createElement('div')
     document.body.appendChild(container)
     root = createRoot(container)
@@ -113,6 +120,29 @@ const titles = () => [...container.querySelectorAll('button span.truncate.text-s
 const chip = (label: string) => [...container.querySelectorAll('button')].find(button => button.textContent?.startsWith(label))!
 
 describe('AgentChatsList', () => {
+    const notOpened = () => [...container.querySelectorAll('[role="img"][aria-label="Not opened yet"]')].map(dot => dot.closest('button')?.querySelector('span.truncate')?.textContent)
+
+    // RER-927: the threads its coworker's number counts are the ones marked, and none under « Only when I am needed ».
+    it('marks the threads its coworker\'s number counts', async () => {
+        unseen.runs = [{ session_id: 't1', agent_id: 'a' }]
+        listAgentSessionsAction.mockResolvedValue({ entries: [entry('t1', minutesAgo(1)), entry('t2', minutesAgo(2))], before: null })
+        await render()
+
+        expect(notOpened()).toEqual(['t1 title'])
+        const weightOf = (title: string) => [...container.querySelectorAll('button span.truncate.text-sm')].find(node => node.textContent === title)?.className
+        expect(weightOf('t1 title')).toContain('font-semibold')
+        expect(weightOf('t2 title')).toContain('font-medium')
+    })
+
+    it('marks none under « Only when I am needed »', async () => {
+        unseen.runs = [{ session_id: 't1', agent_id: 'a' }]
+        unseen.prefs = { version: 2, scope: 'needed' }
+        listAgentSessionsAction.mockResolvedValue({ entries: [entry('t1', minutesAgo(1)), entry('t2', minutesAgo(2))], before: null })
+        await render()
+
+        expect(notOpened()).toEqual([])
+    })
+
     it('archives a thread in one click: it folds into Archived, its tab closes, and Undo brings it back', async () => {
         listAgentSessionsAction.mockResolvedValueOnce({ entries: [entry('t1', minutesAgo(1)), entry('t2', minutesAgo(2))], before: null })
         await render()

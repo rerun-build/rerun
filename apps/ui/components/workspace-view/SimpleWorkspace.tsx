@@ -124,7 +124,10 @@ export function SimpleWorkspace() {
         if (workspaceId && deleted) useBoardStore.getState().selectAgent(mostRecentCoworker())
     }, [workspaceId, selectedAgentId, agents])
 
-    const openCoworker = useCallback((agentId: string) => useBoardStore.getState().selectAgent(agentId), [])
+    const openCoworker = useCallback((agentId: string, unseen?: { sessionId: string; title: string }) => {
+        useBoardStore.getState().selectAgent(agentId)
+        if (unseen) setOpenSessionRequest({ ...unseen, runId: null })
+    }, [])
 
     const consumeNewThread = useCallback(() => setNewThreadFor(null), [])
     const consumeOpenSession = useCallback(() => setOpenSessionRequest(null), [])

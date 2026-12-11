@@ -7,6 +7,7 @@ import { useAgentSetup } from '@/hooks/useAgentSetup'
 import { useAgentThreads } from '@/hooks/useAgentThreads'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
 import { isGeneralTab, NEW_THREAD_TITLE, useSessionTabs } from '@/hooks/useSessionTabs'
+import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { installSessionTitle } from '@/lib/chat/install-marker'
 import { useBoardStore } from '@/stores/board.store'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
@@ -68,6 +69,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     const t = useTranslations('agent.agentPanelChat')
     const tView = useTranslations('workspaceView.chat')
     const sessionTabs = useSessionTabs(agentId)
+    const unseenIds = useCountedUnseenSessionIds(agentId)
     const { tabs, activeIndex, createNew, selectTab, closeTab, openTab, updateTabByUid, updateTabTitle, setGeneralSessionId } = sessionTabs
     const { resume, dismiss: dismissResume, stay } = useOpenChatsSync({ agentId, storageKey: agentId, tabs: sessionTabs, onScreen: selected })
     const { feed: threadFeed, refresh: refreshThreads, patch: patchThread } = useAgentThreads(agentId)
@@ -254,7 +256,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     })
 
     const docked = presentation === 'docked'
-    const openChatsTabs = <OpenChatsTabs tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCreate={createNew} rename={tabRename} />
+    const openChatsTabs = <OpenChatsTabs tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCreate={createNew} rename={tabRename} unseenIds={unseenIds} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
     if (chats && chats !== lastChats) setLastChats(chats)

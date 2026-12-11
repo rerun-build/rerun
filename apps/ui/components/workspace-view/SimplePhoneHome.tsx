@@ -82,7 +82,13 @@ export function SimplePhoneHome() {
         if (workspaceId) saveGrouping(workspaceId, next)
     }
 
-    const open = (agentId: string) => useBoardStore.getState().openAgentChat(agentId)
+    // With a number, the newest conversation it counts, as the list beside the chat does.
+    const open = (agentId: string) => {
+        const board = useBoardStore.getState()
+        board.openAgentChat(agentId)
+        const newest = unseenRuns.find(run => run.agent_id === agentId)
+        if (newest) board.setPendingOpenSession({ agentId, sessionId: newest.session_id, title: newest.title, runId: null })
+    }
     // The chat and the card are the panel's here.
     const actionsFor = (agentId: string): CoworkerMenuActions => ({
         ...menu.actionsFor(agentId),

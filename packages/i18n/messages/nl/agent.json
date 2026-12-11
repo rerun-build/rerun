@@ -51,6 +51,7 @@
         "emptyChats": "Nog geen chat.",
         "emptyThreads": "Nog geen thread.",
         "running": "Bezig",
+        "notOpened": "Nog niet geopend",
         "startedBy": "Gestart door {name}",
         "moreFor": "Meer voor {title}",
         "loadOlderFailed": "Oudere threads laden mislukt. Probeer het opnieuw",

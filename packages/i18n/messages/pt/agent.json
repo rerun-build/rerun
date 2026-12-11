@@ -51,6 +51,7 @@
         "emptyChats": "Nenhum chat ainda.",
         "emptyThreads": "Nenhum tópico ainda.",
         "running": "Em execução",
+        "notOpened": "Ainda não aberto",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Mais opções de {title}",
         "loadOlderFailed": "Não foi possível carregar os tópicos mais antigos. Tentar novamente",

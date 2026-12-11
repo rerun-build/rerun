@@ -51,6 +51,7 @@
         "emptyChats": "Chưa có chat nào.",
         "emptyThreads": "Chưa có cuộc trò chuyện nào.",
         "running": "Đang chạy",
+        "notOpened": "Chưa mở",
         "startedBy": "Bắt đầu bởi {name}",
         "moreFor": "Thêm tùy chọn cho {title}",
         "loadOlderFailed": "Không tải được các cuộc trò chuyện cũ hơn. Hãy thử lại",

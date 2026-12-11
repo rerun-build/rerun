@@ -51,6 +51,7 @@
         "emptyChats": "Henüz sohbet yok.",
         "emptyThreads": "Henüz konu yok.",
         "running": "Çalışıyor",
+        "notOpened": "Henüz açılmadı",
         "startedBy": "Başlatan: {name}",
         "moreFor": "Diğer işlemler: {title}",
         "loadOlderFailed": "Eski konular yüklenemedi. Tekrar dene",

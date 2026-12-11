@@ -512,6 +512,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                     {pinned ? (
                         <ForemanTopBar
                             conversations={conversations}
+                            generalId={foremanGeneral?.id ?? null}
                             onNewTask={startNewChat}
                             active={open === true}
                             start={<DetailsToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} />}

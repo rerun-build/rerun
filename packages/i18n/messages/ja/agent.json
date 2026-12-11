@@ -51,6 +51,7 @@
         "emptyChats": "チャットはまだありません。",
         "emptyThreads": "スレッドはまだありません。",
         "running": "実行中",
+        "notOpened": "未読",
         "startedBy": "{name}が開始",
         "moreFor": "{title}のその他の操作",
         "loadOlderFailed": "以前のスレッドを読み込めませんでした。もう一度お試しください",

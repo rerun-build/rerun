@@ -51,6 +51,7 @@
         "emptyChats": "Чатів ще немає.",
         "emptyThreads": "Гілок ще немає.",
         "running": "Виконується",
+        "notOpened": "Ще не відкрито",
         "startedBy": "Ініціатор: {name}",
         "moreFor": "Більше для {title}",
         "loadOlderFailed": "Не вдалося завантажити старіші гілки. Спробуйте ще раз",

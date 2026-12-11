@@ -51,6 +51,7 @@
         "emptyChats": "아직 대화가 없어요.",
         "emptyThreads": "아직 스레드가 없어요.",
         "running": "실행 중",
+        "notOpened": "아직 열지 않음",
         "startedBy": "시작한 사람: {name}",
         "moreFor": "{title} 더 보기",
         "loadOlderFailed": "이전 스레드를 불러올 수 없어요. 다시 시도하세요",

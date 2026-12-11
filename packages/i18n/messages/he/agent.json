@@ -51,6 +51,7 @@
         "emptyChats": "עדיין אין צ'אטים.",
         "emptyThreads": "עדיין אין שרשורים.",
         "running": "פועל",
+        "notOpened": "עדיין לא נפתח",
         "startedBy": "הותחל על ידי {name}",
         "moreFor": "עוד עבור {title}",
         "loadOlderFailed": "לא הצלחנו לטעון שרשורים ישנים יותר. כדאי לנסות שוב",

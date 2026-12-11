@@ -51,6 +51,7 @@
         "emptyChats": "Aún no hay chats.",
         "emptyThreads": "Aún no hay hilos.",
         "running": "En curso",
+        "notOpened": "Aún sin abrir",
         "startedBy": "Iniciado por {name}",
         "moreFor": "Más opciones de {title}",
         "loadOlderFailed": "No se pudieron cargar los hilos anteriores. Reintentar",

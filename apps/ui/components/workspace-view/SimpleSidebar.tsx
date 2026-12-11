@@ -45,7 +45,8 @@ const TILE_SKELETONS = 4
 const SIDEBAR_ROW = 'flex h-8 w-full items-center gap-2 rounded-md px-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:pointer-events-none disabled:opacity-50'
 
 type SimpleSidebarProps = {
-    onOpenCoworker: (agentId: string) => void
+    // `unseen`: the newest conversation its number counts, opened rather than wherever the chat was.
+    onOpenCoworker: (agentId: string, unseen?: { sessionId: string; title: string }) => void
     actionsFor: (agentId: string) => CoworkerMenuActions
 }
 
@@ -82,7 +83,11 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     }
     const [boxDialog, setBoxDialog] = useState<{ kind: BoxDialogKind; boxId: string } | null>(null)
     const unseenCounts = useMemo(() => unseenCountsByAgent(unseenRuns), [unseenRuns])
-    const renderTile = (agent: IsoAgent) => <CoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => onOpenCoworker(agent.id)} actions={actionsFor(agent.id)} />
+    const openTile = (agentId: string) => {
+        const newest = unseenRuns.find(run => run.agent_id === agentId)
+        onOpenCoworker(agentId, newest && { sessionId: newest.session_id, title: newest.title })
+    }
+    const renderTile = (agent: IsoAgent) => <CoworkerTile agent={agent} preview={previews[agent.id]} viewerId={user?.id ?? null} selected={agent.id === selectedAgentId} unseen={unseenCounts.has(agent.id)} unseenCount={unseenCounts.get(agent.id) ?? 0} onOpen={() => openTile(agent.id)} actions={actionsFor(agent.id)} />
     const [listElement, setListElement] = useState<HTMLElement | null>(null)
     const listFade = useScrollFade(listElement)
 

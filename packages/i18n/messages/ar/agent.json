@@ -51,6 +51,7 @@
         "emptyChats": "لا توجد دردشات بعد.",
         "emptyThreads": "لا توجد محادثات بعد.",
         "running": "قيد التشغيل",
+        "notOpened": "لم يُفتح بعد",
         "startedBy": "بدأها {name}",
         "moreFor": "المزيد لـ {title}",
         "loadOlderFailed": "تعذّر تحميل المحادثات الأقدم. حاول مجددًا",

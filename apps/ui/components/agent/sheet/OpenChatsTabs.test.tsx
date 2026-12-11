@@ -26,11 +26,11 @@ const draft: SessionTab = { uid: 'draft', id: null, title: NEW_THREAD_TITLE }
 let unmount = () => {}
 afterEach(() => unmount())
 
-function renderRow(tabs: SessionTab[]) {
+function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>) {
     const host = document.createElement('div')
     document.body.appendChild(host)
     const root = createRoot(host)
-    act(() => root.render(createElement(OpenChatsTabs, { tabs, activeIndex: tabs.length - 1, onSelect: () => {}, onClose: () => {}, onCreate: () => {} })))
+    act(() => root.render(createElement(OpenChatsTabs, { tabs, activeIndex: tabs.length - 1, onSelect: () => {}, onClose: () => {}, onCreate: () => {}, unseenIds })))
     unmount = () => {
         act(() => root.unmount())
         host.remove()
@@ -47,5 +47,14 @@ describe('OpenChatsTabs', () => {
         expect([...host.querySelectorAll('[data-active] span.truncate')].map(node => node.textContent)).toEqual(openThreads.map(tab => tab.title))
         expect(labels.filter(label => label.startsWith('Close '))).toEqual(openThreads.map(tab => `Close ${tab.title}`))
         expect(host.querySelector('[aria-haspopup="menu"]')).toBeNull()
+    })
+
+    // RER-927: General, behind another tab, says it holds a result its coworker's number counts.
+    it('marks General when its conversation is one the number counts', () => {
+        const dot = (host: HTMLElement) => host.querySelector('[data-general-tab] [role="img"][aria-label="Not opened yet"]')
+
+        expect(dot(renderRow([{ ...general, id: 'g1' }, threads[0]], new Set(['g1'])))).not.toBeNull()
+        unmount()
+        expect(dot(renderRow([{ ...general, id: 'g1' }, threads[0]], new Set(['s1'])))).toBeNull()
     })
 })

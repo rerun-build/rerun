@@ -51,6 +51,7 @@
         "emptyChats": "還沒有聊天。",
         "emptyThreads": "還沒有討論串。",
         "running": "執行中",
+        "notOpened": "尚未開啟",
         "startedBy": "由 {name} 啟動",
         "moreFor": "{title} 的更多選項",
         "loadOlderFailed": "無法載入較早的討論串，請再試一次",

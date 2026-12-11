@@ -11,6 +11,7 @@ import { useForemanInCenter } from '@/components/workspace-view/useForemanInCent
 import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
+import { showForemanConversation } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { foremanOrbState, useForemanStore } from '@/stores/foreman.store'
@@ -102,6 +103,7 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
     const preview = useCoworkerPreviewsStore(s => (rowId ? s.byAgent[rowId] : undefined))
     const unseenRuns = useCountedUnseenRuns(rowId)
     const unseenCount = rowId ? (unseenCountsByAgent(unseenRuns).get(rowId) ?? 0) : 0
+    const newestUnseen = rowId ? unseenRuns.find(run => run.agent_id === rowId) : undefined
     const threads = useForemanThreadsStatus(rowId)
     const status: AgentStatus = activity !== 'idle' ? 'working' : threads
     // Its line until it has said something: what it is for.
@@ -115,7 +117,11 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
             selected={open}
             unseen={unseenCount > 0}
             unseenCount={unseenCount}
-            onOpen={() => useForemanStore.getState().openInCenter()}
+            onOpen={() => {
+                const foreman = useForemanStore.getState()
+                foreman.openInCenter()
+                if (newestUnseen) void showForemanConversation(newestUnseen.session_id)
+            }}
             actions={ACTIONS}
             avatar={size => <Orb size={size - 6} state={foremanOrbState({ open, activity })} paused={paused} facing="right" />}
         />

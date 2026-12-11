@@ -51,6 +51,7 @@
         "emptyChats": "还没有聊天。",
         "emptyThreads": "还没有对话。",
         "running": "运行中",
+        "notOpened": "尚未打开",
         "startedBy": "由 {name} 发起",
         "moreFor": "{title} 的更多操作",
         "loadOlderFailed": "无法加载更早的对话，请重试",

@@ -161,6 +161,7 @@
         "emptyChats": "No chat yet.",
         "emptyThreads": "No thread yet.",
         "running": "Running",
+        "notOpened": "Not opened yet",
         "startedBy": "Started by {name}",
         "moreFor": "More for {title}",
         "loadOlderFailed": "Couldn't load older threads. Try again",

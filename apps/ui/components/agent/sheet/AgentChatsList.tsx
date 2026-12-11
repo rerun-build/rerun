@@ -2,7 +2,7 @@
 
 import { SlackIcon } from '@rerun/ui/experts'
 import { InboxRow } from '@rerun/ui/inbox'
-import { Badge } from '@rerun/ui/primitives'
+import { Badge, StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { toast as notify } from 'sonner'
@@ -15,6 +15,7 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useAttentionSessions } from '@/hooks/useAttentionSessions'
+import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { isAutomatedSource } from '@/lib/chat/history-filter'
 import { ArchiveIcon, CalendarClock, CheckCheckIcon, EllipsisIcon, InboxIcon, LoaderIcon, PencilIcon, Trash2Icon, WebhookIcon } from '@/lib/icons'
 import { messageDayLabel, messageTime } from '@/lib/time'
@@ -60,6 +61,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
     const markSessionsHandled = useBoardStore(s => s.markSessionsHandled)
     // What runs right now comes from the board's live statuses, not from the history.
     const sessions = useBoardStore(s => s.sessions)
+    const unseenIds = useCountedUnseenSessionIds(agentId)
 
     const [place, setPlace] = useState<ThreadPlace>(initialFilter === 'needs' || attention.length > 0 ? 'needs' : 'chats')
     const [query, setQuery] = useState('')
@@ -141,6 +143,7 @@ export function AgentChatsList({ agentId, agentName, activeSessionId, initialFil
             entry={entry}
             active={!!entry.id && entry.id === activeSessionId}
             running={!!entry.id && runningIds.has(entry.id)}
+            unseen={!!entry.id && unseenIds.has(entry.id)}
             adopting={adopting === entry.engineSessionId}
             onOpen={() => void open(entry)}
             rename={rename}
@@ -229,7 +232,8 @@ export function groupByDay(entries: SessionHistoryEntry[], locale?: string) {
     return days
 }
 
-type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: boolean; adopting: boolean; onOpen: () => void }
+// `unseen`: a run finished in it that the reader has not opened, one of those its coworker's number counts.
+type ChatRowProps = { entry: SessionHistoryEntry; active: boolean; running: boolean; unseen?: boolean; adopting: boolean; onOpen: () => void }
 
 /**
  * A row of the list with what can be done to it. The row is one button from edge to edge, so its
@@ -312,7 +316,7 @@ export function ChatListRow({ rename, actions, ...row }: ChatRowProps & { rename
     )
 }
 
-function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
+function ChatRow({ entry, active, running, unseen = false, adopting, onOpen }: ChatRowProps) {
     const t = useTranslations('agent.agentChatsList')
     const locale = useLocale()
     const SourceIcon = entry.source === 'trigger' ? WebhookIcon : CalendarClock
@@ -330,7 +334,7 @@ function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
                 <span className="flex min-w-0 items-center gap-1.5">
                     {isAutomated(entry) && !routine && <SourceIcon aria-hidden className="size-3.5 shrink-0 text-muted-foreground" />}
                     {entry.fromSlack && <SlackIcon label={t('fromSlack')} className="size-3.5 shrink-0 text-muted-foreground" />}
-                    <span className={cn('truncate text-sm font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')}>{entry.title}</span>
+                    <span className={cn('truncate text-sm', unseen ? 'font-semibold' : 'font-medium', entry.outcome === 'failed' && 'text-destructive', entry.outcome === 'nothing' && 'text-muted-foreground')}>{entry.title}</span>
                     {running && (
                         <Badge size="xs" tone="green" glow={false}>
                             {t('running')}
@@ -345,7 +349,14 @@ function ChatRow({ entry, active, running, adopting, onOpen }: ChatRowProps) {
                 )}
                 {entry.originAgentName && <span className="truncate text-xs text-muted-foreground">{t('startedBy', { name: entry.originAgentName })}</span>}
             </span>
-            {adopting ? <LoaderIcon className="size-3.5 shrink-0 animate-spin text-muted-foreground" /> : <span className="shrink-0 text-[11px] tabular-nums text-muted-foreground">{messageTime(entry.updatedAt, locale)}</span>}
+            {adopting ? (
+                <LoaderIcon className="size-3.5 shrink-0 animate-spin text-muted-foreground" />
+            ) : (
+                <span className={cn('flex shrink-0 items-center gap-1.5 text-[11px] tabular-nums', unseen ? 'font-medium text-foreground' : 'text-muted-foreground')}>
+                    {unseen && <StatusDot tone="brand" label={t('notOpened')} />}
+                    {messageTime(entry.updatedAt, locale)}
+                </span>
+            )}
         </button>
     )
 }

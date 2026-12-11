@@ -51,6 +51,7 @@
         "emptyChats": "Noch kein Chat.",
         "emptyThreads": "Noch kein Thread.",
         "running": "Läuft",
+        "notOpened": "Noch nicht geöffnet",
         "startedBy": "Gestartet von {name}",
         "moreFor": "Mehr zu {title}",
         "loadOlderFailed": "Ältere Threads konnten nicht geladen werden. Erneut versuchen",
