@@ -1,9 +1,19 @@
+import { createContext, use, type ReactNode } from 'react'
 import { useColorScheme } from 'react-native'
 
 import { palette, type ColorScheme, type Palette } from '@/theme/tokens'
 
+// Set only by a ThemeScope: a call is dark whatever the phone's appearance.
+const ForcedScheme = createContext<ColorScheme | null>(null)
+
+export function ThemeScope({ scheme, children }: { scheme: ColorScheme; children: ReactNode }) {
+    return <ForcedScheme value={scheme}>{children}</ForcedScheme>
+}
+
 export function useColorSchemeName(): ColorScheme {
-    return useColorScheme() === 'dark' ? 'dark' : 'light'
+    const forced = use(ForcedScheme)
+    const system = useColorScheme() === 'dark' ? 'dark' : 'light'
+    return forced ?? system
 }
 
 export function useTheme(): Palette & { scheme: ColorScheme } {

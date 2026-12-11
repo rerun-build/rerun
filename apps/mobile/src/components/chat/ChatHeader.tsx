@@ -39,6 +39,7 @@ type ChatHeaderProps = {
     onRenameSession?: () => void
     onArchiveSession?: () => void
     onDeleteSession?: () => void
+    onCall?: () => void
 }
 
 function ThreadsButton({ waiting, onOpen }: { waiting: number; onOpen: () => void }) {
@@ -59,14 +60,14 @@ function ThreadsButton({ waiting, onOpen }: { waiting: number; onOpen: () => voi
     )
 }
 
-export function ChatHeader({ coworker, conversation, running, onBack, onOpenDetails, threads, onRenameSession, onArchiveSession, onDeleteSession }: ChatHeaderProps) {
+export function ChatHeader({ coworker, conversation, running, onBack, onOpenDetails, threads, onRenameSession, onArchiveSession, onDeleteSession, onCall }: ChatHeaderProps) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets({ clearWindowControls: true })
     const t = useTranslations('mobileChat.header')
     const { width: paneWidth } = usePaneSize()
-    const pillWidth = Math.min(PILL_MAX_WIDTH, paneWidth - pane.left - pane.right - 2 * (spacing.lg + GLASS_BUTTON_SIZE + spacing.sm))
+    const pillWidth = Math.min(PILL_MAX_WIDTH, paneWidth - pane.left - pane.right - 2 * (spacing.lg + GLASS_BUTTON_SIZE + spacing.sm) - (onCall ? GLASS_BUTTON_SIZE + spacing.sm : 0))
     const general = conversation.kind === 'general'
     const title = general ? t('general') : (conversation.title ?? t('newThread'))
     const loading = conversation.kind === 'thread' && conversation.loading
@@ -111,6 +112,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
                         </View>
                     )}
                 </View>
+                {onCall && <GlassButton symbol="phone" label="Call" onPress={onCall} />}
                 {general && threads ? (
                     <ThreadsButton waiting={threads.waiting} onOpen={threads.onOpen} />
                 ) : hasMenu ? (

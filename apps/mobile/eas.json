@@ -22,6 +22,12 @@
         "buildType": "apk"
       }
     },
+    "development-device": {
+      "extends": "development",
+      "ios": {
+        "simulator": false
+      }
+    },
     "simulator-lab": {
       "extends": "development",
       "environment": "preview"
