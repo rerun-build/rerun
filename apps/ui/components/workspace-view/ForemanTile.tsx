@@ -8,6 +8,7 @@ import { useForemanAsAgent } from '@/components/foreman/ForemanCard'
 import type { CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
+import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { fetchLiveSessions } from '@/lib/board/live-sessions'
 import { computeAgentStatus, type AgentStatus } from '@/lib/board/types'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
@@ -15,7 +16,6 @@ import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
 import { foremanOrbState, useForemanStore } from '@/stores/foreman.store'
 import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSimpleDetailsStore } from '@/stores/simple-details.store'
-import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -100,7 +100,7 @@ function VisibleForemanTile({ paused }: { paused: boolean }) {
     const viewerId = useSession().user?.id ?? null
     const rowId = useForemanRowId()
     const preview = useCoworkerPreviewsStore(s => (rowId ? s.byAgent[rowId] : undefined))
-    const unseenRuns = useUnseenRunsStore(s => s.runs)
+    const unseenRuns = useCountedUnseenRuns(rowId)
     const unseenCount = rowId ? (unseenCountsByAgent(unseenRuns).get(rowId) ?? 0) : 0
     const threads = useForemanThreadsStatus(rowId)
     const status: AgentStatus = activity !== 'idle' ? 'working' : threads

@@ -24,7 +24,8 @@ import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { ensureForemanAgentRow } from './agent-row'
-import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
+import { readMembersNotificationPrefs, readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
+import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 
 // A conversation with the Chief of Staff is a `sessions` row of its agent row, owned by the member who
 // holds it: the transcript stays on the engine, the row says whose it is and where to read it.
@@ -153,7 +154,8 @@ export function foremanConversationOf(row: ListedRow): Conversation {
 }
 
 // General and its threads, the latest first.
-// `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen.
+// `unseen`, as on a coworker's: a run finished in it since the caller last had it on screen. Under « Only
+// when I am needed » none, unless the Chief of Staff is set to « All activity », as on the web's tile.
 // The archived ones are left out: the web reads them apart, the app never shows them.
 // With `limit`, a page of the threads updated at or before `before`, General on the first one; without
 // it, as many as a build before paging reads.
@@ -161,8 +163,13 @@ export async function listForemanConversations(ctx: WorkspaceContext, { before, 
     const owner = { ...(await ownedBy(ctx)), archived_at: { isNull: true } as const }
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
-    const [rows, unseen] = await Promise.all([limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown), asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id })])
-    const unseenIds = unseen.error ? null : new Set((unseen.data ?? []).filter(run => run.agent_id === owner.agent_id).map(run => run.session_id))
+    const [rows, unseen, prefs] = await Promise.all([
+        limit === undefined ? listedRows(owner) : pageOfRows(owner, before, limit, shown),
+        asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
+        readNotificationPrefs(ctx.userId, ctx.workspace.id).catch(() => null),
+    ])
+    const counted = prefs && inboxShowsFinishedRuns(prefs, FOREMAN_AGENT_ID) ? (unseen.data ?? []) : []
+    const unseenIds = unseen.error || !prefs ? null : new Set(counted.filter(run => run.agent_id === owner.agent_id).map(run => run.session_id))
     return rows.map(row => ({ ...foremanConversationOf(row), ...(unseenIds && { unseen: unseenIds.has(row.id) }) }))
 }
 

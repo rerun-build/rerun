@@ -17,6 +17,7 @@ import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { CoworkerTile } from '@/components/workspace-view/CoworkerTile'
 import { ForemanTile } from '@/components/workspace-view/ForemanTile'
+import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import type { IsoAgent } from '@/lib/board/types'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
@@ -28,7 +29,6 @@ import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore, type CoworkerPreview } from '@/stores/coworker-previews.store'
-import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
 type Listed = { agent: IsoAgent; id: string; spaceId: string; latest: CoworkerPreview | null }
@@ -48,7 +48,7 @@ export function SimplePhoneHome() {
     const spaces = useBoardStore(s => s.spaces)
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
     const previews = useCoworkerPreviewsStore(s => s.byAgent)
-    const unseenRuns = useUnseenRunsStore(s => s.runs)
+    const unseenRuns = useCountedUnseenRuns()
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
     const covered = useBoardCoverStore(s => s.covers > 0)
     const { needsMachineReason } = useWorkspaceAccess()

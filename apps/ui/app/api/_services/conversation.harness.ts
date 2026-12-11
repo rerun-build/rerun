@@ -12,6 +12,10 @@ vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/i18n/recipient-locale', () => ({ recipientLocale: vi.fn(async () => 'en') }))
 vi.mock('@/supabase/server', () => ({ createClient: vi.fn() }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: vi.fn(async () => 'cos-1') }))
+vi.mock('@/app/api/_services/notification-prefs.service', async () => {
+    const { DEFAULT_NOTIFICATION_PREFS } = await import('@/lib/notifications/prefs')
+    return { readNotificationPrefs: vi.fn(async () => DEFAULT_NOTIFICATION_PREFS) }
+})
 vi.mock('@/app/api/_auth/access', async importOriginal => {
     const actual = await importOriginal<typeof import('@/app/api/_auth/access')>()
     return { ...actual, assertAgentAccess: vi.fn(), assertSessionInWorkspace: vi.fn(), visibleSpaceIds: vi.fn(actual.visibleSpaceIds) }

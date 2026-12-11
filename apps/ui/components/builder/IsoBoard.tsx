@@ -33,7 +33,7 @@ import { boxContainerFor, boxTileFor, emptyBoardOffersBox, placementNeedsBoxFirs
 import { flushCamera, readCamera, writeCamera } from '@/lib/camera-storage'
 import { attentionCountByAgent } from '@/lib/board/attention'
 import { useNextRuns } from '@/hooks/useNextRuns'
-import { useUnseenGroups } from '@/hooks/useUnseenGroups'
+import { useCountedUnseenGroups } from '@/hooks/useUnseenGroups'
 import { wasOpenedHere } from '@/hooks/useSessionTabs'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { containerFromSpace, linksFromSessions, tileFromAgent } from '@/lib/board/iso-adapter'
@@ -225,7 +225,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
         const foreman = useForemanStore.getState()
         if (foreman.open) foreman.close()
     }, [belowMd, guidedByForeman])
-    const unseenGroups = useUnseenGroups()
+    const unseenGroups = useCountedUnseenGroups()
     // A coworker opened in this browser before comes back on the conversation left on screen, its
     // results still counted on its badge. Only the first time does it open on the newest result:
     // opening it is what marks it read, and the runs of the same scheduled task go with it.

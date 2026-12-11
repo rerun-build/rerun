@@ -7,10 +7,12 @@ import { EMPTY_SESSION_SNAPSHOT, type SessionSnapshot, type TranscriptPage, type
 import { openSkillProposal, PEEK_STATUSES, pendingRequestPeek, type PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { recordTranscriptEnd } from '@/app/api/_services/session-preview.service'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
+import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { getBrand } from '@/lib/brand/server'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
+import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
 import { sanitizeIlike } from '@/lib/search/ilike'
 import { cancelRun, deleteSession as deleteEngineSession, deleteSessionMessage, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived as setEngineSessionArchived, supportsMessageEdit, supportsSessionArchive } from '@/lib/engine/client'
 import { ApiError } from '@/lib/api-error'
@@ -29,7 +31,8 @@ import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { copyToShippedForemanRow } from '@/lib/foreman/conversation'
 
 // The app's list of a coworker's conversations: the history, plus what the inbox knows of each one,
-// whether a run finished since the caller last opened it, and what a waiting one asks.
+// whether a run finished since the caller last opened it, and what a waiting one asks. Under « Only
+// when I am needed » a finished run is not news, as on the web's tiles: none reads unseen.
 // A page of them with `limit` (`before` the oldest `updatedAt` the app holds), all of them without, as
 // the builds before paging read it.
 export async function listAgentConversations(ctx: WorkspaceContext, agentId: string, { before, limit, with: shown }: ConversationListPage = {}): Promise<Conversation[]> {
@@ -41,12 +44,14 @@ export async function listAgentConversations(ctx: WorkspaceContext, agentId: str
 
     // `unseen_runs` answers for `auth.uid()`: it runs as the caller, not through the service role.
     const asCaller = await createClient()
-    const [unseen, notifications, tErrors] = await Promise.all([
+    const [unseen, prefs, notifications, tErrors] = await Promise.all([
         asCaller.rpc('unseen_runs', { p_workspace_id: ctx.workspace.id }),
+        readNotificationPrefs(ctx.userId, ctx.workspace.id).catch(() => null),
         filter ? selectMany(ctx.supabase, 'notifications', ATTENTION_NOTIFICATION_COLUMNS, filter, { column: 'created_at', ascending: false }) : { data: [], error: null },
         Promise.all([recipientLocale(ctx.supabase, ctx.userId, ctx.workspace.id), getBrand()]).then(([locale, brand]) => translatorFor(locale, 'chatErrors', brand.name)),
     ])
-    const unseenIds = unseen.error ? null : new Set((unseen.data ?? []).filter(run => run.agent_id === agentId).map(run => run.session_id))
+    const counted = prefs && inboxShowsFinishedRuns(prefs, agentId) ? (unseen.data ?? []) : []
+    const unseenIds = unseen.error || !prefs ? null : new Set(counted.filter(run => run.agent_id === agentId).map(run => run.session_id))
     const details = notifications.error ? {} : attentionDetailsOf(waiting, notifications.data ?? [], ctx.userId, tErrors)
 
     return entries.map(entry => ({

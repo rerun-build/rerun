@@ -25,6 +25,7 @@ import { ForemanTile } from '@/components/workspace-view/ForemanTile'
 import { SidebarBoxList } from '@/components/workspace-view/SidebarBoxList'
 import type { BoxDialogKind } from '@/components/workspace-view/SidebarBoxSection'
 import { useBoxViewer } from '@/hooks/useBoxAccess'
+import { useCountedUnseenRuns } from '@/hooks/useUnseenGroups'
 import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readProfile } from '@/lib/auth/user-profile'
@@ -37,7 +38,6 @@ import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
 import { useControlCenterStore } from '@/stores/control-center.store'
 import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
-import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 
@@ -61,7 +61,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
     const previews = useCoworkerPreviewsStore(s => s.byAgent)
     const previewsLoaded = useCoworkerPreviewsStore(s => s.loaded)
-    const unseenRuns = useUnseenRunsStore(s => s.runs)
+    const unseenRuns = useCountedUnseenRuns()
     const openControlCenter = useControlCenterStore(s => s.openControlCenter)
     const openNewAgent = useBuilderDialogsStore(s => s.openNewAgent)
     const openLibrary = useBuilderDialogsStore(s => s.openLibrary)
