@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { MAX_OPEN_CHATS, type ChangeOpenChats, type DeviceKind, type OpenChats } from '@rerun/contracts'
+import { applyMoves, MAX_OPEN_CHATS, type ChangeOpenChats, type DeviceKind, type OpenChatChange, type OpenChats } from '@rerun/contracts'
 
 import { assertAgentAccess, type AccessedAgent, type Actor } from '@/app/api/_auth/access'
 import { ownerFilterOf } from '@/app/api/_services/session-history.service'
@@ -11,6 +11,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 type OpenChatInsert = Database['public']['Tables']['open_chats']['Insert']
 type OpenChatStateInsert = Database['public']['Tables']['open_chat_states']['Insert']
 type Caller = { userId: string; agent: AccessedAgent; actor: Actor }
+type OpenRow = { session_id: string; opened_at: string; position: number }
 
 const NOTHING_OPEN: OpenChats = { chats: [], last: null }
 
@@ -30,8 +31,9 @@ async function readableThreads({ agent, actor }: Caller, sessionIds: string[]): 
     return new Map((data ?? []).map(row => [row.id, row.title]))
 }
 
-async function openRows({ userId, agent }: Caller): Promise<{ session_id: string; opened_at: string }[]> {
-    const { data, error } = await selectMany(createServiceRoleClient(), 'open_chats', ['session_id', 'opened_at'] as const, { user_id: userId, agent_id: agent.id }, { column: 'opened_at', ascending: true })
+// In the order of the tabs.
+async function openRows({ userId, agent }: Caller): Promise<OpenRow[]> {
+    const { data, error } = await selectMany(createServiceRoleClient(), 'open_chats', ['session_id', 'opened_at', 'position'] as const, { user_id: userId, agent_id: agent.id }, { column: 'position', ascending: true })
     if (error) throw error
     return data ?? []
 }
@@ -44,19 +46,19 @@ async function lastPicked({ userId, agent }: Caller) {
 
 async function readFor(caller: Caller): Promise<OpenChats> {
     const [rows, last] = await Promise.all([openRows(caller), lastPicked(caller)])
-    const ids = rows.map(row => row.session_id)
-    const readable = await readableThreads(caller, ids)
-    const chats = ids.filter(id => readable.has(id)).map(id => ({ id, title: readable.get(id) ?? null }))
+    const readable = await readableThreads(caller, rows.map(row => row.session_id))
+    const chats = rows.filter(row => readable.has(row.session_id)).map(row => ({ id: row.session_id, title: readable.get(row.session_id) ?? null, openedAt: row.opened_at }))
     const activeId = chats.some(chat => chat.id === last?.active_session_id) ? (last?.active_session_id ?? null) : null
     return { chats, last: last ? { activeId, deviceId: last.device_id, deviceKind: last.device_kind as DeviceKind, changedAt: last.changed_at } : null }
 }
 
-// Each a moment after the one before it, and after those already open: their order is the tabs'.
+// Each a moment after the one before it, and after those already open, at the end of the tabs.
 async function open(caller: Caller, sessionIds: string[]): Promise<void> {
     if (sessionIds.length === 0) return
-    const latest = (await openRows(caller)).at(-1)
-    const from = Math.max(Date.now(), latest ? Date.parse(latest.opened_at) + 1 : 0)
-    const rows = sessionIds.map((sessionId, index): OpenChatInsert => ({ user_id: caller.userId, agent_id: caller.agent.id, session_id: sessionId, opened_at: new Date(from + index).toISOString() }))
+    const held = await openRows(caller)
+    const from = Math.max(Date.now(), ...held.map(row => Date.parse(row.opened_at) + 1))
+    const last = Math.max(Date.now(), ...held.map(row => row.position + 1))
+    const rows = sessionIds.map((sessionId, index): OpenChatInsert => ({ user_id: caller.userId, agent_id: caller.agent.id, session_id: sessionId, opened_at: new Date(from + index).toISOString(), position: last + index }))
     const { error } = await createServiceRoleClient().from('open_chats').upsert<OpenChatInsert>(rows, { onConflict: 'user_id,session_id', ignoreDuplicates: true })
     if (error) throw error
 }
@@ -67,11 +69,38 @@ async function close({ userId, agent }: Caller, sessionIds: string[]): Promise<v
     if (error) throw error
 }
 
-// The oldest go past the ceiling, never the one picked last.
+// The oldest go past the ceiling, wherever their tab stands, never the one picked last.
 async function closeOldest(caller: Caller, activeId: string | null): Promise<void> {
-    const ids = (await openRows(caller)).map(row => row.session_id)
+    const ids = (await openRows(caller)).toSorted((a, b) => Date.parse(a.opened_at) - Date.parse(b.opened_at)).map(row => row.session_id)
     const surplus = ids.length - MAX_OPEN_CHATS
     if (surplus > 0) await close(caller, ids.filter(id => id !== activeId).slice(0, surplus))
+}
+
+// The order the changes leave, made one after the other: a thread moved after one closed next keeps its place.
+function orderAfter(start: string[], changes: OpenChatChange[], readable: Map<string, string | null>): string[] {
+    let order = start
+    for (const change of changes) {
+        if (change.type === 'move') order = applyMoves(order, [change])
+        else if (change.type === 'close') order = order.filter(id => id !== change.sessionId)
+        else if (change.sessionId !== null && readable.has(change.sessionId) && !order.includes(change.sessionId)) order = [...order, change.sessionId]
+    }
+    return order
+}
+
+// The threads take the places `wanted` gives them among the positions they already hold; one it does
+// not name (merged meanwhile) stays after them.
+async function place(caller: Caller, wanted: string[]): Promise<void> {
+    const rows = await openRows(caller)
+    const byId = new Map(rows.map(row => [row.session_id, row]))
+    const order = [...wanted.filter(id => byId.has(id)), ...rows.map(row => row.session_id).filter(id => !wanted.includes(id))]
+    const moved = order.flatMap((sessionId, index): OpenChatInsert[] => {
+        const row = byId.get(sessionId)!
+        const position = rows[index].position
+        return row.position === position ? [] : [{ user_id: caller.userId, agent_id: caller.agent.id, session_id: sessionId, opened_at: row.opened_at, position }]
+    })
+    if (moved.length === 0) return
+    const { error } = await createServiceRoleClient().from('open_chats').upsert<OpenChatInsert>(moved, { onConflict: 'user_id,session_id' })
+    if (error) throw error
 }
 
 export async function readOpenChats(agentId: string, actor?: Actor): Promise<OpenChats> {
@@ -84,18 +113,20 @@ export async function changeOpenChats(agentId: string, { device, changes, merge 
     if (!caller) return NOTHING_OPEN
 
     const readable = await readableThreads(caller, [...new Set([...merge, ...changes.flatMap(change => change.sessionId ?? [])])])
+    const wanted = changes.some(change => change.type === 'move') ? orderAfter((await openRows(caller)).map(row => row.session_id), changes, readable) : null
     const opened = new Set<string>()
     const closed = new Set<string>()
     let picked: string | null | undefined
-    for (const { type, sessionId } of changes) {
-        if (type === 'close') {
-            opened.delete(sessionId)
-            closed.add(sessionId)
-        } else if (sessionId === null || readable.has(sessionId)) {
-            picked = sessionId
-            if (sessionId === null) continue
-            closed.delete(sessionId)
-            opened.add(sessionId)
+    for (const change of changes) {
+        if (change.type === 'move') continue
+        if (change.type === 'close') {
+            opened.delete(change.sessionId)
+            closed.add(change.sessionId)
+        } else if (change.sessionId === null || readable.has(change.sessionId)) {
+            picked = change.sessionId
+            if (picked === null) continue
+            closed.delete(picked)
+            opened.add(picked)
         }
     }
 
@@ -113,5 +144,6 @@ export async function changeOpenChats(agentId: string, { device, changes, merge 
         if (error) throw error
     }
     if (opened.size > 0) await closeOldest(caller, picked ?? null)
+    if (wanted) await place(caller, wanted)
     return readFor(caller)
 }

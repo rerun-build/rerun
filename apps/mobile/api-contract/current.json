@@ -4370,6 +4370,9 @@
                                                     "id": {
                                                         "type": "string"
                                                     },
+                                                    "openedAt": {
+                                                        "type": "string"
+                                                    },
                                                     "title": {
                                                         "nullable": true,
                                                         "type": "string"
@@ -4496,6 +4499,33 @@
                                                         "sessionId"
                                                     ],
                                                     "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "afterId": {
+                                                            "format": "uuid",
+                                                            "nullable": true,
+                                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                                            "type": "string"
+                                                        },
+                                                        "sessionId": {
+                                                            "format": "uuid",
+                                                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})$",
+                                                            "type": "string"
+                                                        },
+                                                        "type": {
+                                                            "enum": [
+                                                                "move"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "type",
+                                                        "sessionId",
+                                                        "afterId"
+                                                    ],
+                                                    "type": "object"
                                                 }
                                             ]
                                         },
@@ -4552,6 +4582,9 @@
                                             "items": {
                                                 "properties": {
                                                     "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "openedAt": {
                                                         "type": "string"
                                                     },
                                                     "title": {

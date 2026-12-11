@@ -2128,18 +2128,21 @@ export type Database = {
         Row: {
           agent_id: string
           opened_at: string
+          position: number
           session_id: string
           user_id: string
         }
         Insert: {
           agent_id: string
           opened_at?: string
+          position?: number
           session_id: string
           user_id: string
         }
         Update: {
           agent_id?: string
           opened_at?: string
+          position?: number
           session_id?: string
           user_id?: string
         }

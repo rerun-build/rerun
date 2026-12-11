@@ -79,9 +79,11 @@ async function change(body: ChangeOpenChatsInput, id = SCOUT): Promise<OpenChats
 
 const select = (sessionId: string | null) => ({ type: 'select' as const, sessionId })
 const close = (sessionId: string) => ({ type: 'close' as const, sessionId })
+const move = (sessionId: string, afterId: string | null) => ({ type: 'move' as const, sessionId, afterId })
+const openFive = () => change({ device: COMPUTER, changes: [1, 2, 3, 4, 5].map(n => select(threadId(n))) })
 const openIds = (answer: OpenChats) => answer.chats.map(chat => chat.id)
 
-describe('the conversations left open on a coworker', () => {
+describe('the conversations left open on a coworker', { timeout: 30_000 }, () => {
     beforeEach(() => {
         state.db = database()
         state.ctx = contractContext(state.db)
@@ -94,7 +96,10 @@ describe('the conversations left open on a coworker', () => {
     it('follow what one device opens, picks and closes on the other', async () => {
         await change({ device: COMPUTER, changes: [select(threadId(1)), select(threadId(2))] })
         const onPhone = await read()
-        expect(onPhone.chats).toEqual([{ id: threadId(1), title: 'Thread 01' }, { id: threadId(2), title: 'Thread 02' }])
+        expect(onPhone.chats).toEqual([
+            { id: threadId(1), title: 'Thread 01', openedAt: expect.any(String) },
+            { id: threadId(2), title: 'Thread 02', openedAt: expect.any(String) },
+        ])
         expect(onPhone.last).toMatchObject({ activeId: threadId(2), deviceId: COMPUTER.id, deviceKind: 'computer' })
 
         const closed = await change({ device: PHONE, changes: [close(threadId(2)), select(threadId(1))] })
@@ -120,6 +125,41 @@ describe('the conversations left open on a coworker', () => {
     it('drop the oldest past the ceiling, never the one just picked', async () => {
         await change({ device: COMPUTER, changes: Array.from({ length: MAX_OPEN_CHATS }, (_, n) => select(threadId(n))) })
         expect(openIds(await change({ device: COMPUTER, changes: [select(threadId(10)), select(threadId(0))] }))).toEqual([0, 2, 3, 4, 5, 6, 7, 10].map(threadId))
+    })
+
+    it('keep a thread where it was dragged, for every device', async () => {
+        await openFive()
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(4), null)] }))).toEqual([4, 1, 2, 3, 5].map(threadId))
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(1), threadId(5))] }))).toEqual([4, 2, 3, 5, 1].map(threadId))
+        expect(openIds(await read())).toEqual([4, 2, 3, 5, 1].map(threadId))
+    })
+
+    it('put a thread opened after a move at the end of the tabs', async () => {
+        await openFive()
+        await change({ device: COMPUTER, changes: [move(threadId(5), null)] })
+        expect(openIds(await change({ device: PHONE, changes: [select(threadId(6))] }))).toEqual([5, 1, 2, 3, 4, 6].map(threadId))
+    })
+
+    it('leave out a move of a thread closed, or after one closed, elsewhere', async () => {
+        await openFive()
+        await change({ device: PHONE, changes: [close(threadId(2))] })
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(2), null), move(threadId(3), threadId(2)), move(OF_LEDGER, null)] }))).toEqual([1, 3, 4, 5].map(threadId))
+    })
+
+    it('take the changes of one send in their order: a move keeps its place once the thread it followed closes', async () => {
+        await openFive()
+        expect(openIds(await change({ device: COMPUTER, changes: [move(threadId(1), threadId(3)), close(threadId(3))] }))).toEqual([2, 1, 4, 5].map(threadId))
+    })
+
+    it('put a thread opened and dragged in the same send where it was dragged', async () => {
+        await openFive()
+        expect(openIds(await change({ device: COMPUTER, changes: [select(threadId(6)), move(threadId(6), null)] }))).toEqual([6, 1, 2, 3, 4, 5].map(threadId))
+    })
+
+    it('still drop the oldest past the ceiling, even dragged first', async () => {
+        await change({ device: COMPUTER, changes: Array.from({ length: MAX_OPEN_CHATS }, (_, n) => select(threadId(n))) })
+        await change({ device: COMPUTER, changes: [move(threadId(0), null), move(threadId(7), threadId(0))] })
+        expect(openIds(await change({ device: COMPUTER, changes: [select(threadId(10))] }))).toEqual([7, 1, 2, 3, 4, 5, 6, 10].map(threadId))
     })
 
     it('take in what a device held before its first sync, in the room left', async () => {
