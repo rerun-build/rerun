@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "Der Nutzer bevorzugt knappe Antworten.",
             "kindPlaceholder": "art (z. B. vorliebe)",
             "tagsPlaceholder": "tags, komma,getrennt",
-            "save": "Erinnerung speichern"
+            "save": "Erinnerung speichern",
+            "tooLong": "{count, number} / {max, number} Zeichen. Teile diesen Text in mehrere Erinnerungen auf."
         },
         "empty": {
             "noMatches": "Keine Treffer",

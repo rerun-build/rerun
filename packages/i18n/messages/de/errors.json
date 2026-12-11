@@ -267,6 +267,7 @@
     "updateSkillFailed": "Skill konnte nicht aktualisiert werden",
     "deleteSkillFailed": "Skill konnte nicht gelöscht werden",
     "createMemoryFailed": "Erinnerung konnte nicht erstellt werden",
+    "memoryTooLong": "Eine Erinnerung hat höchstens {max, number} Zeichen. Teile diesen Text in mehrere Erinnerungen auf.",
     "deleteMemoryFailed": "Erinnerung konnte nicht gelöscht werden",
     "clearMemoriesFailed": "Erinnerungen konnten nicht gelöscht werden",
     "createScheduleFailed": "Zeitplan konnte nicht erstellt werden",

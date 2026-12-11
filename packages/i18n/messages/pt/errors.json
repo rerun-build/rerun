@@ -267,6 +267,7 @@
     "updateSkillFailed": "Falha ao atualizar a skill",
     "deleteSkillFailed": "Falha ao excluir a skill",
     "createMemoryFailed": "Falha ao criar a memória",
+    "memoryTooLong": "Uma memória tem no máximo {max, number} caracteres. Divida este texto em várias memórias.",
     "deleteMemoryFailed": "Falha ao excluir a memória",
     "clearMemoriesFailed": "Falha ao limpar as memórias",
     "createScheduleFailed": "Falha ao criar o agendamento",

@@ -25,6 +25,7 @@
         "agentPanelMemories.dormant": "Badge on a memory the coworker no longer recalls by itself.",
         "agentPanelMemories.form.kindPlaceholder": "Free-text category of a memory; keep the lowercase look.",
         "agentPanelMemories.form.tagsPlaceholder": "Tags field: comma-separated values.",
+        "agentPanelMemories.form.tooLong": "Under the text of a new memory once it is over the limit. {count} is its length, {max} the most a memory holds, both in characters.",
         "agentPanelMemories.recalled": "{query} is what the user searched for.",
         "agentPanelMonitoring.ranges.24h.short": "Short label of a time-range button (24 hours).",
         "agentPanelScheduled.editor.testRun": "Button: run the scheduled task once now, to test it.",
@@ -1340,7 +1341,8 @@
             "contentPlaceholder": "The user prefers concise answers.",
             "kindPlaceholder": "kind (e.g. preference)",
             "tagsPlaceholder": "tags, comma,sep",
-            "save": "Save memory"
+            "save": "Save memory",
+            "tooLong": "{count, number} / {max, number} characters. Split this text into several memories."
         },
         "empty": {
             "noMatches": "No matches",

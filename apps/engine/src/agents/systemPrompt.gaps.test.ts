@@ -487,6 +487,17 @@ describe('recallContext', () => {
         expect(await recallContext(agentWith({ tools: { memory: true } }), 'who do I work for', history)).toBe('<relevant_memories>\n- (fact) Works for Acme\n</relevant_memories>')
     })
 
+    // A memory written before the cap, 5 MB pasted in the Knowledge panel, made the prompt go past what
+    // the provider takes on every turn that recalled it (RER-980).
+    it('clips a memory longer than the cap', async () => {
+        const { MAX_MEMORY_CHARS } = await import('@rerun/contracts')
+        sources.memories = [{ id: 'm1', content: `${'a'.repeat(MAX_MEMORY_CHARS)}${'b'.repeat(5_000_000)}`, kind: 'note', tags: [], createdAt: '', strength: 1 }]
+
+        const context = await recallContext(agentWith({ tools: { memory: true } }), 'the knowledge base')
+
+        expect(context).toBe(`<relevant_memories>\n- (note) ${'a'.repeat(MAX_MEMORY_CHARS)}… [5000000 more characters not shown]\n</relevant_memories>`)
+    })
+
     it('adds nothing when the recall fails', async () => {
         sources.recallFails = true
         expect(await recallContext(agentWith({ tools: { memory: true } }), 'hello')).toBe('')

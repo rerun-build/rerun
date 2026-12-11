@@ -267,6 +267,7 @@
     "updateSkillFailed": "Impossible de mettre à jour le skill",
     "deleteSkillFailed": "Impossible de supprimer le skill",
     "createMemoryFailed": "Impossible de créer le souvenir",
+    "memoryTooLong": "Un souvenir fait au plus {max, number} caractères. Découpez ce texte en plusieurs souvenirs.",
     "deleteMemoryFailed": "Impossible de supprimer le souvenir",
     "clearMemoriesFailed": "Impossible d'effacer les souvenirs",
     "createScheduleFailed": "Impossible de créer la routine",

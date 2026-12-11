@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "ユーザーは簡潔な回答を好む。",
             "kindPlaceholder": "種類（例：preference）",
             "tagsPlaceholder": "タグ（カンマ区切り）",
-            "save": "メモリを保存"
+            "save": "メモリを保存",
+            "tooLong": "{count, number} / {max, number}文字。このテキストを複数のメモリに分けてください。"
         },
         "empty": {
             "noMatches": "一致するものはありません",

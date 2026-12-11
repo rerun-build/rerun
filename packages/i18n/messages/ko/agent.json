@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "사용자는 간결한 답변을 선호해요.",
             "kindPlaceholder": "종류 (예: 선호)",
             "tagsPlaceholder": "태그, 쉼표로,구분",
-            "save": "기억 저장"
+            "save": "기억 저장",
+            "tooLong": "{count, number} / {max, number}자. 이 텍스트를 여러 기억으로 나눠 주세요."
         },
         "empty": {
             "noMatches": "일치하는 항목 없음",

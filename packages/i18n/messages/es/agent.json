@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "El usuario prefiere respuestas concisas.",
             "kindPlaceholder": "tipo (p. ej. preferencia)",
             "tagsPlaceholder": "etiquetas, separadas,por comas",
-            "save": "Guardar recuerdo"
+            "save": "Guardar recuerdo",
+            "tooLong": "{count, number} / {max, number} caracteres. Divide este texto en varios recuerdos."
         },
         "empty": {
             "noMatches": "Sin resultados",

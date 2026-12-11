@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "De gebruiker wil beknopte antwoorden.",
             "kindPlaceholder": "soort (bijv. voorkeur)",
             "tagsPlaceholder": "tags, komma,gescheiden",
-            "save": "Herinnering opslaan"
+            "save": "Herinnering opslaan",
+            "tooLong": "{count, number} / {max, number} tekens. Verdeel deze tekst over meerdere herinneringen."
         },
         "empty": {
             "noMatches": "Geen resultaten",

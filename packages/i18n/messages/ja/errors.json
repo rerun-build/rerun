@@ -267,6 +267,7 @@
     "updateSkillFailed": "スキルを更新できませんでした",
     "deleteSkillFailed": "スキルを削除できませんでした",
     "createMemoryFailed": "メモリを作成できませんでした",
+    "memoryTooLong": "メモリは1件あたり最大{max, number}文字です。このテキストを複数のメモリに分けてください。",
     "deleteMemoryFailed": "メモリを削除できませんでした",
     "clearMemoriesFailed": "メモリをクリアできませんでした",
     "createScheduleFailed": "スケジュールを作成できませんでした",

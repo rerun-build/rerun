@@ -267,6 +267,7 @@
     "updateSkillFailed": "無法更新技能",
     "deleteSkillFailed": "無法刪除技能",
     "createMemoryFailed": "無法建立記憶",
+    "memoryTooLong": "一則記憶最多 {max, number} 個字元。請將這段文字拆成多則記憶。",
     "deleteMemoryFailed": "無法刪除記憶",
     "clearMemoriesFailed": "無法清除記憶",
     "createScheduleFailed": "無法建立排程",

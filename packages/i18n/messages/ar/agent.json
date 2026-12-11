@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "يفضّل المستخدم الإجابات الموجزة.",
             "kindPlaceholder": "النوع (مثل تفضيل)",
             "tagsPlaceholder": "وسوم، مفصولة،بفواصل",
-            "save": "حفظ الذكرى"
+            "save": "حفظ الذكرى",
+            "tooLong": "{count, number} / {max, number} حرف. قسّم هذا النص إلى عدة ذكريات."
         },
         "empty": {
             "noMatches": "لا تطابقات",

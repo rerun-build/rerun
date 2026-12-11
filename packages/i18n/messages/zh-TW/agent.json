@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "使用者偏好簡潔的回答。",
             "kindPlaceholder": "類型（例如 preference）",
             "tagsPlaceholder": "標籤，以逗號,分隔",
-            "save": "儲存記憶"
+            "save": "儲存記憶",
+            "tooLong": "{count, number} / {max, number} 個字元。請將這段文字拆成多則記憶。"
         },
         "empty": {
             "noMatches": "沒有符合的項目",

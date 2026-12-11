@@ -267,6 +267,7 @@
     "updateSkillFailed": "No se pudo actualizar el skill",
     "deleteSkillFailed": "No se pudo eliminar el skill",
     "createMemoryFailed": "No se pudo crear el recuerdo",
+    "memoryTooLong": "Un recuerdo tiene como máximo {max, number} caracteres. Divide este texto en varios recuerdos.",
     "deleteMemoryFailed": "No se pudo eliminar el recuerdo",
     "clearMemoriesFailed": "No se pudieron borrar los recuerdos",
     "createScheduleFailed": "No se pudo crear la rutina",

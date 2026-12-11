@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "Utilizatorul preferă răspunsuri concise.",
             "kindPlaceholder": "tip (de ex. preferință)",
             "tagsPlaceholder": "etichete, separate,prin virgulă",
-            "save": "Salvați amintirea"
+            "save": "Salvați amintirea",
+            "tooLong": "{count, number} / {max, number} de caractere. Împărțiți acest text în mai multe amintiri."
         },
         "empty": {
             "noMatches": "Niciun rezultat",

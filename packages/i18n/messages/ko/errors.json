@@ -267,6 +267,7 @@
     "updateSkillFailed": "스킬을 업데이트하지 못했어요",
     "deleteSkillFailed": "스킬을 삭제하지 못했어요",
     "createMemoryFailed": "기억을 만들지 못했어요",
+    "memoryTooLong": "기억 하나는 최대 {max, number}자예요. 이 텍스트를 여러 기억으로 나눠 주세요.",
     "deleteMemoryFailed": "기억을 삭제하지 못했어요",
     "clearMemoriesFailed": "기억을 지우지 못했어요",
     "createScheduleFailed": "일정을 만들지 못했어요",

@@ -505,8 +505,8 @@ createdAt: '2026-06-02T14:27:54.214Z'
 The user prefers concise answers in English.
 ```
 
-- **Write** (`memory_write` or `POST /agents/:id/memories`): write the `.md` file, embed the text, and upsert a row into the `memories` table (vector + FTS), keeping the file path.
-- **Recall** (`memory_recall` or `POST /agents/:id/memories/recall`): embed the query, compare it with the embedding of every memory (cosine, exact, no vector index), merge with an FTS5 keyword search, dedupe, and re-read the canonical text from the `.md` files.
+- **Write** (`memory_write` or `POST /agents/:id/memories`): write the `.md` file, embed the text, and upsert a row into the `memories` table (vector + FTS), keeping the file path. A memory holds 20,000 characters at most: a longer content is refused with a 400 (`MAX_MEMORY_CHARS` of `@rerun/contracts`).
+- **Recall** (`memory_recall` or `POST /agents/:id/memories/recall`): embed the query, compare it with the embedding of every memory (cosine, exact, no vector index), merge with an FTS5 keyword search, dedupe, and re-read the canonical text from the `.md` files. A memory saved before that cap is cut to its first 20,000 characters, with a note of how many are left out.
 - **Decay**: each memory has a strength that falls with time and rises when it is recalled. Below a threshold it is `dormant` and left out of recall unless asked for (`includeDormant`).
 - Relevant memories are also injected into the system prompt automatically at the start of each run.
 

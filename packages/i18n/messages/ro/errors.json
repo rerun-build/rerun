@@ -267,6 +267,7 @@
     "updateSkillFailed": "Skill-ul nu a putut fi actualizat",
     "deleteSkillFailed": "Skill-ul nu a putut fi șters",
     "createMemoryFailed": "Amintirea nu a putut fi creată",
+    "memoryTooLong": "O amintire are cel mult {max, number} de caractere. Împărțiți acest text în mai multe amintiri.",
     "deleteMemoryFailed": "Amintirea nu a putut fi ștearsă",
     "clearMemoriesFailed": "Amintirile nu au putut fi șterse",
     "createScheduleFailed": "Programarea nu a putut fi creată",

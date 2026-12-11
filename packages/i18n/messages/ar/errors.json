@@ -267,6 +267,7 @@
     "updateSkillFailed": "تعذّر تحديث المهارة",
     "deleteSkillFailed": "تعذّر حذف المهارة",
     "createMemoryFailed": "تعذّر إنشاء الذكرى",
+    "memoryTooLong": "لا تتجاوز الذكرى الواحدة {max, number} حرف. قسّم هذا النص إلى عدة ذكريات.",
     "deleteMemoryFailed": "تعذّر حذف الذكرى",
     "clearMemoriesFailed": "تعذّر مسح الذكريات",
     "createScheduleFailed": "تعذّر إنشاء الجدول",

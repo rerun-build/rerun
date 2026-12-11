@@ -267,6 +267,7 @@
     "updateSkillFailed": "无法更新技能",
     "deleteSkillFailed": "无法删除技能",
     "createMemoryFailed": "无法创建记忆",
+    "memoryTooLong": "一条记忆最多 {max, number} 个字符。请将这段文字拆分成多条记忆。",
     "deleteMemoryFailed": "无法删除记忆",
     "clearMemoriesFailed": "无法清除记忆",
     "createScheduleFailed": "无法创建计划",

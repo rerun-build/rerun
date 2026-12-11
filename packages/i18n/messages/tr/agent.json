@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "Kullanıcı kısa yanıtları tercih ediyor.",
             "kindPlaceholder": "tür (ör. tercih)",
             "tagsPlaceholder": "etiketler, virgülle",
-            "save": "Anıyı kaydet"
+            "save": "Anıyı kaydet",
+            "tooLong": "{count, number} / {max, number} karakter. Bu metni birkaç hafızaya bölün."
         },
         "empty": {
             "noMatches": "Eşleşme yok",

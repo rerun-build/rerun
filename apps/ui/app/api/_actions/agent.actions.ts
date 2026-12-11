@@ -84,7 +84,7 @@ import { saveSecretsToVault } from '@/app/api/_services/vault-install.service'
 import type { Actor } from '@/app/api/_auth/access'
 import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineSchedule, EngineTrigger, EngineSkill, EngineSkillFilePayload, EngineSkillSummary, EngineSkillWithSource, EngineToolCall, EngineToolFamily, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
 import type { CoworkerLook, ReasoningEffort, StatsQuery, UsageTimeRange } from '@rerun/contracts'
-import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, statsQuerySchema } from '@rerun/contracts'
+import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, statsQuerySchema } from '@rerun/contracts'
 import { engineSessionOf } from '@/lib/foreman/conversation'
 import { connectorMcpServerNames, connectorSkillOwners, connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
 import { agentVariableUsage, type AgentVariableItem } from '@/lib/services/agent-variables'
@@ -619,6 +619,7 @@ export async function listMemoriesAction(agentId: string): Promise<EngineMemory[
 export async function createMemoryAction(agentId: string, params: { content: string; kind?: string; tags?: string[] }): Promise<SuccessResult> {
     try {
         await requireCoworkerConfigContext('edit')
+        if (params.content.trim().length > MAX_MEMORY_CHARS) return { success: false, ...refusal('memoryTooLong', { max: MAX_MEMORY_CHARS }) }
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
         await engineCreateMemory(conn, engineAgentId, params)
         return { success: true }

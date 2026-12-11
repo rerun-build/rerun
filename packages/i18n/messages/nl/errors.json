@@ -267,6 +267,7 @@
     "updateSkillFailed": "Kan de skill niet bijwerken",
     "deleteSkillFailed": "Kan de skill niet verwijderen",
     "createMemoryFailed": "Kan de herinnering niet maken",
+    "memoryTooLong": "Een herinnering bevat maximaal {max, number} tekens. Verdeel deze tekst over meerdere herinneringen.",
     "deleteMemoryFailed": "Kan de herinnering niet verwijderen",
     "clearMemoriesFailed": "Kan de herinneringen niet wissen",
     "createScheduleFailed": "Kan de planning niet maken",

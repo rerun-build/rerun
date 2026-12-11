@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "用户喜欢简洁的回答。",
             "kindPlaceholder": "类型（例如 preference）",
             "tagsPlaceholder": "标签，用逗号分隔",
-            "save": "保存记忆"
+            "save": "保存记忆",
+            "tooLong": "{count, number} / {max, number} 个字符。请将这段文字拆分成多条记忆。"
         },
         "empty": {
             "noMatches": "没有匹配项",

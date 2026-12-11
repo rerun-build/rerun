@@ -267,6 +267,7 @@
     "updateSkillFailed": "Không thể cập nhật skill",
     "deleteSkillFailed": "Không thể xóa skill",
     "createMemoryFailed": "Không thể tạo bộ nhớ",
+    "memoryTooLong": "Một bộ nhớ tối đa {max, number} ký tự. Hãy chia văn bản này thành nhiều bộ nhớ.",
     "deleteMemoryFailed": "Không thể xóa bộ nhớ",
     "clearMemoriesFailed": "Không thể xóa toàn bộ bộ nhớ",
     "createScheduleFailed": "Không thể tạo lịch",

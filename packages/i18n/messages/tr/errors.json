@@ -267,6 +267,7 @@
     "updateSkillFailed": "Skill güncellenemedi",
     "deleteSkillFailed": "Skill silinemedi",
     "createMemoryFailed": "Hafıza oluşturulamadı",
+    "memoryTooLong": "Bir hafıza en fazla {max, number} karakter olabilir. Bu metni birkaç hafızaya bölün.",
     "deleteMemoryFailed": "Hafıza silinemedi",
     "clearMemoriesFailed": "Hafızalar temizlenemedi",
     "createScheduleFailed": "Zamanlama oluşturulamadı",

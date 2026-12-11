@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "Người dùng thích câu trả lời ngắn gọn.",
             "kindPlaceholder": "loại (vd: sở thích)",
             "tagsPlaceholder": "thẻ, cách nhau, bằng dấu phẩy",
-            "save": "Lưu bộ nhớ"
+            "save": "Lưu bộ nhớ",
+            "tooLong": "{count, number} / {max, number} ký tự. Hãy chia văn bản này thành nhiều bộ nhớ."
         },
         "empty": {
             "noMatches": "Không có kết quả",

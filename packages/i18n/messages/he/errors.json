@@ -267,6 +267,7 @@
     "updateSkillFailed": "עדכון המיומנות נכשל",
     "deleteSkillFailed": "מחיקת המיומנות נכשלה",
     "createMemoryFailed": "יצירת הזיכרון נכשלה",
+    "memoryTooLong": "זיכרון מכיל עד {max, number} תווים. יש לפצל את הטקסט הזה לכמה זיכרונות.",
     "deleteMemoryFailed": "מחיקת הזיכרון נכשלה",
     "clearMemoriesFailed": "ניקוי הזיכרונות נכשל",
     "createScheduleFailed": "יצירת התזמון נכשלה",

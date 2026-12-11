@@ -267,6 +267,7 @@
     "updateSkillFailed": "Не вдалося оновити навичку",
     "deleteSkillFailed": "Не вдалося видалити навичку",
     "createMemoryFailed": "Не вдалося створити спогад",
+    "memoryTooLong": "Спогад містить не більше {max, number} символів. Розділіть цей текст на кілька спогадів.",
     "deleteMemoryFailed": "Не вдалося видалити спогад",
     "clearMemoriesFailed": "Не вдалося очистити спогади",
     "createScheduleFailed": "Не вдалося створити розклад",

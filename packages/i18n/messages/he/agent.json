@@ -1231,7 +1231,8 @@
             "contentPlaceholder": "המשתמש מעדיף תשובות תמציתיות.",
             "kindPlaceholder": "סוג (לדוגמה העדפה)",
             "tagsPlaceholder": "תגיות, מופרדות,בפסיק",
-            "save": "לשמור זיכרון"
+            "save": "לשמור זיכרון",
+            "tooLong": "{count, number} / {max, number} תווים. יש לפצל את הטקסט הזה לכמה זיכרונות."
         },
         "empty": {
             "noMatches": "אין התאמות",
