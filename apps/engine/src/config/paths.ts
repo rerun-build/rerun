@@ -91,6 +91,9 @@ export const boxDefaultPath = () => resolve(connectionsDir(), 'default.json')
 // The models a run moves to when its subscription hits its usage limit, beside the default.
 export const boxBackupsPath = () => resolve(connectionsDir(), 'backups.json')
 
+// The workspace's Smart routing: its switch and its routes, beside the default and the backups.
+export const boxRoutesPath = () => resolve(connectionsDir(), 'routes.json')
+
 // What the hub last said about the workspace's plan, which decides whether premium models run.
 export const boxPlanPath = () => resolve(dataDir(), 'plan.json')
 

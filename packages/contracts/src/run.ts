@@ -26,6 +26,8 @@ export const runSchema = z.object({
     error: z.string().nullable(),
     // Set on a run of a script routine once it ended with a code; absent on an engine without them.
     exitCode: z.number().int().nullable().optional(),
+    // The route Smart routing ran it on, a `RouteChoice` as JSON; absent on an engine without it.
+    routeJson: z.string().nullable().optional(),
 })
 export type Run = z.infer<typeof runSchema>
 

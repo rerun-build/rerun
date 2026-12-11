@@ -2478,6 +2478,82 @@
                                                             "default": false,
                                                             "type": "boolean"
                                                         },
+                                                        "routes": {
+                                                            "default": null,
+                                                            "items": {
+                                                                "properties": {
+                                                                    "description": {
+                                                                        "maxLength": 400,
+                                                                        "type": "string"
+                                                                    },
+                                                                    "effort": {
+                                                                        "default": null,
+                                                                        "enum": [
+                                                                            "low",
+                                                                            "medium",
+                                                                            "high",
+                                                                            "xhigh",
+                                                                            "max",
+                                                                            "ultra"
+                                                                        ],
+                                                                        "nullable": true,
+                                                                        "type": "string"
+                                                                    },
+                                                                    "examples": {
+                                                                        "default": [],
+                                                                        "items": {
+                                                                            "maxLength": 200,
+                                                                            "minLength": 1,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "maxItems": 5,
+                                                                        "type": "array"
+                                                                    },
+                                                                    "id": {
+                                                                        "maxLength": 64,
+                                                                        "minLength": 1,
+                                                                        "type": "string"
+                                                                    },
+                                                                    "name": {
+                                                                        "maxLength": 60,
+                                                                        "minLength": 1,
+                                                                        "type": "string"
+                                                                    },
+                                                                    "pick": {
+                                                                        "default": null,
+                                                                        "nullable": true,
+                                                                        "properties": {
+                                                                            "connectionId": {
+                                                                                "type": "string"
+                                                                            },
+                                                                            "model": {
+                                                                                "type": "string"
+                                                                            }
+                                                                        },
+                                                                        "required": [
+                                                                            "connectionId",
+                                                                            "model"
+                                                                        ],
+                                                                        "type": "object"
+                                                                    },
+                                                                    "template": {
+                                                                        "default": null,
+                                                                        "maxLength": 40,
+                                                                        "nullable": true,
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "name",
+                                                                    "description"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "maxItems": 6,
+                                                            "nullable": true,
+                                                            "type": "array"
+                                                        },
                                                         "selfImprovement": {
                                                             "default": {},
                                                             "properties": {
@@ -2520,6 +2596,10 @@
                                                                 }
                                                             },
                                                             "type": "object"
+                                                        },
+                                                        "smartRouting": {
+                                                            "default": false,
+                                                            "type": "boolean"
                                                         },
                                                         "timezone": {
                                                             "default": null,
@@ -4318,6 +4398,21 @@
                                                 "model"
                                             ],
                                             "type": "object"
+                                        },
+                                        "smartRouting": {
+                                            "properties": {
+                                                "available": {
+                                                    "type": "boolean"
+                                                },
+                                                "on": {
+                                                    "type": "boolean"
+                                                }
+                                            },
+                                            "required": [
+                                                "on",
+                                                "available"
+                                            ],
+                                            "type": "object"
                                         }
                                     },
                                     "required": [
@@ -5947,6 +6042,54 @@
                     }
                 },
                 "x-mobile-api": "listAgentSkills"
+            }
+        },
+        "/api/v1/agents/{id}/smart-routing": {
+            "put": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "on": {
+                                        "type": "boolean"
+                                    }
+                                },
+                                "required": [
+                                    "on"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "setAgentSmartRouting"
             }
         },
         "/api/v1/agents/{id}/thread-places": {

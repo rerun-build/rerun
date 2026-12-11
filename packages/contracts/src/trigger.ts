@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { providerSchema } from './agent.js'
+import { automationRouteSchema } from './model-route.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 import { vaultEnvKeySchema } from './vault.js'
 
@@ -42,6 +43,8 @@ export const triggerSchema = z.object({
     model: z.string().nullable(),
     // As on a routine: null follows the coworker, and an engine older than the field sends none.
     effort: reasoningEffortSchema.nullable().default(null),
+    // Set on Smart routing; null otherwise, and on an engine older than the field.
+    smartRoute: automationRouteSchema.nullable().default(null),
     body: z.string().default(''),
     // An engine older than the fields sends none: the trigger checks nothing beyond its URL.
     verification: triggerVerificationSchema.nullable().default(null),
@@ -70,6 +73,7 @@ export const createTriggerSchema = z.object({
     model: z.string().nullable().default(null),
     // Left out, a trigger written again under its name keeps the effort it had.
     effort: reasoningEffortSchema.nullable().optional(),
+    smartRoute: automationRouteSchema.nullable().optional(),
     verification: triggerVerificationSchema.nullable().optional(),
     // The header whose value names one delivery: a delivery seen before starts no second run.
     deliveryHeader: headerNameSchema.nullable().optional(),
@@ -87,6 +91,7 @@ export const updateTriggerSchema = z.object({
     provider: providerSchema.nullable().optional(),
     model: z.string().nullable().optional(),
     effort: reasoningEffortSchema.nullable().optional(),
+    smartRoute: automationRouteSchema.nullable().optional(),
     verification: triggerVerificationSchema.nullable().optional(),
     deliveryHeader: headerNameSchema.nullable().optional(),
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),

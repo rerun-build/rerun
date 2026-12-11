@@ -102,6 +102,7 @@ export async function startRun(agentId: string, sessionId: string, id: string = 
         error: null,
         exitCode: null,
         scriptOutput: null,
+        routeJson: null,
     }
     const { db } = await getSystemDb(agentId)
     await db.insert(runs).values(row)
@@ -129,7 +130,7 @@ export async function settleScriptRun(agentId: string, id: string, result: Scrip
     await db.update(runs).set({ status: result.status, finishedAt: nowIso(), exitCode: result.exitCode, scriptOutput: result.output, error: result.error }).where(eq(runs.id, id))
 }
 
-export type RunContextPatch = { provider: string; model: string; triggerSource: string; triggerSlug: string | null }
+export type RunContextPatch = { provider: string; model: string; triggerSource: string; triggerSlug: string | null; routeJson?: string | null }
 
 export async function setRunContext(agentId: string, id: string, patch: RunContextPatch): Promise<void> {
     const { db } = await getSystemDb(agentId)

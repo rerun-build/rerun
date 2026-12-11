@@ -11,6 +11,7 @@ import { remoteComputers } from './steps/08-remote-computers.js'
 import { brainSkills } from './steps/09-brain-skills.js'
 import { boxBrand } from './steps/10-box-brand.js'
 import { mcpCredentials } from './steps/11-mcp-credentials.js'
+import { boxRoutes } from './steps/12-box-routes.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -111,6 +112,13 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         version: 11,
         id: 'mcp-credentials',
         up: () => mcpCredentials(stepIo()),
+    },
+    {
+        // The workspace's Smart routing, switched off with no route. An engine from before this step
+        // never reads it, and one after it keeps there the routes the workspace set.
+        version: 12,
+        id: 'box-routes',
+        up: () => boxRoutes(stepIo()),
     },
 ]
 

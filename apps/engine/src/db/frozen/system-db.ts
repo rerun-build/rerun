@@ -406,3 +406,10 @@ export async function runCacheWrite(client: Client): Promise<void> {
         WHERE cache_write_tokens IS NULL AND CASE WHEN json_valid(usage_json) THEN json_type(usage_json, '$.inputTokenDetails.cacheWriteTokens') IN ('integer', 'real') END
     `)
 }
+
+// The route Smart routing took: on a session, the one it holds until the next boundary; on a run, the one
+// it ran on.
+export async function routeChoices(client: Client): Promise<void> {
+    await ensureColumns(client, 'sessions', ['route_json TEXT'])
+    await ensureColumns(client, 'runs', ['route_json TEXT'])
+}

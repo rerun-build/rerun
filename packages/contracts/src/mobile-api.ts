@@ -27,6 +27,7 @@ import {
     createAiConnectionInputSchema,
     replaceAiConnectionKeyInputSchema,
     setAgentModelSchema,
+    setAgentSmartRoutingSchema,
     updateConnectionSchema,
     workspaceDefaultInputSchema,
 } from './connection.js'
@@ -214,6 +215,8 @@ export const mobileApi = {
     listMentionMembers: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/mention-members', response: z.array(mentionMemberSchema) }),
     getAgentModels: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/models', response: agentModelsSchema }),
     setAgentModel: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/model', body: setAgentModelSchema, response: 'none' }),
+    // Smart routing on or off for this coworker; `getAgentModels` says whether the workspace offers it.
+    setAgentSmartRouting: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/smart-routing', body: setAgentSmartRoutingSchema, response: 'none' }),
     getAgentKeys: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/keys', response: agentKeysListSchema }),
     updateAgentKeys: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/keys', body: updateAgentKeysSchema, response: agentKeysListSchema }),
     setPaidDataAlwaysAllow: hubEndpoint({ method: 'PUT', path: '/api/v1/agents/{id}/paid-data', body: paidDataAlwaysAllowSchema, response: 'none' }),

@@ -171,6 +171,10 @@ export const ENGINE_CAPABILITY_BROWSER_FRESH_SESSION = 'browser.freshSession'
 // once their subscription is out. An older engine drops the field from a PATCH without a word.
 export const ENGINE_CAPABILITY_AGENT_BACKUPS = 'agent.backups'
 
+// The engine keeps the workspace's routes (`/connections/routes`) and an agent's `smartRouting` and
+// `routes`, and picks a route per conversation. An older engine drops those fields without a word.
+export const ENGINE_CAPABILITY_MODEL_ROUTES = 'agent.modelRoutes'
+
 // An agent's config keeps `readOnly`, and its runs hold to it. An older engine drops the field from a
 // PATCH without a word, so the hub only offers the read-only preset to a box that lists this.
 export const ENGINE_CAPABILITY_READ_ONLY = 'agent.readOnly'

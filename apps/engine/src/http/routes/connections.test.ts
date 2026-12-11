@@ -62,6 +62,7 @@ const { ensureRerunConnection } = await import('../../connections/store.js')
 const { unloadConnection } = await import('../../connections/registry.js')
 const { clearBoxDefault, readBoxDefault } = await import('../../connections/default.js')
 const { clearBoxBackups, readBoxBackups } = await import('../../connections/backups.js')
+const { clearBoxRoutes, readBoxRoutes } = await import('../../connections/routes.js')
 const { readSchedule } = await import('../../schedules/loader.js')
 
 type Summary = { id: string; name: string; provider: string; models: string[]; connected: boolean }
@@ -107,6 +108,7 @@ beforeEach(async () => {
     unloadConnection(RERUN_CONNECTION_ID)
     await clearBoxDefault()
     await clearBoxBackups()
+    await clearBoxRoutes()
     await rm(connectionsDir(), { recursive: true, force: true })
     await rm(agentsDir(), { recursive: true, force: true })
     await ensureRerunConnection()
@@ -574,5 +576,36 @@ describe('backup models', () => {
         const saved = (await (await patchAgent([{ connectionId: created.id, model: 'sonnet' }])).json()) as { config: { backups: unknown } }
         expect(saved.config.backups).toEqual([{ connectionId: created.id, model: 'sonnet' }])
         expect(((await (await patchAgent(null)).json()) as { config: { backups: unknown } }).config.backups).toBeNull()
+    })
+})
+
+describe('Smart routing routes', () => {
+    const route = (name: string, pick: { connectionId: string; model: string } | null) => ({ id: name.toLowerCase(), name, description: `asks for ${name}`, examples: [], pick, effort: null, template: null })
+
+    it('keeps a route whose connection went away, and still saves the rest of the list', async () => {
+        const created = await createClaude()
+        const gone = route('Code', { connectionId: created.id, model: 'opus' })
+        expect((await put('/routes', { enabled: true, routes: [gone] })).status).toBe(200)
+        expect((await connectionRoutes.request(`/${created.id}`, { method: 'DELETE' })).status).toBe(200)
+
+        expect((await put('/routes', { enabled: false, routes: [gone, route('Summaries', null)] })).status).toBe(200)
+        expect(await readBoxRoutes()).toMatchObject({ enabled: false, routes: [{ name: 'Code' }, { name: 'Summaries' }] })
+        expect((await put('/routes', { enabled: false, routes: [gone, route('Quick', { connectionId: 'nope', model: 'opus' })] })).status).toBe(404)
+        expect((await put('/routes', { enabled: false, routes: [gone, route('Quick', { connectionId: created.id, model: 'sonnet' })] })).status).toBe(404)
+    })
+
+    it("lets a coworker keep the picks it copied from the workspace, and checks the new ones", async () => {
+        const created = await createClaude()
+        const copied = route('Code', { connectionId: created.id, model: 'opus' })
+        await put('/routes', { enabled: true, routes: [copied] })
+        await writeAgent('star', { connectionId: null, provider: null, model: null })
+        const app = createServer()
+        const patchAgent = (routes: unknown) => app.request('/agents/star', { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ routes }) })
+        expect((await connectionRoutes.request(`/${created.id}`, { method: 'DELETE' })).status).toBe(200)
+
+        expect((await patchAgent([copied])).status).toBe(200)
+        expect((await patchAgent([copied, route('Summaries', null)])).status).toBe(200)
+        expect((await patchAgent([copied, route('Quick', { connectionId: 'nope', model: 'opus' })])).status).toBe(404)
+        expect((await readAgent('star')).routes).toMatchObject([{ name: 'Code' }, { name: 'Summaries' }])
     })
 })

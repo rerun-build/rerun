@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { providerSchema } from './agent.js'
+import { automationRouteSchema } from './model-route.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 
 export const scheduleKindSchema = z.enum(['instruction', 'script'])
@@ -46,6 +47,8 @@ export const scheduleSchema = z.object({
     // How long the model thinks on this routine's runs, brought down at run time to what the model it
     // ends up on takes. Null follows the coworker; an engine older than the field sends none.
     effort: reasoningEffortSchema.nullable().default(null),
+    // Set on Smart routing; null otherwise, and on an engine older than the field.
+    smartRoute: automationRouteSchema.nullable().default(null),
     // An engine older than script routines sends neither: every routine it has is an instruction.
     kind: scheduleKindSchema.default('instruction'),
     script: scheduleScriptSchema.nullable().default(null),

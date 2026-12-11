@@ -623,6 +623,10 @@ describe('data-dir ladder', () => {
               11,
               "mcp-credentials",
             ],
+            [
+              12,
+              "box-routes",
+            ],
           ]
         `)
     })

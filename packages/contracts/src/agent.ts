@@ -2,6 +2,7 @@ import { z } from 'zod'
 import { siteOfInput } from './browser-sites.js'
 import { coworkerLookSchema } from './coworker-look.js'
 import { OPENCODE_DEFAULT_MODEL } from './opencode.js'
+import { modelRouteListSchema } from './model-route.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 
 // Tools surface as "<server>_<tool>" and CLI providers key their config records by server name, so
@@ -232,6 +233,12 @@ export const agentConfigSchema = z.object({
     // Where its runs go once the subscription they run on is out, in order. Null follows the box's chain;
     // an empty list gives it none of its own. The Rerun credit stays the box's switch either way.
     backups: z.array(boxDefaultModelSchema).max(MAX_BOX_BACKUPS).nullable().default(null),
+    // Smart routing: each conversation picks one of the routes on its first message. Off, or with no
+    // route ready, its runs stay on `model`, which is also where a route without a model of its own
+    // and a hesitant pick land.
+    smartRouting: z.boolean().default(false),
+    // Its own routes. Null follows the workspace's; an empty list gives it none.
+    routes: modelRouteListSchema.nullable().default(null),
     proactive: proactiveSchema.prefault({}),
     // Reads and writes nothing outside: the families of READ_ONLY_OFF_TOOLS are off, its file tools
     // only read, and an app it is connected to only answers the actions that read.

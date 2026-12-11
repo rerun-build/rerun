@@ -1,11 +1,12 @@
 import { Hono } from 'hono'
-import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, boxBackupsSchema, boxDefaultModelSchema, createConnectionSchema, customProbeInputSchema, openaiRegionProblem, trimBaseUrl, updateConnectionKeysSchema, updateConnectionSchema } from '@rerun/contracts'
+import { CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID, boxBackupsSchema, boxDefaultModelSchema, boxRoutesSchema, createConnectionSchema, customProbeInputSchema, openaiRegionProblem, trimBaseUrl, updateConnectionKeysSchema, updateConnectionSchema } from '@rerun/contracts'
 import { connectionExists, isConnected, toSummary } from '../../connections/loader.js'
 import { findConnection, getConnection, listConnections } from '../../connections/registry.js'
 import { assertConnectionDeletable, createConnection, deleteConnection, patchConnection, updateConnectionKeys } from '../../connections/store.js'
 import { connectionUsage, releaseConnection } from '../../connections/release.js'
 import { clearBoxDefault, readBoxDefault, writeBoxDefault } from '../../connections/default.js'
 import { dropConnectionBackups, readBoxBackups, refuseBackupChain, writeBoxBackups } from '../../connections/backups.js'
+import { readBoxRoutes, refuseRoutes, writeBoxRoutes } from '../../connections/routes.js'
 import { servesModel } from '../../connections/resolve.js'
 import { defaultModelOf, repairBoxDefault } from '../../agents/availability.js'
 import { refreshRerunCatalog, rerunCatalog } from '../../agents/rerun-upstream.js'
@@ -47,7 +48,7 @@ connectionRoutes.get('/', async c => {
     refreshStaleGrokModels(connections)
     // A picker lists the models of the organization's catalogue too: read them, within the hub's 2 s.
     if (connections.some(connection => connection.id === RERUN_CONNECTION_ID)) await rerunCatalog()
-    return c.json({ connections: connections.map(toSummary), default: await readBoxDefault(), backups: await readBoxBackups() })
+    return c.json({ connections: connections.map(toSummary), default: await readBoxDefault(), backups: await readBoxBackups(), routes: await readBoxRoutes() })
 })
 
 // Registered before `/:id`: Hono matches same-method routes in registration order, so `/default`
@@ -72,6 +73,14 @@ connectionRoutes.put('/backups', async c => {
     const refused = await refuseBackupChain(next.backups)
     if (refused) return c.json({ error: refused.error }, refused.status)
     return c.json(await writeBoxBackups(next))
+})
+
+// The switch and the whole list at once, like the backups.
+connectionRoutes.put('/routes', async c => {
+    const next = boxRoutesSchema.parse(await c.req.json())
+    const refused = await refuseRoutes(next.routes, (await readBoxRoutes()).routes)
+    if (refused) return c.json({ error: refused.error }, refused.status)
+    return c.json(await writeBoxRoutes(next))
 })
 
 // Asked from the box rather than from the hub: on a self-hosted install the endpoint sits on the

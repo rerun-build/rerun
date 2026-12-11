@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { MAX_BOX_BACKUPS, RERUN_MODELS, boxDefaultModelSchema, providerSchema, type Provider } from './agent.js'
+import { NO_BOX_ROUTES, boxRoutesSchema } from './model-route.js'
 import { OPENCODE_DEFAULT_MODEL, isFreeOpencodeModel, providerModelSchema, type ProviderModel } from './opencode.js'
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
@@ -169,6 +170,7 @@ export const connectionsListSchema = z.object({
     // Defaulted rather than required: an engine older than box defaults answers a list without it.
     default: boxDefaultModelSchema.nullable().default(null),
     backups: boxBackupsSchema.default(NO_BOX_BACKUPS),
+    routes: boxRoutesSchema.default(NO_BOX_ROUTES),
 })
 export type ConnectionsList = z.infer<typeof connectionsListSchema>
 
@@ -410,6 +412,10 @@ export const agentModelsSchema = z.object({
     // The models the caller pinned at the top of every picker of the workspace, in pinning order. Not
     // to be confused with `pinned`, the model set on the coworker.
     pinnedToTop: z.array(modelChoiceSchema).optional(),
+    // Smart routing: `on` when the coworker picks a route per conversation (`pinned` then holds the
+    // model it falls back to), `available` when the workspace has a route ready to pick. Absent from an
+    // older hub.
+    smartRouting: z.object({ on: z.boolean(), available: z.boolean() }).optional(),
 })
 export type AgentModels = z.infer<typeof agentModelsSchema>
 
@@ -446,6 +452,11 @@ export function withModelPin(pins: readonly ModelChoice[], { pinned, ...choice }
 
 // A pin, or both null to follow the box again.
 export const setAgentModelSchema = z.union([pinnedModelSchema, z.object({ connectionId: z.null(), model: z.null() })])
+
+// Smart routing on (the coworker keeps the model it falls back to), or off. Picking a model with
+// `setAgentModelSchema` also turns it off.
+export const setAgentSmartRoutingSchema = z.object({ on: z.boolean() })
+export type SetAgentSmartRoutingInput = z.infer<typeof setAgentSmartRoutingSchema>
 export type SetAgentModelInput = z.infer<typeof setAgentModelSchema>
 
 // The AI providers screen of the app, shaped by the hub with the web dialog's own rules (catalog,

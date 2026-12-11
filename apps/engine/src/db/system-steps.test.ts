@@ -336,3 +336,19 @@ describe('system.db v17 to v18', () => {
         ])
     })
 })
+
+describe('system.db v18 to v19', () => {
+    it('adds the route of a conversation and of a run, keeps the rows already there, and replays without harm', async () => {
+        const client = freshFile('v18-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 18), 'v18-system.db')
+        await client.execute("INSERT INTO sessions (id, agent_id, created_at, updated_at) VALUES ('s1', 'a1', '2026-12-11T00:00:00.000Z', '2026-12-11T00:00:00.000Z')")
+        await client.execute("INSERT INTO runs (id, agent_id, session_id, status, started_at) VALUES ('r1', 'a1', 's1', 'done', '2026-12-11T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v18-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[18].up(client)
+        expect(await columns(client, 'sessions')).toContain('route_json')
+        expect(await columns(client, 'runs')).toContain('route_json')
+        expect((await client.execute('SELECT route_json FROM sessions')).rows[0].route_json).toBeNull()
+        expect((await client.execute('SELECT route_json FROM runs')).rows[0].route_json).toBeNull()
+    })
+})
