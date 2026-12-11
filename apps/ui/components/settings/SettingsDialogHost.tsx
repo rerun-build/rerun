@@ -12,6 +12,7 @@ import { useSettingsEntries } from '@/components/settings/useSettingsEntries'
 import { WorkspaceGeneralPage } from '@/components/settings/WorkspaceGeneralPage'
 import { WorkspaceMembersPage } from '@/components/settings/WorkspaceMembersPage'
 import { UsagePage } from '@/components/usage/UsagePage'
+import { StoragePageHost } from '@/components/storage/StoragePageHost'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import { readProfile } from '@/lib/auth/user-profile'
 import type { SettingsPage } from '@/lib/settings/panels'
@@ -86,6 +87,8 @@ function SettingsPageContent({ page, workspaceName, fallbackIconUrl, onClose }: 
             return <WorkspaceMembersPage />
         case 'usage':
             return <UsagePage />
+        case 'storage':
+            return <StoragePageHost />
         case 'api_keys':
             return <ApiKeysPage />
         case 'webhooks':

@@ -27,11 +27,37 @@ One banner at a time, the one that stops your coworkers soonest:
 
 An admin of a workspace that sells machines and storage (Pro once its trial is over, or the lifetime plan) gets **Larger machine** or **Add 50 GB** on the banner, which opens the **Machine** tile of [Billing](/billing#machine-sizes). Admins are also emailed when the disk is 80% full, then 95% full.
 
-To see how full the machine is before a banner shows, open the **Machine** tile of [Billing](/billing#machine-sizes): it shows the disk in use, and the memory and CPU of the last minute.
+To see how full the machine is before a banner shows, open the **Machine** tile of [Billing](/billing#machine-sizes): it shows the disk in use, and the memory and CPU of the last minute. To see what fills the disk, open [Storage](#see-what-fills-the-disk); the disk banners have a **See what fills it** button that opens it.
 
 A busy or full machine also shows in a conversation: a run that stops on it says **Machine out of memory**, **Machine disk full** or **Machine too busy** rather than a technical error, and offers to try again when the load clears up.
 
 A self-hosted server shows the memory and the processor banners, which its engine measures itself, without a button: there is no machine to buy. It shows neither the disk banners nor **Your machine is saturated**, which come from the host of a Rerun Cloud machine. See [The engine stops answering while coworkers work](/self-host/troubleshooting#the-engine-stops-answering-while-coworkers-work).
+
+## See what fills the disk
+
+**Settings** > **Storage** shows what takes up the disk of the workspace's machine, measured by the machine itself, on Rerun Cloud and on a self-hosted server alike. On the mobile app it is **Preferences** > **Storage**, and a tap on the disk banner of the Home opens it.
+
+At the top, the disk in use and what is left, with how long ago it was measured, and one bar with a color per category:
+
+| Category | What it holds |
+| --- | --- |
+| **Coworkers** | Each coworker's files, database, memory, skills and browser sign-ins, your Chief of Staff included |
+| **Chat uploads** | The files sent in the conversations, with the coworker they were sent to |
+| **Shared files** | The shared folder and the shared database |
+| **Brain** | The company pages, the shared skills and their database |
+| **Caches** | The downloads of pip, npm, yarn, uv and the Hugging Face models, fetched again when a coworker needs them |
+| **Logs** | What the engine and the commands wrote |
+| **System** | The engine and the operating system, everything the other categories do not count |
+
+The **Overview** tab starts with **Free now**: the caches and the logs, which go without losing any work, each with a **Clear** button. Under it, **What fills the disk** lists the categories by size. Open one to see its largest files and folders, with their size and when they last changed; **Coworkers** opens on one line per coworker with the size of its parts, then on its own files. **+1.2 GB this week** says what was written there in the last 7 days, shown from 50 MB.
+
+The **Largest files** tab lists the largest files and folders of the whole machine that can be deleted, filtered by **Coworkers**, **Shared**, **Uploads** or **Caches**. Tick several files to delete them at once; a cache is not ticked, it has its own **Clear** button. A database, a coworker's memory, its skills, its browser and the Brain are shown but cannot be deleted from here.
+
+Everything that leaves the disk is confirmed first, with the space it frees, and cannot be undone. Clearing the logs keeps the last 16 MB of the system journal; on a self-hosted server whose engine cannot run `journalctl` with `sudo`, only the engine's update log is cleared. Clearing the caches never removes the Hugging Face sign-in of a coworker.
+
+Every member can open the page, but only an admin of the workspace can delete a file or clear a cache. A member kept out of some Boxes sees the coworkers of those Boxes on one **Other coworkers** line, without their names or files. **Add storage** opens the **Machine** tile of [Billing](/billing#machine-sizes) for an admin of a workspace that sells storage; it is absent on a self-hosted server and in the mobile app.
+
+The machine measures again when the page opens and the last measure is more than 10 minutes old, and right after something is deleted or cleared. A machine whose engine predates the page says it needs a newer machine.
 
 ## When the machine was full while you were away
 

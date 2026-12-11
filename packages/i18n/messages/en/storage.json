@@ -1,0 +1,105 @@
+{
+    "_context": {
+        "kinds": "Places on the disk of the workspace's machine, shown as categories of a storage breakdown.",
+        "grew": "Next to a size: how much it grew over the last 7 days. {size} is already formatted, such as \"1.2 GB\".",
+        "systemLocked": "Under the System row: it cannot be freed from here.",
+        "otherCoworkers": "One line for the coworkers of the Boxes the person cannot see: their names stay hidden."
+    },
+    "title": "Storage",
+    "description": "What takes up the machine's disk",
+    "headline": {
+        "label": "Disk used",
+        "of": "of {total}",
+        "free": "{free} free",
+        "measured": "measured {ago}",
+        "addStorage": "Add storage"
+    },
+    "kinds": {
+        "coworker": "Coworkers",
+        "shared": "Shared files",
+        "brain": "Brain",
+        "uploads": "Chat uploads",
+        "caches": "Caches",
+        "logs": "Logs",
+        "system": "System"
+    },
+    "hints": {
+        "coworker": "Their files, databases, memory and skills",
+        "shared": "The shared folder and database",
+        "brain": "Company pages and shared skills",
+        "uploads": "Files sent in the chats",
+        "caches": "Install downloads, fetched again when needed",
+        "logs": "What the engine and the commands wrote",
+        "system": "The engine and the operating system"
+    },
+    "parts": {
+        "files": "Files",
+        "database": "Database",
+        "memory": "Memory",
+        "skills": "Skills",
+        "browser": "Browser"
+    },
+    "coworkerCount": "{count, plural, one {# coworker} other {# coworkers}}",
+    "grew": "{size} this week",
+    "systemLocked": "Needed to run the machine",
+    "empty": "Nothing large here",
+    "actions": {
+        "delete": "Delete",
+        "clear": "Clear"
+    },
+    "confirm": {
+        "deleteTitle": "Delete {name}?",
+        "deleteBody": "This frees {size}. It cannot be undone.",
+        "deleteFolderBody": "The folder and everything in it go, freeing {size}. It cannot be undone.",
+        "deleteManyTitle": "Delete {count, plural, one {# file} other {# files}}?",
+        "deleteManyBody": "This frees {size}. It cannot be undone.",
+        "deleteCta": "Delete",
+        "clearTitle": "Clear {name}?",
+        "clearBody": "This frees {size}. Coworkers download what they need again on their next install.",
+        "clearCta": "Clear",
+        "clearLogsBody": "This frees {size}. The logs of the last hours stay."
+    },
+    "overview": {
+        "title": "What fills the disk"
+    },
+    "cleanup": {
+        "freeNow": "Free {size} now",
+        "why": {
+            "caches": "Downloads of pip, npm and models, fetched again when needed",
+            "logs": "Old logs of the engine and of the commands"
+        },
+        "largest": "Largest files",
+        "filters": {
+            "all": "All",
+            "coworker": "Coworkers",
+            "shared": "Shared",
+            "uploads": "Uploads",
+            "caches": "Caches"
+        },
+        "picked": "{count, plural, one {# file} other {# files}} · {size}",
+        "unpick": "Unselect",
+        "deletePicked": "Delete"
+    },
+    "tabs": {
+        "overview": "Overview",
+        "files": "Largest files"
+    },
+    "otherCoworkers": "Other coworkers",
+    "freeAdminOnly": "Only an admin of the workspace can free space.",
+    "addStorageAdminOnly": "Only an admin of the workspace can add storage.",
+    "freeFailed": "Could not free this space. Try again in a moment.",
+    "error": {
+        "noEngine": {
+            "title": "No machine yet",
+            "description": "Storage shows up once the workspace's machine runs its first coworker."
+        },
+        "unreachable": {
+            "title": "Storage is not available right now",
+            "description": "The workspace's machine did not answer. It refreshes on its own as soon as it is back."
+        },
+        "outdated": {
+            "title": "Storage needs a newer machine",
+            "description": "The workspace's machine runs an older version. Storage shows up once it is updated."
+        }
+    }
+}

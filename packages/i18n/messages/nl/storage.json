@@ -1,0 +1,99 @@
+{
+    "title": "Opslag",
+    "description": "Wat de schijf van de machine vult",
+    "headline": {
+        "label": "Schijf gebruikt",
+        "of": "van {total}",
+        "free": "{free} vrij",
+        "measured": "gemeten {ago}",
+        "addStorage": "Opslag toevoegen"
+    },
+    "kinds": {
+        "coworker": "Coworkers",
+        "shared": "Gedeelde bestanden",
+        "brain": "Brain",
+        "uploads": "Chat-uploads",
+        "caches": "Caches",
+        "logs": "Logs",
+        "system": "Systeem"
+    },
+    "hints": {
+        "coworker": "Hun bestanden, databases, geheugen en skills",
+        "shared": "De gedeelde map en database",
+        "brain": "Bedrijfspagina's en gedeelde skills",
+        "uploads": "Bestanden die in de chats zijn verstuurd",
+        "caches": "Installatiedownloads, opnieuw opgehaald als dat nodig is",
+        "logs": "Wat de engine en de opdrachten schreven",
+        "system": "De engine en het besturingssysteem"
+    },
+    "parts": {
+        "files": "Bestanden",
+        "database": "Database",
+        "memory": "Geheugen",
+        "skills": "Skills",
+        "browser": "Browser"
+    },
+    "coworkerCount": "{count, plural, one {# coworker} other {# coworkers}}",
+    "grew": "{size} deze week",
+    "systemLocked": "Nodig om de machine te laten draaien",
+    "empty": "Niets groots hier",
+    "actions": {
+        "delete": "Verwijderen",
+        "clear": "Leegmaken"
+    },
+    "confirm": {
+        "deleteTitle": "{name} verwijderen?",
+        "deleteBody": "Dit maakt {size} vrij. Dit kan niet ongedaan worden gemaakt.",
+        "deleteFolderBody": "De map en alles erin verdwijnen, wat {size} vrijmaakt. Dit kan niet ongedaan worden gemaakt.",
+        "deleteManyTitle": "{count, plural, one {# bestand} other {# bestanden}} verwijderen?",
+        "deleteManyBody": "Dit maakt {size} vrij. Dit kan niet ongedaan worden gemaakt.",
+        "deleteCta": "Verwijderen",
+        "clearTitle": "{name} leegmaken?",
+        "clearBody": "Dit maakt {size} vrij. Coworkers downloaden wat ze nodig hebben opnieuw bij hun volgende installatie.",
+        "clearCta": "Leegmaken",
+        "clearLogsBody": "Dit maakt {size} vrij. De logs van de laatste uren blijven."
+    },
+    "overview": {
+        "title": "Wat de schijf vult"
+    },
+    "cleanup": {
+        "freeNow": "Nu {size} vrijmaken",
+        "why": {
+            "caches": "Downloads van pip, npm en modellen, opnieuw opgehaald als dat nodig is",
+            "logs": "Oude logs van de engine en de opdrachten"
+        },
+        "largest": "Grootste bestanden",
+        "filters": {
+            "all": "Alle",
+            "coworker": "Coworkers",
+            "shared": "Gedeeld",
+            "uploads": "Uploads",
+            "caches": "Caches"
+        },
+        "picked": "{count, plural, one {# bestand} other {# bestanden}} · {size}",
+        "unpick": "Deselecteren",
+        "deletePicked": "Verwijderen"
+    },
+    "tabs": {
+        "overview": "Overzicht",
+        "files": "Grootste bestanden"
+    },
+    "otherCoworkers": "Andere coworkers",
+    "freeAdminOnly": "Alleen een admin van de workspace kan ruimte vrijmaken.",
+    "addStorageAdminOnly": "Alleen een admin van de workspace kan opslag toevoegen.",
+    "freeFailed": "Kon deze ruimte niet vrijmaken. Probeer het zo opnieuw.",
+    "error": {
+        "noEngine": {
+            "title": "Nog geen machine",
+            "description": "Opslag verschijnt zodra de machine van de workspace zijn eerste coworker draait."
+        },
+        "unreachable": {
+            "title": "Opslag is nu niet beschikbaar",
+            "description": "De machine van de workspace antwoordde niet. Dit ververst vanzelf zodra hij terug is."
+        },
+        "outdated": {
+            "title": "Opslag heeft een nieuwere machine nodig",
+            "description": "De machine van de workspace draait een oudere versie. Opslag verschijnt zodra hij is bijgewerkt."
+        }
+    }
+}

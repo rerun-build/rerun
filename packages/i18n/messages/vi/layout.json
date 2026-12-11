@@ -236,6 +236,7 @@
         },
         "addStorage": "Thêm {gb} GB · {price}/tháng",
         "dismiss": "Đóng cảnh báo ổ đĩa",
+        "seeWhat": "Xem những gì đang chiếm",
         "cleaned": "Máy chủ đã tự dọn {size} GB bộ nhớ đệm."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "Mức sử dụng",
                 "description": "Các coworker đã tiêu bao nhiêu, theo từng ngày."
+            },
+            "storage": {
+                "label": "Lưu trữ",
+                "description": "Những gì đang chiếm ổ đĩa của máy."
             },
             "developers": {
                 "label": "API & MCP",

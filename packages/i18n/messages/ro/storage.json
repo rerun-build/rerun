@@ -1,0 +1,99 @@
+{
+    "title": "Stocare",
+    "description": "Ce ocupă discul mașinii",
+    "headline": {
+        "label": "Disc folosit",
+        "of": "din {total}",
+        "free": "{free} liberi",
+        "measured": "măsurat {ago}",
+        "addStorage": "Adăugați spațiu"
+    },
+    "kinds": {
+        "coworker": "Coworkeri",
+        "shared": "Fișiere partajate",
+        "brain": "Brain",
+        "uploads": "Încărcări din chat",
+        "caches": "Cache",
+        "logs": "Jurnale",
+        "system": "Sistem"
+    },
+    "hints": {
+        "coworker": "Fișierele, bazele de date, memoria și skill-urile lor",
+        "shared": "Folderul și baza de date partajate",
+        "brain": "Paginile companiei și skill-urile partajate",
+        "uploads": "Fișiere trimise în chaturi",
+        "caches": "Descărcări de instalare, preluate din nou la nevoie",
+        "logs": "Ce au scris engine-ul și comenzile",
+        "system": "Engine-ul și sistemul de operare"
+    },
+    "parts": {
+        "files": "Fișiere",
+        "database": "Bază de date",
+        "memory": "Memorie",
+        "skills": "Skill-uri",
+        "browser": "Browser"
+    },
+    "coworkerCount": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+    "grew": "{size} săptămâna aceasta",
+    "systemLocked": "Necesar pentru funcționarea mașinii",
+    "empty": "Nimic mare aici",
+    "actions": {
+        "delete": "Ștergeți",
+        "clear": "Goliți"
+    },
+    "confirm": {
+        "deleteTitle": "Ștergeți {name}?",
+        "deleteBody": "Se eliberează {size}. Acțiunea nu poate fi anulată.",
+        "deleteFolderBody": "Folderul și tot conținutul său dispar, eliberând {size}. Acțiunea nu poate fi anulată.",
+        "deleteManyTitle": "Ștergeți {count, plural, one {# fișier} few {# fișiere} other {# de fișiere}}?",
+        "deleteManyBody": "Se eliberează {size}. Acțiunea nu poate fi anulată.",
+        "deleteCta": "Ștergeți",
+        "clearTitle": "Goliți {name}?",
+        "clearBody": "Se eliberează {size}. Coworkerii descarcă din nou ce le trebuie la următoarea instalare.",
+        "clearCta": "Goliți",
+        "clearLogsBody": "Se eliberează {size}. Jurnalele din ultimele ore rămân."
+    },
+    "overview": {
+        "title": "Ce umple discul"
+    },
+    "cleanup": {
+        "freeNow": "Eliberați {size} acum",
+        "why": {
+            "caches": "Descărcări pip, npm și modele, preluate din nou la nevoie",
+            "logs": "Jurnale vechi ale engine-ului și ale comenzilor"
+        },
+        "largest": "Cele mai mari fișiere",
+        "filters": {
+            "all": "Toate",
+            "coworker": "Coworkeri",
+            "shared": "Partajate",
+            "uploads": "Încărcări",
+            "caches": "Cache"
+        },
+        "picked": "{count, plural, one {# fișier} few {# fișiere} other {# de fișiere}} · {size}",
+        "unpick": "Deselectați",
+        "deletePicked": "Ștergeți"
+    },
+    "tabs": {
+        "overview": "Prezentare",
+        "files": "Cele mai mari fișiere"
+    },
+    "otherCoworkers": "Alți coworkeri",
+    "freeAdminOnly": "Doar un administrator al spațiului de lucru poate elibera spațiu.",
+    "addStorageAdminOnly": "Doar un administrator al spațiului de lucru poate adăuga spațiu.",
+    "freeFailed": "Spațiul nu a putut fi eliberat. Încercați din nou peste câteva momente.",
+    "error": {
+        "noEngine": {
+            "title": "Încă nicio mașină",
+            "description": "Stocarea apare după ce mașina spațiului de lucru rulează primul coworker."
+        },
+        "unreachable": {
+            "title": "Stocarea nu este disponibilă acum",
+            "description": "Mașina spațiului de lucru nu a răspuns. Se actualizează singură imediat ce revine."
+        },
+        "outdated": {
+            "title": "Stocarea necesită o mașină mai nouă",
+            "description": "Mașina spațiului de lucru rulează o versiune mai veche. Stocarea apare după actualizare."
+        }
+    }
+}

@@ -1,0 +1,99 @@
+{
+    "title": "Armazenamento",
+    "description": "O que ocupa o disco da máquina",
+    "headline": {
+        "label": "Disco usado",
+        "of": "de {total}",
+        "free": "{free} livres",
+        "measured": "medido {ago}",
+        "addStorage": "Adicionar armazenamento"
+    },
+    "kinds": {
+        "coworker": "Coworkers",
+        "shared": "Arquivos compartilhados",
+        "brain": "Brain",
+        "uploads": "Arquivos do chat",
+        "caches": "Caches",
+        "logs": "Logs",
+        "system": "Sistema"
+    },
+    "hints": {
+        "coworker": "Arquivos, bancos de dados, memória e skills deles",
+        "shared": "A pasta e o banco de dados compartilhados",
+        "brain": "Páginas da empresa e skills compartilhadas",
+        "uploads": "Arquivos enviados nos chats",
+        "caches": "Downloads de instalação, baixados de novo se preciso",
+        "logs": "O que o engine e os comandos escreveram",
+        "system": "O engine e o sistema operacional"
+    },
+    "parts": {
+        "files": "Arquivos",
+        "database": "Banco de dados",
+        "memory": "Memória",
+        "skills": "Skills",
+        "browser": "Navegador"
+    },
+    "coworkerCount": "{count, plural, one {# coworker} other {# coworkers}}",
+    "grew": "{size} nesta semana",
+    "systemLocked": "Necessário para a máquina funcionar",
+    "empty": "Nada grande por aqui",
+    "actions": {
+        "delete": "Excluir",
+        "clear": "Limpar"
+    },
+    "confirm": {
+        "deleteTitle": "Excluir {name}?",
+        "deleteBody": "Isso libera {size}. Não dá para desfazer.",
+        "deleteFolderBody": "A pasta e tudo o que há nela serão excluídos, liberando {size}. Não dá para desfazer.",
+        "deleteManyTitle": "Excluir {count, plural, one {# arquivo} other {# arquivos}}?",
+        "deleteManyBody": "Isso libera {size}. Não dá para desfazer.",
+        "deleteCta": "Excluir",
+        "clearTitle": "Limpar {name}?",
+        "clearBody": "Isso libera {size}. Os coworkers baixam de novo o que precisarem na próxima instalação.",
+        "clearCta": "Limpar",
+        "clearLogsBody": "Isso libera {size}. Os logs das últimas horas são mantidos."
+    },
+    "overview": {
+        "title": "O que enche o disco"
+    },
+    "cleanup": {
+        "freeNow": "Liberar {size} agora",
+        "why": {
+            "caches": "Downloads de pip, npm e modelos, baixados de novo se preciso",
+            "logs": "Logs antigos do engine e dos comandos"
+        },
+        "largest": "Maiores arquivos",
+        "filters": {
+            "all": "Tudo",
+            "coworker": "Coworkers",
+            "shared": "Compartilhados",
+            "uploads": "Do chat",
+            "caches": "Caches"
+        },
+        "picked": "{count, plural, one {# arquivo} other {# arquivos}} · {size}",
+        "unpick": "Desmarcar",
+        "deletePicked": "Excluir"
+    },
+    "tabs": {
+        "overview": "Visão geral",
+        "files": "Maiores arquivos"
+    },
+    "otherCoworkers": "Outros coworkers",
+    "freeAdminOnly": "Só um admin do workspace pode liberar espaço.",
+    "addStorageAdminOnly": "Só um admin do workspace pode adicionar armazenamento.",
+    "freeFailed": "Não foi possível liberar este espaço. Tente de novo em instantes.",
+    "error": {
+        "noEngine": {
+            "title": "Ainda não há máquina",
+            "description": "O armazenamento aparece quando a máquina do workspace executa o primeiro coworker."
+        },
+        "unreachable": {
+            "title": "O armazenamento não está disponível agora",
+            "description": "A máquina do workspace não respondeu. Tudo se atualiza sozinho assim que ela voltar."
+        },
+        "outdated": {
+            "title": "O armazenamento precisa de uma máquina mais nova",
+            "description": "A máquina do workspace usa uma versão antiga. O armazenamento aparece quando ela for atualizada."
+        }
+    }
+}

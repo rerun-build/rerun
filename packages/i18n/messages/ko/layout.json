@@ -236,6 +236,7 @@
         },
         "addStorage": "{gb}GB 추가 · 월 {price}",
         "dismiss": "디스크 경고 닫기",
+        "seeWhat": "무엇이 차지하는지 보기",
         "cleaned": "머신이 이미 캐시 {size}GB를 스스로 비웠어요."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "사용량",
                 "description": "동료가 하루하루 쓴 내역이에요."
+            },
+            "storage": {
+                "label": "저장 공간",
+                "description": "머신 디스크를 차지하는 항목이에요."
             },
             "developers": {
                 "label": "API 및 MCP",

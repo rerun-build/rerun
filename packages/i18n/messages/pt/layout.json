@@ -236,6 +236,7 @@
         },
         "addStorage": "Adicionar {gb} GB · {price}/mês",
         "dismiss": "Dispensar o aviso de disco",
+        "seeWhat": "Ver o que o enche",
         "cleaned": "A máquina já esvaziou {size} GB de caches sozinha."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "Consumo",
                 "description": "O que os coworkers gastaram, dia a dia."
+            },
+            "storage": {
+                "label": "Armazenamento",
+                "description": "O que ocupa o disco da máquina."
             },
             "developers": {
                 "label": "API e MCP",

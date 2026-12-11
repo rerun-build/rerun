@@ -236,6 +236,7 @@
         },
         "addStorage": "添加 {gb} GB · {price}/月",
         "dismiss": "关闭磁盘提醒",
+        "seeWhat": "查看占用内容",
         "cleaned": "机器已自行清空 {size} GB 缓存。"
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "用量",
                 "description": "同事每天的花费。"
+            },
+            "storage": {
+                "label": "存储",
+                "description": "占用机器磁盘的内容。"
             },
             "developers": {
                 "label": "API 和 MCP",

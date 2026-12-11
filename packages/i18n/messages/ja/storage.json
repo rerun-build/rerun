@@ -1,0 +1,99 @@
+{
+    "title": "ストレージ",
+    "description": "マシンのディスクの使用内容",
+    "headline": {
+        "label": "ディスク使用量",
+        "of": "{total}中",
+        "free": "空き{free}",
+        "measured": "{ago}に測定",
+        "addStorage": "ストレージを追加"
+    },
+    "kinds": {
+        "coworker": "コワーカー",
+        "shared": "共有ファイル",
+        "brain": "Brain",
+        "uploads": "チャットのアップロード",
+        "caches": "キャッシュ",
+        "logs": "ログ",
+        "system": "システム"
+    },
+    "hints": {
+        "coworker": "ファイル、データベース、メモリ、スキル",
+        "shared": "共有フォルダーとデータベース",
+        "brain": "会社のページと共有スキル",
+        "uploads": "チャットで送信されたファイル",
+        "caches": "インストール時のダウンロード。必要に応じて再取得されます",
+        "logs": "エンジンとコマンドが書き出した内容",
+        "system": "エンジンとオペレーティングシステム"
+    },
+    "parts": {
+        "files": "ファイル",
+        "database": "データベース",
+        "memory": "メモリ",
+        "skills": "スキル",
+        "browser": "ブラウザー"
+    },
+    "coworkerCount": "{count, plural, other {#人のコワーカー}}",
+    "grew": "今週{size}増加",
+    "systemLocked": "マシンの動作に必要です",
+    "empty": "大きなものはありません",
+    "actions": {
+        "delete": "削除",
+        "clear": "クリア"
+    },
+    "confirm": {
+        "deleteTitle": "{name}を削除しますか？",
+        "deleteBody": "{size}が解放されます。元に戻せません。",
+        "deleteFolderBody": "フォルダーとその中身がすべて削除され、{size}が解放されます。元に戻せません。",
+        "deleteManyTitle": "{count, plural, other {#件のファイル}}を削除しますか？",
+        "deleteManyBody": "{size}が解放されます。元に戻せません。",
+        "deleteCta": "削除",
+        "clearTitle": "{name}をクリアしますか？",
+        "clearBody": "{size}が解放されます。コワーカーは次回のインストール時に必要なものを再ダウンロードします。",
+        "clearCta": "クリア",
+        "clearLogsBody": "{size}が解放されます。直近数時間のログは残ります。"
+    },
+    "overview": {
+        "title": "ディスクの使用内容"
+    },
+    "cleanup": {
+        "freeNow": "今すぐ{size}を解放",
+        "why": {
+            "caches": "pip、npm、モデルのダウンロード。必要に応じて再取得されます",
+            "logs": "エンジンとコマンドの古いログ"
+        },
+        "largest": "大きいファイル",
+        "filters": {
+            "all": "すべて",
+            "coworker": "コワーカー",
+            "shared": "共有",
+            "uploads": "アップロード",
+            "caches": "キャッシュ"
+        },
+        "picked": "{count, plural, other {#件のファイル}} · {size}",
+        "unpick": "選択解除",
+        "deletePicked": "削除"
+    },
+    "tabs": {
+        "overview": "概要",
+        "files": "大きいファイル"
+    },
+    "otherCoworkers": "他のコワーカー",
+    "freeAdminOnly": "空き容量を確保できるのはワークスペースの管理者のみです。",
+    "addStorageAdminOnly": "ストレージを追加できるのはワークスペースの管理者のみです。",
+    "freeFailed": "この容量を解放できませんでした。しばらくしてからもう一度お試しください。",
+    "error": {
+        "noEngine": {
+            "title": "マシンがまだありません",
+            "description": "ワークスペースのマシンが最初のコワーカーを実行すると、ストレージが表示されます。"
+        },
+        "unreachable": {
+            "title": "現在ストレージを表示できません",
+            "description": "ワークスペースのマシンが応答しませんでした。復旧すると自動で更新されます。"
+        },
+        "outdated": {
+            "title": "ストレージには新しいマシンが必要です",
+            "description": "ワークスペースのマシンは古いバージョンで動作しています。更新されるとストレージが表示されます。"
+        }
+    }
+}

@@ -236,6 +236,7 @@
         },
         "addStorage": "新增 {gb} GB · {price}/月",
         "dismiss": "關閉磁碟提醒",
+        "seeWhat": "查看佔用內容",
         "cleaned": "機器已自行清空 {size} GB 快取。"
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "用量",
                 "description": "同事每天的花費。"
+            },
+            "storage": {
+                "label": "儲存空間",
+                "description": "佔用機器磁碟的內容。"
             },
             "developers": {
                 "label": "API 與 MCP",

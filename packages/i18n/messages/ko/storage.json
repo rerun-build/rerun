@@ -1,0 +1,99 @@
+{
+    "title": "저장 공간",
+    "description": "머신 디스크를 차지하는 항목",
+    "headline": {
+        "label": "디스크 사용량",
+        "of": "전체 {total}",
+        "free": "{free} 남음",
+        "measured": "{ago} 측정됨",
+        "addStorage": "저장 공간 추가"
+    },
+    "kinds": {
+        "coworker": "동료",
+        "shared": "공유 파일",
+        "brain": "브레인",
+        "uploads": "채팅 업로드",
+        "caches": "캐시",
+        "logs": "로그",
+        "system": "시스템"
+    },
+    "hints": {
+        "coworker": "동료의 파일, 데이터베이스, 기억, 스킬",
+        "shared": "공유 폴더와 데이터베이스",
+        "brain": "회사 페이지와 공유 스킬",
+        "uploads": "채팅에서 보낸 파일",
+        "caches": "설치할 때 받은 파일, 필요하면 다시 받아요",
+        "logs": "엔진과 명령이 남긴 기록",
+        "system": "엔진과 운영체제"
+    },
+    "parts": {
+        "files": "파일",
+        "database": "데이터베이스",
+        "memory": "기억",
+        "skills": "스킬",
+        "browser": "브라우저"
+    },
+    "coworkerCount": "{count, plural, other {동료 #명}}",
+    "grew": "이번 주 {size} 증가",
+    "systemLocked": "머신 실행에 필요해요",
+    "empty": "큰 항목이 없어요",
+    "actions": {
+        "delete": "삭제",
+        "clear": "비우기"
+    },
+    "confirm": {
+        "deleteTitle": "'{name}' 항목을 삭제할까요?",
+        "deleteBody": "{size}만큼 확보돼요. 되돌릴 수 없어요.",
+        "deleteFolderBody": "폴더와 안의 모든 항목이 삭제되어 {size}만큼 확보돼요. 되돌릴 수 없어요.",
+        "deleteManyTitle": "{count, plural, other {파일 #개를 삭제할까요?}}",
+        "deleteManyBody": "{size}만큼 확보돼요. 되돌릴 수 없어요.",
+        "deleteCta": "삭제",
+        "clearTitle": "'{name}' 항목을 비울까요?",
+        "clearBody": "{size}만큼 확보돼요. 동료가 다음 설치 때 필요한 파일을 다시 받아요.",
+        "clearCta": "비우기",
+        "clearLogsBody": "{size}만큼 확보돼요. 최근 몇 시간의 로그는 남아요."
+    },
+    "overview": {
+        "title": "디스크를 채운 항목"
+    },
+    "cleanup": {
+        "freeNow": "지금 {size} 확보",
+        "why": {
+            "caches": "pip, npm, 모델 다운로드, 필요하면 다시 받아요",
+            "logs": "엔진과 명령의 오래된 로그"
+        },
+        "largest": "가장 큰 파일",
+        "filters": {
+            "all": "전체",
+            "coworker": "동료",
+            "shared": "공유",
+            "uploads": "업로드",
+            "caches": "캐시"
+        },
+        "picked": "{count, plural, other {파일 #개}} · {size}",
+        "unpick": "선택 해제",
+        "deletePicked": "삭제"
+    },
+    "tabs": {
+        "overview": "개요",
+        "files": "가장 큰 파일"
+    },
+    "otherCoworkers": "다른 동료",
+    "freeAdminOnly": "워크스페이스 관리자만 공간을 확보할 수 있어요.",
+    "addStorageAdminOnly": "워크스페이스 관리자만 저장 공간을 추가할 수 있어요.",
+    "freeFailed": "공간을 확보하지 못했어요. 잠시 후 다시 시도하세요.",
+    "error": {
+        "noEngine": {
+            "title": "아직 머신이 없어요",
+            "description": "워크스페이스 머신이 첫 동료를 실행하면 저장 공간이 표시돼요."
+        },
+        "unreachable": {
+            "title": "지금은 저장 공간을 볼 수 없어요",
+            "description": "워크스페이스 머신이 응답하지 않았어요. 다시 연결되면 자동으로 새로고침돼요."
+        },
+        "outdated": {
+            "title": "저장 공간을 보려면 최신 머신이 필요해요",
+            "description": "워크스페이스 머신이 이전 버전으로 실행 중이에요. 업데이트되면 저장 공간이 표시돼요."
+        }
+    }
+}

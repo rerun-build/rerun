@@ -236,6 +236,7 @@
         },
         "addStorage": "{gb} GB hinzufügen · {price}/Monat",
         "dismiss": "Festplattenwarnung ausblenden",
+        "seeWhat": "Sehen, was sie füllt",
         "cleaned": "Die Maschine hat bereits selbst {size} GB Caches geleert."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "Verbrauch",
                 "description": "Was die Coworker ausgegeben haben, Tag für Tag."
+            },
+            "storage": {
+                "label": "Speicher",
+                "description": "Was die Festplatte der Maschine belegt."
             },
             "developers": {
                 "label": "API & MCP",

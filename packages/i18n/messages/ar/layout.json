@@ -236,6 +236,7 @@
         },
         "addStorage": "إضافة {gb} غيغابايت · {price}/شهريًا",
         "dismiss": "إخفاء تنبيه القرص",
+        "seeWhat": "عرض ما يملؤه",
         "cleaned": "أفرغ الجهاز بالفعل {size} غيغابايت من الذاكرة المؤقتة بنفسه."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "الاستخدام",
                 "description": "ما أنفقه الزملاء يومًا بيوم."
+            },
+            "storage": {
+                "label": "التخزين",
+                "description": "ما يشغل قرص الجهاز."
             },
             "developers": {
                 "label": "API و MCP",

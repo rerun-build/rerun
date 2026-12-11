@@ -1,0 +1,99 @@
+{
+    "title": "存储",
+    "description": "占用机器磁盘的内容",
+    "headline": {
+        "label": "已用磁盘",
+        "of": "共 {total}",
+        "free": "可用 {free}",
+        "measured": "测量于 {ago}",
+        "addStorage": "添加存储"
+    },
+    "kinds": {
+        "coworker": "同事",
+        "shared": "共享文件",
+        "brain": "Brain",
+        "uploads": "聊天上传",
+        "caches": "缓存",
+        "logs": "日志",
+        "system": "系统"
+    },
+    "hints": {
+        "coworker": "他们的文件、数据库、记忆和技能",
+        "shared": "共享文件夹和数据库",
+        "brain": "公司页面和共享技能",
+        "uploads": "在聊天中发送的文件",
+        "caches": "安装时下载的内容，需要时会重新获取",
+        "logs": "引擎和命令写入的内容",
+        "system": "引擎和操作系统"
+    },
+    "parts": {
+        "files": "文件",
+        "database": "数据库",
+        "memory": "记忆",
+        "skills": "技能",
+        "browser": "浏览器"
+    },
+    "coworkerCount": "{count, plural, other {# 位同事}}",
+    "grew": "本周增加 {size}",
+    "systemLocked": "运行机器所需",
+    "empty": "这里没有大文件",
+    "actions": {
+        "delete": "删除",
+        "clear": "清空"
+    },
+    "confirm": {
+        "deleteTitle": "删除 {name}？",
+        "deleteBody": "将释放 {size}。此操作无法撤销。",
+        "deleteFolderBody": "文件夹及其中的所有内容都将删除，释放 {size}。此操作无法撤销。",
+        "deleteManyTitle": "删除 {count, plural, other {# 个文件}}？",
+        "deleteManyBody": "将释放 {size}。此操作无法撤销。",
+        "deleteCta": "删除",
+        "clearTitle": "清空 {name}？",
+        "clearBody": "将释放 {size}。同事下次安装时会重新下载所需内容。",
+        "clearCta": "清空",
+        "clearLogsBody": "将释放 {size}。最近几小时的日志会保留。"
+    },
+    "overview": {
+        "title": "磁盘被什么占用"
+    },
+    "cleanup": {
+        "freeNow": "立即释放 {size}",
+        "why": {
+            "caches": "pip、npm 和模型的下载内容，需要时会重新获取",
+            "logs": "引擎和命令的旧日志"
+        },
+        "largest": "最大的文件",
+        "filters": {
+            "all": "全部",
+            "coworker": "同事",
+            "shared": "共享",
+            "uploads": "上传",
+            "caches": "缓存"
+        },
+        "picked": "{count, plural, other {# 个文件}} · {size}",
+        "unpick": "取消选择",
+        "deletePicked": "删除"
+    },
+    "tabs": {
+        "overview": "概览",
+        "files": "最大的文件"
+    },
+    "otherCoworkers": "其他同事",
+    "freeAdminOnly": "只有工作区管理员可以释放空间。",
+    "addStorageAdminOnly": "只有工作区管理员可以添加存储。",
+    "freeFailed": "无法释放此空间。请稍后重试。",
+    "error": {
+        "noEngine": {
+            "title": "还没有机器",
+            "description": "工作区的机器运行第一位同事后，这里会显示存储情况。"
+        },
+        "unreachable": {
+            "title": "存储暂时不可用",
+            "description": "工作区的机器没有响应。恢复后会自动刷新。"
+        },
+        "outdated": {
+            "title": "存储需要更新版本的机器",
+            "description": "工作区的机器运行的是旧版本。更新后会显示存储情况。"
+        }
+    }
+}

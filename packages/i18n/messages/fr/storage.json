@@ -1,0 +1,99 @@
+{
+    "title": "Stockage",
+    "description": "Ce qui occupe le disque de la machine",
+    "headline": {
+        "label": "Disque utilisé",
+        "of": "sur {total}",
+        "free": "{free} libres",
+        "measured": "mesuré {ago}",
+        "addStorage": "Ajouter du stockage"
+    },
+    "kinds": {
+        "coworker": "Coworkers",
+        "shared": "Fichiers partagés",
+        "brain": "Brain",
+        "uploads": "Fichiers du chat",
+        "caches": "Caches",
+        "logs": "Journaux",
+        "system": "Système"
+    },
+    "hints": {
+        "coworker": "Leurs fichiers, bases de données, mémoire et skills",
+        "shared": "Le dossier et la base de données partagés",
+        "brain": "Pages de l’entreprise et skills partagés",
+        "uploads": "Fichiers envoyés dans les chats",
+        "caches": "Téléchargements d’installation, récupérés au besoin",
+        "logs": "Ce qu’ont écrit l’engine et les commandes",
+        "system": "L’engine et le système d’exploitation"
+    },
+    "parts": {
+        "files": "Fichiers",
+        "database": "Base de données",
+        "memory": "Mémoire",
+        "skills": "Skills",
+        "browser": "Navigateur"
+    },
+    "coworkerCount": "{count, plural, one {# coworker} other {# coworkers}}",
+    "grew": "{size} cette semaine",
+    "systemLocked": "Nécessaire au fonctionnement de la machine",
+    "empty": "Rien de volumineux ici",
+    "actions": {
+        "delete": "Supprimer",
+        "clear": "Vider"
+    },
+    "confirm": {
+        "deleteTitle": "Supprimer {name} ?",
+        "deleteBody": "Cela libère {size}. Cette action est irréversible.",
+        "deleteFolderBody": "Le dossier et tout son contenu partent, ce qui libère {size}. Action irréversible.",
+        "deleteManyTitle": "Supprimer {count, plural, one {# fichier} other {# fichiers}} ?",
+        "deleteManyBody": "Cela libère {size}. Cette action est irréversible.",
+        "deleteCta": "Supprimer",
+        "clearTitle": "Vider {name} ?",
+        "clearBody": "Cela libère {size}. Les coworkers retéléchargeront ce dont ils ont besoin à leur prochaine installation.",
+        "clearCta": "Vider",
+        "clearLogsBody": "Cela libère {size}. Les journaux des dernières heures restent."
+    },
+    "overview": {
+        "title": "Ce qui remplit le disque"
+    },
+    "cleanup": {
+        "freeNow": "Libérer {size} maintenant",
+        "why": {
+            "caches": "Téléchargements de pip, npm et des modèles, récupérés au besoin",
+            "logs": "Anciens journaux de l’engine et des commandes"
+        },
+        "largest": "Plus gros fichiers",
+        "filters": {
+            "all": "Tout",
+            "coworker": "Coworkers",
+            "shared": "Partagés",
+            "uploads": "Du chat",
+            "caches": "Caches"
+        },
+        "picked": "{count, plural, one {# fichier} other {# fichiers}} · {size}",
+        "unpick": "Désélectionner",
+        "deletePicked": "Supprimer"
+    },
+    "tabs": {
+        "overview": "Vue d’ensemble",
+        "files": "Plus gros fichiers"
+    },
+    "otherCoworkers": "Autres coworkers",
+    "freeAdminOnly": "Seul un admin du workspace peut libérer de l’espace.",
+    "addStorageAdminOnly": "Seul un admin du workspace peut ajouter du stockage.",
+    "freeFailed": "Impossible de libérer cet espace. Réessayez dans un instant.",
+    "error": {
+        "noEngine": {
+            "title": "Pas encore de machine",
+            "description": "Le stockage s’affiche dès que la machine du workspace lance son premier coworker."
+        },
+        "unreachable": {
+            "title": "Le stockage n’est pas disponible pour le moment",
+            "description": "La machine du workspace n’a pas répondu. Tout se rafraîchit seul dès son retour."
+        },
+        "outdated": {
+            "title": "Le stockage demande une machine plus récente",
+            "description": "La machine du workspace utilise une ancienne version. Le stockage s’affiche une fois qu’elle est à jour."
+        }
+    }
+}

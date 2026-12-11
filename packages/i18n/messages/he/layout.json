@@ -236,6 +236,7 @@
         },
         "addStorage": "הוספת {gb} GB · {price} לחודש",
         "dismiss": "סגירת התראת הדיסק",
+        "seeWhat": "לראות מה ממלא אותו",
         "cleaned": "המכונה כבר רוקנה בעצמה {size} GB של מטמון."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "שימוש",
                 "description": "כמה העמיתים הוציאו, יום אחרי יום."
+            },
+            "storage": {
+                "label": "אחסון",
+                "description": "מה תופס את הדיסק של המכונה."
             },
             "developers": {
                 "label": "API ו-MCP",

@@ -1,0 +1,99 @@
+{
+    "title": "Lưu trữ",
+    "description": "Những gì đang chiếm ổ đĩa của máy",
+    "headline": {
+        "label": "Ổ đĩa đã dùng",
+        "of": "trên {total}",
+        "free": "Còn trống {free}",
+        "measured": "đo {ago}",
+        "addStorage": "Thêm dung lượng"
+    },
+    "kinds": {
+        "coworker": "Coworker",
+        "shared": "Tệp dùng chung",
+        "brain": "Brain",
+        "uploads": "Tệp gửi trong chat",
+        "caches": "Bộ nhớ đệm",
+        "logs": "Nhật ký",
+        "system": "Hệ thống"
+    },
+    "hints": {
+        "coworker": "Tệp, cơ sở dữ liệu, bộ nhớ và skill của họ",
+        "shared": "Thư mục và cơ sở dữ liệu dùng chung",
+        "brain": "Trang công ty và skill dùng chung",
+        "uploads": "Tệp được gửi trong các cuộc chat",
+        "caches": "Tệp tải về khi cài đặt, sẽ tải lại khi cần",
+        "logs": "Những gì engine và các lệnh đã ghi",
+        "system": "Engine và hệ điều hành"
+    },
+    "parts": {
+        "files": "Tệp",
+        "database": "Cơ sở dữ liệu",
+        "memory": "Bộ nhớ",
+        "skills": "Skill",
+        "browser": "Trình duyệt"
+    },
+    "coworkerCount": "{count, plural, other {# coworker}}",
+    "grew": "{size} trong tuần này",
+    "systemLocked": "Cần thiết để máy hoạt động",
+    "empty": "Không có gì lớn ở đây",
+    "actions": {
+        "delete": "Xóa",
+        "clear": "Dọn"
+    },
+    "confirm": {
+        "deleteTitle": "Xóa {name}?",
+        "deleteBody": "Thao tác này giải phóng {size}. Không thể hoàn tác.",
+        "deleteFolderBody": "Thư mục và mọi thứ bên trong sẽ bị xóa, giải phóng {size}. Không thể hoàn tác.",
+        "deleteManyTitle": "Xóa {count, plural, other {# tệp}}?",
+        "deleteManyBody": "Thao tác này giải phóng {size}. Không thể hoàn tác.",
+        "deleteCta": "Xóa",
+        "clearTitle": "Dọn {name}?",
+        "clearBody": "Thao tác này giải phóng {size}. Coworker sẽ tải lại những gì cần trong lần cài đặt tiếp theo.",
+        "clearCta": "Dọn",
+        "clearLogsBody": "Thao tác này giải phóng {size}. Nhật ký của vài giờ gần nhất vẫn được giữ."
+    },
+    "overview": {
+        "title": "Những gì đang chiếm ổ đĩa"
+    },
+    "cleanup": {
+        "freeNow": "Giải phóng {size} ngay",
+        "why": {
+            "caches": "Tệp tải về của pip, npm và model, sẽ tải lại khi cần",
+            "logs": "Nhật ký cũ của engine và các lệnh"
+        },
+        "largest": "Tệp lớn nhất",
+        "filters": {
+            "all": "Tất cả",
+            "coworker": "Coworker",
+            "shared": "Dùng chung",
+            "uploads": "Tệp tải lên",
+            "caches": "Bộ nhớ đệm"
+        },
+        "picked": "{count, plural, other {# tệp}} · {size}",
+        "unpick": "Bỏ chọn",
+        "deletePicked": "Xóa"
+    },
+    "tabs": {
+        "overview": "Tổng quan",
+        "files": "Tệp lớn nhất"
+    },
+    "otherCoworkers": "Coworker khác",
+    "freeAdminOnly": "Chỉ quản trị viên của workspace mới có thể giải phóng dung lượng.",
+    "addStorageAdminOnly": "Chỉ quản trị viên của workspace mới có thể thêm dung lượng.",
+    "freeFailed": "Không thể giải phóng dung lượng này. Hãy thử lại sau giây lát.",
+    "error": {
+        "noEngine": {
+            "title": "Chưa có máy",
+            "description": "Mục lưu trữ sẽ hiện khi máy của workspace chạy coworker đầu tiên."
+        },
+        "unreachable": {
+            "title": "Hiện chưa xem được mục lưu trữ",
+            "description": "Máy của workspace không phản hồi. Mục này sẽ tự làm mới ngay khi máy hoạt động lại."
+        },
+        "outdated": {
+            "title": "Mục lưu trữ cần máy phiên bản mới hơn",
+            "description": "Máy của workspace đang chạy phiên bản cũ. Mục lưu trữ sẽ hiện sau khi máy được cập nhật."
+        }
+    }
+}

@@ -1,0 +1,99 @@
+{
+    "title": "儲存空間",
+    "description": "佔用機器磁碟的內容",
+    "headline": {
+        "label": "已用磁碟",
+        "of": "共 {total}",
+        "free": "可用 {free}",
+        "measured": "測量於 {ago}",
+        "addStorage": "新增儲存空間"
+    },
+    "kinds": {
+        "coworker": "同事",
+        "shared": "共用檔案",
+        "brain": "Brain",
+        "uploads": "聊天上傳",
+        "caches": "快取",
+        "logs": "記錄",
+        "system": "系統"
+    },
+    "hints": {
+        "coworker": "他們的檔案、資料庫、記憶和技能",
+        "shared": "共用資料夾和資料庫",
+        "brain": "公司頁面和共用技能",
+        "uploads": "在聊天中傳送的檔案",
+        "caches": "安裝時下載的內容，需要時會重新取得",
+        "logs": "引擎和指令寫入的內容",
+        "system": "引擎和作業系統"
+    },
+    "parts": {
+        "files": "檔案",
+        "database": "資料庫",
+        "memory": "記憶",
+        "skills": "技能",
+        "browser": "瀏覽器"
+    },
+    "coworkerCount": "{count, plural, other {# 位同事}}",
+    "grew": "本週增加 {size}",
+    "systemLocked": "執行機器所需",
+    "empty": "這裡沒有大型檔案",
+    "actions": {
+        "delete": "刪除",
+        "clear": "清除"
+    },
+    "confirm": {
+        "deleteTitle": "刪除 {name}？",
+        "deleteBody": "這會釋放 {size}。此操作無法復原。",
+        "deleteFolderBody": "資料夾及其中所有內容都會刪除，釋放 {size}。此操作無法復原。",
+        "deleteManyTitle": "刪除 {count, plural, other {# 個檔案}}？",
+        "deleteManyBody": "這會釋放 {size}。此操作無法復原。",
+        "deleteCta": "刪除",
+        "clearTitle": "清除 {name}？",
+        "clearBody": "這會釋放 {size}。同事下次安裝時會重新下載所需內容。",
+        "clearCta": "清除",
+        "clearLogsBody": "這會釋放 {size}。最近幾小時的記錄會保留。"
+    },
+    "overview": {
+        "title": "磁碟被什麼佔用"
+    },
+    "cleanup": {
+        "freeNow": "立即釋放 {size}",
+        "why": {
+            "caches": "pip、npm 和模型的下載內容，需要時會重新取得",
+            "logs": "引擎和指令的舊記錄"
+        },
+        "largest": "最大的檔案",
+        "filters": {
+            "all": "全部",
+            "coworker": "同事",
+            "shared": "共用",
+            "uploads": "上傳",
+            "caches": "快取"
+        },
+        "picked": "{count, plural, other {# 個檔案}} · {size}",
+        "unpick": "取消選取",
+        "deletePicked": "刪除"
+    },
+    "tabs": {
+        "overview": "總覽",
+        "files": "最大的檔案"
+    },
+    "otherCoworkers": "其他同事",
+    "freeAdminOnly": "只有工作區管理員可以釋放空間。",
+    "addStorageAdminOnly": "只有工作區管理員可以新增儲存空間。",
+    "freeFailed": "無法釋放這些空間。請稍後再試。",
+    "error": {
+        "noEngine": {
+            "title": "還沒有機器",
+            "description": "工作區的機器執行第一位同事後，這裡就會顯示儲存空間。"
+        },
+        "unreachable": {
+            "title": "儲存空間目前無法使用",
+            "description": "工作區的機器沒有回應。恢復後會自動重新整理。"
+        },
+        "outdated": {
+            "title": "儲存空間需要較新的機器",
+            "description": "工作區的機器執行的是舊版本。更新後就會顯示儲存空間。"
+        }
+    }
+}

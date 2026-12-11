@@ -38,6 +38,7 @@ export type SettingsPage =
     | 'members'
     | 'billing'
     | 'usage'
+    | 'storage'
     | 'developers'
     | 'api_keys'
     | 'webhooks'

@@ -236,6 +236,7 @@
         },
         "addStorage": "{gb} GB toevoegen · {price}/mnd",
         "dismiss": "Schijfwaarschuwing sluiten",
+        "seeWhat": "Bekijk wat hem vult",
         "cleaned": "De machine heeft zelf al {size} GB aan caches leeggemaakt."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "Gebruik",
                 "description": "Wat de coworkers hebben uitgegeven, dag voor dag."
+            },
+            "storage": {
+                "label": "Opslag",
+                "description": "Wat de schijf van de machine vult."
             },
             "developers": {
                 "label": "API & MCP",

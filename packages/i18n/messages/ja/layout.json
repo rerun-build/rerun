@@ -236,6 +236,7 @@
         },
         "addStorage": "{gb}GBを追加 · {price}/月",
         "dismiss": "ディスクの警告を閉じる",
+        "seeWhat": "内訳を見る",
         "cleaned": "マシンがすでに{size}GBのキャッシュを自動で削除しました。"
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "使用状況",
                 "description": "コワーカーが使った量を、日ごとに表示します。"
+            },
+            "storage": {
+                "label": "ストレージ",
+                "description": "マシンのディスクの使用内容を表示します。"
             },
             "developers": {
                 "label": "APIとMCP",

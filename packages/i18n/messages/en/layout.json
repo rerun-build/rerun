@@ -289,6 +289,7 @@
         },
         "addStorage": "Add {gb} GB · {price}/mo",
         "dismiss": "Dismiss the disk warning",
+        "seeWhat": "See what fills it",
         "cleaned": "The machine already emptied {size} GB of caches on its own."
     },
     "machineHealth": {
@@ -355,6 +356,10 @@
             "usage": {
                 "label": "Usage",
                 "description": "What the coworkers spent, day by day."
+            },
+            "storage": {
+                "label": "Storage",
+                "description": "What takes up the machine's disk."
             },
             "developers": {
                 "label": "API & MCP",

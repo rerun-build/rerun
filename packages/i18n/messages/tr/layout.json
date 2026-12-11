@@ -236,6 +236,7 @@
         },
         "addStorage": "{gb} GB ekle · {price}/ay",
         "dismiss": "Disk uyarısını kapat",
+        "seeWhat": "Diski neyin doldurduğunu gör",
         "cleaned": "Makine {size} GB önbelleği kendi kendine boşalttı."
     },
     "machineHealth": {
@@ -302,6 +303,10 @@
             "usage": {
                 "label": "Kullanım",
                 "description": "Coworker'ların günlük harcadıkları."
+            },
+            "storage": {
+                "label": "Depolama",
+                "description": "Makinenin diskini neler dolduruyor."
             },
             "developers": {
                 "label": "API ve MCP",
