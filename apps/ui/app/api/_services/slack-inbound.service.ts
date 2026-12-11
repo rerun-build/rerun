@@ -34,6 +34,7 @@ import {
 } from '@/lib/apps/slack/events'
 import { QUEUED_RETRY_DELAYS_MS, refusedAsArchived, startChat } from '@/lib/chat/start-chat'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { discardBody } from '@/lib/net/discard-body'
 
 type Client = SupabaseClient<Database>
 type SessionUpdate = Database['public']['Tables']['sessions']['Update']
@@ -235,7 +236,7 @@ export async function handleSlackEvent(supabase: Client, connection: SlackConnec
         const conn = await getWorkspaceConnection(connection.workspace_id)
         res = await startChat(conn, agent.engine_agent_id, { message, sessionId: conversation.engineSessionId ?? undefined, source: 'api', author, callableAgentIds: await callableFromSlack(supabase, connection.workspace_id, agent.space_id) }, QUEUED_RETRY_DELAYS_MS)
         archived = await refusedAsArchived(res)
-        await res.body?.cancel().catch(() => {})
+        discardBody(res)
         if (!res.ok && res.status !== 409) throw new Error(`The engine refused the Slack message: ${res.status}`)
     } catch (err) {
         // Slack does not deliver an event again once it was answered: the person hears it failed.

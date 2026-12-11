@@ -16,6 +16,7 @@ import { foremanTurnParams } from './engine-turn'
 import { workspaceHasChiefOfStaff } from './availability.server'
 import { loadForemanState } from './state'
 import { resolveForemanSurface } from './surface.server'
+import { discardBody } from '@/lib/net/discard-body'
 
 export type MemberForemanTurn = { target: AgentChatTarget; runId: string; conversationId: string }
 
@@ -67,7 +68,7 @@ export async function sendForemanTurnAsMember(actor: UserActor, message: string,
     }
     const runId = res.headers.get('x-run-id')
     // The engine buffers the run on its side: leaving the stream reads as one reader leaving.
-    await res.body?.cancel().catch(() => {})
+    discardBody(res)
     if (!runId) throw new Error('The engine accepted the message but did not return a run id.')
     return { target, runId, conversationId: res.headers.get('x-session-id') ?? sessionId }
 }
