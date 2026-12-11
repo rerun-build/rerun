@@ -9,6 +9,7 @@ import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
 import { rewindCardQuerySchema, rewindSharedSchema, rewindViewSchema } from './rewind.js'
+import { freeMachineStorageRequestSchema, machineStorageQuerySchema, machineStorageViewSchema } from './storage.js'
 import {
     agentModelsSchema,
     aiConnectionCreatedSchema,
@@ -189,6 +190,9 @@ export const mobileApi = {
     unshareRewind: hubEndpoint({ method: 'DELETE', path: '/api/v1/rewind/share', response: 'none' }),
     // The reminder of the Home when the machine was saturated long enough in the last 24 hours.
     getMachineSaturation: hubEndpoint({ method: 'GET', path: '/api/v1/machine/saturation', response: machineSaturationViewSchema }),
+    // The Storage screen: what fills the disk of the machine, and freeing a file, a cache or the logs (an admin).
+    getMachineStorage: hubEndpoint({ method: 'GET', path: '/api/v1/machine/storage', query: machineStorageQuerySchema, response: machineStorageViewSchema }),
+    freeMachineStorage: hubEndpoint({ method: 'POST', path: '/api/v1/machine/storage/free', body: freeMachineStorageRequestSchema, response: machineStorageViewSchema, errors: { 403: hubErrorSchema } }),
 
     listAgents: hubEndpoint({ method: 'GET', path: '/api/v1/agents', response: z.array(boardAgentSchema) }),
     createAgent: hubEndpoint({ method: 'POST', path: '/api/v1/agents', body: createCoworkerSchema, response: createdCoworkerSchema }),

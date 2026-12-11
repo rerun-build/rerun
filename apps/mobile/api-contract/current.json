@@ -11980,6 +11980,690 @@
                 "x-mobile-api": "getMachineSaturation"
             }
         },
+        "/api/v1/machine/storage": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "fresh",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "1"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "addStorage": {
+                                            "enum": [
+                                                "yes",
+                                                "adminOnly"
+                                            ],
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "canFree": {
+                                            "type": "boolean"
+                                        },
+                                        "measuring": {
+                                            "type": "boolean"
+                                        },
+                                        "state": {
+                                            "enum": [
+                                                "ready",
+                                                "noEngine",
+                                                "unreachable",
+                                                "outdated"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "storage": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "diskBytes": {
+                                                    "type": "number"
+                                                },
+                                                "measuredAt": {
+                                                    "type": "string"
+                                                },
+                                                "places": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "bytes": {
+                                                                "type": "number"
+                                                            },
+                                                            "clearable": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "coworker": {
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "name"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "grewBytes": {
+                                                                "type": "number"
+                                                            },
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "coworker",
+                                                                    "uploads",
+                                                                    "shared",
+                                                                    "brain",
+                                                                    "caches",
+                                                                    "logs",
+                                                                    "system"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "largest": {
+                                                                "items": {
+                                                                    "properties": {
+                                                                        "action": {
+                                                                            "enum": [
+                                                                                "delete",
+                                                                                "clear"
+                                                                            ],
+                                                                            "nullable": true,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "bytes": {
+                                                                            "type": "number"
+                                                                        },
+                                                                        "folder": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "modifiedAt": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "path": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "ref": {
+                                                                            "nullable": true,
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "agentId": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "path": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "agent"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root",
+                                                                                        "agentId",
+                                                                                        "path"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "path": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "shared"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root",
+                                                                                        "path"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "cache": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "caches"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "logs"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "path",
+                                                                        "bytes",
+                                                                        "modifiedAt",
+                                                                        "folder",
+                                                                        "action",
+                                                                        "ref"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                "type": "array"
+                                                            },
+                                                            "parts": {
+                                                                "items": {
+                                                                    "properties": {
+                                                                        "bytes": {
+                                                                            "type": "number"
+                                                                        },
+                                                                        "part": {
+                                                                            "enum": [
+                                                                                "files",
+                                                                                "database",
+                                                                                "memory",
+                                                                                "skills",
+                                                                                "browser"
+                                                                            ],
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "part",
+                                                                        "bytes"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                "type": "array"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "kind",
+                                                            "bytes",
+                                                            "grewBytes",
+                                                            "largest",
+                                                            "clearable"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "usedBytes": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "diskBytes",
+                                                "usedBytes",
+                                                "measuredAt",
+                                                "places"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "state",
+                                        "storage",
+                                        "measuring",
+                                        "canFree",
+                                        "addStorage"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getMachineStorage"
+            }
+        },
+        "/api/v1/machine/storage/free": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "refs": {
+                                        "items": {
+                                            "oneOf": [
+                                                {
+                                                    "properties": {
+                                                        "agentId": {
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "path": {
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "root": {
+                                                            "enum": [
+                                                                "agent"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "root",
+                                                        "agentId",
+                                                        "path"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "path": {
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "root": {
+                                                            "enum": [
+                                                                "shared"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "root",
+                                                        "path"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "cache": {
+                                                            "minLength": 1,
+                                                            "type": "string"
+                                                        },
+                                                        "root": {
+                                                            "enum": [
+                                                                "caches"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "root"
+                                                    ],
+                                                    "type": "object"
+                                                },
+                                                {
+                                                    "properties": {
+                                                        "root": {
+                                                            "enum": [
+                                                                "logs"
+                                                            ],
+                                                            "type": "string"
+                                                        }
+                                                    },
+                                                    "required": [
+                                                        "root"
+                                                    ],
+                                                    "type": "object"
+                                                }
+                                            ]
+                                        },
+                                        "maxItems": 100,
+                                        "minItems": 1,
+                                        "type": "array"
+                                    }
+                                },
+                                "required": [
+                                    "refs"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "addStorage": {
+                                            "enum": [
+                                                "yes",
+                                                "adminOnly"
+                                            ],
+                                            "nullable": true,
+                                            "type": "string"
+                                        },
+                                        "canFree": {
+                                            "type": "boolean"
+                                        },
+                                        "measuring": {
+                                            "type": "boolean"
+                                        },
+                                        "state": {
+                                            "enum": [
+                                                "ready",
+                                                "noEngine",
+                                                "unreachable",
+                                                "outdated"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "storage": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "diskBytes": {
+                                                    "type": "number"
+                                                },
+                                                "measuredAt": {
+                                                    "type": "string"
+                                                },
+                                                "places": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "bytes": {
+                                                                "type": "number"
+                                                            },
+                                                            "clearable": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "coworker": {
+                                                                "properties": {
+                                                                    "id": {
+                                                                        "type": "string"
+                                                                    },
+                                                                    "name": {
+                                                                        "type": "string"
+                                                                    }
+                                                                },
+                                                                "required": [
+                                                                    "id",
+                                                                    "name"
+                                                                ],
+                                                                "type": "object"
+                                                            },
+                                                            "grewBytes": {
+                                                                "type": "number"
+                                                            },
+                                                            "id": {
+                                                                "type": "string"
+                                                            },
+                                                            "kind": {
+                                                                "enum": [
+                                                                    "coworker",
+                                                                    "uploads",
+                                                                    "shared",
+                                                                    "brain",
+                                                                    "caches",
+                                                                    "logs",
+                                                                    "system"
+                                                                ],
+                                                                "type": "string"
+                                                            },
+                                                            "largest": {
+                                                                "items": {
+                                                                    "properties": {
+                                                                        "action": {
+                                                                            "enum": [
+                                                                                "delete",
+                                                                                "clear"
+                                                                            ],
+                                                                            "nullable": true,
+                                                                            "type": "string"
+                                                                        },
+                                                                        "bytes": {
+                                                                            "type": "number"
+                                                                        },
+                                                                        "folder": {
+                                                                            "type": "boolean"
+                                                                        },
+                                                                        "modifiedAt": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "path": {
+                                                                            "type": "string"
+                                                                        },
+                                                                        "ref": {
+                                                                            "nullable": true,
+                                                                            "oneOf": [
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "agentId": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "path": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "agent"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root",
+                                                                                        "agentId",
+                                                                                        "path"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "path": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "shared"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root",
+                                                                                        "path"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "cache": {
+                                                                                            "minLength": 1,
+                                                                                            "type": "string"
+                                                                                        },
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "caches"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                },
+                                                                                {
+                                                                                    "properties": {
+                                                                                        "root": {
+                                                                                            "enum": [
+                                                                                                "logs"
+                                                                                            ],
+                                                                                            "type": "string"
+                                                                                        }
+                                                                                    },
+                                                                                    "required": [
+                                                                                        "root"
+                                                                                    ],
+                                                                                    "type": "object"
+                                                                                }
+                                                                            ]
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "path",
+                                                                        "bytes",
+                                                                        "modifiedAt",
+                                                                        "folder",
+                                                                        "action",
+                                                                        "ref"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                "type": "array"
+                                                            },
+                                                            "parts": {
+                                                                "items": {
+                                                                    "properties": {
+                                                                        "bytes": {
+                                                                            "type": "number"
+                                                                        },
+                                                                        "part": {
+                                                                            "enum": [
+                                                                                "files",
+                                                                                "database",
+                                                                                "memory",
+                                                                                "skills",
+                                                                                "browser"
+                                                                            ],
+                                                                            "type": "string"
+                                                                        }
+                                                                    },
+                                                                    "required": [
+                                                                        "part",
+                                                                        "bytes"
+                                                                    ],
+                                                                    "type": "object"
+                                                                },
+                                                                "type": "array"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "id",
+                                                            "kind",
+                                                            "bytes",
+                                                            "grewBytes",
+                                                            "largest",
+                                                            "clearable"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "usedBytes": {
+                                                    "type": "number"
+                                                }
+                                            },
+                                            "required": [
+                                                "diskBytes",
+                                                "usedBytes",
+                                                "measuredAt",
+                                                "places"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "state",
+                                        "storage",
+                                        "measuring",
+                                        "canFree",
+                                        "addStorage"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "403": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "freeMachineStorage"
+            }
+        },
         "/api/v1/me": {
             "get": {
                 "parameters": [],

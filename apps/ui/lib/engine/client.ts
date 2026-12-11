@@ -49,6 +49,7 @@ export {
 
 export { getEngineDoctor, getEngineHealth, getMachineResources, requestEngineUpdate } from './client/health'
 export type { EngineUpdateArtifact } from './client/health'
+export { clearMachineStorage, getMachineStorage } from './client/storage'
 
 export { createConnection, deleteConnection, getConnectionUsage, listConnections, patchConnection, probeCustomEndpoint, setBoxBackups, setBoxDefault, setBoxRoutes, updateConnectionKeys } from './client/connections'
 
