@@ -345,6 +345,32 @@ describe('listCatalogServices', () => {
         const [read] = db.chainsOn('services')
         expect(read.find(call => call.method === 'not')?.args).toEqual(['slug', 'in', '(typeform,nifty)'])
     })
+
+    // Typeform signs in through Rerun's own app on the classic cloud, through Composio in white label.
+    it('says how to connect an app with the ways the edition offers alone', async () => {
+        vi.stubEnv('COMPOSIO_WHITE_LABEL_API_KEY', 'neutral-key')
+        const server = { name: 'typeform', transport: 'http', url: 'https://rerun.test/api/mcp/typeform' }
+        const manifest = {
+            slug: 'typeform',
+            name: 'Typeform',
+            authMethods: [
+                { id: 'managed', label: 'Connect', kind: 'managed', recommended: true, managed: { provider: 'typeform' }, mcpServers: [server] },
+                { id: 'composio', label: 'Connect', kind: 'composio', recommended: true, composio: { toolkit: 'typeform', whiteLabelAuthConfigId: 'ac_neutral', allowedTools: [] }, mcpServers: [server] },
+            ],
+        }
+        withServiceRole(fakeSupabase(table => (table === 'services' ? { data: [{ slug: 'typeform', name: 'Typeform', icon: null, category: 'productivity', summary: '', manifest, verified: true }] } : undefined)))
+        try {
+            const [classic] = await listCatalogServices()
+            const [whiteLabel] = await listCatalogServices({ edition: 'white_label' })
+
+            expect(classic).toMatchObject({ thirdParty: false })
+            expect(classic.setupReason).not.toMatch(/several ways/i)
+            expect(whiteLabel).toMatchObject({ thirdParty: true })
+            expect(whiteLabel.setupReason).not.toMatch(/several ways/i)
+        } finally {
+            vi.unstubAllEnvs()
+        }
+    })
 })
 
 describe('searchServices', () => {

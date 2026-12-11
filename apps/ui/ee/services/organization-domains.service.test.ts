@@ -370,4 +370,19 @@ describe('the former root', () => {
         await check()
         expect(row().status).toBe('active')
     })
+
+    // `<key>._acme.rerun.work` is a CNAME to `<key>._acme.teamhq.cloud`, where the edge answers.
+    it('keeps a pages domain that delegated its challenge under the former root', async () => {
+        const PAGES = 'pages.acme.com'
+        await addOrganizationDomain(ours(), PAGES, 'pages')
+        const pages = domains().find(domain => domain.hostname === PAGES) as Record<string, string>
+        const key = pages.verification_token.slice(-12)
+        zone[`check-${pages.verification_token.slice(-8)}.${PAGES}`] = { cname: ['edge.rerun.work'] }
+        zone[`_acme-challenge.${PAGES}`] = { cname: [`${key}._acme.rerun.work`] }
+        publish(pages.verification_token, PAGES)
+        pages.last_checked_at = '2026-01-01T00:00:00Z'
+        await checkOrganizationDomain(ours(), pages.id, dns)
+        expect(pages.status).toBe('active')
+        expect(await servedDomainHostnames(world.client)).toEqual([`*.${PAGES} ${key}._acme.teamhq.cloud`])
+    })
 })

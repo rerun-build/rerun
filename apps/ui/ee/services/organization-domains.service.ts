@@ -5,7 +5,7 @@ import { getDomain } from 'tldts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 import type { Database } from '@/app/api/database.types'
-import { publicDns, readDomain, verificationName, type DnsResolver } from '@/ee/lib/organizations/domain-dns'
+import { publicDns, readDomain, verificationName, type DnsResolver, type DomainChallenge } from '@/ee/lib/organizations/domain-dns'
 import { nextDomainState, toDomainProblem, toDomainStatus, type DomainProblem, type DomainStatus } from '@/ee/lib/organizations/domain-state'
 import { isPagesHostname, isReservedHostname, normalizeHostname } from '@/ee/lib/organizations/hostname'
 import { forgetOrganizationBrands, organizationOfHost } from '@/ee/services/organization-brand.service'
@@ -47,9 +47,11 @@ const routedName = (row: Pick<DomainRow, 'hostname' | 'kind' | 'verification_tok
 // A pages domain gets one wildcard certificate, through a DNS challenge it delegates to us: its
 // `_acme-challenge` points at a name of ours, where the edge writes the answer. Never a certificate per
 // page, which would spend the 50 a week Let's Encrypt gives a registered domain. `_acme` is no slug.
-function challengeOf(row: Pick<DomainRow, 'hostname' | 'verification_token'>): { name: string; target: string } | null {
+function challengeOf(row: Pick<DomainRow, 'hostname' | 'verification_token'>): DomainChallenge | null {
     const root = organizationRootDomain()
-    return root ? { name: `_acme-challenge.${row.hostname}`, target: `${row.verification_token.slice(-12)}._acme.${root}` } : null
+    if (!root) return null
+    const key = row.verification_token.slice(-12)
+    return { name: `_acme-challenge.${row.hostname}`, target: `${key}._acme.${root}`, formerTargets: legacyRootDomains().map(legacy => `${key}._acme.${legacy}`) }
 }
 
 function requireEdge(): string {

@@ -3,6 +3,7 @@ import { z } from 'zod'
 
 import { brandText } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
+import { workspaceEdition } from '@/lib/services/editions'
 import { asNumber, mcpArg, parseArgs, requireConfirmation } from '@/lib/mcp/args'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount } from '@/supabase/supabase-helpers'
@@ -25,7 +26,7 @@ const detachArgs = z.object({ agentId: mcpArg.required('agentId'), key: mcpArg.s
 export const connectorTools: Record<string, AccountToolHandler> = {
     search_connectors: async ({ workspaceId, args }) => {
         const { query, category } = parseArgs(searchArgs, args)
-        const results = await onlyServedInWorkspace(await searchCatalogServices(query, category), workspaceId)
+        const results = await onlyServedInWorkspace(await searchCatalogServices(query, category, await workspaceEdition(workspaceId)), workspaceId)
         const brand = await workspaceBrand(workspaceId)
         return { connectors: results.map(({ slug, name, category, summary, setup, setupReason }) => ({ slug, name, category, summary, setup, setupReason: brandText(setupReason, brand) })) }
     },
@@ -33,9 +34,9 @@ export const connectorTools: Record<string, AccountToolHandler> = {
     list_connectors: async ({ workspaceId, args }) => {
         const { limit, offset, category } = parseArgs(catalogPageArgs, args)
         const supabase = createServiceRoleClient()
-        const except = await hiddenSlugsOf(workspaceId)
+        const [except, edition] = await Promise.all([hiddenSlugsOf(workspaceId), workspaceEdition(workspaceId)])
         const [results, { data: total }] = await Promise.all([
-            listCatalogServices({ category, limit, offset, except }),
+            listCatalogServices({ category, limit, offset, except, edition }),
             selectCount(supabase, 'services', { enabled: true, category: category || undefined, slug: { notIn: except } }),
         ])
 
