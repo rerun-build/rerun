@@ -75,6 +75,7 @@ import type { GeneralThreadFeed } from './threads/useGeneralThreads'
 import { Transcript } from './Transcript'
 import { QuoteBanner, QuoteReplyContext, useQuoteReply, type QuoteSide } from './QuoteReply'
 import { useTranscriptWindow } from './transcript-window'
+import { transcriptScrollProps } from './transcript-scroll'
 import { useReadAbove } from './useReadAbove'
 import { BLUR_ABOVE_FOOTER, useThreadScroll } from './useThreadScroll'
 
@@ -442,6 +443,10 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open, focusMessageId, focusRef: thread.focusRef }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 
+    const timeChatOpen = () => {
+        if (focused && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
+    }
+
     return (
         <QuoteReplyContext value={quoteReply}>
             <Animated.View style={[{ flex: 1, paddingBottom: LIFTS_BY_SLIDING ? insets.bottom : 0 }, lift]}>
@@ -456,30 +461,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
                         keyboardShouldPersistTaps="handled"
                         scrollEventThrottle={64}
                         maintainVisibleContentPosition={KEEP_PLACE_ABOVE}
-                        onScroll={({ nativeEvent }) => {
-                            thread.onScroll(nativeEvent)
-                            const { contentOffset, layoutMeasurement } = nativeEvent
-                            // A screen from the top of what is drawn, the stretch before it comes in above.
-                            // Past what the phone holds, the turns before it are read from the hub, then drawn the same way.
-                            above.onScroll(contentOffset.y, nativeEvent.contentSize.height, layoutMeasurement.height)
-                            liveScreen.onScroll(contentOffset.y, layoutMeasurement.height)
-                        }}
-                        onScrollBeginDrag={() => {
-                            above.onDragStart()
-                            thread.onDragStart()
-                        }}
-                        onScrollEndDrag={({ nativeEvent: { velocity } }) => thread.onDragEnd(velocity?.y)}
-                        onMomentumScrollEnd={thread.onMomentumEnd}
-                        onLayout={event => {
-                            above.onViewport(event.nativeEvent.layout.height)
-                            thread.onViewport(event.nativeEvent.layout.height)
-                            liveScreen.onViewport(event.nativeEvent.layout.height)
-                        }}
-                        onContentSizeChange={(_, height) => {
-                            if (focused && chat.history === 'ready') endTiming('chat open', `${chat.messages.length} messages, ${chat.fresh ? 'from the hub' : 'kept on the phone'}`)
-                            thread.onContentHeight(height)
-                            if (chat.history === 'ready' && !loadingOlder) above.onContentHeight(height)
-                        }}
+                        {...transcriptScrollProps({ thread, above, liveScreen, readsAbove: chat.history === 'ready' && !loadingOlder, onContentSize: timeChatOpen })}
                         contentContainerStyle={{ flexGrow: 1, justifyContent: empty ? 'center' : 'flex-end', width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: insets.top + CHAT_HEADER_HEIGHT + spacing.lg, paddingBottom: footerHeight + BLUR_ABOVE_FOOTER, paddingHorizontal: spacing.xl - 4 }}
                     >
                         {chat.history === 'loading' && <ConversationSkeleton />}
