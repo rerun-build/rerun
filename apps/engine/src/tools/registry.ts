@@ -13,6 +13,7 @@ import { selfTools } from './builtin/self.js'
 import { scheduleTools } from './builtin/schedule.js'
 import { triggerTools } from './builtin/trigger.js'
 import { delegateTools } from './builtin/delegate.js'
+import { delegationRoutes } from '../agents/routing.js'
 import { callAgentTools } from './builtin/call-agent.js'
 import { teamTools } from './builtin/team.js'
 import { createAgentTools } from './builtin/create-agent.js'
@@ -170,7 +171,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (config.selfImprovement.enabled) add('self', selfTools(ctx))
     if (cfg.schedule) add('schedule', scheduleTools(ctx))
     if (cfg.trigger) add('trigger', triggerTools(ctx))
-    if (cfg.delegate) add('delegate', delegateTools(ctx))
+    if (cfg.delegate) add('delegate', delegateTools(ctx, await delegationRoutes(ctx.agent)))
     if (cfg.callAgent && ctx.callTargets?.length) add('callAgent', callAgentTools(ctx))
     if (cfg.team) add('team', teamTools(ctx))
     // The Chief of Staff creates coworkers with its own account tools, which these would replace.

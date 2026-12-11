@@ -56,6 +56,7 @@ const { agentDir, workspaceDir } = await import('../../config/paths.js')
 const { delegateTools } = await import('./delegate.js')
 const { listUsageRuns } = await import('../../db/repos/usage-runs.js')
 const { getRun, listRunsByAgent } = await import('../../db/repos/runs.js')
+const { createConnection } = await import('../../connections/store.js')
 
 const WHOLE_DAY = { from: '2000-01-01T00:00:00.000Z', to: '2999-01-01T00:00:00.000Z', limit: 1000 }
 
@@ -354,5 +355,45 @@ describe('delegate_tasks', () => {
         runs.script = () => ({})
         const { ctx } = ctxWith()
         expect(await delegate(ctx, [{ task: 'quiet' }])).toBe('## Task 1 — quiet\n(the sub-coworker returned no text)')
+    })
+})
+
+describe('delegate_tasks with the routes of Smart routing', () => {
+    const route = (name: string, pick: { connectionId: string; model: string } | null, effort: 'low' | 'high' | null) => ({ id: name, name, description: `asks for ${name}`, examples: [], pick, effort, template: null })
+    let haiku: { connectionId: string; model: string }
+
+    beforeAll(async () => {
+        const connection = await createConnection({ name: 'Claude', provider: 'anthropic', models: ['claude-haiku-4-8'], extraModels: [], keys: { ANTHROPIC_API_KEY: 'sk-ant-test' } } as never)
+        haiku = { connectionId: connection.id, model: 'claude-haiku-4-8' }
+    })
+
+    type DelegateTool = { inputSchema: { shape: { tasks: { element: { shape: Record<string, { description?: string; unwrap: () => { options: string[] } }> } } } }; execute: (input: unknown, options: unknown) => Promise<string> }
+    const toolOf = (tools: ReturnType<typeof delegateTools>) => tools.delegate_tasks as unknown as DelegateTool
+    const schemaOf = (tools: ReturnType<typeof delegateTools>) => toolOf(tools).inputSchema.shape.tasks.element.shape
+
+    it('offers no route without routes, and the names of the routes when there are some', () => {
+        const { ctx } = ctxWith()
+        expect(schemaOf(delegateTools(ctx))).not.toHaveProperty('route')
+        const route_ = schemaOf(delegateTools(ctx, [route('Quick tasks', haiku, null), route('Code', null, 'high')])).route
+        expect(route_.unwrap().options).toEqual(['Quick tasks', 'Code'])
+        expect(route_.description).toContain('"Quick tasks": The first message asks for Quick tasks.')
+    })
+
+    it("runs a task that names a route on the route's model, one without on the caller's, and never routes the child again", async () => {
+        const { ctx } = ctxWith({ effort: 'low' })
+        const tools = delegateTools(ctx, [route('Quick tasks', haiku, null)])
+        await toolOf(tools).execute({ tasks: [{ task: 'a', route: 'Quick tasks' }, { task: 'b' }] }, { toolCallId: 'c', messages: [] })
+        const byPrompt = Object.fromEntries(runs.started.map(run => [run.prompt, run.child.config]))
+        expect(byPrompt.a).toMatchObject({ connectionId: haiku.connectionId, provider: 'anthropic', model: 'claude-haiku-4-8', effort: null, smartRouting: false })
+        expect(byPrompt.b).toMatchObject({ connectionId: 'conn-1', provider: 'openrouter', model: 'acme/large', effort: 'low', smartRouting: false })
+    })
+
+    it("keeps the caller's model with the route's effort when the route has no model, or one that cannot run", async () => {
+        const { ctx } = ctxWith({ effort: 'low' })
+        const tools = delegateTools(ctx, [route('Code', null, 'high'), route('Gone', { connectionId: 'deleted', model: 'x' }, null)])
+        await toolOf(tools).execute({ tasks: [{ task: 'code', route: 'Code' }, { task: 'gone', route: 'Gone' }] }, { toolCallId: 'c', messages: [] })
+        const byPrompt = Object.fromEntries(runs.started.map(run => [run.prompt, run.child.config]))
+        expect(byPrompt.code).toMatchObject({ model: 'acme/large', effort: 'high' })
+        expect(byPrompt.gone).toMatchObject({ model: 'acme/large', effort: 'low' })
     })
 })

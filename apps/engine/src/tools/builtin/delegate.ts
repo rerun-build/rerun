@@ -1,9 +1,10 @@
-import { errorMessage } from '@rerun/contracts'
+import { errorMessage, routeCriterion, type ModelRoute } from '@rerun/contracts'
 import { rm } from 'node:fs/promises'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { createAgent } from '../../agents/factory.js'
 import { unloadAgent } from '../../agents/registry.js'
+import { usableRoutePick } from '../../agents/routing.js'
 import { deleteAgentIndex } from '../../db/repos/agents.js'
 import { adoptDelegateRuns } from '../../db/repos/runs.js'
 import { createSession } from '../../db/repos/sessions.js'
@@ -30,7 +31,13 @@ const MAX_CONCURRENCY = 4
 
 type SubProgress = SubRunProgress & { id: string; title: string }
 
-export function delegateTools(ctx: RunContext): ToolSet {
+// `routes`: the workspace's Smart routing routes, when it has some. Each task may then name one, and its
+// sub-coworker runs on that route's model instead of the caller's.
+export function delegateTools(ctx: RunContext, routes: readonly ModelRoute[] = []): ToolSet {
+    const routeNames = routes.map(route => route.name)
+    const routeField = routeNames.length
+        ? { route: z.enum(routeNames as [string, ...string[]]).optional().describe(`The kind of task, which picks the model the sub-coworker runs on. Leave it out to run it on your own model. ${routes.map(route => `"${route.name}": ${routeCriterion(route)}`).join(' ')}`) }
+        : {}
     return {
         delegate_tasks: tool({
             description:
@@ -42,6 +49,7 @@ export function delegateTools(ctx: RunContext): ToolSet {
                             title: z.string().optional().describe('Short label shown in the UI'),
                             task: z.string().describe('A clear, self-contained instruction for the sub-coworker'),
                             context: z.string().optional().describe('Optional background the sub-coworker needs to do the task'),
+                            ...routeField,
                         }),
                     )
                     .min(1)
@@ -55,6 +63,8 @@ export function delegateTools(ctx: RunContext): ToolSet {
 
                 const runOne = async (index: number): Promise<string> => {
                     const { task, context } = tasks[index]
+                    const routeName = (tasks[index] as { route?: string }).route
+                    const route = routes.find(candidate => candidate.name === routeName)
                     const current = progress[index]
                     beginSubRun(current)
                     emit()
@@ -89,6 +99,15 @@ export function delegateTools(ctx: RunContext): ToolSet {
                     config.provider = ctx.provider
                     config.model = ctx.model
                     config.effort = ctx.effort ?? null
+                    // A route the caller named moves the task to that route's model, or keeps the
+                    // caller's with the route's effort when the route has no model of its own.
+                    if (route) {
+                        const pick = route.pick ? await usableRoutePick(route.pick) : null
+                        if (pick) Object.assign(config, pick, { effort: route.effort })
+                        else config.effort = route.effort ?? config.effort
+                    }
+                    // Its model is set: a delegate never picks a route of its own.
+                    config.smartRouting = false
                     const child = await createAgent({ config, soul: ctx.agent.soul, keys: ctx.agent.env })
                     child.hubAgentId = ctx.agent.id
                     const taskSignal = registerSubRunStop(current.id)
