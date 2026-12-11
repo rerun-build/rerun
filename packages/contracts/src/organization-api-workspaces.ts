@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
-import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, newWorkspaceMemberSchema, operation, organizationWorkspaceSchema, pageOf, queryBoolean, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath, workspaceRoleSchema } from './organization-api-schemas.js'
+import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, newWorkspaceMemberSchema, operation, organizationWorkspaceSchema, pageOf, queryBoolean, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath } from './organization-api-schemas.js'
+import { workspaceRoleSchema } from './board.js'
 
 // The operations of the organization API on its clients' workspaces: the workspaces themselves, their
 // members and invitations, their Boxes and their coworkers. Assembled into `organizationApi`.

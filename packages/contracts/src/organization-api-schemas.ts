@@ -1,6 +1,7 @@
 import { z } from 'zod'
 
 import type { HubMethod } from './hub-endpoint.js'
+import { workspaceRoleSchema } from './board.js'
 import { CREDITS_PER_USD } from './credits.js'
 import { workspaceModelSettingsSchema } from './organization-models.js'
 import { organizationThemeSchema } from './theme-variables.js'
@@ -63,11 +64,10 @@ export const externalIdSchema = z
     .regex(/^[^\p{C}]+$/u, 'No control characters')
 
 export const emailSchema = z.string().trim().toLowerCase().max(320).email()
-export const workspaceRoleSchema = z.enum(['admin', 'member'])
 export const boxScopeSchema = z.enum(['all', 'assigned']).describe('`all`: every Box open to the workspace; `assigned`: only the Boxes the member is given.')
 export const teamRoleSchema = z.enum(['owner', 'admin'])
-export const creditsSchema = z.number().int().min(1).max(10_000_000).describe(`Whole credits: ${CREDITS_PER_USD} credits = $1.`)
-export const requestIdSchema = z.guid().describe('Drawn once per intent and sent again on every retry of it: the same id never moves credit twice.')
+const creditsSchema = z.number().int().min(1).max(10_000_000).describe(`Whole credits: ${CREDITS_PER_USD} credits = $1.`)
+const requestIdSchema = z.guid().describe('Drawn once per intent and sent again on every retry of it: the same id never moves credit twice.')
 
 export const pageQuery = z.object({
     limit: z.coerce.number().int().min(1).max(100).default(50),
@@ -104,9 +104,9 @@ export const organizationViewSchema = z.object({
 })
 export type OrganizationView = z.infer<typeof organizationViewSchema>
 
-export const httpsUrl = z.string().trim().max(500).url().startsWith('https://')
+const httpsUrl = z.string().trim().max(500).url().startsWith('https://')
 
-export const THEME_DESCRIPTION =
+const THEME_DESCRIPTION =
     'The full theme: `light` and `dark` map a variable of the app (`background`, `primary`, `radius`, `relief-solid`…) to its value, `fonts` sets `text`, `heading` and `code` (`{ "source": "google", "family": "Fraunces" }`; a font file is uploaded from the console only and kept while its `fileName` is sent again), `css` is added after it as it is, without `@import` nor links to other sites. Every value is checked against its kind. Null goes back to the single `color`.'
 
 export const updateOrganizationBrandSchema = z
@@ -223,7 +223,7 @@ export type OrganizationTemplate = z.infer<typeof organizationTemplateSchema>
 
 export const templateNameSchema = z.string().trim().min(1).max(50)
 export const templateDescriptionSchema = z.string().trim().max(500)
-export const coworkerIdsSchema = z.array(z.guid()).min(1).max(20).describe('Coworkers of the workspace, captured as they are now: their soul, skills, files, schedules and tools.')
+const coworkerIdsSchema = z.array(z.guid()).min(1).max(20).describe('Coworkers of the workspace, captured as they are now: their soul, skills, files, schedules and tools.')
 
 export const createOrganizationTemplateSchema = z.object({
     name: templateNameSchema,
@@ -335,7 +335,7 @@ export const memberPath = { ...workspacePath, userId: z.guid() }
 export const invitationPath = { ...workspacePath, invitationId: z.guid() }
 export const templatePath = { templateId: z.guid() }
 
-export type OperationInput = {
+type OperationInput = {
     method: HubMethod
     // Under ORGANIZATION_API_BASE, parameters in braces, each declared in `params`.
     path: `/${string}`
