@@ -225,6 +225,22 @@
         "summarized": "{count, plural, one {Önceki # mesaj özetlendi} other {Önceki # mesaj özetlendi}}",
         "recovered": "~{tokens} token geri kazanıldı"
     },
+    "routeDivider": {
+        "label": "Akıllı yönlendirme",
+        "otherwise": "Diğer her şey",
+        "why": "Neden",
+        "whyTitle": "Neden {route}",
+        "boundary": {
+            "first-message": "Akıllı yönlendirme bu sohbetin ilk mesajını okudu.",
+            "compaction": "Akıllı yönlendirme, bu sohbet özetlendikten sonra mesajı yeniden okudu.",
+            "idle": "Akıllı yönlendirme, önbelleğin bir sohbeti tuttuğu süreden uzun bir aradan sonra mesajı yeniden okudu."
+        },
+        "matched": "Eşleşen rota:",
+        "matchedSure": "Eşleşen rota, %{percent} emin:",
+        "unsure": "Hiçbir rota net bir eşleşme değildi, bu yüzden bu sohbet yedek model olan {model} ile çalışıyor.",
+        "unavailable": "Akıllı yönlendirme zamanında yanıt vermedi, bu yüzden bu sohbet yedek model olan {model} ile çalışıyor.",
+        "stays": "Önbelleği çalışmaya devam etsin diye bu sohbet bir sonraki araya veya özete kadar {model} ile kalır."
+    },
     "providerSwitch": {
         "limit": "{plan} sınırına ulaşıldı · {model}",
         "limitUntil": "{plan} sınırına ulaşıldı · {time} saatine kadar {model}",

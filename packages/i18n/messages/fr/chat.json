@@ -225,6 +225,22 @@
         "summarized": "{count, plural, one {# message précédent résumé} other {# messages précédents résumés}}",
         "recovered": "~{tokens} tokens récupérés"
     },
+    "routeDivider": {
+        "label": "Routage intelligent",
+        "otherwise": "Tout le reste",
+        "why": "Pourquoi",
+        "whyTitle": "Pourquoi {route}",
+        "boundary": {
+            "first-message": "Le routage intelligent a lu le premier message de cette conversation.",
+            "compaction": "Le routage intelligent a relu le message une fois cette conversation résumée.",
+            "idle": "Le routage intelligent a relu le message après une pause plus longue que la durée du cache."
+        },
+        "matched": "Le message correspond à la route :",
+        "matchedSure": "Le message correspond à la route, avec {percent} % de certitude :",
+        "unsure": "Aucune route ne correspondait clairement : cette conversation utilise donc {model}, son modèle de secours.",
+        "unavailable": "Le routage intelligent n’a pas répondu à temps : cette conversation utilise donc {model}, son modèle de secours.",
+        "stays": "Cette conversation reste sur {model} jusqu’à la prochaine pause ou au prochain résumé, pour que son cache continue de servir."
+    },
     "providerSwitch": {
         "limit": "Limite {plan} atteinte · {model}",
         "limitUntil": "Limite {plan} atteinte · {model} jusqu’à {time}",

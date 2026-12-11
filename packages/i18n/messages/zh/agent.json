@@ -632,6 +632,9 @@
         "loading": "加载中",
         "empty": "没有可用的模型",
         "workspaceDefault": "工作区默认",
+        "smartRouting": "智能路由",
+        "smartRoutingLead": "将每个对话交给合适的模型",
+        "smartRoutingNoRoute": "请先在 AI 服务商中添加路由",
         "pinned": "已置顶",
         "pin": "置顶 {model}",
         "unpin": "取消置顶 {model}",
@@ -693,12 +696,27 @@
         "connected": "已连接",
         "manage": "管理连接"
     },
+    "coworkerRoutes": {
+        "title": "路由",
+        "workspaceRoutes": "工作区路由",
+        "ownRoutes": "专属路由",
+        "followsReason": "自定义后即可更改此同事的路由",
+        "customize": "自定义",
+        "reset": "使用工作区路由",
+        "editWorkspace": "编辑工作区路由",
+        "full": "最多 {max} 条路由"
+    },
     "runModelField": {
         "label": "模型",
         "placeholder": "选择模型",
         "coworkerDefault": "同事默认",
         "coworkerDefaultWithModel": "同事默认 · {model}",
-        "current": "当前"
+        "current": "当前",
+        "smartRouting": "智能路由",
+        "smartRoutingHint": "保存时选择路由",
+        "smartRoutingRoute": "智能路由 → {route}（{model}）",
+        "smartRoutingOther": "智能路由 → 其他情况（{model}）",
+        "smartRoutingNoRoute": "请先在 AI 服务商中添加路由"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "您的图片"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "其他情况",
+        "routeWhy": "智能路由，把握 {confidence}%，依据{boundary}",
+        "routeBoundary": {
+            "first-message": "第一条消息",
+            "compaction": "摘要后的第一条消息",
+            "idle": "停顿后的第一条消息"
+        },
+        "routeUnsure": "智能路由没有找到明确匹配：使用回退模型",
+        "routeUnavailable": "智能路由未响应：使用回退模型",
         "empty": {
             "title": "还没有运行",
             "description": "同事的每次运行都会记录在这里，您可以逐步查看它做了什么以及原因。"

@@ -1,4 +1,4 @@
-import { customProbeResultSchema, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { customProbeResultSchema, type BoxRoutes, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 
 import {
     boxConnectionSchema,
@@ -38,6 +38,11 @@ export async function setBoxDefault(conn: EngineConnection, pick: BoxDefault | n
 // The whole list at once: its order is the setting.
 export async function setBoxBackups(conn: EngineConnection, next: BoxBackupModels): Promise<void> {
     await request(conn, '/connections/backups', { method: 'PUT', body: JSON.stringify(next) }, () => undefined)
+}
+
+// Smart routing: its switch and the whole list at once, like the backups.
+export async function setBoxRoutes(conn: EngineConnection, next: BoxRoutes): Promise<void> {
+    await request(conn, '/connections/routes', { method: 'PUT', body: JSON.stringify(next) }, () => undefined)
 }
 
 // The engine stores a connection, then reads what it serves before it answers: a subscription's own

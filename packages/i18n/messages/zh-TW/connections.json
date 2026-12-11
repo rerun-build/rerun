@@ -180,7 +180,8 @@
         "codeExpired": "代碼已過期，請重新開始",
         "deleteFailed": "無法刪除連結",
         "defaultFailed": "無法變更預設模型",
-        "backupsFailed": "無法儲存備用模型"
+        "backupsFailed": "無法儲存備用模型",
+        "routesFailed": "無法儲存路由"
     },
     "addProvider": {
         "addKey": "新增金鑰"
@@ -264,6 +265,7 @@
         "adminOnly": "只有管理員可以變更 AI 供應商",
         "groups": {
             "default": "預設模型",
+            "routes": "路由",
             "backups": "備用",
             "lastResort": "最後手段"
         },
@@ -280,6 +282,88 @@
             "stopped": "沒有自己模型的同事已停止。請修正 {source} 或選擇其他模型。",
             "noOtherModel": "沒有其他可用的模型。請先新增方案或 API 金鑰。",
             "change": "變更"
+        },
+        "routes": {
+            "auto": "智慧路由",
+            "otherwise": "其他情況",
+            "followsDefault": "預設模型（{model}）",
+            "add": "新增路由",
+            "full": "最多 {max} 條路由",
+            "notReady": "{source} 尚未就緒：此路由改用預設模型執行",
+            "remove": "刪除路由",
+            "done": "完成",
+            "removeExample": "移除「{example}」",
+            "pickTemplate": "哪一種任務？",
+            "custom": {
+                "name": "自訂路由",
+                "description": "描述您自己的任務類型"
+            },
+            "templates": {
+                "quick": {
+                    "name": "快速問題",
+                    "description": "提出簡短的事實問題、詢問定義或快速查詢",
+                    "example1": "東京現在幾點？",
+                    "example2": "EBITDA 是什麼意思？"
+                },
+                "rewrite": {
+                    "name": "改寫與翻譯",
+                    "description": "要求改寫、縮短、校對、翻譯或排版訊息中附上的文字",
+                    "example1": "把這封郵件寫短一點",
+                    "example2": "把這段翻成西班牙文"
+                },
+                "summaries": {
+                    "name": "摘要",
+                    "description": "要求摘要一封電子郵件、一份文件、一個網頁或一串討論",
+                    "example1": "摘要這串討論",
+                    "example2": "這份 PDF 在說什麼？"
+                },
+                "digests": {
+                    "name": "例行摘要",
+                    "description": "像例行工作那樣，要求定期摘要或狀態更新",
+                    "example1": "每日新潛在客戶摘要",
+                    "example2": "未結案工單的每週狀態"
+                },
+                "inbox": {
+                    "name": "收件匣整理",
+                    "description": "要求整理、標記或封存收到的電子郵件或訊息，但不寫信給任何人",
+                    "example1": "整理我的未讀郵件",
+                    "example2": "封存電子報"
+                },
+                "code": {
+                    "name": "程式碼",
+                    "description": "要求撰寫、審查或除錯程式碼或腳本",
+                    "example1": "修正這個儲存庫中失敗的測試",
+                    "example2": "寫一個重新命名這些檔案的腳本"
+                },
+                "planning": {
+                    "name": "規劃與策略",
+                    "description": "要求擬定計畫、策略，或權衡各種選項做出決定",
+                    "example1": "規劃我們新方案的推出",
+                    "example2": "我們該漲價嗎？"
+                },
+                "analysis": {
+                    "name": "深度分析",
+                    "description": "要求分多個步驟分析資料、數字或文件並得出結論",
+                    "example1": "上個月的銷售為什麼下滑？",
+                    "example2": "比較這三份合約"
+                },
+                "clients": {
+                    "name": "客戶訊息",
+                    "description": "要求撰寫客戶或潛在客戶會閱讀的內容",
+                    "example1": "回覆這位客戶的客訴",
+                    "example2": "為這位潛在客戶寫一份提案"
+                }
+            },
+            "whenPlaceholder": "提出簡短問題、查詢或要求摘要",
+            "thenRun": "執行模型",
+            "exampleAdd": "範例",
+            "examplesFull": "最多 {max} 個範例",
+            "name": "路由名稱",
+            "when": "當第一則訊息……",
+            "toggle": "自動路由",
+            "autoLead": "把每段對話交給合適的模型",
+            "groupLight": "較輕量 · {model}",
+            "groupStrong": "較強大 · {model}"
         },
         "backups": {
             "add": "新增備用模型",

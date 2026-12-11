@@ -632,6 +632,9 @@
         "loading": "טוען",
         "empty": "אין מודלים זמינים",
         "workspaceDefault": "ברירת המחדל של סביבת העבודה",
+        "smartRouting": "ניתוב חכם",
+        "smartRoutingLead": "שולח כל שיחה למודל המתאים",
+        "smartRoutingNoRoute": "קודם צריך להוסיף נתיב בספקי AI",
         "pinned": "מוצמדים",
         "pin": "הצמדת {model}",
         "unpin": "ביטול הצמדה של {model}",
@@ -693,12 +696,27 @@
         "connected": "מחובר",
         "manage": "לנהל חיבורים"
     },
+    "coworkerRoutes": {
+        "title": "נתיבים",
+        "workspaceRoutes": "הנתיבים של סביבת העבודה",
+        "ownRoutes": "נתיבים משלו",
+        "followsReason": "אפשר להתאים אישית כדי לשנות את הנתיבים של העמית הזה",
+        "customize": "להתאים אישית",
+        "reset": "להשתמש בנתיבים של סביבת העבודה",
+        "editWorkspace": "לערוך את הנתיבים של סביבת העבודה",
+        "full": "עד {max} נתיבים"
+    },
     "runModelField": {
         "label": "מודל",
         "placeholder": "לבחור מודל",
         "coworkerDefault": "ברירת המחדל של העמית",
         "coworkerDefaultWithModel": "ברירת המחדל של העמית · {model}",
-        "current": "נוכחי"
+        "current": "נוכחי",
+        "smartRouting": "ניתוב חכם",
+        "smartRoutingHint": "בוחר נתיב בזמן השמירה",
+        "smartRoutingRoute": "ניתוב חכם ← {route} ({model})",
+        "smartRoutingOther": "ניתוב חכם ← כל דבר אחר ({model})",
+        "smartRoutingNoRoute": "קודם צריך להוסיף נתיב בספקי AI"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "התמונה שלך"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "כל דבר אחר",
+        "routeWhy": "ניתוב חכם, בוודאות של {confidence}%, על סמך {boundary}",
+        "routeBoundary": {
+            "first-message": "ההודעה הראשונה",
+            "compaction": "ההודעה הראשונה אחרי סיכום",
+            "idle": "ההודעה הראשונה אחרי הפסקה"
+        },
+        "routeUnsure": "הניתוב החכם לא מצא התאמה ברורה: מודל הגיבוי",
+        "routeUnavailable": "הניתוב החכם לא הגיב: מודל הגיבוי",
         "empty": {
             "title": "עדיין אין הרצות",
             "description": "כל הרצה של העמית שלך מתועדת כאן, כדי שתוכל לבדוק שלב אחר שלב מה הוא עשה ולמה."

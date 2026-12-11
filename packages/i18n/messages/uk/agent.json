@@ -632,6 +632,9 @@
         "loading": "Завантаження",
         "empty": "Немає доступних моделей",
         "workspaceDefault": "Типова для робочого простору",
+        "smartRouting": "Розумна маршрутизація",
+        "smartRoutingLead": "Надсилає кожен чат до потрібної моделі",
+        "smartRoutingNoRoute": "Спершу додайте маршрут в AI-провайдерах",
         "pinned": "Закріплені",
         "pin": "Закріпити {model}",
         "unpin": "Відкріпити {model}",
@@ -693,12 +696,27 @@
         "connected": "Підключено",
         "manage": "Керувати підключеннями"
     },
+    "coworkerRoutes": {
+        "title": "Маршрути",
+        "workspaceRoutes": "Маршрути робочого простору",
+        "ownRoutes": "Власні маршрути",
+        "followsReason": "Налаштуйте, щоб змінити маршрути цього колеги",
+        "customize": "Налаштувати",
+        "reset": "Використовувати маршрути робочого простору",
+        "editWorkspace": "Змінити маршрути робочого простору",
+        "full": "Максимум маршрутів: {max}"
+    },
     "runModelField": {
         "label": "Модель",
         "placeholder": "Виберіть модель",
         "coworkerDefault": "Типова для колеги",
         "coworkerDefaultWithModel": "Типова для колеги · {model}",
-        "current": "Поточна"
+        "current": "Поточна",
+        "smartRouting": "Розумна маршрутизація",
+        "smartRoutingHint": "Вибирає маршрут під час збереження",
+        "smartRoutingRoute": "Розумна маршрутизація → {route} ({model})",
+        "smartRoutingOther": "Розумна маршрутизація → Усе інше ({model})",
+        "smartRoutingNoRoute": "Спершу додайте маршрут в AI-провайдерах"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Ваше зображення"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Усе інше",
+        "routeWhy": "Розумна маршрутизація, впевненість {confidence}%, за: {boundary}",
+        "routeBoundary": {
+            "first-message": "перше повідомлення",
+            "compaction": "перше повідомлення після підсумку",
+            "idle": "перше повідомлення після паузи"
+        },
+        "routeUnsure": "Розумна маршрутизація не знайшла чіткого збігу: резервна модель",
+        "routeUnavailable": "Розумна маршрутизація не відповіла: резервна модель",
         "empty": {
             "title": "Запусків ще немає",
             "description": "Тут записується кожен запуск колеги, тож можна покроково переглянути, що він зробив і чому."

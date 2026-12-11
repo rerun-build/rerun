@@ -6,14 +6,14 @@ import { readModelPins } from '@/app/api/_services/model-pins.service'
 import { ApiError } from '@/lib/api-error'
 import { getBrand } from '@/lib/brand/server'
 import { refusal } from '@/lib/i18n/action-error'
-import { getAgent as engineGetAgent, listConnections, patchAgent as enginePatchAgent } from '@/lib/engine/client'
+import { getAgent as engineGetAgent, listConnections, patchAgent as enginePatchAgent, supportsModelRoutes } from '@/lib/engine/client'
 import { brandConnections, creditGatesModels, creditWindowView, planWindowView, rerunCreditOf } from '@/lib/engine/ai-sources'
 import { assertModelOffered, runsOnOrganizationKey, withOrganizationCatalog } from '@/ee/services/organization-workspace-models.service'
 import { boxDefaultPick, connectionGroups } from '@/lib/engine/model-groups'
 import type { EngineAgentConfigPatch, EngineConnection } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { RERUN_CONNECTION_ID, type AgentModels, type ModelChoice, type PinnedModel, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, routableRoutes, type AgentModels, type ModelChoice, type PinnedModel, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
 import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 
 // A coworker's model is part of what it is: setting it takes `manage`. On one whose conversations are
@@ -56,7 +56,18 @@ export async function readAgentModels(ctx: WorkspaceContext, agentId: string): P
         boxDefault: boxDefaultPick(list.default, groups),
         backups: { own: detail.config.backups !== null, chain: detail.config.backups ?? list.backups.backups, rerunCredit: list.backups.rerunCreditLastResort },
         pinnedToTop,
+        // Its own routes when it has them, the workspace's otherwise; the workspace's switch decides.
+        smartRouting: { on: detail.config.smartRouting === true, available: list.routes.enabled && routableRoutes(detail.config.routes ?? list.routes.routes).length > 0 },
     }
+}
+
+// Smart routing on or off for one coworker. Its model stays: it is the fallback of every conversation
+// no route fits. An engine older than Smart routing would drop the field without a word.
+export async function setAgentSmartRouting(ctx: WorkspaceContext, agentId: string, on: boolean): Promise<void> {
+    const { conn, engineAgentId } = await targetOf(ctx, agentId, 'manage')
+    if (on && !(await supportsModelRoutes(conn))) throw new ApiError(400, refusal('smartRoutingNeedsUpdate'))
+    await enginePatchAgent(conn, engineAgentId, { smartRouting: on })
+    void emitCoworkerChange(agentId, 'coworker.updated', { fields: ['smartRouting'], smartRouting: on })
 }
 
 // Same patch as the web picker: a pin names its connection's provider, and following the box clears

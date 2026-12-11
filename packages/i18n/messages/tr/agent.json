@@ -632,6 +632,9 @@
         "loading": "Yükleniyor",
         "empty": "Kullanılabilir model yok",
         "workspaceDefault": "Çalışma alanı varsayılanı",
+        "smartRouting": "Akıllı yönlendirme",
+        "smartRoutingLead": "Her sohbeti doğru modele gönderir",
+        "smartRoutingNoRoute": "Önce Yapay zeka sağlayıcıları bölümünde bir rota ekleyin",
         "pinned": "Sabitlenenler",
         "pin": "{model} modelini sabitle",
         "unpin": "{model} sabitlemesini kaldır",
@@ -693,12 +696,27 @@
         "connected": "Bağlı",
         "manage": "Bağlantıları yönet"
     },
+    "coworkerRoutes": {
+        "title": "Rotalar",
+        "workspaceRoutes": "Çalışma alanı rotaları",
+        "ownRoutes": "Kendi rotaları",
+        "followsReason": "Bu coworker'ın rotalarını değiştirmek için özelleştirin",
+        "customize": "Özelleştir",
+        "reset": "Çalışma alanı rotalarını kullan",
+        "editWorkspace": "Çalışma alanı rotalarını düzenle",
+        "full": "En fazla {max} rota"
+    },
     "runModelField": {
         "label": "Model",
         "placeholder": "Model seçin",
         "coworkerDefault": "Coworker varsayılanı",
         "coworkerDefaultWithModel": "Coworker varsayılanı · {model}",
-        "current": "Geçerli"
+        "current": "Geçerli",
+        "smartRouting": "Akıllı yönlendirme",
+        "smartRoutingHint": "Kaydettiğinizde bir rota seçer",
+        "smartRoutingRoute": "Akıllı yönlendirme → {route} ({model})",
+        "smartRoutingOther": "Akıllı yönlendirme → Diğer her şey ({model})",
+        "smartRoutingNoRoute": "Önce Yapay zeka sağlayıcıları bölümünde bir rota ekleyin"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Görseliniz"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Diğer her şey",
+        "routeWhy": "Akıllı yönlendirme, %{confidence} emin, okunan: {boundary}",
+        "routeBoundary": {
+            "first-message": "ilk mesaj",
+            "compaction": "özetten sonraki ilk mesaj",
+            "idle": "aradan sonraki ilk mesaj"
+        },
+        "routeUnsure": "Akıllı yönlendirme net bir eşleşme bulamadı: yedek model",
+        "routeUnavailable": "Akıllı yönlendirme yanıt vermedi: yedek model",
         "empty": {
             "title": "Henüz çalıştırma yok",
             "description": "Coworker'ınızın her çalıştırması burada kaydedilir; böylece ne yaptığını ve nedenini adım adım inceleyebilirsiniz."

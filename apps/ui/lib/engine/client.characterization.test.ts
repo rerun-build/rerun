@@ -399,8 +399,15 @@ describe('engine capabilities', () => {
         const checks = Object.keys(engine).filter(name => name.startsWith('supports'))
         expect(checks.sort()).toEqual(
             [
+                'supportsAgentBackups',
                 'supportsAutomationEffort',
                 'supportsBrainSearch',
+                'supportsBrowserAllowedSites',
+                'supportsBrowserFreshSession',
+                'supportsBrowserKeepConsentBanners',
+                'supportsCoworkerIntro',
+                'supportsModelRoutes',
+                'supportsReadOnly',
                 'supportsBrainSkillAudience',
                 'supportsCustomHeaders',
                 'supportsCustomProvider',

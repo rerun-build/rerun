@@ -632,6 +632,9 @@
         "loading": "Lädt",
         "empty": "Keine Modelle verfügbar",
         "workspaceDefault": "Workspace-Standard",
+        "smartRouting": "Intelligentes Routing",
+        "smartRoutingLead": "Schickt jeden Chat an das passende Modell",
+        "smartRoutingNoRoute": "Füge zuerst eine Route unter KI-Anbieter hinzu",
         "pinned": "Angeheftet",
         "pin": "{model} anheften",
         "unpin": "{model} lösen",
@@ -693,12 +696,27 @@
         "connected": "Verbunden",
         "manage": "Verbindungen verwalten"
     },
+    "coworkerRoutes": {
+        "title": "Routen",
+        "workspaceRoutes": "Workspace-Routen",
+        "ownRoutes": "Eigene Routen",
+        "followsReason": "Wähle Anpassen, um die Routen dieses Coworkers zu ändern",
+        "customize": "Anpassen",
+        "reset": "Workspace-Routen verwenden",
+        "editWorkspace": "Workspace-Routen bearbeiten",
+        "full": "Bis zu {max} Routen"
+    },
     "runModelField": {
         "label": "Modell",
         "placeholder": "Modell wählen",
         "coworkerDefault": "Coworker-Standard",
         "coworkerDefaultWithModel": "Coworker-Standard · {model}",
-        "current": "Aktuell"
+        "current": "Aktuell",
+        "smartRouting": "Intelligentes Routing",
+        "smartRoutingHint": "Wählt beim Speichern eine Route",
+        "smartRoutingRoute": "Intelligentes Routing → {route} ({model})",
+        "smartRoutingOther": "Intelligentes Routing → Alles andere ({model})",
+        "smartRoutingNoRoute": "Füge zuerst eine Route unter KI-Anbieter hinzu"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Dein Bild"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Alles andere",
+        "routeWhy": "Intelligentes Routing, {confidence} % sicher, bei {boundary}",
+        "routeBoundary": {
+            "first-message": "der ersten Nachricht",
+            "compaction": "der ersten Nachricht nach einer Zusammenfassung",
+            "idle": "der ersten Nachricht nach einer Pause"
+        },
+        "routeUnsure": "Intelligentes Routing fand keinen klaren Treffer: das Ausweichmodell",
+        "routeUnavailable": "Intelligentes Routing hat nicht geantwortet: das Ausweichmodell",
         "empty": {
             "title": "Noch keine Ausführungen",
             "description": "Jede Ausführung deines Coworkers wird hier aufgezeichnet, damit du Schritt für Schritt prüfen kannst, was er getan hat und warum."

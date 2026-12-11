@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const mocks = vi.hoisted(() => ({ getAgentContextAction: vi.fn() }))
 vi.mock('@/app/api/_actions/agent.actions', () => ({ getAgentContextAction: mocks.getAgentContextAction }))
 
-const pinned = (model: string) => ({ model: { connectionId: 'claude-1', model, effort: null, resolvedConnectionId: 'claude-1', resolvedModel: model, loaded: true }, setup: null })
+const pinned = (model: string) => ({ model: { connectionId: 'claude-1', model, effort: null, resolvedConnectionId: 'claude-1', resolvedModel: model, smartRouting: false, ownRoutes: null, loaded: true }, setup: null })
 
 const toolPart = (toolName: string, input: unknown, state = 'output-available') => ({ type: 'dynamic-tool', toolName, toolCallId: `call-${toolName}`, state, input, output: {} })
 

@@ -632,6 +632,9 @@
         "loading": "Laden…",
         "empty": "Geen modellen beschikbaar",
         "workspaceDefault": "Standaard van de workspace",
+        "smartRouting": "Slimme routering",
+        "smartRoutingLead": "Stuurt elke chat naar het juiste model",
+        "smartRoutingNoRoute": "Voeg eerst een route toe in AI-providers",
         "pinned": "Vastgezet",
         "pin": "{model} vastzetten",
         "unpin": "{model} losmaken",
@@ -693,12 +696,27 @@
         "connected": "Gekoppeld",
         "manage": "Koppelingen beheren"
     },
+    "coworkerRoutes": {
+        "title": "Routes",
+        "workspaceRoutes": "Workspace-routes",
+        "ownRoutes": "Eigen routes",
+        "followsReason": "Kies Aanpassen om de routes van deze coworker te wijzigen",
+        "customize": "Aanpassen",
+        "reset": "De workspace-routes gebruiken",
+        "editWorkspace": "De workspace-routes bewerken",
+        "full": "Tot {max} routes"
+    },
     "runModelField": {
         "label": "Model",
         "placeholder": "Kies een model",
         "coworkerDefault": "Standaard van de coworker",
         "coworkerDefaultWithModel": "Standaard van de coworker · {model}",
-        "current": "Huidig"
+        "current": "Huidig",
+        "smartRouting": "Slimme routering",
+        "smartRoutingHint": "Kiest een route bij het opslaan",
+        "smartRoutingRoute": "Slimme routering → {route} ({model})",
+        "smartRoutingOther": "Slimme routering → Al het andere ({model})",
+        "smartRoutingNoRoute": "Voeg eerst een route toe in AI-providers"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Jouw afbeelding"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Al het andere",
+        "routeWhy": "Slimme routering, {confidence}% zeker, bij {boundary}",
+        "routeBoundary": {
+            "first-message": "het eerste bericht",
+            "compaction": "het eerste bericht na een samenvatting",
+            "idle": "het eerste bericht na een pauze"
+        },
+        "routeUnsure": "Slimme routering vond geen duidelijke match: het reservemodel",
+        "routeUnavailable": "Slimme routering gaf geen antwoord: het reservemodel",
         "empty": {
             "title": "Nog geen runs",
             "description": "Elke run van je coworker wordt hier vastgelegd, zodat je stap voor stap kunt zien wat hij deed en waarom."

@@ -632,6 +632,9 @@
         "loading": "Cargando",
         "empty": "No hay modelos disponibles",
         "workspaceDefault": "Predeterminado del workspace",
+        "smartRouting": "Enrutamiento inteligente",
+        "smartRoutingLead": "Envía cada conversación al modelo adecuado",
+        "smartRoutingNoRoute": "Primero añade una ruta en Proveedores de IA",
         "pinned": "Fijados",
         "pin": "Fijar {model}",
         "unpin": "Dejar de fijar {model}",
@@ -693,12 +696,27 @@
         "connected": "Conectado",
         "manage": "Gestionar conexiones"
     },
+    "coworkerRoutes": {
+        "title": "Rutas",
+        "workspaceRoutes": "Rutas del workspace",
+        "ownRoutes": "Rutas propias",
+        "followsReason": "Personaliza para cambiar las rutas de este coworker",
+        "customize": "Personalizar",
+        "reset": "Usar las rutas del workspace",
+        "editWorkspace": "Editar las rutas del workspace",
+        "full": "Hasta {max} rutas"
+    },
     "runModelField": {
         "label": "Modelo",
         "placeholder": "Elige un modelo",
         "coworkerDefault": "Predeterminado del coworker",
         "coworkerDefaultWithModel": "Predeterminado del coworker · {model}",
-        "current": "Actual"
+        "current": "Actual",
+        "smartRouting": "Enrutamiento inteligente",
+        "smartRoutingHint": "Elige una ruta al guardar",
+        "smartRoutingRoute": "Enrutamiento inteligente → {route} ({model})",
+        "smartRoutingOther": "Enrutamiento inteligente → Todo lo demás ({model})",
+        "smartRoutingNoRoute": "Primero añade una ruta en Proveedores de IA"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Tu imagen"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Todo lo demás",
+        "routeWhy": "Enrutamiento inteligente, {confidence} % seguro, en {boundary}",
+        "routeBoundary": {
+            "first-message": "el primer mensaje",
+            "compaction": "el primer mensaje tras un resumen",
+            "idle": "el primer mensaje tras una pausa"
+        },
+        "routeUnsure": "El enrutamiento inteligente no halló una ruta clara: modelo de respaldo",
+        "routeUnavailable": "El enrutamiento inteligente no respondió: modelo de respaldo",
         "empty": {
             "title": "Aún no hay ejecuciones",
             "description": "Cada ejecución de tu coworker queda registrada aquí, para que veas paso a paso qué hizo y por qué."

@@ -180,7 +180,8 @@
         "codeExpired": "Codul a expirat, începeți din nou",
         "deleteFailed": "Conexiunea nu a putut fi ștearsă",
         "defaultFailed": "Modelul implicit nu a putut fi schimbat",
-        "backupsFailed": "Modelele de rezervă nu au putut fi salvate"
+        "backupsFailed": "Modelele de rezervă nu au putut fi salvate",
+        "routesFailed": "Rutele nu au putut fi salvate"
     },
     "addProvider": {
         "addKey": "Adăugați cheia"
@@ -264,6 +265,7 @@
         "adminOnly": "Doar un administrator poate schimba furnizorii AI",
         "groups": {
             "default": "Model implicit",
+            "routes": "Rute",
             "backups": "Rezerve",
             "lastResort": "Ultima soluție"
         },
@@ -280,6 +282,88 @@
             "stopped": "Coworkerii fără model propriu sunt opriți. Reparați {source} sau alegeți alt model.",
             "noOtherModel": "Niciun alt model nu este pregătit. Adăugați mai întâi un plan sau o cheie API.",
             "change": "Schimbați"
+        },
+        "routes": {
+            "auto": "Rutare inteligentă",
+            "otherwise": "Orice altceva",
+            "followsDefault": "Model implicit ({model})",
+            "add": "Adăugați o rută",
+            "full": "Cel mult {max} rute",
+            "notReady": "{source} nu este pregătit: această rută rulează pe modelul implicit",
+            "remove": "Ștergeți ruta",
+            "done": "Gata",
+            "removeExample": "Eliminați „{example}”",
+            "pickTemplate": "Ce tip de sarcină?",
+            "custom": {
+                "name": "Rută personalizată",
+                "description": "Descrieți propriul tip de sarcină"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Întrebări rapide",
+                    "description": "pune o întrebare scurtă despre un fapt, cere o definiție sau o căutare rapidă",
+                    "example1": "Cât este ora în Tokyo?",
+                    "example2": "Ce înseamnă EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Rescriere și traducere",
+                    "description": "cere rescrierea, scurtarea, corectarea, traducerea sau formatarea unui text pe care îl conține",
+                    "example1": "Scurtați acest e-mail",
+                    "example2": "Traduceți asta în spaniolă"
+                },
+                "summaries": {
+                    "name": "Rezumate",
+                    "description": "cere rezumatul unui e-mail, al unui document, al unei pagini web sau al unei conversații",
+                    "example1": "Rezumați această conversație",
+                    "example2": "Ce spune acest PDF?"
+                },
+                "digests": {
+                    "name": "Rezumate de rutină",
+                    "description": "cere un rezumat periodic sau o actualizare de stare, cum face o rutină",
+                    "example1": "Rezumat zilnic al lead-urilor noi",
+                    "example2": "Starea săptămânală a tichetelor deschise"
+                },
+                "inbox": {
+                    "name": "Sortarea e-mailurilor",
+                    "description": "cere sortarea, etichetarea sau arhivarea e-mailurilor ori mesajelor primite, fără a scrie cuiva",
+                    "example1": "Sortați e-mailurile mele necitite",
+                    "example2": "Arhivați newsletterele"
+                },
+                "code": {
+                    "name": "Cod",
+                    "description": "cere să fie scris, verificat sau depanat cod ori un script",
+                    "example1": "Reparați testul care eșuează în acest repository",
+                    "example2": "Scrieți un script care redenumește aceste fișiere"
+                },
+                "planning": {
+                    "name": "Planificare și strategie",
+                    "description": "cere un plan, o strategie sau o decizie care cântărește opțiunile",
+                    "example1": "Planificați lansarea noii noastre oferte",
+                    "example2": "Ar trebui să ne creștem prețurile?"
+                },
+                "analysis": {
+                    "name": "Analiză aprofundată",
+                    "description": "cere analiza unor date, cifre sau documente în mai mulți pași și formularea unor concluzii",
+                    "example1": "De ce au scăzut vânzările luna trecută?",
+                    "example2": "Comparați aceste trei contracte"
+                },
+                "clients": {
+                    "name": "Mesaje pentru clienți",
+                    "description": "cere să fie scris ceva ce va citi un client sau un potențial client",
+                    "example1": "Răspundeți la reclamația acestui client",
+                    "example2": "Scrieți o ofertă pentru acest potențial client"
+                }
+            },
+            "whenPlaceholder": "pune o întrebare scurtă, cere o căutare sau un rezumat",
+            "thenRun": "Rulează pe",
+            "exampleAdd": "Exemplu",
+            "examplesFull": "Cel mult {max} exemple",
+            "name": "Numele rutei",
+            "when": "Când primul mesaj…",
+            "toggle": "Rutare automată",
+            "autoLead": "Trimite fiecare chat la modelul potrivit",
+            "groupLight": "Mai ușor · {model}",
+            "groupStrong": "Mai puternic · {model}"
         },
         "backups": {
             "add": "Adăugați o rezervă",

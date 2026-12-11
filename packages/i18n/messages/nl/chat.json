@@ -225,6 +225,22 @@
         "summarized": "{count, plural, one {# eerder bericht samengevat} other {# eerdere berichten samengevat}}",
         "recovered": "~{tokens} tokens vrijgemaakt"
     },
+    "routeDivider": {
+        "label": "Slimme routering",
+        "otherwise": "Al het andere",
+        "why": "Waarom",
+        "whyTitle": "Waarom {route}",
+        "boundary": {
+            "first-message": "Slimme routering las het eerste bericht van deze chat.",
+            "compaction": "Slimme routering las het bericht opnieuw nadat deze chat was samengevat.",
+            "idle": "Slimme routering las het bericht opnieuw na een pauze die langer duurde dan de cache een chat bewaart."
+        },
+        "matched": "Het paste bij de route:",
+        "matchedSure": "Het paste bij de route, {percent}% zeker:",
+        "unsure": "Geen route paste duidelijk, dus deze chat draait op {model}, het reservemodel.",
+        "unavailable": "Slimme routering antwoordde niet op tijd, dus deze chat draait op {model}, het reservemodel.",
+        "stays": "Deze chat blijft op {model} tot de volgende pauze of samenvatting, zodat de cache blijft werken."
+    },
     "providerSwitch": {
         "limit": "Limiet van {plan} bereikt · {model}",
         "limitUntil": "Limiet van {plan} bereikt · {model} tot {time}",

@@ -1,6 +1,7 @@
 import {
     commonReasoningEffort,
     ENGINE_CAPABILITY_AGENT_BACKUPS,
+    ENGINE_CAPABILITY_MODEL_ROUTES,
     ENGINE_CAPABILITY_AUTOMATION_EFFORT,
     ENGINE_CAPABILITY_BRAIN_SEARCH,
     ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES,
@@ -118,6 +119,8 @@ const CAPABILITY_CHECKS = {
     supportsBrowserFreshSession: ENGINE_CAPABILITY_BROWSER_FRESH_SESSION,
     // The coworker keeps a backup chain of its own: an older box drops it from the PATCH without a word.
     supportsAgentBackups: ENGINE_CAPABILITY_AGENT_BACKUPS,
+    // Smart routing: the workspace's routes, a coworker's own, and a route picked per conversation.
+    supportsModelRoutes: ENGINE_CAPABILITY_MODEL_ROUTES,
     // A read-only coworker only reads on a box that lists this: an older one keeps every tool.
     supportsReadOnly: ENGINE_CAPABILITY_READ_ONLY,
     supportsCoworkerIntro: ENGINE_CAPABILITY_COWORKER_INTRO,
@@ -165,6 +168,7 @@ export const {
     supportsBrowserKeepConsentBanners,
     supportsBrowserFreshSession,
     supportsAgentBackups,
+    supportsModelRoutes,
     supportsReadOnly,
     supportsCoworkerIntro,
 } = capabilityChecks(CAPABILITY_CHECKS)

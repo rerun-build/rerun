@@ -180,7 +180,8 @@
         "codeExpired": "De code is verlopen, begin opnieuw",
         "deleteFailed": "Kon de verbinding niet verwijderen",
         "defaultFailed": "Kon het standaardmodel niet wijzigen",
-        "backupsFailed": "Kon de reservemodellen niet opslaan"
+        "backupsFailed": "Kon de reservemodellen niet opslaan",
+        "routesFailed": "Kon de routes niet opslaan"
     },
     "addProvider": {
         "addKey": "Sleutel toevoegen"
@@ -264,6 +265,7 @@
         "adminOnly": "Alleen een beheerder kan de AI-providers wijzigen",
         "groups": {
             "default": "Standaardmodel",
+            "routes": "Routes",
             "backups": "Reservemodellen",
             "lastResort": "Laatste redmiddel"
         },
@@ -280,6 +282,88 @@
             "stopped": "Coworkers zonder eigen model staan stil. Herstel {source} of kies een ander model.",
             "noOtherModel": "Er is geen ander model klaar. Voeg eerst een abonnement of API-sleutel toe.",
             "change": "Wijzigen"
+        },
+        "routes": {
+            "auto": "Slimme routering",
+            "otherwise": "Al het andere",
+            "followsDefault": "Standaardmodel ({model})",
+            "add": "Route toevoegen",
+            "full": "Tot {max} routes",
+            "notReady": "{source} is niet klaar: deze route draait op het standaardmodel",
+            "remove": "Route verwijderen",
+            "done": "Klaar",
+            "removeExample": "‘{example}’ verwijderen",
+            "pickTemplate": "Wat voor taak?",
+            "custom": {
+                "name": "Eigen route",
+                "description": "Beschrijf je eigen soort taak"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Snelle vragen",
+                    "description": "een korte feitelijke vraag stelt, of om een definitie of iets snel opzoeken vraagt",
+                    "example1": "Hoe laat is het in Tokio?",
+                    "example2": "Wat betekent EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Herschrijven en vertalen",
+                    "description": "vraagt om een meegestuurde tekst te herschrijven, in te korten, na te lezen, te vertalen of op te maken",
+                    "example1": "Maak deze e-mail korter",
+                    "example2": "Vertaal dit naar het Spaans"
+                },
+                "summaries": {
+                    "name": "Samenvattingen",
+                    "description": "vraagt om een e-mail, document, webpagina of thread samen te vatten",
+                    "example1": "Vat deze thread samen",
+                    "example2": "Wat staat er in deze pdf?"
+                },
+                "digests": {
+                    "name": "Routine-overzichten",
+                    "description": "vraagt om een terugkerend overzicht of een statusupdate, zoals een routine doet",
+                    "example1": "Dagelijkse samenvatting van nieuwe leads",
+                    "example2": "Wekelijkse status van de open tickets"
+                },
+                "inbox": {
+                    "name": "Inbox sorteren",
+                    "description": "vraagt om inkomende e-mails of berichten te sorteren, te labelen of te archiveren, zonder iemand te schrijven",
+                    "example1": "Sorteer mijn ongelezen e-mails",
+                    "example2": "Archiveer de nieuwsbrieven"
+                },
+                "code": {
+                    "name": "Code",
+                    "description": "vraagt om code of een script te schrijven, te reviewen of te debuggen",
+                    "example1": "Repareer de falende test in deze repository",
+                    "example2": "Schrijf een script dat deze bestanden hernoemt"
+                },
+                "planning": {
+                    "name": "Planning en strategie",
+                    "description": "vraagt om een plan, een strategie of een beslissing die opties afweegt",
+                    "example1": "Plan de lancering van ons nieuwe aanbod",
+                    "example2": "Moeten we onze prijzen verhogen?"
+                },
+                "analysis": {
+                    "name": "Diepgaande analyse",
+                    "description": "vraagt om gegevens, cijfers of documenten in meerdere stappen te analyseren en conclusies te trekken",
+                    "example1": "Waarom daalde de omzet vorige maand?",
+                    "example2": "Vergelijk deze drie contracten"
+                },
+                "clients": {
+                    "name": "Klantberichten",
+                    "description": "vraagt om iets te schrijven dat een klant of prospect gaat lezen",
+                    "example1": "Beantwoord de klacht van deze klant",
+                    "example2": "Schrijf een voorstel voor deze prospect"
+                }
+            },
+            "whenPlaceholder": "een korte vraag stelt, of om iets opzoeken of een samenvatting vraagt",
+            "thenRun": "Draait op",
+            "exampleAdd": "Voorbeeld",
+            "examplesFull": "Maximaal {max} voorbeelden",
+            "name": "Routenaam",
+            "when": "Als het eerste bericht…",
+            "toggle": "Automatische routering",
+            "autoLead": "Stuurt elke chat naar het juiste model",
+            "groupLight": "Lichter · {model}",
+            "groupStrong": "Sterker · {model}"
         },
         "backups": {
             "add": "Reservemodel toevoegen",

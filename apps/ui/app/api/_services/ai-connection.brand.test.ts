@@ -31,7 +31,7 @@ const managed: BoxConnection = {
 
 beforeEach(() => {
     state.brand = { ...RERUN_BRAND, organizationId: 'org-1', name: 'Acme' }
-    engine.listConnections.mockReset().mockResolvedValue({ connections: [managed], default: null, backups: { backups: [], rerunCreditLastResort: false } })
+    engine.listConnections.mockReset().mockResolvedValue({ connections: [managed], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
     engine.patchConnection.mockReset().mockResolvedValue(managed)
 })
 
@@ -51,7 +51,7 @@ describe("Rerun's own connection", () => {
     })
 
     it('moves off a retired model id without its name following', async () => {
-        engine.listConnections.mockResolvedValueOnce({ connections: [{ ...managed, models: ['qwen/qwen3.7-max'] }], default: null, backups: { backups: [], rerunCreditLastResort: false } })
+        engine.listConnections.mockResolvedValueOnce({ connections: [{ ...managed, models: ['qwen/qwen3.7-max'] }], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
         expect(await listedName()).toBe('Acme')
         expect(engine.patchConnection).toHaveBeenCalledWith(expect.anything(), RERUN_CONNECTION_ID, { models: [RERUN_MODELS.balanced], extraModels: [] })
     })
@@ -60,14 +60,14 @@ describe("Rerun's own connection", () => {
 describe('a Google connection seeded before Gemini 4 Argon was retired', () => {
     it('moves to Gemini 4 Carbon in its place', async () => {
         const google: BoxConnection = { ...managed, id: 'google-1', name: 'Google', provider: 'google', models: ['gemini-4-argon', 'gemini-3.8-flash'] }
-        engine.listConnections.mockResolvedValueOnce({ connections: [google], default: { connectionId: 'google-1', model: 'gemini-4-argon' }, backups: { backups: [], rerunCreditLastResort: false } })
+        engine.listConnections.mockResolvedValueOnce({ connections: [google], default: { connectionId: 'google-1', model: 'gemini-4-argon' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
         await listAiConnections(7)
         expect(engine.patchConnection).toHaveBeenCalledWith(expect.anything(), 'google-1', { models: ['gemini-4-carbon', 'gemini-3.8-flash'], extraModels: [] })
     })
 
     it('leaves the same id alone on a custom endpoint', async () => {
         const custom: BoxConnection = { ...managed, id: 'custom-1', name: 'LiteLLM', provider: 'custom', models: ['gemini-4-argon'] }
-        engine.listConnections.mockResolvedValueOnce({ connections: [custom], default: null, backups: { backups: [], rerunCreditLastResort: false } })
+        engine.listConnections.mockResolvedValueOnce({ connections: [custom], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
         await listAiConnections(7)
         expect(engine.patchConnection).not.toHaveBeenCalled()
     })

@@ -12,10 +12,10 @@ import { cn } from '@/lib/utils'
 import { modelLogLabel } from '@/lib/engine/models'
 import type { EngineRun, EngineRunStep, EngineToolCall } from '@/lib/engine/types'
 import { toolIconOf } from '@/lib/tool-meta'
-import { COMPACTION_FINISH_REASON } from '@rerun/contracts'
+import { COMPACTION_FINISH_REASON, routeChoiceSchema, type RouteChoice } from '@rerun/contracts'
 import { formatDate, formatNumber } from '@rerun/i18n/format'
 import { RunStatusBadge } from '@rerun/ui/monitoring'
-import { CheckIcon, ChevronRightIcon, ScrollTextIcon, XIcon } from '@/lib/icons'
+import { CheckIcon, ChevronRightIcon, ScrollTextIcon, XIcon, ZapIcon } from '@/lib/icons'
 import { useLocale, useTranslations } from 'next-intl'
 import { createElement, useCallback, useEffect, useRef, useState } from 'react'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
@@ -94,6 +94,28 @@ export function AgentPanelLogs({ agentId }: { agentId: string }) {
     )
 }
 
+function routeOf(run: EngineRun): RouteChoice | null {
+    if (!run.routeJson) return null
+    try {
+        const parsed = routeChoiceSchema.safeParse(JSON.parse(run.routeJson))
+        return parsed.success ? parsed.data : null
+    } catch {
+        return null
+    }
+}
+
+// The route Smart routing ran the turn on, and why, on hover.
+function RouteMeta({ route }: { route: RouteChoice }) {
+    const t = useTranslations('agent.agentPanelLogs')
+    const why = route.status === 'routed' ? t('routeWhy', { boundary: t(`routeBoundary.${route.boundary}`), confidence: Math.round((route.confidence ?? 0) * 100) }) : t(route.status === 'low-confidence' ? 'routeUnsure' : 'routeUnavailable')
+    return (
+        <span title={why} className="inline-flex items-center gap-0.5">
+            <ZapIcon className="size-2.5" />
+            {route.name ?? t('routeOtherwise')}
+        </span>
+    )
+}
+
 function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; onOpen: () => void }) {
     const t = useTranslations('agent.agentPanelLogs')
     const { name: brandName } = useBrand()
@@ -102,10 +124,12 @@ function RunRow({ run, detail, onOpen }: { run: EngineRun; detail?: RunDetail; o
     const usage = tokenSplit(run) ?? (run.totalTokens ? t('tokens', { total: formatNumber(run.totalTokens, locale) }) : '')
     const cacheWrite = run.cacheWriteTokens ? t('cacheWrite', { total: tokens(run.cacheWriteTokens) }) : ''
     const trigger = run.triggerSlug ?? run.triggerSource
+    const route = routeOf(run)
     const meta = [
         { key: 'steps', node: typeof run.stepCount === 'number' && t('stepCount', { count: run.stepCount }) },
         { key: 'usage', node: usage },
         { key: 'cacheWrite', node: cacheWrite },
+        { key: 'route', node: route && <RouteMeta route={route} /> },
         { key: 'model', node: run.model && <span className="font-mono">{modelLogLabel(run.model, brandName)}</span> },
         { key: 'trigger', node: trigger },
     ].filter(part => part.node)

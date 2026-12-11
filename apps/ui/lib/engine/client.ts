@@ -14,6 +14,7 @@ export {
     supportsBrowserFreshSession,
     supportsBrowserKeepConsentBanners,
     supportsAgentBackups,
+    supportsModelRoutes,
     supportsReadOnly,
     supportsCoworkerIntro,
     supportsCustomHeaders,
@@ -49,7 +50,7 @@ export {
 export { getEngineDoctor, getEngineHealth, getMachineResources, requestEngineUpdate } from './client/health'
 export type { EngineUpdateArtifact } from './client/health'
 
-export { createConnection, deleteConnection, getConnectionUsage, listConnections, patchConnection, probeCustomEndpoint, setBoxBackups, setBoxDefault, updateConnectionKeys } from './client/connections'
+export { createConnection, deleteConnection, getConnectionUsage, listConnections, patchConnection, probeCustomEndpoint, setBoxBackups, setBoxDefault, setBoxRoutes, updateConnectionKeys } from './client/connections'
 
 export {
     activateAgentAutomations,

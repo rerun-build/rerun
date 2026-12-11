@@ -180,7 +180,8 @@
         "codeExpired": "El código caducó, empieza de nuevo",
         "deleteFailed": "No se pudo eliminar la conexión",
         "defaultFailed": "No se pudo cambiar el modelo predeterminado",
-        "backupsFailed": "No se pudieron guardar los modelos de respaldo"
+        "backupsFailed": "No se pudieron guardar los modelos de respaldo",
+        "routesFailed": "No se pudieron guardar las rutas"
     },
     "addProvider": {
         "addKey": "Añadir clave"
@@ -264,6 +265,7 @@
         "adminOnly": "Solo un admin puede cambiar los proveedores de IA",
         "groups": {
             "default": "Modelo predeterminado",
+            "routes": "Rutas",
             "backups": "Respaldos",
             "lastResort": "Último recurso"
         },
@@ -280,6 +282,88 @@
             "stopped": "Los coworkers sin modelo propio están detenidos. Arregla {source} o elige otro modelo.",
             "noOtherModel": "Ningún otro modelo está listo. Añade primero un plan o una clave API.",
             "change": "Cambiar"
+        },
+        "routes": {
+            "auto": "Enrutamiento inteligente",
+            "otherwise": "Todo lo demás",
+            "followsDefault": "Modelo predeterminado ({model})",
+            "add": "Añadir ruta",
+            "full": "Hasta {max} rutas",
+            "notReady": "{source} no está listo: esta ruta usa el modelo predeterminado",
+            "remove": "Eliminar ruta",
+            "done": "Listo",
+            "removeExample": "Quitar «{example}»",
+            "pickTemplate": "¿Qué tipo de tarea?",
+            "custom": {
+                "name": "Ruta personalizada",
+                "description": "Describe tu propio tipo de tarea"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Preguntas rápidas",
+                    "description": "hace una pregunta breve sobre un hecho, pide una definición o una búsqueda rápida",
+                    "example1": "¿Qué hora es en Tokio?",
+                    "example2": "¿Qué significa EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Reescribir y traducir",
+                    "description": "pide reescribir, acortar, corregir, traducir o dar formato a un texto que incluye",
+                    "example1": "Acorta este correo",
+                    "example2": "Traduce esto al inglés"
+                },
+                "summaries": {
+                    "name": "Resúmenes",
+                    "description": "pide resumir un correo, un documento, una página web o un hilo",
+                    "example1": "Resume este hilo",
+                    "example2": "¿Qué dice este PDF?"
+                },
+                "digests": {
+                    "name": "Resúmenes de rutina",
+                    "description": "pide un resumen periódico o un informe de estado, como hace una rutina",
+                    "example1": "Resumen diario de los nuevos leads",
+                    "example2": "Estado semanal de los tickets abiertos"
+                },
+                "inbox": {
+                    "name": "Orden de la bandeja de entrada",
+                    "description": "pide ordenar, etiquetar o archivar correos o mensajes recibidos, sin escribir a nadie",
+                    "example1": "Ordena mis correos no leídos",
+                    "example2": "Archiva los boletines"
+                },
+                "code": {
+                    "name": "Código",
+                    "description": "pide escribir, revisar o depurar código o un script",
+                    "example1": "Arregla el test que falla en este repositorio",
+                    "example2": "Escribe un script que renombre estos archivos"
+                },
+                "planning": {
+                    "name": "Planificación y estrategia",
+                    "description": "pide un plan, una estrategia o una decisión que sopese opciones",
+                    "example1": "Planifica el lanzamiento de nuestra nueva oferta",
+                    "example2": "¿Deberíamos subir nuestros precios?"
+                },
+                "analysis": {
+                    "name": "Análisis a fondo",
+                    "description": "pide analizar datos, cifras o documentos en varios pasos y sacar conclusiones",
+                    "example1": "¿Por qué bajaron las ventas el mes pasado?",
+                    "example2": "Compara estos tres contratos"
+                },
+                "clients": {
+                    "name": "Mensajes a clientes",
+                    "description": "pide escribir algo que leerá un cliente o un prospecto",
+                    "example1": "Responde a la queja de este cliente",
+                    "example2": "Escribe una propuesta para este prospecto"
+                }
+            },
+            "whenPlaceholder": "hace una pregunta breve, pide una búsqueda o un resumen",
+            "thenRun": "Ejecutar con",
+            "exampleAdd": "Ejemplo",
+            "examplesFull": "Hasta {max} ejemplos",
+            "name": "Nombre de la ruta",
+            "when": "Cuando el primer mensaje…",
+            "toggle": "Enrutamiento automático",
+            "autoLead": "Envía cada conversación al modelo adecuado",
+            "groupLight": "Más ligero · {model}",
+            "groupStrong": "Más potente · {model}"
         },
         "backups": {
             "add": "Añadir respaldo",

@@ -7,6 +7,7 @@ import { AccessDeniedError, actorFromContext, assertAgentInWorkspace, assertRunI
 import { requireWorkspaceContext, requireWorkspaceId } from '@/app/api/_auth/ownership'
 import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activation.service'
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
+import { withAutomationRoute, type SmartRoutingAsk } from '@/app/api/_services/automation-route.service'
 import { resolveAgentTarget, resolveRunTarget, sessionRowOf } from '@/app/api/_services/chat.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import { followCoworker, participantIdOf } from '@/app/api/_services/notification-audience.service'
@@ -83,7 +84,7 @@ import { findPendingHitl, pendingSecrets, pendingSecretVault } from '@/lib/chat-
 import { saveSecretsToVault } from '@/app/api/_services/vault-install.service'
 import type { Actor } from '@/app/api/_auth/access'
 import type { EngineConnection, EngineAgentConfigPatch, EngineAgentDetail, EngineMcpServer, EngineDbRows, EngineMemory, EngineRun, EngineRunDetail, EngineRunStep, EngineSchedule, EngineTrigger, EngineSkill, EngineSkillFilePayload, EngineSkillSummary, EngineSkillWithSource, EngineToolCall, EngineToolFamily, EngineUsageBucket, EngineStatsPoint } from '@/lib/engine/types'
-import type { CoworkerLook, ReasoningEffort, StatsQuery, UsageTimeRange } from '@rerun/contracts'
+import type { CoworkerLook, ModelRoute, ReasoningEffort, StatsQuery, UsageTimeRange } from '@rerun/contracts'
 import { agentKindPolicy, coworkerLookSchema, FOREMAN_AGENT_ID, MAX_MEMORY_CHARS, statsQuerySchema } from '@rerun/contracts'
 import { engineSessionOf } from '@/lib/foreman/conversation'
 import { connectorMcpServerNames, connectorSkillOwners, connectorSkillSlugs, readRegistry } from '@/lib/services/registry'
@@ -283,7 +284,9 @@ export async function listAgentVariablesAction(agentId: string): Promise<AgentVa
 // there is one and the Box default otherwise. `loaded` keeps "the fetch failed" apart from
 // "this agent chose nothing": both leave the pin null and they are not the same state. `effort` goes
 // with the pinned model, null on the provider's default.
-export type ModelSelectorContext = { connectionId: string | null; model: string | null; effort: ReasoningEffort | null; resolvedConnectionId: string | null; resolvedModel: string | null; loaded: boolean }
+// `smartRouting`: a route picked per conversation, `model` then being its fallback; `ownRoutes`: its
+// own routes, null when it follows the workspace's.
+export type ModelSelectorContext = { connectionId: string | null; model: string | null; effort: ReasoningEffort | null; resolvedConnectionId: string | null; resolvedModel: string | null; smartRouting: boolean; ownRoutes: ModelRoute[] | null; loaded: boolean }
 
 // The guided-setup state the chat needs before it can decide between the composer and the
 // install button. An engine that cannot be reached, or one too old to know about INSTALL.md,
@@ -308,6 +311,8 @@ export async function getAgentContextAction(agentId: string): Promise<AgentConte
                 effort: detail.config.effort ?? null,
                 resolvedConnectionId: detail.resolvedConnectionId ?? null,
                 resolvedModel: detail.resolvedModel ?? null,
+                smartRouting: detail.config.smartRouting === true,
+                ownRoutes: detail.config.routes ?? null,
                 loaded: true,
             },
             setup:
@@ -321,7 +326,7 @@ export async function getAgentContextAction(agentId: string): Promise<AgentConte
                       },
         }
     } catch {
-        return { model: { connectionId: null, model: null, effort: null, resolvedConnectionId: null, resolvedModel: null, loaded: false }, setup: null }
+        return { model: { connectionId: null, model: null, effort: null, resolvedConnectionId: null, resolvedModel: null, smartRouting: false, ownRoutes: null, loaded: false }, setup: null }
     }
 }
 
@@ -783,13 +788,13 @@ function namesEveryWeeks(params: { everyWeeks?: number | null }): boolean {
     return (params.everyWeeks ?? 1) > 1
 }
 
-export async function createScheduleAction(agentId: string, params: ScheduleCreateParams): Promise<SuccessResult & { schedule?: EngineSchedule }> {
+export async function createScheduleAction(agentId: string, input: ScheduleCreateParams & SmartRoutingAsk): Promise<SuccessResult & { schedule?: EngineSchedule }> {
     try {
         await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        if (params.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
-        if (namesEveryWeeks(params) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
-        const schedule = await engineCreateSchedule(conn, engineAgentId, params)
+        if (input.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
+        if (namesEveryWeeks(input) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
+        const schedule = await engineCreateSchedule(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
         await followAsCaller(agentId)
         return { success: true, schedule }
     } catch (err) {
@@ -797,12 +802,13 @@ export async function createScheduleAction(agentId: string, params: ScheduleCrea
     }
 }
 
-export async function updateScheduleAction(agentId: string, slug: string, patch: ScheduleUpdateParams): Promise<SuccessResult & { schedule?: EngineSchedule }> {
+export async function updateScheduleAction(agentId: string, slug: string, input: ScheduleUpdateParams & SmartRoutingAsk): Promise<SuccessResult & { schedule?: EngineSchedule }> {
     try {
         await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        if (patch.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
-        if (namesEveryWeeks(patch) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
+        if (input.kind === 'script' && !(await supportsScriptRoutines(conn))) return { success: false, ...refusal('scriptRoutineNeedsUpdate') }
+        if (namesEveryWeeks(input) && !(await supportsScheduleWeeks(conn))) return { success: false, ...refusal('everyWeeksRoutineNeedsUpdate') }
+        const patch = await withAutomationRoute(conn, engineAgentId, input)
         const schedule = await engineUpdateSchedule(conn, engineAgentId, slug, patch)
         // A box that predates renaming drops the unknown field and still answers 200.
         if (patch.name !== undefined && schedule.name !== patch.name.trim()) return { success: false, ...refusal('renameRoutineNeedsUpdate') }
@@ -879,11 +885,11 @@ export async function getTriggerAction(agentId: string, slug: string): Promise<E
     }
 }
 
-export async function createTriggerAction(agentId: string, params: TriggerCreateParams): Promise<SuccessResult & { trigger?: EngineTrigger }> {
+export async function createTriggerAction(agentId: string, input: TriggerCreateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
         await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const trigger = await engineCreateTrigger(conn, engineAgentId, params)
+        const trigger = await engineCreateTrigger(conn, engineAgentId, await withAutomationRoute(conn, engineAgentId, input))
         await followAsCaller(agentId)
         return { success: true, trigger }
     } catch (err) {
@@ -891,11 +897,11 @@ export async function createTriggerAction(agentId: string, params: TriggerCreate
     }
 }
 
-export async function updateTriggerAction(agentId: string, slug: string, patch: TriggerUpdateParams): Promise<SuccessResult & { trigger?: EngineTrigger }> {
+export async function updateTriggerAction(agentId: string, slug: string, input: TriggerUpdateParams & SmartRoutingAsk): Promise<SuccessResult & { trigger?: EngineTrigger }> {
     try {
         await requireFeatureContext('routines')
         const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage')
-        const trigger = await engineUpdateTrigger(conn, engineAgentId, slug, patch)
+        const trigger = await engineUpdateTrigger(conn, engineAgentId, slug, await withAutomationRoute(conn, engineAgentId, input))
         return { success: true, trigger }
     } catch (err) {
         return { success: false, ...refusalOf(err, 'updateTriggerFailed') }

@@ -180,7 +180,8 @@
         "codeExpired": "Mã đã hết hạn, hãy bắt đầu lại",
         "deleteFailed": "Không thể xóa kết nối",
         "defaultFailed": "Không thể đổi model mặc định",
-        "backupsFailed": "Không thể lưu các model dự phòng"
+        "backupsFailed": "Không thể lưu các model dự phòng",
+        "routesFailed": "Không thể lưu các tuyến"
     },
     "addProvider": {
         "addKey": "Thêm khóa"
@@ -264,6 +265,7 @@
         "adminOnly": "Chỉ quản trị viên mới có thể thay đổi các nhà cung cấp AI",
         "groups": {
             "default": "Model mặc định",
+            "routes": "Tuyến",
             "backups": "Dự phòng",
             "lastResort": "Phương án cuối"
         },
@@ -280,6 +282,88 @@
             "stopped": "Các coworker không có model riêng đã dừng. Hãy sửa {source} hoặc chọn model khác.",
             "noOtherModel": "Chưa có model nào khác sẵn sàng. Hãy thêm một gói hoặc một API key trước.",
             "change": "Thay đổi"
+        },
+        "routes": {
+            "auto": "Định tuyến thông minh",
+            "otherwise": "Mọi trường hợp khác",
+            "followsDefault": "Model mặc định ({model})",
+            "add": "Thêm tuyến",
+            "full": "Tối đa {max} tuyến",
+            "notReady": "{source} chưa sẵn sàng: tuyến này chạy trên model mặc định",
+            "remove": "Xóa tuyến",
+            "done": "Xong",
+            "removeExample": "Xóa “{example}”",
+            "pickTemplate": "Loại công việc nào?",
+            "custom": {
+                "name": "Tuyến tùy chỉnh",
+                "description": "Mô tả loại công việc của riêng bạn"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Câu hỏi nhanh",
+                    "description": "hỏi một câu ngắn về sự việc, một định nghĩa hoặc cần tra cứu nhanh",
+                    "example1": "Ở Tokyo bây giờ là mấy giờ?",
+                    "example2": "EBITDA nghĩa là gì?"
+                },
+                "rewrite": {
+                    "name": "Viết lại và dịch",
+                    "description": "yêu cầu viết lại, rút gọn, soát lỗi, dịch hoặc định dạng một đoạn văn bản có trong đó",
+                    "example1": "Viết email này ngắn hơn",
+                    "example2": "Dịch đoạn này sang tiếng Tây Ban Nha"
+                },
+                "summaries": {
+                    "name": "Tóm tắt",
+                    "description": "yêu cầu tóm tắt một email, tài liệu, trang web hoặc chuỗi tin nhắn",
+                    "example1": "Tóm tắt chuỗi tin nhắn này",
+                    "example2": "Tệp PDF này nói gì?"
+                },
+                "digests": {
+                    "name": "Bản tổng hợp định kỳ",
+                    "description": "yêu cầu bản tổng hợp hoặc cập nhật tình hình định kỳ, như một tác vụ định kỳ",
+                    "example1": "Tóm tắt khách hàng tiềm năng mới hằng ngày",
+                    "example2": "Tình trạng ticket đang mở hằng tuần"
+                },
+                "inbox": {
+                    "name": "Phân loại hộp thư",
+                    "description": "yêu cầu phân loại, gắn nhãn hoặc lưu trữ email hay tin nhắn đến, mà không viết cho ai",
+                    "example1": "Phân loại các email chưa đọc của tôi",
+                    "example2": "Lưu trữ các bản tin"
+                },
+                "code": {
+                    "name": "Code",
+                    "description": "yêu cầu viết, xem xét hoặc gỡ lỗi code hay script",
+                    "example1": "Sửa bài test bị lỗi trong repository này",
+                    "example2": "Viết script đổi tên các tệp này"
+                },
+                "planning": {
+                    "name": "Kế hoạch và chiến lược",
+                    "description": "yêu cầu một kế hoạch, chiến lược hoặc quyết định cần cân nhắc các phương án",
+                    "example1": "Lên kế hoạch ra mắt gói mới của chúng ta",
+                    "example2": "Chúng ta có nên tăng giá không?"
+                },
+                "analysis": {
+                    "name": "Phân tích chuyên sâu",
+                    "description": "yêu cầu phân tích dữ liệu, số liệu hoặc tài liệu qua nhiều bước và rút ra kết luận",
+                    "example1": "Vì sao doanh số tháng trước giảm?",
+                    "example2": "So sánh ba hợp đồng này"
+                },
+                "clients": {
+                    "name": "Tin nhắn cho khách hàng",
+                    "description": "yêu cầu viết nội dung mà khách hàng hoặc khách hàng tiềm năng sẽ đọc",
+                    "example1": "Trả lời khiếu nại của khách hàng này",
+                    "example2": "Viết đề xuất cho khách hàng tiềm năng này"
+                }
+            },
+            "whenPlaceholder": "hỏi một câu ngắn, cần tra cứu hoặc tóm tắt",
+            "thenRun": "Chạy trên",
+            "exampleAdd": "Ví dụ",
+            "examplesFull": "Tối đa {max} ví dụ",
+            "name": "Tên tuyến",
+            "when": "Khi tin nhắn đầu tiên…",
+            "toggle": "Tự động định tuyến",
+            "autoLead": "Gửi mỗi cuộc trò chuyện đến đúng model",
+            "groupLight": "Nhẹ hơn · {model}",
+            "groupStrong": "Mạnh hơn · {model}"
         },
         "backups": {
             "add": "Thêm dự phòng",

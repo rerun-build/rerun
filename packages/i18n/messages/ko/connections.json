@@ -180,7 +180,8 @@
         "codeExpired": "코드가 만료됐어요. 다시 시작하세요",
         "deleteFailed": "연결을 삭제하지 못했어요",
         "defaultFailed": "기본 모델을 바꾸지 못했어요",
-        "backupsFailed": "백업 모델을 저장하지 못했어요"
+        "backupsFailed": "백업 모델을 저장하지 못했어요",
+        "routesFailed": "라우트를 저장하지 못했어요"
     },
     "addProvider": {
         "addKey": "키 추가"
@@ -264,6 +265,7 @@
         "adminOnly": "AI 제공업체는 관리자만 바꿀 수 있어요",
         "groups": {
             "default": "기본 모델",
+            "routes": "라우트",
             "backups": "백업",
             "lastResort": "최후의 수단"
         },
@@ -280,6 +282,88 @@
             "stopped": "자체 모델이 없는 동료가 멈췄어요. {source} 연결을 고치거나 다른 모델을 고르세요.",
             "noOtherModel": "준비된 다른 모델이 없어요. 먼저 요금제나 API 키를 추가하세요.",
             "change": "변경"
+        },
+        "routes": {
+            "auto": "스마트 라우팅",
+            "otherwise": "그 밖의 경우",
+            "followsDefault": "기본 모델({model})",
+            "add": "라우트 추가",
+            "full": "라우트는 최대 {max}개",
+            "notReady": "{source} 준비 안 됨: 이 라우트는 기본 모델로 실행돼요",
+            "remove": "라우트 삭제",
+            "done": "완료",
+            "removeExample": "“{example}” 삭제",
+            "pickTemplate": "어떤 작업인가요?",
+            "custom": {
+                "name": "사용자 지정 라우트",
+                "description": "원하는 작업 유형을 직접 설명하세요"
+            },
+            "templates": {
+                "quick": {
+                    "name": "간단한 질문",
+                    "description": "짧은 사실 질문, 정의, 간단한 조회를 요청하면",
+                    "example1": "도쿄는 지금 몇 시예요?",
+                    "example2": "EBITDA가 무슨 뜻이에요?"
+                },
+                "rewrite": {
+                    "name": "재작성 및 번역",
+                    "description": "메시지에 담긴 글의 재작성, 축약, 교정, 번역, 서식 정리를 요청하면",
+                    "example1": "이 이메일을 더 짧게 줄여 주세요",
+                    "example2": "이걸 스페인어로 번역해 주세요"
+                },
+                "summaries": {
+                    "name": "요약",
+                    "description": "이메일, 문서, 웹 페이지, 스레드의 요약을 요청하면",
+                    "example1": "이 스레드를 요약해 주세요",
+                    "example2": "이 PDF에 무슨 내용이 있나요?"
+                },
+                "digests": {
+                    "name": "루틴 요약",
+                    "description": "루틴처럼 정기 요약이나 상태 업데이트를 요청하면",
+                    "example1": "새 리드 일일 요약",
+                    "example2": "미해결 티켓 주간 현황"
+                },
+                "inbox": {
+                    "name": "받은편지함 정리",
+                    "description": "누구에게도 답장하지 않고 받은 이메일이나 메시지를 분류, 라벨 지정, 보관해 달라고 하면",
+                    "example1": "읽지 않은 이메일을 분류해 주세요",
+                    "example2": "뉴스레터를 보관해 주세요"
+                },
+                "code": {
+                    "name": "코드",
+                    "description": "코드나 스크립트의 작성, 검토, 디버깅을 요청하면",
+                    "example1": "이 저장소에서 실패하는 테스트를 고쳐 주세요",
+                    "example2": "이 파일들의 이름을 바꾸는 스크립트를 써 주세요"
+                },
+                "planning": {
+                    "name": "계획 및 전략",
+                    "description": "계획이나 전략, 또는 선택지를 따져 보는 결정을 요청하면",
+                    "example1": "새 상품 출시를 계획해 주세요",
+                    "example2": "가격을 올려야 할까요?"
+                },
+                "analysis": {
+                    "name": "심층 분석",
+                    "description": "데이터, 숫자, 문서를 여러 단계로 분석해 결론을 내 달라고 하면",
+                    "example1": "지난달 매출이 왜 떨어졌나요?",
+                    "example2": "이 계약서 세 개를 비교해 주세요"
+                },
+                "clients": {
+                    "name": "고객 메시지",
+                    "description": "고객이나 잠재 고객이 읽을 글을 써 달라고 하면",
+                    "example1": "이 고객의 불만에 답장해 주세요",
+                    "example2": "이 잠재 고객에게 보낼 제안서를 써 주세요"
+                }
+            },
+            "whenPlaceholder": "짧은 질문, 조회, 요약을 요청하면",
+            "thenRun": "실행 모델",
+            "exampleAdd": "예시",
+            "examplesFull": "예시는 최대 {max}개",
+            "name": "라우트 이름",
+            "when": "첫 메시지가…",
+            "toggle": "자동 라우팅",
+            "autoLead": "대화마다 알맞은 모델로 보내요",
+            "groupLight": "가벼운 모델 · {model}",
+            "groupStrong": "강력한 모델 · {model}"
         },
         "backups": {
             "add": "백업 추가",

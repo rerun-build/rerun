@@ -632,6 +632,9 @@
         "loading": "جارٍ التحميل",
         "empty": "لا توجد نماذج متاحة",
         "workspaceDefault": "الافتراضي لمساحة العمل",
+        "smartRouting": "التوجيه الذكي",
+        "smartRoutingLead": "يرسل كل محادثة إلى النموذج المناسب",
+        "smartRoutingNoRoute": "أضف مسارًا في مزوّدي الذكاء الاصطناعي أولًا",
         "pinned": "المثبّتة",
         "pin": "تثبيت {model}",
         "unpin": "إلغاء تثبيت {model}",
@@ -693,12 +696,27 @@
         "connected": "متصل",
         "manage": "إدارة الاتصالات"
     },
+    "coworkerRoutes": {
+        "title": "المسارات",
+        "workspaceRoutes": "مسارات مساحة العمل",
+        "ownRoutes": "مسارات خاصة",
+        "followsReason": "خصّص لتغيير مسارات هذا الزميل",
+        "customize": "تخصيص",
+        "reset": "استخدام مسارات مساحة العمل",
+        "editWorkspace": "تعديل مسارات مساحة العمل",
+        "full": "الحد الأقصى {max} من المسارات"
+    },
     "runModelField": {
         "label": "النموذج",
         "placeholder": "اختر نموذجًا",
         "coworkerDefault": "الافتراضي للزميل",
         "coworkerDefaultWithModel": "الافتراضي للزميل · {model}",
-        "current": "الحالي"
+        "current": "الحالي",
+        "smartRouting": "التوجيه الذكي",
+        "smartRoutingHint": "يختار مسارًا عند الحفظ",
+        "smartRoutingRoute": "التوجيه الذكي ← {route} ({model})",
+        "smartRoutingOther": "التوجيه الذكي ← أي شيء آخر ({model})",
+        "smartRoutingNoRoute": "أضف مسارًا في مزوّدي الذكاء الاصطناعي أولًا"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "صورتك"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "أي شيء آخر",
+        "routeWhy": "التوجيه الذكي، بثقة {confidence}%، بناءً على {boundary}",
+        "routeBoundary": {
+            "first-message": "الرسالة الأولى",
+            "compaction": "أول رسالة بعد التلخيص",
+            "idle": "أول رسالة بعد توقف"
+        },
+        "routeUnsure": "لم يجد التوجيه الذكي تطابقًا واضحًا: النموذج الاحتياطي",
+        "routeUnavailable": "لم يستجب التوجيه الذكي: النموذج الاحتياطي",
         "empty": {
             "title": "لا توجد عمليات تشغيل بعد",
             "description": "يُسجَّل هنا كل تشغيل لزميلك، لتتمكن من فحص ما فعله ولماذا خطوة بخطوة."

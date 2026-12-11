@@ -257,7 +257,8 @@
         "codeExpired": "The code expired, start again",
         "deleteFailed": "Failed to delete the connection",
         "defaultFailed": "Failed to change the default model",
-        "backupsFailed": "Failed to save the backup models"
+        "backupsFailed": "Failed to save the backup models",
+        "routesFailed": "Failed to save the routes"
     },
     "addProvider": {
         "addKey": "Add key"
@@ -341,6 +342,7 @@
         "adminOnly": "Only an admin can change the AI providers",
         "groups": {
             "default": "Default model",
+            "routes": "Routes",
             "backups": "Backups",
             "lastResort": "Last resort"
         },
@@ -357,6 +359,88 @@
             "stopped": "Coworkers with no model of their own are stopped. Fix {source} or pick another model.",
             "noOtherModel": "No other model is ready. Add a plan or an API key first.",
             "change": "Change"
+        },
+        "routes": {
+            "auto": "Smart routing",
+            "otherwise": "Anything else",
+            "followsDefault": "Default model ({model})",
+            "add": "Add route",
+            "full": "Up to {max} routes",
+            "notReady": "{source} is not ready: this route runs on the default model",
+            "remove": "Delete route",
+            "done": "Done",
+            "removeExample": "Remove “{example}”",
+            "pickTemplate": "What kind of task?",
+            "custom": {
+                "name": "Custom route",
+                "description": "Describe your own kind of task"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Quick questions",
+                    "description": "asks a short factual question, a definition or a quick lookup",
+                    "example1": "What time is it in Tokyo?",
+                    "example2": "What does EBITDA mean?"
+                },
+                "rewrite": {
+                    "name": "Rewrite and translate",
+                    "description": "asks to rewrite, shorten, proofread, translate or format a text it contains",
+                    "example1": "Make this email shorter",
+                    "example2": "Translate this into Spanish"
+                },
+                "summaries": {
+                    "name": "Summaries",
+                    "description": "asks to summarize an email, a document, a web page or a thread",
+                    "example1": "Summarize this thread",
+                    "example2": "What does this PDF say?"
+                },
+                "digests": {
+                    "name": "Routine digests",
+                    "description": "asks for a recurring digest or a status update, as a routine does",
+                    "example1": "Daily summary of new leads",
+                    "example2": "Weekly status of the open tickets"
+                },
+                "inbox": {
+                    "name": "Inbox sorting",
+                    "description": "asks to sort, label or archive incoming emails or messages, without writing to anyone",
+                    "example1": "Sort my unread emails",
+                    "example2": "Archive the newsletters"
+                },
+                "code": {
+                    "name": "Code",
+                    "description": "asks to write, review or debug code or a script",
+                    "example1": "Fix the failing test in this repository",
+                    "example2": "Write a script that renames these files"
+                },
+                "planning": {
+                    "name": "Planning and strategy",
+                    "description": "asks for a plan, a strategy or a decision that weighs options",
+                    "example1": "Plan the launch of our new offer",
+                    "example2": "Should we raise our prices?"
+                },
+                "analysis": {
+                    "name": "Deep analysis",
+                    "description": "asks to analyze data, numbers or documents over several steps and draw conclusions",
+                    "example1": "Why did sales drop last month?",
+                    "example2": "Compare these three contracts"
+                },
+                "clients": {
+                    "name": "Client messages",
+                    "description": "asks to write something a client or a prospect will read",
+                    "example1": "Answer this client’s complaint",
+                    "example2": "Write a proposal for this prospect"
+                }
+            },
+            "whenPlaceholder": "asks a short question, a lookup or a summary",
+            "thenRun": "Run on",
+            "exampleAdd": "Example",
+            "examplesFull": "Up to {max} examples",
+            "name": "Route name",
+            "when": "When the first message…",
+            "toggle": "Auto routing",
+            "autoLead": "Sends each chat to the right model",
+            "groupLight": "Lighter · {model}",
+            "groupStrong": "Stronger · {model}"
         },
         "backups": {
             "add": "Add backup",

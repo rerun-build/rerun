@@ -180,7 +180,8 @@
         "codeExpired": "Kodun süresi doldu, yeniden başlayın",
         "deleteFailed": "Bağlantı silinemedi",
         "defaultFailed": "Varsayılan model değiştirilemedi",
-        "backupsFailed": "Yedek modeller kaydedilemedi"
+        "backupsFailed": "Yedek modeller kaydedilemedi",
+        "routesFailed": "Rotalar kaydedilemedi"
     },
     "addProvider": {
         "addKey": "Anahtar ekle"
@@ -264,6 +265,7 @@
         "adminOnly": "Sağlayıcıları yalnızca bir yönetici değiştirebilir",
         "groups": {
             "default": "Varsayılan model",
+            "routes": "Rotalar",
             "backups": "Yedekler",
             "lastResort": "Son çare"
         },
@@ -280,6 +282,88 @@
             "stopped": "Kendi modeli olmayan coworker'lar durduruldu. {source} bağlantısını düzeltin veya başka bir model seçin.",
             "noOtherModel": "Hazır başka model yok. Önce bir plan veya API anahtarı ekleyin.",
             "change": "Değiştir"
+        },
+        "routes": {
+            "auto": "Akıllı yönlendirme",
+            "otherwise": "Diğer her şey",
+            "followsDefault": "Varsayılan model ({model})",
+            "add": "Rota ekle",
+            "full": "En fazla {max} rota",
+            "notReady": "{source} hazır değil: bu rota varsayılan modelle çalışır",
+            "remove": "Rotayı sil",
+            "done": "Bitti",
+            "removeExample": "“{example}” örneğini kaldır",
+            "pickTemplate": "Ne tür bir görev?",
+            "custom": {
+                "name": "Özel rota",
+                "description": "Kendi görev türünüzü tanımlayın"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Hızlı sorular",
+                    "description": "kısa bir bilgi sorusu, bir tanım veya hızlı bir arama istiyorsa",
+                    "example1": "Tokyo'da saat kaç?",
+                    "example2": "EBITDA ne demek?"
+                },
+                "rewrite": {
+                    "name": "Yeniden yazma ve çeviri",
+                    "description": "içerdiği bir metni yeniden yazmayı, kısaltmayı, düzeltmeyi, çevirmeyi veya biçimlendirmeyi istiyorsa",
+                    "example1": "Bu e-postayı kısalt",
+                    "example2": "Bunu İspanyolcaya çevir"
+                },
+                "summaries": {
+                    "name": "Özetler",
+                    "description": "bir e-postayı, belgeyi, web sayfasını veya yazışmayı özetlemeyi istiyorsa",
+                    "example1": "Bu yazışmayı özetle",
+                    "example2": "Bu PDF ne diyor?"
+                },
+                "digests": {
+                    "name": "Düzenli özetler",
+                    "description": "zamanlanmış bir görevin yaptığı gibi düzenli bir özet veya durum güncellemesi istiyorsa",
+                    "example1": "Yeni potansiyel müşterilerin günlük özeti",
+                    "example2": "Açık taleplerin haftalık durumu"
+                },
+                "inbox": {
+                    "name": "Gelen kutusu düzeni",
+                    "description": "gelen e-postaları veya mesajları kimseye yazmadan sıralamayı, etiketlemeyi veya arşivlemeyi istiyorsa",
+                    "example1": "Okunmamış e-postalarımı sırala",
+                    "example2": "Bültenleri arşivle"
+                },
+                "code": {
+                    "name": "Kod",
+                    "description": "kod veya betik yazmayı, incelemeyi ya da hatalarını ayıklamayı istiyorsa",
+                    "example1": "Bu depodaki başarısız testi düzelt",
+                    "example2": "Bu dosyaları yeniden adlandıran bir betik yaz"
+                },
+                "planning": {
+                    "name": "Planlama ve strateji",
+                    "description": "seçenekleri tartan bir plan, strateji veya karar istiyorsa",
+                    "example1": "Yeni teklifimizin lansmanını planla",
+                    "example2": "Fiyatlarımızı artırmalı mıyız?"
+                },
+                "analysis": {
+                    "name": "Derin analiz",
+                    "description": "verileri, sayıları veya belgeleri birkaç adımda analiz edip sonuç çıkarmayı istiyorsa",
+                    "example1": "Satışlar geçen ay neden düştü?",
+                    "example2": "Bu üç sözleşmeyi karşılaştır"
+                },
+                "clients": {
+                    "name": "Müşteri mesajları",
+                    "description": "bir müşterinin veya potansiyel müşterinin okuyacağı bir metin yazmayı istiyorsa",
+                    "example1": "Bu müşterinin şikayetine yanıt ver",
+                    "example2": "Bu potansiyel müşteri için bir teklif yaz"
+                }
+            },
+            "whenPlaceholder": "kısa bir soru, bir arama veya bir özet istiyorsa",
+            "thenRun": "Çalışacağı model",
+            "exampleAdd": "Örnek",
+            "examplesFull": "En fazla {max} örnek",
+            "name": "Rota adı",
+            "when": "İlk mesaj…",
+            "toggle": "Otomatik yönlendirme",
+            "autoLead": "Her sohbeti doğru modele gönderir",
+            "groupLight": "Daha hafif · {model}",
+            "groupStrong": "Daha güçlü · {model}"
         },
         "backups": {
             "add": "Yedek ekle",

@@ -632,6 +632,9 @@
         "loading": "Đang tải",
         "empty": "Không có model nào",
         "workspaceDefault": "Mặc định của workspace",
+        "smartRouting": "Định tuyến thông minh",
+        "smartRoutingLead": "Gửi mỗi cuộc trò chuyện đến đúng model",
+        "smartRoutingNoRoute": "Hãy thêm một tuyến trong Nhà cung cấp AI trước",
         "pinned": "Đã ghim",
         "pin": "Ghim {model}",
         "unpin": "Bỏ ghim {model}",
@@ -693,12 +696,27 @@
         "connected": "Đã kết nối",
         "manage": "Quản lý kết nối"
     },
+    "coworkerRoutes": {
+        "title": "Tuyến",
+        "workspaceRoutes": "Tuyến của workspace",
+        "ownRoutes": "Tuyến riêng",
+        "followsReason": "Tùy chỉnh để đổi tuyến của coworker này",
+        "customize": "Tùy chỉnh",
+        "reset": "Dùng tuyến của workspace",
+        "editWorkspace": "Sửa tuyến của workspace",
+        "full": "Tối đa {max} tuyến"
+    },
     "runModelField": {
         "label": "Model",
         "placeholder": "Chọn một model",
         "coworkerDefault": "Mặc định của coworker",
         "coworkerDefaultWithModel": "Mặc định của coworker · {model}",
-        "current": "Hiện tại"
+        "current": "Hiện tại",
+        "smartRouting": "Định tuyến thông minh",
+        "smartRoutingHint": "Chọn một tuyến khi bạn lưu",
+        "smartRoutingRoute": "Định tuyến thông minh → {route} ({model})",
+        "smartRoutingOther": "Định tuyến thông minh → Mọi trường hợp khác ({model})",
+        "smartRoutingNoRoute": "Hãy thêm một tuyến trong Nhà cung cấp AI trước"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Hình ảnh của bạn"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Mọi trường hợp khác",
+        "routeWhy": "Định tuyến thông minh, chắc chắn {confidence}%, dựa trên {boundary}",
+        "routeBoundary": {
+            "first-message": "tin nhắn đầu tiên",
+            "compaction": "tin nhắn đầu tiên sau khi tóm tắt",
+            "idle": "tin nhắn đầu tiên sau khoảng nghỉ"
+        },
+        "routeUnsure": "Định tuyến thông minh không thấy tuyến nào khớp rõ: model dự phòng",
+        "routeUnavailable": "Định tuyến thông minh không phản hồi: model dự phòng",
         "empty": {
             "title": "Chưa có lượt chạy nào",
             "description": "Mọi lượt chạy của coworker đều được ghi lại ở đây, để bạn xem từng bước nó đã làm gì và vì sao."

@@ -632,6 +632,9 @@
         "loading": "読み込み中",
         "empty": "利用できるモデルがありません",
         "workspaceDefault": "ワークスペースのデフォルト",
+        "smartRouting": "スマートルーティング",
+        "smartRoutingLead": "各チャットを最適なモデルに振り分けます",
+        "smartRoutingNoRoute": "先にAIプロバイダーでルートを追加してください",
         "pinned": "ピン留め",
         "pin": "{model} をピン留め",
         "unpin": "{model} のピン留めを外す",
@@ -693,12 +696,27 @@
         "connected": "接続済み",
         "manage": "接続を管理"
     },
+    "coworkerRoutes": {
+        "title": "ルート",
+        "workspaceRoutes": "ワークスペースのルート",
+        "ownRoutes": "独自のルート",
+        "followsReason": "このコワーカーのルートを変更するには、カスタマイズしてください",
+        "customize": "カスタマイズ",
+        "reset": "ワークスペースのルートを使用",
+        "editWorkspace": "ワークスペースのルートを編集",
+        "full": "ルートは最大{max}件"
+    },
     "runModelField": {
         "label": "モデル",
         "placeholder": "モデルを選択",
         "coworkerDefault": "コワーカーのデフォルト",
         "coworkerDefaultWithModel": "コワーカーのデフォルト · {model}",
-        "current": "現在"
+        "current": "現在",
+        "smartRouting": "スマートルーティング",
+        "smartRoutingHint": "保存時にルートを選択します",
+        "smartRoutingRoute": "スマートルーティング → {route}（{model}）",
+        "smartRoutingOther": "スマートルーティング → その他すべて（{model}）",
+        "smartRoutingNoRoute": "先にAIプロバイダーでルートを追加してください"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "あなたの画像"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "その他すべて",
+        "routeWhy": "スマートルーティング（確信度{confidence}%、{boundary}で判定）",
+        "routeBoundary": {
+            "first-message": "最初のメッセージ",
+            "compaction": "要約後の最初のメッセージ",
+            "idle": "中断後の最初のメッセージ"
+        },
+        "routeUnsure": "スマートルーティングで明確な一致なし：代替モデル",
+        "routeUnavailable": "スマートルーティングが応答しませんでした：代替モデル",
         "empty": {
             "title": "実行はまだありません",
             "description": "コワーカーのすべての実行がここに記録されるため、何をなぜ行ったのかをステップごとに確認できます。"

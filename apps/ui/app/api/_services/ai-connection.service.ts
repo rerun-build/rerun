@@ -44,11 +44,13 @@ import {
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsGrok,
+    supportsModelRoutes,
     supportsOpenaiBaseUrl,
     supportsOpencode,
     listConnections as engineListConnections,
     patchConnection as enginePatchConnection,
     setBoxBackups as engineSetBoxBackups,
+    setBoxRoutes as engineSetBoxRoutes,
     setBoxDefault as engineSetBoxDefault,
     updateConnectionKeys as engineUpdateConnectionKeys,
 } from '@/lib/engine/client'
@@ -64,7 +66,7 @@ import { assertPublicUrl } from '@/lib/net/public-fetch'
 import { AppError, type ActionFailure, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
-import { CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
+import { type BoxRoutes, type ModelRoute, NO_BOX_ROUTES, CLOUDFLARE_ACCESS_DETAIL, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, CUSTOM_MODELS_ON_AT_CONNECT, DEFAULT_CONNECTION_MODELS, NO_BOX_BACKUPS, RERUN_CONNECTION_ID, canonicalModelId, canonicalModelIds, claudeTokenIssue, customHeadersOf, customHeadersProblem, customProbeResultSchema, probeRefusalStatus, urlHost, type AddableProvider, type AiConnectionView, type AiConnectionsView, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 import { z } from 'zod'
 
 // The AI providers of a workspace, for both the web dialog's server actions and the app's /api/v1
@@ -136,6 +138,16 @@ export async function setWorkspaceBackupModels(workspaceId: number, next: BoxBac
     await engineSetBoxBackups(await getWorkspaceConnection(workspaceId), next)
 }
 
+// A route runs on a model the workspace may pick, like the default: an organization's catalogue holds.
+export async function assertRoutesOffered(workspaceId: number, routes: readonly ModelRoute[]): Promise<void> {
+    for (const route of routes) if (route.pick) await assertModelOffered(workspaceId, route.pick)
+}
+
+export async function setWorkspaceRoutes(workspaceId: number, next: BoxRoutes): Promise<void> {
+    await assertRoutesOffered(workspaceId, next.routes)
+    await engineSetBoxRoutes(await getWorkspaceConnection(workspaceId), next)
+}
+
 // The widget already refuses these; this is the guard for every other caller.
 function assertValidClaudeToken(keys: Record<string, string> | undefined): void {
     const token = keys?.[CONNECTION_TOKEN_KEY.claude]
@@ -174,20 +186,27 @@ export async function isGrokOffered(conn: EngineConnection | null | undefined): 
     return !conn || (await supportsGrok(conn))
 }
 
+// Smart routing needs an engine that keeps the routes and picks one per conversation. Not offered
+// without a machine: there is nothing to route yet.
+async function isRoutingOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+    return !!conn && (await supportsModelRoutes(conn))
+}
+
 // `opencodeOffered`: whether this workspace's engine runs OpenCode. `customOffered`: whether it runs
-// custom endpoints. `grokOffered`: whether it runs a Grok plan.
-export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean }
+// custom endpoints. `grokOffered`: whether it runs a Grok plan. `routingOffered`: whether it routes.
+export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; routingOffered: boolean }
 
 // A workspace whose machine is not claimed yet has nothing plugged in, and is offered every provider.
 export async function listAiConnectionsWithOffers(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<AiConnectionsList> {
     const engine = await findWorkspaceEngine(workspaceId)
-    const [list, opencodeOffered, customOffered, grokOffered] = await Promise.all([
-        engine ? listAiConnections(workspaceId, { fresh }) : { connections: [], default: null, backups: NO_BOX_BACKUPS },
+    const [list, opencodeOffered, customOffered, grokOffered, routingOffered] = await Promise.all([
+        engine ? listAiConnections(workspaceId, { fresh }) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES },
         isOpencodeOffered(engine?.conn).catch(() => false),
         isCustomOffered(engine?.conn).catch(() => false),
         isGrokOffered(engine?.conn).catch(() => false),
+        isRoutingOffered(engine?.conn).catch(() => false),
     ])
-    return { ...list, opencodeOffered, customOffered, grokOffered }
+    return { ...list, opencodeOffered, customOffered, grokOffered, routingOffered }
 }
 
 // The mobile app and the routes reach this without the web's list, so the rule is held here too.
@@ -505,7 +524,7 @@ function connectionView(source: BoxConnection, list: BoxConnectionsList, credit:
 export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiConnectionsView> {
     const engine = await findWorkspaceEngine(ctx.workspace.id)
     const brand = await getBrand()
-    const list = engine ? await withOrganizationCatalog(brandConnections(await renameAliasedModels(engine.conn, await engineListConnections(engine.conn)), brand), ctx.workspace.id) : { connections: [], default: null, backups: NO_BOX_BACKUPS }
+    const list = engine ? await withOrganizationCatalog(brandConnections(await renameAliasedModels(engine.conn, await engineListConnections(engine.conn)), brand), ctx.workspace.id) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES }
     const credit = rerunCreditOf(ctx.workspace, { modelsOnOrganizationKey: await runsOnOrganizationKey(ctx.workspace) })
     const pick = effectiveDefault(list.default)
     const taken = list.connections.map(connection => connection.name)

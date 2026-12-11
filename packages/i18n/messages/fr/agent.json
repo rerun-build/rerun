@@ -632,6 +632,9 @@
         "loading": "Chargement",
         "empty": "Aucun modèle disponible",
         "workspaceDefault": "Par défaut du workspace",
+        "smartRouting": "Routage intelligent",
+        "smartRoutingLead": "Envoie chaque conversation au bon modèle",
+        "smartRoutingNoRoute": "Ajoutez d’abord une route dans Fournisseurs d’IA",
         "pinned": "Épinglés",
         "pin": "Épingler {model}",
         "unpin": "Désépingler {model}",
@@ -693,12 +696,27 @@
         "connected": "Connecté",
         "manage": "Gérer les connexions"
     },
+    "coworkerRoutes": {
+        "title": "Routes",
+        "workspaceRoutes": "Routes du workspace",
+        "ownRoutes": "Routes propres",
+        "followsReason": "Personnalisez pour changer les routes de ce coworker",
+        "customize": "Personnaliser",
+        "reset": "Utiliser les routes du workspace",
+        "editWorkspace": "Modifier les routes du workspace",
+        "full": "{max} routes au maximum"
+    },
     "runModelField": {
         "label": "Modèle",
         "placeholder": "Choisir un modèle",
         "coworkerDefault": "Par défaut du coworker",
         "coworkerDefaultWithModel": "Par défaut du coworker · {model}",
-        "current": "Actuel"
+        "current": "Actuel",
+        "smartRouting": "Routage intelligent",
+        "smartRoutingHint": "Choisit une route à l’enregistrement",
+        "smartRoutingRoute": "Routage intelligent → {route} ({model})",
+        "smartRoutingOther": "Routage intelligent → Tout le reste ({model})",
+        "smartRoutingNoRoute": "Ajoutez d’abord une route dans Fournisseurs d’IA"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Votre image"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Tout le reste",
+        "routeWhy": "Routage intelligent, sûr à {confidence} %, sur {boundary}",
+        "routeBoundary": {
+            "first-message": "le premier message",
+            "compaction": "le premier message après un résumé",
+            "idle": "le premier message après une pause"
+        },
+        "routeUnsure": "Le routage intelligent n’a trouvé aucune route claire : modèle de secours",
+        "routeUnavailable": "Le routage intelligent n’a pas répondu : modèle de secours",
         "empty": {
             "title": "Aucune exécution pour l'instant",
             "description": "Chaque exécution de votre coworker est enregistrée ici : vous pouvez voir étape par étape ce qu'il a fait et pourquoi."

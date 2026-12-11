@@ -632,6 +632,9 @@
         "loading": "Se încarcă",
         "empty": "Niciun model disponibil",
         "workspaceDefault": "Implicit al spațiului de lucru",
+        "smartRouting": "Rutare inteligentă",
+        "smartRoutingLead": "Trimite fiecare chat la modelul potrivit",
+        "smartRoutingNoRoute": "Adăugați mai întâi o rută în Furnizori AI",
         "pinned": "Fixate",
         "pin": "Fixează {model}",
         "unpin": "Anulează fixarea {model}",
@@ -693,12 +696,27 @@
         "connected": "Conectat",
         "manage": "Gestionați conexiunile"
     },
+    "coworkerRoutes": {
+        "title": "Rute",
+        "workspaceRoutes": "Rutele spațiului",
+        "ownRoutes": "Rute proprii",
+        "followsReason": "Alegeți Personalizați pentru a schimba rutele acestui coworker",
+        "customize": "Personalizați",
+        "reset": "Folosiți rutele spațiului",
+        "editWorkspace": "Modificați rutele spațiului de lucru",
+        "full": "Cel mult {max} rute"
+    },
     "runModelField": {
         "label": "Model",
         "placeholder": "Alegeți un model",
         "coworkerDefault": "Implicit al coworkerului",
         "coworkerDefaultWithModel": "Implicit al coworkerului · {model}",
-        "current": "Actual"
+        "current": "Actual",
+        "smartRouting": "Rutare inteligentă",
+        "smartRoutingHint": "Alege o rută la salvare",
+        "smartRoutingRoute": "Rutare inteligentă → {route} ({model})",
+        "smartRoutingOther": "Rutare inteligentă → Orice altceva ({model})",
+        "smartRoutingNoRoute": "Adăugați mai întâi o rută în Furnizori AI"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Imaginea dvs."
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Orice altceva",
+        "routeWhy": "Rutare inteligentă, încredere {confidence}%, la {boundary}",
+        "routeBoundary": {
+            "first-message": "primul mesaj",
+            "compaction": "primul mesaj după un rezumat",
+            "idle": "primul mesaj după o pauză"
+        },
+        "routeUnsure": "Rutarea inteligentă nu a găsit o potrivire clară: modelul de rezervă",
+        "routeUnavailable": "Rutarea inteligentă nu a răspuns: modelul de rezervă",
         "empty": {
             "title": "Nicio rulare încă",
             "description": "Fiecare rulare a coworkerului este înregistrată aici, astfel încât puteți vedea pas cu pas ce a făcut și de ce."

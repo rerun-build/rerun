@@ -3,6 +3,7 @@
 import { useBrand } from '@/components/brand/BrandProvider'
 import { DefaultRow, Group, SourceRow } from '@/components/connections/AiProvidersPanel'
 import { BackupsGroup } from '@/components/connections/BackupsGroup'
+import { RoutesGroup, type RoutesGroupProps } from '@/components/connections/routes/RoutesGroup'
 import { NoPlanNotice } from '@/components/connections/NoPlanNotice'
 import { AddSlot, PlanLimitMeter } from '@/components/connections/SourceBits'
 import { PanelScroller } from '@/components/ui/panel-list'
@@ -17,7 +18,7 @@ import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/ty
 import type { AiSection } from '@/lib/settings/panels'
 import { CreditCardIcon, KeyIcon, LayersIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { RERUN_CONNECTION_ID, tightestPlanWindow } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, tightestPlanWindow, type ModelRoute } from '@rerun/contracts'
 import { useLocale, useTranslations } from 'next-intl'
 import type { ComponentType, ReactNode } from 'react'
 
@@ -34,6 +35,8 @@ type AiSectionsProps = {
     onOpen: (connectionId: string) => void
     onPickDefault: (pick: BoxDefault) => void
     onSaveBackups: (next: BoxBackupModels) => void
+    // The kinds of task Smart routing tells apart. Absent, the section keeps the default model and the backups only.
+    routes?: { list: ModelRoute[]; onSave: (next: ModelRoute[]) => void } & Pick<RoutesGroupProps, 'enabled' | 'onEnabledChange'>
 }
 
 type ListedSection = Exclude<AiSection, 'included'>
@@ -138,14 +141,15 @@ export function AiSectionBody({ section, ...props }: AiSectionsProps & { section
     )
 }
 
-// The default model and the chain behind it: both answer "which model runs".
-function ModelsBlock({ connections, current, credit, backups, readOnlyReason, onOpen, onPickDefault, onSaveBackups }: AiSectionsProps) {
+// The default model, the routes Smart routing picks from and the chain behind them: all answer "which model runs".
+function ModelsBlock({ connections, current, credit, backups, routes, readOnlyReason, onOpen, onPickDefault, onSaveBackups }: AiSectionsProps) {
     const t = useTranslations('connections')
     return (
         <>
             <Group title={t('panel.groups.default')}>
                 <DefaultRow connections={connections} current={current} credit={credit} onPick={onPickDefault} onFix={onOpen} readOnlyReason={readOnlyReason} />
             </Group>
+            {routes && <RoutesGroup enabled={routes.enabled} onEnabledChange={routes.onEnabledChange} routes={routes.list} connections={connections} current={current} credit={credit} onChange={routes.onSave} readOnlyReason={readOnlyReason} />}
             <BackupsGroup connections={connections} backups={backups} current={current} credit={credit} onChange={onSaveBackups} readOnlyReason={readOnlyReason} />
         </>
     )

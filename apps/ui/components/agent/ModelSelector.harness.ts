@@ -65,7 +65,7 @@ export const CLAUDE_DEFAULT = {
     customOffered: false,
 }
 
-export const modelContext = (model: Record<string, unknown>) => ({ model: { connectionId: null, model: null, effort: null, resolvedConnectionId: null, resolvedModel: null, loaded: true, ...model }, setup: null })
+export const modelContext = (model: Record<string, unknown>) => ({ model: { connectionId: null, model: null, effort: null, resolvedConnectionId: null, resolvedModel: null, smartRouting: false, ownRoutes: null, loaded: true, ...model }, setup: null })
 export const FAILED_READ = modelContext({ loaded: false })
 export const FOLLOWS_CLAUDE = modelContext({ resolvedConnectionId: 'claude-1', resolvedModel: 'claude-sonnet-5-5' })
 

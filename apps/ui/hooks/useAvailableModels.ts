@@ -6,7 +6,7 @@ import { patchAgentModel, useAgentContext } from '@/hooks/useAgentContext'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import type { BoxDefault } from '@/lib/engine/types'
 import type { EngineProvider } from '@/lib/engine/types'
-import type { ReasoningEffort } from '@rerun/contracts'
+import { routableRoutes, type ReasoningEffort } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo } from 'react'
 import { boxDefaultPick as boxDefaultPickOf, connectionGroups, type ConnectionGroup } from '@/lib/engine/model-groups'
@@ -15,7 +15,7 @@ export type { ConnectionGroup } from '@/lib/engine/model-groups'
 
 export function useAvailableModels(agentId: string) {
     const { context, loaded } = useAgentContext(agentId)
-    const { connections, boxDefault, loading: connectionsLoading, refresh: refreshConnections } = useWorkspaceConnections()
+    const { connections, boxDefault, routes, routingOffered, loading: connectionsLoading, refresh: refreshConnections } = useWorkspaceConnections()
     const tConnections = useTranslations('connections')
     const { name: brandName } = useBrand()
 
@@ -51,7 +51,8 @@ export function useAvailableModels(agentId: string) {
     const savedEffort = pin.effort
     const setDefault = useCallback(
         (connectionId: string, model: string, provider: EngineProvider, effort: ReasoningEffort | null) => {
-            patchAgentModel(agentId, { connectionId, model, effort, resolvedConnectionId: connectionId, resolvedModel: model })
+            // Picking a model takes the coworker off Smart routing: the engine does it on the same patch.
+            patchAgentModel(agentId, { connectionId, model, effort, resolvedConnectionId: connectionId, resolvedModel: model, smartRouting: false })
             return updateAgentConfigAction(agentId, { connectionId, model, provider, ...(effort || savedEffort ? { effort } : {}) })
         },
         [agentId, savedEffort]
@@ -61,12 +62,25 @@ export function useAvailableModels(agentId: string) {
     // switches on: a leftover connectionId would still show up in a connection's usage. The engine
     // drops the effort with the model.
     const followBoxDefault = useCallback(() => {
-        patchAgentModel(agentId, { connectionId: null, model: null, effort: null, resolvedConnectionId: boxDefaultPick?.connectionId ?? null, resolvedModel: boxDefaultPick?.model ?? null })
+        patchAgentModel(agentId, { connectionId: null, model: null, effort: null, resolvedConnectionId: boxDefaultPick?.connectionId ?? null, resolvedModel: boxDefaultPick?.model ?? null, smartRouting: false })
         return updateAgentConfigAction(agentId, { connectionId: null, provider: null, model: null })
     }, [agentId, boxDefaultPick])
 
+    // Smart routing: a route per conversation, the coworker's model kept as the fallback. Offered once the
+    // machine routes and the routes it would follow (its own, or the workspace's) hold one to pick.
+    const smartRouting = agentModel?.smartRouting === true
+    const smartRoutingAvailable = routingOffered && routes.enabled && routableRoutes(agentModel?.ownRoutes ?? routes.routes).length > 0
+    const useSmartRouting = useCallback(() => {
+        patchAgentModel(agentId, { smartRouting: true })
+        return updateAgentConfigAction(agentId, { smartRouting: true })
+    }, [agentId])
+
     return {
         availableGroups,
+        smartRouting,
+        smartRoutingAvailable,
+        smartRoutingOffered: routingOffered,
+        useSmartRouting,
         connectionOf,
         // What the agent pinned: null on both means it follows the Box.
         pinnedModel: pin.model,

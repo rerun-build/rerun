@@ -632,6 +632,9 @@
         "loading": "Carregando",
         "empty": "Nenhum modelo disponível",
         "workspaceDefault": "Padrão do workspace",
+        "smartRouting": "Roteamento inteligente",
+        "smartRoutingLead": "Envia cada conversa ao modelo certo",
+        "smartRoutingNoRoute": "Adicione primeiro uma rota em Provedores de IA",
         "pinned": "Fixados",
         "pin": "Fixar {model}",
         "unpin": "Desafixar {model}",
@@ -693,12 +696,27 @@
         "connected": "Conectado",
         "manage": "Gerenciar conexões"
     },
+    "coworkerRoutes": {
+        "title": "Rotas",
+        "workspaceRoutes": "Rotas do workspace",
+        "ownRoutes": "Rotas próprias",
+        "followsReason": "Personalize para mudar as rotas deste coworker",
+        "customize": "Personalizar",
+        "reset": "Usar as rotas do workspace",
+        "editWorkspace": "Editar as rotas do workspace",
+        "full": "Até {max} rotas"
+    },
     "runModelField": {
         "label": "Modelo",
         "placeholder": "Selecione um modelo",
         "coworkerDefault": "Padrão do coworker",
         "coworkerDefaultWithModel": "Padrão do coworker · {model}",
-        "current": "Atual"
+        "current": "Atual",
+        "smartRouting": "Roteamento inteligente",
+        "smartRoutingHint": "Escolhe uma rota ao salvar",
+        "smartRoutingRoute": "Roteamento inteligente → {route} ({model})",
+        "smartRoutingOther": "Roteamento inteligente → Todo o resto ({model})",
+        "smartRoutingNoRoute": "Adicione primeiro uma rota em Provedores de IA"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "Sua imagem"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Todo o resto",
+        "routeWhy": "Roteamento inteligente, {confidence}% de certeza, em {boundary}",
+        "routeBoundary": {
+            "first-message": "a primeira mensagem",
+            "compaction": "a primeira mensagem após um resumo",
+            "idle": "a primeira mensagem após uma pausa"
+        },
+        "routeUnsure": "O roteamento inteligente não achou uma rota clara: modelo de reserva",
+        "routeUnavailable": "O roteamento inteligente não respondeu: modelo de reserva",
         "empty": {
             "title": "Nenhuma execução ainda",
             "description": "Cada execução do seu coworker fica registrada aqui, para você ver passo a passo o que ele fez e por quê."

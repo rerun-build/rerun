@@ -225,6 +225,22 @@
         "summarized": "{count, plural, one {# mensagem anterior resumida} other {# mensagens anteriores resumidas}}",
         "recovered": "~{tokens} tokens recuperados"
     },
+    "routeDivider": {
+        "label": "Roteamento inteligente",
+        "otherwise": "Todo o resto",
+        "why": "Por quê",
+        "whyTitle": "Por que {route}",
+        "boundary": {
+            "first-message": "O roteamento inteligente leu a primeira mensagem desta conversa.",
+            "compaction": "O roteamento inteligente releu a mensagem depois que esta conversa foi resumida.",
+            "idle": "O roteamento inteligente releu a mensagem após uma pausa maior que a duração do cache."
+        },
+        "matched": "A mensagem corresponde à rota:",
+        "matchedSure": "A mensagem corresponde à rota, com {percent}% de certeza:",
+        "unsure": "Nenhuma rota correspondeu com clareza, então esta conversa usa o {model}, seu modelo de reserva.",
+        "unavailable": "O roteamento inteligente não respondeu a tempo, então esta conversa usa o {model}, seu modelo de reserva.",
+        "stays": "Esta conversa fica no {model} até a próxima pausa ou resumo, para que o cache continue funcionando."
+    },
     "providerSwitch": {
         "limit": "Limite do {plan} atingido · {model}",
         "limitUntil": "Limite do {plan} atingido · {model} até {time}",

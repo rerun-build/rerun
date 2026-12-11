@@ -46,7 +46,7 @@ describe('dispatchAccountTool, what a coworker runs on', () => {
         vi.clearAllMocks()
         vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: CONN, engineAgentId: 'engine-agent' })
         vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
-        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: { connectionId: 'claude-rerun', model: 'claude-opus-5-5' }, backups: { backups: [], rerunCreditLastResort: false } })
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: { connectionId: 'claude-rerun', model: 'claude-opus-5-5' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
         vi.mocked(getAgent).mockResolvedValue(onCodex(null))
     })
 
@@ -248,7 +248,7 @@ describe('dispatchAccountTool, backup models', () => {
         vi.clearAllMocks()
         vi.mocked(resolveAgentTarget).mockResolvedValue({ conn: CONN, engineAgentId: 'engine-agent' })
         vi.mocked(getWorkspaceConnection).mockResolvedValue(CONN)
-        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: WORKSPACE_CHAIN })
+        vi.mocked(listConnections).mockResolvedValue({ connections: CONNECTIONS, default: null, backups: WORKSPACE_CHAIN, routes: { enabled: false, routes: [] } })
         vi.mocked(supportsAgentBackups).mockResolvedValue(true)
         vi.mocked(listSkills).mockResolvedValue([])
         vi.mocked(listSchedules).mockResolvedValue([])

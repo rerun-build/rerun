@@ -225,6 +225,22 @@
         "summarized": "{count, plural, one {# mesaj anterior rezumat} few {# mesaje anterioare rezumate} other {# de mesaje anterioare rezumate}}",
         "recovered": "~{tokens} tokeni recuperați"
     },
+    "routeDivider": {
+        "label": "Rutare inteligentă",
+        "otherwise": "Orice altceva",
+        "why": "De ce",
+        "whyTitle": "De ce {route}",
+        "boundary": {
+            "first-message": "Rutarea inteligentă a citit primul mesaj al acestui chat.",
+            "compaction": "Rutarea inteligentă a citit din nou mesajul după ce acest chat a fost rezumat.",
+            "idle": "Rutarea inteligentă a citit din nou mesajul după o pauză mai lungă decât păstrează cache-ul un chat."
+        },
+        "matched": "S-a potrivit cu ruta:",
+        "matchedSure": "S-a potrivit cu ruta, cu o încredere de {percent}%:",
+        "unsure": "Nicio rută nu s-a potrivit clar, așa că acest chat rulează pe {model}, modelul de rezervă.",
+        "unavailable": "Rutarea inteligentă nu a răspuns la timp, așa că acest chat rulează pe {model}, modelul de rezervă.",
+        "stays": "Acest chat rămâne pe {model} până la următoarea pauză sau următorul rezumat, astfel încât cache-ul să funcționeze în continuare."
+    },
     "providerSwitch": {
         "limit": "Limita {plan} atinsă · {model}",
         "limitUntil": "Limita {plan} atinsă · {model} până la {time}",

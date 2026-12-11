@@ -26,7 +26,7 @@ const connection = (fields: Pick<BoxConnection, 'id' | 'name' | 'provider' | 'mo
 
 const managed = connection({ id: RERUN_CONNECTION_ID, name: 'Rerun', provider: 'rerun', models: [RERUN_MODELS.balanced, RERUN_MODELS.fast] })
 const claude = connection({ id: 'cnx-claude', name: 'Rerun', provider: 'claude', models: ['claude-opus-5-5'] })
-const list = { connections: [claude, managed], default: { connectionId: RERUN_CONNECTION_ID, model: RERUN_MODEL }, backups: { backups: [], rerunCreditLastResort: false } }
+const list = { connections: [claude, managed], default: { connectionId: RERUN_CONNECTION_ID, model: RERUN_MODEL }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } }
 
 describe('the managed model', () => {
     it('is called Rerun by default, under both of its ids', () => {

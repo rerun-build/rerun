@@ -225,6 +225,22 @@
         "summarized": "{count, plural, other {Đã tóm tắt # tin nhắn trước đó}}",
         "recovered": "Đã thu hồi ~{tokens} token"
     },
+    "routeDivider": {
+        "label": "Định tuyến thông minh",
+        "otherwise": "Mọi trường hợp khác",
+        "why": "Vì sao",
+        "whyTitle": "Vì sao {route}",
+        "boundary": {
+            "first-message": "Định tuyến thông minh đã đọc tin nhắn đầu tiên của cuộc trò chuyện này.",
+            "compaction": "Định tuyến thông minh đã đọc lại tin nhắn sau khi cuộc trò chuyện này được tóm tắt.",
+            "idle": "Định tuyến thông minh đã đọc lại tin nhắn sau một khoảng nghỉ lâu hơn thời gian bộ đệm giữ cuộc trò chuyện."
+        },
+        "matched": "Khớp với tuyến:",
+        "matchedSure": "Khớp với tuyến, chắc chắn {percent}%:",
+        "unsure": "Không có tuyến nào khớp rõ, nên cuộc trò chuyện này chạy trên {model}, model dự phòng.",
+        "unavailable": "Định tuyến thông minh không phản hồi kịp, nên cuộc trò chuyện này chạy trên {model}, model dự phòng.",
+        "stays": "Cuộc trò chuyện này giữ {model} đến lần nghỉ hoặc lần tóm tắt tiếp theo, để bộ đệm tiếp tục hoạt động."
+    },
     "providerSwitch": {
         "limit": "Đã đạt giới hạn {plan} · {model}",
         "limitUntil": "Đã đạt giới hạn {plan} · {model} đến {time}",

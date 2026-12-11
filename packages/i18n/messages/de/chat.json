@@ -225,6 +225,22 @@
         "summarized": "{count, plural, one {# frühere Nachricht zusammengefasst} other {# frühere Nachrichten zusammengefasst}}",
         "recovered": "~{tokens} Tokens freigegeben"
     },
+    "routeDivider": {
+        "label": "Intelligentes Routing",
+        "otherwise": "Alles andere",
+        "why": "Warum",
+        "whyTitle": "Warum {route}",
+        "boundary": {
+            "first-message": "Intelligentes Routing hat die erste Nachricht dieses Chats gelesen.",
+            "compaction": "Intelligentes Routing hat die Nachricht erneut gelesen, nachdem dieser Chat zusammengefasst wurde.",
+            "idle": "Intelligentes Routing hat die Nachricht nach einer Pause erneut gelesen, die länger war, als der Cache einen Chat hält."
+        },
+        "matched": "Die Nachricht passte zur Route:",
+        "matchedSure": "Die Nachricht passte zur Route, {percent} % sicher:",
+        "unsure": "Keine Route passte eindeutig, daher läuft dieser Chat auf {model}, seinem Ausweichmodell.",
+        "unavailable": "Intelligentes Routing hat nicht rechtzeitig geantwortet, daher läuft dieser Chat auf {model}, seinem Ausweichmodell.",
+        "stays": "Dieser Chat bleibt bis zur nächsten Pause oder Zusammenfassung bei {model}, damit sein Cache weiter funktioniert."
+    },
     "providerSwitch": {
         "limit": "{plan}-Limit erreicht · {model}",
         "limitUntil": "{plan}-Limit erreicht · {model} bis {time}",

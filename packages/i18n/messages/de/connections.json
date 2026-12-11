@@ -180,7 +180,8 @@
         "codeExpired": "Der Code ist abgelaufen, fang neu an",
         "deleteFailed": "Verbindung konnte nicht gelöscht werden",
         "defaultFailed": "Standardmodell konnte nicht geändert werden",
-        "backupsFailed": "Ausweichmodelle konnten nicht gespeichert werden"
+        "backupsFailed": "Ausweichmodelle konnten nicht gespeichert werden",
+        "routesFailed": "Routen konnten nicht gespeichert werden"
     },
     "addProvider": {
         "addKey": "Schlüssel hinzufügen"
@@ -264,6 +265,7 @@
         "adminOnly": "Nur ein Admin kann die KI-Anbieter ändern",
         "groups": {
             "default": "Standardmodell",
+            "routes": "Routen",
             "backups": "Ausweichmodelle",
             "lastResort": "Letzter Ausweg"
         },
@@ -280,6 +282,88 @@
             "stopped": "Coworker ohne eigenes Modell sind gestoppt. Repariere {source} oder wähle ein anderes Modell.",
             "noOtherModel": "Kein anderes Modell ist bereit. Füge zuerst einen Tarif oder einen API-Schlüssel hinzu.",
             "change": "Ändern"
+        },
+        "routes": {
+            "auto": "Intelligentes Routing",
+            "otherwise": "Alles andere",
+            "followsDefault": "Standardmodell ({model})",
+            "add": "Route hinzufügen",
+            "full": "Bis zu {max} Routen",
+            "notReady": "{source} ist nicht bereit: Diese Route läuft auf dem Standardmodell",
+            "remove": "Route löschen",
+            "done": "Fertig",
+            "removeExample": "„{example}“ entfernen",
+            "pickTemplate": "Welche Art von Aufgabe?",
+            "custom": {
+                "name": "Eigene Route",
+                "description": "Beschreibe deine eigene Art von Aufgabe"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Kurze Fragen",
+                    "description": "eine kurze Sachfrage stellt oder eine Definition oder schnelle Recherche verlangt",
+                    "example1": "Wie spät ist es in Tokio?",
+                    "example2": "Was bedeutet EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Umschreiben und übersetzen",
+                    "description": "verlangt, einen mitgeschickten Text umzuschreiben, zu kürzen, zu korrigieren, zu übersetzen oder zu formatieren",
+                    "example1": "Mach diese E-Mail kürzer",
+                    "example2": "Übersetze das ins Spanische"
+                },
+                "summaries": {
+                    "name": "Zusammenfassungen",
+                    "description": "verlangt, eine E-Mail, ein Dokument, eine Webseite oder einen Thread zusammenzufassen",
+                    "example1": "Fasse diesen Thread zusammen",
+                    "example2": "Was steht in diesem PDF?"
+                },
+                "digests": {
+                    "name": "Routine-Berichte",
+                    "description": "einen wiederkehrenden Bericht oder ein Status-Update verlangt, wie es eine Routine tut",
+                    "example1": "Tägliche Zusammenfassung neuer Leads",
+                    "example2": "Wöchentlicher Status der offenen Tickets"
+                },
+                "inbox": {
+                    "name": "Posteingang sortieren",
+                    "description": "verlangt, eingehende E-Mails oder Nachrichten zu sortieren, zu labeln oder zu archivieren, ohne jemandem zu schreiben",
+                    "example1": "Sortiere meine ungelesenen E-Mails",
+                    "example2": "Archiviere die Newsletter"
+                },
+                "code": {
+                    "name": "Code",
+                    "description": "verlangt, Code oder ein Skript zu schreiben, zu prüfen oder zu debuggen",
+                    "example1": "Behebe den fehlschlagenden Test in diesem Repository",
+                    "example2": "Schreibe ein Skript, das diese Dateien umbenennt"
+                },
+                "planning": {
+                    "name": "Planung und Strategie",
+                    "description": "einen Plan, eine Strategie oder eine Entscheidung verlangt, die Optionen abwägt",
+                    "example1": "Plane die Einführung unseres neuen Angebots",
+                    "example2": "Sollten wir unsere Preise erhöhen?"
+                },
+                "analysis": {
+                    "name": "Gründliche Analyse",
+                    "description": "verlangt, Daten, Zahlen oder Dokumente in mehreren Schritten zu analysieren und Schlüsse zu ziehen",
+                    "example1": "Warum ist der Umsatz letzten Monat gesunken?",
+                    "example2": "Vergleiche diese drei Verträge"
+                },
+                "clients": {
+                    "name": "Kundennachrichten",
+                    "description": "verlangt, etwas zu schreiben, das ein Kunde oder Interessent lesen wird",
+                    "example1": "Beantworte die Beschwerde dieses Kunden",
+                    "example2": "Schreibe ein Angebot für diesen Interessenten"
+                }
+            },
+            "whenPlaceholder": "eine kurze Frage, eine Recherche oder eine Zusammenfassung verlangt",
+            "thenRun": "Läuft auf",
+            "exampleAdd": "Beispiel",
+            "examplesFull": "Bis zu {max} Beispiele",
+            "name": "Name der Route",
+            "when": "Wenn die erste Nachricht…",
+            "toggle": "Automatisches Routing",
+            "autoLead": "Schickt jeden Chat an das passende Modell",
+            "groupLight": "Leichter · {model}",
+            "groupStrong": "Stärker · {model}"
         },
         "backups": {
             "add": "Ausweichmodell hinzufügen",

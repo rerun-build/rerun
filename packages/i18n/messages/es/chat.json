@@ -225,6 +225,22 @@
         "summarized": "{count, plural, one {# mensaje anterior resumido} other {# mensajes anteriores resumidos}}",
         "recovered": "~{tokens} tokens recuperados"
     },
+    "routeDivider": {
+        "label": "Enrutamiento inteligente",
+        "otherwise": "Todo lo demás",
+        "why": "Por qué",
+        "whyTitle": "Por qué {route}",
+        "boundary": {
+            "first-message": "El enrutamiento inteligente leyó el primer mensaje de esta conversación.",
+            "compaction": "El enrutamiento inteligente volvió a leer el mensaje cuando se resumió esta conversación.",
+            "idle": "El enrutamiento inteligente volvió a leer el mensaje tras una pausa más larga que la duración de la caché."
+        },
+        "matched": "Coincidió con la ruta:",
+        "matchedSure": "Coincidió con la ruta, con un {percent} % de seguridad:",
+        "unsure": "Ninguna ruta coincidió claramente, así que esta conversación usa {model}, su modelo de respaldo.",
+        "unavailable": "El enrutamiento inteligente no respondió a tiempo, así que esta conversación usa {model}, su modelo de respaldo.",
+        "stays": "Esta conversación sigue en {model} hasta la próxima pausa o resumen, para que su caché siga funcionando."
+    },
     "providerSwitch": {
         "limit": "Límite de {plan} alcanzado · {model}",
         "limitUntil": "Límite de {plan} alcanzado · {model} hasta las {time}",

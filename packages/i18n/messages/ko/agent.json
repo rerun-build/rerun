@@ -632,6 +632,9 @@
         "loading": "불러오는 중",
         "empty": "사용할 수 있는 모델이 없어요",
         "workspaceDefault": "워크스페이스 기본값",
+        "smartRouting": "스마트 라우팅",
+        "smartRoutingLead": "대화마다 알맞은 모델로 보내요",
+        "smartRoutingNoRoute": "먼저 AI 제공업체에서 라우트를 추가하세요",
         "pinned": "고정됨",
         "pin": "{model} 고정",
         "unpin": "{model} 고정 해제",
@@ -693,12 +696,27 @@
         "connected": "연결됨",
         "manage": "연결 관리"
     },
+    "coworkerRoutes": {
+        "title": "라우트",
+        "workspaceRoutes": "워크스페이스 라우트",
+        "ownRoutes": "자체 라우트",
+        "followsReason": "이 동료의 라우트를 바꾸려면 직접 설정하세요",
+        "customize": "직접 설정",
+        "reset": "워크스페이스 라우트 사용",
+        "editWorkspace": "워크스페이스 라우트 편집",
+        "full": "라우트는 최대 {max}개"
+    },
     "runModelField": {
         "label": "모델",
         "placeholder": "모델 선택",
         "coworkerDefault": "동료 기본값",
         "coworkerDefaultWithModel": "동료 기본값 · {model}",
-        "current": "현재"
+        "current": "현재",
+        "smartRouting": "스마트 라우팅",
+        "smartRoutingHint": "저장할 때 라우트를 골라요",
+        "smartRoutingRoute": "스마트 라우팅 → {route}({model})",
+        "smartRoutingOther": "스마트 라우팅 → 그 밖의 경우({model})",
+        "smartRoutingNoRoute": "먼저 AI 제공업체에서 라우트를 추가하세요"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "내 이미지"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "그 밖의 경우",
+        "routeWhy": "스마트 라우팅, 확신도 {confidence}%, 기준: {boundary}",
+        "routeBoundary": {
+            "first-message": "첫 메시지",
+            "compaction": "요약 후 첫 메시지",
+            "idle": "공백 후 첫 메시지"
+        },
+        "routeUnsure": "스마트 라우팅이 뚜렷한 일치를 찾지 못함: 대체 모델 사용",
+        "routeUnavailable": "스마트 라우팅 응답 없음: 대체 모델 사용",
         "empty": {
             "title": "아직 실행이 없어요",
             "description": "동료의 모든 실행이 여기에 기록돼요. 무엇을 왜 했는지 단계별로 확인할 수 있어요."

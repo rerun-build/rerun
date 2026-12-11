@@ -222,4 +222,23 @@ describe('ModelSelector when a new chat opens its session', REIMPORT_TIMEOUT, ()
         expect(mocks.updateAgentConfigAction).toHaveBeenCalledTimes(1)
         expect(pill()).toContain('Opus 5.5')
     })
+
+    // On Smart routing the pill names the routing only while a route can be picked: with the workspace's
+    // switch off every conversation runs on the coworker's model, and the pill names that model.
+    it('names Smart routing while a route can be picked, and the model the chat runs on otherwise', async () => {
+        const ROUTED = modelContext({ connectionId: 'claude-1', model: 'claude-sonnet-5-5', resolvedConnectionId: 'claude-1', resolvedModel: 'claude-sonnet-5-5', smartRouting: true })
+        const route = { id: 'r1', name: 'Code', description: 'asks to write code', examples: [], pick: null, effort: null, template: null }
+        mocks.getAgentContextAction.mockResolvedValue(ROUTED)
+        mocks.listAiConnectionsAction.mockResolvedValue({ ...CLAUDE_DEFAULT, routingOffered: true, routes: { enabled: true, routes: [route] } })
+        await mount('coworker')
+        expect(pill()).toContain('Smart routing')
+        unmount()
+
+        vi.resetModules()
+        mocks.listAiConnectionsAction.mockResolvedValue({ ...CLAUDE_DEFAULT, routingOffered: true, routes: { enabled: false, routes: [route] } })
+        await mount('coworker')
+        expect(pill()).not.toContain('Smart routing')
+        expect(pill()).toContain('Sonnet 5.5')
+    })
 })
+

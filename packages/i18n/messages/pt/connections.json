@@ -180,7 +180,8 @@
         "codeExpired": "O código expirou, comece de novo",
         "deleteFailed": "Falha ao excluir a conexão",
         "defaultFailed": "Falha ao mudar o modelo padrão",
-        "backupsFailed": "Falha ao salvar os modelos de reserva"
+        "backupsFailed": "Falha ao salvar os modelos de reserva",
+        "routesFailed": "Falha ao salvar as rotas"
     },
     "addProvider": {
         "addKey": "Adicionar chave"
@@ -264,6 +265,7 @@
         "adminOnly": "Só um admin pode mudar os provedores de IA",
         "groups": {
             "default": "Modelo padrão",
+            "routes": "Rotas",
             "backups": "Reservas",
             "lastResort": "Último recurso"
         },
@@ -280,6 +282,88 @@
             "stopped": "Os coworkers sem modelo próprio estão parados. Corrija {source} ou escolha outro modelo.",
             "noOtherModel": "Nenhum outro modelo está pronto. Adicione um plano ou uma chave de API primeiro.",
             "change": "Mudar"
+        },
+        "routes": {
+            "auto": "Roteamento inteligente",
+            "otherwise": "Todo o resto",
+            "followsDefault": "Modelo padrão ({model})",
+            "add": "Adicionar rota",
+            "full": "Até {max} rotas",
+            "notReady": "{source} não está pronto: esta rota usa o modelo padrão",
+            "remove": "Excluir rota",
+            "done": "Concluído",
+            "removeExample": "Remover “{example}”",
+            "pickTemplate": "Que tipo de tarefa?",
+            "custom": {
+                "name": "Rota personalizada",
+                "description": "Descreva seu próprio tipo de tarefa"
+            },
+            "templates": {
+                "quick": {
+                    "name": "Perguntas rápidas",
+                    "description": "faz uma pergunta factual curta, pede uma definição ou uma busca rápida",
+                    "example1": "Que horas são em Tóquio?",
+                    "example2": "O que significa EBITDA?"
+                },
+                "rewrite": {
+                    "name": "Reescrever e traduzir",
+                    "description": "pede para reescrever, encurtar, revisar, traduzir ou formatar um texto que contém",
+                    "example1": "Deixe este e-mail mais curto",
+                    "example2": "Traduza isto para o espanhol"
+                },
+                "summaries": {
+                    "name": "Resumos",
+                    "description": "pede para resumir um e-mail, um documento, uma página web ou uma conversa",
+                    "example1": "Resuma esta conversa",
+                    "example2": "O que diz este PDF?"
+                },
+                "digests": {
+                    "name": "Resumos de rotina",
+                    "description": "pede um resumo recorrente ou uma atualização de status, como faz uma rotina",
+                    "example1": "Resumo diário dos novos leads",
+                    "example2": "Status semanal dos tickets abertos"
+                },
+                "inbox": {
+                    "name": "Organização da caixa de entrada",
+                    "description": "pede para organizar, etiquetar ou arquivar e-mails ou mensagens recebidos, sem escrever para ninguém",
+                    "example1": "Organize meus e-mails não lidos",
+                    "example2": "Arquive as newsletters"
+                },
+                "code": {
+                    "name": "Código",
+                    "description": "pede para escrever, revisar ou depurar código ou um script",
+                    "example1": "Corrija o teste que está falhando neste repositório",
+                    "example2": "Escreva um script que renomeie estes arquivos"
+                },
+                "planning": {
+                    "name": "Planejamento e estratégia",
+                    "description": "pede um plano, uma estratégia ou uma decisão que pese opções",
+                    "example1": "Planeje o lançamento da nossa nova oferta",
+                    "example2": "Devemos aumentar nossos preços?"
+                },
+                "analysis": {
+                    "name": "Análise aprofundada",
+                    "description": "pede para analisar dados, números ou documentos em várias etapas e tirar conclusões",
+                    "example1": "Por que as vendas caíram no mês passado?",
+                    "example2": "Compare estes três contratos"
+                },
+                "clients": {
+                    "name": "Mensagens para clientes",
+                    "description": "pede para escrever algo que um cliente ou um prospect vai ler",
+                    "example1": "Responda à reclamação deste cliente",
+                    "example2": "Escreva uma proposta para este prospect"
+                }
+            },
+            "whenPlaceholder": "faz uma pergunta curta, pede uma busca ou um resumo",
+            "thenRun": "Executar com",
+            "exampleAdd": "Exemplo",
+            "examplesFull": "Até {max} exemplos",
+            "name": "Nome da rota",
+            "when": "Quando a primeira mensagem…",
+            "toggle": "Roteamento automático",
+            "autoLead": "Envia cada conversa ao modelo certo",
+            "groupLight": "Mais leve · {model}",
+            "groupStrong": "Mais forte · {model}"
         },
         "backups": {
             "add": "Adicionar reserva",

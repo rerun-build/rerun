@@ -180,7 +180,8 @@
         "codeExpired": "代码已过期，请重新开始",
         "deleteFailed": "删除连接失败",
         "defaultFailed": "更改默认模型失败",
-        "backupsFailed": "保存备用模型失败"
+        "backupsFailed": "保存备用模型失败",
+        "routesFailed": "无法保存路由"
     },
     "addProvider": {
         "addKey": "添加密钥"
@@ -264,6 +265,7 @@
         "adminOnly": "只有管理员可以更改 AI 提供商",
         "groups": {
             "default": "默认模型",
+            "routes": "路由",
             "backups": "备用模型",
             "lastResort": "最后手段"
         },
@@ -280,6 +282,88 @@
             "stopped": "未单独设置模型的同事已停止工作。请修复 {source} 或选择另一个模型。",
             "noOtherModel": "没有其他就绪的模型。请先添加订阅方案或 API 密钥。",
             "change": "更改"
+        },
+        "routes": {
+            "auto": "智能路由",
+            "otherwise": "其他情况",
+            "followsDefault": "默认模型（{model}）",
+            "add": "添加路由",
+            "full": "最多 {max} 条路由",
+            "notReady": "{source} 未就绪：此路由使用默认模型运行",
+            "remove": "删除路由",
+            "done": "完成",
+            "removeExample": "移除“{example}”",
+            "pickTemplate": "什么类型的任务？",
+            "custom": {
+                "name": "自定义路由",
+                "description": "描述您自己的任务类型"
+            },
+            "templates": {
+                "quick": {
+                    "name": "快速问题",
+                    "description": "提出简短的事实性问题、询问定义或快速查询",
+                    "example1": "东京现在几点？",
+                    "example2": "EBITDA 是什么意思？"
+                },
+                "rewrite": {
+                    "name": "改写与翻译",
+                    "description": "要求改写、缩短、校对、翻译或排版其中附带的文本",
+                    "example1": "把这封邮件写短一点",
+                    "example2": "把这段翻译成西班牙语"
+                },
+                "summaries": {
+                    "name": "摘要",
+                    "description": "要求总结一封邮件、一份文档、一个网页或一个讨论串",
+                    "example1": "总结这个讨论串",
+                    "example2": "这份 PDF 讲了什么？"
+                },
+                "digests": {
+                    "name": "例行摘要",
+                    "description": "像例行任务那样，要求定期摘要或状态更新",
+                    "example1": "每日新线索摘要",
+                    "example2": "未关闭工单的每周状态"
+                },
+                "inbox": {
+                    "name": "收件箱整理",
+                    "description": "要求整理、标记或归档收到的邮件或消息，但不给任何人写信",
+                    "example1": "整理我的未读邮件",
+                    "example2": "归档新闻通讯"
+                },
+                "code": {
+                    "name": "代码",
+                    "description": "要求编写、审查或调试代码或脚本",
+                    "example1": "修复这个仓库中失败的测试",
+                    "example2": "写一个重命名这些文件的脚本"
+                },
+                "planning": {
+                    "name": "规划与策略",
+                    "description": "要求制定计划、策略，或权衡各种选项做出决定",
+                    "example1": "规划我们新方案的发布",
+                    "example2": "我们应该涨价吗？"
+                },
+                "analysis": {
+                    "name": "深度分析",
+                    "description": "要求分多个步骤分析数据、数字或文档并得出结论",
+                    "example1": "上个月销售额为什么下降了？",
+                    "example2": "比较这三份合同"
+                },
+                "clients": {
+                    "name": "客户消息",
+                    "description": "要求撰写客户或潜在客户会阅读的内容",
+                    "example1": "回复这位客户的投诉",
+                    "example2": "为这位潜在客户写一份提案"
+                }
+            },
+            "whenPlaceholder": "提出简短问题、查询或要求总结",
+            "thenRun": "运行模型",
+            "exampleAdd": "示例",
+            "examplesFull": "最多 {max} 个示例",
+            "name": "路由名称",
+            "when": "当第一条消息……",
+            "toggle": "自动路由",
+            "autoLead": "将每个对话交给合适的模型",
+            "groupLight": "较轻 · {model}",
+            "groupStrong": "较强 · {model}"
         },
         "backups": {
             "add": "添加备用模型",

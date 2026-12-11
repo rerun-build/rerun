@@ -225,6 +225,22 @@
         "summarized": "{count, plural, other {以前のメッセージ#件を要約しました}}",
         "recovered": "約{tokens}トークンを回収しました"
     },
+    "routeDivider": {
+        "label": "スマートルーティング",
+        "otherwise": "その他すべて",
+        "why": "理由",
+        "whyTitle": "{route}が選ばれた理由",
+        "boundary": {
+            "first-message": "スマートルーティングがこのチャットの最初のメッセージを読みました。",
+            "compaction": "このチャットが要約された後、スマートルーティングがメッセージを読み直しました。",
+            "idle": "キャッシュがチャットを保持する時間より長い中断の後、スマートルーティングがメッセージを読み直しました。"
+        },
+        "matched": "一致したルート：",
+        "matchedSure": "一致したルート（確信度{percent}%）：",
+        "unsure": "明確に一致するルートがなかったため、このチャットは代替モデルの{model}で動作します。",
+        "unavailable": "スマートルーティングが時間内に応答しなかったため、このチャットは代替モデルの{model}で動作します。",
+        "stays": "キャッシュを有効に保つため、次の中断または要約まで、このチャットは{model}のままです。"
+    },
     "providerSwitch": {
         "limit": "{plan}の上限に到達・{model}",
         "limitUntil": "{plan}の上限に到達・{time}まで{model}",

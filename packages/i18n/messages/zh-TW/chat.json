@@ -225,6 +225,22 @@
         "summarized": "{count, plural, other {已摘要 # 則較早的訊息}}",
         "recovered": "已釋出約 {tokens} 個 token"
     },
+    "routeDivider": {
+        "label": "智慧路由",
+        "otherwise": "其他情況",
+        "why": "原因",
+        "whyTitle": "為什麼是 {route}",
+        "boundary": {
+            "first-message": "智慧路由讀取了這段對話的第一則訊息。",
+            "compaction": "這段對話摘要後，智慧路由重新讀取了訊息。",
+            "idle": "對話停頓超過快取的保留時間後，智慧路由重新讀取了訊息。"
+        },
+        "matched": "符合的路由：",
+        "matchedSure": "符合的路由（把握 {percent}%）：",
+        "unsure": "沒有明確相符的路由，因此這段對話改用備援模型 {model} 執行。",
+        "unavailable": "智慧路由沒有及時回應，因此這段對話改用備援模型 {model} 執行。",
+        "stays": "在下次停頓或摘要之前，這段對話會一直使用 {model}，讓快取持續有效。"
+    },
     "providerSwitch": {
         "limit": "已達 {plan} 上限 · {model}",
         "limitUntil": "已達 {plan} 上限 · {model} 至 {time}",

@@ -225,6 +225,22 @@
         "summarized": "{count, plural, other {이전 메시지 #개 요약됨}}",
         "recovered": "토큰 ~{tokens}개 확보됨"
     },
+    "routeDivider": {
+        "label": "스마트 라우팅",
+        "otherwise": "그 밖의 경우",
+        "why": "이유",
+        "whyTitle": "{route} 선택 이유",
+        "boundary": {
+            "first-message": "스마트 라우팅이 이 대화의 첫 메시지를 읽었어요.",
+            "compaction": "이 대화가 요약된 뒤 스마트 라우팅이 메시지를 다시 읽었어요.",
+            "idle": "캐시가 대화를 유지하는 시간보다 긴 공백 후 스마트 라우팅이 메시지를 다시 읽었어요."
+        },
+        "matched": "일치한 라우트:",
+        "matchedSure": "일치한 라우트(확신도 {percent}%):",
+        "unsure": "뚜렷하게 일치하는 라우트가 없어 이 대화는 대체 모델인 {model}에서 실행돼요.",
+        "unavailable": "스마트 라우팅이 제때 응답하지 않아 이 대화는 대체 모델인 {model}에서 실행돼요.",
+        "stays": "캐시가 계속 작동하도록 이 대화는 다음 공백이나 요약 전까지 {model}에서 실행돼요."
+    },
     "providerSwitch": {
         "limit": "{plan} 한도 도달 · {model}",
         "limitUntil": "{plan} 한도 도달 · {time}까지 {model}",

@@ -42,7 +42,7 @@ import type { BoxBackupModels, BoxConnection, BoxDefault } from '@/lib/engine/ty
 import { AI_SECTIONS, type AiSection } from '@/lib/settings/panels'
 import { ChevronDownIcon, ChevronRightIcon, PlusIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
-import { RERUN_CONNECTION_ID } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, type BoxRoutes, type ModelRoute } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { Stripes } from '@rerun/ui/primitives'
 import { shortDate } from '@rerun/i18n/format'
@@ -84,7 +84,7 @@ export function AiProvidersPanel({
     const t = useTranslations('connections')
     const tDialog = useTranslations('dialogs.aiProviders')
     const errorText = useErrorText()
-    const { connections, boxDefault, backups, opencodeOffered, customOffered, grokOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups } = useWorkspaceConnections({ revalidate: true })
+    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
     const credit = useRerunCredit()
     const needsPlan = useNeedsPlanToConnect()
     const claudePlanOffered = useClaudePlanOffered()
@@ -179,6 +179,13 @@ export function AiProvidersPanel({
             if (!result.success) toast.error(errorText(result, t('errors.backupsFailed')))
         })
 
+    const saveRoutes = (next: BoxRoutes) =>
+        void setRoutes(next).then(result => {
+            if (!result.success) toast.error(errorText(result, t('errors.routesFailed')))
+        })
+    // An engine older than Smart routing has no Routes to show.
+    const routesSection = routingOffered ? { list: routes.routes, onSave: (list: ModelRoute[]) => saveRoutes({ ...routes, routes: list }), enabled: routes.enabled, onEnabledChange: (enabled: boolean) => saveRoutes({ ...routes, enabled }) } : undefined
+
     const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered })
     // The list's step is the section, so moving through the menu slides the page and its header too.
     const pageKey = stepKey === 'list' ? section : stepKey
@@ -241,6 +248,7 @@ export function AiProvidersPanel({
                     onOpen={open}
                     onPickDefault={pickDefault}
                     onSaveBackups={saveBackups}
+                    routes={routesSection}
                 />
             )}
         </PanelSteps>

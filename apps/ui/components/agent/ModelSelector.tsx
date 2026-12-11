@@ -29,7 +29,7 @@ import { pickedModelLabel, refusedModelReason } from '@/lib/engine/model-groups'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
 import { creditGatesModels, pillUsage } from '@/lib/engine/ai-sources'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
-import { CheckIcon, ChevronDownIcon, Settings2Icon } from '@/lib/icons'
+import { CheckIcon, ChevronDownIcon, Settings2Icon, ZapIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useModelPickerStore } from '@/stores/model-picker.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
@@ -112,7 +112,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     const windowsSummary = usePlanWindowsSummary()
     const [open, setOpen] = useState(false)
     const openedOnRequestRef = useRef(false)
-    const { availableGroups, connectionOf, pinnedModel, pinnedConnectionId, pinnedEffort, resolvedModel, resolvedConnectionId, followsBoxDefault, supportsBoxDefault, boxDefaultPick, setDefault, followBoxDefault, refreshConnections, loading } =
+    const { availableGroups, connectionOf, pinnedModel, pinnedConnectionId, pinnedEffort, resolvedModel, resolvedConnectionId, followsBoxDefault, supportsBoxDefault, boxDefaultPick, setDefault, followBoxDefault, smartRouting, smartRoutingAvailable, smartRoutingOffered, useSmartRouting, refreshConnections, loading } =
         useAvailableModels(agentId)
     const machineAway = useMachineAway()
     const { selection, select } = useAgentModel(agentId, conversationId)
@@ -135,10 +135,14 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     const hasOwnConnection = availableGroups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
     // Only when nothing at all was chosen: an override on this conversation is still a choice, and
     // the trigger has to say which model that turn will bill.
-    const showingBoxDefault = followsBoxDefault && !selection.model
+    // On Smart routing the engine picks the model of each conversation itself; the coworker's model is
+    // only the fallback, so the pill names the routing, never that model. With no route left to pick
+    // (the workspace switched it off), every conversation runs on that model: the pill names it.
+    const routing = smartRouting && smartRoutingAvailable && !selection.model
+    const showingBoxDefault = followsBoxDefault && !selection.model && !routing
     // The engine resolves an agent that follows the Box on every run, so there is nothing to repair
     // here: an override written for it would freeze the conversation on whatever the picker read.
-    const engineResolvesModel = showingBoxDefault && supportsBoxDefault
+    const engineResolvesModel = (showingBoxDefault && supportsBoxDefault) || routing
 
     // The pick is only usable when the connection it names still serves the model. A connection
     // deleted from the Box, or a model switched off on it, lands here.
@@ -232,6 +236,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     // One click, one statement: this agent stops choosing and follows the Box, now and whenever the
     // Box default changes.
     const useBoxDefault = useCallback(() => closeOnPick(saveChoice({}, followBoxDefault)), [closeOnPick, saveChoice, followBoxDefault])
+    const pickSmartRouting = useCallback(() => closeOnPick(saveChoice({}, useSmartRouting)), [closeOnPick, saveChoice, useSmartRouting])
 
     useEffect(() => {
         // Don't report "not ready" while still loading — that would block the composer and flash a
@@ -279,11 +284,11 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
 
     const activeEffort = active && model ? rowEffort(active, model) : null
     const pillConfirmation: PillConfirmation = { label: t('defaultFor', { name: agentName }), shown: confirming, key: confirmationKey }
-    const label = !hasAvailable ? t('setUp') : engineResolvesModel ? t('defaultLabel', { model: modelText }) : !active ? t('select') : activeEffort ? t('pillWithEffort', { model: modelText, effort: t(EFFORT_KEY[activeEffort]) }) : modelText
+    const label = !hasAvailable ? t('setUp') : routing ? t('smartRouting') : engineResolvesModel ? t('defaultLabel', { model: modelText }) : !active ? t('select') : activeEffort ? t('pillWithEffort', { model: modelText, effort: t(EFFORT_KEY[activeEffort]) }) : modelText
 
     const trigger = (
         <PopoverTrigger asChild>
-            <ModelPillTrigger provider={active?.provider} label={label} usage={usage} usageLabel={usageLabel} confirmation={pillConfirmation} className={refusedReason ? 'text-destructive hover:bg-destructive/10 hover:text-destructive aria-expanded:text-destructive' : undefined} />
+            <ModelPillTrigger provider={active?.provider} icon={routing ? <ZapIcon className="size-3.5" /> : undefined} label={label} usage={usage} usageLabel={usageLabel} confirmation={pillConfirmation} className={refusedReason ? 'text-destructive hover:bg-destructive/10 hover:text-destructive aria-expanded:text-destructive' : undefined} />
         </PopoverTrigger>
     )
 
@@ -333,7 +338,9 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
                             : null
                     }
                     onPickDefault={useBoxDefault}
-                    isChecked={(group, rowModel) => active?.connectionId === group.connectionId && model === rowModel}
+                    smartRow={smartRoutingOffered ? { checked: smartRouting, disabledReason: !canSetDefault ? tShared('boxManageReason') : !smartRoutingAvailable ? t('smartRoutingNoRoute') : undefined } : null}
+                    onPickSmart={pickSmartRouting}
+                    isChecked={(group, rowModel) => !smartRouting && active?.connectionId === group.connectionId && model === rowModel}
                     rowEffort={rowEffort}
                     onPick={selectModel}
                     lockedReason={canSetDefault ? undefined : tShared('boxManageReason')}
@@ -352,6 +359,9 @@ type ModelPickerListProps = {
     // The "Workspace default" row, with the model it stands for. Null where it has no meaning.
     defaultRow: ModelPickerDefaultRow | null
     onPickDefault: () => void
+    // The "Smart routing" row on top, greyed with its reason while there is no route to pick from.
+    smartRow?: { checked: boolean; disabledReason?: string } | null
+    onPickSmart?: () => void
     isChecked: (group: ConnectionGroup, model: string) => boolean
     // The reasoning level a row shows and keeps when it is picked.
     rowEffort: (group: ConnectionGroup, model: string) => ReasoningEffort | null
@@ -360,11 +370,13 @@ type ModelPickerListProps = {
     lockedReason?: string
     onAddProvider: (provider: AddableProvider) => void
     onManage: () => void
+    // Off where a pick is not the person's own choice of a model to chat with (a model route): no pins.
+    pinnable?: boolean
 }
 
 // The list of the model picker, controlled: the chat's picker for a coworker that exists, and the New
 // coworker dialog for one that does not yet.
-export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, rowEffort, onPick, lockedReason, onAddProvider, onManage }: ModelPickerListProps) {
+export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, onPickSmart, isChecked, rowEffort, onPick, lockedReason, onAddProvider, onManage, pinnable = true }: ModelPickerListProps) {
     const t = useTranslations('agent.modelSelector')
     const tShared = useTranslations('agent.modelsShared')
     const tManaged = useTranslations('managed.credit')
@@ -377,7 +389,10 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
     const hasOwnConnection = groups.some(group => group.connectionId !== RERUN_CONNECTION_ID)
     const aiProviders = useWorkspaceFeatures().aiProviders
 
-    const { pins, isPinned, togglePin } = usePinnedModels()
+    const pinStore = usePinnedModels()
+    const pins = pinnable ? pinStore.pins : []
+    const isPinned = (connectionId: string, model: string) => pinnable && pinStore.isPinned(connectionId, model)
+    const togglePin = pinStore.togglePin
     const hover = useHoverSubmenu()
     const pinnedRows: PinnedRow[] = pins.flatMap(pin => {
         const group = groups.find(candidate => candidate.connectionId === pin.connectionId)
@@ -393,7 +408,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
         const disabledReason = lockedReason ?? (group.connectionId !== RERUN_CONNECTION_ID || !creditGatesModels(rerunCredit) ? m.unavailable : rerunCredit.none ? (rerunCredit.managed ? tManaged('notGiven', { manager: brandName }) : tShared('creditNotIncluded')) : rerunCredit.paused ? tShared('creditPaused') : m.unavailable)
         const label = inPinned ? <PinnedRowLabel row={{ group, model: m }} showConnection={sharedProviders.has(group.provider)} /> : null
         const pinned = isPinned(group.connectionId, m.id)
-        const pin = <PinToggle modelName={m.label} pinned={pinned} onToggle={() => togglePin(group.connectionId, m.id)} />
+        const pin = pinnable ? <PinToggle modelName={m.label} pinned={pinned} onToggle={() => togglePin(group.connectionId, m.id)} /> : null
         if (disabledReason) {
             // A pin is the person's own: they pin even what they may not pick, and take off a pin the
             // credit or the provider greyed since.
@@ -460,6 +475,22 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, isChecked, 
         <Command>
             <CommandList className="max-h-[min(32rem,70vh)]">
                 <CommandEmpty>{t('empty')}</CommandEmpty>
+                {smartRow && onPickSmart && (
+                    <CommandGroup>
+                        <TooltipDisabledReason reason={smartRow.disabledReason} side="right" className="flex w-full">
+                            <CommandItem className={cn('flex-1', LEADING_CHECK_ROW)} value="smart routing" data-checked={smartRow.checked} disabled={Boolean(smartRow.disabledReason)} onSelect={onPickSmart}>
+                                <LeadingCheck checked={smartRow.checked} />
+                                <span className="flex min-w-0 flex-1 flex-col">
+                                    <span className="flex items-center gap-1.5 truncate">
+                                        <ZapIcon className="size-3.5 shrink-0" />
+                                        {t('smartRouting')}
+                                    </span>
+                                    <MarqueeText className="text-[11px] text-muted-foreground">{t('smartRoutingLead')}</MarqueeText>
+                                </span>
+                            </CommandItem>
+                        </TooltipDisabledReason>
+                    </CommandGroup>
+                )}
                 {defaultRow && (
                     <CommandGroup>
                         <TooltipDisabledReason reason={defaultRow.disabledReason} side="right" className="flex w-full">

@@ -25,6 +25,7 @@ import { MessageTimeTooltip } from '@/components/chat/MessageTimeTooltip'
 import { PaidSourcesPill } from '@/components/chat/PaidSourcesPill'
 import { USER_BUBBLE_INK, USER_BUBBLE_SHAPE } from '@/components/chat/bubble-styles'
 import { ProviderSwitchDivider } from '@/components/chat/ProviderSwitchDivider'
+import { RouteDivider } from '@/components/chat/RouteDivider'
 import { ReasoningStep } from '@/components/chat/ReasoningBlock'
 import { ScheduledRunBlock } from '@/components/chat/ScheduledRunBlock'
 import { BrainChangeBlock } from '@/components/chat/BrainChangeBlock'
@@ -54,7 +55,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, toolActivityOf, toolNameOf, type EventCard, type MessageFeedbackRating, type PaidTurnSources, type TableCard as TableCardData } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, toolActivityOf, toolNameOf, type EventCard, type MessageFeedbackRating, type PaidTurnSources, type TableCard as TableCardData } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -244,6 +245,10 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 const node = <SubRunBlock toolName={toolName} agentId={agentId} state={live ? 'input-available' : 'output-available'} progress={orphan} onStopTask={onStopTask} dense={!live} />
                 // A live sub-run opens itself and carries each task's stop button, so it stays out of the folded steps.
                 return live ? { kind: 'standalone', key: gkey, node, trace: true } : { kind: 'group-item', key: gkey, iconProps: toolDisplay(toolName).iconProps, node, status: 'done' }
+            }
+            if (part.type === ROUTE_PART) {
+                const choice = routeChoiceSchema.safeParse((part as { data?: unknown }).data)
+                return choice.success ? { kind: 'standalone', key: gkey, node: <RouteDivider choice={choice.data} /> } : null
             }
             if (part.type === PROVIDER_SWITCH_PART) {
                 const change = providerSwitchSchema.safeParse((part as { data?: unknown }).data)

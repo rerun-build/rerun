@@ -95,6 +95,7 @@ import {
     CopyIcon as LucideCopyIcon,
     CopyPlusIcon as LucideCopyPlusIcon,
     CornerDownLeftIcon as LucideCornerDownLeftIcon,
+    CornerDownRightIcon as LucideCornerDownRightIcon,
     Cpu as LucideCpu,
     CpuIcon as LucideCpuIcon,
     CreditCard as LucideCreditCard,
@@ -206,6 +207,7 @@ import {
     MegaphoneIcon as LucideMegaphoneIcon,
     Menu as LucideMenu,
     MessageCircle as LucideMessageCircle,
+    MessageCirclePlusIcon as LucideMessageCirclePlusIcon,
     MessageCircleQuestionIcon as LucideMessageCircleQuestionIcon,
     MessageSquare as LucideMessageSquare,
     MessageSquareIcon as LucideMessageSquareIcon,
@@ -567,6 +569,8 @@ export const MessageCircle: LucideIcon = LucideMessageCircle
 export const MessageCircleQuestionIcon: LucideIcon = LucideMessageCircleQuestionIcon
 export const MessageSquareIcon: LucideIcon = LucideMessageSquareIcon
 export const MessagePlusIcon: LucideIcon = LucideMessageSquarePlus
+export const CornerDownRightIcon: LucideIcon = mirroredInRtl(LucideCornerDownRightIcon)
+export const MessageCirclePlusIcon: LucideIcon = LucideMessageCirclePlusIcon
 export const MessagesSquare: LucideIcon = LucideMessagesSquare
 export const MicIcon: LucideIcon = LucideMicIcon
 export const Minimize2Icon: LucideIcon = LucideMinimize2Icon

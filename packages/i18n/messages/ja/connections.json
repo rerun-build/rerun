@@ -180,7 +180,8 @@
         "codeExpired": "コードの有効期限が切れました。最初からやり直してください",
         "deleteFailed": "接続を削除できませんでした",
         "defaultFailed": "デフォルトモデルを変更できませんでした",
-        "backupsFailed": "バックアップモデルを保存できませんでした"
+        "backupsFailed": "バックアップモデルを保存できませんでした",
+        "routesFailed": "ルートを保存できませんでした"
     },
     "addProvider": {
         "addKey": "キーを追加"
@@ -264,6 +265,7 @@
         "adminOnly": "AIプロバイダーを変更できるのは管理者のみです",
         "groups": {
             "default": "デフォルトモデル",
+            "routes": "ルート",
             "backups": "バックアップ",
             "lastResort": "最後の手段"
         },
@@ -280,6 +282,88 @@
             "stopped": "モデルを個別に設定していないコワーカーは停止しています。{source}を修正するか、別のモデルを選んでください。",
             "noOtherModel": "利用できる他のモデルがありません。先にプランまたはAPIキーを追加してください。",
             "change": "変更"
+        },
+        "routes": {
+            "auto": "スマートルーティング",
+            "otherwise": "その他すべて",
+            "followsDefault": "デフォルトモデル（{model}）",
+            "add": "ルートを追加",
+            "full": "ルートは最大{max}件",
+            "notReady": "{source}の準備ができていません：このルートはデフォルトモデルで動作します",
+            "remove": "ルートを削除",
+            "done": "完了",
+            "removeExample": "「{example}」を削除",
+            "pickTemplate": "どんなタスクですか？",
+            "custom": {
+                "name": "カスタムルート",
+                "description": "独自のタスクの種類を説明してください"
+            },
+            "templates": {
+                "quick": {
+                    "name": "簡単な質問",
+                    "description": "短い事実の質問、用語の定義、簡単な調べものを求めている",
+                    "example1": "東京は今何時？",
+                    "example2": "EBITDAとはどういう意味？"
+                },
+                "rewrite": {
+                    "name": "書き直しと翻訳",
+                    "description": "含まれる文章の書き直し、短縮、校正、翻訳、整形を求めている",
+                    "example1": "このメールを短くして",
+                    "example2": "これをスペイン語に翻訳して"
+                },
+                "summaries": {
+                    "name": "要約",
+                    "description": "メール、文書、ウェブページ、スレッドの要約を求めている",
+                    "example1": "このスレッドを要約して",
+                    "example2": "このPDFには何が書いてある？"
+                },
+                "digests": {
+                    "name": "定期まとめ",
+                    "description": "ルーティンのように、定期的なまとめや状況報告を求めている",
+                    "example1": "新規リードの日次まとめ",
+                    "example2": "未解決チケットの週次ステータス"
+                },
+                "inbox": {
+                    "name": "受信トレイの整理",
+                    "description": "誰にも返信せずに、受信したメールやメッセージの仕分け、ラベル付け、アーカイブを求めている",
+                    "example1": "未読メールを仕分けて",
+                    "example2": "ニュースレターをアーカイブして"
+                },
+                "code": {
+                    "name": "コード",
+                    "description": "コードやスクリプトの作成、レビュー、デバッグを求めている",
+                    "example1": "このリポジトリで失敗しているテストを修正して",
+                    "example2": "これらのファイル名を変更するスクリプトを書いて"
+                },
+                "planning": {
+                    "name": "計画と戦略",
+                    "description": "選択肢を比較検討する計画、戦略、意思決定を求めている",
+                    "example1": "新しいサービスの発表を計画して",
+                    "example2": "値上げすべき？"
+                },
+                "analysis": {
+                    "name": "詳細な分析",
+                    "description": "データ、数値、文書を複数のステップで分析し、結論を出すよう求めている",
+                    "example1": "先月、売上が落ちたのはなぜ？",
+                    "example2": "この3つの契約を比較して"
+                },
+                "clients": {
+                    "name": "顧客向けメッセージ",
+                    "description": "顧客や見込み客が読む文章の作成を求めている",
+                    "example1": "この顧客からの苦情に返信して",
+                    "example2": "この見込み客向けの提案書を書いて"
+                }
+            },
+            "whenPlaceholder": "短い質問、調べもの、要約を求めている",
+            "thenRun": "実行するモデル",
+            "exampleAdd": "例",
+            "examplesFull": "例は最大 {max} 件",
+            "name": "ルート名",
+            "when": "最初のメッセージが…",
+            "toggle": "自動ルーティング",
+            "autoLead": "各チャットを最適なモデルに振り分けます",
+            "groupLight": "軽量 · {model}",
+            "groupStrong": "高性能 · {model}"
         },
         "backups": {
             "add": "バックアップを追加",

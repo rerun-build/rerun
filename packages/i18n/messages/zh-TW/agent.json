@@ -632,6 +632,9 @@
         "loading": "載入中",
         "empty": "沒有可用的模型",
         "workspaceDefault": "工作區預設",
+        "smartRouting": "智慧路由",
+        "smartRoutingLead": "把每段對話交給合適的模型",
+        "smartRoutingNoRoute": "請先在 AI 供應商中新增路由",
         "pinned": "已釘選",
         "pin": "釘選 {model}",
         "unpin": "取消釘選 {model}",
@@ -693,12 +696,27 @@
         "connected": "已連結",
         "manage": "管理連結"
     },
+    "coworkerRoutes": {
+        "title": "路由",
+        "workspaceRoutes": "工作區路由",
+        "ownRoutes": "專屬路由",
+        "followsReason": "自訂後即可變更這位同事的路由",
+        "customize": "自訂",
+        "reset": "使用工作區路由",
+        "editWorkspace": "編輯工作區路由",
+        "full": "最多 {max} 條路由"
+    },
     "runModelField": {
         "label": "模型",
         "placeholder": "選擇模型",
         "coworkerDefault": "同事預設",
         "coworkerDefaultWithModel": "同事預設 · {model}",
-        "current": "目前"
+        "current": "目前",
+        "smartRouting": "智慧路由",
+        "smartRoutingHint": "儲存時選擇路由",
+        "smartRoutingRoute": "智慧路由 → {route}（{model}）",
+        "smartRoutingOther": "智慧路由 → 其他情況（{model}）",
+        "smartRoutingNoRoute": "請先在 AI 供應商中新增路由"
     },
     "planLimitHint": {
         "windows": {
@@ -1194,6 +1212,15 @@
         "uploaded": "您的圖片"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "其他情況",
+        "routeWhy": "智慧路由，把握 {confidence}%，依據{boundary}",
+        "routeBoundary": {
+            "first-message": "第一則訊息",
+            "compaction": "摘要後的第一則訊息",
+            "idle": "停頓後的第一則訊息"
+        },
+        "routeUnsure": "智慧路由找不到明確相符的路由：改用備援模型",
+        "routeUnavailable": "智慧路由沒有回應：改用備援模型",
         "empty": {
             "title": "還沒有執行記錄",
             "description": "同事的每次執行都會記錄在這裡，讓您逐步檢查它做了什麼以及原因。"

@@ -11,6 +11,7 @@ import {
     listAiConnectionsWithOffers,
     probeCustomEndpoint,
     setWorkspaceBackupModels,
+    setWorkspaceRoutes,
     setWorkspaceDefaultModel,
     startClaudeSignIn,
     startCodexSignIn,
@@ -26,7 +27,7 @@ import type { ClaudeOAuthStart } from '@/lib/engine/claude-oauth'
 import type { CodexDeviceAuthStart } from '@/lib/engine/codex-oauth'
 import { mintGrokSignIn, openGrokSignIn } from '@/lib/engine/sign-in-ticket'
 import type { BoxBackupModels, BoxConnection, BoxConnectionUsage, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
-import { NO_BOX_BACKUPS, customProbeInputSchema, grokSignInPollInputSchema, modelPinInputSchema, type CustomProbeInput, type ModelChoice, type ModelPinInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
+import { NO_BOX_BACKUPS, NO_BOX_ROUTES, boxRoutesSchema, customProbeInputSchema, grokSignInPollInputSchema, modelPinInputSchema, type BoxRoutes, type CustomProbeInput, type ModelChoice, type ModelPinInput, type CustomProbeResult, type GrokSignInPoll, type GrokSignInPollInput, type GrokSignInStart } from '@rerun/contracts'
 import { failureOf, refusal, refusalOf, type ActionFailure, type ActionRefusal, type ErrorCode } from '@/lib/i18n/action-error'
 import { requireFeatureContext } from '@/lib/workspace/features.server'
 
@@ -63,7 +64,7 @@ export async function listAiConnectionsAction(): Promise<AiConnectionsList> {
     try {
         return await listAiConnectionsWithOffers(await requireWorkspaceId())
     } catch {
-        return { connections: [], default: null, backups: NO_BOX_BACKUPS, opencodeOffered: false, customOffered: false, grokOffered: false }
+        return { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES, opencodeOffered: false, customOffered: false, grokOffered: false, routingOffered: false }
     }
 }
 
@@ -116,6 +117,18 @@ export async function toggleModelPinAction(input: ModelPinInput): Promise<{ succ
         return { success: true, pins: await setModelPin(ctx.supabase, { workspaceId: ctx.workspace.id, userId: ctx.userId }, parsed.data) }
     } catch (err) {
         return refused(err, 'setModelPinFailed')
+    }
+}
+
+export async function setRoutesAction(input: BoxRoutes): Promise<Result> {
+    const parsed = boxRoutesSchema.safeParse(input)
+    if (!parsed.success) return { success: false, ...refusal('setRoutesFailed') }
+    try {
+        await requireFeatureContext('aiProviders')
+        await setWorkspaceRoutes(await requireProvidersAdminWorkspaceId(), parsed.data)
+        return { success: true }
+    } catch (err) {
+        return refused(err, 'setRoutesFailed')
     }
 }
 

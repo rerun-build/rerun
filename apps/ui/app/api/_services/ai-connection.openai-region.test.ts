@@ -42,7 +42,7 @@ const create = (baseUrl?: string) => createAiConnection(7, { name: 'OpenAI', pro
 beforeEach(() => {
     engine.createConnection.mockReset().mockResolvedValue(openai())
     engine.patchConnection.mockReset().mockResolvedValue(openai({ baseUrl: OPENAI_EU_BASE_URL }))
-    engine.listConnections.mockReset().mockResolvedValue({ connections: [openai()], default: null, backups: { backups: [], rerunCreditLastResort: false } })
+    engine.listConnections.mockReset().mockResolvedValue({ connections: [openai()], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
     engine.supportsOpenaiBaseUrl.mockReset().mockResolvedValue(true)
 })
 

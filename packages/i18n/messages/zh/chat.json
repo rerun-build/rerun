@@ -225,6 +225,22 @@
         "summarized": "已总结 {count, plural, other {# 条较早的消息}}",
         "recovered": "已释放约 {tokens} 个 token"
     },
+    "routeDivider": {
+        "label": "智能路由",
+        "otherwise": "其他情况",
+        "why": "原因",
+        "whyTitle": "为什么是 {route}",
+        "boundary": {
+            "first-message": "智能路由读取了此对话的第一条消息。",
+            "compaction": "此对话被摘要后，智能路由重新读取了消息。",
+            "idle": "对话停顿超过缓存的保留时长后，智能路由重新读取了消息。"
+        },
+        "matched": "匹配的路由：",
+        "matchedSure": "匹配的路由（把握 {percent}%）：",
+        "unsure": "没有明确匹配的路由，因此此对话使用回退模型 {model} 运行。",
+        "unavailable": "智能路由未及时响应，因此此对话使用回退模型 {model} 运行。",
+        "stays": "在下次停顿或摘要之前，此对话会一直使用 {model}，让缓存持续有效。"
+    },
     "providerSwitch": {
         "limit": "已达到 {plan} 限额 · {model}",
         "limitUntil": "已达到 {plan} 限额 · {model}，直到 {time}",

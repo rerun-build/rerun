@@ -53,7 +53,7 @@ const add = (options: { models?: string[] } = {}, keys: Record<string, string> =
 beforeEach(() => {
     engine.createConnection.mockReset().mockResolvedValue(custom())
     engine.patchConnection.mockReset()
-    engine.listConnections.mockReset().mockResolvedValue({ connections: [], default: null, backups: { backups: [], rerunCreditLastResort: false } })
+    engine.listConnections.mockReset().mockResolvedValue({ connections: [], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
     engine.supportsCustomProvider.mockReset().mockResolvedValue(true)
     engine.supportsCustomHeaders.mockReset().mockResolvedValue(true)
     engine.updateConnectionKeys.mockReset().mockResolvedValue([])

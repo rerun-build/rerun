@@ -18,7 +18,8 @@ export type PillConfirmation = { label: string; shown: boolean; key: number }
 // a still beam around it.
 const CONFIRMING = 'badge-beam badge-beam--brand rounded-full bg-[var(--badge-soft)] duration-300 hover:bg-[var(--badge-soft)] hover:text-[var(--badge-fg)] aria-expanded:bg-[var(--badge-soft)] aria-expanded:text-[var(--badge-fg)]'
 
-type ModelPillTriggerProps = ComponentProps<'button'> & { provider?: string | null; label: string; usage?: PillUsage | null; usageLabel?: string | null; confirmation?: PillConfirmation }
+// `icon`: in place of the provider's, for a pick that names no model (Smart routing).
+type ModelPillTriggerProps = ComponentProps<'button'> & { provider?: string | null; icon?: ReactNode; label: string; usage?: PillUsage | null; usageLabel?: string | null; confirmation?: PillConfirmation }
 
 const SLIDE = { type: 'spring', stiffness: 420, damping: 34, mass: 0.7 } as const
 
@@ -27,7 +28,7 @@ const SLIDE = { type: 'spring', stiffness: 420, damping: 34, mass: 0.7 } as cons
  * fixed "Rerun Balanced" read as the same control: one opens a popover, the other opens nothing.
  * `type="button"` matters, the pill lives inside the composer's form.
  */
-export function ModelPillTrigger({ provider, label, usage, usageLabel, confirmation, className, ...props }: ModelPillTriggerProps) {
+export function ModelPillTrigger({ provider, icon, label, usage, usageLabel, confirmation, className, ...props }: ModelPillTriggerProps) {
     const content = (
         <>
             {usage ? (
@@ -35,7 +36,7 @@ export function ModelPillTrigger({ provider, label, usage, usageLabel, confirmat
                     <ProviderIcon provider={provider} />
                 </UsageRing>
             ) : (
-                <ProviderIcon provider={provider} className="size-3.5" />
+                (icon ?? <ProviderIcon provider={provider} className="size-3.5" />)
             )}
             {label}
             <ChevronDownIcon className="size-3" />

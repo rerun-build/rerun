@@ -743,6 +743,9 @@
         "loading": "Loading",
         "empty": "No models available",
         "workspaceDefault": "Workspace default",
+        "smartRouting": "Smart routing",
+        "smartRoutingLead": "Sends each chat to the right model",
+        "smartRoutingNoRoute": "Add a route in AI providers first",
         "pinned": "Pinned",
         "pin": "Pin {model}",
         "unpin": "Unpin {model}",
@@ -804,12 +807,27 @@
         "connected": "Connected",
         "manage": "Manage connections"
     },
+    "coworkerRoutes": {
+        "title": "Routes",
+        "workspaceRoutes": "Workspace routes",
+        "ownRoutes": "Own routes",
+        "followsReason": "Customize to change the routes of this coworker",
+        "customize": "Customize",
+        "reset": "Use the workspace routes",
+        "editWorkspace": "Edit workspace routes",
+        "full": "Up to {max} routes"
+    },
     "runModelField": {
         "label": "Model",
         "placeholder": "Select a model",
         "coworkerDefault": "Coworker default",
         "coworkerDefaultWithModel": "Coworker default · {model}",
-        "current": "Current"
+        "current": "Current",
+        "smartRouting": "Smart routing",
+        "smartRoutingHint": "Picks a route when you save",
+        "smartRoutingRoute": "Smart routing → {route} ({model})",
+        "smartRoutingOther": "Smart routing → Anything else ({model})",
+        "smartRoutingNoRoute": "Add a route in AI providers first"
     },
     "planLimitHint": {
         "windows": {
@@ -1305,6 +1323,15 @@
         "uploaded": "Your image"
     },
     "agentPanelLogs": {
+        "routeOtherwise": "Anything else",
+        "routeWhy": "Smart routing, {confidence}% sure, on {boundary}",
+        "routeBoundary": {
+            "first-message": "the first message",
+            "compaction": "the first message after a summary",
+            "idle": "the first message after a pause"
+        },
+        "routeUnsure": "Smart routing found no clear match: the fallback model",
+        "routeUnavailable": "Smart routing did not answer: the fallback model",
         "empty": {
             "title": "No runs yet",
             "description": "Every run of your coworker is recorded here, so you can inspect step by step what it did and why."
