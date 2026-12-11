@@ -427,7 +427,7 @@ export const FOREMAN_CLIENT_TOOL_DEFS = [
     {
         name: 'open_vault',
         description:
-            'Open the Vault in front of the user, on one of its entries when you pass entryId: that is where they sign in to an entry that waits on it (status needs_auth or needs_config), connect again one that expired, or add a paid app. You cannot sign in for them, so say in one line what to do there and wait. Without entryId it opens on the list.',
+            'Open the Vault in front of the user, on one of its entries when you pass entryId: that is where they sign in to an entry that waits on it (status needs_auth or needs_config), connect again one that expired, type a new key or password for an app account with Change credentials, or add a paid app. You cannot sign in for them, so say in one line what to do there and wait. Without entryId it opens on the list.',
         inputSchema: {
             type: 'object',
             properties: { entryId: { type: 'string', description: 'The id of an entry or of a paid account, from list_vault.' } },

@@ -59,6 +59,13 @@ describe('foremanEngineInstructions', () => {
         expect(instructions).not.toContain('when they changed it')
     })
 
+    it('sends the key of an app account to its entry in the Vault, never to a masked form that refuses it (RER-989)', () => {
+        const prompt = foremanEngineInstructions(stateWith({}), { vault: true })
+        expect(prompt).toContain('vault.entryId to replace the key of a secret or of a custom MCP server already there')
+        expect(prompt).toContain('The key or password of an app account (kind service) is never replaced through request_secret')
+        expect(prompt).toContain('call open_vault on its entry and tell the user to click Change credentials there')
+    })
+
     it('says nothing of a plan for a workspace that never had one, or whose plan was a template', () => {
         expect(foremanEngineInstructions(stateWith({}))).not.toContain('agreed on during onboarding')
         expect(foremanEngineInstructions(stateWith({ foreman: { plan: { title: 'Team', items: [{ kind: 'template', slug: 'buyer-signals' }] } } }))).not.toContain('agreed on during onboarding')
