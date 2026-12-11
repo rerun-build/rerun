@@ -158,23 +158,9 @@ A conversation with a coworker. A run belongs to a session.
 
 Every coworker has one **General** conversation. Every other one is a thread: open one with **New thread**, and find them in the coworker's **Threads**. Its left column sorts them: **Needs you** the ones waiting on you (it opens there when one waits), **Chats** your conversations, **From coworkers** the ones another coworker opened with yours, then under **Automations** one line per scheduled task or trigger, with how many times it ran and a red dot when its last run failed. Each lists its threads newest first, grouped by day, older ones loading as you scroll. The magnifier next to **New thread** searches the titles, routine names and first messages of every thread of the coworker, the ones not loaded yet included. On a phone the column turns into a row of chips above the list. Scheduled and triggered runs each open their own thread, so an automated run never pollutes your chat.
 
-The threads you leave open on a coworker, up to 8, are the same on the web and in the [desktop app](/desktop-app), on every computer you use: one you open or close on one is open or closed on the others the next time you open that coworker. The [iPhone and Android app](/iphone-app) has no tabs, it lists every thread of the coworker instead; a thread you open or start there is open on your computers too. When the conversation you picked last is on another device, the coworker opens on **General** with **Continue** and that conversation's title above the message box: click it to go on where you left off, or **Dismiss** it. They are yours alone: your teammates keep their own. Each one is a tab next to **General**, with a dot when it needs you; when they do not all fit, the row of tabs scrolls sideways.
+The threads you leave open on a coworker, up to 8, are the same on the web and in the [desktop app](/desktop-app), on every computer you use: one you open or close on one is open or closed on the others the next time you open that coworker. The [iPhone and Android app](/iphone-app) has no tabs, it lists every thread of the coworker instead; a thread you open or start there is open on your computers too. When the conversation you picked last is on another device, the coworker opens on **General** with **Continue** and that conversation's title above the message box: click it to go on where you left off, or **Dismiss** it. They are yours alone: your teammates keep their own. Each one is a tab next to **General**, with a dot when it needs you; when they do not all fit, the row of tabs scrolls sideways. Closing a tab deletes nothing: see [Close, archive and delete a conversation](#close-archive-and-delete-a-conversation).
 
 Rename a thread wherever you use Rerun, and the new name shows on every device. On the web and in the [desktop app](/desktop-app), double-click its tab, or right-click the tab and pick **Rename**; in the coworker's **Threads**, open the **…** menu of its row and pick **Rename**. In the [iPhone and Android app](/iphone-app), open the thread and pick **Rename** in its **…** menu. **General** keeps its name, and a new thread can be renamed once it has its first message.
-
-### Archive and delete a thread
-
-Closing a tab only takes the thread off your tabs: it stays in **Threads**. To set a finished thread aside, archive it. In the coworker's **Threads**, hover its row and click the archive button (on a touch screen it always shows), or pick **Archive** in its **…** menu; a thread that is still running reads **Stop and archive**. An archived thread:
-
-- leaves **Threads**, **Needs you** and the line under the coworker, and its tab closes on every device;
-- stops its run, and never runs again until you restore it: no message, no answer to one of its cards, no job of a linked computer waking it. A message sent to it is refused, with **Restore** to bring it back and send the message again;
-- keeps everything said in it.
-
-The toast at the bottom of the list offers **Undo** for a few seconds. Archived threads fold into **Archived** at the bottom of **Threads**: open it, then the **…** menu of a row for **Restore**.
-
-**Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never archived nor deleted.
-
-The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the **…** menu of an open thread. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
 
 ### Write while it works
 
@@ -210,6 +196,34 @@ Ask a coworker a quick question while it works, without stopping it: type `/btw`
 Press <kbd>Enter</kbd> and the answer opens in a card above the message box, while the run goes on above it, its **Stop** still there. The coworker answers from the conversation and from what it has done so far in this run, in a few sentences, with no tool. Neither the question nor the answer is added to the conversation: the coworker never reads them again, and they are not in its history. One question at a time: a new one replaces the card, and the cross or <kbd>Esc</kbd> closes it for good. It also works when nothing runs, and in your Chief of Staff's conversations.
 
 The question runs on the model picked for the conversation and is paid like a message on that model, with the conversation it reads: from your Rerun credits when it runs on Rerun. A question holds up to 4,000 characters, and the coworker reads the most recent part of a long conversation. On a self-hosted install, it needs an engine updated since it shipped.
+
+## Close, archive and delete a conversation
+
+Closing a conversation tab deletes nothing: it only hides the thread from your tabs. The thread, its messages and its history stay in the coworker's **Threads** (in **Conversations** for the [Chief of Staff](/chief-of-staff)): to reopen a closed thread, click it there or find it with the search, and it opens again as a tab. Closing a tab:
+
+- closes it on all your devices, and only for you: your teammates keep their own tabs;
+- asks first when the thread is still working, and its run keeps going in the background;
+- leaves a thread waiting on you in **Needs you** until you answer it.
+
+Past 8 open threads, opening one more closes the oldest tab without asking; nothing is deleted there either. **General** is always open.
+
+In short: close a tab to hide a thread you may open again, archive it to stop it and set it aside until you **Restore** it, delete it to erase it for good.
+
+### Archive a conversation
+
+To set a finished thread aside, archive it. In the coworker's **Threads**, hover its row and click the archive button (on a touch screen it always shows), or pick **Archive** in its **…** menu; a thread that is still running reads **Stop and archive**. An archived thread:
+
+- leaves **Threads**, **Needs you** and the line under the coworker, and its tab closes on every device;
+- stops its run, and never runs again until you restore it: no message, no answer to one of its cards, no job of a linked computer waking it. A message sent to it is refused, with **Restore** to bring it back and send the message again;
+- keeps everything said in it.
+
+The toast at the bottom of the list offers **Undo** for 6 seconds. Archived threads fold into **Archived** at the bottom of **Threads**: open it, then the **…** menu of a row for **Restore**.
+
+### Delete a conversation
+
+**Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never archived nor deleted.
+
+The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the **…** menu of an open thread. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
 
 ## Routine
 
