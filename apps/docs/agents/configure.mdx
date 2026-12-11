@@ -254,7 +254,9 @@ See [Human in the loop](/agents/human-in-the-loop) for the families that pause t
 - **Run commands**, **Use its computer**, **Use linked computers**, **Access shared data**, **Schedule tasks**, **React to webhooks**, **Work with other coworkers**, **Create other coworkers**, **Delegate**, **Leads, data & media**, **Hub** and **Improve itself** are off, and stay off even if a switch says otherwise.
 - **Read & write files** and **Shared files** stay on but only read: they show **Reads only**. It cannot download a file into its folder, and it proposes changes to the Brain rather than writing them, and cannot share a skill to the Brain.
 - Of its apps, it only gets the actions that read: listing commits or fetching emails, never sending, creating or deleting. An app's own description of an action decides when it gives one, its name otherwise. An app that the machine cannot sort is left out.
-- Turning on one of the capabilities it turns off leaves **Read only**.
+- Turning on one of the capabilities it turns off leaves **Read only**: the others stay off until you switch them on.
+
+A coworker knows which capabilities you switched off: when a task needs one of them, it tells you so and points you to **Capabilities** to switch it back on.
 
 The Chief of Staff has no **Read only**: it runs the workspace, so it keeps its tools.
 
