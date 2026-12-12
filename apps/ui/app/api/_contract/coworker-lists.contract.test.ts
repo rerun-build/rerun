@@ -1,8 +1,9 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { GENERAL, SCOUT, THREAD, engine, resetCoworkerContract, restoreCoworkerContract, routineRuns, state } from './coworker-contract.harness'
+import { GENERAL, SCOUT, STRANGER, THREAD, engine, resetCoworkerContract, restoreCoworkerContract, routineRuns, state } from './coworker-contract.harness'
 import { mobileApi } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+import { EngineRequestError } from '@/lib/engine/client'
 import { callRoute, expectContract } from '@/test/mobile-contract'
 
 describe('a coworker in the mobile app', () => {
@@ -69,6 +70,38 @@ describe('a coworker in the mobile app', () => {
             ],
             truncated: false,
         })
+    })
+
+    it('reads the first rows of one of its tables, without the rowid the web edits by', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/tables/[table]/route')
+        expect(await expectContract(mobileApi.readAgentTable, await callRoute(GET, mobileApi.readAgentTable, { params: { id: SCOUT, table: 'leads' } }))).toEqual({
+            table: 'leads',
+            scope: 'agent',
+            columns: ['name', 'company'],
+            rows: [{ name: 'Boulangerie Paul', company: 'Paul SAS' }],
+            total: 24,
+        })
+        expect(engine.readDbTableRows).toHaveBeenCalledWith(expect.anything(), '/agents/scout/data', 'leads', { limit: 50, offset: 0 })
+    })
+
+    it('reads a table of the Box database its coworkers share', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/tables/[table]/route')
+        const res = await callRoute(GET, mobileApi.readAgentTable, { params: { id: SCOUT, table: 'deals' }, query: { scope: 'shared' } })
+        expect(await expectContract(mobileApi.readAgentTable, res)).toMatchObject({ table: 'deals', scope: 'shared' })
+        expect(engine.readDbTableRows).toHaveBeenCalledWith(expect.anything(), '/shared/data', 'deals', expect.anything())
+    })
+
+    it('answers a table the database no longer has, or a coworker of another workspace, as missing', async () => {
+        const { GET } = await import('@/app/api/v1/agents/[id]/tables/[table]/route')
+        // What the engine answers for a table it does not have: a 400 that names it.
+        const path = '/agents/scout/data/tables/gone/rows'
+        engine.readDbTableRows.mockRejectedValueOnce(new EngineRequestError(`rerun-engine GET ${path} failed: 400`, 400, { method: 'GET', path, body: { error: 'Table not found: gone' } }))
+        const gone = await callRoute(GET, mobileApi.readAgentTable, { params: { id: SCOUT, table: 'gone' } })
+        expect(gone.status).toBe(404)
+        await expectContract(mobileApi.readAgentTable, gone, 404)
+        const stranger = await callRoute(GET, mobileApi.readAgentTable, { params: { id: STRANGER, table: 'leads' } })
+        expect(stranger.status).toBe(404)
+        expect(engine.readDbTableRows).toHaveBeenCalledTimes(1)
     })
 
     it('lists the apps it has, named from the catalog', async () => {

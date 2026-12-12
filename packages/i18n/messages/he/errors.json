@@ -43,6 +43,7 @@
     "notAuthorized": "אין הרשאה",
     "adminOnly": "רק מנהל של סביבת העבודה יכול לעשות את זה",
     "spaceNotFound": "המרחב לא נמצא",
+    "tableNotFound": "הטבלה הזו כבר לא נמצאת במסד הנתונים",
     "sessionNotFound": "הסשן לא נמצא",
     "conversationNotFound": "השיחה לא נמצאה",
     "conversationNotRenamable": "לשיחה כללי יש שם קבוע.",

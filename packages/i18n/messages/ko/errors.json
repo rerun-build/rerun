@@ -43,6 +43,7 @@
     "notAuthorized": "권한이 없어요",
     "adminOnly": "워크스페이스 관리자만 할 수 있어요",
     "spaceNotFound": "공간을 찾을 수 없어요",
+    "tableNotFound": "이 테이블은 더 이상 데이터베이스에 없어요",
     "sessionNotFound": "세션을 찾을 수 없어요",
     "conversationNotFound": "대화를 찾을 수 없어요",
     "conversationNotRenamable": "일반 대화는 이름을 바꿀 수 없어요.",

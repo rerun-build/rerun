@@ -29,6 +29,7 @@ const engine = vi.hoisted(() => ({
     listSessions: vi.fn<Engine['listSessions']>(),
     listFiles: vi.fn<Engine['listFiles']>(),
     readFileText: vi.fn<Engine['readFileText']>(),
+    readDbTableRows: vi.fn<Engine['readDbTableRows']>(),
     supportsVault: vi.fn<Engine['supportsVault']>(),
     listSchedules: vi.fn<Engine['listSchedules']>(),
     listTriggers: vi.fn<Engine['listTriggers']>(),
@@ -199,6 +200,7 @@ export function resetCoworkerContract() {
     engine.listConnections.mockResolvedValue(connections)
     engine.listSessions.mockResolvedValue(engineSessions)
     engine.listFiles.mockImplementation(async (_conn, _base, folder) => filesByFolder[folder] ?? [])
+    engine.readDbTableRows.mockResolvedValue({ columns: ['name', 'company'], rows: [{ __rowid: 1, name: 'Boulangerie Paul', company: 'Paul SAS' }], total: 24 })
     engine.readFileText.mockResolvedValue({ path: '.rerun/services.json', content: JSON.stringify(registry) })
     engine.supportsVault.mockResolvedValue(false)
     engine.listSchedules.mockResolvedValue(schedules)

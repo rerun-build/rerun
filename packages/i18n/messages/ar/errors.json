@@ -43,6 +43,7 @@
     "notAuthorized": "غير مصرّح",
     "adminOnly": "لا يمكن القيام بهذا إلا لمسؤول مساحة العمل",
     "spaceNotFound": "المساحة غير موجودة",
+    "tableNotFound": "هذا الجدول لم يعد في قاعدة البيانات",
     "sessionNotFound": "الجلسة غير موجودة",
     "conversationNotFound": "المحادثة غير موجودة",
     "conversationNotRenamable": "تحتفظ محادثة عام باسمها.",

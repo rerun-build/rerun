@@ -4,6 +4,11 @@ export const engineDbColumnSchema = z.object({ name: z.string(), type: z.string(
 export const engineDbTableSchema = z.object({ name: z.string(), columns: z.array(engineDbColumnSchema), rows: z.number().optional() })
 export const engineDbTablesListSchema = z.object({ tables: z.array(engineDbTableSchema) })
 export const engineDbRowsSchema = z.object({ columns: z.array(z.string()), rows: z.array(z.record(z.string(), z.unknown())), total: z.number() })
+// A table of a coworker read for the app: its own database, or the Box database its coworkers share.
+const coworkerTableScopeSchema = z.enum(['agent', 'shared'])
+export const coworkerTableQuerySchema = z.object({ scope: coworkerTableScopeSchema.optional() })
+export const coworkerTableSchema = engineDbRowsSchema.extend({ table: z.string(), scope: coworkerTableScopeSchema })
+export type CoworkerTable = z.infer<typeof coworkerTableSchema>
 export const engineDeleteRowsResultSchema = z.object({ deleted: z.number() })
 
 export type EngineDbColumn = z.infer<typeof engineDbColumnSchema>

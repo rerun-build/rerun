@@ -43,6 +43,7 @@
     "notAuthorized": "Neautorizat",
     "adminOnly": "Doar un administrator al spațiului de lucru poate face acest lucru",
     "spaceNotFound": "Box-ul nu a fost găsit",
+    "tableNotFound": "Acest tabel nu mai există în baza de date",
     "sessionNotFound": "Sesiunea nu a fost găsită",
     "conversationNotFound": "Conversația nu a fost găsită",
     "conversationNotRenamable": "General își păstrează numele.",

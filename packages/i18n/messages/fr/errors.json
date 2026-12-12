@@ -43,6 +43,7 @@
     "notAuthorized": "Accès non autorisé",
     "adminOnly": "Seul un admin du workspace peut faire ceci",
     "spaceNotFound": "Box introuvable",
+    "tableNotFound": "Cette table ne figure plus dans la base de données",
     "sessionNotFound": "Conversation introuvable",
     "conversationNotFound": "Conversation introuvable",
     "conversationNotRenamable": "Général garde son nom.",
