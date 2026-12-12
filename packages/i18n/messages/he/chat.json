@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "יש לפתוח את העמית הזה מהלוח כדי לעיין במסד הנתונים שלו."
     },
+    "tableLinks": {
+        "action": "{action, select, created {טבלה נוצרה} updated {טבלה עודכנה} other {טבלה נקראה}}",
+        "openTable": "פתיחת הטבלה {table}"
+    },
     "conversation": {
         "emptyTitle": "אין עדיין הודעות",
         "emptyDescription": "התחל שיחה כדי לראות כאן הודעות",

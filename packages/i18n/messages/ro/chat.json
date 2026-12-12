@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "Deschideți acest coworker din panou pentru a-i răsfoi baza de date."
     },
+    "tableLinks": {
+        "action": "{action, select, created {Tabel creat} updated {Tabel actualizat} other {Tabel citit}}",
+        "openTable": "Deschideți tabelul {table}"
+    },
     "conversation": {
         "emptyTitle": "Încă nu există mesaje",
         "emptyDescription": "Începeți o conversație pentru a vedea mesajele aici",

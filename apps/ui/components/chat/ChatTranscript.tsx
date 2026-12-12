@@ -10,6 +10,7 @@ import { ThreadBranch } from '@/components/agent/sheet/ThreadBranch'
 import { AuthoredGroup } from '@/components/chat/AuthoredGroup'
 import { ChatTimeSeparator } from '@/components/chat/ChatTimeSeparator'
 import { MessageView } from '@/components/chat/MessageView'
+import { useTablesByTurn } from '@/hooks/useTablesByTurn'
 import type { useMessageFeedback } from '@/hooks/useMessageFeedback'
 import { useMessageTimes } from '@/hooks/useMessageTimes'
 import type { useSkillProposals } from '@/hooks/useSkillProposals'
@@ -147,6 +148,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
         return turns.map(turn => ({ ...turn, items: turn.items.filter(item => item.index >= firstMessage) })).filter(turn => turn.items.length > 0)
     }, [messages, timeBreaks, firstMessage])
     const paidSourcesByTurn = useMemo(() => paidDataSourcesByTurn(messages), [messages])
+    const tablesByTurn = useTablesByTurn(messages)
     const threadOwner = useMemo(() => ({ agentId, agentName }), [agentId, agentName])
     const threadBranches = useCallback((rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread(thread.id, thread.title)} />), [threadOwner, onOpenThread])
     const stopScreen = useCallback(() => (sessionId ? stopScreenControlAction(sessionId) : Promise.resolve(false)), [sessionId])
@@ -196,6 +198,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                             mentions={mentions}
                             createdAt={messageTimes[mi]}
                             paidSources={paidSourcesByTurn.get(message.id)}
+                            turnTables={tablesByTurn.get(message.id)}
                         />
                     )
                     if (!branches?.length) return view

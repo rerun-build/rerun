@@ -15,6 +15,7 @@ import { mentionTokensOf } from '@/components/chat/MentionAutocomplete'
 import { ChatActivityLoader } from '@/components/chat/ChatActivityLoader'
 import { ChatScreen } from '@/components/chat/ChatScreen'
 import { ConversationErrorNotice } from '@/components/chat/ConversationErrorNotice'
+import { useTablesByTurn } from '@/hooks/useTablesByTurn'
 import { Skeleton } from '@/components/ui/skeleton'
 import type { ReadChatFile } from '@/components/chat/AttachmentLightbox'
 import type { FileAccess } from '@/components/chat/FileCard'
@@ -24,7 +25,7 @@ import type { ChatErrorKind } from '@/lib/chat-error'
 import { HITL_CANCELLED, hitlKindOf, pendingTakeover } from '@/lib/chat-hitl'
 import { summarizePendingHitl } from '@/lib/chat/hitl-cue'
 import { hitlCallBefore } from '@/lib/chat/hitl-receipts'
-import { FOREMAN_AGENT_ID, generalWindowOf, runUsesScreen, screenSite, type MessageFeedbackRating, type TableCard, type ThreadRow } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, generalWindowOf, runUsesScreen, screenSite, type MessageFeedbackRating, type TableTarget, type ThreadRow } from '@rerun/contracts'
 import type { RawUrlFor } from '@/lib/files/raw-url'
 import type { UploadTarget } from '@/lib/files/upload-url'
 import { isEngineHitl, type PendingWidget } from '@/lib/foreman/pending-widget'
@@ -88,7 +89,7 @@ type ForemanChatLayerProps = {
     readFile?: ReadChatFile
     sharedFiles?: FileAccess
     /** Where a table it showed opens: its own card, or the workspace's knowledge base for a shared one. */
-    onOpenTable?: (card: TableCard) => void
+    onOpenTable?: (target: TableTarget) => void
     /** Older turns (and on General, older threads) left to read above what it holds, read as the person scrolls up. */
     older?: { olderLeft: boolean; loading: boolean; failed: boolean; loaded: number; onLoad: () => void; onRetry: () => void }
     /** General's threads, each under the message it was opened after. Only General has them. */
@@ -178,6 +179,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     // All the shortcut rows of a message fit in a single card, placed at the first call.
     const shortcuts = planAgentShortcuts(visible)
     const messageTimes = useMessageTimes(visible)
+    const tablesByTurn = useTablesByTurn(visible)
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])
     const threadOwner = useMemo(() => ({ agentId: FOREMAN_AGENT_ID, agentName: tName('name', foremanName) }), [tName, foremanName])
     const threadBranches = (rows: ThreadRow[] | undefined) => rows?.map(thread => <ThreadBranch key={thread.id} thread={thread} owner={threadOwner} onOpen={() => onOpenThread?.(thread.id)} />)
@@ -244,6 +246,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                         onSendMessage={sendQuickReply}
                                         onDraftReply={onPrefill}
                                         onOpenTable={onOpenTable}
+                                        turnTables={tablesByTurn.get(message.id)}
                                         wrap={wrap}
                                     />,
                                     ...(threadBranches(threadRows.after.get(index)) ?? []),

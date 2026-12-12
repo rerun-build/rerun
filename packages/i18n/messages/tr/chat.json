@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "Veritabanına göz atmak için bu coworker'ı panodan açın."
     },
+    "tableLinks": {
+        "action": "{action, select, created {Tablo oluşturuldu} updated {Tablo güncellendi} other {Tablo okundu}}",
+        "openTable": "{table} tablosunu aç"
+    },
     "conversation": {
         "emptyTitle": "Henüz mesaj yok",
         "emptyDescription": "Mesajları burada görmek için bir konuşma başlatın",

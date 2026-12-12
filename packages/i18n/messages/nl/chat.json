@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "Open deze coworker vanaf het bord om zijn database te bekijken."
     },
+    "tableLinks": {
+        "action": "{action, select, created {Tabel aangemaakt} updated {Tabel bijgewerkt} other {Tabel gelezen}}",
+        "openTable": "Tabel {table} openen"
+    },
     "conversation": {
         "emptyTitle": "Nog geen berichten",
         "emptyDescription": "Start een gesprek om hier berichten te zien",

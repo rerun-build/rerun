@@ -7,6 +7,7 @@ import { LinkIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { AGENT_WORKSPACE_FILE_PATH_ATTRIBUTE, AGENT_WORKSPACE_FILE_TAG, remarkAgentWorkspaceLinks } from '@/lib/files/workspace-link'
 import { useBoardStore } from '@/stores/board.store'
+import { CHAT_TABLE_NAME_ATTRIBUTE, CHAT_TABLE_TAG, ProseTableLink, remarkTableLinks, useTouchedTables } from '@/components/chat/TableLinks'
 import { useTranslations } from 'next-intl'
 import { createContext, type ReactNode, useContext, useMemo } from 'react'
 import { defaultRemarkPlugins, type Components } from 'streamdown'
@@ -75,12 +76,25 @@ const composerTokenAllowedTags = {
     [COMPOSER_LINK_TAG]: ['title'],
 }
 
+function TableToken({ children, table }: { children?: ReactNode; node?: unknown; table?: string }) {
+    const agentId = useContext(AgentWorkspaceContext) ?? undefined
+    return <ProseTableLink table={table} agentId={agentId}>{children}</ProseTableLink>
+}
+
 const workspaceFileComponents: Components = {
     [AGENT_WORKSPACE_FILE_TAG]: WorkspaceFileLink,
 }
 
 const workspaceFileAllowedTags = {
     [AGENT_WORKSPACE_FILE_TAG]: [AGENT_WORKSPACE_FILE_PATH_ATTRIBUTE],
+}
+
+const tableLinkComponents: Components = {
+    [CHAT_TABLE_TAG]: TableToken,
+}
+
+const tableLinkAllowedTags = {
+    [CHAT_TABLE_TAG]: [CHAT_TABLE_NAME_ATTRIBUTE],
 }
 
 const NO_MENTIONS: ComposerMention[] = []
@@ -94,18 +108,21 @@ type AgentWorkspaceMessageProps = Omit<MessageResponseProps, 'allowedTags' | 'co
 
 /** Message markdown with in-app navigation for absolute agent workspace links. */
 export function AgentWorkspaceMessage({ agentId, composerTokens, mentions = NO_MENTIONS, ...props }: AgentWorkspaceMessageProps) {
+    const tables = useTouchedTables()
     const remarkPlugins = useMemo(() => {
         const plugins: NonNullable<MessageResponseProps['remarkPlugins']> = [...Object.values(defaultRemarkPlugins)]
         if (agentId) plugins.push([remarkAgentWorkspaceLinks, { agentId }])
+        // The Chief of Staff has no agentId: its tables open through the conversation's `OpenTableContext`.
+        if (tables.length) plugins.push([remarkTableLinks, { tables }])
         if (composerTokens) plugins.push(remarkShortLinks, [remarkMentions, { mentions }])
         return plugins
-    }, [agentId, composerTokens, mentions])
+    }, [agentId, composerTokens, mentions, tables])
 
     const message = (
         <MessageResponse
             {...props}
-            allowedTags={{ ...(agentId && workspaceFileAllowedTags), ...(composerTokens && composerTokenAllowedTags) }}
-            components={{ ...(agentId && workspaceFileComponents), ...(composerTokens && composerTokenComponents) }}
+            allowedTags={{ ...(agentId && workspaceFileAllowedTags), ...(tables.length > 0 && tableLinkAllowedTags), ...(composerTokens && composerTokenAllowedTags) }}
+            components={{ ...(agentId && workspaceFileComponents), ...(tables.length > 0 && tableLinkComponents), ...(composerTokens && composerTokenComponents) }}
             remarkPlugins={remarkPlugins}
         />
     )

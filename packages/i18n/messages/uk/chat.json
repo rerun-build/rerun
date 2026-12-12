@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "Відкрийте цього колегу з дошки, щоб переглянути його базу даних."
     },
+    "tableLinks": {
+        "action": "{action, select, created {Таблицю створено} updated {Таблицю оновлено} other {Таблицю прочитано}}",
+        "openTable": "Відкрити таблицю {table}"
+    },
     "conversation": {
         "emptyTitle": "Ще немає повідомлень",
         "emptyDescription": "Почніть розмову, і повідомлення зʼявляться тут",

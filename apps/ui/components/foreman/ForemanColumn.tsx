@@ -1,7 +1,7 @@
 'use client'
 
 import { type PointerEvent, type RefObject, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { FOREMAN_AGENT_ID, type TableCard } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type TableTarget } from '@rerun/contracts'
 import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
 import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
@@ -106,9 +106,9 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     // A table it showed opens where a coworker's would: its own on the Data screen of its card, a
     // shared one in the workspace's knowledge base.
     const openCardTable = useCallback(
-        (card: TableCard) => {
-            if (card.scope === 'shared') return useWorkspaceSettingsStore.getState().openKnowledgeBase('database', card.table, card.view)
-            useBoardStore.setState({ agentDataFocus: { agentId: FOREMAN_AGENT_ID, table: card.table, view: card.view } })
+        (target: TableTarget) => {
+            if (target.scope === 'shared') return useWorkspaceSettingsStore.getState().openKnowledgeBase('database', target.table, target.view)
+            useBoardStore.setState({ agentDataFocus: { agentId: FOREMAN_AGENT_ID, table: target.table, view: target.view } })
             showForemanCardScreen('data', pinned)
         },
         [pinned]

@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "Abre este coworker desde el tablero para explorar su base de datos."
     },
+    "tableLinks": {
+        "action": "{action, select, created {Tabla creada} updated {Tabla actualizada} other {Tabla leída}}",
+        "openTable": "Abrir la tabla {table}"
+    },
     "conversation": {
         "emptyTitle": "Aún no hay mensajes",
         "emptyDescription": "Inicia una conversación para ver los mensajes aquí",

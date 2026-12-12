@@ -216,6 +216,10 @@
     "tableCard": {
         "openDisabledReason": "Open this coworker from the board to browse its database."
     },
+    "tableLinks": {
+        "action": "{action, select, created {Created table} updated {Updated table} other {Read table}}",
+        "openTable": "Open the {table} table"
+    },
     "conversation": {
         "emptyTitle": "No messages yet",
         "emptyDescription": "Start a conversation to see messages here",

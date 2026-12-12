@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "데이터베이스를 보려면 보드에서 이 동료를 여세요."
     },
+    "tableLinks": {
+        "action": "{action, select, created {테이블 생성됨} updated {테이블 업데이트됨} other {테이블 읽음}}",
+        "openTable": "{table} 테이블 열기"
+    },
     "conversation": {
         "emptyTitle": "아직 메시지가 없어요",
         "emptyDescription": "대화를 시작하면 여기에 메시지가 표시돼요",

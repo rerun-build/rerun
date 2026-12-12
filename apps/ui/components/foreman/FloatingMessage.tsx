@@ -27,13 +27,14 @@ type FloatingMessageProps = {
     onSendMessage?: MessageViewProps['onSendMessage']
     onDraftReply?: MessageViewProps['onDraftReply']
     onOpenTable?: MessageViewProps['onOpenTable']
+    turnTables?: MessageViewProps['turnTables']
     /** Takes the message inside its entrance: the row it wraps it in never replays the animation. */
     wrap?: (message: UIMessage, view: ReactElement) => ReactNode
 }
 
-export function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onDraftReply, onOpenTable, wrap }: FloatingMessageProps) {
+export function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onDraftReply, onOpenTable, turnTables, wrap }: FloatingMessageProps) {
     const reducedMotion = usePrefersReducedMotion()
-    const view = <MessageView message={message} isActive={isActive} settled={settled} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} renderToolPart={renderToolPart} mentions={mentions} onStopTask={onStopTask} onRegenerate={onRegenerate} onRateMessage={onRateMessage} feedbackRating={feedbackRating} hitlCall={hitlCall} showQuickReplies={showQuickReplies} onSendMessage={onSendMessage} onDraftReply={onDraftReply} onOpenTable={onOpenTable} />
+    const view = <MessageView message={message} isActive={isActive} settled={settled} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} renderToolPart={renderToolPart} mentions={mentions} onStopTask={onStopTask} onRegenerate={onRegenerate} onRateMessage={onRateMessage} feedbackRating={feedbackRating} hitlCall={hitlCall} showQuickReplies={showQuickReplies} onSendMessage={onSendMessage} onDraftReply={onDraftReply} onOpenTable={onOpenTable} turnTables={turnTables} />
 
     return (
         <motion.div

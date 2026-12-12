@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "请从看板打开此同事以浏览其数据库。"
     },
+    "tableLinks": {
+        "action": "{action, select, created {已创建表} updated {已更新表} other {已读取表}}",
+        "openTable": "打开 {table} 表"
+    },
     "conversation": {
         "emptyTitle": "暂无消息",
         "emptyDescription": "开始对话后，消息会显示在这里",
