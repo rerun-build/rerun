@@ -69,8 +69,19 @@ async function publish(view: NotchIslandView) {
 }
 
 const button = (label: string) => [...container.querySelectorAll('button')].find(element => element.textContent?.includes(label))
+const dismissButton = () => container.querySelector<HTMLButtonElement>('button[aria-label="dismiss"]')
+
+async function pointAtIsland() {
+    const shape = container.querySelector('[data-island-shape]') as Element
+    await act(async () => shape.dispatchEvent(new PointerEvent('pointermove', { bubbles: true })))
+}
 
 MotionGlobalConfig.skipAnimations = true
+
+const question: CoworkerDockNote = { id: 'n2', agentId: 'lea', status: 'awaiting_question', title: 'Travel', text: 'Book the flight?', updatedAt: '2026-12-11T10:04:00Z', sessionId: 's2', engineSessionId: null }
+const questionPeek = (input: Record<string, unknown>): InboxPeek => ({ state: 'ready', sessionId: 's2', peek: { pending: { kind: 'question', toolCallId: 'call-q', input }, ask: '', before: null, proposal: null } })
+// A request only the app can answer: the island shows its note's own text and Open in Rerun.
+const secretPeek: InboxPeek = { state: 'ready', sessionId: 's1', peek: { pending: { kind: 'secret', toolCallId: 'call-s', input: {} }, ask: '', before: null, proposal: null } }
 
 const approvalPeek: InboxPeek = { state: 'ready', sessionId: 's1', peek: { pending: { kind: 'approval', toolCallId: 'call-1', input: { action: 'Send the Q4 invoices' } }, ask: 'Send the invoices?', before: null, proposal: null } }
 
@@ -177,6 +188,88 @@ describe('NotchIslandWindow', () => {
         await act(async () => shape.dispatchEvent(new PointerEvent('pointermove', { bubbles: true })))
         await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: '&', code: 'Digit1', metaKey: true })))
         expect(answer).toHaveBeenCalledWith(expect.stringContaining('PDF'))
+    })
+
+    it('answers a choice between three variants and none of them, ⌘4 included', async () => {
+        await renderIsland(viewWith([]))
+        peekState.current = questionPeek({ questions: [{ header: 'SYN-1924', question: 'Which variant do you keep?', options: ['A', 'B', 'C', 'None'] }] })
+        await publish(viewWith([question]))
+        expect(button('openInRerun')).toBeUndefined()
+        expect(button('None')).toBeDefined()
+        await pointAtIsland()
+        await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: '4', code: 'Digit4', metaKey: true })))
+        expect(answer).toHaveBeenCalledWith(expect.stringContaining('None'))
+    })
+
+    it('folds a request away with its close button, without answering it nor opening the app', async () => {
+        await renderIsland(viewWith([]))
+        peekState.current = secretPeek
+        await publish(viewWith([question]))
+        expect(container.textContent).toContain('Book the flight?')
+        await act(async () => dismissButton()?.click())
+        expect(container.textContent).not.toContain('Book the flight?')
+        expect(answer).not.toHaveBeenCalled()
+        expect(island.openNote).not.toHaveBeenCalled()
+    })
+
+    it('folds a request away with Escape under the pointer, even one only the app can answer', async () => {
+        await renderIsland(viewWith([]))
+        peekState.current = secretPeek
+        await publish(viewWith([question]))
+        await pointAtIsland()
+        expect(island.setFocusable).toHaveBeenLastCalledWith(true)
+        await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })))
+        expect(container.textContent).not.toContain('Book the flight?')
+        expect(island.setFocusable).toHaveBeenLastCalledWith(false)
+        expect(island.openNote).not.toHaveBeenCalled()
+    })
+
+    it('shows the next request once the first is folded away, and never brings the first back', async () => {
+        await renderIsland(viewWith([]))
+        peekState.current = secretPeek
+        await publish(viewWith([approval, question]))
+        expect(container.textContent).toContain('Send the invoices?')
+        await act(async () => dismissButton()?.click())
+        expect(container.textContent).toContain('Book the flight?')
+        await publish(viewWith([approval, question]))
+        expect(container.textContent).not.toContain('Send the invoices?')
+    })
+
+    it('folds only one request away for a held Escape or a double click', async () => {
+        await renderIsland(viewWith([]))
+        peekState.current = secretPeek
+        await publish(viewWith([approval, question]))
+        await pointAtIsland()
+        await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })))
+        await act(async () => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', repeat: true })))
+        expect(container.textContent).toContain('Book the flight?')
+        await act(async () => dismissButton()?.dispatchEvent(new MouseEvent('click', { bubbles: true, detail: 2 })))
+        expect(container.textContent).toContain('Book the flight?')
+    })
+
+    it('rests once a request is folded away under the pointer, and opens again when the pointer comes back', async () => {
+        await renderIsland(viewWith([]))
+        const shape = container.querySelector('[data-island-shape]') as Element
+        // Longer than the hover's open delay (90 ms), shorter than its close delay (220 ms).
+        const settle = (ms = 120) => act(async () => new Promise(resolve => setTimeout(resolve, ms)))
+        await act(async () => shape.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })))
+        await settle()
+        expect(container.textContent).toContain('askChief')
+        peekState.current = secretPeek
+        await publish(viewWith([question]))
+        await act(async () => dismissButton()?.click())
+        // The browser enters the shape again once the card is taken from under the pointer.
+        await act(async () => shape.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })))
+        await settle()
+        expect(container.textContent).not.toContain('askChief')
+        // The shape shrinks away from the pointer: it does not open again while the hover winds down.
+        await act(async () => shape.dispatchEvent(new PointerEvent('pointerout', { bubbles: true })))
+        await settle()
+        expect(container.textContent).not.toContain('askChief')
+        await settle(150)
+        await act(async () => shape.dispatchEvent(new PointerEvent('pointerover', { bubbles: true })))
+        await settle()
+        expect(container.textContent).toContain('askChief')
     })
 
     it('takes the clicks only while the pointer is over the island', async () => {

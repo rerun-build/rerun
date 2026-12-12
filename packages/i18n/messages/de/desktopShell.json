@@ -149,6 +149,7 @@
         "deny": "Ablehnen",
         "allow": "Erlauben",
         "askChief": "Den Chief of Staff fragen",
-        "openInRerun": "In {brand} öffnen"
+        "openInRerun": "In {brand} öffnen",
+        "dismiss": "Ausblenden"
     }
 }

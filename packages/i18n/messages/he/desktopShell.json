@@ -149,6 +149,7 @@
         "deny": "לדחות",
         "allow": "לאשר",
         "askChief": "לשאול את Chief of Staff",
-        "openInRerun": "לפתוח ב-{brand}"
+        "openInRerun": "לפתוח ב-{brand}",
+        "dismiss": "הסתרה"
     }
 }

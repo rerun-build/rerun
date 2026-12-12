@@ -149,6 +149,7 @@
         "deny": "Từ chối",
         "allow": "Cho phép",
         "askChief": "Hỏi Chief of Staff",
-        "openInRerun": "Mở trong {brand}"
+        "openInRerun": "Mở trong {brand}",
+        "dismiss": "Ẩn"
     }
 }

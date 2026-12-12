@@ -149,6 +149,7 @@
         "deny": "Refuser",
         "allow": "Autoriser",
         "askChief": "Demander au Chief of Staff",
-        "openInRerun": "Ouvrir dans {brand}"
+        "openInRerun": "Ouvrir dans {brand}",
+        "dismiss": "Masquer"
     }
 }

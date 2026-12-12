@@ -149,6 +149,7 @@
         "deny": "Відхилити",
         "allow": "Дозволити",
         "askChief": "Запитати Chief of Staff",
-        "openInRerun": "Відкрити в {brand}"
+        "openInRerun": "Відкрити в {brand}",
+        "dismiss": "Сховати"
     }
 }

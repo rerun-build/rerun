@@ -149,6 +149,7 @@
         "deny": "拒否",
         "allow": "許可",
         "askChief": "Chief of Staffに聞く",
-        "openInRerun": "{brand}で開く"
+        "openInRerun": "{brand}で開く",
+        "dismiss": "非表示"
     }
 }

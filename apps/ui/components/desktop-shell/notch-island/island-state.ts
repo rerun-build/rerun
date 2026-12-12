@@ -11,8 +11,8 @@ import type { IslandRequest } from './island-model'
 const CREW_STATE: Partial<Record<CoworkerDockCoworker['mood'], CrewState>> = { waiting: 'waiting', error: 'error', working: 'working' }
 const ORDER: Record<CrewState, number> = { waiting: 0, error: 1, working: 2 }
 
-// The shortcuts of a question's options stop at ⌘3: a longer list is answered in the app.
-const OPTIONS_MAX = 3
+// The shortcuts of a question's options stop at ⌘4 (three variants and "none"): a longer list is answered in the app.
+const OPTIONS_MAX = 4
 
 const ISLAND_REQUEST_STATUSES: ReadonlySet<string> = new Set(['awaiting_approval', 'awaiting_question'])
 

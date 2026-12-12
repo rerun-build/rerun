@@ -149,6 +149,7 @@
         "deny": "拒絕",
         "allow": "允許",
         "askChief": "詢問 Chief of Staff",
-        "openInRerun": "在 {brand} 中開啟"
+        "openInRerun": "在 {brand} 中開啟",
+        "dismiss": "隱藏"
     }
 }
