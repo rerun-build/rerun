@@ -43,7 +43,7 @@ export function cardTools(ctx: RunContext): ToolSet {
         }),
         table_view_save: tool({
             description:
-                'Save a view of one of your tables: a named way to draw it (table, list, gallery or board) and which rows it shows, that the user finds as a tab when they open the table in the app, and the only thing card_table can show. Save one right after creating a table the user will browse, and another for each selection worth showing on its own (the top leads, the open deals). Saving under an existing name replaces that view. Only change or delete a view the user made when they ask.',
+                'Save a named view of one of your tables (how it is drawn, which rows): a tab of the table in the app, and what card_table shows. Save one after creating a table the user will browse. The same name replaces the view; change a view the user made only when they ask.',
             inputSchema: z.object({
                 ...tableTargetInput,
                 name: z.string().min(1).max(60).describe('Name of the view, shown as its tab, e.g. "Pipeline" or "Catalog"'),
