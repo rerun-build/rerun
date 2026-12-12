@@ -2,7 +2,7 @@ import { FOREMAN_LEGACY_MAX_TOOLS, foremanBriefSchema } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
-import { accountToolNameOf, foremanCheckinBrief, foremanEngineBrief, FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ON_DEMAND_GROUPS } from './engine-brief'
+import { accountToolNameOf, foremanCheckinBrief, foremanEngineBrief, foremanSurface, FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ON_DEMAND_GROUPS } from './engine-brief'
 import { FOREMAN_VAULT_TOOL_NAMES } from './tool-defs'
 import type { ForemanState } from './phase'
 
@@ -91,6 +91,50 @@ describe('foremanEngineBrief', () => {
         expect(withVault.tools.find(tool => tool.name === 'list_vault')?.description).toContain('add_vault_entry')
         expect(withVault.tools.find(tool => tool.name === 'list_vault')?.description).not.toContain('never here')
         for (const name of FOREMAN_VAULT_TOOL_NAMES) expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name)).toBe(true)
+    })
+
+    // The mobile app draws show_agents and open_connector_setup as rows under the message, and nothing
+    // else; an assistant outside Rerun draws none. A gesture that moves the board would succeed there
+    // without doing anything, and its schema would ride along on every call (RER-1061).
+    describe('the surface a turn is read on', () => {
+        const BOARD_ONLY = ['focus_agent', 'open_settings', 'open_brain_page', 'open_vault', 'open_template_card', 'recenter_board']
+        const sent = (surface: 'board' | 'app' | 'api', client = 'web') => foremanEngineBrief({ ...state, client } as ForemanState, { vault: true, surface })
+
+        it('is told from the source of the turn and the client', () => {
+            expect(foremanSurface({ client: 'web' }, 'dashboard')).toBe('board')
+            expect(foremanSurface({ client: 'ios' }, 'dashboard')).toBe('app')
+            expect(foremanSurface({ client: 'android' }, 'dashboard')).toBe('app')
+            expect(foremanSurface({ client: 'web' }, 'api')).toBe('api')
+        })
+
+        it('sends the board gestures only where a board is drawn, and the rows everywhere', () => {
+            const names = (brief: ReturnType<typeof sent>) => brief.tools.map(tool => tool.name)
+            expect(names(sent('board'))).toEqual(expect.arrayContaining([...BOARD_ONLY, 'show_agents', 'open_connector_setup']))
+            for (const brief of [sent('app', 'ios'), sent('api')]) {
+                expect(names(brief).filter(name => BOARD_ONLY.includes(name))).toEqual([])
+                expect(names(brief)).toEqual(expect.arrayContaining(['show_agents', 'open_connector_setup']))
+            }
+        })
+
+        it('names no board gesture in the instructions of a turn read elsewhere', () => {
+            for (const brief of [sent('app', 'ios'), sent('api')]) for (const name of BOARD_ONLY.filter(name => name !== 'open_vault')) expect(brief.instructions, name).not.toContain(name)
+            expect(sent('board').instructions).toContain('recenter_board')
+            expect(sent('api').instructions).toContain('open_vault does not exist here')
+        })
+    })
+
+    describe('its own name and the company website', () => {
+        const setUp = { ...state, foreman: { name: 'Max' }, answers: { company_url: 'https://acme.test' } } as unknown as ForemanState
+        const profileGroup = (brief: ReturnType<typeof foremanEngineBrief>) => brief.toolsOnDemand?.find(group => group.name === 'workspace_profile')?.tools
+
+        it('waits on demand once the workspace has both', () => {
+            expect(profileGroup(foremanEngineBrief(setUp))).toEqual(['set_name', 'save_company_website', 'analyze_website'])
+        })
+
+        it('stays in the list while the instructions ask for one of them', () => {
+            expect(profileGroup(foremanEngineBrief({ ...setUp, foreman: {} } as ForemanState))).toBeUndefined()
+            expect(profileGroup(foremanEngineBrief({ ...setUp, answers: {} } as ForemanState))).toBeUndefined()
+        })
     })
 
     it('keeps a key off the phone, which cannot draw the Vault form', () => {

@@ -1,12 +1,12 @@
 {
-    "systemChars": 48382,
-    "toolsChars": 103366,
+    "systemChars": 48668,
+    "toolsChars": 101614,
     "sections": {
         "identity": 17125,
         "vocabulary": 229,
         "environment": 950,
         "your_workspace": 577,
-        "tools_on_demand": 4226,
+        "tools_on_demand": 4512,
         "operating_notes": 2341,
         "untrusted_content": 895,
         "service_catalog": 2561,
@@ -52,11 +52,8 @@
         "delete_box": 378,
         "search_docs": 851,
         "invite_members": 1022,
-        "save_company_website": 768,
-        "set_name": 511,
         "list_pending_cards": 652,
         "answer_card": 2214,
-        "analyze_website": 544,
         "list_templates": 724,
         "install_template": 545,
         "install_shared_agent": 556,
@@ -124,7 +121,7 @@
         "tool_result_read": 506,
         "conversation_search": 654,
         "conversation_read": 517,
-        "tool_search": 1114,
-        "tool_call": 1781
+        "tool_search": 1133,
+        "tool_call": 1833
     }
 }
