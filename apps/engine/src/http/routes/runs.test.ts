@@ -83,7 +83,8 @@ describe('GET /agents/:id/usage', () => {
         await seedRun(usageAgent, session.id, { status: 'done', startedAt: ago(3 * 24 * hour), model: 'week', totalTokens: 2 })
         await seedRun(usageAgent, session.id, { status: 'done', startedAt: ago(20 * 24 * hour), model: 'month', totalTokens: 4 })
         await seedRun(usageAgent, session.id, { status: 'done', startedAt: ago(400 * 24 * hour), model: 'ancient', totalTokens: 8 })
-        await seedRun(usageAgent, session.id, { status: 'error', startedAt: ago(hour), model: 'failed', totalTokens: 16 })
+        await seedRun(usageAgent, session.id, { status: 'error', startedAt: ago(hour), model: 'fresh', totalTokens: 16 })
+        await seedRun(usageAgent, session.id, { status: 'running', startedAt: ago(hour), model: 'fresh', totalTokens: 32 })
     })
 
     async function modelsIn(range?: string): Promise<string[]> {
@@ -107,10 +108,10 @@ describe('GET /agents/:id/usage', () => {
         expect(await modelsIn('90d')).toEqual(['fresh', 'week'])
     })
 
-    it('sums the tokens of the finished runs only', async () => {
+    it('sums the tokens of the runs that ended, failed ones included, and leaves a running one out', async () => {
         const res = await app.request(`/agents/${usageAgent}/usage?range=24h`)
         const { buckets } = (await res.json()) as { buckets: { totalTokens: number; runCount: number }[] }
-        expect(buckets).toEqual([expect.objectContaining({ totalTokens: 1, runCount: 1 })])
+        expect(buckets).toEqual([expect.objectContaining({ totalTokens: 17, runCount: 2 })])
     })
 })
 

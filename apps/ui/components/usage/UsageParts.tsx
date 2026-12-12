@@ -109,7 +109,7 @@ export function CoverageNote({ totals }: { totals: Totals }) {
     )
 }
 
-// A run with no cost: still running, failed before its end, or on a model Rerun cannot price.
+// A run with no cost: still running, ended before it reached the model, or on a model Rerun cannot price.
 function RunCost({ row, className }: { row: UsageRow; className?: string }) {
     if (row.costMicros !== null || isUnpriced(row)) return <CostValue micros={row.costMicros} className={className} />
     return <span className={cn('text-muted-foreground', className)}>-</span>

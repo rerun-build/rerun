@@ -84,9 +84,10 @@ export function readableModelId(id: string): string {
     return words.join(' ').replace(/^(GPT|GLM) (?=\d)/, '$1-')
 }
 
-export const isUnpriced = (row: UsageRow) => row.status === 'done' && row.costMicros === null
-export const spendOf = (row: UsageRow) => row.costMicros ?? 0
 export const tokensOf = (row: UsageRow) => row.inputTokens + row.outputTokens
+// A run that failed or was stopped after calling the model has tokens, and no price the same way a done one does.
+export const isUnpriced = (row: UsageRow) => row.costMicros === null && (row.status === 'done' || (!row.running && tokensOf(row) > 0))
+export const spendOf = (row: UsageRow) => row.costMicros ?? 0
 
 export type Totals = { runs: number; input: number; cached: number; output: number; cost: number; unpriced: number; unattributed: number; running: number }
 

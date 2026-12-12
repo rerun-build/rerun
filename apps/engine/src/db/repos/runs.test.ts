@@ -7,6 +7,8 @@ process.env.RERUN_API_KEY = ''
 
 const { afterEach, describe, expect, it, vi } = await import('vitest')
 const { aggregateUsageByDay, bumpRunStep, cancelRun, failInterruptedRuns, failRun, finishRun, getRun, listRunsByAgent, setRunContext, startRun } = await import('./runs.js')
+const { insertRunStep } = await import('./telemetry.js')
+const { COMPACTION_FINISH_REASON } = await import('@rerun/contracts')
 
 afterEach(() => {
     vi.useRealTimers()
@@ -15,6 +17,30 @@ afterEach(() => {
 function at(iso: string) {
     vi.useFakeTimers({ toFake: ['Date'] })
     vi.setSystemTime(new Date(iso))
+}
+
+async function step(agentId: string, runId: string, stepNumber: number, usage: { inputTokens: number; outputTokens: number; cacheWriteTokens?: number }, costMicros: number | null = null, finishReason = 'tool-calls') {
+    await insertRunStep(agentId, {
+        id: `${runId}-step-${stepNumber}`,
+        runId,
+        agentId,
+        sessionId: 's',
+        stepNumber,
+        provider: 'p',
+        model: 'm',
+        finishReason,
+        inputTokens: usage.inputTokens,
+        outputTokens: usage.outputTokens,
+        cachedInputTokens: null,
+        reasoningTokens: null,
+        totalTokens: usage.inputTokens + usage.outputTokens,
+        cacheWriteTokens: usage.cacheWriteTokens ?? null,
+        costMicros,
+        toolCallCount: 1,
+        textLength: 0,
+        durationMs: 1,
+        createdAt: new Date().toISOString(),
+    })
 }
 
 describe('run lifecycle', () => {
@@ -95,6 +121,43 @@ describe('run lifecycle', () => {
         expect((await getRun('life', 'r-cancel'))?.finishedAt).not.toBeNull()
     })
 
+    it('leaves the usage of a run that never reached the model empty', async () => {
+        await startRun('life', 's1', 'r-no-step')
+
+        await failRun('life', 'r-no-step', 'Payment Required')
+
+        expect(await getRun('life', 'r-no-step')).toMatchObject({ inputTokens: null, outputTokens: null, totalTokens: null, cacheWriteTokens: null, costMicros: null })
+    })
+
+    it('keeps what the steps of a failed run already spent', async () => {
+        await startRun('life', 's1', 'r-fail-steps')
+        await step('life', 'r-fail-steps', 1, { inputTokens: 100, outputTokens: 10, cacheWriteTokens: 40 }, 5)
+        await step('life', 'r-fail-steps', 2, { inputTokens: 120, outputTokens: 12 }, 7)
+
+        await failRun('life', 'r-fail-steps', 'overloaded')
+
+        expect(await getRun('life', 'r-fail-steps')).toMatchObject({ status: 'error', inputTokens: 220, outputTokens: 22, totalTokens: 242, cachedInputTokens: null, cacheWriteTokens: 40, costMicros: 12 })
+    })
+
+    it('counts the cost of a compaction summary in a failed run, not its tokens, as a finished run does', async () => {
+        await startRun('life', 's1', 'r-fail-compacted')
+        await step('life', 'r-fail-compacted', 0, { inputTokens: 40_000, outputTokens: 2_000 }, 30, COMPACTION_FINISH_REASON)
+        await step('life', 'r-fail-compacted', 1, { inputTokens: 100, outputTokens: 10 }, 5)
+
+        await failRun('life', 'r-fail-compacted', 'overloaded')
+
+        expect(await getRun('life', 'r-fail-compacted')).toMatchObject({ inputTokens: 100, outputTokens: 10, totalTokens: 110, costMicros: 35 })
+    })
+
+    it('keeps what the steps of a stopped run already spent', async () => {
+        await startRun('life', 's1', 'r-cancel-steps')
+        await step('life', 'r-cancel-steps', 1, { inputTokens: 50, outputTokens: 5 })
+
+        await cancelRun('life', 'r-cancel-steps')
+
+        expect(await getRun('life', 'r-cancel-steps')).toMatchObject({ status: 'cancelled', inputTokens: 50, outputTokens: 5, totalTokens: 55, costMicros: null })
+    })
+
     it('returns undefined for an unknown run', async () => {
         expect(await getRun('life', 'ghost')).toBeUndefined()
     })
@@ -105,6 +168,7 @@ describe('failInterruptedRuns', () => {
         at('2026-09-01T10:00:00.000Z')
         await startRun('crash', 's1', 'stale-1')
         await setRunContext('crash', 'stale-1', { provider: 'p', model: 'm', triggerSource: 'trigger', triggerSlug: 'hook' })
+        await step('crash', 'stale-1', 1, { inputTokens: 30, outputTokens: 3 })
         await startRun('crash', 's2', 'stale-2')
         await startRun('crash', 's3', 'finished')
         await finishRun('crash', 'finished', null, 1)
@@ -115,7 +179,8 @@ describe('failInterruptedRuns', () => {
             { id: 'stale-1', sessionId: 's1', triggerSource: 'trigger', triggerSlug: 'hook', checkinJson: null, startedAt: '2026-09-01T10:00:00.000Z' },
             { id: 'stale-2', sessionId: 's2', triggerSource: null, triggerSlug: null, checkinJson: null, startedAt: '2026-09-01T10:00:00.000Z' },
         ])
-        expect(await getRun('crash', 'stale-1')).toMatchObject({ status: 'error', error: 'interrupted: engine restarted' })
+        expect(await getRun('crash', 'stale-1')).toMatchObject({ status: 'error', error: 'interrupted: engine restarted', inputTokens: 30, outputTokens: 3, totalTokens: 33 })
+        expect(await getRun('crash', 'stale-2')).toMatchObject({ status: 'error', inputTokens: null })
         expect(await getRun('crash', 'finished')).toMatchObject({ status: 'done', error: null })
     })
 
@@ -158,7 +223,7 @@ describe('aggregateUsageByDay', () => {
         await finishRun('usage', id, usage, 1, cost)
     }
 
-    it('sums done runs by day and model, oldest day first', async () => {
+    it('sums the runs that ended, failed ones included, by day and model, oldest day first', async () => {
         await done('d1-a', '2026-09-01T08:00:00.000Z', 'opus', { inputTokens: 1, outputTokens: 2, totalTokens: 3 }, 100)
         await done('d1-b', '2026-09-01T20:00:00.000Z', 'opus', { inputTokens: 10, outputTokens: 20, totalTokens: 30 }, null)
         await done('d1-c', '2026-09-01T21:00:00.000Z', 'haiku', { inputTokens: 5, outputTokens: 5, totalTokens: 10 }, 7)
@@ -166,8 +231,12 @@ describe('aggregateUsageByDay', () => {
         at('2026-09-01T09:00:00.000Z')
         await startRun('usage', 's', 'failed')
         await setRunContext('usage', 'failed', { provider: 'p', model: 'opus', triggerSource: 'chat', triggerSlug: null })
+        await step('usage', 'failed', 1, { inputTokens: 100, outputTokens: 1 }, 3)
+        await step('usage', 'failed', 2, { inputTokens: 200, outputTokens: 2 }, 4)
         await failRun('usage', 'failed', 'x')
         await startRun('usage', 's', 'running')
+        await setRunContext('usage', 'running', { provider: 'p', model: 'opus', triggerSource: 'chat', triggerSlug: null })
+        await step('usage', 'running', 1, { inputTokens: 1000, outputTokens: 1000 })
 
         const buckets = await aggregateUsageByDay('usage', null)
 
@@ -177,13 +246,13 @@ describe('aggregateUsageByDay', () => {
         expect(byKey['2026-09-01|opus']).toEqual({
             day: '2026-09-01',
             model: 'opus',
-            inputTokens: 11,
-            outputTokens: 22,
+            inputTokens: 311,
+            outputTokens: 25,
             cachedInputTokens: 0,
             reasoningTokens: 0,
-            totalTokens: 33,
-            costMicros: 100,
-            runCount: 2,
+            totalTokens: 336,
+            costMicros: 107,
+            runCount: 3,
         })
         expect(byKey['2026-09-01|haiku']).toMatchObject({ totalTokens: 10, costMicros: 7, runCount: 1 })
         expect(byKey['2026-09-02|opus']).toMatchObject({ totalTokens: 4, runCount: 1 })

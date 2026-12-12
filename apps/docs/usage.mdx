@@ -23,7 +23,7 @@ The filters in effect show as chips under the bar, each with its own way out, an
 - **Runs**, compared with the period of the same length just before, then the **input** and **output** tokens, with the input tokens read from the prompt cache under them, and the runs **Not priced** and **Not recorded** (see below).
 - **The chart**, in **Spend** or **Tokens**, by hour, day or week (picked from the length of the period, or by hand). Its headers give the total and its change against the previous period, the average, and the busiest bar. Hover a bar to read it, with the same slot of the previous period and the coworker, person or model that weighs most in it.
 - **Three rankings**: by coworker, by who started the run, and by model.
-- **Every run**, newest first, searchable, sorted by when, input, cached, output or cost. **Cached** is the part of the input the provider read from its prompt cache. A run still going shows **Running**.
+- **Every run**, newest first, searchable, sorted by when, input, cached, output or cost. **Cached** is the part of the input the provider read from its prompt cache. A run still going shows **Running**. A run that failed or was stopped counts the tokens and the cost of the model calls it made before it ended. On a Claude or ChatGPT subscription, a run stopped or failed in the middle of its turn counts nothing: the subscription only reports what a turn used once the turn is over.
 
 The dialog refreshes every 15 seconds while it is open.
 

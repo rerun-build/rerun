@@ -71,6 +71,15 @@ describe('filters', () => {
         expect(matches(row({ costMicros: null }), { ...EMPTY_FILTER_VALUES, pricing: ['unpriced'] })).toBe(true)
     })
 
+    it('counts a failed run that reached the model as unpriced, and leaves one that never did out', () => {
+        const failed = row({ status: 'error', costMicros: null })
+        const neverCalled = row({ status: 'cancelled', costMicros: null, inputTokens: 0, outputTokens: 0 })
+        expect(matches(failed, { ...EMPTY_FILTER_VALUES, pricing: ['unpriced'] })).toBe(true)
+        expect(matches(neverCalled, { ...EMPTY_FILTER_VALUES, pricing: ['unpriced'] })).toBe(false)
+        expect(matches(neverCalled, { ...EMPTY_FILTER_VALUES, pricing: ['priced'] })).toBe(false)
+        expect(totalsOf([failed, neverCalled])).toMatchObject({ runs: 2, input: 1000, unpriced: 1 })
+    })
+
     it('combines the dimensions', () => {
         const values = { ...EMPTY_FILTER_VALUES, coworkers: ['nova'], starters: ['person:u1'] }
         expect(matches(row(), values)).toBe(true)
