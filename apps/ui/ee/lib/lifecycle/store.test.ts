@@ -51,6 +51,27 @@ describe('loadSentIndex', () => {
 
         expect(index.byUser.get('user-1')).toHaveLength(1500)
     })
+
+    it('reads the sends of more people than one request can list, each in its order', async () => {
+        const userIds = Array.from({ length: 250 }, (_, i) => `user-${i}`)
+        const sends = userIds.flatMap(userId => [row({ user_id: userId, sequence_key: 'trial_ending_3d', sent_at: '2026-09-20T10:00:00.000Z' }), row({ user_id: userId, sequence_key: 'trial_started', sent_at: '2026-09-15T10:00:00.000Z' })])
+        const db = fakeSupabase((_table, calls) => {
+            const list = calls.find(call => call.method === 'in')?.args[1] as string[]
+            if (list.length > 100) return { data: null, error: { message: 'TypeError: fetch failed', details: 'Headers Overflow Error' } }
+            return { data: filteredOn(calls, 'user_id') ? sends.filter(send => list.includes(send.user_id)) : [] }
+        })
+
+        const index = await loadSentIndex(db.client, userIds, [1])
+
+        expect(index.byUser.size).toBe(250)
+        expect(index.byUser.get('user-249')?.map(send => send.sequenceKey)).toEqual(['trial_ending_3d', 'trial_started'])
+    })
+
+    it('fails when the history cannot be read, rather than reading it as empty', async () => {
+        const db = fakeSupabase(() => ({ data: null, error: { message: 'TypeError: fetch failed' } }))
+
+        await expect(loadSentIndex(db.client, ['user-1'], [1])).rejects.toThrow(/lifecycle_emails/)
+    })
 })
 
 describe('sendsFor', () => {

@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
-import { selectAll } from '@/supabase/supabase-helpers'
+import { errorMessage } from '@rerun/contracts'
+import { selectAll, selectInBatches } from '@/supabase/supabase-helpers'
 import { toJson } from '@rerun/db/json'
 import type { LifecycleCandidate, LifecycleSend } from './decide'
 import type { LifecycleSequenceKey } from './sequences'
@@ -18,6 +19,14 @@ export type SentIndex = {
     byWorkspace: Map<number, LifecycleSend[]>
 }
 
+// A read of the sweep that fails stops the tick. Read as empty, it once made the sweep find nobody for
+// two weeks while every run reported success (RER-1068), and a history read as empty offers again
+// what was already sent.
+export function rowsOrThrow<Row>(table: string, { data, error }: { data: Row[] | null; error: unknown }): Row[] {
+    if (error) throw new Error(`lifecycle: reading ${table} failed: ${errorMessage(error, JSON.stringify(error))}`)
+    return data ?? []
+}
+
 function toSend(row: { user_id: string; agent_id: string | null; sequence_key: string; sent_at: string }): LifecycleSend {
     return { sequenceKey: row.sequence_key as LifecycleSequenceKey, agentId: row.agent_id, sentAt: new Date(row.sent_at), recipientId: row.user_id }
 }
@@ -32,16 +41,16 @@ export async function loadSentIndex(supabase: SupabaseClient<Database>, userIds:
     if (userIds.length === 0) return index
 
     const [byUser, byWorkspace] = await Promise.all([
-        selectAll(supabase, 'lifecycle_emails', SENT_COLUMNS, { user_id: userIds }, { column: 'sent_at', ascending: false }),
-        workspaceIds.length ? selectAll(supabase, 'lifecycle_emails', SENT_COLUMNS, { workspace_id: workspaceIds }, { column: 'sent_at', ascending: false }) : Promise.resolve({ data: [], error: null }),
+        selectInBatches(userIds, batch => selectAll(supabase, 'lifecycle_emails', SENT_COLUMNS, { user_id: batch }, { column: 'sent_at', ascending: false })),
+        selectInBatches(workspaceIds, batch => selectAll(supabase, 'lifecycle_emails', SENT_COLUMNS, { workspace_id: batch }, { column: 'sent_at', ascending: false })),
     ])
 
-    for (const row of byUser.data ?? []) {
+    for (const row of rowsOrThrow('lifecycle_emails', byUser)) {
         const list = index.byUser.get(row.user_id) ?? []
         list.push(toSend(row))
         index.byUser.set(row.user_id, list)
     }
-    for (const row of byWorkspace.data ?? []) {
+    for (const row of rowsOrThrow('lifecycle_emails', byWorkspace)) {
         const list = index.byWorkspace.get(row.workspace_id) ?? []
         list.push(toSend(row))
         index.byWorkspace.set(row.workspace_id, list)

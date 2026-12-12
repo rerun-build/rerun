@@ -262,6 +262,15 @@ export const IDS_PER_REQUEST = 100
 
 export const inBatches = <T>(items: T[], size: number = IDS_PER_REQUEST): T[][] => Array.from({ length: Math.ceil(items.length / size) }, (_, index) => items.slice(index * size, (index + 1) * size))
 
+// A read filtered on a list of ids that can grow without bound, made one batch at a time. The rows of
+// one id all come back from the same batch, in the order that batch read them.
+export async function selectInBatches<Id, Row>(ids: readonly Id[], read: (batch: Id[]) => PromiseLike<{ data: Row[] | null; error: unknown }>): Promise<{ data: Row[]; error: null } | { data: null; error: unknown }> {
+    const results = await Promise.all(inBatches([...new Set(ids)]).map(batch => read(batch)))
+    const failed = results.find(result => result.error)
+    if (failed) return { data: null, error: failed.error }
+    return { data: results.flatMap(result => result.data ?? []), error: null }
+}
+
 // `*` by default: a head count selects nothing, and a table without an `id` column (workspace_members,
 // services, ...) answers an error on `id` that every caller would read as a count of zero.
 export async function selectCount<T extends TableName>(supabase: SupabaseClient<Database>, table: T, filters: Filters<T>, column: string = '*') {

@@ -59,8 +59,19 @@ function page(rows: Row[], calls: readonly SupabaseCall[]): Row[] {
     return rows.slice(from, Math.min(to + 1, from + MAX_ROWS))
 }
 
-function database(tables: Tables) {
+// What production answers past ~400 UUIDs in one `in` list: PostgREST echoes the URL in a response
+// header, and Node's fetch refuses a response whose headers pass 16 KiB.
+const HEADERS_OVERFLOW = { message: 'TypeError: fetch failed', details: 'Headers Overflow Error' }
+
+function longestInList(calls: readonly SupabaseCall[]): number {
+    return Math.max(0, ...calls.filter(call => call.method === 'in').map(call => (call.args[1] as unknown[]).length))
+}
+
+const isHeadCount = (calls: readonly SupabaseCall[]) => calls.some(call => call.method === 'select' && (call.args[1] as { head?: boolean } | undefined)?.head === true)
+
+function database(tables: Tables, { maxInValues = Infinity, fails = () => false }: { maxInValues?: number; fails?: (table: string, calls: readonly SupabaseCall[]) => boolean } = {}) {
     return fakeSupabase((table, calls) => {
+        if (longestInList(calls) > maxInValues || fails(table, calls)) return { data: null, error: HEADERS_OVERFLOW }
         const rows = (tables[table as keyof Tables] ?? []).filter(row => matches(row, calls))
         return { data: page(ordered(rows, calls), calls), count: rows.length }
     })
@@ -315,5 +326,69 @@ describe('loadLifecycleContext', () => {
 
         expect(snapshots.find(snapshot => snapshot.userId === 'busy-owner')?.successfulRuns).toBe(1200)
         expect(snapshots.find(snapshot => snapshot.userId === 'quiet-owner')?.firstSuccessfulRunAt).toEqual(new Date(at(-3 * DAY)))
+    })
+
+    it('reaches every candidate when there are more than one request can list', async () => {
+        const trial = (id: number, endsAt: string) => workspace(id, { trial_ends_at: endsAt, subscription_status: 'trialing', first_paid_at: null })
+        const ids = Array.from({ length: 300 }, (_, i) => 1000 + i)
+        const db = database(
+            {
+                workspaces: ids.map((id, i) => trial(id, at(i % 2 === 0 ? 12 * HOUR : -HOUR))),
+                workspace_members: ids.map(id => member(id, `founder-${id}`, '2026-02-01T00:00:00.000Z')),
+                users: ids.map(id => user(`founder-${id}`, id)),
+            },
+            { maxInValues: 100 },
+        )
+
+        const { snapshots } = await loadLifecycleContext(db.client, NOW)
+
+        expect(snapshots).toHaveLength(300)
+        expect(Math.max(...db.chains.map(longestInList))).toBeLessThanOrEqual(100)
+    })
+
+    it('fails the sweep when a read fails, rather than finding nobody', async () => {
+        const db = fakeSupabase((table, calls) => {
+            if (table === 'users' && calls.some(call => call.method === 'in')) return { data: null, error: HEADERS_OVERFLOW }
+            if (table === 'workspaces') return { data: [workspace(1, { trial_ends_at: at(12 * HOUR), subscription_status: 'trialing', first_paid_at: null })] }
+            if (table === 'workspace_members') return { data: [member(1, 'founder', '2026-02-01T00:00:00.000Z')] }
+            return { data: [] }
+        })
+
+        await expect(loadLifecycleContext(db.client, NOW)).rejects.toThrow(/users/)
+    })
+
+    it('reads the runs of more idle agents than one request can list', async () => {
+        const agents = Array.from({ length: 150 }, (_, i) => ({ id: `agent-${String(i).padStart(3, '0')}`, workspace_id: 1, kind: 'coworker', name: `Agent ${i}`, created_at: at(-30 * HOUR), disabled_at: null }))
+        const db = database(
+            {
+                agents,
+                notifications: [{ id: 'n-1', agent_id: 'agent-149', workspace_id: 1, event: 'agent.schedule.completed', kind: 'done', source: 'schedule', created_at: at(-HOUR) }],
+                workspace_members: [member(1, 'owner', '2026-02-01T00:00:00.000Z')],
+                users: [user('owner', 1)],
+                workspaces: [workspace(1)],
+            },
+            { maxInValues: 100 },
+        )
+
+        const { snapshots } = await loadLifecycleContext(db.client, NOW)
+
+        expect(snapshots[0].idleAgents).toHaveLength(149)
+        expect(snapshots[0].idleAgents.map(agent => agent.id)).not.toContain('agent-149')
+        expect(Math.max(...db.chains.map(longestInList))).toBeLessThanOrEqual(100)
+    })
+
+    it('fails the sweep when it cannot tell whether a habit agent was ever scheduled', async () => {
+        const manualRun = (id: string) => ({ id, agent_id: 'habit', workspace_id: 1, event: 'agent.message.completed', kind: 'done', source: null, created_at: at(-2 * DAY) })
+        const db = database(
+            {
+                notifications: [manualRun('n-1'), manualRun('n-2')],
+                workspace_members: [member(1, 'owner', '2026-02-01T00:00:00.000Z')],
+                users: [user('owner', 1)],
+                workspaces: [workspace(1)],
+            },
+            { fails: (table, calls) => table === 'notifications' && isHeadCount(calls) },
+        )
+
+        await expect(loadLifecycleContext(db.client, NOW)).rejects.toThrow(/notifications/)
     })
 })

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import { fakeSupabase, tableResolver, type SupabaseCall } from '@/test/supabase-fake'
 
-import { selectAll, selectCount, selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins, selectSingle } from './supabase-helpers'
+import { selectAll, selectCount, selectInBatches, selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins, selectSingle } from './supabase-helpers'
 
 const ordersOf = (calls: readonly SupabaseCall[]) => calls.filter(call => call.method === 'order').map(call => call.args)
 
@@ -162,6 +162,44 @@ describe('selectAll', () => {
         const db = fakeSupabase(() => pages.shift())
 
         await expect(selectAll(db.client, 'agents', ['id'] as const, {})).resolves.toEqual({ data: null, error: failure })
+    })
+})
+
+describe('selectInBatches', () => {
+    const ids = Array.from({ length: 250 }, (_, index) => `id-${index}`)
+    const listOf = (calls: readonly SupabaseCall[]) => calls.find(call => call.method === 'in')?.args[1] as string[]
+
+    it('reads a long list of ids a hundred at a time and joins the rows', async () => {
+        const db = fakeSupabase((_table, calls) => ({ data: listOf(calls).map(id => ({ id })) }))
+
+        const { data, error } = await selectInBatches(ids, batch => selectAll(db.client, 'agents', ['id'] as const, { id: batch }))
+
+        expect(error).toBeNull()
+        expect(data?.map(row => row.id)).toEqual(ids)
+        expect(db.chains.map(chain => listOf(chain).length)).toEqual([100, 100, 50])
+    })
+
+    it('answers the error of any batch rather than the rows of the others', async () => {
+        const failure = { message: 'fetch failed' }
+        const db = fakeSupabase((_table, calls) => (listOf(calls).includes('id-150') ? { error: failure } : { data: [] }))
+
+        await expect(selectInBatches(ids, batch => selectAll(db.client, 'agents', ['id'] as const, { id: batch }))).resolves.toEqual({ data: null, error: failure })
+    })
+
+    it('reads an id listed twice once, even when its copies fall in two batches', async () => {
+        const db = fakeSupabase((_table, calls) => ({ data: listOf(calls).map(id => ({ id })) }))
+
+        const { data } = await selectInBatches([...ids.slice(0, 150), 'id-0'], batch => selectAll(db.client, 'agents', ['id'] as const, { id: batch }))
+
+        expect(data?.map(row => row.id)).toEqual(ids.slice(0, 150))
+        expect(db.chains.map(chain => listOf(chain).length)).toEqual([100, 50])
+    })
+
+    it('reads nothing for no ids', async () => {
+        const db = fakeSupabase()
+
+        await expect(selectInBatches([], batch => selectAll(db.client, 'agents', ['id'] as const, { id: batch }))).resolves.toEqual({ data: [], error: null })
+        expect(db.chains).toEqual([])
     })
 })
 
