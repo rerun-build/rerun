@@ -331,13 +331,24 @@ export const createBoardDataSlice: BoardSlice<BoardDataSlice> = (set, get) => ({
 
     // Missed realtime events cannot be replayed, so a resync takes the live set as the database has
     // it rather than patching memory: a session opened while the socket was down has to be able to
-    // enter, and one that went idle has to leave.
+    // enter, and one that went idle has to leave. What moved while the read was in flight (the idle row
+    // of a run that just ended, a local write) is newer than the read: written over, it kept a finished
+    // conversation working until a reload (RER-1071).
     reconcileSessions: async () => {
         const agentIds = get().agents.map(a => a.id)
         if (agentIds.length === 0) return
-        const sessions = await fetchLiveSessions(boardDb, agentIds)
-        if (!sessions) return
+        const before = new Map(get().sessions.map(s => [s.id, s]))
+        const read = await fetchLiveSessions(boardDb, agentIds)
+        if (!read) return
         set(state => {
+            const movedDuringRead = (session: SessionEntry) => {
+                const known = before.get(session.id)
+                return !known || !sameSession(known, session)
+            }
+            const kept = state.sessions.filter(movedDuringRead)
+            const keptIds = new Set(kept.map(s => s.id))
+            const liveIds = new Set(state.sessions.map(s => s.id))
+            const sessions = [...kept, ...read.filter(s => !keptIds.has(s.id) && (liveIds.has(s.id) || !before.has(s.id)))]
             const agents = state.agents.map(a => {
                 const status = computeAgentStatus(sessions.filter(s => s.agentId === a.id), state.agentOnlineMap[a.id] ?? true, state.agentEngineBusyMap[a.id] ?? false)
                 return status === a.status ? a : { ...a, status }
