@@ -1,7 +1,7 @@
 import { DEFAULT_LOCALE } from '@rerun/i18n'
 import { formatDate, formatNumber } from '@rerun/i18n/format'
 
-import { humanizeTableName } from '@/lib/data/table-name'
+import { humanizeTableName } from '@rerun/contracts'
 import type { EngineDbColumn } from '@/lib/engine/types'
 
 export type ColumnKind = 'title' | 'code' | 'text' | 'longtext' | 'number' | 'currency' | 'cents' | 'percent' | 'rating' | 'date' | 'status' | 'tags' | 'email' | 'url' | 'boolean' | 'person' | 'json'

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { humanizeTableName } from './table-name'
+import { humanizeTableName } from './table-name.js'
 
 describe('humanizeTableName', () => {
     it('turns a code-style name into words', () => {
