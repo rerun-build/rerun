@@ -97,7 +97,7 @@
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | grok | openai | google | openrouter | opencode | custom: instead of connectionId, only while the workspace has one connection of that provider."
+                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [
@@ -296,7 +296,7 @@
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | grok | openai | google | openrouter | opencode | custom: instead of connectionId, only while the workspace has one connection of that provider."
+                        "description": "rerun | anthropic | claude | codex | openai | google | openrouter | opencode | custom | grok: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [
@@ -1256,7 +1256,7 @@
         },
         {
             "name": "list_tables",
-            "description": "Structure of the coworker private database: every table with its columns, SQLite types, primary keys and not-null flags. Each coworker has exactly one private database, persistent across runs. It is its own, not a lock: any coworker with a shell on the workspace machine can read its file. The workspace has a separate database every one of its coworkers shares: see list_space_tables.",
+            "description": "Structure of the coworker private database: every table with its columns, SQLite types, primary keys and not-null flags. Each coworker has exactly one private database, persistent across runs. It is its own, not a lock: any coworker with a shell on the workspace machine can read its file. The workspace has a separate database every one of its coworkers shares: your shared_db_ tools reach it.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -2394,15 +2394,6 @@
                 "rename_box",
                 "delete_box",
                 "list_spaces"
-            ]
-        },
-        {
-            "name": "templates",
-            "description": "The library of ready-made coworkers: find a template, install one in a Box, or install a coworker from a share link the user gives.",
-            "tools": [
-                "list_templates",
-                "install_template",
-                "install_shared_agent"
             ]
         }
     ]

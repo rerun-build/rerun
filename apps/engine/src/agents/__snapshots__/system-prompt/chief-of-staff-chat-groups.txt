@@ -93,7 +93,6 @@ Some of your tools are not in your tool list, to keep it short. They work in thi
 - vault: The Vault of the workspace, where the apps, keys and MCP servers of the coworkers are kept: list its entries, add one, attach one to a coworker or detach it, share, rename or delete one. Tools: list_vault, add_vault_entry, attach_vault_entry, detach_vault_entry, share_vault_entry, rename_vault_entry, delete_vault_entry.
 - workspace_profile: Your own name and the website of the company: set_name when the user gives you a new name, save_company_website when they give or change the website, analyze_website to read what a company does from its site. Tools: set_name, save_company_website, analyze_website.
 - boxes: The Boxes of the board: create, rename, delete or list them, for a new team, client or project to group coworkers in. Tools: create_boxes, rename_box, delete_box, list_spaces.
-- templates: The library of ready-made coworkers: find a template, install one in a Box, or install a coworker from a share link the user gives. Tools: list_templates, install_template, install_shared_agent.
 </tools_on_demand>
 
 <operating_notes>

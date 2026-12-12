@@ -1,4 +1,4 @@
-import { REASONING_EFFORTS } from '@rerun/contracts'
+import { REASONING_EFFORTS, providerSchema } from '@rerun/contracts'
 
 import type { ForemanToolDef } from './tool-defs'
 
@@ -14,7 +14,7 @@ const EXPLICITLY_ASKED_SELF = 'Only when the user explicitly asks to switch allo
 
 const MODEL_PIN_FIELDS: Record<string, string> = {
     connectionId: 'The AI connection to run on, by its id from list_ai_connections.',
-    provider: 'rerun | anthropic | claude | codex | grok | openai | google | openrouter | opencode | custom: instead of connectionId, only while the workspace has one connection of that provider.',
+    provider: `${providerSchema.options.join(' | ')}: instead of connectionId, only while the workspace has one connection of that provider.`,
     model: 'A model the connection serves, as list_ai_connections spells it. Left out at creation, or null, it follows the workspace default.',
     effort: `How long it thinks: ${REASONING_EFFORTS.join(' | ')}, among the ones the model takes; null for the provider default. Report runsOn.effort.`,
 }

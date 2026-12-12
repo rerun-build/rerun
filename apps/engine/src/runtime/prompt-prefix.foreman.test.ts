@@ -22,14 +22,9 @@ const { createSession } = await import('../db/repos/sessions.js')
 const { migrate } = await import('../db/migrate.js')
 const { writeMemory } = await import('../memory/store.js')
 const { runAgent } = await import('./loop.js')
+const { withoutCacheMarkers } = await import('./__fixtures__/cache-markers.js')
 
 const brief = foremanBriefSchema.parse(JSON.parse(readFileSync(resolve(import.meta.dirname, '__fixtures__/foreman-brief.web-vault.json'), 'utf8')))
-
-function withoutCacheMarkers(value: unknown): unknown {
-    if (Array.isArray(value)) return value.map(withoutCacheMarkers)
-    if (!value || typeof value !== 'object') return value
-    return Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'providerOptions').map(([key, inner]) => [key, withoutCacheMarkers(inner)]))
-}
 
 // The hub sends the brief again with every message: as long as the person stays on one surface, the
 // Chief of Staff's prompt and tool list must come out the same, or every turn writes the cache again.

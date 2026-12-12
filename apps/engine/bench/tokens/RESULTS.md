@@ -136,6 +136,66 @@ each), then two questions, on the Codex subscription (`gpt-5.6-terra`), before a
 - `longer` never reached the 204K Codex is summarised at (its pages go back as pointers), which is why
   this step was left out of the stack of 07/12.
 
+## The Chief of Staff (RER-1061, 12/12/2026)
+
+A Chief of Staff on a Claude subscription read 62K tokens for a "Bonjour" and 451K for a task in Notion: every
+call carried 109 tools (108K characters of schemas) and a 48K-character prompt. Measured with `foreman.ts` on
+the 17 scenarios of `scenarios.foreman.ts`, from the base (`cos-base`) to the last step of the stack (the
+groups on demand), the same day: Sonnet 5.5 on the Claude CLI 5 runs a side, Haiku 5.5 on OpenRouter 3. Input
+tokens of the whole conversation, every model call added, cache reads included.
+
+| scenario | provider | before tokens (n) | after tokens (n) | change | calls b→a | tools b→a | checks b→a | held misses |
+|---|---|---|---|---|---|---|---|---|
+| cos-board-mcp | claude | 115,532 (5) | 85,543 (5) | -26.0 % beyond noise | 1.0 → 1.0 | 1.8 → 1.0 | 5/10 → 10/10 | 0 |
+| cos-board-mcp | openrouter | 115,003 (3) | 85,234 (3) | -25.9 % beyond noise | 2.0 → 2.0 | 2.0 → 1.0 | 3/6 → 6/6 | 0 |
+| cos-board-web | claude | 116,230 (5) | 91,372 (5) | -21.4 % beyond noise | 1.0 → 1.0 | 1.2 → 1.0 | 5/5 → 5/5 | 0 |
+| cos-board-web | openrouter | 115,769 (3) | 91,158 (3) | -21.3 % beyond noise | 2.0 → 2.0 | 2.0 → 1.7 | 3/3 → 3/3 | 0 |
+| cos-boxes | claude | 256,593 (5) | 240,304 (5) | -6.3 %  | 1.0 → 1.0 | 3.6 → 4.2 | 10/10 → 10/10 | 0 |
+| cos-boxes | openrouter | 212,704 (3) | 266,735 (3) | +25.4 %  | 3.7 → 5.7 | 3.3 → 4.7 | 6/6 → 6/6 | 1 |
+| cos-create | claude | 225,437 (5) | 178,265 (5) | -20.9 %  | 1.0 → 1.0 | 3.2 → 3.2 | 5/5 → 5/5 | 0 |
+| cos-create | openrouter | 547,257 (3) | 767,661 (3) | +40.3 %  | 9.0 → 15.3 | 13.7 → 19.7 | 3/3 → 3/3 | 0 |
+| cos-delegate | claude | 222,793 (5) | 156,801 (5) | -29.6 %  | 1.0 → 1.0 | 3.8 → 3.4 | 10/10 → 10/10 | 0 |
+| cos-delegate | openrouter | 175,468 (3) | 138,586 (3) | -21.0 % beyond noise | 3.7 → 3.7 | 3.0 → 3.0 | 6/6 → 6/6 | 0 |
+| cos-hello | claude | 58,030 (5) | 45,611 (5) | -21.4 % beyond noise | 1.0 → 1.0 | 0.0 → 0.0 | 10/10 → 10/10 | 0 |
+| cos-hello | openrouter | 58,118 (3) | 45,812 (3) | -21.2 % beyond noise | 1.3 → 1.3 | 0.0 → 0.0 | 6/6 → 6/6 | 0 |
+| cos-invite | claude | 116,197 (5) | 137,919 (5) | +18.7 %  | 1.0 → 1.0 | 1.0 → 2.0 | 5/5 → 5/5 | 0 |
+| cos-invite | openrouter | 116,316 (3) | 137,461 (3) | +18.2 %  | 2.7 → 3.0 | 1.0 → 2.0 | 3/3 → 3/3 | 0 |
+| cos-model | claude | 174,922 (5) | 196,137 (5) | +12.1 %  | 1.0 → 1.0 | 3.0 → 4.2 | 10/10 → 10/10 | 0 |
+| cos-model | openrouter | 212,793 (3) | 168,612 (3) | -20.8 %  | 3.7 → 3.7 | 3.0 → 3.7 | 6/6 → 6/6 | 0 |
+| cos-notion | claude | 480,193 (5) | 390,858 (5) | -18.6 % beyond noise | 2.0 → 2.0 | 6.0 → 6.2 | 15/15 → 15/15 | 0 |
+| cos-notion | openrouter | 373,324 (3) | 321,529 (3) | -13.9 % beyond noise | 7.3 → 8.0 | 4.0 → 4.0 | 9/9 → 9/9 | 0 |
+| cos-profile | claude | 116,604 (5) | 92,884 (5) | -20.3 % beyond noise | 1.0 → 1.0 | 3.0 → 3.0 | 5/5 → 5/5 | 0 |
+| cos-profile | openrouter | 115,988 (3) | 92,486 (3) | -20.3 % beyond noise | 2.0 → 2.0 | 2.3 → 2.3 | 3/3 → 3/3 | 0 |
+| cos-recall | claude | 116,203 (5) | 91,370 (5) | -21.4 % beyond noise | 2.0 → 2.0 | 0.0 → 0.0 | 10/10 → 10/10 | 0 |
+| cos-recall | openrouter | 136,372 (3) | 92,250 (3) | -32.4 % beyond noise | 3.7 → 3.3 | 0.3 → 0.0 | 6/6 → 6/6 | 0 |
+| cos-schedule | claude | 226,137 (5) | 188,854 (5) | -16.5 %  | 1.0 → 1.0 | 2.8 → 3.0 | 10/10 → 10/10 | 0 |
+| cos-schedule | openrouter | 340,884 (3) | 157,052 (3) | -53.9 % beyond noise | 5.7 → 3.3 | 5.7 → 3.0 | 6/6 → 6/6 | 0 |
+| cos-secret | claude | 116,712 (5) | 91,872 (5) | -21.3 % beyond noise | 1.0 → 1.0 | 1.0 → 1.0 | 5/5 → 5/5 | 0 |
+| cos-secret | openrouter | 116,163 (3) | 91,556 (3) | -21.2 % beyond noise | 2.0 → 2.0 | 1.0 → 1.0 | 3/3 → 3/3 | 0 |
+| cos-shared-db | claude | 233,734 (5) | 243,926 (5) | +4.4 %  | 1.0 → 1.0 | 3.0 → 5.2 | 15/15 → 15/15 | 0 |
+| cos-shared-db | openrouter | 409,294 (3) | 342,217 (3) | -16.4 %  | 7.0 → 7.3 | 7.3 → 6.7 | 8/9 → 9/9 | 0 |
+| cos-skill | claude | 188,079 (5) | 185,440 (5) | -1.4 %  | 1.0 → 1.0 | 2.4 → 3.0 | 10/10 → 10/10 | 0 |
+| cos-skill | openrouter | 213,814 (3) | 186,085 (3) | -13.0 %  | 4.0 → 4.7 | 3.0 → 3.3 | 6/6 → 6/6 | 0 |
+| cos-template | claude | 233,218 (5) | 231,334 (5) | -0.8 % beyond noise | 1.0 → 1.0 | 3.0 → 4.0 | 10/10 → 10/10 | 0 |
+| cos-template | openrouter | 252,985 (3) | 230,472 (3) | -8.9 % beyond noise | 5.3 → 5.3 | 3.7 → 4.0 | 6/6 → 6/6 | 2 |
+| cos-update | claude | 222,817 (5) | 233,370 (5) | +4.7 %  | 1.0 → 1.0 | 3.8 → 4.6 | 10/10 → 10/10 | 0 |
+| cos-update | openrouter | 174,673 (3) | 169,138 (3) | -3.2 %  | 3.0 → 3.7 | 3.0 → 4.0 | 6/6 → 6/6 | 0 |
+| **all** | claude | 3,219,432 | 2,881,862 | -10.5 % | | | | |
+| **all** | openrouter | 3,686,925 | 3,384,044 | -8.2 % | | | | |
+
+- The floor of every call drops 21 % on both providers, beyond the noise (`cos-hello`, `cos-recall`,
+  `cos-secret`, `cos-profile`, the board scenarios); the customer's case, `cos-notion`, 18.6 % on Sonnet.
+- A scenario built on a family now reached on demand (`cos-invite`, `cos-model` on Sonnet) pays one search
+  more: those families are each under 5 % of the runs sampled in production (980 runs of 30 boxes).
+- `cos-create` on Haiku wanders: from 3 to 22 model calls a run whatever the step (8 runs a side measured on
+  4b), the model going on to connect apps and schedule; its mean moves with that.
+- Checks: every scenario passes, where `cos-board-mcp` failed half its checks at the base (gestures sent where
+  no browser draws them) and `cos-shared-db` once on Haiku (the hub's twin of the shared database).
+- Floor budget (`src/runtime/__fixtures__/floor-budget.foreman.json`): 109 → 82 tools, 108,398 → 73,660
+  characters of schemas; the prompt 48,380 → 49,925 (the groups on demand are named in it).
+- Codex: its subscription hit its usage limit during the day; its runs are in the pull requests once it reset.
+- OpenRouter spend of the whole measurement: about 2 $.
+
 ## Tried, not kept
 
 - Five-minute cache on the Claude CLI (`CLAUDE_CODE_PROMPT_CACHE_TTL=5m` for the runs nobody waits
@@ -145,3 +205,7 @@ each), then two questions, on the Codex subscription (`gpt-5.6-terra`), before a
 - Fewer curator calls: the curator is 3 to 7 % of the cost of a session (research, ops, skill on
   Haiku), under the 10 % a step must save. What it cost besides, a memory written rewriting the whole
   conversation in the cache, went away with p5.
+- A shorter prompt for the Chief of Staff (RER-1061, the last step of its plan): what its own prompt still
+  carries that few runs need is about 2.6K characters, 2 % of the floor, and its longest rules (the Vault,
+  images) are pinned by tests born of customer cases the plan asked to replay first. The rest is in the
+  engine's sections every coworker shares: a step of its own, measured on the coworker bench.

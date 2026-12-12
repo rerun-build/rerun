@@ -1,12 +1,12 @@
 {
-    "systemChars": 50205,
-    "toolsChars": 71896,
+    "systemChars": 49925,
+    "toolsChars": 73660,
     "sections": {
         "identity": 17125,
         "vocabulary": 229,
         "environment": 950,
         "your_workspace": 577,
-        "tools_on_demand": 6049,
+        "tools_on_demand": 5841,
         "operating_notes": 2341,
         "untrusted_content": 895,
         "service_catalog": 2561,
@@ -18,7 +18,7 @@
         "verbosity": 462,
         "shared_conversation": 406,
         "skills": 3258,
-        "company_brain": 1995,
+        "company_brain": 1923,
         "database": 1653,
         "shared_database": 335,
         "current_time": 647,
@@ -35,12 +35,15 @@
         "get_run": 637,
         "cancel_run": 638,
         "send_message": 786,
-        "list_tables": 603,
+        "list_tables": 612,
         "coworker_db_query": 710,
         "coworker_db_execute": 1073,
         "search_docs": 851,
         "list_pending_cards": 652,
         "answer_card": 1611,
+        "list_templates": 724,
+        "install_template": 545,
+        "install_shared_agent": 556,
         "start_agent_setup": 990,
         "list_brain_skills": 442,
         "share_skill_to_brain": 1023,
@@ -102,7 +105,7 @@
         "tool_result_read": 506,
         "conversation_search": 654,
         "conversation_read": 517,
-        "tool_search": 1226,
-        "tool_call": 2182
+        "tool_search": 1215,
+        "tool_call": 2123
     }
 }
