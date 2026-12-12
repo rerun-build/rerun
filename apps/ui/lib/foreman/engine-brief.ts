@@ -46,7 +46,16 @@ function onBelt(def: ForemanToolDef): ForemanToolDef {
     return { ...def, name: BELT_NAMES[def.name] ?? def.name, description: def.description.replace(RENAMED_MENTION, name => BELT_NAMES[name]) }
 }
 
-const HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_MCP_TOOL_NAMES.map(accountToolDef), lookToolDef(accountToolDef('update_agent')), ...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_DOCS_TOOL_DEFS, ...FOREMAN_SELF_TOOL_DEFS, ...FOREMAN_INBOX_TOOL_DEFS, ...FOREMAN_ONBOARDING_TOOL_DEFS.filter(def => FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES.has(def.name))].map(onBelt).map(forTheChiefOfStaff)
+// The account MCP server points list_tables at its own tool for the shared database; the Chief of Staff
+// reaches that database with the engine's shared_db_ tools, and is not handed the hub's.
+const SHARED_DB_ON_THE_HUB = 'see list_space_tables.'
+const SHARED_DB_ON_THE_ENGINE = 'your shared_db_ tools reach it.'
+
+function withSharedDbOnTheEngine(def: ForemanToolDef): ForemanToolDef {
+    return { ...def, description: def.description.replace(SHARED_DB_ON_THE_HUB, SHARED_DB_ON_THE_ENGINE) }
+}
+
+const HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_MCP_TOOL_NAMES.map(accountToolDef), lookToolDef(accountToolDef('update_agent')), ...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_DOCS_TOOL_DEFS, ...FOREMAN_SELF_TOOL_DEFS, ...FOREMAN_INBOX_TOOL_DEFS, ...FOREMAN_ONBOARDING_TOOL_DEFS.filter(def => FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES.has(def.name))].map(onBelt).map(withSharedDbOnTheEngine).map(forTheChiefOfStaff)
 
 // The account MCP server tells an outside assistant that signing in stays in the app. The Chief of
 // Staff adds through add_vault_entry and opens the Vault on what is left for the user.
@@ -73,14 +82,14 @@ const BRAIN_SKILL_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_BRAIN_SKILL_TOOL_NAM
 
 // Where a turn of the Chief of Staff is read: the web or desktop app, which draws the board (`board`),
 // the mobile app (`app`), or an assistant outside Rerun through the account MCP server (`api`).
-export type ForemanSurface = 'board' | 'app' | 'api'
+export type ForemanTurnSurface = 'board' | 'app' | 'api'
 
-export function foremanSurface(state: Pick<ForemanState, 'client'>, source: string | undefined): ForemanSurface {
+export function foremanTurnSurface(state: Pick<ForemanState, 'client'>, source: string | undefined): ForemanTurnSurface {
     if (source === 'api') return 'api'
     return isMobileApp(state) ? 'app' : 'board'
 }
 
-type ForemanBriefOptions = { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures; planCard?: boolean; surface?: ForemanSurface }
+type ForemanBriefOptions = { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures; planCard?: boolean; surface?: ForemanTurnSurface }
 
 // What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT,
 // `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
@@ -196,24 +205,18 @@ const BOXES_GROUP: ForemanToolGroup = {
     tools: ['create_boxes', 'rename_box', 'delete_box', 'list_spaces'],
 }
 
-// The first coworkers come from the library, offered on the turn that greets a new workspace: held
-// back only once the workspace has coworkers.
-const TEMPLATES_GROUP: ForemanToolGroup = {
-    name: 'templates',
-    description: 'The library of ready-made coworkers: find a template, install one in a Box, or install a coworker from a share link the user gives.',
-    tools: ['list_templates', 'install_template', 'install_shared_agent'],
-}
-
-// The groups whose tools the prompt asks for right away while the workspace is new.
-function groupsPastSetUp(state: ForemanState, greeting: boolean): ForemanToolGroup[] {
+// The groups whose tools the prompt asks for right away while the workspace is new. The library stays
+// in the list: the first coworkers are offered from it when a workspace is greeted, and the answer to
+// that offer, the step that converts, comes a turn later.
+function groupsPastSetUp(state: ForemanState): ForemanToolGroup[] {
     const profileAsked = asksForAName(state) || owesWebsite(state)
-    return [...(profileAsked ? [] : [WORKSPACE_PROFILE_GROUP]), ...(state.spaces.length > 0 ? [BOXES_GROUP] : []), ...(state.agents.length > 0 && !greeting ? [TEMPLATES_GROUP] : [])]
+    return [...(profileAsked ? [] : [WORKSPACE_PROFILE_GROUP]), ...(state.spaces.length > 0 ? [BOXES_GROUP] : [])]
 }
 
 // Only the tools this brief carries, and no group left empty: a box without the Vault has no vault group.
-function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState, { serviceTarget = false, greeting = false }: ForemanBoxFeatures & { greeting?: boolean }): ForemanToolGroup[] {
+function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState, { serviceTarget = false }: ForemanBoxFeatures): ForemanToolGroup[] {
     const held = new Set(tools.filter(tool => tool.kind === 'hub').map(tool => tool.name))
-    return [...FOREMAN_ON_DEMAND_GROUPS, ...groupsPastSetUp(state, greeting)].map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
+    return [...FOREMAN_ON_DEMAND_GROUPS, ...groupsPastSetUp(state)].map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
 }
 
 function spec(def: ForemanToolDef, kind: ForemanToolSpec['kind']): ForemanToolSpec {
@@ -241,7 +244,7 @@ function intentSent(name: ForemanClientToolName, state: ForemanState, { surface 
 // `allowed`: what the organization that runs the workspace leaves its client; a tool it closed is
 // refused by the hub anyway, so the Chief of Staff is not handed it to offer.
 // `planCard`: the turn is read where the plan card is drawn (drawsPlanCard), so offer_subscription is on the belt.
-// `surface`: where the turn is read (foremanSurface). The gestures that move the board go only where a
+// `surface`: where the turn is read (foremanTurnSurface). The gestures that move the board go only where a
 // board is drawn: anywhere else they would succeed without doing anything, on every call.
 export function foremanEngineBrief(state: ForemanState, options: ForemanBriefOptions & ForemanBoxFeatures = {}): ForemanBrief {
     const allowed = options.allowed ?? FULL_ACCESS
