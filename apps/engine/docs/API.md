@@ -2015,8 +2015,11 @@ Starts a check-in now. `202 { "runId", "sessionId" }`, the one already running w
 
 ### `GET /agents/:id/usage?range=24h|7d|30d|all`
 
-Token and cost totals of the agent's `done` runs, per day and model (`range` defaults to `7d`),
-the runs of the sub-agents its `delegate_tasks` started included.
+Token and cost totals of the agent's runs that ended (`done`, `error` or `cancelled`, never
+`running`), per day and model (`range` defaults to `7d`), the runs of the sub-agents its
+`delegate_tasks` started included. A run that failed or was stopped counts what its steps had already
+spent (`run_steps`): the cost of a compaction summary, not its tokens, as for a `done` run. One that
+never reached the model counts in `runCount` with no tokens.
 
 ```json
 { "buckets": [ { "day": "2026-11-15", "model": "claude-sonnet-4-6", "inputTokens": 12000, "outputTokens": 3400, "cachedInputTokens": 0, "reasoningTokens": 0, "totalTokens": 15400, "costMicros": 18300, "runCount": 7 } ] }
