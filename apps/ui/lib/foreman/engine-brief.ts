@@ -128,7 +128,8 @@ export const FOREMAN_READ_TOOL_NAMES: ReadonlySet<string> = new Set([
 // - the twin of an engine family that is itself on demand (its own schedule_, trigger_ and app catalog
 //   tools): left in the list beside a twin the model cannot see, the hub tool gets used in its place,
 //   on the wrong coworker;
-// - a group few conversations need (a month of calls, RER-616: under one run in ten).
+// - a group few conversations need (a month of calls, RER-616: under one run in ten; RER-1061, 980 runs of
+//   30 boxes: models 2.3 %, a coworker's skills 3.6 %, members 0 %).
 // A board gesture is never here: it only works called right away.
 export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
     {
@@ -157,6 +158,21 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
         tools: ['update_agent_look'],
     },
     {
+        name: 'models',
+        description: 'What the coworkers run on: the AI connections of the workspace, the models they serve, its default model and its backup models. For any question or change of a model, a subscription or an AI provider.',
+        tools: ['list_ai_connections', 'set_default_model', 'set_backup_models'],
+    },
+    {
+        name: 'coworker_skills',
+        description: 'The skills of a coworker, named by its id: list, read, write or delete them, for a skill the user wants a coworker to have. Your own skills are the skill_ tools.',
+        tools: ['list_skills', 'get_skill', 'read_skill_file', 'upsert_skill', 'delete_skill'],
+    },
+    {
+        name: 'members',
+        description: 'Invite people to the workspace by their email.',
+        tools: ['invite_members'],
+    },
+    {
         name: 'vault',
         description: 'The Vault of the workspace, where the apps, keys and MCP servers of the coworkers are kept: list its entries, add one, attach one to a coworker or detach it, share, rename or delete one.',
         tools: ['list_vault', 'add_vault_entry', 'attach_vault_entry', 'detach_vault_entry', 'share_vault_entry', 'rename_vault_entry', 'delete_vault_entry'],
@@ -172,11 +188,32 @@ const WORKSPACE_PROFILE_GROUP: ForemanToolGroup = {
     tools: ['set_name', 'save_company_website', 'analyze_website'],
 }
 
-// Only the tools this brief carries, and no group left empty: a box without the Vault has no vault group.
-function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState, { serviceTarget = false }: ForemanBoxFeatures): ForemanToolGroup[] {
-    const held = new Set(tools.filter(tool => tool.kind === 'hub').map(tool => tool.name))
+// The Boxes are laid out while the board is empty, which the board map asks for right away: held back
+// only once there is one.
+const BOXES_GROUP: ForemanToolGroup = {
+    name: 'boxes',
+    description: 'The Boxes of the board: create, rename, delete or list them, for a new team, client or project to group coworkers in.',
+    tools: ['create_boxes', 'rename_box', 'delete_box', 'list_spaces'],
+}
+
+// The first coworkers come from the library, offered on the turn that greets a new workspace: held
+// back only once the workspace has coworkers.
+const TEMPLATES_GROUP: ForemanToolGroup = {
+    name: 'templates',
+    description: 'The library of ready-made coworkers: find a template, install one in a Box, or install a coworker from a share link the user gives.',
+    tools: ['list_templates', 'install_template', 'install_shared_agent'],
+}
+
+// The groups whose tools the prompt asks for right away while the workspace is new.
+function groupsPastSetUp(state: ForemanState, greeting: boolean): ForemanToolGroup[] {
     const profileAsked = asksForAName(state) || owesWebsite(state)
-    return [...FOREMAN_ON_DEMAND_GROUPS, ...(profileAsked ? [] : [WORKSPACE_PROFILE_GROUP])].map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
+    return [...(profileAsked ? [] : [WORKSPACE_PROFILE_GROUP]), ...(state.spaces.length > 0 ? [BOXES_GROUP] : []), ...(state.agents.length > 0 && !greeting ? [TEMPLATES_GROUP] : [])]
+}
+
+// Only the tools this brief carries, and no group left empty: a box without the Vault has no vault group.
+function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState, { serviceTarget = false, greeting = false }: ForemanBoxFeatures & { greeting?: boolean }): ForemanToolGroup[] {
+    const held = new Set(tools.filter(tool => tool.kind === 'hub').map(tool => tool.name))
+    return [...FOREMAN_ON_DEMAND_GROUPS, ...groupsPastSetUp(state, greeting)].map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
 }
 
 function spec(def: ForemanToolDef, kind: ForemanToolSpec['kind']): ForemanToolSpec {

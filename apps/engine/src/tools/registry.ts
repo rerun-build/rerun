@@ -131,6 +131,11 @@ const SKILL_READING_TOOLS = new Set(['skill_read', 'skill_read_file', 'skill_lis
 const SKILL_WRITING_GROUP = 'skillWriting'
 const SKILL_WRITING_DESCRIPTION = 'Create, change, import, share and delete skills and their files, and join the skills of the company brain. For when the user asks for a skill or tells you to go ahead.'
 
+const FOREMAN_ENGINE_GROUPS: Readonly<Record<string, { description: string; names: string[] }>> = {
+    tableViews: { description: 'Save or delete a view of one of your tables: how it is drawn and which rows it shows, the tab the user opens and what card_table shows. For a table the user will browse.', names: ['table_view_save', 'table_view_delete'] },
+    computerLink: { description: 'Offer the user to link a computer of their own to the workspace, for work that needs it.', names: ['request_computer_link'] },
+}
+
 // `heldBackMcp` lists the MCP tools the model is not sent, when the agent's set is too heavy to be,
 // and `heldBackTools` its own tools of the families that are reached on demand.
 export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; heldBackMcp?: McpCatalogEntry[]; heldBackTools?: HeldGroup[]; close: () => Promise<void> }> {
@@ -151,6 +156,10 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const untrusted: UntrustedGuard = { sourceOf: untrustedSourceOf(mcpToolServers), guard: guardText({ caller: ctx.agent, signal: ctx.abortSignal }) }
     const accountTools = ctx.agent.config.kind === 'foreman' ? foremanTools(ctx) : {}
     for (const group of foremanToolGroups(ctx, accountTools)) onDemand.set(group.name, { description: productText(group.description), names: group.tools })
+    // Few of the Chief of Staff's runs need these (980 runs of 30 boxes, 12/12/2026: a table view in 1 %
+    // of them, a computer link in none), and they weigh 5K characters on every call. Called by a coworker it
+    // holds them as a coworker does.
+    if (ctx.agent.config.kind === 'foreman' && !ctx.called) for (const [name, group] of Object.entries(FOREMAN_ENGINE_GROUPS)) onDemand.set(name, group)
     // Called by a coworker it reaches no other coworker's files: only its own, like a coworker.
     Object.assign(tools, accountTools, ctx.agent.config.kind === 'foreman' && !ctx.called ? agentFilesTools() : {})
     Object.assign(tools, memberInstructionsTools(ctx))
@@ -214,7 +223,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // db_query): one sharing a name would be replaced here without a word.
     for (const name of Object.keys(accountTools)) if (tools[name] !== accountTools[name]) ctx.logger.warn({ tool: name }, 'an engine tool replaced a foreman account tool of the same name')
 
-    const heldBackTools = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!]))))
+    const heldBackTools = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!])))).filter(group => group.tools.length > 0)
     const heldOwn = heldToolsOf(heldBackTools).length
     const heldLog = { logger: ctx.logger, agent: ctx.agent.id }
     // A card is left as it is: with arguments it does not take it must fail, never show.

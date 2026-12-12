@@ -455,6 +455,19 @@ describe('buildTools', () => {
             // Its brief reads the team on the hub (get_team_status, list_runs, get_run…): the engine's
             // team_ twins would be the same reads under a second name. A run without a brief (a routine,
             // a webhook, a coworker's call) has no account tool and keeps them.
+            // Few of its runs save a table view or offer a computer link (RER-1061): they wait on demand,
+            // whole, and only for its own runs.
+            it('holds back its table views and its computer link, never for a coworker', async () => {
+                const { tools, heldBackTools, close } = await buildTools(chiefOfStaff())
+                await close()
+                expect(heldBackTools!.find(group => group.name === 'tableViews')?.tools.map(held => held.name)).toEqual(['table_view_save', 'table_view_delete'])
+                expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).not.toContain('table_view_save')
+                expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toContain('card_table')
+                const coworker = await buildTools(ctxWith({}, { provider: 'custom' }))
+                await coworker.close()
+                expect(coworker.heldBackTools?.map(group => group.name)).not.toContain('tableViews')
+            })
+
             it('drops the team_ twins of its account tools, and keeps them on a run without a brief', async () => {
                 const TEAM = ['team_status', 'team_list_runs', 'team_get_run', 'team_list_schedules', 'team_list_triggers']
                 const briefed = await buildTools(chiefOfStaff())
@@ -489,7 +502,7 @@ describe('buildTools', () => {
             it('holds back the groups of its brief, each one whole, with the families of its own', async () => {
                 const { heldBackTools, close } = await buildTools(chiefOfStaff())
                 await close()
-                expect(heldBackTools?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'vault', ...HELD_GROUPS])
+                expect(heldBackTools?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'vault', 'tableViews', ...HELD_GROUPS])
                 for (const group of GROUPS) expect(heldBackTools!.find(held => held.name === group.name), group.name).toMatchObject({ description: group.description, tools: group.tools.map(name => expect.objectContaining({ name, description: `The ${name} tool.` })) })
             })
 
@@ -505,7 +518,7 @@ describe('buildTools', () => {
             it('sends every hub tool of a brief that names no group, as a hub that predates them does', async () => {
                 const { tools, heldBackTools, close } = await buildTools(chiefOfStaff(null))
                 await close()
-                expect(heldBackTools?.map(group => group.name)).toEqual(HELD_GROUPS)
+                expect(heldBackTools?.map(group => group.name)).toEqual(['tableViews', ...HELD_GROUPS])
                 expect(sentToolNames(tools, heldToolsOf(heldBackTools!))).toEqual(expect.arrayContaining(['list_vault', 'upsert_trigger']))
             })
         })

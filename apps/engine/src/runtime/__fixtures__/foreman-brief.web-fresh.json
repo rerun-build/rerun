@@ -2496,6 +2496,33 @@
             ]
         },
         {
+            "name": "models",
+            "description": "What the coworkers run on: the AI connections of the workspace, the models they serve, its default model and its backup models. For any question or change of a model, a subscription or an AI provider.",
+            "tools": [
+                "list_ai_connections",
+                "set_default_model",
+                "set_backup_models"
+            ]
+        },
+        {
+            "name": "coworker_skills",
+            "description": "The skills of a coworker, named by its id: list, read, write or delete them, for a skill the user wants a coworker to have. Your own skills are the skill_ tools.",
+            "tools": [
+                "list_skills",
+                "get_skill",
+                "read_skill_file",
+                "upsert_skill",
+                "delete_skill"
+            ]
+        },
+        {
+            "name": "members",
+            "description": "Invite people to the workspace by their email.",
+            "tools": [
+                "invite_members"
+            ]
+        },
+        {
             "name": "vault",
             "description": "The Vault of the workspace, where the apps, keys and MCP servers of the coworkers are kept: list its entries, add one, attach one to a coworker or detach it, share, rename or delete one.",
             "tools": [
@@ -2506,6 +2533,25 @@
                 "share_vault_entry",
                 "rename_vault_entry",
                 "delete_vault_entry"
+            ]
+        },
+        {
+            "name": "boxes",
+            "description": "The Boxes of the board: create, rename, delete or list them, for a new team, client or project to group coworkers in.",
+            "tools": [
+                "create_boxes",
+                "rename_box",
+                "delete_box",
+                "list_spaces"
+            ]
+        },
+        {
+            "name": "templates",
+            "description": "The library of ready-made coworkers: find a template, install one in a Box, or install a coworker from a share link the user gives.",
+            "tools": [
+                "list_templates",
+                "install_template",
+                "install_shared_agent"
             ]
         }
     ]
