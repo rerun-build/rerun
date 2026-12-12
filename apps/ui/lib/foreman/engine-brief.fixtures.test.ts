@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 
 import { describe, expect, it } from 'vitest'
 
-import { foremanEngineBrief, foremanSurface } from './engine-brief'
+import { foremanEngineBrief, foremanTurnSurface } from './engine-brief'
 import type { ForemanState } from './phase'
 
 // The engine measures the floor of a Chief of Staff call (its floor budget, its prefix test, its token
@@ -48,15 +48,15 @@ const BOX = { brainSkills: true, serviceTarget: true }
 
 const FOREMAN_BRIEF_VARIANTS = {
     // The web app or the desktop app, on a box with the Vault: the most common turn.
-    'web-vault': foremanEngineBrief(SET_UP, { ...BOX, vault: true, planCard: true, surface: foremanSurface(SET_UP, 'dashboard') }),
+    'web-vault': foremanEngineBrief(SET_UP, { ...BOX, vault: true, planCard: true, surface: foremanTurnSurface(SET_UP, 'dashboard') }),
     // The same, on a box without the Vault.
-    web: foremanEngineBrief(SET_UP, { ...BOX, planCard: true, surface: foremanSurface(SET_UP, 'dashboard') }),
+    web: foremanEngineBrief(SET_UP, { ...BOX, planCard: true, surface: foremanTurnSurface(SET_UP, 'dashboard') }),
     // The iOS app: no plan card, no Vault gesture.
-    ios: foremanEngineBrief(ON_THE_PHONE, { ...BOX, vault: true, surface: foremanSurface(ON_THE_PHONE, 'dashboard') }),
+    ios: foremanEngineBrief(ON_THE_PHONE, { ...BOX, vault: true, surface: foremanTurnSurface(ON_THE_PHONE, 'dashboard') }),
     // A message sent from an outside assistant through the account MCP server (member-turn.ts).
-    mcp: foremanEngineBrief(SET_UP, { ...BOX, vault: true, typed: true, surface: foremanSurface(SET_UP, 'api') }),
+    mcp: foremanEngineBrief(SET_UP, { ...BOX, vault: true, typed: true, surface: foremanTurnSurface(SET_UP, 'api') }),
     // The web app, on a workspace the Chief of Staff has not got a name nor a website for.
-    'web-fresh': foremanEngineBrief(FRESH, { ...BOX, vault: true, planCard: true, surface: foremanSurface(FRESH, 'dashboard') }),
+    'web-fresh': foremanEngineBrief(FRESH, { ...BOX, vault: true, planCard: true, surface: foremanTurnSurface(FRESH, 'dashboard') }),
 }
 
 const fixturePath = (variant: string) => resolve(FIXTURES_DIR, `foreman-brief.${variant}.json`)

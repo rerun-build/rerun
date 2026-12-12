@@ -9,7 +9,7 @@ import { foremanUseCases, isMobileApp } from './phase'
 import type { ForemanState } from './phase'
 import { checklistBlock, subscriptionRelaunchBlock } from './checklist-block'
 import { offerDeclined } from './subscription-offer'
-import type { ForemanSurface } from './engine-brief'
+import type { ForemanTurnSurface } from './engine-brief'
 
 // One definition of a Box, a SOUL and a skill for both foremen. A second description written beside
 // this one would drift from it, slowly and invisibly.
@@ -189,17 +189,17 @@ const VAULT_NOTE = `The Vault keeps every app account, custom MCP server and sec
 - delete_vault_entry erases an entry for every coworker that holds it. Read in list_vault who loses it, name them in request_approval, and call it with confirm: true only once they approved.
 - You act with the rights of the person you are talking to. When a Vault tool refuses, say what it takes (an admin, or Can manage on the coworker's Box) rather than trying again.`
 
-// The app shipped before the Vault form draws it as a question to answer in the composer, which would
-// put the key in the chat.
 const VAULT_OUTSIDE_THE_APP_NOTE = 'They are writing from an assistant outside Rerun, which shows neither a form nor the Vault: open_vault does not exist here, and an entry that waits on a sign-in or a key is finished in the Vault of the Rerun app. Say so in one line, and never ask for a credential in this chat.'
 
+// The app shipped before the Vault form draws it as a question to answer in the composer, which would
+// put the key in the chat.
 const VAULT_ON_PHONE_NOTE = 'They are in the mobile app, which cannot show a form that sends a key to the Vault: never call request_secret with its vault option here. Say in one line that they type the key from Rerun on the web, where this conversation is too, and never ask for it in this chat. open_vault does not open anything here either: an entry that waits on a sign-in is finished in the Vault, from Rerun on the web.'
 
 // The engine foreman only ever runs past the onboarding, so there is no phase block and no intent:
 // the charter, who they are, and the board. `greeting` is the turn the welcome page leaves owed,
 // `typed` a turn whose message they wrote themselves rather than the app, `planCard` a turn read where
 // the plan card is drawn (drawsPlanCard).
-export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false, typed = false, serviceTarget = false, planCard = false, surface = 'board' }: { greeting?: boolean; vault?: boolean; typed?: boolean; serviceTarget?: boolean; planCard?: boolean; surface?: ForemanSurface } = {}): string {
+export function foremanEngineInstructions(state: ForemanState, { greeting = false, vault = false, typed = false, serviceTarget = false, planCard = false, surface = 'board' }: { greeting?: boolean; vault?: boolean; typed?: boolean; serviceTarget?: boolean; planCard?: boolean; surface?: ForemanTurnSurface } = {}): string {
     const board = surface === 'board'
     const blocks = [engineCharter(state.foreman.name, serviceTarget, board), `${workspaceLine(state)} You are talking to ${state.userEmail ?? 'its owner'}.`, state.entitled ? null : noPlanNote(board), languageBlock(state, { typed }), foremanProfileBlock(state), agreedPlanBlock(state), greeting ? greetingBlock(state) : websiteBlock(state), asksForAName(state) ? ASK_FOR_A_NAME_NOTE : null, vault ? VAULT_NOTE : null, vault && isMobileApp(state) ? VAULT_ON_PHONE_NOTE : null, vault && surface === 'api' ? VAULT_OUTSIDE_THE_APP_NOTE : null, checklistBlock(state.gettingStarted, { planCard, panels: board, offerDeclined: offerDeclined(state.foreman.subscriptionOffer, 'first_coworker') }), subscriptionRelaunchBlock(planCard && state.subscriptionRelaunch), `The board right now:\n\n${renderBoardMap(state.spaces, state.agents, { canCreateBox: true, hiddenBoxes: state.hiddenBoxes })}`, state.isMember ? MEMBER_REACH_NOTE : null].filter(Boolean)
     return blocks.join('\n\n')

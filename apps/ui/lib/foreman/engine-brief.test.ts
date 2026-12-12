@@ -1,8 +1,9 @@
-import { FOREMAN_LEGACY_MAX_TOOLS, foremanBriefSchema } from '@rerun/contracts'
+import { FOREMAN_LEGACY_MAX_TOOLS, FULL_ACCESS, foremanBriefSchema } from '@rerun/contracts'
+import { toolAllowed } from '@/lib/workspace/feature-tools'
 import { describe, expect, it } from 'vitest'
 import { z } from 'zod'
 
-import { accountToolNameOf, foremanCheckinBrief, foremanEngineBrief, foremanSurface, FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ON_DEMAND_GROUPS } from './engine-brief'
+import { accountToolNameOf, foremanCheckinBrief, foremanEngineBrief, foremanTurnSurface, FOREMAN_ENGINE_HUB_TOOL_NAMES, FOREMAN_ON_DEMAND_GROUPS } from './engine-brief'
 import { FOREMAN_VAULT_TOOL_NAMES } from './tool-defs'
 import type { ForemanState } from './phase'
 
@@ -94,17 +95,18 @@ describe('foremanEngineBrief', () => {
     })
 
     // The mobile app draws show_agents and open_connector_setup as rows under the message, and nothing
-    // else; an assistant outside Rerun draws none. A gesture that moves the board would succeed there
-    // without doing anything, and its schema would ride along on every call (RER-1061).
+    // else; an assistant outside Rerun draws nothing, and those rows wait for the conversation to be
+    // opened in Rerun. A gesture that moves the board would succeed there without doing anything, and its
+    // schema would ride along on every call (RER-1061).
     describe('the surface a turn is read on', () => {
         const BOARD_ONLY = ['focus_agent', 'open_settings', 'open_brain_page', 'open_vault', 'open_template_card', 'recenter_board']
         const sent = (surface: 'board' | 'app' | 'api', client = 'web') => foremanEngineBrief({ ...state, client } as ForemanState, { vault: true, surface })
 
         it('is told from the source of the turn and the client', () => {
-            expect(foremanSurface({ client: 'web' }, 'dashboard')).toBe('board')
-            expect(foremanSurface({ client: 'ios' }, 'dashboard')).toBe('app')
-            expect(foremanSurface({ client: 'android' }, 'dashboard')).toBe('app')
-            expect(foremanSurface({ client: 'web' }, 'api')).toBe('api')
+            expect(foremanTurnSurface({ client: 'web' }, 'dashboard')).toBe('board')
+            expect(foremanTurnSurface({ client: 'ios' }, 'dashboard')).toBe('app')
+            expect(foremanTurnSurface({ client: 'android' }, 'dashboard')).toBe('app')
+            expect(foremanTurnSurface({ client: 'web' }, 'api')).toBe('api')
         })
 
         it('sends the board gestures only where a board is drawn, and the rows everywhere', () => {
@@ -123,8 +125,9 @@ describe('foremanEngineBrief', () => {
         })
     })
 
-    // A new workspace is asked for its Boxes and offered its first coworkers from the library right
-    // away: those tools wait on demand only once it has both (RER-1061).
+    // A new workspace is asked for its Boxes right away: they wait on demand only once there is one. The
+    // library stays in the list: its offer to a new workspace is answered a turn after the greeting
+    // (RER-1061).
     describe('the Boxes and the library', () => {
         const box = { id: 'box-1', name: 'Ops', col_start: 0, row_start: 0, col_end: 3, row_end: 3 }
         const lea = { id: 'agent-1', name: 'Léa', handle: 'lea', description: null, space_id: 'box-1', col: 1, row: 1, disabled_at: null }
@@ -135,11 +138,11 @@ describe('foremanEngineBrief', () => {
             expect(groups({ ...state, spaces: [box] } as ForemanState)).toContain('boxes')
         })
 
-        it('keeps the library in the list until the workspace has a coworker, and on the turn that greets it', () => {
+        it('keeps the library in the list', () => {
             const staffed = { ...state, spaces: [box], agents: [lea] } as ForemanState
-            expect(groups({ ...state, spaces: [box] } as ForemanState)).not.toContain('templates')
-            expect(groups(staffed)).toContain('templates')
-            expect(groups(staffed, true)).not.toContain('templates')
+            const held = (foremanEngineBrief(staffed).toolsOnDemand ?? []).flatMap(group => group.tools)
+            for (const name of ['list_templates', 'install_template', 'install_shared_agent']) expect(held).not.toContain(name)
+            expect(groups(staffed, true)).toContain('boxes')
         })
     })
 
@@ -266,6 +269,21 @@ describe('foremanEngineBrief', () => {
         expect(brief.tools.find(tool => tool.name === 'coworker_db_query')?.description).toContain('coworker_db_execute')
         expect(accountToolNameOf('coworker_db_execute')).toBe('db_execute')
         expect(accountToolNameOf('space_db_query')).toBe('space_db_query')
+    })
+
+    // The look of a coworker leaves update_agent for a tool of its own, run by the hub as update_agent.
+    it('runs update_agent_look as update_agent, with the rights of an edit', () => {
+        expect(accountToolNameOf('update_agent_look')).toBe('update_agent')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('update_agent_look')).toBe(true)
+        const viewOnly = { ...FULL_ACCESS, coworkerConfig: 'view' as const }
+        expect(toolAllowed(viewOnly, 'update_agent_look')).toBe(false)
+        expect(toolAllowed(FULL_ACCESS, 'update_agent_look')).toBe(true)
+    })
+
+    it('sends the shared database to the engine tools, never to the hub tool it no longer carries', () => {
+        const listTables = brief.tools.find(tool => tool.name === 'list_tables')?.description ?? ''
+        expect(listTables).not.toContain('list_space_tables')
+        expect(listTables).toContain('shared_db_')
     })
 
     it('hands every hub tool it declares to the hub allowlist', () => {

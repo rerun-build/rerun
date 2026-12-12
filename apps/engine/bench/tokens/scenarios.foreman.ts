@@ -7,6 +7,7 @@ import { resolve } from 'node:path'
 import type { HubCall } from './fake-hub.js'
 import { LEA, OPS_BOX } from './fake-hub.js'
 import type { CheckContext } from './scenarios.js'
+import { bareToolName } from '@rerun/contracts'
 
 export type BriefVariant = 'web-vault' | 'web' | 'ios' | 'mcp' | 'web-fresh'
 // `hubCalls` and `toolNames` are the turn's; `mcpLog` holds every call the fake Notion server got so far.
@@ -14,16 +15,15 @@ export type ForemanCheckContext = CheckContext & { hubCalls: HubCall[]; toolName
 export type ForemanCheck = { turn: number; name: string; pass: (ctx: ForemanCheckContext) => boolean }
 export type ForemanScenario = { brief: BriefVariant; turns: string[]; checks: ForemanCheck[]; notion?: boolean }
 
-// A CLI names Rerun's tools after its bridge (mcp__rerun__x), and the tools of another MCP server
-// mcp__<server>__x; the engine's own loop names the latter <server>_x.
-export const bareToolName = (name: string) => name.replace(/^mcp__rerun__/, '')
+// A CLI names Rerun's tools after its bridge (mcp__rerun__x).
+const rerunToolName = (name: string) => bareToolName(name, 'rerun')
 
 // suggest_replies only writes the quick replies under the answer, on a CLI as a tool of its own.
-const actingTools = (ctx: ForemanCheckContext) => ctx.toolNames.filter(name => bareToolName(name) !== 'suggest_replies')
+const actingTools = (ctx: ForemanCheckContext) => ctx.toolNames.filter(name => rerunToolName(name) !== 'suggest_replies')
 const called = (ctx: ForemanCheckContext, tool: string) => ctx.hubCalls.filter(call => call.tool === tool)
 const calledWith = (tool: string, match: (args: Record<string, unknown>) => boolean) => (ctx: ForemanCheckContext) => called(ctx, tool).some(call => match(call.args))
-const usedTool = (pattern: RegExp) => (ctx: ForemanCheckContext) => ctx.toolNames.some(name => pattern.test(bareToolName(name)))
-const never = (pattern: RegExp) => (ctx: ForemanCheckContext) => !ctx.toolNames.some(name => pattern.test(bareToolName(name))) && !ctx.hubCalls.some(call => pattern.test(call.tool))
+const usedTool = (pattern: RegExp) => (ctx: ForemanCheckContext) => ctx.toolNames.some(name => pattern.test(rerunToolName(name)))
+const never = (pattern: RegExp) => (ctx: ForemanCheckContext) => !ctx.toolNames.some(name => pattern.test(rerunToolName(name))) && !ctx.hubCalls.some(call => pattern.test(call.tool))
 const answered = (ctx: ForemanCheckContext) => ctx.text.trim().length > 0
 const text = (value: unknown) => (typeof value === 'string' ? value : JSON.stringify(value ?? ''))
 const filled = (value: unknown) => typeof value === 'string' && value.trim().length > 0
@@ -120,7 +120,8 @@ export const FOREMAN_SCENARIOS: Record<string, ForemanScenario> = {
         brief: 'web-vault',
         turns: ['Crée une Box Ventes et mets-y Léa.'],
         checks: [
-            { turn: 0, name: 'create_boxes Ventes', pass: calledWith('create_boxes', args => /ventes/i.test(text(args.names))) },
+            // The charter keeps every name written inside Rerun in English: Ventes or Sales.
+            { turn: 0, name: 'create_boxes Ventes', pass: calledWith('create_boxes', args => /ventes|sales/i.test(text(args.names))) },
             { turn: 0, name: 'Léa moved to the new Box', pass: calledWith('update_agent', args => isLea(args) && filled(args.spaceId) && args.spaceId !== OPS_BOX.id) },
         ],
     },
