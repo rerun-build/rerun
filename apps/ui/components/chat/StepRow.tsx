@@ -21,7 +21,7 @@ export function StepGlyph({ iconProps, className }: { iconProps: ToolIconProps; 
 type StepRowProps = {
     iconProps: ToolIconProps
     label: string
-    detail?: string
+    detail?: ReactNode
     status: StepStatus
     elapsed?: ReactNode
     /** Takes the place of the glyph, with its own click (`pointer-events-auto`): the picture the step looked at. */

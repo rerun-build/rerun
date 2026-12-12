@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "データベースを見るには、ボードからこのコワーカーを開いてください。"
     },
+    "tableLinks": {
+        "action": "{action, select, created {テーブルを作成しました} updated {テーブルを更新しました} other {テーブルを読み取りました}}",
+        "openTable": "{table}テーブルを開く"
+    },
     "conversation": {
         "emptyTitle": "メッセージはまだありません",
         "emptyDescription": "会話を始めると、ここにメッセージが表示されます",

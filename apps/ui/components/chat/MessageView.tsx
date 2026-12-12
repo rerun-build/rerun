@@ -15,6 +15,8 @@ import { ScreenStep, screenStepSummary } from '@/components/chat/computer/Screen
 import { NeedsAuthCard, NotificationCard, SetupCompleteCard } from '@/components/chat/SetupEventCards'
 import { McpServerCard } from '@/components/chat/McpServerCard'
 import { TableCard } from '@/components/chat/TableCard'
+import { OpenTableContext, TouchedTablesContext } from '@/components/chat/TableLinks'
+import { useStableTableRefs } from '@/hooks/useTablesByTurn'
 import { ComputerJobCard } from '@/components/chat/computer/ComputerJobCard'
 import { JobEndBlock } from '@/components/chat/computer/JobEndBlock'
 import { CompactionStep } from '@/components/chat/CompactionBlock'
@@ -55,11 +57,11 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, toolActivityOf, toolNameOf, type EventCard, type MessageFeedbackRating, type PaidTurnSources, type TableCard as TableCardData } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
-import { Fragment, isValidElement, memo, type ReactNode } from 'react'
+import { Fragment, isValidElement, memo, useMemo, type ReactNode } from 'react'
 
 type RenderStep =
     | ({ kind: 'group-item' } & StepGroupItem)
@@ -161,7 +163,9 @@ export type MessageViewProps = {
     readFile?: ReadChatFile
     sharedFiles?: FileAccess
     // Where a table card opens when its coworker is not on the board: the Chief of Staff's card.
-    onOpenTable?: (card: TableCardData) => void
+    onOpenTable?: (target: TableTarget) => void
+    // The tables its whole turn touched, from `tableRefsByTurn`: a reloaded turn holds its steps in other messages.
+    turnTables?: TableRef[]
     // A caller's own rendering for a tool step, tried before everything below. `undefined` falls
     // through to the normal collapsed step, `null` hides it, a node replaces it. The foreman's
     // widgets come in through here, so this file keeps knowing nothing about them.
@@ -187,10 +191,12 @@ export function UnderText({ children }: { children: ReactNode }) {
     return children
 }
 
-function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources }: MessageViewProps) {
+function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, turnTables, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources }: MessageViewProps) {
     const t = useTranslations('chat')
     const tTools = useTranslations('tools')
     const toolDisplay = useToolDisplay(agentId)
+    const ownTables = useMemo(() => (message.role === 'assistant' ? tableRefsOfParts(message.parts as Parameters<typeof tableRefsOfParts>[0]) : []), [message.role, message.parts])
+    const touchedTables = useStableTableRefs(turnTables ?? ownTables)
     const sources = message.role === 'assistant' ? messageSources(message) : []
     const install = message.role === 'user' ? parseInstallMessage(messageText(message)) : null
     const hitlReply = message.role === 'user' && !install ? parseHitlReply(messageText(message)) : null
@@ -292,8 +298,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 // collapsed tool step entirely. A payload we cannot read falls back to it.
                 const card = chatCardOf(toolPart)
                 if (card?.kind === 'table') {
-                    const table = card.card
-                    return { kind: 'standalone', key, node: <TableCard agentId={agentId} card={table} rawUrlFor={rawUrlFor} onOpen={onOpenTable && (() => onOpenTable(table))} /> }
+                    return { kind: 'standalone', key, node: <TableCard agentId={agentId} card={card.card} rawUrlFor={rawUrlFor} /> }
                 }
                 if (card?.kind === 'file') return { kind: 'standalone', key, node: <FileCard agentId={agentId} card={card.card} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} /> }
                 if (toolName === 'skill_propose') {
@@ -413,6 +418,8 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     )
 
     return (
+        <OpenTableContext.Provider value={onOpenTable}>
+        <TouchedTablesContext.Provider value={touchedTables}>
         <Message from={message.role}>
             {attachments && <MessageAttachments agentId={agentId} paths={attachments.paths} rawUrlFor={rawUrlFor} readFile={readFile} />}
             {inkBubble ? <QuotableBubble side="user">{content}</QuotableBubble> : content}
@@ -458,6 +465,8 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
                 </MessageActions>
             )}
         </Message>
+        </TouchedTablesContext.Provider>
+        </OpenTableContext.Provider>
     )
 }
 

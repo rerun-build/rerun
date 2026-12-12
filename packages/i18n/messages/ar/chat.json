@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "افتح هذا الزميل من اللوحة لتصفح قاعدة بياناته."
     },
+    "tableLinks": {
+        "action": "{action, select, created {تم إنشاء الجدول} updated {تم تحديث الجدول} other {تمت قراءة الجدول}}",
+        "openTable": "افتح الجدول {table}"
+    },
     "conversation": {
         "emptyTitle": "لا توجد رسائل بعد",
         "emptyDescription": "ابدأ محادثة لتظهر الرسائل هنا",

@@ -82,6 +82,10 @@
     "tableCard": {
         "openDisabledReason": "Hãy mở coworker này từ bảng điều khiển để duyệt cơ sở dữ liệu của nó."
     },
+    "tableLinks": {
+        "action": "{action, select, created {Đã tạo bảng} updated {Đã cập nhật bảng} other {Đã đọc bảng}}",
+        "openTable": "Mở bảng {table}"
+    },
     "conversation": {
         "emptyTitle": "Chưa có tin nhắn",
         "emptyDescription": "Bắt đầu một cuộc trò chuyện để xem tin nhắn ở đây",
