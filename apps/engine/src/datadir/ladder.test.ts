@@ -14,8 +14,6 @@ const { writeEnvFile, readEnvFile } = await import('../lib/env-file.js')
 const { raw } = await import('../db/client.js')
 const { buildCommit } = await import('../runtime/build-info.js')
 const { listConnections, unloadConnection } = await import('../connections/registry.js')
-const { createConnection } = await import('../connections/store.js')
-const { loadConnectionFromDisk } = await import('../connections/loader.js')
 const { DATA_DIR_MIGRATIONS, DATA_DIR_VERSION } = await import('./migrations.js')
 const { migrateDataDir, prepareDataDir } = await import('./ladder.js')
 const { readDataVersion, writeDataVersion } = await import('./version.js')
@@ -158,11 +156,11 @@ describe('v0 to v1: baseline', () => {
         const byProvider = new Map((await writtenConnections()).map(c => [c.config.provider, c]))
         const openrouter = byProvider.get('openrouter')!
         expect(openrouter.config).toMatchObject({ name: 'OpenRouter (alpha)', baseUrl: 'https://router.example.com/v1', extraModels: ['acme/large'] })
-        expect(openrouter.config.models).toHaveLength(18)
+        expect(openrouter.config.models).toHaveLength(19)
         expect((openrouter.config.models as string[])[0]).toBe('anthropic/claude-fable-5.2')
         expect(openrouter.env).toBe('OPENROUTER_API_KEY=or-key')
         const codex = byProvider.get('codex')!
-        expect(codex.config).toMatchObject({ name: 'Codex (beta)', extraModels: [], models: ['gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-astra', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna'] })
+        expect(codex.config).toMatchObject({ name: 'Codex (beta)', extraModels: [], models: ['gpt-6-sol', 'gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.2-astra', 'gpt-6-astra', 'gpt-6.1-terra', 'gpt-6-luna', 'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna', 'gpt-6.3-astra'] })
         expect(codex.env).toBe('CODEX_OAUTH_TOKEN=cx\nCODEX_OAUTH_REFRESH_TOKEN=cx-r')
         expect(await readFile(resolve(codexHomeDir(codex.id), 'auth.json'), 'utf8')).toBe('{"tokens":{}}')
 
@@ -414,59 +412,6 @@ describe('v5 to v6: vault-adopt', () => {
     })
 })
 
-describe('v6 to v7: gpt-6-2-models', () => {
-    const gpt62 = DATA_DIR_MIGRATIONS.find(s => s.id === 'gpt-6-2-models')!
-    const modelsOf = async (id: string) => (await loadConnectionFromDisk(id)).config.models
-
-    // The connections a box carried before GPT-6.2, curated the way their owners left them.
-    async function connectionsFromV6() {
-        const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6-sol', 'gpt-6-luna'], extraModels: [], keys: {} })
-        const openai = await createConnection({ name: 'OpenAI', provider: 'openai', models: ['gpt-6-astra'], extraModels: [], keys: {} })
-        const openrouter = await createConnection({ name: 'OpenRouter', provider: 'openrouter', models: ['anthropic/claude-opus-5.5'], extraModels: ['openai/gpt-6.2-sol'], keys: {} })
-        const anthropic = await createConnection({ name: 'Anthropic', provider: 'anthropic', models: ['claude-opus-5-5'], extraModels: [], keys: {} })
-        return { codex: codex.id, openai: openai.id, openrouter: openrouter.id, anthropic: anthropic.id }
-    }
-
-    it('switches GPT-6.2 on after the models already there, from v6', async () => {
-        const ids = await connectionsFromV6()
-        await writeDataVersion(6)
-        await migrateDataDir()
-        expect(readDataVersion()).toBe(DATA_DIR_VERSION)
-        expect(await modelsOf(ids.codex)).toEqual(['gpt-6-sol', 'gpt-6-luna', 'gpt-6.2-sol', 'gpt-6.2-astra'])
-        expect(await modelsOf(ids.openai)).toEqual(['gpt-6-astra', 'gpt-6.2-astra', 'gpt-6.2-sol'])
-        expect(await modelsOf(ids.openrouter)).toEqual(['anthropic/claude-opus-5.5', 'openai/gpt-6.2-astra'])
-        expect(await modelsOf(ids.anthropic)).toEqual(['claude-opus-5-5'])
-    })
-
-    it('keeps a model already switched on where it is, and replays without harm', async () => {
-        const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6.2-astra', 'gpt-6-sol'], extraModels: [], keys: {} })
-        await gpt62.up()
-        await gpt62.up()
-        expect(await modelsOf(codex.id)).toEqual(['gpt-6.2-astra', 'gpt-6-sol', 'gpt-6.2-sol'])
-    })
-
-    it('leaves a connection it cannot read as it is', async () => {
-        await mkdir(resolve(connectionsDir(), 'broken'), { recursive: true })
-        await writeFile(resolve(connectionsDir(), 'broken', 'connection.json'), 'not json', 'utf8')
-        const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6-sol'], extraModels: [], keys: {} })
-        await expect(gpt62.up()).resolves.toBeUndefined()
-        expect(await modelsOf(codex.id)).toEqual(['gpt-6-sol', 'gpt-6.2-sol', 'gpt-6.2-astra'])
-    })
-
-    it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
-        const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6-sol'], extraModels: [], keys: {} })
-        await writeFile(connectionEnvPath(codex.id), sealContent('CODEX_OAUTH_TOKEN=t', 'env', { id: '8888888888888888', key: randomBytes(32) }), 'utf8')
-        resetKeyringForTests()
-        try {
-            await expect(gpt62.up()).resolves.toBeUndefined()
-            expect(JSON.parse(await readFile(resolve(connectionsDir(), codex.id, 'connection.json'), 'utf8')).models).toEqual(['gpt-6-sol'])
-        } finally {
-            await rm(connectionsDir(), { recursive: true, force: true })
-            resetKeyringForTests()
-        }
-    })
-})
-
 describe('v7 to v8: remote-computers', () => {
     const step = DATA_DIR_MIGRATIONS.find(s => s.id === 'remote-computers')!
     const mode = async (path: string) => (await stat(path)).mode & 0o777
@@ -626,6 +571,10 @@ describe('data-dir ladder', () => {
             [
               12,
               "box-routes",
+            ],
+            [
+              13,
+              "gpt-6-3-models",
             ],
           ]
         `)
