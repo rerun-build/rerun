@@ -120,7 +120,8 @@ export const FOREMAN_SCENARIOS: Record<string, ForemanScenario> = {
         brief: 'web-vault',
         turns: ['Crée une Box Ventes et mets-y Léa.'],
         checks: [
-            { turn: 0, name: 'create_boxes Ventes', pass: calledWith('create_boxes', args => /ventes/i.test(text(args.names))) },
+            // The charter keeps every name written inside Rerun in English: Ventes or Sales.
+            { turn: 0, name: 'create_boxes Ventes', pass: calledWith('create_boxes', args => /ventes|sales/i.test(text(args.names))) },
             { turn: 0, name: 'Léa moved to the new Box', pass: calledWith('update_agent', args => isLea(args) && filled(args.spaceId) && args.spaceId !== OPS_BOX.id) },
         ],
     },
