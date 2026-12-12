@@ -174,6 +174,32 @@ describe('responses for a build from before Grok', () => {
     })
 })
 
+// Android 26, the Play Store build, offered Custom endpoint with no Base URL field: Connect sent no
+// address and the hub answered "Invalid request" every time (RER-1060).
+describe('Android builds without the Base URL field', () => {
+    const customView: AiConnectionsView = {
+        ...view,
+        connections: [...view.connections, { id: 'cnx-custom', name: 'Uncensored', provider: 'custom', kind: 'key', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: 'https://llm.example.com/v1', extraModels: [], planWindows: [] }],
+        addable: [...view.addable, { provider: 'custom', kind: 'key', title: 'Custom endpoint', hint: '', suggestedName: 'Custom endpoint', guide: null }],
+    }
+
+    it.each(['android/1.0.4 (26)', 'android/1.0.4 (30)'])('no longer offers to add one to %s, and still lists the ones already there', client => {
+        const answer = aiConnectionsForClient(request(client), customView)
+        expect(answer.addable.map(entry => entry.provider)).toEqual(['claude', 'opencode'])
+        expect(answer.connections.map(connection => connection.id)).toEqual(['rerun', 'cnx-oc', 'cnx-custom'])
+    })
+
+    it('offers it from Android 31, whose form asks for the address', () => {
+        expect(aiConnectionsForClient(request('android/1.0.5 (31)'), customView)).toEqual(customView)
+    })
+
+    it('leaves the iPhone builds to their own first build', () => {
+        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '26')
+        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '26')
+        expect(aiConnectionsForClient(request('ios/1.0.4 (26)'), customView)).toEqual(customView)
+    })
+})
+
 // The App Store builds parse OpenCode from build 30: a hub that names no first build hid it from every
 // iPhone, the machine's default included (RER-396). Leaves with iOS 29, whose snapshot it reads.
 describe('the first iOS build of OpenCode', () => {
