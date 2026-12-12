@@ -149,6 +149,7 @@
         "deny": "Negar",
         "allow": "Permitir",
         "askChief": "Perguntar ao Chief of Staff",
-        "openInRerun": "Abrir no {brand}"
+        "openInRerun": "Abrir no {brand}",
+        "dismiss": "Ocultar"
     }
 }

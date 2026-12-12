@@ -149,6 +149,7 @@
         "deny": "رفض",
         "allow": "سماح",
         "askChief": "اسأل Chief of Staff",
-        "openInRerun": "فتح في {brand}"
+        "openInRerun": "فتح في {brand}",
+        "dismiss": "إخفاء"
     }
 }

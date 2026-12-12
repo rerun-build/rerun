@@ -23,7 +23,7 @@ function islandApi() {
     return desktopShell('notchIsland')?.notchIsland ?? null
 }
 
-// ⌘Y allows, ⌘N denies, ⌘1 to ⌘3 pick an option: read only while the pointer is over the request.
+// ⌘Y allows, ⌘N denies, ⌘1 to ⌘4 pick an option: read only while the pointer is over the request.
 function shortcutAnswer(event: KeyboardEvent, request: IslandRequest): string | null {
     if (!event.metaKey || event.altKey || event.ctrlKey) return null
     const key = event.key.toLowerCase()
@@ -114,19 +114,27 @@ export function NotchIslandWindow() {
         [note, dismiss]
     )
 
-    const takesKeys = over && alert?.kind === 'request' && !alert.request.open && !alert.request.busy
+    // Escape folds any request away; its answers only go once it can be answered here.
+    const takesKeys = over && alert?.kind === 'request'
     useEffect(() => {
         islandApi()?.setFocusable(takesKeys)
         if (!takesKeys || alert?.kind !== 'request') return
+        const answerable = !alert.request.open && !alert.request.busy
         const press = (event: KeyboardEvent) => {
-            const value = shortcutAnswer(event, alert.request)
+            if (event.key === 'Escape') {
+                event.preventDefault()
+                // A held key would fold the next request away too, before it was ever seen.
+                if (!event.repeat) dismiss()
+                return
+            }
+            const value = answerable ? shortcutAnswer(event, alert.request) : null
             if (!value) return
             event.preventDefault()
             void answer(alert.request, value)
         }
         window.addEventListener('keydown', press)
         return () => window.removeEventListener('keydown', press)
-    }, [takesKeys, alert, answer])
+    }, [takesKeys, alert, answer, dismiss])
 
     const askShortcut = view?.quickAskShortcut ? acceleratorKeycaps(view.quickAskShortcut, 'mac').join('') : null
 
@@ -143,6 +151,7 @@ export function NotchIslandWindow() {
                         onOpenMember={(member: CrewMember) => islandApi()?.open(member.id)}
                         onAnswer={(shown, value) => void answer(shown, value)}
                         onOpenRequest={() => note && openInApp(note)}
+                        onDismiss={dismiss}
                         onOpenDone={openDone}
                         onAsk={() => islandApi()?.ask()}
                     />

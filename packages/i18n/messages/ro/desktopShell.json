@@ -149,6 +149,7 @@
         "deny": "Refuzați",
         "allow": "Permiteți",
         "askChief": "Întrebați Chief of Staff",
-        "openInRerun": "Deschideți în {brand}"
+        "openInRerun": "Deschideți în {brand}",
+        "dismiss": "Ascunde"
     }
 }

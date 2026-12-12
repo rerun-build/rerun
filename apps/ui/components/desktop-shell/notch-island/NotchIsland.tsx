@@ -49,7 +49,7 @@ function alertSize(alert: IslandAlert, width: number, notch: NotchIslandNotch): 
 }
 
 function alertBody(alert: IslandAlert, context: DrawContext) {
-    return alert.kind === 'done' ? <DoneCard done={alert.done} onOpen={context.onOpenDone} /> : <RequestCard request={alert.request} onAnswer={context.onAnswer} onOpen={context.onOpenRequest} />
+    return alert.kind === 'done' ? <DoneCard done={alert.done} onOpen={context.onOpenDone} /> : <RequestCard request={alert.request} onAnswer={context.onAnswer} onOpen={context.onOpenRequest} onDismiss={context.onDismiss} />
 }
 
 // At rest, the buddies at work on the left and what waits on the right; open, one line per coworker
@@ -100,8 +100,19 @@ export function NotchIsland(props: IslandProps) {
     const [hovered, setHovered] = useHover()
     const hasNotch = props.hasNotch ?? true
     const notch = props.notch ?? NOTCH
+    // An alert that goes (answered, opened, folded away) under the pointer folds the island too, until
+    // the hover has really ended: it does not open on the crew under the pointer that just let the alert
+    // go, nor grow back under it while the hover's close delay runs out.
+    const hasAlert = Boolean(props.alert)
+    const [hadAlert, setHadAlert] = useState(hasAlert)
+    const [folded, setFolded] = useState(false)
+    if (hasAlert !== hadAlert) {
+        setHadAlert(hasAlert)
+        if (!hasAlert && hovered) setFolded(true)
+    }
+    if (folded && !hovered) setFolded(false)
     // A request or a run that ended holds the island open under the pointer that comes to answer it.
-    const phase: IslandPhase = props.alert ? 'alert' : hovered ? 'open' : 'rest'
+    const phase: IslandPhase = props.alert ? 'alert' : hovered && !folded ? 'open' : 'rest'
     const context: DrawContext = { ...props, phase, now, hasNotch, notch, gap: hasNotch ? notch.width : 8 }
     const drawn = draw(context)
     const bodyKey = phase === 'alert' && props.alert ? (props.alert.kind === 'done' ? props.alert.done.id : props.alert.request.id) : phase

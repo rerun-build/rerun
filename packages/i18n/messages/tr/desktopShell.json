@@ -149,6 +149,7 @@
         "deny": "Reddet",
         "allow": "İzin ver",
         "askChief": "Chief of Staff'a sor",
-        "openInRerun": "{brand}'da aç"
+        "openInRerun": "{brand}'da aç",
+        "dismiss": "Gizle"
     }
 }

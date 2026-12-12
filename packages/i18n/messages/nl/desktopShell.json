@@ -149,6 +149,7 @@
         "deny": "Weigeren",
         "allow": "Toestaan",
         "askChief": "Vraag het aan de Chief of Staff",
-        "openInRerun": "Openen in {brand}"
+        "openInRerun": "Openen in {brand}",
+        "dismiss": "Verbergen"
     }
 }

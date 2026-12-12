@@ -149,6 +149,7 @@
         "deny": "거부",
         "allow": "허용",
         "askChief": "Chief of Staff에게 묻기",
-        "openInRerun": "{brand}에서 열기"
+        "openInRerun": "{brand}에서 열기",
+        "dismiss": "숨기기"
     }
 }

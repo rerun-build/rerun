@@ -190,6 +190,7 @@
         "deny": "Deny",
         "allow": "Allow",
         "askChief": "Ask the Chief of Staff",
-        "openInRerun": "Open in {brand}"
+        "openInRerun": "Open in {brand}",
+        "dismiss": "Dismiss"
     }
 }

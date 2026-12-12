@@ -28,6 +28,8 @@ export type IslandProps = {
     onOpenMember?: (member: CrewMember) => void
     onAnswer?: (request: IslandRequest, answer: string) => void
     onOpenRequest?: (request: IslandRequest) => void
+    // Folds the island away without answering: the request still waits in the app.
+    onDismiss?: (request: IslandRequest) => void
     onOpenDone?: (done: IslandDone) => void
     onAsk?: () => void
 }

@@ -81,11 +81,17 @@ describe('islandRequestOf', () => {
         expect(request).toMatchObject({ status: 'awaiting_question', text: 'Which format?', options: ['PDF', 'Notion'], busy: true })
     })
 
+    it('answers on the spot a choice between three variants and none of them', () => {
+        const question = note('q', 'awaiting_question', '2026-12-11T09:00:00Z')
+        const variants = { questions: [{ header: 'SYN-1924', question: 'Which variant do you keep?', options: ['A', 'B', 'C', 'None'] }] }
+        expect(islandRequestOf(question, 'Sam', ready({ kind: 'question', input: variants }), false)).toMatchObject({ options: ['A', 'B', 'C', 'None'] })
+    })
+
     it('sends to the app what the island cannot answer', () => {
         const question = note('q', 'awaiting_question', '2026-12-11T09:00:00Z')
         const several = { questions: [{ question: 'One?', options: ['a'] }, { question: 'Two?', options: ['b'] }] }
         expect(islandRequestOf(question, 'Sam', ready({ kind: 'question', input: several }), false).open).toBe(true)
-        expect(islandRequestOf(question, 'Sam', ready({ kind: 'question', input: { question: 'Pick', options: ['1', '2', '3', '4'] } }), false).open).toBe(true)
+        expect(islandRequestOf(question, 'Sam', ready({ kind: 'question', input: { question: 'Pick', options: ['1', '2', '3', '4', '5'] } }), false).open).toBe(true)
         expect(islandRequestOf(question, 'Sam', ready({ kind: 'question', input: { question: 'Pick', options: ['1', '2'], multiple: true } }), false).open).toBe(true)
         expect(islandRequestOf(question, 'Sam', ready({ kind: 'secret', input: {} }), false).open).toBe(true)
         expect(islandRequestOf(question, 'Sam', { state: 'unreadable' }, false).open).toBe(true)

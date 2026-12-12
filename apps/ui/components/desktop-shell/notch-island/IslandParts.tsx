@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
 import { Orb } from '@/components/foreman/Orb'
+import { XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { sinceMs, type IslandDone, type IslandRequest } from './island-model'
@@ -76,8 +77,15 @@ export function CrewMemberRow({ member, now, onOpen }: { member: CrewMember; now
     )
 }
 
-/** A request answered in the island: allow or deny, or one of the options, each with its shortcut. */
-export function RequestCard({ request, onAnswer, onOpen }: { request: IslandRequest; onAnswer?: (request: IslandRequest, answer: string) => void; onOpen?: (request: IslandRequest) => void }) {
+type RequestCardProps = {
+    request: IslandRequest
+    onAnswer?: (request: IslandRequest, answer: string) => void
+    onOpen?: (request: IslandRequest) => void
+    onDismiss?: (request: IslandRequest) => void
+}
+
+/** A request answered in the island: allow or deny, or one of the options, each with its shortcut; or folded away for later. */
+export function RequestCard({ request, onAnswer, onOpen, onDismiss }: RequestCardProps) {
     const t = useTranslations('desktopShell.notchIsland')
     const answer = (value: string) => onAnswer?.(request, value)
     const busy = request.busy === true
@@ -89,6 +97,9 @@ export function RequestCard({ request, onAnswer, onOpen }: { request: IslandRequ
                     <span className="text-sm font-medium text-foreground">{request.status === 'awaiting_approval' ? t('needsGo', { name: request.name }) : t('asks', { name: request.name })}</span>
                     <p className="line-clamp-2 text-sm text-muted-foreground">{request.text}</p>
                 </div>
+                <Button variant="ghost" size="icon-xs" aria-label={t('dismiss')} title={t('dismiss')} onClick={event => event.detail <= 1 && onDismiss?.(request)} className="-me-1.5 shrink-0 rounded-full text-muted-foreground hover:bg-white/8 hover:text-foreground">
+                    <XIcon />
+                </Button>
             </div>
             {request.open ? (
                 <div className="mt-auto flex justify-end">

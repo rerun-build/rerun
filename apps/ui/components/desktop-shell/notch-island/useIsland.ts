@@ -29,8 +29,8 @@ function playIslandSound(sound: IslandSound): void {
 /**
  * The note the island opens on by itself, out of what a coworker said since the window opened, or
  * since the main window moved to another workspace: never what already waited. A request stays until
- * it is answered, here or anywhere else, and the next one waits its turn; a run that ended goes after
- * a few seconds. One short sound as each note comes in.
+ * it is answered, here or anywhere else, or folded away by the person, and the next one waits its
+ * turn; a run that ended goes after a few seconds. One short sound as each note comes in.
  */
 export function useIslandAlert(published: readonly CoworkerDockNote[] | undefined, workspaceKey: string | undefined, held: boolean, sounds: boolean) {
     const notes = published ?? NO_NOTES
