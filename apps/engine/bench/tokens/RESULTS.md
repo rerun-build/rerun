@@ -193,7 +193,49 @@ tokens of the whole conversation, every model call added, cache reads included.
   no browser draws them) and `cos-shared-db` once on Haiku (the hub's twin of the shared database).
 - Floor budget (`src/runtime/__fixtures__/floor-budget.foreman.json`): 109 → 82 tools, 108,398 → 73,660
   characters of schemas; the prompt 48,380 → 49,925 (the groups on demand are named in it).
-- Codex: its subscription hit its usage limit during the day; its runs are in the pull requests once it reset.
+- At the very top (the review, with the library back in the list), on four scenarios, 3 runs a side:
+
+| scenario | provider | before tokens (n) | after tokens (n) | change | calls b→a | tools b→a | checks b→a | held misses |
+|---|---|---|---|---|---|---|---|---|
+| cos-board-mcp | claude | 115,532 (5) | 86,701 (3) | -25.0 % beyond noise | 1.0 → 1.0 | 1.8 → 1.0 | 5/10 → 6/6 | 0 |
+| cos-board-mcp | openrouter | 115,003 (3) | 86,360 (3) | -24.9 % beyond noise | 2.0 → 2.0 | 2.0 → 1.0 | 3/6 → 6/6 | 0 |
+| cos-hello | claude | 58,030 (5) | 46,186 (3) | -20.4 % beyond noise | 1.0 → 1.0 | 0.0 → 0.0 | 10/10 → 6/6 | 0 |
+| cos-hello | openrouter | 58,118 (3) | 46,040 (3) | -20.8 % beyond noise | 1.3 → 1.0 | 0.0 → 0.0 | 6/6 → 6/6 | 0 |
+| cos-notion | claude | 480,193 (5) | 385,422 (3) | -19.7 % beyond noise | 2.0 → 2.0 | 6.0 → 6.0 | 15/15 → 9/9 | 0 |
+| cos-notion | openrouter | 373,324 (3) | 324,617 (3) | -13.0 % beyond noise | 7.3 → 7.7 | 4.0 → 4.0 | 9/9 → 9/9 | 0 |
+| cos-template | claude | 233,218 (5) | 185,851 (3) | -20.3 % beyond noise | 1.0 → 1.0 | 3.0 → 3.0 | 10/10 → 6/6 | 0 |
+| cos-template | openrouter | 252,985 (3) | 185,858 (3) | -26.5 % beyond noise | 5.3 → 4.3 | 3.7 → 3.7 | 6/6 → 6/6 | 0 |
+| **all** | claude | 886,972 | 704,160 | -20.6 % | | | | |
+| **all** | openrouter | 799,431 | 642,875 | -19.6 % | | | | |
+
+- Codex (`gpt-5.6-terra`, its subscription), base → top, measured once its usage limit reset (base 5 runs,
+  top 3):
+
+| scenario | provider | before tokens (n) | after tokens (n) | change | calls b→a | tools b→a | checks b→a | held misses |
+|---|---|---|---|---|---|---|---|---|
+| cos-board-mcp | codex | 69,178 (5) | 57,461 (3) | -16.9 % beyond noise | 1.0 → 1.0 | 1.0 → 1.0 | 5/10 → 6/6 | 0 |
+| cos-board-web | codex | 69,586 (4) | 60,879 (3) | -12.5 % beyond noise | 1.0 → 1.0 | 1.0 → 1.0 | 4/4 → 3/3 | 0 |
+| cos-boxes | codex | 146,915 (5) | 217,215 (3) | +47.9 %  | 1.0 → 1.0 | 3.2 → 5.3 | 10/10 → 6/6 | 0 |
+| cos-create | codex | 232,614 (5) | 202,130 (3) | -13.1 %  | 1.0 → 1.0 | 5.4 → 5.0 | 5/5 → 3/3 | 0 |
+| cos-delegate | codex | 161,668 (5) | 112,562 (3) | -30.4 %  | 1.0 → 1.0 | 2.6 → 2.7 | 10/10 → 6/6 | 0 |
+| cos-hello | codex | 34,727 (5) | 30,359 (3) | -12.6 % beyond noise | 1.0 → 1.0 | 0.0 → 0.0 | 10/10 → 6/6 | 0 |
+| cos-invite | codex | 69,601 (5) | 112,547 (3) | +61.7 %  | 1.0 → 1.0 | 1.0 → 2.0 | 5/5 → 3/3 | 0 |
+| cos-model | codex | 174,978 (5) | 166,453 (3) | -4.9 %  | 1.0 → 1.0 | 3.0 → 4.0 | 10/10 → 6/6 | 0 |
+| cos-notion | codex | 385,787 (5) | 371,044 (3) | -3.8 %  | 2.0 → 2.0 | 6.0 → 6.7 | 15/15 → 9/9 | 0 |
+| cos-profile | codex | 125,897 (5) | 92,405 (3) | -26.6 % beyond noise | 1.0 → 1.0 | 2.4 → 2.0 | 5/5 → 3/3 | 0 |
+| cos-recall | codex | 157,641 (4) | 122,643 (3) | -22.2 % beyond noise | 2.0 → 2.0 | 2.5 → 2.0 | 8/8 → 6/6 | 0 |
+| cos-schedule | codex | 191,226 (3) | 136,496 (3) | -28.6 % beyond noise | 1.0 → 1.0 | 4.0 → 3.3 | 6/6 → 6/6 | 0 |
+| cos-secret | codex | 141,143 (5) | 165,580 (3) | +17.3 %  | 1.0 → 1.0 | 2.6 → 3.3 | 5/5 → 3/3 | 0 |
+| cos-shared-db | codex | 175,024 (5) | 207,227 (3) | +18.4 %  | 1.0 → 1.0 | 4.0 → 5.0 | 15/15 → 9/9 | 0 |
+| cos-skill | codex | 176,211 (5) | 186,453 (3) | +5.8 %  | 1.0 → 1.0 | 4.0 → 4.3 | 0/10 → 6/6 | 0 |
+| cos-template | codex | 139,839 (5) | 208,640 (3) | +49.2 %  | 1.0 → 1.0 | 3.0 → 5.0 | 10/10 → 6/6 | 0 |
+| cos-update | codex | 197,250 (5) | 196,478 (3) | -0.4 %  | 1.0 → 1.0 | 4.0 → 5.0 | 9/10 → 6/6 | 0 |
+| **all** | codex | 2,649,285 | 2,646,573 | -0.1 % | | | | |
+
+  The floor drops 12.6 % beyond the noise; `cos-skill` goes from 0/10 to 6/6, where at the base Codex wrote a
+  skill of its own instead of Léa's (the twin trap of RER-616), since a coworker's skills are now a group of
+  their own; the scenarios built on a family reached on demand pay their search (`cos-invite`,
+  `cos-template`, `cos-boxes`).
 - OpenRouter spend of the whole measurement: about 2 $.
 
 ## Tried, not kept
