@@ -9,7 +9,8 @@
         "error": "Lỗi",
         "output": "Đầu ra",
         "completedInMs": "Hoàn thành trong {ms}ms",
-        "completedInSeconds": "Hoàn thành trong {seconds}s"
+        "completedInSeconds": "Hoàn thành trong {seconds}s",
+        "tableAction": "{action, select, created {Đã tạo bảng} updated {Đã cập nhật bảng} other {Đã đọc bảng}}"
     },
     "reasoning": {
         "thinking": "Đang suy nghĩ...",

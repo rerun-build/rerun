@@ -79,7 +79,12 @@
         "count": "{count, plural, one {# kaynak} other {# kaynak}}"
     },
     "table": {
-        "partial": "{shown} / {total}"
+        "partial": "{shown} / {total}",
+        "open": "Tabloyu aç",
+        "openTable": "{table} tablosunu aç",
+        "rowsAndColumns": "{rows, plural, one {# satır} other {# satır}} · {columns, plural, one {# sütun} other {# sütun}}",
+        "boxDatabase": "Box veritabanı",
+        "empty": "Bu tabloda henüz satır yok."
     },
     "published": {
         "asksPublic": "{coworker}, bağlantıya sahip herkesin açabilmesini istiyor",

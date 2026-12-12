@@ -9,7 +9,8 @@
         "error": "Помилка",
         "output": "Результат",
         "completedInMs": "Виконано за {ms} мс",
-        "completedInSeconds": "Виконано за {seconds} с"
+        "completedInSeconds": "Виконано за {seconds} с",
+        "tableAction": "{action, select, created {Таблицю створено} updated {Таблицю оновлено} other {Таблицю прочитано}}"
     },
     "reasoning": {
         "thinking": "Думає...",

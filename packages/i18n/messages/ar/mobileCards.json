@@ -79,7 +79,12 @@
         "count": "{count, plural, zero {لا مصادر} one {مصدر واحد} two {مصدران} few {# مصادر} many {# مصدرًا} other {# مصدر}}"
     },
     "table": {
-        "partial": "{shown} من {total}"
+        "partial": "{shown} من {total}",
+        "open": "افتح الجدول",
+        "openTable": "افتح الجدول {table}",
+        "rowsAndColumns": "{rows, plural, zero {لا صفوف} one {صف واحد} two {صفّان} few {# صفوف} many {# صفًا} other {# صف}} · {columns, plural, zero {لا أعمدة} one {عمود واحد} two {عمودان} few {# أعمدة} many {# عمودًا} other {# عمود}}",
+        "boxDatabase": "قاعدة بيانات Box",
+        "empty": "لا توجد صفوف في هذا الجدول بعد."
     },
     "published": {
         "asksPublic": "يريد {coworker} أن يتمكن أي شخص لديه الرابط من فتحه",

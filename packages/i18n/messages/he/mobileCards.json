@@ -79,7 +79,12 @@
         "count": "{count, plural, one {מקור אחד} two {# מקורות} other {# מקורות}}"
     },
     "table": {
-        "partial": "{shown} מתוך {total}"
+        "partial": "{shown} מתוך {total}",
+        "open": "פתיחת הטבלה",
+        "openTable": "פתיחת הטבלה {table}",
+        "rowsAndColumns": "{rows, plural, one {שורה אחת} two {# שורות} other {# שורות}} · {columns, plural, one {עמודה אחת} two {# עמודות} other {# עמודות}}",
+        "boxDatabase": "מסד הנתונים של ה-Box",
+        "empty": "בטבלה הזו עדיין אין שורות."
     },
     "published": {
         "asksPublic": "{coworker} רוצה שכל מי שיש לו את הקישור יוכל לפתוח אותו",

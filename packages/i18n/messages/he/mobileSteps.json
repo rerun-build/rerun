@@ -9,7 +9,8 @@
         "error": "שגיאה",
         "output": "פלט",
         "completedInMs": "הושלם תוך {ms} אלפיות שנייה",
-        "completedInSeconds": "הושלם תוך {seconds} שניות"
+        "completedInSeconds": "הושלם תוך {seconds} שניות",
+        "tableAction": "{action, select, created {טבלה נוצרה} updated {טבלה עודכנה} other {טבלה נקראה}}"
     },
     "reasoning": {
         "thinking": "חושב...",

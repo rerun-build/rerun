@@ -9,7 +9,8 @@
         "error": "错误",
         "output": "输出",
         "completedInMs": "用时 {ms} 毫秒",
-        "completedInSeconds": "用时 {seconds} 秒"
+        "completedInSeconds": "用时 {seconds} 秒",
+        "tableAction": "{action, select, created {已创建表} updated {已更新表} other {已读取表}}"
     },
     "reasoning": {
         "thinking": "思考中...",

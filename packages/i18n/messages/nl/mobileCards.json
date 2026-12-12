@@ -79,7 +79,12 @@
         "count": "{count, plural, one {# bron} other {# bronnen}}"
     },
     "table": {
-        "partial": "{shown} van {total}"
+        "partial": "{shown} van {total}",
+        "open": "Tabel openen",
+        "openTable": "Tabel {table} openen",
+        "rowsAndColumns": "{rows, plural, one {# rij} other {# rijen}} · {columns, plural, one {# kolom} other {# kolommen}}",
+        "boxDatabase": "Database van de Box",
+        "empty": "Deze tabel heeft nog geen rijen."
     },
     "published": {
         "asksPublic": "{coworker} wil dat iedereen met de link het kan openen",

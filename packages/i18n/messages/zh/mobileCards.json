@@ -79,7 +79,12 @@
         "count": "{count, plural, other {# 个来源}}"
     },
     "table": {
-        "partial": "{shown} / {total}"
+        "partial": "{shown} / {total}",
+        "open": "打开表格",
+        "openTable": "打开 {table} 表",
+        "rowsAndColumns": "{rows, plural, other {# 行}} · {columns, plural, other {# 列}}",
+        "boxDatabase": "Box 数据库",
+        "empty": "该表暂无数据。"
     },
     "published": {
         "asksPublic": "{coworker} 希望任何拥有链接的人都能打开它",

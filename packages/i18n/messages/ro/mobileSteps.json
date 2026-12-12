@@ -9,7 +9,8 @@
         "error": "Eroare",
         "output": "Rezultat",
         "completedInMs": "Finalizat în {ms} ms",
-        "completedInSeconds": "Finalizat în {seconds} s"
+        "completedInSeconds": "Finalizat în {seconds} s",
+        "tableAction": "{action, select, created {Tabel creat} updated {Tabel actualizat} other {Tabel citit}}"
     },
     "reasoning": {
         "thinking": "Se gândește...",

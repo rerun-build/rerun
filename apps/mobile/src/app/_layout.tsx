@@ -134,6 +134,7 @@ function App() {
                                         <Stack.Screen name="search" options={{ animation: 'fade' }} />
                                         <Stack.Screen name="coworker/[id]/index" />
                                         <Stack.Screen name="coworker/[id]/files" />
+                                        <Stack.Screen name="coworker/[id]/table" options={sheetOptions(scheme, [0.6, 1])} />
                                         <Stack.Screen name="coworker/[id]/apps" />
                                         <Stack.Screen name="coworker/[id]/catalog" />
                                         <Stack.Screen name="coworker/[id]/add-app" />

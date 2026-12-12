@@ -79,7 +79,12 @@
         "count": "{count, plural, other {# nguồn}}"
     },
     "table": {
-        "partial": "{shown}/{total}"
+        "partial": "{shown}/{total}",
+        "open": "Mở bảng",
+        "openTable": "Mở bảng {table}",
+        "rowsAndColumns": "{rows, plural, other {# hàng}} · {columns, plural, other {# cột}}",
+        "boxDatabase": "Cơ sở dữ liệu của Box",
+        "empty": "Bảng này chưa có hàng nào."
     },
     "published": {
         "asksPublic": "{coworker} muốn bất kỳ ai có liên kết đều mở được",

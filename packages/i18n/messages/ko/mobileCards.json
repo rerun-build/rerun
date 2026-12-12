@@ -79,7 +79,12 @@
         "count": "{count, plural, other {출처 #개}}"
     },
     "table": {
-        "partial": "{total} 중 {shown}"
+        "partial": "{total} 중 {shown}",
+        "open": "테이블 열기",
+        "openTable": "{table} 테이블 열기",
+        "rowsAndColumns": "{rows, plural, other {행 #개}} · {columns, plural, other {열 #개}}",
+        "boxDatabase": "Box 데이터베이스",
+        "empty": "이 테이블에는 아직 행이 없어요."
     },
     "published": {
         "asksPublic": "{coworker}: 링크가 있는 누구나 열 수 있게 해 달라는 요청이에요",

@@ -9,7 +9,8 @@
         "error": "خطأ",
         "output": "المخرجات",
         "completedInMs": "اكتمل في {ms} ملّي ثانية",
-        "completedInSeconds": "اكتمل في {seconds} ث"
+        "completedInSeconds": "اكتمل في {seconds} ث",
+        "tableAction": "{action, select, created {تم إنشاء الجدول} updated {تم تحديث الجدول} other {تمت قراءة الجدول}}"
     },
     "reasoning": {
         "thinking": "يفكّر...",

@@ -79,7 +79,12 @@
         "count": "{count, plural, one {# source} other {# sources}}"
     },
     "table": {
-        "partial": "{shown} of {total}"
+        "partial": "{shown} of {total}",
+        "open": "Open the table",
+        "openTable": "Open the {table} table",
+        "rowsAndColumns": "{rows, plural, one {# row} other {# rows}} · {columns, plural, one {# column} other {# columns}}",
+        "boxDatabase": "Box database",
+        "empty": "This table has no rows yet."
     },
     "published": {
         "asksPublic": "{coworker} wants anyone with the link to open it",
