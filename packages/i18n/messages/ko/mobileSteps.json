@@ -9,7 +9,8 @@
         "error": "오류",
         "output": "출력",
         "completedInMs": "{ms}ms 만에 완료",
-        "completedInSeconds": "{seconds}초 만에 완료"
+        "completedInSeconds": "{seconds}초 만에 완료",
+        "tableAction": "{action, select, created {테이블 생성됨} updated {테이블 업데이트됨} other {테이블 읽음}}"
     },
     "reasoning": {
         "thinking": "생각하는 중...",

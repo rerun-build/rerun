@@ -9,7 +9,8 @@
         "error": "Fout",
         "output": "Uitvoer",
         "completedInMs": "Klaar in {ms}ms",
-        "completedInSeconds": "Klaar in {seconds}s"
+        "completedInSeconds": "Klaar in {seconds}s",
+        "tableAction": "{action, select, created {Tabel aangemaakt} updated {Tabel bijgewerkt} other {Tabel gelezen}}"
     },
     "reasoning": {
         "thinking": "Aan het nadenken...",

@@ -1,4 +1,4 @@
-import { mobileApi, type CoworkerFiles, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineKind, type RoutineView, type SkillSummary } from '@rerun/contracts'
+import { mobileApi, type CoworkerFiles, type CoworkerTable, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineKind, type RoutineView, type SkillSummary } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -22,6 +22,10 @@ export async function deleteCoworker(caller: Caller, agentId: string): Promise<v
 
 export async function fetchCoworkerFiles(caller: Caller, agentId: string): Promise<CoworkerFiles> {
     return hub(mobileApi.listAgentFiles, { ...caller, params: { id: agentId } })
+}
+
+export async function fetchCoworkerTable(caller: Caller, agentId: string, table: string, scope: CoworkerTable['scope']): Promise<CoworkerTable> {
+    return hub(mobileApi.readAgentTable, { ...caller, params: { id: agentId, table }, query: { scope } })
 }
 
 export async function fetchInstalledServices(caller: Caller, agentId: string): Promise<InstalledServiceView[]> {

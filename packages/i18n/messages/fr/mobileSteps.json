@@ -9,7 +9,8 @@
         "error": "Erreur",
         "output": "Sortie",
         "completedInMs": "Terminé en {ms} ms",
-        "completedInSeconds": "Terminé en {seconds} s"
+        "completedInSeconds": "Terminé en {seconds} s",
+        "tableAction": "{action, select, created {Table créée} updated {Table mise à jour} other {Table lue}}"
     },
     "reasoning": {
         "thinking": "Réflexion...",

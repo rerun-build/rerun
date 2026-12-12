@@ -9,7 +9,8 @@
         "error": "Hata",
         "output": "Çıktı",
         "completedInMs": "{ms} ms içinde tamamlandı",
-        "completedInSeconds": "{seconds} sn içinde tamamlandı"
+        "completedInSeconds": "{seconds} sn içinde tamamlandı",
+        "tableAction": "{action, select, created {Tablo oluşturuldu} updated {Tablo güncellendi} other {Tablo okundu}}"
     },
     "reasoning": {
         "thinking": "Düşünüyor...",

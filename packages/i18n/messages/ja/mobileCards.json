@@ -79,7 +79,12 @@
         "count": "{count, plural, other {#件のソース}}"
     },
     "table": {
-        "partial": "{shown}/{total}"
+        "partial": "{shown}/{total}",
+        "open": "テーブルを開く",
+        "openTable": "{table}テーブルを開く",
+        "rowsAndColumns": "{rows, plural, other {#行}} · {columns, plural, other {#列}}",
+        "boxDatabase": "Boxのデータベース",
+        "empty": "このテーブルにはまだ行がありません。"
     },
     "published": {
         "asksPublic": "{coworker}が、リンクを知っている全員が開けるようにしたいと求めています",

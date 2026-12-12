@@ -79,7 +79,12 @@
         "count": "{count, plural, one {# sursă} few {# surse} other {# de surse}}"
     },
     "table": {
-        "partial": "{shown} din {total}"
+        "partial": "{shown} din {total}",
+        "open": "Deschideți tabelul",
+        "openTable": "Deschideți tabelul {table}",
+        "rowsAndColumns": "{rows, plural, one {# rând} few {# rânduri} other {# de rânduri}} · {columns, plural, one {# coloană} few {# coloane} other {# de coloane}}",
+        "boxDatabase": "Baza de date a Box-ului",
+        "empty": "Acest tabel nu are încă niciun rând."
     },
     "published": {
         "asksPublic": "{coworker} vrea ca oricine are linkul să o poată deschide",

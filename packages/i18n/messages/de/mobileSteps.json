@@ -9,7 +9,8 @@
         "error": "Fehler",
         "output": "Ausgabe",
         "completedInMs": "Fertig in {ms} ms",
-        "completedInSeconds": "Fertig in {seconds} s"
+        "completedInSeconds": "Fertig in {seconds} s",
+        "tableAction": "{action, select, created {Tabelle erstellt} updated {Tabelle aktualisiert} other {Tabelle gelesen}}"
     },
     "reasoning": {
         "thinking": "Denkt nach...",

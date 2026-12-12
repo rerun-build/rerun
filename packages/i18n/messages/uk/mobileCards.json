@@ -79,7 +79,12 @@
         "count": "{count, plural, one {# джерело} few {# джерела} many {# джерел} other {# джерела}}"
     },
     "table": {
-        "partial": "{shown} з {total}"
+        "partial": "{shown} з {total}",
+        "open": "Відкрити таблицю",
+        "openTable": "Відкрити таблицю {table}",
+        "rowsAndColumns": "{rows, plural, one {# рядок} few {# рядки} many {# рядків} other {# рядка}} · {columns, plural, one {# стовпець} few {# стовпці} many {# стовпців} other {# стовпця}}",
+        "boxDatabase": "База даних Box",
+        "empty": "У цій таблиці ще немає рядків."
     },
     "published": {
         "asksPublic": "{coworker} хоче, щоб посилання міг відкрити будь-хто",

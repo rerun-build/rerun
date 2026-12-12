@@ -79,7 +79,12 @@
         "count": "{count, plural, other {# 個來源}}"
     },
     "table": {
-        "partial": "{shown}/{total}"
+        "partial": "{shown}/{total}",
+        "open": "開啟資料表",
+        "openTable": "開啟 {table} 資料表",
+        "rowsAndColumns": "{rows, plural, other {# 列}} · {columns, plural, other {# 欄}}",
+        "boxDatabase": "Box 資料庫",
+        "empty": "該資料表目前沒有資料列。"
     },
     "published": {
         "asksPublic": "{coworker} 希望任何擁有連結的人都能開啟",

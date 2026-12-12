@@ -79,7 +79,12 @@
         "count": "{count, plural, one {# fonte} other {# fontes}}"
     },
     "table": {
-        "partial": "{shown} de {total}"
+        "partial": "{shown} de {total}",
+        "open": "Abrir a tabela",
+        "openTable": "Abrir a tabela {table}",
+        "rowsAndColumns": "{rows, plural, one {# linha} other {# linhas}} · {columns, plural, one {# coluna} other {# colunas}}",
+        "boxDatabase": "Banco de dados da Box",
+        "empty": "Esta tabela ainda não tem linhas."
     },
     "published": {
         "asksPublic": "{coworker} quer que qualquer pessoa com o link possa abri-lo",

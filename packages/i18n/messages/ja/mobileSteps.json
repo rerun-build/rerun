@@ -9,7 +9,8 @@
         "error": "エラー",
         "output": "出力",
         "completedInMs": "{ms}ミリ秒で完了",
-        "completedInSeconds": "{seconds}秒で完了"
+        "completedInSeconds": "{seconds}秒で完了",
+        "tableAction": "{action, select, created {テーブルを作成しました} updated {テーブルを更新しました} other {テーブルを読み取りました}}"
     },
     "reasoning": {
         "thinking": "考え中...",
