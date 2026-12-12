@@ -17,7 +17,7 @@ vi.mock('@/supabase/supabase-helpers', () => ({ selectMaybeSingle, selectAll }))
 
 const english = { title: 'Calendar sync', body_md: 'Read [the guide](https://docs.rerun.build/calendar).\n\n![Calendar](https://cdn.rerun.build/a.png)', image_alt: 'A calendar' }
 const source = changelogSourceHash(english)
-const OTHER_LOCALES = 15
+const OTHER_LOCALES = 16
 
 const row = (translations: Json = {}, level = 'highlight') => ({ id: 'entry-id', slug: 'calendar-sync', ...english, level, translations })
 
