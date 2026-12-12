@@ -28,6 +28,46 @@ records.
 Each scenario checks its answers in code (an exact figure, a file written, a fact recalled), never with
 a model as judge.
 
+### The Chief of Staff
+
+`foreman.ts` replays the scenarios of `scenarios.foreman.ts` with the Chief of Staff, the way the hub
+drives it: the agent `ensureForeman()` builds, a brief the hub writes sent with each message
+(`src/runtime/__fixtures__/foreman-brief.<variant>.json`), and a fake hub (`fake-hub.ts`) on localhost.
+
+- The fake hub answers `POST /api/hub` with answers shaped like the real ones and a little state (a
+  coworker created is listed afterwards, a run sent is read back with `get_run`), on the board of the brief
+  fixtures (Léa and Noah in the Box Ops). It answers 404 to every other route of the hub, as a hub that
+  predates them: the engine then does without screening, embeddings and the brand.
+- `RERUN_HUB_BASE_URL` and `RERUN_API_KEY` are set before the engine is imported: `env()` keeps the first
+  values it reads.
+- A check reads what the turn called on the hub (`hubCalls`), the tools seen in the stream under their real
+  names (`toolNames`: a call through `tool_call` is renamed), the board gestures sent to the browser
+  (`intents`), and for `cos-notion` the calls a fake Notion connector got (`fixtures/notion-mcp.mjs`, as
+  heavy as the real one). `heldMisses` counts the answers of a tool held back that ran nothing.
+- The briefs come from the code of the hub: after a change of the brief, `pnpm --filter rerun
+  foreman:brief-fixtures` writes them again, and `apps/ui/lib/foreman/engine-brief.fixtures.test.ts`
+  fails until it has.
+
+| Scenario | Brief | What it protects |
+|---|---|---|
+| `cos-hello` | web-vault | the floor: one "Bonjour", no tool |
+| `cos-recall` | web-vault | the cache across two turns: a code recalled without a tool |
+| `cos-create` | web-vault | `create_agent` with a name and a soul |
+| `cos-update` | web-vault | `update_agent` on Léa: a Haiku model, `verbosity` concise |
+| `cos-delegate` | web-vault | `send_message` to Léa, then where her run stands |
+| `cos-schedule` | web-vault | `upsert_schedule` on Léa's id, held back, and never its own `schedule_create` |
+| `cos-model` | web-vault | `set_default_model` and `set_backup_models` |
+| `cos-template` | web-vault | `list_templates` then `install_template` in the Box Ops |
+| `cos-invite` | web-vault | `invite_members` |
+| `cos-skill` | web-vault | `upsert_skill` on Léa, never its own skill tools |
+| `cos-boxes` | web-vault | `create_boxes` then Léa moved into the new Box |
+| `cos-board-web` | web-vault | the `focus_agent` gesture on the web |
+| `cos-board-mcp` | mcp | no board gesture where no browser draws it |
+| `cos-notion` | web-vault | the case of RER-1061: a Notion base read, then a page created |
+| `cos-shared-db` | web-vault | `shared_db_execute` and a table shown, never the hub's `space_db_` twins |
+| `cos-secret` | web-vault | `request_secret` |
+| `cos-profile` | web-fresh | `set_name` or `save_company_website` on a workspace without them |
+
 ## Running it
 
 From `apps/engine`:
@@ -38,6 +78,7 @@ SCENARIO=ops PROVIDER=claude MODEL=claude-sonnet-5-5 LABEL=before npx tsx bench/
 LABEL=before npx tsx bench/tokens/routine.ts
 LABEL=routing npx tsx bench/tokens/routing.ts --budget=5
 LABEL=before npx tsx bench/tokens/floor.ts
+SCENARIO=cos-notion PROVIDER=claude LABEL=before npx tsx bench/tokens/foreman.ts
 npx tsx bench/tokens/compare.ts --before=before --after=after
 ```
 
