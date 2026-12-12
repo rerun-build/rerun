@@ -43,6 +43,7 @@
     "notAuthorized": "Yetkiniz yok",
     "adminOnly": "Bunu yalnızca çalışma alanının bir yöneticisi yapabilir",
     "spaceNotFound": "Alan bulunamadı",
+    "tableNotFound": "Bu tablo artık veritabanında yok",
     "sessionNotFound": "Oturum bulunamadı",
     "conversationNotFound": "Sohbet bulunamadı",
     "conversationNotRenamable": "Genel adını korur.",

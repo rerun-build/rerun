@@ -43,6 +43,7 @@
     "notAuthorized": "権限がありません",
     "adminOnly": "この操作ができるのはワークスペースの管理者のみです",
     "spaceNotFound": "スペースが見つかりません",
+    "tableNotFound": "このテーブルはデータベースにもうありません",
     "sessionNotFound": "セッションが見つかりません",
     "conversationNotFound": "会話が見つかりません",
     "conversationNotRenamable": "「全般」の名前は変更できません。",

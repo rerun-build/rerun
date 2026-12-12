@@ -43,6 +43,7 @@
     "notAuthorized": "Geen toegang",
     "adminOnly": "Alleen een admin van de workspace kan dit doen",
     "spaceNotFound": "Space niet gevonden",
+    "tableNotFound": "Deze tabel staat niet meer in de database",
     "sessionNotFound": "Sessie niet gevonden",
     "conversationNotFound": "Gesprek niet gevonden",
     "conversationNotRenamable": "General houdt zijn naam.",

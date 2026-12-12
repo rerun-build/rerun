@@ -139,6 +139,7 @@
     "notAuthorized": "Not authorized",
     "adminOnly": "Only an admin of the workspace can do this",
     "spaceNotFound": "Space not found",
+    "tableNotFound": "This table is no longer in the database",
     "sessionNotFound": "Session not found",
     "conversationNotFound": "Conversation not found",
     "conversationNotRenamable": "General keeps its name.",

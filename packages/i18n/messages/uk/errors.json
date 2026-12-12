@@ -43,6 +43,7 @@
     "notAuthorized": "Немає дозволу",
     "adminOnly": "Це може зробити лише адміністратор робочого простору",
     "spaceNotFound": "Простір не знайдено",
+    "tableNotFound": "Цієї таблиці більше немає в базі даних",
     "sessionNotFound": "Сеанс не знайдено",
     "conversationNotFound": "Розмову не знайдено",
     "conversationNotRenamable": "General зберігає свою назву.",

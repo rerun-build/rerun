@@ -43,6 +43,7 @@
     "notAuthorized": "未获授权",
     "adminOnly": "只有工作区管理员可以执行此操作",
     "spaceNotFound": "未找到空间",
+    "tableNotFound": "该表已不在数据库中",
     "sessionNotFound": "未找到会话",
     "conversationNotFound": "未找到对话",
     "conversationNotRenamable": "常规对话保留其名称。",

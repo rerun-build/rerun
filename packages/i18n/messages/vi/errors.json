@@ -43,6 +43,7 @@
     "notAuthorized": "Không có quyền",
     "adminOnly": "Chỉ quản trị viên của workspace mới có thể thực hiện việc này",
     "spaceNotFound": "Không tìm thấy không gian",
+    "tableNotFound": "Bảng này không còn trong cơ sở dữ liệu",
     "sessionNotFound": "Không tìm thấy phiên",
     "conversationNotFound": "Không tìm thấy cuộc trò chuyện",
     "conversationNotRenamable": "General giữ nguyên tên.",

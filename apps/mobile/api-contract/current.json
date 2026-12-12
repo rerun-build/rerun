@@ -6092,6 +6092,117 @@
                 "x-mobile-api": "setAgentSmartRouting"
             }
         },
+        "/api/v1/agents/{id}/tables/{table}": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "path",
+                        "name": "table",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "scope",
+                        "required": false,
+                        "schema": {
+                            "enum": [
+                                "agent",
+                                "shared"
+                            ],
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "columns": {
+                                            "items": {
+                                                "type": "string"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "rows": {
+                                            "items": {
+                                                "additionalProperties": {},
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        },
+                                        "scope": {
+                                            "enum": [
+                                                "agent",
+                                                "shared"
+                                            ],
+                                            "type": "string"
+                                        },
+                                        "table": {
+                                            "type": "string"
+                                        },
+                                        "total": {
+                                            "type": "number"
+                                        }
+                                    },
+                                    "required": [
+                                        "columns",
+                                        "rows",
+                                        "total",
+                                        "table",
+                                        "scope"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "404": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "readAgentTable"
+            }
+        },
         "/api/v1/agents/{id}/thread-places": {
             "get": {
                 "parameters": [

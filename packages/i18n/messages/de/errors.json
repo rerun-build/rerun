@@ -43,6 +43,7 @@
     "notAuthorized": "Nicht berechtigt",
     "adminOnly": "Nur ein Admin des Workspace kann das tun",
     "spaceNotFound": "Space nicht gefunden",
+    "tableNotFound": "Diese Tabelle ist nicht mehr in der Datenbank",
     "sessionNotFound": "Sitzung nicht gefunden",
     "conversationNotFound": "Unterhaltung nicht gefunden",
     "conversationNotRenamable": "Allgemein behält seinen Namen.",
