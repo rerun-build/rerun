@@ -4,7 +4,7 @@ import { toolAllowed } from '@/lib/workspace/feature-tools'
 
 import { isMobileApp, type ForemanState } from './phase'
 import { foremanCheckinInstructions } from './checkin-prompt'
-import { foremanEngineInstructions } from './prompt'
+import { asksForAName, foremanEngineInstructions, owesWebsite } from './prompt'
 import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
 
 // The belt of the foreman that runs on the engine. Everything the hub executes goes through
@@ -17,7 +17,10 @@ import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_T
 // read it, and the onboarding writes (profile, needs), which belong to a person going through
 // it on the hub, never to the foreman that takes over once the team is built.
 
-const ENGINE_INTENT_TOOL_NAMES = new Set<ForemanClientToolName>(['focus_agent', 'show_agents', 'open_settings', 'open_connector_setup', 'open_template_card', 'recenter_board', 'open_brain_page'])
+// Drawn as rows under the message in every app, the mobile one included.
+const ROW_INTENT_TOOL_NAMES = new Set<ForemanClientToolName>(['show_agents', 'open_connector_setup'])
+// Only move the board or open a panel of the web app: anywhere else they do nothing.
+const BOARD_INTENT_TOOL_NAMES = new Set<ForemanClientToolName>(['focus_agent', 'open_settings', 'open_template_card', 'recenter_board', 'open_brain_page'])
 const VAULT_INTENT_TOOL_NAMES = new Set<ForemanClientToolName>(['open_vault'])
 
 export const FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES: ReadonlySet<string> = new Set(['analyze_website', 'list_templates', 'install_template', 'install_shared_agent', 'start_agent_setup'])
@@ -66,6 +69,17 @@ function withServiceTarget(def: ForemanToolDef): ForemanToolDef {
 }
 
 const BRAIN_SKILL_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_BRAIN_SKILL_TOOL_NAMES.map(accountToolDef)
+
+// Where a turn of the Chief of Staff is read: the web or desktop app, which draws the board (`board`),
+// the mobile app (`app`), or an assistant outside Rerun through the account MCP server (`api`).
+export type ForemanSurface = 'board' | 'app' | 'api'
+
+export function foremanSurface(state: Pick<ForemanState, 'client'>, source: string | undefined): ForemanSurface {
+    if (source === 'api') return 'api'
+    return isMobileApp(state) ? 'app' : 'board'
+}
+
+type ForemanBriefOptions = { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures; planCard?: boolean; surface?: ForemanSurface }
 
 // What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT,
 // `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
@@ -143,10 +157,20 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
     },
 ]
 
+// Its own name and the company website are asked for once, when the workspace is new: past that, a
+// rename or a new website is rare (a month of calls: 0.3 % of runs), and the three tools wait on demand.
+// While the prompt asks for them they stay in the list, where the model calls them right away.
+const WORKSPACE_PROFILE_GROUP: ForemanToolGroup = {
+    name: 'workspace_profile',
+    description: 'Your own name and the website of the company: set_name when the user gives you a new name, save_company_website when they give or change the website, analyze_website to read what a company does from its site.',
+    tools: ['set_name', 'save_company_website', 'analyze_website'],
+}
+
 // Only the tools this brief carries, and no group left empty: a box without the Vault has no vault group.
-function toolsOnDemand(tools: ForemanToolSpec[], { serviceTarget = false }: ForemanBoxFeatures): ForemanToolGroup[] {
+function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState, { serviceTarget = false }: ForemanBoxFeatures): ForemanToolGroup[] {
     const held = new Set(tools.filter(tool => tool.kind === 'hub').map(tool => tool.name))
-    return FOREMAN_ON_DEMAND_GROUPS.map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
+    const profileAsked = asksForAName(state) || owesWebsite(state)
+    return [...FOREMAN_ON_DEMAND_GROUPS, ...(profileAsked ? [] : [WORKSPACE_PROFILE_GROUP])].map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
 }
 
 function spec(def: ForemanToolDef, kind: ForemanToolSpec['kind']): ForemanToolSpec {
@@ -164,11 +188,20 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
     }
 }
 
+function intentSent(name: ForemanClientToolName, state: ForemanState, { surface = 'board', planCard, vault }: Pick<ForemanBriefOptions, 'surface' | 'planCard'> & ForemanBoxFeatures): boolean {
+    if (ROW_INTENT_TOOL_NAMES.has(name)) return true
+    if (name === 'offer_subscription') return !!planCard
+    if (surface !== 'board') return false
+    return BOARD_INTENT_TOOL_NAMES.has(name) || (!!vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(name))
+}
+
 // `allowed`: what the organization that runs the workspace leaves its client; a tool it closed is
 // refused by the hub anyway, so the Chief of Staff is not handed it to offer.
 // `planCard`: the turn is read where the plan card is drawn (drawsPlanCard), so offer_subscription is on the belt.
-export function foremanEngineBrief(state: ForemanState, options: { greeting?: boolean; typed?: boolean; allowed?: WorkspaceFeatures; planCard?: boolean } & ForemanBoxFeatures = {}): ForemanBrief {
+// `surface`: where the turn is read (foremanSurface). The gestures that move the board go only where a
+// board is drawn: anywhere else they would succeed without doing anything, on every call.
+export function foremanEngineBrief(state: ForemanState, options: ForemanBriefOptions & ForemanBoxFeatures = {}): ForemanBrief {
     const allowed = options.allowed ?? FULL_ACCESS
-    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub')), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => ENGINE_INTENT_TOOL_NAMES.has(def.name) || (options.planCard && def.name === 'offer_subscription') || (options.vault && !isMobileApp(state) && VAULT_INTENT_TOOL_NAMES.has(def.name))).map(def => spec(def, 'intent'))]
-    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, options) }
+    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub')), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent'))]
+    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, state, options) }
 }
