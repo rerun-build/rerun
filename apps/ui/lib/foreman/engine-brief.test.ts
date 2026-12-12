@@ -37,7 +37,7 @@ describe('foremanEngineBrief', () => {
         const onDemand = (withVault.toolsOnDemand ?? []).flatMap(group => group.tools)
 
         it('names whole groups of hub tools the brief carries, never a board gesture', () => {
-            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look', 'vault'])
+            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look', 'models', 'coworker_skills', 'members', 'vault'])
             const kinds = new Map(withVault.tools.map(tool => [tool.name, tool.kind]))
             for (const name of onDemand) expect(kinds.get(name), name).toBe('hub')
             expect(new Set(onDemand).size).toBe(onDemand.length)
@@ -46,7 +46,7 @@ describe('foremanEngineBrief', () => {
 
         it('keeps in the list what most conversations use', () => {
             const sent = withVault.tools.map(tool => tool.name).filter(name => !onDemand.includes(name))
-            expect(sent).toEqual(expect.arrayContaining(['list_agents', 'create_agent', 'update_agent', 'send_message', 'list_runs', 'list_skills', 'coworker_db_query', 'create_boxes', 'search_docs', 'install_template', 'answer_card', 'open_vault', 'focus_agent']))
+            expect(sent).toEqual(expect.arrayContaining(['list_agents', 'create_agent', 'update_agent', 'send_message', 'list_runs', 'coworker_db_query', 'create_boxes', 'search_docs', 'install_template', 'answer_card', 'open_vault', 'focus_agent']))
         })
 
         // With the engine's own families on demand, the list a Chief of Staff is sent stays under the
@@ -56,7 +56,7 @@ describe('foremanEngineBrief', () => {
         })
 
         it('has no vault group for a box without the Vault, and none in a check-in', () => {
-            expect(brief.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look'])
+            expect(brief.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look', 'models', 'coworker_skills', 'members'])
             expect(foremanCheckinBrief(state, 'pulse', { vault: true }).toolsOnDemand).toBeUndefined()
         })
     })
@@ -120,6 +120,26 @@ describe('foremanEngineBrief', () => {
             for (const brief of [sent('app', 'ios'), sent('api')]) for (const name of BOARD_ONLY.filter(name => name !== 'open_vault')) expect(brief.instructions, name).not.toContain(name)
             expect(sent('board').instructions).toContain('recenter_board')
             expect(sent('api').instructions).toContain('open_vault does not exist here')
+        })
+    })
+
+    // A new workspace is asked for its Boxes and offered its first coworkers from the library right
+    // away: those tools wait on demand only once it has both (RER-1061).
+    describe('the Boxes and the library', () => {
+        const box = { id: 'box-1', name: 'Ops', col_start: 0, row_start: 0, col_end: 3, row_end: 3 }
+        const lea = { id: 'agent-1', name: 'Léa', handle: 'lea', description: null, space_id: 'box-1', col: 1, row: 1, disabled_at: null }
+        const groups = (s: ForemanState, greeting = false) => foremanEngineBrief(s, { greeting }).toolsOnDemand?.map(group => group.name) ?? []
+
+        it('keeps create_boxes in the list on an empty board', () => {
+            expect(groups(state)).not.toContain('boxes')
+            expect(groups({ ...state, spaces: [box] } as ForemanState)).toContain('boxes')
+        })
+
+        it('keeps the library in the list until the workspace has a coworker, and on the turn that greets it', () => {
+            const staffed = { ...state, spaces: [box], agents: [lea] } as ForemanState
+            expect(groups({ ...state, spaces: [box] } as ForemanState)).not.toContain('templates')
+            expect(groups(staffed)).toContain('templates')
+            expect(groups(staffed, true)).not.toContain('templates')
         })
     })
 
