@@ -382,7 +382,13 @@ On the `claude` and `codex` providers the same families and groups are held back
 
 A request never carries more than 128 tools when the engine can help it (`MAX_SENT_TOOLS`): Azure OpenAI and OpenAI's own `/chat/completions`, which a custom endpoint speaks by default, refuse more. When the list would pass 128, the MCP tools are held back whatever they weigh. A list still above it is logged (`more tools sent than a chat completions provider takes`).
 
-Each run logs what it sent with its usage (`toolsSent`, `toolChars` in `run usage`).
+Each run logs what it sent with its usage (`toolsSent`, `toolChars`, and `heldTools`, the number of tools held back, in `run usage`). What the model does with the tools held back is logged too, with the agent's id:
+
+- `held tool search` (info): each `tool_search`, with its `query` or `group`, the names `found` and the `total` that matched;
+- `held tool not found` (warn): a `tool_call` that names no tool it runs, with the name `asked` and the `reason`: `inList` (a tool of the list, to call directly), `mcp` (an MCP tool, for `mcp_call`), `switchedOff` (a family a person switched off) or `none`;
+- `held tool arguments rejected` (warn): a tool held back called with arguments it does not take, with the `tool`.
+
+The size of what a call carries before the first word of the person is guarded by `src/runtime/floor-budget.test.ts`, for a coworker (`__fixtures__/floor-budget.json`) and for the Chief of Staff with the brief of a web turn (`__fixtures__/floor-budget.foreman.json`). The briefs it reads, `__fixtures__/foreman-brief.<variant>.json`, are written by the hub (`pnpm --filter rerun foreman:brief-fixtures`), and a test of the hub fails when they no longer match what it sends.
 
 ### MCP
 

@@ -23,9 +23,14 @@ const { agentDir } = await import('../config/paths.js')
 const { getAgent } = await import('../agents/registry.js')
 const { createSession } = await import('../db/repos/sessions.js')
 const { runAgent } = await import('./loop.js')
-const { contextTexts } = await import('@rerun/contracts')
+const { ensureForeman } = await import('../agents/foreman.js')
+const { FOREMAN_AGENT_ID, contextTexts, foremanBriefSchema } = await import('@rerun/contracts')
 
-const SNAPSHOT = resolve(import.meta.dirname, '__fixtures__/floor-budget.json')
+const COWORKER_BUDGET = resolve(import.meta.dirname, '__fixtures__/floor-budget.json')
+// The Chief of Staff carries the brief of the hub on top: its charter and its account tools.
+const FOREMAN_BUDGET = resolve(import.meta.dirname, '__fixtures__/floor-budget.foreman.json')
+// What the hub sends on a turn of the web app, on a box with the Vault (apps/ui/lib/foreman/engine-brief.fixtures.test.ts).
+const FOREMAN_BRIEF = resolve(import.meta.dirname, '__fixtures__/foreman-brief.web-vault.json')
 // A section or a tool may grow by this much before the budget fails: the date and a few names move.
 const GROWTH = 0.05
 const SLACK_CHARS = 200
@@ -55,18 +60,41 @@ function measure(prompt: unknown, tools: unknown[] = []): Floor {
 
 const over = (now: number, budget: number | undefined) => budget === undefined || now > budget * (1 + GROWTH) + SLACK_CHARS
 
+async function firstCallFloor(agent: Awaited<ReturnType<typeof getAgent>>, budgetFile: string): Promise<Floor> {
+    calls.length = 0
+    const session = await createSession(agent.id, 'hello')
+    const run = await runAgent(agent, session.id, 'Hello! What can you do for me?')
+    await run.settled
+    const floor = measure(calls[0]!.prompt, calls[0]!.tools)
+    if (process.env.UPDATE_FLOOR_BUDGET) writeFileSync(budgetFile, `${JSON.stringify(floor, null, 4)}\n`)
+    return floor
+}
+
+function grownPast(floor: Floor, budgetFile: string): string[] {
+    const budget = JSON.parse(readFileSync(budgetFile, 'utf8')) as Floor
+    return [
+        ...(over(floor.systemChars, budget.systemChars) ? [`system prompt ${budget.systemChars} → ${floor.systemChars}`] : []),
+        ...(over(floor.toolsChars, budget.toolsChars) ? [`tool schemas ${budget.toolsChars} → ${floor.toolsChars}`] : []),
+        ...Object.entries(floor.sections)
+            .filter(([name, chars]) => over(chars, budget.sections[name]))
+            .map(([name, chars]) => `section <${name}> ${budget.sections[name] ?? 'new'} → ${chars}`),
+        ...Object.entries(floor.tools)
+            .filter(([name, chars]) => over(chars, budget.tools[name]))
+            .map(([name, chars]) => `tool ${name} ${budget.tools[name] ?? 'new'} → ${chars}`),
+    ]
+}
+
+beforeAll(async () => {
+    await migrate()
+})
+
 describe('the floor of a call', () => {
     let floor: Floor
 
     beforeAll(async () => {
-        await migrate()
         await mkdir(agentDir('flooragent'), { recursive: true })
         await writeAgentConfig('flooragent', agentConfigSchema.parse({ name: 'Scout', selfImprovement: { enabled: false } }))
-        const session = await createSession('flooragent', 'hello')
-        const run = await runAgent(await getAgent('flooragent'), session.id, 'Hello! What can you do for me?')
-        await run.settled
-        floor = measure(calls[0]!.prompt, calls[0]!.tools)
-        if (process.env.UPDATE_FLOOR_BUDGET) writeFileSync(SNAPSHOT, `${JSON.stringify(floor, null, 4)}\n`)
+        floor = await firstCallFloor(await getAgent('flooragent'), COWORKER_BUDGET)
     })
 
     // Every coworker pays the system prompt and the tool schemas on every call, and writes them to
@@ -74,17 +102,22 @@ describe('the floor of a call', () => {
     // is a cost to weigh: shrink it, send it on demand, or raise the budget on purpose with
     // UPDATE_FLOOR_BUDGET=1.
     it('stays within the budget of each section of the prompt and each tool', () => {
-        const budget = JSON.parse(readFileSync(SNAPSHOT, 'utf8')) as Floor
-        const grown = [
-            ...(over(floor.systemChars, budget.systemChars) ? [`system prompt ${budget.systemChars} → ${floor.systemChars}`] : []),
-            ...(over(floor.toolsChars, budget.toolsChars) ? [`tool schemas ${budget.toolsChars} → ${floor.toolsChars}`] : []),
-            ...Object.entries(floor.sections)
-                .filter(([name, chars]) => over(chars, budget.sections[name]))
-                .map(([name, chars]) => `section <${name}> ${budget.sections[name] ?? 'new'} → ${chars}`),
-            ...Object.entries(floor.tools)
-                .filter(([name, chars]) => over(chars, budget.tools[name]))
-                .map(([name, chars]) => `tool ${name} ${budget.tools[name] ?? 'new'} → ${chars}`),
-        ]
-        expect(grown).toEqual([])
+        expect(grownPast(floor, COWORKER_BUDGET)).toEqual([])
+    })
+})
+
+// The Chief of Staff pays its own floor on every call too: the engine's prompt and tools, plus the
+// charter and the account tools of the brief the hub sends with each message (RER-1061).
+describe('the floor of a Chief of Staff call', () => {
+    let floor: Floor
+
+    beforeAll(async () => {
+        await ensureForeman()
+        const brief = foremanBriefSchema.parse(JSON.parse(readFileSync(FOREMAN_BRIEF, 'utf8')))
+        floor = await firstCallFloor({ ...(await getAgent(FOREMAN_AGENT_ID)), brief }, FOREMAN_BUDGET)
+    })
+
+    it('stays within the budget of each section of the prompt and each tool', () => {
+        expect(grownPast(floor, FOREMAN_BUDGET)).toEqual([])
     })
 })
