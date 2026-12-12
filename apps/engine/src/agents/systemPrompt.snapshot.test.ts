@@ -1,4 +1,4 @@
-import { mkdtempSync, realpathSync } from 'node:fs'
+import { mkdtempSync, readFileSync, realpathSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
@@ -147,6 +147,14 @@ function chiefOfStaff(config: Record<string, unknown> = {}): LoadedAgent {
     }
 }
 
+// The brief the hub sends on a turn of the web app, with its groups of tools on demand.
+const WEB_BRIEF = foremanBriefSchema.parse(JSON.parse(readFileSync(resolve(import.meta.dirname, '../runtime/__fixtures__/foreman-brief.web-vault.json'), 'utf8')))
+
+function heldBackOf(brief: typeof WEB_BRIEF): HeldBack {
+    const specs = new Map(brief.tools.map(spec => [spec.name, spec]))
+    return { mcp: [], tools: (brief.toolsOnDemand ?? []).map(group => ({ name: group.name, description: group.description, tools: group.tools.map(name => ({ name, description: specs.get(name)?.description ?? '', inputSchema: specs.get(name)?.inputSchema })) })) }
+}
+
 const CHECKIN: RunTrigger = { source: 'checkin', slug: 'pulse', name: 'Daily pulse', reason: 'pulse' }
 
 async function promptText(...args: Parameters<typeof buildSystemPrompt>): Promise<string> {
@@ -212,6 +220,10 @@ describe('the system prompt of the Chief of Staff', () => {
     it('in a chat with a member', async () => {
         inputs.computers = LINKED_COMPUTERS
         await expect(await promptText(chiefOfStaff(), { source: 'chat', teamRequests: true }, undefined, undefined, Promise.resolve(HELD_BACK))).toMatchFileSnapshot(file('chief-of-staff-chat'))
+    })
+
+    it('in a chat with a member, with the brief the hub sends and its groups of tools on demand', async () => {
+        await expect(await promptText({ ...chiefOfStaff(), brief: WEB_BRIEF }, { source: 'chat', teamRequests: true }, undefined, undefined, Promise.resolve(heldBackOf(WEB_BRIEF)))).toMatchFileSnapshot(file('chief-of-staff-chat-groups'))
     })
 
     it('called by a coworker', async () => {

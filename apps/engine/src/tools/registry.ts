@@ -213,8 +213,9 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
 
     const heldBackTools = [...onDemand].map(([family, { description, names }]) => heldGroup(family, description, Object.fromEntries(names.filter(name => tools[name]).map(name => [name, tools[name]!]))))
     const heldOwn = heldToolsOf(heldBackTools).length
+    const heldLog = { logger: ctx.logger, agent: ctx.agent.id }
     // A card is left as it is: with arguments it does not take it must fail, never show.
-    for (const held of heldToolsOf(heldBackTools)) if (!isHitlToolName(held.name)) tools[held.name] = checkingItsArguments(held.name, tools[held.name]!)
+    for (const held of heldToolsOf(heldBackTools)) if (!isHitlToolName(held.name)) tools[held.name] = checkingItsArguments(held.name, tools[held.name]!, heldLog)
     const ownRouting = heldOwn > 0 ? 2 : 0
 
     // The connections are the pool's, kept across runs: the run's close leaves them open.
@@ -239,7 +240,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const inList = (name: string): boolean => Object.hasOwn(tools, name) && !heldNames.has(name) && !heldMcpNames.has(name)
     const offFamilyOf = new Map(switchedOffFamilies(config).flatMap(({ name: family, tools: names }) => names.map(name => [name, family] as const)))
     const switchedOff = (name: string): string | null => offFamilyOf.get(name) ?? null
-    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools), bridged ? {} : toolCallTool(heldBackTools, inList, name => heldMcpNames.has(name), switchedOff))
+    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog), bridged ? {} : toolCallTool(heldBackTools, inList, name => heldMcpNames.has(name), switchedOff, heldLog))
 
     const sent = Object.keys(tools).length - heldOwn - (heldBackMcp?.length ?? 0)
     if (!bridged && sent > MAX_SENT_TOOLS) ctx.logger.warn({ agent: ctx.agent.id, sent }, 'more tools sent than a chat completions provider takes')
@@ -247,7 +248,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     // A CLI runs a tool held back through its bridge, where the call tool runs it itself: the tool it
     // runs is cut already, so the call tool is left uncut, or a long result would be cut twice and lose
     // the path of the whole one.
-    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList, switchedOff))
+    if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList, switchedOff, heldLog))
 
     return {
         tools: capped,
