@@ -11,6 +11,8 @@ import { SUBSCRIPTION_OFFER_MOMENTS } from './subscription-offer'
 export type ForemanToolDef = { name: string; description: string; inputSchema: object }
 
 // The account MCP tools the engine foreman is handed, run on the hub (foreman-hub.service.ts).
+// The shared database of the machine is not among them: the engine's own shared_db_ tools reach the
+// same database, and say more (who created a table, its shape on an error).
 export const FOREMAN_MCP_TOOL_NAMES = [
     'list_spaces',
     'list_agents',
@@ -47,9 +49,6 @@ export const FOREMAN_MCP_TOOL_NAMES = [
     'list_tables',
     'db_query',
     'db_execute',
-    'list_space_tables',
-    'space_db_query',
-    'space_db_execute',
     'list_connectors',
     'plan_agent_share',
     'create_agent_share',
