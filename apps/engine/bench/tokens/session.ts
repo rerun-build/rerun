@@ -1,7 +1,7 @@
 // Replays one conversation of `scenarios.ts` on one provider and writes every model call, the
 // totals and the checks to the output folder. SCENARIO, PROVIDER, MODEL and LABEL pick the run.
 import { resolve } from 'node:path'
-import { agentDir, app, callOf, captured, chat, connect, LABEL, makeAgent, MODEL, PROVIDER, recordedCalls, runName, save, totalsOf, type Call } from './engine.js'
+import { agentDir, callOf, captured, chat, connect, engineGet, LABEL, makeAgent, MODEL, PROVIDER, recordedCalls, runName, save, totalsOf, type Call } from './engine.js'
 import { SCENARIOS } from './scenarios.js'
 
 const SCENARIO = process.env.SCENARIO ?? 'research'
@@ -29,7 +29,7 @@ if (callee) await makeAgent(callee.id, { ...pin, name: callee.name }, callee.sou
 async function cliCalls(): Promise<Call[]> {
     const calls: Call[] = []
     for (const id of [agentId, ...(callee ? [callee.id] : [])]) {
-        const res = await app.request(`/agents/${id}/runs?limit=200`)
+        const res = await engineGet(`/agents/${id}/runs?limit=200`)
         const { runs } = (await res.json()) as { runs: { id: string }[] }
         for (const run of runs) calls.push(...(await recordedCalls(id, run.id)))
     }

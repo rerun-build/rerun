@@ -49,10 +49,13 @@ const { writeAgentConfig } = await import('../../src/agents/config-write.js')
 export const { agentDir } = await import('../../src/config/paths.js')
 export const { getRun } = await import('../../src/db/repos/runs.js')
 const { parseJsonEventStream, uiMessageChunkSchema } = await import('ai')
+const { FOREMAN_INTENT_PART } = await import('@rerun/contracts')
 
 await migrate()
 export const app = createServer()
 // A bench linked to a hub sets RERUN_API_KEY, which the engine's own routes then ask for too.
+// The Chief of Staff bench (`foreman.ts`) sets it with RERUN_HUB_BASE_URL before importing this file:
+// `env()` keeps the first values it reads.
 const json = { 'content-type': 'application/json', ...(process.env.RERUN_API_KEY ? { authorization: `Bearer ${process.env.RERUN_API_KEY}` } : {}) }
 
 export type Provider = 'openrouter' | 'claude' | 'codex'
@@ -89,12 +92,22 @@ export async function makeAgent(id: string, config: Record<string, unknown> = {}
     if (soul) await writeFile(resolve(agentDir(id), 'SOUL.md'), soul)
 }
 
-export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; compactions: number; context?: number; seconds: number }
+// A GET on the engine's own routes, with its key when the bench set one.
+export function engineGet(path: string): Promise<Response> {
+    return Promise.resolve(app.request(path, { headers: json }))
+}
 
-export async function chat(agentId: string, message: string, connectionId: string, sessionId?: string): Promise<Turn> {
+// `intents`: the board gestures the turn sent to the browser (`focus_agent`…), by tool name.
+// `heldMisses`: the answers of a tool held back that ran nothing, a name that is no tool or arguments it refused.
+export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; intents: string[]; heldMisses: number; compactions: number; context?: number; seconds: number }
+
+const HELD_MISS = /None of your tools is named|These arguments do not fit/
+
+// `foreman`: the brief the hub sends with a message to the Chief of Staff.
+export async function chat(agentId: string, message: string, connectionId: string, sessionId?: string, foreman?: unknown): Promise<Turn> {
     const first = captured.length
     const started = Date.now()
-    const res = await app.request(`/agents/${agentId}/chat`, { method: 'POST', headers: json, body: JSON.stringify({ message, connectionId, model: MODEL, ...(sessionId ? { sessionId } : {}) }) })
+    const res = await app.request(`/agents/${agentId}/chat`, { method: 'POST', headers: json, body: JSON.stringify({ message, connectionId, model: MODEL, ...(sessionId ? { sessionId } : {}), ...(foreman ? { foreman } : {}) }) })
     const chunks: Record<string, unknown>[] = []
     if (res.body) {
         const reader = parseJsonEventStream({ stream: res.body, schema: uiMessageChunkSchema }).getReader()
@@ -112,6 +125,8 @@ export async function chat(agentId: string, message: string, connectionId: strin
         steps: run?.stepCount,
         requests: captured.slice(first),
         toolNames: chunks.filter(c => c.type === 'tool-input-available').map(c => String(c.toolName)),
+        intents: chunks.filter(c => c.type === FOREMAN_INTENT_PART).map(c => String((c.data as { tool?: string })?.tool)),
+        heldMisses: chunks.filter(c => (c.type === 'tool-output-available' || c.type === 'tool-output-error') && HELD_MISS.test(JSON.stringify(c.output ?? c.errorText ?? ''))).length,
         // Every summary of the turn, Rerun's or the one the Claude CLI makes inside its own turn.
         compactions: chunks.filter(c => c.type === 'data-compaction' && (c.data as { status?: string })?.status === 'done').length,
         // How full the window was on the last call of the turn: on a CLI, the one figure that tells a resumed thread from a new one.
@@ -153,7 +168,7 @@ export function callOf(req: Captured): Call {
 // Each step carries its input in full (cache reads and writes included).
 export async function recordedCalls(agentId: string, runId: string | undefined): Promise<Call[]> {
     if (!runId) return []
-    const res = await app.request(`/agents/${agentId}/runs/${runId}/steps`)
+    const res = await engineGet(`/agents/${agentId}/runs/${runId}/steps`)
     const body = (await res.json()) as unknown
     const steps = (Array.isArray(body) ? body : ((body as { steps?: unknown[] }).steps ?? [])) as Record<string, number>[]
     return steps.map(s => ({ prompt: s.inputTokens ?? 0, read: s.cachedInputTokens ?? 0, write: s.cacheWriteTokens ?? 0, out: s.outputTokens ?? 0, cost: (s.costMicros ?? 0) / 1e6, tools: 0, msgs: 0 }))
