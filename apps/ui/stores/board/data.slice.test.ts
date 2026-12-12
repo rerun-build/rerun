@@ -2,7 +2,7 @@
 import { agent, beginTemplate, db, resetBoard, space } from './board-store.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { agentFromRow } from '@/lib/board/types'
+import { agentFromRow, type SessionEntry } from '@/lib/board/types'
 import { useBoardStore } from '../board.store'
 
 beforeEach(resetBoard)
@@ -211,5 +211,51 @@ describe('reset', () => {
         const state = useBoardStore.getState()
         expect(state).toMatchObject({ agents: [], spaces: [], hydrated: false, selectedAgentId: null, selectedSpaceId: null, placement: null, startingFirstAgent: false, _movingSpaceId: null })
         expect(state).toMatchObject({ recenterSignal: 3, cameraFocus: { agentId: 'a1', nonce: 2 }, creationFrame: 'list' })
+    })
+})
+
+describe('reconcileSessions', () => {
+    const entry = (id: string, status: SessionEntry['status']): SessionEntry => ({ id, agentId: 'scout', originAgentId: null, status, limitResumesAt: null })
+    const row = (id: string, status: string) => ({ id, agent_id: 'scout', origin_agent_id: null, status })
+    const statusOf = (id: string) => useBoardStore.getState().sessions.find(s => s.id === id)?.status
+
+    beforeEach(() => useBoardStore.setState({ agents: [agent('scout', 's1', 1, 1)] }))
+
+    it('keeps the end of a run Realtime brought while the read was in flight (RER-1071)', async () => {
+        useBoardStore.setState({ sessions: [entry('conv', 'working')] })
+        db.rows = { sessions: [row('conv', 'working')] }
+        db.onRead = table => {
+            if (table === 'sessions') useBoardStore.getState()._onSessionUpdate(entry('conv', 'idle'))
+        }
+        await useBoardStore.getState().reconcileSessions()
+        expect(statusOf('conv')).toBe('idle')
+        expect(useBoardStore.getState().agents[0].status).toBe('idle')
+    })
+
+    it('leaves out a session removed while the read was in flight', async () => {
+        useBoardStore.setState({ sessions: [entry('conv', 'working')] })
+        useBoardStore.getState()._recomputeAgentStatus('scout')
+        db.rows = { sessions: [row('conv', 'working')] }
+        db.onRead = table => {
+            if (table === 'sessions') useBoardStore.getState()._onSessionDelete('conv')
+        }
+        await useBoardStore.getState().reconcileSessions()
+        expect(statusOf('conv')).toBeUndefined()
+        expect(useBoardStore.getState().agents[0].status).toBe('idle')
+    })
+
+    it('drops a session that went idle while Realtime was down', async () => {
+        useBoardStore.setState({ sessions: [entry('conv', 'working')] })
+        useBoardStore.getState()._recomputeAgentStatus('scout')
+        db.rows = { sessions: [] }
+        await useBoardStore.getState().reconcileSessions()
+        expect(statusOf('conv')).toBeUndefined()
+        expect(useBoardStore.getState().agents[0].status).toBe('idle')
+    })
+
+    it('adds a session that started while Realtime was down', async () => {
+        db.rows = { sessions: [row('conv', 'working')] }
+        await useBoardStore.getState().reconcileSessions()
+        expect(statusOf('conv')).toBe('working')
     })
 })
