@@ -452,6 +452,20 @@ describe('buildTools', () => {
                 return ctx
             }
 
+            // Its brief reads the team on the hub (get_team_status, list_runs, get_run…): the engine's
+            // team_ twins would be the same reads under a second name. A run without a brief (a routine,
+            // a webhook, a coworker's call) has no account tool and keeps them.
+            it('drops the team_ twins of its account tools, and keeps them on a run without a brief', async () => {
+                const TEAM = ['team_status', 'team_list_runs', 'team_get_run', 'team_list_schedules', 'team_list_triggers']
+                const briefed = await buildTools(chiefOfStaff())
+                await briefed.close()
+                expect(Object.keys(briefed.tools).filter(name => TEAM.includes(name))).toEqual([])
+                const bare = ctxWith({ kind: 'foreman' }, { provider: 'custom' })
+                const { tools, close } = await buildTools(bare)
+                await close()
+                expect(Object.keys(tools).filter(name => TEAM.includes(name)).sort()).toEqual([...TEAM].sort())
+            })
+
             it('cuts a long result of a tool held back once on a CLI, naming that tool and the size of its whole result', async () => {
                 state.hubAnswer = 'v'.repeat(100_000)
                 const { tools, close } = await buildTools(chiefOfStaff(GROUPS, { provider: 'claude' }))

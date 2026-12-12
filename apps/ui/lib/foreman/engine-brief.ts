@@ -102,8 +102,6 @@ export const FOREMAN_READ_TOOL_NAMES: ReadonlySet<string> = new Set([
     'list_connectors',
     'list_tables',
     'coworker_db_query',
-    'list_space_tables',
-    'space_db_query',
     'list_agent_shares',
     'search_docs',
     'list_pending_cards',

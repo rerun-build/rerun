@@ -177,7 +177,10 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.trigger) add('trigger', triggerTools(ctx))
     if (cfg.delegate) add('delegate', delegateTools(ctx, await delegationRoutes(ctx.agent)))
     if (cfg.callAgent && ctx.callTargets?.length) add('callAgent', callAgentTools(ctx))
-    if (cfg.team) add('team', teamTools(ctx))
+    // The Chief of Staff's brief reads the team on the hub under other names (get_team_status, list_runs,
+    // get_run, list_schedules, list_triggers): the team_ twins only stay for its runs without a brief (a
+    // routine, a webhook, a coworker's call), which hold no account tool.
+    if (cfg.team && !Object.hasOwn(accountTools, 'get_team_status')) add('team', teamTools(ctx))
     // The Chief of Staff creates coworkers with its own account tools, which these would replace.
     if (cfg.createAgent && ctx.agent.config.kind !== 'foreman') add('createAgent', createAgentTools(ctx))
     if (cfg.aiProviders) add('aiProviders', aiStatusTools(ctx))

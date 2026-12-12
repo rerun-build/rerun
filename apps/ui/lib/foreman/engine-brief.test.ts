@@ -136,8 +136,15 @@ describe('foremanEngineBrief', () => {
 
     it('gives the orchestrator the library, the setup handoff, triggers, SQL and shares', () => {
         const kinds = Object.fromEntries(brief.tools.map(tool => [tool.name, tool.kind]))
-        for (const name of ['list_templates', 'install_template', 'install_shared_agent', 'start_agent_setup', 'analyze_website', 'upsert_trigger', 'test_trigger', 'coworker_db_query', 'space_db_query', 'create_agent_share', 'read_skill_file', 'list_connectors']) expect(kinds[name]).toBe('hub')
+        for (const name of ['list_templates', 'install_template', 'install_shared_agent', 'start_agent_setup', 'analyze_website', 'upsert_trigger', 'test_trigger', 'coworker_db_query', 'create_agent_share', 'read_skill_file', 'list_connectors']) expect(kinds[name]).toBe('hub')
         expect(kinds.open_template_card).toBe('intent')
+    })
+
+    // The engine's shared_db_ tools reach the same database of the machine: the hub's twins would only
+    // be a second way to the same thing on every call (RER-1061).
+    it('leaves the shared database to the engine, in a chat and in a check-in', () => {
+        const twins = ['list_space_tables', 'space_db_query', 'space_db_execute']
+        for (const sent of [foremanEngineBrief(state, { vault: true, brainSkills: true }), foremanCheckinBrief(state, 'pulse', { vault: true })]) expect(sent.tools.map(tool => tool.name).filter(name => twins.includes(name))).toEqual([])
     })
 
     // A coworker that keeps running is stopped from the chat, never by deleting it (RER-678).
