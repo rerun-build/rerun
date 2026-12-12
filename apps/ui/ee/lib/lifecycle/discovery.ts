@@ -4,6 +4,7 @@
 // Two shapes recur. Anti-joins ("agents that never ran", "workspaces with no agent") are done by
 // fetching the positive side over the same bounded id list and subtracting with a Set: PostgREST has
 // no NOT EXISTS.
+import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
@@ -12,11 +13,11 @@ import { isMachineEntitled, isPaidSubscription, isTrialLapsed } from '@/ee/lib/b
 import { wantsCategoryEmail } from '@/lib/notifications/prefs'
 import { loadRecommendCandidates, recommendContext, shortlistTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
-import { selectAll, selectCount, selectMany } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
 import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
-import { loadSentIndex, sendsFor } from './store'
+import { loadSentIndex, rowsOrThrow, sendsFor } from './store'
 
 // Enough to drain any realistic backlog at one email per user per tick, and short enough to keep the
 // IN lists well under PostgREST's URL limit.
@@ -92,27 +93,27 @@ function since(now: Date, ms: number, floor: Date | null): string {
 // Onboarding is a workspace fact, so whether a signup finished it is only known once their workspace
 // is read: every recent signup comes in, and the rung itself leaves out the onboarded ones.
 async function findCandidateUsers(supabase: Client, now: Date): Promise<Set<string>> {
-    const { data } = await selectMany(
+    const data = rowsOrThrow('users', await selectMany(
         supabase,
         'users',
         ['id'] as const,
         { signed_up_at: { gte: since(now, LIFECYCLE_SEQUENCES.onboarding_resume.maxAgeMs, lifecycleFloor()) } },
         { column: 'signed_up_at', ascending: true },
         CANDIDATE_LIMIT,
-    )
-    return new Set((data ?? []).map(row => row.id))
+    ))
+    return new Set(data.map(row => row.id))
 }
 
 async function findOnboardedWorkspaces(supabase: Client, now: Date): Promise<Set<number>> {
-    const { data } = await selectMany(
+    const data = rowsOrThrow('workspaces', await selectMany(
         supabase,
         'workspaces',
         ['id'] as const,
         { onboarded_at: { gte: since(now, LIFECYCLE_SEQUENCES.agent_recommendations.maxAgeMs, lifecycleFloor()) } },
         { column: 'onboarded_at', ascending: true },
         CANDIDATE_LIMIT,
-    )
-    return new Set((data ?? []).map(row => row.id))
+    ))
+    return new Set(data.map(row => row.id))
 }
 
 // Newest first on both sides of the deadline, with the lower bounds applied in TypeScript. Read
@@ -122,48 +123,48 @@ async function findCandidateWorkspaces(supabase: Client, now: Date): Promise<Set
     const trialsByLatestEnd = (upTo: Date) =>
         selectMany(supabase, 'workspaces', ['id', 'trial_ends_at'] as const, { trial_ends_at: { lte: upTo.toISOString() } }, { column: 'trial_ends_at', ascending: false }, CANDIDATE_LIMIT)
 
-    const [endingSoon, ended] = await Promise.all([trialsByLatestEnd(new Date(now.getTime() + TRIAL_ENDING_LEAD_MS)), trialsByLatestEnd(now)])
+    const [endingSoon, ended] = (await Promise.all([trialsByLatestEnd(new Date(now.getTime() + TRIAL_ENDING_LEAD_MS)), trialsByLatestEnd(now)])).map(result => rowsOrThrow('workspaces', result))
     const endedSince = Date.parse(since(now, LIFECYCLE_SEQUENCES.trial_ended.maxAgeMs, lifecycleFloor()))
 
     return new Set([
-        ...(endingSoon.data ?? []).filter(row => row.trial_ends_at && Date.parse(row.trial_ends_at) > now.getTime()).map(row => row.id),
-        ...(ended.data ?? []).filter(row => row.trial_ends_at && Date.parse(row.trial_ends_at) >= endedSince).map(row => row.id),
+        ...endingSoon.filter(row => row.trial_ends_at && Date.parse(row.trial_ends_at) > now.getTime()).map(row => row.id),
+        ...ended.filter(row => row.trial_ends_at && Date.parse(row.trial_ends_at) >= endedSince).map(row => row.id),
     ])
 }
 
 // The workspaces whose subscription has an end date in the next week.
 async function findEndingWorkspaces(supabase: Client, now: Date): Promise<Set<number>> {
-    const { data } = await selectMany(
+    const data = rowsOrThrow('workspaces', await selectMany(
         supabase,
         'workspaces',
         ['id', 'subscription_cancel_at'] as const,
         { subscription_cancel_at: { gte: now.toISOString() } },
         { column: 'subscription_cancel_at', ascending: true },
         CANDIDATE_LIMIT,
-    )
+    ))
     const horizon = now.getTime() + LIFECYCLE_SEQUENCES.subscription_ending_7d.maxAgeMs + SUBSCRIPTION_ENDING_LEADS.subscription_ending_7d
-    return new Set((data ?? []).filter(row => row.subscription_cancel_at && Date.parse(row.subscription_cancel_at) <= horizon).map(row => row.id))
+    return new Set(data.filter(row => row.subscription_cancel_at && Date.parse(row.subscription_cancel_at) <= horizon).map(row => row.id))
 }
 
 // Archives expiring within the notice's week, soonest first, then checked against each workspace's
 // latest archive: an older one left by an earlier pause can be expiring while the current one has
 // months to go.
 async function findExpiringArchives(supabase: Client, now: Date): Promise<Map<number, LifecycleArchive>> {
-    const { data: expiring } = await selectMany(
+    const expiring = rowsOrThrow('workspace_archives', await selectMany(
         supabase,
         'workspace_archives',
         ['workspace_id', 'expires_at'] as const,
         { archived_at: { notNull: true }, expires_at: { gte: now.toISOString() } },
         { column: 'expires_at', ascending: true },
         CANDIDATE_LIMIT,
-    )
+    ))
     const horizon = now.getTime() + ARCHIVE_EXPIRING_LEAD_MS
-    const workspaceIds = [...new Set((expiring ?? []).filter(row => row.expires_at && Date.parse(row.expires_at) <= horizon).map(row => row.workspace_id))]
+    const workspaceIds = [...new Set(expiring.filter(row => row.expires_at && Date.parse(row.expires_at) <= horizon).map(row => row.workspace_id))]
     if (workspaceIds.length === 0) return new Map()
 
-    const { data: archives } = await selectAll(supabase, 'workspace_archives', ['workspace_id', 'archived_at', 'expires_at'] as const, { workspace_id: workspaceIds, archived_at: { notNull: true } }, { column: 'id' })
+    const archives = rowsOrThrow('workspace_archives', await selectInBatches(workspaceIds, batch => selectAll(supabase, 'workspace_archives', ['workspace_id', 'archived_at', 'expires_at'] as const, { workspace_id: batch, archived_at: { notNull: true } }, { column: 'id' })))
     const paused = new Map<number, LifecycleArchive>()
-    for (const [workspaceId, archive] of latestCompletedArchives(archives ?? [])) {
+    for (const [workspaceId, archive] of latestCompletedArchives(archives)) {
         if (archive.archived_at && archive.expires_at) paused.set(workspaceId, { archivedAt: new Date(archive.archived_at), expiresAt: new Date(archive.expires_at) })
     }
     return paused
@@ -172,31 +173,30 @@ async function findExpiringArchives(supabase: Client, now: Date): Promise<Map<nu
 // The people whose renewal reminder is due. They are recipients in their own right, not through
 // their workspace's founder: the reminder goes to whoever asked for it.
 async function findReminderRequesters(supabase: Client, now: Date): Promise<Set<string>> {
-    const { data } = await selectMany(
+    const data = rowsOrThrow('workspaces', await selectMany(
         supabase,
         'workspaces',
         ['renewal_reminder_at', 'renewal_reminder_user_id'] as const,
         { renewal_reminder_at: { gte: new Date(now.getTime() - LIFECYCLE_SEQUENCES.renewal_reminder_7d.maxAgeMs).toISOString() } },
         { column: 'renewal_reminder_at', ascending: true },
         CANDIDATE_LIMIT,
-    )
-    return new Set((data ?? []).flatMap(row => (row.renewal_reminder_user_id && row.renewal_reminder_at && Date.parse(row.renewal_reminder_at) <= now.getTime() ? [row.renewal_reminder_user_id] : [])))
+    ))
+    return new Set(data.flatMap(row => (row.renewal_reminder_user_id && row.renewal_reminder_at && Date.parse(row.renewal_reminder_at) <= now.getTime() ? [row.renewal_reminder_user_id] : [])))
 }
 
 async function findIdleAgents(supabase: Client, now: Date): Promise<Map<number, LifecycleAgent[]>> {
-    const { data: young } = await selectMany(
+    const agents = rowsOrThrow('agents', await selectMany(
         supabase,
         'agents',
         ['id', 'workspace_id', 'name', 'created_at'] as const,
         { kind: 'coworker', created_at: { gte: since(now, LIFECYCLE_SEQUENCES.agent_idle.maxAgeMs, lifecycleFloor()) }, disabled_at: { isNull: true } },
         { column: 'created_at', ascending: true },
         CANDIDATE_LIMIT,
-    )
-    const agents = young ?? []
+    ))
     if (agents.length === 0) return new Map()
 
-    const { data: ran } = await selectAll(supabase, 'notifications', ['agent_id'] as const, { agent_id: agents.map(agent => agent.id), event: RUN_COMPLETION_EVENTS }, { column: 'id' })
-    const everRan = new Set((ran ?? []).map(row => row.agent_id))
+    const ran = rowsOrThrow('notifications', await selectInBatches(agents.map(agent => agent.id), batch => selectAll(supabase, 'notifications', ['agent_id'] as const, { agent_id: batch, event: RUN_COMPLETION_EVENTS }, { column: 'id' })))
+    const everRan = new Set(ran.map(row => row.agent_id))
 
     const byWorkspace = new Map<number, LifecycleAgent[]>()
     for (const agent of agents) {
@@ -220,7 +220,7 @@ type RunScan = {
 async function readRecentRuns(supabase: Client, now: Date) {
     const rows: { workspace_id: number; agent_id: string | null; event: string; kind: string; source: string | null; created_at: string }[] = []
     for (let offset = 0; offset < RUN_SCAN_LIMIT; offset += RUN_SCAN_PAGE) {
-        const { data } = await selectMany(
+        const data = rowsOrThrow('notifications', await selectMany(
             supabase,
             'notifications',
             ['workspace_id', 'agent_id', 'event', 'kind', 'source', 'created_at'] as const,
@@ -230,9 +230,9 @@ async function readRecentRuns(supabase: Client, now: Date) {
             { column: 'created_at', ascending: false },
             RUN_SCAN_PAGE,
             offset,
-        )
-        rows.push(...(data ?? []))
-        if (!data || data.length < RUN_SCAN_PAGE) break
+        ))
+        rows.push(...data)
+        if (data.length < RUN_SCAN_PAGE) break
     }
     return rows
 }
@@ -269,7 +269,8 @@ async function neverScheduled(supabase: Client, agentIds: string[]): Promise<Set
     await Promise.all(
         agentIds.map(async agentId => {
             const { data, error } = await selectCount(supabase, 'notifications', { agent_id: agentId, event: 'agent.schedule.completed' })
-            if (!error && (data ?? 0) === 0) never.add(agentId)
+            if (error) throw new Error(`lifecycle: reading notifications failed: ${errorMessage(error, JSON.stringify(error))}`)
+            if ((data ?? 0) === 0) never.add(agentId)
         }),
     )
     return never
@@ -292,8 +293,8 @@ function foundersOf(members: MemberRow[]): Map<number, string> {
 
 async function loadAgentNames(supabase: Client, agentIds: string[]): Promise<Map<string, string>> {
     if (agentIds.length === 0) return new Map()
-    const { data } = await selectAll(supabase, 'agents', ['id', 'name'] as const, { id: agentIds }, { column: 'id' })
-    return new Map((data ?? []).map(row => [row.id, row.name]))
+    const data = rowsOrThrow('agents', await selectInBatches(agentIds, batch => selectAll(supabase, 'agents', ['id', 'name'] as const, { id: batch }, { column: 'id' })))
+    return new Map(data.map(row => [row.id, row.name]))
 }
 
 // The catalogue is read once for the whole tick, and only when someone could actually receive the
@@ -340,29 +341,29 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
 
     // Read once here to turn the candidate workspaces into recipients, and again below over the
     // wider set, once the users have brought their own workspaces in.
-    const { data: memberRows } = await selectWorkspaceMembers(supabase, ['workspace_id', 'user_id', 'created_at'] as const, { workspace_id: [...workspaceIds] })
-    for (const founder of foundersOf(memberRows ?? []).values()) userIds.add(founder)
+    const memberRows = rowsOrThrow('workspace_members', await selectInBatches([...workspaceIds], batch => selectWorkspaceMembers(supabase, ['workspace_id', 'user_id', 'created_at'] as const, { workspace_id: batch })))
+    for (const founder of foundersOf(memberRows).values()) userIds.add(founder)
 
     if (only) for (const id of [...userIds]) if (!only.includes(id)) userIds.delete(id)
     if (userIds.size === 0) return empty
 
-    const { data: userRows } = await selectAll(supabase, 'users', ['id', 'workspace_id', 'signed_up_at', 'email_notification_prefs'] as const, { id: [...userIds] }, { column: 'id' })
-    const users = (userRows ?? []) as UserRow[]
+    const userRows = rowsOrThrow('users', await selectInBatches([...userIds], batch => selectAll(supabase, 'users', ['id', 'workspace_id', 'signed_up_at', 'email_notification_prefs'] as const, { id: batch }, { column: 'id' })))
+    const users = userRows as UserRow[]
     const allWorkspaceIds = [...new Set([...workspaceIds, ...users.map(user => user.workspace_id)])]
 
-    const [{ data: workspaceRows }, { data: onboardingRows }, { data: allMembers }, { data: allAgents }] = await Promise.all([
-        selectAll(supabase, 'workspaces', WORKSPACE_COLUMNS, { id: allWorkspaceIds }, { column: 'id' }),
-        selectAll(supabase, 'workspace_onboarding', ['workspace_id', 'answers'] as const, { workspace_id: allWorkspaceIds }, { column: 'workspace_id' }),
-        // Rows rather than a count per workspace: one query beats one per workspace.
-        selectWorkspaceMembers(supabase, ['workspace_id', 'user_id', 'created_at'] as const, { workspace_id: allWorkspaceIds }),
-        selectAll(supabase, 'agents', ['workspace_id'] as const, { workspace_id: allWorkspaceIds, kind: 'coworker' }, { column: 'id' }),
+    const [workspaceRows, onboardingRows, allMembers, allAgents] = await Promise.all([
+        selectInBatches(allWorkspaceIds, batch => selectAll(supabase, 'workspaces', WORKSPACE_COLUMNS, { id: batch }, { column: 'id' })).then(result => rowsOrThrow('workspaces', result)),
+        selectInBatches(allWorkspaceIds, batch => selectAll(supabase, 'workspace_onboarding', ['workspace_id', 'answers'] as const, { workspace_id: batch }, { column: 'workspace_id' })).then(result => rowsOrThrow('workspace_onboarding', result)),
+        // Rows rather than a count per workspace: one query per batch beats one per workspace.
+        selectInBatches(allWorkspaceIds, batch => selectWorkspaceMembers(supabase, ['workspace_id', 'user_id', 'created_at'] as const, { workspace_id: batch })).then(result => rowsOrThrow('workspace_members', result)),
+        selectInBatches(allWorkspaceIds, batch => selectAll(supabase, 'agents', ['workspace_id'] as const, { workspace_id: batch, kind: 'coworker' }, { column: 'id' })).then(result => rowsOrThrow('agents', result)),
     ])
 
-    const answersByWorkspace = new Map((onboardingRows ?? []).map(row => [row.workspace_id, row.answers]))
-    const workspaces = new Map((workspaceRows ?? []).map(row => [row.id, { ...row, onboarding_answers: answersByWorkspace.get(row.id) ?? null } as WorkspaceRow]))
-    const memberCounts = tally(allMembers ?? [], row => row.workspace_id)
-    const agentCounts = tally(allAgents ?? [], row => row.workspace_id)
-    const founders = foundersOf(allMembers ?? [])
+    const answersByWorkspace = new Map(onboardingRows.map(row => [row.workspace_id, row.answers]))
+    const workspaces = new Map(workspaceRows.map(row => [row.id, { ...row, onboarding_answers: answersByWorkspace.get(row.id) ?? null } as WorkspaceRow]))
+    const memberCounts = tally(allMembers, row => row.workspace_id)
+    const agentCounts = tally(allAgents, row => row.workspace_id)
+    const founders = foundersOf(allMembers)
 
     const habitFinalists = [...runs.manualByAgent.entries()].filter(([agentId, entry]) => entry.count >= MIN_MANUAL_RUNS && !runs.scheduledAgents.has(agentId)).map(([agentId]) => agentId)
     const confirmedHabit = await neverScheduled(supabase, habitFinalists)
