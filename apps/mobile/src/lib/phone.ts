@@ -6,6 +6,7 @@ import english from 'i18n-iso-countries/langs/en.json'
 import spanish from 'i18n-iso-countries/langs/es.json'
 import french from 'i18n-iso-countries/langs/fr.json'
 import hebrew from 'i18n-iso-countries/langs/he.json'
+import italian from 'i18n-iso-countries/langs/it.json'
 import japanese from 'i18n-iso-countries/langs/ja.json'
 import korean from 'i18n-iso-countries/langs/ko.json'
 import dutch from 'i18n-iso-countries/langs/nl.json'
@@ -35,13 +36,14 @@ countries.registerLocale(korean)
 countries.registerLocale(romanian)
 countries.registerLocale(ukrainian)
 countries.registerLocale(japanese)
-// The Dutch and Vietnamese lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng quốc
-// Hoa Kỳ"): the picker shows the everyday one.
+// The Dutch, Vietnamese and Italian lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng
+// quốc Hoa Kỳ", "Repubblica di Cina"): the picker shows the everyday one.
 function withEverydayNames({ locale, countries: names }: { locale: string; countries: Record<string, string | string[]> }) {
     return { locale, countries: Object.fromEntries(Object.entries(names).map(([code, name]) => [code, Array.isArray(name) ? name[1] : name])) }
 }
 countries.registerLocale(withEverydayNames(dutch))
 countries.registerLocale(withEverydayNames(vietnamese))
+countries.registerLocale(withEverydayNames(italian))
 
 export type PhoneCountry = { code: CountryCode; name: string; callingCode: string; flag: string }
 
@@ -68,11 +70,14 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     nl: { AC: 'Ascension', TA: 'Tristan da Cunha' },
     vi: { AC: 'Đảo Ascension', TA: 'Tristan da Cunha' },
     ja: { AC: 'アセンション島', TA: 'トリスタン・ダ・クーニャ' },
+    it: { AC: 'Isola di Ascensione', TA: 'Tristan da Cunha' },
 }
 
 // Where the i18n-iso-countries name is not the one people type: it only has European Portuguese, so
-// these are the names Brazil writes differently, and its Japanese list gives the official long names.
+// these are the names Brazil writes differently, its Japanese list gives the official long names, and
+// its Italian one glues two names for Myanmar and keeps the official one for the United States.
 const REGIONAL_NAMES: Partial<Record<Locale, Partial<Record<CountryCode, string>>>> = {
+    it: { MM: 'Myanmar', US: 'Stati Uniti' },
     ja: {
         BN: 'ブルネイ',
         BO: 'ボリビア',

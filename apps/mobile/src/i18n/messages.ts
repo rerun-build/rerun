@@ -210,6 +210,21 @@ import jaMobileSettings from '@rerun/i18n/messages/ja/mobileSettings.json'
 import jaMobileSteps from '@rerun/i18n/messages/ja/mobileSteps.json'
 import jaSubRuns from '@rerun/i18n/messages/ja/subRuns.json'
 import jaTools from '@rerun/i18n/messages/ja/tools.json'
+import itChatErrors from '@rerun/i18n/messages/it/chatErrors.json'
+import itErrors from '@rerun/i18n/messages/it/errors.json'
+import itMobileAuth from '@rerun/i18n/messages/it/mobileAuth.json'
+import itMobileCards from '@rerun/i18n/messages/it/mobileCards.json'
+import itMobileChat from '@rerun/i18n/messages/it/mobileChat.json'
+import itMobileCommon from '@rerun/i18n/messages/it/mobileCommon.json'
+import itMobileCoworker from '@rerun/i18n/messages/it/mobileCoworker.json'
+import itMobileHitl from '@rerun/i18n/messages/it/mobileHitl.json'
+import itMobileHome from '@rerun/i18n/messages/it/mobileHome.json'
+import itMobileOnboarding from '@rerun/i18n/messages/it/mobileOnboarding.json'
+import itMobileProviders from '@rerun/i18n/messages/it/mobileProviders.json'
+import itMobileSettings from '@rerun/i18n/messages/it/mobileSettings.json'
+import itMobileSteps from '@rerun/i18n/messages/it/mobileSteps.json'
+import itSubRuns from '@rerun/i18n/messages/it/subRuns.json'
+import itTools from '@rerun/i18n/messages/it/tools.json'
 import ukChatErrors from '@rerun/i18n/messages/uk/chatErrors.json'
 import ukErrors from '@rerun/i18n/messages/uk/errors.json'
 import ukMobileAuth from '@rerun/i18n/messages/uk/mobileAuth.json'
@@ -258,10 +273,11 @@ const ukrainian = { chatErrors: ukChatErrors, errors: ukErrors, mobileAuth: ukMo
 const dutch = { chatErrors: nlChatErrors, errors: nlErrors, mobileAuth: nlMobileAuth, mobileCards: nlMobileCards, mobileChat: nlMobileChat, mobileCommon: nlMobileCommon, mobileCoworker: nlMobileCoworker, mobileHitl: nlMobileHitl, mobileHome: nlMobileHome, mobileOnboarding: nlMobileOnboarding, mobileProviders: nlMobileProviders, mobileSettings: nlMobileSettings, mobileSteps: nlMobileSteps, subRuns: nlSubRuns, tools: nlTools }
 const vietnamese = { chatErrors: viChatErrors, errors: viErrors, mobileAuth: viMobileAuth, mobileCards: viMobileCards, mobileChat: viMobileChat, mobileCommon: viMobileCommon, mobileCoworker: viMobileCoworker, mobileHitl: viMobileHitl, mobileHome: viMobileHome, mobileOnboarding: viMobileOnboarding, mobileProviders: viMobileProviders, mobileSettings: viMobileSettings, mobileSteps: viMobileSteps, subRuns: viSubRuns, tools: viTools }
 const japanese = { chatErrors: jaChatErrors, errors: jaErrors, mobileAuth: jaMobileAuth, mobileCards: jaMobileCards, mobileChat: jaMobileChat, mobileCommon: jaMobileCommon, mobileCoworker: jaMobileCoworker, mobileHitl: jaMobileHitl, mobileHome: jaMobileHome, mobileOnboarding: jaMobileOnboarding, mobileProviders: jaMobileProviders, mobileSettings: jaMobileSettings, mobileSteps: jaMobileSteps, subRuns: jaSubRuns, tools: jaTools }
+const italian = { chatErrors: itChatErrors, errors: itErrors, mobileAuth: itMobileAuth, mobileCards: itMobileCards, mobileChat: itMobileChat, mobileCommon: itMobileCommon, mobileCoworker: itMobileCoworker, mobileHitl: itMobileHitl, mobileHome: itMobileHome, mobileOnboarding: itMobileOnboarding, mobileProviders: itMobileProviders, mobileSettings: itMobileSettings, mobileSteps: itMobileSteps, subRuns: itSubRuns, tools: itTools }
 
 export type MobileMessages = typeof english
 
-const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian, nl: dutch, vi: vietnamese, ja: japanese }
+const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian, nl: dutch, vi: vietnamese, ja: japanese, it: italian }
 
 const merged = new Map<string, MobileMessages>()
 

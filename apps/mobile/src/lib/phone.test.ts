@@ -43,6 +43,11 @@ describe('phone helpers', () => {
         expect(countryByCode('AC', 'vi').name).toBe('Đảo Ascension')
         expect(countryByCode('DE', 'ja').name).toBe('ドイツ')
         expect(countryByCode('AC', 'ja').name).toBe('アセンション島')
+        expect(countryByCode('DE', 'it').name).toBe('Germania')
+        expect(countryByCode('TW', 'it').name).toBe('Taiwan')
+        expect(countryByCode('AC', 'it').name).toBe('Isola di Ascensione')
+        expect(countryByCode('MM', 'it').name).toBe('Myanmar')
+        expect(countryByCode('US', 'it').name).toBe('Stati Uniti')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {
