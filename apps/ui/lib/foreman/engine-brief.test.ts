@@ -37,7 +37,7 @@ describe('foremanEngineBrief', () => {
         const onDemand = (withVault.toolsOnDemand ?? []).flatMap(group => group.tools)
 
         it('names whole groups of hub tools the brief carries, never a board gesture', () => {
-            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'vault'])
+            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look', 'vault'])
             const kinds = new Map(withVault.tools.map(tool => [tool.name, tool.kind]))
             for (const name of onDemand) expect(kinds.get(name), name).toBe('hub')
             expect(new Set(onDemand).size).toBe(onDemand.length)
@@ -56,7 +56,7 @@ describe('foremanEngineBrief', () => {
         })
 
         it('has no vault group for a box without the Vault, and none in a check-in', () => {
-            expect(brief.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares'])
+            expect(brief.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look'])
             expect(foremanCheckinBrief(state, 'pulse', { vault: true }).toolsOnDemand).toBeUndefined()
         })
     })

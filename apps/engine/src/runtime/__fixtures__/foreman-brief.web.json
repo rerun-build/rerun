@@ -64,7 +64,7 @@
         },
         {
             "name": "create_agent",
-            "description": "Create a coworker. `soul` is its system prompt in markdown — who it is, what it owns, how it works — and it is the single most important field, so write it properly rather than leaving it empty. Its model and its reasoning effort can be set here, in the same call. Leave `tools` and `selfImprovement` out: a new coworker gets every capability, including improving its own prompt and installing its own tools, and that is what the user expects. Pass them only to switch off what the user explicitly asked to switch off, and then switch it off there rather than forbidding it in the soul. The coworker is placed on the account board and is immediately visible in the app.",
+            "description": "Create a coworker. soul, its system prompt in markdown, is the field that matters most: write it properly. Its model and effort can be set in the same call. Leave tools and selfImprovement out: a new coworker gets every capability.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -89,37 +89,37 @@
                         "items": {
                             "type": "string"
                         },
-                        "description": "Optional catalog slugs to declare on the coworker (see attach_connector). The response gives each one its real status."
+                        "description": "Catalog slugs to declare on it (see attach_connector)."
                     },
                     "connectionId": {
                         "type": "string",
-                        "description": "The AI connection (a subscription or an API key) to run on, by its id from list_ai_connections. This is how you pick one account among several of the same provider. It is checked: an unknown id, a connection that is not signed in or a model it does not serve is refused with what is available."
+                        "description": "The AI connection to run on, by its id from list_ai_connections."
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | grok | openai | google | openrouter | opencode | custom. A shortcut for `connectionId` that only works while the workspace has a single connection of that provider; with several, the call is refused and lists them. It replaces whatever connection the coworker was pinned to."
+                        "description": "rerun | anthropic | claude | codex | grok | openai | google | openrouter | opencode | custom: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [
                             "string",
                             "null"
                         ],
-                        "description": "A model the connection serves, as list_ai_connections spells it. Omit it at creation and the coworker runs the workspace default model, following it whenever that default changes. Pass null to go back to that after pinning one: it also drops the pinned connection. On the `rerun` provider: rerun-max. On `opencode` the id carries its catalog: `go/…` is paid by the Go plan, `console/…` by the account credits."
+                        "description": "A model the connection serves, as list_ai_connections spells it. Left out at creation, or null, it follows the workspace default."
                     },
                     "effort": {
                         "type": [
                             "string",
                             "null"
                         ],
-                        "description": "How long the model thinks before it answers: low | medium | high | xhigh | max | ultra, set with the model it goes with. A coworker that follows the workspace default takes none, so pass `model` with it. Each model takes its own slice of these levels; one it does not take is refused with the ones it does. Pass null for the provider's own default. Changing `model` without `effort` keeps the level already saved, brought down to the deepest the new model takes. The response's `runsOn.effort` is the level really saved: report that one."
+                        "description": "How long it thinks: low | medium | high | xhigh | max | ultra, among the ones the model takes; null for the provider default. Report runsOn.effort."
                     },
                     "verbosity": {
                         "type": "string",
-                        "description": "How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does."
+                        "description": "minimal | concise | normal (default) | detailed: how long its answers are, never how much it works."
                     },
                     "tools": {
                         "type": "object",
-                        "description": "Capability families, all on by default except createAgent (creating other coworkers). Leave it out unless the user explicitly asks to switch a family off, even when the coworker seems not to need one: the user said \"no browser\", pass {\"browser\": false}.",
+                        "description": "Capability families to switch, only when the user explicitly asks: the user said \"no browser\", pass {\"browser\": false}.",
                         "properties": {
                             "filesystem": {
                                 "type": "boolean"
@@ -213,7 +213,7 @@
                     },
                     "selfImprovement": {
                         "type": "object",
-                        "description": "All on by default: the coworker improves its own prompt and installs the tools its work needs. Leave it out unless the user explicitly asks to switch allowSoulEdit or allowToolInstall off.",
+                        "description": "Only when the user explicitly asks to switch allowSoulEdit or allowToolInstall.",
                         "properties": {
                             "enabled": {
                                 "type": "boolean"
@@ -232,18 +232,18 @@
                     },
                     "imageId": {
                         "type": "string",
-                        "description": "Only in a workspace an organization runs under its own brand: the id of an image of its library (GET /organization/coworker-images of the organization API) the coworker wears instead of a character. Left out, it shows its initials."
+                        "description": "Only under an organization's own brand: the id of an image of its library."
                     },
                     "setup": {
                         "type": "object",
-                        "description": "The guided setup this coworker runs on the account of whoever installs it, from a share link or a template. `required: false` means it works out of the box; `required: true` means the copy opens on a \"Start installation\" button and runs `prompt` on its own to walk its new owner through the setup. Answering here also marks the setup done for this agent: you are its author, so it never installs itself.",
+                        "description": "The guided setup a copy runs for whoever installs it (share link, template): required false works as it is, true runs prompt on its own. Also marks this coworker set up.",
                         "properties": {
                             "required": {
                                 "type": "boolean"
                             },
                             "prompt": {
                                 "type": "string",
-                                "description": "Addressed to the coworker, not to the user: what to check, what to ask for with ask_user, what to test. Required when `required` is true, and erased when it is false."
+                                "description": "To the coworker: what to check, ask with ask_user and test. Required when required is true."
                             }
                         },
                         "required": [
@@ -260,7 +260,7 @@
         },
         {
             "name": "update_agent",
-            "description": "Update a coworker. Every field is optional and only what you pass is changed. Use `soul` to rewrite its prompt. Never change `tools` or `selfImprovement` unless the user explicitly asked for that change. To change what it runs on, read list_ai_connections first and pass `connectionId` with `model`, and `effort` for how long it thinks; the response then carries `runsOn`, the connection, model and effort it really resolves to, which is what to report. Renaming moves the handle too: it is re-derived from the new `name`, and every @oldhandle written into the other coworkers (souls, skills, scheduled tasks, memories) is rewritten to the new one. Pass `handle` only to set a call key that differs from the name. Pass `spaceId` to move the coworker to another Box. Pass `active` only when the user asks to switch the coworker off or back on.",
+            "description": "Update a coworker: only the fields you pass change. To change what it runs on, read list_ai_connections, pass connectionId with model, and report the runsOn of the answer. Never change tools or selfImprovement unless the user explicitly asked. Its look is update_agent_look.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -269,55 +269,55 @@
                     },
                     "active": {
                         "type": "boolean",
-                        "description": "false switches the coworker off: its runs in flight stop, its routines and triggers pause, and it answers nobody, while its SOUL, skills, memory, files and place on the board are kept. true switches it back on, with exactly the routines that were running, and needs a free coworker slot on the plan. To stop what it is doing right now, use cancel_run instead."
+                        "description": "false switches it off (runs stop, routines pause, everything kept), true back on (needs a free slot), only when asked. To stop a run: cancel_run."
                     },
                     "spaceId": {
                         "type": "string",
-                        "description": "Move the coworker to this Box. A Box is a rectangle on the account board, not a machine: the coworker keeps its files, its handle, its skills and its history. It lands on the first free cell of that Box."
+                        "description": "Move it to this Box; it keeps its files, handle, skills and history."
                     },
                     "name": {
                         "type": "string",
-                        "description": "New display name. The handle is re-derived from it and @mentions of the old handle are rewritten."
+                        "description": "New display name: the handle and every @mention follow."
                     },
                     "handle": {
                         "type": "string",
-                        "description": "The mention / call key, when it should differ from the one derived from the name. Existing @handle references are rewritten."
+                        "description": "A call key other than the one derived from the name."
                     },
                     "description": {
                         "type": "string"
                     },
                     "soul": {
                         "type": "string",
-                        "description": "Full replacement of the system prompt, in markdown. An empty soul is refused: leave it out to keep the current one."
+                        "description": "Full replacement of its prompt, in markdown, never empty."
                     },
                     "connectionId": {
                         "type": "string",
-                        "description": "The AI connection (a subscription or an API key) to run on, by its id from list_ai_connections. This is how you pick one account among several of the same provider. It is checked: an unknown id, a connection that is not signed in or a model it does not serve is refused with what is available."
+                        "description": "The AI connection to run on, by its id from list_ai_connections."
                     },
                     "provider": {
                         "type": "string",
-                        "description": "rerun | anthropic | claude | codex | grok | openai | google | openrouter | opencode | custom. A shortcut for `connectionId` that only works while the workspace has a single connection of that provider; with several, the call is refused and lists them. It replaces whatever connection the coworker was pinned to."
+                        "description": "rerun | anthropic | claude | codex | grok | openai | google | openrouter | opencode | custom: instead of connectionId, only while the workspace has one connection of that provider."
                     },
                     "model": {
                         "type": [
                             "string",
                             "null"
                         ],
-                        "description": "A model the connection serves, as list_ai_connections spells it. Omit it at creation and the coworker runs the workspace default model, following it whenever that default changes. Pass null to go back to that after pinning one: it also drops the pinned connection. On the `rerun` provider: rerun-max. On `opencode` the id carries its catalog: `go/…` is paid by the Go plan, `console/…` by the account credits."
+                        "description": "A model the connection serves, as list_ai_connections spells it. Left out at creation, or null, it follows the workspace default."
                     },
                     "effort": {
                         "type": [
                             "string",
                             "null"
                         ],
-                        "description": "How long the model thinks before it answers: low | medium | high | xhigh | max | ultra, set with the model it goes with. A coworker that follows the workspace default takes none, so pass `model` with it. Each model takes its own slice of these levels; one it does not take is refused with the ones it does. Pass null for the provider's own default. Changing `model` without `effort` keeps the level already saved, brought down to the deepest the new model takes. The response's `runsOn.effort` is the level really saved: report that one."
+                        "description": "How long it thinks: low | medium | high | xhigh | max | ultra, among the ones the model takes; null for the provider default. Report runsOn.effort."
                     },
                     "backups": {
                         "type": [
                             "array",
                             "null"
                         ],
-                        "description": "Its own backup models: where its runs go, in this order, once the subscription they run on hits its usage limit, instead of the workspace chain. Up to 5 { connectionId, model } pairs from list_ai_connections, never the Rerun one; its own model is not worth listing. [] gives it no backup of its own; null makes it follow the workspace chain again. The Rerun credit stays the workspace's last resort either way. The response carries `backups`, the chain it now follows.",
+                        "description": "Its own backup models, { connectionId, model } pairs from list_ai_connections, used in order once its subscription hits its limit: [] for none, null to follow the workspace chain.",
                         "items": {
                             "type": "object",
                             "properties": {
@@ -336,11 +336,11 @@
                     },
                     "verbosity": {
                         "type": "string",
-                        "description": "How long its answers to the user are: minimal | concise | normal | detailed. Defaults to normal, the model native behaviour. It shapes the prose only, never how much work the coworker does."
+                        "description": "minimal | concise | normal (default) | detailed: how long its answers are, never how much it works."
                     },
                     "tools": {
                         "type": "object",
-                        "description": "Capability families to switch, only when the user explicitly asks: the user said \"give it the browser back\", pass {\"browser\": true}; \"take its shell away\", {\"shell\": false}.",
+                        "description": "Capability families to switch, only when the user explicitly asks: the user said \"no browser\", pass {\"browser\": false}.",
                         "properties": {
                             "filesystem": {
                                 "type": "boolean"
@@ -453,14 +453,14 @@
                     },
                     "setup": {
                         "type": "object",
-                        "description": "The guided setup this coworker runs on the account of whoever installs it, from a share link or a template. `required: false` means it works out of the box; `required: true` means the copy opens on a \"Start installation\" button and runs `prompt` on its own to walk its new owner through the setup. Answering here also marks the setup done for this agent: you are its author, so it never installs itself.",
+                        "description": "The guided setup a copy runs for whoever installs it (share link, template): required false works as it is, true runs prompt on its own. Also marks this coworker set up.",
                         "properties": {
                             "required": {
                                 "type": "boolean"
                             },
                             "prompt": {
                                 "type": "string",
-                                "description": "Addressed to the coworker, not to the user: what to check, what to ask for with ask_user, what to test. Required when `required` is true, and erased when it is false."
+                                "description": "To the coworker: what to check, ask with ask_user and test. Required when required is true."
                             }
                         },
                         "required": [
@@ -472,100 +472,7 @@
                             "string",
                             "null"
                         ],
-                        "description": "Only in a workspace an organization runs under its own brand, where coworkers wear a picture instead of a character: the id of an image of its library (GET /organization/coworker-images of the organization API). null goes back to its initials."
-                    },
-                    "look": {
-                        "type": [
-                            "object",
-                            "null"
-                        ],
-                        "description": "How its buddy looks on the board and everywhere else: the colour of its top, its eyes, its mouth and the material its block is made of (classic, the default, is the plain block), and the sticker printed on its top on the board. Pass null to give it back the look drawn from its id. The color is any #rrggbb; the palette offers #0f52ff, #4fb800, #f0127f, #7a2cf5, #e935c1, #3b32e8, #00b862, #a81fe0, #ff6a13, #2b9bf4, #0e9f8e, #8d5a3b, #5d6778. Avoid amber, red and cyan: on the board the whole block takes them while it works, breaks or waits.",
-                        "properties": {
-                            "eyes": {
-                                "type": "string",
-                                "enum": [
-                                    "pill",
-                                    "round",
-                                    "happy",
-                                    "googly",
-                                    "visor",
-                                    "sleepy",
-                                    "wink",
-                                    "pixel",
-                                    "star",
-                                    "heart",
-                                    "dot",
-                                    "brows",
-                                    "cyclops",
-                                    "shades",
-                                    "glasses",
-                                    "sparkle",
-                                    "line"
-                                ]
-                            },
-                            "mouth": {
-                                "type": "string",
-                                "enum": [
-                                    "none",
-                                    "smile",
-                                    "open",
-                                    "cat",
-                                    "flat"
-                                ]
-                            },
-                            "color": {
-                                "type": "string",
-                                "pattern": "^#[0-9a-fA-F]{6}$"
-                            },
-                            "material": {
-                                "type": "string",
-                                "enum": [
-                                    "classic",
-                                    "fluffy",
-                                    "plush",
-                                    "felt",
-                                    "knit",
-                                    "clay",
-                                    "rubber",
-                                    "glass",
-                                    "chrome"
-                                ]
-                            },
-                            "sticker": {
-                                "type": [
-                                    "object",
-                                    "null"
-                                ],
-                                "description": "Leave it out to keep the sticker it wears, null to take it off. { kind: \"icon\", icon } names an icon of the app's pack (PascalCase, \"Rocket\"; a name the pack does not know prints nothing), { kind: \"emoji\", emoji } holds a single emoji, { kind: \"image\", src } a PNG data URL of 64×64 pixels, 24000 characters at most. list_agents shows a picture as { kind: \"image\" } without its src: sent back as it is, it keeps that picture.",
-                                "properties": {
-                                    "kind": {
-                                        "type": "string",
-                                        "enum": [
-                                            "icon",
-                                            "emoji",
-                                            "image"
-                                        ]
-                                    },
-                                    "icon": {
-                                        "type": "string"
-                                    },
-                                    "emoji": {
-                                        "type": "string"
-                                    },
-                                    "src": {
-                                        "type": "string"
-                                    }
-                                },
-                                "required": [
-                                    "kind"
-                                ]
-                            }
-                        },
-                        "required": [
-                            "eyes",
-                            "mouth",
-                            "color"
-                        ]
+                        "description": "Only under an organization's own brand: the id of an image of its library. null for its initials."
                     }
                 },
                 "required": [
@@ -706,7 +613,7 @@
         },
         {
             "name": "upsert_skill",
-            "description": "Create a skill, or replace it when one with the same name already exists. `description` is what makes the coworker decide to load the skill, so state when to use it. `body` is the markdown procedure. `files` adds or replaces reference documents the skill body can point to, which keeps the body short; a file already on the skill and not listed again is kept, and `removeFiles` is how one goes away. The body and `files` are written in one atomic swap; `removeFiles` runs after it, so a failed deletion leaves that file behind. Pass `slug` (from list_skills) to update a skill whose name you are also changing — without it, a new name creates a second skill. A skill an app installed is refused, by slug or by a name that lands on it: reconfigure the app instead.",
+            "description": "Create a skill of a coworker, or replace the one of the same name. description says when the coworker loads it, body is the procedure in markdown. files adds or replaces reference documents (the others are kept, removeFiles deletes). Pass slug (list_skills) when renaming one. A skill an app installed is refused.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -730,7 +637,7 @@
                     },
                     "files": {
                         "type": "array",
-                        "description": "Optional reference files, e.g. [{\"path\": \"references/api.md\", \"content\": \"…\"}]. A file is written whole, so read_skill_file first when editing one.",
+                        "description": "Reference files, each written whole: read_skill_file before editing one.",
                         "items": {
                             "type": "object",
                             "properties": {
@@ -749,7 +656,7 @@
                     },
                     "removeFiles": {
                         "type": "array",
-                        "description": "Reference files to delete from the skill, e.g. [\"references/old.md\"]. Applied once the skill itself is written.",
+                        "description": "Reference files to delete.",
                         "items": {
                             "type": "string"
                         }
@@ -1112,13 +1019,13 @@
         },
         {
             "name": "send_message",
-            "description": "Talk to a coworker and get its answer. This is how you test an agent: no scheduled task needed. The call waits up to `waitSeconds` for the run to finish and returns the final text; if the coworker is still working when that runs out it returns status \"running\" with a runId, and the run carries on — poll get_run for the result. A call cut on your side does not take the message back: the run still goes on, and list_runs finds it. Pass `sessionId` to continue an earlier conversation instead of starting a fresh one. The answer names the conversation twice: `sessionId` is the engine id, the one to pass back here to continue it; `conversationId` is the conversation as the app knows it, null when the app could not record it. With agentId \"foreman\" the message goes to the Chief of Staff, in a conversation of the member who created this key that nobody else reads: there `sessionId` and `conversationId` are the same id, and the Chief of Staff acts with that member's rights.",
+            "description": "Talk to a coworker and get its answer, which is also how you test one. It waits up to waitSeconds for the run, then returns its final text, or status \"running\" with a runId to poll with get_run: the run goes on either way. Pass back the sessionId of an answer to continue that conversation.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "agentId": {
                         "type": "string",
-                        "description": "A coworker's id, or \"foreman\" for the Chief of Staff."
+                        "description": "The coworker's id."
                     },
                     "message": {
                         "type": "string"
@@ -1550,6 +1457,117 @@
             "serial": false
         },
         {
+            "name": "update_agent_look",
+            "description": "Change how a coworker looks on the board and everywhere else: its colour, eyes, mouth, material and sticker. null gives it back the look drawn from its id.",
+            "inputSchema": {
+                "type": "object",
+                "properties": {
+                    "agentId": {
+                        "type": "string"
+                    },
+                    "look": {
+                        "type": [
+                            "object",
+                            "null"
+                        ],
+                        "description": "How its buddy looks on the board and everywhere else: the colour of its top, its eyes, its mouth and the material its block is made of (classic, the default, is the plain block), and the sticker printed on its top on the board. Pass null to give it back the look drawn from its id. The color is any #rrggbb; the palette offers #0f52ff, #4fb800, #f0127f, #7a2cf5, #e935c1, #3b32e8, #00b862, #a81fe0, #ff6a13, #2b9bf4, #0e9f8e, #8d5a3b, #5d6778. Avoid amber, red and cyan: on the board the whole block takes them while it works, breaks or waits.",
+                        "properties": {
+                            "eyes": {
+                                "type": "string",
+                                "enum": [
+                                    "pill",
+                                    "round",
+                                    "happy",
+                                    "googly",
+                                    "visor",
+                                    "sleepy",
+                                    "wink",
+                                    "pixel",
+                                    "star",
+                                    "heart",
+                                    "dot",
+                                    "brows",
+                                    "cyclops",
+                                    "shades",
+                                    "glasses",
+                                    "sparkle",
+                                    "line"
+                                ]
+                            },
+                            "mouth": {
+                                "type": "string",
+                                "enum": [
+                                    "none",
+                                    "smile",
+                                    "open",
+                                    "cat",
+                                    "flat"
+                                ]
+                            },
+                            "color": {
+                                "type": "string",
+                                "pattern": "^#[0-9a-fA-F]{6}$"
+                            },
+                            "material": {
+                                "type": "string",
+                                "enum": [
+                                    "classic",
+                                    "fluffy",
+                                    "plush",
+                                    "felt",
+                                    "knit",
+                                    "clay",
+                                    "rubber",
+                                    "glass",
+                                    "chrome"
+                                ]
+                            },
+                            "sticker": {
+                                "type": [
+                                    "object",
+                                    "null"
+                                ],
+                                "description": "Leave it out to keep the sticker it wears, null to take it off. { kind: \"icon\", icon } names an icon of the app's pack (PascalCase, \"Rocket\"; a name the pack does not know prints nothing), { kind: \"emoji\", emoji } holds a single emoji, { kind: \"image\", src } a PNG data URL of 64×64 pixels, 24000 characters at most. list_agents shows a picture as { kind: \"image\" } without its src: sent back as it is, it keeps that picture.",
+                                "properties": {
+                                    "kind": {
+                                        "type": "string",
+                                        "enum": [
+                                            "icon",
+                                            "emoji",
+                                            "image"
+                                        ]
+                                    },
+                                    "icon": {
+                                        "type": "string"
+                                    },
+                                    "emoji": {
+                                        "type": "string"
+                                    },
+                                    "src": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "kind"
+                                ]
+                            }
+                        },
+                        "required": [
+                            "eyes",
+                            "mouth",
+                            "color"
+                        ]
+                    }
+                },
+                "required": [
+                    "agentId",
+                    "look"
+                ]
+            },
+            "kind": "hub",
+            "serial": false
+        },
+        {
             "name": "create_boxes",
             "description": "Create one Box per name, in order: a Box is a rectangle on the board that holds coworkers, so the workspace can be arranged by division, client or project. Free, and there is no limit on how many exist. Pass the whole organisation in a single call, including the divisions that stay empty for now, rather than one call per Box. The order draws the board: the first name lands at the centre and the ones after it are laid against its faces, one per side, so open with the division the user will spend their week in. The first Box of a workspace also claims the machine it runs on, which takes a few seconds and can come back unavailable; every Box after it is instant. The answer gives each Box its id and its four corners, so coworkers can be placed inside them straight away.",
             "inputSchema": {
@@ -1710,7 +1728,7 @@
         },
         {
             "name": "answer_card",
-            "description": "Answer one card a coworker left waiting on the user, in their name, as they would from their inbox: the coworker's run resumes, the line leaves their inbox, and its conversation shows you answered for them. Read the card with list_pending_cards first and pass its sessionId and toolCallId. A question takes action \"reply\", with the answer in text, or one answer per question in answers when the card asks several; an approval or a spend takes \"approve\" or \"decline\"; a skill proposal takes \"approve\" (remember it) or \"decline\" with its proposalId. Answer only what the user told you, or what they clearly decided already: when you are not sure, ask them with ask_user first, never guess. Approving a spend of money (paid data, Rerun credit) needs their explicit yes in this conversation: ask with request_approval naming the coworker and the spend, then call with userApproved: true once they approved. Credentials, apps to connect, server sign-ins, a browser takeover and computer access stay with the user.",
+            "description": "Answer one card a coworker left waiting on the user, in their name (list_pending_cards gives its sessionId and toolCallId): the coworker resumes. A question takes reply with text, or answers for several; an approval or a spend takes approve or decline; a skill proposal approve or decline with its proposalId. Answer only what the user decided. A spend needs their yes in this conversation, then userApproved: true.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
@@ -1851,13 +1869,13 @@
         },
         {
             "name": "start_agent_setup",
-            "description": "Hand the coworkers their own setup: each one gets your message in its own chat and starts working on it straight away, so the user watches their team ask for what it needs instead of being walked through one panel at a time. This is how a connector that came back unauthorized is finished: the coworker offers the app itself, with a card the user signs in from, and asks its own questions. It does not wait for them, so call it once with every coworker that still needs something, then say one line and let the user go through them. A coworker installed from a template plays the install its author wrote instead of your message. It answers with the conversationId and the runId it opened on each coworker, which is what a show_agents row takes to lead the user inside that conversation.",
+            "description": "Hand each coworker its own setup: your message reaches its chat and it starts at once, offering its apps and asking its questions there, including for a connector that came back unauthorized. Call it once with every coworker that needs something. A template coworker plays its own install instead. The answer gives the conversationId and runId of each, for show_agents rows.",
             "inputSchema": {
                 "type": "object",
                 "properties": {
                     "agents": {
                         "type": "array",
-                        "description": "One entry per coworker that still needs something from the user. Pass them all in a single call: they start together, which is the whole point.",
+                        "description": "Every coworker that still needs something, in one call.",
                         "items": {
                             "type": "object",
                             "properties": {
@@ -1866,7 +1884,7 @@
                                 },
                                 "message": {
                                     "type": "string",
-                                    "description": "Addressed to the coworker, not to the user: what it has to get working, which apps it needs signed in, what to check. Tell it to offer those apps with suggest_service and to ask anything else with ask_user, never to ask for a secret in the chat."
+                                    "description": "To the coworker: what to get working and which apps; to offer them with suggest_service and ask the rest with ask_user, never a secret in the chat."
                                 }
                             },
                             "required": [
@@ -2274,6 +2292,13 @@
                 "create_agent_share",
                 "list_agent_shares",
                 "revoke_agent_share"
+            ]
+        },
+        {
+            "name": "coworker_look",
+            "description": "How a coworker looks on the board and in the app: the colour of its top, its eyes, its mouth, its material and its sticker.",
+            "tools": [
+                "update_agent_look"
             ]
         },
         {

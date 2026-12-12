@@ -5,6 +5,7 @@ import { toolAllowed } from '@/lib/workspace/feature-tools'
 import { isMobileApp, type ForemanState } from './phase'
 import { foremanCheckinInstructions } from './checkin-prompt'
 import { asksForAName, foremanEngineInstructions, owesWebsite } from './prompt'
+import { forTheChiefOfStaff, lookToolDef, LOOK_TOOL_NAME } from './foreman-tool-overrides'
 import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
 
 // The belt of the foreman that runs on the engine. Everything the hub executes goes through
@@ -34,7 +35,7 @@ const SERIAL_TOOL_NAMES = new Set<string>(['create_agent', 'create_boxes', 'inst
 // coworker has: the account tools that reach a coworker's database take another name on its belt, so
 // neither replaces the other. The account MCP server keeps the original names.
 const BELT_NAMES: Readonly<Record<string, string>> = { db_query: 'coworker_db_query', db_execute: 'coworker_db_execute' }
-const ACCOUNT_NAMES: Readonly<Record<string, string>> = Object.fromEntries(Object.entries(BELT_NAMES).map(([account, belt]) => [belt, account]))
+const ACCOUNT_NAMES: Readonly<Record<string, string>> = { ...Object.fromEntries(Object.entries(BELT_NAMES).map(([account, belt]) => [belt, account])), [LOOK_TOOL_NAME]: 'update_agent' }
 const RENAMED_MENTION = /(?<!\w)(db_query|db_execute)(?!\w)/g
 
 export function accountToolNameOf(beltName: string): string {
@@ -45,7 +46,7 @@ function onBelt(def: ForemanToolDef): ForemanToolDef {
     return { ...def, name: BELT_NAMES[def.name] ?? def.name, description: def.description.replace(RENAMED_MENTION, name => BELT_NAMES[name]) }
 }
 
-const HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_MCP_TOOL_NAMES.map(accountToolDef), ...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_DOCS_TOOL_DEFS, ...FOREMAN_SELF_TOOL_DEFS, ...FOREMAN_INBOX_TOOL_DEFS, ...FOREMAN_ONBOARDING_TOOL_DEFS.filter(def => FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES.has(def.name))].map(onBelt)
+const HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_MCP_TOOL_NAMES.map(accountToolDef), lookToolDef(accountToolDef('update_agent')), ...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_DOCS_TOOL_DEFS, ...FOREMAN_SELF_TOOL_DEFS, ...FOREMAN_INBOX_TOOL_DEFS, ...FOREMAN_ONBOARDING_TOOL_DEFS.filter(def => FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES.has(def.name))].map(onBelt).map(forTheChiefOfStaff)
 
 // The account MCP server tells an outside assistant that signing in stays in the app. The Chief of
 // Staff adds through add_vault_entry and opens the Vault on what is left for the user.
@@ -149,6 +150,11 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
         name: 'shares',
         description: 'Share a coworker as a template other workspaces install: check what a share would carry, create it, list the shares, revoke one.',
         tools: ['plan_agent_share', 'create_agent_share', 'list_agent_shares', 'revoke_agent_share'],
+    },
+    {
+        name: 'coworker_look',
+        description: 'How a coworker looks on the board and in the app: the colour of its top, its eyes, its mouth, its material and its sticker.',
+        tools: ['update_agent_look'],
     },
     {
         name: 'vault',
