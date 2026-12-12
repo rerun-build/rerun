@@ -1,0 +1,41 @@
+{
+    "session": {
+        "title": "Desktop di {name}",
+        "titleFallback": "Desktop",
+        "description": "Lo schermo su cui lavora questo coworker. Quello che fai qui, lo ritrova dopo.",
+        "takeoverDescription": "Sei nel browser del tuo coworker. Premi Fatto quando può proseguire.",
+        "takeoverHoldsBrowser": "Il browser del tuo coworker è già aperto per questa richiesta.",
+        "clipboardDenied": "Il tuo browser non ha permesso a {brand} di leggere gli appunti.",
+        "disconnectedDescription": "La connessione alla macchina si è chiusa. Non è andato perso nulla.",
+        "reconnect": "Riconnetti",
+        "tryAgain": "Riprova"
+    },
+    "screen": {
+        "connecting": "Connessione allo schermo...",
+        "unavailable": "Lo schermo non è disponibile",
+        "wentAway": "Lo schermo si è disconnesso",
+        "resize": "Ridimensiona lo schermo"
+    },
+    "notch": {
+        "browser": "Browser",
+        "closeBrowser": "Chiudi il browser",
+        "files": "File",
+        "terminal": "Terminale",
+        "paste": "Incolla",
+        "done": "Fatto",
+        "close": "Chiudi"
+    },
+    "screenCard": {
+        "openBrowser": "Apri il browser",
+        "takeControl": "Prendi il controllo"
+    },
+    "typing": {
+        "placeholder": "Scrivi sullo schermo",
+        "send": "Scrivi",
+        "keys": {
+            "tab": "Tab",
+            "delete": "Cancella",
+            "return": "Invio"
+        }
+    }
+}

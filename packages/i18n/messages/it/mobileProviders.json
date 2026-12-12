@@ -1,0 +1,201 @@
+{
+    "sheet": {
+        "back": "Indietro",
+        "close": "Chiudi"
+    },
+    "badge": {
+        "creditsUsedUp": "Crediti esauriti",
+        "signInAgain": "Accedi di nuovo",
+        "keyRejected": "Chiave rifiutata",
+        "keyMissing": "Chiave mancante",
+        "ready": "Pronto"
+    },
+    "usage": {
+        "agentsFallBack": "{agents} passeranno al modello predefinito del workspace.",
+        "automationsFallBack": "{count, plural, one {1 automazione passerà} other {# automazioni passeranno}} al modello predefinito del workspace.",
+        "agentsAndAutomationsFallBack": "{agents} e {count, plural, one {1 automazione passeranno} other {# automazioni passeranno}} al modello predefinito del workspace.",
+        "holdsDefault": "Contiene il modello predefinito del workspace, che verrà azzerato: ogni coworker senza un modello proprio passerà a {brand}.",
+        "nothingRuns": "La credenziale viene rimossa. Niente gira più su di essa."
+    },
+    "list": {
+        "title": "Provider AI",
+        "notAnswering": "La macchina di questo workspace non risponde. Riprova tra un attimo.",
+        "defaultModel": "Modello predefinito",
+        "included": "Incluso",
+        "subscriptions": "I tuoi abbonamenti",
+        "subscriptionsPitch": "Usi già Claude Code o Codex? I tuoi coworker possono lavorare con il tuo piano.",
+        "addSubscription": "Aggiungi abbonamento",
+        "apiKeys": "Le tue chiavi API",
+        "apiKeysPitch": "Paghi direttamente il tuo provider, a token.",
+        "addApiKey": "Aggiungi chiave API",
+        "via": "Tramite {name}",
+        "creditsUsedUpPickModel": "I crediti {brand} sono esauriti fino al loro ritorno {backOn}, quindi i coworker senza un modello proprio sono in pausa. Scegli un altro modello per farli ripartire.",
+        "creditsUsedUpAddSource": "I crediti {brand} sono esauriti fino al loro ritorno {backOn}, quindi i coworker senza un modello proprio sono in pausa. Aggiungi un piano o una chiave API per farli ripartire.",
+        "defaultBroken": "I coworker senza un modello proprio sono fermi. Sistema {name} o scegli un altro modello.",
+        "signInAgain": "Accedi di nuovo",
+        "addKey": "Aggiungi chiave"
+    },
+    "add": {
+        "addSubscription": "Aggiungi abbonamento",
+        "addApiKey": "Aggiungi chiave API",
+        "addProvider": "Aggiungi un provider",
+        "subscriptions": "Abbonamenti",
+        "apiKeys": "Chiavi API"
+    },
+    "defaultModel": {
+        "title": "Modello predefinito",
+        "changeFailed": "Impossibile cambiare il modello predefinito"
+    },
+    "detail": {
+        "name": "Nome",
+        "removeButton": "Rimuovi {name}",
+        "saveFailed": "Salvataggio non riuscito",
+        "renameTitle": "Rinomina",
+        "renameMessage": "Mostrato nel selettore di modelli di ogni coworker.",
+        "keySaveFailed": "Credenziale non salvata",
+        "removeTitle": "Rimuovere {name}?",
+        "removeConfirm": "Rimuovi",
+        "deleteFailed": "Eliminazione della connessione non riuscita"
+    },
+    "credit": {
+        "title": "Crediti di questo mese",
+        "percent": "{percent}%",
+        "usedUp": "I coworker che usano {brand} sono in pausa fino al ritorno dei crediti {backOn}. Scegli un altro modello predefinito per farli ripartire.",
+        "included": "Incluso nel tuo piano {brand}. Nessuna chiave, niente da configurare."
+    },
+    "reconnect": {
+        "signInRejected": "Questo accesso è stato rifiutato. I coworker che lo usano sono fermi finché non accedi di nuovo.",
+        "signInExpired": "Questo accesso è scaduto. I coworker che lo usano sono fermi finché non accedi di nuovo.",
+        "signInAgain": "Accedi di nuovo",
+        "keyRejected": "Questa chiave è stata rifiutata. I coworker che la usano sono fermi finché non ne incolli una nuova.",
+        "keyMissing": "Nessuna chiave salvata. I coworker che la usano sono fermi finché non ne incolli una.",
+        "keyLabel": "Chiave API",
+        "keyPlaceholder": "Incolla la tua chiave",
+        "save": "Salva"
+    },
+    "planUsage": {
+        "title": "Utilizzo del piano",
+        "empty": "L'utilizzo compare qui dopo la prossima esecuzione con questo piano.",
+        "percent": "{percent}%"
+    },
+    "models": {
+        "title": "I tuoi coworker possono usare",
+        "enabledCount": "{enabled} su {total}",
+        "lockDefault": "Modello predefinito",
+        "lockCustom": "Modello personalizzato. Rimuovilo qui sotto.",
+        "lockLast": "I coworker hanno bisogno di almeno un modello da questa fonte."
+    },
+    "baseUrl": {
+        "label": "URL di base personalizzato",
+        "help": "Invia le richieste al tuo router compatibile con OpenRouter",
+        "customLabel": "URL di base",
+        "customHelp": "L'indirizzo del tuo server compatibile con OpenAI",
+        "save": "Salva"
+    },
+    "customModels": {
+        "title": "Modelli personalizzati",
+        "remove": "Rimuovi",
+        "addLabel": "Aggiungi un modello",
+        "addHelp": "Qualsiasi ID di modello OpenRouter, ad es. x-ai/grok-4.",
+        "addHelpCustom": "Qualsiasi ID di modello offerto dal tuo server, ad es. llama3.3:70b.",
+        "add": "Aggiungi"
+    },
+    "apiKey": {
+        "name": "Nome",
+        "keyLabel": "Chiave API",
+        "keyOptional": "Chiave API (facoltativa)",
+        "modelLabel": "ID del modello",
+        "keyPlaceholder": "Incolla la tua chiave",
+        "connect": "Connetti"
+    },
+    "modelSheet": {
+        "close": "Chiudi",
+        "title": "Seleziona modello",
+        "notAnswering": "La macchina di questo workspace non risponde. Riprova tra un attimo.",
+        "workspaceDefault": "Predefinito del workspace",
+        "smartRouting": "Routing intelligente",
+        "smartRoutingLead": "Invia ogni chat al modello giusto",
+        "smartRoutingNoRoute": "Prima aggiungi una rotta in Provider AI sul web",
+        "addProvider": "Aggiungi un provider",
+        "reasoning": "Ragionamento",
+        "pinned": "Fissato",
+        "pinToTop": "Fissa in alto",
+        "unpin": "Sblocca",
+        "rowMenu": "Opzioni per {model}",
+        "effortDefault": "Predefinito",
+        "effortLow": "Basso",
+        "effortMedium": "Medio",
+        "effortHigh": "Alto",
+        "effortXhigh": "Molto alto",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "withEffort": "{description} · {effort}"
+    },
+    "ending": {
+        "coworkersStart": "I tuoi coworker ripartono",
+        "nameIt": "Dagli un nome",
+        "connectionName": "Nome della connessione",
+        "nameHelp": "Mostrato nel selettore di modelli di ogni coworker.",
+        "saving": "Salvataggio…",
+        "done": "Fatto"
+    },
+    "claude": {
+        "claudeTokenIsApiKey": "Questa è una chiave API Anthropic. Aggiungila invece come connessione Anthropic (API).",
+        "claudeTokenIsCode": "Questo è il codice di Claude. Tocca prima Ottieni token, poi incolla qui il codice.",
+        "approve": "Approva {brand} su Claude",
+        "open": "Apri Claude",
+        "openAgain": "Riapri Claude",
+        "pasteStep": "Incolla il codice",
+        "codeLabel": "Codice di Claude",
+        "checking": "Controllo del codice…",
+        "paste": "Incolla",
+        "connect": "Connetti"
+    },
+    "chatgpt": {
+        "allowStep": "Consenti l'accesso con codice in ChatGPT",
+        "openSettings": "Apri le impostazioni di ChatGPT",
+        "alreadyOn": "È già attivo",
+        "adminSwitches": "L'admin di ChatGPT lo attiva per l'intero workspace.",
+        "onPlusOrPro": "Ho Plus o Pro",
+        "onBusiness": "Hai ChatGPT Business o Enterprise?",
+        "enterStep": "Inserisci il codice su OpenAI",
+        "copied": "Copiato",
+        "copyAdminMessage": "Copia un messaggio per l'admin",
+        "adminMessage": "Ciao! Puoi attivare \"Device code authorization for Codex\" nelle impostazioni del nostro workspace ChatGPT? Mi serve per collegare il mio piano ChatGPT a {brand}.",
+        "copyCode": "Copia codice",
+        "openOpenAI": "Apri OpenAI",
+        "enterHint": "Inseriscilo nella pagina di OpenAI e approva. Questa schermata se ne accorge da sola.",
+        "gettingCode": "Recupero del codice…",
+        "getNewCode": "Ottieni un nuovo codice",
+        "getCode": "Ottieni codice",
+        "stuck": {
+            "expiredAdmin": "Il codice è scaduto. Probabilmente il tuo admin non ha ancora consentito l'accesso con codice.",
+            "errorAdmin": "Errore nella pagina di OpenAI? Probabilmente il tuo admin non ha ancora consentito l'accesso con codice.",
+            "expiredSetting": "Il codice è scaduto. Probabilmente l'accesso con codice è ancora disattivato: attivalo in <link>Settings → Security</link>, poi ottieni un nuovo codice.",
+            "errorSetting": "Errore nella pagina di OpenAI? Probabilmente l'accesso con codice è ancora disattivato: attivalo in <link>Settings → Security</link>, poi inserisci di nuovo il codice."
+        }
+    },
+    "connect": {
+        "renameFailed": "Impossibile rinominare la connessione",
+        "startFailed": "Impossibile avviare la connessione",
+        "notSignedIn": "Accesso non effettuato",
+        "createFailed": "Creazione della connessione non riuscita"
+    },
+    "oauth": {
+        "unfinished": "L'accesso non è stato completato. Riprova.",
+        "authorizationFailed": "Autorizzazione non riuscita",
+        "startFailed": "Impossibile avviare l'accesso"
+    },
+    "grok": {
+        "codeStep": "Ottieni un codice da xAI",
+        "approveStep": "Approvalo su xAI",
+        "getCode": "Ottieni codice",
+        "gettingCode": "Recupero del codice…",
+        "getNewCode": "Ottieni un nuovo codice",
+        "copyCode": "Copia codice",
+        "openXai": "Apri xAI",
+        "enterHint": "Incolla il codice nella pagina di xAI e approva. Questa schermata se ne accorge da sola.",
+        "plans": "Funziona con un piano Grok che include Grok Build, come SuperGrok.",
+        "expired": "Quel codice è scaduto. Ottienine uno nuovo."
+    }
+}

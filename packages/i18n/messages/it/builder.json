@@ -1,0 +1,144 @@
+{
+    "contextMenu": {
+        "newCoworker": "Nuovo coworker",
+        "rename": "Rinomina",
+        "share": "Condividi",
+        "duplicate": "Duplica",
+        "saveAsTemplate": "Salva come template",
+        "moveToBox": "Sposta in un Box",
+        "noOtherBox": "Nessun altro Box che gestisci",
+        "delete": "Elimina",
+        "manageAccess": "Gestisci l'accesso",
+        "boxAccessAdminOnly": "Solo un admin può cambiare chi ha accesso a un Box",
+        "manageReason": "Solo un admin o un manager di questo Box può farlo",
+        "untitledBox": "Box senza titolo",
+        "thisCoworker": "questo coworker"
+    },
+    "toolbar": {
+        "placementPrompt": "Posiziona {name} in un Box",
+        "placementPromptDefault": "Posiziona il tuo coworker in un Box",
+        "placementProgress": "Coworker {current} di {total}",
+        "newCoworker": "Nuovo coworker",
+        "template": "Template",
+        "create": "Crea",
+        "search": "Cerca",
+        "unplaced": "{count} non posizionati"
+    },
+    "isoBoard": {
+        "boxCta": "Esplora i template {name}",
+        "boxCtaFallback": "Esplora i template",
+        "recruitFirst": "Clicca per assumere il tuo primo coworker",
+        "createBox": "Clicca per creare un Box",
+        "settingUpTemplate": "Configuro {title}…",
+        "settingUpCoworker": "Configuro il tuo coworker…",
+        "installTemplate": "Clicca per installare {title}",
+        "addBoxOnSide": "Aggiungi un Box su questo lato",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Tutta la board",
+            "noBox": "Nessun Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Conosco meglio {name}",
+        "statusDone": "{name}, in breve",
+        "found": "{count} trovati",
+        "sources": {
+            "website": "Il tuo sito",
+            "domain": "Il tuo dominio",
+            "registry": "Registro pubblico",
+            "web": "Il web"
+        },
+        "teasers": {
+            "profile": "Leggo {domain}…",
+            "stack": "Sbircio sotto il cofano di {domain}…",
+            "dns": "Controllo come gestisci le email…",
+            "registry": "Ti cerco nel registro pubblico…",
+            "site": "Leggo ogni pagina di {domain}…",
+            "search": "Cerco {name} sul web…",
+            "linkedinPerson": "Ti cerco su LinkedIn…",
+            "linkedinCompany": "Trovo {name} su LinkedIn…",
+            "googleBusiness": "Leggo le tue recensioni su Google…",
+            "catalog": "Sfoglio il negozio {domain}…",
+            "synthesis": "Metto insieme i pezzi…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Ti abbiamo trovato"
+            },
+            "audience": {
+                "title": "A chi vendi"
+            },
+            "tools": {
+                "title": "Strumenti individuati"
+            },
+            "mail": {
+                "title": "La tua posta",
+                "runsOn": "L'email funziona su <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Dove sei presente"
+            },
+            "brand": {
+                "title": "Il tuo brand"
+            },
+            "registry": {
+                "title": "Sulla carta",
+                "since": "Dal <b>{year}</b>",
+                "people": "<b>{headcount}</b> persone"
+            },
+            "person": {
+                "title": "Sei tu, {firstName}?"
+            },
+            "linkedin": {
+                "title": "La tua pagina LinkedIn",
+                "followers": "follower",
+                "team": "nel team"
+            },
+            "reviews": {
+                "title": "Cosa dicono i clienti",
+                "count": "<n>{count}</n> recensioni su Google"
+            },
+            "products": {
+                "title": "Cosa vendi"
+            },
+            "competitors": {
+                "title": "Chi sono i tuoi concorrenti"
+            },
+            "customers": {
+                "title": "Chi compra già"
+            },
+            "brain": {
+                "title": "Company Brain",
+                "pages": "{count, plural, one {# pagina} other {# pagine}} che i tuoi agenti leggono prima di iniziare",
+                "productsAndCompetitors": "+ {products, plural, one {# prodotto} other {# prodotti}}, {competitors, plural, one {# concorrente} other {# concorrenti}}",
+                "productsOnly": "+ {products, plural, one {# prodotto} other {# prodotti}}",
+                "competitorsOnly": "+ {competitors, plural, one {# concorrente} other {# concorrenti}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "\"{name}\" è stato creato ma è inattivo",
+        "createdInactiveHint": "Il tuo piano non ha uno slot coworker libero. Attivalo dal pannello del coworker.",
+        "addFailed": "Impossibile aggiungere questo coworker",
+        "lookFailed": "Impossibile cambiare l'aspetto di questo coworker",
+        "duplicateFailed": "Impossibile duplicare questo coworker",
+        "importFailed": "Impossibile importare questo template",
+        "importInterrupted": "L'importazione è stata interrotta",
+        "importInterruptedHint": "Controlla la tua macchina prima di importare di nuovo.",
+        "moveAgentFailed": "Impossibile spostare questo coworker",
+        "moveBoxFailed": "Impossibile spostare questo Box",
+        "renameAgentFailed": "Impossibile rinominare questo coworker",
+        "renameBoxFailed": "Impossibile rinominare questo Box",
+        "resizeBoxFailed": "Impossibile ridimensionare questo Box",
+        "markReadFailed": "Impossibile segnare come letto",
+        "deleteBoxFailed": "Impossibile eliminare questo Box",
+        "checkConnection": "Controlla la connessione e riprova.",
+        "shareLinkGone": "Questo link di condivisione non è più disponibile",
+        "prepareBoxFailed": "Impossibile preparare il tuo Box",
+        "startCoworkerFailed": "Impossibile avviare il tuo coworker",
+        "placeOutsideBox": "Tocca un punto libero dentro un Box",
+        "placeOnTakenSpot": "Questo punto è occupato. Tocca un punto libero.",
+        "placeInBox": "Tocca un punto libero in {box}"
+    }
+}

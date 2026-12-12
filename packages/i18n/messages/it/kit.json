@@ -1,0 +1,551 @@
+{
+    "close": "Chiudi",
+    "chat": {
+        "actionApproval": {
+            "title": "Approvazione richiesta",
+            "previous": "Approvazione precedente",
+            "next": "Approvazione successiva",
+            "decline": "Non ora",
+            "explain": "Spiega",
+            "approve": "Approva",
+            "approved": "Approvato"
+        },
+        "alert": {
+            "title": "Notifica",
+            "markAsRead": "Segna come letto",
+            "heldTitle": "Messaggio trattenuto",
+            "heldMessage": "Questo messaggio sembra contenere ordini inseriti per il coworker, quindi non è stato eseguito. Leggilo qui sopra ed eseguilo solo se ti fidi di chi lo ha inviato.",
+            "runAnyway": "Esegui comunque"
+        },
+        "approval": {
+            "title": "Approvazione richiesta: {label}",
+            "responded": "Risposta: <b>{choice}</b>",
+            "choices": {
+                "once": "Consenti una volta",
+                "session": "Questa sessione",
+                "always": "Sempre",
+                "deny": "Nega"
+            }
+        },
+        "decline": {
+            "placeholder": "Perché no? (facoltativo)",
+            "back": "Indietro",
+            "confirm": "Conferma"
+        },
+        "question": {
+            "typeAnswer": "Scrivi la tua risposta…",
+            "somethingElse": "Altro",
+            "attachFiles": "Allega file",
+            "dropFiles": "Rilascia i file per allegarli",
+            "record": "Rispondi a voce",
+            "useRecording": "Usa questa registrazione",
+            "discardRecording": "Scarta la registrazione",
+            "selectAll": "Seleziona tutte quelle che valgono",
+            "dismiss": "Chiudi le domande",
+            "skip": "Salta",
+            "submit": "Invia le risposte",
+            "next": "Domanda successiva"
+        },
+        "reasoning": {
+            "thinking": "Sto pensando...",
+            "thoughtFor": "Ha pensato per {duration}",
+            "thought": "Ha pensato"
+        },
+        "secret": {
+            "saveFailed": "Impossibile salvare le credenziali",
+            "titleOne": "Credenziale richiesta",
+            "titleMany": "Credenziali richieste",
+            "dismiss": "Chiudi la richiesta di credenziali",
+            "storedAs": "Salvato come {key}",
+            "replacePlaceholder": "Già salvato. Inserisci un valore per sostituirlo",
+            "placeholder": "Incolla il valore",
+            "whereToFind": "Dove trovarlo",
+            "storageNote": "Salvato sul tuo engine come variabile del coworker. Mai inviato al modello.",
+            "vaultNote": "Salvato nel Vault del tuo workspace. Mai inviato al modello.",
+            "skip": "Salta",
+            "saving": "Salvataggio…",
+            "save": "Salva"
+        },
+        "skillProposal": {
+            "remembering": "Memorizzo",
+            "remembered": "Memorizzato",
+            "failed": "Impossibile memorizzarlo",
+            "retry": "Riprova",
+            "dismiss": "Chiudi",
+            "notRemembered": "Non memorizzato",
+            "remember": "Memorizza",
+            "no": "No",
+            "view": "Vedi",
+            "hideDetails": "Nascondi dettagli",
+            "showDetails": "Mostra dettagli"
+        },
+        "steps": {
+            "previous": "Passaggio precedente",
+            "next": "Passaggio successivo",
+            "goTo": "Vai al passaggio {step}"
+        },
+        "table": {
+            "boxDatabase": "Database del Box",
+            "coworkerDatabase": "Database del coworker",
+            "rows": "{count, plural, one {# riga} other {# righe}}",
+            "columnsHidden": "alcune colonne nascoste",
+            "groupedBy": "raggruppato per {column}",
+            "open": "Apri database",
+            "empty": "Ancora nessuna riga.",
+            "more": "+ altre {count}",
+            "rating": "{value} su 5"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Ingrandisci",
+        "zoomOut": "Riduci",
+        "recenter": "Ricentra",
+        "recenterView": "Ricentra la vista"
+    },
+    "consent": {
+        "rejectAll": "Rifiuta tutti",
+        "acceptAll": "Accetta tutti",
+        "region": "Consenso ai cookie",
+        "title": "Cookie",
+        "short": "Usiamo {ads, select, true {cookie di analisi e pubblicitari} other {cookie di analisi}}. <policy>Cookie policy</policy>",
+        "long": "{ads, select, true {Usiamo cookie di analisi e pubblicitari per capire come viene usato {brand} e misurare i nostri annunci.} other {Usiamo cookie di analisi per capire come viene usato {brand}.}} I cookie necessari per farti accedere, far funzionare la chat di supporto e ricordare le tue preferenze sono sempre attivi. <policy>Cookie policy</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "La tua identità",
+                    "description": "La tua foto, il banner, il nome e come lavori."
+                },
+                "about": {
+                    "title": "Su di te",
+                    "description": "Dove sei e di cosa ti occupi."
+                },
+                "pricing": {
+                    "title": "Tariffe e disponibilità",
+                    "description": "La tua disponibilità e un'idea delle tue tariffe."
+                },
+                "expertise": {
+                    "title": "Le tue competenze",
+                    "description": "Le competenze e le lingue con cui lavori. Facoltativo."
+                },
+                "links": {
+                    "title": "Link e pubblicazione",
+                    "description": "Aggiungi i tuoi link, poi pubblica il tuo profilo."
+                }
+            },
+            "name": "Nome",
+            "namePlaceholder": "es. Mira Labs",
+            "email": "Email",
+            "emailHelper": "Privata. Solo il team Rerun può vederla.",
+            "type": "Tipo",
+            "location": "Posizione",
+            "locationPlaceholder": "es. Milano",
+            "bio": "Bio",
+            "bioPlaceholder": "Cosa costruisci e chi aiuti.",
+            "availability": "Disponibilità",
+            "budget": "Budget",
+            "budgetPlaceholder": "Seleziona una fascia",
+            "skills": "Competenze",
+            "skillsPlaceholder": "Seleziona competenze",
+            "languages": "Lingue",
+            "languagesPlaceholder": "Seleziona lingue",
+            "website": "Sito web",
+            "back": "Indietro",
+            "continue": "Continua"
+        },
+        "types": {
+            "studio": {
+                "title": "Studio",
+                "description": "Un'agenzia o un team che lavora per i clienti"
+            },
+            "freelancer": {
+                "title": "Freelance",
+                "description": "Un professionista indipendente che lavora da solo"
+            },
+            "expert": {
+                "title": "Esperto",
+                "description": "Uno specialista che offre consulenza e guida"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Disponibile",
+                "hint": "Accetta nuovi lavori ora"
+            },
+            "soon": {
+                "label": "Presto disponibile",
+                "hint": "Si libera a breve"
+            },
+            "unavailable": {
+                "label": "Non disponibile",
+                "hint": "Al completo per ora"
+            }
+        },
+        "validation": {
+            "nameRequired": "Il nome è obbligatorio",
+            "nameTooLong": "Il nome è troppo lungo",
+            "nameInvalid": "Il nome non può contenere < o >",
+            "emailRequired": "L'email è obbligatoria",
+            "emailInvalid": "Email non valida",
+            "bioTooLong": "La bio è troppo lunga",
+            "budgetInvalid": "Budget non valido",
+            "skillInvalid": "Competenza non valida",
+            "languageInvalid": "Lingua non valida"
+        },
+        "images": {
+            "title": "Foto e banner",
+            "drop": "Rilascia",
+            "dropBanner": "Rilascia il tuo banner",
+            "dropPhoto": "Rilascia la tua foto",
+            "upload": "Carica",
+            "uploading": "Caricamento…",
+            "changeBanner": "Cambia banner",
+            "uploadPhoto": "Carica foto",
+            "remove": "Rimuovi",
+            "notAnImage": "Scegli un file immagine."
+        },
+        "card": {
+            "location": "Posizione",
+            "status": "Stato",
+            "links": "Link",
+            "namePlaceholder": "Il tuo nome",
+            "rolePlaceholder": "Rerun Expert"
+        },
+        "preview": {
+            "hire": "Ingaggia"
+        },
+        "skills": {
+            "agentDesign": "Progettazione di agenti",
+            "workflowAutomation": "Automazione dei workflow",
+            "ragKnowledgeBases": "RAG e knowledge base",
+            "integrationsApis": "Integrazioni e API",
+            "mcpServers": "Server MCP",
+            "promptEngineering": "Prompt engineering",
+            "dataPipelines": "Pipeline di dati",
+            "chatbotsSupport": "Chatbot e assistenza",
+            "voiceAgents": "Agenti vocali",
+            "leadGenOutreach": "Lead generation e outreach",
+            "crmAutomation": "Automazione CRM",
+            "webScraping": "Web scraping",
+            "ecommerceAutomation": "Automazione e-commerce",
+            "analyticsReporting": "Analytics e reportistica",
+            "fineTuning": "Fine-tuning",
+            "noCodeAutomation": "Automazione no-code"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Chiedi al tuo Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Chiedi qualsiasi cosa sul tuo workspace",
+            "description": "Il tuo Chief of Staff crea e gestisce i tuoi coworker insieme a te"
+        },
+        "header": {
+            "closeChat": "Chiudi la chat",
+            "resize": "Ridimensiona la chat"
+        },
+        "tabs": {
+            "assistant": "Chiedi",
+            "tasks": "Attività",
+            "routines": "Routine",
+            "card": "Scheda"
+        },
+        "periods": {
+            "running": "In esecuzione",
+            "morning": "Stamattina",
+            "afternoon": "Questo pomeriggio",
+            "tonight": "Stasera",
+            "tomorrow": "Domani",
+            "week": "Questa settimana",
+            "later": "Più tardi",
+            "paused": "In pausa"
+        },
+        "routines": {
+            "setupFirst": "Completa prima la configurazione",
+            "pause": "Metti in pausa {name}",
+            "resume": "Riprendi {name}",
+            "nameLabel": "Nome della routine",
+            "runningJustNow": "In esecuzione · <1 min",
+            "runningMinutes": "In esecuzione · {minutes} min",
+            "runningHours": "In esecuzione · {hours} h",
+            "startsNow": "Parte ora",
+            "startsInMinutes": "Parte tra {minutes} min",
+            "startsInHours": "Parte tra {hours} h"
+        },
+        "agentPicker": {
+            "openTab": "Apri {tab} per {name}"
+        }
+    },
+    "forms": {
+        "optional": "Facoltativo",
+        "hidePassword": "Nascondi password",
+        "showPassword": "Mostra password",
+        "select": "Seleziona…",
+        "search": "Scrivi per cercare…",
+        "noResults": "Nessun risultato",
+        "dropFile": "Rilascia qui il tuo file",
+        "remove": "Rimuovi {item}",
+        "colorPicker": {
+            "saturationBrightness": "Saturazione e luminosità",
+            "saturationBrightnessValue": "{saturation}% di saturazione, {brightness}% di luminosità",
+            "hue": "Tonalità",
+            "hex": "Colore esadecimale"
+        },
+        "combobox": {
+            "placeholder": "Seleziona un'opzione",
+            "placeholderMultiple": "Seleziona opzioni",
+            "search": "Cerca…",
+            "empty": "Nessun risultato",
+            "selected": "Selezionato",
+            "remove": "Rimuovi {option}",
+            "reorder": "Riordina {option}"
+        },
+        "filter": {
+            "search": "Cerca {label}…",
+            "empty": "Nessuna corrispondenza",
+            "clear": "Cancella"
+        }
+    },
+    "primitives": {
+        "loading": "Caricamento",
+        "scrollLeft": "Scorri a sinistra",
+        "scrollRight": "Scorri a destra",
+        "carousel": {
+            "previous": "{label} precedente",
+            "next": "{label} successivo",
+            "goTo": "Vai a {label} {index}"
+        },
+        "intelligence": "Intelligenza: {tier, select, light {Leggera} balanced {Bilanciata} smart {Intelligente} other {Massima}} ({power} su {max})",
+        "waveform": {
+            "live": "Forma d'onda audio in diretta",
+            "processing": "Elaborazione audio",
+            "idle": "Forma d'onda audio inattiva"
+        },
+        "uploadProgress": "Avanzamento del caricamento"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Conteggio",
+            "totalTokens": "Token totali",
+            "inputTokens": "Token in ingresso",
+            "outputTokens": "Token in uscita",
+            "cachedInputTokens": "Token in cache",
+            "reasoningTokens": "Token di ragionamento",
+            "cost": "Costo",
+            "avgDurationMs": "Durata media",
+            "errorCount": "Errori",
+            "errorRate": "Tasso di errore"
+        },
+        "live": "In diretta",
+        "runStatus": {
+            "running": "In esecuzione",
+            "done": "Completata",
+            "error": "Errore",
+            "cancelled": "Annullata"
+        },
+        "runs": {
+            "emptyTitle": "Ancora nessuna esecuzione",
+            "emptyDescription": "Ogni esecuzione del coworker viene registrata qui",
+            "steps": "{count, plural, one {# passaggio} other {# passaggi}}",
+            "tokens": "{tokens} token"
+        },
+        "agentStatus": {
+            "idle": "Inattivo",
+            "working": "Al lavoro",
+            "error": "Errore",
+            "waiting_human": "In attesa di una persona",
+            "offline": "Offline",
+            "empty": "Nessun coworker da mostrare."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "{count} esecuzioni",
+                "runSteps": "{count} passaggi di esecuzione",
+                "toolCalls": "{count} chiamate a strumenti",
+                "sessions": "{count} sessioni"
+            },
+            "other": "Altro",
+            "loading": "Caricamento...",
+            "noData": "Nessun dato in questo periodo."
+        },
+        "usage": {
+            "input": "Ingresso",
+            "output": "Uscita",
+            "cached": "In cache",
+            "cost": "Costo",
+            "tokens": "Token",
+            "totalCost": "Costo totale",
+            "totalTokens": "Token totali",
+            "runs": "{count, plural, one {# esecuzione} other {# esecuzioni}}",
+            "noUsage": "Nessun utilizzo in questo periodo."
+        }
+    },
+    "inbox": {
+        "title": "Notifiche",
+        "resize": "Ridimensiona le notifiche",
+        "close": "Chiudi le notifiche",
+        "preferences": "Preferenze",
+        "preferencesUnavailable": "Le preferenze non sono disponibili qui",
+        "markAllRead": "Segna tutto come letto",
+        "nothingToMark": "Niente da segnare come letto",
+        "markRead": "Segna come letto",
+        "noUpdates": "Nessun aggiornamento",
+        "pillLabel": "Notifiche: {summary}",
+        "pillLabelEmpty": "Notifiche: nessun aggiornamento",
+        "needsYouRow": "Tocca a te",
+        "needsYouCount": "{count, plural, one {# ha bisogno di te} other {# hanno bisogno di te}}",
+        "doneCount": "{count, plural, one {# completata} other {# completate}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> ha bisogno di te} other {<b>#</b> hanno bisogno di te}}",
+        "doneRich": "{count, plural, one {<b>#</b> completata} other {<b>#</b> completate}}",
+        "newUpdates": "{count, plural, one {<b>#</b> nuovo aggiornamento} other {<b>#</b> nuovi aggiornamenti}}",
+        "running": "{count, plural, one {<n>#</n> attività in corso} other {<n>#</n> attività in corso}}",
+        "empty": {
+            "title": "Niente da gestire",
+            "description": "Quando un coworker ha bisogno di te o finisce un'attività, la trovi qui."
+        },
+        "sections": {
+            "needsYou": "Tocca a te",
+            "headsUps": "Avvisi",
+            "errors": "Errori",
+            "done": "Completate"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} ti ha fatto una domanda",
+            "awaiting_approval": "{agent} ha bisogno della tua approvazione",
+            "awaiting_connector": "{agent} ha bisogno che colleghi un'app",
+            "waiting_human": "{agent} è in attesa di te",
+            "awaiting_ack": "{agent} ti ha segnalato qualcosa",
+            "error": "{agent} ha riscontrato un errore",
+            "done": "{agent} ha terminato la sua esecuzione"
+        }
+    },
+    "richText": {
+        "bold": "Grassetto",
+        "italic": "Corsivo",
+        "heading": "Titolo",
+        "subheading": "Sottotitolo",
+        "bulletList": "Elenco puntato",
+        "numberedList": "Elenco numerato",
+        "quote": "Citazione",
+        "inlineCode": "Codice inline",
+        "codeBlock": "Blocco di codice",
+        "link": "Link",
+        "linkPrompt": "URL del link"
+    },
+    "theme": {
+        "label": "Tema",
+        "options": {
+            "system": "Sistema",
+            "light": "Chiaro",
+            "dark": "Scuro"
+        }
+    },
+    "newAgent": {
+        "create": "Crea {name}",
+        "createCoworker": "Crea coworker",
+        "createShort": "Crea",
+        "apps": "App",
+        "pickedApps": "App: {apps}",
+        "or": "Oppure",
+        "browseTemplates": "Sfoglia i modelli",
+        "job": {
+            "placeholder": "Descrivi il lavoro, come faresti con un collega.",
+            "label": "Cosa deve fare il tuo nuovo coworker?"
+        },
+        "name": {
+            "placeholder": "Dai un nome al tuo coworker",
+            "label": "Nome del coworker"
+        },
+        "forYou": {
+            "heading": "Oppure parti da uno scelto per te",
+            "closeToIdea": "Vicini alla tua idea",
+            "otherIdeas": "Altre idee"
+        },
+        "appsPicker": {
+            "search": "Cerca app",
+            "all": "Tutte",
+            "empty": "Nessuna app con questo nome.",
+            "limit": "Fino a {max} app per iniziare. Il tuo agente potrà collegarne altre in seguito.",
+            "categories": {
+                "payments": "Pagamenti",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Marketing",
+                "seo": "SEO",
+                "analytics": "Analytics",
+                "dev": "Sviluppo",
+                "productivity": "Produttività",
+                "other": "Altro"
+            }
+        },
+        "schedule": {
+            "button": "Pianifica",
+            "readFromDescription": "Letto dalla tua descrizione",
+            "onASchedule": "Con una pianificazione",
+            "custom": "Personalizzata",
+            "noSchedule": "Nessuna pianificazione",
+            "onDemand": "Solo quando lo chiedo",
+            "timeOfDay": "Ora del giorno",
+            "presets": {
+                "weekday": {
+                    "label": "Ogni giorno feriale alle 9:00",
+                    "detail": "Dal lunedì al venerdì"
+                },
+                "monday": {
+                    "label": "Ogni lunedì alle 9:00",
+                    "detail": "Una volta a settimana"
+                }
+            },
+            "everyDay": "Ogni giorno alle {time}",
+            "everyWeekday": "Ogni giorno feriale alle {time}",
+            "everyDays": "Ogni {days} alle {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Board dei coworker",
+        "addBlock": "Aggiungi un blocco su questo lato",
+        "status": {
+            "idle": "Inattivo",
+            "working": "Al lavoro",
+            "error": "Errore",
+            "offline": "Offline",
+            "waiting_human": "In attesa di te",
+            "disabled": "Non attivo",
+            "paused": "In pausa",
+            "restoring": "Ripristino"
+        },
+        "countdown": {
+            "seconds": "{count} s",
+            "minutes": "{count} min",
+            "hours": "{count} h",
+            "days": "{count} g"
+        },
+        "untitledBox": "Box senza titolo",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} other {, # da gestire}}{results, plural, =0 {} one {, # nuovo risultato} other {, # nuovi risultati}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "In esecuzione",
+            "approval": "Tocca a te",
+            "success": "Completato",
+            "done": "Completato"
+        },
+        "approve": "Approva",
+        "edit": "Modifica"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Marketing",
+            "sales": "Vendite",
+            "ops": "Operations"
+        },
+        "roles": {
+            "headOfGrowth": "Head of growth",
+            "accountExecutive": "Account executive",
+            "operationsSpecialist": "Specialista di operations"
+        }
+    }
+}

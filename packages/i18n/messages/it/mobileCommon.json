@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "Oggi",
+        "yesterday": "Ieri",
+        "now": "ora",
+        "minutesAgo": "{count} min",
+        "hoursAgo": "{count} h",
+        "daysAgo": "{count} g"
+    },
+    "actions": {
+        "close": "Chiudi",
+        "cancel": "Annulla",
+        "done": "Fine",
+        "share": "Condividi",
+        "update": "Aggiorna"
+    },
+    "errors": {
+        "tryAgainShortly": "Riprova tra un attimo.",
+        "generic": "Qualcosa è andato storto. Riprova.",
+        "requestFailed": "Richiesta non riuscita con {status}",
+        "uploadFailed": "Caricamento non riuscito con {status}"
+    },
+    "unread": "Non letto",
+    "viewer": {
+        "shareFailed": "Impossibile condividere il file",
+        "noPreview": "Nessuna anteprima per questo file. Condividilo per aprirlo in un'altra app.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Già nel Vault",
+        "useAccount": "Usa {label}",
+        "manageBox": "Non gestisci il Box di questo coworker",
+        "lendFailed": "Impossibile usare questo account"
+    }
+}

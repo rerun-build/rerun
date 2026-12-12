@@ -1,0 +1,50 @@
+{
+    "metaTitle": "Chi è Rerun: l'azienda dietro i tuoi coworker AI",
+    "metaDescription": "Rerun crea coworker AI che lavorano con il tuo piano ChatGPT o Claude. Open source, self-hosting possibile, gestita da Reunit SA in Lussemburgo.",
+    "eyebrow": "Chi siamo",
+    "headline": "Costruiamo i coworker che avremmo voluto assumere.",
+    "lede": "Rerun dà a un team coworker AI per vendite, assistenza, marketing e amministrazione. Lavorano nelle tue app, con il tuo piano ChatGPT o Claude, i crediti inclusi o la tua chiave API.",
+    "mission": {
+        "label": "Perché Rerun",
+        "title": "Affida il lavoro, non un flusso.",
+        "first": "La maggior parte degli strumenti AI ti chiede di disegnare un diagramma o di restare davanti a una chat. Un coworker invece prende in carico un lavoro: legge ciò che il tuo team ha scritto, apre le tue app sul suo schermo, lavora a orari prestabiliti e si ferma a chiedere prima di qualsiasi azione importante.",
+        "second": "Un piccolo team dovrebbe poter assumere questo aiuto in pochi minuti, invitare tutti senza costi in più e tenerlo attivo anche a laptop chiuso."
+    },
+    "principles": {
+        "label": "Come è fatto",
+        "title": "Tre scelte a cui teniamo.",
+        "items": {
+            "machine": {
+                "title": "Una macchina per workspace",
+                "body": "Ogni workspace ha una macchina tutta sua nel cloud. I tuoi coworker lavorano lì giorno e notte, separati da tutti gli altri clienti."
+            },
+            "openSource": {
+                "title": "Open source",
+                "body": "Rerun è open source con licenza AGPL-3.0. Leggi il codice, segui ogni modifica o installalo sul tuo server."
+            },
+            "yourModel": {
+                "title": "Il tuo modello, il tuo piano",
+                "body": "I coworker usano il piano ChatGPT o Claude che già paghi, i crediti inclusi in un piano o la tua chiave API."
+            }
+        }
+    },
+    "company": {
+        "label": "L'azienda",
+        "title": "Gestita dal Lussemburgo.",
+        "body": "Rerun è creata e gestita da Reunit SA, una société anonyme registrata in Lussemburgo, al 177 Rue de Luxembourg, L-8077 Bertrange.",
+        "founder": "Fondata da <link>Clément Janssens</link>."
+    },
+    "contact": {
+        "label": "Contattaci",
+        "title": "Parla con noi.",
+        "email": "Domande, stampa o partnership: <link>help@rerun.build</link>.",
+        "links": {
+            "docs": "Documentazione",
+            "brandKit": "Brand kit",
+            "github": "GitHub",
+            "x": "X",
+            "linkedin": "LinkedIn",
+            "discord": "Discord"
+        }
+    }
+}

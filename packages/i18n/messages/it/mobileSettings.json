@@ -1,0 +1,214 @@
+{
+    "preferences": {
+        "title": "Preferenze",
+        "close": "Chiudi",
+        "yourAccount": "Il tuo account",
+        "workspace": "Workspace",
+        "aiProviders": "Provider AI",
+        "appearance": "Aspetto",
+        "appearanceSystem": "Sistema",
+        "appearanceLight": "Chiaro",
+        "appearanceDark": "Scuro",
+        "coworkers": "Coworker",
+        "groupRecent": "Recenti",
+        "groupByBox": "Per Box",
+        "openLinksIn": "Apri i link in",
+        "linksBrowser": "Browser",
+        "linksRerun": "{brand}",
+        "language": "Lingua",
+        "notifications": "Notifiche",
+        "pushOff": "Push disattivate",
+        "storage": "Archiviazione",
+        "support": "Supporto",
+        "contactSupport": "Contatta il supporto",
+        "privacy": "Informativa sulla privacy",
+        "terms": "Termini di servizio",
+        "about": "Informazioni",
+        "version": "Versione",
+        "environment": "Ambiente",
+        "signOut": "Esci",
+        "deleteAccount": "Elimina account",
+        "server": "Server"
+    },
+    "notifications": {
+        "title": "Notifiche",
+        "saveFailed": "Impossibile salvare",
+        "tryAgainShortly": "Riprova tra poco.",
+        "loadFailed": "Impossibile caricare le tue impostazioni. Riprova tra poco.",
+        "push": {
+            "label": "Notifiche push",
+            "off": "Disattivate",
+            "turnOn": "Attiva",
+            "openSettings": "{platform, select, android {Apri le impostazioni di Android} other {Apri le Impostazioni di iOS}}",
+            "footnote": "{platform, select, android {Niente di quanto segue arriva su questo telefono finché le push non sono attive.} other {Niente di quanto segue arriva su questo iPhone finché le push non sono attive.}}",
+            "workspaceOn": "{platform, select, android {Questo telefono squilla per {workspace}. Ogni tuo workspace ha il suo interruttore.} other {Questo iPhone squilla per {workspace}. Ogni tuo workspace ha il suo interruttore.}}",
+            "workspaceOff": "{platform, select, android {Niente da {workspace} arriva su questo telefono finché le push non sono attive qui.} other {Niente da {workspace} arriva su questo iPhone finché le push non sono attive qui.}}"
+        },
+        "channels": {
+            "messages": {
+                "name": "Messaggi dei coworker",
+                "description": "Quando un coworker ha bisogno di te o ha qualcosa da dirti."
+            },
+            "silent": {
+                "name": "Attività completate",
+                "description": "Quando un coworker completa un'attività, senza suono."
+            },
+            "crew": {
+                "name": "Team al lavoro",
+                "description": "Chi sta lavorando e chi ha bisogno di te, in evidenza finché dura."
+            }
+        },
+        "scopeTitle": "Avvisami su",
+        "recommended": "Consigliato",
+        "scopes": {
+            "everything": {
+                "label": "Tutto",
+                "detail": "Ogni esecuzione del workspace, chiunque l'abbia avviata."
+            },
+            "mine": {
+                "label": "Le mie esecuzioni e ciò che seguo",
+                "detail": "Le esecuzioni che avvio, le conversazioni in cui sono, i coworker che seguo."
+            },
+            "needed": {
+                "label": "Solo se serve un intervento",
+                "detail": "Domande, approvazioni ed errori nelle mie esecuzioni. Un'esecuzione finita resta silenziosa."
+            },
+            "nothing": {
+                "label": "Niente",
+                "detail": "Controllo io la posta in arrivo."
+            }
+        },
+        "email": {
+            "label": "Email",
+            "footnote": "Quando serve il tuo intervento mentre sei via. Una email per episodio, mai più di 3 al giorno."
+        },
+        "perCoworker": {
+            "title": "Per coworker",
+            "add": "Aggiungi coworker",
+            "pickTitle": "Ogni esecuzione di questo coworker ti raggiunge",
+            "cancel": "Annulla",
+            "empty": "Ogni coworker segue la regola qui sopra.",
+            "detail": "Si imposta anche dai dettagli di ogni coworker.",
+            "rowLabel": "{name}, {value}",
+            "followsTasks": "Segue le attività",
+            "yourSetting": "La tua impostazione"
+        },
+        "accountEmails": {
+            "title": "Email dell'account",
+            "billing": "Prova e fatturazione",
+            "product": "Novità del prodotto"
+        },
+        "modes": {
+            "default": {
+                "label": "Predefinito",
+                "hint": "Segue la tua impostazione."
+            },
+            "everything": {
+                "label": "Tutta l'attività",
+                "hint": "Ogni esecuzione, chiunque l'abbia avviata."
+            },
+            "muted": {
+                "label": "Silenziato",
+                "hint": "Niente. La board lo mostra comunque."
+            }
+        },
+        "coworker": {
+            "title": "Avvisami su {name}",
+            "yourSetting": "La tua impostazione",
+            "quotedScope": "«{scope}»",
+            "follow": "Segui le sue attività pianificate",
+            "nothingScheduled": "Ancora nulla di pianificato.",
+            "scheduled": "{count} pianificate, ti raggiungono come le tue esecuzioni.",
+            "reachYou": "Ti raggiungono come le tue esecuzioni.",
+            "tasksTitle": "Attività pianificate",
+            "tasksFailed": "Impossibile caricare le sue attività. Riprova tra poco.",
+            "taskSwitch": "Avvisami su {name}",
+            "muted": "{name} è silenziato."
+        },
+        "actions": {
+            "approve": "Approva",
+            "deny": "Rifiuta",
+            "answer": "Rispondi",
+            "reply": "Rispondi",
+            "open": "Apri",
+            "replyPlaceholder": "La tua risposta",
+            "send": "Invia"
+        },
+        "receipts": {
+            "approve": "Approvato. {agent} ci lavora.",
+            "deny": "Rifiutato. {agent} non lo farà.",
+            "reply": "Inviato. {agent} ci lavora.",
+            "failed": "Non inviato: {reason}",
+            "signedOut": "Apri {brand} per accedere di nuovo.",
+            "fallbackAgent": "Il tuo coworker"
+        }
+    },
+    "storage": {
+        "title": "Archiviazione",
+        "of": "di {total}",
+        "free": "{percent} · {free} liberi",
+        "measured": "Misurato {ago}",
+        "measuring": "Misuro il disco…",
+        "tabs": {
+            "overview": "Panoramica",
+            "files": "File più grandi"
+        },
+        "freeNow": "Libera {size} ora",
+        "overview": "Cosa riempie il disco",
+        "kinds": {
+            "coworker": "Coworker",
+            "shared": "File condivisi",
+            "brain": "Brain",
+            "uploads": "Caricamenti in chat",
+            "caches": "Cache",
+            "logs": "Log",
+            "system": "Sistema"
+        },
+        "hints": {
+            "coworker": "I loro file, database, memoria e skill",
+            "shared": "La cartella e il database condivisi",
+            "brain": "Pagine aziendali e skill condivise",
+            "uploads": "File inviati nelle chat",
+            "caches": "Download di installazione, riscaricati quando servono",
+            "logs": "Ciò che hanno scritto l'engine e i comandi",
+            "system": "Necessario per far girare la macchina"
+        },
+        "parts": {
+            "files": "File",
+            "database": "Database",
+            "memory": "Memoria",
+            "skills": "Skill",
+            "browser": "Browser"
+        },
+        "otherCoworkers": "Altri coworker",
+        "grew": "+{size} questa settimana",
+        "empty": "Nulla di grande qui",
+        "clear": "Svuota",
+        "delete": "Elimina",
+        "cancel": "Annulla",
+        "confirm": {
+            "deleteTitle": "Eliminare {name}?",
+            "deleteBody": "Libera {size}. Non si può annullare.",
+            "deleteFolderBody": "La cartella e tutto il suo contenuto vengono eliminati, liberando {size}. Non si può annullare.",
+            "clearTitle": "Svuotare {name}?",
+            "clearBody": "Libera {size}. I coworker riscaricano ciò che serve alla prossima installazione.",
+            "clearLogsBody": "Libera {size}. I log delle ultime ore restano."
+        },
+        "freeAdminOnly": "Solo un admin del workspace può liberare spazio.",
+        "freeFailed": "Impossibile liberare questo spazio. Riprova tra poco.",
+        "error": {
+            "noEngine": {
+                "title": "Ancora nessuna macchina",
+                "description": "Lo spazio compare quando la macchina del workspace esegue il suo primo coworker."
+            },
+            "unreachable": {
+                "title": "Lo spazio non è disponibile al momento",
+                "description": "La macchina del workspace non ha risposto. Riprova tra poco."
+            },
+            "outdated": {
+                "title": "Serve una macchina più recente",
+                "description": "La macchina del workspace usa una versione più vecchia. Lo spazio compare quando viene aggiornata."
+            }
+        }
+    }
+}

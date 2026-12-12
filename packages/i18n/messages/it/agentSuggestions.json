@@ -1,0 +1,512 @@
+{
+    "default-seo": {
+        "title": "Automatizza la mia SEO",
+        "description": "Le correzioni giuste, in ordine di priorità, con i brief.",
+        "name": "Assistente SEO",
+        "kickoff": "Fai un audit della SEO del mio sito. Elenca le dieci correzioni a maggior impatto ordinate per sforzo, poi scrivi i brief dei contenuti per le pagine che ne hanno bisogno."
+    },
+    "default-inbox": {
+        "title": "Smista la mia posta",
+        "description": "Cosa richiede te oggi, con le risposte pronte.",
+        "name": "Smistamento posta",
+        "kickoff": "Aiutami a smaltire la posta. Chiedimi su quale account lavorare, poi ordina ciò che arriva, dimmi cosa richiede davvero me oggi e scrivi le risposte che posso inviare così come sono."
+    },
+    "default-research": {
+        "title": "Fai ricerche per me",
+        "description": "Un resoconto utilizzabile, con le fonti.",
+        "name": "Assistente ricerche",
+        "kickoff": "Voglio che tu faccia ricerche per me. Chiedimi prima cosa approfondire, poi leggi in giro e torna con un resoconto su cui posso agire, con le fonti."
+    },
+    "default-content": {
+        "title": "Scrivi i miei contenuti",
+        "description": "Il prossimo pezzo in bozza, più altri tre da scrivere.",
+        "name": "Autore di contenuti",
+        "kickoff": "Aiutami a scrivere contenuti. Chiedimi cosa pubblico, chi mi legge e che tono uso, poi scrivi la bozza del prossimo pezzo e proponimi altri tre da scrivere dopo."
+    },
+    "default-meeting-notes": {
+        "title": "Riunioni in attività",
+        "description": "Appunti e chi deve fare cosa entro quando.",
+        "name": "Appunti riunioni",
+        "kickoff": "Trasforma le mie riunioni in appunti e attività. Chiedimi dove arrivano le registrazioni o le trascrizioni, poi riassumi ciascuna ed elenca chi deve fare cosa entro quando."
+    },
+    "default-daily-brief": {
+        "title": "Aggiornami ogni mattina",
+        "description": "La tua giornata: riunioni, email e scadenze.",
+        "name": "Briefing quotidiano",
+        "kickoff": "Ogni mattina dimmi com'è la mia giornata: le riunioni, le email che richiedono me e cosa scade."
+    },
+    "default-follow-ups": {
+        "title": "Sollecita chi aspetto",
+        "description": "Chi ti deve una risposta, e il sollecito da inviare.",
+        "name": "Sollecitatore",
+        "kickoff": "Tieni traccia di ciò che aspetto. Ogni mattina dimmi chi mi deve una risposta e scrivi il sollecito per ciascuno."
+    },
+    "default-weekly-report": {
+        "title": "Il mio report settimanale",
+        "description": "I numeri estratti e messi per iscritto, ogni venerdì.",
+        "name": "Autore di report",
+        "kickoff": "Ogni venerdì estrai i numeri della settimana dal mio foglio di calcolo e scrivi il report che mando al team."
+    },
+    "agencies-client-report": {
+        "title": "Fai i report ai miei clienti",
+        "description": "Un riepilogo settimanale dei numeri, scritto per il cliente.",
+        "name": "Report clienti",
+        "kickoff": "Aiutami a impostare un report settimanale per i clienti. Chiedimi da quale cliente partire e dove sono i suoi numeri, poi estrai le cifre, scrivi il riepilogo in modo semplice e dimmi cosa è cambiato rispetto alla settimana scorsa."
+    },
+    "agencies-proposal": {
+        "title": "Scrivi le mie proposte",
+        "description": "Ambito, prezzi e tempi, con il tuo solito tono.",
+        "name": "Autore di proposte",
+        "kickoff": "Voglio che tu scriva proposte per nuovi clienti. Chiedimi l'ambito, la fascia di budget e i deliverable, poi scrivi la proposta con prezzi e tempistiche, con il tono che usiamo già con i clienti."
+    },
+    "agencies-meeting-notes": {
+        "title": "Trasforma le call in azioni",
+        "description": "Appunti e responsabili dopo ogni call cliente.",
+        "name": "Appunti riunioni",
+        "kickoff": "Dopo ogni call con un cliente voglio appunti e azioni da fare. Chiedimi dove arrivano le registrazioni o le trascrizioni, poi riassumi ciascuna, elenca chi deve fare cosa entro quando e segnala tutto ciò che cambia l'ambito."
+    },
+    "agencies-seo": {
+        "title": "Automatizza la mia SEO",
+        "description": "Le correzioni giuste, in ordine di priorità, con i brief.",
+        "name": "Assistente SEO",
+        "kickoff": "Fai un audit della SEO del mio sito. Elenca le dieci correzioni a maggior impatto ordinate per sforzo, poi scrivi i brief dei contenuti per le pagine che ne hanno bisogno."
+    },
+    "agencies-lead-responder": {
+        "title": "Rispondi ai miei nuovi lead",
+        "description": "Ogni richiesta con risposta, e condivisa col team.",
+        "name": "Risposte ai lead",
+        "kickoff": "Rispondi a ogni nuova richiesta dal nostro modulo di contatto. Chiedimi dove arrivano, poi rispondi entro pochi minuti, fai le domande di qualificazione e pubblica il lead su Slack."
+    },
+    "agencies-case-studies": {
+        "title": "Scrivi i miei casi di studio",
+        "description": "Una bozza dal progetto, pronta da pubblicare.",
+        "name": "Autore di casi di studio",
+        "kickoff": "Quando un progetto si chiude, scrivi il suo caso di studio. Chiedimi dove sono gli appunti del progetto, poi scrivi la storia, i risultati e una citazione, e dimmi cosa manca per pubblicarlo."
+    },
+    "agencies-inbox": {
+        "title": "Smista la posta condivisa",
+        "description": "Cosa richiede il team oggi, ogni mattina.",
+        "name": "Smistamento posta",
+        "kickoff": "Ogni mattina smista la nostra posta condivisa e dicci su Slack cosa richiede noi oggi, con le risposte già scritte per quelle che posso inviare così come sono."
+    },
+    "agencies-invoices": {
+        "title": "Sollecita le fatture",
+        "description": "Chi è in ritardo, e il sollecito da inviare.",
+        "name": "Recupero fatture",
+        "kickoff": "Aiutami a sollecitare le fatture non pagate. Chiedimi dove sono le mie fatture, poi ogni lunedì dimmi chi è in ritardo e scrivi il sollecito per ciascuno."
+    },
+    "ecommerce-product-copy": {
+        "title": "Scrivi le schede prodotto",
+        "description": "Titoli e descrizioni in linea col tuo catalogo.",
+        "name": "Testi prodotto",
+        "kickoff": "Voglio che tu scriva le descrizioni dei prodotti del mio negozio. Chiedimi da quali prodotti partire, poi scrivi titoli, descrizioni ed elenchi puntati in linea con il resto del catalogo."
+    },
+    "ecommerce-abandoned-cart": {
+        "title": "Recupera i carrelli",
+        "description": "La sequenza di recupero e quando parte ogni email.",
+        "name": "Recupero carrelli",
+        "kickoff": "Aiutami a recuperare i carrelli abbandonati. Chiedimi com'è il mio flusso attuale, poi scrivi la sequenza di email, dimmi quando deve partire ciascuna e suggerisci cosa testare per primo."
+    },
+    "ecommerce-reviews": {
+        "title": "Riassumi le recensioni",
+        "description": "Di cosa si lamentano di più gli acquirenti, ogni settimana.",
+        "name": "Sintesi recensioni",
+        "kickoff": "Leggi le recensioni recenti dei miei clienti e i messaggi all'assistenza, raggruppali per il problema di fondo e dammi ogni settimana una sintesi di ciò di cui gli acquirenti si lamentano e di ciò che amano."
+    },
+    "ecommerce-sales-report": {
+        "title": "Vendite ogni mattina",
+        "description": "Ricavi, ordini e tutto ciò che si è mosso in modo strano.",
+        "name": "Report vendite",
+        "kickoff": "Dammi un report giornaliero delle vendite. Chiedimi dove sono i miei dati di vendita, poi inviami ogni mattina ricavi, ordini e best seller, segnalando ogni variazione insolita."
+    },
+    "ecommerce-support": {
+        "title": "Rispondi ai miei clienti",
+        "description": "Domande sugli ordini risolte, i casi strani segnalati.",
+        "name": "Assistente clienti",
+        "kickoff": "Aiutami a rispondere alle email dei clienti. Chiedimi dove arrivano e quali sono le mie policy, poi scrivi la risposta a ogni domanda sugli ordini e segnala quelle che richiedono me."
+    },
+    "ecommerce-ads": {
+        "title": "Tieni d'occhio le spese ads",
+        "description": "Cosa ha reso ogni campagna e cosa mettere in pausa.",
+        "name": "Controllo ads",
+        "kickoff": "Tieni d'occhio le mie campagne pubblicitarie. Ogni lunedì dimmi quanto ha speso e reso ciascuna e quali dovrei mettere in pausa o spingere."
+    },
+    "ecommerce-newsletter": {
+        "title": "Scrivi la mia newsletter",
+        "description": "L'email della settimana, dalle novità del negozio.",
+        "name": "Autore di newsletter",
+        "kickoff": "Scrivi la mia newsletter settimanale. Chiedimi cosa c'è di nuovo nel negozio e che tono uso di solito, poi scrivi l'email e proponi due oggetti."
+    },
+    "ecommerce-stock": {
+        "title": "Avvisami: scorte in calo",
+        "description": "Scorte basse e prodotti lenti, ogni settimana.",
+        "name": "Controllo scorte",
+        "kickoff": "Tieni d'occhio le mie scorte. Ogni settimana dimmi quali prodotti stanno per finire al ritmo attuale e quali hanno smesso di vendere."
+    },
+    "saas-changelog": {
+        "title": "Scrivi il mio changelog",
+        "description": "Note di rilascio che un cliente legge davvero.",
+        "name": "Autore di changelog",
+        "kickoff": "Voglio un changelog scritto da ciò che rilasciamo. Chiedimi dove sono il repository e le release, poi trasforma il lavoro integrato in note di rilascio leggibili da un cliente, raggruppate per ciò che cambia per lui."
+    },
+    "saas-issue-triage": {
+        "title": "Smista le mie issue",
+        "description": "Etichettate, senza doppioni, in ordine di priorità.",
+        "name": "Smistamento issue",
+        "kickoff": "Aiutami a smistare le issue in arrivo. Chiedimi dove arrivano, poi etichetta ciascuna, valuta quanto è urgente, individua i doppioni e dimmi ogni mattina cosa merita attenzione oggi."
+    },
+    "saas-onboarding-emails": {
+        "title": "Accogli i miei nuovi utenti",
+        "description": "La sequenza di iscrizione, scritta e programmata.",
+        "name": "Email di onboarding",
+        "kickoff": "Progetta la sequenza di email di onboarding per chi si iscrive. Chiedimi cosa fa il prodotto e com'è il primo risultato, poi scrivi ogni email e dimmi quando va inviata."
+    },
+    "saas-seo": {
+        "title": "Automatizza la mia SEO",
+        "description": "Le correzioni giuste, in ordine di priorità, con i brief.",
+        "name": "Assistente SEO",
+        "kickoff": "Fai un audit della SEO del mio sito. Elenca le dieci correzioni a maggior impatto ordinate per sforzo, poi scrivi i brief dei contenuti per le pagine che ne hanno bisogno."
+    },
+    "saas-churn": {
+        "title": "Chi sta per andarsene",
+        "description": "Chi è sparito, e cosa inviargli.",
+        "name": "Controllo churn",
+        "kickoff": "Aiutami a individuare gli account che stanno per andarsene. Chiedimi dove sono utilizzo e fatturazione, poi dimmi ogni settimana chi è sparito e scrivi il messaggio da inviargli."
+    },
+    "saas-support": {
+        "title": "Rispondi ai miei ticket",
+        "description": "Una risposta dalla documentazione, i bug segnalati.",
+        "name": "Assistente supporto",
+        "kickoff": "Aiutami con il supporto. Chiedimi dove arrivano i ticket, poi scrivi per ciascuno una risposta dalla nostra documentazione e apri una issue per i bug veri."
+    },
+    "saas-errors": {
+        "title": "Smista i miei errori",
+        "description": "Nuovi errori raggruppati, con la causa probabile.",
+        "name": "Smistamento errori",
+        "kickoff": "Ogni mattina leggi i nuovi errori in Sentry, raggruppali per causa e dimmi su Slack quali vale la pena correggere oggi."
+    },
+    "saas-metrics": {
+        "title": "Metriche ogni settimana",
+        "description": "Iscrizioni, attivazione e ricavi, con cosa è cambiato.",
+        "name": "Sintesi metriche",
+        "kickoff": "Ogni lunedì inviami i numeri che contano: iscrizioni, attivazione, ricavi e churn, con cosa è cambiato rispetto alla settimana scorsa e perché."
+    },
+    "sales-prospect-research": {
+        "title": "Ricerca sui miei prospect",
+        "description": "Un briefing sull'azienda prima di ogni call.",
+        "name": "Ricerca prospect",
+        "kickoff": "Prima di ogni call voglio un briefing sul prospect. Chiedimi chi analizzare per primo, poi dammi l'azienda, le persone, cosa hanno annunciato di recente e l'angolo da cui aprire."
+    },
+    "sales-follow-ups": {
+        "title": "Sollecita i miei follow-up",
+        "description": "Chi è sparito, e il messaggio da inviargli.",
+        "name": "Assistente follow-up",
+        "kickoff": "Aiutami a non perdere i follow-up. Chiedimi dove si trova la mia pipeline, poi dimmi ogni mattina chi è sparito e scrivi il follow-up da inviare a ciascuno."
+    },
+    "sales-outreach": {
+        "title": "Scrivi il mio cold outreach",
+        "description": "Una prima email e due follow-up, per prospect.",
+        "name": "Autore di outreach",
+        "kickoff": "Voglio che tu scriva il mio cold outreach. Chiedimi a chi vendiamo e cosa vendiamo, poi scrivi una prima email e due follow-up, personalizzati per ogni prospect e non da modello."
+    },
+    "sales-crm-hygiene": {
+        "title": "Tieni in ordine il mio CRM",
+        "description": "Campi mancanti, fasi ferme e doppioni, ogni settimana.",
+        "name": "Assistente CRM",
+        "kickoff": "Tieni aggiornato il mio CRM. Chiedimi quale CRM uso, poi trova i record con campi mancanti, fasi ferme o doppioni e dammi ogni settimana l'elenco di cosa correggere."
+    },
+    "sales-reply-sorter": {
+        "title": "Smista le risposte",
+        "description": "Prospect interessati segnalati, risposte pronte.",
+        "name": "Smistamento risposte",
+        "kickoff": "Smista ogni risposta alle mie campagne di cold outreach, scrivi la mia risposta per chi è interessato e avvisami su Slack quando un prospect vuole parlare."
+    },
+    "sales-lead-responder": {
+        "title": "Rispondi ai lead in arrivo",
+        "description": "Ogni modulo con risposta entro pochi minuti.",
+        "name": "Risposte ai lead",
+        "kickoff": "Rispondi a ogni nuovo modulo di contatto entro cinque minuti. Chiedimi dove arrivano, poi rispondi, qualifica il lead e pubblicalo su Slack."
+    },
+    "sales-call-notes": {
+        "title": "Registra le call di vendita",
+        "description": "Appunti e prossimi passi, scritti nel CRM.",
+        "name": "Appunti call",
+        "kickoff": "Dopo ogni call di vendita scrivi gli appunti e i prossimi passi e registrali sulla trattativa. Chiedimi prima dove arrivano le mie registrazioni."
+    },
+    "sales-pipeline": {
+        "title": "Rivedi la mia pipeline",
+        "description": "Trattative a rischio e cosa fare, ogni lunedì.",
+        "name": "Revisione pipeline",
+        "kickoff": "Ogni lunedì rivedi la mia pipeline e dimmi quali trattative sono a rischio, quali sono ferme e cosa devo fare per ciascuna questa settimana."
+    },
+    "recruiting-screening": {
+        "title": "Seleziona i miei candidati",
+        "description": "Ogni candidatura letta, riassunta e ordinata.",
+        "name": "Selezione candidati",
+        "kickoff": "Aiutami a selezionare i candidati. Chiedimi il ruolo e cosa conta di più, poi valuta ogni candidatura rispetto a quello, riassumi il candidato in cinque righe e ordinali per me."
+    },
+    "recruiting-sourcing": {
+        "title": "Cerca i miei candidati",
+        "description": "Profili adatti, e il primo messaggio a ciascuno.",
+        "name": "Assistente sourcing",
+        "kickoff": "Voglio che tu cerchi candidati per un ruolo aperto. Chiedimi del ruolo, della seniority e del mercato, poi trova i profili adatti e scrivi il primo messaggio a ciascuno."
+    },
+    "recruiting-job-posts": {
+        "title": "Scrivi gli annunci di lavoro",
+        "description": "Il ruolo descritto come parli davvero.",
+        "name": "Autore di annunci",
+        "kickoff": "Scrivi l'annuncio per un ruolo che sto aprendo. Chiedimi cosa comporta davvero il lavoro e cosa offriamo, poi scrivilo come parliamo noi, non come fanno i portali di lavoro."
+    },
+    "recruiting-scheduling": {
+        "title": "Pianifica i miei colloqui",
+        "description": "Orari proposti, inviti inviati, promemoria gestiti.",
+        "name": "Pianificazione colloqui",
+        "kickoff": "Occupati della pianificazione dei colloqui. Chiedimi dove sono il mio calendario e i candidati, poi proponi gli orari, invia gli inviti e ricordami il giorno prima di ogni colloquio."
+    },
+    "recruiting-updates": {
+        "title": "Tieni aggiornati i candidati",
+        "description": "Nessuno resta in attesa di una risposta.",
+        "name": "Aggiornamenti candidati",
+        "kickoff": "Tieni informati i candidati. Chiedimi dove si trova la mia pipeline, poi dimmi ogni settimana chi aspetta una risposta e scrivi l'aggiornamento per ciascuno."
+    },
+    "recruiting-interview-prep": {
+        "title": "Prepara i miei colloqui",
+        "description": "Il profilo e le domande, prima di ciascuno.",
+        "name": "Preparazione colloqui",
+        "kickoff": "Prima di ogni colloquio nel mio calendario inviami un briefing sul candidato e le domande da fare per questo ruolo."
+    },
+    "recruiting-references": {
+        "title": "Verifica le mie referenze",
+        "description": "Referenti contattati, risposte riassunte.",
+        "name": "Verifica referenze",
+        "kickoff": "Occupati delle verifiche delle referenze. Chiedimi il candidato e i suoi referenti, poi scrivi a ciascuno, sollecita le risposte e riassumi cosa hanno detto."
+    },
+    "recruiting-offers": {
+        "title": "Scrivi le mie offerte",
+        "description": "La lettera d'offerta, pronta per la firma.",
+        "name": "Autore di offerte",
+        "kickoff": "Scrivi le lettere d'offerta. Chiedimi il ruolo, il pacchetto e la data di inizio, poi scrivi la lettera dal nostro modello e preparala per la firma."
+    },
+    "real-estate-leads": {
+        "title": "Segui i miei lead",
+        "description": "Ogni richiesta con risposta e qualificata in giornata.",
+        "name": "Follow-up lead",
+        "kickoff": "Aiutami a seguire i nuovi lead. Chiedimi dove arrivano le richieste, poi rispondi a ciascuna in fretta, fai le domande di qualificazione e dimmi chi vale una chiamata oggi."
+    },
+    "real-estate-listings": {
+        "title": "Scrivi i miei annunci",
+        "description": "Descrizioni e punti di forza senza cliché.",
+        "name": "Autore di annunci",
+        "kickoff": "Voglio che tu scriva gli annunci immobiliari. Chiedimi i dettagli dell'immobile, poi scrivi la descrizione, i punti di forza e una versione breve per i social, senza i soliti cliché."
+    },
+    "real-estate-market-watch": {
+        "title": "Osserva il mio mercato",
+        "description": "Nuovi annunci, variazioni di prezzo e vendite, ogni settimana.",
+        "name": "Osservatorio mercato",
+        "kickoff": "Tieni d'occhio il mio mercato. Chiedimi in quali zone e fasce di prezzo lavoro, poi inviami ogni settimana una nota su nuovi annunci, variazioni di prezzo e cosa si è venduto."
+    },
+    "real-estate-documents": {
+        "title": "Prepara i documenti",
+        "description": "Documenti compilati dalla trattativa, e cosa manca da firmare.",
+        "name": "Assistente documenti",
+        "kickoff": "Aiutami con la documentazione di ogni trattativa. Chiedimi quali documenti uso, poi preparali dai dettagli della trattativa, controlla che non manchi nulla e tieni traccia di ciò che è ancora da firmare."
+    },
+    "real-estate-viewings": {
+        "title": "Prenota le mie visite",
+        "description": "Orari proposti, confermati e ricordati.",
+        "name": "Pianificazione visite",
+        "kickoff": "Occupati delle visite per me. Chiedimi dove si trova il mio calendario, poi proponi gli orari a ogni acquirente, confermali e ricorda a tutti il giorno prima."
+    },
+    "real-estate-seller-updates": {
+        "title": "Aggiorna i miei venditori",
+        "description": "Un aggiornamento settimanale su visite e feedback.",
+        "name": "Aggiornamenti venditori",
+        "kickoff": "Ogni venerdì scrivi a ogni venditore un aggiornamento sul suo immobile: visite, feedback e cosa suggerisco dopo. Chiedimi prima dove li seguo."
+    },
+    "real-estate-social": {
+        "title": "Pubblica i miei annunci",
+        "description": "Ogni nuovo immobile trasformato in post.",
+        "name": "Post annunci",
+        "kickoff": "Quando aggiungo un nuovo annuncio, trasformalo in post per i miei account social, con una didascalia per ogni piattaforma."
+    },
+    "real-estate-nurture": {
+        "title": "Cura i clienti passati",
+        "description": "Chi chiamare questo mese, e perché.",
+        "name": "Cura dei clienti",
+        "kickoff": "Aiutami a restare in contatto con i clienti passati. Ogni mese dimmi chi dovrei contattare e perché, e scrivi il messaggio."
+    },
+    "legal-contract-review": {
+        "title": "Rivedi i miei contratti",
+        "description": "Clausole a rischio, lacune e cosa negoziare.",
+        "name": "Revisione contratti",
+        "kickoff": "Rivedi i contratti per me. Chiedimi cosa guardare per primo e quali sono le nostre posizioni abituali, poi segnala le clausole a rischio, cosa manca e cosa dovrei negoziare."
+    },
+    "legal-drafting": {
+        "title": "Redigi i miei documenti",
+        "description": "Una bozza dai tuoi modelli, più le decisioni aperte.",
+        "name": "Redazione documenti",
+        "kickoff": "Voglio che tu rediga documenti legali dai nostri modelli. Chiedimi quale documento e per quale pratica, poi produci la bozza ed elenca ogni punto che richiede ancora una mia decisione."
+    },
+    "legal-summaries": {
+        "title": "Riassumi i miei fascicoli",
+        "description": "Fatti, date e obblighi, con i riferimenti.",
+        "name": "Sintesi fascicoli",
+        "kickoff": "Riassumi per me documenti lunghi e fascicoli. Chiedimi dove sono, poi dammi i fatti, le date, gli obblighi e le questioni aperte, con i riferimenti alla fonte."
+    },
+    "legal-deadlines": {
+        "title": "Tieni traccia delle scadenze",
+        "description": "Un elenco datato e un avviso prima di ogni scadenza.",
+        "name": "Controllo scadenze",
+        "kickoff": "Tieni traccia per me di scadenze e rinnovi. Chiedimi dove sono i contratti e le pratiche, poi mantieni un elenco datato e avvisami con largo anticipo prima di ogni scadenza."
+    },
+    "legal-intake": {
+        "title": "Accogli i nuovi clienti",
+        "description": "Richieste qualificate prima della prima call.",
+        "name": "Accoglienza clienti",
+        "kickoff": "Gestisci le richieste dei nuovi clienti. Chiedimi cosa devo sapere prima di accettare una pratica, poi raccoglilo da ogni richiesta e dimmi chi vale una chiamata."
+    },
+    "legal-signatures": {
+        "title": "Sollecita le mie firme",
+        "description": "Cosa è ancora da firmare, e il sollecito.",
+        "name": "Controllo firme",
+        "kickoff": "Tieni traccia di ciò che è in attesa di firma. Ogni mattina dimmi quali documenti non sono ancora firmati e invia il sollecito per quelli in ritardo."
+    },
+    "legal-research": {
+        "title": "Ricerca su un punto legale",
+        "description": "Cosa dicono le fonti, con le citazioni.",
+        "name": "Ricerca legale",
+        "kickoff": "Voglio che tu faccia ricerche su questioni legali per me. Chiedimi la domanda e la giurisdizione, poi torna con ciò che dicono le fonti, con citazioni che posso verificare."
+    },
+    "legal-time-entries": {
+        "title": "Prepara le mie ore",
+        "description": "Il lavoro della settimana in righe fatturabili.",
+        "name": "Registrazione ore",
+        "kickoff": "Ogni venerdì passa in rassegna il mio calendario e le mie email e scrivi la bozza delle ore della settimana, pratica per pratica, da rivedere."
+    },
+    "creators-content-calendar": {
+        "title": "Pianifica i miei contenuti",
+        "description": "Un mese di post, ciascuno con spunto e angolo.",
+        "name": "Calendario editoriale",
+        "kickoff": "Aiutami a pianificare i miei contenuti. Chiedimi cosa pubblico e per chi, poi costruisci un calendario per il mese prossimo con uno spunto e un angolo per ogni post."
+    },
+    "creators-repurpose": {
+        "title": "Riutilizza ciò che pubblico",
+        "description": "Un pezzo riscritto per ogni piattaforma in cui sei.",
+        "name": "Assistente riuso",
+        "kickoff": "Voglio ottenere di più da ogni contenuto che pubblico. Chiedimene uno recente, poi trasformalo in post per ogni piattaforma in cui sono, riscritto per quella piattaforma e non copiato."
+    },
+    "creators-newsletter": {
+        "title": "Scrivi la mia newsletter",
+        "description": "Una bozza nella tua voce, e cosa tagliare.",
+        "name": "Autore di newsletter",
+        "kickoff": "Aiutami a scrivere la mia newsletter. Chiedimi cosa deve coprire il numero e che tono uso di solito, poi scrivi la bozza e dimmi cosa potrei tagliare."
+    },
+    "creators-seo": {
+        "title": "Automatizza la mia SEO",
+        "description": "Le correzioni giuste, in ordine di priorità, con i brief.",
+        "name": "Assistente SEO",
+        "kickoff": "Fai un audit della SEO del mio sito. Elenca le dieci correzioni a maggior impatto ordinate per sforzo, poi scrivi i brief dei contenuti per le pagine che ne hanno bisogno."
+    },
+    "creators-comments": {
+        "title": "Rispondi ai miei commenti",
+        "description": "Risposte pronte, quelle che contano segnalate.",
+        "name": "Risposte ai commenti",
+        "kickoff": "Aiutami a stare dietro ai commenti. Ogni giorno leggi i nuovi sui miei video, scrivi le risposte e dimmi quali meritano una risposta da parte mia."
+    },
+    "creators-scheduler": {
+        "title": "Programma i miei post",
+        "description": "La settimana in coda su ogni piattaforma.",
+        "name": "Pianificazione post",
+        "kickoff": "Ogni lunedì prendi i post che ho pronti e programmali sulle mie piattaforme per la settimana, agli orari che funzionano meglio."
+    },
+    "creators-ideas": {
+        "title": "Trova le mie prossime idee",
+        "description": "Cosa chiede il tuo pubblico, ogni settimana.",
+        "name": "Cercatore di idee",
+        "kickoff": "Ogni settimana guarda cosa chiedono e di cosa discutono le persone della mia nicchia e dammi cinque idee che valgono un post, con l'angolo per ciascuna."
+    },
+    "creators-analytics": {
+        "title": "Leggi i miei numeri",
+        "description": "Cosa ha funzionato questa settimana, e cosa ripetere.",
+        "name": "Report audience",
+        "kickoff": "Ogni lunedì dimmi come sono andati i contenuti della settimana scorsa: cosa è cresciuto, cosa è andato male e cosa dovrei fare di più."
+    },
+    "productivity-inbox": {
+        "title": "Smista la mia posta",
+        "description": "Cosa richiede te oggi, con le risposte pronte.",
+        "name": "Smistamento posta",
+        "kickoff": "Aiutami a smaltire la posta. Chiedimi su quale account lavorare, poi ordina ciò che arriva, dimmi cosa richiede davvero me oggi e scrivi le risposte che posso inviare così come sono."
+    },
+    "productivity-meeting-notes": {
+        "title": "Riunioni in attività",
+        "description": "Appunti e chi deve fare cosa entro quando.",
+        "name": "Appunti riunioni",
+        "kickoff": "Trasforma le mie riunioni in appunti e attività. Chiedimi dove arrivano le registrazioni o le trascrizioni, poi riassumi ciascuna ed elenca chi deve fare cosa entro quando."
+    },
+    "productivity-weekly-review": {
+        "title": "La mia revisione settimanale",
+        "description": "Cosa si è mosso e cosa è fermo, ogni venerdì.",
+        "name": "Revisione settimanale",
+        "kickoff": "Prepara la mia revisione settimanale. Chiedimi dove tengo traccia del lavoro, poi dimmi ogni venerdì cosa si è mosso, cosa è fermo e cosa avevo detto che avrei fatto e non ho fatto."
+    },
+    "productivity-research": {
+        "title": "Fai ricerche per me",
+        "description": "Un resoconto utilizzabile, con le fonti.",
+        "name": "Assistente ricerche",
+        "kickoff": "Voglio che tu faccia ricerche per me. Chiedimi prima cosa approfondire, poi leggi in giro e torna con un resoconto su cui posso agire, con le fonti."
+    },
+    "productivity-daily-brief": {
+        "title": "Aggiornami ogni mattina",
+        "description": "La tua giornata: riunioni, email e scadenze.",
+        "name": "Briefing quotidiano",
+        "kickoff": "Ogni mattina dimmi com'è la mia giornata: le riunioni, le email che richiedono me e cosa scade."
+    },
+    "productivity-follow-ups": {
+        "title": "Sollecita chi aspetto",
+        "description": "Chi ti deve una risposta, e il sollecito da inviare.",
+        "name": "Sollecitatore",
+        "kickoff": "Tieni traccia di ciò che aspetto. Ogni mattina dimmi chi mi deve una risposta e scrivi il sollecito per ciascuno."
+    },
+    "productivity-weekly-report": {
+        "title": "Il mio report settimanale",
+        "description": "I numeri estratti e messi per iscritto, ogni venerdì.",
+        "name": "Autore di report",
+        "kickoff": "Ogni venerdì estrai i numeri della settimana dal mio foglio di calcolo e scrivi il report che mando al team."
+    },
+    "productivity-docs": {
+        "title": "Tieni aggiornati i documenti",
+        "description": "Pagine obsolete trovate, aggiornamenti scritti.",
+        "name": "Cura documenti",
+        "kickoff": "Tieni aggiornata la nostra documentazione interna. Ogni settimana trova le pagine diventate obsolete e scrivi l'aggiornamento per ciascuna."
+    },
+    "support-help-center": {
+        "title": "Aggiorna l'assistenza",
+        "description": "Le domande ricorrenti, trasformate in articoli.",
+        "name": "Autore centro assistenza",
+        "kickoff": "Aiutami a tenere aggiornato il mio centro assistenza. Chiedimi dove arrivano le domande di supporto, poi dimmi ogni settimana quali tornano di continuo e scrivi l'articolo che risponde a ciascuna."
+    },
+    "support-escalations": {
+        "title": "Segnala i clienti scontenti",
+        "description": "Chi è arrabbiato oggi, perché e cosa dirgli.",
+        "name": "Controllo escalation",
+        "kickoff": "Tieni d'occhio la mia casella di supporto per i clienti scontenti. Ogni mattina dimmi chi è arrabbiato e perché, e scrivi cosa dovrei rispondere a ciascuno."
+    },
+    "finance-cash-brief": {
+        "title": "Briefing cassa settimanale",
+        "description": "Cosa è entrato, cosa è uscito, cosa scade.",
+        "name": "Briefing di cassa",
+        "kickoff": "Ogni lunedì dimmi a che punto è la mia cassa: cosa è entrato la settimana scorsa, cosa è uscito e quali pagamenti scadono nelle prossime due."
+    },
+    "finance-expenses": {
+        "title": "Ordina le mie ricevute",
+        "description": "Ogni ricevuta archiviata, con ciò che manca.",
+        "name": "Ordinamento ricevute",
+        "kickoff": "Aiutami a tenere in ordine le ricevute. Chiedimi dove arrivano, poi archivia ciascuna nel mio foglio di calcolo con importo, data e categoria e dimmi a fine mese quali mancano."
+    },
+    "finance-failed-payments": {
+        "title": "Recupera i pagamenti falliti",
+        "description": "Ogni addebito fallito, con l'email per recuperarlo.",
+        "name": "Recupero pagamenti",
+        "kickoff": "Aiutami a recuperare i pagamenti falliti. Ogni mattina elenca gli addebiti falliti ieri e scrivi l'email da inviare a ciascun cliente."
+    }
+}

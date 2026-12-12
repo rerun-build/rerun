@@ -1,0 +1,174 @@
+{
+    "language": {
+        "field": "Lingua",
+        "automatic": "Automatica",
+        "automaticHint": "Segue il browser: {language}.",
+        "failed": "Impossibile cambiare la lingua. Riprova."
+    },
+    "display": {
+        "theme": "Tema",
+        "chatTextSize": "Testo della chat",
+        "chatTextSizeHint": "Cambia solo la dimensione dei messaggi della chat.",
+        "small": "Piccolo",
+        "default": "Standard",
+        "large": "Grande",
+        "reduceMotion": "Riduci le animazioni",
+        "reduceMotionHint": "Solo su questo dispositivo",
+        "reduceMotionSystem": "Il tuo sistema riduce già le animazioni"
+    },
+    "profile": {
+        "photo": "Foto",
+        "photoHelp": "Mostrata ai tuoi colleghi, accanto ai tuoi messaggi e al tuo cursore.",
+        "dropPhoto": "Trascina qui la tua foto",
+        "changePhoto": "Cambia foto",
+        "uploadPhoto": "Carica foto",
+        "removePhoto": "Rimuovi",
+        "name": "Nome",
+        "namePlaceholder": "es. Ada Lovelace",
+        "save": "Salva",
+        "notAnImage": "Scegli un file immagine.",
+        "nameUpdated": "Nome aggiornato",
+        "failed": "Qualcosa è andato storto. Riprova."
+    },
+    "signIn": {
+        "email": {
+            "title": "Email",
+            "empty": "Non collegata. Aggiungine una per accedere con un codice inviato alla tua casella."
+        },
+        "phone": {
+            "title": "Telefono",
+            "empty": "Non collegato. Aggiungi un numero per accedere con un codice via WhatsApp o SMS.",
+            "otherAccount": "Questo numero accede a un altro account {brand}. Cambialo per accedere qui con il telefono."
+        },
+        "change": "Cambia",
+        "add": "Aggiungi",
+        "connect": "Collega",
+        "disconnect": "Scollega",
+        "connected": "Collegato",
+        "notConnected": "Non collegato.",
+        "onlyMethod": "{provider} è l'unico metodo di accesso collegato a questo account.",
+        "disconnectTitle": "Scollegare {provider}?",
+        "disconnectDescription": "Non potrai più accedere a questo account con {provider}. Gli altri metodi di accesso continuano a funzionare.",
+        "linkError": {
+            "identityTaken": "Questo account {provider} accede già a un altro account {brand}.",
+            "denied": "{provider} non è stato collegato.",
+            "failed": "Impossibile collegare {provider}. Riprova."
+        }
+    },
+    "delete": {
+        "consequences": {
+            "shared": {
+                "title": "Workspace condivisi",
+                "description": "Esci da ogni workspace condiviso con i colleghi. Loro lo mantengono, con i suoi coworker e i suoi file."
+            },
+            "own": {
+                "title": "I tuoi workspace",
+                "description": "Un workspace di cui sei l'unico membro si ferma per sempre: i suoi coworker vengono spenti e la sua macchina viene eliminata insieme ai file."
+            },
+            "signIn": {
+                "title": "Accesso",
+                "description": "Esci ovunque. La tua email, il tuo account Google e il tuo numero di telefono vengono liberati, così potrai registrarti di nuovo in futuro."
+            }
+        },
+        "blocker": {
+            "current": "Il suo abbonamento si rinnova ancora. Annullalo da Fatturazione prima di eliminare l'account.",
+            "other": "Il suo abbonamento si rinnova ancora. Passa a questo workspace e annullalo da Fatturazione prima di eliminare l'account.",
+            "openBilling": "Apri la fatturazione"
+        },
+        "submit": "Elimina account",
+        "failed": "Impossibile eliminare il tuo account."
+    },
+    "security": {
+        "twoStep": "Verifica in due passaggi",
+        "hint": "Un passaggio in più dopo l'accesso.",
+        "on": "Attiva",
+        "remove": "Rimuovi",
+        "app": {
+            "title": "App di autenticazione",
+            "description": "Un codice di 6 cifre dalla tua app.",
+            "added": "Aggiunta il {date}",
+            "setUp": "Configura",
+            "removeTitle": "Rimuovere l'app di autenticazione?",
+            "removeDescription": "L'accesso non chiederà più il suo codice."
+        },
+        "passkeys": {
+            "title": "Passkey",
+            "description": "Touch ID, Face ID o una chiave di sicurezza.",
+            "add": "Aggiungi",
+            "addInBrowser": "Aggiungi una passkey dal browser: questa app non può usare Touch ID o Windows Hello.",
+            "notHere": "Le passkey non sono disponibili su questo indirizzo.",
+            "rename": "Rinomina",
+            "used": "Aggiunta il {added} · usata {used}",
+            "neverUsed": "Aggiunta il {added} · mai usata",
+            "removeTitle": "Rimuovere {name}?",
+            "removeDescription": "Questa passkey non aprirà più il tuo account.",
+            "failed": "La passkey non è stata aggiunta. Riprova."
+        },
+        "lastMethod": "Questo è il tuo ultimo metodo: la verifica in due passaggi si disattiva e i codici di backup smettono di funzionare.",
+        "backup": {
+            "title": "Codici di backup",
+            "description": "{left, number} su {total, number} rimasti.",
+            "newCodes": "Nuovi codici",
+            "newTitle": "Creare nuovi codici di backup?",
+            "newDescription": "I codici salvati non funzioneranno più."
+        },
+        "sessions": {
+            "title": "Dove hai effettuato l'accesso",
+            "thisDevice": "Questo dispositivo",
+            "signOut": "Esci",
+            "signOutOthers": "Esci da tutti gli altri",
+            "signOutOthersTitle": "Uscire da tutti gli altri?",
+            "signOutOthersDescription": "Ogni altro browser e app con l'accesso a questo account dovrà accedere di nuovo.",
+            "signedOut": "Disconnesso",
+            "activeNow": "Attivo ora",
+            "device": {
+                "browserOn": "{browser} su {os}",
+                "browser": "{browser}",
+                "browserOnOs": "Browser su {os}",
+                "desktopOn": "{brand} desktop su {os}",
+                "desktop": "{brand} desktop",
+                "ios": "{brand} per iPhone",
+                "android": "{brand} per Android",
+                "unknown": "Dispositivo sconosciuto"
+            }
+        },
+        "setup": {
+            "app": {
+                "title": "Configura un'app di autenticazione",
+                "scan": "Scansionalo con la tua app, oppure digita la chiave.",
+                "copyKey": "Copia la chiave",
+                "keyCopied": "Chiave copiata",
+                "codeLabel": "Il codice di 6 cifre mostrato dalla tua app",
+                "confirm": "Conferma",
+                "wrong": "Questo codice non corrisponde. Controlla l'ora sul telefono e prova con il successivo.",
+                "qrAlt": "Codice QR da scansionare con la tua app di autenticazione"
+            },
+            "codes": {
+                "title": "Salva i tuoi codici di backup",
+                "intro": "Se perdi il telefono e le passkey, ogni codice apre il tuo account una sola volta. Non verranno mostrati di nuovo.",
+                "copy": "Copia",
+                "download": "Scarica",
+                "saved": "Li ho salvati",
+                "copied": "Codici copiati",
+                "fileHeading": "Codici di backup di {brand} per {account}. Ogni codice apre il tuo account una sola volta."
+            },
+            "passkey": {
+                "title": "Dai un nome a questa passkey",
+                "renameTitle": "Rinomina questa passkey",
+                "added": "Passkey aggiunta",
+                "hint": "Scegli un nome che riconoscerai nell'elenco.",
+                "save": "Salva"
+            }
+        },
+        "passkeyNames": {
+            "mac": "Mac (Touch ID)",
+            "iphone": "iPhone (Face ID)",
+            "ipad": "iPad",
+            "windows": "Windows Hello",
+            "android": "Android",
+            "chromebook": "Chromebook",
+            "securityKey": "Chiave di sicurezza",
+            "passkey": "Passkey"
+        }
+    }
+}

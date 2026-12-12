@@ -1,0 +1,45 @@
+{
+    "metadata": {
+        "title": "Texture per banner",
+        "description": "Texture gratuite per il banner del tuo profilo esperto Rerun: scarica uno sfondo pronto e aggiungilo alla tua pagina pubblica in un minuto."
+    },
+    "banners": {
+        "eyebrow": "Per gli esperti",
+        "title": "Texture per banner",
+        "description": "Una raccolta di texture in vetro fluido che usiamo per i profili esperto di Rerun. Scaricale gratis e usale come vuoi.",
+        "download": "Scarica",
+        "downloadFile": "Scarica {file}",
+        "alts": {
+            "lime-glass-crumple": "Vetro verde lime brillante, fogli piegati e accartocciati",
+            "pastel-holographic-knot": "Nastri di vetro olografici pastello annodati",
+            "blue-glass-crystal": "Vetro cristallino sfaccettato blu elettrico",
+            "violet-lime-swirl": "Vortice di vetro viola e verde lime",
+            "crimson-fluid-blob": "Massa fluida lucida cremisi e magenta",
+            "amber-droplet-blob": "Gocce di vetro arancio ambra, rigonfiamenti lucidi",
+            "amber-chrome-swirl": "Spirali cromate arancioni e nere",
+            "dark-lime-crumple": "Vetro nero accartocciato con venature verde acido",
+            "pastel-iridescent-bloom": "Fioritura di vetro iridescente olografico pastello",
+            "violet-lime-vortex": "Tunnel a vortice di vetro viola e verde lime",
+            "lavender-glass-vortex": "Vortice di vetro color lavanda",
+            "violet-lime-crystal": "Blocchi di vetro cristallino viola e verde",
+            "pink-swirl-vortex": "Vortice di vetro rosa acceso e rosso",
+            "violet-lime-knot": "Anelli toroidali annodati viola e verde lime",
+            "lavender-glass-crystal": "Vetro cristallino sfaccettato color lavanda",
+            "blue-chrome-knot": "Anelli toroidali annodati in cromo blu",
+            "blue-plasma-smoke": "Fumo di plasma blu elettrico sul vetro",
+            "violet-iridescent-vortex": "Vortice iridescente viola",
+            "dark-lime-knot": "Nodi di vetro nero con bagliori verde acido",
+            "pastel-holographic-vortex": "Vortice olografico pastello",
+            "blue-liquid-ripple": "Vetro liquido blu iridescente con increspature",
+            "blue-glass-bloom": "Fioritura di petali di vetro blu cobalto arricciati",
+            "blue-chrome-vortex": "Vortice di vetro cromato blu",
+            "pastel-holographic-smoke": "Vetro olografico pastello e fumo sottile",
+            "crimson-swirl-vortex": "Vortice rosso intenso e magenta",
+            "amethyst-crystal-facets": "Sfaccettature cristalline viola ametista",
+            "violet-iridescent-crumple": "Blocchi di cristallo accartocciato viola iridescente",
+            "violet-glossy-bloom": "Fioritura di petali di vetro viola lucido",
+            "violet-lime-fluid-blob": "Masse fluide lucide viola e verde acido",
+            "dark-green-swirl-vortex": "Vortice lucido verde scuro e nero"
+        }
+    }
+}

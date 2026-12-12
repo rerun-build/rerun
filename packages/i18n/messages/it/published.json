@@ -1,0 +1,207 @@
+{
+    "access": {
+        "short": {
+            "public": "Pubblico",
+            "workspace": "Workspace",
+            "password": "Password",
+            "invited": "Su invito"
+        },
+        "hint": {
+            "public": "Nessun accesso richiesto",
+            "workspace": "Solo membri con accesso",
+            "password": "La inseriscono una volta",
+            "invited": "I visitatori confermano la loro email"
+        },
+        "label": {
+            "public": "Chiunque abbia il link",
+            "workspace": "Membri di {workspace}",
+            "password": "Chiunque abbia la password",
+            "invited": "Solo le persone che inviti"
+        },
+        "anyoneAt": "Chiunque di {domain}",
+        "workspaceFallback": "Workspace"
+    },
+    "gate": {
+        "madeWith": "Creato con {brand}",
+        "locked": "Pagina di {workspace}, protetta",
+        "code": "Codice",
+        "switchAccount": "Cambia account"
+    },
+    "viewer": {
+        "download": "Scarica",
+        "report": "Segnala",
+        "updated": "Aggiornato {when}",
+        "slides": "{count, plural, one {# slide} other {# slide}}",
+        "page": "Pagina {page}",
+        "previousSlide": "Slide precedente",
+        "nextSlide": "Slide successiva"
+    },
+    "csv": {
+        "meta": "{rows, plural, one {# riga} other {# righe}}{truncated, select, true {+} other {}} · {columns, plural, one {# colonna} other {# colonne}}",
+        "truncated": "Mostro {rows, plural, one {la prima riga} other {le prime # righe}}. Scarica il file per vedere il resto."
+    },
+    "row": {
+        "more": "Altro",
+        "open": "Apri",
+        "copyLink": "Copia link",
+        "shareSettings": "Condivisione",
+        "unpublish": "Annulla pubblicazione",
+        "unpublishFailed": "Operazione non riuscita"
+    },
+    "unpublishConfirm": {
+        "title": "Rimuovere {title}?",
+        "description": "Il link smette di funzionare subito, per chiunque lo abbia.",
+        "confirm": "Annulla pubblicazione"
+    },
+    "panel": {
+        "emptyTitle": "Ancora nulla di pubblicato",
+        "emptyDescription": "Qui compaiono le pagine, i report e i file condivisi da {agent}.",
+        "updated": "Aggiornato {when}",
+        "copyLink": "Copia link"
+    },
+    "list": {
+        "filterAll": "Tutti {count}",
+        "emptyTitle": "Ancora nulla di pubblicato",
+        "emptyDescription": "Qui compaiono le pagine, i report e i file condivisi dai tuoi coworker.",
+        "fallbackCoworker": "Coworker"
+    },
+    "chat": {
+        "unpublished": "Pubblicazione annullata",
+        "updateFailed": "Impossibile aggiornare il link",
+        "copy": "Copia",
+        "open": "Apri",
+        "fallbackCoworker": "Il tuo coworker",
+        "asksPublic": "{coworker} vuole che chiunque abbia il link possa aprirlo",
+        "keepPrivate": "Mantieni privato",
+        "makePublic": "Rendi pubblico",
+        "madePublicByYou": "Reso pubblico da te",
+        "madePublic": "Reso pubblico",
+        "keptFor": "Riservato ai membri di {workspace}"
+    },
+    "share": {
+        "title": "Condividi",
+        "description": "Chi può aprire questa pagina e cosa può fare con i tuoi dati.",
+        "updateFailed": "Impossibile aggiornare il link",
+        "unpublishFailed": "Operazione non riuscita",
+        "unpublish": "Annulla pubblicazione",
+        "publicOff": "Disattivato per {workspace}",
+        "noEmail": "Questo server non invia email",
+        "passwordSet": "Password impostata",
+        "setPassword": "Imposta una password",
+        "password": "Password",
+        "invitePlaceholder": "Email o @azienda.com",
+        "invite": "Invita email o domini",
+        "removeInvite": "Rimuovi {entry}",
+        "copyLink": "Copia link",
+        "copied": "Copiato",
+        "data": {
+            "title": "Dati in tempo reale",
+            "empty": "Questa pagina mostra ciò che conteneva quando è stata pubblicata.",
+            "addTable": "Aggiungi una tabella",
+            "rows": "{count, plural, one {# riga} other {# righe}}",
+            "tableMeta": "{owner} · {rows}",
+            "workspace": "Workspace",
+            "grant": {
+                "read": {
+                    "label": "Può vedere",
+                    "hint": "I visitatori vedono le righe"
+                },
+                "write": {
+                    "label": "Può vedere e aggiungere",
+                    "hint": "I visitatori possono anche modificare"
+                },
+                "off": {
+                    "label": "Nessun accesso",
+                    "hint": "La pagina non può vedere questa tabella"
+                }
+            },
+            "publicWrite": "Chiunque abbia il link può aggiungere righe alle tabelle di questa pagina.",
+            "updateFailed": "Impossibile cambiare cosa può fare questa pagina con i tuoi dati",
+            "loadFailed": "Impossibile leggere le tabelle di questo workspace"
+        }
+    },
+    "policy": {
+        "label": "Link pubblici",
+        "people": {
+            "title": "Solo le persone li rendono pubblici",
+            "hint": "I coworker pubblicano per {workspace} e chiedono prima di rendere pubblico"
+        },
+        "anyone": {
+            "title": "I coworker possono rendere pubblico un link",
+            "hint": "Scelgono loro l'accesso"
+        },
+        "never": {
+            "title": "Nulla diventa pubblico",
+            "hint": "Solo link per il workspace, con password o su invito"
+        },
+        "turnOffTitle": "Disattivare i link pubblici?",
+        "turnOffDescription": "{count, plural, one {# link pubblico passerà ai membri di {workspace} dopo il salvataggio.} other {# link pubblici passeranno ai membri di {workspace} dopo il salvataggio.}}",
+        "turnOff": "Disattiva"
+    },
+    "embed": {
+        "reload": "Ricarica",
+        "fullScreen": "Schermo intero",
+        "openInTab": "Apri in una nuova scheda"
+    },
+    "domain": {
+        "hostname": "Dominio",
+        "hint": "Un sottodominio di un dominio tuo. L'HTTPS è configurato per te.",
+        "continue": "Continua",
+        "check": "Verifica ora",
+        "checkedAt": "Ultima verifica: {time}",
+        "setup": {
+            "domain": {
+                "title": "Dominio",
+                "description": "L'indirizzo e la pagina che apre."
+            },
+            "records": {
+                "title": "Aggiungi i record DNS",
+                "description": "Dove hai comprato il dominio, così come sono qui."
+            },
+            "verify": {
+                "title": "Verifica",
+                "description": "Controlliamo ogni ora, o quando lo chiedi."
+            },
+            "https": {
+                "title": "HTTPS",
+                "description": "{brand} configura il certificato alla prima visita."
+            }
+        },
+        "status": {
+            "pending": "In attesa del DNS",
+            "active": "Attivo",
+            "lost": "Non punta più qui"
+        },
+        "problems": {
+            "noRecord": "Nessun record punta ancora qui.",
+            "elsewhere": "Questo dominio punta altrove.",
+            "noToken": "Manca il record TXT.",
+            "lookupFailed": "Il DNS di questo dominio non ha risposto. Riproveremo.",
+            "taken": "Un altro workspace usa già questo dominio."
+        },
+        "disconnect": "Scollega",
+        "disconnectConfirm": {
+            "title": "Scollegare {hostname}?",
+            "description": "La pagina torna al suo indirizzo {fallback}. I link a {hostname} smettono di funzionare.",
+            "confirm": "Scollega",
+            "descriptionNoPage": "I link a {hostname} smettono di funzionare."
+        },
+        "workspace": {
+            "title": "Domini",
+            "description": "Ognuno apre una pagina pubblicata.",
+            "add": "Aggiungi un dominio",
+            "empty": "Apri una pagina pubblicata a un indirizzo tutto tuo.",
+            "opens": "Apre {title}",
+            "page": "Pagina",
+            "pagePlaceholder": "Scegli una pagina",
+            "addDescription": "Un sottodominio di un dominio tuo, collegato a una pagina.",
+            "noPage": "Non apre nessuna pagina",
+            "noPages": "Pubblica prima una pagina.",
+            "allPagesTaken": "Ogni pagina ha già un dominio."
+        },
+        "blocked": {
+            "adminOnly": "Solo un admin può gestire i domini.",
+            "needsPlan": "Un dominio tuo richiede un abbonamento attivo."
+        }
+    }
+}

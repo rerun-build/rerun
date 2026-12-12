@@ -1,0 +1,410 @@
+{
+    "composer": {
+        "attach": "Allega",
+        "camera": "Fotocamera",
+        "coworkers": "Coworker",
+        "people": "Persone",
+        "coworkersAndPeople": "Coworker e persone",
+        "cantSee": "Non può vedere {box}",
+        "discardRecording": "Scarta registrazione",
+        "files": "File",
+        "modelLabel": "Modello, {model}",
+        "modelUsageLabel": "Modello, {model}, {usage}",
+        "windowUsed": "{name}: {percent}% usato",
+        "photos": "Foto",
+        "recordVoice": "Registra un messaggio vocale",
+        "removeAttachment": "Rimuovi {name}",
+        "retryRecording": "Riprova a inviare la registrazione",
+        "send": "Invia",
+        "sendRecording": "Invia la registrazione",
+        "skills": "Skill",
+        "stop": "Stop",
+        "tooLargeBody": "{files}: massimo {megabytes} MB.",
+        "tooLargeTitle": "{count, plural, one {Questo file è troppo grande} other {Questi file sono troppo grandi}}",
+        "tooManyBody": "Massimo {max}: {files} esclusi.",
+        "tooManyTitle": "Troppi file",
+        "computers": "Computer",
+        "offline": "offline",
+        "placeholder": "@ coworker, / skill, # computer",
+        "placeholderNoSkill": "@ coworker, # computer",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Menziona un coworker",
+                "description": "Porta un coworker in questa conversazione",
+                "empty": "Nessun altro coworker in questo workspace per ora",
+                "descriptionWithPeople": "Porta un coworker o avvisa un collega",
+                "emptyWithPeople": "Nessun coworker o collega corrisponde"
+            },
+            "skill": {
+                "menuLabel": "/ Usa una skill",
+                "description": "Esegui una procedura salvata che il tuo coworker conosce",
+                "empty": "Questo coworker non ha ancora skill"
+            },
+            "computer": {
+                "menuLabel": "# Usa un computer",
+                "description": "Lascia che il tuo coworker lavori su un computer collegato",
+                "empty": "Nessun computer collegato per ora"
+            },
+            "side": {
+                "menuLabel": "/btw Chiedi a parte",
+                "description": "Domanda veloce, il tuo coworker continua a lavorare"
+            }
+        },
+        "defaultFor": "Predefinito per {name}"
+    },
+    "desktop": {
+        "connecting": "Connessione allo schermo…",
+        "dropping": "Lo schermo continua a disconnettersi. Riprova tra un attimo.",
+        "handingBack": "Restituzione in corso…",
+        "keys": {
+            "delete": "Canc",
+            "return": "Invio",
+            "tab": "Tab"
+        },
+        "retry": "Riprova",
+        "screen": "Schermo",
+        "screenOf": "Schermo di {name}",
+        "type": "Scrivi",
+        "typePlaceholder": "Scrivi sullo schermo",
+        "unreachable": "Impossibile raggiungere lo schermo."
+    },
+    "empty": {
+        "asleep": "In pausa. Un messaggio lo risveglia.",
+        "loading": "Caricamento",
+        "pulseCoworkers": "{count, plural, one {# coworker} other {# coworker}}",
+        "pulseWorking": "{count} al lavoro ora",
+        "sendToCoworker": "Invia un messaggio a questo coworker",
+        "startTitle": "Inizia una conversazione",
+        "starters": {
+            "capabilities": "In cosa puoi aiutarmi?",
+            "recentWork": "Riassumi il tuo lavoro recente",
+            "projectFiles": "Controlla i file del mio progetto",
+            "tools": "A quali strumenti hai accesso?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Ciao, sono {name}} other {Ciao, sono il tuo Chief of Staff}}",
+            "greetingNamed": "{named, select, yes {Ciao {firstName}, sono {name}} other {Ciao {firstName}, sono il tuo Chief of Staff}}",
+            "greetingWithTeam": "{greeting}. Ecco il tuo team.",
+            "emptySubtitle": "Non hai ancora coworker. Dimmi un lavoro che vorresti delegare e creo il primo.",
+            "buildPrompt": "Crea un coworker che ",
+            "buildFirst": {
+                "title": "Crea il mio primo coworker",
+                "description": "Descrivi il lavoro in una frase"
+            },
+            "template": {
+                "title": "Parti da un modello",
+                "description": "Coworker già pronti per il tuo tipo di attività",
+                "send": "Mostrami i modelli adatti alla mia attività"
+            },
+            "guide": {
+                "title": "Come funziona?",
+                "description": "Coworker, Boxes, routine, in due minuti",
+                "send": "Come funziona Rerun?"
+            },
+            "checkWorking": {
+                "title": "Cosa sta facendo {name}?",
+                "description": "Al lavoro ora",
+                "send": "Cosa sta facendo {mention} in questo momento?"
+            },
+            "checkIdle": {
+                "title": "Cosa ha fatto {name} oggi?",
+                "description": "Recupera le sue ultime esecuzioni",
+                "send": "Cosa ha fatto {mention} oggi?"
+            },
+            "handOff": {
+                "title": "Dai un compito a {name}",
+                "description": "Lo istruisco e lo seguo fino in fondo",
+                "prefill": "Chiedi a {mention} di "
+            },
+            "build": {
+                "title": "Crea un nuovo coworker",
+                "description": "Per un lavoro che nessuno nel team fa ancora"
+            }
+        }
+    },
+    "error": {
+        "connectChatGpt": "Collega ChatGPT",
+        "connectClaude": "Collega Claude",
+        "creditsBody": "Hai esaurito i crediti {brand} per questo periodo. Paghi già Claude o ChatGPT? Fai lavorare i tuoi coworker con quel piano, senza costi aggiuntivi qui.",
+        "creditsTitle": "Crediti {brand}",
+        "fallbackTitle": "Qualcosa è andato storto",
+        "reconnect": "Ricollega",
+        "switchModel": "Cambia modello",
+        "tryAgain": "Riprova"
+    },
+    "feedback": {
+        "cancel": "Annulla",
+        "categories": {
+            "did_not_follow": "Non ha seguito la mia richiesta",
+            "incomplete": "Risposta incompleta",
+            "memory": "Problema con la memoria",
+            "not_factual": "Non corretta nei fatti",
+            "other": "Altro",
+            "too_slow": "Troppo lento",
+            "tool_error": "Errore di strumento o connessione",
+            "ui_bug": "Bug UI",
+            "wrong_tool": "Strumento o app sbagliati"
+        },
+        "categoryLabel": "Che tipo di problema vuoi segnalare?",
+        "disclaimer": "Inviando questa segnalazione condividi questa conversazione con il team di Rerun, così possiamo migliorare i tuoi coworker.",
+        "negativePlaceholder": "Cosa non ti ha convinto di questa risposta?",
+        "negativeTitle": "Invia un feedback negativo",
+        "positivePlaceholder": "Cosa ti è piaciuto di questa risposta?",
+        "removeFailed": "Impossibile rimuovere il tuo feedback",
+        "saveFailed": "Impossibile salvare il tuo feedback",
+        "skip": "Salta",
+        "submit": "Invia"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "Questo workspace non ha una macchina al momento. Controlla su {host}.",
+                "title": "Rerun non è in esecuzione"
+            },
+            "onboarding": {
+                "body": "Finisci la configurazione su {host}.",
+                "title": "Rerun sta configurando il tuo workspace"
+            }
+        },
+        "retry": "Riprova",
+        "role": "Il tuo Chief of Staff",
+        "unreachableBody": "Controlla la connessione e riprova.",
+        "unreachableTitle": "Non siamo riusciti a raggiungere Rerun"
+    },
+    "header": {
+        "archiveConversation": "Archivia",
+        "archiveFailed": "Impossibile archiviare",
+        "back": "Indietro",
+        "coworkerDetails": "Dettagli del coworker",
+        "deleteConversation": "Elimina",
+        "deleteFailed": "Impossibile eliminare",
+        "deleteMessage": "I suoi messaggi spariscono per sempre. Archivia invece per conservarli.",
+        "deleteTitle": "Eliminare questo thread?",
+        "general": "Generale",
+        "identityLabel": "{name}, {title}",
+        "newThread": "Nuovo thread",
+        "rename": "Rinomina",
+        "renameConversation": "Rinomina conversazione",
+        "renameFailed": "Impossibile rinominare",
+        "save": "Salva",
+        "threadActions": "Azioni del thread",
+        "threads": "Thread",
+        "threadsWaiting": "Thread, {count} in attesa di te"
+    },
+    "markdown": {
+        "code": "codice",
+        "copied": "Copiato",
+        "copy": "Copia",
+        "draft": "Bozza",
+        "image": "Immagine"
+    },
+    "messages": {
+        "badResponse": "Risposta sbagliata",
+        "compacting": "Compattazione",
+        "copy": "Copia",
+        "goodResponse": "Risposta buona",
+        "open": "Apri {name}",
+        "photo": "Foto",
+        "regenerate": "Rigenera",
+        "runningTool": "Esecuzione di {tool}",
+        "scrollToLatest": "Vai all'ultimo messaggio",
+        "sentBy": "Inviato da {name}",
+        "relayedFor": "{named, select, yes {{name} per {person}} other {Chief of Staff per {person}}}",
+        "share": "Condividi",
+        "showLess": "Mostra meno",
+        "showMore": "Mostra altro",
+        "thinking": "Sta pensando"
+    },
+    "origins": {
+        "copied": "Copiato",
+        "copy": "Copia",
+        "installComplete": "Installazione completata",
+        "installGuideOf": "Guida all'installazione di {name}",
+        "installStarted": "Installazione avviata",
+        "noPayload": "Nessun payload",
+        "payload": "Payload",
+        "prompt": "Prompt",
+        "promptOf": "Prompt di {name}",
+        "scheduledRun": "Esecuzione pianificata",
+        "startedBy": "Questa sessione è stata avviata da <strong>{name}</strong>",
+        "truncated": "troncato",
+        "viewDetails": "Vedi dettagli",
+        "viewGuide": "Vedi guida",
+        "viewPayload": "Vedi payload",
+        "viewPrompt": "Vedi prompt",
+        "webhookReceived": "Webhook ricevuto",
+        "jobEnded": "Lavoro terminato su #{computer}",
+        "viewReport": "Vedi report",
+        "reportOf": "Cosa ha riferito #{computer}",
+        "smartRouting": "Smart routing",
+        "routeOtherwise": "Tutto il resto",
+        "routeWhy": "Perché",
+        "routeWhyTitle": "Perché {route}",
+        "routeBoundary": {
+            "first-message": "Lo smart routing ha letto il primo messaggio di questa chat.",
+            "compaction": "Lo smart routing ha riletto il messaggio dopo che questa chat è stata riassunta.",
+            "idle": "Lo smart routing ha riletto il messaggio dopo una pausa più lunga di quanto la cache conservi una chat."
+        },
+        "routeMatched": "Corrisponde alla route:",
+        "routeMatchedSure": "Corrisponde alla route, con il {percent}% di sicurezza:",
+        "routeUnsure": "Nessuna route corrispondeva chiaramente, quindi questa chat usa {model}, il modello di riserva.",
+        "routeUnavailable": "Lo smart routing non ha risposto in tempo, quindi questa chat usa {model}, il modello di riserva.",
+        "routeStays": "Questa chat resta su {model} fino alla prossima pausa o al prossimo riassunto, così la cache continua a funzionare."
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# fonte} other {# fonti}}",
+        "emailsVerified": "{valid} su {checked, plural, one {# email} other {# email}} verificate",
+        "title": "Fonti"
+    },
+    "pane": {
+        "answerPlaceholder": "Rispondi a {name}",
+        "attachFailed": "Impossibile allegare i file",
+        "defaultModel": "Predefinito · {model}",
+        "smartRouting": "Smart routing",
+        "loadFailed": "Non siamo riusciti a caricare questa conversazione.",
+        "loading": "Caricamento della conversazione",
+        "openBrowser": "Apri browser",
+        "retry": "Riprova",
+        "stopTaskFailed": "Impossibile fermare questo compito",
+        "stopRunFailed": "Impossibile fermare l'esecuzione",
+        "takeControl": "Prendi il controllo"
+    },
+    "queued": {
+        "attachmentsOnly": "Solo allegati",
+        "badge": "In coda",
+        "remove": "Rimuovi messaggio in coda",
+        "sendNow": "Invia ora",
+        "sendNowStops": "Invia ora, ferma l'esecuzione in corso",
+        "badgeCount": "In coda · {count}",
+        "order": "Inviati uno alla volta, in ordine",
+        "clear": "Svuota",
+        "clearLabel": "Rimuovi tutti i messaggi in coda"
+    },
+    "side": {
+        "strip": "{name} continua a lavorare · non aggiunto alla conversazione",
+        "exit": "Torna a un messaggio normale",
+        "placeholder": "Chiedi senza fermare {name}",
+        "badge": "A parte",
+        "close": "Chiudi",
+        "answering": "{name} sta rispondendo…",
+        "footer": "Non aggiunto alla conversazione",
+        "errors": {
+            "engineOutdated": "La macchina del tuo workspace non sa ancora rispondere a parte. Si aggiorna da sola, riprova più tardi.",
+            "budget": "I tuoi crediti {brand} sono esauriti, quindi {name} non ha potuto rispondere.",
+            "planLimit": "Il piano di questo modello ha raggiunto il limite di utilizzo. Scegli un altro modello e chiedi di nuovo.",
+            "sessionNotFound": "Questa conversazione non c'è più. Riaprila per chiedere a parte.",
+            "failed": "{name} non ha potuto rispondere. Riprova."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Sta pensando",
+        "waking": "Si sta svegliando",
+        "working": "Al lavoro"
+    },
+    "resume": {
+        "continue": "<verb>Continua</verb> <name>{title}</name>",
+        "dismiss": "Ignora",
+        "untitled": "Nuova conversazione"
+    },
+    "screen": {
+        "disconnected": "Lo schermo si è disconnesso",
+        "error": "Lo schermo non è disponibile",
+        "handBackFailed": "Impossibile restituire il browser",
+        "resize": "Ridimensiona lo schermo"
+    },
+    "skillUpdateFailed": "Impossibile aggiornare la skill",
+    "takeover": {
+        "closing": "Chiusura…",
+        "done": "Fatto",
+        "openAgain": "Riapri",
+        "openBrowser": "Apri browser",
+        "opened": "Il browser è aperto sul desktop del tuo coworker. Torna qui quando hai finito.",
+        "opensBrowser": "Apre il browser del tuo coworker, così lo guidi tu.",
+        "opensSite": "Apre {site} nel browser del tuo coworker, così lo guidi tu.",
+        "privacy": "Ciò a cui accedi resta nel browser di questo coworker, sulla tua macchina.",
+        "skip": "Salta",
+        "skipTakeover": "Salta il controllo del browser"
+    },
+    "threadBranch": {
+        "needs": "Tocca a te",
+        "error": "Errore",
+        "running": "In esecuzione",
+        "open": "Apri il thread {title}",
+        "opener": {
+            "schedule": "Esecuzione pianificata · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Richiesto da {name}",
+            "askedByUnknown": "Richiesto da un altro coworker",
+            "started": "Ha avviato un thread"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Copia trascrizione",
+        "hideTranscript": "Nascondi trascrizione",
+        "pause": "Pausa",
+        "play": "Riproduci messaggio vocale",
+        "recording": "Registrazione",
+        "seek": "Posizione",
+        "sendFailed": "Impossibile inviare la registrazione.",
+        "sending": "Invio della registrazione",
+        "silent": "Non si sente nulla in questa registrazione.",
+        "transcript": "Trascrizione",
+        "waitingForMicrophone": "In attesa del microfono…"
+    },
+    "browser": {
+        "close": "Chiudi",
+        "reload": "Ricarica",
+        "pageActions": "Azioni per {host}",
+        "share": "Condividi",
+        "openInBrowser": "Apri nel browser",
+        "copyLink": "Copia link",
+        "backToChat": "Torna alla conversazione",
+        "brand": "{brand}"
+    },
+    "quote": {
+        "placeholder": "Rispondi a questo passaggio…",
+        "remove": "Rimuovi la citazione",
+        "you": "Tu",
+        "showSource": "Vai al messaggio citato"
+    },
+    "messageActions": {
+        "reply": "Rispondi",
+        "edit": "Modifica",
+        "regenerate": "Rigenera",
+        "copy": "Copia",
+        "copyLink": "Copia link",
+        "delete": "Elimina",
+        "cancel": "Annulla",
+        "editing": "Modifica del messaggio",
+        "editHint": "Le risposte successive vengono sostituite.",
+        "cancelEdit": "Annulla la modifica",
+        "deleteTitle": "Eliminare questo messaggio?",
+        "deleteUserDescription": "Nemmeno {name} lo vedrà più. Le risposte restano nella conversazione.",
+        "deleteReplyDescription": "Esce dalla conversazione e nemmeno {name} lo vedrà più.",
+        "busy": "Aspetta che la risposta finisca prima di modificare un messaggio.",
+        "engineOutdated": "Aggiorna la macchina di questo workspace per modificare i messaggi.",
+        "notReady": "Questo messaggio è ancora in fase di salvataggio. Riprova tra un attimo.",
+        "failed": "Non è stato possibile modificare il messaggio. Riprova."
+    },
+    "limitPause": {
+        "resumesAt": "riprende alle {time}",
+        "resumesOn": "riprende {date}, {time}",
+        "resuming": "riprende ora"
+    },
+    "threadsSheet": {
+        "close": "Chiudi",
+        "emptyDescription": "Un thread si apre quando ne avvii uno, o quando una routine o un altro coworker gli affida del lavoro.",
+        "emptyTitle": "Ancora nessun thread",
+        "places": {
+            "needsYou": "Tocca a te",
+            "chats": "Chat",
+            "fromCoworkers": "Dai coworker"
+        },
+        "placesLabel": "Posizioni dei thread",
+        "emptyNeeds": "Niente aspetta te",
+        "emptyPlace": "Ancora nessun thread qui",
+        "showOlder": "Mostra thread meno recenti",
+        "title": "Thread"
+    }
+}

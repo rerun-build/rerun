@@ -1,0 +1,81 @@
+{
+    "switch": {
+        "label": "Vista",
+        "board": "Board",
+        "simple": "Classica"
+    },
+    "list": {
+        "label": "Coworker",
+        "search": "Cerca",
+        "templates": "Template",
+        "empty": "Ancora nessun coworker",
+        "newBox": "Nuovo Box",
+        "emptyBox": "Nessun coworker",
+        "boxMore": "Azioni per {name}"
+    },
+    "tile": {
+        "more": "Altro per {name}",
+        "newConversation": "Nuova conversazione",
+        "card": "Scheda del coworker",
+        "pin": "Fissa in alto",
+        "unpin": "Sblocca",
+        "clearError": "Cancella l'errore"
+    },
+    "chat": {
+        "allConversations": "Tutte le conversazioni",
+        "pick": "Scegli un coworker a sinistra.",
+        "card": "Scheda del coworker"
+    },
+    "line": {
+        "paused": "In pausa",
+        "waiting": "Aspetta te",
+        "error": "Qualcosa è andato storto",
+        "working": "Al lavoro",
+        "workingOn": "Al lavoro · {detail}",
+        "asleep": "Dorme",
+        "asleepAbout": "Dorme · {about}",
+        "you": "Tu: {message}"
+    },
+    "state": {
+        "waiting": "Tocca a te",
+        "waitingOn": "Tocca a te · {detail}",
+        "done": "Fatto",
+        "doneWith": "Fatto · {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Chiedi qualsiasi cosa",
+        "card": "{named, select, yes {Scheda di {name}} other {Scheda del Chief of Staff}}",
+        "rename": "Dai un nome al tuo Chief of Staff"
+    },
+    "details": {
+        "label": "Scheda di {name}"
+    },
+    "phone": {
+        "pinned": "Fissati",
+        "recent": "Recenti",
+        "byBox": "Per Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Check-in",
+        "toggle": "Fai check-in in autonomia",
+        "next": "Prossimo sguardo {when}",
+        "waiting": "Aspetta che qualcuno scriva per primo",
+        "off": "Disattivato",
+        "unavailable": "Disattivato su questo server",
+        "switchedOff": "Attiva prima i check-in",
+        "recent": "Recenti",
+        "runNow": "Fai check-in ora",
+        "started": "Check-in in corso. Ti scrive solo se ha qualcosa da dire.",
+        "empty": "Ancora nessun check-in",
+        "reasons": {
+            "pulse": "Sguardo quotidiano, niente da dire",
+            "promise": "Tornato come promesso, niente di nuovo",
+            "manual": "Check-in fatto, niente da dire"
+        },
+        "failed": "Il check-in non è stato completato",
+        "running": "Check-in in corso",
+        "stopped": "Check-in interrotto"
+    }
+}

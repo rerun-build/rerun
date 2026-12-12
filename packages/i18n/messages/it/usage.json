@@ -1,0 +1,155 @@
+{
+    "live": "In diretta",
+    "truncated": "Vengono mostrate solo le esecuzioni più recenti di questo periodo. Scegli un periodo più breve per vederle tutte.",
+    "lessThan": "<{amount}",
+    "noPrice": "Nessun prezzo",
+    "noPriceHint": "Questo modello è fatturato dal suo provider (abbonamento, la tua chiave API o un endpoint personalizzato). {brand} conta i suoi token ma non può calcolarne il prezzo.",
+    "runsCount": "{count, plural, one {# esecuzione} other {# esecuzioni}}",
+    "coworker": {
+        "gone": "Coworker eliminato"
+    },
+    "model": {
+        "unknown": "Modello sconosciuto",
+        "subscription": "{model} (abbonamento)"
+    },
+    "starter": {
+        "member": "Membro",
+        "formerMember": "Ex membro",
+        "one": {
+            "coworker": "Altro coworker",
+            "schedule": "Pianificazione",
+            "webhook": "Webhook",
+            "checkin": "Check-in",
+            "job": "Job del computer",
+            "api": "API",
+            "unknown": "Non registrato"
+        },
+        "many": {
+            "coworker": "Altri coworker",
+            "schedule": "Pianificazioni",
+            "webhook": "Webhook",
+            "checkin": "Check-in",
+            "job": "Job del computer",
+            "api": "API",
+            "unknown": "Non registrato"
+        },
+        "sub": {
+            "coworker": "Lavoro delegato",
+            "schedule": "Nessuna persona dietro",
+            "webhook": "Avviata dall'esterno",
+            "checkin": "Il Chief of Staff in autonomia",
+            "job": "Un job terminato su un computer",
+            "api": "Client API o MCP",
+            "unknown": "Esecuzioni precedenti al tracciamento"
+        }
+    },
+    "pricing": {
+        "priced": "Con prezzo",
+        "unpriced": "Senza prezzo"
+    },
+    "period": {
+        "today": "Oggi",
+        "7d": "Ultimi 7 giorni",
+        "30d": "Ultimi 30 giorni",
+        "90d": "Ultimi 90 giorni",
+        "mtd": "Da inizio mese",
+        "range": "{from} - {to}",
+        "cancel": "Annulla",
+        "apply": "Applica"
+    },
+    "filters": {
+        "coworkers": "Coworker",
+        "starters": "Avviata da",
+        "models": "Modelli",
+        "pricing": "Costo",
+        "export": "Esporta CSV",
+        "remove": "Rimuovi filtro",
+        "clearAll": "Cancella tutto",
+        "shown": "{shownText} di {totalText} {total, plural, one {esecuzione} other {esecuzioni}}"
+    },
+    "kpi": {
+        "runs": "Esecuzioni",
+        "same": "Come prima",
+        "vsPrevious": "{percent}%<muted>vs precedente</muted>",
+        "tokens": "Input · output",
+        "inOut": "{input} · {output}",
+        "tokensDetail": "Token letti e scritti",
+        "cachedDetail": "{cached} in cache",
+        "notPriced": "Senza prezzo",
+        "notPricedDetail": "Abbonamento o modello personalizzato",
+        "notRecorded": "Non registrato",
+        "notRecordedDetail": "Nessun avvio noto"
+    },
+    "chart": {
+        "spend": "Spesa",
+        "tokens": "Token",
+        "total": {
+            "cost": "Spesa totale",
+            "tokens": "Token totali"
+        },
+        "average": {
+            "hour": "Media oraria",
+            "day": "Media giornaliera",
+            "week": "Media settimanale"
+        },
+        "busiest": "{label} · il più intenso",
+        "soFar": "{label} · finora",
+        "before": "Prima <value></value>",
+        "share": "{percent}%",
+        "delta": "{percent, number, ::sign-always}%",
+        "other": "Altro",
+        "by": {
+            "coworker": "Per coworker",
+            "starter": "Per avvio",
+            "model": "Per modello"
+        },
+        "granularity": {
+            "hour": "Orario",
+            "day": "Giornaliero",
+            "week": "Settimanale"
+        }
+    },
+    "rankings": {
+        "coworker": "Per coworker",
+        "starter": "Avviata da",
+        "model": "Per modello"
+    },
+    "coverage": {
+        "unpriced": "{count, plural, one {# esecuzione ha usato un modello di cui {brand} non può calcolare il prezzo (abbonamento, la tua chiave o un endpoint personalizzato): i suoi token sono contati, il suo costo no.} other {# esecuzioni hanno usato un modello di cui {brand} non può calcolare il prezzo (abbonamento, la tua chiave o un endpoint personalizzato): i loro token sono contati, il loro costo no.}}",
+        "unattributed": "{count, plural, one {# esecuzione non ha un avvio registrato e non viene mai addebitata a una persona.} other {# esecuzioni non hanno un avvio registrato e non vengono mai addebitate a una persona.}}"
+    },
+    "runs": {
+        "title": "Esecuzioni",
+        "search": "Cerca esecuzioni",
+        "when": "Quando",
+        "coworker": "Coworker",
+        "startedBy": "Avviata da",
+        "model": "Modello",
+        "input": "Input",
+        "cached": "In cache",
+        "output": "Output",
+        "cost": "Costo",
+        "running": "In corso",
+        "inOut": "{input} in · {output} out",
+        "inCachedOut": "{input} in ({cached} in cache) · {output} out",
+        "none": "Nessuna esecuzione corrisponde a questi filtri.",
+        "more": "Mostra altre {count}"
+    },
+    "empty": {
+        "short": "Nessuna esecuzione nel periodo."
+    },
+    "error": {
+        "noEngine": {
+            "title": "Ancora nessuna macchina",
+            "description": "L'utilizzo compare quando la macchina del workspace esegue il suo primo coworker."
+        },
+        "unreachable": {
+            "title": "L'utilizzo non è disponibile al momento",
+            "description": "La macchina del workspace non ha risposto. Si aggiorna da sola appena torna disponibile."
+        },
+        "outdated": {
+            "title": "Serve una macchina più recente",
+            "description": "La macchina del workspace usa una versione precedente. L'utilizzo compare dopo l'aggiornamento."
+        }
+    }
+}

@@ -1,0 +1,99 @@
+{
+    "title": "Archiviazione",
+    "description": "Cosa occupa il disco della macchina",
+    "headline": {
+        "label": "Disco usato",
+        "of": "su {total}",
+        "free": "{free} liberi",
+        "measured": "misurato {ago}",
+        "addStorage": "Aggiungi spazio"
+    },
+    "kinds": {
+        "coworker": "Coworker",
+        "shared": "File condivisi",
+        "brain": "Brain",
+        "uploads": "Caricamenti della chat",
+        "caches": "Cache",
+        "logs": "Log",
+        "system": "Sistema"
+    },
+    "hints": {
+        "coworker": "File, database, memoria e skill",
+        "shared": "La cartella e il database condivisi",
+        "brain": "Pagine aziendali e skill condivise",
+        "uploads": "File inviati nelle chat",
+        "caches": "Download di installazione, riscaricati quando servono",
+        "logs": "Ciò che hanno scritto l'engine e i comandi",
+        "system": "L'engine e il sistema operativo"
+    },
+    "parts": {
+        "files": "File",
+        "database": "Database",
+        "memory": "Memoria",
+        "skills": "Skill",
+        "browser": "Browser"
+    },
+    "coworkerCount": "{count, plural, one {# coworker} other {# coworker}}",
+    "grew": "{size} questa settimana",
+    "systemLocked": "Serve alla macchina",
+    "empty": "Niente di grande qui",
+    "actions": {
+        "delete": "Elimina",
+        "clear": "Svuota"
+    },
+    "confirm": {
+        "deleteTitle": "Eliminare {name}?",
+        "deleteBody": "Libera {size}. Non si può annullare.",
+        "deleteFolderBody": "La cartella e tutto il suo contenuto vengono eliminati, liberando {size}. Non si può annullare.",
+        "deleteManyTitle": "Eliminare {count, plural, one {# file} other {# file}}?",
+        "deleteManyBody": "Libera {size}. Non si può annullare.",
+        "deleteCta": "Elimina",
+        "clearTitle": "Svuotare {name}?",
+        "clearBody": "Libera {size}. I coworker riscaricano ciò che serve alla prossima installazione.",
+        "clearCta": "Svuota",
+        "clearLogsBody": "Libera {size}. I log delle ultime ore restano."
+    },
+    "overview": {
+        "title": "Cosa riempie il disco"
+    },
+    "cleanup": {
+        "freeNow": "Libera {size} ora",
+        "why": {
+            "caches": "Download di pip, npm e modelli, riscaricati quando servono",
+            "logs": "Vecchi log dell'engine e dei comandi"
+        },
+        "largest": "File più grandi",
+        "filters": {
+            "all": "Tutti",
+            "coworker": "Coworker",
+            "shared": "Condivisi",
+            "uploads": "Caricamenti",
+            "caches": "Cache"
+        },
+        "picked": "{count, plural, one {# file} other {# file}} · {size}",
+        "unpick": "Deseleziona",
+        "deletePicked": "Elimina"
+    },
+    "tabs": {
+        "overview": "Panoramica",
+        "files": "File più grandi"
+    },
+    "otherCoworkers": "Altri coworker",
+    "freeAdminOnly": "Solo un admin del workspace può liberare spazio.",
+    "addStorageAdminOnly": "Solo un admin del workspace può aggiungere spazio.",
+    "freeFailed": "Impossibile liberare questo spazio. Riprova tra un attimo.",
+    "error": {
+        "noEngine": {
+            "title": "Ancora nessuna macchina",
+            "description": "Lo spazio di archiviazione appare quando la macchina del workspace esegue il primo coworker."
+        },
+        "unreachable": {
+            "title": "Archiviazione non disponibile",
+            "description": "La macchina del workspace non ha risposto. Si aggiorna da sola appena torna online."
+        },
+        "outdated": {
+            "title": "Serve una macchina più recente",
+            "description": "La macchina del workspace usa una versione precedente. Lo spazio di archiviazione appare dopo l'aggiornamento."
+        }
+    }
+}
