@@ -1,0 +1,127 @@
+{
+    "hero": {
+        "crumb": "Prezzi",
+        "title": "{price}/mese. Tutti i coworker inclusi.",
+        "lede": "Un solo piano con coworker e posti illimitati, la tua macchina nel cloud e crediti Rerun ogni mese. Provalo gratis per {trialDays} giorni."
+    },
+    "faqSub": "Tutto quello che ci chiedono sulla fattura. Se la tua domanda non c'è, i fondatori sono qui sotto.",
+    "plans": {
+        "billingPeriod": "Periodo di fatturazione",
+        "monthly": "Mensile",
+        "yearly": "Annuale",
+        "discount": "-{percent}",
+        "save": "Risparmia {percent}",
+        "recommended": "Consigliato",
+        "included": "Incluso",
+        "rowIncluded": "Incluso",
+        "rowNotIncluded": "Non incluso",
+        "names": {
+            "trial": "Prova gratuita",
+            "pro": "Pro",
+            "enterprise": "Enterprise"
+        },
+        "lines": {
+            "trial": "Metti al lavoro i tuoi primi coworker e guarda cosa fanno.",
+            "pro": "Tutti i coworker che servono alla tua attività, al lavoro ogni giorno.",
+            "enterprise": "Per le organizzazioni con esigenze specifiche."
+        },
+        "rows": {
+            "coworkers": {
+                "trial": "{trialAgents} coworker alla volta",
+                "pro": "Coworker illimitati",
+                "enterprise": "Coworker illimitati"
+            },
+            "team": "Invita gratis tutto il team",
+            "own-ai": "Porta la tua AI",
+            "devices": "App desktop e mobile",
+            "apps": "Oltre {connectors} app, MCP e API",
+            "sso": "SSO",
+            "sla": "SLA"
+        },
+        "trial": {
+            "priceNote": "per {trialDays} giorni, poi Pro",
+            "cta": "Inizia la prova gratuita"
+        },
+        "pro": {
+            "monthlyNote": "al mese, fatturato mensilmente",
+            "yearlyNote": "al mese, {total} fatturati all'anno",
+            "cta": "Inizia"
+        },
+        "enterprise": {
+            "perks": {
+                "1": "Tutto ciò che c'è in Pro",
+                "2": "Infrastruttura su misura",
+                "3": "Supporto dedicato",
+                "4": "SSO",
+                "5": "SLA"
+            },
+            "cta": "Contatta le vendite"
+        }
+    },
+    "credits": {
+        "title": "Cosa sono i crediti Rerun?",
+        "lead": "I dati per cui di solito paghi uno strumento dedicato, integrati in Rerun e pagati a consumo. Niente più abbonamento a ciascuno: il tuo coworker cerca ciò che serve al lavoro e paga solo quello.",
+        "items": {
+            "leads": {
+                "title": "Lead",
+                "body": "Potenziali clienti con email di lavoro, numeri di telefono e dati aziendali.",
+                "insteadOf": "FullEnrich, Clay"
+            },
+            "seo": {
+                "title": "SEO",
+                "body": "Volumi di ricerca, idee di parole chiave e backlink, risultati di Google e attività locali.",
+                "insteadOf": "Semrush, Ahrefs"
+            },
+            "social": {
+                "title": "Social",
+                "body": "Profili e post pubblici su LinkedIn, TikTok, Instagram, X, YouTube, Facebook e Reddit.",
+                "insteadOf": "uno strumento di scraping"
+            }
+        },
+        "instead": "Al posto di <name>{tools}</name>",
+        "sources": "Fonti: {sources}",
+        "note": "Pro include {monthlyCredits} crediti al mese e altri {packCredits} costano {packPrice}. Il tuo coworker mostra il costo e chiede prima di spendere."
+    },
+    "faq": {
+        "1": {
+            "question": "Devo pagare dei crediti per usare Rerun?",
+            "answer": "No. Il piano copre Rerun stesso: i tuoi coworker, le loro app, la memoria, le skill, le routine e ogni esecuzione. I crediti servono solo per i modelli Rerun e per i dati a pagamento. Un coworker con il tuo piano Claude o ChatGPT o la tua chiave API non ne consuma."
+        },
+        "2": {
+            "question": "Cosa succede quando finisco i crediti?",
+            "answer": "I coworker con la tua AI continuano a lavorare. Quelli sui modelli Rerun e con dati a pagamento aspettano i {monthlyCredits} crediti del mese successivo o un pacchetto da {packCredits} a {packPrice}, che non scade mai."
+        },
+        "3": {
+            "question": "I crediti si accumulano?",
+            "answer": "I crediti mensili di Pro si azzerano ogni mese, quindi quelli avanzati non si riportano. I crediti di un pacchetto non scadono mai, e nemmeno quelli della prova: quelli che restano si riportano quando parte Pro."
+        },
+        "4": {
+            "question": "Pago per coworker o per posto?",
+            "answer": "No. Pro ha coworker e posti illimitati. Solo la prova limita il numero di coworker attivi insieme."
+        },
+        "5": {
+            "question": "C'è una prova gratuita?",
+            "answer": "Sì, {trialDays} giorni con {trialAgents} coworker attivi insieme e {trialCredits} crediti. La prova parte con una carta e oggi ti addebitiamo {free}. Annulla prima del giorno {trialDays} e non paghi nulla."
+        },
+        "6": {
+            "question": "LinkedIn e WhatsApp sono inclusi?",
+            "answer": "Sono app a pagamento: LinkedIn Pro a {linkedinPrice} al mese per account e WhatsApp Pro a {whatsappPrice} al mese per numero, sulla stessa fattura del tuo piano. Tutte le altre app della libreria sono incluse."
+        },
+        "7": {
+            "question": "I template sono inclusi?",
+            "answer": "Sì. Ogni template della libreria è incluso nel tuo piano."
+        },
+        "8": {
+            "question": "Fate pagare per attività o per esecuzione?",
+            "answer": "No. I tuoi coworker possono lavorare ogni ora di ogni giorno allo stesso prezzo. Le esecuzioni non vengono mai contate."
+        },
+        "9": {
+            "question": "Posso annullare in qualsiasi momento?",
+            "answer": "Sì, da Fatturazione. I tuoi coworker continuano a lavorare fino alla fine del periodo pagato, poi il workspace resta salvato per 90 giorni nel caso tu torni."
+        },
+        "10": {
+            "question": "Le tasse sono incluse nel prezzo?",
+            "answer": "I prezzi sono indicati al netto delle tasse. IVA o imposte sulle vendite, quando si applicano al tuo Paese, vengono aggiunte al pagamento. Inserisci la tua partita IVA o il codice fiscale in Fatturazione per le fatture."
+        }
+    }
+}

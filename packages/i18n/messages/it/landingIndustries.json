@@ -1,0 +1,332 @@
+{
+    "hub": {
+        "eyebrow": "Settori",
+        "title": "Coworker AI per il tuo settore",
+        "headline": "Trova i coworker per il tuo mestiere.",
+        "description": "Agenzie, freelance, e-commerce, immobiliare, startup, SaaS, legale e recruiting: gli otto coworker che ognuno assume per primi, e perché.",
+        "gridLabel": "{count, plural, one {# settore} other {# settori}}",
+        "gridTitle": "Parti da quello che fai davvero.",
+        "gridLede": "Ogni pagina si apre sugli otto coworker che quel mestiere assume per primi."
+    },
+    "page": {
+        "breadcrumbLabel": "Navigazione",
+        "breadcrumbRoot": "Settori",
+        "wallLabel": "Chi assumi",
+        "wallLede": "Ognuno è un template della libreria: installalo, collega le sue app e parte.",
+        "painsLabel": "Perché fa male",
+        "proofLabel": "Perché funziona",
+        "proofTitle": "Quello che ha un coworker e una finestra di chat no.",
+        "faqLabel": "FAQ",
+        "faqTitle": "{industry} su Rerun: le tue domande.",
+        "othersLabel": "Altri settori",
+        "othersTitle": "Non è proprio il tuo mestiere?",
+        "othersLink": "Tutti i settori",
+        "notFoundTitle": "Settore non trovato"
+    },
+    "industries": {
+        "agencies": {
+            "crumb": "Agenzie",
+            "title": "Coworker AI per le agenzie.",
+            "lede": "Il lavoro che si ripete su ogni account (la prospezione, gli audit SEO, il report settimanale al cliente, il sollecito di una fattura non pagata), affidato a coworker che lo svolgono nei tuoi strumenti e ti riferiscono.",
+            "metaTitle": "Agenti AI per agenzie: prospezione, SEO e report ai clienti",
+            "metaDescription": "Le agenzie ripetono lo stesso lavoro su ogni account. Assumi coworker AI per prospezione, audit SEO, post social, report ai clienti e fatture non pagate.",
+            "wallTitle": "Otto coworker che un'agenzia assumerebbe per primi.",
+            "templatesLink": "Template per agenzie",
+            "painsTitle": "Cosa un'agenzia smette di fare a mano.",
+            "pains": {
+                "1": {
+                    "title": "Nuovi clienti tra una consegna e l'altra",
+                    "body": "La prospezione è la prima cosa che salta quando un progetto è in ritardo. Un coworker continua a costruire e scrivere la lista, che la settimana sia calma o no."
+                },
+                "2": {
+                    "title": "Lo stesso report, per dodici clienti",
+                    "body": "Numeri estratti, commentati e inviati, un deck per account. Il lavoro è identico ogni mese e nessuno ha voglia di farlo."
+                },
+                "3": {
+                    "title": "Fatture che nessuno osa sollecitare",
+                    "body": "Il promemoria che doveva partire al giorno 31 parte al giorno 60. Un coworker lo invia al giorno 31, con le tue parole."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Posso tenere ogni cliente separato?",
+                    "answer": "Sì, ed è meglio così. Dai a ogni cliente il suo workspace: i suoi coworker, le sue app collegate, il suo brain. Niente passa da un account all'altro e cambi dal selettore nell'angolo."
+                },
+                "2": {
+                    "question": "Il lavoro suonerà come noi o come un robot?",
+                    "answer": "Il tuo tono di voce, la tua offerta e le tue regole stanno nel brain del workspace e ogni coworker le legge prima di scrivere. In un workspace cliente, è il tono del cliente, non il tuo."
+                },
+                "3": {
+                    "question": "Pago per cliente o per persona?",
+                    "answer": "Né l'uno né l'altro. Il piano copre il workspace e i posti sono gratuiti, così tutto il team, e il cliente se vuoi coinvolgerlo, può leggere cosa hanno fatto i coworker e rispondere quando uno chiede."
+                }
+            }
+        },
+        "freelancers": {
+            "crumb": "Freelance",
+            "title": "Coworker AI per i freelance.",
+            "lede": "Sei la produzione, il reparto vendite e l'amministrazione. Affida gli ultimi due a coworker che lavorano mentre sei su un progetto cliente.",
+            "metaTitle": "Agenti AI per freelance: vendite, posta, fatture e contenuti",
+            "metaDescription": "Sei la produzione, il reparto vendite e l'amministrazione. Assumi coworker AI per prospezione, smistamento della posta, follow-up, fatture e contenuti.",
+            "wallTitle": "Otto coworker che ti ridanno le serate.",
+            "templatesLink": "Template di produttività",
+            "painsTitle": "Cosa una persona da sola continua a lasciar cadere.",
+            "pains": {
+                "1": {
+                    "title": "Le vendite si fermano se sei occupato",
+                    "body": "La pipeline si svuota proprio quando finisce il progetto in corso, perché nessuno ha fatto prospezione nel frattempo. Un coworker la fa mentre lavori."
+                },
+                "2": {
+                    "title": "Fatture mai sollecitate",
+                    "body": "Ricordare a un cliente che ti deve dei soldi è il compito che rimandi sempre a domani. Non costa nulla lasciare che lo invii un coworker, in tempo."
+                },
+                "3": {
+                    "title": "Una casella che leggi cinque volte al giorno",
+                    "body": "Tre messaggi hanno davvero bisogno di te. Un coworker ti dice quali, e prepara le bozze di risposta per gli altri."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Vale la pena per una persona sola?",
+                    "answer": "È il caso per cui è nato: i lavori per cui un freelance assumerebbe qualcuno, se assumere avesse senso: mezza giornata di prospezione, un'ora di fatturazione, la posta. Un solo piano li copre tutti."
+                },
+                "2": {
+                    "question": "Funziona a laptop chiuso?",
+                    "answer": "Sì. I tuoi coworker girano su una macchina nel cloud. L'esecuzione del lunedì mattina parte che tu sia alla scrivania, da un cliente o via."
+                },
+                "3": {
+                    "question": "Può inviare cose a mio nome senza chiedere?",
+                    "answer": "Solo fin dove glielo permetti. Un coworker non può spendere soldi senza un'approvazione e sei tu a decidere, nelle sue istruzioni, se invia da solo o ti passa una bozza."
+                }
+            }
+        },
+        "ecommerce": {
+            "crumb": "E-commerce",
+            "title": "Coworker AI per l'e-commerce.",
+            "lede": "Cosa ha fatto il tuo negozio questa settimana, cosa sta per finire, quali carrelli sono recuperabili e cosa hanno appena cambiato i tuoi concorrenti: letto ogni giorno, trasformato in azioni e riassunto in un solo messaggio.",
+            "metaTitle": "Agenti AI per e-commerce: ordini, scorte, carrelli",
+            "metaDescription": "Coworker AI che leggono il tuo negozio ogni settimana, segnalano le scorte basse, recuperano i carrelli abbandonati e controllano i prezzi dei concorrenti.",
+            "wallTitle": "Otto coworker per un negozio che non chiude mai.",
+            "templatesLink": "Template per l'e-commerce",
+            "painsTitle": "Cosa un titolare scopre troppo tardi.",
+            "pains": {
+                "1": {
+                    "title": "Il bestseller finito venerdì",
+                    "body": "Nessuno ha guardato le scorte finché gli ordini non si sono fermati. Un coworker guarda ogni giorno e ti avvisa con una settimana di anticipo."
+                },
+                "2": {
+                    "title": "Il prezzo di un concorrente che scopri da un cliente",
+                    "body": "La loro promozione è partita lunedì e tu l'hai saputo giovedì, in una recensione. Un coworker legge le loro pagine al posto tuo."
+                },
+                "3": {
+                    "title": "Carrelli abbandonati e mai seguiti",
+                    "body": "La sequenza che volevi creare è ancora una nota. Un coworker segmenta in base a ciò che hanno davvero comprato e scrive il follow-up."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Si collega a Shopify e al resto dei miei strumenti?",
+                    "answer": "Shopify, Stripe, la tua piattaforma email, i tuoi account pubblicitari, i tuoi fogli e oltre 3.000 altri strumenti. Anche un back office senza API è raggiungibile: il coworker lo apre sul suo schermo e ci naviga."
+                },
+                "2": {
+                    "question": "Un coworker può cambiare i prezzi o inviare una campagna da solo?",
+                    "answer": "La spesa è bloccata: non può comprare pubblicità né altro senza un sì. Per il resto decidi tu: fagli preparare la bozza della campagna da inviare tu, oppure lascia che invii e ti riferisca."
+                },
+                "3": {
+                    "question": "Quanto ci mette a conoscere il mio catalogo?",
+                    "answer": "Lo legge alla prima esecuzione e tiene ciò che conta nel brain del workspace: la tua gamma, i tuoi margini, il tuo tono. Ogni coworker che assumi dopo parte dalle stesse pagine."
+                }
+            }
+        },
+        "real-estate": {
+            "crumb": "Immobiliare",
+            "title": "Coworker AI per l'immobiliare.",
+            "lede": "Proprietari propensi a vendere, richieste risposte in pochi minuti, annunci scritti mentre la visita è fresca, affitti che si sollecitano da soli. Il lavoro che riempie la settimana di un agente, svolto dai coworker.",
+            "metaTitle": "Agenti AI per l'immobiliare: venditori, lead, annunci",
+            "metaDescription": "Coworker AI che trovano i proprietari propensi a vendere, qualificano ogni richiesta, scrivono l'annuncio e stimano il prezzo su comparabili reali.",
+            "wallTitle": "Otto coworker per un'agenzia che non perde mai un lead.",
+            "templatesLink": "Template immobiliari",
+            "painsTitle": "Dove un'agenzia perde il mandato.",
+            "pains": {
+                "1": {
+                    "title": "La richiesta risposta con tre ore di ritardo",
+                    "body": "Il primo agente che risponde ottiene la visita. Un coworker risponde in pochi minuti, fa le domande di qualificazione e fissa l'appuntamento."
+                },
+                "2": {
+                    "title": "Un prezzo difeso a memoria",
+                    "body": "Il proprietario vuole una cifra e un motivo. Un coworker costruisce il confronto da ciò che si è venduto davvero nei dintorni, prima dell'appuntamento."
+                },
+                "3": {
+                    "title": "Una pipeline di proprietari mai contattati",
+                    "body": "I segnali sono pubblici: annunci scaduti, successioni, tempi lunghi sul mercato. Un coworker li legge ogni settimana e ordina chi chiamare."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Funziona con il mio CRM?",
+                    "answer": "Se il tuo CRM ha un'API o un server MCP, si collega. Se è un vecchio portale senza nessuno dei due, il coworker lo apre sul suo schermo e lo compila come faresti tu."
+                },
+                "2": {
+                    "question": "Può rispondere ai lead a mio nome?",
+                    "answer": "Sì, e decidi tu fin dove arriva: solo bozza, oppure invia e prenota. In ogni caso la conversazione resta leggibile e tutto ciò di cui non era sicuro arriva a te."
+                },
+                "3": {
+                    "question": "I dati di mercato sono affidabili?",
+                    "answer": "Un coworker cita ciò che ha usato. Costruisce il confronto dagli annunci e dalle transazioni che ha davvero letto, e vedi le fonti accanto al numero invece di una cifra uscita dal nulla."
+                }
+            }
+        },
+        "startups": {
+            "crumb": "Startup",
+            "title": "Coworker AI per le startup.",
+            "lede": "Cinque persone che fanno il lavoro di quindici. Assumi coworker per i compiti che non puoi ancora giustificare con un'assunzione: demo prenotate, pipeline letta, lancio preparato, metriche in casella il lunedì.",
+            "metaTitle": "Agenti AI per startup: pipeline, lanci, metriche e supporto",
+            "metaDescription": "Un team piccolo non può assumere per ogni compito. Coworker AI che prenotano demo, leggono la pipeline, preparano il lancio e riportano le metriche.",
+            "wallTitle": "Otto coworker per i ruoli che non puoi ancora assumere.",
+            "templatesLink": "Template SaaS",
+            "painsTitle": "Quello a cui un piccolo team non arriva.",
+            "pains": {
+                "1": {
+                    "title": "Ruoli che non ha nessuno",
+                    "body": "Outbound, note di rilascio, i numeri della settimana. Tutti concordano che contano e nessuno ha la giornata per farli."
+                },
+                "2": {
+                    "title": "Numeri estratti a mano il lunedì",
+                    "body": "Qualcuno esporta, incolla, commenta, pubblica. Quaranta minuti a settimana che un coworker fa alle 7 del mattino, gratis."
+                },
+                "3": {
+                    "title": "Lanci che slittano sulle piccole cose",
+                    "body": "I messaggi, il changelog, l'email, il post. Un coworker prepara tutto dalla specifica mentre tu costruisci."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Quanto ci vuole prima che un coworker sia utile?",
+                    "answer": "Pochi minuti, se parti da un template: colleghi le sue app, controlli la pianificazione e parte. Crearne uno dalla tua descrizione richiede quanto scrivere il lavoro."
+                },
+                "2": {
+                    "question": "Può usarlo tutto il team?",
+                    "answer": "Sì, e non costa nulla in più: i posti sono gratuiti. Tutti vedono la stessa board, possono dare lavoro a un coworker e rispondere quando ne chiede un sì."
+                },
+                "3": {
+                    "question": "Sostituisce i nostri strumenti di automazione?",
+                    "answer": "Sostituisce quelli che continui a mantenere. A un coworker si dice il lavoro, non lo si disegna come un flusso, quindi un campo nuovo o una colonna rinominata non lo rompe come succede a un grafo di nodi."
+                }
+            }
+        },
+        "saas": {
+            "crumb": "SaaS",
+            "title": "Coworker AI per i team SaaS.",
+            "lede": "I segnali che leggi solo quando qualcosa si rompe (l'uso che cala su un account chiave, la stessa richiesta in cinque ticket, i bug che si accumulano prima dello standup), letti ogni giorno da coworker che te li portano.",
+            "metaTitle": "Agenti AI per SaaS: churn, feedback, rilasci, metriche",
+            "metaDescription": "Coworker AI che individuano gli account a rischio churn, trasformano il feedback in temi, smistano i bug e scrivono le note di rilascio.",
+            "wallTitle": "Otto coworker per il lavoro di prodotto e di ricavi.",
+            "templatesLink": "Template SaaS",
+            "painsTitle": "I segnali che un team SaaS legge troppo tardi.",
+            "pains": {
+                "1": {
+                    "title": "Churn che vedi alla data di rinnovo",
+                    "body": "L'uso è calato otto settimane fa e nessuno ha guardato. Un coworker tiene d'occhio gli account e ti avvisa quando c'è ancora tempo."
+                },
+                "2": {
+                    "title": "Feedback sparso in quattro strumenti",
+                    "body": "Ticket, chiamate, community, recensioni. Un coworker li legge tutti e riporta ciò che torna più spesso, con le citazioni."
+                },
+                "3": {
+                    "title": "Rilasci pubblicati senza le loro note",
+                    "body": "Le modifiche sono nelle PR e i clienti non lo sanno mai. Un coworker scrive le note da ciò che è stato davvero rilasciato."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Da dove legge i nostri dati di utilizzo e di fatturazione?",
+                    "answer": "Dagli strumenti che già usi: Stripe, il tuo database o data warehouse, le analytics di prodotto, il tuo help desk. Li colleghi una volta e ogni coworker del workspace può leggerli."
+                },
+                "2": {
+                    "question": "Può scrivere nel nostro issue tracker?",
+                    "answer": "Sì. Smistare un bug significa eliminare i duplicati, aggiungere il contesto e registrarlo dove il tuo team guarda davvero: Linear, Jira, GitHub, Notion."
+                },
+                "3": {
+                    "question": "I nostri dati addestrano un modello?",
+                    "answer": "No. Il tuo workspace gira su una macchina sua e ciò che i tuoi coworker leggono resta lì. Puoi anche collegare il piano Claude o ChatGPT che già paghi e mantenere il rapporto che hai con il modello."
+                }
+            }
+        },
+        "legal": {
+            "crumb": "Legale e compliance",
+            "title": "Coworker AI per legale e compliance.",
+            "lede": "La lettura per cui nessuno ha tempo: contratti controllati rispetto alle tue regole, obblighi e date di preavviso estratti, cambiamenti normativi spiegati, prove per gli audit raccolte. Sempre per l'approvazione di una persona.",
+            "metaTitle": "Agenti AI per legale e compliance: contratti e audit",
+            "metaDescription": "Coworker AI che rivedono i contratti rispetto alle tue regole, estraggono obblighi e date di rinnovo e raccolgono le prove per gli audit.",
+            "wallTitle": "Otto coworker per le pratiche che nessuno legge in tempo.",
+            "templatesLink": "Template legale e compliance",
+            "painsTitle": "Dove sta davvero il rischio.",
+            "pains": {
+                "1": {
+                    "title": "Un preavviso mancato per una settimana",
+                    "body": "La clausola era a pagina nove e la data non era nel calendario di nessuno. Un coworker estrae ogni data di rinnovo e ti avvisa prima della finestra."
+                },
+                "2": {
+                    "title": "Contratti firmati senza una seconda lettura",
+                    "body": "Il team commerciale ne aveva bisogno ieri. Un coworker lo legge rispetto alle tue regole e segnala solo ciò che merita il tuo tempo."
+                },
+                "3": {
+                    "title": "Un audit passato a cercare documenti",
+                    "body": "Le prove esistono, in sei drive e una casella di posta. Un coworker le trova, le nomina e le archivia per ogni requisito."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Un coworker dà consulenza legale?",
+                    "answer": "No. Legge, estrae e segnala, e ogni risultato è scritto perché lo riveda una persona qualificata. Ti dice in quale punto del documento nasce ogni elemento, così lo verifichi in pochi secondi."
+                },
+                "2": {
+                    "question": "Dove stanno i documenti?",
+                    "answer": "Nei tuoi drive e strumenti, che il coworker legge con l'accesso che gli dai. Lavora sulla macchina del tuo workspace e i file restano dentro il tuo workspace."
+                },
+                "3": {
+                    "question": "Possiamo codificare i nostri standard sulle clausole?",
+                    "answer": "Sì. Le tue posizioni, i tuoi limiti invalicabili e le formulazioni di ripiego stanno nel brain del workspace e il coworker rivede rispetto a quelli, non a una checklist generica."
+                }
+            }
+        },
+        "recruiting": {
+            "crumb": "Recruiting e HR",
+            "title": "Coworker AI per recruiting e HR.",
+            "lede": "Ogni candidatura letta allo stesso modo rispetto al ruolo, colloqui preparati dal CV, debrief trasformati in una decisione e nessun candidato senza risposta.",
+            "metaTitle": "Agenti AI per il recruiting: screening, colloqui, follow-up",
+            "metaDescription": "Coworker AI che valutano ogni candidatura rispetto al ruolo, riassumono i CV con le prove, preparano i colloqui e aggiornano i candidati.",
+            "wallTitle": "Otto coworker per una selezione che mantiene le promesse.",
+            "templatesLink": "Template di recruiting",
+            "painsTitle": "Dove una selezione va in silenzio.",
+            "pains": {
+                "1": {
+                    "title": "Duecento candidature, un pomeriggio",
+                    "body": "Le ultime cinquanta ricevono trenta secondi ciascuna. Un coworker le legge tutte con gli stessi criteri e mostra le sue prove."
+                },
+                "2": {
+                    "title": "Candidati che non ricevono mai risposta",
+                    "body": "Non per maleducazione, per volume. Un coworker tiene aggiornato ogni candidato a ogni fase, con le tue parole."
+                },
+                "3": {
+                    "title": "Debrief che non diventano mai una decisione",
+                    "body": "Quattro serie di appunti in quattro formati. Un coworker li trasforma in prove, domande aperte e un confronto rispetto al ruolo."
+                }
+            },
+            "faq": {
+                "1": {
+                    "question": "Un coworker decide chi viene assunto?",
+                    "answer": "No. Legge rispetto ai criteri che hai scritto e mostra le prove dietro ogni punto, compreso ciò che non ha potuto verificare. La shortlist è una lettura e la decisione resta al tuo team."
+                },
+                "2": {
+                    "question": "Come gestisce i dati dei candidati?",
+                    "answer": "Legge le candidature negli strumenti che colleghi e lavora su una macchina che appartiene al tuo workspace. Niente viene copiato in un pool condiviso."
+                },
+                "3": {
+                    "question": "Può scrivere nel nostro ATS?",
+                    "answer": "Se il tuo ATS ha un'API o un server MCP, sì. Se non li ha, il coworker lo apre sul suo schermo e lo compila come farebbe una persona."
+                }
+            }
+        }
+    }
+}

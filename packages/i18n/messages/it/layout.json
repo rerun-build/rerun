@@ -1,0 +1,407 @@
+{
+    "loading": "Caricamento...",
+    "signIn": "Accedi",
+    "help": {
+        "label": "Aiuto",
+        "contactSupport": "Contatta l'assistenza"
+    },
+    "menu": {
+        "whatsNew": "Novità",
+        "gettingStarted": "Per iniziare",
+        "docs": "Documentazione",
+        "community": "Community",
+        "shortcuts": "Scorciatoie",
+        "installApp": "Installa l'app",
+        "desktopApp": "Scarica l'app desktop",
+        "hireExpert": "Assumi un esperto",
+        "mobileApp": "Scarica l'app mobile",
+        "academy": "{brand} Academy"
+    },
+    "power": {
+        "menuItem": "Riavvia la macchina",
+        "cancel": "Annulla",
+        "failed": "Qualcosa è andato storto",
+        "restart": {
+            "title": "Riavviare la macchina?",
+            "description": "Tutti i coworker di questo workspace saranno irraggiungibili per qualche minuto.",
+            "confirmLabel": "Riavvia",
+            "pending": "Riavvio della macchina…",
+            "success": "Riavvio avviato, la macchina sarà di nuovo attiva tra pochi minuti."
+        }
+    },
+    "providerStatus": {
+        "headline": {
+            "one": "{providers} ha dei problemi.",
+            "many": "{providers} hanno dei problemi."
+        },
+        "headlineLong": {
+            "one": "{providers} ha dei problemi. I tuoi coworker potrebbero essere più lenti o fallire.",
+            "many": "{providers} hanno dei problemi. I tuoi coworker potrebbero essere più lenti o fallire."
+        },
+        "viewStatus": "Vedi lo stato",
+        "dismiss": "Chiudi lo stato dei provider"
+    },
+    "sidePanel": {
+        "close": "Chiudi il pannello",
+        "resize": "Ridimensiona il pannello"
+    },
+    "paused": {
+        "paymentFailed": "Pagamento non riuscito, workspace in pausa.",
+        "savedUntil": "I tuoi coworker e i loro dati sono al sicuro fino al {date}.",
+        "updatePayment": "Aggiorna il pagamento"
+    },
+    "restoring": {
+        "waitingPaid": "Pagamento ricevuto, sei il primo in coda.",
+        "waitingHint": "Torna attivo da solo in pochi minuti.",
+        "failed": "Il ripristino richiede un controllo da parte nostra.",
+        "failedPaid": "Pagamento ricevuto. Siamo stati avvisati e stiamo rimettendo in piedi il tuo workspace a mano.",
+        "steps": {
+            "machine": "Macchina assegnata",
+            "machineActive": "Assegnazione di una macchina",
+            "data": "Ripristino dei tuoi dati",
+            "agents": "Risveglio dei tuoi coworker"
+        }
+    },
+    "workspaceMenu": {
+        "defaultName": "Workspace",
+        "rename": "Rinomina il workspace",
+        "summary": {
+            "seats": "{count, plural, one {# posto} other {# posti}}",
+            "unlimitedSeats": "posti illimitati",
+            "limits": "{agents} coworker · {seats}",
+            "trial": "Prova · {limits}",
+            "lifetime": "Lifetime · {limits}",
+            "limitsUnlimited": "coworker illimitati · {seats}"
+        },
+        "adminOnly": {
+            "apiKeys": "Solo un admin può gestire le chiavi API",
+            "settings": "Solo un admin può modificare le impostazioni del workspace",
+            "servers": "Solo un admin può gestire i server",
+            "billing": "Solo un admin può gestire la fatturazione",
+            "auditLog": "Solo un admin può leggere il registro di controllo"
+        },
+        "needsPlan": "Disponibile quando inizia la tua prova gratuita",
+        "apiKeys": "Chiavi API e MCP",
+        "webhooks": "Webhook",
+        "settings": "Impostazioni",
+        "members": "Membri",
+        "brain": "Brain",
+        "brainProposals": "{count, plural, one {# proposta da rivedere} other {# proposte da rivedere}}",
+        "aiProviders": "Provider AI",
+        "vault": "Vault",
+        "vaultSignedOut": "Un'app del Vault è disconnessa",
+        "computers": "Computer",
+        "servers": "Server",
+        "inviteFriends": "Invita amici",
+        "freeMonth": "Mese gratis",
+        "newWorkspace": "Nuovo workspace",
+        "admin": "Admin",
+        "adminPanel": "Pannello admin",
+        "account": "Account",
+        "signOut": "Esci"
+    },
+    "update": {
+        "reload": "Ricarica",
+        "available": {
+            "title": "Nuova versione disponibile",
+            "description": "Ricarica per avere l'ultima versione di {brand}."
+        },
+        "required": {
+            "title": "{brand} è stato aggiornato",
+            "description": "È online una nuova versione. Ricarica per continuare."
+        }
+    },
+    "controlCenter": {
+        "title": "Centro di controllo",
+        "description": "{named, select, yes {Vai a un coworker, a un'impostazione o a una conversazione, oppure chiedi a {name}.} other {Vai a un coworker, a un'impostazione o a una conversazione, oppure chiedi al tuo Chief of Staff.}}",
+        "descriptionWithoutAssistant": "Vai a un coworker, a un'impostazione o a una conversazione.",
+        "back": "Indietro",
+        "askRerun": "{named, select, yes {Chiedi a {name}} other {Chiedi al tuo Chief of Staff}}",
+        "quotedQuery": "“{query}”",
+        "unnamedBox": "Box senza titolo",
+        "pro": "Pro",
+        "boxAgents": "{count, plural, one {# coworker} other {# coworker}}",
+        "status": {
+            "off": "Spento",
+            "waiting_human": "Tocca a te",
+            "working": "Al lavoro",
+            "error": "Errore",
+            "offline": "Offline"
+        },
+        "headings": {
+            "actions": "Azioni",
+            "settings": "Impostazioni",
+            "agents": "Coworker",
+            "needsYou": "Tocca a te",
+            "recent": "Recenti",
+            "boxes": "Boxes",
+            "conversations": "Conversazioni",
+            "recentConversations": "Conversazioni recenti",
+            "assistant": "{named, select, yes {{name}} other {Chief of Staff}}",
+            "open": "Apri",
+            "moveTo": "Sposta in",
+            "bestMatches": "Risultati migliori"
+        },
+        "agent": {
+            "desktop": "Desktop",
+            "desktopDetail": "Prendi il controllo dello schermo di questo coworker",
+            "move": "Sposta in un altro Box",
+            "notifications": "Notifiche",
+            "notificationsDetail": "Quando questo coworker ti contatta"
+        },
+        "placeholder": {
+            "rootAssistant": "{named, select, yes {Cerca o chiedi a {name}…} other {Cerca o chiedi al tuo Chief of Staff…}}",
+            "root": "Cerca in tutto il workspace…",
+            "agent": "Cerca in {name}…",
+            "agentUnknown": "Cerca in questo coworker…",
+            "box": "Cerca coworker in questo Box…",
+            "move": "Scegli un Box…"
+        },
+        "empty": {
+            "box": "Ancora nessun coworker in questo Box.",
+            "noMatch": "Nessun risultato.",
+            "nothingMentions": "Nel workspace non c'è nulla che citi “{query}”."
+        },
+        "notice": {
+            "unavailable": "Non è stato possibile cercare in Soul, skill, file, Brain e tabelle.",
+            "partial": "La ricerca si è fermata prima, potrebbero mancare dei risultati."
+        },
+        "hints": {
+            "open": "Apri",
+            "more": "Altro",
+            "searchPage": "<keys></keys> di nuovo per cercare nella pagina",
+            "nextSource": "Fonte successiva"
+        },
+        "commands": {
+            "new_agent": "Nuovo coworker",
+            "browse_templates": "Sfoglia i template",
+            "new_box": "Nuovo Box",
+            "ask_assistant": "{named, select, yes {Chiedi a {name}} other {Chiedi al tuo Chief of Staff}}",
+            "contact_support": "Contatta l'assistenza",
+            "recenter_board": "Ricentra la board",
+            "toggle_theme_light": "Passa al tema chiaro",
+            "toggle_theme_dark": "Passa al tema scuro",
+            "workspace": "Impostazioni del workspace",
+            "members": "Membri",
+            "billing": "Fatturazione",
+            "ai_providers": "Provider AI",
+            "api_keys": "Chiavi API e MCP",
+            "webhooks": "Webhook",
+            "company_brain": "Company Brain",
+            "shared_files": "File condivisi",
+            "account": "Account",
+            "notifications": "Notifiche",
+            "shortcuts": "Scorciatoie da tastiera",
+            "whats_new": "Novità"
+        },
+        "sources": {
+            "all": "Tutto",
+            "coworker": "Coworker",
+            "skill": "Skill",
+            "file": "File",
+            "brain": "Brain",
+            "table": "Tabelle",
+            "conversation": "Conversazioni"
+        },
+        "hit": {
+            "sourceWhere": "{source} · {where}",
+            "shared": "Condiviso",
+            "soul": "{box} · Soul",
+            "skill": "{owner} · SKILL.md",
+            "brainSkill": "Brain · SKILL.md",
+            "file": "{owner}{hasFolder, select, yes { · {folder}} other {}}{hasLine, select, yes { · riga {line}} other {}}",
+            "table": "{hasOwner, select, yes {{owner} · } other {}}{table}{hasRow, select, yes { · riga {row}} other {}}",
+            "conversation": "{agent} · {when}"
+        }
+    },
+    "boxNameSuggestions": "Oppure scegli un nome",
+    "dashboard": {
+        "metaTitle": "Dashboard",
+        "metaDescription": "I tuoi Boxes e coworker su {brand}."
+    },
+    "site": {
+        "title": "{brand} | Fai svolgere le tue attività all'AI, anche mentre dormi",
+        "description": "Scegli un agente AI pronto all'uso dalla libreria o creane uno tuo, collega i tuoi strumenti e lavora 24 ore su 24 sulla tua macchina privata nel cloud. Prova gratuita di {trialDays} giorni."
+    },
+    "machineDisk": {
+        "warn": {
+            "title": "Il disco della tua macchina è pieno al {percent}",
+            "canAdd": "{used} GB usati su {total}. Aggiungi spazio prima che si riempia: il disco cresce subito, nulla si riavvia.",
+            "cannotAdd": "{used} GB usati su {total}. Elimina i file che i tuoi coworker non usano più prima che si riempia."
+        },
+        "full": {
+            "title": "Il disco della tua macchina è quasi pieno",
+            "canAdd": "{used} GB usati su {total}. Quando sarà pieno, i tuoi coworker non potranno più salvare il loro lavoro. Aggiungi spazio: il disco cresce subito, nulla si riavvia.",
+            "cannotAdd": "{used} GB usati su {total}. Quando sarà pieno, i tuoi coworker non potranno più salvare il loro lavoro. Elimina i file che non servono più."
+        },
+        "addStorage": "Aggiungi {gb} GB · {price}/mese",
+        "dismiss": "Chiudi l'avviso sul disco",
+        "seeWhat": "Vedi cosa lo riempie",
+        "cleaned": "La macchina ha già liberato da sola {size} GB di cache."
+    },
+    "machineHealth": {
+        "saturated": {
+            "title": "La tua macchina è satura",
+            "description": "È troppo occupata per rispondere: ci gira troppa roba insieme. Si rimette in pari da sola appena il carico cala; chi scrive resta in testa alla coda."
+        },
+        "memory": {
+            "title": "La memoria della tua macchina è piena",
+            "description": "I comandi si fermano quando finiscono i {limit} GB condivisi dai coworker. Chiudi i browser che non servono più, o dai loro passi più piccoli.",
+            "top": "{name} ne occupa di più: {size} GB."
+        },
+        "cpu": {
+            "title": "La tua macchina lavora a pieno regime",
+            "description": "Tutti i processori sono occupati: i coworker vanno più piano, e chi scrive ha la priorità sulle routine."
+        },
+        "upgrade": "Macchina più grande",
+        "noUpgrade": "Chiedi a un admin del workspace una macchina più grande."
+    },
+    "machineRecap": {
+        "summary": "<strong>Macchina piena {duration}</strong><extra> nelle ultime 24 h{count, plural, =0 {} one { · # attività fallita} other { · # attività fallite}}</extra>",
+        "action": "Passa a {size}",
+        "dismiss": "Chiudi"
+    },
+    "mobileApp": {
+        "title": "Scarica l'app mobile",
+        "description": "I tuoi coworker, sul telefono",
+        "scan": "Inquadra con la fotocamera del telefono",
+        "qrLabel": "Codice QR per scaricare l'app mobile",
+        "appStore": "App Store",
+        "playStore": "Google Play"
+    },
+    "academy": {
+        "title": "{brand} Academy",
+        "description": "Brevi video per ottenere di più dai tuoi coworker.",
+        "openOnSite": "Apri l'Academy",
+        "play": "Riproduci {title}",
+        "meta": "{topic} · {duration}",
+        "next": "Prossimo",
+        "readGuide": "Leggi la guida",
+        "empty": "Ancora nessun video.",
+        "loadFailed": "Non è stato possibile caricare l'Academy."
+    },
+    "settings": {
+        "title": "Impostazioni",
+        "description": "Il tuo workspace e il tuo account, in un solo posto.",
+        "scopes": {
+            "workspace": "Workspace",
+            "account": "Il mio account"
+        },
+        "entries": {
+            "general": {
+                "label": "Generali",
+                "description": "Nome, logo, lingua e fuso orario."
+            },
+            "members": {
+                "label": "Membri",
+                "description": "Chi fa parte del workspace e con quale ruolo."
+            },
+            "billing": {
+                "label": "Fatturazione",
+                "description": "Piano, credito e fatture."
+            },
+            "usage": {
+                "label": "Utilizzo",
+                "description": "Quanto hanno speso i coworker, giorno per giorno."
+            },
+            "storage": {
+                "label": "Archiviazione",
+                "description": "Cosa occupa il disco della macchina."
+            },
+            "developers": {
+                "label": "API e MCP",
+                "description": "Chiavi API, MCP e webhook."
+            },
+            "apiKeys": {
+                "label": "Chiavi API",
+                "title": "Chiavi API e MCP",
+                "description": "Chiavi e server MCP per i tuoi strumenti."
+            },
+            "webhooks": {
+                "label": "Webhook",
+                "title": "Webhook",
+                "description": "Eventi inviati ai tuoi endpoint."
+            },
+            "auditLog": {
+                "label": "Registro di controllo",
+                "description": "Chi ha cambiato cosa, e quando."
+            },
+            "profile": {
+                "label": "Profilo",
+                "description": "La tua foto, il tuo nome e come accedi."
+            },
+            "security": {
+                "label": "Sicurezza",
+                "description": "Verifica in due passaggi, passkey e sessioni."
+            },
+            "emails": {
+                "label": "Email",
+                "description": "Scegli quali email dell'account ricevere."
+            },
+            "notifications": {
+                "label": "Notifiche",
+                "description": "Cosa ti raggiunge, e dove."
+            },
+            "coworkerNotifications": {
+                "label": "Coworker",
+                "title": "Notifiche dei coworker",
+                "description": "Cosa vale la pena di interromperti. Salvato man mano."
+            },
+            "alerts": {
+                "label": "Avvisi",
+                "title": "Avvisi sulle esecuzioni",
+                "description": "Scopri quando le esecuzioni falliscono o le approvazioni si accumulano."
+            },
+            "preferences": {
+                "label": "Preferenze",
+                "description": "Lingua, tema e dimensione del testo."
+            }
+        },
+        "signOut": "Esci",
+        "dangerZone": "Zona pericolosa",
+        "sections": {
+            "signIn": "Accesso",
+            "display": "Aspetto",
+            "desktop": "App desktop"
+        }
+    },
+    "machineState": {
+        "backup": {
+            "title": "Backup notturno in corso",
+            "description": "I tuoi coworker dormono mentre i dati vengono salvati."
+        },
+        "updating": {
+            "title": "Aggiornamento della tua macchina",
+            "description": "I tuoi coworker ricevono l'ultimo engine."
+        },
+        "restarting": {
+            "title": "Riavvio della tua macchina",
+            "description": "I tuoi coworker si svegliano tra un attimo."
+        },
+        "archived": {
+            "title": "La tua macchina è archiviata",
+            "description": "I tuoi coworker e i loro dati sono al sicuro. Riattivala per svegliarli."
+        },
+        "restoring": {
+            "title": "Riattivazione della tua macchina",
+            "description": "I tuoi dati tornano, poi i tuoi coworker si svegliano."
+        },
+        "back": {
+            "title": "La tua macchina è tornata",
+            "description": "I tuoi coworker sono di nuovo svegli."
+        },
+        "eta": "Di nuovo attiva tra circa {minutes, plural, one {# minuto} other {# minuti}}",
+        "etaSoon": "Di nuovo attiva tra un attimo",
+        "etaUnknown": "Di nuovo attiva tra pochi minuti",
+        "reactivate": "Riattiva",
+        "tile": {
+            "backup": "Dorme durante il backup",
+            "updating": "Dorme durante l'aggiornamento",
+            "restarting": "Si sveglia dopo il riavvio",
+            "archived": "Archiviato con la macchina",
+            "restoring": "Si sta svegliando"
+        },
+        "modelWaiting": "In attesa della macchina",
+        "composer": "Potrai inviare il messaggio quando la macchina sarà di nuovo attiva."
+    }
+}

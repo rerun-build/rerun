@@ -1,0 +1,490 @@
+{
+    "metadata": {
+        "layout": {
+            "title": "Esperti",
+            "description": "Scopri professionisti e studi affidabili che progettano, lanciano e gestiscono i tuoi agenti AI su Rerun."
+        },
+        "directory": {
+            "title": "Assumi i migliori esperti AI",
+            "description": "Lavora con professionisti, freelance e studi selezionati che progettano e gestiscono agenti AI concreti. Sfoglia gli esperti Rerun per competenza e luogo."
+        },
+        "program": {
+            "title": "Diventa un esperto Rerun",
+            "description": "Entra nel programma esperti di Rerun: comparirai nella directory, riceverai clienti e guadagnerai il 20% ricorrente su ogni piano che porti."
+        }
+    },
+    "jsonLd": {
+        "home": "Home",
+        "experts": "Esperti"
+    },
+    "directory": {
+        "eyebrow": "{count, plural, one {# esperto selezionato} other {# esperti selezionati}}",
+        "title": "Trova il tuo esperto AI",
+        "description": "Professionisti e studi selezionati che configurano i tuoi sistemi più complessi, con coworker collegati a ogni strumento e processo della tua azienda.",
+        "joinAside": "Unisciti agli esperti già presenti su Rerun",
+        "becomeExpert": "Diventa un esperto",
+        "featured": {
+            "label": "In evidenza",
+            "title": "Gli esperti da chiamare per primi.",
+            "carousel": "esperti in evidenza"
+        },
+        "grid": {
+            "allLabel": "Tutti gli esperti",
+            "resultsLabel": "Risultati",
+            "title": "{count, plural, one {# professionista selezionato.} other {# professionisti e studi selezionati.}}",
+            "clear": "Cancella filtri",
+            "empty": "Nessun esperto corrisponde a questi filtri."
+        }
+    },
+    "filters": {
+        "facets": {
+            "type": {
+                "label": "Tipo",
+                "search": "Cerca tipi"
+            },
+            "availability": {
+                "label": "Disponibilità",
+                "search": "Cerca disponibilità"
+            },
+            "budget": {
+                "label": "Budget",
+                "search": "Cerca budget"
+            },
+            "skill": {
+                "label": "Skill",
+                "search": "Cerca competenze"
+            },
+            "language": {
+                "label": "Lingua",
+                "search": "Cerca lingue"
+            }
+        },
+        "types": {
+            "studio": "Studio",
+            "freelancer": "Freelance",
+            "expert": "Esperto"
+        },
+        "availabilities": {
+            "available": "Disponibile",
+            "soon": "Presto disponibile",
+            "unavailable": "Non disponibile"
+        },
+        "segment": "{label}: {value}",
+        "any": "qualsiasi",
+        "clear": "Cancella",
+        "noResults": "Nessun risultato",
+        "skills": {
+            "agent-design": "Progettazione di agenti",
+            "workflow-automation": "Automazione dei workflow",
+            "rag-knowledge-bases": "RAG e basi di conoscenza",
+            "integrations-apis": "Integrazioni e API",
+            "mcp-servers": "Server MCP",
+            "prompt-engineering": "Prompt engineering",
+            "data-pipelines": "Pipeline di dati",
+            "chatbots-support": "Chatbot e assistenza",
+            "voice-agents": "Agenti vocali",
+            "lead-gen-outreach": "Lead generation e outreach",
+            "crm-automation": "Automazione CRM",
+            "web-scraping": "Web scraping",
+            "e-commerce-automation": "Automazione e-commerce",
+            "analytics-reporting": "Analytics e report",
+            "fine-tuning": "Fine-tuning",
+            "no-code-automation": "Automazione no-code"
+        }
+    },
+    "card": {
+        "hire": "Contatta"
+    },
+    "hire": {
+        "title": "Lavora con {name}",
+        "description": "Raccontagli il tuo progetto. Ti risponde direttamente via email.",
+        "fields": {
+            "name": "Il tuo nome",
+            "namePlaceholder": "Ada Lovelace",
+            "email": "Email",
+            "emailPlaceholder": "tu@azienda.com",
+            "website": "Sito web dell'azienda",
+            "message": "Messaggio",
+            "messagePlaceholder": "Cosa stai costruendo e di cosa hai bisogno?"
+        },
+        "submit": "Invia richiesta",
+        "sending": "Invio in corso...",
+        "sent": {
+            "title": "Richiesta inviata",
+            "description": "{name} ti risponderà via email, di solito entro 24 ore.",
+            "close": "Chiudi"
+        },
+        "validation": {
+            "nameRequired": "Il nome è obbligatorio",
+            "emailRequired": "L'email è obbligatoria",
+            "emailInvalid": "Email non valida",
+            "urlProtocol": "Deve iniziare con http:// o https://",
+            "messageTooShort": "Racconta all'esperto qualcosa in più sul tuo progetto",
+            "messageTooLong": "Il messaggio è troppo lungo"
+        },
+        "errors": {
+            "unavailable": "Questo esperto non è più disponibile.",
+            "invalid": "Controlla il modulo e riprova.",
+            "failed": "Qualcosa è andato storto. Riprova."
+        }
+    },
+    "program": {
+        "hero": {
+            "eyebrow": "Programma esperti",
+            "title": "Entra nel programma esperti di <mark></mark>Rerun",
+            "promises": {
+                "listed": "Comparirai nella directory degli esperti e riceverai clienti",
+                "revenue": "Guadagna il 20% ricorrente su ogni piano cliente che porti"
+            },
+            "findExpert": "Trova un esperto",
+            "joined": "Unisciti agli esperti già presenti su Rerun"
+        },
+        "showcase": {
+            "label": "La directory",
+            "title": "Fai parte dei migliori.",
+            "lede": "Le persone già presenti su Rerun e il profilo che i clienti vedono prima di contattarti.",
+            "carousel": "esperti Rerun",
+            "browseAll": "Sfoglia tutti gli esperti"
+        },
+        "cta": {
+            "label": "Programma esperti",
+            "title": "Diventa un esperto Rerun",
+            "subtitle": "Candidati una volta sola. Valutiamo ogni candidatura a mano e un profilo adatto va online nella directory degli esperti."
+        },
+        "valueProps": {
+            "badge": "Perché Rerun",
+            "title": "Perché freelance e studi costruiscono su Rerun.",
+            "subtitle": "Tu consegni il coworker, il cliente lo fa girare. Nessuna infrastruttura da noleggiare, nessun documento di passaggio che nessuno legge.",
+            "cells": {
+                "ship": {
+                    "title": "Online in giorni, non in mesi",
+                    "desc": "Parti da coworker pronti all'uso e da oltre {connectorCount} app, un clic ciascuna. Niente da configurare prima della tua prima demo."
+                },
+                "harness": {
+                    "title": "Costruisci l'harness, non solo il prompt",
+                    "desc": "Scegli esattamente cosa può fare il coworker: file, shell, web, memoria, un database proprio, skill. Ogni capacità è un interruttore."
+                },
+                "board": {
+                    "title": "Consegna una board dal vivo, non un log di chat",
+                    "desc": "Esecuzioni, costi, tasso di successo e ciò che richiede una persona, in tempo reale sulla board. Il tuo cliente vede il lavoro in corso senza chiederti aggiornamenti."
+                },
+                "handoff": {
+                    "title": "Passa la mano senza accompagnare per mano",
+                    "desc": "Prima di qualsiasi azione sensibile, il coworker si ferma e chiede al tuo cliente. Approva dall'app o da Slack, così non sei tu a restare sempre nel giro."
+                },
+                "running": {
+                    "title": "Continua a funzionare anche dopo di te",
+                    "desc": "I coworker lavorano 24/7 sulla macchina del cliente, a orari prefissati o su un trigger. Niente sorveglianza, niente chiamate d'emergenza alle 2 di notte."
+                },
+                "improving": {
+                    "title": "Il coworker che hai consegnato continua a migliorare",
+                    "desc": "Annota ciò che impara sul cliente, così il lavoro che hai consegnato diventa più preciso da solo invece di invecchiare male."
+                }
+            }
+        },
+        "benefits": {
+            "badge": "Cosa ottieni",
+            "title": "Cresci più in fretta come esperto Rerun.",
+            "subtitle": "Una candidatura, due modi di essere pagato per il lavoro che già fai.",
+            "items": {
+                "listed": {
+                    "title": "Comparirai nella directory degli esperti",
+                    "desc": "Un profilo pubblico che i clienti sfogliano, filtrano per competenza e budget e contattano con un clic. Ogni richiesta arriva dritta nella tua casella."
+                },
+                "revenue": {
+                    "title": "Guadagna il 20% su ogni cliente che porti",
+                    "desc": "Quando un cliente che hai portato si abbona, guadagni il 20% del suo piano Rerun, ogni mese, finché resta."
+                }
+            }
+        },
+        "perks": {
+            "badge": "Vantaggi per gli esperti",
+            "title": "Cosa ottiene ogni esperto Rerun.",
+            "subtitle": "Un solo livello, nessun punto da accumulare. Ecco cosa cambia il giorno in cui la tua candidatura viene accettata.",
+            "regular": {
+                "title": "Account standard",
+                "subtitle": "Qualsiasi utente Rerun"
+            },
+            "expert": {
+                "title": "Esperto Rerun",
+                "subtitle": "Accettato nel programma"
+            },
+            "rows": {
+                "directory": {
+                    "label": "Presenza nella directory",
+                    "regular": "Non sei in elenco, i clienti non ti trovano",
+                    "expert": "Un profilo pubblico, indicizzato e filtrabile dai clienti"
+                },
+                "matching": {
+                    "label": "Abbinamento clienti",
+                    "regular": "Cerchi i tuoi contatti da solo",
+                    "expert": "Richieste in arrivo indirizzate a te per competenza e budget"
+                },
+                "revenue": {
+                    "label": "Quota sui ricavi",
+                    "regular": "Nessuna",
+                    "expert": "20% ricorrente sui piani dei clienti che porti"
+                },
+                "community": {
+                    "label": "Community",
+                    "regular": "Documentazione e assistenza condivisa",
+                    "expert": "Un canale privato e una linea diretta con il team"
+                },
+                "earlyAccess": {
+                    "label": "Accesso anticipato",
+                    "regular": "Le novità quando escono per tutti",
+                    "expert": "Nuove funzioni e modelli prima del rilascio pubblico"
+                },
+                "coMarketing": {
+                    "label": "Co-marketing",
+                    "regular": "Nessuno",
+                    "expert": "Profili in evidenza, casi di studio e supporto al lancio"
+                }
+            }
+        },
+        "apply": {
+            "button": "Candidati come esperto",
+            "sent": {
+                "title": "Candidatura ricevuta",
+                "description": "Valutiamo ogni candidatura a mano. Se è adatta, il tuo profilo va online nella directory degli esperti.",
+                "close": "Chiudi"
+            },
+            "title": "Candidati al programma esperti",
+            "description": "Raccontaci chi sei. Valutiamo ogni candidatura a mano.",
+            "fields": {
+                "name": "Nome o studio",
+                "namePlaceholder": "Ada Lovelace",
+                "email": "Email",
+                "emailPlaceholder": "tu@studio.com",
+                "type": "Lavori come",
+                "location": "Luogo",
+                "locationPlaceholder": "Milano, Italia",
+                "website": "Sito web o portfolio",
+                "linkedin": "LinkedIn",
+                "x": "X"
+            },
+            "types": {
+                "freelancer": "Freelance",
+                "studio": "Studio"
+            },
+            "submit": "Invia candidatura",
+            "sending": "Invio in corso...",
+            "validation": {
+                "nameRequired": "Il nome è obbligatorio",
+                "emailRequired": "L'email è obbligatoria",
+                "emailInvalid": "Email non valida",
+                "locationTooLong": "Il luogo è troppo lungo",
+                "urlProtocol": "Deve iniziare con http:// o https://"
+            },
+            "errors": {
+                "alreadyApplied": "Questa email è già registrata. Ti ricontatteremo.",
+                "invalid": "Controlla il modulo e riprova.",
+                "failed": "Qualcosa è andato storto. Riprova."
+            }
+        }
+    },
+    "visuals": {
+        "harness": {
+            "capabilities": {
+                "filesystem": {
+                    "label": "Leggere e scrivere file",
+                    "blurb": "Lavora con i file del suo workspace"
+                },
+                "shell": {
+                    "label": "Eseguire comandi",
+                    "blurb": "Esegue comandi nella suo Box"
+                },
+                "web": {
+                    "label": "Navigare sul web",
+                    "blurb": "Cerca e legge pagine web"
+                },
+                "memory": {
+                    "label": "Ricordare le cose",
+                    "blurb": "Salva e richiama informazioni"
+                },
+                "db": {
+                    "label": "Accedere ai dati",
+                    "blurb": "Interroga il suo database"
+                },
+                "skills": {
+                    "label": "Usare le skill",
+                    "blurb": "Esegue le skill installate"
+                },
+                "self": {
+                    "label": "Migliorarsi",
+                    "blurb": "Modifica la sua configurazione"
+                },
+                "schedule": {
+                    "label": "Pianificare attività",
+                    "blurb": "Programma il lavoro per dopo"
+                },
+                "callAgent": {
+                    "label": "Lavorare con altri coworker",
+                    "blurb": "Delega ai colleghi"
+                },
+                "askUser": {
+                    "label": "Farti domande",
+                    "blurb": "Si ferma a chiedere con opzioni di risposta"
+                },
+                "requestApproval": {
+                    "label": "Chiedere approvazione",
+                    "blurb": "Si ferma in attesa del tuo ok"
+                }
+            }
+        },
+        "hitl": {
+            "agent": "Margo · Recupero fatture",
+            "question": "Due fatture di acme.com sono scadute da 20 giorni. Come le sollecito?",
+            "options": {
+                "remind": "Invia un sollecito deciso a billing@acme.com",
+                "call": "Chiama prima il loro contatto",
+                "escalate": "Passa al responsabile account"
+            },
+            "approval": {
+                "action": "Margo vuole inviare un rimborso di 230 $ ad acme.com",
+                "detail": "Fattura #1042 · addebito contestato"
+            },
+            "permission": {
+                "label": "Invia email",
+                "message": "Invia il sollecito di pagamento a billing@acme.com",
+                "preview": "Oggetto: Fattura #1042: pagamento scaduto\n\nBuongiorno, la fattura #1042 (230 $) era in scadenza il 20 agosto."
+            },
+            "resume": {
+                "question": "Chiamo il loro contatto · sollecito in coda",
+                "approval": "Rimborso inviato · cliente avvisato",
+                "permission": "Email inviata a billing@acme.com"
+            }
+        },
+        "monitor": {
+            "runs": {
+                "title": "Esecuzioni di oggi",
+                "subtitle": "Live"
+            },
+            "status": {
+                "title": "Stato dei coworker",
+                "subtitle": "{count} al lavoro ora"
+            },
+            "tokens": {
+                "title": "Token usati",
+                "subtitle": "Ultimi 7 giorni"
+            },
+            "success": {
+                "title": "Tasso di successo",
+                "subtitle": "Ultime 24 ore"
+            },
+            "logs": {
+                "title": "Log delle esecuzioni",
+                "subtitle": "Jules · Inbound Sales"
+            },
+            "revenue": {
+                "title": "Ricavi chiusi",
+                "subtitle": "Questo mese"
+            },
+            "agents": {
+                "a1": "Jules · Inbound Sales",
+                "a2": "Margo · Recupero fatture",
+                "a3": "Sam · Smistamento posta",
+                "a4": "Nora · Assistenza",
+                "a5": "Leo · Report"
+            }
+        },
+        "triggers": {
+            "listening": "in ascolto",
+            "status": {
+                "triggered": "attivato",
+                "running": "in corso",
+                "done": "fatto"
+            },
+            "events": {
+                "morning": {
+                    "source": "Ogni mattina alle 7:00",
+                    "action": "Sam ha smistato la tua posta"
+                },
+                "lead": {
+                    "source": "Nuova email da un lead",
+                    "action": "Jules sta scrivendo una risposta"
+                },
+                "payment": {
+                    "source": "Un pagamento è appena fallito",
+                    "action": "Margo lo sta sollecitando"
+                },
+                "signup": {
+                    "source": "Nuova iscrizione",
+                    "action": "Onboarding avviato"
+                },
+                "meeting": {
+                    "source": "Una riunione è appena finita",
+                    "action": "Sam sta scrivendo il riepilogo"
+                }
+            }
+        },
+        "memory": {
+            "files": "{count, plural, one {file} other {file}}",
+            "updated": "aggiornato ora",
+            "kinds": {
+                "skill": "skill",
+                "context": "contesto",
+                "preference": "preferenza"
+            },
+            "cards": {
+                "invoiceChasing": {
+                    "name": "Recupero fatture",
+                    "description": "Sollecita le fatture scadute senza irritare il cliente.",
+                    "lines": {
+                        "1": "## Procedura",
+                        "2": "1. Estrai ogni giorno le fatture non pagate da Stripe",
+                        "3": "2. Invia un primo sollecito al 7° giorno di ritardo",
+                        "4": "3. Passa la pratica al responsabile dell'account dopo 2 tentativi",
+                        "5": "4. Registra ogni contatto nel CRM",
+                        "6": "## Eccezioni",
+                        "7": "- Non sollecitare mai una fattura sotto i 50 $",
+                        "8": "- Leggi references/tone.md prima di passare la pratica"
+                    }
+                },
+                "acme": {
+                    "name": "Acme Corp",
+                    "description": "Ciò che il coworker sa dell'account.",
+                    "lines": {
+                        "1": "## Fatturazione",
+                        "2": "- Paga intorno al giorno 30, a volte più tardi",
+                        "3": "- Serve un numero d'ordine su ogni fattura",
+                        "4": "- Le fatture vanno a ap@acme.co, non a Dana",
+                        "5": "## Persone",
+                        "6": "- Dana Reyes gestisce le operation, risponde entro un giorno",
+                        "7": "- Le escalation passano dal loro COO"
+                    }
+                },
+                "emailTone": {
+                    "name": "Tono delle email",
+                    "description": "Come l'utente vuole che si scriva ai lead.",
+                    "lines": {
+                        "1": "## Voce",
+                        "2": "- Italiano, formale, senza emoji",
+                        "3": "- Firma come il fondatore, non come un assistente",
+                        "4": "- Massimo 120 parole",
+                        "5": "## Tempistiche",
+                        "6": "- Due solleciti, poi basta",
+                        "7": "- Invia appena la bozza è pronta"
+                    }
+                }
+            },
+            "rounds": {
+                "confirmed": {
+                    "label": "Confermato",
+                    "text": "Acme ha pagato di nuovo al giorno 44",
+                    "after": "- Paga a 45 giorni, confermato su 3 fatture"
+                },
+                "preference": {
+                    "label": "Preferenza",
+                    "text": "Non scrivere mai a un cliente prima delle 9",
+                    "after": "- Non inviare mai prima delle 9, ora locale del cliente"
+                },
+                "learned": {
+                    "label": "Appreso",
+                    "text": "Le escalation di Acme passano dal loro COO",
+                    "after": "3. Passa la pratica al loro COO dopo 2 tentativi"
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,1118 @@
+{
+    "hub": {
+        "crumb": "Settori",
+        "title": "Coworker per il modo in cui lavora la tua attività.",
+        "lede": "Ogni settore ha i suoi coworker, la sua settimana di lavoro e le sue app. Scegli il tuo e scopri cosa smetti di fare a mano.",
+        "metaTitle": "Coworker AI per il tuo settore",
+        "metaDescription": "Agenzie, e-commerce, immobiliare, SaaS, legale, recruiting e altro: i coworker che ogni mestiere assume per primi, una settimana di lavoro e le app.",
+        "allTitle": "Tutti i settori",
+        "allLead": "{count, plural, one {# mestiere} other {# mestieri}}, ognuno con i coworker che assume per primi.",
+        "faq": {
+            "1": {
+                "question": "Il mio mestiere non è nell'elenco. Rerun funziona lo stesso?",
+                "answer": "Sì. I coworker nascono da un lavoro, non da un mestiere: di' al Chief of Staff cosa vuoi che venga fatto, oppure scegli un modello dalla libreria e adattalo."
+            },
+            "2": {
+                "question": "I modelli di un settore sono inclusi nel piano?",
+                "answer": "Sì. Ogni modello della libreria è incluso nel tuo piano."
+            },
+            "3": {
+                "question": "Posso gestire più attività da un solo account?",
+                "answer": "Sì. Ogni attività ha un workspace tutto suo, con i suoi coworker, la sua memoria e le sue app separate, e passi dall'una all'altra dallo stesso account."
+            }
+        }
+    },
+    "page": {
+        "otherIndustries": "Altri settori",
+        "allIndustries": "Tutti i settori",
+        "moreCoworkers": "Altri coworker nella libreria",
+        "weekTitle": "Una settimana con Rerun",
+        "weekLead": "Cosa portano a termine i tuoi coworker mentre tu gestisci l'attività. Ogni giorno apre il lavoro a cui appartiene.",
+        "featuresTitle": "Le funzioni che contano di più qui",
+        "appsTitle": "Le app del mestiere",
+        "appsLead": "Collegate una volta con i tuoi account, e molte altre tramite MCP o un'API."
+    },
+    "items": {
+        "agencies": {
+            "crumb": "Agenzie",
+            "title": "Coworker AI per le agenzie.",
+            "lede": "Prospecting, audit SEO, revisione delle campagne, il report settimanale per il cliente e la fattura in ritardo: il lavoro che si ripete su ogni account, fatto da coworker dentro i tuoi strumenti.",
+            "metaTitle": "Agenti AI per agenzie: prospecting e report",
+            "metaDescription": "Le agenzie ripetono lo stesso lavoro su ogni account. Assumi coworker AI per prospecting, audit SEO, ads, post social, report e fatture non pagate.",
+            "wallTitle": "I coworker che le agenzie assumono per primi",
+            "wallLead": "Ognuno è un modello della libreria. Installalo, collega le app del cliente e parte secondo il suo programma.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "spesa pubblicitaria della settimana scorsa letta per cliente, sprechi segnalati"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "venti nuovi prospect, con una prima email pronta per ciascuno"
+                },
+                "Wed": {
+                    "when": "Mercoledì 10:00",
+                    "task": "posizionamento di un cliente confrontato con due concorrenti"
+                },
+                "Thu": {
+                    "when": "Giovedì 9:00",
+                    "task": "post della settimana prossima per ogni cliente, pronti per il tuo ok"
+                },
+                "Fri": {
+                    "when": "Venerdì 16:00",
+                    "task": "fatture oltre i 30 giorni sollecitate, con le tue parole"
+                }
+            },
+            "painsTitle": "Cosa smette di fare a mano un'agenzia",
+            "pains": {
+                "1": {
+                    "title": "Nuovi clienti tra una consegna e l'altra",
+                    "body": "Il prospecting è la prima cosa a saltare quando un progetto va in ritardo. Un coworker continua a costruire la lista e a scriverle, che la settimana sia tranquilla o no."
+                },
+                "2": {
+                    "title": "Lo stesso report, per dodici",
+                    "body": "Numeri estratti, commentati e inviati, uno per account, ogni mese. Il lavoro è identico ogni volta, quindi lo fa un coworker, in orario."
+                },
+                "3": {
+                    "title": "Fatture che nessuno osa sollecitare",
+                    "body": "Il sollecito previsto al giorno 31 parte al giorno 60. Un coworker lo invia al giorno 31, con le tue parole, e ti elenca chi ti deve ancora dei soldi."
+                }
+            },
+            "features": {
+                "workspaces": "Un Box per cliente con accesso per persona, o un workspace tutto suo per una separazione netta.",
+                "second-brain": "Tono, offerta e regole di ogni cliente, lette prima che un coworker scriva qualsiasi cosa.",
+                "coworkers-work-together": "Uno controlla il sito, il successivo scrive il brief, un terzo prepara i post.",
+                "human-in-the-loop": "Una modifica al budget o un'email al cliente aspetta il tuo ok, quando lo vuoi."
+            },
+            "faq": {
+                "1": {
+                    "question": "Posso tenere ogni cliente separato?",
+                    "answer": "Sì. Metti ogni cliente in un Box: è gratis e scegli tu chi del team può accedervi. I Boxes condividono una macchina e un database, quindi per una separazione netta dai al cliente un workspace tutto suo, con le sue app, il suo Brain e il suo piano."
+                },
+                "2": {
+                    "question": "Il lavoro suonerà come noi o come un robot?",
+                    "answer": "Il tuo tono, la tua offerta e le tue regole vivono nel Brain, e ogni coworker le legge prima di scrivere. Nel workspace di un cliente, è il tono del cliente. Correggi un coworker una volta e se ne ricorda."
+                },
+                "3": {
+                    "question": "Si paga per postazione o per cliente?",
+                    "answer": "Le postazioni sono gratuite e illimitate su Pro, quindi tutto il team, e il cliente se vuoi, può leggere il lavoro e rispondere a una richiesta di approvazione. Anche i Boxes sono gratis. Solo un workspace separato ha un piano suo."
+                },
+                "4": {
+                    "question": "Può lavorare negli account pubblicitari dei nostri clienti?",
+                    "answer": "Rivede le ads di Google, Meta, LinkedIn e TikTok, segnala la spesa sprecata e propone spostamenti di budget, esclusioni e i prossimi creativi da testare. Nelle istruzioni decidi cosa può modificare e cosa deve passare prima da te."
+                }
+            }
+        },
+        "freelancers": {
+            "crumb": "Freelance",
+            "title": "Coworker AI per i freelance.",
+            "lede": "Sei tu la produzione, il reparto vendite e l'amministrazione. Affida gli ultimi due a coworker che lavorano mentre tu sei su un progetto per un cliente.",
+            "metaTitle": "Agenti AI per freelance: vendite, fatture, posta",
+            "metaDescription": "Sei tu la produzione, il reparto vendite e l'amministrazione. Assumi coworker AI per prospecting, posta, fatture, pagamenti in ritardo e tasse.",
+            "wallTitle": "I coworker che un'attività da una persona assume per primi",
+            "wallLead": "Il tuo back office, in modelli. Installane uno, collega posta e fatturazione e lavora mentre tu lavori per i clienti.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 7:30",
+                    "task": "posta smistata, tre risposte lasciate a te"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "dieci prospect su LinkedIn, con una nota personale per ciascuno"
+                },
+                "Wed": {
+                    "when": "Mercoledì 18:00",
+                    "task": "un brief sulla call di domani con il cliente"
+                },
+                "Thu": {
+                    "when": "Giovedì 10:00",
+                    "task": "ore del mese fatturate, link di pagamento inviati"
+                },
+                "Fri": {
+                    "when": "Venerdì 11:00",
+                    "task": "articolo della settimana prossima scritto dai tuoi appunti"
+                }
+            },
+            "painsTitle": "Cosa lascia sempre indietro un'attività da una persona",
+            "pains": {
+                "1": {
+                    "title": "Le vendite si fermano la settimana in cui sei impegnato",
+                    "body": "La pipeline si svuota proprio quando il progetto finisce, perché nessuno ha fatto prospecting nel frattempo. Un coworker lo fa."
+                },
+                "2": {
+                    "title": "Fatture che nessuno sollecita",
+                    "body": "Ricordare a un cliente che ti deve dei soldi è il compito che rimandi a domani. Un coworker invia il sollecito in tempo."
+                },
+                "3": {
+                    "title": "Una casella di posta che leggi cinque volte al giorno",
+                    "body": "Solo tre messaggi hanno davvero bisogno di te. Un coworker ti dice quali sono e prepara le risposte per gli altri."
+                }
+            },
+            "features": {
+                "runs-24-7": "Lavora a laptop chiuso, mentre sei da un cliente.",
+                "tools": "Fai prospecting dal tuo account LinkedIn, a un ritmo che lo tiene al sicuro.",
+                "mobile-app": "Approva un sollecito o una risposta dal telefono, tra una riunione e l'altra.",
+                "bring-your-own-ai": "Fai lavorare i tuoi coworker con il piano Claude o ChatGPT che già paghi."
+            },
+            "faq": {
+                "1": {
+                    "question": "Ne vale la pena per una sola persona?",
+                    "answer": "È proprio il caso per cui è nato: i lavori che assumeresti qualcuno a fare, se assumere avesse senso. Un piano fa girare tutti i coworker che crei, senza costi per esecuzione o per compito."
+                },
+                "2": {
+                    "question": "Funziona a laptop chiuso?",
+                    "answer": "Sì. I tuoi coworker girano su una macchina tutta tua nel cloud. L'esecuzione del lunedì parte che tu sia alla scrivania, da un cliente o in vacanza."
+                },
+                "3": {
+                    "question": "Può inviare cose a mio nome senza chiedere?",
+                    "answer": "Solo fin dove glielo permetti. Nelle istruzioni decidi se invia o ti consegna una bozza, e porta da te prima come approvazione tutto ciò che ha conseguenze."
+                },
+                "4": {
+                    "question": "Il prospecting su LinkedIn ha un costo extra?",
+                    "answer": "Sì. LinkedIn Pro è un'app a pagamento: {linkedinPrice} al mese per account collegato, nella stessa fattura del tuo piano. I tuoi coworker poi scrivono e fanno follow-up dal tuo account, a un ritmo giornaliero consigliato che lo tiene al sicuro."
+                },
+                "5": {
+                    "question": "Mi fa la dichiarazione dei redditi?",
+                    "answer": "No. Prepara le dichiarazioni IVA e i documenti fiscali dai tuoi libri contabili, con la fonte dietro ogni cifra, pronti perché tu o il tuo commercialista li controlliate e li presentiate."
+                }
+            }
+        },
+        "ecommerce": {
+            "crumb": "E-commerce",
+            "title": "Coworker AI per l'e-commerce.",
+            "lede": "Cosa ha fatto il tuo negozio questa settimana, cosa sta per finire, quali ordini sono in ritardo e cosa hanno appena cambiato i concorrenti: letto ogni giorno, gestito e riportato a te.",
+            "metaTitle": "Agenti AI per e-commerce: ordini e carrelli",
+            "metaDescription": "Coworker AI che rivedono il tuo negozio ogni settimana, individuano le scorte basse, recuperano i carrelli abbandonati e sbloccano gli ordini in ritardo.",
+            "wallTitle": "I coworker che i negozi online assumono per primi",
+            "wallLead": "Dalla revisione settimanale del negozio al reso da rimborsare. Ognuno è un modello da installare, collegare al tuo shop e attivare.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "settimana del negozio letta, tre correzioni in ordine di priorità"
+                },
+                "Tue": {
+                    "when": "Martedì 7:00",
+                    "task": "ordini di oggi smistati, indirizzi sbagliati individuati"
+                },
+                "Wed": {
+                    "when": "Mercoledì 9:00",
+                    "task": "prezzi e lanci dei concorrenti a confronto"
+                },
+                "Thu": {
+                    "when": "Giovedì 10:00",
+                    "task": "email dei clienti risposte in base alle tue policy"
+                },
+                "Fri": {
+                    "when": "Venerdì 15:00",
+                    "task": "riordini proposti prima che un bestseller finisca"
+                }
+            },
+            "painsTitle": "Cosa scopre troppo tardi chi gestisce un negozio",
+            "pains": {
+                "1": {
+                    "title": "Il bestseller che è finito",
+                    "body": "Nessuno ha guardato le scorte finché gli ordini non si sono fermati. Un coworker le controlla ogni giorno e ti dice cosa riordinare, e quanto, prima che finisca."
+                },
+                "2": {
+                    "title": "Il prezzo di un concorrente, scoperto in ritardo",
+                    "body": "La loro promozione è partita lunedì e tu l'hai saputo giovedì, da una recensione. Un coworker legge le loro pagine per te ogni settimana."
+                },
+                "3": {
+                    "title": "Carrelli abbandonati e mai seguiti",
+                    "body": "La sequenza che volevi creare è ancora un appunto. Un coworker segmenta in base a ciò che le persone hanno davvero comprato e scrive il follow-up."
+                }
+            },
+            "features": {
+                "tools": "Shopify, Stripe, la tua piattaforma email e i tuoi fogli, più qualsiasi server MCP.",
+                "computer-use": "Anche un portale fornitori senza API è raggiungibile, sul suo schermo.",
+                "coworkers-work-together": "I coworker di ordini, scorte e assistenza leggono le stesse tabelle condivise.",
+                "human-in-the-loop": "I rimborsi vengono preparati per la tua approvazione, mai inviati a naso."
+            },
+            "faq": {
+                "1": {
+                    "question": "Si collega a Shopify e al resto del mio stack?",
+                    "answer": "Shopify, Stripe, la tua piattaforma email, i tuoi account pubblicitari, i tuoi fogli e oltre {connectors} altri strumenti. Anche un back office senza API è raggiungibile: il coworker lo apre sul suo schermo e ci naviga."
+                },
+                "2": {
+                    "question": "Un coworker può rimborsare o cambiare i prezzi da solo?",
+                    "answer": "I rimborsi vengono preparati e portati a te per l'approvazione. Per prezzi, campagne e risposte ai clienti decidi tu nelle istruzioni: una bozza da inviare tu, oppure inviato e riportato."
+                },
+                "3": {
+                    "question": "Quanto ci mette a conoscere il mio catalogo?",
+                    "answer": "Lo legge alla prima esecuzione e conserva nel Brain ciò che conta: la tua gamma, i tuoi margini, le tue policy, il tuo tono. Ogni coworker che assumi dopo parte dalle stesse pagine."
+                },
+                "4": {
+                    "question": "Può rispondere ai clienti su WhatsApp?",
+                    "answer": "Sì. WhatsApp Pro è un'app a pagamento: {whatsappPrice} al mese per numero collegato, nella stessa fattura del tuo piano. Un nuovo messaggio sveglia il coworker, che risponde dal tuo numero con testo, file e note vocali. Non scrive mai a sconosciuti."
+                }
+            }
+        },
+        "real-estate": {
+            "crumb": "Immobiliare",
+            "title": "Coworker AI per l'immobiliare.",
+            "lede": "Proprietari propensi a vendere, richieste con risposta rapida, trattative valutate su comparabili reali, affitti e riparazioni seguiti. Il lavoro che riempie la settimana di un agente, fatto dai coworker.",
+            "metaTitle": "Agenti AI per l'immobiliare: venditori e affitti",
+            "metaDescription": "Coworker AI che trovano proprietari propensi a vendere, rispondono a ogni richiesta, analizzano le trattative sui comparabili e gestiscono gli affitti.",
+            "wallTitle": "I coworker che le agenzie immobiliari assumono per primi",
+            "wallLead": "Dal venditore fuori mercato alla riparazione dell'inquilino. Ognuno è un modello della libreria, pronto da collegare a posta e fogli.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "proprietari propensi a vendere, ciascuno con il segnale che lo indica"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "nuove richieste risposte, domande di qualificazione poste"
+                },
+                "Wed": {
+                    "when": "Mercoledì 8:30",
+                    "task": "un brief sul proprietario che incontri alle 11"
+                },
+                "Thu": {
+                    "when": "Giovedì 10:00",
+                    "task": "foto degli annunci ritoccate ed esportate per il web"
+                },
+                "Fri": {
+                    "when": "Venerdì 9:00",
+                    "task": "affitti a rischio segnalati, artigiani sollecitati"
+                }
+            },
+            "painsTitle": "Dove un'agenzia perde il mandato",
+            "pains": {
+                "1": {
+                    "title": "Una richiesta risposta con tre ore di ritardo",
+                    "body": "Il primo agente che risponde ottiene la visita. Un coworker risponde appena arriva la richiesta, pone le domande di qualificazione e ti passa quelle serie."
+                },
+                "2": {
+                    "title": "Un prezzo difeso a memoria",
+                    "body": "Il proprietario vuole una cifra e una ragione. Un coworker costruisce il confronto da ciò che è stato davvero venduto lì vicino, prima dell'appuntamento."
+                },
+                "3": {
+                    "title": "Proprietari mai contattati",
+                    "body": "I segnali sono pubblici: annunci scaduti, successioni, lunghi tempi sul mercato. Un coworker li legge ogni settimana e ordina chi chiamare."
+                }
+            },
+            "features": {
+                "tools": "Rispondi ad acquirenti e inquilini su WhatsApp, dal tuo numero.",
+                "lead-data": "Numeri di telefono, dati aziendali e risultati locali, pagati a ricerca.",
+                "computer-use": "Un vecchio portale o un CRM senza API, compilato sul suo schermo.",
+                "mobile-app": "Approva una risposta o leggi un brief dal telefono, tra una visita e l'altra."
+            },
+            "faq": {
+                "1": {
+                    "question": "Funziona con il mio CRM?",
+                    "answer": "Se il tuo CRM ha un'API o un server MCP, si collega. Se è un vecchio portale senza nessuno dei due, il coworker lo apre sul suo schermo e lo compila come faresti tu."
+                },
+                "2": {
+                    "question": "Può rispondere ai lead a mio nome?",
+                    "answer": "Sì, e sei tu a decidere fin dove arriva: una bozza per te, oppure inviato in autonomia. In ogni caso la conversazione resta leggibile e tutto ciò di cui non era sicuro arriva a te."
+                },
+                "3": {
+                    "question": "I dati di mercato sono affidabili?",
+                    "answer": "Un coworker cita ciò che ha usato. Costruisce il confronto dagli annunci e dalle vendite che ha davvero letto, e vedi le fonti accanto al numero, non una cifra uscita dal nulla."
+                },
+                "4": {
+                    "question": "Quanto costa WhatsApp?",
+                    "answer": "WhatsApp Pro è un'app a pagamento: {whatsappPrice} al mese per numero collegato, nella stessa fattura del tuo piano. Un nuovo messaggio sveglia il coworker, che rispetta un ritmo giornaliero consigliato e non scrive mai a sconosciuti."
+                }
+            }
+        },
+        "startups": {
+            "crumb": "Startup",
+            "title": "Coworker AI per le startup.",
+            "lede": "Cinque persone che fanno il lavoro di quindici. Assumi coworker per i lavori che non puoi ancora coprire: il modello per il round, l'outbound, la preparazione delle demo e il lancio.",
+            "metaTitle": "Agenti AI per startup: fundraising e pipeline",
+            "metaDescription": "Un team piccolo non può assumere per ogni ruolo. Coworker AI per il modello del round, l'outbound, le demo e il kit di lancio.",
+            "wallTitle": "I coworker che una startup assume prima delle sue prime assunzioni",
+            "wallLead": "Fundraising, pipeline e lancio, ognuno è un modello. Installalo, collega i tuoi strumenti e dai una postazione a tutto il team, gratis.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "pipeline e iscrizioni in un solo grafico, prima dello standup"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "trenta prospect in target, con una prima email per ciascuno"
+                },
+                "Wed": {
+                    "when": "Mercoledì 14:00",
+                    "task": "un piano per la demo e una battle card per giovedì"
+                },
+                "Thu": {
+                    "when": "Giovedì 10:00",
+                    "task": "kit di lancio scritto dalla specifica della funzione"
+                },
+                "Fri": {
+                    "when": "Venerdì 11:00",
+                    "task": "lanci e pagine prezzi di due concorrenti a confronto"
+                }
+            },
+            "painsTitle": "Cosa un team piccolo non riesce a fare",
+            "pains": {
+                "1": {
+                    "title": "Ruoli di cui nessuno è ancora responsabile",
+                    "body": "Outbound, partnership, i numeri della settimana. Tutti concordano che contano e nessuno ha il tempo per farli."
+                },
+                "2": {
+                    "title": "Un modello costruito la notte prima",
+                    "body": "I comparabili e la valutazione si fanno la notte prima dell'incontro con i partner. Un coworker li costruisce dai documenti pubblici, con ogni dato documentato."
+                },
+                "3": {
+                    "title": "Lanci che slittano per dettagli",
+                    "body": "Il messaggio, la landing page, le email, il post. Un coworker prepara tutto dalla specifica mentre tu sviluppi."
+                }
+            },
+            "features": {
+                "chief-of-staff": "Di' cosa ti serve e istruisce il coworker giusto. Nessuno deve gestirli.",
+                "workspaces": "Tutto il team ha una postazione gratuita e lavora sulla stessa board.",
+                "lead-data": "Email di lavoro, numeri di telefono e dati aziendali, pagati con i tuoi crediti.",
+                "coworkers": "Il tuo playbook di vendita scritto una volta, seguito su ogni trattativa."
+            },
+            "faq": {
+                "1": {
+                    "question": "Quanto ci vuole prima che un coworker sia utile?",
+                    "answer": "Pochi minuti, se parti da un modello: colleghi le sue app, controlli il programma e parte. Crearne uno dalla tua descrizione richiede più o meno il tempo di scrivere il lavoro."
+                },
+                "2": {
+                    "question": "Può usarlo tutto il team?",
+                    "answer": "Sì, e non costa nulla in più: le postazioni sono gratuite e illimitate su Pro. Tutti vedono la stessa board, possono dare lavoro a un coworker e rispondere quando ne chiede l'ok."
+                },
+                "3": {
+                    "question": "Sostituisce i nostri strumenti di automazione?",
+                    "answer": "Sostituisce quelli che continui a riparare. A un coworker si dice il lavoro, non lo si disegna come un flusso, quindi un nuovo campo o una colonna rinominata non lo rompe come succede a un grafo di nodi."
+                },
+                "4": {
+                    "question": "Da dove arrivano le email dei prospect?",
+                    "answer": "Dal tuo CRM e dal web, e da ricerche di email di lavoro, numeri di telefono e dati aziendali. Sono dati a pagamento, prelevati dai tuoi crediti Rerun, e il coworker ti chiede di approvare il costo stimato prima di acquistare."
+                },
+                "5": {
+                    "question": "Il conto cresce con il team?",
+                    "answer": "No. Coworker, postazioni ed esecuzioni sono illimitati su Pro. Costa di più solo ciò che scegli di usare: dati a pagamento sui tuoi crediti Rerun, e LinkedIn Pro o WhatsApp Pro per account collegato."
+                }
+            }
+        },
+        "saas": {
+            "crumb": "SaaS",
+            "title": "Coworker AI per i team SaaS.",
+            "lede": "Account in deriva verso il churn, ticket che superano lo SLA, bug che si accumulano, rilasci senza note: letti ogni giorno da coworker che li portano a te.",
+            "metaTitle": "Agenti AI per SaaS: churn, supporto, rilasci",
+            "metaDescription": "Coworker AI che individuano gli account a rischio churn, controllano il supporto rispetto agli SLA, smistano i bug e scrivono le note di rilascio.",
+            "wallTitle": "I coworker che i team SaaS assumono per primi",
+            "wallLead": "Churn, supporto, onboarding e rilasci. Ognuno è un modello che legge fatturazione, ticket e repository, e ti riferisce.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "account in deriva verso il churn, con un piano di recupero per ciascuno"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "ticket oltre lo SLA, ordinati per account"
+                },
+                "Wed": {
+                    "when": "Mercoledì 9:00",
+                    "task": "nuove segnalazioni di bug smistate, duplicati uniti"
+                },
+                "Thu": {
+                    "when": "Giovedì 16:00",
+                    "task": "note di rilascio scritte da ciò che è stato integrato"
+                },
+                "Fri": {
+                    "when": "Venerdì 10:00",
+                    "task": "pagine della documentazione non più allineate al rilasciato, elencate"
+                }
+            },
+            "painsTitle": "I segnali che un team SaaS legge troppo tardi",
+            "pains": {
+                "1": {
+                    "title": "Churn che vedi alla data di rinnovo",
+                    "body": "L'utilizzo è sceso otto settimane fa e nessuno ha guardato. Un coworker tiene d'occhio gli account e ti avvisa quando c'è ancora tempo."
+                },
+                "2": {
+                    "title": "Feedback sparso tra gli strumenti",
+                    "body": "Ticket, sondaggi, motivi di disdetta, la community. Un coworker li legge tutti e ti riporta ciò che ritorna di continuo, con le citazioni."
+                },
+                "3": {
+                    "title": "Rilasci pubblicati senza note",
+                    "body": "Le modifiche sono nelle pull request e i clienti non ne sentono mai parlare. Un coworker scrive le note da ciò che è stato davvero rilasciato."
+                }
+            },
+            "features": {
+                "tools": "Stripe, GitHub, Slack e il tuo help desk, più qualsiasi server MCP che gestisci.",
+                "runs-24-7": "Un webhook lo sveglia a ogni nuovo alert o ticket, a qualsiasi ora.",
+                "bring-your-own-ai": "Usa la tua chiave API, il tuo piano Claude o ChatGPT, o un modello che ospiti tu.",
+                "security": "Una macchina tutta sua, backup cifrati ogni notte, chiavi nel Vault."
+            },
+            "faq": {
+                "1": {
+                    "question": "Da dove legge i nostri dati di utilizzo e fatturazione?",
+                    "answer": "Dagli strumenti che usi già: Stripe, il tuo database o data warehouse, le analytics di prodotto, il tuo help desk. Li colleghi una volta nel Vault e li attivi per i coworker che ne hanno bisogno."
+                },
+                "2": {
+                    "question": "Può scrivere nel nostro issue tracker?",
+                    "answer": "Sì. Smistare un bug significa deduplicarlo, aggiungere il contesto e aprirlo dove il tuo team guarda davvero: Linear, Jira, GitHub o Notion."
+                },
+                "3": {
+                    "question": "Può fare merge o deploy da solo?",
+                    "answer": "Solo con l'accesso che gli dai. Parti con l'accesso in lettura: porta un'azione importante a te come scheda di approvazione prima di agire. Un comando su un computer che hai collegato aspetta sempre il tuo ok."
+                },
+                "4": {
+                    "question": "I nostri dati vengono usati per addestrare un modello?",
+                    "answer": "Rerun non addestra modelli sul tuo workspace. Gira su una macchina sua e il modello lo scegli tu: la tua chiave API, il tuo piano Claude o ChatGPT, o un modello che ospiti tu."
+                }
+            }
+        },
+        "legal": {
+            "crumb": "Legale e compliance",
+            "title": "Coworker AI per legale e compliance.",
+            "lede": "Contratti verificati con le tue regole, scadenze di preavviso monitorate, richieste sui dati evase in tempo, lacune di audit seguite fino alla chiusura. Sempre da far approvare a un avvocato.",
+            "metaTitle": "Agenti AI per legale e compliance: contratti",
+            "metaDescription": "Coworker AI che rivedono i contratti con le tue regole, monitorano i preavvisi, preparano le richieste degli interessati e costruiscono i fascicoli.",
+            "wallTitle": "I coworker che i team legali assumono per primi",
+            "wallLead": "Contratti, privacy, lavoro, proprietà intellettuale e contenzioso. Ogni modello legge i tuoi documenti dove stanno e cita da dove viene ogni punto.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "nuovi contratti in arrivo verificati con le tue regole"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "una richiesta di un interessato preparata, risposta in bozza"
+                },
+                "Wed": {
+                    "when": "Mercoledì 14:00",
+                    "task": "delibere e verbali del consiglio in bozza"
+                },
+                "Thu": {
+                    "when": "Giovedì 9:00",
+                    "task": "scadenze di preavviso entro 90 giorni, segnalate per contratto"
+                },
+                "Fri": {
+                    "when": "Venerdì 10:00",
+                    "task": "il fascicolo per lunedì, ogni pretesa legata alle prove"
+                }
+            },
+            "painsTitle": "Dove sta davvero il rischio",
+            "pains": {
+                "1": {
+                    "title": "Un preavviso mancato di una settimana",
+                    "body": "La clausola era a pagina nove e la data non era nel calendario di nessuno. Un coworker estrae ogni scadenza di preavviso e ti avvisa prima della finestra."
+                },
+                "2": {
+                    "title": "Contratti firmati senza leggerli",
+                    "body": "Il team commerciale lo voleva ieri. Un coworker lo legge con le tue regole e segnala solo ciò che merita il tuo tempo."
+                },
+                "3": {
+                    "title": "Un audit passato a cercare documenti",
+                    "body": "Le prove esistono, in sei drive e una casella di posta. Un coworker le trova, le nomina e le archivia per ogni requisito."
+                }
+            },
+            "features": {
+                "second-brain": "Le tue posizioni, i tuoi limiti invalicabili e le formule di ripiego, lette prima di ogni revisione.",
+                "coworkers": "La tua procedura di revisione, imparata una volta e seguita sempre allo stesso modo.",
+                "security": "Una macchina tutta sua, backup cifrati ogni notte, open source.",
+                "human-in-the-loop": "Ogni risultato è una bozza per un avvocato, con la fonte di ogni punto."
+            },
+            "faq": {
+                "1": {
+                    "question": "Un coworker dà consulenza legale?",
+                    "answer": "No. Legge, estrae e segnala, e ogni risultato è scritto perché lo riveda una persona qualificata. Indica dove nel documento si trova ogni punto, così lo verifichi in pochi secondi."
+                },
+                "2": {
+                    "question": "Dove vivono i nostri documenti?",
+                    "answer": "Nei tuoi drive e strumenti, che il coworker legge con l'accesso che gli dai. Ciò su cui lavora resta sulla macchina del tuo workspace, isolata dagli altri clienti e salvata ogni notte, cifrata."
+                },
+                "3": {
+                    "question": "Chi altro vede i nostri file?",
+                    "answer": "Il tuo workspace gira su una macchina sua, separata da ogni altro cliente. Il modello che scegli legge ciò che serve a un compito, secondo i termini di quel provider. Rerun è open source, quindi uno studio che ne ha bisogno può farlo girare sui propri server."
+                },
+                "4": {
+                    "question": "Possiamo codificare i nostri standard sulle clausole?",
+                    "answer": "Sì. Le tue posizioni, i tuoi limiti invalicabili e le formule di ripiego vanno nel Brain o in una skill, e il coworker rivede in base a quelli, non a una checklist generica."
+                },
+                "5": {
+                    "question": "Possiamo tenere le pratiche separate?",
+                    "answer": "Un Box per pratica decide chi del team accede ai suoi coworker. I Boxes condividono una macchina e un database, quindi una pratica che richiede una separazione netta ha un workspace tutto suo."
+                }
+            }
+        },
+        "recruiting": {
+            "crumb": "Recruiting e HR",
+            "title": "Coworker AI per recruiting e HR.",
+            "lede": "Ogni candidatura letta rispetto al ruolo nello stesso modo, colloqui preparati dal CV, debrief trasformati in una decisione, e nessun candidato lasciato senza risposta.",
+            "metaTitle": "Agenti AI per recruiting: screening e colloqui",
+            "metaDescription": "Coworker AI che valutano ogni candidatura rispetto al ruolo, preparano i colloqui, aggiornano i candidati e gestiscono onboarding e buste paga.",
+            "wallTitle": "I coworker che i team di recruiting e HR assumono per primi",
+            "wallLead": "Dall'annuncio alla prima busta paga. Ognuno è un modello che lavora nella tua posta, nel tuo calendario e nel tuo ATS.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 9:00",
+                    "task": "candidature del weekend lette, una shortlist con i motivi"
+                },
+                "Tue": {
+                    "when": "Martedì 8:30",
+                    "task": "un kit per il colloquio di ogni candidato di oggi"
+                },
+                "Wed": {
+                    "when": "Mercoledì 16:00",
+                    "task": "ogni candidato informato su a che punto è"
+                },
+                "Thu": {
+                    "when": "Giovedì 10:00",
+                    "task": "annuncio e criteri scritti per un nuovo ruolo"
+                },
+                "Fri": {
+                    "when": "Venerdì 11:00",
+                    "task": "note dei debrief trasformate in un confronto per ruolo"
+                }
+            },
+            "painsTitle": "Dove un processo di selezione va in silenzio",
+            "pains": {
+                "1": {
+                    "title": "Duecento candidature, un giorno",
+                    "body": "Le ultime cinquanta ricevono trenta secondi ciascuna. Un coworker le legge tutte con gli stessi criteri e mostra le sue prove."
+                },
+                "2": {
+                    "title": "Candidati che non ricevono mai risposta",
+                    "body": "Non per maleducazione, per volume. Un coworker tiene aggiornato ogni candidato a ogni fase, con le tue parole."
+                },
+                "3": {
+                    "title": "Debrief che non decidono mai",
+                    "body": "Quattro serie di note in quattro formati. Un coworker le trasforma in prove, domande aperte e un confronto con il ruolo."
+                }
+            },
+            "features": {
+                "human-in-the-loop": "Fa la shortlist con le prove. Chi va avanti resta una decisione del tuo team.",
+                "coworkers": "La tua scheda di valutazione scritta una volta, applicata a ogni candidatura allo stesso modo.",
+                "security": "Dati dei candidati sulla macchina del tuo workspace, salvati ogni notte.",
+                "tools": "Cerca e contatta candidati dal tuo LinkedIn, come app a pagamento."
+            },
+            "faq": {
+                "1": {
+                    "question": "Un coworker decide chi viene assunto?",
+                    "answer": "No. Legge in base ai criteri che hai scritto e mostra le prove dietro ogni punto, compreso ciò che non ha potuto verificare. La shortlist è una lettura, e la decisione resta al tuo team."
+                },
+                "2": {
+                    "question": "Come gestisce i dati dei candidati secondo il GDPR?",
+                    "answer": "Legge le candidature negli strumenti che colleghi e lavora sulla macchina del tuo workspace, separata dagli altri clienti. Ciò che conserva sta nel suo database e nella sua cartella, dove puoi cercarlo, esportarlo ed eliminarlo."
+                },
+                "3": {
+                    "question": "Può scrivere nel nostro ATS?",
+                    "answer": "Se il tuo ATS ha un'API o un server MCP, sì. Se non li ha, il coworker lo apre sul suo schermo e lo compila come farebbe una persona."
+                },
+                "4": {
+                    "question": "Può cercare candidati su LinkedIn?",
+                    "answer": "Sì, con LinkedIn Pro. LinkedIn Pro è un'app a pagamento: {linkedinPrice} al mese per account collegato, nella stessa fattura del tuo piano. Cerca e legge i profili dal tuo account e scrive a un ritmo giornaliero consigliato che tiene l'account al sicuro."
+                }
+            }
+        },
+        "creators": {
+            "crumb": "Creator e media",
+            "title": "Coworker AI per creator e media.",
+            "lede": "Script, clip, newsletter, Discord e proposte agli sponsor: il lavoro intorno al lavoro, fatto dai coworker così tu puoi creare il prossimo contenuto.",
+            "metaTitle": "Agenti AI per creator: script, clip, community",
+            "metaDescription": "Coworker AI che scrivono script, tagliano i video lunghi in clip, pubblicano ogni settimana, gestiscono il Discord e trovano gli sponsor giusti.",
+            "wallTitle": "I coworker che i creator assumono per primi",
+            "wallLead": "Dalla scaletta alla casella dello sponsor. Ognuno è un modello da installare, collegare ai tuoi canali e far girare con il tuo programma.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 9:00",
+                    "task": "video della settimana scorsa tagliato in cinque clip sottotitolate"
+                },
+                "Tue": {
+                    "when": "Martedì 10:00",
+                    "task": "una scaletta e uno script per il prossimo episodio"
+                },
+                "Wed": {
+                    "when": "Mercoledì 8:00",
+                    "task": "domande su Discord risposte, violazioni delle regole segnalate"
+                },
+                "Thu": {
+                    "when": "Giovedì 11:00",
+                    "task": "tre brand a cui vale la pena proporsi, introduzione in bozza"
+                },
+                "Fri": {
+                    "when": "Venerdì 9:00",
+                    "task": "newsletter scritta dai video della settimana"
+                }
+            },
+            "painsTitle": "Cosa si mangia la settimana di un creator",
+            "pains": {
+                "1": {
+                    "title": "Il montaggio si mangia la settimana",
+                    "body": "Un video lungo diventa giorni di tagli, sottotitoli e titoli. Un coworker taglia le clip e scrive i titoli mentre giri il prossimo."
+                },
+                "2": {
+                    "title": "Una community che si spegne",
+                    "body": "Le domande aspettano un giorno e il canale si raffredda. Un coworker risponde a ciò che può, segnala le violazioni delle regole e lancia ogni giorno uno spunto di discussione."
+                },
+                "3": {
+                    "title": "Sponsor a cui non ti sei mai proposto",
+                    "body": "I brand adatti al tuo pubblico esistono e nessuno scrive loro. Un coworker costruisce l'elenco, spiega perché ognuno è adatto adesso e prepara la proposta."
+                }
+            },
+            "features": {
+                "your-computer": "I render pesanti girano sul tuo Mac o PC, collegato dall'app desktop.",
+                "coworkers": "I tuoi hook, i tuoi formati e le tue regole di montaggio, imparati una volta.",
+                "coworkers-work-together": "Lo script, le clip e i post, passati da un coworker al successivo.",
+                "mobile-app": "Approva un post o rispondi a una domanda dal telefono, durante un set."
+            },
+            "faq": {
+                "1": {
+                    "question": "Pubblica sui miei account senza chiedere?",
+                    "answer": "Solo se glielo permetti. Di default i post sono scritti per ogni social e pubblicati quando dici via. Puoi impostare un coworker perché pubblichi da solo e ti riferisca dopo."
+                },
+                "2": {
+                    "question": "Può montare i miei video?",
+                    "answer": "Taglia i video lunghi in clip verticali con sottotitoli e scrive titoli, descrizioni e capitoli. Per il lavoro pesante, collega il tuo computer: lì esegue il lavoro, e ogni nuovo programma chiede prima la tua approvazione."
+                },
+                "3": {
+                    "question": "Sembrerà scritto da me?",
+                    "answer": "La tua voce, i tuoi formati e il tuo pubblico vivono nel Brain, e ogni coworker li legge prima di scrivere. Correggi uno script una volta e se ne ricorda."
+                },
+                "4": {
+                    "question": "Leggere altri canali ha un costo?",
+                    "answer": "Leggere profili e post pubblici su YouTube, TikTok, Instagram e X costa crediti. Sono dati a pagamento, prelevati dai tuoi crediti Rerun, e il coworker ti chiede di approvare il costo stimato prima di acquistare."
+                }
+            }
+        },
+        "consulting": {
+            "crumb": "Consulenza e coaching",
+            "title": "Coworker AI per consulenti e coach.",
+            "lede": "Discovery call preparate, deliverable in bozza, follow-up inviati e ore fatturate: il lavoro intorno alle tue sessioni, fatto da coworker che conoscono il tuo metodo.",
+            "metaTitle": "Agenti AI per consulenti e coach",
+            "metaDescription": "Coworker AI che preparano ogni discovery call, scrivono report e workshop, fanno follow-up dopo ogni sessione e fatturano le tue ore.",
+            "wallTitle": "I coworker che consulenti e coach assumono per primi",
+            "wallLead": "Prima della call, dopo la sessione e a fine mese. Ognuno è un modello che impara il tuo metodo una volta sola.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "un brief e domande mirate per ogni discovery call"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "posta smistata, risposte ai clienti in bozza"
+                },
+                "Wed": {
+                    "when": "Mercoledì 9:00",
+                    "task": "prospect silenziosi individuati, con un follow-up in bozza per ciascuno"
+                },
+                "Thu": {
+                    "when": "Giovedì 15:00",
+                    "task": "slide ed esercizi del workshop scritti dagli appunti"
+                },
+                "Fri": {
+                    "when": "Venerdì 16:00",
+                    "task": "ore della settimana fatturate con un link di pagamento"
+                }
+            },
+            "painsTitle": "Cosa fa uno studio fuori orario",
+            "pains": {
+                "1": {
+                    "title": "Call preparate in ascensore",
+                    "body": "Apri il sito del cliente in sala d'attesa. Un coworker ti manda un brief e domande mirate la sera prima, da ciò che è pubblico e dai tuoi appunti."
+                },
+                "2": {
+                    "title": "La stesura fatta di notte",
+                    "body": "La sessione è durata due ore e la stesura ne richiede quattro. Un coworker prepara il riepilogo, la mappa dei processi o le slide dai tuoi appunti, con il tuo metodo."
+                },
+                "3": {
+                    "title": "Ore lavorate, mai fatturate",
+                    "body": "Il foglio ore resta in un appunto fino a fine mese. Un coworker trasforma le ore fatturabili in fatture con un link di pagamento e abbina ciò che arriva."
+                }
+            },
+            "features": {
+                "second-brain": "Il tuo metodo, i tuoi framework e il contesto di ogni cliente, letti prima di scrivere.",
+                "coworkers": "Il tuo script di discovery o la struttura del report, scritti una volta e riutilizzati.",
+                "workspaces": "Un Box per cliente, così ogni incarico ha i suoi coworker.",
+                "desktop-app": "Chiedi a un coworker da qualsiasi app con una scorciatoia, nel mezzo del lavoro con un cliente."
+            },
+            "faq": {
+                "1": {
+                    "question": "Le informazioni dei miei clienti restano riservate?",
+                    "answer": "Restano sulla macchina del tuo workspace, separata da ogni altro cliente, e le sue chiavi stanno nel Vault, che il modello non legge mai. Per una separazione netta tra due clienti, dai a ciascuno un workspace tutto suo."
+                },
+                "2": {
+                    "question": "Può seguire il mio metodo?",
+                    "answer": "Sì. Scrivi nel Brain o in una skill i tuoi framework, la struttura dei report e il tuo tono, e ogni coworker lavora da quelli. Correggi una bozza una volta e se ne ricorda."
+                },
+                "3": {
+                    "question": "Può lavorare dai miei appunti delle sessioni?",
+                    "answer": "Sì. Metti appunti o una trascrizione nella sua cartella, allegali a un messaggio o registra un messaggio vocale, e li trasforma in un riepilogo, un piano o delle slide."
+                },
+                "4": {
+                    "question": "Può sollecitare un cliente che non ha pagato?",
+                    "answer": "Fattura le tue ore fatturabili con un link di pagamento, abbina i pagamenti in arrivo e prepara il sollecito per ogni ritardo. Decidi tu se lo invia o ti consegna la bozza."
+                }
+            }
+        },
+        "accounting": {
+            "crumb": "Contabilità e finanza",
+            "title": "Coworker AI per contabilità e finanza.",
+            "lede": "Fatture dei fornitori lette, crediti sollecitati, cassa riconciliata, mese chiuso e dichiarazione IVA preparata, con ogni cifra riconducibile alla sua fonte e ogni pagamento lasciato a te.",
+            "metaTitle": "Agenti AI per contabilità: fatture, chiusura",
+            "metaDescription": "Coworker AI che elaborano le fatture dei fornitori, sollecitano i crediti, seguono la cassa, chiudono il mese e preparano l'IVA, con fonte per ogni cifra.",
+            "wallTitle": "I coworker che i team finanziari assumono per primi",
+            "wallLead": "Debiti, crediti, cassa, chiusura e tasse. Ognuno è un modello che legge i tuoi libri e la tua banca e propone prima di agire.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "cassa su ogni banca, con i pagamenti da fare per primi"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "nuove fatture dei fornitori lette, duplicati individuati"
+                },
+                "Wed": {
+                    "when": "Mercoledì 10:00",
+                    "task": "fatture scadute sollecitate, pagamenti abbinati"
+                },
+                "Thu": {
+                    "when": "Giovedì 9:00",
+                    "task": "margine per prodotto e codice sconto, al netto dei costi"
+                },
+                "Fri": {
+                    "when": "Venerdì 11:00",
+                    "task": "ricevute e approvazioni mancanti sollecitate per la chiusura"
+                }
+            },
+            "painsTitle": "Dove vanno le ore di un team finanziario",
+            "pains": {
+                "1": {
+                    "title": "Fatture dei fornitori inserite a mano",
+                    "body": "Ogni PDF digitato in un registro, e il duplicato passa. Un coworker legge ogni fattura, controlla prezzi e partite IVA e segnala ciò che non torna."
+                },
+                "2": {
+                    "title": "Una chiusura che si mangia la prima settimana",
+                    "body": "Ricevute mancanti, approvazioni in sospeso, scostamenti senza spiegazione. Un coworker propone le scritture, sollecita ciò che manca e spiega ogni scostamento."
+                },
+                "3": {
+                    "title": "Una cassa che conosci solo il venerdì",
+                    "body": "Più banche, due conti di pagamento, un foglio aggiornato a mano. Un coworker li legge tutti e ti dice perché la cassa differisce dai libri."
+                }
+            },
+            "features": {
+                "human-in-the-loop": "Propone ogni distinta di pagamento e te la porta in una scheda di approvazione.",
+                "computer-use": "Un portale bancario o un sito fiscale senza API, usato sul suo schermo.",
+                "security": "Una macchina tutta sua, con backup cifrati ogni notte."
+            },
+            "faq": {
+                "1": {
+                    "question": "Può collegarsi alla nostra banca e al software di contabilità?",
+                    "answer": "Se lo strumento ha un'API o un server MCP, si collega, Stripe e oltre {connectors} altri compresi. Un portale bancario senza nessuno dei due lo apre sul suo schermo, e quando un accesso richiede il tuo telefono ti passa lo schermo."
+                },
+                "2": {
+                    "question": "Un coworker può pagare un fornitore da solo?",
+                    "answer": "Propone la distinta di pagamento, con il motivo di ogni riga e quali pagare per prime, e te la porta come scheda di approvazione prima di agire. Il bonifico vero e proprio puoi tenerlo in banca, come clic di una persona."
+                },
+                "3": {
+                    "question": "Presenta lui la nostra dichiarazione IVA?",
+                    "answer": "Prepara la dichiarazione e i documenti fiscali dai tuoi libri, con le prove e la fonte dietro ogni cifra, pronti perché il tuo commercialista li controlli. L'invio resta a te."
+                },
+                "4": {
+                    "question": "Dove vivono i nostri dati finanziari?",
+                    "answer": "Sulla macchina del tuo workspace, separata da ogni altro cliente, salvata ogni notte e cifrata. Gli accessi restano nel Vault, che il modello non legge mai. Rerun è open source se ti serve sui tuoi server."
+                },
+                "5": {
+                    "question": "Uno studio può tenere separati i libri di ogni cliente?",
+                    "answer": "Sì. Dai a ogni cliente un workspace tutto suo: i suoi coworker, le sue app, il suo database. Niente passa da un workspace all'altro, e passi dall'uno all'altro dalla pillola nell'angolo."
+                }
+            }
+        },
+        "marketing": {
+            "crumb": "Team marketing",
+            "title": "Coworker AI per i team marketing.",
+            "lede": "Calendario editoriale, testi delle campagne, numeri della settimana, spunti per la stampa e shortlist di creator: il lavoro che un team piccolo non finisce mai, fatto dai coworker.",
+            "metaTitle": "Agenti AI per team marketing: contenuti, ads",
+            "metaDescription": "Coworker AI che pianificano il calendario editoriale, scrivono i testi delle campagne, leggono ogni canale e trovano stampa e creator.",
+            "wallTitle": "I coworker che i team marketing assumono per primi",
+            "wallLead": "Contenuti, campagne, brand e numeri. Ognuno è un modello che legge una volta il tuo posizionamento e lavora nei tuoi canali.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "spesa e ricavi di ogni canale, affiancati"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "cosa hanno pubblicato e lanciato i concorrenti, con le lacune"
+                },
+                "Wed": {
+                    "when": "Mercoledì 10:00",
+                    "task": "una landing page e tre email per la nuova offerta"
+                },
+                "Thu": {
+                    "when": "Giovedì 11:00",
+                    "task": "post della settimana verificati con la guida del brand"
+                },
+                "Fri": {
+                    "when": "Venerdì 14:00",
+                    "task": "ads in perdita messe in pausa, appena dici sì"
+                }
+            },
+            "painsTitle": "Cosa un team marketing non riesce mai a fare",
+            "pains": {
+                "1": {
+                    "title": "Numeri letti una volta al mese",
+                    "body": "La spesa in uno strumento, i ricavi in un altro, il tracciamento mezzo rotto. Un coworker affianca ogni canale ogni settimana e dice cosa supportano i numeri."
+                },
+                "2": {
+                    "title": "Un calendario che nessuno rispetta",
+                    "body": "Il piano era fissato a gennaio ed è andato alla deriva a marzo. Un coworker costruisce il mese da ciò che funziona e da ciò che pubblicano i concorrenti, e fa avanzare le bozze."
+                },
+                "3": {
+                    "title": "Fuori brand al terzo canale",
+                    "body": "Ognuno scrive la voce un po' diversa. Un coworker controlla ogni pagina, presentazione ed email con la guida del brand prima che esca."
+                }
+            },
+            "features": {
+                "second-brain": "Il tuo posizionamento, la tua voce e i tuoi acquirenti, letti prima di ogni bozza.",
+                "lead-data": "Volumi di ricerca, idee per le parole chiave, backlink e post social, pagati a ricerca.",
+                "coworkers-work-together": "Il brief, la bozza e la traduzione, passati da un coworker all'altro.",
+                "chief-of-staff": "Chiedi una campagna in una frase, istruisce i coworker giusti."
+            },
+            "faq": {
+                "1": {
+                    "question": "Scriverà con la voce del nostro brand?",
+                    "answer": "Posizionamento, voce e regole visive vivono nel Brain, costruito dal tuo sito e tenuto aggiornato con te. Ogni coworker le legge prima di scrivere, e il coworker del brand verifica il resto."
+                },
+                "2": {
+                    "question": "Può cambiare i nostri budget pubblicitari?",
+                    "answer": "Rivede le ads di Google, Meta, LinkedIn e TikTok, segnala la spesa sprecata e propone spostamenti di budget ed esclusioni. Nelle istruzioni decidi cosa può cambiare e cosa aspetta il tuo sì."
+                },
+                "3": {
+                    "question": "Quanto costano i dati SEO e social?",
+                    "answer": "Volumi di ricerca, idee per le parole chiave, backlink, risultati di Google e post social pubblici si comprano a chiamata. Sono dati a pagamento, prelevati dai tuoi crediti Rerun, e il coworker ti chiede di approvare il costo stimato prima di acquistare."
+                },
+                "4": {
+                    "question": "Può pubblicare sul nostro sito e sui nostri social?",
+                    "answer": "Sì, tramite le app che colleghi, come WordPress, LinkedIn o Instagram. Di default prepara il post e pubblica quando dici via."
+                },
+                "5": {
+                    "question": "Può tradurre le nostre campagne?",
+                    "answer": "Sì. Localizza documenti, email, pagine e visual nelle lingue in cui vendi, con i tuoi termini e il tuo tono, e restituisce ognuno pronto per la revisione."
+                }
+            }
+        },
+        "sales": {
+            "crumb": "Team vendite",
+            "title": "Coworker AI per i team vendite.",
+            "lede": "Prospect trovati e contattati, ogni riunione preparata, il CRM tenuto in ordine, la previsione letta ogni settimana e nessun account lasciato a spegnersi.",
+            "metaTitle": "Agenti AI per team vendite: prospecting, pipeline",
+            "metaDescription": "Coworker AI che trovano prospect, scrivono la prima email, preparano ogni riunione, tengono pulito il CRM e leggono la previsione.",
+            "wallTitle": "I coworker che i team vendite assumono per primi",
+            "wallLead": "Dal primo contatto al rinnovo. Ognuno è un modello che lavora nel tuo CRM, nella tua posta e nel tuo calendario.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "la previsione, il divario dall'obiettivo e le trattative che lo determinano"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "cinquanta prospect in target, con una prima email per ciascuno"
+                },
+                "Wed": {
+                    "when": "Mercoledì 8:30",
+                    "task": "un brief e domande di discovery per ogni riunione"
+                },
+                "Thu": {
+                    "when": "Giovedì 10:00",
+                    "task": "risposte smistate, prossimo passo in bozza per ciascuna"
+                },
+                "Fri": {
+                    "when": "Venerdì 11:00",
+                    "task": "nuovi bandi adatti, con un brief per decidere se partecipare"
+                }
+            },
+            "painsTitle": "Dove perde una pipeline",
+            "pains": {
+                "1": {
+                    "title": "Prospecting lasciato al venerdì",
+                    "body": "Le riunioni riempiono la settimana e la parte alta del funnel si svuota. Un coworker trova gli account in target e scrive la prima email ogni mattina."
+                },
+                "2": {
+                    "title": "Un CRM di cui nessuno si fida",
+                    "body": "Due commerciali su un account, un lead assegnato a nessuno, note mai registrate. Un coworker assegna ogni lead e scrive le note dopo ogni riunione."
+                },
+                "3": {
+                    "title": "Una previsione costruita sulla speranza",
+                    "body": "Le trattative che decidono il trimestre sono quelle che nessuno ha toccato da tre settimane. Un coworker legge la pipeline e le nomina ogni lunedì."
+                }
+            },
+            "features": {
+                "tools": "Fai prospecting dal tuo account LinkedIn a un ritmo giornaliero sicuro. Un'app a pagamento.",
+                "lead-data": "Email di lavoro, numeri di telefono e dati aziendali, pagati con i tuoi crediti.",
+                "coworkers-work-together": "Uno trova gli account, il successivo scrive loro, un terzo registra la risposta.",
+                "mobile-app": "Leggi il brief e approva un follow-up tra una riunione e l'altra."
+            },
+            "faq": {
+                "1": {
+                    "question": "Funziona con il nostro CRM?",
+                    "answer": "HubSpot, Salesforce, Pipedrive e qualsiasi CRM con un'API o un server MCP si collegano. Uno senza nessuno dei due, il coworker lo apre sul suo schermo e lo compila come farebbe un commerciale."
+                },
+                "2": {
+                    "question": "Scriverà ai prospect senza che un commerciale controlli?",
+                    "answer": "Decidi tu. Parti con bozze che un commerciale approva, poi lascia che un coworker invii la prima email e il follow-up quando si fida di come scrive. Ogni risposta viene smistata, con il prossimo passo in bozza."
+                },
+                "3": {
+                    "question": "Quanto costa il prospecting su LinkedIn?",
+                    "answer": "LinkedIn Pro è un'app a pagamento: {linkedinPrice} al mese per account collegato, nella stessa fattura del tuo piano. I coworker leggono i profili da quell'account senza consumare crediti e rispettano un ritmo giornaliero consigliato, come 25 inviti al giorno."
+                },
+                "4": {
+                    "question": "Da dove arrivano i contatti?",
+                    "answer": "Dal tuo CRM, e da ricerche di email di lavoro, numeri di telefono e dati aziendali. Sono dati a pagamento, prelevati dai tuoi crediti Rerun, e il coworker ti chiede di approvare il costo stimato prima di acquistare."
+                },
+                "5": {
+                    "question": "Ogni commerciale può avere i suoi coworker?",
+                    "answer": "Sì. Le postazioni sono gratuite e illimitate su Pro. Dai a ogni team un Box e scegli chi vi accede. L'account LinkedIn di ogni commerciale occupa uno slot a pagamento."
+                }
+            }
+        },
+        "hospitality": {
+            "crumb": "Ospitalità",
+            "title": "Coworker AI per hotel, affitti e ristoranti.",
+            "lede": "Ospiti informati prima dell'arrivo, cambi biancheria programmati, recensioni risposte, menu con i prezzi giusti e lista eventi controllata. I coworker gestiscono il retro.",
+            "metaTitle": "Agenti AI per ospitalità: ospiti, recensioni, menu",
+            "metaDescription": "Coworker AI che informano ogni ospite in arrivo, programmano le pulizie, rispondono alle recensioni, calcolano i costi del menu e confrontano i fornitori.",
+            "wallTitle": "I coworker che hotel e ristoranti assumono per primi",
+            "wallLead": "Arrivi, recensioni, menu ed eventi. Ognuno è un modello che lavora nella tua posta, nei tuoi fogli e nella lingua dei tuoi ospiti.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "arrivi della settimana comunicati, turni di pulizia fissati"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "nuove recensioni lette, con una risposta in bozza per ciascuna"
+                },
+                "Wed": {
+                    "when": "Mercoledì 10:00",
+                    "task": "preventivi dei fornitori a confronto"
+                },
+                "Thu": {
+                    "when": "Giovedì 11:00",
+                    "task": "le tue recensioni confrontate con i locali vicini"
+                },
+                "Fri": {
+                    "when": "Venerdì 9:00",
+                    "task": "post del weekend scritti, pronti per il tuo sì"
+                }
+            },
+            "painsTitle": "Cosa si perde tra un servizio e l'altro",
+            "pains": {
+                "1": {
+                    "title": "Recensioni risposte con una settimana di ritardo",
+                    "body": "Una recensione negativa resta senza risposta mentre la legge il prossimo ospite. Un coworker legge ogni nuova recensione e prepara una risposta adatta."
+                },
+                "2": {
+                    "title": "Arrivi comunicati uno per uno",
+                    "body": "Codici, indicazioni e orari di check-in, inviati a mano a ogni ospite. Un coworker informa ogni ospite con i dati di accesso e programma le pulizie."
+                },
+                "3": {
+                    "title": "Piatti che fanno perdere soldi",
+                    "body": "I prezzi dei fornitori sono saliti e il menu no. Un coworker calcola il costo di ogni ricetta e ti dice cosa riprezzare, rivedere, promuovere o togliere."
+                }
+            },
+            "features": {
+                "tools": "Rispondi agli ospiti su WhatsApp dal tuo numero. Un'app a pagamento.",
+                "computer-use": "Un'extranet di prenotazioni senza API, usata sul suo schermo come farebbe una persona.",
+                "runs-24-7": "Un messaggio notturno lo sveglia quando la reception è chiusa.",
+                "mobile-app": "Approva una risposta a un ospite dal telefono, tra un servizio e l'altro."
+            },
+            "faq": {
+                "1": {
+                    "question": "Funziona con il mio sistema di prenotazioni?",
+                    "answer": "Se il tuo sistema di prenotazioni o channel manager ha un'API o un server MCP, si collega. Altrimenti il coworker lo apre sul suo schermo e lo legge o lo compila come farebbe il tuo staff."
+                },
+                "2": {
+                    "question": "Può rispondere agli ospiti su WhatsApp?",
+                    "answer": "Sì. WhatsApp Pro è un'app a pagamento: {whatsappPrice} al mese per numero collegato, nella stessa fattura del tuo piano. Un nuovo messaggio sveglia il coworker, che risponde dal tuo numero con testo, file e note vocali, e non scrive mai a sconosciuti."
+                },
+                "3": {
+                    "question": "Pubblicherà da solo le risposte alle recensioni?",
+                    "answer": "Prepara una risposta per ogni recensione che ne ha bisogno e confronta ciò che gli ospiti dicono di te con i locali vicini. Leggi le bozze e le pubblichi, oppure le approvi in blocco."
+                },
+                "4": {
+                    "question": "Può scrivere agli ospiti nella loro lingua?",
+                    "answer": "Sì. Traduce i messaggi agli ospiti, i menu e le pagine nelle lingue che parlano i tuoi ospiti, con i tuoi termini e il tuo tono, pronti per la revisione."
+                },
+                "5": {
+                    "question": "Pago per camera o per struttura?",
+                    "answer": "Né l'uno né l'altro. Un piano fa girare tutti i coworker che crei e le postazioni sono gratuite, così tutto il team può rispondere a un'approvazione. Metti ogni struttura in un Box a parte."
+                }
+            }
+        },
+        "local-business": {
+            "crumb": "Attività locali",
+            "title": "Coworker AI per le attività locali.",
+            "lede": "Recensioni risposte, messaggi dei clienti smistati, post della settimana scritti, fatture inviate e libri pronti per il commercialista, mentre tu servi chi hai davanti.",
+            "metaTitle": "Agenti AI per attività locali: recensioni, libri",
+            "metaDescription": "Coworker AI che rispondono alle recensioni, smistano i messaggi dei clienti, pubblicano su Google ogni settimana e tengono in ordine i libri.",
+            "wallTitle": "I coworker che un'attività locale assume per primi",
+            "wallLead": "Il banco, la vetrina e i libri. Ognuno è un modello da installare, collegare alla tua posta e attivare.",
+            "week": {
+                "Mon": {
+                    "when": "Lunedì 8:00",
+                    "task": "recensioni del weekend lette, con una risposta in bozza per ciascuna"
+                },
+                "Tue": {
+                    "when": "Martedì 9:00",
+                    "task": "messaggi dei clienti smistati, due lasciati a te"
+                },
+                "Wed": {
+                    "when": "Mercoledì 10:00",
+                    "task": "dove ti posizioni su Google rispetto ai concorrenti"
+                },
+                "Thu": {
+                    "when": "Giovedì 9:00",
+                    "task": "post della settimana prossima scritti, pronti per il tuo via"
+                },
+                "Fri": {
+                    "when": "Venerdì 16:00",
+                    "task": "fatture della settimana inviate, pagamenti abbinati"
+                }
+            },
+            "painsTitle": "Cosa lascia indietro una giornata piena",
+            "pains": {
+                "1": {
+                    "title": "Una brutta recensione in cima",
+                    "body": "I clienti leggono prima la recensione più recente. Un coworker legge ogni nuova recensione, su Google e altrove, e prepara una risposta lo stesso giorno."
+                },
+                "2": {
+                    "title": "Messaggi risposti dopo la chiusura",
+                    "body": "Le domande arrivano mentre servi e la serata se ne va a rispondere. Un coworker le smista e prepara ogni risposta dai tuoi prezzi e orari."
+                },
+                "3": {
+                    "title": "Una scatola di scontrini",
+                    "body": "I libri aspettano finché il commercialista non li chiede. Un coworker sollecita ogni mese le ricevute mancanti e prepara la dichiarazione IVA, con una fonte per ogni cifra."
+                }
+            },
+            "features": {
+                "chief-of-staff": "Di' cosa ti serve in una frase. Crea e istruisce il coworker giusto.",
+                "second-brain": "I tuoi prezzi, orari di apertura e servizi, letti prima di ogni risposta.",
+                "tools": "Rispondi ai clienti su WhatsApp dal tuo numero. Un'app a pagamento.",
+                "mobile-app": "Approva una risposta o una fattura dal telefono, dietro al bancone."
+            },
+            "faq": {
+                "1": {
+                    "question": "Devo essere tecnico?",
+                    "answer": "No. Il Chief of Staff legge il tuo sito, scrive ciò che impara nel Brain e crea con te i tuoi primi coworker. Tu colleghi la posta e approvi ciò che propongono."
+                },
+                "2": {
+                    "question": "Può rispondere ai clienti su WhatsApp?",
+                    "answer": "Sì. WhatsApp Pro è un'app a pagamento: {whatsappPrice} al mese per numero collegato, nella stessa fattura del tuo piano. Un nuovo messaggio sveglia il coworker e risponde dal tuo numero. Rispetta un ritmo giornaliero consigliato e non scrive mai a sconosciuti."
+                },
+                "3": {
+                    "question": "Può rispondere alle mie recensioni su Google?",
+                    "answer": "Legge cosa dicono di te i clienti tra recensioni, ricerche e Reddit, ti confronta con la concorrenza e prepara una risposta per ogni recensione che ne ha bisogno, da pubblicare tu."
+                },
+                "4": {
+                    "question": "Mi tiene la contabilità?",
+                    "answer": "Propone le scritture di fine mese, sollecita le ricevute mancanti e prepara la tua dichiarazione IVA con la fonte dietro ogni cifra. Il tuo commercialista la controlla e la presenta."
+                },
+                "5": {
+                    "question": "Come lo provo?",
+                    "answer": "Pro parte con una prova gratuita di {trialDays} giorni. Un piano copre tutti i coworker che crei e le postazioni sono gratuite, così anche chi sta al banco può rispondere a un'approvazione."
+                }
+            }
+        }
+    }
+}

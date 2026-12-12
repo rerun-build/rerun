@@ -1,0 +1,108 @@
+{
+    "story": {
+        "label": "Il tuo Rewind {year}",
+        "close": "Chiudi",
+        "previous": "Indietro",
+        "next": "Avanti",
+        "soundOn": "Riproduci la musica",
+        "soundOff": "Disattiva la musica"
+    },
+    "intro": {
+        "kicker": "Rewind {year}",
+        "title": "Un anno di {workspace}",
+        "firstDays": "I tuoi primi {days, plural, one {# giorno} other {# giorni}} con {maker}",
+        "team": "{count, plural, one {# coworker} other {# coworker}} nel team"
+    },
+    "hours": {
+        "kicker": "Tempo di lavoro",
+        "unit": "ore",
+        "weeks": "Sono {weeks, plural, one {# settimana} other {# settimane}} di lavoro a tempo pieno.",
+        "people": "Sono {people} persone al lavoro a tempo pieno, tutto l'anno.",
+        "runs": "In {runs} esecuzioni.",
+        "legend": "Una figura è una persona che lavora a tempo pieno per un anno"
+    },
+    "night": {
+        "kicker": "Mentre dormivi",
+        "unit": "esecuzioni tra le 23 e le 7",
+        "share": "Il {percent}% di tutto quello che ha fatto il tuo team.",
+        "midnight": "00:00",
+        "noon": "12:00"
+    },
+    "mvp": {
+        "kicker": "Coworker dell'anno",
+        "runs": "{runs} esecuzioni · {hours} ore",
+        "busiest": "Giorno più intenso: {date}, {runs} esecuzioni",
+        "rest": "Il resto del team"
+    },
+    "marathon": {
+        "kicker": "La maratona",
+        "lead": "{coworker} ha passato",
+        "on": "su un solo compito"
+    },
+    "apps": {
+        "kicker": "Il tuo stack",
+        "title": "{app} usata {calls} volte",
+        "calls": "{calls} chiamate"
+    },
+    "reading": {
+        "kicker": "Lettura e scrittura",
+        "pages": "pagine web lette",
+        "words": "parole scritte",
+        "books": "Quanto {books, plural, one {# copia} other {# copie}} di Guerra e pace.",
+        "files": "{files} file consegnati"
+    },
+    "memory": {
+        "kicker": "Quello che ricordano di più",
+        "recalls": "Richiamato {recalls} volte da {coworker}"
+    },
+    "persona": {
+        "kicker": "Il tuo team è",
+        "top": "Nel {percent}% migliore dei workspace {maker}",
+        "night-shift": {
+            "title": "Il turno di notte",
+            "line": "Il grosso del lavoro si fa a luci spente."
+        },
+        "lead-machine": {
+            "title": "La macchina dei lead",
+            "line": "Prospect in entrata, pipeline in uscita, ogni giorno."
+        },
+        "conductor": {
+            "title": "Il direttore d'orchestra",
+            "line": "Coworker che si passano il lavoro come in un'orchestra."
+        },
+        "researcher": {
+            "title": "Il ricercatore",
+            "line": "Legge tutto, poi lo mette per iscritto."
+        }
+    },
+    "share": {
+        "kicker": "Condividi il tuo Rewind",
+        "download": "Scarica",
+        "copyLink": "Copia il link",
+        "share": "Condividi",
+        "hours": "ore di lavoro",
+        "runs": "esecuzioni",
+        "mvp": "Coworker dell'anno",
+        "apps": "App più usate",
+        "made": "Fatto con {maker}",
+        "shareTitle": "Il nostro Rewind {year}",
+        "copied": "Link copiato",
+        "copyFailed": "Non è stato possibile copiare il link.",
+        "shareFailed": "Non è stato possibile aggiornare il link. Riprova.",
+        "downloadFailed": "Non è stato possibile creare la scheda. Riprova.",
+        "stopSharing": "Smetti di condividere",
+        "stopped": "Il link pubblico è disattivato",
+        "publicTitle": "Rendere pubblico il tuo Rewind?",
+        "publicDescription": "Chiunque abbia il link vede la storia del tuo anno: ore, esecuzioni, coworker e app. La memoria dell'anno resta privata. Puoi disattivare il link in qualsiasi momento.",
+        "publicConfirm": "Rendi pubblico"
+    },
+    "corner": {
+        "title": "Il tuo Rewind {year} è pronto",
+        "dismiss": "Nascondi",
+        "menu": "Rewind {year}"
+    },
+    "publicPage": {
+        "title": "Rewind {year} di {workspace}",
+        "description": "{hours, plural, one {# ora} other {# ore}} di lavoro e {runs, plural, one {# esecuzione} other {# esecuzioni}}, raccontate come una storia."
+    }
+}

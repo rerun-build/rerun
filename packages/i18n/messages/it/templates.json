@@ -1,0 +1,309 @@
+{
+    "installFeedback": {
+        "noLongerAvailable": "\"{title}\" non è più disponibile",
+        "alreadyOnBoard": "\"{title}\" è già sulla tua board",
+        "alreadyOnBoardHint": "I suoi coworker si aprono dove li avevi lasciati.",
+        "notImported": "Impossibile importare {name}.",
+        "inactiveCount": "{count, plural, one {# è inattivo: il tuo piano non ha uno slot coworker libero.} other {# sono inattivi: il tuo piano non ha slot coworker liberi.}}",
+        "landed": "{count, plural, one {# coworker di \"{title}\" è arrivato sulla tua board} other {# coworker di \"{title}\" sono arrivati sulla tua board}}",
+        "openOne": "Aprine uno e avvia la sua installazione: collega con te ciò che gli serve.",
+        "landedInactive": "È arrivato inattivo: il tuo piano non ha uno slot coworker libero.",
+        "agentLanded": "\"{name}\" è arrivato sulla tua board",
+        "openIt": "Aprilo e avvia la sua installazione: collega con te ciò che gli serve.",
+        "webhooksMoved": "{count, plural, one {# webhook ha un nuovo URL: punta i tuoi servizi all'indirizzo della copia.} other {# webhook hanno un nuovo URL: punta i tuoi servizi all'indirizzo della copia.}}",
+        "schedulesDoubled": "{count, plural, one {# pianificazione viene eseguita anche sulla copia. Disattivala se il lavoro non deve essere fatto due volte.} other {# pianificazioni vengono eseguite anche sulla copia. Disattivale se il lavoro non deve essere fatto due volte.}}",
+        "copyReady": "Porta con sé tutto ciò che aveva l'originale ed è pronta all'uso.",
+        "prepareBoxFailed": "Impossibile preparare il tuo Box",
+        "settingUp": "Configuro \"{title}\"",
+        "settingUpHint": "I tuoi coworker compariranno sulla board tra un istante.",
+        "setUpFailed": "Impossibile configurare \"{title}\""
+    },
+    "connectors": {
+        "none": "Nessuna app necessaria",
+        "label": "App: {names}"
+    },
+    "creator": {
+        "rerunTeam": "Team {brand}"
+    },
+    "about": {
+        "showMore": "Mostra di più",
+        "showLess": "Mostra meno"
+    },
+    "agentCard": {
+        "comesWith": "Include",
+        "apps": "App",
+        "skills": "Skill",
+        "schedules": "Attività pianificate",
+        "webhooks": "Webhook",
+        "more": "+{count} altri"
+    },
+    "detail": {
+        "coworkers": "Coworker",
+        "useCases": "Casi d'uso",
+        "alsoDoes": "{coworker} fa anche",
+        "apps": "App",
+        "setupTime": "Configurazione",
+        "minutes": "{minutes} min",
+        "category": "Categoria",
+        "about": "Informazioni",
+        "whatYouNeed": "Cosa ti serve",
+        "carousel": "coworker in questo template",
+        "securityTitle": "Sicurezza",
+        "securityBody": "Credenziali e dati privati sono stati rimossi da questo template. Le app arrivano scollegate: le autorizzi dopo l'importazione."
+    },
+    "library": {
+        "title": "Libreria dei template",
+        "templates": "Template",
+        "hideDetails": "Nascondi i dettagli",
+        "newCoworker": "Nuovo coworker",
+        "createCoworker": "Crea un nuovo coworker",
+        "filters": {
+            "app": "App",
+            "status": "Stato"
+        },
+        "search": {
+            "placeholder": "Cerca template",
+            "clear": "Cancella la ricerca"
+        },
+        "mode": {
+            "coworkers": "Coworker",
+            "use-cases": "Casi d'uso"
+        },
+        "nav": {
+            "discover": "Scopri",
+            "all": "Tutti"
+        },
+        "heading": {
+            "coworkers": "{count, plural, one {# coworker} other {# coworker}}",
+            "useCases": "{count, plural, one {# caso d'uso} other {# casi d'uso}}",
+            "results": "Risultati per “{query}”",
+            "discoverEmpty": "I template che crei compaiono qui.",
+            "discover": "Coworker già pronti, creati da chi li usa."
+        },
+        "discover": {
+            "seeAll": "Vedi tutti",
+            "forYou": "Per te",
+            "forYouSubtitle": "Scelti in base al tuo settore e alle app che usi.",
+            "featured": "In evidenza",
+            "featuredSubtitle": "Configurazioni scelte a mano da guardare per prime.",
+            "justAdded": "Appena aggiunti",
+            "justAddedSubtitle": "Gli ultimi template pubblicati su {brand}."
+        },
+        "empty": {
+            "filtered": "Nessun template corrisponde a questi filtri",
+            "none": "Ancora nessun template qui",
+            "selfHosted": "Recluta un coworker, poi salvalo come template.",
+            "cloud": "Crealo tu e vendilo su Rerun.",
+            "become": "Diventa un esperto Rerun"
+        }
+    },
+    "scratch": {
+        "title": "Parti da zero",
+        "description": "Nessun template. Dai un nome al tuo coworker e trascinalo sulla griglia."
+    },
+    "section": {
+        "back": "Torna a tutti i template",
+        "filterBy": "Filtra per {title}"
+    },
+    "authoring": {
+        "prefill": "Compilazione magica",
+        "altText": "Scrivi il testo alternativo",
+        "content": {
+            "title": "Contenuto",
+            "tagline": "Slogan",
+            "taglineHelp": "{count}/{limit}, una frase.",
+            "taglinePlaceholder": "Trova potenziali clienti, scrive il primo contatto e ricontatta finché non rispondono.",
+            "longDescription": "Descrizione lunga",
+            "longDescriptionPlaceholder": "Cosa fa questo template, a chi è rivolto e cosa serve per farlo funzionare."
+        },
+        "faq": {
+            "title": "FAQ",
+            "hint": "Mostrate nella pagina pubblica e inviate ai motori di ricerca come dati strutturati FAQ.",
+            "empty": "Nessuna domanda. Compilale o aggiungine una.",
+            "question": "Domanda",
+            "questionPlaceholder": "Quali account devo collegare?",
+            "answer": "Risposta",
+            "answerPlaceholder": "Due o tre frasi che rispondono da sole.",
+            "remove": "Rimuovi questa domanda",
+            "add": "Aggiungi una domanda"
+        },
+        "media": {
+            "title": "Media",
+            "videoUrl": "URL del video",
+            "videoPlaceholder": "https://youtube.com/watch?v=… o un link Loom",
+            "ogImage": "Immagine OG personalizzata",
+            "ogImagePlaceholder": "Lascia vuoto per generarne una",
+            "ogImageHelp": "Impostala solo per una card social su misura.",
+            "gallery": "Galleria",
+            "galleryHelp": "Facoltativa: le card mostrano la board dei coworker. Queste immagini illustrano la pagina di dettaglio: la prima è in primo piano e una generata finisce lì. Salva per conservarle. Il testo alternativo è consigliato: finiscono in una pagina indicizzata.",
+            "altCover": "Alt text (copertina)",
+            "alt": "Alt text",
+            "cover": "Copertina",
+            "remove": "Rimuovi",
+            "dropOverlay": "Rilascia le immagini",
+            "uploading": "Caricamento…",
+            "drop": "Rilascia qui le immagini o clicca per scegliere"
+        },
+        "meta": {
+            "title": "Metadati",
+            "titleLabel": "Titolo",
+            "titlePlaceholder": "SDR outbound",
+            "slug": "Slug",
+            "category": "Categoria",
+            "setupTime": "Tempo di configurazione (minuti)",
+            "setupTimeHelp": "Mostrato nella pagina pubblica. Sii onesto sulle app.",
+            "tags": "Tag",
+            "tagsPlaceholder": "outreach, vendite, automazione",
+            "tagsHelp": "Separati da virgole. Usati per filtrare nella pagina pubblica.",
+            "metaTitle": "Meta title",
+            "metaTitlePlaceholder": "{title}, template di coworker AI",
+            "metaTitleDefault": "Predefinito: il titolo",
+            "metaDescription": "Meta description",
+            "metaDescriptionHelp": "{count}/{limit}, da {min} a {limit} caratteri per pubblicare.",
+            "metaDescriptionPlaceholder": "Una o due frasi per i risultati di ricerca."
+        }
+    },
+    "capture": {
+        "failedRequest": "La richiesta non è andata a buon fine. Controlla la connessione e riprova.",
+        "steps": {
+            "select": {
+                "title": "Cattura i coworker",
+                "description": "Scegli i coworker la cui cartella diventerà questo template."
+            },
+            "review": {
+                "title": "Verifica di sicurezza",
+                "description": "Controlla cosa porta con sé ogni coworker, poi conferma prima di catturare."
+            },
+            "done": {
+                "title": "Catturato",
+                "description": "Gli archivi sono salvati e il template ora descrive questi coworker."
+            }
+        },
+        "stages": {
+            "title": {
+                "title": "Dai un nome al template",
+                "description": "La bozza viene salvata appena confermi.",
+                "points": {
+                    "private": "Privato fino alla pubblicazione",
+                    "signed": "Firmato con il tuo nome"
+                }
+            },
+            "select": {
+                "title": "Scegli i tuoi coworker",
+                "description": "La cartella del coworker viene copiata così com'è.",
+                "points": {
+                    "snapshot": "Un'istantanea, non un collegamento",
+                    "edits": "Le modifiche successive restano a te"
+                }
+            },
+            "review": {
+                "title": "Verifica di sicurezza",
+                "description": "I segreti vengono rimossi prima che qualcosa lasci il Box.",
+                "points": {
+                    "env": "Valori env cancellati",
+                    "apps": "App reimpostate",
+                    "scan": "Scansione dei segreti su file e percorsi",
+                    "memories": "Memorie lasciate fuori"
+                }
+            },
+            "done": {
+                "title": "Cattura",
+                "description": "L'archivio è salvato in privato e descrive il template.",
+                "points": {
+                    "stored": "Conservato al sicuro",
+                    "warnings": "Avvisi, non sorprese"
+                }
+            }
+        },
+        "select": {
+            "emptyTitle": "Nessun coworker da catturare",
+            "emptyDescription": "Crea prima un coworker in un Box, poi torna qui.",
+            "box": "Box",
+            "boxPlaceholder": "Scegli il Box che contiene i coworker",
+            "boxFallback": "Box",
+            "coworkers": "Coworker",
+            "coworkersIn": "Coworker in {box}",
+            "search": "Cerca per nome o handle",
+            "selected": "{selected} su {total} selezionati",
+            "clear": "Deseleziona",
+            "selectAll": "Seleziona tutti",
+            "noMatch": "Nessun coworker corrisponde."
+        },
+        "review": {
+            "reviewed": "{approved} su {total, plural, one {# coworker verificato} other {# coworker verificati}}",
+            "files": "{kept} di {total} file, {size}",
+            "tools": "Strumenti",
+            "apps": "App",
+            "skills": "Skill",
+            "schedules": "Pianificazioni",
+            "oneShot": "Una tantum",
+            "webhooks": "Webhook",
+            "memories": "Memorie",
+            "memoriesNote": "{count} registrate, escluse dall'archivio per impostazione predefinita",
+            "removed": "Rimosso in uscita",
+            "toProvide": "Da fornire di nuovo su una copia",
+            "envKeys": "Chiavi env",
+            "flagged": "File segnalati",
+            "flaggedKept": "{kept} di {total} file che sembrano contenere una credenziale sono ancora inclusi. Viaggeranno nell'archivio.",
+            "flaggedOut": "{count, plural, one {# file sembra contenere una credenziale: resta fuori.} other {# file sembrano contenere una credenziale: restano fuori.}}",
+            "install": "Installazione",
+            "filesGroup": "File",
+            "hideFolder": "Nascondi la cartella",
+            "showFolder": "Mostra la cartella",
+            "kept": "{kept} di {total} mantenuti",
+            "confirm": "Ho verificato cosa porta con sé questo coworker",
+            "answerFirst": "Rispondi prima alla domanda qui sopra.",
+            "writeFirst": "Scrivi prima le istruzioni di installazione qui sopra.",
+            "flaggedTravel": "{count} file segnalati viaggeranno nell'archivio.",
+            "nothingSecret": "Nulla in questo elenco è un segreto che non dovrebbe essere distribuito.",
+            "more": "+{count} altri"
+        },
+        "tree": {
+            "collapse": "Comprimi",
+            "expand": "Espandi",
+            "flagged": "{count} segnalati"
+        },
+        "done": "{count, plural, one {# coworker catturato} other {# coworker catturati}}. Le loro skill, pianificazioni e app ora descrivono questo template.",
+        "panel": {
+            "inspect": "Ispeziona {count, plural, =0 {i coworker} one {# coworker} other {# coworker}}",
+            "reviewEach": "Verifica ogni coworker per abilitare la cattura ({approved}/{total})",
+            "back": "Indietro",
+            "capture": "Cattura"
+        },
+        "dialog": {
+            "cancel": "Annulla",
+            "done": "Fatto"
+        }
+    },
+    "categories": {
+        "agencies": "Agenzie",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Vendite",
+        "recruiting": "Recruiting",
+        "real-estate": "Immobiliare",
+        "legal": "Legale e conformità",
+        "creators": "Creator",
+        "productivity": "Produttività",
+        "other": "Altro"
+    },
+    "status": {
+        "draft": "Bozza",
+        "in_review": "In revisione",
+        "published": "Pubblicato",
+        "unlisted": "Non in elenco",
+        "archived": "Archiviato"
+    },
+    "cta": {
+        "place": "{count, plural, one {Posiziona # coworker} other {Posiziona # coworker}}",
+        "placeCaption": "{count, plural, one {Trascinalo sulla tua board, pronto all'uso.} other {Trascinali sulla tua board, pronti all'uso.}}",
+        "trialInstall": "Prova gratis e installa",
+        "planInstall": "Abbonati a {plan}/mese e installa",
+        "useTemplate": "Usa questo template",
+        "nothingCaptured": "Nessun coworker è ancora stato catturato in questo template.",
+        "open": "Apri {name}",
+        "alreadyOnBoard": "Già sulla tua board.",
+        "installAgain": "Installa di nuovo"
+    },
+    "boardAlt": "Board dei coworker di {title}"
+}

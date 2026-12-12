@@ -1,0 +1,787 @@
+{
+    "actions": {
+        "copy": "Copia",
+        "copied": "Copiato",
+        "connect": "Collega",
+        "cancel": "Annulla",
+        "continue": "Continua",
+        "notNow": "Non ora",
+        "copiedExclaim": "Copiato!"
+    },
+    "messageActions": {
+        "edit": "Modifica",
+        "regenerate": "Rigenera",
+        "copy": "Copia",
+        "copyLink": "Copia link",
+        "link": "Link",
+        "delete": "Elimina",
+        "editHint": "Le risposte dopo questo messaggio vengono sostituite.",
+        "cancel": "Annulla",
+        "send": "Invia",
+        "copied": "Messaggio copiato",
+        "selectionCopied": "Selezione copiata",
+        "linkCopied": "Link copiato",
+        "deleted": "Messaggio eliminato",
+        "deleteTitle": "Eliminare questo messaggio?",
+        "deleteUserDescription": "Anche {name} non lo vedrà più. Le risposte restano nella conversazione.",
+        "deleteReplyDescription": "Esce dalla conversazione e anche {name} non lo vedrà più.",
+        "voiceNotEditable": "Un messaggio vocale non può essere modificato.",
+        "busy": "Aspetta che la risposta finisca prima di modificare un messaggio.",
+        "engineOutdated": "Aggiorna la macchina di questo workspace per modificare i messaggi.",
+        "notReady": "Questo messaggio è ancora in fase di salvataggio. Riprova tra un momento.",
+        "failed": "Impossibile modificare il messaggio. Riprova."
+    },
+    "sources": {
+        "used": "{count, plural, one {# fonte usata} other {# fonti usate}}"
+    },
+    "draft": {
+        "label": "Bozza"
+    },
+    "mcpServer": {
+        "failed": "Impossibile collegare {name}",
+        "notAdded": "Non aggiunto",
+        "added": "{name} aggiunto",
+        "custom": "Server MCP personalizzato",
+        "customWithHost": "Server MCP personalizzato · {host}"
+    },
+    "mcpSignIn": {
+        "title": "Accedi a {name}"
+    },
+    "mentions": {
+        "coworkers": "Coworker",
+        "people": "Persone",
+        "coworkersAndPeople": "Coworker e persone",
+        "commands": "Comandi",
+        "skills": "Skill",
+        "computers": "Computer",
+        "button": "Menziona un coworker, una skill o un computer",
+        "coworker": {
+            "action": "Menziona un coworker",
+            "description": "Porta un coworker in questa conversazione",
+            "empty": "Ancora nessun altro coworker in questo workspace",
+            "descriptionWithPeople": "Coinvolgi un coworker o avvisa un collega",
+            "emptyWithPeople": "Nessun coworker o collega corrisponde"
+        },
+        "skill": {
+            "action": "Usa una skill",
+            "description": "Esegui una procedura salvata",
+            "empty": "Questo coworker non ha ancora skill"
+        },
+        "computer": {
+            "action": "Usa un computer",
+            "description": "Lascia che il tuo coworker lavori su un computer collegato",
+            "empty": "Ancora nessun computer collegato"
+        },
+        "cantSee": "Non vede {box}",
+        "cantSeeReason": "{name} non vede il Box {box}, quindi non riceverebbe questo"
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# fonte} other {# fonti}}",
+        "emailsVerified": "{valid} email verificate su {checked}"
+    },
+    "tableCard": {
+        "openDisabledReason": "Apri questo coworker dalla board per sfogliare il suo database."
+    },
+    "conversation": {
+        "emptyTitle": "Ancora nessun messaggio",
+        "emptyDescription": "Avvia una conversazione per vedere qui i messaggi",
+        "scrollToLatest": "Vai all'ultimo messaggio",
+        "loadOlderFailed": "Impossibile caricare i messaggi precedenti. Riprova"
+    },
+    "brainProposal": {
+        "create": "Nuova pagina del Brain: {title}",
+        "edit": "Modifica al Brain: {title}",
+        "description": "Proposta in attesa di revisione. Nulla cambia finché qualcuno non la accetta.",
+        "review": "Rivedi"
+    },
+    "attachments": {
+        "attach": "Allega file",
+        "open": "Apri {name}",
+        "position": "{current} / {total}",
+        "previous": "Allegato precedente",
+        "next": "Allegato successivo",
+        "download": "Scarica",
+        "waiting": "In attesa",
+        "finishing": "Completamento",
+        "progress": "{percent}%",
+        "progressWithEta": "{percent}% · {eta}",
+        "fileFallback": "file",
+        "uploading": "Caricamento di {name}",
+        "retryUpload": "Riprova il caricamento",
+        "cancelUpload": "Annulla il caricamento",
+        "remove": "Rimuovi allegato",
+        "openMore": "Apri altri {count}",
+        "uploadFailed": "Caricamento non riuscito",
+        "uploadingProgress": "Caricamento · {percent}%",
+        "retryUploading": "Riprova il caricamento di {name}",
+        "removeNamed": "Rimuovi {name}"
+    },
+    "screen": {
+        "openBrowser": "Apri il browser",
+        "takeControl": "Prendi il controllo"
+    },
+    "composer": {
+        "link": {
+            "open": "Apri",
+            "unlink": "Scollega"
+        },
+        "subscriptionCta": "Hai già un abbonamento AI? Usalo con questo coworker.",
+        "placeholder": "Scrivi @ per un coworker, / per una skill, # per un computer",
+        "placeholderNoSkill": "Scrivi @ per un coworker, # per un computer",
+        "attachmentsMissing": "Alcuni allegati non sono stati caricati. Rimuovili e allegali di nuovo prima di inviare.",
+        "attachmentsFailed": "{count, plural, one {# allegato non è stato caricato. Riprova o rimuovilo prima di inviare.} other {# allegati non sono stati caricati. Riprova o rimuovili prima di inviare.}}",
+        "noFiles": "Questa chat non può ancora ricevere file.",
+        "sendFailed": "Impossibile inviare il messaggio",
+        "openEditor": "Apri l'editor completo",
+        "stop": "Ferma l'esecuzione in corso",
+        "editor": {
+            "title": "Scrivi il tuo messaggio",
+            "description": "Spazio per strutturare un messaggio lungo. Invio va a capo.",
+            "hint": "Invia con Cmd + Invio",
+            "cancel": "Annulla",
+            "send": "Invia"
+        },
+        "sidePlaceholder": "Chiedi senza fermare {name}"
+    },
+    "message": {
+        "showLess": "Mostra meno",
+        "showMore": "Mostra di più",
+        "openFile": "Apri {path}",
+        "goodResponse": "Risposta utile",
+        "badResponse": "Risposta non utile",
+        "regenerate": "Rigenera",
+        "relayedFor": "{named, select, yes {{name} per {person}} other {Chief of Staff per {person}}}",
+        "notified": "{count, plural, one {{names} è stato avvisato} other {{names} sono stati avvisati}}"
+    },
+    "installGate": {
+        "title": "Configura {name}",
+        "inProgressTitle": "{name} è in fase di configurazione",
+        "inProgressHint": "In un'altra conversazione",
+        "facts": "{apps, plural, =0 {~{minutes} min} one {# app · ~{minutes} min} other {# app · ~{minutes} min}}",
+        "continue": "Continua la configurazione",
+        "installing": "Installazione",
+        "install": "Installa {name}",
+        "skip": "Salta per ora"
+    },
+    "activity": {
+        "thinking": "Sto pensando...",
+        "processing": "Elaboro la tua richiesta...",
+        "crafting": "Preparo una risposta...",
+        "writing": "Scrivo...",
+        "runningTool": "Eseguo {tool}",
+        "waitingOn": "In attesa di {name}",
+        "building": "Creo {name}",
+        "buildingCoworkers": "Creo {count, plural, one {# coworker} other {# coworker}} · {done} completati",
+        "waitingOnSubCoworkers": "In attesa di {count, plural, one {# sub-coworker} other {# sub-coworker}} · {done} completati"
+    },
+    "hitlCue": {
+        "question": "{count, plural, =0 {Domanda in attesa} one {Domanda in attesa} other {# domande in attesa}}",
+        "approval": "{count, plural, =0 {Approvazione richiesta} one {Approvazione richiesta} other {# approvazioni richieste}}",
+        "secret": "{count, plural, =0 {Credenziale richiesta} one {Credenziale richiesta} other {# credenziali richieste}}",
+        "mcpNamed": "Accedi a {name}",
+        "mcp": "Accesso richiesto",
+        "service": "{count, plural, =0 {App da collegare} one {App da collegare} other {# app da collegare}}",
+        "takeover": "Tocca a te sullo schermo",
+        "spend": "Spesa da approvare",
+        "computer": "Approva un comando su #{computer}",
+        "computerLink": "Collega il tuo computer",
+        "feature": "Richiesta da inviare al team {brand}"
+    },
+    "pendingHitl": {
+        "goTo": "{label}, vai"
+    },
+    "reasoning": {
+        "thinking": "Sto pensando...",
+        "thought": "Ragionamento"
+    },
+    "secretRequest": {
+        "saveFailed": "Impossibile salvare le credenziali"
+    },
+    "brainChange": {
+        "headline": {
+            "saved": "Brain aggiornato: {title}",
+            "created": "Nuova pagina del Brain: {title}",
+            "deleted": "Rimossa dal Brain: {title}",
+            "accepted": "Modifica accettata: {title}",
+            "acceptedBy": "Modifica di {name} accettata: {title}",
+            "dismissed": "Modifica scartata: {title}",
+            "dismissedBy": "Modifica di {name} scartata: {title}"
+        },
+        "notes": {
+            "saved": "Salvata. Ogni coworker la legge dalla prossima esecuzione.",
+            "deleted": "Nessun coworker la legge più. La cronologia è conservata.",
+            "accepted": "Salvata. Ogni coworker la legge dalla prossima esecuzione.",
+            "dismissed": "La pagina non è cambiata."
+        },
+        "undone": "Annullata: {title}",
+        "undoneNote": "La versione precedente è tornata.",
+        "undo": "Annulla",
+        "open": "Apri"
+    },
+    "compaction": {
+        "running": "Compattazione del contesto…",
+        "failed": "Compattazione non riuscita",
+        "done": "Contesto compattato",
+        "summarized": "{count, plural, one {# messaggio precedente riassunto} other {# messaggi precedenti riassunti}}",
+        "recovered": "~{tokens} token recuperati"
+    },
+    "routeDivider": {
+        "label": "Smart routing",
+        "otherwise": "Tutto il resto",
+        "why": "Perché",
+        "whyTitle": "Perché {route}",
+        "boundary": {
+            "first-message": "Lo Smart routing ha letto il primo messaggio di questa chat.",
+            "compaction": "Lo Smart routing ha riletto il messaggio dopo che questa chat è stata riassunta.",
+            "idle": "Lo Smart routing ha riletto il messaggio dopo una pausa più lunga di quanto la cache conservi una chat."
+        },
+        "matched": "Corrisponde alla regola:",
+        "matchedSure": "Regola trovata, certezza {percent}%:",
+        "unsure": "Nessuna regola corrisponde chiaramente, quindi questa chat usa {model}, il modello di ripiego.",
+        "unavailable": "Lo Smart routing non ha risposto in tempo, quindi questa chat usa {model}, il modello di ripiego.",
+        "stays": "Questa chat resta su {model} fino alla prossima pausa o al prossimo riassunto, così la cache continua a funzionare."
+    },
+    "providerSwitch": {
+        "limit": "Limite di {plan} raggiunto · {model}",
+        "limitUntil": "Limite di {plan} raggiunto · {model} fino alle {time}",
+        "limitUntilDate": "Limite di {plan} raggiunto · {model} fino al {date}, {time}",
+        "back": "{plan} azzerato. Di nuovo su {model}."
+    },
+    "limitPause": {
+        "resumesAt": "riprende alle {time}",
+        "resumesOn": "riprende {date}, {time}",
+        "resuming": "riprende ora",
+        "switch": "Cambia modello"
+    },
+    "scheduledRun": {
+        "label": "Esecuzione pianificata",
+        "viewPrompt": "Vedi il prompt",
+        "promptTitle": "Prompt di {name}"
+    },
+    "steps": {
+        "count": "{count, plural, one {# passaggio} other {# passaggi}}",
+        "countWithFailures": "{count, plural, one {# passaggio} other {# passaggi}}, {failed} non riusciti",
+        "failed": "{failed} non riusciti",
+        "thinking": "Ragionamento",
+        "compacting": "Compattazione"
+    },
+    "subRun": {
+        "failuresInARow": "{count} errori di fila",
+        "idle": "Inattivo da {minutes} min",
+        "stopTask": "Ferma questa attività",
+        "stopped": "Fermata, lavoro parziale conservato",
+        "stoppedWithRun": "Fermata con l'esecuzione",
+        "failed": "Non riuscita",
+        "earlier": "+{count} precedenti",
+        "verbs": {
+            "search": "Cerco {summary}",
+            "read": "Leggo {summary}",
+            "browse": "Navigo {summary}",
+            "run": "Eseguo {summary}",
+            "write": "Scrivo {summary}",
+            "edit": "Modifico {summary}"
+        }
+    },
+    "triggerPayload": {
+        "truncated": "troncato",
+        "empty": "Nessun payload",
+        "payload": "Payload"
+    },
+    "voice": {
+        "sendFailed": "Impossibile inviare questa registrazione.",
+        "sendFailedHint": "Riprova o scartala.",
+        "waitingForMicrophone": "In attesa del microfono...",
+        "microphone": "Microfono...",
+        "transcribing": "Trascrizione...",
+        "hideTranscript": "Nascondi la trascrizione",
+        "transcript": "Trascrizione",
+        "copyTranscript": "Copia la trascrizione",
+        "pause": "Pausa",
+        "play": "Riproduci il messaggio vocale",
+        "seek": "Cerca",
+        "record": "Registra un messaggio vocale",
+        "discard": "Scarta",
+        "discardLabel": "Scarta la registrazione",
+        "retry": "Riprova",
+        "send": "Invia",
+        "retryLabel": "Riprova a inviare la registrazione",
+        "sendLabel": "Invia la registrazione",
+        "unsupported": "I messaggi vocali non sono supportati in questo browser.",
+        "microphoneBlocked": "L'accesso al microfono è bloccato. Consentilo nelle impostazioni del browser per registrare.",
+        "noMicrophone": "Nessun microfono disponibile.",
+        "startFailed": "Impossibile avviare la registrazione.",
+        "nothingHeard": "Non si sente nulla in questa registrazione.",
+        "voiceMessageFailed": "Impossibile inviare il messaggio vocale.",
+        "nothingRecorded": "Non è stato registrato nulla."
+    },
+    "agentInstall": {
+        "started": "Installazione avviata",
+        "complete": "Installazione completata",
+        "viewGuide": "Vedi la guida",
+        "guideTitle": "Guida di {name}"
+    },
+    "setupEvents": {
+        "notificationSent": "Ti ha inviato una notifica",
+        "read": "Lettura",
+        "schedulesOn": "{count, plural, one {# pianificazione attiva} other {# pianificazioni attive}}",
+        "triggersOn": "{count, plural, one {# trigger attivo} other {# trigger attivi}}",
+        "setUp": "{name} è configurato",
+        "setupComplete": "Configurazione completata",
+        "connectedHint": "Collegato, il coworker può usarlo",
+        "signInHint": "Accedi una volta così il coworker può usarlo",
+        "connected": "Collegato",
+        "signIn": "Accedi"
+    },
+    "takeover": {
+        "opened": "Il browser è aperto sul desktop del tuo coworker. Torna qui quando hai finito.",
+        "opensSite": "Apre {site} nel browser del tuo coworker, così puoi guidarlo tu.",
+        "opens": "Apre il browser del tuo coworker, così puoi guidarlo tu.",
+        "skipLabel": "Salta il controllo del browser",
+        "privacy": "Ciò a cui accedi resta nel browser di questo coworker, sul tuo computer.",
+        "openAgain": "Apri di nuovo",
+        "closing": "Chiusura…",
+        "done": "Fatto",
+        "skip": "Salta",
+        "openBrowser": "Apri il browser"
+    },
+    "video": {
+        "play": "Riproduci {name}",
+        "pause": "Metti in pausa {name}",
+        "previewUnavailable": "Anteprima non disponibile",
+        "openFullScreen": "Apri {name} a schermo intero"
+    },
+    "tool": {
+        "error": "Errore",
+        "output": "Output",
+        "input": "Input",
+        "completedIn": "Completato in {duration}"
+    },
+    "webhookRun": {
+        "label": "Webhook ricevuto",
+        "viewPrompt": "Vedi il prompt",
+        "viewPayload": "Vedi il payload",
+        "promptTitle": "Prompt di {name}",
+        "payloadTitle": "Payload di {name}"
+    },
+    "triggerOrigin": {
+        "active": "Attivo",
+        "paused": "In pausa",
+        "url": "URL",
+        "copyUrl": "Copia URL",
+        "calls": "Chiamate",
+        "callsValue": "{count, plural, one {# chiamata} other {# chiamate}}, l'ultima {when}",
+        "callsNever": "Mai chiamato",
+        "when": "Quando",
+        "lastRun": "Ultima esecuzione",
+        "lastRunNever": "Mai eseguita",
+        "instruction": "Istruzione",
+        "openInTriggers": "Apri in Trigger",
+        "openInScheduled": "Apri in Pianificate",
+        "webhookDeleted": "Questo webhook non esiste più",
+        "routineDeleted": "Questa routine non esiste più",
+        "webhookDeletedDescription": "È stato eliminato dopo questa esecuzione.",
+        "routineDeletedDescription": "È stata eliminata dopo questa esecuzione."
+    },
+    "question": {
+        "tooManyFiles": "Puoi allegare fino a {max} file. {rejected} non sono stati aggiunti.",
+        "uploadsFailed": "{count, plural, one {# allegato non è stato caricato. Riprova o rimuovilo prima di rispondere.} other {# allegati non sono stati caricati. Riprova o rimuovili prima di rispondere.}}"
+    },
+    "queued": {
+        "stopping": "Fermo l'esecuzione in corso",
+        "badge": "In coda",
+        "attachmentsOnly": "Solo allegati",
+        "sendNowStops": "Invia ora, ferma l'esecuzione in corso",
+        "sendNow": "Invia ora",
+        "sendNowLabel": "Invia ora il messaggio in coda",
+        "remove": "Rimuovi",
+        "removeLabel": "Rimuovi il messaggio in coda",
+        "badgeCount": "In coda · {count}",
+        "order": "Inviati uno alla volta, in ordine",
+        "clear": "Svuota",
+        "clearLabel": "Rimuovi tutti i messaggi in coda"
+    },
+    "side": {
+        "command": "Chiedi a parte",
+        "commandDescription": "Domanda veloce, {name} continua a lavorare",
+        "strip": "{name} continua a lavorare · non aggiunto alla conversazione",
+        "exit": "Torna a un messaggio normale",
+        "badge": "A parte",
+        "close": "Chiudi (Esc)",
+        "closeLabel": "Chiudi",
+        "answering": "{name} sta rispondendo…",
+        "footer": "Non aggiunto alla conversazione · Esc per chiudere",
+        "errors": {
+            "engineOutdated": "La macchina del tuo workspace non può ancora rispondere a parte. Si aggiorna da sola, riprova più tardi.",
+            "budget": "I tuoi crediti {brand} sono esauriti, quindi {name} non ha potuto rispondere.",
+            "planLimit": "Il piano di questo modello ha raggiunto il limite di utilizzo. Scegli un altro modello e chiedi di nuovo.",
+            "sessionNotFound": "Questa conversazione non c'è più. Aprila di nuovo per chiedere a parte.",
+            "failed": "{name} non ha potuto rispondere. Riprova."
+        }
+    },
+    "quote": {
+        "reply": "Rispondi",
+        "replyToBubble": "Rispondi a questo messaggio",
+        "placeholder": "Rispondi a questo passaggio…",
+        "remove": "Rimuovi la citazione",
+        "you": "Tu",
+        "showSource": "Vai al messaggio citato"
+    },
+    "context": {
+        "usedLabel": "Contesto usato: {percent}%",
+        "title": "Contesto",
+        "input": "Input",
+        "cached": "In cache",
+        "reasoning": "Ragionamento",
+        "output": "Output",
+        "total": "Totale"
+    },
+    "feedback": {
+        "negativeTitle": "Invia un feedback negativo",
+        "positiveTitle": "Invia un feedback positivo",
+        "categoryLabel": "Che tipo di problema vuoi segnalare?",
+        "categoryPlaceholder": "Seleziona…",
+        "detailsLabel": "Aggiungi qualche dettaglio",
+        "negativePlaceholder": "Cosa non ti ha convinto di questa risposta?",
+        "positivePlaceholder": "Cosa ti è piaciuto di questa risposta?",
+        "disclaimer": "Inviando questa segnalazione condividi la conversazione con il team {brand}, così possiamo migliorare i tuoi coworker.",
+        "cancel": "Annulla",
+        "submit": "Invia",
+        "categories": {
+            "ui_bug": "Bug UI",
+            "did_not_follow": "Non ha seguito la mia richiesta",
+            "not_factual": "Informazioni non corrette",
+            "incomplete": "Risposta incompleta",
+            "wrong_tool": "Strumento o app sbagliati",
+            "tool_error": "Errore di strumento o connessione",
+            "too_slow": "Troppo lento",
+            "memory": "Problema di memoria",
+            "other": "Altro"
+        },
+        "removeFailed": "Impossibile rimuovere il tuo feedback",
+        "saveFailed": "Impossibile salvare il tuo feedback",
+        "thanks": "Grazie per il tuo feedback"
+    },
+    "providerError": {
+        "fallbackTitle": "Qualcosa è andato storto",
+        "runInFlight": "Un'esecuzione avviata prima occupa ancora questa conversazione. Fermala per inviare il messaggio.",
+        "stop": {
+            "title": "Ferma questa esecuzione",
+            "cta": "Ferma",
+            "description": "Libera la conversazione per il tuo messaggio."
+        },
+        "newConversation": {
+            "title": "Avvia una nuova conversazione",
+            "cta": "Nuova conversazione",
+            "description": "Apre una conversazione nuova con questo coworker."
+        },
+        "restore": {
+            "title": "Ripristina questo thread",
+            "cta": "Ripristina",
+            "description": "Lo riporta nell'elenco e invia di nuovo il tuo messaggio."
+        },
+        "continue": {
+            "title": "Continua l'esecuzione",
+            "cta": "Continua",
+            "description": "Riprende da dove il coworker si era interrotto."
+        },
+        "retry": {
+            "title": "Riprova",
+            "cta": "Riprova",
+            "description": "Invia di nuovo il tuo ultimo messaggio."
+        },
+        "switch": {
+            "title": "Passa a un altro modello",
+            "cta": "Cambia",
+            "descriptionModel": "Scegli un altro modello per questo coworker.",
+            "descriptionConnection": "Scegli un'altra connessione di questo workspace."
+        },
+        "reconnect": {
+            "title": "Ricollega",
+            "cta": "Ricollega",
+            "description": "Accedi di nuovo alla connessione che usa questo coworker.",
+            "descriptionReplaceKey": "Incolla la nuova chiave nella connessione che usa questo coworker."
+        }
+    },
+    "budget": {
+        "title": "Crediti {brand}",
+        "paused": {
+            "title": "Crediti {brand} in pausa",
+            "body": "I tuoi coworker non possono usare i modelli {brand} né i dati a pagamento finché qualcuno non li riattiva.",
+            "actionTitle": "Riattiva i crediti {brand}",
+            "actionDescription": "La spesa riparte subito.",
+            "cta": "Riattiva"
+        },
+        "preTrial": {
+            "body": "Hai usato {credits, plural, one {# credito} other {# crediti}} inclusi in un nuovo account. L'abbonamento sblocca il resto.",
+            "actionDescription": "I tuoi coworker continuano a lavorare, disdici quando vuoi."
+        },
+        "subscribe": {
+            "title": "Abbonati ora",
+            "cta": "Abbonati",
+            "descriptionTrial": "Termina la tua prova oggi. {credits, plural, one {# credito incluso} other {# crediti inclusi}} ogni mese.",
+            "description": "{credits, plural, one {# credito incluso} other {# crediti inclusi}} ogni mese."
+        },
+        "topUp": {
+            "title": "Ricarica i tuoi crediti {brand}",
+            "cta": "Ricarica",
+            "description": "Oppure aspetta il reset del mese prossimo."
+        },
+        "usedUp": {
+            "noCredit": "Questo workspace non ha ancora crediti {brand}.",
+            "trial": "Hai usato {credits, plural, one {# credito} other {# crediti}} della tua prova gratuita.",
+            "period": "Hai esaurito i tuoi crediti {brand} per questo periodo."
+        },
+        "ownConnection": {
+            "body": "Questa conversazione usava {brand} e il tuo piano {plan} è collegato."
+        },
+        "runOn": "Usa {plan}",
+        "or": "Oppure",
+        "connectProvider": {
+            "body": "Paghi già Claude o ChatGPT? Fai lavorare i tuoi coworker con quel piano, senza costi aggiuntivi qui.",
+            "claude": "Collega Claude",
+            "chatgpt": "Collega ChatGPT"
+        },
+        "subscribeToKeepWorking": "Abbonati per far continuare a lavorare i tuoi coworker.",
+        "resetsNextMonth": "Si azzera il mese prossimo.",
+        "lifetime": {
+            "ownConnection": "Il tuo piano lifetime usa la tua AI e il tuo piano {plan} è collegato.",
+            "connectProvider": "Il tuo piano lifetime usa la tua AI. Aggiungi una chiave API o collega ChatGPT per far continuare a lavorare i tuoi coworker.",
+            "connectProviderWithClaude": "Il tuo piano lifetime usa la tua AI. Aggiungi una chiave API o collega Claude o ChatGPT per far continuare a lavorare i tuoi coworker.",
+            "apiKeyTitle": "Usa una chiave API",
+            "apiKeyDescription": "Anthropic, OpenAI, Google, OpenRouter o un endpoint personalizzato.",
+            "apiKeyCta": "Aggiungi una chiave",
+            "body": "Il tuo piano lifetime usa la tua AI.",
+            "connectTitle": "Collega la tua AI",
+            "connectDescription": "Una chiave API o ChatGPT.",
+            "connectDescriptionWithClaude": "Una chiave API, Claude o ChatGPT.",
+            "connectCta": "Collega"
+        },
+        "trial": {
+            "onPro": "Sei su Pro.",
+            "resuming": "Il tuo coworker riprende l'attività.",
+            "resumingNamed": "{name} riprende l'attività.",
+            "title": "Crediti di prova esauriti",
+            "stopped": "{name} si è fermato.",
+            "continueWithPro": "Continua con Pro · {price}/mese",
+            "useMyPlan": "Oppure usa il mio piano:"
+        }
+    },
+    "receipt": {
+        "status": {
+            "connected": "Collegata",
+            "skipped": "Saltata",
+            "notReconnected": "Non ricollegata",
+            "notFound": "Non trovata",
+            "stored": "Salvata",
+            "approved": "Approvata",
+            "notNow": "Non ora"
+        },
+        "apps": {
+            "title": "App",
+            "meta": "{connected} collegate su {total}",
+            "insteadOf": "Al posto di {name}"
+        },
+        "answers": {
+            "title": {
+                "one": "Risposta",
+                "other": "Risposte"
+            },
+            "meta": "{answered} risposte su {total}"
+        },
+        "keys": {
+            "title": "Chiavi",
+            "meta": "{stored} salvate su {total}",
+            "note": "Salvate sul Box. Il coworker vede solo i nomi.",
+            "vaultNote": "Salvate nel Vault. Il Chief of Staff vede solo i nomi."
+        },
+        "approvals": {
+            "title": {
+                "one": "Approvazione",
+                "other": "Approvazioni"
+            },
+            "metaBoth": "{approved} approvate, {declined} non ora",
+            "metaApproved": "{approved} approvate",
+            "metaDeclined": "{declined} non ora"
+        },
+        "mcp": {
+            "title": "Server MCP"
+        },
+        "takeover": {
+            "handedBackOn": "Hai restituito il browser su {url}",
+            "handedBack": "Hai restituito il browser"
+        },
+        "dismissed": {
+            "service": "Hai chiuso la configurazione",
+            "question": "Hai saltato le domande",
+            "secret": "Hai rifiutato di condividere le chiavi",
+            "mcp": "Hai saltato l'accesso",
+            "takeover": "Hai lasciato il browser al tuo coworker",
+            "feature": "Richiesta non inviata"
+        },
+        "computer": {
+            "status": {
+                "allowed": "Consentito",
+                "always": "Sempre consentito",
+                "denied": "Rifiutato"
+            },
+            "screen": "Schermo, mouse e tastiera"
+        },
+        "screen": {
+            "using": "{coworker} sta usando {window}",
+            "used": "{end, select, taken_back {{coworker} ha usato {window}, tu l'hai ripreso} stopped {{coworker} ha usato {window}, fermato dalla chat} done {{coworker} ha usato {window}, poi l'ha restituito} other {{coworker} ha usato {window}}}",
+            "stop": "Ferma",
+            "denied": "Hai rifiutato lo schermo di <computer></computer>"
+        }
+    },
+    "agentChat": {
+        "stopFailed": "Impossibile fermare l'esecuzione in corso. Il tuo messaggio verrà inviato quando finisce.",
+        "selectModel": "Seleziona un modello per iniziare: apri il menu dei modelli qui sotto.",
+        "emptyTitle": "Avvia una conversazione",
+        "emptyDescription": "Invia un messaggio a questo coworker",
+        "runStoppedResponding": "L'esecuzione non risponde più. Fermala per inviare un altro messaggio.",
+        "continueWhereLeftOff": "Continua da dove eri rimasto.",
+        "alwaysAllowFailed": "Impossibile attivare \"Spendi senza chiedere\". Questa approvazione resta valida, fino alla sua stima."
+    },
+    "promptInput": {
+        "tooLarge": "{count, plural, one {{names} è troppo grande per essere allegato.} =2 {{names} sono troppo grandi per essere allegati.} other {{names} e altri {more} sono troppo grandi per essere allegati.}}",
+        "noMatchingFiles": "Nessun file corrisponde ai tipi accettati.",
+        "tooManyFiles": "Puoi allegare fino a {max} file. {rejected} non sono stati aggiunti.",
+        "uploadFiles": "Carica file",
+        "dropFiles": "Rilascia i file per allegarli",
+        "placeholder": "Cosa vuoi sapere?",
+        "stop": "Ferma",
+        "submit": "Invia"
+    },
+    "spend": {
+        "estimatedTotal": "Totale stimato",
+        "creditsUnit": "{count, plural, one {credito} other {crediti}}",
+        "creditsLeft": "{count, plural, one {{amount} credito rimasto} other {{amount} crediti rimasti}}",
+        "creditsMissing": "Mancano {amount}",
+        "notNow": "Non ora",
+        "alwaysAllow": "Consenti sempre",
+        "approveOnce": "Approva una volta",
+        "addCredits": "Aggiungi crediti",
+        "receipt": {
+            "approvedOnce": "Approvata una volta",
+            "alwaysAllowed": "Sempre consentita",
+            "notNow": "Non ora",
+            "ofTotal": "/ {amount} {count, plural, one {credito} other {crediti}}"
+        }
+    },
+    "computerAccess": {
+        "titleCommand": "Esegui un comando su <computer></computer>",
+        "titleCommands": "Esegui {count} comandi su <computer></computer>",
+        "titleScreen": "Usa lo schermo di <computer></computer>",
+        "deny": "Rifiuta",
+        "allow": "Consenti",
+        "alwaysAllow": "Consenti sempre {program}",
+        "interpreterWarning": "Consentire sempre {program} consente qualsiasi codice che esegue",
+        "alwaysFailed": "Impossibile mantenere la regola sul computer: consentito solo questa volta.",
+        "titleFiles": "{count, plural, one {Usa un file su <computer></computer>} other {Usa # file su <computer></computer>}}",
+        "alwaysAllowFolder": "Consenti sempre questa cartella",
+        "folderNote": "“Sempre” consente ogni file in {folder}",
+        "inFolder": "In {folder}",
+        "titleWindow": "{coworker, select, none {Usa {app} su <computer></computer>} other {{coworker} vuole usare {app} su <computer></computer>}}",
+        "onlyThisWindow": "Solo questa finestra",
+        "screenNote": "Usa il tuo mouse e la tua tastiera finché non ha finito. Muovi il mouse per riprenderli."
+    },
+    "computerLink": {
+        "title": "Collega il tuo computer",
+        "askedBy": "{coworker} ha bisogno del tuo computer",
+        "name": "Nome",
+        "handle": "Nella chat: <handle></handle>",
+        "guarded": "Ogni nuovo programma chiede prima la tua approvazione. Metti in pausa o scollega quando vuoi.",
+        "webHint": "Installa l'app desktop di {brand} e apri qui la chat: si collega con un clic.",
+        "link": "Collega questo computer",
+        "linking": "Collegamento…",
+        "getApp": "Scarica l'app desktop",
+        "notNow": "Non ora",
+        "linked": "{coworker, select, none {Collegato come <handle></handle>} other {Collegato come <handle></handle>, {coworker} riprende}}",
+        "skipped": "Non collegato per ora"
+    },
+    "computerJob": {
+        "state": {
+            "running": "In esecuzione",
+            "succeeded": "Completato",
+            "failed": "Non riuscito",
+            "stopped": "Fermato",
+            "lost": "Perso",
+            "offline": "Computer offline",
+            "gone": "Non disponibile"
+        },
+        "stop": "Ferma",
+        "offlineNote": "Continua a funzionare lì. Il coworker ne riceve notizia quando il computer torna online.",
+        "lostNote": "{brand} è stato chiuso sul computer mentre era in esecuzione.",
+        "goneNote": "Questo job non può più essere letto: il computer è stato rimosso oppure non lo conosce più."
+    },
+    "jobEnd": {
+        "label": "Job terminato su <computer>#{handle}</computer>",
+        "viewReport": "Vedi il report",
+        "reportTitle": "Cosa ha riportato #{computer}"
+    },
+    "featureRequest": {
+        "kinds": {
+            "feature": "Funzionalità",
+            "bug": "Bug",
+            "improvement": "Miglioramento"
+        },
+        "today": "<strong>Oggi:</strong> {workaround}",
+        "notNow": "Non ora",
+        "edit": "Modifica",
+        "done": "Fatto",
+        "send": "Invia al team",
+        "titleLabel": "Titolo",
+        "descriptionLabel": "Descrizione",
+        "sent": "Inviata al team {brand}: <muted>{title}</muted>",
+        "reviewIt": "Rivedila",
+        "sendFailed": "Impossibile inviare la richiesta. Riprova."
+    },
+    "screenStep": {
+        "label": {
+            "look": "Ha guardato {app} su #{computer}",
+            "click": "Ha cliccato in {app}",
+            "clickOn": "Ha cliccato “{target}” in {app}",
+            "doubleClick": "Ha fatto doppio clic in {app}",
+            "rightClick": "Ha fatto clic destro in {app}",
+            "move": "Ha puntato in {app}",
+            "drag": "Ha trascinato in {app}",
+            "type": "Ha scritto in {app}",
+            "typing": "Sta scrivendo in {app}",
+            "key": "Ha premuto {keys} in {app}",
+            "scroll": "Ha scorso {direction, select, up {verso l'alto} left {a sinistra} right {a destra} other {verso il basso}} in {app}",
+            "gaveBack": "Ha restituito lo schermo",
+            "takenBack": "Lo schermo è stato ripreso",
+            "stopped": "Controllo dello schermo fermato",
+            "ended": "Controllo schermo finito",
+            "needsYes": "Ha chiesto lo schermo di #{computer}",
+            "outsideWindow": "Clic fuori da {app} rifiutato",
+            "locked": "#{computer} è bloccato",
+            "asleep": "#{computer} è in stop",
+            "paused": "#{computer} è in pausa",
+            "offline": "#{computer} è offline",
+            "screenRecordingOff": "Registrazione schermo off su #{computer}",
+            "accessibilityOff": "L'accessibilità è disattivata su #{computer}",
+            "notShared": "#{computer} non condivide lo schermo",
+            "refused": "Rifiutato su #{computer}",
+            "notDone": "Passaggio non eseguito in {app}"
+        },
+        "why": {
+            "outsideWindow": "Solo la finestra scelta: {title}",
+            "locked": "Sbloccalo, poi chiedi di nuovo",
+            "asleep": "Riattivalo, poi chiedi di nuovo",
+            "paused": "Qualcuno l'ha messo in pausa dal computer",
+            "offline": "L'app {brand} non è in esecuzione",
+            "screenRecordingOff": "Attivala nel tuo account, scheda App desktop",
+            "notShared": "Attiva il controllo dello schermo nell'app desktop di {brand}",
+            "refused": "Il coworker si è fermato lì"
+        },
+        "captureGone": "La cattura non è più conservata",
+        "captureAlt": "La finestra che il coworker ha visto"
+    },
+    "audio": {
+        "play": "Riproduci {name}",
+        "pause": "Metti in pausa {name}",
+        "seek": "Cerca in {name}",
+        "download": "Scarica {name}"
+    }
+}

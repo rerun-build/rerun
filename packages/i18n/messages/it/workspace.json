@@ -1,0 +1,42 @@
+{
+    "settings": {
+        "coworkersLanguage": "Lingua dei coworker",
+        "coworkersLanguageHint": "La lingua in cui scrivono i tuoi coworker quando lavorano da soli, con una pianificazione o un trigger.",
+        "coworkersTimeZone": "Fuso orario dei coworker",
+        "coworkersTimeZoneHint": "Il valore predefinito per date e orari dei tuoi coworker e per le nuove routine. Ogni routine può comunque sceglierne uno suo.",
+        "fallbackName": "Workspace",
+        "adminOnly": "Solo un admin può modificare le impostazioni del workspace",
+        "nameRequired": "Il nome è obbligatorio",
+        "nameTooLong": "Massimo {max} caratteri",
+        "saved": "Impostazioni del workspace salvate.",
+        "uploadLogo": "Carica un logo",
+        "name": "Nome",
+        "namePlaceholder": "es. Acme Inc.",
+        "logoLink": "Logo da un sito web o da un link",
+        "noLogoFound": "Nessun logo trovato a questo indirizzo",
+        "pickIllustration": "Oppure scegli un'illustrazione",
+        "showLess": "Mostra meno",
+        "showAll": "Mostra tutte e {count}",
+        "illustrationOption": "Illustrazione {number}",
+        "delete": {
+            "title": "Elimina questo workspace",
+            "description": "Il tuo account e gli altri workspace restano.",
+            "button": "Elimina workspace",
+            "buttonShort": "Elimina",
+            "openBilling": "Apri la fatturazione",
+            "blocked": {
+                "organization": "La tua organizzazione gestisce questo workspace.",
+                "member": "Solo un admin di questo workspace può eliminarlo.",
+                "only": "È il tuo unico workspace. Elimina invece il tuo account.",
+                "renews": "L'abbonamento si rinnova ancora. Annullalo prima.",
+                "busy": "Un coworker è ancora in esecuzione. Riprova quando si ferma."
+            }
+        }
+    },
+    "access": {
+        "paused": "Abbonati per ripristinare prima il tuo workspace",
+        "restoring": "Disponibile una volta ripristinato il tuo workspace",
+        "paymentFailed": "Aggiorna il pagamento per ripristinare prima il tuo workspace",
+        "adminsOnly": "Solo admin"
+    }
+}

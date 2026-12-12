@@ -1,0 +1,256 @@
+{
+    "menu": {
+        "label": "App"
+    },
+    "linkedToRerun": "{provider} collegato a {brand}",
+    "slotPrice": {
+        "monthly": "{price}/mese",
+        "yearly": "{price}/anno"
+    },
+    "blocked": {
+        "notSubscribed": "Prima abbonati a {brand}",
+        "paused": "Il tuo workspace è in pausa",
+        "trialSlot": "Una prova include uno slot {provider}. Passa a un piano superiore per aggiungerne altri.",
+        "lifetimeTrialSlot": "La tua prova gratuita include uno slot {provider}. Potrai aggiungerne altri al termine.",
+        "adminOnly": "Solo un admin può gestire le app a pagamento"
+    },
+    "slots": {
+        "footer": "<b>{used} di {total, plural, one {# slot} other {# slot}} usati</b>, {description}",
+        "subscriberTrial": "il primo è gratis fino al {date}, poi {price}",
+        "workspaceTrial": "0 $ durante la prova, poi fatturato con il tuo piano",
+        "paid": "{price} ciascuno, fatturato con il tuo piano",
+        "lifetime": "{price} ciascuno, fatturato ogni mese",
+        "lifetimeTrial": "gratis durante la prova, poi {price} ciascuno",
+        "lifetimeEnding": "terminano il {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "Gratis per {days} giorni",
+            "detail": "Poi {price} per account, fatturato con il tuo piano"
+        },
+        "workspaceTrial": {
+            "headline": "0 $ durante la prova",
+            "detail": "Poi {price} per account, fatturato con il tuo piano"
+        },
+        "lifetimeTrial": {
+            "detail": "Poi {price} per account, fatturato ogni mese"
+        },
+        "freeSlot": {
+            "headline": "Uno slot ti aspetta",
+            "detail": "È già nel tuo piano",
+            "detailLifetime": "Già nei tuoi slot mensili",
+            "detailLifetimeEnding": "I tuoi slot terminano il {date}"
+        },
+        "buySlot": {
+            "headline": "{price} per account",
+            "detail": "Aggiunto al tuo piano, fatturato oggi per il resto del periodo"
+        },
+        "lifetimeSlot": {
+            "detail": "Fatturato ogni mese, a parte il tuo piano lifetime"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Poi {price} per coworker, fatturato con il tuo piano",
+            "workspaceTrial": "Poi {price} per coworker, fatturato con il tuo piano",
+            "lifetimeTrial": "Poi {price} per coworker, fatturato ogni mese",
+            "buySlot": "{price} per coworker"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Accedi di nuovo come {label}",
+        "subscriberTrial": "Gratis per {days} giorni, poi {price}",
+        "workspaceTrial": "0 $ durante la prova, poi {price} con il tuo piano",
+        "default": "L'account con cui agiscono i tuoi coworker"
+    },
+    "addSlot": {
+        "title": "Aggiungere uno slot {provider}?",
+        "description": "{price} viene aggiunto al tuo piano. Oggi ti viene addebitato quanto resta del periodo in corso.",
+        "descriptionLifetime": "{price} viene aggiunto ai tuoi slot mensili. Oggi ti viene addebitato quanto resta del mese.",
+        "confirm": "Aggiungi slot",
+        "button": "Aggiungi uno slot",
+        "startTrial": "Inizia la prova gratuita"
+    },
+    "intro": {
+        "connect": "Collega {provider}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "I tuoi coworker fanno prospecting dal tuo account LinkedIn. Scrivono, si collegano e fanno follow-up per te.",
+            "whatsapp": "I tuoi coworker rispondono dal tuo numero WhatsApp. Leggono la conversazione, rispondono e fanno follow-up per te.",
+            "slack": "I tuoi coworker entrano nel tuo Slack con il loro nome. Chiunque può menzionarli o scrivere loro in DM."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Messaggi e inviti",
+                "text": "Scrive ai prospect e fa follow-up, nei limiti giornalieri di LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Cerca e leggi i profili",
+                "text": "Trova le persone giuste e legge il loro profilo prima di scrivere."
+            },
+            "linkedinReplies": {
+                "title": "Si attiva alle risposte",
+                "text": "Una risposta o un invito accettato avvia subito il coworker."
+            },
+            "whatsappReplies": {
+                "title": "Risposte e follow-up",
+                "text": "Risponde a chi ti scrive, con testo, file e note vocali."
+            },
+            "whatsappMessages": {
+                "title": "Si attiva ai messaggi",
+                "text": "Un nuovo messaggio avvia subito il coworker."
+            },
+            "whatsappCareful": {
+                "title": "Attento al tuo numero",
+                "text": "Resta nei limiti giornalieri di WhatsApp e non scrive mai a sconosciuti."
+            },
+            "slackProfile": {
+                "title": "Un profilo tutto suo",
+                "text": "Ogni coworker è un'app del tuo Slack, con il suo nome e il suo volto."
+            },
+            "slackThreads": {
+                "title": "Risponde nel thread",
+                "text": "Una menzione o un DM avvia il coworker, la risposta arriva nello stesso thread."
+            },
+            "slackApprovals": {
+                "title": "Domande come pulsanti",
+                "text": "Approvazioni e domande tornano come pulsanti, la conversazione è anche in {brand}."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Il tuo workspace è in pausa, quindi i suoi account {provider} sono disconnessi. Riattiva il workspace, poi ricollegali.",
+        "freeSlot": "Slot gratuito",
+        "freeSlotHint": {
+            "subscriberTrial": "Collega un account, gratis per {days} giorni",
+            "workspaceTrial": "Collega un account, 0 $ durante la prova",
+            "default": "Collega un account {provider} per occuparlo",
+            "slack": "Aggiungi un coworker a Slack per occuparlo"
+        },
+        "addAnother": "Aggiungi un altro account",
+        "addAnotherCoworker": "Aggiungi un altro coworker",
+        "addAnotherHint": "Aggiunge uno slot a {price} al tuo piano",
+        "addAnotherHintLifetime": "Aggiunge uno slot a {price}",
+        "status": {
+            "connected": "Pronto",
+            "needsReconnect": "Accedi di nuovo",
+            "paused": "In pausa",
+            "connecting": "Connessione",
+            "disconnected": "Disconnesso"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Disconnesso mentre il workspace era in pausa",
+            "signedOut": "{provider} ha disconnesso questo account",
+            "rateLimited": "A riposo per un giorno, {provider} gli ha chiesto di rallentare",
+            "unpaid": "Il suo slot non è pagato",
+            "unused": "Nessun coworker lo usa ancora. Sceglilo nei Servizi di un coworker.",
+            "usedBy": "Usato da {names}",
+            "slackIn": "In Slack",
+            "slackWaiting": "In attesa di essere autorizzato in Slack",
+            "slackRemoved": "Rimosso da Slack, autorizzalo di nuovo"
+        },
+        "defaultName": "Account {provider}",
+        "reconnect": "Ricollega",
+        "resume": "Riprendi",
+        "disconnectLabel": "Disconnetti {name}",
+        "routing": "Chi risponde su {name}",
+        "routingTooltip": "Chi risponde",
+        "disconnectTitle": "Disconnettere {name}?",
+        "disconnectDescription": "I suoi coworker perdono subito i loro strumenti {provider}. Lo slot resta nel tuo piano finché non lo rimuovi da Fatturazione.",
+        "disconnectDescriptionLifetime": "I suoi coworker perdono subito i loro strumenti {provider}. Lo slot resta tuo finché non lo restituisci qui.",
+        "disconnect": "Disconnetti",
+        "disconnectTooltip": "Disconnetti questo account",
+        "giveBack": "Restituisci",
+        "giveBackTitle": "Restituire questo slot {provider}?",
+        "giveBackDescription": "Non viene più fatturato dal prossimo rinnovo e resta utilizzabile fino ad allora."
+    },
+    "success": {
+        "connectedIcon": "{provider} connesso",
+        "title": "{app} è attivo",
+        "body": "<b>{label}</b> è connesso. Sceglilo nei Servizi di un coworker per metterlo al lavoro.",
+        "bodySlack": "<b>{label}</b> è nel tuo Slack. Scrivigli in DM, oppure invitalo in un canale e menzionalo.",
+        "yourAccount": "Il tuo account",
+        "done": "Fine"
+    },
+    "linkedin": {
+        "method": {
+            "password": "Email e password",
+            "cookie": "Cookie di sessione"
+        },
+        "cookieLabel": "Cookie di sessione (li_at)",
+        "cookieHelp": "Per un account che apri con Google o Apple. Copia dal browser il cookie li_at di linkedin.com.",
+        "emailLabel": "Email LinkedIn",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "Password LinkedIn",
+        "passwordPlaceholder": "La tua password LinkedIn",
+        "signInFrom": "Accedi da",
+        "signInFromHelp": "LinkedIn si fida di un accesso dal paese da cui lavori di solito.",
+        "searchCountry": "Cerca un paese",
+        "noCountry": "Nessun paese trovato",
+        "neverStored": "{brand} non salva mai la tua password né il tuo cookie.",
+        "connect": "Collega",
+        "approval": {
+            "figureLabel": "Un telefono con la richiesta di accesso e il tasto di approvazione acceso",
+            "title": "Approva dal telefono",
+            "body": "LinkedIn ha inviato una richiesta di accesso al tuo telefono. Apri l'app LinkedIn e tocca <b>Sì</b>.",
+            "approved": "Ho approvato",
+            "polling": "In attesa della tua approvazione",
+            "slow": "Ancora niente? Controlla l'app LinkedIn, poi tocca qui sotto."
+        },
+        "code": {
+            "title": "Inserisci il codice",
+            "description": "Il codice di {length} cifre {where}.",
+            "where": {
+                "authenticator": "della tua app di autenticazione",
+                "sentTo": "che LinkedIn ha inviato a {sentTo}",
+                "sms": "che LinkedIn ha inviato per SMS",
+                "email": "che LinkedIn ha inviato per email"
+            },
+            "resend": "Invia un nuovo codice",
+            "verify": "Verifica"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Numero WhatsApp",
+            "invalidPhone": "Non sembra un numero di telefono completo.",
+            "linkBy": "Collega con",
+            "linkByQr": "Inquadri con il telefono un codice mostrato qui.",
+            "linkByCode": "Se questa pagina è aperta su quel telefono: digiti un codice in WhatsApp.",
+            "method": {
+                "qr": "Scansiona un QR code",
+                "code": "Digita un codice"
+            },
+            "linkedDevice": "{brand} si collega come dispositivo collegato, come fa WhatsApp Web. Il tuo telefono continua a funzionare come sempre.",
+            "submit": "Ottieni il codice"
+        },
+        "link": {
+            "steps": {
+                "open": "Apri WhatsApp sul telefono",
+                "settings": "Impostazioni, poi Dispositivi collegati, poi Collega un dispositivo",
+                "pointQr": "Inquadra questo codice con il telefono",
+                "typeCode": "Tocca Collega con numero di telefono, poi digita questo codice"
+            },
+            "expiredTitle": "Questo codice è scaduto",
+            "scanTitle": "Scansiona con WhatsApp",
+            "typeTitle": "Digita questo codice in WhatsApp",
+            "expiredBody": "I codici durano tre minuti. Chiedine uno nuovo, poi collega subito il telefono.",
+            "onPhone": "Sul telefono di <b>{phone}</b>",
+            "waiting": "In attesa del telefono",
+            "switchToCode": "Digita invece un codice",
+            "switchToQr": "Scansiona invece un QR code",
+            "newCode": "Nuovo codice",
+            "codeLabel": "Codice {code}",
+            "qrAlt": "QR code per collegare WhatsApp"
+        }
+    },
+    "managed": {
+        "slots": "offerti da {organization}",
+        "given": "Offerto da {organization}",
+        "full": "Tutti gli account sono in uso",
+        "fullCoworkers": "Tutti gli slot Slack sono in uso",
+        "askMore": "Chiedi a {organization} di aggiungere un account",
+        "askMoreCoworker": "Chiedi a {organization} un altro slot Slack",
+        "disconnectDescription": "I suoi coworker perdono subito i loro strumenti {provider}. Il suo posto resta libero per un altro account.",
+        "disconnectDescriptionCoworker": "Lascia subito il tuo Slack. Il suo slot resta libero per un altro coworker."
+    }
+}

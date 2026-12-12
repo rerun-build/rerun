@@ -1,0 +1,232 @@
+{
+    "title": "Coworker",
+    "loadFailed": "Non siamo riusciti a caricare i tuoi coworker.",
+    "retry": "Riprova",
+    "empty": "Ancora nessun coworker.",
+    "loadingCoworkers": "Caricamento dei coworker",
+    "newCoworker": "Nuovo coworker",
+    "untitledBox": "Box senza titolo",
+    "teammate": "Collega",
+    "pinned": {
+        "dragToReorder": "Trascina per riordinare",
+        "done": "Fine",
+        "unpin": "Sblocca",
+        "details": "Dettagli del coworker",
+        "edit": "Modifica i fissati",
+        "unreadLabel": "{name}, da leggere"
+    },
+    "row": {
+        "label": "{name}, {line}",
+        "opensConversation": "Apre la conversazione",
+        "pin": "Fissa",
+        "unpin": "Sblocca",
+        "pinToTop": "Fissa in alto"
+    },
+    "line": {
+        "paused": "In pausa",
+        "waiting": "Aspetta te",
+        "error": "Qualcosa è andato storto",
+        "working": "Al lavoro",
+        "workingOn": "Al lavoro · {detail}",
+        "asleep": "Dorme",
+        "asleepAbout": "Dorme · {about}",
+        "you": "Tu: {message}"
+    },
+    "foreman": {
+        "askAnything": "Chiedi qualsiasi cosa"
+    },
+    "header": {
+        "account": "Account"
+    },
+    "account": {
+        "preferences": "Preferenze",
+        "contactSupport": "Contatta il supporto",
+        "signOut": "Esci",
+        "subscriptionTitle": "Annulla prima l'abbonamento",
+        "subscriptionMessage": "{workspaces} si rinnova ancora. Annullalo da Fatturazione su rerun.build, poi elimina il tuo account.",
+        "deleteTitle": "Eliminare il tuo account?",
+        "deleteMessage": "Lasci i workspace che condividi. Un workspace in cui ci sei solo tu si ferma per sempre, con i suoi coworker e i suoi file. Non si può annullare.",
+        "delete": "Elimina",
+        "cancel": "Annulla",
+        "reauthTitle": "Accedi di nuovo per eliminare il tuo account",
+        "reauthMessage": "Per sicurezza, eliminare l'account richiede un accesso recente. Accedi di nuovo, poi eliminalo da qui.",
+        "deleteFailedTitle": "Impossibile eliminare il tuo account",
+        "deleteFailedMessage": "Riprova tra un momento.",
+        "leaveServerTitle": "Lasciare {host}?",
+        "leaveServerMessage": "Verrai disconnesso e Rerun si riaprirà su Rerun Cloud.",
+        "leaveServer": "Lascia"
+    },
+    "workspace": {
+        "untitled": "Il mio workspace",
+        "menuLabel": "Workspace {name}"
+    },
+    "section": {
+        "label": "{label}, {count}"
+    },
+    "search": {
+        "title": "Cerca",
+        "back": "Indietro",
+        "placeholder": "Cerca coworker e conversazioni",
+        "askRerun": "{named, select, yes {Chiedi a {name}} other {Chiedi al tuo Chief of Staff}}",
+        "quotedAsk": "“{query}”",
+        "coworkers": "Coworker",
+        "conversations": "Conversazioni",
+        "noCoworker": "Nessun coworker con questo nome.",
+        "newConversation": "Nuova conversazione",
+        "hitDetail": "{coworker} · {time}"
+    },
+    "inbox": {
+        "notifications": "Notifiche",
+        "bellLabel": "Notifiche, {count}",
+        "close": "Chiudi",
+        "settings": "Impostazioni delle notifiche",
+        "markLabel": "Segna le notifiche come lette",
+        "markRead": "{count, plural, one {Segna # notifica come letta} other {Segna # notifiche come lette}}",
+        "nothingToMark": "Nessuna notifica da segnare",
+        "clearAll": "{count, plural, one {Cancella tutto, compresa # richiesta} other {Cancella tutto, comprese # richieste}}",
+        "clearAllTitle": "Cancellare tutte le notifiche?",
+        "clearAllMessage": "{count, plural, one {# richiesta in attesa lascia la posta in arrivo senza risposta e il tuo coworker continua ad aspettarla.} other {# richieste in attesa lasciano la posta in arrivo senza risposta e i tuoi coworker continuano ad aspettarle.}}",
+        "clearAllConfirm": "Cancella tutto",
+        "cancel": "Annulla",
+        "running": "{count, plural, one {# attività in corso} other {# attività in corso}}",
+        "loadFailed": "Non siamo riusciti a caricare le tue notifiche.",
+        "retry": "Riprova",
+        "emptyTitle": "Niente da gestire",
+        "emptyDescription": "Quando un coworker ha bisogno di te o finisce un'attività, la trovi qui.",
+        "undo": "Annulla",
+        "ok": "OK",
+        "sections": {
+            "needsYou": "Tocca a te",
+            "headsUps": "Avvisi",
+            "errors": "Errori",
+            "done": "Completate"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} ti ha fatto una domanda",
+            "awaiting_approval": "{agent} chiede la tua approvazione",
+            "awaiting_connector": "{agent} ha bisogno che colleghi un'app",
+            "waiting_human": "{agent} aspetta te",
+            "awaiting_ack": "{agent} ti ha segnalato qualcosa",
+            "error": "{agent} ha incontrato un errore",
+            "done": "{agent} ha finito la sua esecuzione"
+        },
+        "row": {
+            "detail": "{agent} · {title}",
+            "label": "{headline}, {detail}",
+            "read": "Letta",
+            "markRead": "Segna come letta",
+            "opensConversation": "Apre la conversazione",
+            "unfollow": "Smetti di seguire le sue attività pianificate",
+            "unfollowed": "Non segui più le attività pianificate di {name}.",
+            "mute": "Silenzia {name}",
+            "muted": "{name} è silenziato.",
+            "settings": "Impostazioni delle notifiche",
+            "cancel": "Annulla"
+        },
+        "mention": {
+            "title": "{name} ti ha menzionato",
+            "detail": "In {agent}: {message}"
+        }
+    },
+    "widgets": {
+        "headline": {
+            "both": "{waiting, plural, one {# ha bisogno di te} other {# hanno bisogno di te}} · {working} al lavoro",
+            "waiting": "{waiting, plural, one {# ha bisogno di te} other {# hanno bisogno di te}}",
+            "working": "{working} al lavoro",
+            "none": "Tutto fatto",
+            "stopped": "{done, plural, =0 {} other {# fatti · }}{stopped} fermi"
+        },
+        "crew": "Squadra",
+        "needsYou": "Tocca a te",
+        "atWork": "al lavoro",
+        "allDone": "tutto fatto",
+        "you": "Tu",
+        "stopped": "Fermi",
+        "done": "Fatti",
+        "review": "Da rivedere",
+        "minutes": "{count} min",
+        "asks": "{name} chiede",
+        "othersAtWork": "+{count} al lavoro"
+    },
+    "machine": {
+        "saturated": {
+            "title": "La tua macchina è satura",
+            "body": "È troppo occupata per rispondere: ci gira troppa roba insieme. Si riprende da sola appena il carico cala."
+        },
+        "memory": {
+            "title": "La memoria della tua macchina è piena",
+            "body": "I comandi si fermano quando finiscono i {limit} GB che i coworker condividono. Chiudi i browser che non servono più o dai loro passaggi più piccoli."
+        },
+        "cpu": {
+            "title": "La tua macchina è al massimo della capacità",
+            "body": "Tutti i processori sono occupati: i coworker vanno più piano e chi scrive ha la priorità."
+        },
+        "diskFull": {
+            "title": "Il disco della tua macchina è quasi pieno"
+        },
+        "diskFilling": {
+            "title": "Il disco della tua macchina è pieno al {percent}"
+        },
+        "disk": {
+            "body": "{used} di {total} GB usati. Elimina i file che i coworker non usano più.",
+            "open": "Apre ciò che riempie il disco"
+        }
+    },
+    "machineRecap": {
+        "title": "Macchina piena per {duration}",
+        "details": "nelle ultime 24 h{count, plural, =0 {} one { · # attività non riuscita} other { · # attività non riuscite}}",
+        "dismiss": "Chiudi"
+    },
+    "rewind": {
+        "title": "Il tuo Rewind {year} è pronto",
+        "body": "La storia dell'anno del tuo team, in circa un minuto.",
+        "dismiss": "Nascondi",
+        "failed": "Impossibile aprire il tuo Rewind.",
+        "publicTitle": "Rendere pubblico il tuo Rewind?",
+        "publicBody": "Chiunque abbia il link vede la storia del tuo anno: ore, esecuzioni, coworker e app. La memoria dell'anno resta privata. Puoi disattivare il link in qualsiasi momento.",
+        "publicConfirm": "Rendi pubblico",
+        "cancel": "Annulla",
+        "shareFailed": "Non è stato possibile aggiornare il link. Riprova.",
+        "downloadFailed": "Non è stato possibile creare la scheda. Riprova."
+    },
+    "split": {
+        "pick": "Scegli un coworker a sinistra."
+    },
+    "machineState": {
+        "backup": {
+            "title": "Backup notturno in corso",
+            "description": "I tuoi coworker dormono mentre i loro dati vengono salvati."
+        },
+        "updating": {
+            "title": "Aggiornamento della tua macchina",
+            "description": "I tuoi coworker ricevono l'ultimo engine."
+        },
+        "restarting": {
+            "title": "Riavvio della tua macchina",
+            "description": "I tuoi coworker si svegliano tra un momento."
+        },
+        "archived": {
+            "title": "La tua macchina è archiviata",
+            "description": "I tuoi coworker e i loro dati sono al sicuro."
+        },
+        "restoring": {
+            "title": "Riattivazione della tua macchina",
+            "description": "I tuoi dati tornano, poi i coworker si svegliano."
+        },
+        "back": {
+            "title": "La tua macchina è tornata",
+            "description": "I tuoi coworker sono di nuovo svegli."
+        },
+        "eta": "Torna tra circa {minutes, plural, one {# minuto} other {# minuti}}",
+        "etaSoon": "Torna tra un momento",
+        "etaUnknown": "Torna entro pochi minuti",
+        "tile": {
+            "backup": "Dorme durante il backup",
+            "updating": "Dorme durante l'aggiornamento",
+            "restarting": "Si sveglia dopo il riavvio",
+            "archived": "Archiviato con la macchina",
+            "restoring": "Si sta svegliando"
+        },
+        "composer": "Potrai inviare il messaggio quando la macchina sarà tornata."
+    }
+}

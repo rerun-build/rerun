@@ -1,0 +1,889 @@
+{
+    "hub": {
+        "crumb": "Casi d'uso",
+        "title": "I lavori che i coworker fanno ogni giorno.",
+        "lede": "Scegli il lavoro che affideresti a un nuovo assunto. Ogni pagina mostra un'esecuzione del lavoro, le app che attraversa e cosa ti chiede prima di agire.",
+        "metaTitle": "Casi d'uso dei coworker AI: i lavori che fanno ogni giorno",
+        "metaDescription": "Lead, vendite, ads, contenuti, social, risposte ai clienti, posta, riunioni, ordini, fatture e assunzioni: un'esecuzione di ogni lavoro, passo per passo.",
+        "allTitle": "Tutti i casi d'uso",
+        "allLead": "Prima ciò che porta lavoro, poi ciò che fa girare l'attività.",
+        "faq": {
+            "1": {
+                "question": "Un coworker può fare più di questi lavori?",
+                "answer": "Sì, ma funziona meglio un lavoro per coworker: ognuno ha la sua memoria, le sue skill e le sue routine. I coworker si passano il lavoro, quindi quello che trova i lead può girarli a quello che gli scrive."
+            },
+            "2": {
+                "question": "E se il mio lavoro non è in questa lista?",
+                "answer": "Descrivilo al Chief of Staff con parole semplici. Ti propone un coworker adatto e lo costruisce con le app, le skill e le routine che servono."
+            },
+            "3": {
+                "question": "Lavora anche a computer spento?",
+                "answer": "Sì. Ogni workspace ha una sua macchina nel cloud, quindi routine e trigger girano di notte e nei weekend, a laptop chiuso."
+            },
+            "4": {
+                "question": "Agirà senza chiedermelo?",
+                "answer": "Non su ciò che conta. Un coworker chiede prima di inviare, pagare, eliminare o spendere crediti, e tu rispondi dal web, dall'app desktop o dal telefono."
+            }
+        }
+    },
+    "page": {
+        "crumbRoot": "Casi d'uso",
+        "howItRunsTitle": "Come gira",
+        "howItRunsLead": "Un'esecuzione del lavoro, come appare nella tua chat.",
+        "appsTitle": "Le app in cui lavora",
+        "appsLead": "Collegate una volta con i tuoi account. Accede e lavora al loro interno da solo.",
+        "templatesLead": "Coworker già pronti della libreria che fanno già questo lavoro.",
+        "templatesLink": "Sfoglia la libreria",
+        "featuresTitle": "Le funzionalità dietro",
+        "industriesTitle": "Dove è diffuso",
+        "industriesLink": "Tutti i casi d'uso",
+        "thread": {
+            "scheduledRun": "Esecuzione programmata",
+            "webhookReceived": "Webhook ricevuto",
+            "approvalTitle": "Approvazione",
+            "approved": "Approvato"
+        }
+    },
+    "items": {
+        "find-leads": {
+            "crumb": "Trova lead",
+            "title": "Il tuo coworker trova lead mentre dormi.",
+            "lede": "Ogni settimana legge annunci di lavoro, LinkedIn e il tuo CRM, tiene le aziende che somigliano ai tuoi migliori clienti e ti consegna l'elenco con il motivo di ciascuna.",
+            "metaTitle": "Un coworker AI che trova lead B2B",
+            "metaDescription": "Un coworker Rerun legge annunci, LinkedIn e CRM, tiene le aziende in linea con la tua offerta e chiede prima di spendere un credito o inviare una parola.",
+            "coworker": {
+                "name": "Sales Rep",
+                "job": "Trova aziende in linea, ogni lunedì"
+            },
+            "thread": {
+                "trigger": "Ogni lunedì alle 8:00",
+                "work": "Letti 120 annunci di lavoro su LinkedIn, scartate le 14 aziende già in HubSpot e tenute le 26 che somigliano ai tuoi migliori clienti.",
+                "deliverable": {
+                    "title": "Lead per lunedì",
+                    "rows": {
+                        "1": "Forma · Head of Sales · assume 2 account executive",
+                        "2": "Northstar · Sales Director · nuovo team a Parigi",
+                        "3": "Arc Labs · VP Sales · assume 3 SDR",
+                        "4": "Kerio Supply · COO · ha raccolto 4 M€ a gennaio"
+                    }
+                },
+                "approval": {
+                    "ask": "Trovare le email di lavoro dei 26 decisori costa circa 80 crediti. Procedo?",
+                    "approve": "Spendi 80 crediti",
+                    "done": "Trovate 23 email di lavoro, nessuna indovinata. I 26 lead sono in HubSpot, responsabile: tu."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni lunedì alle 8:00",
+                    "body": "Una routine lo sveglia sulla sua macchina, a laptop chiuso o no. Tiene ogni nome in una tabella, così la settimana dopo porta solo nomi nuovi."
+                },
+                "2": {
+                    "title": "LinkedIn, il tuo CRM, un foglio",
+                    "body": "Legge annunci e profili, scarta le aziende con cui già parli in HubSpot o Pipedrive e compila il foglio."
+                },
+                "3": {
+                    "title": "Un elenco in ordine, con il perché",
+                    "body": "Ogni azienda arriva con la persona a cui scrivere e il segnale che c'è dietro: un'assunzione, una nuova sede, un round di finanziamento."
+                },
+                "4": {
+                    "title": "Approvi tu la spesa",
+                    "body": "Email di lavoro e numeri di telefono sono dati a pagamento. Mostra prima i crediti stimati e non spende nulla finché non dici sì."
+                }
+            },
+            "templatesTitle": "Template che trovano i tuoi prossimi clienti",
+            "faq": {
+                "1": {
+                    "question": "Dove trova i lead?",
+                    "answer": "Negli annunci di lavoro, nelle pagine aziendali, nei risultati di Google e su LinkedIn, poi li confronta con il tuo CRM. Descrivi i tuoi migliori clienti una volta, o lascia che legga le tue trattative chiuse, e tiene quel profilo in memoria."
+                },
+                "2": {
+                    "question": "Trovare email e numeri di telefono costa di più?",
+                    "answer": "Sì. Email di lavoro, numeri di telefono e dati aziendali sono dati a pagamento, fatturati in crediti Rerun ({creditsPerUsd} crediti per $1). Prima di spendere, il coworker mostra il totale stimato e aspetta il tuo sì, a meno che tu non attivi Spendi senza chiedere."
+                },
+                "3": {
+                    "question": "Mi serve LinkedIn Pro?",
+                    "answer": "No, trova lead anche senza. LinkedIn Pro, un componente aggiuntivo a pagamento da {linkedinPrice}/mese per account, gli permette di cercare e leggere LinkedIn dal tuo account senza spendere crediti, inviare inviti e messaggi a un ritmo giornaliero sicuro e svegliarsi quando qualcuno risponde."
+                },
+                "4": {
+                    "question": "Scriverà ai lead da solo?",
+                    "answer": "Non senza di te. Prepara il primo messaggio per ogni lead e chiede prima di inviare un'email o un invito LinkedIn. Un altro coworker può prendere l'elenco da lì e occuparsi dei follow-up."
+                },
+                "5": {
+                    "question": "Salta le persone che già conosciamo?",
+                    "answer": "Sì. Controlla HubSpot, Pipedrive o il tuo foglio prima di aggiungere qualcuno e tiene ogni azienda trovata nel suo database, così un nome non torna mai due volte."
+                }
+            }
+        },
+        "track-sales": {
+            "crumb": "Monitora le vendite",
+            "title": "Il tuo coworker monitora le vendite ogni mattina.",
+            "lede": "Somma i ricavi in Stripe, legge ogni trattativa aperta nel CRM, aggiorna il foglio dei ricavi e ti avvisa solo quando qualcosa si muove.",
+            "metaTitle": "Un coworker AI che monitora ricavi e pipeline",
+            "metaDescription": "Un coworker Rerun legge Stripe e il CRM ogni giorno feriale, aggiorna il foglio dei ricavi e ti dice quali trattative sono slittate.",
+            "coworker": {
+                "name": "Revenue Analyst",
+                "job": "Legge ricavi e pipeline ogni giorno feriale"
+            },
+            "thread": {
+                "trigger": "Ogni giorno feriale alle 8:00",
+                "work": "Sommati 30 giorni in Stripe: $482k, +11% sul mese scorso. Lette 54 trattative aperte in HubSpot e aggiornate 3 schede del foglio dei ricavi.",
+                "deliverable": {
+                    "title": "Cosa si è mosso da venerdì",
+                    "rows": {
+                        "1": "Halden Group · $84.000 · tornata a Proposta",
+                        "2": "Vessel · $61.500 · da Chiusura a Negoziazione",
+                        "3": "Petra · $38.000 · da Proposta a Chiusura",
+                        "4": "Churn · 2 account cancellati, $1.240 di MRR"
+                    }
+                },
+                "approval": {
+                    "ask": "Due delle tue cinque trattative più grandi sono slittate. Le pubblico su #sales con un prossimo passo per ogni responsabile?",
+                    "approve": "Pubblica su #sales",
+                    "done": "Pubblicato. Segnalerò di nuovo Halden giovedì se la data di chiusura non si è mossa."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni giorno feriale alle 8:00",
+                    "body": "Una routine gira prima che tu apra il laptop. Tiene le cifre di ogni giorno nel suo database, così sa cosa è cambiato."
+                },
+                "2": {
+                    "title": "Stripe, il tuo CRM, il foglio",
+                    "body": "Legge pagamenti e abbonamenti in Stripe, trattative in HubSpot o Pipedrive e scrive i totali su Sheets o Airtable."
+                },
+                "3": {
+                    "title": "Solo ciò che si è mosso",
+                    "body": "Ricavi rispetto al mese scorso, trattative slittate o avanzate di una fase, account che hanno disdetto. Un giorno tranquillo resta un messaggio breve."
+                },
+                "4": {
+                    "title": "Decidi tu chi lo sa",
+                    "body": "Chiede prima di scrivere nel canale del team, contattare un commerciale o modificare una trattativa, e scegli tu cosa esce."
+                }
+            },
+            "templatesTitle": "Template che tengono d'occhio i ricavi",
+            "faq": {
+                "1": {
+                    "question": "Quali strumenti può leggere?",
+                    "answer": "Stripe, HubSpot, Pipedrive, QuickBooks, Google Sheets, Airtable e il resto delle oltre {connectors} app. Funziona anche uno strumento senza app ma con un server MCP, e uno che non ha né l'una né l'altro può aprirlo nel browser del suo computer."
+                },
+                "2": {
+                    "question": "Cambierà qualcosa nel mio CRM?",
+                    "answer": "Solo se glielo chiedi. Per impostazione predefinita legge. Quando vuoi che sposti una fase o corregga una data di chiusura, elenca le modifiche in una scheda di approvazione e non scrive nulla finché non approvi."
+                },
+                "3": {
+                    "question": "E se un numero sembra sbagliato?",
+                    "answer": "Ogni cifra dice da dove viene: gli addebiti Stripe o le trattative che ha contato. Correggila una volta, per esempio per escludere i rimborsi, e tiene la regola in memoria per le esecuzioni successive."
+                },
+                "4": {
+                    "question": "Gira anche di notte e nei weekend?",
+                    "answer": "Sì. Gira sulla sua macchina nel cloud, quindi una routine parte in orario a laptop chiuso. Imposti la pianificazione con parole semplici, come ogni lunedì alle 7."
+                },
+                "5": {
+                    "question": "Quanto costa un'esecuzione giornaliera?",
+                    "answer": "Usa l'AI che scegli. Con il tuo piano Claude o ChatGPT o la tua chiave API, un'esecuzione non costa nulla lato Rerun. Con i modelli Rerun attinge ai tuoi crediti: Pro ne include {monthlyCredits} al mese."
+                }
+            }
+        },
+        "run-ads": {
+            "crumb": "Gestisci le tue ads",
+            "title": "Il tuo coworker controlla le tue ads ogni mattina.",
+            "lede": "Legge spesa e risultati di ieri in Meta Ads, li affianca alle vendite reali e propone cosa mettere in pausa e dove spostare il budget.",
+            "metaTitle": "Un coworker AI che gestisce la spesa pubblicitaria",
+            "metaDescription": "Un coworker Rerun legge la spesa pubblicitaria ogni mattina, la confronta con le vendite e propone cosa mettere in pausa o potenziare. Tu approvi.",
+            "coworker": {
+                "name": "Ads Manager",
+                "job": "Legge la spesa ogni giorno, segnala ciò che perde"
+            },
+            "thread": {
+                "trigger": "Ogni giorno alle 7:00",
+                "work": "Letti 38 gruppi di inserzioni in Meta Ads e 142 ordini Shopify. Ieri la spesa è stata $1.920 per un ritorno di 2,4x. Quattro gruppi hanno perso soldi per tre giorni di fila.",
+                "deliverable": {
+                    "title": "Ads su cui agire oggi",
+                    "rows": {
+                        "1": "Pausa · Promo primavera, broad · $312 spesi, 0 vendite",
+                        "2": "Pausa · Retargeting 30 giorni · ritorno 0,6x",
+                        "3": "Potenzia · Video UGC, lookalike · ritorno 4,1x",
+                        "4": "Test · 3 nuovi hook preparati per il vincitore"
+                    }
+                },
+                "approval": {
+                    "ask": "Metto in pausa i 4 gruppi in perdita e sposto $150 al giorno sul video UGC?",
+                    "approve": "Pausa a 4, sposta $150",
+                    "done": "Fatto in Meta Ads. Domani alle 7:00 leggo la nuova ripartizione e ti dico com'è andata."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni giorno alle 7:00",
+                    "body": "Una routine legge ieri prima del tuo primo caffè, weekend inclusi, e tiene ogni giorno in una tabella per individuare i cali lenti."
+                },
+                "2": {
+                    "title": "Meta Ads, il tuo negozio, un foglio",
+                    "body": "Legge le campagne tramite l'app Meta Ads e gli ordini in Shopify o Stripe. Gli altri gestori di inserzioni li apre nel suo browser."
+                },
+                "3": {
+                    "title": "Pausa, potenzia o testa",
+                    "body": "Ogni gruppo di inserzioni riceve un verdetto con i numeri a supporto, e i vincitori ottengono nuovi hook e brief per i prossimi creativi."
+                },
+                "4": {
+                    "title": "Approvi ogni modifica",
+                    "body": "Mettere in pausa un'inserzione o spostare budget è una tua decisione. Elenca ogni modifica con il suo importo e aspetta il tuo sì."
+                }
+            },
+            "templatesTitle": "Template che gestiscono la tua acquisizione a pagamento",
+            "faq": {
+                "1": {
+                    "question": "Su quali piattaforme pubblicitarie lavora?",
+                    "answer": "Meta Ads tramite la sua app, per le tue campagne Facebook e Instagram. Per le ads di Google, LinkedIn o TikTok usa il browser del suo computer: accedi una volta quando te lo chiede e lavora nel gestore di inserzioni come farebbe una persona."
+                },
+                "2": {
+                    "question": "Può cambiare i budget senza chiedermelo?",
+                    "answer": "No. Legge e propone. Mettere in pausa un gruppo di inserzioni, cambiare un budget o lanciare un'inserzione arriva a te in una scheda di approvazione, con gli importi, e nulla si muove finché non clicchi Approva."
+                },
+                "3": {
+                    "question": "Come sa che un'inserzione guadagna davvero?",
+                    "answer": "Legge i tuoi ordini in Shopify o Stripe accanto ai numeri della piattaforma, così vedi quanto hai speso rispetto a quanto è entrato, non solo ciò che conta il gestore di inserzioni."
+                },
+                "4": {
+                    "question": "Può scrivere le prossime ads?",
+                    "answer": "Sì. Prepara hook, testi e brief per i prossimi creativi partendo da ciò che già funziona, nel tono conservato nel tuo Brain. Ogni bozza aspetta il tuo OK prima di andare ovunque."
+                },
+                "5": {
+                    "question": "Può guardare le ads dei miei concorrenti?",
+                    "answer": "Collega un'app di ricerca come Brandsearch o TrendTrack e legge le inserzioni dei tuoi concorrenti su Meta e TikTok, poi ti porta gli approcci da testare."
+                }
+            }
+        },
+        "watch-competitors": {
+            "crumb": "Osserva i concorrenti",
+            "title": "Il tuo coworker osserva i concorrenti ogni giorno.",
+            "lede": "Ricontrolla le loro pagine dei prezzi, i lanci, i post e i posizionamenti, e ti avvisa il giorno in cui cambia qualcosa che conta per la tua attività.",
+            "metaTitle": "Un coworker AI che osserva i tuoi concorrenti",
+            "metaDescription": "Un coworker Rerun ricontrolla ogni giorno prezzi, lanci, post e posizionamenti dei concorrenti, e ti scrive solo quando cambia qualcosa che conta.",
+            "coworker": {
+                "name": "Market Analyst",
+                "job": "Osserva 3 concorrenti, scrive solo se cambia qualcosa"
+            },
+            "thread": {
+                "trigger": "Ogni giorno alle 8:00",
+                "work": "Ricontrollate 3 pagine dei prezzi, letti 18 nuovi post su LinkedIn e X e confrontate 212 lacune di keyword. Un cambiamento merita il tuo tempo.",
+                "deliverable": {
+                    "title": "I concorrenti questa settimana",
+                    "rows": {
+                        "1": "Northstar · piano base da $79 a $59, aggiunto piano gratuito",
+                        "2": "Cobalt · ha lanciato una directory di integrazioni",
+                        "3": "Tenley · nulla si è mosso, prezzi invariati",
+                        "4": "Lacuna · 14 keyword su cui si posizionano loro e tu no"
+                    }
+                },
+                "approval": {
+                    "ask": "Northstar ora costa $20 meno di te. Preparo una risposta per la tua pagina dei prezzi e una nota per le vendite?",
+                    "approve": "Prepara entrambe",
+                    "done": "Le due bozze sono in Notion, pronte da leggere. Continuo a controllare Northstar ogni giorno."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni giorno alle 8:00",
+                    "body": "Una routine ricontrolla ogni concorrente e confronta ciò che vede con quanto ha conservato l'ultima volta, così a te arrivano solo i cambiamenti."
+                },
+                "2": {
+                    "title": "Il loro sito, i social, la ricerca",
+                    "body": "Legge le loro pagine sul web, i post su LinkedIn e X e i posizionamenti tramite dati SEO o un'app come Semrush."
+                },
+                "3": {
+                    "title": "Solo cambiamenti reali",
+                    "body": "Variazioni di prezzo, lanci, nuove pagine e le keyword che conquistano, ognuno con il link e la data in cui l'ha visto."
+                },
+                "4": {
+                    "title": "Scegli tu la risposta",
+                    "body": "Propone la replica, una pagina da aggiornare o una nota per le vendite, e chiede prima di pubblicare o cambiare qualsiasi cosa."
+                }
+            },
+            "templatesTitle": "Template che sorvegliano il tuo mercato",
+            "faq": {
+                "1": {
+                    "question": "Cosa può osservare?",
+                    "answer": "Le loro pagine pubbliche (prezzi, prodotto, changelog, offerte di lavoro), i post su LinkedIn, X, Instagram o YouTube, le recensioni e il posizionamento su Google. Li indichi una volta e tiene l'elenco in memoria."
+                },
+                "2": {
+                    "question": "Come sa cosa è cambiato?",
+                    "answer": "Salva nel suo database ciò che ha visto a ogni controllo e confronta il controllo successivo con quello. Ogni esecuzione programmata riparte da zero, quindi quella tabella è il modo in cui ricorda."
+                },
+                "3": {
+                    "question": "Usa dati a pagamento?",
+                    "answer": "Posizionamenti, volumi di ricerca, backlink e profili social pubblici sono dati a pagamento, fatturati in crediti Rerun, e mostra il costo stimato prima di spendere. Leggere il loro sito non richiede dati a pagamento."
+                },
+                "4": {
+                    "question": "Mi avviserà subito quando cambia un prezzo?",
+                    "answer": "Sì. Controlla le pagine dei prezzi ogni ora e il resto una volta a settimana, ognuno con la sua routine. Ti manda una notifica o un messaggio Slack solo quando un'esecuzione trova un cambiamento."
+                },
+                "5": {
+                    "question": "E i siti che bloccano i bot?",
+                    "answer": "Ha un computer tutto suo, con un browser, quindi apre una pagina come farebbe una persona. Quando una pagina chiede un accesso o un captcha, ti passa il suo browser per quel passaggio."
+                }
+            }
+        },
+        "create-content": {
+            "crumb": "Crea contenuti",
+            "title": "Il tuo coworker scrive il tuo prossimo articolo il martedì.",
+            "lede": "Legge la tua Search Console, trova la query che sei più vicino a conquistare, studia le pagine che si posizionano e scrive la bozza del post nel tuo tono.",
+            "metaTitle": "Un coworker AI che scrive contenuti SEO",
+            "metaDescription": "Un coworker Rerun trova la query più vicina da conquistare, studia le pagine che si posizionano e scrive la bozza nel tuo tono. Pubblica dopo il tuo OK.",
+            "coworker": {
+                "name": "Content Marketer",
+                "job": "Scrive un articolo a settimana dai tuoi dati di ricerca"
+            },
+            "thread": {
+                "trigger": "Ogni martedì alle 10:00",
+                "work": "Lette 1.204 query in Search Console e i primi 3 risultati per la più vicina. Riscritto il post che abbiamo invece di iniziarne uno che si posiziona dietro.",
+                "deliverable": {
+                    "title": "L'articolo di questa settimana",
+                    "rows": {
+                        "1": "Keyword · orchestrazione di agenti · posizione 11",
+                        "2": "Volume · 2.400 ricerche al mese",
+                        "3": "Bozza · 1.850 parole su 3 domande a cui risponde la prima pagina",
+                        "4": "Link · 4 link interni, 2 fonti citate"
+                    }
+                },
+                "approval": {
+                    "ask": "La riscrittura è salvata come bozza in WordPress. La pubblico subito sullo stesso URL?",
+                    "approve": "Pubblica la riscrittura",
+                    "done": "Pubblicato. Martedì prossimo controllo la sua posizione prima di scegliere la prossima keyword."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni martedì alle 10:00",
+                    "body": "Una routine sceglie il tema della settimana dai tuoi dati di ricerca, non a intuito. Oppure chiedi in chat un pezzo su un tuo argomento."
+                },
+                "2": {
+                    "title": "Dati di ricerca, documenti, il tuo CMS",
+                    "body": "Legge Google Search Console, apre le pagine che si posizionano, usa i tuoi appunti in Notion o Drive e scrive la bozza in WordPress."
+                },
+                "3": {
+                    "title": "Una bozza con la tua voce",
+                    "body": "La tua offerta e il tuo tono vivono nel Brain, quindi la bozza suona come te, con le sue fonti e i link interni."
+                },
+                "4": {
+                    "title": "Pubblichi tu",
+                    "body": "La bozza aspetta nel tuo CMS. Pubblica un nuovo post, o aggiorna uno online, solo dopo la tua approvazione."
+                }
+            },
+            "templatesTitle": "Template che scrivono e pianificano i tuoi contenuti",
+            "faq": {
+                "1": {
+                    "question": "Da dove prende gli argomenti?",
+                    "answer": "Dalle tue query di Google Search Console, dai dati sulle keyword e da ciò che pubblicano i concorrenti, oppure dall'argomento che gli dai. Per impostazione predefinita punta alla query che sei più vicino a conquistare."
+                },
+                "2": {
+                    "question": "Suonerà come noi?",
+                    "answer": "Scrive dal tuo Brain: la tua offerta, il tuo mercato e il tuo tono, scritti una volta e condivisi da ogni coworker. Correggi una bozza e tiene la correzione in memoria, o propone di trasformarla in una skill."
+                },
+                "3": {
+                    "question": "Su quali CMS può pubblicare?",
+                    "answer": "WordPress, Webflow, Contentful, Sanity, Strapi e Notion tramite le loro app. Per un sito senza app, lavora nel tuo editor dal browser del suo computer."
+                },
+                "4": {
+                    "question": "I dati sulle keyword costano crediti?",
+                    "answer": "I tuoi dati di Search Console non costano nulla una volta collegati. Volumi di ricerca, idee di keyword e backlink sono dati a pagamento, fatturati in crediti Rerun, e chiede prima di spendere."
+                },
+                "5": {
+                    "question": "Può trasformare l'articolo in post?",
+                    "answer": "Sì. Passa l'articolo al tuo coworker dei social, che lo trasforma in un post LinkedIn e in un carosello Instagram, ciascuno in attesa del tuo OK."
+                }
+            }
+        },
+        "post-on-social": {
+            "crumb": "Pubblica sui social",
+            "title": "Il tuo coworker pubblica sui social ogni mattina.",
+            "lede": "Trasforma articoli, lanci e novità in un post per ogni rete, pubblica dopo la tua approvazione e risponde ai commenti che arrivano.",
+            "metaTitle": "Un coworker AI che pubblica sui social media",
+            "metaDescription": "Un coworker Rerun scrive un post per rete dai tuoi articoli, pubblica su LinkedIn, Instagram e Facebook dopo la tua approvazione e risponde ai commenti.",
+            "coworker": {
+                "name": "Community Manager",
+                "job": "Pubblica ogni giorno feriale, risponde ai commenti"
+            },
+            "thread": {
+                "trigger": "Ogni giorno feriale alle 9:00",
+                "work": "Letti l'articolo di questa settimana e 41 nuovi commenti. Preparati un post LinkedIn, un carosello di 5 slide per Instagram e le risposte a 12 commenti.",
+                "deliverable": {
+                    "title": "I post di oggi",
+                    "rows": {
+                        "1": "LinkedIn · 9:30 · si apre sui 20 ticket che tutti ripetono",
+                        "2": "Instagram · 12:00 · 5 slide, un'idea per ciascuna",
+                        "3": "Facebook · 17:00 · la versione breve, con il link",
+                        "4": "Commenti · 12 risposte in bozza, 2 lasciate a te"
+                    }
+                },
+                "approval": {
+                    "ask": "Pubblico i 3 post agli orari indicati e invio le 12 risposte?",
+                    "approve": "Pubblica e rispondi",
+                    "done": "Tutto a posto. Domani mattina leggo le reazioni e ti dico quale post ha funzionato."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni giorno feriale alle 9:00",
+                    "body": "Una routine prepara i post del giorno. Parte anche quando un altro coworker le passa un nuovo articolo da condividere."
+                },
+                "2": {
+                    "title": "LinkedIn, Instagram, Facebook",
+                    "body": "Pubblica e risponde ai commenti tramite l'app di ogni rete, e programma con Buffer per le altre."
+                },
+                "3": {
+                    "title": "Un post per rete",
+                    "body": "Un'idea tagliata per ogni pubblico: un post, un carosello, una versione breve, nel tono conservato nel tuo Brain."
+                },
+                "4": {
+                    "title": "Dai il via tu",
+                    "body": "Nulla esce prima della tua approvazione, con il suo testo, la sua immagine e il suo orario. Anche le risposte ai commenti aspettano te."
+                }
+            },
+            "templatesTitle": "Template che gestiscono i tuoi social media",
+            "faq": {
+                "1": {
+                    "question": "Su quali reti può pubblicare?",
+                    "answer": "LinkedIn, Instagram, Pagine Facebook e YouTube tramite le loro app, e le altre con un pianificatore come Buffer. Legge anche X e le notizie per trovare cosa vale la pena pubblicare."
+                },
+                "2": {
+                    "question": "Pubblica senza di me?",
+                    "answer": "Non a meno che tu glielo dica. Ogni post aspetta in una scheda di approvazione con il suo testo, la sua immagine e il suo orario. Puoi dirgli a quali risposte può rispondere da solo, e tiene quella regola in memoria."
+                },
+                "3": {
+                    "question": "Può rispondere a commenti e DM?",
+                    "answer": "Sì: commenti su LinkedIn, Facebook e Instagram, e DM di Instagram. Scrive la bozza nel tuo tono e lascia a te quelli delicati."
+                },
+                "4": {
+                    "question": "Da dove vengono le idee?",
+                    "answer": "Dai tuoi articoli, lanci e storie dei clienti, dal Brain e da ciò a cui il tuo pubblico ha reagito in passato. Il tuo coworker dei contenuti può passargli ogni nuovo articolo appena è online."
+                },
+                "5": {
+                    "question": "Mi serve LinkedIn Pro per pubblicare?",
+                    "answer": "No. Pubblicare e commentare passano dall'app LinkedIn, senza costi extra. LinkedIn Pro, un componente aggiuntivo a pagamento da {linkedinPrice}/mese per account, serve al prospecting: cercare profili, inviare inviti e messaggi."
+                }
+            }
+        },
+        "reply-to-customers": {
+            "crumb": "Rispondi ai clienti",
+            "title": "Il tuo coworker risponde ai clienti in pochi minuti.",
+            "lede": "Arriva un messaggio WhatsApp o un'email: legge l'ordine, controlla le tue policy e risponde nel tuo tono. Quelli complicati arrivano a te.",
+            "metaTitle": "Un coworker AI che risponde ai tuoi clienti",
+            "metaDescription": "Un coworker Rerun risponde ai clienti su WhatsApp e via email dai tuoi ordini e documenti, nel tuo tono, e chiede prima di rimborsare o promettere.",
+            "coworker": {
+                "name": "Customer Support",
+                "job": "Risponde su WhatsApp e per email dalla tua documentazione"
+            },
+            "thread": {
+                "trigger": "Arriva un messaggio WhatsApp",
+                "work": "Letto il messaggio di Clara, trovato l'ordine #1042 in Shopify e la policy di reso in Notion. È il giorno 12 su 30, quindi il reso è consentito.",
+                "deliverable": {
+                    "title": "Risposta in bozza",
+                    "rows": {
+                        "1": "Clara Mendes · ordine #1042 · vuole rendere una giacca",
+                        "2": "Policy · 30 giorni, mai indossata, reso gratuito",
+                        "3": "Risposta · reso accettato, etichetta allegata",
+                        "4": "Rimborso · $129 appena il pacco viene scansionato"
+                    }
+                },
+                "approval": {
+                    "ask": "Invio a Clara la risposta con l'etichetta di reso e annoto il reso sull'ordine in Shopify?",
+                    "approve": "Invia la risposta",
+                    "done": "Inviata su WhatsApp. Avviso Clara quando parte il suo rimborso."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Lo sveglia un messaggio",
+                    "body": "Con WhatsApp Pro, un nuovo messaggio avvia subito un'esecuzione. Per le email, una routine controlla la casella di assistenza con la frequenza che imposti."
+                },
+                "2": {
+                    "title": "Posta, ordini, documenti",
+                    "body": "Legge la conversazione, trova l'ordine in Shopify o il cliente in Stripe e controlla la tua documentazione in Notion."
+                },
+                "3": {
+                    "title": "Una risposta nel tuo tono",
+                    "body": "Costruita dalle tue policy e dalle risposte che hai inviato prima, con ciò che ha verificato mostrato sotto la bozza."
+                },
+                "4": {
+                    "title": "Approvi ciò che esce",
+                    "body": "Chiede prima di inviare, rimborsare o promettere qualcosa. Una contestazione o una questione legale resta a te."
+                }
+            },
+            "templatesTitle": "Template che si prendono cura dei tuoi clienti",
+            "faq": {
+                "1": {
+                    "question": "Può rispondere su WhatsApp?",
+                    "answer": "Sì, con WhatsApp Pro, un componente aggiuntivo a pagamento da {whatsappPrice}/mese per numero. Si unisce al tuo numero come dispositivo collegato, come fa WhatsApp Web, risponde con testo, file e note vocali e non scrive mai a sconosciuti."
+                },
+                "2": {
+                    "question": "Funziona con i miei strumenti di assistenza?",
+                    "answer": "Risponde da Gmail o Outlook e da WhatsApp, e legge le tue conversazioni Intercom o Freshdesk tramite le loro app. Gli ordini vengono da Shopify, clienti e pagamenti da Stripe."
+                },
+                "3": {
+                    "question": "Inventerà delle cose?",
+                    "answer": "Risponde dalla tua documentazione, dalle tue policy e da ciò che hai risposto prima, e mostra cosa ha verificato. Quando la risposta non c'è, lo chiede a te invece di tirare a indovinare."
+                },
+                "4": {
+                    "question": "Può rimborsare un cliente?",
+                    "answer": "Può preparare un rimborso in Stripe o Shopify, ma i soldi che escono dal tuo conto sono una tua decisione: chiede prima, con importo e ordine, e non fa nulla finché non approvi."
+                },
+                "5": {
+                    "question": "Risponde anche di notte?",
+                    "answer": "Sì. Gira sulla sua macchina, quindi un messaggio WhatsApp alle 2 di notte avvia un'esecuzione alle 2 di notte. Una risposta che richiede il tuo sì aspetta nella tua posta e sul telefono."
+                }
+            }
+        },
+        "triage-inbox": {
+            "crumb": "Smista la posta",
+            "title": "Il tuo coworker svuota la posta prima che ti svegli.",
+            "lede": "Legge le email della notte, etichetta ogni conversazione, scrive le risposte che può e ti lascia le poche che richiedono il tuo giudizio.",
+            "metaTitle": "Un coworker AI che smista la tua casella email",
+            "metaDescription": "Un coworker Rerun legge Gmail o Outlook ogni mattina, etichetta le conversazioni, archivia le fatture e scrive le risposte. Nulla parte senza il tuo OK.",
+            "coworker": {
+                "name": "Executive Assistant",
+                "job": "Smista la tua posta ogni mattina"
+            },
+            "thread": {
+                "trigger": "Ogni giorno feriale alle 7:00",
+                "work": "Lette 86 nuove email. Etichettate 61 newsletter e ricevute, archiviate 9 fatture in Drive e scritte 14 risposte in base a ciò che hai detto prima.",
+                "deliverable": {
+                    "title": "La tua posta di stamattina",
+                    "rows": {
+                        "1": "Risposte · 14 in bozza, pronte da inviare",
+                        "2": "Fatture · 9 archiviate in Drive, Fatture 2026",
+                        "3": "Riunione · Lena Haas chiede giovedì alle 15:00, libero",
+                        "4": "Serve te · domanda sul contratto da Halden Group"
+                    }
+                },
+                "approval": {
+                    "ask": "Invio le 14 risposte in bozza e accetto la riunione di Lena giovedì alle 15:00?",
+                    "approve": "Invia 14, accetta 1",
+                    "done": "Inviato e fissato. La domanda di Halden sul contratto ti aspetta in cima."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni giorno feriale alle 7:00",
+                    "body": "Una routine legge ciò che è arrivato nella notte. Aggiungi una seconda esecuzione dopo pranzo se la tua posta ne ha bisogno."
+                },
+                "2": {
+                    "title": "Gmail, Calendar, Drive",
+                    "body": "Lavora in Gmail o Outlook, controlla il tuo calendario prima di proporre un orario e archivia gli allegati in Drive."
+                },
+                "3": {
+                    "title": "Etichettate, scritte, archiviate",
+                    "body": "Ogni conversazione riceve un'etichetta, le risposte sono scritte dalle tue risposte passate e le ricevute vanno dove le conservi."
+                },
+                "4": {
+                    "title": "Invii, o salti",
+                    "body": "Le bozze restano bozze finché non le approvi. Ciò che richiede il tuo giudizio arriva come un breve elenco, il più urgente per primo."
+                }
+            },
+            "templatesTitle": "Template che gestiscono la tua email",
+            "faq": {
+                "1": {
+                    "question": "Funziona con Gmail e Outlook?",
+                    "answer": "Entrambi, tramite le loro app, e qualsiasi altra casella tramite IMAP e SMTP. Può gestire più account, ciascuno con la sua etichetta, e dice sempre da quale agisce."
+                },
+                "2": {
+                    "question": "Invierà email da solo?",
+                    "answer": "No. Scrive le bozze. Inviare, accettare una riunione o eliminare una conversazione arriva a te in un'unica scheda di approvazione, con ogni email elencata, e approvi una per una o tutte insieme."
+                },
+                "3": {
+                    "question": "Come impara le mie regole?",
+                    "answer": "Diglielo una volta, tipo “le ricevute vanno in Drive, le newsletter si archiviano”, e tiene la regola in memoria. Una procedura che ripeti può diventare una skill che segue ogni mattina."
+                },
+                "4": {
+                    "question": "Chi legge la mia email?",
+                    "answer": "Il tuo coworker, sulla macchina del tuo workspace, dove restano le credenziali della tua casella. Il testo va all'AI che scegli: il tuo piano Claude o ChatGPT, la tua chiave o i modelli Rerun."
+                },
+                "5": {
+                    "question": "Posso smistarla dal telefono?",
+                    "answer": "Sì. La scheda di approvazione arriva nella tua posta nelle app per iPhone e Android, e lì la approvi o la salti con un tocco."
+                }
+            }
+        },
+        "prepare-meetings": {
+            "crumb": "Prepara le riunioni",
+            "title": "Il tuo coworker ti prepara prima di ogni riunione.",
+            "lede": "Ogni mattina legge il tuo calendario, cerca chi incontri, la sua azienda e le vostre ultime email, e scrive un breve brief per ogni call.",
+            "metaTitle": "Un coworker AI che prepara le tue riunioni",
+            "metaDescription": "Un coworker Rerun legge il calendario ogni mattina e scrive un brief su chi incontri: chi è, cosa vi siete detti, a che punto è la trattativa.",
+            "coworker": {
+                "name": "Sales Assistant",
+                "job": "Scrive un brief per ogni call del giorno"
+            },
+            "thread": {
+                "trigger": "Ogni giorno feriale alle 7:30",
+                "work": "Trovate 4 riunioni esterne oggi. Lette 23 email passate, le 2 trattative aperte in HubSpot e i profili LinkedIn di 6 partecipanti.",
+                "deliverable": {
+                    "title": "Brief · Halden Group, 14:00",
+                    "rows": {
+                        "1": "Anna Berg · Head of Ops · entrata a marzo",
+                        "2": "Trattativa · $84.000 · tornata a Proposta venerdì",
+                        "3": "Ultima email · ha chiesto un SLA su misura",
+                        "4": "Da chiedere · chi altro approva il budget?"
+                    }
+                },
+                "approval": {
+                    "ask": "Invio ad Anna l'agenda e la bozza dello SLA prima della call?",
+                    "approve": "Invia l'agenda",
+                    "done": "Inviato. Dopo la call dimmi com'è andata e aggiorno la trattativa in HubSpot."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni giorno feriale alle 7:30",
+                    "body": "Una routine legge il calendario del giorno. Per una call fissata un'ora fa, chiedi il brief in chat."
+                },
+                "2": {
+                    "title": "Calendario, email, CRM, LinkedIn",
+                    "body": "Legge il tuo calendario, le email passate con ogni partecipante, la trattativa nel tuo CRM e il loro profilo pubblico."
+                },
+                "3": {
+                    "title": "Un breve brief per call",
+                    "body": "Chi sono, cosa vi siete detti, a che punto è la trattativa e le due domande che vale la pena fare."
+                },
+                "4": {
+                    "title": "Approvi ciò che esce",
+                    "body": "Un'agenda, un follow-up o un aggiornamento del CRM dopo la call: li prepara e chiede prima di inviare o salvare."
+                }
+            },
+            "templatesTitle": "Template che preparano le tue call",
+            "faq": {
+                "1": {
+                    "question": "Dove trova informazioni sulle persone?",
+                    "answer": "Nella tua email, nel calendario e nel CRM, poi in fonti pubbliche: il sito dell'azienda, le notizie e LinkedIn. I profili LinkedIn arrivano da dati a pagamento, o dal tuo account con LinkedIn Pro."
+                },
+                "2": {
+                    "question": "Posso leggere i miei appunti?",
+                    "answer": "Sì. Collega Granola, Fathom o Fireflies e legge gli appunti dell'ultima call, poi scrive il follow-up e l'aggiornamento del CRM dopo la prossima."
+                },
+                "3": {
+                    "question": "Con quali calendari funziona?",
+                    "answer": "Google Calendar e Outlook tramite le loro app, e Calendly o Cal.com per vedere cosa è stato prenotato e cosa ha scritto la persona al momento della prenotazione."
+                },
+                "4": {
+                    "question": "Posso leggere il brief sul telefono?",
+                    "answer": "Sì. Il brief arriva nella conversazione del coworker, che apri nell'app per iPhone o Android mentre vai alla riunione. Può anche pubblicarlo su Slack."
+                },
+                "5": {
+                    "question": "Un brief costa crediti?",
+                    "answer": "Leggere le tue app non usa dati a pagamento. Cercare una persona o un'azienda nei dati a pagamento è fatturato in crediti Rerun, e mostra il costo stimato prima di spendere."
+                }
+            }
+        },
+        "track-orders": {
+            "crumb": "Monitora gli ordini",
+            "title": "Il tuo coworker individua gli ordini in ritardo prima dei clienti.",
+            "lede": "Ogni mattina passa in rassegna gli ordini aperti e il loro tracking, trova quelli bloccati e avvisa i tuoi clienti prima che chiedano.",
+            "metaTitle": "Un coworker AI che monitora i tuoi ordini Shopify",
+            "metaDescription": "Un coworker Rerun controlla ogni mattina gli ordini Shopify aperti, trova pacchi in ritardo e indirizzi errati e prepara il messaggio per ogni cliente.",
+            "coworker": {
+                "name": "Order Manager",
+                "job": "Controlla ogni ordine aperto ogni mattina"
+            },
+            "thread": {
+                "trigger": "Ogni giorno alle 8:00",
+                "work": "Controllati 312 ordini aperti in Shopify e il loro tracking. 9 sono in ritardo, 3 hanno un indirizzo sbagliato e 2 ordini in contrassegno non sono confermati.",
+                "deliverable": {
+                    "title": "Ordini che richiedono un'azione",
+                    "rows": {
+                        "1": "#4821 · Lione · 6 giorni in transito, pacco bloccato",
+                        "2": "#4830 · Berlino · indirizzo senza numero civico",
+                        "3": "#4836 · Madrid · contrassegno, non confermato",
+                        "4": "8 altri in ritardo · un messaggio pronto per ciascuno"
+                    }
+                },
+                "approval": {
+                    "ask": "Invio ai 9 clienti in ritardo un breve aggiornamento con la nuova data di consegna?",
+                    "approve": "Invia i 9 aggiornamenti",
+                    "done": "Inviati. Domani ricontrollo quei 9 e ti dico quali non si sono ancora mossi."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Ogni giorno alle 8:00",
+                    "body": "Una routine passa in rassegna ogni ordine aperto. Collega un webhook Shopify e controlla anche ogni nuovo ordine appena arriva."
+                },
+                "2": {
+                    "title": "Shopify, email, WhatsApp",
+                    "body": "Legge ordini e clienti in Shopify, apre le pagine di tracking nel suo browser e scrive da Gmail o WhatsApp."
+                },
+                "3": {
+                    "title": "Gli ordini che ti servono",
+                    "body": "In ritardo, bloccati, con indirizzo sbagliato, non confermati: ogni ordine con il suo prossimo passo e il messaggio al cliente pronto."
+                },
+                "4": {
+                    "title": "Approvi i messaggi",
+                    "body": "Invia aggiornamenti, annulla o rimborsa solo dopo il tuo sì, con ogni ordine elencato nella scheda."
+                }
+            },
+            "templatesTitle": "Template che tengono gli ordini in movimento",
+            "faq": {
+                "1": {
+                    "question": "Con quali negozi funziona?",
+                    "answer": "Shopify tramite la sua app, e anche Wix o Square. Per un altro back office accede una volta nel browser del suo computer e ci lavora come farebbe una persona."
+                },
+                "2": {
+                    "question": "Come vede dov'è un pacco?",
+                    "answer": "Dai numeri di tracking dei tuoi ordini: apre la pagina di tracking del corriere nel suo browser e annota l'ultima scansione nel suo database, così l'esecuzione di domani sa cosa si è mosso."
+                },
+                "3": {
+                    "question": "Può scrivere ai clienti su WhatsApp?",
+                    "answer": "Sì, con WhatsApp Pro, un componente aggiuntivo a pagamento da {whatsappPrice}/mese per numero. Scrive dal tuo numero con testo, file e note vocali, e la risposta di un cliente lo sveglia. L'email funziona anche senza."
+                },
+                "4": {
+                    "question": "Può controllare gli ordini appena arrivano?",
+                    "answer": "Sì. Aggiungi un trigger webhook al coworker e incolla il suo URL nelle impostazioni webhook di Shopify: ogni nuovo ordine o aggiornamento di spedizione avvia un'esecuzione con l'ordine allegato."
+                },
+                "5": {
+                    "question": "Annullerà o rimborserà ordini?",
+                    "answer": "Solo dopo la tua approvazione. Prepara l'annullamento o il rimborso con importo e motivo, e in Shopify non cambia nulla finché non clicchi Approva."
+                }
+            }
+        },
+        "chase-invoices": {
+            "crumb": "Sollecita le fatture",
+            "title": "Il tuo coworker sollecita le fatture il giorno in cui scadono.",
+            "lede": "Quando una fattura supera la scadenza, scrive un sollecito cortese, fa i follow-up con la cadenza che imposti e riconcilia ogni pagamento in arrivo.",
+            "metaTitle": "Un coworker AI che sollecita le fatture scadute",
+            "metaDescription": "Un coworker Rerun sollecita ogni fattura scaduta nel tuo tono, con la tua cadenza, e riconcilia i pagamenti. Ogni sollecito aspetta il tuo sì.",
+            "coworker": {
+                "name": "Invoice Chaser",
+                "job": "Sollecita le fatture scadute, riconcilia i pagamenti"
+            },
+            "thread": {
+                "trigger": "Fattura scaduta in Stripe",
+                "work": "La fattura #1057 a Northwind, $2.400, è in ritardo di 7 giorni. Nessun pagamento in Stripe e nessuna risposta al primo sollecito in Gmail.",
+                "deliverable": {
+                    "title": "Scadute questa settimana",
+                    "rows": {
+                        "1": "Northwind · #1057 · $2.400 · 7 giorni di ritardo",
+                        "2": "Acme · #1042 · $1.150 · carta scaduta",
+                        "3": "Halden Group · #1061 · pagati $120 in meno, commissione bancaria",
+                        "4": "Petra · #1066 · pagata oggi, ricevuta inviata"
+                    }
+                },
+                "approval": {
+                    "ask": "Invio a Northwind un secondo sollecito con il link di pagamento, in copia il loro ufficio amministrativo?",
+                    "approve": "Invia il sollecito",
+                    "done": "Inviato. Se martedì non arriva nulla, preparo il terzo."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Il giorno in cui una fattura scade",
+                    "body": "Un webhook Stripe lo sveglia quando una fattura scade. Per QuickBooks o un foglio, una routine controlla ogni mattina."
+                },
+                "2": {
+                    "title": "Stripe, la tua contabilità, email",
+                    "body": "Legge le fatture in Stripe o QuickBooks, i pagamenti nella tua app bancaria e la conversazione con ogni cliente in Gmail."
+                },
+                "3": {
+                    "title": "Un sollecito per fattura",
+                    "body": "Cortese all'inizio, più deciso dopo, con importo, scadenza e link di pagamento. I pagamenti arrivati vengono riconciliati."
+                },
+                "4": {
+                    "title": "Approvi ogni sollecito",
+                    "body": "Nulla arriva a un cliente senza il tuo sì. Una contestazione o un pagamento parziale arriva a te con i fatti."
+                }
+            },
+            "templatesTitle": "Template che ti fanno pagare",
+            "faq": {
+                "1": {
+                    "question": "Con quali strumenti di fatturazione funziona?",
+                    "answer": "Stripe, QuickBooks e PayPal tramite le loro app, oppure un foglio o Airtable se è lì che stanno le tue fatture. I pagamenti vengono riconciliati con Stripe, Mercury, GoCardless o un export bancario."
+                },
+                "2": {
+                    "question": "Come sa che una fattura è scaduta?",
+                    "answer": "Incolla l'URL webhook del coworker in Stripe e una fattura scaduta avvia subito un'esecuzione, con la fattura allegata. Senza webhook, una routine controlla le tue fatture ogni mattina."
+                },
+                "3": {
+                    "question": "Infastidirà i miei clienti?",
+                    "answer": "Segue la cadenza che imposti, per esempio 3, 10 e 20 giorni dopo la scadenza, nel tuo tono. Ogni sollecito aspetta la tua approvazione, e un cliente che paga o risponde esce dalla sequenza."
+                },
+                "4": {
+                    "question": "Può abbinare i pagamenti alle fatture?",
+                    "answer": "Sì. Legge i pagamenti in entrata, li abbina alle fatture aperte per importo e riferimento e segnala quelli che non corrispondono, come un bonifico di $120 in meno. Segna una fattura come pagata solo dopo la tua approvazione."
+                },
+                "5": {
+                    "question": "Dove tiene traccia di tutto questo?",
+                    "answer": "Nel suo database, sulla macchina del tuo workspace: ogni fattura, ogni sollecito inviato, ogni pagamento abbinato. Esporta qualsiasi tabella in CSV o JSON quando ti serve."
+                }
+            }
+        },
+        "screen-candidates": {
+            "crumb": "Seleziona i candidati",
+            "title": "Il tuo coworker seleziona i candidati mentre lavori.",
+            "lede": "Legge ogni candidatura rispetto ai criteri del ruolo, dà un punteggio a ciascuna e ti consegna una shortlist con il motivo dietro ogni nome.",
+            "metaTitle": "Un coworker AI che seleziona i candidati",
+            "metaDescription": "Un coworker Rerun legge ogni candidatura rispetto ai tuoi criteri, valuta ogni CV con le prove e ti consegna una shortlist. Decidi tu chi va avanti.",
+            "coworker": {
+                "name": "Recruiter",
+                "job": "Legge le candidature, costruisce la shortlist"
+            },
+            "thread": {
+                "trigger": "Shortlist per il ruolo di Account Executive",
+                "work": "Lette 64 candidature e i relativi CV in Gmail e Drive, e valutata ciascuna sui tuoi 5 requisiti indispensabili. 9 li soddisfano tutti e cinque, 3 si distinguono.",
+                "deliverable": {
+                    "title": "Shortlist · Account Executive",
+                    "rows": {
+                        "1": "Maya Okafor · 5/5 · 4 anni a vendere SaaS alle PMI",
+                        "2": "Tom Riedel · 5/5 · ha superato la quota per 6 trimestri di fila",
+                        "3": "Inès Garnier · 5/5 · vende in francese e in tedesco",
+                        "4": "Altri 61 · valutati, con il motivo per ciascuno"
+                    }
+                },
+                "approval": {
+                    "ask": "Invito i primi 3 a una prima call questa settimana, nei tuoi slot liberi del calendario?",
+                    "approve": "Invita i 3",
+                    "done": "Inviti inviati. Ogni call finisce nel tuo calendario appena scelgono uno slot."
+                }
+            },
+            "steps": {
+                "1": {
+                    "title": "Quando apri un ruolo",
+                    "body": "Chiedilo in chat, o imposta una routine ogni venerdì per le candidature della settimana. Il webhook di un modulo può avviarlo a ogni candidatura."
+                },
+                "2": {
+                    "title": "La tua posta, i file, il calendario",
+                    "body": "Legge le candidature in Gmail o nel tuo modulo, i CV in Drive e il tuo calendario per proporre slot per i colloqui."
+                },
+                "3": {
+                    "title": "Una shortlist con il perché",
+                    "body": "Ogni candidato è valutato sui criteri che hai impostato, con le prove dal CV, così puoi verificare la classifica."
+                },
+                "4": {
+                    "title": "Decidi tu chi va avanti",
+                    "body": "Scrive inviti e rifiuti e non invia nulla finché non approvi. La decisione finale resta a te."
+                }
+            },
+            "templatesTitle": "Template che ti aiutano ad assumere",
+            "faq": {
+                "1": {
+                    "question": "Dove legge le candidature?",
+                    "answer": "In Gmail o Outlook, in un modulo come Typeform, Tally o Jotform, o nei file che metti nella sua cartella o in Drive. Collega il webhook di un modulo al coworker e ogni nuova candidatura avvia un'esecuzione."
+                },
+                "2": {
+                    "question": "Decide lui chi viene assunto?",
+                    "answer": "No. Valuta ogni candidatura sui criteri che hai scritto e mostra le prove. Inviti, rifiuti e decisione finale aspettano tutti la tua approvazione."
+                },
+                "3": {
+                    "question": "Come mantengo equa la selezione?",
+                    "answer": "Scrivi i criteri del ruolo come una skill: cosa è richiesto, cosa è un plus, cosa va ignorato. Applica le stesse regole a ogni candidatura e registra il motivo di ogni punteggio."
+                },
+                "4": {
+                    "question": "Può anche trovare candidati?",
+                    "answer": "Sì. Con LinkedIn Pro, un componente aggiuntivo a pagamento da {linkedinPrice}/mese per account, cerca profili e scrive alle persone dal tuo account a un ritmo giornaliero sicuro. Le email di lavoro arrivano da dati a pagamento, in crediti Rerun, dopo il tuo sì."
+                },
+                "5": {
+                    "question": "Dove stanno i dati dei candidati?",
+                    "answer": "Nel database e nella cartella del coworker, sulla macchina del tuo workspace. Elimina le righe o l'intera tabella quando il ruolo si chiude."
+                }
+            }
+        }
+    }
+}

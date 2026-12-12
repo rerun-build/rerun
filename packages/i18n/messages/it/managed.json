@@ -1,0 +1,44 @@
+{
+    "contact": "Contatta {manager}",
+    "contactShort": "Contatta",
+    "pay": "Paga",
+    "removeAsk": "Chiedi a {manager} di rimuovere qualcuno",
+    "paused": {
+        "title": "Questo workspace è in pausa.",
+        "body": "Contatta {manager} per riattivarlo.",
+        "reason": "Questo workspace è in pausa. Contatta {manager}.",
+        "coworker": "Contatta {manager} e {name} riparte esattamente da dove si era fermato."
+    },
+    "restoring": {
+        "waiting": "Questo workspace è il prossimo in coda.",
+        "failed": "Siamo stati avvisati e lo stiamo ripristinando a mano."
+    },
+    "credit": {
+        "title": "Crediti",
+        "providedBy": "Forniti da {manager}",
+        "outTitle": "Crediti esauriti",
+        "out": "Contatta {manager} per averne altri.",
+        "outOwnPlan": "Contatta {manager} per averne altri, oppure usa il tuo piano {plan}, già collegato.",
+        "outOwnAi": "Contatta {manager} per averne altri, oppure fai lavorare i tuoi coworker con la tua AI.",
+        "usedUp": "Crediti esauriti. Contatta {manager}.",
+        "usage": "{percent}% dei crediti usato",
+        "detailUsedUp": "I coworker che usano questi crediti sono in pausa. Contatta {manager} per averne altri, oppure scegli un altro modello predefinito per farli ripartire.",
+        "detailIncluded": "Forniti da {manager}. Nessuna chiave, nulla da configurare.",
+        "defaultPick": "I crediti sono esauriti, quindi i coworker senza un modello proprio sono in pausa. Contatta {manager}, oppure scegli un altro modello per farli ripartire.",
+        "defaultAdd": "I crediti sono esauriti, quindi i coworker senza un modello proprio sono in pausa. Contatta {manager}, oppure aggiungi un piano o una chiave API per farli ripartire.",
+        "noneTitle": "Nessun credito incluso",
+        "noneBody": "I tuoi coworker usano l'AI che hai collegato. Chiedi a {manager} se vuoi dei crediti.",
+        "notGiven": "{manager} non ha dato crediti a questo workspace. Fai lavorare i tuoi coworker con la tua AI."
+    },
+    "host": {
+        "noAccess": {
+            "title": "Non hai accesso",
+            "body": "{email} non ha un workspace qui. Chiedi un invito a {brand}.",
+            "bodyUnnamed": "Questo account non ha un workspace qui. Chiedi un invito a {brand}."
+        },
+        "unavailable": {
+            "title": "{brand} non è disponibile",
+            "body": "Riprova più tardi."
+        }
+    }
+}

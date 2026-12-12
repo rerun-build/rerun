@@ -1,0 +1,43 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# passaggio} other {# passaggi}}",
+        "stepsWithFailures": "{count, plural, one {# passaggio} other {# passaggi}}, {failed} non riusciti",
+        "failed": "{failed} non riusciti"
+    },
+    "tool": {
+        "input": "Input",
+        "error": "Errore",
+        "output": "Output",
+        "completedInMs": "Completato in {ms} ms",
+        "completedInSeconds": "Completato in {seconds} s"
+    },
+    "reasoning": {
+        "thinking": "Sto ragionando...",
+        "thought": "Ragionamento"
+    },
+    "compaction": {
+        "running": "Compattazione del contesto…",
+        "failed": "Compattazione non riuscita",
+        "done": "Contesto compattato",
+        "summarized": "{count} messaggi precedenti riassunti",
+        "recovered": "~{count} token recuperati"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# errore} other {# errori}}",
+        "idle": "Inattivo da {minutes} min",
+        "stop": "Interrompi questa attività",
+        "failed": "Non riuscita",
+        "stopped": "Interrotta, lavoro parziale conservato",
+        "stoppedWithRun": "Interrotta con l'esecuzione",
+        "earlier": "+{count} precedenti",
+        "verbs": {
+            "web_search": "Cerco {summary}",
+            "web_fetch": "Leggo {summary}",
+            "browser_navigate": "Navigo su {summary}",
+            "shell_exec": "Eseguo {summary}",
+            "fs_read": "Leggo {summary}",
+            "fs_write": "Scrivo {summary}",
+            "fs_edit": "Modifico {summary}"
+        }
+    }
+}

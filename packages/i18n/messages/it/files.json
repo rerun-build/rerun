@@ -1,0 +1,98 @@
+{
+    "detail": {
+        "readOnly": "Questo file è di sola lettura",
+        "stillLoading": "Il file si sta ancora caricando",
+        "previousFile": "File precedente",
+        "nextFile": "File successivo",
+        "editNotText": "Qui puoi modificare solo file di testo.",
+        "editTruncated": "Questo file supera {limit} caratteri e non si può modificare qui. Scaricalo o chiedi al coworker di modificarlo.",
+        "editBinary": "Questo file non è di testo: modificarlo qui lo corromperebbe."
+    },
+    "actions": {
+        "truncated": "Troncato",
+        "edit": "Modifica",
+        "download": "Scarica",
+        "deleteFile": "Elimina file"
+    },
+    "delete": {
+        "title": "Eliminare {name}?",
+        "file": "Il file viene eliminato dal Box. L'azione non si può annullare.",
+        "folder": "La cartella e tutto il suo contenuto vengono eliminati dal Box. L'azione non si può annullare."
+    },
+    "editor": {
+        "unsaved": "Non salvato",
+        "cancel": "Annulla",
+        "noChanges": "Nessuna modifica da salvare",
+        "save": "Salva modifiche",
+        "conflictTitle": "{name} è cambiato sul Box",
+        "conflictDescription": "Qualcuno, o un coworker, ha scritto in questo file dopo che l'hai aperto. Se salvi ora, la sua versione viene sostituita dalla tua.",
+        "overwrite": "Sovrascrivi",
+        "keepTheirs": "Tieni la loro",
+        "discardTitle": "Scartare le modifiche?",
+        "discardDescription": "Le tue modifiche a {name} non sono ancora salvate. Chiudendo l'editor andranno perse.",
+        "discard": "Scarta modifiche",
+        "keepEditing": "Continua a modificare"
+    },
+    "preview": {
+        "noPreview": "Nessuna anteprima disponibile per questo tipo di file",
+        "download": "Scarica",
+        "readFailed": "Impossibile leggere il file",
+        "showSource": "Mostra sorgente",
+        "showRendered": "Mostra come pagina"
+    },
+    "publish": {
+        "publish": "Pubblica",
+        "publishPublicly": "Pubblica per tutti",
+        "publishedLink": "Link pubblicato",
+        "publicLink": "Link pubblico",
+        "open": "Apri",
+        "openPublicLink": "Apri link pubblico",
+        "copyLink": "Copia link",
+        "copyPublicLink": "Copia link pubblico",
+        "shareSettings": "Condivisione",
+        "unpublish": "Annulla pubblicazione",
+        "unshare": "Non condividere",
+        "unpublishTitle": "Annullare la pubblicazione di {name}?",
+        "unshareTitle": "Smettere di condividere {name}?",
+        "unpublishDescription": "Il link smette di funzionare subito, per tutti quelli che ce l'hanno.",
+        "unshareDescription": "Il link pubblico smette di funzionare subito. Chiunque lo abbia riceve un errore 404."
+    },
+    "empty": {
+        "title": "Cartella vuota",
+        "goUp": "Livello superiore"
+    },
+    "grid": {
+        "parentDirectory": "Cartella superiore",
+        "openFolder": "Apri cartella",
+        "open": "Apri",
+        "download": "Scarica",
+        "downloadZip": "Scarica come ZIP",
+        "rename": "Rinomina",
+        "delete": "Elimina",
+        "published": "Pubblicato"
+    },
+    "list": {
+        "newName": "Nuovo nome",
+        "dropHere": "Trascina qui file o cartelle per caricarli",
+        "name": "Nome",
+        "size": "Dimensione",
+        "type": "Tipo",
+        "empty": "Ancora niente qui. Tutto ciò che un coworker scarica, crea o modifica per l'intero workspace finisce in questa cartella, come quello che trascini su questa pagina.",
+        "actionsFor": "Azioni per {name}",
+        "folder": "Cartella",
+        "file": "File"
+    },
+    "uploadOutcome": {
+        "allFailed": "Caricamento non riuscito",
+        "someFailed": "{failed} file su {total, plural, one {# file} other {# file}} non caricati",
+        "uploaded": "{count, plural, one {# file caricato} other {# file caricati}}",
+        "sessionExpired": "La sessione è scaduta. Ricarica la pagina e riprova.",
+        "tooLarge": "File troppo grande per il caricamento.",
+        "retryLater": "Caricamento fallito. Riprova a breve.",
+        "networkFailed": "Caricamento non riuscito. Controlla la connessione e riprova.",
+        "oversized": "{names}{more, plural, =0 {} one { e altri #} other { e altri #}} {count, plural, one {supera} other {superano}} il limite di {limit} MB.",
+        "machineUpdating": "La macchina di questo workspace si stava aggiornando. Riprova a caricare.",
+        "engineUpdateNeeded": "Questo workspace gira su una macchina che richiede un aggiornamento dell'engine per accettare file oltre {limit} MB. Si aggiorna da sola, quindi riprova tra qualche minuto.",
+        "machineUnreachable": "Impossibile caricare {name}. La tua macchina potrebbe non essere raggiungibile."
+    }
+}

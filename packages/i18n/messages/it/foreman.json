@@ -1,0 +1,198 @@
+{
+    "header": {
+        "move": "Sposta",
+        "moveChat": "Sposta la chat",
+        "position": {
+            "dockLeft": "Ancora a sinistra",
+            "dockRight": "Ancora a destra",
+            "float": "Fluttuante"
+        },
+        "newConversation": "Nuova conversazione",
+        "conversations": "Conversazioni"
+    },
+    "threads": {
+        "general": "Generale",
+        "back": "Torna a Generale",
+        "untitled": "Nuova conversazione"
+    },
+    "history": {
+        "title": "Conversazioni",
+        "moreForGeneral": "Altro per Generale",
+        "clear": "Cancella conversazione",
+        "clearEmpty": "Niente da cancellare",
+        "clearBusy": "Aspetta che la risposta sia finita",
+        "clearOutdated": "Aggiorna la macchina di questo workspace per cancellare Generale.",
+        "cleared": "Generale cancellato",
+        "clearConfirm": {
+            "title": "Cancellare Generale?",
+            "description": "Tutti i messaggi di Generale vengono eliminati definitivamente, per te e per {named, select, yes {{name}} other {il Chief of Staff}}. I tuoi thread restano.",
+            "confirm": "Cancella"
+        }
+    },
+    "resize": "Ridimensiona la chat",
+    "dock": {
+        "tooltip": "{named, select, yes {Cerca o chiedi a {name}} other {Cerca o chiedi al tuo Chief of Staff}} <key>{shortcut}</key>",
+        "failedReply": "Qualcosa è andato storto su questo."
+    },
+    "nudge": {
+        "approval": "Serve la tua approvazione",
+        "question": "Serve la tua risposta",
+        "more": "+{count} altri",
+        "review": "Rivedi",
+        "answer": "Rispondi",
+        "later": "Più tardi"
+    },
+    "reply": {
+        "open": "Apri la conversazione",
+        "dismiss": "Chiudi"
+    },
+    "voice": {
+        "listening": "In ascolto · rilascia Spazio per inviare",
+        "transcribing": "Trascrizione in corso...",
+        "nothingHeard": "Non si sente nulla in questa registrazione.",
+        "sendFailed": "Impossibile inviare il tuo messaggio vocale."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Cosa è girato stanotte?",
+            "failedRun": "Perché è fallita?",
+            "newCoworker": "Crea un nuovo coworker per me"
+        },
+        "ask": "{named, select, yes {Chiedi a {name}} other {Chiedi al tuo Chief of Staff}}",
+        "send": "Invia"
+    },
+    "routines": {
+        "resumeFailed": "Impossibile riprendere {name}",
+        "pauseFailed": "Impossibile mettere in pausa {name}",
+        "renameFailed": "Impossibile rinominare {name}",
+        "runFailed": "Impossibile eseguire {name}",
+        "started": "{name} avviata",
+        "emptyTitle": "Ancora nessuna routine",
+        "emptyDescription": "Chiedi a un coworker di fare qualcosa a intervalli regolari (un report quotidiano, un riepilogo settimanale) e comparirà qui.",
+        "unknownCoworker": "Coworker sconosciuto",
+        "options": "Opzioni di {name}",
+        "rename": "Rinomina",
+        "edit": "Modifica",
+        "runNow": "Esegui ora"
+    },
+    "gettingStarted": {
+        "title": "Per iniziare",
+        "hide": "Nascondi",
+        "pillLabel": "Per iniziare: {done} su {total} completati",
+        "steps": {
+            "phone": {
+                "title": "Verifica il tuo numero di telefono",
+                "description": "Proteggi il tuo account e ricevi i messaggi dei tuoi coworker su WhatsApp o SMS."
+            },
+            "first_agent": {
+                "title": "Crea il tuo primo coworker",
+                "description": "Un collega che lavora anche quando non ci sei."
+            },
+            "ai_provider": {
+                "title": "Collega il tuo abbonamento AI",
+                "description": "Claude, ChatGPT, SuperGrok o la tua chiave API."
+            },
+            "invite": {
+                "title": "Invita un collega",
+                "description": "Condividi i tuoi coworker con le persone con cui lavori."
+            },
+            "schedule": {
+                "title": "Pianifica un'attività ricorrente",
+                "description": "Metti uno dei tuoi coworker in pilota automatico."
+            },
+            "payment_method": {
+                "title": "Aggiungi un metodo di pagamento",
+                "description": "Tieni attivi i tuoi coworker quando finisce la prova. Oggi non ti viene addebitato nulla."
+            }
+        },
+        "reward": {
+            "grantedTitle": "{days} giorni aggiunti alla tua prova",
+            "grantedDescription": "Il tuo workspace è pronto. Goditi il tempo in più.",
+            "claimingTitle": "Aggiungo {days} giorni alla tua prova",
+            "claimingDescription": "Un attimo.",
+            "doneTitle": "Il tuo workspace è pronto",
+            "doneDescription": "Ora i tuoi coworker possono lavorare da soli.",
+            "lockedTitle": "{days} giorni di prova in più",
+            "lockedDescription": "Completa i {total} passaggi qui sopra. Ne mancano {remaining}."
+        },
+        "prompts": {
+            "first_agent": "Aiutami a creare il mio primo coworker",
+            "ai_provider": "Aiutami a collegare il mio abbonamento Claude, ChatGPT o SuperGrok, o una chiave API",
+            "invite": "Aiutami a invitare un collega nel mio workspace",
+            "schedule": "Pianifica un'attività ricorrente per uno dei miei coworker"
+        }
+    },
+    "agentTabs": {
+        "chat": "Chat",
+        "actions": "Da gestire",
+        "services": "App",
+        "mcp": "MCP",
+        "skills": "Skill",
+        "data": "Database",
+        "memories": "Conoscenze",
+        "files": "File",
+        "published": "Pubblicati",
+        "scheduled": "Routine",
+        "triggers": "Trigger",
+        "tools": "Capacità",
+        "monitoring": "Monitoraggio",
+        "logs": "Log",
+        "settings": "Impostazioni"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, one {# coworker} other {# coworker}}",
+        "working": "{count} al lavoro ora"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Ciao, sono {name}} other {Ciao, sono il tuo Chief of Staff}}",
+        "greetingNamed": "{named, select, yes {Ciao {firstName}, sono {name}} other {Ciao {firstName}, sono il tuo Chief of Staff}}",
+        "greetingWithTeam": "{greeting}. Ecco il tuo team.",
+        "emptySubtitle": "Non hai ancora coworker. Dimmi un lavoro che vuoi delegare e creo il primo.",
+        "buildPrompt": "Crea un coworker che ",
+        "buildFirst": {
+            "title": "Crea il mio primo coworker",
+            "description": "Descrivi il lavoro in una frase"
+        },
+        "template": {
+            "title": "Parti da un template",
+            "description": "Coworker pronti per il tuo tipo di attività",
+            "send": "Mostrami i template adatti alla mia attività"
+        },
+        "guide": {
+            "title": "Come funziona?",
+            "description": "Coworker, Boxes, routine, in due minuti",
+            "send": "Come funziona {brand}?"
+        },
+        "checkWorking": {
+            "title": "Cosa sta facendo {name}?",
+            "description": "Al lavoro ora",
+            "send": "Cosa sta facendo {mention} in questo momento?"
+        },
+        "checkIdle": {
+            "title": "Cosa ha fatto {name} oggi?",
+            "description": "Recupera le sue ultime esecuzioni",
+            "send": "Cosa ha fatto {mention} oggi?"
+        },
+        "handOff": {
+            "title": "Dai un compito a {name}",
+            "description": "Lo istruisco e lo seguo io",
+            "prefill": "Chiedi a {mention} di "
+        },
+        "build": {
+            "title": "Crea un nuovo coworker",
+            "description": "Per un lavoro che nessuno nel team fa ancora"
+        }
+    },
+    "subscriptionCard": {
+        "title": "Fai lavorare i tuoi coworker con il tuo piano",
+        "creditLeft": "{left} crediti su {total} rimasti",
+        "ownPlan": "Con il tuo piano, un'esecuzione non costa crediti",
+        "connect": "Collega",
+        "apiKey": "Usa una chiave API",
+        "notNow": "Non ora",
+        "connected": "{name} è collegato",
+        "connectedDetail": "Ora i tuoi coworker lavorano con questo.",
+        "declined": "Per ora resti sui crediti {brand}",
+        "connectLater": "Collega un piano"
+    }
+}

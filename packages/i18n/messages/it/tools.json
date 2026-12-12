@@ -1,0 +1,425 @@
+{
+    "labels": {
+        "shell_exec": "Terminale",
+        "fs_read": "Leggi file",
+        "fs_write": "Scrivi file",
+        "fs_edit": "Modifica file",
+        "fs_list": "Elenca file",
+        "fs_search": "Cerca file",
+        "shared_read": "Leggi file condiviso",
+        "shared_write": "Scrivi file condiviso",
+        "shared_edit": "Modifica file condiviso",
+        "shared_list": "Elenca file condivisi",
+        "shared_search": "Cerca file condivisi",
+        "browser_navigate": "Naviga sul web",
+        "computer": "Ha usato il suo computer",
+        "computer_open_app": "Ha aperto un'app",
+        "web_fetch": "Recupera pagina",
+        "web_search": "Ricerca web",
+        "WebSearch": "Ricerca web",
+        "leads_people_search": "Trova persone",
+        "leads_email_find": "Trova email",
+        "leads_email_verify": "Verifica email",
+        "leads_phone_find": "Trova telefono",
+        "google_serp": "Risultati di Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Dati a pagamento",
+        "paid_data_catalog": "Catalogo dei dati a pagamento",
+        "paid_data_read": "Leggi dati a pagamento",
+        "tool_result_read": "Leggi il risultato completo",
+        "download": "Scarica",
+        "memory_write": "Salva in memoria",
+        "memory_recall": "Richiama dalla memoria",
+        "conversation_search": "Cerca nella conversazione",
+        "conversation_read": "Leggi la conversazione",
+        "brain_search": "Cerca nel Brain",
+        "brain_read": "Leggi il Brain",
+        "brain_propose": "Proponi al Brain",
+        "brain_write": "Scrivi nel Brain",
+        "brain_delete": "Rimuovi dal Brain",
+        "brain_proposals": "Rivedi le modifiche al Brain",
+        "brain_decide": "Decidi su una modifica al Brain",
+        "vision_analyze": "Analizza immagine",
+        "delegate_tasks": "Delega attività",
+        "call_agent": "Chiama coworker",
+        "team_status": "Stato del team",
+        "team_list_schedules": "Elenca le pianificazioni di un coworker",
+        "team_list_triggers": "Elenca i trigger di un coworker",
+        "team_list_runs": "Elenca le esecuzioni di un coworker",
+        "team_get_run": "Leggi un'esecuzione di un coworker",
+        "ai_status": "Controlla i provider AI",
+        "schedule_list": "Elenca pianificazioni",
+        "schedule_create": "Crea pianificazione",
+        "schedule_update": "Aggiorna pianificazione",
+        "schedule_delete": "Elimina pianificazione",
+        "trigger_list": "Elenca trigger",
+        "trigger_create": "Crea trigger",
+        "trigger_get": "Leggi trigger",
+        "trigger_update": "Aggiorna trigger",
+        "trigger_rotate_token": "Rigenera il segreto del trigger",
+        "trigger_delete": "Elimina trigger",
+        "skill_list": "Elenca skill",
+        "skill_read": "Leggi skill",
+        "skill_read_file": "Leggi file della skill",
+        "skill_write_file": "Scrivi file della skill",
+        "skill_delete_file": "Elimina file della skill",
+        "skill_create": "Crea skill",
+        "skill_import": "Importa skill",
+        "skill_edit": "Modifica skill",
+        "skill_update": "Aggiorna skill",
+        "skill_delete": "Elimina skill",
+        "skill_propose": "Proposta di skill",
+        "skill_brain_list": "Elenca le skill del Brain",
+        "skill_brain_join": "Usa una skill del Brain",
+        "skill_share": "Condividi skill nel Brain",
+        "soul_update": "Aggiorna personalità",
+        "verbosity_set": "Regola la lunghezza delle risposte",
+        "tool_install": "Installa strumento",
+        "mcp_register": "Collega integrazione",
+        "mcp_login": "Accedi all'integrazione",
+        "mcp_login_complete": "Completa l'accesso",
+        "mcp_status": "Stato dell'integrazione",
+        "mcp_search": "Trova strumenti",
+        "tool_search": "Trova strumenti",
+        "ToolSearch": "Trova strumenti",
+        "card_table": "Mostra una tabella",
+        "card_file": "Mostra un file",
+        "image_generation": "Genera un'immagine",
+        "table_view_save": "Salva una vista della tabella",
+        "table_view_delete": "Elimina una vista della tabella",
+        "rerun_hub_service_search": "Cerca app",
+        "rerun_hub_service_details": "Dettagli dell'app",
+        "rerun_hub_service_install": "Installa app",
+        "rerun_hub_service_list_installed": "Elenca app",
+        "rerun_hub_service_uninstall": "Rimuovi app",
+        "rerun_hub_board_look": "Guarda la board",
+        "rerun_hub_board_move": "Spostati sulla board",
+        "rerun_hub_publish_file": "Pubblica file",
+        "rerun_hub_unpublish_file": "Rimuovi file pubblicato",
+        "rerun_hub_list_published": "Elenca file pubblicati",
+        "rerun_hub_show_published": "Mostra pagina pubblicata",
+        "task_complete": "Attività completata",
+        "list_spaces": "Elenca Boxes",
+        "list_agents": "Elenca coworker",
+        "get_agent": "Leggi coworker",
+        "create_agent": "Crea coworker",
+        "update_agent": "Aggiorna coworker",
+        "delete_agent": "Elimina coworker",
+        "list_ai_connections": "Elenca provider AI",
+        "set_default_model": "Imposta modello base",
+        "set_backup_models": "Imposta i modelli di riserva",
+        "list_skills": "Elenca skill",
+        "get_skill": "Leggi skill",
+        "upsert_skill": "Scrivi skill",
+        "delete_skill": "Elimina skill",
+        "list_brain_skills": "Elenca le skill del Brain",
+        "share_skill_to_brain": "Condividi skill nel Brain",
+        "set_brain_skill_audience": "Scegli chi usa una skill",
+        "delete_brain_skill": "Elimina skill del Brain",
+        "list_schedules": "Elenca attività pianificate",
+        "upsert_schedule": "Pianifica attività",
+        "run_schedule_now": "Esegui l'attività ora",
+        "delete_schedule": "Elimina attività pianificata",
+        "list_runs": "Elenca esecuzioni",
+        "get_run": "Leggi esecuzione",
+        "cancel_run": "Ferma esecuzione",
+        "search_connectors": "Cerca app",
+        "list_agent_connectors": "Elenca app",
+        "attach_connector": "Aggiungi app",
+        "detach_connector": "Rimuovi app",
+        "list_vault": "Leggi il Vault",
+        "attach_vault_entry": "Presta dal Vault",
+        "detach_vault_entry": "Riprendi dal Vault",
+        "share_vault_entry": "Condividi voce del Vault",
+        "rename_vault_entry": "Rinomina voce del Vault",
+        "delete_vault_entry": "Elimina voce del Vault",
+        "add_vault_entry": "Aggiungi al Vault",
+        "open_vault": "Apri il Vault",
+        "send_message": "Scrivi a un coworker",
+        "list_pending_cards": "Leggi la tua inbox",
+        "answer_card": "Rispondi alla scheda",
+        "create_boxes": "Crea Boxes",
+        "build_team": "Crea il team",
+        "write_agent": "Scrive il suo SOUL e l'installazione",
+        "rename_box": "Rinomina Box",
+        "delete_box": "Elimina Box",
+        "focus_agent": "Apri coworker",
+        "show_agents": "Mostra coworker",
+        "open_connector_setup": "Configura l'app",
+        "offer_subscription": "Proponi il tuo piano AI",
+        "open_settings": "Apri le impostazioni",
+        "recenter_board": "Ricentra la board",
+        "open_brain_page": "Apri il Brain",
+        "read_attachment": "Leggi allegato",
+        "search_docs": "Cerca nella doc",
+        "rerun_hub_search_docs": "Cerca nella doc",
+        "analyze_website": "Leggi sito web",
+        "save_company_website": "Salva il sito dell'azienda",
+        "save_profile": "Salva profilo",
+        "save_needs": "Salva esigenze",
+        "list_templates": "Sfoglia i template",
+        "propose_plan": "Scrivi il piano",
+        "install_template": "Installa template",
+        "install_shared_agent": "Installa coworker condiviso",
+        "open_template_card": "Apri template",
+        "start_agent_setup": "Passa la configurazione",
+        "open_checkout": "Inizia la prova",
+        "open_template_purchase": "Acquista template",
+        "ask_choice": "Ha chiesto all'utente",
+        "ask_either": "Ha chiesto all'utente",
+        "ask_input": "Ha chiesto all'utente",
+        "show_templates": "Ha mostrato i template",
+        "show_plan": "Ha mostrato il piano",
+        "show_starter_pack": "Ha mostrato lo starter pack",
+        "contact_team": "Ha proposto il team",
+        "ask_user": "Ha chiesto all'utente",
+        "request_approval": "Ha chiesto approvazione",
+        "suggest_service": "Ha suggerito un'app",
+        "request_secret": "Ha chiesto una credenziale",
+        "request_mcp_sign_in": "Ti ha chiesto di accedere a un server MCP",
+        "request_takeover": "Ti ha chiesto di prendere il controllo del browser",
+        "request_spend": "Ha chiesto di spendere crediti",
+        "notify_user": "Ti ha avvisato",
+        "install_complete": "Setup completato",
+        "remote_computers": "Ha guardato i computer collegati",
+        "remote_exec": "{program, select, none {Ha eseguito un comando} other {Ha eseguito {program}}} su #{computer}",
+        "request_computer_access": "Ha chiesto di usare #{computer}",
+        "request_computer_link": "Ha chiesto di collegare il tuo computer",
+        "remote_job": "Ha controllato un job su #{computer}",
+        "remote_file_list": "Ha elencato i file su #{computer}",
+        "remote_file_read": "Ha letto un file su #{computer}",
+        "remote_file_write": "Ha scritto un file su #{computer}",
+        "remote_transfer": "Ha copiato un file con #{computer}",
+        "remote_screen": "{action, select, look {Ha guardato #{computer}} click {Ha cliccato su #{computer}} double_click {Ha cliccato su #{computer}} right_click {Ha cliccato su #{computer}} type {Ha scritto su #{computer}} key {Ha premuto dei tasti su #{computer}} scroll {Ha scorso #{computer}} done {Ha restituito lo schermo di #{computer}} other {Ha usato lo schermo di #{computer}}}",
+        "request_feature": "Ha preparato una richiesta per il team di {brand}"
+    },
+    "activities": {
+        "shell_exec": "Esegue un comando",
+        "fs_read": "Legge un file",
+        "fs_write": "Scrive un file",
+        "fs_edit": "Modifica un file",
+        "fs_list": "Elenca i file",
+        "fs_search": "Cerca nei file",
+        "shared_read": "Legge un file condiviso",
+        "shared_write": "Scrive un file condiviso",
+        "shared_edit": "Modifica un file condiviso",
+        "shared_list": "Elenca i file condivisi",
+        "shared_search": "Cerca nei file condivisi",
+        "browser_navigate": "Naviga sul web",
+        "computer": "Usa il suo computer",
+        "computer_open_app": "Apre un'app",
+        "web_fetch": "Legge una pagina",
+        "web_search": "Cerca sul web",
+        "WebSearch": "Cerca sul web",
+        "leads_people_search": "Trova persone",
+        "leads_email_find": "Trova un'email",
+        "leads_email_verify": "Verifica un'email",
+        "leads_phone_find": "Trova un numero di telefono",
+        "google_serp": "Cerca su Google",
+        "google_maps_search": "Cerca su Google Maps",
+        "download": "Scarica",
+        "memory_write": "Salva in memoria",
+        "memory_recall": "Richiama dalla memoria",
+        "conversation_search": "Cerca nella conversazione",
+        "conversation_read": "Rilegge la conversazione",
+        "brain_search": "Cerca nel Brain",
+        "brain_read": "Legge il Brain",
+        "brain_propose": "Propone una modifica al Brain",
+        "brain_write": "Scrive nel Brain",
+        "vision_analyze": "Guarda un'immagine",
+        "image_generation": "Genera un'immagine",
+        "delegate_tasks": "Delega attività",
+        "call_agent": "Chiama un coworker",
+        "team_status": "Controlla il team",
+        "team_list_runs": "Legge le esecuzioni di un coworker",
+        "team_get_run": "Legge un'esecuzione di un coworker",
+        "ai_status": "Controlla i provider AI",
+        "skill_read": "Legge una skill",
+        "skill_read_file": "Legge una skill",
+        "skill_create": "Crea una skill",
+        "skill_edit": "Modifica una skill",
+        "skill_update": "Aggiorna una skill",
+        "skill_brain_join": "Prende una skill dal Brain",
+        "skill_share": "Condivide una skill nel Brain",
+        "mcp_search": "Trova strumenti",
+        "tool_search": "Trova strumenti",
+        "ToolSearch": "Trova strumenti",
+        "rerun_hub_service_search": "Cerca app",
+        "rerun_hub_service_install": "Installa un'app",
+        "rerun_hub_board_look": "Guarda la board",
+        "rerun_hub_board_move": "Si sposta sulla board",
+        "list_agents": "Guarda il team",
+        "create_agent": "Crea un coworker",
+        "update_agent": "Aggiorna un coworker",
+        "send_message": "Scrive a un coworker",
+        "list_pending_cards": "Legge la tua inbox",
+        "answer_card": "Risponde a una scheda",
+        "build_team": "Crea il team",
+        "search_docs": "Cerca nella doc",
+        "rerun_hub_search_docs": "Cerca nella doc",
+        "analyze_website": "Legge il sito web",
+        "save_company_website": "Legge il sito dell'azienda",
+        "list_templates": "Sfoglia i template",
+        "propose_plan": "Scrive il piano",
+        "install_template": "Installa un template",
+        "remote_computers": "Guarda i computer collegati",
+        "remote_exec": "{program, select, none {Esegue un comando} other {Esegue {program}}} su #{computer}",
+        "remote_screen": "{action, select, look {Guarda #{computer}} type {Scrive su #{computer}} done {Restituisce lo schermo di #{computer}} other {Usa lo schermo di #{computer}}}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Trova persone",
+            "email": {
+                "find": "Trova email",
+                "verify": "Verifica email"
+            },
+            "phone": {
+                "find": "Trova numeri di telefono"
+            },
+            "enrich": "Arricchisce persone",
+            "identity": {
+                "resolve": "Trova profili LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Trova aziende",
+            "enrich": "Arricchisce aziende",
+            "similar": "Trova aziende simili",
+            "jobs": {
+                "search": "Legge le offerte di lavoro"
+            },
+            "news": "Legge le notizie sull'azienda"
+        },
+        "google": {
+            "serp": {
+                "organic": "Legge i risultati di Google",
+                "maps": "Cerca su Google Maps",
+                "local": "Legge le classifiche locali",
+                "news": "Legge Google News"
+            },
+            "keywords": {
+                "volume": "Controlla i volumi di ricerca",
+                "ideas": "Trova idee di parole chiave",
+                "trends": "Legge Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Legge i backlink",
+                "list": "Elenca i backlink"
+            },
+            "anchors": {
+                "list": "Legge i testi di ancoraggio"
+            },
+            "url": {
+                "metrics": "Controlla l'autorevolezza del dominio"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Legge LinkedIn",
+                "posts": "Legge i post di LinkedIn"
+            },
+            "company": {
+                "profile": "Legge LinkedIn"
+            },
+            "post": {
+                "detail": "Legge i post di LinkedIn",
+                "comments": "Legge i commenti di LinkedIn",
+                "reactions": "Legge le reazioni di LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Legge TikTok",
+                "videos": "Legge i video di TikTok"
+            },
+            "search": {
+                "users": "Cerca su TikTok",
+                "videos": "Cerca su TikTok"
+            },
+            "video": {
+                "detail": "Legge i video di TikTok",
+                "comments": "Legge i commenti di TikTok"
+            },
+            "comment": {
+                "replies": "Legge i commenti di TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Legge Instagram",
+                "posts": "Legge i post di Instagram",
+                "reels": "Legge i reel di Instagram"
+            },
+            "search": {
+                "users": "Cerca su Instagram",
+                "reels": "Cerca su Instagram"
+            },
+            "hashtag": {
+                "posts": "Legge gli hashtag di Instagram"
+            },
+            "post": {
+                "detail": "Legge i post di Instagram",
+                "comments": "Legge i commenti di Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Legge X",
+                "posts": "Legge i post di X"
+            },
+            "search": {
+                "posts": "Cerca su X"
+            },
+            "post": {
+                "comments": "Legge le risposte su X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Legge YouTube",
+                "videos": "Legge i video di YouTube"
+            },
+            "search": {
+                "videos": "Cerca su YouTube"
+            },
+            "video": {
+                "detail": "Legge i video di YouTube",
+                "comments": "Legge i commenti di YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Legge Facebook",
+                "posts": "Legge i post di Facebook"
+            },
+            "post": {
+                "comments": "Legge i commenti di Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Legge Reddit"
+            },
+            "post": {
+                "detail": "Legge Reddit"
+            }
+        },
+        "video": {
+            "generate": "Crea un video",
+            "sound": {
+                "generate": "Crea un video con audio"
+            }
+        },
+        "music": {
+            "generate": "Crea musica"
+        },
+        "image": {
+            "generate": "Crea un'immagine"
+        }
+    },
+    "errors": {
+        "notFound": "Strumento non trovato"
+    }
+}

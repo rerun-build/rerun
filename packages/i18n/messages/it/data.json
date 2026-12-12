@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Tabella non trovata",
+        "deleteRowsFailed": "Impossibile eliminare le righe",
+        "saveRowFailed": "Impossibile salvare questa riga",
+        "deleteTableFailed": "Impossibile eliminare la tabella",
+        "purgeTableFailed": "Impossibile svuotare la tabella",
+        "addViewFailed": "Impossibile aggiungere questa vista",
+        "deleteViewFailed": "Impossibile eliminare questa vista",
+        "saveWidthFailed": "Impossibile salvare la larghezza di questa colonna",
+        "unavailable": "Database non disponibile",
+        "tryAgain": "Riprova",
+        "rowCount": "{count, plural, one {{total} riga} other {{total} righe}}",
+        "rowCountFound": "{count, plural, one {{total} riga trovata} other {{total} righe trovate}}",
+        "noRows": "Nessuna riga",
+        "noSearchMatch": "Nessuna riga corrisponde a questa ricerca.",
+        "tableEmpty": "Questa tabella è vuota."
+    },
+    "pagination": {
+        "count": "Totale <value>{count}</value>",
+        "rowsPerPage": "Righe per pagina",
+        "perPage": "{size} per pagina",
+        "range": "{range} di {total}",
+        "firstPage": "Prima pagina",
+        "previousPage": "Pagina precedente",
+        "nextPage": "Pagina successiva",
+        "lastPage": "Ultima pagina"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {# selezionata} other {# selezionate}}",
+        "deleteRowTitle": "Eliminare questa riga?",
+        "deleteRowsTitle": "Eliminare {count} righe?",
+        "deleteRowDescription": "La riga viene rimossa definitivamente dalla tabella. Non puoi annullare l'operazione.",
+        "deleteRowsDescription": "Le righe vengono rimosse definitivamente dalla tabella. Non puoi annullare l'operazione.",
+        "delete": "Elimina",
+        "clearSelection": "Deseleziona",
+        "search": "Cerca",
+        "searchRows": "Cerca righe",
+        "clearSearch": "Cancella ricerca",
+        "tableActions": "Azioni della tabella",
+        "export": "Esporta",
+        "purgeTable": "Svuota tabella",
+        "deleteTable": "Elimina tabella"
+    },
+    "viewBar": {
+        "allRows": "Tutte le righe",
+        "viewOptions": "Opzioni di {name}",
+        "editView": "Modifica vista",
+        "deleteView": "Elimina vista",
+        "addView": "Aggiungi vista",
+        "addNewView": "Aggiungi una nuova vista",
+        "expand": "Espandi",
+        "deleteViewTitle": "Eliminare la vista \"{name}\"?",
+        "deleteViewDescription": "Viene eliminata solo la vista. Le righe della tabella restano intatte."
+    },
+    "layouts": {
+        "table": "Tabella",
+        "list": "Elenco",
+        "gallery": "Galleria",
+        "board": "Board"
+    },
+    "table": {
+        "selectAllRows": "Seleziona tutte le righe di questa pagina",
+        "selectRow": "Seleziona riga",
+        "sources": "Fonti",
+        "resizeColumn": "Ridimensiona {column}",
+        "openRow": "Apri questa riga"
+    },
+    "cell": {
+        "yes": "Sì",
+        "no": "No"
+    },
+    "board": {
+        "moveFailed": "Impossibile spostare questa riga",
+        "unavailable": "Board non disponibile",
+        "showMore": "Mostra altre {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Verificato",
+                "detail": "La casella esiste"
+            },
+            "unconfirmed": {
+                "label": "Non confermato",
+                "detail": "Casella non confermata"
+            },
+            "invalid": {
+                "label": "Non valido",
+                "detail": "La casella non esiste"
+            }
+        },
+        "openSource": "Apri la fonte",
+        "verified": "Verificato",
+        "row": "Riga",
+        "cellLabel": "Fonti: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Ancora nessuna tabella condivisa",
+        "emptyDescription": "Ogni coworker del workspace legge e scrive in questo database. Quando serve un record comune (un catalogo, una coda, un elenco su cui lavorano più coworker), crea qui delle tabelle che puoi consultare quando vuoi.",
+        "unreachable": "Impossibile raggiungere la macchina di questo workspace."
+    },
+    "attachments": {
+        "title": "File",
+        "privacy": "Solo i membri di questo workspace vedono questi file",
+        "summary": "{verified} di {total} verificati · solo membri",
+        "request": "Richiedi un file",
+        "requestPlaceholder": "Indica il file da richiedere",
+        "add": "Aggiungi",
+        "upload": "Carica",
+        "drop": "Trascina registrazioni dello schermo, foto o PDF",
+        "browse": "Sfoglia",
+        "dropOverlay": "Rilascia per allegare a questa riga",
+        "unsupported": "Puoi allegare a una riga solo registrazioni dello schermo, foto e PDF.",
+        "uploadFailed": "Impossibile caricare questo file.",
+        "waiting": "In attesa di un file",
+        "uploading": "Caricamento · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Scarica",
+        "remove": "Rimuovi",
+        "more": "Altre azioni",
+        "status": {
+            "requested": "Richiesto",
+            "received": "Ricevuto",
+            "verified": "Verificato",
+            "change": "Cambia stato"
+        }
+    }
+}

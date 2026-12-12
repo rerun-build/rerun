@@ -1,0 +1,128 @@
+{
+    "title": "Computer",
+    "description": "I tuoi computer, dove i coworker eseguono comandi e lavori lunghi",
+    "thisComputer": {
+        "heading": "Questo computer",
+        "offer": "Lascia che i coworker eseguano qui comandi e lavori lunghi",
+        "offerLong": "I coworker possono eseguire qui comandi e lavori lunghi, ogni nuovo programma con la tua approvazione",
+        "link": "Collega",
+        "inWorkspace": "in {workspace}",
+        "pause": "Pausa",
+        "pauseHint": "Qui non gira nulla finché non riprendi",
+        "folder": "Cartella di lavoro",
+        "changeFolder": "Cambia",
+        "unlink": "Scollega questo computer",
+        "unlinkTitle": "Scollegare questo computer?",
+        "unlinkBody": "I coworker di {workspace} non eseguiranno più nulla qui. Potrai ricollegarlo più tardi.",
+        "unlinkConfirm": "Scollega",
+        "noKeychain": "Questo sistema non ha un portachiavi: il collegamento è salvato in un file leggibile solo dal tuo account.",
+        "screen": {
+            "label": "Controllo dello schermo",
+            "hint": "Un coworker può usare una finestra a tua scelta, con il tuo ok ogni volta",
+            "allowed": "Consentito",
+            "openSettings": "Apri Impostazioni di Sistema",
+            "missing": "Attiva {brand} nell'elenco, poi torna qui. Finché non lo fai, i coworker vengono rifiutati.",
+            "screenRecording": {
+                "label": "Registrazione schermo",
+                "why": "Per vedere la finestra che scegli"
+            },
+            "accessibility": {
+                "label": "Accessibilità",
+                "why": "Per cliccare e scrivere"
+            }
+        },
+        "admin": {
+            "label": "Comandi admin",
+            "hint": "sudo, password nel portachiavi",
+            "password": "Password",
+            "wrong": "Password errata",
+            "save": "Salva",
+            "cancel": "Annulla",
+            "saved": "Nel portachiavi",
+            "change": "Cambia",
+            "forget": "Rimuovi"
+        }
+    },
+    "linked": "Collegato",
+    "linkFromApp": "Collega un computer dall'app desktop.",
+    "getTheApp": "Scarica l'app",
+    "lastSeen": "Visto l'ultima volta {when}",
+    "neverConnected": "Non ancora connesso",
+    "engineNeedsUpdate": "I computer arrivano con il prossimo aggiornamento della macchina di questo workspace. Fino ad allora risultano offline.",
+    "engineUnreachable": "La macchina del workspace non risponde: per ora i computer risultano offline.",
+    "managersOnly": "Solo un admin o chi l'ha collegato può modificarlo",
+    "settingsNeedEngine": "Disponibile quando la macchina del workspace risponde",
+    "empty": {
+        "title": "Nessun computer collegato",
+        "body": "I coworker svolgono i lavori pesanti sulla tua macchina: video, modelli locali, la tua GPU.",
+        "getApp": "Scarica l'app desktop"
+    },
+    "status": {
+        "online": "Online",
+        "busy": "{count, plural, one {Lavoro in corso} other {# lavori in corso}}",
+        "paused": "In pausa",
+        "offline": "Offline"
+    },
+    "modes": {
+        "ask": {
+            "label": "Chiedi ogni volta",
+            "description": "Ogni comando aspetta un ok"
+        },
+        "remember": {
+            "label": "Chiedi, poi ricorda",
+            "description": "Consenti sempre un programma quando ti fidi"
+        },
+        "full": {
+            "label": "Accesso completo",
+            "description": "Esegue senza chiedere, tranne nelle cartelle sensibili"
+        }
+    },
+    "detail": {
+        "linkedBy": "Collegato da {name}",
+        "offlineSince": "Offline da {when}. I coworker lo segnalano invece di eseguire qualcosa.",
+        "neverConnected": "Non ancora connesso. Risulta online quando l'app {brand} gira su di esso.",
+        "paused": "In pausa dal computer stesso. Non gira nulla finché non riprende da lì.",
+        "approvals": "Approvazioni",
+        "commands": "Comandi",
+        "modeLabel": "Modalità di approvazione",
+        "unattended": "Senza nessuno in chat",
+        "unattendedHint": "Pianificazioni, trigger, altri coworker e la fine di un lavoro possono usarlo",
+        "alwaysAllowed": "Sempre consentiti",
+        "nothingAllowed": "Ancora nulla. Scegli «Consenti sempre» su un'approvazione in chat.",
+        "interpreterWarning": "Consentire un interprete consente qualsiasi codice che esegue",
+        "stopAllowing": "Non consentire più {label}",
+        "screen": "Schermo",
+        "screenOn": "Attivo. Un coworker può usarne una finestra, con un ok ogni volta.",
+        "screenOff": "Disattivato. Si può attivare solo dall'app {brand} su questo computer.",
+        "screenUnsupported": "Non ancora su Linux. I coworker possono usare lo schermo di un Mac o di un PC Windows.",
+        "machine": "Macchina",
+        "system": "Sistema",
+        "processor": "Processore",
+        "graphics": "Grafica",
+        "memory": "Memoria",
+        "folder": "Cartella",
+        "remove": "Rimuovi computer",
+        "removeTitle": "Rimuovere {name}?",
+        "removeBody": "I coworker non eseguiranno più nulla su di esso. Le sue regole vengono dimenticate e potrai ricollegarlo dall'app desktop.",
+        "removeConfirm": "Rimuovi",
+        "jobs": "Lavori"
+    },
+    "linkDialog": {
+        "title": "Collega questo computer",
+        "description": "I coworker di questo workspace potranno eseguire comandi qui",
+        "name": "Nome",
+        "handle": "In chat: <handle></handle>",
+        "everyone": "Tutti in questo workspace possono usarlo tramite i propri coworker",
+        "approval": "Ogni nuovo programma chiede prima la tua approvazione",
+        "pauseAnyTime": "Pausa o scollega quando vuoi da qui o dalla barra",
+        "cancel": "Annulla",
+        "link": "Collega",
+        "linked": "Collegato. I coworker lo raggiungono come #{handle}"
+    },
+    "computerSelect": {
+        "label": "Gira su",
+        "workspaceMachine": "Macchina del workspace",
+        "linkedComputer": "{name} (computer collegato)",
+        "unlinkedComputer": "Un computer non più collegato"
+    }
+}

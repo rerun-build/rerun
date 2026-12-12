@@ -1,0 +1,230 @@
+{
+    "appAccount": {
+        "addAccount": "Aggiungi account",
+        "connectTitle": "Collega un account {provider}",
+        "connectHint": "Lo colleghi una volta per il workspace, poi qualsiasi coworker può usarlo.",
+        "connect": "Collega {provider}",
+        "actsAs": "Agisce come",
+        "accountName": "Account {provider}",
+        "selected": "Questo coworker agisce come questo account",
+        "lastAccount": "Disinstalla {app} per rimuovere l'ultimo account di questo coworker",
+        "appAccount": "Account {app}",
+        "needsAttention": "Richiede attenzione in {app}",
+        "wakeWhen": "Attiva questo coworker quando",
+        "wakeWhenAccount": "Attiva questo coworker da {account} quando",
+        "done": "Fatto",
+        "timing": {
+            "rightAway": "Subito",
+            "everyFewHours": "Controllato ogni poche ore"
+        },
+        "unavailable": "{app} non è ancora disponibile su questo workspace.",
+        "wakeEvents": {
+            "message_received": "Arriva un messaggio",
+            "accepted_invitation": "Un invito viene accettato",
+            "invitation_received": "Arriva un invito"
+        },
+        "slackOwnApp": "In Slack il coworker è un'app a sé, con il suo nome. Aggiungilo da Slack Pro.",
+        "slackOpen": "Apri Slack Pro"
+    },
+    "authMethod": {
+        "label": {
+            "oauth": "Accedi",
+            "key": "Chiave API",
+            "stdio": "Locale",
+            "app": "Account del workspace",
+            "other": "Collega"
+        },
+        "description": {
+            "oauth": "Accedi tramite un popup sicuro.",
+            "key": "Incolla una chiave API del servizio.",
+            "stdio": "Gira in locale sul tuo engine.",
+            "app": "Scegli un account collegato al workspace.",
+            "other": "Nessuna credenziale richiesta."
+        }
+    },
+    "connect": {
+        "authorizationFailed": "Autorizzazione non riuscita",
+        "startFailed": "Impossibile avviare la connessione",
+        "startOAuthFailed": "Impossibile avviare OAuth",
+        "connectedAs": "Collegato come {account}",
+        "connected": "Collegato",
+        "retry": "Riprova",
+        "secureTitle": "Connessione sicura",
+        "secureBody": "Questa connessione è gestita da uno dei nostri partner di fiducia.",
+        "waiting": "In attesa dell'autorizzazione…",
+        "connect": "Collega"
+    },
+    "credentialGuide": {
+        "title": "Come ottenere {label}"
+    },
+    "customMcp": {
+        "custom": "Personalizzato",
+        "connect": "Collega",
+        "edit": "Modifica {name}",
+        "remove": "Rimuovi {name}",
+        "removeTitle": "Rimuovere {name}?",
+        "removeDescription": "Il coworker perde tutti gli strumenti esposti da questo server e il suo accesso viene cancellato.",
+        "removeConfirm": "Rimuovi",
+        "status": {
+            "connected": "Collegato · {count, plural, one {# strumento} other {# strumenti}}",
+            "needsAuth": "Accesso necessario",
+            "unreachable": "Non raggiungibile",
+            "noAnswer": "Il server non ha risposto."
+        }
+    },
+    "requestApp": {
+        "required": "Descrivi l'app che ti serve",
+        "sent": "Richiesta inviata. Grazie, la esamineremo.",
+        "title": "Richiedi un'app",
+        "description": "Dicci quale app ti serve e come la useresti. Al resto pensiamo noi.",
+        "placeholder": "Descrivi l'app che ti serve…",
+        "cancel": "Annulla",
+        "send": "Invia richiesta"
+    },
+    "alternatives": {
+        "label": "Funziona anche con"
+    },
+    "configForm": {
+        "configured": "{name} configurato",
+        "connectTitle": "Collega {name}",
+        "signInOAuth": "Accedi a {name} così il tuo agente può usarlo.",
+        "signInManaged": "Accedi con {name} così il tuo agente può usarlo. {brand} gestisce la connessione per te.",
+        "setUp": "Configura {name}",
+        "authentication": "Autenticazione",
+        "backToMethods": "Torna ai metodi",
+        "connecting": "Connessione in corso…",
+        "connect": "Collega",
+        "installing": "Installazione in corso…",
+        "chooseAccount": "Scegli un account",
+        "install": "Installa",
+        "noTarget": "Questo servizio richiede l'accesso ma non ha indicato dove collegarsi.",
+        "missingFields": "Mancano ancora alcuni campi obbligatori."
+    },
+    "fields": {
+        "selectPlaceholder": "Seleziona…",
+        "chooseFile": "oppure scegli il file",
+        "dropFile": "Rilascia il file per compilare questo campo",
+        "fileTooLarge": "Questo file è troppo grande per essere una credenziale."
+    },
+    "installed": {
+        "title": "{name} installato",
+        "nextTurn": "Disponibile dal prossimo turno: {tools}"
+    },
+    "list": {
+        "addAccount": "Aggiungi account",
+        "needsSignIn": "Richiede l'accesso",
+        "needsSetup": "Richiede configurazione",
+        "add": "Aggiungi"
+    },
+    "suggestion": {
+        "loading": "Caricamento delle app suggerite…",
+        "loadFailed": "Impossibile caricare {name}.",
+        "notFoundSkipped": "Non trovata nel catalogo, saltata.",
+        "notNow": "Non ora",
+        "unreachable": "Questo coworker non è raggiungibile da questa chat.",
+        "connect": "Collega",
+        "cancel": "Annulla",
+        "connected": "{name} collegato",
+        "reconnect": "Ricollega",
+        "notFound": "Non trovata nel catalogo.",
+        "skipped": "Saltata.",
+        "skip": "Salta",
+        "finish": "Fine",
+        "nextApp": "App successiva",
+        "fromVault": "Già nel Vault",
+        "useAccount": "Usa {label}",
+        "connectNew": "Nuovo account",
+        "otherAccountHint": "Esci prima da {name} in questo browser per scegliere un altro account.",
+        "computer": {
+            "divider": "Oppure gratis",
+            "or": "Oppure",
+            "use": "Usa {site} sul computer",
+            "chosenTitle": "Sul computer, in {site}",
+            "chosenHint": "Lo apro io e ti passo l'accesso."
+        }
+    },
+    "signInPopup": {
+        "connecting": "Connessione a {name}…",
+        "connected": "Collegato. Puoi chiudere questa finestra.",
+        "connectedAs": "Collegato come {account}. Puoi chiudere questa finestra."
+    },
+    "categories": {
+        "payments": "Pagamenti",
+        "ecommerce": "E-commerce",
+        "crm": "CRM",
+        "marketing": "Marketing",
+        "seo": "SEO",
+        "analytics": "Analytics",
+        "dev": "Sviluppo",
+        "productivity": "Produttività",
+        "other": "Altro"
+    },
+    "connectionTest": {
+        "title": {
+            "testing": "Test in corso",
+            "success": "Superato",
+            "danger": "Non riuscito",
+            "warning": "Nessuna risposta"
+        },
+        "step": {
+            "key": "Chiave",
+            "server": "Server",
+            "tools": "Strumenti"
+        },
+        "running": {
+            "key": "Verifica della chiave…",
+            "server": "Connessione al server…",
+            "tools": "Elenco degli strumenti…"
+        },
+        "value": {
+            "key": "Chiave completa"
+        },
+        "problem": {
+            "masked": {
+                "title": "Questa chiave sembra mascherata.",
+                "detail": "Copia la chiave completa da {name}."
+            },
+            "rejected": {
+                "title": "{name} ha rifiutato questa chiave.",
+                "detail": "Controlla di aver copiato quella giusta."
+            },
+            "forbidden": {
+                "title": "Permesso mancante.",
+                "detail": "Questa chiave non può leggere il tuo account {name}."
+            },
+            "unreachable": {
+                "title": "Server non raggiungibile.",
+                "detail": "Nessuna risposta da {host}."
+            },
+            "outage": {
+                "title": "{name} non risponde.",
+                "detail": "Chiave conservata. Riprova tra un minuto."
+            },
+            "failed": {
+                "title": "{name} non ha superato il test.",
+                "detail": "{reason}"
+            }
+        },
+        "passed": "Test di connessione superato.",
+        "connected": "{name} è collegato",
+        "tools": "{count, plural, one {# strumento} other {# strumenti}}",
+        "badge": {
+            "testing": "Test in corso",
+            "connected": "Collegato",
+            "notTested": "Non testato",
+            "notConnected": "Non collegato"
+        },
+        "close": "Chiudi",
+        "tryAgain": "Riprova"
+    },
+    "thirdParty": {
+        "filter": "Filtro",
+        "direct": "Diretto",
+        "premium": "Premium",
+        "through": "Passa da {name}",
+        "directHint": "Nessuna terza parte",
+        "premiumHint": "App a pagamento come LinkedIn Pro",
+        "hiddenByFilter": "{count, plural, one {# app è nascosta dal filtro} other {# app sono nascoste dal filtro}}",
+        "clearFilters": "Azzera filtri"
+    }
+}

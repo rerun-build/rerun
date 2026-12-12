@@ -1,0 +1,106 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Apri la chat di {name}} actions {Apri Da gestire di {name}} services {Apri le app di {name}} mcp {Apri MCP di {name}} skills {Apri le skill di {name}} data {Apri il database di {name}} memories {Apri le conoscenze di {name}} files {Apri i file di {name}} scheduled {Apri le routine di {name}} triggers {Apri i trigger di {name}} other {{name}}}"
+    },
+    "connect": {
+        "added": "{name} aggiunto",
+        "connectedNote": "Connesso, il coworker può usarlo",
+        "signInNote": "Accedi una volta così il coworker può usarlo",
+        "connected": "Connesso",
+        "signingIn": "Accesso in corso…",
+        "signIn": "Accedi",
+        "connectNew": "Nuovo account",
+        "signInNeeded": "Accesso necessario",
+        "unreachable": "Non raggiungibile",
+        "couldNotConnect": "Impossibile connettere {name}",
+        "notAdded": "Non aggiunto",
+        "customServer": "Server MCP personalizzato",
+        "customServerAt": "Server MCP personalizzato · {host}",
+        "connecting": "Connessione in corso…",
+        "connect": "Connetti",
+        "installed": "{name} installato",
+        "availableNextTurn": "Disponibile al prossimo turno: {tools}"
+    },
+    "event": {
+        "notification": "Ti ha inviato una notifica",
+        "setUp": "{name} è configurato",
+        "setupComplete": "Configurazione completata",
+        "schedules": "{count, plural, one {# pianificazione attiva} other {# pianificazioni attive}}",
+        "triggers": "{count, plural, one {# trigger attivo} other {# trigger attivi}}",
+        "newBrainPage": "Nuova pagina del Brain: {title}",
+        "brainChange": "Modifica al Brain: {title}",
+        "proposedNote": "Proposta in revisione. Non cambia nulla finché qualcuno non la accetta.",
+        "undone": "Annullato: {title}",
+        "undoneNote": "La versione precedente è tornata.",
+        "undo": "Annulla",
+        "undoFailed": "Impossibile annullare questa modifica",
+        "tryAgainShortly": "Riprova tra un momento."
+    },
+    "brain": {
+        "saved": "Brain aggiornato: {title}",
+        "created": "Nuova pagina del Brain: {title}",
+        "deleted": "Rimosso dal Brain: {title}",
+        "accepted": "Modifica accettata: {title}",
+        "acceptedBy": "Modifica di {name} accettata: {title}",
+        "dismissed": "Modifica scartata: {title}",
+        "dismissedBy": "Modifica di {name} scartata: {title}",
+        "notes": {
+            "saved": "Salvato. Ogni coworker lo legge dalla prossima esecuzione.",
+            "deleted": "Nessun coworker lo legge più. La cronologia è conservata.",
+            "accepted": "Salvato. Ogni coworker lo legge dalla prossima esecuzione.",
+            "dismissed": "La pagina non è cambiata."
+        }
+    },
+    "file": {
+        "open": "Apri {name}",
+        "play": "Riproduci {name}",
+        "pause": "Metti in pausa {name}",
+        "seek": "Spostati in {name}",
+        "title": "{count, plural, =0 {File} one {File} other {# file}}",
+        "size": {
+            "b": "{value} B",
+            "kb": "{value} KB",
+            "mb": "{value} MB"
+        }
+    },
+    "skill": {
+        "remembering": "Memorizzazione",
+        "remembered": "Memorizzato",
+        "failed": "Impossibile memorizzare questo",
+        "retry": "Riprova",
+        "dismiss": "Scarta",
+        "notRemembered": "Non memorizzato",
+        "remember": "Memorizza",
+        "no": "No",
+        "hideDetails": "Nascondi dettagli",
+        "showDetails": "Mostra dettagli"
+    },
+    "sources": {
+        "count": "{count, plural, one {# fonte} other {# fonti}}"
+    },
+    "table": {
+        "partial": "{shown} di {total}"
+    },
+    "published": {
+        "asksPublic": "{coworker} vuole che chiunque abbia il link possa aprirlo",
+        "keepPrivate": "Mantieni privato",
+        "makePublic": "Rendi pubblico",
+        "madePublicByYou": "Reso pubblico da te",
+        "madePublic": "Reso pubblico",
+        "keptFor": "Riservato ai membri di {workspace}",
+        "unpublished": "Non pubblicato",
+        "copy": "Copia link",
+        "copied": "Copiato",
+        "open": "Apri",
+        "reload": "Ricarica",
+        "updateFailed": "Impossibile aggiornare il link",
+        "fallbackCoworker": "Il tuo coworker",
+        "fallbackWorkspace": "Workspace",
+        "access": {
+            "public": "Chiunque abbia il link",
+            "workspace": "Membri di {workspace}",
+            "password": "Chiunque abbia la password",
+            "invited": "Solo le persone che inviti"
+        }
+    }
+}

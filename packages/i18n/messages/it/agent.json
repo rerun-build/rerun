@@ -1,0 +1,1388 @@
+{
+    "untitledBox": "Box senza titolo",
+    "agentCard": {
+        "destinations": {
+            "services": "App",
+            "skills": "Skill",
+            "memories": "Conoscenza",
+            "scheduled": "Routine",
+            "files": "File",
+            "data": "Database",
+            "monitoring": "Attività",
+            "settings": "Impostazioni"
+        },
+        "delete": "Elimina questo coworker",
+        "share": "Condividi",
+        "close": "Chiudi la scheda",
+        "nameField": "Nome del coworker",
+        "rename": "Rinomina {name}",
+        "customize": "Personalizza",
+        "customizeMe": "Personalizzami!",
+        "customizeName": "Personalizza {name}",
+        "lookTitle": "Aspetto di {name}",
+        "lookDescription": "Colore, materiale e faccia",
+        "presets": {
+            "readOnly": "Sola lettura",
+            "chatOnly": "Solo chat"
+        }
+    },
+    "agentChatsList": {
+        "title": "Thread",
+        "newThread": "Nuovo thread",
+        "close": "Chiudi",
+        "places": {
+            "needsYou": "Tocca a te",
+            "chats": "Chat",
+            "fromCoworkers": "Dai coworker",
+            "automations": "Automazioni"
+        },
+        "search": "Cerca thread",
+        "noMatch": "Nessun thread corrisponde.",
+        "markAllRead": {
+            "title": "Segnare tutto come letto?",
+            "description": "{count, plural, one {# thread uscirà} other {# thread usciranno}} da questo elenco. Anche le richieste ancora in attesa di risposta vengono eliminate, senza risposta.",
+            "confirm": "Segna tutto come letto"
+        },
+        "emptyNeeds": "Nulla aspetta te.",
+        "emptyChats": "Ancora nessuna chat.",
+        "emptyThreads": "Ancora nessun thread.",
+        "running": "In esecuzione",
+        "notOpened": "Non ancora aperto",
+        "startedBy": "Avviato da {name}",
+        "moreFor": "Altro per {title}",
+        "loadOlderFailed": "Impossibile caricare i thread più vecchi. Riprova",
+        "fromSlack": "Avviato in Slack",
+        "archive": "Archivia",
+        "stopAndArchive": "Ferma e archivia",
+        "archiveFor": "Archivia {title}",
+        "restore": "Ripristina",
+        "delete": "Elimina",
+        "archived": "Archiviati",
+        "toast": {
+            "archived": "Thread archiviato",
+            "restored": "Thread ripristinato",
+            "deleted": "Thread eliminato",
+            "undo": "Annulla",
+            "dismiss": "Chiudi"
+        },
+        "deleteConfirm": {
+            "title": "Eliminare questo thread?",
+            "description": "I suoi messaggi sono persi per sempre. Archivialo invece per conservarli.",
+            "confirm": "Elimina"
+        }
+    },
+    "agentComputerThumbnail": {
+        "working": "Lavora sul suo computer",
+        "live": "Il suo computer",
+        "computer": "Computer",
+        "wentAway": "Lo schermo non c'è più"
+    },
+    "agentView": {
+        "closePanel": "Chiudi il pannello",
+        "views": {
+            "apps": "App",
+            "skills": "Skill",
+            "knowledge": "Conoscenza",
+            "files": "File",
+            "data": "Database",
+            "routines": "Routine",
+            "activity": "Attività",
+            "settings": "Impostazioni"
+        },
+        "tabs": {
+            "services": "App",
+            "mcp": "MCP",
+            "skills": "Skill",
+            "memories": "Conoscenza",
+            "files": "File",
+            "published": "Pubblicati",
+            "data": "Database",
+            "scheduled": "Pianificati",
+            "triggers": "Trigger",
+            "monitoring": "Monitoraggio",
+            "logs": "Log",
+            "settings": "Generale",
+            "tools": "Capacità"
+        }
+    },
+    "openChatsTabs": {
+        "closeTab": "Chiudi {title}",
+        "closeTabMenu": "Chiudi scheda",
+        "closeOtherTabs": "Chiudi le altre schede",
+        "newThread": "Nuovo thread",
+        "general": "Generale"
+    },
+    "resumeChat": {
+        "continue": "<verb>Continua</verb> <name>{title}</name>",
+        "dismiss": "Chiudi",
+        "untitled": "Nuova conversazione"
+    },
+    "sessionRename": {
+        "rename": "Rinomina",
+        "label": "Nome della conversazione",
+        "failed": "Impossibile rinominare. Riprova."
+    },
+    "threadBranch": {
+        "needs": "Tocca a te",
+        "error": "Errore",
+        "opener": {
+            "schedule": "Esecuzione pianificata · {name}",
+            "trigger": "Webhook · {name}",
+            "askedBy": "Richiesto da {name}",
+            "askedByUnknown": "Richiesto da un altro coworker",
+            "started": "Ha avviato un thread"
+        }
+    },
+    "floating": {
+        "backToChat": "Torna alla chat"
+    },
+    "agentPanelServices": {
+        "uninstallFailed": "Disinstallazione non riuscita",
+        "removeServerFailed": "Rimozione del server non riuscita",
+        "loadServerFailed": "Impossibile caricare questo server dall'engine.",
+        "alternativeLoadFailed": "Impossibile caricare {name}.",
+        "signInHint": "Accedi a {host} così il coworker può usare i suoi strumenti.",
+        "searchPlaceholder": "Cerca app…",
+        "installed": "Installate",
+        "library": "Libreria",
+        "libraryHint": "Collega una nuova app.",
+        "vault": "Vault",
+        "noMatch": "Nessuna app corrisponde a «{query}»",
+        "needsAuthHint": "Questa app richiede che tu acceda prima che il coworker possa usarla. Clicca Collega.",
+        "needsConfigHint": "Questa app richiede delle credenziali prima che il coworker possa usarla. Clicca Configura per impostarla.",
+        "errorHint": "Questa app ha smesso di funzionare. Aprila per configurarla di nuovo.",
+        "configure": "Configura",
+        "connect": "Collega",
+        "account": "Account",
+        "reconnect": "Ricollega",
+        "edit": "Modifica",
+        "accounts": "{count, plural, one {# account} other {# account}}",
+        "uninstallConfirm": "Disinstallare {name}?",
+        "uninstallLabeledConfirm": "Disinstallare {name} ({label})?",
+        "uninstallDescription": "Il coworker perde questo servizio e i suoi strumenti. La connessione viene revocata, quindi reinstallarlo significa collegarlo di nuovo.",
+        "uninstallAction": "Disinstalla",
+        "requestHint": "Cerchi ancora? Possiamo aggiungere l'app che ti serve.",
+        "requestApp": "Richiedi un'app",
+        "vaultAdd": "Aggiungi",
+        "vaultShared": "Ogni coworker la riceve dal Vault. Modificala lì.",
+        "vaultReady": "Disponibile per questo coworker",
+        "vaultRemoveConfirm": "Rimuovere {name} da questo coworker?",
+        "vaultRemoveDescription": "Resta nel Vault, per gli altri coworker e per dopo.",
+        "vaultRemoveAction": "Rimuovi",
+        "vaultAttachFailed": "Impossibile aggiungere {name}"
+    },
+    "agentPanelMcp": {
+        "unreachableTitle": "Engine non raggiungibile",
+        "unreachableDescription": "Impossibile raggiungere l'engine di questo coworker.",
+        "new": "Nuovo",
+        "emptyTitle": "Ancora nessun server MCP",
+        "emptyDescription": "I server MCP danno al tuo coworker strumenti in più oltre alle app integrate. Aggiungine uno per ampliare ciò che sa fare.",
+        "appBadge": "App",
+        "count": "{count, plural, one {# server MCP} other {# server MCP}}",
+        "summaryOnComputer": "{command} · su {computer}"
+    },
+    "mcpOAuthAuthorize": {
+        "discoveryFailed": "Rilevamento non riuscito",
+        "authorizationFailed": "Autorizzazione non riuscita",
+        "startFailed": "Avvio di OAuth non riuscito",
+        "discovering": "Rilevamento del provider OAuth...",
+        "connected": "Collegato",
+        "retry": "Riprova",
+        "waiting": "In attesa dell'autorizzazione…",
+        "connect": "Collega",
+        "askCoworker": "Chiedi al coworker",
+        "askNamed": "Chiedi a {name}",
+        "useBrowserPrompt": "{app} non permette a {brand} di collegarsi al suo server MCP. Apri invece {app} nel browser e chiedimi quando ti serve che acceda."
+    },
+    "mcpServerEditor": {
+        "invalidName": "Il nome deve avere da 1 a 64 caratteri: lettere, cifre, trattini bassi o trattini.",
+        "storeCredentialsFailed": "Credenziali non salvate",
+        "saveFailed": "Salvataggio non riuscito",
+        "deleteFailed": "Eliminazione non riuscita",
+        "secretWarning": "Qui è stato rilevato un segreto. Passa all'engine e diventa un {token} quando salvi.",
+        "titleReadOnly": "Server MCP",
+        "titleEdit": "Modifica server MCP",
+        "titleNew": "Nuovo server MCP",
+        "providedByApp": "Questo server MCP è fornito da un'app e gestito automaticamente.",
+        "name": "Nome",
+        "nameHelper": "Gli strumenti vengono uniti come \"{prefix}_{tool}\".",
+        "namePrefixFallback": "nome",
+        "transport": "Trasporto",
+        "command": "Comando",
+        "arguments": "Argomenti",
+        "argumentsHelper": "Un argomento per riga.",
+        "argumentsHelperEditable": "Un argomento per riga. Clicca un {token} evidenziato per cambiare il valore dietro di esso.",
+        "url": "URL",
+        "urlHelper": "Clicca un {token} evidenziato per cambiare il valore dietro di esso.",
+        "environment": "Ambiente",
+        "environmentHelper": "Una CHIAVE=valore per riga. I valori sono salvati sull'engine.",
+        "environmentHelperEditable": "Una CHIAVE=valore per riga. I valori sono salvati sull'engine; clicca un {token} evidenziato per cambiare il valore dietro di esso.",
+        "headers": "Header",
+        "headersHelper": "Un Header=valore per riga. Inviati a ogni richiesta (usali per l'autenticazione).",
+        "headersHelperEditable": "Un Header=valore per riga. Inviati a ogni richiesta (usali per l'autenticazione). Clicca un {token} evidenziato per cambiare il valore dietro di esso.",
+        "deleteServer": "Elimina server",
+        "deleteConfirm": "Eliminare {name}?",
+        "deleteConfirmUnnamed": "Eliminare questo server?",
+        "deleteDescription": "Il coworker perde ogni strumento esposto da questo server. Le sue variabili salvate vanno con lui.",
+        "saveChanges": "Salva le modifiche",
+        "createServer": "Crea server",
+        "nameProposed": "{source, select, address {Proposto dall'indirizzo, rinominalo se vuoi} other {Proposto dal pacchetto, rinominalo se vuoi}}",
+        "transportGuessed": "Dedotto dall'indirizzo",
+        "incomplete": "Dai a ogni server un nome e un comando o un indirizzo",
+        "duplicateName": "Due server si chiamano \"{name}\"",
+        "addServers": "Aggiungi {count} server",
+        "runsOnHelper": "Parte su quel computer mentre l'app {brand} gira lì, se le sue impostazioni consentono il programma."
+    },
+    "mcpVariableToken": {
+        "editVariable": "Modifica la variabile {name}",
+        "statusSaved": "Salvata",
+        "statusEngine": "Impostata sull'engine",
+        "statusUnset": "Non impostata",
+        "placeholderOverride": "Inserisci un valore per sovrascrivere",
+        "placeholderNew": "Inserisci un valore",
+        "helperSaved": "Salvata sull'engine e mai più mostrata. Scrivi un nuovo valore per sostituirla.",
+        "helperEngine": "Fornita dall'ambiente dell'engine. Salvare un valore la sovrascrive per questo coworker.",
+        "helperUnset": "Salvata sull'engine, fuori dalla portata del browser e del database.",
+        "remove": "Rimuovi {name}",
+        "save": "Salva",
+        "removeConfirm": "Rimuovere {name}?",
+        "removeDescription": "Il valore viene eliminato dall'engine. Ogni server che usa questa variabile smette di funzionare finché non la reimposti.",
+        "removeAction": "Rimuovi"
+    },
+    "agentVariables": {
+        "title": "Variabili",
+        "hint": "Chiavi che questo coworker tiene sulla sua macchina. I valori non vengono mai mostrati.",
+        "usedBy": "Usata da {names}",
+        "unused": "Non usata da nessuna app",
+        "ownedByApp": "Impostata da {app}. Cambiala dalla scheda App.",
+        "empty": "Ancora nulla di salvato. Una chiave che il coworker chiede in chat finisce qui.",
+        "replaceLabel": "Sostituisci {name}",
+        "placeholder": "Incolla il nuovo valore",
+        "replaceHelper": "Sovrascrive il valore sulla macchina. Non viene mai mostrato.",
+        "save": "Salva",
+        "cancel": "Annulla",
+        "removeLabel": "Elimina {name}",
+        "removeConfirm": "Eliminare {name}?",
+        "removeDescription": "Il valore viene cancellato dalla macchina. Tutto ciò che lo usa smette di funzionare finché non viene reimpostato.",
+        "removeAction": "Elimina"
+    },
+    "agentPanelTools": {
+        "unreachable": "Impossibile raggiungere l'engine di questo coworker.",
+        "updateFailed": "Aggiornamento non riuscito",
+        "lockedByKind": "Il Chief of Staff la mantiene sempre.",
+        "unavailableTitle": "Capacità non disponibili",
+        "intro": "Scegli cosa può fare questo coworker. Le modifiche valgono dalla prossima esecuzione.",
+        "about": "Su {capability}",
+        "includes": "Include",
+        "selfImprovement": {
+            "allowToolInstall": {
+                "label": "Installa strumenti e MCP",
+                "description": "Lascia che il coworker installi pacchetti npm e registri server MCP."
+            },
+            "allowSoulEdit": {
+                "label": "Modifica la propria soul",
+                "description": "Lascia che il coworker riscriva la sua identità in SOUL.md."
+            },
+            "autoMemory": {
+                "label": "Memoria automatica",
+                "description": "Cura automaticamente i ricordi dopo ogni turno."
+            }
+        },
+        "capabilities": {
+            "filesystem": {
+                "label": "Leggi e scrivi file",
+                "blurb": "Lavora con i file del suo workspace",
+                "help": "Permette al coworker di aprire, creare e modificare file nel proprio workspace."
+            },
+            "shared": {
+                "label": "File condivisi",
+                "blurb": "Lavora con i file che tutti i coworker condividono",
+                "help": "Permette al coworker di aprire, creare e modificare i file della cartella condivisa da tutti i coworker del workspace."
+            },
+            "shell": {
+                "label": "Esegui comandi",
+                "blurb": "Esegui comandi sulla sua macchina",
+                "help": "Permette al coworker di eseguire comandi da terminale per installare strumenti e automatizzare attività."
+            },
+            "web": {
+                "label": "Naviga sul web",
+                "blurb": "Cerca e leggi pagine web",
+                "help": "Permette al coworker di cercare su internet e leggere pagine web per trovare informazioni."
+            },
+            "browser": {
+                "label": "Usa un browser",
+                "blurb": "Apri siti in un vero browser",
+                "help": "Permette al coworker di aprire pagine in un vero browser Chromium, anche siti che richiedono JavaScript o un accesso, fare screenshot e passarti il browser per un accesso o un captcha."
+            },
+            "memory": {
+                "label": "Ricorda le cose",
+                "blurb": "Salva e richiama informazioni",
+                "help": "Permette al coworker di conservare fatti tra un'esecuzione e l'altra e richiamarli dopo."
+            },
+            "db": {
+                "label": "Accedi ai dati",
+                "blurb": "Interroga il suo database",
+                "help": "Permette al coworker di leggere e scrivere dati strutturati nel proprio database."
+            },
+            "brain": {
+                "label": "Usa il brain aziendale",
+                "blurb": "Leggi ciò che l'azienda ha validato",
+                "help": "Permette al coworker di cercare e leggere il Brain, le pagine sull'azienda validate dal tuo team, e di proporre modifiche che rivedi prima di salvare qualsiasi cosa."
+            },
+            "sharedDb": {
+                "label": "Accedi ai dati condivisi",
+                "blurb": "Interroga il database condiviso",
+                "help": "Permette al coworker di leggere e scrivere il database condiviso da tutti i coworker del workspace."
+            },
+            "skills": {
+                "label": "Usa le skill",
+                "blurb": "Esegui le skill installate",
+                "help": "Permette al coworker di usare le skill che hai installato per attività specializzate."
+            },
+            "self": {
+                "label": "Migliorati da solo",
+                "blurb": "Regola la sua configurazione",
+                "help": "Permette al coworker di affinare nel tempo le proprie istruzioni e la propria configurazione."
+            },
+            "schedule": {
+                "label": "Pianifica attività",
+                "blurb": "Programma il lavoro per dopo",
+                "help": "Permette al coworker di pianificare attività che partono automaticamente all'ora scelta."
+            },
+            "trigger": {
+                "label": "Reagisci ai webhook",
+                "blurb": "Parte quando un'altra app lo chiama",
+                "help": "Permette al coworker di esporre URL pubblici che avviano un'esecuzione quando un servizio esterno li chiama."
+            },
+            "callAgent": {
+                "label": "Lavora con altri coworker",
+                "blurb": "Delega ai colleghi",
+                "help": "Permette al coworker di passare lavoro agli altri coworker del workspace."
+            },
+            "team": {
+                "label": "Vedi gli altri coworker",
+                "blurb": "Leggi le loro routine ed esecuzioni",
+                "help": "Permette al coworker di controllare gli altri coworker del workspace: stato, attività pianificate, trigger ed esecuzioni recenti, con gli strumenti chiamati da ogni esecuzione quando serve capire un errore. Non può cambiare nulla. Un'esecuzione può contenere dati delle app collegate dell'altro coworker."
+            },
+            "createAgent": {
+                "label": "Crea altri coworker",
+                "blurb": "Aggiungi coworker a un Box",
+                "help": "Permette al coworker di creare nuovi coworker in qualsiasi Box del workspace, con un nome, un ruolo e istruzioni. Ricevono le capacità di questo coworker, tranne questa. Salvo tua diversa richiesta, chiede prima la tua approvazione. Disattivata di default."
+            },
+            "aiProviders": {
+                "label": "Vedi i suoi provider AI",
+                "blurb": "Modello in uso, credito e quote",
+                "help": "Permette al coworker di controllare su quale provider AI e modello gira, gli altri provider collegati al workspace e cosa resta su ciascuno: il credito {brand} e i limiti di un abbonamento Claude, Codex o OpenCode. Non può cambiare nulla."
+            },
+            "askUser": {
+                "label": "Ti fa domande",
+                "blurb": "Si ferma a chiedere con opzioni di risposta",
+                "help": "Permette al coworker di fermarsi e farti una domanda con opzioni di risposta prima di continuare."
+            },
+            "requestApproval": {
+                "label": "Chiede approvazione",
+                "blurb": "Attende il tuo via libera",
+                "help": "Permette al coworker di fermarsi e chiederti di approvare o rifiutare un'azione prima di eseguirla."
+            },
+            "cards": {
+                "label": "Mostra schede in chat",
+                "blurb": "Anteprima di tabelle e file",
+                "help": "Permette al coworker di inserire nella conversazione una scheda di anteprima: le prime righe di una sua tabella, o un file del suo workspace, che apri con un clic."
+            },
+            "quickReplies": {
+                "label": "Suggerisci risposte",
+                "blurb": "Offri risposte con un clic",
+                "help": "Permette al coworker di chiudere un messaggio con fino a tre brevi risposte che puoi inviare con un clic, come \"Trovane altri 100\"."
+            },
+            "computer": {
+                "label": "Usa il suo computer",
+                "blurb": "Vede e guida il suo schermo",
+                "help": "Permette al coworker di guardare il proprio desktop e di cliccare, scrivere e scorrere nel browser, nei file e nel terminale, per il lavoro che va fatto a mano in un'app o in un sito. Puoi guardarlo in diretta e si ferma mentre guidi tu lo schermo."
+            },
+            "remoteComputers": {
+                "label": "Usa i computer collegati",
+                "blurb": "Lavora sui PC collegati dalle persone",
+                "help": "Permette al coworker di eseguire comandi, leggere e scrivere file e avviare lavori lunghi sui computer che le persone hanno collegato al workspace dall'app desktop di {brand}, indicati con #. Ogni comando e ogni cartella fuori da quelle consentite aspetta il sì della persona in chat, a meno che il proprietario del computer non abbia deciso diversamente."
+            },
+            "paidData": {
+                "label": "Lead, dati e media",
+                "blurb": "Pagati con i tuoi crediti {brand}",
+                "help": "Permette al coworker di trovare prospect, le loro email di lavoro, i numeri di telefono e i dati aziendali, controllare volumi di ricerca, idee di parole chiave e backlink, leggere risultati di Google e attività locali, e leggere profili e post pubblici su LinkedIn, TikTok, Instagram, X, YouTube, Facebook e Reddit, senza un abbonamento Apollo, Semrush o di scraping. Su richiesta crea anche video, tracce musicali e immagini, senza un account Pika o fal.ai. Ogni chiamata è pagata con i tuoi crediti {brand} e il coworker ti chiede prima di approvare un costo stimato."
+            },
+            "requestSecret": {
+                "label": "Chiede una credenziale",
+                "blurb": "Chiede una chiave in modo sicuro",
+                "help": "Permette al coworker di fermarsi e chiederti una chiave API o un token in un campo mascherato. Il valore viene salvato come variabile del coworker e non entra mai nella conversazione."
+            }
+        },
+        "paidDataAlwaysAllow": {
+            "label": "Spendi senza chiedere",
+            "description": "Salta l'approvazione del costo, così esecuzioni pianificate e attività delegate possono usare dati a pagamento mentre sei via."
+        },
+        "keepConsentBanners": {
+            "label": "Mantieni i banner dei cookie",
+            "description": "Lascia i banner di consenso sulla pagina e non accetta nulla, per vedere un sito come lo vede un nuovo visitatore."
+        },
+        "freshSession": {
+            "label": "Inizia ogni visita senza cookie",
+            "description": "Apre ogni pagina senza i cookie e gli accessi che il browser conserva, che restano come sono."
+        },
+        "allowedSites": {
+            "title": "Siti consentiti",
+            "subdomains": "I sottodomini sono inclusi. Premi Invio per aggiungere.",
+            "inputLabel": "Sito da consentire",
+            "placeholderEnter": "Aggiungi un sito, es. yorby.ai",
+            "remove": "Rimuovi {site}",
+            "modeAny": "Qualsiasi sito",
+            "modeOnly": "Solo questi siti",
+            "invalid": "Inserisci un sito come yorby.ai."
+        },
+        "presets": {
+            "label": "Preset",
+            "full": {
+                "label": "Accesso completo",
+                "description": "Ogni capacità attiva: legge, scrive, esegue e agisce per te."
+            },
+            "readOnly": {
+                "label": "Sola lettura",
+                "description": "Legge file, web e le sue app. Non scrive, non invia, non esegue nulla.",
+                "needsUpdate": "La macchina del tuo workspace potrà offrirlo con il prossimo aggiornamento.",
+                "notForKind": "Il Chief of Staff mantiene i suoi strumenti: gestisce il workspace per te."
+            },
+            "chatOnly": {
+                "label": "Solo chat",
+                "description": "Risponde nella conversazione con la sua memoria e le sue skill. Niente file, web o comandi."
+            },
+            "custom": {
+                "label": "Personalizzato",
+                "description": "Capacità impostate una per una qui sotto."
+            },
+            "readsOnly": "Solo lettura"
+        }
+    },
+    "agentPanelTriggers": {
+        "new": "Nuovo",
+        "emptyTitle": "Ancora nessun trigger",
+        "emptyDescription": "Un trigger dà al tuo coworker un URL pubblico. Ogni volta che un altro servizio lo chiama, il coworker parte con il payload ricevuto.",
+        "summary": "{methods} · {count, plural, one {# chiamata} other {# chiamate}}",
+        "paused": "in pausa",
+        "neverCalled": "Mai chiamato finora",
+        "count": "{count, plural, one {# trigger} other {# trigger}}"
+    },
+    "triggerEditor": {
+        "saveFailed": "Salvataggio non riuscito",
+        "rotateFailed": "Rotazione del segreto non riuscita",
+        "deleteFailed": "Eliminazione non riuscita",
+        "titleEdit": "Modifica trigger",
+        "titleReadOnly": "Trigger",
+        "titleNew": "Nuovo trigger",
+        "history": "Cronologia",
+        "name": "Nome",
+        "nameLockedHelper": "Il nome non si può cambiare (determina l'URL).",
+        "nameHelper": "L'URL deriva da questo nome.",
+        "namePlaceholder": "Push su GitHub",
+        "description": "Descrizione",
+        "descriptionPlaceholder": "Scatta quando un commit arriva su main",
+        "methods": "Metodi accettati",
+        "methodsGetHelper": "GET serve ai servizi che possono chiamare solo un URL semplice. Le anteprime dei link e le visite dal browser vengono ignorate.",
+        "methodsHelper": "Di solito si usa POST.",
+        "modelHelper": "Il modello con cui questo trigger gira quando scatta. Richiede la chiave API del provider.",
+        "enabled": "Attivo",
+        "prompt": "Prompt del trigger",
+        "promptDialogTitle": "Modifica il prompt del trigger",
+        "promptHelper": "Ciò che il coworker esegue quando l'URL viene chiamato. Il payload del chiamante è allegato sotto.",
+        "promptPlaceholder": "È appena arrivato un commit. Rivedi il diff nel payload e pubblica un riassunto su Slack.",
+        "delete": "Elimina trigger",
+        "deleteConfirm": "Eliminare {name}?",
+        "deleteConfirmUnnamed": "Eliminare questo trigger?",
+        "deleteDescription": "L'URL del suo webhook smette subito di rispondere. Tutto ciò che lo chiama ancora inizia a fallire.",
+        "saveChanges": "Salva le modifiche",
+        "create": "Crea trigger",
+        "verification": "Verifica il mittente",
+        "verificationNone": "Solo URL",
+        "verificationHmac": "Firma (HMAC-SHA256)",
+        "verificationBodyToken": "Token nel body",
+        "verificationNoneHelper": "Chiunque abbia l'URL può avviare un'esecuzione.",
+        "verificationHmacHelper": "Il mittente firma il body grezzo con un segreto condiviso. Una chiamata con firma errata o mancante viene rifiutata.",
+        "verificationBodyTokenHelper": "Il mittente mette un token condiviso nel body. Viene controllato, poi rimosso prima che il coworker veda il payload.",
+        "secret": "Segreto dal Vault",
+        "secretPlaceholder": "Scegli una variabile",
+        "secretHelper": "Sono elencate solo le variabili collegate a questo coworker.",
+        "secretNone": "Collega prima un segreto dal Vault a questo coworker.",
+        "secretDetached": "{name} non è più collegato a questo coworker, quindi ogni chiamata viene rifiutata.",
+        "signatureHeader": "Header della firma",
+        "signatureHeaderPlaceholder": "X-Signature",
+        "signaturePrefix": "Prefisso della firma",
+        "signaturePrefixHelper": "Testo prima della firma, come sha256=. Funzionano sia le firme hex sia base64.",
+        "tokenField": "Campo del token",
+        "tokenFieldHelper": "Il campo del body JSON o form che porta il token.",
+        "deliveryHeader": "Header dell'ID di consegna",
+        "deliveryHeaderPlaceholder": "X-Delivery-Id",
+        "deliveryHeaderHelper": "Una consegna inviata due volte avvia una sola esecuzione.",
+        "headerInvalid": "Solo lettere, cifre, trattini e trattini bassi.",
+        "conversationKey": "Chiave di conversazione",
+        "conversationKeyHelper": "Le chiamate con la stessa chiave continuano una sola conversazione.",
+        "conversationKeyInvalid": "Leggi almeno un '{field}' del payload.",
+        "conversationKeyNeedsUpdate": "L'engine di questo coworker è troppo vecchio per tenere una chiave di conversazione. Aggiornalo, poi salva di nuovo.",
+        "verificationNeedsUpdate": "L'engine di questo coworker è troppo vecchio per verificare le chiamate. Aggiornalo, poi salva di nuovo.",
+        "verificationUnreadableTitle": "Ogni chiamata viene rifiutata",
+        "verificationUnreadable": "La verifica di questo trigger non è leggibile, quindi nessuna chiamata avvia un'esecuzione. Scegli una modalità qui sotto e salva per sostituirla."
+    },
+    "triggerUrlField": {
+        "label": "URL del webhook",
+        "noSecretHelper": "La rotazione genera un nuovo segreto e l'URL che lo accompagna.",
+        "noSecret": "Questo trigger non ha ancora un segreto, quindi non ha un URL.",
+        "getUrl": "Ottieni URL",
+        "helper": "Chiunque abbia questo URL può avviare un'esecuzione. Trattalo come un segreto. Copiarlo, vederne l'anteprima in una chat o aprirlo in un browser non avvia nulla.",
+        "verifiedHelper": "Solo le chiamate che superano il controllo qui sotto avviano un'esecuzione. Copiarlo, vederne l'anteprima in una chat o aprirlo in un browser non avvia nulla.",
+        "copy": "Copia l'URL del webhook",
+        "rotateConfirm": "Ruotare il segreto del webhook?",
+        "rotateDescription": "L'URL attuale smette subito di funzionare. Dovrai incollare quello nuovo ovunque questo trigger venga chiamato.",
+        "rotateAction": "Ruota",
+        "rotate": "Ruota il segreto"
+    },
+    "agentPanelScheduled": {
+        "new": "Nuova",
+        "emptyTitle": "Nessuna attività pianificata",
+        "emptyDescription": "Chiedi al tuo coworker di fare qualcosa con una pianificazione (un report giornaliero, un riepilogo settimanale) e le attività ricorrenti compariranno qui.",
+        "paused": "in pausa",
+        "noExecutions": "Ancora nessuna esecuzione",
+        "picker": {
+            "when": "Quando",
+            "notSet": "Non impostato",
+            "describe": "Descrivi la pianificazione",
+            "describePlaceholder": "ogni giorno feriale alle 8",
+            "update": "Aggiorna pianificazione"
+        },
+        "editor": {
+            "saveFailed": "Salvataggio non riuscito",
+            "runFailed": "Esecuzione non riuscita",
+            "deleteFailed": "Eliminazione non riuscita",
+            "titleEdit": "Modifica attività",
+            "titleReadOnly": "Attività",
+            "titleNew": "Nuova attività",
+            "history": "Cronologia",
+            "name": "Nome",
+            "nameLockedHelper": "Il nome non si può cambiare (determina lo slug).",
+            "namePlaceholder": "Riepilogo giornaliero",
+            "description": "Descrizione",
+            "descriptionPlaceholder": "Riassunto del mattino",
+            "timezone": "Fuso orario",
+            "modelHelper": "Il modello con cui questa attività gira quando scatta. Richiede la chiave API del provider.",
+            "enabled": "Attiva",
+            "prompt": "Prompt dell'attività",
+            "promptDialogTitle": "Modifica il prompt dell'attività",
+            "promptHelper": "Il prompt che il coworker esegue quando l'attività scatta (una sessione nuova ogni volta).",
+            "promptPlaceholder": "Riassumi gli appunti di ieri e mandami un riepilogo via email.",
+            "setupPendingContinue": "La prova si sblocca quando la configurazione è finita. <link>Continua la configurazione</link>",
+            "setupPendingStart": "La prova si sblocca quando la configurazione è finita. Avviala prima dalla chat.",
+            "delete": "Elimina attività",
+            "deleteConfirm": "Eliminare {name}?",
+            "deleteConfirmUnnamed": "Eliminare questa attività?",
+            "deleteDescription": "L'attività smette di scattare e la sua pianificazione viene rimossa. Le esecuzioni già prodotte restano.",
+            "testRun": "Esegui una prova",
+            "saveChanges": "Salva le modifiche",
+            "create": "Crea attività"
+        },
+        "count": "{count, plural, one {# attività pianificata} other {# attività pianificate}}",
+        "script": {
+            "runInstead": "Esegui invece un comando, senza modello",
+            "instructionInstead": "Scrivi invece un'istruzione",
+            "onlineOnly": "Gira solo mentre questo computer è online.",
+            "command": "Comando",
+            "folder": "Cartella",
+            "stopAfter": "Ferma dopo",
+            "timeoutMinutes": "{minutes} min",
+            "timeoutHours": "{hours, plural, one {# ora} other {# ore}}",
+            "notifyFailures": "Avvisa solo se fallisce",
+            "notifyHelper": "Ogni esecuzione salva output e codice di uscita.",
+            "runNow": "Esegui ora",
+            "neverRan": "Mai eseguita",
+            "rowSucceeded": "Uscita 0 in {duration} · {time}",
+            "rowFailed": "Fallita, uscita {code} · {time}",
+            "rowFailedNoCode": "Fallita · {time}",
+            "cardSucceeded": "Riuscita",
+            "cardFailed": "Fallita, codice di uscita {code}",
+            "cardFailedNoCode": "Fallita",
+            "running": "In esecuzione",
+            "exitCode": "uscita {code}",
+            "noExitCode": "nessun codice di uscita",
+            "noOutput": "Non ha stampato nulla."
+        }
+    },
+    "taskNotifyField": {
+        "label": "Avvisami",
+        "muted": "Questo coworker è silenziato"
+    },
+    "taskOutcomeFooter": {
+        "lastRun": "ultima esecuzione {time} fa",
+        "neverRan": "Mai eseguita",
+        "failed": "Fallita",
+        "done": "Completata"
+    },
+    "modelsShared": {
+        "boxManageReason": "Solo un admin o un manager di questo Box può cambiarlo",
+        "creditPaused": "I crediti {brand} sono in pausa",
+        "creditNotIncluded": "Il tuo piano non include crediti {brand}"
+    },
+    "modelSelector": {
+        "setUp": "Configura un modello",
+        "defaultLabel": "Predefinito · {model}",
+        "select": "Seleziona modello",
+        "loading": "Caricamento",
+        "empty": "Nessun modello disponibile",
+        "workspaceDefault": "Predefinito del workspace",
+        "smartRouting": "Smart routing",
+        "smartRoutingLead": "Manda ogni chat al modello giusto",
+        "smartRoutingNoRoute": "Aggiungi prima una route in Provider AI",
+        "pinned": "Fissati",
+        "pin": "Fissa {model}",
+        "unpin": "Sblocca {model}",
+        "refused": "{model} · {reason}. Scegli un altro modello qui sotto.",
+        "refusedLocked": "{model} · {reason}. Solo un admin o un manager di questo Box può scegliere un altro modello.",
+        "pillWithEffort": "{model} · {effort}",
+        "reasoning": "Ragionamento",
+        "reasoningOf": "Ragionamento di {model}",
+        "effortDefault": "Predefinito",
+        "effortLow": "Basso",
+        "effortMedium": "Medio",
+        "effortHigh": "Alto",
+        "effortXhigh": "Molto alto",
+        "effortMax": "Max",
+        "effortUltra": "Ultra",
+        "effortDefaultHint": "Scelta del provider",
+        "effortLowHint": "Risposte rapide",
+        "effortMediumHint": "Equilibrato",
+        "effortHighHint": "Ragiona più a lungo",
+        "defaultFor": "Predefinito per {name}",
+        "effortXhighHint": "Ragiona molto più a lungo",
+        "effortMaxHint": "Ragionamento più profondo",
+        "effortUltraHint": "Esecuzioni più lunghe e costose"
+    },
+    "modelPickerProviders": {
+        "pitch": {
+            "claude": {
+                "plan": "Claude Pro o Max",
+                "hint": "Accedi con il tuo account Claude",
+                "nudge": "Hai Claude Pro o Max?"
+            },
+            "codex": {
+                "plan": "ChatGPT Plus o Pro",
+                "hint": "Accedi con il tuo account ChatGPT",
+                "nudge": "Hai ChatGPT Plus o Pro?"
+            },
+            "grok": {
+                "plan": "SuperGrok",
+                "hint": "Accedi con il tuo account xAI",
+                "nudge": "Hai SuperGrok?"
+            }
+        },
+        "hints": {
+            "claude": "Pro o Max",
+            "codex": "Plus o Pro",
+            "anthropic": "Modelli Claude",
+            "openai": "Modelli GPT",
+            "google": "Modelli Gemini",
+            "openrouter": "Tutti i modelli",
+            "grok": "SuperGrok"
+        },
+        "pitchHeading": "Usa il piano che già paghi",
+        "connect": "Collega",
+        "addProvider": "Aggiungi un provider",
+        "sections": {
+            "subscription": "Abbonamento",
+            "api": "Chiave API"
+        },
+        "connected": "Collegato",
+        "manage": "Gestisci le connessioni"
+    },
+    "coworkerRoutes": {
+        "title": "Route",
+        "workspaceRoutes": "Route del workspace",
+        "ownRoutes": "Route proprie",
+        "followsReason": "Personalizza per cambiare le route di questo coworker",
+        "customize": "Personalizza",
+        "reset": "Usa le route del workspace",
+        "editWorkspace": "Modifica le route del workspace",
+        "full": "Fino a {max} route"
+    },
+    "runModelField": {
+        "label": "Modello",
+        "placeholder": "Seleziona un modello",
+        "coworkerDefault": "Predefinito del coworker",
+        "coworkerDefaultWithModel": "Predefinito del coworker · {model}",
+        "current": "Attuale",
+        "smartRouting": "Smart routing",
+        "smartRoutingHint": "Sceglie una route quando salvi",
+        "smartRoutingRoute": "Smart routing → {route} ({model})",
+        "smartRoutingOther": "Smart routing → Tutto il resto ({model})",
+        "smartRoutingNoRoute": "Aggiungi prima una route in Provider AI"
+    },
+    "planLimitHint": {
+        "windows": {
+            "session": "Sessione",
+            "fiveHour": "5 ore",
+            "weekly": "Settimanale",
+            "monthly": "Mensile",
+            "modelWeekly": "{label} settimanale",
+            "modelWeeklyUnnamed": "Modello settimanale"
+        },
+        "windowUsed": "{name}: {percent} usato",
+        "windowResets": "{name}: {percent} usato, si azzera {when}",
+        "paused": "In pausa",
+        "notIncluded": "Non incluso",
+        "credit": {
+            "usedUpOn": "Crediti mensili esauriti, tornano il {date}",
+            "usedUpNextMonth": "Crediti mensili esauriti, tornano il mese prossimo",
+            "usageOn": "Crediti mensili: {percent}% usato, si azzerano il {date}",
+            "usageNextMonth": "Crediti mensili: {percent}% usato, si azzerano il mese prossimo"
+        }
+    },
+    "skillEditor": {
+        "titleView": "Skill",
+        "titleEdit": "Modifica skill",
+        "titleNew": "Nuova skill",
+        "download": "Scarica skill",
+        "connectorManaged": "Questa skill è fornita da un'app e gestita automaticamente.",
+        "name": "Nome",
+        "nameLocked": "Il nome non si può cambiare (determina lo slug).",
+        "namePlaceholder": "Ricerca sul web",
+        "description": "Descrizione",
+        "descriptionPlaceholder": "Come fare ricerca su un argomento",
+        "procedure": "Procedura",
+        "procedureDialogTitle": "Modifica la procedura",
+        "procedurePlaceholder": "1. Individua le fonti\n2. Recuperale\n3. Riassumi",
+        "delete": "Elimina skill",
+        "deleteTitle": "Eliminare {name}?",
+        "deleteTitleUnnamed": "Eliminare questa skill?",
+        "deleteDescription": "La skill e tutti i file inclusi vengono rimossi dal coworker. Non si può annullare.",
+        "saveChanges": "Salva le modifiche",
+        "create": "Crea skill",
+        "saveFailed": "Salvataggio non riuscito",
+        "downloadFailed": "Download della skill non riuscito",
+        "deleteFailed": "Eliminazione non riuscita"
+    },
+    "skillFileEditor": {
+        "readFailed": "Impossibile leggere questo file",
+        "saveFailed": "Salvataggio non riuscito",
+        "deleteFailed": "Eliminazione non riuscita",
+        "truncated": "Questo file è troppo grande per essere modificato qui; vengono mostrati solo i primi 100 000 caratteri.",
+        "delete": "Elimina file",
+        "deleteTitle": "Eliminare {path}?",
+        "deleteDescription": "Il file viene rimosso dalla skill. Non si può annullare.",
+        "saveChanges": "Salva le modifiche"
+    },
+    "skillFilesSection": {
+        "label": "File inclusi",
+        "helper": "Checklist lunghe, raccolte e corpus stanno qui. Il coworker ne legge uno solo quando la procedura lo indica.",
+        "empty": "Nessun file incluso.",
+        "pathRequired": "Inserisci il percorso di un file, per esempio references/checklist.md",
+        "createFailed": "Creazione del file non riuscita",
+        "deleteFailed": "Eliminazione non riuscita",
+        "deleteLabel": "Elimina {path}",
+        "deleteTitle": "Eliminare {path}?",
+        "deleteDescription": "Il file viene rimosso dalla skill. Non si può annullare.",
+        "add": "Aggiungi",
+        "cancel": "Annulla",
+        "addFile": "Aggiungi file"
+    },
+    "agentPanelSkills": {
+        "notFound": "Skill non trovata",
+        "fileTooLarge": "Il file è troppo grande (max 10 MB)",
+        "importFailed": "Importazione non riuscita",
+        "folderImportFailed": "importazione non riuscita",
+        "folderFailure": "{name}: {error}",
+        "readFolderFailed": "Lettura della cartella non riuscita",
+        "imported": "{count, plural, one {# skill importata} other {# skill importate}}",
+        "importedSkipped": "{count, plural, one {# skill importata} other {# skill importate}}, {skipped, plural, one {# file non testuale saltato} other {# file non testuali saltati}}",
+        "upload": "Carica",
+        "markdownFile": "File Markdown",
+        "skillFolder": "Cartella di skill",
+        "newSkill": "Nuova",
+        "emptyTitle": "Ancora nessuna skill",
+        "emptyDescription": "Le skill sono istruzioni riutilizzabili passo per passo che il tuo coworker impara, così svolge le attività ricorrenti sempre allo stesso modo.",
+        "appBadge": "App",
+        "count": "{count, plural, one {# skill} other {# skill}}",
+        "ownGroup": "Solo {name}",
+        "brainGroup": "Dal Brain",
+        "toBrain": "Al Brain",
+        "toBrainHint": "Spostala nel Brain e scegli chi altro la usa",
+        "fromBrain": "Dal Brain",
+        "fromBrainSearch": "Cerca nelle skill del Brain",
+        "fromBrainHeading": "Non ancora usate da {name}",
+        "fromBrainEmpty": "{name} usa già tutte le skill del Brain.",
+        "usedBySummary": "Usata da {summary}",
+        "reasonWorkspace": "Workspace",
+        "remove": "Rimuovi",
+        "removeFromBox": "Arriva con il Box {box}. Cambiala nel Brain.",
+        "removeFromWorkspace": "Condivisa con tutto il workspace. Cambiala nel Brain.",
+        "addedFromBrain": "{name} ora usa {skill}",
+        "removedFromBrain": "{name} non usa più {skill}"
+    },
+    "shareAgentDialog": {
+        "titleLink": "Il tuo link di condivisione",
+        "titleShare": "Condividi {name}",
+        "descriptionLink": "Invialo a chi deve avere una copia. Non serve ancora un account.",
+        "descriptionShare": "Scegli cosa viaggia con la copia. Tutto ciò che ne fa un coworker c'è già.",
+        "done": "Fatto",
+        "cancel": "Annulla",
+        "packing": "Preparo il coworker…",
+        "createLink": "Crea link",
+        "carried": {
+            "memories": "{count, plural, one {# ricordo} other {# ricordi}}",
+            "database": "il suo database ({size}, non analizzato per i segreti)",
+            "files": "{count, plural, one {# file del workspace} other {# file del workspace}}"
+        },
+        "confirmTitle": "Inviare {name} con i suoi dati?",
+        "confirmDescription": "La copia conterrà {items}. Chiunque abbia il link può leggere tutto finché non lo revochi."
+    },
+    "shareAgentLink": {
+        "label": "Link di condivisione",
+        "reused": "Esisteva già un link con queste stesse risposte per questo coworker, quindi ecco quello invece di una seconda copia.",
+        "fresh": "Chiunque abbia questo link può aggiungere una copia di questo coworker alla propria board. Revocalo quando vuoi.",
+        "copy": "Copia il link di condivisione"
+    },
+    "shareAgentOptions": {
+        "memories": "Ricordi",
+        "memoriesCount": "{count, plural, one {# ricordo} other {# ricordi}} · {size}",
+        "memoriesEmpty": "Ancora nulla di ricordato",
+        "database": "Database del coworker",
+        "databaseSize": "{size} · non analizzato per i segreti",
+        "databaseEmpty": "Ancora nessuna tabella",
+        "files": "File del workspace",
+        "filesCount": "{count, plural, one {# file} other {# file}} · {size}",
+        "filesEmpty": "Ancora nessun file"
+    },
+    "shareAgentSafety": {
+        "title": "I dati sensibili vengono rimossi",
+        "description": "Chiavi API, account collegati e cronologia delle chat non lasciano mai il tuo workspace, qualunque cosa scelga sopra. I file che sembrano contenere una credenziale vengono scartati e le app arrivano scollegate, perché chi apre il link le autorizzi da sé."
+    },
+    "sharedLinksSection": {
+        "revokeFailed": "Impossibile revocare questo link",
+        "revoked": "Link revocato",
+        "revokedDescription": "La copia che conteneva è stata eliminata. Chi lo apre ora non ottiene nulla.",
+        "label": "Link di condivisione",
+        "helper": "Chiunque ne abbia uno può aggiungere una copia di questo coworker alla propria board.",
+        "carried": {
+            "memories": "Ricordi",
+            "database": "Database",
+            "files": "File"
+        },
+        "notUsed": "Non ancora usato",
+        "added": "{count, plural, one {Aggiunto # volta} other {Aggiunto # volte}}",
+        "agentOnly": "Solo il coworker, senza dati",
+        "copy": "Copia il link di condivisione",
+        "revokeTitle": "Revocare il link?",
+        "revokeDescription": "La copia che contiene viene eliminata subito. Chi ha già aggiunto il coworker tiene la sua.",
+        "revoke": "Revoca",
+        "revokeLabel": "Revoca questo link"
+    },
+    "sharedAgentContents": {
+        "memories": "{count, plural, one {# ricordo} other {# ricordi}}",
+        "memoriesSubtitle": "Tutto ciò che ha imparato finora",
+        "database": "Il suo database",
+        "databaseSubtitle": "Le sue tabelle, righe comprese",
+        "files": "{count, plural, one {# file del workspace} other {# file del workspace}}",
+        "keys": "{count, plural, one {# chiave API} other {# chiavi API}}",
+        "keysSubtitle": "Da compilare tu",
+        "mcpAuth": "{count, plural, one {# servizio da riautenticare} other {# servizi da riautenticare}}",
+        "mcpAuthSubtitle": "Sui tuoi account",
+        "agentOnly": "Solo il coworker",
+        "agentOnlySubtitle": "Nessun dato viaggia con lui",
+        "connectorsNote": "Li collegherai con i tuoi account.",
+        "triggersNote": "Ognuno riceve un nuovo URL tutto suo."
+    },
+    "useShareAgentFlow": {
+        "failedRequest": "La richiesta non è andata a buon fine. Controlla la connessione e riprova."
+    },
+    "agentTabs": {
+        "chat": {
+            "label": "Chat",
+            "description": "Parla con questo coworker"
+        },
+        "actions": {
+            "label": "Da gestire",
+            "description": "Elementi che richiedono la tua attenzione"
+        },
+        "services": {
+            "label": "App",
+            "description": "Integrazioni pronte che questo coworker può usare"
+        },
+        "mcp": {
+            "label": "MCP",
+            "description": "Server Model Context Protocol"
+        },
+        "skills": {
+            "label": "Skill",
+            "description": "Skill riutilizzabili che il coworker può eseguire"
+        },
+        "data": {
+            "label": "Database",
+            "description": "I dati di questo coworker"
+        },
+        "memories": {
+            "label": "Conoscenza",
+            "description": "Ciò che questo coworker ricorda"
+        },
+        "files": {
+            "label": "File",
+            "description": "I file di questo coworker"
+        },
+        "published": {
+            "label": "Pubblicati",
+            "description": "Ciò che questo coworker ha pubblicato e chi può aprirlo"
+        },
+        "scheduled": {
+            "label": "Routine",
+            "description": "Attività ricorrenti e pianificate"
+        },
+        "triggers": {
+            "label": "Trigger",
+            "description": "URL pubblici che avviano un'esecuzione"
+        },
+        "tools": {
+            "label": "Capacità",
+            "description": "Strumenti che questo coworker può usare"
+        },
+        "monitoring": {
+            "label": "Monitoraggio",
+            "description": "Utilizzo, costi e attività di questo coworker"
+        },
+        "logs": {
+            "label": "Log",
+            "description": "Log di attività ed esecuzioni"
+        },
+        "settings": {
+            "label": "Impostazioni",
+            "description": "Configura questo coworker"
+        }
+    },
+    "accessSummary": {
+        "youManage": "Gestisci questo coworker",
+        "youCanUse": "Puoi usare questo coworker",
+        "youManageViaBox": "Gestisci questo coworker, tramite il Box {box}",
+        "youCanUseViaBox": "Puoi usare questo coworker, tramite il Box {box}",
+        "viaBox": "tramite il Box {box}",
+        "everyone": "Tutti nel workspace",
+        "adminsOnly": "Solo admin",
+        "peopleViaBox": "{count, plural, one {# persona} other {# persone}}, tramite il Box {box}"
+    },
+    "agentLockedOverlay": {
+        "saved": "Conversazioni, memoria, skill, pianificazioni e file sono al sicuro.",
+        "savedUntil": "Conversazioni, memoria, skill, pianificazioni e file sono al sicuro fino al {date}.",
+        "paused": {
+            "title": "{name} è in pausa insieme al tuo workspace",
+            "subscribeToResume": "Abbonati e {name} riprende esattamente da dove si era fermato.",
+            "updatePaymentToResume": "Aggiorna il pagamento e {name} riprende esattamente da dove si era fermato.",
+            "updatePayment": "Aggiorna il pagamento",
+            "subscribe": "Abbonati per ripristinare"
+        },
+        "restoring": {
+            "title": "{name} sta tornando",
+            "description": "Il tuo workspace è in fase di ripristino. {name} si risveglia con lui tra un minuto o due."
+        },
+        "switchedOff": {
+            "title": "{name} è spento",
+            "nothingLost": "Non gira e non costa nulla. La sua SOUL, i ricordi, le skill, le routine e i file sono tutti conservati.",
+            "switchOn": "Accendi"
+        },
+        "slot": {
+            "activateFailed": "Impossibile attivare questo coworker",
+            "backOnline": "{name} è di nuovo online",
+            "inactive": "{name} è inattivo",
+            "templateEnded": "L'abbonamento al template da cui veniva questo coworker è terminato. Riacquista il template per riportarlo.",
+            "nothingLost": "Non si è perso nulla: ricordi, file e skill sono ancora qui. Gli serve solo uno slot coworker libero per ripartire.",
+            "fixedLimit": "Questo workspace ha un limite fisso di coworker. Contatta il supporto per alzarlo.",
+            "upgradeToActivate": "Passa a un piano superiore",
+            "activeCount": "{active} coworker attivi su {max}",
+            "activating": "Attivazione…",
+            "activate": "Attiva"
+        }
+    },
+    "panelsShared": {
+        "yourCoworker": "il tuo coworker",
+        "closePanel": "Chiudi il pannello"
+    },
+    "agentPanel": {
+        "threads": "Thread",
+        "coworkerCard": "Scheda del coworker"
+    },
+    "agentAccessRow": {
+        "label": "Accesso",
+        "manage": "Gestisci l'accesso"
+    },
+    "agentCombobox": {
+        "unassigned": "Non assegnato",
+        "selectMany": "Seleziona coworker",
+        "selectOne": "Seleziona un coworker",
+        "search": "Cerca coworker…",
+        "empty": "Nessun coworker trovato"
+    },
+    "timezoneCombobox": {
+        "placeholder": "Seleziona il fuso orario",
+        "search": "Cerca il fuso orario…",
+        "empty": "Nessun fuso orario trovato"
+    },
+    "agentFileNavigation": {
+        "notFound": "File non trovato"
+    },
+    "agentSetupFields": {
+        "yes": "Sì",
+        "no": "No",
+        "resetToDefault": "Ripristina il template predefinito",
+        "useDefault": "Usa il template predefinito",
+        "needsSetup": {
+            "label": "Questo coworker va configurato dopo l'installazione?",
+            "helper": "Rispondi una volta. Chi installa questo coworker vede il risultato, quindi un coworker senza risposta non può essere pubblicato."
+        },
+        "instructions": {
+            "label": "Istruzioni di installazione",
+            "helper": "Scritte per il coworker, non per l'utente: le legge e guida la persona passo passo in chat.",
+            "dialogTitle": "Modifica le istruzioni di installazione"
+        },
+        "resetConfirm": {
+            "title": "Ripristinare il template predefinito?",
+            "description": "Quanto scritto qui viene sostituito dalle istruzioni predefinite. Non si può annullare.",
+            "confirm": "Ripristina"
+        }
+    },
+    "agentPanelData": {
+        "unreachable": "Impossibile raggiungere l'engine di questo coworker.",
+        "emptyTitle": "Ancora nessuna tabella",
+        "emptyDescription": "Il tuo coworker ha un proprio database privato. Quando deve conservare dati strutturati (contatti, risultati, liste di monitoraggio), crea qui delle tabelle che puoi consultare quando vuoi.",
+        "dialogTitle": "Database del coworker",
+        "dialogDescription": "Il database privato di questo coworker, a grandezza naturale."
+    },
+    "agentSheetChat": {
+        "anotherCoworker": "un altro coworker",
+        "replyPlaceholder": "Rispondi in {title}...",
+        "startedBy": "Questa sessione è stata avviata da <b>{name}</b>"
+    },
+    "agentPanelChat": {
+        "notSetUp": "Questo coworker non è ancora stato configurato",
+        "setUp": "Configuralo"
+    },
+    "agentPanelSettings": {
+        "unreachable": "Impossibile raggiungere l'engine di questo coworker.",
+        "saveFailed": "Salvataggio non riuscito",
+        "name": "Nome",
+        "inactive": "Questo coworker è inattivo, quindi la sua configurazione non si può caricare né modificare.",
+        "active": {
+            "onLabel": "Acceso",
+            "offLabel": "Spento",
+            "onHelper": "Risponde, esegue le sue routine e reagisce ai suoi trigger.",
+            "offHelper": "Non gira e non costa nulla. Tutto viene conservato.",
+            "noFreeSlot": "Nessuno slot coworker libero nel tuo piano: spegni un altro coworker o passa a un piano superiore.",
+            "switchedOn": "{name} è acceso",
+            "switchedOff": "{name} è spento",
+            "switchOnFailed": "Impossibile accendere questo coworker",
+            "switchOffFailed": "Impossibile spegnere questo coworker"
+        },
+        "soul": {
+            "label": "Soul (prompt di sistema)",
+            "dialogTitle": "Modifica il prompt di sistema",
+            "placeholder": "Sei..."
+        },
+        "verbosity": {
+            "label": "Verbosità",
+            "helper": "Quanto sono lunghe le sue risposte, non quanto lavoro fa.",
+            "minimal": "Minima",
+            "concise": "Concisa",
+            "normal": "Normale",
+            "detailed": "Dettagliata"
+        },
+        "notifications": {
+            "label": "Notifiche",
+            "choose": "Scegli cosa ti raggiunge"
+        },
+        "delete": "Elimina coworker",
+        "saved": "Salvato",
+        "save": "Salva le modifiche"
+    },
+    "coworkerLook": {
+        "color": "Colore",
+        "material": "Materiale",
+        "eyes": "Occhi",
+        "mouth": "Bocca",
+        "face": "Faccia",
+        "sticker": "Sticker",
+        "shuffle": "Casuale",
+        "reset": "Predefinito",
+        "customColor": "Colore personalizzato",
+        "materialOptions": {
+            "classic": "Classico",
+            "fluffy": "Soffice",
+            "plush": "Peluche",
+            "felt": "Feltro",
+            "knit": "Maglia",
+            "clay": "Argilla",
+            "rubber": "Gomma",
+            "glass": "Vetro",
+            "chrome": "Cromo"
+        },
+        "colors": {
+            "sky": "Cielo",
+            "blue": "Blu",
+            "indigo": "Indaco",
+            "violet": "Viola",
+            "purple": "Porpora",
+            "pink": "Rosa",
+            "rose": "Rosa antico",
+            "orange": "Arancione",
+            "brown": "Marrone",
+            "lime": "Lime",
+            "green": "Verde",
+            "teal": "Verde acqua",
+            "graphite": "Grafite"
+        },
+        "eyesOptions": {
+            "pill": "Occhi a pillola",
+            "round": "Occhi tondi",
+            "happy": "Occhi felici",
+            "googly": "Occhi a pupilla mobile",
+            "visor": "Visiera",
+            "sleepy": "Occhi assonnati",
+            "wink": "Occhiolino",
+            "pixel": "Occhi pixel",
+            "star": "Occhi a stella",
+            "heart": "Occhi a cuore",
+            "dot": "Occhi a punto",
+            "brows": "Occhi con sopracciglia",
+            "cyclops": "Un occhio",
+            "shades": "Occhiali da sole",
+            "glasses": "Occhiali",
+            "sparkle": "Occhi scintillanti",
+            "line": "Occhi chiusi"
+        },
+        "mouthOptions": {
+            "none": "Senza bocca",
+            "smile": "Sorriso",
+            "open": "Bocca aperta",
+            "cat": "Bocca da gatto",
+            "flat": "Bocca dritta"
+        },
+        "tooClose": {
+            "working": "Vicino al colore di un coworker al lavoro. Rimbalzerà e brillerà comunque mentre lavora.",
+            "error": "Vicino al colore di un coworker in errore: sarà più difficile accorgersene quando succede.",
+            "waiting": "Vicino al colore di un coworker che ti aspetta: sarà più difficile accorgersene quando aspetta."
+        },
+        "stickerPicker": {
+            "search": "Cerca sticker",
+            "searchIcons": "Cerca tra {count, number} icone",
+            "searchEmoji": "Cerca tra {count, number} emoji",
+            "picturePlaceholder": "La tua immagine",
+            "sources": {
+                "icons": "Icone",
+                "emoji": "Emoji",
+                "picture": "Immagine"
+            },
+            "popularIcons": "Icone popolari",
+            "allIcons": "Tutte le icone · {count, number}",
+            "icons": "Icone",
+            "emoji": "Emoji",
+            "typedEmoji": "La tua emoji",
+            "categories": {
+                "people": "Faccine e persone",
+                "nature": "Animali e natura",
+                "food": "Cibo e bevande",
+                "activities": "Attività",
+                "travel": "Viaggi e luoghi",
+                "objects": "Oggetti e lavoro",
+                "symbols": "Simboli",
+                "flags": "Bandiere"
+            },
+            "yourPicture": "La tua immagine",
+            "nothing": "Nessun risultato per «{query}»",
+            "dropTitle": "Trascina un'immagine o sfoglia",
+            "replaceTitle": "Sostituisci l'immagine",
+            "dropHint": "Un PNG con sfondo trasparente si stampa meglio. Ridotto a {size}×{size}.",
+            "dropOverlay": "Rilascia l'immagine",
+            "counts": "{icons, number} icone · {emoji, number} emoji",
+            "remove": "Rimuovi",
+            "errors": {
+                "unreadable": "Questo file non si può leggere come immagine.",
+                "tooLarge": "Immagine troppo dettagliata da stampare. Provane una più semplice."
+            }
+        }
+    },
+    "coworkerImage": {
+        "initials": "Iniziali",
+        "upload": "Carica",
+        "replaceUpload": "Sostituisci",
+        "uploaded": "La tua immagine"
+    },
+    "agentPanelLogs": {
+        "routeOtherwise": "Tutto il resto",
+        "routeWhy": "Smart routing, sicuro al {confidence}%, su {boundary}",
+        "routeBoundary": {
+            "first-message": "il primo messaggio",
+            "compaction": "il primo messaggio dopo un riassunto",
+            "idle": "il primo messaggio dopo una pausa"
+        },
+        "routeUnsure": "Smart routing senza corrispondenza chiara: modello di riserva",
+        "routeUnavailable": "Smart routing non ha risposto: modello di riserva",
+        "empty": {
+            "title": "Nessuna esecuzione",
+            "description": "Ogni esecuzione del tuo coworker viene registrata qui, così puoi vedere passo per passo cosa ha fatto e perché."
+        },
+        "tokens": "{total} token",
+        "cacheWrite": "{total} scritti in cache",
+        "stepCount": "{count, plural, one {# passo} other {# passi}}",
+        "step": "Passo {number}",
+        "noSteps": "Nessun passo registrato.",
+        "input": "Input",
+        "output": "Output"
+    },
+    "agentRunHistory": {
+        "tokens": "{total} token",
+        "stepCount": "{count, plural, one {# passo} other {# passi}}"
+    },
+    "agentPanelMemories": {
+        "dormant": "dormiente",
+        "delete": {
+            "label": "Elimina ricordo",
+            "confirmTitle": "Eliminare questo ricordo?",
+            "confirmDescription": "Il coworker lo dimentica per sempre. Non si può annullare."
+        },
+        "recallPlaceholder": "Richiama ricordi...",
+        "new": "Nuovo",
+        "clearAll": "Cancella tutti i ricordi",
+        "searching": "Ricerca…",
+        "recalled": "{count, plural, one {# ricordo per \"{query}\"} other {# ricordi per \"{query}\"}}",
+        "form": {
+            "contentPlaceholder": "L'utente preferisce risposte concise.",
+            "kindPlaceholder": "tipo (es. preferenza)",
+            "tagsPlaceholder": "tag, separati, da virgole",
+            "save": "Salva ricordo",
+            "tooLong": "{count, number} / {max, number} caratteri. Dividi questo testo in più ricordi."
+        },
+        "empty": {
+            "noMatches": "Nessun risultato",
+            "title": "Ancora nessun ricordo",
+            "description": "Il tuo coworker salva qui fatti a lungo termine su di te e sul suo lavoro, così mantiene il contesto tra le conversazioni.",
+            "add": "Aggiungi ricordo"
+        }
+    },
+    "agentPanelMonitoring": {
+        "charts": {
+            "kpiRuns": "Esecuzioni",
+            "kpiCost": "Costo totale",
+            "kpiTokens": "Token totali",
+            "kpiErrorRate": "Tasso di errore",
+            "runsOverTime": "Esecuzioni nel tempo",
+            "costOverTime": "Costo nel tempo",
+            "avgDuration": "Durata media",
+            "runsByModel": "Esecuzioni per modello",
+            "topTools": "Chiamate più frequenti",
+            "toolErrors": "Errori degli strumenti"
+        },
+        "tokenUsage": {
+            "title": "Utilizzo dei token",
+            "subtitle": "Token al giorno"
+        },
+        "ranges": {
+            "24h": {
+                "short": "24h",
+                "label": "Ultime 24 ore"
+            },
+            "7d": {
+                "short": "7g",
+                "label": "Ultimi 7 giorni"
+            },
+            "30d": {
+                "short": "30g",
+                "label": "Ultimi 30 giorni"
+            },
+            "90d": {
+                "short": "90g",
+                "label": "Ultimi 90 giorni"
+            }
+        },
+        "empty": {
+            "title": "Ancora nessuna attività",
+            "description": "Utilizzo, costi e analisi delle esecuzioni di questo coworker compariranno qui quando inizia a lavorare."
+        },
+        "expand": "Espandi {title}"
+    },
+    "agentPanelFiles": {
+        "publishFailed": "Impossibile pubblicare {name}",
+        "dropToUpload": "Rilascia file o cartelle da caricare",
+        "hideHidden": "Nascondi i file nascosti",
+        "showHidden": "Mostra i file nascosti",
+        "emptyDescription": "È il workspace del tuo coworker. I file che scarica, crea o modifica durante le esecuzioni sono salvati qui."
+    },
+    "shareCta": {
+        "placeLabel": "Posiziona il coworker",
+        "placeCaption": "Mettilo sulla tua board, pronto a partire.",
+        "trialAdd": "Inizia la prova gratuita e aggiungilo",
+        "planAdd": "Abbonati a {price}/mese e aggiungilo",
+        "add": "Aggiungi alla mia board"
+    },
+    "schedule": {
+        "onceOn": "Una volta, {date}",
+        "everyMinutes": "Ogni {count} minuti",
+        "everyDay": "Ogni giorno alle {time}",
+        "weekdays": "Nei giorni feriali alle {time}",
+        "everyWeekday": "Ogni {day} alle {time}",
+        "monthly": "Ogni mese il giorno {day} alle {time}",
+        "everyWeeksWeekday": "{count, plural, =2 {Ogni due settimane, {day} alle {time}} one {Ogni settimana, {day} alle {time}} other {Ogni # sett., {day} alle {time}}}",
+        "everyWeeks": "{count, plural, =2 {Ogni due settimane} one {Ogni settimana} other {Ogni # settimane}}: {schedule}"
+    },
+    "mcpJsonPaste": {
+        "link": "Incolla una configurazione JSON",
+        "linkVault": "o incolla un JSON",
+        "linkAgain": "Incolla un altro JSON",
+        "boxLabel": "Configurazione JSON del server MCP",
+        "placeholder": "Incolla il JSON dal README del server\n{example}",
+        "close": "Chiudi",
+        "unnamed": "senza nome",
+        "keysStored": "{count, plural, one {# valore sarà salvato come chiave, non nella configurazione} other {# valori saranno salvati come chiavi, non nella configurazione}}",
+        "errors": {
+            "invalidJson": "JSON non valido: {detail}",
+            "notAnObject": "Incolla un oggetto JSON: {example}",
+            "containerNotObject": "\"mcpServers\" deve essere un oggetto di server",
+            "noServer": "Nessun server trovato: atteso \"mcpServers\", un server con nome o un server con \"command\" o \"url\"",
+            "emptyContainer": "\"mcpServers\" è vuoto",
+            "serverNotObject": "{scope, select, named {\"{server}\" deve essere un oggetto} other {Un server deve essere un oggetto}}",
+            "invalidName": "\"{server}\": un nome accetta solo lettere, cifre, - e _",
+            "unknownField": "{scope, select, named {\"{server}\": campo sconosciuto {fields}} other {Campo sconosciuto {fields}}}",
+            "notText": "{scope, select, named {\"{server}\": {field} deve essere testo} other {{field} deve essere testo}}",
+            "commandAndUrl": "{scope, select, named {\"{server}\" ha sia un command sia un url} other {Il server ha sia un command sia un url}}",
+            "argsNotList": "{scope, select, named {\"{server}\": args deve essere un elenco di testi} other {args deve essere un elenco di testi}}",
+            "unknownTransport": "{scope, select, named {\"{server}\": trasporto sconosciuto \"{transport}\"} other {Trasporto sconosciuto \"{transport}\"}}",
+            "needsCommand": "{scope, select, named {\"{server}\": un server stdio richiede un command} other {Un server stdio richiede un command}}",
+            "needsUrl": "{scope, select, named {\"{server}\": un server {transport} richiede un url} other {Un server {transport} richiede un url}}",
+            "notMap": "{scope, select, named {\"{server}\": {field} deve essere un oggetto di valori testuali} other {{field} deve essere un oggetto di valori testuali}}",
+            "unresolvedRef": "{scope, select, named {\"{server}\": {field} usa {ref}, metti al suo posto il valore reale} other {{field} usa {ref}, metti al suo posto il valore reale}}",
+            "multiline": "{scope, select, named {\"{server}\": {field} deve stare su una sola riga} other {{field} deve stare su una sola riga}}"
+        }
+    },
+    "memberInstructions": {
+        "label": "Le tue istruzioni",
+        "helper": "Come il Chief of Staff deve rivolgersi a te e lavorare con te. Solo tu le vedi e le segue in ogni tua conversazione. Fino a {max, number} caratteri.",
+        "dialogTitle": "Le tue istruzioni per il Chief of Staff",
+        "placeholder": "Non chiamarmi mai per nome. Risposte brevi."
+    },
+    "coworkerBackups": {
+        "workspaceChain": "Catena del workspace",
+        "ownChain": "Catena propria",
+        "editWorkspace": "Modifica la catena del workspace",
+        "path": {
+            "title": "Quando {model} si esaurisce",
+            "main": "Modello principale",
+            "via": "tramite {source}",
+            "notReady": "{source} non è pronto, saltato",
+            "noBackup": "Nessun backup: l'esecuzione aspetta che il limite si azzeri",
+            "credit": "Credito {brand}",
+            "creditNote": "Ultima risorsa, impostata per il workspace",
+            "customize": "Personalizza",
+            "reset": "Usa la catena del workspace",
+            "add": "Aggiungi backup",
+            "full": "Fino a {max} backup",
+            "noneLeft": "Nessun altro modello è pronto. Aggiungi prima un piano o una chiave API.",
+            "moveUp": "Sposta {model} su",
+            "moveDown": "Sposta {model} giù",
+            "remove": "Rimuovi {model}"
+        }
+    }
+}

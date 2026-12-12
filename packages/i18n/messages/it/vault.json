@@ -1,0 +1,191 @@
+{
+    "title": "Vault",
+    "description": "Accedi a un'app una volta, poi scegli i coworker che la usano.",
+    "search": "Cerca nel Vault",
+    "noMatch": "Nessun risultato",
+    "groups": {
+        "apps": "App"
+    },
+    "add": "Aggiungi",
+    "emptyTitle": "Accedi una volta, condividi con i tuoi coworker",
+    "otherApp": "Altra app",
+    "row": {
+        "everyone": "Tutti i coworker",
+        "everyoneShort": "Tutti",
+        "unused": "Nessun coworker ancora",
+        "usedBy": "{names}",
+        "usedByMore": "{names} e {count, plural, one {un altro} other {altri #}}"
+    },
+    "status": {
+        "connected": "Connesso",
+        "needsAuth": "Disconnesso",
+        "signInRequired": "Accesso richiesto",
+        "needsConfig": "Non configurato"
+    },
+    "health": {
+        "title": "Connessione",
+        "test": "Testa la connessione",
+        "testAgain": "Testa di nuovo",
+        "testing": "Test in corso…",
+        "stage": {
+            "saved": "Salvato",
+            "authorized": "Autorizzato",
+            "connected": "Connesso",
+            "operational": "Operativo"
+        },
+        "running": {
+            "authorized": "Controllo della chiave…",
+            "connected": "Contatto il server…",
+            "operational": "Elenco gli strumenti…"
+        },
+        "badge": {
+            "operational": "Operativo",
+            "connected": "Connesso",
+            "noTools": "Nessuno strumento",
+            "notTested": "Non testato",
+            "noAnswer": "Nessuna risposta",
+            "failing": "In errore"
+        },
+        "key": "Chiave",
+        "tools": "{count, plural, one {# strumento} other {# strumenti}}",
+        "coworkers": "{count, plural, =0 {nessun coworker} one {# coworker} other {# coworker}}",
+        "block": {
+            "notSetUp": "Non ancora configurato.",
+            "signedOut": "Disconnesso {when}. I suoi coworker non possono usarlo finché qualcuno non accede di nuovo.",
+            "neverTested": "Mai testato. Esegui un test per vedere se i suoi coworker possono usarlo.",
+            "noTools": "Il suo server risponde ma non elenca alcuno strumento: i coworker non hanno nulla da chiamare.",
+            "noCoworker": "Funziona, ma nessun coworker lo usa ancora."
+        },
+        "rawError": "Risposta del server",
+        "testedAgo": "Testato {when}",
+        "passedAgo": "Superato {when}",
+        "signIn": {
+            "rejected": {
+                "title": "{name} ha rifiutato l'accesso.",
+                "detail": "Ricollegalo per accedere di nuovo."
+            },
+            "forbidden": {
+                "detail": "Questo accesso non può leggere il tuo account {name}."
+            },
+            "outage": {
+                "detail": "Accesso mantenuto. Riprova tra un minuto."
+            }
+        }
+    },
+    "detail": {
+        "signedOut": "Disconnesso: i suoi coworker non possono usare {name} finché qualcuno non accede di nuovo.",
+        "signInRequired": "Accedi a {name} così i suoi coworker possono usarlo.",
+        "moreScopes": "Un coworker ha bisogno di {count, plural, one {un permesso} other {# permessi}} che {name} non ha concesso. Collega di nuovo per {count, plural, one {consentirlo} other {consentirli}}.",
+        "notSetUp": "{name} non è ancora configurato.",
+        "reconnect": "Ricollega",
+        "changeCredentials": "Cambia credenziali",
+        "everyone": "Tutti i coworker",
+        "everyoneHint": "Anche i coworker aggiunti in seguito lo ricevono.",
+        "coworkers": "Coworker",
+        "noCoworkers": "Nessun coworker in questo workspace.",
+        "hiddenCoworkers": "{count, plural, one {# coworker} other {# coworker}} in Boxes che non puoi vedere",
+        "variables": "Variabili",
+        "rename": "Rinomina account",
+        "accountName": "Nome dell'account",
+        "namePlaceholder": "Dai un nome a questo account",
+        "renameSecret": "Rinomina segreto",
+        "secretName": "Nome del segreto",
+        "boxHolders": "{count, plural, =0 {Nessun coworker di questo Box lo ha} other {{count} su {total} lo hanno}}",
+        "wholeBox": "Tutti i coworker di {box}"
+    },
+    "delete": {
+        "button": "Elimina",
+        "title": "Eliminare {name}?",
+        "loses": "Questi coworker lo perdono: {names}.",
+        "nobody": "Nessun coworker lo usa.",
+        "confirm": "Elimina",
+        "deleted": "{name} eliminato"
+    },
+    "reasons": {
+        "adminOnly": "Solo un admin può farlo",
+        "manageBox": "Non gestisci il Box di questo coworker",
+        "manageAny": "Gestisci un Box per aggiungere al Vault",
+        "paidAppEveryone": "Un'app a pagamento si collega coworker per coworker",
+        "updateBox": "La macchina del tuo workspace potrà rinominare gli account dopo il prossimo aggiornamento"
+    },
+    "addPage": {
+        "title": "Aggiungi al Vault",
+        "search": "Cerca app",
+        "mcp": "Server MCP",
+        "secret": "Segreto"
+    },
+    "errors": {
+        "changeFailed": "Impossibile salvare la modifica"
+    },
+    "addSecret": {
+        "name": "Nome",
+        "namePlaceholder": "Chiave live Stripe",
+        "variable": "Variabile",
+        "variableHint": "I coworker lo leggono con questo nome.",
+        "variableInvalid": "Lettere, cifre e trattini bassi, senza iniziare con una cifra",
+        "value": "Valore",
+        "valueHint": "Non viene mai più mostrato.",
+        "add": "Aggiungi segreto"
+    },
+    "addMcp": {
+        "name": "Nome",
+        "namePlaceholder": "Documenti aziendali",
+        "target": "Indirizzo o comando",
+        "targetHint": "Un indirizzo https, o il comando che la macchina avvia.",
+        "header": "Header",
+        "headerValue": "Valore",
+        "variable": "Variabile",
+        "add": "Aggiungi server",
+        "addServers": "Aggiungi {count} server",
+        "incomplete": "Dai a ogni server un nome e un indirizzo o un comando",
+        "partlyAdded": "{count, plural, one {# server aggiunto, il successivo non è riuscito: {reason}} other {# server aggiunti, il successivo non è riuscito: {reason}}}",
+        "addHeader": "Aggiungi un header",
+        "auth": {
+            "key": "Chiave API",
+            "keyPlaceholder": "Incolla la chiave",
+            "keyHint": "Inviata a ogni chiamata. Nessun accesso dal browser.",
+            "emptyKeyHint": "Lascia vuoto per accedere dal browser se il server lo chiede.",
+            "places": {
+                "bearer": "Authorization: Bearer",
+                "query": "Nell'indirizzo",
+                "bearerShort": "Bearer",
+                "queryShort": "Nell'URL"
+            },
+            "param": "Nome del parametro",
+            "useHeaders": "Usa invece header personalizzati",
+            "useKey": "Usa invece una chiave API"
+        }
+    },
+    "editMcp": {
+        "title": "Server",
+        "edit": "Modifica",
+        "save": "Salva",
+        "cancel": "Annulla",
+        "unchanged": "Invariato",
+        "incomplete": "Dai al server un nome e un indirizzo o un comando"
+    },
+    "paid": {
+        "managedInApp": "Il suo slot e la fatturazione si trovano nella finestra {provider} del menu App.",
+        "paused": "In pausa",
+        "connecting": "Connessione",
+        "disconnectDescription": "I suoi coworker perdono subito i loro strumenti {provider}. Il suo slot resta nel tuo piano, pronto per un altro account.",
+        "disconnected": "{name} disconnesso"
+    },
+    "list": {
+        "accounts": "{count, plural, one {# account} other {# account}}",
+        "others": "Server e chiavi",
+        "unnamed": "Account senza nome",
+        "attention": "Serve una mano"
+    },
+    "naming": {
+        "title": "Dai un nome a questo account",
+        "label": "Nome dell'account",
+        "hint": "Tu e i tuoi coworker vedete questo nome ovunque compaia {app}, quindi sceglilo in modo che si distingua.",
+        "work": "Lavoro",
+        "personal": "Personale",
+        "others": "I tuoi altri account {app}",
+        "required": "Dai un nome a questo account.",
+        "taken": "Un altro account {app} ha già questo nome.",
+        "save": "Salva"
+    }
+}

@@ -1,0 +1,97 @@
+{
+    "generic": "Qualcosa è andato storto. Prova a inviare di nuovo il messaggio.",
+    "modelAtCapacity": {
+        "title": "Modello saturo",
+        "message": "Questo modello non ha posto al momento. Riprova tra poco o scegli un altro modello."
+    },
+    "providerRefusal": {
+        "message": "Il provider del modello ha rifiutato questa richiesta: «{reason}» Reinviarla darà la stessa risposta, quindi passa a un altro modello per continuare."
+    },
+    "opencodePrivacy": {
+        "title": "Bloccato dalle tue impostazioni di OpenCode",
+        "region": "Il tuo account OpenCode consente solo modelli ospitati in Europa e negli Stati Uniti. Seleziona Global in Privacy nella console di OpenCode, oppure scegli un altro modello.",
+        "training": "Il tuo account OpenCode rifiuta i modelli che si addestrano su ciò che ricevono. Consentili in Privacy nella console di OpenCode, oppure scegli un altro modello."
+    },
+    "anthropicKeyNotScoped": {
+        "title": "Chiave Anthropic non legata a un workspace",
+        "message": "Questa chiave funziona su tutti i workspace della sua organizzazione Anthropic. Crea una chiave dentro un solo workspace nella Anthropic Console, poi ricollega."
+    },
+    "titles": {
+        "budget": "Crediti {brand} esauriti",
+        "unauthorized": "Connessione disconnessa",
+        "overloaded": "Provider sovraccarico",
+        "context_window": "Conversazione troppo lunga",
+        "provider_error": "Il modello non ha potuto rispondere",
+        "thinking_replay": "L'esecuzione non ha potuto continuare",
+        "interrupted": "Esecuzione interrotta",
+        "run_in_flight": "Questa conversazione è ancora occupata",
+        "session_gone": "Conversazione non disponibile",
+        "session_archived": "Thread archiviato",
+        "machine_memory": "Memoria della macchina esaurita",
+        "machine_disk": "Disco della macchina pieno",
+        "machine_busy": "Macchina troppo occupata",
+        "machine_starting": "Macchina in avvio",
+        "tool_loop": "Coworker bloccato in un ciclo"
+    },
+    "messages": {
+        "budget": "Crediti {brand} esauriti per questo periodo. Aggiungi crediti o aspetta il reset mensile.",
+        "unauthorized": "Questa connessione deve essere riautenticata prima che il coworker possa lavorare.",
+        "overloaded": "Il provider è sovraccarico al momento. Riprova tra poco.",
+        "context_window": "Questa conversazione non entra più nel modello e reinviarla darà lo stesso problema. Passa a un modello con una finestra di contesto più ampia, oppure avvia una nuova conversazione.",
+        "provider_error": "Il provider del modello ha rifiutato questa richiesta e reinviarla darà la stessa risposta. Passa a un altro modello per continuare.",
+        "thinking_replay": "L'engine ha riproposto questo turno in un modo che il provider del modello rifiuta. È un bug dell'engine, non del modello: cambiare modello non aiuta. Riprova e aggiorna l'engine se succede ancora.",
+        "interrupted": "L'esecuzione è stata interrotta prima di finire.",
+        "session_gone": "Questo coworker non riesce più a raggiungere questa conversazione, quindi il messaggio non è stato inviato. Avvia una nuova conversazione per continuare.",
+        "session_archived": "Questo thread è archiviato, quindi il messaggio non è stato inviato. Ripristinalo per continuare qui.",
+        "machine_memory": "La memoria della tua macchina si è riempita e un comando è stato fermato. Chiudi i browser che i coworker non usano più, dai loro passaggi più piccoli, o passa a una macchina più grande.",
+        "machine_disk": "Il disco della tua macchina è pieno, quindi non si può salvare altro. Elimina i file che i coworker non usano più, o aggiungi spazio.",
+        "machine_busy": "La tua macchina era troppo occupata per rispondere in tempo: gira troppa roba insieme. Riprova tra poco, o passa a una macchina più grande.",
+        "machine_starting": "La tua macchina si sta riavviando e non è ancora pronta. Riprova tra poco.",
+        "tool_loop": "Il coworker continuava a fare la stessa chiamata ricevendo la stessa risposta, quindi l'esecuzione è stata fermata. Passa a un modello più potente o riformula la richiesta."
+    },
+    "limits": {
+        "titles": {
+            "usageLimit": "Limite di utilizzo raggiunto",
+            "modelUnavailable": "{model} non disponibile",
+            "anyModelUnavailable": "Modello non disponibile",
+            "modelNotInPlan": "{model} non è nel tuo piano {plan}",
+            "anyModelNotInPlan": "Modello non incluso nel tuo piano {plan}",
+            "credits": "Crediti di utilizzo {plan} esauriti",
+            "spend": "Limite di spesa {plan} raggiunto",
+            "window": "Limite {window, select, weekly {settimanale} other {mensile}} di {plan} raggiunto",
+            "model": "Limite {model} di {plan} raggiunto",
+            "claudeSession": "Limite di sessione {plan} raggiunto",
+            "usage": "Limite di utilizzo {plan} raggiunto",
+            "opencodeCredits": "Crediti OpenCode esauriti",
+            "opencodeNoGo": "Nessun abbonamento OpenCode Go",
+            "opencodeWindow": "Limite {window, select, weekly {settimanale} other {mensile}} di OpenCode Go raggiunto",
+            "opencode": "Limite di OpenCode Go raggiunto",
+            "openaiCredits": "Crediti API OpenAI esauriti",
+            "anthropicCredits": "Crediti API Anthropic esauriti",
+            "grokNoSubscription": "Nessun abbonamento Grok"
+        },
+        "messages": {
+            "openaiCredits": "Il tuo account API OpenAI non ha più crediti. Aggiungi crediti su platform.openai.com, oppure passa questo coworker a un altro modello.",
+            "anthropicCredits": "Il tuo account API Anthropic non ha più crediti. Aggiungi crediti nella Anthropic Console in Billing, oppure passa questo coworker a un altro modello.",
+            "grokNoSubscription": "Questo account xAI non ha un abbonamento Grok che includa Grok Build. Abbonati su grok.com, oppure passa questo coworker a un altro provider.",
+            "chatgptCredits": "Il tuo workspace ChatGPT non ha più crediti. Aggiungi crediti in ChatGPT o chiedilo al suo proprietario, oppure passa questo coworker a un altro modello.",
+            "chatgptSpend": "Il tuo workspace ChatGPT ha raggiunto il tetto di spesa. Il suo proprietario può alzarlo; nel frattempo passa questo coworker a un altro modello.",
+            "opencodeCredits": "Nessun credito Console rimasto. Aggiungi crediti su opencode.ai, oppure scegli un modello Go per continuare.",
+            "opencodeNoGo": "Questa chiave OpenCode non ha un abbonamento Go attivo, quindi ogni modello Go viene rifiutato, anche quelli gratuiti. Abbonati a OpenCode Go, oppure scegli un modello Console o un altro provider.",
+            "opencodeWindowResets": "Il tuo piano OpenCode Go ha raggiunto il limite {window, select, weekly {settimanale} monthly {mensile} other {di 5 ore}}. Si azzera {resetsAt}; fino ad allora passa a un modello Console o a un altro provider.",
+            "opencodeWindow": "Il tuo piano OpenCode Go ha raggiunto il limite {window, select, weekly {settimanale} monthly {mensile} other {di 5 ore}}. Passa a un modello Console o a un altro provider finché non si azzera.",
+            "modelUnavailable": "Questa connessione non può eseguire {model}. Scegli un altro modello per continuare.",
+            "anyModelUnavailable": "Questa connessione non può eseguire questo modello. Scegli un altro modello per continuare.",
+            "modelNotInPlan": "Il tuo piano {plan} non include {model}. Scegli un altro modello per continuare.",
+            "anyModelNotInPlan": "Il tuo piano {plan} non include questo modello. Scegli un altro modello per continuare.",
+            "usageLimit": "Questo abbonamento ha raggiunto il limite di utilizzo. Passa a un altro modello o aspetta che il limite si azzeri.",
+            "credits": "Il tuo piano {plan} ha esaurito i crediti di utilizzo. Scegli un modello incluso nel tuo piano per continuare.",
+            "spend": "La tua organizzazione ha raggiunto il limite di spesa mensile {plan}. Un admin può alzarlo; nel frattempo passa questo coworker a un altro modello.",
+            "weeklyResets": "Il tuo piano {plan} ha raggiunto il limite settimanale. Si azzera {resetsAt}; fino ad allora passa questo coworker a un altro modello.",
+            "weekly": "Il tuo piano {plan} ha raggiunto il limite settimanale. Passa questo coworker a un altro modello fino al cambio di settimana.",
+            "model": "Il tuo piano {plan} ha raggiunto il limite {model}. Gli altri modelli {plan} funzionano ancora: passa a uno di quelli.",
+            "sessionResets": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica alle {resetsAt}; nel frattempo passa questo coworker a un altro modello.",
+            "session": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica da sola; nel frattempo passa questo coworker a un altro modello."
+        }
+    }
+}

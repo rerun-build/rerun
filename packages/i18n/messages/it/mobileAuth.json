@@ -1,0 +1,135 @@
+{
+    "start": {
+        "title": "Benvenuto in Rerun",
+        "continueWithApple": "Continua con Apple",
+        "continueWithGoogle": "Continua con Google",
+        "continueWithPhone": "Continua con il telefono",
+        "continueWithEmail": "Continua con l'email",
+        "continueWithPasskey": "Continua con una passkey",
+        "or": "Oppure",
+        "welcome": "Benvenuto in Rerun",
+        "ownServer": "Usa il tuo server",
+        "useCloud": "Usa Rerun Cloud"
+    },
+    "back": "Indietro",
+    "phone": {
+        "title": "Il tuo numero di telefono",
+        "unsupportedCountry": "Non possiamo ancora inviare codici a questo paese.",
+        "consent": "Continuando, accetti di essere contattato da Rerun su WhatsApp o via SMS.",
+        "sendByWhatsapp": "Invia su WhatsApp",
+        "sendBySms": "Invia via SMS",
+        "countryLabel": "Paese, {name}",
+        "numberLabel": "Numero di telefono"
+    },
+    "email": {
+        "title": "Continua con l'email",
+        "label": "Email",
+        "placeholder": "tu@azienda.com",
+        "send": "Invia codice"
+    },
+    "code": {
+        "title": "Inserisci il codice",
+        "sentByPhone": "Inviato su {channel} al numero {number}",
+        "sentByEmail": "Inviato a {email}",
+        "fieldLabel": "Codice di verifica",
+        "continue": "Continua",
+        "resendIn": "Reinvia il codice tra {seconds}s",
+        "resend": "Reinvia codice",
+        "switchChannel": "Invia invece su {channel}",
+        "differentNumber": "Usa un altro numero",
+        "differentEmail": "Usa un'altra email"
+    },
+    "country": {
+        "search": "Cerca",
+        "searchLabel": "Cerca paesi"
+    },
+    "errors": {
+        "generic": "Qualcosa è andato storto. Riprova.",
+        "offline": "Non siamo riusciti a raggiungere Rerun. Controlla la connessione e riprova.",
+        "session": "Non siamo riusciti ad aprire la tua sessione. Riprova.",
+        "apple": "Non siamo riusciti a farti accedere con Apple. Riprova.",
+        "google": "Non siamo riusciti a farti accedere con Google. Riprova.",
+        "phone": {
+            "taken": "Questo numero accede già a un altro account Rerun.",
+            "same_number": "Questo è già il numero del tuo account.",
+            "not_required": "Il tuo numero di telefono è già verificato.",
+            "too_soon": "Un codice è già in arrivo. Aspetta un momento prima di chiederne un altro.",
+            "too_many": "Troppi codici richiesti per questo numero. Riprova più tardi.",
+            "tooManyCodesWait": "Troppi codici richiesti per questo numero. Riprova tra {wait} o accedi in un altro modo.",
+            "too_many_tries": "Troppi tentativi per questo numero. Aspetta qualche minuto o torna indietro e accedi in un altro modo.",
+            "tooManyTriesWait": "Troppi tentativi per questo numero. Aspetta fino a {wait} o torna indietro e accedi in un altro modo.",
+            "invalid_number": "Inserisci un numero di cellulare valido.",
+            "unsupported_country": "Non possiamo ancora inviare codici a questo paese. Usa l'email o Google.",
+            "undeliverable": "Non siamo riusciti a consegnare un codice a questo numero. Prova l'altro canale o usa l'email o Google.",
+            "blocked": "Non possiamo inviare un codice a questo numero. Usa l'email o Google.",
+            "rate_limited": "Troppi tentativi con questo numero. Riprova più tardi.",
+            "wrong_code": "Questo codice è sbagliato o è scaduto.",
+            "expired": "Questo codice è scaduto. Chiedine uno nuovo.",
+            "unavailable": "Non siamo riusciti a raggiungere il tuo telefono. Riprova o usa l'altro canale.",
+            "busy": "L'accesso con il telefono è sovraccarico al momento. Usa l'email o Google.",
+            "captcha_failed": "Non siamo riusciti a verificare che non sei un robot. Riprova.",
+            "signed_out": "Crea prima il tuo account."
+        },
+        "email": {
+            "invalid_email": "Inserisci un'email valida",
+            "captcha_failed": "Non siamo riusciti a verificare che non sei un robot. Riprova.",
+            "blocked_domain": "Questo dominio email non è accettato. Usa un altro indirizzo.",
+            "too_many": "Dalla tua rete sono stati creati troppi account. Riprova più tardi.",
+            "too_many_codes": "Dalla tua rete sono stati richiesti troppi codici. Riprova più tardi.",
+            "unavailable": "Non siamo riusciti a inviare il codice. Riprova.",
+            "rate_limited": "Troppi codici richiesti per questo indirizzo. Riprova più tardi.",
+            "wrong_code": "Questo codice è sbagliato o è scaduto."
+        },
+        "passkey": {
+            "refused": "Questa passkey non può farti accedere qui. Accedi in un altro modo, poi controlla le tue passkey sul web.",
+            "too_many": "Troppi tentativi. Aspetta qualche minuto, poi riprova."
+        }
+    },
+    "consent": {
+        "title": "I tuoi coworker funzionano con l'AI",
+        "body": "Per svolgere i tuoi compiti, {brand} invia i tuoi messaggi, foto, messaggi vocali, file e sito web a provider di AI: OpenAI, Anthropic e Google tramite OpenRouter, più qualsiasi provider che colleghi tu stesso.",
+        "noTraining": "I provider di {brand} non addestrano i modelli sui tuoi dati.",
+        "privacy": "Informativa sulla privacy",
+        "notNow": "Non ora",
+        "agree": "Accetta e continua"
+    },
+    "server": {
+        "title": "Il tuo server Rerun",
+        "address": "Indirizzo del server",
+        "connect": "Connetti",
+        "problems": {
+            "invalid": "Inserisci l'indirizzo del tuo server Rerun.",
+            "insecure": "Usa https:// fuori dalla tua rete locale.",
+            "unreachable": "Impossibile raggiungere questo server.",
+            "not-rerun": "Questo indirizzo non è un server Rerun.",
+            "outdated": "Aggiorna questo server Rerun per usarlo dall'app."
+        }
+    },
+    "secondStep": {
+        "code": {
+            "title": "Ancora un passaggio",
+            "subtitle": "Inserisci il codice a 6 cifre della tua app di autenticazione.",
+            "wrong": "Codice sbagliato. Prova quello che mostra ora la tua app.",
+            "verify": "Verifica"
+        },
+        "passkey": {
+            "title": "Conferma la tua identità",
+            "subtitle": "Usa la passkey di questo dispositivo: Face ID, Touch ID o la tua chiave di sicurezza.",
+            "use": "Usa la mia passkey",
+            "failed": "La passkey non ha risposto. Riprova o usa un altro metodo."
+        },
+        "backup": {
+            "title": "Usa un codice di backup",
+            "subtitle": "Ogni codice funziona una sola volta. Scrivi uno dei codici che hai salvato.",
+            "placeholder": "XXXX-XXXX",
+            "verify": "Verifica",
+            "wrong": "Questo codice non funziona. Controllalo o provane un altro.",
+            "tooMany": "Troppi tentativi. Aspetta qualche minuto, poi riprova.",
+            "back": "Torna agli altri metodi"
+        },
+        "useApp": "Usa la mia app di autenticazione",
+        "usePasskey": "Usa la mia passkey",
+        "useBackup": "Usa un codice di backup",
+        "otherAccount": "Accedi con un altro account"
+    }
+}

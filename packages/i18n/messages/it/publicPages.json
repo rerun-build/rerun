@@ -1,0 +1,58 @@
+{
+    "linkOff": {
+        "title": "Questo link non funziona più",
+        "subtitle": "Chi lo ha condiviso lo ha disattivato."
+    },
+    "unsubscribe": {
+        "title": "Preferenze email",
+        "subtitle": "Scegli quali email ti invia {brand}. Non serve accedere all'account.",
+        "subtitleRuns": "Scegli se i tuoi coworker possono scriverti via email. Non serve accedere all'account.",
+        "subtitleAlerts": "Smetti di ricevere le email degli avvisi che hai impostato. Continueranno a comparire nell'app. Non serve accedere all'account.",
+        "invalid": "Questo link per annullare l'iscrizione non è valido o è scaduto.",
+        "logIn": "Accedi per gestire le tue preferenze",
+        "stopAlerts": "Ferma email avvisi",
+        "alertsStopped": "Fatto. Ora i tuoi avvisi compaiono solo nell'app."
+    },
+    "publishedView": {
+        "protectedTitle": "Pagina protetta",
+        "protectedDescription": "Condivisa da {workspace}. Accedi o conferma la tua email per aprirla.",
+        "publishedBy": "Pubblicata da {agent} in {workspace}",
+        "publishedByUnknown": "Pubblicata da un coworker in {workspace}",
+        "untitled": "Pagina pubblicata"
+    },
+    "publishedAuth": {
+        "metaTitle": "Apri una pagina",
+        "noAccess": "Non hai accesso",
+        "signedInAs": "Accesso come {email}. Pagina riservata ai membri di {workspace}.",
+        "signedInAsOther": "Accesso con un altro account. Pagina riservata ai membri di {workspace}."
+    },
+    "gate": {
+        "open": "Apri",
+        "errors": {
+            "limited": "Troppi tentativi. Aspetta qualche minuto.",
+            "password": "Password errata",
+            "code": "Codice errato o scaduto",
+            "email": "Inserisci un'email valida"
+        },
+        "password": {
+            "subtitle": "{workspace} ha protetto questa pagina con una password",
+            "placeholder": "Password"
+        },
+        "code": {
+            "title": "Controlla la posta",
+            "subtitle": "Se {email} può aprire questa pagina, il codice è in arrivo",
+            "otherEmail": "Usa un'altra email"
+        },
+        "email": {
+            "subtitle": "Conferma la tua email per aprirla",
+            "submit": "Invia codice"
+        },
+        "members": {
+            "subtitle": "Per i membri di {workspace}",
+            "continue": "Continua con {brand}"
+        }
+    },
+    "publishedSite": {
+        "notFound": "Non trovata"
+    }
+}
