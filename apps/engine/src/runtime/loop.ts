@@ -30,7 +30,7 @@ import { logger } from '../lib/logger.js'
 import { newId } from '../lib/ids.js'
 import { heldCallMiddleware } from '../tools/held-wire.js'
 import { mcpWire } from '../tools/mcp-wire.js'
-import { toolWire } from '../tools/tool-search.js'
+import { heldToolsOf, toolWire } from '../tools/tool-search.js'
 import { starterOf } from './run-starter.js'
 import { runsReadOnly, type PartialResult, type RunTrigger, type SkillProposalNotice } from './context.js'
 import { workOomKills } from './resources/monitor.js'
@@ -437,7 +437,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                     await settle({ kind: 'cancelled' })
                     return
                 }
-                logger.info({ agent: agent.id, provider, cachedInputTokens: totalUsage.cachedInputTokens, costMicros: runCostMicros, toolsSent: Object.keys(sentTools).length, toolChars, anthropic: providerMetadata?.anthropic }, 'run usage')
+                logger.info({ agent: agent.id, provider, cachedInputTokens: totalUsage.cachedInputTokens, costMicros: runCostMicros, toolsSent: Object.keys(sentTools).length, heldTools: heldToolsOf(heldBackTools ?? []).length, toolChars, anthropic: providerMetadata?.anthropic }, 'run usage')
                 const threadId = providerMetadata?.['codex-app-server']?.threadId
                 if (typeof threadId === 'string') state.codexThreadId = threadId
                 // A CLI provider reports a spent subscription or a blown context as a plain finish,

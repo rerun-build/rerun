@@ -274,3 +274,50 @@ describe('a tool_search in the history of a Responses provider', () => {
         })
     }
 })
+
+// The box's journal is the only place a tool the model could not reach shows: a search, a name that
+// is no tool, arguments refused.
+describe('the journal of the tools held back', () => {
+    const recorder = () => {
+        const lines: { level: 'info' | 'warn'; fields: Record<string, unknown>; message: string }[] = []
+        const logger = { info: (fields: object, message: string) => void lines.push({ level: 'info', fields: fields as Record<string, unknown>, message }), warn: (fields: object, message: string) => void lines.push({ level: 'warn', fields: fields as Record<string, unknown>, message }) }
+        return { lines, log: { logger, agent: 'foreman' } as never }
+    }
+    const options = { toolCallId: 'c', messages: [] }
+
+    it('writes each search with what it found', async () => {
+        const { lines, log } = recorder()
+        await toolSearchTool(groups, log)[TOOL_SEARCH_TOOL].execute!({ query: 'trigger_create' }, options)
+        await toolSearchTool(groups, log)[TOOL_SEARCH_TOOL].execute!({ group: 'nothing' }, options)
+        expect(lines).toEqual([
+            { level: 'info', fields: { agent: 'foreman', query: 'trigger_create', group: undefined, found: ['trigger_create'], total: 1 }, message: 'held tool search' },
+            { level: 'info', fields: { agent: 'foreman', query: undefined, group: 'nothing', found: [], total: 0 }, message: 'held tool search' },
+        ])
+    })
+
+    it('writes a name the call tool could not run, with why', async () => {
+        const { lines, log } = recorder()
+        const callTool = toolCallTool(groups, name => name === 'fs_read', name => name === 'linear_list_issues', name => (name === 'shell_exec' ? 'shell' : null), log)[TOOL_CALL_TOOL]
+        for (const asked of ['fs_read', 'linear_list_issues', 'shell_exec', 'trigger_explode']) await callTool.execute!({ tool: asked }, options)
+        expect(lines.map(line => [line.level, line.message, line.fields.asked, line.fields.reason])).toEqual([
+            ['warn', 'held tool not found', 'fs_read', 'inList'],
+            ['warn', 'held tool not found', 'linear_list_issues', 'mcp'],
+            ['warn', 'held tool not found', 'shell_exec', 'switchedOff'],
+            ['warn', 'held tool not found', 'trigger_explode', 'none'],
+        ])
+    })
+
+    it('writes arguments a tool refused, on the engine loop and on the bridge of a CLI', async () => {
+        const { lines, log } = recorder()
+        const create = checkingItsArguments('trigger_create', tool({ description: 'Create a webhook trigger.', inputSchema: z.object({ slug: z.string() }), execute: async () => 'created' }), log)
+        await create.execute!({ name: 'stripe' } as never, options)
+        const bridged = bridgedToolCallTool(name => (name === 'trigger_create' ? tool({ description: 'Create.', inputSchema: z.object({ slug: z.string() }), execute: async () => 'created' }) : undefined), () => false, undefined, log)[TOOL_CALL_TOOL]
+        await expect(bridged.execute!({ tool: 'trigger_create', arguments: { name: 'stripe' } }, options)).rejects.toThrow('These arguments do not fit trigger_create')
+        await bridged.execute!({ tool: 'trigger_explode' }, options)
+        expect(lines.map(line => [line.message, line.fields.tool ?? line.fields.asked])).toEqual([
+            ['held tool arguments rejected', 'trigger_create'],
+            ['held tool arguments rejected', 'trigger_create'],
+            ['held tool not found', 'trigger_explode'],
+        ])
+    })
+})

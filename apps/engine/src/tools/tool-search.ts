@@ -5,6 +5,7 @@ import { repairNullToolInput } from '../runtime/tool-repair.js'
 import { canonicalBridgeName } from './builtin/hitl.js'
 import { heldCallTool, type HeldWire } from './held-wire.js'
 import { MCP_CALL_TOOL, MCP_SEARCH_TOOL } from './mcp-search.js'
+import type { Logger } from '../lib/logger.js'
 
 // The agent's own tools that few runs use are not sent to the model either: it is told which groups
 // it has and the names of their tools, reads the schema of the ones it needs in the result of a
@@ -23,6 +24,10 @@ export const MAX_SENT_TOOLS = 128
 export type HeldTool = { name: string; description: string; inputSchema: unknown }
 export type HeldGroup = { name: string; description: string; tools: HeldTool[] }
 
+// Where a run writes what its model did with the tools held back: a search, a name that is no tool,
+// arguments refused. Read in the box's journal, the only trace of a tool the model could not reach.
+export type HeldLog = { logger: Pick<Logger, 'info' | 'warn'>; agent: string }
+
 export function heldGroup(name: string, description: string, tools: ToolSet): HeldGroup {
     return { name, description, tools: Object.entries(tools).map(([toolName, t]) => ({ name: toolName, description: t.description ?? '', inputSchema: asSchema(t.inputSchema).jsonSchema })) }
 }
@@ -30,7 +35,7 @@ export function heldGroup(name: string, description: string, tools: ToolSet): He
 // A model that knows the name of a tool held back sometimes calls it before reading its schema. The
 // tool then checks its arguments itself, and a refusal carries the schema the model did not have:
 // its next call is the right one, where a bare validation error leaves it guessing field by field.
-export function checkingItsArguments(name: string, held: Tool): Tool {
+export function checkingItsArguments(name: string, held: Tool, log?: HeldLog): Tool {
     const execute = held.execute
     if (!execute) return held
     const schema = asSchema(held.inputSchema)
@@ -43,7 +48,10 @@ export function checkingItsArguments(name: string, held: Tool): Tool {
             // An optional field sent as null is the field left out, as for a tool of the list.
             const withoutNulls = checked.success ? null : repairNullToolInput(JSON.stringify(input ?? {}))
             if (withoutNulls !== null) checked = await validate(JSON.parse(withoutNulls))
-            if (!checked.success) return { error: `These arguments do not fit ${name}: ${checked.error.message} Nothing was run.`, inputSchema: schema.jsonSchema }
+            if (!checked.success) {
+                log?.logger.warn({ agent: log.agent, tool: name }, 'held tool arguments rejected')
+                return { error: `These arguments do not fit ${name}: ${checked.error.message} Nothing was run.`, inputSchema: schema.jsonSchema }
+            }
             return execute(checked.value as never, options)
         },
     } as Tool
@@ -72,7 +80,7 @@ export function toolsOnDemandNote(groups: HeldGroup[]): string {
     return `Some of your tools are not in your tool list, to keep it short. They work in this run exactly like the ones in the list, and an instruction that names one of them means it. To use one, call ${TOOL_SEARCH_TOOL} with its name, or several names at once, to get its input schema, then run it with ${TOOL_CALL_TOOL}. Never tell the user you cannot do what one of them does, and never use another tool in its place. A schema you already got in this conversation still holds: search again only for a tool whose schema is no longer in it.\n\n${lines.join('\n')}`
 }
 
-export function toolSearchTool(groups: HeldGroup[]): ToolSet {
+export function toolSearchTool(groups: HeldGroup[], log?: HeldLog): ToolSet {
     const all = heldToolsOf(groups)
     return {
         [TOOL_SEARCH_TOOL]: tool({
@@ -83,41 +91,57 @@ export function toolSearchTool(groups: HeldGroup[]): ToolSet {
                 limit: z.number().int().min(1).max(SEARCH_MAX_LIMIT).optional().describe(`How many tools to return at most, ${SEARCH_DEFAULT_LIMIT} by default.`),
             }),
             execute: async ({ query, group, limit }) => {
-                const scoped = group?.trim() ? groupNamed(groups, group) : undefined
-                if (group?.trim() && !scoped) return { tools: [], note: `No group is named "${group.trim()}". Your groups and their tools: ${groupsLine(groups)}.` }
-                if (!query?.trim() && !scoped) {
-                    return {
-                        groups: groups.map(listed => ({ group: listed.name, about: listed.description, tools: listed.tools.map(held => held.name) })),
-                        note: `Names only: call ${TOOL_SEARCH_TOOL} again with the names of the ones you need to get their input schema.`,
-                    }
-                }
-                // A group asked for alone, by its field or as the query, gives its tools.
-                const whole = query?.trim() ? (scoped ? undefined : groupNamed(groups, query)) : scoped
-                const ranked = whole ? { matches: whole.tools, total: whole.tools.length } : rankTools(scoped?.tools ?? all, query ?? '', SEARCH_MAX_LIMIT)
-                if (ranked.matches.length === 0) return { tools: [], note: `No tool matches these words. Your groups and their tools: ${groupsLine(scoped ? [scoped] : groups)}.` }
-                const shown = ranked.matches.slice(0, limit ?? SEARCH_DEFAULT_LIMIT)
-                // Named, so a tool the limit cut is not taken for one that does not exist.
-                const cut = ranked.matches.slice(shown.length).map(match => match.name)
-                return {
-                    tools: shown.map(match => ({ name: match.name, description: match.description, inputSchema: match.inputSchema })),
-                    total: ranked.total,
-                    ...(cut.length > 0 ? { note: `Also match, not shown: ${cut.join(', ')}. Call ${TOOL_SEARCH_TOOL} with their exact names to get them.` } : {}),
-                }
+                const answer = searchAnswer(groups, all, { query, group, limit })
+                log?.logger.info({ agent: log.agent, query: query?.trim() || undefined, group: group?.trim() || undefined, found: answer.tools?.map(found => found.name) ?? [], total: answer.total ?? 0 }, 'held tool search')
+                return answer
             },
         }),
     }
 }
 
+type SearchAnswer = { tools?: { name: string; description: string; inputSchema: unknown }[]; total?: number; groups?: unknown[]; note?: string }
+
+function searchAnswer(groups: HeldGroup[], all: HeldTool[], { query, group, limit }: { query?: string; group?: string; limit?: number }): SearchAnswer {
+        const scoped = group?.trim() ? groupNamed(groups, group) : undefined
+        if (group?.trim() && !scoped) return { tools: [], note: `No group is named "${group.trim()}". Your groups and their tools: ${groupsLine(groups)}.` }
+        if (!query?.trim() && !scoped) {
+            return {
+                groups: groups.map(listed => ({ group: listed.name, about: listed.description, tools: listed.tools.map(held => held.name) })),
+                note: `Names only: call ${TOOL_SEARCH_TOOL} again with the names of the ones you need to get their input schema.`,
+            }
+        }
+        // A group asked for alone, by its field or as the query, gives its tools.
+        const whole = query?.trim() ? (scoped ? undefined : groupNamed(groups, query)) : scoped
+        const ranked = whole ? { matches: whole.tools, total: whole.tools.length } : rankTools(scoped?.tools ?? all, query ?? '', SEARCH_MAX_LIMIT)
+        if (ranked.matches.length === 0) return { tools: [], note: `No tool matches these words. Your groups and their tools: ${groupsLine(scoped ? [scoped] : groups)}.` }
+        const shown = ranked.matches.slice(0, limit ?? SEARCH_DEFAULT_LIMIT)
+        // Named, so a tool the limit cut is not taken for one that does not exist.
+        const cut = ranked.matches.slice(shown.length).map(match => match.name)
+        return {
+            tools: shown.map(match => ({ name: match.name, description: match.description, inputSchema: match.inputSchema })),
+            total: ranked.total,
+            ...(cut.length > 0 ? { note: `Also match, not shown: ${cut.join(', ')}. Call ${TOOL_SEARCH_TOOL} with their exact names to get them.` } : {}),
+        }
+}
+
 // The family a person switched off that holds a tool, or null.
 export type SwitchedOffLookup = (name: string) => string | null
 
-function notFound(asked: string, inList: (name: string) => boolean, heldMcp: (name: string) => boolean = () => false, switchedOff: SwitchedOffLookup = () => null): string {
+type NotFoundReason = 'inList' | 'mcp' | 'switchedOff' | 'none'
+
+function notFoundAnswer(asked: string, inList: (name: string) => boolean, heldMcp: (name: string) => boolean, switchedOff: SwitchedOffLookup): { reason: NotFoundReason; text: string } {
     const name = asked.trim()
-    if (inList(name)) return `"${name}" is in your tool list: call it directly, not through ${TOOL_CALL_TOOL}. Nothing was run.`
-    if (heldMcp(name)) return `"${name}" is a tool of your MCP servers: run it with ${MCP_CALL_TOOL}, with the input schema ${MCP_SEARCH_TOOL} gives for it. Nothing was run.`
+    if (inList(name)) return { reason: 'inList', text: `"${name}" is in your tool list: call it directly, not through ${TOOL_CALL_TOOL}. Nothing was run.` }
+    if (heldMcp(name)) return { reason: 'mcp', text: `"${name}" is a tool of your MCP servers: run it with ${MCP_CALL_TOOL}, with the input schema ${MCP_SEARCH_TOOL} gives for it. Nothing was run.` }
     const family = switchedOff(name)
-    if (family) return `"${name}" belongs to ${family}, a capability a person switched off for you. Nothing was run. Tell the user, and that they can switch it back on in your Capabilities.`
-    return `None of your tools is named "${asked}". Nothing was run. Call ${TOOL_SEARCH_TOOL} with no argument to list the tools you can run this way.`
+    if (family) return { reason: 'switchedOff', text: `"${name}" belongs to ${family}, a capability a person switched off for you. Nothing was run. Tell the user, and that they can switch it back on in your Capabilities.` }
+    return { reason: 'none', text: `None of your tools is named "${asked}". Nothing was run. Call ${TOOL_SEARCH_TOOL} with no argument to list the tools you can run this way.` }
+}
+
+function notFound(asked: string, inList: (name: string) => boolean, heldMcp: (name: string) => boolean = () => false, switchedOff: SwitchedOffLookup = () => null, log?: HeldLog): string {
+    const { reason, text } = notFoundAnswer(asked, inList, heldMcp, switchedOff)
+    log?.logger.warn({ agent: log.agent, asked, reason }, 'held tool not found')
+    return text
 }
 
 const TOOL_CALL_DESCRIPTION = `Run one of your tools that is not in your tool list. Give its exact name, and its arguments as the input schema ${TOOL_SEARCH_TOOL} returned for it describes them.`
@@ -126,15 +150,15 @@ const TOOL_CALL_NAME_DESCRIPTION = 'Exact name of the tool, as your instructions
 // `inList` tells a tool the model is sent from a name that is no tool at all, `heldMcp` a tool of
 // the MCP servers the run holds back, which only `mcp_call` runs, and `switchedOff` a tool a person
 // took away with its family.
-export function toolCallTool(groups: HeldGroup[], inList: (name: string) => boolean, heldMcp: (name: string) => boolean, switchedOff?: SwitchedOffLookup): ToolSet {
-    return { [TOOL_CALL_TOOL]: heldCallTool({ description: TOOL_CALL_DESCRIPTION, nameDescription: TOOL_CALL_NAME_DESCRIPTION, names: heldToolsOf(groups).map(held => held.name), notFound: asked => notFound(asked, inList, heldMcp, switchedOff) }) }
+export function toolCallTool(groups: HeldGroup[], inList: (name: string) => boolean, heldMcp: (name: string) => boolean, switchedOff?: SwitchedOffLookup, log?: HeldLog): ToolSet {
+    return { [TOOL_CALL_TOOL]: heldCallTool({ description: TOOL_CALL_DESCRIPTION, nameDescription: TOOL_CALL_NAME_DESCRIPTION, names: heldToolsOf(groups).map(held => held.name), notFound: asked => notFound(asked, inList, heldMcp, switchedOff, log) }) }
 }
 
 // A CLI runs the engine's tools through its bridge, where no middleware stands between the model and
 // the tool: there the call tool runs the tool it names itself. `heldTool` gives the tool held back
 // under a name, as the run holds it: checking its own arguments, but for a card. A card is checked
 // here, and refused by throwing: a thrown call is stored as a refused one, never as a card pending.
-export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined, inList: (name: string) => boolean, switchedOff?: SwitchedOffLookup): ToolSet {
+export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined, inList: (name: string) => boolean, switchedOff?: SwitchedOffLookup, log?: HeldLog): ToolSet {
     return {
         [TOOL_CALL_TOOL]: tool({
             description: TOOL_CALL_DESCRIPTION,
@@ -145,9 +169,10 @@ export function bridgedToolCallTool(heldTool: (name: string) => Tool | undefined
             execute: async ({ tool: asked, arguments: given = {} }, options) => {
                 const name = canonicalBridgeName(asked.trim())
                 const held = heldTool(name)
-                if (!held?.execute) return { error: notFound(asked, candidate => inList(canonicalBridgeName(candidate)), undefined, candidate => switchedOff?.(canonicalBridgeName(candidate)) ?? null) }
+                if (!held?.execute) return { error: notFound(asked, candidate => inList(canonicalBridgeName(candidate)), undefined, candidate => switchedOff?.(canonicalBridgeName(candidate)) ?? null, log) }
                 const schema = asSchema(held.inputSchema)
                 const checked = schema.validate ? await schema.validate(given) : { success: true as const, value: given }
+                if (!checked.success) log?.logger.warn({ agent: log.agent, tool: name }, 'held tool arguments rejected')
                 if (!checked.success) throw new Error(`These arguments do not fit ${name}: ${checked.error.message} Nothing was run.`)
                 return held.execute(checked.value, options)
             },
