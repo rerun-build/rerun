@@ -178,7 +178,7 @@ async function recoverable(fn: () => Promise<string>): Promise<string> {
 }
 
 const WRITE_PAGE_HOW =
-    'Give the complete page as content, in markdown, keeping everything that is still true: it replaces the whole page. To change an existing page, brain_read it first and pass its hash as baseHash; for a new page, pass null. Slugs are lowercase kebab-case (e.g. "pricing", "acme-corp"); link other pages with [[slug]]. Put in sources where the fact comes from (a URL, a document, "told by the user in chat").'
+    'content is the whole page in markdown, keeping what is still true: it replaces the page. To change a page, brain_read it and pass its hash as baseHash (null for a new page). Slugs are kebab-case; link pages with [[slug]]; sources says where the fact comes from.'
 
 function writeTool(author: string, description: string, ownBox: OwnBox, refusal: () => string | null = () => null) {
     return tool({
