@@ -266,6 +266,7 @@
         "readFirstBy": "優先讀取者",
         "noCoworkers": "這個 Box 還沒有同事",
         "empty": "這個 Box 下還沒有任何歸檔內容",
+        "newPage": "新頁面",
         "import": "匯入"
     },
     "import": {

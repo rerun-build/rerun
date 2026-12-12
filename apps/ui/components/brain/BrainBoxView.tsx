@@ -7,7 +7,7 @@ import type { BrainSelection } from '@/components/brain/selection'
 import { Button } from '@/components/ui/button'
 import { filesOfBox, pagesOfBox, type BrainFiling } from '@/lib/brain/items'
 import { BRAIN_PAGE_ICONS } from '@/lib/brain/page-icons'
-import { ArchiveIcon, BoxIcon, FileIcon, FolderIcon, UploadIcon, type LucideIcon } from '@/lib/icons'
+import { ArchiveIcon, BoxIcon, FileIcon, FolderIcon, PlusIcon, UploadIcon, type LucideIcon } from '@/lib/icons'
 import type { BrainPageSummary } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { useTranslations } from 'next-intl'
@@ -49,6 +49,10 @@ export function BrainBoxView({ spaceId, pages, filing, onSelect, onImport }: { s
     return (
         <div className="flex min-h-0 flex-1 flex-col">
             <BrainTopBar crumbs={[{ label: t('crumbs.boxes') }, { label: name, icon: BoxIcon }]}>
+                <Button size="sm" variant="outline" onClick={() => onSelect({ kind: 'new-page', spaceId })} aria-label={t('box.newPage')}>
+                    <PlusIcon />
+                    <span className="max-sm:hidden">{t('box.newPage')}</span>
+                </Button>
                 <Button size="sm" variant="outline" onClick={() => onImport(spaceId)} aria-label={t('box.import')}>
                     <UploadIcon />
                     <span className="max-sm:hidden">{t('box.import')}</span>
