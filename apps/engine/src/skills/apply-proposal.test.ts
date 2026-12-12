@@ -10,7 +10,7 @@ process.env.RERUN_DATA_DIR = dataDir
 process.env.RERUN_HUB_BASE_URL = 'https://hub.example.com'
 process.env.RERUN_API_KEY = 'hub-key'
 
-const draft = { value: { name: 'Publishing', description: 'How posts go out', body: 'Draft, review, publish.\n\nEvery post ends with a CTA.' } as unknown, fail: false, failOnceWith: null as string | null }
+const draft = { value: { name: 'Publishing', description: 'How posts go out', body: 'Draft, review, publish.\n\nEvery post ends with a CTA.' } as unknown, fail: false, failOnceWith: null as string | null, noObject: false, plainText: '', plainPrompt: '' }
 
 vi.mock('../agents/structured.js', () => ({
     generateStructured: async () => {
@@ -20,9 +20,21 @@ vi.mock('../agents/structured.js', () => ({
             throw new Error(message)
         }
         if (draft.fail) throw new Error('model is down')
+        if (draft.noObject) throw new NoObjectGeneratedError({ message: 'No object generated: could not parse the response.', text: draft.plainText, response: undefined as never, usage: undefined as never, finishReason: 'stop' })
         return draft.value
     },
 }))
+
+// A custom endpoint that ignores response_format answers the skill in plain Markdown.
+vi.mock('ai', async importOriginal => ({
+    ...(await importOriginal<typeof import('ai')>()),
+    generateText: async ({ prompt }: { prompt: string }) => {
+        draft.plainPrompt = prompt
+        return { text: `  ${draft.plainText}\n` }
+    },
+}))
+
+const { NoObjectGeneratedError } = await import('ai')
 
 const calls = { writtenBy: [] as any[], cliAuth: [] as { provider: string; connection: string | undefined }[], codexSync: [] as (string | undefined)[] }
 
@@ -90,6 +102,8 @@ beforeEach(() => {
     calls.codexSync = []
     draft.fail = false
     draft.failOnceWith = null
+    draft.noObject = false
+    draft.plainText = ''
     draft.value = { name: 'Publishing', description: 'How posts go out', body: 'Draft, review, publish.\n\nEvery post ends with a CTA.' }
 })
 
@@ -134,6 +148,50 @@ describe('applySkillProposal', () => {
         const after = await getSkillProposal(id, row.id)
         expect(after?.status).toBe('failed')
         expect(after?.error).toBe('model is down')
+    })
+
+    it('writes the skill from plain text when the model returns no JSON', async () => {
+        draft.noObject = true
+        draft.plainText = '## Rules\n- Alert only on US EAST incidents.'
+        const row = await accepted({ mode: 'create', slug: null, title: 'Region filtering' })
+
+        await applySkillProposal(agent, row)
+
+        const written = await readFile(resolve(skillDir(id, 'region-filtering'), 'SKILL.md'), 'utf8')
+        expect(written).toContain('name: Region filtering')
+        expect(written).toContain('description: Always end a post with a CTA')
+        expect(written).toContain('Alert only on US EAST incidents.')
+        expect(draft.plainPrompt).toMatch(/Answer with the body only, in Markdown: no name, no description line, no frontmatter, no code fence\.$/)
+        expect((await getSkillProposal(id, row.id))?.status).toBe('applied')
+    })
+
+    it('keeps the name, description and folder of the skill it edits from plain text', async () => {
+        await writeSkillFolder(id, { slug: 'plain-edit', name: 'Plain edit', description: 'Original description', body: 'Original body.', files: [] })
+        const before = readdirSync(skillsDir(id)).length
+        draft.noObject = true
+        draft.plainText = 'Revised body.'
+        const row = await accepted({ mode: 'edit', slug: 'plain-edit', title: 'Something else' })
+
+        await applySkillProposal(agent, row)
+
+        expect(readdirSync(skillsDir(id)).length).toBe(before)
+        const written = await readFile(resolve(skillDir(id, 'plain-edit'), 'SKILL.md'), 'utf8')
+        expect(written).toContain('name: Plain edit')
+        expect(written).toContain('description: Original description')
+        expect(written).toContain('Revised body.')
+        expect(written).not.toContain('Original body.')
+    })
+
+    it('stays failed with the original error when the plain-text answer is empty', async () => {
+        draft.noObject = true
+        draft.plainText = '   '
+        const row = await accepted({ mode: 'create', slug: null, title: 'Empty draft' })
+
+        await applySkillProposal(agent, row)
+
+        const after = await getSkillProposal(id, row.id)
+        expect(after?.status).toBe('failed')
+        expect(after?.error).toBe('No object generated: could not parse the response.')
     })
 
     it('fails when the target skill was deleted between proposal and click', async () => {

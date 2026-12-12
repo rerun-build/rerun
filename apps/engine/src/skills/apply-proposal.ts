@@ -1,3 +1,4 @@
+import { generateText, NoObjectGeneratedError } from 'ai'
 import { z } from 'zod'
 import { connectorSkillReadOnlyError, errorMessage, RERUN_CONNECTION_ID, RUN_ERROR_CODES } from '@rerun/contracts'
 import { modelFor, type ModelOverride } from '../agents/providers.js'
@@ -14,6 +15,7 @@ import { agentSkillShelf, readSkill, skillExists, skillSlugFor, writeSkillFolder
 import { listUsableSkillSummaries } from './brain.js'
 import { transitionSkillProposal } from '../db/repos/skill-proposals.js'
 import { SKILL_BODY_MAX_WORDS, SKILL_DESCRIPTION_MAX_CHARS, SKILL_STYLE } from './style.js'
+import { raceAbort } from '../lib/abort.js'
 import { logger } from '../lib/logger.js'
 import type { LoadedAgent } from '../agents/types.js'
 import type { SkillProposalRow } from '../db/schema.js'
@@ -48,11 +50,16 @@ async function draft(agent: LoadedAgent, row: SkillProposalRow, abortSignal: Abo
     const editing = row.mode === 'edit' && row.slug ? await readSkill(agent.id, row.slug) : null
     const others = editing ? [] : await listUsableSkillSummaries(agent.id).catch(() => [])
 
-    const output = await generateStructured({
-        model: modelFor(agent, undefined, undefined, undefined, { sessionId: `${agent.id}:skill-proposal` }),
-        schema: draftSchema,
-        prompt: applyProposalPrompt({ title: row.title, instructions, current: editing, others }),
-        abortSignal,
+    const model = modelFor(agent, undefined, undefined, undefined, { sessionId: `${agent.id}:skill-proposal` })
+    const prompt = applyProposalPrompt({ title: row.title, instructions, current: editing, others })
+    const output = await generateStructured({ model, schema: draftSchema, prompt, abortSignal }).catch(async err => {
+        // A custom endpoint that ignores response_format answers the skill in plain Markdown: that
+        // answer is the body, and the name and description come from the proposal or the skill edited.
+        if (!NoObjectGeneratedError.isInstance(err)) throw err
+        const bodyPrompt = `${prompt}\n\nAnswer with the body only, in Markdown: no name, no description line, no frontmatter, no code fence.`
+        const body = (await raceAbort(generateText({ model, prompt: bodyPrompt, abortSignal }), abortSignal)).text.trim()
+        if (!body) throw err
+        return { name: editing?.name ?? row.title, description: editing?.description ?? row.summary, body }
     })
 
     // An edit keeps the folder it was read from: writeSkill would re-slugify from the name and
