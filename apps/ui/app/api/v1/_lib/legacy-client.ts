@@ -6,7 +6,8 @@ import { clientOf } from './client-platform'
 // coworker's sheet. Until the build that knows a provider is the minimum, the routes those builds read
 // leave it out. Each provider names, per platform, the env var holding its first build; unset, every
 // build of that platform is treated as one that does not know it. A platform it does not name was
-// born knowing it: the Android app came after OpenCode and custom endpoints, not after Grok.
+// born knowing it: the Android app came after OpenCode and custom endpoints, not after Grok. Knowing a
+// custom endpoint is not adding one: see FIRST_ANDROID_BUILD_ADDING_CUSTOM.
 const FIRST_BUILD_ENV: Partial<Record<Provider, Partial<Record<ClientPlatform, string>>>> = {
     opencode: { ios: 'MOBILE_IOS_OPENCODE_BUILD' },
     custom: { ios: 'MOBILE_IOS_CUSTOM_BUILD' },
@@ -37,13 +38,23 @@ function unknownTo(req: Request): ((provider: Provider | null | undefined) => bo
     return unknown.size ? provider => !!provider && unknown.has(provider) : null
 }
 
+// Android builds before 31 list Custom endpoint but their form has no Base URL field: Connect sent no
+// address and the hub refused it every time (RER-1060). They keep the custom connections they read.
+const FIRST_ANDROID_BUILD_ADDING_CUSTOM = 31
+
+function addsCustomWithoutAddress(req: Request): boolean {
+    const client = clientOf(req)
+    return client?.platform === 'android' && client.build < FIRST_ANDROID_BUILD_ADDING_CUSTOM
+}
+
 export function aiConnectionsForClient(req: Request, view: AiConnectionsView): AiConnectionsView {
     const unknownToLegacy = unknownTo(req)
-    if (!unknownToLegacy) return view
+    const noCustomForm = view.addable.some(entry => entry.provider === 'custom') && addsCustomWithoutAddress(req)
+    if (!unknownToLegacy && !noCustomForm) return view
     return {
         ...view,
-        connections: view.connections.filter(connection => !unknownToLegacy(connection.provider)),
-        addable: view.addable.filter(entry => !unknownToLegacy(entry.provider)),
+        connections: unknownToLegacy ? view.connections.filter(connection => !unknownToLegacy(connection.provider)) : view.connections,
+        addable: view.addable.filter(entry => !unknownToLegacy?.(entry.provider) && !(noCustomForm && entry.provider === 'custom')),
     }
 }
 
