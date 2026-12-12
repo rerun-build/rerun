@@ -6,13 +6,28 @@ import { useKeyboardHeight } from '@/lib/keyboard-height'
 
 const WINDOW_HEIGHT = 874
 const mockReanimated = { height: { value: 0 }, state: { value: KeyboardState.UNKNOWN } }
+type MockReaction = { prepare: () => unknown; react: (next: unknown, previous: unknown) => void; last: unknown }
+const mockReactions = new Set<MockReaction>()
 
 jest.mock('react-native-reanimated', () => {
-    const { useRef } = jest.requireActual<typeof import('react')>('react')
+    const { useEffect, useRef } = jest.requireActual<typeof import('react')>('react')
     return {
         ...jest.requireActual('react-native-reanimated/mock'),
         useAnimatedKeyboard: () => mockReanimated,
-        useSharedValue: <T>(initial: T) => useRef({ value: initial }).current,
+        useAnimatedReaction: (prepare: () => unknown, react: (next: unknown, previous: unknown) => void) => {
+            useEffect(() => {
+                const reaction = { prepare, react, last: prepare() }
+                mockReactions.add(reaction)
+                return () => void mockReactions.delete(reaction)
+            })
+        },
+        useSharedValue: <T>(initial: T) =>
+            useRef({
+                value: initial,
+                set(next: T) {
+                    this.value = next
+                },
+            }).current,
         useDerivedValue: <T>(compute: () => T) => ({
             get value() {
                 return compute()
@@ -33,12 +48,19 @@ function keyboardFrame(event: KeyboardEventName, frame: KeyboardEvent['endCoordi
     listeners.filter(registered => registered.event === event).forEach(({ listener }) => listener(payload))
 }
 
+// What Reanimated's worklets see on the UI thread: the new state and height, then its reactions.
 function reanimatedReads(state: KeyboardState, height: number) {
     mockReanimated.state.value = state
     mockReanimated.height.value = height
+    mockReactions.forEach(reaction => {
+        const next = reaction.prepare()
+        if (next !== reaction.last) reaction.react(next, reaction.last)
+        reaction.last = next
+    })
 }
 
 beforeEach(() => {
+    mockReactions.clear()
     reanimatedReads(KeyboardState.UNKNOWN, 0)
     listeners = []
     jest.spyOn(Dimensions, 'get').mockReturnValue({ width: 402, height: WINDOW_HEIGHT, scale: 3, fontScale: 1 })
@@ -129,7 +151,52 @@ describeOnIos('useKeyboardHeight on iOS', () => {
 describeOnAndroid('useKeyboardHeight on Android', () => {
     it('keeps the height Reanimated reads from the window insets', async () => {
         const { result } = await renderHook(() => useKeyboardHeight())
+        keyboardEvent('keyboardDidShow', 300)
         reanimatedReads(KeyboardState.OPEN, 300)
         expect(result.current.height.value).toBe(300)
+    })
+
+    it('RER-1065: drops to 0 once Android says the keyboard is gone, even when Reanimated still reads it open', async () => {
+        const { result } = await renderHook(() => useKeyboardHeight())
+        keyboardEvent('keyboardDidShow', 300)
+        reanimatedReads(KeyboardState.OPEN, 300)
+        keyboardEvent('keyboardDidHide', 0)
+        expect(result.current.height.value).toBe(0)
+    })
+
+    it('follows Reanimated while the keyboard moves, so the lift stays smooth', async () => {
+        const { result } = await renderHook(() => useKeyboardHeight())
+        reanimatedReads(KeyboardState.OPENING, 120)
+        expect(result.current.height.value).toBe(120)
+        keyboardEvent('keyboardDidShow', 300)
+        keyboardEvent('keyboardDidHide', 0)
+        reanimatedReads(KeyboardState.CLOSING, 80)
+        expect(result.current.height.value).toBe(80)
+    })
+
+    it('rises with Reanimated alone, without waiting for keyboardDidShow from a busy JS thread', async () => {
+        const { result } = await renderHook(() => useKeyboardHeight())
+        reanimatedReads(KeyboardState.OPENING, 120)
+        reanimatedReads(KeyboardState.OPEN, 300)
+        expect(result.current.height.value).toBe(300)
+    })
+
+    it('stays at 0 on a screen mounted after a keyboard gone without its animation, whose height Reanimated still holds', async () => {
+        reanimatedReads(KeyboardState.OPEN, 300)
+        const { result } = await renderHook(() => useKeyboardHeight())
+        expect(result.current.height.value).toBe(0)
+    })
+
+    it('starts at the height of a keyboard already up when the screen mounts', async () => {
+        jest.spyOn(Keyboard, 'isVisible').mockReturnValue(true)
+        reanimatedReads(KeyboardState.OPEN, 300)
+        const { result } = await renderHook(() => useKeyboardHeight())
+        expect(result.current.height.value).toBe(300)
+    })
+
+    it('stops listening once the screen is gone', async () => {
+        const { unmount } = await renderHook(() => useKeyboardHeight())
+        await unmount()
+        expect(listeners).toHaveLength(0)
     })
 })
