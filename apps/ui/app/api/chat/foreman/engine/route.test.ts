@@ -51,7 +51,7 @@ vi.mock('@/lib/foreman/conversation', () => ({
     startEngineConversation: vi.fn(),
     copyToShippedForemanRow: vi.fn(),
 }))
-vi.mock('@/lib/foreman/engine-brief', () => ({ foremanEngineBrief: vi.fn() }))
+vi.mock('@/lib/foreman/engine-brief', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/foreman/engine-brief')>()), foremanEngineBrief: vi.fn() }))
 vi.mock('@/lib/foreman/profile', () => ({ readAnswers: vi.fn(), writeAnswers: vi.fn() }))
 vi.mock('@/lib/foreman/state', () => ({ loadForemanState: vi.fn() }))
 vi.mock('@/lib/foreman/surface.server', () => ({ resolveForemanSurface: vi.fn() }))
@@ -137,6 +137,16 @@ describe('/api/chat/foreman/engine', () => {
         await POST(post({ text: 'Here are my answers:\n\n**Which job first?**\nSuivre les prix' }))
 
         expect(vi.mocked(foremanEngineBrief).mock.calls.map(([, options]) => options?.typed)).toEqual([true, false])
+    })
+
+    // The board gestures only go where the board is drawn (RER-1061).
+    it('briefs a turn of the web app as read on the board', async () => {
+        onTheEngine()
+        vi.mocked(startChat).mockResolvedValue(new Response('', { status: 500 }))
+
+        await POST(post({ text: 'Show me Léa.' }))
+
+        expect(vi.mocked(foremanEngineBrief).mock.calls[0]?.[1]?.surface).toBe('board')
     })
 
     describe('the first words the welcome page leaves owed', () => {

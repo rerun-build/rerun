@@ -22,12 +22,14 @@ const AI_PROVIDER_THROUGH_CARD = ': call offer_subscription with moment first_co
 // `planCard`: the turn is read where the plan card is drawn (drawsPlanCard). `offerDeclined`: they
 // answered "Not now" to that card, so the AI subscription is no longer a step to lead them to; only the
 // one relaunch on a low credit brings it back (subscriptionRelaunchBlock).
-export function checklistBlock(progress: GettingStartedProgress | null | undefined, { checkin = false, planCard = false, offerDeclined = false }: { checkin?: boolean; planCard?: boolean; offerDeclined?: boolean } = {}): string | null {
+// `panels`: the turn is read where open_settings opens a panel; elsewhere a step only says where it is.
+export function checklistBlock(progress: GettingStartedProgress | null | undefined, { checkin = false, planCard = false, offerDeclined = false, panels = true }: { checkin?: boolean; planCard?: boolean; offerDeclined?: boolean; panels?: boolean } = {}): string | null {
     if (!progress || isComplete(progress)) return null
     const steps = stepsOf(progress)
     const next = steps.find(step => !progress[step.id] && !(offerDeclined && step.id === 'ai_provider'))
     if (!next) return null
-    const note = (id: GettingStartedStepId) => (checkin ? STEP_NOTES[id][0] : `${STEP_NOTES[id][0]}${planCard && id === 'ai_provider' ? AI_PROVIDER_THROUGH_CARD : (STEP_NOTES[id][1] ?? '')}`)
+    const how = (id: GettingStartedStepId) => (panels ? STEP_NOTES[id][1] : STEP_NOTES[id][1]?.replace(/ \(open_settings on \w+\)/, ''))
+    const note = (id: GettingStartedStepId) => (checkin ? STEP_NOTES[id][0] : `${STEP_NOTES[id][0]}${planCard && id === 'ai_provider' ? AI_PROVIDER_THROUGH_CARD : (how(id) ?? '')}`)
     const done = steps.filter(step => progress[step.id]).map(step => note(step.id))
     const lead = checkin
         ? ['It is theirs to do, in a conversation with you: suggest it in your message only when it is the most useful thing to tell them today.']

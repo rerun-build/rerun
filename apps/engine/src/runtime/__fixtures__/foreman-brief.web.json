@@ -2275,6 +2275,15 @@
                 "list_agent_shares",
                 "revoke_agent_share"
             ]
+        },
+        {
+            "name": "workspace_profile",
+            "description": "Your own name and the website of the company: set_name when the user gives you a new name, save_company_website when they give or change the website, analyze_website to read what a company does from its site.",
+            "tools": [
+                "set_name",
+                "save_company_website",
+                "analyze_website"
+            ]
         }
     ]
 }
