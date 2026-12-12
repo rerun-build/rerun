@@ -222,7 +222,9 @@ describe('POST /api/mcp/composio/[slug]', () => {
         [{ http_error: '429 Client Error: Too Many Requests for url: https://oauth.reddit.com/search.json?q=Aftershock', message: '', status_code: 429 }, 'Gmail is rate limiting requests (HTTP 429). Wait a few minutes, then retry with fewer calls at once.'],
         [{ status_code: 500, http_error: '500 Server Error for url: https://api.example.com/v1/items?key=secret' }, 'Gmail answered HTTP 500: 500 Server Error for url: https://api.example.com'],
         [{ status_code: 404, http_error: '404 Client Error: Not Found for url: https://api.telegram.org/bot123:SECRET/sendMessage' }, 'Gmail answered HTTP 404: 404 Client Error: Not Found for url: https://api.telegram.org'],
-    ])('names the HTTP status Composio leaves out of an empty error (RER-959): %j', async (data, error) => {
+        [{ status_code: 403, message: '{"error":{"errors":[{"domain":"youtube.quota","reason":"quotaExceeded"}]}}' }, expect.stringMatching(/^Gmail's daily API quota is used up\. It resets at midnight Pacific time, in about \d+ h\./)],
+        [{ status_code: 429, message: "Quota exceeded for quota metric 'Search Queries' and limit 'Search Queries per day'" }, expect.stringMatching(/^Gmail's daily API quota is used up\./)],
+    ])('names the HTTP status Composio leaves out of an empty error (RER-959, RER-1064): %j', async (data, error) => {
         vi.mocked(executeTool).mockResolvedValue({ successful: false, error: '', data })
         const body = await (await POST(request(toolCall('GMAIL_LIST_THREADS')), context())).json()
         expect(body.result.isError).toBe(true)
@@ -337,7 +339,7 @@ describe('POST /api/mcp/composio/[slug]', () => {
         })
     })
 
-    describe('a connection missing a permission', () => {
+    describe('a connection that signing in again would fix', () => {
         // What Composio answered for the Google Slides connection of RER-528, granted the email only.
         const SCOPE_INSUFFICIENT = JSON.stringify({
             error: {
@@ -435,6 +437,42 @@ describe('POST /api/mcp/composio/[slug]', () => {
             expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toBe(SCOPE_INSUFFICIENT)
             expect(deleteConnectedAccount).not.toHaveBeenCalled()
             expect(upsertRegistryEntry).not.toHaveBeenCalled()
+        })
+
+        describe('on a used up daily quota (RER-1064)', () => {
+            const QUOTA = '{"error":{"code":403,"errors":[{"domain":"youtube.quota","reason":"quotaExceeded"}]}}'
+            const throughConfig = (id: string, userId: string, authConfigId: string) =>
+                vi.mocked(getConnectedAccount).mockResolvedValue({ id, userId, authConfigId, status: 'ACTIVE', toolkit: 'gmail', grantedScopes: REQUESTED })
+
+            beforeEach(() => vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: QUOTA }))
+
+            it('sends a connection made through the auth config the app has left back to Connect', async () => {
+                throughConfig('ca_partial', composioUserId('agent-own'), 'ac_shared')
+
+                expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toBe(
+                    'Gmail\'s connection still goes through an older sign-in, whose daily quota is used up. Connected again, it gets Rerun\'s own quota. Call suggest_service with slug "gmail" so the user gets a Connect card, then end your turn.',
+                )
+                expect(deleteConnectedAccount).toHaveBeenCalledWith('rerun', 'ca_partial')
+                expect(upsertRegistryEntry).toHaveBeenCalledWith(conn, 'engine-own', 'gmail', { ...entry, status: 'needs_auth', composio: { toolkit: 'gmail', serverName: 'gmail' } })
+            })
+
+            it('keeps a connection made through the current auth config, and says when the quota comes back', async () => {
+                throughConfig('ca_partial', composioUserId('agent-own'), 'ac_1')
+
+                expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS')), context()))).toMatch(/^Gmail's daily API quota is used up\./)
+                expect(deleteConnectedAccount).not.toHaveBeenCalled()
+                expect(upsertRegistryEntry).not.toHaveBeenCalled()
+            })
+
+            it('sends a Vault entry back to its sign-in when Google names the quota in the data only', async () => {
+                vi.mocked(getVaultItem).mockResolvedValue(vaultEntry as never)
+                throughConfig('ca_vault_partial', composioVaultOwnUserId(WORKSPACE_ID, 'item-1'), 'ac_shared')
+                vi.mocked(executeTool).mockResolvedValue({ successful: false, error: '', data: { status_code: 403, message: QUOTA } })
+
+                expect(await errorText(await POST(request(toolCall('GMAIL_LIST_THREADS'), { 'x-rerun-vault-item': 'item-1' }), context()))).toMatch(/still goes through an older sign-in/)
+                expect(patchVaultItem).toHaveBeenCalledWith(conn, 'item-1', { status: 'needs_auth' })
+                expect(deleteConnectedAccount).not.toHaveBeenCalled()
+            })
         })
     })
 

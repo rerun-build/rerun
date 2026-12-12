@@ -62,6 +62,12 @@ On a ChatGPT subscription, its own client calls the apps, and their results are 
 
 A call to an app that has gone 60 seconds without answering or reporting progress is dropped. The coworker is told the app may still be doing the work, so it checks whether it took effect before trying again, tries a smaller request, or tells you what it could not get. An app that keeps reporting progress is waited on for up to an hour. On a ChatGPT subscription, its own client decides how long it waits.
 
+## A daily quota that runs out
+
+Some Google APIs, YouTube first among them, count a quota per day for every account connected through the same app, and reset it at midnight Pacific time. Once it is used up, every call fails until the reset, even for an account that made none: the coworker tells you so and how many hours are left, offers to do the task after the reset, and stops calling the app until then.
+
+When Rerun Cloud moves an app onto a Google app of its own, whose quota no one else shares (YouTube is the first), a connection made before the move keeps the old, shared quota. The first time that quota runs out, the coworker asks you to connect the app again, once, and the new connection gets Rerun's own quota.
+
 ## Send a file through an app
 
 A coworker attaches or uploads a file of its own workspace or of the shared space through the apps connected with Composio: an email attachment in Gmail or Outlook, a file uploaded to Google Drive, OneDrive or SharePoint, a photo or a video for Instagram, LinkedIn or YouTube, a subtitle file (SRT) added to a YouTube video. It names the file by its path, relative or absolute: a relative path is looked for in its workspace first, then in the shared space. Rerun hands the file to the service for that one call, without ever making it public. A file can weigh up to 25 MB; Gmail itself stops at 20 MB for all the attachments of one email.

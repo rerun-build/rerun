@@ -4,9 +4,10 @@ import { FOREMAN_AGENT_ID, isRecord, SERVICE_INSTANCE_ID_RE, serviceRegistryKey 
 import { loadManifest } from '@/app/api/_services/services.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken, getWorkspaceConnection, type AuthenticatedWorkspace } from '@/app/api/_services/workspace-engine.service'
-import { ComposioApiError, type ComposioProject, authConfigIdFor, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile, type ComposioExecuteResult } from '@/lib/composio/client'
+import { ComposioApiError, type ComposioProject, authConfigIdFor, composioUserId, deleteConnectedAccount, executeTool, getConnectedAccount, listToolkitTools, uploadComposioFile, type ComposioConnectedAccount, type ComposioExecuteResult } from '@/lib/composio/client'
 import { composioProjectOf, connectionProject, forgetConnectionProject } from '@/lib/composio/project'
 import { missingRequestedScopes } from '@/lib/composio/connected-account'
+import { isDailyQuotaError, quotaUsedUpMessage } from '@/lib/composio/daily-quota'
 import { resolveFileArgs, withFilePaths, type ComposioFile } from '@/lib/composio/files'
 import { GMAIL_LIST_SEND_AS, requestedGmailSender, unverifiedSenderMessage } from '@/lib/composio/gmail-sender'
 import { BoxFileRefusal, findBoxFile } from '@/lib/files/box-file'
@@ -46,7 +47,12 @@ function toolError(id: unknown, message: string): Response {
 }
 
 // Composio can answer a failed call with an empty `error`, the provider's status left in `data`:
-// Reddit's 429s come back that way (RER-959).
+// Reddit's 429s come back that way (RER-959), and YouTube's daily quota too (RER-1064).
+function failedOnDailyQuota(failedData: unknown): boolean {
+    const data = isRecord(failedData) ? failedData : {}
+    return [data.message, data.http_error].some(value => typeof value === 'string' && isDailyQuotaError(value))
+}
+
 function toolFailureMessage(name: string, failedData: unknown): string {
     const data = isRecord(failedData) ? failedData : {}
     const status = typeof data.status_code === 'number' ? data.status_code : undefined
@@ -102,28 +108,41 @@ function missingPermissionMessage(name: string, slug: string): string {
     return `${name} is connected without every permission it needs. Call suggest_service with slug "${slug}" so the user gets a Connect card, tell them to tick every box on Google's screen, then end your turn.`
 }
 
+function movedToOwnSignInMessage(name: string, slug: string): string {
+    return `${name}'s connection still goes through an older sign-in, whose daily quota is used up. Connected again, it gets Rerun's own quota. Call suggest_service with slug "${slug}" so the user gets a Connect card, then end your turn.`
+}
+
+type SignInContext = { workspaceId: number; engineAgentId: string; key: string; userId: string; toolkit: string; project: ComposioProject; authConfigId: string | undefined; vaultItem: VaultItemSummary | null }
+type SignInCheck = (account: ComposioConnectedAccount, ctx: SignInContext & { authConfigId: string }) => Promise<boolean> | boolean
+
 // A 403 on a scope only sends the user back to sign in when signing in again can fix it: the account
 // is the caller's own, of this app, and lacks a permission the app asks for. A tool wanting one the
 // app never asks for would otherwise loop through Connect forever.
-async function lacksRequestedScopes(connectedAccountId: string, ctx: MissingPermissionContext): Promise<boolean> {
-    if (!ctx.authConfigId) return false
+const lacksRequestedScopes: SignInCheck = async (account, ctx) => (await missingRequestedScopes(ctx.project, account, ctx.authConfigId)).length > 0
+
+// YouTube moved off Composio's shared Google app, whose daily quota every Composio customer drains
+// (RER-1064): a connection made before still runs on it, and only signing in again moves it over.
+const madeThroughOlderAuthConfig: SignInCheck = (account, ctx) => account.authConfigId !== '' && account.authConfigId !== ctx.authConfigId
+
+async function signInAgainFixes(connectedAccountId: string, ctx: SignInContext, check: SignInCheck): Promise<boolean> {
+    const { authConfigId } = ctx
+    if (!authConfigId) return false
     const account = await getConnectedAccount(ctx.project, connectedAccountId)
     if (account.userId !== ctx.userId || account.toolkit !== ctx.toolkit) return false
-    return (await missingRequestedScopes(ctx.project, account, ctx.authConfigId)).length > 0
+    return check(account, { ...ctx, authConfigId })
 }
 
-type MissingPermissionContext = { workspaceId: number; engineAgentId: string; key: string; userId: string; toolkit: string; project: ComposioProject; authConfigId: string | undefined; vaultItem: VaultItemSummary | null }
-
-// A connection made with a box left unticked on Google's consent screen, before the sign-in checked
-// what Google granted. The coworker's partial account is deleted, since a reconnect does not revoke
-// the account it replaces; a Vault entry's goes when it is reconnected, so until then every call
-// through it, already flagged or not, gets the same answer.
-async function settleMissingPermission(ctx: MissingPermissionContext): Promise<boolean> {
+// A connection signing in again would fix: made with a box left unticked on Google's consent screen,
+// before the sign-in checked what Google granted, or through an auth config the app has since left.
+// The coworker's account is deleted, since a reconnect does not revoke the account it replaces; a
+// Vault entry's goes when it is reconnected, so until then every call through it, already flagged or
+// not, gets the same answer.
+async function settleSignInAgain(ctx: SignInContext, check: SignInCheck): Promise<boolean> {
     try {
         const conn = await getWorkspaceConnection(ctx.workspaceId)
         if (ctx.vaultItem) {
             const accountId = ctx.vaultItem.composio?.connectedAccountId
-            if (!accountId || !(await lacksRequestedScopes(accountId, ctx))) return false
+            if (!accountId || !(await signInAgainFixes(accountId, ctx, check))) return false
             if (ctx.vaultItem.status === 'active') {
                 await patchVaultItem(conn, ctx.vaultItem.id, { status: 'needs_auth' })
                 alertLost(ctx, ctx.vaultItem.id)
@@ -132,13 +151,13 @@ async function settleMissingPermission(ctx: MissingPermissionContext): Promise<b
         }
         const entry = (await readRegistry(conn, ctx.engineAgentId)).services[ctx.key]
         const accountId = entry?.composio?.connectedAccountId
-        if (!entry?.composio || entry.status !== 'active' || !accountId || !(await lacksRequestedScopes(accountId, ctx))) return false
-        await deleteConnectedAccount(ctx.project, accountId).catch(err => console.warn(`[composio:${ctx.key}] partial account ${accountId} left at Composio:`, err instanceof Error ? err.message : err))
+        if (!entry?.composio || entry.status !== 'active' || !accountId || !(await signInAgainFixes(accountId, ctx, check))) return false
+        await deleteConnectedAccount(ctx.project, accountId).catch(err => console.warn(`[composio:${ctx.key}] replaced account ${accountId} left at Composio:`, err instanceof Error ? err.message : err))
         const composio = { toolkit: entry.composio.toolkit, serverName: entry.composio.serverName }
         await upsertRegistryEntry(conn, ctx.engineAgentId, ctx.key, { ...entry, status: 'needs_auth', composio })
         return true
     } catch (err) {
-        console.warn(`[composio:${ctx.key}] could not check or flag a connection missing a permission:`, err instanceof Error ? err.message : err)
+        console.warn(`[composio:${ctx.key}] could not check or flag a connection to sign in again:`, err instanceof Error ? err.message : err)
         return false
     }
 }
@@ -289,7 +308,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
 
         const project = await connectionProject(engine.workspaceId, userId, toolkit)
         const authConfigId = authConfigIdFor(method.composio, project)
-        const missingPermission = { workspaceId: engine.workspaceId, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, project, authConfigId, vaultItem }
+        const signIn: SignInContext = { workspaceId: engine.workspaceId, engineAgentId, key: serviceRegistryKey(slug, instanceId), userId, toolkit, project, authConfigId, vaultItem }
+        const missingPermission = async (): Promise<boolean> => settleSignInAgain(signIn, lacksRequestedScopes)
         // Another process may still hold the project an account was in before it was signed in again:
         // asked afresh, an account now in the other project is no lost connection.
         const notConnected = async (message: string): Promise<Response> => {
@@ -299,14 +319,22 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             if (vaultItem) return vaultNotConnected(id, engine, vaultItem, slug, manifest.name)
             return notConnectedResponse(id, { workspaceId: engine.workspaceId, engineAgentId, slug, instanceId, name: manifest.name, tool: name, rawMessage: message })
         }
+        const quotaUsedUp = async (): Promise<Response> =>
+            (await settleSignInAgain(signIn, madeThroughOlderAuthConfig))
+                ? toolError(id, movedToOwnSignInMessage(manifest.name, slug))
+                : toolError(id, quotaUsedUpMessage(manifest.name))
         const failure = async (message: string): Promise<Response> => {
-            if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
+            if (isDailyQuotaError(message)) return quotaUsedUp()
+            if (isMissingPermissionError(message) && (await missingPermission())) return toolError(id, missingPermissionMessage(manifest.name, slug))
             if (isNotConnectedError(message)) return notConnected(message)
             return toolError(id, message)
         }
         // Only Composio's own error is classified: the provider's text can say "expired" about anything.
-        const failed = (out: ComposioExecuteResult): Promise<Response> | Response =>
-            out.error ? failure(out.error) : toolError(id, toolFailureMessage(manifest.name, out.data))
+        const failed = (out: ComposioExecuteResult): Promise<Response> | Response => {
+            if (out.error) return failure(out.error)
+            if (failedOnDailyQuota(out.data)) return quotaUsedUp()
+            return toolError(id, toolFailureMessage(manifest.name, out.data))
+        }
 
         try {
             // Checked before any attachment is uploaded, since a refused sender sends nothing.
@@ -336,7 +364,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             // Order matters: Composio reports a missing connected account as a 404 too, so the
             // not-connected check must run before the 404 → unknown-tool mapping.
             if (isNotConnectedError(message)) return notConnected(message)
-            if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
+            if (isMissingPermissionError(message) && (await missingPermission())) return toolError(id, missingPermissionMessage(manifest.name, slug))
             if (err instanceof ComposioApiError && err.status === 404) return rpcError(id, -32601, `Unknown tool: ${name}`)
             console.error(`[composio:${slug}] tools/call ${name} failed:`, message)
             return toolError(id, `${manifest.name} is temporarily unavailable. Try again later.`)
