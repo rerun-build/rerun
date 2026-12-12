@@ -80,6 +80,13 @@ export function BrainSidebar({ pages, skills = NO_SKILLS, skillsAvailable = fals
     const [productsExpanded, setProductsExpanded] = useState<boolean | null>(null)
     // A Box nobody folded or unfolded yet is open while it holds what is selected.
     const [boxesExpanded, setBoxesExpanded] = useState<Record<string, boolean>>({})
+    // A page started in a Box, from wherever, unfolds it once so its row shows, even if it was folded.
+    const draftBoxId = newPageDraft?.spaceId ?? null
+    const [unfoldedForDraft, setUnfoldedForDraft] = useState(draftBoxId)
+    if (draftBoxId !== unfoldedForDraft) {
+        setUnfoldedForDraft(draftBoxId)
+        if (draftBoxId) setBoxesExpanded(current => ({ ...current, [draftBoxId]: true }))
+    }
     const results = useMemo(() => {
         const needle = query.trim().toLowerCase()
         if (!needle) return null

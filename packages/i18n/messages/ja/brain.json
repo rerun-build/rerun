@@ -266,6 +266,7 @@
         "readFirstBy": "優先して読むコワーカー",
         "noCoworkers": "このBoxにはまだコワーカーがいません",
         "empty": "このBoxにはまだ何も登録されていません",
+        "newPage": "新しいページ",
         "import": "インポート"
     },
     "import": {
