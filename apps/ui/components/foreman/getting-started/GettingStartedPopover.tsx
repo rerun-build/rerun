@@ -3,6 +3,7 @@
 import { ChromePill } from '@rerun/ui/chrome'
 import { motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
+import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 
@@ -99,12 +100,16 @@ export function GettingStartedPopover({ progress, rewards, open, onOpenChange, o
                 side="top"
                 align="start"
                 sideOffset={8}
+                collisionPadding={8}
                 onPointerEnter={openOnHover}
                 onPointerLeave={closeOnLeave}
                 onOpenAutoFocus={event => event.preventDefault()}
-                className="w-80"
+                // Five steps are taller than a phone leaves under the pill: the list scrolls inside the room Radix measures.
+                className="max-h-(--radix-popover-content-available-height) w-[min(20rem,calc(100vw-1rem))]"
             >
-                <GettingStartedPanel progress={progress} rewards={rewards} onStep={onStep} onSkip={onSkip} onHide={onHide} />
+                <ScrollFade className="min-h-0 flex-1">
+                    <GettingStartedPanel progress={progress} rewards={rewards} onStep={onStep} onSkip={onSkip} onHide={onHide} />
+                </ScrollFade>
             </PopoverContent>
         </Popover>
     )
