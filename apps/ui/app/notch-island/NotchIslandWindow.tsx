@@ -8,6 +8,7 @@ import type { IslandAlert, IslandDone, IslandRequest } from '@/components/deskto
 import { islandCrew } from '@/components/desktop-shell/notch-island/island-state'
 import { NotchIsland } from '@/components/desktop-shell/notch-island/NotchIsland'
 import { useIslandAlert, useIslandRequest } from '@/components/desktop-shell/notch-island/useIsland'
+import { HolidayTheme } from '@/components/festive/HolidayTheme'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { dockEntryIdOf, dockLooksOf } from '@/lib/desktop-shell/coworker-dock'
 import { acceleratorKeycaps } from '@/lib/desktop-shell/shortcut'
@@ -141,21 +142,23 @@ export function NotchIslandWindow() {
     return (
         <main data-notch-island className="flex h-dvh w-full justify-center overflow-hidden select-none">
             {view?.state && (
-                <BuddyLooksProvider looks={looks}>
-                    <NotchIsland
-                        crew={crew}
-                        alert={alert}
-                        hasNotch={view.notch !== null}
-                        notch={view.notch ?? undefined}
-                        askShortcut={askShortcut}
-                        onOpenMember={(member: CrewMember) => islandApi()?.open(member.id)}
-                        onAnswer={(shown, value) => void answer(shown, value)}
-                        onOpenRequest={() => note && openInApp(note)}
-                        onDismiss={dismiss}
-                        onOpenDone={openDone}
-                        onAsk={() => islandApi()?.ask()}
-                    />
-                </BuddyLooksProvider>
+                <HolidayTheme>
+                    <BuddyLooksProvider looks={looks}>
+                        <NotchIsland
+                            crew={crew}
+                            alert={alert}
+                            hasNotch={view.notch !== null}
+                            notch={view.notch ?? undefined}
+                            askShortcut={askShortcut}
+                            onOpenMember={(member: CrewMember) => islandApi()?.open(member.id)}
+                            onAnswer={(shown, value) => void answer(shown, value)}
+                            onOpenRequest={() => note && openInApp(note)}
+                            onDismiss={dismiss}
+                            onOpenDone={openDone}
+                            onAsk={() => islandApi()?.ask()}
+                        />
+                    </BuddyLooksProvider>
+                </HolidayTheme>
             )}
         </main>
     )

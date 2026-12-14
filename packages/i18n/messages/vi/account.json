@@ -14,7 +14,9 @@
         "large": "Lớn",
         "reduceMotion": "Giảm chuyển động",
         "reduceMotionHint": "Chỉ trên thiết bị này",
-        "reduceMotionSystem": "Hệ thống của bạn đã giảm chuyển động"
+        "reduceMotionSystem": "Hệ thống của bạn đã giảm chuyển động",
+        "holidayTheme": "Chủ đề mùa lễ",
+        "holidayThemeHint": "Mũ ông già Noel và tuyết, đến ngày 6 tháng 1"
     },
     "profile": {
         "photo": "Ảnh",

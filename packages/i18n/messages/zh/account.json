@@ -14,7 +14,9 @@
         "large": "大",
         "reduceMotion": "减弱动态效果",
         "reduceMotionHint": "仅限此设备",
-        "reduceMotionSystem": "您的系统已开启减弱动态效果"
+        "reduceMotionSystem": "您的系统已开启减弱动态效果",
+        "holidayTheme": "节日主题",
+        "holidayThemeHint": "圣诞帽和雪花，持续到 1 月 6 日"
     },
     "profile": {
         "photo": "照片",

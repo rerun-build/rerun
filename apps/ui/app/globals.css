@@ -92,6 +92,28 @@
   50% { opacity: 1; transform: scale(1.15) rotate(35deg); }
 }
 
+/* The season's snow (components/festive/Snowfall). Transforms only, on the compositor, and paused
+   with every other CSS animation under `html[data-unattended]` (RER-499). */
+.snowfall {
+  --snow-flake: oklch(0.7 0.035 250 / 0.5);
+}
+
+.dark .snowfall {
+  --snow-flake: oklch(1 0 0 / 0.62);
+}
+
+@keyframes snow-fall {
+  from { transform: translate3d(0, -6%, 0); }
+  to { transform: translate3d(0, 104%, 0); }
+}
+
+/* The sway is as wide as the flake's font size: a custom property in keyframes would keep the
+   animation off the compositor. */
+@keyframes snow-sway {
+  from { transform: translateX(-1em); }
+  to { transform: translateX(1em); }
+}
+
 /* Models marquee (ModelsDialog right column). Ported from cloud/apps/landing. */
 @keyframes scroll {
   to {

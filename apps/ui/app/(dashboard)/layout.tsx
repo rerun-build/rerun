@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { CrispChat } from '@rerun/cloud/support'
 import { CoworkerLooks } from '@/components/agent/CoworkerLooks'
+import { HolidayTheme } from '@/components/festive/HolidayTheme'
 import { BoardChatSplit } from '@/components/layout/BoardChatSplit'
 import { FeatureFlagsProvider } from '@/components/layout/FeatureFlagsProvider'
 import { WorkspaceMenuReadsProvider, type WorkspaceMenuReads } from '@/components/layout/WorkspaceMenuReads'
@@ -79,9 +80,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
                     <FeatureFlagsProvider apps={apps}>
                         <WorkspaceMenuReadsProvider reads={menuReads}>
                             <WorkspaceViewProvider initialView={workspaceView}>
-                                <CoworkerLooks>
-                                    <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
-                                </CoworkerLooks>
+                                <HolidayTheme snow>
+                                    <CoworkerLooks>
+                                        <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                                    </CoworkerLooks>
+                                </HolidayTheme>
                                 <RerunOnly>
                                     <CrispChat tokenId={supportChatToken} hideLauncher position="left" />
                                 </RerunOnly>

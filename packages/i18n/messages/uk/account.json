@@ -14,7 +14,9 @@
         "large": "Великий",
         "reduceMotion": "Менше анімації",
         "reduceMotionHint": "Лише на цьому пристрої",
-        "reduceMotionSystem": "Ваша система вже зменшує анімацію"
+        "reduceMotionSystem": "Ваша система вже зменшує анімацію",
+        "holidayTheme": "Святкова тема",
+        "holidayThemeHint": "Шапки Санти й сніг, до 6 січня"
     },
     "profile": {
         "photo": "Фото",

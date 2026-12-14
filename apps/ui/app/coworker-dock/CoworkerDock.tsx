@@ -9,6 +9,7 @@ import { DockLayer } from '@/components/desktop-shell/coworker-dock/DockLayer'
 import { DOCK_RESIZE_HANDLE_OUTSET, DockResizeEdge } from '@/components/desktop-shell/coworker-dock/DockParts'
 import { RailDock } from '@/components/desktop-shell/coworker-dock/RailDock'
 import { useDockNotes, type DockFilter } from '@/components/desktop-shell/coworker-dock/useDockNotes'
+import { HolidayTheme } from '@/components/festive/HolidayTheme'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { dockEntryIdOf, dockLooksOf, isForemanDockEntry } from '@/lib/desktop-shell/coworker-dock'
 import { cn } from '@/lib/utils'
@@ -334,62 +335,64 @@ export function CoworkerDock() {
     }
     return (
         <main ref={mainRef} data-coworker-dock className="relative h-dvh overflow-hidden select-none">
-            <BuddyLooksProvider looks={looks}>
-                <div className={cn('pointer-events-none absolute top-4 bottom-4', edge === 'right' ? 'right-0' : 'left-0')}>
-                    <div
-                        ref={railRef}
-                        className={cn('pointer-events-auto absolute flex max-h-full flex-col', edge === 'right' ? 'right-0' : 'left-0', dragY !== null && 'opacity-90')}
-                        style={{ ...position, maxHeight: maxHeight === null ? undefined : `min(${maxHeight}px, 100%)` }}
-                        onPointerEnter={() => {
-                            hovering.current = true
-                            report()
-                        }}
-                        onPointerMove={event => {
-                            const box = event.currentTarget.getBoundingClientRect()
-                            const half = event.clientY < box.top + box.height / 2 ? 'top' : 'bottom'
-                            if (half !== hoveredHalf) setHoveredHalf(half)
-                        }}
-                        onPointerLeave={() => {
-                            setHoveredHalf(null)
-                            hovering.current = false
-                            report()
-                        }}
-                        onContextMenu={event => {
-                            event.preventDefault()
-                            dockApi()?.showMenu()
-                        }}
-                    >
-                        <RailDock
-                            coworkers={inOrder(view.state.coworkers, droppedOrder)}
-                            edge={edge}
-                            collapsed={collapsed}
-                            createBlockedReason={view.state.createBlockedReason}
-                            onOpen={coworker => (withNotes ? dock.togglePanel(coworker.id) : dockApi()?.open(coworker.id))}
-                            onMenu={coworker => dockApi()?.showMenu(coworker.id)}
-                            onReorder={
-                                reorder
-                                    ? agentIds => {
-                                          setDroppedOrder(agentIds)
-                                          reorder(agentIds)
-                                      }
-                                    : undefined
-                            }
-                            onDraggingChange={draggingBuddy}
-                            inbox={withNotes ? { active: dock.panel?.filter ?? null, onOpen: () => dock.togglePanel('all') } : undefined}
-                            onCreate={() => dockApi()?.create()}
-                            onToggleCollapsed={() => dockApi()?.setCollapsed(!collapsed)}
-                            onGrab={grab}
-                        />
-                        {!collapsed && (
-                            <>
-                                <DockResizeEdge side="top" visible={hoveredHalf === 'top'} dragging={edgeDrag?.side === 'top'} onResizeStart={startResize} onResizeMove={moveResize} onResizeEnd={finishResize} onReset={resetSize} />
-                                <DockResizeEdge side="bottom" visible={hoveredHalf === 'bottom'} dragging={edgeDrag?.side === 'bottom'} onResizeStart={startResize} onResizeMove={moveResize} onResizeEnd={finishResize} onReset={resetSize} />
-                            </>
-                        )}
+            <HolidayTheme>
+                <BuddyLooksProvider looks={looks}>
+                    <div className={cn('pointer-events-none absolute top-4 bottom-4', edge === 'right' ? 'right-0' : 'left-0')}>
+                        <div
+                            ref={railRef}
+                            className={cn('pointer-events-auto absolute flex max-h-full flex-col', edge === 'right' ? 'right-0' : 'left-0', dragY !== null && 'opacity-90')}
+                            style={{ ...position, maxHeight: maxHeight === null ? undefined : `min(${maxHeight}px, 100%)` }}
+                            onPointerEnter={() => {
+                                hovering.current = true
+                                report()
+                            }}
+                            onPointerMove={event => {
+                                const box = event.currentTarget.getBoundingClientRect()
+                                const half = event.clientY < box.top + box.height / 2 ? 'top' : 'bottom'
+                                if (half !== hoveredHalf) setHoveredHalf(half)
+                            }}
+                            onPointerLeave={() => {
+                                setHoveredHalf(null)
+                                hovering.current = false
+                                report()
+                            }}
+                            onContextMenu={event => {
+                                event.preventDefault()
+                                dockApi()?.showMenu()
+                            }}
+                        >
+                            <RailDock
+                                coworkers={inOrder(view.state.coworkers, droppedOrder)}
+                                edge={edge}
+                                collapsed={collapsed}
+                                createBlockedReason={view.state.createBlockedReason}
+                                onOpen={coworker => (withNotes ? dock.togglePanel(coworker.id) : dockApi()?.open(coworker.id))}
+                                onMenu={coworker => dockApi()?.showMenu(coworker.id)}
+                                onReorder={
+                                    reorder
+                                        ? agentIds => {
+                                              setDroppedOrder(agentIds)
+                                              reorder(agentIds)
+                                          }
+                                        : undefined
+                                }
+                                onDraggingChange={draggingBuddy}
+                                inbox={withNotes ? { active: dock.panel?.filter ?? null, onOpen: () => dock.togglePanel('all') } : undefined}
+                                onCreate={() => dockApi()?.create()}
+                                onToggleCollapsed={() => dockApi()?.setCollapsed(!collapsed)}
+                                onGrab={grab}
+                            />
+                            {!collapsed && (
+                                <>
+                                    <DockResizeEdge side="top" visible={hoveredHalf === 'top'} dragging={edgeDrag?.side === 'top'} onResizeStart={startResize} onResizeMove={moveResize} onResizeEnd={finishResize} onReset={resetSize} />
+                                    <DockResizeEdge side="bottom" visible={hoveredHalf === 'bottom'} dragging={edgeDrag?.side === 'bottom'} onResizeStart={startResize} onResizeMove={moveResize} onResizeEnd={finishResize} onReset={resetSize} />
+                                </>
+                            )}
+                        </div>
                     </div>
-                </div>
-                {withNotes && !collapsed && layer && <DockLayer layer={{ edge, ...layer }} dock={dock} coworkers={coworkers} nameOf={nameOf} onOpenChat={openChat} onOpenNote={openNote} onOpenFilter={openFilter} onMarkRead={markRead} onSettled={report} />}
-            </BuddyLooksProvider>
+                    {withNotes && !collapsed && layer && <DockLayer layer={{ edge, ...layer }} dock={dock} coworkers={coworkers} nameOf={nameOf} onOpenChat={openChat} onOpenNote={openNote} onOpenFilter={openFilter} onMarkRead={markRead} onSettled={report} />}
+                </BuddyLooksProvider>
+            </HolidayTheme>
         </main>
     )
 }

@@ -14,7 +14,9 @@
         "large": "Groß",
         "reduceMotion": "Bewegung reduzieren",
         "reduceMotionHint": "Nur auf diesem Gerät",
-        "reduceMotionSystem": "Dein System reduziert Bewegungen bereits"
+        "reduceMotionSystem": "Dein System reduziert Bewegungen bereits",
+        "holidayTheme": "Festtags-Design",
+        "holidayThemeHint": "Weihnachtsmützen und Schnee, bis zum 6. Januar"
     },
     "profile": {
         "photo": "Foto",

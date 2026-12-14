@@ -14,7 +14,9 @@
         "large": "גדול",
         "reduceMotion": "הפחתת תנועה",
         "reduceMotionHint": "רק במכשיר הזה",
-        "reduceMotionSystem": "המערכת שלך כבר מפחיתה תנועה"
+        "reduceMotionSystem": "המערכת שלך כבר מפחיתה תנועה",
+        "holidayTheme": "ערכת חגים",
+        "holidayThemeHint": "כובעי סנטה ושלג, עד 6 בינואר"
     },
     "profile": {
         "photo": "תמונה",

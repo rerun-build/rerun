@@ -14,7 +14,9 @@
         "large": "Grande",
         "reduceMotion": "Reduzir movimento",
         "reduceMotionHint": "Somente neste dispositivo",
-        "reduceMotionSystem": "Seu sistema já reduz o movimento"
+        "reduceMotionSystem": "Seu sistema já reduz o movimento",
+        "holidayTheme": "Tema de festas",
+        "holidayThemeHint": "Gorros de Papai Noel e neve, até 6 de janeiro"
     },
     "profile": {
         "photo": "Foto",

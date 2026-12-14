@@ -14,7 +14,9 @@
         "large": "Grand",
         "reduceMotion": "Réduire les animations",
         "reduceMotionHint": "Seulement sur cet appareil",
-        "reduceMotionSystem": "Votre système réduit déjà les animations"
+        "reduceMotionSystem": "Votre système réduit déjà les animations",
+        "holidayTheme": "Thème des fêtes",
+        "holidayThemeHint": "Bonnets de Noël et neige, jusqu’au 6 janvier"
     },
     "profile": {
         "photo": "Photo",

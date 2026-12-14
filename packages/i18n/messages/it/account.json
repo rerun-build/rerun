@@ -14,7 +14,9 @@
         "large": "Grande",
         "reduceMotion": "Riduci le animazioni",
         "reduceMotionHint": "Solo su questo dispositivo",
-        "reduceMotionSystem": "Il tuo sistema riduce già le animazioni"
+        "reduceMotionSystem": "Il tuo sistema riduce già le animazioni",
+        "holidayTheme": "Tema delle feste",
+        "holidayThemeHint": "Cappelli di Babbo Natale e neve, fino al 6 gennaio"
     },
     "profile": {
         "photo": "Foto",

@@ -14,7 +14,9 @@
         "large": "크게",
         "reduceMotion": "동작 줄이기",
         "reduceMotionHint": "이 기기에서만",
-        "reduceMotionSystem": "시스템에서 이미 동작을 줄이고 있어요"
+        "reduceMotionSystem": "시스템에서 이미 동작을 줄이고 있어요",
+        "holidayTheme": "연말 테마",
+        "holidayThemeHint": "산타 모자와 눈, 1월 6일까지"
     },
     "profile": {
         "photo": "사진",

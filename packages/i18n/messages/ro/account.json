@@ -14,7 +14,9 @@
         "large": "Mare",
         "reduceMotion": "Reduceți animațiile",
         "reduceMotionHint": "Doar pe acest dispozitiv",
-        "reduceMotionSystem": "Sistemul dumneavoastră reduce deja animațiile"
+        "reduceMotionSystem": "Sistemul dumneavoastră reduce deja animațiile",
+        "holidayTheme": "Temă de sărbători",
+        "holidayThemeHint": "Căciuli de Moș Crăciun și zăpadă, până pe 6 ianuarie"
     },
     "profile": {
         "photo": "Fotografie",

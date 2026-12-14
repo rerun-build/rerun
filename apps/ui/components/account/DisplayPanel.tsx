@@ -3,6 +3,7 @@
 import { ThemeToggle } from '@rerun/ui/theme'
 import { useTranslations } from 'next-intl'
 
+import { HolidayThemeField } from '@/components/settings/HolidayThemeField'
 import { ReduceMotionField } from '@/components/settings/ReduceMotionField'
 import { Field } from '@/components/ui/field'
 import { Segmented } from '@/components/ui/segmented'
@@ -30,6 +31,7 @@ export function DisplayPanel() {
                 />
             </Field>
             <ReduceMotionField />
+            <HolidayThemeField />
         </div>
     )
 }

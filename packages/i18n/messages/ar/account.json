@@ -14,7 +14,9 @@
         "large": "كبير",
         "reduceMotion": "تقليل الحركة",
         "reduceMotionHint": "على هذا الجهاز فقط",
-        "reduceMotionSystem": "نظامك يقلّل الحركة بالفعل"
+        "reduceMotionSystem": "نظامك يقلّل الحركة بالفعل",
+        "holidayTheme": "سمة الأعياد",
+        "holidayThemeHint": "قبعات بابا نويل والثلج، حتى 6 يناير"
     },
     "profile": {
         "photo": "الصورة",

@@ -14,7 +14,9 @@
         "large": "大",
         "reduceMotion": "動きを減らす",
         "reduceMotionHint": "このデバイスのみ",
-        "reduceMotionSystem": "システムで動きを減らす設定がすでにオンになっています"
+        "reduceMotionSystem": "システムで動きを減らす設定がすでにオンになっています",
+        "holidayTheme": "ホリデーテーマ",
+        "holidayThemeHint": "サンタ帽と雪、1月6日まで"
     },
     "profile": {
         "photo": "写真",

@@ -14,7 +14,9 @@
         "large": "Groot",
         "reduceMotion": "Minder beweging",
         "reduceMotionHint": "Alleen op dit apparaat",
-        "reduceMotionSystem": "Je systeem beperkt beweging al"
+        "reduceMotionSystem": "Je systeem beperkt beweging al",
+        "holidayTheme": "Feestdagenthema",
+        "holidayThemeHint": "Kerstmutsen en sneeuw, tot 6 januari"
     },
     "profile": {
         "photo": "Foto",

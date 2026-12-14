@@ -35,7 +35,9 @@
         "large": "Large",
         "reduceMotion": "Reduce motion",
         "reduceMotionHint": "Only on this device",
-        "reduceMotionSystem": "Your system already reduces motion"
+        "reduceMotionSystem": "Your system already reduces motion",
+        "holidayTheme": "Holiday theme",
+        "holidayThemeHint": "Santa hats and snow, until January 6"
     },
     "profile": {
         "photo": "Photo",
