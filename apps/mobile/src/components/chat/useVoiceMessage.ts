@@ -1,6 +1,7 @@
 import { appendVoiceMarker, buildVoiceMarker, MAX_RECORDING_MS } from '@rerun/contracts'
 import { RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, useAudioRecorder } from 'expo-audio'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake'
+import { useCallback, useEffect, useId, useRef, useState } from 'react'
 
 export type VoiceMessageStatus = 'idle' | 'starting' | 'recording' | 'processing' | 'failed'
 
@@ -100,6 +101,15 @@ export function useVoiceMessage(sender: VoiceSender | undefined) {
         senderRef.current = sender
         finishRef.current = () => void finish()
     })
+
+    // A screen that goes dark sends the app to the background: Android silences its microphone and
+    // expo-audio pauses the recorder until it comes back, so what is said meanwhile is lost (RER-1088).
+    const keepAwakeTag = `voice-message-${useId()}`
+    useEffect(() => {
+        if (status !== 'recording') return
+        activateKeepAwakeAsync(keepAwakeTag).catch(() => {})
+        return () => void deactivateKeepAwake(keepAwakeTag).catch(() => {})
+    }, [status, keepAwakeTag])
 
     useEffect(() => {
         if (status !== 'recording') return
