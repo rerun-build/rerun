@@ -66,6 +66,7 @@
         "workspacePaused": "Spațiul dumneavoastră de lucru {brand} este pus pe pauză, totul este păstrat până pe {keptUntil}",
         "connectAi": "Conectați-vă AI-ul și {agentName} se apucă de treabă",
         "connectTool": "Conectați un instrument de lucru și {agentName} lucrează unde lucrați dumneavoastră",
+        "moreTime": "Aveți nevoie de mai mult timp? Luați încă {count} zile",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -401,5 +402,12 @@
         "button": "Conectați un instrument",
         "video": "<video>Vedeți cum creați un coworker pentru prospectare</video>.",
         "dayOnUs": "Conectarea unui instrument de lucru adaugă o zi gratuită la perioada de probă."
+    },
+    "moreTime": {
+        "preview": "Încă {count} zile de probă, dintr-un clic",
+        "heading": "Aveți nevoie de mai mult timp?",
+        "body": "Ați revenit des în ultimele zile, iar <strong>{agentName}</strong> mai are multe de arătat. Luați {count, plural, one {# zi} few {# zile} other {# de zile}} în plus de probă, fără costuri.",
+        "button": "{count, plural, one {Adăugați # zi la proba mea} few {Adăugați # zile la proba mea} other {Adăugați # de zile la proba mea}}",
+        "footnote": "Cardul este debitat doar la sfârșitul probei. Până atunci puteți anula oricând, dintr-un clic."
     }
 }

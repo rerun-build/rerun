@@ -66,6 +66,7 @@
         "workspacePaused": "{brand}のワークスペースを一時停止しました。すべて{keptUntil}まで保存されます",
         "connectAi": "AIを接続すると、{agentName}が仕事を始めます",
         "connectTool": "仕事のツールを接続すれば、{agentName}はあなたの職場で働きます",
+        "moreTime": "もっと時間が必要ですか？あと{count}日分をどうぞ",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -401,5 +402,12 @@
         "button": "ツールを接続",
         "video": "<video>アウトリーチ担当のコワーカーを作る方法を見る</video>。",
         "dayOnUs": "仕事のツールを接続すると、トライアルが1日延びます。"
+    },
+    "moreTime": {
+        "preview": "トライアルをあと{count}日延長、ワンクリックで",
+        "heading": "もっと時間が必要ですか？",
+        "body": "ここ数日、何度も来てくださいました。<strong>{agentName}</strong>にはまだお見せしたいことがたくさんあります。トライアルを{count, plural, other {#日}}、無料で延長できます。",
+        "button": "{count, plural, other {トライアルを#日延長する}}",
+        "footnote": "カードに請求されるのはトライアルが終わるときだけです。それまでは、ワンクリックでいつでも解約できます。"
     }
 }

@@ -1328,6 +1328,23 @@
             "button": "Ücretsiz denememi başlat",
             "doneTitle": "Denemeniz zaten başladı",
             "doneSubtitle": "Coworker'larınızı görmek için uygulamayı açın."
+        },
+        "more_time": {
+            "title": "3 gün daha deneme alın",
+            "subtitle": "{workspace} alanına sık sık geri geldiniz: denemenize 3 gün ekleniyor, ücretsiz. Kartınızdan yalnızca deneme bittiğinde ödeme alınır.",
+            "button": "Denememe 3 gün ekle",
+            "doneTitle": "Fazladan 3 gününüz eklendi",
+            "doneSubtitle": "Denemeniz 3 gün daha uzun sürüyor. Coworker'larınızla devam etmek için uygulamayı açın."
         }
+    },
+    "moreTime": {
+        "title": "Daha fazla zamana mı ihtiyacınız var?",
+        "description": "{count, plural, one {Denemeniz bir günden kısa sürede bitiyor. # gün daha alın, ücretsiz.} other {Denemeniz bir günden kısa sürede bitiyor. # gün daha alın, ücretsiz.}}",
+        "claim": "{count, plural, one {# gün ekle} other {# gün ekle}}",
+        "notNow": "Şimdi değil",
+        "addedTitle": "{count, plural, one {# gün eklendi} other {# gün eklendi}}",
+        "addedDescription": "Denemeniz artık {date} tarihinde bitiyor.",
+        "close": "Kapat",
+        "failed": "Günler eklenemedi"
     }
 }

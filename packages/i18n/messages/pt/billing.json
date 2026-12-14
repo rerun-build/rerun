@@ -1328,6 +1328,23 @@
             "button": "Começar meu teste grátis",
             "doneTitle": "Seu teste já começou",
             "doneSubtitle": "Abra o app para ver seus coworkers."
+        },
+        "more_time": {
+            "title": "Leve mais 3 dias de teste",
+            "subtitle": "Você voltou várias vezes a {workspace}: seu teste ganha 3 dias, sem custo. Seu cartão só é cobrado quando ele termina.",
+            "button": "Adicionar 3 dias ao meu teste",
+            "doneTitle": "Seus 3 dias extras foram adicionados",
+            "doneSubtitle": "Seu teste dura 3 dias a mais. Abra o app para continuar com seus coworkers."
         }
+    },
+    "moreTime": {
+        "title": "Precisa de mais tempo?",
+        "description": "{count, plural, one {Seu teste termina em menos de um dia. Leve mais # dia, sem custo.} other {Seu teste termina em menos de um dia. Leve mais # dias, sem custo.}}",
+        "claim": "{count, plural, one {Adicionar # dia} other {Adicionar # dias}}",
+        "notNow": "Agora não",
+        "addedTitle": "{count, plural, one {# dia adicionado} other {# dias adicionados}}",
+        "addedDescription": "Seu teste agora termina em {date}.",
+        "close": "Fechar",
+        "failed": "Não foi possível adicionar os dias"
     }
 }

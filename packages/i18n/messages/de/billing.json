@@ -1328,6 +1328,23 @@
             "button": "Meine kostenlose Testphase starten",
             "doneTitle": "Deine Testphase hat bereits begonnen",
             "doneSubtitle": "Öffne die App, um deine Coworker zu sehen."
+        },
+        "more_time": {
+            "title": "Hol dir 3 Tage mehr Testphase",
+            "subtitle": "Du bist immer wieder zu {workspace} zurückgekommen: Deine Testphase bekommt 3 Tage dazu, kostenlos. Deine Karte wird erst belastet, wenn sie endet.",
+            "button": "3 Tage zu meiner Testphase hinzufügen",
+            "doneTitle": "Deine 3 zusätzlichen Tage sind hinzugefügt",
+            "doneSubtitle": "Deine Testphase läuft 3 Tage länger. Öffne die App, um mit deinen Coworkern weiterzumachen."
         }
+    },
+    "moreTime": {
+        "title": "Brauchst du mehr Zeit?",
+        "description": "{count, plural, one {Deine Testphase endet in weniger als einem Tag. Hol dir # Tag mehr, kostenlos.} other {Deine Testphase endet in weniger als einem Tag. Hol dir # Tage mehr, kostenlos.}}",
+        "claim": "{count, plural, one {# Tag hinzufügen} other {# Tage hinzufügen}}",
+        "notNow": "Jetzt nicht",
+        "addedTitle": "{count, plural, one {# Tag hinzugefügt} other {# Tage hinzugefügt}}",
+        "addedDescription": "Deine Testphase endet jetzt am {date}.",
+        "close": "Schließen",
+        "failed": "Die Tage konnten nicht hinzugefügt werden"
     }
 }

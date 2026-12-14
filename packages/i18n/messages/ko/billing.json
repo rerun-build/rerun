@@ -1328,6 +1328,23 @@
             "button": "무료 체험 시작",
             "doneTitle": "체험이 이미 시작되었어요",
             "doneSubtitle": "앱을 열어 동료를 확인하세요."
+        },
+        "more_time": {
+            "title": "체험 3일 더 받기",
+            "subtitle": "{workspace}에 자주 들어오셨네요. 무료로 체험이 3일 늘어나요. 카드는 체험이 끝날 때만 결제돼요.",
+            "button": "내 체험에 3일 추가",
+            "doneTitle": "추가 3일이 더해졌어요",
+            "doneSubtitle": "체험이 3일 더 길어졌어요. 앱을 열어 동료들과 계속 일하세요."
         }
+    },
+    "moreTime": {
+        "title": "시간이 더 필요하세요?",
+        "description": "{count, plural, other {체험이 하루 안에 끝나요. 무료로 #일 더 받으세요.}}",
+        "claim": "{count, plural, other {#일 추가}}",
+        "notNow": "나중에",
+        "addedTitle": "{count, plural, other {#일 추가됨}}",
+        "addedDescription": "체험이 이제 {date}에 끝나요.",
+        "close": "닫기",
+        "failed": "일수를 추가하지 못했어요"
     }
 }

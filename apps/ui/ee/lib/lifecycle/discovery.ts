@@ -58,6 +58,7 @@ export type WorkspaceRow = {
     organization_id: string | null
     renewal_reminder_at: string | null
     renewal_reminder_user_id: string | null
+    trial_more_time_at: string | null
     // What the workspace's onboarding learned, read from workspace_onboarding and kept beside the
     // row because the recommendation email is the only thing that needs it.
     onboarding_answers: unknown
@@ -78,6 +79,7 @@ const WORKSPACE_COLUMNS = [
     'onboarded_at',
     'renewal_reminder_at',
     'renewal_reminder_user_id',
+    'trial_more_time_at',
     'boxes_archived_at',
     'payment_failed_at',
     'organization_id',
@@ -192,13 +194,14 @@ async function findRunningTrials(supabase: Client, now: Date): Promise<Set<numbe
 }
 
 // What the trial's calendar reads for each person and workspace: the steps done, whether WhatsApp
-// reaches them, and when each trial message went.
+// reaches them, when each trial message went, and the days they had the web app open.
 async function loadCalendarFacts(supabase: Client, userIds: string[], workspaceIds: number[], now: Date) {
     const since = new Date(now.getTime() - TRIAL_MAX_DAYS * DAY_MS).toISOString()
-    const [steps, phones, messages] = await Promise.all([
+    const [steps, phones, messages, webDays] = await Promise.all([
         selectInBatches(workspaceIds, batch => selectAll(supabase, 'workspace_getting_started', ['workspace_id', 'item'] as const, { workspace_id: batch }, { column: 'workspace_id' })).then(result => rowsOrThrow('workspace_getting_started', result)),
         selectInBatches(userIds, batch => selectAll(supabase, 'user_phones', ['user_id', ...RECIPIENT_COLUMNS] as const, { user_id: batch }, { column: 'user_id' })).then(result => rowsOrThrow('user_phones', result)),
         selectInBatches(userIds, batch => selectAll(supabase, 'whatsapp_messages', ['user_id', 'template_key', 'created_at', 'status'] as const, { user_id: batch, created_at: { gte: since } }, { column: 'created_at' })).then(result => rowsOrThrow('whatsapp_messages', result)),
+        selectInBatches(userIds, batch => selectAll(supabase, 'user_active_days', ['user_id', 'workspace_id', 'day'] as const, { user_id: batch, day: { gte: since.slice(0, 10) } }, { column: 'day' })).then(result => rowsOrThrow('user_active_days', result)),
     ])
     const stepsDone = new Map<number, Set<string>>()
     for (const row of steps) stepsDone.set(row.workspace_id, (stepsDone.get(row.workspace_id) ?? new Set()).add(row.item))
@@ -212,7 +215,12 @@ async function loadCalendarFacts(supabase: Client, userIds: string[], workspaceI
         if (!earlier || at < earlier) sent.set(row.template_key, at)
         whatsappSent.set(row.user_id, sent)
     }
-    return { stepsDone, reachable, whatsappSent }
+    const webDaysOf = new Map<string, Set<string>>()
+    for (const row of webDays) {
+        const key = `${row.user_id}:${row.workspace_id}`
+        webDaysOf.set(key, (webDaysOf.get(key) ?? new Set()).add(row.day))
+    }
+    return { stepsDone, reachable, whatsappSent, webDaysOf }
 }
 
 // The workspaces a declined payment has just paused.
@@ -312,8 +320,8 @@ function foundersOf(members: MemberRow[]): Map<number, string> {
 
 // The latest sign of life of each person: the web app's presence beat and the last day the mobile
 // app called the hub inside the inactivity window. Older app days cannot change the answer.
-async function loadLastSeen(supabase: Client, userIds: string[], now: Date): Promise<{ presence: Map<string, Date>; appDays: Map<string, Date> }> {
-    if (userIds.length === 0) return { presence: new Map(), appDays: new Map() }
+async function loadLastSeen(supabase: Client, userIds: string[], now: Date): Promise<{ presence: Map<string, Date>; appDays: Map<string, Date>; appDaySets: Map<string, Set<string>> }> {
+    if (userIds.length === 0) return { presence: new Map(), appDays: new Map(), appDaySets: new Map() }
     const since = new Date(now.getTime() - MARKETING_INACTIVE_AFTER_MS).toISOString().slice(0, 10)
     const [presenceRows, dayRows] = await Promise.all([
         selectInBatches(userIds, batch => selectAll(supabase, 'user_presence', ['user_id', 'last_seen_at'] as const, { user_id: batch }, { column: 'user_id' })).then(result => rowsOrThrow('user_presence', result)),
@@ -321,12 +329,14 @@ async function loadLastSeen(supabase: Client, userIds: string[], now: Date): Pro
     ])
     const presence = new Map(presenceRows.map(row => [row.user_id, new Date(row.last_seen_at)]))
     const appDays = new Map<string, Date>()
+    const appDaySets = new Map<string, Set<string>>()
     for (const row of dayRows) {
         const day = new Date(row.day)
         const current = appDays.get(row.user_id)
         if (!current || day > current) appDays.set(row.user_id, day)
+        appDaySets.set(row.user_id, (appDaySets.get(row.user_id) ?? new Set()).add(row.day))
     }
-    return { presence, appDays }
+    return { presence, appDays, appDaySets }
 }
 
 async function loadAgentNames(supabase: Client, agentIds: string[]): Promise<Map<string, string>> {
@@ -447,6 +457,8 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             successfulRuns: runs.successesByWorkspace.get(user.workspace_id) ?? 0,
             idleAgents: idleAgents.get(user.workspace_id) ?? [],
             firstAgent: firstAgents.get(user.workspace_id) ?? null,
+            activeDays: new Set([...(calendar.webDaysOf.get(`${user.id}:${user.workspace_id}`) ?? []), ...(lastSeen.appDaySets.get(user.id) ?? [])]),
+            moreTimeClaimedAt: workspace?.trial_more_time_at ? new Date(workspace.trial_more_time_at) : null,
             recommendationCount: templates ? shortlistTemplates(templates, recommendContext(answers, now)).length : 0,
             sent: sendsFor(sent, user.id, user.workspace_id),
             stepsDone: calendar.stepsDone.get(user.workspace_id) ?? new Set(),

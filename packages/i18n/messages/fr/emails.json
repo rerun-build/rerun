@@ -66,6 +66,7 @@
         "workspacePaused": "Votre workspace {brand} est en pause, tout est conservé jusqu'au {keptUntil}",
         "connectAi": "Connectez votre IA et {agentName} se met au travail",
         "connectTool": "Connectez un outil de travail et {agentName} travaille là où vous travaillez",
+        "moreTime": "Besoin de plus de temps ? Prenez {count} jours de plus",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -401,5 +402,12 @@
         "button": "Connecter un outil",
         "video": "<video>Voyez comment créer un coworker de prospection</video>.",
         "dayOnUs": "Connecter un outil de travail ajoute un jour gratuit à votre essai."
+    },
+    "moreTime": {
+        "preview": "{count} jours d'essai de plus, en un clic",
+        "heading": "Besoin de plus de temps ?",
+        "body": "Vous avez souvent repris votre workspace ces derniers jours, et <strong>{agentName}</strong> a encore beaucoup à vous montrer. Prenez {count, plural, one {# jour} other {# jours}} d'essai de plus, sans frais.",
+        "button": "{count, plural, one {Ajouter # jour à mon essai} other {Ajouter # jours à mon essai}}",
+        "footnote": "Votre carte n'est débitée qu'à la fin de l'essai. Vous pouvez toujours résilier en un clic d'ici là."
     }
 }

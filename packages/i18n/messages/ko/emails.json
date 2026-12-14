@@ -66,6 +66,7 @@
         "workspacePaused": "{brand} 워크스페이스가 일시 중지됐어요. 모든 것이 {keptUntil}까지 보관돼요",
         "connectAi": "AI를 연결하면 {agentName}이 일을 시작해요",
         "connectTool": "업무 도구를 연결하면 {agentName}도 같은 곳에서 일해요",
+        "moreTime": "시간이 더 필요하세요? {count}일을 더 받으세요",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -401,5 +402,12 @@
         "button": "도구 연결하기",
         "video": "<video>아웃리치 동료를 만드는 방법 보기</video>.",
         "dayOnUs": "업무 도구를 연결하면 체험 기간이 하루 늘어나요."
+    },
+    "moreTime": {
+        "preview": "{count}일 더 체험, 한 번의 클릭으로",
+        "heading": "시간이 더 필요하세요?",
+        "body": "최근 며칠 동안 자주 찾아 주셨고, <strong>{agentName}</strong>에게는 아직 보여 드릴 게 많아요. 무료로 체험을 {count, plural, other {#일}} 더 받으세요.",
+        "button": "{count, plural, other {내 체험에 #일 추가}}",
+        "footnote": "카드는 체험이 끝날 때만 결제돼요. 그 전에는 언제든 한 번의 클릭으로 취소할 수 있어요."
     }
 }

@@ -10,6 +10,7 @@ import { AppBootCover } from '@/components/layout/AppBootCover'
 import { MachineHealthBanner } from '@/components/layout/MachineHealthBanner'
 import { MobileAppInstallBanner } from '@/components/mobile-app/MobileAppInstallBanner'
 import { ProviderStatusBanner } from '@/components/layout/ProviderStatusBanner'
+import { TrialMoreTimeBanner } from '@rerun/cloud/billing.client'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useWorkspaceView } from '@/components/workspace-view/WorkspaceViewProvider'
 import { DEFAULT_FOREMAN_PLACEMENT, type ForemanPlacement, dockedForemanSide, loadForemanPlacement } from '@/lib/foreman-layout'
@@ -105,6 +106,7 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
             <MobileAppInstallBanner />
             {onboarded && <ProviderStatusBanner />}
             {onboarded && <MachineHealthBanner />}
+            {onboarded && <TrialMoreTimeBanner />}
             <div
                 data-foreman-grid
                 className={cn(

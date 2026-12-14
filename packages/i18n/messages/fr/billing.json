@@ -1328,6 +1328,23 @@
             "button": "Démarrer mon essai gratuit",
             "doneTitle": "Votre essai a déjà démarré",
             "doneSubtitle": "Ouvrez l'app pour retrouver vos coworkers."
+        },
+        "more_time": {
+            "title": "Prenez 3 jours d'essai de plus",
+            "subtitle": "Vous avez souvent repris {workspace} : votre essai gagne 3 jours, sans frais. Votre carte n'est débitée qu'à la fin de l'essai.",
+            "button": "Ajouter 3 jours à mon essai",
+            "doneTitle": "Vos 3 jours en plus sont ajoutés",
+            "doneSubtitle": "Votre essai dure 3 jours de plus. Ouvrez l'app pour continuer avec vos coworkers."
         }
+    },
+    "moreTime": {
+        "title": "Besoin de plus de temps ?",
+        "description": "{count, plural, one {Votre essai se termine dans moins d'un jour. Prenez # jour de plus, sans frais.} other {Votre essai se termine dans moins d'un jour. Prenez # jours de plus, sans frais.}}",
+        "claim": "{count, plural, one {Ajouter # jour} other {Ajouter # jours}}",
+        "notNow": "Pas maintenant",
+        "addedTitle": "{count, plural, one {# jour ajouté} other {# jours ajoutés}}",
+        "addedDescription": "Votre essai se termine maintenant le {date}.",
+        "close": "Fermer",
+        "failed": "Les jours n'ont pas pu être ajoutés"
     }
 }

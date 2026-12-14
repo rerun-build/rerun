@@ -66,6 +66,7 @@
         "workspacePaused": "סביבת העבודה שלך ב-{brand} מושהית, הכול נשמר עד {keptUntil}",
         "connectAi": "לחבר את ה-AI שלך, ו-{agentName} מתחיל לעבוד",
         "connectTool": "חבר כלי עבודה, ו-{agentName} יעבוד איפה שאתה עובד",
+        "moreTime": "צריך עוד זמן? קח עוד {count} ימים",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -401,5 +402,12 @@
         "button": "חבר כלי",
         "video": "<video>ראה איך בונים עמית לפנייה ללקוחות</video>.",
         "dayOnUs": "חיבור כלי עבודה מוסיף יום חינם לתקופת הניסיון."
+    },
+    "moreTime": {
+        "preview": "{count} ימי ניסיון נוספים, בלחיצה אחת",
+        "heading": "צריך עוד זמן?",
+        "body": "חזרת אלינו שוב ושוב בימים האחרונים, ול-<strong>{agentName}</strong> עדיין יש הרבה מה להראות לך. קח {count, plural, one {יום ניסיון נוסף} two {יומיים נוספים של ניסיון} other {# ימי ניסיון נוספים}}, בלי חיוב.",
+        "button": "{count, plural, one {הוסף יום אחד לניסיון שלי} two {הוסף יומיים לניסיון שלי} other {הוסף # ימים לניסיון שלי}}",
+        "footnote": "הכרטיס שלך יחויב רק כשהניסיון יסתיים. עד אז אפשר עדיין לבטל בלחיצה אחת."
     }
 }

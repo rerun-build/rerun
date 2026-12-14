@@ -14,6 +14,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'workspace_paused',
     'connect_ai',
     'founder_note',
+    'more_time',
     'connect_tool',
     'team_invite',
     'automate_agent',
@@ -87,6 +88,11 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     connect_ai: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
     // A day into the trial, from a co-founder. Once per workspace.
     founder_note: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
+    // The last day of a trial its owner kept coming back to (ee/lib/billing/more-time.ts), when the
+    // WhatsApp message cannot carry the offer. Once per workspace. Urgent: the offer ends with the
+    // trial, and the day-before reminder opens at the same moment and would otherwise take the day.
+    // It still counts among the trial's marketing emails.
+    more_time: { category: 'product', scope: 'workspace', urgent: true, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
     // The trial's fourth day: one of the three, the first that applies (decide.ts, followUpOf).
     connect_tool: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 2 * DAY, rank: 8 },
     team_invite: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 2 * DAY, rank: 8 },

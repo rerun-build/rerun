@@ -29,6 +29,7 @@ function signals(overrides: Partial<TrialSignals> = {}): TrialSignals {
         sent: new Set(),
         sendable: () => true,
         emailedRecently: new Set(),
+        moreTimeOffered: false,
         ...overrides,
     }
 }
@@ -145,3 +146,18 @@ describe('the three actions', () => {
     })
 })
 
+describe('the offer of the last day', () => {
+    it('takes the place of the recap for someone it applies to, once', () => {
+        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true })).toEqual({ key: 'trial_more_time', day: 4 })
+        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true, sent: new Set(['trial_more_time']) })).toEqual({ key: 'trial_week_recap', day: 4 })
+        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: false })).toEqual({ key: 'trial_week_recap', day: 4 })
+    })
+
+    it('leaves the recap until Bird approves the template', () => {
+        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true, sendable: key => key !== 'trial_more_time' })).toEqual({ key: 'trial_week_recap', day: 4 })
+    })
+
+    it('never goes to a trial cancelled since', () => {
+        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true, cancelled: true })).toEqual({ skip: 'access_ending' })
+    })
+})

@@ -66,6 +66,7 @@
         "workspacePaused": "Je {brand}-workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
         "connectAi": "Koppel je AI en {agentName} gaat aan de slag",
         "connectTool": "Koppel een werktool en {agentName} werkt waar jij werkt",
+        "moreTime": "Meer tijd nodig? Neem {count} extra dagen",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -401,5 +402,12 @@
         "button": "Koppel een tool",
         "video": "<video>Zie hoe je een outreach-coworker bouwt</video>.",
         "dayOnUs": "Als je een werktool koppelt, krijg je een gratis dag bij je proefperiode."
+    },
+    "moreTime": {
+        "preview": "{count} extra dagen proefperiode, met één klik",
+        "heading": "Meer tijd nodig?",
+        "body": "Je bent de afgelopen dagen vaak teruggekomen, en <strong>{agentName}</strong> heeft nog veel om te laten zien. Neem {count, plural, one {# extra dag} other {# extra dagen}} proefperiode, gratis.",
+        "button": "{count, plural, one {# dag aan mijn proefperiode toevoegen} other {# dagen aan mijn proefperiode toevoegen}}",
+        "footnote": "Je kaart wordt pas belast als de proefperiode eindigt. Tot dan kun je nog altijd met één klik opzeggen."
     }
 }

@@ -1328,6 +1328,23 @@
             "button": "開始我的免費試用",
             "doneTitle": "您的試用已開始",
             "doneSubtitle": "開啟應用程式即可查看您的同事。"
+        },
+        "more_time": {
+            "title": "再領取 3 天試用",
+            "subtitle": "您常常回到 {workspace}：您的試用增加 3 天，免費。試用結束時才會從信用卡扣款。",
+            "button": "為我的試用增加 3 天",
+            "doneTitle": "您的 3 天額外試用已新增",
+            "doneSubtitle": "您的試用延長了 3 天。開啟應用程式，繼續和您的同事一起工作。"
         }
+    },
+    "moreTime": {
+        "title": "需要更多時間？",
+        "description": "{count, plural, other {您的試用將在不到一天內結束。免費再領取 # 天。}}",
+        "claim": "{count, plural, other {增加 # 天}}",
+        "notNow": "稍後再說",
+        "addedTitle": "{count, plural, other {已增加 # 天}}",
+        "addedDescription": "您的試用現在於 {date} 結束。",
+        "close": "關閉",
+        "failed": "無法新增天數"
     }
 }

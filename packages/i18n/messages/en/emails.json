@@ -90,7 +90,8 @@
         "runAlert": "Alert: {sentence}",
         "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}",
         "connectAi": "Plug in your AI and {agentName} gets to work",
-        "connectTool": "Connect a work tool and {agentName} works where you work"
+        "connectTool": "Connect a work tool and {agentName} works where you work",
+        "moreTime": "Need more time? Take {count} more days"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -424,5 +425,12 @@
         "button": "Connect a tool",
         "video": "<video>See how to build an outreach coworker</video>.",
         "dayOnUs": "Connecting a work tool adds a free day to your trial."
+    },
+    "moreTime": {
+        "preview": "{count} more days of trial, in one click",
+        "heading": "Need more time?",
+        "body": "You kept coming back these last days, and <strong>{agentName}</strong> still has plenty to show you. Take {count, plural, one {# more day} other {# more days}} of trial, at no charge.",
+        "button": "{count, plural, one {Add # day to my trial} other {Add # days to my trial}}",
+        "footnote": "Your card is charged only when the trial ends. You can still cancel in one click before then."
     }
 }

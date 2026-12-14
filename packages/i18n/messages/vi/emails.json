@@ -66,6 +66,7 @@
         "workspacePaused": "Workspace {brand} của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
         "connectAi": "Kết nối AI của bạn để {agentName} bắt tay vào việc",
         "connectTool": "Kết nối một công cụ làm việc để {agentName} làm việc ở nơi bạn làm việc",
+        "moreTime": "Cần thêm thời gian? Nhận thêm {count} ngày",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -401,5 +402,12 @@
         "button": "Kết nối công cụ",
         "video": "<video>Xem cách tạo coworker chuyên tiếp cận khách hàng</video>.",
         "dayOnUs": "Kết nối một công cụ làm việc sẽ được tặng thêm một ngày dùng thử miễn phí."
+    },
+    "moreTime": {
+        "preview": "Thêm {count} ngày dùng thử, chỉ một cú nhấp",
+        "heading": "Cần thêm thời gian?",
+        "body": "Mấy ngày qua bạn quay lại khá thường xuyên, và <strong>{agentName}</strong> vẫn còn nhiều thứ để cho bạn xem. Nhận thêm {count, plural, other {# ngày}} dùng thử, miễn phí.",
+        "button": "{count, plural, other {Thêm # ngày vào bản dùng thử của tôi}}",
+        "footnote": "Thẻ của bạn chỉ bị trừ tiền khi bản dùng thử kết thúc. Trước đó bạn vẫn có thể hủy chỉ với một cú nhấp."
     }
 }

@@ -1328,6 +1328,23 @@
             "button": "Bắt đầu dùng thử miễn phí",
             "doneTitle": "Bạn đã bắt đầu dùng thử",
             "doneSubtitle": "Hãy mở ứng dụng để xem coworker của bạn."
+        },
+        "more_time": {
+            "title": "Nhận thêm 3 ngày dùng thử",
+            "subtitle": "Bạn đã quay lại {workspace} nhiều lần: bản dùng thử của bạn được thêm 3 ngày, miễn phí. Thẻ của bạn chỉ bị trừ tiền khi bản dùng thử kết thúc.",
+            "button": "Thêm 3 ngày vào bản dùng thử của tôi",
+            "doneTitle": "3 ngày thêm của bạn đã được thêm",
+            "doneSubtitle": "Bản dùng thử của bạn dài thêm 3 ngày. Hãy mở ứng dụng để tiếp tục cùng các coworker của bạn."
         }
+    },
+    "moreTime": {
+        "title": "Cần thêm thời gian?",
+        "description": "{count, plural, other {Bản dùng thử của bạn kết thúc trong chưa đầy một ngày. Nhận thêm # ngày, miễn phí.}}",
+        "claim": "{count, plural, other {Thêm # ngày}}",
+        "notNow": "Để sau",
+        "addedTitle": "{count, plural, other {Đã thêm # ngày}}",
+        "addedDescription": "Bản dùng thử của bạn giờ kết thúc vào {date}.",
+        "close": "Đóng",
+        "failed": "Không thể thêm các ngày"
     }
 }

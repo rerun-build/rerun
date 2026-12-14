@@ -66,6 +66,7 @@
         "workspacePaused": "Il tuo workspace {brand} è in pausa, tutto resta salvato fino al {keptUntil}",
         "connectAi": "Collega la tua AI e {agentName} si mette al lavoro",
         "connectTool": "Collega uno strumento di lavoro e {agentName} lavora dove lavori tu",
+        "moreTime": "Ti serve più tempo? Prendi altri {count} giorni",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -401,5 +402,12 @@
         "button": "Collega uno strumento",
         "video": "<video>Guarda come creare un coworker per l'outreach</video>.",
         "dayOnUs": "Collegare uno strumento di lavoro aggiunge un giorno gratis alla prova."
+    },
+    "moreTime": {
+        "preview": "{count} giorni di prova in più, con un clic",
+        "heading": "Ti serve più tempo?",
+        "body": "Negli ultimi giorni hai fatto spesso un salto da noi, e <strong>{agentName}</strong> ha ancora molto da mostrarti. Prendi {count, plural, one {# giorno} other {# giorni}} di prova in più, senza costi.",
+        "button": "{count, plural, one {Aggiungi # giorno alla mia prova} other {Aggiungi # giorni alla mia prova}}",
+        "footnote": "La tua carta viene addebitata solo alla fine della prova. Fino ad allora puoi comunque annullare con un clic."
     }
 }

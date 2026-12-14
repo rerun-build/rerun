@@ -27,6 +27,8 @@ export const WHATSAPP_TEMPLATES = {
     trial_connect_ai: { slug: 'rerun_trial_connect_ai', category: 'marketing', languages: [] },
     trial_connect_channels: { slug: 'rerun_trial_connect_channels', category: 'marketing', languages: [] },
     trial_invite_team: { slug: 'rerun_trial_invite_team', category: 'marketing', languages: [] },
+    // The offer of the last day, in place of the recap. Not approved yet either.
+    trial_more_time: { slug: 'rerun_trial_more_time', category: 'marketing', languages: [] },
 } as const satisfies Record<string, { slug: string; category: WhatsAppCategory; languages: readonly WhatsAppLanguage[] }>
 
 // A template sends once Bird has approved it in at least one language.
@@ -180,6 +182,11 @@ export function trialConnectChannelsMessage(input: CoworkerVoice & { coworker: s
 
 export function trialInviteTeamMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
     return voiced('trial_invite_team', input, { coworker: input.coworker })
+}
+
+// `path` is the signed link that adds the days: one tap, no sign-in.
+export function trialMoreTimeMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
+    return voiced('trial_more_time', input, { coworker: input.coworker })
 }
 
 export function trialWeekRecapMessage(input: CoworkerVoice & { taskCount: number }): WhatsAppMessage {

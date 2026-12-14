@@ -9,6 +9,7 @@ import {
     AutomateAgent,
     ConnectAi,
     ConnectTool,
+    MoreTime,
     OnboardingResume,
     PaymentFailed,
     RenewalReminder,
@@ -141,6 +142,10 @@ export function sendTrialStartedEmail(recipient: Recipient, input: { workspaceNa
 
 export function sendConnectAiEmail(recipient: Recipient, input: { agentName: string; connectUrl: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'connect_ai', translatorFor(recipient)('subjects.connectAi', { agentName: input.agentName }), React.createElement(ConnectAi, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendMoreTimeEmail(recipient: Recipient, input: { agentName: string; days: number; claimUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
+    return deliver(recipient, 'more_time', translatorFor(recipient)('subjects.moreTime', { count: input.days }), React.createElement(MoreTime, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendConnectToolEmail(recipient: Recipient, input: { agentName: string; toolName?: string; connectUrl: string; videoUrl?: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {

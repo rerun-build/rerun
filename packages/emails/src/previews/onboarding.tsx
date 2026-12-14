@@ -3,6 +3,7 @@ import AgentRecommendations from "../../emails/agent-recommendations";
 import AutomateAgent from "../../emails/automate-agent";
 import ConnectAi from "../../emails/connect-ai";
 import ConnectTool from "../../emails/connect-tool";
+import MoreTime from "../../emails/more-time";
 import OnboardingResume from "../../emails/onboarding-resume";
 import TeamInvite from "../../emails/team-invite";
 import { type EmailPreview, APP_URL, RECOMMENDED, RECOMMENDED_NO_IMAGE } from "./shared";
@@ -144,5 +145,11 @@ export const ONBOARDING_PREVIEWS: EmailPreview[] = [
     group: "Automate coworker",
     label: "Day 4: a task that runs on its own",
     element: <AutomateAgent agentName="Atlas" scheduleUrl={`${APP_URL}/?agent=8f2b&tab=scheduled`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+  },
+  {
+    id: "more-time",
+    group: "More time",
+    label: "Last day: three more days",
+    element: <MoreTime agentName="Atlas" days={3} claimUrl={`${APP_URL}/go/token`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
 ];

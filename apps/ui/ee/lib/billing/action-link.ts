@@ -1,12 +1,13 @@
 // A link an email carries to do one billing step without signing in first: pay for a workspace
-// (`checkout`), or start its trial without a card (`trial`). It names the workspace and the person
+// (`checkout`), start its trial without a card (`trial`), or take the three more days its last day
+// offers (`more_time`). It names the workspace and the person
 // it was written to, and stops working after a week. Following it only opens a page; the step runs
 // when that person clicks its button, so a mail scanner that fetches every link starts nothing.
 //
 // No 'server-only': the lifecycle emails that write these links are sent from Trigger.dev tasks.
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
-export const ACTION_LINK_ACTIONS = ['checkout', 'trial'] as const
+export const ACTION_LINK_ACTIONS = ['checkout', 'trial', 'more_time'] as const
 export type ActionLinkAction = (typeof ACTION_LINK_ACTIONS)[number]
 
 export type ActionLink = { action: ActionLinkAction; userId: string; workspaceId: number; expiresAt: number }

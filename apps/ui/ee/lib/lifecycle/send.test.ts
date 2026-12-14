@@ -26,6 +26,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendAutomateAgentEmail: vi.fn(),
     sendConnectAiEmail: vi.fn(),
     sendConnectToolEmail: vi.fn(),
+    sendMoreTimeEmail: vi.fn(),
     sendFounderNoteEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
@@ -76,6 +77,8 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         successfulRuns: 0,
         idleAgents: [],
         firstAgent: null,
+        activeDays: new Set(),
+        moreTimeClaimedAt: null,
         recommendationCount: 0,
         sent: [],
         stepsDone: new Set(),
@@ -94,6 +97,7 @@ const workspace: WorkspaceRow = {
     plan: 'base',
     trial_started_at: null,
     trial_ends_at: null,
+    trial_more_time_at: null,
     subscription_status: 'trialing',
     subscription_cancel_at: null,
     payment_failed_at: null,
@@ -226,6 +230,11 @@ describe('deliverLifecycleEmail', () => {
             await expect(deliver(input('agent_idle', { candidate: { agentId: 'agent-1' } }))).resolves.toEqual({ sent: false, reason: 'coworker no longer idle' })
             expect(emails.sendAgentIdleEmail).not.toHaveBeenCalled()
             expect(emailBoardBanner).not.toHaveBeenCalled()
+        })
+
+        it('drops the offer of the last day once it no longer applies', async () => {
+            await expect(deliver(input('more_time'))).resolves.toEqual({ sent: false, reason: 'offer no longer applies' })
+            expect(emails.sendMoreTimeEmail).not.toHaveBeenCalled()
         })
 
         it('drops the fourth-day email once its action is done', async () => {

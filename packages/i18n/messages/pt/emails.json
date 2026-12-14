@@ -66,6 +66,7 @@
         "workspacePaused": "Seu workspace do {brand} está pausado, tudo fica guardado até {keptUntil}",
         "connectAi": "Conecte sua IA e {agentName} começa a trabalhar",
         "connectTool": "Conecte uma ferramenta de trabalho e {agentName} trabalha onde você trabalha",
+        "moreTime": "Precisa de mais tempo? Leve mais {count} dias",
         "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
         "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã"
     },
@@ -401,5 +402,12 @@
         "button": "Conectar uma ferramenta",
         "video": "<video>Veja como criar um coworker de prospecção</video>.",
         "dayOnUs": "Conectar uma ferramenta de trabalho adiciona um dia grátis ao seu teste."
+    },
+    "moreTime": {
+        "preview": "Mais {count} dias de teste, em um clique",
+        "heading": "Precisa de mais tempo?",
+        "body": "Você voltou várias vezes nos últimos dias, e <strong>{agentName}</strong> ainda tem muito para mostrar. Leve {count, plural, one {# dia} other {# dias}} a mais de teste, sem custo.",
+        "button": "{count, plural, one {Adicionar # dia ao meu teste} other {Adicionar # dias ao meu teste}}",
+        "footnote": "Seu cartão só é cobrado quando o teste termina. Você ainda pode cancelar em um clique antes disso."
     }
 }

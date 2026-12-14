@@ -1,5 +1,7 @@
 import type { EmailCategory } from '@/lib/notifications/prefs'
+import { isMoreTimeOffered, moreTimeOpensAt } from '@/ee/lib/billing/more-time'
 import { isInactive } from '@/lib/notifications/marketing-audience'
+import { isTemplateApproved } from '@/lib/whatsapp/templates'
 import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
     ACTIVATION_SEQUENCES,
@@ -71,6 +73,10 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     idleAgents: LifecycleAgent[]
     // The oldest coworker of the workspace, the one the trial's emails speak of.
     firstAgent: { id: string; name: string } | null
+    // The days, `YYYY-MM-DD`, this person had the web app open on the workspace or the mobile app open.
+    activeDays: ReadonlySet<string>
+    // When the offer of the trial's last day was taken, if it was.
+    moreTimeClaimedAt: Date | null
     // How many templates the deterministic shortlist would put in front of this account. The email
     // needs two; the send path recomputes it and can still back out.
     recommendationCount: number
@@ -189,6 +195,13 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.isFounder || !snapshot.signedUpAt || snapshot.onboardingCompletedAt || snapshot.onboardingStep === 'trial') return null
             if (inTrial(snapshot, now)) return { agentId: null, agentName: null, at: new Date(snapshot.trialStartedAt.getTime() + CONNECT_AI_AFTER_MS), delayMs: 0 }
             return { agentId: null, agentName: null, at: snapshot.signedUpAt }
+        }
+        case 'more_time': {
+            // The WhatsApp message carries the offer wherever it can; the app shows it either way.
+            if (!snapshot.isFounder || !inTrial(snapshot, now) || !snapshot.trialEndsAt) return null
+            if (snapshot.whatsappReachable && isTemplateApproved('trial_more_time')) return null
+            const facts = { trialing: true, startedAt: snapshot.trialStartedAt, endsAt: snapshot.trialEndsAt, cancelling: !!snapshot.subscriptionCancelAt, hasCard: snapshot.stepsDone.has('payment_method'), claimedAt: snapshot.moreTimeClaimedAt, activeDays: snapshot.activeDays }
+            return isMoreTimeOffered(facts, now) ? { agentId: null, agentName: null, at: moreTimeOpensAt(snapshot.trialEndsAt) } : null
         }
         case 'founder_note': {
             if (!snapshot.isFounder || !inTrial(snapshot, now)) return null

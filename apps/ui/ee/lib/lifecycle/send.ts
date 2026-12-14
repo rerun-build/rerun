@@ -18,6 +18,7 @@ import {
     sendAutomateAgentEmail,
     sendConnectAiEmail,
     sendConnectToolEmail,
+    sendMoreTimeEmail,
     sendFounderNoteEmail,
     sendOnboardingResumeEmail,
     sendRenewalReminderEmail,
@@ -29,6 +30,7 @@ import {
     sendWorkspacePausedEmail,
 } from '@/ee/lib/email/lifecycle-emails'
 import { actionLinkUrl } from '@/ee/lib/billing/action-link'
+import { isMoreTimeOffered, loadMoreTimeFacts, MORE_TIME_DAYS } from '@/ee/lib/billing/more-time'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { formatAmount, isWhiteLabel, type Brand } from '@rerun/contracts'
@@ -349,6 +351,23 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         deletionLabel: dateLabel(archive.expiresAt),
                         agentCount: snapshot.agentCount,
                         billingUrl,
+                        boardUrl,
+                    }),
+            }
+        }
+
+        case 'more_time': {
+            const facts = await loadMoreTimeFacts(supabase, candidate.workspaceId, candidate.userId)
+            if (!facts || !isMoreTimeOffered(facts, now)) return { skip: 'offer no longer applies' }
+            // The getting-started row can outlive a card removed since; the email promises no charge until the end.
+            if (!(await trialHasCard(workspace?.stripe_customer_id ?? null))) return { skip: 'no card on the trial' }
+            const boardUrl = await banner('working')
+            return {
+                send: () =>
+                    sendMoreTimeEmail(to, {
+                        agentName: snapshot.firstAgent?.name ?? t('teamInvite.fallbackAgent'),
+                        days: MORE_TIME_DAYS,
+                        claimUrl: actionLinkUrl(appUrl, 'more_time', candidate.userId, candidate.workspaceId, now),
                         boardUrl,
                     }),
             }

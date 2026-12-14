@@ -5204,6 +5204,7 @@ export type Database = {
           subscription_status: string | null
           timezone: string | null
           trial_ends_at: string | null
+          trial_more_time_at: string | null
           trial_started_at: string | null
           waitlisted_at: string | null
         }
@@ -5259,6 +5260,7 @@ export type Database = {
           subscription_status?: string | null
           timezone?: string | null
           trial_ends_at?: string | null
+          trial_more_time_at?: string | null
           trial_started_at?: string | null
           waitlisted_at?: string | null
         }
@@ -5314,6 +5316,7 @@ export type Database = {
           subscription_status?: string | null
           timezone?: string | null
           trial_ends_at?: string | null
+          trial_more_time_at?: string | null
           trial_started_at?: string | null
           waitlisted_at?: string | null
         }

@@ -66,6 +66,7 @@
         "workspacePaused": "您的 {brand} 工作区已暂停，所有内容将保留至 {keptUntil}",
         "connectAi": "接入您的 AI，{agentName} 就能开工",
         "connectTool": "接入一个工作工具，{agentName} 就在您工作的地方工作",
+        "moreTime": "需要更多时间？再领取 {count} 天",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
     },
@@ -401,5 +402,12 @@
         "button": "接入工具",
         "video": "<video>看看如何创建一个负责客户开拓的同事</video>。",
         "dayOnUs": "接入一个工作工具，试用期可额外增加一天。"
+    },
+    "moreTime": {
+        "preview": "多 {count} 天试用，一键搞定",
+        "heading": "需要更多时间？",
+        "body": "这几天您常常回来，<strong>{agentName}</strong> 还有很多可以展示给您。免费延长 {count, plural, other {# 天}} 试用。",
+        "button": "{count, plural, other {为我的试用增加 # 天}}",
+        "footnote": "试用结束时才会从银行卡扣款。在此之前，您仍可一键取消。"
     }
 }

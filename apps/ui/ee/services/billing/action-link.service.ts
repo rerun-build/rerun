@@ -12,6 +12,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { CARD_TRIAL_SELECTION, PLAN_CARD_SETUP_KIND, PLAN_PAYMENT_METHOD_TYPES, planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
 import { ensureStripeCustomerFor } from './customer'
+import { claimMoreTime, moreTimeClaimed, readMoreTimeOffer } from './more-time.service'
 import { planLineItems } from './selection'
 import { subscriptionHasPaymentMethod } from './subscription'
 
@@ -42,6 +43,7 @@ async function hasCard(subscriptionId: string): Promise<boolean> {
 
 // Whether the step is still ahead of the workspace. A trial running without a card still owes one.
 async function stepAhead(link: ActionLink, workspace: LinkWorkspace): Promise<boolean> {
+    if (link.action === 'more_time') return (await readMoreTimeOffer(workspace.id, link.userId)).offered
     if (link.action === 'trial') return !workspace.trial_ends_at && !isSubscriptionEntitled(workspace.subscription_status)
     if (workspace.subscription_status === 'past_due') return true
     if (workspace.subscription_status === 'trialing' && workspace.stripe_subscription_id) return !(await hasCard(workspace.stripe_subscription_id))
@@ -52,7 +54,10 @@ export async function readActionLink(token: string): Promise<ActionLinkState> {
     const loaded = await loadLink(token)
     if (!loaded) return { kind: 'invalid' }
     const { link, workspace } = loaded
-    return (await stepAhead(link, workspace)) ? { kind: 'ready', action: link.action, workspaceName: workspace.name } : { kind: 'done', action: link.action }
+    if (await stepAhead(link, workspace)) return { kind: 'ready', action: link.action, workspaceName: workspace.name }
+    // An offer that ended without being taken has nothing done to show.
+    if (link.action === 'more_time' && !(await moreTimeClaimed(workspace.id))) return { kind: 'invalid' }
+    return { kind: 'done', action: link.action }
 }
 
 async function emailOf(userId: string): Promise<string | null> {
@@ -68,6 +73,12 @@ export async function runActionLink(token: string): Promise<string> {
     if (!loaded) return `${origin}/go/${token}`
     const { link, workspace } = loaded
     if (!(await stepAhead(link, workspace))) return `${origin}/`
+
+    // Back to its own page, which now says the days are there: the person may not be signed in here.
+    if (link.action === 'more_time') {
+        await claimMoreTime(workspace.id, link.userId)
+        return `${origin}/go/${token}`
+    }
 
     const email = await emailOf(link.userId)
     if (link.action === 'trial') {

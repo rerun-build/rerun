@@ -1328,6 +1328,23 @@
             "button": "Începeți proba gratuită",
             "doneTitle": "Perioada dumneavoastră de probă a început deja",
             "doneSubtitle": "Deschideți aplicația pentru a vă vedea coworkerii."
+        },
+        "more_time": {
+            "title": "Luați încă 3 zile de probă",
+            "subtitle": "Ați revenit des la {workspace}: proba primește încă 3 zile, fără costuri. Cardul este debitat doar când se încheie.",
+            "button": "Adăugați 3 zile la proba mea",
+            "doneTitle": "Cele 3 zile suplimentare au fost adăugate",
+            "doneSubtitle": "Proba dumneavoastră durează cu 3 zile mai mult. Deschideți aplicația ca să continuați cu coworkerii dumneavoastră."
         }
+    },
+    "moreTime": {
+        "title": "Aveți nevoie de mai mult timp?",
+        "description": "Proba se încheie în mai puțin de o zi. {count, plural, one {Luați încă # zi} few {Luați încă # zile} other {Luați încă # de zile}}, fără costuri.",
+        "claim": "{count, plural, one {Adăugați # zi} few {Adăugați # zile} other {Adăugați # de zile}}",
+        "notNow": "Nu acum",
+        "addedTitle": "{count, plural, one {# zi adăugată} few {# zile adăugate} other {# de zile adăugate}}",
+        "addedDescription": "Proba se încheie acum pe {date}.",
+        "close": "Închide",
+        "failed": "Zilele nu au putut fi adăugate"
     }
 }

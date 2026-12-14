@@ -251,7 +251,7 @@ export interface AnalyticsEventMap {
     // The 3D board or the Simple view, picked by hand in the workspace menu.
     workspace_view_switched: { view: 'board' | 'simple' }
     // Days added to a running trial, and what earned them.
-    trial_extended: { days: number; source: 'getting_started'; step?: 'ai_provider' | 'work_tool' | 'invite' }
+    trial_extended: { days: number; source: 'getting_started' | 'more_time'; step?: 'ai_provider' | 'work_tool' | 'invite' }
     // The logos ticked under the line of work: how many, and whether they changed the guess of the sector.
     onboarding_tools_answered: { count: number; changed: boolean }
     // The welcome card's submit. `industry` is where the card ended: picked by hand, or decided from

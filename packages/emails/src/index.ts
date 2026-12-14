@@ -45,6 +45,8 @@ export type { FounderNoteInput } from "../emails/founder-note";
 export { default as ConnectAi } from "../emails/connect-ai";
 export { default as ConnectTool } from "../emails/connect-tool";
 export type { ConnectToolProps } from "../emails/connect-tool";
+export { default as MoreTime } from "../emails/more-time";
+export type { MoreTimeProps } from "../emails/more-time";
 export type { ConnectAiProps } from "../emails/connect-ai";
 
 export { default as OnboardingResume } from "../emails/onboarding-resume";

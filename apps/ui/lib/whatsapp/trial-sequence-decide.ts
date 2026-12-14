@@ -27,6 +27,7 @@ export type TrialMessageKey =
     | 'trial_connect_ai'
     | 'trial_connect_channels'
     | 'trial_invite_team'
+    | 'trial_more_time'
 
 // The three actions that make a trial pay off, in the order the messages ask for them, each with the
 // message that asks for it.
@@ -62,6 +63,8 @@ export type TrialSignals = {
     // The actions an email asked for in the last day: the same subject never goes by both channels
     // within a day.
     emailedRecently: ReadonlySet<TrialAction>
+    // The last day's offer of three more days applies (ee/lib/billing/more-time.ts).
+    moreTimeOffered: boolean
 }
 
 // The first days count from the start of the trial, the recap from its end: a trial the Getting
@@ -90,7 +93,11 @@ function dayStart(start: Date, day: number): number {
 function plannedMessage(signals: TrialSignals, slot: TrialSlot): TrialMessageKey | null {
     const chattedSince = (from: number) => signals.chats.some(at => at.getTime() >= from)
 
-    if (slot.day === slot.lastDay) return signals.doneRuns.length >= RECAP_MIN_TASKS && !signals.recapSent ? 'trial_week_recap' : null
+    if (slot.day === slot.lastDay) {
+        // The offer takes the recap's place; once taken, the recap goes on the new last day.
+        if (signals.moreTimeOffered && !signals.sent.has('trial_more_time') && signals.sendable('trial_more_time')) return 'trial_more_time'
+        return signals.doneRuns.length >= RECAP_MIN_TASKS && !signals.recapSent ? 'trial_week_recap' : null
+    }
 
     switch (slot.day) {
         case 0:

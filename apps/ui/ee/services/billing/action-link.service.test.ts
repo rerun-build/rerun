@@ -5,12 +5,14 @@ import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
 import { readActionLink, runActionLink } from './action-link.service'
+import { claimMoreTime, moreTimeClaimed, readMoreTimeOffer } from './more-time.service'
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.rerun.test' }))
 vi.mock('./customer', () => ({ ensureStripeCustomerFor: vi.fn(async () => 'cus_1') }))
+vi.mock('./more-time.service', () => ({ readMoreTimeOffer: vi.fn(async () => ({ offered: false })), moreTimeClaimed: vi.fn(async () => false), claimMoreTime: vi.fn() }))
 vi.mock('./checkout', async importOriginal => ({
     ...(await importOriginal<typeof import('./checkout')>()),
     planCheckoutParamsFor: vi.fn(async () => ({ mode: 'subscription', customer: 'cus_1', metadata: { workspace_id: '42' } })),
@@ -94,5 +96,26 @@ describe('the billing link of an email', () => {
         vi.mocked(stripe.invoices.list).mockResolvedValue({ data: [{ hosted_invoice_url: 'https://invoice.stripe.test/i' }] } as never)
 
         expect(await runActionLink(token('checkout'))).toBe('https://invoice.stripe.test/i')
+    })
+
+    describe('the three more days of a trial', () => {
+        const trialing = { subscription_status: 'trialing', stripe_subscription_id: 'sub_1', trial_ends_at: '2026-12-20T00:00:00Z' }
+
+        it('offers them while the offer applies, and adds them on the click, back to its own page', async () => {
+            world(trialing)
+            vi.mocked(readMoreTimeOffer).mockResolvedValue({ offered: true, days: 3, endsAt: '2026-12-20T00:00:00Z' })
+            expect(await readActionLink(token('more_time'))).toEqual({ kind: 'ready', action: 'more_time', workspaceName: 'Acme' })
+            expect(await runActionLink(token('more_time'))).toBe(`https://app.rerun.test/go/${token('more_time')}`)
+            expect(claimMoreTime).toHaveBeenCalledWith(42, 'user-1')
+        })
+
+        it('says they are added once taken, and that the link no longer works once the offer ended untaken', async () => {
+            world(trialing)
+            vi.mocked(readMoreTimeOffer).mockResolvedValue({ offered: false })
+            vi.mocked(moreTimeClaimed).mockResolvedValueOnce(true)
+            expect(await readActionLink(token('more_time'))).toEqual({ kind: 'done', action: 'more_time' })
+            expect(await readActionLink(token('more_time'))).toEqual({ kind: 'invalid' })
+            expect(claimMoreTime).not.toHaveBeenCalled()
+        })
     })
 })

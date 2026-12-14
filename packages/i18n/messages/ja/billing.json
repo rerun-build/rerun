@@ -1328,6 +1328,23 @@
             "button": "無料トライアルを始める",
             "doneTitle": "トライアルはすでに始まっています",
             "doneSubtitle": "アプリを開いてコワーカーを確認してください。"
+        },
+        "more_time": {
+            "title": "トライアルをあと3日延長",
+            "subtitle": "{workspace}に何度も来てくださいました。トライアルが無料で3日延びます。カードに請求されるのは終了時だけです。",
+            "button": "トライアルを3日延長する",
+            "doneTitle": "追加の3日を反映しました",
+            "doneSubtitle": "トライアルが3日長くなりました。アプリを開いて、コワーカーとの作業を続けましょう。"
         }
+    },
+    "moreTime": {
+        "title": "もっと時間が必要ですか？",
+        "description": "{count, plural, other {トライアルは1日以内に終了します。無料で#日延長できます。}}",
+        "claim": "{count, plural, other {#日追加}}",
+        "notNow": "今はしない",
+        "addedTitle": "{count, plural, other {#日を追加しました}}",
+        "addedDescription": "トライアルは{date}に終了します。",
+        "close": "閉じる",
+        "failed": "日数を追加できませんでした"
     }
 }

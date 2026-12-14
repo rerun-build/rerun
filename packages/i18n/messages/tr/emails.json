@@ -66,6 +66,7 @@
         "workspacePaused": "{brand} çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
         "connectAi": "Yapay zekanızı bağlayın, {agentName} işe koyulsun",
         "connectTool": "Bir iş aracı bağlayın, {agentName} siz nerede çalışıyorsanız orada çalışsın",
+        "moreTime": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha alın",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -401,5 +402,12 @@
         "button": "Bir araç bağlayın",
         "video": "<video>Müşteri erişimi yapan bir coworker'ı nasıl oluşturacağınızı görün</video>.",
         "dayOnUs": "Bir iş aracı bağlamak deneme sürenize bir ücretsiz gün ekler."
+    },
+    "moreTime": {
+        "preview": "{count} gün daha deneme, tek tıkla",
+        "heading": "Daha fazla zamana mı ihtiyacınız var?",
+        "body": "Son günlerde sık sık geri geldiniz ve <strong>{agentName}</strong> size hâlâ göstereceği çok şey var. Ücretsiz olarak {count, plural, one {# gün} other {# gün}} daha deneme süresi alın.",
+        "button": "{count, plural, one {Denememe # gün ekle} other {Denememe # gün ekle}}",
+        "footnote": "Kartınızdan yalnızca deneme bittiğinde ödeme alınır. O zamana kadar tek tıkla iptal edebilirsiniz."
     }
 }

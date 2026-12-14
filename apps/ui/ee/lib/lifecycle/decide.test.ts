@@ -49,6 +49,8 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         successfulRuns: 0,
         idleAgents: [],
         firstAgent: null,
+        activeDays: new Set(),
+        moreTimeClaimedAt: null,
         recommendationCount: 0,
         sent: [],
         stepsDone: new Set(),
@@ -442,6 +444,31 @@ describe('workspace_paused', () => {
     it('tells a workspace paused again, past the notice of its earlier pause', () => {
         const earlier = sent('workspace_paused', { sentAt: ago(40 * DAY) })
         expect(pickLifecycleEmail(declinedThenPaused({ sent: [earlier] }), NOW)?.sequenceKey).toBe('workspace_paused')
+    })
+})
+
+describe('more_time', () => {
+    const dayOf = (date: Date) => date.toISOString().slice(0, 10)
+    const startedAt = ago(4 * DAY + 18 * HOUR)
+    const backThreeDays = new Set([dayOf(startedAt), dayOf(new Date(startedAt.getTime() + DAY)), dayOf(new Date(startedAt.getTime() + 2 * DAY))])
+    const everythingDone = new Set(['ai_provider', 'work_tool', 'invite', 'payment_method'])
+    const lastDay = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ memberCount: 2, trialStartedAt: startedAt, trialEndsAt: ahead(6 * HOUR), stepsDone: everythingDone, activeDays: backThreeDays, sent: [sent('trial_ending_3d', { sentAt: ago(17 * HOUR) })], ...overrides })
+
+    it('offers more days by email on the last day, right after the day-before reminder', () => {
+        expect(pickLifecycleEmail(lastDay(), NOW)?.sequenceKey).toBe('more_time')
+    })
+
+    it('leaves it to the app for someone who did not come back, has no card, cancelled or took it', () => {
+        expect(pickLifecycleEmail(lastDay({ activeDays: new Set([dayOf(startedAt)]) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(lastDay({ stepsDone: new Set(['ai_provider', 'work_tool', 'invite']) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(lastDay({ subscriptionCancelAt: ahead(6 * HOUR) }), NOW)?.sequenceKey).not.toBe('more_time')
+        expect(pickLifecycleEmail(lastDay({ moreTimeClaimedAt: ago(HOUR) }), NOW)).toBeNull()
+    })
+
+    it('counts among the three marketing emails of the trial', () => {
+        const three = ['connect_ai', 'founder_note', 'connect_tool'].map((key, index) => sent(key as never, { sentAt: ago((4 - index) * DAY) }))
+        expect(pickLifecycleEmail(lastDay({ sent: [...lastDay().sent, ...three] }), NOW)).toBeNull()
     })
 })
 

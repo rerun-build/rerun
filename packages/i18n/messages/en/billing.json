@@ -1441,6 +1441,23 @@
             "button": "Start my free trial",
             "doneTitle": "Your trial has already started",
             "doneSubtitle": "Open the app to see your coworkers."
+        },
+        "more_time": {
+            "title": "Take 3 more days of trial",
+            "subtitle": "You kept coming back to {workspace}: your trial gets 3 more days, at no charge. Your card is charged only when it ends.",
+            "button": "Add 3 days to my trial",
+            "doneTitle": "Your 3 extra days are added",
+            "doneSubtitle": "Your trial runs 3 days longer. Open the app to carry on with your coworkers."
         }
+    },
+    "moreTime": {
+        "title": "Need more time?",
+        "description": "{count, plural, one {Your trial ends in less than a day. Take # more day, at no charge.} other {Your trial ends in less than a day. Take # more days, at no charge.}}",
+        "claim": "{count, plural, one {Add # day} other {Add # days}}",
+        "notNow": "Not now",
+        "addedTitle": "{count, plural, one {# day added} other {# days added}}",
+        "addedDescription": "Your trial now ends on {date}.",
+        "close": "Close",
+        "failed": "The days could not be added"
     }
 }

@@ -21,12 +21,15 @@ import { teamBoardUrl } from './team'
 import { firstResultPhrase, overnightResultPhrase, pendingActionPhrase, teaserPhrase, weeklyIdeaPhrase, workActionPhrase } from './trial-phrases'
 import { openTrialSlot, pickTrialMessage, type TrialAction, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
 import { firstWorkTool } from '@/lib/onboarding/work-tools'
+import { isMoreTimeOffered, loadMoreTimeFacts } from '@/ee/lib/billing/more-time'
+import { ACTION_LINK_PATH, ACTION_LINK_TTL_MS, createActionLinkToken } from '@/ee/lib/billing/action-link'
 import {
     trialAnythingBlockingMessage,
     trialConnectAiMessage,
     trialConnectChannelsMessage,
     trialFirstJobDoneMessage,
     trialInviteTeamMessage,
+    trialMoreTimeMessage,
     isTemplateApproved,
     trialIdeaForYouMessage,
     trialMorningReportMessage,
@@ -66,6 +69,8 @@ type Run = { id: string; agent_id: string | null; engine_agent_id: string | null
 type Context = {
     supabase: Client
     workspaceId: number
+    userId: string
+    now: Date
     team: TeamMember[]
     firstName: string | null
     // The language of the one message being built, its phrases included.
@@ -96,6 +101,7 @@ async function signalsOf(supabase: Client, workspace: { id: number; startedAt: D
         selectMany(supabase, 'lifecycle_emails', ['sequence_key'] as const, { workspace_id: workspace.id, sequence_key: Object.keys(EMAILED_ACTIONS), sent_at: { gte: new Date(now.getTime() - DAY_MS).toISOString() } }),
     ])
     const done = new Set((steps ?? []).map(row => row.item))
+    const moreTime = await loadMoreTimeFacts(supabase, workspace.id, userId)
 
     return {
         cancelled: workspace.cancelled,
@@ -111,6 +117,7 @@ async function signalsOf(supabase: Client, workspace: { id: number; startedAt: D
         sent: new Set((sent ?? []).map(row => row.template_key)),
         sendable: isTemplateApproved,
         emailedRecently: new Set((emails ?? []).flatMap(row => EMAILED_ACTIONS[row.sequence_key] ?? [])),
+        moreTimeOffered: !!moreTime && isMoreTimeOffered(moreTime, now),
     }
 }
 
@@ -220,6 +227,12 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             const action = (await workActionPhrase(context, tool, ctx.language)) ?? words.aWorkAction
             return trialConnectChannelsMessage({ ...voice, imageUrl: board(ctx, {}), coworker: coworker.name, tool, action, path: '?panel=vault' })
         }
+        case 'trial_more_time': {
+            const coworker = ctx.team[0]
+            if (!coworker) return null
+            const token = createActionLinkToken({ action: 'more_time', userId: ctx.userId, workspaceId: ctx.workspaceId, expiresAt: ctx.now.getTime() + ACTION_LINK_TTL_MS })
+            return trialMoreTimeMessage({ ...voice, imageUrl: board(ctx, 'working'), coworker: coworker.name, path: `${ACTION_LINK_PATH}/${token}` })
+        }
         case 'trial_week_recap':
             return trialWeekRecapMessage({ ...voice, imageUrl: board(ctx, 'working'), taskCount: doneRuns.length, path: HOME_PATH })
     }
@@ -255,7 +268,7 @@ async function sweepWorkspace(supabase: Client, workspace: TrialWorkspace, now: 
     if ('skip' in pick) return pick.skip === 'nothing_to_say' || pick.skip === 'daily_cap' ? null : { skipped: pick.skip }
 
     const [firstName, language] = await Promise.all([loadFirstName(supabase, userId), loadWhatsAppLanguage(supabase, userId, workspace.id)])
-    const ctx: Context = { supabase, workspaceId: workspace.id, team, firstName, language: templateLanguage(pick.key, language), runs, waiting }
+    const ctx: Context = { supabase, workspaceId: workspace.id, userId, now, team, firstName, language: templateLanguage(pick.key, language), runs, waiting }
     const message = await messageFor(ctx, pick.key)
     if (!message) return { skipped: `${pick.key}: no_phrase` }
 

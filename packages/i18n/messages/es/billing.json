@@ -1328,6 +1328,23 @@
             "button": "Empezar mi prueba gratuita",
             "doneTitle": "Tu prueba ya ha empezado",
             "doneSubtitle": "Abre la app para ver a tus coworkers."
+        },
+        "more_time": {
+            "title": "Toma 3 días más de prueba",
+            "subtitle": "Has vuelto varias veces a {workspace}: tu prueba gana 3 días, sin coste. Tu tarjeta solo se cobra cuando termina.",
+            "button": "Añadir 3 días a mi prueba",
+            "doneTitle": "Tus 3 días extra están añadidos",
+            "doneSubtitle": "Tu prueba dura 3 días más. Abre la app para seguir con tus coworkers."
         }
+    },
+    "moreTime": {
+        "title": "¿Necesitas más tiempo?",
+        "description": "{count, plural, one {Tu prueba termina en menos de un día. Toma # día más, sin coste.} other {Tu prueba termina en menos de un día. Toma # días más, sin coste.}}",
+        "claim": "{count, plural, one {Añadir # día} other {Añadir # días}}",
+        "notNow": "Ahora no",
+        "addedTitle": "{count, plural, one {# día añadido} other {# días añadidos}}",
+        "addedDescription": "Tu prueba ahora termina el {date}.",
+        "close": "Cerrar",
+        "failed": "No se pudieron añadir los días"
     }
 }
