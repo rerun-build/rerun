@@ -7,6 +7,9 @@ import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 import type { BillingPeriod, SubscriptionLifecycleProps } from '@rerun/analytics'
 import { foremanClientSchema, type ForemanClient } from '@rerun/contracts'
 import type Stripe from 'stripe'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { selectCount } from '@/supabase/supabase-helpers'
+import { PLAN_LIMIT_REASON } from '@/lib/board/types'
 import { findWorkspaceId } from './billing'
 
 // PostHog reporters for the Stripe subscription lifecycle. Everything here is best effort: a
@@ -48,6 +51,19 @@ function lifecycleProps(subscription: Stripe.Subscription, workspaceId: number, 
 // unpaid count: a recovered payment is not a new start, and a trial cannot begin from them.
 const LIVE_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid'])
 
+// What the trial ran as it turns into the plan. Read before wakePlanLimitedAgents switches the
+// capped coworkers back on, which applySubscriptionToWorkspace does right after this report.
+async function trialCoworkerCounts(workspaceId: number): Promise<{ active_coworkers?: number; switched_off_coworkers?: number }> {
+    const supabase = createServiceRoleClient()
+    const [active, switchedOff] = await Promise.all([
+        selectCount(supabase, 'agents', { workspace_id: workspaceId, kind: 'coworker', disabled_at: { isNull: true } }),
+        selectCount(supabase, 'agents', { workspace_id: workspaceId, kind: 'coworker', disabled_reason: PLAN_LIMIT_REASON }),
+    ])
+    const error = active.error ?? switchedOff.error
+    if (error) console.error('[billing analytics] could not count the coworkers of the trial', error)
+    return { active_coworkers: active.data ?? undefined, switched_off_coworkers: switchedOff.data ?? undefined }
+}
+
 // Routes the status transition observed by applySubscriptionToWorkspace to its lifecycle event.
 // `previousStatus` is the workspace row as it stood before this sync, so a Stripe retry that gets
 // past the idempotency claim finds the transition already consumed.
@@ -59,7 +75,9 @@ export async function reportSubscriptionTransition(subscription: Stripe.Subscrip
                 ? ('trial_started' as const)
                 : !wasLive && subscription.status === 'active'
                   ? ('subscription_started' as const)
-                  : null
+                  : previousStatus === 'trialing' && subscription.status === 'active'
+                    ? ('trial_ended' as const)
+                    : null
         if (!event) return
 
         const owner = await resolveWorkspaceOwner(workspaceId)
@@ -68,6 +86,7 @@ export async function reportSubscriptionTransition(subscription: Stripe.Subscrip
         const props = lifecycleProps(subscription, workspaceId, owner)
         const uuid = deterministicUuid(`${event}:${subscription.id}`)
         if (event === 'trial_started') await captureServer(owner.email, event, { ...props, trial_type: subscription.trial_settings?.end_behavior?.missing_payment_method === 'cancel' ? 'no_card_5d' : 'card_required_5d', origin: trialOrigin(subscription.metadata?.origin) }, { uuid })
+        else if (event === 'trial_ended') await captureServer(owner.email, event, { ...props, ...(await trialCoworkerCounts(workspaceId)) }, { uuid })
         else await captureServer(owner.email, event, props, { uuid })
     } catch (err) {
         console.error('[billing analytics] subscription transition capture failed', err)

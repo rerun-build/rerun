@@ -118,6 +118,11 @@ export interface AnalyticsEventMap {
     paywall_viewed: { trigger: string; addon_shown?: string; variant?: string }
     // `origin` is where the trial was started: the app's are all cardless, whatever the test's arm.
     trial_started: SubscriptionLifecycleProps & { trial_type: TrialType; origin?: 'web' | 'ios' | 'android' }
+    // The trial turning into the plan, before its first charge: read as a funnel into `trial_converted`
+    // or `trial_payment_failed`. The counts are what the trial ran, taken before the coworkers its cap
+    // switched off come back on, to see whether trials convert from the fourth coworker (RER-1054).
+    // Absent when they could not be read.
+    trial_ended: SubscriptionLifecycleProps & { active_coworkers?: number; switched_off_coworkers?: number }
     trial_converted: SubscriptionLifecycleProps
     trial_payment_failed: SubscriptionLifecycleProps & { invoice_id: string; amount_due: number }
     // A trial ended the second it began, because the card had already spent one elsewhere. Not a

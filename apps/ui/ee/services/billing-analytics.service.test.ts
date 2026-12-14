@@ -30,7 +30,10 @@ beforeEach(() => {
     vi.clearAllMocks()
     vi.spyOn(console, 'error').mockImplementation(() => {})
     owners = [{ user_id: 'user_1' }]
-    const db = fakeSupabase(table => (table === 'workspace_members' ? { data: owners } : undefined))
+    const db = fakeSupabase((table, calls) => {
+        if (table === 'workspace_members') return { data: owners }
+        if (table === 'agents') return { count: calls.some(call => call.method === 'eq' && call.args[0] === 'disabled_reason') ? 2 : 4 }
+    })
     vi.mocked(createServiceRoleClient).mockReturnValue(Object.assign(db.client, { auth: { admin: { getUserById } } }))
     getUserById.mockResolvedValue({ data: { user: { email: 'owner@rerun.test' } } })
 })
@@ -77,8 +80,14 @@ describe('reportSubscriptionTransition', () => {
         expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'subscription_started', expect.not.objectContaining({ trial_type: expect.anything() }), { uuid: deterministicUuid('subscription_started:sub_1') })
     })
 
+    it('reports what the trial ran as it turns into the plan', async () => {
+        await reportSubscriptionTransition(subscription({ status: 'active' }), WORKSPACE_ID, 'trialing')
+        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'trial_ended', expect.objectContaining({ workspace_id: WORKSPACE_ID, stripe_subscription_id: 'sub_1', active_coworkers: 4, switched_off_coworkers: 2 }), {
+            uuid: deterministicUuid('trial_ended:sub_1'),
+        })
+    })
+
     it.each([
-        ['trialing', 'active'],
         ['active', 'active'],
         ['past_due', 'active'],
         ['unpaid', 'active'],
