@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "Un ultim pas",
-        "subtitle": "Adăugați numărul de telefon."
-    },
     "boxAccess": {
         "title": "Acces la {box}",
         "description": "Accesul se aplică fiecărui coworker din acest Box",

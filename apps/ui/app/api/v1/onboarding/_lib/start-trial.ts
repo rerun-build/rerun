@@ -4,7 +4,6 @@ import { appPlatformOf } from '@/app/api/v1/_lib/client-platform'
 import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
 import { ENGINE_WAITLIST_MESSAGE, startCardlessTrial } from '@/ee/services/billing'
 import { mergeForeman } from '@/lib/foreman/profile'
-import { PHONE_REQUIRED_MESSAGE } from '@/lib/phone/verification'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import type { ForemanTrialResult } from '@rerun/contracts'
@@ -24,7 +23,6 @@ export async function startAppTrial({ req, ctx }: { req: Request; ctx: Workspace
         entitled = await startCardlessTrial(platform)
     } catch (err) {
         const message = err instanceof Error ? err.message : ''
-        if (message === PHONE_REQUIRED_MESSAGE) throw new ApiError(409, { error: message, code: 'phoneRequired' })
         if (message === ENGINE_WAITLIST_MESSAGE) throw new ApiError(409, { error: message, code: 'engineWaitlist' })
         throw err
     }

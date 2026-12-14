@@ -18,7 +18,6 @@ import { tailQuery, type TranscriptPage, type TranscriptTail } from '@/lib/chat/
 import { refreshWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isSubscriptionEntitled, isWorkspaceApiEntitled } from '@rerun/cloud/billing'
-import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
 import { findPendingEngineHitl } from '@/lib/foreman/pending-widget'
 import { selectForemanOpen, useForemanStore } from '@/stores/foreman.store'
 import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvider'
@@ -63,7 +62,7 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     const setActivity = useForemanStore(state => state.setActivity)
     const open = useForemanStore(selectForemanOpen)
     const engaged = useForemanStore(state => state.engaged)
-    const { workspace, refreshPhoneStep } = useSession()
+    const { workspace } = useSession()
     const isAdmin = useIsWorkspaceAdmin()
     const features = useWorkspaceFeatures()
 
@@ -267,12 +266,6 @@ export function useForemanChat({ onRefused, simpleView = false }: ForemanChatOpt
     useEffect(() => {
         if (turnedAway) void refreshForemanSurface()
     }, [turnedAway])
-
-    // Same on a tab that missed the phone wall: asked again, the wall comes back up.
-    const owesPhone = !!chat.error && chat.error.message.includes(PHONE_REQUIRED_MESSAGE)
-    useEffect(() => {
-        if (owesPhone) void refreshPhoneStep()
-    }, [owesPhone, refreshPhoneStep])
 
     // The server holds the conversations, so the column reads the one on screen when it first opens
     // and every time another takes its place: General, or a thread by its id. A thread "New

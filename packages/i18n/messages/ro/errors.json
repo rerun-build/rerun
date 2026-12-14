@@ -441,7 +441,6 @@
     "businessNameRequired": "Introduceți numele companiei",
     "taxNumberRequired": "Introduceți numărul",
     "invalidBusinessDetails": "Date ale companiei invalide",
-    "phoneRequired": "Confirmați numărul de telefon pentru a continua.",
     "lifetimePlan": "Acest spațiu de lucru are planul pe viață.",
     "engineWaitlist": "Toate mașinile sunt ocupate momentan. Perioada de probă poate începe imediat ce se eliberează una.",
     "invalidBillingInterval": "Interval de facturare invalid.",

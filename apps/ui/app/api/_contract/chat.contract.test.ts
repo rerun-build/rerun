@@ -49,7 +49,7 @@ vi.mock('@/lib/services/embed', () => ({ embedTextShared: async () => null }))
 // What a route does once it answered is not part of its answer.
 vi.mock('next/server', async importOriginal => ({ ...(await importOriginal<typeof import('next/server')>()), after: () => undefined }))
 vi.mock('@/lib/ai/generate-title', () => ({ generateSessionTitle: async () => 'Bakeries to call' }))
-vi.mock('@rerun/cloud/phone.server', () => ({ isPhoneStepPending: async () => false, phoneOwnerId: async () => ({ userId: null }) }))
+vi.mock('@rerun/cloud/phone.server', () => ({ phoneOwnerId: async () => ({ userId: null }) }))
 vi.mock('@rerun/cloud/engines', () => ({
     claimPoolEngine: async () => ({ ok: false, error: 'The pool is empty', raced: false }),
     desktopRelayBase: async () => null,

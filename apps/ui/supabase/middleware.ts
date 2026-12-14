@@ -1,7 +1,6 @@
 import type { Database } from '@/app/api/database.types'
 import { provisionUser } from '@/app/api/_services/user-provisioning.service'
 import type { HostSite } from '@/lib/brand/site'
-import { PENDING_INVITE_COOKIE } from '@/lib/auth/pending-invite'
 import { REFERRAL_COOKIE, REFERRAL_PATH } from '@/ee/lib/billing/referral'
 import { joinOrganization, reachesBeyondOrganization } from '@rerun/cloud/organizations.server'
 import { internalPath } from '@/lib/auth/internal-path'
@@ -158,17 +157,6 @@ function isPage(request: NextRequest): boolean {
     return request.method === 'GET' && !request.nextUrl.pathname.startsWith('/api/')
 }
 
-const INVITE_PATHS = ['/invite/', '/organization/invite/', '/redeem', '/offer/']
-
-// Whoever signs up through a workspace invite joins something that already
-// exists, and is not asked for a phone number, nor is whoever comes to redeem a code they paid
-// AppSumo for, or to claim a partner's offer they just paid for. These pages set the cookie on their
-// way to /auth, but the Google callback and the email button clear it as they redirect back, so the
-// first request that carries the new account is recognised by where it lands as well.
-export function arrivesByInvite(request: NextRequest): boolean {
-    return request.cookies.has(PENDING_INVITE_COOKIE) || INVITE_PATHS.some(path => request.nextUrl.pathname.startsWith(path))
-}
-
 const PROVISIONED_COOKIE = 'rerun-provisioned'
 const PROVISIONED_MAX_AGE = 30 * 24 * 60 * 60
 
@@ -197,7 +185,6 @@ async function provision(request: NextRequest, supabase: SupabaseClient<Database
     const locale = resolveLocale({ cookie: request.cookies.get(LOCALE_COOKIE)?.value, acceptLanguage: request.headers.get('accept-language') })
     if (site.kind === 'organization') return joinOrganization(user, site.organizationId, { locale })
     return provisionUser(supabase, user, {
-        phoneStep: !arrivesByInvite(request),
         locale,
         referralCode: request.cookies.get(REFERRAL_COOKIE)?.value,
     })

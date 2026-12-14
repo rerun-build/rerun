@@ -1,7 +1,6 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { m, PERIOD_END, useDb, sub, resetBillingMocks } from './billing.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { PHONE_REQUIRED_MESSAGE } from '@/lib/phone/verification'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { trialArm } from '@/ee/lib/billing/trial-experiment'
 import { TRIAL_DAYS } from '@rerun/contracts'
@@ -56,13 +55,6 @@ describe('startCardlessTrial', () => {
     it('still refuses a spent trial from the app', async () => {
         useDb({ row: { ...freshWorkspace, trial_ends_at: '2026-09-01T00:00:00Z', subscription_status: 'canceled' } })
         await expect(startCardlessTrial('ios')).resolves.toBe(false)
-        expect(stripe.subscriptions.create).not.toHaveBeenCalled()
-    })
-
-    it('waits for a pending phone step', async () => {
-        useDb({ row: freshWorkspace })
-        m.isPhoneStepPending.mockResolvedValueOnce(true)
-        await expect(startCardlessTrial()).rejects.toThrow(PHONE_REQUIRED_MESSAGE)
         expect(stripe.subscriptions.create).not.toHaveBeenCalled()
     })
 

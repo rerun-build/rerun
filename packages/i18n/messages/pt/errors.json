@@ -441,7 +441,6 @@
     "businessNameRequired": "Digite o nome da empresa",
     "taxNumberRequired": "Digite o número",
     "invalidBusinessDetails": "Dados da empresa inválidos",
-    "phoneRequired": "Confirme seu número de telefone para continuar.",
     "lifetimePlan": "Este workspace está no plano vitalício.",
     "engineWaitlist": "Todas as máquinas estão ocupadas agora. Seu teste pode começar assim que uma ficar livre.",
     "invalidBillingInterval": "Período de cobrança inválido.",

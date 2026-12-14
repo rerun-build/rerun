@@ -5,7 +5,6 @@ import { z } from 'zod'
 
 import { type PhoneAccount } from '@/app/api/_services/phone-ownership.service'
 import { completePhoneChange, completePhoneSignIn, startPhoneChange, startPhoneSignIn, type SessionTokens } from '@/app/api/_services/phone-sign-in.service'
-import { skipPhoneVerification } from '@/app/api/_services/phone-verification.service'
 import { callerIp } from '@/lib/auth/caller-ip'
 import { verifyCaptcha } from '@/lib/auth/captcha'
 import { captchaProofSchema } from '@/lib/auth/captcha-proof'
@@ -33,8 +32,6 @@ const signInSendSchema = sendSchema.extend({ captcha: captchaProofSchema.optiona
 
 const signInSchema = sendSchema.extend({ code: z.string().regex(new RegExp(`^\\d{${VERIFICATION_CODE_LENGTH}}$`)) })
 
-const numberSchema = sendSchema.omit({ channel: true })
-
 const refused = (reason: PhoneFailure, retryAfterSeconds?: number): PhoneActionRefusal => ({
     ...failure(PHONE_FAILURE_CODES[reason]),
     reason,
@@ -50,28 +47,6 @@ function sendRefused(result: { error: PhoneFailure; retryAfterSeconds?: number }
 }
 
 const callerLanguage = (requestHeaders: Headers) => verificationLanguage(requestHeaders.get('accept-language'))
-
-async function accountUserId(): Promise<string | null> {
-    const user = await readSettledUser(await createClient())
-    return user && !user.is_anonymous ? user.id : null
-}
-
-export async function skipPhoneStepAction(): Promise<PhoneActionResult> {
-    const userId = await accountUserId()
-    if (!userId) return refused('signed_out')
-    return (await skipPhoneVerification(userId)) ? { ok: true } : refused('unavailable')
-}
-
-// The phone wall's "Continue": the number is kept as typed, without a code.
-export async function savePhoneNumberAction(input: z.input<typeof numberSchema>): Promise<PhoneActionResult> {
-    const parsed = numberSchema.safeParse(input)
-    const phone = parsed.success ? signInPhone(parsed.data) : null
-    if (!phone) return invalidNumber()
-
-    const userId = await accountUserId()
-    if (!userId) return refused('signed_out')
-    return (await skipPhoneVerification(userId, phone)) ? { ok: true } : refused('unavailable')
-}
 
 function signInPhone(input: { phone: string; country: string }): string | null {
     return isPhoneCountry(input.country) ? toE164(input.phone, input.country) : null

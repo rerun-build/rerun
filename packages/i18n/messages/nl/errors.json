@@ -441,7 +441,6 @@
     "businessNameRequired": "Vul de bedrijfsnaam in",
     "taxNumberRequired": "Vul het nummer in",
     "invalidBusinessDetails": "Ongeldige bedrijfsgegevens",
-    "phoneRequired": "Bevestig je telefoonnummer om verder te gaan.",
     "lifetimePlan": "Deze workspace heeft het lifetime-abonnement.",
     "engineWaitlist": "Alle machines zijn nu bezet. Je proefperiode kan starten zodra er een vrijkomt.",
     "invalidBillingInterval": "Ongeldige factuurperiode.",

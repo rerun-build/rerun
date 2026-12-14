@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "Nog één stap",
-        "subtitle": "Voeg je telefoonnummer toe."
-    },
     "boxAccess": {
         "title": "Toegang tot {box}",
         "description": "Toegang geldt voor elke coworker in deze Box",

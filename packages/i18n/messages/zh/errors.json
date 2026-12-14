@@ -441,7 +441,6 @@
     "businessNameRequired": "请输入企业名称",
     "taxNumberRequired": "请输入税号",
     "invalidBusinessDetails": "企业信息无效",
-    "phoneRequired": "请确认您的手机号以继续。",
     "lifetimePlan": "此工作区使用终身套餐。",
     "engineWaitlist": "目前所有机器都已被占用。一有空闲机器，您的试用即可开始。",
     "invalidBillingInterval": "计费周期无效。",

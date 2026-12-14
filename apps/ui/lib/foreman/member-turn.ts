@@ -1,7 +1,5 @@
 import 'server-only'
 
-import { isPhoneStepPending } from '@rerun/cloud/phone.server'
-import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 import { actorFromContext, type UserActor } from '@/app/api/_auth/access'
@@ -27,7 +25,6 @@ export async function sendForemanTurnAsMember(actor: UserActor, message: string,
     if (!(await workspaceHasChiefOfStaff(actor.workspaceId))) throw new Error('This workspace has no Chief of Staff: talk to one of its coworkers instead.')
     const ctx = await memberContext(actor.workspaceId, actor.userId)
     if (!ctx || ctx.authUser.is_anonymous) throw new Error('The member who created this key is no longer in the workspace.')
-    if (await isPhoneStepPending(ctx.supabase, ctx.userId)) throw new Error(PHONE_REQUIRED_MESSAGE)
 
     const existing = conversationId ? await engineSessionOf(ctx, conversationId) : null
     if (conversationId && !existing) throw new Error(`No conversation ${conversationId} of yours with the Chief of Staff. list_conversations with agentId "${FOREMAN_AGENT_ID}" gives them.`)

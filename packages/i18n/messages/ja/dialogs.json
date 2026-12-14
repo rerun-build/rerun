@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "最後のステップ",
-        "subtitle": "電話番号を追加してください。"
-    },
     "boxAccess": {
         "title": "{box}へのアクセス",
         "description": "アクセス権はこのBoxのすべてのコワーカーに適用されます",

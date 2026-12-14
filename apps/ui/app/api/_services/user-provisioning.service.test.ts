@@ -27,33 +27,28 @@ beforeEach(() => {
     stampLands()
 })
 
-describe('provisionUser and the phone step', () => {
-    it('stamps a row left without its signup, with the phone step and the allowance, once', async () => {
-        expect(await provisionUser(existing(null).client, account, { phoneStep: true })).toEqual({ signedUp: true })
+describe('provisionUser', () => {
+    it('stamps a row left without its signup, with the allowance, once', async () => {
+        expect(await provisionUser(existing(null).client, account)).toEqual({ signedUp: true })
 
-        expect(payloads(service)).toEqual([{ user_id: 'user-1' }])
         expect(grantRerunTopup).toHaveBeenCalledTimes(1)
     })
 
-    it('asks nothing of an account that arrives by invite or from the mobile app', async () => {
-        expect(await provisionUser(existing(null).client, account, { phoneStep: false })).toEqual({ signedUp: true })
+    it('asks no account for a phone number as it signs up', async () => {
+        service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
+
+        expect(await provisionUser(fakeSupabase().client, account)).toEqual({ signedUp: true })
+        expect(await provisionUser(existing(null).client, account)).toEqual({ signedUp: true })
 
         expect(payloads(service)).toEqual([])
     })
 
-    it('never asks an account that already signed up', async () => {
-        await provisionUser(existing('2026-09-01T00:00:00Z').client, account, { phoneStep: true })
-
-        expect(payloads(service)).toEqual([])
-    })
-
-    it('requires it from a new account, stamped and credited as it is born', async () => {
+    it('stamps and credits a new account as it is born', async () => {
         service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
         const request = fakeSupabase()
 
-        expect(await provisionUser(request.client, account, { phoneStep: true })).toEqual({ signedUp: true })
+        expect(await provisionUser(request.client, account)).toEqual({ signedUp: true })
 
-        expect(payloads(service)).toEqual([{ user_id: 'user-1' }])
         expect(service.writes('users').map(write => write.payload)).toEqual([expect.objectContaining({ signed_up_at: expect.any(String) })])
         expect(grantRerunTopup).toHaveBeenCalledWith(7, expect.any(Number))
     })
@@ -62,7 +57,7 @@ describe('provisionUser and the phone step', () => {
         service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
         const request = fakeSupabase()
 
-        await provisionUser(request.client, account, { phoneStep: false })
+        await provisionUser(request.client, account)
 
         expect(request.writes('users')).toEqual([])
         expect(service.writes('users').map(write => write.payload)).toEqual([expect.objectContaining({ id: 'user-1', workspace_id: 7 })])
@@ -74,7 +69,7 @@ describe('provisionUser on an install without the illustration library', () => {
     it('creates the workspace with no icon rather than a link to a missing file', async () => {
         service = fakeSupabase(table => (table === 'workspaces' ? { data: { id: 7 } } : undefined))
 
-        await provisionUser(fakeSupabase().client, account, { phoneStep: false })
+        await provisionUser(fakeSupabase().client, account)
 
         const inserts = service.writes('workspaces').filter(write => write.method === 'insert').map(write => write.payload)
         expect(inserts).toEqual([expect.objectContaining({ icon_url: null })])

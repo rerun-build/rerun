@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "最後一步",
-        "subtitle": "新增您的電話號碼。"
-    },
     "boxAccess": {
         "title": "{box} 的存取權",
         "description": "存取權適用於此 Box 中的每位同事",

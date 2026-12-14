@@ -20,7 +20,7 @@ export const POST = apiRoute(mobileApi.bootstrap, { auth: 'user' }, async ({ ctx
     if (site.kind === 'organization') {
         if (site.suspended || !(await joinOrganization(ctx.user, site.organizationId, { locale }))) return notOnThisHost()
     } else if (site.kind === 'rerun') {
-        await provisionUser(ctx.supabase, ctx.user, { phoneStep: false, locale })
+        await provisionUser(ctx.supabase, ctx.user, { locale })
     } else {
         return notOnThisHost()
     }

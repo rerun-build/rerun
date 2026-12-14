@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "Son bir adım",
-        "subtitle": "Telefon numaranızı ekleyin."
-    },
     "boxAccess": {
         "title": "Erişim: {box}",
         "description": "Erişim bu Box'taki her coworker için geçerlidir",

@@ -441,7 +441,6 @@
     "businessNameRequired": "יש להזין את שם העסק",
     "taxNumberRequired": "יש להזין את המספר",
     "invalidBusinessDetails": "פרטי עסק לא תקינים",
-    "phoneRequired": "יש לאשר את מספר הטלפון שלך כדי להמשיך.",
     "lifetimePlan": "סביבת העבודה הזו נמצאת בתוכנית לכל החיים.",
     "engineWaitlist": "כל המכונות תפוסות כרגע. תקופת הניסיון שלך תוכל להתחיל ברגע שאחת תתפנה.",
     "invalidBillingInterval": "מחזור חיוב לא תקין.",

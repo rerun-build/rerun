@@ -11,7 +11,6 @@ import { basePriceId, stripe } from '@/ee/lib/billing/stripe'
 import { TRIAL_DAYS, type ForemanClient } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getServerSession } from '@/supabase/session/getServerSession'
-import { isPhoneStepPending } from '@/app/api/_services/phone-gate.service'
 import { AppError } from '@/lib/i18n/action-error'
 import { selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
 import { resolveEngineWaitlist } from '@/app/api/_services/waitlist.service'
@@ -36,9 +35,6 @@ export const ENGINE_WAITLIST_MESSAGE = 'Every machine is taken right now. Your t
 // trial when the workspace has never had one, billed today otherwise, and the card collected either
 // way. The limits are only applied to the workspace once the session completes, via the webhook.
 async function basePlanCheckoutParams(): Promise<Omit<Stripe.Checkout.SessionCreateParams, 'line_items'>> {
-    // Before the customer: a refused account leaves no orphan behind in Stripe.
-    const { session } = await getServerSession()
-    if (session && (await isPhoneStepPending(createServiceRoleClient(), session.id))) throw new AppError('phoneRequired')
     // The webhook writes the base plan over the workspace, so cancelling Pro later would take the
     // lifetime access away with it.
     const { data: current } = await selectSingle(createServiceRoleClient(), 'workspaces', ['plan'] as const, { id: await requireWorkspaceId() })
@@ -117,7 +113,6 @@ export async function startCardlessTrial(client: ForemanClient = 'web'): Promise
     if (isSubscriptionEntitled(workspace.subscription_status)) return true
     if (workspace.trial_ends_at) return false
     if (client === 'web' && trialArm(workspaceId) === 'card') return false
-    if (await isPhoneStepPending(supabase, session.id)) throw new AppError('phoneRequired')
     if (await resolveEngineWaitlist(workspaceId)) throw new AppError('engineWaitlist')
 
     const { customerId } = await ensureStripeCustomer()

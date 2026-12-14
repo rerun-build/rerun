@@ -441,7 +441,6 @@
     "businessNameRequired": "Введіть назву компанії",
     "taxNumberRequired": "Введіть номер",
     "invalidBusinessDetails": "Недійсні дані компанії",
-    "phoneRequired": "Підтвердьте номер телефону, щоб продовжити.",
     "lifetimePlan": "Цей робочий простір на довічному плані.",
     "engineWaitlist": "Зараз усі машини зайняті. Ваш пробний період почнеться, щойно одна звільниться.",
     "invalidBillingInterval": "Недійсний період оплати.",

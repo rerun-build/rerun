@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "עוד שלב אחד",
-        "subtitle": "להוסיף את מספר הטלפון שלך."
-    },
     "boxAccess": {
         "title": "גישה אל {box}",
         "description": "הגישה חלה על כל העמיתים ב-Box הזה",

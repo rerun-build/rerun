@@ -441,7 +441,6 @@
     "businessNameRequired": "Nhập tên doanh nghiệp",
     "taxNumberRequired": "Nhập số",
     "invalidBusinessDetails": "Thông tin doanh nghiệp không hợp lệ",
-    "phoneRequired": "Hãy xác nhận số điện thoại để tiếp tục.",
     "lifetimePlan": "Workspace này đang dùng gói trọn đời.",
     "engineWaitlist": "Hiện tại mọi máy đều đã có người dùng. Bản dùng thử của bạn có thể bắt đầu ngay khi có máy trống.",
     "invalidBillingInterval": "Chu kỳ thanh toán không hợp lệ.",

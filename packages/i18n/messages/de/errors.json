@@ -441,7 +441,6 @@
     "businessNameRequired": "Gib den Firmennamen ein",
     "taxNumberRequired": "Gib die Nummer ein",
     "invalidBusinessDetails": "Ungültige Unternehmensdaten",
-    "phoneRequired": "Bestätige deine Telefonnummer, um weiterzumachen.",
     "lifetimePlan": "Dieser Workspace hat den Lifetime-Tarif.",
     "engineWaitlist": "Gerade sind alle Maschinen belegt. Dein Test kann starten, sobald eine frei wird.",
     "invalidBillingInterval": "Ungültiger Abrechnungszeitraum.",

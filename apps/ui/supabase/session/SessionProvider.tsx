@@ -69,11 +69,6 @@ const FRESH_SIGNUP_MS = 60 * 60 * 1000
 
 installWorkspaceHeader()
 
-// Whether a verified phone number stands between this account and the app. `unknown` is the gap
-// between an account being born and its signup reaching this tab: nothing may start on its own
-// until it is settled, or the foreman would open the conversation under the wall about to rise.
-export type PhoneStep = 'unknown' | 'pending' | 'clear'
-
 export type SessionContextValue = {
     user: User | null
     workspace: Workspace | null
@@ -96,10 +91,9 @@ export type SessionContextValue = {
     memberNotificationPrefs?: MemberNotificationPrefs
     workspaces: Workspace[]
     session: Session | null
-    phoneStep: PhoneStep
     // `null` until it is read, like `unknown` for the wall.
     phoneStatus: PhoneStatus | null
-    refreshPhoneStep: () => Promise<void>
+    refreshPhoneStatus: () => Promise<void>
     loading: boolean
     signOut: () => Promise<void>
     // On-demand re-read of the workspace row, for a caller that just changed it server-side and
@@ -332,21 +326,20 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         return () => controller.abort()
     }, [accountId, user?.id, user?.signed_up_at])
 
-    // The server requires the phone before it stamps the signup, so by the time `signed_up_at`
-    // reaches this tab the row is there to be read, or never will be. A failed read leaves the app
-    // open rather than lock someone behind a wall that cannot tell whether it applies.
-    const readPhoneStep = useCallback(async () => {
+    // Where this account stands with its phone number, for the getting-started list and the prompt
+    // that asks for it. Read once the signup is stamped, so an account being born is read as itself.
+    const readPhoneStatus = useCallback(async () => {
         if (!accountId) return null
         const { data } = await selectMaybeSingle(supabase, 'user_phones', PHONE_STATUS_COLUMNS, { user_id: accountId })
         return { userId: accountId, status: phoneStatusOf(data) }
     }, [accountId])
     useEffect(() => {
-        if (signedUpAt) void readPhoneStep().then(setPhoneRead)
-    }, [signedUpAt, readPhoneStep])
-    const refreshPhoneStep = useCallback(async () => setPhoneRead(await readPhoneStep()), [readPhoneStep])
+        if (signedUpAt) void readPhoneStatus().then(setPhoneRead)
+    }, [signedUpAt, readPhoneStatus])
+    const refreshPhoneStatus = useCallback(async () => setPhoneRead(await readPhoneStatus()), [readPhoneStatus])
 
-    // Another tab, the installed app or a phone sign-in can verify the number: the wall follows the
-    // row. A resync waits for the signup like the first read, or it would find no row yet and clear.
+    // Another tab, the installed app or a phone sign-in can verify the number: the status follows the
+    // row. A resync waits for the signup like the first read.
     useRealtimeSubscription('user_phones', {
         channelId: 'phone-step-provider',
         filter: accountId ? { column: 'user_id', value: accountId } : undefined,
@@ -356,12 +349,10 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         onInsert: row => setPhoneRead({ userId: row.user_id, status: phoneStatusOf(row) }),
         onUpdate: row => setPhoneRead({ userId: row.user_id, status: phoneStatusOf(row) }),
         onResync: () => {
-            if (signedUpAt) void refreshPhoneStep()
+            if (signedUpAt) void refreshPhoneStatus()
         },
     })
     const phoneStatus = accountId && phoneRead?.userId === accountId ? phoneRead.status : null
-    // Nobody owes an organization's address a number.
-    const phoneStep: PhoneStep = !accountId || hostScope?.organizationId ? 'clear' : !phoneStatus ? 'unknown' : phoneStatus === 'pending' ? 'pending' : 'clear'
 
     useRealtimeSubscription('users', {
         channelId: 'user-provider',
@@ -523,8 +514,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
 
     // A new value only when something in it changed: every `useSession()` renders again with it.
     const value = useMemo<SessionContextValue>(
-        () => ({ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading, signOut: stableSignOut, refreshWorkspace, refreshUser }),
-        [user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading, stableSignOut, refreshWorkspace, refreshUser],
+        () => ({ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStatus, refreshPhoneStatus, loading, signOut: stableSignOut, refreshWorkspace, refreshUser }),
+        [user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStatus, refreshPhoneStatus, loading, stableSignOut, refreshWorkspace, refreshUser],
     )
 
     return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>

@@ -265,10 +265,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "One last step",
-        "subtitle": "Add your phone number."
-    },
     "boxAccess": {
         "title": "Access to {box}",
         "description": "Access applies to every coworker in this Box",

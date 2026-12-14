@@ -4,7 +4,6 @@ import type { UserActor } from '@/app/api/_auth/access'
 
 const mocks = vi.hoisted(() => ({
     memberContext: vi.fn(),
-    isPhoneStepPending: vi.fn(),
     engineSessionOf: vi.fn(),
     startEngineConversation: vi.fn(),
     loadForemanState: vi.fn(),
@@ -14,8 +13,6 @@ const mocks = vi.hoisted(() => ({
     foremanTurnParams: vi.fn(),
 }))
 
-vi.mock('@rerun/cloud/phone.server', () => ({ isPhoneStepPending: mocks.isPhoneStepPending }))
-vi.mock('@rerun/cloud/phone', () => ({ PHONE_REQUIRED_MESSAGE: 'Add your phone number first.' }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: mocks.resolveAgentTarget }))
 vi.mock('@/app/api/_services/me.service', () => ({ messageAuthorOf: async () => ({ id: 'u-ada', name: 'Ada' }) }))
 vi.mock('@/lib/chat/send-turn', () => ({ sendTurn: mocks.sendTurn }))
@@ -40,7 +37,6 @@ function streamed(conversationId: string) {
 beforeEach(() => {
     vi.clearAllMocks()
     mocks.memberContext.mockResolvedValue(CTX)
-    mocks.isPhoneStepPending.mockResolvedValue(false)
     mocks.loadForemanState.mockResolvedValue({ phase: 'companion' })
     mocks.resolveForemanSurface.mockResolvedValue('engine')
     mocks.resolveAgentTarget.mockResolvedValue(TARGET)
@@ -84,13 +80,10 @@ describe('sendForemanTurnAsMember', () => {
         expect(mocks.sendTurn).toHaveBeenCalledTimes(1)
     })
 
-    it('stops where the app would: a member who left, a phone step pending, a Chief of Staff not on the machine yet', async () => {
+    it('stops where the app would: a member who left, a Chief of Staff not on the machine yet', async () => {
         mocks.engineSessionOf.mockResolvedValue(null)
         mocks.memberContext.mockResolvedValueOnce(null)
         await expect(sendForemanTurnAsMember(ADA, 'hi')).rejects.toThrow('no longer in the workspace')
-
-        mocks.isPhoneStepPending.mockResolvedValueOnce(true)
-        await expect(sendForemanTurnAsMember(ADA, 'hi')).rejects.toThrow('phone number')
 
         mocks.resolveForemanSurface.mockResolvedValueOnce('onboarding')
         await expect(sendForemanTurnAsMember(ADA, 'hi')).rejects.toThrow('not available yet')

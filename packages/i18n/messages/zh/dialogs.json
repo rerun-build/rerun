@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "最后一步",
-        "subtitle": "添加您的手机号。"
-    },
     "boxAccess": {
         "title": "{box} 的访问权限",
         "description": "访问权限适用于此 Box 中的所有同事",

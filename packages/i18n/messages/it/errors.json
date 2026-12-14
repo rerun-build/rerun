@@ -441,7 +441,6 @@
     "businessNameRequired": "Inserisci il nome dell'attività",
     "taxNumberRequired": "Inserisci il numero",
     "invalidBusinessDetails": "Dati dell'attività non validi",
-    "phoneRequired": "Conferma il tuo numero di telefono per continuare.",
     "lifetimePlan": "Questo workspace ha il piano lifetime.",
     "engineWaitlist": "Tutte le macchine sono occupate al momento. La tua prova potrà iniziare appena se ne libera una.",
     "invalidBillingInterval": "Intervallo di fatturazione non valido.",

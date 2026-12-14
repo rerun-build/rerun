@@ -4,7 +4,6 @@ import { actorFromContext, assertRunInReach, runSessionsInReach } from '@/app/ap
 import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/chat.service'
 import { sendTurn } from '@/lib/chat/send-turn'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { isPhoneStepPending } from '@rerun/cloud/phone.server'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { requestTimeZone } from '@/lib/i18n/request-locale'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
@@ -21,7 +20,6 @@ import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/ava
 import { drawsPlanCard } from '@/lib/foreman/subscription-offer'
 import { clientOf } from '@/app/api/v1/_lib/client-platform'
 import { randomUuid } from '@/lib/random-uuid'
-import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
 
 // The foreman of every workspace past its onboarding, running on the workspace's engine. The loop,
 // the model and the transcript are the engine's; the hub only hands it, on every turn, the
@@ -50,7 +48,6 @@ async function authorize(): Promise<Awaited<ReturnType<typeof requireWorkspaceCo
 export async function POST(req: Request): Promise<Response> {
     const ctx = await authorize()
     if (ctx instanceof Response) return ctx
-    if (await isPhoneStepPending(ctx.supabase, ctx.userId)) return Response.json({ error: PHONE_REQUIRED_MESSAGE }, { status: 403 })
 
     let body: EngineForemanBody
     try {

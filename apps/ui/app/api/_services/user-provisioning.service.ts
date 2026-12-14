@@ -19,9 +19,6 @@ import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 // Answers whether the account is now provisioned and its signup stamped, null when something
 // failed and the next request has to try again.
 //
-// `phoneStep` says whether an account born on this request owes a verified phone number before it
-// enters the app: the web asks for one, an invitee and the mobile app do not.
-//
 // `locale` is the language of the request (the visitor's cookie, else the browser): a workspace born
 // on it has its coworkers write in that language when they work on their own.
 //
@@ -33,7 +30,7 @@ import { ensureForemanAgentRow } from '@/lib/foreman/agent-row'
 export async function provisionUser(
     supabase: SupabaseClient<Database>,
     user: User,
-    { phoneStep, locale = DEFAULT_LOCALE, ownWorkspace = 'full', referralCode }: { phoneStep: boolean; locale?: Locale; ownWorkspace?: 'full' | 'bare'; referralCode?: string | null },
+    { locale = DEFAULT_LOCALE, ownWorkspace = 'full', referralCode }: { locale?: Locale; ownWorkspace?: 'full' | 'bare'; referralCode?: string | null } = {},
 ): Promise<{ signedUp: boolean } | null> {
     const existingUser = await selectMaybeSingle(supabase, 'users', ['id', 'workspace_id', 'signed_up_at'] as const, { id: user.id })
 
@@ -47,7 +44,7 @@ export async function provisionUser(
     }
 
     if (existingUser.data) {
-        return { signedUp: await stampSignup(user, existingUser.data.signed_up_at, existingUser.data.workspace_id, phoneStep) }
+        return { signedUp: await stampSignup(user, existingUser.data.signed_up_at, existingUser.data.workspace_id) }
     }
 
     const serviceSupabase = createServiceRoleClient()
@@ -86,20 +83,10 @@ export async function provisionUser(
     // Never blocks the workspace: a row missing here is written the first time it is needed.
     await ensureForemanAgentRow(serviceSupabase, workspace.id).catch(err => console.error('[workspace] failed to write the Chief of Staff', err))
 
-    // An account is born signed up: its allowance and its phone step come with it.
+    // An account is born signed up: its allowance comes with it.
     if (ownWorkspace === 'full') await grantRerunTopup(workspace.id, SIGNUP_BUDGET_MICROS)
-    if (phoneStep) await requirePhone(user.id)
     if (referralCode) await attachReferral(user.id, workspace.id, referralCode)
     return { signedUp: true }
-}
-
-// Only ever called at the birth of an account, so an older one never gets a row and is never asked.
-// A row that is already there is left as it is.
-async function requirePhone(userId: string) {
-    const { error } = await createServiceRoleClient()
-        .from('user_phones')
-        .upsert<Database['public']['Tables']['user_phones']['Insert']>({ user_id: userId }, { onConflict: 'user_id', ignoreDuplicates: true })
-    if (error) console.error('Error requiring the phone step', error)
 }
 
 // A row left without its stamp, by an account that was an anonymous visitor once and signed up in
@@ -107,11 +94,8 @@ async function requirePhone(userId: string) {
 // in an account's life, and a missed one is picked up on the next request. Written with the service role so the column, which decides
 // who gets a lifecycle email and when, stays out of reach of the browser. Answers whether the column
 // is set once it is done.
-async function stampSignup(user: User, signedUpAt: string | null, workspaceId: number, phoneStep: boolean): Promise<boolean> {
+async function stampSignup(user: User, signedUpAt: string | null, workspaceId: number): Promise<boolean> {
     if (signedUpAt) return true
-    // Before the stamp, not after: the browser reads the phone row the moment the stamp reaches it
-    // through realtime, and a row written later would be missed. Harmless to repeat.
-    if (phoneStep) await requirePhone(user.id)
     // Conditional on the column still being empty, and read back: the requests that follow a signup
     // arrive together, each with the row it read before any of them wrote, and only the one whose
     // write landed grants the allowance.

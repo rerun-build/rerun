@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "Un último paso",
-        "subtitle": "Añade tu número de teléfono."
-    },
     "boxAccess": {
         "title": "Acceso a {box}",
         "description": "El acceso vale para cada coworker de esta Box",

@@ -191,13 +191,6 @@ export interface AnalyticsEventMap {
     captcha_puzzle_solved: Record<string, never>
     // `code` is the one typed in the form, `link` the button of the same email.
     email_verification_completed: { via: 'code' | 'link'; delay_seconds?: number }
-    // The wall a new account meets once it exists, whichever door it was born through. Viewed is not
-    // sent: the gap between the two is the accounts that stop at the phone number.
-    phone_wall_viewed: Record<string, never>
-    // "Skip for now" on the wall: the account enters without a number, the checklist asks again.
-    phone_wall_skipped: Record<string, never>
-    // A number given on the wall, kept as typed without a code.
-    phone_wall_submitted: { country: string }
     phone_verification_sent: { channel: 'sms' | 'whatsapp'; context: PhoneVerificationContext }
     phone_verification_completed: { channel: 'sms' | 'whatsapp'; context: PhoneVerificationContext }
     // A "Send by…" that sent nothing: `reason` is the server's refusal, or `captcha_timeout`,

@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "خطوة أخيرة",
-        "subtitle": "أضف رقم هاتفك."
-    },
     "boxAccess": {
         "title": "الوصول إلى {box}",
         "description": "ينطبق الوصول على كل زميل في هذا الـ Box",

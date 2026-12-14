@@ -1,7 +1,6 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { m, WORKSPACE_ID, useDb, sub, resetBillingMocks } from './billing.harness'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { PHONE_REQUIRED_MESSAGE } from '@/lib/phone/verification'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { TRIAL_DAYS } from '@rerun/contracts'
@@ -43,14 +42,6 @@ describe('createPlanCheckoutSession', () => {
         vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)
         vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ id: 'cs_1', client_secret: 'secret_1' } as never)
         vi.mocked(stripe.customers.retrieve).mockResolvedValue({ email: 'a@b.co' } as never)
-    })
-
-    it('turns away an account that still owes its phone number, before anything reaches Stripe', async () => {
-        useDb({ row: { ...FRESH_WORKSPACE, stripe_customer_id: null } })
-        m.isPhoneStepPending.mockResolvedValueOnce(true)
-        await expect(createPlanCheckoutSession(BASE_SELECTION)).rejects.toThrow(PHONE_REQUIRED_MESSAGE)
-        expect(stripe.customers.create).not.toHaveBeenCalled()
-        expect(stripe.checkout.sessions.create).not.toHaveBeenCalled()
     })
 
     it.each(['lifetime', 'lifetime_restricted'])('turns away a workspace on the %s plan, before anything reaches Stripe', async plan => {

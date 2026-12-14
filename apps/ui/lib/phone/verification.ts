@@ -4,8 +4,6 @@ export const isVerificationChannel = (value: unknown): value is VerificationChan
 
 export const VERIFICATION_CODE_LENGTH = 6
 
-export const PHONE_REQUIRED_MESSAGE = 'Confirm your phone number to keep going.'
-
 // Where an account stands with its phone step. `none` is an account the step was never asked of
 // (older than it, an invitee, a mobile signup), `pending` the one the wall stands in front of,
 // `unverifiable` a number the wall took in without a code (the column kept its first name, from

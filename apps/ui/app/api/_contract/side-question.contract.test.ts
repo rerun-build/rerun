@@ -1,6 +1,4 @@
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
-import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
-import { isPhoneStepPending } from '@rerun/cloud/phone.server'
 import { FOREMAN_AGENT_ID, mobileApi, SIDE_QUESTION_ERRORS } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -25,7 +23,6 @@ vi.mock('@/app/api/_auth/ownership', async importOriginal => (await import('@/te
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
 vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
 vi.mock('@/supabase/session/getServerSession', async importOriginal => (await import('@/test/mobile-contract')).workspaceSessionMock(state, importOriginal))
-vi.mock('@rerun/cloud/phone.server', () => ({ isPhoneStepPending: vi.fn() }))
 vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/engine/client')>()), ...engine }))
 
 type AgentRow = Row<'agents'> & { space?: Pick<Tables['spaces']['Row'], 'visibility'> }
@@ -121,7 +118,6 @@ describe('a side question to the Chief of Staff', () => {
         seed()
         engine.supportsSideQuestion.mockReset().mockResolvedValue(true)
         engine.askSideQuestion.mockReset().mockResolvedValue({ answer: ANSWER })
-        vi.mocked(isPhoneStepPending).mockReset().mockResolvedValue(false)
     })
 
     it('answers beside one of the member’s conversations', async () => {
@@ -139,12 +135,5 @@ describe('a side question to the Chief of Staff', () => {
     it('refuses an empty question', async () => {
         const res = await callRoute(askForeman, mobileApi.askForemanSideQuestion, { body: { sessionId: 'fm-general', question: '  ' } })
         expect(res.status).toBe(400)
-    })
-
-    it('refuses an account that still owes its phone number, as every other way to the Chief of Staff does', async () => {
-        vi.mocked(isPhoneStepPending).mockResolvedValue(true)
-        const res = await callRoute(askForeman, mobileApi.askForemanSideQuestion, { body: { sessionId: 'fm-general', question: 'who owns the Northwind deal?' } })
-        expect(await expectContract(mobileApi.askForemanSideQuestion, res, 403)).toEqual({ error: PHONE_REQUIRED_MESSAGE })
-        expect(engine.askSideQuestion).not.toHaveBeenCalled()
     })
 })

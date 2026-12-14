@@ -91,7 +91,7 @@ type SignInStep = 'list' | 'email' | 'phone'
 function SignInMethodsSection({ step, setStep }: { step: SignInStep; setStep: (step: SignInStep) => void }) {
     const t = useTranslations('dialogs.account')
     const errorText = useErrorText()
-    const { refreshPhoneStep } = useSession()
+    const { refreshPhoneStatus } = useSession()
     const emailOnly = isWhiteLabel(useBrand())
     const [methods, setMethods] = useState<SignInMethods | null>(null)
     const [busyProvider, setBusyProvider] = useState<OAuthProvider | null>(null)
@@ -141,7 +141,7 @@ function SignInMethodsSection({ step, setStep }: { step: SignInStep; setStep: (s
 
     const onPhoneChanged = async () => {
         // An account born from a number is filed under it, so its address just moved with it.
-        await Promise.all([refreshSession(), refreshPhoneStep()])
+        await Promise.all([refreshSession(), refreshPhoneStatus()])
         toast.success(t('phoneUpdated'))
         await backToList()
     }

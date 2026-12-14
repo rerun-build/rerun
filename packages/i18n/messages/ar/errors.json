@@ -441,7 +441,6 @@
     "businessNameRequired": "أدخل اسم النشاط التجاري",
     "taxNumberRequired": "أدخل الرقم",
     "invalidBusinessDetails": "بيانات النشاط التجاري غير صالحة",
-    "phoneRequired": "أكّد رقم هاتفك للمتابعة.",
     "lifetimePlan": "مساحة العمل هذه على الخطة مدى الحياة.",
     "engineWaitlist": "كل الأجهزة مشغولة حاليًا. يمكن أن تبدأ تجربتك فور توفّر أحدها.",
     "invalidBillingInterval": "فترة فوترة غير صالحة.",

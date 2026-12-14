@@ -25,7 +25,6 @@ const m = vi.hoisted(() => ({
     readMachine: vi.fn(),
     applyMachineSize: vi.fn(),
     resolveEngineWaitlist: vi.fn(),
-    isPhoneStepPending: vi.fn(),
 }))
 export { m }
 
@@ -51,7 +50,6 @@ vi.mock('../billing-analytics.service', () => ({
 }))
 vi.mock('@rerun/cloud/engines', () => ({ requestBoxRestore: m.requestBoxRestore, readMachine: m.readMachine, applyMachineSize: m.applyMachineSize }))
 vi.mock('@/app/api/_services/waitlist.service', () => ({ resolveEngineWaitlist: m.resolveEngineWaitlist }))
-vi.mock('@/app/api/_services/phone-gate.service', () => ({ isPhoneStepPending: m.isPhoneStepPending }))
 vi.mock('@/ee/lib/billing/trial-experiment', async importOriginal => {
     const actual = await importOriginal<typeof import('@/ee/lib/billing/trial-experiment')>()
     return { ...actual, trialArm: (id: number, share = 0.5) => actual.trialArm(id, share) }

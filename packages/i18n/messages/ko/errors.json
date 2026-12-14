@@ -441,7 +441,6 @@
     "businessNameRequired": "사업자명을 입력하세요",
     "taxNumberRequired": "번호를 입력하세요",
     "invalidBusinessDetails": "잘못된 사업자 정보",
-    "phoneRequired": "계속하려면 전화번호를 확인하세요.",
     "lifetimePlan": "이 워크스페이스는 평생 요금제를 사용 중이에요.",
     "engineWaitlist": "지금은 모든 머신이 사용 중이에요. 머신이 비는 대로 체험을 시작할 수 있어요.",
     "invalidBillingInterval": "잘못된 결제 주기예요.",

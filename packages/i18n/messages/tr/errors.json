@@ -441,7 +441,6 @@
     "businessNameRequired": "Şirket adını girin",
     "taxNumberRequired": "Numarayı girin",
     "invalidBusinessDetails": "Geçersiz şirket bilgileri",
-    "phoneRequired": "Devam etmek için telefon numaranızı onaylayın.",
     "lifetimePlan": "Bu çalışma alanı ömür boyu planda.",
     "engineWaitlist": "Şu anda tüm makineler dolu. Denemeniz bir makine boşalır boşalmaz başlayabilir.",
     "invalidBillingInterval": "Geçersiz faturalandırma aralığı.",

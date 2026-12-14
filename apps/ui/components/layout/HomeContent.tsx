@@ -13,7 +13,6 @@ import { FOREMAN_COLUMN_QUERY } from '@/lib/foreman-open'
 import { useResolvedIsMobile } from '@rerun/ui/primitives'
 import { ForemanDock } from '@/components/foreman/ForemanDock'
 import { useForemanSurfaceOnFirstBox } from '@/components/foreman/useForemanSurfaceOnFirstBox'
-import { PhoneVerificationDialog } from '@rerun/cloud/phone.client'
 import { PostPaymentDialog } from '@rerun/cloud/billing.client'
 import { AgentShareDeepLinkDialog } from '@/components/dialogs/AgentShareDeepLinkDialog'
 import { TemplateDeepLinkDialog } from '@/components/dialogs/TemplateDeepLinkDialog'
@@ -71,10 +70,9 @@ function SaveAsTemplateHost() {
 }
 
 export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: { initialSpaces?: SpacePublic[]; initialWorkspaceId?: number | null }) {
-    const { user, workspace, loading, phoneStep } = useSession()
+    const { user, workspace, loading } = useSession()
     const foremanVisible = useForemanVisible()
     const foremanWaitlisted = useForemanStore(state => state.waitlisted)
-    const phoneWallOpen = phoneStep === 'pending'
     const templateLinkSlug = useTemplateFlowStore(s => s.linkSlug)
     const shareLinkToken = useAgentShareStore(s => s.token)
     const hydrated = useBoardStore(s => s.hydrated)
@@ -136,14 +134,14 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         return () => window.removeEventListener('beforeunload', handleBeforeUnload)
     }, [selectedAgentWorking])
 
-    // The changelog thread waits until no journey holds the screen (phone wall, onboarding,
-    // template or share deep link): its thumbnail does not arrive on top. It tells about Rerun: an
+    // The changelog thread waits until no journey holds the screen (onboarding, template or share
+    // deep link): its thumbnail does not arrive on top. It tells about Rerun: an
     // organization has none.
     const whiteLabel = isWhiteLabel(useBrand())
-    const changelogReady = !whiteLabel && hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken
+    const changelogReady = !whiteLabel && hydrated && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken
     useChangelogFeed(user?.id, changelogReady)
     // The Rewind waits for the same moment, and tells an organization's workspace its year too.
-    useRewindLauncher(workspace?.id, hydrated && !phoneWallOpen && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken)
+    useRewindLauncher(workspace?.id, hydrated && Boolean(workspace?.onboarded_at) && !templateLinkSlug && !shareLinkToken)
 
     useAgentHealthSync(hydrated ? workspace?.id : undefined)
     useAgentSchedulesSync(hydrated ? workspace?.id : undefined)
@@ -194,11 +192,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                 depend on where it is mounted. Here it stays behind the loading screen. No machine
                 outside onboarding, no Foreman. */}
             {foremanVisible && view !== 'simple' && <ForemanDock />}
-            {/* The phone wall: it takes over as soon as the account exists, whichever door it was
-                born through, and only falls once the number is verified. */}
-            <PhoneVerificationDialog open={phoneWallOpen} />
-            {/* The capacity wall: same mechanism, for an account created while the engine pool is
-                empty. It falls by itself on the next load where a machine is available. */}
+            {/* The capacity wall, for an account created while the engine pool is empty. It falls by
+                itself on the next load where a machine is available. */}
             <EngineWaitlistDialog open={foremanWaitlisted} />
             <PostPaymentDialog open={postPaymentOpen} onOpenChange={setPostPaymentOpen} />
             {templateLinkSlug && <TemplateDeepLinkDialog slug={templateLinkSlug} />}

@@ -441,7 +441,6 @@
     "businessNameRequired": "請輸入公司名稱",
     "taxNumberRequired": "請輸入號碼",
     "invalidBusinessDetails": "公司資料無效",
-    "phoneRequired": "請確認您的手機號碼以繼續。",
     "lifetimePlan": "此工作區使用終身方案。",
     "engineWaitlist": "目前所有機器都已被占用。一有機器空出，您的試用就能開始。",
     "invalidBillingInterval": "無效的計費週期。",

@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "Останній крок",
-        "subtitle": "Додайте номер телефону."
-    },
     "boxAccess": {
         "title": "Доступ до Box {box}",
         "description": "Доступ діє для кожного колеги в цьому Box",

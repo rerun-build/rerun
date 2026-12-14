@@ -441,7 +441,6 @@
     "businessNameRequired": "事業者名を入力してください",
     "taxNumberRequired": "番号を入力してください",
     "invalidBusinessDetails": "事業者情報が無効です",
-    "phoneRequired": "続けるには電話番号を確認してください。",
     "lifetimePlan": "このワークスペースはライフタイムプランです。",
     "engineWaitlist": "現在、すべてのマシンが使用中です。1台空き次第、トライアルを開始できます。",
     "invalidBillingInterval": "無効な請求間隔です。",

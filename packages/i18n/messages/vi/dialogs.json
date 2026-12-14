@@ -173,10 +173,6 @@
             }
         }
     },
-    "phoneVerification": {
-        "title": "Bước cuối cùng",
-        "subtitle": "Thêm số điện thoại của bạn."
-    },
     "boxAccess": {
         "title": "Quyền truy cập {box}",
         "description": "Quyền truy cập áp dụng cho mọi coworker trong Box này",

@@ -7,7 +7,6 @@ import type { CompanyProfile } from '@/lib/company/analyze'
 import { forgetMachine } from '@/lib/engine/engine-memory'
 import type { EngineHealth } from '@/lib/engine/types'
 import { AppError } from '@/lib/i18n/action-error'
-import { PHONE_REQUIRED_MESSAGE } from '@/lib/phone/verification'
 import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '@/test/mobile-contract'
 import { fakeSupabase, tableResolver, type FakeSupabase, type SupabaseResolver } from '@/test/supabase-fake'
 
@@ -185,21 +184,12 @@ describe('the onboarding of the mobile app', () => {
             expect(onboardingWrites()).toEqual([{ foreman: { trialStartedIn: 'android' } }])
         })
 
-        it('answers 409 with the phone step, which the app opens', async () => {
-            provider.startCardlessTrial.mockRejectedValue(new AppError('phoneRequired'))
-            const { POST } = await import('@/app/api/v1/onboarding/trial/route')
-            const res = await callRoute(POST, mobileApi.startOnboardingTrial)
-            expect(res.status).toBe(409)
-            expect(await expectContract(mobileApi.startOnboardingTrial, res, 409)).toMatchObject({ error: PHONE_REQUIRED_MESSAGE })
-        })
-
-        it('answers 409 with the waitlist, which the app tells apart from the phone step', async () => {
+        it('answers 409 with the waitlist', async () => {
             provider.startCardlessTrial.mockRejectedValue(new AppError('engineWaitlist'))
             const { POST } = await import('@/app/api/v1/onboarding/trial/route')
             const res = await callRoute(POST, mobileApi.startOnboardingTrial)
             expect(res.status).toBe(409)
             expect(await expectContract(mobileApi.startOnboardingTrial, res, 409)).toMatchObject({ error: ENGINE_WAITLIST_MESSAGE })
-            expect(ENGINE_WAITLIST_MESSAGE).not.toBe(PHONE_REQUIRED_MESSAGE)
         })
     })
 
