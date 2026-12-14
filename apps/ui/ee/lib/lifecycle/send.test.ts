@@ -24,6 +24,9 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendArchiveExpiringEmail: vi.fn(),
     sendWorkspacePausedEmail: vi.fn(),
     sendAutomateAgentEmail: vi.fn(),
+    sendConnectAiEmail: vi.fn(),
+    sendConnectToolEmail: vi.fn(),
+    sendFounderNoteEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
     sendSubscriptionEndingEmail: vi.fn(),
@@ -70,10 +73,9 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         renewalReminderAt: null,
         memberCount: 1,
         agentCount: 0,
-        firstSuccessfulRunAt: null,
         successfulRuns: 0,
         idleAgents: [],
-        habitAgents: [],
+        firstAgent: null,
         recommendationCount: 0,
         sent: [],
         stepsDone: new Set(),
@@ -226,8 +228,10 @@ describe('deliverLifecycleEmail', () => {
             expect(emailBoardBanner).not.toHaveBeenCalled()
         })
 
-        it('drops the automation nudge when the agent is no longer run by hand', async () => {
-            await expect(deliver(input('automate_agent', { candidate: { agentId: 'agent-1' } }))).resolves.toEqual({ sent: false, reason: 'coworker no longer runs by hand' })
+        it('drops the fourth-day email once its action is done', async () => {
+            await expect(deliver(input('connect_tool', { snapshot: { stepsDone: new Set(['work_tool']) } }))).resolves.toEqual({ sent: false, reason: 'a work tool is connected' })
+            await expect(deliver(input('team_invite', { snapshot: { memberCount: 2 } }))).resolves.toEqual({ sent: false, reason: 'the team is in' })
+            await expect(deliver(input('automate_agent'))).resolves.toEqual({ sent: false, reason: 'no coworker' })
         })
 
         it('drops the archive expiry notice for a workspace no longer paused', async () => {

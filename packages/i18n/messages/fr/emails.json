@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, one {# coworker {brand} adapté à {company}} other {# coworkers {brand} adaptés à {company}}}",
         "agentIdle": "{agentName} est prêt, mais ne s'est pas encore lancé",
         "teamInvite": "Faites entrer votre équipe dans {workspaceName}",
-        "automateAgent": "Vous avez lancé {agentName} à la main {manualRuns, plural, one {# fois} other {# fois}}, planifiez la prochaine exécution",
+        "automateAgent": "Laissez {agentName} travailler chaque jour, sans vous",
         "trialStarted": "Votre essai {brand} de {trialDays} jours est actif",
         "trialEnding": "{daysLeft, plural, =1 {Votre essai {brand} se termine demain} other {Votre essai {brand} se termine dans # jours}}",
         "trialFinalNoticeCard": "Votre abonnement {brand} démarre dans 2 heures",
@@ -65,6 +65,7 @@
         "runAlert": "Alerte : {sentence}",
         "workspacePaused": "Votre workspace {brand} est en pause, tout est conservé jusqu'au {keptUntil}",
         "connectAi": "Connectez votre IA et {agentName} se met au travail",
+        "connectTool": "Connectez un outil de travail et {agentName} travaille là où vous travaillez",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "Faites entrer votre équipe dans {workspaceName}",
         "heading": "Faites entrer votre équipe dans {workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> a réussi sa première exécution, et vous êtes toujours seul dans ce workspace.",
-        "access": "Si quelqu'un d'autre doit lire ses résultats, valider ce qu'il s'apprête à faire ou garder son workflow en marche pendant votre absence, il lui faut son propre accès.",
         "button": "Inviter votre équipe",
         "footnote": "C'est vous qui choisissez qui rejoint. Rien n'est partagé tant que vous n'envoyez pas d'invitation.",
-        "fallbackAgent": "Votre coworker"
+        "fallbackAgent": "Votre coworker",
+        "alone": "Vous êtes toujours la seule personne dans ce workspace, et <strong>{agentName}</strong> ne travaille que pour vous.",
+        "free": "Les membres invités sont gratuits : ils parlent aux mêmes coworkers, leur confient des tâches et approuvent ce qu'ils s'apprêtent à faire.",
+        "dayOnUs": "Inviter un coéquipier ajoute un jour gratuit à votre essai."
     },
     "runFailed": {
         "heading": "{agentName} s'est arrêté sur une erreur",
@@ -195,16 +197,12 @@
         "footnote": "Rien ne tourne tant que vous n'en avez pas choisi une et vérifié sa configuration."
     },
     "automateAgent": {
-        "preview": "Vous avez lancé {agentName} à la main {manualRuns, plural, one {# fois} other {# fois}}",
-        "heading": "Laissez {agentName} se lancer seul",
-        "body": "Vous avez lancé <strong>{agentName}</strong> vous-même <strong>{manualRuns, plural, one {# fois} other {# fois}}</strong> au cours de {period}, et chaque exécution a abouti.",
-        "workflowWorks": "Le workflow fonctionne. Planifié, il fait le même travail sans que vous ayez à ouvrir l'app pour le lancer.",
-        "button": "Planifier la prochaine exécution",
+        "preview": "{agentName} peut travailler seul, chaque jour",
+        "heading": "Laissez {agentName} travailler sans vous",
+        "body": "Pour l'instant, <strong>{agentName}</strong> ne travaille que lorsque vous le demandez. Donnez-lui une tâche qui se lance seule, chaque jour, même quand vous êtes absent.",
+        "button": "Lui donner une tâche quotidienne",
         "footnote": "Vous vérifiez la planification avant son enregistrement, et vous pouvez la mettre en pause à tout moment.",
-        "periods": {
-            "lastWeek": "cette dernière semaine",
-            "lastTwoWeeks": "ces deux dernières semaines"
-        }
+        "examples": "Un briefing chaque matin, un rapport hebdomadaire, une relance des prospects qui ne répondent plus : vous le réglez une seule fois."
     },
     "onboardingResume": {
         "preview": "Votre configuration {brand} n'est pas terminée",
@@ -393,5 +391,15 @@
         "reply": "Réponds-moi directement, je lis tout.",
         "signature": "Théo",
         "unsubscribe": "Se désabonner de ces e-mails : {url}"
+    },
+    "connectTool": {
+        "preview": "Votre coworker travaille dans vos propres outils, même quand votre ordinateur est éteint",
+        "headingNamed": "Connectez {tool} à {agentName}",
+        "heading": "Connectez un outil de travail à {agentName}",
+        "bodyNamed": "Une fois {tool} connecté, <strong>{agentName}</strong> y travaille pour vous : il trie, répond et relance, même quand votre ordinateur est éteint.",
+        "body": "Connectez LinkedIn ou WhatsApp et <strong>{agentName}</strong> peut prospecter pour vous ou répondre à vos messages, même quand votre ordinateur est éteint.",
+        "button": "Connecter un outil",
+        "video": "<video>Voyez comment créer un coworker de prospection</video>.",
+        "dayOnUs": "Connecter un outil de travail ajoute un jour gratuit à votre essai."
     }
 }

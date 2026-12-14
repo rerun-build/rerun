@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, one {# coworker {brand} potrivit pentru {company}} few {# coworkeri {brand} potriviți pentru {company}} other {# de coworkeri {brand} potriviți pentru {company}}}",
         "agentIdle": "{agentName} este pregătit, dar nu a rulat încă",
         "teamInvite": "Aduceți-vă echipa în {workspaceName}",
-        "automateAgent": "Ați rulat manual {agentName} de {manualRuns, plural, one {# dată} few {# ori} other {# de ori}}, programați următoarea rulare",
+        "automateAgent": "Lăsați {agentName} să lucreze în fiecare zi, fără dumneavoastră",
         "trialStarted": "Perioada de probă {brand} de {trialDays, plural, one {# zi} few {# zile} other {# de zile}} este activă",
         "trialEnding": "{daysLeft, plural, =1 {Perioada de probă {brand} se încheie mâine} one {Perioada de probă {brand} se încheie în # zi} few {Perioada de probă {brand} se încheie în # zile} other {Perioada de probă {brand} se încheie în # de zile}}",
         "trialFinalNoticeCard": "Planul {brand} începe în 2 ore",
@@ -65,6 +65,7 @@
         "runAlert": "Alertă: {sentence}",
         "workspacePaused": "Spațiul dumneavoastră de lucru {brand} este pus pe pauză, totul este păstrat până pe {keptUntil}",
         "connectAi": "Conectați-vă AI-ul și {agentName} se apucă de treabă",
+        "connectTool": "Conectați un instrument de lucru și {agentName} lucrează unde lucrați dumneavoastră",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "Aduceți-vă echipa în {workspaceName}",
         "heading": "Aduceți-vă echipa în {workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> a finalizat prima rulare reușită, iar dumneavoastră sunteți încă singura persoană din acest spațiu de lucru.",
-        "access": "Dacă altcineva trebuie să îi citească rezultatele, să aprobe ce urmează să facă sau să îi mențină fluxul de lucru activ cât lipsiți, are nevoie de propriul acces.",
         "button": "Invitați echipa",
         "footnote": "Dumneavoastră decideți cine se alătură. Nimic nu este partajat până nu trimiteți o invitație.",
-        "fallbackAgent": "Coworkerul dumneavoastră"
+        "fallbackAgent": "Coworkerul dumneavoastră",
+        "alone": "Sunteți în continuare singura persoană din acest spațiu de lucru, iar <strong>{agentName}</strong> lucrează doar pentru dumneavoastră.",
+        "free": "Membrii invitați sunt gratuiți: vorbesc cu aceiași coworkeri, le dau sarcini și aprobă ce urmează să facă.",
+        "dayOnUs": "Invitarea unui coleg adaugă o zi gratuită la perioada de probă."
     },
     "runFailed": {
         "heading": "{agentName} s-a oprit din cauza unei erori",
@@ -195,16 +197,12 @@
         "footnote": "Nimic nu rulează până nu alegeți unul și îi verificați configurarea."
     },
     "automateAgent": {
-        "preview": "Ați pornit manual {agentName} de {manualRuns, plural, one {# dată} few {# ori} other {# de ori}}",
-        "heading": "Lăsați {agentName} să pornească singur",
-        "body": "Ați pornit personal <strong>{agentName}</strong> de <strong>{manualRuns, plural, one {# dată} few {# ori} other {# de ori}}</strong> în {period} și de fiecare dată rularea s-a încheiat.",
-        "workflowWorks": "Fluxul de lucru funcționează. Programat, face aceeași muncă fără să mai deschideți aplicația pentru a-l lansa.",
-        "button": "Programați următoarea rulare",
+        "preview": "{agentName} poate lucra singur, în fiecare zi",
+        "heading": "Lăsați {agentName} să lucreze fără dumneavoastră",
+        "body": "Deocamdată <strong>{agentName}</strong> lucrează doar când îi cereți. Dați-i o sarcină care rulează singură, în fiecare zi, chiar și când nu sunteți acolo.",
+        "button": "Dați-i o sarcină zilnică",
         "footnote": "Verificați programarea înainte să fie salvată și o puteți pune pe pauză oricând.",
-        "periods": {
-            "lastWeek": "ultima săptămână",
-            "lastTwoWeeks": "ultimele două săptămâni"
-        }
+        "examples": "Un briefing în fiecare dimineață, un raport săptămânal, o urmărire a lead-urilor care au tăcut: configurați o singură dată."
     },
     "onboardingResume": {
         "preview": "Configurarea {brand} nu este finalizată",
@@ -393,5 +391,15 @@
         "reply": "Răspunde pur și simplu la acest e-mail, citesc tot.",
         "signature": "Théo",
         "unsubscribe": "Dezabonează-te de la aceste e-mailuri: {url}"
+    },
+    "connectTool": {
+        "preview": "Coworkerul dumneavoastră lucrează în instrumentele dumneavoastră, chiar și cu computerul oprit",
+        "headingNamed": "Conectați {tool} la {agentName}",
+        "heading": "Conectați un instrument de lucru la {agentName}",
+        "bodyNamed": "Odată conectat {tool}, <strong>{agentName}</strong> lucrează în el pentru dumneavoastră: sortează, răspunde și urmărește, chiar și cu computerul oprit.",
+        "body": "Conectați LinkedIn sau WhatsApp, iar <strong>{agentName}</strong> poate prospecta pentru dumneavoastră sau răspunde la mesaje, chiar și cu computerul oprit.",
+        "button": "Conectați un instrument",
+        "video": "<video>Vedeți cum creați un coworker pentru prospectare</video>.",
+        "dayOnUs": "Conectarea unui instrument de lucru adaugă o zi gratuită la perioada de probă."
     }
 }

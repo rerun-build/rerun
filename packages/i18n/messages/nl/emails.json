@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, one {# {brand}-coworker die past bij {company}} other {# {brand}-coworkers die passen bij {company}}}",
         "agentIdle": "{agentName} staat klaar, maar heeft nog niet gedraaid",
         "teamInvite": "Haal je team naar {workspaceName}",
-        "automateAgent": "Je hebt {agentName} {manualRuns, plural, other {# keer}} met de hand gestart, plan de volgende in",
+        "automateAgent": "Laat {agentName} elke dag werken, zonder jou",
         "trialStarted": "Je {brand}-proefperiode van {trialDays} dagen is actief",
         "trialEnding": "{daysLeft, plural, =1 {Je {brand}-proefperiode eindigt morgen} other {Je {brand}-proefperiode eindigt over # dagen}}",
         "trialFinalNoticeCard": "Je {brand}-abonnement start over 2 uur",
@@ -65,6 +65,7 @@
         "runAlert": "Waarschuwing: {sentence}",
         "workspacePaused": "Je {brand}-workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
         "connectAi": "Koppel je AI en {agentName} gaat aan de slag",
+        "connectTool": "Koppel een werktool en {agentName} werkt waar jij werkt",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "Haal je team naar {workspaceName}",
         "heading": "Haal je team naar {workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> heeft zijn eerste geslaagde run afgerond, en je bent nog steeds de enige in deze workspace.",
-        "access": "Moet iemand anders de resultaten lezen, goedkeuren wat hij gaat doen of zijn workflow draaiende houden als jij weg bent? Dan heeft die persoon eigen toegang nodig.",
         "button": "Je team uitnodigen",
         "footnote": "Jij bepaalt wie erbij komt. Er wordt niets gedeeld tot je een uitnodiging stuurt.",
-        "fallbackAgent": "Je coworker"
+        "fallbackAgent": "Je coworker",
+        "alone": "Je bent nog steeds de enige in deze workspace, en <strong>{agentName}</strong> werkt alleen voor jou.",
+        "free": "Uitgenodigde leden zijn gratis: ze praten met dezelfde coworkers, geven ze taken en keuren goed wat ze gaan doen.",
+        "dayOnUs": "Een teamgenoot uitnodigen geeft je een gratis dag bij je proefperiode."
     },
     "runFailed": {
         "heading": "{agentName} is gestopt door een fout",
@@ -195,16 +197,12 @@
         "footnote": "Er draait niets tot je er een kiest en de setup bekijkt."
     },
     "automateAgent": {
-        "preview": "Je hebt {agentName} {manualRuns, plural, other {# keer}} met de hand gestart",
-        "heading": "Laat {agentName} zelf starten",
-        "body": "Je hebt <strong>{agentName}</strong> <strong>{manualRuns, plural, other {# keer}}</strong> zelf gestart in {period}, en elke keer is hij afgerond.",
-        "workflowWorks": "De workflow werkt. Met een planning doet hij hetzelfde werk zonder dat jij de app opent om hem te starten.",
-        "button": "Volgende run inplannen",
+        "preview": "{agentName} kan elke dag zelfstandig werken",
+        "heading": "Laat {agentName} zonder jou werken",
+        "body": "Voorlopig werkt <strong>{agentName}</strong> alleen als jij het vraagt. Geef een taak die elke dag vanzelf draait, ook als je er niet bent.",
+        "button": "Geef een dagelijkse taak",
         "footnote": "Je bekijkt de planning voordat hij wordt opgeslagen, en je kunt hem altijd pauzeren.",
-        "periods": {
-            "lastWeek": "de afgelopen week",
-            "lastTwoWeeks": "de afgelopen twee weken"
-        }
+        "examples": "Elke ochtend een briefing, een weekrapport, een opvolging van leads die stil zijn gevallen: je stelt het één keer in."
     },
     "onboardingResume": {
         "preview": "Je {brand}-setup is nog niet af",
@@ -393,5 +391,15 @@
         "reply": "Reageer gewoon op deze e-mail, ik lees alles.",
         "signature": "Théo",
         "unsubscribe": "Uitschrijven voor deze e-mails: {url}"
+    },
+    "connectTool": {
+        "preview": "Je coworker werkt in je eigen tools, ook als je computer uit staat",
+        "headingNamed": "Koppel {tool} aan {agentName}",
+        "heading": "Koppel een werktool aan {agentName}",
+        "bodyNamed": "Zodra {tool} gekoppeld is, werkt <strong>{agentName}</strong> er voor je in: sorteert, antwoordt en volgt op, ook als je computer uit staat.",
+        "body": "Koppel LinkedIn of WhatsApp en <strong>{agentName}</strong> kan voor je prospecteren of je berichten beantwoorden, ook als je computer uit staat.",
+        "button": "Koppel een tool",
+        "video": "<video>Zie hoe je een outreach-coworker bouwt</video>.",
+        "dayOnUs": "Als je een werktool koppelt, krijg je een gratis dag bij je proefperiode."
     }
 }

@@ -11,6 +11,8 @@ export interface TeamInviteProps {
   workspaceName: string;
   agentName: string;
   inviteUrl: string;
+  /** Whether inviting someone still adds a trial day. */
+  dayOnUs?: boolean;
   /** A capture of the workspace's board, signed by the sender. Without it the usual banner shows. */
   boardUrl?: string;
   appUrl: string;
@@ -23,6 +25,7 @@ export default function TeamInvite({
   workspaceName,
   agentName,
   inviteUrl,
+  dayOnUs = false,
   boardUrl,
   appUrl,
   unsubscribeUrl,
@@ -40,12 +43,13 @@ export default function TeamInvite({
       brand={brand}
     >
       <Heading style={text.heading}>{t("teamInvite.heading", { workspaceName })}</Heading>
-      <Text style={text.paragraph}>{t.rich("teamInvite.firstRun", { agentName, strong })}</Text>
-      <Text style={text.paragraph}>{t("teamInvite.access")}</Text>
+      <Text style={text.paragraph}>{t.rich("teamInvite.alone", { agentName, strong })}</Text>
+      <Text style={text.paragraph}>{t("teamInvite.free")}</Text>
       <Section style={cta}>
         <Button brand={brand} href={inviteUrl}>{t("teamInvite.button")}</Button>
       </Section>
       <Text style={text.footnote}>{t("teamInvite.footnote")}</Text>
+      {dayOnUs && <Text style={text.footnote}>{t("teamInvite.dayOnUs")}</Text>}
     </Layout>
   );
 }

@@ -5,6 +5,7 @@ import {
     ACTIVATION_SEQUENCES,
     ARCHIVE_EXPIRING_LEAD_MS,
     CONNECT_AI_AFTER_MS,
+    FOLLOW_UP_AFTER_MS,
     FOUNDER_NOTE_AFTER_MS,
     LIFECYCLE_DAILY_CAP_MS,
     LIFECYCLE_LADDER,
@@ -64,14 +65,12 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     renewalReminderAt: Date | null
     memberCount: number
     agentCount: number
-    firstSuccessfulRunAt: Date | null
     // Successful runs across the workspace over the run scan window, which covers a whole trial.
     successfulRuns: number
     // Created, never ran. Oldest first.
     idleAgents: LifecycleAgent[]
-    // Run by hand more than once on the same workflow, with no schedule behind them. `at` is the
-    // last manual run, which is what the email is reacting to.
-    habitAgents: LifecycleAgent[]
+    // The oldest coworker of the workspace, the one the trial's emails speak of.
+    firstAgent: { id: string; name: string } | null
     // How many templates the deterministic shortlist would put in front of this account. The email
     // needs two; the send path recomputes it and can still back out.
     recommendationCount: number
@@ -176,14 +175,10 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.isFounder || !snapshot.boxesArchivedAt || !snapshot.paymentFailedAt || snapshot.paymentFailedAt > snapshot.boxesArchivedAt) return null
             return { agentId: null, agentName: null, at: snapshot.boxesArchivedAt }
         }
-        case 'team_invite': {
-            if (!snapshot.isFounder || !snapshot.firstSuccessfulRunAt || snapshot.memberCount !== 1) return null
-            // A trial invites as freely as a paid plan; a lapsed one has no workspace to bring anyone into.
-            if (!snapshot.subscriptionEntitled) return null
-            return { agentId: null, agentName: null, at: snapshot.firstSuccessfulRunAt }
-        }
+        case 'connect_tool':
+        case 'team_invite':
         case 'automate_agent':
-            return pickAgent(snapshot.habitAgents, snapshot, key)
+            return followUpRung(key, snapshot, now)
         case 'agent_idle':
             return pickAgent(snapshot.idleAgents, snapshot, key)
         // Both read the onboarding of the workspace the person is in, and only its founder owes it: a
@@ -207,6 +202,29 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'payment_failed':
             return null
     }
+}
+
+// The trial's email of its fourth day: the first of the three that applies, and only one of them
+// per trial, whatever happens after. A work tool where the AI is in, else the team where nobody else
+// is, else a task that runs on its own. Each waits on its WhatsApp message like `connect_ai`.
+const FOLLOW_UP_GROUP = ['connect_tool', 'team_invite', 'automate_agent'] as const satisfies readonly LifecycleSequenceKey[]
+
+function followUpOf(snapshot: LifecycleSnapshot): (typeof FOLLOW_UP_GROUP)[number] | null {
+    const ai = snapshot.stepsDone.has('ai_provider')
+    if (ai && !snapshot.stepsDone.has('work_tool')) return 'connect_tool'
+    if (snapshot.memberCount === 1 && !snapshot.stepsDone.has('invite')) return 'team_invite'
+    if (ai && !snapshot.stepsDone.has('schedule') && snapshot.firstAgent) return 'automate_agent'
+    return null
+}
+
+function followUpRung(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: Date): Rung | null {
+    if (!snapshot.isFounder || !inTrial(snapshot, now) || followUpOf(snapshot) !== key) return null
+    const startedAt = snapshot.trialStartedAt
+    if (snapshot.sent.some(sent => (FOLLOW_UP_GROUP as readonly string[]).includes(sent.sequenceKey) && sent.sentAt >= startedAt)) return null
+    const due = new Date(startedAt.getTime() + FOLLOW_UP_AFTER_MS)
+    if (key === 'automate_agent') return snapshot.firstAgent && { agentId: snapshot.firstAgent.id, agentName: snapshot.firstAgent.name, at: due }
+    const at = subjectEmailAt(snapshot, key === 'connect_tool' ? 'tool' : 'team', due)
+    return at && { agentId: null, agentName: null, at }
 }
 
 // Still inside the trial: once the date is past it is `trial_ended` that speaks, and it has a very

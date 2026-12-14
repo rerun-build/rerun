@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, one {{company} için uygun # {brand} coworker} other {{company} için uygun # {brand} coworker}}",
         "agentIdle": "{agentName} hazır ama henüz çalışmadı",
         "teamInvite": "{workspaceName} için ekibinizi davet edin",
-        "automateAgent": "{agentName} adlı coworker'ı {manualRuns, plural, other {# kez}} elle çalıştırdınız, sonrakini zamanlayın",
+        "automateAgent": "{agentName} her gün siz olmadan çalışsın",
         "trialStarted": "{trialDays} günlük {brand} denemeniz etkin",
         "trialEnding": "{daysLeft, plural, =1 {{brand} denemeniz yarın bitiyor} other {{brand} denemeniz # gün içinde bitiyor}}",
         "trialFinalNoticeCard": "{brand} planınız 2 saat içinde başlıyor",
@@ -65,6 +65,7 @@
         "runAlert": "Uyarı: {sentence}",
         "workspacePaused": "{brand} çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
         "connectAi": "Yapay zekanızı bağlayın, {agentName} işe koyulsun",
+        "connectTool": "Bir iş aracı bağlayın, {agentName} siz nerede çalışıyorsanız orada çalışsın",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "{workspaceName} için ekibinizi davet edin",
         "heading": "{workspaceName} için ekibinizi davet edin",
-        "firstRun": "<strong>{agentName}</strong> ilk başarılı çalıştırmasını tamamladı ve bu çalışma alanında hâlâ yalnızca siz varsınız.",
-        "access": "Sonuçlarını başka biri okuyacaksa, yapmak üzere olduğu şeyi onaylayacaksa veya siz yokken iş akışını sürdürecekse, kendi erişimine ihtiyacı var.",
         "button": "Ekibinizi davet edin",
         "footnote": "Kimin katılacağına siz karar verirsiniz. Siz bir davet gönderene kadar hiçbir şey paylaşılmaz.",
-        "fallbackAgent": "Coworker'ınız"
+        "fallbackAgent": "Coworker'ınız",
+        "alone": "Bu çalışma alanında hâlâ tek kişi sizsiniz ve <strong>{agentName}</strong> yalnızca sizin için çalışıyor.",
+        "free": "Davet edilen üyeler ücretsizdir: aynı coworker'larla konuşur, onlara görev verir ve yapmak üzere oldukları işleri onaylar.",
+        "dayOnUs": "Bir ekip arkadaşını davet etmek deneme sürenize bir ücretsiz gün ekler."
     },
     "runFailed": {
         "heading": "{agentName} bir hatada durdu",
@@ -195,16 +197,12 @@
         "footnote": "Birini seçip kurulumunu gözden geçirene kadar hiçbir şey çalışmaz."
     },
     "automateAgent": {
-        "preview": "{agentName} adlı coworker'ı {manualRuns, plural, other {# kez}} elle başlattınız",
-        "heading": "{agentName} kendi kendine başlasın",
-        "body": "<strong>{agentName}</strong> adlı coworker'ı {period} <strong>{manualRuns, plural, other {# kez}}</strong> kendiniz başlattınız ve her biri tamamlandı.",
-        "workflowWorks": "İş akışı çalışıyor. Bir zamanlamayla, siz uygulamayı açıp başlatmadan aynı işi yapar.",
-        "button": "Sonraki çalıştırmayı zamanlayın",
+        "preview": "{agentName} her gün kendi başına çalışabilir",
+        "heading": "{agentName} siz olmadan çalışsın",
+        "body": "Şimdilik <strong>{agentName}</strong> yalnızca siz istediğinizde çalışıyor. {agentName} için her gün, siz yokken bile kendi kendine çalışan bir görev verin.",
+        "button": "Günlük bir görev verin",
         "footnote": "Zamanlamayı kaydedilmeden önce gözden geçirirsiniz ve istediğiniz zaman duraklatabilirsiniz.",
-        "periods": {
-            "lastWeek": "son bir haftada",
-            "lastTwoWeeks": "son iki haftada"
-        }
+        "examples": "Her sabah bir özet, haftalık bir rapor, sessizleşen potansiyel müşterilerin takibi: bir kez ayarlarsınız."
     },
     "onboardingResume": {
         "preview": "{brand} kurulumunuz tamamlanmadı",
@@ -393,5 +391,15 @@
         "reply": "Bu e-postayı yanıtlaman yeterli, hepsini okuyorum.",
         "signature": "Théo",
         "unsubscribe": "Bu e-postalara abonelikten çık: {url}"
+    },
+    "connectTool": {
+        "preview": "Coworker'ınız bilgisayarınız kapalıyken bile kendi araçlarınızda çalışır",
+        "headingNamed": "{tool} aracını {agentName} ile bağlayın",
+        "heading": "{agentName} için bir iş aracı bağlayın",
+        "bodyNamed": "{tool} bağlandığında <strong>{agentName}</strong> sizin yerinize onda çalışır: sıralar, yanıtlar ve takip eder, bilgisayarınız kapalıyken bile.",
+        "body": "LinkedIn veya WhatsApp'ı bağlayın; <strong>{agentName}</strong> sizin için müşteri arayabilir ya da mesajlarınızı yanıtlayabilir, bilgisayarınız kapalıyken bile.",
+        "button": "Bir araç bağlayın",
+        "video": "<video>Müşteri erişimi yapan bir coworker'ı nasıl oluşturacağınızı görün</video>.",
+        "dayOnUs": "Bir iş aracı bağlamak deneme sürenize bir ücretsiz gün ekler."
     }
 }

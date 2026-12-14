@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, zero {لا زملاء من {brand} يناسبون {company}} one {زميل واحد من {brand} يناسب {company}} two {زميلان من {brand} يناسبان {company}} few {# زملاء من {brand} يناسبون {company}} many {# زميلًا من {brand} يناسبون {company}} other {# زميل من {brand} يناسبون {company}}}",
         "agentIdle": "{agentName} جاهز، لكنه لم يعمل بعد",
         "teamInvite": "أحضر فريقك إلى {workspaceName}",
-        "automateAgent": "شغّلت {agentName} يدويًا {manualRuns, plural, zero {# مرة} one {مرة واحدة} two {مرتين} few {# مرات} many {# مرة} other {# مرة}}، جدول التشغيل التالي",
+        "automateAgent": "دع {agentName} يعمل كل يوم، من دونك",
         "trialStarted": "تجربة {brand} لمدة {trialDays} أيام مفعّلة",
         "trialEnding": "{daysLeft, plural, =1 {تنتهي تجربة {brand} غدًا} zero {تنتهي تجربة {brand} اليوم} one {تنتهي تجربة {brand} غدًا} two {تنتهي تجربة {brand} خلال يومين} few {تنتهي تجربة {brand} خلال # أيام} many {تنتهي تجربة {brand} خلال # يومًا} other {تنتهي تجربة {brand} خلال # يوم}}",
         "trialFinalNoticeCard": "تبدأ خطة {brand} الخاصة بك خلال ساعتين",
@@ -65,6 +65,7 @@
         "runAlert": "تنبيه: {sentence}",
         "workspacePaused": "مساحة العمل الخاصة بك في {brand} متوقفة، وكل شيء محفوظ حتى {keptUntil}",
         "connectAi": "اربط ذكاءك الاصطناعي ليبدأ {agentName} العمل",
+        "connectTool": "اربط أداة عمل ليعمل {agentName} حيث تعمل أنت",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "أحضر فريقك إلى {workspaceName}",
         "heading": "أحضر فريقك إلى {workspaceName}",
-        "firstRun": "أتمّ <strong>{agentName}</strong> أول تشغيل ناجح له، وما زلت الشخص الوحيد في مساحة العمل هذه.",
-        "access": "إذا كان على شخص آخر قراءة نتائجه، أو الموافقة على ما سيفعله، أو إبقاء سير عمله قائمًا في غيابك، فهو يحتاج إلى وصول خاص به.",
         "button": "ادعُ فريقك",
         "footnote": "أنت من يقرر من ينضم. لا تتم مشاركة أي شيء حتى ترسل دعوة.",
-        "fallbackAgent": "زميلك"
+        "fallbackAgent": "زميلك",
+        "alone": "ما زلت الشخص الوحيد في مساحة العمل هذه، و<strong>{agentName}</strong> يعمل لأجلك وحدك.",
+        "free": "الأعضاء المدعوون مجانًا: يتحدثون مع الزملاء أنفسهم، ويكلفونهم بالمهام، ويوافقون على ما هم على وشك فعله.",
+        "dayOnUs": "دعوة زميل في الفريق تضيف يومًا مجانيًا إلى تجربتك."
     },
     "runFailed": {
         "heading": "توقف {agentName} بسبب خطأ",
@@ -195,16 +197,12 @@
         "footnote": "لا يعمل أي شيء حتى تختار أحدها وتراجع إعداده."
     },
     "automateAgent": {
-        "preview": "بدأت {agentName} يدويًا {manualRuns, plural, zero {# مرة} one {مرة واحدة} two {مرتين} few {# مرات} many {# مرة} other {# مرة}}",
-        "heading": "دع {agentName} يبدأ من تلقاء نفسه",
-        "body": "بدأت <strong>{agentName}</strong> بنفسك <strong>{manualRuns, plural, zero {# مرة} one {مرة واحدة} two {مرتين} few {# مرات} many {# مرة} other {# مرة}}</strong> خلال {period}، واكتملت كلها.",
-        "workflowWorks": "سير العمل ناجح. على جدول، ينجز المهمة نفسها دون أن تفتح التطبيق لتشغيله.",
-        "button": "جدول التشغيل التالي",
+        "preview": "يمكن لـ{agentName} أن يعمل من تلقاء نفسه كل يوم",
+        "heading": "دع {agentName} يعمل من دونك",
+        "body": "حتى الآن يعمل <strong>{agentName}</strong> فقط عندما تطلب منه. أعطه مهمة تعمل من تلقاء نفسها كل يوم، حتى وأنت بعيد.",
+        "button": "أعطه مهمة يومية",
         "footnote": "تراجع الجدول قبل حفظه، ويمكنك إيقافه مؤقتًا في أي وقت.",
-        "periods": {
-            "lastWeek": "الأسبوع الماضي",
-            "lastTwoWeeks": "الأسبوعين الماضيين"
-        }
+        "examples": "إيجاز كل صباح، وتقرير أسبوعي، ومتابعة للعملاء المحتملين الذين توقفوا عن الرد: تضبطه مرة واحدة."
     },
     "onboardingResume": {
         "preview": "إعداد {brand} الخاص بك لم يكتمل",
@@ -393,5 +391,15 @@
         "reply": "ما عليك سوى الرد على هذا البريد، أقرأ كل شيء.",
         "signature": "Théo",
         "unsubscribe": "إلغاء الاشتراك في هذه الرسائل: {url}"
+    },
+    "connectTool": {
+        "preview": "يعمل زميلك في أدواتك الخاصة، حتى عندما يكون حاسوبك مطفأ",
+        "headingNamed": "اربط {tool} بـ{agentName}",
+        "heading": "اربط أداة عمل بـ{agentName}",
+        "bodyNamed": "بعد ربط {tool}، يعمل <strong>{agentName}</strong> فيه نيابةً عنك: يرتب ويرد ويتابع، حتى عندما يكون حاسوبك مطفأ.",
+        "body": "اربط LinkedIn أو WhatsApp ويستطيع <strong>{agentName}</strong> البحث عن عملاء لك أو الرد على رسائلك، حتى عندما يكون حاسوبك مطفأ.",
+        "button": "اربط أداة",
+        "video": "<video>شاهد كيف تبني زميلًا للتواصل مع العملاء المحتملين</video>.",
+        "dayOnUs": "ربط أداة عمل يضيف يومًا مجانيًا إلى تجربتك."
     }
 }

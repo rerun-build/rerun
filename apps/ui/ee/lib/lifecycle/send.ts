@@ -17,6 +17,7 @@ import {
     sendArchiveExpiringEmail,
     sendAutomateAgentEmail,
     sendConnectAiEmail,
+    sendConnectToolEmail,
     sendFounderNoteEmail,
     sendOnboardingResumeEmail,
     sendRenewalReminderEmail,
@@ -49,14 +50,16 @@ import { loadRecipient, type LifecycleRecipient } from './recipient'
 import { LIFECYCLE_SEQUENCES } from './sequences'
 import { recordLifecycleEmail } from './store'
 import { DAYS_PER_STEP, REWARDED_STEPS, rewardsOf, type RewardedStepId } from '@/lib/onboarding/getting-started'
+import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { selectMany } from '@/supabase/supabase-helpers'
 import type { UserRow, WorkspaceRow } from './discovery'
 
 type Client = SupabaseClient<Database>
 
-// The Rerun Academy video on building a first coworker, named in the onboarding emails.
+// The Rerun Academy videos the trial's emails link: building a first coworker, an outreach one.
 const ACADEMY_FIRST_COWORKER_URL = 'https://www.youtube.com/watch?v=4xhNC4LXwNw'
+const ACADEMY_OUTREACH_COWORKER_URL = 'https://www.youtube.com/watch?v=QjsCTyKBfSk'
 
 export type DeliverInput = {
     candidate: LifecycleCandidate
@@ -122,12 +125,6 @@ async function renewalAmountLabel(subscriptionId: string | null): Promise<string
         console.error('[lifecycle] could not preview the renewal invoice', subscriptionId, err)
         return undefined
     }
-}
-
-function periodLabel(from: Date, now: Date, t: EmailTranslator): string {
-    const days = Math.max(1, Math.round((now.getTime() - from.getTime()) / (24 * 60 * 60_000)))
-    if (days <= 7) return t('automateAgent.periods.lastWeek')
-    return t('automateAgent.periods.lastTwoWeeks')
 }
 
 function unsubscribeFor(candidate: LifecycleCandidate, appUrl: string): string | null {
@@ -200,25 +197,41 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             return { send: () => sendAgentIdleEmail(to, { agentName: agent.name, createdLabel: relativeLabel(agent.at, now, t), agentUrl, boardUrl }) }
         }
 
-        case 'team_invite': {
+        case 'connect_tool': {
+            if (snapshot.stepsDone.has('work_tool')) return { skip: 'a work tool is connected' }
             const boardUrl = await banner('working')
-            return { send: () => sendTeamInviteEmail(to, { workspaceName: workspace?.name ?? t('common.yourWorkspace'), agentName: agentName ?? t('teamInvite.fallbackAgent'), inviteUrl: `${appUrl}/?members=1`, boardUrl }) }
-        }
-
-        case 'automate_agent': {
-            const agent = snapshot.habitAgents.find(entry => entry.id === candidate.agentId)
-            if (!agent) return { skip: 'coworker no longer runs by hand' }
-            const boardUrl = await banner({ [agent.id]: 'working' })
             return {
                 send: () =>
-                    sendAutomateAgentEmail(to, {
-                        agentName: agent.name,
-                        manualRuns: agent.runs ?? 2,
-                        periodLabel: periodLabel(agent.at, now, t),
-                        scheduleUrl: agentUrl,
+                    sendConnectToolEmail(to, {
+                        agentName: snapshot.firstAgent?.name ?? t('teamInvite.fallbackAgent'),
+                        toolName: firstWorkTool(workspace?.onboarding_answers) ?? undefined,
+                        connectUrl: `${appUrl}/?panel=vault`,
+                        videoUrl: ACADEMY_OUTREACH_COWORKER_URL,
+                        dayOnUs: trialDayOnUs(snapshot, workspace, 'work_tool'),
                         boardUrl,
                     }),
             }
+        }
+
+        case 'team_invite': {
+            if (snapshot.stepsDone.has('invite') || snapshot.memberCount > 1) return { skip: 'the team is in' }
+            const boardUrl = await banner('working')
+            return {
+                send: () =>
+                    sendTeamInviteEmail(to, {
+                        workspaceName: workspace?.name ?? t('common.yourWorkspace'),
+                        agentName: snapshot.firstAgent?.name ?? t('teamInvite.fallbackAgent'),
+                        inviteUrl: `${appUrl}/?members=1`,
+                        dayOnUs: trialDayOnUs(snapshot, workspace, 'invite'),
+                        boardUrl,
+                    }),
+            }
+        }
+
+        case 'automate_agent': {
+            if (!candidate.agentId || !agentName) return { skip: 'no coworker' }
+            const boardUrl = await banner({ [candidate.agentId]: 'working' })
+            return { send: () => sendAutomateAgentEmail(to, { agentName, scheduleUrl: `${agentUrl}&tab=scheduled`, boardUrl }) }
         }
 
         case 'trial_ended': {

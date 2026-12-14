@@ -2,6 +2,7 @@ import AgentIdle from "../../emails/agent-idle";
 import AgentRecommendations from "../../emails/agent-recommendations";
 import AutomateAgent from "../../emails/automate-agent";
 import ConnectAi from "../../emails/connect-ai";
+import ConnectTool from "../../emails/connect-tool";
 import OnboardingResume from "../../emails/onboarding-resume";
 import TeamInvite from "../../emails/team-invite";
 import { type EmailPreview, APP_URL, RECOMMENDED, RECOMMENDED_NO_IMAGE } from "./shared";
@@ -104,46 +105,44 @@ export const ONBOARDING_PREVIEWS: EmailPreview[] = [
   {
     id: "team-invite/default",
     group: "Team invite",
-    label: "First result",
+    label: "Day 4: the team",
     element: (
       <TeamInvite
         workspaceName="Acme"
         agentName="Atlas"
         inviteUrl={`${APP_URL}/?members=1`}
+        dayOnUs
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />
     ),
   },
   {
-    id: "automate-agent/with-result",
-    group: "Automate coworker",
-    label: "With last result",
+    id: "connect-tool/named",
+    group: "Connect tool",
+    label: "Day 4: the tool they ticked",
     element: (
-      <AutomateAgent
+      <ConnectTool
         agentName="Atlas"
-        manualRuns={4}
-        periodLabel="the last two weeks"
-        lastResult="Checked 84 invoices against the Stripe payouts, 2 did not match and are listed in the Notion page."
-        scheduleUrl={`${APP_URL}/?agent=8f2b`}
+        toolName="Gmail"
+        connectUrl={`${APP_URL}/?panel=vault`}
+        videoUrl="https://www.youtube.com/watch?v=QjsCTyKBfSk"
+        dayOnUs
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />
     ),
   },
   {
-    id: "automate-agent/bare",
+    id: "connect-tool/unnamed",
+    group: "Connect tool",
+    label: "Day 4: no tool ticked",
+    element: <ConnectTool agentName="Atlas" connectUrl={`${APP_URL}/?panel=vault`} dayOnUs={false} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+  },
+  {
+    id: "automate-agent",
     group: "Automate coworker",
-    label: "No last result",
-    element: (
-      <AutomateAgent
-        agentName="Atlas"
-        manualRuns={2}
-        periodLabel="the last week"
-        scheduleUrl={`${APP_URL}/?agent=8f2b`}
-        appUrl={APP_URL}
-        unsubscribeUrl={`${APP_URL}/unsubscribe`}
-      />
-    ),
+    label: "Day 4: a task that runs on its own",
+    element: <AutomateAgent agentName="Atlas" scheduleUrl={`${APP_URL}/?agent=8f2b&tab=scheduled`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
 ];

@@ -46,10 +46,9 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         renewalReminderAt: null,
         memberCount: 2,
         agentCount: 1,
-        firstSuccessfulRunAt: null,
         successfulRuns: 0,
         idleAgents: [],
-        habitAgents: [],
+        firstAgent: null,
         recommendationCount: 0,
         sent: [],
         stepsDone: new Set(),
@@ -157,12 +156,6 @@ describe('pickLifecycleEmail', () => {
     })
 
     it('never sends a paused sequence', () => {
-        const soloAfterFirstRun = snapshot({ memberCount: 1, firstSuccessfulRunAt: ago(2 * HOUR), trialEndsAt: null })
-        expect(pickLifecycleEmail(soloAfterFirstRun, NOW)).toBeNull()
-
-        const runByHand = snapshot({ habitAgents: [{ id: 'agent-1', name: 'Atlas', at: ago(3 * DAY) }] })
-        expect(pickLifecycleEmail(runByHand, NOW)).toBeNull()
-
         const trialLongOver = snapshot({ trialEndsAt: ago(4 * DAY), subscriptionEntitled: true })
         expect(pickLifecycleEmail(trialLongOver, NOW)).toBeNull()
     })
@@ -467,6 +460,36 @@ describe('connect_ai', () => {
         expect(pickLifecycleEmail(trial({ whatsappReachable: true, whatsappSent: new Map([['trial_connect_ai', sentAt]]) }), NOW)).toBeNull()
         const dayLater = new Date(sentAt.getTime() + 24 * HOUR + 60_000)
         expect(pickLifecycleEmail(trial({ whatsappReachable: true, whatsappSent: new Map([['trial_connect_ai', sentAt]]) }), dayLater)?.sequenceKey).toBe('connect_ai')
+    })
+})
+
+describe('the email of the fourth day', () => {
+    const atlas = { id: 'agent-1', name: 'Atlas' }
+    const trial = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ memberCount: 1, trialStartedAt: ago(3 * DAY + HOUR), trialEndsAt: ahead(2 * DAY), firstAgent: atlas, stepsDone: new Set(['ai_provider']), sent: [sent('connect_ai', { sentAt: ago(3 * DAY) }), sent('founder_note', { sentAt: ago(2 * DAY) })], ...overrides })
+
+    it('asks for a work tool once the AI is in, three days into the trial', () => {
+        expect(pickLifecycleEmail(trial(), NOW)?.sequenceKey).toBe('connect_tool')
+        expect(pickLifecycleEmail(trial({ trialStartedAt: ago(2 * DAY) }), NOW)).toBeNull()
+    })
+
+    it('asks for the team where a tool is connected, then for a task that runs on its own', () => {
+        expect(pickLifecycleEmail(trial({ stepsDone: new Set(['ai_provider', 'work_tool']) }), NOW)?.sequenceKey).toBe('team_invite')
+        const automate = pickLifecycleEmail(trial({ memberCount: 2, stepsDone: new Set(['ai_provider', 'work_tool']) }), NOW)
+        expect(automate).toMatchObject({ sequenceKey: 'automate_agent', agentId: 'agent-1', agentName: 'Atlas' })
+        expect(pickLifecycleEmail(trial({ memberCount: 2, stepsDone: new Set(['ai_provider', 'work_tool', 'schedule']) }), NOW)).toBeNull()
+    })
+
+    it('sends one of the three per trial, whatever is done after', () => {
+        const toolAsked = trial({ stepsDone: new Set(['ai_provider', 'work_tool']), sent: [sent('connect_tool', { sentAt: ago(HOUR) })] })
+        expect(pickLifecycleEmail(toolAsked, NOW)).toBeNull()
+        const askedLastTrial = trial({ stepsDone: new Set(['ai_provider', 'work_tool']), sent: [sent('connect_tool', { sentAt: ago(40 * DAY) })] })
+        expect(pickLifecycleEmail(askedLastTrial, NOW)?.sequenceKey).toBe('team_invite')
+    })
+
+    it('writes only to the founder, during the trial', () => {
+        expect(pickLifecycleEmail(trial({ isFounder: false }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(trial({ trialEndsAt: null }), NOW)).toBeNull()
     })
 })
 

@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, one {עמית {brand} אחד שמתאים ל-{company}} two {שני עמיתי {brand} שמתאימים ל-{company}} other {# עמיתי {brand} שמתאימים ל-{company}}}",
         "agentIdle": "{agentName} מוכן, אבל עוד לא רץ",
         "teamInvite": "להביא את הצוות שלך ל-{workspaceName}",
-        "automateAgent": "הרצת את {agentName} ידנית {manualRuns, plural, one {פעם אחת} two {פעמיים} other {# פעמים}}, כדאי לתזמן את ההרצה הבאה",
+        "automateAgent": "תן ל-{agentName} לעבוד כל יום, בלעדיך",
         "trialStarted": "ניסיון {brand} של {trialDays} ימים פעיל",
         "trialEnding": "{daysLeft, plural, =1 {ניסיון {brand} שלך מסתיים מחר} one {ניסיון {brand} שלך מסתיים מחר} two {ניסיון {brand} שלך מסתיים בעוד יומיים} other {ניסיון {brand} שלך מסתיים בעוד # ימים}}",
         "trialFinalNoticeCard": "תוכנית {brand} שלך מתחילה בעוד שעתיים",
@@ -65,6 +65,7 @@
         "runAlert": "התרעה: {sentence}",
         "workspacePaused": "סביבת העבודה שלך ב-{brand} מושהית, הכול נשמר עד {keptUntil}",
         "connectAi": "לחבר את ה-AI שלך, ו-{agentName} מתחיל לעבוד",
+        "connectTool": "חבר כלי עבודה, ו-{agentName} יעבוד איפה שאתה עובד",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "להביא את הצוות שלך ל-{workspaceName}",
         "heading": "להביא את הצוות שלך ל-{workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> השלים את ההרצה המוצלחת הראשונה שלו, ואתה עדיין האדם היחיד בסביבת העבודה הזו.",
-        "access": "אם מישהו אחר צריך לקרוא את התוצאות שלו, לאשר את מה שהוא עומד לעשות, או להמשיך את תהליך העבודה שלו כשאתה לא זמין, הוא צריך גישה משלו.",
         "button": "להזמין את הצוות שלך",
         "footnote": "אתה מחליט מי מצטרף. שום דבר לא משותף עד שתשלח הזמנה.",
-        "fallbackAgent": "העמית שלך"
+        "fallbackAgent": "העמית שלך",
+        "alone": "אתה עדיין האדם היחיד בסביבת העבודה הזו, ו-<strong>{agentName}</strong> עובד רק בשבילך.",
+        "free": "חברים שהוזמנו הם בחינם: הם מדברים עם אותם עמיתים, נותנים להם משימות ומאשרים מה שהם עומדים לעשות.",
+        "dayOnUs": "הזמנת חבר צוות מוסיפה יום חינם לתקופת הניסיון."
     },
     "runFailed": {
         "heading": "{agentName} נעצר בגלל שגיאה",
@@ -195,16 +197,12 @@
         "footnote": "שום דבר לא רץ עד שתבחר אחת ותבדוק את ההגדרה שלה."
     },
     "automateAgent": {
-        "preview": "הפעלת את {agentName} ידנית {manualRuns, plural, one {פעם אחת} two {פעמיים} other {# פעמים}}",
-        "heading": "לתת ל-{agentName} להתחיל מעצמו",
-        "body": "הפעלת את <strong>{agentName}</strong> בעצמך <strong>{manualRuns, plural, one {פעם אחת} two {פעמיים} other {# פעמים}}</strong> ב{period}, וכל אחת מההרצות הסתיימה.",
-        "workflowWorks": "תהליך העבודה עובד. עם תזמון הוא עושה את אותה עבודה בלי שתצטרך לפתוח את האפליקציה כדי להפעיל אותו.",
-        "button": "לתזמן את ההרצה הבאה",
+        "preview": "{agentName} יכול לעבוד לבד, כל יום",
+        "heading": "תן ל-{agentName} לעבוד בלעדיך",
+        "body": "בינתיים <strong>{agentName}</strong> עובד רק כשאתה מבקש. תן לו משימה שרצה בעצמה, כל יום, גם כשאתה לא שם.",
+        "button": "תן לו משימה יומית",
         "footnote": "אתה בודק את התזמון לפני שהוא נשמר, ואפשר להשהות אותו בכל עת.",
-        "periods": {
-            "lastWeek": "שבוע האחרון",
-            "lastTwoWeeks": "שבועיים האחרונים"
-        }
+        "examples": "תקציר בכל בוקר, דוח שבועי, מעקב אחרי לידים שנעלמו: מגדירים פעם אחת."
     },
     "onboardingResume": {
         "preview": "ההגדרה של {brand} עדיין לא הסתיימה",
@@ -393,5 +391,15 @@
         "reply": "פשוט תשיב למייל הזה, אני קורא הכול.",
         "signature": "Théo",
         "unsubscribe": "להסרה מרשימת התפוצה: {url}"
+    },
+    "connectTool": {
+        "preview": "העמית שלך עובד בכלים שלך, גם כשהמחשב כבוי",
+        "headingNamed": "חבר את {tool} ל-{agentName}",
+        "heading": "חבר כלי עבודה ל-{agentName}",
+        "bodyNamed": "אחרי ש-{tool} מחובר, <strong>{agentName}</strong> עובד בו בשבילך: ממיין, עונה ועוקב, גם כשהמחשב שלך כבוי.",
+        "body": "חבר את LinkedIn או WhatsApp, ו-<strong>{agentName}</strong> יכול לאתר לקוחות בשבילך או לענות להודעות שלך, גם כשהמחשב שלך כבוי.",
+        "button": "חבר כלי",
+        "video": "<video>ראה איך בונים עמית לפנייה ללקוחות</video>.",
+        "dayOnUs": "חיבור כלי עבודה מוסיף יום חינם לתקופת הניסיון."
     }
 }

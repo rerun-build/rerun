@@ -8,6 +8,7 @@ import {
     ArchiveExpiring,
     AutomateAgent,
     ConnectAi,
+    ConnectTool,
     OnboardingResume,
     PaymentFailed,
     RenewalReminder,
@@ -122,15 +123,15 @@ export function sendAgentIdleEmail(recipient: Recipient, input: { agentName: str
     return deliver(recipient, 'agent_idle', translatorFor(recipient)('subjects.agentIdle', { agentName: input.agentName }), React.createElement(AgentIdle, { ...input, ...frameOf(recipient) }))
 }
 
-export function sendTeamInviteEmail(recipient: Recipient, input: { workspaceName: string; agentName: string; inviteUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
+export function sendTeamInviteEmail(recipient: Recipient, input: { workspaceName: string; agentName: string; inviteUrl: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'team_invite', translatorFor(recipient)('subjects.teamInvite', { workspaceName: input.workspaceName }), React.createElement(TeamInvite, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendAutomateAgentEmail(
     recipient: Recipient,
-    input: { agentName: string; manualRuns: number; periodLabel: string; lastResult?: string; scheduleUrl: string; boardUrl?: string },
+    input: { agentName: string; scheduleUrl: string; boardUrl?: string },
 ): Promise<SendEmailResult> {
-    const subject = translatorFor(recipient)('subjects.automateAgent', { agentName: input.agentName, manualRuns: input.manualRuns })
+    const subject = translatorFor(recipient)('subjects.automateAgent', { agentName: input.agentName })
     return deliver(recipient, 'automate_agent', subject, React.createElement(AutomateAgent, { ...input, ...frameOf(recipient) }))
 }
 
@@ -140,6 +141,10 @@ export function sendTrialStartedEmail(recipient: Recipient, input: { workspaceNa
 
 export function sendConnectAiEmail(recipient: Recipient, input: { agentName: string; connectUrl: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'connect_ai', translatorFor(recipient)('subjects.connectAi', { agentName: input.agentName }), React.createElement(ConnectAi, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendConnectToolEmail(recipient: Recipient, input: { agentName: string; toolName?: string; connectUrl: string; videoUrl?: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
+    return deliver(recipient, 'connect_tool', translatorFor(recipient)('subjects.connectTool', { agentName: input.agentName }), React.createElement(ConnectTool, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendWorkspacePausedEmail(recipient: Recipient, input: { workspaceName: string | null; pausedLabel: string; keptUntilLabel: string; billingUrl: string; boardUrl?: string }): Promise<SendEmailResult> {

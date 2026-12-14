@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, other {{company}に合う{brand}のコワーカー#人}}",
         "agentIdle": "{agentName}は準備ができていますが、まだ実行されていません",
         "teamInvite": "{workspaceName}にチームを招待しましょう",
-        "automateAgent": "{agentName}を手動で{manualRuns, plural, other {#回}}実行しました。次回はスケジュールに任せましょう",
+        "automateAgent": "{agentName}に毎日、あなたなしで働いてもらいましょう",
         "trialStarted": "{brand}の{trialDays}日間トライアルが有効になりました",
         "trialEnding": "{daysLeft, plural, =1 {{brand}のトライアルは明日終了します} other {{brand}のトライアルは#日後に終了します}}",
         "trialFinalNoticeCard": "{brand}のプランが2時間後に始まります",
@@ -65,6 +65,7 @@
         "runAlert": "アラート：{sentence}",
         "workspacePaused": "{brand}のワークスペースを一時停止しました。すべて{keptUntil}まで保存されます",
         "connectAi": "AIを接続すると、{agentName}が仕事を始めます",
+        "connectTool": "仕事のツールを接続すれば、{agentName}はあなたの職場で働きます",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "{workspaceName}にチームを招待しましょう",
         "heading": "{workspaceName}にチームを招待しましょう",
-        "firstRun": "<strong>{agentName}</strong>が初めての実行に成功しました。このワークスペースにいるのはまだあなただけです。",
-        "access": "結果を読む、これから行う操作を承認する、あなたの不在中にワークフローを回すなど、他の人にも関わってもらうには、その人自身のアクセス権が必要です。",
         "button": "チームを招待",
         "footnote": "誰を招待するかはあなたが決めます。招待を送るまで何も共有されません。",
-        "fallbackAgent": "あなたのコワーカー"
+        "fallbackAgent": "あなたのコワーカー",
+        "alone": "このワークスペースにはまだあなた一人だけで、<strong>{agentName}</strong>もあなた専用で働いています。",
+        "free": "招待されたメンバーは無料です。同じコワーカーと話し、タスクを任せ、これから行うことを承認できます。",
+        "dayOnUs": "チームメイトを招待すると、トライアルが1日延びます。"
     },
     "runFailed": {
         "heading": "{agentName}がエラーで停止しました",
@@ -195,16 +197,12 @@
         "footnote": "選んで設定を確認するまで、何も実行されません。"
     },
     "automateAgent": {
-        "preview": "{agentName}を手動で{manualRuns, plural, other {#回}}開始しました",
-        "heading": "{agentName}を自動で開始させましょう",
-        "body": "{period}に<strong>{agentName}</strong>を<strong>{manualRuns, plural, other {#回}}</strong>手動で開始し、すべて完了しました。",
-        "workflowWorks": "ワークフローは機能しています。スケジュールを設定すれば、アプリを開いて起動しなくても同じ仕事をこなします。",
-        "button": "次の実行をスケジュール",
+        "preview": "{agentName}は毎日、自分で働けます",
+        "heading": "{agentName}にあなたなしで働いてもらいましょう",
+        "body": "今のところ<strong>{agentName}</strong>は、あなたが頼んだときだけ働きます。留守のときでも毎日自動で実行されるタスクを任せましょう。",
+        "button": "毎日のタスクを任せる",
         "footnote": "スケジュールは保存前に確認でき、いつでも一時停止できます。",
-        "periods": {
-            "lastWeek": "この1週間",
-            "lastTwoWeeks": "この2週間"
-        }
+        "examples": "毎朝のブリーフィング、週次レポート、返信が途絶えたリードへのフォローアップ。設定は一度だけです。"
     },
     "onboardingResume": {
         "preview": "{brand}のセットアップが完了していません",
@@ -393,5 +391,15 @@
         "reply": "このメールにそのまま返信してください。すべて読んでいます。",
         "signature": "Théo",
         "unsubscribe": "このメールの配信を停止する：{url}"
+    },
+    "connectTool": {
+        "preview": "パソコンの電源が切れていても、コワーカーはあなたのツールの中で働きます",
+        "headingNamed": "{agentName}に{tool}を接続",
+        "heading": "{agentName}に仕事のツールを接続",
+        "bodyNamed": "{tool}を接続すると、<strong>{agentName}</strong>があなたの代わりにその中で働きます。仕分け、返信、フォローアップを、パソコンの電源が切れていても行います。",
+        "body": "LinkedInやWhatsAppを接続すると、<strong>{agentName}</strong>があなたの代わりに見込み客を探したりメッセージに返信したりできます。パソコンの電源が切れていても動きます。",
+        "button": "ツールを接続",
+        "video": "<video>アウトリーチ担当のコワーカーを作る方法を見る</video>。",
+        "dayOnUs": "仕事のツールを接続すると、トライアルが1日延びます。"
     }
 }

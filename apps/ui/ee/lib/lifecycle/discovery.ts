@@ -4,7 +4,6 @@
 // Two shapes recur. Anti-joins ("agents that never ran", "workspaces with no agent") are done by
 // fetching the positive side over the same bounded id list and subtracting with a Set: PostgREST has
 // no NOT EXISTS.
-import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
@@ -20,7 +19,7 @@ import { RECIPIENT_COLUMNS, whatsappRecipientOf } from '@/lib/whatsapp/recipient
 import { wantsCategoryEmail } from '@/lib/notifications/prefs'
 import { loadRecommendCandidates, recommendContext, shortlistTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
-import { selectAll, selectCount, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
+import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
 import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
@@ -36,11 +35,8 @@ const DAY_MS = 24 * 60 * 60_000
 // Every run the engine reports ends on one of these, whatever started it.
 const RUN_COMPLETION_EVENTS = ['agent.message.completed', 'agent.schedule.completed', 'agent.trigger.completed']
 
-// A run started from the chat carries no `source`: the engine cannot send 'chat', which is not a
-// session_source on the hub side. See apps/engine/src/runtime/loop.ts.
-const MANUAL_EVENT = 'agent.message.completed'
-
-const MIN_MANUAL_RUNS = 2
+// A whole trial, past its longest extension.
+const RUN_SCAN_WINDOW_MS = 14 * DAY_MS
 
 type Client = SupabaseClient<Database>
 
@@ -270,25 +266,19 @@ async function findIdleAgents(supabase: Client, now: Date): Promise<Map<number, 
     return byWorkspace
 }
 
-type RunScan = {
-    firstSuccessByWorkspace: Map<number, Date>
-    successesByWorkspace: Map<number, number>
-    manualByAgent: Map<string, { count: number; last: Date; workspaceId: number }>
-    scheduledAgents: Set<string>
-}
+type RunScan = { successesByWorkspace: Map<number, number> }
 
 // Page by page: PostgREST answers at most `max_rows` (1000) whatever the limit asked, so a single
 // read of RUN_SCAN_LIMIT rows silently stopped at the first thousand.
 async function readRecentRuns(supabase: Client, now: Date) {
-    const rows: { workspace_id: number; agent_id: string | null; event: string; kind: string; source: string | null; created_at: string }[] = []
+    const rows: { workspace_id: number }[] = []
     for (let offset = 0; offset < RUN_SCAN_LIMIT; offset += RUN_SCAN_PAGE) {
         const data = rowsOrThrow('notifications', await selectMany(
             supabase,
             'notifications',
-            ['workspace_id', 'agent_id', 'event', 'kind', 'source', 'created_at'] as const,
-            { created_at: { gte: since(now, LIFECYCLE_SEQUENCES.automate_agent.maxAgeMs, lifecycleFloor()) }, agent_id: { notNull: true }, event: RUN_COMPLETION_EVENTS },
-            // Newest first: past the limit it is the far end of the window that is dropped, and a
-            // workspace whose first result landed this morning is exactly who these emails are for.
+            ['workspace_id'] as const,
+            { created_at: { gte: since(now, RUN_SCAN_WINDOW_MS, lifecycleFloor()) }, agent_id: { notNull: true }, event: RUN_COMPLETION_EVENTS, kind: 'done' },
+            // Newest first: past the limit it is the far end of the window that is dropped.
             { column: 'created_at', ascending: false },
             RUN_SCAN_PAGE,
             offset,
@@ -299,43 +289,10 @@ async function readRecentRuns(supabase: Client, now: Date) {
     return rows
 }
 
-// One pass over the run log serves both the team invite and the automation nudge, which read the
-// same rows for different reasons.
+// What a trial's last email tells: how many runs its coworkers finished.
 async function scanRuns(supabase: Client, now: Date): Promise<RunScan> {
     const rows = await readRecentRuns(supabase, now)
-
-    const scan: RunScan = { firstSuccessByWorkspace: new Map(), successesByWorkspace: new Map(), manualByAgent: new Map(), scheduledAgents: new Set() }
-    for (const row of rows) {
-        if (!row.agent_id) continue
-        const at = new Date(row.created_at)
-
-        if (row.event === 'agent.schedule.completed') scan.scheduledAgents.add(row.agent_id)
-        if (row.kind !== 'done') continue
-
-        const earliest = scan.firstSuccessByWorkspace.get(row.workspace_id)
-        if (!earliest || at < earliest) scan.firstSuccessByWorkspace.set(row.workspace_id, at)
-        scan.successesByWorkspace.set(row.workspace_id, (scan.successesByWorkspace.get(row.workspace_id) ?? 0) + 1)
-
-        if (row.event === MANUAL_EVENT && row.source === null) {
-            const entry = scan.manualByAgent.get(row.agent_id)
-            scan.manualByAgent.set(row.agent_id, { count: (entry?.count ?? 0) + 1, last: entry && entry.last > at ? entry.last : at, workspaceId: row.workspace_id })
-        }
-    }
-    return scan
-}
-
-// The run scan only proves no schedule fired inside its window. The "ever" half is confirmed one
-// query per finalist, a handful per tick, rather than by widening the scan for everyone.
-async function neverScheduled(supabase: Client, agentIds: string[]): Promise<Set<string>> {
-    const never = new Set<string>()
-    await Promise.all(
-        agentIds.map(async agentId => {
-            const { data, error } = await selectCount(supabase, 'notifications', { agent_id: agentId, event: 'agent.schedule.completed' })
-            if (error) throw new Error(`lifecycle: reading notifications failed: ${errorMessage(error, JSON.stringify(error))}`)
-            if ((data ?? 0) === 0) never.add(agentId)
-        }),
-    )
-    return never
+    return { successesByWorkspace: tally(rows, row => row.workspace_id) }
 }
 
 function tally<T>(rows: T[], key: (row: T) => number): Map<number, number> {
@@ -385,12 +342,6 @@ async function loadTemplatesIfNeeded(supabase: Client, users: UserRow[], workspa
     return needed ? loadRecommendCandidates(supabase) : null
 }
 
-function habitAgentsFor(runs: RunScan, confirmed: Set<string>, names: Map<string, string>, workspaceId: number): LifecycleAgent[] {
-    return [...runs.manualByAgent.entries()]
-        .filter(([agentId, entry]) => confirmed.has(agentId) && entry.workspaceId === workspaceId)
-        .map(([agentId, entry]) => ({ id: agentId, name: names.get(agentId) ?? 'your coworker', at: entry.last, runs: entry.count }))
-}
-
 /**
  * One snapshot per person the sweeper should consider. `only` narrows the whole sweep to a few
  * accounts, which is how the task is exercised by hand without touching anybody else.
@@ -420,8 +371,6 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 
     for (const workspaceId of idleAgents.keys()) workspaceIds.add(workspaceId)
-    for (const workspaceId of runs.firstSuccessByWorkspace.keys()) workspaceIds.add(workspaceId)
-    for (const entry of runs.manualByAgent.values()) workspaceIds.add(entry.workspaceId)
     if (workspaceIds.size === 0 && userIds.size === 0) return empty
 
     // Read once here to turn the candidate workspaces into recipients, and again below over the
@@ -441,20 +390,20 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
         selectInBatches(allWorkspaceIds, batch => selectAll(supabase, 'workspace_onboarding', ['workspace_id', 'answers'] as const, { workspace_id: batch }, { column: 'workspace_id' })).then(result => rowsOrThrow('workspace_onboarding', result)),
         // Rows rather than a count per workspace: one query per batch beats one per workspace.
         selectInBatches(allWorkspaceIds, batch => selectWorkspaceMembers(supabase, ['workspace_id', 'user_id', 'created_at'] as const, { workspace_id: batch })).then(result => rowsOrThrow('workspace_members', result)),
-        selectInBatches(allWorkspaceIds, batch => selectAll(supabase, 'agents', ['workspace_id'] as const, { workspace_id: batch, kind: 'coworker' }, { column: 'id' })).then(result => rowsOrThrow('agents', result)),
+        selectInBatches(allWorkspaceIds, batch => selectAll(supabase, 'agents', ['workspace_id', 'id', 'name', 'created_at'] as const, { workspace_id: batch, kind: 'coworker' }, { column: 'created_at' })).then(result => rowsOrThrow('agents', result)),
     ])
 
     const answersByWorkspace = new Map(onboardingRows.map(row => [row.workspace_id, row.answers]))
     const workspaces = new Map(workspaceRows.map(row => [row.id, { ...row, onboarding_answers: answersByWorkspace.get(row.id) ?? null } as WorkspaceRow]))
     const memberCounts = tally(allMembers, row => row.workspace_id)
     const agentCounts = tally(allAgents, row => row.workspace_id)
+    // The oldest coworker of each workspace: the one the trial's emails speak of.
+    const firstAgents = new Map<number, { id: string; name: string }>()
+    for (const agent of allAgents) if (!firstAgents.has(agent.workspace_id)) firstAgents.set(agent.workspace_id, { id: agent.id, name: agent.name })
     const founders = foundersOf(allMembers)
 
-    const habitFinalists = [...runs.manualByAgent.entries()].filter(([agentId, entry]) => entry.count >= MIN_MANUAL_RUNS && !runs.scheduledAgents.has(agentId)).map(([agentId]) => agentId)
-    const confirmedHabit = await neverScheduled(supabase, habitFinalists)
-
     const [agentNames, templates, sent, lastSeen, calendar] = await Promise.all([
-        loadAgentNames(supabase, [...new Set([...confirmedHabit, ...[...idleAgents.values()].flat().map(agent => agent.id)])]),
+        loadAgentNames(supabase, [...new Set([...idleAgents.values()].flat().map(agent => agent.id))]),
         loadTemplatesIfNeeded(supabase, users, workspaces, agentCounts),
         loadSentIndex(supabase, [...userIds], allWorkspaceIds),
         loadLastSeen(supabase, [...userIds], now),
@@ -495,10 +444,9 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             renewalReminderAt: workspace?.renewal_reminder_at && workspace.renewal_reminder_user_id === user.id ? new Date(workspace.renewal_reminder_at) : null,
             memberCount: memberCounts.get(user.workspace_id) ?? 1,
             agentCount: agentCounts.get(user.workspace_id) ?? 0,
-            firstSuccessfulRunAt: runs.firstSuccessByWorkspace.get(user.workspace_id) ?? null,
             successfulRuns: runs.successesByWorkspace.get(user.workspace_id) ?? 0,
             idleAgents: idleAgents.get(user.workspace_id) ?? [],
-            habitAgents: habitAgentsFor(runs, confirmedHabit, agentNames, user.workspace_id),
+            firstAgent: firstAgents.get(user.workspace_id) ?? null,
             recommendationCount: templates ? shortlistTemplates(templates, recommendContext(answers, now)).length : 0,
             sent: sendsFor(sent, user.id, user.workspace_id),
             stepsDone: calendar.stepsDone.get(user.workspace_id) ?? new Set(),

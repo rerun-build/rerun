@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, other {{company}에 맞는 {brand} 동료 #명}}",
         "agentIdle": "{agentName} 준비 완료, 아직 실행한 적은 없어요",
         "teamInvite": "{workspaceName}에 팀을 초대하세요",
-        "automateAgent": "{agentName} 직접 실행 {manualRuns, plural, other {#회}}, 다음 실행은 예약해 보세요",
+        "automateAgent": "{agentName}에게 매일 일을 맡겨 보세요, 자리를 비워도 돼요",
         "trialStarted": "{brand} {trialDays}일 체험이 시작됐어요",
         "trialEnding": "{daysLeft, plural, =1 {{brand} 체험이 내일 끝나요} other {{brand} 체험이 #일 후에 끝나요}}",
         "trialFinalNoticeCard": "{brand} 요금제가 2시간 후에 시작돼요",
@@ -65,6 +65,7 @@
         "runAlert": "알림: {sentence}",
         "workspacePaused": "{brand} 워크스페이스가 일시 중지됐어요. 모든 것이 {keptUntil}까지 보관돼요",
         "connectAi": "AI를 연결하면 {agentName}이 일을 시작해요",
+        "connectTool": "업무 도구를 연결하면 {agentName}도 같은 곳에서 일해요",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "{workspaceName}에 팀을 초대하세요",
         "heading": "{workspaceName}에 팀을 초대하세요",
-        "firstRun": "<strong>{agentName}</strong>의 첫 실행이 성공했지만, 이 워크스페이스에는 아직 나 혼자뿐이에요.",
-        "access": "다른 사람이 결과를 읽거나, 실행하려는 작업을 승인하거나, 내가 없을 때 워크플로를 이어 가야 한다면 그 사람에게도 접근 권한이 필요해요.",
         "button": "팀 초대",
         "footnote": "누가 참여할지는 내가 정해요. 초대를 보내기 전에는 아무것도 공유되지 않아요.",
-        "fallbackAgent": "내 동료"
+        "fallbackAgent": "내 동료",
+        "alone": "이 워크스페이스에는 아직 나 혼자뿐이고, <strong>{agentName}</strong>도 나만을 위해 일해요.",
+        "free": "초대된 멤버는 무료예요. 같은 동료와 대화하고, 업무를 맡기고, 동료가 하려는 일을 승인해요.",
+        "dayOnUs": "팀원을 초대하면 체험 기간이 하루 늘어나요."
     },
     "runFailed": {
         "heading": "{agentName} 실행이 오류로 멈췄어요",
@@ -195,16 +197,12 @@
         "footnote": "하나를 골라 설정을 검토하기 전에는 아무것도 실행되지 않아요."
     },
     "automateAgent": {
-        "preview": "{agentName} 직접 실행 {manualRuns, plural, other {#회}}",
-        "heading": "{agentName} 실행을 자동으로 시작하세요",
-        "body": "{period} 동안 <strong>{agentName}</strong> 동료를 직접 <strong>{manualRuns, plural, other {#번}}</strong> 실행했고, 모두 완료됐어요.",
-        "workflowWorks": "워크플로가 잘 돌아가고 있어요. 예약해 두면 앱을 열어 실행하지 않아도 같은 일을 해요.",
-        "button": "다음 실행 예약",
+        "preview": "{agentName}도 매일 스스로 일할 수 있어요",
+        "heading": "{agentName}에게 알아서 일하게 하세요",
+        "body": "지금은 시킬 때만 일해요. 자리를 비워도 매일 알아서 실행되는 작업을 <strong>{agentName}</strong>에게 맡겨 보세요.",
+        "button": "매일 할 작업 맡기기",
         "footnote": "저장하기 전에 일정을 검토할 수 있고, 언제든 일시 중지할 수 있어요.",
-        "periods": {
-            "lastWeek": "지난 1주",
-            "lastTwoWeeks": "지난 2주"
-        }
+        "examples": "매일 아침 브리핑, 주간 보고서, 연락이 끊긴 리드 후속 조치까지: 한 번만 설정하면 돼요."
     },
     "onboardingResume": {
         "preview": "{brand} 설정이 아직 끝나지 않았어요",
@@ -393,5 +391,15 @@
         "reply": "이 메일에 바로 답장해 주세요. 하나도 빠짐없이 읽어요.",
         "signature": "Théo",
         "unsubscribe": "이 메일 수신 거부: {url}"
+    },
+    "connectTool": {
+        "preview": "컴퓨터가 꺼져 있어도 내 동료가 내 도구 안에서 일해요",
+        "headingNamed": "{agentName}에 {tool} 연결하기",
+        "heading": "{agentName}에 업무 도구 연결하기",
+        "bodyNamed": "{tool} 연결이 끝나면, 컴퓨터가 꺼져 있어도 <strong>{agentName}</strong>에게 분류, 답변, 후속 조치를 맡길 수 있어요.",
+        "body": "LinkedIn이나 WhatsApp을 연결하면 컴퓨터가 꺼져 있어도 <strong>{agentName}</strong>에게 영업 대상 발굴이나 메시지 답변을 맡길 수 있어요.",
+        "button": "도구 연결하기",
+        "video": "<video>아웃리치 동료를 만드는 방법 보기</video>.",
+        "dayOnUs": "업무 도구를 연결하면 체험 기간이 하루 늘어나요."
     }
 }

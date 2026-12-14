@@ -67,7 +67,6 @@ function longestInList(calls: readonly SupabaseCall[]): number {
     return Math.max(0, ...calls.filter(call => call.method === 'in').map(call => (call.args[1] as unknown[]).length))
 }
 
-const isHeadCount = (calls: readonly SupabaseCall[]) => calls.some(call => call.method === 'select' && (call.args[1] as { head?: boolean } | undefined)?.head === true)
 
 function database(tables: Tables, { maxInValues = Infinity, fails = () => false }: { maxInValues?: number; fails?: (table: string, calls: readonly SupabaseCall[]) => boolean } = {}) {
     return fakeSupabase((table, calls) => {
@@ -80,6 +79,8 @@ function database(tables: Tables, { maxInValues = Infinity, fails = () => false 
 function workspace(id: number, overrides: Row = {}): Row {
     return { id, name: `ws ${id}`, trial_ends_at: null, subscription_status: 'active', subscription_cancel_at: null, first_paid_at: '2026-01-01T00:00:00.000Z', stripe_customer_id: null, onboarded_at: '2026-02-01T00:00:00.000Z', ...overrides }
 }
+
+const RUNNING_TRIAL: Row = { subscription_status: 'trialing', first_paid_at: null, trial_started_at: at(-2 * DAY), trial_ends_at: at(3 * DAY) }
 
 function user(id: string, workspaceId: number, overrides: Row = {}): Row {
     return { id, workspace_id: workspaceId, signed_up_at: '2026-02-01T00:00:00.000Z', email_notification_prefs: null, ...overrides }
@@ -321,7 +322,8 @@ describe('loadLifecycleContext', () => {
             notifications: [...Array.from({ length: 1200 }, (_, i) => run(`n-${String(i).padStart(4, '0')}`, 'busy')), run('n-9999', 'late')],
             workspace_members: [member(1, 'owner', '2026-02-01T00:00:00.000Z')],
             users: [user('owner', 1)],
-            workspaces: [workspace(1)],
+            // A running trial is what brings the workspace in, now that its coworkers are not idle.
+            workspaces: [workspace(1, RUNNING_TRIAL)],
         })
 
         const { snapshots } = await loadLifecycleContext(db.client, NOW)
@@ -347,7 +349,7 @@ describe('loadLifecycleContext', () => {
         const busy = Array.from({ length: 1200 }, (_, i) => run(i, 1, at(-HOUR - i * 1000)))
         const db = database({
             notifications: [...busy, run(9999, 2, at(-3 * DAY))],
-            workspaces: [workspace(1), workspace(2)],
+            workspaces: [workspace(1, RUNNING_TRIAL), workspace(2, RUNNING_TRIAL)],
             workspace_members: [member(1, 'busy-owner', '2026-02-01T00:00:00.000Z'), member(2, 'quiet-owner', '2026-02-01T00:00:00.000Z')],
             users: [user('busy-owner', 1), user('quiet-owner', 2)],
         })
@@ -355,7 +357,7 @@ describe('loadLifecycleContext', () => {
         const { snapshots } = await loadLifecycleContext(db.client, NOW)
 
         expect(snapshots.find(snapshot => snapshot.userId === 'busy-owner')?.successfulRuns).toBe(1200)
-        expect(snapshots.find(snapshot => snapshot.userId === 'quiet-owner')?.firstSuccessfulRunAt).toEqual(new Date(at(-3 * DAY)))
+        expect(snapshots.find(snapshot => snapshot.userId === 'quiet-owner')?.successfulRuns).toBe(1)
     })
 
     it('reaches every candidate when there are more than one request can list', async () => {
@@ -405,20 +407,5 @@ describe('loadLifecycleContext', () => {
         expect(snapshots[0].idleAgents).toHaveLength(149)
         expect(snapshots[0].idleAgents.map(agent => agent.id)).not.toContain('agent-149')
         expect(Math.max(...db.chains.map(longestInList))).toBeLessThanOrEqual(100)
-    })
-
-    it('fails the sweep when it cannot tell whether a habit agent was ever scheduled', async () => {
-        const manualRun = (id: string) => ({ id, agent_id: 'habit', workspace_id: 1, event: 'agent.message.completed', kind: 'done', source: null, created_at: at(-2 * DAY) })
-        const db = database(
-            {
-                notifications: [manualRun('n-1'), manualRun('n-2')],
-                workspace_members: [member(1, 'owner', '2026-02-01T00:00:00.000Z')],
-                users: [user('owner', 1)],
-                workspaces: [workspace(1)],
-            },
-            { fails: (table, calls) => table === 'notifications' && isHeadCount(calls) },
-        )
-
-        await expect(loadLifecycleContext(db.client, NOW)).rejects.toThrow(/notifications/)
     })
 })

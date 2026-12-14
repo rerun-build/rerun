@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, other {# coworker {brand} phù hợp với {company}}}",
         "agentIdle": "{agentName} đã sẵn sàng nhưng chưa chạy lần nào",
         "teamInvite": "Mời nhóm của bạn vào {workspaceName}",
-        "automateAgent": "Bạn đã chạy {agentName} thủ công {manualRuns, plural, other {# lần}}, hãy đặt lịch cho lần tiếp theo",
+        "automateAgent": "Để {agentName} làm việc mỗi ngày, không cần bạn",
         "trialStarted": "Bản dùng thử {brand} {trialDays} ngày của bạn đã bắt đầu",
         "trialEnding": "{daysLeft, plural, =1 {Bản dùng thử {brand} của bạn kết thúc vào ngày mai} other {Bản dùng thử {brand} của bạn kết thúc sau # ngày}}",
         "trialFinalNoticeCard": "Gói {brand} của bạn bắt đầu sau 2 giờ",
@@ -65,6 +65,7 @@
         "runAlert": "Cảnh báo: {sentence}",
         "workspacePaused": "Workspace {brand} của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
         "connectAi": "Kết nối AI của bạn để {agentName} bắt tay vào việc",
+        "connectTool": "Kết nối một công cụ làm việc để {agentName} làm việc ở nơi bạn làm việc",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "Mời nhóm của bạn vào {workspaceName}",
         "heading": "Mời nhóm của bạn vào {workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> đã hoàn thành lượt chạy thành công đầu tiên, và bạn vẫn là người duy nhất trong workspace này.",
-        "access": "Nếu ai khác cần đọc kết quả, duyệt việc sắp làm hoặc giữ quy trình chạy khi bạn vắng mặt, họ cần quyền truy cập riêng.",
         "button": "Mời nhóm của bạn",
         "footnote": "Bạn quyết định ai được tham gia. Sẽ không có gì được chia sẻ cho đến khi bạn gửi lời mời.",
-        "fallbackAgent": "Coworker của bạn"
+        "fallbackAgent": "Coworker của bạn",
+        "alone": "Bạn vẫn là người duy nhất trong workspace này, và <strong>{agentName}</strong> chỉ làm việc cho riêng bạn.",
+        "free": "Thành viên được mời là miễn phí: họ trò chuyện với cùng các coworker, giao việc và duyệt những gì coworker sắp làm.",
+        "dayOnUs": "Mời một đồng đội sẽ được tặng thêm một ngày dùng thử miễn phí."
     },
     "runFailed": {
         "heading": "{agentName} đã dừng vì lỗi",
@@ -195,16 +197,12 @@
         "footnote": "Sẽ không có gì chạy cho đến khi bạn chọn một thiết lập và xem lại nó."
     },
     "automateAgent": {
-        "preview": "Bạn đã tự khởi chạy {agentName} {manualRuns, plural, other {# lần}}",
-        "heading": "Để {agentName} tự khởi chạy",
-        "body": "Bạn đã tự khởi chạy <strong>{agentName}</strong> <strong>{manualRuns, plural, other {# lần}}</strong> trong {period}, và lần nào cũng hoàn tất.",
-        "workflowWorks": "Quy trình này hoạt động tốt. Khi đặt lịch, nó làm đúng việc đó mà bạn không cần mở ứng dụng để khởi chạy.",
-        "button": "Đặt lịch cho lượt chạy tiếp theo",
+        "preview": "{agentName} có thể tự làm việc mỗi ngày",
+        "heading": "Để {agentName} làm việc mà không cần bạn",
+        "body": "Hiện giờ <strong>{agentName}</strong> chỉ làm việc khi bạn yêu cầu. Hãy giao một việc tự chạy mỗi ngày, kể cả khi bạn vắng mặt.",
+        "button": "Giao việc hằng ngày",
         "footnote": "Bạn sẽ xem lại lịch trước khi lưu, và có thể tạm dừng bất cứ lúc nào.",
-        "periods": {
-            "lastWeek": "tuần qua",
-            "lastTwoWeeks": "hai tuần qua"
-        }
+        "examples": "Bản tóm tắt mỗi sáng, báo cáo hằng tuần, theo dõi các lead đã im lặng: bạn chỉ cần thiết lập một lần."
     },
     "onboardingResume": {
         "preview": "Thiết lập {brand} của bạn chưa hoàn tất",
@@ -393,5 +391,15 @@
         "reply": "Bạn chỉ cần trả lời email này, mình đọc hết.",
         "signature": "Théo",
         "unsubscribe": "Hủy nhận các email này: {url}"
+    },
+    "connectTool": {
+        "preview": "Coworker của bạn làm việc trong chính các công cụ của bạn, kể cả khi máy tính tắt",
+        "headingNamed": "Kết nối {tool} với {agentName}",
+        "heading": "Kết nối một công cụ làm việc với {agentName}",
+        "bodyNamed": "Khi {tool} đã được kết nối, <strong>{agentName}</strong> sẽ làm việc trong đó thay bạn: phân loại, trả lời và theo dõi, kể cả khi máy tính tắt.",
+        "body": "Kết nối LinkedIn hoặc WhatsApp để <strong>{agentName}</strong> có thể tìm khách hàng hoặc trả lời tin nhắn thay bạn, kể cả khi máy tính tắt.",
+        "button": "Kết nối công cụ",
+        "video": "<video>Xem cách tạo coworker chuyên tiếp cận khách hàng</video>.",
+        "dayOnUs": "Kết nối một công cụ làm việc sẽ được tặng thêm một ngày dùng thử miễn phí."
     }
 }

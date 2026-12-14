@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, one {# coworker {brand} para {company}} other {# coworkers {brand} para {company}}}",
         "agentIdle": "{agentName} está pronto, mas ainda não rodou",
         "teamInvite": "Traga sua equipe para {workspaceName}",
-        "automateAgent": "Você rodou {agentName} manualmente {manualRuns, plural, one {# vez} other {# vezes}}, agende a próxima",
+        "automateAgent": "Deixe {agentName} trabalhar todo dia, sem você",
         "trialStarted": "Seu teste de {trialDays} dias do {brand} está ativo",
         "trialEnding": "{daysLeft, plural, =1 {Seu teste do {brand} termina amanhã} one {Seu teste do {brand} termina em # dia} other {Seu teste do {brand} termina em # dias}}",
         "trialFinalNoticeCard": "Seu plano {brand} começa em 2 horas",
@@ -65,6 +65,7 @@
         "runAlert": "Alerta: {sentence}",
         "workspacePaused": "Seu workspace do {brand} está pausado, tudo fica guardado até {keptUntil}",
         "connectAi": "Conecte sua IA e {agentName} começa a trabalhar",
+        "connectTool": "Conecte uma ferramenta de trabalho e {agentName} trabalha onde você trabalha",
         "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
         "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "Traga sua equipe para {workspaceName}",
         "heading": "Traga sua equipe para {workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> concluiu sua primeira execução com sucesso, e você ainda é a única pessoa neste workspace.",
-        "access": "Se outra pessoa precisa ler os resultados, aprovar o que ele vai fazer ou manter o fluxo rodando quando você estiver fora, ela precisa de um acesso próprio.",
         "button": "Convidar sua equipe",
         "footnote": "Você decide quem entra. Nada é compartilhado até você enviar um convite.",
-        "fallbackAgent": "Seu coworker"
+        "fallbackAgent": "Seu coworker",
+        "alone": "Você ainda é a única pessoa neste workspace, e <strong>{agentName}</strong> trabalha só para você.",
+        "free": "Membros convidados são grátis: eles falam com os mesmos coworkers, passam tarefas e aprovam o que eles vão fazer.",
+        "dayOnUs": "Convidar um colega adiciona um dia grátis ao seu teste."
     },
     "runFailed": {
         "heading": "{agentName} parou em um erro",
@@ -195,16 +197,12 @@
         "footnote": "Nada roda até você escolher uma e revisar a configuração."
     },
     "automateAgent": {
-        "preview": "Você iniciou {agentName} manualmente {manualRuns, plural, one {# vez} other {# vezes}}",
-        "heading": "Deixe {agentName} começar sozinho",
-        "body": "Você mesmo iniciou <strong>{agentName}</strong> <strong>{manualRuns, plural, one {# vez} other {# vezes}}</strong> {period}, e todas terminaram.",
-        "workflowWorks": "O fluxo funciona. Com um agendamento, ele faz o mesmo trabalho sem você abrir o app para iniciá-lo.",
-        "button": "Agendar a próxima execução",
+        "preview": "{agentName} pode trabalhar sozinho, todo dia",
+        "heading": "Deixe {agentName} trabalhar sem você",
+        "body": "Por enquanto, <strong>{agentName}</strong> só trabalha quando você pede. Dê a ele uma tarefa que roda sozinha, todo dia, mesmo quando você está fora.",
+        "button": "Dar uma tarefa diária",
         "footnote": "Você revisa o agendamento antes de salvar, e pode pausá-lo a qualquer momento.",
-        "periods": {
-            "lastWeek": "na última semana",
-            "lastTwoWeeks": "nas últimas duas semanas"
-        }
+        "examples": "Um resumo toda manhã, um relatório semanal, um acompanhamento dos leads que esfriaram: você configura uma vez só."
     },
     "onboardingResume": {
         "preview": "Sua configuração do {brand} não terminou",
@@ -393,5 +391,15 @@
         "reply": "É só responder a este email, eu leio tudo.",
         "signature": "Théo",
         "unsubscribe": "Cancelar a inscrição nestes emails: {url}"
+    },
+    "connectTool": {
+        "preview": "Seu coworker trabalha nas suas próprias ferramentas, mesmo com o computador desligado",
+        "headingNamed": "Conecte {tool} a {agentName}",
+        "heading": "Conecte uma ferramenta de trabalho a {agentName}",
+        "bodyNamed": "Com {tool} conectado, <strong>{agentName}</strong> trabalha nele por você: organiza, responde e acompanha, mesmo com o computador desligado.",
+        "body": "Conecte o LinkedIn ou o WhatsApp e <strong>{agentName}</strong> pode prospectar por você ou responder suas mensagens, mesmo com o computador desligado.",
+        "button": "Conectar uma ferramenta",
+        "video": "<video>Veja como criar um coworker de prospecção</video>.",
+        "dayOnUs": "Conectar uma ferramenta de trabalho adiciona um dia grátis ao seu teste."
     }
 }

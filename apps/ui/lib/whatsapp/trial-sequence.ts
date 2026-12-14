@@ -46,7 +46,7 @@ const RUN_LOG_LIMIT = 500
 const DAY_MS = 24 * 60 * 60_000
 
 // The emails of the trial's calendar, by the action they ask for.
-const EMAILED_ACTIONS: Record<string, TrialAction> = { connect_ai: 'ai' }
+const EMAILED_ACTIONS: Record<string, TrialAction> = { connect_ai: 'ai', connect_tool: 'tool', team_invite: 'team' }
 const HOME_PATH = ''
 
 const BLOCKING_STATUSES = ['awaiting_question', 'awaiting_approval', 'awaiting_connector'] as const

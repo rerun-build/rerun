@@ -43,6 +43,8 @@ export { founderNote } from "../emails/founder-note";
 export type { FounderNoteInput } from "../emails/founder-note";
 
 export { default as ConnectAi } from "../emails/connect-ai";
+export { default as ConnectTool } from "../emails/connect-tool";
+export type { ConnectToolProps } from "../emails/connect-tool";
 export type { ConnectAiProps } from "../emails/connect-ai";
 
 export { default as OnboardingResume } from "../emails/onboarding-resume";

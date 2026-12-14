@@ -14,6 +14,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'workspace_paused',
     'connect_ai',
     'founder_note',
+    'connect_tool',
     'team_invite',
     'automate_agent',
     'agent_idle',
@@ -86,8 +87,10 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     connect_ai: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
     // A day into the trial, from a co-founder. Once per workspace.
     founder_note: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
-    team_invite: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 7 * DAY, rank: 7 },
-    automate_agent: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 14 * DAY, rank: 8 },
+    // The trial's fourth day: one of the three, the first that applies (decide.ts, followUpOf).
+    connect_tool: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 2 * DAY, rank: 8 },
+    team_invite: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 2 * DAY, rank: 8 },
+    automate_agent: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 2 * DAY, rank: 8 },
     agent_idle: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },
     onboarding_resume: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
     agent_recommendations: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 11 },
@@ -119,8 +122,9 @@ export const TRIAL_ENDING_LEAD_MS = DAY
 // nearly every trial with a running agent, and a trial of a few days has room for one reminder, not a
 // drip. Their rungs, templates and tests stay so that switching one back on is a one-line change.
 // The activation group joined them on 01/10/2026, with every agent notification email.
-// onboarding_resume came back on 14/12/2026 with the trial's calendar (RER-1079).
-export const PAUSED_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['team_invite', 'automate_agent', 'agent_idle', 'agent_recommendations'])
+// onboarding_resume, team_invite and automate_agent came back on 14/12/2026 with the trial's
+// calendar (RER-1079), on new triggers.
+export const PAUSED_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['agent_idle', 'agent_recommendations'])
 
 // The activation group: at most one of them per person, ever, the day after they arrive.
 export const ACTIVATION_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['agent_idle', 'onboarding_resume', 'agent_recommendations'])
@@ -136,6 +140,9 @@ export const LIFECYCLE_LADDER: LifecycleSequenceKey[] = LIFECYCLE_SEQUENCE_KEYS.
 export const CONNECT_AI_AFTER_MS = 3 * HOUR
 
 export const FOUNDER_NOTE_AFTER_MS = DAY
+
+// The fourth day of the trial: a work tool, the team, or a task that runs on its own.
+export const FOLLOW_UP_AFTER_MS = 3 * DAY
 
 // One non-urgent email a day per recipient, whatever the sequence.
 export const LIFECYCLE_DAILY_CAP_MS = DAY

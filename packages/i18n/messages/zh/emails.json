@@ -44,7 +44,7 @@
         "agentRecommendations": "{count, plural, other {# 位适合 {company} 的 {brand} 同事}}",
         "agentIdle": "{agentName} 已就绪，但还没有运行过",
         "teamInvite": "邀请您的团队加入 {workspaceName}",
-        "automateAgent": "您已手动运行 {agentName}{manualRuns, plural, other { # 次}}，为下一次设置计划吧",
+        "automateAgent": "让 {agentName} 每天工作，不用您操心",
         "trialStarted": "您的 {trialDays} 天 {brand} 试用已开始",
         "trialEnding": "{daysLeft, plural, =1 {您的 {brand} 试用将于明天结束} other {您的 {brand} 试用将于 # 天后结束}}",
         "trialFinalNoticeCard": "您的 {brand} 套餐将于 2 小时后开始",
@@ -65,6 +65,7 @@
         "runAlert": "提醒：{sentence}",
         "workspacePaused": "您的 {brand} 工作区已暂停，所有内容将保留至 {keptUntil}",
         "connectAi": "接入您的 AI，{agentName} 就能开工",
+        "connectTool": "接入一个工作工具，{agentName} 就在您工作的地方工作",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
     },
@@ -120,11 +121,12 @@
     "teamInvite": {
         "preview": "邀请您的团队加入 {workspaceName}",
         "heading": "邀请您的团队加入 {workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> 完成了首次成功运行，而您仍是此工作区中唯一的成员。",
-        "access": "如果需要其他人查看它的结果、批准它即将执行的操作，或在您不在时保持其工作流运行，他们需要拥有自己的访问权限。",
         "button": "邀请您的团队",
         "footnote": "由您决定谁加入。在您发送邀请之前，不会共享任何内容。",
-        "fallbackAgent": "您的同事"
+        "fallbackAgent": "您的同事",
+        "alone": "这个工作区里仍然只有您一个人，<strong>{agentName}</strong> 只为您一个人工作。",
+        "free": "受邀成员免费：他们和同样的同事对话，交给他们任务，并批准他们即将执行的操作。",
+        "dayOnUs": "邀请一位队友，试用期可额外增加一天。"
     },
     "runFailed": {
         "heading": "{agentName} 因错误而停止",
@@ -195,16 +197,12 @@
         "footnote": "在您选择一个并检查其配置之前，不会运行任何内容。"
     },
     "automateAgent": {
-        "preview": "您已手动启动 {agentName}{manualRuns, plural, other { # 次}}",
-        "heading": "让 {agentName} 自动启动",
-        "body": "您在{period}亲自启动了 <strong>{agentName}</strong> <strong>{manualRuns, plural, other {# 次}}</strong>，每次都顺利完成。",
-        "workflowWorks": "这个工作流行之有效。设置计划后，它会完成同样的工作，无需您打开应用来启动。",
-        "button": "为下次运行设置计划",
+        "preview": "{agentName} 可以每天自己工作",
+        "heading": "让 {agentName} 不用您也能工作",
+        "body": "目前 <strong>{agentName}</strong> 只在您吩咐时才工作。给它一个每天自动运行的任务，即使您不在也一样。",
+        "button": "给它一个每日任务",
         "footnote": "保存前您会先检查计划，并且可以随时暂停。",
-        "periods": {
-            "lastWeek": "过去一周",
-            "lastTwoWeeks": "过去两周"
-        }
+        "examples": "每天早上的简报、每周的报告、对不再回复的潜在客户的跟进：只需设置一次。"
     },
     "onboardingResume": {
         "preview": "您的 {brand} 设置尚未完成",
@@ -393,5 +391,15 @@
         "reply": "直接回复这封邮件就行，我每封都会看。",
         "signature": "Théo",
         "unsubscribe": "退订这些邮件：{url}"
+    },
+    "connectTool": {
+        "preview": "即使您的电脑关机，您的同事也会在您自己的工具里工作",
+        "headingNamed": "把 {tool} 接入 {agentName}",
+        "heading": "为 {agentName} 接入一个工作工具",
+        "bodyNamed": "接入 {tool} 后，<strong>{agentName}</strong> 会在其中替您工作：整理、回复和跟进，即使您的电脑关机。",
+        "body": "接入 LinkedIn 或 WhatsApp，<strong>{agentName}</strong> 就能替您开发客户或回复消息，即使您的电脑关机。",
+        "button": "接入工具",
+        "video": "<video>看看如何创建一个负责客户开拓的同事</video>。",
+        "dayOnUs": "接入一个工作工具，试用期可额外增加一天。"
     }
 }

@@ -67,7 +67,7 @@
         "agentRecommendations": "{count, plural, one {# {brand} coworker that fits {company}} other {# {brand} coworkers that fit {company}}}",
         "agentIdle": "{agentName} is ready, but hasn't run yet",
         "teamInvite": "Bring your team into {workspaceName}",
-        "automateAgent": "You've run {agentName} by hand {manualRuns, plural, other {# times}}, schedule the next one",
+        "automateAgent": "Let {agentName} work every day, without you",
         "trialStarted": "Your {trialDays}-day {brand} trial is active",
         "trialEnding": "{daysLeft, plural, =1 {Your {brand} trial ends tomorrow} other {Your {brand} trial ends in # days}}",
         "trialFinalNoticeCard": "Your {brand} plan starts in 2 hours",
@@ -89,7 +89,8 @@
         "machineDisk": "{level, select, nearlyFull {The disk of {workspace} is nearly full} other {The disk of {workspace} is {percent} full}}",
         "runAlert": "Alert: {sentence}",
         "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}",
-        "connectAi": "Plug in your AI and {agentName} gets to work"
+        "connectAi": "Plug in your AI and {agentName} gets to work",
+        "connectTool": "Connect a work tool and {agentName} works where you work"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -143,11 +144,12 @@
     "teamInvite": {
         "preview": "Bring your team into {workspaceName}",
         "heading": "Bring your team into {workspaceName}",
-        "firstRun": "<strong>{agentName}</strong> completed its first successful run, and you are still the only person in this workspace.",
-        "access": "If someone else should read its results, approve what it is about to do, or keep its workflow running when you are away, they need their own access.",
         "button": "Invite your team",
         "footnote": "You decide who joins. Nothing is shared until you send an invitation.",
-        "fallbackAgent": "Your coworker"
+        "fallbackAgent": "Your coworker",
+        "alone": "You are still the only person in this workspace, and <strong>{agentName}</strong> works for you alone.",
+        "free": "Invited members are free: they talk to the same coworkers, hand them tasks and approve what they are about to do.",
+        "dayOnUs": "Inviting a teammate adds a free day to your trial."
     },
     "runFailed": {
         "heading": "{agentName} stopped on an error",
@@ -218,16 +220,12 @@
         "footnote": "Nothing runs until you pick one and review its setup."
     },
     "automateAgent": {
-        "preview": "You've started {agentName} by hand {manualRuns, plural, other {# times}}",
-        "heading": "Let {agentName} start itself",
-        "body": "You started <strong>{agentName}</strong> yourself <strong>{manualRuns, plural, other {# times}}</strong> in {period}, and every one of them finished.",
-        "workflowWorks": "The workflow works. On a schedule it does the same job without you opening the app to launch it.",
-        "button": "Schedule the next run",
-        "footnote": "You review the schedule before it is saved, and you can pause it at any time.",
-        "periods": {
-            "lastWeek": "the last week",
-            "lastTwoWeeks": "the last two weeks"
-        }
+        "preview": "{agentName} can work on its own, every day",
+        "heading": "Let {agentName} work without you",
+        "body": "For now <strong>{agentName}</strong> only works when you ask. Give it a task that runs on its own, every day, even when you are away.",
+        "examples": "A briefing every morning, a weekly report, a follow-up on the leads that went quiet: you set it once.",
+        "button": "Give it a daily task",
+        "footnote": "You review the schedule before it is saved, and you can pause it at any time."
     },
     "onboardingResume": {
         "preview": "Your {brand} setup isn't finished",
@@ -416,5 +414,15 @@
         "reply": "Just reply to this email, I read everything.",
         "signature": "Théo",
         "unsubscribe": "Unsubscribe from these emails: {url}"
+    },
+    "connectTool": {
+        "preview": "Your coworker works in your own tools, even when your computer is off",
+        "headingNamed": "Connect {tool} to {agentName}",
+        "heading": "Connect a work tool to {agentName}",
+        "bodyNamed": "Once {tool} is connected, <strong>{agentName}</strong> works in it for you: it sorts, answers and follows up, even when your computer is off.",
+        "body": "Connect LinkedIn or WhatsApp and <strong>{agentName}</strong> can prospect for you or answer your messages, even when your computer is off.",
+        "button": "Connect a tool",
+        "video": "<video>See how to build an outreach coworker</video>.",
+        "dayOnUs": "Connecting a work tool adds a free day to your trial."
     }
 }
