@@ -1,0 +1,226 @@
+// The emails of the paying customers: the yearly price, the referral link, the quarterly review, a
+// drop in use, the white label for agencies, the Trustpilot invitation. Built here, sent and recorded
+// by send.ts like every other rung.
+//
+// No 'server-only' anywhere in the import graph, see lib/email/client.ts.
+import type { SupabaseClient } from '@supabase/supabase-js'
+import type { Database } from '@/app/api/database.types'
+import type { SendEmailResult } from '@/lib/email/client'
+import {
+    sendAgencyWhiteLabelEmail,
+    sendReferralInviteEmail,
+    sendSwitchToYearlyEmail,
+    sendTrustpilotInviteEmail,
+    sendUsageDropEmail,
+    sendUsageReviewEmail,
+    type UsageHighlight,
+} from '@/ee/lib/email/lifecycle-emails'
+import { REFERRAL_MONTHS_CAP, referralLink } from '@/ee/lib/billing/referral'
+import { ensureReferralCode, userById } from '@/ee/services/referral-attach.service'
+import { arePaidAppsOffered, isStoragePackOffered, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
+import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
+import { formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlyDiscountPercent, type Brand } from '@rerun/contracts'
+import type { TeamStatus } from '@/lib/og/team-board'
+import { PAID_APP_PARAM } from '@/lib/apps/types'
+import { loadRecommendCandidates, recommendTemplates } from '@/lib/templates/recommend'
+import { selectAll, selectCount } from '@/supabase/supabase-helpers'
+import { activeDaysWithin } from './activity'
+import type { LifecycleSnapshot } from './decide'
+import { RUN_COMPLETION_EVENTS, type WorkspaceRow } from './discovery'
+import type { LifecycleRecipient } from './recipient'
+import { USAGE_REVIEW_MONTHS, type LifecycleSequenceKey, type UsageReviewKey } from './sequences'
+import { usageHighlightOf } from './usage-review'
+
+type Client = SupabaseClient<Database>
+
+export type CustomerEmailKey = Extract<
+    LifecycleSequenceKey,
+    | 'switch_to_yearly'
+    | 'referral_invite'
+    | 'usage_review_3m'
+    | 'usage_review_6m'
+    | 'usage_review_9m'
+    | 'usage_review_12m'
+    | 'usage_drop'
+    | 'agency_white_label'
+    | 'agency_white_label_followup'
+    | 'agency_cancelled'
+    | 'trustpilot_invite'
+>
+
+// What send.ts has already resolved for the candidate: who it goes to, under which brand, and the
+// board capture it asks for only once a case knows it sends.
+export type CustomerEmailContext = {
+    snapshot: LifecycleSnapshot
+    workspace: WorkspaceRow | undefined
+    now: Date
+    recipient: LifecycleRecipient
+    to: Parameters<typeof sendTrustpilotInviteEmail>[0]
+    appUrl: string
+    billingUrl: string
+    brand: Brand
+    banner: (status: TeamStatus) => Promise<string | undefined>
+}
+
+type Built = { send: () => Promise<SendEmailResult> } | { skip: string }
+
+// The usage drop counts the runs of the month, the quarterly review those of the quarter it closes.
+const USAGE_DROP_RUNS_MS = 30 * 24 * 60 * 60_000
+const USAGE_REVIEW_RUNS_MS = 90 * 24 * 60 * 60_000
+
+// Rerun's page on Trustpilot, where a customer writes their review.
+const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/evaluate/rerun.build'
+
+// Rerun's own pages for agencies: the white label, a call that is never required, and the two Academy
+// videos the agency emails are built around.
+const AGENCY_LINKS = {
+    whiteLabel: 'https://rerun.build/white-label',
+    call: 'https://cal.com/rerun/agences',
+    whiteLabelVideo: 'https://www.youtube.com/watch?v=7ej7y-Ah6h8',
+    rebuildVideo: 'https://www.youtube.com/watch?v=bbfZGcX_78s',
+} as const
+
+// The plan as Stripe bills it right now, for an email that would be false on any other: a monthly
+// plan that renews, neither cancelling nor paused. A failed read answers no, and the email waits.
+async function isRenewingMonthly(subscriptionId: string | null): Promise<boolean> {
+    if (!subscriptionId) return false
+    try {
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId)
+        return subscription.status === 'active' && !subscription.cancel_at_period_end && !subscription.pause_collection && intervalOfItems(subscription.items.data) === 'monthly'
+    } catch (err) {
+        console.error('[lifecycle] could not read the subscription', subscriptionId, err)
+        return false
+    }
+}
+
+export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey, context: CustomerEmailContext): Promise<Built> {
+    const { snapshot, workspace, now, recipient, to, appUrl, billingUrl, brand, banner } = context
+
+    switch (key) {
+        case 'switch_to_yearly': {
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            if (!(await isRenewingMonthly(workspace?.stripe_subscription_id ?? null))) return { skip: 'not a monthly plan that renews' }
+            return { send: () => sendSwitchToYearlyEmail(to, { firstName: recipient.firstName, percent: yearlyDiscountPercent(), activeDays: activeDaysWithin(snapshot.activeDays, now, 30), billingUrl }) }
+        }
+
+        case 'referral_invite': {
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            if (!snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no plan to take the months off' }
+            const link = await referralLinkOf(snapshot.workspaceId, snapshot.userId, appUrl)
+            if (!link) return { skip: 'no account to name the link after' }
+            return { send: () => sendReferralInviteEmail(to, { firstName: recipient.firstName, link, cap: REFERRAL_MONTHS_CAP, referralsUrl: `${appUrl}/?billing=referrals` }) }
+        }
+
+        case 'usage_review_3m':
+        case 'usage_review_6m':
+        case 'usage_review_9m':
+        case 'usage_review_12m': {
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            if (!workspace || !snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no plan running' }
+            const lifetime = snapshot.planInterval === 'lifetime'
+            const [runs, highlight, link] = await Promise.all([
+                successfulRunsSince(supabase, snapshot.workspaceId, new Date(now.getTime() - USAGE_REVIEW_RUNS_MS)),
+                usageHighlight(supabase, workspace, snapshot.planInterval === 'yearly'),
+                // A lifetime deal earns no free months: no invoice to take them off.
+                lifetime ? null : referralLinkOf(snapshot.workspaceId, snapshot.userId, appUrl),
+            ])
+            const boardUrl = await banner('working')
+            return {
+                send: () =>
+                    sendUsageReviewEmail(to, key, {
+                        firstName: recipient.firstName,
+                        months: USAGE_REVIEW_MONTHS[key as UsageReviewKey],
+                        runs,
+                        coworkers: snapshot.agentCount > 0 ? snapshot.agentCount : undefined,
+                        highlight: highlight ?? undefined,
+                        actionUrl: highlight ? highlightUrl(appUrl, highlight) : appUrl,
+                        referral: link ? { link, cap: REFERRAL_MONTHS_CAP } : undefined,
+                        boardUrl,
+                    }),
+            }
+        }
+
+        case 'usage_drop': {
+            if (!snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no plan running' }
+            const answers = (workspace?.onboarding_answers ?? null) as Parameters<typeof recommendTemplates>[1]
+            const [runs, recommended] = await Promise.all([
+                successfulRunsSince(supabase, snapshot.workspaceId, new Date(now.getTime() - USAGE_DROP_RUNS_MS)),
+                loadRecommendCandidates(supabase).then(candidates => recommendTemplates(candidates, answers, { appUrl, now, useModel: false })),
+            ])
+            const pick = recommended.ok ? recommended.picks[0] : undefined
+            const shownRuns = runs ? runs : undefined
+            if (!shownRuns && !pick) return { skip: 'nothing to tell' }
+            return { send: () => sendUsageDropEmail(to, { firstName: recipient.firstName, runs: shownRuns, idea: pick && { title: pick.title, line: pick.line, url: pick.url } }) }
+        }
+
+        case 'agency_white_label':
+        case 'agency_white_label_followup':
+        case 'agency_cancelled': {
+            if (isWhiteLabel(brand)) return { skip: 'already under a brand of its own' }
+            const variant = key === 'agency_white_label' ? 'intro' : key === 'agency_white_label_followup' ? 'followup' : 'cancelled'
+            if (variant === 'cancelled' && !snapshot.subscriptionCancelAt) return { skip: 'cancellation withdrawn' }
+            const videoUrl = variant === 'followup' ? AGENCY_LINKS.rebuildVideo : AGENCY_LINKS.whiteLabelVideo
+            return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
+        }
+
+        case 'trustpilot_invite':
+            if (isWhiteLabel(brand)) return { skip: 'a review of Rerun has no place under another brand' }
+            return { send: () => sendTrustpilotInviteEmail(to, { firstName: recipient.firstName, reviewUrl: TRUSTPILOT_REVIEW_URL }) }
+    }
+}
+
+// Undefined when the count cannot be read: the email then leaves the line out.
+async function successfulRunsSince(supabase: Client, workspaceId: number, since: Date): Promise<number | undefined> {
+    const { data, error } = await selectCount(supabase, 'notifications', { workspace_id: workspaceId, created_at: { gte: since.toISOString() }, agent_id: { notNull: true }, event: RUN_COMPLETION_EVENTS, kind: 'done' })
+    if (error) console.error('[lifecycle] could not count the runs', workspaceId, error)
+    return error || data === null ? undefined : data
+}
+
+// The share of its disk the machine uses. Read through a dynamic import: only Rerun Cloud reads a
+// machine, its module is no part of this task's static graph, and a read that fails leaves storage out.
+async function diskShareOf(workspaceId: number): Promise<number | null> {
+    try {
+        const { readMachine } = await import('@rerun/cloud/engines')
+        const machine = await readMachine(workspaceId)
+        return machine?.usedDiskGib != null && machine.diskGib > 0 ? machine.usedDiskGib / machine.diskGib : null
+    } catch (err) {
+        console.error('[lifecycle] could not read the machine', workspaceId, err)
+        return null
+    }
+}
+
+async function usageHighlight(supabase: Client, workspace: WorkspaceRow, yearly: boolean): Promise<UsageHighlight | null> {
+    const [diskShare, apps] = await Promise.all([diskShareOf(workspace.id), selectAll(supabase, 'workspace_apps', ['app_slug', 'slots'] as const, { workspace_id: workspace.id }, { column: 'app_slug' })])
+    if (apps.error) console.error('[lifecycle] could not read the app slots', workspace.id, apps.error)
+    const slotsOf = (slug: string) => (apps.data ?? []).find(row => row.app_slug === slug)?.slots ?? 0
+    const kind = usageHighlightOf({
+        diskShare,
+        storageOffered: isStoragePackOffered(workspace),
+        // An unread slot count must not offer what the workspace may already have.
+        appsOffered: !apps.error && arePaidAppsOffered(workspace),
+        linkedinSlots: slotsOf('linkedin'),
+        whatsappSlots: slotsOf('whatsapp'),
+    })
+    if (!kind) return null
+    const prices = PLAN_PRICES_CENTS[yearly ? 'yearly' : 'monthly']
+    if (kind === 'storage') return { kind, percent: Math.round((diskShare ?? 0) * 100), gb: STORAGE_PACK_GIB, price: formatAmount(prices.storage_pack, PLAN_CURRENCY), perYear: yearly }
+    return { kind, price: formatAmount(kind === 'linkedin' ? prices.linkedin_slot : prices.whatsapp_slot, PLAN_CURRENCY), perYear: yearly }
+}
+
+function highlightUrl(appUrl: string, highlight: UsageHighlight): string {
+    return highlight.kind === 'storage' ? `${appUrl}/?billing=storage` : `${appUrl}/?${PAID_APP_PARAM}=${highlight.kind}`
+}
+
+// The person's own link, minted now if they never opened Refer a friend: the code is named after them.
+// Null when the account cannot be read or the code cannot be written: the email then goes without
+// the link, or not at all when the link is the whole of it.
+async function referralLinkOf(workspaceId: number, userId: string, appUrl: string): Promise<string | null> {
+    try {
+        const user = await userById(userId)
+        if (!user) return null
+        return referralLink(appUrl, await ensureReferralCode(workspaceId, user))
+    } catch (err) {
+        console.error('[lifecycle] could not read the referral code', workspaceId, userId, err)
+        return null
+    }
+}

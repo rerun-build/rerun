@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
-import { isUsageDropScan, loadLifecycleContext } from './discovery'
+import { loadLifecycleContext } from './discovery'
+import { isUsageDropScan } from './discovery-customers'
 
 vi.mock('@/lib/templates/recommend', () => ({ loadRecommendCandidates: vi.fn().mockResolvedValue([]), recommendContext: vi.fn(), shortlistTemplates: vi.fn().mockReturnValue([]) }))
 

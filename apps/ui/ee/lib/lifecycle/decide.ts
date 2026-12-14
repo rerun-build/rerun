@@ -180,7 +180,7 @@ function trustpilotAt(snapshot: LifecycleSnapshot): Date | null {
 }
 
 // Where a customer's months are counted from: the first payment of a plan, the redeem of a lifetime deal.
-export function customerSince(snapshot: Pick<LifecycleSnapshot, 'planInterval' | 'firstPaidAt' | 'lifetimeSince'>): Date | null {
+function customerSince(snapshot: Pick<LifecycleSnapshot, 'planInterval' | 'firstPaidAt' | 'lifetimeSince'>): Date | null {
     if (snapshot.planInterval === 'lifetime') return snapshot.lifetimeSince
     return snapshot.planInterval ? snapshot.firstPaidAt : null
 }

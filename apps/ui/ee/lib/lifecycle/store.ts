@@ -8,6 +8,10 @@ import type { LifecycleSequenceKey } from './sequences'
 
 type LifecycleInsert = Database['public']['Tables']['lifecycle_emails']['Insert']
 
+// How many candidates one discovery query brings in: enough to drain any realistic backlog at one
+// email per user per tick, and short enough to keep the IN lists well under PostgREST's URL limit.
+export const CANDIDATE_LIMIT = 200
+
 const SENT_COLUMNS = ['user_id', 'workspace_id', 'agent_id', 'sequence_key', 'sent_at'] as const
 
 // A conflict means another tick, or the inline trial receipt, already sent this one. That is the
