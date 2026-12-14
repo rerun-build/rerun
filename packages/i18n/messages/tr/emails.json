@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {İlk ödemeniz başarısız oldu} other {Denemeniz sona erdi}}",
         "ended": "{reason, select, payment_failed {<strong>{workspace}</strong> için deneme <strong>{date}</strong> tarihinde sona erdi ve kartınızdan ilk tahsilat gerçekleşmedi. Bankanız yalnızca onaylamanızı istiyor olabilir.} other {<strong>{workspace}</strong> için deneme <strong>{date}</strong> tarihinde sona erdi ve coworker'larınız durdu.}}",
         "paused": "{reason, select, payment_failed {Çalışma alanınız <strong>{pausedAt} tarihinde duraklatılır</strong>. Hiçbir şey silinmez: coworker'larınız ve bildikleri her şey <strong>{keptUntil}</strong> tarihine kadar saklanır. Çalışmaya devam etmesi için duraklatılmadan önce faturayı ödeyin veya o tarihten önce istediğiniz zaman abone olun, her şey tam bıraktığınız gibi geri gelir.} other {Çalışma alanınız <strong>{pausedAt} tarihinde duraklatılır</strong>. Hiçbir şey silinmez: coworker'larınız ve bildikleri her şey <strong>{keptUntil}</strong> tarihine kadar saklanır. O tarihten önce istediğiniz zaman abone olun, her şey tam bıraktığınız gibi geri gelir.}}",
-        "button": "{reason, select, payment_failed {Faturayı öde} other {Planımı başlat}}",
+        "button": "{reason, select, payment_failed {Faturayı öde} other {Aboneliğimi etkinleştir}}",
         "footnote": "Zamanı değil mi? Böyle bırakabilirsiniz, başka bir ücret alınmaz. Çalışma alanınız {keptUntil} tarihine kadar saklanır."
     },
     "trialEnding": {
         "preview": "{brand} denemeniz {date} tarihinde bitiyor",
         "heading": "Denemeniz {daysLeft, plural, =1 {bir gün} other {# gün}} içinde bitiyor",
-        "endsOn": "<strong>{workspace}</strong> deneme süresi <strong>{date}</strong> tarihinde bitiyor. Kayıtlı kart yoksa coworker'larınız çalışmayı durdurur ve çalışma alanınız deneme bittikten 2 saat sonra duraklatılır.",
+        "endsOn": "<strong>{workspace}</strong> deneme süresi <strong>{date}</strong> tarihinde bitiyor. Coworker'larınızın çalışmaya devam etmesi için aboneliğinizi buradan etkinleştirin: Stripe'ın güvenli sayfasında bir dakika sürer. Etkinleştirmezseniz çalışma alanınız deneme bittikten 2 saat sonra duraklatılır.",
         "nothingDeleted": "Hiçbir şey silinmez: coworker'larınız ve bildikleri her şey {keptUntil} tarihine kadar saklanır; abone olursanız her şey tam bıraktığınız gibi geri gelir.",
-        "button": "Kart ekle",
+        "button": "Aboneliğimi etkinleştir",
         "footnote": "Devam etmeyi düşünmüyor musunuz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, hiçbir ücret alınmaz.",
         "card": {
             "heading": "Planınız yarın başlıyor",

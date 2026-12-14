@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {您的首次付款失敗} other {您的試用已結束}}",
         "ended": "{reason, select, payment_failed {<strong>{workspace}</strong> 的試用已於 <strong>{date}</strong> 結束，而首次向您信用卡收取的款項未能完成。可能只是您的銀行需要您確認這筆交易。} other {<strong>{workspace}</strong> 的試用已於 <strong>{date}</strong> 結束，您的同事已停止。}}",
         "paused": "{reason, select, payment_failed {您的工作區將<strong>於 {pausedAt} 暫停</strong>。不會刪除任何內容：您的同事和他們所知道的一切都會保留至 <strong>{keptUntil}</strong>。請在暫停前支付帳單讓它繼續運作，或在那之前隨時訂閱，一切都會完全恢復成您離開時的樣子。} other {您的工作區將<strong>於 {pausedAt} 暫停</strong>。不會刪除任何內容：您的同事和他們所知道的一切都會保留至 <strong>{keptUntil}</strong>。在那之前隨時訂閱，一切都會完全恢復成您離開時的樣子。}}",
-        "button": "{reason, select, payment_failed {支付帳單} other {開始我的方案}}",
+        "button": "{reason, select, payment_failed {支付帳單} other {啟用我的訂閱}}",
         "footnote": "現在不是時候嗎？您可以先放著，不會再收取任何費用。您的工作區會保留至 {keptUntil}。"
     },
     "trialEnding": {
         "preview": "您的 {brand} 試用將於 {date} 結束",
         "heading": "您的試用將於{daysLeft, plural, =1 {一天} other {# 天}}後結束",
-        "endsOn": "<strong>{workspace}</strong> 的試用將於 <strong>{date}</strong> 結束。若沒有已儲存的信用卡，您的同事將停止運作，工作區會在試用結束 2 小時後暫停。",
+        "endsOn": "<strong>{workspace}</strong> 的試用將於 <strong>{date}</strong> 結束。若要讓您的同事繼續運作，請在此啟用訂閱：只需一分鐘，在 Stripe 的安全頁面完成。否則，工作區會在試用結束 2 小時後暫停。",
         "nothingDeleted": "不會刪除任何內容：您的同事和他們所知道的一切都會保留至 {keptUntil}，訂閱即可完全恢復成您離開時的樣子。",
-        "button": "新增信用卡",
+        "button": "啟用我的訂閱",
         "footnote": "不打算繼續嗎？請在 {date} 前從工作區選單的「帳單」取消，就不會收取任何費用。",
         "card": {
             "heading": "您的方案明天開始",

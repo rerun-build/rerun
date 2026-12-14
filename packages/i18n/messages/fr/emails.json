@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {Votre premier paiement a échoué} other {Votre essai est terminé}}",
         "ended": "{reason, select, payment_failed {L'essai de <strong>{workspace}</strong> s'est terminé le <strong>{date}</strong>, et le premier prélèvement sur votre carte n'est pas passé. Votre banque vous demande peut-être simplement de le confirmer.} other {L'essai de <strong>{workspace}</strong> s'est terminé le <strong>{date}</strong>, et vos coworkers se sont arrêtés.}}",
         "paused": "{reason, select, payment_failed {Votre workspace est <strong>mis en pause le {pausedAt}</strong>. Rien n'est supprimé : vos coworkers et tout ce qu'ils savent sont conservés jusqu'au <strong>{keptUntil}</strong>. Réglez la facture avant la mise en pause pour qu'il continue de tourner, ou abonnez-vous d'ici là et tout revient exactement comme vous l'avez laissé.} other {Votre workspace est <strong>mis en pause le {pausedAt}</strong>. Rien n'est supprimé : vos coworkers et tout ce qu'ils savent sont conservés jusqu'au <strong>{keptUntil}</strong>. Abonnez-vous d'ici là et tout revient exactement comme vous l'avez laissé.}}",
-        "button": "{reason, select, payment_failed {Régler la facture} other {Démarrer mon abonnement}}",
+        "button": "{reason, select, payment_failed {Régler la facture} other {Activer mon abonnement}}",
         "footnote": "Ce n'est pas le bon moment ? Vous pouvez en rester là, rien de plus ne sera prélevé. Votre workspace reste conservé jusqu'au {keptUntil}."
     },
     "trialEnding": {
         "preview": "Votre essai {brand} se termine le {date}",
         "heading": "Votre essai se termine dans {daysLeft, plural, =1 {un jour} one {# jour} other {# jours}}",
-        "endsOn": "L'essai de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Sans carte enregistrée, vos coworkers cessent de tourner et votre workspace est mis en pause 2 heures après la fin de l'essai.",
+        "endsOn": "L'essai de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Pour que vos coworkers continuent de tourner, activez votre abonnement ici : cela prend une minute, sur la page sécurisée de Stripe. Sans cela, votre workspace est mis en pause 2 heures après la fin de l'essai.",
         "nothingDeleted": "Rien n'est supprimé : vos coworkers et tout ce qu'ils savent sont conservés jusqu'au {keptUntil}, et un abonnement remet tout exactement comme vous l'avez laissé.",
-        "button": "Ajouter une carte",
+        "button": "Activer mon abonnement",
         "footnote": "Vous ne comptez pas continuer ? Résiliez avant le {date} depuis Facturation, dans le menu de votre workspace, et rien ne sera prélevé.",
         "card": {
             "heading": "Votre abonnement démarre demain",

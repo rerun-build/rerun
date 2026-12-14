@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {첫 결제에 실패했어요} other {체험이 끝났어요}}",
         "ended": "{reason, select, payment_failed {<strong>{workspace}</strong> 체험이 <strong>{date}</strong>에 끝났고, 카드 첫 결제가 처리되지 않았어요. 은행에서 결제 확인을 요청한 것일 수도 있어요.} other {<strong>{workspace}</strong> 체험이 <strong>{date}</strong>에 끝나 동료가 멈췄어요.}}",
         "paused": "{reason, select, payment_failed {워크스페이스가 <strong>{pausedAt}에 일시 중지</strong>돼요. 삭제되는 것은 없어요. 동료와 동료가 아는 모든 것은 <strong>{keptUntil}</strong>까지 저장돼요. 일시 중지 전에 청구서를 결제하면 계속 실행되고, 그 이후라도 기한 전에 구독하면 떠날 때 그대로 모두 돌아와요.} other {워크스페이스가 <strong>{pausedAt}에 일시 중지</strong>돼요. 삭제되는 것은 없어요. 동료와 동료가 아는 모든 것은 <strong>{keptUntil}</strong>까지 저장돼요. 그 전에 언제든 구독하면 떠날 때 그대로 모두 돌아와요.}}",
-        "button": "{reason, select, payment_failed {청구서 결제} other {요금제 시작}}",
+        "button": "{reason, select, payment_failed {청구서 결제} other {구독 활성화}}",
         "footnote": "지금은 아니신가요? 그대로 두셔도 더 이상 청구되지 않아요. 워크스페이스는 {keptUntil}까지 저장돼요."
     },
     "trialEnding": {
         "preview": "{brand} 체험이 {date}에 끝나요",
         "heading": "{daysLeft, plural, =1 {체험이 하루 후에 끝나요} other {체험이 #일 후에 끝나요}}",
-        "endsOn": "<strong>{workspace}</strong> 체험이 <strong>{date}</strong>에 끝나요. 등록된 카드가 없으면 동료가 작동을 멈추고, 체험이 끝나고 2시간 뒤 워크스페이스가 일시 중지돼요.",
+        "endsOn": "<strong>{workspace}</strong> 체험이 <strong>{date}</strong>에 끝나요. 동료가 계속 일하게 하려면 여기서 구독을 활성화하세요. Stripe의 보안 페이지에서 1분이면 돼요. 활성화하지 않으면 체험이 끝나고 2시간 뒤 워크스페이스가 일시 중지돼요.",
         "nothingDeleted": "삭제되는 것은 없어요. 동료와 동료가 아는 모든 것은 {keptUntil}까지 저장되며, 구독하면 떠날 때 그대로 모두 돌아와요.",
-        "button": "카드 추가",
+        "button": "구독 활성화",
         "footnote": "계속 쓰지 않으실 건가요? {date} 전에 워크스페이스 메뉴의 결제에서 취소하면 청구되지 않아요.",
         "card": {
             "heading": "내일 요금제가 시작돼요",

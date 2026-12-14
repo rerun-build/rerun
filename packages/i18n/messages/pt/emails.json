@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {Seu primeiro pagamento falhou} other {Seu teste terminou}}",
         "ended": "{reason, select, payment_failed {O teste de <strong>{workspace}</strong> terminou em <strong>{date}</strong>, e a primeira cobrança no seu cartão não foi aprovada. Talvez seu banco só esteja pedindo uma confirmação.} other {O teste de <strong>{workspace}</strong> terminou em <strong>{date}</strong>, e seus coworkers pararam.}}",
         "paused": "{reason, select, payment_failed {Seu workspace será <strong>pausado em {pausedAt}</strong>. Nada é excluído: seus coworkers e tudo o que eles sabem ficam salvos até <strong>{keptUntil}</strong>. Pague a fatura antes da pausa para mantê-lo rodando, ou assine a qualquer momento antes disso e tudo volta exatamente como você deixou.} other {Seu workspace será <strong>pausado em {pausedAt}</strong>. Nada é excluído: seus coworkers e tudo o que eles sabem ficam salvos até <strong>{keptUntil}</strong>. Assine a qualquer momento antes disso e tudo volta exatamente como você deixou.}}",
-        "button": "{reason, select, payment_failed {Pagar a fatura} other {Começar meu plano}}",
+        "button": "{reason, select, payment_failed {Pagar a fatura} other {Ativar minha assinatura}}",
         "footnote": "Não é o momento? Pode deixar assim, nada mais será cobrado. Seu workspace fica salvo até {keptUntil}."
     },
     "trialEnding": {
         "preview": "Seu teste do {brand} termina em {date}",
         "heading": "Seu teste termina em {daysLeft, plural, =1 {um dia} one {# dia} other {# dias}}",
-        "endsOn": "O teste de <strong>{workspace}</strong> termina em <strong>{date}</strong>. Sem um cartão cadastrado, seus coworkers deixam de rodar e seu workspace é pausado 2 horas depois do fim do teste.",
+        "endsOn": "O teste de <strong>{workspace}</strong> termina em <strong>{date}</strong>. Para manter seus coworkers rodando, ative sua assinatura aqui: leva um minuto, na página segura do Stripe. Sem isso, seu workspace é pausado 2 horas depois do fim do teste.",
         "nothingDeleted": "Nada é excluído: seus coworkers e tudo o que eles sabem ficam salvos até {keptUntil}, e assinar traz tudo de volta exatamente como você deixou.",
-        "button": "Adicionar um cartão",
+        "button": "Ativar minha assinatura",
         "footnote": "Não pretende continuar? Cancele antes de {date} em Cobrança, no menu do seu workspace, e nada é cobrado.",
         "card": {
             "heading": "Seu plano começa amanhã",

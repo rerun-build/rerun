@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {Deine erste Zahlung ist fehlgeschlagen} other {Deine Testphase ist beendet}}",
         "ended": "{reason, select, payment_failed {Die Testphase für <strong>{workspace}</strong> endete am <strong>{date}</strong>, und die erste Abbuchung von deiner Karte ist nicht durchgegangen. Vielleicht möchte deine Bank sie nur bestätigt haben.} other {Die Testphase für <strong>{workspace}</strong> endete am <strong>{date}</strong>, und deine Coworker haben gestoppt.}}",
         "paused": "{reason, select, payment_failed {Dein Workspace wird <strong>am {pausedAt} pausiert</strong>. Nichts wird gelöscht: Deine Coworker und alles, was sie wissen, sind bis <strong>{keptUntil}</strong> gespeichert. Bezahl die Rechnung vorher, damit er weiterläuft, oder schließe bis dahin jederzeit ein Abo ab, und alles kommt genau so zurück, wie du es verlassen hast.} other {Dein Workspace wird <strong>am {pausedAt} pausiert</strong>. Nichts wird gelöscht: Deine Coworker und alles, was sie wissen, sind bis <strong>{keptUntil}</strong> gespeichert. Schließe bis dahin jederzeit ein Abo ab, und alles kommt genau so zurück, wie du es verlassen hast.}}",
-        "button": "{reason, select, payment_failed {Rechnung bezahlen} other {Meinen Tarif starten}}",
+        "button": "{reason, select, payment_failed {Rechnung bezahlen} other {Mein Abo aktivieren}}",
         "footnote": "Gerade nicht der richtige Zeitpunkt? Lass es einfach so, es wird nichts weiter berechnet. Dein Workspace bleibt bis {keptUntil} gespeichert."
     },
     "trialEnding": {
         "preview": "Deine {brand}-Testphase endet am {date}",
         "heading": "Deine Testphase endet in {daysLeft, plural, =1 {einem Tag} other {# Tagen}}",
-        "endsOn": "Die Testphase von <strong>{workspace}</strong> endet am <strong>{date}</strong>. Ohne hinterlegte Karte laufen deine Coworker nicht mehr und dein Workspace wird 2 Stunden nach Ende der Testphase pausiert.",
+        "endsOn": "Die Testphase von <strong>{workspace}</strong> endet am <strong>{date}</strong>. Damit deine Coworker weiterlaufen, aktiviere hier dein Abo: Das dauert eine Minute, auf der sicheren Seite von Stripe. Ohne Abo wird dein Workspace 2 Stunden nach Ende der Testphase pausiert.",
         "nothingDeleted": "Nichts wird gelöscht: Deine Coworker und alles, was sie wissen, sind bis {keptUntil} gespeichert, und mit einem Abo kommt alles genau so zurück, wie du es verlassen hast.",
-        "button": "Karte hinzufügen",
+        "button": "Mein Abo aktivieren",
         "footnote": "Du willst nicht weitermachen? Kündige vor dem {date} unter Abrechnung in deinem Workspace-Menü, dann wird nichts berechnet.",
         "card": {
             "heading": "Dein Tarif startet morgen",

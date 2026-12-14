@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {您的首次付款失败} other {您的试用已结束}}",
         "ended": "{reason, select, payment_failed {<strong>{workspace}</strong> 的试用已于 <strong>{date}</strong> 结束，首次扣款未能完成。可能只是您的银行需要您确认一下。} other {<strong>{workspace}</strong> 的试用已于 <strong>{date}</strong> 结束，您的同事已停止工作。}}",
         "paused": "{reason, select, payment_failed {您的工作区将于 <strong>{pausedAt} 暂停</strong>。不会删除任何内容：您的同事及他们知道的一切会保存至 <strong>{keptUntil}</strong>。在暂停前支付账单即可继续运行，或在此之前随时订阅，一切都会原样恢复。} other {您的工作区将于 <strong>{pausedAt} 暂停</strong>。不会删除任何内容：您的同事及他们知道的一切会保存至 <strong>{keptUntil}</strong>。在此之前随时订阅，一切都会原样恢复。}}",
-        "button": "{reason, select, payment_failed {支付账单} other {开始我的套餐}}",
+        "button": "{reason, select, payment_failed {支付账单} other {激活我的订阅}}",
         "footnote": "现在不是时候？您可以先放着，不会再产生任何费用。您的工作区会保存至 {keptUntil}。"
     },
     "trialEnding": {
         "preview": "您的 {brand} 试用将于 {date} 结束",
         "heading": "您的试用将于{daysLeft, plural, =1 {一天} other { # 天}}后结束",
-        "endsOn": "<strong>{workspace}</strong> 的试用将于 <strong>{date}</strong> 结束。如果没有已保存的银行卡，您的同事将停止运行，工作区会在试用结束 2 小时后暂停。",
+        "endsOn": "<strong>{workspace}</strong> 的试用将于 <strong>{date}</strong> 结束。要让您的同事继续运行，请在此激活订阅：只需一分钟，在 Stripe 的安全页面完成。否则，工作区会在试用结束 2 小时后暂停。",
         "nothingDeleted": "不会删除任何内容：您的同事及他们知道的一切会保存至 {keptUntil}，订阅后即可原样恢复。",
-        "button": "添加银行卡",
+        "button": "激活我的订阅",
         "footnote": "不打算继续？请在 {date} 之前通过工作区菜单中的“账单”取消，不会产生任何费用。",
         "card": {
             "heading": "您的套餐明天开始",

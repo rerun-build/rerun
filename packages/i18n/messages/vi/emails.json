@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {Khoản thanh toán đầu tiên của bạn không thành công} other {Bản dùng thử của bạn đã kết thúc}}",
         "ended": "{reason, select, payment_failed {Bản dùng thử của <strong>{workspace}</strong> đã kết thúc vào <strong>{date}</strong>, và lần trừ tiền đầu tiên vào thẻ của bạn không thành công. Có thể ngân hàng chỉ đang yêu cầu bạn xác nhận.} other {Bản dùng thử của <strong>{workspace}</strong> đã kết thúc vào <strong>{date}</strong>, và các coworker của bạn đã dừng.}}",
         "paused": "{reason, select, payment_failed {Workspace của bạn sẽ <strong>bị tạm dừng vào {pausedAt}</strong>. Không có gì bị xóa: các coworker và mọi thứ họ biết được lưu đến <strong>{keptUntil}</strong>. Hãy thanh toán hóa đơn trước khi bị tạm dừng để mọi thứ tiếp tục chạy, hoặc đăng ký bất kỳ lúc nào trước đó và mọi thứ sẽ trở về đúng như bạn để lại.} other {Workspace của bạn sẽ <strong>bị tạm dừng vào {pausedAt}</strong>. Không có gì bị xóa: các coworker và mọi thứ họ biết được lưu đến <strong>{keptUntil}</strong>. Hãy đăng ký bất kỳ lúc nào trước đó và mọi thứ sẽ trở về đúng như bạn để lại.}}",
-        "button": "{reason, select, payment_failed {Thanh toán hóa đơn} other {Bắt đầu gói của tôi}}",
+        "button": "{reason, select, payment_failed {Thanh toán hóa đơn} other {Kích hoạt gói đăng ký của tôi}}",
         "footnote": "Chưa phải lúc? Bạn có thể bỏ qua, sẽ không bị trừ thêm khoản nào. Workspace của bạn được lưu đến {keptUntil}."
     },
     "trialEnding": {
         "preview": "Bản dùng thử {brand} của bạn kết thúc vào {date}",
         "heading": "Bản dùng thử của bạn kết thúc sau {daysLeft, plural, =1 {một ngày} other {# ngày}}",
-        "endsOn": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{date}</strong>. Nếu chưa lưu thẻ, các coworker của bạn sẽ ngừng chạy và workspace bị tạm dừng 2 giờ sau khi bản dùng thử kết thúc.",
+        "endsOn": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{date}</strong>. Để các coworker của bạn tiếp tục chạy, hãy kích hoạt gói đăng ký tại đây: chỉ mất một phút, trên trang bảo mật của Stripe. Nếu không, workspace sẽ bị tạm dừng 2 giờ sau khi bản dùng thử kết thúc.",
         "nothingDeleted": "Không có gì bị xóa: các coworker và mọi thứ họ biết được lưu đến {keptUntil}, và khi đăng ký, mọi thứ sẽ trở về đúng như bạn để lại.",
-        "button": "Thêm thẻ",
+        "button": "Kích hoạt gói đăng ký của tôi",
         "footnote": "Không định tiếp tục? Hãy hủy trước {date} trong Thanh toán, ở menu workspace, và bạn sẽ không bị trừ tiền.",
         "card": {
             "heading": "Gói của bạn bắt đầu vào ngày mai",

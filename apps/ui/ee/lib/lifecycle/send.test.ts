@@ -360,5 +360,17 @@ describe('deliverLifecycleEmail', () => {
             expect.objectContaining({ workspaceName: 'Acme', keptUntilLabel: expect.any(String), billingUrl: expect.stringContaining('billing=1') }),
         )
     })
+
+    it('gives a trial without a card the signed link that pays for its workspace on the web, the day before and at the end', async () => {
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: null } } as never)
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)
+
+        await deliver(input('trial_ending_3d', { snapshot: { trialEndsAt: new Date(NOW.getTime() + 20 * HOUR) } }))
+        await deliver(input('trial_ended', { snapshot: { trialEndsAt: new Date(NOW.getTime() - HOUR) } }))
+
+        const linkOf = (call: unknown[]) => (call[1] as { billingUrl: string }).billingUrl
+        expect(linkOf(vi.mocked(emails.sendTrialEndingEmail).mock.calls[0])).toMatch(/\/go\/[\w-]+\.[\w-]+$/)
+        expect(linkOf(vi.mocked(emails.sendTrialEndedEmail).mock.calls[0])).toMatch(/\/go\//)
+    })
 })
 

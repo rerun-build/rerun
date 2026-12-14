@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {初回のお支払いに失敗しました} other {トライアルが終了しました}}",
         "ended": "{reason, select, payment_failed {<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了しましたが、カードへの初回請求が完了しませんでした。銀行から確認を求められているだけかもしれません。} other {<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了し、コワーカーは停止しました。}}",
         "paused": "{reason, select, payment_failed {ワークスペースは<strong>{pausedAt}に一時停止</strong>されます。データは削除されません。コワーカーとその知識は<strong>{keptUntil}</strong>まで保存されます。一時停止前に請求書を支払えば動き続け、それまでにいつ登録しても、離れたときのままの状態ですべて戻ります。} other {ワークスペースは<strong>{pausedAt}に一時停止</strong>されます。データは削除されません。コワーカーとその知識は<strong>{keptUntil}</strong>まで保存されます。それまでにいつ登録しても、離れたときのままの状態ですべて戻ります。}}",
-        "button": "{reason, select, payment_failed {請求書を支払う} other {プランを開始}}",
+        "button": "{reason, select, payment_failed {請求書を支払う} other {サブスクリプションを有効にする}}",
         "footnote": "今はタイミングではありませんか？このままにしておいても、これ以上の請求はありません。ワークスペースは{keptUntil}まで保存されます。"
     },
     "trialEnding": {
         "preview": "{brand}のトライアルは{date}に終了します",
         "heading": "トライアルは{daysLeft, plural, =1 {1日} other {#日}}後に終了します",
-        "endsOn": "<strong>{workspace}</strong>の無料トライアルは<strong>{date}</strong>に終了します。カードが登録されていないと、コワーカーが停止し、トライアル終了の2時間後にワークスペースが一時停止されます。",
+        "endsOn": "<strong>{workspace}</strong>の無料トライアルは<strong>{date}</strong>に終了します。コワーカーを動かし続けるには、ここでサブスクリプションを有効にしてください。Stripeの安全なページで1分で完了します。有効にしないと、トライアル終了の2時間後にワークスペースが一時停止されます。",
         "nothingDeleted": "データは削除されません。コワーカーとその知識は{keptUntil}まで保存され、登録すれば離れたときのままの状態ですべて戻ります。",
-        "button": "カードを追加",
+        "button": "サブスクリプションを有効にする",
         "footnote": "続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、請求は発生しません。",
         "card": {
             "heading": "プランは明日から始まります",

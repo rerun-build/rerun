@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {Je eerste betaling is mislukt} other {Je proefperiode is afgelopen}}",
         "ended": "{reason, select, payment_failed {De proefperiode van <strong>{workspace}</strong> is afgelopen op <strong>{date}</strong>, en de eerste afschrijving van je kaart is niet gelukt. Misschien vraagt je bank je gewoon om die te bevestigen.} other {De proefperiode van <strong>{workspace}</strong> is afgelopen op <strong>{date}</strong>, en je coworkers zijn gestopt.}}",
         "paused": "{reason, select, payment_failed {Je workspace wordt <strong>gepauzeerd op {pausedAt}</strong>. Er wordt niets verwijderd: je coworkers en alles wat ze weten worden bewaard tot <strong>{keptUntil}</strong>. Betaal de factuur voordat hij wordt gepauzeerd om hem te laten draaien, of neem vóór die datum een abonnement en alles komt precies zo terug als je het achterliet.} other {Je workspace wordt <strong>gepauzeerd op {pausedAt}</strong>. Er wordt niets verwijderd: je coworkers en alles wat ze weten worden bewaard tot <strong>{keptUntil}</strong>. Neem vóór die datum een abonnement en alles komt precies zo terug als je het achterliet.}}",
-        "button": "{reason, select, payment_failed {Factuur betalen} other {Mijn abonnement starten}}",
+        "button": "{reason, select, payment_failed {Factuur betalen} other {Mijn abonnement activeren}}",
         "footnote": "Niet het juiste moment? Dan kun je het zo laten, er wordt niets meer afgeschreven. Je workspace blijft bewaard tot {keptUntil}."
     },
     "trialEnding": {
         "preview": "Je {brand}-proefperiode eindigt op {date}",
         "heading": "Je proefperiode eindigt over {daysLeft, plural, =1 {een dag} other {# dagen}}",
-        "endsOn": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Zonder opgeslagen kaart stoppen je coworkers en wordt je workspace 2 uur na het einde van je proefperiode gepauzeerd.",
+        "endsOn": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Activeer hier je abonnement zodat je coworkers blijven draaien: het duurt een minuut, op de beveiligde pagina van Stripe. Zonder abonnement wordt je workspace 2 uur na het einde van je proefperiode gepauzeerd.",
         "nothingDeleted": "Er wordt niets verwijderd: je coworkers en alles wat ze weten worden bewaard tot {keptUntil}, en met een abonnement komt alles precies zo terug als je het achterliet.",
-        "button": "Kaart toevoegen",
+        "button": "Mijn abonnement activeren",
         "footnote": "Ga je niet door? Zeg vóór {date} op via Facturatie in je workspace-menu, dan wordt er niets afgeschreven.",
         "card": {
             "heading": "Je abonnement start morgen",

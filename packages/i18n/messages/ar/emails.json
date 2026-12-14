@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {فشلت دفعتك الأولى} other {انتهت تجربتك}}",
         "ended": "{reason, select, payment_failed {انتهت تجربة <strong>{workspace}</strong> في <strong>{date}</strong>، ولم ينجح الخصم الأول من بطاقتك. ربما يطلب منك البنك تأكيد العملية فقط.} other {انتهت تجربة <strong>{workspace}</strong> في <strong>{date}</strong>، وتوقف زملاؤك.}}",
         "paused": "{reason, select, payment_failed {<strong>تتوقف مساحة العمل في {pausedAt}</strong>. لا يُحذف أي شيء: زملاؤك وكل ما يعرفونه محفوظون حتى <strong>{keptUntil}</strong>. ادفع الفاتورة قبل التوقف لتواصل العمل، أو اشترك في أي وقت قبل ذلك وسيعود كل شيء كما تركته تمامًا.} other {<strong>تتوقف مساحة العمل في {pausedAt}</strong>. لا يُحذف أي شيء: زملاؤك وكل ما يعرفونه محفوظون حتى <strong>{keptUntil}</strong>. اشترك في أي وقت قبل ذلك وسيعود كل شيء كما تركته تمامًا.}}",
-        "button": "{reason, select, payment_failed {ادفع الفاتورة} other {ابدأ خطتي}}",
+        "button": "{reason, select, payment_failed {ادفع الفاتورة} other {فعّل اشتراكي}}",
         "footnote": "ليس الوقت المناسب؟ يمكنك تركها، ولن يُخصم أي شيء آخر. تبقى مساحة العمل محفوظة حتى {keptUntil}."
     },
     "trialEnding": {
         "preview": "تنتهي تجربة {brand} في {date}",
         "heading": "تنتهي تجربتك خلال {daysLeft, plural, =1 {يوم} zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
-        "endsOn": "تنتهي تجربة <strong>{workspace}</strong> في <strong>{date}</strong>. بدون بطاقة محفوظة، يتوقف زملاؤك عن العمل وتتوقف مساحة العمل مؤقتًا بعد ساعتين من انتهاء التجربة.",
+        "endsOn": "تنتهي تجربة <strong>{workspace}</strong> في <strong>{date}</strong>. لكي يواصل زملاؤك العمل، فعّل اشتراكك من هنا: يستغرق دقيقة واحدة على صفحة Stripe الآمنة. بدونه، تتوقف مساحة العمل مؤقتًا بعد ساعتين من انتهاء التجربة.",
         "nothingDeleted": "لا يُحذف أي شيء: زملاؤك وكل ما يعرفونه محفوظون حتى {keptUntil}، والاشتراك يعيد كل شيء كما تركته تمامًا.",
-        "button": "أضف بطاقة",
+        "button": "فعّل اشتراكي",
         "footnote": "لا تنوي المتابعة؟ ألغِ قبل {date} من Billing في قائمة مساحة العمل، ولن يُخصم أي شيء.",
         "card": {
             "heading": "تبدأ خطتك غدًا",

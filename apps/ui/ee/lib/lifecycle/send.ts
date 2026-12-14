@@ -25,6 +25,7 @@ import {
     sendTrialFinalNoticeEmail,
     sendWorkspacePausedEmail,
 } from '@/ee/lib/email/lifecycle-emails'
+import { actionLinkUrl } from '@/ee/lib/billing/action-link'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { formatAmount, type Brand } from '@rerun/contracts'
@@ -209,6 +210,9 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             if (!snapshot.trialEndsAt) return { skip: 'no trial' }
             const reason = snapshot.trialPaymentFailed ? 'payment_failed' : 'no_card'
             const invoiceUrl = reason === 'payment_failed' ? await openInvoiceUrl(workspace?.stripe_customer_id ?? null) : null
+            // A trial without a card is often a phone's, which sells nothing: the link pays on the web,
+            // for this workspace, without signing in first.
+            const payUrl = invoiceUrl ?? (reason === 'no_card' ? actionLinkUrl(appUrl, 'checkout', candidate.userId, candidate.workspaceId, now) : billingUrl)
             // Each counted the way the teardown counts it, so the time in the email is the time
             // that will be honoured: a day from the declined charge of a trial that never paid, or two
             // hours from this send and not from the trial's end date, even if this email is going out late.
@@ -226,7 +230,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         // Left out entirely for a workspace that produced nothing: three zeros make
                         // a worse case for coming back than saying nothing.
                         summary: snapshot.successfulRuns > 0 ? { agents: snapshot.agentCount, runs: snapshot.successfulRuns } : undefined,
-                        billingUrl: invoiceUrl ?? billingUrl,
+                        billingUrl: payUrl,
                         boardUrl,
                     }),
             }
@@ -270,7 +274,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         trialEndsLabel: dateLabel(trialEndsAt),
                         daysLeft: daysUntil(trialEndsAt, now),
                         keptUntilLabel: keptUntilLabel(new Date(trialEndsAt.getTime() + BOX_DELETION_GRACE_MS), locale),
-                        billingUrl,
+                        billingUrl: hasCard ? billingUrl : actionLinkUrl(appUrl, 'checkout', candidate.userId, candidate.workspaceId, now),
                         hasCard,
                         chargeLabel: timeLabel(trialEndsAt),
                         amountLabel,

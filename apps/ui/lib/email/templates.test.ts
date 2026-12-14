@@ -114,7 +114,7 @@ describe('email templates in the reader\'s language', () => {
         expect(html).toContain('lang="fr"')
         expect(text).toContain('VOTRE ESSAI EST TERMINÉ')
         expect(text).toContain("L'essai de Acme s'est terminé le 12 mars, et vos coworkers se sont arrêtés.")
-        expect(text).toContain('Démarrer mon abonnement')
+        expect(text).toContain('Activer mon abonnement')
         expect(text).toContain('Se désabonner')
         expect(text).not.toContain('YOUR TRIAL HAS ENDED')
     })

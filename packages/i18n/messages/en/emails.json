@@ -277,15 +277,15 @@
         "heading": "{reason, select, payment_failed {Your first payment failed} other {Your trial has ended}}",
         "ended": "{reason, select, payment_failed {The trial for <strong>{workspace}</strong> ended on <strong>{date}</strong>, and the first charge to your card did not go through. Your bank may simply be asking you to confirm it.} other {The trial for <strong>{workspace}</strong> ended on <strong>{date}</strong>, and your coworkers have stopped.}}",
         "paused": "{reason, select, payment_failed {Your workspace is <strong>paused on {pausedAt}</strong>. Nothing is deleted: your coworkers and everything they know are saved until <strong>{keptUntil}</strong>. Pay the invoice before it is paused to keep it running, or subscribe any time before then and it all comes back exactly as you left it.} other {Your workspace is <strong>paused on {pausedAt}</strong>. Nothing is deleted: your coworkers and everything they know are saved until <strong>{keptUntil}</strong>. Subscribe any time before then and it all comes back exactly as you left it.}}",
-        "button": "{reason, select, payment_failed {Pay the invoice} other {Start my plan}}",
+        "button": "{reason, select, payment_failed {Pay the invoice} other {Activate my subscription}}",
         "footnote": "Not the right time? You can leave it, nothing further will be charged. Your workspace stays saved until {keptUntil}."
     },
     "trialEnding": {
         "preview": "Your {brand} trial ends on {date}",
         "heading": "Your trial ends in {daysLeft, plural, =1 {a day} other {# days}}",
-        "endsOn": "The trial for <strong>{workspace}</strong> ends on <strong>{date}</strong>. Without a card on file, your coworkers stop running and your workspace is paused 2 hours after your trial ends.",
+        "endsOn": "The trial for <strong>{workspace}</strong> ends on <strong>{date}</strong>. To keep your coworkers running, activate your subscription here: it takes a minute, on Stripe's secure page. Without it, your workspace is paused 2 hours after your trial ends.",
         "nothingDeleted": "Nothing is deleted: your coworkers and everything they know are saved until {keptUntil}, and subscribing brings it all back exactly as you left it.",
-        "button": "Add a card",
+        "button": "Activate my subscription",
         "footnote": "Not planning to continue? Cancel before {date} from Billing, in your workspace menu, and nothing is charged.",
         "card": {
             "heading": "Your plan starts tomorrow",

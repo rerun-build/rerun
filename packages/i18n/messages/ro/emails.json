@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {Prima plată a eșuat} other {Perioada de probă s-a încheiat}}",
         "ended": "{reason, select, payment_failed {Perioada de probă pentru <strong>{workspace}</strong> s-a încheiat pe <strong>{date}</strong>, iar prima debitare a cardului nu a reușit. Este posibil ca banca să vă ceară doar să o confirmați.} other {Perioada de probă pentru <strong>{workspace}</strong> s-a încheiat pe <strong>{date}</strong>, iar coworkerii s-au oprit.}}",
         "paused": "{reason, select, payment_failed {Spațiul de lucru va fi <strong>pus pe pauză pe {pausedAt}</strong>. Nu se șterge nimic: coworkerii și tot ce știu sunt salvate până pe <strong>{keptUntil}</strong>. Plătiți factura înainte de pauză pentru ca totul să continue să ruleze sau abonați-vă oricând până atunci și totul revine exact cum l-ați lăsat.} other {Spațiul de lucru va fi <strong>pus pe pauză pe {pausedAt}</strong>. Nu se șterge nimic: coworkerii și tot ce știu sunt salvate până pe <strong>{keptUntil}</strong>. Abonați-vă oricând până atunci și totul revine exact cum l-ați lăsat.}}",
-        "button": "{reason, select, payment_failed {Plătiți factura} other {Activați planul}}",
+        "button": "{reason, select, payment_failed {Plătiți factura} other {Activați abonamentul}}",
         "footnote": "Nu este momentul potrivit? Puteți lăsa totul așa, nu se mai debitează nimic. Spațiul de lucru rămâne salvat până pe {keptUntil}."
     },
     "trialEnding": {
         "preview": "Perioada de probă {brand} se încheie pe {date}",
         "heading": "Perioada de probă se încheie {daysLeft, plural, =1 {într-o zi} one {în # zi} few {în # zile} other {în # de zile}}",
-        "endsOn": "Perioada de probă pentru <strong>{workspace}</strong> se încheie pe <strong>{date}</strong>. Fără un card salvat, coworkerii dumneavoastră nu mai rulează, iar spațiul de lucru este pus în pauză la 2 ore după încheierea probei.",
+        "endsOn": "Perioada de probă pentru <strong>{workspace}</strong> se încheie pe <strong>{date}</strong>. Pentru ca coworkerii dumneavoastră să continue să ruleze, activați abonamentul aici: durează un minut, pe pagina securizată Stripe. Fără el, spațiul de lucru este pus în pauză la 2 ore după încheierea probei.",
         "nothingDeleted": "Nu se șterge nimic: coworkerii și tot ce știu sunt salvate până pe {keptUntil}, iar un abonament readuce totul exact cum l-ați lăsat.",
-        "button": "Adăugați un card",
+        "button": "Activați abonamentul",
         "footnote": "Nu intenționați să continuați? Anulați înainte de {date} din Facturare, în meniul spațiului de lucru, și nu se debitează nimic.",
         "card": {
             "heading": "Planul dumneavoastră începe mâine",

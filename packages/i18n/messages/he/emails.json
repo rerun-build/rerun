@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {התשלום הראשון שלך נכשל} other {הניסיון שלך הסתיים}}",
         "ended": "{reason, select, payment_failed {הניסיון של <strong>{workspace}</strong> הסתיים ב-<strong>{date}</strong>, והחיוב הראשון בכרטיס שלך לא עבר. ייתכן שהבנק שלך פשוט מבקש ממך לאשר אותו.} other {הניסיון של <strong>{workspace}</strong> הסתיים ב-<strong>{date}</strong>, והעמיתים שלך נעצרו.}}",
         "paused": "{reason, select, payment_failed {סביבת העבודה שלך <strong>תושהה ב-{pausedAt}</strong>. שום דבר לא נמחק: העמיתים שלך וכל מה שהם יודעים שמורים עד <strong>{keptUntil}</strong>. אפשר לשלם את החשבונית לפני ההשהיה כדי שתמשיך לפעול, או להירשם למינוי בכל עת לפני כן, והכול יחזור בדיוק כפי שהשארת.} other {סביבת העבודה שלך <strong>תושהה ב-{pausedAt}</strong>. שום דבר לא נמחק: העמיתים שלך וכל מה שהם יודעים שמורים עד <strong>{keptUntil}</strong>. אפשר להירשם למינוי בכל עת לפני כן, והכול יחזור בדיוק כפי שהשארת.}}",
-        "button": "{reason, select, payment_failed {לשלם את החשבונית} other {להתחיל את התוכנית שלי}}",
+        "button": "{reason, select, payment_failed {לשלם את החשבונית} other {להפעיל את המנוי שלי}}",
         "footnote": "לא הזמן המתאים? אפשר להשאיר את זה, שום דבר נוסף לא יחויב. סביבת העבודה שלך נשמרת עד {keptUntil}."
     },
     "trialEnding": {
         "preview": "ניסיון {brand} שלך מסתיים ב-{date}",
         "heading": "הניסיון שלך מסתיים בעוד {daysLeft, plural, =1 {יום} one {יום} two {יומיים} other {# ימים}}",
-        "endsOn": "תקופת הניסיון של <strong>{workspace}</strong> מסתיימת ב-<strong>{date}</strong>. בלי כרטיס שמור, העמיתים שלך יפסיקו לרוץ וסביבת העבודה תושהה 2 שעות אחרי סיום הניסיון.",
+        "endsOn": "תקופת הניסיון של <strong>{workspace}</strong> מסתיימת ב-<strong>{date}</strong>. כדי שהעמיתים שלך ימשיכו לרוץ, הפעל כאן את המנוי: זה לוקח דקה, בדף המאובטח של Stripe. בלעדיו, סביבת העבודה תושהה 2 שעות אחרי סיום הניסיון.",
         "nothingDeleted": "שום דבר לא נמחק: העמיתים שלך וכל מה שהם יודעים שמורים עד {keptUntil}, והרשמה למינוי מחזירה הכול בדיוק כפי שהשארת.",
-        "button": "להוסיף כרטיס",
+        "button": "להפעיל את המנוי שלי",
         "footnote": "לא מתכנן להמשיך? אפשר לבטל לפני {date} מ-Billing, בתפריט סביבת העבודה, ושום דבר לא יחויב.",
         "card": {
             "heading": "התוכנית שלך מתחילה מחר",

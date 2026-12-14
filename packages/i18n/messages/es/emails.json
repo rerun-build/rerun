@@ -255,15 +255,15 @@
         "heading": "{reason, select, payment_failed {Tu primer pago falló} other {Tu prueba terminó}}",
         "ended": "{reason, select, payment_failed {La prueba de <strong>{workspace}</strong> terminó el <strong>{date}</strong>, y el primer cobro a tu tarjeta no se completó. Puede que tu banco solo te pida confirmarlo.} other {La prueba de <strong>{workspace}</strong> terminó el <strong>{date}</strong>, y tus coworkers se detuvieron.}}",
         "paused": "{reason, select, payment_failed {Tu workspace queda <strong>en pausa el {pausedAt}</strong>. No se elimina nada: tus coworkers y todo lo que saben se guardan hasta el <strong>{keptUntil}</strong>. Paga la factura antes de la pausa para que siga funcionando, o suscríbete en cualquier momento antes de esa fecha y todo vuelve tal como lo dejaste.} other {Tu workspace queda <strong>en pausa el {pausedAt}</strong>. No se elimina nada: tus coworkers y todo lo que saben se guardan hasta el <strong>{keptUntil}</strong>. Suscríbete en cualquier momento antes de esa fecha y todo vuelve tal como lo dejaste.}}",
-        "button": "{reason, select, payment_failed {Pagar la factura} other {Empezar mi plan}}",
+        "button": "{reason, select, payment_failed {Pagar la factura} other {Activar mi suscripción}}",
         "footnote": "¿No es buen momento? Puedes dejarlo así, no se cobrará nada más. Tu workspace sigue guardado hasta el {keptUntil}."
     },
     "trialEnding": {
         "preview": "Tu prueba de {brand} termina el {date}",
         "heading": "Tu prueba termina en {daysLeft, plural, =1 {un día} other {# días}}",
-        "endsOn": "La prueba de <strong>{workspace}</strong> termina el <strong>{date}</strong>. Sin una tarjeta guardada, tus coworkers dejan de funcionar y tu workspace se pausa 2 horas después de que termine la prueba.",
+        "endsOn": "La prueba de <strong>{workspace}</strong> termina el <strong>{date}</strong>. Para que tus coworkers sigan funcionando, activa tu suscripción aquí: toma un minuto, en la página segura de Stripe. Sin ella, tu workspace se pausa 2 horas después de que termine la prueba.",
         "nothingDeleted": "No se elimina nada: tus coworkers y todo lo que saben se guardan hasta el {keptUntil}, y al suscribirte todo vuelve tal como lo dejaste.",
-        "button": "Añadir una tarjeta",
+        "button": "Activar mi suscripción",
         "footnote": "¿No piensas continuar? Cancela antes del {date} desde Facturación, en el menú de tu workspace, y no se cobrará nada.",
         "card": {
             "heading": "Tu plan empieza mañana",
