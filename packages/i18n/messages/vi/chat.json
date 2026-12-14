@@ -761,7 +761,7 @@
             "needsYes": "Đã xin dùng màn hình của #{computer}",
             "outsideWindow": "Đã từ chối nhấp ngoài {app}",
             "locked": "#{computer} đang bị khóa",
-            "asleep": "#{computer} đang ở chế độ ngủ",
+            "asleep": "Màn hình của #{computer} đang tắt",
             "paused": "#{computer} đang tạm dừng",
             "offline": "#{computer} đang ngoại tuyến",
             "screenRecordingOff": "Ghi màn hình đang tắt trên #{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Chỉ cửa sổ đã chọn: {title}",
             "locked": "Hãy mở khóa rồi hỏi lại",
-            "asleep": "Hãy đánh thức nó rồi hỏi lại",
+            "asleep": "Nhờ ai đó ngồi trước máy di chuột rồi hỏi lại",
             "paused": "Ai đó đã tạm dừng nó từ máy tính",
             "offline": "Ứng dụng {brand} không chạy trên đó",
             "screenRecordingOff": "Hãy bật trong tài khoản của bạn, tab Ứng dụng desktop",

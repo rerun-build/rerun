@@ -761,7 +761,7 @@
             "needsYes": "Pediu a tela de #{computer}",
             "outsideWindow": "Clique fora de {app} recusado",
             "locked": "#{computer} está bloqueado",
-            "asleep": "#{computer} está em repouso",
+            "asleep": "A tela de #{computer} está desligada",
             "paused": "#{computer} está em pausa",
             "offline": "#{computer} está offline",
             "screenRecordingOff": "A Gravação de Tela está desativada em #{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Somente a janela escolhida: {title}",
             "locked": "Desbloqueie e peça de novo",
-            "asleep": "Ative o computador e peça de novo",
+            "asleep": "Alguém no computador mexe o mouse e peça de novo",
             "paused": "Alguém pausou pelo próprio computador",
             "offline": "O app {brand} não está em execução nele",
             "screenRecordingOff": "Ative em sua conta, aba App para desktop",

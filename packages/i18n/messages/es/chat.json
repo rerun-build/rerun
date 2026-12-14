@@ -761,7 +761,7 @@
             "needsYes": "Pidió la pantalla de #{computer}",
             "outsideWindow": "Clic fuera de {app} rechazado",
             "locked": "#{computer} está bloqueada",
-            "asleep": "#{computer} está en reposo",
+            "asleep": "La pantalla de #{computer} está apagada",
             "paused": "#{computer} está en pausa",
             "offline": "#{computer} está sin conexión",
             "screenRecordingOff": "La grabación de pantalla está desactivada en #{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Solo la ventana elegida: {title}",
             "locked": "Desbloquéala y vuelve a pedirlo",
-            "asleep": "Actívala y vuelve a pedirlo",
+            "asleep": "Que alguien mueva el ratón en ella y vuelve a pedirlo",
             "paused": "Alguien la pausó desde la computadora",
             "offline": "La app de {brand} no se está ejecutando en ella",
             "screenRecordingOff": "Actívalo en tu cuenta, pestaña App de escritorio",

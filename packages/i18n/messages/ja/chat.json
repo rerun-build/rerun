@@ -761,7 +761,7 @@
             "needsYes": "#{computer}の画面の使用を求めました",
             "outsideWindow": "{app}の外でのクリックは拒否されました",
             "locked": "#{computer}はロックされています",
-            "asleep": "#{computer}はスリープ中です",
+            "asleep": "#{computer}の画面がオフです",
             "paused": "#{computer}は一時停止中です",
             "offline": "#{computer}はオフラインです",
             "screenRecordingOff": "#{computer}で画面収録がオフになっています",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "選択したウィンドウのみ：{title}",
             "locked": "ロックを解除してから、もう一度依頼してください",
-            "asleep": "スリープを解除してから、もう一度依頼してください",
+            "asleep": "その場の誰かがマウスを動かしてから、もう一度依頼してください",
             "paused": "誰かがコンピューターから一時停止しました",
             "offline": "{brand}アプリが起動していません",
             "screenRecordingOff": "アカウントの「デスクトップアプリ」タブでオンにしてください",

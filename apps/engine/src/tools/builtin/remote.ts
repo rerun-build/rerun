@@ -8,7 +8,7 @@ import { refusedCommand } from '../../remote/command-policy.js'
 import { fileDecision } from '../../remote/file-access.js'
 import { commandVerdict } from '../../remote/policy.js'
 import { listComputerViews, liveConnection } from '../../remote/registry.js'
-import { callFailure, findComputer, unavailable, unknownComputer } from './remote-common.js'
+import { callFailure, displayOff, findComputer, unavailable, unknownComputer } from './remote-common.js'
 import { remoteFileTools } from './remote-files.js'
 import { offersRemoteScreen, remoteScreenTools } from './remote-screen.js'
 import { RemoteCallError } from '../../remote/connection.js'
@@ -114,7 +114,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
         } catch (err) {
             if (!(err instanceof RemoteCallError)) throw err
             if (err.code === 'locked') return `Not asked: ${name} is locked. Tell the user to unlock it, then ask again; do not retry in a loop.`
-            if (err.code === 'asleep') return `Not asked: the screen of ${name} is asleep. Tell the user to wake it, then ask again; do not retry in a loop.`
+            if (err.code === 'asleep') return `Not asked. ${displayOff(name)}, then you ask again. Tell the user; do not retry in a loop.`
             if (err.code === 'permission') return `Not asked: ${err.message} The user turns it on in the ${productName()} desktop app on ${name} (account, Desktop app tab). Tell them; do not retry in a loop.`
             return callFailure(view, err)
         }

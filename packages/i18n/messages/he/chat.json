@@ -761,7 +761,7 @@
             "needsYes": "ביקש את המסך של #{computer}",
             "outsideWindow": "לחיצה מחוץ ל-{app} נדחתה",
             "locked": "#{computer} נעול",
-            "asleep": "#{computer} במצב שינה",
+            "asleep": "המסך של #{computer} כבוי",
             "paused": "#{computer} מושהה",
             "offline": "#{computer} לא מחובר",
             "screenRecordingOff": "הקלטת מסך כבויה ב-#{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "רק החלון שנבחר: {title}",
             "locked": "יש לבטל את הנעילה ואז לבקש שוב",
-            "asleep": "יש להעיר אותו ואז לבקש שוב",
+            "asleep": "מישהו ליד המחשב יזיז את העכבר, ואז יש לבקש שוב",
             "paused": "מישהו השהה אותו מהמחשב עצמו",
             "offline": "אפליקציית {brand} לא רצה עליו",
             "screenRecordingOff": "הפעילו אותה בחשבון, בלשונית אפליקציית מחשב",

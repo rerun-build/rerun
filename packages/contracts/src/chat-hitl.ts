@@ -373,8 +373,9 @@ export function findPendingHitl(messages: readonly { role: string; parts: readon
         if (part.toolCallId === dismissedCallId) return null
         // A spend the hub could not price never reached the user: the coworker read the error instead.
         if (kind === 'spend' && !readSpendQuote(part.output)) return null
-        // Nor did a sign-in the engine refused, for a server of the Vault: it happens in the Vault.
-        if (kind === 'mcp' && part.state === 'output-error') return null
+        // Nor did any card the engine refused (a sign-in of the Vault, a computer that cannot be asked,
+        // apps for a coworker it does not know), as the engine itself reads it: nobody waits on it.
+        if (part.state === 'output-error') return null
         return { kind, toolCallId: part.toolCallId, input, output: part.output }
     }
     return null

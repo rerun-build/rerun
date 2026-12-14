@@ -896,7 +896,7 @@
             "needsYes": "Asked for the screen of #{computer}",
             "outsideWindow": "Click outside {app} refused",
             "locked": "#{computer} is locked",
-            "asleep": "#{computer} is asleep",
+            "asleep": "The screen of #{computer} is off",
             "paused": "#{computer} is paused",
             "offline": "#{computer} is offline",
             "screenRecordingOff": "Screen Recording is off on #{computer}",
@@ -908,7 +908,7 @@
         "why": {
             "outsideWindow": "Only the chosen window: {title}",
             "locked": "Unlock it, then ask again",
-            "asleep": "Wake it, then ask again",
+            "asleep": "Someone at it moves the mouse, then ask again",
             "paused": "Someone paused it from the computer",
             "offline": "The {brand} app is not running on it",
             "screenRecordingOff": "Turn it on in your account, Desktop app tab",

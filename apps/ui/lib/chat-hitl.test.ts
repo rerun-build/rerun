@@ -546,6 +546,19 @@ describe('findPendingHitl', () => {
         expect(findPendingHitl([assistant(question), { role: 'user', parts: [{ type: 'text', text: 'Q4' }] }])).toBeNull()
     })
 
+    // RER-1133: the engine refused the screen of a computer whose display was off, and the card showed anyway.
+    it('skips a computer access the engine refused, which never reached the user', () => {
+        const access = { type: 'tool-request_computer_access', toolCallId: 'call-3', input: { computer: '#studio-pc', reason: 'Archive threads', screen: { app: 'Rerun', window: 'Rerun' } } }
+        expect(findPendingHitl([assistant({ ...access, state: 'output-available', output: { status: 'delivered' } })])).toMatchObject({ kind: 'computer', toolCallId: 'call-3' })
+        expect(findPendingHitl([assistant({ type: 'text', text: 'The display of #studio-pc is off.' }, { ...access, state: 'output-error', errorText: 'Not asked: the display of #studio-pc is off' })])).toBeNull()
+    })
+
+    it('skips apps suggested for a coworker the engine does not know, whose card never showed', () => {
+        const apps = { type: 'tool-suggest_service', toolCallId: 'call-4', input: { services: [{ slug: 'notion' }], agentId: 'wppsnn7tyoexjqj83uxok' } }
+        expect(findPendingHitl([assistant({ ...apps, state: 'output-available', output: { status: 'delivered' } })])).toMatchObject({ kind: 'service', toolCallId: 'call-4' })
+        expect(findPendingHitl([assistant({ ...apps, state: 'output-error', errorText: 'is not a coworker id' }, { type: 'text', text: 'Let me find the coworker first.' })])).toBeNull()
+    })
+
     it('skips a sign-in the coworker was refused, whose card could not sign in', () => {
         const signIn = { type: 'tool-request_mcp_sign_in', toolCallId: 'call-2', input: { name: 'docs' } }
         expect(findPendingHitl([assistant({ ...signIn, state: 'output-available', output: { status: 'delivered' } })])).toMatchObject({ kind: 'mcp', toolCallId: 'call-2' })

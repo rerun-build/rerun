@@ -761,7 +761,7 @@
             "needsYes": "#{computer} ekranı istendi",
             "outsideWindow": "{app} dışına tıklama reddedildi",
             "locked": "#{computer} kilitli",
-            "asleep": "#{computer} uykuda",
+            "asleep": "#{computer} ekranı kapalı",
             "paused": "#{computer} duraklatıldı",
             "offline": "#{computer} çevrimdışı",
             "screenRecordingOff": "#{computer} üzerinde Ekran Kaydı kapalı",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Yalnızca seçilen pencere: {title}",
             "locked": "Kilidini açın, sonra yeniden isteyin",
-            "asleep": "Uyandırın, sonra yeniden isteyin",
+            "asleep": "Başındaki biri fareyi oynatsın, sonra yeniden isteyin",
             "paused": "Biri bilgisayarın kendisinden duraklattı",
             "offline": "{brand} uygulaması üzerinde çalışmıyor",
             "screenRecordingOff": "Hesabınızda, Masaüstü uygulaması sekmesinde açın",

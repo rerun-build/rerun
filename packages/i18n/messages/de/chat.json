@@ -761,7 +761,7 @@
             "needsYes": "Bildschirm von #{computer} angefragt",
             "outsideWindow": "Klick außerhalb von {app} abgelehnt",
             "locked": "#{computer} ist gesperrt",
-            "asleep": "#{computer} ist im Ruhezustand",
+            "asleep": "Der Bildschirm von #{computer} ist aus",
             "paused": "#{computer} ist pausiert",
             "offline": "#{computer} ist offline",
             "screenRecordingOff": "Bildschirmaufnahme ist auf #{computer} aus",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Nur das gewählte Fenster: {title}",
             "locked": "Entsperr ihn und frag dann erneut",
-            "asleep": "Weck ihn auf und frag dann erneut",
+            "asleep": "Jemand am Gerät bewegt die Maus, dann frag erneut",
             "paused": "Jemand hat ihn am Computer pausiert",
             "offline": "Die {brand}-App läuft dort nicht",
             "screenRecordingOff": "Schalte sie in deinem Konto ein, Tab Desktop-App",

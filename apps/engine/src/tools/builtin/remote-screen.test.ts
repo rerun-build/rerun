@@ -109,6 +109,19 @@ describe('request_computer_access for the screen', () => {
         await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome' } })).rejects.toThrow(/#studio-pc is locked/)
     })
 
+    // RER-1133: "asleep" read as the computer asleep, by someone who saw it online.
+    it('says the display is off, not the computer asleep, on the card and on a look', async () => {
+        const asleep = () => {
+            throw new FakeRemoteError('asleep', 'The screen is asleep.')
+        }
+        await connect({ handlers: screenHandlers({ 'screen.windows': asleep, 'screen.begin': asleep }) })
+        await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Chrome' } })).rejects.toThrow(/display of #studio-pc is off: the computer is on/)
+        grant()
+        const refused = (await run(newCtx(), 'remote_screen', { computer: '#studio-pc', action: 'look' })) as { status: string; reason: string; message: string }
+        expect(refused).toMatchObject({ status: 'refused', reason: 'asleep' })
+        expect(refused.message).toMatch(/display of #studio-pc is off: the computer is on/)
+    })
+
     it('shows no card for a Windows window run as administrator', async () => {
         await connect({ facts: { os: 'win' }, handlers: screenHandlers({ 'screen.windows': () => ({ windows: [{ ...NOTES, app: 'Task Manager', title: 'Task Manager', elevated: true }, CHROME] }) }) })
         await expect(run(newCtx(), 'request_computer_access', { computer: '#studio-pc', reason: 'x', screen: { app: 'Task Manager' } })).rejects.toThrow(/Task Manager window on #studio-pc runs as administrator/)

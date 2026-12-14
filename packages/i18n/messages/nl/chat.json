@@ -761,7 +761,7 @@
             "needsYes": "Het scherm van #{computer} gevraagd",
             "outsideWindow": "Klik buiten {app} geweigerd",
             "locked": "#{computer} is vergrendeld",
-            "asleep": "#{computer} slaapt",
+            "asleep": "Het scherm van #{computer} is uit",
             "paused": "#{computer} is gepauzeerd",
             "offline": "#{computer} is offline",
             "screenRecordingOff": "Schermopname staat uit op #{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Alleen het gekozen venster: {title}",
             "locked": "Ontgrendel hem en vraag het opnieuw",
-            "asleep": "Maak hem wakker en vraag het opnieuw",
+            "asleep": "Iemand bij de computer beweegt de muis, vraag het dan opnieuw",
             "paused": "Iemand heeft hem gepauzeerd vanaf de computer",
             "offline": "De {brand}-app draait er niet op",
             "screenRecordingOff": "Zet het aan in je account, tabblad Desktop-app",

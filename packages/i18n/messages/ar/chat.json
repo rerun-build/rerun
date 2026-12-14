@@ -761,7 +761,7 @@
             "needsYes": "طلب شاشة #{computer}",
             "outsideWindow": "تم رفض النقر خارج {app}",
             "locked": "#{computer} مقفل",
-            "asleep": "#{computer} في وضع السكون",
+            "asleep": "شاشة #{computer} مطفأة",
             "paused": "#{computer} متوقف مؤقتًا",
             "offline": "#{computer} غير متصل",
             "screenRecordingOff": "تسجيل الشاشة متوقف على #{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "النافذة المختارة فقط: {title}",
             "locked": "افتح القفل ثم اطلب مجددًا",
-            "asleep": "أيقظه ثم اطلب مجددًا",
+            "asleep": "ليحرّك شخص أمامه الفأرة، ثم اطلب مجددًا",
             "paused": "أوقفه أحدهم مؤقتًا من الكمبيوتر نفسه",
             "offline": "تطبيق {brand} لا يعمل عليه",
             "screenRecordingOff": "فعّلها من حسابك، في تبويب تطبيق سطح المكتب",

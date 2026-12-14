@@ -761,7 +761,7 @@
             "needsYes": "A demandé l'écran de #{computer}",
             "outsideWindow": "Clic hors de {app} refusé",
             "locked": "#{computer} est verrouillé",
-            "asleep": "#{computer} est en veille",
+            "asleep": "L'écran de #{computer} est éteint",
             "paused": "#{computer} est en pause",
             "offline": "#{computer} est hors ligne",
             "screenRecordingOff": "L'enregistrement de l'écran est désactivé sur #{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Seulement la fenêtre choisie : {title}",
             "locked": "Déverrouillez-le, puis redemandez",
-            "asleep": "Réveillez-le, puis redemandez",
+            "asleep": "Quelqu'un devant bouge la souris, puis redemandez",
             "paused": "Quelqu'un l'a mis en pause depuis l'ordinateur",
             "offline": "L'app {brand} n'y est pas lancée",
             "screenRecordingOff": "Activez-la dans votre compte, onglet App de bureau",

@@ -761,7 +761,7 @@
             "needsYes": "A cerut ecranul de pe #{computer}",
             "outsideWindow": "Clic în afara {app} refuzat",
             "locked": "#{computer} este blocat",
-            "asleep": "#{computer} este în repaus",
+            "asleep": "Ecranul #{computer} este stins",
             "paused": "#{computer} este în pauză",
             "offline": "#{computer} este offline",
             "screenRecordingOff": "Înregistrarea ecranului este oprită pe #{computer}",
@@ -773,7 +773,7 @@
         "why": {
             "outsideWindow": "Doar fereastra aleasă: {title}",
             "locked": "Deblocați-l, apoi cereți din nou",
-            "asleep": "Treziți-l, apoi cereți din nou",
+            "asleep": "Cineva de lângă el mișcă mouse-ul, apoi cereți din nou",
             "paused": "Cineva l-a pus în pauză de pe computer",
             "offline": "Aplicația {brand} nu rulează pe el",
             "screenRecordingOff": "Activați-o din cont, fila Aplicația desktop",
