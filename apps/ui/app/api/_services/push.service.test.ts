@@ -128,6 +128,62 @@ describe('pushNotification', () => {
         expect(expo).not.toHaveBeenCalled()
     })
 
+    // RER-1112: the Live Activity reads the crew again only when a push wakes the app. A run that ended past
+    // the cap left the coworker on the lock screen as waiting on you.
+    describe('a notification that changes the crew', () => {
+        const refresh = { workspaceId: 1, agentId: null, conversationId: null, kind: 'refresh' }
+
+        beforeEach(() => {
+            devices = [
+                { token: 'ExponentPushToken[ios]', platform: 'ios' },
+                { token: 'ExponentPushToken[android]', platform: 'android' },
+                { token: 'https://web.push.apple.com/x', platform: 'web', web_push_p256dh: 'p', web_push_auth: 'a' },
+            ]
+            expo.mockResolvedValue(new Response(JSON.stringify({ data: [{ status: 'ok' }, { status: 'ok' }] })))
+        })
+
+        it('wakes the phones the cap keeps quiet, without a word, a sound or a count', async () => {
+            counts.source = 3
+            await pushNotification(supabase, context({ refreshesCrew: true, notification: { kind: 'done', message: 'Here is the list.', event: 'agent.message.completed' } }))
+            expect(expo).toHaveBeenCalledTimes(1)
+            expect(JSON.parse(expo.mock.calls[0][1].body)).toEqual([
+                { to: 'ExponentPushToken[ios]', contentAvailable: true, priority: 'normal', data: refresh },
+                { to: 'ExponentPushToken[android]', priority: 'high', data: refresh },
+            ])
+            expect(sendNotification).not.toHaveBeenCalled()
+            expect(inserted).toEqual([])
+        })
+
+        it('wakes the phones of a member whose scope says nothing, and of one the notification does not name', async () => {
+            await pushNotification(supabase, context({ refreshesCrew: true, recipients: {}, members: [{ id: 'user-1', prefs: { version: 2, scope: 'nothing' } }, { id: 'user-2', prefs: null }] }))
+            expect(expo).toHaveBeenCalledTimes(1)
+            expect(JSON.parse(expo.mock.calls[0][1].body).map((message: { data: unknown }) => message.data)).toEqual([refresh, refresh])
+        })
+
+        // An Android phone shows a push that has a title without running the app: it rang, and is still woken.
+        it('wakes again an Android phone the push rang, not an iPhone it rang nor one turned off for the workspace', async () => {
+            devices = [
+                { token: 'ExponentPushToken[ios]', platform: 'ios' },
+                { token: 'ExponentPushToken[android]', platform: 'android' },
+                { token: 'ExponentPushToken[elsewhere]', platform: 'ios', workspace_ids: [2] },
+            ]
+            await pushNotification(supabase, context({ refreshesCrew: true }))
+            expect(expo).toHaveBeenCalledTimes(2)
+            const [rung, woken] = expo.mock.calls.map(call => JSON.parse(call[1].body))
+            expect(rung.map((message: { to: string; body: string }) => [message.to, message.body])).toEqual([
+                ['ExponentPushToken[ios]', 'Which list first?'],
+                ['ExponentPushToken[android]', 'Which list first?'],
+            ])
+            expect(woken).toEqual([{ to: 'ExponentPushToken[android]', priority: 'high', data: refresh }])
+        })
+
+        it('wakes the phones in requests of 100 at most, the most Expo takes', async () => {
+            devices = Array.from({ length: 101 }, (_, index) => ({ token: `ExponentPushToken[${index}]`, platform: 'android' }))
+            await pushNotification(supabase, context({ refreshesCrew: true, recipients: {} }))
+            expect(expo.mock.calls.map(call => JSON.parse(call[1].body).length)).toEqual([100, 1])
+        })
+    })
+
     it('revokes a token Expo says is gone, and does not count a batch nobody received', async () => {
         expo.mockResolvedValue(new Response(JSON.stringify({ data: [{ status: 'error', details: { error: 'DeviceNotRegistered' } }] })))
         await pushNotification(supabase, context())

@@ -29,10 +29,12 @@ const WEB_PUSH_TTL_SECONDS = 24 * 60 * 60
 // The engine's webhook waits for the push: a push service that does not answer must not hold it.
 const WEB_PUSH_TIMEOUT_MS = 10_000
 const DEVICE_COLUMNS = ['token', 'platform', 'web_push_p256dh', 'web_push_auth', 'workspace_ids'] as const
+// Expo refuses a whole request of more messages than this.
+const EXPO_BATCH_MAX = 100
 
 // Expo holds the APNs and FCM credentials, so the hub sends a plain POST rather than keeping an HTTP/2
 // connection open to Apple, which a route handler is in no position to do.
-type ExpoMessage = { to: string; title: string; subtitle?: string; body?: string; sound?: 'default'; channelId?: AndroidPushChannel; priority?: 'high'; categoryId?: PushCategory; _contentAvailable?: true; mutableContent?: true; data: PushData }
+type ExpoMessage = { to: string; title?: string; subtitle?: string; body?: string; sound?: 'default'; channelId?: AndroidPushChannel; priority?: 'high' | 'normal'; categoryId?: PushCategory; _contentAvailable?: true; contentAvailable?: true; mutableContent?: true; data: PushData }
 
 // On Android the channel, not the message, decides whether a push rings, and a normal-priority FCM
 // message waits for a sleeping phone to wake on its own: a question would sit unseen for minutes.
@@ -56,6 +58,9 @@ export type PushContext = {
     // The row of `notifications` each recipient's tab rings for: the browser push takes the same tag,
     // so a hidden tab and the service worker showing it both leave one notification on screen.
     notificationIds?: Record<string, string>
+    // The notification moves a conversation to another status, which the crew a phone shows outside the
+    // app follows: every member it does not ring still gets their phones woken (`refreshPhones`).
+    refreshesCrew?: boolean
 }
 
 type Device = { token: string; platform: string; web_push_p256dh: string | null; web_push_auth: string | null; workspace_ids: number[] | null }
@@ -77,14 +82,39 @@ export async function pushNotification(supabase: SupabaseClient<Database>, conte
         const userIds = Object.entries(context.recipients)
             .filter(([userId, reason]) => wantsPush(prefsOf.get(userId), reason, context.notification.kind, context.agentId))
             .map(([userId]) => userId)
-        if (!userIds.length) return
-        const now = new Date()
-        const portrait = await portraitOf(supabase, context.agentId, context.agentName, await workspaceBrand(context.workspaceId))
-        // Not waited for: the push leaves at once, and the phone asking for the picture joins the capture.
-        if (portrait) void warmImage(portrait, PORTRAIT_WARM_MS)
-        await Promise.allSettled(userIds.map(userId => pushToUser(supabase, userId, now, context, portrait)))
+        const wokenIphones = new Set<string>()
+        if (userIds.length) {
+            const now = new Date()
+            const portrait = await portraitOf(supabase, context.agentId, context.agentName, await workspaceBrand(context.workspaceId))
+            // Not waited for: the push leaves at once, and the phone asking for the picture joins the capture.
+            if (portrait) void warmImage(portrait, PORTRAIT_WARM_MS)
+            const outcomes = await Promise.allSettled(userIds.map(userId => pushToUser(supabase, userId, now, context, portrait)))
+            for (const outcome of outcomes) if (outcome.status === 'fulfilled') outcome.value.forEach(token => wokenIphones.add(token))
+        }
+        if (context.refreshesCrew) await refreshPhones(supabase, context.workspaceId, context.members.map(member => member.id), wokenIphones)
     } catch (err) {
         console.error('[push] failed to dispatch', err)
+    }
+}
+
+// The Live Activity, the Live Update and the widgets read the crew again only when the app is open or a push
+// wakes it (RER-1112). Every phone the change did not already wake gets a push with nothing to show, which
+// counts against no cap: past the cap, kept quiet by the person's settings, left by a routine that ended in
+// silence, or an Android one that rang, since Android shows a push that has a title without running the app.
+// iOS only takes a background push at the normal priority; Android needs the high one to wake a sleeping phone.
+async function refreshPhones(supabase: SupabaseClient<Database>, workspaceId: number, userIds: string[], wokenIphones: ReadonlySet<string>): Promise<void> {
+    if (!userIds.length) return
+    try {
+        const { data: active, error } = await selectMany(supabase, 'device_tokens', DEVICE_COLUMNS, { user_id: userIds, revoked_at: { isNull: true } })
+        if (error) throw error
+        const phones = (active ?? []).filter(device => device.platform !== WEB_PUSH_PLATFORM && ringsFor(device, workspaceId) && !wokenIphones.has(device.token))
+        if (!phones.length) return
+        const data: PushData = { workspaceId, agentId: null, conversationId: null, kind: 'refresh' }
+        const messages = phones.map((device): ExpoMessage => (device.platform === 'android' ? { to: device.token, priority: 'high', data } : { to: device.token, contentAvailable: true, priority: 'normal', data }))
+        const batches = Array.from({ length: Math.ceil(messages.length / EXPO_BATCH_MAX) }, (_, index) => messages.slice(index * EXPO_BATCH_MAX, (index + 1) * EXPO_BATCH_MAX))
+        await Promise.all(batches.map(batch => sendToExpo(supabase, batch)))
+    } catch (err) {
+        console.error('[push] failed to wake the phones', err)
     }
 }
 
@@ -102,17 +132,18 @@ async function portraitOf(supabase: SupabaseClient<Database>, agentId: string | 
     return whiteLabel ? whiteLabelPortraitUrl({ imageUrl: look?.image?.url ?? null, name, color: brand.color }, brandAppUrl(brand)) : coworkerPortraitUrl(agentId, look)
 }
 
-async function pushToUser(supabase: SupabaseClient<Database>, userId: string, now: Date, context: PushContext, portrait: string | null): Promise<void> {
+// The iPhones the push rang, which it woke too (`_contentAvailable`): every other phone is left to `refreshPhones`.
+async function pushToUser(supabase: SupabaseClient<Database>, userId: string, now: Date, context: PushContext, portrait: string | null): Promise<string[]> {
     const since = pushWindowStart(now).toISOString()
     const [sourceCount, userCount] = await Promise.all([
         selectCount(supabase, 'notification_push_dispatches', { user_id: userId, source_key: context.sourceKey, created_at: { gte: since } }),
         selectCount(supabase, 'notification_push_dispatches', { user_id: userId, created_at: { gte: since } }),
     ])
-    if (!pushAllowed({ sourceCount: sourceCount.data ?? 0, userCount: userCount.data ?? 0 })) return
+    if (!pushAllowed({ sourceCount: sourceCount.data ?? 0, userCount: userCount.data ?? 0 })) return []
 
     const { data: active } = await selectMany(supabase, 'device_tokens', DEVICE_COLUMNS, { user_id: userId, revoked_at: { isNull: true } })
     const devices = active?.filter(device => ringsFor(device, context.workspaceId))
-    if (!devices?.length) return
+    if (!devices?.length) return []
 
     const { notification } = context
     const [locale, brand] = await Promise.all([recipientLocale(supabase, userId, context.workspaceId), workspaceBrand(context.workspaceId)])
@@ -145,10 +176,11 @@ async function pushToUser(supabase: SupabaseClient<Database>, userId: string, no
         phones.length ? sendToExpo(supabase, phones.map(device => ({ ...(device.platform === 'android' ? androidMessage : iosMessage), to: device.token }))) : false,
         browsers.length ? sendToWebPush(supabase, browsers, webPayload) : false,
     ])
-    if (!sentToPhones && !sentToBrowsers) return
+    if (!sentToPhones && !sentToBrowsers) return []
 
     const { error } = await supabase.from('notification_push_dispatches').insert<DispatchInsert>({ user_id: userId, source_key: context.sourceKey })
     if (error) console.error('[push] failed to record the dispatch', error)
+    return sentToPhones ? phones.filter(device => device.platform !== 'android').map(device => device.token) : []
 }
 
 // A token Expo reports as dead is revoked rather than retried: the app was uninstalled, and keeping

@@ -88,6 +88,7 @@ export async function recordNotification(token: string, payload: NotificationPay
     // does a run paused on its plan: the chat says when it carries on, and nothing failed.
     if (isCancelled(notification) || limitResumesAt(notification)) {
         await applySessionStatus(supabase, agent ?? null, notification)
+        if (agent) await refreshCrewOnPhones(supabase, engine.workspaceId, { ...agent, address: agentAddress(agent) }, notification)
         return { ok: true }
     }
     if (isQuietCompletion(notification)) {
@@ -146,10 +147,10 @@ export async function recordNotification(token: string, payload: NotificationPay
     // A conversation started in Slack answers there too, from the coworker's own app.
     const conversationId = audience.conversationId
     if (agent && conversationId) after(() => relayToSlack(supabase, { workspaceId: engine.workspaceId, agent: { id: agent.id, engine_agent_id: payload.agentId }, conversationId, notification }).catch(err => console.error('[apps:slack] the answer did not reach Slack', err)))
-    if (!isSilentRoutineEnd(notification)) {
-        const sourceKey = incidentKeyFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId })
-        await pushNotification(supabase, { workspaceId: engine.workspaceId, agentId: address, agentName: agent?.name ?? 'your coworker', conversationId: audience.conversationId, sourceKey, notification, recipients, members: audience.members, notificationIds: Object.fromEntries(Object.keys(recipients).map(userId => [userId, stored.id])) })
-    }
+    // A routine that ended in silence rings nobody, but the phones still follow the status it left.
+    const ringing = isSilentRoutineEnd(notification) ? {} : recipients
+    const sourceKey = incidentKeyFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId })
+    await pushNotification(supabase, { workspaceId: engine.workspaceId, agentId: address, agentName: agent?.name ?? 'your coworker', conversationId: audience.conversationId, sourceKey, notification, recipients: ringing, members: audience.members, notificationIds: Object.fromEntries(Object.keys(ringing).map(userId => [userId, stored.id])), refreshesCrew: completionStatus(notification) !== null })
 
     return { ok: true }
 }
@@ -317,7 +318,10 @@ type Audience = { event: RoutedEvent; source: SessionSource | null; members: Rou
 // and the source that tells a cron from a chat. Every id is checked against the workspace members
 // who reach the coworker's Box, so an engine can never route a notification to someone outside it,
 // nor to a member the Box is closed to.
-async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number, agent: { id: string; space_id: string | null; kind: AgentKind; address: string } | null, notification: StoredNotification): Promise<Audience> {
+type AudienceAgent = { id: string; space_id: string | null; kind: AgentKind }
+
+// The conversation a notification is about and the members who reach it.
+async function reachOf(supabase: ServiceRoleClient, workspaceId: number, agent: AudienceAgent | null, notification: StoredNotification) {
     const agentId = agent?.id ?? null
     const [{ data: session }, { data: memberships }] = await Promise.all([
         agentId && notification.sessionId ? selectMaybeSingle(supabase, 'sessions', ['id', 'source', 'owner_user_id'] as const, { agent_id: agentId, engine_session_id: notification.sessionId }) : Promise.resolve({ data: null }),
@@ -329,7 +333,20 @@ async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number,
         agent && agentKindPolicy(agent.kind).conversations === 'per-member'
             ? (memberships ?? []).filter(m => m.user_id === session?.owner_user_id)
             : await membersReachingBox(supabase, workspaceId, agent?.space_id ?? null, memberships ?? [])
-    const memberIds = new Set(reaching.map(m => m.user_id))
+    return { session, memberIds: new Set(reaching.map(m => m.user_id)) }
+}
+
+// A run stopped or paused on its plan is no news, but its conversation left `working`: the phones of the
+// members it reaches read their crew again, without anything to show.
+async function refreshCrewOnPhones(supabase: ServiceRoleClient, workspaceId: number, agent: AudienceAgent & { name: string; address: string }, notification: StoredNotification): Promise<void> {
+    const { session, memberIds } = await reachOf(supabase, workspaceId, agent, notification)
+    const members: RoutedMember[] = [...memberIds].map(id => ({ id, prefs: null }))
+    const sourceKey = incidentKeyFor({ event: notification.event, kind: notification.kind, agentId: notification.agentId, source: notification.source, metadata: notification.metadata, sessionId: notification.sessionId })
+    await pushNotification(supabase, { workspaceId, agentId: agent.address, agentName: agent.name, conversationId: session?.id ?? null, sourceKey, notification, recipients: {}, members, refreshesCrew: true })
+}
+
+async function resolveAudience(supabase: ServiceRoleClient, workspaceId: number, agent: (AudienceAgent & { address: string }) | null, notification: StoredNotification): Promise<Audience> {
+    const { session, memberIds } = await reachOf(supabase, workspaceId, agent, notification)
     const [{ data: participants }, members] = await Promise.all([
         session ? selectMany(supabase, 'session_participants', ['user_id'] as const, { session_id: session.id }, { column: 'last_message_at', ascending: false }) : Promise.resolve({ data: [] }),
         // Unread settings reach nobody: the account's in their place would send what a workspace turned
