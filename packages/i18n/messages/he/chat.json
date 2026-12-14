@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "ניתוב חכם",
         "otherwise": "כל דבר אחר",
+        "modelOn": "{model} דרך {connection}",
         "why": "למה",
         "whyTitle": "למה {route}",
         "boundary": {

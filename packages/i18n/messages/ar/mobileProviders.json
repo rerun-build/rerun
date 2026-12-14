@@ -115,6 +115,8 @@
         "workspaceDefault": "افتراضي مساحة العمل",
         "smartRouting": "التوجيه الذكي",
         "smartRoutingLead": "يرسل كل محادثة إلى النموذج المناسب",
+        "smartRoutingFallback": "يعود إلى {model} عبر {connection}",
+        "smartRoutingFallbackModel": "يعود إلى {model}",
         "smartRoutingNoRoute": "أضف مسارًا في مزوّدي الذكاء الاصطناعي على الويب أولًا",
         "addProvider": "إضافة مزوّد",
         "reasoning": "الاستدلال",

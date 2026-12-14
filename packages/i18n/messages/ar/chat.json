@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "التوجيه الذكي",
         "otherwise": "أي شيء آخر",
+        "modelOn": "{model} عبر {connection}",
         "why": "لماذا",
         "whyTitle": "لماذا {route}",
         "boundary": {

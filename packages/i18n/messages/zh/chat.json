@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "智能路由",
         "otherwise": "其他情况",
+        "modelOn": "{connection} 上的 {model}",
         "why": "原因",
         "whyTitle": "为什么是 {route}",
         "boundary": {

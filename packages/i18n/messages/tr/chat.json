@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "Akıllı yönlendirme",
         "otherwise": "Diğer her şey",
+        "modelOn": "{connection} üzerinde {model}",
         "why": "Neden",
         "whyTitle": "Neden {route}",
         "boundary": {

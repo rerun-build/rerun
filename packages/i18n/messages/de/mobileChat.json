@@ -238,6 +238,7 @@
         "reportOf": "Was #{computer} gemeldet hat",
         "smartRouting": "Intelligentes Routing",
         "routeOtherwise": "Alles andere",
+        "routeModelOn": "{model} über {connection}",
         "routeWhy": "Warum",
         "routeWhyTitle": "Warum {route}",
         "routeBoundary": {

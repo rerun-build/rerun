@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "Розумна маршрутизація",
         "otherwise": "Усе інше",
+        "modelOn": "{model} через {connection}",
         "why": "Чому",
         "whyTitle": "Чому {route}",
         "boundary": {

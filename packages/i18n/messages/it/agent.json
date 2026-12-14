@@ -634,6 +634,8 @@
         "workspaceDefault": "Predefinito del workspace",
         "smartRouting": "Smart routing",
         "smartRoutingLead": "Manda ogni chat al modello giusto",
+        "smartRoutingFallback": "Ripiega su {model} tramite {connection}",
+        "smartRoutingFallbackModel": "Ripiega su {model}",
         "smartRoutingNoRoute": "Aggiungi prima una route in Provider AI",
         "pinned": "Fissati",
         "pin": "Fissa {model}",

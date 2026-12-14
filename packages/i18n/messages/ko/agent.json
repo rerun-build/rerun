@@ -634,6 +634,8 @@
         "workspaceDefault": "워크스페이스 기본값",
         "smartRouting": "스마트 라우팅",
         "smartRoutingLead": "대화마다 알맞은 모델로 보내요",
+        "smartRoutingFallback": "{connection}의 {model}(으)로 대체",
+        "smartRoutingFallbackModel": "{model}(으)로 대체",
         "smartRoutingNoRoute": "먼저 AI 제공업체에서 라우트를 추가하세요",
         "pinned": "고정됨",
         "pin": "{model} 고정",

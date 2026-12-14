@@ -238,6 +238,7 @@
         "reportOf": "#{computer}からの報告",
         "smartRouting": "スマートルーティング",
         "routeOtherwise": "その他すべて",
+        "routeModelOn": "{connection} の {model}",
         "routeWhy": "理由",
         "routeWhyTitle": "{route}が選ばれた理由",
         "routeBoundary": {

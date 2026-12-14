@@ -238,6 +238,7 @@
         "reportOf": "What #{computer} reported",
         "smartRouting": "Smart routing",
         "routeOtherwise": "Anything else",
+        "routeModelOn": "{model} on {connection}",
         "routeWhy": "Why",
         "routeWhyTitle": "Why {route}",
         "routeBoundary": {
@@ -408,6 +409,7 @@
         "title": "Threads"
     },
     "_context": {
+        "origins.routeModelOn": "The model a chat runs on, then the name of the AI connection it runs through, as the user named it in AI providers (e.g. \"GPT-6 Astra on OpenAI\"). Keep {connection} as it is.",
         "messageActions.editHint": "Above the message box while the user edits a message they sent: sending it removes every message after it and the coworker answers again.",
         "messageActions.deleteUserDescription": "{name} is the coworker's name. The message deleted is one the user wrote.",
         "messageActions.deleteReplyDescription": "{name} is the coworker's name. The message deleted is one of the coworker's replies.",

@@ -115,6 +115,8 @@
         "workspaceDefault": "Workspace default",
         "smartRouting": "Smart routing",
         "smartRoutingLead": "Sends each chat to the right model",
+        "smartRoutingFallback": "Falls back to {model} on {connection}",
+        "smartRoutingFallbackModel": "Falls back to {model}",
         "smartRoutingNoRoute": "Add a route in AI providers on the web first",
         "addProvider": "Add a provider",
         "reasoning": "Reasoning",
@@ -187,6 +189,8 @@
         "startFailed": "Could not start the sign-in"
     },
     "_context": {
+        "modelSheet.smartRoutingFallbackModel": "Same line as modelSheet.smartRoutingFallback, for the product's own models: {model} already carries the product name (e.g. \"Falls back to Rerun Smart\"), so no connection is named. No final period.",
+        "modelSheet.smartRoutingFallback": "Under \"Smart routing\" in the model picker, once it is on: the model and the AI connection (as the user named it in AI providers) a chat runs on when no route fits it, e.g. \"Falls back to GPT-6 Astra on OpenAI\". No final period.",
         "list.via": "Under the default model: the connection it runs through, for example \"Via Rerun\".",
         "list.creditsUsedUpPickModel": "{backOn} comes from the server in English, for example \"on Mar 1\".",
         "chatgpt.adminMessage": "A message the user copies and sends to their ChatGPT admin. Keep the quoted setting name in English: it is ChatGPT's label.",

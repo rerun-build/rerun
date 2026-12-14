@@ -238,6 +238,7 @@
         "reportOf": "Що повідомив #{computer}",
         "smartRouting": "Розумна маршрутизація",
         "routeOtherwise": "Усе інше",
+        "routeModelOn": "{model} через {connection}",
         "routeWhy": "Чому",
         "routeWhyTitle": "Чому {route}",
         "routeBoundary": {

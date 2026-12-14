@@ -238,6 +238,7 @@
         "reportOf": "Ce a raportat #{computer}",
         "smartRouting": "Rutare inteligentă",
         "routeOtherwise": "Orice altceva",
+        "routeModelOn": "{model} prin {connection}",
         "routeWhy": "De ce",
         "routeWhyTitle": "De ce {route}",
         "routeBoundary": {

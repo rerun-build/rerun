@@ -115,6 +115,8 @@
         "workspaceDefault": "Стандартна для простору",
         "smartRouting": "Розумна маршрутизація",
         "smartRoutingLead": "Надсилає кожен чат до потрібної моделі",
+        "smartRoutingFallback": "Резервна модель: {model} через {connection}",
+        "smartRoutingFallbackModel": "Резервна модель: {model}",
         "smartRoutingNoRoute": "Спершу додайте маршрут в AI-провайдерах у вебверсії",
         "addProvider": "Додати провайдера",
         "reasoning": "Міркування",

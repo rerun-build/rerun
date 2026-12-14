@@ -634,6 +634,8 @@
         "workspaceDefault": "Типова для робочого простору",
         "smartRouting": "Розумна маршрутизація",
         "smartRoutingLead": "Надсилає кожен чат до потрібної моделі",
+        "smartRoutingFallback": "Резервна модель: {model} через {connection}",
+        "smartRoutingFallbackModel": "Резервна модель: {model}",
         "smartRoutingNoRoute": "Спершу додайте маршрут в AI-провайдерах",
         "pinned": "Закріплені",
         "pin": "Закріпити {model}",

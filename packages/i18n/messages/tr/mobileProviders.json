@@ -115,6 +115,8 @@
         "workspaceDefault": "Çalışma alanı varsayılanı",
         "smartRouting": "Akıllı yönlendirme",
         "smartRoutingLead": "Her sohbeti doğru modele gönderir",
+        "smartRoutingFallback": "Yedek olarak {connection} üzerinde {model} kullanılır",
+        "smartRoutingFallbackModel": "Yedek olarak {model} kullanılır",
         "smartRoutingNoRoute": "Önce web'de Yapay zeka sağlayıcıları bölümünde bir rota ekleyin",
         "addProvider": "Sağlayıcı ekle",
         "reasoning": "Akıl yürütme",

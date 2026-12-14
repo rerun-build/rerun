@@ -3,9 +3,10 @@
 import { ThreadDividerDialog } from '@/components/chat/ThreadDividerDialog'
 import { ThreadDividerDot, ThreadDividerLine, ThreadDividerLink } from '@/components/chat/ThreadDividerLine'
 import { useBrand } from '@/components/brand/BrandProvider'
+import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { modelName } from '@/lib/engine/ai-sources'
 import { ZapIcon } from '@/lib/icons'
-import { REASONING_EFFORT_KEY, type RouteChoice } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, REASONING_EFFORT_KEY, type RouteChoice } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
 
@@ -15,8 +16,13 @@ export function RouteDivider({ choice }: { choice: RouteChoice }) {
     const t = useTranslations('chat.routeDivider')
     const tPicker = useTranslations('agent.modelSelector')
     const { name: brandName } = useBrand()
+    const { connections } = useWorkspaceConnections()
     const [whyOpen, setWhyOpen] = useState(false)
-    const model = modelName(choice.connectionId, choice.model, brandName)
+    // Two connections can serve the same model (a ChatGPT plan and an OpenAI key): the name of the
+    // connection tells which one bills the chat. Rerun's own models already carry the brand.
+    const connection = choice.connectionId === RERUN_CONNECTION_ID ? undefined : connections.find(candidate => candidate.id === choice.connectionId)?.name
+    const label = modelName(choice.connectionId, choice.model, brandName)
+    const model = connection ? t('modelOn', { model: label, connection }) : label
     const runsOn = choice.effort ? tPicker('pillWithEffort', { model, effort: tPicker(REASONING_EFFORT_KEY[choice.effort]) }) : model
     const route = choice.name ?? t('otherwise')
 

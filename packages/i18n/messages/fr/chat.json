@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "Routage intelligent",
         "otherwise": "Tout le reste",
+        "modelOn": "{model} via {connection}",
         "why": "Pourquoi",
         "whyTitle": "Pourquoi {route}",
         "boundary": {

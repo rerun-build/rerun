@@ -115,6 +115,8 @@
         "workspaceDefault": "Predefinito del workspace",
         "smartRouting": "Routing intelligente",
         "smartRoutingLead": "Invia ogni chat al modello giusto",
+        "smartRoutingFallback": "Ripiega su {model} tramite {connection}",
+        "smartRoutingFallbackModel": "Ripiega su {model}",
         "smartRoutingNoRoute": "Prima aggiungi una rotta in Provider AI sul web",
         "addProvider": "Aggiungi un provider",
         "reasoning": "Ragionamento",

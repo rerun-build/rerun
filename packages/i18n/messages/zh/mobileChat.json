@@ -238,6 +238,7 @@
         "reportOf": "#{computer} 的报告",
         "smartRouting": "智能路由",
         "routeOtherwise": "其他情况",
+        "routeModelOn": "{connection} 上的 {model}",
         "routeWhy": "原因",
         "routeWhyTitle": "为什么是 {route}",
         "routeBoundary": {

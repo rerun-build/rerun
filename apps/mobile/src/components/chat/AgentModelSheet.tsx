@@ -1,4 +1,4 @@
-import { REASONING_EFFORT_KEY, reasoningEffortsOf, sameModelChoice, withModelPin, type AgentModels, type ModelChoice, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
+import { REASONING_EFFORT_KEY, reasoningEffortsOf, RERUN_CONNECTION_ID, rerunModelLabel, sameModelChoice, withModelPin, type AgentModels, type ModelChoice, type ReasoningEffort, type SetAgentModelInput } from '@rerun/contracts'
 import { router, useFocusEffect } from 'expo-router'
 import { Fragment, useCallback, useState, type ReactNode } from 'react'
 import { ScrollView, View } from 'react-native'
@@ -135,6 +135,13 @@ function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPi
     const boxDefault = models?.boxDefault
     const defaultGroup = models?.groups.find(group => group.connectionId === boxDefault?.connectionId)
     const groups = models?.groups ?? []
+    // What a chat no route fits runs on, named with its connection: a ChatGPT plan and an OpenAI key
+    // serve the same models.
+    const fallback = routing ? models?.resolved : null
+    const fallbackGroup = fallback ? groups.find(group => group.connectionId === fallback.connectionId) : undefined
+    const fallbackLabel = fallback && fallbackGroup ? (fallbackGroup.models.find(model => model.id === fallback.model)?.label ?? fallback.model) : null
+    const rerunFallback = fallbackLabel && fallbackGroup?.connectionId === RERUN_CONNECTION_ID ? rerunModelLabel(fallbackGroup.label, fallbackLabel) : null
+    const fallbackText = rerunFallback ? t('smartRoutingFallbackModel', { model: rerunFallback }) : fallbackLabel && fallbackGroup ? t('smartRoutingFallback', { model: fallbackLabel, connection: fallbackGroup.label }) : null
     const pins = models?.pinnedToTop ?? []
     const isPinned = (group: Group, model: Model) => pins.some(pin => sameModelChoice(pin, { connectionId: group.connectionId, model: model.id }))
     // A pin whose connection or model is gone is skipped, as on the web.
@@ -200,7 +207,7 @@ function AgentModelPicker({ models, failed, pinError, lock, workspaceAdmin, onPi
                             <ModelRow
                                 id="model-smart-routing"
                                 label={t('smartRouting')}
-                                description={smartRouting.available || routing ? t('smartRoutingLead') : t('smartRoutingNoRoute')}
+                                description={fallbackText ?? (smartRouting.available || routing ? t('smartRoutingLead') : t('smartRoutingNoRoute'))}
                                 selected={routing}
                                 disabled={lock.locked || (!smartRouting.available && !routing)}
                                 leading={<Icon name="zap" size={16} color={theme.mutedForeground} />}

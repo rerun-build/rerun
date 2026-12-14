@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "스마트 라우팅",
         "otherwise": "그 밖의 경우",
+        "modelOn": "{connection}의 {model}",
         "why": "이유",
         "whyTitle": "{route} 선택 이유",
         "boundary": {

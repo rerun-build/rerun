@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "Rutare inteligentă",
         "otherwise": "Orice altceva",
+        "modelOn": "{model} prin {connection}",
         "why": "De ce",
         "whyTitle": "De ce {route}",
         "boundary": {

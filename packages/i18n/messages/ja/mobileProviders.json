@@ -115,6 +115,8 @@
         "workspaceDefault": "ワークスペースのデフォルト",
         "smartRouting": "スマートルーティング",
         "smartRoutingLead": "各チャットを最適なモデルに振り分けます",
+        "smartRoutingFallback": "フォールバック: {connection} の {model}",
+        "smartRoutingFallbackModel": "フォールバック: {model}",
         "smartRoutingNoRoute": "先にWeb版のAIプロバイダーでルートを追加してください",
         "addProvider": "プロバイダーを追加",
         "reasoning": "推論",

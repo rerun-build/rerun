@@ -2,7 +2,7 @@
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { CLAUDE_DEFAULT, modelContext, FOLLOWS_CLAUDE, view, settle, skipAnimations, renderInto, mount, unmount, openPicker, pickModel, carried, REIMPORT_TIMEOUT } from './ModelSelector.harness'
+import { CLAUDE_DEFAULT, connection, modelContext, FOLLOWS_CLAUDE, view, settle, skipAnimations, renderInto, mount, unmount, openPicker, pickModel, carried, REIMPORT_TIMEOUT } from './ModelSelector.harness'
 
 const mocks = await vi.hoisted(async () => (await import('./ModelSelector.harness')).createModelSelectorMocks())
 
@@ -239,6 +239,63 @@ describe('ModelSelector when a new chat opens its session', REIMPORT_TIMEOUT, ()
         await mount('coworker')
         expect(pill()).not.toContain('Smart routing')
         expect(pill()).toContain('Sonnet 5.5')
+    })
+
+    // RER-1101: a ChatGPT plan and an OpenAI key serve the same models, and the fallback was the key with
+    // no credit left, while every route picked the plan.
+    it('names the model and the connection Smart routing falls back to', async () => {
+        const route = { id: 'r1', name: 'Code', description: 'asks to write code', examples: [], pick: { connectionId: 'chatgpt-1', model: 'gpt-6-astra' }, effort: null, template: null }
+        mocks.getAgentContextAction.mockResolvedValue(modelContext({ connectionId: 'openai-1', model: 'gpt-6-astra', resolvedConnectionId: 'openai-1', resolvedModel: 'gpt-6-astra', smartRouting: true }))
+        mocks.listAiConnectionsAction.mockResolvedValue({
+            connections: [{ ...connection('chatgpt-1', 'codex', ['gpt-6-astra']), name: 'ChatGPT' }, { ...connection('openai-1', 'openai', ['gpt-6-astra']), name: 'OpenAI' }],
+            default: { connectionId: 'chatgpt-1', model: 'gpt-6-astra' },
+            opencodeOffered: false,
+            customOffered: false,
+            routingOffered: true,
+            routes: { enabled: true, routes: [route] },
+        })
+        await mount('foreman')
+        await openPicker()
+        const smartRow = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(item => item.textContent?.includes('Smart routing'))!
+        expect(smartRow.textContent).toContain('Falls back to GPT-6 Astra on OpenAI')
+    })
+
+    it.each([
+        ['rerun-max', 'Falls back to Rerun'],
+        ['rerun-smart', 'Falls back to Rerun Smart'],
+    ])('names a Rerun fallback (%s) without the connection, which the model already carries', async (model, line) => {
+        const route = { id: 'r1', name: 'Code', description: 'asks to write code', examples: [], pick: { connectionId: 'rerun', model: 'rerun-smart' }, effort: null, template: null }
+        mocks.getAgentContextAction.mockResolvedValue(modelContext({ connectionId: 'rerun', model, resolvedConnectionId: 'rerun', resolvedModel: model, smartRouting: true }))
+        mocks.listAiConnectionsAction.mockResolvedValue({
+            connections: [connection('rerun', 'rerun', ['rerun-max', 'rerun-smart'])],
+            default: { connectionId: 'rerun', model: 'rerun-max' },
+            opencodeOffered: false,
+            customOffered: false,
+            routingOffered: true,
+            routes: { enabled: true, routes: [route] },
+        })
+        await mount('foreman')
+        await openPicker()
+        const smartRow = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(item => item.textContent?.includes('Smart routing'))!
+        expect(smartRow.textContent).toContain(line)
+        expect(smartRow.textContent).not.toContain(' on Rerun')
+    })
+
+    it('names a Rerun fallback as the organization named it, like the rows of the picker', async () => {
+        const route = { id: 'r1', name: 'Code', description: 'asks to write code', examples: [], pick: { connectionId: 'rerun', model: 'rerun-max' }, effort: null, template: null }
+        mocks.getAgentContextAction.mockResolvedValue(modelContext({ connectionId: 'rerun', model: 'rerun-smart', resolvedConnectionId: 'rerun', resolvedModel: 'rerun-smart', smartRouting: true }))
+        mocks.listAiConnectionsAction.mockResolvedValue({
+            connections: [{ ...connection('rerun', 'rerun', ['rerun-max', 'rerun-smart']), organizationCatalog: [{ id: 'rerun-max', label: null, description: null }, { id: 'rerun-smart', label: 'Fast', description: null }] }],
+            default: { connectionId: 'rerun', model: 'rerun-max' },
+            opencodeOffered: false,
+            customOffered: false,
+            routingOffered: true,
+            routes: { enabled: true, routes: [route] },
+        })
+        await mount('foreman')
+        await openPicker()
+        const smartRow = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find(item => item.textContent?.includes('Smart routing'))!
+        expect(smartRow.textContent).toContain('Falls back to Rerun Fast')
     })
 })
 

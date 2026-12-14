@@ -238,6 +238,7 @@
         "reportOf": "Wat #{computer} meldde",
         "smartRouting": "Slimme routering",
         "routeOtherwise": "Al het andere",
+        "routeModelOn": "{model} via {connection}",
         "routeWhy": "Waarom",
         "routeWhyTitle": "Waarom {route}",
         "routeBoundary": {

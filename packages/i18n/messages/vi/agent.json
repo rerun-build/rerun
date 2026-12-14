@@ -634,6 +634,8 @@
         "workspaceDefault": "Mặc định của workspace",
         "smartRouting": "Định tuyến thông minh",
         "smartRoutingLead": "Gửi mỗi cuộc trò chuyện đến đúng model",
+        "smartRoutingFallback": "Dự phòng: {model} qua {connection}",
+        "smartRoutingFallbackModel": "Dự phòng: {model}",
         "smartRoutingNoRoute": "Hãy thêm một tuyến trong Nhà cung cấp AI trước",
         "pinned": "Đã ghim",
         "pin": "Ghim {model}",

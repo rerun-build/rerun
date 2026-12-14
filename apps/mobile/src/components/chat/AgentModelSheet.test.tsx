@@ -257,3 +257,48 @@ describe('the pinned models of the model sheet', () => {
         expect(screen.queryByTestId('model-menu-rerun-rerun-smart')).toBeNull()
     })
 })
+
+// RER-1101: a ChatGPT plan and an OpenAI key serve the same models, and the fallback was the key with no
+// credit left while every route picked the plan.
+describe('Smart routing in the model sheet', () => {
+    beforeEach(() => {
+        mocks.fetchAgentModels.mockReset()
+        mocks.access = { access: 'manage', known: true }
+    })
+
+    it('names the model and the connection it falls back to', async () => {
+        const astra = { id: 'gpt-6-astra', label: 'GPT-6 Astra' }
+        const openaiAstra = { connectionId: 'cnx-openai', model: 'gpt-6-astra' }
+        mocks.fetchAgentModels.mockResolvedValue({
+            groups: [
+                { connectionId: 'cnx-chatgpt', label: 'ChatGPT', provider: 'codex', defaultModel: 'gpt-6-astra', models: [astra] },
+                { connectionId: 'cnx-openai', label: 'OpenAI', provider: 'openai', defaultModel: 'gpt-6-astra', models: [astra] },
+            ],
+            pinned: openaiAstra,
+            resolved: openaiAstra,
+            boxDefault: { connectionId: 'cnx-chatgpt', model: 'gpt-6-astra' },
+            smartRouting: { on: true, available: true },
+        } satisfies AgentModels)
+        await render(<AgentModelSheet agentId="foreman" />)
+        await act(async () => {})
+        expect(screen.getByText('Falls back to GPT-6 Astra on OpenAI')).toBeTruthy()
+    })
+
+    it.each([
+        ['rerun-max', 'Falls back to Rerun'],
+        ['rerun-smart', 'Falls back to Rerun Smart'],
+    ])('names a Rerun fallback (%s) without the connection, which the model already carries', async (model, line) => {
+        const rerun = { connectionId: 'rerun', model }
+        mocks.fetchAgentModels.mockResolvedValue({
+            groups: [{ connectionId: 'rerun', label: 'Rerun', provider: 'rerun', defaultModel: 'rerun-max', models: [{ id: 'rerun-max', label: 'Rerun' }, { id: 'rerun-smart', label: 'Smart' }] }],
+            pinned: rerun,
+            resolved: rerun,
+            boxDefault: { connectionId: 'rerun', model: 'rerun-max' },
+            smartRouting: { on: true, available: true },
+        } satisfies AgentModels)
+        await render(<AgentModelSheet agentId="foreman" />)
+        await act(async () => {})
+        expect(screen.getByText(line)).toBeTruthy()
+        expect(screen.queryByText(/ on Rerun/)).toBeNull()
+    })
+})

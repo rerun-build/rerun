@@ -634,6 +634,8 @@
         "workspaceDefault": "Predeterminado del workspace",
         "smartRouting": "Enrutamiento inteligente",
         "smartRoutingLead": "Envía cada conversación al modelo adecuado",
+        "smartRoutingFallback": "Recurre a {model} en {connection}",
+        "smartRoutingFallbackModel": "Recurre a {model}",
         "smartRoutingNoRoute": "Primero añade una ruta en Proveedores de IA",
         "pinned": "Fijados",
         "pin": "Fijar {model}",

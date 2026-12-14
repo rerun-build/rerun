@@ -634,6 +634,8 @@
         "workspaceDefault": "Implicit al spațiului de lucru",
         "smartRouting": "Rutare inteligentă",
         "smartRoutingLead": "Trimite fiecare chat la modelul potrivit",
+        "smartRoutingFallback": "Revine la {model} prin {connection}",
+        "smartRoutingFallbackModel": "Revine la {model}",
         "smartRoutingNoRoute": "Adăugați mai întâi o rută în Furnizori AI",
         "pinned": "Fixate",
         "pin": "Fixează {model}",

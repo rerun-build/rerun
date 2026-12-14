@@ -238,6 +238,7 @@
         "reportOf": "Cosa ha riferito #{computer}",
         "smartRouting": "Smart routing",
         "routeOtherwise": "Tutto il resto",
+        "routeModelOn": "{model} tramite {connection}",
         "routeWhy": "Perché",
         "routeWhyTitle": "Perché {route}",
         "routeBoundary": {

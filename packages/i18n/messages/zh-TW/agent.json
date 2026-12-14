@@ -634,6 +634,8 @@
         "workspaceDefault": "工作區預設",
         "smartRouting": "智慧路由",
         "smartRoutingLead": "把每段對話交給合適的模型",
+        "smartRoutingFallback": "改用 {connection} 上的 {model}",
+        "smartRoutingFallbackModel": "改用 {model}",
         "smartRoutingNoRoute": "請先在 AI 供應商中新增路由",
         "pinned": "已釘選",
         "pin": "釘選 {model}",

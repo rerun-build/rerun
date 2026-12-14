@@ -238,6 +238,7 @@
         "reportOf": "#{computer}의 보고 내용",
         "smartRouting": "스마트 라우팅",
         "routeOtherwise": "그 밖의 경우",
+        "routeModelOn": "{connection}의 {model}",
         "routeWhy": "이유",
         "routeWhyTitle": "{route} 선택 이유",
         "routeBoundary": {

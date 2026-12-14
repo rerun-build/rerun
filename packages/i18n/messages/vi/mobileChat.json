@@ -238,6 +238,7 @@
         "reportOf": "Báo cáo của #{computer}",
         "smartRouting": "Định tuyến thông minh",
         "routeOtherwise": "Mọi trường hợp khác",
+        "routeModelOn": "{model} qua {connection}",
         "routeWhy": "Vì sao",
         "routeWhyTitle": "Vì sao {route}",
         "routeBoundary": {

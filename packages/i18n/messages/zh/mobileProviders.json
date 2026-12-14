@@ -115,6 +115,8 @@
         "workspaceDefault": "工作区默认",
         "smartRouting": "智能路由",
         "smartRoutingLead": "将每个对话交给合适的模型",
+        "smartRoutingFallback": "回退到 {connection} 上的 {model}",
+        "smartRoutingFallbackModel": "回退到 {model}",
         "smartRoutingNoRoute": "请先在网页版的 AI 服务商中添加路由",
         "addProvider": "添加服务商",
         "reasoning": "推理",

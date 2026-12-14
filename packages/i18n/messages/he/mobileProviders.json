@@ -115,6 +115,8 @@
         "workspaceDefault": "ברירת המחדל של סביבת העבודה",
         "smartRouting": "ניתוב חכם",
         "smartRoutingLead": "שולח כל שיחה למודל המתאים",
+        "smartRoutingFallback": "חוזר אל {model} דרך {connection}",
+        "smartRoutingFallbackModel": "חוזר אל {model}",
         "smartRoutingNoRoute": "קודם צריך להוסיף נתיב בספקי AI באתר",
         "addProvider": "להוסיף ספק",
         "reasoning": "חשיבה",

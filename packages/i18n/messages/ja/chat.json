@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "スマートルーティング",
         "otherwise": "その他すべて",
+        "modelOn": "{connection} の {model}",
         "why": "理由",
         "whyTitle": "{route}が選ばれた理由",
         "boundary": {

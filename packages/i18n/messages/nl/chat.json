@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "Slimme routering",
         "otherwise": "Al het andere",
+        "modelOn": "{model} via {connection}",
         "why": "Waarom",
         "whyTitle": "Waarom {route}",
         "boundary": {

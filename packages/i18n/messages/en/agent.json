@@ -1,6 +1,8 @@
 {
     "untitledBox": "Untitled Box",
     "_context": {
+        "modelSelector.smartRoutingFallbackModel": "Same line as modelSelector.smartRoutingFallback, for the product's own models: {model} already carries the product name (e.g. \"Falls back to Rerun Smart\"), so no connection is named. No final period.",
+        "modelSelector.smartRoutingFallback": "Under \"Smart routing\" in the model picker, once it is on: the model and the AI connection (as the user named it in AI providers) a chat runs on when no route fits it, e.g. \"Falls back to GPT-6 Astra on OpenAI\". No final period.",
         "mcpOAuthAuthorize.useBrowserPrompt": "Sent in the chat as the person's own message to a coworker (an AI agent): informal, addressed to the coworker. {app} is the app's name, {brand} the product name. MCP is a protocol name, kept as is.",
         "mcpOAuthAuthorize.askNamed": "Button that sends that message to {name}, a coworker or the Chief of Staff.",
         "shareCta.planAdd": "Button adding a coworker shared through a link. {price} is the monthly plan price like \"$49\".",
@@ -745,6 +747,8 @@
         "workspaceDefault": "Workspace default",
         "smartRouting": "Smart routing",
         "smartRoutingLead": "Sends each chat to the right model",
+        "smartRoutingFallback": "Falls back to {model} on {connection}",
+        "smartRoutingFallbackModel": "Falls back to {model}",
         "smartRoutingNoRoute": "Add a route in AI providers first",
         "pinned": "Pinned",
         "pin": "Pin {model}",

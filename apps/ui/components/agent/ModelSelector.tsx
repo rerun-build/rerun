@@ -34,7 +34,7 @@ import { cn } from '@/lib/utils'
 import { useModelPickerStore } from '@/stores/model-picker.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { track } from '@rerun/analytics/client'
-import { effortFor, REASONING_EFFORT_KEY as EFFORT_KEY, reasoningEffortsOf, RERUN_CONNECTION_ID, type ReasoningEffort } from '@rerun/contracts'
+import { effortFor, REASONING_EFFORT_KEY as EFFORT_KEY, reasoningEffortsOf, RERUN_CONNECTION_ID, rerunModelLabel, type ReasoningEffort } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
@@ -283,6 +283,13 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
     const usageDetail = !usage || !active ? null : usageOfCredit ? usageLabel : <PlanLimitDetail windows={active.planWindows} provider={active.provider} />
 
     const activeEffort = active && model ? rowEffort(active, model) : null
+    // On Smart routing the coworker's own model only runs a chat no route fits: the row names it, and the
+    // connection it bills, since a ChatGPT plan and an OpenAI key both serve the same models.
+    const fallbackGroup = smartRouting && resolvedModel ? availableGroups.find(group => group.connectionId === resolvedConnectionId) : undefined
+    // Rerun's own models already carry the brand: "on Rerun" would say it twice. The row's name is the one
+    // an organization gave its catalogue, as on the rows of the picker.
+    const fallbackModel = fallbackGroup && resolvedModel ? pickedModelLabel(availableGroups, fallbackGroup.connectionId, resolvedModel, brandName) : undefined
+    const smartFallback = !fallbackGroup || !fallbackModel ? undefined : fallbackGroup.connectionId === RERUN_CONNECTION_ID ? t('smartRoutingFallbackModel', { model: rerunModelLabel(fallbackGroup.label, fallbackModel) }) : t('smartRoutingFallback', { model: fallbackModel, connection: fallbackGroup.label })
     const pillConfirmation: PillConfirmation = { label: t('defaultFor', { name: agentName }), shown: confirming, key: confirmationKey }
     const label = !hasAvailable ? t('setUp') : routing ? t('smartRouting') : engineResolvesModel ? t('defaultLabel', { model: modelText }) : !active ? t('select') : activeEffort ? t('pillWithEffort', { model: modelText, effort: t(EFFORT_KEY[activeEffort]) }) : modelText
 
@@ -338,7 +345,7 @@ export function ModelSelector({ agentId, agentName, onReadyChange, onOwnConnecti
                             : null
                     }
                     onPickDefault={useBoxDefault}
-                    smartRow={smartRoutingOffered ? { checked: smartRouting, disabledReason: !canSetDefault ? tShared('boxManageReason') : !smartRoutingAvailable ? t('smartRoutingNoRoute') : undefined } : null}
+                    smartRow={smartRoutingOffered ? { checked: smartRouting, fallback: smartFallback, disabledReason: !canSetDefault ? tShared('boxManageReason') : !smartRoutingAvailable ? t('smartRoutingNoRoute') : undefined } : null}
                     onPickSmart={pickSmartRouting}
                     isChecked={(group, rowModel) => !smartRouting && active?.connectionId === group.connectionId && model === rowModel}
                     rowEffort={rowEffort}
@@ -360,7 +367,8 @@ type ModelPickerListProps = {
     defaultRow: ModelPickerDefaultRow | null
     onPickDefault: () => void
     // The "Smart routing" row on top, greyed with its reason while there is no route to pick from.
-    smartRow?: { checked: boolean; disabledReason?: string } | null
+    // `fallback` names the model a chat runs on when no route fits it.
+    smartRow?: { checked: boolean; fallback?: string; disabledReason?: string } | null
     onPickSmart?: () => void
     isChecked: (group: ConnectionGroup, model: string) => boolean
     // The reasoning level a row shows and keeps when it is picked.
@@ -485,7 +493,7 @@ export function ModelPickerList({ groups, defaultRow, onPickDefault, smartRow, o
                                         <ZapIcon className="size-3.5 shrink-0" />
                                         {t('smartRouting')}
                                     </span>
-                                    <MarqueeText className="text-[11px] text-muted-foreground">{t('smartRoutingLead')}</MarqueeText>
+                                    <MarqueeText className="text-[11px] text-muted-foreground">{smartRow.fallback ?? t('smartRoutingLead')}</MarqueeText>
                                 </span>
                             </CommandItem>
                         </TooltipDisabledReason>

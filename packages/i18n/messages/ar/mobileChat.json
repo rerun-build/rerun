@@ -238,6 +238,7 @@
         "reportOf": "ما أبلغ عنه #{computer}",
         "smartRouting": "التوجيه الذكي",
         "routeOtherwise": "أي شيء آخر",
+        "routeModelOn": "{model} عبر {connection}",
         "routeWhy": "لماذا",
         "routeWhyTitle": "لماذا {route}",
         "routeBoundary": {

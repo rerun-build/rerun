@@ -634,6 +634,8 @@
         "workspaceDefault": "Workspace-Standard",
         "smartRouting": "Intelligentes Routing",
         "smartRoutingLead": "Schickt jeden Chat an das passende Modell",
+        "smartRoutingFallback": "Weicht auf {model} über {connection} aus",
+        "smartRoutingFallbackModel": "Weicht auf {model} aus",
         "smartRoutingNoRoute": "Füge zuerst eine Route unter KI-Anbieter hinzu",
         "pinned": "Angeheftet",
         "pin": "{model} anheften",

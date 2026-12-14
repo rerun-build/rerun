@@ -75,6 +75,8 @@ type MessageViewProps = {
     // Where the conversation's uploads sit, a voice message's recording among them.
     fileOwner: FileOwner | null
     coworkerName: string
+    // The name of each connection, which names the one a route took.
+    connectionNames?: ReadonlyMap<string, string>
     // A call drawn elsewhere for now, like the notification pinned until read.
     hiddenCallId: string | null
     // The conversation's skill proposals, which a `skill_propose` call points at; none for the Foreman.
@@ -119,7 +121,7 @@ function MessageViewBody(props: MessageViewProps) {
     return props.onActions ? <ParagraphSelectable value={false}>{body}</ParagraphSelectable> : body
 }
 
-function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions }: MessageViewProps) {
+function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions }: MessageViewProps) {
     noteRender('MessageView')
     const stamp = timeStamp && onActions ? { ...timeStamp, onLongPress: () => onActions(message) } : timeStamp
     const t = useTranslations('mobileChat.messages')
@@ -212,7 +214,7 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
         }
         if (part.type === ROUTE_PART) {
             const choice = routeChoiceSchema.safeParse((part as { data?: unknown }).data)
-            if (choice.success) addBlock({ key: `rt${index}`, node: <RouteDivider choice={choice.data} /> }, index)
+            if (choice.success) addBlock({ key: `rt${index}`, node: <RouteDivider choice={choice.data} connectionNames={connectionNames} /> }, index)
             return
         }
         if (part.type === 'data-compaction') {

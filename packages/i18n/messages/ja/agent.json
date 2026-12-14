@@ -634,6 +634,8 @@
         "workspaceDefault": "ワークスペースのデフォルト",
         "smartRouting": "スマートルーティング",
         "smartRoutingLead": "各チャットを最適なモデルに振り分けます",
+        "smartRoutingFallback": "フォールバック: {connection} の {model}",
+        "smartRoutingFallbackModel": "フォールバック: {model}",
         "smartRoutingNoRoute": "先にAIプロバイダーでルートを追加してください",
         "pinned": "ピン留め",
         "pin": "{model} をピン留め",

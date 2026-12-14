@@ -39,6 +39,10 @@ export type ConnectionConfig = z.infer<typeof connectionConfigSchema>
 // the shared key. It has a config.json like any other but no `.env`, and cannot be deleted.
 export const RERUN_CONNECTION_ID = 'rerun'
 
+// A model of the Rerun connection carries the brand: "Rerun Smart", never "Smart on Rerun", and the
+// model already named after the brand stays as it is.
+export const rerunModelLabel = (connectionLabel: string, modelLabel: string) => (modelLabel === connectionLabel ? modelLabel : `${connectionLabel} ${modelLabel}`)
+
 // One metered window of a subscription: the rolling session, the week, a per-model weekly cap, or the
 // month (OpenCode Go).
 export const planLimitWindowSchema = z.object({

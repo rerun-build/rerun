@@ -232,6 +232,7 @@
     "routeDivider": {
         "label": "Định tuyến thông minh",
         "otherwise": "Mọi trường hợp khác",
+        "modelOn": "{model} qua {connection}",
         "why": "Vì sao",
         "whyTitle": "Vì sao {route}",
         "boundary": {
