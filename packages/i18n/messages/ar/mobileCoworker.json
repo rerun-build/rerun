@@ -76,7 +76,10 @@
         "empty": "لا توجد مهمة دورية بعد.",
         "askInChat": "اطلب من {name} في المحادثة إعداد واحدة.",
         "turnOnFailed": "تعذّر تفعيل {name}",
-        "turnOffFailed": "تعذّر إيقاف {name}"
+        "turnOffFailed": "تعذّر إيقاف {name}",
+        "runNow": "تشغيل الآن",
+        "runFailed": "تعذّر تشغيل {name}",
+        "runStarted": "بدأ تشغيل {name}"
     },
     "create": {
         "title": "زميل جديد",

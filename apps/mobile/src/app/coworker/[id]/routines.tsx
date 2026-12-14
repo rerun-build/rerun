@@ -1,10 +1,10 @@
-import type { RoutineView } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, type RoutineView } from '@rerun/contracts'
 import { router, useLocalSearchParams } from 'expo-router'
 import { useEffect, useState } from 'react'
 import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { fetchRoutines, setRoutineEnabled } from '@/api/coworker'
+import { fetchRoutines, runRoutine, setRoutineEnabled } from '@/api/coworker'
 import { useAuth } from '@/auth/AuthProvider'
 import { CoworkerRoutines, routineKey } from '@/components/coworker/CoworkerRoutines'
 import { loadCoworkerDetail, readCoworkerDetails } from '@/data/local-cache'
@@ -20,6 +20,7 @@ export default function CoworkerRoutinesScreen() {
     const [fresh, setFresh] = useState(false)
     const [failed, setFailed] = useState(false)
     const [savingKeys, setSavingKeys] = useState<string[]>([])
+    const [runningKeys, setRunningKeys] = useState<string[]>([])
     const lock = useCoworkerManageLock(agentId)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -50,5 +51,32 @@ export default function CoworkerRoutinesScreen() {
             .finally(() => setSavingKeys(keys => keys.filter(saving => saving !== key)))
     }
 
-    return <CoworkerRoutines name={name} routines={routines} failed={failed} lock={lock} savingKeys={fresh ? savingKeys : (routines?.map(routineKey) ?? [])} onToggle={toggle} onBack={() => router.back()} />
+    // The run opens in its own conversation, the way a push of the routine would open it. A run with
+    // none for the caller (a script, a thread of another member) only says it started.
+    const runNow = (routine: RoutineView) => {
+        if (!accessToken || !workspaceId) return
+        const key = routineKey(routine)
+        setRunningKeys(keys => [...keys, key])
+        runRoutine({ accessToken, workspaceId }, agentId, routine.slug)
+            .then(({ sessionId }) => {
+                if (!sessionId) return Alert.alert(t('runStarted', { name: routine.name }))
+                router.push({ pathname: '/chat/[id]', params: agentId === FOREMAN_AGENT_ID ? { id: sessionId } : { id: sessionId, to: agentId } })
+            })
+            .catch(err => Alert.alert(t('runFailed', { name: routine.name }), err instanceof Error ? err.message : tCommon('errors.tryAgainShortly')))
+            .finally(() => setRunningKeys(keys => keys.filter(running => running !== key)))
+    }
+
+    return (
+        <CoworkerRoutines
+            name={name}
+            routines={routines}
+            failed={failed}
+            lock={lock}
+            savingKeys={fresh ? savingKeys : (routines?.map(routineKey) ?? [])}
+            runningKeys={runningKeys}
+            onToggle={toggle}
+            onRunNow={runNow}
+            onBack={() => router.back()}
+        />
+    )
 }

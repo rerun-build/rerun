@@ -6,6 +6,7 @@ import { ensureSessionRow, resolveAgentTarget } from '@/app/api/_services/chat.s
 import { offersTeamRequests } from '@/lib/brand/connection'
 import { chat as engineChat, getAgent as engineGetAgent } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
+import { isSetupPending } from '@/lib/engine/setup-pending'
 import { buildInstallMessage, installSessionTitle } from '@/lib/chat/install-marker'
 import { preferredLanguage } from '@/lib/foreman/language'
 import { refusalOf, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
@@ -43,8 +44,7 @@ function handoff(raw: unknown): Handoff {
 async function messageFor(conn: EngineConnection, engineAgentId: string, written: string, agentName: string | undefined): Promise<{ message: string; title: string; ranItsOwnInstall: boolean }> {
     try {
         const detail = await engineGetAgent(conn, engineAgentId)
-        const pending = detail.config.setup.required === true && detail.config.setup.completedAt === null && detail.install.trim().length > 0
-        if (!pending) return { message: written, title: written, ranItsOwnInstall: false }
+        if (!isSetupPending(detail)) return { message: written, title: written, ranItsOwnInstall: false }
         const name = agentName ?? detail.config.displayName ?? detail.config.name
         return { message: buildInstallMessage(detail.install, name), title: installSessionTitle(name), ranItsOwnInstall: true }
     } catch {

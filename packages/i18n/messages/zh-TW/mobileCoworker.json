@@ -76,7 +76,10 @@
         "empty": "還沒有例行工作。",
         "askInChat": "在聊天中請 {name} 設定一個。",
         "turnOnFailed": "無法開啟 {name}",
-        "turnOffFailed": "無法關閉 {name}"
+        "turnOffFailed": "無法關閉 {name}",
+        "runNow": "立即執行",
+        "runFailed": "無法執行 {name}",
+        "runStarted": "{name} 已開始執行"
     },
     "create": {
         "title": "新增同事",

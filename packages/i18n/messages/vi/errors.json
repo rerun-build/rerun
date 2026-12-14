@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Lần đăng nhập này dành cho một máy chủ khác.",
     "signInExpired": "Đăng nhập đã hết hạn, vui lòng thử lại",
     "routineNotFound": "Không tìm thấy tác vụ định kỳ",
+    "routineSetupPending": "Quy trình này sẽ bắt đầu khi coworker của nó được thiết lập xong. Hãy hoàn tất thiết lập trong cuộc trò chuyện của nó trước.",
     "runNotFound": "Không tìm thấy lượt chạy",
     "taskNotFound": "Không tìm thấy tác vụ",
     "stopTaskFailed": "Không thể dừng tác vụ này",

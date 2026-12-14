@@ -76,7 +76,10 @@
         "empty": "Henüz rutin yok.",
         "askInChat": "Kurmak için sohbette {name} adlı coworker'a sorun.",
         "turnOnFailed": "Açılamadı: {name}",
-        "turnOffFailed": "Kapatılamadı: {name}"
+        "turnOffFailed": "Kapatılamadı: {name}",
+        "runNow": "Şimdi çalıştır",
+        "runFailed": "{name} çalıştırılamadı",
+        "runStarted": "{name} başlatıldı"
     },
     "create": {
         "title": "Yeni coworker",

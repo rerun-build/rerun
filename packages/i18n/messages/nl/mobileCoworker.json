@@ -76,7 +76,10 @@
         "empty": "Nog geen routine.",
         "askInChat": "Vraag {name} in de chat om er een in te stellen.",
         "turnOnFailed": "Kon {name} niet aanzetten",
-        "turnOffFailed": "Kon {name} niet uitzetten"
+        "turnOffFailed": "Kon {name} niet uitzetten",
+        "runNow": "Nu uitvoeren",
+        "runFailed": "Kan {name} niet uitvoeren",
+        "runStarted": "{name} is gestart"
     },
     "create": {
         "title": "Nieuwe coworker",

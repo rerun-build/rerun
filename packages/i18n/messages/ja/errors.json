@@ -600,6 +600,7 @@
     "signInForAnotherServer": "このサインインは別のサーバーのものでした。",
     "signInExpired": "サインインの期限が切れました。再試行してください",
     "routineNotFound": "ルーティンが見つかりません",
+    "routineSetupPending": "このルーティンは coworker のセットアップが完了すると開始します。先にチャットでセットアップを完了してください。",
     "runNotFound": "実行が見つかりません",
     "taskNotFound": "タスクが見つかりません",
     "stopTaskFailed": "このタスクを停止できませんでした",

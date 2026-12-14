@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Deze login was voor een andere server.",
     "signInExpired": "Inloggen verlopen, probeer het opnieuw",
     "routineNotFound": "Routine niet gevonden",
+    "routineSetupPending": "Deze routine start zodra de coworker is ingesteld. Rond eerst de installatie af in zijn chat.",
     "runNotFound": "Run niet gevonden",
     "taskNotFound": "Taak niet gevonden",
     "stopTaskFailed": "Kan deze taak niet stoppen",

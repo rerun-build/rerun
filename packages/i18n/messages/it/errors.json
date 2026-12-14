@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Questo accesso era per un altro server.",
     "signInExpired": "Accesso scaduto, riprova",
     "routineNotFound": "Routine non trovata",
+    "routineSetupPending": "Questa routine parte quando il suo coworker è configurato. Completa prima la configurazione nella sua chat.",
     "runNotFound": "Esecuzione non trovata",
     "taskNotFound": "Attività non trovata",
     "stopTaskFailed": "Impossibile fermare questa attività",

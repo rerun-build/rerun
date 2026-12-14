@@ -76,7 +76,10 @@
         "empty": "Aún no hay ninguna rutina.",
         "askInChat": "Pídele a {name} en el chat que configure una.",
         "turnOnFailed": "No se pudo activar {name}",
-        "turnOffFailed": "No se pudo desactivar {name}"
+        "turnOffFailed": "No se pudo desactivar {name}",
+        "runNow": "Ejecutar ahora",
+        "runFailed": "No se pudo ejecutar {name}",
+        "runStarted": "{name} se ha iniciado"
     },
     "create": {
         "title": "Nuevo coworker",

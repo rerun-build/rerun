@@ -21,3 +21,9 @@ export const routinesViewSchema = z.object({ routines: z.array(routineViewSchema
 export type RoutinesView = z.infer<typeof routinesViewSchema>
 
 export const updateRoutineSchema = z.object({ enabled: z.boolean() })
+
+// `sessionId` is the hub's conversation the run writes in, opened like any other. Null when the caller
+// has none to open: a script, a check-in of the Chief of Staff that has not spoken yet, or a thread of
+// the Chief of Staff another member reads.
+export const routineRunSchema = z.object({ runId: z.string(), sessionId: z.string().nullable() })
+export type RoutineRun = z.infer<typeof routineRunSchema>

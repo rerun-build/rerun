@@ -76,7 +76,10 @@
         "empty": "עדיין אין שגרות.",
         "askInChat": "אפשר לבקש מ-{name} בצ'אט להגדיר אחת.",
         "turnOnFailed": "לא ניתן להפעיל את {name}",
-        "turnOffFailed": "לא ניתן לכבות את {name}"
+        "turnOffFailed": "לא ניתן לכבות את {name}",
+        "runNow": "הפעל עכשיו",
+        "runFailed": "לא ניתן להפעיל את {name}",
+        "runStarted": "{name} הופעל"
     },
     "create": {
         "title": "עמית חדש",

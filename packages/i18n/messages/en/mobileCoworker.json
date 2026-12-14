@@ -76,7 +76,10 @@
         "empty": "No routine yet.",
         "askInChat": "Ask {name} in the chat to set one up.",
         "turnOnFailed": "Could not turn on {name}",
-        "turnOffFailed": "Could not turn off {name}"
+        "turnOffFailed": "Could not turn off {name}",
+        "runNow": "Run now",
+        "runFailed": "Could not run {name}",
+        "runStarted": "{name} started"
     },
     "create": {
         "title": "New coworker",

@@ -76,7 +76,10 @@
         "empty": "Рутин поки немає.",
         "askInChat": "Попросіть {name} у чаті налаштувати її.",
         "turnOnFailed": "Не вдалося ввімкнути {name}",
-        "turnOffFailed": "Не вдалося вимкнути {name}"
+        "turnOffFailed": "Не вдалося вимкнути {name}",
+        "runNow": "Запустити зараз",
+        "runFailed": "Не вдалося запустити {name}",
+        "runStarted": "{name} запущено"
     },
     "create": {
         "title": "Новий колега",

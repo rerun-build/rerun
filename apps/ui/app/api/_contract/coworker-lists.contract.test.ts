@@ -1,6 +1,6 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
-import { GENERAL, SCOUT, STRANGER, THREAD, engine, resetCoworkerContract, restoreCoworkerContract, routineRuns, state } from './coworker-contract.harness'
-import { mobileApi } from '@rerun/contracts'
+import { COS, CREATED, GENERAL, SCOUT, STRANGER, THREAD, engine, resetCoworkerContract, restoreCoworkerContract, routineRuns, schedules, scoutDetail, state } from './coworker-contract.harness'
+import { FOREMAN_AGENT_ID, mobileApi } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import { EngineRequestError } from '@/lib/engine/client'
@@ -145,6 +145,58 @@ describe('a coworker in the mobile app', () => {
             const res = await callRoute(PATCH, mobileApi.setAgentRoutineEnabled, { params: { id: SCOUT, kind: 'cron', slug: 'weekly-leads' }, body: { enabled: false } })
             expect(res.status).toBe(404)
             await expectContract(mobileApi.setAgentRoutineEnabled, res, 404)
+        })
+
+        it('runs a scheduled task now and hands back the conversation it writes in', async () => {
+            const { POST } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/run/route')
+            const res = await callRoute(POST, mobileApi.runAgentRoutine, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' } })
+            expect(await expectContract(mobileApi.runAgentRoutine, res)).toEqual({ runId: 'run_01JDWEEK', sessionId: CREATED.sessions })
+            expect(engine.runScheduleNow).toHaveBeenCalledWith(expect.anything(), 'scout', 'weekly-leads')
+            expect(state.rows.sessions).toContainEqual(expect.objectContaining({ agent_id: SCOUT, engine_session_id: 'eng-weekly-run' }))
+        })
+
+        it('runs a script and opens no conversation: it writes in none', async () => {
+            engine.runScheduleNow.mockResolvedValue({ runId: 'run_01JDSCRIPT', sessionId: '' })
+            const before = state.rows.sessions.length
+            const { POST } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/run/route')
+            const res = await callRoute(POST, mobileApi.runAgentRoutine, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' } })
+            expect(await expectContract(mobileApi.runAgentRoutine, res)).toEqual({ runId: 'run_01JDSCRIPT', sessionId: null })
+            expect(state.rows.sessions).toHaveLength(before)
+        })
+
+        it("opens a run of the Chief of Staff only when its thread is the caller's", async () => {
+            const thread = (id: string, owner: string): (typeof routineRuns)[number] => ({ id, agent_id: COS, owner_user_id: owner, engine_session_id: `eng-${id}`, title: 'Monday brief', status: 'working', source: 'schedule', kind: 'thread', origin_agent_id: null, automation_name: 'Monday brief', outcome: null, first_message: null, created_at: '2026-11-18T10:00:00.000Z', updated_at: '2026-11-18T10:00:00.000Z' })
+            state.rows.sessions.push(thread('cos-ada', 'user-ada'), thread('cos-grace', 'user-grace'))
+            const { POST } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/run/route')
+            const run = async (sessionId: string) => {
+                engine.runScheduleNow.mockResolvedValue({ runId: 'run_01JDBRIEF', sessionId })
+                return expectContract(mobileApi.runAgentRoutine, await callRoute(POST, mobileApi.runAgentRoutine, { params: { id: FOREMAN_AGENT_ID, kind: 'schedule', slug: 'monday-brief' } }))
+            }
+            expect(await run('eng-cos-ada')).toEqual({ runId: 'run_01JDBRIEF', sessionId: 'cos-ada' })
+            expect(await run('eng-cos-grace')).toEqual({ runId: 'run_01JDBRIEF', sessionId: null })
+            // A check-in opens its thread only once it speaks.
+            const before = state.rows.sessions.length
+            expect(await run('eng-checkin')).toEqual({ runId: 'run_01JDBRIEF', sessionId: null })
+            expect(state.rows.sessions).toHaveLength(before)
+            expect(engine.runScheduleNow).toHaveBeenCalledWith(expect.anything(), 'foreman', 'monday-brief')
+        })
+
+        it('runs no trigger: it fires on its webhook', async () => {
+            const { POST } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/run/route')
+            const res = await callRoute(POST, mobileApi.runAgentRoutine, { params: { id: SCOUT, kind: 'trigger', slug: 'new-lead' } })
+            expect(res.status).toBe(404)
+            await expectContract(mobileApi.runAgentRoutine, res, 404)
+            expect(engine.runScheduleNow).not.toHaveBeenCalled()
+        })
+
+        it('keeps a paused routine from starting a second install while its coworker is not set up', async () => {
+            engine.getSchedule.mockResolvedValue({ ...schedules[0], enabled: false })
+            engine.getAgent.mockResolvedValue({ ...scoutDetail, install: 'Ask for the CRM to read.', config: { ...scoutDetail.config, setup: { required: true, completedAt: null, sessionId: null } } })
+            const { POST } = await import('@/app/api/v1/agents/[id]/routines/[kind]/[slug]/run/route')
+            const res = await callRoute(POST, mobileApi.runAgentRoutine, { params: { id: SCOUT, kind: 'schedule', slug: 'weekly-leads' } })
+            expect(res.status).toBe(409)
+            await expectContract(mobileApi.runAgentRoutine, res, 409)
+            expect(engine.runScheduleNow).not.toHaveBeenCalled()
         })
     })
 })

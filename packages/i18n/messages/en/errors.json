@@ -696,6 +696,7 @@
     "signInForAnotherServer": "This sign-in was for another server.",
     "signInExpired": "Sign-in expired, please retry",
     "routineNotFound": "Routine not found",
+    "routineSetupPending": "This routine starts once its coworker is set up. Finish the setup in its chat first.",
     "runNotFound": "Run not found",
     "taskNotFound": "Task not found",
     "stopTaskFailed": "Could not stop this task",

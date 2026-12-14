@@ -6,6 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { OPEN_LOCK, type ManageLock } from '@/auth/access'
 import { AppText } from '@/components/ui/AppText'
+import { Button } from '@/components/ui/Button'
 import { Card, GROUPED_ROW_HEIGHT, Separator } from '@/components/ui/GroupedList'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { Switch } from '@/components/ui/Switch'
@@ -25,9 +26,11 @@ export function whenOf(routine: RoutineView): string {
     return routine.kind === 'trigger' ? t('routines.webhook') : ''
 }
 
-type RoutineRowProps = { routine: RoutineView; saving: boolean; readOnly: boolean; onToggle: (enabled: boolean) => void }
+type RoutineRowProps = { routine: RoutineView; saving: boolean; running: boolean; readOnly: boolean; onToggle: (enabled: boolean) => void; onRunNow: () => void }
 
-function RoutineRow({ routine, saving, readOnly, onToggle }: RoutineRowProps) {
+// Running one only takes using the coworker, so a read-only switch leaves "Run now" as it is.
+function RoutineRow({ routine, saving, running, readOnly, onToggle, onRunNow }: RoutineRowProps) {
+    const t = useTranslations('mobileCoworker.routines')
     const when = whenOf(routine)
     return (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: GROUPED_ROW_HEIGHT + 8, paddingHorizontal: spacing.lg, paddingVertical: spacing.sm }}>
@@ -40,6 +43,11 @@ function RoutineRow({ routine, saving, readOnly, onToggle }: RoutineRowProps) {
                         {when}
                     </AppText>
                 ) : null}
+                {routine.kind === 'schedule' && (
+                    <View style={{ alignSelf: 'flex-start', marginTop: spacing.sm }}>
+                        <Button label={t('runNow')} size="sm" variant="outline" symbol="play-fill" loading={running} onPress={onRunNow} />
+                    </View>
+                )}
             </View>
             <Switch value={routine.enabled} disabled={saving || readOnly} onValueChange={onToggle} accessibilityLabel={routine.name} />
         </View>
@@ -70,16 +78,18 @@ type CoworkerRoutinesProps = {
     // Null while on its way.
     routines: RoutineView[] | null
     savingKeys: string[]
+    runningKeys: string[]
     onToggle: (routine: RoutineView, enabled: boolean) => void
+    onRunNow: (routine: RoutineView) => void
     failed?: boolean
     // Whether the caller can switch the coworker's routines, and why not when they cannot.
     lock?: ManageLock
     onBack: () => void
 }
 
-// What the coworker runs on its own, each with its switch. Creating or changing one goes through the
-// chat.
-export function CoworkerRoutines({ name, routines, savingKeys, onToggle, failed, lock = OPEN_LOCK, onBack }: CoworkerRoutinesProps) {
+// What the coworker runs on its own, each with its switch, a scheduled task with "Run now" too.
+// Creating or changing one goes through the chat.
+export function CoworkerRoutines({ name, routines, savingKeys, runningKeys, onToggle, onRunNow, failed, lock = OPEN_LOCK, onBack }: CoworkerRoutinesProps) {
     const t = useTranslations('mobileCoworker.routines')
     const tAccess = useTranslations('mobileCoworker.access')
     return (
@@ -100,7 +110,14 @@ export function CoworkerRoutines({ name, routines, savingKeys, onToggle, failed,
                         {routines.map((routine, index) => (
                             <Fragment key={routineKey(routine)}>
                                 {index > 0 && <Separator />}
-                                <RoutineRow routine={routine} saving={savingKeys.includes(routineKey(routine))} readOnly={lock.locked} onToggle={enabled => onToggle(routine, enabled)} />
+                                <RoutineRow
+                                    routine={routine}
+                                    saving={savingKeys.includes(routineKey(routine))}
+                                    running={runningKeys.includes(routineKey(routine))}
+                                    readOnly={lock.locked}
+                                    onToggle={enabled => onToggle(routine, enabled)}
+                                    onRunNow={() => onRunNow(routine)}
+                                />
                             </Fragment>
                         ))}
                     </Card>

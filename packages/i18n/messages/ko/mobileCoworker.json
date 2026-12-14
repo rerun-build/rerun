@@ -76,7 +76,10 @@
         "empty": "아직 루틴이 없어요.",
         "askInChat": "채팅에서 {name}에게 루틴 설정을 요청하세요.",
         "turnOnFailed": "{name} 루틴을 켜지 못했어요",
-        "turnOffFailed": "{name} 루틴을 끄지 못했어요"
+        "turnOffFailed": "{name} 루틴을 끄지 못했어요",
+        "runNow": "지금 실행",
+        "runFailed": "{name}을(를) 실행할 수 없습니다",
+        "runStarted": "{name}을(를) 시작했습니다"
     },
     "create": {
         "title": "새 동료",

@@ -600,6 +600,7 @@
     "signInForAnotherServer": "此登入是給另一台伺服器的。",
     "signInExpired": "登入已過期，請重試",
     "routineNotFound": "找不到例行工作",
+    "routineSetupPending": "此例行任務會在其 coworker 設定完成後啟動。請先在其聊天中完成設定。",
     "runNotFound": "找不到執行紀錄",
     "taskNotFound": "找不到任務",
     "stopTaskFailed": "無法停止此任務",

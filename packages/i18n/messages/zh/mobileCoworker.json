@@ -76,7 +76,10 @@
         "empty": "还没有例行任务。",
         "askInChat": "在聊天中让 {name} 设置一个。",
         "turnOnFailed": "无法开启 {name}",
-        "turnOffFailed": "无法关闭 {name}"
+        "turnOffFailed": "无法关闭 {name}",
+        "runNow": "立即运行",
+        "runFailed": "无法运行 {name}",
+        "runStarted": "{name} 已开始运行"
     },
     "create": {
         "title": "新同事",

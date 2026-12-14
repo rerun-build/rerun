@@ -600,6 +600,7 @@
     "signInForAnotherServer": "다른 서버의 로그인이었어요.",
     "signInExpired": "로그인이 만료되었어요. 다시 시도하세요",
     "routineNotFound": "루틴을 찾을 수 없어요",
+    "routineSetupPending": "이 루틴은 coworker 설정이 끝나면 시작됩니다. 먼저 해당 채팅에서 설정을 마치세요.",
     "runNotFound": "실행을 찾을 수 없어요",
     "taskNotFound": "작업을 찾을 수 없어요",
     "stopTaskFailed": "이 작업을 중지하지 못했어요",

@@ -27,6 +27,7 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     claimMcpSignIn: connectApps,
     listAgentRoutines: { feature: 'routines' },
     setAgentRoutineEnabled: { feature: 'routines' },
+    runAgentRoutine: { feature: 'routines' },
     listAgentSkills: { coworkerConfig: 'view' },
     getAgentKeys: { coworkerConfig: 'view' },
     updateAgentKeys: { coworkerConfig: 'edit' },

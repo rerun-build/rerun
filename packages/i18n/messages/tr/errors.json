@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Bu giriş başka bir sunucu içindi.",
     "signInExpired": "Girişin süresi doldu, lütfen tekrar deneyin",
     "routineNotFound": "Rutin bulunamadı",
+    "routineSetupPending": "Bu rutin, coworker kurulduğunda başlar. Önce kurulumu onun sohbetinde tamamla.",
     "runNotFound": "Çalıştırma bulunamadı",
     "taskNotFound": "Görev bulunamadı",
     "stopTaskFailed": "Bu görev durdurulamadı",

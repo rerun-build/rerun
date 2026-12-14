@@ -76,7 +76,10 @@
         "empty": "Aucune routine pour l'instant.",
         "askInChat": "Demandez à {name} dans le chat d'en créer une.",
         "turnOnFailed": "Impossible d'activer {name}",
-        "turnOffFailed": "Impossible de désactiver {name}"
+        "turnOffFailed": "Impossible de désactiver {name}",
+        "runNow": "Lancer maintenant",
+        "runFailed": "Impossible de lancer {name}",
+        "runStarted": "{name} a démarré"
     },
     "create": {
         "title": "Nouveau coworker",

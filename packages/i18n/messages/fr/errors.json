@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Cette connexion concernait un autre serveur.",
     "signInExpired": "Connexion expirée, veuillez réessayer",
     "routineNotFound": "Routine introuvable",
+    "routineSetupPending": "Cette routine démarre une fois son coworker configuré. Terminez d'abord la configuration dans son chat.",
     "runNotFound": "Exécution introuvable",
     "taskNotFound": "Tâche introuvable",
     "stopTaskFailed": "Impossible d'arrêter cette tâche",

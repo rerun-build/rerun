@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Diese Anmeldung war für einen anderen Server.",
     "signInExpired": "Anmeldung abgelaufen, bitte versuch es erneut",
     "routineNotFound": "Routine nicht gefunden",
+    "routineSetupPending": "Diese Routine startet, sobald ihr Coworker eingerichtet ist. Schließe zuerst die Einrichtung in seinem Chat ab.",
     "runNotFound": "Ausführung nicht gefunden",
     "taskNotFound": "Aufgabe nicht gefunden",
     "stopTaskFailed": "Diese Aufgabe konnte nicht gestoppt werden",

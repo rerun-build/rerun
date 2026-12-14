@@ -600,6 +600,7 @@
     "signInForAnotherServer": "كان تسجيل الدخول هذا لخادم آخر.",
     "signInExpired": "انتهت صلاحية تسجيل الدخول، يُرجى إعادة المحاولة",
     "routineNotFound": "المهمة الروتينية غير موجودة",
+    "routineSetupPending": "يبدأ هذا الروتين بعد إعداد الـ coworker الخاص به. أكمل الإعداد في محادثته أولاً.",
     "runNotFound": "التشغيل غير موجود",
     "taskNotFound": "المهمة غير موجودة",
     "stopTaskFailed": "تعذّر إيقاف هذه المهمة",

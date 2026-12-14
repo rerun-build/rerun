@@ -76,7 +76,10 @@
         "empty": "Chưa có tác vụ định kỳ nào.",
         "askInChat": "Hãy nhờ {name} trong chat để thiết lập một routine.",
         "turnOnFailed": "Không thể bật {name}",
-        "turnOffFailed": "Không thể tắt {name}"
+        "turnOffFailed": "Không thể tắt {name}",
+        "runNow": "Chạy ngay",
+        "runFailed": "Không thể chạy {name}",
+        "runStarted": "Đã bắt đầu {name}"
     },
     "create": {
         "title": "Coworker mới",

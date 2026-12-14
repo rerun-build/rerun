@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Este inicio de sesión era para otro servidor.",
     "signInExpired": "El inicio de sesión caducó, inténtalo de nuevo",
     "routineNotFound": "Rutina no encontrada",
+    "routineSetupPending": "Esta rutina se inicia cuando su coworker esté configurado. Termina primero la configuración en su chat.",
     "runNotFound": "Ejecución no encontrada",
     "taskNotFound": "Tarea no encontrada",
     "stopTaskFailed": "No se pudo detener esta tarea",

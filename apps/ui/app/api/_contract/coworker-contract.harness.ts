@@ -27,11 +27,14 @@ const engine = vi.hoisted(() => ({
     updateAgentKeys: vi.fn<Engine['updateAgentKeys']>(),
     listConnections: vi.fn<Engine['listConnections']>(),
     listSessions: vi.fn<Engine['listSessions']>(),
+    getSession: vi.fn<Engine['getSession']>(),
     listFiles: vi.fn<Engine['listFiles']>(),
     readFileText: vi.fn<Engine['readFileText']>(),
     readDbTableRows: vi.fn<Engine['readDbTableRows']>(),
     supportsVault: vi.fn<Engine['supportsVault']>(),
     listSchedules: vi.fn<Engine['listSchedules']>(),
+    getSchedule: vi.fn<Engine['getSchedule']>(),
+    runScheduleNow: vi.fn<Engine['runScheduleNow']>(),
     listTriggers: vi.fn<Engine['listTriggers']>(),
     updateSchedule: vi.fn<Engine['updateSchedule']>(),
     updateTrigger: vi.fn<Engine['updateTrigger']>(),
@@ -71,7 +74,7 @@ export const SPACE = '3f2b8c1e-6a4d-4e9b-8f7a-2c5d1e9b0a47'
 export const SCOUT = '8d4e2a1f-3b6c-4d7e-9a8b-1c2d3e4f5a6b'
 export const LEDGER = 'b7c6d5e4-f3a2-4b1c-8d9e-0f1a2b3c4d5e'
 export const STRANGER = 'e1d2c3b4-a5f6-4e7d-8c9b-0a1b2c3d4e5f'
-const COS = 'd3c2b1a0-9f8e-4d7c-8b6a-5f4e3d2c1b0a'
+export const COS = 'd3c2b1a0-9f8e-4d7c-8b6a-5f4e3d2c1b0a'
 export const GENERAL = 'c4a1e2b3-5d6f-4a7b-8c9d-0e1f2a3b4c5d'
 export const THREAD = 'f6e5d4c3-b2a1-4f0e-9d8c-7b6a5f4e3d2c'
 export const CREATED: Record<string, string> = { agents: '0a9b8c7d-6e5f-4a3b-8c1d-2e3f4a5b6c7d', sessions: '1b2c3d4e-5f6a-4b7c-9d8e-0f1a2b3c4d5e' }
@@ -157,13 +160,16 @@ const engineSessions: Awaited<ReturnType<Engine['listSessions']>> = [
     { id: 'eng-from-ledger', agentId: 'scout', title: 'Unpaid invoices of October', status: 'open', source: 'agent', originAgentId: 'ledger', originSessionId: 'eng-ledger-1', createdAt: '2026-11-17T16:00:00.000Z', updatedAt: '2026-11-17T16:10:00.000Z' },
 ]
 
+// The session a routine run now writes in, not yet mirrored on the hub.
+const routineRunSession: (typeof engineSessions)[number] = { id: 'eng-weekly-run', agentId: 'scout', title: 'Weekly leads', status: 'open', source: 'schedule', originAgentId: null, originSessionId: null, createdAt: '2026-11-18T10:00:00.000Z', updatedAt: '2026-11-18T10:00:00.000Z' }
+
 const registry: ServiceRegistry = {
     services: {
         hubspot: { status: 'active', config: {}, authMethodId: 'oauth', mcpServers: ['hubspot'], envKeys: [], skills: [], oauth: { serverName: 'hubspot', url: 'https://mcp.hubspot.com/mcp' }, installedAt: '2026-11-06T11:00:00.000Z' },
     },
 }
 
-const schedules: Awaited<ReturnType<Engine['listSchedules']>> = [
+export const schedules: Awaited<ReturnType<Engine['listSchedules']>> = [
     { slug: 'weekly-leads', name: 'Weekly leads', description: '', enabled: true, cron: '0 9 * * 1', runAt: null, timezone: 'Europe/Paris', lastRunAt: '2026-11-17T08:00:00.000Z', connectionId: null, provider: null, model: null, effort: null, smartRoute: null, kind: 'instruction', script: null, body: 'List 20 new bakeries in Lyon.', createdAt: '2026-11-06T11:00:00.000Z' },
 ]
 const triggers: Awaited<ReturnType<Engine['listTriggers']>> = [
@@ -199,11 +205,14 @@ export function resetCoworkerContract() {
     engine.patchAgent.mockResolvedValue(scoutDetail)
     engine.listConnections.mockResolvedValue(connections)
     engine.listSessions.mockResolvedValue(engineSessions)
+    engine.getSession.mockImplementation(async (_conn, _agentId, sessionId) => [...engineSessions, routineRunSession].find(session => session.id === sessionId) ?? null)
     engine.listFiles.mockImplementation(async (_conn, _base, folder) => filesByFolder[folder] ?? [])
     engine.readDbTableRows.mockResolvedValue({ columns: ['name', 'company'], rows: [{ __rowid: 1, name: 'Boulangerie Paul', company: 'Paul SAS' }], total: 24 })
     engine.readFileText.mockResolvedValue({ path: '.rerun/services.json', content: JSON.stringify(registry) })
     engine.supportsVault.mockResolvedValue(false)
     engine.listSchedules.mockResolvedValue(schedules)
+    engine.getSchedule.mockResolvedValue(schedules[0])
+    engine.runScheduleNow.mockResolvedValue({ runId: 'run_01JDWEEK', sessionId: routineRunSession.id })
     engine.listTriggers.mockResolvedValue(triggers)
     engine.supportsDesktop.mockResolvedValue(true)
     engine.supportsModelRoutes.mockResolvedValue(true)

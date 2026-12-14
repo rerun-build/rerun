@@ -1,4 +1,4 @@
-import { mobileApi, type CoworkerFiles, type CoworkerTable, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineKind, type RoutineView, type SkillSummary } from '@rerun/contracts'
+import { mobileApi, type CoworkerFiles, type CoworkerTable, type CoworkerLook, type InstalledServiceView, type MentionMember, type RoutineKind, type RoutineRun, type RoutineView, type SkillSummary } from '@rerun/contracts'
 
 import { hub, type Caller } from '@/api/client'
 
@@ -46,4 +46,9 @@ export async function fetchMentionMembers(caller: Caller, agentId: string): Prom
 
 export async function setRoutineEnabled(caller: Caller, agentId: string, kind: RoutineKind, slug: string, enabled: boolean): Promise<void> {
     await hub(mobileApi.setAgentRoutineEnabled, { ...caller, params: { id: agentId, kind, slug }, body: { enabled } })
+}
+
+// Only a scheduled task runs on demand: a trigger fires on its webhook.
+export async function runRoutine(caller: Caller, agentId: string, slug: string): Promise<RoutineRun> {
+    return hub(mobileApi.runAgentRoutine, { ...caller, params: { id: agentId, kind: 'schedule', slug } })
 }

@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Această conectare era pentru alt server.",
     "signInExpired": "Conectarea a expirat, reîncercați",
     "routineNotFound": "Rutină negăsită",
+    "routineSetupPending": "Această rutină pornește după ce coworkerul ei este configurat. Termină mai întâi configurarea în chatul lui.",
     "runNotFound": "Rulare negăsită",
     "taskNotFound": "Sarcină negăsită",
     "stopTaskFailed": "Această sarcină nu a putut fi oprită",

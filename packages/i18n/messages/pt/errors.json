@@ -600,6 +600,7 @@
     "signInForAnotherServer": "Este login era de outro servidor.",
     "signInExpired": "O login expirou, tente de novo",
     "routineNotFound": "Rotina não encontrada",
+    "routineSetupPending": "Esta rotina começa quando o coworker estiver configurado. Termine primeiro a configuração no chat dele.",
     "runNotFound": "Execução não encontrada",
     "taskNotFound": "Tarefa não encontrada",
     "stopTaskFailed": "Não foi possível parar esta tarefa",

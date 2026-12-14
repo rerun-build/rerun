@@ -600,6 +600,7 @@
     "signInForAnotherServer": "ההתחברות הזו הייתה לשרת אחר.",
     "signInExpired": "פג תוקף ההתחברות, יש לנסות שוב",
     "routineNotFound": "השגרה לא נמצאה",
+    "routineSetupPending": "השגרה הזו תתחיל לאחר שה-coworker שלה יוגדר. סיים קודם את ההגדרה בצ׳אט שלו.",
     "runNotFound": "ההרצה לא נמצאה",
     "taskNotFound": "המשימה לא נמצאה",
     "stopTaskFailed": "לא ניתן היה לעצור את המשימה הזו",
