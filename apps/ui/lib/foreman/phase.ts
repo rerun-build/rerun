@@ -143,6 +143,8 @@ export type ForemanState = {
     // The getting-started checklist as it stands, read for an admin of a running workspace while the
     // list is still shown: what the Chief of Staff leads them through, one step at a time.
     gettingStarted?: GettingStartedProgress | null
+    // The workspace has had a coworker: the plan card that follows the first one is behind it.
+    firstCoworker?: boolean
     // The Rerun credit fell under its low share after the person said "Not now" to the plan card, and
     // the one relaunch has not been handed over yet.
     subscriptionRelaunch?: boolean

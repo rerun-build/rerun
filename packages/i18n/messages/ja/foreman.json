@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "電話番号を認証",
-                "description": "アカウントを保護し、WhatsAppやSMSでコワーカーから連絡を受け取れます。"
-            },
-            "first_agent": {
-                "title": "最初のコワーカーを作成",
-                "description": "あなたの不在中も働くチームメイトです。"
+                "description": "トライアル期間中、コワーカーの成果と承認リクエストを WhatsApp で受け取れます。",
+                "descriptionUnblock": "コワーカーは作業が終わったときや承認が必要なときにすぐ WhatsApp でお知らせします。"
             },
             "ai_provider": {
                 "title": "AIサブスクリプションを接続",
@@ -90,30 +87,27 @@
                 "title": "チームメイトを招待",
                 "description": "一緒に働く人とコワーカーを共有しましょう。"
             },
-            "schedule": {
-                "title": "定期タスクをスケジュール",
-                "description": "コワーカーの1人を自動運転にしましょう。"
+            "work_tool": {
+                "title": "仕事のツールをコワーカーに接続",
+                "description": "LinkedIn、WhatsApp、Gmail…普段の仕事の場でコワーカーが働きます。"
             },
-            "payment_method": {
-                "title": "支払い方法を追加",
-                "description": "トライアル終了後もコワーカーが動き続けます。今日は請求されません。"
+            "mobile_app": {
+                "title": "モバイルアプリをインストール",
+                "description": "コワーカーをいつもポケットに。リクエストは通知で届きます。"
             }
         },
-        "reward": {
-            "grantedTitle": "トライアルが{days}日延長されました",
-            "grantedDescription": "ワークスペースの準備が整いました。追加の期間をお楽しみください。",
-            "claimingTitle": "トライアルを{days}日延長しています",
-            "claimingDescription": "少々お待ちください。",
-            "doneTitle": "ワークスペースの準備が整いました",
-            "doneDescription": "コワーカーが自分で動けるようになりました。",
-            "lockedTitle": "無料トライアルをさらに{days}日延長",
-            "lockedDescription": "上の{total}つのステップを完了してください。残り{remaining}つです。"
-        },
         "prompts": {
-            "first_agent": "最初のコワーカーを作るのを手伝って",
             "ai_provider": "Claude、ChatGPT、SuperGrok、Google AIのサブスクリプション、またはAPIキーの接続を手伝って",
             "invite": "ワークスペースにチームメイトを招待するのを手伝って",
-            "schedule": "コワーカーの1人に定期タスクをスケジュールして"
+            "work_tool": "LinkedIn、WhatsApp、Gmail などの仕事のツールをコワーカーに接続するのを手伝ってください"
+        },
+        "day": {
+            "available": "+{days, plural, other {#日}}プレゼント",
+            "granted": "{days, plural, other {#日}}追加"
+        },
+        "done": {
+            "title": "ワークスペースの準備が整いました",
+            "description": "コワーカーが自分で動けるようになりました。"
         }
     },
     "agentTabs": {

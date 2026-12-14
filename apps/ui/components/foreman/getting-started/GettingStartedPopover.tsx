@@ -26,7 +26,7 @@ const HOVER_CLOSE_DELAY_MS = 150
  * Board furniture, in the corner and in the workspace pill's material: the checklist belongs to the
  * workspace, not to the Foreman it hands every step to. A mouse opens it by hovering, a finger by tapping.
  */
-export function GettingStartedPopover({ progress, reward, open, onOpenChange, onStep, onSkip, onHide, pulse = 0 }: GettingStartedPopoverProps) {
+export function GettingStartedPopover({ progress, rewards, open, onOpenChange, onStep, onSkip, onHide, pulse = 0 }: GettingStartedPopoverProps) {
     const t = useTranslations('foreman.gettingStarted')
     const reducedMotion = usePrefersReducedMotion()
     const done = doneCount(progress)
@@ -104,7 +104,7 @@ export function GettingStartedPopover({ progress, reward, open, onOpenChange, on
                 onOpenAutoFocus={event => event.preventDefault()}
                 className="w-80"
             >
-                <GettingStartedPanel progress={progress} reward={reward} onStep={onStep} onSkip={onSkip} onHide={onHide} />
+                <GettingStartedPanel progress={progress} rewards={rewards} onStep={onStep} onSkip={onSkip} onHide={onHide} />
             </PopoverContent>
         </Popover>
     )

@@ -5,7 +5,7 @@ import type { GettingStartedItem } from '@/lib/onboarding/getting-started'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { resolveWorkspaceOwner } from './workspace-owner.service'
 import { extendTrial } from '@rerun/cloud/billing.server'
-import { grantGettingStartedReward, markGettingStarted, markWorkToolConnected, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
+import { grantGettingStartedRewards, markGettingStarted, markWorkToolConnected, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
 import { withServiceRole } from '@/test/service-role'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
@@ -17,9 +17,8 @@ vi.mock('./workspace-owner.service', () => ({ resolveWorkspaceOwner: vi.fn() }))
 vi.mock('@rerun/analytics/server', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/analytics/server')>()), captureServer: vi.fn() }))
 
 const WORKSPACE_ID = 42
-const COMPLETE = new Set<GettingStartedItem>(['first_agent', 'ai_provider', 'invite', 'schedule', 'payment_method'])
 
-let workspace: { subscription_status: string | null; stripe_subscription_id: string | null } | null
+let workspace: { subscription_status: string | null; stripe_subscription_id: string | null; trial_started_at?: string | null; trial_ends_at?: string | null } | null
 let claim: SupabaseResult
 let unreported: { item: string; done_at: string }[]
 let skipped: SupabaseResult
@@ -28,7 +27,7 @@ let db: FakeSupabase
 beforeEach(() => {
     vi.clearAllMocks()
     vi.spyOn(console, 'error').mockImplementation(() => {})
-    workspace = { subscription_status: 'trialing', stripe_subscription_id: 'sub_1' }
+    workspace = { subscription_status: 'trialing', stripe_subscription_id: 'sub_1', trial_started_at: '2026-12-01T00:00:00Z', trial_ends_at: '2026-12-06T00:00:00Z' }
     claim = { error: null }
     unreported = []
     skipped = { data: [{ item: 'invite' }], error: null }
@@ -47,76 +46,62 @@ function rewardWrites() {
     return db.writes('workspace_getting_started')
 }
 
-describe('grantGettingStartedReward', () => {
-    it('does nothing once the reward is already claimed', async () => {
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, new Set([...COMPLETE, 'reward']))
-        expect(db.calls).toHaveLength(0)
+describe('grantGettingStartedRewards', () => {
+    it('adds a day for each action done, each under its own key, and says so', async () => {
+        const rewards = await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider', 'invite']))
+
+        expect(rewardWrites().filter(write => write.method === 'insert').map(write => write.payload)).toEqual([
+            { workspace_id: WORKSPACE_ID, item: 'reward_ai_provider' },
+            { workspace_id: WORKSPACE_ID, item: 'reward_invite' },
+        ])
+        expect(vi.mocked(extendTrial).mock.calls).toEqual([
+            ['sub_1', 1, 'getting-started-ws-42-ai'],
+            ['sub_1', 1, 'getting-started-ws-42-invite'],
+        ])
+        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'trial_extended', { days: 1, source: 'getting_started', step: 'invite' }, expect.objectContaining({ uuid: expect.any(String) }))
+        expect(rewards).toEqual({ ai_provider: 'granted', work_tool: 'available', invite: 'granted' })
     })
 
-    it('does nothing while a step is missing', async () => {
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['first_agent', 'ai_provider', 'invite', 'schedule']))
-        expect(db.calls).toHaveLength(0)
+    it('adds nothing for a day already added, nor to a workspace that won the former three days', async () => {
+        await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider', 'reward_ai_provider']))
+        await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider', 'reward']))
+        expect(extendTrial).not.toHaveBeenCalled()
+    })
+
+    it('stops at the ceiling every extension shares', async () => {
+        workspace = { ...workspace!, trial_started_at: '2026-12-01T00:00:00Z', trial_ends_at: '2026-12-10T00:00:00Z' }
+        const rewards = await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider', 'work_tool', 'invite']))
+        expect(extendTrial).toHaveBeenCalledTimes(1)
+        expect(rewards).toEqual({ ai_provider: 'granted', work_tool: null, invite: null })
     })
 
     it.each([
         ['a paid workspace', { subscription_status: 'active', stripe_subscription_id: 'sub_1' }],
         ['a trial without a Stripe subscription', { subscription_status: 'trialing', stripe_subscription_id: null }],
     ])('claims nothing for %s', async (_label, row) => {
-        workspace = row
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
+        workspace = { ...workspace!, ...row }
+        await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider']))
         expect(rewardWrites()).toEqual([])
         expect(extendTrial).not.toHaveBeenCalled()
     })
 
     it('extends nothing when another tab already holds the claim', async () => {
         claim = { error: { code: '23505', message: 'duplicate key' } }
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
+        await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider']))
         expect(extendTrial).not.toHaveBeenCalled()
-    })
-
-    it('claims the reward before extending the trial and keeps the claim', async () => {
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
-
-        expect(rewardWrites()).toEqual([expect.objectContaining({ method: 'insert', payload: { workspace_id: WORKSPACE_ID, item: 'reward' } })])
-        expect(extendTrial).toHaveBeenCalledWith('sub_1', 3, 'getting-started-reward-ws-42')
-        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'trial_extended', { days: 3, source: 'getting_started' }, expect.objectContaining({ uuid: expect.any(String) }))
-    })
-
-    it('extends the trial of a workspace whose owner cannot be resolved, and reports nothing', async () => {
-        vi.mocked(resolveWorkspaceOwner).mockResolvedValue(null)
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
-        expect(captureServer).not.toHaveBeenCalled()
-        expect(extendTrial).toHaveBeenCalledWith('sub_1', 3, 'getting-started-reward-ws-42')
     })
 
     it('releases the claim when Stripe declines to extend', async () => {
         vi.mocked(extendTrial).mockResolvedValue(false as never)
 
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
+        const rewards = await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider']))
 
         const release = rewardWrites().find(write => write.method === 'delete')
         expect(release?.filters.map(call => call.args)).toEqual([
             ['workspace_id', WORKSPACE_ID],
-            ['item', 'reward'],
+            ['item', 'reward_ai_provider'],
         ])
-        expect(captureServer).not.toHaveBeenCalled()
-    })
-
-    it('releases the claim when the extension throws', async () => {
-        vi.mocked(extendTrial).mockRejectedValue(new Error('stripe down'))
-
-        await expect(grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)).resolves.toBeUndefined()
-
-        expect(rewardWrites().map(write => write.method)).toEqual(['insert', 'delete'])
-        expect(captureServer).not.toHaveBeenCalled()
-    })
-
-    it('keeps the claim when only the analytics capture fails', async () => {
-        vi.mocked(captureServer).mockRejectedValue(new Error('posthog down'))
-
-        await expect(grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)).resolves.toBeUndefined()
-
-        expect(rewardWrites().map(write => write.method)).toEqual(['insert'])
+        expect(rewards.ai_provider).toBe('available')
     })
 })
 

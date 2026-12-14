@@ -75,6 +75,7 @@ export async function loadForemanState(ctx: WorkspaceContext, shownLanguage: str
 
     return {
         gettingStarted,
+        firstCoworker: !!items?.has('first_agent'),
         subscriptionRelaunch,
         phase,
         answers,

@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "לאמת את מספר הטלפון שלך",
-                "description": "לאבטח את החשבון שלך ולקבל עדכונים מהעמיתים שלך ב-WhatsApp או ב-SMS."
-            },
-            "first_agent": {
-                "title": "ליצור את העמית הראשון שלך",
-                "description": "חבר צוות שעובד גם כשאתה לא כאן."
+                "description": "קבל ב-WhatsApp את התוצאות של העמיתים שלך ואת בקשות האישור שלהם במהלך תקופת הניסיון.",
+                "descriptionUnblock": "העמית שלך שולח לך הודעה ב-WhatsApp ברגע שהוא מסיים או צריך את האישור שלך."
             },
             "ai_provider": {
                 "title": "לחבר את מנוי ה-AI שלך",
@@ -90,30 +87,27 @@
                 "title": "להזמין חבר צוות",
                 "description": "לשתף את העמיתים שלך עם האנשים שאתה עובד איתם."
             },
-            "schedule": {
-                "title": "לתזמן משימה חוזרת",
-                "description": "להעביר את אחד העמיתים שלך לטייס אוטומטי."
+            "work_tool": {
+                "title": "חבר כלי עבודה לעמית שלך",
+                "description": "LinkedIn, WhatsApp, Gmail… כדי שיעבוד איפה שאתה עובד."
             },
-            "payment_method": {
-                "title": "להוסיף אמצעי תשלום",
-                "description": "כדי שהעמיתים שלך ימשיכו לפעול בסוף תקופת הניסיון. היום לא מחויב דבר."
+            "mobile_app": {
+                "title": "התקן את אפליקציית המובייל",
+                "description": "העמיתים שלך בכיס, והבקשות שלהם בהתראות שלך."
             }
         },
-        "reward": {
-            "grantedTitle": "{days} ימים נוספו לתקופת הניסיון שלך",
-            "grantedDescription": "סביבת העבודה שלך מוכנה. תהנה מהזמן הנוסף.",
-            "claimingTitle": "מוסיפים {days} ימים לתקופת הניסיון שלך",
-            "claimingDescription": "רק רגע.",
-            "doneTitle": "סביבת העבודה שלך מוכנה",
-            "doneDescription": "העמיתים שלך יכולים לפעול עכשיו בעצמם.",
-            "lockedTitle": "לקבל עוד {days} ימי ניסיון בחינם",
-            "lockedDescription": "להשלים את {total} הצעדים שלמעלה. נותרו {remaining}."
-        },
         "prompts": {
-            "first_agent": "תעזור לי ליצור את העמית הראשון שלי",
             "ai_provider": "תעזור לי לחבר את מנוי ה-Claude, ה-ChatGPT, ה-SuperGrok או ה-Google AI שלי, או מפתח API",
             "invite": "תעזור לי להזמין חבר צוות לסביבת העבודה שלי",
-            "schedule": "תתזמן משימה חוזרת לאחד העמיתים שלי"
+            "work_tool": "עזור לי לחבר כלי עבודה לעמית שלי, כמו LinkedIn, WhatsApp או Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, one {יום אחד} two {יומיים} other {# ימים}} מתנה",
+            "granted": "{days, plural, one {נוסף יום אחד} two {נוספו יומיים} other {נוספו # ימים}}"
+        },
+        "done": {
+            "title": "סביבת העבודה שלך מוכנה",
+            "description": "העמיתים שלך יכולים לפעול עכשיו בעצמם."
         }
     },
     "agentTabs": {

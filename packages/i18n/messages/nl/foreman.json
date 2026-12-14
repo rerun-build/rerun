@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Verifieer je telefoonnummer",
-                "description": "Beveilig je account en hoor van je coworkers via WhatsApp of sms."
-            },
-            "first_agent": {
-                "title": "Maak je eerste coworker",
-                "description": "Een teamgenoot die werkt terwijl jij weg bent."
+                "description": "Ontvang tijdens je proefperiode de resultaten van je coworkers en hun goedkeuringsverzoeken op WhatsApp.",
+                "descriptionUnblock": "Je coworker laat het je via WhatsApp weten zodra hij klaar is of je akkoord nodig heeft."
             },
             "ai_provider": {
                 "title": "Koppel je AI-abonnement",
@@ -90,30 +87,27 @@
                 "title": "Nodig een teamgenoot uit",
                 "description": "Deel je coworkers met de mensen met wie je werkt."
             },
-            "schedule": {
-                "title": "Plan een terugkerende taak",
-                "description": "Zet een van je coworkers op de automatische piloot."
+            "work_tool": {
+                "title": "Koppel een werktool aan je coworker",
+                "description": "LinkedIn, WhatsApp, Gmail… zodat hij werkt waar jij werkt."
             },
-            "payment_method": {
-                "title": "Voeg een betaalmethode toe",
-                "description": "Houd je coworkers draaiende als je proefperiode afloopt. Er wordt vandaag niets afgeschreven."
+            "mobile_app": {
+                "title": "Installeer de mobiele app",
+                "description": "Je coworkers in je zak, hun verzoeken in je meldingen."
             }
         },
-        "reward": {
-            "grantedTitle": "{days} dagen toegevoegd aan je proefperiode",
-            "grantedDescription": "Je workspace is helemaal klaar. Geniet van de extra tijd.",
-            "claimingTitle": "{days} dagen toevoegen aan je proefperiode",
-            "claimingDescription": "Even geduld.",
-            "doneTitle": "Je workspace is helemaal klaar",
-            "doneDescription": "Je coworkers kunnen nu zelfstandig draaien.",
-            "lockedTitle": "Krijg {days} extra gratis proefdagen",
-            "lockedDescription": "Voltooi de {total} stappen hierboven. Nog {remaining} te gaan."
-        },
         "prompts": {
-            "first_agent": "Help me mijn eerste coworker te maken",
             "ai_provider": "Help me mijn Claude-, ChatGPT-, SuperGrok- of Google AI-abonnement of een API-sleutel te koppelen",
             "invite": "Help me een teamgenoot uit te nodigen in mijn workspace",
-            "schedule": "Plan een terugkerende taak voor een van mijn coworkers"
+            "work_tool": "Help me een werktool aan mijn coworker te koppelen, zoals LinkedIn, WhatsApp of Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, one {# dag} other {# dagen}} van ons",
+            "granted": "{days, plural, one {# dag} other {# dagen}} toegevoegd"
+        },
+        "done": {
+            "title": "Je workspace is helemaal klaar",
+            "description": "Je coworkers kunnen nu zelfstandig draaien."
         }
     },
     "agentTabs": {

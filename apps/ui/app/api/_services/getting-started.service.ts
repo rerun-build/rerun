@@ -8,7 +8,8 @@ import { isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { extendTrial, subscriptionHasCard } from '@rerun/cloud/billing.server'
 import { listConnections, listSchedules } from '@/lib/engine/client'
 import { GETTING_STARTED_EVENT_STEP, type EngineConnection, type EngineCreatedEvent } from '@/lib/engine/types'
-import { GETTING_STARTED_REWARD_DAYS, GETTING_STARTED_STEPS, isComplete, progressOf, type GettingStartedItem, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
+import { DAYS_PER_STEP, GETTING_STARTED_ITEMS, REWARDED_STEPS, rewardItemOf, rewardsOf, type GettingStartedItem, type GettingStartedRewards, type GettingStartedStepId, type RewardedStepId } from '@/lib/onboarding/getting-started'
+import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
 import { resolveWorkspaceOwner } from './workspace-owner.service'
@@ -18,7 +19,7 @@ import { findWorkspaceEngine } from './workspace-engine.service'
 // triggers for agents and invitations, the engine webhook for AI connections and schedules, the
 // card form and the Stripe webhook for the payment method. What is left here is writing those
 // rows, reporting them to analytics, catching up on what happened before any of them existed, and
-// granting the trial days once all five are in.
+// granting a trial day for each rewarded step.
 
 type GettingStartedInsert = Database['public']['Tables']['workspace_getting_started']['Insert']
 type GettingStartedUpdate = Database['public']['Tables']['workspace_getting_started']['Update']
@@ -28,7 +29,8 @@ type ServiceRoleClient = ReturnType<typeof createServiceRoleClient>
 // fast is read as "not yet", not waited for.
 const ENGINE_CHECK_TIMEOUT_MS = 4000
 
-const STEP_IDS = new Set<string>(GETTING_STARTED_STEPS.map(step => step.id))
+// Every step a workspace does, reported to analytics: the claims of trial days and "Hide" are not steps.
+const STEP_IDS = new Set<string>(GETTING_STARTED_ITEMS.filter(item => item !== 'dismissed' && !item.startsWith('reward')))
 
 export async function readGettingStartedItems(supabase: ServiceRoleClient, workspaceId: number): Promise<Set<GettingStartedItem>> {
     const { data } = await selectMany(supabase, 'workspace_getting_started', ['item'] as const, { workspace_id: workspaceId })
@@ -96,7 +98,6 @@ export async function restoreGettingStarted(supabase: ServiceRoleClient, workspa
     if (error) throw new Error(error.message)
 }
 
-/** A read that fails counts as a number never asked for, the same as the wall does. */
 // A work tool connected to a coworker: an app of the Vault, LinkedIn or WhatsApp, Slack. Best effort,
 // like the analytics around it: the connection it follows is done whatever happens here.
 export function markWorkToolConnected(workspaceId: number): void {
@@ -170,36 +171,57 @@ export async function catchUpPaymentMethod(supabase: ServiceRoleClient, workspac
     }
 }
 
+const STEP_KEYS: Record<RewardedStepId, string> = { ai_provider: 'ai', work_tool: 'tool', invite: 'invite' }
+
+const DAY_MS = 24 * 60 * 60_000
+
 /**
- * Adds the trial days once, when the steps are in and a trial is still running. The `reward` row is claimed before Stripe is called, so two tabs
- * reaching the end together extend it once; a failed call releases the claim for the next attempt.
+ * Adds a trial day for each rewarded step that is done and has not had its day, while a trial runs
+ * and under the ceiling every extension shares. Each day is claimed by its row before Stripe is
+ * called, with its own idempotency key, so two tabs add it once; a failed call releases the claim
+ * for the next attempt. Answers what the list shows for each step's day.
  */
-export async function grantGettingStartedReward(supabase: ServiceRoleClient, workspaceId: number, items: ReadonlySet<GettingStartedItem>): Promise<void> {
-    if (items.has('reward') || !isComplete(progressOf(items, null))) return
+export async function grantGettingStartedRewards(supabase: ServiceRoleClient, workspaceId: number, items: Set<GettingStartedItem>): Promise<GettingStartedRewards> {
+    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['subscription_status', 'stripe_subscription_id', 'trial_started_at', 'trial_ends_at'] as const, { id: workspaceId })
+    const subscriptionId = workspace?.subscription_status === 'trialing' ? workspace.stripe_subscription_id : null
+    const startedAt = workspace?.trial_started_at ? new Date(workspace.trial_started_at) : null
+    let endsAt = workspace?.trial_ends_at ? new Date(workspace.trial_ends_at) : null
 
-    const { data: workspace } = await selectSingle(supabase, 'workspaces', ['subscription_status', 'stripe_subscription_id'] as const, { id: workspaceId })
-    if (workspace?.subscription_status !== 'trialing' || !workspace.stripe_subscription_id) return
+    if (subscriptionId && !items.has('reward')) {
+        for (const step of REWARDED_STEPS) {
+            if (!items.has(step) || items.has(rewardItemOf(step))) continue
+            if (grantableTrialDays({ startedAt, endsAt }, DAYS_PER_STEP) < DAYS_PER_STEP) break
+            if (!(await grantStepDay(supabase, workspaceId, subscriptionId, step))) continue
+            items.add(rewardItemOf(step))
+            if (endsAt) endsAt = new Date(endsAt.getTime() + DAYS_PER_STEP * DAY_MS)
+        }
+    }
 
-    const { error: claimError } = await supabase.from('workspace_getting_started').insert<GettingStartedInsert>({ workspace_id: workspaceId, item: 'reward' })
-    if (claimError) return
+    return rewardsOf(items, { running: !!subscriptionId, room: grantableTrialDays({ startedAt, endsAt }, REWARDED_STEPS.length * DAYS_PER_STEP) })
+}
 
-    const release = () => supabase.from('workspace_getting_started').delete().eq('workspace_id', workspaceId).eq('item', 'reward')
+async function grantStepDay(supabase: ServiceRoleClient, workspaceId: number, subscriptionId: string, step: RewardedStepId): Promise<boolean> {
+    const item = rewardItemOf(step)
+    const { error: claimError } = await supabase.from('workspace_getting_started').insert<GettingStartedInsert>({ workspace_id: workspaceId, item })
+    if (claimError) return false
+
+    const release = () => supabase.from('workspace_getting_started').delete().eq('workspace_id', workspaceId).eq('item', item)
     try {
-        const extended = await extendTrial(workspace.stripe_subscription_id, GETTING_STARTED_REWARD_DAYS, `getting-started-reward-ws-${workspaceId}`)
-        if (!extended) {
+        if (!(await extendTrial(subscriptionId, DAYS_PER_STEP, `getting-started-ws-${workspaceId}-${STEP_KEYS[step]}`))) {
             await release()
-            return
+            return false
         }
     } catch (err) {
         console.error('[getting started] trial extension failed', err)
         await release()
-        return
+        return false
     }
 
     try {
         const owner = await resolveWorkspaceOwner(workspaceId)
-        if (owner) await captureServer(owner.email, 'trial_extended', { days: GETTING_STARTED_REWARD_DAYS, source: 'getting_started' }, { uuid: deterministicUuid(`trial_extended:getting_started:${workspaceId}`) })
+        if (owner) await captureServer(owner.email, 'trial_extended', { days: DAYS_PER_STEP, source: 'getting_started', step }, { uuid: deterministicUuid(`trial_extended:getting_started:${workspaceId}:${step}`) })
     } catch (err) {
         console.error('[getting started] reward capture failed', err)
     }
+    return true
 }

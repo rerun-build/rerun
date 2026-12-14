@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { dismissGettingStartedAction, restoreGettingStartedAction, skipGettingStartedStepAction } from '@/app/api/_actions/getting-started.actions'
-import { GETTING_STARTED_STEPS, isComplete, progressOf, rewardOf, type GettingStartedState, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
+import { GETTING_STARTED_STEPS, isComplete, isRewardedStep, NO_REWARDS, progressOf, type GettingStartedRewards, type GettingStartedState, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isPhoneStepDone } from '@rerun/cloud/phone'
 import { useForemanStore } from '@/stores/foreman.store'
@@ -16,7 +16,7 @@ const STEP_IDS = new Set<string>(GETTING_STARTED_STEPS.map(step => step.id))
 
 type LiveStep = { step: GettingStartedStepId; complete: boolean }
 
-type SyncResult = { visible: boolean; dismissed?: boolean }
+type SyncResult = { visible: boolean; dismissed?: boolean; rewards?: GettingStartedRewards; mobileApp?: boolean }
 
 async function syncGettingStarted(): Promise<SyncResult> {
     const res = await fetch('/api/getting-started/sync', { method: 'POST' }).catch(() => null)
@@ -27,9 +27,9 @@ async function syncGettingStarted(): Promise<SyncResult> {
 /**
  * The board's checklist, ticked by realtime: every row of `workspace_getting_started` is written by
  * the server the moment the thing exists, wherever it came from. The sync route runs once on
- * mount (it is what says whether the pill is for this user at all) and once more when a live step
- * completes the list, because granting the trial days is the server's call alone. The phone step
- * follows the session's read of `user_phones` instead, the account dialog verifying it.
+ * mount (it is what says whether the pill is for this user at all, and whether they use the mobile
+ * app) and once more each time a step worth a trial day lands, because adding the day is the server's
+ * call alone. The phone step follows the session's read of `user_phones` instead.
  *
  * `onLiveStep` fires from the realtime handler, for a step that lands while the board is open, so
  * the pill can celebrate it; the rows loaded on mount are not news.
@@ -41,6 +41,8 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
     const [items, setItems] = useState<ReadonlySet<string> | null>(null)
     const [visible, setVisible] = useState(false)
     const [dismissed, setDismissed] = useState(false)
+    const [rewards, setRewards] = useState<GettingStartedRewards>(NO_REWARDS)
+    const [mobileApp, setMobileApp] = useState<boolean | null>(null)
     const itemsRef = useRef<ReadonlySet<string>>(new Set())
     const phoneRef = useRef(phoneStatus)
 
@@ -52,6 +54,15 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
         setItems(next)
     }, [workspaceId])
 
+    const sync = useCallback(async () => {
+        const result = await syncGettingStarted()
+        setVisible(result.visible)
+        setDismissed(!!result.dismissed)
+        if (result.rewards) setRewards(result.rewards)
+        if (result.mobileApp !== undefined) setMobileApp(result.mobileApp)
+        return result
+    }, [])
+
     useEffect(() => {
         if (!enabled || !workspaceId) return
         let cancelled = false
@@ -59,6 +70,8 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
             if (cancelled) return
             setVisible(result.visible)
             setDismissed(!!result.dismissed)
+            if (result.rewards) setRewards(result.rewards)
+            if (result.mobileApp !== undefined) setMobileApp(result.mobileApp)
             if (result.visible) void load()
         })
         return () => {
@@ -86,9 +99,8 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
             setDismissed(true)
         }
         if (!STEP_IDS.has(item)) return
-        const complete = isComplete(progressOf(next, phoneRef.current, { sold }))
-        onLiveStep?.({ step: item as GettingStartedStepId, complete })
-        if (complete && !next.has('reward')) void syncGettingStarted()
+        onLiveStep?.({ step: item as GettingStartedStepId, complete: isComplete(progressOf(next, phoneRef.current, { sold, mobileApp })) })
+        if (isRewardedStep(item)) void sync()
     }
 
     useRealtimeSubscription('workspace_getting_started', {
@@ -96,7 +108,7 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
         filter: workspaceId ? { column: 'workspace_id', value: workspaceId } : undefined,
         enabled: enabled && visible && !!workspaceId,
         onInsert: row => land(row.item),
-        // Only the reward claim is ever deleted, when Stripe refused the extension.
+        // Only the claim of a day is ever deleted, when Stripe refused the extension.
         onDelete: row => {
             // Deletes cannot be filtered server side: every workspace's arrive here.
             if (row.workspace_id !== workspaceId) return
@@ -109,14 +121,14 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
 
     // The number verified from the prompt or the account dialog is a live step too, hidden list or
     // not: the ref only moves once the items are in, so a verification that lands before them is not
-    // swallowed. It grants no days, so nothing is asked of the server.
+    // swallowed. It grants no day, so nothing is asked of the server.
     useEffect(() => {
         if (!enabled || !items) return
         const previous = phoneRef.current
         phoneRef.current = phoneStatus
         if (!phoneStatus || !isPhoneStepDone(phoneStatus) || !previous || isPhoneStepDone(previous)) return
-        onLiveStep?.({ step: 'phone', complete: isComplete(progressOf(items, phoneStatus, { sold })) })
-    }, [phoneStatus, enabled, items, onLiveStep, sold])
+        onLiveStep?.({ step: 'phone', complete: isComplete(progressOf(items, phoneStatus, { sold, mobileApp })) })
+    }, [phoneStatus, enabled, items, onLiveStep, sold, mobileApp])
 
     const dismiss = useCallback(() => {
         setVisible(false)
@@ -139,8 +151,8 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
 
     const state = useMemo<GettingStartedState | null>(() => {
         if (!items || !workspace) return null
-        return { progress: progressOf(items, phoneStatus, { sold }), reward: sold ? rewardOf(items, workspace) : null }
-    }, [items, workspace, phoneStatus, sold])
+        return { progress: progressOf(items, phoneStatus, { sold, mobileApp }), rewards: sold ? rewards : NO_REWARDS }
+    }, [items, workspace, phoneStatus, sold, mobileApp, rewards])
 
     return { state: visible ? state : null, dismiss, restore, skip }
 }

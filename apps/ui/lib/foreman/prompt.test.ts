@@ -176,13 +176,13 @@ describe('foremanEngineInstructions and its name', () => {
 
 describe('foremanEngineInstructions and the getting-started checklist', () => {
     it('leads an admin to the next step of a checklist still under way', () => {
-        const text = foremanEngineInstructions(stateWith({ gettingStarted: { phone: null, first_agent: true, ai_provider: false, invite: false, schedule: false, payment_method: false } }))
+        const text = foremanEngineInstructions(stateWith({ gettingStarted: { ai_provider: false, work_tool: false, invite: false, phone: null, mobile_app: null }, firstCoworker: true }))
         expect(text).toContain('The next step: plug in their own AI subscription')
     })
 
     it('leads past the AI subscription once they said "Not now" to the plan card', () => {
-        const text = foremanEngineInstructions(stateWith({ foreman: { subscriptionOffer: { declined: ['first_coworker'] } }, gettingStarted: { phone: null, first_agent: true, ai_provider: false, invite: false, schedule: false, payment_method: false } }), { planCard: true })
-        expect(text).toContain('The next step: invite a teammate')
+        const text = foremanEngineInstructions(stateWith({ foreman: { subscriptionOffer: { declined: ['first_coworker'] } }, gettingStarted: { ai_provider: false, work_tool: false, invite: false, phone: null, mobile_app: null }, firstCoworker: true }), { planCard: true })
+        expect(text).toContain('The next step: connect a work tool to one of their coworkers')
         expect(text).not.toContain('offer_subscription')
     })
 

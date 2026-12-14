@@ -1,10 +1,10 @@
 'use client'
 
-import { GlassStatus } from '@rerun/ui/primitives'
+import { Badge, GlassStatus } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Gauge } from '@/components/ui/gauge'
@@ -14,7 +14,9 @@ import { TooltipLabeled } from '@/components/ui/tooltip'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { ArrowRightIcon, EyeOffIcon, TrophyIcon } from '@/lib/icons'
-import { doneCount, GETTING_STARTED_REWARD_DAYS, nextStep, stepsOf, type GettingStartedProgress, type GettingStartedReward as Reward, type GettingStartedStep, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
+import { DAYS_PER_STEP, doneCount, isRewardedStep, nextStep, stepsOf, type GettingStartedProgress, type GettingStartedRewards, type GettingStartedStep, type GettingStartedStepId, type StepReward } from '@/lib/onboarding/getting-started'
+import { phoneCopyArm } from '@/lib/phone/prompt-copy'
+import { useSession } from '@/supabase/session/SessionProvider'
 import { cn } from '@/lib/utils'
 
 export type OnGettingStartedStep = (step: GettingStartedStep) => void
@@ -52,7 +54,24 @@ export function GettingStartedHeader({ progress, onHide, className }: { progress
     )
 }
 
-function StepRow({ step, done, highlighted, onStep, onSkip }: { step: GettingStartedStep; done: boolean; highlighted: boolean; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep }) {
+// The day a step wins, next to it: to win while it is not done, won once it is.
+function DayBadge({ reward, done }: { reward: StepReward | undefined; done: boolean }) {
+    const t = useTranslations('foreman.gettingStarted.day')
+    if (reward === 'granted')
+        return (
+            <Badge size="xs" tone="neutral" glow={false}>
+                {t('granted', { days: DAYS_PER_STEP })}
+            </Badge>
+        )
+    if (reward !== 'available' || done) return null
+    return (
+        <Badge size="xs" glow={false}>
+            {t('available', { days: DAYS_PER_STEP })}
+        </Badge>
+    )
+}
+
+function StepRow({ step, done, highlighted, reward, onStep, onSkip }: { step: GettingStartedStep; done: boolean; highlighted: boolean; reward?: StepReward; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep }) {
     const t = useTranslations('foreman.gettingStarted.steps')
     const tSkip = useTranslations('foreman.gettingStarted')
     const [skipping, setSkipping] = useState(false)
@@ -64,6 +83,9 @@ function StepRow({ step, done, highlighted, onStep, onSkip }: { step: GettingSta
             .catch(err => console.error('[getting started] skip failed', err))
             .finally(() => setSkipping(false))
     }
+    const { user } = useSession()
+    // The phone line says what the prompt that asks for the number says, in the same arm of its test.
+    const description = step.id === 'phone' && user && phoneCopyArm(user.id) === 'unblock' ? t('phone.descriptionUnblock') : t(`${step.id}.description`)
     // Grok and Gemini show until the machine is known not to run them.
     const { grokOffered, antigravityOffered, loading } = useWorkspaceConnections()
     const providers = step.providers?.filter(provider => (provider !== 'grok' || grokOffered || loading) && (provider !== 'antigravity' || antigravityOffered || loading))
@@ -81,8 +103,11 @@ function StepRow({ step, done, highlighted, onStep, onSkip }: { step: GettingSta
             >
                 <span className="pt-px">{done ? <GlassStatus size="md" /> : <IconBadge tone="neutral" glow={false} />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className={cn('text-sm transition-colors duration-300', skippable ? 'break-words' : 'truncate', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{t(`${step.id}.title`)}</span>
-                    {!done && <span className="text-xs text-muted-foreground">{t(`${step.id}.description`)}</span>}
+                    <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                        <span className={cn('text-sm transition-colors duration-300', skippable ? 'break-words' : 'truncate', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{t(`${step.id}.title`)}</span>
+                        <DayBadge reward={reward} done={done} />
+                    </span>
+                    {!done && <span className="text-xs text-muted-foreground">{description}</span>}
                     {!done && providers && (
                         <span className="mt-1 flex items-center gap-1.5 text-muted-foreground">
                             {providers.map(provider => (
@@ -102,12 +127,12 @@ function StepRow({ step, done, highlighted, onStep, onSkip }: { step: GettingSta
     )
 }
 
-function GettingStartedList({ progress, onStep, onSkip, className }: { progress: GettingStartedProgress; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep; className?: string }) {
+export function GettingStartedList({ progress, rewards, onStep, onSkip, className }: { progress: GettingStartedProgress; rewards: GettingStartedRewards; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep; className?: string }) {
     const next = nextStep(progress)
     return (
         <ul className={cn('flex flex-col gap-0.5', className)}>
             {stepsOf(progress).map(step => (
-                <StepRow key={step.id} step={step} done={!!progress[step.id]} highlighted={next?.id === step.id} onStep={onStep} onSkip={onSkip} />
+                <StepRow key={step.id} step={step} done={!!progress[step.id]} highlighted={next?.id === step.id} reward={isRewardedStep(step.id) ? rewards[step.id] : undefined} onStep={onStep} onSkip={onSkip} />
             ))}
         </ul>
     )
@@ -133,57 +158,21 @@ function Celebration({ title, description, className }: { title: string; descrip
     )
 }
 
-function RewardNote({ title, description, className }: { title: string; description: string; className?: string }) {
-    return (
-        <motion.div key={title} exit={{ opacity: 0 }} className={cn('flex items-center gap-3 rounded-lg border border-dashed border-border px-3 py-2.5', className)}>
-            <Icon icon={TrophyIcon} size="sm" />
-            <span className="flex flex-col gap-0.5">
-                <span className="text-xs font-medium">{title}</span>
-                <span className="text-xs text-muted-foreground">{description}</span>
-            </span>
-        </motion.div>
-    )
+// The whole list done: a plain "all set", the days having been told line by line.
+export function GettingStartedDone({ progress, className }: { progress: GettingStartedProgress; className?: string }) {
+    const t = useTranslations('foreman.gettingStarted.done')
+    const finished = doneCount(progress) === stepsOf(progress).length
+    return <AnimatePresence initial={false}>{finished && <Celebration key="done" title={t('title')} description={t('description')} className={className} />}</AnimatePresence>
 }
 
-/**
- * What finishing is worth. Only a trial wins days; a paid plan finishes on a plain "all set", and
- * has nothing dangled in front of it on the way.
- */
-export function GettingStartedReward({ progress, reward, className }: { progress: GettingStartedProgress; reward: Reward; className?: string }) {
-    const t = useTranslations('foreman.gettingStarted.reward')
-    const total = stepsOf(progress).length
-    const remaining = total - doneCount(progress)
-    const days = GETTING_STARTED_REWARD_DAYS
+type GettingStartedPanelProps = { progress: GettingStartedProgress; rewards: GettingStartedRewards; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep; onHide?: () => void; className?: string }
 
-    let content: ReactNode = null
-    if (reward === 'granted') content = <Celebration key="granted" title={t('grantedTitle', { days })} description={t('grantedDescription')} className={className} />
-    else if (remaining === 0 && reward === 'available') content = <RewardNote key="claiming" title={t('claimingTitle', { days })} description={t('claimingDescription')} className={className} />
-    else if (remaining === 0) content = <Celebration key="done" title={t('doneTitle')} description={t('doneDescription')} className={className} />
-    else if (reward === 'available')
-        content = (
-            <RewardNote
-                key="locked"
-                title={t('lockedTitle', { days })}
-                description={t('lockedDescription', { total, remaining })}
-                className={className}
-            />
-        )
-
-    return (
-        <AnimatePresence mode="wait" initial={false}>
-            {content}
-        </AnimatePresence>
-    )
-}
-
-type GettingStartedPanelProps = { progress: GettingStartedProgress; reward: Reward; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep; onHide?: () => void; className?: string }
-
-export function GettingStartedPanel({ progress, reward, onStep, onSkip, onHide, className }: GettingStartedPanelProps) {
+export function GettingStartedPanel({ progress, rewards, onStep, onSkip, onHide, className }: GettingStartedPanelProps) {
     return (
         <div className={cn('flex flex-col gap-3', className)}>
             <GettingStartedHeader progress={progress} onHide={onHide} />
-            <GettingStartedList progress={progress} onStep={onStep} onSkip={onSkip} />
-            <GettingStartedReward progress={progress} reward={reward} />
+            <GettingStartedList progress={progress} rewards={rewards} onStep={onStep} onSkip={onSkip} />
+            <GettingStartedDone progress={progress} />
         </div>
     )
 }

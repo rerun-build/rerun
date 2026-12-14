@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Verificați numărul de telefon",
-                "description": "Securizați-vă contul și primiți vești de la coworkeri pe WhatsApp sau prin SMS."
-            },
-            "first_agent": {
-                "title": "Creați primul coworker",
-                "description": "Un coleg care lucrează cât timp lipsiți."
+                "description": "Primiți pe WhatsApp rezultatele coworkerilor și cererile lor de aprobare pe durata perioadei de probă.",
+                "descriptionUnblock": "Coworkerul dumneavoastră vă anunță pe WhatsApp imediat ce termină sau are nevoie de acordul dumneavoastră."
             },
             "ai_provider": {
                 "title": "Conectați abonamentul AI",
@@ -90,30 +87,27 @@
                 "title": "Invitați un coleg",
                 "description": "Partajați coworkerii cu persoanele cu care lucrați."
             },
-            "schedule": {
-                "title": "Programați o sarcină recurentă",
-                "description": "Puneți unul dintre coworkeri pe pilot automat."
+            "work_tool": {
+                "title": "Conectați un instrument de lucru la coworkerul dumneavoastră",
+                "description": "LinkedIn, WhatsApp, Gmail… ca să lucreze acolo unde lucrați dumneavoastră."
             },
-            "payment_method": {
-                "title": "Adăugați o metodă de plată",
-                "description": "Coworkerii continuă să lucreze după perioada de probă. Nu se percepe nimic astăzi."
+            "mobile_app": {
+                "title": "Instalați aplicația mobilă",
+                "description": "Coworkerii dumneavoastră în buzunar, iar cererile lor în notificări."
             }
         },
-        "reward": {
-            "grantedTitle": "{days, plural, one {# zi adăugată} few {# zile adăugate} other {# de zile adăugate}} la perioada de probă",
-            "grantedDescription": "Spațiul de lucru este gata. Bucurați-vă de timpul suplimentar.",
-            "claimingTitle": "Adăugăm {days, plural, one {# zi} few {# zile} other {# de zile}} la perioada de probă",
-            "claimingDescription": "Un moment.",
-            "doneTitle": "Spațiul de lucru este gata",
-            "doneDescription": "Coworkerii pot lucra acum singuri.",
-            "lockedTitle": "Primiți încă {days, plural, one {# zi} few {# zile} other {# de zile}} de probă gratuită",
-            "lockedDescription": "Finalizați cei {total} pași de mai sus. {remaining, plural, one {Mai rămâne #} few {Mai rămân #} other {Mai rămân #}}."
-        },
         "prompts": {
-            "first_agent": "Ajutați-mă să creez primul meu coworker",
             "ai_provider": "Ajutați-mă să conectez abonamentul Claude, ChatGPT, SuperGrok sau Google AI, ori o cheie API",
             "invite": "Ajutați-mă să invit un coleg în spațiul meu de lucru",
-            "schedule": "Programați o sarcină recurentă pentru unul dintre coworkerii mei"
+            "work_tool": "Ajutați-mă să conectez un instrument de lucru la coworkerul meu, de exemplu LinkedIn, WhatsApp sau Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, one {# zi} few {# zile} other {# de zile}} cadou",
+            "granted": "{days, plural, one {# zi adăugată} few {# zile adăugate} other {# de zile adăugate}}"
+        },
+        "done": {
+            "title": "Spațiul de lucru este gata",
+            "description": "Coworkerii pot lucra acum singuri."
         }
     },
     "agentTabs": {

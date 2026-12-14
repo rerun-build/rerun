@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "驗證您的手機號碼",
-                "description": "保護您的帳號，並透過 WhatsApp 或簡訊接收同事的消息。"
-            },
-            "first_agent": {
-                "title": "建立您的第一位同事",
-                "description": "在您不在時也持續工作的隊友。"
+                "description": "試用期間，在 WhatsApp 上接收您的同事的工作成果和核准請求。",
+                "descriptionUnblock": "您的同事一完成工作或需要您核准，就會透過 WhatsApp 通知您。"
             },
             "ai_provider": {
                 "title": "接上您的 AI 訂閱方案",
@@ -90,30 +87,27 @@
                 "title": "邀請隊友",
                 "description": "與您的工作夥伴分享您的同事。"
             },
-            "schedule": {
-                "title": "排程週期性任務",
-                "description": "讓您的一位同事自動執行。"
+            "work_tool": {
+                "title": "為您的同事連接一個工作工具",
+                "description": "LinkedIn、WhatsApp、Gmail……讓同事在您工作的地方工作。"
             },
-            "payment_method": {
-                "title": "新增付款方式",
-                "description": "讓您的同事在試用結束後繼續工作。今天不會收取任何費用。"
+            "mobile_app": {
+                "title": "安裝行動應用程式",
+                "description": "您的同事就在口袋裡，他們的請求會出現在通知中。"
             }
         },
-        "reward": {
-            "grantedTitle": "已為您的試用延長 {days} 天",
-            "grantedDescription": "您的工作區已全部設定完成。好好享受額外的時間吧。",
-            "claimingTitle": "正在為您的試用延長 {days} 天",
-            "claimingDescription": "請稍候。",
-            "doneTitle": "您的工作區已全部設定完成",
-            "doneDescription": "您的同事現在可以自行執行了。",
-            "lockedTitle": "再獲得 {days} 天免費試用",
-            "lockedDescription": "完成上方 {total} 個步驟，還剩 {remaining} 個。"
-        },
         "prompts": {
-            "first_agent": "幫我建立我的第一位同事",
             "ai_provider": "幫我連結我的 Claude、ChatGPT、SuperGrok 或 Google AI 訂閱方案，或 API 金鑰",
             "invite": "幫我邀請隊友加入我的工作區",
-            "schedule": "為我的一位同事排程週期性任務"
+            "work_tool": "幫我為同事連接一個工作工具，例如 LinkedIn、WhatsApp 或 Gmail"
+        },
+        "day": {
+            "available": "額外贈送 {days, plural, other {#}} 天",
+            "granted": "已增加 {days, plural, other {#}} 天"
+        },
+        "done": {
+            "title": "您的工作區已全部設定完成",
+            "description": "您的同事現在可以自行執行了。"
         }
     },
     "agentTabs": {

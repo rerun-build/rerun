@@ -3,12 +3,11 @@ import { isComplete, stepsOf, type GettingStartedProgress, type GettingStartedSt
 // What each step is, said to the Chief of Staff, then how it gets it done in a conversation with what
 // it holds there: `panels` when open_settings opens the panel it names, which only the web app draws.
 const STEP_NOTES: Record<GettingStartedStepId, [what: string, how?: (panels: boolean) => string]> = {
-    phone: ['verify their phone number', () => ', from their account'],
-    first_agent: ['create their first coworker, for the job they told you they want off their plate'],
     ai_provider: ['plug in their own AI subscription or an API key', panels => `, from the AI providers panel${panels ? ' (open_settings on ai_providers)' : ''}`],
+    work_tool: ['connect a work tool to one of their coworkers (LinkedIn, WhatsApp, Gmail, the app they use most), so it works where they work', () => ': from that coworker, with the tools you hold to connect an app'],
     invite: ['invite a teammate', () => ': ask for the addresses with ask_user, then invite_members with the ones they confirm'],
-    schedule: ['give one of their coworkers a recurring task, so it works without being asked'],
-    payment_method: ['add a payment method', panels => `, from the billing panel${panels ? ' (open_settings on billing)' : ''}; nothing is charged today`],
+    phone: ['verify their phone number', () => ', from their account'],
+    mobile_app: ['install the Rerun mobile app', () => ', from the QR code of the menu of the board'],
 }
 
 // Where the plan card is drawn, the AI subscription is led to through it rather than the panel.
@@ -19,10 +18,14 @@ const AI_PROVIDER_THROUGH_CARD = ': call offer_subscription with moment first_co
 // check-in talks to nobody and holds none of the tools a step is done with: it is told what the
 // step is, never how.
 //
-// `planCard`: the turn is read where the plan card is drawn (drawsPlanCard). `offerDeclined`: they
+// `planCard`: the turn is read where the plan card is drawn (drawsPlanCard). `firstCoworker`: the
+// workspace already has one, so the card that follows the first is behind it. `offerDeclined`: they
 // answered "Not now" to that card, so the AI subscription is no longer a step to lead them to; only the
 // one relaunch on a low credit brings it back (subscriptionRelaunchBlock).
-export function checklistBlock(progress: GettingStartedProgress | null | undefined, { checkin = false, planCard = false, offerDeclined = false, panels = true }: { checkin?: boolean; planCard?: boolean; offerDeclined?: boolean; panels?: boolean } = {}): string | null {
+export function checklistBlock(
+    progress: GettingStartedProgress | null | undefined,
+    { checkin = false, planCard = false, offerDeclined = false, panels = true, firstCoworker = false }: { checkin?: boolean; planCard?: boolean; offerDeclined?: boolean; panels?: boolean; firstCoworker?: boolean } = {},
+): string | null {
     if (!progress || isComplete(progress)) return null
     const steps = stepsOf(progress)
     const next = steps.find(step => !progress[step.id] && !(offerDeclined && step.id === 'ai_provider'))
@@ -35,7 +38,7 @@ export function checklistBlock(progress: GettingStartedProgress | null | undefin
               'Lead them there, one step at a time: once what they asked for is handled, offer that next step in one line, never the whole list, and never instead of answering them. When they say not now, drop it for this conversation.',
               'When you tell them you will come back to it later, create in the same turn a routine of your own with schedule_create and checkIn set to true for that day.',
           ]
-    const offerAtFirstCoworker = planCard && !checkin && !offerDeclined && !progress.first_agent && !progress.ai_provider ? FIRST_COWORKER_OFFER : null
+    const offerAtFirstCoworker = planCard && !checkin && !offerDeclined && !firstCoworker && !progress.ai_provider ? FIRST_COWORKER_OFFER : null
     return [`This workspace is still getting started: ${done.length} of ${steps.length} steps of its checklist are done.`, done.length ? `Done: ${done.join('; ')}.` : null, `The next step: ${note(next.id)}.`, ...lead, offerAtFirstCoworker].filter(Boolean).join('\n')
 }
 

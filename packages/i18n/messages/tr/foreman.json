@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Telefon numaranızı doğrulayın",
-                "description": "Hesabınızı güvenceye alın ve coworker'larınızdan WhatsApp veya SMS ile haber alın."
-            },
-            "first_agent": {
-                "title": "İlk coworker'ınızı oluşturun",
-                "description": "Siz yokken çalışan bir ekip arkadaşı."
+                "description": "Deneme süreniz boyunca coworker'larınızın sonuçlarını ve onay isteklerini WhatsApp'tan alın.",
+                "descriptionUnblock": "Coworker'ınız işi bittiğinde veya onayınıza ihtiyaç duyduğunda size WhatsApp'tan haber verir."
             },
             "ai_provider": {
                 "title": "Yapay zeka aboneliğinizi bağlayın",
@@ -90,30 +87,27 @@
                 "title": "Bir ekip arkadaşı davet edin",
                 "description": "Coworker'larınızı birlikte çalıştığınız kişilerle paylaşın."
             },
-            "schedule": {
-                "title": "Yinelenen bir görev planlayın",
-                "description": "Coworker'larınızdan birini otomatik pilota alın."
+            "work_tool": {
+                "title": "Coworker'ınıza bir iş aracı bağlayın",
+                "description": "LinkedIn, WhatsApp, Gmail… böylece siz nerede çalışıyorsanız o da orada çalışır."
             },
-            "payment_method": {
-                "title": "Ödeme yöntemi ekleyin",
-                "description": "Denemeniz bittiğinde coworker'larınız çalışmaya devam etsin. Bugün hiçbir ücret alınmaz."
+            "mobile_app": {
+                "title": "Mobil uygulamayı yükleyin",
+                "description": "Coworker'larınız cebinizde, istekleri bildirimlerinizde."
             }
         },
-        "reward": {
-            "grantedTitle": "Denemenize {days} gün eklendi",
-            "grantedDescription": "Çalışma alanınız hazır. Ek sürenin tadını çıkarın.",
-            "claimingTitle": "Denemenize {days} gün ekleniyor",
-            "claimingDescription": "Bir saniye.",
-            "doneTitle": "Çalışma alanınız hazır",
-            "doneDescription": "Coworker'larınız artık kendi başlarına çalışabilir.",
-            "lockedTitle": "{days} gün daha ücretsiz deneme kazanın",
-            "lockedDescription": "Yukarıdaki {total} adımı tamamlayın. Kalan: {remaining}."
-        },
         "prompts": {
-            "first_agent": "İlk coworker'ımı oluşturmama yardım et",
             "ai_provider": "Claude, ChatGPT, SuperGrok veya Google AI aboneliğimi ya da bir API anahtarını bağlamama yardım et",
             "invite": "Çalışma alanıma bir ekip arkadaşı davet etmeme yardım et",
-            "schedule": "Coworker'larımdan biri için yinelenen bir görev planla"
+            "work_tool": "Coworker'ıma LinkedIn, WhatsApp veya Gmail gibi bir iş aracı bağlamam için yardım et"
+        },
+        "day": {
+            "available": "+{days, plural, one {# gün} other {# gün}} bizden",
+            "granted": "{days, plural, one {# gün eklendi} other {# gün eklendi}}"
+        },
+        "done": {
+            "title": "Çalışma alanınız hazır",
+            "description": "Coworker'larınız artık kendi başlarına çalışabilir."
         }
     },
     "agentTabs": {

@@ -104,44 +104,38 @@
         "steps": {
             "phone": {
                 "title": "Verify your phone number",
-                "description": "Secure your account and hear from your coworkers on WhatsApp or SMS."
+                "description": "Get your coworkers' results and approval requests on WhatsApp during your trial.",
+                "descriptionUnblock": "Your coworker pings you on WhatsApp as soon as it's done or needs your OK."
             },
-            "first_agent": {
-                "title": "Create your first coworker",
-                "description": "A teammate that works while you are away."
+            "mobile_app": {
+                "title": "Install the mobile app",
+                "description": "Your coworkers in your pocket, and their requests in your notifications."
             },
             "ai_provider": {
                 "title": "Plug in your AI subscription",
                 "description": "Claude, ChatGPT, SuperGrok, Google AI or your own API key."
             },
+            "work_tool": {
+                "title": "Connect a work tool to your coworker",
+                "description": "LinkedIn, WhatsApp, Gmail… so it works where you work."
+            },
             "invite": {
                 "title": "Invite a teammate",
                 "description": "Share your coworkers with the people you work with."
-            },
-            "schedule": {
-                "title": "Schedule a recurring task",
-                "description": "Put one of your coworkers on autopilot."
-            },
-            "payment_method": {
-                "title": "Add a payment method",
-                "description": "Keep your coworkers running when your trial ends. Nothing is charged today."
             }
         },
-        "reward": {
-            "grantedTitle": "{days} days added to your trial",
-            "grantedDescription": "Your workspace is all set. Enjoy the extra time.",
-            "claimingTitle": "Adding {days} days to your trial",
-            "claimingDescription": "One moment.",
-            "doneTitle": "Your workspace is all set",
-            "doneDescription": "Your coworkers can run on their own now.",
-            "lockedTitle": "Get {days} more free trial days",
-            "lockedDescription": "Complete the {total} steps above. {remaining} to go."
-        },
         "prompts": {
-            "first_agent": "Help me create my first coworker",
             "ai_provider": "Help me connect my Claude, ChatGPT, SuperGrok or Google AI subscription, or an API key",
             "invite": "Help me invite a teammate to my workspace",
-            "schedule": "Schedule a recurring task for one of my coworkers"
+            "work_tool": "Help me connect a work tool to my coworker, like LinkedIn, WhatsApp or Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, one {# day} other {# days}} on us",
+            "granted": "{days, plural, one {# day} other {# days}} added"
+        },
+        "done": {
+            "title": "Your workspace is all set",
+            "description": "Your coworkers can run on their own now."
         }
     },
     "agentTabs": {

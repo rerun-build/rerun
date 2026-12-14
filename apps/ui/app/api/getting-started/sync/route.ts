@@ -1,14 +1,18 @@
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
-import { catchUpEngineSteps, catchUpPaymentMethod, grantGettingStartedReward, markGettingStarted, readGettingStartedItems, reportGettingStartedSteps } from '@/app/api/_services/getting-started.service'
+import { catchUpEngineSteps, catchUpPaymentMethod, grantGettingStartedRewards, markGettingStarted, readGettingStartedItems, reportGettingStartedSteps } from '@/app/api/_services/getting-started.service'
+import { selectCount } from '@/supabase/supabase-helpers'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { RERUN_CLOUD } from '@rerun/cloud/edition'
 
 // A route and not a server action: the catch-up can wait on a slow machine, and server actions run
 // one after the other, so every action fired on the board's first paint would queue behind it.
 //
-// Run on the board's first paint, and again once the pill is full. Realtime ticks every step
-// the moment it happens; this only catches up on what the machine did before it could say so and
-// on a card put on file outside the checklist, and is the one place the trial days are granted. It
-// is also where the steps a trigger ticked reach analytics, the trigger having no way to say so.
-// `dismissed` tells the profile menu the list is only hidden, and can be brought back.
+// Run on the board's first paint, and again each time a step worth a trial day is done. Realtime
+// ticks every step the moment it happens; this only catches up on what the machine did before it
+// could say so and on a card put on file outside the checklist, and is the one place the trial days
+// are granted. It is also where the steps a trigger ticked reach analytics, the trigger having no way
+// to say so. `dismissed` tells the profile menu the list is only hidden, and can be brought back.
+// `mobileApp` is whether this person has opened the mobile app: a day it called the hub.
 export async function POST(): Promise<Response> {
     let ctx: Awaited<ReturnType<typeof requireWorkspaceContext>>
     try {
@@ -26,6 +30,8 @@ export async function POST(): Promise<Response> {
     await markGettingStarted(ctx.supabase, workspaceId, found)
     for (const item of found) items.add(item)
 
-    await grantGettingStartedReward(ctx.supabase, workspaceId, items)
-    return Response.json({ visible: true })
+    const [rewards, { data: appDays }] = await Promise.all([grantGettingStartedRewards(ctx.supabase, workspaceId, items), selectCount(ctx.supabase, 'app_build_days', { user_id: ctx.userId })])
+    // The app is only offered where Rerun Cloud runs, and never under an organization's brand.
+    const mobileApp = RERUN_CLOUD && !isManagedWorkspace(ctx.workspace) ? (appDays ?? 0) > 0 : undefined
+    return Response.json({ visible: true, rewards, mobileApp })
 }

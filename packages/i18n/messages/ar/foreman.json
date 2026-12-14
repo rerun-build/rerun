@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "تحقق من رقم هاتفك",
-                "description": "أمّن حسابك وتلقَّ أخبار زملائك عبر WhatsApp أو الرسائل النصية."
-            },
-            "first_agent": {
-                "title": "أنشئ زميلك الأول",
-                "description": "عضو في الفريق يعمل أثناء غيابك."
+                "description": "استلم نتائج زملائك وطلبات الموافقة منهم على WhatsApp خلال فترتك التجريبية.",
+                "descriptionUnblock": "يرسل لك زميلك رسالة على WhatsApp فور انتهائه أو حين يحتاج إلى موافقتك."
             },
             "ai_provider": {
                 "title": "اربط اشتراكك في الذكاء الاصطناعي",
@@ -90,30 +87,27 @@
                 "title": "ادعُ عضوًا في الفريق",
                 "description": "شارك زملاءك مع الأشخاص الذين تعمل معهم."
             },
-            "schedule": {
-                "title": "جدول مهمة متكررة",
-                "description": "اجعل أحد زملائك يعمل تلقائيًا."
+            "work_tool": {
+                "title": "اربط أداة عمل بزميلك",
+                "description": "LinkedIn وWhatsApp وGmail… ليعمل حيث تعمل أنت."
             },
-            "payment_method": {
-                "title": "أضف وسيلة دفع",
-                "description": "أبقِ زملاءك يعملون عند انتهاء فترتك التجريبية. لن يُخصم شيء اليوم."
+            "mobile_app": {
+                "title": "ثبّت تطبيق الجوال",
+                "description": "زملاؤك في جيبك، وطلباتهم في إشعاراتك."
             }
         },
-        "reward": {
-            "grantedTitle": "أُضيف {days, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}} إلى فترتك التجريبية",
-            "grantedDescription": "مساحة العمل جاهزة تمامًا. استمتع بالوقت الإضافي.",
-            "claimingTitle": "جارٍ إضافة {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} إلى فترتك التجريبية",
-            "claimingDescription": "لحظة واحدة.",
-            "doneTitle": "مساحة العمل جاهزة تمامًا",
-            "doneDescription": "يمكن لزملائك العمل بمفردهم الآن.",
-            "lockedTitle": "احصل على {days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} إضافية من الفترة التجريبية المجانية",
-            "lockedDescription": "أكمل الخطوات الـ {total} أعلاه. المتبقي: {remaining}."
-        },
         "prompts": {
-            "first_agent": "ساعدني في إنشاء زميلي الأول",
             "ai_provider": "ساعدني في ربط اشتراكي في Claude أو ChatGPT أو SuperGrok أو Google AI، أو مفتاح API",
             "invite": "ساعدني في دعوة عضو في الفريق إلى مساحة عملي",
-            "schedule": "جدول مهمة متكررة لأحد زملائي"
+            "work_tool": "ساعدني في ربط أداة عمل بزميلي، مثل LinkedIn أو WhatsApp أو Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}} هدية",
+            "granted": "أُضيف {days, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}"
+        },
+        "done": {
+            "title": "مساحة العمل جاهزة تمامًا",
+            "description": "يمكن لزملائك العمل بمفردهم الآن."
         }
     },
     "agentTabs": {

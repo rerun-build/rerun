@@ -76,11 +76,8 @@
         "steps": {
             "phone": {
                 "title": "Verifique seu número de telefone",
-                "description": "Proteja sua conta e receba notícias dos seus coworkers por WhatsApp ou SMS."
-            },
-            "first_agent": {
-                "title": "Crie seu primeiro coworker",
-                "description": "Um colega que trabalha enquanto você está fora."
+                "description": "Receba no WhatsApp os resultados dos seus coworkers e os pedidos de aprovação durante o seu teste.",
+                "descriptionUnblock": "Seu coworker avisa você no WhatsApp assim que termina ou precisa da sua aprovação."
             },
             "ai_provider": {
                 "title": "Conecte sua assinatura de IA",
@@ -90,30 +87,27 @@
                 "title": "Convide um colega",
                 "description": "Compartilhe seus coworkers com as pessoas com quem você trabalha."
             },
-            "schedule": {
-                "title": "Agende uma tarefa recorrente",
-                "description": "Coloque um dos seus coworkers no piloto automático."
+            "work_tool": {
+                "title": "Conecte uma ferramenta de trabalho ao seu coworker",
+                "description": "LinkedIn, WhatsApp, Gmail… para ele trabalhar onde você trabalha."
             },
-            "payment_method": {
-                "title": "Adicione uma forma de pagamento",
-                "description": "Mantenha seus coworkers rodando quando o teste acabar. Nada é cobrado hoje."
+            "mobile_app": {
+                "title": "Instale o app para celular",
+                "description": "Seus coworkers no bolso e os pedidos deles nas suas notificações."
             }
         },
-        "reward": {
-            "grantedTitle": "{days} dias adicionados ao seu teste",
-            "grantedDescription": "Seu workspace está pronto. Aproveite o tempo extra.",
-            "claimingTitle": "Adicionando {days} dias ao seu teste",
-            "claimingDescription": "Só um momento.",
-            "doneTitle": "Seu workspace está pronto",
-            "doneDescription": "Seus coworkers já podem rodar sozinhos.",
-            "lockedTitle": "Ganhe mais {days} dias de teste grátis",
-            "lockedDescription": "Conclua as {total} etapas acima. Faltam {remaining}."
-        },
         "prompts": {
-            "first_agent": "Me ajude a criar meu primeiro coworker",
             "ai_provider": "Me ajude a conectar minha assinatura do Claude, do ChatGPT, do SuperGrok ou do Google AI, ou uma chave de API",
             "invite": "Me ajude a convidar um colega para o meu workspace",
-            "schedule": "Agende uma tarefa recorrente para um dos meus coworkers"
+            "work_tool": "Me ajude a conectar uma ferramenta de trabalho ao meu coworker, como LinkedIn, WhatsApp ou Gmail"
+        },
+        "day": {
+            "available": "+{days, plural, one {# dia} other {# dias}} por nossa conta",
+            "granted": "{days, plural, one {# dia adicionado} other {# dias adicionados}}"
+        },
+        "done": {
+            "title": "Seu workspace está pronto",
+            "description": "Seus coworkers já podem rodar sozinhos."
         }
     },
     "agentTabs": {

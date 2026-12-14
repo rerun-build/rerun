@@ -8,8 +8,8 @@ import { GettingStartedPopover } from '@/components/foreman/getting-started/Gett
 import { useGettingStarted } from '@/hooks/useGettingStarted'
 import type { GettingStartedStep } from '@/lib/onboarding/getting-started'
 import { useAccountStore } from '@/stores/account.store'
-import { useBillingStore } from '@/stores/billing.store'
 import { useForemanStore } from '@/stores/foreman.store'
+import { useMobileAppStore } from '@/stores/mobile-app.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
@@ -50,9 +50,8 @@ export function GettingStartedPill() {
     const handleStep = (step: GettingStartedStep) => {
         setOpen(false)
         track('getting_started_step_clicked', { step: step.id })
-        // The billing dialog takes the card: beside a running trial it offers to pay at its end.
         if (step.id === 'phone') useAccountStore.getState().openAccount('sign-in', 'phone')
-        else if (step.id === 'payment_method') useBillingStore.getState().openBilling(undefined, 'getting_started')
+        else if (step.id === 'mobile_app') useMobileAppStore.getState().setOpen(true)
         else if (step.panel) useWorkspaceSettingsStore.getState().openWorkspacePanel(step.panel)
         else if (step.prompt) useForemanStore.getState().askForeman(t.has(step.id as never) ? t(step.id as never) : step.prompt)
     }
