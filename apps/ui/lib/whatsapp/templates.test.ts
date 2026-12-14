@@ -97,7 +97,8 @@ describe('the language of a message', () => {
     it('reads the person\'s language only where the template is approved in it', () => {
         for (const key of WHATSAPP_TEMPLATE_KEYS) {
             const approved: readonly string[] = WHATSAPP_TEMPLATES[key].languages
-            expect(approved).toContain('en')
+            // English first: a template is approved in English before any other language, or not yet at all.
+            if (approved.length) expect(approved).toContain('en')
             expect(templateLanguage(key, 'fr')).toBe(approved.includes('fr') ? 'fr' : 'en')
             expect(templateLanguage(key, 'en')).toBe('en')
         }

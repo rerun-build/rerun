@@ -80,6 +80,14 @@ export function pendingActionPhrase(request: string, language: WhatsAppLanguage)
     )
 }
 
+export function workActionPhrase(context: string, tool: string, language: WhatsAppLanguage): Promise<string | null> {
+    return phrase(
+        `The phrase completes: "Connect ${tool} and I can <phrase> for you, even when your computer is off." It is one concrete job this coworker could do in ${tool} for this company, picked from what the company told us it needs, as a verb phrase starting with a lower-case verb, without "to". Examples: "reply to your new leads within the hour", "follow up with the prospects who went quiet".`,
+        context,
+        language,
+    )
+}
+
 export function weeklyIdeaPhrase(context: string, language: WhatsAppLanguage): Promise<string | null> {
     return phrase(
         `The phrase completes: "What if, every week, you got <phrase>?" It is one weekly deliverable this coworker could produce for this company, picked from what the company told us it needs. The phrase itself begins with the word "a", "an" or "your", since the sentence before it has no article. Examples: "a digest of everything your 5 competitors post on LinkedIn", "a list of 10 companies hiring in your market".`,

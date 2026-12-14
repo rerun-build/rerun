@@ -13,6 +13,7 @@ vi.mock('./trial-phrases', () => ({
     teaserPhrase: vi.fn(),
     pendingActionPhrase: vi.fn(),
     weeklyIdeaPhrase: vi.fn(),
+    workActionPhrase: vi.fn(),
 }))
 vi.mock('@/ee/lib/lifecycle/recipient', () => ({ loadFirstName: vi.fn(async () => 'Lucien') }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(async () => null) }))

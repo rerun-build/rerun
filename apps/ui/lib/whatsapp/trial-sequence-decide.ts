@@ -13,6 +13,8 @@ const SLOT_WINDOW_MS = 6 * HOUR_MS
 const DAILY_CAP_MS = 20 * HOUR_MS
 // "9 jobs done" carries the recap, "1 jobs done" reads as an accusation.
 const RECAP_MIN_TASKS = 2
+// The actions are asked for on the slots of day 0, 1 and 2; day 3 asks what is blocking.
+const LAST_ACTION_DAY = 2
 
 export type TrialMessageKey =
     | 'trial_first_job_done'
@@ -22,6 +24,19 @@ export type TrialMessageKey =
     | 'trial_anything_blocking'
     | 'trial_needs_your_ok'
     | 'trial_week_recap'
+    | 'trial_connect_ai'
+    | 'trial_connect_channels'
+    | 'trial_invite_team'
+
+// The three actions that make a trial pay off, in the order the messages ask for them, each with the
+// message that asks for it.
+export const ACTION_MESSAGES = [
+    { action: 'ai', key: 'trial_connect_ai' },
+    { action: 'tool', key: 'trial_connect_channels' },
+    { action: 'team', key: 'trial_invite_team' },
+] as const satisfies readonly { action: string; key: TrialMessageKey }[]
+
+export type TrialAction = (typeof ACTION_MESSAGES)[number]['action']
 
 export type TrialRun = { at: Date; scheduled: boolean }
 
@@ -38,6 +53,12 @@ export type TrialSignals = {
     chats: Date[]
     hasSchedule: boolean
     waitingOnThem: boolean
+    // Which of the three actions the workspace has done (its AI, a work tool, a teammate).
+    done: Record<TrialAction, boolean>
+    // The messages already sent during this trial: none goes out twice.
+    sent: ReadonlySet<string>
+    // The messages Bird can send right now: an action's message is skipped until its template is approved.
+    sendable: (key: TrialMessageKey) => boolean
 }
 
 // The first days count from the start of the trial, the recap from its end: a trial the Getting
@@ -92,6 +113,13 @@ export function pickTrialMessage(signals: TrialSignals, slot: TrialSlot, now: Da
     if (slot.day === slot.lastDay && signals.cancelled) return { skip: 'access_ending' }
 
     if (signals.waitingOnThem && !signals.askedForOk) return { key: 'trial_needs_your_ok', day: slot.day }
+
+    // The first three days ask for the first action not done yet, each message once; once they are
+    // done (or asked for), the day's own message speaks.
+    if (slot.day <= LAST_ACTION_DAY && slot.day !== slot.lastDay) {
+        const ask = ACTION_MESSAGES.find(({ action, key }) => !signals.done[action] && !signals.sent.has(key) && signals.sendable(key))
+        if (ask) return { key: ask.key, day: slot.day }
+    }
 
     const key = plannedMessage(signals, slot)
     return key ? { key, day: slot.day } : { skip: 'nothing_to_say' }

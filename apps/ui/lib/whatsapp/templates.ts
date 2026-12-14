@@ -22,7 +22,17 @@ export const WHATSAPP_TEMPLATES = {
     trial_anything_blocking: { slug: 'rerun_trial_anything_blocking', category: 'marketing', languages: ['en'] },
     trial_needs_your_ok: { slug: 'rerun_trial_needs_your_ok', category: 'marketing', languages: ['en'] },
     trial_week_recap: { slug: 'rerun_trial_week_recap', category: 'marketing', languages: ['en'] },
+    // The three actions that make a trial pay off, each worth a trial day. Written for Bird in en, fr
+    // and pt-BR (.context of RER-1079), not approved yet: nothing sends them until a language is.
+    trial_connect_ai: { slug: 'rerun_trial_connect_ai', category: 'marketing', languages: [] },
+    trial_connect_channels: { slug: 'rerun_trial_connect_channels', category: 'marketing', languages: [] },
+    trial_invite_team: { slug: 'rerun_trial_invite_team', category: 'marketing', languages: [] },
 } as const satisfies Record<string, { slug: string; category: WhatsAppCategory; languages: readonly WhatsAppLanguage[] }>
+
+// A template sends once Bird has approved it in at least one language.
+export function isTemplateApproved(key: WhatsAppTemplateKey): boolean {
+    return WHATSAPP_TEMPLATES[key].languages.length > 0
+}
 
 export type WhatsAppTemplateKey = keyof typeof WHATSAPP_TEMPLATES
 export const WHATSAPP_TEMPLATE_KEYS = Object.keys(WHATSAPP_TEMPLATES) as WhatsAppTemplateKey[]
@@ -72,10 +82,39 @@ function build(key: WhatsAppTemplateKey, { language = 'en', imageUrl, body, path
 
 // The words a message slots in when it has nothing of the person's own to say, in each language a
 // template can be approved in.
-const FALLBACK_WORDS: Record<WhatsAppLanguage, { greeting: string; yourCoworkers: string; and: string; others: (count: number) => string; yourBusiness: string; neverChatted: string }> = {
-    en: { greeting: 'Hey', yourCoworkers: 'your coworkers', and: 'and', others: count => `${count} ${count === 1 ? 'other' : 'others'}`, yourBusiness: 'your business', neverChatted: 'you signed up' },
-    fr: { greeting: 'Salut', yourCoworkers: 'tes coworkers', and: 'et', others: count => `${count} ${count === 1 ? 'autre' : 'autres'}`, yourBusiness: 'ton entreprise', neverChatted: 'ton inscription' },
-    'pt-BR': { greeting: 'Oi', yourCoworkers: 'seus coworkers', and: 'e', others: count => `${count} ${count === 1 ? 'outro' : 'outros'}`, yourBusiness: 'sua empresa', neverChatted: 'seu cadastro' },
+type FallbackWords = { greeting: string; yourCoworkers: string; and: string; others: (count: number) => string; yourBusiness: string; neverChatted: string; aWorkTool: string; aWorkAction: string }
+
+const FALLBACK_WORDS: Record<WhatsAppLanguage, FallbackWords> = {
+    en: {
+        greeting: 'Hey',
+        yourCoworkers: 'your coworkers',
+        and: 'and',
+        others: count => `${count} ${count === 1 ? 'other' : 'others'}`,
+        yourBusiness: 'your business',
+        neverChatted: 'you signed up',
+        aWorkTool: 'your LinkedIn or your WhatsApp',
+        aWorkAction: 'reply to your messages and follow up with your contacts',
+    },
+    fr: {
+        greeting: 'Salut',
+        yourCoworkers: 'tes coworkers',
+        and: 'et',
+        others: count => `${count} ${count === 1 ? 'autre' : 'autres'}`,
+        yourBusiness: 'ton entreprise',
+        neverChatted: 'ton inscription',
+        aWorkTool: 'ton LinkedIn ou ton WhatsApp',
+        aWorkAction: 'répondre à tes messages et relancer tes contacts',
+    },
+    'pt-BR': {
+        greeting: 'Oi',
+        yourCoworkers: 'seus coworkers',
+        and: 'e',
+        others: count => `${count} ${count === 1 ? 'outro' : 'outros'}`,
+        yourBusiness: 'sua empresa',
+        neverChatted: 'seu cadastro',
+        aWorkTool: 'seu LinkedIn ou seu WhatsApp',
+        aWorkAction: 'responder às suas mensagens e acompanhar seus contatos',
+    },
 }
 
 export function fallbackWords(language: WhatsAppLanguage) {
@@ -129,6 +168,18 @@ export function trialAnythingBlockingMessage(input: CoworkerVoice & { lastDay: s
 
 export function trialNeedsYourOkMessage(input: CoworkerVoice & { action: string }): WhatsAppMessage {
     return voiced('trial_needs_your_ok', input, { action: input.action })
+}
+
+export function trialConnectAiMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
+    return voiced('trial_connect_ai', input, { coworker: input.coworker })
+}
+
+export function trialConnectChannelsMessage(input: CoworkerVoice & { coworker: string; tool: string; action: string }): WhatsAppMessage {
+    return voiced('trial_connect_channels', input, { coworker: input.coworker, tool: input.tool, action: input.action })
+}
+
+export function trialInviteTeamMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
+    return voiced('trial_invite_team', input, { coworker: input.coworker })
 }
 
 export function trialWeekRecapMessage(input: CoworkerVoice & { taskCount: number }): WhatsAppMessage {

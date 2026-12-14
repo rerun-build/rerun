@@ -24,6 +24,10 @@ function signals(overrides: Partial<TrialSignals> = {}): TrialSignals {
         chats: [],
         hasSchedule: false,
         waitingOnThem: false,
+        // The three actions done: the cases below are about the day's own messages.
+        done: { ai: true, tool: true, team: true },
+        sent: new Set(),
+        sendable: () => true,
         ...overrides,
     }
 }
@@ -110,3 +114,29 @@ describe('pickTrialMessage', () => {
         expect(pick(1, { lastWhatsAppAt: at(3.5) })).toEqual({ key: 'trial_no_first_job', day: 1 })
     })
 })
+
+describe('the three actions', () => {
+    const none = { ai: false, tool: false, team: false }
+
+    it('asks for the first action not done yet on the slots of day 0, 1 and 2', () => {
+        expect(pick(0, { done: none })).toEqual({ key: 'trial_connect_ai', day: 0 })
+        expect(pick(1, { done: { ...none, ai: true } })).toEqual({ key: 'trial_connect_channels', day: 1 })
+        expect(pick(2, { done: { ai: true, tool: true, team: false } })).toEqual({ key: 'trial_invite_team', day: 2 })
+    })
+
+    it('never sends the same message twice, and moves to the next action', () => {
+        expect(pick(1, { done: none, sent: new Set(['trial_connect_ai']) })).toEqual({ key: 'trial_connect_channels', day: 1 })
+        expect(pick(2, { done: none, sent: new Set(['trial_connect_ai', 'trial_connect_channels', 'trial_invite_team']) })).toEqual({ skip: 'nothing_to_say' })
+    })
+
+    it('leaves a coworker waiting on them first, and day 3 and the last day to their own messages', () => {
+        expect(pick(1, { done: none, waitingOnThem: true })).toEqual({ key: 'trial_needs_your_ok', day: 1 })
+        expect(pick(3, { done: none })).toEqual({ key: 'trial_anything_blocking', day: 3 })
+    })
+
+    it('skips a message whose template Bird has not approved yet', () => {
+        expect(pick(0, { done: none, sendable: key => key !== 'trial_connect_ai' })).toEqual({ key: 'trial_connect_channels', day: 0 })
+        expect(pick(1, { done: none, sendable: () => false })).toEqual({ key: 'trial_no_first_job', day: 1 })
+    })
+})
+

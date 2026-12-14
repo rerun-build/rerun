@@ -47,19 +47,20 @@ export function WorkspaceMenuDialogs({
     // does not own this menu.
     const panel = useWorkspaceSettingsStore(s => s.panel)
     const setPanel = useWorkspaceSettingsStore(s => s.setPanel)
-    // The team invite email links straight to the members page, and the param is dropped at once so
-    // a refresh does not reopen it.
+    // The team invite email links straight to the members page (`?members=1`), the trial's WhatsApp
+    // messages to the panel of their action (`?panel=`), and the param is dropped at once so a refresh
+    // does not reopen it.
     const searchParams = useSearchParams()
     const router = useRouter()
     const pathname = usePathname()
-    const membersLinked = searchParams.get('members') === '1'
+    const linkedPanel = searchParams.get('members') === '1' ? 'members' : linkablePanel(searchParams.get('panel'))
     const settingsMounted = useLazyMount(useSettingsStore(s => s.open), loadSettingsDialogHost)
     const knowledgeBaseMounted = useLazyMount(panel === 'knowledge_base', loadKnowledgeBaseDialog)
     useEffect(() => {
-        if (!membersLinked) return
-        setPanel('members')
+        if (!linkedPanel) return
+        setPanel(linkedPanel)
         router.replace(pathname, { scroll: false })
-    }, [membersLinked, setPanel, router, pathname])
+    }, [linkedPanel, setPanel, router, pathname])
 
     return (
         <>
@@ -82,4 +83,11 @@ export function WorkspaceMenuDialogs({
             <WorkspacePowerDialog action={powerAction} onOpenChange={open => onPowerActionChange(open ? powerAction : null)} />
         </>
     )
+}
+
+// The panels a link of a message may open on arrival.
+const LINKABLE_PANELS = ['members', 'ai_providers', 'vault'] as const
+
+function linkablePanel(value: string | null): (typeof LINKABLE_PANELS)[number] | null {
+    return (LINKABLE_PANELS as readonly string[]).includes(value ?? '') ? (value as (typeof LINKABLE_PANELS)[number]) : null
 }

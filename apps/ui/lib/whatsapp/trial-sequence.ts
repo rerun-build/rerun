@@ -18,11 +18,16 @@ import { formatDate } from '@rerun/i18n/format'
 import { loadWhatsAppRecipient } from './recipient'
 import { deliverWhatsApp, loadWhatsAppLanguage } from './send'
 import { teamBoardUrl } from './team'
-import { firstResultPhrase, overnightResultPhrase, pendingActionPhrase, teaserPhrase, weeklyIdeaPhrase } from './trial-phrases'
+import { firstResultPhrase, overnightResultPhrase, pendingActionPhrase, teaserPhrase, weeklyIdeaPhrase, workActionPhrase } from './trial-phrases'
 import { openTrialSlot, pickTrialMessage, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
+import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import {
     trialAnythingBlockingMessage,
+    trialConnectAiMessage,
+    trialConnectChannelsMessage,
     trialFirstJobDoneMessage,
+    trialInviteTeamMessage,
+    isTemplateApproved,
     trialIdeaForYouMessage,
     trialMorningReportMessage,
     trialNeedsYourOkMessage,
@@ -80,11 +85,12 @@ async function waitingRequest(supabase: Client, team: TeamMember[], runs: Run[])
 }
 
 async function signalsOf(supabase: Client, workspace: { id: number; startedAt: Date; cancelled: boolean }, userId: string, runs: Run[], waiting: Run | null): Promise<TrialSignals> {
-    const [{ data: phone }, { data: sent }, { data: schedule }] = await Promise.all([
+    const [{ data: phone }, { data: sent }, { data: steps }] = await Promise.all([
         selectMaybeSingle(supabase, 'user_phones', ['whatsapp_replied_at'] as const, { user_id: userId }),
         selectMany(supabase, 'whatsapp_messages', ['created_at', 'template_key'] as const, { user_id: userId, created_at: { gte: workspace.startedAt.toISOString() } }, { column: 'created_at', ascending: false }),
-        selectMaybeSingle(supabase, 'workspace_getting_started', ['item'] as const, { workspace_id: workspace.id, item: 'schedule' }),
+        selectMany(supabase, 'workspace_getting_started', ['item'] as const, { workspace_id: workspace.id }),
     ])
+    const done = new Set((steps ?? []).map(row => row.item))
 
     return {
         cancelled: workspace.cancelled,
@@ -94,8 +100,11 @@ async function signalsOf(supabase: Client, workspace: { id: number; startedAt: D
         recapSent: (sent ?? []).some(row => row.template_key === 'trial_week_recap'),
         doneRuns: runs.filter(run => run.kind === 'done').map(run => ({ at: new Date(run.created_at), scheduled: run.event === SCHEDULE_EVENT })),
         chats: runs.filter(run => run.event === MANUAL_EVENT && run.source === null).map(run => new Date(run.created_at)),
-        hasSchedule: !!schedule || runs.some(run => run.event === SCHEDULE_EVENT),
+        hasSchedule: done.has('schedule') || runs.some(run => run.event === SCHEDULE_EVENT),
         waitingOnThem: !!waiting,
+        done: { ai: done.has('ai_provider'), tool: done.has('work_tool'), team: done.has('invite') },
+        sent: new Set((sent ?? []).map(row => row.template_key)),
+        sendable: isTemplateApproved,
     }
 }
 
@@ -187,6 +196,23 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             const action = run && (await pendingActionPhrase(run.message, ctx.language))
             if (!run?.agent_id || !action) return null
             return trialNeedsYourOkMessage({ ...voice, imageUrl: board(ctx, { [run.agent_id]: 'waiting_human' }), action, path: `?notification=${run.id}` })
+        }
+        case 'trial_connect_ai':
+        case 'trial_invite_team': {
+            const coworker = ctx.team[0]
+            if (!coworker) return null
+            const build = key === 'trial_connect_ai' ? trialConnectAiMessage : trialInviteTeamMessage
+            return build({ ...voice, imageUrl: board(ctx, {}), coworker: coworker.name, path: key === 'trial_connect_ai' ? '?panel=ai_providers' : '?members=1' })
+        }
+        case 'trial_connect_channels': {
+            const coworker = ctx.team[0]
+            if (!coworker) return null
+            const words = fallbackWords(ctx.language)
+            const { data } = await selectMaybeSingle(ctx.supabase, 'workspace_onboarding', ['answers'] as const, { workspace_id: ctx.workspaceId })
+            const tool = firstWorkTool(data?.answers) ?? words.aWorkTool
+            const { context } = await ideaContext(ctx)
+            const action = (await workActionPhrase(context, tool, ctx.language)) ?? words.aWorkAction
+            return trialConnectChannelsMessage({ ...voice, imageUrl: board(ctx, {}), coworker: coworker.name, tool, action, path: '?panel=vault' })
         }
         case 'trial_week_recap':
             return trialWeekRecapMessage({ ...voice, imageUrl: board(ctx, 'working'), taskCount: doneRuns.length, path: HOME_PATH })
