@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { loadWhatsAppRecipient } from './recipient'
-import { deliverWhatsApp } from './send'
+import { deliverWhatsApp, loadWhatsAppLanguage } from './send'
 import { firstResultPhrase, pendingActionPhrase } from './trial-phrases'
 import { sweepTrialSequence } from './trial-sequence'
 
-vi.mock('./send', () => ({ deliverWhatsApp: vi.fn() }))
+vi.mock('./send', () => ({ deliverWhatsApp: vi.fn(), loadWhatsAppLanguage: vi.fn(async () => 'en') }))
 vi.mock('./recipient', () => ({ loadWhatsAppRecipient: vi.fn() }))
 vi.mock('./trial-phrases', () => ({
     firstResultPhrase: vi.fn(),
@@ -79,10 +79,11 @@ describe('sweepTrialSequence', () => {
         const report = await sweepTrialSequence(database().client, DAY_ZERO_EVENING)
 
         expect(report).toEqual({ considered: 1, sent: [{ workspaceId: 7, key: 'trial_first_job_done' }], skipped: [] })
-        expect(firstResultPhrase).toHaveBeenCalledWith('I found 12 founders hiring in Paris.')
-        expect(delivered()).toMatchObject({ userId: 'owner', workspaceId: 7, language: 'en', dedupeKey: 'trial:7:day0' })
+        expect(firstResultPhrase).toHaveBeenCalledWith('I found 12 founders hiring in Paris.', 'en')
+        expect(delivered()).toMatchObject({ userId: 'owner', workspaceId: 7, dedupeKey: 'trial:7:day0' })
         expect(delivered().message).toMatchObject({
             slug: 'rerun_trial_first_job_done',
+            language: 'en',
             components: [
                 { type: 'header', parameters: [{ type: 'image', url: expect.stringContaining('"name":"Lead Scout","status":"working"') }] },
                 {
@@ -95,6 +96,15 @@ describe('sweepTrialSequence', () => {
                 { type: 'button', parameters: [{ type: 'text', text: '?agent=agent-1&tab=scheduled&ref=whatsapp&wa=trial_first_job_done' }] },
             ],
         })
+    })
+
+    it('writes in English for a French account while the template is approved in English only', async () => {
+        vi.mocked(loadWhatsAppLanguage).mockResolvedValueOnce('fr')
+
+        await sweepTrialSequence(database().client, DAY_ZERO_EVENING)
+
+        expect(firstResultPhrase).toHaveBeenCalledWith('I found 12 founders hiring in Paris.', 'en')
+        expect(delivered().message.language).toBe('en')
     })
 
     it('sends nothing when the model finds nothing true to say', async () => {
@@ -111,7 +121,7 @@ describe('sweepTrialSequence', () => {
 
         await sweepTrialSequence(database({ notifications: { data: [question, FIRST_JOB] }, sessions: { data: [{ engine_session_id: 'session-2' }] } }).client, DAY_ZERO_EVENING)
 
-        expect(pendingActionPhrase).toHaveBeenCalledWith('Can I send these 12 messages?')
+        expect(pendingActionPhrase).toHaveBeenCalledWith('Can I send these 12 messages?', 'en')
         expect(delivered().message.slug).toBe('rerun_trial_needs_your_ok')
         expect(delivered().message.components.at(-1)).toEqual({ type: 'button', parameters: [{ type: 'text', text: '?notification=notif-2&ref=whatsapp&wa=trial_needs_your_ok' }] })
     })

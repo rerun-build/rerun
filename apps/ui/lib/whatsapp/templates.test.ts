@@ -11,6 +11,9 @@ import {
     trialNeedsYourOkMessage,
     trialNoFirstJobMessage,
     trialWeekRecapMessage,
+    WHATSAPP_TEMPLATES,
+    WHATSAPP_TEMPLATE_KEYS,
+    templateLanguage,
     whatsappLanguage,
 } from './templates'
 
@@ -24,6 +27,7 @@ describe('WhatsApp template builders', () => {
             key: 'access_ends_recap',
             slug: 'rerun_access_ends_coworker',
             category: 'marketing',
+            language: 'en',
             components: [
                 { type: 'header', parameters: [{ type: 'image', url: IMAGE }] },
                 {
@@ -82,6 +86,24 @@ describe('WhatsApp template builders', () => {
     })
 })
 
+describe('the language of a message', () => {
+    it('keeps English for a template approved in English only, its greeting included', () => {
+        const message = trialWeekRecapMessage({ imageUrl: IMAGE, firstName: null, taskCount: 9, path: 'w', language: 'fr' })
+
+        expect(message.language).toBe('en')
+        expect(message.components[1].parameters[0]).toEqual({ type: 'text', name: 'first_name', text: 'Hey' })
+    })
+
+    it('reads the person\'s language only where the template is approved in it', () => {
+        for (const key of WHATSAPP_TEMPLATE_KEYS) {
+            const approved: readonly string[] = WHATSAPP_TEMPLATES[key].languages
+            expect(approved).toContain('en')
+            expect(templateLanguage(key, 'fr')).toBe(approved.includes('fr') ? 'fr' : 'en')
+            expect(templateLanguage(key, 'en')).toBe('en')
+        }
+    })
+})
+
 describe('teamLabel', () => {
     it.each([
         [[], 'your coworkers'],
@@ -91,6 +113,15 @@ describe('teamLabel', () => {
         [['Lead Scout', 'Inbox Assistant', 'Meeting Booker', 'Researcher'], 'Lead Scout, Inbox Assistant and 2 others'],
     ])('names %j as %s', (names, label) => {
         expect(teamLabel(names)).toBe(label)
+    })
+
+    it.each([
+        ['fr', [], 'tes coworkers'],
+        ['fr', ['Lead Scout', 'Inbox Assistant', 'Meeting Booker'], 'Lead Scout, Inbox Assistant et 1 autre'],
+        ['pt-BR', ['Lead Scout', 'Inbox Assistant'], 'Lead Scout e Inbox Assistant'],
+        ['pt-BR', ['Lead Scout', 'Inbox Assistant', 'Meeting Booker', 'Researcher'], 'Lead Scout, Inbox Assistant e 2 outros'],
+    ] as const)('names a team in %s', (language, names, label) => {
+        expect(teamLabel([...names], language)).toBe(label)
     })
 })
 

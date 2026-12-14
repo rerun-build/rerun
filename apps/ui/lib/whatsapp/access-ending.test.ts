@@ -3,7 +3,7 @@ import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { sweepAccessEnding } from './access-ending'
 import { deliverWhatsApp } from './send'
 
-vi.mock('./send', () => ({ deliverWhatsApp: vi.fn() }))
+vi.mock('./send', () => ({ deliverWhatsApp: vi.fn(), loadWhatsAppLanguage: vi.fn(async () => 'en') }))
 vi.mock('@/ee/lib/lifecycle/recipient', () => ({ loadFirstName: vi.fn(async () => 'Lucien') }))
 vi.mock('@/lib/og/board-image', () => ({ boardImageUrl: vi.fn((scene: unknown) => `https://app.rerun.build/og/board?scene=${JSON.stringify(scene)}`) }))
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), isLifetimePlan: (await import('@/ee/lib/billing/plans')).isLifetimePlan }))
@@ -46,9 +46,10 @@ describe('sweepAccessEnding', () => {
         const report = await sweepAccessEnding(database().client, NOW)
 
         expect(report).toEqual({ considered: 1, sent: [7], skipped: [] })
-        expect(delivered()).toMatchObject({ userId: 'owner', workspaceId: 7, language: 'en', dedupeKey: `access_ends:7:${ENDS_AT}` })
+        expect(delivered()).toMatchObject({ userId: 'owner', workspaceId: 7, dedupeKey: `access_ends:7:${ENDS_AT}` })
         expect(delivered().message).toMatchObject({
             slug: 'rerun_access_ends_coworker',
+            language: 'en',
             components: [
                 { type: 'header', parameters: [{ type: 'image', url: expect.stringContaining('"name":"Lead Scout","status":"working"') }] },
                 {

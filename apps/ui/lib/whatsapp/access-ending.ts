@@ -8,9 +8,9 @@ import type { Database } from '@/app/api/database.types'
 import { selectCount, selectMany } from '@/supabase/supabase-helpers'
 import { loadFirstName } from '@/ee/lib/lifecycle/recipient'
 import { loadTeam } from '@/lib/og/team-board'
-import { deliverWhatsApp } from './send'
+import { deliverWhatsApp, loadWhatsAppLanguage } from './send'
 import { teamBoardUrl } from './team'
-import { accessEndsHelpMessage, accessEndsRecapMessage, type WhatsAppMessage } from './templates'
+import { accessEndsHelpMessage, accessEndsRecapMessage, templateLanguage, type WhatsAppMessage } from './templates'
 
 const DAY_MS = 24 * 60 * 60_000
 
@@ -33,12 +33,13 @@ async function messageFor(supabase: SupabaseClient<Database>, workspaceId: numbe
     if (team.length === 0) return null
 
     const { data: taskCount } = await selectCount(supabase, 'notifications', { workspace_id: workspaceId, kind: 'done', created_at: { gte: new Date(now.getTime() - RECAP_WINDOW_MS).toISOString() } })
+    const language = await loadWhatsAppLanguage(supabase, ownerId, workspaceId)
     if ((taskCount ?? 0) >= RECAP_MIN_TASKS) {
         const firstName = await loadFirstName(supabase, ownerId)
-        return accessEndsRecapMessage({ imageUrl: teamBoardUrl(team, 'working'), firstName, taskCount: taskCount ?? 0, path: BILLING_PATH })
+        return accessEndsRecapMessage({ imageUrl: teamBoardUrl(team, 'working'), firstName, taskCount: taskCount ?? 0, path: BILLING_PATH, language: templateLanguage('access_ends_recap', language) })
     }
 
-    return accessEndsHelpMessage({ imageUrl: teamBoardUrl(team, 'offline'), path: HOME_PATH })
+    return accessEndsHelpMessage({ imageUrl: teamBoardUrl(team, 'offline'), path: HOME_PATH, language: templateLanguage('access_ends_help', language) })
 }
 
 /**
@@ -77,7 +78,6 @@ export async function sweepAccessEnding(supabase: SupabaseClient<Database>, now:
                 userId: owner.user_id,
                 workspaceId: workspace.id,
                 message,
-                language: 'en',
                 dedupeKey: `access_ends:${workspace.id}:${workspace.subscription_cancel_at}`,
             })
             if (result.sent) report.sent.push(workspace.id)

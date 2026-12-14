@@ -9,7 +9,7 @@ import { loadRecipient } from './recipient'
 vi.mock('@/ee/lib/email/lifecycle-emails', () => ({ sendPaymentFailedEmail: vi.fn() }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
 vi.mock('./recipient', () => ({ loadRecipient: vi.fn() }))
-vi.mock('@/lib/whatsapp/send', () => ({ deliverWhatsApp: vi.fn() }))
+vi.mock('@/lib/whatsapp/send', () => ({ deliverWhatsApp: vi.fn(), loadWhatsAppLanguage: vi.fn(async () => 'fr') }))
 vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_INLINE_MS: 0, alertBanner: vi.fn(async () => 'https://app.rerun.build/og/board?sig=banner') }))
 vi.mock('@/lib/og/board-image', () => ({ boardImageUrl: vi.fn((scene: unknown) => `https://app.rerun.build/og/board?scene=${JSON.stringify(scene)}`) }))
 
@@ -61,13 +61,15 @@ describe('sendPaymentFailedNotice', () => {
             workspaceId: 1,
             message: expect.objectContaining({
                 slug: 'rerun_payment_failed',
+                // A French account, but the template is approved in English only: the whole message
+                // stays in English, the team's name included.
+                language: 'en',
                 components: [
                     { type: 'header', parameters: [{ type: 'image', url: expect.stringContaining('"name":"Lead Scout","status":"working"') }] },
                     { type: 'body', parameters: [{ type: 'text', name: 'team', text: 'Lead Scout and Inbox Assistant' }] },
                     { type: 'button', parameters: [{ type: 'text', text: '?billing=1&ref=whatsapp&wa=payment_failed' }] },
                 ],
             }),
-            language: 'en',
             dedupeKey: 'payment_failed:in_1',
         })
     })

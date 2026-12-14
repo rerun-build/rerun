@@ -7,18 +7,22 @@ export type WhatsAppLanguage = (typeof WHATSAPP_LANGUAGES)[number]
 
 export type WhatsAppCategory = 'marketing' | 'utility'
 
+// `languages` lists the languages each template is approved in on Bird, and nothing more: a send in
+// any other language falls back to English on Bird's side, and the variables written in the
+// person's language would then sit inside an English message. Adding a language here is the step
+// that follows its approval in Bird.
 export const WHATSAPP_TEMPLATES = {
-    access_ends_recap: { slug: 'rerun_access_ends_coworker', category: 'marketing' },
-    access_ends_help: { slug: 'rerun_access_ends_help', category: 'marketing' },
-    payment_failed: { slug: 'rerun_payment_failed', category: 'utility' },
-    trial_first_job_done: { slug: 'rerun_trial_first_job_done', category: 'marketing' },
-    trial_morning_report: { slug: 'rerun_trial_morning_report', category: 'marketing' },
-    trial_no_first_job: { slug: 'rerun_trial_no_first_job', category: 'marketing' },
-    trial_idea_for_you: { slug: 'rerun_trial_idea_for_you', category: 'marketing' },
-    trial_anything_blocking: { slug: 'rerun_trial_anything_blocking', category: 'marketing' },
-    trial_needs_your_ok: { slug: 'rerun_trial_needs_your_ok', category: 'marketing' },
-    trial_week_recap: { slug: 'rerun_trial_week_recap', category: 'marketing' },
-} as const satisfies Record<string, { slug: string; category: WhatsAppCategory }>
+    access_ends_recap: { slug: 'rerun_access_ends_coworker', category: 'marketing', languages: ['en'] },
+    access_ends_help: { slug: 'rerun_access_ends_help', category: 'marketing', languages: ['en'] },
+    payment_failed: { slug: 'rerun_payment_failed', category: 'utility', languages: ['en'] },
+    trial_first_job_done: { slug: 'rerun_trial_first_job_done', category: 'marketing', languages: ['en'] },
+    trial_morning_report: { slug: 'rerun_trial_morning_report', category: 'marketing', languages: ['en'] },
+    trial_no_first_job: { slug: 'rerun_trial_no_first_job', category: 'marketing', languages: ['en'] },
+    trial_idea_for_you: { slug: 'rerun_trial_idea_for_you', category: 'marketing', languages: ['en'] },
+    trial_anything_blocking: { slug: 'rerun_trial_anything_blocking', category: 'marketing', languages: ['en'] },
+    trial_needs_your_ok: { slug: 'rerun_trial_needs_your_ok', category: 'marketing', languages: ['en'] },
+    trial_week_recap: { slug: 'rerun_trial_week_recap', category: 'marketing', languages: ['en'] },
+} as const satisfies Record<string, { slug: string; category: WhatsAppCategory; languages: readonly WhatsAppLanguage[] }>
 
 export type WhatsAppTemplateKey = keyof typeof WHATSAPP_TEMPLATES
 export const WHATSAPP_TEMPLATE_KEYS = Object.keys(WHATSAPP_TEMPLATES) as WhatsAppTemplateKey[]
@@ -30,6 +34,7 @@ export type WhatsAppMessage = {
     key: WhatsAppTemplateKey
     slug: string
     category: WhatsAppCategory
+    language: WhatsAppLanguage
     components: WhatsAppComponent[]
 }
 
@@ -42,7 +47,7 @@ function inline(value: string): string {
     return flat.length > MAX_PARAMETER_LENGTH ? `${flat.slice(0, MAX_PARAMETER_LENGTH - 1).trimEnd()}…` : flat
 }
 
-type Parts = { imageUrl?: string; body?: Record<string, string>; path: string }
+type Parts = { language?: WhatsAppLanguage; imageUrl?: string; body?: Record<string, string>; path: string }
 
 // Every visit a message brings back is told apart in PostHog by these two, read off `$current_url`.
 // A `ref` the caller already set (the admin test sends) is kept.
@@ -56,71 +61,87 @@ function trackedPath(path: string, key: WhatsAppTemplateKey): string {
 
 // Every template ends on one button whose URL is `https://app.rerun.build/{{1}}`, so the variable is
 // a path without its leading slash.
-function build(key: WhatsAppTemplateKey, { imageUrl, body, path }: Parts): WhatsAppMessage {
+function build(key: WhatsAppTemplateKey, { language = 'en', imageUrl, body, path }: Parts): WhatsAppMessage {
     const components: WhatsAppComponent[] = []
     if (imageUrl) components.push({ type: 'header', parameters: [{ type: 'image', url: imageUrl }] })
     if (body) components.push({ type: 'body', parameters: Object.entries(body).map(([name, text]) => ({ type: 'text', name, text: inline(text) })) })
     components.push({ type: 'button', parameters: [{ type: 'text', text: trackedPath(path, key) }] })
-    return { key, ...WHATSAPP_TEMPLATES[key], components }
+    const { slug, category } = WHATSAPP_TEMPLATES[key]
+    return { key, slug, category, language: templateLanguage(key, language), components }
+}
+
+// The words a message slots in when it has nothing of the person's own to say, in each language a
+// template can be approved in.
+const FALLBACK_WORDS: Record<WhatsAppLanguage, { greeting: string; yourCoworkers: string; and: string; others: (count: number) => string; yourBusiness: string; neverChatted: string }> = {
+    en: { greeting: 'Hey', yourCoworkers: 'your coworkers', and: 'and', others: count => `${count} ${count === 1 ? 'other' : 'others'}`, yourBusiness: 'your business', neverChatted: 'you signed up' },
+    fr: { greeting: 'Salut', yourCoworkers: 'tes coworkers', and: 'et', others: count => `${count} ${count === 1 ? 'autre' : 'autres'}`, yourBusiness: 'ton entreprise', neverChatted: 'ton inscription' },
+    'pt-BR': { greeting: 'Oi', yourCoworkers: 'seus coworkers', and: 'e', others: count => `${count} ${count === 1 ? 'outro' : 'outros'}`, yourBusiness: 'sua empresa', neverChatted: 'seu cadastro' },
+}
+
+export function fallbackWords(language: WhatsAppLanguage) {
+    return FALLBACK_WORDS[language]
 }
 
 // Every message of the trial and the access-ending recap speak as a coworker, and open on the
-// person's first name. Without one, "Hey" reads right at the head of each of their hooks.
-const NAMELESS_GREETING = 'Hey'
-
-function greeting(firstName: string | null): string {
-    return firstName?.trim() || NAMELESS_GREETING
+// person's first name. Without one, the greeting reads right at the head of each of their hooks.
+function greeting(firstName: string | null, language: WhatsAppLanguage): string {
+    return firstName?.trim() || FALLBACK_WORDS[language].greeting
 }
 
-type CoworkerVoice = { imageUrl: string; firstName: string | null; path: string }
+type CoworkerVoice = { imageUrl: string; firstName: string | null; path: string; language?: WhatsAppLanguage }
+
+function voiced(key: WhatsAppTemplateKey, input: CoworkerVoice, body: Record<string, string>): WhatsAppMessage {
+    const language = templateLanguage(key, input.language ?? 'en')
+    return build(key, { language, imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName, language), ...body }, path: input.path })
+}
 
 export function accessEndsRecapMessage(input: CoworkerVoice & { taskCount: number }): WhatsAppMessage {
-    return build('access_ends_recap', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), task_count: String(input.taskCount) }, path: input.path })
+    return voiced('access_ends_recap', input, { task_count: String(input.taskCount) })
 }
 
-export function accessEndsHelpMessage(input: { imageUrl: string; path: string }): WhatsAppMessage {
-    return build('access_ends_help', { imageUrl: input.imageUrl, path: input.path })
+export function accessEndsHelpMessage(input: { imageUrl: string; path: string; language?: WhatsAppLanguage }): WhatsAppMessage {
+    return build('access_ends_help', { language: input.language, imageUrl: input.imageUrl, path: input.path })
 }
 
-export function paymentFailedMessage(input: { imageUrl: string; team: string; path: string }): WhatsAppMessage {
-    return build('payment_failed', { imageUrl: input.imageUrl, body: { team: input.team }, path: input.path })
+export function paymentFailedMessage(input: { imageUrl: string; team: string; path: string; language?: WhatsAppLanguage }): WhatsAppMessage {
+    return build('payment_failed', { language: input.language, imageUrl: input.imageUrl, body: { team: input.team }, path: input.path })
 }
 
 export function trialFirstJobDoneMessage(input: CoworkerVoice & { result: string }): WhatsAppMessage {
-    return build('trial_first_job_done', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), result: input.result }, path: input.path })
+    return voiced('trial_first_job_done', input, { result: input.result })
 }
 
 export function trialMorningReportMessage(input: CoworkerVoice & { result: string; teaser: string }): WhatsAppMessage {
-    return build('trial_morning_report', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), result: input.result, teaser: input.teaser }, path: input.path })
+    return voiced('trial_morning_report', input, { result: input.result, teaser: input.teaser })
 }
 
 export function trialNoFirstJobMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
-    return build('trial_no_first_job', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), coworker: input.coworker }, path: input.path })
+    return voiced('trial_no_first_job', input, { coworker: input.coworker })
 }
 
 export function trialIdeaForYouMessage(input: CoworkerVoice & { company: string; idea: string }): WhatsAppMessage {
-    return build('trial_idea_for_you', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), company: input.company, idea: input.idea }, path: input.path })
+    return voiced('trial_idea_for_you', input, { company: input.company, idea: input.idea })
 }
 
 export function trialAnythingBlockingMessage(input: CoworkerVoice & { lastDay: string }): WhatsAppMessage {
-    return build('trial_anything_blocking', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), last_day: input.lastDay }, path: input.path })
+    return voiced('trial_anything_blocking', input, { last_day: input.lastDay })
 }
 
 export function trialNeedsYourOkMessage(input: CoworkerVoice & { action: string }): WhatsAppMessage {
-    return build('trial_needs_your_ok', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), action: input.action }, path: input.path })
+    return voiced('trial_needs_your_ok', input, { action: input.action })
 }
 
 export function trialWeekRecapMessage(input: CoworkerVoice & { taskCount: number }): WhatsAppMessage {
-    return build('trial_week_recap', { imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName), task_count: String(input.taskCount) }, path: input.path })
+    return voiced('trial_week_recap', input, { task_count: String(input.taskCount) })
 }
 
 // How a message names the coworkers of a workspace. Two by name at most: a variable is one line of
 // a phone screen, and a team of nine would fill the message with its roster.
-export function teamLabel(names: string[]): string {
-    if (names.length === 0) return 'your coworkers'
-    if (names.length <= 2) return names.join(' and ')
-    const others = names.length - 2
-    return `${names[0]}, ${names[1]} and ${others} ${others === 1 ? 'other' : 'others'}`
+export function teamLabel(names: string[], language: WhatsAppLanguage = 'en'): string {
+    const words = FALLBACK_WORDS[language]
+    if (names.length === 0) return words.yourCoworkers
+    if (names.length <= 2) return names.join(` ${words.and} `)
+    return `${names[0]}, ${names[1]} ${words.and} ${words.others(names.length - 2)}`
 }
 
 export function whatsappLanguage(locale: string | null | undefined): WhatsAppLanguage {
@@ -128,4 +149,16 @@ export function whatsappLanguage(locale: string | null | undefined): WhatsAppLan
     if (language === 'fr') return 'fr'
     if (language === 'pt') return 'pt-BR'
     return 'en'
+}
+
+// The language a message is written in: the person's own when its template is approved in it on
+// Bird, English otherwise. Every variable of the message is then written in that same language.
+export function templateLanguage(key: WhatsAppTemplateKey, preferred: WhatsAppLanguage): WhatsAppLanguage {
+    const approved: readonly WhatsAppLanguage[] = WHATSAPP_TEMPLATES[key].languages
+    return approved.includes(preferred) ? preferred : 'en'
+}
+
+// Dates and weekdays a message carries, written the way its language writes them.
+export function whatsappIntlLocale(language: WhatsAppLanguage): string {
+    return language === 'en' ? 'en-US' : language
 }

@@ -14,8 +14,9 @@ import type { StoredAgentIdeas } from '@/lib/agent-ideas/stored'
 import { loadTeam, type TeamMember, type TeamStatus } from '@/lib/og/team-board'
 import { companyNameFromAnswers } from '@/lib/onboarding/box-name'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { formatDate } from '@rerun/i18n/format'
 import { loadWhatsAppRecipient } from './recipient'
-import { deliverWhatsApp } from './send'
+import { deliverWhatsApp, loadWhatsAppLanguage } from './send'
 import { teamBoardUrl } from './team'
 import { firstResultPhrase, overnightResultPhrase, pendingActionPhrase, teaserPhrase, weeklyIdeaPhrase } from './trial-phrases'
 import { openTrialSlot, pickTrialMessage, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
@@ -27,6 +28,10 @@ import {
     trialNeedsYourOkMessage,
     trialNoFirstJobMessage,
     trialWeekRecapMessage,
+    fallbackWords,
+    templateLanguage,
+    whatsappIntlLocale,
+    type WhatsAppLanguage,
     type WhatsAppMessage,
 } from './templates'
 
@@ -34,8 +39,6 @@ type Client = SupabaseClient<Database>
 
 const RUN_LOG_LIMIT = 500
 const HOME_PATH = ''
-const UNNAMED_COMPANY = 'your business'
-const NEVER_CHATTED = 'you signed up'
 
 const BLOCKING_STATUSES = ['awaiting_question', 'awaiting_approval', 'awaiting_connector'] as const
 const WAITING_KINDS = ['question', 'approval', 'connector'] as const
@@ -56,6 +59,8 @@ type Context = {
     workspaceId: number
     team: TeamMember[]
     firstName: string | null
+    // The language of the one message being built, its phrases included.
+    language: WhatsAppLanguage
     runs: Run[]
     waiting: Run | null
 }
@@ -134,23 +139,23 @@ async function ideaContext(ctx: Context): Promise<{ company: string; context: st
         ...ideas.slice(0, 5).map(idea => `Idea already imagined for them: ${idea.name}, ${idea.hook}`),
         ...ctx.runs.filter(run => run.kind === 'done').slice(0, 3).map(run => `A job already done: ${run.message}`),
     ]
-    return { company: company ?? UNNAMED_COMPANY, context: lines.filter(Boolean).join('\n') }
+    return { company: company ?? fallbackWords(ctx.language).yourBusiness, context: lines.filter(Boolean).join('\n') }
 }
 
 function lastChatDay(ctx: Context): string {
     const lastChat = ctx.runs.find(run => run.event === MANUAL_EVENT && run.source === null)
-    return lastChat ? new Date(lastChat.created_at).toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' }) : NEVER_CHATTED
+    return lastChat ? formatDate(lastChat.created_at, whatsappIntlLocale(ctx.language), { weekday: 'long', timeZone: 'UTC' }) : fallbackWords(ctx.language).neverChatted
 }
 
 // Null when the message has nothing true and specific enough to say.
 async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppMessage | null> {
-    const voice = { firstName: ctx.firstName }
+    const voice = { firstName: ctx.firstName, language: ctx.language }
     const doneRuns = ctx.runs.filter(run => run.kind === 'done')
 
     switch (key) {
         case 'trial_first_job_done': {
             const run = doneRuns[0]
-            const result = run && (await firstResultPhrase(await runOutput(ctx.workspaceId, run)))
+            const result = run && (await firstResultPhrase(await runOutput(ctx.workspaceId, run), ctx.language))
             if (!run?.agent_id || !result) return null
             return trialFirstJobDoneMessage({ ...voice, imageUrl: board(ctx, { [run.agent_id]: 'working' }), result, path: agentPath(run.agent_id, 'scheduled') })
         }
@@ -158,7 +163,7 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             const run = doneRuns.find(candidate => candidate.event === SCHEDULE_EVENT)
             if (!run?.agent_id) return null
             const output = await runOutput(ctx.workspaceId, run)
-            const [result, teaser] = await Promise.all([overnightResultPhrase(output), teaserPhrase(output)])
+            const [result, teaser] = await Promise.all([overnightResultPhrase(output, ctx.language), teaserPhrase(output, ctx.language)])
             if (!result || !teaser) return null
             return trialMorningReportMessage({ ...voice, imageUrl: board(ctx, { [run.agent_id]: 'working' }), result, teaser, path: `?notification=${run.id}` })
         }
@@ -171,7 +176,7 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             const coworker = ctx.team[0]
             if (!coworker) return null
             const { company, context } = await ideaContext(ctx)
-            const idea = await weeklyIdeaPhrase(context)
+            const idea = await weeklyIdeaPhrase(context, ctx.language)
             if (!idea) return null
             return trialIdeaForYouMessage({ ...voice, imageUrl: board(ctx, {}), company, idea, path: agentPath(coworker.id) })
         }
@@ -179,7 +184,7 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             return trialAnythingBlockingMessage({ ...voice, imageUrl: board(ctx, 'offline'), lastDay: lastChatDay(ctx), path: HOME_PATH })
         case 'trial_needs_your_ok': {
             const run = ctx.waiting
-            const action = run && (await pendingActionPhrase(run.message))
+            const action = run && (await pendingActionPhrase(run.message, ctx.language))
             if (!run?.agent_id || !action) return null
             return trialNeedsYourOkMessage({ ...voice, imageUrl: board(ctx, { [run.agent_id]: 'waiting_human' }), action, path: `?notification=${run.id}` })
         }
@@ -217,13 +222,14 @@ async function sweepWorkspace(supabase: Client, workspace: TrialWorkspace, now: 
     const pick = pickTrialMessage(signals, slot, now)
     if ('skip' in pick) return pick.skip === 'nothing_to_say' || pick.skip === 'daily_cap' ? null : { skipped: pick.skip }
 
-    const ctx: Context = { supabase, workspaceId: workspace.id, team, firstName: await loadFirstName(supabase, userId), runs, waiting }
+    const [firstName, language] = await Promise.all([loadFirstName(supabase, userId), loadWhatsAppLanguage(supabase, userId, workspace.id)])
+    const ctx: Context = { supabase, workspaceId: workspace.id, team, firstName, language: templateLanguage(pick.key, language), runs, waiting }
     const message = await messageFor(ctx, pick.key)
     if (!message) return { skipped: `${pick.key}: no_phrase` }
 
     // One message per trial day, and one trial per workspace: `trial_ends_at` is never cleared and
     // gates a second one in basePlanCheckoutParams.
-    const result = await deliverWhatsApp(supabase, { userId, workspaceId: workspace.id, message, language: 'en', dedupeKey: `trial:${workspace.id}:day${pick.day}` })
+    const result = await deliverWhatsApp(supabase, { userId, workspaceId: workspace.id, message, dedupeKey: `trial:${workspace.id}:day${pick.day}` })
     if (result.sent) return { sent: pick.key }
     return result.reason === 'duplicate' ? null : { skipped: `${pick.key}: ${result.reason}` }
 }

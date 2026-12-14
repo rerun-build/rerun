@@ -13,11 +13,11 @@ import { emailTimeLabel } from '@/lib/email/date-labels'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { sendPaymentFailedEmail } from '@/ee/lib/email/lifecycle-emails'
 import { paymentFailedGraceDays, paymentFailedPauseAt } from '@/ee/lib/billing/grace'
-import { deliverWhatsApp } from '@/lib/whatsapp/send'
+import { deliverWhatsApp, loadWhatsAppLanguage } from '@/lib/whatsapp/send'
 import { causeAlertBoard } from '@/lib/og/alert-crew'
 import { loadTeam, type TeamMember } from '@/lib/og/team-board'
 import { teamBoardUrl } from '@/lib/whatsapp/team'
-import { paymentFailedMessage, teamLabel } from '@/lib/whatsapp/templates'
+import { paymentFailedMessage, teamLabel, templateLanguage } from '@/lib/whatsapp/templates'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { selectSingle } from '@/supabase/supabase-helpers'
@@ -77,11 +77,11 @@ async function emailAdmins(supabase: SupabaseClient<Database>, workspace: Notice
 // The button cannot carry Stripe's hosted invoice, which lives on another domain: the billing
 // dialog offers the same payment.
 async function messageOwner(supabase: SupabaseClient<Database>, workspaceId: number, team: TeamMember[], userId: string, invoice: DeclinedInvoice): Promise<void> {
+    const language = templateLanguage('payment_failed', await loadWhatsAppLanguage(supabase, userId, workspaceId))
     await deliverWhatsApp(supabase, {
         userId,
         workspaceId,
-        message: paymentFailedMessage({ imageUrl: teamBoardUrl(team, 'working'), team: teamLabel(team.map(agent => agent.name)), path: '?billing=1' }),
-        language: 'en',
+        message: paymentFailedMessage({ imageUrl: teamBoardUrl(team, 'working'), team: teamLabel(team.map(agent => agent.name), language), path: '?billing=1', language }),
         dedupeKey: invoice.id ? `payment_failed:${invoice.id}` : null,
     })
 }
