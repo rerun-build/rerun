@@ -983,7 +983,8 @@
             "subscribeToResume": "אפשר להירשם למינוי, ו-{name} ימשיך בדיוק מאיפה שעצר.",
             "updatePaymentToResume": "אפשר לעדכן את אמצעי התשלום, ו-{name} ימשיך בדיוק מאיפה שעצר.",
             "updatePayment": "לעדכן תשלום",
-            "subscribe": "להירשם כדי לשחזר"
+            "subscribe": "להירשם כדי לשחזר",
+            "backOn": "{name} חוזר עם סביבת העבודה שלך ב-{date}."
         },
         "restoring": {
             "title": "{name} בדרך חזרה",

@@ -193,6 +193,22 @@ describe('loadLifecycleContext', () => {
         expect(Object.fromEntries(snapshots.map(snapshot => [snapshot.userId, snapshot.subscriptionCancelAt]))).toEqual({ lifetime: null, base: new Date(at(3 * DAY)) })
     })
 
+    it('brings in a workspace whose pause ends within three days, with the dates of its pause', async () => {
+        const db = database({
+            workspaces: [
+                workspace(1, { pause_starts_at: at(-28 * DAY), pause_ends_at: at(2 * DAY) }),
+                workspace(2, { pause_starts_at: at(-10 * DAY), pause_ends_at: at(20 * DAY) }),
+            ],
+            workspace_members: [member(1, 'one', '2026-02-01T00:00:00.000Z'), member(2, 'two', '2026-02-01T00:00:00.000Z')],
+            users: [user('one', 1), user('two', 2)],
+        })
+
+        const { snapshots } = await loadLifecycleContext(db.client, NOW)
+
+        expect(snapshots.map(snapshot => snapshot.userId)).toEqual(['one'])
+        expect(snapshots[0]).toMatchObject({ pauseStartsAt: new Date(at(-28 * DAY)), pauseEndsAt: new Date(at(2 * DAY)) })
+    })
+
     it('reaches whoever asked for a due renewal reminder, and only them', async () => {
         const db = database({
             workspaces: [

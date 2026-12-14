@@ -43,6 +43,8 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         boxesArchivedAt: null,
         paymentFailedAt: null,
         pausedArchive: null,
+        pauseStartsAt: null,
+        pauseEndsAt: null,
         renewalReminderAt: null,
         memberCount: 2,
         agentCount: 1,
@@ -562,3 +564,24 @@ describe('the founder note and the onboarding reminder of a trial', () => {
     })
 })
 
+
+describe('pause_resuming_3d', () => {
+    const paused = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(90 * DAY), pauseStartsAt: ago(28 * DAY), pauseEndsAt: ahead(2 * DAY), ...overrides })
+
+    it('tells the founder three days before the pause ends', () => {
+        expect(pickLifecycleEmail(paused(), NOW)?.sequenceKey).toBe('pause_resuming_3d')
+        expect(pickLifecycleEmail(paused({ pauseEndsAt: ahead(4 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(paused({ isFounder: false }), NOW)).toBeNull()
+    })
+
+    it('says nothing of a pause that ends in a cancellation, or that was lifted', () => {
+        expect(pickLifecycleEmail(paused({ subscriptionCancelAt: ahead(2 * DAY) }), NOW)?.sequenceKey).not.toBe('pause_resuming_3d')
+        expect(pickLifecycleEmail(paused({ pauseStartsAt: null, pauseEndsAt: null }), NOW)).toBeNull()
+    })
+
+    it('goes once per pause, and again for a later one', () => {
+        expect(pickLifecycleEmail(paused({ sent: [sent('pause_resuming_3d', { sentAt: ago(DAY) })] }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(paused({ sent: [sent('pause_resuming_3d', { sentAt: ago(60 * DAY) })] }), NOW)?.sequenceKey).toBe('pause_resuming_3d')
+    })
+})

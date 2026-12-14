@@ -37,6 +37,7 @@
         "paused": "請先訂閱以恢復您的工作區",
         "restoring": "工作區還原後即可使用",
         "paymentFailed": "請先更新付款方式以恢復您的工作區",
-        "adminsOnly": "僅限管理員"
+        "adminsOnly": "僅限管理員",
+        "pausedUntil": "已暫停至 {date}"
     }
 }

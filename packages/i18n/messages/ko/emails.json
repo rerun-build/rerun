@@ -29,7 +29,8 @@
             "trialEnded": "체험 종료일",
             "trialEnds": "체험 종료 예정일",
             "workspace": "워크스페이스",
-            "workspacePaused": "워크스페이스 일시 중지"
+            "workspacePaused": "워크스페이스 일시 중지",
+            "backOn": "재개일"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "시간이 더 필요하세요? {count}일을 더 받으세요",
         "cardAbandonedReminder": "{brand} 워크스페이스가 기다리고 있어요",
         "cardAbandonedCardless": "{brand} 체험을 시작하세요, 카드는 필요 없어요",
+        "pauseResuming": "{daysLeft, plural, =1 {{brand} 워크스페이스가 내일 돌아와요} other {{brand} 워크스페이스가 {date}에 돌아와요}}",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -425,5 +427,12 @@
             "button": "카드 없이 체험 시작하기",
             "footnote": "링크는 7일 동안, 워크스페이스에서만 사용할 수 있어요. 체험이 끝나면 카드를 추가해 동료들이 계속 일하게 하세요."
         }
+    },
+    "pauseResuming": {
+        "preview": "{brand} 워크스페이스가 {date}에 돌아와요",
+        "heading": "워크스페이스가 {daysLeft, plural, =1 {하루} other {#일}} 뒤에 돌아와요",
+        "body": "<strong>{workspace}</strong>의 일시 중지는 <strong>{date}</strong>에 끝나요. 동료는 그날 기억과 파일을 그대로 가지고 돌아오고, 플랜은 그때부터 다시 결제돼요.",
+        "button": "내 플랜 확인하기",
+        "footnote": "돌아올 준비가 안 됐나요? {date} 전에 워크스페이스 메뉴의 결제에서 취소하면 카드에 다시 청구되지 않아요."
     }
 }

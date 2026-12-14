@@ -526,7 +526,7 @@
             "sunkPaidDescription": "Es gehört dir so oder so bis {date}. Das Guthaben, das du nicht nutzt, verfällt damit.",
             "reasonTitle": "Warum gehst du?",
             "reasonDescription": "In deinen eigenen Worten. So wissen wir, was wir zuerst verbessern sollen.",
-            "offerDescription": "Dein Tarif und deine Coworker bleiben genau, wie sie sind.",
+            "offerDescription": "Solange er pausiert, wird nichts abgebucht, und nichts geht verloren.",
             "farewellTitle": "Deine Coworker verstummen am {date}",
             "farewellDescription": "Zeitpläne lösen nicht mehr aus und dein Workspace wird pausiert.",
             "claimedTitle": "Danke, dass du bleibst",
@@ -535,12 +535,14 @@
             "remindedDescription": "Bis dahin ändert sich nichts. Deine Coworker arbeiten weiter.",
             "cancelledTitle": "Kündigung bestätigt",
             "cancelledDescription": "Dir wird nichts mehr berechnet. Deine Coworker arbeiten bis {date}.",
-            "offerTrialDescription": "Deine Testphase und deine Coworker bleiben genau so, wie sie sind."
+            "offerTrialDescription": "Deine Testphase und deine Coworker bleiben genau so, wie sie sind.",
+            "pausedTitle": "Dein Workspace macht eine Pause",
+            "pausedDescription": "Während der Pause wird nichts abgebucht."
         },
         "offerTitle": {
-            "too_expensive": "Lieber senken wir den Preis, als dich zu verlieren",
-            "unused": "Gib ihm noch einen Monat",
-            "too_complex": "Nimm dir noch einen Monat für die Einrichtung",
+            "too_expensive": "Mach eine Pause, statt zu zahlen",
+            "unused": "Pausiere, bis du es brauchst",
+            "too_complex": "Pausiere ihn und komm später zurück",
             "low_quality": "Tut uns leid, dass es dich enttäuscht hat",
             "missing_features": "Wir liefern jede Woche Neues",
             "switched_service": "Bevor du wechselst",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, one {<figure>#</figure> Ausführung bisher} other {<figure>#</figure> Ausführungen bisher}}",
             "runsThisWeek": "{count, plural, one {<figure>#</figure> Ausführung diese Woche} other {<figure>#</figure> Ausführungen diese Woche}}"
         },
-        "offerCard": {
-            "billedOn": "am {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Nächster Monat für 1 $",
-                "terms": "Danach {full}/Monat ab {fullFrom}.",
-                "termsWithAddons": "Deine Add-ons bleiben bei {addons}/Monat. Danach {full}/Monat ab {fullFrom}.",
-                "claim": "Nächsten Monat für 1 $ holen",
-                "claimed": "Deine nächste Rechnung beträgt {price}. Ab {fullFrom} gilt wieder {full}/Monat."
-            },
             "trialDays": {
                 "headline": "{count, plural, one {# Tag mehr Testphase} other {# Tage mehr Testphase}}",
                 "terms": "Deine Testphase endet jetzt am {date} statt am {endsOn}. Bis dahin wird nichts berechnet, und du kannst weiterhin mit einem Klick kündigen.",
                 "claim": "{count, plural, one {# Tag mehr nehmen} other {# Tage mehr nehmen}}",
                 "claimedTitle": "{count, plural, one {# Tag hinzugefügt} other {# Tage hinzugefügt}}",
                 "claimed": "Deine Testphase endet jetzt am {date}. Wir schreiben dir am Tag vorher."
+            },
+            "pause": {
+                "headline": "Pausieren statt kündigen",
+                "terms": "Während der Pause wird nichts abgebucht. Dein Workspace läuft bis zum {startsOn}, ruht dann mit deinen Coworkern und ihren Dateien und kommt von selbst zurück, wenn die Pause endet.",
+                "claim": "{count, plural, one {# Monat pausieren, zurück am {date}} other {# Monate pausieren, zurück am {date}}}",
+                "claimedTitle": "Pausiert bis {date}",
+                "claimed": "Dein Workspace läuft bis zum {startsOn}, ruht dann bis zum {date}, wenn die Abrechnung wieder beginnt. Davor wird nichts abgebucht, und du kannst früher von deinem Board aus fortsetzen."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "Deine Testphase endet jetzt am {date}.",
         "close": "Schließen",
         "failed": "Die Tage konnten nicht hinzugefügt werden"
+    },
+    "pause": {
+        "resumeNow": "Jetzt fortsetzen",
+        "resumed": "Dein Workspace kommt zurück",
+        "resumeFailed": "Dein Workspace konnte nicht fortgesetzt werden"
     }
 }

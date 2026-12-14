@@ -12,6 +12,7 @@ import {
     ConnectTool,
     MoreTime,
     OnboardingResume,
+    PauseResuming,
     PaymentFailed,
     RenewalReminder,
     SubscriptionEnding,
@@ -226,3 +227,11 @@ export function sendRenewalReminderEmail(
     return deliver(recipient, 'renewal_reminder_7d', subject, React.createElement(RenewalReminder, { ...input, ...frameOf(recipient) }))
 }
 
+
+export function sendPauseResumingEmail(
+    recipient: Recipient,
+    input: { workspaceName: string | null; backLabel: string; daysLeft: number; amountLabel?: string; billingUrl: string; boardUrl?: string },
+): Promise<SendEmailResult> {
+    const subject = translatorFor(recipient)('subjects.pauseResuming', { daysLeft: Math.max(input.daysLeft, 1), date: input.backLabel })
+    return deliver(recipient, 'pause_resuming_3d', subject, React.createElement(PauseResuming, { ...input, ...frameOf(recipient) }))
+}

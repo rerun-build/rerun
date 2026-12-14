@@ -37,6 +37,7 @@
         "paused": "Neem eerst een abonnement om je workspace te herstellen",
         "restoring": "Beschikbaar zodra je workspace is hersteld",
         "paymentFailed": "Werk eerst je betaling bij om je workspace te herstellen",
-        "adminsOnly": "Alleen admins"
+        "adminsOnly": "Alleen admins",
+        "pausedUntil": "Gepauzeerd tot {date}"
     }
 }

@@ -21,6 +21,10 @@ export function TrialMoreTimeBanner() {
     return null
 }
 
+export function ResumePauseButton(_props: { variant?: 'default' | 'outline' }) {
+    return null
+}
+
 export function CreditMeter(_props: { usedMicros: number; wholeMicros: number; trial: boolean; onOpen: () => void; onAdd?: () => void; manager?: WorkspaceManager | null }) {
     return null
 }

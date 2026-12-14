@@ -526,7 +526,7 @@
             "sunkPaidDescription": "C'est à vous jusqu'au {date} quoi qu'il arrive. Les crédits non utilisés partent avec.",
             "reasonTitle": "Pourquoi partez-vous ?",
             "reasonDescription": "Avec vos mots. Cela nous dit quoi corriger en premier.",
-            "offerDescription": "Votre forfait et vos coworkers restent exactement tels quels.",
+            "offerDescription": "Rien n'est facturé pendant qu'il dort, et rien n'est perdu.",
             "farewellTitle": "Vos coworkers s'arrêteront le {date}",
             "farewellDescription": "Les tâches planifiées ne se lancent plus et votre workspace est mis en pause.",
             "claimedTitle": "Merci de rester",
@@ -535,12 +535,14 @@
             "remindedDescription": "Rien ne change d'ici là. Vos coworkers continuent de travailler.",
             "cancelledTitle": "Résiliation confirmée",
             "cancelledDescription": "Vous ne serez plus facturé. Vos coworkers travaillent jusqu'au {date}.",
-            "offerTrialDescription": "Votre essai et vos coworkers restent exactement tels qu'ils sont."
+            "offerTrialDescription": "Votre essai et vos coworkers restent exactement tels qu'ils sont.",
+            "pausedTitle": "Votre workspace va faire une pause",
+            "pausedDescription": "Rien n'est facturé pendant la pause."
         },
         "offerTitle": {
-            "too_expensive": "Nous préférons baisser le prix plutôt que vous perdre",
-            "unused": "Donnez-lui un mois de plus",
-            "too_complex": "Prenez un mois de plus pour le configurer",
+            "too_expensive": "Faites une pause plutôt que de payer",
+            "unused": "Mettez en pause jusqu'au moment où vous en aurez besoin",
+            "too_complex": "Mettez-le en pause et revenez-y plus tard",
             "low_quality": "Désolés de vous avoir déçu",
             "missing_features": "Nous livrons chaque semaine",
             "switched_service": "Avant de changer",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, one {<figure>#</figure> exécution jusqu'ici} other {<figure>#</figure> exécutions jusqu'ici}}",
             "runsThisWeek": "{count, plural, one {<figure>#</figure> exécution cette semaine} other {<figure>#</figure> exécutions cette semaine}}"
         },
-        "offerCard": {
-            "billedOn": "le {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Le mois prochain pour 1 $",
-                "terms": "Puis {full}/mois à partir du {fullFrom}.",
-                "termsWithAddons": "Vos options restent à {addons}/mois. Puis {full}/mois à partir du {fullFrom}.",
-                "claim": "Le mois prochain pour 1 $",
-                "claimed": "Votre prochaine facture est de {price}. La facturation repasse à {full}/mois le {fullFrom}."
-            },
             "trialDays": {
                 "headline": "{count, plural, one {# jour d'essai de plus} other {# jours d'essai de plus}}",
                 "terms": "Votre essai se termine maintenant le {date} au lieu du {endsOn}. Rien n'est prélevé d'ici là, et vous pouvez toujours résilier en un clic.",
                 "claim": "{count, plural, one {Prendre # jour de plus} other {Prendre # jours de plus}}",
                 "claimedTitle": "{count, plural, one {# jour ajouté} other {# jours ajoutés}}",
                 "claimed": "Votre essai se termine maintenant le {date}. Nous vous écrivons la veille."
+            },
+            "pause": {
+                "headline": "Mettre en pause plutôt que partir",
+                "terms": "Rien n'est facturé pendant la pause. Votre workspace fonctionne jusqu'au {startsOn}, puis se met en veille avec vos coworkers et leurs fichiers conservés, et revient de lui-même à la fin de la pause.",
+                "claim": "{count, plural, one {Pause de # mois, retour le {date}} other {Pause de # mois, retour le {date}}}",
+                "claimedTitle": "En pause jusqu'au {date}",
+                "claimed": "Votre workspace fonctionne jusqu'au {startsOn}, puis se met en veille jusqu'au {date}, date à laquelle la facturation reprend. Rien n'est facturé avant, et vous pouvez reprendre plus tôt depuis votre board."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "Votre essai se termine maintenant le {date}.",
         "close": "Fermer",
         "failed": "Les jours n'ont pas pu être ajoutés"
+    },
+    "pause": {
+        "resumeNow": "Reprendre maintenant",
+        "resumed": "Votre workspace revient",
+        "resumeFailed": "Impossible de reprendre votre workspace"
     }
 }

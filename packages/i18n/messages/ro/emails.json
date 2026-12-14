@@ -29,7 +29,8 @@
             "trialEnded": "Perioada de probă s-a încheiat",
             "trialEnds": "Perioada de probă se încheie",
             "workspace": "Spațiu de lucru",
-            "workspacePaused": "Spațiu de lucru pus pe pauză"
+            "workspacePaused": "Spațiu de lucru pus pe pauză",
+            "backOn": "Revine pe"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "Aveți nevoie de mai mult timp? Luați încă {count} zile",
         "cardAbandonedReminder": "Spațiul dumneavoastră de lucru {brand} vă așteaptă",
         "cardAbandonedCardless": "Începeți proba {brand}, fără card",
+        "pauseResuming": "{daysLeft, plural, =1 {Spațiul dumneavoastră de lucru {brand} revine mâine} other {Spațiul dumneavoastră de lucru {brand} revine pe {date}}}",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -425,5 +427,12 @@
             "button": "Începeți proba fără card",
             "footnote": "Linkul este valabil 7 zile, doar pentru spațiul dumneavoastră de lucru. La sfârșitul probei, adăugați un card pentru ca coworkerii dumneavoastră să lucreze în continuare."
         }
+    },
+    "pauseResuming": {
+        "preview": "Spațiul dumneavoastră de lucru {brand} revine pe {date}",
+        "heading": "Spațiul dumneavoastră de lucru revine peste {daysLeft, plural, =1 {o zi} one {# zi} few {# zile} other {# de zile}}",
+        "body": "Pauza pentru <strong>{workspace}</strong> se încheie pe <strong>{date}</strong>. Coworkerii dumneavoastră revin în acea zi cu memoria și fișierele lor, iar planul este facturat din nou de atunci.",
+        "button": "Revedeți planul meu",
+        "footnote": "Nu sunteți gata să reveniți? Anulați înainte de {date} din Facturare, în meniul spațiului dumneavoastră de lucru, și cardul nu va mai fi taxat."
     }
 }

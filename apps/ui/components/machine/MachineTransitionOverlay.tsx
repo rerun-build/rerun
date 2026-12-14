@@ -17,6 +17,7 @@ import type { RestoreStage } from '@/lib/archive/restore-stage'
 import { ExternalLinkIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
+import { ResumePauseButton } from '@rerun/cloud/billing.client'
 import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 
 const RESTORE_STEPS: readonly Exclude<RestoreStage, 'waiting' | 'failed'>[] = ['machine', 'data', 'agents']
@@ -50,7 +51,7 @@ function ShownCard({ state, eta }: { state: MachineTransitionState; eta: Machine
 }
 
 function ArchivedCard() {
-    const { keptUntil, paymentFailed, manager } = useWorkspaceAccess()
+    const { keptUntil, paymentFailed, pausedUntil, manager } = useWorkspaceAccess()
     const t = useTranslations('layout')
     const tManaged = useTranslations('managed.paused')
     const locale = useLocale()
@@ -71,6 +72,8 @@ function ArchivedCard() {
             />
         )
     }
+
+    if (pausedUntil) return <MachineTransitionCard state="archived" eta={null} description={t('paused.pausedUntil', { date: formatKeptUntil(pausedUntil, locale) })} action={<ResumePauseButton />} />
 
     const description = paymentFailed ? t('paused.paymentFailed') : keptUntil ? t('paused.savedUntil', { date: formatKeptUntil(keptUntil, locale) }) : undefined
     return <MachineTransitionCard state="archived" eta={null} description={description} action={<Button onClick={() => useBillingStore.getState().openBilling(undefined, 'paused_banner')}>{paymentFailed ? t('paused.updatePayment') : t('machineState.reactivate')}</Button>} />

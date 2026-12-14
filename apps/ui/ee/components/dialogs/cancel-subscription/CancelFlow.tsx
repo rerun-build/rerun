@@ -10,10 +10,10 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { CANCEL_COMEBACKS, cancelReasonTextSchema, trialAnswerFor, type CancelComeback, type CancelReason, type TrialAnswer } from '@/ee/lib/billing/cancel-flow'
+import { CANCEL_COMEBACKS, cancelReasonTextSchema, pauseOfferEvent, trialAnswerFor, type CancelComeback, type CancelReason, type PauseMonths, type TrialAnswer } from '@/ee/lib/billing/cancel-flow'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { fireRerunConfetti } from '@/lib/confetti'
-import { ActivityIcon, BellIcon, CalendarClockIcon, CalendarIcon, CircleCheckIcon, CoinsIcon, HeartIcon, LockIcon, ShieldCheckIcon } from '@/lib/icons'
+import { ActivityIcon, BellIcon, CalendarClockIcon, CalendarIcon, CircleCheckIcon, CoinsIcon, HeartIcon, LockIcon, PauseIcon, ShieldCheckIcon } from '@/lib/icons'
 import { useBillingStore } from '@/stores/billing.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { cn } from '@/lib/utils'
@@ -29,7 +29,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useEffectEvent, useMemo, useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
-import { CancelNote, DaysLeftCard, OfferCard, SunkCard, type IconType, type SunkStat } from './CancelFlowCards'
+import { CancelNote, DaysLeftCard, SunkCard, type IconType, type SunkStat } from './CancelFlowCards'
 import { CancelTimeline, type CancelMilestone } from './CancelTimeline'
 import { CANCEL_STEPS, COMEBACK_OPTIONS, daysBetween, shortDate, type CancelOutcome, type CancelStep } from './cancel-flow-copy'
 
@@ -64,9 +64,10 @@ export type CancelFlowProps = {
     activityLoading: boolean
     agentCount: number
     creditLeftLabel: string
-    // Each resolves to whether it went through; the flow only moves on when it did.
+    // Each resolves to whether it went through; the flow only moves on when it did. `months` is the
+    // length of the pause a paying customer picked.
     onRemind: () => Promise<boolean>
-    onClaim: () => Promise<boolean>
+    onClaim: (months?: PauseMonths) => Promise<boolean>
     onCancel: (input: CancelInput) => Promise<boolean>
     // null when the answer could not be read at all, which lets it through.
     onCheckReason: (text: string) => Promise<CancelReasonCheckResult | null>
@@ -95,6 +96,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     const [boardQuiet, setBoardQuiet] = useState(false)
     const [accepted, setAccepted] = useState<{ text: string; reason: CancelReason } | null>(null)
     const [refusals, setRefusals] = useState(0)
+    const [pausedFor, setPausedFor] = useState<PauseMonths | null>(null)
 
     const reasonSchema = useMemo(() => reasonSchemaOf(t), [t])
     const form = useForm<ReasonValues>({ resolver: zodResolver(reasonSchema), mode: 'onChange', defaultValues: { comment: '' } })
@@ -108,7 +110,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     const keptUntil = shortDate(state.keptUntil, locale)
     const reminderOn = state.reminderAt ? shortDate(state.reminderAt, locale) : null
     const offer = state.offer
-    const offerCopy = offer ? offerCopyOf(t, offer, endsOn, locale) : null
+    const offerCopy = offer ? offerCopyOf(t, offer, endsOn, locale, pausedFor) : null
     // A paying customer is offered the same thing whatever the reason; a trial is answered by it.
     const answerFor = (given: CancelReason): TrialAnswer | 'offer' | null => (trial ? trialAnswerFor(given, offer?.kind === 'trial_days') : offer ? 'offer' : null)
     const answer = reason ? answerFor(reason) : null
@@ -138,10 +140,11 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
 
     const remind = () => run(onRemind, 'reminded')
 
-    const claim = () =>
+    const claim = (months?: PauseMonths) =>
         run(async () => {
-            const ok = await onClaim()
-            if (ok && shownOffer && reason) track('retention_offer_accepted', { phase: state.phase, reason, offer: shownOffer })
+            const ok = await onClaim(months)
+            if (ok && months) setPausedFor(months)
+            if (ok && shownOffer && reason) track('retention_offer_accepted', { phase: state.phase, reason, offer: months ? pauseOfferEvent(months) : shownOffer })
             return ok
         }, 'claimed')
 
@@ -215,6 +218,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
         if (step === 'farewell') {
             return { icon: LockIcon, title: t('cancel.header.farewellTitle', { date: endsOn }), description: t('cancel.header.farewellDescription') }
         }
+        if (outcome === 'claimed' && offer?.kind === 'pause') return { icon: PauseIcon, title: t('cancel.header.pausedTitle'), description: t('cancel.header.pausedDescription') }
         if (outcome === 'claimed') return { icon: CircleCheckIcon, title: t('cancel.header.claimedTitle'), description: t('cancel.header.claimedDescription') }
         if (outcome === 'reminded') return { icon: BellIcon, title: t('cancel.header.remindedTitle', { date: reminderOn ?? '' }), description: t('cancel.header.remindedDescription') }
         return { icon: CircleCheckIcon, title: t('cancel.header.cancelledTitle'), description: t('cancel.header.cancelledDescription', { date: endsOn }) }
@@ -362,14 +366,22 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                             </Button>
                         </div>
                     )}
-                    {step === 'offer' && answer !== 'own_ai' && offer && offerCopy && (
+                    {step === 'offer' && answer !== 'own_ai' && offer?.kind === 'pause' && offerCopy && (
                         <div className="flex flex-col gap-5">
-                            {offer.kind === 'base_1usd' ? (
-                                <OfferCard headline={offerCopy.headline} priceLabel={offerCopy.priceLabel ?? ''} fullPriceLabel={offerCopy.fullPriceLabel ?? ''} billedOnLabel={shortDate(offer.billedOn, locale)} terms={offerCopy.terms} />
-                            ) : (
-                                <CancelNote icon={CalendarClockIcon} title={offerCopy.headline} description={offerCopy.terms} />
-                            )}
-                            <Button size="lg" highlight className="w-full" disabled={busy} onClick={claim}>
+                            <CancelNote icon={PauseIcon} title={offerCopy.headline} description={offerCopy.terms} />
+                            <div className="flex flex-col gap-2">
+                                {offer.options.map((option, index) => (
+                                    <Button key={option.months} size="lg" variant={index === 0 ? 'default' : 'outline'} highlight={index === 0} className="w-full" disabled={busy} onClick={() => void claim(option.months)}>
+                                        {t('cancel.offer.pause.claim', { count: option.months, date: shortDate(option.endsAt, locale) })}
+                                    </Button>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                    {step === 'offer' && answer !== 'own_ai' && offer?.kind === 'trial_days' && offerCopy && (
+                        <div className="flex flex-col gap-5">
+                            <CancelNote icon={CalendarClockIcon} title={offerCopy.headline} description={offerCopy.terms} />
+                            <Button size="lg" highlight className="w-full" disabled={busy} onClick={() => void claim()}>
                                 {offerCopy.claimLabel}
                             </Button>
                         </div>
@@ -404,9 +416,10 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     )
 }
 
-type OfferCopy = { headline: string; priceLabel?: string; fullPriceLabel?: string; terms: string; claimLabel: string; claimedTitle: string; claimedDescription: string }
+type OfferCopy = { headline: string; terms: string; claimLabel: string; claimedTitle: string; claimedDescription: string }
 
-function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, endsOn: string, locale: string): OfferCopy {
+// `pausedFor` is the pause taken, once it is: the dates of the outcome are the ones of that pause.
+function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, endsOn: string, locale: string, pausedFor: PauseMonths | null): OfferCopy {
     if (offer.kind === 'trial_days') {
         const newEnd = shortDate(offer.endsAt, locale)
         return {
@@ -418,21 +431,15 @@ function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, 
         }
     }
 
-    const price = formatAmount(offer.priceCents, PLAN_CURRENCY)
-    const full = formatAmount(offer.fullPriceCents, PLAN_CURRENCY)
-    const fullFrom = shortDate(offer.fullPriceFrom, locale)
-
-    // The $1 is the base plan's price: with add-ons the card shows the base plan against its list
-    // price, and the add-ons, billed as usual, are spelled out underneath.
-    const addonsCents = offer.fullPriceCents - offer.basePriceCents
+    const startsOn = shortDate(offer.startsAt, locale)
+    const taken = offer.options.find(option => option.months === pausedFor) ?? offer.options[0]
+    const backOn = shortDate(taken.endsAt, locale)
     return {
-        headline: t('cancel.offer.nextMonth.headline'),
-        priceLabel: formatAmount(offer.priceCents - addonsCents, PLAN_CURRENCY),
-        fullPriceLabel: formatAmount(offer.basePriceCents, PLAN_CURRENCY),
-        terms: addonsCents > 0 ? t('cancel.offer.nextMonth.termsWithAddons', { addons: formatAmount(addonsCents, PLAN_CURRENCY), full, fullFrom }) : t('cancel.offer.nextMonth.terms', { full, fullFrom }),
-        claimLabel: t('cancel.offer.nextMonth.claim'),
-        claimedTitle: t('cancel.offer.nextMonth.headline'),
-        claimedDescription: t('cancel.offer.nextMonth.claimed', { price, full, fullFrom }),
+        headline: t('cancel.offer.pause.headline'),
+        terms: t('cancel.offer.pause.terms', { startsOn }),
+        claimLabel: t('cancel.offer.pause.claim', { count: taken.months, date: backOn }),
+        claimedTitle: t('cancel.offer.pause.claimedTitle', { date: backOn }),
+        claimedDescription: t('cancel.offer.pause.claimed', { startsOn, date: backOn }),
     }
 }
 

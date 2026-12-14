@@ -29,7 +29,8 @@
             "trialEnded": "הניסיון הסתיים",
             "trialEnds": "הניסיון מסתיים",
             "workspace": "סביבת העבודה",
-            "workspacePaused": "סביבת העבודה הושהתה"
+            "workspacePaused": "סביבת העבודה הושהתה",
+            "backOn": "חוזר ב"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "צריך עוד זמן? קח עוד {count} ימים",
         "cardAbandonedReminder": "סביבת העבודה שלך ב-{brand} מחכה לך",
         "cardAbandonedCardless": "התחל את הניסיון שלך ב-{brand}, בלי כרטיס",
+        "pauseResuming": "{daysLeft, plural, =1 {סביבת העבודה שלך ב-{brand} חוזרת מחר} other {סביבת העבודה שלך ב-{brand} חוזרת ב-{date}}}",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -425,5 +427,12 @@
             "button": "התחל את הניסיון שלי בלי כרטיס",
             "footnote": "הקישור תקף ל-7 ימים, רק לסביבת העבודה שלך. בסוף הניסיון, הוסף כרטיס כדי שהעמיתים שלך ימשיכו לעבוד."
         }
+    },
+    "pauseResuming": {
+        "preview": "סביבת העבודה שלך ב-{brand} חוזרת ב-{date}",
+        "heading": "סביבת העבודה שלך חוזרת בעוד {daysLeft, plural, =1 {יום} two {יומיים} other {# ימים}}",
+        "body": "ההשהיה של <strong>{workspace}</strong> מסתיימת ב-<strong>{date}</strong>. העמיתים שלך חוזרים באותו יום עם הזיכרון והקבצים שלהם, והתוכנית שלך מחויבת שוב מאותו יום.",
+        "button": "לעיין בתוכנית שלי",
+        "footnote": "עוד לא מוכן לחזור? בטל לפני {date} דרך חיובים, בתפריט סביבת העבודה שלך, והכרטיס שלך לא יחויב שוב."
     }
 }

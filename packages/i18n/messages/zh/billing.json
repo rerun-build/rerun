@@ -526,7 +526,7 @@
             "sunkPaidDescription": "无论如何，它在 {date} 前都属于您。未使用的积分也会随之失效。",
             "reasonTitle": "您为什么要离开？",
             "reasonDescription": "用您自己的话说。这能告诉我们应该优先改进什么。",
-            "offerDescription": "您的套餐和同事都会保持原样。",
+            "offerDescription": "休眠期间不会扣费，也不会丢失任何内容。",
             "farewellTitle": "您的同事将于 {date} 停止工作",
             "farewellDescription": "计划任务将不再触发，您的工作区将被暂停。",
             "claimedTitle": "感谢您留下",
@@ -535,12 +535,14 @@
             "remindedDescription": "在此之前一切不变，您的同事会继续工作。",
             "cancelledTitle": "已确认取消",
             "cancelledDescription": "您不会再被扣费。您的同事会工作到 {date}。",
-            "offerTrialDescription": "您的试用和同事都保持原样。"
+            "offerTrialDescription": "您的试用和同事都保持原样。",
+            "pausedTitle": "您的工作区将休息一下",
+            "pausedDescription": "暂停期间不会扣费。"
         },
         "offerTitle": {
-            "too_expensive": "与其失去您，我们宁愿降价",
-            "unused": "再给它一个月",
-            "too_complex": "再用一个月来完成设置",
+            "too_expensive": "休息一下，而不是付费",
+            "unused": "暂停到您需要时再用",
+            "too_complex": "先暂停，之后再回来",
             "low_quality": "很抱歉让您失望了",
             "missing_features": "我们每周都在发布新功能",
             "switched_service": "在您切换之前",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, other {迄今 <figure>#</figure> 次运行}}",
             "runsThisWeek": "{count, plural, other {本周 <figure>#</figure> 次运行}}"
         },
-        "offerCard": {
-            "billedOn": "于 {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "下个月仅需 $1",
-                "terms": "{fullFrom} 起恢复为 {full}/月。",
-                "termsWithAddons": "您的附加项保持 {addons}/月。{fullFrom} 起恢复为 {full}/月。",
-                "claim": "下个月只需 $1",
-                "claimed": "您的下一张发票为 {price}。{fullFrom} 起恢复为 {full}/月。"
-            },
             "trialDays": {
                 "headline": "{count, plural, other {多 # 天试用}}",
                 "terms": "您的试用现在于 {date} 结束，而不是 {endsOn}。在此之前不会扣款，您仍可一键取消。",
                 "claim": "{count, plural, other {再领取 # 天}}",
                 "claimedTitle": "{count, plural, other {已增加 # 天}}",
                 "claimed": "您的试用现在于 {date} 结束。我们会提前一天给您发邮件。"
+            },
+            "pause": {
+                "headline": "暂停，而不是离开",
+                "terms": "暂停期间不会扣费。您的工作区运行到 {startsOn}，然后进入休眠，同事和他们的文件都会保留，暂停结束后自动恢复。",
+                "claim": "{count, plural, other {暂停 # 个月，{date} 恢复}}",
+                "claimedTitle": "已暂停至 {date}",
+                "claimed": "您的工作区运行到 {startsOn}，然后休眠到 {date}，届时恢复计费。在此之前不会扣费，您也可以在看板上提前恢复。"
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "您的试用现在于 {date} 结束。",
         "close": "关闭",
         "failed": "无法添加天数"
+    },
+    "pause": {
+        "resumeNow": "立即恢复",
+        "resumed": "您的工作区正在恢复",
+        "resumeFailed": "无法恢复您的工作区"
     }
 }

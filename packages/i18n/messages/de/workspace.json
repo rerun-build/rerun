@@ -37,6 +37,7 @@
         "paused": "Schließe zuerst ein Abo ab, um ihn wiederherzustellen",
         "restoring": "Verfügbar, sobald dein Workspace wiederhergestellt ist",
         "paymentFailed": "Aktualisiere zuerst deine Zahlungsdaten, um deinen Workspace wiederherzustellen",
-        "adminsOnly": "Nur für Admins"
+        "adminsOnly": "Nur für Admins",
+        "pausedUntil": "Pausiert bis {date}"
     }
 }

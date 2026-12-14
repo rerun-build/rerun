@@ -5,6 +5,7 @@ import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { cancelSubscriptionAction, checkCancelReasonAction, claimRetentionOfferAction, getCancelFlowActivityAction, getCancelFlowStateAction, requestRenewalReminderAction, resumeSubscriptionAction } from '@/ee/actions/billing.actions'
 import type { CancelFlowState } from '@/ee/services/billing'
 import type { CancelFlowActivity } from '@/ee/services/cancel-flow-activity.service'
+import type { PauseMonths } from '@/ee/lib/billing/cancel-flow'
 import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { useRerunCredit } from '@/hooks/useRerunCredit'
@@ -118,7 +119,7 @@ export function CancelFlowLoader({
         return true
     }
 
-    const onClaim = async () => settle(await claimRetentionOfferAction(), t('cancel.toasts.claimFailed'))
+    const onClaim = async (months?: PauseMonths) => settle(await claimRetentionOfferAction(months), t('cancel.toasts.claimFailed'))
     const onCancel = async (input: CancelInput) => settle(await cancelSubscriptionAction(input), t('cancel.toasts.cancelFailed'))
 
     const onCheckReason = async (text: string) => {

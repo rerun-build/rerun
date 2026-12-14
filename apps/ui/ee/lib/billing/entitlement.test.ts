@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { canEndTrialNow, isApiEntitled, isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialLapsed, isWorkspaceApiEntitled, offersPastInvoices } from './entitlement'
+import { canEndTrialNow, isApiEntitled, isMachineEntitled, isPaidSubscription, isPausedAt, isSubscriptionEntitled, isTrialLapsed, isWorkspaceApiEntitled, offersPastInvoices } from './entitlement'
 
 describe('offersPastInvoices', () => {
     // RER-653: a customer who paid, then cancelled, only got the checkout and no way to its invoices.
@@ -110,5 +110,26 @@ describe('isTrialLapsed', () => {
 
     it('never covers an account that has paid once', () => {
         for (const status of ['canceled', 'past_due', 'unpaid', 'active']) expect(isTrialLapsed(status, '2026-09-01T00:00:00Z')).toBe(false)
+    })
+})
+
+describe('isPausedAt', () => {
+    const pause = { pause_starts_at: '2026-12-20T10:00:00.000Z', pause_ends_at: '2027-01-20T10:00:00.000Z' }
+
+    it('holds from the end of the paid period to the date billing resumes', () => {
+        expect(isPausedAt(pause, new Date('2026-12-20T10:00:00.000Z'))).toBe(true)
+        expect(isPausedAt(pause, new Date('2027-01-05T00:00:00.000Z'))).toBe(true)
+    })
+
+    it('leaves the workspace running before the pause and from its end on', () => {
+        expect(isPausedAt(pause, new Date('2026-12-19T09:59:59.000Z'))).toBe(false)
+        expect(isPausedAt(pause, new Date('2027-01-20T10:00:00.000Z'))).toBe(false)
+    })
+
+    it('needs both dates', () => {
+        const now = new Date('2027-01-05T00:00:00.000Z')
+        expect(isPausedAt({ pause_starts_at: null, pause_ends_at: null }, now)).toBe(false)
+        expect(isPausedAt({ ...pause, pause_ends_at: null }, now)).toBe(false)
+        expect(isPausedAt({ ...pause, pause_starts_at: null }, now)).toBe(false)
     })
 })

@@ -983,7 +983,8 @@
             "subscribeToResume": "구독하면 {name}님이 멈춘 곳에서 그대로 이어가요.",
             "updatePaymentToResume": "결제 정보를 업데이트하면 {name}님이 멈춘 곳에서 그대로 이어가요.",
             "updatePayment": "결제 정보 업데이트",
-            "subscribe": "구독하고 복원"
+            "subscribe": "구독하고 복원",
+            "backOn": "{name}은(는) {date}에 워크스페이스와 함께 돌아와요."
         },
         "restoring": {
             "title": "{name}님이 돌아오는 중이에요",

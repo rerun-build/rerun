@@ -96,6 +96,9 @@ export type { WorkspacePausedProps } from "../emails/workspace-paused";
 export { default as RenewalReminder } from "../emails/renewal-reminder";
 export type { RenewalReminderProps } from "../emails/renewal-reminder";
 
+export { default as PauseResuming } from "../emails/pause-resuming";
+export type { PauseResumingProps } from "../emails/pause-resuming";
+
 
 export { EMAIL_PREVIEWS, findEmailPreview } from "./previews";
 export type { EmailPreview } from "./previews";

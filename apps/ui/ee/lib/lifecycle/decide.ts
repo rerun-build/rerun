@@ -14,6 +14,7 @@ import {
     LIFECYCLE_SEQUENCES,
     MARKETING_WEEK_MS,
     MARKETING_WEEKLY_CAP,
+    PAUSE_RESUMING_LEAD_MS,
     SUBSCRIPTION_ENDING_LEADS,
     TRIAL_ENDING_LEAD_MS,
     TRIAL_FINAL_NOTICE_LEAD_MS,
@@ -64,6 +65,10 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     // The last charge Stripe declined, kept until a payment goes through.
     paymentFailedAt: Date | null
     pausedArchive: LifecycleArchive | null
+    // The pause its owner chose in the cancel flow instead of leaving: from the end of the period paid
+    // to the day billing resumes. Both null when no pause is set.
+    pauseStartsAt: Date | null
+    pauseEndsAt: Date | null
     // When the renewal reminder this person asked for from the cancel flow is due. Null when they
     // did not ask, or a colleague did: it goes to the one who asked.
     renewalReminderAt: Date | null
@@ -108,6 +113,10 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
     if (key === 'workspace_archive_expiring') {
         const archivedAt = snapshot.pausedArchive?.archivedAt
         return !!archivedAt && snapshot.sent.some(sent => sent.sequenceKey === key && sent.sentAt >= archivedAt)
+    }
+    if (key === 'pause_resuming_3d') {
+        const startsAt = snapshot.pauseStartsAt
+        return !!startsAt && snapshot.sent.some(sent => sent.sequenceKey === key && sent.sentAt >= startsAt)
     }
     if (key === 'workspace_paused') {
         const pausedAt = snapshot.boxesArchivedAt
@@ -182,6 +191,11 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             // `trial_ended`, and a cancelled plan in the countdown before it.
             if (!snapshot.isFounder || !snapshot.boxesArchivedAt || !snapshot.paymentFailedAt || snapshot.paymentFailedAt > snapshot.boxesArchivedAt) return null
             return { agentId: null, agentName: null, at: snapshot.boxesArchivedAt }
+        }
+        case 'pause_resuming_3d': {
+            // A pause that ends in a cancellation never bills again: the countdown to its end speaks.
+            if (!snapshot.isFounder || !snapshot.subscriptionPaid || snapshot.subscriptionCancelAt || !snapshot.pauseStartsAt || !snapshot.pauseEndsAt) return null
+            return { agentId: null, agentName: null, at: new Date(snapshot.pauseEndsAt.getTime() - PAUSE_RESUMING_LEAD_MS) }
         }
         case 'connect_tool':
         case 'team_invite':

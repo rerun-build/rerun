@@ -983,7 +983,8 @@
             "subscribeToResume": "Abbonati e {name} riprende esattamente da dove si era fermato.",
             "updatePaymentToResume": "Aggiorna il pagamento e {name} riprende esattamente da dove si era fermato.",
             "updatePayment": "Aggiorna il pagamento",
-            "subscribe": "Abbonati per ripristinare"
+            "subscribe": "Abbonati per ripristinare",
+            "backOn": "{name} torna con il tuo workspace il {date}."
         },
         "restoring": {
             "title": "{name} sta tornando",

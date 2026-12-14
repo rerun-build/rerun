@@ -29,7 +29,8 @@
             "trialEnded": "انتهت التجربة",
             "trialEnds": "تنتهي التجربة",
             "workspace": "مساحة العمل",
-            "workspacePaused": "مساحة العمل متوقفة"
+            "workspacePaused": "مساحة العمل متوقفة",
+            "backOn": "يعود في"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "تحتاج وقتًا أكثر؟ خذ {count} أيام إضافية",
         "cardAbandonedReminder": "مساحة عمل {brand} الخاصة بك في انتظارك",
         "cardAbandonedCardless": "ابدأ تجربة {brand}، بدون بطاقة",
+        "pauseResuming": "{daysLeft, plural, =1 {تعود مساحة عمل {brand} الخاصة بك غدًا} other {تعود مساحة عمل {brand} الخاصة بك في {date}}}",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -425,5 +427,12 @@
             "button": "ابدأ تجربتي بدون بطاقة",
             "footnote": "يعمل الرابط لمدة 7 أيام، ولمساحة عملك فقط. عند انتهاء التجربة، أضف بطاقة ليواصل زملاؤك العمل."
         }
+    },
+    "pauseResuming": {
+        "preview": "تعود مساحة عمل {brand} الخاصة بك في {date}",
+        "heading": "تعود مساحة العمل الخاصة بك بعد {daysLeft, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}",
+        "body": "ينتهي إيقاف <strong>{workspace}</strong> مؤقتًا في <strong>{date}</strong>. يعود زملاؤك في ذلك اليوم بذاكرتهم وملفاتهم، وتُحاسب خطتك من جديد منذ ذلك الحين.",
+        "button": "مراجعة خطتي",
+        "footnote": "لست مستعدًا للعودة؟ ألغِ قبل {date} من الفوترة في قائمة مساحة العمل، ولن تُخصم من بطاقتك أي مبالغ أخرى."
     }
 }

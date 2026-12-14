@@ -15,6 +15,7 @@ import { useWorkspaceAccess } from '@/hooks/useWorkspaceAccess'
 import { LoaderIcon, LockIcon } from '@/lib/icons'
 import { canSwitchBackOnReason, isSwitchedOffByHand, type IsoAgent } from '@/lib/board/types'
 import { useBillingStore } from '@/stores/billing.store'
+import { ResumePauseButton } from '@rerun/cloud/billing.client'
 import { useBoardStore } from '@/stores/board.store'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { useLocale, useTranslations } from 'next-intl'
@@ -24,8 +25,9 @@ import { toast } from 'sonner'
 // What a switched-off agent shows instead of its tabs. Settings stays reachable behind it: that is
 // where a coworker is switched off by hand, renamed or deleted.
 export function AgentLockedOverlay({ agent }: { agent: IsoAgent }) {
-    const { access, keptUntil, paymentFailed, manager } = useWorkspaceAccess()
+    const { access, keptUntil, paymentFailed, pausedUntil, manager } = useWorkspaceAccess()
     if (access === 'paused' && manager) return <ManagedPausedOverlay name={agent.name} manager={manager} />
+    if (access === 'paused' && pausedUntil) return <WorkspacePauseOverlay name={agent.name} pausedUntil={pausedUntil} />
     if (access === 'paused') return <WorkspacePausedOverlay name={agent.name} keptUntil={keptUntil} paymentFailed={paymentFailed} />
     if (access === 'restoring') return <WorkspaceRestoringOverlay name={agent.name} />
     return <AgentSlotOverlay agent={agent} />
@@ -47,6 +49,24 @@ export function WorkspacePausedOverlay({ name, keptUntil, paymentFailed = false 
             <Button variant="outline" highlight onClick={() => useBillingStore.getState().openBilling(undefined, 'paused_agent_panel')}>
                 {paymentFailed ? t('paused.updatePayment') : t('paused.subscribe')}
             </Button>
+        </div>
+    )
+}
+
+// Paused by its owner from the cancel flow: it comes back on its own, or sooner on a click.
+function WorkspacePauseOverlay({ name, pausedUntil }: { name: string; pausedUntil: Date }) {
+    const t = useTranslations('agent.agentLockedOverlay')
+    const locale = useLocale()
+    return (
+        <div className="flex h-full flex-col items-center justify-center gap-4 px-8 text-center">
+            <Icon size="lg" icon={LockIcon} className="text-muted-foreground" />
+            <div className="space-y-1.5">
+                <p className="text-sm font-medium">{t('paused.title', { name })}</p>
+                <p className="text-sm text-muted-foreground">
+                    {t('saved')} {t('paused.backOn', { name, date: formatKeptUntil(pausedUntil, locale) })}
+                </p>
+            </div>
+            <ResumePauseButton variant="outline" />
         </div>
     )
 }

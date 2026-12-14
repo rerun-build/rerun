@@ -22,9 +22,9 @@
         "cancel.header.sunkPaidDescription": "{date} is the end of the paid period.",
         "cancel.milestones.email": "Short label under a calendar tile on a timeline: the day the reminder email is sent.",
         "cancel.milestones.youStay": "Short label under today's calendar tile on a timeline.",
-        "cancel.offer.nextMonth.headline": "Retention offer: the next month costs one US dollar. Keep $1.",
+        "cancel.offer.pause.claim": "Button of the cancel flow: pause the paid plan for {count} months. {date} is the short date it comes back and is billed again, e.g. 'Feb 12'.",
+        "cancel.offer.pause.terms": "{startsOn} is the short date the paid period ends and the pause begins.",
         "cancel.offer.trialHalf.terms": "{full} is the full monthly price, {fullFrom} the date it applies from, {endsOn} the end of the trial.",
-        "cancel.offerCard.billedOn": "After the discounted price, e.g. '$14.50 $29 on Nov 12'.",
         "cancel.saved.title": "{date}: until when the archived workspace (memories, files) is kept.",
         "cancel.sunk.agentsCaption": "Under a big figure like '3 agents'.",
         "cancel.sunk.paidCaption": "Under a big dollar amount: the part of this month the customer already paid for.",
@@ -639,7 +639,7 @@
             "sunkPaidDescription": "It's yours until {date} either way. The credits you don't use go with it.",
             "reasonTitle": "Why are you leaving?",
             "reasonDescription": "In your own words. It tells us what to fix first.",
-            "offerDescription": "Your plan and your coworkers stay exactly as they are.",
+            "offerDescription": "Nothing is charged while it sleeps, and nothing is lost.",
             "farewellTitle": "Your coworkers will go quiet on {date}",
             "farewellDescription": "Schedules stop firing and your workspace is paused.",
             "claimedTitle": "Thanks for staying",
@@ -648,12 +648,14 @@
             "remindedDescription": "Nothing changes until then. Your coworkers keep working.",
             "cancelledTitle": "Cancellation confirmed",
             "cancelledDescription": "You won't be billed again. Your coworkers work until {date}.",
-            "offerTrialDescription": "Your trial and your coworkers stay exactly as they are."
+            "offerTrialDescription": "Your trial and your coworkers stay exactly as they are.",
+            "pausedTitle": "Your workspace will take a break",
+            "pausedDescription": "Nothing is charged during the pause."
         },
         "offerTitle": {
-            "too_expensive": "We'd rather cut the price than lose you",
-            "unused": "Give it another month",
-            "too_complex": "Take another month to set it up",
+            "too_expensive": "Take a break instead of paying",
+            "unused": "Pause until you need it",
+            "too_complex": "Pause it and come back to it",
             "low_quality": "Sorry it let you down",
             "missing_features": "We ship every week",
             "switched_service": "Before you switch",
@@ -687,16 +689,13 @@
             "runsSoFar": "{count, plural, one {<figure>#</figure> run so far} other {<figure>#</figure> runs so far}}",
             "runsThisWeek": "{count, plural, one {<figure>#</figure> run this week} other {<figure>#</figure> runs this week}}"
         },
-        "offerCard": {
-            "billedOn": "on {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Next month for $1",
-                "terms": "Then {full}/mo from {fullFrom}.",
-                "termsWithAddons": "Your add-ons stay at {addons}/mo. Then {full}/mo from {fullFrom}.",
-                "claim": "Get next month for $1",
-                "claimed": "Your next invoice is {price}. Billing goes back to {full}/mo on {fullFrom}."
+            "pause": {
+                "headline": "Pause instead of leaving",
+                "terms": "Nothing is charged while it is paused. Your workspace runs until {startsOn}, then sleeps with your coworkers and their files kept, and comes back on its own when the pause ends.",
+                "claim": "{count, plural, one {Pause # month, back on {date}} other {Pause # months, back on {date}}}",
+                "claimedTitle": "Paused until {date}",
+                "claimed": "Your workspace runs until {startsOn}, then sleeps until {date}, when billing starts again. Nothing is charged before then, and you can resume sooner from your board."
             },
             "trialDays": {
                 "headline": "{count, plural, one {# more day of trial} other {# more days of trial}}",
@@ -1475,5 +1474,10 @@
         "addedDescription": "Your trial now ends on {date}.",
         "close": "Close",
         "failed": "The days could not be added"
+    },
+    "pause": {
+        "resumeNow": "Resume now",
+        "resumed": "Your workspace is coming back",
+        "resumeFailed": "Could not resume your workspace"
     }
 }

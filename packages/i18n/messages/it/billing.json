@@ -526,7 +526,7 @@
             "sunkPaidDescription": "È tuo fino al {date} in ogni caso. I crediti che non usi vanno con lui.",
             "reasonTitle": "Perché te ne vai?",
             "reasonDescription": "Con parole tue. Ci dice cosa sistemare per primo.",
-            "offerDescription": "Il tuo piano e i tuoi coworker restano esattamente come sono.",
+            "offerDescription": "Non viene addebitato nulla mentre dorme, e non si perde nulla.",
             "farewellTitle": "I tuoi coworker si fermeranno il {date}",
             "farewellDescription": "Le pianificazioni si fermano e il tuo workspace va in pausa.",
             "claimedTitle": "Grazie di restare",
@@ -535,12 +535,14 @@
             "remindedDescription": "Fino ad allora non cambia nulla. I tuoi coworker continuano a lavorare.",
             "cancelledTitle": "Disdetta confermata",
             "cancelledDescription": "Non ti verrà addebitato altro. I tuoi coworker lavorano fino al {date}.",
-            "offerTrialDescription": "La tua prova e i tuoi coworker restano esattamente come sono."
+            "offerTrialDescription": "La tua prova e i tuoi coworker restano esattamente come sono.",
+            "pausedTitle": "Il tuo workspace si prenderà una pausa",
+            "pausedDescription": "Durante la pausa non viene addebitato nulla."
         },
         "offerTitle": {
-            "too_expensive": "Preferiamo abbassare il prezzo che perderti",
-            "unused": "Dagli un altro mese",
-            "too_complex": "Prenditi un altro mese per configurarlo",
+            "too_expensive": "Prenditi una pausa invece di pagare",
+            "unused": "Metti in pausa finché non ti serve",
+            "too_complex": "Mettilo in pausa e riprendilo più tardi",
             "low_quality": "Ci dispiace averti deluso",
             "missing_features": "Novità ogni settimana",
             "switched_service": "Prima di cambiare",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, one {<figure>#</figure> esecuzione finora} other {<figure>#</figure> esecuzioni finora}}",
             "runsThisWeek": "{count, plural, one {<figure>#</figure> esecuzione questa settimana} other {<figure>#</figure> esecuzioni questa settimana}}"
         },
-        "offerCard": {
-            "billedOn": "il {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Il prossimo mese a $1",
-                "terms": "Poi {full}/mese dal {fullFrom}.",
-                "termsWithAddons": "I tuoi componenti aggiuntivi restano a {addons}/mese. Poi {full}/mese dal {fullFrom}.",
-                "claim": "Ottieni il prossimo mese a $1",
-                "claimed": "La tua prossima fattura è di {price}. La fatturazione torna a {full}/mese il {fullFrom}."
-            },
             "trialDays": {
                 "headline": "{count, plural, one {# giorno di prova in più} other {# giorni di prova in più}}",
                 "terms": "La tua prova ora termina il {date} invece del {endsOn}. Fino ad allora non viene addebitato nulla, e puoi comunque annullare con un clic.",
                 "claim": "{count, plural, one {Prendi # giorno in più} other {Prendi # giorni in più}}",
                 "claimedTitle": "{count, plural, one {# giorno aggiunto} other {# giorni aggiunti}}",
                 "claimed": "La tua prova ora termina il {date}. Ti scriviamo il giorno prima."
+            },
+            "pause": {
+                "headline": "Metti in pausa invece di andartene",
+                "terms": "Finché è in pausa non viene addebitato nulla. Il tuo workspace funziona fino al {startsOn}, poi va in stand-by con i tuoi coworker e i loro file conservati, e torna da solo quando la pausa finisce.",
+                "claim": "{count, plural, one {Pausa di # mese, di nuovo attivo il {date}} other {Pausa di # mesi, di nuovo attivo il {date}}}",
+                "claimedTitle": "In pausa fino al {date}",
+                "claimed": "Il tuo workspace funziona fino al {startsOn}, poi va in stand-by fino al {date}, quando la fatturazione riparte. Non viene addebitato nulla prima, e puoi riprendere prima dalla tua board."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "La tua prova ora termina il {date}.",
         "close": "Chiudi",
         "failed": "Non è stato possibile aggiungere i giorni"
+    },
+    "pause": {
+        "resumeNow": "Riprendi ora",
+        "resumed": "Il tuo workspace sta tornando",
+        "resumeFailed": "Impossibile riprendere il tuo workspace"
     }
 }

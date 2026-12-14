@@ -58,3 +58,14 @@ export function offersPastInvoices(workspace: { plan: string | null; subscriptio
 export function canEndTrialNow(subscription: { status: string | null | undefined; hasPaymentMethod: boolean; cancelAtPeriodEnd: boolean }): boolean {
     return subscription.status === 'trialing' && subscription.hasPaymentMethod && !subscription.cancelAtPeriodEnd
 }
+
+export type WorkspacePause = { pause_starts_at: string | null; pause_ends_at: string | null }
+
+// A paying workspace that chose to pause rather than leave: from the end of the period it paid for to
+// the date Stripe bills again, it runs no machine and is charged nothing. Its status stays `active`
+// throughout, so this is read beside the status, never instead of it. A pause without both dates (one
+// set by hand in Stripe without an end) keeps the machine running.
+export function isPausedAt(workspace: WorkspacePause, now: Date): boolean {
+    if (!workspace.pause_starts_at || !workspace.pause_ends_at) return false
+    return Date.parse(workspace.pause_starts_at) <= now.getTime() && now.getTime() < Date.parse(workspace.pause_ends_at)
+}

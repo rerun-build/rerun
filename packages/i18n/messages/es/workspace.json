@@ -37,6 +37,7 @@
         "paused": "Suscríbete primero para restaurar tu workspace",
         "restoring": "Disponible cuando se restaure tu workspace",
         "paymentFailed": "Actualiza primero tu pago para restaurar tu workspace",
-        "adminsOnly": "Solo para admins"
+        "adminsOnly": "Solo para admins",
+        "pausedUntil": "En pausa hasta el {date}"
     }
 }

@@ -12,6 +12,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'trial_ending_3d',
     'workspace_archive_expiring',
     'workspace_paused',
+    'pause_resuming_3d',
     'connect_ai',
     'founder_note',
     'more_time',
@@ -59,6 +60,9 @@ const DAY = 24 * HOUR
 // after `trial_ended`, so the notice and the grace mirror each other: two hours' warning either side.
 export const TRIAL_FINAL_NOTICE_LEAD_MS = 2 * HOUR
 
+// How long before the end of a pause chosen in the cancel flow its owner hears that it comes back.
+export const PAUSE_RESUMING_LEAD_MS = 3 * DAY
+
 // How long before a paused workspace's archive expires its owner hears about it. The purge waits
 // this long after the send as well, so a notice that went out late still buys its full week.
 export const ARCHIVE_EXPIRING_LEAD_MS = 7 * DAY
@@ -85,6 +89,10 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // paused, brought back and paused again hears about each pause. Mandatory: it says the coworkers
     // stopped and how to bring them back.
     workspace_paused: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: 2 * DAY, rank: 6 },
+    // Three days before the end of the pause a paying customer chose in the cancel flow: the workspace
+    // comes back and is billed again. Once per pause, like the notice above, so kept out of the
+    // once-only index. Not mandatory: it reports a date the customer picked, nothing is lost.
+    pause_resuming_3d: { category: 'billing', scope: 'workspace', urgent: true, mandatory: false, delayMs: 0, maxAgeMs: PAUSE_RESUMING_LEAD_MS, rank: 6 },
     // The trial's calendar (trial-calendar.ts) decides when: 3 hours into a trial without an AI, or a
     // day after the WhatsApp message on the same subject. Once per workspace.
     connect_ai: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },

@@ -101,7 +101,8 @@
     "paused": {
         "paymentFailed": "Payment failed, workspace paused.",
         "savedUntil": "Your coworkers and their data are saved until {date}.",
-        "updatePayment": "Update payment"
+        "updatePayment": "Update payment",
+        "pausedUntil": "Paused until {date}. Your coworkers and their files are kept, and nothing is charged until then."
     },
     "restoring": {
         "waitingPaid": "Payment received, you're first in line.",

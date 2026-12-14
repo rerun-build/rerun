@@ -47,6 +47,7 @@
         "paused": "Subscribe to restore your workspace first",
         "restoring": "Available once your workspace is restored",
         "paymentFailed": "Update your payment to restore your workspace first",
-        "adminsOnly": "Admins only"
+        "adminsOnly": "Admins only",
+        "pausedUntil": "Paused until {date}"
     }
 }

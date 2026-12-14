@@ -29,7 +29,8 @@
             "trialEnded": "トライアル終了日",
             "trialEnds": "トライアル終了日",
             "workspace": "ワークスペース",
-            "workspacePaused": "ワークスペースの一時停止"
+            "workspacePaused": "ワークスペースの一時停止",
+            "backOn": "再開日"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "もっと時間が必要ですか？あと{count}日分をどうぞ",
         "cardAbandonedReminder": "{brand}のワークスペースがお待ちしています",
         "cardAbandonedCardless": "{brand}のトライアルを始めましょう。カードは不要です",
+        "pauseResuming": "{daysLeft, plural, =1 {{brand}のワークスペースは明日戻ります} other {{brand}のワークスペースは{date}に戻ります}}",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -425,5 +427,12 @@
             "button": "カードなしでトライアルを始める",
             "footnote": "リンクは7日間有効で、お使いのワークスペース専用です。トライアル終了時にカードを追加すると、コワーカーが動き続けます。"
         }
+    },
+    "pauseResuming": {
+        "preview": "{brand}のワークスペースは{date}に戻ります",
+        "heading": "ワークスペースは{daysLeft, plural, =1 {1日} other {#日}}後に戻ります",
+        "body": "<strong>{workspace}</strong>の一時停止は<strong>{date}</strong>に終わります。コワーカーはその日に記憶とファイルとともに戻り、プランはそこから再び請求されます。",
+        "button": "プランを確認する",
+        "footnote": "まだ戻る準備ができていませんか？ {date}までに、ワークスペースメニューの請求から解約すれば、カードに再び請求されることはありません。"
     }
 }

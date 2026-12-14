@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "Betaling mislukt, workspace gepauzeerd.",
         "savedUntil": "Je coworkers en hun gegevens worden bewaard tot {date}.",
-        "updatePayment": "Betaling bijwerken"
+        "updatePayment": "Betaling bijwerken",
+        "pausedUntil": "Gepauzeerd tot {date}. Je coworkers en hun bestanden blijven bewaard, en tot dan wordt er niets afgeschreven."
     },
     "restoring": {
         "waitingPaid": "Betaling ontvangen, je bent als eerste aan de beurt.",

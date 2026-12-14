@@ -526,7 +526,7 @@
             "sunkPaidDescription": "いずれにしても{date}まではご利用いただけます。使わなかったクレジットはそのまま失われます。",
             "reasonTitle": "解約の理由を教えてください",
             "reasonDescription": "ご自身の言葉でお聞かせください。何から改善すべきかの参考になります。",
-            "offerDescription": "プランとコワーカーは今のまま変わりません。",
+            "offerDescription": "休止中は請求されず、何も失われません。",
             "farewellTitle": "コワーカーは{date}に停止します",
             "farewellDescription": "スケジュールは実行されなくなり、ワークスペースは一時停止されます。",
             "claimedTitle": "続けていただきありがとうございます",
@@ -535,12 +535,14 @@
             "remindedDescription": "それまでは何も変わりません。コワーカーは働き続けます。",
             "cancelledTitle": "解約が完了しました",
             "cancelledDescription": "今後請求されることはありません。コワーカーは{date}まで働きます。",
-            "offerTrialDescription": "トライアルとコワーカーは今のまま変わりません。"
+            "offerTrialDescription": "トライアルとコワーカーは今のまま変わりません。",
+            "pausedTitle": "ワークスペースが一休みします",
+            "pausedDescription": "一時停止中は請求されません。"
         },
         "offerTitle": {
-            "too_expensive": "解約されるより、値下げさせてください",
-            "unused": "もう1か月試してみませんか",
-            "too_complex": "セットアップにもう1か月かけてみませんか",
+            "too_expensive": "支払う代わりに、一休みしましょう",
+            "unused": "必要になるまで一時停止",
+            "too_complex": "一時停止して、また戻ってくる",
             "low_quality": "ご期待に沿えず申し訳ありません",
             "missing_features": "毎週新しい機能をリリースしています",
             "switched_service": "乗り換える前に",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, other {これまでに<figure>#</figure>回実行}}",
             "runsThisWeek": "{count, plural, other {今週<figure>#</figure>回実行}}"
         },
-        "offerCard": {
-            "billedOn": "{date}に請求"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "来月は$1",
-                "terms": "その後は{fullFrom}から月額{full}です。",
-                "termsWithAddons": "アドオンは月額{addons}のままです。その後は{fullFrom}から月額{full}です。",
-                "claim": "来月を$1で利用する",
-                "claimed": "次回の請求は{price}です。{fullFrom}から月額{full}に戻ります。"
-            },
             "trialDays": {
                 "headline": "{count, plural, other {トライアルをあと#日}}",
                 "terms": "トライアルの終了日が{endsOn}から{date}に変わりました。それまで請求は発生せず、ワンクリックでいつでも解約できます。",
                 "claim": "{count, plural, other {あと#日延長する}}",
                 "claimedTitle": "{count, plural, other {#日を追加しました}}",
                 "claimed": "トライアルは{date}に終了します。前日にメールでお知らせします。"
+            },
+            "pause": {
+                "headline": "解約せずに一時停止",
+                "terms": "一時停止中は請求されません。ワークスペースは{startsOn}まで動き、その後はコワーカーとファイルを保持したまま休止し、一時停止が終わると自動で戻ります。",
+                "claim": "{count, plural, other {#か月一時停止、{date}に再開}}",
+                "claimedTitle": "{date}まで一時停止中",
+                "claimed": "ワークスペースは{startsOn}まで動き、その後{date}まで休止します。その日から請求が再開され、それまでは請求されません。ボードからいつでも早めに再開できます。"
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "トライアルは{date}に終了します。",
         "close": "閉じる",
         "failed": "日数を追加できませんでした"
+    },
+    "pause": {
+        "resumeNow": "今すぐ再開",
+        "resumed": "ワークスペースが戻ってきます",
+        "resumeFailed": "ワークスペースを再開できませんでした"
     }
 }

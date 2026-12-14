@@ -5182,6 +5182,8 @@ export type Database = {
           organization_id: string | null
           organization_settings: Json | null
           organization_setup: Json | null
+          pause_ends_at: string | null
+          pause_starts_at: string | null
           payment_failed_at: string | null
           plan: string
           publish_policy: string | null
@@ -5238,6 +5240,8 @@ export type Database = {
           organization_id?: string | null
           organization_settings?: Json | null
           organization_setup?: Json | null
+          pause_ends_at?: string | null
+          pause_starts_at?: string | null
           payment_failed_at?: string | null
           plan?: string
           publish_policy?: string | null
@@ -5294,6 +5298,8 @@ export type Database = {
           organization_id?: string | null
           organization_settings?: Json | null
           organization_setup?: Json | null
+          pause_ends_at?: string | null
+          pause_starts_at?: string | null
           payment_failed_at?: string | null
           plan?: string
           publish_policy?: string | null

@@ -29,7 +29,8 @@
             "trialEnded": "Proefperiode beëindigd",
             "trialEnds": "Proefperiode eindigt",
             "workspace": "Workspace",
-            "workspacePaused": "Workspace gepauzeerd"
+            "workspacePaused": "Workspace gepauzeerd",
+            "backOn": "Terug op"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "Meer tijd nodig? Neem {count} extra dagen",
         "cardAbandonedReminder": "Je {brand}-workspace wacht op je",
         "cardAbandonedCardless": "Start je {brand}-proefperiode, zonder kaart",
+        "pauseResuming": "{daysLeft, plural, =1 {Je {brand}-workspace is morgen terug} other {Je {brand}-workspace is terug op {date}}}",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -425,5 +427,12 @@
             "button": "Start mijn proefperiode zonder kaart",
             "footnote": "De link werkt 7 dagen, alleen voor je workspace. Voeg aan het einde van de proefperiode een kaart toe, zodat je coworkers blijven draaien."
         }
+    },
+    "pauseResuming": {
+        "preview": "Je {brand}-workspace is terug op {date}",
+        "heading": "Je workspace is over {daysLeft, plural, =1 {een dag} other {# dagen}} terug",
+        "body": "De pauze van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Je coworkers komen die dag terug met hun geheugen en bestanden, en je plan wordt vanaf dan weer gefactureerd.",
+        "button": "Mijn plan bekijken",
+        "footnote": "Nog niet klaar om terug te komen? Annuleer voor {date} via Facturatie, in het menu van je workspace, en je kaart wordt niet opnieuw belast."
     }
 }

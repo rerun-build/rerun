@@ -526,7 +526,7 @@
             "sunkPaidDescription": "Gói vẫn là của bạn đến {date}, dù bạn chọn thế nào. Credit chưa dùng sẽ mất theo.",
             "reasonTitle": "Vì sao bạn rời đi?",
             "reasonDescription": "Hãy nói theo cách của bạn. Điều này giúp chúng tôi biết nên sửa gì trước.",
-            "offerDescription": "Gói và các coworker của bạn vẫn giữ nguyên như hiện tại.",
+            "offerDescription": "Không bị tính phí khi đang nghỉ, và không mất gì cả.",
             "farewellTitle": "Các coworker của bạn sẽ ngừng hoạt động vào {date}",
             "farewellDescription": "Các lịch chạy sẽ dừng và workspace của bạn sẽ bị tạm dừng.",
             "claimedTitle": "Cảm ơn bạn đã ở lại",
@@ -535,12 +535,14 @@
             "remindedDescription": "Không có gì thay đổi cho đến lúc đó. Các coworker của bạn vẫn tiếp tục làm việc.",
             "cancelledTitle": "Đã xác nhận hủy gói",
             "cancelledDescription": "Bạn sẽ không bị tính phí nữa. Các coworker của bạn làm việc đến {date}.",
-            "offerTrialDescription": "Bản dùng thử và các coworker của bạn vẫn giữ nguyên như hiện tại."
+            "offerTrialDescription": "Bản dùng thử và các coworker của bạn vẫn giữ nguyên như hiện tại.",
+            "pausedTitle": "Workspace của bạn sẽ nghỉ một thời gian",
+            "pausedDescription": "Không bị tính phí trong thời gian tạm dừng."
         },
         "offerTitle": {
-            "too_expensive": "Chúng tôi thà giảm giá còn hơn mất bạn",
-            "unused": "Hãy thử thêm một tháng nữa",
-            "too_complex": "Hãy dành thêm một tháng để thiết lập",
+            "too_expensive": "Nghỉ một thời gian thay vì trả phí",
+            "unused": "Tạm dừng cho đến khi bạn cần",
+            "too_complex": "Tạm dừng rồi quay lại sau",
             "low_quality": "Rất tiếc đã làm bạn thất vọng",
             "missing_features": "Tuần nào chúng tôi cũng ra tính năng mới",
             "switched_service": "Trước khi bạn chuyển đi",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, other {<figure>#</figure> lượt chạy từ đầu}}",
             "runsThisWeek": "{count, plural, other {<figure>#</figure> lượt chạy tuần này}}"
         },
-        "offerCard": {
-            "billedOn": "vào {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Tháng sau chỉ $1",
-                "terms": "Sau đó {full}/tháng từ {fullFrom}.",
-                "termsWithAddons": "Các tiện ích bổ sung của bạn giữ nguyên {addons}/tháng. Sau đó {full}/tháng từ {fullFrom}.",
-                "claim": "Nhận tháng sau với giá $1",
-                "claimed": "Hóa đơn tiếp theo của bạn là {price}. Thanh toán sẽ quay lại {full}/tháng vào {fullFrom}."
-            },
             "trialDays": {
                 "headline": "{count, plural, other {Thêm # ngày dùng thử}}",
                 "terms": "Bản dùng thử của bạn giờ kết thúc vào {date} thay vì {endsOn}. Sẽ không bị trừ tiền trước đó, và bạn vẫn có thể hủy chỉ với một cú nhấp.",
                 "claim": "{count, plural, other {Nhận thêm # ngày}}",
                 "claimedTitle": "{count, plural, other {Đã thêm # ngày}}",
                 "claimed": "Bản dùng thử của bạn giờ kết thúc vào {date}. Chúng tôi sẽ gửi email cho bạn trước đó một ngày."
+            },
+            "pause": {
+                "headline": "Tạm dừng thay vì rời đi",
+                "terms": "Không bị tính phí khi đang tạm dừng. Workspace của bạn chạy đến {startsOn}, rồi nghỉ cùng các coworker và tệp của họ được giữ lại, và tự quay lại khi thời gian tạm dừng kết thúc.",
+                "claim": "{count, plural, other {Tạm dừng # tháng, quay lại vào {date}}}",
+                "claimedTitle": "Tạm dừng đến {date}",
+                "claimed": "Workspace của bạn chạy đến {startsOn}, rồi nghỉ đến {date}, khi việc tính phí bắt đầu lại. Không bị tính phí trước đó, và bạn có thể tiếp tục sớm hơn từ board của mình."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "Bản dùng thử của bạn giờ kết thúc vào {date}.",
         "close": "Đóng",
         "failed": "Không thể thêm các ngày"
+    },
+    "pause": {
+        "resumeNow": "Tiếp tục ngay",
+        "resumed": "Workspace của bạn đang quay lại",
+        "resumeFailed": "Không thể tiếp tục workspace của bạn"
     }
 }

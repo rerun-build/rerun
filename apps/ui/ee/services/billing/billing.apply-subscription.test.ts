@@ -180,6 +180,15 @@ describe('applySubscriptionToWorkspace', () => {
         expect(db.updates()[0]).toHaveProperty('subscription_cancel_at', null)
     })
 
+    it('copies the pause the cancel flow set, and clears it once lifted', async () => {
+        const db = useDb({ row: { current_period_end: null, rerun_budget_micros: 0 } })
+        await applySubscriptionToWorkspace(sub({ pause_collection: { behavior: 'void', resumes_at: PERIOD_END + 100 }, metadata: { workspace_id: String(WORKSPACE_ID), pause_starts_at: iso(PERIOD_END) } }))
+        expect(db.updates()[0]).toMatchObject({ pause_starts_at: iso(PERIOD_END), pause_ends_at: iso(PERIOD_END + 100) })
+
+        await applySubscriptionToWorkspace(sub({ pause_collection: null }))
+        expect(db.updates()[1]).toMatchObject({ pause_starts_at: null, pause_ends_at: null })
+    })
+
     it('restores the Box only for a status that keeps its machine', async () => {
         useDb({ row: { current_period_end: null, rerun_budget_micros: 0 } })
         await applySubscriptionToWorkspace(sub({ status: 'active' }))

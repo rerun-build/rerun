@@ -526,7 +526,7 @@
             "sunkPaidDescription": "Het is hoe dan ook van jou tot {date}. De credits die je niet gebruikt, gaan mee verloren.",
             "reasonTitle": "Waarom vertrek je?",
             "reasonDescription": "In je eigen woorden. Zo weten we wat we eerst moeten verbeteren.",
-            "offerDescription": "Je abonnement en je coworkers blijven precies zoals ze zijn.",
+            "offerDescription": "Er wordt niets afgeschreven terwijl hij slaapt, en er gaat niets verloren.",
             "farewellTitle": "Je coworkers worden stil op {date}",
             "farewellDescription": "Planningen gaan niet meer af en je workspace wordt gepauzeerd.",
             "claimedTitle": "Bedankt dat je blijft",
@@ -535,12 +535,14 @@
             "remindedDescription": "Tot dan verandert er niets. Je coworkers blijven werken.",
             "cancelledTitle": "Opzegging bevestigd",
             "cancelledDescription": "Je wordt niet meer gefactureerd. Je coworkers werken tot {date}.",
-            "offerTrialDescription": "Je proefperiode en je coworkers blijven precies zoals ze zijn."
+            "offerTrialDescription": "Je proefperiode en je coworkers blijven precies zoals ze zijn.",
+            "pausedTitle": "Je workspace neemt een pauze",
+            "pausedDescription": "Tijdens de pauze wordt er niets afgeschreven."
         },
         "offerTitle": {
-            "too_expensive": "We verlagen liever de prijs dan dat we je kwijtraken",
-            "unused": "Geef het nog een maand",
-            "too_complex": "Neem nog een maand om het in te richten",
+            "too_expensive": "Neem een pauze in plaats van te betalen",
+            "unused": "Pauzeer tot je het nodig hebt",
+            "too_complex": "Pauzeer hem en kom er later op terug",
             "low_quality": "Sorry dat het tegenviel",
             "missing_features": "Elke week iets nieuws",
             "switched_service": "Voordat je overstapt",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, one {<figure>#</figure> run tot nu toe} other {<figure>#</figure> runs tot nu toe}}",
             "runsThisWeek": "{count, plural, one {<figure>#</figure> run deze week} other {<figure>#</figure> runs deze week}}"
         },
-        "offerCard": {
-            "billedOn": "op {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Volgende maand voor $1",
-                "terms": "Daarna {full}/mnd vanaf {fullFrom}.",
-                "termsWithAddons": "Je add-ons blijven {addons}/mnd. Daarna {full}/mnd vanaf {fullFrom}.",
-                "claim": "Volgende maand voor $1",
-                "claimed": "Je volgende factuur is {price}. Op {fullFrom} ga je terug naar {full}/mnd."
-            },
             "trialDays": {
                 "headline": "{count, plural, one {# extra dag proefperiode} other {# extra dagen proefperiode}}",
                 "terms": "Je proefperiode eindigt nu op {date} in plaats van {endsOn}. Tot dan wordt er niets afgeschreven en je kunt nog altijd met één klik opzeggen.",
                 "claim": "{count, plural, one {Neem # extra dag} other {Neem # extra dagen}}",
                 "claimedTitle": "{count, plural, one {# dag toegevoegd} other {# dagen toegevoegd}}",
                 "claimed": "Je proefperiode eindigt nu op {date}. We mailen je de dag ervoor."
+            },
+            "pause": {
+                "headline": "Pauzeren in plaats van weggaan",
+                "terms": "Zolang hij gepauzeerd is, wordt er niets afgeschreven. Je workspace draait tot {startsOn}, slaapt dan met je coworkers en hun bestanden bewaard, en komt vanzelf terug als de pauze eindigt.",
+                "claim": "{count, plural, one {# maand pauzeren, terug op {date}} other {# maanden pauzeren, terug op {date}}}",
+                "claimedTitle": "Gepauzeerd tot {date}",
+                "claimed": "Je workspace draait tot {startsOn}, slaapt dan tot {date}, wanneer de facturatie weer begint. Daarvoor wordt er niets afgeschreven, en je kunt eerder hervatten vanaf je board."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "Je proefperiode eindigt nu op {date}.",
         "close": "Sluiten",
         "failed": "De dagen konden niet worden toegevoegd"
+    },
+    "pause": {
+        "resumeNow": "Nu hervatten",
+        "resumed": "Je workspace komt terug",
+        "resumeFailed": "Je workspace kon niet worden hervat"
     }
 }

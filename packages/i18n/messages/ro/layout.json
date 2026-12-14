@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "Plată eșuată, spațiu de lucru suspendat.",
         "savedUntil": "Coworkerii și datele lor sunt salvate până la {date}.",
-        "updatePayment": "Actualizați plata"
+        "updatePayment": "Actualizați plata",
+        "pausedUntil": "Pus pe pauză până pe {date}. Coworkerii dumneavoastră și fișierele lor sunt păstrate, iar până atunci nu se percepe nimic."
     },
     "restoring": {
         "waitingPaid": "Plată primită, sunteți primul la rând.",

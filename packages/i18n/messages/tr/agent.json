@@ -983,7 +983,8 @@
             "subscribeToResume": "Abone olun, {name} tam kaldığı yerden devam etsin.",
             "updatePaymentToResume": "Ödeme bilgilerinizi güncelleyin, {name} tam kaldığı yerden devam etsin.",
             "updatePayment": "Ödemeyi güncelle",
-            "subscribe": "Geri getirmek için abone ol"
+            "subscribe": "Geri getirmek için abone ol",
+            "backOn": "{name}, çalışma alanınızla birlikte {date} tarihinde geri dönüyor."
         },
         "restoring": {
             "title": "{name} geri dönüyor",

@@ -22,6 +22,7 @@ import {
     sendCardAbandonedEmail,
     sendFounderNoteEmail,
     sendOnboardingResumeEmail,
+    sendPauseResumingEmail,
     sendRenewalReminderEmail,
     sendSubscriptionEndingEmail,
     sendTeamInviteEmail,
@@ -408,6 +409,27 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         workspaceName: workspace?.name ?? null,
                         pausedLabel: dateLabel(pausedAt),
                         keptUntilLabel: keptUntilLabel(pausedAt, locale),
+                        billingUrl,
+                        boardUrl,
+                    }),
+            }
+        }
+
+        case 'pause_resuming_3d': {
+            // Read again from the row: a pause resumed early or a cancellation since makes the email false.
+            if (!workspace?.pause_ends_at || !workspace.pause_starts_at) return { skip: 'no longer paused' }
+            if (snapshot.subscriptionCancelAt || !snapshot.subscriptionPaid) return { skip: 'not coming back' }
+            const backAt = new Date(workspace.pause_ends_at)
+            if (backAt <= now) return { skip: 'pause already over' }
+            const amountLabel = await renewalAmountLabel(workspace.stripe_subscription_id)
+            const boardUrl = await banner('offline')
+            return {
+                send: () =>
+                    sendPauseResumingEmail(to, {
+                        workspaceName: workspace.name,
+                        backLabel: dateLabel(backAt),
+                        daysLeft: daysUntil(backAt, now),
+                        amountLabel,
                         billingUrl,
                         boardUrl,
                     }),

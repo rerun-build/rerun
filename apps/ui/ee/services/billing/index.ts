@@ -62,6 +62,7 @@ export {
     cancelSubscription,
     resumeSubscription,
     claimRetentionOffer,
+    resumePausedSubscription,
     requestRenewalReminder,
 } from './cancel-flow'
 export {

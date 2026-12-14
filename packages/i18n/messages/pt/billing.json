@@ -526,7 +526,7 @@
             "sunkPaidDescription": "É seu até {date} de qualquer forma. Os créditos que você não usar vão junto.",
             "reasonTitle": "Por que você está saindo?",
             "reasonDescription": "Com suas palavras. Isso nos diz o que corrigir primeiro.",
-            "offerDescription": "Seu plano e seus coworkers ficam exatamente como estão.",
+            "offerDescription": "Nada é cobrado enquanto ele dorme, e nada é perdido.",
             "farewellTitle": "Seus coworkers vão parar em {date}",
             "farewellDescription": "Os agendamentos param de disparar e seu workspace é pausado.",
             "claimedTitle": "Obrigado por ficar",
@@ -535,12 +535,14 @@
             "remindedDescription": "Nada muda até lá. Seus coworkers continuam trabalhando.",
             "cancelledTitle": "Cancelamento confirmado",
             "cancelledDescription": "Você não será cobrado de novo. Seus coworkers trabalham até {date}.",
-            "offerTrialDescription": "Seu teste e seus coworkers continuam exatamente como estão."
+            "offerTrialDescription": "Seu teste e seus coworkers continuam exatamente como estão.",
+            "pausedTitle": "Seu workspace vai fazer uma pausa",
+            "pausedDescription": "Nada é cobrado durante a pausa."
         },
         "offerTitle": {
-            "too_expensive": "Preferimos baixar o preço a perder você",
-            "unused": "Dê mais um mês",
-            "too_complex": "Tire mais um mês para configurar",
+            "too_expensive": "Faça uma pausa em vez de pagar",
+            "unused": "Pause até precisar",
+            "too_complex": "Pause e volte a ele depois",
             "low_quality": "Desculpe por ter decepcionado",
             "missing_features": "Lançamos novidades toda semana",
             "switched_service": "Antes de você trocar",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, one {<figure>#</figure> execução até agora} other {<figure>#</figure> execuções até agora}}",
             "runsThisWeek": "{count, plural, one {<figure>#</figure> execução esta semana} other {<figure>#</figure> execuções esta semana}}"
         },
-        "offerCard": {
-            "billedOn": "em {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Próximo mês por $1",
-                "terms": "Depois {full}/mês a partir de {fullFrom}.",
-                "termsWithAddons": "Seus extras continuam a {addons}/mês. Depois {full}/mês a partir de {fullFrom}.",
-                "claim": "Próximo mês por $1",
-                "claimed": "Sua próxima fatura é de {price}. A cobrança volta a {full}/mês em {fullFrom}."
-            },
             "trialDays": {
                 "headline": "{count, plural, one {Mais # dia de teste} other {Mais # dias de teste}}",
                 "terms": "Seu teste agora termina em {date} em vez de {endsOn}. Nada é cobrado antes disso, e você ainda pode cancelar em um clique.",
                 "claim": "{count, plural, one {Levar mais # dia} other {Levar mais # dias}}",
                 "claimedTitle": "{count, plural, one {# dia adicionado} other {# dias adicionados}}",
                 "claimed": "Seu teste agora termina em {date}. Enviamos um e-mail no dia anterior."
+            },
+            "pause": {
+                "headline": "Pausar em vez de sair",
+                "terms": "Nada é cobrado enquanto estiver pausado. Seu workspace funciona até {startsOn}, depois dorme com seus coworkers e os arquivos deles guardados, e volta sozinho quando a pausa termina.",
+                "claim": "{count, plural, one {Pausar # mês, volta em {date}} other {Pausar # meses, volta em {date}}}",
+                "claimedTitle": "Pausado até {date}",
+                "claimed": "Seu workspace funciona até {startsOn}, depois dorme até {date}, quando a cobrança recomeça. Nada é cobrado antes, e você pode retomar antes pelo seu board."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "Seu teste agora termina em {date}.",
         "close": "Fechar",
         "failed": "Não foi possível adicionar os dias"
+    },
+    "pause": {
+        "resumeNow": "Retomar agora",
+        "resumed": "Seu workspace está voltando",
+        "resumeFailed": "Não foi possível retomar seu workspace"
     }
 }

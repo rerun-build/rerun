@@ -2,12 +2,15 @@
 
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import { useWorkspaceManager, type WorkspaceManager } from '@/components/brand/useWorkspaceManager'
-import { isMachineEntitled } from '@rerun/cloud/billing'
+import { useNow } from '@/hooks/useNow'
+import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
+import { formatDate } from '@rerun/i18n/format'
 import { useSession } from '@/supabase/session/SessionProvider'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 
-// `paused`: the plan ended and the machine was archived away; the board still draws every agent,
-// locked. `restoring`: the workspace pays again and its archive is on its way back to a machine.
+// `paused`: the plan ended, or its owner paused it from the cancel flow, and the machine was archived
+// away; the board still draws every agent, locked. `restoring`: the workspace pays again and its
+// archive is on its way back to a machine.
 export type WorkspaceAccess = 'live' | 'paused' | 'restoring'
 
 const DAY_MS = 86_400_000
@@ -17,11 +20,16 @@ type WorkspaceAccessState = {
     keptUntil: Date | null
     needsMachineReason: string | null
     paymentFailed: boolean
+    // The pause its owner chose instead of leaving: the day it comes back and billing resumes.
+    pausedUntil: Date | null
     // Run by an organization, which is the one to bring it back.
     manager: WorkspaceManager | null
 }
 
-const LIVE: WorkspaceAccessState = { access: 'live', keptUntil: null, needsMachineReason: null, paymentFailed: false, manager: null }
+const LIVE: WorkspaceAccessState = { access: 'live', keptUntil: null, needsMachineReason: null, paymentFailed: false, pausedUntil: null, manager: null }
+
+// A pause ends on a date, not on an event the session hears about: read the clock now and then.
+const PAUSE_CLOCK_MS = 60_000
 
 // `needsMachineReason` is what a control that needs the machine says while it is disabled.
 // `paymentFailed`: paused over a declined charge, with the subscription still there to be paid.
@@ -31,6 +39,8 @@ export function useWorkspaceAccess(): WorkspaceAccessState {
     const t = useTranslations('workspace.access')
     const tManaged = useTranslations('managed.paused')
     const manager = useWorkspaceManager()
+    const now = useNow(PAUSE_CLOCK_MS)
+    const locale = useLocale()
     if (!workspace) return LIVE
 
     // Put away by its organization, whatever its machine has come to: nothing expires, nothing is owed.
@@ -39,10 +49,18 @@ export function useWorkspaceAccess(): WorkspaceAccessState {
         return archivedAt ? { ...LIVE, access: 'restoring', needsMachineReason: t('restoring'), manager } : { ...LIVE, manager }
     }
 
+    // Paused from the cancel flow: the status stays `active` the whole time, so the pause is read
+    // first, and it reads as paused rather than restoring even before the teardown archives it.
+    if (isPausedAt(workspace, new Date(now)) && workspace.pause_ends_at) {
+        const pausedUntil = new Date(workspace.pause_ends_at)
+        const keptUntil = archivedAt ? new Date(new Date(archivedAt).getTime() + ARCHIVE_RETENTION_DAYS * DAY_MS) : null
+        return { ...LIVE, access: 'paused', keptUntil, pausedUntil, needsMachineReason: t('pausedUntil', { date: formatDate(pausedUntil, locale, { month: 'short', day: 'numeric' }) }) }
+    }
+
     if (!archivedAt) return LIVE
 
     const access = isMachineEntitled(workspace.subscription_status) ? 'restoring' : 'paused'
     const paymentFailed = workspace.subscription_status === 'past_due'
     const keptUntil = new Date(new Date(archivedAt).getTime() + ARCHIVE_RETENTION_DAYS * DAY_MS)
-    return { access, keptUntil, needsMachineReason: paymentFailed ? t('paymentFailed') : t(access), paymentFailed, manager: null }
+    return { access, keptUntil, needsMachineReason: paymentFailed ? t('paymentFailed') : t(access), paymentFailed, pausedUntil: null, manager: null }
 }

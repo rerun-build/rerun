@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { RETENTION_CLAIMED_METADATA_KEY, addOneMonth, cancelReasonTextSchema, cancelFlowPhase, offerPriceCents, paidLeftCents, reminderDate, retentionCouponId, retentionCouponParams, retentionOfferFor, retentionOfferOfCoupon, trialAnswerFor } from './cancel-flow'
+import { RETENTION_CLAIMED_METADATA_KEY, addOneMonth, cancelReasonTextSchema, cancelFlowPhase, paidLeftCents, pauseOfferEvent, pauseWindow, reminderDate, retentionOfferFor, retentionOfferOfCoupon, trialAnswerFor } from './cancel-flow'
 
 const DAY = 24 * 60 * 60_000
 const NOW = new Date('2026-10-02T12:00:00Z')
@@ -47,23 +47,30 @@ describe('paidLeftCents', () => {
 })
 
 describe('retentionOfferFor', () => {
-    const clean = { metadata: {}, discountCount: 0, legacyBase: false }
+    const clean = { metadata: {} }
 
-    it('offers next month for $1 to a paying customer and more days to a trial', () => {
-        expect(retentionOfferFor('paid', clean)).toBe('base_1usd')
+    it('offers a pause to a paying customer and more days to a trial', () => {
+        expect(retentionOfferFor('paid', clean)).toBe('pause')
         expect(retentionOfferFor('trial', clean)).toBe('trial_days')
     })
 
-    it('never offers twice to the same workspace', () => {
-        const claimed = { ...clean, metadata: { [RETENTION_CLAIMED_METADATA_KEY]: '2026-09-01T00:00:00Z' } }
+    it('never offers twice to the same workspace, whatever the first offer was', () => {
+        const claimed = { metadata: { [RETENTION_CLAIMED_METADATA_KEY]: '2026-09-01T00:00:00Z' } }
         expect(retentionOfferFor('paid', claimed)).toBeNull()
         expect(retentionOfferFor('trial', claimed)).toBeNull()
     })
+})
 
-    it('never stacks the $1 on another discount, a grandfathered price included; days are no discount', () => {
-        expect(retentionOfferFor('paid', { ...clean, discountCount: 1 })).toBeNull()
-        expect(retentionOfferFor('paid', { ...clean, legacyBase: true })).toBeNull()
-        expect(retentionOfferFor('trial', { ...clean, discountCount: 1 })).toBe('trial_days')
+describe('pauseWindow', () => {
+    it('starts at the end of the period paid and ends one or two months later', () => {
+        const periodEnd = new Date('2026-10-29T08:00:00Z')
+        expect(pauseWindow(periodEnd, 1)).toEqual({ startsAt: periodEnd, endsAt: new Date('2026-11-29T08:00:00Z') })
+        expect(pauseWindow(periodEnd, 2).endsAt).toEqual(new Date('2026-12-29T08:00:00Z'))
+    })
+
+    it('names each pause in the retention events', () => {
+        expect(pauseOfferEvent(1)).toBe('pause_1m')
+        expect(pauseOfferEvent(2)).toBe('pause_2m')
     })
 })
 
@@ -80,32 +87,8 @@ describe('trialAnswerFor', () => {
     })
 })
 
-describe('offerPriceCents', () => {
-    it('takes the base plan down to $1 and leaves the add-ons at full price', () => {
-        expect(offerPriceCents(4900, 4900)).toBe(100)
-        expect(offerPriceCents(6900, 4900)).toBe(2100)
-    })
-
-    it('takes a $29 base plan down to $1 too, never below', () => {
-        expect(offerPriceCents(2900, 2900)).toBe(100)
-        expect(offerPriceCents(3900, 2900)).toBe(1100)
-    })
-})
-
-describe('the retention coupon of each base price', () => {
-    it('keeps the historic id for a workspace still on $49 and names the others after their dollars', () => {
-        expect(retentionCouponId(4900)).toBe('rerun_retention_base_1usd')
-        expect(retentionCouponId(2900)).toBe('rerun_retention_base_1usd_29')
-    })
-
-    it('sizes the amount off on the base the subscription is billed', () => {
-        expect(retentionCouponParams(4900)).toMatchObject({ amount_off: 4800 })
-        expect(retentionCouponParams(2900)).toMatchObject({ amount_off: 2800 })
-    })
-})
-
 describe('retentionOfferOfCoupon', () => {
-    it('recognises only the retention coupons', () => {
+    it('still recognises the coupons of the former offers, and only them', () => {
         expect(retentionOfferOfCoupon('rerun_retention_base_1usd')).toBe('base_1usd')
         expect(retentionOfferOfCoupon('rerun_retention_base_1usd_29')).toBe('base_1usd')
         expect(retentionOfferOfCoupon('rerun_retention_base_1usd_39')).toBe('base_1usd')

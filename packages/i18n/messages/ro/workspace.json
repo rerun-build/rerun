@@ -37,6 +37,7 @@
         "paused": "Abonați-vă mai întâi pentru a restabili spațiul de lucru",
         "restoring": "Disponibil după restabilirea spațiului de lucru",
         "paymentFailed": "Actualizați mai întâi plata pentru a restabili spațiul de lucru",
-        "adminsOnly": "Doar administratorii"
+        "adminsOnly": "Doar administratorii",
+        "pausedUntil": "Pus pe pauză până pe {date}"
     }
 }

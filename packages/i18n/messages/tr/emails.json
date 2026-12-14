@@ -29,7 +29,8 @@
             "trialEnded": "Deneme bitti",
             "trialEnds": "Deneme bitişi",
             "workspace": "Çalışma alanı",
-            "workspacePaused": "Çalışma alanı duraklatıldı"
+            "workspacePaused": "Çalışma alanı duraklatıldı",
+            "backOn": "Dönüş tarihi"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha alın",
         "cardAbandonedReminder": "{brand} çalışma alanınız sizi bekliyor",
         "cardAbandonedCardless": "{brand} denemenizi başlatın, kart gerekmez",
+        "pauseResuming": "{daysLeft, plural, =1 {{brand} çalışma alanınız yarın geri dönüyor} other {{brand} çalışma alanınız {date} tarihinde geri dönüyor}}",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -425,5 +427,12 @@
             "button": "Denememi kartsız başlat",
             "footnote": "Bağlantı 7 gün geçerlidir ve yalnızca çalışma alanınız içindir. Deneme sonunda coworker'larınızın çalışmaya devam etmesi için bir kart ekleyin."
         }
+    },
+    "pauseResuming": {
+        "preview": "{brand} çalışma alanınız {date} tarihinde geri dönüyor",
+        "heading": "Çalışma alanınız {daysLeft, plural, =1 {bir gün} other {# gün}} sonra geri dönüyor",
+        "body": "<strong>{workspace}</strong> alanının duraklatması <strong>{date}</strong> tarihinde bitiyor. Coworker'larınız o gün hafızaları ve dosyalarıyla geri döner, planınız da o tarihten itibaren yeniden faturalanır.",
+        "button": "Planımı gözden geçir",
+        "footnote": "Geri dönmeye hazır değil misiniz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, kartınızdan tekrar ücret alınmaz."
     }
 }

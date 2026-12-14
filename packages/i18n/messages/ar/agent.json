@@ -983,7 +983,8 @@
             "subscribeToResume": "اشترك وسيكمل {name} من حيث توقف تمامًا.",
             "updatePaymentToResume": "حدّث وسيلة الدفع وسيكمل {name} من حيث توقف تمامًا.",
             "updatePayment": "تحديث وسيلة الدفع",
-            "subscribe": "الاشتراك للاستعادة"
+            "subscribe": "الاشتراك للاستعادة",
+            "backOn": "يعود {name} مع مساحة العمل الخاصة بك في {date}."
         },
         "restoring": {
             "title": "{name} في طريق العودة",

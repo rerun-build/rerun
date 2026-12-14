@@ -1,10 +1,10 @@
 import { planPriceCents } from '@/ee/lib/billing/plans'
-import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY, RETENTION_CLAIMED_METADATA_KEY, TRIAL_DAYS_OFFER, addOneMonth, cancelFlowPhase, offerPriceCents, paidLeftCents, reminderDate, retentionCouponId, retentionCouponParams, retentionOfferFor, type CancelComeback, type CancelPhase, type CancelReason, type CancelReasonCheck, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
+import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY, PAUSE_MONTHS, PAUSE_STARTS_AT_METADATA_KEY, RETENTION_CLAIMED_METADATA_KEY, TRIAL_DAYS_OFFER, cancelFlowPhase, paidLeftCents, pauseWindow, reminderDate, retentionOfferFor, type CancelComeback, type CancelPhase, type CancelReason, type CancelReasonCheck, type PauseMonths, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import { BOX_DELETION_GRACE_MS } from '@/ee/lib/billing/grace'
 import { stripeTimestampIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
-import { baseItemCents, intervalOfItems, isBasePriceId, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
+import { intervalOfItems, isBasePriceId, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getSessionWorkspace } from '@/supabase/session/getServerSession'
@@ -14,15 +14,9 @@ import { releasePendingSwitch } from './plan-change'
 import { requireEditablePlanSubscription, subscriptionHasPaymentMethod } from './subscription'
 
 export type CancelFlowOffer =
-    | {
-          kind: 'base_1usd'
-          priceCents: number
-          fullPriceCents: number
-          // The base plan alone at the price this workspace pays, which the $1 offer is worded against.
-          basePriceCents: number
-          billedOn: string
-          fullPriceFrom: string
-      }
+    // `startsAt` is the end of the period already paid, which the workspace runs to; each option's
+    // `endsAt` is when it comes back and Stripe bills again.
+    | { kind: 'pause'; startsAt: string; options: { months: PauseMonths; endsAt: string }[] }
     // `endsAt` is the end of the trial once the days are added.
     | { kind: 'trial_days'; days: number; endsAt: string }
 
@@ -63,14 +57,10 @@ function planPeriodCents(subscription: Stripe.Subscription): number {
     return planPriceCents(quantities, intervalOfItems(subscription.items.data), machineOfItems(subscription.items.data).size) - legacyBaseDiscountCents(subscription.items.data)
 }
 
-// The offers are priced on a month: a yearly plan gets none.
+// A pause is counted in months of a monthly plan: a yearly plan gets none, nor does one already paused.
 function retentionOfferOf({ subscription, phase }: CancellableSubscription): RetentionOfferKind | null {
-    if (intervalOfItems(subscription.items.data) === 'yearly') return null
-    return retentionOfferFor(phase, {
-        metadata: subscription.metadata,
-        discountCount: subscription.discounts?.length ?? 0,
-        legacyBase: legacyBaseDiscountCents(subscription.items.data) > 0,
-    })
+    if (intervalOfItems(subscription.items.data) === 'yearly' || subscription.pause_collection) return null
+    return retentionOfferFor(phase, { metadata: subscription.metadata })
 }
 
 // The days a cancelling trial can still be given, under the ceiling every extension shares.
@@ -86,10 +76,8 @@ function offerOf(cancellable: CancellableSubscription): CancelFlowOffer | null {
         const days = trialDaysLeftToGive(subscription)
         return days > 0 ? { kind, days, endsAt: new Date(endsAt.getTime() + days * DAY_MS).toISOString() } : null
     }
-    if (kind !== 'base_1usd') return null
-    const monthlyCents = planPeriodCents(subscription)
-    const baseCents = baseItemCents(subscription.items.data)
-    return { kind, priceCents: offerPriceCents(monthlyCents, baseCents), fullPriceCents: monthlyCents, basePriceCents: baseCents, billedOn: endsAt.toISOString(), fullPriceFrom: addOneMonth(endsAt).toISOString() }
+    if (kind !== 'pause') return null
+    return { kind, startsAt: endsAt.toISOString(), options: PAUSE_MONTHS.map(months => ({ months, endsAt: pauseWindow(endsAt, months).endsAt.toISOString() })) }
 }
 
 function periodStartOf(subscription: Stripe.Subscription): Date | null {
@@ -141,29 +129,17 @@ export async function resumeSubscription(): Promise<void> {
     await stripe.subscriptions.update(subscription.id, { cancel_at_period_end: false })
 }
 
-// Created on first use and found again by its fixed id afterwards. The $1 coupon is limited to the
-// base plan's product, so the add-ons keep their price.
-async function ensureRetentionCoupon(subscription: Stripe.Subscription): Promise<string> {
-    const baseCents = baseItemCents(subscription.items.data)
-    const id = retentionCouponId(baseCents)
-    try {
-        return (await stripe.coupons.retrieve(id)).id
-    } catch (err) {
-        if ((err as { code?: string }).code !== 'resource_missing') throw err
-    }
-
-    const product = subscription.items.data.find(item => isBasePriceId(item.price?.id))?.price.product
-    if (!product) throw new AppError('noPlanSubscription')
-    const productId = typeof product === 'string' ? product : product.id
-    return (await stripe.coupons.create({ id, ...retentionCouponParams(baseCents), applies_to: { products: [productId] } })).id
-}
-
 // The offer is checked again here rather than trusted from the dialog: it is once per workspace, and
 // the claim stamp on the subscription is what makes it so. The days move the end of the trial and
-// stamp the claim in the same update, so neither can happen without the other.
-export async function claimRetentionOffer(): Promise<RetentionOfferKind> {
+// stamp the claim in the same update, so neither can happen without the other; so does the pause.
+//
+// The pause lets the period already paid run its course, then voids every invoice until it ends:
+// nothing is charged, the teardown archives the machine for the pause and restores it at the end,
+// when Stripe bills again on its own. A switch of plan waiting for the period end is released
+// first, as a cancellation does: a yearly invoice voided by the pause would be a free year.
+export async function claimRetentionOffer(months?: PauseMonths): Promise<RetentionOfferKind> {
     const cancellable = await requireCancellableSubscription()
-    const { subscription } = cancellable
+    const { workspaceId, subscription, endsAt } = cancellable
     const offer = offerOf(cancellable)
     if (!offer) throw new AppError('offerUnavailable')
 
@@ -177,16 +153,36 @@ export async function claimRetentionOffer(): Promise<RetentionOfferKind> {
         return offer.kind
     }
 
-    const coupon = await ensureRetentionCoupon(subscription)
+    if (!months || !PAUSE_MONTHS.includes(months)) throw new AppError('offerUnavailable')
+    const pause = pauseWindow(endsAt, months)
+    const released = await releasePendingSwitch(subscription)
     await stripe.subscriptions.update(
-        subscription.id,
+        released.id,
         {
-            discounts: [{ coupon }],
-            metadata: { [RETENTION_CLAIMED_METADATA_KEY]: new Date().toISOString() },
+            pause_collection: { behavior: 'void', resumes_at: Math.floor(pause.endsAt.getTime() / 1000) },
+            metadata: { [RETENTION_CLAIMED_METADATA_KEY]: new Date().toISOString(), [PAUSE_STARTS_AT_METADATA_KEY]: pause.startsAt.toISOString() },
         },
-        { idempotencyKey: `retention-offer:${subscription.id}` },
+        { idempotencyKey: `retention-offer:${released.id}` },
     )
+    await writePause(workspaceId, { pause_starts_at: pause.startsAt.toISOString(), pause_ends_at: pause.endsAt.toISOString() })
     return offer.kind
+}
+
+// The webhook writes the same columns from the subscription; written here too so the board knows at
+// once, without waiting for Stripe's event.
+async function writePause(workspaceId: number, pause: Pick<Database['public']['Tables']['workspaces']['Update'], 'pause_starts_at' | 'pause_ends_at'>): Promise<void> {
+    const { error } = await createServiceRoleClient().from('workspaces').update<Database['public']['Tables']['workspaces']['Update']>(pause).eq('id', workspaceId)
+    if (error) throw error
+}
+
+// "Resume now" from the paused board: Stripe bills again from the next renewal, and the teardown
+// brings the machine back on its next sweep, or at once through the webhook's restore request.
+export async function resumePausedSubscription(): Promise<void> {
+    const { workspaceId, subscription } = await requireEditablePlanSubscription()
+    if (!subscription.pause_collection) return
+
+    await stripe.subscriptions.update(subscription.id, { pause_collection: '', metadata: { [PAUSE_STARTS_AT_METADATA_KEY]: '' } })
+    await writePause(workspaceId, { pause_starts_at: null, pause_ends_at: null })
 }
 
 // The paying customer's "remind me before I'm charged". A trial needs nothing stored: the email the

@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "Thanh toán thất bại, workspace đã tạm dừng.",
         "savedUntil": "Các coworker và dữ liệu của bạn được lưu đến {date}.",
-        "updatePayment": "Cập nhật thanh toán"
+        "updatePayment": "Cập nhật thanh toán",
+        "pausedUntil": "Tạm dừng đến {date}. Các coworker và tệp của họ được giữ lại, và không bị tính phí cho đến lúc đó."
     },
     "restoring": {
         "waitingPaid": "Đã nhận thanh toán, bạn đang đứng đầu hàng chờ.",

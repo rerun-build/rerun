@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "付款失敗，工作區已暫停。",
         "savedUntil": "您的同事及其資料會保留到 {date}。",
-        "updatePayment": "更新付款方式"
+        "updatePayment": "更新付款方式",
+        "pausedUntil": "已暫停至 {date}。您的同事和他們的檔案會保留，在此之前不會扣款。"
     },
     "restoring": {
         "waitingPaid": "已收到付款，您排在第一位。",

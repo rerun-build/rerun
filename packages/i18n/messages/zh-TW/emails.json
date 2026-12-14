@@ -29,7 +29,8 @@
             "trialEnded": "試用結束",
             "trialEnds": "試用結束日",
             "workspace": "工作區",
-            "workspacePaused": "工作區暫停"
+            "workspacePaused": "工作區暫停",
+            "backOn": "恢復日期"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "需要更多時間？再領取 {count} 天",
         "cardAbandonedReminder": "您的 {brand} 工作區正在等您",
         "cardAbandonedCardless": "開始您的 {brand} 試用，不需信用卡",
+        "pauseResuming": "{daysLeft, plural, =1 {您的 {brand} 工作區明天回來} other {您的 {brand} 工作區將於 {date} 回來}}",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
@@ -425,5 +427,12 @@
             "button": "不需信用卡，開始我的試用",
             "footnote": "連結 7 天內有效，僅限您的工作區。試用結束後，請新增信用卡，讓您的同事繼續運作。"
         }
+    },
+    "pauseResuming": {
+        "preview": "您的 {brand} 工作區將於 {date} 回來",
+        "heading": "您的工作區將在{daysLeft, plural, =1 {一天} other {# 天}}後回來",
+        "body": "<strong>{workspace}</strong> 的暫停將於 <strong>{date}</strong> 結束。您的同事會在當天帶著記憶和檔案回來，您的方案也從那時起恢復計費。",
+        "button": "查看我的方案",
+        "footnote": "還沒準備好回來？請在 {date} 前透過工作區選單中的帳單取消，您的信用卡不會再被扣款。"
     }
 }

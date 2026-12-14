@@ -29,7 +29,8 @@
             "trialEnded": "Prova terminata",
             "trialEnds": "Fine della prova",
             "workspace": "Workspace",
-            "workspacePaused": "Workspace in pausa"
+            "workspacePaused": "Workspace in pausa",
+            "backOn": "Di nuovo attivo il"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "Ti serve più tempo? Prendi altri {count} giorni",
         "cardAbandonedReminder": "Il tuo workspace {brand} ti aspetta",
         "cardAbandonedCardless": "Inizia la tua prova di {brand}, senza carta",
+        "pauseResuming": "{daysLeft, plural, =1 {Il tuo workspace {brand} torna domani} other {Il tuo workspace {brand} torna il {date}}}",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -425,5 +427,12 @@
             "button": "Inizia la mia prova senza carta",
             "footnote": "Il link funziona per 7 giorni, solo per il tuo workspace. Alla fine della prova, aggiungi una carta per far continuare a lavorare i tuoi coworker."
         }
+    },
+    "pauseResuming": {
+        "preview": "Il tuo workspace {brand} torna il {date}",
+        "heading": "Il tuo workspace torna tra {daysLeft, plural, =1 {un giorno} other {# giorni}}",
+        "body": "La pausa di <strong>{workspace}</strong> termina il <strong>{date}</strong>. I tuoi coworker tornano quel giorno con la loro memoria e i loro file, e il tuo piano viene fatturato di nuovo da allora.",
+        "button": "Rivedi il mio piano",
+        "footnote": "Non sei pronto a tornare? Annulla prima del {date} da Fatturazione, nel menu del tuo workspace, e la tua carta non verrà addebitata di nuovo."
     }
 }

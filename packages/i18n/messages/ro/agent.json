@@ -983,7 +983,8 @@
             "subscribeToResume": "Abonați-vă, iar {name} continuă exact de unde a rămas.",
             "updatePaymentToResume": "Actualizați metoda de plată, iar {name} continuă exact de unde a rămas.",
             "updatePayment": "Actualizați plata",
-            "subscribe": "Abonați-vă pentru restaurare"
+            "subscribe": "Abonați-vă pentru restaurare",
+            "backOn": "{name} revine cu spațiul dumneavoastră de lucru pe {date}."
         },
         "restoring": {
             "title": "{name} revine",

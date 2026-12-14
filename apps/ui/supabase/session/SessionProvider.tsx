@@ -51,6 +51,8 @@ type Workspace = Pick<
     | 'rerun_credit_paused_at'
     | 'onboarded_at'
     | 'boxes_archived_at'
+    | 'pause_starts_at'
+    | 'pause_ends_at'
     | 'locale'
     | 'timezone'
     | 'organization_id'

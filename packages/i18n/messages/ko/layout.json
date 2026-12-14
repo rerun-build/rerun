@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "결제에 실패해 워크스페이스가 일시 중지되었어요.",
         "savedUntil": "동료와 데이터는 {date}까지 저장돼요.",
-        "updatePayment": "결제 정보 업데이트"
+        "updatePayment": "결제 정보 업데이트",
+        "pausedUntil": "{date}까지 일시 중지됨. 동료와 파일은 그대로 보관되고, 그때까지 아무것도 청구되지 않아요."
     },
     "restoring": {
         "waitingPaid": "결제를 받았어요. 대기 순서 1번이에요.",

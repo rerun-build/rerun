@@ -526,7 +526,7 @@
             "sunkPaidDescription": "Her durumda {date} tarihine kadar sizin. Kullanmadığınız krediler de onunla gider.",
             "reasonTitle": "Neden ayrılıyorsunuz?",
             "reasonDescription": "Kendi sözlerinizle. Önce neyi düzeltmemiz gerektiğini bize söyler.",
-            "offerDescription": "Planınız ve coworker'larınız olduğu gibi kalır.",
+            "offerDescription": "Uykudayken hiçbir ücret alınmaz ve hiçbir şey kaybolmaz.",
             "farewellTitle": "Coworker'larınız {date} tarihinde susacak",
             "farewellDescription": "Zamanlamalar çalışmayı bırakır ve çalışma alanınız duraklatılır.",
             "claimedTitle": "Kaldığınız için teşekkürler",
@@ -535,12 +535,14 @@
             "remindedDescription": "O zamana kadar hiçbir şey değişmez. Coworker'larınız çalışmaya devam eder.",
             "cancelledTitle": "İptal onaylandı",
             "cancelledDescription": "Bir daha faturalandırılmayacaksınız. Coworker'larınız {date} tarihine kadar çalışır.",
-            "offerTrialDescription": "Denemeniz ve coworker'larınız olduğu gibi kalır."
+            "offerTrialDescription": "Denemeniz ve coworker'larınız olduğu gibi kalır.",
+            "pausedTitle": "Çalışma alanınız mola verecek",
+            "pausedDescription": "Duraklatma sırasında hiçbir ücret alınmaz."
         },
         "offerTitle": {
-            "too_expensive": "Sizi kaybetmektense fiyatı düşürmeyi tercih ederiz",
-            "unused": "Bir ay daha şans verin",
-            "too_complex": "Kurmak için bir ay daha alın",
+            "too_expensive": "Ödemek yerine mola verin",
+            "unused": "İhtiyacınız olana kadar duraklatın",
+            "too_complex": "Duraklatın ve sonra geri dönün",
             "low_quality": "Sizi üzdüğümüz için özür dileriz",
             "missing_features": "Her hafta yenilik yayınlıyoruz",
             "switched_service": "Geçiş yapmadan önce",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, one {Şimdiye kadar <figure>#</figure> çalıştırma} other {Şimdiye kadar <figure>#</figure> çalıştırma}}",
             "runsThisWeek": "{count, plural, one {Bu hafta <figure>#</figure> çalıştırma} other {Bu hafta <figure>#</figure> çalıştırma}}"
         },
-        "offerCard": {
-            "billedOn": "{date} tarihinde"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "Gelecek ay $1",
-                "terms": "Ardından {fullFrom} tarihinden itibaren {full}/ay.",
-                "termsWithAddons": "Eklentileriniz {addons}/ay olarak kalır. Ardından {fullFrom} tarihinden itibaren {full}/ay.",
-                "claim": "Gelecek ayı $1'a al",
-                "claimed": "Sonraki faturanız {price}. Faturalandırma {fullFrom} tarihinde {full}/ay tutarına döner."
-            },
             "trialDays": {
                 "headline": "{count, plural, one {# gün daha deneme} other {# gün daha deneme}}",
                 "terms": "Denemeniz artık {endsOn} yerine {date} tarihinde bitiyor. O zamana kadar hiçbir ücret alınmaz ve yine tek tıkla iptal edebilirsiniz.",
                 "claim": "{count, plural, one {# gün daha al} other {# gün daha al}}",
                 "claimedTitle": "{count, plural, one {# gün eklendi} other {# gün eklendi}}",
                 "claimed": "Denemeniz artık {date} tarihinde bitiyor. Bir gün önce size e-posta göndeririz."
+            },
+            "pause": {
+                "headline": "Ayrılmak yerine duraklat",
+                "terms": "Duraklatılmışken hiçbir ücret alınmaz. Çalışma alanınız {startsOn} tarihine kadar çalışır, sonra coworker'larınız ve dosyaları saklanarak uykuya geçer ve duraklatma bitince kendiliğinden geri döner.",
+                "claim": "{count, plural, one {# ay duraklat, {date} tarihinde geri dön} other {# ay duraklat, {date} tarihinde geri dön}}",
+                "claimedTitle": "{date} tarihine kadar duraklatıldı",
+                "claimed": "Çalışma alanınız {startsOn} tarihine kadar çalışır, sonra faturalandırmanın yeniden başladığı {date} tarihine kadar uykuya geçer. Ondan önce hiçbir ücret alınmaz ve board'unuzdan daha erken devam edebilirsiniz."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "Denemeniz artık {date} tarihinde bitiyor.",
         "close": "Kapat",
         "failed": "Günler eklenemedi"
+    },
+    "pause": {
+        "resumeNow": "Şimdi devam et",
+        "resumed": "Çalışma alanınız geri dönüyor",
+        "resumeFailed": "Çalışma alanınız devam ettirilemedi"
     }
 }

@@ -983,7 +983,8 @@
             "subscribeToResume": "Assine e {name} continua exatamente de onde parou.",
             "updatePaymentToResume": "Atualize seu pagamento e {name} continua exatamente de onde parou.",
             "updatePayment": "Atualizar pagamento",
-            "subscribe": "Assinar para restaurar"
+            "subscribe": "Assinar para restaurar",
+            "backOn": "{name} volta com seu workspace em {date}."
         },
         "restoring": {
             "title": "{name} está voltando",

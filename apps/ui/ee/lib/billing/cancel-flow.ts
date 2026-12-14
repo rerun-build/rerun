@@ -2,7 +2,6 @@
 // read the same answers. Server-safe: no Stripe client, no React.
 import { RENEWAL_REMINDER_LEAD_MS, TRIAL_ENDING_LEAD_MS } from '@/ee/lib/lifecycle/sequences'
 import { z } from 'zod'
-import { PLAN_CURRENCY } from './plans'
 
 // Stripe's `cancellation_details.feedback` values, minus `customer_service`: there is no support
 // interaction in the product for it to be about.
@@ -36,13 +35,33 @@ export type CancelComeback = (typeof CANCEL_COMEBACKS)[number]
 // its own and has nothing to cancel, so it gets no flow at all.
 export type CancelPhase = 'paid' | 'trial'
 
-// What the flow offers now. A trial gets more days (`trial_days`) rather than a discount: a coupon
-// would contradict the plan's one price, and a trial that ran out of time is the commonest reason to go.
-export type RetentionOfferKind = 'base_1usd' | 'trial_days'
+// What the flow offers now. A trial gets more days (`trial_days`) and a paying customer a pause of a
+// month or two (`pause`), never a discount: a coupon would contradict the plan's one price.
+export type RetentionOfferKind = 'pause' | 'trial_days'
 
-// The coupons an offer ever put on a subscription: `trial_half` (50% off the first month) was the
-// trial's until 14/12/2026 and stays on the trials that claimed it.
+// The coupons an offer ever put on a subscription: `base_1usd` (the next month for $1) was the paid
+// plan's and `trial_half` (50% off the first month) the trial's until 14/12/2026. Both stay on the
+// subscriptions that claimed them.
 export type RetentionCouponKind = 'base_1usd' | 'trial_half'
+
+// How long a paying customer can pause instead of leaving. Nothing is billed during the pause.
+export const PAUSE_MONTHS = [1, 2] as const
+export type PauseMonths = (typeof PAUSE_MONTHS)[number]
+
+// Where the claim writes the first day of the pause, beside the claim stamp: Stripe's `pause_collection`
+// carries only its end, and the webhook copies both onto the workspace.
+export const PAUSE_STARTS_AT_METADATA_KEY = 'pause_starts_at'
+
+// What a pause of `months` covers: from the end of the period already paid, during which the workspace
+// keeps running, to the date Stripe bills again and the machine comes back.
+export function pauseWindow(periodEnd: Date, months: PauseMonths): { startsAt: Date; endsAt: Date } {
+    return { startsAt: periodEnd, endsAt: addMonths(periodEnd, months) }
+}
+
+// The event property of each pause, so the retention events tell the two apart.
+export function pauseOfferEvent(months: PauseMonths): `pause_${PauseMonths}m` {
+    return `pause_${months}m`
+}
 
 // How many days a trial is offered when it cancels, under the ceiling every extension shares.
 export const TRIAL_DAYS_OFFER = 5
@@ -66,29 +85,10 @@ export const RETENTION_CLAIMED_METADATA_KEY = 'retention_offer_claimed_at'
 export const CANCEL_COMEBACK_METADATA_KEY = 'cancel_comeback'
 export const CANCEL_REASON_CHECK_METADATA_KEY = 'cancel_reason_check'
 
-const BASE_OFFER_PRICE_CENTS = 100
-
+// The coupons of the former offers, read back by id. The $1 one was minted per base price, with the
+// base's dollars after an underscore, except the $49 base's which kept the bare id.
 const BASE_OFFER_COUPON_ID = 'rerun_retention_base_1usd'
 const TRIAL_OFFER_COUPON_ID = 'rerun_retention_trial_half'
-
-// The $49 base kept the id the coupon was first minted under, before the price test.
-const HISTORIC_BASE_OFFER_CENTS = 4900
-
-// Fixed ids so the coupon is created once and found again by id, never minted twice. The $1 offer
-// is an amount off the base the subscription is billed, so each base price has its own coupon, named
-// after its dollars: the one sized for a workspace still on $49 would take more than the whole base
-// plan off a $29 one.
-export function retentionCouponId(baseCents: number): string {
-    return baseCents === HISTORIC_BASE_OFFER_CENTS ? BASE_OFFER_COUPON_ID : `${BASE_OFFER_COUPON_ID}_${Math.round(baseCents / 100)}`
-}
-
-function baseOfferAmountOff(baseCents: number): number {
-    return Math.max(0, baseCents - BASE_OFFER_PRICE_CENTS)
-}
-
-export function retentionCouponParams(baseCents: number) {
-    return { amount_off: baseOfferAmountOff(baseCents), currency: PLAN_CURRENCY, duration: 'once', name: 'Next month for $1' } as const
-}
 
 export function cancelFlowPhase(status: string | null | undefined, hasPaymentMethod: boolean): CancelPhase | null {
     if (status === 'active') return 'paid'
@@ -112,13 +112,11 @@ export function paidLeftCents(monthlyCents: number, periodStart: Date, periodEnd
     return Math.round(monthlyCents * left)
 }
 
-// One offer per workspace. The $1 is never stacked on another discount: a grandfathered price is a
-// discount too, and $48 off a $24 base would hand out a free month. Days are no discount.
-export function retentionOfferFor(phase: CancelPhase, subscription: { metadata: Record<string, string> | null | undefined; discountCount: number; legacyBase: boolean }): RetentionOfferKind | null {
+// One offer per workspace, whichever it was: a workspace that claimed the former $1 month or half off
+// is not offered a pause on top.
+export function retentionOfferFor(phase: CancelPhase, subscription: { metadata: Record<string, string> | null | undefined }): RetentionOfferKind | null {
     if (subscription.metadata?.[RETENTION_CLAIMED_METADATA_KEY]) return null
-    if (phase === 'trial') return 'trial_days'
-    if (subscription.discountCount > 0 || subscription.legacyBase) return null
-    return 'base_1usd'
+    return phase === 'trial' ? 'trial_days' : 'pause'
 }
 
 export function retentionOfferOfCoupon(couponId: string | null | undefined): RetentionCouponKind | null {
@@ -127,14 +125,12 @@ export function retentionOfferOfCoupon(couponId: string | null | undefined): Ret
     return null
 }
 
-// What the next invoice comes to under the $1 offer, before tax. It covers the base plan only:
-// add-ons keep their price.
-export function offerPriceCents(monthlyCents: number, baseCents: number): number {
-    return monthlyCents - baseOfferAmountOff(baseCents)
+export function addMonths(date: Date, months: number): Date {
+    const next = new Date(date)
+    next.setUTCMonth(next.getUTCMonth() + months)
+    return next
 }
 
 export function addOneMonth(date: Date): Date {
-    const next = new Date(date)
-    next.setUTCMonth(next.getUTCMonth() + 1)
-    return next
+    return addMonths(date, 1)
 }

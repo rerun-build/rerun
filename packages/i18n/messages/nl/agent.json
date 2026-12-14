@@ -983,7 +983,8 @@
             "subscribeToResume": "Neem een abonnement en {name} gaat precies verder waar hij stopte.",
             "updatePaymentToResume": "Werk je betaling bij en {name} gaat precies verder waar hij stopte.",
             "updatePayment": "Betaling bijwerken",
-            "subscribe": "Abonneren om te herstellen"
+            "subscribe": "Abonneren om te herstellen",
+            "backOn": "{name} komt op {date} terug met je workspace."
         },
         "restoring": {
             "title": "{name} is onderweg terug",

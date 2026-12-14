@@ -22,7 +22,7 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
-import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
+import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
 import { loadSentIndex, rowsOrThrow, sendsFor } from './store'
 
 // Enough to drain any realistic backlog at one email per user per tick, and short enough to keep the
@@ -59,6 +59,8 @@ export type WorkspaceRow = {
     renewal_reminder_at: string | null
     renewal_reminder_user_id: string | null
     trial_more_time_at: string | null
+    pause_starts_at: string | null
+    pause_ends_at: string | null
     // What the workspace's onboarding learned, read from workspace_onboarding and kept beside the
     // row because the recommendation email is the only thing that needs it.
     onboarding_answers: unknown
@@ -80,6 +82,8 @@ const WORKSPACE_COLUMNS = [
     'renewal_reminder_at',
     'renewal_reminder_user_id',
     'trial_more_time_at',
+    'pause_starts_at',
+    'pause_ends_at',
     'boxes_archived_at',
     'payment_failed_at',
     'organization_id',
@@ -237,6 +241,20 @@ async function findPausedAfterDecline(supabase: Client, now: Date): Promise<Set<
     return new Set(data.map(row => row.id))
 }
 
+// The workspaces whose pause, chosen in the cancel flow, ends within the notice's three days.
+async function findPausedEnding(supabase: Client, now: Date): Promise<Set<number>> {
+    const data = rowsOrThrow('workspaces', await selectMany(
+        supabase,
+        'workspaces',
+        ['id', 'pause_ends_at'] as const,
+        { pause_ends_at: { gt: now.toISOString() } },
+        { column: 'pause_ends_at', ascending: true },
+        CANDIDATE_LIMIT,
+    ))
+    const horizon = now.getTime() + PAUSE_RESUMING_LEAD_MS
+    return new Set(data.filter(row => row.pause_ends_at && Date.parse(row.pause_ends_at) <= horizon).map(row => row.id))
+}
+
 // The people whose renewal reminder is due. They are recipients in their own right, not through
 // their workspace's founder: the reminder goes to whoever asked for it.
 async function findReminderRequesters(supabase: Client, now: Date): Promise<Set<string>> {
@@ -360,7 +378,7 @@ async function loadTemplatesIfNeeded(supabase: Client, users: UserRow[], workspa
 export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
-    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials] = await Promise.all([
+    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding] = await Promise.all([
         findCandidateUsers(supabase, now),
         findCandidateWorkspaces(supabase, now),
         findEndingWorkspaces(supabase, now),
@@ -371,6 +389,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
         scanRuns(supabase, now),
         findPausedAfterDecline(supabase, now),
         findRunningTrials(supabase, now),
+        findPausedEnding(supabase, now),
     ])
 
     for (const userId of reminderRequesters) userIds.add(userId)
@@ -378,6 +397,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     for (const workspaceId of endingWorkspaceIds) workspaceIds.add(workspaceId)
     for (const workspaceId of pausedAfterDecline) workspaceIds.add(workspaceId)
     for (const workspaceId of runningTrials) workspaceIds.add(workspaceId)
+    for (const workspaceId of pausedEnding) workspaceIds.add(workspaceId)
     for (const workspaceId of expiringArchives.keys()) workspaceIds.add(workspaceId)
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 
@@ -453,6 +473,8 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             boxesArchivedAt: workspace?.boxes_archived_at ? new Date(workspace.boxes_archived_at) : null,
             paymentFailedAt: workspace?.payment_failed_at ? new Date(workspace.payment_failed_at) : null,
             pausedArchive: expiringArchives.get(user.workspace_id) ?? null,
+            pauseStartsAt: workspace?.pause_starts_at ? new Date(workspace.pause_starts_at) : null,
+            pauseEndsAt: workspace?.pause_ends_at ? new Date(workspace.pause_ends_at) : null,
             renewalReminderAt: workspace?.renewal_reminder_at && workspace.renewal_reminder_user_id === user.id ? new Date(workspace.renewal_reminder_at) : null,
             memberCount: memberCounts.get(user.workspace_id) ?? 1,
             agentCount: agentCounts.get(user.workspace_id) ?? 0,

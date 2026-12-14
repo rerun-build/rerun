@@ -1,6 +1,7 @@
 import type { Database } from '@/app/api/database.types'
 import { BASE_PLAN_SLUG, baseLimitsToColumns, type WorkspaceLimitColumns } from '@/ee/lib/billing/plans'
 import { isMachineEntitled } from '@/ee/lib/billing/entitlement'
+import { PAUSE_STARTS_AT_METADATA_KEY } from '@/ee/lib/billing/cancel-flow'
 import { isTemplateSubscription, stripeTimestampIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { isLifetimeAddonsSubscription } from '@/ee/lib/billing/lifetime-addons'
 import { machineColumns } from '@/ee/lib/billing/plan-items'
@@ -101,6 +102,14 @@ type ExistingWorkspaceRow = {
     storage_packs: number
 }
 
+// The pause of the cancel flow, as the claim wrote it: its start in the metadata, its end in
+// `resumes_at`. Always written, so a pause lifted from Billing or by Stripe itself clears both.
+function pauseColumns(subscription: Stripe.Subscription): Pick<WorkspaceUpdate, 'pause_starts_at' | 'pause_ends_at'> {
+    const pause = subscription.pause_collection
+    if (!pause) return { pause_starts_at: null, pause_ends_at: null }
+    return { pause_starts_at: subscription.metadata?.[PAUSE_STARTS_AT_METADATA_KEY] || null, pause_ends_at: stripeTimestampIso(pause.resumes_at) }
+}
+
 // Sync a Stripe subscription onto its workspace: derived limits + subscription state.
 // Called by the webhook on create/update/checkout-completed.
 //
@@ -165,6 +174,7 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
         // from. Stripe fills `cancel_at` when `cancel_at_period_end` is set, but not in every API
         // version, so the period end is the fallback.
         subscription_cancel_at: subscription.cancel_at ? stripeTimestampIso(subscription.cancel_at) : subscription.cancel_at_period_end ? newPeriodEnd : null,
+        ...pauseColumns(subscription),
         // Never cleared once set: non-null marks the workspace's one free trial as spent, which is
         // what gates the trial in createCheckoutSession.
         ...(trialEndsAt ? { trial_ends_at: trialEndsAt } : {}),

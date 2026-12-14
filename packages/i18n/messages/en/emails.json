@@ -37,6 +37,7 @@
             "accessEnds": "Access ends",
             "amount": "Amount",
             "archivedOn": "Archived on",
+            "backOn": "Back on",
             "coworker": "Coworker",
             "coworkers": "Coworkers",
             "coworkersSaved": "Coworkers saved",
@@ -93,7 +94,8 @@
         "connectTool": "Connect a work tool and {agentName} works where you work",
         "moreTime": "Need more time? Take {count} more days",
         "cardAbandonedReminder": "Your {brand} workspace is waiting for you",
-        "cardAbandonedCardless": "Start your {brand} trial, no card needed"
+        "cardAbandonedCardless": "Start your {brand} trial, no card needed",
+        "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -448,5 +450,12 @@
             "button": "Start my trial without a card",
             "footnote": "The link works for 7 days, only for your workspace. At the end of the trial, add a card to keep your coworkers running."
         }
+    },
+    "pauseResuming": {
+        "preview": "Your {brand} workspace comes back on {date}",
+        "heading": "Your workspace comes back in {daysLeft, plural, =1 {a day} other {# days}}",
+        "body": "The pause of <strong>{workspace}</strong> ends on <strong>{date}</strong>. Your coworkers come back that day with their memory and files, and your plan is billed again from then.",
+        "button": "Review my plan",
+        "footnote": "Not ready to come back? Cancel before {date} from Billing, in your workspace menu, and your card is not charged again."
     }
 }

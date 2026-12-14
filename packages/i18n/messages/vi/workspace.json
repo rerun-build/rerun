@@ -37,6 +37,7 @@
         "paused": "Hãy đăng ký để khôi phục workspace trước",
         "restoring": "Dùng được sau khi workspace được khôi phục",
         "paymentFailed": "Hãy cập nhật thanh toán để khôi phục workspace trước",
-        "adminsOnly": "Chỉ dành cho quản trị viên"
+        "adminsOnly": "Chỉ dành cho quản trị viên",
+        "pausedUntil": "Tạm dừng đến {date}"
     }
 }

@@ -1,6 +1,6 @@
 import 'server-only'
 import { diskAlertLevel, isMachineSaturated, type MachineHealthView, type MachineTransitionView } from '@rerun/contracts'
-import { isMachineEntitled } from '@rerun/cloud/billing'
+import { isMachineEntitled, isPausedAt } from '@rerun/cloud/billing'
 import { readMachine, readMachinePressure, readMachineTransition } from '@rerun/cloud/engines'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -17,7 +17,7 @@ const UNKNOWN_TIME = { minutesLeft: null, progress: null }
 // powered off or archived answers nothing: asking it would spend the full timeout at every read. A
 // silent machine that is not saturated says what stopped it, as the web board does.
 export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspace'>): Promise<MachineHealthView> {
-    if (ctx.workspace.boxes_archived_at) return { alert: null, transition: archivedTransition(ctx.workspace.subscription_status) }
+    if (ctx.workspace.boxes_archived_at) return { alert: null, transition: archivedTransition(ctx.workspace) }
     if (ctx.workspace.boxes_disabled_at) return { alert: null, transition: null }
     const workspaceId = ctx.workspace.id
     const [machine, engine] = await Promise.all([readMachine(workspaceId).catch(() => null), findWorkspaceEngine(workspaceId).catch(() => null)])
@@ -43,6 +43,8 @@ export async function readMachineHealthView(ctx: Pick<WorkspaceContext, 'workspa
 }
 
 // An archived machine waits for its plan; once the workspace pays again, its archive is on its way back.
-function archivedTransition(subscriptionStatus: string | null): MachineTransitionView {
-    return isMachineEntitled(subscriptionStatus) ? { kind: 'restoring', ...UNKNOWN_TIME } : { kind: 'archived', ...UNKNOWN_TIME }
+// A workspace its owner paused keeps an `active` status and stays archived until the pause ends.
+function archivedTransition(workspace: WorkspaceContext['workspace']): MachineTransitionView {
+    const back = isMachineEntitled(workspace.subscription_status) && !isPausedAt(workspace, new Date())
+    return back ? { kind: 'restoring', ...UNKNOWN_TIME } : { kind: 'archived', ...UNKNOWN_TIME }
 }

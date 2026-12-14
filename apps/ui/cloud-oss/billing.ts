@@ -13,6 +13,8 @@ export const isSubscriptionEntitled = (_status: string | null | undefined): bool
 export const isMachineEntitled = (_status: string | null | undefined): boolean => true
 export const isPaidSubscription = (_status: string | null | undefined): boolean => true
 export const isWorkspaceApiEntitled = (_workspace: WorkspacePlan): boolean => true
+// Nothing is ever billed here, so nothing is ever paused for want of a bill.
+export const isPausedAt = (_workspace: { pause_starts_at: string | null; pause_ends_at: string | null }, _now: Date): boolean => false
 
 // A lifetime plan is sold through an AppSumo code, which only Rerun Cloud redeems.
 export const isLifetimePlan = (_workspace: { plan: string | null } | null | undefined): boolean => false

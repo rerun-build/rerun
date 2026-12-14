@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "Zahlung fehlgeschlagen, Workspace pausiert.",
         "savedUntil": "Deine Coworker und ihre Daten sind bis {date} gespeichert.",
-        "updatePayment": "Zahlung aktualisieren"
+        "updatePayment": "Zahlung aktualisieren",
+        "pausedUntil": "Pausiert bis {date}. Deine Coworker und ihre Dateien bleiben erhalten, und bis dahin wird nichts abgebucht."
     },
     "restoring": {
         "waitingPaid": "Zahlung erhalten, du bist als Nächstes dran.",

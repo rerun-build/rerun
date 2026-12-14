@@ -526,7 +526,7 @@
             "sunkPaidDescription": "إنه لك حتى {date} في كل الأحوال. والأرصدة التي لا تستخدمها تذهب معه.",
             "reasonTitle": "لماذا تغادر؟",
             "reasonDescription": "بكلماتك. يخبرنا ذلك بما نصلحه أولًا.",
-            "offerDescription": "تبقى خطتك وزملاؤك تمامًا كما هم.",
+            "offerDescription": "لا يُخصم أي مبلغ أثناء سكونه، ولا يضيع شيء.",
             "farewellTitle": "سيتوقف زملاؤك عن العمل في {date}",
             "farewellDescription": "تتوقف الجداول عن العمل وتتوقف مساحة عملك مؤقتًا.",
             "claimedTitle": "شكرًا على بقائك",
@@ -535,12 +535,14 @@
             "remindedDescription": "لن يتغير شيء حتى ذلك الحين. يواصل زملاؤك العمل.",
             "cancelledTitle": "تم تأكيد الإلغاء",
             "cancelledDescription": "لن تُفوتر مجددًا. يعمل زملاؤك حتى {date}.",
-            "offerTrialDescription": "تبقى تجربتك وزملاؤك تمامًا كما هم."
+            "offerTrialDescription": "تبقى تجربتك وزملاؤك تمامًا كما هم.",
+            "pausedTitle": "ستأخذ مساحة العمل الخاصة بك استراحة",
+            "pausedDescription": "لا يُخصم أي مبلغ أثناء الإيقاف المؤقت."
         },
         "offerTitle": {
-            "too_expensive": "نفضّل خفض السعر على أن نخسرك",
-            "unused": "امنحه شهرًا آخر",
-            "too_complex": "خذ شهرًا آخر لإعداده",
+            "too_expensive": "خذ استراحة بدلًا من الدفع",
+            "unused": "أوقف مؤقتًا حتى تحتاج إليها",
+            "too_complex": "أوقفها مؤقتًا وعد إليها لاحقًا",
             "low_quality": "نأسف لأنه خيّب ظنك",
             "missing_features": "نطلق تحديثات كل أسبوع",
             "switched_service": "قبل أن تنتقل",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, zero {<figure>#</figure> تشغيل حتى الآن} one {<figure>#</figure> تشغيل حتى الآن} two {<figure>#</figure> تشغيلان حتى الآن} few {<figure>#</figure> عمليات تشغيل حتى الآن} many {<figure>#</figure> تشغيلًا حتى الآن} other {<figure>#</figure> تشغيل حتى الآن}}",
             "runsThisWeek": "{count, plural, zero {<figure>#</figure> تشغيل هذا الأسبوع} one {<figure>#</figure> تشغيل هذا الأسبوع} two {<figure>#</figure> تشغيلان هذا الأسبوع} few {<figure>#</figure> عمليات تشغيل هذا الأسبوع} many {<figure>#</figure> تشغيلًا هذا الأسبوع} other {<figure>#</figure> تشغيل هذا الأسبوع}}"
         },
-        "offerCard": {
-            "billedOn": "في {date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "الشهر القادم مقابل $1",
-                "terms": "ثم {full}/شهريًا بدءًا من {fullFrom}.",
-                "termsWithAddons": "تبقى إضافاتك بسعر {addons}/شهريًا. ثم {full}/شهريًا بدءًا من {fullFrom}.",
-                "claim": "احصل على الشهر القادم مقابل $1",
-                "claimed": "فاتورتك القادمة {price}. تعود الفوترة إلى {full}/شهريًا في {fullFrom}."
-            },
             "trialDays": {
                 "headline": "{count, plural, zero {# يوم إضافي من التجربة} one {يوم إضافي من التجربة} two {يومان إضافيان من التجربة} few {# أيام إضافية من التجربة} many {# يومًا إضافيًا من التجربة} other {# يوم إضافي من التجربة}}",
                 "terms": "تنتهي تجربتك الآن في {date} بدلًا من {endsOn}. لا يُخصم أي مبلغ قبل ذلك، ويمكنك الإلغاء بنقرة واحدة.",
                 "claim": "{count, plural, zero {خذ # يوم إضافي} one {خذ يومًا إضافيًا} two {خذ يومين إضافيين} few {خذ # أيام إضافية} many {خذ # يومًا إضافيًا} other {خذ # يوم إضافي}}",
                 "claimedTitle": "{count, plural, zero {لم تُضف أيام} one {أُضيف يوم} two {أُضيف يومان} few {أُضيفت # أيام} many {أُضيف # يومًا} other {أُضيف # يوم}}",
                 "claimed": "تنتهي تجربتك الآن في {date}. نراسلك قبلها بيوم."
+            },
+            "pause": {
+                "headline": "إيقاف مؤقت بدلًا من المغادرة",
+                "terms": "لا يُخصم أي مبلغ أثناء الإيقاف المؤقت. تعمل مساحة العمل حتى {startsOn}، ثم تسكن مع الاحتفاظ بزملائك وملفاتهم، وتعود تلقائيًا عند انتهاء الإيقاف.",
+                "claim": "{count, plural, zero {إيقاف مؤقت # شهر، تعود في {date}} one {إيقاف مؤقت لشهر واحد، تعود في {date}} two {إيقاف مؤقت لشهرين، تعود في {date}} few {إيقاف مؤقت # أشهر، تعود في {date}} many {إيقاف مؤقت # شهرًا، تعود في {date}} other {إيقاف مؤقت # شهر، تعود في {date}}}",
+                "claimedTitle": "متوقف مؤقتًا حتى {date}",
+                "claimed": "تعمل مساحة العمل الخاصة بك حتى {startsOn}، ثم تسكن حتى {date}، حين تبدأ الفوترة من جديد. لا يُخصم أي مبلغ قبل ذلك، ويمكنك الاستئناف مبكرًا من لوحتك."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "تنتهي تجربتك الآن في {date}.",
         "close": "إغلاق",
         "failed": "تعذّرت إضافة الأيام"
+    },
+    "pause": {
+        "resumeNow": "استئناف الآن",
+        "resumed": "مساحة العمل الخاصة بك تعود",
+        "resumeFailed": "تعذّر استئناف مساحة العمل الخاصة بك"
     }
 }

@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "支払いに失敗したため、ワークスペースを一時停止しました。",
         "savedUntil": "コワーカーとそのデータは{date}まで保存されます。",
-        "updatePayment": "支払い情報を更新"
+        "updatePayment": "支払い情報を更新",
+        "pausedUntil": "{date}まで一時停止中です。コワーカーとそのファイルは保持され、それまで請求は発生しません。"
     },
     "restoring": {
         "waitingPaid": "お支払いを確認しました。順番は最優先です。",

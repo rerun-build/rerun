@@ -983,7 +983,8 @@
             "subscribeToResume": "購読すると、{name}は止まったところからそのまま再開します。",
             "updatePaymentToResume": "お支払い情報を更新すると、{name}は止まったところからそのまま再開します。",
             "updatePayment": "支払い情報を更新",
-            "subscribe": "購読して復元"
+            "subscribe": "購読して復元",
+            "backOn": "{name}は{date}にワークスペースとともに戻ってきます。"
         },
         "restoring": {
             "title": "{name}はまもなく戻ります",

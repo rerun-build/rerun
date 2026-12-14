@@ -30,6 +30,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendCardAbandonedEmail: vi.fn(),
     sendFounderNoteEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
+    sendPauseResumingEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
     sendSubscriptionEndingEmail: vi.fn(),
     sendTeamInviteEmail: vi.fn(),
@@ -72,6 +73,8 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         boxesArchivedAt: null,
         paymentFailedAt: null,
         pausedArchive: null,
+        pauseStartsAt: null,
+        pauseEndsAt: null,
         renewalReminderAt: null,
         memberCount: 1,
         agentCount: 0,
@@ -111,6 +114,8 @@ const workspace: WorkspaceRow = {
     onboarded_at: null,
     renewal_reminder_at: null,
     renewal_reminder_user_id: null,
+    pause_starts_at: null,
+    pause_ends_at: null,
     boxes_archived_at: null,
     onboarding_answers: null,
 }
@@ -226,6 +231,14 @@ describe('deliverLifecycleEmail', () => {
             await expect(deliver(input('renewal_reminder_7d', { ...renewing, snapshot: { subscriptionPaid: true, subscriptionCancelAt: new Date(NOW.getTime() + 7 * 24 * HOUR) } }))).resolves.toEqual({ sent: false, reason: 'no longer renewing' })
             await expect(deliver(input('renewal_reminder_7d', { ...renewing, snapshot: { subscriptionPaid: false } }))).resolves.toEqual({ sent: false, reason: 'no longer renewing' })
             expect(emails.sendRenewalReminderEmail).not.toHaveBeenCalled()
+        })
+
+        it('drops the end-of-pause notice once the pause was lifted, or the plan will not bill again', async () => {
+            const paused = { pause_starts_at: '2026-08-20T12:00:00.000Z', pause_ends_at: '2026-09-22T12:00:00.000Z' }
+
+            await expect(deliver(input('pause_resuming_3d', { snapshot: { subscriptionPaid: true } }))).resolves.toEqual({ sent: false, reason: 'no longer paused' })
+            await expect(deliver(input('pause_resuming_3d', { workspace: paused, snapshot: { subscriptionPaid: true, subscriptionCancelAt: new Date('2026-09-22T12:00:00.000Z') } }))).resolves.toEqual({ sent: false, reason: 'not coming back' })
+            expect(emails.sendPauseResumingEmail).not.toHaveBeenCalled()
         })
 
         it('drops the idle nudge when the agent has run since', async () => {

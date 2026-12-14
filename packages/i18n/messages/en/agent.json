@@ -1098,7 +1098,8 @@
             "subscribeToResume": "Subscribe and {name} picks up exactly where it stopped.",
             "updatePaymentToResume": "Update your payment and {name} picks up exactly where it stopped.",
             "updatePayment": "Update payment",
-            "subscribe": "Subscribe to restore"
+            "subscribe": "Subscribe to restore",
+            "backOn": "{name} comes back with your workspace on {date}."
         },
         "restoring": {
             "title": "{name} is on its way back",

@@ -1,5 +1,6 @@
 import ArchiveExpiring from "../../emails/archive-expiring";
 import PaymentFailed from "../../emails/payment-failed";
+import PauseResuming from "../../emails/pause-resuming";
 import RenewalReminder from "../../emails/renewal-reminder";
 import SubscriptionEnding from "../../emails/subscription-ending";
 import TrialEnded from "../../emails/trial-ended";
@@ -300,6 +301,22 @@ export const TRIAL_AND_BILLING_PREVIEWS: EmailPreview[] = [
         amountLabel="$49.00"
         billingUrl={BILLING_URL}
         appUrl={APP_URL}
+      />
+    ),
+  },
+  {
+    id: "pause-resuming/three-days",
+    group: "Pause ending",
+    label: "Three days before it comes back",
+    element: (
+      <PauseResuming
+        workspaceName="Acme"
+        backLabel="29 October"
+        daysLeft={3}
+        amountLabel="$29.00"
+        billingUrl={BILLING_URL}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />
     ),
   },

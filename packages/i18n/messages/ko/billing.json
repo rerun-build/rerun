@@ -526,7 +526,7 @@
             "sunkPaidDescription": "어차피 {date}까지는 이용할 수 있어요. 쓰지 않은 크레딧도 함께 사라져요.",
             "reasonTitle": "떠나시는 이유가 뭔가요?",
             "reasonDescription": "편하게 적어 주세요. 무엇부터 고칠지 알 수 있어요.",
-            "offerDescription": "요금제와 동료는 지금 그대로 유지돼요.",
+            "offerDescription": "쉬는 동안 아무것도 청구되지 않고, 잃는 것도 없어요.",
             "farewellTitle": "{date}에 동료가 멈춰요",
             "farewellDescription": "일정이 더 이상 실행되지 않고 워크스페이스가 일시 중지돼요.",
             "claimedTitle": "함께해 주셔서 감사해요",
@@ -535,12 +535,14 @@
             "remindedDescription": "그때까지 바뀌는 건 없어요. 동료는 계속 일해요.",
             "cancelledTitle": "취소가 완료됐어요",
             "cancelledDescription": "더 이상 청구되지 않아요. 동료는 {date}까지 일해요.",
-            "offerTrialDescription": "체험과 동료들은 지금 그대로 유지돼요."
+            "offerTrialDescription": "체험과 동료들은 지금 그대로 유지돼요.",
+            "pausedTitle": "워크스페이스가 잠시 쉬어 가요",
+            "pausedDescription": "일시 중지 중에는 아무것도 청구되지 않아요."
         },
         "offerTitle": {
-            "too_expensive": "떠나시는 것보다 가격을 낮춰 드릴게요",
-            "unused": "한 달만 더 써 보세요",
-            "too_complex": "한 달 더 시간을 갖고 설정해 보세요",
+            "too_expensive": "결제하는 대신 잠시 쉬세요",
+            "unused": "필요할 때까지 일시 중지",
+            "too_complex": "일시 중지하고 나중에 다시 돌아오세요",
             "low_quality": "기대에 못 미쳐 죄송해요",
             "missing_features": "매주 새 기능을 출시해요",
             "switched_service": "다른 서비스로 옮기기 전에",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, other {지금까지 <figure>#</figure>회 실행}}",
             "runsThisWeek": "{count, plural, other {이번 주 <figure>#</figure>회 실행}}"
         },
-        "offerCard": {
-            "billedOn": "{date} 결제"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "다음 달은 $1",
-                "terms": "{fullFrom}부터는 {full}/월이에요.",
-                "termsWithAddons": "추가 기능은 {addons}/월 그대로예요. {fullFrom}부터는 {full}/월이에요.",
-                "claim": "다음 달 $1에 이용하기",
-                "claimed": "다음 청구 금액: {price}. {fullFrom}부터 다시 {full}/월로 청구돼요."
-            },
             "trialDays": {
                 "headline": "{count, plural, other {체험 #일 추가}}",
                 "terms": "체험이 이제 {endsOn} 대신 {date}에 끝나요. 그 전에는 아무것도 결제되지 않으며, 언제든 한 번의 클릭으로 취소할 수 있어요.",
                 "claim": "{count, plural, other {#일 더 받기}}",
                 "claimedTitle": "{count, plural, other {#일 추가됨}}",
                 "claimed": "체험이 이제 {date}에 끝나요. 하루 전에 이메일을 보내 드려요."
+            },
+            "pause": {
+                "headline": "떠나는 대신 일시 중지",
+                "terms": "일시 중지 중에는 아무것도 청구되지 않아요. 워크스페이스는 {startsOn}까지 작동하고, 이후 동료와 파일을 보관한 채 쉬다가 일시 중지가 끝나면 저절로 돌아와요.",
+                "claim": "{count, plural, other {#개월 일시 중지, {date}에 재개}}",
+                "claimedTitle": "{date}까지 일시 중지됨",
+                "claimed": "워크스페이스는 {startsOn}까지 작동하고, 이후 {date}까지 쉬어요. 그날부터 결제가 다시 시작되고, 그전에는 아무것도 청구되지 않아요. 보드에서 더 일찍 재개할 수도 있어요."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "체험이 이제 {date}에 끝나요.",
         "close": "닫기",
         "failed": "일수를 추가하지 못했어요"
+    },
+    "pause": {
+        "resumeNow": "지금 재개",
+        "resumed": "워크스페이스가 돌아오고 있어요",
+        "resumeFailed": "워크스페이스를 재개하지 못했어요"
     }
 }

@@ -48,7 +48,8 @@
     "paused": {
         "paymentFailed": "Ödeme başarısız, çalışma alanı duraklatıldı.",
         "savedUntil": "Coworker'larınız ve verileri şu tarihe kadar kayıtlı: {date}.",
-        "updatePayment": "Ödemeyi güncelle"
+        "updatePayment": "Ödemeyi güncelle",
+        "pausedUntil": "{date} tarihine kadar duraklatıldı. Coworker'larınız ve dosyaları saklanır, o zamana kadar hiçbir ücret alınmaz."
     },
     "restoring": {
         "waitingPaid": "Ödeme alındı, sıradaki ilk sizsiniz.",

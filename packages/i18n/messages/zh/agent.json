@@ -983,7 +983,8 @@
             "subscribeToResume": "订阅后，{name} 会从中断的地方继续。",
             "updatePaymentToResume": "更新付款方式后，{name} 会从中断的地方继续。",
             "updatePayment": "更新付款方式",
-            "subscribe": "订阅以恢复"
+            "subscribe": "订阅以恢复",
+            "backOn": "{name} 将于 {date} 随您的工作区一起回来。"
         },
         "restoring": {
             "title": "{name} 正在恢复",

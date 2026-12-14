@@ -29,7 +29,8 @@
             "trialEnded": "Fin de l'essai",
             "trialEnds": "Fin de l'essai",
             "workspace": "Workspace",
-            "workspacePaused": "Mise en pause"
+            "workspacePaused": "Mise en pause",
+            "backOn": "Retour le"
         }
     },
     "subjects": {
@@ -69,6 +70,7 @@
         "moreTime": "Besoin de plus de temps ? Prenez {count} jours de plus",
         "cardAbandonedReminder": "Votre workspace {brand} vous attend",
         "cardAbandonedCardless": "Démarrez votre essai {brand}, sans carte",
+        "pauseResuming": "{daysLeft, plural, =1 {Votre workspace {brand} revient demain} other {Votre workspace {brand} revient le {date}}}",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -425,5 +427,12 @@
             "button": "Démarrer mon essai sans carte",
             "footnote": "Le lien fonctionne 7 jours, uniquement pour votre workspace. À la fin de l'essai, ajoutez une carte pour que vos coworkers continuent de tourner."
         }
+    },
+    "pauseResuming": {
+        "preview": "Votre workspace {brand} revient le {date}",
+        "heading": "Votre workspace revient dans {daysLeft, plural, =1 {un jour} other {# jours}}",
+        "body": "La pause de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Vos coworkers reviennent ce jour-là avec leur mémoire et leurs fichiers, et votre plan est de nouveau facturé à partir de cette date.",
+        "button": "Revoir mon plan",
+        "footnote": "Pas prêt à revenir ? Annulez avant le {date} depuis Facturation, dans le menu de votre workspace, et votre carte ne sera plus débitée."
     }
 }

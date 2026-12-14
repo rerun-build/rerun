@@ -94,6 +94,8 @@ export const CONTRACT_WORKSPACE = {
     rerun_credit_paused_at: null,
     boxes_disabled_at: null,
     boxes_archived_at: null,
+    pause_starts_at: null,
+    pause_ends_at: null,
     onboarded_at: '2026-11-02T09:00:00.000Z',
     locale: 'en',
     timezone: null,

@@ -37,6 +37,7 @@
         "paused": "Önce çalışma alanınızı geri yüklemek için abone olun",
         "restoring": "Çalışma alanınız geri yüklendiğinde kullanılabilir",
         "paymentFailed": "Önce çalışma alanınızı geri yüklemek için ödeme bilginizi güncelleyin",
-        "adminsOnly": "Yalnızca yöneticiler"
+        "adminsOnly": "Yalnızca yöneticiler",
+        "pausedUntil": "{date} tarihine kadar duraklatıldı"
     }
 }

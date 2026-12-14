@@ -526,7 +526,7 @@
             "sunkPaidDescription": "זה שלך עד {date} בכל מקרה. הקרדיטים שלא תנצל הולכים איתו.",
             "reasonTitle": "למה אתה עוזב?",
             "reasonDescription": "במילים שלך. זה אומר לנו מה לתקן קודם.",
-            "offerDescription": "התוכנית והעמיתים שלך נשארים בדיוק כמו שהם.",
+            "offerDescription": "שום סכום לא יחויב בזמן שהוא ישן, ושום דבר לא הולך לאיבוד.",
             "farewellTitle": "העמיתים שלך יפסיקו לפעול ב-{date}",
             "farewellDescription": "התזמונים מפסיקים לרוץ וסביבת העבודה שלך מושהית.",
             "claimedTitle": "תודה שנשארת",
@@ -535,12 +535,14 @@
             "remindedDescription": "שום דבר לא משתנה עד אז. העמיתים שלך ממשיכים לעבוד.",
             "cancelledTitle": "הביטול אושר",
             "cancelledDescription": "לא תחויב שוב. העמיתים שלך עובדים עד {date}.",
-            "offerTrialDescription": "הניסיון והעמיתים שלך נשארים בדיוק כפי שהם."
+            "offerTrialDescription": "הניסיון והעמיתים שלך נשארים בדיוק כפי שהם.",
+            "pausedTitle": "סביבת העבודה שלך תיקח הפסקה",
+            "pausedDescription": "שום סכום לא יחויב בזמן ההשהיה."
         },
         "offerTitle": {
-            "too_expensive": "מעדיפים להוריד את המחיר מאשר לאבד אותך",
-            "unused": "לתת לזה עוד חודש",
-            "too_complex": "לקחת עוד חודש כדי להגדיר",
+            "too_expensive": "קח הפסקה במקום לשלם",
+            "unused": "השהה עד שתצטרך",
+            "too_complex": "השהה וחזור אליה מאוחר יותר",
             "low_quality": "מצטערים שזה אכזב אותך",
             "missing_features": "אנחנו משחררים עדכונים כל שבוע",
             "switched_service": "לפני שאתה עובר",
@@ -574,23 +576,20 @@
             "runsSoFar": "{count, plural, one {<figure>#</figure> הרצה עד כה} two {<figure>#</figure> הרצות עד כה} other {<figure>#</figure> הרצות עד כה}}",
             "runsThisWeek": "{count, plural, one {<figure>#</figure> הרצה השבוע} two {<figure>#</figure> הרצות השבוע} other {<figure>#</figure> הרצות השבוע}}"
         },
-        "offerCard": {
-            "billedOn": "ב-{date}"
-        },
         "offer": {
-            "nextMonth": {
-                "headline": "החודש הבא ב-$1",
-                "terms": "ואז {full}/חודש מ-{fullFrom}.",
-                "termsWithAddons": "התוספות שלך נשארות ב-{addons}/חודש. ואז {full}/חודש מ-{fullFrom}.",
-                "claim": "לקבל את החודש הבא ב-$1",
-                "claimed": "החשבונית הבאה שלך היא {price}. החיוב חוזר ל-{full}/חודש ב-{fullFrom}."
-            },
             "trialDays": {
                 "headline": "{count, plural, one {יום ניסיון נוסף} two {יומיים נוספים של ניסיון} other {# ימי ניסיון נוספים}}",
                 "terms": "הניסיון שלך מסתיים עכשיו ב-{date} במקום ב-{endsOn}. שום דבר לא מחויב עד אז, ועדיין אפשר לבטל בלחיצה אחת.",
                 "claim": "{count, plural, one {קח יום נוסף} two {קח יומיים נוספים} other {קח # ימים נוספים}}",
                 "claimedTitle": "{count, plural, one {נוסף יום} two {נוספו יומיים} other {נוספו # ימים}}",
                 "claimed": "הניסיון שלך מסתיים עכשיו ב-{date}. נשלח לך מייל יום לפני."
+            },
+            "pause": {
+                "headline": "השהיה במקום עזיבה",
+                "terms": "שום סכום לא יחויב בזמן ההשהיה. סביבת העבודה שלך פועלת עד {startsOn}, ואז ישנה כשהעמיתים והקבצים שלהם נשמרים, וחוזרת מעצמה כשההשהיה מסתיימת.",
+                "claim": "{count, plural, one {השהיה לחודש, חוזרת ב-{date}} two {השהיה לחודשיים, חוזרת ב-{date}} other {השהיה ל-# חודשים, חוזרת ב-{date}}}",
+                "claimedTitle": "מושהה עד {date}",
+                "claimed": "סביבת העבודה שלך פועלת עד {startsOn}, ואז ישנה עד {date}, כשהחיוב מתחיל שוב. שום סכום לא יחויב לפני כן, ואפשר לחדש מוקדם יותר מהלוח שלך."
             }
         },
         "sunk": {
@@ -1362,5 +1361,10 @@
         "addedDescription": "הניסיון שלך מסתיים עכשיו ב-{date}.",
         "close": "סגור",
         "failed": "לא ניתן היה להוסיף את הימים"
+    },
+    "pause": {
+        "resumeNow": "לחדש עכשיו",
+        "resumed": "סביבת העבודה שלך חוזרת",
+        "resumeFailed": "לא ניתן היה לחדש את סביבת העבודה שלך"
     }
 }

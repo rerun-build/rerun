@@ -10,6 +10,7 @@ import {
     cancelSubscription,
     changePlan,
     claimRetentionOffer,
+    resumePausedSubscription,
     completeCardSetupSession,
     createPlanCardSetupSession,
     createPlanCheckoutSession,
@@ -40,7 +41,7 @@ import { abandonCreditInvoice, buyCredit, confirmCreditCheckout, quoteCreditPurc
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
 import { changeLifetimeMachine, getLifetimeBillingState, settleLifetimeAddonsCheckout, type LifetimeBillingState, type LifetimeMachineChange, type LifetimeMachineSelection } from '@/ee/services/lifetime-addons.service'
 import { markPaymentMethodAdded } from '@/app/api/_services/getting-started.service'
-import { CANCEL_COMEBACKS, cancelReasonTextSchema, type CancelReason, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
+import { CANCEL_COMEBACKS, PAUSE_MONTHS, cancelReasonTextSchema, type CancelReason, type PauseMonths, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
 import { readCancelReason } from '@/ee/lib/billing/read-cancel-reason'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
 import type { CreditUsage } from '@/ee/lib/billing/credit-usage'
@@ -209,12 +210,26 @@ export async function resumeSubscriptionAction(): Promise<{ ok: true } | ActionF
     }
 }
 
-export async function claimRetentionOfferAction(): Promise<{ ok: true; offer: RetentionOfferKind } | ActionFailure> {
+const pauseMonthsSchema = z.literal(PAUSE_MONTHS).optional()
+
+// `months` is the length of the pause a paying customer picked; a trial's offer takes none.
+export async function claimRetentionOfferAction(months?: PauseMonths): Promise<{ ok: true; offer: RetentionOfferKind } | ActionFailure> {
     try {
         await requireBuyer()
-        return { ok: true, offer: await claimRetentionOffer() }
+        return { ok: true, offer: await claimRetentionOffer(pauseMonthsSchema.parse(months)) }
     } catch (err) {
         return failureOf(err, 'applyOfferFailed')
+    }
+}
+
+// "Resume now" on the board of a workspace paused from the cancel flow.
+export async function resumePausedSubscriptionAction(): Promise<{ ok: true } | ActionFailure> {
+    try {
+        await requireBuyer()
+        await resumePausedSubscription()
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err, 'resumeSubscriptionFailed')
     }
 }
 

@@ -983,7 +983,8 @@
             "subscribeToResume": "Đăng ký và {name} sẽ tiếp tục đúng chỗ đã dừng.",
             "updatePaymentToResume": "Cập nhật thanh toán và {name} sẽ tiếp tục đúng chỗ đã dừng.",
             "updatePayment": "Cập nhật thanh toán",
-            "subscribe": "Đăng ký để khôi phục"
+            "subscribe": "Đăng ký để khôi phục",
+            "backOn": "{name} sẽ quay lại cùng workspace của bạn vào {date}."
         },
         "restoring": {
             "title": "{name} sắp quay lại",
