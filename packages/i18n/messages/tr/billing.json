@@ -1306,5 +1306,28 @@
             "add": "Ödeme yöntemi ekle",
             "change": "Değiştir"
         }
+    },
+    "actionLink": {
+        "pageTitle": "Çalışma alanınız",
+        "yourWorkspace": "çalışma alanınız",
+        "openApp": "{brand}'ı aç",
+        "invalid": {
+            "title": "Bu bağlantı artık çalışmıyor",
+            "subtitle": "Süresi dolmuş ya da başka bir hesap için hazırlanmış. Kaldığınız yerden devam etmek için uygulamayı açın."
+        },
+        "checkout": {
+            "title": "Coworker'larınız çalışmaya devam etsin",
+            "subtitle": "Stripe'ın güvenli sayfasında şu çalışma alanı için kart ekleyin: {workspace}. Planınız her şeyiyle bıraktığınız gibi devam eder.",
+            "button": "Ödemeye devam et",
+            "doneTitle": "Planınız zaten etkin",
+            "doneSubtitle": "Burada yapılacak bir şey yok: coworker'larınız çalışmaya devam ediyor."
+        },
+        "trial": {
+            "title": "Ücretsiz denemenizi başlatın",
+            "subtitle": "Şu çalışma alanının denemesini şimdi başlatın, kart gerekmez: {workspace}.",
+            "button": "Ücretsiz denememi başlat",
+            "doneTitle": "Denemeniz zaten başladı",
+            "doneSubtitle": "Coworker'larınızı görmek için uygulamayı açın."
+        }
     }
 }

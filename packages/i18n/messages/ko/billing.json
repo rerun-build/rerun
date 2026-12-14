@@ -1306,5 +1306,28 @@
             "add": "결제 수단 추가",
             "change": "변경"
         }
+    },
+    "actionLink": {
+        "pageTitle": "내 워크스페이스",
+        "yourWorkspace": "내 워크스페이스",
+        "openApp": "{brand} 열기",
+        "invalid": {
+            "title": "이 링크는 더 이상 사용할 수 없어요",
+            "subtitle": "만료되었거나 다른 계정용 링크예요. 앱을 열어 하던 작업을 이어가세요."
+        },
+        "checkout": {
+            "title": "동료가 계속 일하게 하세요",
+            "subtitle": "Stripe의 보안 페이지에서 카드를 추가하세요. 대상: {workspace}. 플랜은 그대로 이어져요.",
+            "button": "결제로 계속",
+            "doneTitle": "플랜이 이미 활성화되어 있어요",
+            "doneSubtitle": "할 일이 없어요. 동료는 계속 일하고 있어요."
+        },
+        "trial": {
+            "title": "무료 체험을 시작하세요",
+            "subtitle": "카드 없이 지금 체험을 시작하세요. 대상: {workspace}.",
+            "button": "무료 체험 시작",
+            "doneTitle": "체험이 이미 시작되었어요",
+            "doneSubtitle": "앱을 열어 동료를 확인하세요."
+        }
     }
 }

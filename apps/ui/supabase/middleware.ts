@@ -21,8 +21,8 @@ import { NextResponse, type NextRequest } from 'next/server'
 
 // Every page of the app needs an account. These are the ones a visitor without a session may open:
 // the sign-in itself, and the doors that bring someone to it with something to join (a workspace or a
-// team invitation, an AppSumo code, a friend's referral link) or to leave (an
-// unsubscribe link), and /app, which a phone opens from an organization's QR code to reach its store.
+// team invitation, an AppSumo code, a friend's referral link, the billing link of an email) or to
+// leave (an unsubscribe link), and /app, which a phone opens from an organization's QR code to reach its store.
 // Everything outside the matcher of proxy.ts (published pages, the OG renders, the public and
 // mobile APIs) never gets here.
 // The start and the callbacks of an app's sign-in check for themselves who they are for: the browser an
@@ -31,7 +31,7 @@ const SELF_CHECKED_PATHS = ['/api/oauth/host', '/api/oauth/claim', '/api/oauth/m
 // Pages under the sign-in that a signed-in browser opens on purpose, to hand an app a sign-in: the
 // desktop app's, and the consent an MCP client (Claude, ChatGPT) asks for.
 const HANDOFF_PATHS = [DESKTOP_AUTH_PATH, MCP_AUTHORIZE_PATH]
-const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/unsubscribe', MOBILE_APP_PATH, REFERRAL_PATH]
+const PUBLIC_PATHS = [...SELF_CHECKED_PATHS, routes.auth, '/invite', '/organization/invite', '/redeem', '/offer', '/go', '/unsubscribe', MOBILE_APP_PATH, REFERRAL_PATH]
 
 export function isPublicPath(pathname: string): boolean {
     return PUBLIC_PATHS.some(path => pathname === path || pathname.startsWith(`${path}/`))

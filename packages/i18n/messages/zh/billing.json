@@ -1306,5 +1306,28 @@
             "add": "添加付款方式",
             "change": "更换"
         }
+    },
+    "actionLink": {
+        "pageTitle": "您的工作区",
+        "yourWorkspace": "您的工作区",
+        "openApp": "打开 {brand}",
+        "invalid": {
+            "title": "此链接已失效",
+            "subtitle": "链接已过期，或是发给其他账号的。请打开应用，继续之前的操作。"
+        },
+        "checkout": {
+            "title": "让您的同事保持运行",
+            "subtitle": "在 Stripe 的安全页面为 {workspace} 添加银行卡。您的方案将保持原样继续运行。",
+            "button": "继续付款",
+            "doneTitle": "您的方案已生效",
+            "doneSubtitle": "无需操作：您的同事会继续运行。"
+        },
+        "trial": {
+            "title": "开始您的免费试用",
+            "subtitle": "立即开始 {workspace} 的试用，无需银行卡。",
+            "button": "开始我的免费试用",
+            "doneTitle": "您的试用已开始",
+            "doneSubtitle": "打开应用即可查看您的同事。"
+        }
     }
 }

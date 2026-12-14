@@ -1306,5 +1306,28 @@
             "add": "新增付款方式",
             "change": "更換"
         }
+    },
+    "actionLink": {
+        "pageTitle": "您的工作區",
+        "yourWorkspace": "您的工作區",
+        "openApp": "開啟 {brand}",
+        "invalid": {
+            "title": "此連結已失效",
+            "subtitle": "連結已過期，或是寄給其他帳號的。請開啟應用程式，從上次中斷的地方繼續。"
+        },
+        "checkout": {
+            "title": "讓您的同事持續運作",
+            "subtitle": "在 Stripe 的安全頁面為 {workspace} 新增信用卡。您的方案會維持原樣繼續運作。",
+            "button": "繼續付款",
+            "doneTitle": "您的方案已啟用",
+            "doneSubtitle": "無需操作：您的同事會持續運作。"
+        },
+        "trial": {
+            "title": "開始您的免費試用",
+            "subtitle": "立即開始 {workspace} 的試用，無需信用卡。",
+            "button": "開始我的免費試用",
+            "doneTitle": "您的試用已開始",
+            "doneSubtitle": "開啟應用程式即可查看您的同事。"
+        }
     }
 }

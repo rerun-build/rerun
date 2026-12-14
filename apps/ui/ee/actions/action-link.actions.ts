@@ -1,0 +1,25 @@
+'use server'
+
+import { redirect } from 'next/navigation'
+import { z } from 'zod'
+
+import { runActionLink } from '@/ee/services/billing/action-link.service'
+import { failureOf } from '@/lib/i18n/action-error'
+
+const tokenSchema = z.string().min(1).max(512)
+
+// The button of a `/go` page. The token is the whole authorization: it is checked again here, and
+// the step runs only for the workspace and the person it names.
+export async function runActionLinkAction(token: string): Promise<void> {
+    const parsed = tokenSchema.safeParse(token)
+    if (!parsed.success) redirect('/')
+    let target: string
+    try {
+        target = await runActionLink(parsed.data)
+    } catch (err) {
+        const failure = failureOf(err)
+        if (!failure.code) console.error('[action link] failed', err)
+        redirect(`/go/${encodeURIComponent(parsed.data)}?error=${encodeURIComponent(failure.code ?? 'generic')}`)
+    }
+    redirect(target)
+}

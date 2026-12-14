@@ -1306,5 +1306,28 @@
             "add": "Thêm phương thức thanh toán",
             "change": "Đổi"
         }
+    },
+    "actionLink": {
+        "pageTitle": "Workspace của bạn",
+        "yourWorkspace": "workspace của bạn",
+        "openApp": "Mở {brand}",
+        "invalid": {
+            "title": "Liên kết này không còn hoạt động",
+            "subtitle": "Liên kết đã hết hạn hoặc dành cho tài khoản khác. Hãy mở ứng dụng để tiếp tục từ chỗ bạn đã dừng."
+        },
+        "checkout": {
+            "title": "Giữ coworker của bạn luôn chạy",
+            "subtitle": "Thêm thẻ cho {workspace} trên trang bảo mật của Stripe. Gói của bạn tiếp tục như bạn đã để lại.",
+            "button": "Tiếp tục thanh toán",
+            "doneTitle": "Gói của bạn đã được kích hoạt",
+            "doneSubtitle": "Không cần làm gì ở đây: coworker của bạn vẫn đang chạy."
+        },
+        "trial": {
+            "title": "Bắt đầu dùng thử miễn phí",
+            "subtitle": "Bắt đầu dùng thử {workspace} ngay, không cần thẻ.",
+            "button": "Bắt đầu dùng thử miễn phí",
+            "doneTitle": "Bạn đã bắt đầu dùng thử",
+            "doneSubtitle": "Hãy mở ứng dụng để xem coworker của bạn."
+        }
     }
 }

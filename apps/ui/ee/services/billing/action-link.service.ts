@@ -1,0 +1,116 @@
+import 'server-only'
+
+import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { verifyActionLinkToken, type ActionLink, type ActionLinkAction } from '@/ee/lib/billing/action-link'
+import { PLAN_SUBSCRIPTION_CONSENT } from '@/ee/lib/billing/consent'
+import { isSubscriptionEntitled } from '@/ee/lib/billing/entitlement'
+import { isLifetimePlan, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
+import { stripe } from '@/ee/lib/billing/stripe'
+import { getAppOrigin } from '@/lib/app-origin'
+import { isManagedWorkspace } from '@/lib/workspace/managed'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
+import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { CARD_TRIAL_SELECTION, PLAN_CARD_SETUP_KIND, PLAN_PAYMENT_METHOD_TYPES, planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
+import { ensureStripeCustomerFor } from './customer'
+import { planLineItems } from './selection'
+import { subscriptionHasPaymentMethod } from './subscription'
+
+const WORKSPACE_COLUMNS = ['id', 'name', 'plan', 'subscription_status', 'stripe_subscription_id', 'trial_ends_at', 'organization_id'] as const
+
+type LinkWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; stripe_subscription_id: string | null; trial_ends_at: string | null; organization_id: string | null }
+
+// What the page of a link shows. `done` is a link whose step is behind the workspace already: a trial
+// that started, a plan that is paid. `invalid` covers a forged, expired or foreign link alike.
+export type ActionLinkState = { kind: 'ready'; action: ActionLinkAction; workspaceName: string | null } | { kind: 'done'; action: ActionLinkAction } | { kind: 'invalid' }
+
+async function loadLink(token: string): Promise<{ link: ActionLink; workspace: LinkWorkspace } | null> {
+    const link = verifyActionLinkToken(token)
+    if (!link) return null
+    const supabase = createServiceRoleClient()
+    const [{ data: workspace }, { data: members }] = await Promise.all([
+        selectMaybeSingle(supabase, 'workspaces', WORKSPACE_COLUMNS, { id: link.workspaceId }),
+        selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: link.workspaceId, user_id: link.userId }),
+    ])
+    // Someone who left the workspace since the email does not act on it anymore.
+    if (!workspace || !members?.length || isManagedWorkspace(workspace) || isLifetimePlan(workspace)) return null
+    return { link, workspace }
+}
+
+async function hasCard(subscriptionId: string): Promise<boolean> {
+    return subscriptionHasPaymentMethod(await stripe.subscriptions.retrieve(subscriptionId))
+}
+
+// Whether the step is still ahead of the workspace. A trial running without a card still owes one.
+async function stepAhead(link: ActionLink, workspace: LinkWorkspace): Promise<boolean> {
+    if (link.action === 'trial') return !workspace.trial_ends_at && !isSubscriptionEntitled(workspace.subscription_status)
+    if (workspace.subscription_status === 'past_due') return true
+    if (workspace.subscription_status === 'trialing' && workspace.stripe_subscription_id) return !(await hasCard(workspace.stripe_subscription_id))
+    return !isSubscriptionEntitled(workspace.subscription_status)
+}
+
+export async function readActionLink(token: string): Promise<ActionLinkState> {
+    const loaded = await loadLink(token)
+    if (!loaded) return { kind: 'invalid' }
+    const { link, workspace } = loaded
+    return (await stepAhead(link, workspace)) ? { kind: 'ready', action: link.action, workspaceName: workspace.name } : { kind: 'done', action: link.action }
+}
+
+async function emailOf(userId: string): Promise<string | null> {
+    const { data } = await createServiceRoleClient().auth.admin.getUserById(userId)
+    return data.user?.email ?? null
+}
+
+// Where the button of a link sends its person: Stripe's own page, or the app once the trial runs.
+// Every step is idempotent on Stripe's side, so a second click costs nothing.
+export async function runActionLink(token: string): Promise<string> {
+    const origin = await getAppOrigin()
+    const loaded = await loadLink(token)
+    if (!loaded) return `${origin}/go/${token}`
+    const { link, workspace } = loaded
+    if (!(await stepAhead(link, workspace))) return `${origin}/`
+
+    const email = await emailOf(link.userId)
+    if (link.action === 'trial') {
+        await startCardlessTrialFor(workspace.id, 'web', email)
+        return `${origin}/`
+    }
+
+    const back = `${origin}/go/${token}`
+    const customerId = await ensureStripeCustomerFor(workspace.id, email)
+
+    // A declined payment is settled on its invoice, where another card can be used.
+    if (workspace.subscription_status === 'past_due' && workspace.stripe_subscription_id) {
+        const { data: open } = await stripe.invoices.list({ subscription: workspace.stripe_subscription_id, status: 'open', limit: 1 })
+        if (open[0]?.hosted_invoice_url) return open[0].hosted_invoice_url
+    }
+
+    // A trial running without a card only needs one: the plan it is on starts with it.
+    if (workspace.subscription_status === 'trialing' && workspace.stripe_subscription_id) {
+        const setup = await stripe.checkout.sessions.create({
+            mode: 'setup',
+            customer: customerId,
+            currency: PLAN_CURRENCY,
+            payment_method_types: PLAN_PAYMENT_METHOD_TYPES,
+            billing_address_collection: 'required',
+            customer_update: { address: 'auto', name: 'auto' },
+            tax_id_collection: { enabled: true },
+            metadata: { kind: PLAN_CARD_SETUP_KIND, workspace_id: String(workspace.id), subscription_id: workspace.stripe_subscription_id },
+            success_url: `${origin}/?billing=1`,
+            cancel_url: back,
+        })
+        if (!setup.url) throw new Error('Stripe did not return a checkout URL')
+        return setup.url
+    }
+
+    const params = await planCheckoutParamsFor(workspace.id, customerId, {})
+    const checkout = await stripe.checkout.sessions.create({
+        ...params,
+        ...PLAN_SUBSCRIPTION_CONSENT,
+        line_items: planLineItems(CARD_TRIAL_SELECTION),
+        billing_address_collection: 'required',
+        success_url: `${origin}/?billing=success`,
+        cancel_url: back,
+    })
+    if (!checkout.url) throw new Error('Stripe did not return a checkout URL')
+    return checkout.url
+}

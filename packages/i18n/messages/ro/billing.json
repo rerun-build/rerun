@@ -1306,5 +1306,28 @@
             "add": "Adăugați o metodă de plată",
             "change": "Schimbați"
         }
+    },
+    "actionLink": {
+        "pageTitle": "Spațiul dumneavoastră de lucru",
+        "yourWorkspace": "spațiul dumneavoastră de lucru",
+        "openApp": "Deschideți {brand}",
+        "invalid": {
+            "title": "Acest link nu mai funcționează",
+            "subtitle": "A expirat sau era destinat altui cont. Deschideți aplicația pentru a continua de unde ați rămas."
+        },
+        "checkout": {
+            "title": "Păstrați coworkerii în funcțiune",
+            "subtitle": "Adăugați un card pentru {workspace} pe pagina securizată Stripe. Planul dumneavoastră continuă cu totul așa cum l-ați lăsat.",
+            "button": "Continuați la plată",
+            "doneTitle": "Planul dumneavoastră este deja activ",
+            "doneSubtitle": "Nu aveți nimic de făcut aici: coworkerii dumneavoastră continuă să lucreze."
+        },
+        "trial": {
+            "title": "Începeți perioada de probă gratuită",
+            "subtitle": "Începeți acum perioada de probă pentru {workspace}, fără card.",
+            "button": "Începeți proba gratuită",
+            "doneTitle": "Perioada dumneavoastră de probă a început deja",
+            "doneSubtitle": "Deschideți aplicația pentru a vă vedea coworkerii."
+        }
     }
 }

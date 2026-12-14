@@ -1,0 +1,98 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { stripe } from '@/ee/lib/billing/stripe'
+import { createActionLinkToken, type ActionLinkAction } from '@/ee/lib/billing/action-link'
+import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
+import { withServiceRole } from '@/test/service-role'
+import { planCheckoutParamsFor, startCardlessTrialFor } from './checkout'
+import { readActionLink, runActionLink } from './action-link.service'
+
+vi.mock('server-only', () => ({}))
+vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
+vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
+vi.mock('@/lib/app-origin', () => ({ getAppOrigin: async () => 'https://app.rerun.test' }))
+vi.mock('./customer', () => ({ ensureStripeCustomerFor: vi.fn(async () => 'cus_1') }))
+vi.mock('./checkout', async importOriginal => ({
+    ...(await importOriginal<typeof import('./checkout')>()),
+    planCheckoutParamsFor: vi.fn(async () => ({ mode: 'subscription', customer: 'cus_1', metadata: { workspace_id: '42' } })),
+    startCardlessTrialFor: vi.fn(async () => true),
+}))
+
+const NOW = Date.now()
+
+type Workspace = { subscription_status: string | null; stripe_subscription_id?: string | null; trial_ends_at?: string | null; organization_id?: string | null; plan?: string | null }
+
+function world(workspace: Workspace | null, { member = true }: { member?: boolean } = {}) {
+    const tables: Record<string, SupabaseResult> = {
+        workspaces: { data: workspace && { id: 42, name: 'Acme', plan: 'base', stripe_subscription_id: null, trial_ends_at: null, organization_id: null, ...workspace } },
+        workspace_members: { data: member ? [{ user_id: 'user-1' }] : [] },
+    }
+    const db = withServiceRole(fakeSupabase(table => tables[table]))
+    db.client.auth = { admin: { getUserById: async () => ({ data: { user: { email: 'ada@example.com' } }, error: null }) } } as never
+    return db
+}
+
+const token = (action: ActionLinkAction, overrides: { workspaceId?: number; expiresAt?: number } = {}) => createActionLinkToken({ action, userId: 'user-1', workspaceId: 42, expiresAt: NOW + 60_000, ...overrides })
+
+describe('the billing link of an email', () => {
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.stubEnv('UNSUBSCRIBE_SECRET', 'secret')
+        vi.mocked(stripe.checkout.sessions.create).mockResolvedValue({ url: 'https://checkout.stripe.test/c' } as never)
+    })
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('offers its step to a workspace that still owes it', async () => {
+        world({ subscription_status: 'canceled', trial_ends_at: '2026-12-01T00:00:00Z' })
+        expect(await readActionLink(token('checkout'))).toEqual({ kind: 'ready', action: 'checkout', workspaceName: 'Acme' })
+        world({ subscription_status: null })
+        expect(await readActionLink(token('trial'))).toEqual({ kind: 'ready', action: 'trial', workspaceName: 'Acme' })
+    })
+
+    it('says the step is done once the plan is paid or the trial started', async () => {
+        world({ subscription_status: 'active' })
+        expect(await readActionLink(token('checkout'))).toEqual({ kind: 'done', action: 'checkout' })
+        world({ subscription_status: 'trialing', trial_ends_at: '2026-12-20T00:00:00Z' })
+        expect(await readActionLink(token('trial'))).toEqual({ kind: 'done', action: 'trial' })
+    })
+
+    it('opens nothing for an expired link, someone who left, or a workspace an organization runs', async () => {
+        world({ subscription_status: null })
+        expect(await readActionLink(token('trial', { expiresAt: NOW - 1 }))).toEqual({ kind: 'invalid' })
+        world({ subscription_status: null }, { member: false })
+        expect(await readActionLink(token('trial'))).toEqual({ kind: 'invalid' })
+        world({ subscription_status: null, organization_id: 'org-1' })
+        expect(await readActionLink(token('trial'))).toEqual({ kind: 'invalid' })
+        expect(await runActionLink(token('trial'))).toBe(`https://app.rerun.test/go/${token('trial')}`)
+        expect(startCardlessTrialFor).not.toHaveBeenCalled()
+    })
+
+    it('starts the trial without a card, whatever the arm of the workspace', async () => {
+        world({ subscription_status: null })
+        expect(await runActionLink(token('trial'))).toBe('https://app.rerun.test/')
+        expect(startCardlessTrialFor).toHaveBeenCalledWith(42, 'web', 'ada@example.com')
+    })
+
+    it('asks a trial running without a card for one, on the subscription it already has', async () => {
+        world({ subscription_status: 'trialing', stripe_subscription_id: 'sub_1', trial_ends_at: '2026-12-20T00:00:00Z' })
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue({ default_payment_method: null, customer: 'cus_1' } as never)
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: null } } as never)
+
+        expect(await runActionLink(token('checkout'))).toBe('https://checkout.stripe.test/c')
+        expect(stripe.checkout.sessions.create).toHaveBeenCalledWith(expect.objectContaining({ mode: 'setup', customer: 'cus_1', metadata: expect.objectContaining({ workspace_id: '42', subscription_id: 'sub_1' }) }))
+        expect(planCheckoutParamsFor).not.toHaveBeenCalled()
+    })
+
+    it("sells the plan on Stripe's page to a lapsed workspace, with the consent the app's checkbox would take", async () => {
+        world({ subscription_status: 'canceled', trial_ends_at: '2026-12-01T00:00:00Z' })
+
+        expect(await runActionLink(token('checkout'))).toBe('https://checkout.stripe.test/c')
+        expect(stripe.checkout.sessions.create).toHaveBeenCalledWith(expect.objectContaining({ consent_collection: { terms_of_service: 'required' }, cancel_url: `https://app.rerun.test/go/${token('checkout')}` }))
+    })
+
+    it('sends a declined payment to its open invoice', async () => {
+        world({ subscription_status: 'past_due', stripe_subscription_id: 'sub_1', trial_ends_at: '2026-11-01T00:00:00Z' })
+        vi.mocked(stripe.invoices.list).mockResolvedValue({ data: [{ hosted_invoice_url: 'https://invoice.stripe.test/i' }] } as never)
+
+        expect(await runActionLink(token('checkout'))).toBe('https://invoice.stripe.test/i')
+    })
+})

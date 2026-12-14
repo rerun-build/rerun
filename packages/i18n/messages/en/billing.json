@@ -109,7 +109,8 @@
         "machine.rows.machine": "A machine size and its disk, like \"Medium, 60 GB\".",
         "machine.cta.upgrade": "The <amount> tag is replaced by the dollar amount charged today.",
         "machine.notes.move": "A smaller machine cannot shrink in place: the workspace is copied onto a fresh one at the renewal.",
-        "tiles.home.machine.specsUsed": "{used} and {disk} are gigabytes of disk, {memory} gigabytes of memory, {vcpus} processor cores."
+        "tiles.home.machine.specsUsed": "{used} and {disk} are gigabytes of disk, {memory} gigabytes of memory, {vcpus} processor cores.",
+        "actionLink": "The page a billing link of an email opens, signed out: it names a workspace and has one button. 'checkout' pays for the plan on Stripe's page, 'trial' starts the free trial without a card."
     },
     "credits": "{count, plural, one {# credit} other {# credits}}",
     "plan": {
@@ -1417,6 +1418,29 @@
             "needed": "Add a payment method first.",
             "add": "Add a payment method",
             "change": "Change"
+        }
+    },
+    "actionLink": {
+        "pageTitle": "Your workspace",
+        "yourWorkspace": "your workspace",
+        "openApp": "Open {brand}",
+        "invalid": {
+            "title": "This link no longer works",
+            "subtitle": "It has expired, or it was meant for another account. Open the app to pick up where you left off."
+        },
+        "checkout": {
+            "title": "Keep your coworkers running",
+            "subtitle": "Add a card for {workspace} on Stripe's secure page. Your plan carries on with everything as you left it.",
+            "button": "Continue to payment",
+            "doneTitle": "Your plan is already active",
+            "doneSubtitle": "Nothing to do here: your coworkers keep running."
+        },
+        "trial": {
+            "title": "Start your free trial",
+            "subtitle": "Start the trial of {workspace} now, no card needed.",
+            "button": "Start my free trial",
+            "doneTitle": "Your trial has already started",
+            "doneSubtitle": "Open the app to see your coworkers."
         }
     }
 }

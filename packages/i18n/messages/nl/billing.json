@@ -1306,5 +1306,28 @@
             "add": "Betaalmethode toevoegen",
             "change": "Wijzigen"
         }
+    },
+    "actionLink": {
+        "pageTitle": "Je workspace",
+        "yourWorkspace": "je workspace",
+        "openApp": "{brand} openen",
+        "invalid": {
+            "title": "Deze link werkt niet meer",
+            "subtitle": "Hij is verlopen of was bedoeld voor een ander account. Open de app om verder te gaan waar je gebleven was."
+        },
+        "checkout": {
+            "title": "Houd je coworkers draaiend",
+            "subtitle": "Voeg een kaart toe voor {workspace} op de beveiligde pagina van Stripe. Je abonnement loopt door met alles zoals je het achterliet.",
+            "button": "Verder naar betaling",
+            "doneTitle": "Je abonnement is al actief",
+            "doneSubtitle": "Hier valt niets te doen: je coworkers blijven draaien."
+        },
+        "trial": {
+            "title": "Start je gratis proefperiode",
+            "subtitle": "Start nu de proefperiode van {workspace}, zonder kaart.",
+            "button": "Mijn gratis proefperiode starten",
+            "doneTitle": "Je proefperiode is al begonnen",
+            "doneSubtitle": "Open de app om je coworkers te zien."
+        }
     }
 }

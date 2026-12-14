@@ -423,6 +423,8 @@ describe('isPublicPath', () => {
         expect(isPublicPath('/auth/callback')).toBe(true)
         expect(isPublicPath('/invite/abc')).toBe(true)
         expect(isPublicPath('/organization/invite/abc')).toBe(true)
+        expect(isPublicPath('/go/token.signature')).toBe(true)
+        expect(isPublicPath('/gold')).toBe(false)
         expect(isPublicPath('/organization')).toBe(false)
         expect(isPublicPath('/organization/team')).toBe(false)
         expect(isPublicPath('/')).toBe(false)

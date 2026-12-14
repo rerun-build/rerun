@@ -1306,5 +1306,28 @@
             "add": "Añadir un método de pago",
             "change": "Cambiar"
         }
+    },
+    "actionLink": {
+        "pageTitle": "Tu workspace",
+        "yourWorkspace": "tu workspace",
+        "openApp": "Abrir {brand}",
+        "invalid": {
+            "title": "Este enlace ya no funciona",
+            "subtitle": "Ha caducado o era para otra cuenta. Abre la app para seguir donde lo dejaste."
+        },
+        "checkout": {
+            "title": "Mantén tus coworkers en marcha",
+            "subtitle": "Añade una tarjeta para {workspace} en la página segura de Stripe. Tu plan sigue con todo como lo dejaste.",
+            "button": "Continuar al pago",
+            "doneTitle": "Tu plan ya está activo",
+            "doneSubtitle": "Nada que hacer aquí: tus coworkers siguen funcionando."
+        },
+        "trial": {
+            "title": "Empieza tu prueba gratuita",
+            "subtitle": "Empieza ahora la prueba de {workspace}, sin tarjeta.",
+            "button": "Empezar mi prueba gratuita",
+            "doneTitle": "Tu prueba ya ha empezado",
+            "doneSubtitle": "Abre la app para ver a tus coworkers."
+        }
     }
 }

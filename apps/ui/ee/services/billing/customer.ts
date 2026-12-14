@@ -16,17 +16,23 @@ import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
 export async function ensureStripeCustomer(): Promise<{ workspaceId: number; customerId: string }> {
     const workspaceId = await requireWorkspaceId()
     const { session } = await getServerSession()
+    return { workspaceId, customerId: await ensureStripeCustomerFor(workspaceId, session?.email ?? null) }
+}
+
+// The same for a workspace named by something other than the browser's session: a signed link of an
+// email (`/go`). `email` is the address the customer is created with when it does not exist yet.
+export async function ensureStripeCustomerFor(workspaceId: number, email: string | null): Promise<string> {
     const supabase = createServiceRoleClient()
 
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['id', 'name', 'stripe_customer_id', 'organization_id'] as const, { id: workspaceId })
     // The last word on every checkout: an organization pays for this workspace.
     refuseManagedWorkspace(workspace)
-    if (workspace?.stripe_customer_id) return { workspaceId, customerId: workspace.stripe_customer_id }
+    if (workspace?.stripe_customer_id) return workspace.stripe_customer_id
 
     // Outside a request (a job) there is no browser to ask: English.
     const locale = await requestLocale().catch(() => DEFAULT_LOCALE)
     const customer = await stripe.customers.create({
-        email: realEmail(session?.email) ?? undefined,
+        email: realEmail(email) ?? undefined,
         name: workspace?.name ?? undefined,
         metadata: { workspace_id: String(workspaceId) },
         // Stripe writes the invoices and the receipts it emails in this language. Prices stay in USD.
@@ -36,7 +42,7 @@ export async function ensureStripeCustomer(): Promise<{ workspaceId: number; cus
     const { error } = await supabase.from('workspaces').update<Database['public']['Tables']['workspaces']['Update']>({ stripe_customer_id: customer.id }).eq('id', workspaceId)
     if (error) throw new Error(`Failed to persist Stripe customer: ${error.message}`)
 
-    return { workspaceId, customerId: customer.id }
+    return customer.id
 }
 
 // A customer created by an account that had no address yet, one born from a phone number, gets the
