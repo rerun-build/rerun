@@ -174,6 +174,9 @@ export async function applySubscriptionToWorkspace(subscription: Stripe.Subscrip
         // from. Stripe fills `cancel_at` when `cancel_at_period_end` is set, but not in every API
         // version, so the period end is the fallback.
         subscription_cancel_at: subscription.cancel_at ? stripeTimestampIso(subscription.cancel_at) : subscription.cancel_at_period_end ? newPeriodEnd : null,
+        // When that end was asked for: Stripe's `canceled_at` is the latest request for a subscription
+        // set to end. Cleared with it.
+        subscription_cancel_requested_at: subscription.cancel_at || subscription.cancel_at_period_end ? stripeTimestampIso(subscription.canceled_at) : null,
         ...pauseColumns(subscription),
         // Never cleared once set: non-null marks the workspace's one free trial as spent, which is
         // what gates the trial in createCheckoutSession.

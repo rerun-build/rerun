@@ -19,6 +19,7 @@ const { BANNER } = vi.hoisted(() => ({ BANNER: 'https://app.rerun.build/og/board
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: vi.fn().mockResolvedValue(undefined), deterministicUuid: (seed: string) => `uuid:${seed}` }))
 vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
+    sendAgencyWhiteLabelEmail: vi.fn(),
     sendAgentIdleEmail: vi.fn(),
     sendAgentRecommendationsEmail: vi.fn(),
     sendArchiveExpiringEmail: vi.fn(),
@@ -76,6 +77,9 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         firstPaidAt: null,
         planInterval: null,
         lifetimeSince: null,
+        agencySignal: false,
+        inOrganization: false,
+        cancelRequestedAt: null,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
         paymentFailedAt: null,
@@ -112,6 +116,7 @@ const workspace: WorkspaceRow = {
     trial_more_time_at: null,
     subscription_status: 'trialing',
     subscription_cancel_at: null,
+    subscription_cancel_requested_at: null,
     payment_failed_at: null,
     organization_id: null,
     first_paid_at: null,
@@ -276,6 +281,11 @@ describe('deliverLifecycleEmail', () => {
         it('drops the usage drop email of a plan that is over or ending', async () => {
             await expect(deliver(input('usage_drop', { snapshot: { subscriptionPaid: false } }))).resolves.toEqual({ sent: false, reason: 'no plan running' })
             expect(emails.sendUsageDropEmail).not.toHaveBeenCalled()
+        })
+
+        it('drops the agency email about a cancellation once it is withdrawn', async () => {
+            await expect(deliver(input('agency_cancelled'))).resolves.toEqual({ sent: false, reason: 'cancellation withdrawn' })
+            expect(emails.sendAgencyWhiteLabelEmail).not.toHaveBeenCalled()
         })
 
         it('drops the idle nudge when the agent has run since', async () => {

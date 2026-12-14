@@ -76,6 +76,9 @@
         "referralInvite": "Schenke einem Freund einen Monat {brand} und erhalte selbst einen",
         "usageReview": "{months} Monate {brand}: Was deine Coworker geschafft haben",
         "usageDrop": "Was deine {brand}-Coworker diesen Monat geschafft haben",
+        "agencyWhiteLabelIntro": "KI-Coworker für deine Kunden, unter deiner eigenen Marke",
+        "agencyWhiteLabelFollowup": "Hör auf, für jeden Kunden neue KI-Agenten zu bauen",
+        "agencyWhiteLabelCancelled": "Bevor du gehst: {brand} unter deiner eigenen Marke",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
         "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
     },
@@ -490,5 +493,30 @@
             "idea": "Einrichten",
             "open": "{brand} öffnen"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "Das White Label: ein Workspace pro Kunde, unter deiner Marke",
+            "heading": "Deine Coworker, für deine Kunden, unter deiner Marke",
+            "headingNamed": "{firstName}, deine Coworker für deine Kunden, unter deiner Marke",
+            "body": "Mit dem White Label bekommt jeder deiner Kunden einen eigenen Workspace mit seinen Coworkern, unter deinem Namen und deinem Logo. Es beginnt ab 5 Kunden-Workspaces, ohne Testphase.",
+            "video": "<video>Ansehen: White-Label-KI-Agenten unter deiner eigenen Marke</video>"
+        },
+        "followup": {
+            "preview": "Bau einen Coworker einmal und gib ihn jedem Kunden",
+            "heading": "Hör auf, für jeden Kunden neue KI-Agenten zu bauen",
+            "headingNamed": "{firstName}, hör auf, für jeden Kunden neue KI-Agenten zu bauen",
+            "body": "Bau einen Coworker einmal und gib ihn dann jedem Kunden in einem eigenen Workspace, unter deiner Marke. Das White Label beginnt ab 5 Kunden-Workspaces, ohne Testphase.",
+            "video": "<video>Ansehen: Hör auf, für jeden Kunden neue KI-Agenten zu bauen</video>"
+        },
+        "cancelled": {
+            "preview": "Falls du Coworker für Kunden gebaut hast",
+            "heading": "Bevor du gehst: {brand} unter deiner eigenen Marke",
+            "headingNamed": "{firstName}, bevor du gehst: {brand} unter deiner eigenen Marke",
+            "body": "Falls du Coworker für Kunden gebaut hast, gibt das White Label jedem von ihnen einen eigenen Workspace, unter deinem Namen und deinem Logo. Es beginnt ab 5 Kunden-Workspaces, ohne Testphase.",
+            "video": "<video>Ansehen: White-Label-KI-Agenten unter deiner eigenen Marke</video>"
+        },
+        "button": "White Label ansehen",
+        "footnote": "Möchtest du vorher darüber sprechen? <call>Buche einen Anruf</call>, das ist freiwillig."
     }
 }

@@ -76,6 +76,9 @@
         "referralInvite": "Geef een vriend een maand {brand} en krijg er zelf ook een",
         "usageReview": "{months} maanden {brand}: wat je coworkers deden",
         "usageDrop": "Wat je {brand}-coworkers deze maand deden",
+        "agencyWhiteLabelIntro": "AI-coworkers voor je klanten, onder je eigen merk",
+        "agencyWhiteLabelFollowup": "Stop met het opnieuw bouwen van AI-agents voor elke klant",
+        "agencyWhiteLabelCancelled": "Voor je gaat: {brand} onder je eigen merk",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -490,5 +493,30 @@
             "idea": "Instellen",
             "open": "{brand} openen"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "De white label: een workspace per klant, onder je merk",
+            "heading": "Je coworkers, voor je klanten, onder je merk",
+            "headingNamed": "{firstName}, je coworkers voor je klanten, onder je merk",
+            "body": "Met de white label krijgt elk van je klanten een eigen workspace met eigen coworkers, onder je naam en je logo. Het start vanaf 5 klantworkspaces, zonder proefperiode.",
+            "video": "<video>Bekijk: white label AI-agents onder je eigen merk</video>"
+        },
+        "followup": {
+            "preview": "Bouw een coworker één keer, geef hem aan elke klant",
+            "heading": "Stop met het opnieuw bouwen van AI-agents voor elke klant",
+            "headingNamed": "{firstName}, stop met het opnieuw bouwen van AI-agents voor elke klant",
+            "body": "Bouw een coworker één keer en geef hem daarna aan elke klant in een eigen workspace, onder je merk. De white label start vanaf 5 klantworkspaces, zonder proefperiode.",
+            "video": "<video>Bekijk: stop met het opnieuw bouwen van AI-agents voor elke klant</video>"
+        },
+        "cancelled": {
+            "preview": "Als je coworkers voor klanten bouwde",
+            "heading": "Voor je gaat: {brand} onder je eigen merk",
+            "headingNamed": "{firstName}, voor je gaat: {brand} onder je eigen merk",
+            "body": "Als je coworkers voor klanten bouwde, geeft de white label elk van hen een eigen workspace, onder je naam en je logo. Het start vanaf 5 klantworkspaces, zonder proefperiode.",
+            "video": "<video>Bekijk: white label AI-agents onder je eigen merk</video>"
+        },
+        "button": "Bekijk de white label",
+        "footnote": "Wil je er eerst over praten? <call>Plan een gesprek</call>, het is optioneel."
     }
 }

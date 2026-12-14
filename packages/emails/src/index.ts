@@ -111,6 +111,9 @@ export type { UsageHighlight, UsageReviewProps } from "../emails/usage-review";
 export { default as UsageDrop } from "../emails/usage-drop";
 export type { UsageDropProps } from "../emails/usage-drop";
 
+export { default as AgencyWhiteLabel } from "../emails/agency-white-label";
+export type { AgencyWhiteLabelProps, AgencyWhiteLabelVariant } from "../emails/agency-white-label";
+
 
 export { EMAIL_PREVIEWS, findEmailPreview } from "./previews";
 export type { EmailPreview } from "./previews";

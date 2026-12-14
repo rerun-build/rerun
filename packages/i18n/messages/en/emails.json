@@ -100,7 +100,10 @@
         "switchToYearly": "Save {percent}% on {brand} with the yearly plan",
         "referralInvite": "Give a friend a month of {brand}, get one too",
         "usageReview": "{months} months of {brand}: what your coworkers did",
-        "usageDrop": "What your {brand} coworkers did this month"
+        "usageDrop": "What your {brand} coworkers did this month",
+        "agencyWhiteLabelIntro": "Run AI coworkers for your clients, under your own brand",
+        "agencyWhiteLabelFollowup": "Stop rebuilding AI agents for every client",
+        "agencyWhiteLabelCancelled": "Before you go: {brand} under your own brand"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -513,5 +516,30 @@
             "idea": "Set it up",
             "open": "Open {brand}"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "The white label: a workspace for each client, under your brand",
+            "heading": "Your coworkers, for your clients, under your brand",
+            "headingNamed": "{firstName}, your coworkers for your clients, under your brand",
+            "body": "With the white label, each of your clients gets a workspace of their own, with its coworkers, under your name and your logo. It starts from 5 client workspaces, without a trial.",
+            "video": "<video>Watch: White label AI agents under your own brand</video>"
+        },
+        "followup": {
+            "preview": "Build a coworker once, give it to every client",
+            "heading": "Stop rebuilding AI agents for every client",
+            "headingNamed": "{firstName}, stop rebuilding AI agents for every client",
+            "body": "Build a coworker once, then give it to each client in a workspace of their own, under your brand. The white label starts from 5 client workspaces, without a trial.",
+            "video": "<video>Watch: Stop rebuilding AI agents for every client</video>"
+        },
+        "cancelled": {
+            "preview": "If you were building coworkers for clients",
+            "heading": "Before you go: {brand} under your own brand",
+            "headingNamed": "{firstName}, before you go: {brand} under your own brand",
+            "body": "If you were building coworkers for clients, the white label gives each of them a workspace of their own, under your name and your logo. It starts from 5 client workspaces, without a trial.",
+            "video": "<video>Watch: White label AI agents under your own brand</video>"
+        },
+        "button": "See the white label",
+        "footnote": "Want to talk it through first? <call>Book a call</call>, it is optional."
     }
 }

@@ -137,7 +137,8 @@ const AGENCY: Brand = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys & 
 const AGENCY_APP = 'https://agents.nordlys.no'
 
 // Rerun's own programs, which no organization ever sends.
-const RERUN_ONLY = /^(lifetime-code|partner-offer)\//
+// Rerun's own offers, never sent under an organization's brand.
+const RERUN_ONLY = /^(lifetime-code|partner-offer|agency-white-label)\//
 
 type BrandedElement = React.ReactElement<{ brand?: Brand; locale?: string }>
 

@@ -76,6 +76,9 @@
         "referralInvite": "友だちに{brand}を1か月プレゼント、あなたにも1か月",
         "usageReview": "{months}か月の{brand}：コワーカーがしてくれたこと",
         "usageDrop": "今月、{brand}のコワーカーがしてくれたこと",
+        "agencyWhiteLabelIntro": "お客様向けのAIコワーカーを、あなた自身のブランドで",
+        "agencyWhiteLabelFollowup": "お客様ごとにAIエージェントを作り直すのは、もうやめましょう",
+        "agencyWhiteLabelCancelled": "お帰りになる前に：あなた自身のブランドで{brand}を",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -490,5 +493,30 @@
             "idea": "設定する",
             "open": "{brand}を開く"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "ホワイトラベル：お客様ごとにワークスペースを、あなたのブランドで",
+            "heading": "あなたのコワーカーを、お客様に、あなたのブランドで",
+            "headingNamed": "{firstName}さん、あなたのコワーカーを、お客様に、あなたのブランドで",
+            "body": "ホワイトラベルなら、お客様ごとに専用のワークスペースとコワーカーを、あなたの名前とロゴで提供できます。お客様ワークスペース5つから、トライアルなしで始まります。",
+            "video": "<video>動画：あなた自身のブランドで使えるホワイトラベルのAIエージェント</video>"
+        },
+        "followup": {
+            "preview": "コワーカーを1回作って、すべてのお客様に渡す",
+            "heading": "お客様ごとにAIエージェントを作り直すのは、もうやめましょう",
+            "headingNamed": "{firstName}さん、お客様ごとにAIエージェントを作り直すのは、もうやめましょう",
+            "body": "コワーカーを1回作ったら、お客様ごとの専用ワークスペースで、あなたのブランドのまま渡せます。ホワイトラベルはお客様ワークスペース5つから、トライアルなしで始まります。",
+            "video": "<video>動画：お客様ごとにAIエージェントを作り直すのは、もうやめましょう</video>"
+        },
+        "cancelled": {
+            "preview": "お客様向けにコワーカーを作っていたなら",
+            "heading": "お帰りになる前に：あなた自身のブランドで{brand}を",
+            "headingNamed": "{firstName}さん、お帰りになる前に：あなた自身のブランドで{brand}を",
+            "body": "お客様向けにコワーカーを作っていたなら、ホワイトラベルでお客様ごとに専用のワークスペースを、あなたの名前とロゴで提供できます。お客様ワークスペース5つから、トライアルなしで始まります。",
+            "video": "<video>動画：あなた自身のブランドで使えるホワイトラベルのAIエージェント</video>"
+        },
+        "button": "ホワイトラベルを見る",
+        "footnote": "先に相談したいですか？ <call>通話を予約</call>できます（任意です）。"
     }
 }

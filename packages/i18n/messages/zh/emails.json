@@ -76,6 +76,9 @@
         "referralInvite": "送朋友一个月 {brand}，您也能得到一个月",
         "usageReview": "{months} 个月的 {brand}：您的同事做了什么",
         "usageDrop": "本月您的 {brand} 同事做了什么",
+        "agencyWhiteLabelIntro": "为您的客户提供 AI 同事，用您自己的品牌",
+        "agencyWhiteLabelFollowup": "别再为每个客户重新搭建 AI 智能体",
+        "agencyWhiteLabelCancelled": "离开之前：用您自己的品牌使用 {brand}",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
     },
@@ -490,5 +493,30 @@
             "idea": "去设置",
             "open": "打开 {brand}"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "白标：每个客户一个工作区，用您的品牌",
+            "heading": "您的同事，服务您的客户，用您的品牌",
+            "headingNamed": "{firstName}，您的同事服务您的客户，用您的品牌",
+            "body": "有了白标，您的每个客户都有自己的工作区和同事，使用您的名称和标志。从 5 个客户工作区起，没有试用。",
+            "video": "<video>观看：用您自己的品牌提供白标 AI 智能体</video>"
+        },
+        "followup": {
+            "preview": "搭建一次同事，交给每个客户",
+            "heading": "别再为每个客户重新搭建 AI 智能体",
+            "headingNamed": "{firstName}，别再为每个客户重新搭建 AI 智能体",
+            "body": "只需搭建一次同事，再把它交给每个客户，放在各自的工作区里，用您的品牌。白标从 5 个客户工作区起，没有试用。",
+            "video": "<video>观看：别再为每个客户重新搭建 AI 智能体</video>"
+        },
+        "cancelled": {
+            "preview": "如果您曾为客户搭建同事",
+            "heading": "离开之前：用您自己的品牌使用 {brand}",
+            "headingNamed": "{firstName}，离开之前：用您自己的品牌使用 {brand}",
+            "body": "如果您曾为客户搭建同事，白标会为每个客户提供自己的工作区，使用您的名称和标志。从 5 个客户工作区起，没有试用。",
+            "video": "<video>观看：用您自己的品牌提供白标 AI 智能体</video>"
+        },
+        "button": "查看白标",
+        "footnote": "想先聊聊？<call>预约通话</call>，完全自愿。"
     }
 }

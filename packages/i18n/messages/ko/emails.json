@@ -76,6 +76,9 @@
         "referralInvite": "친구에게 {brand} 한 달을 선물하고, 나도 한 달 받으세요",
         "usageReview": "{months}개월간의 {brand}: 동료가 한 일",
         "usageDrop": "이번 달 {brand} 동료가 한 일",
+        "agencyWhiteLabelIntro": "고객을 위한 AI 동료, 나만의 브랜드로",
+        "agencyWhiteLabelFollowup": "고객마다 AI 에이전트를 다시 만들지 마세요",
+        "agencyWhiteLabelCancelled": "떠나기 전에: 나만의 브랜드로 쓰는 {brand}",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -490,5 +493,30 @@
             "idea": "설정하기",
             "open": "{brand} 열기"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "화이트 라벨: 고객마다 워크스페이스 하나, 내 브랜드로",
+            "heading": "내 동료를, 내 고객에게, 내 브랜드로",
+            "headingNamed": "{firstName}님, 내 동료를, 내 고객에게, 내 브랜드로",
+            "body": "화이트 라벨을 쓰면 고객마다 동료가 있는 전용 워크스페이스를 내 이름과 로고로 제공할 수 있어요. 고객 워크스페이스 5개부터 시작하고, 체험은 없어요.",
+            "video": "<video>영상 보기: 나만의 브랜드로 쓰는 화이트 라벨 AI 에이전트</video>"
+        },
+        "followup": {
+            "preview": "동료를 한 번 만들어 모든 고객에게 주세요",
+            "heading": "고객마다 AI 에이전트를 다시 만들지 마세요",
+            "headingNamed": "{firstName}님, 고객마다 AI 에이전트를 다시 만들지 마세요",
+            "body": "동료를 한 번 만들고, 내 브랜드로 고객마다 전용 워크스페이스에 넣어 주세요. 화이트 라벨은 고객 워크스페이스 5개부터 시작하고, 체험은 없어요.",
+            "video": "<video>영상 보기: 고객마다 AI 에이전트를 다시 만들지 마세요</video>"
+        },
+        "cancelled": {
+            "preview": "고객을 위해 동료를 만들고 계셨다면",
+            "heading": "떠나기 전에: 나만의 브랜드로 쓰는 {brand}",
+            "headingNamed": "{firstName}님, 떠나기 전에: 나만의 브랜드로 쓰는 {brand}",
+            "body": "고객을 위해 동료를 만들고 계셨다면, 화이트 라벨로 고객마다 전용 워크스페이스를 내 이름과 로고로 제공할 수 있어요. 고객 워크스페이스 5개부터 시작하고, 체험은 없어요.",
+            "video": "<video>영상 보기: 나만의 브랜드로 쓰는 화이트 라벨 AI 에이전트</video>"
+        },
+        "button": "화이트 라벨 보기",
+        "footnote": "먼저 이야기해 보고 싶으신가요? <call>통화 예약하기</call>, 선택 사항이에요."
     }
 }

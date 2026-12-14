@@ -180,6 +180,15 @@ describe('applySubscriptionToWorkspace', () => {
         expect(db.updates()[0]).toHaveProperty('subscription_cancel_at', null)
     })
 
+    it('dates the cancellation request off canceled_at, and clears it with the cancellation', async () => {
+        const db = useDb({ row: { current_period_end: null, rerun_budget_micros: 0 } })
+        await applySubscriptionToWorkspace(sub({ cancel_at_period_end: true, canceled_at: PERIOD_END - 1000 }))
+        expect(db.updates()[0]).toHaveProperty('subscription_cancel_requested_at', iso(PERIOD_END - 1000))
+
+        await applySubscriptionToWorkspace(sub({ canceled_at: PERIOD_END - 1000 }))
+        expect(db.updates()[1]).toHaveProperty('subscription_cancel_requested_at', null)
+    })
+
     it('copies the pause the cancel flow set, and clears it once lifted', async () => {
         const db = useDb({ row: { current_period_end: null, rerun_budget_micros: 0 } })
         await applySubscriptionToWorkspace(sub({ pause_collection: { behavior: 'void', resumes_at: PERIOD_END + 100 }, metadata: { workspace_id: String(WORKSPACE_ID), pause_starts_at: iso(PERIOD_END) } }))

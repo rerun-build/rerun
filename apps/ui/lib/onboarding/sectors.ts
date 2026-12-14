@@ -35,6 +35,13 @@ export function sectorById(id: string | null | undefined): Sector | null {
     return SECTORS.find(sector => sector.id === id) ?? null
 }
 
+// The lines of work that build for clients: the white label is for them.
+const AGENCY_SECTORS: ReadonlySet<string> = new Set<SectorId>(['agency', 'freelance', 'consulting'])
+
+export function isAgencySector(id: string | null | undefined): boolean {
+    return !!id && AGENCY_SECTORS.has(id)
+}
+
 /** Someone here for themselves, with no company behind them. */
 export function isOwnUse(id: string | null | undefined): boolean {
     return id === 'personal' || id === 'student'

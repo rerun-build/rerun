@@ -76,6 +76,9 @@
         "referralInvite": "Oferiți unui prieten o lună de {brand} și primiți și dumneavoastră una",
         "usageReview": "{months} luni de {brand}: ce au făcut coworkerii dumneavoastră",
         "usageDrop": "Ce au făcut luna aceasta coworkerii dumneavoastră din {brand}",
+        "agencyWhiteLabelIntro": "Coworkeri AI pentru clienții dumneavoastră, sub propriul brand",
+        "agencyWhiteLabelFollowup": "Nu mai recreați agenți AI pentru fiecare client",
+        "agencyWhiteLabelCancelled": "Înainte să plecați: {brand} sub propriul brand",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -490,5 +493,30 @@
             "idea": "Configurați-l",
             "open": "Deschideți {brand}"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "White label: un spațiu de lucru pentru fiecare client, sub brandul dumneavoastră",
+            "heading": "Coworkerii dumneavoastră, pentru clienții dumneavoastră, sub brandul dumneavoastră",
+            "headingNamed": "{firstName}, coworkerii dumneavoastră pentru clienții dumneavoastră, sub brandul dumneavoastră",
+            "body": "Cu white label, fiecare dintre clienții dumneavoastră primește un spațiu de lucru propriu, cu coworkerii lui, sub numele și logoul dumneavoastră. Începe de la 5 spații de lucru pentru clienți, fără perioadă de probă.",
+            "video": "<video>Priviți: agenți AI white label sub propriul brand</video>"
+        },
+        "followup": {
+            "preview": "Creați un coworker o singură dată, oferiți-l fiecărui client",
+            "heading": "Nu mai recreați agenți AI pentru fiecare client",
+            "headingNamed": "{firstName}, nu mai recreați agenți AI pentru fiecare client",
+            "body": "Creați un coworker o singură dată, apoi oferiți-l fiecărui client într-un spațiu de lucru propriu, sub brandul dumneavoastră. White label începe de la 5 spații de lucru pentru clienți, fără perioadă de probă.",
+            "video": "<video>Priviți: nu mai recreați agenți AI pentru fiecare client</video>"
+        },
+        "cancelled": {
+            "preview": "Dacă ați creat coworkeri pentru clienți",
+            "heading": "Înainte să plecați: {brand} sub propriul brand",
+            "headingNamed": "{firstName}, înainte să plecați: {brand} sub propriul brand",
+            "body": "Dacă ați creat coworkeri pentru clienți, white label oferă fiecăruia un spațiu de lucru propriu, sub numele și logoul dumneavoastră. Începe de la 5 spații de lucru pentru clienți, fără perioadă de probă.",
+            "video": "<video>Priviți: agenți AI white label sub propriul brand</video>"
+        },
+        "button": "Descoperiți white label",
+        "footnote": "Preferați să discutăm mai întâi? <call>Programați un apel</call>, este opțional."
     }
 }

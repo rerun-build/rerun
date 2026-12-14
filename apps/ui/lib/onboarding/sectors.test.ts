@@ -3,7 +3,7 @@ import fr from '@rerun/i18n/messages/fr/onboarding.json'
 import { isTemplateCategory } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
-import { FIRST_SECTORS, isOwnUse, SECTORS, searchSectors, sectorById, type SectorId } from './sectors'
+import { FIRST_SECTORS, isAgencySector, isOwnUse, searchSectors, sectorById, SECTORS, type SectorId } from './sectors'
 
 const wordsIn = (pack: { sectors: Record<SectorId, { label: string; keywords: string }> }) => (id: SectorId) => `${pack.sectors[id].label} ${pack.sectors[id].keywords}`
 const found = (query: string, pack: Parameters<typeof wordsIn>[0] = messages) => searchSectors(query, wordsIn(pack)).map(sector => sector.id)
@@ -44,5 +44,12 @@ describe('searchSectors', () => {
     it('finds nothing for an empty search or a line of work nobody listed', () => {
         expect(found('  ')).toEqual([])
         expect(found('falconry')).toEqual([])
+    })
+})
+
+describe('isAgencySector', () => {
+    it('is the lines of work that build for clients', () => {
+        for (const id of ['agency', 'freelance', 'consulting']) expect(isAgencySector(id)).toBe(true)
+        for (const id of ['saas', 'personal', null, undefined, '']) expect(isAgencySector(id)).toBe(false)
     })
 })

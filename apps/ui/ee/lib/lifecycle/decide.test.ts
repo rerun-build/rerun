@@ -42,6 +42,9 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         firstPaidAt: null,
         planInterval: null,
         lifetimeSince: null,
+        agencySignal: false,
+        inOrganization: false,
+        cancelRequestedAt: null,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
         paymentFailedAt: null,
@@ -675,5 +678,30 @@ describe('usage_drop', () => {
         expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_drop', { sentAt: ago(29 * DAY) })] }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_drop', { sentAt: ago(31 * DAY) })] }), NOW)?.sequenceKey).toBe('usage_drop')
         expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_drop', { sentAt: ago(2 * DAY), recipientId: 'user-2' })] }), NOW)?.sequenceKey).toBe('usage_drop')
+    })
+})
+
+describe('the agency emails', () => {
+    const agency = (overrides: Partial<LifecycleSnapshot> = {}) => snapshot({ agencySignal: true, signedUpAt: ago(7 * DAY + HOUR), trialEndsAt: ago(DAY), ...overrides })
+
+    it('sends the white label a week after signing up, to an account that looks like an agency only', () => {
+        expect(pickLifecycleEmail(agency(), NOW)?.sequenceKey).toBe('agency_white_label')
+        expect(pickLifecycleEmail(agency({ agencySignal: false }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(agency({ signedUpAt: ago(6 * DAY) }), NOW)).toBeNull()
+    })
+
+    it('follows up a week later unless an organization was started or the plan is being cancelled', () => {
+        const followUp = agency({ signedUpAt: ago(14 * DAY + HOUR), sent: [sent('agency_white_label', { sentAt: ago(7 * DAY) })] })
+        expect(pickLifecycleEmail(followUp, NOW)?.sequenceKey).toBe('agency_white_label_followup')
+        expect(pickLifecycleEmail({ ...followUp, inOrganization: true }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...followUp, cancelRequestedAt: ago(DAY), subscriptionCancelAt: ahead(10 * DAY) }, NOW)).toBeNull()
+    })
+
+    it('writes once three days after the founder asked to cancel, in place of the follow-up', () => {
+        const cancelling = agency({ signedUpAt: ago(40 * DAY), cancelRequestedAt: ago(3 * DAY + HOUR), subscriptionCancelAt: ahead(10 * DAY), subscriptionPaid: true })
+        expect(pickLifecycleEmail(cancelling, NOW)?.sequenceKey).toBe('agency_cancelled')
+        expect(pickLifecycleEmail({ ...cancelling, isFounder: false }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...cancelling, sent: [sent('agency_white_label_followup', { sentAt: ago(20 * DAY) })] }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...cancelling, cancelRequestedAt: ago(2 * DAY) }, NOW)).toBeNull()
     })
 })

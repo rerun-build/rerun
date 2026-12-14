@@ -76,6 +76,9 @@
         "referralInvite": "Bir arkadaşınıza bir ay {brand} hediye edin, siz de bir ay kazanın",
         "usageReview": "{months} aylık {brand}: coworker'larınız neler yaptı",
         "usageDrop": "{brand} coworker'larınız bu ay neler yaptı",
+        "agencyWhiteLabelIntro": "Müşterileriniz için yapay zeka coworker'ları, kendi markanız altında",
+        "agencyWhiteLabelFollowup": "Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
+        "agencyWhiteLabelCancelled": "Ayrılmadan önce: kendi markanız altında {brand}",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -490,5 +493,30 @@
             "idea": "Kur",
             "open": "{brand}'ı aç"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "White label: her müşteri için bir çalışma alanı, markanız altında",
+            "heading": "Coworker'larınız, müşterileriniz için, markanız altında",
+            "headingNamed": "{firstName}, coworker'larınız müşterileriniz için, markanız altında",
+            "body": "White label ile her müşterinizin coworker'larıyla birlikte kendi çalışma alanı olur, sizin adınız ve logonuz altında. 5 müşteri çalışma alanından başlar, deneme yoktur.",
+            "video": "<video>İzleyin: Kendi markanız altında white label yapay zeka ajanları</video>"
+        },
+        "followup": {
+            "preview": "Bir coworker'ı bir kez kurun, her müşteriye verin",
+            "heading": "Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
+            "headingNamed": "{firstName}, her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
+            "body": "Bir coworker'ı bir kez kurun, sonra her müşteriye kendi çalışma alanında, markanız altında verin. White label 5 müşteri çalışma alanından başlar, deneme yoktur.",
+            "video": "<video>İzleyin: Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın</video>"
+        },
+        "cancelled": {
+            "preview": "Müşteriler için coworker kuruyorsanız",
+            "heading": "Ayrılmadan önce: kendi markanız altında {brand}",
+            "headingNamed": "{firstName}, ayrılmadan önce: kendi markanız altında {brand}",
+            "body": "Müşteriler için coworker kuruyorsanız, white label her birine sizin adınız ve logonuz altında kendi çalışma alanını verir. 5 müşteri çalışma alanından başlar, deneme yoktur.",
+            "video": "<video>İzleyin: Kendi markanız altında white label yapay zeka ajanları</video>"
+        },
+        "button": "White label'ı gör",
+        "footnote": "Önce konuşmak ister misiniz? <call>Görüşme ayarlayın</call>, isteğe bağlıdır."
     }
 }

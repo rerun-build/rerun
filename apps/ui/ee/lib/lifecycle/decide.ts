@@ -7,6 +7,9 @@ import { activeDaysWithin, isUsageDropping } from './activity'
 import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
     ACTIVATION_SEQUENCES,
+    AGENCY_CANCELLED_AFTER_MS,
+    AGENCY_FOLLOWUP_AFTER_MS,
+    AGENCY_WHITE_LABEL_AFTER_MS,
     ARCHIVE_EXPIRING_LEAD_MS,
     CONNECT_AI_AFTER_MS,
     FOLLOW_UP_AFTER_MS,
@@ -73,6 +76,13 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     planInterval: 'monthly' | 'yearly' | 'lifetime' | null
     // When the lifetime deal was redeemed on this workspace, for a lifetime plan.
     lifetimeSince: Date | null
+    // Whether this account looks like an agency: the line of work picked at onboarding is an agency, a
+    // freelance or a consultancy, or the person is in two workspaces or more.
+    agencySignal: boolean
+    // Whether the person runs or belongs to an organization, the white label's way in.
+    inOrganization: boolean
+    // When the end of the subscription was asked for, while it is set to end.
+    cancelRequestedAt: Date | null
     // When the subscription is scheduled to end. Null means it renews, and the countdown rungs
     // have nothing to count down to.
     subscriptionCancelAt: Date | null
@@ -149,6 +159,11 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
     // colleagues of the workspace got.
     if (scope === 'user') return snapshot.sent.some(sent => sent.sequenceKey === key && sent.recipientId === snapshot.userId)
     return snapshot.sent.some(sent => sent.sequenceKey === key && (scope !== 'agent' || sent.agentId === agentId))
+}
+
+// The email to an agency that cancels takes the place of the second video: one of the two, never both.
+function agencyAlreadyCancelled(snapshot: LifecycleSnapshot): boolean {
+    return snapshot.sent.some(sent => sent.sequenceKey === 'agency_cancelled' && sent.recipientId === snapshot.userId)
 }
 
 // Where a customer's months are counted from: the first payment of a plan, the redeem of a lifetime deal.
@@ -287,6 +302,20 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (now.getTime() - snapshot.firstPaidAt.getTime() < USAGE_DROP_PAYING_FOR_MS || !isUsageDropping(snapshot.activeDays, now)) return null
             // A state rather than a moment: due the moment it holds.
             return { agentId: null, agentName: null, at: now }
+        }
+        case 'agency_white_label': {
+            if (!snapshot.agencySignal || !snapshot.signedUpAt) return null
+            return { agentId: null, agentName: null, at: new Date(snapshot.signedUpAt.getTime() + AGENCY_WHITE_LABEL_AFTER_MS) }
+        }
+        // Opened links are not tracked: an organization started is what says the first one landed.
+        case 'agency_white_label_followup': {
+            if (!snapshot.agencySignal || !snapshot.signedUpAt || snapshot.inOrganization || snapshot.cancelRequestedAt || agencyAlreadyCancelled(snapshot)) return null
+            return { agentId: null, agentName: null, at: new Date(snapshot.signedUpAt.getTime() + AGENCY_FOLLOWUP_AFTER_MS) }
+        }
+        case 'agency_cancelled': {
+            if (!snapshot.agencySignal || !snapshot.isFounder || !snapshot.cancelRequestedAt || !snapshot.subscriptionCancelAt || snapshot.inOrganization) return null
+            if (snapshot.sent.some(sent => sent.sequenceKey === 'agency_white_label_followup' && sent.recipientId === snapshot.userId)) return null
+            return { agentId: null, agentName: null, at: new Date(snapshot.cancelRequestedAt.getTime() + AGENCY_CANCELLED_AFTER_MS) }
         }
         case 'agent_recommendations': {
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null

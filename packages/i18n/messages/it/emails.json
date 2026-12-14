@@ -76,6 +76,9 @@
         "referralInvite": "Regala a un amico un mese di {brand} e ricevine uno anche tu",
         "usageReview": "{months} mesi di {brand}: cosa hanno fatto i tuoi coworker",
         "usageDrop": "Cosa hanno fatto i tuoi coworker {brand} questo mese",
+        "agencyWhiteLabelIntro": "Coworker IA per i tuoi clienti, con il tuo marchio",
+        "agencyWhiteLabelFollowup": "Smetti di ricreare agenti IA per ogni cliente",
+        "agencyWhiteLabelCancelled": "Prima di andare: {brand} con il tuo marchio",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -490,5 +493,30 @@
             "idea": "Configuralo",
             "open": "Apri {brand}"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "Il white label: un workspace per ogni cliente, con il tuo marchio",
+            "heading": "I tuoi coworker, per i tuoi clienti, con il tuo marchio",
+            "headingNamed": "{firstName}, i tuoi coworker per i tuoi clienti, con il tuo marchio",
+            "body": "Con il white label, ognuno dei tuoi clienti ha un workspace tutto suo, con i suoi coworker, con il tuo nome e il tuo logo. Parte da 5 workspace cliente, senza prova.",
+            "video": "<video>Guarda: agenti IA white label con il tuo marchio</video>"
+        },
+        "followup": {
+            "preview": "Crea un coworker una volta, consegnalo a ogni cliente",
+            "heading": "Smetti di ricreare agenti IA per ogni cliente",
+            "headingNamed": "{firstName}, smetti di ricreare agenti IA per ogni cliente",
+            "body": "Crea un coworker una volta, poi consegnalo a ogni cliente in un workspace tutto suo, con il tuo marchio. Il white label parte da 5 workspace cliente, senza prova.",
+            "video": "<video>Guarda: smetti di ricreare agenti IA per ogni cliente</video>"
+        },
+        "cancelled": {
+            "preview": "Se creavi coworker per i clienti",
+            "heading": "Prima di andare: {brand} con il tuo marchio",
+            "headingNamed": "{firstName}, prima di andare: {brand} con il tuo marchio",
+            "body": "Se creavi coworker per i clienti, il white label dà a ciascuno un workspace tutto suo, con il tuo nome e il tuo logo. Parte da 5 workspace cliente, senza prova.",
+            "video": "<video>Guarda: agenti IA white label con il tuo marchio</video>"
+        },
+        "button": "Scopri il white label",
+        "footnote": "Preferisci parlarne prima? <call>Prenota una chiamata</call>, è facoltativo."
     }
 }

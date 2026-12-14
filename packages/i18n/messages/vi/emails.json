@@ -76,6 +76,9 @@
         "referralInvite": "Tặng bạn bè một tháng {brand}, bạn cũng nhận một tháng",
         "usageReview": "{months} tháng với {brand}: các coworker của bạn đã làm gì",
         "usageDrop": "Các coworker {brand} của bạn đã làm gì trong tháng này",
+        "agencyWhiteLabelIntro": "Coworker AI cho khách hàng của bạn, dưới thương hiệu của chính bạn",
+        "agencyWhiteLabelFollowup": "Đừng dựng lại agent AI cho từng khách hàng nữa",
+        "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} dưới thương hiệu của chính bạn",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -490,5 +493,30 @@
             "idea": "Thiết lập",
             "open": "Mở {brand}"
         }
+    },
+    "agencyWhiteLabel": {
+        "intro": {
+            "preview": "White label: mỗi khách hàng một workspace, dưới thương hiệu của bạn",
+            "heading": "Coworker của bạn, cho khách hàng của bạn, dưới thương hiệu của bạn",
+            "headingNamed": "{firstName}, coworker của bạn cho khách hàng của bạn, dưới thương hiệu của bạn",
+            "body": "Với white label, mỗi khách hàng của bạn có một workspace riêng cùng các coworker, dưới tên và logo của bạn. Bắt đầu từ 5 workspace khách hàng, không dùng thử.",
+            "video": "<video>Xem: agent AI white label dưới thương hiệu của chính bạn</video>"
+        },
+        "followup": {
+            "preview": "Tạo coworker một lần, trao cho mọi khách hàng",
+            "heading": "Đừng dựng lại agent AI cho từng khách hàng nữa",
+            "headingNamed": "{firstName}, đừng dựng lại agent AI cho từng khách hàng nữa",
+            "body": "Tạo coworker một lần, rồi trao cho từng khách hàng trong một workspace riêng, dưới thương hiệu của bạn. White label bắt đầu từ 5 workspace khách hàng, không dùng thử.",
+            "video": "<video>Xem: đừng dựng lại agent AI cho từng khách hàng nữa</video>"
+        },
+        "cancelled": {
+            "preview": "Nếu bạn từng tạo coworker cho khách hàng",
+            "heading": "Trước khi bạn đi: {brand} dưới thương hiệu của chính bạn",
+            "headingNamed": "{firstName}, trước khi bạn đi: {brand} dưới thương hiệu của chính bạn",
+            "body": "Nếu bạn từng tạo coworker cho khách hàng, white label cho mỗi người một workspace riêng, dưới tên và logo của bạn. Bắt đầu từ 5 workspace khách hàng, không dùng thử.",
+            "video": "<video>Xem: agent AI white label dưới thương hiệu của chính bạn</video>"
+        },
+        "button": "Xem white label",
+        "footnote": "Muốn trao đổi trước? <call>Đặt một cuộc gọi</call>, không bắt buộc."
     }
 }

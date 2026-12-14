@@ -3,6 +3,7 @@
 // of the copy, and it has no business being assembled at the call site.
 import * as React from 'react'
 import {
+    AgencyWhiteLabel,
     AgentIdle,
     AgentRecommendations,
     ArchiveExpiring,
@@ -28,6 +29,7 @@ import {
     WorkspacePaused,
     founderNote,
     renderEmail,
+    type AgencyWhiteLabelVariant,
     type OnboardingResumeStep,
     type RecommendedTemplate,
     type TrialEndedReason,
@@ -260,4 +262,14 @@ export function sendUsageReviewEmail(
 
 export function sendUsageDropEmail(recipient: Recipient, input: { firstName: string | null; runs?: number; idea?: { title: string; line: string; url: string } }): Promise<SendEmailResult> {
     return deliver(recipient, 'usage_drop', translatorFor(recipient)('subjects.usageDrop'), React.createElement(UsageDrop, { ...input, ...frameOf(recipient) }))
+}
+
+const AGENCY_KEYS: Record<AgencyWhiteLabelVariant, LifecycleSequenceKey> = { intro: 'agency_white_label', followup: 'agency_white_label_followup', cancelled: 'agency_cancelled' }
+const AGENCY_SUBJECTS = { intro: 'subjects.agencyWhiteLabelIntro', followup: 'subjects.agencyWhiteLabelFollowup', cancelled: 'subjects.agencyWhiteLabelCancelled' } as const
+
+export function sendAgencyWhiteLabelEmail(
+    recipient: Recipient,
+    input: { variant: AgencyWhiteLabelVariant; firstName: string | null; videoUrl: string; whiteLabelUrl: string; callUrl: string },
+): Promise<SendEmailResult> {
+    return deliver(recipient, AGENCY_KEYS[input.variant], translatorFor(recipient)(AGENCY_SUBJECTS[input.variant]), React.createElement(AgencyWhiteLabel, { ...input, ...frameOf(recipient) }))
 }

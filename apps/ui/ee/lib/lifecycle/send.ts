@@ -12,6 +12,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import type { SendEmailResult } from '@/lib/email/client'
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import {
+    sendAgencyWhiteLabelEmail,
     sendAgentIdleEmail,
     sendAgentRecommendationsEmail,
     sendArchiveExpiringEmail,
@@ -74,6 +75,15 @@ type Client = SupabaseClient<Database>
 // The Rerun Academy videos the trial's emails link: building a first coworker, an outreach one.
 const ACADEMY_FIRST_COWORKER_URL = 'https://www.youtube.com/watch?v=4xhNC4LXwNw'
 const ACADEMY_OUTREACH_COWORKER_URL = 'https://www.youtube.com/watch?v=QjsCTyKBfSk'
+
+// Rerun's own pages for agencies: the white label, a call that is never required, and the two Academy
+// videos the agency emails are built around.
+const AGENCY_LINKS = {
+    whiteLabel: 'https://rerun.build/white-label',
+    call: 'https://cal.com/rerun/agences',
+    whiteLabelVideo: 'https://www.youtube.com/watch?v=7ej7y-Ah6h8',
+    rebuildVideo: 'https://www.youtube.com/watch?v=bbfZGcX_78s',
+} as const
 
 export type DeliverInput = {
     candidate: LifecycleCandidate
@@ -255,6 +265,16 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const shownRuns = runs ? runs : undefined
             if (!shownRuns && !pick) return { skip: 'nothing to tell' }
             return { send: () => sendUsageDropEmail(to, { firstName: recipient.firstName, runs: shownRuns, idea: pick && { title: pick.title, line: pick.line, url: pick.url } }) }
+        }
+
+        case 'agency_white_label':
+        case 'agency_white_label_followup':
+        case 'agency_cancelled': {
+            if (isWhiteLabel(brand)) return { skip: 'already under a brand of its own' }
+            const variant = candidate.sequenceKey === 'agency_white_label' ? 'intro' : candidate.sequenceKey === 'agency_white_label_followup' ? 'followup' : 'cancelled'
+            if (variant === 'cancelled' && !snapshot.subscriptionCancelAt) return { skip: 'cancellation withdrawn' }
+            const videoUrl = variant === 'followup' ? AGENCY_LINKS.rebuildVideo : AGENCY_LINKS.whiteLabelVideo
+            return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
         }
 
         case 'agent_recommendations': {
