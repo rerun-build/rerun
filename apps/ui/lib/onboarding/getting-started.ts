@@ -77,9 +77,9 @@ export function isComplete(progress: GettingStartedProgress): boolean {
     return stepsOf(progress).every(step => step.id === 'phone' || progress[step.id])
 }
 
-// The rows of `workspace_getting_started`: the five workspace steps, the reservation of the trial
-// days, and the owner's "Hide". The phone is read off `user_phones`, it has no row here.
-export const GETTING_STARTED_ITEMS = ['first_agent', 'ai_provider', 'invite', 'schedule', 'payment_method', 'reward', 'dismissed'] as const
+// The rows of `workspace_getting_started`: the workspace steps, the reservation of the trial days,
+// and the owner's "Hide". The phone is read off `user_phones`, it has no row here.
+export const GETTING_STARTED_ITEMS = ['first_agent', 'ai_provider', 'work_tool', 'invite', 'schedule', 'payment_method', 'reward', 'dismissed'] as const
 export type GettingStartedItem = (typeof GETTING_STARTED_ITEMS)[number]
 
 // `phone` is the status of the account looking at the list, null while it is not known yet.

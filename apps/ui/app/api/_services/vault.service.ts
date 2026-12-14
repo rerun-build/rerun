@@ -1,4 +1,5 @@
 import 'server-only'
+import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
 
 import { after } from 'next/server'
 
@@ -198,6 +199,7 @@ const holdersOf = (ctx: Pick<VaultContext, 'byEngineId'>, item: VaultItemSummary
 
 // `by`: who added it when the context's actor names only the workspace (a coworker's own install).
 export function recordVaultAdded(ctx: VaultContext, item: VaultItemSummary, by: AuditAuthor = auditByOf(ctx.actor)) {
+    markWorkToolConnected(ctx.actor.workspaceId)
     try {
         void recordAudit(ctx.actor.workspaceId, by, { action: 'vaultAppAdded', target: vaultAuditTarget(item), after: holdersOf(ctx, item), box: null })
     } catch (err) {

@@ -1,4 +1,5 @@
 import 'server-only'
+import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
 import { agentKindPolicy, reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { assertAgentInWorkspace } from '@/app/api/_auth/access'
@@ -272,7 +273,8 @@ async function settleSlackAuthorization(state: SlackOAuthState, code: string | n
         await installService(binding.agent_id, SERVICE_SLUG, {}, undefined, { kind: 'workspace', workspaceId: state.workspaceId }).catch(err => console.warn('[apps:slack] the Slack Pro service was not installed', err))
         await syncAppConnector(supabase, binding.agent_id, SLUG).catch(err => console.warn('[apps:slack] connector left as it was', err))
     }
-    await reportWorkspaceEvent(supabase, state.workspaceId, 'app_connected', { app: SLUG, allowance, reconnect: reconnecting })
+    markWorkToolConnected(state.workspaceId)
+    await reportWorkspaceEvent(supabase, state.workspaceId, 'app_connected', { workspace_id: state.workspaceId, app: SLUG, allowance, reconnect: reconnecting })
     if (trialEndsAt) await reportWorkspaceEvent(supabase, state.workspaceId, 'app_trial_started', { app: SLUG })
     return { status: 'connected', agentName: row.label ?? '', trialEndsAt }
 }

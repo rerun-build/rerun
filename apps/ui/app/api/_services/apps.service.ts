@@ -1,3 +1,4 @@
+import { markWorkToolConnected } from '@/app/api/_services/getting-started.service'
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { PLAN_PRICES_CENTS, TRIAL_DAYS, basePriceCents } from '@rerun/contracts'
@@ -364,7 +365,9 @@ async function finishConnection(supabase: Client, slug: AppSlug, workspaceId: nu
     }
     await updateConnection(supabase, connectionId, { status: 'connected', label, provider_member_id: memberId, connected_by: userId, pause_reason: null, paused_until: null })
     const restore = reconnecting ? null : await restorePreviousSetup(supabase, slug, workspaceId, connectionId, memberId)
+    markWorkToolConnected(workspaceId)
     await reportWorkspaceEvent(supabase, workspaceId, 'app_connected', {
+        workspace_id: workspaceId,
         app: slug,
         allowance,
         reconnect: reconnecting,

@@ -97,6 +97,12 @@ export async function restoreGettingStarted(supabase: ServiceRoleClient, workspa
 }
 
 /** A read that fails counts as a number never asked for, the same as the wall does. */
+// A work tool connected to a coworker: an app of the Vault, LinkedIn or WhatsApp, Slack. Best effort,
+// like the analytics around it: the connection it follows is done whatever happens here.
+export function markWorkToolConnected(workspaceId: number): void {
+    markGettingStarted(createServiceRoleClient(), workspaceId, ['work_tool']).catch(err => console.warn('[getting started] work tool step not written', err))
+}
+
 /** The engine webhook's side: `token` is the box's RERUN_API_KEY, which names its workspace. */
 export async function recordGettingStartedEvent(workspaceId: number, event: EngineCreatedEvent['event']): Promise<void> {
     const step = GETTING_STARTED_EVENT_STEP[event]

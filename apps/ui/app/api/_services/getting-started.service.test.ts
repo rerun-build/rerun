@@ -5,7 +5,8 @@ import type { GettingStartedItem } from '@/lib/onboarding/getting-started'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { resolveWorkspaceOwner } from './workspace-owner.service'
 import { extendTrial } from '@rerun/cloud/billing.server'
-import { grantGettingStartedReward, markGettingStarted, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
+import { grantGettingStartedReward, markGettingStarted, markWorkToolConnected, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
+import { withServiceRole } from '@/test/service-role'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ listConnections: vi.fn(), listSchedules: vi.fn() }))
@@ -193,5 +194,13 @@ describe('skipGettingStartedStep', () => {
     it('never fails its caller when analytics does', async () => {
         vi.mocked(captureServer).mockRejectedValueOnce(new Error('posthog down'))
         await expect(skipGettingStartedStep(db.client, WORKSPACE_ID, 'invite')).resolves.toBeUndefined()
+    })
+})
+
+describe('markWorkToolConnected', () => {
+    it('ticks the work tool step of the workspace, once', async () => {
+        withServiceRole(db)
+        markWorkToolConnected(WORKSPACE_ID)
+        await vi.waitFor(() => expect(db.writes('workspace_getting_started').filter(write => write.method === 'upsert')).toEqual([expect.objectContaining({ payload: [{ workspace_id: WORKSPACE_ID, item: 'work_tool' }] })]))
     })
 })
