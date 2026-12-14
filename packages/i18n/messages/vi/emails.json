@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "Bắt đầu dùng thử {brand}, không cần thẻ",
         "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} của bạn quay lại vào ngày mai} other {Workspace {brand} của bạn quay lại vào {date}}}",
         "switchToYearly": "Tiết kiệm {percent}% khi dùng {brand} với gói năm",
+        "referralInvite": "Tặng bạn bè một tháng {brand}, bạn cũng nhận một tháng",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -443,5 +444,16 @@
         "body": "Bạn đã dùng {brand} trong <strong>{days, plural, other {# ngày}}</strong> của 30 ngày qua. Tính phí một lần mỗi năm, cùng một gói rẻ hơn <strong>{percent}%</strong> so với trả theo tháng.",
         "button": "Chuyển sang gói năm",
         "footnote": "Năm bắt đầu từ ngày bạn chuyển, và phần chưa dùng của tháng này được tính vào số dư."
+    },
+    "referral": {
+        "rule": "Bạn của bạn nhận một tháng miễn phí, và bạn nhận một tháng miễn phí cho mỗi người bạn đăng ký, tối đa {cap}."
+    },
+    "referralInvite": {
+        "preview": "Liên kết để tặng bạn bè một tháng",
+        "heading": "Tặng bạn bè một tháng {brand}",
+        "headingNamed": "{firstName}, tặng bạn bè một tháng {brand}",
+        "body": "Có ai bạn biết cũng cần coworker không? Hãy gửi liên kết của bạn cho họ.",
+        "button": "Xem lượt giới thiệu của bạn",
+        "footnote": "Chỉ tài khoản mới mới dùng được liên kết của bạn. Số tháng được trừ vào các hóa đơn tiếp theo."
     }
 }

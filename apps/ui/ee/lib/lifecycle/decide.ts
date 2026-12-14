@@ -16,6 +16,8 @@ import {
     MARKETING_WEEK_MS,
     MARKETING_WEEKLY_CAP,
     PAUSE_RESUMING_LEAD_MS,
+    REFERRAL_INVITE_ACTIVE_DAYS,
+    REFERRAL_INVITE_AFTER_MS,
     SUBSCRIPTION_ENDING_LEADS,
     SWITCH_TO_YEARLY_ACTIVE_DAYS,
     SWITCH_TO_YEARLY_AFTER_MS,
@@ -249,6 +251,12 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.isFounder || snapshot.planInterval !== 'monthly' || !snapshot.firstPaidAt || !isRenewingCustomer(snapshot, now)) return null
             if (activeDaysWithin(snapshot.activeDays, now, 30) < SWITCH_TO_YEARLY_ACTIVE_DAYS) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.firstPaidAt.getTime() + SWITCH_TO_YEARLY_AFTER_MS) }
+        }
+        case 'referral_invite': {
+            // A lifetime deal has no invoice to take the referrer's months off.
+            if (!snapshot.isFounder || (snapshot.planInterval !== 'monthly' && snapshot.planInterval !== 'yearly') || !snapshot.firstPaidAt || !isRenewingCustomer(snapshot, now)) return null
+            if (activeDaysWithin(snapshot.activeDays, now, 30) < REFERRAL_INVITE_ACTIVE_DAYS) return null
+            return { agentId: null, agentName: null, at: new Date(snapshot.firstPaidAt.getTime() + REFERRAL_INVITE_AFTER_MS) }
         }
         case 'agent_recommendations': {
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null

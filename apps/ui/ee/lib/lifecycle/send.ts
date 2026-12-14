@@ -23,6 +23,7 @@ import {
     sendFounderNoteEmail,
     sendOnboardingResumeEmail,
     sendPauseResumingEmail,
+    sendReferralInviteEmail,
     sendRenewalReminderEmail,
     sendSubscriptionEndingEmail,
     sendSwitchToYearlyEmail,
@@ -33,6 +34,8 @@ import {
     sendWorkspacePausedEmail,
 } from '@/ee/lib/email/lifecycle-emails'
 import { actionLinkUrl } from '@/ee/lib/billing/action-link'
+import { REFERRAL_MONTHS_CAP, referralLink } from '@/ee/lib/billing/referral'
+import { ensureReferralCode, userById } from '@/ee/services/referral-attach.service'
 import { isMoreTimeOffered, loadMoreTimeFacts, MORE_TIME_DAYS } from '@/ee/lib/billing/more-time'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
@@ -197,6 +200,14 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
             if (!(await isRenewingMonthly(workspace?.stripe_subscription_id ?? null))) return { skip: 'not a monthly plan that renews' }
             return { send: () => sendSwitchToYearlyEmail(to, { firstName: recipient.firstName, percent: yearlyDiscountPercent(), activeDays: activeDaysWithin(snapshot.activeDays, now, 30), billingUrl }) }
+        }
+
+        case 'referral_invite': {
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            if (!snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no plan to take the months off' }
+            const link = await referralLinkOf(candidate.workspaceId, candidate.userId, appUrl)
+            if (!link) return { skip: 'no account to name the link after' }
+            return { send: () => sendReferralInviteEmail(to, { firstName: recipient.firstName, link, cap: REFERRAL_MONTHS_CAP, referralsUrl: `${appUrl}/?billing=referrals` }) }
         }
 
         case 'agent_recommendations': {
@@ -483,6 +494,13 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'payment_failed':
             return { skip: 'sent inline, never from the sweeper' }
     }
+}
+
+// The person's own link, minted now if they never opened Refer a friend: the code is named after them.
+async function referralLinkOf(workspaceId: number, userId: string, appUrl: string): Promise<string | null> {
+    const user = await userById(userId)
+    if (!user) return null
+    return referralLink(appUrl, await ensureReferralCode(workspaceId, user))
 }
 
 async function firstCoworkerName(supabase: Client, workspaceId: number): Promise<string | null> {

@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "ابدأ تجربة {brand}، بدون بطاقة",
         "pauseResuming": "{daysLeft, plural, =1 {تعود مساحة عمل {brand} الخاصة بك غدًا} other {تعود مساحة عمل {brand} الخاصة بك في {date}}}",
         "switchToYearly": "وفّر {percent}% على {brand} مع الخطة السنوية",
+        "referralInvite": "أهدِ صديقًا شهرًا من {brand} واحصل أنت أيضًا على شهر",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -443,5 +444,16 @@
         "body": "استخدمت {brand} في <strong>{days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}</strong> من آخر 30 يومًا. عند المحاسبة مرة واحدة في السنة، تكلّف الخطة نفسها <strong>أقل بنسبة {percent}%</strong> من الدفع شهريًا.",
         "button": "التحويل إلى السنوي",
         "footnote": "تبدأ السنة في يوم التحويل، ويُضاف الجزء غير المستخدم من هذا الشهر إلى رصيدك."
+    },
+    "referral": {
+        "rule": "يحصل صديقك على شهر مجاني، وتحصل أنت على شهر مجاني عن كل صديق يشترك، حتى {cap}."
+    },
+    "referralInvite": {
+        "preview": "رابطك لإهداء صديق شهرًا مجانيًا",
+        "heading": "أهدِ صديقًا شهرًا من {brand}",
+        "headingNamed": "{firstName}، أهدِ صديقًا شهرًا من {brand}",
+        "body": "هل تعرف شخصًا قد يحتاج إلى زملاء أيضًا؟ أرسل له رابطك.",
+        "button": "عرض الإحالات الخاصة بك",
+        "footnote": "لا يستطيع استخدام رابطك إلا حساب جديد. تُخصم الأشهر من فواتيرك القادمة."
     }
 }

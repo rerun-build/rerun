@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "{brand} 체험을 시작하세요, 카드는 필요 없어요",
         "pauseResuming": "{daysLeft, plural, =1 {{brand} 워크스페이스가 내일 돌아와요} other {{brand} 워크스페이스가 {date}에 돌아와요}}",
         "switchToYearly": "연간 플랜으로 {brand} 비용 {percent}% 절약",
+        "referralInvite": "친구에게 {brand} 한 달을 선물하고, 나도 한 달 받으세요",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -443,5 +444,16 @@
         "body": "최근 30일 중 <strong>{days, plural, other {#일}}</strong> 동안 {brand} 사용 기록이 있어요. 1년에 한 번 결제하면 같은 플랜이 월 결제보다 <strong>{percent}% 저렴해요</strong>.",
         "button": "연간으로 전환",
         "footnote": "전환한 날부터 1년이 시작되고, 이번 달 사용하지 않은 부분은 차감돼요."
+    },
+    "referral": {
+        "rule": "친구는 한 달 무료를 받고, 친구가 구독할 때마다 나도 한 달 무료를 받아요. 최대 {cap}까지요."
+    },
+    "referralInvite": {
+        "preview": "친구에게 한 달을 선물하는 링크",
+        "heading": "친구에게 {brand} 한 달을 선물하세요",
+        "headingNamed": "{firstName}님, 친구에게 {brand} 한 달을 선물하세요",
+        "body": "주변에 동료가 필요한 분이 있나요? 링크를 보내 보세요.",
+        "button": "추천 현황 보기",
+        "footnote": "새 계정만 링크를 사용할 수 있어요. 무료 개월 수는 다음 청구서에서 차감돼요."
     }
 }

@@ -13,6 +13,7 @@ import {
     MoreTime,
     OnboardingResume,
     PauseResuming,
+    ReferralInvite,
     PaymentFailed,
     RenewalReminder,
     SubscriptionEnding,
@@ -239,4 +240,8 @@ export function sendPauseResumingEmail(
 
 export function sendSwitchToYearlyEmail(recipient: Recipient, input: { firstName: string | null; percent: number; activeDays: number; billingUrl: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'switch_to_yearly', translatorFor(recipient)('subjects.switchToYearly', { percent: input.percent }), React.createElement(SwitchToYearly, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendReferralInviteEmail(recipient: Recipient, input: { firstName: string | null; link: string; cap: number; referralsUrl: string }): Promise<SendEmailResult> {
+    return deliver(recipient, 'referral_invite', translatorFor(recipient)('subjects.referralInvite'), React.createElement(ReferralInvite, { ...input, ...frameOf(recipient) }))
 }

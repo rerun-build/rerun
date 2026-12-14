@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "Comece seu teste do {brand}, sem cartão",
         "pauseResuming": "{daysLeft, plural, =1 {Seu workspace do {brand} volta amanhã} other {Seu workspace do {brand} volta em {date}}}",
         "switchToYearly": "Economize {percent}% no {brand} com o plano anual",
+        "referralInvite": "Dê um mês de {brand} a um amigo e ganhe um também",
         "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
         "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã"
     },
@@ -443,5 +444,16 @@
         "body": "Você usou o {brand} em <strong>{days, plural, one {# dia} other {# dias}}</strong> dos últimos 30. Cobrado uma vez por ano, o mesmo plano custa <strong>{percent}% menos</strong> do que mês a mês.",
         "button": "Mudar para o anual",
         "footnote": "O ano começa no dia em que você muda, e a parte não usada deste mês é creditada."
+    },
+    "referral": {
+        "rule": "Seu amigo ganha um mês grátis, e você ganha um mês grátis por cada amigo que assinar, até {cap}."
+    },
+    "referralInvite": {
+        "preview": "Seu link para dar um mês a um amigo",
+        "heading": "Dê um mês de {brand} a um amigo",
+        "headingNamed": "{firstName}, dê um mês de {brand} a um amigo",
+        "body": "Alguém que você conhece também poderia usar coworkers? Envie seu link.",
+        "button": "Ver suas indicações",
+        "footnote": "Só uma conta nova pode usar seu link. Os meses são descontados das suas próximas faturas."
     }
 }

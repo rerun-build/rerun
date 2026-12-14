@@ -31,6 +31,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendFounderNoteEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
     sendPauseResumingEmail: vi.fn(),
+    sendReferralInviteEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
     sendSubscriptionEndingEmail: vi.fn(),
     sendSwitchToYearlyEmail: vi.fn(),
@@ -255,6 +256,12 @@ describe('deliverLifecycleEmail', () => {
             vi.mocked(stripe.subscriptions.retrieve).mockRejectedValueOnce(new Error('down'))
             await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan that renews' })
             expect(emails.sendSwitchToYearlyEmail).not.toHaveBeenCalled()
+        })
+
+        it('drops the referral link once there is no plan left to take the months off', async () => {
+            await expect(deliver(input('referral_invite', { snapshot: { subscriptionPaid: false } }))).resolves.toEqual({ sent: false, reason: 'no plan to take the months off' })
+            await expect(deliver(input('referral_invite', { snapshot: { subscriptionPaid: true, subscriptionCancelAt: new Date(NOW.getTime() + 5 * 24 * HOUR) } }))).resolves.toEqual({ sent: false, reason: 'no plan to take the months off' })
+            expect(emails.sendReferralInviteEmail).not.toHaveBeenCalled()
         })
 
         it('drops the idle nudge when the agent has run since', async () => {

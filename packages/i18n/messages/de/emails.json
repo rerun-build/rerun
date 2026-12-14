@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "Starte deine {brand}-Testphase, ohne Karte",
         "pauseResuming": "{daysLeft, plural, =1 {Dein {brand}-Workspace ist morgen wieder da} other {Dein {brand}-Workspace ist am {date} wieder da}}",
         "switchToYearly": "Spare {percent} % bei {brand} mit dem Jahresplan",
+        "referralInvite": "Schenke einem Freund einen Monat {brand} und erhalte selbst einen",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
         "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
     },
@@ -443,5 +444,16 @@
         "body": "Du hast {brand} an <strong>{days, plural, one {# Tag} other {# Tagen}}</strong> der letzten 30 genutzt. Einmal pro Jahr abgerechnet, kostet derselbe Plan <strong>{percent} % weniger</strong> als monatlich.",
         "button": "Zum Jahresplan wechseln",
         "footnote": "Das Jahr beginnt am Tag des Wechsels, und der ungenutzte Teil dieses Monats wird gutgeschrieben."
+    },
+    "referral": {
+        "rule": "Dein Freund bekommt einen Gratismonat, und du bekommst einen Gratismonat für jeden Freund, der abonniert, bis zu {cap}."
+    },
+    "referralInvite": {
+        "preview": "Dein Link, um einem Freund einen Monat zu schenken",
+        "heading": "Schenke einem Freund einen Monat {brand}",
+        "headingNamed": "{firstName}, schenke einem Freund einen Monat {brand}",
+        "body": "Kennst du jemanden, der auch Coworker gebrauchen könnte? Schick ihm deinen Link.",
+        "button": "Deine Empfehlungen ansehen",
+        "footnote": "Nur ein neues Konto kann deinen Link nutzen. Die Monate werden von deinen nächsten Rechnungen abgezogen."
     }
 }

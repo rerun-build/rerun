@@ -96,7 +96,8 @@
         "cardAbandonedReminder": "Your {brand} workspace is waiting for you",
         "cardAbandonedCardless": "Start your {brand} trial, no card needed",
         "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}",
-        "switchToYearly": "Save {percent}% on {brand} with the yearly plan"
+        "switchToYearly": "Save {percent}% on {brand} with the yearly plan",
+        "referralInvite": "Give a friend a month of {brand}, get one too"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -466,5 +467,16 @@
         "body": "You used {brand} on <strong>{days, plural, one {# day} other {# days}}</strong> of the last 30. Billed once a year, the same plan costs <strong>{percent}% less</strong> than month by month.",
         "button": "Switch to yearly",
         "footnote": "The year starts the day you switch, and the unused part of this month is credited."
+    },
+    "referral": {
+        "rule": "Your friend gets a month free, and you get a month free for each friend who subscribes, up to {cap}."
+    },
+    "referralInvite": {
+        "preview": "Your link to give a friend a month free",
+        "heading": "Give a friend a month of {brand}",
+        "headingNamed": "{firstName}, give a friend a month of {brand}",
+        "body": "Someone you know could use coworkers too? Send them your link.",
+        "button": "See your referrals",
+        "footnote": "Only a new account can use your link. The months come off your next invoices."
     }
 }

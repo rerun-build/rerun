@@ -8,6 +8,7 @@ describe('billingLinkOf', () => {
         expect(billingLinkOf('cancel')).toBe('checkout_cancel')
         expect(billingLinkOf('1')).toBe('plans')
         expect(billingLinkOf('storage')).toBe('storage')
+        expect(billingLinkOf('referrals')).toBe('referrals')
     })
 
     it('ignores a missing or unknown value', () => {

@@ -3,9 +3,8 @@ import { resolveMemberIdentities } from '@/app/api/_services/members.service'
 import { REFERRAL_FRIENDS_SHOWN, REFERRAL_MONTHS_CAP, REFERRAL_STATUS_ORDER, referralLink, referralStatus, type ReferralOverview } from '@/ee/lib/billing/referral'
 import { baseItemCents, idOf, intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
 import { paidPlanInvoiceWorkspace } from '@/ee/services/billing'
-import { firstNameOf } from '@/ee/services/referral-attach.service'
+import { ensureReferralCode } from '@/ee/services/referral-attach.service'
 import { getAppOrigin } from '@/lib/app-origin'
-import { slugify } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { basePriceCents } from '@/ee/lib/billing/plans'
@@ -13,33 +12,6 @@ import type { User } from '@supabase/supabase-js'
 import type Stripe from 'stripe'
 
 type ReferralUpdate = Database['public']['Tables']['referrals']['Update']
-
-const UNIQUE_VIOLATION = '23505'
-const CODE_ATTEMPTS = 6
-
-// A code reads like its owner (`clement`), and takes a number when the name is already someone's.
-function candidateCode(user: Pick<User, 'app_metadata' | 'user_metadata' | 'email'>, attempt: number): string {
-    const base = slugify(firstNameOf(user) ?? '', { maxLength: 24 }) || 'friend'
-    return attempt === 0 ? base : `${base}-${Math.floor(1000 + Math.random() * 9000)}`
-}
-
-export async function ensureReferralCode(workspaceId: number, user: Pick<User, 'id' | 'app_metadata' | 'user_metadata' | 'email'>): Promise<string> {
-    const supabase = createServiceRoleClient()
-    const owned = { workspace_id: workspaceId, user_id: user.id }
-    const { data: existing } = await selectMaybeSingle(supabase, 'referral_codes', ['code'] as const, owned)
-    if (existing) return existing.code
-
-    for (let attempt = 0; attempt < CODE_ATTEMPTS; attempt++) {
-        const code = candidateCode(user, attempt)
-        const { error } = await supabase.from('referral_codes').insert<Database['public']['Tables']['referral_codes']['Insert']>({ code, ...owned })
-        if (!error) return code
-        if (error.code !== UNIQUE_VIOLATION) throw error
-        // Two tabs opening the pane at once: the other one wrote this member's code first.
-        const { data: raced } = await selectMaybeSingle(supabase, 'referral_codes', ['code'] as const, owned)
-        if (raced) return raced.code
-    }
-    throw new Error(`No free referral code for workspace ${workspaceId}`)
-}
 
 // Only the friends shown by name cost an auth read each: a link shared widely brings hundreds.
 export async function getReferralOverview(workspaceId: number, user: Pick<User, 'id' | 'app_metadata' | 'user_metadata' | 'email'>): Promise<ReferralOverview> {

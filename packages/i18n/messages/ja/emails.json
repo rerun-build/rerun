@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "{brand}のトライアルを始めましょう。カードは不要です",
         "pauseResuming": "{daysLeft, plural, =1 {{brand}のワークスペースは明日戻ります} other {{brand}のワークスペースは{date}に戻ります}}",
         "switchToYearly": "年間プランなら{brand}が{percent}%お得",
+        "referralInvite": "友だちに{brand}を1か月プレゼント、あなたにも1か月",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -443,5 +444,16 @@
         "body": "直近30日のうち<strong>{days, plural, other {#日}}</strong>、{brand}をご利用いただきました。年に1回の請求なら、同じプランが月払いより<strong>{percent}%お得</strong>です。",
         "button": "年間プランに切り替える",
         "footnote": "切り替えた日から1年が始まり、今月の未使用分は差し引かれます。"
+    },
+    "referral": {
+        "rule": "友だちには1か月無料、友だちが購読するたびにあなたも1か月無料になります（最大{cap}）。"
+    },
+    "referralInvite": {
+        "preview": "友だちに1か月をプレゼントするリンク",
+        "heading": "友だちに{brand}を1か月プレゼント",
+        "headingNamed": "{firstName}さん、友だちに{brand}を1か月プレゼント",
+        "body": "お知り合いにもコワーカーが役立ちそうですか？ リンクを送ってみましょう。",
+        "button": "紹介状況を見る",
+        "footnote": "リンクを使えるのは新規アカウントだけです。無料の月は次回以降の請求から差し引かれます。"
     }
 }

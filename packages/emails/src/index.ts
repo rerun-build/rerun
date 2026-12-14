@@ -102,6 +102,9 @@ export type { PauseResumingProps } from "../emails/pause-resuming";
 export { default as SwitchToYearly } from "../emails/switch-to-yearly";
 export type { SwitchToYearlyProps } from "../emails/switch-to-yearly";
 
+export { default as ReferralInvite } from "../emails/referral-invite";
+export type { ReferralInviteProps } from "../emails/referral-invite";
+
 
 export { EMAIL_PREVIEWS, findEmailPreview } from "./previews";
 export type { EmailPreview } from "./previews";

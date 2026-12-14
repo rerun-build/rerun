@@ -44,12 +44,13 @@ export function useBillingLinks(machineCheckout: MachineCheckout) {
     // Back from the Checkout of a lifetime workspace's first machine size, the size is settled first,
     // without waiting for the webhook, and billing opens on it.
     // The email about a disk filling up links to `billing=storage`, which opens on the storage.
+    // The referral email links to `billing=referrals`, which opens on Refer a friend.
     // Handled once: the settle rewrites the workspace row, realtime hands a new `workspace` while the
     // router may still read the URL this effect already cleaned, and each re-run settled and reopened billing (RER-1096).
     const handledBillingLink = useRef<string | null>(null)
     useEffect(() => {
         const link = billingLinkOf(searchParams.get(BILLING_PARAM))
-        if (link !== 'plans' && link !== 'storage') {
+        if (link !== 'plans' && link !== 'storage' && link !== 'referrals') {
             handledBillingLink.current = null
             return
         }
@@ -60,7 +61,7 @@ export function useBillingLinks(machineCheckout: MachineCheckout) {
         handledBillingLink.current = key
         clearSearchParams(BILLING_PARAM, machineCheckout.param)
         if (isManagedWorkspace(workspace)) return
-        if (!machineSession) return useBillingStore.getState().openBilling(link === 'storage' ? 'storage_pack' : undefined, 'email_link')
+        if (!machineSession) return useBillingStore.getState().openBilling(link === 'storage' ? 'storage_pack' : link === 'referrals' ? 'referrals' : undefined, 'email_link')
         void machineCheckout.settle(machineSession).finally(() => useBillingStore.getState().openBilling('machine', 'machine_checkout'))
     }, [searchParams, loading, workspace, machineCheckout])
 

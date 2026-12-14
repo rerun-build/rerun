@@ -613,3 +613,22 @@ describe('switch_to_yearly', () => {
         expect(pickLifecycleEmail(monthly({ sent: [sent('switch_to_yearly', { sentAt: ago(DAY + HOUR), recipientId: 'user-2' })] }), NOW)?.sequenceKey).toBe('switch_to_yearly')
     })
 })
+
+describe('referral_invite', () => {
+    const lastDays = (count: number) => new Set(Array.from({ length: count }, (_, index) => ago(index * DAY).toISOString().slice(0, 10)))
+    const subscriber = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(90 * DAY), planInterval: 'yearly', firstPaidAt: ago(22 * DAY), activeDays: lastDays(10), ...overrides })
+
+    it('sends the link three weeks into paying to a subscriber active 10 days of the last 30', () => {
+        expect(pickLifecycleEmail(subscriber(), NOW)?.sequenceKey).toBe('referral_invite')
+        expect(pickLifecycleEmail(subscriber({ planInterval: 'monthly' }), NOW)?.sequenceKey).toBe('referral_invite')
+        expect(pickLifecycleEmail(subscriber({ firstPaidAt: ago(20 * DAY) }), NOW)).toBeNull()
+    })
+
+    it('leaves out the occasional user, a lifetime deal, a plan that ends, and anyone who had it', () => {
+        expect(pickLifecycleEmail(subscriber({ activeDays: lastDays(9) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ planInterval: 'lifetime' }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ subscriptionCancelAt: ahead(10 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ sent: [sent('referral_invite', { sentAt: ago(300 * DAY) })] }), NOW)).toBeNull()
+    })
+})

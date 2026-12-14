@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "Démarrez votre essai {brand}, sans carte",
         "pauseResuming": "{daysLeft, plural, =1 {Votre workspace {brand} revient demain} other {Votre workspace {brand} revient le {date}}}",
         "switchToYearly": "Économisez {percent} % sur {brand} avec le plan annuel",
+        "referralInvite": "Offrez un mois de {brand} à un ami, et recevez-en un aussi",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -443,5 +444,16 @@
         "body": "Vous avez utilisé {brand} <strong>{days, plural, one {# jour} other {# jours}}</strong> sur les 30 derniers. Facturé une fois par an, le même plan coûte <strong>{percent} % de moins</strong> que mois par mois.",
         "button": "Passer à l'annuel",
         "footnote": "L'année commence le jour du changement, et la part inutilisée de ce mois est créditée."
+    },
+    "referral": {
+        "rule": "Votre ami reçoit un mois offert, et vous gagnez un mois offert pour chaque ami qui s'abonne, jusqu'à {cap}."
+    },
+    "referralInvite": {
+        "preview": "Votre lien pour offrir un mois à un ami",
+        "heading": "Offrez un mois de {brand} à un ami",
+        "headingNamed": "{firstName}, offrez un mois de {brand} à un ami",
+        "body": "Quelqu'un de votre entourage pourrait aussi avoir besoin de coworkers ? Envoyez-lui votre lien.",
+        "button": "Voir vos parrainages",
+        "footnote": "Seul un nouveau compte peut utiliser votre lien. Les mois sont déduits de vos prochaines factures."
     }
 }

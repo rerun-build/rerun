@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "התחל את הניסיון שלך ב-{brand}, בלי כרטיס",
         "pauseResuming": "{daysLeft, plural, =1 {סביבת העבודה שלך ב-{brand} חוזרת מחר} other {סביבת העבודה שלך ב-{brand} חוזרת ב-{date}}}",
         "switchToYearly": "חסוך {percent}% ב-{brand} עם התוכנית השנתית",
+        "referralInvite": "תן לחבר חודש של {brand}, וקבל גם אתה חודש",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -443,5 +444,16 @@
         "body": "השתמשת ב-{brand} ב-<strong>{days, plural, one {יום אחד} two {יומיים} other {# ימים}}</strong> מתוך 30 הימים האחרונים. בחיוב פעם בשנה, אותה תוכנית עולה <strong>{percent}% פחות</strong> מאשר חודש אחר חודש.",
         "button": "מעבר לשנתי",
         "footnote": "השנה מתחילה ביום המעבר, והחלק שלא נוצל מהחודש הזה נזקף לזכותך."
+    },
+    "referral": {
+        "rule": "החבר שלך מקבל חודש חינם, ואתה מקבל חודש חינם על כל חבר שנרשם למנוי, עד {cap}."
+    },
+    "referralInvite": {
+        "preview": "הקישור שלך לתת לחבר חודש",
+        "heading": "תן לחבר חודש של {brand}",
+        "headingNamed": "{firstName}, תן לחבר חודש של {brand}",
+        "body": "מישהו שאתה מכיר יכול להשתמש בעמיתים גם? שלח לו את הקישור שלך.",
+        "button": "לצפייה בהפניות שלך",
+        "footnote": "רק חשבון חדש יכול להשתמש בקישור שלך. החודשים יורדים מהחשבוניות הבאות שלך."
     }
 }

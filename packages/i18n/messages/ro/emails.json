@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "Începeți proba {brand}, fără card",
         "pauseResuming": "{daysLeft, plural, =1 {Spațiul dumneavoastră de lucru {brand} revine mâine} other {Spațiul dumneavoastră de lucru {brand} revine pe {date}}}",
         "switchToYearly": "Economisiți {percent}% la {brand} cu planul anual",
+        "referralInvite": "Oferiți unui prieten o lună de {brand} și primiți și dumneavoastră una",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -443,5 +444,16 @@
         "body": "Ați folosit {brand} în <strong>{days, plural, one {# zi} few {# zile} other {# de zile}}</strong> din ultimele 30. Facturat o dată pe an, același plan costă cu <strong>{percent}% mai puțin</strong> decât lună de lună.",
         "button": "Treceți la anual",
         "footnote": "Anul începe în ziua în care treceți, iar partea nefolosită din luna aceasta este creditată."
+    },
+    "referral": {
+        "rule": "Prietenul dumneavoastră primește o lună gratuită, iar dumneavoastră primiți o lună gratuită pentru fiecare prieten care se abonează, până la {cap}."
+    },
+    "referralInvite": {
+        "preview": "Linkul dumneavoastră pentru a oferi unui prieten o lună gratuită",
+        "heading": "Oferiți unui prieten o lună de {brand}",
+        "headingNamed": "{firstName}, oferiți unui prieten o lună de {brand}",
+        "body": "Cunoașteți pe cineva care ar putea folosi și el coworkeri? Trimiteți-i linkul dumneavoastră.",
+        "button": "Vedeți recomandările dumneavoastră",
+        "footnote": "Doar un cont nou poate folosi linkul dumneavoastră. Lunile se scad din următoarele facturi."
     }
 }

@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "开始您的 {brand} 试用，无需银行卡",
         "pauseResuming": "{daysLeft, plural, =1 {您的 {brand} 工作区明天回来} other {您的 {brand} 工作区将于 {date} 回来}}",
         "switchToYearly": "年付方案，{brand} 可省 {percent}%",
+        "referralInvite": "送朋友一个月 {brand}，您也能得到一个月",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
     },
@@ -443,5 +444,16 @@
         "body": "过去 30 天里，您有 <strong>{days, plural, one {# 天} other {# 天}}</strong>在使用 {brand}。按年计费，同样的方案比按月付费<strong>便宜 {percent}%</strong>。",
         "button": "改为年付",
         "footnote": "年付从您切换的当天开始，本月未使用的部分会作为余额抵扣。"
+    },
+    "referral": {
+        "rule": "您的朋友可获赠一个月免费，每有一位朋友订阅，您也获得一个月免费，最多 {cap}。"
+    },
+    "referralInvite": {
+        "preview": "送朋友一个月的专属链接",
+        "heading": "送朋友一个月 {brand}",
+        "headingNamed": "{firstName}，送朋友一个月 {brand}",
+        "body": "您认识的人也需要同事吗？把您的链接发给他们。",
+        "button": "查看您的推荐",
+        "footnote": "只有新账户才能使用您的链接。赠送的月数会从您之后的账单中抵扣。"
     }
 }

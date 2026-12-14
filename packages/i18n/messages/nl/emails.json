@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "Start je {brand}-proefperiode, zonder kaart",
         "pauseResuming": "{daysLeft, plural, =1 {Je {brand}-workspace is morgen terug} other {Je {brand}-workspace is terug op {date}}}",
         "switchToYearly": "Bespaar {percent}% op {brand} met het jaarplan",
+        "referralInvite": "Geef een vriend een maand {brand} en krijg er zelf ook een",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -443,5 +444,16 @@
         "body": "Je gebruikte {brand} op <strong>{days, plural, one {# dag} other {# dagen}}</strong> van de afgelopen 30. Eenmaal per jaar gefactureerd kost hetzelfde plan <strong>{percent}% minder</strong> dan per maand.",
         "button": "Overstappen op jaarlijks",
         "footnote": "Het jaar begint op de dag dat je overstapt, en het ongebruikte deel van deze maand wordt tegoedgeschreven."
+    },
+    "referral": {
+        "rule": "Je vriend krijgt een gratis maand, en jij krijgt een gratis maand voor elke vriend die zich abonneert, tot {cap}."
+    },
+    "referralInvite": {
+        "preview": "Je link om een vriend een maand te geven",
+        "heading": "Geef een vriend een maand {brand}",
+        "headingNamed": "{firstName}, geef een vriend een maand {brand}",
+        "body": "Kan iemand die je kent ook coworkers gebruiken? Stuur diegene je link.",
+        "button": "Bekijk je verwijzingen",
+        "footnote": "Alleen een nieuw account kan je link gebruiken. De maanden gaan van je volgende facturen af."
     }
 }

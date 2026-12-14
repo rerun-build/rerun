@@ -1,13 +1,14 @@
 import type { Database } from '@/app/api/database.types'
 import { REFERRAL_CODE_PATTERN } from '@/ee/lib/billing/referral'
 import { displayNameOf } from '@/lib/auth/user-profile'
+import { slugify } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 import type { User } from '@supabase/supabase-js'
 
 // What the request path needs of the referral links (the middleware provisioning an account, the
-// `/i/<code>` route, the sign-in naming who invited), kept apart from the referral service so none
-// of them pulls Stripe in.
+// `/i/<code>` route, the sign-in naming who invited, the lifecycle emails that carry the link), kept
+// apart from the referral service so none of them pulls Stripe in.
 
 export function firstNameOf(user: Pick<User, 'app_metadata' | 'user_metadata' | 'email'>): string | null {
     return displayNameOf(user)?.split(/\s+/)[0] ?? null
@@ -16,6 +17,33 @@ export function firstNameOf(user: Pick<User, 'app_metadata' | 'user_metadata' | 
 export async function userById(userId: string): Promise<User | null> {
     const { data } = await createServiceRoleClient().auth.admin.getUserById(userId)
     return data.user ?? null
+}
+
+const UNIQUE_VIOLATION = '23505'
+const CODE_ATTEMPTS = 6
+
+// A code reads like its owner (`clement`), and takes a number when the name is already someone's.
+function candidateCode(user: Pick<User, 'app_metadata' | 'user_metadata' | 'email'>, attempt: number): string {
+    const base = slugify(firstNameOf(user) ?? '', { maxLength: 24 }) || 'friend'
+    return attempt === 0 ? base : `${base}-${Math.floor(1000 + Math.random() * 9000)}`
+}
+
+export async function ensureReferralCode(workspaceId: number, user: Pick<User, 'id' | 'app_metadata' | 'user_metadata' | 'email'>): Promise<string> {
+    const supabase = createServiceRoleClient()
+    const owned = { workspace_id: workspaceId, user_id: user.id }
+    const { data: existing } = await selectMaybeSingle(supabase, 'referral_codes', ['code'] as const, owned)
+    if (existing) return existing.code
+
+    for (let attempt = 0; attempt < CODE_ATTEMPTS; attempt++) {
+        const code = candidateCode(user, attempt)
+        const { error } = await supabase.from('referral_codes').insert<Database['public']['Tables']['referral_codes']['Insert']>({ code, ...owned })
+        if (!error) return code
+        if (error.code !== UNIQUE_VIOLATION) throw error
+        // Two tabs opening the pane at once: the other one wrote this member's code first.
+        const { data: raced } = await selectMaybeSingle(supabase, 'referral_codes', ['code'] as const, owned)
+        if (raced) return raced.code
+    }
+    throw new Error(`No free referral code for workspace ${workspaceId}`)
 }
 
 export async function codeOwner(code: string | null | undefined): Promise<{ code: string; workspace_id: number; user_id: string } | null> {

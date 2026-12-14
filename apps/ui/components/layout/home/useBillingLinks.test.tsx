@@ -98,6 +98,13 @@ describe('a link of an email that opens billing', () => {
         expect(openBilling).toHaveBeenCalledTimes(2)
     })
 
+    it('opens Refer a friend from the referral email', async () => {
+        state.params = new URLSearchParams('billing=referrals')
+        render()
+        await workspaceUpdatedByRealtime()
+        expect(openBilling).toHaveBeenCalledExactlyOnceWith('referrals', 'email_link')
+    })
+
     it('opens nothing in a workspace an organization runs', async () => {
         state.session = { ...state.session, workspace: { id: 1, organization_id: 'org' } }
         state.params = new URLSearchParams('billing=1&machine_session=cs_1')

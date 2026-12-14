@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { REFERRAL_FRIENDS_SHOWN, REFERRAL_MONTHS_CAP } from '@/ee/lib/billing/referral'
 import { stripe } from '@/ee/lib/billing/stripe'
-import { attachReferral } from '@/ee/services/referral-attach.service'
+import { attachReferral, ensureReferralCode } from '@/ee/services/referral-attach.service'
 import { fakeSupabase, writeMethodOf, type SupabaseResolver } from '@/test/supabase-fake'
 
-import { ensureReferralCode, getReferralOverview, rewardReferral } from './referral.service'
+import { getReferralOverview, rewardReferral } from './referral.service'
 
 const m = vi.hoisted(() => ({
     createServiceRoleClient: vi.fn(),

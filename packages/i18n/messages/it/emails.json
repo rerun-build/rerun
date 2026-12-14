@@ -72,6 +72,7 @@
         "cardAbandonedCardless": "Inizia la tua prova di {brand}, senza carta",
         "pauseResuming": "{daysLeft, plural, =1 {Il tuo workspace {brand} torna domani} other {Il tuo workspace {brand} torna il {date}}}",
         "switchToYearly": "Risparmia il {percent}% su {brand} con il piano annuale",
+        "referralInvite": "Regala a un amico un mese di {brand} e ricevine uno anche tu",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -443,5 +444,16 @@
         "body": "Hai usato {brand} per <strong>{days, plural, one {# giorno} other {# giorni}}</strong> negli ultimi 30. Fatturato una volta all'anno, lo stesso piano costa il <strong>{percent}% in meno</strong> rispetto al mese per mese.",
         "button": "Passa all'annuale",
         "footnote": "L'anno inizia il giorno del passaggio, e la parte inutilizzata di questo mese ti viene accreditata."
+    },
+    "referral": {
+        "rule": "Il tuo amico riceve un mese gratis, e tu ricevi un mese gratis per ogni amico che si abbona, fino a {cap}."
+    },
+    "referralInvite": {
+        "preview": "Il tuo link per regalare un mese a un amico",
+        "heading": "Regala a un amico un mese di {brand}",
+        "headingNamed": "{firstName}, regala a un amico un mese di {brand}",
+        "body": "Conosci qualcuno che potrebbe usare dei coworker? Mandagli il tuo link.",
+        "button": "Vedi i tuoi inviti",
+        "footnote": "Solo un nuovo account può usare il tuo link. I mesi vengono scalati dalle tue prossime fatture."
     }
 }
