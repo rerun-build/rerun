@@ -12,6 +12,8 @@ import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { isMachineEntitled, isPaidSubscription, isTrialLapsed } from '@/ee/lib/billing/entitlement'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
 import { lastActiveAt, MARKETING_INACTIVE_AFTER_MS } from '@/lib/notifications/marketing-audience'
+import { TRIAL_MAX_DAYS } from '@/lib/onboarding/trial-extension'
+import { RECIPIENT_COLUMNS, whatsappRecipientOf } from '@/lib/whatsapp/recipient'
 import { wantsCategoryEmail } from '@/lib/notifications/prefs'
 import { loadRecommendCandidates, recommendContext, shortlistTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
@@ -26,6 +28,7 @@ import { loadSentIndex, rowsOrThrow, sendsFor } from './store'
 const CANDIDATE_LIMIT = 200
 const RUN_SCAN_LIMIT = 5000
 const RUN_SCAN_PAGE = 1000
+const DAY_MS = 24 * 60 * 60_000
 
 // Every run the engine reports ends on one of these, whatever started it.
 const RUN_COMPLETION_EVENTS = ['agent.message.completed', 'agent.schedule.completed', 'agent.trigger.completed']
@@ -174,6 +177,43 @@ async function findExpiringArchives(supabase: Client, now: Date): Promise<Map<nu
         if (archive.archived_at && archive.expires_at) paused.set(workspaceId, { archivedAt: new Date(archive.archived_at), expiresAt: new Date(archive.expires_at) })
     }
     return paused
+}
+
+// The trials still running: their calendar (trial-calendar.ts) speaks while they run.
+async function findRunningTrials(supabase: Client, now: Date): Promise<Set<number>> {
+    const data = rowsOrThrow('workspaces', await selectMany(
+        supabase,
+        'workspaces',
+        ['id'] as const,
+        { subscription_status: 'trialing', trial_started_at: { gte: since(now, TRIAL_MAX_DAYS * DAY_MS, lifecycleFloor()) }, trial_ends_at: { gt: now.toISOString() } },
+        { column: 'trial_started_at', ascending: false },
+        CANDIDATE_LIMIT,
+    ))
+    return new Set(data.map(row => row.id))
+}
+
+// What the trial's calendar reads for each person and workspace: the steps done, whether WhatsApp
+// reaches them, and when each trial message went.
+async function loadCalendarFacts(supabase: Client, userIds: string[], workspaceIds: number[], now: Date) {
+    const since = new Date(now.getTime() - TRIAL_MAX_DAYS * DAY_MS).toISOString()
+    const [steps, phones, messages] = await Promise.all([
+        selectInBatches(workspaceIds, batch => selectAll(supabase, 'workspace_getting_started', ['workspace_id', 'item'] as const, { workspace_id: batch }, { column: 'workspace_id' })).then(result => rowsOrThrow('workspace_getting_started', result)),
+        selectInBatches(userIds, batch => selectAll(supabase, 'user_phones', ['user_id', ...RECIPIENT_COLUMNS] as const, { user_id: batch }, { column: 'user_id' })).then(result => rowsOrThrow('user_phones', result)),
+        selectInBatches(userIds, batch => selectAll(supabase, 'whatsapp_messages', ['user_id', 'template_key', 'created_at', 'status'] as const, { user_id: batch, created_at: { gte: since } }, { column: 'created_at' })).then(result => rowsOrThrow('whatsapp_messages', result)),
+    ])
+    const stepsDone = new Map<number, Set<string>>()
+    for (const row of steps) stepsDone.set(row.workspace_id, (stepsDone.get(row.workspace_id) ?? new Set()).add(row.item))
+    const reachable = new Set(phones.filter(row => whatsappRecipientOf(row, 'marketing').ok).map(row => row.user_id))
+    const whatsappSent = new Map<string, Map<string, Date>>()
+    for (const row of messages) {
+        if (row.status === 'failed' || row.status === 'rejected') continue
+        const sent = whatsappSent.get(row.user_id) ?? new Map<string, Date>()
+        const at = new Date(row.created_at)
+        const earlier = sent.get(row.template_key)
+        if (!earlier || at < earlier) sent.set(row.template_key, at)
+        whatsappSent.set(row.user_id, sent)
+    }
+    return { stepsDone, reachable, whatsappSent }
 }
 
 // The workspaces a declined payment has just paused.
@@ -355,7 +395,7 @@ function habitAgentsFor(runs: RunScan, confirmed: Set<string>, names: Map<string
 export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
-    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline] = await Promise.all([
+    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials] = await Promise.all([
         findCandidateUsers(supabase, now),
         findCandidateWorkspaces(supabase, now),
         findEndingWorkspaces(supabase, now),
@@ -365,12 +405,14 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
         findIdleAgents(supabase, now),
         scanRuns(supabase, now),
         findPausedAfterDecline(supabase, now),
+        findRunningTrials(supabase, now),
     ])
 
     for (const userId of reminderRequesters) userIds.add(userId)
 
     for (const workspaceId of endingWorkspaceIds) workspaceIds.add(workspaceId)
     for (const workspaceId of pausedAfterDecline) workspaceIds.add(workspaceId)
+    for (const workspaceId of runningTrials) workspaceIds.add(workspaceId)
     for (const workspaceId of expiringArchives.keys()) workspaceIds.add(workspaceId)
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 
@@ -408,11 +450,12 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     const habitFinalists = [...runs.manualByAgent.entries()].filter(([agentId, entry]) => entry.count >= MIN_MANUAL_RUNS && !runs.scheduledAgents.has(agentId)).map(([agentId]) => agentId)
     const confirmedHabit = await neverScheduled(supabase, habitFinalists)
 
-    const [agentNames, templates, sent, lastSeen] = await Promise.all([
+    const [agentNames, templates, sent, lastSeen, calendar] = await Promise.all([
         loadAgentNames(supabase, [...new Set([...confirmedHabit, ...[...idleAgents.values()].flat().map(agent => agent.id)])]),
         loadTemplatesIfNeeded(supabase, users, workspaces, agentCounts),
         loadSentIndex(supabase, [...userIds], allWorkspaceIds),
         loadLastSeen(supabase, [...userIds], now),
+        loadCalendarFacts(supabase, [...userIds], allWorkspaceIds, now),
     ])
 
     // Trials, prices, nudges, what Rerun keeps and for how long: none of it is for the people of a
@@ -454,6 +497,9 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             habitAgents: habitAgentsFor(runs, confirmedHabit, agentNames, user.workspace_id),
             recommendationCount: templates ? shortlistTemplates(templates, recommendContext(answers, now)).length : 0,
             sent: sendsFor(sent, user.id, user.workspace_id),
+            stepsDone: calendar.stepsDone.get(user.workspace_id) ?? new Set(),
+            whatsappReachable: calendar.reachable.has(user.id),
+            whatsappSent: calendar.whatsappSent.get(user.id) ?? new Map(),
             wantsProduct: wantsCategoryEmail(user.email_notification_prefs, 'product'),
             wantsBilling: wantsCategoryEmail(user.email_notification_prefs, 'billing'),
         } satisfies LifecycleSnapshot

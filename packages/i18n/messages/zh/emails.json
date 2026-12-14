@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {{workspace} 的磁盘快满了} other {{workspace} 的磁盘已用 {percent}}}",
         "runAlert": "提醒：{sentence}",
         "workspacePaused": "您的 {brand} 工作区已暂停，所有内容将保留至 {keptUntil}",
+        "connectAi": "接入您的 AI，{agentName} 就能开工",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
     },
@@ -365,5 +366,13 @@
         "body": "<strong>{workspace}</strong> 的付款未成功，因此其同事已暂停。不会删除任何内容：他们和他们知道的一切都会保留至 <strong>{keptUntil}</strong>。添加另一张卡，一键即可原样恢复。",
         "button": "使用另一张卡",
         "footnote": "现在不方便？暂停期间不会再扣费。"
+    },
+    "connectAi": {
+        "preview": "您的同事使用您自己的 AI 运行，不会用完积分",
+        "heading": "接入您的 AI",
+        "body": "没有接入您自己的 AI 时，<strong>{agentName}</strong> 和您的其他同事会使用您的 {brand} 积分，积分用完就会停止。",
+        "how": "接入您的 Claude、ChatGPT 或 Grok 订阅，或一个 API 密钥：只需 2 分钟，不会产生任何费用。",
+        "button": "接入我的 AI",
+        "dayOnUs": "接入您的 AI，试用期可额外增加一天。"
     }
 }

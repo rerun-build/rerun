@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {Discul spațiului de lucru {workspace} este aproape plin} other {Discul spațiului de lucru {workspace} este plin în proporție de {percent}}}",
         "runAlert": "Alertă: {sentence}",
         "workspacePaused": "Spațiul dumneavoastră de lucru {brand} este pus pe pauză, totul este păstrat până pe {keptUntil}",
+        "connectAi": "Conectați-vă AI-ul și {agentName} se apucă de treabă",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -365,5 +366,13 @@
         "body": "Plata pentru <strong>{workspace}</strong> nu a reușit, așa că coworkerii săi sunt pe pauză. Nu se șterge nimic: ei și tot ce știu sunt păstrați până pe <strong>{keptUntil}</strong>. Adăugați alt card și totul revine dintr-un clic, exact cum l-ați lăsat.",
         "button": "Folosiți alt card",
         "footnote": "Nu e momentul potrivit? Nu se mai percepe nimic cât timp este pus pe pauză."
+    },
+    "connectAi": {
+        "preview": "Coworkerii dumneavoastră rulează pe propriul AI, fără credite care se epuizează",
+        "heading": "Conectați-vă AI-ul",
+        "body": "Fără un AI propriu conectat, <strong>{agentName}</strong> și ceilalți coworkeri ai dumneavoastră folosesc creditele {brand} și se opresc când acestea se epuizează.",
+        "how": "Conectați abonamentul Claude, ChatGPT sau Grok, ori o cheie API: durează 2 minute și nu se percepe nimic.",
+        "button": "Conectez AI-ul meu",
+        "dayOnUs": "Conectarea AI-ului adaugă o zi gratuită la perioada de probă."
     }
 }

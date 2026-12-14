@@ -49,7 +49,10 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({ sendTrialStartedEmail: told(
 vi.mock('@/lib/email/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/email/client')>()), getResendClient: () => ({ emails: { send: told('email', { data: {} }) } }), redirectDelivery: (to: string, subject: string) => ({ to, subject }) }))
 vi.mock('@/lib/email/throttle', () => ({ sendThrottled: (send: () => unknown) => send() }))
 vi.mock('@/lib/whatsapp/send', () => ({ deliverWhatsApp: async (_db: unknown, message: { userId: string }) => (state.heard.push(['whatsapp', message.userId]), { sent: true, id: 'row' }), loadWhatsAppLanguage: async () => 'en' }))
-vi.mock('@/lib/whatsapp/recipient', () => ({ loadWhatsAppRecipient: async (_db: unknown, userId: string) => (state.heard.push(['whatsapp recipient', userId]), { ok: false, reason: 'no_phone' }) }))
+vi.mock('@/lib/whatsapp/recipient', async importOriginal => ({
+    ...(await importOriginal<typeof import('@/lib/whatsapp/recipient')>()),
+    loadWhatsAppRecipient: async (_db: unknown, userId: string) => (state.heard.push(['whatsapp recipient', userId]), { ok: false, reason: 'no_phone' }),
+}))
 vi.mock('@rerun/analytics/server', () => ({ captureServer: told('analytics'), deterministicUuid: () => 'uuid' }))
 vi.mock('@/lib/og/board-image', () => ({ boardImageUrl: () => 'https://app.test/board' }))
 vi.mock('@/lib/templates/recommend', () => ({ loadRecommendCandidates: async () => [], recommendContext: () => ({}), shortlistTemplates: () => [] }))

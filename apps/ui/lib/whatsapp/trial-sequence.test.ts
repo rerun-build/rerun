@@ -19,7 +19,7 @@ vi.mock('@/ee/lib/lifecycle/recipient', () => ({ loadFirstName: vi.fn(async () =
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ findWorkspaceEngine: vi.fn(async () => null) }))
 vi.mock('@/lib/og/board-image', () => ({ boardImageUrl: vi.fn((scene: unknown) => `https://app.rerun.build/og/board?scene=${JSON.stringify(scene)}`) }))
 
-type Tables = Partial<Record<'workspaces' | 'workspace_members' | 'agents' | 'notifications' | 'sessions' | 'user_phones' | 'whatsapp_messages' | 'workspace_getting_started', SupabaseResult>>
+type Tables = Partial<Record<'workspaces' | 'workspace_members' | 'agents' | 'notifications' | 'sessions' | 'user_phones' | 'whatsapp_messages' | 'workspace_getting_started' | 'lifecycle_emails', SupabaseResult>>
 
 const HOUR = 60 * 60_000
 const START = new Date('2026-10-10T14:00:00.000Z')
@@ -48,7 +48,8 @@ function database(overrides: Tables = {}) {
         sessions: { data: [] },
         user_phones: { data: { whatsapp_replied_at: null } },
         whatsapp_messages: { data: [] },
-        workspace_getting_started: { data: null },
+        workspace_getting_started: { data: [] },
+        lifecycle_emails: { data: [] },
         ...overrides,
     }
     return fakeSupabase(table => tables[table as keyof Tables])

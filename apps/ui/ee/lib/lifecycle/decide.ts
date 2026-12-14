@@ -1,8 +1,10 @@
 import type { EmailCategory } from '@/lib/notifications/prefs'
 import { isInactive } from '@/lib/notifications/marketing-audience'
+import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
     ACTIVATION_SEQUENCES,
     ARCHIVE_EXPIRING_LEAD_MS,
+    CONNECT_AI_AFTER_MS,
     LIFECYCLE_DAILY_CAP_MS,
     LIFECYCLE_LADDER,
     LIFECYCLE_SEQUENCES,
@@ -25,7 +27,7 @@ export type LifecycleSend = { sequenceKey: LifecycleSequenceKey; agentId: string
 
 // Everything the ladder needs about one recipient, already resolved: no client, no promises, so a
 // test builds one object literal and the rules stay readable in one screen.
-export type LifecycleSnapshot = {
+export type LifecycleSnapshot = TrialCalendarFacts & {
     userId: string
     workspaceId: number
     // Whether this account is the workspace's earliest member. What the workspace as a whole is doing,
@@ -158,6 +160,11 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             // Entitled with the machine still archived is a restore under way, not a pause.
             if (snapshot.subscriptionEntitled && !snapshot.trialLapsed) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.pausedArchive.expiresAt.getTime() - ARCHIVE_EXPIRING_LEAD_MS) }
+        }
+        case 'connect_ai': {
+            if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || !inTrial(snapshot, now)) return null
+            const at = subjectEmailAt(snapshot, 'ai', new Date(snapshot.trialStartedAt.getTime() + CONNECT_AI_AFTER_MS))
+            return at && { agentId: null, agentName: null, at }
         }
         case 'workspace_paused': {
             // Only a pause a declined payment caused: a trial that ended without a card heard it in

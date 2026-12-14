@@ -39,6 +39,9 @@ export type { LifetimeCodeProps } from "../emails/lifetime-code";
 export { default as PartnerOffer } from "../emails/partner-offer";
 export type { PartnerOfferProps } from "../emails/partner-offer";
 
+export { default as ConnectAi } from "../emails/connect-ai";
+export type { ConnectAiProps } from "../emails/connect-ai";
+
 export { default as OnboardingResume } from "../emails/onboarding-resume";
 export type { OnboardingResumeProps } from "../emails/onboarding-resume";
 

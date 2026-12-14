@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}",
         "runAlert": "Uyarı: {sentence}",
         "workspacePaused": "{brand} çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
+        "connectAi": "Yapay zekanızı bağlayın, {agentName} işe koyulsun",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -365,5 +366,13 @@
         "body": "<strong>{workspace}</strong> için ödeme gerçekleşmedi, bu yüzden coworker'ları duraklatıldı. Hiçbir şey silinmez: coworker'lar ve bildikleri her şey <strong>{keptUntil}</strong> tarihine kadar saklanır. Başka bir kart ekleyin, her şey tek tıkla, bıraktığınız gibi geri gelsin.",
         "button": "Başka bir kart kullan",
         "footnote": "Şimdi uygun değil mi? Duraklatılmışken artık ücret alınmaz."
+    },
+    "connectAi": {
+        "preview": "Coworker'larınız kendi yapay zekanızla çalışır, biten kredi olmaz",
+        "heading": "Yapay zekanızı bağlayın",
+        "body": "Kendi yapay zekanız bağlı değilse <strong>{agentName}</strong> ve diğer coworker'larınız {brand} kredilerinizle çalışır ve krediler bitince durur.",
+        "how": "Claude, ChatGPT veya Grok aboneliğinizi ya da bir API anahtarını bağlayın: 2 dakika sürer ve hiçbir ücret alınmaz.",
+        "button": "Yapay zekamı bağla",
+        "dayOnUs": "Yapay zekanızı bağlamak deneme sürenize bir ücretsiz gün ekler."
     }
 }

@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {De schijf van {workspace} is bijna vol} other {De schijf van {workspace} is voor {percent} vol}}",
         "runAlert": "Waarschuwing: {sentence}",
         "workspacePaused": "Je {brand}-workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
+        "connectAi": "Koppel je AI en {agentName} gaat aan de slag",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -365,5 +366,13 @@
         "body": "De betaling voor <strong>{workspace}</strong> is niet gelukt, dus de coworkers zijn gepauzeerd. Er wordt niets verwijderd: zij en alles wat ze weten blijven bewaard tot <strong>{keptUntil}</strong>. Voeg een andere kaart toe en alles is met één klik terug, precies zoals je het achterliet.",
         "button": "Andere kaart gebruiken",
         "footnote": "Past het nu niet? Zolang hij gepauzeerd is, wordt er niets meer afgeschreven."
+    },
+    "connectAi": {
+        "preview": "Je coworkers draaien op je eigen AI, zonder tegoed dat opraakt",
+        "heading": "Koppel je AI",
+        "body": "Zonder eigen AI gekoppeld draaien <strong>{agentName}</strong> en je andere coworkers op je {brand}-tegoed en stoppen ze zodra dat op is.",
+        "how": "Koppel je Claude-, ChatGPT- of Grok-abonnement of een API-sleutel: het kost 2 minuten en er wordt niets in rekening gebracht.",
+        "button": "Mijn AI koppelen",
+        "dayOnUs": "Als je je AI koppelt, krijg je een gratis dag bij je proefperiode."
     }
 }

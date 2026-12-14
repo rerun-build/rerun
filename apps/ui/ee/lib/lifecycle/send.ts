@@ -16,6 +16,7 @@ import {
     sendAgentRecommendationsEmail,
     sendArchiveExpiringEmail,
     sendAutomateAgentEmail,
+    sendConnectAiEmail,
     sendOnboardingResumeEmail,
     sendRenewalReminderEmail,
     sendSubscriptionEndingEmail,
@@ -45,6 +46,9 @@ import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
 import { loadRecipient, type LifecycleRecipient } from './recipient'
 import { LIFECYCLE_SEQUENCES } from './sequences'
 import { recordLifecycleEmail } from './store'
+import { DAYS_PER_STEP, REWARDED_STEPS, rewardsOf, type RewardedStepId } from '@/lib/onboarding/getting-started'
+import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
+import { selectMany } from '@/supabase/supabase-helpers'
 import type { UserRow, WorkspaceRow } from './discovery'
 
 type Client = SupabaseClient<Database>
@@ -326,6 +330,21 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             }
         }
 
+        case 'connect_ai': {
+            if (snapshot.stepsDone.has('ai_provider')) return { skip: 'AI already plugged in' }
+            const firstCoworker = await firstCoworkerName(supabase, candidate.workspaceId)
+            const boardUrl = await banner('idle')
+            return {
+                send: () =>
+                    sendConnectAiEmail(to, {
+                        agentName: firstCoworker ?? t('teamInvite.fallbackAgent'),
+                        connectUrl: `${appUrl}/?panel=ai_providers`,
+                        dayOnUs: trialDayOnUs(snapshot, workspace, 'ai_provider'),
+                        boardUrl,
+                    }),
+            }
+        }
+
         case 'workspace_paused': {
             if (!snapshot.boxesArchivedAt) return { skip: 'not paused' }
             const pausedAt = snapshot.boxesArchivedAt
@@ -368,6 +387,17 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'payment_failed':
             return { skip: 'sent inline, never from the sweeper' }
     }
+}
+
+async function firstCoworkerName(supabase: Client, workspaceId: number): Promise<string | null> {
+    const { data } = await selectMany(supabase, 'agents', ['name'] as const, { workspace_id: workspaceId, kind: 'coworker' }, { column: 'created_at', ascending: true }, 1)
+    return data?.[0]?.name ?? null
+}
+
+// Whether doing this step still adds a trial day, as the checklist says it.
+function trialDayOnUs(snapshot: LifecycleSnapshot, workspace: WorkspaceRow | undefined, step: RewardedStepId): boolean {
+    const trial = { startedAt: workspace?.trial_started_at ? new Date(workspace.trial_started_at) : null, endsAt: workspace?.trial_ends_at ? new Date(workspace.trial_ends_at) : null }
+    return rewardsOf(snapshot.stepsDone, { running: workspace?.subscription_status === 'trialing', room: grantableTrialDays(trial, REWARDED_STEPS.length * DAYS_PER_STEP) })[step] === 'available'
 }
 
 // The survey stores whatever the analysis settled on, which is usually a full URL but can be the

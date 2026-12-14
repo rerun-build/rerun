@@ -7,6 +7,7 @@ import {
     AgentRecommendations,
     ArchiveExpiring,
     AutomateAgent,
+    ConnectAi,
     OnboardingResume,
     PaymentFailed,
     RenewalReminder,
@@ -112,6 +113,10 @@ export function sendAutomateAgentEmail(
 
 export function sendTrialStartedEmail(recipient: Recipient, input: { workspaceName: string | null; trialDays: number; trialEndsLabel: string; monthlyPriceLabel: string; includedLabel: string; hasCard: boolean; workspaceUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'trial_started', translatorFor(recipient)('subjects.trialStarted', { trialDays: input.trialDays }), React.createElement(TrialStarted, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendConnectAiEmail(recipient: Recipient, input: { agentName: string; connectUrl: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
+    return deliver(recipient, 'connect_ai', translatorFor(recipient)('subjects.connectAi', { agentName: input.agentName }), React.createElement(ConnectAi, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendWorkspacePausedEmail(recipient: Recipient, input: { workspaceName: string | null; pausedLabel: string; keptUntilLabel: string; billingUrl: string; boardUrl?: string }): Promise<SendEmailResult> {

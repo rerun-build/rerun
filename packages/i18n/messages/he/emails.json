@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}",
         "runAlert": "התרעה: {sentence}",
         "workspacePaused": "סביבת העבודה שלך ב-{brand} מושהית, הכול נשמר עד {keptUntil}",
+        "connectAi": "לחבר את ה-AI שלך, ו-{agentName} מתחיל לעבוד",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -365,5 +366,13 @@
         "body": "התשלום עבור <strong>{workspace}</strong> לא עבר, ולכן העמיתים שלה מושהים. שום דבר לא נמחק: הם וכל מה שהם יודעים נשמרים עד <strong>{keptUntil}</strong>. הוסף כרטיס אחר והכול חוזר בלחיצה אחת, בדיוק כפי שהשארת.",
         "button": "להשתמש בכרטיס אחר",
         "footnote": "לא הזמן הנכון? לא יחויב שום סכום נוסף בזמן ההשהיה."
+    },
+    "connectAi": {
+        "preview": "העמיתים שלך עובדים עם ה-AI שלך, בלי קרדיטים שנגמרים",
+        "heading": "לחבר את ה-AI שלך",
+        "body": "בלי AI משלך מחובר, <strong>{agentName}</strong> ושאר העמיתים שלך עובדים על הקרדיטים של {brand} ונעצרים כשהם נגמרים.",
+        "how": "חבר את מנוי ה-Claude, ה-ChatGPT או ה-Grok שלך, או מפתח API: זה לוקח 2 דקות ולא מחייבים אותך בכלום.",
+        "button": "לחבר את ה-AI שלי",
+        "dayOnUs": "חיבור ה-AI שלך מוסיף יום חינם לתקופת הניסיון."
     }
 }

@@ -1,12 +1,19 @@
 import AgentIdle from "../../emails/agent-idle";
 import AgentRecommendations from "../../emails/agent-recommendations";
 import AutomateAgent from "../../emails/automate-agent";
+import ConnectAi from "../../emails/connect-ai";
 import OnboardingResume from "../../emails/onboarding-resume";
 import TeamInvite from "../../emails/team-invite";
 import { type EmailPreview, APP_URL, RECOMMENDED, RECOMMENDED_NO_IMAGE } from "./shared";
 
 // Getting a workspace going: picking up the onboarding, coworkers to add, an idle coworker, the team.
 export const ONBOARDING_PREVIEWS: EmailPreview[] = [
+  {
+    id: "connect-ai",
+    group: "Trial calendar",
+    label: "Plug in your AI",
+    element: <ConnectAi agentName="Atlas" connectUrl={`${APP_URL}/?panel=ai_providers`} dayOnUs appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+  },
   {
     id: "onboarding-resume/named",
     group: "Onboarding resume",

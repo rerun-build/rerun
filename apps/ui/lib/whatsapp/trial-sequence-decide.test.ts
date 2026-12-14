@@ -28,6 +28,7 @@ function signals(overrides: Partial<TrialSignals> = {}): TrialSignals {
         done: { ai: true, tool: true, team: true },
         sent: new Set(),
         sendable: () => true,
+        emailedRecently: new Set(),
         ...overrides,
     }
 }
@@ -132,6 +133,10 @@ describe('the three actions', () => {
     it('leaves a coworker waiting on them first, and day 3 and the last day to their own messages', () => {
         expect(pick(1, { done: none, waitingOnThem: true })).toEqual({ key: 'trial_needs_your_ok', day: 1 })
         expect(pick(3, { done: none })).toEqual({ key: 'trial_anything_blocking', day: 3 })
+    })
+
+    it('leaves a subject an email asked for in the last day', () => {
+        expect(pick(1, { done: none, emailedRecently: new Set(['ai']) })).toEqual({ key: 'trial_connect_channels', day: 1 })
     })
 
     it('skips a message whose template Bird has not approved yet', () => {

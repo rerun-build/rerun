@@ -12,6 +12,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'trial_ending_3d',
     'workspace_archive_expiring',
     'workspace_paused',
+    'connect_ai',
     'team_invite',
     'automate_agent',
     'agent_idle',
@@ -79,6 +80,9 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // paused, brought back and paused again hears about each pause. Mandatory: it says the coworkers
     // stopped and how to bring them back.
     workspace_paused: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: 2 * DAY, rank: 6 },
+    // The trial's calendar (trial-calendar.ts) decides when: 3 hours into a trial without an AI, or a
+    // day after the WhatsApp message on the same subject. Once per workspace.
+    connect_ai: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
     team_invite: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 7 * DAY, rank: 7 },
     automate_agent: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 14 * DAY, rank: 8 },
     agent_idle: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },
@@ -122,6 +126,9 @@ const INLINE_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['
 
 // The order the sweeper walks.
 export const LIFECYCLE_LADDER: LifecycleSequenceKey[] = LIFECYCLE_SEQUENCE_KEYS.filter(key => !INLINE_LIFECYCLE_SEQUENCES.has(key) && !PAUSED_LIFECYCLE_SEQUENCES.has(key)).sort((a, b) => LIFECYCLE_SEQUENCES[a].rank - LIFECYCLE_SEQUENCES[b].rank)
+
+// How long into a trial the email that asks for an AI waits: the first coworker has had time to run.
+export const CONNECT_AI_AFTER_MS = 3 * HOUR
 
 // One non-urgent email a day per recipient, whatever the sequence.
 export const LIFECYCLE_DAILY_CAP_MS = DAY

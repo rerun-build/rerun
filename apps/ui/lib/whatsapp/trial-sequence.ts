@@ -19,7 +19,7 @@ import { loadWhatsAppRecipient } from './recipient'
 import { deliverWhatsApp, loadWhatsAppLanguage } from './send'
 import { teamBoardUrl } from './team'
 import { firstResultPhrase, overnightResultPhrase, pendingActionPhrase, teaserPhrase, weeklyIdeaPhrase, workActionPhrase } from './trial-phrases'
-import { openTrialSlot, pickTrialMessage, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
+import { openTrialSlot, pickTrialMessage, type TrialAction, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
 import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import {
     trialAnythingBlockingMessage,
@@ -43,6 +43,10 @@ import {
 type Client = SupabaseClient<Database>
 
 const RUN_LOG_LIMIT = 500
+const DAY_MS = 24 * 60 * 60_000
+
+// The emails of the trial's calendar, by the action they ask for.
+const EMAILED_ACTIONS: Record<string, TrialAction> = { connect_ai: 'ai' }
 const HOME_PATH = ''
 
 const BLOCKING_STATUSES = ['awaiting_question', 'awaiting_approval', 'awaiting_connector'] as const
@@ -84,11 +88,12 @@ async function waitingRequest(supabase: Client, team: TeamMember[], runs: Run[])
     return runs.find(run => (WAITING_KINDS as readonly string[]).includes(run.kind) && run.engine_session_id && blocked.has(run.engine_session_id)) ?? null
 }
 
-async function signalsOf(supabase: Client, workspace: { id: number; startedAt: Date; cancelled: boolean }, userId: string, runs: Run[], waiting: Run | null): Promise<TrialSignals> {
-    const [{ data: phone }, { data: sent }, { data: steps }] = await Promise.all([
+async function signalsOf(supabase: Client, workspace: { id: number; startedAt: Date; cancelled: boolean }, userId: string, runs: Run[], waiting: Run | null, now: Date): Promise<TrialSignals> {
+    const [{ data: phone }, { data: sent }, { data: steps }, { data: emails }] = await Promise.all([
         selectMaybeSingle(supabase, 'user_phones', ['whatsapp_replied_at'] as const, { user_id: userId }),
         selectMany(supabase, 'whatsapp_messages', ['created_at', 'template_key'] as const, { user_id: userId, created_at: { gte: workspace.startedAt.toISOString() } }, { column: 'created_at', ascending: false }),
         selectMany(supabase, 'workspace_getting_started', ['item'] as const, { workspace_id: workspace.id }),
+        selectMany(supabase, 'lifecycle_emails', ['sequence_key'] as const, { workspace_id: workspace.id, sequence_key: Object.keys(EMAILED_ACTIONS), sent_at: { gte: new Date(now.getTime() - DAY_MS).toISOString() } }),
     ])
     const done = new Set((steps ?? []).map(row => row.item))
 
@@ -105,6 +110,7 @@ async function signalsOf(supabase: Client, workspace: { id: number; startedAt: D
         done: { ai: done.has('ai_provider'), tool: done.has('work_tool'), team: done.has('invite') },
         sent: new Set((sent ?? []).map(row => row.template_key)),
         sendable: isTemplateApproved,
+        emailedRecently: new Set((emails ?? []).flatMap(row => EMAILED_ACTIONS[row.sequence_key] ?? [])),
     }
 }
 
@@ -244,7 +250,7 @@ async function sweepWorkspace(supabase: Client, workspace: TrialWorkspace, now: 
     const runs: Run[] = runLog ?? []
     const waiting = await waitingRequest(supabase, team, runs)
 
-    const signals = await signalsOf(supabase, { id: workspace.id, startedAt: slot.startedAt, cancelled: !!workspace.subscription_cancel_at }, userId, runs, waiting)
+    const signals = await signalsOf(supabase, { id: workspace.id, startedAt: slot.startedAt, cancelled: !!workspace.subscription_cancel_at }, userId, runs, waiting, now)
     const pick = pickTrialMessage(signals, slot, now)
     if ('skip' in pick) return pick.skip === 'nothing_to_say' || pick.skip === 'daily_cap' ? null : { skipped: pick.skip }
 

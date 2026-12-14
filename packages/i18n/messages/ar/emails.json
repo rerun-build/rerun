@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {قرص {workspace} ممتلئ تقريبًا} other {قرص {workspace} ممتلئ بنسبة {percent}}}",
         "runAlert": "تنبيه: {sentence}",
         "workspacePaused": "مساحة العمل الخاصة بك في {brand} متوقفة، وكل شيء محفوظ حتى {keptUntil}",
+        "connectAi": "اربط ذكاءك الاصطناعي ليبدأ {agentName} العمل",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -365,5 +366,13 @@
         "body": "لم تتم عملية الدفع لـ <strong>{workspace}</strong>، لذلك توقف زملاؤها. لن يُحذف شيء: هم وكل ما يعرفونه محفوظون حتى <strong>{keptUntil}</strong>. أضف بطاقة أخرى ليعود كل شيء بنقرة واحدة، تمامًا كما تركته.",
         "button": "استخدم بطاقة أخرى",
         "footnote": "الوقت غير مناسب؟ لن يُخصم أي مبلغ آخر أثناء التوقف."
+    },
+    "connectAi": {
+        "preview": "يعمل زملاؤك بذكائك الاصطناعي الخاص، دون رصيد ينفد",
+        "heading": "اربط ذكاءك الاصطناعي",
+        "body": "من دون ذكاء اصطناعي خاص بك، يعمل <strong>{agentName}</strong> وبقية زملائك برصيد {brand} الخاص بك، ويتوقفون عندما ينفد.",
+        "how": "اربط اشتراكك في Claude أو ChatGPT أو Grok، أو مفتاح API: يستغرق ذلك دقيقتين ولا يُحتسب أي رسوم.",
+        "button": "اربط ذكائي الاصطناعي",
+        "dayOnUs": "ربط ذكائك الاصطناعي يضيف يومًا مجانيًا إلى تجربتك."
     }
 }

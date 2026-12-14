@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}",
         "runAlert": "Warnung: {sentence}",
         "workspacePaused": "Dein {brand}-Workspace ist pausiert, alles bleibt bis zum {keptUntil} erhalten",
+        "connectAi": "Verbinde deine KI und {agentName} legt los",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
         "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
     },
@@ -365,5 +366,13 @@
         "body": "Die Zahlung für <strong>{workspace}</strong> ist fehlgeschlagen, deshalb sind die Coworker pausiert. Es wird nichts gelöscht: Sie und alles, was sie wissen, bleiben bis zum <strong>{keptUntil}</strong> erhalten. Füge eine andere Karte hinzu, und mit einem Klick ist alles wieder da, genau wie du es verlassen hast.",
         "button": "Andere Karte verwenden",
         "footnote": "Gerade ungünstig? Solange er pausiert ist, wird nichts mehr abgebucht."
+    },
+    "connectAi": {
+        "preview": "Deine Coworker laufen auf deiner eigenen KI, ohne Guthaben, das ausgeht",
+        "heading": "Verbinde deine KI",
+        "body": "Ohne eigene KI laufen <strong>{agentName}</strong> und deine anderen Coworker auf deinem {brand}-Guthaben und stoppen, sobald es aufgebraucht ist.",
+        "how": "Verbinde dein Claude-, ChatGPT- oder Grok-Abo oder einen API-Schlüssel: Das dauert 2 Minuten und kostet nichts.",
+        "button": "Meine KI verbinden",
+        "dayOnUs": "Wenn du deine KI verbindest, bekommst du einen Gratistag für deine Testphase dazu."
     }
 }

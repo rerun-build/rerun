@@ -59,6 +59,9 @@ export type TrialSignals = {
     sent: ReadonlySet<string>
     // The messages Bird can send right now: an action's message is skipped until its template is approved.
     sendable: (key: TrialMessageKey) => boolean
+    // The actions an email asked for in the last day: the same subject never goes by both channels
+    // within a day.
+    emailedRecently: ReadonlySet<TrialAction>
 }
 
 // The first days count from the start of the trial, the recap from its end: a trial the Getting
@@ -117,7 +120,7 @@ export function pickTrialMessage(signals: TrialSignals, slot: TrialSlot, now: Da
     // The first three days ask for the first action not done yet, each message once; once they are
     // done (or asked for), the day's own message speaks.
     if (slot.day <= LAST_ACTION_DAY && slot.day !== slot.lastDay) {
-        const ask = ACTION_MESSAGES.find(({ action, key }) => !signals.done[action] && !signals.sent.has(key) && signals.sendable(key))
+        const ask = ACTION_MESSAGES.find(({ action, key }) => !signals.done[action] && !signals.sent.has(key) && !signals.emailedRecently.has(action) && signals.sendable(key))
         if (ask) return { key: ask.key, day: slot.day }
     }
 

@@ -51,6 +51,9 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         habitAgents: [],
         recommendationCount: 0,
         sent: [],
+        stepsDone: new Set(),
+        whatsappReachable: false,
+        whatsappSent: new Map(),
         wantsProduct: true,
         wantsBilling: true,
         ...overrides,
@@ -444,6 +447,24 @@ describe('workspace_paused', () => {
     it('tells a workspace paused again, past the notice of its earlier pause', () => {
         const earlier = sent('workspace_paused', { sentAt: ago(40 * DAY) })
         expect(pickLifecycleEmail(declinedThenPaused({ sent: [earlier] }), NOW)?.sequenceKey).toBe('workspace_paused')
+    })
+})
+
+describe('connect_ai', () => {
+    const trial = (overrides: Partial<LifecycleSnapshot> = {}) => snapshot({ trialStartedAt: ago(4 * HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: ago(5 * HOUR), ...overrides })
+
+    it('asks a trial with no AI for one, three hours in, once its onboarding is done', () => {
+        expect(pickLifecycleEmail(trial(), NOW)?.sequenceKey).toBe('connect_ai')
+        expect(pickLifecycleEmail(trial({ trialStartedAt: ago(2 * HOUR) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(trial({ onboardingCompletedAt: null, signedUpAt: ago(2 * HOUR) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(trial({ stepsDone: new Set(['ai_provider']) }), NOW)).toBeNull()
+    })
+
+    it('leaves it to the WhatsApp message first, then follows it a day later if the AI is still missing', () => {
+        const sentAt = ago(3 * HOUR)
+        expect(pickLifecycleEmail(trial({ whatsappReachable: true, whatsappSent: new Map([['trial_connect_ai', sentAt]]) }), NOW)).toBeNull()
+        const dayLater = new Date(sentAt.getTime() + 24 * HOUR + 60_000)
+        expect(pickLifecycleEmail(trial({ whatsappReachable: true, whatsappSent: new Map([['trial_connect_ai', sentAt]]) }), dayLater)?.sequenceKey).toBe('connect_ai')
     })
 })
 

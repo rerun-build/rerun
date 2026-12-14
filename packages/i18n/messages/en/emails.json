@@ -87,7 +87,8 @@
         "organizationBillingAppsPack": "Your {organization} apps are on their way",
         "machineDisk": "{level, select, nearlyFull {The disk of {workspace} is nearly full} other {The disk of {workspace} is {percent} full}}",
         "runAlert": "Alert: {sentence}",
-        "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}"
+        "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}",
+        "connectAi": "Plug in your AI and {agentName} gets to work"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -387,5 +388,13 @@
         "body": "The payment for <strong>{workspace}</strong> did not go through, so its coworkers are paused. Nothing is deleted: they and everything they know are kept until <strong>{keptUntil}</strong>. Add another card and it all comes back in one click, exactly as you left it.",
         "button": "Use another card",
         "footnote": "Not the right time? Nothing more is charged while it is paused."
+    },
+    "connectAi": {
+        "preview": "Your coworkers run on your own AI, with no credit to run out",
+        "heading": "Plug in your AI",
+        "body": "Without an AI of your own plugged in, <strong>{agentName}</strong> and your other coworkers run on your {brand} credits, and stop when they run out.",
+        "how": "Plug in your Claude, ChatGPT or Grok subscription, or an API key: it takes 2 minutes, and nothing is charged.",
+        "button": "Plug in my AI",
+        "dayOnUs": "Plugging in your AI adds a free day to your trial."
     }
 }

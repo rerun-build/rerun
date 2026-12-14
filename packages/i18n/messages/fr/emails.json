@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {Le disque de {workspace} est presque plein} other {Le disque de {workspace} est plein à {percent}}}",
         "runAlert": "Alerte : {sentence}",
         "workspacePaused": "Votre workspace {brand} est en pause, tout est conservé jusqu'au {keptUntil}",
+        "connectAi": "Connectez votre IA et {agentName} se met au travail",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -365,5 +366,13 @@
         "body": "Le paiement de <strong>{workspace}</strong> n'a pas abouti, ses coworkers sont donc en pause. Rien n'est supprimé : eux et tout ce qu'ils savent sont conservés jusqu'au <strong>{keptUntil}</strong>. Ajoutez une autre carte et tout revient en un clic, exactement comme vous l'aviez laissé.",
         "button": "Utiliser une autre carte",
         "footnote": "Ce n'est pas le bon moment ? Rien n'est facturé tant qu'il est en pause."
+    },
+    "connectAi": {
+        "preview": "Vos coworkers tournent sur votre propre IA, sans crédit qui s'épuise",
+        "heading": "Connectez votre IA",
+        "body": "Sans IA à vous connectée, <strong>{agentName}</strong> et vos autres coworkers utilisent vos crédits {brand} et s'arrêtent quand ils sont épuisés.",
+        "how": "Connectez votre abonnement Claude, ChatGPT ou Grok, ou une clé API : cela prend 2 minutes, et rien n'est facturé.",
+        "button": "Connecter mon IA",
+        "dayOnUs": "Connecter votre IA ajoute un jour gratuit à votre essai."
     }
 }

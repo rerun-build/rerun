@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {{workspace}のディスクがほぼいっぱいです} other {{workspace}のディスク使用率が{percent}に達しました}}",
         "runAlert": "アラート：{sentence}",
         "workspacePaused": "{brand}のワークスペースを一時停止しました。すべて{keptUntil}まで保存されます",
+        "connectAi": "AIを接続すると、{agentName}が仕事を始めます",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -365,5 +366,13 @@
         "body": "<strong>{workspace}</strong>のお支払いが完了しなかったため、コワーカーを一時停止しました。削除されるものはありません。コワーカーとその知識は<strong>{keptUntil}</strong>まで保存されます。別のカードを追加すると、ワンクリックで元のとおりに戻ります。",
         "button": "別のカードを使う",
         "footnote": "今は難しいですか？一時停止中は、これ以上請求されません。"
+    },
+    "connectAi": {
+        "preview": "コワーカーはあなたのAIで動くので、クレジットが尽きる心配はありません",
+        "heading": "AIを接続",
+        "body": "自分のAIを接続していないと、<strong>{agentName}</strong>とほかのコワーカーは{brand}のクレジットで動き、なくなると止まります。",
+        "how": "Claude、ChatGPT、Grokのサブスクリプション、またはAPIキーを接続してください。2分で完了し、料金はかかりません。",
+        "button": "AIを接続する",
+        "dayOnUs": "AIを接続すると、無料トライアルが1日延びます。"
     }
 }

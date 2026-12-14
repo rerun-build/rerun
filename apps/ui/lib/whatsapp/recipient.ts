@@ -10,7 +10,7 @@ type UserPhoneUpdate = Database['public']['Tables']['user_phones']['Update']
 export type WhatsAppRefusal = 'no_phone' | 'unverified' | 'no_consent' | 'opted_out' | 'unreachable' | 'unsupported_country' | 'marketing_paused'
 export type WhatsAppRecipient = { ok: true; phone: string } | { ok: false; reason: WhatsAppRefusal }
 
-const RECIPIENT_COLUMNS = ['phone', 'verified_at', 'contact_consent_at', 'whatsapp_opted_out_at', 'whatsapp_unreachable_at'] as const
+export const RECIPIENT_COLUMNS = ['phone', 'verified_at', 'contact_consent_at', 'whatsapp_opted_out_at', 'whatsapp_unreachable_at'] as const
 
 // Both flags describe a number, and the row keeps them when its owner verifies another one. A flag
 // older than the verification was earned by the previous number.
@@ -23,7 +23,13 @@ function standsFor(flaggedAt: string | null, verifiedAt: string): boolean {
 // whose country WhatsApp can reach at all for this kind of message.
 export async function loadWhatsAppRecipient(supabase: SupabaseClient<Database>, userId: string, category: WhatsAppCategory): Promise<WhatsAppRecipient> {
     const { data } = await selectMaybeSingle(supabase, 'user_phones', RECIPIENT_COLUMNS, { user_id: userId })
+    return whatsappRecipientOf(data, category)
+}
 
+export type WhatsAppRecipientRow = { phone: string | null; verified_at: string | null; contact_consent_at: string | null; whatsapp_opted_out_at: string | null; whatsapp_unreachable_at: string | null }
+
+// The same rules on a row already read: the email sweep reads every candidate's at once.
+export function whatsappRecipientOf(data: WhatsAppRecipientRow | null, category: WhatsAppCategory): WhatsAppRecipient {
     if (!data?.phone) return { ok: false, reason: 'no_phone' }
     if (!data.verified_at) return { ok: false, reason: 'unverified' }
     if (!data.contact_consent_at) return { ok: false, reason: 'no_consent' }

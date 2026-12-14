@@ -64,6 +64,7 @@
         "machineDisk": "{level, select, nearlyFull {Ổ đĩa của {workspace} sắp đầy} other {Ổ đĩa của {workspace} đã đầy {percent}}}",
         "runAlert": "Cảnh báo: {sentence}",
         "workspacePaused": "Workspace {brand} của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
+        "connectAi": "Kết nối AI của bạn để {agentName} bắt tay vào việc",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -365,5 +366,13 @@
         "body": "Khoản thanh toán cho <strong>{workspace}</strong> chưa thành công nên các coworker của workspace đã tạm dừng. Không có gì bị xóa: các coworker và mọi thứ họ biết được giữ lại đến <strong>{keptUntil}</strong>. Thêm một thẻ khác và mọi thứ trở lại chỉ với một cú nhấp, y như bạn đã để lại.",
         "button": "Dùng thẻ khác",
         "footnote": "Chưa phải lúc? Sẽ không bị tính thêm phí khi đang tạm dừng."
+    },
+    "connectAi": {
+        "preview": "Các coworker chạy trên AI của chính bạn, không lo hết credit",
+        "heading": "Kết nối AI của bạn",
+        "body": "Nếu chưa kết nối AI riêng, <strong>{agentName}</strong> và các coworker khác sẽ dùng credit {brand} của bạn và dừng khi hết.",
+        "how": "Kết nối gói Claude, ChatGPT hoặc Grok của bạn, hoặc một API key: chỉ mất 2 phút và không bị tính phí.",
+        "button": "Kết nối AI của tôi",
+        "dayOnUs": "Kết nối AI của bạn sẽ được tặng thêm một ngày dùng thử miễn phí."
     }
 }
