@@ -9,7 +9,7 @@ import { agentProcessEnv } from '../agents/process-env.js'
 import { agentMcpServers, recordMissingScopes } from '../vault/runtime.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
-import { callMcpTool, clearRefusedCall, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
+import { callMcpTool, clearRefusedCall, listAllTools, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
 
 // A CLI provider starts a new process for every message, and that process used to connect to every
 // MCP server of the agent before calling the model: up to several seconds per message. The engine
@@ -92,11 +92,11 @@ function arm(key: string, entry: Entry): void {
     entry.timer.unref()
 }
 
-function entryFor(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): { key: string; entry: Entry } {
+function entryFor(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): { key: string; entry: Entry; reused: boolean } {
     const key = keyOf(agentId, server.name)
     const fingerprint = fingerprintOf(server, spawn)
     const current = entries.get(key)
-    if (current?.fingerprint === fingerprint) return { key, entry: current }
+    if (current?.fingerprint === fingerprint) return { key, entry: current, reused: true }
     if (current) drop(key, current)
     const onInsufficientScope = (scopes: string[]) => {
         const recorded = recordMissingScopes(vaultOwnerId, server.name, scopes)
@@ -115,15 +115,15 @@ function entryFor(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwne
         },
         () => drop(key, entry)
     )
-    return { key, entry }
+    return { key, entry, reused: false }
 }
 
-type Live = { key: string; entry: Entry; session: Session }
+type Live = { key: string; entry: Entry; session: Session; reused: boolean }
 
 // The connection the agent already has to this server, or a new one. A server that cannot be reached
 // answers null and is tried again on the next call, never kept as failed.
 async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): Promise<Live | null> {
-    const { key, entry } = entryFor(agentId, server, spawn, vaultOwnerId)
+    const { key, entry, reused } = entryFor(agentId, server, spawn, vaultOwnerId)
     let timer: NodeJS.Timeout | undefined
     const deadline = new Promise<never>((_, reject) => {
         timer = setTimeout(() => reject(new Error(`no answer within ${MCP_CONNECT_TIMEOUT_MS / 1000}s`)), MCP_CONNECT_TIMEOUT_MS)
@@ -131,7 +131,7 @@ async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaul
     try {
         const session = await Promise.race([entry.opening, deadline])
         arm(key, entry)
-        return { key, entry, session }
+        return { key, entry, session, reused }
     } catch (e) {
         drop(key, entry)
         logger.warn({ server: server.name, transport: resolveTransport(server), err: (e as Error).message }, 'mcp connect failed')
@@ -141,18 +141,36 @@ async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaul
     }
 }
 
+// A connection kept from an earlier run lists its tools again: a server may have added some since,
+// which `mcp_status` would show while the run could not call them (RER-1129). One that no longer
+// answers the list (a server restarted on its deploy forgets its sessions) is no use to the run.
+async function relistTools(server: McpServer, session: Session): Promise<boolean> {
+    try {
+        session.tools = await listAllTools(session.client, { timeout: MCP_CONNECT_TIMEOUT_MS })
+        return true
+    } catch (e) {
+        logger.warn({ server: server.name, err: (e as Error).message }, 'mcp: tools not listed again, dialing the server afresh')
+        return false
+    }
+}
+
 // A run holds the handle for as long as it lasts, which can outlive the connection it was given:
 // closed as idle between two of its calls, or dropped by the server. A call made on a connection
 // the pool no longer holds dials the server again rather than failing on the closed client.
 export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId = agentId): Promise<PooledMcp | null> {
-    const first = await connect(agentId, server, spawn, vaultOwnerId)
+    let first = await connect(agentId, server, spawn, vaultOwnerId)
+    if (first?.reused && !(await relistTools(server, first.session))) {
+        void drop(first.key, first.entry)
+        first = await connect(agentId, server, spawn, vaultOwnerId)
+    }
     if (!first) return null
+    const held = first
     return {
         agentId,
         name: server.name,
-        tools: first.session.tools,
+        tools: held.session.tools,
         call: async (name, args, options) => {
-            const live = entries.get(first.key) === first.entry ? first : await connect(agentId, server, spawn, vaultOwnerId)
+            const live = entries.get(held.key) === held.entry ? held : await connect(agentId, server, spawn, vaultOwnerId)
             if (!live) throw new Error(`server "${server.name}" unreachable`)
             live.entry.inFlight++
             const slot: CallSlot = {}

@@ -99,12 +99,12 @@ function buildTransport(server: McpServer, spawn: McpSpawn, hooks?: McpDialHooks
 
 // A server may split its tools over several pages: ElevenLabs serves 245 in five, and its first page
 // holds nothing but the voice-agent tools.
-async function listAllTools(client: Client): Promise<McpTool[]> {
+export async function listAllTools(client: Client, options?: RequestOptions): Promise<McpTool[]> {
     const tools: McpTool[] = []
     const seenCursors = new Set<string>()
     let cursor: string | undefined
     do {
-        const page = await client.listTools(cursor ? { cursor } : undefined)
+        const page = await client.listTools(cursor ? { cursor } : undefined, options)
         tools.push(...page.tools)
         cursor = page.nextCursor && !seenCursors.has(page.nextCursor) ? page.nextCursor : undefined
         if (cursor) seenCursors.add(cursor)

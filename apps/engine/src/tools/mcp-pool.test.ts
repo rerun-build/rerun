@@ -16,6 +16,9 @@ const mcp = vi.hoisted(() => ({
     clients: [] as Array<{ target: string; onclose?: () => void }>,
     callGate: null as Promise<void> | null,
     callError: null as Error | null,
+    toolNames: ['search'],
+    listed: 0,
+    listErrors: [] as Error[],
 }))
 
 vi.mock('@modelcontextprotocol/sdk/client/stdio.js', () => ({
@@ -44,7 +47,10 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
             if (mcp.failing.has(this.target)) throw new Error('ECONNREFUSED')
         }
         async listTools() {
-            return { tools: [{ name: 'search', inputSchema: { type: 'object' } }] }
+            mcp.listed++
+            const listError = mcp.listErrors.shift()
+            if (listError) throw listError
+            return { tools: mcp.toolNames.map(name => ({ name, inputSchema: { type: 'object' } })) }
         }
         async request({ params }: { params: { name: string } }, _schema: unknown, options: unknown) {
             mcp.calls.push({ target: this.target, name: params.name, options })
@@ -79,6 +85,9 @@ beforeEach(async () => {
     mcp.hanging.clear()
     mcp.callGate = null
     mcp.callError = null
+    mcp.toolNames = ['search']
+    mcp.listed = 0
+    mcp.listErrors.length = 0
 })
 
 afterEach(() => {
@@ -106,6 +115,42 @@ describe('acquireMcp', () => {
 
         expect(mcp.connects).toHaveLength(1)
         expect(mcp.closed).toEqual([])
+    })
+
+    it('hands the next run the tools a server added while its connection stayed open (RER-1129)', async () => {
+        const first = await acquireMcp('a1', server('gh'), spawn)
+        mcp.toolNames = ['search', 'ai_visibility']
+        const next = await acquireMcp('a1', server('gh'), spawn)
+
+        expect(mcp.connects).toHaveLength(1)
+        expect(first?.tools.map(t => t.name)).toEqual(['search'])
+        expect(next?.tools.map(t => t.name)).toEqual(['search', 'ai_visibility'])
+    })
+
+    it('lists the tools of a new connection once', async () => {
+        await acquireMcp('a1', server('gh'), spawn)
+        expect(mcp.listed).toBe(1)
+    })
+
+    it('dials the server afresh when the kept connection no longer lists its tools', async () => {
+        await acquireMcp('a1', server('gh'), spawn)
+        mcp.listErrors.push(new Error('Session not found'))
+        mcp.toolNames = ['search', 'ai_visibility']
+        const next = await acquireMcp('a1', server('gh'), spawn)
+        await settle()
+
+        expect(mcp.connects).toHaveLength(2)
+        expect(mcp.closed).toEqual(['https://gh.example/mcp'])
+        expect(next?.tools.map(t => t.name)).toEqual(['search', 'ai_visibility'])
+        expect(pooledMcpCount()).toBe(1)
+    })
+
+    it('leaves the server out of the run when the fresh dial cannot list its tools either', async () => {
+        await acquireMcp('a1', server('gh'), spawn)
+        mcp.listErrors.push(new Error('Session not found'), new Error('HTTP 502'))
+
+        expect(await acquireMcp('a1', server('gh'), spawn)).toBeNull()
+        expect(mcp.connects).toHaveLength(2)
     })
 
     it('dials again, and closes the old connection, when the server is dialed differently', async () => {
