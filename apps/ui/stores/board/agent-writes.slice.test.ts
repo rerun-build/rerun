@@ -70,7 +70,7 @@ describe('the board writes for a member who only uses the Box', () => {
     })
 
     it('places a new coworker only in a Box they manage', async () => {
-        actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+        actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
         useBoardStore.getState().beginAgentPlacement({ name: 'Scout', serviceSlugs: [] })
         useBoardStore.getState().confirmPlacement({ col: 3, row: 3 }, MEMBER)
         expect(useBoardStore.getState().placement?.placed).toEqual([])

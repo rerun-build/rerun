@@ -78,6 +78,7 @@ export function useStartPendingTemplate() {
             // Agents actually placed: the only moment the parked entry is cleaned.
             useOnboardingStore.getState().clearPendingTemplate()
             reportInstall(result, parked.title)
+            for (const agent of result.agents) useBoardStore.getState()._onAgentInsert(agent)
             if (result.agentIds[0]) selectAgentWhenReady(result.agentIds[0])
             return true
         } catch (e) {

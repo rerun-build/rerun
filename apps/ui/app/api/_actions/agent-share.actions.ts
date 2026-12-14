@@ -8,6 +8,8 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { assertCanManageShare, shareManageableAgentIds } from '@/lib/agents/share-access'
 import { createAgentShare, planAgentShare, type AgentSharePlan } from '@/lib/agents/share-create'
 import { installAgentShare, type AgentShareInstallOutcome } from '@/lib/agents/share-install'
+import { readBoardAgents } from '@/app/api/_services/agent.service'
+import type { IsoAgent } from '@/lib/board/types'
 import { listWorkspaceShares, readAgentShare, revokeAgentShare, type WorkspaceShare } from '@/lib/agents/share-read'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -86,7 +88,7 @@ const installInputSchema = z.object({
     position: z.object({ col: z.number().int(), row: z.number().int() }).optional(),
 })
 
-export type InstallSharedAgentResult = ({ ok: true } & AgentShareInstallOutcome) | ActionFailure
+export type InstallSharedAgentResult = ({ ok: true; agents: IsoAgent[] } & AgentShareInstallOutcome) | ActionFailure
 
 // The target space comes from the client but its workspace never does: assertSpaceAccess resolves
 // it from the session, so an id from somewhere else resolves to "Box not found".
@@ -108,7 +110,8 @@ export async function installSharedAgentAction(input: unknown): Promise<InstallS
             if (status !== 'active' && status !== 'trialing') throw new AppError(isManagedWorkspace(workspace) ? 'managedWorkspacePaused' : 'noActivePlan')
         }
 
-        return { ok: true, ...(await installAgentShare(supabase, token, { workspaceId: workspace_id, spaceId, actor, position })) }
+        const outcome = await installAgentShare(supabase, token, { workspaceId: workspace_id, spaceId, actor, position })
+        return { ok: true, ...outcome, agents: await readBoardAgents([outcome.agentId]) }
     } catch (err) {
         return failureOf(err, 'addSharedCoworkerFailed')
     }

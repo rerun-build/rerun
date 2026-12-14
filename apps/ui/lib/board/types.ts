@@ -88,6 +88,9 @@ export type IsoAgent = {
     kind?: AgentKind
 }
 
+// What the board reads of a coworker to draw its tile.
+export const BOARD_AGENT_COLUMNS = ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'created_at', 'disabled_at', 'disabled_reason', 'sidebar_order', 'look'] as const
+
 // A tile of the board: a coworker, always in a Box.
 type AgentRowFields = Pick<AgentRow, 'id' | 'name' | 'handle' | 'description' | 'template_id' | 'status' | 'col' | 'row' | 'workspace_id' | 'disabled_at' | 'disabled_reason'> & { space_id: string } & Partial<Pick<AgentRow, 'created_at' | 'sidebar_order' | 'look'>>
 

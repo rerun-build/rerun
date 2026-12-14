@@ -147,14 +147,14 @@ describe('installSharedAgentAction', () => {
         mocks.getAdminEmail.mockResolvedValue('admin@rerun.build')
         const db = database({ subscriptionStatus: null })
 
-        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID })).resolves.toEqual({ ok: true, agentId: 'new-agent' })
+        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID })).resolves.toMatchObject({ ok: true, agentId: 'new-agent' })
         expect(db.chainsOn('workspaces')).toHaveLength(0)
     })
 
     it('installs on a trialing workspace, into the Box it was asked for', async () => {
         database({ subscriptionStatus: 'trialing' })
 
-        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID, position: { col: 1, row: 2 } })).resolves.toEqual({ ok: true, agentId: 'new-agent' })
+        await expect(installSharedAgentAction({ token: 'tok', spaceId: SPACE_ID, position: { col: 1, row: 2 } })).resolves.toMatchObject({ ok: true, agentId: 'new-agent' })
         expect(mocks.installAgentShare).toHaveBeenCalledWith(expect.anything(), 'tok', { workspaceId: WORKSPACE_ID, spaceId: SPACE_ID, actor: expect.objectContaining({ userId: 'user-1', workspaceId: WORKSPACE_ID }), position: { col: 1, row: 2 } })
     })
 })

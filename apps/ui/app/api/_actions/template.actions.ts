@@ -12,7 +12,8 @@ import { installTemplate, type TemplateInstallOutcome } from '@/lib/templates/in
 import { assertTemplateInstallable } from '@/lib/templates/install-guard'
 import { isInLibraryScope, libraryRowsInScope, sessionLibraryScope } from '@/lib/templates/library-scope'
 import { ORGANIZATION_REACH_COLUMNS } from '@/lib/templates/organization-reach'
-import type { GridPosition } from '@/lib/board/types'
+import type { GridPosition, IsoAgent } from '@/lib/board/types'
+import { readBoardAgents } from '@/app/api/_services/agent.service'
 import { failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 import { createClient } from '@/supabase/server'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -77,7 +78,10 @@ const installInputSchema = z.object({
     again: z.boolean().optional(),
 })
 
-export type InstallTemplateResult = ({ ok: true } & TemplateInstallOutcome) | ActionFailure
+// `agents`: the coworkers this call created, as the board draws them, so the board shows them without
+// waiting for their Realtime insert. None for a template already installed: those may sit in a Box the
+// caller does not see, and the ones it does see are already on its board.
+export type InstallTemplateResult = ({ ok: true; agents: IsoAgent[] } & TemplateInstallOutcome) | ActionFailure
 
 // The target space comes from the client but its workspace never does: assertSpaceAccess resolves
 // it from the session, so an id from somewhere else resolves to "Box not found". That check, at
@@ -95,7 +99,7 @@ export async function installTemplateAction(input: { slug: string; spaceId: stri
         await assertTemplateInstallable(supabase, slug, { workspaceId: workspace_id, userId: user?.id ?? null, isPlatformAdmin: adminEmail !== null, organizationStaff: actor.kind === 'user' && !!actor.organizationStaff })
 
         const outcome = await installTemplate(supabase, slug, { workspaceId: workspace_id, spaceId, actor, positions, again })
-        return { ok: true, ...outcome }
+        return { ok: true, ...outcome, agents: outcome.alreadyInstalled ? [] : await readBoardAgents(outcome.agentIds) }
     } catch (err) {
         return failureOf(err, 'importTemplateFailed')
     }

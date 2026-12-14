@@ -3,7 +3,7 @@ import { sitsInABox } from '@/lib/agents/in-box'
 import type { SpaceGrant } from '@/lib/board/box-access'
 import { fetchLiveSessions, sweepZombieSessions } from '@/lib/board/live-sessions'
 import type { AgentSchedule } from '@/lib/board/next-runs'
-import { SWITCHED_OFF_BY_HAND, agentFromRow, computeAgentStatus, type AgentLink, type IsoAgent, type SessionEntry, type SpacePublic } from '@/lib/board/types'
+import { BOARD_AGENT_COLUMNS, SWITCHED_OFF_BY_HAND, agentFromRow, computeAgentStatus, type AgentLink, type IsoAgent, type SessionEntry, type SpacePublic } from '@/lib/board/types'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { lookSaveIsPending } from './agent-writes.slice'
 import { boardDb, type BoardSlice } from './shared'
@@ -69,7 +69,7 @@ export const boardDataInitialState = {
 
 function readBoard(workspaceId: number) {
     return Promise.all([
-        selectMany(boardDb, 'agents', ['id', 'name', 'handle', 'description', 'template_id', 'status', 'col', 'row', 'workspace_id', 'space_id', 'created_at', 'disabled_at', 'disabled_reason', 'sidebar_order', 'look'] as const, { workspace_id: workspaceId, kind: 'coworker' }),
+        selectMany(boardDb, 'agents', BOARD_AGENT_COLUMNS, { workspace_id: workspaceId, kind: 'coworker' }),
         selectMany(boardDb, 'spaces', ['id', 'workspace_id', 'name', 'col_start', 'row_start', 'col_end', 'row_end', 'created_at', 'visibility', 'sidebar_order'] as const, { workspace_id: workspaceId }),
         selectMany(boardDb, 'space_members', ['space_id', 'user_id', 'access'] as const, { workspace_id: workspaceId }),
     ])

@@ -9,7 +9,8 @@ import { activateAgent, deactivateAgent } from '@/app/api/_services/agent-activa
 import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { resolveAgentTarget, resolveRunTarget, sessionRowOf } from '@/app/api/_services/chat.service'
 import { NoEngineError } from '@/app/api/_services/workspace-engine.service'
-import { deleteAgent, duplicateAgent, moveAgentToBox, renameAgent, setAgentLook } from '@/app/api/_services/agent.service'
+import { deleteAgent, duplicateAgent, moveAgentToBox, readBoardAgents, renameAgent, setAgentLook } from '@/app/api/_services/agent.service'
+import type { IsoAgent } from '@/lib/board/types'
 import { emitCoworkerChange } from '@/lib/webhooks/hub-events'
 import {
     clearMemories as engineClearMemories,
@@ -68,7 +69,7 @@ const duplicateInputSchema = z.object({
     position: z.object({ col: z.number().int(), row: z.number().int() }).optional(),
 })
 
-export type DuplicateAgentResult = { ok: true; agentId: string; agentName: string; inactive: boolean; schedules: string[]; triggers: string[] } | ActionFailure
+export type DuplicateAgentResult = { ok: true; agentId: string; agents: IsoAgent[]; agentName: string; inactive: boolean; schedules: string[]; triggers: string[] } | ActionFailure
 
 // Both ends are checked against the session rather than trusted, by duplicateAgent itself: the
 // source has to be reachable, and the Box the copy lands in managed. Any Box of the workspace is a
@@ -79,7 +80,7 @@ export async function duplicateAgentAction(input: unknown): Promise<DuplicateAge
         const { agentId, spaceId, position } = duplicateInputSchema.parse(input)
         const actor = await requireLightSessionActor()
         const { agent, schedules, triggers } = await duplicateAgent({ actor, agentRowId: agentId, workspaceId: actor.workspaceId, spaceId, position })
-        return { ok: true, agentId: agent.id, agentName: agent.name, inactive: Boolean(agent.disabled_at), schedules, triggers }
+        return { ok: true, agentId: agent.id, agents: await readBoardAgents([agent.id]), agentName: agent.name, inactive: Boolean(agent.disabled_at), schedules, triggers }
     } catch (err) {
         return failureOf(err, 'duplicateCoworkerFailed')
     }

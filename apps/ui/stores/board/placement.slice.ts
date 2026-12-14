@@ -8,7 +8,7 @@ import type { Database } from '@/app/api/database.types'
 import type { KickoffResult } from '@/app/api/_services/kickoff.service'
 import type { BoxViewer } from '@/lib/board/box-access'
 import { AGENT_SPAN } from '@/lib/board/iso'
-import type { GridPosition, SpacePublic } from '@/lib/board/types'
+import type { GridPosition, IsoAgent, SpacePublic } from '@/lib/board/types'
 import { fireRerunConfetti } from '@/lib/confetti'
 import { duplicateAgentName } from '@/lib/copy-name'
 import { refusalText, translated } from '@/lib/i18n/toast-text'
@@ -134,7 +134,13 @@ function deliverKickoff(pending: PendingKickoff): Promise<KickoffResult> {
     return delivery
 }
 
-type Creator = Pick<BoardState, 'finalizeAgentCreation' | 'selectAgentWhenReady'>
+type Creator = Pick<BoardState, 'finalizeAgentCreation' | 'selectAgentWhenReady' | '_onAgentInsert'>
+
+// What the action created lands on the board from its answer. Its Realtime insert can be lost (RER-1091):
+// when it does arrive, the coworker is already there and nothing happens twice.
+function landCreated(store: Creator, agents: IsoAgent[]) {
+    for (const agent of agents) store._onAgentInsert(agent)
+}
 
 // Creates what a placement or a Box picked in the list holds, in `space`. `positions` are the cells
 // dropped on the grid; without them the server finds free ones, growing a full Box by a strip. Only a
@@ -152,6 +158,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
             // The plan caps active coworkers, not created ones: this one is complete but will not run
             // until a slot frees up.
             if (!res.active) toast.warning(translated('builder.boardToasts.createdInactive', { name: draft.name }), { description: translated('builder.boardToasts.createdInactiveHint') })
+            landCreated(store, res.agents)
             store.finalizeAgentCreation(res.agentId, draft.description, draft.kickoff, draft.name)
             return
         }
@@ -164,6 +171,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
             }
             track('agent_share_installed', { inactive: res.inactive })
             reportShareInstall(res)
+            landCreated(store, res.agents)
             store.selectAgentWhenReady(res.agentId)
             return
         }
@@ -176,6 +184,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
             }
             track('agent_duplicated', { schedules: res.schedules.length, triggers: res.triggers.length })
             reportDuplicate(res)
+            landCreated(store, res.agents)
             store.selectAgentWhenReady(res.agentId)
             return
         }
@@ -187,6 +196,7 @@ async function createFromSource(store: Creator, source: PlacementSource, space: 
         }
         track('template_import_completed', { slug: source.slug, imported: res.imported, failed: res.failed.length })
         reportInstall(res, source.title)
+        landCreated(store, res.agents)
         if (res.agentIds[0]) store.selectAgentWhenReady(res.agentIds[0])
     } catch (err) {
         // A coworker made from scratch is one call: the add failed, and that is what is said. An

@@ -79,7 +79,7 @@ describe('confirmPlacement', () => {
     })
 
     it('installs the template in the space under the last tile, then clears the queue', async () => {
-        actions.installTemplateAction.mockResolvedValue({ ok: true, imported: 2, failed: [], agentIds: [] })
+        actions.installTemplateAction.mockResolvedValue({ ok: true, agents: [], imported: 2, failed: [], agentIds: [] })
         useBoardStore.setState({ spaces: [space('s1', 0, 9), space('s2', 10, 19)] })
         beginTemplate(['Scout', 'Writer'])
         useBoardStore.getState().confirmPlacement({ col: 0, row: 0 }, ADMIN)
@@ -90,7 +90,7 @@ describe('confirmPlacement', () => {
     })
 
     it('creates a described agent with its apps in the space under the tile', async () => {
-        actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+        actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
         useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
         useBoardStore.getState().beginAgentPlacement({ name: 'Reply Sorter', serviceSlugs: ['lemlist', 'slack'], kickoff: 'Sort every Lemlist reply' })
         useBoardStore.getState().confirmPlacement({ col: 2, row: 1 }, ADMIN)
@@ -100,7 +100,7 @@ describe('confirmPlacement', () => {
     })
 
     it('creates a described agent on the model picked beside Create', async () => {
-        actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+        actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
         useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
         const model = { connectionId: 'claude', model: 'claude-opus-5-5', effort: 'high' } as const
         useBoardStore.getState().beginAgentPlacement({ name: 'Call Booker', serviceSlugs: [], kickoff: 'Book a call', model })
@@ -134,6 +134,59 @@ describe('confirmPlacement', () => {
         beginTemplate(['Scout'])
         useBoardStore.getState().confirmPlacement({ col: 0, row: 0 }, ADMIN)
         await vi.waitFor(() => expect(useBoardStore.getState().placement).toBeNull())
+    })
+})
+
+// The harness has no Realtime: the insert that used to bring a created coworker in never comes, as for a
+// tab whose channel joined while its session was refreshing (RER-1091).
+describe('landing what a placement created', () => {
+    const created = agent('payroll', 's1', 3, 0)
+    const sources = [
+        {
+            kind: 'template',
+            begin: () => beginTemplate(['Payroll Specialist']),
+            answer: () => actions.installTemplateAction.mockResolvedValue({ ok: true, agents: [created], imported: 1, inactive: 0, failed: [], warnings: [], agentIds: ['payroll'], alreadyInstalled: false }),
+        },
+        {
+            kind: 'scratch coworker',
+            begin: () => useBoardStore.getState().beginAgentPlacement({ name: 'Payroll Specialist', serviceSlugs: [] }),
+            answer: () => {
+                actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [created], agentId: 'payroll', active: true, checklist: [] })
+                actions.startKickoffAction.mockResolvedValue({ ok: true, sessionId: 'session', runId: 'run' })
+            },
+        },
+        {
+            kind: 'share',
+            begin: () => useBoardStore.getState().beginAgentSharePlacement({ token: 'tok', agentName: 'Payroll Specialist' }),
+            answer: () => actions.installSharedAgentAction.mockResolvedValue({ ok: true, agents: [created], agentId: 'payroll', agentName: 'Payroll Specialist', inactive: false, warnings: [] }),
+        },
+        {
+            kind: 'copy',
+            begin: () => useBoardStore.getState().beginAgentDuplicatePlacement({ agentId: 'scout', agentName: 'Scout' }),
+            answer: () => actions.duplicateAgentAction.mockResolvedValue({ ok: true, agents: [created], agentId: 'payroll', agentName: 'Scout (copy)', inactive: false, schedules: [], triggers: [] }),
+        },
+    ]
+
+    it.each(sources)('draws the $kind where it was dropped and opens it, without its Realtime insert', async ({ begin, answer }) => {
+        answer()
+        useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
+        begin()
+        useBoardStore.getState().confirmPlacement({ col: 3, row: 0 }, ADMIN)
+        await vi.waitFor(() => expect(useBoardStore.getState().placement).toBeNull())
+        const state = useBoardStore.getState()
+        expect(state.agents).toEqual([created])
+        expect(state.justPlacedAgentId).toBe('payroll')
+        expect(state.selectedAgentId).toBe('payroll')
+    })
+
+    it('keeps a single coworker when its Realtime insert arrives after all', async () => {
+        sources[0].answer()
+        useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
+        beginTemplate(['Payroll Specialist'])
+        useBoardStore.getState().confirmPlacement({ col: 3, row: 0 }, ADMIN)
+        await vi.waitFor(() => expect(useBoardStore.getState().placement).toBeNull())
+        useBoardStore.getState()._onAgentInsert(created)
+        expect(useBoardStore.getState().agents).toEqual([created])
     })
 })
 
@@ -171,7 +224,7 @@ describe('requestCreation', () => {
         beforeEach(() => useBoardStore.getState().setCreationFrame('list'))
 
         it('creates straight into the only Box, the server choosing the spot, and opens the coworker', async () => {
-            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
             useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
             useBoardStore.getState().requestCreation(scratch, ADMIN)
             await vi.waitFor(() => expect(useBoardStore.getState().selectedAgentId).toBe('a1'))
@@ -180,7 +233,7 @@ describe('requestCreation', () => {
         })
 
         it('asks which Box when there are several, and creates in the one picked', async () => {
-            actions.installTemplateAction.mockResolvedValue({ ok: true, imported: 2, failed: [], agentIds: [] })
+            actions.installTemplateAction.mockResolvedValue({ ok: true, agents: [], imported: 2, failed: [], agentIds: [] })
             useBoardStore.setState({ spaces: [space('s1', 0, 9), space('s2', 10, 19)] })
             const template = { kind: 'template' as const, slug: 'crm-kit', title: 'CRM kit', agentNames: ['Scout', 'Writer'] }
             useBoardStore.getState().requestCreation(template, ADMIN)
@@ -201,8 +254,8 @@ describe('requestCreation', () => {
         })
 
         it('sends a coworker asked from a Box to it, and a copy to its original\'s Box', async () => {
-            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
-            actions.duplicateAgentAction.mockResolvedValue({ ok: true, agentId: 'a2', agentName: 'Scout (copy)', inactive: false, schedules: [], triggers: [] })
+            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
+            actions.duplicateAgentAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a2', agentName: 'Scout (copy)', inactive: false, schedules: [], triggers: [] })
             useBoardStore.setState({ spaces: [space('s1', 0, 9), space('s2', 10, 19)] })
             useBoardStore.getState().requestCreation({ ...scratch, spaceId: 's2' }, ADMIN)
             useBoardStore.getState().requestCreation({ kind: 'duplicate', agentId: 'scout', agentName: 'Scout', spaceId: 's1' }, ADMIN)
@@ -212,7 +265,7 @@ describe('requestCreation', () => {
         })
 
         it('counts only the Boxes a member manages, and refuses when there is none', async () => {
-            actions.installSharedAgentAction.mockResolvedValue({ ok: true, agentId: 'a3', inactive: false })
+            actions.installSharedAgentAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a3', inactive: false })
             useBoardStore.setState({ spaces: [space('used', 0, 7), space('managed', 9, 16)], spaceGrants: [{ space_id: 'managed', user_id: 'member', access: 'manage' }] })
             useBoardStore.getState().requestCreation({ kind: 'share', token: 'tok', agentName: 'Scout' }, MEMBER)
             await vi.waitFor(() => expect(actions.installSharedAgentAction).toHaveBeenCalledWith({ token: 'tok', spaceId: 'managed', position: undefined }))
@@ -243,7 +296,7 @@ describe('requestCreation', () => {
         it('has the server make the first Box, then creates in it, never touching the grid', async () => {
             const { claimSpaceAction } = await import('@/app/api/_actions/space.actions')
             vi.mocked(claimSpaceAction).mockResolvedValue({ ok: true, spaceId: 'first', colStart: 0, rowStart: 0 })
-            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
             useBoardStore.setState({ spaces: [] })
             useBoardStore.getState().requestCreation(scratch, ADMIN)
             expect(useBoardStore.getState().placement).toBeNull()
@@ -255,8 +308,8 @@ describe('requestCreation', () => {
         it('claims one Box for two creations asked together', async () => {
             const { claimSpaceAction } = await import('@/app/api/_actions/space.actions')
             vi.mocked(claimSpaceAction).mockResolvedValue({ ok: true, spaceId: 'first', colStart: 0, rowStart: 0 })
-            actions.installTemplateAction.mockResolvedValue({ ok: true, imported: 1, failed: [], agentIds: [] })
-            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+            actions.installTemplateAction.mockResolvedValue({ ok: true, agents: [], imported: 1, failed: [], agentIds: [] })
+            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
             useBoardStore.setState({ spaces: [] })
             useBoardStore.getState().requestCreation(scratch, ADMIN)
             useBoardStore.getState().requestCreation({ kind: 'template', slug: 'crm-kit', title: 'CRM kit', agentNames: ['Scout'] }, ADMIN)
@@ -276,7 +329,7 @@ describe('requestCreation', () => {
 
         it('uses the Boxes already there like the Simple view does', async () => {
             const { claimSpaceAction } = await import('@/app/api/_actions/space.actions')
-            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agentId: 'a1', active: true, checklist: [] })
+            actions.createAgentWithSetupAction.mockResolvedValue({ ok: true, agents: [], agentId: 'a1', active: true, checklist: [] })
             useBoardStore.setState({ spaces: [space('s1', 0, 9)] })
             useBoardStore.getState().requestCreation(scratch, ADMIN)
             await vi.waitFor(() => expect(actions.createAgentWithSetupAction).toHaveBeenCalledWith(expect.objectContaining({ spaceId: 's1' })))

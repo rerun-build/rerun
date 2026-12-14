@@ -17,7 +17,8 @@ import { agentKindPolicy, FOREMAN_AGENT_ID, parseCoworkerLook, type CoworkerImag
 import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { UNPLACED_COL, agentsOverlap, isPlaced } from '@/lib/board/iso'
 import { agentAnchorRange, grownSpaceRect, spaceBounds, type NewSpaceRect } from '@/lib/board/space-layout'
-import type { GridPosition } from '@/lib/board/types'
+import { BOARD_AGENT_COLUMNS, agentFromRow, type GridPosition, type IsoAgent } from '@/lib/board/types'
+import { sitsInABox } from '@/lib/agents/in-box'
 import { workspaceTimezoneFor } from '@/app/api/_services/agent-timezone.service'
 import { coworkerLanguageFor } from '@/app/api/_services/coworker-language.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
@@ -556,4 +557,13 @@ export async function deleteAgent(id: string) {
     void emitCoworkerDeleted(agent.workspace_id, { id, name: agent.name })
 
     return { success: true }
+}
+
+// The coworkers a creation from the board just made, as the board draws them. The action hands them
+// back so the board shows them at once: its Realtime channel can miss the insert (a tab that loads
+// while its session refreshes reads and joins without it), and nothing else would bring them in.
+export async function readBoardAgents(ids: string[]): Promise<IsoAgent[]> {
+    if (ids.length === 0) return []
+    const { data } = await selectMany(createServiceRoleClient(), 'agents', BOARD_AGENT_COLUMNS, { id: ids })
+    return (data ?? []).filter(sitsInABox).map(agentFromRow)
 }

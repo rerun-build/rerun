@@ -49,6 +49,7 @@ export function useStartPendingAgent() {
 
             // Agent really placed: the only moment the draft is cleaned up (store + localStorage).
             useOnboardingStore.getState().clearPendingFirstAgent()
+            for (const agent of res.agents) useBoardStore.getState()._onAgentInsert(agent)
             finalizeAgentCreation(res.agentId, draft.description, draft.kickoff, draft.name)
             return true
         } catch (e) {

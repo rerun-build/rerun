@@ -86,6 +86,14 @@ describe('installTemplateAction', () => {
         await expect(installTemplateAction({ slug: 'crm', spaceId: SPACE_ID })).resolves.toMatchObject({ ok: true })
     })
 
+    it('answers no tile for a template the workspace already has, wherever its coworkers sit', async () => {
+        const db = database(template())
+        mocks.installTemplate.mockResolvedValue({ imported: 0, inactive: 0, agentIds: ['agent-in-a-restricted-box'], failed: [], warnings: [], alreadyInstalled: true })
+
+        await expect(installTemplateAction({ slug: 'crm', spaceId: SPACE_ID })).resolves.toMatchObject({ ok: true, alreadyInstalled: true, agents: [] })
+        expect(db.chainsOn('agents')).toHaveLength(0)
+    })
+
     it('refuses a Box of another workspace before reading the template', async () => {
         const db = database(template())
         mocks.assertSpaceAccess.mockRejectedValue(new Error('Box not found'))
