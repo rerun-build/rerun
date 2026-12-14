@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Antwoord {name}",
         "attachFailed": "Kon de bestanden niet bijvoegen",
+        "attachConnectionLost": "De verbinding viel weg tijdens het verzenden van de bestanden. Probeer het opnieuw met een stabielere verbinding.",
         "defaultModel": "Standaard · {model}",
         "smartRouting": "Slimme routering",
         "loadFailed": "We konden dit gesprek niet laden.",

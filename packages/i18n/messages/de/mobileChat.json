@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "{name} antworten",
         "attachFailed": "Die Dateien konnten nicht angehängt werden",
+        "attachConnectionLost": "Die Verbindung ist beim Senden der Dateien abgebrochen. Versuche es mit einer stabileren Verbindung erneut.",
         "defaultModel": "Standard · {model}",
         "smartRouting": "Intelligentes Routing",
         "loadFailed": "Diese Unterhaltung konnte nicht geladen werden.",

@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "{name}に回答",
         "attachFailed": "ファイルを添付できませんでした",
+        "attachConnectionLost": "ファイルの送信中に接続が切れました。より安定した接続でもう一度お試しください。",
         "defaultModel": "デフォルト・{model}",
         "smartRouting": "スマートルーティング",
         "loadFailed": "この会話を読み込めませんでした。",

@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "أجب {name}",
         "attachFailed": "تعذّر إرفاق الملفات",
+        "attachConnectionLost": "انقطع الاتصال أثناء إرسال الملفات. حاول مرة أخرى باتصال أكثر استقرارًا.",
         "defaultModel": "افتراضي · {model}",
         "smartRouting": "التوجيه الذكي",
         "loadFailed": "تعذّر علينا تحميل هذه المحادثة.",

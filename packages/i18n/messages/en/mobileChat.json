@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Answer {name}",
         "attachFailed": "Could not attach the files",
+        "attachConnectionLost": "The connection dropped while the files were sending. Try again on a steadier connection.",
         "defaultModel": "Default · {model}",
         "smartRouting": "Smart routing",
         "loadFailed": "We could not load this conversation.",
@@ -410,6 +411,7 @@
     },
     "_context": {
         "origins.routeModelOn": "The model a chat runs on, then the name of the AI connection it runs through, as the user named it in AI providers (e.g. \"GPT-6 Astra on OpenAI\"). Keep {connection} as it is.",
+        "pane.attachConnectionLost": "Body of the alert titled pane.attachFailed, when the phone lost the server in the middle of sending the files (a weak mobile network, a large file).",
         "messageActions.editHint": "Above the message box while the user edits a message they sent: sending it removes every message after it and the coworker answers again.",
         "messageActions.deleteUserDescription": "{name} is the coworker's name. The message deleted is one the user wrote.",
         "messageActions.deleteReplyDescription": "{name} is the coworker's name. The message deleted is one of the coworker's replies.",

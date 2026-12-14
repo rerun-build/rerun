@@ -42,7 +42,7 @@ import { moodOf } from '@/components/ui/CoworkerAvatar'
 import { PillButton } from '@/components/ui/PillButton'
 import { spacing } from '@/theme/tokens'
 
-import { uploadAttachments, type ComposerAttachment } from './attachments'
+import { attachFailureMessage, uploadAttachments, type ComposerAttachment } from './attachments'
 import { CHAT_HEADER_HEIGHT } from './ChatHeader'
 import { Composer, type ComposerHandle } from './Composer'
 import { useChatMachineGate } from './MachineComposerNotice'
@@ -351,8 +351,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
         try {
             await sendWithAttachments(caller, message)
             setDraft('')
-        } catch {
-            Alert.alert(t('attachFailed'), tc('tryAgainShortly'))
+        } catch (error) {
+            Alert.alert(t('attachFailed'), attachFailureMessage(error))
         } finally {
             setUploading(false)
         }

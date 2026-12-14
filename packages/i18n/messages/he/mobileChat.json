@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "לענות ל-{name}",
         "attachFailed": "לא ניתן היה לצרף את הקבצים",
+        "attachConnectionLost": "החיבור נותק בזמן שליחת הקבצים. נסו שוב עם חיבור יציב יותר.",
         "defaultModel": "ברירת מחדל · {model}",
         "smartRouting": "ניתוב חכם",
         "loadFailed": "לא הצלחנו לטעון את השיחה הזו.",

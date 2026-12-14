@@ -1,8 +1,9 @@
 import { MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 import type { FileUIPart } from 'ai'
 
-import type { Caller } from '@/api/client'
+import { ApiError, type Caller } from '@/api/client'
 import { uploadChatFile } from '@/api/uploads'
+import { translatorFor } from '@/i18n/translator'
 
 export const MAX_ATTACHMENTS = 5
 
@@ -22,6 +23,16 @@ export function fitAttachments(current: ComposerAttachment[], added: ComposerAtt
     const fitting = added.filter(attachment => !tooBig.includes(attachment) && !current.some(existing => existing.uri === attachment.uri))
     const room = Math.max(0, MAX_ATTACHMENTS - current.length)
     return { attachments: [...current, ...fitting.slice(0, room)], tooBig, noRoom: fitting.slice(room) }
+}
+
+// A proxy that stopped reading the body answers 499 or 408: the bytes did not all arrive.
+const CUT_WHILE_SENDING = new Set([408, 499])
+
+// Why the files did not go: what the server answered (too large, the machine updating or out of reach,
+// a status when a proxy answered without words), the dropped connection when nothing came back.
+export function attachFailureMessage(error: unknown): string {
+    if (error instanceof ApiError && !CUT_WHILE_SENDING.has(error.status)) return error.message
+    return translatorFor('mobileChat')('pane.attachConnectionLost')
 }
 
 // The files go to the coworker's folder before the message, which only names their paths. The parts

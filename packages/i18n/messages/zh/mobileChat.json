@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "回复 {name}",
         "attachFailed": "无法附加文件",
+        "attachConnectionLost": "发送文件时连接中断。请在更稳定的网络下重试。",
         "defaultModel": "默认 · {model}",
         "smartRouting": "智能路由",
         "loadFailed": "我们无法加载此对话。",

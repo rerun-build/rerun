@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Rispondi a {name}",
         "attachFailed": "Impossibile allegare i file",
+        "attachConnectionLost": "La connessione si è interrotta durante l’invio dei file. Riprova con una connessione più stabile.",
         "defaultModel": "Predefinito · {model}",
         "smartRouting": "Smart routing",
         "loadFailed": "Non siamo riusciti a caricare questa conversazione.",

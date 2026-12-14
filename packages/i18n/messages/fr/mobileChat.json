@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Répondre à {name}",
         "attachFailed": "Impossible de joindre les fichiers",
+        "attachConnectionLost": "La connexion a coupé pendant l’envoi des fichiers. Réessayez avec une connexion plus stable.",
         "defaultModel": "Par défaut · {model}",
         "smartRouting": "Routage intelligent",
         "loadFailed": "Impossible de charger cette conversation.",

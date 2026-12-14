@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Răspundeți lui {name}",
         "attachFailed": "Fișierele nu au putut fi atașate",
+        "attachConnectionLost": "Conexiunea s-a întrerupt în timpul trimiterii fișierelor. Încercați din nou cu o conexiune mai stabilă.",
         "defaultModel": "Implicit · {model}",
         "smartRouting": "Rutare inteligentă",
         "loadFailed": "Nu am putut încărca această conversație.",

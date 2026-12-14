@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Yanıtla: {name}",
         "attachFailed": "Dosyalar eklenemedi",
+        "attachConnectionLost": "Dosyalar gönderilirken bağlantı koptu. Daha sağlam bir bağlantıyla yeniden deneyin.",
         "defaultModel": "Varsayılan · {model}",
         "smartRouting": "Akıllı yönlendirme",
         "loadFailed": "Bu sohbeti yükleyemedik.",

@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Responder a {name}",
         "attachFailed": "No se pudieron adjuntar los archivos",
+        "attachConnectionLost": "La conexión se cortó mientras se enviaban los archivos. Vuelve a intentarlo con una conexión más estable.",
         "defaultModel": "Predeterminado · {model}",
         "smartRouting": "Enrutamiento inteligente",
         "loadFailed": "No pudimos cargar esta conversación.",

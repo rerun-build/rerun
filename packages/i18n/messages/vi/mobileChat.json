@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "Trả lời {name}",
         "attachFailed": "Không thể đính kèm file",
+        "attachConnectionLost": "Kết nối bị ngắt khi đang gửi tệp. Hãy thử lại với kết nối ổn định hơn.",
         "defaultModel": "Mặc định · {model}",
         "smartRouting": "Định tuyến thông minh",
         "loadFailed": "Chúng tôi không thể tải cuộc trò chuyện này.",

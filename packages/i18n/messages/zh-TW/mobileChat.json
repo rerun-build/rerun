@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "回覆 {name}",
         "attachFailed": "無法附加檔案",
+        "attachConnectionLost": "傳送檔案時連線中斷。請在更穩定的網路下再試一次。",
         "defaultModel": "預設 · {model}",
         "smartRouting": "智慧路由",
         "loadFailed": "無法載入此對話。",

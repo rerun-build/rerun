@@ -260,6 +260,7 @@
     "pane": {
         "answerPlaceholder": "{name}에게 답하기",
         "attachFailed": "파일을 첨부하지 못했어요",
+        "attachConnectionLost": "파일을 보내는 중에 연결이 끊어졌습니다. 더 안정적인 연결에서 다시 시도하세요.",
         "defaultModel": "기본값 · {model}",
         "smartRouting": "스마트 라우팅",
         "loadFailed": "이 대화를 불러오지 못했어요.",
