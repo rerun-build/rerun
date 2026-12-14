@@ -110,9 +110,11 @@ export const OPENCODE_PRIVACY_REFUSAL = /(?:this opencode go model|every provide
 // Claude Code reports a dead OAuth token as "Failed to authenticate. API Error: 401 Invalid bearer
 // token", OpenRouter as "No auth credentials found", the Codex CLI a ChatGPT sign-in it cannot renew
 // as "Your access token could not be refreshed because your refresh token was already used" (or has
-// expired, or was revoked). Shared with the engine's `classifyProviderError`.
+// expired, or was revoked). Codex answers `deactivated_workspace` for a ChatGPT workspace whose plan
+// ended: the sign-in has to move to an account whose plan is active. Shared with the engine's
+// `classifyProviderError`.
 export const PROVIDER_UNAUTHORIZED =
-    /not logged in|please login|invalid api key|invalid x-api-key|unauthorized|authentication failed|failed to authenticate|authentication_error|invalid bearer token|oauth token has expired|been revoked|no auth credentials|access token could not be refreshed|\b401\b/i
+    /not logged in|please login|invalid api key|invalid x-api-key|unauthorized|authentication failed|failed to authenticate|authentication_error|invalid bearer token|oauth token has expired|been revoked|no auth credentials|access token could not be refreshed|deactivated_workspace|\b401\b/i
 
 // A provider with no room for the request right now. Codex says so in its own words: "Selected
 // model is at capacity. Please try a different model.", Gemini "This model is currently experiencing
@@ -153,12 +155,16 @@ export const SESSION_ARCHIVED = 'session_archived'
 // A bare 402 is the Rerun proxy's: the SDK drops its `rerun_budget_exhausted` body for the status
 // text. A custom endpoint's 402 comes under the engine's own sentence: what the server wrote after it
 // can quote a "402" of its own (a team id) and says nothing of the Rerun credit. Neither does a "402"
-// inside a provider's item id ("fc_…afbf402050…") or a message index ("messages.402").
+// inside a provider's item id ("fc_…afbf402050…") or a message index ("messages.402"). Nor does the
+// 402 of ChatGPT's own backend, which a Codex sign-in reaches without going through Rerun: its URL, or
+// its `deactivated_workspace` code when Codex leaves the URL out.
 const HTTP_402 = /(?<![\w.])402\b/
+const CHATGPT_BACKEND = 'chatgpt.com/backend-api'
+const DEACTIVATED_WORKSPACE = 'deactivated_workspace'
 
 function isRerunCreditRefusal(m: string): boolean {
     if (m.includes(RERUN_BUDGET_ERROR_CODE)) return true
-    if (m.includes(CUSTOM_ENDPOINT_REFUSED.toLowerCase())) return false
+    if (m.includes(CUSTOM_ENDPOINT_REFUSED.toLowerCase()) || m.includes(CHATGPT_BACKEND) || m.includes(DEACTIVATED_WORKSPACE)) return false
     return m.includes('payment required') || HTTP_402.test(m)
 }
 

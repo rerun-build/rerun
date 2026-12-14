@@ -114,6 +114,9 @@ describe('classifyProviderError', () => {
         for (const reason of ['because your refresh token was already used', 'because your refresh token has expired', 'because your refresh token was revoked', '']) {
             expect(classifyProviderError('codex', new Error(`Your access token could not be refreshed${reason ? ` ${reason}` : ''}. Please log out and sign in again.`))).toBe(RUN_ERROR_CODES.unauthorized)
         }
+        // A ChatGPT workspace whose plan ended (RER-1137).
+        const deactivated = 'unexpected status 402 Payment Required: Payment Required, url: https://chatgpt.com/backend-api/codex/responses, cf-ray: a69c042a493234ac-FRA, auth error: 402, auth error code: deactivated_workspace'
+        expect(classifyProviderError('codex', new Error(deactivated))).toBe(RUN_ERROR_CODES.unauthorized)
     })
 
     it('matches an overloaded upstream', () => {
