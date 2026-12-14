@@ -264,6 +264,11 @@ export const agentConversationsOverviewSchema = z.array(
         latest: conversationSchema.nullable(),
         pending: z.number(),
         generalSessionId: z.string().nullable().optional(),
+        // Its conversations waiting on an answer (`NEEDS_YOU_STATUSES`): `pending` without the heads-ups,
+        // which only ask to be read. Optional for a hub older than it.
+        needsYou: z.number().optional(),
+        // Its conversations that stopped on an error. Optional for a hub older than it.
+        stopped: z.number().optional(),
     }),
 )
 export type AgentConversationsOverview = z.infer<typeof agentConversationsOverviewSchema>

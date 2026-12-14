@@ -70,6 +70,13 @@ describe('crewWidgetPropsOf', () => {
         expect(finishedHeadlineOf(0, 2, t)).toBe('2 stopped')
     })
 
+    // RER-1112: a coworker that left only a heads-up stays off the Live Activity and the widgets.
+    it('leaves out whoever only left a heads-up to read', () => {
+        const props = crewWidgetPropsOf([coworker('coach', 'waiting_human', 'Mask reminder sent', '2026-11-19T11:00:00Z', { needsYou: 0 }), coworker('closer', 'waiting_human', 'Approve 12 emails', '2026-11-19T11:59:00Z', { needsYou: 1 })], t, null, 'Rerun', NOW)
+        expect(props.members.map(member => [member.name, member.state])).toEqual([['Closer', 'waiting']])
+        expect(props.headline).toBe('1 needs you')
+    })
+
     it('counts two coworkers waiting in the plural', () => {
         const props = crewWidgetPropsOf([coworker('closer', 'waiting_human', 'A', '2026-11-19T11:59:00Z'), coworker('scout', 'waiting_human', 'B', '2026-11-19T11:58:00Z')], t, null, 'Rerun', NOW)
         expect(props.headline).toBe('2 need you')

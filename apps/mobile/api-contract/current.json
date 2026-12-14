@@ -1971,7 +1971,13 @@
                                                 ],
                                                 "type": "object"
                                             },
+                                            "needsYou": {
+                                                "type": "number"
+                                            },
                                             "pending": {
+                                                "type": "number"
+                                            },
+                                            "stopped": {
                                                 "type": "number"
                                             }
                                         },

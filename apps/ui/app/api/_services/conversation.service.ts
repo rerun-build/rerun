@@ -20,7 +20,7 @@ import { refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { historyEntryById, listAgentSessions, NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
-import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, needsHuman, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
+import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { createClient } from '@/supabase/server'
@@ -77,6 +77,8 @@ const OVERVIEW_COLUMNS = ['id', 'engine_session_id', 'source'] as const
 // What the app badges on an agent row: a conversation it cannot move forward without a human. An
 // errored one is not counted, the row says "Error" on its own.
 const PENDING_STATUSES = ['awaiting_question', 'awaiting_approval', 'awaiting_connector', 'awaiting_ack'] as const
+const WAITING_STATUSES = [...new Set<SessionStatus>([...PENDING_STATUSES, ...NEEDS_YOU_STATUSES, 'error'])]
+const pendingStatuses: ReadonlySet<string> = new Set(PENDING_STATUSES)
 
 type CoworkerPreviewRow = Database['public']['Functions']['coworker_previews']['Returns'][number]
 
@@ -99,7 +101,7 @@ export async function listWorkspaceConversationOverview(ctx: WorkspaceContext): 
     // A coworker has one General at most: that read is bounded by the coworkers too.
     const [previews, { data: pendingRows, error: pendingError }, { data: generalRows, error: generalError }] = await Promise.all([
         asCaller.rpc('coworker_previews', { p_workspace_id: ctx.workspace.id }),
-        selectMany(ctx.supabase, 'sessions', ['agent_id'] as const, { agent_id: agentIds, status: [...PENDING_STATUSES], ...NOT_ARCHIVED }),
+        selectMany(ctx.supabase, 'sessions', ['agent_id', 'status'] as const, { agent_id: agentIds, status: WAITING_STATUSES, ...NOT_ARCHIVED }),
         selectMany(ctx.supabase, 'sessions', ['id', 'agent_id'] as const, { agent_id: agentIds, kind: 'general' }),
     ])
     if (previews.error) throw previews.error
@@ -132,10 +134,17 @@ export async function listWorkspaceConversationOverview(ctx: WorkspaceContext): 
     }
 
     const pendingByAgent = new Map<string, number>()
-    for (const row of pendingRows ?? []) pendingByAgent.set(row.agent_id, (pendingByAgent.get(row.agent_id) ?? 0) + 1)
+    const needsYouByAgent = new Map<string, number>()
+    const stoppedByAgent = new Map<string, number>()
+    const countIn = (counts: Map<string, number>, agentId: string) => counts.set(agentId, (counts.get(agentId) ?? 0) + 1)
+    for (const row of pendingRows ?? []) {
+        if (pendingStatuses.has(row.status)) countIn(pendingByAgent, row.agent_id)
+        if (needsYou(row.status)) countIn(needsYouByAgent, row.agent_id)
+        if (row.status === 'error') countIn(stoppedByAgent, row.agent_id)
+    }
     const generalByAgent = new Map((generalRows ?? []).map(row => [row.agent_id, row.id]))
 
-    return agentIds.map(agentId => ({ agentId, latest: latestByAgent.get(agentId) ?? null, pending: pendingByAgent.get(agentId) ?? 0, generalSessionId: generalByAgent.get(agentId) ?? null }))
+    return agentIds.map(agentId => ({ agentId, latest: latestByAgent.get(agentId) ?? null, pending: pendingByAgent.get(agentId) ?? 0, needsYou: needsYouByAgent.get(agentId) ?? 0, stopped: stoppedByAgent.get(agentId) ?? 0, generalSessionId: generalByAgent.get(agentId) ?? null }))
 }
 
 const SEARCH_COLUMNS = ['id', 'agent_id', 'title', 'status', 'updated_at'] as const
