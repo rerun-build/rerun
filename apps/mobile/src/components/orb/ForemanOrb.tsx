@@ -1,3 +1,4 @@
+import { SANTA_SUIT } from '@rerun/contracts'
 import { useEffect, useId } from 'react'
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native'
 import Animated, { Easing, cancelAnimation, useAnimatedReaction, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated'
@@ -5,6 +6,9 @@ import Svg, { Circle, ClipPath, Defs, Ellipse, G, LinearGradient, RadialGradient
 
 import { BUDDY_FACE_CENTER, BuddyFace, buddyEyeLine } from '@/components/buddy/BuddyFace'
 import { useBlinkScale, useBuddyClock } from '@/components/buddy/motion'
+import { useFestive } from '@/components/festive/festive'
+import { SantaBeard } from '@/components/festive/SantaBeard'
+import { SantaHat } from '@/components/festive/SantaHat'
 import { ORB_CENTER as CENTER, ORB_RADIUS as RADIUS, advance, layerTransform, restingPose, startClock } from '@/components/orb/orb-motion'
 
 // Ported from packages/ui/src/foreman (Orb, ForemanBall, foreman-face, the `glass` material): the
@@ -45,6 +49,14 @@ const SHEEN_LEFT = Math.floor(SHEEN_X + SHEEN_LEAN * (CENTER.y + RADIUS))
 const SHEEN_SPAN = Math.ceil(SHEEN_X + SHEEN_WIDTH + SHEEN_LEAN * (CENTER.y - RADIUS)) - SHEEN_LEFT
 const SHEEN_BOX = `${SHEEN_LEFT} ${CENTER.y - RADIUS} ${SHEEN_SPAN} ${RADIUS * 2}`
 
+// Dressed as Santa: a beard hanging under the face, in a box wider and taller than the face's own so it
+// is not cut, and a hat on the crown, in a drawing that reaches above the ball.
+const BEARD_SIDE = 4
+const BEARD_BELOW = 24
+const BEARD_BOX = `${-FACE_HALF - BEARD_SIDE} ${-FACE_HALF} ${(FACE_HALF + BEARD_SIDE) * 2} ${FACE_HALF * 2 + BEARD_BELOW}`
+const CROWN_HAT = { cx: CENTER.x, cy: CENTER.y - RADIUS + 9, rx: 24, ry: 7, height: 30 }
+const HAT_ROOM = 22
+
 const GLASS = {
     stops: [
         [0, '#e3deff'],
@@ -80,6 +92,8 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const reducedMotion = useReducedMotion()
     const small = size < SMALL_BELOW
+    const santa = useFestive()
+    const paint: { stops: readonly (readonly [number, string])[]; bounce: string } = santa ? SANTA_SUIT : GLASS
     const faceScale = small ? SMALL_FACE_SCALE : FACE_SCALE
     const motion = MOTION[state]
     const moving = animated && !reducedMotion && motion.amp > 0
@@ -165,6 +179,10 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
     const ballWindow: ViewStyle = { position: 'absolute', left: inset, top: inset, width: size, height: size, borderRadius: size / 2, overflow: 'hidden' }
     const sheenBox: ViewStyle = { position: 'absolute', left: (SHEEN_LEFT - (CENTER.x - RADIUS)) * unit, top: 0, width: SHEEN_SPAN * unit, height: size }
     const faceBox: ViewStyle = { position: 'absolute', left: (RADIUS - CENTER.x - FACE_HALF) * unit, top: (RADIUS - CENTER.y - FACE_HALF) * unit, width: FACE_HALF * 2 * unit, height: FACE_HALF * 2 * unit }
+    const beardBox: ViewStyle = { position: 'absolute', left: -BEARD_SIDE * unit, top: 0, width: (FACE_HALF + BEARD_SIDE) * 2 * unit, height: (FACE_HALF * 2 + BEARD_BELOW) * unit }
+    const viewUnit = width / VIEW_WIDTH
+    const hatBox: ViewStyle = { position: 'absolute', left: 0, top: -HAT_ROOM * viewUnit, width, height: (VIEW_HEIGHT + HAT_ROOM) * viewUnit }
+    const hatViewBox = `${CENTER.x - VIEW_WIDTH / 2} ${CENTER.y - RADIUS - MARGIN - HAT_ROOM} ${VIEW_WIDTH} ${VIEW_HEIGHT + HAT_ROOM}`
 
     return (
         <View pointerEvents="none" style={[{ direction: 'ltr', width: size, height: size }, style]}>
@@ -183,13 +201,13 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
                 <Svg viewBox={viewBox} width={width} height={height}>
                     <Defs>
                         <RadialGradient id={`${uid}-body`} cx={CENTER.x - 12} cy={CENTER.y - 16} r={RADIUS * 1.55} gradientUnits="userSpaceOnUse">
-                            {GLASS.stops.map(([offset, color]) => (
+                            {paint.stops.map(([offset, color]) => (
                                 <Stop key={offset} offset={offset} stopColor={color} />
                             ))}
                         </RadialGradient>
                         <RadialGradient id={`${uid}-bounce`} cx={CENTER.x + 16} cy={CENTER.y + 30} r={RADIUS * 0.8} gradientUnits="userSpaceOnUse">
-                            <Stop offset="0" stopColor={GLASS.bounce} stopOpacity={0.5} />
-                            <Stop offset="1" stopColor={GLASS.bounce} stopOpacity={0} />
+                            <Stop offset="0" stopColor={paint.bounce} stopOpacity={0.5} />
+                            <Stop offset="1" stopColor={paint.bounce} stopOpacity={0} />
                         </RadialGradient>
                     </Defs>
                     <Circle {...sphere} fill={`url(#${uid}-body)`} />
@@ -234,6 +252,13 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
                                 </G>
                             </Svg>
                         </Animated.View>
+                        {santa && (
+                            <Svg viewBox={BEARD_BOX} style={beardBox}>
+                                <G transform={faceFrame}>
+                                    <SantaBeard uid={uid} cx={BUDDY_FACE_CENTER} eyeY={EYE_Y} lit={!small} />
+                                </G>
+                            </Svg>
+                        )}
                     </Animated.View>
                 </View>
 
@@ -252,6 +277,13 @@ export function ForemanOrb({ size, state = 'idle', facing = 'left', animated = t
                     </G>
                     <Circle {...sphere} fill="none" stroke="#fff" strokeOpacity={0.6} strokeWidth={0.7} />
                 </Svg>
+                {santa && (
+                    <Svg viewBox={hatViewBox} style={hatBox}>
+                        <G transform={facing === 'right' ? `translate(${CENTER.x * 2} 0) scale(-1 1)` : undefined}>
+                            <SantaHat uid={uid} fit={CROWN_HAT} lit={!small} />
+                        </G>
+                    </Svg>
+                )}
             </Animated.View>
         </View>
     )

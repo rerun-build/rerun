@@ -11,6 +11,7 @@ import { LAST_CONVERSATION } from '@/components/chat/conversation-pages'
 import { RETURNING } from '@/components/chat/threads/thread-navigation'
 import { SecondFactor } from '@/components/auth/SecondFactor'
 import { AiConsent } from '@/components/consent/AiConsent'
+import { HolidayTheme } from '@/components/festive/festive'
 import { NoPlan } from '@/components/home/NoPlan'
 import { useIsSplit } from '@/components/layout/PaneSize'
 import { sheetOptions } from '@/components/layout/sheet-options'
@@ -122,45 +123,47 @@ function App() {
                     <NoPlan />
                 ) : (
                     <CoworkerLooks>
-                        <InboxProvider>
-                            {signedIn && <OpenPushTarget href={pushTarget.href} onOpened={pushTarget.opened} />}
-                            {signedIn && <OpenPushTarget href={shortcutTarget.href} onOpened={shortcutTarget.opened} />}
-                            <SplitShell enabled={signedIn}>
-                                <Stack screenOptions={{ headerShown: false }}>
-                                    <Stack.Protected guard={signedIn} redirectTo="/sign-in">
-                                        {/* Under a conversation, the Home does not draw again until it is back. */}
-                                        <Stack.Screen name="index" options={{ freezeOnBlur: true }} />
-                                        <Stack.Screen name="chat/[id]" options={({ route }) => ({ animationTypeForReplace: (route.params as { [RETURNING]?: string } | undefined)?.[RETURNING] ? 'pop' : 'push' })} />
-                                        <Stack.Screen name="search" options={{ animation: 'fade' }} />
-                                        <Stack.Screen name="coworker/[id]/index" />
-                                        <Stack.Screen name="coworker/[id]/files" />
-                                        <Stack.Screen name="coworker/[id]/table" options={sheetOptions(scheme, [0.6, 1])} />
-                                        <Stack.Screen name="coworker/[id]/apps" />
-                                        <Stack.Screen name="coworker/[id]/catalog" />
-                                        <Stack.Screen name="coworker/[id]/add-app" />
-                                        <Stack.Screen name="coworker/[id]/routines" />
-                                        <Stack.Screen name="coworker/[id]/notifications" />
-                                        <Stack.Screen name="coworker/[id]/look" options={sheetOptions(scheme, [1])} />
-                                        <Stack.Screen name="inbox" options={sheetOptions(scheme, [0.6, 1])} />
-                                        <Stack.Screen name="threads" options={sheetOptions(scheme, [0.6, 1])} />
-                                        <Stack.Screen name="model" options={sheetOptions(scheme, [0.6, 1])} />
-                                        <Stack.Screen name="desktop" options={{ presentation: 'fullScreenModal' }} />
-                                        <Stack.Screen name="browser" options={{ presentation: 'fullScreenModal' }} />
-                                        <Stack.Screen name="rewind" options={{ presentation: 'fullScreenModal' }} />
-                                        <Stack.Screen name="settings" options={sheetOptions(scheme, [1])} />
-                                        <Stack.Screen name="new-coworker" options={sheetOptions(scheme, [1])} />
-                                        <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />
-                                    </Stack.Protected>
-                                    <Stack.Protected guard={!signedIn} redirectTo="/">
-                                        <Stack.Screen name="sign-in" />
-                                    </Stack.Protected>
-                                </Stack>
-                            </SplitShell>
-                            <MediaViewerHost />
-                            <SystemDialogHost />
-                            {PERF_LOG && <FrameMonitor top={4} />}
-                            <OpenStartRoute />
-                        </InboxProvider>
+                        <HolidayTheme>
+                            <InboxProvider>
+                                {signedIn && <OpenPushTarget href={pushTarget.href} onOpened={pushTarget.opened} />}
+                                {signedIn && <OpenPushTarget href={shortcutTarget.href} onOpened={shortcutTarget.opened} />}
+                                <SplitShell enabled={signedIn}>
+                                    <Stack screenOptions={{ headerShown: false }}>
+                                        <Stack.Protected guard={signedIn} redirectTo="/sign-in">
+                                            {/* Under a conversation, the Home does not draw again until it is back. */}
+                                            <Stack.Screen name="index" options={{ freezeOnBlur: true }} />
+                                            <Stack.Screen name="chat/[id]" options={({ route }) => ({ animationTypeForReplace: (route.params as { [RETURNING]?: string } | undefined)?.[RETURNING] ? 'pop' : 'push' })} />
+                                            <Stack.Screen name="search" options={{ animation: 'fade' }} />
+                                            <Stack.Screen name="coworker/[id]/index" />
+                                            <Stack.Screen name="coworker/[id]/files" />
+                                            <Stack.Screen name="coworker/[id]/table" options={sheetOptions(scheme, [0.6, 1])} />
+                                            <Stack.Screen name="coworker/[id]/apps" />
+                                            <Stack.Screen name="coworker/[id]/catalog" />
+                                            <Stack.Screen name="coworker/[id]/add-app" />
+                                            <Stack.Screen name="coworker/[id]/routines" />
+                                            <Stack.Screen name="coworker/[id]/notifications" />
+                                            <Stack.Screen name="coworker/[id]/look" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="inbox" options={sheetOptions(scheme, [0.6, 1])} />
+                                            <Stack.Screen name="threads" options={sheetOptions(scheme, [0.6, 1])} />
+                                            <Stack.Screen name="model" options={sheetOptions(scheme, [0.6, 1])} />
+                                            <Stack.Screen name="desktop" options={{ presentation: 'fullScreenModal' }} />
+                                            <Stack.Screen name="browser" options={{ presentation: 'fullScreenModal' }} />
+                                            <Stack.Screen name="rewind" options={{ presentation: 'fullScreenModal' }} />
+                                            <Stack.Screen name="settings" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="new-coworker" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />
+                                        </Stack.Protected>
+                                        <Stack.Protected guard={!signedIn} redirectTo="/">
+                                            <Stack.Screen name="sign-in" />
+                                        </Stack.Protected>
+                                    </Stack>
+                                </SplitShell>
+                                <MediaViewerHost />
+                                <SystemDialogHost />
+                                {PERF_LOG && <FrameMonitor top={4} />}
+                                <OpenStartRoute />
+                            </InboxProvider>
+                        </HolidayTheme>
                     </CoworkerLooks>
                 )}
             </BuddyClock>

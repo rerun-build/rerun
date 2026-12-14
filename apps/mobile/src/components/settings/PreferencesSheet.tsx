@@ -10,12 +10,13 @@ import { useLocale, useTranslations } from 'use-intl'
 import { appBuild } from '@/api/client'
 import { useAuth } from '@/auth/AuthProvider'
 import { useLegalUrl } from '@/data/useBrand'
+import { useHolidaySeason, useHolidayThemeChoice } from '@/components/festive/holiday-theme'
 import { askToDeleteAccount, askToLeaveServer, initialsOf, supportAction } from '@/components/home/account-actions'
 import { useGroupMode, type GroupMode } from '@/components/home/useGroupMode'
 import { workspaceLabel } from '@/components/home/workspace-logos'
 import { AppText } from '@/components/ui/AppText'
 import { GlassButton, GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton'
-import { Card, Section, SectionTitle, Separator, SettingsRow } from '@/components/ui/GroupedList'
+import { Card, Section, SectionTitle, Separator, SettingsRow, SwitchRow } from '@/components/ui/GroupedList'
 import { SegmentedControl } from '@/components/ui/SegmentedControl'
 import { environment, onCustomServer, webHost } from '@/config/environment'
 import { track } from '@/lib/analytics'
@@ -55,6 +56,8 @@ export function PreferencesSheet() {
     const [appearance, chooseAppearance] = useAppearancePreference()
     const [group, chooseGroup] = useGroupMode()
     const [linkTarget, chooseLinkTarget] = useLinkTarget()
+    const holidaySeason = useHolidaySeason()
+    const [holidayTheme, chooseHolidayTheme] = useHolidayThemeChoice()
     const push = usePushPermission()
     const t = useTranslations('mobileSettings.preferences')
     const locale = useLocale()
@@ -116,6 +119,12 @@ export function PreferencesSheet() {
                 <SectionTitle>{t('appearance')}</SectionTitle>
                 <SegmentedControl options={APPEARANCES.map(option => ({ value: option.value, label: t(option.label) }))} value={appearance} onChange={chooseAppearance} />
             </View>
+
+            {holidaySeason && (
+                <Section>
+                    <SwitchRow testID="row-holiday-theme" label={t('holidayTheme')} value={holidayTheme} onValueChange={chooseHolidayTheme} />
+                </Section>
+            )}
 
             <View style={{ gap: spacing.sm }}>
                 <SectionTitle>{t('openLinksIn')}</SectionTitle>

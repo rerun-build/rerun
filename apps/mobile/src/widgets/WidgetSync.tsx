@@ -4,6 +4,7 @@ import { Image, PixelRatio, Platform, View } from 'react-native'
 import type Svg from 'react-native-svg'
 
 import { AgentBuddy } from '@/components/buddy/AgentBuddy'
+import { FestiveProvider } from '@/components/festive/festive'
 import type { HomeCoworker } from '@/components/home/board'
 import { useAnsweredStickerIcons } from '@/data/sticker-icons'
 import { useBrandName } from '@/data/useBrand'
@@ -89,7 +90,12 @@ function FacePicture({ face, onDone }: { face: Face; onDone: (uri: string) => vo
         }, FACE_SETTLE_MS)
         return () => clearTimeout(timer)
     }, [face, onDone])
-    return <AgentBuddy agentId={face.id} mood={MOOD_OF[face.state]} size={FACE_SIZE} animated={false} svgRef={svg} />
+    // A face stays on the home screen long after the season: never in a Santa hat.
+    return (
+        <FestiveProvider dressed={false}>
+            <AgentBuddy agentId={face.id} mood={MOOD_OF[face.state]} size={FACE_SIZE} animated={false} svgRef={svg} />
+        </FestiveProvider>
+    )
 }
 
 function deleteStaleFaces() {

@@ -1,9 +1,11 @@
-import { COWORKER_STATE_COLOR } from '@rerun/contracts'
+import { buddyHatFit, COWORKER_STATE_COLOR } from '@rerun/contracts'
 import { useId, type ReactNode, type Ref } from 'react'
 import { StyleSheet, View, type ImageSourcePropType, type StyleProp, type ViewStyle } from 'react-native'
 import Animated, { useAnimatedStyle, useReducedMotion } from 'react-native-reanimated'
 import Svg, { ClipPath, Defs, G, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
 
+import { useFestive } from '@/components/festive/festive'
+import { SantaHat } from '@/components/festive/SantaHat'
 import { layerTransform, type Matrix } from '@/components/orb/orb-motion'
 import { MaskedView } from '@/components/ui/MaskedView'
 import { useTheme } from '@/theme/theme'
@@ -72,6 +74,7 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
     const theme = useTheme()
     const reducedMotion = useReducedMotion()
     const small = size < SMALL_BELOW
+    const dressed = useFestive()
     const given = useBuddyLookOf(agentId)
     const worn = tried ?? given
     const look = small ? smallLook(agentId, worn) : worn
@@ -113,6 +116,7 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
     const face = (part: FacePart) => <BuddyFace uid={uid} eyes={eyes} mouth={mouth} mood={mood} depth={faceDepth} light={resting ? shade(identity, 0.35) : '#ffffff'} lit={!small} tint={resting ? identity : box.color} part={part} />
     const faceDrawn = multiplied(wall, faceFrame)
     const faceOnWall = <G transform={svgTransform(faceDrawn)}>{face(blinks ? 'still' : 'all')}</G>
+    const hat = dressed ? <SantaHat uid={uid} fit={buddyHatFit({ top: boxTop(geometry), ...geometry })} lit={!small} /> : null
     const lids = motion && blinks && (
         <BuddyLids {...frame} drawn={faceDrawn} eyeLine={buddyEyeLine({ mouth, mood, depth: faceDepth })} blinkOffset={motion.blinkOffset}>
             {face('blinking')}
@@ -122,7 +126,7 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
     return (
         <View pointerEvents="none" style={[{ width: size, height: size, transform: facing === 'right' ? [{ scaleX: -1 }] : undefined, opacity: mood === 'asleep' ? 0.8 : 1 }, style]}>
             {motion?.kind ? (
-                <MovingBox {...box} {...frame} motion={motion} wall={wall} working={mood === 'working'} lids={lids}>
+                <MovingBox {...box} {...frame} motion={motion} wall={wall} working={mood === 'working'} lids={lids} hat={hat}>
                     {faceOnWall}
                 </MovingBox>
             ) : (
@@ -140,6 +144,7 @@ export function AgentBuddy({ agentId, mood = 'idle', size, animated = true, faci
                         </G>
                         <TopFace {...box} />
                         <TopEdge geometry={geometry} material={material} />
+                        {hat}
                     </Svg>
                     {lids}
                 </>
@@ -275,12 +280,12 @@ function TopEdge({ geometry, material }: { geometry: BoxGeometry; material: Budd
     return null
 }
 
-type MovingBoxProps = Box & LayerFrame & { motion: BuddyMotion; wall: Matrix; working: boolean; lids: ReactNode; children: ReactNode }
+type MovingBoxProps = Box & LayerFrame & { motion: BuddyMotion; wall: Matrix; working: boolean; lids: ReactNode; hat: ReactNode; children: ReactNode }
 
 // The block of a buddy that bobs or shudders, in layers: the walls grow from the floor behind a
 // window cut to their outline, the face (`children`) and its `lids` stretch with their wall, the top
 // rides on them and, at work, a band of light crosses it.
-function MovingBox({ viewBox, unit, centre, motion, wall, working, lids, children, ...box }: MovingBoxProps) {
+function MovingBox({ viewBox, unit, centre, motion, wall, working, lids, hat, children, ...box }: MovingBoxProps) {
     const { uid, geometry } = box
     const { base, depth, halfW, halfH } = geometry
     const topCenter = boxTop(geometry)
@@ -347,6 +352,7 @@ function MovingBox({ viewBox, unit, centre, motion, wall, working, lids, childre
                 <Layer viewBox={viewBox}>
                     <TopEdge geometry={geometry} material={box.material} />
                 </Layer>
+                {hat && <Layer viewBox={viewBox}>{hat}</Layer>}
             </Animated.View>
         </>
     )
