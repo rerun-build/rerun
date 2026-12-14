@@ -1,4 +1,5 @@
 import type { EmailCategory } from '@/lib/notifications/prefs'
+import { addMonths } from '@/ee/lib/billing/cancel-flow'
 import { isMoreTimeOffered, moreTimeOpensAt } from '@/ee/lib/billing/more-time'
 import { isInactive } from '@/lib/notifications/marketing-audience'
 import { isTemplateApproved } from '@/lib/whatsapp/templates'
@@ -13,6 +14,7 @@ import {
     LIFECYCLE_DAILY_CAP_MS,
     LIFECYCLE_LADDER,
     LIFECYCLE_SEQUENCES,
+    LIFETIME_QUIET_MS,
     MARKETING_WEEK_MS,
     MARKETING_WEEKLY_CAP,
     PAUSE_RESUMING_LEAD_MS,
@@ -24,6 +26,7 @@ import {
     TRIAL_ENDING_LEAD_MS,
     TRIAL_FINAL_NOTICE_LEAD_MS,
     TRIAL_MARKETING_CAP,
+    USAGE_REVIEW_MONTHS,
     type LifecycleSequenceKey,
 } from './sequences'
 
@@ -66,6 +69,8 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     // month or the year, or a lifetime deal. Null for a workspace with no paid plan.
     firstPaidAt: Date | null
     planInterval: 'monthly' | 'yearly' | 'lifetime' | null
+    // When the lifetime deal was redeemed on this workspace, for a lifetime plan.
+    lifetimeSince: Date | null
     // When the subscription is scheduled to end. Null means it renews, and the countdown rungs
     // have nothing to count down to.
     subscriptionCancelAt: Date | null
@@ -140,6 +145,12 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
     // colleagues of the workspace got.
     if (scope === 'user') return snapshot.sent.some(sent => sent.sequenceKey === key && sent.recipientId === snapshot.userId)
     return snapshot.sent.some(sent => sent.sequenceKey === key && (scope !== 'agent' || sent.agentId === agentId))
+}
+
+// Where a customer's months are counted from: the first payment of a plan, the redeem of a lifetime deal.
+export function customerSince(snapshot: Pick<LifecycleSnapshot, 'planInterval' | 'firstPaidAt' | 'lifetimeSince'>): Date | null {
+    if (snapshot.planInterval === 'lifetime') return snapshot.lifetimeSince
+    return snapshot.planInterval ? snapshot.firstPaidAt : null
 }
 
 // A paying customer the plan emails can speak to: the plan still renews, and no pause chosen in the
@@ -257,6 +268,15 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.isFounder || (snapshot.planInterval !== 'monthly' && snapshot.planInterval !== 'yearly') || !snapshot.firstPaidAt || !isRenewingCustomer(snapshot, now)) return null
             if (activeDaysWithin(snapshot.activeDays, now, 30) < REFERRAL_INVITE_ACTIVE_DAYS) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.firstPaidAt.getTime() + REFERRAL_INVITE_AFTER_MS) }
+        }
+        case 'usage_review_3m':
+        case 'usage_review_6m':
+        case 'usage_review_9m':
+        case 'usage_review_12m': {
+            const since = customerSince(snapshot)
+            if (!snapshot.isFounder || !since || !isRenewingCustomer(snapshot, now)) return null
+            if (snapshot.planInterval === 'lifetime' && now.getTime() - since.getTime() < LIFETIME_QUIET_MS) return null
+            return { agentId: null, agentName: null, at: addMonths(since, USAGE_REVIEW_MONTHS[key]) }
         }
         case 'agent_recommendations': {
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null

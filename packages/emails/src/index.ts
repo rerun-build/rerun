@@ -105,6 +105,9 @@ export type { SwitchToYearlyProps } from "../emails/switch-to-yearly";
 export { default as ReferralInvite } from "../emails/referral-invite";
 export type { ReferralInviteProps } from "../emails/referral-invite";
 
+export { default as UsageReview } from "../emails/usage-review";
+export type { UsageHighlight, UsageReviewProps } from "../emails/usage-review";
+
 
 export { EMAIL_PREVIEWS, findEmailPreview } from "./previews";
 export type { EmailPreview } from "./previews";

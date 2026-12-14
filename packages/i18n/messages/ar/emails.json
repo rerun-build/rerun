@@ -30,7 +30,8 @@
             "trialEnds": "تنتهي التجربة",
             "workspace": "مساحة العمل",
             "workspacePaused": "مساحة العمل متوقفة",
-            "backOn": "يعود في"
+            "backOn": "يعود في",
+            "runsLast90Days": "عمليات التشغيل، آخر 90 يومًا"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {تعود مساحة عمل {brand} الخاصة بك غدًا} other {تعود مساحة عمل {brand} الخاصة بك في {date}}}",
         "switchToYearly": "وفّر {percent}% على {brand} مع الخطة السنوية",
         "referralInvite": "أهدِ صديقًا شهرًا من {brand} واحصل أنت أيضًا على شهر",
+        "usageReview": "{months} أشهر مع {brand}: ماذا فعل زملاؤك",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -455,5 +457,25 @@
         "body": "هل تعرف شخصًا قد يحتاج إلى زملاء أيضًا؟ أرسل له رابطك.",
         "button": "عرض الإحالات الخاصة بك",
         "footnote": "لا يستطيع استخدام رابطك إلا حساب جديد. تُخصم الأشهر من فواتيرك القادمة."
+    },
+    "usageReview": {
+        "preview": "بعد {months} أشهر، ماذا فعل زملاؤك",
+        "heading": "{months} أشهر مع {brand}",
+        "headingNamed": "{firstName}، {months} أشهر مع {brand}",
+        "body": "إليك ما فعله زملاؤك من أجلك.",
+        "coworkers": "{count, plural, zero {# زميل} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}",
+        "runs": "{count, plural, zero {# تشغيل ناجح} one {تشغيل ناجح واحد} two {تشغيلان ناجحان} few {# عمليات تشغيل ناجحة} many {# تشغيلًا ناجحًا} other {# تشغيل ناجح}}",
+        "highlight": {
+            "storage": "قرص جهازك ممتلئ بنسبة {percent}%. تكلفة {gb} جيجابايت إضافية {price} {period, select, year {في السنة} other {في الشهر}}، وكل ملف يبقى في مكانه.",
+            "linkedin": "امنح زميلًا حساب LinkedIn للبحث عن عملاء محتملين، مع الرسائل والدعوات والبحث عن الملفات الشخصية، مقابل {price} {period, select, year {في السنة} other {في الشهر}}.",
+            "whatsapp": "امنح زميلًا رقم WhatsApp للرد منه، مع النصوص والملفات والرسائل الصوتية، مقابل {price} {period, select, year {في السنة} other {في الشهر}}."
+        },
+        "button": {
+            "storage": "إضافة مساحة تخزين",
+            "linkedin": "إضافة LinkedIn Pro",
+            "whatsapp": "إضافة WhatsApp Pro",
+            "open": "فتح {brand}"
+        },
+        "referralIntro": "هل تعرف شخصًا قد يحتاج إلى زملاء؟"
     }
 }

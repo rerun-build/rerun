@@ -23,7 +23,7 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
-import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, REFERRAL_INVITE_AFTER_MS, SUBSCRIPTION_ENDING_LEADS, SWITCH_TO_YEARLY_AFTER_MS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
+import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, REFERRAL_INVITE_AFTER_MS, SUBSCRIPTION_ENDING_LEADS, SWITCH_TO_YEARLY_AFTER_MS, TRIAL_ENDING_LEAD_MS, USAGE_REVIEW_MONTHS, lifecycleFloor } from './sequences'
 import { loadSentIndex, rowsOrThrow, sendsFor } from './store'
 
 // Enough to drain any realistic backlog at one email per user per tick, and short enough to keep the
@@ -34,7 +34,7 @@ const RUN_SCAN_PAGE = 1000
 const DAY_MS = 24 * 60 * 60_000
 
 // Every run the engine reports ends on one of these, whatever started it.
-const RUN_COMPLETION_EVENTS = ['agent.message.completed', 'agent.schedule.completed', 'agent.trigger.completed']
+export const RUN_COMPLETION_EVENTS = ['agent.message.completed', 'agent.schedule.completed', 'agent.trigger.completed']
 
 // A whole trial, past its longest extension.
 const RUN_SCAN_WINDOW_MS = 14 * DAY_MS
@@ -221,6 +221,40 @@ async function findFirstPaidWithin(supabase: Client, now: Date, windows: readonl
     }
     return found
 }
+
+// The lifetime deals redeemed inside one of these windows, each `[from, to)` ago.
+async function findRedeemedWithin(supabase: Client, now: Date, windows: readonly { fromMs: number; toMs: number }[]): Promise<Set<number>> {
+    const found = new Set<number>()
+    for (const window of windows) {
+        const data = rowsOrThrow('invitation_redemptions', await selectMany(
+            supabase,
+            'invitation_redemptions',
+            ['workspace_id', 'redeemed_at'] as const,
+            { redeemed_at: { gte: new Date(now.getTime() - window.toMs).toISOString() } },
+            { column: 'redeemed_at', ascending: true },
+            CANDIDATE_LIMIT,
+        ))
+        const latest = now.getTime() - window.fromMs
+        for (const row of data) if (Date.parse(row.redeemed_at) <= latest) found.add(row.workspace_id)
+    }
+    return found
+}
+
+// When each workspace redeemed its code: the latest one, a retired beta code redeemed earlier being
+// older. Only a lifetime plan reads it.
+async function loadRedeemedAt(supabase: Client, workspaceIds: number[]): Promise<Map<number, Date>> {
+    const rows = rowsOrThrow('invitation_redemptions', await selectInBatches(workspaceIds, batch => selectAll(supabase, 'invitation_redemptions', ['workspace_id', 'redeemed_at'] as const, { workspace_id: batch }, { column: 'redeemed_at' })))
+    const latest = new Map<number, Date>()
+    for (const row of rows) {
+        const at = new Date(row.redeemed_at)
+        const known = latest.get(row.workspace_id)
+        if (!known || at > known) latest.set(row.workspace_id, at)
+    }
+    return latest
+}
+
+// Around each quarter of a customer's life, wide enough for any month length: the rung keeps the exact date.
+const USAGE_REVIEW_WINDOWS = Object.values(USAGE_REVIEW_MONTHS).map(months => ({ fromMs: months * 28 * DAY_MS, toMs: months * 31 * DAY_MS + LIFECYCLE_SEQUENCES.usage_review_3m.maxAgeMs }))
 
 // How a workspace pays for its plan. A legacy yearly price reads as monthly here: the email that
 // offers the yearly price asks Stripe again before it goes.
@@ -415,7 +449,7 @@ async function loadTemplatesIfNeeded(supabase: Client, users: UserRow[], workspa
 export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
-    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, payingMilestones] = await Promise.all([
+    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, payingMilestones, lifetimeMilestones] = await Promise.all([
         findCandidateUsers(supabase, now),
         findCandidateWorkspaces(supabase, now),
         findEndingWorkspaces(supabase, now),
@@ -430,7 +464,9 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
         findFirstPaidWithin(supabase, now, [
             { fromMs: SWITCH_TO_YEARLY_AFTER_MS, toMs: SWITCH_TO_YEARLY_AFTER_MS + LIFECYCLE_SEQUENCES.switch_to_yearly.maxAgeMs },
             { fromMs: REFERRAL_INVITE_AFTER_MS, toMs: REFERRAL_INVITE_AFTER_MS + LIFECYCLE_SEQUENCES.referral_invite.maxAgeMs },
+            ...USAGE_REVIEW_WINDOWS,
         ]),
+        findRedeemedWithin(supabase, now, USAGE_REVIEW_WINDOWS),
     ])
 
     for (const userId of reminderRequesters) userIds.add(userId)
@@ -440,6 +476,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     for (const workspaceId of runningTrials) workspaceIds.add(workspaceId)
     for (const workspaceId of pausedEnding) workspaceIds.add(workspaceId)
     for (const workspaceId of payingMilestones) workspaceIds.add(workspaceId)
+    for (const workspaceId of lifetimeMilestones) workspaceIds.add(workspaceId)
     for (const workspaceId of expiringArchives.keys()) workspaceIds.add(workspaceId)
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 
@@ -475,12 +512,14 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     for (const agent of allAgents) if (!firstAgents.has(agent.workspace_id)) firstAgents.set(agent.workspace_id, { id: agent.id, name: agent.name })
     const founders = foundersOf(allMembers)
 
-    const [agentNames, templates, sent, lastSeen, calendar] = await Promise.all([
+    const lifetimeIds = [...workspaces.values()].filter(workspace => isLifetimePlan(workspace)).map(workspace => workspace.id)
+    const [agentNames, templates, sent, lastSeen, calendar, redeemedAt] = await Promise.all([
         loadAgentNames(supabase, [...new Set([...idleAgents.values()].flat().map(agent => agent.id))]),
         loadTemplatesIfNeeded(supabase, users, workspaces, agentCounts),
         loadSentIndex(supabase, [...userIds], allWorkspaceIds),
         loadLastSeen(supabase, [...userIds], now),
         loadCalendarFacts(supabase, [...userIds], allWorkspaceIds, now),
+        loadRedeemedAt(supabase, lifetimeIds),
     ])
 
     // Trials, prices, nudges, what Rerun keeps and for how long: none of it is for the people of a
@@ -512,6 +551,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             subscriptionPaid: isPaidSubscription(workspace?.subscription_status),
             firstPaidAt: workspace?.first_paid_at ? new Date(workspace.first_paid_at) : null,
             planInterval: planIntervalOf(workspace),
+            lifetimeSince: redeemedAt.get(user.workspace_id) ?? null,
             // A lifetime plan never ends: a date there is the one its cancelled trial left before the code.
             subscriptionCancelAt: workspace?.subscription_cancel_at && !isLifetimePlan(workspace) ? new Date(workspace.subscription_cancel_at) : null,
             boxesArchivedAt: workspace?.boxes_archived_at ? new Date(workspace.boxes_archived_at) : null,

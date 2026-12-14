@@ -30,7 +30,8 @@
             "trialEnds": "Кінець пробного періоду",
             "workspace": "Робочий простір",
             "workspacePaused": "Простір призупинено",
-            "backOn": "Повернення"
+            "backOn": "Повернення",
+            "runsLast90Days": "Запуски, останні 90 днів"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {Ваш робочий простір {brand} повертається завтра} other {Ваш робочий простір {brand} повертається {date}}}",
         "switchToYearly": "Заощаджуйте {percent}% на {brand} з річним планом",
         "referralInvite": "Подаруйте другові місяць {brand} і отримайте місяць самі",
+        "usageReview": "{months} міс. з {brand}: що зробили ваші колеги",
         "organizationBillingTrialStarted": "Безкоштовний пробний період {organization} розпочато",
         "organizationBillingTrialEnding": "Безкоштовний пробний період {organization} завершується завтра"
     },
@@ -455,5 +457,25 @@
         "body": "Хтось із ваших знайомих теж міг би користуватися колегами? Надішліть йому своє посилання.",
         "button": "Переглянути ваші запрошення",
         "footnote": "Скористатися вашим посиланням може лише новий обліковий запис. Місяці віднімуться від ваших наступних рахунків."
+    },
+    "usageReview": {
+        "preview": "Уже {months} міс., що зробили ваші колеги",
+        "heading": "{months} міс. з {brand}",
+        "headingNamed": "{firstName}, {months} міс. з {brand}",
+        "body": "Ось що ваші колеги зробили для вас.",
+        "coworkers": "{count, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}}",
+        "runs": "{count, plural, one {# успішний запуск} few {# успішні запуски} many {# успішних запусків} other {# успішного запуску}}",
+        "highlight": {
+            "storage": "Диск вашої машини заповнений на {percent}%. Ще {gb} ГБ коштують {price} на {period, select, year {рік} other {місяць}}, а кожен файл залишається на місці.",
+            "linkedin": "Дайте колезі обліковий запис LinkedIn для пошуку клієнтів, з повідомленнями, запрошеннями та пошуком профілів, за {price} на {period, select, year {рік} other {місяць}}.",
+            "whatsapp": "Дайте колезі номер WhatsApp для відповідей, з текстом, файлами та голосовими повідомленнями, за {price} на {period, select, year {рік} other {місяць}}."
+        },
+        "button": {
+            "storage": "Додати сховище",
+            "linkedin": "Додати LinkedIn Pro",
+            "whatsapp": "Додати WhatsApp Pro",
+            "open": "Відкрити {brand}"
+        },
+        "referralIntro": "Чи знаєте ви когось, кому знадобилися б колеги?"
     }
 }

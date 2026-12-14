@@ -30,7 +30,8 @@
             "trialEnds": "Perioada de probă se încheie",
             "workspace": "Spațiu de lucru",
             "workspacePaused": "Spațiu de lucru pus pe pauză",
-            "backOn": "Revine pe"
+            "backOn": "Revine pe",
+            "runsLast90Days": "Rulări, ultimele 90 de zile"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {Spațiul dumneavoastră de lucru {brand} revine mâine} other {Spațiul dumneavoastră de lucru {brand} revine pe {date}}}",
         "switchToYearly": "Economisiți {percent}% la {brand} cu planul anual",
         "referralInvite": "Oferiți unui prieten o lună de {brand} și primiți și dumneavoastră una",
+        "usageReview": "{months} luni de {brand}: ce au făcut coworkerii dumneavoastră",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -455,5 +457,25 @@
         "body": "Cunoașteți pe cineva care ar putea folosi și el coworkeri? Trimiteți-i linkul dumneavoastră.",
         "button": "Vedeți recomandările dumneavoastră",
         "footnote": "Doar un cont nou poate folosi linkul dumneavoastră. Lunile se scad din următoarele facturi."
+    },
+    "usageReview": {
+        "preview": "După {months} luni, ce au făcut coworkerii dumneavoastră",
+        "heading": "{months} luni de {brand}",
+        "headingNamed": "{firstName}, {months} luni cu {brand}",
+        "body": "Iată ce au făcut coworkerii dumneavoastră pentru dumneavoastră.",
+        "coworkers": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "runs": "{count, plural, one {# rulare reușită} few {# rulări reușite} other {# de rulări reușite}}",
+        "highlight": {
+            "storage": "Discul mașinii dumneavoastră este plin în proporție de {percent}%. Încă {gb} GB costă {price} pe {period, select, year {an} other {lună}}, iar fiecare fișier rămâne unde este.",
+            "linkedin": "Dați unui coworker un cont LinkedIn de pe care să prospecteze, cu mesaje, invitații și căutare de profiluri, pentru {price} pe {period, select, year {an} other {lună}}.",
+            "whatsapp": "Dați unui coworker un număr WhatsApp de pe care să răspundă, cu text, fișiere și mesaje vocale, pentru {price} pe {period, select, year {an} other {lună}}."
+        },
+        "button": {
+            "storage": "Adăugați spațiu de stocare",
+            "linkedin": "Adăugați LinkedIn Pro",
+            "whatsapp": "Adăugați WhatsApp Pro",
+            "open": "Deschideți {brand}"
+        },
+        "referralIntro": "Cunoașteți pe cineva care ar putea folosi coworkeri?"
     }
 }

@@ -76,8 +76,10 @@ function database(tables: Tables, { maxInValues = Infinity, fails = () => false 
     })
 }
 
+// Paid long enough ago to fall in none of the windows the plan emails read (a quarter of a plan, its
+// first weeks): a test about one of them sets its own date.
 function workspace(id: number, overrides: Row = {}): Row {
-    return { id, name: `ws ${id}`, trial_ends_at: null, subscription_status: 'active', subscription_cancel_at: null, first_paid_at: '2026-01-01T00:00:00.000Z', stripe_customer_id: null, onboarded_at: '2026-02-01T00:00:00.000Z', ...overrides }
+    return { id, name: `ws ${id}`, trial_ends_at: null, subscription_status: 'active', subscription_cancel_at: null, first_paid_at: '2026-02-15T00:00:00.000Z', stripe_customer_id: null, onboarded_at: '2026-02-01T00:00:00.000Z', ...overrides }
 }
 
 const RUNNING_TRIAL: Row = { subscription_status: 'trialing', first_paid_at: null, trial_started_at: at(-2 * DAY), trial_ends_at: at(3 * DAY) }

@@ -30,7 +30,8 @@
             "trialEnds": "トライアル終了日",
             "workspace": "ワークスペース",
             "workspacePaused": "ワークスペースの一時停止",
-            "backOn": "再開日"
+            "backOn": "再開日",
+            "runsLast90Days": "実行回数、過去90日間"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {{brand}のワークスペースは明日戻ります} other {{brand}のワークスペースは{date}に戻ります}}",
         "switchToYearly": "年間プランなら{brand}が{percent}%お得",
         "referralInvite": "友だちに{brand}を1か月プレゼント、あなたにも1か月",
+        "usageReview": "{months}か月の{brand}：コワーカーがしてくれたこと",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -455,5 +457,25 @@
         "body": "お知り合いにもコワーカーが役立ちそうですか？ リンクを送ってみましょう。",
         "button": "紹介状況を見る",
         "footnote": "リンクを使えるのは新規アカウントだけです。無料の月は次回以降の請求から差し引かれます。"
+    },
+    "usageReview": {
+        "preview": "{months}か月が経ちました。コワーカーがしてくれたこと",
+        "heading": "{months}か月の{brand}",
+        "headingNamed": "{firstName}さん、{brand}との{months}か月",
+        "body": "コワーカーがあなたのためにしてくれたことです。",
+        "coworkers": "{count, plural, other {#人のコワーカー}}",
+        "runs": "{count, plural, other {成功した実行#回}}",
+        "highlight": {
+            "storage": "マシンのディスクが{percent}%使われています。{gb} GB追加すると{period, select, year {年} other {月}}あたり{price}で、ファイルはそのままの場所に残ります。",
+            "linkedin": "コワーカーにLinkedInアカウントを渡して、メッセージ、招待、プロフィール検索で見込み客を探せます。{period, select, year {年} other {月}}あたり{price}。",
+            "whatsapp": "コワーカーにWhatsApp番号を渡して、テキスト、ファイル、ボイスメッセージで返信できます。{period, select, year {年} other {月}}あたり{price}。"
+        },
+        "button": {
+            "storage": "ストレージを追加",
+            "linkedin": "LinkedIn Proを追加",
+            "whatsapp": "WhatsApp Proを追加",
+            "open": "{brand}を開く"
+        },
+        "referralIntro": "コワーカーが役立ちそうな方はいますか？"
     }
 }

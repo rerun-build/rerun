@@ -30,7 +30,8 @@
             "trialEnds": "Fine della prova",
             "workspace": "Workspace",
             "workspacePaused": "Workspace in pausa",
-            "backOn": "Di nuovo attivo il"
+            "backOn": "Di nuovo attivo il",
+            "runsLast90Days": "Esecuzioni, ultimi 90 giorni"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {Il tuo workspace {brand} torna domani} other {Il tuo workspace {brand} torna il {date}}}",
         "switchToYearly": "Risparmia il {percent}% su {brand} con il piano annuale",
         "referralInvite": "Regala a un amico un mese di {brand} e ricevine uno anche tu",
+        "usageReview": "{months} mesi di {brand}: cosa hanno fatto i tuoi coworker",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -455,5 +457,25 @@
         "body": "Conosci qualcuno che potrebbe usare dei coworker? Mandagli il tuo link.",
         "button": "Vedi i tuoi inviti",
         "footnote": "Solo un nuovo account può usare il tuo link. I mesi vengono scalati dalle tue prossime fatture."
+    },
+    "usageReview": {
+        "preview": "Già {months} mesi, ecco cosa hanno fatto i tuoi coworker",
+        "heading": "{months} mesi di {brand}",
+        "headingNamed": "{firstName}, {months} mesi con {brand}",
+        "body": "Ecco cosa hanno fatto i tuoi coworker per te.",
+        "coworkers": "{count, plural, one {# coworker} other {# coworker}}",
+        "runs": "{count, plural, one {# esecuzione riuscita} other {# esecuzioni riuscite}}",
+        "highlight": {
+            "storage": "Il disco della tua macchina è pieno al {percent}%. {gb} GB in più costano {price} {period, select, year {all'anno} other {al mese}}, e ogni file resta dov'è.",
+            "linkedin": "Dai a un coworker un account LinkedIn da cui fare prospezione, con messaggi, inviti e ricerca di profili, per {price} {period, select, year {all'anno} other {al mese}}.",
+            "whatsapp": "Dai a un coworker un numero WhatsApp da cui rispondere, con testo, file e note vocali, per {price} {period, select, year {all'anno} other {al mese}}."
+        },
+        "button": {
+            "storage": "Aggiungi spazio di archiviazione",
+            "linkedin": "Aggiungi LinkedIn Pro",
+            "whatsapp": "Aggiungi WhatsApp Pro",
+            "open": "Apri {brand}"
+        },
+        "referralIntro": "Conosci qualcuno che potrebbe usare dei coworker?"
     }
 }

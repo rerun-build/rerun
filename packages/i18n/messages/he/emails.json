@@ -30,7 +30,8 @@
             "trialEnds": "הניסיון מסתיים",
             "workspace": "סביבת העבודה",
             "workspacePaused": "סביבת העבודה הושהתה",
-            "backOn": "חוזר ב"
+            "backOn": "חוזר ב",
+            "runsLast90Days": "הרצות, 90 הימים האחרונים"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {סביבת העבודה שלך ב-{brand} חוזרת מחר} other {סביבת העבודה שלך ב-{brand} חוזרת ב-{date}}}",
         "switchToYearly": "חסוך {percent}% ב-{brand} עם התוכנית השנתית",
         "referralInvite": "תן לחבר חודש של {brand}, וקבל גם אתה חודש",
+        "usageReview": "{months} חודשים של {brand}: מה העמיתים שלך עשו",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -455,5 +457,25 @@
         "body": "מישהו שאתה מכיר יכול להשתמש בעמיתים גם? שלח לו את הקישור שלך.",
         "button": "לצפייה בהפניות שלך",
         "footnote": "רק חשבון חדש יכול להשתמש בקישור שלך. החודשים יורדים מהחשבוניות הבאות שלך."
+    },
+    "usageReview": {
+        "preview": "{months} חודשים אחרי, מה העמיתים שלך עשו",
+        "heading": "{months} חודשים של {brand}",
+        "headingNamed": "{firstName}, {months} חודשים עם {brand}",
+        "body": "הנה מה שהעמיתים שלך עשו בשבילך.",
+        "coworkers": "{count, plural, one {עמית אחד} two {שני עמיתים} other {# עמיתים}}",
+        "runs": "{count, plural, one {הרצה מוצלחת אחת} two {שתי הרצות מוצלחות} other {# הרצות מוצלחות}}",
+        "highlight": {
+            "storage": "הדיסק של המכונה שלך מלא ב-{percent}%. עוד {gb} GB עולים {price} {period, select, year {לשנה} other {לחודש}}, וכל קובץ נשאר במקומו.",
+            "linkedin": "תן לעמית חשבון LinkedIn לאיתור לקוחות, עם הודעות, הזמנות וחיפוש פרופילים, ב-{price} {period, select, year {לשנה} other {לחודש}}.",
+            "whatsapp": "תן לעמית מספר WhatsApp למענה, עם טקסט, קבצים והודעות קוליות, ב-{price} {period, select, year {לשנה} other {לחודש}}."
+        },
+        "button": {
+            "storage": "הוספת אחסון",
+            "linkedin": "הוספת LinkedIn Pro",
+            "whatsapp": "הוספת WhatsApp Pro",
+            "open": "פתיחת {brand}"
+        },
+        "referralIntro": "מכיר מישהו שיכול להשתמש בעמיתים?"
     }
 }

@@ -30,7 +30,8 @@
             "trialEnds": "체험 종료 예정일",
             "workspace": "워크스페이스",
             "workspacePaused": "워크스페이스 일시 중지",
-            "backOn": "재개일"
+            "backOn": "재개일",
+            "runsLast90Days": "실행 횟수, 최근 90일"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {{brand} 워크스페이스가 내일 돌아와요} other {{brand} 워크스페이스가 {date}에 돌아와요}}",
         "switchToYearly": "연간 플랜으로 {brand} 비용 {percent}% 절약",
         "referralInvite": "친구에게 {brand} 한 달을 선물하고, 나도 한 달 받으세요",
+        "usageReview": "{months}개월간의 {brand}: 동료가 한 일",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -455,5 +457,25 @@
         "body": "주변에 동료가 필요한 분이 있나요? 링크를 보내 보세요.",
         "button": "추천 현황 보기",
         "footnote": "새 계정만 링크를 사용할 수 있어요. 무료 개월 수는 다음 청구서에서 차감돼요."
+    },
+    "usageReview": {
+        "preview": "벌써 {months}개월, 동료가 한 일",
+        "heading": "{months}개월간의 {brand}",
+        "headingNamed": "{firstName}님, {brand} {months}개월째",
+        "body": "동료가 나를 위해 한 일이에요.",
+        "coworkers": "{count, plural, other {동료 #명}}",
+        "runs": "{count, plural, other {성공한 실행 #회}}",
+        "highlight": {
+            "storage": "머신 디스크가 {percent}% 찼어요. {gb}GB를 더하면 {period, select, year {연} other {월}} {price}이고, 모든 파일은 그대로 있어요.",
+            "linkedin": "동료에게 LinkedIn 계정을 주면 메시지, 초대, 프로필 검색으로 잠재 고객을 찾을 수 있어요. {period, select, year {연} other {월}} {price}.",
+            "whatsapp": "동료에게 WhatsApp 번호를 주면 텍스트, 파일, 음성 메시지로 답할 수 있어요. {period, select, year {연} other {월}} {price}."
+        },
+        "button": {
+            "storage": "저장 공간 추가",
+            "linkedin": "LinkedIn Pro 추가",
+            "whatsapp": "WhatsApp Pro 추가",
+            "open": "{brand} 열기"
+        },
+        "referralIntro": "동료가 필요할 만한 분을 알고 계신가요?"
     }
 }

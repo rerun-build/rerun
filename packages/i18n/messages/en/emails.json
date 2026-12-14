@@ -48,6 +48,7 @@
             "pausedSince": "Paused since",
             "renewsOn": "Renews on",
             "runs": "Runs",
+            "runsLast90Days": "Runs, last 90 days",
             "savedUntil": "Saved until",
             "then": "Then",
             "trialEnded": "Trial ended",
@@ -97,7 +98,8 @@
         "cardAbandonedCardless": "Start your {brand} trial, no card needed",
         "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}",
         "switchToYearly": "Save {percent}% on {brand} with the yearly plan",
-        "referralInvite": "Give a friend a month of {brand}, get one too"
+        "referralInvite": "Give a friend a month of {brand}, get one too",
+        "usageReview": "{months} months of {brand}: what your coworkers did"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -478,5 +480,25 @@
         "body": "Someone you know could use coworkers too? Send them your link.",
         "button": "See your referrals",
         "footnote": "Only a new account can use your link. The months come off your next invoices."
+    },
+    "usageReview": {
+        "preview": "{months} months in, what your coworkers did",
+        "heading": "{months} months of {brand}",
+        "headingNamed": "{firstName}, {months} months with {brand}",
+        "body": "Here is what your coworkers did for you.",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "runs": "{count, plural, one {# successful run} other {# successful runs}}",
+        "highlight": {
+            "storage": "Your machine's disk is {percent}% full. {gb} GB more costs {price} a {period, select, year {year} other {month}}, and every file stays where it is.",
+            "linkedin": "Give a coworker a LinkedIn account to prospect from, with messages, invitations and profile search, for {price} a {period, select, year {year} other {month}}.",
+            "whatsapp": "Give a coworker a WhatsApp number to answer from, with text, files and voice notes, for {price} a {period, select, year {year} other {month}}."
+        },
+        "button": {
+            "storage": "Add storage",
+            "linkedin": "Add LinkedIn Pro",
+            "whatsapp": "Add WhatsApp Pro",
+            "open": "Open {brand}"
+        },
+        "referralIntro": "Know someone who could use coworkers?"
     }
 }

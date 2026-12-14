@@ -39,6 +39,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendTrialEndedEmail: vi.fn(),
     sendTrialEndingEmail: vi.fn(),
     sendTrialFinalNoticeEmail: vi.fn(),
+    sendUsageReviewEmail: vi.fn(),
 }))
 vi.mock('@/lib/templates/email-card', () => ({ warmTemplateEmailCards: vi.fn() }))
 vi.mock('@/lib/templates/recommend', () => ({ loadRecommendCandidates: vi.fn(), recommendTemplates: vi.fn() }))
@@ -73,6 +74,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         subscriptionPaid: false,
         firstPaidAt: null,
         planInterval: null,
+        lifetimeSince: null,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
         paymentFailedAt: null,
@@ -262,6 +264,12 @@ describe('deliverLifecycleEmail', () => {
             await expect(deliver(input('referral_invite', { snapshot: { subscriptionPaid: false } }))).resolves.toEqual({ sent: false, reason: 'no plan to take the months off' })
             await expect(deliver(input('referral_invite', { snapshot: { subscriptionPaid: true, subscriptionCancelAt: new Date(NOW.getTime() + 5 * 24 * HOUR) } }))).resolves.toEqual({ sent: false, reason: 'no plan to take the months off' })
             expect(emails.sendReferralInviteEmail).not.toHaveBeenCalled()
+        })
+
+        it('drops the quarterly review of a plan that is over or ending', async () => {
+            await expect(deliver(input('usage_review_3m', { snapshot: { subscriptionPaid: false } }))).resolves.toEqual({ sent: false, reason: 'no plan running' })
+            await expect(deliver(input('usage_review_6m', { snapshot: { subscriptionPaid: true, subscriptionCancelAt: new Date(NOW.getTime() + 5 * 24 * HOUR) } }))).resolves.toEqual({ sent: false, reason: 'no plan running' })
+            expect(emails.sendUsageReviewEmail).not.toHaveBeenCalled()
         })
 
         it('drops the idle nudge when the agent has run since', async () => {

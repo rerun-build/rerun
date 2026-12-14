@@ -30,7 +30,8 @@
             "trialEnds": "Deneme bitişi",
             "workspace": "Çalışma alanı",
             "workspacePaused": "Çalışma alanı duraklatıldı",
-            "backOn": "Dönüş tarihi"
+            "backOn": "Dönüş tarihi",
+            "runsLast90Days": "Çalıştırmalar, son 90 gün"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {{brand} çalışma alanınız yarın geri dönüyor} other {{brand} çalışma alanınız {date} tarihinde geri dönüyor}}",
         "switchToYearly": "Yıllık planla {brand}'da %{percent} tasarruf edin",
         "referralInvite": "Bir arkadaşınıza bir ay {brand} hediye edin, siz de bir ay kazanın",
+        "usageReview": "{months} aylık {brand}: coworker'larınız neler yaptı",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -455,5 +457,25 @@
         "body": "Tanıdığınız birinin de coworker'lara ihtiyacı olabilir mi? Ona bağlantınızı gönderin.",
         "button": "Davetlerinizi görün",
         "footnote": "Bağlantınızı yalnızca yeni bir hesap kullanabilir. Aylar sonraki faturalarınızdan düşülür."
+    },
+    "usageReview": {
+        "preview": "{months} aydır birlikteyiz, coworker'larınız neler yaptı",
+        "heading": "{months} aylık {brand}",
+        "headingNamed": "{firstName}, {brand} ile {months} ay",
+        "body": "Coworker'larınızın sizin için yaptıkları burada.",
+        "coworkers": "{count, plural, one {# coworker} other {# coworker}}",
+        "runs": "{count, plural, one {# başarılı çalıştırma} other {# başarılı çalıştırma}}",
+        "highlight": {
+            "storage": "Makinenizin diski %{percent} dolu. {gb} GB daha {period, select, year {yılda} other {ayda}} {price} tutar ve her dosya olduğu yerde kalır.",
+            "linkedin": "Bir coworker'a mesajlar, davetler ve profil aramasıyla potansiyel müşteri bulması için LinkedIn hesabı verin, {period, select, year {yılda} other {ayda}} {price}.",
+            "whatsapp": "Bir coworker'a metin, dosya ve sesli notlarla yanıt vermesi için WhatsApp numarası verin, {period, select, year {yılda} other {ayda}} {price}."
+        },
+        "button": {
+            "storage": "Depolama ekle",
+            "linkedin": "LinkedIn Pro ekle",
+            "whatsapp": "WhatsApp Pro ekle",
+            "open": "{brand}'ı aç"
+        },
+        "referralIntro": "Coworker'lara ihtiyacı olabilecek birini tanıyor musunuz?"
     }
 }

@@ -41,6 +41,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         subscriptionPaid: false,
         firstPaidAt: null,
         planInterval: null,
+        lifetimeSince: null,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
         paymentFailedAt: null,
@@ -630,5 +631,29 @@ describe('referral_invite', () => {
         expect(pickLifecycleEmail(subscriber({ planInterval: 'lifetime' }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ subscriptionCancelAt: ahead(10 * DAY) }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ sent: [sent('referral_invite', { sentAt: ago(300 * DAY) })] }), NOW)).toBeNull()
+    })
+})
+
+describe('usage_review', () => {
+    const subscriber = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(400 * DAY), planInterval: 'monthly', firstPaidAt: new Date('2026-06-02T12:00:00.000Z'), ...overrides })
+
+    it('reviews each quarter of a plan, counted from its first payment', () => {
+        expect(pickLifecycleEmail(subscriber(), NOW)?.sequenceKey).toBe('usage_review_3m')
+        expect(pickLifecycleEmail(subscriber({ firstPaidAt: new Date('2026-03-02T12:00:00.000Z') }), NOW)?.sequenceKey).toBe('usage_review_6m')
+        expect(pickLifecycleEmail(subscriber({ firstPaidAt: new Date('2025-09-01T12:00:00.000Z') }), NOW)?.sequenceKey).toBe('usage_review_12m')
+        expect(pickLifecycleEmail(subscriber({ firstPaidAt: new Date('2026-07-02T12:00:00.000Z') }), NOW)).toBeNull()
+    })
+
+    it('counts a lifetime deal from its redeem, never in its first 60 days', () => {
+        const lifetime = subscriber({ planInterval: 'lifetime', firstPaidAt: null, lifetimeSince: new Date('2026-06-02T12:00:00.000Z') })
+        expect(pickLifecycleEmail(lifetime, NOW)?.sequenceKey).toBe('usage_review_3m')
+        expect(pickLifecycleEmail({ ...lifetime, lifetimeSince: null }, NOW)).toBeNull()
+    })
+
+    it('goes to the founder of a plan that renews, once per quarter', () => {
+        expect(pickLifecycleEmail(subscriber({ isFounder: false }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ subscriptionCancelAt: ahead(10 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_review_3m', { sentAt: ago(2 * DAY), recipientId: 'user-2' })] }), NOW)).toBeNull()
     })
 })

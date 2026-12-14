@@ -30,7 +30,8 @@
             "trialEnds": "試用結束日",
             "workspace": "工作區",
             "workspacePaused": "工作區暫停",
-            "backOn": "恢復日期"
+            "backOn": "恢復日期",
+            "runsLast90Days": "執行次數，近 90 天"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {您的 {brand} 工作區明天回來} other {您的 {brand} 工作區將於 {date} 回來}}",
         "switchToYearly": "年付方案，{brand} 可省 {percent}%",
         "referralInvite": "送朋友一個月 {brand}，您也能得到一個月",
+        "usageReview": "{months} 個月的 {brand}：您的同事做了什麼",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
@@ -455,5 +457,25 @@
         "body": "您認識的人也需要同事嗎？把您的連結傳給他們。",
         "button": "查看您的推薦",
         "footnote": "只有新帳號才能使用您的連結。贈送的月數會從您之後的帳單中抵扣。"
+    },
+    "usageReview": {
+        "preview": "已用 {months} 個月，您的同事做了什麼",
+        "heading": "{months} 個月的 {brand}",
+        "headingNamed": "{firstName}，與 {brand} 的 {months} 個月",
+        "body": "這是您的同事為您做的事。",
+        "coworkers": "{count, plural, other {# 位同事}}",
+        "runs": "{count, plural, other {成功執行 # 次}}",
+        "highlight": {
+            "storage": "您的機器磁碟已使用 {percent}%。多 {gb} GB 每{period, select, year {年} other {月}}只需 {price}，所有檔案都留在原處。",
+            "linkedin": "給同事一個 LinkedIn 帳號用來開發客戶，支援訊息、邀請和搜尋個人檔案，每{period, select, year {年} other {月}} {price}。",
+            "whatsapp": "給同事一個 WhatsApp 號碼用來回覆，支援文字、檔案和語音訊息，每{period, select, year {年} other {月}} {price}。"
+        },
+        "button": {
+            "storage": "增加儲存空間",
+            "linkedin": "新增 LinkedIn Pro",
+            "whatsapp": "新增 WhatsApp Pro",
+            "open": "開啟 {brand}"
+        },
+        "referralIntro": "您認識需要同事的人嗎？"
     }
 }

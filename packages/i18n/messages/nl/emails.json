@@ -30,7 +30,8 @@
             "trialEnds": "Proefperiode eindigt",
             "workspace": "Workspace",
             "workspacePaused": "Workspace gepauzeerd",
-            "backOn": "Terug op"
+            "backOn": "Terug op",
+            "runsLast90Days": "Runs, laatste 90 dagen"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {Je {brand}-workspace is morgen terug} other {Je {brand}-workspace is terug op {date}}}",
         "switchToYearly": "Bespaar {percent}% op {brand} met het jaarplan",
         "referralInvite": "Geef een vriend een maand {brand} en krijg er zelf ook een",
+        "usageReview": "{months} maanden {brand}: wat je coworkers deden",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -455,5 +457,25 @@
         "body": "Kan iemand die je kent ook coworkers gebruiken? Stuur diegene je link.",
         "button": "Bekijk je verwijzingen",
         "footnote": "Alleen een nieuw account kan je link gebruiken. De maanden gaan van je volgende facturen af."
+    },
+    "usageReview": {
+        "preview": "{months} maanden verder, dit deden je coworkers",
+        "heading": "{months} maanden {brand}",
+        "headingNamed": "{firstName}, {months} maanden met {brand}",
+        "body": "Dit deden je coworkers voor je.",
+        "coworkers": "{count, plural, one {# coworker} other {# coworkers}}",
+        "runs": "{count, plural, one {# geslaagde run} other {# geslaagde runs}}",
+        "highlight": {
+            "storage": "De schijf van je machine is voor {percent}% vol. {gb} GB extra kost {price} per {period, select, year {jaar} other {maand}}, en elk bestand blijft waar het is.",
+            "linkedin": "Geef een coworker een LinkedIn-account om vanaf te prospecteren, met berichten, uitnodigingen en profielen zoeken, voor {price} per {period, select, year {jaar} other {maand}}.",
+            "whatsapp": "Geef een coworker een WhatsApp-nummer om vanaf te antwoorden, met tekst, bestanden en spraakberichten, voor {price} per {period, select, year {jaar} other {maand}}."
+        },
+        "button": {
+            "storage": "Opslag toevoegen",
+            "linkedin": "LinkedIn Pro toevoegen",
+            "whatsapp": "WhatsApp Pro toevoegen",
+            "open": "{brand} openen"
+        },
+        "referralIntro": "Ken je iemand die coworkers kan gebruiken?"
     }
 }

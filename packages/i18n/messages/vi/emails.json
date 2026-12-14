@@ -30,7 +30,8 @@
             "trialEnds": "Dùng thử kết thúc",
             "workspace": "Workspace",
             "workspacePaused": "Workspace bị tạm dừng",
-            "backOn": "Quay lại vào"
+            "backOn": "Quay lại vào",
+            "runsLast90Days": "Lượt chạy, 90 ngày qua"
         }
     },
     "subjects": {
@@ -73,6 +74,7 @@
         "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} của bạn quay lại vào ngày mai} other {Workspace {brand} của bạn quay lại vào {date}}}",
         "switchToYearly": "Tiết kiệm {percent}% khi dùng {brand} với gói năm",
         "referralInvite": "Tặng bạn bè một tháng {brand}, bạn cũng nhận một tháng",
+        "usageReview": "{months} tháng với {brand}: các coworker của bạn đã làm gì",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -455,5 +457,25 @@
         "body": "Có ai bạn biết cũng cần coworker không? Hãy gửi liên kết của bạn cho họ.",
         "button": "Xem lượt giới thiệu của bạn",
         "footnote": "Chỉ tài khoản mới mới dùng được liên kết của bạn. Số tháng được trừ vào các hóa đơn tiếp theo."
+    },
+    "usageReview": {
+        "preview": "Đã {months} tháng, đây là những gì các coworker của bạn đã làm",
+        "heading": "{months} tháng với {brand}",
+        "headingNamed": "{firstName}, {months} tháng với {brand}",
+        "body": "Đây là những gì các coworker đã làm cho bạn.",
+        "coworkers": "{count, plural, other {# coworker}}",
+        "runs": "{count, plural, other {# lượt chạy thành công}}",
+        "highlight": {
+            "storage": "Ổ đĩa của máy bạn đã đầy {percent}%. Thêm {gb} GB có giá {price} mỗi {period, select, year {năm} other {tháng}}, và mọi tệp vẫn ở nguyên chỗ.",
+            "linkedin": "Cấp cho một coworker một tài khoản LinkedIn để tìm khách hàng tiềm năng, với tin nhắn, lời mời và tìm hồ sơ, giá {price} mỗi {period, select, year {năm} other {tháng}}.",
+            "whatsapp": "Cấp cho một coworker một số WhatsApp để trả lời, với văn bản, tệp và tin nhắn thoại, giá {price} mỗi {period, select, year {năm} other {tháng}}."
+        },
+        "button": {
+            "storage": "Thêm dung lượng lưu trữ",
+            "linkedin": "Thêm LinkedIn Pro",
+            "whatsapp": "Thêm WhatsApp Pro",
+            "open": "Mở {brand}"
+        },
+        "referralIntro": "Bạn có biết ai cần coworker không?"
     }
 }

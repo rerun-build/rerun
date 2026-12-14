@@ -1,5 +1,6 @@
 import ReferralInvite from "../../emails/referral-invite";
 import SwitchToYearly from "../../emails/switch-to-yearly";
+import UsageReview from "../../emails/usage-review";
 import { type EmailPreview, APP_URL, BILLING_URL } from "./shared";
 
 // The paying customers: the yearly price, a referral, a review of what the coworkers did.
@@ -15,5 +16,40 @@ export const CUSTOMER_PREVIEWS: EmailPreview[] = [
     group: "Refer a friend",
     label: "Three weeks into paying",
     element: <ReferralInvite firstName="Ada" link={`${APP_URL}/i/ada`} cap={12} referralsUrl={`${APP_URL}/?billing=referrals`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+  },
+  {
+    id: "usage-review/linkedin",
+    group: "Quarterly review",
+    label: "Three months, LinkedIn Pro put forward",
+    element: (
+      <UsageReview
+        firstName="Ada"
+        months={3}
+        runs={412}
+        coworkers={4}
+        highlight={{ kind: "linkedin", price: "$9.00", perYear: false }}
+        actionUrl={`${APP_URL}/?app=linkedin`}
+        referral={{ link: `${APP_URL}/i/ada`, cap: 12 }}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
+  },
+  {
+    id: "usage-review/storage-lifetime",
+    group: "Quarterly review",
+    label: "A year, disk filling up, no referral",
+    element: (
+      <UsageReview
+        firstName={null}
+        months={12}
+        runs={3150}
+        coworkers={9}
+        highlight={{ kind: "storage", percent: 78, gb: 50, price: "$10.00", perYear: false }}
+        actionUrl={`${APP_URL}/?billing=storage`}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
   },
 ];

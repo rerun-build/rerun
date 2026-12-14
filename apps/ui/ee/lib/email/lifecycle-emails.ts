@@ -23,6 +23,7 @@ import {
     TrialEnding,
     TrialFinalNotice,
     TrialStarted,
+    UsageReview,
     WorkspacePaused,
     founderNote,
     renderEmail,
@@ -30,6 +31,7 @@ import {
     type RecommendedTemplate,
     type TrialEndedReason,
     type TrialSummary,
+    type UsageHighlight,
 } from '@rerun/emails'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 import { emailTranslator, type EmailTranslator } from '@rerun/emails/i18n'
@@ -42,7 +44,7 @@ import { failureMarker, sendThrottled } from '@/lib/email/throttle'
 import { listUnsubscribeHeaders } from '@/lib/email/unsubscribeToken'
 import { LIFECYCLE_SEQUENCES, type LifecycleSequenceKey } from '@/ee/lib/lifecycle/sequences'
 
-export type { RecommendedTemplate, TrialEndedReason, TrialSummary }
+export type { RecommendedTemplate, TrialEndedReason, TrialSummary, UsageHighlight }
 
 // `unsubscribeUrl` is null for the mandatory end-of-access notices. They travel without a
 // List-Unsubscribe header rather than offering an opt-out the sweeper then ignores. Without a locale
@@ -244,4 +246,13 @@ export function sendSwitchToYearlyEmail(recipient: Recipient, input: { firstName
 
 export function sendReferralInviteEmail(recipient: Recipient, input: { firstName: string | null; link: string; cap: number; referralsUrl: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'referral_invite', translatorFor(recipient)('subjects.referralInvite'), React.createElement(ReferralInvite, { ...input, ...frameOf(recipient) }))
+}
+
+// One email for the four quarters, so the rung it was sent for travels with it.
+export function sendUsageReviewEmail(
+    recipient: Recipient,
+    key: LifecycleSequenceKey,
+    input: { firstName: string | null; months: number; runs?: number; coworkers?: number; highlight?: UsageHighlight; actionUrl: string; referral?: { link: string; cap: number }; boardUrl?: string },
+): Promise<SendEmailResult> {
+    return deliver(recipient, key, translatorFor(recipient)('subjects.usageReview', { months: input.months }), React.createElement(UsageReview, { ...input, ...frameOf(recipient) }))
 }

@@ -31,15 +31,17 @@ import {
     sendTrialEndedEmail,
     sendTrialEndingEmail,
     sendTrialFinalNoticeEmail,
+    sendUsageReviewEmail,
     sendWorkspacePausedEmail,
+    type UsageHighlight,
 } from '@/ee/lib/email/lifecycle-emails'
 import { actionLinkUrl } from '@/ee/lib/billing/action-link'
 import { REFERRAL_MONTHS_CAP, referralLink } from '@/ee/lib/billing/referral'
 import { ensureReferralCode, userById } from '@/ee/services/referral-attach.service'
 import { isMoreTimeOffered, loadMoreTimeFacts, MORE_TIME_DAYS } from '@/ee/lib/billing/more-time'
-import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
+import { arePaidAppsOffered, isStoragePackOffered, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
-import { formatAmount, isWhiteLabel, yearlyDiscountPercent, type Brand } from '@rerun/contracts'
+import { formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlyDiscountPercent, type Brand } from '@rerun/contracts'
 import { FOUNDER_SENDER } from '@rerun/cloud/senders'
 import { isRetriableFailure } from '@/lib/email/throttle'
 import { buildUnsubscribeUrl } from '@/lib/email/unsubscribeToken'
@@ -56,13 +58,15 @@ import { loadRecommendCandidates, recommendTemplates } from '@/lib/templates/rec
 import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
 import { loadRecipient, type LifecycleRecipient } from './recipient'
 import { activeDaysWithin } from './activity'
-import { LIFECYCLE_SEQUENCES } from './sequences'
+import { LIFECYCLE_SEQUENCES, USAGE_REVIEW_MONTHS, type UsageReviewKey } from './sequences'
+import { usageHighlightOf } from './usage-review'
 import { recordLifecycleEmail } from './store'
 import { DAYS_PER_STEP, REWARDED_STEPS, rewardsOf, type RewardedStepId } from '@/lib/onboarding/getting-started'
 import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
-import { selectMany } from '@/supabase/supabase-helpers'
-import type { UserRow, WorkspaceRow } from './discovery'
+import { selectAll, selectCount, selectMany } from '@/supabase/supabase-helpers'
+import { PAID_APP_PARAM } from '@/lib/apps/types'
+import { RUN_COMPLETION_EVENTS, type UserRow, type WorkspaceRow } from './discovery'
 
 type Client = SupabaseClient<Database>
 
@@ -208,6 +212,35 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const link = await referralLinkOf(candidate.workspaceId, candidate.userId, appUrl)
             if (!link) return { skip: 'no account to name the link after' }
             return { send: () => sendReferralInviteEmail(to, { firstName: recipient.firstName, link, cap: REFERRAL_MONTHS_CAP, referralsUrl: `${appUrl}/?billing=referrals` }) }
+        }
+
+        case 'usage_review_3m':
+        case 'usage_review_6m':
+        case 'usage_review_9m':
+        case 'usage_review_12m': {
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            if (!workspace || !snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no plan running' }
+            const lifetime = snapshot.planInterval === 'lifetime'
+            const [runs, highlight, link] = await Promise.all([
+                successfulRunsSince(supabase, candidate.workspaceId, new Date(now.getTime() - USAGE_REVIEW_RUNS_MS)),
+                usageHighlight(supabase, workspace, snapshot.planInterval === 'yearly'),
+                // A lifetime deal earns no free months: no invoice to take them off.
+                lifetime ? null : referralLinkOf(candidate.workspaceId, candidate.userId, appUrl),
+            ])
+            const boardUrl = await banner('working')
+            return {
+                send: () =>
+                    sendUsageReviewEmail(to, candidate.sequenceKey, {
+                        firstName: recipient.firstName,
+                        months: USAGE_REVIEW_MONTHS[candidate.sequenceKey as UsageReviewKey],
+                        runs,
+                        coworkers: snapshot.agentCount > 0 ? snapshot.agentCount : undefined,
+                        highlight: highlight ?? undefined,
+                        actionUrl: highlight ? highlightUrl(appUrl, highlight) : appUrl,
+                        referral: link ? { link, cap: REFERRAL_MONTHS_CAP } : undefined,
+                        boardUrl,
+                    }),
+            }
         }
 
         case 'agent_recommendations': {
@@ -494,6 +527,51 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'payment_failed':
             return { skip: 'sent inline, never from the sweeper' }
     }
+}
+
+// The quarterly review counts the runs of the quarter it closes.
+const USAGE_REVIEW_RUNS_MS = 90 * 24 * 60 * 60_000
+
+// Undefined when the count cannot be read: the email then leaves the line out.
+async function successfulRunsSince(supabase: Client, workspaceId: number, since: Date): Promise<number | undefined> {
+    const { data, error } = await selectCount(supabase, 'notifications', { workspace_id: workspaceId, created_at: { gte: since.toISOString() }, agent_id: { notNull: true }, event: RUN_COMPLETION_EVENTS, kind: 'done' })
+    if (error) console.error('[lifecycle] could not count the runs', workspaceId, error)
+    return error || data === null ? undefined : data
+}
+
+// The share of its disk the machine uses. Read through a dynamic import: only Rerun Cloud reads a
+// machine, its module is no part of this task's static graph, and a read that fails leaves storage out.
+async function diskShareOf(workspaceId: number): Promise<number | null> {
+    try {
+        const { readMachine } = await import('@rerun/cloud/engines')
+        const machine = await readMachine(workspaceId)
+        return machine?.usedDiskGib != null && machine.diskGib > 0 ? machine.usedDiskGib / machine.diskGib : null
+    } catch (err) {
+        console.error('[lifecycle] could not read the machine', workspaceId, err)
+        return null
+    }
+}
+
+async function usageHighlight(supabase: Client, workspace: WorkspaceRow, yearly: boolean): Promise<UsageHighlight | null> {
+    const [diskShare, apps] = await Promise.all([diskShareOf(workspace.id), selectAll(supabase, 'workspace_apps', ['app_slug', 'slots'] as const, { workspace_id: workspace.id }, { column: 'app_slug' })])
+    if (apps.error) console.error('[lifecycle] could not read the app slots', workspace.id, apps.error)
+    const slotsOf = (slug: string) => (apps.data ?? []).find(row => row.app_slug === slug)?.slots ?? 0
+    const kind = usageHighlightOf({
+        diskShare,
+        storageOffered: isStoragePackOffered(workspace),
+        // An unread slot count must not offer what the workspace may already have.
+        appsOffered: !apps.error && arePaidAppsOffered(workspace),
+        linkedinSlots: slotsOf('linkedin'),
+        whatsappSlots: slotsOf('whatsapp'),
+    })
+    if (!kind) return null
+    const prices = PLAN_PRICES_CENTS[yearly ? 'yearly' : 'monthly']
+    if (kind === 'storage') return { kind, percent: Math.round((diskShare ?? 0) * 100), gb: STORAGE_PACK_GIB, price: formatAmount(prices.storage_pack, PLAN_CURRENCY), perYear: yearly }
+    return { kind, price: formatAmount(kind === 'linkedin' ? prices.linkedin_slot : prices.whatsapp_slot, PLAN_CURRENCY), perYear: yearly }
+}
+
+function highlightUrl(appUrl: string, highlight: UsageHighlight): string {
+    return highlight.kind === 'storage' ? `${appUrl}/?billing=storage` : `${appUrl}/?${PAID_APP_PARAM}=${highlight.kind}`
 }
 
 // The person's own link, minted now if they never opened Refer a friend: the code is named after them.
