@@ -117,6 +117,21 @@ One execution: its status, output, error, token usage and cost.
 
 Run statuses are `running`, `done`, `error` and `cancelled`. `costUsd` is the model cost of that run, and is `null` while it is still running.
 
+A run that is still `running` also returns `toolCallsSoFar`, the number of tools it has called so far, `lastToolCallAt`, when the last of them finished (`null` before the first), and a `note`. On a Claude or ChatGPT subscription the whole turn is one step: `steps`, the tokens and `output` stay empty until it ends, and these two fields are how you tell a run that is working from one that is stuck.
+
+```json Response while a run is working
+{
+  "runId": "…",
+  "status": "running",
+  "steps": 0,
+  "inputTokens": null,
+  "output": null,
+  "toolCallsSoFar": 12,
+  "lastToolCallAt": "2026-12-12T12:51:40.112Z",
+  "note": "Still running. …"
+}
+```
+
 The run of a [script](/api/tools/schedules) has no model: its `provider`, `model`, tokens and `costUsd` are `null`, its `sessionId` is empty, `exitCode` is the code its command ended with (`124` when it was stopped at its limit, `null` when it never ran or was stopped) and `output` the last 64,000 characters it printed. On any other run `exitCode` is `null`.
 
 ## cancel_run

@@ -510,7 +510,7 @@ const AGENT_TOOL_DEFS = [
     },
     {
         name: 'get_run',
-        description: 'One execution: its final output, status, error, token usage and cost. Set includeToolCalls to also get every tool the coworker called with its input and result, which is what you read when the output is not what you expected. Each input and result is cut at 2,000 characters with a [truncated] marker: a preview to diagnose from, not the full payload.',
+        description: 'One execution: its final output, status, error, token usage and cost. While it runs, toolCallsSoFar and lastToolCallAt tell whether it is moving: on a Claude or ChatGPT subscription its steps, tokens and output only land when its turn ends. Set includeToolCalls to also get every tool the coworker called with its input and result, which is what you read when the output is not what you expected. Each input and result is cut at 2,000 characters with a [truncated] marker: a preview to diagnose from, not the full payload.',
         inputSchema: {
             type: 'object',
             properties: { agentId: { type: 'string' }, runId: { type: 'string' }, includeToolCalls: { type: 'boolean' } },

@@ -26,6 +26,10 @@ const DEFAULT_WAIT_SECONDS = 120
 // while the run carries on (RER-816).
 const MAX_WAIT_SECONDS = 150
 
+// A Claude or ChatGPT subscription runs its whole turn as one step: its steps, tokens and output
+// land when the turn ends, while each tool call is written as it finishes (RER-1097).
+const RUNNING_NOTE = 'Still running. On a Claude or ChatGPT subscription, steps, tokens and output are written when the turn ends: toolCallsSoFar and lastToolCallAt show its progress until then.'
+
 const ARCHIVED_CONVERSATION = 'This conversation is archived: restore it with restore_conversation before sending to it, or start a new one without sessionId.'
 
 async function waitForRun(conn: EngineConnection, engineAgentId: string, runId: string, waitSeconds: number): Promise<EngineRunDetail> {
@@ -123,6 +127,7 @@ export const runTools: Record<string, AccountToolHandler> = {
         return {
             ...projectRun(run),
             output: run.output ?? null,
+            ...(run.status === 'running' && run.toolCallCount !== undefined ? { toolCallsSoFar: run.toolCallCount, lastToolCallAt: run.lastToolCallAt ?? null, note: RUNNING_NOTE } : {}),
             ...(toolCalls
                 ? {
                       // A run's own tool results are unbounded, and a run that itself read
