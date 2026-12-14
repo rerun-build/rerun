@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} ist gesperrt",
         "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht",
         "organizationBillingAppsPack": "Deine {organization}-Apps sind unterwegs",
-        "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}",
+        "machineDisk": "Die Festplatte von {workspace} ist zu {percent} voll",
         "runAlert": "Warnung: {sentence}",
         "workspacePaused": "Dein {brand}-Workspace ist pausiert, alles bleibt bis zum {keptUntil} erhalten",
         "connectAi": "Verbinde deine KI und {agentName} legt los",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "Die Festplatte deiner Maschine ist zu {percent} voll",
-            "canAdd": "{used} von {total} GB belegt. Füge {gb} GB für {price} im Monat hinzu, bevor sie voll ist: Die Festplatte wächst sofort, nichts startet neu.",
-            "cannotAdd": "{used} von {total} GB belegt. Lösche die Dateien, die deine Coworker nicht mehr brauchen, bevor sie voll ist."
-        },
-        "nearlyFull": {
-            "heading": "Die Festplatte deiner Maschine ist fast voll",
-            "canAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Füge {gb} GB für {price} im Monat hinzu: Die Festplatte wächst sofort, nichts startet neu.",
-            "cannotAdd": "{used} von {total} GB belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern. Lösche die Dateien, die sie nicht mehr brauchen."
-        },
-        "addStorage": "Speicher hinzufügen"
+        "heading": "Die Festplatte deiner Maschine ist zu {percent} voll",
+        "usage": "{used} von {total} GB sind belegt. Ist sie voll, können deine Coworker ihre Arbeit nicht mehr speichern.",
+        "free": "Um Platz zu schaffen, bitte einen deiner Coworker, die alten Dateien zu löschen, die er nicht mehr braucht.",
+        "grow": "Oder gib ihr mehr Platz, deine Dateien bleiben erhalten:",
+        "storageOption": "{gb} GB mehr Speicherplatz für {price} im Monat",
+        "machineOption": "{size, select, medium {Eine mittlere Maschine} large {Eine große Maschine} other {Eine größere Maschine}} für {price} mehr im Monat",
+        "openBilling": "Optionen ansehen"
     },
     "runAlert": {
         "body": "Du hast diese Warnung unter Benachrichtigungen, Warnungen eingerichtet. Dort kannst du sie ändern oder ausschalten.",

@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} מושעה",
         "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
         "organizationBillingAppsPack": "האפליקציות של {organization} בדרך אליכם",
-        "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}",
+        "machineDisk": "הדיסק של {workspace} מלא ב-{percent}",
         "runAlert": "התרעה: {sentence}",
         "workspacePaused": "סביבת העבודה שלך ב-{brand} מושהית, הכול נשמר עד {keptUntil}",
         "connectAi": "לחבר את ה-AI שלך, ו-{agentName} מתחיל לעבוד",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "הדיסק של המכונה שלך מלא ב-{percent}",
-            "canAdd": "בשימוש {used} מתוך {total} GB. הוסיפו {gb} GB תמורת {price} לחודש לפני שהוא יתמלא: הדיסק גדל מיד, שום דבר לא מופעל מחדש.",
-            "cannotAdd": "בשימוש {used} מתוך {total} GB. מחקו את הקבצים שהעמיתים שלכם כבר לא צריכים לפני שהוא יתמלא."
-        },
-        "nearlyFull": {
-            "heading": "הדיסק של המכונה שלך כמעט מלא",
-            "canAdd": "בשימוש {used} מתוך {total} GB. כשהוא יתמלא, העמיתים שלכם לא יוכלו לשמור את העבודה שלהם. הוסיפו {gb} GB תמורת {price} לחודש: הדיסק גדל מיד, שום דבר לא מופעל מחדש.",
-            "cannotAdd": "בשימוש {used} מתוך {total} GB. כשהוא יתמלא, העמיתים שלכם לא יוכלו לשמור את העבודה שלהם. מחקו את הקבצים שהם כבר לא צריכים."
-        },
-        "addStorage": "הוספת אחסון"
+        "heading": "הדיסק של המכונה שלך מלא ב-{percent}",
+        "usage": "{used} מתוך {total} GB בשימוש. כשהוא יתמלא, העמיתים שלך לא יוכלו לשמור את העבודה שלהם.",
+        "free": "כדי לפנות מקום, בקש מאחד העמיתים שלך למחוק את הקבצים הישנים שהוא כבר לא צריך.",
+        "grow": "או תן לה יותר מקום, הקבצים שלך נשמרים:",
+        "storageOption": "{gb} GB אחסון נוסף ב-{price} לחודש",
+        "machineOption": "{size, select, medium {מכונה בינונית} large {מכונה גדולה} other {מכונה גדולה יותר}} ב-{price} נוספים לחודש",
+        "openBilling": "ראה את האפשרויות"
     },
     "runAlert": {
         "body": "הגדרת את ההתרעה הזו בהתראות → התרעות. אפשר לשנות או לכבות אותה שם.",

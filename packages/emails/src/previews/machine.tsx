@@ -30,26 +30,26 @@ export const MACHINE_PREVIEWS: EmailPreview[] = [
     ),
   },
   {
-    id: "machine-disk/filling",
+    id: "machine-disk/grow",
     group: "Machine disk",
-    label: "80% full, storage to buy",
+    label: "90% full, storage and machines to buy",
     element: (
       <MachineDisk
-        level="filling"
-        percent="84%"
-        usedGb="17"
+        percent="92%"
+        usedGb="19"
         totalGb="20"
-        storage={{ gb: 50, price: "$10", url: `${APP_URL}/?billing=storage` }}
+        grow={{ storage: { gb: 50, price: "$10" }, machines: [{ size: "medium", price: "$20" }, { size: "large", price: "$70" }] }}
+        billingUrl={`${APP_URL}/?billing=storage`}
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />
     ),
   },
   {
-    id: "machine-disk/nearly-full",
+    id: "machine-disk/free-space",
     group: "Machine disk",
-    label: "95% full, nothing to buy",
-    element: <MachineDisk level="nearlyFull" percent="96%" usedGb="20" totalGb="20" appUrl={APP_URL} />,
+    label: "90% full, nothing to buy",
+    element: <MachineDisk percent="96%" usedGb="20" totalGb="20" billingUrl={`${APP_URL}/?billing=storage`} appUrl={APP_URL} />,
   },
   {
     id: "run-alert/failures",

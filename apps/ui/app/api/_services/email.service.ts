@@ -118,7 +118,7 @@ export function sendMachineDiskEmail({ to, workspaceName, ...input }: MachineDis
             const t = emailTranslator(input.locale, brand.name)
             return {
                 element: React.createElement(MachineDisk, { ...input, appUrl: brandAppUrl(brand), brand }),
-                subject: t('subjects.machineDisk', { level: input.level, workspace: workspaceName ?? t('common.yourWorkspace'), percent: input.percent }),
+                subject: t('subjects.machineDisk', { workspace: workspaceName ?? t('common.yourWorkspace'), percent: input.percent }),
             }
         },
     })

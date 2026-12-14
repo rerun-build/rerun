@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} is opgeschort",
         "organizationBillingDeletion": "{organization} en zijn workspaces worden verwijderd op {date}",
         "organizationBillingAppsPack": "Je apps van {organization} komen eraan",
-        "machineDisk": "{level, select, nearlyFull {De schijf van {workspace} is bijna vol} other {De schijf van {workspace} is voor {percent} vol}}",
+        "machineDisk": "De schijf van {workspace} is voor {percent} vol",
         "runAlert": "Waarschuwing: {sentence}",
         "workspacePaused": "Je {brand}-workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
         "connectAi": "Koppel je AI en {agentName} gaat aan de slag",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "De schijf van je machine is voor {percent} vol",
-            "canAdd": "{used} van {total} GB is in gebruik. Voeg {gb} GB toe voor {price} per maand voordat hij volloopt: de schijf groeit meteen, er herstart niets.",
-            "cannotAdd": "{used} van {total} GB is in gebruik. Verwijder de bestanden die je coworkers niet meer nodig hebben voordat hij volloopt."
-        },
-        "nearlyFull": {
-            "heading": "De schijf van je machine is bijna vol",
-            "canAdd": "{used} van {total} GB is in gebruik. Zodra hij vol is, kunnen je coworkers hun werk niet meer opslaan. Voeg {gb} GB toe voor {price} per maand: de schijf groeit meteen, er herstart niets.",
-            "cannotAdd": "{used} van {total} GB is in gebruik. Zodra hij vol is, kunnen je coworkers hun werk niet meer opslaan. Verwijder de bestanden die ze niet meer nodig hebben."
-        },
-        "addStorage": "Opslag toevoegen"
+        "heading": "De schijf van je machine is voor {percent} vol",
+        "usage": "{used} van {total} GB is in gebruik. Zodra hij vol is, kunnen je coworkers hun werk niet meer opslaan.",
+        "free": "Om ruimte vrij te maken, vraag je een van je coworkers de oude bestanden te verwijderen die hij niet meer nodig heeft.",
+        "grow": "Of geef hem meer ruimte, je bestanden blijven bewaard:",
+        "storageOption": "{gb} GB extra opslag voor {price} per maand",
+        "machineOption": "{size, select, medium {Een middelgrote machine} large {Een grote machine} other {Een grotere machine}} voor {price} extra per maand",
+        "openBilling": "Bekijk de opties"
     },
     "runAlert": {
         "body": "Je hebt deze waarschuwing ingesteld onder Meldingen, Waarschuwingen. Pas hem daar aan of zet hem uit.",

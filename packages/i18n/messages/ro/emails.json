@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} este suspendată",
         "organizationBillingDeletion": "{organization} și spațiile sale de lucru vor fi șterse pe {date}",
         "organizationBillingAppsPack": "Aplicațiile {organization} sunt pe drum",
-        "machineDisk": "{level, select, nearlyFull {Discul spațiului de lucru {workspace} este aproape plin} other {Discul spațiului de lucru {workspace} este plin în proporție de {percent}}}",
+        "machineDisk": "Discul pentru {workspace} este plin în proporție de {percent}",
         "runAlert": "Alertă: {sentence}",
         "workspacePaused": "Spațiul dumneavoastră de lucru {brand} este pus pe pauză, totul este păstrat până pe {keptUntil}",
         "connectAi": "Conectați-vă AI-ul și {agentName} se apucă de treabă",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "Discul mașinii este plin în proporție de {percent}",
-            "canAdd": "Se folosesc {used} din {total} GB. Adăugați {gb} GB pentru {price} pe lună înainte să se umple: discul crește imediat, nimic nu repornește.",
-            "cannotAdd": "Se folosesc {used} din {total} GB. Ștergeți fișierele de care coworkerii nu mai au nevoie înainte să se umple."
-        },
-        "nearlyFull": {
-            "heading": "Discul mașinii este aproape plin",
-            "canAdd": "Se folosesc {used} din {total} GB. Odată plin, coworkerii nu își mai pot salva munca. Adăugați {gb} GB pentru {price} pe lună: discul crește imediat, nimic nu repornește.",
-            "cannotAdd": "Se folosesc {used} din {total} GB. Odată plin, coworkerii nu își mai pot salva munca. Ștergeți fișierele de care nu mai au nevoie."
-        },
-        "addStorage": "Adăugați spațiu de stocare"
+        "heading": "Discul mașinii dumneavoastră este plin în proporție de {percent}",
+        "usage": "{used} din {total} GB sunt folosiți. Când se umple, coworkerii dumneavoastră nu își mai pot salva munca.",
+        "free": "Pentru a face loc, cereți unuia dintre coworkeri să șteargă fișierele vechi de care nu mai are nevoie.",
+        "grow": "Sau dați-i mai mult spațiu, fișierele dumneavoastră se păstrează:",
+        "storageOption": "Încă {gb} GB de stocare pentru {price} pe lună",
+        "machineOption": "{size, select, medium {O mașină medie} large {O mașină mare} other {O mașină mai mare}} pentru încă {price} pe lună",
+        "openBilling": "Vedeți opțiunile"
     },
     "runAlert": {
         "body": "Ați creat această alertă în Notificări, Alerte. Modificați-o sau dezactivați-o acolo.",

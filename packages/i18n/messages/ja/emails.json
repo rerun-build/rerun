@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization}は停止されました",
         "organizationBillingDeletion": "{organization}とそのワークスペースは{date}に削除されます",
         "organizationBillingAppsPack": "{organization}のアプリをまもなくお届けします",
-        "machineDisk": "{level, select, nearlyFull {{workspace}のディスクがほぼいっぱいです} other {{workspace}のディスク使用率が{percent}に達しました}}",
+        "machineDisk": "{workspace}のディスクが{percent}まで使われています",
         "runAlert": "アラート：{sentence}",
         "workspacePaused": "{brand}のワークスペースを一時停止しました。すべて{keptUntil}まで保存されます",
         "connectAi": "AIを接続すると、{agentName}が仕事を始めます",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "マシンのディスク使用率が{percent}に達しました",
-            "canAdd": "{total}GB中{used}GBを使用中です。いっぱいになる前に、月額{price}で{gb}GBを追加してください。ディスクはすぐに拡張され、再起動は不要です。",
-            "cannotAdd": "{total}GB中{used}GBを使用中です。いっぱいになる前に、コワーカーが不要になったファイルを削除してください。"
-        },
-        "nearlyFull": {
-            "heading": "マシンのディスクがほぼいっぱいです",
-            "canAdd": "{total}GB中{used}GBを使用中です。いっぱいになると、コワーカーは作業を保存できなくなります。月額{price}で{gb}GBを追加してください。ディスクはすぐに拡張され、再起動は不要です。",
-            "cannotAdd": "{total}GB中{used}GBを使用中です。いっぱいになると、コワーカーは作業を保存できなくなります。不要になったファイルを削除してください。"
-        },
-        "addStorage": "ストレージを追加"
+        "heading": "マシンのディスクが{percent}まで使われています",
+        "usage": "{total}GB中{used}GBを使用中です。いっぱいになると、コワーカーは作業を保存できなくなります。",
+        "free": "空き容量を作るには、コワーカーの1人に、不要になった古いファイルを削除するよう頼んでください。",
+        "grow": "または容量を増やしてください。ファイルはそのまま残ります：",
+        "storageOption": "月額{price}でストレージを{gb}GB追加",
+        "machineOption": "{size, select, medium {ミディアムのマシン} large {ラージのマシン} other {より大きなマシン}}：月額{price}の追加",
+        "openBilling": "オプションを見る"
     },
     "runAlert": {
         "body": "このアラートは「通知」の「アラート」で設定されています。変更やオフはそこから行えます。",

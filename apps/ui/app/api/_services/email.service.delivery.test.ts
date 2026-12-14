@@ -39,7 +39,7 @@ const UNSUBSCRIBE = 'https://app.example/unsubscribe?token=t'
 const EMAILS: [string, () => Promise<SendEmailResult>][] = [
     ['notification', () => sendNotificationEmail({ to: TO, kind: 'question', agentName: 'Atlas', message: 'Which one?', unsubscribeUrl: UNSUBSCRIBE, brand: AGENCY })],
     ['budget exhausted', () => sendBudgetExhaustedEmail({ to: TO, workspaceName: 'Acme', creditsUrl: 'https://app.example/?billing=1', unsubscribeUrl: UNSUBSCRIBE })],
-    ['machine disk', () => sendMachineDiskEmail({ to: TO, workspaceName: 'Acme', level: 'filling', percent: '84%', usedGb: '17', totalGb: '20', unsubscribeUrl: UNSUBSCRIBE, brand: AGENCY })],
+    ['machine disk', () => sendMachineDiskEmail({ to: TO, workspaceName: 'Acme', percent: '92%', usedGb: '19', totalGb: '20', billingUrl: 'https://app.agency.test/?billing=storage', unsubscribeUrl: UNSUBSCRIBE, brand: AGENCY })],
     ['run alert', () => sendRunAlertEmail({ to: TO, kind: 'failures', sentence: '3 runs failed in the last 24 hours.', url: 'https://app.example/?notification=1', unsubscribeUrl: UNSUBSCRIBE, brand: AGENCY })],
     ['organization credit out', () => sendOrganizationCreditOutEmail({ to: TO, workspaceName: 'Acme', consoleUrl: 'https://app.example/organization', locale: 'en', brand: AGENCY })],
     ['organization billing', () => sendOrganizationBillingEmail({ to: TO, kind: 'paymentFailed', organizationName: 'Nordlys', actionUrl: 'https://app.example/organization/billing' })],

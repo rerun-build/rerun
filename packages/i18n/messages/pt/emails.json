@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} está suspensa",
         "organizationBillingDeletion": "{organization} e seus workspaces serão apagados em {date}",
         "organizationBillingAppsPack": "Seus apps da {organization} estão a caminho",
-        "machineDisk": "{level, select, nearlyFull {O disco de {workspace} está quase cheio} other {O disco de {workspace} está {percent} cheio}}",
+        "machineDisk": "O disco de {workspace} está {percent} cheio",
         "runAlert": "Alerta: {sentence}",
         "workspacePaused": "Seu workspace do {brand} está pausado, tudo fica guardado até {keptUntil}",
         "connectAi": "Conecte sua IA e {agentName} começa a trabalhar",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "O disco da sua máquina está {percent} cheio",
-            "canAdd": "{used} de {total} GB em uso. Adicione {gb} GB por {price} por mês antes que ele encha: o disco cresce na hora, nada reinicia.",
-            "cannotAdd": "{used} de {total} GB em uso. Apague os arquivos de que seus coworkers não precisam mais antes que ele encha."
-        },
-        "nearlyFull": {
-            "heading": "O disco da sua máquina está quase cheio",
-            "canAdd": "{used} de {total} GB em uso. Quando encher, seus coworkers não poderão mais salvar o trabalho. Adicione {gb} GB por {price} por mês: o disco cresce na hora, nada reinicia.",
-            "cannotAdd": "{used} de {total} GB em uso. Quando encher, seus coworkers não poderão mais salvar o trabalho. Apague os arquivos de que eles não precisam mais."
-        },
-        "addStorage": "Adicionar armazenamento"
+        "heading": "O disco da sua máquina está {percent} cheio",
+        "usage": "{used} de {total} GB estão em uso. Quando encher, seus coworkers não conseguem mais salvar o trabalho deles.",
+        "free": "Para liberar espaço, peça a um dos seus coworkers que apague os arquivos antigos de que não precisa mais.",
+        "grow": "Ou dê mais espaço a ela, seus arquivos são mantidos:",
+        "storageOption": "Mais {gb} GB de armazenamento por {price} por mês",
+        "machineOption": "{size, select, medium {Uma máquina Média} large {Uma máquina Grande} other {Uma máquina maior}} por mais {price} por mês",
+        "openBilling": "Ver as opções"
     },
     "runAlert": {
         "body": "Você criou este alerta em Notificações, Alertas. Altere ou desative por lá.",

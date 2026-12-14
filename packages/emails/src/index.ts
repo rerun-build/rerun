@@ -12,7 +12,7 @@ export type { OrganizationCreditOutProps } from "../emails/organization-credit-o
 export { default as OrganizationBilling, organizationBillingSubject } from "../emails/organization-billing";
 export type { OrganizationBillingKind, OrganizationBillingProps } from "../emails/organization-billing";
 export { default as MachineDisk } from "../emails/machine-disk";
-export type { MachineDiskProps } from "../emails/machine-disk";
+export type { MachineDiskGrowth, MachineDiskProps } from "../emails/machine-disk";
 export { default as RunAlert } from "../emails/run-alert";
 export type { RunAlertProps } from "../emails/run-alert";
 

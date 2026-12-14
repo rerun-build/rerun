@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} đã bị đình chỉ",
         "organizationBillingDeletion": "{organization} và các workspace của nó sẽ bị xóa vào {date}",
         "organizationBillingAppsPack": "Ứng dụng {organization} của bạn sắp có mặt",
-        "machineDisk": "{level, select, nearlyFull {Ổ đĩa của {workspace} sắp đầy} other {Ổ đĩa của {workspace} đã đầy {percent}}}",
+        "machineDisk": "Ổ đĩa của {workspace} đã đầy {percent}",
         "runAlert": "Cảnh báo: {sentence}",
         "workspacePaused": "Workspace {brand} của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
         "connectAi": "Kết nối AI của bạn để {agentName} bắt tay vào việc",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "Ổ đĩa máy của bạn đã đầy {percent}",
-            "canAdd": "Đã dùng {used} trên {total} GB. Hãy thêm {gb} GB với {price} mỗi tháng trước khi đầy: ổ đĩa tăng ngay, không cần khởi động lại.",
-            "cannotAdd": "Đã dùng {used} trên {total} GB. Hãy xóa các tệp mà coworker của bạn không còn cần trước khi đầy."
-        },
-        "nearlyFull": {
-            "heading": "Ổ đĩa máy của bạn gần đầy",
-            "canAdd": "Đã dùng {used} trên {total} GB. Khi đầy, các coworker không thể lưu công việc nữa. Hãy thêm {gb} GB với {price} mỗi tháng: ổ đĩa tăng ngay, không cần khởi động lại.",
-            "cannotAdd": "Đã dùng {used} trên {total} GB. Khi đầy, các coworker không thể lưu công việc nữa. Hãy xóa các tệp họ không còn cần."
-        },
-        "addStorage": "Thêm dung lượng"
+        "heading": "Ổ đĩa của máy bạn đã đầy {percent}",
+        "usage": "Đã dùng {used} trên {total} GB. Khi đầy, các coworker của bạn không thể lưu công việc nữa.",
+        "free": "Để giải phóng dung lượng, hãy nhờ một coworker xóa các tệp cũ mà nó không còn cần.",
+        "grow": "Hoặc cho nó thêm chỗ, tệp của bạn vẫn được giữ nguyên:",
+        "storageOption": "Thêm {gb} GB lưu trữ với {price} một tháng",
+        "machineOption": "{size, select, medium {Máy cỡ Vừa} large {Máy cỡ Lớn} other {Máy lớn hơn}} với thêm {price} một tháng",
+        "openBilling": "Xem các lựa chọn"
     },
     "runAlert": {
         "body": "Bạn đã đặt cảnh báo này trong Thông báo, Cảnh báo. Hãy đổi hoặc tắt ở đó.",

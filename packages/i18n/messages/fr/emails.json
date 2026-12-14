@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} est suspendue",
         "organizationBillingDeletion": "{organization} et ses workspaces seront supprimés le {date}",
         "organizationBillingAppsPack": "Vos apps {organization} arrivent",
-        "machineDisk": "{level, select, nearlyFull {Le disque de {workspace} est presque plein} other {Le disque de {workspace} est plein à {percent}}}",
+        "machineDisk": "Le disque de {workspace} est plein à {percent}",
         "runAlert": "Alerte : {sentence}",
         "workspacePaused": "Votre workspace {brand} est en pause, tout est conservé jusqu'au {keptUntil}",
         "connectAi": "Connectez votre IA et {agentName} se met au travail",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "Le disque de votre machine est plein à {percent}",
-            "canAdd": "{used} Go utilisés sur {total}. Ajoutez {gb} Go pour {price} par mois avant qu’il soit plein : le disque grandit tout de suite, rien ne redémarre.",
-            "cannotAdd": "{used} Go utilisés sur {total}. Supprimez les fichiers dont vos coworkers n’ont plus besoin avant qu’il soit plein."
-        },
-        "nearlyFull": {
-            "heading": "Le disque de votre machine est presque plein",
-            "canAdd": "{used} Go utilisés sur {total}. Une fois plein, vos coworkers ne pourront plus enregistrer leur travail. Ajoutez {gb} Go pour {price} par mois : le disque grandit tout de suite, rien ne redémarre.",
-            "cannotAdd": "{used} Go utilisés sur {total}. Une fois plein, vos coworkers ne pourront plus enregistrer leur travail. Supprimez les fichiers dont ils n’ont plus besoin."
-        },
-        "addStorage": "Ajouter du stockage"
+        "heading": "Le disque de votre machine est plein à {percent}",
+        "usage": "{used} Go sur {total} Go sont utilisés. Une fois plein, vos coworkers ne peuvent plus enregistrer leur travail.",
+        "free": "Pour libérer de la place, demandez à l'un de vos coworkers de supprimer les anciens fichiers dont il n'a plus besoin.",
+        "grow": "Ou donnez-lui plus de place, vos fichiers sont conservés :",
+        "storageOption": "{gb} Go de stockage en plus pour {price} par mois",
+        "machineOption": "{size, select, medium {Une machine moyenne} large {Une machine grande} other {Une machine plus grande}} pour {price} de plus par mois",
+        "openBilling": "Voir les options"
     },
     "runAlert": {
         "body": "Vous avez créé cette alerte dans Notifications, Alertes. Modifiez-la ou désactivez-la à cet endroit.",

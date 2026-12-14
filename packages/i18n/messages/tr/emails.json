@@ -61,7 +61,7 @@
         "organizationBillingSuspended": "{organization} askıya alındı",
         "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
         "organizationBillingAppsPack": "{organization} uygulamalarınız yolda",
-        "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}",
+        "machineDisk": "{workspace} çalışma alanının diski {percent} oranında dolu",
         "runAlert": "Uyarı: {sentence}",
         "workspacePaused": "{brand} çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
         "connectAi": "Yapay zekanızı bağlayın, {agentName} işe koyulsun",
@@ -351,17 +351,13 @@
         }
     },
     "machineDisk": {
-        "filling": {
-            "heading": "Makinenizin diski {percent} dolu",
-            "canAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolmadan ayda {price} karşılığında {gb} GB ekleyin: disk hemen büyür, hiçbir şey yeniden başlamaz.",
-            "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolmadan önce coworker'larınızın artık ihtiyaç duymadığı dosyaları silin."
-        },
-        "nearlyFull": {
-            "heading": "Makinenizin diski neredeyse dolu",
-            "canAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Ayda {price} karşılığında {gb} GB ekleyin: disk hemen büyür, hiçbir şey yeniden başlamaz.",
-            "cannotAdd": "{total} GB’ın {used} GB’ı kullanılıyor. Dolduğunda coworker'larınız işlerini kaydedemez. Artık ihtiyaç duymadıkları dosyaları silin."
-        },
-        "addStorage": "Depolama ekle"
+        "heading": "Makinenizin diski {percent} oranında dolu",
+        "usage": "{used} GB / {total} GB kullanımda. Dolduğunda coworker'larınız çalışmalarını artık kaydedemez.",
+        "free": "Yer açmak için coworker'larınızdan birinden artık ihtiyaç duymadığı eski dosyaları silmesini isteyin.",
+        "grow": "Ya da ona daha fazla alan verin, dosyalarınız korunur:",
+        "storageOption": "Ayda {price} karşılığında {gb} GB ek depolama",
+        "machineOption": "{size, select, medium {Orta boy bir makine} large {Büyük boy bir makine} other {Daha büyük bir makine}} ayda {price} daha fazlasına",
+        "openBilling": "Seçenekleri gör"
     },
     "runAlert": {
         "body": "Bu uyarıyı Bildirimler, Uyarılar bölümünde kurdunuz. Değiştirmek veya kapatmak için oraya gidin.",
