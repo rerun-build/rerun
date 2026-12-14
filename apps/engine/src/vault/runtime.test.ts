@@ -25,6 +25,7 @@ const { vaultDir, vaultItemPath, vaultMcpCredentialsDir, vaultTokenPath, skillDi
 const { forgetVaultCache, getVaultItem } = await import('./store.js')
 const { agentMcpServers, vaultEnvFor } = await import('./runtime.js')
 const { prepareMcpServer } = await import('../tools/mcp.js')
+const { currentBearer } = await import('../tools/mcp-auth.js')
 const { agentProcessEnv } = await import('../agents/process-env.js')
 const { buildSystemPrompt, systemPromptText } = await import('../agents/systemPrompt.js')
 const { agentMcpSpawn } = await import('../tools/mcp-pool.js')
@@ -316,6 +317,16 @@ describe('preparing a Vault server', () => {
         const agent = await loaded(a)
         await prepareMcpServer(a, agentMcpServers(agent)[0], agent.env)
         expect((await getVaultItem(id)).config.status).toBe('needs_auth')
+    })
+
+    it('leaves the item as it is when a server refuses a token it has nothing to refresh with, before its expiry', async () => {
+        const a = await createAgent('Refused bearer')
+        const id = await createItem(linearItem([a]))
+        await saveVaultToken(id, 'linear', { accessToken: 'stale', tokenEndpoint: 'https://auth.test/token', obtainedAt: 0 })
+        const agent = await loaded(a)
+        expect(await currentBearer(a, agentMcpServers(agent)[0], 'stale')).toBe('stale')
+        expect((await getVaultItem(id)).config.status).toBe('active')
+        expect(notified).toEqual([])
     })
 
     it("keeps a sign-in made while a refresh was out, rather than the old lineage's answer", async () => {

@@ -8,7 +8,8 @@ import type { RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.j
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js'
 import type { McpSdkServerConfigWithInstance } from 'ai-sdk-provider-claude-code'
 import type { LoadedAgent, McpServer } from '../agents/types.js'
-import { acquireMcp, agentMcpSpawn, type PooledMcp } from './mcp-pool.js'
+import { acquireMcp, agentMcpSpawn, mcpBearerFor, type PooledMcp } from './mcp-pool.js'
+import type { AgentMcpServer } from '../vault/runtime.js'
 import { mcpToolNameFor, modelReadyMcpTool, type McpCallResult, type McpTool } from './mcp.js'
 import { capToolResult, TOOL_RESULT_CHAR_LIMIT } from './builtin/tool-result-file.js'
 import { logger } from '../lib/logger.js'
@@ -118,12 +119,14 @@ export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: 
 }
 
 // Each server the pool can hold carries its relay; one it cannot reach stays as declared, and the CLI
-// dials it itself as it always did.
-export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>, servers: McpServer[], guard?: GuardText): Promise<RunMcpServer[]> {
+// dials it itself as it always did. `declared` are the servers as the agent declares them, before they
+// were prepared: the relay reads its OAuth bearer from them on every call.
+export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>, servers: McpServer[], guard?: GuardText, declared: AgentMcpServer[] = []): Promise<RunMcpServer[]> {
     const spawn = agentMcpSpawn(agent)
     return Promise.all(
         servers.map(async server => {
-            const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId)
+            const own = declared.find(candidate => candidate.name === server.name)
+            const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId, own ? mcpBearerFor(agent, own) : undefined)
             return relay ? { ...server, relay, guard } : server
         })
     )

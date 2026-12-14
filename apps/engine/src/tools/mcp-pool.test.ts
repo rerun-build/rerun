@@ -19,7 +19,11 @@ const mcp = vi.hoisted(() => ({
     toolNames: ['search'],
     listed: 0,
     listErrors: [] as Error[],
+    refusedBearers: new Set<string>(),
+    calledWith: [] as Array<string | undefined>,
 }))
+
+const refusal = () => Object.assign(new Error('Streamable HTTP error: Error POSTing to endpoint: invalid token'), { code: 401 })
 
 vi.mock('@modelcontextprotocol/sdk/client/stdio.js', () => ({
     StdioClientTransport: class {
@@ -30,21 +34,24 @@ vi.mock('@modelcontextprotocol/sdk/client/stdio.js', () => ({
 }))
 vi.mock('@modelcontextprotocol/sdk/client/streamableHttp.js', () => ({
     StreamableHTTPClientTransport: class {
-        constructor(url: URL) {
-            Object.assign(this, { target: url.href })
+        constructor(url: URL, options?: { requestInit?: { headers?: Record<string, string> } }) {
+            Object.assign(this, { target: url.href, bearer: options?.requestInit?.headers?.Authorization })
         }
     },
 }))
 vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
     Client: class {
         target = ''
+        bearer?: string
         onclose?: () => void
-        async connect(transport: { target: string }) {
+        async connect(transport: { target: string; bearer?: string }) {
             this.target = transport.target
+            this.bearer = transport.bearer
             mcp.connects.push(this.target)
             mcp.clients.push(this)
             if (mcp.hanging.has(this.target)) await new Promise(() => {})
             if (mcp.failing.has(this.target)) throw new Error('ECONNREFUSED')
+            if (mcp.refusedBearers.has(this.bearer ?? 'none')) throw refusal()
         }
         async listTools() {
             mcp.listed++
@@ -54,6 +61,8 @@ vi.mock('@modelcontextprotocol/sdk/client/index.js', () => ({
         }
         async request({ params }: { params: { name: string } }, _schema: unknown, options: unknown) {
             mcp.calls.push({ target: this.target, name: params.name, options })
+            mcp.calledWith.push(this.bearer)
+            if (this.bearer && mcp.refusedBearers.has(this.bearer)) throw refusal()
             if (mcp.callGate) await mcp.callGate
             if (mcp.callError) throw mcp.callError
             return { content: [{ type: 'text', text: `${params.name} ran` }] }
@@ -88,6 +97,8 @@ beforeEach(async () => {
     mcp.toolNames = ['search']
     mcp.listed = 0
     mcp.listErrors.length = 0
+    mcp.refusedBearers.clear()
+    mcp.calledWith.length = 0
 })
 
 afterEach(() => {
@@ -240,8 +251,124 @@ describe('acquireMcp', () => {
         const pooled = await acquireMcp('a1', server('gh'), spawn)
         mcp.clients[0]!.onclose?.()
         mcp.failing.add('https://gh.example/mcp')
-        await expect(pooled!.call('search', {})).rejects.toThrow('server "gh" unreachable')
+        await expect(pooled!.call('search', {})).rejects.toThrow('server "gh" unreachable: ECONNREFUSED')
         expect(mcp.calls).toHaveLength(0)
+    })
+})
+
+// A run can outlive the OAuth token it started with (RER-1131): every call asks for the bearer of
+// the moment, and one the server turns down is refreshed once and the call made again.
+describe('acquireMcp with an OAuth bearer', () => {
+    const oauth = () => server('crm')
+    const STEP = 'call request_mcp_sign_in with its name and end your turn'
+    const bearerOf = (token: () => string) => ({ token: async () => token(), signInStep: STEP })
+    const bearerFrom = (tokens: string[]) => {
+        const asked: Array<string | undefined> = []
+        const token = vi.fn(async (refused?: string) => {
+            asked.push(refused)
+            return refused ? (tokens[tokens.indexOf(refused) + 1] ?? refused) : tokens[0]!
+        })
+        return { bearer: { token, signInStep: STEP }, asked }
+    }
+
+    it('dials with the bearer of the moment, and reconnects once it changed', async () => {
+        let current = 'first'
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearerOf(() => current))
+        current = 'second'
+        await pooled!.call('search', {})
+        await settle()
+        expect(mcp.calledWith).toEqual(['Bearer second'])
+        expect(mcp.connects).toHaveLength(2)
+        expect(mcp.closed).toEqual(['https://crm.example/mcp'])
+    })
+
+    it('keeps the connection while the bearer stays the same', async () => {
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearerOf(() => 'same'))
+        await pooled!.call('search', {})
+        await pooled!.call('search', {})
+        expect(mcp.connects).toHaveLength(1)
+        expect(mcp.calledWith).toEqual(['Bearer same', 'Bearer same'])
+    })
+
+    it('refreshes a bearer refused on a tool call and makes the call once more', async () => {
+        const { bearer, asked } = bearerFrom(['old', 'new'])
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearer)
+        mcp.refusedBearers.add('Bearer old')
+        expect(await pooled!.call('search', {})).toEqual({ content: [{ type: 'text', text: 'search ran' }] })
+        expect(mcp.calledWith).toEqual(['Bearer old', 'Bearer new'])
+        expect(asked).toContain('old')
+    })
+
+    it('refreshes a bearer refused at the handshake of a connection dialed again', async () => {
+        const { bearer } = bearerFrom(['old', 'new'])
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearer)
+        mcp.clients[0]!.onclose?.()
+        mcp.refusedBearers.add('Bearer old')
+        expect(await pooled!.call('search', {})).toEqual({ content: [{ type: 'text', text: 'search ran' }] })
+        expect(mcp.calledWith).toEqual(['Bearer new'])
+    })
+
+    it('says the sign-in was turned down, never an unreachable server, when the refreshed bearer is refused too', async () => {
+        const { bearer } = bearerFrom(['old', 'new'])
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearer)
+        mcp.refusedBearers.add('Bearer old').add('Bearer new')
+        const error = await pooled!.call('search', {}).then(() => null, (e: Error) => e.message)
+        expect(error).toContain('crm refused the sign-in it was called with (HTTP 401)')
+        expect(error).not.toContain('unreachable')
+        expect(mcp.calledWith).toEqual(['Bearer old'])
+    })
+
+    it('tells how this server is signed in again, never the Vault for a server of its own', async () => {
+        const { bearer } = bearerFrom(['old'])
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearer)
+        mcp.refusedBearers.add('Bearer old')
+        const error = await pooled!.call('search', {}).then(() => null, (e: Error) => e.message)
+        expect(error).toContain(STEP)
+        expect(error).not.toContain('Vault')
+    })
+
+    it("leaves a handshake refused without a token in the server's own words", async () => {
+        const pooled = await acquireMcp('a1', server('bare'), spawn)
+        mcp.clients[0]!.onclose?.()
+        mcp.refusedBearers.add('none')
+        const error = await pooled!.call('search', {}).then(() => null, (e: Error) => e.message)
+        expect(error).toContain('Error POSTing to endpoint: invalid token')
+        expect(error).not.toContain('refused the sign-in')
+    })
+
+    it('lets a call out on the old bearer answer before closing its connection', async () => {
+        let current = 'first'
+        let answer!: () => void
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearerOf(() => current))
+        mcp.callGate = new Promise(resolve => (answer = resolve))
+        const long = pooled!.call('search', {})
+        await vi.waitFor(() => expect(mcp.calls).toHaveLength(1))
+        mcp.callGate = null
+        current = 'second'
+        await pooled!.call('search', {})
+        expect(mcp.closed).toEqual([])
+
+        answer()
+        expect(await long).toEqual({ content: [{ type: 'text', text: 'search ran' }] })
+        await settle()
+        expect(mcp.calledWith).toEqual(['Bearer first', 'Bearer second'])
+        expect(mcp.closed).toEqual(['https://crm.example/mcp'])
+    })
+
+    it('makes a refused call once more at most', async () => {
+        const { bearer } = bearerFrom(['old', 'new'])
+        const pooled = await acquireMcp('a1', oauth(), spawn, 'a1', bearer)
+        mcp.refusedBearers.add('Bearer old')
+        mcp.callError = refusal()
+        await expect(pooled!.call('search', {})).rejects.toThrow('refused the sign-in')
+        expect(mcp.calls).toHaveLength(2)
+    })
+
+    it("leaves the refusal of a server dialed without a token in the server's own words", async () => {
+        const pooled = await acquireMcp('a1', server('bare'), spawn)
+        mcp.callError = refusal()
+        await expect(pooled!.call('search', {})).rejects.toThrow('Error POSTing to endpoint: invalid token')
+        expect(mcp.calls).toHaveLength(1)
     })
 })
 

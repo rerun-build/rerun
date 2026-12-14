@@ -139,12 +139,13 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
         return buildTools(ctx)
     })
     // A check-in hands a CLI none of the servers it would start on its own: only the bridged tools.
-    const preparedP = runtime.cli && !readOnly ? Promise.all(agentMcpServers(agent).map(s => prepareMcpServer(agent.id, s, agent.env, agent.hubAgentId))) : Promise.resolve([])
+    const declaredMcp = runtime.cli && !readOnly ? agentMcpServers(agent) : []
+    const preparedP = Promise.all(declaredMcp.map(s => prepareMcpServer(agent.id, s, agent.env, agent.hubAgentId)))
     // Both CLIs reach their servers through the engine's connections, whose relay cuts and saves a
     // long result (RER-587: Codex dialing them itself never saved one). Claude takes the relay in
     // process, Codex over loopback HTTP, which closes with the run even when it ends before the
     // servers are reached. A call Codex makes on the relay stops with the run.
-    const pooledRelaysP = runtime.mcpRelay !== 'none' ? preparedP.then(servers => withPooledRelays(agent, servers, guardText({ caller: agent, signal: attemptSignal }))) : preparedP
+    const pooledRelaysP = runtime.mcpRelay !== 'none' ? preparedP.then(servers => withPooledRelays(agent, servers, guardText({ caller: agent, signal: attemptSignal }), declaredMcp)) : preparedP
     const relayedP = agent.config.readOnly ? pooledRelaysP.then(readingRunServers) : pooledRelaysP
     const httpRelaysP = runtime.mcpRelay === 'loopback-http' ? relayedP.then(servers => serveRelaysOverHttp(servers, { ...MCP_TOOL_CALL_OPTIONS, signal: attemptSignal })) : undefined
     if (httpRelaysP) state.closeRelays = () => httpRelaysP.then(relays => relays.close(), () => {})

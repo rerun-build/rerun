@@ -5,7 +5,7 @@ import { connectorServerStates, type ConnectorServerState } from '../services/re
 import type { Provider } from '@rerun/contracts'
 import type { LoadedAgent, McpServer } from '../agents/types.js'
 import { listComputerViews } from '../remote/registry.js'
-import { agentMcpServers, vaultServerSignedOut, vaultServerStates } from '../vault/runtime.js'
+import { agentMcpServers, vaultServerSignedOut, vaultServerStates, type AgentMcpServer } from '../vault/runtime.js'
 
 // Names the app behind a server, and which of its accounts when the agent holds several or the
 // account has a label, so the model can pick the right server for "the support inbox".
@@ -36,6 +36,15 @@ export async function agentConnectorStates(agent: Pick<LoadedAgent, 'id' | 'conf
     return new Map([...(await connectorServerStates(agent.id)), ...vaultServerStates(agent)])
 }
 
+// How a server gets signed in again. A server of the Vault only from the Vault; most others only
+// through the browser, which the Connect card of request_mcp_sign_in runs, and an agent without that
+// tool sends the user to the panel that has the same button.
+export function mcpSignInStep(agent: Pick<LoadedAgent, 'config'>, server: AgentMcpServer): string {
+    if (server.vaultItemId) return "ask the user to sign in to it from the workspace's Vault (workspace menu, Vault)"
+    const { enabled, allowToolInstall } = agent.config.selfImprovement
+    return enabled && allowToolInstall ? 'call request_mcp_sign_in with its name and end your turn' : 'ask the user to connect it from the Apps panel of this coworker'
+}
+
 // `heldBack` is the catalog of a run that does not send its MCP tools to the model: it is told how
 // many each server holds, and how to find and run them.
 export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, heldBack?: McpCatalogEntry[]): Promise<string> {
@@ -43,10 +52,6 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
     if (servers.length === 0) return ''
     const states = await agentConnectorStates(agent)
     const toolCounts = heldBack ? mcpServerToolCounts(heldBack) : null
-    // Most servers only sign in through the browser, which the Connect card of request_mcp_sign_in
-    // runs; an agent without that tool sends the user to the panel that has the same button.
-    const { enabled, allowToolInstall } = agent.config.selfImprovement
-    const ownSignInStep = enabled && allowToolInstall ? 'call request_mcp_sign_in with its name and end your turn' : 'ask the user to connect it from the Apps panel of this coworker'
     const computers = servers.some(server => server.runsOn) ? await listComputerViews() : []
     const commandWhere = (server: McpServer) => {
         if (!server.runsOn) return 'local command'
@@ -57,7 +62,7 @@ export async function buildMcpIndex(agent: LoadedAgent, provider?: Provider, hel
         servers.map(async server => {
             const transport = resolveTransport(server)
             const state = states.get(server.name)
-            const signInStep = server.vaultItemId ? "ask the user to sign in to it from the workspace's Vault (workspace menu, Vault)" : ownSignInStep
+            const signInStep = mcpSignInStep(agent, server)
             let auth = transport === 'stdio' ? commandWhere(server) : serverCarriesCredential(server) ? 'authenticated with a key in its url' : `not signed in — if its tools answer that sign-in is required, ${signInStep}`
             if (state) auth = connectorAuth(state, states)
             else if (server.vaultItemId && vaultServerSignedOut(server.name, agent)) auth = `not signed in yet — ${signInStep}; every call to its tools fails until then`

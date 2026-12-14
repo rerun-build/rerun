@@ -82,7 +82,7 @@ function server(overrides: Partial<Server>): Server {
 }
 
 function agentWith(servers: Server[], env: Record<string, string> = {}) {
-    return { id: 'mcp-agent', env, config: { mcpServers: servers, tools: {} } } as any
+    return { id: 'mcp-agent', env, config: { mcpServers: servers, tools: {}, selfImprovement: { enabled: false, allowToolInstall: false } } } as any
 }
 
 const pooledMcpTools = async (agent: Parameters<typeof pooledMcpServers>[0]) => pooledMcpToolSet(await pooledMcpServers(agent))

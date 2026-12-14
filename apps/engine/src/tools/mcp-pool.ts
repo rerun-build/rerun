@@ -6,7 +6,9 @@ import { DEFAULT_REQUEST_TIMEOUT_MSEC, type RequestOptions } from '@modelcontext
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
 import type { LoadedAgent, McpServer } from '../agents/types.js'
 import { agentProcessEnv } from '../agents/process-env.js'
-import { agentMcpServers, recordMissingScopes } from '../vault/runtime.js'
+import { agentMcpServers, recordMissingScopes, type AgentMcpServer } from '../vault/runtime.js'
+import { currentBearer } from './mcp-auth.js'
+import { mcpSignInStep } from './mcp-index.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
 import { callMcpTool, clearRefusedCall, listAllTools, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
@@ -63,6 +65,9 @@ export type PooledMcp = {
 }
 
 const entries = new Map<string, Entry>()
+// Connections a new one replaced (a refreshed bearer) while a call was still out on them: closed once
+// their last call answers, so a long tool of another run is not cut by the refresh.
+const retiring = new Map<Entry, string>()
 
 const keyOf = (agentId: string, name: string) => `${agentId}\u0000${name}`
 
@@ -74,10 +79,19 @@ function fingerprintOf(server: McpServer, spawn: McpSpawn): string {
 }
 
 function drop(key: string, entry: Entry): Promise<void> {
-    if (entries.get(key) !== entry) return Promise.resolve()
-    entries.delete(key)
+    if (!retiring.delete(entry)) {
+        if (entries.get(key) !== entry) return Promise.resolve()
+        entries.delete(key)
+    }
     clearTimeout(entry.timer)
     return entry.opening.then(({ client }) => client.close()).catch(() => {})
+}
+
+function retire(key: string, entry: Entry): void {
+    if (entry.inFlight === 0) return void drop(key, entry)
+    entries.delete(key)
+    clearTimeout(entry.timer)
+    retiring.set(entry, key)
 }
 
 // The idle clock only runs while no call is out: a tool that takes longer than the idle spell keeps
@@ -97,7 +111,7 @@ function entryFor(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwne
     const fingerprint = fingerprintOf(server, spawn)
     const current = entries.get(key)
     if (current?.fingerprint === fingerprint) return { key, entry: current, reused: true }
-    if (current) drop(key, current)
+    if (current) retire(key, current)
     const onInsufficientScope = (scopes: string[]) => {
         const recorded = recordMissingScopes(vaultOwnerId, server.name, scopes)
         const slot = callSlots.getStore()
@@ -120,9 +134,28 @@ function entryFor(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwne
 
 type Live = { key: string; entry: Entry; session: Session; reused: boolean }
 
+// The OAuth bearer of a server, asked for on every dial and call. `refused` is one the server just
+// turned down, to refresh even before its expiry. `signInStep` is how the server is signed in again.
+export type McpBearer = { token: (refused?: string) => Promise<string | null>; signInStep: string }
+
+const isUnauthorized = (error: unknown): boolean => (error as { code?: unknown } | null)?.code === 401
+
+const withBearer = (server: McpServer, token: string | null): McpServer => (token ? { ...server, headers: { ...server.headers, Authorization: `Bearer ${token}` } } : server)
+
+type Dialed = { live: Live; token: string | null } | { error: Error; token: string | null }
+type FailedDial = Extract<Dialed, { error: Error }>
+
+// A bearer turned down is a sign-in to make again, never a server out of reach: the coworker is sent
+// to the one place that can fix it. Dialed without a token, the server keeps its own words.
+function failedDial(server: string, { error, token }: FailedDial, signInStep: string | undefined): Error {
+    if (!isUnauthorized(error)) return new Error(`server "${server}" unreachable: ${error.message}`)
+    if (!token) return error
+    return new Error(`${server} refused the sign-in it was called with (HTTP 401): ${signInStep ?? 'ask the user to connect it again'}.`)
+}
+
 // The connection the agent already has to this server, or a new one. A server that cannot be reached
-// answers null and is tried again on the next call, never kept as failed.
-async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): Promise<Live | null> {
+// answers why and is tried again on the next call, never kept as failed.
+async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId: string): Promise<Live | Error> {
     const { key, entry, reused } = entryFor(agentId, server, spawn, vaultOwnerId)
     let timer: NodeJS.Timeout | undefined
     const deadline = new Promise<never>((_, reject) => {
@@ -135,7 +168,7 @@ async function connect(agentId: string, server: McpServer, spawn: McpSpawn, vaul
     } catch (e) {
         drop(key, entry)
         logger.warn({ server: server.name, transport: resolveTransport(server), err: (e as Error).message }, 'mcp connect failed')
-        return null
+        return e instanceof Error ? e : new Error(String(e))
     } finally {
         clearTimeout(timer)
     }
@@ -154,35 +187,68 @@ async function relistTools(server: McpServer, session: Session): Promise<boolean
     }
 }
 
-// A run holds the handle for as long as it lasts, which can outlive the connection it was given:
-// closed as idle between two of its calls, or dropped by the server. A call made on a connection
-// the pool no longer holds dials the server again rather than failing on the closed client.
-export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId = agentId): Promise<PooledMcp | null> {
-    let first = await connect(agentId, server, spawn, vaultOwnerId)
-    if (first?.reused && !(await relistTools(server, first.session))) {
-        void drop(first.key, first.entry)
-        first = await connect(agentId, server, spawn, vaultOwnerId)
+async function callOn(live: Live, server: McpServer, name: string, args: Record<string, unknown>, options?: RequestOptions): Promise<CallResult> {
+    live.entry.inFlight++
+    const slot: CallSlot = {}
+    try {
+        const result = await callSlots.run(slot, () => callMcpTool(live.session.client, name, args, options))
+        clearRefusedCall(server)
+        return result
+    } catch (error) {
+        throw (await deniedCall(server.name, error, slot.denied)) ?? droppedCall(server.name, error, options)
+    } finally {
+        live.entry.inFlight--
+        if (!retiring.has(live.entry)) arm(live.key, live.entry)
+        else if (live.entry.inFlight === 0) void drop(live.key, live.entry)
     }
-    if (!first) return null
-    const held = first
+}
+
+// A run holds the handle for as long as it lasts, which can outlive the connection it was given and
+// the OAuth token it started with: closed as idle between two of its calls, dropped by the server, or
+// past its expiry. Every call dials with the bearer of the moment, so the connection follows a refresh,
+// and a bearer the server turns down is refreshed once and the call made again (RER-1131).
+export async function acquireMcp(agentId: string, server: McpServer, spawn: McpSpawn, vaultOwnerId = agentId, bearer?: McpBearer): Promise<PooledMcp | null> {
+    const dialWith = async (token: string | null): Promise<Dialed> => {
+        const live = await connect(agentId, withBearer(server, token), spawn, vaultOwnerId)
+        return live instanceof Error ? { error: live, token } : { live, token }
+    }
+    const renewed = async (token: string | null): Promise<string | null> => {
+        if (!bearer || !token) return null
+        const next = await bearer.token(token)
+        return next && next !== token ? next : null
+    }
+    const dial = async (): Promise<Dialed> => {
+        const token = bearer ? await bearer.token() : null
+        const dialed = await dialWith(token)
+        if (!('error' in dialed) || !isUnauthorized(dialed.error)) return dialed
+        const next = await renewed(token)
+        return next ? dialWith(next) : dialed
+    }
+    const failed = (dialed: FailedDial) => failedDial(server.name, dialed, bearer?.signInStep)
+    let first = await dial()
+    if (!('error' in first) && first.live.reused && !(await relistTools(server, first.live.session))) {
+        void drop(first.live.key, first.live.entry)
+        first = await dial()
+    }
+    if ('error' in first) return null
     return {
         agentId,
         name: server.name,
-        tools: held.session.tools,
+        tools: first.live.session.tools,
         call: async (name, args, options) => {
-            const live = entries.get(held.key) === held.entry ? held : await connect(agentId, server, spawn, vaultOwnerId)
-            if (!live) throw new Error(`server "${server.name}" unreachable`)
-            live.entry.inFlight++
-            const slot: CallSlot = {}
+            const dialed = await dial()
+            if ('error' in dialed) throw failed(dialed)
             try {
-                const result = await callSlots.run(slot, () => callMcpTool(live.session.client, name, args, options))
-                clearRefusedCall(server)
-                return result
+                return await callOn(dialed.live, server, name, args, options)
             } catch (error) {
-                throw (await deniedCall(server.name, error, slot.denied)) ?? droppedCall(server.name, error, options)
-            } finally {
-                live.entry.inFlight--
-                arm(live.key, live.entry)
+                // A server dialed without a token keeps its own words: they tell the coworker what it lacks.
+                if (!isUnauthorized(error) || !dialed.token) throw error
+                const next = await renewed(dialed.token)
+                const again = next ? await dialWith(next) : { error: error as Error, token: dialed.token }
+                if ('error' in again) throw failed(again)
+                return await callOn(again.live, server, name, args, options).catch(retried => {
+                    throw isUnauthorized(retried) ? failed({ error: retried as Error, token: again.token }) : retried
+                })
             }
         },
     }
@@ -198,11 +264,17 @@ export function agentMcpSpawn(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' |
     return { cwd, env: childProcessEnv(env) }
 }
 
+// What a pooled server asks for its bearer: the token of the server as the agent declares it.
+export function mcpBearerFor(agent: Pick<LoadedAgent, 'id' | 'config'>, declared: AgentMcpServer): McpBearer {
+    return { token: refused => currentBearer(agent.id, declared, refused), signInStep: mcpSignInStep(agent, declared) }
+}
+
 // The agent's MCP servers that answered, on the pooled connections, in the order it declares them.
 export async function pooledMcpServers(agent: LoadedAgent): Promise<PooledMcp[]> {
     const spawn = agentMcpSpawn(agent)
-    const prepared = await Promise.all(agentMcpServers(agent).map(server => prepareMcpServer(agent.id, server, agent.env, agent.hubAgentId)))
-    const pooled = await Promise.all(prepared.map(server => acquireMcp(agent.id, server, spawn, agent.hubAgentId)))
+    const declared = agentMcpServers(agent)
+    const prepared = await Promise.all(declared.map(server => prepareMcpServer(agent.id, server, agent.env, agent.hubAgentId)))
+    const pooled = await Promise.all(prepared.map((server, i) => acquireMcp(agent.id, server, spawn, agent.hubAgentId, mcpBearerFor(agent, declared[i]!))))
     return pooled.filter(server => server !== null)
 }
 
@@ -221,12 +293,14 @@ export function pooledMcpToolSet(servers: PooledMcp[], schemaOnError = false): T
 // servers it no longer declares.
 export function releaseAgentMcp(agentId: string, keep: string[] = []): void {
     const prefix = `${agentId}\u0000`
-    for (const [key, entry] of entries) if (key.startsWith(prefix) && !keep.includes(key.slice(prefix.length))) drop(key, entry)
+    for (const [key, entry] of heldConnections()) if (key.startsWith(prefix) && !keep.includes(key.slice(prefix.length))) drop(key, entry)
 }
 
 export async function closeAllMcp(): Promise<void> {
-    await Promise.all([...entries].map(([key, entry]) => drop(key, entry)))
+    await Promise.all(heldConnections().map(([key, entry]) => drop(key, entry)))
 }
+
+const heldConnections = (): Array<[string, Entry]> => [...entries, ...[...retiring].map(([entry, key]): [string, Entry] => [key, entry])]
 
 export function pooledMcpCount(): number {
     return entries.size
