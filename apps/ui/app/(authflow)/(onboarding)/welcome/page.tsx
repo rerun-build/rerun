@@ -1,3 +1,4 @@
+import { cleanWorkTools } from '@/lib/onboarding/work-tools'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { redirect } from 'next/navigation'
@@ -75,6 +76,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
                     industry,
                     view: answers.onboarding?.view ?? 'simple',
                     invites: (pending ?? []).map(invite => ({ email: invite.email })),
+                    tools: cleanWorkTools(answers.tools ?? []),
                 }}
                 starterRoles={starterRoles}
                 firstName={state.firstName}

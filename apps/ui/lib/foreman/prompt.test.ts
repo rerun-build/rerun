@@ -150,6 +150,11 @@ describe('foremanEngineInstructions on the turn the welcome page leaves owed', (
         expect(firstCoworkersOffer({ industry: 'saas' })).toContain('write each option in the language of the conversation')
     })
 
+    it('puts first the coworkers that work in the tools they ticked at sign-up', () => {
+        expect(firstCoworkersOffer({ industry: 'sales', tools: ['linkedin', 'hubspot'] })).toContain('They told you they use LinkedIn, HubSpot: put first the coworkers that work in those tools.')
+        expect(firstCoworkersOffer({ industry: 'sales' })).not.toContain('They told you they use')
+    })
+
     it('says nothing of a greeting on every other turn', () => {
         expect(foremanEngineInstructions(welcomed)).not.toContain('[[foreman:start]]')
     })

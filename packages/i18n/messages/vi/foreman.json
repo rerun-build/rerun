@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "Kết nối một công cụ làm việc với coworker của bạn",
-                "description": "LinkedIn, WhatsApp, Gmail… để coworker làm việc ngay nơi bạn làm việc."
+                "description": "LinkedIn, WhatsApp, Gmail… để coworker làm việc ngay nơi bạn làm việc.",
+                "titleNamed": "Kết nối {tool} với coworker của bạn"
             },
             "mobile_app": {
                 "title": "Cài đặt ứng dụng di động",

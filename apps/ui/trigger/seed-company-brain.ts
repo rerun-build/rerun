@@ -1,3 +1,4 @@
+import { workToolName } from '@/lib/onboarding/work-tools'
 import { errorMessage } from '@rerun/contracts'
 import { task } from '@trigger.dev/sdk/v3'
 
@@ -66,7 +67,7 @@ export async function seedCompanyBrainRun({ workspaceId, exploreKey }: SeedCompa
         return null
     }
 
-    const pages = buildSeedPages({ card: synthesis.card, brief: synthesis.brief, foreman: answers.foreman, catalog: synthesis.catalog ?? null })
+    const pages = buildSeedPages({ card: synthesis.card, brief: synthesis.brief, foreman: answers.foreman, tools: (answers.tools ?? []).flatMap(slug => workToolName(slug) ?? []), catalog: synthesis.catalog ?? null })
     if (!pages.length) {
         logger.warn('brain seed: the card filled no page', { workspaceId, url })
         return null

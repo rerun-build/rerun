@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "Koppel een werktool aan je coworker",
-                "description": "LinkedIn, WhatsApp, Gmail… zodat hij werkt waar jij werkt."
+                "description": "LinkedIn, WhatsApp, Gmail… zodat hij werkt waar jij werkt.",
+                "titleNamed": "Koppel {tool} aan je coworker"
             },
             "mobile_app": {
                 "title": "Installeer de mobiele app",

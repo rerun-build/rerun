@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "동료에게 업무 도구 연결하기",
-                "description": "LinkedIn, WhatsApp, Gmail… 일하는 곳에서 함께 일해요."
+                "description": "LinkedIn, WhatsApp, Gmail… 일하는 곳에서 함께 일해요.",
+                "titleNamed": "{tool}을(를) 동료에 연결하기"
             },
             "mobile_app": {
                 "title": "모바일 앱 설치하기",

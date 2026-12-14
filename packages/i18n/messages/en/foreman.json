@@ -117,7 +117,8 @@
             },
             "work_tool": {
                 "title": "Connect a work tool to your coworker",
-                "description": "LinkedIn, WhatsApp, Gmail… so it works where you work."
+                "description": "LinkedIn, WhatsApp, Gmail… so it works where you work.",
+                "titleNamed": "Connect {tool} to your coworker"
             },
             "invite": {
                 "title": "Invite a teammate",

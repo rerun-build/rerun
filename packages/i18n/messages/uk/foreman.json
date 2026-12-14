@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "Підключіть робочий інструмент до колеги",
-                "description": "LinkedIn, WhatsApp, Gmail… щоб він працював там, де працюєте ви."
+                "description": "LinkedIn, WhatsApp, Gmail… щоб він працював там, де працюєте ви.",
+                "titleNamed": "Підключіть {tool} до свого колеги"
             },
             "mobile_app": {
                 "title": "Встановіть мобільний застосунок",

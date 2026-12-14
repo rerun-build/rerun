@@ -118,6 +118,12 @@ describe('buildSeedPages', () => {
         expect(everything).not.toMatch(/unknown/i)
     })
 
+    it('lists the tools ticked at sign-up first on the stack page, beside what the research found', () => {
+        const stack = buildSeedPages({ card: FULL_CARD, brief: BRIEF, foreman: null, tools: ['Gmail', 'HubSpot'] }).find(page => page.slug === 'stack')!
+        expect(JSON.stringify(stack)).toMatch(/Gmail.*HubSpot.*Shopify/)
+        expect(JSON.stringify(stack).match(/HubSpot/g)).toHaveLength(1)
+    })
+
     it('outlines the identity pages by name and the entity pages by count', () => {
         const pages = buildSeedPages({ card: FULL_CARD, brief: BRIEF, foreman: null })
 

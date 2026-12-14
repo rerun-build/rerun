@@ -15,6 +15,7 @@ import { useErrorText } from '@/hooks/useErrorText'
 import { accountLabel } from '@/lib/auth/placeholder-email'
 import type { ActionFailure } from '@/lib/i18n/action-error'
 import { sectorById, type SectorId } from '@/lib/onboarding/sectors'
+import { SECTOR_TOOLS, type WorkToolSlug } from '@/lib/onboarding/work-tools'
 import type { StarterRole } from '@/lib/onboarding/starter-roles.server'
 import { ONBOARDING_STEPS, type OnboardingStep } from '@/lib/onboarding/step'
 import { rememberWorkspaceView, type WorkspaceView } from '@/lib/workspace-view'
@@ -33,6 +34,7 @@ export type WelcomeAnswers = {
     industry: TemplateCategory | null
     view: WorkspaceView
     invites: SentInvite[]
+    tools: WorkToolSlug[]
 }
 
 type QuestionStep = 'industry' | 'team' | 'view'
@@ -57,6 +59,17 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
     const [step, setStep] = useState<OnboardingStep>(initialStep)
     const [direction, setDirection] = useState(1)
     const [sector, setSector] = useState<SectorAnswer>({ sector: initial.sector, label: initial.sectorLabel })
+    const [tools, setTools] = useState<WorkToolSlug[]>(initial.tools)
+    // Until they touch the logos, the tools follow the line of work they pick: a guess, not an answer.
+    const [toolsPicked, setToolsPicked] = useState(initial.tools.length > 0)
+    const pickSector = (next: SectorAnswer) => {
+        setSector(next)
+        if (!toolsPicked) setTools(next.sector ? SECTOR_TOOLS[next.sector] : [])
+    }
+    const pickTools = (next: WorkToolSlug[]) => {
+        setToolsPicked(true)
+        setTools(next)
+    }
     // The industry an answer was filed under, with the words it was decided for.
     const [filed, setFiled] = useState<{ label: string; industry: TemplateCategory | null }>({ label: initial.sectorLabel, industry: initial.industry })
     const [view, setView] = useState<WorkspaceView>(initial.view)
@@ -90,7 +103,8 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
     const submitSector = async () => {
         setSaving(true)
         setError(null)
-        const result = await saveWelcomeSectorAction(sector.sector ? { sector: sector.sector } : { label: sector.label })
+        const result = await saveWelcomeSectorAction(sector.sector ? { sector: sector.sector } : { label: sector.label }, tools)
+        if (result.ok) track('onboarding_tools_answered', { count: tools.length, changed: toolsPicked })
         if (result.ok) setFiled({ label: sector.sector ? '' : sector.label, industry: result.industry })
         saved(result, 'industry', 'team')
     }
@@ -175,7 +189,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
     const back = () => go(QUESTIONS[Math.max(0, QUESTIONS.indexOf(step as QuestionStep) - 1)])
     const content =
         step === 'industry' ? (
-        <SectorStep answer={sector} onChange={setSector} onSubmit={() => void submitSector()} saving={saving} error={error} />
+        <SectorStep answer={sector} onChange={pickSector} tools={tools} onToolsChange={pickTools} onSubmit={() => void submitSector()} saving={saving} error={error} />
     ) : step === 'team' ? (
         <TeamStep invites={invites} onInvited={sent => setInvites(current => [...current, sent])} onDone={() => void finishTeam()} onBack={back} saving={saving} error={error} />
     ) : step === 'view' ? (

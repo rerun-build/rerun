@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "Conectați un instrument de lucru la coworkerul dumneavoastră",
-                "description": "LinkedIn, WhatsApp, Gmail… ca să lucreze acolo unde lucrați dumneavoastră."
+                "description": "LinkedIn, WhatsApp, Gmail… ca să lucreze acolo unde lucrați dumneavoastră.",
+                "titleNamed": "Conectați {tool} la coworkerul dumneavoastră"
             },
             "mobile_app": {
                 "title": "Instalați aplicația mobilă",

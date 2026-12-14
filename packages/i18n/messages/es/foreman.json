@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "Conecta una herramienta de trabajo a tu coworker",
-                "description": "LinkedIn, WhatsApp, Gmail… para que trabaje donde tú trabajas."
+                "description": "LinkedIn, WhatsApp, Gmail… para que trabaje donde tú trabajas.",
+                "titleNamed": "Conecta {tool} a tu coworker"
             },
             "mobile_app": {
                 "title": "Instala la app móvil",

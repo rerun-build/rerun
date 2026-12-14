@@ -273,5 +273,9 @@
     },
     "trust": {
         "users": "<b>{count}+ kullanıcı</b> işi için {brand}'a güveniyor"
+    },
+    "tools": {
+        "title": "Hangi araçları kullanıyorsunuz?",
+        "optional": "İsteğe bağlı, kullanmadıklarınızın işaretini kaldırın"
     }
 }

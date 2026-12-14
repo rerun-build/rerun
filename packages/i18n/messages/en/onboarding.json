@@ -294,5 +294,9 @@
     },
     "trust": {
         "users": "<b>{count}+ users</b> trust {brand} for their business"
+    },
+    "tools": {
+        "title": "Which tools do you use?",
+        "optional": "Optional, untick what you don't use"
     }
 }

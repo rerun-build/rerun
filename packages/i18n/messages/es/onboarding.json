@@ -273,5 +273,9 @@
     },
     "trust": {
         "users": "<b>Más de {count} usuarios</b> confían en {brand} para su negocio"
+    },
+    "tools": {
+        "title": "¿Qué herramientas usas?",
+        "optional": "Opcional, desmarca lo que no uses"
     }
 }

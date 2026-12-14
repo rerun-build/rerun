@@ -9,6 +9,8 @@ import { useTranslations } from 'next-intl'
 import { useState, type ComponentType } from 'react'
 import { ChoiceTile } from './ChoiceTile'
 import { StepFrame } from './StepFrame'
+import { WorkToolsPicker } from './WorkToolsPicker'
+import type { WorkToolSlug } from '@/lib/onboarding/work-tools'
 
 const SECTOR_ICONS: Record<SectorId, ComponentType<{ className?: string }>> = {
     freelance: UserRoundIcon,
@@ -37,7 +39,23 @@ export type SectorAnswer = { sector: SectorId | null; label: string }
 // A search on top, the answers most people give under it, "See more" for the rest. The search reads
 // the words people use for each line of work, and whatever is typed can be kept as the answer, so
 // nobody is left without one.
-export function SectorStep({ answer, onChange, onSubmit, saving, error }: { answer: SectorAnswer; onChange: (answer: SectorAnswer) => void; onSubmit: () => void; saving: boolean; error: string | null }) {
+export function SectorStep({
+    answer,
+    onChange,
+    tools,
+    onToolsChange,
+    onSubmit,
+    saving,
+    error,
+}: {
+    answer: SectorAnswer
+    onChange: (answer: SectorAnswer) => void
+    tools: readonly WorkToolSlug[]
+    onToolsChange: (tools: WorkToolSlug[]) => void
+    onSubmit: () => void
+    saving: boolean
+    error: string | null
+}) {
     const t = useTranslations('onboarding')
     const [query, setQuery] = useState('')
     const [more, setMore] = useState(false)
@@ -87,6 +105,8 @@ export function SectorStep({ answer, onChange, onSubmit, saving, error }: { answ
                         </Button>
                     </div>
                 )}
+
+                <WorkToolsPicker tools={tools} onChange={onToolsChange} />
             </form>
         </StepFrame>
     )

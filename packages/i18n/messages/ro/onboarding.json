@@ -273,5 +273,9 @@
     },
     "trust": {
         "users": "<b>Peste {count} de utilizatori</b> au încredere în {brand} pentru afacerea lor"
+    },
+    "tools": {
+        "title": "Ce instrumente folosiți?",
+        "optional": "Opțional, debifați ce nu folosiți"
     }
 }

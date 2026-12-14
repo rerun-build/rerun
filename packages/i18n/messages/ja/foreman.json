@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "仕事のツールをコワーカーに接続",
-                "description": "LinkedIn、WhatsApp、Gmail…普段の仕事の場でコワーカーが働きます。"
+                "description": "LinkedIn、WhatsApp、Gmail…普段の仕事の場でコワーカーが働きます。",
+                "titleNamed": "{tool} をコワーカーに接続する"
             },
             "mobile_app": {
                 "title": "モバイルアプリをインストール",

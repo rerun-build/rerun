@@ -1,5 +1,6 @@
 'use server'
 
+import { cleanWorkTools } from '@/lib/onboarding/work-tools'
 import type { TemplateCategory } from '@rerun/contracts'
 
 import type { WelcomeProgress } from '@/app/actions/onboarding'
@@ -75,9 +76,10 @@ export async function saveWelcomeIntakeAction(intake: ForemanIntake): Promise<{ 
 
 /**
  * The line of work they picked, or what they typed instead: kept verbatim beside the bucket it is
- * filed into, the catch-all when nothing fits.
+ * filed into, the catch-all when nothing fits. `tools` are the logos ticked under it, the tools of
+ * the list only.
  */
-export async function saveWelcomeSectorAction(choice: { sector: string } | { label: string }): Promise<ActionResult<{ industry: TemplateCategory }>> {
+export async function saveWelcomeSectorAction(choice: { sector: string } | { label: string }, tools: string[] = []): Promise<ActionResult<{ industry: TemplateCategory }>> {
     try {
         const ctx = await welcomeContext()
         const sector = 'sector' in choice ? sectorById(choice.sector) : null
@@ -90,7 +92,7 @@ export async function saveWelcomeSectorAction(choice: { sector: string } | { lab
             // What they sell is only ever their own words until the site says better: a new answer
             // replaces the words of the one before.
             const said = answers.company_offering === answers.onboarding?.industryLabel ? undefined : answers.company_offering
-            return withProgress({ ...answers, industry, company_offering: said ?? (label || undefined) }, { sector: sector?.id, industryLabel: label || undefined })
+            return withProgress({ ...answers, industry, company_offering: said ?? (label || undefined), tools: cleanWorkTools(Array.isArray(tools) ? tools : []) }, { sector: sector?.id, industryLabel: label || undefined })
         })
         return { ok: true, industry }
     } catch (err) {

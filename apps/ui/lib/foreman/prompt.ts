@@ -1,3 +1,4 @@
+import { workToolName } from '@/lib/onboarding/work-tools'
 import 'server-only'
 
 import { brandContact, brandText } from '@/lib/brand/text'
@@ -126,7 +127,9 @@ export function firstCoworkersOffer(answers: ForemanState['answers']): string {
     const pack = starterPack(answers.industry, answers.onboarding?.sector)
         .map(card => `- ${card.promise} (template ${card.template})`)
         .join('\n')
-    return `Offer the first coworkers you would hire for them, out of the starter templates of their line of work:\n${pack}\nCall ask_user with the first three of those coworkers as options, so they pick one in a tap. The lines above are in English: write each option in the language of the conversation. Install nothing before they answer.`
+    const tools = (answers.tools ?? []).flatMap(slug => workToolName(slug) ?? [])
+    const toolsLine = tools.length ? `\nThey told you they use ${tools.join(', ')}: put first the coworkers that work in those tools.` : ''
+    return `Offer the first coworkers you would hire for them, out of the starter templates of their line of work:\n${pack}${toolsLine}\nCall ask_user with the first three of those coworkers as options, so they pick one in a tap. The lines above are in English: write each option in the language of the conversation. Install nothing before they answer.`
 }
 
 // Nothing before this conversation asks for the website: the sign-up only asks what they do, and the

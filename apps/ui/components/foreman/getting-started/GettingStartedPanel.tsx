@@ -15,6 +15,7 @@ import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { ArrowRightIcon, EyeOffIcon, TrophyIcon } from '@/lib/icons'
 import { DAYS_PER_STEP, doneCount, isRewardedStep, nextStep, stepsOf, type GettingStartedProgress, type GettingStartedRewards, type GettingStartedStep, type GettingStartedStepId, type StepReward } from '@/lib/onboarding/getting-started'
+import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import { phoneCopyArm } from '@/lib/phone/prompt-copy'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { cn } from '@/lib/utils'
@@ -83,9 +84,12 @@ function StepRow({ step, done, highlighted, reward, onStep, onSkip }: { step: Ge
             .catch(err => console.error('[getting started] skip failed', err))
             .finally(() => setSkipping(false))
     }
-    const { user } = useSession()
+    const { user, workspaceAnswers } = useSession()
     // The phone line says what the prompt that asks for the number says, in the same arm of its test.
     const description = step.id === 'phone' && user && phoneCopyArm(user.id) === 'unblock' ? t('phone.descriptionUnblock') : t(`${step.id}.description`)
+    // The work tool is the first one they ticked at sign-up, by name, when they ticked one.
+    const firstTool = step.id === 'work_tool' ? firstWorkTool(workspaceAnswers) : null
+    const title = firstTool ? t('work_tool.titleNamed', { tool: firstTool }) : t(`${step.id}.title`)
     // Grok and Gemini show until the machine is known not to run them.
     const { grokOffered, antigravityOffered, loading } = useWorkspaceConnections()
     const providers = step.providers?.filter(provider => (provider !== 'grok' || grokOffered || loading) && (provider !== 'antigravity' || antigravityOffered || loading))
@@ -104,7 +108,7 @@ function StepRow({ step, done, highlighted, reward, onStep, onSkip }: { step: Ge
                 <span className="pt-px">{done ? <GlassStatus size="md" /> : <IconBadge tone="neutral" glow={false} />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className={cn('text-sm transition-colors duration-300', skippable ? 'break-words' : 'truncate', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{t(`${step.id}.title`)}</span>
+                        <span className={cn('text-sm transition-colors duration-300', skippable ? 'break-words' : 'truncate', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{title}</span>
                         <DayBadge reward={reward} done={done} />
                     </span>
                     {!done && <span className="text-xs text-muted-foreground">{description}</span>}

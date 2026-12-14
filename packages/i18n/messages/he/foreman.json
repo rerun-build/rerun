@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "חבר כלי עבודה לעמית שלך",
-                "description": "LinkedIn, WhatsApp, Gmail… כדי שיעבוד איפה שאתה עובד."
+                "description": "LinkedIn, WhatsApp, Gmail… כדי שיעבוד איפה שאתה עובד.",
+                "titleNamed": "לחבר את {tool} לעמית שלך"
             },
             "mobile_app": {
                 "title": "התקן את אפליקציית המובייל",

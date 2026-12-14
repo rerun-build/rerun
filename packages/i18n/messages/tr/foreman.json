@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "Coworker'ınıza bir iş aracı bağlayın",
-                "description": "LinkedIn, WhatsApp, Gmail… böylece siz nerede çalışıyorsanız o da orada çalışır."
+                "description": "LinkedIn, WhatsApp, Gmail… böylece siz nerede çalışıyorsanız o da orada çalışır.",
+                "titleNamed": "{tool} aracını coworker'ınıza bağlayın"
             },
             "mobile_app": {
                 "title": "Mobil uygulamayı yükleyin",

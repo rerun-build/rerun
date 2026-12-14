@@ -10,6 +10,8 @@ export type SeedPagesInput = {
     brief: string
     foreman?: ForemanProfile | null
     catalog?: CatalogFindings | null
+    // The tools they ticked at sign-up, by name: their own word, beside what the research found.
+    tools?: string[]
 }
 
 const SLUG_MAX = 64
@@ -241,7 +243,7 @@ export function seedPagesOutline(pages: BrainSeedPage[]): { topics: string[]; pr
 // The identity card the company brain starts from: one page per facet of the business card, the
 // matching part of the sourced brief appended where it says more, and one page per product and
 // competitor so agents can link to them.
-export function buildSeedPages({ card, brief, foreman, catalog }: SeedPagesInput): BrainSeedPage[] {
+export function buildSeedPages({ card, brief, foreman, catalog, tools = [] }: SeedPagesInput): BrainSeedPage[] {
     const sections = briefSections(brief)
     const companyName = clean(card.company.name)
     const taken = new Set<string>(CARD_SLUGS)
@@ -348,7 +350,7 @@ export function buildSeedPages({ card, brief, foreman, catalog }: SeedPagesInput
         slug: 'stack',
         title: 'Stack',
         type: 'stack',
-        sections: [section('Software in use', bullets(cleanList(card.stack))), toolsNotes.section],
+        sections: [section('Software in use', bullets(cleanList([...tools, ...(card.stack ?? [])]))), toolsNotes.section],
         sources: toolsNotes.sources,
     }
 

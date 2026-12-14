@@ -273,5 +273,9 @@
     },
     "trust": {
         "users": "<b>Hơn {count} người dùng</b> tin tưởng {brand} cho công việc kinh doanh của họ"
+    },
+    "tools": {
+        "title": "Bạn dùng những công cụ nào?",
+        "optional": "Không bắt buộc, bỏ chọn những gì bạn không dùng"
     }
 }

@@ -86,6 +86,11 @@ describe('saveWelcomeSectorAction', () => {
         expect(decideIndustry).not.toHaveBeenCalled()
     })
 
+    it('keeps the tools they ticked, only those of the list, in its order', async () => {
+        await saveWelcomeSectorAction({ sector: 'sales' }, ['linkedin', 'gmail', 'not-a-tool', 'linkedin'])
+        expect(written().tools).toEqual(['gmail', 'linkedin'])
+    })
+
     it('keeps their own words, filed where the fast decision puts them', async () => {
         decideIndustry.mockResolvedValue({ industry: 'legal' })
         expect(await saveWelcomeSectorAction({ label: ' Patent attorney ' })).toEqual({ ok: true, industry: 'legal' })

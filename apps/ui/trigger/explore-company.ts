@@ -1,3 +1,4 @@
+import { workToolName } from '@/lib/onboarding/work-tools'
 import { errorMessage } from '@rerun/contracts'
 
 import { realEmail } from '@/lib/auth/placeholder-email'
@@ -115,7 +116,7 @@ export async function exploreCompanyRun({ workspaceId, url }: ExploreCompanyPayl
         })
 
         if (synthesis) {
-            const pages = buildSeedPages({ card: synthesis.card, brief: synthesis.brief, foreman: answers.foreman, catalog })
+            const pages = buildSeedPages({ card: synthesis.card, brief: synthesis.brief, foreman: answers.foreman, tools: (answers.tools ?? []).flatMap(slug => workToolName(slug) ?? []), catalog })
             if (pages.length) record(async () => [{ type: 'found', source: 'synthesis', findings: [{ kind: 'brain', source: 'synthesis', pages: pages.length, ...seedPagesOutline(pages) }] }])
         }
         record(async () => [{ type: 'end' }])

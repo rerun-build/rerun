@@ -273,5 +273,9 @@
     },
     "trust": {
         "users": "<b>{count}+ 位使用者</b>在業務上信賴 {brand}"
+    },
+    "tools": {
+        "title": "您使用哪些工具？",
+        "optional": "選填，取消勾選您不用的工具"
     }
 }

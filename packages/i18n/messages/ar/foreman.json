@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "اربط أداة عمل بزميلك",
-                "description": "LinkedIn وWhatsApp وGmail… ليعمل حيث تعمل أنت."
+                "description": "LinkedIn وWhatsApp وGmail… ليعمل حيث تعمل أنت.",
+                "titleNamed": "اربط {tool} بزميلك"
             },
             "mobile_app": {
                 "title": "ثبّت تطبيق الجوال",

@@ -89,7 +89,8 @@
             },
             "work_tool": {
                 "title": "為您的同事連接一個工作工具",
-                "description": "LinkedIn、WhatsApp、Gmail……讓同事在您工作的地方工作。"
+                "description": "LinkedIn、WhatsApp、Gmail……讓同事在您工作的地方工作。",
+                "titleNamed": "將 {tool} 連接到您的同事"
             },
             "mobile_app": {
                 "title": "安裝行動應用程式",

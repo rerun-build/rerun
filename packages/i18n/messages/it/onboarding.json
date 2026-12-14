@@ -273,5 +273,9 @@
     },
     "trust": {
         "users": "<b>{count}+ utenti</b> si fidano di {brand} per la loro attività"
+    },
+    "tools": {
+        "title": "Quali strumenti usi?",
+        "optional": "Facoltativo, togli la spunta a ciò che non usi"
     }
 }
