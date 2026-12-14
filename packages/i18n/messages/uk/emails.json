@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "Ваш робочий простір {brand} на вас чекає",
         "cardAbandonedCardless": "Почніть пробний період {brand}, без картки",
         "pauseResuming": "{daysLeft, plural, =1 {Ваш робочий простір {brand} повертається завтра} other {Ваш робочий простір {brand} повертається {date}}}",
+        "switchToYearly": "Заощаджуйте {percent}% на {brand} з річним планом",
         "organizationBillingTrialStarted": "Безкоштовний пробний період {organization} розпочато",
         "organizationBillingTrialEnding": "Безкоштовний пробний період {organization} завершується завтра"
     },
@@ -434,5 +435,13 @@
         "body": "Пауза для <strong>{workspace}</strong> закінчується <strong>{date}</strong>. Ваші колеги повертаються того дня з пам'яттю та файлами, а ваш план знову оплачується з того часу.",
         "button": "Переглянути мій план",
         "footnote": "Ще не готові повернутися? Скасуйте до {date} у розділі «Оплата» в меню робочого простору, і з вашої картки більше не стягуватимуть кошти."
+    },
+    "switchToYearly": {
+        "preview": "Той самий план, на {percent}% дешевше, оплата раз на рік",
+        "heading": "Заощаджуйте {percent}% з річним планом",
+        "headingNamed": "{firstName}, заощаджуйте {percent}% з річним планом",
+        "body": "Ви користувалися {brand} <strong>{days, plural, one {# день} few {# дні} many {# днів} other {# дня}}</strong> з останніх 30. З оплатою раз на рік той самий план коштує на <strong>{percent}% менше</strong>, ніж щомісяця.",
+        "button": "Перейти на річний",
+        "footnote": "Рік починається в день переходу, а невикористану частину цього місяця буде зараховано."
     }
 }

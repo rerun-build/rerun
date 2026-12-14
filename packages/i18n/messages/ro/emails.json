@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "Spațiul dumneavoastră de lucru {brand} vă așteaptă",
         "cardAbandonedCardless": "Începeți proba {brand}, fără card",
         "pauseResuming": "{daysLeft, plural, =1 {Spațiul dumneavoastră de lucru {brand} revine mâine} other {Spațiul dumneavoastră de lucru {brand} revine pe {date}}}",
+        "switchToYearly": "Economisiți {percent}% la {brand} cu planul anual",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -434,5 +435,13 @@
         "body": "Pauza pentru <strong>{workspace}</strong> se încheie pe <strong>{date}</strong>. Coworkerii dumneavoastră revin în acea zi cu memoria și fișierele lor, iar planul este facturat din nou de atunci.",
         "button": "Revedeți planul meu",
         "footnote": "Nu sunteți gata să reveniți? Anulați înainte de {date} din Facturare, în meniul spațiului dumneavoastră de lucru, și cardul nu va mai fi taxat."
+    },
+    "switchToYearly": {
+        "preview": "Același plan, cu {percent}% mai ieftin, facturat o dată pe an",
+        "heading": "Economisiți {percent}% cu planul anual",
+        "headingNamed": "{firstName}, economisiți {percent}% cu planul anual",
+        "body": "Ați folosit {brand} în <strong>{days, plural, one {# zi} few {# zile} other {# de zile}}</strong> din ultimele 30. Facturat o dată pe an, același plan costă cu <strong>{percent}% mai puțin</strong> decât lună de lună.",
+        "button": "Treceți la anual",
+        "footnote": "Anul începe în ziua în care treceți, iar partea nefolosită din luna aceasta este creditată."
     }
 }

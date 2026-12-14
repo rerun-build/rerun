@@ -95,7 +95,8 @@
         "moreTime": "Need more time? Take {count} more days",
         "cardAbandonedReminder": "Your {brand} workspace is waiting for you",
         "cardAbandonedCardless": "Start your {brand} trial, no card needed",
-        "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}"
+        "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}",
+        "switchToYearly": "Save {percent}% on {brand} with the yearly plan"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -457,5 +458,13 @@
         "body": "The pause of <strong>{workspace}</strong> ends on <strong>{date}</strong>. Your coworkers come back that day with their memory and files, and your plan is billed again from then.",
         "button": "Review my plan",
         "footnote": "Not ready to come back? Cancel before {date} from Billing, in your workspace menu, and your card is not charged again."
+    },
+    "switchToYearly": {
+        "preview": "The same plan, {percent}% less, billed once a year",
+        "heading": "Save {percent}% with the yearly plan",
+        "headingNamed": "{firstName}, save {percent}% with the yearly plan",
+        "body": "You used {brand} on <strong>{days, plural, one {# day} other {# days}}</strong> of the last 30. Billed once a year, the same plan costs <strong>{percent}% less</strong> than month by month.",
+        "button": "Switch to yearly",
+        "footnote": "The year starts the day you switch, and the unused part of this month is credited."
     }
 }

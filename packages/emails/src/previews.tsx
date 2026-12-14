@@ -4,6 +4,7 @@ import { ORGANIZATION_PREVIEWS } from "./previews/organizations";
 import { ACCESS_PREVIEWS } from "./previews/access";
 import { ONBOARDING_PREVIEWS } from "./previews/onboarding";
 import { TRIAL_AND_BILLING_PREVIEWS } from "./previews/trials";
+import { CUSTOMER_PREVIEWS } from "./previews/customers";
 import type { EmailPreview } from "./previews/shared";
 
 export type { EmailPreview };
@@ -19,6 +20,7 @@ export const EMAIL_PREVIEWS: EmailPreview[] = [
   ...ACCESS_PREVIEWS,
   ...ONBOARDING_PREVIEWS,
   ...TRIAL_AND_BILLING_PREVIEWS,
+  ...CUSTOMER_PREVIEWS,
 ];
 
 export function findEmailPreview(id: string): EmailPreview | undefined {

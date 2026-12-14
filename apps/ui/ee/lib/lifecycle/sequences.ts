@@ -24,6 +24,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'card_abandoned_1h',
     'card_abandoned_24h',
     'agent_recommendations',
+    'switch_to_yearly',
     'trial_started',
     'payment_failed',
 ] as const
@@ -115,6 +116,9 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     card_abandoned_24h: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
     onboarding_resume: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
     agent_recommendations: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 11 },
+    // A monthly subscriber who uses it a lot, between day 35 and day 45 of paying: the yearly price.
+    // Once per person, for life.
+    switch_to_yearly: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 10 * DAY, rank: 12 },
     // Fired inline when the trial starts, never by the sweeper: it is a receipt, and a receipt that
     // arrives fifteen minutes late is a worse receipt.
     trial_started: { category: 'billing', scope: 'workspace', urgent: true, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 99 },
@@ -164,6 +168,11 @@ export const FOUNDER_NOTE_AFTER_MS = DAY
 
 // The fourth day of the trial: a work tool, the team, or a task that runs on its own.
 export const FOLLOW_UP_AFTER_MS = 3 * DAY
+
+// From the first payment of a monthly plan: the yearly price is offered from day 35 (see its maxAge).
+export const SWITCH_TO_YEARLY_AFTER_MS = 35 * DAY
+// What counts as using it a lot: active this many days of the last 30.
+export const SWITCH_TO_YEARLY_ACTIVE_DAYS = 15
 
 // One non-urgent email a day per recipient, whatever the sequence.
 export const LIFECYCLE_DAILY_CAP_MS = DAY

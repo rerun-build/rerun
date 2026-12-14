@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "مساحة عمل {brand} الخاصة بك في انتظارك",
         "cardAbandonedCardless": "ابدأ تجربة {brand}، بدون بطاقة",
         "pauseResuming": "{daysLeft, plural, =1 {تعود مساحة عمل {brand} الخاصة بك غدًا} other {تعود مساحة عمل {brand} الخاصة بك في {date}}}",
+        "switchToYearly": "وفّر {percent}% على {brand} مع الخطة السنوية",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -434,5 +435,13 @@
         "body": "ينتهي إيقاف <strong>{workspace}</strong> مؤقتًا في <strong>{date}</strong>. يعود زملاؤك في ذلك اليوم بذاكرتهم وملفاتهم، وتُحاسب خطتك من جديد منذ ذلك الحين.",
         "button": "مراجعة خطتي",
         "footnote": "لست مستعدًا للعودة؟ ألغِ قبل {date} من الفوترة في قائمة مساحة العمل، ولن تُخصم من بطاقتك أي مبالغ أخرى."
+    },
+    "switchToYearly": {
+        "preview": "الخطة نفسها بسعر أقل بنسبة {percent}%، وتُحاسب مرة واحدة في السنة",
+        "heading": "وفّر {percent}% مع الخطة السنوية",
+        "headingNamed": "{firstName}، وفّر {percent}% مع الخطة السنوية",
+        "body": "استخدمت {brand} في <strong>{days, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}}</strong> من آخر 30 يومًا. عند المحاسبة مرة واحدة في السنة، تكلّف الخطة نفسها <strong>أقل بنسبة {percent}%</strong> من الدفع شهريًا.",
+        "button": "التحويل إلى السنوي",
+        "footnote": "تبدأ السنة في يوم التحويل، ويُضاف الجزء غير المستخدم من هذا الشهر إلى رصيدك."
     }
 }

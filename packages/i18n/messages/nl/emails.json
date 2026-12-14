@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "Je {brand}-workspace wacht op je",
         "cardAbandonedCardless": "Start je {brand}-proefperiode, zonder kaart",
         "pauseResuming": "{daysLeft, plural, =1 {Je {brand}-workspace is morgen terug} other {Je {brand}-workspace is terug op {date}}}",
+        "switchToYearly": "Bespaar {percent}% op {brand} met het jaarplan",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -434,5 +435,13 @@
         "body": "De pauze van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Je coworkers komen die dag terug met hun geheugen en bestanden, en je plan wordt vanaf dan weer gefactureerd.",
         "button": "Mijn plan bekijken",
         "footnote": "Nog niet klaar om terug te komen? Annuleer voor {date} via Facturatie, in het menu van je workspace, en je kaart wordt niet opnieuw belast."
+    },
+    "switchToYearly": {
+        "preview": "Hetzelfde plan, {percent}% minder, eenmaal per jaar gefactureerd",
+        "heading": "Bespaar {percent}% met het jaarplan",
+        "headingNamed": "{firstName}, bespaar {percent}% met het jaarplan",
+        "body": "Je gebruikte {brand} op <strong>{days, plural, one {# dag} other {# dagen}}</strong> van de afgelopen 30. Eenmaal per jaar gefactureerd kost hetzelfde plan <strong>{percent}% minder</strong> dan per maand.",
+        "button": "Overstappen op jaarlijks",
+        "footnote": "Het jaar begint op de dag dat je overstapt, en het ongebruikte deel van deze maand wordt tegoedgeschreven."
     }
 }

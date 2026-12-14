@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "Workspace {brand} của bạn đang chờ bạn",
         "cardAbandonedCardless": "Bắt đầu dùng thử {brand}, không cần thẻ",
         "pauseResuming": "{daysLeft, plural, =1 {Workspace {brand} của bạn quay lại vào ngày mai} other {Workspace {brand} của bạn quay lại vào {date}}}",
+        "switchToYearly": "Tiết kiệm {percent}% khi dùng {brand} với gói năm",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -434,5 +435,13 @@
         "body": "Thời gian tạm dừng của <strong>{workspace}</strong> kết thúc vào <strong>{date}</strong>. Các coworker của bạn quay lại ngày đó cùng bộ nhớ và tệp của họ, và gói của bạn được tính phí trở lại từ đó.",
         "button": "Xem lại gói của tôi",
         "footnote": "Chưa sẵn sàng quay lại? Hãy hủy trước {date} trong mục Thanh toán, ở menu workspace của bạn, và thẻ của bạn sẽ không bị tính phí nữa."
+    },
+    "switchToYearly": {
+        "preview": "Cùng một gói, rẻ hơn {percent}%, tính phí một lần mỗi năm",
+        "heading": "Tiết kiệm {percent}% với gói năm",
+        "headingNamed": "{firstName}, tiết kiệm {percent}% với gói năm",
+        "body": "Bạn đã dùng {brand} trong <strong>{days, plural, other {# ngày}}</strong> của 30 ngày qua. Tính phí một lần mỗi năm, cùng một gói rẻ hơn <strong>{percent}%</strong> so với trả theo tháng.",
+        "button": "Chuyển sang gói năm",
+        "footnote": "Năm bắt đầu từ ngày bạn chuyển, và phần chưa dùng của tháng này được tính vào số dư."
     }
 }

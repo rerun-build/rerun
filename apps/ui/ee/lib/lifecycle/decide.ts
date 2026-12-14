@@ -2,6 +2,7 @@ import type { EmailCategory } from '@/lib/notifications/prefs'
 import { isMoreTimeOffered, moreTimeOpensAt } from '@/ee/lib/billing/more-time'
 import { isInactive } from '@/lib/notifications/marketing-audience'
 import { isTemplateApproved } from '@/lib/whatsapp/templates'
+import { activeDaysWithin } from './activity'
 import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
     ACTIVATION_SEQUENCES,
@@ -16,6 +17,8 @@ import {
     MARKETING_WEEKLY_CAP,
     PAUSE_RESUMING_LEAD_MS,
     SUBSCRIPTION_ENDING_LEADS,
+    SWITCH_TO_YEARLY_ACTIVE_DAYS,
+    SWITCH_TO_YEARLY_AFTER_MS,
     TRIAL_ENDING_LEAD_MS,
     TRIAL_FINAL_NOTICE_LEAD_MS,
     TRIAL_MARKETING_CAP,
@@ -57,6 +60,10 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     // Entitled and past the trial, so this account has a plan to lose rather than an essai to
     // convert. What separates the `subscription_ending_*` rungs from the trial ones.
     subscriptionPaid: boolean
+    // The first charge of the plan, and how the workspace pays for it: a Stripe plan billed by the
+    // month or the year, or a lifetime deal. Null for a workspace with no paid plan.
+    firstPaidAt: Date | null
+    planInterval: 'monthly' | 'yearly' | 'lifetime' | null
     // When the subscription is scheduled to end. Null means it renews, and the countdown rungs
     // have nothing to count down to.
     subscriptionCancelAt: Date | null
@@ -127,7 +134,17 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
         const requestedFor = snapshot.renewalReminderAt
         return snapshot.sent.some(sent => sent.sequenceKey === key && sent.recipientId === snapshot.userId && !!requestedFor && sent.sentAt >= requestedFor)
     }
+    // A person's own email is used up by what went to them alone: `sent` also carries what their
+    // colleagues of the workspace got.
+    if (scope === 'user') return snapshot.sent.some(sent => sent.sequenceKey === key && sent.recipientId === snapshot.userId)
     return snapshot.sent.some(sent => sent.sequenceKey === key && (scope !== 'agent' || sent.agentId === agentId))
+}
+
+// A paying customer the plan emails can speak to: the plan still renews, and no pause chosen in the
+// cancel flow is coming up or under way.
+function isRenewingCustomer(snapshot: LifecycleSnapshot, now: Date): boolean {
+    const pausing = !!snapshot.pauseEndsAt && now < snapshot.pauseEndsAt
+    return snapshot.subscriptionPaid && !snapshot.subscriptionCancelAt && !pausing
 }
 
 // Oldest first, and ties broken on the id: a Trigger.dev retry has to pick the same agent as the
@@ -227,6 +244,11 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'founder_note': {
             if (!snapshot.isFounder || !inTrial(snapshot, now)) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.trialStartedAt.getTime() + FOUNDER_NOTE_AFTER_MS) }
+        }
+        case 'switch_to_yearly': {
+            if (!snapshot.isFounder || snapshot.planInterval !== 'monthly' || !snapshot.firstPaidAt || !isRenewingCustomer(snapshot, now)) return null
+            if (activeDaysWithin(snapshot.activeDays, now, 30) < SWITCH_TO_YEARLY_ACTIVE_DAYS) return null
+            return { agentId: null, agentName: null, at: new Date(snapshot.firstPaidAt.getTime() + SWITCH_TO_YEARLY_AFTER_MS) }
         }
         case 'agent_recommendations': {
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null

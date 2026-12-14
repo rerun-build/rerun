@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "您的 {brand} 工作区在等您",
         "cardAbandonedCardless": "开始您的 {brand} 试用，无需银行卡",
         "pauseResuming": "{daysLeft, plural, =1 {您的 {brand} 工作区明天回来} other {您的 {brand} 工作区将于 {date} 回来}}",
+        "switchToYearly": "年付方案，{brand} 可省 {percent}%",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
     },
@@ -434,5 +435,13 @@
         "body": "<strong>{workspace}</strong> 的暂停将于 <strong>{date}</strong> 结束。您的同事会在当天带着记忆和文件回来，您的方案也从那时起恢复计费。",
         "button": "查看我的方案",
         "footnote": "还没准备好回来？请在 {date} 前通过工作区菜单中的账单取消，您的银行卡不会再被扣款。"
+    },
+    "switchToYearly": {
+        "preview": "同样的方案，便宜 {percent}%，每年计费一次",
+        "heading": "年付方案可省 {percent}%",
+        "headingNamed": "{firstName}，年付方案可省 {percent}%",
+        "body": "过去 30 天里，您有 <strong>{days, plural, one {# 天} other {# 天}}</strong>在使用 {brand}。按年计费，同样的方案比按月付费<strong>便宜 {percent}%</strong>。",
+        "button": "改为年付",
+        "footnote": "年付从您切换的当天开始，本月未使用的部分会作为余额抵扣。"
     }
 }

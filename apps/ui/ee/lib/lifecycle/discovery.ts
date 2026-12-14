@@ -10,6 +10,7 @@ import type { Database } from '@/app/api/database.types'
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialLapsed } from '@/ee/lib/billing/entitlement'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
+import { isYearlyBasePriceId } from '@/ee/lib/billing/stripe'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import type { ForemanAnswers } from '@/lib/foreman/phase'
 import { onboardingStep } from '@/lib/onboarding/step'
@@ -22,7 +23,7 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
-import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
+import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, SUBSCRIPTION_ENDING_LEADS, SWITCH_TO_YEARLY_AFTER_MS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
 import { loadSentIndex, rowsOrThrow, sendsFor } from './store'
 
 // Enough to drain any realistic backlog at one email per user per tick, and short enough to keep the
@@ -61,6 +62,8 @@ export type WorkspaceRow = {
     trial_more_time_at: string | null
     pause_starts_at: string | null
     pause_ends_at: string | null
+    plan: string
+    stripe_price_id: string | null
     // What the workspace's onboarding learned, read from workspace_onboarding and kept beside the
     // row because the recommendation email is the only thing that needs it.
     onboarding_answers: unknown
@@ -84,6 +87,8 @@ const WORKSPACE_COLUMNS = [
     'trial_more_time_at',
     'pause_starts_at',
     'pause_ends_at',
+    'plan',
+    'stripe_price_id',
     'boxes_archived_at',
     'payment_failed_at',
     'organization_id',
@@ -198,15 +203,47 @@ async function findRunningTrials(supabase: Client, now: Date): Promise<Set<numbe
     return new Set(data.map(row => row.id))
 }
 
+// The workspaces whose first payment falls inside one of these windows, each `[from, to)` ago: the
+// moments of a customer's life the plan emails speak at.
+async function findFirstPaidWithin(supabase: Client, now: Date, windows: readonly { fromMs: number; toMs: number }[]): Promise<Set<number>> {
+    const found = new Set<number>()
+    for (const window of windows) {
+        const data = rowsOrThrow('workspaces', await selectMany(
+            supabase,
+            'workspaces',
+            ['id', 'first_paid_at'] as const,
+            { first_paid_at: { gte: new Date(now.getTime() - window.toMs).toISOString() } },
+            { column: 'first_paid_at', ascending: true },
+            CANDIDATE_LIMIT,
+        ))
+        const latest = now.getTime() - window.fromMs
+        for (const row of data) if (row.first_paid_at && Date.parse(row.first_paid_at) <= latest) found.add(row.id)
+    }
+    return found
+}
+
+// How a workspace pays for its plan. A legacy yearly price reads as monthly here: the email that
+// offers the yearly price asks Stripe again before it goes.
+function planIntervalOf(workspace: WorkspaceRow | undefined): LifecycleSnapshot['planInterval'] {
+    if (!workspace) return null
+    if (isLifetimePlan(workspace)) return 'lifetime'
+    if (!isPaidSubscription(workspace.subscription_status)) return null
+    return isYearlyBasePriceId(workspace.stripe_price_id) ? 'yearly' : 'monthly'
+}
+
+// The paying customers' emails read a month of activity.
+const ACTIVITY_WINDOW_DAYS = 30
+
 // What the trial's calendar reads for each person and workspace: the steps done, whether WhatsApp
 // reaches them, when each trial message went, and the days they had the web app open.
 async function loadCalendarFacts(supabase: Client, userIds: string[], workspaceIds: number[], now: Date) {
     const since = new Date(now.getTime() - TRIAL_MAX_DAYS * DAY_MS).toISOString()
+    const activitySince = new Date(now.getTime() - Math.max(TRIAL_MAX_DAYS, ACTIVITY_WINDOW_DAYS) * DAY_MS).toISOString().slice(0, 10)
     const [steps, phones, messages, webDays] = await Promise.all([
         selectInBatches(workspaceIds, batch => selectAll(supabase, 'workspace_getting_started', ['workspace_id', 'item'] as const, { workspace_id: batch }, { column: 'workspace_id' })).then(result => rowsOrThrow('workspace_getting_started', result)),
         selectInBatches(userIds, batch => selectAll(supabase, 'user_phones', ['user_id', ...RECIPIENT_COLUMNS] as const, { user_id: batch }, { column: 'user_id' })).then(result => rowsOrThrow('user_phones', result)),
         selectInBatches(userIds, batch => selectAll(supabase, 'whatsapp_messages', ['user_id', 'template_key', 'created_at', 'status'] as const, { user_id: batch, created_at: { gte: since } }, { column: 'created_at' })).then(result => rowsOrThrow('whatsapp_messages', result)),
-        selectInBatches(userIds, batch => selectAll(supabase, 'user_active_days', ['user_id', 'workspace_id', 'day'] as const, { user_id: batch, day: { gte: since.slice(0, 10) } }, { column: 'day' })).then(result => rowsOrThrow('user_active_days', result)),
+        selectInBatches(userIds, batch => selectAll(supabase, 'user_active_days', ['user_id', 'workspace_id', 'day'] as const, { user_id: batch, day: { gte: activitySince } }, { column: 'day' })).then(result => rowsOrThrow('user_active_days', result)),
     ])
     const stepsDone = new Map<number, Set<string>>()
     for (const row of steps) stepsDone.set(row.workspace_id, (stepsDone.get(row.workspace_id) ?? new Set()).add(row.item))
@@ -378,7 +415,7 @@ async function loadTemplatesIfNeeded(supabase: Client, users: UserRow[], workspa
 export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
-    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding] = await Promise.all([
+    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, payingMilestones] = await Promise.all([
         findCandidateUsers(supabase, now),
         findCandidateWorkspaces(supabase, now),
         findEndingWorkspaces(supabase, now),
@@ -390,6 +427,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
         findPausedAfterDecline(supabase, now),
         findRunningTrials(supabase, now),
         findPausedEnding(supabase, now),
+        findFirstPaidWithin(supabase, now, [{ fromMs: SWITCH_TO_YEARLY_AFTER_MS, toMs: SWITCH_TO_YEARLY_AFTER_MS + LIFECYCLE_SEQUENCES.switch_to_yearly.maxAgeMs }]),
     ])
 
     for (const userId of reminderRequesters) userIds.add(userId)
@@ -398,6 +436,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     for (const workspaceId of pausedAfterDecline) workspaceIds.add(workspaceId)
     for (const workspaceId of runningTrials) workspaceIds.add(workspaceId)
     for (const workspaceId of pausedEnding) workspaceIds.add(workspaceId)
+    for (const workspaceId of payingMilestones) workspaceIds.add(workspaceId)
     for (const workspaceId of expiringArchives.keys()) workspaceIds.add(workspaceId)
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 
@@ -468,6 +507,8 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             trialLapsed: !!workspace && isTrialLapsed(workspace.subscription_status, workspace.first_paid_at),
             trialPaymentFailed: workspace?.subscription_status === 'past_due',
             subscriptionPaid: isPaidSubscription(workspace?.subscription_status),
+            firstPaidAt: workspace?.first_paid_at ? new Date(workspace.first_paid_at) : null,
+            planInterval: planIntervalOf(workspace),
             // A lifetime plan never ends: a date there is the one its cancelled trial left before the code.
             subscriptionCancelAt: workspace?.subscription_cancel_at && !isLifetimePlan(workspace) ? new Date(workspace.subscription_cancel_at) : null,
             boxesArchivedAt: workspace?.boxes_archived_at ? new Date(workspace.boxes_archived_at) : null,

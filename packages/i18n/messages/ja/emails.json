@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "{brand}のワークスペースがお待ちしています",
         "cardAbandonedCardless": "{brand}のトライアルを始めましょう。カードは不要です",
         "pauseResuming": "{daysLeft, plural, =1 {{brand}のワークスペースは明日戻ります} other {{brand}のワークスペースは{date}に戻ります}}",
+        "switchToYearly": "年間プランなら{brand}が{percent}%お得",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -434,5 +435,13 @@
         "body": "<strong>{workspace}</strong>の一時停止は<strong>{date}</strong>に終わります。コワーカーはその日に記憶とファイルとともに戻り、プランはそこから再び請求されます。",
         "button": "プランを確認する",
         "footnote": "まだ戻る準備ができていませんか？ {date}までに、ワークスペースメニューの請求から解約すれば、カードに再び請求されることはありません。"
+    },
+    "switchToYearly": {
+        "preview": "同じプランが{percent}%お得に、年に1回の請求です",
+        "heading": "年間プランで{percent}%お得に",
+        "headingNamed": "{firstName}さん、年間プランで{percent}%お得に",
+        "body": "直近30日のうち<strong>{days, plural, other {#日}}</strong>、{brand}をご利用いただきました。年に1回の請求なら、同じプランが月払いより<strong>{percent}%お得</strong>です。",
+        "button": "年間プランに切り替える",
+        "footnote": "切り替えた日から1年が始まり、今月の未使用分は差し引かれます。"
     }
 }

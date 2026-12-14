@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "Votre workspace {brand} vous attend",
         "cardAbandonedCardless": "Démarrez votre essai {brand}, sans carte",
         "pauseResuming": "{daysLeft, plural, =1 {Votre workspace {brand} revient demain} other {Votre workspace {brand} revient le {date}}}",
+        "switchToYearly": "Économisez {percent} % sur {brand} avec le plan annuel",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -434,5 +435,13 @@
         "body": "La pause de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Vos coworkers reviennent ce jour-là avec leur mémoire et leurs fichiers, et votre plan est de nouveau facturé à partir de cette date.",
         "button": "Revoir mon plan",
         "footnote": "Pas prêt à revenir ? Annulez avant le {date} depuis Facturation, dans le menu de votre workspace, et votre carte ne sera plus débitée."
+    },
+    "switchToYearly": {
+        "preview": "Le même plan, {percent} % moins cher, facturé une fois par an",
+        "heading": "Économisez {percent} % avec le plan annuel",
+        "headingNamed": "{firstName}, économisez {percent} % avec le plan annuel",
+        "body": "Vous avez utilisé {brand} <strong>{days, plural, one {# jour} other {# jours}}</strong> sur les 30 derniers. Facturé une fois par an, le même plan coûte <strong>{percent} % de moins</strong> que mois par mois.",
+        "button": "Passer à l'annuel",
+        "footnote": "L'année commence le jour du changement, et la part inutilisée de ce mois est créditée."
     }
 }

@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "{brand} 워크스페이스가 기다리고 있어요",
         "cardAbandonedCardless": "{brand} 체험을 시작하세요, 카드는 필요 없어요",
         "pauseResuming": "{daysLeft, plural, =1 {{brand} 워크스페이스가 내일 돌아와요} other {{brand} 워크스페이스가 {date}에 돌아와요}}",
+        "switchToYearly": "연간 플랜으로 {brand} 비용 {percent}% 절약",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -434,5 +435,13 @@
         "body": "<strong>{workspace}</strong>의 일시 중지는 <strong>{date}</strong>에 끝나요. 동료는 그날 기억과 파일을 그대로 가지고 돌아오고, 플랜은 그때부터 다시 결제돼요.",
         "button": "내 플랜 확인하기",
         "footnote": "돌아올 준비가 안 됐나요? {date} 전에 워크스페이스 메뉴의 결제에서 취소하면 카드에 다시 청구되지 않아요."
+    },
+    "switchToYearly": {
+        "preview": "같은 플랜을 {percent}% 저렴하게, 1년에 한 번 결제해요",
+        "heading": "연간 플랜으로 {percent}% 아끼세요",
+        "headingNamed": "{firstName}님, 연간 플랜으로 {percent}% 아끼세요",
+        "body": "최근 30일 중 <strong>{days, plural, other {#일}}</strong> 동안 {brand} 사용 기록이 있어요. 1년에 한 번 결제하면 같은 플랜이 월 결제보다 <strong>{percent}% 저렴해요</strong>.",
+        "button": "연간으로 전환",
+        "footnote": "전환한 날부터 1년이 시작되고, 이번 달 사용하지 않은 부분은 차감돼요."
     }
 }

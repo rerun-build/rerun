@@ -39,6 +39,8 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         trialLapsed: false,
         trialPaymentFailed: false,
         subscriptionPaid: false,
+        firstPaidAt: null,
+        planInterval: null,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
         paymentFailedAt: null,
@@ -583,5 +585,31 @@ describe('pause_resuming_3d', () => {
     it('goes once per pause, and again for a later one', () => {
         expect(pickLifecycleEmail(paused({ sent: [sent('pause_resuming_3d', { sentAt: ago(DAY) })] }), NOW)).toBeNull()
         expect(pickLifecycleEmail(paused({ sent: [sent('pause_resuming_3d', { sentAt: ago(60 * DAY) })] }), NOW)?.sequenceKey).toBe('pause_resuming_3d')
+    })
+})
+
+describe('switch_to_yearly', () => {
+    const lastDays = (count: number) => new Set(Array.from({ length: count }, (_, index) => ago(index * DAY).toISOString().slice(0, 10)))
+    const monthly = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(90 * DAY), planInterval: 'monthly', firstPaidAt: ago(36 * DAY), activeDays: lastDays(15), ...overrides })
+
+    it('offers the yearly plan to a monthly subscriber who comes back most days, between day 35 and day 45', () => {
+        expect(pickLifecycleEmail(monthly(), NOW)?.sequenceKey).toBe('switch_to_yearly')
+        expect(pickLifecycleEmail(monthly({ firstPaidAt: ago(34 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(monthly({ firstPaidAt: ago(46 * DAY) }), NOW)).toBeNull()
+    })
+
+    it('leaves out the occasional user, the yearly and lifetime plans, a plan that ends or pauses, and the members', () => {
+        expect(pickLifecycleEmail(monthly({ activeDays: lastDays(14) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(monthly({ planInterval: 'yearly' }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(monthly({ planInterval: 'lifetime' }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(monthly({ subscriptionCancelAt: ahead(10 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(monthly({ pauseStartsAt: ahead(5 * DAY), pauseEndsAt: ahead(35 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(monthly({ isFounder: false }), NOW)).toBeNull()
+    })
+
+    it('goes once per person, whatever a colleague received', () => {
+        expect(pickLifecycleEmail(monthly({ sent: [sent('switch_to_yearly', { sentAt: ago(400 * DAY) })] }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(monthly({ sent: [sent('switch_to_yearly', { sentAt: ago(DAY + HOUR), recipientId: 'user-2' })] }), NOW)?.sequenceKey).toBe('switch_to_yearly')
     })
 })

@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "{brand} çalışma alanınız sizi bekliyor",
         "cardAbandonedCardless": "{brand} denemenizi başlatın, kart gerekmez",
         "pauseResuming": "{daysLeft, plural, =1 {{brand} çalışma alanınız yarın geri dönüyor} other {{brand} çalışma alanınız {date} tarihinde geri dönüyor}}",
+        "switchToYearly": "Yıllık planla {brand}'da %{percent} tasarruf edin",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -434,5 +435,13 @@
         "body": "<strong>{workspace}</strong> alanının duraklatması <strong>{date}</strong> tarihinde bitiyor. Coworker'larınız o gün hafızaları ve dosyalarıyla geri döner, planınız da o tarihten itibaren yeniden faturalanır.",
         "button": "Planımı gözden geçir",
         "footnote": "Geri dönmeye hazır değil misiniz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, kartınızdan tekrar ücret alınmaz."
+    },
+    "switchToYearly": {
+        "preview": "Aynı plan, %{percent} daha ucuz, yılda bir kez faturalanır",
+        "heading": "Yıllık planla %{percent} tasarruf edin",
+        "headingNamed": "{firstName}, yıllık planla %{percent} tasarruf edin",
+        "body": "Son 30 günün <strong>{days, plural, one {# günü} other {# günü}}</strong> boyunca {brand} kullandınız. Yılda bir kez faturalanan aynı plan, aylık ödemeye göre <strong>%{percent} daha ucuz</strong>.",
+        "button": "Yıllığa geç",
+        "footnote": "Yıl, geçiş yaptığınız gün başlar ve bu ayın kullanılmayan kısmı hesabınıza alacak olarak yazılır."
     }
 }

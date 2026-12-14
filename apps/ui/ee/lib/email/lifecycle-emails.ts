@@ -16,6 +16,7 @@ import {
     PaymentFailed,
     RenewalReminder,
     SubscriptionEnding,
+    SwitchToYearly,
     TeamInvite,
     TrialEnded,
     TrialEnding,
@@ -234,4 +235,8 @@ export function sendPauseResumingEmail(
 ): Promise<SendEmailResult> {
     const subject = translatorFor(recipient)('subjects.pauseResuming', { daysLeft: Math.max(input.daysLeft, 1), date: input.backLabel })
     return deliver(recipient, 'pause_resuming_3d', subject, React.createElement(PauseResuming, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendSwitchToYearlyEmail(recipient: Recipient, input: { firstName: string | null; percent: number; activeDays: number; billingUrl: string }): Promise<SendEmailResult> {
+    return deliver(recipient, 'switch_to_yearly', translatorFor(recipient)('subjects.switchToYearly', { percent: input.percent }), React.createElement(SwitchToYearly, { ...input, ...frameOf(recipient) }))
 }

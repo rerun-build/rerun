@@ -25,6 +25,7 @@ import {
     sendPauseResumingEmail,
     sendRenewalReminderEmail,
     sendSubscriptionEndingEmail,
+    sendSwitchToYearlyEmail,
     sendTeamInviteEmail,
     sendTrialEndedEmail,
     sendTrialEndingEmail,
@@ -34,8 +35,8 @@ import {
 import { actionLinkUrl } from '@/ee/lib/billing/action-link'
 import { isMoreTimeOffered, loadMoreTimeFacts, MORE_TIME_DAYS } from '@/ee/lib/billing/more-time'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
-import { stripe } from '@/ee/lib/billing/stripe'
-import { formatAmount, isWhiteLabel, type Brand } from '@rerun/contracts'
+import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
+import { formatAmount, isWhiteLabel, yearlyDiscountPercent, type Brand } from '@rerun/contracts'
 import { FOUNDER_SENDER } from '@rerun/cloud/senders'
 import { isRetriableFailure } from '@/lib/email/throttle'
 import { buildUnsubscribeUrl } from '@/lib/email/unsubscribeToken'
@@ -51,6 +52,7 @@ import { warmTemplateEmailCards } from '@/lib/templates/email-card'
 import { loadRecommendCandidates, recommendTemplates } from '@/lib/templates/recommend'
 import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
 import { loadRecipient, type LifecycleRecipient } from './recipient'
+import { activeDaysWithin } from './activity'
 import { LIFECYCLE_SEQUENCES } from './sequences'
 import { recordLifecycleEmail } from './store'
 import { DAYS_PER_STEP, REWARDED_STEPS, rewardsOf, type RewardedStepId } from '@/lib/onboarding/getting-started'
@@ -131,6 +133,19 @@ async function renewalAmountLabel(subscriptionId: string | null): Promise<string
     }
 }
 
+// The plan as Stripe bills it right now, for an email that would be false on any other: a monthly
+// plan that renews, neither cancelling nor paused. A failed read answers no, and the email waits.
+async function isRenewingMonthly(subscriptionId: string | null): Promise<boolean> {
+    if (!subscriptionId) return false
+    try {
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId)
+        return subscription.status === 'active' && !subscription.cancel_at_period_end && !subscription.pause_collection && intervalOfItems(subscription.items.data) === 'monthly'
+    } catch (err) {
+        console.error('[lifecycle] could not read the subscription', subscriptionId, err)
+        return false
+    }
+}
+
 function unsubscribeFor(candidate: LifecycleCandidate, appUrl: string): string | null {
     // An end-of-access notice carries no unsubscribe link. It is sent whatever the category
     // preference says, and offering a one-click opt-out that the ladder then ignores is a worse
@@ -177,6 +192,12 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'founder_note':
             if (!FOUNDER_SENDER || isWhiteLabel(brand)) return { skip: 'no founder writes here' }
             return { send: () => sendFounderNoteEmail(to, { firstName: recipient.firstName, videoUrl: ACADEMY_FIRST_COWORKER_URL }) }
+
+        case 'switch_to_yearly': {
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            if (!(await isRenewingMonthly(workspace?.stripe_subscription_id ?? null))) return { skip: 'not a monthly plan that renews' }
+            return { send: () => sendSwitchToYearlyEmail(to, { firstName: recipient.firstName, percent: yearlyDiscountPercent(), activeDays: activeDaysWithin(snapshot.activeDays, now, 30), billingUrl }) }
+        }
 
         case 'agent_recommendations': {
             const answers = (workspace?.onboarding_answers ?? null) as Parameters<typeof recommendTemplates>[1]

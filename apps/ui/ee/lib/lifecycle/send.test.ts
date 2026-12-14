@@ -33,6 +33,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendPauseResumingEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
     sendSubscriptionEndingEmail: vi.fn(),
+    sendSwitchToYearlyEmail: vi.fn(),
     sendTeamInviteEmail: vi.fn(),
     sendTrialEndedEmail: vi.fn(),
     sendTrialEndingEmail: vi.fn(),
@@ -69,6 +70,8 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         trialLapsed: false,
         trialPaymentFailed: false,
         subscriptionPaid: false,
+        firstPaidAt: null,
+        planInterval: null,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
         paymentFailedAt: null,
@@ -116,6 +119,8 @@ const workspace: WorkspaceRow = {
     renewal_reminder_user_id: null,
     pause_starts_at: null,
     pause_ends_at: null,
+    plan: 'base',
+    stripe_price_id: null,
     boxes_archived_at: null,
     onboarding_answers: null,
 }
@@ -239,6 +244,17 @@ describe('deliverLifecycleEmail', () => {
             await expect(deliver(input('pause_resuming_3d', { snapshot: { subscriptionPaid: true } }))).resolves.toEqual({ sent: false, reason: 'no longer paused' })
             await expect(deliver(input('pause_resuming_3d', { workspace: paused, snapshot: { subscriptionPaid: true, subscriptionCancelAt: new Date('2026-09-22T12:00:00.000Z') } }))).resolves.toEqual({ sent: false, reason: 'not coming back' })
             expect(emails.sendPauseResumingEmail).not.toHaveBeenCalled()
+        })
+
+        it('drops the yearly offer unless Stripe bills a monthly plan that renews', async () => {
+            const monthly = { status: 'active', cancel_at_period_end: false, pause_collection: null, items: { data: [{ price: { id: 'price_base', recurring: { interval: 'month' } } }] } }
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce({ ...monthly, cancel_at_period_end: true } as never)
+            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan that renews' })
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce({ ...monthly, pause_collection: { behavior: 'void', resumes_at: 1 } } as never)
+            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan that renews' })
+            vi.mocked(stripe.subscriptions.retrieve).mockRejectedValueOnce(new Error('down'))
+            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan that renews' })
+            expect(emails.sendSwitchToYearlyEmail).not.toHaveBeenCalled()
         })
 
         it('drops the idle nudge when the agent has run since', async () => {

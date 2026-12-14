@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "סביבת העבודה שלך ב-{brand} מחכה לך",
         "cardAbandonedCardless": "התחל את הניסיון שלך ב-{brand}, בלי כרטיס",
         "pauseResuming": "{daysLeft, plural, =1 {סביבת העבודה שלך ב-{brand} חוזרת מחר} other {סביבת העבודה שלך ב-{brand} חוזרת ב-{date}}}",
+        "switchToYearly": "חסוך {percent}% ב-{brand} עם התוכנית השנתית",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -434,5 +435,13 @@
         "body": "ההשהיה של <strong>{workspace}</strong> מסתיימת ב-<strong>{date}</strong>. העמיתים שלך חוזרים באותו יום עם הזיכרון והקבצים שלהם, והתוכנית שלך מחויבת שוב מאותו יום.",
         "button": "לעיין בתוכנית שלי",
         "footnote": "עוד לא מוכן לחזור? בטל לפני {date} דרך חיובים, בתפריט סביבת העבודה שלך, והכרטיס שלך לא יחויב שוב."
+    },
+    "switchToYearly": {
+        "preview": "אותה תוכנית, {percent}% פחות, בחיוב פעם בשנה",
+        "heading": "חסוך {percent}% עם התוכנית השנתית",
+        "headingNamed": "{firstName}, חסוך {percent}% עם התוכנית השנתית",
+        "body": "השתמשת ב-{brand} ב-<strong>{days, plural, one {יום אחד} two {יומיים} other {# ימים}}</strong> מתוך 30 הימים האחרונים. בחיוב פעם בשנה, אותה תוכנית עולה <strong>{percent}% פחות</strong> מאשר חודש אחר חודש.",
+        "button": "מעבר לשנתי",
+        "footnote": "השנה מתחילה ביום המעבר, והחלק שלא נוצל מהחודש הזה נזקף לזכותך."
     }
 }

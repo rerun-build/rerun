@@ -71,6 +71,7 @@
         "cardAbandonedReminder": "Seu workspace {brand} está esperando por você",
         "cardAbandonedCardless": "Comece seu teste do {brand}, sem cartão",
         "pauseResuming": "{daysLeft, plural, =1 {Seu workspace do {brand} volta amanhã} other {Seu workspace do {brand} volta em {date}}}",
+        "switchToYearly": "Economize {percent}% no {brand} com o plano anual",
         "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
         "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã"
     },
@@ -434,5 +435,13 @@
         "body": "A pausa de <strong>{workspace}</strong> termina em <strong>{date}</strong>. Seus coworkers voltam nesse dia com a memória e os arquivos deles, e seu plano volta a ser cobrado a partir dali.",
         "button": "Revisar meu plano",
         "footnote": "Ainda não está pronto para voltar? Cancele antes de {date} em Cobrança, no menu do seu workspace, e seu cartão não será cobrado de novo."
+    },
+    "switchToYearly": {
+        "preview": "O mesmo plano, {percent}% mais barato, cobrado uma vez por ano",
+        "heading": "Economize {percent}% com o plano anual",
+        "headingNamed": "{firstName}, economize {percent}% com o plano anual",
+        "body": "Você usou o {brand} em <strong>{days, plural, one {# dia} other {# dias}}</strong> dos últimos 30. Cobrado uma vez por ano, o mesmo plano custa <strong>{percent}% menos</strong> do que mês a mês.",
+        "button": "Mudar para o anual",
+        "footnote": "O ano começa no dia em que você muda, e a parte não usada deste mês é creditada."
     }
 }
