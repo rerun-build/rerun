@@ -13,6 +13,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'workspace_archive_expiring',
     'workspace_paused',
     'connect_ai',
+    'founder_note',
     'team_invite',
     'automate_agent',
     'agent_idle',
@@ -83,6 +84,8 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // The trial's calendar (trial-calendar.ts) decides when: 3 hours into a trial without an AI, or a
     // day after the WhatsApp message on the same subject. Once per workspace.
     connect_ai: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
+    // A day into the trial, from a co-founder. Once per workspace.
+    founder_note: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 7 },
     team_invite: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 7 * DAY, rank: 7 },
     automate_agent: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 14 * DAY, rank: 8 },
     agent_idle: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },
@@ -116,7 +119,8 @@ export const TRIAL_ENDING_LEAD_MS = DAY
 // nearly every trial with a running agent, and a trial of a few days has room for one reminder, not a
 // drip. Their rungs, templates and tests stay so that switching one back on is a one-line change.
 // The activation group joined them on 01/10/2026, with every agent notification email.
-export const PAUSED_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['team_invite', 'automate_agent', 'agent_idle', 'onboarding_resume', 'agent_recommendations'])
+// onboarding_resume came back on 14/12/2026 with the trial's calendar (RER-1079).
+export const PAUSED_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['team_invite', 'automate_agent', 'agent_idle', 'agent_recommendations'])
 
 // The activation group: at most one of them per person, ever, the day after they arrive.
 export const ACTIVATION_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['agent_idle', 'onboarding_resume', 'agent_recommendations'])
@@ -128,7 +132,10 @@ const INLINE_LIFECYCLE_SEQUENCES: ReadonlySet<LifecycleSequenceKey> = new Set(['
 export const LIFECYCLE_LADDER: LifecycleSequenceKey[] = LIFECYCLE_SEQUENCE_KEYS.filter(key => !INLINE_LIFECYCLE_SEQUENCES.has(key) && !PAUSED_LIFECYCLE_SEQUENCES.has(key)).sort((a, b) => LIFECYCLE_SEQUENCES[a].rank - LIFECYCLE_SEQUENCES[b].rank)
 
 // How long into a trial the email that asks for an AI waits: the first coworker has had time to run.
+// An onboarding still unfinished by then hears about that instead.
 export const CONNECT_AI_AFTER_MS = 3 * HOUR
+
+export const FOUNDER_NOTE_AFTER_MS = DAY
 
 // One non-urgent email a day per recipient, whatever the sequence.
 export const LIFECYCLE_DAILY_CAP_MS = DAY

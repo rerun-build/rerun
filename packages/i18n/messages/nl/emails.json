@@ -210,10 +210,17 @@
         "preview": "Je {brand}-setup is nog niet af",
         "headingNamed": "{firstName}, je setup is nog niet af",
         "heading": "Je setup is nog niet af",
-        "leftEarly": "Je workspace is aangemaakt, maar je bent gestopt voor het einde van de setup. Het duurt ongeveer een minuut: je site, en de tools waarmee je al werkt.",
-        "whyItMatters": "Die twee antwoorden bepalen welke coworkers {brand} je voorstelt. Zonder krijg je de algemene lijst.",
+        "leftEarly": "Je workspace is aangemaakt, maar je bent weggegaan voor het einde van de installatie. Al je antwoorden zijn bewaard: ga verder waar je gebleven was.",
+        "whyItMatters": "Daarna bouwt je Chief of Staff samen met jou je eerste coworkers, voor het werk dat je kwijt wilt.",
         "button": "Setup afronden",
-        "footnote": "De vragen gaan vanzelf weer open als je in je workspace komt."
+        "stoppedAt": "Je stopte bij <strong>{step}</strong>. Al je antwoorden zijn bewaard: ga verder vanaf daar.",
+        "steps": {
+            "industry": "vertellen wat je doet",
+            "team": "je team uitnodigen",
+            "view": "kiezen hoe je je workspace ziet",
+            "engine": "je workspace starten"
+        },
+        "video": "Nieuw bij {brand}? <video>Zie hoe je in 5 minuten je eerste coworker bouwt</video>."
     },
     "archiveExpiring": {
         "preview": "Je gepauzeerde {brand}-workspace wordt verwijderd op {date}",
@@ -374,5 +381,17 @@
         "how": "Koppel je Claude-, ChatGPT- of Grok-abonnement of een API-sleutel: het kost 2 minuten en er wordt niets in rekening gebracht.",
         "button": "Mijn AI koppelen",
         "dayOnUs": "Als je je AI koppelt, krijg je een gratis dag bij je proefperiode."
+    },
+    "founderNote": {
+        "subject": "Een snelle vraag",
+        "greetingNamed": "Hoi {firstName},",
+        "greeting": "Hoi,",
+        "intro": "Met Théo, medeoprichter van {brand}. Fijn dat je je proefperiode bent gestart.",
+        "question": "Eén vraag maar: wat wil je dat {brand} voor je doet?",
+        "templates": "Heb je nog geen idee, klik dan in de app op \"Templates\" (linkerkolom, of de Template-knop op je board). Daar vind je kant-en-klare coworkers die je zo kunt installeren.",
+        "video": "En om te zien hoe je in 5 minuten je eerste coworker bouwt: {url}",
+        "reply": "Reageer gewoon op deze e-mail, ik lees alles.",
+        "signature": "Théo",
+        "unsubscribe": "Uitschrijven voor deze e-mails: {url}"
     }
 }

@@ -21,7 +21,9 @@ export const ONBOARDING_PREVIEWS: EmailPreview[] = [
     element: (
       <OnboardingResume
         firstName="Clément"
+        step="team"
         resumeUrl={APP_URL}
+        videoUrl="https://www.youtube.com/watch?v=4xhNC4LXwNw"
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />

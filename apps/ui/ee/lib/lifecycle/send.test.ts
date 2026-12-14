@@ -56,6 +56,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         signedUpAt: null,
         lastActiveAt: null,
         trialStartedAt: null,
+        onboardingStep: null,
         onboardingCompletedAt: null,
         trialEndsAt: null,
         subscriptionEntitled: true,

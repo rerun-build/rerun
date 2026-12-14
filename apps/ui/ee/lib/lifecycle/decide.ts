@@ -5,6 +5,7 @@ import {
     ACTIVATION_SEQUENCES,
     ARCHIVE_EXPIRING_LEAD_MS,
     CONNECT_AI_AFTER_MS,
+    FOUNDER_NOTE_AFTER_MS,
     LIFECYCLE_DAILY_CAP_MS,
     LIFECYCLE_LADDER,
     LIFECYCLE_SEQUENCES,
@@ -37,6 +38,8 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     // The latest sign of life, web or mobile (see `lastActiveAt`). Marketing skips the inactive.
     lastActiveAt: Date | null
     onboardingCompletedAt: Date | null
+    // The step of the sign-up its founder stands on while it is unfinished.
+    onboardingStep: 'industry' | 'team' | 'view' | 'trial' | 'engine' | null
     trialStartedAt: Date | null
     trialEndsAt: Date | null
     subscriptionEntitled: boolean
@@ -87,7 +90,8 @@ export type LifecycleCandidate = {
     urgent: boolean
 }
 
-type Rung = { agentId: string | null; agentName: string | null; at: Date }
+// `delayMs` overrides the sequence's own, for a rung that reacts to two moments.
+type Rung = { agentId: string | null; agentName: string | null; at: Date; delayMs?: number }
 
 // The renewal reminder is the one sequence that can come back: it answers a request, and the same
 // person can ask again for a later renewal. A send only covers the request it answered, which is
@@ -183,10 +187,17 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'agent_idle':
             return pickAgent(snapshot.idleAgents, snapshot, key)
         // Both read the onboarding of the workspace the person is in, and only its founder owes it: a
-        // member invited into a running workspace has nothing to resume.
+        // member invited into a running workspace has nothing to resume. Two moments: a day after a
+        // signup that stopped before the card screen (stopping there is `card_abandoned`'s), and three
+        // hours into a trial whose onboarding is still unfinished, in place of `connect_ai`.
         case 'onboarding_resume': {
-            if (!snapshot.isFounder || !snapshot.signedUpAt || snapshot.onboardingCompletedAt) return null
+            if (!snapshot.isFounder || !snapshot.signedUpAt || snapshot.onboardingCompletedAt || snapshot.onboardingStep === 'trial') return null
+            if (inTrial(snapshot, now)) return { agentId: null, agentName: null, at: new Date(snapshot.trialStartedAt.getTime() + CONNECT_AI_AFTER_MS), delayMs: 0 }
             return { agentId: null, agentName: null, at: snapshot.signedUpAt }
+        }
+        case 'founder_note': {
+            if (!snapshot.isFounder || !inTrial(snapshot, now)) return null
+            return { agentId: null, agentName: null, at: new Date(snapshot.trialStartedAt.getTime() + FOUNDER_NOTE_AFTER_MS) }
         }
         case 'agent_recommendations': {
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null
@@ -243,7 +254,7 @@ export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): Life
         if (alreadySent(snapshot, key, rung.agentId)) continue
 
         const age = now.getTime() - rung.at.getTime()
-        if (age < sequence.delayMs || age > sequence.maxAgeMs) continue
+        if (age < (rung.delayMs ?? sequence.delayMs) || age > sequence.maxAgeMs) continue
 
         if (!sequence.urgent && isCapped(snapshot, now)) return null
         if (sequence.category !== 'billing' && isMarketingCapped(snapshot, now)) return null

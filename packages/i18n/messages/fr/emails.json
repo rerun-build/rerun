@@ -210,10 +210,17 @@
         "preview": "Votre configuration {brand} n'est pas terminée",
         "headingNamed": "{firstName}, votre configuration n'est pas terminée",
         "heading": "Votre configuration n'est pas terminée",
-        "leftEarly": "Votre workspace est créé, mais vous êtes parti avant la fin de la configuration. Il faut environ une minute : votre site, et les outils que vous utilisez déjà.",
-        "whyItMatters": "Ces deux réponses décident des coworkers que {brand} vous propose. Sans elles, vous avez la liste générique.",
+        "leftEarly": "Votre workspace est créé, mais vous avez quitté la configuration avant la fin. Toutes vos réponses sont conservées : reprenez là où vous en étiez.",
+        "whyItMatters": "Une fois terminé, votre Chief of Staff construit avec vous vos premiers coworkers, pour le travail dont vous voulez vous décharger.",
         "button": "Terminer la configuration",
-        "footnote": "Les questions réapparaissent d'elles-mêmes quand vous arrivez sur votre workspace."
+        "stoppedAt": "Vous en étiez à <strong>{step}</strong>. Toutes vos réponses sont conservées : reprenez juste là.",
+        "steps": {
+            "industry": "nous dire ce que vous faites",
+            "team": "inviter votre équipe",
+            "view": "choisir comment voir votre workspace",
+            "engine": "démarrer votre workspace"
+        },
+        "video": "Nouveau sur {brand} ? <video>Voyez comment créer votre premier coworker en 5 minutes</video>."
     },
     "archiveExpiring": {
         "preview": "Votre workspace {brand} en pause sera supprimé le {date}",
@@ -374,5 +381,17 @@
         "how": "Connectez votre abonnement Claude, ChatGPT ou Grok, ou une clé API : cela prend 2 minutes, et rien n'est facturé.",
         "button": "Connecter mon IA",
         "dayOnUs": "Connecter votre IA ajoute un jour gratuit à votre essai."
+    },
+    "founderNote": {
+        "subject": "Une question rapide",
+        "greetingNamed": "Salut {firstName},",
+        "greeting": "Salut,",
+        "intro": "C'est Théo, cofondateur de {brand}. Merci d'avoir lancé ton essai.",
+        "question": "Une seule question : qu'est-ce que tu aimerais que {brand} fasse pour toi ?",
+        "templates": "Si tu n'as pas encore d'idée, clique sur « Templates » dans l'app (colonne de gauche, ou le bouton Template sur ton tableau). Tu y trouves des coworkers déjà prêts, que tu installes tels quels.",
+        "video": "Et pour voir comment créer ton premier coworker en 5 minutes : {url}",
+        "reply": "Réponds-moi directement, je lis tout.",
+        "signature": "Théo",
+        "unsubscribe": "Se désabonner de ces e-mails : {url}"
     }
 }

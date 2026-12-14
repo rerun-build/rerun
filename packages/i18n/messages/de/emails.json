@@ -210,10 +210,17 @@
         "preview": "Deine {brand}-Einrichtung ist noch offen",
         "headingNamed": "{firstName}, deine Einrichtung ist noch offen",
         "heading": "Deine Einrichtung ist noch offen",
-        "leftEarly": "Dein Workspace ist erstellt, aber du bist vor dem Ende der Einrichtung gegangen. Es dauert etwa eine Minute: deine Website und die Tools, mit denen du schon arbeitest.",
-        "whyItMatters": "Diese zwei Antworten entscheiden, welche Coworker {brand} dir vorschlägt. Ohne sie bekommst du die allgemeine Liste.",
+        "leftEarly": "Dein Workspace ist erstellt, aber du bist vor dem Ende der Einrichtung gegangen. Alle deine Antworten sind gespeichert: Mach genau dort weiter, wo du aufgehört hast.",
+        "whyItMatters": "Danach baut dein Chief of Staff mit dir deine ersten Coworker, für die Arbeit, die du abgeben willst.",
         "button": "Einrichtung abschließen",
-        "footnote": "Die Fragen öffnen sich von selbst wieder, wenn du deinen Workspace aufrufst."
+        "stoppedAt": "Du bist <strong>{step}</strong> stehen geblieben. Alle deine Antworten sind gespeichert: Mach genau dort weiter.",
+        "steps": {
+            "industry": "beim Beschreiben deiner Arbeit",
+            "team": "beim Einladen deines Teams",
+            "view": "beim Auswählen deiner Workspace-Ansicht",
+            "engine": "beim Starten deines Workspace"
+        },
+        "video": "Neu bei {brand}? <video>So baust du in 5 Minuten deinen ersten Coworker</video>."
     },
     "archiveExpiring": {
         "preview": "Dein pausierter {brand}-Workspace wird am {date} gelöscht",
@@ -374,5 +381,17 @@
         "how": "Verbinde dein Claude-, ChatGPT- oder Grok-Abo oder einen API-Schlüssel: Das dauert 2 Minuten und kostet nichts.",
         "button": "Meine KI verbinden",
         "dayOnUs": "Wenn du deine KI verbindest, bekommst du einen Gratistag für deine Testphase dazu."
+    },
+    "founderNote": {
+        "subject": "Kurze Frage",
+        "greetingNamed": "Hey {firstName},",
+        "greeting": "Hey,",
+        "intro": "Hier ist Théo, Mitgründer von {brand}. Danke, dass du die Testphase gestartet hast.",
+        "question": "Nur eine Frage: Was soll {brand} für dich tun?",
+        "templates": "Wenn du noch keine Idee hast, klick in der App auf \"Templates\" (linke Spalte oder der Template-Button auf deinem Board). Dort findest du fertige Coworker, die du so installieren kannst.",
+        "video": "Und so baust du deinen ersten Coworker in 5 Minuten: {url}",
+        "reply": "Antworte einfach auf diese E-Mail, ich lese alles.",
+        "signature": "Théo",
+        "unsubscribe": "Diese E-Mails abbestellen: {url}"
     }
 }

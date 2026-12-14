@@ -210,10 +210,17 @@
         "preview": "{brand} kurulumunuz tamamlanmadı",
         "headingNamed": "{firstName}, kurulumunuz tamamlanmadı",
         "heading": "Kurulumunuz tamamlanmadı",
-        "leftEarly": "Çalışma alanınız oluşturuldu ama kurulum bitmeden ayrıldınız. Yaklaşık bir dakika sürer: siteniz ve zaten kullandığınız araçlar.",
-        "whyItMatters": "{brand}'ın size hangi coworker'ları önereceğine bu iki yanıt karar verir. Onlar olmadan genel listeyi görürsünüz.",
+        "leftEarly": "Çalışma alanınız oluşturuldu ama kurulum bitmeden ayrıldınız. Verdiğiniz tüm yanıtlar saklandı: kaldığınız yerden devam edin.",
+        "whyItMatters": "Bittiğinde Chief of Staff'ınız, üzerinizden almak istediğiniz işler için ilk coworker'larınızı sizinle birlikte oluşturur.",
         "button": "Kurulumu tamamla",
-        "footnote": "Çalışma alanınıza geldiğinizde sorular kendiliğinden yeniden açılır."
+        "stoppedAt": "<strong>{step}</strong> adımında kaldınız. Verdiğiniz tüm yanıtlar saklandı: tam oradan devam edin.",
+        "steps": {
+            "industry": "ne iş yaptığınızı bize anlatma",
+            "team": "ekibinizi davet etme",
+            "view": "çalışma alanınızı nasıl göreceğinizi seçme",
+            "engine": "çalışma alanınızı başlatma"
+        },
+        "video": "{brand} sizin için yeni mi? <video>İlk coworker'ınızı 5 dakikada nasıl oluşturacağınızı görün</video>."
     },
     "archiveExpiring": {
         "preview": "Duraklatılan {brand} çalışma alanınız {date} tarihinde silinecek",
@@ -374,5 +381,17 @@
         "how": "Claude, ChatGPT veya Grok aboneliğinizi ya da bir API anahtarını bağlayın: 2 dakika sürer ve hiçbir ücret alınmaz.",
         "button": "Yapay zekamı bağla",
         "dayOnUs": "Yapay zekanızı bağlamak deneme sürenize bir ücretsiz gün ekler."
+    },
+    "founderNote": {
+        "subject": "Kısa bir soru",
+        "greetingNamed": "Selam {firstName},",
+        "greeting": "Selam,",
+        "intro": "Ben Théo, {brand} kurucu ortağı. Denemeni başlattığın için teşekkürler.",
+        "question": "Tek bir sorum var: {brand} senin için ne yapsın istersin?",
+        "templates": "Henüz bir fikrin yoksa uygulamada \"Templates\" düğmesine tıkla (sol sütun ya da board'undaki Template düğmesi). Olduğu gibi kurabileceğin hazır coworker'lar bulacaksın.",
+        "video": "İlk coworker'ını 5 dakikada nasıl kuracağını görmek için: {url}",
+        "reply": "Bu e-postayı yanıtlaman yeterli, hepsini okuyorum.",
+        "signature": "Théo",
+        "unsubscribe": "Bu e-postalara abonelikten çık: {url}"
     }
 }

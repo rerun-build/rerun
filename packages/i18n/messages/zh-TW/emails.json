@@ -210,10 +210,17 @@
         "preview": "您的 {brand} 設定尚未完成",
         "headingNamed": "{firstName}，您的設定尚未完成",
         "heading": "您的設定尚未完成",
-        "leftEarly": "您的工作區已建立，但您在設定完成前就離開了。只需要大約一分鐘：您的網站，以及您已在使用的工具。",
-        "whyItMatters": "這兩個答案決定了 {brand} 會為您推薦哪些同事。沒有它們，您只會看到通用清單。",
+        "leftEarly": "您的工作區已建立，但在完成設定前就離開了。您給的所有回答都已保留：從上次停下的地方繼續即可。",
+        "whyItMatters": "完成後，您的 Chief of Staff 會與您一起建立第一批同事，接手您想放手的工作。",
         "button": "完成設定",
-        "footnote": "當您進入工作區時，這些問題會自動再次出現。"
+        "stoppedAt": "您在<strong>{step}</strong>時停下了。您給的所有回答都已保留：直接從這裡繼續。",
+        "steps": {
+            "industry": "告訴我們您的工作",
+            "team": "邀請團隊成員",
+            "view": "選擇工作區的檢視方式",
+            "engine": "啟動工作區"
+        },
+        "video": "初次使用 {brand}？<video>看看如何在 5 分鐘內建立第一個同事</video>。"
     },
     "archiveExpiring": {
         "preview": "您已暫停的 {brand} 工作區將於 {date} 刪除",
@@ -374,5 +381,17 @@
         "how": "接上您的 Claude、ChatGPT 或 Grok 訂閱方案，或一組 API 金鑰：只需 2 分鐘，不會產生任何費用。",
         "button": "接上我的 AI",
         "dayOnUs": "接上您的 AI，試用期可額外增加一天。"
+    },
+    "founderNote": {
+        "subject": "一個小問題",
+        "greetingNamed": "嗨 {firstName}，",
+        "greeting": "嗨，",
+        "intro": "我是 Théo，{brand} 的共同創辦人。謝謝你開始試用。",
+        "question": "只有一個問題：你希望 {brand} 幫你做什麼？",
+        "templates": "如果你還沒有想法，點選應用程式中的「Templates」（左側欄，或看板上的 Template 按鈕）。裡面有現成的同事，可以直接安裝。",
+        "video": "想看看如何在 5 分鐘內建立第一個同事：{url}",
+        "reply": "直接回覆這封郵件就好，我每封都會看。",
+        "signature": "Théo",
+        "unsubscribe": "取消訂閱這些郵件：{url}"
     }
 }

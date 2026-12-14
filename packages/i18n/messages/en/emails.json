@@ -19,7 +19,8 @@
         "organizationBilling": "To the owners of an organization: an agency that resells Rerun to its own clients under its own brand, and pays Rerun a monthly subscription for a number of client workspaces. {organization} is the agency's name, kept as is.",
         "subjects.paymentFailed": "{days} is how many days the workspace keeps running before it pauses: 1 for a first charge, 3 to 7 for a customer who has paid before.",
         "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\".",
-        "trialEnding.card": "Sent the day before a trial with a card on file turns into the paid plan. {when} is a date and a time with its zone, like '12 March, 14:00 UTC'. {amount} is a price with its currency, like '$29.00'."
+        "trialEnding.card": "Sent the day before a trial with a card on file turns into the paid plan. {when} is a date and a time with its zone, like '12 March, 14:00 UTC'. {amount} is a price with its currency, like '$29.00'.",
+        "founderNote": "A plain-text note from Théo, co-founder, a day into the trial. Written in his own voice: in French it uses \"tu\" on purpose, unlike the rest of the app. Keep it short and personal, and keep \"Templates\" as the button is named in the app."
     },
     "common": {
         "footer": {
@@ -232,10 +233,17 @@
         "preview": "Your {brand} setup isn't finished",
         "headingNamed": "{firstName}, your setup isn't finished",
         "heading": "Your setup isn't finished",
-        "leftEarly": "Your workspace is created, but you left before the end of the setup. It takes about a minute: your site, and the tools you already work with.",
-        "whyItMatters": "Those two answers are what decide which coworkers {brand} puts in front of you. Without them you get the generic list.",
+        "leftEarly": "Your workspace is created, but you left before the end of the setup. Every answer you gave is kept: pick up where you left off.",
+        "whyItMatters": "Once it is done, your Chief of Staff builds your first coworkers with you, for the work you want off your plate.",
         "button": "Finish setup",
-        "footnote": "The questions reopen on their own when you land on your workspace."
+        "stoppedAt": "You stopped at <strong>{step}</strong>. Every answer you gave is kept: pick up right there.",
+        "steps": {
+            "industry": "telling us what you do",
+            "team": "inviting your team",
+            "view": "choosing how you see your workspace",
+            "engine": "starting your workspace"
+        },
+        "video": "New to {brand}? <video>See how to build your first coworker in 5 minutes</video>."
     },
     "archiveExpiring": {
         "preview": "Your paused {brand} workspace is deleted on {date}",
@@ -396,5 +404,17 @@
         "how": "Plug in your Claude, ChatGPT or Grok subscription, or an API key: it takes 2 minutes, and nothing is charged.",
         "button": "Plug in my AI",
         "dayOnUs": "Plugging in your AI adds a free day to your trial."
+    },
+    "founderNote": {
+        "subject": "Quick question",
+        "greetingNamed": "Hey {firstName},",
+        "greeting": "Hey,",
+        "intro": "Théo here, co-founder of {brand}. Thanks for starting your trial.",
+        "question": "Just one question: what would you like {brand} to do for you?",
+        "templates": "If you don't have an idea yet, click \"Templates\" in the app (left column, or the Template button on your board). You'll find ready-made coworkers you can install as they are.",
+        "video": "And to see how to build your first coworker in 5 minutes: {url}",
+        "reply": "Just reply to this email, I read everything.",
+        "signature": "Théo",
+        "unsubscribe": "Unsubscribe from these emails: {url}"
     }
 }

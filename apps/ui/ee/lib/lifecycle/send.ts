@@ -17,6 +17,7 @@ import {
     sendArchiveExpiringEmail,
     sendAutomateAgentEmail,
     sendConnectAiEmail,
+    sendFounderNoteEmail,
     sendOnboardingResumeEmail,
     sendRenewalReminderEmail,
     sendSubscriptionEndingEmail,
@@ -29,7 +30,8 @@ import {
 import { actionLinkUrl } from '@/ee/lib/billing/action-link'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
-import { formatAmount, type Brand } from '@rerun/contracts'
+import { formatAmount, isWhiteLabel, type Brand } from '@rerun/contracts'
+import { FOUNDER_SENDER } from '@rerun/cloud/senders'
 import { isRetriableFailure } from '@/lib/email/throttle'
 import { buildUnsubscribeUrl } from '@/lib/email/unsubscribeToken'
 import { isTeamAddress } from '@/lib/notifications/marketing-audience'
@@ -52,6 +54,9 @@ import { selectMany } from '@/supabase/supabase-helpers'
 import type { UserRow, WorkspaceRow } from './discovery'
 
 type Client = SupabaseClient<Database>
+
+// The Rerun Academy video on building a first coworker, named in the onboarding emails.
+const ACADEMY_FIRST_COWORKER_URL = 'https://www.youtube.com/watch?v=4xhNC4LXwNw'
 
 export type DeliverInput = {
     candidate: LifecycleCandidate
@@ -154,8 +159,14 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
     const banner = (status: TeamStatus) => emailBoardBanner(supabase, candidate.workspaceId, status, BANNER_WARM_BACKGROUND_MS, brand)
 
     switch (candidate.sequenceKey) {
-        case 'onboarding_resume':
-            return { send: () => sendOnboardingResumeEmail(to, { firstName: recipient.firstName, resumeUrl: appUrl }) }
+        case 'onboarding_resume': {
+            const step = snapshot.onboardingStep === 'trial' || !snapshot.onboardingStep ? undefined : snapshot.onboardingStep
+            return { send: () => sendOnboardingResumeEmail(to, { firstName: recipient.firstName, step, resumeUrl: appUrl, videoUrl: ACADEMY_FIRST_COWORKER_URL }) }
+        }
+
+        case 'founder_note':
+            if (!FOUNDER_SENDER || isWhiteLabel(brand)) return { skip: 'no founder writes here' }
+            return { send: () => sendFounderNoteEmail(to, { firstName: recipient.firstName, videoUrl: ACADEMY_FIRST_COWORKER_URL }) }
 
         case 'agent_recommendations': {
             const answers = (workspace?.onboarding_answers ?? null) as Parameters<typeof recommendTemplates>[1]

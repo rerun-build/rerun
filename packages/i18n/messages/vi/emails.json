@@ -210,10 +210,17 @@
         "preview": "Thiết lập {brand} của bạn chưa hoàn tất",
         "headingNamed": "{firstName}, thiết lập của bạn chưa hoàn tất",
         "heading": "Thiết lập của bạn chưa hoàn tất",
-        "leftEarly": "Workspace của bạn đã được tạo, nhưng bạn đã rời đi trước khi thiết lập xong. Chỉ mất khoảng một phút: trang web của bạn và các công cụ bạn đang dùng.",
-        "whyItMatters": "Hai câu trả lời đó quyết định {brand} đề xuất những coworker nào cho bạn. Nếu thiếu, bạn sẽ chỉ nhận danh sách chung.",
+        "leftEarly": "Workspace của bạn đã được tạo, nhưng bạn đã rời đi trước khi thiết lập xong. Mọi câu trả lời của bạn đều được giữ lại: hãy tiếp tục từ chỗ bạn dừng.",
+        "whyItMatters": "Khi xong, Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên, cho phần việc bạn muốn giao đi.",
         "button": "Hoàn tất thiết lập",
-        "footnote": "Các câu hỏi sẽ tự mở lại khi bạn vào workspace."
+        "stoppedAt": "Bạn đã dừng ở <strong>{step}</strong>. Mọi câu trả lời của bạn đều được giữ lại: hãy tiếp tục ngay từ đó.",
+        "steps": {
+            "industry": "cho chúng tôi biết bạn làm gì",
+            "team": "mời nhóm của bạn",
+            "view": "chọn cách xem workspace",
+            "engine": "khởi động workspace"
+        },
+        "video": "Lần đầu dùng {brand}? <video>Xem cách tạo coworker đầu tiên trong 5 phút</video>."
     },
     "archiveExpiring": {
         "preview": "Workspace {brand} đã tạm dừng của bạn sẽ bị xóa vào {date}",
@@ -374,5 +381,17 @@
         "how": "Kết nối gói Claude, ChatGPT hoặc Grok của bạn, hoặc một API key: chỉ mất 2 phút và không bị tính phí.",
         "button": "Kết nối AI của tôi",
         "dayOnUs": "Kết nối AI của bạn sẽ được tặng thêm một ngày dùng thử miễn phí."
+    },
+    "founderNote": {
+        "subject": "Một câu hỏi nhanh",
+        "greetingNamed": "Chào {firstName},",
+        "greeting": "Chào bạn,",
+        "intro": "Mình là Théo, đồng sáng lập {brand}. Cảm ơn bạn đã bắt đầu dùng thử.",
+        "question": "Chỉ một câu hỏi thôi: bạn muốn {brand} làm gì cho bạn?",
+        "templates": "Nếu bạn chưa có ý tưởng, hãy bấm \"Templates\" trong ứng dụng (cột bên trái, hoặc nút Template trên board của bạn). Bạn sẽ thấy các coworker làm sẵn, cài đặt là dùng được ngay.",
+        "video": "Và để xem cách tạo coworker đầu tiên trong 5 phút: {url}",
+        "reply": "Bạn chỉ cần trả lời email này, mình đọc hết.",
+        "signature": "Théo",
+        "unsubscribe": "Hủy nhận các email này: {url}"
     }
 }

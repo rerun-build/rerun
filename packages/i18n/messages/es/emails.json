@@ -210,10 +210,17 @@
         "preview": "Tu configuración de {brand} no está terminada",
         "headingNamed": "{firstName}, tu configuración no está terminada",
         "heading": "Tu configuración no está terminada",
-        "leftEarly": "Tu workspace está creado, pero te fuiste antes de terminar la configuración. Lleva un minuto: tu sitio web y las herramientas que ya usas.",
-        "whyItMatters": "Esas dos respuestas deciden qué coworkers te propone {brand}. Sin ellas, recibes la lista genérica.",
+        "leftEarly": "Tu workspace está creado, pero te fuiste antes de terminar la configuración. Se conservan todas tus respuestas: retoma justo donde lo dejaste.",
+        "whyItMatters": "Cuando termines, tu Chief of Staff crea contigo tus primeros coworkers, para el trabajo que quieres quitarte de encima.",
         "button": "Terminar la configuración",
-        "footnote": "Las preguntas vuelven a aparecer solas cuando entras en tu workspace."
+        "stoppedAt": "Te quedaste en <strong>{step}</strong>. Se conservan todas tus respuestas: retoma justo ahí.",
+        "steps": {
+            "industry": "contarnos a qué te dedicas",
+            "team": "invitar a tu equipo",
+            "view": "elegir cómo ver tu workspace",
+            "engine": "poner en marcha tu workspace"
+        },
+        "video": "¿Nuevo en {brand}? <video>Mira cómo crear tu primer coworker en 5 minutos</video>."
     },
     "archiveExpiring": {
         "preview": "Tu workspace de {brand} en pausa se elimina el {date}",
@@ -374,5 +381,17 @@
         "how": "Conecta tu suscripción de Claude, ChatGPT o Grok, o una clave de API: toma 2 minutos y no se cobra nada.",
         "button": "Conectar mi IA",
         "dayOnUs": "Conectar tu IA añade un día gratis a tu prueba."
+    },
+    "founderNote": {
+        "subject": "Una pregunta rápida",
+        "greetingNamed": "Hola {firstName},",
+        "greeting": "Hola,",
+        "intro": "Soy Théo, cofundador de {brand}. Gracias por empezar tu prueba.",
+        "question": "Solo una pregunta: ¿qué te gustaría que {brand} hiciera por ti?",
+        "templates": "Si aún no tienes ninguna idea, haz clic en \"Templates\" en la app (columna izquierda, o el botón Template de tu tablero). Encontrarás coworkers ya listos que puedes instalar tal cual.",
+        "video": "Y para ver cómo crear tu primer coworker en 5 minutos: {url}",
+        "reply": "Responde a este email, lo leo todo.",
+        "signature": "Théo",
+        "unsubscribe": "Darte de baja de estos emails: {url}"
     }
 }

@@ -210,10 +210,17 @@
         "preview": "{brand} 설정이 아직 끝나지 않았어요",
         "headingNamed": "{firstName} 님, 설정이 아직 끝나지 않았어요",
         "heading": "설정이 아직 끝나지 않았어요",
-        "leftEarly": "워크스페이스는 만들어졌지만 설정을 마치기 전에 나가셨어요. 1분 정도면 돼요. 사이트와 이미 쓰고 있는 도구만 알려 주세요.",
-        "whyItMatters": "이 두 가지 답변으로 {brand}에서 추천할 동료가 정해져요. 답변이 없으면 일반 목록이 표시돼요.",
+        "leftEarly": "워크스페이스는 만들어졌지만 설정을 끝내기 전에 나가셨어요. 입력한 답변은 모두 저장되어 있어요. 멈춘 곳에서 이어서 하세요.",
+        "whyItMatters": "설정이 끝나면 Chief of Staff가 덜어내고 싶은 일을 위한 첫 동료를 함께 만들어 줘요.",
         "button": "설정 마치기",
-        "footnote": "워크스페이스에 들어가면 질문이 자동으로 다시 열려요."
+        "stoppedAt": "<strong>{step}</strong> 단계에서 멈추셨어요. 입력한 답변은 모두 저장되어 있어요. 바로 거기서 이어서 하세요.",
+        "steps": {
+            "industry": "하는 일 알려주기",
+            "team": "팀 초대하기",
+            "view": "워크스페이스 보기 방식 선택하기",
+            "engine": "워크스페이스 시작하기"
+        },
+        "video": "{brand}, 처음이신가요? <video>5분 만에 첫 동료를 만드는 방법 보기</video>."
     },
     "archiveExpiring": {
         "preview": "일시 중지된 {brand} 워크스페이스가 {date}에 삭제돼요",
@@ -374,5 +381,17 @@
         "how": "Claude, ChatGPT, Grok 구독이나 API 키를 연결하세요. 2분이면 되고 요금은 청구되지 않아요.",
         "button": "내 AI 연결",
         "dayOnUs": "AI를 연결하면 체험 기간이 하루 늘어나요."
+    },
+    "founderNote": {
+        "subject": "간단한 질문",
+        "greetingNamed": "{firstName}님, 안녕하세요.",
+        "greeting": "안녕하세요.",
+        "intro": "{brand} 공동 창업자 Théo예요. 체험을 시작해 주셔서 고마워요.",
+        "question": "딱 하나만 궁금해요. {brand}, 무엇을 대신 해 주면 좋을까요?",
+        "templates": "아직 아이디어가 없다면 앱에서 \"Templates\"를 눌러 보세요(왼쪽 열 또는 보드의 Template 버튼). 그대로 설치할 수 있는 동료가 준비되어 있어요.",
+        "video": "그리고 5분 만에 첫 동료를 만드는 방법은 여기서 볼 수 있어요: {url}",
+        "reply": "이 메일에 바로 답장해 주세요. 하나도 빠짐없이 읽어요.",
+        "signature": "Théo",
+        "unsubscribe": "이 메일 수신 거부: {url}"
     }
 }

@@ -15,3 +15,6 @@ export const DEFAULT_WHATSAPP_FROM: string | null = null
 
 // The email domains of the people who run the install, kept out of its marketing. None by default.
 export const TEAM_EMAIL_DOMAINS: readonly string[] = []
+
+// The person who writes the founder's note of a trial, by language: none on a self-hosted install.
+export const FOUNDER_SENDER: { address: string; names: { en: string } & Partial<Record<string, string>> } | null = null

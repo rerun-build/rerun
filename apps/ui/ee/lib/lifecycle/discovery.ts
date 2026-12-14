@@ -9,8 +9,11 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
-import { isMachineEntitled, isPaidSubscription, isTrialLapsed } from '@/ee/lib/billing/entitlement'
+import { isMachineEntitled, isPaidSubscription, isSubscriptionEntitled, isTrialLapsed } from '@/ee/lib/billing/entitlement'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
+import { BILLING_ENABLED } from '@rerun/cloud/billing'
+import type { ForemanAnswers } from '@/lib/foreman/phase'
+import { onboardingStep } from '@/lib/onboarding/step'
 import { lastActiveAt, MARKETING_INACTIVE_AFTER_MS } from '@/lib/notifications/marketing-audience'
 import { TRIAL_MAX_DAYS } from '@/lib/onboarding/trial-extension'
 import { RECIPIENT_COLUMNS, whatsappRecipientOf } from '@/lib/whatsapp/recipient'
@@ -477,6 +480,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null,
             lastActiveAt: lastActiveAt({ lastSeenAt: lastSeen.presence.get(user.id) ?? null, lastAppDay: lastSeen.appDays.get(user.id) ?? null, signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null }),
             onboardingCompletedAt: workspace?.onboarded_at ? new Date(workspace.onboarded_at) : null,
+            onboardingStep: workspace && !workspace.onboarded_at ? onboardingStep({ answers: (answers ?? {}) as ForemanAnswers, entitled: isSubscriptionEntitled(workspace.subscription_status), billing: BILLING_ENABLED }) : null,
             trialStartedAt: workspace?.trial_started_at ? new Date(workspace.trial_started_at) : null,
             trialEndsAt: workspace?.trial_ends_at ? new Date(workspace.trial_ends_at) : null,
             subscriptionEntitled: isMachineEntitled(workspace?.subscription_status),

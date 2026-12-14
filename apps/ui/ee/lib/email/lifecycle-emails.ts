@@ -18,7 +18,9 @@ import {
     TrialFinalNotice,
     TrialStarted,
     WorkspacePaused,
+    founderNote,
     renderEmail,
+    type OnboardingResumeStep,
     type RecommendedTemplate,
     type TrialEndedReason,
     type TrialSummary,
@@ -27,7 +29,8 @@ import { RERUN_BRAND, type Brand } from '@rerun/contracts'
 import { emailTranslator, type EmailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { brandAppUrl } from '@/lib/brand/urls'
-import { MARKETING_FROM, TRANSACTIONAL_FROM, getResendClient, redirectDelivery, type SendEmailResult } from '@/lib/email/client'
+import { MARKETING_FROM, REPLY_TO, TRANSACTIONAL_FROM, getResendClient, redirectDelivery, type SendEmailResult } from '@/lib/email/client'
+import { FOUNDER_SENDER } from '@rerun/cloud/senders'
 import { emailSender } from '@/lib/email/sender'
 import { failureMarker, sendThrottled } from '@/lib/email/throttle'
 import { listUnsubscribeHeaders } from '@/lib/email/unsubscribeToken'
@@ -82,7 +85,27 @@ async function deliver(recipient: Recipient, key: LifecycleSequenceKey, subject:
     return { ok: true, id: data?.id ?? null }
 }
 
-export function sendOnboardingResumeEmail(recipient: Recipient, input: { firstName: string | null; resumeUrl: string }): Promise<SendEmailResult> {
+// The founder's note: plain text from a person, the answer going to the help inbox. Not sent where no
+// founder writes (a self-hosted install) nor under an organization's brand.
+export async function sendFounderNoteEmail(recipient: Recipient, input: { firstName: string | null; videoUrl: string }): Promise<SendEmailResult> {
+    const resend = getResendClient()
+    if (!resend) return { ok: true, id: null, skipped: true }
+    if (!FOUNDER_SENDER || !recipient.unsubscribeUrl) return { ok: false, error: 'no founder sender' }
+    const brand = recipient.brand ?? RERUN_BRAND
+    const { subject, text } = founderNote({ ...input, unsubscribeUrl: recipient.unsubscribeUrl, locale: recipient.locale, brand })
+    const name = FOUNDER_SENDER.names[recipient.locale ?? 'en'] ?? FOUNDER_SENDER.names.en
+    const delivery = redirectDelivery(recipient.to, subject)
+    const { data, error } = await sendThrottled(() =>
+        resend.emails.send({ from: `${name} <${FOUNDER_SENDER!.address}>`, replyTo: REPLY_TO, to: delivery.to, subject: delivery.subject, text, headers: listUnsubscribeHeaders(recipient.unsubscribeUrl!) }),
+    )
+    if (error) {
+        console.error('[email] failed to send founder_note email', error)
+        return { ok: false, error: failureMarker(error) }
+    }
+    return { ok: true, id: data?.id ?? null }
+}
+
+export function sendOnboardingResumeEmail(recipient: Recipient, input: { firstName: string | null; step?: OnboardingResumeStep; resumeUrl: string; videoUrl?: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'onboarding_resume', translatorFor(recipient)('subjects.onboardingResume'), React.createElement(OnboardingResume, { ...input, ...frameOf(recipient) }))
 }
 

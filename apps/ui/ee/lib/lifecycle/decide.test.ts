@@ -32,6 +32,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         signedUpAt: ago(30 * HOUR),
         lastActiveAt: ago(HOUR),
         trialStartedAt: null,
+        onboardingStep: null,
         onboardingCompletedAt: ago(30 * HOUR),
         trialEndsAt: ahead(5 * DAY),
         subscriptionEntitled: true,
@@ -388,10 +389,10 @@ describe('the renewal reminder', () => {
 })
 
 describe('the paused activation group', () => {
-    it('stays off the ladder the sweeper walks', async () => {
+    it('stays off the ladder the sweeper walks, but for the onboarding reminder the trial calendar brought back', async () => {
         const { ACTIVATION_SEQUENCES, LIFECYCLE_LADDER } = await vi.importActual<typeof Sequences>('./sequences')
 
-        expect(LIFECYCLE_LADDER.filter(key => ACTIVATION_SEQUENCES.has(key))).toEqual([])
+        expect(LIFECYCLE_LADDER.filter(key => ACTIVATION_SEQUENCES.has(key))).toEqual(['onboarding_resume'])
     })
 })
 
@@ -416,7 +417,8 @@ describe('the marketing rules', () => {
     })
 
     it('counts only the billing-free emails, and only those of the trial during it', () => {
-        const trial = { trialStartedAt: ago(2 * DAY), trialEndsAt: ahead(3 * DAY) }
+        // Started a little over two days ago: the founder's note of its first day is past its window.
+        const trial = { trialStartedAt: ago(2 * DAY + HOUR), trialEndsAt: ahead(3 * DAY) }
         const beforeTrial = ['team_invite', 'automate_agent', 'automate_agent'].map((key, index) => sent(key as never, { sentAt: ago(3 * DAY + index * HOUR), agentId: `a${index}` }))
         expect(pickLifecycleEmail(stopped({ ...trial, sent: beforeTrial }), NOW)?.sequenceKey).toBe('onboarding_resume')
 
@@ -456,7 +458,7 @@ describe('connect_ai', () => {
     it('asks a trial with no AI for one, three hours in, once its onboarding is done', () => {
         expect(pickLifecycleEmail(trial(), NOW)?.sequenceKey).toBe('connect_ai')
         expect(pickLifecycleEmail(trial({ trialStartedAt: ago(2 * HOUR) }), NOW)).toBeNull()
-        expect(pickLifecycleEmail(trial({ onboardingCompletedAt: null, signedUpAt: ago(2 * HOUR) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(trial({ onboardingCompletedAt: null, signedUpAt: ago(5 * HOUR) }), NOW)?.sequenceKey).toBe('onboarding_resume')
         expect(pickLifecycleEmail(trial({ stepsDone: new Set(['ai_provider']) }), NOW)).toBeNull()
     })
 
@@ -465,6 +467,26 @@ describe('connect_ai', () => {
         expect(pickLifecycleEmail(trial({ whatsappReachable: true, whatsappSent: new Map([['trial_connect_ai', sentAt]]) }), NOW)).toBeNull()
         const dayLater = new Date(sentAt.getTime() + 24 * HOUR + 60_000)
         expect(pickLifecycleEmail(trial({ whatsappReachable: true, whatsappSent: new Map([['trial_connect_ai', sentAt]]) }), dayLater)?.sequenceKey).toBe('connect_ai')
+    })
+})
+
+describe('the founder note and the onboarding reminder of a trial', () => {
+    it('sends the founder note a day into a trial, once', () => {
+        const trial = snapshot({ trialStartedAt: ago(DAY + HOUR), trialEndsAt: ahead(4 * DAY), stepsDone: new Set(['ai_provider']) })
+        expect(pickLifecycleEmail(trial, NOW)?.sequenceKey).toBe('founder_note')
+        expect(pickLifecycleEmail({ ...trial, trialStartedAt: ago(20 * HOUR) }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...trial, sent: [sent('founder_note', { sentAt: ago(HOUR - 1) })] }, NOW)).toBeNull()
+    })
+
+    it('reminds a trial whose onboarding is unfinished three hours in, in place of connect_ai', () => {
+        const unfinished = snapshot({ trialStartedAt: ago(4 * HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: null, onboardingStep: 'engine', signedUpAt: ago(5 * HOUR) })
+        expect(pickLifecycleEmail(unfinished, NOW)?.sequenceKey).toBe('onboarding_resume')
+    })
+
+    it('leaves a signup stopped at the card screen to its own email', () => {
+        const atCard = snapshot({ trialEndsAt: null, onboardingCompletedAt: null, onboardingStep: 'trial', agentCount: 0 })
+        expect(pickLifecycleEmail(atCard, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...atCard, onboardingStep: 'team' }, NOW)?.sequenceKey).toBe('onboarding_resume')
     })
 })
 

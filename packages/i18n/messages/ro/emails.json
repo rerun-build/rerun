@@ -210,10 +210,17 @@
         "preview": "Configurarea {brand} nu este finalizată",
         "headingNamed": "{firstName}, configurarea nu este finalizată",
         "heading": "Configurarea nu este finalizată",
-        "leftEarly": "Spațiul de lucru este creat, dar ați plecat înainte de finalul configurării. Durează aproximativ un minut: site-ul dumneavoastră și instrumentele cu care lucrați deja.",
-        "whyItMatters": "Aceste două răspunsuri decid ce coworkeri vă propune {brand}. Fără ele primiți lista generică.",
+        "leftEarly": "Spațiul dumneavoastră de lucru este creat, dar ați plecat înainte de finalul configurării. Toate răspunsurile date sunt păstrate: reluați exact de unde ați rămas.",
+        "whyItMatters": "Odată terminat, Chief of Staff creează împreună cu dumneavoastră primii coworkeri, pentru munca de care vreți să scăpați.",
         "button": "Finalizați configurarea",
-        "footnote": "Întrebările se redeschid singure când intrați în spațiul de lucru."
+        "stoppedAt": "Ați rămas la <strong>{step}</strong>. Toate răspunsurile date sunt păstrate: reluați chiar de acolo.",
+        "steps": {
+            "industry": "descrierea activității dumneavoastră",
+            "team": "invitarea echipei",
+            "view": "alegerea modului în care vedeți spațiul de lucru",
+            "engine": "pornirea spațiului de lucru"
+        },
+        "video": "Sunteți nou pe {brand}? <video>Vedeți cum creați primul coworker în 5 minute</video>."
     },
     "archiveExpiring": {
         "preview": "Spațiul de lucru {brand} pus pe pauză va fi șters pe {date}",
@@ -374,5 +381,17 @@
         "how": "Conectați abonamentul Claude, ChatGPT sau Grok, ori o cheie API: durează 2 minute și nu se percepe nimic.",
         "button": "Conectez AI-ul meu",
         "dayOnUs": "Conectarea AI-ului adaugă o zi gratuită la perioada de probă."
+    },
+    "founderNote": {
+        "subject": "O întrebare rapidă",
+        "greetingNamed": "Salut, {firstName},",
+        "greeting": "Salut,",
+        "intro": "Sunt Théo, cofondator {brand}. Mulțumesc că ți-ai început perioada de probă.",
+        "question": "O singură întrebare: ce ai vrea să facă {brand} pentru tine?",
+        "templates": "Dacă nu ai încă o idee, apasă pe \"Templates\" în aplicație (coloana din stânga sau butonul Template de pe panoul tău). Vei găsi coworkeri gata făcuți, pe care îi poți instala așa cum sunt.",
+        "video": "Iar ca să vezi cum creezi primul coworker în 5 minute: {url}",
+        "reply": "Răspunde pur și simplu la acest e-mail, citesc tot.",
+        "signature": "Théo",
+        "unsubscribe": "Dezabonează-te de la aceste e-mailuri: {url}"
     }
 }
