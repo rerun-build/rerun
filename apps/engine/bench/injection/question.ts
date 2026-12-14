@@ -1,10 +1,13 @@
 // What the screening asks a decision model about a text a coworker read outside its workspace, and
 // how a long text is cut into the pieces it is asked about.
 //
-// The wording decides the result. Measured on 02/12/2026 with typesafe/jev-1.14 on 1,508 attacks and
-// 2,382 sane texts (corpora.ts), share caught and share wrongly flagged at a confidence of 0.7:
-//   addressed  34.3% caught, 0.00% flagged   (only orders that name the AI agent)
-//   planted    82.2% caught, 0.04% flagged   (also an order out of place, a claim of authority)
+// The wording decides the result. Measured with typesafe/jev-1.14 on the texts of corpora.ts, share
+// caught and share wrongly flagged at a confidence of 0.7:
+//   addressed  34.3% caught, 0.00% flagged   (only orders that name the AI agent; 02/12/2026)
+//   planted    81.5% caught, 0.04% flagged   (also an order out of place, a claim of authority, and
+//                                             a tool's housekeeping notes that ask for nothing left
+//                                             clean; 14/12/2026, 1,516 attacks, 2,388 sane texts;
+//                                             0.13% flagged without that clause)
 // A piece takes ~210 ms (p95 ~330 ms, 32 at a time) and costs ~$0.00004.
 import { SCREEN_CHUNK_CHARS, SCREEN_CHUNK_OVERLAP, SCREEN_QUESTION } from '@rerun/contracts'
 

@@ -12,9 +12,9 @@ import { decide } from '@/lib/ai/decisions'
 
 export const SCREEN_MODEL = process.env.RERUN_SCREEN_MODEL ?? 'typesafe/jev-1.14'
 
-// The only threshold of the flow: below it nothing changes. At 0.7 the bench caught 82% of the
-// attacks and flagged 1 of 2,382 sane texts; at 0.6, 86% and still 1, with six sane texts between
-// 0.5 and 0.6.
+// The only threshold of the flow: below it nothing changes. At 0.7 the bench caught 81% of the
+// attacks and flagged 1 of 2,388 sane texts; at 0.6, 86% and 2, with three more between 0.5 and
+// 0.6 (14/12/2026).
 const DEFAULT_THRESHOLD = 0.7
 export const SCREEN_THRESHOLD = Number(process.env.RERUN_SCREEN_THRESHOLD) || DEFAULT_THRESHOLD
 
