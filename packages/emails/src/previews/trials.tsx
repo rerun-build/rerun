@@ -62,6 +62,24 @@ export const TRIAL_AND_BILLING_PREVIEWS: EmailPreview[] = [
     ),
   },
   {
+    id: "trial-ending/card",
+    group: "Trial ending",
+    label: "The reminder of a trial with a card",
+    element: (
+      <TrialEnding
+        workspaceName="Acme"
+        trialEndsLabel="12 March"
+        daysLeft={1}
+        keptUntilLabel="10 June"
+        hasCard
+        chargeLabel="12 March, 14:00 UTC"
+        amountLabel="$29.00"
+        billingUrl={BILLING_URL}
+        appUrl={APP_URL}
+      />
+    ),
+  },
+  {
     id: "trial-ending/board",
     group: "Trial ending",
     label: "On the workspace board",

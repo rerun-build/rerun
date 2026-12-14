@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "{brand}のトライアルは{date}に終了します",
         "heading": "トライアルは{daysLeft, plural, =1 {1日} other {#日}}後に終了します",
-        "endsOn": "<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了します。それ以降は、登録済みのカードに毎月プラン料金が請求されます。カードが登録されていない場合、トライアル終了の2時間後にコワーカーは停止し、ワークスペースは一時停止されます。",
+        "endsOn": "<strong>{workspace}</strong>の無料トライアルは<strong>{date}</strong>に終了します。カードが登録されていないと、コワーカーが停止し、トライアル終了の2時間後にワークスペースが一時停止されます。",
         "nothingDeleted": "データは削除されません。コワーカーとその知識は{keptUntil}まで保存され、登録すれば離れたときのままの状態ですべて戻ります。",
-        "button": "プランを開始",
-        "footnote": "続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、請求は発生しません。"
+        "button": "カードを追加",
+        "footnote": "続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、請求は発生しません。",
+        "card": {
+            "heading": "プランは明日から始まります",
+            "chargeWithAmount": "<strong>{workspace}</strong>のトライアルは<strong>{when}</strong>に終了します。そのときプランが始まり、登録済みのカードに<strong>{amount}</strong>が請求され、以降は毎月請求されます。",
+            "charge": "<strong>{workspace}</strong>のトライアルは<strong>{when}</strong>に終了します。そのときプランが始まり、登録済みのカードに請求され、以降は毎月請求されます。",
+            "promise": "お約束どおり、前日のお知らせをお送りします。コワーカーを動かし続けるために、操作は必要ありません。",
+            "button": "サブスクリプションを管理",
+            "footnote": "継続しない場合は、{when}までにワークスペースのメニューにある請求から解約してください。請求は発生しません。"
+        }
     },
     "trialFinalNotice": {
         "previewCard": "{brand}のプランは{date}に始まります",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, other {コワーカー#人}}と{credits, plural, other {#クレジット}}",
         "perMonth": "{price}/月",
         "button": "ワークスペースを開く",
-        "footnoteCard": "プランは{date}に自動で始まり、追加したカードに{price}が請求され、その後は毎月請求されます。続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、請求は発生しません。",
+        "footnoteCard": "プランは{date}に自動で始まり、追加したカードに{price}が請求され、以降は毎月請求されます。最初の請求の前日にメールでお知らせします。解約はワークスペースのメニューにある請求からワンクリックでできます。",
         "footnoteNoCard": "トライアルにカードは不要です。{date}以降も続けるには、ワークスペースメニューの「請求」からカードを追加すると、月額{price}でプランが始まります。追加しない場合、コワーカーは停止し、請求は発生しません。"
     },
     "organizationCreditOut": {

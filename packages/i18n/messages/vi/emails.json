@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "Bản dùng thử {brand} của bạn kết thúc vào {date}",
         "heading": "Bản dùng thử của bạn kết thúc sau {daysLeft, plural, =1 {một ngày} other {# ngày}}",
-        "endsOn": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{date}</strong>. Từ đó, gói của bạn sẽ được trừ vào thẻ đã lưu mỗi tháng. Nếu không có thẻ, các coworker của bạn sẽ ngừng chạy và workspace bị tạm dừng 2 giờ sau khi bản dùng thử kết thúc.",
+        "endsOn": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{date}</strong>. Nếu chưa lưu thẻ, các coworker của bạn sẽ ngừng chạy và workspace bị tạm dừng 2 giờ sau khi bản dùng thử kết thúc.",
         "nothingDeleted": "Không có gì bị xóa: các coworker và mọi thứ họ biết được lưu đến {keptUntil}, và khi đăng ký, mọi thứ sẽ trở về đúng như bạn để lại.",
-        "button": "Bắt đầu gói của tôi",
-        "footnote": "Không định tiếp tục? Hãy hủy trước {date} trong Thanh toán, ở menu workspace, và bạn sẽ không bị trừ tiền."
+        "button": "Thêm thẻ",
+        "footnote": "Không định tiếp tục? Hãy hủy trước {date} trong Thanh toán, ở menu workspace, và bạn sẽ không bị trừ tiền.",
+        "card": {
+            "heading": "Gói của bạn bắt đầu vào ngày mai",
+            "chargeWithAmount": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{when}</strong>. Khi đó gói của bạn bắt đầu: <strong>{amount}</strong> sẽ được trừ vào thẻ đã lưu, rồi hằng tháng.",
+            "charge": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{when}</strong>. Khi đó gói của bạn bắt đầu và thẻ đã lưu sẽ bị trừ tiền, rồi hằng tháng.",
+            "promise": "Như đã hứa, đây là lời nhắc trước một ngày. Bạn không cần làm gì để các coworker tiếp tục chạy.",
+            "button": "Quản lý gói đăng ký",
+            "footnote": "Không muốn tiếp tục? Hãy hủy trước {when} trong Thanh toán, ở menu workspace, và bạn sẽ không bị trừ tiền."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Gói {brand} của bạn bắt đầu vào {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, other {# coworker}} và {credits, plural, other {# credit}}",
         "perMonth": "{price}/tháng",
         "button": "Mở workspace",
-        "footnoteCard": "Gói của bạn tự động bắt đầu vào {date}: {price} sẽ được trừ vào thẻ bạn đã thêm, rồi mỗi tháng. Không định tiếp tục? Hãy hủy trước {date} trong Thanh toán, ở menu workspace, và bạn sẽ không bị trừ tiền.",
+        "footnoteCard": "Gói của bạn tự bắt đầu vào {date}: {price} sẽ được trừ vào thẻ bạn đã thêm, rồi hằng tháng. Chúng tôi gửi email cho bạn trước lần trừ tiền đầu tiên một ngày, và bạn hủy chỉ với một cú nhấp trong Thanh toán, ở menu workspace.",
         "footnoteNoCard": "Dùng thử không cần thẻ. Để tiếp tục sau {date}, hãy thêm thẻ trong Thanh toán, ở menu workspace, và gói của bạn bắt đầu với {price}/tháng. Nếu không, các coworker sẽ dừng và bạn không bị trừ tiền."
     },
     "organizationCreditOut": {

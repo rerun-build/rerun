@@ -259,7 +259,7 @@
                 "title": "开始免费试用",
                 "subtitle": "需要绑定银行卡，今天 $0。除非您提前取消，否则将于 {date} 收取 {price}。",
                 "cta": "开始免费试用",
-                "footnote": "今天 $0。在 {date} 前取消则不会扣费。"
+                "footnote": "今天 0 美元。首次扣款日 {date} 的前一天我们会给您发邮件，您可一键取消。"
             },
             "trialCardless": {
                 "title": "升级到 Pro",

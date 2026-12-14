@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "Deine {brand}-Testphase endet am {date}",
         "heading": "Deine Testphase endet in {daysLeft, plural, =1 {einem Tag} other {# Tagen}}",
-        "endsOn": "Die Testphase für <strong>{workspace}</strong> endet am <strong>{date}</strong>. Ab dann wird dein Tarif jeden Monat über die hinterlegte Karte abgerechnet. Ohne hinterlegte Karte stoppen deine Coworker, und dein Workspace wird 2 Stunden nach Ende der Testphase pausiert.",
+        "endsOn": "Die Testphase von <strong>{workspace}</strong> endet am <strong>{date}</strong>. Ohne hinterlegte Karte laufen deine Coworker nicht mehr und dein Workspace wird 2 Stunden nach Ende der Testphase pausiert.",
         "nothingDeleted": "Nichts wird gelöscht: Deine Coworker und alles, was sie wissen, sind bis {keptUntil} gespeichert, und mit einem Abo kommt alles genau so zurück, wie du es verlassen hast.",
-        "button": "Meinen Tarif starten",
-        "footnote": "Du willst nicht weitermachen? Kündige vor dem {date} unter Abrechnung in deinem Workspace-Menü, dann wird nichts berechnet."
+        "button": "Karte hinzufügen",
+        "footnote": "Du willst nicht weitermachen? Kündige vor dem {date} unter Abrechnung in deinem Workspace-Menü, dann wird nichts berechnet.",
+        "card": {
+            "heading": "Dein Tarif startet morgen",
+            "chargeWithAmount": "Die Testphase von <strong>{workspace}</strong> endet am <strong>{when}</strong>. Dann startet dein Tarif: <strong>{amount}</strong> werden von der hinterlegten Karte abgebucht, danach jeden Monat.",
+            "charge": "Die Testphase von <strong>{workspace}</strong> endet am <strong>{when}</strong>. Dann startet dein Tarif und die hinterlegte Karte wird belastet, danach jeden Monat.",
+            "promise": "Wie versprochen, hier deine Erinnerung am Vortag. Du musst nichts tun, damit deine Coworker weiterlaufen.",
+            "button": "Mein Abo verwalten",
+            "footnote": "Du möchtest nicht weitermachen? Kündige vor dem {when} unter Abrechnung im Menü deines Workspace, dann wird nichts abgebucht."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Dein {brand}-Tarif startet am {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# Coworker} other {# Coworker}} und {credits, plural, one {# Credit} other {# Credits}}",
         "perMonth": "{price}/Monat",
         "button": "Workspace öffnen",
-        "footnoteCard": "Dein Tarif startet am {date} von selbst: {price} werden von der hinterlegten Karte abgebucht, danach jeden Monat. Du willst nicht weitermachen? Kündige vor dem {date} unter Abrechnung in deinem Workspace-Menü, dann wird nichts berechnet.",
+        "footnoteCard": "Dein Tarif startet automatisch am {date}: {price} werden von der hinzugefügten Karte abgebucht, danach jeden Monat. Wir schreiben dir am Tag vor der ersten Abbuchung, und du kündigst mit einem Klick unter Abrechnung im Menü deines Workspace.",
         "footnoteNoCard": "Für die Testphase ist keine Karte nötig. Um nach dem {date} weiterzumachen, füge eine unter Abrechnung in deinem Workspace-Menü hinzu, und dein Tarif startet für {price}/Monat. Ohne Karte stoppen deine Coworker und es wird nichts berechnet."
     },
     "organizationCreditOut": {

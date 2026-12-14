@@ -259,7 +259,7 @@
                 "title": "Starte deine kostenlose Testphase",
                 "subtitle": "Karte erforderlich, heute 0 $. {price} wird am {date} berechnet, wenn du nicht vorher kündigst.",
                 "cta": "Kostenlos testen",
-                "footnote": "Heute 0 $. Kündige vor dem {date} und dir wird nichts berechnet."
+                "footnote": "Heute 0 $. Wir schreiben dir am Tag vor der ersten Abbuchung am {date}, und du kündigst mit einem Klick."
             },
             "trialCardless": {
                 "title": "Auf Pro upgraden",

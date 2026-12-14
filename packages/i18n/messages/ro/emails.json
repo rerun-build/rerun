@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "Perioada de probă {brand} se încheie pe {date}",
         "heading": "Perioada de probă se încheie {daysLeft, plural, =1 {într-o zi} one {în # zi} few {în # zile} other {în # de zile}}",
-        "endsOn": "Perioada de probă pentru <strong>{workspace}</strong> se încheie pe <strong>{date}</strong>. Din acel moment, planul se facturează lunar pe cardul înregistrat. Fără un card înregistrat, coworkerii se opresc, iar spațiul de lucru este pus pe pauză la 2 ore după încheierea perioadei de probă.",
+        "endsOn": "Perioada de probă pentru <strong>{workspace}</strong> se încheie pe <strong>{date}</strong>. Fără un card salvat, coworkerii dumneavoastră nu mai rulează, iar spațiul de lucru este pus în pauză la 2 ore după încheierea probei.",
         "nothingDeleted": "Nu se șterge nimic: coworkerii și tot ce știu sunt salvate până pe {keptUntil}, iar un abonament readuce totul exact cum l-ați lăsat.",
-        "button": "Activați planul",
-        "footnote": "Nu intenționați să continuați? Anulați înainte de {date} din Facturare, în meniul spațiului de lucru, și nu se debitează nimic."
+        "button": "Adăugați un card",
+        "footnote": "Nu intenționați să continuați? Anulați înainte de {date} din Facturare, în meniul spațiului de lucru, și nu se debitează nimic.",
+        "card": {
+            "heading": "Planul dumneavoastră începe mâine",
+            "chargeWithAmount": "Proba pentru <strong>{workspace}</strong> se încheie pe <strong>{when}</strong>. Atunci începe planul: se debitează <strong>{amount}</strong> de pe cardul salvat, apoi în fiecare lună.",
+            "charge": "Proba pentru <strong>{workspace}</strong> se încheie pe <strong>{when}</strong>. Atunci începe planul și cardul salvat este debitat, apoi în fiecare lună.",
+            "promise": "Așa cum am promis, iată memento-ul dumneavoastră cu o zi înainte. Nu aveți nimic de făcut pentru ca coworkerii să continue să ruleze.",
+            "button": "Gestionați abonamentul",
+            "footnote": "Nu doriți să continuați? Anulați înainte de {when} din Facturare, în meniul spațiului de lucru, și nu se debitează nimic."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Planul {brand} începe la {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}} și {credits, plural, one {# credit} few {# credite} other {# de credite}}",
         "perMonth": "{price}/lună",
         "button": "Deschideți spațiul de lucru",
-        "footnoteCard": "Planul începe automat pe {date}: {price} se debitează de pe cardul adăugat, apoi lunar. Nu intenționați să continuați? Anulați înainte de {date} din Facturare, în meniul spațiului de lucru, și nu se debitează nimic.",
+        "footnoteCard": "Planul începe automat pe {date}: se debitează {price} de pe cardul adăugat, apoi în fiecare lună. Vă trimitem un e-mail cu o zi înainte de prima debitare, iar anulați dintr-un clic din Facturare, în meniul spațiului de lucru.",
         "footnoteNoCard": "Nu este nevoie de card pentru perioada de probă. Pentru a continua după {date}, adăugați unul din Facturare, în meniul spațiului de lucru, iar planul începe la {price}/lună. Fără card, coworkerii se opresc și nu se debitează nimic."
     },
     "organizationCreditOut": {

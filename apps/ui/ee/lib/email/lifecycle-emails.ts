@@ -113,7 +113,10 @@ export function sendTrialStartedEmail(recipient: Recipient, input: { workspaceNa
     return deliver(recipient, 'trial_started', translatorFor(recipient)('subjects.trialStarted', { trialDays: input.trialDays }), React.createElement(TrialStarted, { ...input, ...frameOf(recipient) }))
 }
 
-export function sendTrialEndingEmail(recipient: Recipient, input: { workspaceName: string | null; trialEndsLabel: string; daysLeft: number; keptUntilLabel: string; billingUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
+export function sendTrialEndingEmail(
+    recipient: Recipient,
+    input: { workspaceName: string | null; trialEndsLabel: string; daysLeft: number; keptUntilLabel: string; billingUrl: string; hasCard: boolean; chargeLabel: string; amountLabel?: string; boardUrl?: string },
+): Promise<SendEmailResult> {
     const subject = translatorFor(recipient)('subjects.trialEnding', { daysLeft: input.daysLeft })
     return deliver(recipient, 'trial_ending_3d', subject, React.createElement(TrialEnding, { ...input, ...frameOf(recipient) }))
 }

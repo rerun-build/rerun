@@ -259,7 +259,7 @@
                 "title": "Démarrez votre essai gratuit",
                 "subtitle": "Carte requise, $0 aujourd'hui. {price} débités le {date} sauf résiliation avant.",
                 "cta": "Démarrer l'essai gratuit",
-                "footnote": "$0 aujourd'hui. Résiliez avant le {date} et rien n'est débité."
+                "footnote": "0 $ aujourd'hui. Nous vous écrivons la veille du premier prélèvement le {date}, et vous annulez en un clic."
             },
             "trialCardless": {
                 "title": "Passez à Pro",

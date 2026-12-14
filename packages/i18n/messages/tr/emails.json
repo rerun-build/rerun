@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "{brand} denemeniz {date} tarihinde bitiyor",
         "heading": "Denemeniz {daysLeft, plural, =1 {bir gün} other {# gün}} içinde bitiyor",
-        "endsOn": "<strong>{workspace}</strong> için deneme <strong>{date}</strong> tarihinde bitiyor. O tarihten itibaren planınız her ay kayıtlı karttan ücretlendirilir. Kayıtlı kart yoksa coworker'larınız durur ve çalışma alanınız deneme bittikten 2 saat sonra duraklatılır.",
+        "endsOn": "<strong>{workspace}</strong> deneme süresi <strong>{date}</strong> tarihinde bitiyor. Kayıtlı kart yoksa coworker'larınız çalışmayı durdurur ve çalışma alanınız deneme bittikten 2 saat sonra duraklatılır.",
         "nothingDeleted": "Hiçbir şey silinmez: coworker'larınız ve bildikleri her şey {keptUntil} tarihine kadar saklanır; abone olursanız her şey tam bıraktığınız gibi geri gelir.",
-        "button": "Planımı başlat",
-        "footnote": "Devam etmeyi düşünmüyor musunuz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, hiçbir ücret alınmaz."
+        "button": "Kart ekle",
+        "footnote": "Devam etmeyi düşünmüyor musunuz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, hiçbir ücret alınmaz.",
+        "card": {
+            "heading": "Planınız yarın başlıyor",
+            "chargeWithAmount": "<strong>{workspace}</strong> deneme süreniz <strong>{when}</strong> tarihinde bitiyor. Planınız o zaman başlar: kayıtlı karttan <strong>{amount}</strong> tahsil edilir, sonra her ay.",
+            "charge": "<strong>{workspace}</strong> deneme süreniz <strong>{when}</strong> tarihinde bitiyor. Planınız o zaman başlar ve kayıtlı karttan ödeme alınır, sonra her ay.",
+            "promise": "Söz verdiğimiz gibi, hatırlatmanız bir gün önceden burada. Coworker'larınızın çalışmaya devam etmesi için yapmanız gereken bir şey yok.",
+            "button": "Aboneliğimi yönet",
+            "footnote": "Devam etmeyecek misiniz? {when} tarihinden önce çalışma alanı menünüzdeki Faturalama bölümünden iptal edin, hiçbir ücret alınmaz."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "{brand} planınız {date} itibarıyla başlıyor",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# coworker} other {# coworker}} ve {credits, plural, one {# kredi} other {# kredi}}",
         "perMonth": "{price}/ay",
         "button": "Çalışma alanını aç",
-        "footnoteCard": "Planınız {date} tarihinde kendiliğinden başlar: eklediğiniz karttan {price} tahsil edilir, ardından her ay. Devam etmeyi düşünmüyor musunuz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, hiçbir ücret alınmaz.",
+        "footnoteCard": "Planınız {date} tarihinde kendiliğinden başlar: eklediğiniz karttan {price} tahsil edilir, sonra her ay. İlk tahsilattan bir gün önce size e-posta göndeririz ve çalışma alanı menünüzdeki Faturalama bölümünden tek tıkla iptal edersiniz.",
         "footnoteNoCard": "Deneme için kart gerekmez. {date} sonrasında devam etmek için çalışma alanı menünüzdeki Faturalandırma bölümünden bir kart ekleyin, planınız ayda {price} ile başlar. Kart olmadan coworker'larınız durur ve hiçbir ücret alınmaz."
     },
     "organizationCreditOut": {

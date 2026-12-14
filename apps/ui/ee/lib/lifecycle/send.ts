@@ -258,6 +258,9 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             if (!snapshot.trialEndsAt) return { skip: 'no trial' }
             if (snapshot.trialEndsAt <= now) return { skip: 'trial already over' }
             const trialEndsAt = snapshot.trialEndsAt
+            // With a card this is the reminder the card screen promises: the first charge, its time and its amount.
+            const hasCard = await trialHasCard(workspace?.stripe_customer_id ?? null)
+            const amountLabel = hasCard ? await renewalAmountLabel(workspace?.stripe_subscription_id ?? null) : undefined
             const boardUrl = await banner('working')
             return {
                 send: () =>
@@ -267,6 +270,9 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         daysLeft: daysUntil(trialEndsAt, now),
                         keptUntilLabel: keptUntilLabel(new Date(trialEndsAt.getTime() + BOX_DELETION_GRACE_MS), locale),
                         billingUrl,
+                        hasCard,
+                        chargeLabel: timeLabel(trialEndsAt),
+                        amountLabel,
                         boardUrl,
                     }),
             }

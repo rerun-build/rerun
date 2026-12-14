@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "Je {brand}-proefperiode eindigt op {date}",
         "heading": "Je proefperiode eindigt over {daysLeft, plural, =1 {een dag} other {# dagen}}",
-        "endsOn": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Vanaf dan wordt je abonnement elke maand van de opgeslagen kaart afgeschreven. Zonder opgeslagen kaart stoppen je coworkers en wordt je workspace 2 uur na het einde van je proefperiode gepauzeerd.",
+        "endsOn": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Zonder opgeslagen kaart stoppen je coworkers en wordt je workspace 2 uur na het einde van je proefperiode gepauzeerd.",
         "nothingDeleted": "Er wordt niets verwijderd: je coworkers en alles wat ze weten worden bewaard tot {keptUntil}, en met een abonnement komt alles precies zo terug als je het achterliet.",
-        "button": "Mijn abonnement starten",
-        "footnote": "Ga je niet door? Zeg vóór {date} op via Facturatie in je workspace-menu, dan wordt er niets afgeschreven."
+        "button": "Kaart toevoegen",
+        "footnote": "Ga je niet door? Zeg vóór {date} op via Facturatie in je workspace-menu, dan wordt er niets afgeschreven.",
+        "card": {
+            "heading": "Je abonnement start morgen",
+            "chargeWithAmount": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{when}</strong>. Dan start je abonnement: er wordt <strong>{amount}</strong> afgeschreven van de opgeslagen kaart, daarna elke maand.",
+            "charge": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{when}</strong>. Dan start je abonnement en wordt de opgeslagen kaart belast, daarna elke maand.",
+            "promise": "Zoals beloofd, hier is je herinnering de dag van tevoren. Je hoeft niets te doen om je coworkers te laten doorlopen.",
+            "button": "Mijn abonnement beheren",
+            "footnote": "Wil je niet doorgaan? Zeg op vóór {when} via Facturering, in het menu van je workspace, en er wordt niets afgeschreven."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Je {brand}-abonnement start op {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# coworker} other {# coworkers}} en {credits, plural, one {# credit} other {# credits}}",
         "perMonth": "{price}/maand",
         "button": "Workspace openen",
-        "footnoteCard": "Je abonnement start vanzelf op {date}: {price} wordt afgeschreven van de kaart die je hebt toegevoegd, en daarna elke maand. Ga je niet door? Zeg vóór {date} op via Facturatie in je workspace-menu, dan wordt er niets afgeschreven.",
+        "footnoteCard": "Je abonnement start vanzelf op {date}: er wordt {price} afgeschreven van de kaart die je hebt toegevoegd, daarna elke maand. We mailen je de dag voor de eerste afschrijving, en je zegt met één klik op via Facturering, in het menu van je workspace.",
         "footnoteNoCard": "Voor de proefperiode is geen kaart nodig. Wil je na {date} doorgaan? Voeg er een toe via Facturatie in je workspace-menu, dan start je abonnement voor {price}/maand. Zonder kaart stoppen je coworkers en wordt er niets afgeschreven."
     },
     "organizationCreditOut": {

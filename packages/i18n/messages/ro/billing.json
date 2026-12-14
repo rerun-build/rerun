@@ -259,7 +259,7 @@
                 "title": "Începeți proba gratuită",
                 "subtitle": "Card necesar, $0 azi. Se plătesc {price} pe {date}, dacă nu anulați înainte.",
                 "cta": "Începeți proba gratuită",
-                "footnote": "$0 azi. Anulați înainte de {date} și nu plătiți nimic."
+                "footnote": "0 $ astăzi. Vă trimitem un e-mail cu o zi înainte de prima debitare, pe {date}, iar anulați dintr-un clic."
             },
             "trialCardless": {
                 "title": "Treceți la Pro",

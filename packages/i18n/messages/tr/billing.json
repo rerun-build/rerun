@@ -259,7 +259,7 @@
                 "title": "Ücretsiz denemenizi başlatın",
                 "subtitle": "Kart gerekli, bugün $0. Öncesinde iptal etmezseniz {date} tarihinde {price} tahsil edilir.",
                 "cta": "Ücretsiz denemeyi başlat",
-                "footnote": "Bugün $0. {date} tarihinden önce iptal ederseniz ücret alınmaz."
+                "footnote": "Bugün 0 $. {date} tarihindeki ilk tahsilattan bir gün önce size e-posta göndeririz, tek tıkla iptal edersiniz."
             },
             "trialCardless": {
                 "title": "Pro'ya geçin",

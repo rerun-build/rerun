@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "您的 {brand} 試用將於 {date} 結束",
         "heading": "您的試用將於{daysLeft, plural, =1 {一天} other {# 天}}後結束",
-        "endsOn": "<strong>{workspace}</strong> 的試用將於 <strong>{date}</strong> 結束。從那天起，您的方案每月會向已登記的信用卡收費。如果沒有登記信用卡，您的同事會停止執行，工作區也會在試用結束 2 小時後暫停。",
+        "endsOn": "<strong>{workspace}</strong> 的試用將於 <strong>{date}</strong> 結束。若沒有已儲存的信用卡，您的同事將停止運作，工作區會在試用結束 2 小時後暫停。",
         "nothingDeleted": "不會刪除任何內容：您的同事和他們所知道的一切都會保留至 {keptUntil}，訂閱即可完全恢復成您離開時的樣子。",
-        "button": "開始我的方案",
-        "footnote": "不打算繼續嗎？請在 {date} 前從工作區選單的「帳單」取消，就不會收取任何費用。"
+        "button": "新增信用卡",
+        "footnote": "不打算繼續嗎？請在 {date} 前從工作區選單的「帳單」取消，就不會收取任何費用。",
+        "card": {
+            "heading": "您的方案明天開始",
+            "chargeWithAmount": "<strong>{workspace}</strong> 的試用將於 <strong>{when}</strong> 結束。屆時您的方案開始：將從已儲存的信用卡扣款 <strong>{amount}</strong>，之後每月扣款。",
+            "charge": "<strong>{workspace}</strong> 的試用將於 <strong>{when}</strong> 結束。屆時您的方案開始，並從已儲存的信用卡扣款，之後每月扣款。",
+            "promise": "如我們所承諾，這是提前一天寄給您的提醒。無需任何操作，您的同事會繼續運作。",
+            "button": "管理我的訂閱",
+            "footnote": "不打算繼續嗎？請在 {when} 前透過工作區選單中的帳單取消，就不會扣款。"
+        }
     },
     "trialFinalNotice": {
         "previewCard": "您的 {brand} 方案將於 {date} 開始",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, other {# 位同事}}和 {credits, plural, other {# 點}}",
         "perMonth": "{price}/月",
         "button": "開啟工作區",
-        "footnoteCard": "您的方案將於 {date} 自動開始：會向您新增的信用卡收取 {price}，之後每月收費。不打算繼續嗎？請在 {date} 前從工作區選單的「帳單」取消，就不會收取任何費用。",
+        "footnoteCard": "您的方案將在 {date} 自動開始：將從您新增的信用卡扣款 {price}，之後每月扣款。首次扣款前一天我們會寄信給您，您可透過工作區選單中的帳單一鍵取消。",
         "footnoteNoCard": "試用不需要信用卡。若要在 {date} 後繼續使用，請從工作區選單的「帳單」新增一張，您的方案將以 {price}/月開始。如果沒有新增，您的同事會停止，也不會收取任何費用。"
     },
     "organizationCreditOut": {

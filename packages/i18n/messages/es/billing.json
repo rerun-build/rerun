@@ -259,7 +259,7 @@
                 "title": "Empieza tu prueba gratis",
                 "subtitle": "Se pide tarjeta, $0 hoy. Se cobran {price} el {date} salvo que canceles antes.",
                 "cta": "Empezar prueba gratis",
-                "footnote": "$0 hoy. Cancela antes del {date} y no se te cobra nada."
+                "footnote": "0 $ hoy. Te escribimos el día antes del primer cobro el {date}, y cancelas con un clic."
             },
             "trialCardless": {
                 "title": "Pásate a Pro",

@@ -18,7 +18,8 @@
         "organizationCreditOut.bodyNamed": "To the team of an agency: one of the workspaces it runs for a client has no AI credits left.",
         "organizationBilling": "To the owners of an organization: an agency that resells Rerun to its own clients under its own brand, and pays Rerun a monthly subscription for a number of client workspaces. {organization} is the agency's name, kept as is.",
         "subjects.paymentFailed": "{days} is how many days the workspace keeps running before it pauses: 1 for a first charge, 3 to 7 for a customer who has paid before.",
-        "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\"."
+        "subjects.organizationBillingWelcome": "{organization} is the name of the agency's organization, kept as is. {date} is a day, \"28 February 2027\".",
+        "trialEnding.card": "Sent the day before a trial with a card on file turns into the paid plan. {when} is a date and a time with its zone, like '12 March, 14:00 UTC'. {amount} is a price with its currency, like '$29.00'."
     },
     "common": {
         "footer": {
@@ -281,10 +282,18 @@
     "trialEnding": {
         "preview": "Your {brand} trial ends on {date}",
         "heading": "Your trial ends in {daysLeft, plural, =1 {a day} other {# days}}",
-        "endsOn": "The trial for <strong>{workspace}</strong> ends on <strong>{date}</strong>. From then on your plan bills to the card on file every month. Without a card on file, your coworkers stop running and your workspace is paused 2 hours after your trial ends.",
+        "endsOn": "The trial for <strong>{workspace}</strong> ends on <strong>{date}</strong>. Without a card on file, your coworkers stop running and your workspace is paused 2 hours after your trial ends.",
         "nothingDeleted": "Nothing is deleted: your coworkers and everything they know are saved until {keptUntil}, and subscribing brings it all back exactly as you left it.",
-        "button": "Start my plan",
-        "footnote": "Not planning to continue? Cancel before {date} from Billing, in your workspace menu, and nothing is charged."
+        "button": "Add a card",
+        "footnote": "Not planning to continue? Cancel before {date} from Billing, in your workspace menu, and nothing is charged.",
+        "card": {
+            "heading": "Your plan starts tomorrow",
+            "chargeWithAmount": "Your trial of <strong>{workspace}</strong> ends on <strong>{when}</strong>. Your plan starts then: <strong>{amount}</strong> is charged to the card on file, then every month.",
+            "charge": "Your trial of <strong>{workspace}</strong> ends on <strong>{when}</strong>. Your plan starts then and the card on file is charged, then every month.",
+            "promise": "As promised, here is your reminder the day before. Nothing to do to keep your coworkers running.",
+            "button": "Manage my subscription",
+            "footnote": "Not planning to continue? Cancel before {when} from Billing, in your workspace menu, and nothing is charged."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Your {brand} plan starts at {date}",
@@ -304,7 +313,7 @@
         "included": "{coworkers, plural, one {# coworker} other {# coworkers}} and {credits, plural, one {# credit} other {# credits}}",
         "perMonth": "{price}/month",
         "button": "Open workspace",
-        "footnoteCard": "Your plan starts on its own on {date}: {price} is charged to the card you added, then every month. Not planning to continue? Cancel before {date} from Billing, in your workspace menu, and nothing is charged.",
+        "footnoteCard": "Your plan starts on its own on {date}: {price} is charged to the card you added, then every month. We email you the day before the first charge, and you cancel in one click from Billing, in your workspace menu.",
         "footnoteNoCard": "No card needed for the trial. To keep going after {date}, add one from Billing, in your workspace menu, and your plan starts at {price}/month. Without one, your coworkers stop and nothing is charged."
     },
     "organizationCreditOut": {

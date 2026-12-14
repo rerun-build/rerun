@@ -371,7 +371,7 @@
                 "title": "Start your free trial",
                 "subtitle": "Card required, $0 today. {price} charged on {date} unless you cancel before.",
                 "cta": "Start free trial",
-                "footnote": "$0 today. Cancel before {date} and you are not charged."
+                "footnote": "$0 today. We email you the day before the first charge on {date}, and you cancel in one click."
             },
             "trialCardless": {
                 "title": "Upgrade to Pro",

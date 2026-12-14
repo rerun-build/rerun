@@ -16,6 +16,12 @@ export interface TrialEndingProps {
   /** Until when the workspace is saved once paused, "11 June". Preformatted. */
   keptUntilLabel: string;
   billingUrl: string;
+  /** A card is on file: the plan starts on its own at the end, and the email is the reminder promised the day before. */
+  hasCard?: boolean;
+  /** When the first charge happens, date and time, "12 March, 14:00 UTC". Preformatted. */
+  chargeLabel?: string;
+  /** What the first charge will be, tax included, "$29.00". Absent when it cannot be read. */
+  amountLabel?: string;
   /** A capture of the workspace's board, signed by the sender. Without it the usual banner shows. */
   boardUrl?: string;
   appUrl: string;
@@ -25,9 +31,9 @@ export interface TrialEndingProps {
 }
 
 /**
- * Has to read true for both kinds of trial: the one every account starts at signup without a card,
- * and the one that came out of Checkout with a card. Nothing in the database says which, so the
- * copy states the condition instead of asserting the state.
+ * The day before a trial ends. With a card on file it is the reminder the card screen promised:
+ * when the plan starts, what it charges, and where to manage it. Without one it says what happens
+ * without a card.
  */
 export default function TrialEnding({
   workspaceName,
@@ -35,6 +41,9 @@ export default function TrialEnding({
   daysLeft,
   keptUntilLabel,
   billingUrl,
+  hasCard = false,
+  chargeLabel,
+  amountLabel,
   boardUrl,
   appUrl,
   unsubscribeUrl,
@@ -43,6 +52,43 @@ export default function TrialEnding({
 }: TrialEndingProps) {
   const t = emailTranslator(locale, brand?.name);
   const workspace = workspaceName ?? t("common.yourWorkspace");
+  const when = chargeLabel ?? trialEndsLabel;
+
+  if (hasCard) {
+    return (
+      <Layout
+        preview={t("trialEnding.preview", { date: trialEndsLabel })}
+        hero={{ scene: "trial-ending", board: boardUrl }}
+        appUrl={appUrl}
+        unsubscribeUrl={unsubscribeUrl}
+        locale={locale}
+        brand={brand}
+      >
+        <Heading style={text.heading}>{t("trialEnding.card.heading")}</Heading>
+        <Text style={text.paragraph}>
+          {amountLabel
+            ? t.rich("trialEnding.card.chargeWithAmount", { workspace, when, amount: amountLabel, strong })
+            : t.rich("trialEnding.card.charge", { workspace, when, strong })}
+        </Text>
+        <Text style={text.paragraph}>{t("trialEnding.card.promise")}</Text>
+
+        <Section style={meta}>
+          <MetaTable
+            locale={locale}
+            rows={[
+              { label: t("common.meta.workspace"), value: workspace },
+              { label: t("common.meta.trialEnds"), value: when },
+            ]}
+          />
+        </Section>
+
+        <Section style={cta}>
+          <Button brand={brand} href={billingUrl}>{t("trialEnding.card.button")}</Button>
+        </Section>
+        <Text style={text.footnote}>{t("trialEnding.card.footnote", { when })}</Text>
+      </Layout>
+    );
+  }
 
   return (
     <Layout
@@ -85,6 +131,9 @@ TrialEnding.PreviewProps = {
   daysLeft: 1,
   keptUntilLabel: "10 June",
   billingUrl: "https://app.rerun.build/?billing=1",
+  hasCard: true,
+  chargeLabel: "12 March, 14:00 UTC",
+  amountLabel: "$29.00",
   appUrl: "https://app.rerun.build",
 } satisfies TrialEndingProps;
 

@@ -259,7 +259,7 @@
                 "title": "Bắt đầu dùng thử miễn phí",
                 "subtitle": "Cần có thẻ, 0 $ hôm nay. {price} sẽ được tính vào {date} nếu bạn không hủy trước đó.",
                 "cta": "Dùng thử miễn phí",
-                "footnote": "0 $ hôm nay. Hủy trước {date} thì bạn không bị tính phí."
+                "footnote": "Hôm nay 0 $. Chúng tôi gửi email cho bạn một ngày trước lần trừ tiền đầu tiên vào {date}, và bạn hủy chỉ với một cú nhấp."
             },
             "trialCardless": {
                 "title": "Nâng cấp lên Pro",

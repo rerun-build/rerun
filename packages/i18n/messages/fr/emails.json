@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "Votre essai {brand} se termine le {date}",
         "heading": "Votre essai se termine dans {daysLeft, plural, =1 {un jour} one {# jour} other {# jours}}",
-        "endsOn": "L'essai de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Ensuite, votre abonnement est facturé chaque mois sur la carte enregistrée. Sans carte enregistrée, vos coworkers s'arrêtent et votre workspace est mis en pause 2 heures après la fin de l'essai.",
+        "endsOn": "L'essai de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Sans carte enregistrée, vos coworkers cessent de tourner et votre workspace est mis en pause 2 heures après la fin de l'essai.",
         "nothingDeleted": "Rien n'est supprimé : vos coworkers et tout ce qu'ils savent sont conservés jusqu'au {keptUntil}, et un abonnement remet tout exactement comme vous l'avez laissé.",
-        "button": "Démarrer mon abonnement",
-        "footnote": "Vous ne comptez pas continuer ? Résiliez avant le {date} depuis Facturation, dans le menu de votre workspace, et rien ne sera prélevé."
+        "button": "Ajouter une carte",
+        "footnote": "Vous ne comptez pas continuer ? Résiliez avant le {date} depuis Facturation, dans le menu de votre workspace, et rien ne sera prélevé.",
+        "card": {
+            "heading": "Votre abonnement démarre demain",
+            "chargeWithAmount": "Votre essai de <strong>{workspace}</strong> se termine le <strong>{when}</strong>. Votre abonnement démarre alors : <strong>{amount}</strong> sont prélevés sur la carte enregistrée, puis chaque mois.",
+            "charge": "Votre essai de <strong>{workspace}</strong> se termine le <strong>{when}</strong>. Votre abonnement démarre alors et la carte enregistrée est débitée, puis chaque mois.",
+            "promise": "Comme promis, voici votre rappel la veille. Rien à faire pour que vos coworkers continuent de tourner.",
+            "button": "Gérer mon abonnement",
+            "footnote": "Vous ne souhaitez pas continuer ? Annulez avant le {when} depuis Facturation, dans le menu de votre workspace, et rien ne sera prélevé."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Votre abonnement {brand} démarre le {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# coworker} other {# coworkers}} et {credits, plural, one {# crédit} other {# crédits}}",
         "perMonth": "{price}/mois",
         "button": "Ouvrir le workspace",
-        "footnoteCard": "Votre abonnement démarre de lui-même le {date} : {price} sont prélevés sur la carte que vous avez ajoutée, puis chaque mois. Vous ne comptez pas continuer ? Résiliez avant le {date} depuis Facturation, dans le menu de votre workspace, et rien ne sera prélevé.",
+        "footnoteCard": "Votre abonnement démarre automatiquement le {date} : {price} sont prélevés sur la carte ajoutée, puis chaque mois. Nous vous écrivons la veille du premier prélèvement, et vous annulez en un clic depuis Facturation, dans le menu de votre workspace.",
         "footnoteNoCard": "Aucune carte n'est nécessaire pour l'essai. Pour continuer après le {date}, ajoutez-en une depuis Facturation, dans le menu de votre workspace, et votre abonnement démarre à {price}/mois. Sans carte, vos coworkers s'arrêtent et rien n'est prélevé."
     },
     "organizationCreditOut": {

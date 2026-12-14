@@ -259,7 +259,7 @@
                 "title": "開始您的免費試用",
                 "subtitle": "需要信用卡，今天 $0。除非您事先取消，否則將於 {date} 收取 {price}。",
                 "cta": "開始免費試用",
-                "footnote": "今天 $0。在 {date} 前取消即不會收費。"
+                "footnote": "今天 0 美元。首次扣款日 {date} 的前一天我們會寄信給您，您可一鍵取消。"
             },
             "trialCardless": {
                 "title": "升級至 Pro",

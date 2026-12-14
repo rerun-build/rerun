@@ -259,7 +259,7 @@
                 "title": "Inizia la tua prova gratuita",
                 "subtitle": "Serve una carta, $0 oggi. {price} addebitati il {date}, salvo disdetta prima.",
                 "cta": "Inizia la prova gratuita",
-                "footnote": "$0 oggi. Disdici prima del {date} e non ti viene addebitato nulla."
+                "footnote": "0 $ oggi. Ti scriviamo il giorno prima del primo addebito il {date} e annulli con un clic."
             },
             "trialCardless": {
                 "title": "Passa a Pro",

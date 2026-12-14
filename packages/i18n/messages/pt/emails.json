@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "Seu teste do {brand} termina em {date}",
         "heading": "Seu teste termina em {daysLeft, plural, =1 {um dia} one {# dia} other {# dias}}",
-        "endsOn": "O teste de <strong>{workspace}</strong> termina em <strong>{date}</strong>. A partir daí, seu plano é cobrado todo mês no cartão cadastrado. Sem cartão cadastrado, seus coworkers param de rodar e seu workspace é pausado 2 horas depois do fim do teste.",
+        "endsOn": "O teste de <strong>{workspace}</strong> termina em <strong>{date}</strong>. Sem um cartão cadastrado, seus coworkers deixam de rodar e seu workspace é pausado 2 horas depois do fim do teste.",
         "nothingDeleted": "Nada é excluído: seus coworkers e tudo o que eles sabem ficam salvos até {keptUntil}, e assinar traz tudo de volta exatamente como você deixou.",
-        "button": "Começar meu plano",
-        "footnote": "Não pretende continuar? Cancele antes de {date} em Cobrança, no menu do seu workspace, e nada é cobrado."
+        "button": "Adicionar um cartão",
+        "footnote": "Não pretende continuar? Cancele antes de {date} em Cobrança, no menu do seu workspace, e nada é cobrado.",
+        "card": {
+            "heading": "Seu plano começa amanhã",
+            "chargeWithAmount": "O teste de <strong>{workspace}</strong> termina em <strong>{when}</strong>. Seu plano começa então: <strong>{amount}</strong> são cobrados no cartão cadastrado, e depois todo mês.",
+            "charge": "O teste de <strong>{workspace}</strong> termina em <strong>{when}</strong>. Seu plano começa então e o cartão cadastrado é cobrado, e depois todo mês.",
+            "promise": "Como prometido, aqui está seu lembrete na véspera. Você não precisa fazer nada para seus coworkers continuarem rodando.",
+            "button": "Gerenciar minha assinatura",
+            "footnote": "Não pretende continuar? Cancele antes de {when} em Cobrança, no menu do seu workspace, e nada será cobrado."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Seu plano {brand} começa em {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# coworker} other {# coworkers}} e {credits, plural, one {# crédito} other {# créditos}}",
         "perMonth": "{price}/mês",
         "button": "Abrir o workspace",
-        "footnoteCard": "Seu plano começa sozinho em {date}: {price} é cobrado no cartão que você adicionou, e depois todo mês. Não pretende continuar? Cancele antes de {date} em Cobrança, no menu do seu workspace, e nada é cobrado.",
+        "footnoteCard": "Seu plano começa sozinho em {date}: {price} são cobrados no cartão que você adicionou, e depois todo mês. Enviamos um e-mail na véspera da primeira cobrança, e você cancela com um clique em Cobrança, no menu do seu workspace.",
         "footnoteNoCard": "Não precisa de cartão para o teste. Para continuar depois de {date}, adicione um em Cobrança, no menu do seu workspace, e seu plano começa por {price}/mês. Sem ele, seus coworkers param e nada é cobrado."
     },
     "organizationCreditOut": {

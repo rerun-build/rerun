@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "La tua prova di {brand} termina il {date}",
         "heading": "La tua prova termina tra {daysLeft, plural, =1 {un giorno} other {# giorni}}",
-        "endsOn": "La prova di <strong>{workspace}</strong> termina il <strong>{date}</strong>. Da quel momento il tuo piano viene addebitato ogni mese sulla carta registrata. Senza una carta registrata, i tuoi coworker smettono di lavorare e il tuo workspace va in pausa 2 ore dopo la fine della prova.",
+        "endsOn": "La prova di <strong>{workspace}</strong> termina il <strong>{date}</strong>. Senza una carta salvata, i tuoi coworker smettono di funzionare e il tuo workspace viene messo in pausa 2 ore dopo la fine della prova.",
         "nothingDeleted": "Non viene eliminato nulla: i tuoi coworker e tutto ciò che sanno sono salvati fino al {keptUntil}, e abbonandoti torna tutto esattamente come l'hai lasciato.",
-        "button": "Avvia il mio piano",
-        "footnote": "Non pensi di continuare? Annulla prima del {date} da Fatturazione, nel menu del tuo workspace, e non verrà addebitato nulla."
+        "button": "Aggiungi una carta",
+        "footnote": "Non pensi di continuare? Annulla prima del {date} da Fatturazione, nel menu del tuo workspace, e non verrà addebitato nulla.",
+        "card": {
+            "heading": "Il tuo piano inizia domani",
+            "chargeWithAmount": "La prova di <strong>{workspace}</strong> termina il <strong>{when}</strong>. Da quel momento inizia il tuo piano: vengono addebitati <strong>{amount}</strong> sulla carta salvata, poi ogni mese.",
+            "charge": "La prova di <strong>{workspace}</strong> termina il <strong>{when}</strong>. Da quel momento inizia il tuo piano e viene addebitata la carta salvata, poi ogni mese.",
+            "promise": "Come promesso, ecco il tuo promemoria il giorno prima. Non devi fare nulla per far continuare a funzionare i tuoi coworker.",
+            "button": "Gestisci il mio abbonamento",
+            "footnote": "Non vuoi continuare? Annulla prima del {when} da Fatturazione, nel menu del tuo workspace, e non verrà addebitato nulla."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Il tuo piano {brand} parte alle {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# coworker} other {# coworker}} e {credits, plural, one {# credito} other {# crediti}}",
         "perMonth": "{price}/mese",
         "button": "Apri il workspace",
-        "footnoteCard": "Il tuo piano parte da solo il {date}: {price} vengono addebitati sulla carta che hai aggiunto, poi ogni mese. Non pensi di continuare? Annulla prima del {date} da Fatturazione, nel menu del tuo workspace, e non verrà addebitato nulla.",
+        "footnoteCard": "Il tuo piano inizia da solo il {date}: vengono addebitati {price} sulla carta che hai aggiunto, poi ogni mese. Ti scriviamo il giorno prima del primo addebito e annulli con un clic da Fatturazione, nel menu del tuo workspace.",
         "footnoteNoCard": "Per la prova non serve nessuna carta. Per continuare dopo il {date}, aggiungine una da Fatturazione, nel menu del tuo workspace, e il tuo piano parte a {price}/mese. Senza, i tuoi coworker si fermano e non viene addebitato nulla."
     },
     "organizationCreditOut": {

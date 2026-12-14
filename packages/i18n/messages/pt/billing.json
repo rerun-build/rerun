@@ -259,7 +259,7 @@
                 "title": "Comece seu teste grátis",
                 "subtitle": "Cartão obrigatório, $0 hoje. {price} cobrado em {date}, a menos que você cancele antes.",
                 "cta": "Começar teste grátis",
-                "footnote": "$0 hoje. Cancele antes de {date} e você não é cobrado."
+                "footnote": "US$ 0 hoje. Enviamos um e-mail na véspera da primeira cobrança em {date}, e você cancela com um clique."
             },
             "trialCardless": {
                 "title": "Passe para o Pro",

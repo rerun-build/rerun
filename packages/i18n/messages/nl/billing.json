@@ -259,7 +259,7 @@
                 "title": "Start je gratis proefperiode",
                 "subtitle": "Kaart vereist, $0 vandaag. Op {date} wordt {price} afgeschreven, tenzij je eerder opzegt.",
                 "cta": "Gratis proefperiode starten",
-                "footnote": "$0 vandaag. Zeg je op vóór {date}, dan betaal je niets."
+                "footnote": "Vandaag $0. We mailen je de dag voor de eerste afschrijving op {date}, en je zegt met één klik op."
             },
             "trialCardless": {
                 "title": "Upgraden naar Pro",

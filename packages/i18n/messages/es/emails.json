@@ -260,10 +260,18 @@
     "trialEnding": {
         "preview": "Tu prueba de {brand} termina el {date}",
         "heading": "Tu prueba termina en {daysLeft, plural, =1 {un día} other {# días}}",
-        "endsOn": "La prueba de <strong>{workspace}</strong> termina el <strong>{date}</strong>. A partir de entonces, tu plan se cobra cada mes en la tarjeta registrada. Sin tarjeta registrada, tus coworkers se detienen y tu workspace queda en pausa 2 horas después del final de la prueba.",
+        "endsOn": "La prueba de <strong>{workspace}</strong> termina el <strong>{date}</strong>. Sin una tarjeta guardada, tus coworkers dejan de funcionar y tu workspace se pausa 2 horas después de que termine la prueba.",
         "nothingDeleted": "No se elimina nada: tus coworkers y todo lo que saben se guardan hasta el {keptUntil}, y al suscribirte todo vuelve tal como lo dejaste.",
-        "button": "Empezar mi plan",
-        "footnote": "¿No piensas continuar? Cancela antes del {date} desde Facturación, en el menú de tu workspace, y no se cobrará nada."
+        "button": "Añadir una tarjeta",
+        "footnote": "¿No piensas continuar? Cancela antes del {date} desde Facturación, en el menú de tu workspace, y no se cobrará nada.",
+        "card": {
+            "heading": "Tu plan empieza mañana",
+            "chargeWithAmount": "La prueba de <strong>{workspace}</strong> termina el <strong>{when}</strong>. Entonces empieza tu plan: se cobran <strong>{amount}</strong> a la tarjeta guardada, y después cada mes.",
+            "charge": "La prueba de <strong>{workspace}</strong> termina el <strong>{when}</strong>. Entonces empieza tu plan y se cobra a la tarjeta guardada, y después cada mes.",
+            "promise": "Como prometimos, aquí tienes tu recordatorio el día antes. No tienes que hacer nada para que tus coworkers sigan funcionando.",
+            "button": "Gestionar mi suscripción",
+            "footnote": "¿No piensas continuar? Cancela antes del {when} desde Facturación, en el menú de tu workspace, y no se cobra nada."
+        }
     },
     "trialFinalNotice": {
         "previewCard": "Tu plan de {brand} empieza el {date}",
@@ -283,7 +291,7 @@
         "included": "{coworkers, plural, one {# coworker} other {# coworkers}} y {credits, plural, one {# crédito} other {# créditos}}",
         "perMonth": "{price}/mes",
         "button": "Abrir el workspace",
-        "footnoteCard": "Tu plan empieza solo el {date}: se cobran {price} a la tarjeta que añadiste, y después cada mes. ¿No piensas continuar? Cancela antes del {date} desde Facturación, en el menú de tu workspace, y no se cobrará nada.",
+        "footnoteCard": "Tu plan empieza solo el {date}: se cobran {price} a la tarjeta que añadiste, y después cada mes. Te escribimos el día antes del primer cobro, y cancelas con un clic desde Facturación, en el menú de tu workspace.",
         "footnoteNoCard": "No necesitas tarjeta para la prueba. Para seguir después del {date}, añade una desde Facturación, en el menú de tu workspace, y tu plan empieza a {price}/mes. Sin ella, tus coworkers se detienen y no se cobra nada."
     },
     "organizationCreditOut": {

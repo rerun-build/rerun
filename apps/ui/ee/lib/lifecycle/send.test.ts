@@ -329,4 +329,24 @@ describe('deliverLifecycleEmail', () => {
 
         expect(emails.sendTrialFinalNoticeEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ hasCard: false }))
     })
+
+    it('reminds a trial with a card the day before, with the time and the amount of the first charge', async () => {
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: 'pm_1' } } as never)
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)
+        vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 2900, currency: 'usd' } as never)
+
+        await deliver(input('trial_ending_3d', { snapshot: { trialEndsAt: new Date(NOW.getTime() + 20 * HOUR) } }))
+
+        expect(emails.sendTrialEndingEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ hasCard: true, amountLabel: '$29', chargeLabel: expect.stringContaining('UTC') }))
+    })
+
+    it('tells a trial without a card what happens without one, and quotes no amount', async () => {
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: null } } as never)
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [{ default_payment_method: null }] } as never)
+
+        await deliver(input('trial_ending_3d', { snapshot: { trialEndsAt: new Date(NOW.getTime() + 20 * HOUR) } }))
+
+        expect(stripe.invoices.createPreview).not.toHaveBeenCalled()
+        expect(emails.sendTrialEndingEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ hasCard: false, amountLabel: undefined }))
+    })
 })
