@@ -4,6 +4,7 @@ import { usePrefersReducedMotion } from '../motion'
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react'
 
 import { cn } from '../cn'
+import { useFestive } from '../festive/festive'
 import { CoworkerPortrait } from '../inbox/CoworkerPortrait'
 import { orbMood, useCoworkerPortraits, type PortraitIdentity } from '../inbox/coworker-portraits'
 import { useOnScreen } from '../iso-grid/hooks/useOnScreen'
@@ -44,6 +45,11 @@ const HALF_FRAME_MS = 1000 / 120
 // Below this, the eyes and head are back in place: one more step would not show.
 const SETTLED_LOOK = 0.05
 const SETTLED_ANGLE = 1 * DEGREES
+
+// The face and the beard hanging from it take the same pose, read from their refs when it is applied.
+function turnFace(layers: RefObject<SVGGElement | null>[], pose: string) {
+    for (const layer of layers) layer.current?.setAttribute('transform', pose)
+}
 
 function easeInOut(progress: number) {
     return progress < 0.5 ? 2 * progress * progress : 1 - (-2 * progress + 2) ** 2 / 2
@@ -103,6 +109,8 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
     const eyesRef = useRef<SVGGElement>(null)
     const tuningRef = useRef<OrbTuning>({ ...ORB_TUNING[state] })
     const faceRef = useRef<SVGGElement>(null)
+    const beardRef = useRef<SVGGElement>(null)
+    const santa = useFestive()
     const clockRef = useRef({ gaze: 0, lookX: 0, lookY: 0, turn: 0, nod: 0, yaw: rest.yaw, pitch: rest.pitch, spin: 1, spinSide: 1, nextSpin: 0, atRest: true })
     // Offscreen nobody sees its gaze drift: the loop stops writing. It used to run as long as the
     // page lived (two SVG `transform`s per frame, six screens away).
@@ -156,7 +164,7 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
 
         const yaw = clock.yaw + sweep * drift + spin
         const pitch = clock.pitch + tilt * drift + Math.sin(clock.nod) * tuning.nod * DEGREES
-        faceRef.current?.setAttribute('transform', foremanFacePose(yaw, pitch))
+        turnFace([faceRef, beardRef], foremanFacePose(yaw, pitch))
         clock.atRest = false
     }
     // A turn begun while thinking, or a head coming back from what it was looking at, finishes at
@@ -231,7 +239,7 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
             // An orb frozen mid-turn would be left without a face.
             if (clockRef.current.atRest) return
             const rest = restRef.current
-            faceRef.current?.setAttribute('transform', foremanFacePose(rest.yaw, rest.pitch))
+            turnFace([faceRef, beardRef], foremanFacePose(rest.yaw, rest.pitch))
             clockRef.current.atRest = true
         }
     }, [still])
@@ -250,7 +258,7 @@ function GlassOrb({ state = 'idle', size, onClick, label, paused = false, gaze, 
             style={{ width: size, height: size }}
         >
             <span ref={setBall} className="pointer-events-none absolute flex" style={{ left: inset, top: inset }}>
-                <ForemanBall material="glass" face="plate" eyes="round" scale={FOREMAN_BALL_FRAME.scale} size={size} state={state} animated={!paused} facing={facing} eyesRef={eyesRef} faceRef={faceRef} />
+                <ForemanBall material="glass" face="plate" eyes="round" scale={FOREMAN_BALL_FRAME.scale} size={size} state={state} animated={!paused} facing={facing} eyesRef={eyesRef} faceRef={faceRef} santa={santa} beardRef={beardRef} />
             </span>
         </Root>
     )

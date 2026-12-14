@@ -2,6 +2,7 @@
 
 import { useId, type CSSProperties, type ReactNode } from 'react'
 import { cn } from '../../../cn'
+import { useFestive } from '../../../festive/festive'
 import { CoworkerPortrait } from '../../../inbox/CoworkerPortrait'
 import { useCoworkerPortraits } from '../../../inbox/coworker-portraits'
 import { useBuddyBlinks } from '../../hooks/useBuddyBlinks'
@@ -69,6 +70,7 @@ export function AgentBuddy(props: AgentBuddyProps) {
 
 function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated = true, alive = false, facing = 'left', closesEyesAtRest = false, badge, className }: AgentBuddyProps) {
     const worn = useBuddyLookOf(agentId)
+    const santaHat = useFestive()
     const look = shownLook ?? worn
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const reducedMotion = usePrefersReducedMotion()
@@ -101,7 +103,7 @@ function BuddyFigure({ agentId, look: shownLook, mood = 'idle', size, animated =
             }
         >
             <svg viewBox={viewBox} width="100%" height="100%" style={{ overflow: 'visible', transform: facing === 'right' ? 'scaleX(-1)' : undefined }}>
-                <BuddyArt uid={uid} id={agentId} mood={mood} look={small ? smallLook(agentId, look) : look} geometry={geometry} lit={!small} faceScale={small ? SMALL_FACE_SCALE : 1} detail={size / side} closesEyesAtRest={closesEyesAtRest} sticker={size >= STICKER_MIN_SIZE ? look.sticker : undefined} stickerMirrored={facing === 'right'} />
+                <BuddyArt uid={uid} id={agentId} mood={mood} look={small ? smallLook(agentId, look) : look} geometry={geometry} lit={!small} faceScale={small ? SMALL_FACE_SCALE : 1} detail={size / side} closesEyesAtRest={closesEyesAtRest} sticker={size >= STICKER_MIN_SIZE ? look.sticker : undefined} stickerMirrored={facing === 'right'} santaHat={santaHat} />
             </svg>
             {badge && <span className={cn('absolute -bottom-1 flex', facing === 'right' ? '-left-1' : '-right-1')}>{badge}</span>}
         </span>

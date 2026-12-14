@@ -1,6 +1,8 @@
 'use client'
 
 import { useId } from 'react'
+import { SantaHat } from '../../../festive/SantaHat'
+import { useFestive } from '../../../festive/festive'
 import type { BuddyLook } from '../../types'
 import { BUDDY_GEOMETRY } from './BuddyArt'
 import { BUDDY_FACE_CENTER, BuddyFace } from './BuddyFace'
@@ -51,6 +53,7 @@ type FrontBuddyProps = {
 export function FrontBuddy({ agentId, look: shownLook, mood = 'idle', size }: FrontBuddyProps) {
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     const wornLook = useBuddyLookOf(agentId)
+    const santaHat = useFestive()
     const worn = { ...hashedBuddyLook(agentId), ...(shownLook ?? wornLook) }
     const material = worn.material ?? 'classic'
     const classic = material === 'classic'
@@ -151,6 +154,8 @@ export function FrontBuddy({ agentId, look: shownLook, mood = 'idle', size }: Fr
                     <BuddyFace uid={uid} eyes={worn.eyes} mouth={worn.mouth} mood={mood} depth={BUDDY_GEOMETRY.depth} light={resting ? shade(identity, 0.35) : '#fff'} lit tint={resting ? identity : body} />
                 </g>
             </g>
+
+            {santaHat && <SantaHat uid={uid} fit={{ cx: CX, cy: TOP_Y + TOP_DEPTH * 0.55, rx: BACK_W * 0.48, ry: TOP_DEPTH * 0.32, height: 36 }} lit />}
         </svg>
     )
 }

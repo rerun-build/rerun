@@ -1,4 +1,5 @@
-import type { CoworkerSticker } from '@rerun/contracts'
+import { buddyHatFit, type CoworkerSticker } from '@rerun/contracts'
+import { SantaHat } from '../../../festive/SantaHat'
 import { BUDDY_HEIGHT_RATIO } from '../../iso'
 import type { BuddyLook } from '../../types'
 import { BUDDY_FACE_CENTER, BuddyFace } from './BuddyFace'
@@ -33,6 +34,8 @@ type BuddyArtProps = {
     sticker?: CoworkerSticker
     // The whole drawing is flipped to face right: the sticker flips back so it still reads.
     stickerMirrored?: boolean
+    // Worn on its top, over the sticker, while the season dresses the mascots.
+    santaHat?: boolean
 }
 
 // What tints a chrome block: the coworker's colour barely, a state hard enough to read on the board.
@@ -42,7 +45,7 @@ const CHROME_STATE_SHARE = 42
 // Today's tile grown into a soft block with a face. At rest its top wears the agent's colour, the
 // only colour on it, or the whole block does when it is made of a material; at work, broken or
 // waiting, the whole block takes the state's colour instead.
-export function BuddyArt({ uid, id, mood, look, plain, geometry: baseGeometry = BUDDY_GEOMETRY, lit = !plain, faceScale = 1, detail, closesEyesAtRest = false, sticker, stickerMirrored = false }: BuddyArtProps) {
+export function BuddyArt({ uid, id, mood, look, plain, geometry: baseGeometry = BUDDY_GEOMETRY, lit = !plain, faceScale = 1, detail, closesEyesAtRest = false, sticker, stickerMirrored = false, santaHat = false }: BuddyArtProps) {
     const material = plain ? 'classic' : (look.material ?? 'classic')
     const classic = material === 'classic'
     const geometry = { ...baseGeometry, radius: MATERIAL_RADIUS[material] ?? baseGeometry.radius }
@@ -96,6 +99,11 @@ export function BuddyArt({ uid, id, mood, look, plain, geometry: baseGeometry = 
                 printed={sticker && !plain ? <BuddySticker uid={uid} sticker={sticker} geometry={geometry} mirrored={stickerMirrored} bold={!lit} /> : undefined}
                 onTop={mood === 'working' ? <rect className="iso-buddy-sweep" x={t.x - geometry.halfW} y={t.y - geometry.halfH} width={geometry.halfW} height={geometry.halfH * 2} fill={`url(#${uid}-sweep)`} /> : undefined}
             />
+            {santaHat && !plain && (
+                <g className="iso-buddy-top">
+                    <SantaHat uid={uid} fit={buddyHatFit({ top: t, ...geometry })} lit={lit} />
+                </g>
+            )}
         </>
     )
 }

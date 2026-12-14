@@ -1,15 +1,18 @@
 'use client'
 
+import { SANTA_SUIT } from '@rerun/contracts'
 import { useId, type CSSProperties, type ReactNode, type RefObject } from 'react'
 
 import { cn } from '../cn'
+import { SantaHat } from '../festive/SantaHat'
+import { SantaBeard } from '../festive/SantaBeard'
 import { BUDDY_FACE_CENTER, BuddyFace } from '../iso-grid/components/buddy/BuddyFace'
 import { useBuddyBlinks } from '../iso-grid/hooks/useBuddyBlinks'
 import type { BuddyEyes } from '../iso-grid/types'
 
 import type { OrbActivity } from './Orb'
 import { FACE_EYE_SHARE, FOREMAN_VIEW_MARGIN, FOREMAN_VIEW_WIDTH, ForemanFacePlate, LISTENING_FACE_SCALE, MOTION, SMALL_BELOW, type ForemanFace, type ForemanFacing } from './foreman-face'
-import { FOREMAN_MATERIALS, type ForemanMaterialKey } from './foreman-materials'
+import { FOREMAN_MATERIALS, type ForemanBallPaint, type ForemanMaterialKey } from './foreman-materials'
 
 // Drawn in the buddy's units: a ball as wide as an agent's block, resting on the floor line.
 const RADIUS = 40
@@ -32,6 +35,8 @@ const FACE_AT = { x: CENTER.x - 9, y: CENTER.y - 3 }
 const FACE_LEAN = 0.2
 const MAX_FACE_LEAN = 0.35
 const EYE_Y = 10
+// Santa's hat on the ball's crown.
+const CROWN_HAT = { cx: CENTER.x, cy: CENTER.y - RADIUS + 9, rx: 24, ry: 7, height: 30 }
 
 const REST_PITCH = Math.asin((CENTER.y - FACE_AT.y) / RADIUS)
 // Where the ball is turned when nothing moves it, in radians: the pose that puts the face on `FACE_AT`.
@@ -119,14 +124,20 @@ type ForemanBallProps = {
     eyesRef?: RefObject<SVGGElement | null>
     // The group that places the face on the sphere, for whoever turns the ball: see `foremanFacePose`.
     faceRef?: RefObject<SVGGElement | null>
+    // Dressed as Santa: his red suit, a hat on its crown and a beard that hangs from the face, so whoever turns the
+    // face turns the beard too.
+    santa?: boolean
+    beardRef?: RefObject<SVGGElement | null>
     className?: string
 }
 
-export function ForemanBall({ material: materialKey, scale, size, face = 'plate', eyes = 'pill', state = 'idle', animated = true, facing = 'left', eyesRef, faceRef, className }: ForemanBallProps) {
+export function ForemanBall({ material: materialKey, scale, size, face = 'plate', eyes = 'pill', state = 'idle', animated = true, facing = 'left', eyesRef, faceRef, santa = false, beardRef, className }: ForemanBallProps) {
     const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
     useBuddyBlinks()
     const material = FOREMAN_MATERIALS[materialKey]
-    const paint = material.ball
+    // Dressed as Santa, the ball itself wears his red suit.
+    const paint: ForemanBallPaint = santa ? SANTA_SUIT : material.ball
+    const aura = santa ? SANTA_SUIT.aura : material.aura
     const width = size * scale
 
     const small = width < SMALL_BELOW
@@ -184,8 +195,8 @@ export function ForemanBall({ material: materialKey, scale, size, face = 'plate'
                         ))}
                     </linearGradient>
                     <radialGradient id={`${uid}-aura`}>
-                        <stop offset="0%" stopColor={material.aura} stopOpacity="0.55" />
-                        <stop offset="100%" stopColor={material.aura} stopOpacity="0" />
+                        <stop offset="0%" stopColor={aura} stopOpacity="0.55" />
+                        <stop offset="100%" stopColor={aura} stopOpacity="0" />
                     </radialGradient>
                     <radialGradient id={`${uid}-shadow`}>
                         <stop offset="0%" stopColor="#000" stopOpacity="0.55" />
@@ -198,7 +209,7 @@ export function ForemanBall({ material: materialKey, scale, size, face = 'plate'
                         <feGaussianBlur stdDeviation="1.6" />
                     </filter>
                 </defs>
-                {material.aura && <ellipse cx={CENTER.x} cy={FLOOR - 2} rx={RADIUS * 1.2} ry={RADIUS * 0.34} fill={`url(#${uid}-aura)`} />}
+                {aura && <ellipse cx={CENTER.x} cy={FLOOR - 2} rx={RADIUS * 1.2} ry={RADIUS * 0.34} fill={`url(#${uid}-aura)`} />}
             </Layer>
 
             <span className={cn(LAYER, 'foreman-ball-shadow')} style={{ transformOrigin: FLOOR_ORIGIN }}>
@@ -242,9 +253,25 @@ export function ForemanBall({ material: materialKey, scale, size, face = 'plate'
                         </g>
                         <ellipse cx={CENTER.x - 13} cy={CENTER.y - 24} rx={17} ry={8.5} transform={`rotate(-24 ${CENTER.x - 13} ${CENTER.y - 24})`} fill={`url(#${uid}-gloss)`} />
                     </g>
+                    {santa && (
+                        <g clipPath={`url(#${uid}-clip)`}>
+                            <g ref={beardRef} transform={foremanFacePose(rest.yaw, rest.pitch)}>
+                                <g transform={`scale(${faceScale}) translate(${-BUDDY_FACE_CENTER} ${-EYE_Y})`}>
+                                    <SantaBeard uid={uid} cx={BUDDY_FACE_CENTER} eyeY={EYE_Y} lit={!small} />
+                                </g>
+                            </g>
+                        </g>
+                    )}
                     {material.neon && <circle {...sphere} fill="none" stroke={outline} strokeWidth={3} strokeOpacity={0.8} filter={`url(#${uid}-glow)`} />}
                     <circle {...sphere} fill="none" stroke={outline} strokeOpacity={material.neon ? 1 : 0.6} strokeWidth={material.neon ? 1.1 : 0.7} />
                 </Layer>
+                {santa && (
+                    <Layer>
+                        <g transform={facing === 'right' ? `translate(${CENTER.x * 2} 0) scale(-1 1)` : undefined}>
+                            <SantaHat uid={uid} fit={CROWN_HAT} lit={!small} />
+                        </g>
+                    </Layer>
+                )}
             </span>
         </span>
     )
