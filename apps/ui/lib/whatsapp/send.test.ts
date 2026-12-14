@@ -4,10 +4,12 @@ import { sendWhatsAppTemplate } from './client'
 import { loadWhatsAppRecipient } from './recipient'
 import { deliverWhatsApp } from './send'
 import { applyWhatsAppFailure, claimWhatsAppMessage, markWhatsAppMessageAccepted, releaseWhatsAppMessage } from './store'
-import { paymentFailedMessage } from './templates'
+import { marketingRefusal } from '@/lib/notifications/marketing-audience'
+import { paymentFailedMessage, trialWeekRecapMessage } from './templates'
 
 vi.mock('./client', () => ({ sendWhatsAppTemplate: vi.fn() }))
 vi.mock('./recipient', () => ({ loadWhatsAppRecipient: vi.fn() }))
+vi.mock('@/lib/notifications/marketing-audience', () => ({ marketingRefusal: vi.fn() }))
 vi.mock('./store', () => ({ applyWhatsAppFailure: vi.fn(), claimWhatsAppMessage: vi.fn(), markWhatsAppMessageAccepted: vi.fn(), releaseWhatsAppMessage: vi.fn() }))
 
 const MESSAGE = { ...paymentFailedMessage({ imageUrl: 'https://app.rerun.build/og/board?scene=x', team: 'Inbox Assistant', path: 'w/acme?billing=1' }), language: 'fr' as const }
@@ -19,6 +21,7 @@ beforeEach(() => {
     vi.mocked(loadWhatsAppRecipient).mockResolvedValue({ ok: true, phone: '+32492000000' })
     vi.mocked(claimWhatsAppMessage).mockResolvedValue({ outcome: 'claimed', id: 'row-1' })
     vi.mocked(sendWhatsAppTemplate).mockResolvedValue({ ok: true, id: 'wam_1' })
+    vi.mocked(marketingRefusal).mockResolvedValue(null)
 })
 
 describe('deliverWhatsApp', () => {
@@ -74,5 +77,16 @@ describe('deliverWhatsApp', () => {
         expect(await deliver()).toEqual({ sent: false, reason: 'rejected' })
         expect(releaseWhatsAppMessage).not.toHaveBeenCalled()
         expect(vi.mocked(applyWhatsAppFailure).mock.calls[0].slice(1)).toEqual(['row-1', expect.objectContaining({ status: 'rejected', code: 'rejected', description: '422 E15023 Sender mismatch' })])
+    })
+
+    it('holds a marketing message back from the team and the inactive, never a utility one', async () => {
+        vi.mocked(marketingRefusal).mockResolvedValue('inactive')
+        const recap = trialWeekRecapMessage({ imageUrl: 'https://app.rerun.build/og/board?scene=x', firstName: 'Lucien', taskCount: 9, path: 'w' })
+
+        expect(await deliverWhatsApp(fakeSupabase().client, { userId: 'user-1', message: recap })).toEqual({ sent: false, reason: 'inactive' })
+        expect(claimWhatsAppMessage).not.toHaveBeenCalled()
+
+        expect(await deliver()).toEqual({ sent: true, id: 'row-1' })
+        expect(marketingRefusal).toHaveBeenCalledTimes(1)
     })
 })

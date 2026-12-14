@@ -12,3 +12,6 @@ export const DEFAULT_SENDERS: { transactional: string; marketing: string; replyT
 // WhatsApp templates name the number they are sent from, a number of the install's own WhatsApp
 // Business Account: BIRD_WHATSAPP_FROM.
 export const DEFAULT_WHATSAPP_FROM: string | null = null
+
+// The email domains of the people who run the install, kept out of its marketing. None by default.
+export const TEAM_EMAIL_DOMAINS: readonly string[] = []

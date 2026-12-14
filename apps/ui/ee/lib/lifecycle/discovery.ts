@@ -11,6 +11,7 @@ import type { Database } from '@/app/api/database.types'
 import type { OnboardingAnswers } from '@/app/actions/onboarding'
 import { isMachineEntitled, isPaidSubscription, isTrialLapsed } from '@/ee/lib/billing/entitlement'
 import { isLifetimePlan } from '@/ee/lib/billing/plans'
+import { lastActiveAt, MARKETING_INACTIVE_AFTER_MS } from '@/lib/notifications/marketing-audience'
 import { wantsCategoryEmail } from '@/lib/notifications/prefs'
 import { loadRecommendCandidates, recommendContext, shortlistTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
@@ -41,6 +42,7 @@ export type WorkspaceRow = {
     id: number
     name: string | null
     plan: string | null
+    trial_started_at: string | null
     trial_ends_at: string | null
     subscription_status: string | null
     subscription_cancel_at: string | null
@@ -63,6 +65,7 @@ const WORKSPACE_COLUMNS = [
     'id',
     'name',
     'plan',
+    'trial_started_at',
     'trial_ends_at',
     'subscription_status',
     'subscription_cancel_at',
@@ -294,6 +297,25 @@ function foundersOf(members: MemberRow[]): Map<number, string> {
     return new Map([...earliest].map(([workspaceId, member]) => [workspaceId, member.user_id]))
 }
 
+// The latest sign of life of each person: the web app's presence beat and the last day the mobile
+// app called the hub inside the inactivity window. Older app days cannot change the answer.
+async function loadLastSeen(supabase: Client, userIds: string[], now: Date): Promise<{ presence: Map<string, Date>; appDays: Map<string, Date> }> {
+    if (userIds.length === 0) return { presence: new Map(), appDays: new Map() }
+    const since = new Date(now.getTime() - MARKETING_INACTIVE_AFTER_MS).toISOString().slice(0, 10)
+    const [presenceRows, dayRows] = await Promise.all([
+        selectInBatches(userIds, batch => selectAll(supabase, 'user_presence', ['user_id', 'last_seen_at'] as const, { user_id: batch }, { column: 'user_id' })).then(result => rowsOrThrow('user_presence', result)),
+        selectInBatches(userIds, batch => selectAll(supabase, 'app_build_days', ['user_id', 'day'] as const, { user_id: batch, day: { gte: since } }, { column: 'day' })).then(result => rowsOrThrow('app_build_days', result)),
+    ])
+    const presence = new Map(presenceRows.map(row => [row.user_id, new Date(row.last_seen_at)]))
+    const appDays = new Map<string, Date>()
+    for (const row of dayRows) {
+        const day = new Date(row.day)
+        const current = appDays.get(row.user_id)
+        if (!current || day > current) appDays.set(row.user_id, day)
+    }
+    return { presence, appDays }
+}
+
 async function loadAgentNames(supabase: Client, agentIds: string[]): Promise<Map<string, string>> {
     if (agentIds.length === 0) return new Map()
     const data = rowsOrThrow('agents', await selectInBatches(agentIds, batch => selectAll(supabase, 'agents', ['id', 'name'] as const, { id: batch }, { column: 'id' })))
@@ -371,10 +393,11 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     const habitFinalists = [...runs.manualByAgent.entries()].filter(([agentId, entry]) => entry.count >= MIN_MANUAL_RUNS && !runs.scheduledAgents.has(agentId)).map(([agentId]) => agentId)
     const confirmedHabit = await neverScheduled(supabase, habitFinalists)
 
-    const [agentNames, templates, sent] = await Promise.all([
+    const [agentNames, templates, sent, lastSeen] = await Promise.all([
         loadAgentNames(supabase, [...new Set([...confirmedHabit, ...[...idleAgents.values()].flat().map(agent => agent.id)])]),
         loadTemplatesIfNeeded(supabase, users, workspaces, agentCounts),
         loadSentIndex(supabase, [...userIds], allWorkspaceIds),
+        loadLastSeen(supabase, [...userIds], now),
     ])
 
     // Trials, prices, nudges, what Rerun keeps and for how long: none of it is for the people of a
@@ -394,7 +417,9 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             workspaceId: user.workspace_id,
             isFounder: founders.get(user.workspace_id) === user.id,
             signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null,
+            lastActiveAt: lastActiveAt({ lastSeenAt: lastSeen.presence.get(user.id) ?? null, lastAppDay: lastSeen.appDays.get(user.id) ?? null, signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null }),
             onboardingCompletedAt: workspace?.onboarded_at ? new Date(workspace.onboarded_at) : null,
+            trialStartedAt: workspace?.trial_started_at ? new Date(workspace.trial_started_at) : null,
             trialEndsAt: workspace?.trial_ends_at ? new Date(workspace.trial_ends_at) : null,
             subscriptionEntitled: isMachineEntitled(workspace?.subscription_status),
             trialLapsed: !!workspace && isTrialLapsed(workspace.subscription_status, workspace.first_paid_at),

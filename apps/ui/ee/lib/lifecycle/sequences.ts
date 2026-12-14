@@ -121,6 +121,13 @@ export const LIFECYCLE_LADDER: LifecycleSequenceKey[] = LIFECYCLE_SEQUENCE_KEYS.
 // One non-urgent email a day per recipient, whatever the sequence.
 export const LIFECYCLE_DAILY_CAP_MS = DAY
 
+// The marketing emails (every sequence that is not billing) one person gets: three over any seven
+// days, and three over a whole trial, which its own calendar spaces out. What was sent before the
+// trial started does not count against it.
+export const MARKETING_WEEKLY_CAP = 3
+export const MARKETING_WEEK_MS = 7 * DAY
+export const TRIAL_MARKETING_CAP = 3
+
 // Nothing older than this is ever a candidate, so the first tick after a deploy cannot mail the
 // entire back catalogue of accounts. Read once here rather than at every call site.
 export function lifecycleFloor(): Date | null {

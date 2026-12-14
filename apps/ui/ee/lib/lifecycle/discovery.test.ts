@@ -11,7 +11,7 @@ const DAY = 24 * HOUR
 const at = (offsetMs: number) => new Date(NOW.getTime() + offsetMs).toISOString()
 
 type Row = Record<string, unknown>
-type Tables = Partial<Record<'users' | 'workspaces' | 'workspace_onboarding' | 'workspace_members' | 'agents' | 'notifications' | 'lifecycle_emails' | 'workspace_archives', Row[]>>
+type Tables = Partial<Record<'users' | 'workspaces' | 'workspace_onboarding' | 'workspace_members' | 'agents' | 'notifications' | 'lifecycle_emails' | 'workspace_archives' | 'user_presence' | 'app_build_days', Row[]>>
 
 function compare(value: unknown, bound: unknown, test: (a: string | number, b: string | number) => boolean) {
     return value !== null && value !== undefined && test(value as string | number, bound as string | number)
@@ -113,6 +113,24 @@ describe('loadLifecycleContext', () => {
 
         expect(snapshots).toHaveLength(1)
         expect(snapshots[0]).toMatchObject({ userId: 'founder', isFounder: true, memberCount: 2 })
+    })
+
+    it('reads when each person was last seen, on the web or on a phone, and when the trial started', async () => {
+        const db = database({
+            workspaces: [workspace(1, { trial_started_at: at(-4 * DAY), trial_ends_at: at(12 * HOUR), subscription_status: 'trialing', first_paid_at: null })],
+            workspace_members: [member(1, 'founder', '2026-02-01T00:00:00.000Z')],
+            users: [user('founder', 1)],
+            user_presence: [{ user_id: 'founder', last_seen_at: at(-10 * DAY) }],
+            app_build_days: [
+                { user_id: 'founder', day: at(-3 * DAY).slice(0, 10) },
+                { user_id: 'founder', day: at(-5 * DAY).slice(0, 10) },
+            ],
+        })
+
+        const [snapshot] = (await loadLifecycleContext(db.client, NOW)).snapshots
+
+        expect(snapshot.lastActiveAt).toEqual(new Date(at(-3 * DAY).slice(0, 10)))
+        expect(snapshot.trialStartedAt).toEqual(new Date(at(-4 * DAY)))
     })
 
     it('writes to nobody of a workspace an organization runs, whatever it would have been about', async () => {

@@ -30,6 +30,8 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         workspaceId: 1,
         isFounder: true,
         signedUpAt: ago(30 * HOUR),
+        lastActiveAt: ago(HOUR),
+        trialStartedAt: null,
         onboardingCompletedAt: ago(30 * HOUR),
         trialEndsAt: ahead(5 * DAY),
         subscriptionEntitled: true,
@@ -386,5 +388,38 @@ describe('the paused activation group', () => {
         const { ACTIVATION_SEQUENCES, LIFECYCLE_LADDER } = await vi.importActual<typeof Sequences>('./sequences')
 
         expect(LIFECYCLE_LADDER.filter(key => ACTIVATION_SEQUENCES.has(key))).toEqual([])
+    })
+})
+
+describe('the marketing rules', () => {
+    // The onboarding reminder is the simplest marketing rung: a founder who signed up and stopped.
+    const stopped = (overrides: Partial<LifecycleSnapshot> = {}) => snapshot({ onboardingCompletedAt: null, agentCount: 0, ...overrides })
+
+    it('writes no marketing to someone inactive for 30 days, but still the billing', () => {
+        expect(pickLifecycleEmail(stopped({ lastActiveAt: ago(31 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(stopped({ lastActiveAt: ago(29 * DAY) }), NOW)?.sequenceKey).toBe('onboarding_resume')
+
+        const endingTomorrow = snapshot({ lastActiveAt: ago(40 * DAY), trialEndsAt: ahead(20 * HOUR) })
+        expect(pickLifecycleEmail(endingTomorrow, NOW)?.sequenceKey).toBe('trial_ending_3d')
+    })
+
+    it('sends three marketing emails at most over seven days outside a trial', () => {
+        const three = ['team_invite', 'automate_agent', 'automate_agent'].map((key, index) => sent(key as never, { sentAt: ago((2 + index) * DAY), agentId: `a${index}` }))
+        expect(pickLifecycleEmail(stopped({ trialEndsAt: null, sent: three }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(stopped({ trialEndsAt: null, sent: three.slice(1) }), NOW)?.sequenceKey).toBe('onboarding_resume')
+        const lastWeek = three.map(send => ({ ...send, sentAt: ago(8 * DAY) }))
+        expect(pickLifecycleEmail(stopped({ trialEndsAt: null, sent: lastWeek }), NOW)?.sequenceKey).toBe('onboarding_resume')
+    })
+
+    it('counts only the billing-free emails, and only those of the trial during it', () => {
+        const trial = { trialStartedAt: ago(2 * DAY), trialEndsAt: ahead(3 * DAY) }
+        const beforeTrial = ['team_invite', 'automate_agent', 'automate_agent'].map((key, index) => sent(key as never, { sentAt: ago(3 * DAY + index * HOUR), agentId: `a${index}` }))
+        expect(pickLifecycleEmail(stopped({ ...trial, sent: beforeTrial }), NOW)?.sequenceKey).toBe('onboarding_resume')
+
+        const inTrial = beforeTrial.map((send, index) => ({ ...send, sentAt: ago(2 * DAY - (index + 1) * HOUR) }))
+        expect(pickLifecycleEmail(stopped({ ...trial, sent: inTrial }), NOW)).toBeNull()
+
+        const billing = [sent('trial_started', { sentAt: ago(2 * DAY - HOUR) }), sent('trial_ending_3d', { sentAt: ago(2 * DAY - 2 * HOUR) }), sent('payment_failed', { sentAt: ago(2 * DAY - 3 * HOUR) })]
+        expect(pickLifecycleEmail(stopped({ ...trial, sent: billing }), NOW)?.sequenceKey).toBe('onboarding_resume')
     })
 })

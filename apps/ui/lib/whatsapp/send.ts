@@ -1,6 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
+import { marketingRefusal } from '@/lib/notifications/marketing-audience'
 import { sendWhatsAppTemplate } from './client'
 import { loadWhatsAppRecipient } from './recipient'
 import { applyWhatsAppFailure, claimWhatsAppMessage, markWhatsAppMessageAccepted, releaseWhatsAppMessage } from './store'
@@ -28,6 +29,10 @@ export const MESSAGE_ID_METADATA = 'message_id'
 export async function deliverWhatsApp(supabase: SupabaseClient<Database>, input: DeliverWhatsAppInput): Promise<DeliverWhatsAppResult> {
     const recipient = await loadWhatsAppRecipient(supabase, input.userId, input.message.category)
     if (!recipient.ok) return { sent: false, reason: recipient.reason }
+    if (input.message.category === 'marketing') {
+        const refusal = await marketingRefusal(supabase, input.userId, new Date())
+        if (refusal) return { sent: false, reason: refusal }
+    }
 
     const claim = await claimWhatsAppMessage(supabase, {
         userId: input.userId,

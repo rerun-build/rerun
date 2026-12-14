@@ -29,6 +29,7 @@ import { stripe } from '@/ee/lib/billing/stripe'
 import { formatAmount, type Brand } from '@rerun/contracts'
 import { isRetriableFailure } from '@/lib/email/throttle'
 import { buildUnsubscribeUrl } from '@/lib/email/unsubscribeToken'
+import { isTeamAddress } from '@/lib/notifications/marketing-audience'
 import { BANNER_WARM_BACKGROUND_MS, emailBoardBanner } from '@/lib/email/board-banner'
 import { emailDateLabel, emailTimeLabel } from '@/lib/email/date-labels'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -360,6 +361,8 @@ function hostnameOf(url: string | undefined): string | null {
 export async function deliverLifecycleEmail(supabase: Client, input: DeliverInput): Promise<DeliverResult> {
     const recipient = await loadRecipient(supabase, input.candidate.userId)
     if (!recipient) return { sent: false, reason: 'no address' }
+    // Nothing is recorded: the address is read again on the next sweep, as for one with no address.
+    if (input.candidate.category !== 'billing' && isTeamAddress(recipient.email)) return { sent: false, reason: 'team account' }
 
     const locale = await recipientLocale(supabase, input.candidate.userId, input.candidate.workspaceId)
     const brand = await workspaceBrand(input.candidate.workspaceId)

@@ -1,5 +1,19 @@
 import type { EmailCategory } from '@/lib/notifications/prefs'
-import { ACTIVATION_SEQUENCES, ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_DAILY_CAP_MS, LIFECYCLE_LADDER, LIFECYCLE_SEQUENCES, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, TRIAL_FINAL_NOTICE_LEAD_MS, type LifecycleSequenceKey } from './sequences'
+import { isInactive } from '@/lib/notifications/marketing-audience'
+import {
+    ACTIVATION_SEQUENCES,
+    ARCHIVE_EXPIRING_LEAD_MS,
+    LIFECYCLE_DAILY_CAP_MS,
+    LIFECYCLE_LADDER,
+    LIFECYCLE_SEQUENCES,
+    MARKETING_WEEK_MS,
+    MARKETING_WEEKLY_CAP,
+    SUBSCRIPTION_ENDING_LEADS,
+    TRIAL_ENDING_LEAD_MS,
+    TRIAL_FINAL_NOTICE_LEAD_MS,
+    TRIAL_MARKETING_CAP,
+    type LifecycleSequenceKey,
+} from './sequences'
 
 // `runs` is only carried for the agents the automation nudge is about.
 export type LifecycleAgent = { id: string; name: string; at: Date; runs?: number }
@@ -18,7 +32,10 @@ export type LifecycleSnapshot = {
     // its trial and its team, is told to one person only; the others hear about their agents.
     isFounder: boolean
     signedUpAt: Date | null
+    // The latest sign of life, web or mobile (see `lastActiveAt`). Marketing skips the inactive.
+    lastActiveAt: Date | null
     onboardingCompletedAt: Date | null
+    trialStartedAt: Date | null
     trialEndsAt: Date | null
     subscriptionEntitled: boolean
     // The trial is over and nothing was ever paid: cancelled for want of a card, or its first charge
@@ -200,6 +217,8 @@ export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): Life
         const sequence = LIFECYCLE_SEQUENCES[key]
         if (!sequence.mandatory && !wantsCategory(snapshot, sequence.category)) continue
 
+        if (sequence.category !== 'billing' && isInactive(snapshot.lastActiveAt, now)) continue
+
         const rung = evaluate(key, snapshot, now)
         if (!rung) continue
         if (alreadySent(snapshot, key, rung.agentId)) continue
@@ -208,6 +227,7 @@ export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): Life
         if (age < sequence.delayMs || age > sequence.maxAgeMs) continue
 
         if (!sequence.urgent && isCapped(snapshot, now)) return null
+        if (sequence.category !== 'billing' && isMarketingCapped(snapshot, now)) return null
 
         return {
             sequenceKey: key,
@@ -227,4 +247,16 @@ export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): Life
 // its own rung, but it does not use up this recipient's day.
 function isCapped(snapshot: LifecycleSnapshot, now: Date): boolean {
     return snapshot.sent.some(sent => sent.recipientId === snapshot.userId && now.getTime() - sent.sentAt.getTime() < LIFECYCLE_DAILY_CAP_MS)
+}
+
+function inTrial(snapshot: LifecycleSnapshot, now: Date): snapshot is LifecycleSnapshot & { trialStartedAt: Date } {
+    return !!snapshot.trialStartedAt && snapshot.trialStartedAt <= now && !!snapshot.trialEndsAt && snapshot.trialEndsAt > now && !snapshot.subscriptionPaid
+}
+
+// Three marketing emails over the trial, or over any seven days outside it.
+function isMarketingCapped(snapshot: LifecycleSnapshot, now: Date): boolean {
+    const since = inTrial(snapshot, now) ? snapshot.trialStartedAt.getTime() : now.getTime() - MARKETING_WEEK_MS
+    const cap = inTrial(snapshot, now) ? TRIAL_MARKETING_CAP : MARKETING_WEEKLY_CAP
+    const marketing = snapshot.sent.filter(sent => sent.recipientId === snapshot.userId && LIFECYCLE_SEQUENCES[sent.sequenceKey]?.category !== 'billing' && sent.sentAt.getTime() >= since)
+    return marketing.length >= cap
 }

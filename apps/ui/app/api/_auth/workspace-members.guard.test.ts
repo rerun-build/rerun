@@ -105,6 +105,7 @@ const NAMES_ALLOWED: Record<string, string> = {
     'lib/apps/analytics.ts': 'the first member for analytics, staff left out',
     'trigger/explore-company.ts': 'the first member, staff left out',
     'lib/email/recipient.ts': 'the address of a recipient, whom every caller took from the helper or from the team of an organization',
+    'lib/notifications/marketing-audience.ts': "the address of a recipient, only to keep the team's own addresses out of marketing; never shown",
     'ee/lib/lifecycle/recipient.ts': 'the address of a recipient the callers took from the helper',
     'ee/services/referral.service.ts': "the people someone referred, shown to them alone and to nobody's client",
     'ee/services/referral-attach.service.ts': 'the first name of who referred, on their own link',
