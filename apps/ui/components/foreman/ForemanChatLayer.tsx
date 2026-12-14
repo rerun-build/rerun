@@ -43,12 +43,26 @@ import { useForemanMentionAgents } from './useForemanMentionAgents'
 import { EngineRequestBlock } from './widgets/EngineRequestBlock'
 import { FeatureRequestConversationProvider } from '@/components/chat/feature-request/FeatureRequestConversation'
 import { useForemanStore } from '@/stores/foreman.store'
-import { planAgentShortcuts } from './widgets/agent-picks'
-import { renderForemanWidget, type AnswerWidget, type DismissWidget } from './widgets/renderForemanWidget'
+import { planAgentShortcuts, type AgentPick } from './widgets/agent-picks'
+import { renderForemanWidget, type AgentShortcutPlan, type AnswerWidget, type DismissWidget } from './widgets/renderForemanWidget'
 import { skillProposalRow, type ForemanSkillProposals } from './widgets/skill-proposal-row'
 
 // Room to let a whole message dissolve rather than erase its last line.
 const SCROLL_FADE = 56
+
+const samePicks = (a: AgentPick[] | null, b: AgentPick[] | null | undefined) =>
+    a === null ? b === null : b?.length === a.length && b.every((pick, i) => pick.agentId === a[i].agentId && pick.tab === a[i].tab && pick.conversationId === a[i].conversationId && pick.runId === a[i].runId)
+
+const samePlan = (a: AgentShortcutPlan, b: AgentShortcutPlan) => a.size === b.size && [...a].every(([callId, picks]) => b.has(callId) && samePicks(picks, b.get(callId)))
+
+/** The shortcut plan kept the same from one draw to the next while its cards do not change: a streamed chunk of text leaves it as it was. */
+function useSteadyShortcutPlan(messages: readonly UIMessage[]): AgentShortcutPlan {
+    const computed = useMemo(() => planAgentShortcuts(messages), [messages])
+    const [held, setHeld] = useState(computed)
+    const same = held === computed || samePlan(held, computed)
+    if (!same) setHeld(computed)
+    return same ? held : computed
+}
 
 /** What the column's message actions reach of the stack: where the messages are, and its follow of the end. */
 export type ForemanChatLayerHandle = { root: () => HTMLElement | null; stopFollowing: () => void }
@@ -123,7 +137,7 @@ type ForemanChatLayerProps = {
 export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
-    const sendQuickReply = onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined
+    const sendQuickReply = useMemo(() => (onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined), [onSuggestion])
     const foremanName = useForemanName()
     const tHitlCue = useTranslations('chat.hitlCue')
     const { workspace } = useSession()
@@ -156,28 +170,38 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
     const screenShown = (!!streaming && runOnScreen) || !!takeoverAsk
     const [root, setRoot] = useState<HTMLDivElement | null>(null)
     useImperativeHandle(handleRef, () => ({ root: () => root, stopFollowing: () => conversationRef.current?.stopScroll() }), [root])
-    // `null` makes the part disappear, `undefined` gives it back to its normal tool step: the engine
-    // question is drawn after the last message, so it leaves the stack. The literal matters: a
-    // component that renders `null` would leave an empty node in the stack.
-    const renderToolPart = onWidgetAnswer
-        ? (part: Parameters<typeof renderForemanWidget>[0]) => {
-              if (part.toolCallId === engineHitl?.toolCallId) return null
-              if (part.toolName === 'skill_propose' && skillProposals) return skillProposalRow(part.output, skillProposals)
-              return renderForemanWidget(part, shortcuts)
-          }
-        : undefined
     // The message that starts the onboarding was not written by the user: it opens the turn on the
     // model side and has no place in the stack. It sometimes carries what the user typed on the
     // landing, though, and that must be readable: the marker is removed instead of dropping the
     // message, and only what has nothing left to display is dropped.
-    const visible = messages.flatMap(message => {
-        if (!message.parts.some(part => part.type === 'text' && isKickoffText((part as { text: string }).text))) return [message]
-        const parts = message.parts.map(part => (part.type === 'text' ? { ...part, text: stripKickoff((part as { text: string }).text) } : part))
-        const emptied = parts.every(part => part.type !== 'text' || !(part as { text: string }).text)
-        return emptied ? [] : [{ ...message, parts } as UIMessage]
-    })
+    const visible = useMemo(
+        () =>
+            messages.flatMap(message => {
+                if (!message.parts.some(part => part.type === 'text' && isKickoffText((part as { text: string }).text))) return [message]
+                const parts = message.parts.map(part => (part.type === 'text' ? { ...part, text: stripKickoff((part as { text: string }).text) } : part))
+                const emptied = parts.every(part => part.type !== 'text' || !(part as { text: string }).text)
+                return emptied ? [] : [{ ...message, parts } as UIMessage]
+            }),
+        [messages]
+    )
     // All the shortcut rows of a message fit in a single card, placed at the first call.
-    const shortcuts = planAgentShortcuts(visible)
+    const shortcuts = useSteadyShortcutPlan(visible)
+    // Every message receives it: a new one per streamed chunk would redraw the whole stack, tool calls and all.
+    const engineHitlCallId = engineHitl?.toolCallId
+    // `null` makes the part disappear, `undefined` gives it back to its normal tool step: the engine
+    // question is drawn after the last message, so it leaves the stack. The literal matters: a
+    // component that renders `null` would leave an empty node in the stack.
+    const renderToolPart = useMemo(
+        () =>
+            onWidgetAnswer
+                ? (part: Parameters<typeof renderForemanWidget>[0]) => {
+                      if (part.toolCallId === engineHitlCallId) return null
+                      if (part.toolName === 'skill_propose' && skillProposals) return skillProposalRow(part.output, skillProposals)
+                      return renderForemanWidget(part, shortcuts)
+                  }
+                : undefined,
+        [onWidgetAnswer, engineHitlCallId, skillProposals, shortcuts]
+    )
     const messageTimes = useMessageTimes(visible)
     const tablesByTurn = useTablesByTurn(visible)
     const { firstMessage, placement: threadRows } = useMemo(() => generalWindowOf(messageTimes, threads ?? [], windowStart), [messageTimes, threads, windowStart])

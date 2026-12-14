@@ -1,7 +1,7 @@
 'use client'
 
 import type { UIMessage } from 'ai'
-import type { ReactElement, ReactNode } from 'react'
+import { memo, type ReactElement, type ReactNode } from 'react'
 import { motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 
@@ -32,14 +32,15 @@ type FloatingMessageProps = {
     wrap?: (message: UIMessage, view: ReactElement) => ReactNode
 }
 
-export function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onDraftReply, onOpenTable, turnTables, wrap }: FloatingMessageProps) {
+export const FloatingMessage = memo(function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onDraftReply, onOpenTable, turnTables, wrap }: FloatingMessageProps) {
     const reducedMotion = usePrefersReducedMotion()
     const view = <MessageView message={message} isActive={isActive} settled={settled} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} renderToolPart={renderToolPart} mentions={mentions} onStopTask={onStopTask} onRegenerate={onRegenerate} onRateMessage={onRateMessage} feedbackRating={feedbackRating} hitlCall={hitlCall} showQuickReplies={showQuickReplies} onSendMessage={onSendMessage} onDraftReply={onDraftReply} onOpenTable={onOpenTable} turnTables={turnTables} />
 
     return (
         <motion.div
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, filter: 'blur(8px)' }}
-            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)' }}
+            // The blur leaves no filter behind: one per message would weigh on every scroll of a long conversation.
+            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
             transition={{ duration: reducedMotion ? 0 : 0.38, ease: [0.22, 1, 0.36, 1] }}
         >
             {/* Same rendering as an agent's chat: text, reasoning, grouped tool calls, table cards.
@@ -48,4 +49,4 @@ export function FloatingMessage({ message, isActive, settled, rawUrlFor, readFil
             {wrap ? wrap(message, view) : view}
         </motion.div>
     )
-}
+})
