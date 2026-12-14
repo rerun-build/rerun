@@ -99,7 +99,8 @@
         "pauseResuming": "{daysLeft, plural, =1 {Your {brand} workspace comes back tomorrow} other {Your {brand} workspace comes back on {date}}}",
         "switchToYearly": "Save {percent}% on {brand} with the yearly plan",
         "referralInvite": "Give a friend a month of {brand}, get one too",
-        "usageReview": "{months} months of {brand}: what your coworkers did"
+        "usageReview": "{months} months of {brand}: what your coworkers did",
+        "usageDrop": "What your {brand} coworkers did this month"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -500,5 +501,17 @@
             "open": "Open {brand}"
         },
         "referralIntro": "Know someone who could use coworkers?"
+    },
+    "usageDrop": {
+        "preview": "What your coworkers did this month, and one more to try",
+        "heading": "One more coworker to try",
+        "headingNamed": "{firstName}, one more coworker to try",
+        "headingRuns": "{count, plural, one {# run for you this month} other {# runs for you this month}}",
+        "runs": "Over the last 30 days your coworkers finished <strong>{count, plural, one {# run} other {# runs}}</strong>, while you were busy with the rest.",
+        "idea": "An idea for the next one: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Set it up",
+            "open": "Open {brand}"
+        }
     }
 }

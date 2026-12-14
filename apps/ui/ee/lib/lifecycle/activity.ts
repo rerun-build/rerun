@@ -17,3 +17,11 @@ export function activeDaysBetween(activeDays: ReadonlySet<string>, now: Date, fr
     }
     return count
 }
+
+// Coming back much less than before: the active days of the last week under half the weekly average
+// of the three weeks before it. Someone who was not coming back before has nothing to drop from.
+export function isUsageDropping(activeDays: ReadonlySet<string>, now: Date): boolean {
+    const lastWeek = activeDaysBetween(activeDays, now, 0, 7)
+    const weeklyBefore = activeDaysBetween(activeDays, now, 7, 28) / 3
+    return weeklyBefore > 0 && lastWeek < weeklyBefore / 2
+}

@@ -75,6 +75,7 @@
         "switchToYearly": "年間プランなら{brand}が{percent}%お得",
         "referralInvite": "友だちに{brand}を1か月プレゼント、あなたにも1か月",
         "usageReview": "{months}か月の{brand}：コワーカーがしてくれたこと",
+        "usageDrop": "今月、{brand}のコワーカーがしてくれたこと",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -477,5 +478,17 @@
             "open": "{brand}を開く"
         },
         "referralIntro": "コワーカーが役立ちそうな方はいますか？"
+    },
+    "usageDrop": {
+        "preview": "今月コワーカーがしてくれたことと、試してほしいもう1人",
+        "heading": "もう1人のコワーカーを試してみませんか",
+        "headingNamed": "{firstName}さん、もう1人のコワーカーを試してみませんか",
+        "headingRuns": "{count, plural, other {今月、あなたのために#回実行}}",
+        "runs": "過去30日間、あなたがほかの仕事をしている間に、コワーカーは<strong>{count, plural, other {#回の実行}}</strong>を完了しました。",
+        "idea": "次のアイデア：<strong>{title}</strong>。{line}。",
+        "button": {
+            "idea": "設定する",
+            "open": "{brand}を開く"
+        }
     }
 }

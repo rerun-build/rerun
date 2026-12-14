@@ -75,6 +75,7 @@
         "switchToYearly": "연간 플랜으로 {brand} 비용 {percent}% 절약",
         "referralInvite": "친구에게 {brand} 한 달을 선물하고, 나도 한 달 받으세요",
         "usageReview": "{months}개월간의 {brand}: 동료가 한 일",
+        "usageDrop": "이번 달 {brand} 동료가 한 일",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -477,5 +478,17 @@
             "open": "{brand} 열기"
         },
         "referralIntro": "동료가 필요할 만한 분을 알고 계신가요?"
+    },
+    "usageDrop": {
+        "preview": "이번 달 동료가 한 일, 그리고 써 볼 동료 한 명 더",
+        "heading": "써 볼 동료 한 명 더",
+        "headingNamed": "{firstName}님, 써 볼 동료 한 명 더",
+        "headingRuns": "{count, plural, other {이번 달 나를 위한 실행 #회}}",
+        "runs": "지난 30일 동안 내가 다른 일을 하는 사이, 동료가 <strong>{count, plural, other {#회의 실행}}</strong>을 마쳤어요.",
+        "idea": "다음 동료를 위한 아이디어: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "설정하기",
+            "open": "{brand} 열기"
+        }
     }
 }

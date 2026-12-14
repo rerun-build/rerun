@@ -1,5 +1,6 @@
 import ReferralInvite from "../../emails/referral-invite";
 import SwitchToYearly from "../../emails/switch-to-yearly";
+import UsageDrop from "../../emails/usage-drop";
 import UsageReview from "../../emails/usage-review";
 import { type EmailPreview, APP_URL, BILLING_URL } from "./shared";
 
@@ -47,6 +48,20 @@ export const CUSTOMER_PREVIEWS: EmailPreview[] = [
         coworkers={9}
         highlight={{ kind: "storage", percent: 78, gb: 50, price: "$10.00", perYear: false }}
         actionUrl={`${APP_URL}/?billing=storage`}
+        appUrl={APP_URL}
+        unsubscribeUrl={`${APP_URL}/unsubscribe`}
+      />
+    ),
+  },
+  {
+    id: "usage-drop/runs-and-idea",
+    group: "Usage drop",
+    label: "Runs this month and a coworker to try",
+    element: (
+      <UsageDrop
+        firstName="Ada"
+        runs={86}
+        idea={{ title: "Compile a daily news digest and send it via Gmail", line: "Ranks and summarises your sources every morning and drops the digest in your inbox", url: `${APP_URL}/?template=daily-news-digest-gmail` }}
         appUrl={APP_URL}
         unsubscribeUrl={`${APP_URL}/unsubscribe`}
       />

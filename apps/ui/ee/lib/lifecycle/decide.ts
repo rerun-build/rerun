@@ -3,7 +3,7 @@ import { addMonths } from '@/ee/lib/billing/cancel-flow'
 import { isMoreTimeOffered, moreTimeOpensAt } from '@/ee/lib/billing/more-time'
 import { isInactive } from '@/lib/notifications/marketing-audience'
 import { isTemplateApproved } from '@/lib/whatsapp/templates'
-import { activeDaysWithin } from './activity'
+import { activeDaysWithin, isUsageDropping } from './activity'
 import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
     ACTIVATION_SEQUENCES,
@@ -26,6 +26,8 @@ import {
     TRIAL_ENDING_LEAD_MS,
     TRIAL_FINAL_NOTICE_LEAD_MS,
     TRIAL_MARKETING_CAP,
+    USAGE_DROP_EVERY_MS,
+    USAGE_DROP_PAYING_FOR_MS,
     USAGE_REVIEW_MONTHS,
     type LifecycleSequenceKey,
 } from './sequences'
@@ -119,10 +121,10 @@ export type LifecycleCandidate = {
 // `delayMs` overrides the sequence's own, for a rung that reacts to two moments.
 type Rung = { agentId: string | null; agentName: string | null; at: Date; delayMs?: number }
 
-// The renewal reminder is the one sequence that can come back: it answers a request, and the same
-// person can ask again for a later renewal. A send only covers the request it answered, which is
-// the one it went out after.
-function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, agentId: string | null): boolean {
+// Most sequences go once. A few come back: the renewal reminder answers a request, and the same person
+// can ask again for a later renewal, so a send only covers the request it went out after; the notices
+// of a pause cover the pause they went out in; the usage drop waits a month between two.
+function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, agentId: string | null, now: Date): boolean {
     // Once per archive: a notice about an earlier pause says nothing about the one in place now.
     if (key === 'workspace_archive_expiring') {
         const archivedAt = snapshot.pausedArchive?.archivedAt
@@ -137,6 +139,8 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
         return !!pausedAt && snapshot.sent.some(sent => sent.sequenceKey === key && sent.sentAt >= pausedAt)
     }
     const scope = LIFECYCLE_SEQUENCES[key].scope
+    // Comes back, but not within a month of the last one this person got.
+    if (key === 'usage_drop') return snapshot.sent.some(sent => sent.sequenceKey === key && sent.recipientId === snapshot.userId && now.getTime() - sent.sentAt.getTime() < USAGE_DROP_EVERY_MS)
     if (key === 'renewal_reminder_7d') {
         const requestedFor = snapshot.renewalReminderAt
         return snapshot.sent.some(sent => sent.sequenceKey === key && sent.recipientId === snapshot.userId && !!requestedFor && sent.sentAt >= requestedFor)
@@ -162,8 +166,8 @@ function isRenewingCustomer(snapshot: LifecycleSnapshot, now: Date): boolean {
 
 // Oldest first, and ties broken on the id: a Trigger.dev retry has to pick the same agent as the
 // attempt it is replacing, or the recipient gets two emails about two different agents.
-function pickAgent(agents: LifecycleAgent[], snapshot: LifecycleSnapshot, key: LifecycleSequenceKey): Rung | null {
-    const eligible = agents.filter(agent => !alreadySent(snapshot, key, agent.id))
+function pickAgent(agents: LifecycleAgent[], snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, now: Date): Rung | null {
+    const eligible = agents.filter(agent => !alreadySent(snapshot, key, agent.id, now))
     if (eligible.length === 0) return null
     const chosen = eligible.reduce((best, agent) => {
         const delta = agent.at.getTime() - best.at.getTime()
@@ -232,7 +236,7 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'automate_agent':
             return followUpRung(key, snapshot, now)
         case 'agent_idle':
-            return pickAgent(snapshot.idleAgents, snapshot, key)
+            return pickAgent(snapshot.idleAgents, snapshot, key, now)
         // Both read the onboarding of the workspace the person is in, and only its founder owes it: a
         // member invited into a running workspace has nothing to resume. Two moments: a day after a
         // signup that stopped before the card screen (stopping there is `card_abandoned`'s), and three
@@ -277,6 +281,12 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.isFounder || !since || !isRenewingCustomer(snapshot, now)) return null
             if (snapshot.planInterval === 'lifetime' && now.getTime() - since.getTime() < LIFETIME_QUIET_MS) return null
             return { agentId: null, agentName: null, at: addMonths(since, USAGE_REVIEW_MONTHS[key]) }
+        }
+        case 'usage_drop': {
+            if (!snapshot.isFounder || (snapshot.planInterval !== 'monthly' && snapshot.planInterval !== 'yearly') || !snapshot.firstPaidAt || !isRenewingCustomer(snapshot, now)) return null
+            if (now.getTime() - snapshot.firstPaidAt.getTime() < USAGE_DROP_PAYING_FOR_MS || !isUsageDropping(snapshot.activeDays, now)) return null
+            // A state rather than a moment: due the moment it holds.
+            return { agentId: null, agentName: null, at: now }
         }
         case 'agent_recommendations': {
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null
@@ -353,7 +363,7 @@ export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): Life
 
         const rung = evaluate(key, snapshot, now)
         if (!rung) continue
-        if (alreadySent(snapshot, key, rung.agentId)) continue
+        if (alreadySent(snapshot, key, rung.agentId, now)) continue
 
         const age = now.getTime() - rung.at.getTime()
         if (age < (rung.delayMs ?? sequence.delayMs) || age > sequence.maxAgeMs) continue

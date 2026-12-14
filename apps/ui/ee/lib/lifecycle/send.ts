@@ -31,6 +31,7 @@ import {
     sendTrialEndedEmail,
     sendTrialEndingEmail,
     sendTrialFinalNoticeEmail,
+    sendUsageDropEmail,
     sendUsageReviewEmail,
     sendWorkspacePausedEmail,
     type UsageHighlight,
@@ -241,6 +242,19 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         boardUrl,
                     }),
             }
+        }
+
+        case 'usage_drop': {
+            if (!snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no plan running' }
+            const answers = (workspace?.onboarding_answers ?? null) as Parameters<typeof recommendTemplates>[1]
+            const [runs, recommended] = await Promise.all([
+                successfulRunsSince(supabase, candidate.workspaceId, new Date(now.getTime() - USAGE_DROP_RUNS_MS)),
+                loadRecommendCandidates(supabase).then(candidates => recommendTemplates(candidates, answers, { appUrl, now, useModel: false })),
+            ])
+            const pick = recommended.ok ? recommended.picks[0] : undefined
+            const shownRuns = runs ? runs : undefined
+            if (!shownRuns && !pick) return { skip: 'nothing to tell' }
+            return { send: () => sendUsageDropEmail(to, { firstName: recipient.firstName, runs: shownRuns, idea: pick && { title: pick.title, line: pick.line, url: pick.url } }) }
         }
 
         case 'agent_recommendations': {
@@ -528,6 +542,9 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             return { skip: 'sent inline, never from the sweeper' }
     }
 }
+
+// The usage drop counts the runs of the month.
+const USAGE_DROP_RUNS_MS = 30 * 24 * 60 * 60_000
 
 // The quarterly review counts the runs of the quarter it closes.
 const USAGE_REVIEW_RUNS_MS = 90 * 24 * 60 * 60_000

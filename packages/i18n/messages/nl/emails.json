@@ -75,6 +75,7 @@
         "switchToYearly": "Bespaar {percent}% op {brand} met het jaarplan",
         "referralInvite": "Geef een vriend een maand {brand} en krijg er zelf ook een",
         "usageReview": "{months} maanden {brand}: wat je coworkers deden",
+        "usageDrop": "Wat je {brand}-coworkers deze maand deden",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -477,5 +478,17 @@
             "open": "{brand} openen"
         },
         "referralIntro": "Ken je iemand die coworkers kan gebruiken?"
+    },
+    "usageDrop": {
+        "preview": "Wat je coworkers deze maand deden, en nog een om te proberen",
+        "heading": "Nog een coworker om te proberen",
+        "headingNamed": "{firstName}, nog een coworker om te proberen",
+        "headingRuns": "{count, plural, one {# run voor je deze maand} other {# runs voor je deze maand}}",
+        "runs": "In de afgelopen 30 dagen rondden je coworkers <strong>{count, plural, one {# run} other {# runs}}</strong> af, terwijl jij met de rest bezig was.",
+        "idea": "Een idee voor de volgende: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Instellen",
+            "open": "{brand} openen"
+        }
     }
 }

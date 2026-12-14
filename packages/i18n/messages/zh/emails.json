@@ -75,6 +75,7 @@
         "switchToYearly": "年付方案，{brand} 可省 {percent}%",
         "referralInvite": "送朋友一个月 {brand}，您也能得到一个月",
         "usageReview": "{months} 个月的 {brand}：您的同事做了什么",
+        "usageDrop": "本月您的 {brand} 同事做了什么",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
         "organizationBillingTrialEnding": "{organization} 的免费试用将于明天结束"
     },
@@ -477,5 +478,17 @@
             "open": "打开 {brand}"
         },
         "referralIntro": "您认识需要同事的人吗？"
+    },
+    "usageDrop": {
+        "preview": "本月您的同事做了什么，再试试一位新同事",
+        "heading": "再试试一位新同事",
+        "headingNamed": "{firstName}，再试试一位新同事",
+        "headingRuns": "{count, plural, other {本月为您完成 # 次运行}}",
+        "runs": "过去 30 天里，在您忙别的事时，您的同事完成了 <strong>{count, plural, other {# 次运行}}</strong>。",
+        "idea": "下一位的想法：<strong>{title}</strong>。{line}。",
+        "button": {
+            "idea": "去设置",
+            "open": "打开 {brand}"
+        }
     }
 }

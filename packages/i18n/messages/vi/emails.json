@@ -75,6 +75,7 @@
         "switchToYearly": "Tiết kiệm {percent}% khi dùng {brand} với gói năm",
         "referralInvite": "Tặng bạn bè một tháng {brand}, bạn cũng nhận một tháng",
         "usageReview": "{months} tháng với {brand}: các coworker của bạn đã làm gì",
+        "usageDrop": "Các coworker {brand} của bạn đã làm gì trong tháng này",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -477,5 +478,17 @@
             "open": "Mở {brand}"
         },
         "referralIntro": "Bạn có biết ai cần coworker không?"
+    },
+    "usageDrop": {
+        "preview": "Các coworker của bạn đã làm gì trong tháng này, và thêm một coworker để thử",
+        "heading": "Thêm một coworker để thử",
+        "headingNamed": "{firstName}, thêm một coworker để thử",
+        "headingRuns": "{count, plural, other {# lượt chạy cho bạn trong tháng này}}",
+        "runs": "Trong 30 ngày qua, các coworker của bạn đã hoàn thành <strong>{count, plural, other {# lượt chạy}}</strong> trong lúc bạn bận việc khác.",
+        "idea": "Một ý tưởng cho coworker tiếp theo: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Thiết lập",
+            "open": "Mở {brand}"
+        }
     }
 }

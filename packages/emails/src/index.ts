@@ -108,6 +108,9 @@ export type { ReferralInviteProps } from "../emails/referral-invite";
 export { default as UsageReview } from "../emails/usage-review";
 export type { UsageHighlight, UsageReviewProps } from "../emails/usage-review";
 
+export { default as UsageDrop } from "../emails/usage-drop";
+export type { UsageDropProps } from "../emails/usage-drop";
+
 
 export { EMAIL_PREVIEWS, findEmailPreview } from "./previews";
 export type { EmailPreview } from "./previews";

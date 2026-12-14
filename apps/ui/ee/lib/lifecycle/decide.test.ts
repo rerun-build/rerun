@@ -657,3 +657,23 @@ describe('usage_review', () => {
         expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_review_3m', { sentAt: ago(2 * DAY), recipientId: 'user-2' })] }), NOW)).toBeNull()
     })
 })
+
+describe('usage_drop', () => {
+    const daysAgo = (...offsets: number[]) => new Set(offsets.map(offset => ago(offset * DAY).toISOString().slice(0, 10)))
+    const dropped = daysAgo(8, 9, 10, 12, 15, 16, 19, 22, 24)
+    const subscriber = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(400 * DAY), planInterval: 'monthly', firstPaidAt: ago(50 * DAY), activeDays: dropped, ...overrides })
+
+    it('writes to a subscriber of a month or more whose last week fell under half their usual one', () => {
+        expect(pickLifecycleEmail(subscriber(), NOW)?.sequenceKey).toBe('usage_drop')
+        expect(pickLifecycleEmail(subscriber({ activeDays: daysAgo(1, 2, 3, 8, 9, 10, 12, 15, 16, 19, 22, 24) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ firstPaidAt: ago(29 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ planInterval: 'lifetime' }), NOW)).toBeNull()
+    })
+
+    it('waits a month between two, counting only what this person got', () => {
+        expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_drop', { sentAt: ago(29 * DAY) })] }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_drop', { sentAt: ago(31 * DAY) })] }), NOW)?.sequenceKey).toBe('usage_drop')
+        expect(pickLifecycleEmail(subscriber({ sent: [sent('usage_drop', { sentAt: ago(2 * DAY), recipientId: 'user-2' })] }), NOW)?.sequenceKey).toBe('usage_drop')
+    })
+})

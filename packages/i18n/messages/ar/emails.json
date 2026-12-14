@@ -75,6 +75,7 @@
         "switchToYearly": "وفّر {percent}% على {brand} مع الخطة السنوية",
         "referralInvite": "أهدِ صديقًا شهرًا من {brand} واحصل أنت أيضًا على شهر",
         "usageReview": "{months} أشهر مع {brand}: ماذا فعل زملاؤك",
+        "usageDrop": "ماذا فعل زملاؤك في {brand} هذا الشهر",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -477,5 +478,17 @@
             "open": "فتح {brand}"
         },
         "referralIntro": "هل تعرف شخصًا قد يحتاج إلى زملاء؟"
+    },
+    "usageDrop": {
+        "preview": "ماذا فعل زملاؤك هذا الشهر، وزميل آخر لتجربته",
+        "heading": "زميل آخر لتجربته",
+        "headingNamed": "{firstName}، زميل آخر لتجربته",
+        "headingRuns": "{count, plural, zero {# تشغيل من أجلك هذا الشهر} one {تشغيل واحد من أجلك هذا الشهر} two {تشغيلان من أجلك هذا الشهر} few {# عمليات تشغيل من أجلك هذا الشهر} many {# تشغيلًا من أجلك هذا الشهر} other {# تشغيل من أجلك هذا الشهر}}",
+        "runs": "خلال آخر 30 يومًا، أنهى زملاؤك <strong>{count, plural, zero {# تشغيل} one {تشغيلًا واحدًا} two {تشغيلين} few {# عمليات تشغيل} many {# تشغيلًا} other {# تشغيل}}</strong> بينما كنت منشغلًا بباقي الأمور.",
+        "idea": "فكرة للزميل التالي: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "إعداده",
+            "open": "فتح {brand}"
+        }
     }
 }

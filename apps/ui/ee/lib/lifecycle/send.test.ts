@@ -39,6 +39,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendTrialEndedEmail: vi.fn(),
     sendTrialEndingEmail: vi.fn(),
     sendTrialFinalNoticeEmail: vi.fn(),
+    sendUsageDropEmail: vi.fn(),
     sendUsageReviewEmail: vi.fn(),
 }))
 vi.mock('@/lib/templates/email-card', () => ({ warmTemplateEmailCards: vi.fn() }))
@@ -270,6 +271,11 @@ describe('deliverLifecycleEmail', () => {
             await expect(deliver(input('usage_review_3m', { snapshot: { subscriptionPaid: false } }))).resolves.toEqual({ sent: false, reason: 'no plan running' })
             await expect(deliver(input('usage_review_6m', { snapshot: { subscriptionPaid: true, subscriptionCancelAt: new Date(NOW.getTime() + 5 * 24 * HOUR) } }))).resolves.toEqual({ sent: false, reason: 'no plan running' })
             expect(emails.sendUsageReviewEmail).not.toHaveBeenCalled()
+        })
+
+        it('drops the usage drop email of a plan that is over or ending', async () => {
+            await expect(deliver(input('usage_drop', { snapshot: { subscriptionPaid: false } }))).resolves.toEqual({ sent: false, reason: 'no plan running' })
+            expect(emails.sendUsageDropEmail).not.toHaveBeenCalled()
         })
 
         it('drops the idle nudge when the agent has run since', async () => {

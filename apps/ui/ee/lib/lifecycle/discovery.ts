@@ -23,7 +23,7 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
-import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, REFERRAL_INVITE_AFTER_MS, SUBSCRIPTION_ENDING_LEADS, SWITCH_TO_YEARLY_AFTER_MS, TRIAL_ENDING_LEAD_MS, USAGE_REVIEW_MONTHS, lifecycleFloor } from './sequences'
+import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, REFERRAL_INVITE_AFTER_MS, SUBSCRIPTION_ENDING_LEADS, SWITCH_TO_YEARLY_AFTER_MS, TRIAL_ENDING_LEAD_MS, USAGE_DROP_PAYING_FOR_MS, USAGE_REVIEW_MONTHS, lifecycleFloor } from './sequences'
 import { loadSentIndex, rowsOrThrow, sendsFor } from './store'
 
 // Enough to drain any realistic backlog at one email per user per tick, and short enough to keep the
@@ -256,6 +256,28 @@ async function loadRedeemedAt(supabase: Client, workspaceIds: number[]): Promise
 // Around each quarter of a customer's life, wide enough for any month length: the rung keeps the exact date.
 const USAGE_REVIEW_WINDOWS = Object.values(USAGE_REVIEW_MONTHS).map(months => ({ fromMs: months * 28 * DAY_MS, toMs: months * 31 * DAY_MS + LIFECYCLE_SEQUENCES.usage_review_3m.maxAgeMs }))
 
+// A drop in use can befall any subscriber, so finding one reads every paying workspace and its
+// founder's month of activity: done on one sweep a day, the one that starts in this hour, rather than
+// on all 96. The email has no hour to keep.
+const USAGE_DROP_SCAN_HOUR_UTC = 9
+const SWEEP_EVERY_MS = 15 * 60_000
+
+export function isUsageDropScan(now: Date): boolean {
+    return now.getUTCHours() === USAGE_DROP_SCAN_HOUR_UTC && now.getUTCMinutes() * 60_000 + now.getUTCSeconds() * 1000 < SWEEP_EVERY_MS
+}
+
+async function findSubscribersOfAMonth(supabase: Client, now: Date): Promise<Set<number>> {
+    if (!isUsageDropScan(now)) return new Set()
+    const data = rowsOrThrow('workspaces', await selectAll(
+        supabase,
+        'workspaces',
+        ['id'] as const,
+        { subscription_status: 'active', first_paid_at: { lte: new Date(now.getTime() - USAGE_DROP_PAYING_FOR_MS).toISOString() } },
+        { column: 'id' },
+    ))
+    return new Set(data.map(row => row.id))
+}
+
 // How a workspace pays for its plan. A legacy yearly price reads as monthly here: the email that
 // offers the yearly price asks Stripe again before it goes.
 function planIntervalOf(workspace: WorkspaceRow | undefined): LifecycleSnapshot['planInterval'] {
@@ -449,7 +471,7 @@ async function loadTemplatesIfNeeded(supabase: Client, users: UserRow[], workspa
 export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
-    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, payingMilestones, lifetimeMilestones] = await Promise.all([
+    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline, runningTrials, pausedEnding, payingMilestones, lifetimeMilestones, subscribers] = await Promise.all([
         findCandidateUsers(supabase, now),
         findCandidateWorkspaces(supabase, now),
         findEndingWorkspaces(supabase, now),
@@ -467,6 +489,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             ...USAGE_REVIEW_WINDOWS,
         ]),
         findRedeemedWithin(supabase, now, USAGE_REVIEW_WINDOWS),
+        findSubscribersOfAMonth(supabase, now),
     ])
 
     for (const userId of reminderRequesters) userIds.add(userId)
@@ -477,6 +500,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
     for (const workspaceId of pausedEnding) workspaceIds.add(workspaceId)
     for (const workspaceId of payingMilestones) workspaceIds.add(workspaceId)
     for (const workspaceId of lifetimeMilestones) workspaceIds.add(workspaceId)
+    for (const workspaceId of subscribers) workspaceIds.add(workspaceId)
     for (const workspaceId of expiringArchives.keys()) workspaceIds.add(workspaceId)
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 

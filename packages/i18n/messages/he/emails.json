@@ -75,6 +75,7 @@
         "switchToYearly": "חסוך {percent}% ב-{brand} עם התוכנית השנתית",
         "referralInvite": "תן לחבר חודש של {brand}, וקבל גם אתה חודש",
         "usageReview": "{months} חודשים של {brand}: מה העמיתים שלך עשו",
+        "usageDrop": "מה העמיתים שלך ב-{brand} עשו החודש",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -477,5 +478,17 @@
             "open": "פתיחת {brand}"
         },
         "referralIntro": "מכיר מישהו שיכול להשתמש בעמיתים?"
+    },
+    "usageDrop": {
+        "preview": "מה העמיתים שלך עשו החודש, ועוד אחד לנסות",
+        "heading": "עוד עמית לנסות",
+        "headingNamed": "{firstName}, עוד עמית לנסות",
+        "headingRuns": "{count, plural, one {הרצה אחת בשבילך החודש} two {שתי הרצות בשבילך החודש} other {# הרצות בשבילך החודש}}",
+        "runs": "ב-30 הימים האחרונים העמיתים שלך סיימו <strong>{count, plural, one {הרצה אחת} two {שתי הרצות} other {# הרצות}}</strong>, בזמן שאתה היית עסוק בשאר.",
+        "idea": "רעיון לעמית הבא: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "להגדרה",
+            "open": "פתיחת {brand}"
+        }
     }
 }

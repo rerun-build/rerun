@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { activeDaysBetween, activeDaysWithin } from './activity'
+import { activeDaysBetween, activeDaysWithin, isUsageDropping } from './activity'
 
 const NOW = new Date('2026-09-30T18:00:00.000Z')
 
@@ -17,5 +17,20 @@ describe('activeDaysBetween', () => {
         const days = new Set(['2026-09-30', '2026-09-23', '2026-09-22', '2026-09-03'])
         expect(activeDaysBetween(days, NOW, 0, 7)).toBe(1)
         expect(activeDaysBetween(days, NOW, 7, 28)).toBe(3)
+    })
+})
+
+describe('isUsageDropping', () => {
+    const daysAgo = (...offsets: number[]) => new Set(offsets.map(offset => new Date(NOW.getTime() - offset * 24 * 60 * 60_000).toISOString().slice(0, 10)))
+
+    it('holds when the last week falls under half the weekly average of the three before', () => {
+        expect(isUsageDropping(daysAgo(10, 11, 12, 15, 16, 20, 21, 25, 26), NOW)).toBe(true)
+        expect(isUsageDropping(daysAgo(2, 10, 11, 12, 15, 16, 20, 21, 25, 26), NOW)).toBe(true)
+    })
+
+    it('does not hold for a steady week, nor for someone who was not coming back before', () => {
+        expect(isUsageDropping(daysAgo(1, 2, 10, 11, 15, 16, 20, 21), NOW)).toBe(false)
+        expect(isUsageDropping(daysAgo(1), NOW)).toBe(false)
+        expect(isUsageDropping(new Set(), NOW)).toBe(false)
     })
 })

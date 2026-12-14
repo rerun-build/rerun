@@ -23,6 +23,7 @@ import {
     TrialEnding,
     TrialFinalNotice,
     TrialStarted,
+    UsageDrop,
     UsageReview,
     WorkspacePaused,
     founderNote,
@@ -255,4 +256,8 @@ export function sendUsageReviewEmail(
     input: { firstName: string | null; months: number; runs?: number; coworkers?: number; highlight?: UsageHighlight; actionUrl: string; referral?: { link: string; cap: number }; boardUrl?: string },
 ): Promise<SendEmailResult> {
     return deliver(recipient, key, translatorFor(recipient)('subjects.usageReview', { months: input.months }), React.createElement(UsageReview, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendUsageDropEmail(recipient: Recipient, input: { firstName: string | null; runs?: number; idea?: { title: string; line: string; url: string } }): Promise<SendEmailResult> {
+    return deliver(recipient, 'usage_drop', translatorFor(recipient)('subjects.usageDrop'), React.createElement(UsageDrop, { ...input, ...frameOf(recipient) }))
 }

@@ -75,6 +75,7 @@
         "switchToYearly": "Economisiți {percent}% la {brand} cu planul anual",
         "referralInvite": "Oferiți unui prieten o lună de {brand} și primiți și dumneavoastră una",
         "usageReview": "{months} luni de {brand}: ce au făcut coworkerii dumneavoastră",
+        "usageDrop": "Ce au făcut luna aceasta coworkerii dumneavoastră din {brand}",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -477,5 +478,17 @@
             "open": "Deschideți {brand}"
         },
         "referralIntro": "Cunoașteți pe cineva care ar putea folosi coworkeri?"
+    },
+    "usageDrop": {
+        "preview": "Ce au făcut coworkerii dumneavoastră luna aceasta și încă unul de încercat",
+        "heading": "Încă un coworker de încercat",
+        "headingNamed": "{firstName}, încă un coworker de încercat",
+        "headingRuns": "{count, plural, one {# rulare pentru dumneavoastră luna aceasta} few {# rulări pentru dumneavoastră luna aceasta} other {# de rulări pentru dumneavoastră luna aceasta}}",
+        "runs": "În ultimele 30 de zile, coworkerii dumneavoastră au terminat <strong>{count, plural, one {# rulare} few {# rulări} other {# de rulări}}</strong>, cât timp v-ați ocupat de restul.",
+        "idea": "O idee pentru următorul: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Configurați-l",
+            "open": "Deschideți {brand}"
+        }
     }
 }

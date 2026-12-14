@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, type SupabaseCall } from '@/test/supabase-fake'
-import { loadLifecycleContext } from './discovery'
+import { isUsageDropScan, loadLifecycleContext } from './discovery'
 
 vi.mock('@/lib/templates/recommend', () => ({ loadRecommendCandidates: vi.fn().mockResolvedValue([]), recommendContext: vi.fn(), shortlistTemplates: vi.fn().mockReturnValue([]) }))
 
@@ -209,6 +209,18 @@ describe('loadLifecycleContext', () => {
 
         expect(snapshots.map(snapshot => snapshot.userId)).toEqual(['one'])
         expect(snapshots[0]).toMatchObject({ pauseStartsAt: new Date(at(-28 * DAY)), pauseEndsAt: new Date(at(2 * DAY)) })
+    })
+
+    it('reads every subscriber of a month or more on the one sweep a day that looks for a drop in use', async () => {
+        const tables = {
+            workspaces: [workspace(1), workspace(2, { first_paid_at: at(-10 * DAY) }), workspace(3, { subscription_status: 'canceled' })],
+            workspace_members: [member(1, 'one', '2026-02-01T00:00:00.000Z'), member(2, 'two', '2026-02-01T00:00:00.000Z'), member(3, 'three', '2026-02-01T00:00:00.000Z')],
+            users: [user('one', 1), user('two', 2), user('three', 3)],
+        }
+
+        expect((await loadLifecycleContext(database(tables).client, NOW)).snapshots).toEqual([])
+        const { snapshots } = await loadLifecycleContext(database(tables).client, new Date('2026-09-20T09:05:00.000Z'))
+        expect(snapshots.map(snapshot => snapshot.userId)).toEqual(['one'])
     })
 
     it('reaches whoever asked for a due renewal reminder, and only them', async () => {
@@ -425,5 +437,14 @@ describe('loadLifecycleContext', () => {
         expect(snapshots[0].idleAgents).toHaveLength(149)
         expect(snapshots[0].idleAgents.map(agent => agent.id)).not.toContain('agent-149')
         expect(Math.max(...db.chains.map(longestInList))).toBeLessThanOrEqual(100)
+    })
+})
+
+describe('isUsageDropScan', () => {
+    it('holds on the sweep that starts in the first quarter of 9:00 UTC only', () => {
+        expect(isUsageDropScan(new Date('2026-09-20T09:00:00.000Z'))).toBe(true)
+        expect(isUsageDropScan(new Date('2026-09-20T09:14:59.000Z'))).toBe(true)
+        expect(isUsageDropScan(new Date('2026-09-20T09:15:00.000Z'))).toBe(false)
+        expect(isUsageDropScan(new Date('2026-09-20T21:05:00.000Z'))).toBe(false)
     })
 })

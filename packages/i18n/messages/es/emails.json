@@ -75,6 +75,7 @@
         "switchToYearly": "Ahorra un {percent} % en {brand} con el plan anual",
         "referralInvite": "Regala a un amigo un mes de {brand} y recibe otro tú también",
         "usageReview": "{months} meses de {brand}: lo que han hecho tus coworkers",
+        "usageDrop": "Lo que han hecho tus coworkers de {brand} este mes",
         "organizationBillingTrialStarted": "Tu prueba gratuita de {organization} ha empezado",
         "organizationBillingTrialEnding": "Tu prueba gratuita de {organization} termina mañana"
     },
@@ -477,5 +478,17 @@
             "open": "Abrir {brand}"
         },
         "referralIntro": "¿Conoces a alguien que podría usar coworkers?"
+    },
+    "usageDrop": {
+        "preview": "Lo que han hecho tus coworkers este mes, y uno más para probar",
+        "heading": "Un coworker más para probar",
+        "headingNamed": "{firstName}, un coworker más para probar",
+        "headingRuns": "{count, plural, one {# ejecución para ti este mes} other {# ejecuciones para ti este mes}}",
+        "runs": "En los últimos 30 días, tus coworkers terminaron <strong>{count, plural, one {# ejecución} other {# ejecuciones}}</strong> mientras tú te ocupabas del resto.",
+        "idea": "Una idea para el siguiente: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Configurarlo",
+            "open": "Abrir {brand}"
+        }
     }
 }

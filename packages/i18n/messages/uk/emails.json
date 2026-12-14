@@ -75,6 +75,7 @@
         "switchToYearly": "Заощаджуйте {percent}% на {brand} з річним планом",
         "referralInvite": "Подаруйте другові місяць {brand} і отримайте місяць самі",
         "usageReview": "{months} міс. з {brand}: що зробили ваші колеги",
+        "usageDrop": "Що зробили ваші колеги {brand} цього місяця",
         "organizationBillingTrialStarted": "Безкоштовний пробний період {organization} розпочато",
         "organizationBillingTrialEnding": "Безкоштовний пробний період {organization} завершується завтра"
     },
@@ -477,5 +478,17 @@
             "open": "Відкрити {brand}"
         },
         "referralIntro": "Чи знаєте ви когось, кому знадобилися б колеги?"
+    },
+    "usageDrop": {
+        "preview": "Що зробили ваші колеги цього місяця, і ще один, щоб спробувати",
+        "heading": "Ще один колега, щоб спробувати",
+        "headingNamed": "{firstName}, ще один колега, щоб спробувати",
+        "headingRuns": "{count, plural, one {# запуск для вас цього місяця} few {# запуски для вас цього місяця} many {# запусків для вас цього місяця} other {# запуску для вас цього місяця}}",
+        "runs": "За останні 30 днів ваші колеги завершили <strong>{count, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}}</strong>, поки ви займалися рештою.",
+        "idea": "Ідея для наступного: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Налаштувати",
+            "open": "Відкрити {brand}"
+        }
     }
 }

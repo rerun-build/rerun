@@ -75,6 +75,7 @@
         "switchToYearly": "Yıllık planla {brand}'da %{percent} tasarruf edin",
         "referralInvite": "Bir arkadaşınıza bir ay {brand} hediye edin, siz de bir ay kazanın",
         "usageReview": "{months} aylık {brand}: coworker'larınız neler yaptı",
+        "usageDrop": "{brand} coworker'larınız bu ay neler yaptı",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -477,5 +478,17 @@
             "open": "{brand}'ı aç"
         },
         "referralIntro": "Coworker'lara ihtiyacı olabilecek birini tanıyor musunuz?"
+    },
+    "usageDrop": {
+        "preview": "Coworker'larınız bu ay neler yaptı ve denemek için bir tane daha",
+        "heading": "Denemek için bir coworker daha",
+        "headingNamed": "{firstName}, denemek için bir coworker daha",
+        "headingRuns": "{count, plural, one {Bu ay sizin için # çalıştırma} other {Bu ay sizin için # çalıştırma}}",
+        "runs": "Son 30 günde siz diğer işlerle uğraşırken coworker'larınız <strong>{count, plural, one {# çalıştırmayı} other {# çalıştırmayı}}</strong> tamamladı.",
+        "idea": "Bir sonraki için fikir: <strong>{title}</strong>. {line}.",
+        "button": {
+            "idea": "Kur",
+            "open": "{brand}'ı aç"
+        }
     }
 }
