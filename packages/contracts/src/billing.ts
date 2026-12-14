@@ -16,10 +16,10 @@ export const PLAN_CURRENCY = 'usd'
 // lifecycle emails and every line of copy that states it, so the number is written once.
 export const TRIAL_DAYS = 5
 
-// Three agents is what it takes to see a workspace work rather than a single agent in isolation. The
-// paid plan has no cap: a trial builds every agent it plans, the ones past the third wait switched
-// off until the trial converts.
-export const TRIAL_ACTIVE_AGENTS = 3
+// Four agents is when a workspace becomes a team people rely on, and the point trials convert from
+// (RER-1054). The paid plan has no cap: a trial builds every agent it plans, the ones past the fourth
+// wait switched off until the trial converts.
+export const TRIAL_ACTIVE_AGENTS = 4
 
 // The one credit a new account gets, from signup through the end of its trial. The trial adds no
 // monthly budget on top: the plan's monthly credit starts with the first charge.

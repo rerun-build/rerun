@@ -51,7 +51,7 @@ describe('sendTrialStartedReceipt', () => {
         expect(db.writes('lifecycle_emails')[0].payload).toMatchObject({ user_id: 'owner', workspace_id: 1, sequence_key: 'trial_started', status: 'sent' })
         expect(sendTrialStartedEmail).toHaveBeenCalledWith(
             { to: 'owner@example.com', unsubscribeUrl: expect.stringMatching(/&category=billing$/), locale: 'en', brand: RERUN_BRAND },
-            expect.objectContaining({ workspaceName: 'Acme', trialDays: 3, trialEndsLabel: '23 September', includedLabel: '3 coworkers and 350 credits' }),
+            expect.objectContaining({ workspaceName: 'Acme', trialDays: 3, trialEndsLabel: '23 September', includedLabel: '4 coworkers and 350 credits' }),
         )
     })
 

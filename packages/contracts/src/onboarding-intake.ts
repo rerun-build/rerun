@@ -1,6 +1,5 @@
 import type { ForemanIntakeRequest } from './foreman.js'
 import { TEMPLATE_CATEGORIES, type TemplateCategory } from './template-display.js'
-import { TRIAL_ACTIVE_AGENTS } from './billing.js'
 
 // The welcome card of the onboarding, asked the same way on the web and in the app: its questions,
 // their order and the lists under them. Pure, so both clients and their labs replay it without a network.
@@ -123,6 +122,3 @@ export function platformHost(input: string): string | null {
     if (PAGE_HOSTS.has(host)) return host
     return PLATFORM_DOMAINS.find(domain => host === domain || host.endsWith(`.${domain}`)) ?? null
 }
-
-// How many coworkers the starter pack lets them pick: the ones a trial runs at once.
-export const MAX_STARTER_PICKS = TRIAL_ACTIVE_AGENTS

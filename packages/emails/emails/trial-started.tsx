@@ -15,7 +15,7 @@ export interface TrialStartedProps {
   trialEndsLabel: string;
   /** "$49", preformatted. */
   monthlyPriceLabel: string;
-  /** "3 coworkers and 350 credits", what the trial holds. */
+  /** "4 coworkers and 350 credits", what the trial holds. */
   includedLabel: string;
   /** False on the cardless arm of the trial test: nothing rolls over on its own at the end. */
   hasCard?: boolean;
@@ -88,7 +88,7 @@ TrialStarted.PreviewProps = {
   trialDays: 5,
   trialEndsLabel: "12 March",
   monthlyPriceLabel: "$49",
-  includedLabel: "3 coworkers and 350 credits",
+  includedLabel: "4 coworkers and 350 credits",
   workspaceUrl: "https://app.rerun.build",
   appUrl: "https://app.rerun.build",
   unsubscribeUrl: "https://app.rerun.build/unsubscribe",

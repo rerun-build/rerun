@@ -30,7 +30,7 @@ export type ForemanPlanItem =
 
 // A division of the company, which becomes a Box on the board. Kept beside the items rather than
 // derived from them, because the divisions that hold no agent yet are the whole point: they are what
-// shows someone their company can be laid out here, while the trial only runs three agents.
+// shows someone their company can be laid out here, while the trial only runs four agents.
 export type ForemanPlanBox = { name: string; role?: string }
 
 export type ForemanPlan = { title: string; items: ForemanPlanItem[]; boxes?: ForemanPlanBox[] }

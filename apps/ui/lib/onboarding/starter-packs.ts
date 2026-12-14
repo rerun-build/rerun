@@ -1,4 +1,4 @@
-import { MAX_STARTER_PICKS, type TemplateCategory } from '@rerun/contracts'
+import type { TemplateCategory } from '@rerun/contracts'
 import type { SectorId } from './sectors'
 
 // What a new account is offered right after the welcome card, instead of an interview and a
@@ -17,8 +17,6 @@ import type { SectorId } from './sectors'
 // written here before its template exists.
 
 export type StarterCard = { template: string; promise: string; line?: string; focus?: string }
-
-export { MAX_STARTER_PICKS }
 
 const ASSISTANT: StarterCard = { template: 'executive-assistant', promise: 'Brief me every morning', focus: 'Prepare the morning briefing' }
 const INVOICES: StarterCard = { template: 'collections-officer', promise: 'Chase my unpaid invoices', focus: 'Chase overdue invoices' }

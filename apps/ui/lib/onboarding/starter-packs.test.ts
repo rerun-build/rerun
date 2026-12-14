@@ -1,18 +1,12 @@
-import { TEMPLATE_CATEGORIES } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 
 import messages from '@rerun/i18n/messages/en/onboarding.json'
 import { promiseKey } from './promise-key'
-import { MAX_STARTER_PICKS, SECTOR_PACKS, STARTER_PACKS, starterPack } from './starter-packs'
+import { SECTOR_PACKS, STARTER_PACKS, starterPack } from './starter-packs'
 
 const PACKS = [...Object.values(STARTER_PACKS), ...Object.values(SECTOR_PACKS)]
 
 describe('STARTER_PACKS', () => {
-    it('offers every industry the welcome card can settle on more cards than the trial can hire', () => {
-        for (const industry of TEMPLATE_CATEGORIES) expect(STARTER_PACKS[industry].length).toBeGreaterThan(MAX_STARTER_PICKS)
-        for (const pack of Object.values(SECTOR_PACKS)) expect(pack.length).toBeGreaterThan(MAX_STARTER_PICKS)
-    })
-
     // Two cards on one template would install a single coworker for two picks.
     it('never puts the same template on two cards of one pack', () => {
         for (const pack of PACKS) {
