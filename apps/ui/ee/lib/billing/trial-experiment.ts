@@ -1,3 +1,5 @@
+import { unitHash } from '@/lib/experiments/unit-hash'
+
 // The A/B test on the trial: half the new workspaces start it without a card, straight from the
 // offer card, the other half through the card form. The arm is a hash of the workspace id rather
 // than a stored draw, so the server that enforces it and the browser that words the offer agree
@@ -17,22 +19,6 @@ export const TRIAL_CARD_SHARE = 1
 export const TRIAL_CARD_PROPERTY = 'ab_trial_card'
 
 export type TrialArm = 'card' | 'cardless'
-
-// FNV-1a, 32 bits, then murmur3's finalizer: FNV alone barely moves the high bits on the last
-// characters, which is where consecutive ids differ, and split them 47/53 instead of half and half.
-function unitHash(input: string): number {
-    let hash = 0x811c9dc5
-    for (let i = 0; i < input.length; i++) {
-        hash ^= input.charCodeAt(i)
-        hash = Math.imul(hash, 0x01000193)
-    }
-    hash ^= hash >>> 16
-    hash = Math.imul(hash, 0x85ebca6b)
-    hash ^= hash >>> 13
-    hash = Math.imul(hash, 0xc2b2ae35)
-    hash ^= hash >>> 16
-    return (hash >>> 0) / 0x1_0000_0000
-}
 
 export function trialArm(workspaceId: number, share = TRIAL_CARD_SHARE): TrialArm {
     return unitHash(`${TRIAL_CARD_EXPERIMENT}:${workspaceId}`) < share ? 'card' : 'cardless'

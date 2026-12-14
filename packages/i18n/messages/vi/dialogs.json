@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "Coworker của bạn trên WhatsApp",
         "description": "Nhận kết quả của các coworker và yêu cầu phê duyệt của họ qua WhatsApp trong thời gian dùng thử.",
-        "later": "Để sau"
+        "later": "Để sau",
+        "descriptionUnblock": "Coworker của bạn báo cho bạn qua WhatsApp ngay khi xong việc hoặc cần bạn đồng ý, để không bao giờ phải chờ trong thời gian dùng thử."
     }
 }

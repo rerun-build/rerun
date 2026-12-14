@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "Vos coworkers sur WhatsApp",
         "description": "Recevez sur WhatsApp les résultats de vos coworkers et leurs demandes d'accord pendant votre essai.",
-        "later": "Plus tard"
+        "later": "Plus tard",
+        "descriptionUnblock": "Votre coworker vous prévient sur WhatsApp dès qu'il a fini ou qu'il attend votre accord, pour ne pas rester bloqué pendant votre essai."
     }
 }

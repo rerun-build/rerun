@@ -193,8 +193,9 @@ export interface AnalyticsEventMap {
     email_verification_completed: { via: 'code' | 'link'; delay_seconds?: number }
     // The number asked once in the app, right after the first coworker of a trial. Viewed and
     // dismissed here, its code sent and verified under `phone_verification_*` with context `prompt`.
-    phone_prompt_viewed: Record<string, never>
-    phone_prompt_dismissed: Record<string, never>
+    // `ab_phone_copy` is the arm of the test on the prompt's sentence (`results` | `unblock`).
+    phone_prompt_viewed: { ab_phone_copy: 'results' | 'unblock' }
+    phone_prompt_dismissed: { ab_phone_copy: 'results' | 'unblock' }
     phone_verification_sent: { channel: 'sms' | 'whatsapp'; context: PhoneVerificationContext }
     phone_verification_completed: { channel: 'sms' | 'whatsapp'; context: PhoneVerificationContext }
     // A "Send by…" that sent nothing: `reason` is the server's refusal, or `captcha_timeout`,

@@ -1102,6 +1102,7 @@
     "phonePrompt": {
         "title": "Get your coworkers on WhatsApp",
         "description": "Get your coworkers' results and approval requests on WhatsApp during your trial.",
-        "later": "Later"
+        "later": "Later",
+        "descriptionUnblock": "Your coworker pings you on WhatsApp as soon as it's done or needs your OK, so it never sits waiting during your trial."
     }
 }

@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "Seus coworkers no WhatsApp",
         "description": "Receba no WhatsApp os resultados dos seus coworkers e os pedidos de aprovação durante o seu teste.",
-        "later": "Mais tarde"
+        "later": "Mais tarde",
+        "descriptionUnblock": "Seu coworker avisa você no WhatsApp assim que termina ou precisa da sua aprovação, para nunca ficar parado esperando durante o seu teste."
     }
 }

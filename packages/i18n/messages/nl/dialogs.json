@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "Je coworkers op WhatsApp",
         "description": "Ontvang tijdens je proefperiode de resultaten van je coworkers en hun goedkeuringsverzoeken op WhatsApp.",
-        "later": "Later"
+        "later": "Later",
+        "descriptionUnblock": "Je coworker laat het je via WhatsApp weten zodra hij klaar is of je akkoord nodig heeft, zodat hij tijdens je proefperiode nooit blijft wachten."
     }
 }

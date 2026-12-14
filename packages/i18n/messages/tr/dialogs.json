@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "Coworker'larınız WhatsApp'ta",
         "description": "Deneme süreniz boyunca coworker'larınızın sonuçlarını ve onay isteklerini WhatsApp'tan alın.",
-        "later": "Daha sonra"
+        "later": "Daha sonra",
+        "descriptionUnblock": "Coworker'ınız işi bittiğinde veya onayınıza ihtiyaç duyduğunda size WhatsApp'tan haber verir; böylece deneme süreniz boyunca hiç beklemede kalmaz."
     }
 }

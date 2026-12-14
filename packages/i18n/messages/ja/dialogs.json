@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "WhatsApp でコワーカーとつながる",
         "description": "トライアル期間中、コワーカーの成果と承認リクエストを WhatsApp で受け取れます。",
-        "later": "あとで"
+        "later": "あとで",
+        "descriptionUnblock": "コワーカーは作業が終わったときや承認が必要なときにすぐ WhatsApp でお知らせするので、トライアル中に待ったまま止まることはありません。"
     }
 }

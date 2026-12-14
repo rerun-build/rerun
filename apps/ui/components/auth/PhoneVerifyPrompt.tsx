@@ -1,6 +1,7 @@
 'use client'
 
 import { track } from '@rerun/analytics/client'
+import posthog from 'posthog-js'
 import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
@@ -14,6 +15,7 @@ import { Dialog, DialogContent, DialogFooter } from '@/components/ui/dialog'
 import { useErrorText } from '@/hooks/useErrorText'
 import { useFirstCoworker } from '@/hooks/useFirstCoworker'
 import { shouldAskForPhone } from '@/lib/phone/prompt'
+import { PHONE_COPY_PROPERTY, phoneCopyArm } from '@/lib/phone/prompt-copy'
 import { useBrand } from '@/components/brand/BrandProvider'
 import { Smartphone } from '@/lib/icons'
 import { useSession } from '@/supabase/session/SessionProvider'
@@ -29,7 +31,7 @@ const PROMPT_DELAY_MS = 2500
 export function PhoneVerifyPrompt({ blocked }: { blocked: boolean }) {
     const t = useTranslations('dialogs.phonePrompt')
     const errorText = useErrorText()
-    const { workspace, phoneStatus, phoneNumber, phonePromptDismissed, refreshPhoneStatus } = useSession()
+    const { user, workspace, phoneStatus, phoneNumber, phonePromptDismissed, refreshPhoneStatus } = useSession()
     const whiteLabel = isWhiteLabel(useBrand())
     const firstCoworker = useFirstCoworker(workspace?.id)
     const [open, setOpen] = useState(false)
@@ -52,16 +54,21 @@ export function PhoneVerifyPrompt({ blocked }: { blocked: boolean }) {
 
     const visible = open && phoneStatus !== 'verified' && !phonePromptDismissed
 
+    // Drawn from the account. Registered as the prompt shows, so the code sent and the number verified
+    // that follow carry it too, and set on the person for whatever is read later.
+    const arm = user ? phoneCopyArm(user.id) : 'results'
     const viewed = useRef(false)
     useEffect(() => {
         if (!visible || viewed.current) return
         viewed.current = true
-        track('phone_prompt_viewed', {})
-    }, [visible])
+        posthog.register({ [PHONE_COPY_PROPERTY]: arm })
+        posthog.setPersonProperties(undefined, { [PHONE_COPY_PROPERTY]: arm })
+        track('phone_prompt_viewed', { [PHONE_COPY_PROPERTY]: arm })
+    }, [visible, arm])
 
     const later = () => {
         setOpen(false)
-        track('phone_prompt_dismissed', {})
+        track('phone_prompt_dismissed', { [PHONE_COPY_PROPERTY]: arm })
         void dismissPhonePromptAction().then(() => refreshPhoneStatus())
     }
 
@@ -77,7 +84,7 @@ export function PhoneVerifyPrompt({ blocked }: { blocked: boolean }) {
     return (
         <Dialog open={visible} onOpenChange={next => !next && later()}>
             <DialogContent className="sm:max-w-md">
-                <DialogHeaderBar icon={Smartphone} title={t('title')} description={t('description')} />
+                <DialogHeaderBar icon={Smartphone} title={t('title')} description={arm === 'unblock' ? t('descriptionUnblock') : t('description')} />
                 <PhoneCodeForm persistKey="phone-prompt" initialPhone={phoneNumber ?? undefined} sendCode={sendCode} verifyCode={verifyCode} />
                 <DialogFooter>
                     <Button type="button" variant="ghost" onClick={later}>

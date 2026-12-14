@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "在 WhatsApp 上聯絡您的同事",
         "description": "試用期間，在 WhatsApp 上接收您的同事的工作成果和核准請求。",
-        "later": "稍後"
+        "later": "稍後",
+        "descriptionUnblock": "您的同事一完成工作或需要您核准，就會透過 WhatsApp 通知您，試用期間不會因等待而停滯。"
     }
 }

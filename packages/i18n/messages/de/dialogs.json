@@ -1010,6 +1010,7 @@
     "phonePrompt": {
         "title": "Deine Coworker auf WhatsApp",
         "description": "Erhalte während deiner Testphase die Ergebnisse deiner Coworker und ihre Freigabeanfragen auf WhatsApp.",
-        "later": "Später"
+        "later": "Später",
+        "descriptionUnblock": "Dein Coworker meldet sich auf WhatsApp, sobald er fertig ist oder dein OK braucht, damit er während deiner Testphase nie warten muss."
     }
 }
