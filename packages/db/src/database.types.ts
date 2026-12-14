@@ -4164,6 +4164,39 @@ export type Database = {
           },
         ]
       }
+      user_active_days: {
+        Row: {
+          day: string
+          user_id: string
+          workspace_id: number
+        }
+        Insert: {
+          day: string
+          user_id: string
+          workspace_id: number
+        }
+        Update: {
+          day?: string
+          user_id?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_active_days_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_active_days_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_phones: {
         Row: {
           channel: string | null

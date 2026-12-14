@@ -1,4 +1,6 @@
+import { recordActiveDay } from '@/app/api/_services/active-days.service'
 import { clearPresence, touchPresence } from '@/app/api/_services/presence.service'
+import { getRequestWorkspaceId } from '@/supabase/server'
 import { getSessionIdentity } from '@/supabase/session/getServerSession'
 
 // A route handler rather than a server action: only fetch(keepalive) can still reach the server
@@ -15,7 +17,10 @@ async function currentUserId(): Promise<string | null> {
 
 export async function POST(): Promise<Response> {
     const userId = await currentUserId()
-    if (userId) await touchPresence(userId)
+    if (!userId) return new Response(null, { status: 204 })
+    // The tab names its workspace in a header every same-origin call carries.
+    const workspaceId = await getRequestWorkspaceId()
+    await Promise.all([touchPresence(userId), workspaceId && workspaceId > 0 ? recordActiveDay(userId, workspaceId) : undefined])
     return new Response(null, { status: 204 })
 }
 

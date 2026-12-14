@@ -95,6 +95,7 @@ const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & strin
     session_reads: ['session_id', 'user_id'],
     sign_in_codes: ['email'],
     space_members: ['space_id', 'user_id'],
+    user_active_days: ['user_id', 'workspace_id', 'day'],
     user_phones: ['user_id'],
     user_presence: ['user_id'],
     web_search_cache: ['query_key'],
