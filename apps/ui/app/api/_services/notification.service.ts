@@ -32,7 +32,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { toJson } from '@rerun/db/json'
 import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-alert.service'
 import { ensureSessionRow } from './chat.service'
-import { attempted, sendWithinCap } from './email-cap.service'
+import { attempted, failureAlreadyEmailed, sendWithinCap } from './email-cap.service'
 import { recordAgentReply } from './session-preview.service'
 import { alertOnRunEnd } from './run-alert.service'
 import { participantIdOf, recordSessionParticipant } from './notification-audience.service'
@@ -464,6 +464,7 @@ type IncidentEmail = { kind: IncidentKind; key: string; userId: string; reason: 
 async function emailIncident(supabase: ServiceRoleClient, context: IncidentContext, { kind, key, userId, reason, now, content, brand }: IncidentEmail): Promise<void> {
     const recipient = await loadEmailRecipient(supabase, userId)
     if (!recipient) return
+    if (kind === 'error' && (await failureAlreadyEmailed(supabase, { userId, agentId: context.notification.agentId, now }))) return
     const { data: opened, error } = await supabase.rpc('open_notification_incident', { p_user_id: userId, p_source_key: key })
     if (error) throw new Error(error.message)
     if (!opened) return

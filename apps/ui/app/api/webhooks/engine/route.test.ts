@@ -61,6 +61,8 @@ let incidentOpens = true
 let resolvedUsers: string[] = []
 // The emails of the day, the one about to leave included.
 let sentToday = 1
+// The failure emails already sent to the person: this week, or about this coworker.
+let failuresEmailed = 0
 let authUser: Record<string, unknown> = {}
 let blockedDomain = false
 
@@ -98,7 +100,7 @@ function resolve(table: string, calls: readonly SupabaseCall[]) {
     if (table === 'rpc:open_notification_incident') return { data: incidentOpens }
     if (table === 'rpc:resolve_notification_incidents') return { data: resolvedUsers }
     if (table === 'rpc:email_domain_is_blocked') return { data: blockedDomain }
-    if (table === 'notification_email_dispatches') return writeMethodOf(calls) ? { data: { id: 'dispatch-1' } } : { count: sentToday }
+    if (table === 'notification_email_dispatches') return writeMethodOf(calls) ? { data: { id: 'dispatch-1' } } : { count: eqValue(calls, 'kind') === 'error' ? failuresEmailed : sentToday }
     if (table === 'services') return { data: [{ slug: 'gmail', name: 'Gmail', icon: null, category: 'communication' }] }
     if (table === 'workspace_getting_started') return { data: [] }
     if (table === 'workspace_onboarding') return { data: null }
@@ -130,6 +132,7 @@ describe('POST /api/webhooks/engine', () => {
         incidentOpens = true
         resolvedUsers = []
         sentToday = 1
+        failuresEmailed = 0
         authUser = {}
         blockedDomain = false
         db = fakeSupabase(resolve)
@@ -558,6 +561,20 @@ describe('POST /api/webhooks/engine', () => {
 
             expect(sendNotificationEmail).toHaveBeenCalledTimes(1)
             expect(sendNotificationEmail).toHaveBeenCalledWith(expect.objectContaining({ kind: 'error', message: 'The Google Sheets token expired.' }))
+        })
+
+        it('tells a person of a broken coworker once: its first failure, and one a week at most', async () => {
+            session = { id: 'session-1', source: 'schedule' }
+            prefsOf['user-2'] = { version: 2, email: true, coworkers: { 'agent-own': { mode: 'default', follow: true } } }
+            failuresEmailed = 1
+
+            await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', metadata: { scheduleSlug: 'weekly', error: 'boom' } })))
+
+            expect(sendNotificationEmail).not.toHaveBeenCalled()
+            expect(db.chainsOn('rpc:open_notification_incident')).toHaveLength(0)
+            const [week, coworker] = db.chainsOn('notification_email_dispatches').filter(chain => !writeMethodOf(chain))
+            expect(week.some(call => call.method === 'gte' && call.args[0] === 'created_at')).toBe(true)
+            expect(coworker.some(call => call.method === 'like' && call.args[0] === 'source_key' && String(call.args[1]).endsWith(':%'))).toBe(true)
         })
 
         it('leaves a run its account turned away to the alert of the account', async () => {

@@ -9,6 +9,21 @@ type DispatchInsert = Database['public']['Tables']['notification_email_dispatche
 
 export type CappedEmail = { notificationId: string; workspaceId: number; kind: IncidentKind; key: string; userId: string; now: Date }
 
+// A coworker that breaks is worth an email the first time only, and one such email a week per person:
+// the app's inbox and the coworker's own screen show every later failure. Read from the dispatches
+// rather than the incidents, which do not say what kind of thing broke.
+const FAILURE_EMAIL_WINDOW_MS = 7 * 24 * 60 * 60_000
+
+export async function failureAlreadyEmailed(supabase: SupabaseClient<Database>, { userId, agentId, now }: { userId: string; agentId: string; now: Date }): Promise<boolean> {
+    const told = { user_id: userId, kind: 'error' as const, status: 'sent' as const }
+    const [thisWeek, thisCoworker] = await Promise.all([
+        selectCount(supabase, 'notification_email_dispatches', { ...told, created_at: { gte: new Date(now.getTime() - FAILURE_EMAIL_WINDOW_MS).toISOString() } }),
+        selectCount(supabase, 'notification_email_dispatches', { ...told, source_key: { like: `${agentId.replace(/[\\%_]/g, '\\$&')}:%` } }),
+    ])
+    if (thisWeek.error || thisCoworker.error) throw new Error((thisWeek.error ?? thisCoworker.error)?.message)
+    return (thisWeek.data ?? 0) > 0 || (thisCoworker.data ?? 0) > 0
+}
+
 export function attempted(send: () => Promise<boolean>): Promise<boolean> {
     return send().catch((err: unknown) => {
         console.error('[notification] failed to send the incident', err)
