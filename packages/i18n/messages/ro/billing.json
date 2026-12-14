@@ -534,7 +534,8 @@
             "remindedTitle": "Vă reamintim pe {date}",
             "remindedDescription": "Nimic nu se schimbă până atunci. Coworkerii dvs. lucrează în continuare.",
             "cancelledTitle": "Anulare confirmată",
-            "cancelledDescription": "Nu veți mai fi facturat. Coworkerii dvs. lucrează până pe {date}."
+            "cancelledDescription": "Nu veți mai fi facturat. Coworkerii dvs. lucrează până pe {date}.",
+            "offerTrialDescription": "Proba și coworkerii dumneavoastră rămân exact așa cum sunt."
         },
         "offerTitle": {
             "too_expensive": "Preferăm să reducem prețul decât să vă pierdem",
@@ -577,18 +578,19 @@
             "billedOn": "pe {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "50% reducere la prima lună",
-                "terms": "Apoi {full}/lună de la {fullFrom}. Vă trimitem un e-mail înainte de {endsOn} și puteți anula gratuit până atunci.",
-                "claim": "Obțineți 50% reducere",
-                "claimed": "Prima factură este de {price} pe {endsOn}, apoi {full}/lună."
-            },
             "nextMonth": {
                 "headline": "Luna viitoare pentru $1",
                 "terms": "Apoi {full}/lună de la {fullFrom}.",
                 "termsWithAddons": "Suplimentele rămân la {addons}/lună. Apoi {full}/lună de la {fullFrom}.",
                 "claim": "Luna viitoare pentru $1",
                 "claimed": "Următoarea factură este de {price}. Facturarea revine la {full}/lună pe {fullFrom}."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# zi de probă în plus} few {# zile de probă în plus} other {# de zile de probă în plus}}",
+                "terms": "Proba se încheie acum pe {date}, nu pe {endsOn}. Nu se debitează nimic până atunci, iar puteți anula oricând dintr-un clic.",
+                "claim": "{count, plural, one {Luați încă # zi} few {Luați încă # zile} other {Luați încă # de zile}}",
+                "claimedTitle": "{count, plural, one {# zi adăugată} few {# zile adăugate} other {# de zile adăugate}}",
+                "claimed": "Proba se încheie acum pe {date}. Vă trimitem un e-mail cu o zi înainte."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "Nu, mulțumesc",
             "cancelTrial": "Anulați proba",
             "cancelSubscription": "Anulați abonamentul"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "AI-ul poate fi al dumneavoastră",
+            "unused": "Luați câteva zile în plus ca să îl încercați",
+            "too_complex": "Luați câteva zile în plus ca să îl configurați",
+            "low_quality": "Ne pare rău că v-a dezamăgit",
+            "missing_features": "Lansăm noutăți în fiecare săptămână",
+            "switched_service": "Înainte să schimbați",
+            "other": "Înainte să plecați"
+        },
+        "ownAi": {
+            "title": "Fără factură de AI peste plan",
+            "description": "Conectați abonamentul Claude sau ChatGPT, sau o cheie API: coworkerii dumneavoastră rulează pe ea, deci AI-ul nu vă costă nimic peste plan.",
+            "button": "Conectați AI-ul meu"
         }
     },
     "usage": {

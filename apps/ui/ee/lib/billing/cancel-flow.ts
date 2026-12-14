@@ -36,7 +36,29 @@ export type CancelComeback = (typeof CANCEL_COMEBACKS)[number]
 // its own and has nothing to cancel, so it gets no flow at all.
 export type CancelPhase = 'paid' | 'trial'
 
-export type RetentionOfferKind = 'base_1usd' | 'trial_half'
+// What the flow offers now. A trial gets more days (`trial_days`) rather than a discount: a coupon
+// would contradict the plan's one price, and a trial that ran out of time is the commonest reason to go.
+export type RetentionOfferKind = 'base_1usd' | 'trial_days'
+
+// The coupons an offer ever put on a subscription: `trial_half` (50% off the first month) was the
+// trial's until 14/12/2026 and stays on the trials that claimed it.
+export type RetentionCouponKind = 'base_1usd' | 'trial_half'
+
+// How many days a trial is offered when it cancels, under the ceiling every extension shares.
+export const TRIAL_DAYS_OFFER = 5
+
+// The reasons more days can answer. "Too expensive" gets the reminder that the AI can be the
+// customer's own subscription instead; the others (bugs, a missing feature, another tool) are not
+// a matter of time.
+const TRIAL_DAYS_REASONS: ReadonlySet<CancelReason> = new Set(['unused', 'too_complex', 'other'])
+
+// What the trial is shown after its reason: the days, the reminder about its own AI, or nothing.
+export type TrialAnswer = 'days' | 'own_ai' | null
+
+export function trialAnswerFor(reason: CancelReason, daysOffered: boolean): TrialAnswer {
+    if (reason === 'too_expensive') return 'own_ai'
+    return daysOffered && TRIAL_DAYS_REASONS.has(reason) ? 'days' : null
+}
 
 // Written on the subscription when an offer is claimed: an offer is given once per workspace, and
 // the plan subscription is the workspace's for life.
@@ -56,8 +78,7 @@ const HISTORIC_BASE_OFFER_CENTS = 4900
 // is an amount off the base the subscription is billed, so each base price has its own coupon, named
 // after its dollars: the one sized for a workspace still on $49 would take more than the whole base
 // plan off a $29 one.
-export function retentionCouponId(kind: RetentionOfferKind, baseCents: number): string {
-    if (kind === 'trial_half') return TRIAL_OFFER_COUPON_ID
+export function retentionCouponId(baseCents: number): string {
     return baseCents === HISTORIC_BASE_OFFER_CENTS ? BASE_OFFER_COUPON_ID : `${BASE_OFFER_COUPON_ID}_${Math.round(baseCents / 100)}`
 }
 
@@ -65,8 +86,7 @@ function baseOfferAmountOff(baseCents: number): number {
     return Math.max(0, baseCents - BASE_OFFER_PRICE_CENTS)
 }
 
-export function retentionCouponParams(kind: RetentionOfferKind, baseCents: number) {
-    if (kind === 'trial_half') return { percent_off: 50, duration: 'once', name: '50% off your first month' } as const
+export function retentionCouponParams(baseCents: number) {
     return { amount_off: baseOfferAmountOff(baseCents), currency: PLAN_CURRENCY, duration: 'once', name: 'Next month for $1' } as const
 }
 
@@ -92,25 +112,25 @@ export function paidLeftCents(monthlyCents: number, periodStart: Date, periodEnd
     return Math.round(monthlyCents * left)
 }
 
-// One offer per workspace, never stacked on another discount: a grandfathered price is a discount
-// too, and $48 off a $24 base would hand out a free month.
+// One offer per workspace. The $1 is never stacked on another discount: a grandfathered price is a
+// discount too, and $48 off a $24 base would hand out a free month. Days are no discount.
 export function retentionOfferFor(phase: CancelPhase, subscription: { metadata: Record<string, string> | null | undefined; discountCount: number; legacyBase: boolean }): RetentionOfferKind | null {
     if (subscription.metadata?.[RETENTION_CLAIMED_METADATA_KEY]) return null
+    if (phase === 'trial') return 'trial_days'
     if (subscription.discountCount > 0 || subscription.legacyBase) return null
-    return phase === 'paid' ? 'base_1usd' : 'trial_half'
+    return 'base_1usd'
 }
 
-export function retentionOfferOfCoupon(couponId: string | null | undefined): RetentionOfferKind | null {
+export function retentionOfferOfCoupon(couponId: string | null | undefined): RetentionCouponKind | null {
     if (couponId === BASE_OFFER_COUPON_ID || couponId?.startsWith(`${BASE_OFFER_COUPON_ID}_`)) return 'base_1usd'
     if (couponId === TRIAL_OFFER_COUPON_ID) return 'trial_half'
     return null
 }
 
-// What the next invoice comes to under the offer, before tax. The $1 covers the base plan only:
+// What the next invoice comes to under the $1 offer, before tax. It covers the base plan only:
 // add-ons keep their price.
-export function offerPriceCents(kind: RetentionOfferKind, monthlyCents: number, baseCents: number): number {
-    if (kind === 'base_1usd') return monthlyCents - baseOfferAmountOff(baseCents)
-    return Math.round(monthlyCents / 2)
+export function offerPriceCents(monthlyCents: number, baseCents: number): number {
+    return monthlyCents - baseOfferAmountOff(baseCents)
 }
 
 export function addOneMonth(date: Date): Date {

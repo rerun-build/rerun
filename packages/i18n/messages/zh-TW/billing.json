@@ -534,7 +534,8 @@
             "remindedTitle": "我們會在 {date} 提醒您",
             "remindedDescription": "在此之前一切不變，您的同事會繼續工作。",
             "cancelledTitle": "已確認取消",
-            "cancelledDescription": "您將不會再被收費。您的同事會工作到 {date}。"
+            "cancelledDescription": "您將不會再被收費。您的同事會工作到 {date}。",
+            "offerTrialDescription": "您的試用和同事都保持原樣。"
         },
         "offerTitle": {
             "too_expensive": "與其失去您，我們寧願降價",
@@ -577,18 +578,19 @@
             "billedOn": "於 {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "首月 5 折",
-                "terms": "之後自 {fullFrom} 起每月 {full}。我們會在 {endsOn} 前寄電子郵件給您，在此之前您仍可免費取消。",
-                "claim": "領取 5 折優惠",
-                "claimed": "您的第一張帳單為 {price}，於 {endsOn} 收取，之後每月 {full}。"
-            },
             "nextMonth": {
                 "headline": "下個月只要 $1",
                 "terms": "之後自 {fullFrom} 起每月 {full}。",
                 "termsWithAddons": "您的加購項目維持每月 {addons}。之後自 {fullFrom} 起每月 {full}。",
                 "claim": "下個月只要 $1",
                 "claimed": "您的下一張帳單為 {price}。自 {fullFrom} 起恢復為每月 {full}。"
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {多 # 天試用}}",
+                "terms": "您的試用現在於 {date} 結束，而不是 {endsOn}。在此之前不會扣款，您仍可一鍵取消。",
+                "claim": "{count, plural, other {再領取 # 天}}",
+                "claimedTitle": "{count, plural, other {已增加 # 天}}",
+                "claimed": "您的試用現在於 {date} 結束。我們會提前一天寄信給您。"
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "不用了，謝謝",
             "cancelTrial": "取消試用",
             "cancelSubscription": "取消訂閱"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "AI 可以用您自己的",
+            "unused": "再多幾天，好好試試",
+            "too_complex": "再多幾天，把它設定好",
+            "low_quality": "很抱歉讓您失望了",
+            "missing_features": "我們每週都會推出新功能",
+            "switched_service": "在您改用其他服務之前",
+            "other": "在您離開之前"
+        },
+        "ownAi": {
+            "title": "方案之外，沒有 AI 帳單",
+            "description": "接入您的 Claude 或 ChatGPT 訂閱，或一組 API 金鑰：您的同事用它運作，所以除了方案費用，AI 不會再讓您多花一分錢。",
+            "button": "接入我的 AI"
         }
     },
     "usage": {

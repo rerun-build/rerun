@@ -534,7 +534,8 @@
             "remindedTitle": "{date} tarihinde size hatırlatacağız",
             "remindedDescription": "O zamana kadar hiçbir şey değişmez. Coworker'larınız çalışmaya devam eder.",
             "cancelledTitle": "İptal onaylandı",
-            "cancelledDescription": "Bir daha faturalandırılmayacaksınız. Coworker'larınız {date} tarihine kadar çalışır."
+            "cancelledDescription": "Bir daha faturalandırılmayacaksınız. Coworker'larınız {date} tarihine kadar çalışır.",
+            "offerTrialDescription": "Denemeniz ve coworker'larınız olduğu gibi kalır."
         },
         "offerTitle": {
             "too_expensive": "Sizi kaybetmektense fiyatı düşürmeyi tercih ederiz",
@@ -577,18 +578,19 @@
             "billedOn": "{date} tarihinde"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "İlk ayınıza %50 indirim",
-                "terms": "Ardından {fullFrom} tarihinden itibaren {full}/ay. {endsOn} tarihinden önce size e-posta göndeririz, o zamana kadar ücretsiz iptal edebilirsiniz.",
-                "claim": "%50 indirimi al",
-                "claimed": "İlk faturanız {endsOn} tarihinde {price}, ardından {full}/ay."
-            },
             "nextMonth": {
                 "headline": "Gelecek ay $1",
                 "terms": "Ardından {fullFrom} tarihinden itibaren {full}/ay.",
                 "termsWithAddons": "Eklentileriniz {addons}/ay olarak kalır. Ardından {fullFrom} tarihinden itibaren {full}/ay.",
                 "claim": "Gelecek ayı $1'a al",
                 "claimed": "Sonraki faturanız {price}. Faturalandırma {fullFrom} tarihinde {full}/ay tutarına döner."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# gün daha deneme} other {# gün daha deneme}}",
+                "terms": "Denemeniz artık {endsOn} yerine {date} tarihinde bitiyor. O zamana kadar hiçbir ücret alınmaz ve yine tek tıkla iptal edebilirsiniz.",
+                "claim": "{count, plural, one {# gün daha al} other {# gün daha al}}",
+                "claimedTitle": "{count, plural, one {# gün eklendi} other {# gün eklendi}}",
+                "claimed": "Denemeniz artık {date} tarihinde bitiyor. Bir gün önce size e-posta göndeririz."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "Hayır, teşekkürler",
             "cancelTrial": "Denemeyi iptal et",
             "cancelSubscription": "Aboneliği iptal et"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Yapay zeka sizin kendinizin olabilir",
+            "unused": "Denemek için birkaç gün daha alın",
+            "too_complex": "Kurmak için birkaç gün daha alın",
+            "low_quality": "Sizi üzdüğümüz için özür dileriz",
+            "missing_features": "Her hafta yenilik yayınlıyoruz",
+            "switched_service": "Geçiş yapmadan önce",
+            "other": "Gitmeden önce"
+        },
+        "ownAi": {
+            "title": "Plana ek yapay zeka faturası yok",
+            "description": "Claude veya ChatGPT aboneliğinizi ya da bir API anahtarını bağlayın: coworker'larınız onunla çalışır, böylece yapay zeka için plana ek hiçbir ücret ödemezsiniz.",
+            "button": "Yapay zekamı bağla"
         }
     },
     "usage": {

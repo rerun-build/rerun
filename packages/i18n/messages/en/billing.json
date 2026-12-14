@@ -647,7 +647,8 @@
             "remindedTitle": "We'll remind you on {date}",
             "remindedDescription": "Nothing changes until then. Your coworkers keep working.",
             "cancelledTitle": "Cancellation confirmed",
-            "cancelledDescription": "You won't be billed again. Your coworkers work until {date}."
+            "cancelledDescription": "You won't be billed again. Your coworkers work until {date}.",
+            "offerTrialDescription": "Your trial and your coworkers stay exactly as they are."
         },
         "offerTitle": {
             "too_expensive": "We'd rather cut the price than lose you",
@@ -690,18 +691,19 @@
             "billedOn": "on {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "50% off your first month",
-                "terms": "Then {full}/mo from {fullFrom}. We email you before {endsOn}, and you can still cancel for free until then.",
-                "claim": "Claim 50% off",
-                "claimed": "Your first invoice is {price} on {endsOn}, then {full}/mo."
-            },
             "nextMonth": {
                 "headline": "Next month for $1",
                 "terms": "Then {full}/mo from {fullFrom}.",
                 "termsWithAddons": "Your add-ons stay at {addons}/mo. Then {full}/mo from {fullFrom}.",
                 "claim": "Get next month for $1",
                 "claimed": "Your next invoice is {price}. Billing goes back to {full}/mo on {fullFrom}."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# more day of trial} other {# more days of trial}}",
+                "terms": "Your trial now ends on {date} instead of {endsOn}. Nothing is charged before then, and you can still cancel in one click.",
+                "claim": "{count, plural, one {Take # more day} other {Take # more days}}",
+                "claimedTitle": "{count, plural, one {# day added} other {# days added}}",
+                "claimed": "Your trial now ends on {date}. We email you the day before."
             }
         },
         "sunk": {
@@ -741,6 +743,20 @@
             "noThanks": "No thanks",
             "cancelTrial": "Cancel trial",
             "cancelSubscription": "Cancel subscription"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Your AI can be your own",
+            "unused": "Take a few more days to try it",
+            "too_complex": "Take a few more days to set it up",
+            "low_quality": "Sorry it let you down",
+            "missing_features": "We ship every week",
+            "switched_service": "Before you switch",
+            "other": "Before you go"
+        },
+        "ownAi": {
+            "title": "No AI bill on top of the plan",
+            "description": "Plug in your Claude or ChatGPT subscription, or an API key: your coworkers run on it, so the AI costs you nothing on top of the plan.",
+            "button": "Plug in my AI"
         }
     },
     "usage": {

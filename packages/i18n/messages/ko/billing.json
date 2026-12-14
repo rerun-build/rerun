@@ -534,7 +534,8 @@
             "remindedTitle": "{date}에 알려드릴게요",
             "remindedDescription": "그때까지 바뀌는 건 없어요. 동료는 계속 일해요.",
             "cancelledTitle": "취소가 완료됐어요",
-            "cancelledDescription": "더 이상 청구되지 않아요. 동료는 {date}까지 일해요."
+            "cancelledDescription": "더 이상 청구되지 않아요. 동료는 {date}까지 일해요.",
+            "offerTrialDescription": "체험과 동료들은 지금 그대로 유지돼요."
         },
         "offerTitle": {
             "too_expensive": "떠나시는 것보다 가격을 낮춰 드릴게요",
@@ -577,18 +578,19 @@
             "billedOn": "{date} 결제"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "첫 달 50% 할인",
-                "terms": "{fullFrom}부터는 {full}/월이에요. {endsOn} 전에 이메일로 알려드리고, 그때까지는 무료로 취소할 수 있어요.",
-                "claim": "50% 할인 받기",
-                "claimed": "첫 청구서는 {endsOn}에 {price}, 이후 {full}/월이에요."
-            },
             "nextMonth": {
                 "headline": "다음 달은 $1",
                 "terms": "{fullFrom}부터는 {full}/월이에요.",
                 "termsWithAddons": "추가 기능은 {addons}/월 그대로예요. {fullFrom}부터는 {full}/월이에요.",
                 "claim": "다음 달 $1에 이용하기",
                 "claimed": "다음 청구 금액: {price}. {fullFrom}부터 다시 {full}/월로 청구돼요."
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {체험 #일 추가}}",
+                "terms": "체험이 이제 {endsOn} 대신 {date}에 끝나요. 그 전에는 아무것도 결제되지 않으며, 언제든 한 번의 클릭으로 취소할 수 있어요.",
+                "claim": "{count, plural, other {#일 더 받기}}",
+                "claimedTitle": "{count, plural, other {#일 추가됨}}",
+                "claimed": "체험이 이제 {date}에 끝나요. 하루 전에 이메일을 보내 드려요."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "괜찮아요",
             "cancelTrial": "체험 취소",
             "cancelSubscription": "구독 취소"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "AI를 직접 쓸 수 있어요",
+            "unused": "며칠 더 체험해 보세요",
+            "too_complex": "설정할 시간을 며칠 더 가져 보세요",
+            "low_quality": "기대에 못 미쳐 죄송해요",
+            "missing_features": "매주 새 기능을 출시해요",
+            "switched_service": "다른 서비스로 옮기기 전에",
+            "other": "떠나시기 전에"
+        },
+        "ownAi": {
+            "title": "요금제 외에 AI 비용은 없어요",
+            "description": "Claude나 ChatGPT 구독 또는 API 키를 연결하세요. 동료들이 그것으로 일하니 AI 비용이 요금제 외에 따로 들지 않아요.",
+            "button": "내 AI 연결하기"
         }
     },
     "usage": {

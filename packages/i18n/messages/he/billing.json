@@ -534,7 +534,8 @@
             "remindedTitle": "נזכיר לך ב-{date}",
             "remindedDescription": "שום דבר לא משתנה עד אז. העמיתים שלך ממשיכים לעבוד.",
             "cancelledTitle": "הביטול אושר",
-            "cancelledDescription": "לא תחויב שוב. העמיתים שלך עובדים עד {date}."
+            "cancelledDescription": "לא תחויב שוב. העמיתים שלך עובדים עד {date}.",
+            "offerTrialDescription": "הניסיון והעמיתים שלך נשארים בדיוק כפי שהם."
         },
         "offerTitle": {
             "too_expensive": "מעדיפים להוריד את המחיר מאשר לאבד אותך",
@@ -577,18 +578,19 @@
             "billedOn": "ב-{date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "50% הנחה על החודש הראשון",
-                "terms": "ואז {full}/חודש מ-{fullFrom}. נשלח לך אימייל לפני {endsOn}, ועד אז עדיין אפשר לבטל בחינם.",
-                "claim": "לקבל 50% הנחה",
-                "claimed": "החשבונית הראשונה שלך היא {price} ב-{endsOn}, ואז {full}/חודש."
-            },
             "nextMonth": {
                 "headline": "החודש הבא ב-$1",
                 "terms": "ואז {full}/חודש מ-{fullFrom}.",
                 "termsWithAddons": "התוספות שלך נשארות ב-{addons}/חודש. ואז {full}/חודש מ-{fullFrom}.",
                 "claim": "לקבל את החודש הבא ב-$1",
                 "claimed": "החשבונית הבאה שלך היא {price}. החיוב חוזר ל-{full}/חודש ב-{fullFrom}."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {יום ניסיון נוסף} two {יומיים נוספים של ניסיון} other {# ימי ניסיון נוספים}}",
+                "terms": "הניסיון שלך מסתיים עכשיו ב-{date} במקום ב-{endsOn}. שום דבר לא מחויב עד אז, ועדיין אפשר לבטל בלחיצה אחת.",
+                "claim": "{count, plural, one {קח יום נוסף} two {קח יומיים נוספים} other {קח # ימים נוספים}}",
+                "claimedTitle": "{count, plural, one {נוסף יום} two {נוספו יומיים} other {נוספו # ימים}}",
+                "claimed": "הניסיון שלך מסתיים עכשיו ב-{date}. נשלח לך מייל יום לפני."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "לא תודה",
             "cancelTrial": "לבטל את תקופת הניסיון",
             "cancelSubscription": "לבטל את המינוי"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "ה-AI יכול להיות שלך",
+            "unused": "קח עוד כמה ימים כדי לנסות",
+            "too_complex": "קח עוד כמה ימים כדי להגדיר",
+            "low_quality": "מצטערים שזה אכזב אותך",
+            "missing_features": "אנחנו משחררים עדכונים כל שבוע",
+            "switched_service": "לפני שאתה עובר",
+            "other": "לפני שאתה הולך"
+        },
+        "ownAi": {
+            "title": "בלי חשבון AI נוסף על התוכנית",
+            "description": "חבר את המנוי שלך ל-Claude או ל-ChatGPT, או מפתח API: העמיתים שלך עובדים איתו, כך שה-AI לא עולה לך כלום מעבר לתוכנית.",
+            "button": "חבר את ה-AI שלי"
         }
     },
     "usage": {

@@ -534,7 +534,8 @@
             "remindedTitle": "Chúng tôi sẽ nhắc bạn vào {date}",
             "remindedDescription": "Không có gì thay đổi cho đến lúc đó. Các coworker của bạn vẫn tiếp tục làm việc.",
             "cancelledTitle": "Đã xác nhận hủy gói",
-            "cancelledDescription": "Bạn sẽ không bị tính phí nữa. Các coworker của bạn làm việc đến {date}."
+            "cancelledDescription": "Bạn sẽ không bị tính phí nữa. Các coworker của bạn làm việc đến {date}.",
+            "offerTrialDescription": "Bản dùng thử và các coworker của bạn vẫn giữ nguyên như hiện tại."
         },
         "offerTitle": {
             "too_expensive": "Chúng tôi thà giảm giá còn hơn mất bạn",
@@ -577,18 +578,19 @@
             "billedOn": "vào {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "Giảm 50% tháng đầu tiên",
-                "terms": "Sau đó {full}/tháng từ {fullFrom}. Chúng tôi sẽ gửi email cho bạn trước {endsOn}, và bạn vẫn có thể hủy miễn phí đến lúc đó.",
-                "claim": "Nhận giảm 50%",
-                "claimed": "Hóa đơn đầu tiên của bạn là {price} vào {endsOn}, sau đó {full}/tháng."
-            },
             "nextMonth": {
                 "headline": "Tháng sau chỉ $1",
                 "terms": "Sau đó {full}/tháng từ {fullFrom}.",
                 "termsWithAddons": "Các tiện ích bổ sung của bạn giữ nguyên {addons}/tháng. Sau đó {full}/tháng từ {fullFrom}.",
                 "claim": "Nhận tháng sau với giá $1",
                 "claimed": "Hóa đơn tiếp theo của bạn là {price}. Thanh toán sẽ quay lại {full}/tháng vào {fullFrom}."
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {Thêm # ngày dùng thử}}",
+                "terms": "Bản dùng thử của bạn giờ kết thúc vào {date} thay vì {endsOn}. Sẽ không bị trừ tiền trước đó, và bạn vẫn có thể hủy chỉ với một cú nhấp.",
+                "claim": "{count, plural, other {Nhận thêm # ngày}}",
+                "claimedTitle": "{count, plural, other {Đã thêm # ngày}}",
+                "claimed": "Bản dùng thử của bạn giờ kết thúc vào {date}. Chúng tôi sẽ gửi email cho bạn trước đó một ngày."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "Không, cảm ơn",
             "cancelTrial": "Hủy dùng thử",
             "cancelSubscription": "Hủy gói đăng ký"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "AI có thể là của riêng bạn",
+            "unused": "Nhận thêm vài ngày để thử",
+            "too_complex": "Nhận thêm vài ngày để thiết lập",
+            "low_quality": "Rất tiếc đã làm bạn thất vọng",
+            "missing_features": "Tuần nào chúng tôi cũng ra tính năng mới",
+            "switched_service": "Trước khi bạn chuyển đi",
+            "other": "Trước khi bạn đi"
+        },
+        "ownAi": {
+            "title": "Không có hóa đơn AI ngoài gói",
+            "description": "Kết nối gói đăng ký Claude hoặc ChatGPT của bạn, hoặc một khóa API: các coworker của bạn chạy trên đó, nên AI không tốn thêm của bạn khoản nào ngoài gói.",
+            "button": "Kết nối AI của tôi"
         }
     },
     "usage": {

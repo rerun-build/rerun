@@ -534,7 +534,8 @@
             "remindedTitle": "{date}にお知らせします",
             "remindedDescription": "それまでは何も変わりません。コワーカーは働き続けます。",
             "cancelledTitle": "解約が完了しました",
-            "cancelledDescription": "今後請求されることはありません。コワーカーは{date}まで働きます。"
+            "cancelledDescription": "今後請求されることはありません。コワーカーは{date}まで働きます。",
+            "offerTrialDescription": "トライアルとコワーカーは今のまま変わりません。"
         },
         "offerTitle": {
             "too_expensive": "解約されるより、値下げさせてください",
@@ -577,18 +578,19 @@
             "billedOn": "{date}に請求"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "初月50%オフ",
-                "terms": "その後は{fullFrom}から月額{full}です。{endsOn}より前にメールでお知らせし、それまでは無料で解約できます。",
-                "claim": "50%オフを受け取る",
-                "claimed": "初回の請求は{endsOn}に{price}で、その後は月額{full}です。"
-            },
             "nextMonth": {
                 "headline": "来月は$1",
                 "terms": "その後は{fullFrom}から月額{full}です。",
                 "termsWithAddons": "アドオンは月額{addons}のままです。その後は{fullFrom}から月額{full}です。",
                 "claim": "来月を$1で利用する",
                 "claimed": "次回の請求は{price}です。{fullFrom}から月額{full}に戻ります。"
+            },
+            "trialDays": {
+                "headline": "{count, plural, other {トライアルをあと#日}}",
+                "terms": "トライアルの終了日が{endsOn}から{date}に変わりました。それまで請求は発生せず、ワンクリックでいつでも解約できます。",
+                "claim": "{count, plural, other {あと#日延長する}}",
+                "claimedTitle": "{count, plural, other {#日を追加しました}}",
+                "claimed": "トライアルは{date}に終了します。前日にメールでお知らせします。"
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "結構です",
             "cancelTrial": "トライアルを解約",
             "cancelSubscription": "サブスクリプションを解約"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "AIをご自分のものにできます",
+            "unused": "試すために、あと数日どうぞ",
+            "too_complex": "セットアップのために、あと数日どうぞ",
+            "low_quality": "ご期待に沿えず申し訳ありません",
+            "missing_features": "毎週新しい機能をリリースしています",
+            "switched_service": "乗り換える前に",
+            "other": "解約する前に"
+        },
+        "ownAi": {
+            "title": "プランに加えたAI料金はかかりません",
+            "description": "ClaudeまたはChatGPTのサブスクリプション、あるいはAPIキーを接続してください。コワーカーはそれで動くので、プラン料金のほかにAIの費用はかかりません。",
+            "button": "自分のAIを接続する"
         }
     },
     "usage": {

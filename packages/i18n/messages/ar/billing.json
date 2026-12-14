@@ -534,7 +534,8 @@
             "remindedTitle": "سنذكّرك في {date}",
             "remindedDescription": "لن يتغير شيء حتى ذلك الحين. يواصل زملاؤك العمل.",
             "cancelledTitle": "تم تأكيد الإلغاء",
-            "cancelledDescription": "لن تُفوتر مجددًا. يعمل زملاؤك حتى {date}."
+            "cancelledDescription": "لن تُفوتر مجددًا. يعمل زملاؤك حتى {date}.",
+            "offerTrialDescription": "تبقى تجربتك وزملاؤك تمامًا كما هم."
         },
         "offerTitle": {
             "too_expensive": "نفضّل خفض السعر على أن نخسرك",
@@ -577,18 +578,19 @@
             "billedOn": "في {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "خصم 50% على شهرك الأول",
-                "terms": "ثم {full}/شهريًا بدءًا من {fullFrom}. سنراسلك قبل {endsOn}، ولا يزال بإمكانك الإلغاء مجانًا حتى ذلك الحين.",
-                "claim": "احصل على خصم 50%",
-                "claimed": "فاتورتك الأولى {price} في {endsOn}، ثم {full}/شهريًا."
-            },
             "nextMonth": {
                 "headline": "الشهر القادم مقابل $1",
                 "terms": "ثم {full}/شهريًا بدءًا من {fullFrom}.",
                 "termsWithAddons": "تبقى إضافاتك بسعر {addons}/شهريًا. ثم {full}/شهريًا بدءًا من {fullFrom}.",
                 "claim": "احصل على الشهر القادم مقابل $1",
                 "claimed": "فاتورتك القادمة {price}. تعود الفوترة إلى {full}/شهريًا في {fullFrom}."
+            },
+            "trialDays": {
+                "headline": "{count, plural, zero {# يوم إضافي من التجربة} one {يوم إضافي من التجربة} two {يومان إضافيان من التجربة} few {# أيام إضافية من التجربة} many {# يومًا إضافيًا من التجربة} other {# يوم إضافي من التجربة}}",
+                "terms": "تنتهي تجربتك الآن في {date} بدلًا من {endsOn}. لا يُخصم أي مبلغ قبل ذلك، ويمكنك الإلغاء بنقرة واحدة.",
+                "claim": "{count, plural, zero {خذ # يوم إضافي} one {خذ يومًا إضافيًا} two {خذ يومين إضافيين} few {خذ # أيام إضافية} many {خذ # يومًا إضافيًا} other {خذ # يوم إضافي}}",
+                "claimedTitle": "{count, plural, zero {لم تُضف أيام} one {أُضيف يوم} two {أُضيف يومان} few {أُضيفت # أيام} many {أُضيف # يومًا} other {أُضيف # يوم}}",
+                "claimed": "تنتهي تجربتك الآن في {date}. نراسلك قبلها بيوم."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "لا، شكرًا",
             "cancelTrial": "إلغاء التجربة",
             "cancelSubscription": "إلغاء الاشتراك"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "يمكن أن يكون ذكاؤك الاصطناعي ملكك",
+            "unused": "خذ بضعة أيام إضافية لتجربته",
+            "too_complex": "خذ بضعة أيام إضافية لإعداده",
+            "low_quality": "نأسف لأنه خيّب ظنك",
+            "missing_features": "نطلق تحديثات كل أسبوع",
+            "switched_service": "قبل أن تنتقل",
+            "other": "قبل أن تغادر"
+        },
+        "ownAi": {
+            "title": "لا فاتورة ذكاء اصطناعي فوق الخطة",
+            "description": "اربط اشتراكك في Claude أو ChatGPT، أو مفتاح API: يعمل زملاؤك به، فلا يكلفك الذكاء الاصطناعي شيئًا فوق الخطة.",
+            "button": "اربط ذكائي الاصطناعي"
         }
     },
     "usage": {

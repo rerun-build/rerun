@@ -1,5 +1,6 @@
 import { planPriceCents } from '@/ee/lib/billing/plans'
-import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY, RETENTION_CLAIMED_METADATA_KEY, addOneMonth, cancelFlowPhase, offerPriceCents, paidLeftCents, reminderDate, retentionCouponId, retentionCouponParams, retentionOfferFor, type CancelComeback, type CancelPhase, type CancelReason, type CancelReasonCheck, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
+import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY, RETENTION_CLAIMED_METADATA_KEY, TRIAL_DAYS_OFFER, addOneMonth, cancelFlowPhase, offerPriceCents, paidLeftCents, reminderDate, retentionCouponId, retentionCouponParams, retentionOfferFor, type CancelComeback, type CancelPhase, type CancelReason, type CancelReasonCheck, type RetentionOfferKind } from '@/ee/lib/billing/cancel-flow'
+import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { ARCHIVE_RETENTION_DAYS } from '@/lib/archive/retention'
 import { BOX_DELETION_GRACE_MS } from '@/ee/lib/billing/grace'
 import { stripeTimestampIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
@@ -12,15 +13,18 @@ import type Stripe from 'stripe'
 import { releasePendingSwitch } from './plan-change'
 import { requireEditablePlanSubscription, subscriptionHasPaymentMethod } from './subscription'
 
-export type CancelFlowOffer = {
-    kind: RetentionOfferKind
-    priceCents: number
-    fullPriceCents: number
-    // The base plan alone at the price this workspace pays, which the $1 offer is worded against.
-    basePriceCents: number
-    billedOn: string
-    fullPriceFrom: string
-}
+export type CancelFlowOffer =
+    | {
+          kind: 'base_1usd'
+          priceCents: number
+          fullPriceCents: number
+          // The base plan alone at the price this workspace pays, which the $1 offer is worded against.
+          basePriceCents: number
+          billedOn: string
+          fullPriceFrom: string
+      }
+    // `endsAt` is the end of the trial once the days are added.
+    | { kind: 'trial_days'; days: number; endsAt: string }
 
 // Everything the cancel dialog quotes, read off the live subscription so the figures it shows are
 // the ones Stripe will bill. Dates are ISO, formatted by the dialog in the reader's time zone.
@@ -39,6 +43,7 @@ export type CancelFlowState = {
 }
 
 const DAY_MS = 24 * 60 * 60_000
+const DAY_SECONDS = 24 * 60 * 60
 
 type CancellableSubscription = { workspaceId: number; subscription: Stripe.Subscription; phase: CancelPhase; endsAt: Date }
 
@@ -68,6 +73,25 @@ function retentionOfferOf({ subscription, phase }: CancellableSubscription): Ret
     })
 }
 
+// The days a cancelling trial can still be given, under the ceiling every extension shares.
+function trialDaysLeftToGive(subscription: Stripe.Subscription): number {
+    if (!subscription.trial_start || !subscription.trial_end) return 0
+    return grantableTrialDays({ startedAt: new Date(subscription.trial_start * 1000), endsAt: new Date(subscription.trial_end * 1000) }, TRIAL_DAYS_OFFER)
+}
+
+function offerOf(cancellable: CancellableSubscription): CancelFlowOffer | null {
+    const { subscription, endsAt } = cancellable
+    const kind = retentionOfferOf(cancellable)
+    if (kind === 'trial_days') {
+        const days = trialDaysLeftToGive(subscription)
+        return days > 0 ? { kind, days, endsAt: new Date(endsAt.getTime() + days * DAY_MS).toISOString() } : null
+    }
+    if (kind !== 'base_1usd') return null
+    const monthlyCents = planPeriodCents(subscription)
+    const baseCents = baseItemCents(subscription.items.data)
+    return { kind, priceCents: offerPriceCents(monthlyCents, baseCents), fullPriceCents: monthlyCents, basePriceCents: baseCents, billedOn: endsAt.toISOString(), fullPriceFrom: addOneMonth(endsAt).toISOString() }
+}
+
 function periodStartOf(subscription: Stripe.Subscription): Date | null {
     const start = subscription.items.data.find(item => isBasePriceId(item.price?.id))?.current_period_start
     return start ? new Date(start * 1000) : null
@@ -81,8 +105,6 @@ export async function getCancelFlowState(): Promise<CancelFlowState> {
     const now = new Date()
     const monthlyCents = planPeriodCents(subscription)
     const periodStart = periodStartOf(subscription)
-    const kind = retentionOfferOf(cancellable)
-    const baseCents = baseItemCents(subscription.items.data)
 
     return {
         now: now.toISOString(),
@@ -91,16 +113,7 @@ export async function getCancelFlowState(): Promise<CancelFlowState> {
         keptUntil: new Date(endsAt.getTime() + (phase === 'trial' ? BOX_DELETION_GRACE_MS : 0) + ARCHIVE_RETENTION_DAYS * DAY_MS).toISOString(),
         reminderAt: reminderDate(phase, endsAt, now)?.toISOString() ?? null,
         paidLeftCents: phase === 'paid' && periodStart ? paidLeftCents(monthlyCents, periodStart, endsAt, now) : 0,
-        offer: kind
-            ? {
-                  kind,
-                  priceCents: offerPriceCents(kind, monthlyCents, baseCents),
-                  fullPriceCents: monthlyCents,
-                  basePriceCents: baseCents,
-                  billedOn: endsAt.toISOString(),
-                  fullPriceFrom: addOneMonth(endsAt).toISOString(),
-              }
-            : null,
+        offer: offerOf(cancellable),
     }
 }
 
@@ -130,32 +143,41 @@ export async function resumeSubscription(): Promise<void> {
 
 // Created on first use and found again by its fixed id afterwards. The $1 coupon is limited to the
 // base plan's product, so the add-ons keep their price.
-async function ensureRetentionCoupon(kind: RetentionOfferKind, subscription: Stripe.Subscription): Promise<string> {
+async function ensureRetentionCoupon(subscription: Stripe.Subscription): Promise<string> {
     const baseCents = baseItemCents(subscription.items.data)
-    const id = retentionCouponId(kind, baseCents)
+    const id = retentionCouponId(baseCents)
     try {
         return (await stripe.coupons.retrieve(id)).id
     } catch (err) {
         if ((err as { code?: string }).code !== 'resource_missing') throw err
     }
 
-    if (kind === 'trial_half') return (await stripe.coupons.create({ id, ...retentionCouponParams(kind, baseCents) })).id
-
     const product = subscription.items.data.find(item => isBasePriceId(item.price?.id))?.price.product
     if (!product) throw new AppError('noPlanSubscription')
     const productId = typeof product === 'string' ? product : product.id
-    return (await stripe.coupons.create({ id, ...retentionCouponParams(kind, baseCents), applies_to: { products: [productId] } })).id
+    return (await stripe.coupons.create({ id, ...retentionCouponParams(baseCents), applies_to: { products: [productId] } })).id
 }
 
 // The offer is checked again here rather than trusted from the dialog: it is once per workspace, and
-// the claim stamp on the subscription is what makes it so.
+// the claim stamp on the subscription is what makes it so. The days move the end of the trial and
+// stamp the claim in the same update, so neither can happen without the other.
 export async function claimRetentionOffer(): Promise<RetentionOfferKind> {
     const cancellable = await requireCancellableSubscription()
     const { subscription } = cancellable
-    const kind = retentionOfferOf(cancellable)
-    if (!kind) throw new AppError('offerUnavailable')
+    const offer = offerOf(cancellable)
+    if (!offer) throw new AppError('offerUnavailable')
 
-    const coupon = await ensureRetentionCoupon(kind, subscription)
+    if (offer.kind === 'trial_days') {
+        if (!subscription.trial_end) throw new AppError('offerUnavailable')
+        await stripe.subscriptions.update(
+            subscription.id,
+            { trial_end: subscription.trial_end + offer.days * DAY_SECONDS, proration_behavior: 'none', metadata: { [RETENTION_CLAIMED_METADATA_KEY]: new Date().toISOString() } },
+            { idempotencyKey: `retention-offer:${subscription.id}` },
+        )
+        return offer.kind
+    }
+
+    const coupon = await ensureRetentionCoupon(subscription)
     await stripe.subscriptions.update(
         subscription.id,
         {
@@ -164,7 +186,7 @@ export async function claimRetentionOffer(): Promise<RetentionOfferKind> {
         },
         { idempotencyKey: `retention-offer:${subscription.id}` },
     )
-    return kind
+    return offer.kind
 }
 
 // The paying customer's "remind me before I'm charged". A trial needs nothing stored: the email the

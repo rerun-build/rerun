@@ -534,7 +534,8 @@
             "remindedTitle": "Wir erinnern dich am {date}",
             "remindedDescription": "Bis dahin ändert sich nichts. Deine Coworker arbeiten weiter.",
             "cancelledTitle": "Kündigung bestätigt",
-            "cancelledDescription": "Dir wird nichts mehr berechnet. Deine Coworker arbeiten bis {date}."
+            "cancelledDescription": "Dir wird nichts mehr berechnet. Deine Coworker arbeiten bis {date}.",
+            "offerTrialDescription": "Deine Testphase und deine Coworker bleiben genau so, wie sie sind."
         },
         "offerTitle": {
             "too_expensive": "Lieber senken wir den Preis, als dich zu verlieren",
@@ -577,18 +578,19 @@
             "billedOn": "am {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "50 % Rabatt auf deinen ersten Monat",
-                "terms": "Danach {full}/Monat ab {fullFrom}. Wir schreiben dir vor dem {endsOn}, und bis dahin kannst du noch kostenlos kündigen.",
-                "claim": "50 % Rabatt sichern",
-                "claimed": "Deine erste Rechnung beträgt {price} am {endsOn}, danach {full}/Monat."
-            },
             "nextMonth": {
                 "headline": "Nächster Monat für 1 $",
                 "terms": "Danach {full}/Monat ab {fullFrom}.",
                 "termsWithAddons": "Deine Add-ons bleiben bei {addons}/Monat. Danach {full}/Monat ab {fullFrom}.",
                 "claim": "Nächsten Monat für 1 $ holen",
                 "claimed": "Deine nächste Rechnung beträgt {price}. Ab {fullFrom} gilt wieder {full}/Monat."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# Tag mehr Testphase} other {# Tage mehr Testphase}}",
+                "terms": "Deine Testphase endet jetzt am {date} statt am {endsOn}. Bis dahin wird nichts berechnet, und du kannst weiterhin mit einem Klick kündigen.",
+                "claim": "{count, plural, one {# Tag mehr nehmen} other {# Tage mehr nehmen}}",
+                "claimedTitle": "{count, plural, one {# Tag hinzugefügt} other {# Tage hinzugefügt}}",
+                "claimed": "Deine Testphase endet jetzt am {date}. Wir schreiben dir am Tag vorher."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "Nein danke",
             "cancelTrial": "Testphase kündigen",
             "cancelSubscription": "Abo kündigen"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Deine KI kann deine eigene sein",
+            "unused": "Nimm dir ein paar Tage mehr zum Ausprobieren",
+            "too_complex": "Nimm dir ein paar Tage mehr für die Einrichtung",
+            "low_quality": "Tut uns leid, dass es dich enttäuscht hat",
+            "missing_features": "Wir liefern jede Woche Neues",
+            "switched_service": "Bevor du wechselst",
+            "other": "Bevor du gehst"
+        },
+        "ownAi": {
+            "title": "Keine KI-Rechnung zusätzlich zum Tarif",
+            "description": "Verbinde dein Claude- oder ChatGPT-Abo oder einen API-Schlüssel: Deine Coworker laufen damit, die KI kostet dich also nichts zusätzlich zum Tarif.",
+            "button": "Meine KI verbinden"
         }
     },
     "usage": {

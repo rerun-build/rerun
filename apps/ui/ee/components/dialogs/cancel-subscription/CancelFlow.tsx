@@ -10,10 +10,12 @@ import { Form, FormControl, FormField, FormItem, FormMessage } from '@/component
 import { Skeleton } from '@/components/ui/skeleton'
 import { Textarea } from '@/components/ui/textarea'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
-import { CANCEL_COMEBACKS, cancelReasonTextSchema, type CancelComeback, type CancelReason } from '@/ee/lib/billing/cancel-flow'
+import { CANCEL_COMEBACKS, cancelReasonTextSchema, trialAnswerFor, type CancelComeback, type CancelReason, type TrialAnswer } from '@/ee/lib/billing/cancel-flow'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { fireRerunConfetti } from '@/lib/confetti'
-import { ActivityIcon, BellIcon, CalendarIcon, CircleCheckIcon, CoinsIcon, HeartIcon, LockIcon, ShieldCheckIcon } from '@/lib/icons'
+import { ActivityIcon, BellIcon, CalendarClockIcon, CalendarIcon, CircleCheckIcon, CoinsIcon, HeartIcon, LockIcon, ShieldCheckIcon } from '@/lib/icons'
+import { useBillingStore } from '@/stores/billing.store'
+import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { cn } from '@/lib/utils'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { track } from '@rerun/analytics/client'
@@ -107,12 +109,16 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     const reminderOn = state.reminderAt ? shortDate(state.reminderAt, locale) : null
     const offer = state.offer
     const offerCopy = offer ? offerCopyOf(t, offer, endsOn, locale) : null
+    // A paying customer is offered the same thing whatever the reason; a trial is answered by it.
+    const answerFor = (given: CancelReason): TrialAnswer | 'offer' | null => (trial ? trialAnswerFor(given, offer?.kind === 'trial_days') : offer ? 'offer' : null)
+    const answer = reason ? answerFor(reason) : null
+    const shownOffer = answer === 'own_ai' ? 'own_ai' : answer ? offer?.kind : undefined
 
     useEffect(() => onStepChange(step), [step, onStepChange])
 
     useEffect(() => {
-        if (step === 'offer' && offer && reason) track('retention_offer_shown', { phase: state.phase, reason, offer: offer.kind })
-    }, [step, offer, reason, state.phase])
+        if (step === 'offer' && shownOffer && reason) track('retention_offer_shown', { phase: state.phase, reason, offer: shownOffer })
+    }, [step, shownOffer, reason, state.phase])
 
     const goTo = (target: CancelStep) => stepper.goTo(CANCEL_STEPS.indexOf(target))
 
@@ -135,13 +141,21 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     const claim = () =>
         run(async () => {
             const ok = await onClaim()
-            if (ok && offer && reason) track('retention_offer_accepted', { phase: state.phase, reason, offer: offer.kind })
+            if (ok && shownOffer && reason) track('retention_offer_accepted', { phase: state.phase, reason, offer: shownOffer })
             return ok
         }, 'claimed')
 
     const declineOffer = () => {
-        if (offer && reason) track('retention_offer_declined', { phase: state.phase, reason, offer: offer.kind })
+        if (shownOffer && reason) track('retention_offer_declined', { phase: state.phase, reason, offer: shownOffer })
         goTo('farewell')
+    }
+
+    // The AI providers are a panel of the workspace, not of billing: the billing dialog gives way.
+    const openOwnAi = () => {
+        if (reason) track('retention_offer_accepted', { phase: state.phase, reason, offer: 'own_ai' })
+        onClose()
+        useBillingStore.getState().setOpen(false)
+        useWorkspaceSettingsStore.getState().openAiProviders()
     }
 
     const cancel = () => {
@@ -169,14 +183,17 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                 form.setError('comment', { message: t('cancel.reason.notAReason') })
                 return
             }
-            setAccepted({ text, reason: check?.genuine ? check.reason : 'other' })
+            const filed = check?.genuine ? check.reason : 'other'
+            setAccepted({ text, reason: filed })
+            goTo(answerFor(filed) ? 'offer' : 'farewell')
+            return
         }
-        goTo(offer ? 'offer' : 'farewell')
+        goTo(answer ? 'offer' : 'farewell')
     })
 
     const goBack = () => {
         if (step === firstStep) return onClose()
-        if (step === 'farewell' && !offer) return goTo('reason')
+        if (step === 'farewell' && !answer) return goTo('reason')
         stepper.back()
     }
 
@@ -190,7 +207,11 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                 : { icon: LockIcon, title: t('cancel.header.sunkPaidTitle'), description: t('cancel.header.sunkPaidDescription', { date: endsOn }) }
         }
         if (step === 'reason') return { icon: HeartIcon, title: t('cancel.header.reasonTitle'), description: t('cancel.header.reasonDescription') }
-        if (step === 'offer') return { icon: HeartIcon, title: t(`cancel.offerTitle.${reason ?? 'other'}`), description: t('cancel.header.offerDescription') }
+        if (step === 'offer') {
+            return trial
+                ? { icon: HeartIcon, title: t(`cancel.trialOfferTitle.${reason ?? 'other'}`), description: t('cancel.header.offerTrialDescription') }
+                : { icon: HeartIcon, title: t(`cancel.offerTitle.${reason ?? 'other'}`), description: t('cancel.header.offerDescription') }
+        }
         if (step === 'farewell') {
             return { icon: LockIcon, title: t('cancel.header.farewellTitle', { date: endsOn }), description: t('cancel.header.farewellDescription') }
         }
@@ -333,9 +354,21 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                             </form>
                         </Form>
                     )}
-                    {step === 'offer' && offer && offerCopy && (
+                    {step === 'offer' && answer === 'own_ai' && (
                         <div className="flex flex-col gap-5">
-                            <OfferCard headline={offerCopy.headline} priceLabel={offerCopy.priceLabel} fullPriceLabel={offerCopy.fullPriceLabel} billedOnLabel={shortDate(offer.billedOn, locale)} terms={offerCopy.terms} />
+                            <CancelNote icon={CoinsIcon} title={t('cancel.ownAi.title')} description={t('cancel.ownAi.description')} />
+                            <Button size="lg" highlight className="w-full" onClick={openOwnAi}>
+                                {t('cancel.ownAi.button')}
+                            </Button>
+                        </div>
+                    )}
+                    {step === 'offer' && answer !== 'own_ai' && offer && offerCopy && (
+                        <div className="flex flex-col gap-5">
+                            {offer.kind === 'base_1usd' ? (
+                                <OfferCard headline={offerCopy.headline} priceLabel={offerCopy.priceLabel ?? ''} fullPriceLabel={offerCopy.fullPriceLabel ?? ''} billedOnLabel={shortDate(offer.billedOn, locale)} terms={offerCopy.terms} />
+                            ) : (
+                                <CancelNote icon={CalendarClockIcon} title={offerCopy.headline} description={offerCopy.terms} />
+                            )}
                             <Button size="lg" highlight className="w-full" disabled={busy} onClick={claim}>
                                 {offerCopy.claimLabel}
                             </Button>
@@ -358,7 +391,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                             </Button>
                         </div>
                     )}
-                    {step === 'done' && <DoneBody trial={trial} outcome={outcome} endsOn={endsOn} keptUntil={keptUntil} reminderOn={reminderOn} claimedDescription={offerCopy?.claimedDescription ?? null} claimedTitle={offerCopy?.headline ?? null} />}
+                    {step === 'done' && <DoneBody trial={trial} outcome={outcome} endsOn={endsOn} keptUntil={keptUntil} reminderOn={reminderOn} claimedDescription={offerCopy?.claimedDescription ?? null} claimedTitle={offerCopy?.claimedTitle ?? null} />}
                 </StepTransition>
             </div>
 
@@ -371,23 +404,23 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
     )
 }
 
-type OfferCopy = { headline: string; priceLabel: string; fullPriceLabel: string; terms: string; claimLabel: string; claimedDescription: string }
+type OfferCopy = { headline: string; priceLabel?: string; fullPriceLabel?: string; terms: string; claimLabel: string; claimedTitle: string; claimedDescription: string }
 
 function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, endsOn: string, locale: string): OfferCopy {
+    if (offer.kind === 'trial_days') {
+        const newEnd = shortDate(offer.endsAt, locale)
+        return {
+            headline: t('cancel.offer.trialDays.headline', { count: offer.days }),
+            terms: t('cancel.offer.trialDays.terms', { date: newEnd, endsOn }),
+            claimLabel: t('cancel.offer.trialDays.claim', { count: offer.days }),
+            claimedTitle: t('cancel.offer.trialDays.claimedTitle', { count: offer.days }),
+            claimedDescription: t('cancel.offer.trialDays.claimed', { date: newEnd }),
+        }
+    }
+
     const price = formatAmount(offer.priceCents, PLAN_CURRENCY)
     const full = formatAmount(offer.fullPriceCents, PLAN_CURRENCY)
     const fullFrom = shortDate(offer.fullPriceFrom, locale)
-
-    if (offer.kind === 'trial_half') {
-        return {
-            headline: t('cancel.offer.trialHalf.headline'),
-            priceLabel: price,
-            fullPriceLabel: full,
-            terms: t('cancel.offer.trialHalf.terms', { full, fullFrom, endsOn }),
-            claimLabel: t('cancel.offer.trialHalf.claim'),
-            claimedDescription: t('cancel.offer.trialHalf.claimed', { price, endsOn, full }),
-        }
-    }
 
     // The $1 is the base plan's price: with add-ons the card shows the base plan against its list
     // price, and the add-ons, billed as usual, are spelled out underneath.
@@ -398,6 +431,7 @@ function offerCopyOf(t: BillingT, offer: NonNullable<CancelFlowState['offer']>, 
         fullPriceLabel: formatAmount(offer.basePriceCents, PLAN_CURRENCY),
         terms: addonsCents > 0 ? t('cancel.offer.nextMonth.termsWithAddons', { addons: formatAmount(addonsCents, PLAN_CURRENCY), full, fullFrom }) : t('cancel.offer.nextMonth.terms', { full, fullFrom }),
         claimLabel: t('cancel.offer.nextMonth.claim'),
+        claimedTitle: t('cancel.offer.nextMonth.headline'),
         claimedDescription: t('cancel.offer.nextMonth.claimed', { price, full, fullFrom }),
     }
 }

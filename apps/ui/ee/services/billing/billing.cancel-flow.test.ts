@@ -45,13 +45,24 @@ describe('the cancel flow', () => {
             expect(state.offer).toMatchObject({ kind: 'base_1usd', priceCents: 100, fullPriceCents: 4900, basePriceCents: 4900 })
         })
 
-        it('offers half off the first month to a trial with a card, and no reminder in its last day', async () => {
+        it('offers five more days to a trial with a card, and no reminder in its last day', async () => {
             useDb({ row: { ...paidRow, subscription_status: 'trialing' } })
-            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ status: 'trialing', trial_end: nowS() + 12 * 3600 }) as never)
+            const trialEnd = nowS() + 12 * 3600
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ status: 'trialing', trial_start: trialEnd - 5 * DAY_S, trial_end: trialEnd }) as never)
 
             const state = await getCancelFlowState()
 
-            expect(state).toMatchObject({ phase: 'trial', reminderAt: null, paidLeftCents: 0, offer: { kind: 'trial_half', priceCents: 1450 } })
+            expect(state).toMatchObject({ phase: 'trial', reminderAt: null, paidLeftCents: 0, offer: { kind: 'trial_days', days: 5, endsAt: new Date((trialEnd + 5 * DAY_S) * 1000).toISOString() } })
+        })
+
+        it('offers only the days that still fit under the ceiling of every extension, and none past it', async () => {
+            useDb({ row: { ...paidRow, subscription_status: 'trialing' } })
+            const trialEnd = nowS() + 12 * 3600
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce(paying({ status: 'trialing', trial_start: trialEnd - 8 * DAY_S, trial_end: trialEnd }) as never)
+            expect((await getCancelFlowState()).offer).toMatchObject({ kind: 'trial_days', days: 2 })
+
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce(paying({ status: 'trialing', trial_start: trialEnd - 10 * DAY_S, trial_end: trialEnd }) as never)
+            expect((await getCancelFlowState()).offer).toBeNull()
         })
 
         it('makes no offer to a workspace that already had one', async () => {
@@ -112,12 +123,26 @@ describe('the cancel flow', () => {
         })
 
         it('reuses the coupon that already exists', async () => {
-            useDb({ row: { ...paidRow, subscription_status: 'trialing' } })
-            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ status: 'trialing', trial_end: nowS() + 2 * DAY_S }) as never)
-            vi.mocked(stripe.coupons.retrieve).mockResolvedValue({ id: 'rerun_retention_trial_half' } as never)
+            useDb({ row: paidRow })
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying() as never)
+            vi.mocked(stripe.coupons.retrieve).mockResolvedValue({ id: 'rerun_retention_base_1usd_29' } as never)
 
-            await expect(claimRetentionOffer()).resolves.toBe('trial_half')
+            await expect(claimRetentionOffer()).resolves.toBe('base_1usd')
             expect(stripe.coupons.create).not.toHaveBeenCalled()
+        })
+
+        it('gives a trial its days by moving the end of the trial and stamping the claim in one update', async () => {
+            useDb({ row: { ...paidRow, subscription_status: 'trialing' } })
+            const trialEnd = nowS() + 2 * DAY_S
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ status: 'trialing', trial_start: trialEnd - 5 * DAY_S, trial_end: trialEnd }) as never)
+
+            await expect(claimRetentionOffer()).resolves.toBe('trial_days')
+
+            expect(stripe.coupons.create).not.toHaveBeenCalled()
+            const [id, params, options] = vi.mocked(stripe.subscriptions.update).mock.calls[0]
+            expect(id).toBe('sub_1')
+            expect(params).toEqual({ trial_end: trialEnd + 5 * DAY_S, proration_behavior: 'none', metadata: { retention_offer_claimed_at: expect.any(String) } })
+            expect(options).toEqual({ idempotencyKey: 'retention-offer:sub_1' })
         })
 
         it('refuses a second claim, and never stacks on another discount', async () => {

@@ -534,7 +534,8 @@
             "remindedTitle": "Te lo recordaremos el {date}",
             "remindedDescription": "Nada cambia hasta entonces. Tus coworkers siguen trabajando.",
             "cancelledTitle": "Cancelación confirmada",
-            "cancelledDescription": "No se te volverá a cobrar. Tus coworkers trabajan hasta el {date}."
+            "cancelledDescription": "No se te volverá a cobrar. Tus coworkers trabajan hasta el {date}.",
+            "offerTrialDescription": "Tu prueba y tus coworkers se quedan exactamente como están."
         },
         "offerTitle": {
             "too_expensive": "Preferimos bajar el precio a perderte",
@@ -577,18 +578,19 @@
             "billedOn": "el {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "50 % de descuento en tu primer mes",
-                "terms": "Después {full}/mes desde el {fullFrom}. Te escribimos antes del {endsOn} y puedes cancelar gratis hasta entonces.",
-                "claim": "Obtener 50 % de descuento",
-                "claimed": "Tu primera factura es de {price} el {endsOn}, después {full}/mes."
-            },
             "nextMonth": {
                 "headline": "El próximo mes por $1",
                 "terms": "Después {full}/mes desde el {fullFrom}.",
                 "termsWithAddons": "Tus complementos siguen a {addons}/mes. Después {full}/mes desde el {fullFrom}.",
                 "claim": "El próximo mes por $1",
                 "claimed": "Tu próxima factura es de {price}. La facturación vuelve a {full}/mes el {fullFrom}."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# día más de prueba} other {# días más de prueba}}",
+                "terms": "Tu prueba ahora termina el {date} en lugar del {endsOn}. No se cobra nada antes, y aún puedes cancelar en un clic.",
+                "claim": "{count, plural, one {Tomar # día más} other {Tomar # días más}}",
+                "claimedTitle": "{count, plural, one {# día añadido} other {# días añadidos}}",
+                "claimed": "Tu prueba ahora termina el {date}. Te escribimos el día antes."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "No, gracias",
             "cancelTrial": "Cancelar prueba",
             "cancelSubscription": "Cancelar suscripción"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Tu IA puede ser la tuya",
+            "unused": "Toma unos días más para probarlo",
+            "too_complex": "Toma unos días más para configurarlo",
+            "low_quality": "Sentimos haberte decepcionado",
+            "missing_features": "Lanzamos novedades cada semana",
+            "switched_service": "Antes de cambiarte",
+            "other": "Antes de irte"
+        },
+        "ownAi": {
+            "title": "Sin factura de IA aparte del plan",
+            "description": "Conecta tu suscripción de Claude o ChatGPT, o una clave de API: tus coworkers funcionan con ella, así que la IA no te cuesta nada más que el plan.",
+            "button": "Conectar mi IA"
         }
     },
     "usage": {

@@ -534,7 +534,8 @@
             "remindedTitle": "We herinneren je op {date}",
             "remindedDescription": "Tot dan verandert er niets. Je coworkers blijven werken.",
             "cancelledTitle": "Opzegging bevestigd",
-            "cancelledDescription": "Je wordt niet meer gefactureerd. Je coworkers werken tot {date}."
+            "cancelledDescription": "Je wordt niet meer gefactureerd. Je coworkers werken tot {date}.",
+            "offerTrialDescription": "Je proefperiode en je coworkers blijven precies zoals ze zijn."
         },
         "offerTitle": {
             "too_expensive": "We verlagen liever de prijs dan dat we je kwijtraken",
@@ -577,18 +578,19 @@
             "billedOn": "op {date}"
         },
         "offer": {
-            "trialHalf": {
-                "headline": "50% korting op je eerste maand",
-                "terms": "Daarna {full}/mnd vanaf {fullFrom}. We mailen je vóór {endsOn}, en tot dan kun je nog gratis opzeggen.",
-                "claim": "50% korting claimen",
-                "claimed": "Je eerste factuur is {price} op {endsOn}, daarna {full}/mnd."
-            },
             "nextMonth": {
                 "headline": "Volgende maand voor $1",
                 "terms": "Daarna {full}/mnd vanaf {fullFrom}.",
                 "termsWithAddons": "Je add-ons blijven {addons}/mnd. Daarna {full}/mnd vanaf {fullFrom}.",
                 "claim": "Volgende maand voor $1",
                 "claimed": "Je volgende factuur is {price}. Op {fullFrom} ga je terug naar {full}/mnd."
+            },
+            "trialDays": {
+                "headline": "{count, plural, one {# extra dag proefperiode} other {# extra dagen proefperiode}}",
+                "terms": "Je proefperiode eindigt nu op {date} in plaats van {endsOn}. Tot dan wordt er niets afgeschreven en je kunt nog altijd met één klik opzeggen.",
+                "claim": "{count, plural, one {Neem # extra dag} other {Neem # extra dagen}}",
+                "claimedTitle": "{count, plural, one {# dag toegevoegd} other {# dagen toegevoegd}}",
+                "claimed": "Je proefperiode eindigt nu op {date}. We mailen je de dag ervoor."
             }
         },
         "sunk": {
@@ -628,6 +630,20 @@
             "noThanks": "Nee, bedankt",
             "cancelTrial": "Proefperiode opzeggen",
             "cancelSubscription": "Abonnement opzeggen"
+        },
+        "trialOfferTitle": {
+            "too_expensive": "Je AI kan van jezelf zijn",
+            "unused": "Neem een paar extra dagen om het te proberen",
+            "too_complex": "Neem een paar extra dagen om het in te stellen",
+            "low_quality": "Sorry dat het tegenviel",
+            "missing_features": "Elke week iets nieuws",
+            "switched_service": "Voordat je overstapt",
+            "other": "Voordat je gaat"
+        },
+        "ownAi": {
+            "title": "Geen AI-rekening bovenop het abonnement",
+            "description": "Koppel je Claude- of ChatGPT-abonnement, of een API-sleutel: je coworkers draaien erop, dus de AI kost je niets extra bovenop het abonnement.",
+            "button": "Mijn AI koppelen"
         }
     },
     "usage": {
