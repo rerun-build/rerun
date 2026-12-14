@@ -67,6 +67,8 @@
         "connectAi": "Conecta tu IA y {agentName} se pone a trabajar",
         "connectTool": "Conecta una herramienta de trabajo y {agentName} trabaja donde trabajas tú",
         "moreTime": "¿Necesitas más tiempo? Toma {count} días más",
+        "cardAbandonedReminder": "Tu workspace de {brand} te está esperando",
+        "cardAbandonedCardless": "Empieza tu prueba de {brand}, sin tarjeta",
         "organizationBillingTrialStarted": "Tu prueba gratuita de {organization} ha empezado",
         "organizationBillingTrialEnding": "Tu prueba gratuita de {organization} termina mañana"
     },
@@ -409,5 +411,23 @@
         "body": "Has vuelto varias veces estos últimos días, y <strong>{agentName}</strong> aún tiene mucho que mostrarte. Toma {count, plural, one {# día más} other {# días más}} de prueba, sin coste.",
         "button": "{count, plural, one {Añadir # día a mi prueba} other {Añadir # días a mi prueba}}",
         "footnote": "Tu tarjeta solo se cobra cuando termina la prueba. Aún puedes cancelar en un clic antes."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Tus coworkers están a un paso",
+            "headingNamed": "{firstName}, tu workspace te espera",
+            "heading": "Tu workspace te espera",
+            "body": "Tus respuestas están guardadas y tu workspace está listo: empieza tu prueba de {days} días y tu Chief of Staff crea contigo tus primeros coworkers.",
+            "button": "Empezar mi prueba",
+            "footnote": "Te escribimos el día antes del primer cobro, y cancelas en un clic desde Facturación."
+        },
+        "cardless": {
+            "preview": "{days} días para probarlo, sin tarjeta",
+            "headingNamed": "{firstName}, pruébalo sin tarjeta",
+            "heading": "Pruébalo sin tarjeta",
+            "body": "Empieza ya tu prueba de {days} días, sin tarjeta: tu Chief of Staff crea contigo tus primeros coworkers, y no se cobra nada.",
+            "button": "Empezar mi prueba sin tarjeta",
+            "footnote": "El enlace funciona 7 días, solo para tu workspace. Al terminar la prueba, añade una tarjeta para que tus coworkers sigan funcionando."
+        }
     }
 }

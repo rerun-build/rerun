@@ -67,6 +67,8 @@
         "connectAi": "AIを接続すると、{agentName}が仕事を始めます",
         "connectTool": "仕事のツールを接続すれば、{agentName}はあなたの職場で働きます",
         "moreTime": "もっと時間が必要ですか？あと{count}日分をどうぞ",
+        "cardAbandonedReminder": "{brand}のワークスペースがお待ちしています",
+        "cardAbandonedCardless": "{brand}のトライアルを始めましょう。カードは不要です",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -409,5 +411,23 @@
         "body": "ここ数日、何度も来てくださいました。<strong>{agentName}</strong>にはまだお見せしたいことがたくさんあります。トライアルを{count, plural, other {#日}}、無料で延長できます。",
         "button": "{count, plural, other {トライアルを#日延長する}}",
         "footnote": "カードに請求されるのはトライアルが終わるときだけです。それまでは、ワンクリックでいつでも解約できます。"
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "コワーカーまであと一歩です",
+            "headingNamed": "{firstName}さん、ワークスペースがお待ちしています",
+            "heading": "ワークスペースがお待ちしています",
+            "body": "回答は保存され、ワークスペースの準備もできています。{days}日間のトライアルを始めると、Chief of Staffが最初のコワーカーを一緒に作ります。",
+            "button": "トライアルを始める",
+            "footnote": "初回の請求の前日にメールでお知らせします。解約は「請求」からワンクリックでできます。"
+        },
+        "cardless": {
+            "preview": "カード不要で{days}日間お試しください",
+            "headingNamed": "{firstName}さん、カードなしでお試しください",
+            "heading": "カードなしでお試しください",
+            "body": "カード不要で、今すぐ{days}日間のトライアルを始めましょう。Chief of Staffが最初のコワーカーを一緒に作ります。請求は一切発生しません。",
+            "button": "カードなしでトライアルを始める",
+            "footnote": "リンクは7日間有効で、お使いのワークスペース専用です。トライアル終了時にカードを追加すると、コワーカーが動き続けます。"
+        }
     }
 }

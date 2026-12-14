@@ -7,6 +7,7 @@ import {
     AgentRecommendations,
     ArchiveExpiring,
     AutomateAgent,
+    CardAbandoned,
     ConnectAi,
     ConnectTool,
     MoreTime,
@@ -142,6 +143,12 @@ export function sendTrialStartedEmail(recipient: Recipient, input: { workspaceNa
 
 export function sendConnectAiEmail(recipient: Recipient, input: { agentName: string; connectUrl: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'connect_ai', translatorFor(recipient)('subjects.connectAi', { agentName: input.agentName }), React.createElement(ConnectAi, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendCardAbandonedEmail(recipient: Recipient, input: { variant: 'reminder' | 'cardless'; firstName: string | null; actionUrl: string }): Promise<SendEmailResult> {
+    const key = input.variant === 'reminder' ? 'card_abandoned_1h' : 'card_abandoned_24h'
+    const subject = translatorFor(recipient)(input.variant === 'reminder' ? 'subjects.cardAbandonedReminder' : 'subjects.cardAbandonedCardless')
+    return deliver(recipient, key, subject, React.createElement(CardAbandoned, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendMoreTimeEmail(recipient: Recipient, input: { agentName: string; days: number; claimUrl: string; boardUrl?: string }): Promise<SendEmailResult> {

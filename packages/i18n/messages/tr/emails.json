@@ -67,6 +67,8 @@
         "connectAi": "Yapay zekanızı bağlayın, {agentName} işe koyulsun",
         "connectTool": "Bir iş aracı bağlayın, {agentName} siz nerede çalışıyorsanız orada çalışsın",
         "moreTime": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha alın",
+        "cardAbandonedReminder": "{brand} çalışma alanınız sizi bekliyor",
+        "cardAbandonedCardless": "{brand} denemenizi başlatın, kart gerekmez",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -409,5 +411,23 @@
         "body": "Son günlerde sık sık geri geldiniz ve <strong>{agentName}</strong> size hâlâ göstereceği çok şey var. Ücretsiz olarak {count, plural, one {# gün} other {# gün}} daha deneme süresi alın.",
         "button": "{count, plural, one {Denememe # gün ekle} other {Denememe # gün ekle}}",
         "footnote": "Kartınızdan yalnızca deneme bittiğinde ödeme alınır. O zamana kadar tek tıkla iptal edebilirsiniz."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Coworker'larınız bir adım uzakta",
+            "headingNamed": "{firstName}, çalışma alanınız sizi bekliyor",
+            "heading": "Çalışma alanınız sizi bekliyor",
+            "body": "Yanıtlarınız kaydedildi ve çalışma alanınız hazır: {days} günlük denemenizi başlatın, Chief of Staff'ınız ilk coworker'larınızı sizinle birlikte oluştursun.",
+            "button": "Denememi başlat",
+            "footnote": "İlk tahsilattan bir gün önce size e-posta göndeririz, Faturalandırma'dan tek tıkla iptal edersiniz."
+        },
+        "cardless": {
+            "preview": "Kartsız denemek için {days} gün",
+            "headingNamed": "{firstName}, kartsız deneyin",
+            "heading": "Kartsız deneyin",
+            "body": "{days} günlük denemenizi şimdi başlatın, kart gerekmez: Chief of Staff'ınız ilk coworker'larınızı sizinle birlikte oluşturur ve hiçbir ücret alınmaz.",
+            "button": "Denememi kartsız başlat",
+            "footnote": "Bağlantı 7 gün geçerlidir ve yalnızca çalışma alanınız içindir. Deneme sonunda coworker'larınızın çalışmaya devam etmesi için bir kart ekleyin."
+        }
     }
 }

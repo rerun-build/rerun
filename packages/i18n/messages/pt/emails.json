@@ -67,6 +67,8 @@
         "connectAi": "Conecte sua IA e {agentName} começa a trabalhar",
         "connectTool": "Conecte uma ferramenta de trabalho e {agentName} trabalha onde você trabalha",
         "moreTime": "Precisa de mais tempo? Leve mais {count} dias",
+        "cardAbandonedReminder": "Seu workspace {brand} está esperando por você",
+        "cardAbandonedCardless": "Comece seu teste do {brand}, sem cartão",
         "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
         "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã"
     },
@@ -409,5 +411,23 @@
         "body": "Você voltou várias vezes nos últimos dias, e <strong>{agentName}</strong> ainda tem muito para mostrar. Leve {count, plural, one {# dia} other {# dias}} a mais de teste, sem custo.",
         "button": "{count, plural, one {Adicionar # dia ao meu teste} other {Adicionar # dias ao meu teste}}",
         "footnote": "Seu cartão só é cobrado quando o teste termina. Você ainda pode cancelar em um clique antes disso."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Seus coworkers estão a um passo",
+            "headingNamed": "{firstName}, seu workspace está esperando",
+            "heading": "Seu workspace está esperando",
+            "body": "Suas respostas estão salvas e seu workspace está pronto: comece seu teste de {days} dias e seu Chief of Staff cria com você seus primeiros coworkers.",
+            "button": "Começar meu teste",
+            "footnote": "Enviamos um e-mail no dia anterior à primeira cobrança, e você cancela em um clique em Cobrança."
+        },
+        "cardless": {
+            "preview": "{days} dias para experimentar, sem cartão",
+            "headingNamed": "{firstName}, experimente sem cartão",
+            "heading": "Experimente sem cartão",
+            "body": "Comece agora seu teste de {days} dias, sem cartão: seu Chief of Staff cria com você seus primeiros coworkers, e nada é cobrado.",
+            "button": "Começar meu teste sem cartão",
+            "footnote": "O link vale por 7 dias, só para o seu workspace. No fim do teste, adicione um cartão para seus coworkers continuarem funcionando."
+        }
     }
 }

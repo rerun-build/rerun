@@ -46,6 +46,8 @@ export { default as ConnectAi } from "../emails/connect-ai";
 export { default as ConnectTool } from "../emails/connect-tool";
 export type { ConnectToolProps } from "../emails/connect-tool";
 export { default as MoreTime } from "../emails/more-time";
+export { default as CardAbandoned } from "../emails/card-abandoned";
+export type { CardAbandonedProps } from "../emails/card-abandoned";
 export type { MoreTimeProps } from "../emails/more-time";
 export type { ConnectAiProps } from "../emails/connect-ai";
 

@@ -47,4 +47,6 @@ export type WelcomeProgress = {
     view?: WorkspaceView
     // Set when the onboarding hands over, cleared by the one turn in which the Chief of Staff speaks first.
     greetPending?: boolean
+    // When the card screen of the trial first showed: the emails to someone who stopped there count from it.
+    trialShownAt?: string
 }

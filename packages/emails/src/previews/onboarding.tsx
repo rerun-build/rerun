@@ -4,6 +4,7 @@ import AutomateAgent from "../../emails/automate-agent";
 import ConnectAi from "../../emails/connect-ai";
 import ConnectTool from "../../emails/connect-tool";
 import MoreTime from "../../emails/more-time";
+import CardAbandoned from "../../emails/card-abandoned";
 import OnboardingResume from "../../emails/onboarding-resume";
 import TeamInvite from "../../emails/team-invite";
 import { type EmailPreview, APP_URL, RECOMMENDED, RECOMMENDED_NO_IMAGE } from "./shared";
@@ -151,5 +152,17 @@ export const ONBOARDING_PREVIEWS: EmailPreview[] = [
     group: "More time",
     label: "Last day: three more days",
     element: <MoreTime agentName="Atlas" days={3} claimUrl={`${APP_URL}/go/token`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+  },
+  {
+    id: "card-abandoned/reminder",
+    group: "Before the trial",
+    label: "An hour after the card screen",
+    element: <CardAbandoned variant="reminder" firstName="Ada" actionUrl={APP_URL} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+  },
+  {
+    id: "card-abandoned/cardless",
+    group: "Before the trial",
+    label: "A day after the card screen, without a card",
+    element: <CardAbandoned variant="cardless" firstName={null} actionUrl={`${APP_URL}/go/token`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
 ];

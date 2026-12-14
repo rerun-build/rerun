@@ -20,6 +20,8 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'automate_agent',
     'agent_idle',
     'onboarding_resume',
+    'card_abandoned_1h',
+    'card_abandoned_24h',
     'agent_recommendations',
     'trial_started',
     'payment_failed',
@@ -98,6 +100,11 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     team_invite: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 2 * DAY, rank: 8 },
     automate_agent: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 2 * DAY, rank: 8 },
     agent_idle: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },
+    // Stopped on the card screen of the trial without starting it: a reminder an hour later, then the
+    // link to a trial without a card a day later. Each once per workspace; the first closes where the
+    // second opens, so a reminder that missed its day never goes out beside the link.
+    card_abandoned_1h: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: HOUR, maxAgeMs: DAY, rank: 10 },
+    card_abandoned_24h: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
     onboarding_resume: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 10 },
     agent_recommendations: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 11 },
     // Fired inline when the trial starts, never by the sweeper: it is a receipt, and a receipt that

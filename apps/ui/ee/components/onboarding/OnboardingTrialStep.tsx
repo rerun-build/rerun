@@ -1,10 +1,12 @@
 'use client'
 
 import { track } from '@rerun/analytics/client'
+import { bestEffort } from '@rerun/contracts'
 import { TESTIMONIALS } from '@rerun/cloud/testimonials'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+import { markWelcomeTrialShownAction } from '@/app/api/_actions/welcome.actions'
 import { RerunOnly } from '@/components/brand/RerunOnly'
 import { OnboardingHeading, OnboardingStepLayout } from '@/components/onboarding/OnboardingPage'
 import { ProofQuote } from '@/components/onboarding/ProofQuote'
@@ -78,6 +80,7 @@ export function OnboardingTrialStep({ onBack, waitlisted }: { onBack: () => void
         if (waitlisted || reported.current) return
         reported.current = true
         track('paywall_viewed', { trigger: 'onboarding', variant })
+        bestEffort(markWelcomeTrialShownAction(), 'onboarding.trial-shown')
     }, [waitlisted, variant])
 
     const addCard = () => {

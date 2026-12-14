@@ -101,13 +101,14 @@ function since(now: Date, ms: number, floor: Date | null): string {
 }
 
 // Onboarding is a workspace fact, so whether a signup finished it is only known once their workspace
-// is read: every recent signup comes in, and the rung itself leaves out the onboarded ones.
+// is read: every recent signup comes in, and the rung itself leaves out the onboarded ones. The card
+// screen comes after the signup, so its emails reach a day further back.
 async function findCandidateUsers(supabase: Client, now: Date): Promise<Set<string>> {
     const data = rowsOrThrow('users', await selectMany(
         supabase,
         'users',
         ['id'] as const,
-        { signed_up_at: { gte: since(now, LIFECYCLE_SEQUENCES.onboarding_resume.maxAgeMs, lifecycleFloor()) } },
+        { signed_up_at: { gte: since(now, Math.max(LIFECYCLE_SEQUENCES.onboarding_resume.maxAgeMs, LIFECYCLE_SEQUENCES.card_abandoned_24h.maxAgeMs + DAY_MS), lifecycleFloor()) } },
         { column: 'signed_up_at', ascending: true },
         CANDIDATE_LIMIT,
     ))
@@ -439,6 +440,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null,
             lastActiveAt: lastActiveAt({ lastSeenAt: lastSeen.presence.get(user.id) ?? null, lastAppDay: lastSeen.appDays.get(user.id) ?? null, signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null }),
             onboardingCompletedAt: workspace?.onboarded_at ? new Date(workspace.onboarded_at) : null,
+            cardScreenShownAt: answers?.onboarding?.trialShownAt ? new Date(answers.onboarding.trialShownAt) : null,
             onboardingStep: workspace && !workspace.onboarded_at ? onboardingStep({ answers: (answers ?? {}) as ForemanAnswers, entitled: isSubscriptionEntitled(workspace.subscription_status), billing: BILLING_ENABLED }) : null,
             trialStartedAt: workspace?.trial_started_at ? new Date(workspace.trial_started_at) : null,
             trialEndsAt: workspace?.trial_ends_at ? new Date(workspace.trial_ends_at) : null,

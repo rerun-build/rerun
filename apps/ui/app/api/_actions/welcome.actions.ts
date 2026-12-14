@@ -111,6 +111,17 @@ export async function finishWelcomeTeamAction(): Promise<ActionResult> {
     }
 }
 
+// The first time only: the emails to someone who stopped on the card screen count from it.
+export async function markWelcomeTrialShownAction(): Promise<ActionResult> {
+    try {
+        const ctx = await welcomeContext()
+        await saveAnswers(ctx, answers => (answers.onboarding?.trialShownAt ? answers : withProgress(answers, { trialShownAt: new Date().toISOString() })))
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err, 'saveAnswerFailed')
+    }
+}
+
 export async function saveWelcomeViewAction(view: WorkspaceView): Promise<ActionResult> {
     try {
         const chosen = parseWorkspaceView(view)

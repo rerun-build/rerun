@@ -67,6 +67,8 @@
         "connectAi": "Koppel je AI en {agentName} gaat aan de slag",
         "connectTool": "Koppel een werktool en {agentName} werkt waar jij werkt",
         "moreTime": "Meer tijd nodig? Neem {count} extra dagen",
+        "cardAbandonedReminder": "Je {brand}-workspace wacht op je",
+        "cardAbandonedCardless": "Start je {brand}-proefperiode, zonder kaart",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -409,5 +411,23 @@
         "body": "Je bent de afgelopen dagen vaak teruggekomen, en <strong>{agentName}</strong> heeft nog veel om te laten zien. Neem {count, plural, one {# extra dag} other {# extra dagen}} proefperiode, gratis.",
         "button": "{count, plural, one {# dag aan mijn proefperiode toevoegen} other {# dagen aan mijn proefperiode toevoegen}}",
         "footnote": "Je kaart wordt pas belast als de proefperiode eindigt. Tot dan kun je nog altijd met één klik opzeggen."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Je coworkers zijn nog maar één stap verwijderd",
+            "headingNamed": "{firstName}, je workspace wacht op je",
+            "heading": "Je workspace wacht op je",
+            "body": "Je antwoorden zijn bewaard en je workspace staat klaar: start je proefperiode van {days} dagen en je Chief of Staff bouwt samen met jou je eerste coworkers.",
+            "button": "Start mijn proefperiode",
+            "footnote": "We mailen je de dag vóór de eerste afschrijving, en je zegt met één klik op via Facturatie."
+        },
+        "cardless": {
+            "preview": "{days} dagen om te proberen, zonder kaart",
+            "headingNamed": "{firstName}, probeer het zonder kaart",
+            "heading": "Probeer het zonder kaart",
+            "body": "Start nu je proefperiode van {days} dagen, zonder kaart: je Chief of Staff bouwt samen met jou je eerste coworkers, en er wordt niets afgeschreven.",
+            "button": "Start mijn proefperiode zonder kaart",
+            "footnote": "De link werkt 7 dagen, alleen voor je workspace. Voeg aan het einde van de proefperiode een kaart toe, zodat je coworkers blijven draaien."
+        }
     }
 }

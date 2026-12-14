@@ -67,6 +67,8 @@
         "connectAi": "Verbinde deine KI und {agentName} legt los",
         "connectTool": "Verbinde ein Arbeitstool, und {agentName} arbeitet dort, wo du arbeitest",
         "moreTime": "Brauchst du mehr Zeit? Hol dir {count} Tage mehr",
+        "cardAbandonedReminder": "Dein {brand}-Workspace wartet auf dich",
+        "cardAbandonedCardless": "Starte deine {brand}-Testphase, ohne Karte",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
         "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
     },
@@ -409,5 +411,23 @@
         "body": "Du bist in den letzten Tagen immer wieder zurückgekommen, und <strong>{agentName}</strong> hat dir noch viel zu zeigen. Hol dir {count, plural, one {# Tag} other {# Tage}} Testphase dazu, kostenlos.",
         "button": "{count, plural, one {# Tag zu meiner Testphase hinzufügen} other {# Tage zu meiner Testphase hinzufügen}}",
         "footnote": "Deine Karte wird erst belastet, wenn die Testphase endet. Bis dahin kannst du mit einem Klick kündigen."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Deine Coworker sind nur einen Schritt entfernt",
+            "headingNamed": "{firstName}, dein Workspace wartet",
+            "heading": "Dein Workspace wartet",
+            "body": "Deine Antworten sind gespeichert und dein Workspace ist bereit: Starte deine {days}-tägige Testphase und dein Chief of Staff baut mit dir deine ersten Coworker.",
+            "button": "Meine Testphase starten",
+            "footnote": "Wir schreiben dir am Tag vor der ersten Abbuchung, und du kündigst mit einem Klick unter Abrechnung."
+        },
+        "cardless": {
+            "preview": "{days} Tage zum Ausprobieren, ohne Karte",
+            "headingNamed": "{firstName}, probier es ohne Karte aus",
+            "heading": "Probier es ohne Karte aus",
+            "body": "Starte jetzt deine {days}-tägige Testphase, ohne Karte: Dein Chief of Staff baut mit dir deine ersten Coworker, und es wird nichts berechnet.",
+            "button": "Meine Testphase ohne Karte starten",
+            "footnote": "Der Link gilt 7 Tage und nur für deinen Workspace. Füge am Ende der Testphase eine Karte hinzu, damit deine Coworker weiterlaufen."
+        }
     }
 }

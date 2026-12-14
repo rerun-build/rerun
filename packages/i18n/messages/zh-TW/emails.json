@@ -67,6 +67,8 @@
         "connectAi": "接上您的 AI，{agentName} 就能開工",
         "connectTool": "接上一個工作工具，{agentName} 就在您工作的地方工作",
         "moreTime": "需要更多時間？再領取 {count} 天",
+        "cardAbandonedReminder": "您的 {brand} 工作區正在等您",
+        "cardAbandonedCardless": "開始您的 {brand} 試用，不需信用卡",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
@@ -409,5 +411,23 @@
         "body": "這幾天您常常回來，<strong>{agentName}</strong> 還有很多可以展示給您。免費延長 {count, plural, other {# 天}} 試用。",
         "button": "{count, plural, other {為我的試用增加 # 天}}",
         "footnote": "試用結束時才會從信用卡扣款。在此之前，您仍可一鍵取消。"
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "您的同事只差一步",
+            "headingNamed": "{firstName}，您的工作區正在等您",
+            "heading": "您的工作區正在等您",
+            "body": "您的回答已儲存，工作區已就緒：開始 {days} 天試用，您的 Chief of Staff 會與您一起建立第一批同事。",
+            "button": "開始我的試用",
+            "footnote": "首次扣款前一天我們會寄信給您，您可在「帳單」中一鍵取消。"
+        },
+        "cardless": {
+            "preview": "{days} 天試用，不需信用卡",
+            "headingNamed": "{firstName}，不需信用卡也能試用",
+            "heading": "不需信用卡也能試用",
+            "body": "立即開始 {days} 天試用，不需信用卡：您的 Chief of Staff 會與您一起建立第一批同事，不會產生任何扣款。",
+            "button": "不需信用卡，開始我的試用",
+            "footnote": "連結 7 天內有效，僅限您的工作區。試用結束後，請新增信用卡，讓您的同事繼續運作。"
+        }
     }
 }

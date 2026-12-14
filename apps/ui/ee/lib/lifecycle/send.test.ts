@@ -27,6 +27,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendConnectAiEmail: vi.fn(),
     sendConnectToolEmail: vi.fn(),
     sendMoreTimeEmail: vi.fn(),
+    sendCardAbandonedEmail: vi.fn(),
     sendFounderNoteEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
@@ -79,6 +80,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         firstAgent: null,
         activeDays: new Set(),
         moreTimeClaimedAt: null,
+        cardScreenShownAt: null,
         recommendationCount: 0,
         sent: [],
         stepsDone: new Set(),
@@ -230,6 +232,11 @@ describe('deliverLifecycleEmail', () => {
             await expect(deliver(input('agent_idle', { candidate: { agentId: 'agent-1' } }))).resolves.toEqual({ sent: false, reason: 'coworker no longer idle' })
             expect(emails.sendAgentIdleEmail).not.toHaveBeenCalled()
             expect(emailBoardBanner).not.toHaveBeenCalled()
+        })
+
+        it('drops the card-screen emails once the trial started', async () => {
+            await expect(deliver(input('card_abandoned_24h', { snapshot: { onboardingStep: 'engine', trialStartedAt: new Date(NOW.getTime() - HOUR) } }))).resolves.toEqual({ sent: false, reason: 'past the card screen' })
+            expect(emails.sendCardAbandonedEmail).not.toHaveBeenCalled()
         })
 
         it('drops the offer of the last day once it no longer applies', async () => {

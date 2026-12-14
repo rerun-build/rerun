@@ -19,6 +19,7 @@ import {
     sendConnectAiEmail,
     sendConnectToolEmail,
     sendMoreTimeEmail,
+    sendCardAbandonedEmail,
     sendFounderNoteEmail,
     sendOnboardingResumeEmail,
     sendRenewalReminderEmail,
@@ -161,6 +162,15 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'onboarding_resume': {
             const step = snapshot.onboardingStep === 'trial' || !snapshot.onboardingStep ? undefined : snapshot.onboardingStep
             return { send: () => sendOnboardingResumeEmail(to, { firstName: recipient.firstName, step, resumeUrl: appUrl, videoUrl: ACADEMY_FIRST_COWORKER_URL }) }
+        }
+
+        case 'card_abandoned_1h':
+        case 'card_abandoned_24h': {
+            if (snapshot.trialStartedAt || snapshot.subscriptionEntitled || snapshot.onboardingStep !== 'trial') return { skip: 'past the card screen' }
+            if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
+            const reminder = candidate.sequenceKey === 'card_abandoned_1h'
+            const actionUrl = reminder ? appUrl : actionLinkUrl(appUrl, 'trial', candidate.userId, candidate.workspaceId, now)
+            return { send: () => sendCardAbandonedEmail(to, { variant: reminder ? 'reminder' : 'cardless', firstName: recipient.firstName, actionUrl }) }
         }
 
         case 'founder_note':

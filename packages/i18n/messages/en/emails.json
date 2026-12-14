@@ -91,7 +91,9 @@
         "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}",
         "connectAi": "Plug in your AI and {agentName} gets to work",
         "connectTool": "Connect a work tool and {agentName} works where you work",
-        "moreTime": "Need more time? Take {count} more days"
+        "moreTime": "Need more time? Take {count} more days",
+        "cardAbandonedReminder": "Your {brand} workspace is waiting for you",
+        "cardAbandonedCardless": "Start your {brand} trial, no card needed"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -432,5 +434,23 @@
         "body": "You kept coming back these last days, and <strong>{agentName}</strong> still has plenty to show you. Take {count, plural, one {# more day} other {# more days}} of trial, at no charge.",
         "button": "{count, plural, one {Add # day to my trial} other {Add # days to my trial}}",
         "footnote": "Your card is charged only when the trial ends. You can still cancel in one click before then."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Your coworkers are one step away",
+            "headingNamed": "{firstName}, your workspace is waiting",
+            "heading": "Your workspace is waiting",
+            "body": "Your answers are saved and your workspace is ready: start your {days}-day trial and your Chief of Staff builds your first coworkers with you.",
+            "button": "Start my trial",
+            "footnote": "We email you the day before the first charge, and you cancel in one click from Billing."
+        },
+        "cardless": {
+            "preview": "{days} days to try it, without a card",
+            "headingNamed": "{firstName}, try it without a card",
+            "heading": "Try it without a card",
+            "body": "Start your {days}-day trial now, no card needed: your Chief of Staff builds your first coworkers with you, and nothing is charged.",
+            "button": "Start my trial without a card",
+            "footnote": "The link works for 7 days, only for your workspace. At the end of the trial, add a card to keep your coworkers running."
+        }
     }
 }

@@ -51,6 +51,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         firstAgent: null,
         activeDays: new Set(),
         moreTimeClaimedAt: null,
+        cardScreenShownAt: null,
         recommendationCount: 0,
         sent: [],
         stepsDone: new Set(),
@@ -444,6 +445,27 @@ describe('workspace_paused', () => {
     it('tells a workspace paused again, past the notice of its earlier pause', () => {
         const earlier = sent('workspace_paused', { sentAt: ago(40 * DAY) })
         expect(pickLifecycleEmail(declinedThenPaused({ sent: [earlier] }), NOW)?.sequenceKey).toBe('workspace_paused')
+    })
+})
+
+describe('the emails of the card screen', () => {
+    const stopped = (overrides: Partial<LifecycleSnapshot> = {}) => snapshot({ onboardingCompletedAt: null, onboardingStep: 'trial', signedUpAt: ago(30 * HOUR), trialEndsAt: null, subscriptionEntitled: false, agentCount: 0, ...overrides })
+
+    it('reminds an hour after the card screen, then offers the trial without a card a day after', () => {
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(30 * 60_000) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR) }), NOW)?.sequenceKey).toBe('card_abandoned_1h')
+        const reminded = [sent('card_abandoned_1h', { sentAt: ago(24 * HOUR) })]
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(25 * HOUR + 30 * 60_000), sent: reminded }), NOW)?.sequenceKey).toBe('card_abandoned_24h')
+    })
+
+    it('sends only the link once the day of the reminder has passed', () => {
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(26 * HOUR) }), NOW)?.sequenceKey).toBe('card_abandoned_24h')
+    })
+
+    it('says nothing once the trial started, to a teammate, or to someone who never saw the card screen', () => {
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR), onboardingStep: 'engine', trialStartedAt: ago(HOUR), subscriptionEntitled: true }), NOW)?.sequenceKey).not.toMatch(/^card_abandoned/)
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR), isFounder: false }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(stopped(), NOW)).toBeNull()
     })
 })
 

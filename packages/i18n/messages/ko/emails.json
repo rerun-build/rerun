@@ -67,6 +67,8 @@
         "connectAi": "AI를 연결하면 {agentName}이 일을 시작해요",
         "connectTool": "업무 도구를 연결하면 {agentName}도 같은 곳에서 일해요",
         "moreTime": "시간이 더 필요하세요? {count}일을 더 받으세요",
+        "cardAbandonedReminder": "{brand} 워크스페이스가 기다리고 있어요",
+        "cardAbandonedCardless": "{brand} 체험을 시작하세요, 카드는 필요 없어요",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -409,5 +411,23 @@
         "body": "최근 며칠 동안 자주 찾아 주셨고, <strong>{agentName}</strong>에게는 아직 보여 드릴 게 많아요. 무료로 체험을 {count, plural, other {#일}} 더 받으세요.",
         "button": "{count, plural, other {내 체험에 #일 추가}}",
         "footnote": "카드는 체험이 끝날 때만 결제돼요. 그 전에는 언제든 한 번의 클릭으로 취소할 수 있어요."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "동료들이 한 걸음 앞에 있어요",
+            "headingNamed": "{firstName}님, 워크스페이스가 기다리고 있어요",
+            "heading": "워크스페이스가 기다리고 있어요",
+            "body": "답변은 저장되어 있고 워크스페이스도 준비됐어요. {days}일 체험을 시작하면 Chief of Staff가 첫 동료를 함께 만들어 줘요.",
+            "button": "체험 시작하기",
+            "footnote": "첫 결제 하루 전에 이메일을 보내 드리고, 결제에서 한 번의 클릭으로 취소할 수 있어요."
+        },
+        "cardless": {
+            "preview": "카드 없이 {days}일 동안 체험해 보세요",
+            "headingNamed": "{firstName}님, 카드 없이 체험해 보세요",
+            "heading": "카드 없이 체험해 보세요",
+            "body": "지금 카드 없이 {days}일 체험을 시작하세요. Chief of Staff가 첫 동료를 함께 만들어 주고, 아무것도 결제되지 않아요.",
+            "button": "카드 없이 체험 시작하기",
+            "footnote": "링크는 7일 동안, 워크스페이스에서만 사용할 수 있어요. 체험이 끝나면 카드를 추가해 동료들이 계속 일하게 하세요."
+        }
     }
 }

@@ -43,6 +43,8 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     onboardingCompletedAt: Date | null
     // The step of the sign-up its founder stands on while it is unfinished.
     onboardingStep: 'industry' | 'team' | 'view' | 'trial' | 'engine' | null
+    // When the card screen of the trial first showed, for a sign-up that reached it.
+    cardScreenShownAt: Date | null
     trialStartedAt: Date | null
     trialEndsAt: Date | null
     subscriptionEntitled: boolean
@@ -195,6 +197,11 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.isFounder || !snapshot.signedUpAt || snapshot.onboardingCompletedAt || snapshot.onboardingStep === 'trial') return null
             if (inTrial(snapshot, now)) return { agentId: null, agentName: null, at: new Date(snapshot.trialStartedAt.getTime() + CONNECT_AI_AFTER_MS), delayMs: 0 }
             return { agentId: null, agentName: null, at: snapshot.signedUpAt }
+        }
+        case 'card_abandoned_1h':
+        case 'card_abandoned_24h': {
+            if (!snapshot.isFounder || snapshot.onboardingStep !== 'trial' || !snapshot.cardScreenShownAt || snapshot.trialStartedAt || snapshot.subscriptionEntitled) return null
+            return { agentId: null, agentName: null, at: snapshot.cardScreenShownAt }
         }
         case 'more_time': {
             // The WhatsApp message carries the offer wherever it can; the app shows it either way.

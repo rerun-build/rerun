@@ -67,6 +67,8 @@
         "connectAi": "Connectez votre IA et {agentName} se met au travail",
         "connectTool": "Connectez un outil de travail et {agentName} travaille là où vous travaillez",
         "moreTime": "Besoin de plus de temps ? Prenez {count} jours de plus",
+        "cardAbandonedReminder": "Votre workspace {brand} vous attend",
+        "cardAbandonedCardless": "Démarrez votre essai {brand}, sans carte",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -409,5 +411,23 @@
         "body": "Vous avez souvent repris votre workspace ces derniers jours, et <strong>{agentName}</strong> a encore beaucoup à vous montrer. Prenez {count, plural, one {# jour} other {# jours}} d'essai de plus, sans frais.",
         "button": "{count, plural, one {Ajouter # jour à mon essai} other {Ajouter # jours à mon essai}}",
         "footnote": "Votre carte n'est débitée qu'à la fin de l'essai. Vous pouvez toujours résilier en un clic d'ici là."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Vos coworkers sont à un pas",
+            "headingNamed": "{firstName}, votre workspace vous attend",
+            "heading": "Votre workspace vous attend",
+            "body": "Vos réponses sont enregistrées et votre workspace est prêt : démarrez votre essai de {days} jours et votre Chief of Staff construit avec vous vos premiers coworkers.",
+            "button": "Démarrer mon essai",
+            "footnote": "Nous vous écrivons la veille du premier prélèvement, et vous résiliez en un clic depuis Facturation."
+        },
+        "cardless": {
+            "preview": "{days} jours pour l'essayer, sans carte",
+            "headingNamed": "{firstName}, essayez sans carte",
+            "heading": "Essayez sans carte",
+            "body": "Démarrez dès maintenant votre essai de {days} jours, sans carte : votre Chief of Staff construit avec vous vos premiers coworkers, et rien n'est prélevé.",
+            "button": "Démarrer mon essai sans carte",
+            "footnote": "Le lien fonctionne 7 jours, uniquement pour votre workspace. À la fin de l'essai, ajoutez une carte pour que vos coworkers continuent de tourner."
+        }
     }
 }

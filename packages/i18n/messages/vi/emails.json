@@ -67,6 +67,8 @@
         "connectAi": "Kết nối AI của bạn để {agentName} bắt tay vào việc",
         "connectTool": "Kết nối một công cụ làm việc để {agentName} làm việc ở nơi bạn làm việc",
         "moreTime": "Cần thêm thời gian? Nhận thêm {count} ngày",
+        "cardAbandonedReminder": "Workspace {brand} của bạn đang chờ bạn",
+        "cardAbandonedCardless": "Bắt đầu dùng thử {brand}, không cần thẻ",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -409,5 +411,23 @@
         "body": "Mấy ngày qua bạn quay lại khá thường xuyên, và <strong>{agentName}</strong> vẫn còn nhiều thứ để cho bạn xem. Nhận thêm {count, plural, other {# ngày}} dùng thử, miễn phí.",
         "button": "{count, plural, other {Thêm # ngày vào bản dùng thử của tôi}}",
         "footnote": "Thẻ của bạn chỉ bị trừ tiền khi bản dùng thử kết thúc. Trước đó bạn vẫn có thể hủy chỉ với một cú nhấp."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "Các coworker của bạn chỉ còn cách một bước",
+            "headingNamed": "{firstName}, workspace của bạn đang chờ",
+            "heading": "Workspace của bạn đang chờ",
+            "body": "Câu trả lời của bạn đã được lưu và workspace đã sẵn sàng: hãy bắt đầu bản dùng thử {days} ngày và Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên.",
+            "button": "Bắt đầu dùng thử",
+            "footnote": "Chúng tôi sẽ gửi email cho bạn trước ngày trừ tiền đầu tiên một ngày, và bạn hủy chỉ với một cú nhấp trong Thanh toán."
+        },
+        "cardless": {
+            "preview": "{days} ngày để thử, không cần thẻ",
+            "headingNamed": "{firstName}, thử mà không cần thẻ",
+            "heading": "Thử mà không cần thẻ",
+            "body": "Bắt đầu ngay bản dùng thử {days} ngày, không cần thẻ: Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên, và sẽ không bị trừ khoản nào.",
+            "button": "Bắt đầu dùng thử không cần thẻ",
+            "footnote": "Liên kết có hiệu lực 7 ngày, chỉ dành cho workspace của bạn. Khi bản dùng thử kết thúc, hãy thêm thẻ để các coworker của bạn tiếp tục chạy."
+        }
     }
 }

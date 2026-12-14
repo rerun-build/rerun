@@ -67,6 +67,8 @@
         "connectAi": "Collega la tua AI e {agentName} si mette al lavoro",
         "connectTool": "Collega uno strumento di lavoro e {agentName} lavora dove lavori tu",
         "moreTime": "Ti serve più tempo? Prendi altri {count} giorni",
+        "cardAbandonedReminder": "Il tuo workspace {brand} ti aspetta",
+        "cardAbandonedCardless": "Inizia la tua prova di {brand}, senza carta",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -409,5 +411,23 @@
         "body": "Negli ultimi giorni hai fatto spesso un salto da noi, e <strong>{agentName}</strong> ha ancora molto da mostrarti. Prendi {count, plural, one {# giorno} other {# giorni}} di prova in più, senza costi.",
         "button": "{count, plural, one {Aggiungi # giorno alla mia prova} other {Aggiungi # giorni alla mia prova}}",
         "footnote": "La tua carta viene addebitata solo alla fine della prova. Fino ad allora puoi comunque annullare con un clic."
+    },
+    "cardAbandoned": {
+        "reminder": {
+            "preview": "I tuoi coworker sono a un passo",
+            "headingNamed": "{firstName}, il tuo workspace ti aspetta",
+            "heading": "Il tuo workspace ti aspetta",
+            "body": "Le tue risposte sono salvate e il tuo workspace è pronto: inizia la tua prova di {days} giorni e il tuo Chief of Staff crea con te i tuoi primi coworker.",
+            "button": "Inizia la mia prova",
+            "footnote": "Ti scriviamo il giorno prima del primo addebito, e annulli con un clic da Fatturazione."
+        },
+        "cardless": {
+            "preview": "{days} giorni per provare, senza carta",
+            "headingNamed": "{firstName}, prova senza carta",
+            "heading": "Prova senza carta",
+            "body": "Inizia subito la tua prova di {days} giorni, senza carta: il tuo Chief of Staff crea con te i tuoi primi coworker, e non viene addebitato nulla.",
+            "button": "Inizia la mia prova senza carta",
+            "footnote": "Il link funziona per 7 giorni, solo per il tuo workspace. Alla fine della prova, aggiungi una carta per far continuare a lavorare i tuoi coworker."
+        }
     }
 }
