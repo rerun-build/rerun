@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "غيّر مَن يمكنه استخدام {target}",
             "soulChanged": "عدّل روح {target}"
         }
+    },
+    "phonePrompt": {
+        "title": "زملاؤك على WhatsApp",
+        "description": "استلم نتائج زملائك وطلبات الموافقة منهم على WhatsApp خلال فترتك التجريبية.",
+        "later": "لاحقًا"
     }
 }

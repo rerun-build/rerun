@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "{target}を利用できるユーザーを変更しました",
             "soulChanged": "{target}のソウルを編集しました"
         }
+    },
+    "phonePrompt": {
+        "title": "WhatsApp でコワーカーとつながる",
+        "description": "トライアル期間中、コワーカーの成果と承認リクエストを WhatsApp で受け取れます。",
+        "later": "あとで"
     }
 }

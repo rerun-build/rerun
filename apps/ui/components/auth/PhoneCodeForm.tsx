@@ -10,7 +10,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp
 import { PhoneNumberInput } from '@/components/ui/phone-number-input'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { PencilIcon } from '@/lib/icons'
-import { countryFromLocale, countryOfE164, countryOfTyped, formatE164, toE164 } from '@/lib/phone/normalize'
+import { countryFromLocale, countryOfE164, countryOfTyped, formatE164, nationalOfE164, toE164 } from '@/lib/phone/normalize'
 import { reachableChannels } from '@/lib/phone/reach'
 import { clearSentCode, readSentCode, writeSentCode } from '@/lib/phone/sent-code'
 import { VERIFICATION_CODE_LENGTH, type VerificationChannel } from '@/lib/phone/verification'
@@ -67,6 +67,7 @@ function WhatsAppIcon() {
 // A phone number, then the code sent to it over the channel the visitor picked.
 export function PhoneCodeForm({
     initialSent = null,
+    initialPhone,
     sendCode,
     verifyCode,
     beforePhone,
@@ -77,6 +78,8 @@ export function PhoneCodeForm({
 }: {
     // A code already out when the form mounts, for the lab to open on the second step.
     initialSent?: PhoneCodeRequest | null
+    // A number the account already gave without proving it (E.164), filled in for its code.
+    initialPhone?: string
     // Names the code this form sent in the tab's storage, so a reload comes back to the code step.
     persistKey?: string
     // Resolves with the channel the code actually went by, when the server knows it.
@@ -97,7 +100,7 @@ export function PhoneCodeForm({
     const [step, setStep] = useState<PhoneCodeStep>(initialSent ? 'code' : 'phone')
     // The server has no idea where the visitor is, so the guess only joins in on the client.
     const localeCountry = useClientValue(() => countryFromLocale(navigator.language), FALLBACK_COUNTRY)
-    const [pickedCountry, setPickedCountry] = useState<CountryCode | null>(null)
+    const [pickedCountry, setPickedCountry] = useState<CountryCode | null>(() => (initialPhone ? (countryOfE164(initialPhone) ?? null) : null))
     const country = pickedCountry ?? localeCountry
     const [sent, setSent] = useState<PhoneCodeRequest | null>(initialSent)
     const [sending, setSending] = useState<VerificationChannel | null>(null)
@@ -109,7 +112,7 @@ export function PhoneCodeForm({
     const [retryAt, setRetryAt] = useState(0)
     const [now, setNow] = useState(0)
 
-    const phoneForm = useForm<z.infer<typeof phoneSchema>>({ resolver: zodResolver(phoneSchema), defaultValues: { phone: '' } })
+    const phoneForm = useForm<z.infer<typeof phoneSchema>>({ resolver: zodResolver(phoneSchema), defaultValues: { phone: initialPhone ? nationalOfE164(initialPhone) : '' } })
     const codeForm = useForm<z.infer<typeof codeSchema>>({ resolver: zodResolver(codeSchema), defaultValues: { code: '' } })
     // The picker keeps its country on a shared calling code, the number itself does not: the
     // channels follow the number as soon as it is complete, as the server will.

@@ -1,9 +1,9 @@
-// The five things a workspace does before it runs on its own, and the phone number of an account
-// whose signup asked for one. A step with a `panel` opens that settings dialog when clicked, the
+// The five things a workspace does before it runs on its own, and the phone number of the account
+// looking at the list. A step with a `panel` opens that settings dialog when clicked, the
 // payment method opens its card form, the phone the account dialog, and any other hands its
 // `prompt` to the Foreman, who walks them through.
 
-import { isPhoneStepDone, type PhoneStatus } from '@rerun/cloud/phone'
+import { isPhoneStepDone, PHONE_ENABLED, type PhoneStatus } from '@rerun/cloud/phone'
 import type { WorkspaceDialogPanel } from '@/lib/settings/panels'
 import { BILLING_ENABLED } from '@rerun/cloud/billing'
 
@@ -21,8 +21,9 @@ export type GettingStartedStep = {
 
 export type GettingStartedStepId = GettingStartedStep['id']
 
-// `phone` is null for an account that was never asked for a number, `payment_method` where an
-// organization pays for the workspace: the step is not in its list.
+// `phone` is null where no number is ever asked (a self-hosted install, a workspace an organization
+// runs) and while it is not read yet, `payment_method` where an organization pays for the workspace:
+// the step is not in its list.
 export type GettingStartedProgress = Record<Exclude<GettingStartedStepId, 'phone' | 'payment_method'>, boolean> & { phone: boolean | null; payment_method: boolean | null }
 
 // `null` when there is nothing to win: only a trial can be extended.
@@ -70,8 +71,10 @@ export function nextStep(progress: GettingStartedProgress): GettingStartedStep |
     return stepsOf(progress).find(step => !progress[step.id]) ?? null
 }
 
+// What the trial days reward. The number only reaches its owner, so it is in the list without
+// counting towards the workspace's days.
 export function isComplete(progress: GettingStartedProgress): boolean {
-    return stepsOf(progress).every(step => progress[step.id])
+    return stepsOf(progress).every(step => step.id === 'phone' || progress[step.id])
 }
 
 // The rows of `workspace_getting_started`: the five workspace steps, the reservation of the trial
@@ -82,7 +85,7 @@ export type GettingStartedItem = (typeof GETTING_STARTED_ITEMS)[number]
 // `phone` is the status of the account looking at the list, null while it is not known yet.
 export function progressOf(items: ReadonlySet<string>, phone: PhoneStatus | null, { sold = true }: { sold?: boolean } = {}): GettingStartedProgress {
     return {
-        phone: phone === null || phone === 'none' ? null : isPhoneStepDone(phone),
+        phone: phone === null || !PHONE_ENABLED || !sold ? null : isPhoneStepDone(phone),
         first_agent: items.has('first_agent'),
         ai_provider: items.has('ai_provider'),
         invite: items.has('invite'),

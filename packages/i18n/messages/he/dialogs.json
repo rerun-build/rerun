@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "שינה מי יכול להשתמש ב-{target}",
             "soulChanged": "ערך את הנשמה של {target}"
         }
+    },
+    "phonePrompt": {
+        "title": "העמיתים שלך ב-WhatsApp",
+        "description": "קבל ב-WhatsApp את התוצאות של העמיתים שלך ואת בקשות האישור שלהם במהלך תקופת הניסיון.",
+        "later": "אחר כך"
     }
 }

@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "變更了誰可以使用 {target}",
             "soulChanged": "編輯了 {target} 的靈魂"
         }
+    },
+    "phonePrompt": {
+        "title": "在 WhatsApp 上聯絡您的同事",
+        "description": "試用期間，在 WhatsApp 上接收您的同事的工作成果和核准請求。",
+        "later": "稍後"
     }
 }

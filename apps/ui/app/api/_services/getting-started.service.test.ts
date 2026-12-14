@@ -6,7 +6,6 @@ import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } f
 import { resolveWorkspaceOwner } from './workspace-owner.service'
 import { extendTrial } from '@rerun/cloud/billing.server'
 import { grantGettingStartedReward, markGettingStarted, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
-vi.mock('@rerun/cloud/phone', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_PHONE }))
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/lib/engine/client', () => ({ listConnections: vi.fn(), listSchedules: vi.fn() }))
@@ -20,7 +19,6 @@ const WORKSPACE_ID = 42
 const COMPLETE = new Set<GettingStartedItem>(['first_agent', 'ai_provider', 'invite', 'schedule', 'payment_method'])
 
 let workspace: { subscription_status: string | null; stripe_subscription_id: string | null } | null
-let ownerPhone: { verified_at: string | null; skipped_at: string | null; unverifiable_at?: string | null } | null
 let claim: SupabaseResult
 let unreported: { item: string; done_at: string }[]
 let skipped: SupabaseResult
@@ -30,13 +28,11 @@ beforeEach(() => {
     vi.clearAllMocks()
     vi.spyOn(console, 'error').mockImplementation(() => {})
     workspace = { subscription_status: 'trialing', stripe_subscription_id: 'sub_1' }
-    ownerPhone = null
     claim = { error: null }
     unreported = []
     skipped = { data: [{ item: 'invite' }], error: null }
     db = fakeSupabase((table, calls) => {
         if (table === 'workspaces') return { data: workspace }
-        if (table === 'user_phones') return { data: ownerPhone }
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'insert') return claim
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'update') return { data: unreported.splice(0) }
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'upsert') return skipped
@@ -59,21 +55,6 @@ describe('grantGettingStartedReward', () => {
     it('does nothing while a step is missing', async () => {
         await grantGettingStartedReward(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['first_agent', 'ai_provider', 'invite', 'schedule']))
         expect(db.calls).toHaveLength(0)
-    })
-
-    it('waits on the phone of an owner that skipped it', async () => {
-        ownerPhone = { verified_at: null, skipped_at: '2026-10-19T00:00:00Z' }
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
-        expect(rewardWrites()).toEqual([])
-        expect(extendTrial).not.toHaveBeenCalled()
-    })
-
-    it("reads the owner's phone, whichever member asked", async () => {
-        ownerPhone = { verified_at: null, skipped_at: null }
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
-        const phoneRead = db.chainsOn('user_phones')[0]
-        expect(phoneRead.find(call => call.method === 'eq')?.args).toEqual(['user_id', 'user_1'])
-        expect(extendTrial).not.toHaveBeenCalled()
     })
 
     it.each([
@@ -100,22 +81,10 @@ describe('grantGettingStartedReward', () => {
         expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'trial_extended', { days: 3, source: 'getting_started' }, expect.objectContaining({ uuid: expect.any(String) }))
     })
 
-    it("counts the owner's verified phone as the step done", async () => {
-        ownerPhone = { verified_at: '2026-10-19T00:00:00Z', skipped_at: null }
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
-        expect(extendTrial).toHaveBeenCalledWith('sub_1', 3, 'getting-started-reward-ws-42')
-    })
-
-    it("counts the owner's number in a country no code reaches as the step done", async () => {
-        ownerPhone = { verified_at: null, skipped_at: '2026-10-21T00:00:00Z', unverifiable_at: '2026-10-21T00:00:00Z' }
-        await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
-        expect(extendTrial).toHaveBeenCalledWith('sub_1', 3, 'getting-started-reward-ws-42')
-    })
-
-    it('asks nothing of a workspace whose owner cannot be resolved', async () => {
+    it('extends the trial of a workspace whose owner cannot be resolved, and reports nothing', async () => {
         vi.mocked(resolveWorkspaceOwner).mockResolvedValue(null)
         await grantGettingStartedReward(db.client, WORKSPACE_ID, COMPLETE)
-        expect(db.chainsOn('user_phones')).toHaveLength(0)
+        expect(captureServer).not.toHaveBeenCalled()
         expect(extendTrial).toHaveBeenCalledWith('sub_1', 3, 'getting-started-reward-ws-42')
     })
 

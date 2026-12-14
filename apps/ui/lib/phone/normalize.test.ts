@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { countryDialling, countryFlag, countryFromLocale, countryOfTyped, exampleNationalNumber, formatAsTyped, formatE164, isPhoneCountry, phoneCountries, readTypedPhone, searchCountries, toE164 } from './normalize'
+import { countryDialling, countryFlag, countryFromLocale, countryOfTyped, exampleNationalNumber, formatAsTyped, formatE164, isPhoneCountry, nationalOfE164, phoneCountries, readTypedPhone, searchCountries, toE164 } from './normalize'
 
 describe('toE164', () => {
     it('reads a national number in the selected country', () => {
@@ -134,5 +134,12 @@ describe('searchCountries', () => {
     it('lists every country for an empty query', () => {
         expect(searchCountries('')).toBe(phoneCountries())
         expect(searchCountries('zzz')).toEqual([])
+    })
+})
+
+describe('nationalOfE164', () => {
+    it('gives the number as the field shows it beside its calling code', () => {
+        expect(nationalOfE164('+33612345678')).toBe('06 12 34 56 78')
+        expect(nationalOfE164('+14155550123')).toBe('(415) 555-0123')
     })
 })

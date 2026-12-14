@@ -43,7 +43,7 @@ describe('sendVerification', () => {
     it('posts to the region the key names, with the other channel behind the WhatsApp the visitor picked', async () => {
         answers(201, { status: 'pending', last_channel: 'whatsapp' })
 
-        expect(await sendVerification('+32492000000', 'whatsapp', { metadata: { context: 'wall', user_id: 'user-1' } })).toEqual({ ok: true, channel: 'whatsapp' })
+        expect(await sendVerification('+32492000000', 'whatsapp', { metadata: { context: 'prompt', user_id: 'user-1' } })).toEqual({ ok: true, channel: 'whatsapp' })
 
         expect(lastCall()).toEqual({
             url: 'https://eu1.platform.bird.com/v1/verify/verifications',
@@ -51,7 +51,7 @@ describe('sendVerification', () => {
             body: {
                 to: { phone_number: '+32492000000' },
                 options: { channels: ['whatsapp', 'sms'], code_length: 6 },
-                metadata: { context: 'wall', user_id: 'user-1' },
+                metadata: { context: 'prompt', user_id: 'user-1' },
             },
         })
     })

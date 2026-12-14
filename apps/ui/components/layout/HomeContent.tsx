@@ -1,6 +1,7 @@
 'use client'
 
 import { useBrand } from '@/components/brand/BrandProvider'
+import { PhoneVerifyPrompt } from '@rerun/cloud/phone.client'
 import { isWhiteLabel } from '@rerun/contracts'
 import { EngineWaitlistDialog } from '@/components/dialogs/EngineWaitlistDialog'
 import { BuilderView } from '@/components/builder/BuilderView'
@@ -192,6 +193,8 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                 depend on where it is mounted. Here it stays behind the loading screen. No machine
                 outside onboarding, no Foreman. */}
             {foremanVisible && view !== 'simple' && <ForemanDock />}
+            {/* The number of a trial owner, asked once right after their first coworker. */}
+            <PhoneVerifyPrompt blocked={!hydrated || foremanWaitlisted || postPaymentOpen || !!templateLinkSlug || !!shareLinkToken} />
             {/* The capacity wall, for an account created while the engine pool is empty. It falls by
                 itself on the next load where a machine is available. */}
             <EngineWaitlistDialog open={foremanWaitlisted} />

@@ -9,4 +9,4 @@ export function phoneStatusOf(_row: { verified_at: string | null; skipped_at: st
     return 'none'
 }
 
-export const isPhoneStepDone = (status: PhoneStatus) => status === 'verified' || status === 'unverifiable'
+export const isPhoneStepDone = (status: PhoneStatus) => status === 'verified'

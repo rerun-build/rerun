@@ -148,7 +148,7 @@ describe('POST /api/webhooks/bird', () => {
         const verifyEvent = (type: string, data: object = {}) => ({
             type,
             timestamp: AT,
-            data: { verification_id: 'vrf_1', to: { phone_number: PHONE }, channel: 'whatsapp', metadata: { context: 'wall', user_id: 'user-1' }, ...data },
+            data: { verification_id: 'vrf_1', to: { phone_number: PHONE }, channel: 'whatsapp', metadata: { context: 'prompt', user_id: 'user-1' }, ...data },
         })
 
         it.each([
@@ -162,7 +162,7 @@ describe('POST /api/webhooks/bird', () => {
             expect(captureServer).toHaveBeenCalledWith(
                 'ada@rerun.build',
                 'phone_verification_delivery',
-                { status, channel: 'whatsapp', reason: undefined, country: 'BE', context: 'wall' },
+                { status, channel: 'whatsapp', reason: undefined, country: 'BE', context: 'prompt' },
                 { uuid: deterministicUuid('bird:msg_1') }
             )
         })

@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "Heeft gewijzigd wie {target} kan gebruiken",
             "soulChanged": "Heeft de soul van {target} bewerkt"
         }
+    },
+    "phonePrompt": {
+        "title": "Je coworkers op WhatsApp",
+        "description": "Ontvang tijdens je proefperiode de resultaten van je coworkers en hun goedkeuringsverzoeken op WhatsApp.",
+        "later": "Later"
     }
 }

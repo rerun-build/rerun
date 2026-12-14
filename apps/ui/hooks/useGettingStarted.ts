@@ -107,16 +107,15 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
         onResync: () => void load(),
     })
 
-    // The number verified from the account dialog is a live step too, hidden list or not: the ref
-    // only moves once the items are in, so a verification that lands before them is not swallowed.
+    // The number verified from the prompt or the account dialog is a live step too, hidden list or
+    // not: the ref only moves once the items are in, so a verification that lands before them is not
+    // swallowed. It grants no days, so nothing is asked of the server.
     useEffect(() => {
         if (!enabled || !items) return
         const previous = phoneRef.current
         phoneRef.current = phoneStatus
-        if (!phoneStatus || !isPhoneStepDone(phoneStatus) || (previous !== 'skipped' && previous !== 'pending')) return
-        const complete = isComplete(progressOf(items, phoneStatus, { sold }))
-        onLiveStep?.({ step: 'phone', complete })
-        if (complete && !items.has('reward')) void syncGettingStarted()
+        if (!phoneStatus || !isPhoneStepDone(phoneStatus) || !previous || isPhoneStepDone(previous)) return
+        onLiveStep?.({ step: 'phone', complete: isComplete(progressOf(items, phoneStatus, { sold })) })
     }, [phoneStatus, enabled, items, onLiveStep, sold])
 
     const dismiss = useCallback(() => {

@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "Ha cambiato chi può usare {target}",
             "soulChanged": "Ha modificato il soul di {target}"
         }
+    },
+    "phonePrompt": {
+        "title": "I tuoi coworker su WhatsApp",
+        "description": "Ricevi su WhatsApp i risultati dei tuoi coworker e le loro richieste di approvazione durante la prova.",
+        "later": "Più tardi"
     }
 }

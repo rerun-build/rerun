@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "Hat geändert, wer {target} nutzen kann",
             "soulChanged": "Hat den Soul von {target} bearbeitet"
         }
+    },
+    "phonePrompt": {
+        "title": "Deine Coworker auf WhatsApp",
+        "description": "Erhalte während deiner Testphase die Ergebnisse deiner Coworker und ihre Freigabeanfragen auf WhatsApp.",
+        "later": "Später"
     }
 }

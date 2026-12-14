@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "{target} öğesini kimlerin kullanabileceği değiştirildi",
             "soulChanged": "{target} için Soul düzenlendi"
         }
+    },
+    "phonePrompt": {
+        "title": "Coworker'larınız WhatsApp'ta",
+        "description": "Deneme süreniz boyunca coworker'larınızın sonuçlarını ve onay isteklerini WhatsApp'tan alın.",
+        "later": "Daha sonra"
     }
 }

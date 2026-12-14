@@ -43,6 +43,9 @@ export const formatE164 = (phone: string): string => parsePhoneNumberFromString(
 
 export const countryOfE164 = (phone: string): CountryCode | undefined => parsePhoneNumberFromString(phone)?.country
 
+// The number of an E.164 as the field shows it, beside its country's calling code.
+export const nationalOfE164 = (phone: string): string => parsePhoneNumberFromString(phone)?.formatNational() ?? phone
+
 // The country the number itself names once it is complete, the selected one until then: a `+7`
 // number is Russian or Kazakh by its digits, not by the picker.
 export function countryOfTyped(input: string, country: CountryCode): CountryCode {

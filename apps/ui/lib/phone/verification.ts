@@ -4,10 +4,10 @@ export const isVerificationChannel = (value: unknown): value is VerificationChan
 
 export const VERIFICATION_CODE_LENGTH = 6
 
-// Where an account stands with its phone step. `none` is an account the step was never asked of
-// (older than it, an invitee, a mobile signup), `pending` the one the wall stands in front of,
-// `unverifiable` a number the wall took in without a code (the column kept its first name, from
-// when only countries no code reaches went without one), which counts as done.
+// Where an account stands with its phone number. `none` has no row, `pending` and `skipped` are
+// accounts the former signup wall asked (until 14/12/2026) that never gave one, `unverifiable` a
+// number that wall took in without a code (the column kept its first name, from when only countries
+// no code reaches went without one). Only a verified number receives anything, so only it is done.
 export type PhoneStatus = 'none' | 'pending' | 'skipped' | 'unverifiable' | 'verified'
 
 export const PHONE_STATUS_COLUMNS = ['verified_at', 'skipped_at', 'unverifiable_at'] as const
@@ -19,7 +19,7 @@ export function phoneStatusOf(row: { verified_at: string | null; skipped_at: str
     return row.skipped_at ? 'skipped' : 'pending'
 }
 
-export const isPhoneStepDone = (status: PhoneStatus) => status === 'verified' || status === 'unverifiable'
+export const isPhoneStepDone = (status: PhoneStatus) => status === 'verified'
 
 // Bird turns a malformed tag away with the 422 it also answers for a number it cannot reach, so
 // only a tag that parses is passed on. Without one Bird reads the language off the number's country.

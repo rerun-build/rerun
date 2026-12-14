@@ -1098,5 +1098,10 @@
             "vaultAccessChanged": "Changed who can use {target}",
             "soulChanged": "Edited the soul of {target}"
         }
+    },
+    "phonePrompt": {
+        "title": "Get your coworkers on WhatsApp",
+        "description": "Get your coworkers' results and approval requests on WhatsApp during your trial.",
+        "later": "Later"
     }
 }

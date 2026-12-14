@@ -67,6 +67,12 @@ function toBoxScope(value: string | null | undefined): BoxScope {
 
 const FRESH_SIGNUP_MS = 60 * 60 * 1000
 
+type PhoneRead = { userId: string; status: PhoneStatus; number: string | null; promptDismissed: boolean }
+
+function phoneReadOf(userId: string, row: { verified_at: string | null; skipped_at: string | null; unverifiable_at: string | null; phone: string | null; prompt_dismissed_at: string | null } | null): PhoneRead {
+    return { userId, status: phoneStatusOf(row), number: row?.phone ?? null, promptDismissed: !!row?.prompt_dismissed_at }
+}
+
 installWorkspaceHeader()
 
 export type SessionContextValue = {
@@ -91,8 +97,12 @@ export type SessionContextValue = {
     memberNotificationPrefs?: MemberNotificationPrefs
     workspaces: Workspace[]
     session: Session | null
-    // `null` until it is read, like `unknown` for the wall.
+    // `null` until it is read.
     phoneStatus: PhoneStatus | null
+    // The number on the account's row, verified or not: the prompt fills its field with it.
+    phoneNumber: string | null
+    // "Later" was answered to the prompt that asks for the number.
+    phonePromptDismissed: boolean
     refreshPhoneStatus: () => Promise<void>
     loading: boolean
     signOut: () => Promise<void>
@@ -119,7 +129,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     const [answersReads, setAnswersReads] = useState(0)
     const [workspaces, setWorkspaces] = useState<Workspace[]>([])
     const [session, setSession] = useState<Session | null>(null)
-    const [phoneRead, setPhoneRead] = useState<{ userId: string; status: PhoneStatus } | null>(null)
+    const [phoneRead, setPhoneRead] = useState<PhoneRead | null>(null)
     const [userLoading, setUserLoading] = useState(true)
     const [workspaceLoading, setWorkspaceLoading] = useState(true)
     const supabase = createClient()
@@ -330,8 +340,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     // that asks for it. Read once the signup is stamped, so an account being born is read as itself.
     const readPhoneStatus = useCallback(async () => {
         if (!accountId) return null
-        const { data } = await selectMaybeSingle(supabase, 'user_phones', PHONE_STATUS_COLUMNS, { user_id: accountId })
-        return { userId: accountId, status: phoneStatusOf(data) }
+        const { data } = await selectMaybeSingle(supabase, 'user_phones', [...PHONE_STATUS_COLUMNS, 'phone', 'prompt_dismissed_at'] as const, { user_id: accountId })
+        return phoneReadOf(accountId, data)
     }, [accountId])
     useEffect(() => {
         if (signedUpAt) void readPhoneStatus().then(setPhoneRead)
@@ -346,13 +356,13 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         enabled: !!accountId,
         // The first read above runs once the signup is known, alongside the join.
         resyncOnFirstJoin: false,
-        onInsert: row => setPhoneRead({ userId: row.user_id, status: phoneStatusOf(row) }),
-        onUpdate: row => setPhoneRead({ userId: row.user_id, status: phoneStatusOf(row) }),
+        onInsert: row => setPhoneRead(phoneReadOf(row.user_id, row)),
+        onUpdate: row => setPhoneRead(phoneReadOf(row.user_id, row)),
         onResync: () => {
             if (signedUpAt) void refreshPhoneStatus()
         },
     })
-    const phoneStatus = accountId && phoneRead?.userId === accountId ? phoneRead.status : null
+    const phone = accountId && phoneRead?.userId === accountId ? phoneRead : null
 
     useRealtimeSubscription('users', {
         channelId: 'user-provider',
@@ -514,8 +524,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
 
     // A new value only when something in it changed: every `useSession()` renders again with it.
     const value = useMemo<SessionContextValue>(
-        () => ({ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStatus, refreshPhoneStatus, loading, signOut: stableSignOut, refreshWorkspace, refreshUser }),
-        [user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStatus, refreshPhoneStatus, loading, stableSignOut, refreshWorkspace, refreshUser],
+        () => ({ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStatus: phone?.status ?? null, phoneNumber: phone?.number ?? null, phonePromptDismissed: phone?.promptDismissed ?? false, refreshPhoneStatus, loading, signOut: stableSignOut, refreshWorkspace, refreshUser }),
+        [user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phone, refreshPhoneStatus, loading, stableSignOut, refreshWorkspace, refreshUser],
     )
 
     return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>

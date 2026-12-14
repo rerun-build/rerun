@@ -4170,6 +4170,7 @@ export type Database = {
           contact_consent_at: string | null
           last_sent_at: string | null
           phone: string | null
+          prompt_dismissed_at: string | null
           required_at: string
           send_count: number
           send_window_started_at: string | null
@@ -4186,6 +4187,7 @@ export type Database = {
           contact_consent_at?: string | null
           last_sent_at?: string | null
           phone?: string | null
+          prompt_dismissed_at?: string | null
           required_at?: string
           send_count?: number
           send_window_started_at?: string | null
@@ -4202,6 +4204,7 @@ export type Database = {
           contact_consent_at?: string | null
           last_sent_at?: string | null
           phone?: string | null
+          prompt_dismissed_at?: string | null
           required_at?: string
           send_count?: number
           send_window_started_at?: string | null

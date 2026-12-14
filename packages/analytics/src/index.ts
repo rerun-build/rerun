@@ -35,7 +35,7 @@ export function expertDistinctId(expert: { id: string; email?: string | null }):
 
 // A phone number typed to sign in, the one the wall asks of an account that already exists, or the
 // one an account moves to from its settings.
-export type PhoneVerificationContext = 'sign_in' | 'wall' | 'settings'
+export type PhoneVerificationContext = 'sign_in' | 'prompt' | 'settings'
 export type CaptchaProvider = 'turnstile' | 'hcaptcha'
 export type PhoneDeliveryStatus = 'sent' | 'delivered' | 'undelivered' | 'failed' | 'verified'
 
@@ -191,6 +191,10 @@ export interface AnalyticsEventMap {
     captcha_puzzle_solved: Record<string, never>
     // `code` is the one typed in the form, `link` the button of the same email.
     email_verification_completed: { via: 'code' | 'link'; delay_seconds?: number }
+    // The number asked once in the app, right after the first coworker of a trial. Viewed and
+    // dismissed here, its code sent and verified under `phone_verification_*` with context `prompt`.
+    phone_prompt_viewed: Record<string, never>
+    phone_prompt_dismissed: Record<string, never>
     phone_verification_sent: { channel: 'sms' | 'whatsapp'; context: PhoneVerificationContext }
     phone_verification_completed: { channel: 'sms' | 'whatsapp'; context: PhoneVerificationContext }
     // A "Send by…" that sent nothing: `reason` is the server's refusal, or `captcha_timeout`,

@@ -9,9 +9,8 @@ import { extendTrial, subscriptionHasCard } from '@rerun/cloud/billing.server'
 import { listConnections, listSchedules } from '@/lib/engine/client'
 import { GETTING_STARTED_EVENT_STEP, type EngineConnection, type EngineCreatedEvent } from '@/lib/engine/types'
 import { GETTING_STARTED_REWARD_DAYS, GETTING_STARTED_STEPS, isComplete, progressOf, type GettingStartedItem, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
-import { PHONE_STATUS_COLUMNS, phoneStatusOf, type PhoneStatus } from '@rerun/cloud/phone'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
+import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
 import { resolveWorkspaceOwner } from './workspace-owner.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
@@ -19,7 +18,7 @@ import { findWorkspaceEngine } from './workspace-engine.service'
 // triggers for agents and invitations, the engine webhook for AI connections and schedules, the
 // card form and the Stripe webhook for the payment method. What is left here is writing those
 // rows, reporting them to analytics, catching up on what happened before any of them existed, and
-// granting the trial days once all five are in, with the phone of an account that was asked for one.
+// granting the trial days once all five are in.
 
 type GettingStartedInsert = Database['public']['Tables']['workspace_getting_started']['Insert']
 type GettingStartedUpdate = Database['public']['Tables']['workspace_getting_started']['Update']
@@ -98,11 +97,6 @@ export async function restoreGettingStarted(supabase: ServiceRoleClient, workspa
 }
 
 /** A read that fails counts as a number never asked for, the same as the wall does. */
-async function readPhoneStatus(supabase: ServiceRoleClient, userId: string): Promise<PhoneStatus> {
-    const { data } = await selectMaybeSingle(supabase, 'user_phones', PHONE_STATUS_COLUMNS, { user_id: userId })
-    return phoneStatusOf(data)
-}
-
 /** The engine webhook's side: `token` is the box's RERUN_API_KEY, which names its workspace. */
 export async function recordGettingStartedEvent(workspaceId: number, event: EngineCreatedEvent['event']): Promise<void> {
     const step = GETTING_STARTED_EVENT_STEP[event]
@@ -171,16 +165,11 @@ export async function catchUpPaymentMethod(supabase: ServiceRoleClient, workspac
 }
 
 /**
- * Adds the trial days once, when the steps are in and a trial is still running. The phone is the
- * owner's, whose trial it is, whichever member's board asked: an owner whose signup asked for a
- * number has to have verified it. The `reward` row is claimed before Stripe is called, so two tabs
+ * Adds the trial days once, when the steps are in and a trial is still running. The `reward` row is claimed before Stripe is called, so two tabs
  * reaching the end together extend it once; a failed call releases the claim for the next attempt.
  */
 export async function grantGettingStartedReward(supabase: ServiceRoleClient, workspaceId: number, items: ReadonlySet<GettingStartedItem>): Promise<void> {
     if (items.has('reward') || !isComplete(progressOf(items, null))) return
-
-    const owner = await resolveWorkspaceOwner(workspaceId)
-    if (!isComplete(progressOf(items, owner ? await readPhoneStatus(supabase, owner.userId) : 'none'))) return
 
     const { data: workspace } = await selectSingle(supabase, 'workspaces', ['subscription_status', 'stripe_subscription_id'] as const, { id: workspaceId })
     if (workspace?.subscription_status !== 'trialing' || !workspace.stripe_subscription_id) return
@@ -202,6 +191,7 @@ export async function grantGettingStartedReward(supabase: ServiceRoleClient, wor
     }
 
     try {
+        const owner = await resolveWorkspaceOwner(workspaceId)
         if (owner) await captureServer(owner.email, 'trial_extended', { days: GETTING_STARTED_REWARD_DAYS, source: 'getting_started' }, { uuid: deterministicUuid(`trial_extended:getting_started:${workspaceId}`) })
     } catch (err) {
         console.error('[getting started] reward capture failed', err)

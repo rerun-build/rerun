@@ -47,7 +47,7 @@ const refused = <Failure extends string>(error: Failure, retryAfterSeconds?: num
 // The caller's and everybody's counts are not given back: an attempt is what they measure.
 // `account` is who asks, when someone signed in is moving to this number. `app` is set when the code is
 // asked from the mobile app rather than the web.
-export async function startPhoneSignIn(phone: string, channel: VerificationChannel, ip: string, language: string | null = null, account: { id: string; context: 'settings' } | null = null, app: SignInApp | null = null): Promise<PhoneSignInStart> {
+export async function startPhoneSignIn(phone: string, channel: VerificationChannel, ip: string, language: string | null = null, account: { id: string; context: PhoneChangeContext } | null = null, app: SignInApp | null = null): Promise<PhoneSignInStart> {
     const supabase = createServiceRoleClient()
     const { data: row, error: readError } = await selectMaybeSingle(supabase, 'phone_sign_in_sends', SEND_COLUMNS, { phone })
     if (readError) return refused('unavailable')
@@ -209,16 +209,17 @@ async function signInWithNumber(session: SupabaseClient<Database>, phone: string
 }
 
 export type PhoneChangeFailure = PhoneSignInFailure | 'taken' | 'same_number'
+export type PhoneChangeContext = 'settings' | 'prompt'
 export type PhoneChangeStart = { ok: true; channel: VerificationChannel } | PhoneRefusal<PhoneChangeFailure>
 export type PhoneChangeResult = { ok: true } | PhoneRefusal<PhoneChangeFailure>
 
 // Nothing is written on the account until the code proves the number: its verified row keeps the
 // old one, so the phone step of the signup never comes back up while a change is under way. The
 // sends are counted per number, on the ledger signing in already keeps.
-export async function startPhoneChange(account: PhoneAccount, phone: string, channel: VerificationChannel, ip: string, language: string | null = null): Promise<PhoneChangeStart> {
+export async function startPhoneChange(account: PhoneAccount, phone: string, channel: VerificationChannel, ip: string, language: string | null = null, context: PhoneChangeContext = 'settings'): Promise<PhoneChangeStart> {
     const standing = await phoneStandingFor(createServiceRoleClient(), account, phone)
     if (standing !== 'free') return refused(standing)
-    return startPhoneSignIn(phone, channel, ip, language, { id: account.id, context: 'settings' })
+    return startPhoneSignIn(phone, channel, ip, language, { id: account.id, context })
 }
 
 export async function completePhoneChange(account: PhoneAccount, phone: string, code: string, channel: VerificationChannel): Promise<PhoneChangeResult> {

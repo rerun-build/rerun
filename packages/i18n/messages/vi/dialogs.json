@@ -1006,5 +1006,10 @@
             "vaultAccessChanged": "Đã đổi người có thể dùng {target}",
             "soulChanged": "Đã chỉnh sửa soul của {target}"
         }
+    },
+    "phonePrompt": {
+        "title": "Coworker của bạn trên WhatsApp",
+        "description": "Nhận kết quả của các coworker và yêu cầu phê duyệt của họ qua WhatsApp trong thời gian dùng thử.",
+        "later": "Để sau"
     }
 }
