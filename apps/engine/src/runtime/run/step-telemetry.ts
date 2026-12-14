@@ -1,5 +1,11 @@
+import type { LanguageModelMiddleware } from 'ai'
 import { insertRunStep, insertToolCall } from '../../db/repos/telemetry.js'
 import { newId, nowIso } from '../../lib/ids.js'
+import { parseJsonOr } from '../../lib/json.js'
+
+type WrapStream = NonNullable<LanguageModelMiddleware['wrapStream']>
+type StreamResult = Awaited<ReturnType<Parameters<WrapStream>[0]['doStream']>>
+type StreamPart = StreamResult['stream'] extends ReadableStream<infer Part> ? Part : never
 
 function safeJson(value: unknown): string | null {
     if (value === undefined) return null
@@ -10,18 +16,75 @@ function safeJson(value: unknown): string | null {
     }
 }
 
+type ToolCallLike = { toolCallId?: string; toolName: string; input?: unknown }
+type ToolResultLike = { toolCallId?: string; output?: unknown; isError?: boolean }
+
 type StepLike = {
     finishReason?: string
     text?: string
     usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number; reasoningTokens?: number; cachedInputTokens?: number; inputTokenDetails?: { cacheWriteTokens?: number } }
     providerMetadata?: unknown
-    toolCalls?: Array<{ toolCallId?: string; toolName: string; input?: unknown }>
-    toolResults?: Array<{ toolCallId?: string; output?: unknown }>
+    toolCalls?: ToolCallLike[]
+    toolResults?: ToolResultLike[]
 }
 
-type StepTelemetry = { agentId: string; sessionId: string; runId: string; provider: string; model: string; stepNumber: number; durationMs: number; costMicros: number | null }
+type RunRef = { agentId: string; sessionId: string; runId: string }
+type StepTelemetry = RunRef & { provider: string; model: string; stepNumber: number; durationMs: number; costMicros: number | null }
 
-export async function recordStepTelemetry({ agentId, sessionId, runId, provider, model, stepNumber, durationMs, costMicros }: StepTelemetry, step: StepLike): Promise<void> {
+export async function recordToolCall({ agentId, sessionId, runId }: RunRef, stepNumber: number, call: ToolCallLike, result: ToolResultLike | undefined): Promise<void> {
+    await insertToolCall(agentId, {
+        id: newId(),
+        runId,
+        agentId,
+        sessionId,
+        stepNumber,
+        toolCallId: call.toolCallId ?? null,
+        toolName: call.toolName,
+        inputJson: safeJson(call.input),
+        resultJson: result ? safeJson(result.output) : null,
+        isError: result && !result.isError ? 0 : 1,
+        durationMs: null,
+        createdAt: nowIso(),
+    })
+}
+
+export type LiveToolCall = { toolCallId: string; toolName: string; input: unknown; output: unknown; isError: boolean }
+
+// A CLI runs its own tools inside one step that lasts the whole turn. The raw stream is read rather
+// than `onChunk`: the SDK turns a failed result into a `tool-error`, which `onChunk` never sees, and
+// drops the `preliminary` flag of the command output Codex streams before a call ends.
+export function liveToolCallMiddleware(onResult: (call: LiveToolCall) => void): LanguageModelMiddleware {
+    return {
+        specificationVersion: 'v3',
+        async wrapStream({ doStream }) {
+            const result = await doStream()
+            const calls = new Map<string, { toolName: string; input: unknown }>()
+            return {
+                ...result,
+                stream: result.stream.pipeThrough(
+                    new TransformStream<StreamPart, StreamPart>({
+                        transform(part, controller) {
+                            controller.enqueue(part)
+                            if (part.type === 'tool-call' && part.providerExecuted) {
+                                calls.set(part.toolCallId, { toolName: part.toolName, input: part.input === '' ? {} : parseJsonOr(part.input, part.input) })
+                                return
+                            }
+                            if (part.type !== 'tool-result' || part.preliminary) return
+                            const call = calls.get(part.toolCallId)
+                            if (!call) return
+                            calls.delete(part.toolCallId)
+                            onResult({ toolCallId: part.toolCallId, ...call, output: part.result, isError: part.isError === true })
+                        },
+                    }),
+                ),
+            }
+        },
+    }
+}
+
+// `recorded`: the calls a CLI turn already wrote as their results came back, while its single step ran.
+export async function recordStepTelemetry(telemetry: StepTelemetry, step: StepLike, recorded: ReadonlySet<string> = new Set()): Promise<void> {
+    const { agentId, sessionId, runId, provider, model, stepNumber, durationMs, costMicros } = telemetry
     const calls = step.toolCalls ?? []
     const results = step.toolResults ?? []
     await insertRunStep(agentId, {
@@ -46,20 +109,7 @@ export async function recordStepTelemetry({ agentId, sessionId, runId, provider,
         createdAt: nowIso(),
     })
     for (const call of calls) {
-        const result = results.find(r => r.toolCallId === call.toolCallId)
-        await insertToolCall(agentId, {
-            id: newId(),
-            runId,
-            agentId,
-            sessionId,
-            stepNumber,
-            toolCallId: call.toolCallId ?? null,
-            toolName: call.toolName,
-            inputJson: safeJson(call.input),
-            resultJson: result ? safeJson(result.output) : null,
-            isError: result ? 0 : 1,
-            durationMs: null,
-            createdAt: nowIso(),
-        })
+        if (call.toolCallId && recorded.has(call.toolCallId)) continue
+        await recordToolCall(telemetry, stepNumber, call, results.find(r => r.toolCallId === call.toolCallId))
     }
 }

@@ -204,6 +204,12 @@ describe('GET /agents/:id/runs/:rid', () => {
         expect(steps.steps.map(s => s.id)).toEqual(['step-1', 'step-2'])
         const tools = (await (await api(`/runs/${rid}/tools`)).json()) as { tools: { toolName: string }[] }
         expect(tools.tools.map(t => t.toolName)).toEqual(['web_fetch'])
+        expect(await (await api(`/runs/${rid}`)).json()).toMatchObject({ toolCallCount: 1, lastToolCallAt: createdAt })
+    })
+
+    it('counts no tool call on a run that made none', async () => {
+        const rid = await seedRun(id, sessionId)
+        expect(await (await api(`/runs/${rid}`)).json()).toMatchObject({ toolCallCount: 0, lastToolCallAt: null })
     })
 })
 

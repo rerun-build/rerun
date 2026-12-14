@@ -1901,7 +1901,9 @@ them out: it only holds the agent's own turns.
 ### `GET /agents/:id/runs/:rid`
 
 One run plus its final assistant `output` (the text produced during the run, from the session
-transcript). For a script's run, `output` is the end of what the command printed. `404` if the run is unknown or belongs to another agent.
+transcript). For a script's run, `output` is the end of what the command printed. `toolCallCount` and
+`lastToolCallAt` are the tool calls written so far and when the last of them came back (`null` before
+the first): on `claude` and `codex` they move while the turn runs, see `/tools` below. `404` if the run is unknown or belongs to another agent.
 
 To see the full transcript (tool calls included), use the run's `sessionId` with
 `GET /agents/:id/sessions/:sid/messages`.
@@ -1927,7 +1929,11 @@ it shares that number with a model step.
 ### `GET /agents/:id/runs/:rid/tools`
 
 `{ "tools": [...] }`, one per tool call in order: `stepNumber`, `toolCallId`, `toolName`,
-`inputJson`, `resultJson`, `isError`, `durationMs`.
+`inputJson`, `resultJson`, `isError`, `durationMs`, `createdAt`.
+
+A call is written once its step ends, except on `claude` and `codex`: the CLI runs its own tools inside
+one step that lasts the whole turn, so each of them is written as soon as its result comes back, a
+failed one included (`isError: 1`), and a run read in the middle of its turn already lists what it did.
 
 ### `POST /agents/:id/runs/:rid/cancel`
 

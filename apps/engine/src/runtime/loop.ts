@@ -47,7 +47,7 @@ import { classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFi
 import { prepareRun } from './run/preparation.js'
 import { settleRun, type Settlement } from './run/settlement.js'
 import type { AttemptState } from './run/state.js'
-import { recordStepTelemetry } from './run/step-telemetry.js'
+import { liveToolCallMiddleware, recordStepTelemetry, recordToolCall, type LiveToolCall } from './run/step-telemetry.js'
 import { continuationTurn, modelTurnText, turnContext, userTurn } from './run/turn-message.js'
 
 // `awaitingHuman`: the turn ended on a card (a question, an approval) and the work it was for has
@@ -377,8 +377,20 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const toolLoop = toolLoopGuard(loop => bestEffort(settle({ kind: 'error', error: loop, errorCode: null, messages: streamed.messages() }), 'tool loop stop failed', { agent: agent.id, run: run.id }), { agent: agent.id, run: run.id, provider, model })
         let lastStepAt = Date.now()
         let runCostMicros: number | null = null
+        // A CLI runs its own tools inside one step that lasts the whole turn: each call is written as
+        // its result comes back, or a run read mid-turn shows no step, no tool and no token (RER-1097).
+        const liveToolCalls = new Set<string>()
+        let liveToolWrites = Promise.resolve()
+        const recordLiveToolCall = (call: LiveToolCall): void => {
+            if (liveToolCalls.has(call.toolCallId)) return
+            liveToolCalls.add(call.toolCallId)
+            const stepNumber = state.steps + 1
+            liveToolWrites = liveToolWrites
+                .then(() => recordToolCall({ agentId: agent.id, sessionId, runId: run.id }, stepNumber, call, call))
+                .catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'recording a tool call mid-turn failed'))
+        }
         const result = streamText({
-            model: resolvedModel.model,
+            model: runtime.cli ? wrapLanguageModel({ model: resolvedModel.model, middleware: liveToolCallMiddleware(recordLiveToolCall) }) : resolvedModel.model,
             system: cached.system,
             messages: cached.messages,
             providerOptions: mergeProviderOptions(mergeProviderOptions(mergeProviderOptions(cached.providerOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort)), resumeThreadId ? { 'codex-app-server': { threadId: resumeThreadId } } : undefined),
@@ -416,7 +428,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                 const stepCostMicros = costMicrosFrom(step.providerMetadata)
                 if (stepCostMicros !== null) runCostMicros = (runCostMicros ?? 0) + stepCostMicros
                 await bumpRunStep(agent.id, run.id, state.steps).catch(err => logger.warn({ err, agent: agent.id, run: run.id }, 'bumping the run step failed'))
-                await recordStepTelemetry({ agentId: agent.id, sessionId, runId: run.id, provider, model, stepNumber: state.steps, durationMs, costMicros: stepCostMicros }, step).catch(err => logger.warn({ err, agent: agent.id }, 'record step telemetry failed'))
+                await liveToolWrites
+                await recordStepTelemetry({ agentId: agent.id, sessionId, runId: run.id, provider, model, stepNumber: state.steps, durationMs, costMicros: stepCostMicros }, step, liveToolCalls).catch(err => logger.warn({ err, agent: agent.id }, 'record step telemetry failed'))
             },
             onError: async ({ error }) => {
                 if (controller.signal.aborted) {

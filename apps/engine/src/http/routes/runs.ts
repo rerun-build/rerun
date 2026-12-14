@@ -1,6 +1,6 @@
 import { Hono } from 'hono'
 import { aggregateUsageByDay, cancelRun, getRun, listRunsByAgent, SCRIPT_RUN_SESSION_ID } from '../../db/repos/runs.js'
-import { listRunSteps, listToolCalls } from '../../db/repos/telemetry.js'
+import { listRunSteps, listToolCalls, toolCallProgress } from '../../db/repos/telemetry.js'
 import { collectAssistantText } from '../../db/repos/messages.js'
 import { resumeStreamResponse } from '../../runtime/stream.js'
 import { abortRun } from '../../runtime/run-control.js'
@@ -103,6 +103,6 @@ runRoutes.get('/:rid', async c => {
     if (!run || run.agentId !== agentId) return c.json({ error: 'run not found' }, 404)
     const { scriptOutput, ...row } = run
     // A script run has no conversation: what it printed is its output.
-    const output = run.sessionId === SCRIPT_RUN_SESSION_ID ? scriptOutput : await collectAssistantText(agentId, run.sessionId, run.startedAt, run.finishedAt)
-    return c.json({ ...row, output })
+    const [output, progress] = await Promise.all([run.sessionId === SCRIPT_RUN_SESSION_ID ? scriptOutput : collectAssistantText(agentId, run.sessionId, run.startedAt, run.finishedAt), toolCallProgress(agentId, rid)])
+    return c.json({ ...row, output, toolCallCount: progress.count, lastToolCallAt: progress.lastAt })
 })

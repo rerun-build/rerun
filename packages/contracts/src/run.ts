@@ -33,7 +33,12 @@ export type Run = z.infer<typeof runSchema>
 
 export const runsListSchema = z.object({ runs: z.array(runSchema) })
 
-export const runDetailSchema = runSchema.extend({ output: z.string().nullable().optional() })
+export const runDetailSchema = runSchema.extend({
+    output: z.string().nullable().optional(),
+    // The calls written so far and when the last one came back; absent on an engine without them.
+    toolCallCount: z.number().optional(),
+    lastToolCallAt: z.string().nullable().optional(),
+})
 export type RunDetail = z.infer<typeof runDetailSchema>
 
 // The `finishReason` of the row a compaction's summary call leaves among a run's steps. It carries
