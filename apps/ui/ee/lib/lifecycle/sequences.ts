@@ -34,6 +34,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'agency_white_label',
     'agency_white_label_followup',
     'agency_cancelled',
+    'trustpilot_invite',
     'trial_started',
     'payment_failed',
 ] as const
@@ -144,6 +145,9 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     agency_white_label: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
     agency_white_label_followup: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
     agency_cancelled: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
+    // A review on Trustpilot, asked of every customer at the same moment of their plan whatever they
+    // think of it: Trustpilot forbids inviting only the happy ones. Once per person, for life.
+    trustpilot_invite: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 7 * DAY, rank: 16 },
     // Fired inline when the trial starts, never by the sweeper: it is a receipt, and a receipt that
     // arrives fifteen minutes late is a worse receipt.
     trial_started: { category: 'billing', scope: 'workspace', urgent: true, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 99 },
@@ -217,6 +221,12 @@ export const USAGE_DROP_EVERY_MS = 30 * DAY
 export const AGENCY_WHITE_LABEL_AFTER_MS = 7 * DAY
 export const AGENCY_FOLLOWUP_AFTER_MS = 14 * DAY
 export const AGENCY_CANCELLED_AFTER_MS = 3 * DAY
+
+// When the review is asked for: three days after the second payment of a monthly plan, a month into
+// a yearly one, 45 days into a lifetime deal.
+export const TRUSTPILOT_AFTER_SECOND_PAYMENT_MS = 3 * DAY
+export const TRUSTPILOT_YEARLY_AFTER_MS = 30 * DAY
+export const TRUSTPILOT_LIFETIME_AFTER_MS = 45 * DAY
 
 // One non-urgent email a day per recipient, whatever the sequence.
 export const LIFECYCLE_DAILY_CAP_MS = DAY

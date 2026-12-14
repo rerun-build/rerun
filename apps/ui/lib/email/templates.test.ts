@@ -138,7 +138,7 @@ const AGENCY_APP = 'https://agents.nordlys.no'
 
 // Rerun's own programs, which no organization ever sends.
 // Rerun's own offers, never sent under an organization's brand.
-const RERUN_ONLY = /^(lifetime-code|partner-offer|agency-white-label)\//
+const RERUN_ONLY = /^(lifetime-code|partner-offer|agency-white-label|trustpilot-invite)\//
 
 type BrandedElement = React.ReactElement<{ brand?: Brand; locale?: string }>
 

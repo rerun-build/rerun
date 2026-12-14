@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "Coworker AI cho khách hàng của bạn, dưới thương hiệu của chính bạn",
         "agencyWhiteLabelFollowup": "Đừng dựng lại agent AI cho từng khách hàng nữa",
         "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} dưới thương hiệu của chính bạn",
+        "trustpilotInvite": "{brand} dùng có ổn với bạn không?",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -518,5 +519,13 @@
         },
         "button": "Xem white label",
         "footnote": "Muốn trao đổi trước? <call>Đặt một cuộc gọi</call>, không bắt buộc."
+    },
+    "trustpilotInvite": {
+        "preview": "Hai phút trên Trustpilot, dù bạn nghĩ gì",
+        "heading": "{brand} dùng có ổn với bạn không?",
+        "headingNamed": "{firstName}, {brand} dùng có ổn với bạn không?",
+        "body": "Dù bạn nghĩ gì, một đánh giá trên Trustpilot cho các nhóm sau biết điều cần mong đợi, và cho chúng tôi biết cần sửa gì. Chỉ mất hai phút.",
+        "button": "Viết đánh giá",
+        "footnote": "Chúng tôi chỉ hỏi mỗi khách hàng một lần, ở cùng một thời điểm của gói, và đọc mọi đánh giá."
     }
 }

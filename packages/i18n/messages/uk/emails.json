@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "Колеги на основі ШІ для ваших клієнтів, під вашим власним брендом",
         "agencyWhiteLabelFollowup": "Годі щоразу будувати агентів ШІ для кожного клієнта",
         "agencyWhiteLabelCancelled": "Перш ніж піти: {brand} під вашим власним брендом",
+        "trustpilotInvite": "Як вам {brand}?",
         "organizationBillingTrialStarted": "Безкоштовний пробний період {organization} розпочато",
         "organizationBillingTrialEnding": "Безкоштовний пробний період {organization} завершується завтра"
     },
@@ -518,5 +519,13 @@
         },
         "button": "Переглянути white label",
         "footnote": "Хочете спершу поговорити? <call>Запишіться на дзвінок</call>, це необов'язково."
+    },
+    "trustpilotInvite": {
+        "preview": "Дві хвилини на Trustpilot, що б ви не думали",
+        "heading": "Як вам {brand}?",
+        "headingNamed": "{firstName}, як вам {brand}?",
+        "body": "Що б ви не думали, відгук на Trustpilot підказує наступним командам, чого чекати, а нам, що виправити. Це займає дві хвилини.",
+        "button": "Написати відгук",
+        "footnote": "Ми питаємо кожного клієнта один раз, у той самий момент його плану, і читаємо кожен відгук."
     }
 }

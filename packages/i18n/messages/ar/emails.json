@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "زملاء بالذكاء الاصطناعي لعملائك، تحت علامتك التجارية",
         "agencyWhiteLabelFollowup": "توقف عن إعادة بناء وكلاء الذكاء الاصطناعي لكل عميل",
         "agencyWhiteLabelCancelled": "قبل أن تغادر: {brand} تحت علامتك التجارية",
+        "trustpilotInvite": "كيف يسير {brand} معك؟",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -518,5 +519,13 @@
         },
         "button": "عرض العلامة البيضاء",
         "footnote": "هل تفضّل التحدث أولًا؟ <call>احجز مكالمة</call>، وهي اختيارية."
+    },
+    "trustpilotInvite": {
+        "preview": "دقيقتان على Trustpilot، مهما كان رأيك",
+        "heading": "كيف يسير {brand} معك؟",
+        "headingNamed": "{firstName}، كيف يسير {brand} معك؟",
+        "body": "مهما كان رأيك، فإن تقييمًا على Trustpilot يخبر الفرق التالية بما تتوقعه، ويخبرنا بما يجب إصلاحه. يستغرق دقيقتين.",
+        "button": "اكتب تقييمًا",
+        "footnote": "نسأل كل عميل مرة واحدة فقط، في النقطة نفسها من خطته، ونقرأ كل تقييم."
     }
 }

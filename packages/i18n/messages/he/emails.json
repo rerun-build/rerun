@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "עמיתי AI ללקוחות שלך, תחת המותג שלך",
         "agencyWhiteLabelFollowup": "תפסיק לבנות מחדש סוכני AI לכל לקוח",
         "agencyWhiteLabelCancelled": "לפני שאתה הולך: {brand} תחת המותג שלך",
+        "trustpilotInvite": "איך {brand} עובד בשבילך?",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -518,5 +519,13 @@
         },
         "button": "לצפייה בתווית הלבנה",
         "footnote": "רוצה לדבר על זה קודם? <call>קבע שיחה</call>, זה לא חובה."
+    },
+    "trustpilotInvite": {
+        "preview": "שתי דקות ב-Trustpilot, לא משנה מה דעתך",
+        "heading": "איך {brand} עובד בשבילך?",
+        "headingNamed": "{firstName}, איך {brand} עובד בשבילך?",
+        "body": "לא משנה מה דעתך, ביקורת ב-Trustpilot אומרת לצוותים הבאים למה לצפות, ואומרת לנו מה לתקן. זה לוקח שתי דקות.",
+        "button": "כתיבת ביקורת",
+        "footnote": "אנחנו שואלים כל לקוח פעם אחת, באותה נקודה של התוכנית שלו, וקוראים כל ביקורת."
     }
 }

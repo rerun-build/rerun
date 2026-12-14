@@ -114,6 +114,9 @@ export type { UsageDropProps } from "../emails/usage-drop";
 export { default as AgencyWhiteLabel } from "../emails/agency-white-label";
 export type { AgencyWhiteLabelProps, AgencyWhiteLabelVariant } from "../emails/agency-white-label";
 
+export { default as TrustpilotInvite } from "../emails/trustpilot-invite";
+export type { TrustpilotInviteProps } from "../emails/trustpilot-invite";
+
 
 export { EMAIL_PREVIEWS, findEmailPreview } from "./previews";
 export type { EmailPreview } from "./previews";

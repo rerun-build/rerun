@@ -32,6 +32,7 @@ import {
     sendTrialEndedEmail,
     sendTrialEndingEmail,
     sendTrialFinalNoticeEmail,
+    sendTrustpilotInviteEmail,
     sendUsageDropEmail,
     sendUsageReviewEmail,
     sendWorkspacePausedEmail,
@@ -75,6 +76,9 @@ type Client = SupabaseClient<Database>
 // The Rerun Academy videos the trial's emails link: building a first coworker, an outreach one.
 const ACADEMY_FIRST_COWORKER_URL = 'https://www.youtube.com/watch?v=4xhNC4LXwNw'
 const ACADEMY_OUTREACH_COWORKER_URL = 'https://www.youtube.com/watch?v=QjsCTyKBfSk'
+
+// Rerun's page on Trustpilot, where a customer writes their review.
+const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/evaluate/rerun.build'
 
 // Rerun's own pages for agencies: the white label, a call that is never required, and the two Academy
 // videos the agency emails are built around.
@@ -276,6 +280,10 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const videoUrl = variant === 'followup' ? AGENCY_LINKS.rebuildVideo : AGENCY_LINKS.whiteLabelVideo
             return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
         }
+
+        case 'trustpilot_invite':
+            if (isWhiteLabel(brand)) return { skip: 'a review of Rerun has no place under another brand' }
+            return { send: () => sendTrustpilotInviteEmail(to, { firstName: recipient.firstName, reviewUrl: TRUSTPILOT_REVIEW_URL }) }
 
         case 'agent_recommendations': {
             const answers = (workspace?.onboarding_answers ?? null) as Parameters<typeof recommendTemplates>[1]

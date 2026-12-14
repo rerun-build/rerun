@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "고객을 위한 AI 동료, 나만의 브랜드로",
         "agencyWhiteLabelFollowup": "고객마다 AI 에이전트를 다시 만들지 마세요",
         "agencyWhiteLabelCancelled": "떠나기 전에: 나만의 브랜드로 쓰는 {brand}",
+        "trustpilotInvite": "{brand}, 어떻게 쓰고 계세요?",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -518,5 +519,13 @@
         },
         "button": "화이트 라벨 보기",
         "footnote": "먼저 이야기해 보고 싶으신가요? <call>통화 예약하기</call>, 선택 사항이에요."
+    },
+    "trustpilotInvite": {
+        "preview": "어떻게 생각하시든, Trustpilot에서 2분만",
+        "heading": "{brand}, 어떻게 쓰고 계세요?",
+        "headingNamed": "{firstName}님, {brand}, 어떠세요?",
+        "body": "어떻게 생각하시든, Trustpilot 후기는 다음 팀에게 무엇을 기대할지, 저희에게는 무엇을 고쳐야 할지 알려 줘요. 2분이면 돼요.",
+        "button": "후기 쓰기",
+        "footnote": "모든 고객에게 플랜의 같은 시점에 한 번만 부탁드리고, 모든 후기를 읽어요."
     }
 }

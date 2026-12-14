@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "Coworker IA per i tuoi clienti, con il tuo marchio",
         "agencyWhiteLabelFollowup": "Smetti di ricreare agenti IA per ogni cliente",
         "agencyWhiteLabelCancelled": "Prima di andare: {brand} con il tuo marchio",
+        "trustpilotInvite": "Come ti trovi con {brand}?",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -518,5 +519,13 @@
         },
         "button": "Scopri il white label",
         "footnote": "Preferisci parlarne prima? <call>Prenota una chiamata</call>, è facoltativo."
+    },
+    "trustpilotInvite": {
+        "preview": "Due minuti su Trustpilot, qualunque sia la tua opinione",
+        "heading": "Come ti trovi con {brand}?",
+        "headingNamed": "{firstName}, come ti trovi con {brand}?",
+        "body": "Qualunque sia la tua opinione, una recensione su Trustpilot dice ai prossimi team cosa aspettarsi e a noi cosa correggere. Ci vogliono due minuti.",
+        "button": "Scrivi una recensione",
+        "footnote": "Lo chiediamo una sola volta a ogni cliente, nello stesso momento del suo piano, e leggiamo ogni recensione."
     }
 }

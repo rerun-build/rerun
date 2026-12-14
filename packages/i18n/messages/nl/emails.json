@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "AI-coworkers voor je klanten, onder je eigen merk",
         "agencyWhiteLabelFollowup": "Stop met het opnieuw bouwen van AI-agents voor elke klant",
         "agencyWhiteLabelCancelled": "Voor je gaat: {brand} onder je eigen merk",
+        "trustpilotInvite": "Hoe bevalt {brand} je?",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -518,5 +519,13 @@
         },
         "button": "Bekijk de white label",
         "footnote": "Wil je er eerst over praten? <call>Plan een gesprek</call>, het is optioneel."
+    },
+    "trustpilotInvite": {
+        "preview": "Twee minuten op Trustpilot, wat je er ook van vindt",
+        "heading": "Hoe bevalt {brand} je?",
+        "headingNamed": "{firstName}, hoe bevalt {brand} je?",
+        "body": "Wat je er ook van vindt: een review op Trustpilot vertelt de volgende teams wat ze kunnen verwachten, en ons wat we moeten verbeteren. Het kost twee minuten.",
+        "button": "Schrijf een review",
+        "footnote": "We vragen het elke klant één keer, op hetzelfde punt van het plan, en we lezen elke review."
     }
 }

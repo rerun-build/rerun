@@ -24,7 +24,7 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-helpers'
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
-import { AGENCY_CANCELLED_AFTER_MS, AGENCY_FOLLOWUP_AFTER_MS, AGENCY_WHITE_LABEL_AFTER_MS, ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, REFERRAL_INVITE_AFTER_MS, SUBSCRIPTION_ENDING_LEADS, SWITCH_TO_YEARLY_AFTER_MS, TRIAL_ENDING_LEAD_MS, USAGE_DROP_PAYING_FOR_MS, USAGE_REVIEW_MONTHS, lifecycleFloor } from './sequences'
+import { AGENCY_CANCELLED_AFTER_MS, AGENCY_FOLLOWUP_AFTER_MS, AGENCY_WHITE_LABEL_AFTER_MS, ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, REFERRAL_INVITE_AFTER_MS, SUBSCRIPTION_ENDING_LEADS, SWITCH_TO_YEARLY_AFTER_MS, TRIAL_ENDING_LEAD_MS, TRUSTPILOT_AFTER_SECOND_PAYMENT_MS, TRUSTPILOT_LIFETIME_AFTER_MS, TRUSTPILOT_YEARLY_AFTER_MS, USAGE_DROP_PAYING_FOR_MS, USAGE_REVIEW_MONTHS, lifecycleFloor } from './sequences'
 import { loadSentIndex, rowsOrThrow, sendsFor } from './store'
 
 // Enough to drain any realistic backlog at one email per user per tick, and short enough to keep the
@@ -532,8 +532,11 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             { fromMs: SWITCH_TO_YEARLY_AFTER_MS, toMs: SWITCH_TO_YEARLY_AFTER_MS + LIFECYCLE_SEQUENCES.switch_to_yearly.maxAgeMs },
             { fromMs: REFERRAL_INVITE_AFTER_MS, toMs: REFERRAL_INVITE_AFTER_MS + LIFECYCLE_SEQUENCES.referral_invite.maxAgeMs },
             ...USAGE_REVIEW_WINDOWS,
+            // The renewal a month in, of any length, and the yearly plan's month.
+            { fromMs: 28 * DAY_MS + TRUSTPILOT_AFTER_SECOND_PAYMENT_MS, toMs: 31 * DAY_MS + TRUSTPILOT_AFTER_SECOND_PAYMENT_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs },
+            { fromMs: TRUSTPILOT_YEARLY_AFTER_MS, toMs: TRUSTPILOT_YEARLY_AFTER_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs },
         ]),
-        findRedeemedWithin(supabase, now, USAGE_REVIEW_WINDOWS),
+        findRedeemedWithin(supabase, now, [...USAGE_REVIEW_WINDOWS, { fromMs: TRUSTPILOT_LIFETIME_AFTER_MS, toMs: TRUSTPILOT_LIFETIME_AFTER_MS + LIFECYCLE_SEQUENCES.trustpilot_invite.maxAgeMs }]),
         findSubscribersOfAMonth(supabase, now),
         findSignedUpWithin(supabase, now, [
             { fromMs: AGENCY_WHITE_LABEL_AFTER_MS, toMs: AGENCY_WHITE_LABEL_AFTER_MS + LIFECYCLE_SEQUENCES.agency_white_label.maxAgeMs },

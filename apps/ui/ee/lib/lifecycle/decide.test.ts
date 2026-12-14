@@ -594,8 +594,10 @@ describe('pause_resuming_3d', () => {
 
 describe('switch_to_yearly', () => {
     const lastDays = (count: number) => new Set(Array.from({ length: count }, (_, index) => ago(index * DAY).toISOString().slice(0, 10)))
+    // Asked for a review a year ago: the invitation of the second month would otherwise speak first.
+    const reviewed = sent('trustpilot_invite', { sentAt: ago(400 * DAY) })
     const monthly = (overrides: Partial<LifecycleSnapshot> = {}) =>
-        snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(90 * DAY), planInterval: 'monthly', firstPaidAt: ago(36 * DAY), activeDays: lastDays(15), ...overrides })
+        snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(90 * DAY), planInterval: 'monthly', firstPaidAt: ago(36 * DAY), activeDays: lastDays(15), ...overrides, sent: [reviewed, ...(overrides.sent ?? [])] })
 
     it('offers the yearly plan to a monthly subscriber who comes back most days, between day 35 and day 45', () => {
         expect(pickLifecycleEmail(monthly(), NOW)?.sequenceKey).toBe('switch_to_yearly')
@@ -703,5 +705,33 @@ describe('the agency emails', () => {
         expect(pickLifecycleEmail({ ...cancelling, isFounder: false }, NOW)).toBeNull()
         expect(pickLifecycleEmail({ ...cancelling, sent: [sent('agency_white_label_followup', { sentAt: ago(20 * DAY) })] }, NOW)).toBeNull()
         expect(pickLifecycleEmail({ ...cancelling, cancelRequestedAt: ago(2 * DAY) }, NOW)).toBeNull()
+    })
+})
+
+describe('trustpilot_invite', () => {
+    const customer = (overrides: Partial<LifecycleSnapshot> = {}) => snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(400 * DAY), ...overrides })
+
+    it('asks a monthly customer three days after the second payment', () => {
+        expect(pickLifecycleEmail(customer({ planInterval: 'monthly', firstPaidAt: new Date('2026-07-30T12:00:00.000Z') }), NOW)?.sequenceKey).toBe('trustpilot_invite')
+        expect(pickLifecycleEmail(customer({ planInterval: 'monthly', firstPaidAt: new Date('2026-08-02T12:00:00.000Z') }), NOW)).toBeNull()
+    })
+
+    it('asks a yearly customer a month in, and a lifetime deal 45 days in', () => {
+        expect(pickLifecycleEmail(customer({ planInterval: 'yearly', firstPaidAt: ago(31 * DAY) }), NOW)?.sequenceKey).toBe('trustpilot_invite')
+        expect(pickLifecycleEmail(customer({ planInterval: 'lifetime', lifetimeSince: ago(46 * DAY) }), NOW)?.sequenceKey).toBe('trustpilot_invite')
+        expect(pickLifecycleEmail(customer({ planInterval: 'lifetime', lifetimeSince: ago(40 * DAY) }), NOW)).toBeNull()
+    })
+
+    it('asks whatever the customer thinks, a plan set to cancel included, but only once the second payment went through', () => {
+        const due = customer({ planInterval: 'monthly', firstPaidAt: new Date('2026-07-30T12:00:00.000Z') })
+        expect(pickLifecycleEmail({ ...due, subscriptionCancelAt: ahead(20 * DAY) }, NOW)?.sequenceKey).toBe('trustpilot_invite')
+        expect(pickLifecycleEmail({ ...due, paymentFailedAt: ago(4 * DAY) }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...due, subscriptionEntitled: false }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...due, pauseStartsAt: new Date('2026-08-30T12:00:00.000Z'), pauseEndsAt: ahead(30 * DAY) }, NOW)).toBeNull()
+    })
+
+    it('asks once per person, for life', () => {
+        const due = customer({ planInterval: 'yearly', firstPaidAt: ago(31 * DAY), sent: [sent('trustpilot_invite', { sentAt: ago(700 * DAY) })] })
+        expect(pickLifecycleEmail(due, NOW)).toBeNull()
     })
 })

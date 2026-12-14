@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "Coworkeri AI pentru clienții dumneavoastră, sub propriul brand",
         "agencyWhiteLabelFollowup": "Nu mai recreați agenți AI pentru fiecare client",
         "agencyWhiteLabelCancelled": "Înainte să plecați: {brand} sub propriul brand",
+        "trustpilotInvite": "Cum vă merge cu {brand}?",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -518,5 +519,13 @@
         },
         "button": "Descoperiți white label",
         "footnote": "Preferați să discutăm mai întâi? <call>Programați un apel</call>, este opțional."
+    },
+    "trustpilotInvite": {
+        "preview": "Două minute pe Trustpilot, indiferent ce părere aveți",
+        "heading": "Cum vă merge cu {brand}?",
+        "headingNamed": "{firstName}, cum vă merge cu {brand}?",
+        "body": "Indiferent ce părere aveți, o recenzie pe Trustpilot le spune următoarelor echipe la ce să se aștepte, iar nouă ne spune ce să reparăm. Durează două minute.",
+        "button": "Scrieți o recenzie",
+        "footnote": "Îi întrebăm pe toți clienții o singură dată, în același moment al planului, și citim fiecare recenzie."
     }
 }

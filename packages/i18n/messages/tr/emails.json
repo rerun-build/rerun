@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "Müşterileriniz için yapay zeka coworker'ları, kendi markanız altında",
         "agencyWhiteLabelFollowup": "Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
         "agencyWhiteLabelCancelled": "Ayrılmadan önce: kendi markanız altında {brand}",
+        "trustpilotInvite": "{brand} sizin için nasıl gidiyor?",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -518,5 +519,13 @@
         },
         "button": "White label'ı gör",
         "footnote": "Önce konuşmak ister misiniz? <call>Görüşme ayarlayın</call>, isteğe bağlıdır."
+    },
+    "trustpilotInvite": {
+        "preview": "Ne düşünürseniz düşünün, Trustpilot'ta iki dakika",
+        "heading": "{brand} sizin için nasıl gidiyor?",
+        "headingNamed": "{firstName}, {brand} sizin için nasıl gidiyor?",
+        "body": "Ne düşünürseniz düşünün, Trustpilot'taki bir yorum sonraki ekiplere ne bekleyeceklerini, bize de neyi düzeltmemiz gerektiğini söyler. İki dakika sürer.",
+        "button": "Yorum yaz",
+        "footnote": "Her müşteriye, planının aynı noktasında bir kez soruyoruz ve her yorumu okuyoruz."
     }
 }

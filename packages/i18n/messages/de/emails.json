@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "KI-Coworker für deine Kunden, unter deiner eigenen Marke",
         "agencyWhiteLabelFollowup": "Hör auf, für jeden Kunden neue KI-Agenten zu bauen",
         "agencyWhiteLabelCancelled": "Bevor du gehst: {brand} unter deiner eigenen Marke",
+        "trustpilotInvite": "Wie läuft {brand} für dich?",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
         "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
     },
@@ -518,5 +519,13 @@
         },
         "button": "White Label ansehen",
         "footnote": "Möchtest du vorher darüber sprechen? <call>Buche einen Anruf</call>, das ist freiwillig."
+    },
+    "trustpilotInvite": {
+        "preview": "Zwei Minuten auf Trustpilot, egal was du denkst",
+        "heading": "Wie läuft {brand} für dich?",
+        "headingNamed": "{firstName}, wie läuft {brand} für dich?",
+        "body": "Egal was du denkst: Eine Bewertung auf Trustpilot sagt den nächsten Teams, was sie erwartet, und uns, was wir verbessern müssen. Es dauert zwei Minuten.",
+        "button": "Bewertung schreiben",
+        "footnote": "Wir fragen jeden Kunden einmal, am selben Punkt seines Plans, und lesen jede Bewertung."
     }
 }

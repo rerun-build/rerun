@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "お客様向けのAIコワーカーを、あなた自身のブランドで",
         "agencyWhiteLabelFollowup": "お客様ごとにAIエージェントを作り直すのは、もうやめましょう",
         "agencyWhiteLabelCancelled": "お帰りになる前に：あなた自身のブランドで{brand}を",
+        "trustpilotInvite": "{brand}の使い心地はいかがですか？",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -518,5 +519,13 @@
         },
         "button": "ホワイトラベルを見る",
         "footnote": "先に相談したいですか？ <call>通話を予約</call>できます（任意です）。"
+    },
+    "trustpilotInvite": {
+        "preview": "どんなご意見でも、Trustpilotで2分だけ",
+        "heading": "{brand}の使い心地はいかがですか？",
+        "headingNamed": "{firstName}さん、{brand}の使い心地はいかがですか？",
+        "body": "どんなご意見でも、Trustpilotのレビューは、次に使うチームには何を期待できるかを、私たちには何を直すべきかを教えてくれます。所要時間は2分です。",
+        "button": "レビューを書く",
+        "footnote": "すべてのお客様に、プランの同じタイミングで一度だけお願いしています。すべてのレビューに目を通します。"
     }
 }

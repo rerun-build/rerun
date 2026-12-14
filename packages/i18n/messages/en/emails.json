@@ -103,7 +103,8 @@
         "usageDrop": "What your {brand} coworkers did this month",
         "agencyWhiteLabelIntro": "Run AI coworkers for your clients, under your own brand",
         "agencyWhiteLabelFollowup": "Stop rebuilding AI agents for every client",
-        "agencyWhiteLabelCancelled": "Before you go: {brand} under your own brand"
+        "agencyWhiteLabelCancelled": "Before you go: {brand} under your own brand",
+        "trustpilotInvite": "How is {brand} working for you?"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -541,5 +542,13 @@
         },
         "button": "See the white label",
         "footnote": "Want to talk it through first? <call>Book a call</call>, it is optional."
+    },
+    "trustpilotInvite": {
+        "preview": "Two minutes on Trustpilot, whatever you think of it",
+        "heading": "How is {brand} working for you?",
+        "headingNamed": "{firstName}, how is {brand} working for you?",
+        "body": "Whatever you think of it, a review on Trustpilot tells the next teams what to expect, and tells us what to fix. It takes two minutes.",
+        "button": "Write a review",
+        "footnote": "We ask every customer once, at the same point of their plan, and read every review."
     }
 }

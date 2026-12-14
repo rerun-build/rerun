@@ -24,6 +24,7 @@ import {
     TrialEnding,
     TrialFinalNotice,
     TrialStarted,
+    TrustpilotInvite,
     UsageDrop,
     UsageReview,
     WorkspacePaused,
@@ -272,4 +273,8 @@ export function sendAgencyWhiteLabelEmail(
     input: { variant: AgencyWhiteLabelVariant; firstName: string | null; videoUrl: string; whiteLabelUrl: string; callUrl: string },
 ): Promise<SendEmailResult> {
     return deliver(recipient, AGENCY_KEYS[input.variant], translatorFor(recipient)(AGENCY_SUBJECTS[input.variant]), React.createElement(AgencyWhiteLabel, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendTrustpilotInviteEmail(recipient: Recipient, input: { firstName: string | null; reviewUrl: string }): Promise<SendEmailResult> {
+    return deliver(recipient, 'trustpilot_invite', translatorFor(recipient)('subjects.trustpilotInvite'), React.createElement(TrustpilotInvite, { ...input, ...frameOf(recipient) }))
 }

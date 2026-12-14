@@ -29,6 +29,9 @@ import {
     TRIAL_ENDING_LEAD_MS,
     TRIAL_FINAL_NOTICE_LEAD_MS,
     TRIAL_MARKETING_CAP,
+    TRUSTPILOT_AFTER_SECOND_PAYMENT_MS,
+    TRUSTPILOT_LIFETIME_AFTER_MS,
+    TRUSTPILOT_YEARLY_AFTER_MS,
     USAGE_DROP_EVERY_MS,
     USAGE_DROP_PAYING_FOR_MS,
     USAGE_REVIEW_MONTHS,
@@ -164,6 +167,16 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
 // The email to an agency that cancels takes the place of the second video: one of the two, never both.
 function agencyAlreadyCancelled(snapshot: LifecycleSnapshot): boolean {
     return snapshot.sent.some(sent => sent.sequenceKey === 'agency_cancelled' && sent.recipientId === snapshot.userId)
+}
+
+// Nothing stores how many invoices a plan paid: the second payment of a monthly plan is taken to be
+// its first renewal, a month after `first_paid_at`, which a plan still billed then has gone through.
+function trustpilotAt(snapshot: LifecycleSnapshot): Date | null {
+    const since = customerSince(snapshot)
+    if (!since) return null
+    if (snapshot.planInterval === 'monthly') return new Date(addMonths(since, 1).getTime() + TRUSTPILOT_AFTER_SECOND_PAYMENT_MS)
+    if (snapshot.planInterval === 'yearly') return new Date(since.getTime() + TRUSTPILOT_YEARLY_AFTER_MS)
+    return new Date(since.getTime() + TRUSTPILOT_LIFETIME_AFTER_MS)
 }
 
 // Where a customer's months are counted from: the first payment of a plan, the redeem of a lifetime deal.
@@ -316,6 +329,14 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.agencySignal || !snapshot.isFounder || !snapshot.cancelRequestedAt || !snapshot.subscriptionCancelAt || snapshot.inOrganization) return null
             if (snapshot.sent.some(sent => sent.sequenceKey === 'agency_white_label_followup' && sent.recipientId === snapshot.userId)) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.cancelRequestedAt.getTime() + AGENCY_CANCELLED_AFTER_MS) }
+        }
+        case 'trustpilot_invite': {
+            const at = trustpilotAt(snapshot)
+            // Not a filter on how they feel: a plan whose second payment has not gone through (over,
+            // declined, or paused before it) has not reached the moment yet.
+            if (!snapshot.isFounder || !at || !snapshot.subscriptionPaid || !snapshot.subscriptionEntitled || snapshot.paymentFailedAt) return null
+            if (snapshot.pauseStartsAt && snapshot.pauseStartsAt <= at) return null
+            return { agentId: null, agentName: null, at }
         }
         case 'agent_recommendations': {
             if (!snapshot.isFounder || !snapshot.onboardingCompletedAt || snapshot.agentCount > 0 || snapshot.recommendationCount < 2) return null

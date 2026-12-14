@@ -40,6 +40,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendTrialEndedEmail: vi.fn(),
     sendTrialEndingEmail: vi.fn(),
     sendTrialFinalNoticeEmail: vi.fn(),
+    sendTrustpilotInviteEmail: vi.fn(),
     sendUsageDropEmail: vi.fn(),
     sendUsageReviewEmail: vi.fn(),
 }))
@@ -216,6 +217,11 @@ describe('deliverLifecycleEmail', () => {
 
         await expect(deliver(input('onboarding_resume'))).resolves.toEqual({ sent: true })
         expect(recordLifecycleEmail).toHaveBeenCalledTimes(2)
+    })
+
+    it('asks for the review on Trustpilot, with nothing in exchange', async () => {
+        await expect(deliver(input('trustpilot_invite'))).resolves.toEqual({ sent: true })
+        expect(emails.sendTrustpilotInviteEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'ada@example.com' }), { firstName: 'Ada', reviewUrl: 'https://www.trustpilot.com/evaluate/rerun.build' })
     })
 
     describe('skips', () => {

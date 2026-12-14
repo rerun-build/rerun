@@ -79,6 +79,7 @@
         "agencyWhiteLabelIntro": "為您的客戶提供 AI 同事，用您自己的品牌",
         "agencyWhiteLabelFollowup": "別再為每個客戶重新建立 AI 代理",
         "agencyWhiteLabelCancelled": "離開之前：用您自己的品牌使用 {brand}",
+        "trustpilotInvite": "{brand} 用得怎麼樣？",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
@@ -518,5 +519,13 @@
         },
         "button": "查看白標",
         "footnote": "想先聊聊？<call>預約通話</call>，完全自願。"
+    },
+    "trustpilotInvite": {
+        "preview": "無論您怎麼想，在 Trustpilot 上花兩分鐘",
+        "heading": "{brand} 用得怎麼樣？",
+        "headingNamed": "{firstName}，{brand} 用得怎麼樣？",
+        "body": "無論您怎麼想，在 Trustpilot 上的一則評價都能告訴後來的團隊會遇到什麼，也告訴我們該改進什麼。只需兩分鐘。",
+        "button": "撰寫評價",
+        "footnote": "我們在每位客戶方案的同一時間點只詢問一次，並且會閱讀每一則評價。"
     }
 }
