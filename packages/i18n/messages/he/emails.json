@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "האפליקציות של {organization} בדרך אליכם",
         "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}",
         "runAlert": "התרעה: {sentence}",
+        "workspacePaused": "סביבת העבודה שלך ב-{brand} מושהית, הכול נשמר עד {keptUntil}",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
         "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "התשלום שלך נדחה",
         "renewal": {
-            "bodyWithAmount": "החידוש של {workspace}, {amount}, לא עבר. העמיתים שלך נעצרים ב-{pausedAt}. שום דבר לא נמחק.",
-            "body": "החידוש של {workspace} לא עבר. העמיתים שלך נעצרים ב-{pausedAt}. שום דבר לא נמחק."
+            "bodyWithAmount": "חידוש {workspace}, {amount}, לא עבר. העמיתים שלך ייעצרו ב-{pausedAt}. שום דבר לא נמחק. שלם בכרטיס אחר והם ימשיכו לפעול.",
+            "body": "חידוש {workspace} לא עבר. העמיתים שלך ייעצרו ב-{pausedAt}. שום דבר לא נמחק. שלם בכרטיס אחר והם ימשיכו לפעול."
         },
         "first": {
-            "bodyWithAmount": "התשלום הראשון של {workspace}, {amount}, לא עבר. העמיתים שלך נעצרים ב-{pausedAt}. שום דבר לא נמחק.",
-            "body": "התשלום הראשון של {workspace} לא עבר. העמיתים שלך נעצרים ב-{pausedAt}. שום דבר לא נמחק."
+            "bodyWithAmount": "התשלום הראשון של {workspace}, {amount}, לא עבר. העמיתים שלך ייעצרו ב-{pausedAt}. שום דבר לא נמחק. שלם בכרטיס אחר והם ימשיכו לפעול.",
+            "body": "התשלום הראשון של {workspace} לא עבר. העמיתים שלך ייעצרו ב-{pausedAt}. שום דבר לא נמחק. שלם בכרטיס אחר והם ימשיכו לפעול."
         },
-        "button": "לשלם את החשבונית"
+        "button": "לשלם בכרטיס אחר"
     },
     "renewalReminder": {
         "preview": "תוכנית {brand} שלך מתחדשת ב-{date}",
@@ -357,5 +358,12 @@
         "body": "הגדרת את ההתרעה הזו בהתראות → התרעות. אפשר לשנות או לכבות אותה שם.",
         "openRuns": "לצפות בהרצות",
         "openRequests": "לראות מה ממתין"
+    },
+    "workspacePaused": {
+        "preview": "סביבת העבודה שלך מושהית, הכול נשמר עד {keptUntil}",
+        "heading": "סביבת העבודה שלך מושהית",
+        "body": "התשלום עבור <strong>{workspace}</strong> לא עבר, ולכן העמיתים שלה מושהים. שום דבר לא נמחק: הם וכל מה שהם יודעים נשמרים עד <strong>{keptUntil}</strong>. הוסף כרטיס אחר והכול חוזר בלחיצה אחת, בדיוק כפי שהשארת.",
+        "button": "להשתמש בכרטיס אחר",
+        "footnote": "לא הזמן הנכון? לא יחויב שום סכום נוסף בזמן ההשהיה."
     }
 }

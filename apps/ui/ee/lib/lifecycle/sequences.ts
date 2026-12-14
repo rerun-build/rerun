@@ -11,6 +11,7 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'trial_ending_2h',
     'trial_ending_3d',
     'workspace_archive_expiring',
+    'workspace_paused',
     'team_invite',
     'automate_agent',
     'agent_idle',
@@ -74,6 +75,10 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // once per archive rather than once for life: a workspace paused, restored and paused again is
     // owed a second notice. Kept out of `lifecycle_emails_once_per_workspace_idx` for that reason.
     workspace_archive_expiring: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: ARCHIVE_EXPIRING_LEAD_MS, rank: 6 },
+    // The pause that follows a declined payment, once per archive like the notice above: a workspace
+    // paused, brought back and paused again hears about each pause. Mandatory: it says the coworkers
+    // stopped and how to bring them back.
+    workspace_paused: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: 2 * DAY, rank: 6 },
     team_invite: { category: 'product', scope: 'workspace', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 7 * DAY, rank: 7 },
     automate_agent: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 14 * DAY, rank: 8 },
     agent_idle: { category: 'product', scope: 'agent', urgent: false, mandatory: false, delayMs: DAY, maxAgeMs: 2 * DAY, rank: 9 },

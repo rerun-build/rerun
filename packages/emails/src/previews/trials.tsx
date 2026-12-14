@@ -6,6 +6,7 @@ import TrialEnded from "../../emails/trial-ended";
 import TrialEnding from "../../emails/trial-ending";
 import TrialFinalNotice from "../../emails/trial-final-notice";
 import TrialStarted from "../../emails/trial-started";
+import WorkspacePaused from "../../emails/workspace-paused";
 import { alertSampleUrl, boardSampleUrl } from "../../assets";
 import { type EmailPreview, APP_URL, BILLING_URL } from "./shared";
 
@@ -250,6 +251,12 @@ export const TRIAL_AND_BILLING_PREVIEWS: EmailPreview[] = [
         appUrl={APP_URL}
       />
     ),
+  },
+  {
+    id: "workspace-paused",
+    group: "Workspace paused",
+    label: "After a declined payment",
+    element: <WorkspacePaused workspaceName="Acme" pausedLabel="12 March" keptUntilLabel="10 June" billingUrl={BILLING_URL} appUrl={APP_URL} />,
   },
   {
     id: "archive-expiring/with-agents",

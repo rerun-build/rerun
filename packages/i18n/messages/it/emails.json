@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "Le app di {organization} stanno arrivando",
         "machineDisk": "{level, select, nearlyFull {Il disco di {workspace} è quasi pieno} other {Il disco di {workspace} è pieno al {percent}}}",
         "runAlert": "Avviso: {sentence}",
+        "workspacePaused": "Il tuo workspace {brand} è in pausa, tutto resta salvato fino al {keptUntil}",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
         "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "Il tuo pagamento è stato rifiutato",
         "renewal": {
-            "bodyWithAmount": "Il rinnovo di {workspace}, {amount}, non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla.",
-            "body": "Il rinnovo di {workspace} non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla."
+            "bodyWithAmount": "Il rinnovo di {workspace}, {amount}, non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla. Paga con un'altra carta e continuano a lavorare.",
+            "body": "Il rinnovo di {workspace} non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla. Paga con un'altra carta e continuano a lavorare."
         },
         "first": {
-            "bodyWithAmount": "Il primo pagamento di {workspace}, {amount}, non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla.",
-            "body": "Il primo pagamento di {workspace} non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla."
+            "bodyWithAmount": "Il primo pagamento di {workspace}, {amount}, non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla. Paga con un'altra carta e continuano a lavorare.",
+            "body": "Il primo pagamento di {workspace} non è andato a buon fine. I tuoi coworker si fermano il {pausedAt}. Non viene eliminato nulla. Paga con un'altra carta e continuano a lavorare."
         },
-        "button": "Paga la fattura"
+        "button": "Paga con un'altra carta"
     },
     "renewalReminder": {
         "preview": "Il tuo piano {brand} si rinnova il {date}",
@@ -357,5 +358,12 @@
         "body": "Hai impostato questo avviso in Notifiche, Avvisi. Modificalo o disattivalo da lì.",
         "openRuns": "Vedi le esecuzioni",
         "openRequests": "Vedi cosa è in attesa"
+    },
+    "workspacePaused": {
+        "preview": "Il tuo workspace è in pausa, tutto resta salvato fino al {keptUntil}",
+        "heading": "Il tuo workspace è in pausa",
+        "body": "Il pagamento di <strong>{workspace}</strong> non è andato a buon fine, quindi i suoi coworker sono in pausa. Non viene eliminato nulla: loro e tutto ciò che sanno restano salvati fino al <strong>{keptUntil}</strong>. Aggiungi un'altra carta e tutto torna con un clic, esattamente come l'hai lasciato.",
+        "button": "Usa un'altra carta",
+        "footnote": "Non è il momento giusto? Finché è in pausa non viene addebitato altro."
     }
 }

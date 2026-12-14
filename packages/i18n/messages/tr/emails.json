@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "{organization} uygulamalarınız yolda",
         "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}",
         "runAlert": "Uyarı: {sentence}",
+        "workspacePaused": "{brand} çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "Ödemeniz reddedildi",
         "renewal": {
-            "bodyWithAmount": "{workspace} yenilemesi ({amount}) gerçekleşmedi. Coworker'larınız {pausedAt} itibarıyla durur. Hiçbir şey silinmez.",
-            "body": "{workspace} yenilemesi gerçekleşmedi. Coworker'larınız {pausedAt} itibarıyla durur. Hiçbir şey silinmez."
+            "bodyWithAmount": "Yenileme ödemesi ({workspace}, {amount}) gerçekleşmedi. Coworker'larınız {pausedAt} tarihinde duracak. Hiçbir şey silinmez. Başka bir kartla ödeyin, çalışmaya devam etsinler.",
+            "body": "Yenileme ödemesi ({workspace}) gerçekleşmedi. Coworker'larınız {pausedAt} tarihinde duracak. Hiçbir şey silinmez. Başka bir kartla ödeyin, çalışmaya devam etsinler."
         },
         "first": {
-            "bodyWithAmount": "{workspace} çalışma alanının ilk ödemesi ({amount}) gerçekleşmedi. Coworker'larınız {pausedAt} itibarıyla durur. Hiçbir şey silinmez.",
-            "body": "{workspace} çalışma alanının ilk ödemesi gerçekleşmedi. Coworker'larınız {pausedAt} itibarıyla durur. Hiçbir şey silinmez."
+            "bodyWithAmount": "İlk ödeme ({workspace}, {amount}) gerçekleşmedi. Coworker'larınız {pausedAt} tarihinde duracak. Hiçbir şey silinmez. Başka bir kartla ödeyin, çalışmaya devam etsinler.",
+            "body": "İlk ödeme ({workspace}) gerçekleşmedi. Coworker'larınız {pausedAt} tarihinde duracak. Hiçbir şey silinmez. Başka bir kartla ödeyin, çalışmaya devam etsinler."
         },
-        "button": "Faturayı öde"
+        "button": "Başka bir kartla öde"
     },
     "renewalReminder": {
         "preview": "{brand} planınız {date} tarihinde yenileniyor",
@@ -357,5 +358,12 @@
         "body": "Bu uyarıyı Bildirimler, Uyarılar bölümünde kurdunuz. Değiştirmek veya kapatmak için oraya gidin.",
         "openRuns": "Çalıştırmaları gör",
         "openRequests": "Bekleyenleri gör"
+    },
+    "workspacePaused": {
+        "preview": "Çalışma alanınız duraklatıldı, her şey {keptUntil} tarihine kadar saklanır",
+        "heading": "Çalışma alanınız duraklatıldı",
+        "body": "<strong>{workspace}</strong> için ödeme gerçekleşmedi, bu yüzden coworker'ları duraklatıldı. Hiçbir şey silinmez: coworker'lar ve bildikleri her şey <strong>{keptUntil}</strong> tarihine kadar saklanır. Başka bir kart ekleyin, her şey tek tıkla, bıraktığınız gibi geri gelsin.",
+        "button": "Başka bir kart kullan",
+        "footnote": "Şimdi uygun değil mi? Duraklatılmışken artık ücret alınmaz."
     }
 }

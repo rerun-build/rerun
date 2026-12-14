@@ -22,6 +22,7 @@ vi.mock('@/ee/lib/email/lifecycle-emails', () => ({
     sendAgentIdleEmail: vi.fn(),
     sendAgentRecommendationsEmail: vi.fn(),
     sendArchiveExpiringEmail: vi.fn(),
+    sendWorkspacePausedEmail: vi.fn(),
     sendAutomateAgentEmail: vi.fn(),
     sendOnboardingResumeEmail: vi.fn(),
     sendRenewalReminderEmail: vi.fn(),
@@ -63,6 +64,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         subscriptionPaid: false,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
+        paymentFailedAt: null,
         pausedArchive: null,
         renewalReminderAt: null,
         memberCount: 1,
@@ -349,4 +351,14 @@ describe('deliverLifecycleEmail', () => {
         expect(stripe.invoices.createPreview).not.toHaveBeenCalled()
         expect(emails.sendTrialEndingEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ hasCard: false, amountLabel: undefined }))
     })
+
+    it('tells a workspace a declined payment paused that everything is kept, and until when', async () => {
+        await deliver(input('workspace_paused', { snapshot: { boxesArchivedAt: new Date(NOW.getTime() - HOUR), paymentFailedAt: new Date(NOW.getTime() - 3 * 24 * HOUR) } }))
+
+        expect(emails.sendWorkspacePausedEmail).toHaveBeenCalledWith(
+            { to: 'ada@example.com', unsubscribeUrl: null, locale: 'en', brand: RERUN_BRAND },
+            expect.objectContaining({ workspaceName: 'Acme', keptUntilLabel: expect.any(String), billingUrl: expect.stringContaining('billing=1') }),
+        )
+    })
 })
+

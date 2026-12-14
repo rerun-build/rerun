@@ -23,6 +23,7 @@ import {
     sendTrialEndedEmail,
     sendTrialEndingEmail,
     sendTrialFinalNoticeEmail,
+    sendWorkspacePausedEmail,
 } from '@/ee/lib/email/lifecycle-emails'
 import { PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { stripe } from '@/ee/lib/billing/stripe'
@@ -315,6 +316,22 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         pausedLabel: dateLabel(archive.archivedAt),
                         deletionLabel: dateLabel(archive.expiresAt),
                         agentCount: snapshot.agentCount,
+                        billingUrl,
+                        boardUrl,
+                    }),
+            }
+        }
+
+        case 'workspace_paused': {
+            if (!snapshot.boxesArchivedAt) return { skip: 'not paused' }
+            const pausedAt = snapshot.boxesArchivedAt
+            const boardUrl = await banner('offline')
+            return {
+                send: () =>
+                    sendWorkspacePausedEmail(to, {
+                        workspaceName: workspace?.name ?? null,
+                        pausedLabel: dateLabel(pausedAt),
+                        keptUntilLabel: keptUntilLabel(pausedAt, locale),
                         billingUrl,
                         boardUrl,
                     }),

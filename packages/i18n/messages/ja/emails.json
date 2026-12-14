@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "{organization}のアプリをまもなくお届けします",
         "machineDisk": "{level, select, nearlyFull {{workspace}のディスクがほぼいっぱいです} other {{workspace}のディスク使用率が{percent}に達しました}}",
         "runAlert": "アラート：{sentence}",
+        "workspacePaused": "{brand}のワークスペースを一時停止しました。すべて{keptUntil}まで保存されます",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "お支払いが拒否されました",
         "renewal": {
-            "bodyWithAmount": "{workspace}の更新料金{amount}のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。",
-            "body": "{workspace}の更新料金のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。"
+            "bodyWithAmount": "{workspace}の更新（{amount}）が完了しませんでした。コワーカーは{pausedAt}に停止します。削除されるものはありません。別のカードで支払うと、そのまま稼働を続けます。",
+            "body": "{workspace}の更新が完了しませんでした。コワーカーは{pausedAt}に停止します。削除されるものはありません。別のカードで支払うと、そのまま稼働を続けます。"
         },
         "first": {
-            "bodyWithAmount": "{workspace}の初回料金{amount}のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。",
-            "body": "{workspace}の初回料金のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。データは削除されません。"
+            "bodyWithAmount": "{workspace}の初回のお支払い（{amount}）が完了しませんでした。コワーカーは{pausedAt}に停止します。削除されるものはありません。別のカードで支払うと、そのまま稼働を続けます。",
+            "body": "{workspace}の初回のお支払いが完了しませんでした。コワーカーは{pausedAt}に停止します。削除されるものはありません。別のカードで支払うと、そのまま稼働を続けます。"
         },
-        "button": "請求書を支払う"
+        "button": "別のカードで支払う"
     },
     "renewalReminder": {
         "preview": "{brand}のプランは{date}に更新されます",
@@ -357,5 +358,12 @@
         "body": "このアラートは「通知」の「アラート」で設定されています。変更やオフはそこから行えます。",
         "openRuns": "実行を確認",
         "openRequests": "保留中の項目を確認"
+    },
+    "workspacePaused": {
+        "preview": "ワークスペースを一時停止しました。すべて{keptUntil}まで保存されます",
+        "heading": "ワークスペースを一時停止しました",
+        "body": "<strong>{workspace}</strong>のお支払いが完了しなかったため、コワーカーを一時停止しました。削除されるものはありません。コワーカーとその知識は<strong>{keptUntil}</strong>まで保存されます。別のカードを追加すると、ワンクリックで元のとおりに戻ります。",
+        "button": "別のカードを使う",
+        "footnote": "今は難しいですか？一時停止中は、これ以上請求されません。"
     }
 }

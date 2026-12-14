@@ -16,6 +16,7 @@ import {
     TrialEnding,
     TrialFinalNotice,
     TrialStarted,
+    WorkspacePaused,
     renderEmail,
     type RecommendedTemplate,
     type TrialEndedReason,
@@ -111,6 +112,10 @@ export function sendAutomateAgentEmail(
 
 export function sendTrialStartedEmail(recipient: Recipient, input: { workspaceName: string | null; trialDays: number; trialEndsLabel: string; monthlyPriceLabel: string; includedLabel: string; hasCard: boolean; workspaceUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
     return deliver(recipient, 'trial_started', translatorFor(recipient)('subjects.trialStarted', { trialDays: input.trialDays }), React.createElement(TrialStarted, { ...input, ...frameOf(recipient) }))
+}
+
+export function sendWorkspacePausedEmail(recipient: Recipient, input: { workspaceName: string | null; pausedLabel: string; keptUntilLabel: string; billingUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
+    return deliver(recipient, 'workspace_paused', translatorFor(recipient)('subjects.workspacePaused', { keptUntil: input.keptUntilLabel }), React.createElement(WorkspacePaused, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendTrialEndingEmail(

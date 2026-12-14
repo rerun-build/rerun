@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "{organization}의 앱이 준비되고 있어요",
         "machineDisk": "{level, select, nearlyFull {워크스페이스 디스크가 거의 가득 찼어요: {workspace}} other {워크스페이스 디스크 사용량 {percent}: {workspace}}}",
         "runAlert": "알림: {sentence}",
+        "workspacePaused": "{brand} 워크스페이스가 일시 중지됐어요. 모든 것이 {keptUntil}까지 보관돼요",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "결제가 거절됐어요",
         "renewal": {
-            "bodyWithAmount": "{workspace}의 갱신 결제({amount})가 처리되지 않았어요. 동료는 {pausedAt}에 멈춰요. 삭제되는 것은 없어요.",
-            "body": "{workspace}의 갱신 결제가 처리되지 않았어요. 동료는 {pausedAt}에 멈춰요. 삭제되는 것은 없어요."
+            "bodyWithAmount": "갱신 결제({workspace}, {amount})가 완료되지 않았어요. 동료가 {pausedAt}에 멈춰요. 삭제되는 것은 없어요. 다른 카드로 결제하면 계속 일해요.",
+            "body": "갱신 결제({workspace})가 완료되지 않았어요. 동료가 {pausedAt}에 멈춰요. 삭제되는 것은 없어요. 다른 카드로 결제하면 계속 일해요."
         },
         "first": {
-            "bodyWithAmount": "{workspace}의 첫 결제({amount})가 처리되지 않았어요. 동료는 {pausedAt}에 멈춰요. 삭제되는 것은 없어요.",
-            "body": "{workspace}의 첫 결제가 처리되지 않았어요. 동료는 {pausedAt}에 멈춰요. 삭제되는 것은 없어요."
+            "bodyWithAmount": "첫 결제({workspace}, {amount})가 완료되지 않았어요. 동료가 {pausedAt}에 멈춰요. 삭제되는 것은 없어요. 다른 카드로 결제하면 계속 일해요.",
+            "body": "첫 결제({workspace})가 완료되지 않았어요. 동료가 {pausedAt}에 멈춰요. 삭제되는 것은 없어요. 다른 카드로 결제하면 계속 일해요."
         },
-        "button": "청구서 결제"
+        "button": "다른 카드로 결제"
     },
     "renewalReminder": {
         "preview": "{brand} 요금제가 {date}에 갱신돼요",
@@ -357,5 +358,12 @@
         "body": "알림 → 알림 규칙에서 설정한 알림이에요. 그곳에서 바꾸거나 끌 수 있어요.",
         "openRuns": "실행 보기",
         "openRequests": "대기 중인 항목 보기"
+    },
+    "workspacePaused": {
+        "preview": "워크스페이스가 일시 중지됐어요. 모든 것이 {keptUntil}까지 보관돼요",
+        "heading": "워크스페이스가 일시 중지됐어요",
+        "body": "<strong>{workspace}</strong> 결제가 완료되지 않아 동료가 일시 중지됐어요. 삭제되는 것은 없어요. 동료와 동료가 아는 모든 것이 <strong>{keptUntil}</strong>까지 보관돼요. 다른 카드를 추가하면 한 번의 클릭으로 떠났을 때 그대로 돌아와요.",
+        "button": "다른 카드 사용",
+        "footnote": "지금은 어려우세요? 일시 중지 중에는 더 이상 결제되지 않아요."
     }
 }

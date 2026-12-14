@@ -86,7 +86,8 @@
         "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}",
         "organizationBillingAppsPack": "Your {organization} apps are on their way",
         "machineDisk": "{level, select, nearlyFull {The disk of {workspace} is nearly full} other {The disk of {workspace} is {percent} full}}",
-        "runAlert": "Alert: {sentence}"
+        "runAlert": "Alert: {sentence}",
+        "workspacePaused": "Your {brand} workspace is paused, everything is kept until {keptUntil}"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -247,14 +248,14 @@
     "paymentFailed": {
         "heading": "Your payment was declined",
         "renewal": {
-            "bodyWithAmount": "The renewal of {workspace}, {amount}, did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted.",
-            "body": "The renewal of {workspace} did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted."
+            "bodyWithAmount": "The renewal of {workspace}, {amount}, did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted. Pay with another card and they keep running.",
+            "body": "The renewal of {workspace} did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted. Pay with another card and they keep running."
         },
         "first": {
-            "bodyWithAmount": "The first payment of {workspace}, {amount}, did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted.",
-            "body": "The first payment of {workspace} did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted."
+            "bodyWithAmount": "The first payment of {workspace}, {amount}, did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted. Pay with another card and they keep running.",
+            "body": "The first payment of {workspace} did not go through. Your coworkers stop on {pausedAt}. Nothing is deleted. Pay with another card and they keep running."
         },
-        "button": "Pay the invoice"
+        "button": "Pay with another card"
     },
     "renewalReminder": {
         "preview": "Your {brand} plan renews on {date}",
@@ -379,5 +380,12 @@
         "body": "You set this alert in Notifications, Alerts. Change it or turn it off there.",
         "openRuns": "See the runs",
         "openRequests": "See what is waiting"
+    },
+    "workspacePaused": {
+        "preview": "Your workspace is paused, everything is kept until {keptUntil}",
+        "heading": "Your workspace is paused",
+        "body": "The payment for <strong>{workspace}</strong> did not go through, so its coworkers are paused. Nothing is deleted: they and everything they know are kept until <strong>{keptUntil}</strong>. Add another card and it all comes back in one click, exactly as you left it.",
+        "button": "Use another card",
+        "footnote": "Not the right time? Nothing more is charged while it is paused."
     }
 }

@@ -176,6 +176,19 @@ async function findExpiringArchives(supabase: Client, now: Date): Promise<Map<nu
     return paused
 }
 
+// The workspaces a declined payment has just paused.
+async function findPausedAfterDecline(supabase: Client, now: Date): Promise<Set<number>> {
+    const data = rowsOrThrow('workspaces', await selectMany(
+        supabase,
+        'workspaces',
+        ['id'] as const,
+        { boxes_archived_at: { gte: since(now, LIFECYCLE_SEQUENCES.workspace_paused.maxAgeMs, lifecycleFloor()) }, payment_failed_at: { notNull: true } },
+        { column: 'boxes_archived_at', ascending: false },
+        CANDIDATE_LIMIT,
+    ))
+    return new Set(data.map(row => row.id))
+}
+
 // The people whose renewal reminder is due. They are recipients in their own right, not through
 // their workspace's founder: the reminder goes to whoever asked for it.
 async function findReminderRequesters(supabase: Client, now: Date): Promise<Set<string>> {
@@ -342,7 +355,7 @@ function habitAgentsFor(runs: RunScan, confirmed: Set<string>, names: Map<string
 export async function loadLifecycleContext(supabase: Client, now: Date, only?: string[]): Promise<LifecycleContext> {
     const empty: LifecycleContext = { snapshots: [], users: new Map(), workspaces: new Map(), agentNames: new Map() }
 
-    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs] = await Promise.all([
+    const [userIds, workspaceIds, endingWorkspaceIds, onboardedWorkspaceIds, expiringArchives, reminderRequesters, idleAgents, runs, pausedAfterDecline] = await Promise.all([
         findCandidateUsers(supabase, now),
         findCandidateWorkspaces(supabase, now),
         findEndingWorkspaces(supabase, now),
@@ -351,11 +364,13 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
         findReminderRequesters(supabase, now),
         findIdleAgents(supabase, now),
         scanRuns(supabase, now),
+        findPausedAfterDecline(supabase, now),
     ])
 
     for (const userId of reminderRequesters) userIds.add(userId)
 
     for (const workspaceId of endingWorkspaceIds) workspaceIds.add(workspaceId)
+    for (const workspaceId of pausedAfterDecline) workspaceIds.add(workspaceId)
     for (const workspaceId of expiringArchives.keys()) workspaceIds.add(workspaceId)
     for (const workspaceId of onboardedWorkspaceIds) workspaceIds.add(workspaceId)
 
@@ -428,6 +443,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             // A lifetime plan never ends: a date there is the one its cancelled trial left before the code.
             subscriptionCancelAt: workspace?.subscription_cancel_at && !isLifetimePlan(workspace) ? new Date(workspace.subscription_cancel_at) : null,
             boxesArchivedAt: workspace?.boxes_archived_at ? new Date(workspace.boxes_archived_at) : null,
+            paymentFailedAt: workspace?.payment_failed_at ? new Date(workspace.payment_failed_at) : null,
             pausedArchive: expiringArchives.get(user.workspace_id) ?? null,
             renewalReminderAt: workspace?.renewal_reminder_at && workspace.renewal_reminder_user_id === user.id ? new Date(workspace.renewal_reminder_at) : null,
             memberCount: memberCounts.get(user.workspace_id) ?? 1,

@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "Je apps van {organization} komen eraan",
         "machineDisk": "{level, select, nearlyFull {De schijf van {workspace} is bijna vol} other {De schijf van {workspace} is voor {percent} vol}}",
         "runAlert": "Waarschuwing: {sentence}",
+        "workspacePaused": "Je {brand}-workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "Je betaling is geweigerd",
         "renewal": {
-            "bodyWithAmount": "De verlenging van {workspace}, {amount}, is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd.",
-            "body": "De verlenging van {workspace} is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd."
+            "bodyWithAmount": "De verlenging van {workspace}, {amount}, is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd. Betaal met een andere kaart en ze blijven doorwerken.",
+            "body": "De verlenging van {workspace} is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd. Betaal met een andere kaart en ze blijven doorwerken."
         },
         "first": {
-            "bodyWithAmount": "De eerste betaling van {workspace}, {amount}, is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd.",
-            "body": "De eerste betaling van {workspace} is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd."
+            "bodyWithAmount": "De eerste betaling voor {workspace}, {amount}, is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd. Betaal met een andere kaart en ze blijven doorwerken.",
+            "body": "De eerste betaling voor {workspace} is niet gelukt. Je coworkers stoppen op {pausedAt}. Er wordt niets verwijderd. Betaal met een andere kaart en ze blijven doorwerken."
         },
-        "button": "Factuur betalen"
+        "button": "Betalen met een andere kaart"
     },
     "renewalReminder": {
         "preview": "Je {brand}-abonnement verlengt op {date}",
@@ -357,5 +358,12 @@
         "body": "Je hebt deze waarschuwing ingesteld onder Meldingen, Waarschuwingen. Pas hem daar aan of zet hem uit.",
         "openRuns": "Bekijk de runs",
         "openRequests": "Bekijk wat wacht"
+    },
+    "workspacePaused": {
+        "preview": "Je workspace is gepauzeerd, alles blijft bewaard tot {keptUntil}",
+        "heading": "Je workspace is gepauzeerd",
+        "body": "De betaling voor <strong>{workspace}</strong> is niet gelukt, dus de coworkers zijn gepauzeerd. Er wordt niets verwijderd: zij en alles wat ze weten blijven bewaard tot <strong>{keptUntil}</strong>. Voeg een andere kaart toe en alles is met één klik terug, precies zoals je het achterliet.",
+        "button": "Andere kaart gebruiken",
+        "footnote": "Past het nu niet? Zolang hij gepauzeerd is, wordt er niets meer afgeschreven."
     }
 }

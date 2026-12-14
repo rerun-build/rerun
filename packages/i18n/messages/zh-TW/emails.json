@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "您的 {organization} 應用程式正在路上",
         "machineDisk": "{level, select, nearlyFull {{workspace} 的磁碟快滿了} other {{workspace} 的磁碟已使用 {percent}}}",
         "runAlert": "提醒：{sentence}",
+        "workspacePaused": "您的 {brand} 工作區已暫停，所有內容將保留至 {keptUntil}",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "您的付款遭到拒絕",
         "renewal": {
-            "bodyWithAmount": "{workspace} 的續訂款項 {amount} 未能完成。您的同事將於 {pausedAt} 停止。不會刪除任何內容。",
-            "body": "{workspace} 的續訂款項未能完成。您的同事將於 {pausedAt} 停止。不會刪除任何內容。"
+            "bodyWithAmount": "{workspace} 的續約付款（{amount}）未成功。您的同事將於 {pausedAt} 停止運作。不會刪除任何內容。換一張卡支付，他們就會繼續運作。",
+            "body": "{workspace} 的續約付款未成功。您的同事將於 {pausedAt} 停止運作。不會刪除任何內容。換一張卡支付，他們就會繼續運作。"
         },
         "first": {
-            "bodyWithAmount": "{workspace} 的首次付款 {amount} 未能完成。您的同事將於 {pausedAt} 停止。不會刪除任何內容。",
-            "body": "{workspace} 的首次付款未能完成。您的同事將於 {pausedAt} 停止。不會刪除任何內容。"
+            "bodyWithAmount": "{workspace} 的首次付款（{amount}）未成功。您的同事將於 {pausedAt} 停止運作。不會刪除任何內容。換一張卡支付，他們就會繼續運作。",
+            "body": "{workspace} 的首次付款未成功。您的同事將於 {pausedAt} 停止運作。不會刪除任何內容。換一張卡支付，他們就會繼續運作。"
         },
-        "button": "支付帳單"
+        "button": "換一張卡支付"
     },
     "renewalReminder": {
         "preview": "您的 {brand} 方案將於 {date} 續訂",
@@ -357,5 +358,12 @@
         "body": "您在「通知」的「提醒」中設定了此提醒。可在那裡修改或關閉。",
         "openRuns": "查看執行",
         "openRequests": "查看待處理的項目"
+    },
+    "workspacePaused": {
+        "preview": "您的工作區已暫停，所有內容將保留至 {keptUntil}",
+        "heading": "您的工作區已暫停",
+        "body": "<strong>{workspace}</strong> 的付款未成功，因此其同事已暫停。不會刪除任何內容：他們和他們所知道的一切都會保留至 <strong>{keptUntil}</strong>。新增另一張卡，一鍵即可完全恢復成您離開時的樣子。",
+        "button": "使用另一張卡",
+        "footnote": "現在不方便？暫停期間不會再扣款。"
     }
 }

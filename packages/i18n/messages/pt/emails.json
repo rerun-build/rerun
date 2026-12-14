@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "Seus apps da {organization} estão a caminho",
         "machineDisk": "{level, select, nearlyFull {O disco de {workspace} está quase cheio} other {O disco de {workspace} está {percent} cheio}}",
         "runAlert": "Alerta: {sentence}",
+        "workspacePaused": "Seu workspace do {brand} está pausado, tudo fica guardado até {keptUntil}",
         "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
         "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "Seu pagamento foi recusado",
         "renewal": {
-            "bodyWithAmount": "A renovação de {workspace}, {amount}, não foi concluída. Seus coworkers param em {pausedAt}. Nada é excluído.",
-            "body": "A renovação de {workspace} não foi concluída. Seus coworkers param em {pausedAt}. Nada é excluído."
+            "bodyWithAmount": "A renovação de {workspace}, {amount}, não foi concluída. Seus coworkers param em {pausedAt}. Nada é excluído. Pague com outro cartão e eles continuam funcionando.",
+            "body": "A renovação de {workspace} não foi concluída. Seus coworkers param em {pausedAt}. Nada é excluído. Pague com outro cartão e eles continuam funcionando."
         },
         "first": {
-            "bodyWithAmount": "O primeiro pagamento de {workspace}, {amount}, não foi concluído. Seus coworkers param em {pausedAt}. Nada é excluído.",
-            "body": "O primeiro pagamento de {workspace} não foi concluído. Seus coworkers param em {pausedAt}. Nada é excluído."
+            "bodyWithAmount": "O primeiro pagamento de {workspace}, {amount}, não foi concluído. Seus coworkers param em {pausedAt}. Nada é excluído. Pague com outro cartão e eles continuam funcionando.",
+            "body": "O primeiro pagamento de {workspace} não foi concluído. Seus coworkers param em {pausedAt}. Nada é excluído. Pague com outro cartão e eles continuam funcionando."
         },
-        "button": "Pagar a fatura"
+        "button": "Pagar com outro cartão"
     },
     "renewalReminder": {
         "preview": "Seu plano {brand} renova em {date}",
@@ -357,5 +358,12 @@
         "body": "Você criou este alerta em Notificações, Alertas. Altere ou desative por lá.",
         "openRuns": "Ver as execuções",
         "openRequests": "Ver o que está esperando"
+    },
+    "workspacePaused": {
+        "preview": "Seu workspace está pausado, tudo fica guardado até {keptUntil}",
+        "heading": "Seu workspace está pausado",
+        "body": "O pagamento de <strong>{workspace}</strong> não foi concluído, então os coworkers dele estão pausados. Nada é excluído: eles e tudo o que sabem ficam guardados até <strong>{keptUntil}</strong>. Adicione outro cartão e tudo volta com um clique, exatamente como você deixou.",
+        "button": "Usar outro cartão",
+        "footnote": "Não é a hora certa? Nada mais é cobrado enquanto estiver pausado."
     }
 }

@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "Aplicațiile {organization} sunt pe drum",
         "machineDisk": "{level, select, nearlyFull {Discul spațiului de lucru {workspace} este aproape plin} other {Discul spațiului de lucru {workspace} este plin în proporție de {percent}}}",
         "runAlert": "Alertă: {sentence}",
+        "workspacePaused": "Spațiul dumneavoastră de lucru {brand} este pus pe pauză, totul este păstrat până pe {keptUntil}",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "Plata dumneavoastră a fost refuzată",
         "renewal": {
-            "bodyWithAmount": "Reînnoirea pentru {workspace}, în valoare de {amount}, nu a reușit. Coworkerii se opresc pe {pausedAt}. Nu se șterge nimic.",
-            "body": "Reînnoirea pentru {workspace} nu a reușit. Coworkerii se opresc pe {pausedAt}. Nu se șterge nimic."
+            "bodyWithAmount": "Reînnoirea pentru {workspace}, {amount}, nu a reușit. Coworkerii dumneavoastră se opresc pe {pausedAt}. Nu se șterge nimic. Plătiți cu alt card și continuă să lucreze.",
+            "body": "Reînnoirea pentru {workspace} nu a reușit. Coworkerii dumneavoastră se opresc pe {pausedAt}. Nu se șterge nimic. Plătiți cu alt card și continuă să lucreze."
         },
         "first": {
-            "bodyWithAmount": "Prima plată pentru {workspace}, în valoare de {amount}, nu a reușit. Coworkerii se opresc pe {pausedAt}. Nu se șterge nimic.",
-            "body": "Prima plată pentru {workspace} nu a reușit. Coworkerii se opresc pe {pausedAt}. Nu se șterge nimic."
+            "bodyWithAmount": "Prima plată pentru {workspace}, {amount}, nu a reușit. Coworkerii dumneavoastră se opresc pe {pausedAt}. Nu se șterge nimic. Plătiți cu alt card și continuă să lucreze.",
+            "body": "Prima plată pentru {workspace} nu a reușit. Coworkerii dumneavoastră se opresc pe {pausedAt}. Nu se șterge nimic. Plătiți cu alt card și continuă să lucreze."
         },
-        "button": "Plătiți factura"
+        "button": "Plătiți cu alt card"
     },
     "renewalReminder": {
         "preview": "Planul {brand} se reînnoiește pe {date}",
@@ -357,5 +358,12 @@
         "body": "Ați creat această alertă în Notificări, Alerte. Modificați-o sau dezactivați-o acolo.",
         "openRuns": "Vedeți rulările",
         "openRequests": "Vedeți ce așteaptă"
+    },
+    "workspacePaused": {
+        "preview": "Spațiul dumneavoastră de lucru este pus pe pauză, totul este păstrat până pe {keptUntil}",
+        "heading": "Spațiul dumneavoastră de lucru este pus pe pauză",
+        "body": "Plata pentru <strong>{workspace}</strong> nu a reușit, așa că coworkerii săi sunt pe pauză. Nu se șterge nimic: ei și tot ce știu sunt păstrați până pe <strong>{keptUntil}</strong>. Adăugați alt card și totul revine dintr-un clic, exact cum l-ați lăsat.",
+        "button": "Folosiți alt card",
+        "footnote": "Nu e momentul potrivit? Nu se mai percepe nimic cât timp este pus pe pauză."
     }
 }

@@ -51,6 +51,8 @@ export type LifecycleSnapshot = {
     subscriptionCancelAt: Date | null
     // Set while the workspace is paused: its machine destroyed once its data-dir was archived.
     boxesArchivedAt: Date | null
+    // The last charge Stripe declined, kept until a payment goes through.
+    paymentFailedAt: Date | null
     pausedArchive: LifecycleArchive | null
     // When the renewal reminder this person asked for from the cancel flow is due. Null when they
     // did not ask, or a colleague did: it goes to the one who asked.
@@ -93,6 +95,10 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
     if (key === 'workspace_archive_expiring') {
         const archivedAt = snapshot.pausedArchive?.archivedAt
         return !!archivedAt && snapshot.sent.some(sent => sent.sequenceKey === key && sent.sentAt >= archivedAt)
+    }
+    if (key === 'workspace_paused') {
+        const pausedAt = snapshot.boxesArchivedAt
+        return !!pausedAt && snapshot.sent.some(sent => sent.sequenceKey === key && sent.sentAt >= pausedAt)
     }
     const scope = LIFECYCLE_SEQUENCES[key].scope
     if (key === 'renewal_reminder_7d') {
@@ -152,6 +158,12 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             // Entitled with the machine still archived is a restore under way, not a pause.
             if (snapshot.subscriptionEntitled && !snapshot.trialLapsed) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.pausedArchive.expiresAt.getTime() - ARCHIVE_EXPIRING_LEAD_MS) }
+        }
+        case 'workspace_paused': {
+            // Only a pause a declined payment caused: a trial that ended without a card heard it in
+            // `trial_ended`, and a cancelled plan in the countdown before it.
+            if (!snapshot.isFounder || !snapshot.boxesArchivedAt || !snapshot.paymentFailedAt || snapshot.paymentFailedAt > snapshot.boxesArchivedAt) return null
+            return { agentId: null, agentName: null, at: snapshot.boxesArchivedAt }
         }
         case 'team_invite': {
             if (!snapshot.isFounder || !snapshot.firstSuccessfulRunAt || snapshot.memberCount !== 1) return null

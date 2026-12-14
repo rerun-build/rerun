@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "Deine {organization}-Apps sind unterwegs",
         "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}",
         "runAlert": "Warnung: {sentence}",
+        "workspacePaused": "Dein {brand}-Workspace ist pausiert, alles bleibt bis zum {keptUntil} erhalten",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
         "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "Deine Zahlung wurde abgelehnt",
         "renewal": {
-            "bodyWithAmount": "Die Verlängerung von {workspace}, {amount}, ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Nichts wird gelöscht.",
-            "body": "Die Verlängerung von {workspace} ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Nichts wird gelöscht."
+            "bodyWithAmount": "Die Verlängerung von {workspace}, {amount}, ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Es wird nichts gelöscht. Zahle mit einer anderen Karte, dann laufen sie weiter.",
+            "body": "Die Verlängerung von {workspace} ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Es wird nichts gelöscht. Zahle mit einer anderen Karte, dann laufen sie weiter."
         },
         "first": {
-            "bodyWithAmount": "Die erste Zahlung von {workspace}, {amount}, ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Nichts wird gelöscht.",
-            "body": "Die erste Zahlung von {workspace} ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Nichts wird gelöscht."
+            "bodyWithAmount": "Die erste Zahlung für {workspace}, {amount}, ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Es wird nichts gelöscht. Zahle mit einer anderen Karte, dann laufen sie weiter.",
+            "body": "Die erste Zahlung für {workspace} ist fehlgeschlagen. Deine Coworker stoppen am {pausedAt}. Es wird nichts gelöscht. Zahle mit einer anderen Karte, dann laufen sie weiter."
         },
-        "button": "Rechnung bezahlen"
+        "button": "Mit anderer Karte zahlen"
     },
     "renewalReminder": {
         "preview": "Dein {brand}-Tarif verlängert sich am {date}",
@@ -357,5 +358,12 @@
         "body": "Du hast diese Warnung unter Benachrichtigungen, Warnungen eingerichtet. Dort kannst du sie ändern oder ausschalten.",
         "openRuns": "Ausführungen ansehen",
         "openRequests": "Ansehen, was wartet"
+    },
+    "workspacePaused": {
+        "preview": "Dein Workspace ist pausiert, alles bleibt bis zum {keptUntil} erhalten",
+        "heading": "Dein Workspace ist pausiert",
+        "body": "Die Zahlung für <strong>{workspace}</strong> ist fehlgeschlagen, deshalb sind die Coworker pausiert. Es wird nichts gelöscht: Sie und alles, was sie wissen, bleiben bis zum <strong>{keptUntil}</strong> erhalten. Füge eine andere Karte hinzu, und mit einem Klick ist alles wieder da, genau wie du es verlassen hast.",
+        "button": "Andere Karte verwenden",
+        "footnote": "Gerade ungünstig? Solange er pausiert ist, wird nichts mehr abgebucht."
     }
 }

@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "تطبيقات {organization} في الطريق إليك",
         "machineDisk": "{level, select, nearlyFull {قرص {workspace} ممتلئ تقريبًا} other {قرص {workspace} ممتلئ بنسبة {percent}}}",
         "runAlert": "تنبيه: {sentence}",
+        "workspacePaused": "مساحة العمل الخاصة بك في {brand} متوقفة، وكل شيء محفوظ حتى {keptUntil}",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
         "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "رُفضت دفعتك",
         "renewal": {
-            "bodyWithAmount": "لم ينجح تجديد {workspace} بقيمة {amount}. يتوقف زملاؤك في {pausedAt}. لن يُحذف شيء.",
-            "body": "لم ينجح تجديد {workspace}. يتوقف زملاؤك في {pausedAt}. لن يُحذف شيء."
+            "bodyWithAmount": "لم يتم تجديد {workspace}، بمبلغ {amount}. سيتوقف زملاؤك في {pausedAt}. لن يُحذف شيء. ادفع ببطاقة أخرى ويواصلون العمل.",
+            "body": "لم يتم تجديد {workspace}. سيتوقف زملاؤك في {pausedAt}. لن يُحذف شيء. ادفع ببطاقة أخرى ويواصلون العمل."
         },
         "first": {
-            "bodyWithAmount": "لم تنجح الدفعة الأولى لمساحة {workspace} بقيمة {amount}. يتوقف زملاؤك في {pausedAt}. لن يُحذف شيء.",
-            "body": "لم تنجح الدفعة الأولى لمساحة {workspace}. يتوقف زملاؤك في {pausedAt}. لن يُحذف شيء."
+            "bodyWithAmount": "لم تتم الدفعة الأولى لـ {workspace}، بمبلغ {amount}. سيتوقف زملاؤك في {pausedAt}. لن يُحذف شيء. ادفع ببطاقة أخرى ويواصلون العمل.",
+            "body": "لم تتم الدفعة الأولى لـ {workspace}. سيتوقف زملاؤك في {pausedAt}. لن يُحذف شيء. ادفع ببطاقة أخرى ويواصلون العمل."
         },
-        "button": "ادفع الفاتورة"
+        "button": "ادفع ببطاقة أخرى"
     },
     "renewalReminder": {
         "preview": "تتجدد خطة {brand} في {date}",
@@ -357,5 +358,12 @@
         "body": "ضبطت هذا التنبيه في الإشعارات ← التنبيهات. يمكنك تغييره أو إيقافه من هناك.",
         "openRuns": "عرض عمليات التشغيل",
         "openRequests": "عرض ما ينتظر"
+    },
+    "workspacePaused": {
+        "preview": "مساحة العمل الخاصة بك متوقفة، وكل شيء محفوظ حتى {keptUntil}",
+        "heading": "مساحة العمل الخاصة بك متوقفة",
+        "body": "لم تتم عملية الدفع لـ <strong>{workspace}</strong>، لذلك توقف زملاؤها. لن يُحذف شيء: هم وكل ما يعرفونه محفوظون حتى <strong>{keptUntil}</strong>. أضف بطاقة أخرى ليعود كل شيء بنقرة واحدة، تمامًا كما تركته.",
+        "button": "استخدم بطاقة أخرى",
+        "footnote": "الوقت غير مناسب؟ لن يُخصم أي مبلغ آخر أثناء التوقف."
     }
 }

@@ -78,6 +78,9 @@ export type { SubscriptionEndingProps } from "../emails/subscription-ending";
 export { default as ArchiveExpiring } from "../emails/archive-expiring";
 export type { ArchiveExpiringProps } from "../emails/archive-expiring";
 
+export { default as WorkspacePaused } from "../emails/workspace-paused";
+export type { WorkspacePausedProps } from "../emails/workspace-paused";
+
 export { default as RenewalReminder } from "../emails/renewal-reminder";
 export type { RenewalReminderProps } from "../emails/renewal-reminder";
 

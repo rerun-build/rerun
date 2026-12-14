@@ -63,6 +63,7 @@
         "organizationBillingAppsPack": "Ứng dụng {organization} của bạn sắp có mặt",
         "machineDisk": "{level, select, nearlyFull {Ổ đĩa của {workspace} sắp đầy} other {Ổ đĩa của {workspace} đã đầy {percent}}}",
         "runAlert": "Cảnh báo: {sentence}",
+        "workspacePaused": "Workspace {brand} của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -225,14 +226,14 @@
     "paymentFailed": {
         "heading": "Thanh toán của bạn bị từ chối",
         "renewal": {
-            "bodyWithAmount": "Khoản gia hạn {amount} cho {workspace} không thành công. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa.",
-            "body": "Khoản gia hạn cho {workspace} không thành công. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa."
+            "bodyWithAmount": "Lần gia hạn của {workspace}, {amount}, chưa thanh toán được. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa. Hãy thanh toán bằng thẻ khác để họ tiếp tục chạy.",
+            "body": "Lần gia hạn của {workspace} chưa thanh toán được. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa. Hãy thanh toán bằng thẻ khác để họ tiếp tục chạy."
         },
         "first": {
-            "bodyWithAmount": "Khoản thanh toán đầu tiên {amount} cho {workspace} không thành công. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa.",
-            "body": "Khoản thanh toán đầu tiên cho {workspace} không thành công. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa."
+            "bodyWithAmount": "Khoản thanh toán đầu tiên của {workspace}, {amount}, chưa thành công. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa. Hãy thanh toán bằng thẻ khác để họ tiếp tục chạy.",
+            "body": "Khoản thanh toán đầu tiên của {workspace} chưa thành công. Các coworker của bạn sẽ dừng vào {pausedAt}. Không có gì bị xóa. Hãy thanh toán bằng thẻ khác để họ tiếp tục chạy."
         },
-        "button": "Thanh toán hóa đơn"
+        "button": "Thanh toán bằng thẻ khác"
     },
     "renewalReminder": {
         "preview": "Gói {brand} của bạn sẽ gia hạn vào {date}",
@@ -357,5 +358,12 @@
         "body": "Bạn đã đặt cảnh báo này trong Thông báo, Cảnh báo. Hãy đổi hoặc tắt ở đó.",
         "openRuns": "Xem các lượt chạy",
         "openRequests": "Xem những gì đang chờ"
+    },
+    "workspacePaused": {
+        "preview": "Workspace của bạn đã tạm dừng, mọi thứ được giữ lại đến {keptUntil}",
+        "heading": "Workspace của bạn đã tạm dừng",
+        "body": "Khoản thanh toán cho <strong>{workspace}</strong> chưa thành công nên các coworker của workspace đã tạm dừng. Không có gì bị xóa: các coworker và mọi thứ họ biết được giữ lại đến <strong>{keptUntil}</strong>. Thêm một thẻ khác và mọi thứ trở lại chỉ với một cú nhấp, y như bạn đã để lại.",
+        "button": "Dùng thẻ khác",
+        "footnote": "Chưa phải lúc? Sẽ không bị tính thêm phí khi đang tạm dừng."
     }
 }

@@ -40,6 +40,7 @@ function snapshot(overrides: Partial<LifecycleSnapshot> = {}): LifecycleSnapshot
         subscriptionPaid: false,
         subscriptionCancelAt: null,
         boxesArchivedAt: null,
+        paymentFailedAt: null,
         pausedArchive: null,
         renewalReminderAt: null,
         memberCount: 2,
@@ -423,3 +424,26 @@ describe('the marketing rules', () => {
         expect(pickLifecycleEmail(stopped({ ...trial, sent: billing }), NOW)?.sequenceKey).toBe('onboarding_resume')
     })
 })
+
+describe('workspace_paused', () => {
+    const declinedThenPaused = (overrides: Partial<LifecycleSnapshot> = {}) =>
+        snapshot({ subscriptionEntitled: false, trialEndsAt: null, paymentFailedAt: ago(2 * DAY), boxesArchivedAt: ago(HOUR), ...overrides })
+
+    it('tells the founder once, when a declined payment pauses the workspace', () => {
+        expect(pickLifecycleEmail(declinedThenPaused(), NOW)?.sequenceKey).toBe('workspace_paused')
+        expect(pickLifecycleEmail(declinedThenPaused({ isFounder: false }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(declinedThenPaused({ sent: [sent('workspace_paused', { sentAt: ago(30 * 60_000) })] }), NOW)).toBeNull()
+    })
+
+    it('says nothing of a pause no declined payment caused, or of an old one', () => {
+        expect(pickLifecycleEmail(declinedThenPaused({ paymentFailedAt: null }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(declinedThenPaused({ paymentFailedAt: ago(10 * 60_000) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(declinedThenPaused({ boxesArchivedAt: ago(3 * DAY), paymentFailedAt: ago(4 * DAY) }), NOW)).toBeNull()
+    })
+
+    it('tells a workspace paused again, past the notice of its earlier pause', () => {
+        const earlier = sent('workspace_paused', { sentAt: ago(40 * DAY) })
+        expect(pickLifecycleEmail(declinedThenPaused({ sent: [earlier] }), NOW)?.sequenceKey).toBe('workspace_paused')
+    })
+})
+
