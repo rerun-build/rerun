@@ -4,22 +4,17 @@ import { bestEffort } from '@rerun/contracts'
 import { useEffect, useState } from 'react'
 
 // A surface loaded the first time it opens and kept mounted after, so it can still animate out. Its
-// code is fetched while the browser is idle once the page has settled, so the first open does not
-// wait on the network either.
+// code is fetched when the browser is really idle, so the first open does not wait on the network
+// either. No deadline: forced in while the board still loads, on a slow machine, it was a second of
+// long tasks in front of the first clicks.
 export function useLazyMount(open: boolean, preload: () => Promise<unknown>): boolean {
     const [opened, setOpened] = useState(open)
     if (open && !opened) setOpened(true)
     useEffect(() => {
         if (opened) return
-        const warm = () => bestEffort(preload(), 'a surface did not preload')
-        if (typeof window.requestIdleCallback === 'function') {
-            const id = window.requestIdleCallback(warm, { timeout: PRELOAD_DEADLINE_MS })
-            return () => window.cancelIdleCallback(id)
-        }
-        const timer = setTimeout(warm, PRELOAD_DEADLINE_MS)
-        return () => clearTimeout(timer)
+        if (typeof window.requestIdleCallback !== 'function') return
+        const id = window.requestIdleCallback(() => bestEffort(preload(), 'a surface did not preload'))
+        return () => window.cancelIdleCallback(id)
     }, [opened, preload])
     return opened || open
 }
-
-const PRELOAD_DEADLINE_MS = 8000

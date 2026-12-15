@@ -289,13 +289,15 @@ try {
     const runs = []
     for (const profile of options.profiles) {
         for (const path of options.paths) {
-            const warmContext = options.warm ? await browser.newContext({ storageState }) : null
+            // The sign-in pages are measured as someone signed out sees them: a session is sent on to the board.
+            const contextState = path.startsWith('/auth') ? undefined : storageState
+            const warmContext = options.warm ? await browser.newContext({ storageState: contextState }) : null
             if (warmContext) {
                 await warmContext.addInitScript(installObservers)
                 await measureLoad(warmContext, base, path, profile, options)
             }
             for (let run = 0; run < options.runs; run++) {
-                const context = warmContext ?? (await browser.newContext({ storageState }))
+                const context = warmContext ?? (await browser.newContext({ storageState: contextState }))
                 if (!warmContext) await context.addInitScript(installObservers)
                 const result = await measureLoad(context, base, path, profile, options)
                 if (!warmContext) await context.close()
