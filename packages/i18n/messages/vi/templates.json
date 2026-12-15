@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "Tìm mẫu",
+            "describe": "Mô tả việc bạn cần làm",
             "clear": "Xóa tìm kiếm"
         },
         "mode": {

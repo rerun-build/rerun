@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "Cerca template",
+            "describe": "Descrivi cosa ti serve fare",
             "clear": "Cancella la ricerca"
         },
         "mode": {

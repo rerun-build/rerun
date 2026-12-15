@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "Vorlagen suchen",
+            "describe": "Beschreibe, was erledigt werden soll",
             "clear": "Suche löschen"
         },
         "mode": {

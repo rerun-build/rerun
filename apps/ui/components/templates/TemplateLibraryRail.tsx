@@ -10,7 +10,9 @@ import { CompassIcon, ListTodoIcon, PlusIcon, UsersIcon } from '@/lib/icons'
 import { LIBRARY_MODES, type LibraryMode, type LibraryView } from '@/lib/templates/library-view'
 import { cn } from '@/lib/utils'
 
-export type LibraryNavCounts = { totals: Record<LibraryMode, number>; categories: { category: TemplateCategory; count: number }[] } | null
+// A count is null while the use cases wait for their ranking by meaning: a number that would jump once
+// it lands is not shown.
+export type LibraryNavCounts = { totals: Record<LibraryMode, number | null>; categories: { category: TemplateCategory; count: number | null }[] } | null
 
 export type LibraryNavProps = {
     // What the page shows, which a search moves from Discover to a list.
@@ -31,12 +33,14 @@ export function TemplateLibraryRail({ view, query, counts, onView, onQuery, onSc
     const t = useTranslations('templates.library')
     const tCategory = useTranslations('templates.categories')
     const category = view.kind === 'list' ? view.category : null
+    // The use cases have their own search above the list, which takes the `/` there.
+    const onUseCases = view.kind === 'list' && view.mode === 'use-cases'
 
     return (
         <aside className="flex w-60 shrink-0 flex-col border-e bg-muted/20">
             <div className="flex flex-col gap-3 px-3 pt-6 pb-3">
                 <h2 className="px-2 font-heading text-lg leading-none font-semibold tracking-tight">{t('templates')}</h2>
-                <TemplateLibrarySearch value={query} onChange={onQuery} />
+                <TemplateLibrarySearch value={query} onChange={onQuery} hotkey={!onUseCases} />
             </div>
 
             <ScrollFade className="min-h-0 flex-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -87,7 +91,7 @@ export function TemplateLibraryRail({ view, query, counts, onView, onQuery, onSc
     )
 }
 
-function RailItem({ icon: Glyph, label, count, active, strong = false, expanded, onClick }: { icon?: ComponentType<{ className?: string }>; label: string; count?: number; active: boolean; strong?: boolean; expanded?: boolean; onClick: () => void }) {
+function RailItem({ icon: Glyph, label, count, active, strong = false, expanded, onClick }: { icon?: ComponentType<{ className?: string }>; label: string; count?: number | null; active: boolean; strong?: boolean; expanded?: boolean; onClick: () => void }) {
     return (
         <button
             type="button"
@@ -102,7 +106,7 @@ function RailItem({ icon: Glyph, label, count, active, strong = false, expanded,
         >
             {Glyph && <Glyph className="size-4 shrink-0" />}
             <span className="min-w-0 flex-1 truncate">{label}</span>
-            {count !== undefined && <span className="text-xs font-normal text-muted-foreground tabular-nums">{count}</span>}
+            {count != null && <span className="text-xs font-normal text-muted-foreground tabular-nums">{count}</span>}
         </button>
     )
 }

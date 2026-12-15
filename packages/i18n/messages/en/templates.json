@@ -28,6 +28,7 @@
         "agentCard.more": "Under a list cut short: how many more items it holds.",
         "detail.minutes": "Setup time of a template, in minutes.",
         "detail.carousel": "Accessible label of the carousel of coworker cards, read as \"carousel of ...\".",
+        "library.search.describe": "Placeholder of the search above the list of use cases: people describe a task in their own words, in any language, and the closest use cases come first.",
         "library.heading.results": "Title of the library while searching. {query} is what the person typed.",
         "library.nav.all": "Short tab of the compact navigation: every coworker, or every use case, whatever its category.",
         "library.empty.become": "Link to the program for people who build and sell templates on Rerun.",
@@ -95,6 +96,7 @@
         },
         "search": {
             "placeholder": "Search templates",
+            "describe": "Describe what you need done",
             "clear": "Clear search"
         },
         "mode": {

@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "テンプレートを検索",
+            "describe": "やりたいことを入力してください",
             "clear": "検索をクリア"
         },
         "mode": {

@@ -10,9 +10,11 @@ import { TemplateLibraryDiscover, TemplateLibraryDiscoverSkeleton } from '@/comp
 import { TemplateLibraryEmpty } from '@/components/templates/TemplateLibraryEmpty'
 import { TemplateLibraryGrid } from '@/components/templates/TemplateLibraryGrid'
 import { TemplateLibraryRail, type LibraryNavCounts } from '@/components/templates/TemplateLibraryRail'
+import { TemplateLibrarySearch } from '@/components/templates/TemplateLibrarySearch'
 import { TemplateLibraryUseCases, TemplateLibraryUseCasesSkeleton } from '@/components/templates/TemplateLibraryUseCases'
 import { TemplateTileSkeleton } from '@/components/templates/TemplateTileSkeleton'
 import { FilterSelect, type FilterOption } from '@/components/ui/filter-select'
+import { useUseCaseRanking } from '@/hooks/useUseCaseRanking'
 import { serviceIconProps } from '@/lib/services/icons'
 import { EMPTY_LIBRARY_FILTERS, filterTemplates, type LibraryTemplate } from '@/lib/templates/library'
 import { appCounts, categoryCounts, DISCOVER_VIEW, type LibraryMode, type LibraryView, matchesQuery, templatesInView, type ViewerSignals } from '@/lib/templates/library-view'
@@ -69,25 +71,32 @@ export function TemplateLibraryBrowser({
     const filtered = useMemo(() => templates && filterTemplates(templates, { ...EMPTY_LIBRARY_FILTERS, connectorSlugs, statuses }), [templates, connectorSlugs, statuses])
     const coworkers = useMemo(() => filtered && filtered.filter(t => matchesQuery(t, query)), [filtered, query])
     const everyUseCase = useMemo(() => filtered && filtered.flatMap(coworkerUseCases), [filtered])
-    const useCases = useMemo(() => everyUseCase && findUseCases(everyUseCase, { query, connectorSlugs }), [everyUseCase, query, connectorSlugs])
+    // The use cases are found by meaning, in the person's own words and language; the coworkers by
+    // their words. Asked on both lists, so the total of the other one already tells what it holds.
+    const { ranking, pending: rankingPending } = useUseCaseRanking(query, true)
+    const useCases = useMemo(() => everyUseCase && findUseCases(everyUseCase, { query, connectorSlugs, ranking }), [everyUseCase, query, connectorSlugs, ranking])
 
     const category = view.kind === 'list' ? view.category : null
     const counts = useMemo<LibraryNavCounts>(() => {
         if (!catalogue || !coworkers || !useCases) return null
+        // While the use cases wait for their ranking, their categories stay without a number.
+        if (mode === 'use-cases' && rankingPending) {
+            return { totals: { coworkers: coworkers.length, 'use-cases': null }, categories: categoryCounts(catalogue).map(row => ({ category: row.category, count: null })) }
+        }
         const listed = mode === 'use-cases' ? useCases.map(useCase => useCase.template) : coworkers
         return {
-            totals: { coworkers: coworkers.length, 'use-cases': useCases.length },
+            totals: { coworkers: coworkers.length, 'use-cases': rankingPending ? null : useCases.length },
             // In the order of the whole catalogue, so a search never shuffles the rail. The category
             // the viewer is on stays, even once nothing is left in it.
             categories: categoryCounts(catalogue)
                 .map(row => ({ category: row.category, count: listed.filter(t => t.category === row.category).length }))
                 .filter(row => row.count > 0 || row.category === category),
         }
-    }, [catalogue, coworkers, useCases, mode, category])
+    }, [catalogue, coworkers, useCases, mode, category, rankingPending])
 
     const listedCoworkers = coworkers && templatesInView(coworkers, view)
     const listedUseCases = useCases && (category ? useCases.filter(useCase => useCase.template.category === category) : useCases)
-    const count = (onDiscover ? catalogue : onUseCases ? listedUseCases : listedCoworkers)?.length ?? null
+    const count = onUseCases && rankingPending ? null : ((onDiscover ? catalogue : onUseCases ? listedUseCases : listedCoworkers)?.length ?? null)
 
     // Discover shows the whole catalogue and no filter: one left on would only shrink the rail's counts.
     function clearFilters() {
@@ -132,14 +141,16 @@ export function TemplateLibraryBrowser({
                                 <p className="mt-1 min-h-5 truncate text-sm text-muted-foreground">{heading.subtitle}</p>
                             </div>
                             {!onDiscover && (
-                                <div className="flex items-center gap-2">
+                                <div className="flex min-w-0 items-center gap-2">
+                                    {/* Below lg, the field of the compact navigation already sits above the list. */}
+                                    {onUseCases && <TemplateLibrarySearch value={query} onChange={search} placeholder={t('search.describe')} className="hidden h-9 w-72 lg:flex" />}
                                     <FilterSelect label={t('filters.app')} options={connectorOptions} values={connectorSlugs} onChange={setConnectorSlugs} loading={catalogue === null} />
                                     {isAdmin && <FilterSelect label={t('filters.status')} options={statusOptions} values={statuses} onChange={setStatuses} />}
                                 </div>
                             )}
                         </header>
 
-                        {catalogue === null || listedCoworkers === null || listedUseCases === null ? (
+                        {catalogue === null || listedCoworkers === null || listedUseCases === null || (onUseCases && rankingPending) ? (
                             onDiscover ? (
                                 <TemplateLibraryDiscoverSkeleton />
                             ) : onUseCases ? (

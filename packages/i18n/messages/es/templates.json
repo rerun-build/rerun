@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "Buscar plantillas",
+            "describe": "Describe lo que necesitas hacer",
             "clear": "Borrar búsqueda"
         },
         "mode": {

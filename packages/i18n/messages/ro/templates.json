@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "Căutați șabloane",
+            "describe": "Descrieți ce aveți nevoie să faceți",
             "clear": "Ștergeți căutarea"
         },
         "mode": {

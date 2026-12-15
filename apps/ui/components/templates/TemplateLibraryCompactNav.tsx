@@ -41,7 +41,7 @@ export function TemplateLibraryCompactNav({ view, mode, query, counts, onView, o
                         )}
                     >
                         <span className="truncate">{t(`mode.${target}`)}</span>
-                        {counts && <span className="text-xs font-normal text-muted-foreground tabular-nums">{counts.totals[target]}</span>}
+                        {counts?.totals[target] != null && <span className="text-xs font-normal text-muted-foreground tabular-nums">{counts.totals[target]}</span>}
                     </button>
                 ))}
             </div>

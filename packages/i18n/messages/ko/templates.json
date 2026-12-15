@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "템플릿 검색",
+            "describe": "하고 싶은 일을 설명해 주세요",
             "clear": "검색 지우기"
         },
         "mode": {

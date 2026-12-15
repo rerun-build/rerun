@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "Şablon ara",
+            "describe": "Yapılmasını istediğiniz işi anlatın",
             "clear": "Aramayı temizle"
         },
         "mode": {

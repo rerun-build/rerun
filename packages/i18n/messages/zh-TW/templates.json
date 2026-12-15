@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "搜尋範本",
+            "describe": "描述你想完成的事情",
             "clear": "清除搜尋"
         },
         "mode": {

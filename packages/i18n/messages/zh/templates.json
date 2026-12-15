@@ -63,6 +63,7 @@
         },
         "search": {
             "placeholder": "搜索模板",
+            "describe": "描述你想完成的事情",
             "clear": "清除搜索"
         },
         "mode": {
