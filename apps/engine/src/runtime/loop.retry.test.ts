@@ -16,7 +16,7 @@ const cliAuth = vi.hoisted(() => ({ fails: false }))
 vi.mock('../connections/cli-auth.js', () => ({
     ensureCliAuth: () => (cliAuth.fails ? new Promise((_, reject) => setTimeout(() => reject(new Error('sign-in expired')), 50)) : Promise.resolve(() => {})),
 }))
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 // The engine replays a step that failed before saying anything, after 2 s then 8 s: the same replays, without the wait.
 vi.mock('../agents/openrouter-stream-retry.js', async importOriginal => {
     const original = await importOriginal<typeof import('../agents/openrouter-stream-retry.js')>()

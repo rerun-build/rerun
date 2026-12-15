@@ -11,7 +11,7 @@ process.env.RERUN_LOG_LEVEL = 'fatal'
 const { provider } = vi.hoisted(() => ({ provider: { cacheRead: 0, calls: 0 } }))
 
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 vi.mock('../tools/registry.js', () => ({ buildTools: async () => ({ tools: {}, close: async () => {} }) }))
 vi.mock('../agents/providers.js', async importOriginal => {
     const { MockLanguageModelV3: Model } = await import('ai/test')

@@ -28,7 +28,7 @@ const { computeStrength } = await import('../../src/memory/decay.js')
 const { ftsRecall, vectorRecall, listMemories } = await import('../../src/db/repos/memories.js')
 const { getSystemDb } = await import('../../src/db/systemDb.js')
 const { recallMemories, recallSection } = await import('../../src/agents/systemPrompt.js')
-const { runCurator } = await import('../../src/runtime/curator.js')
+const { curate } = await import('../../src/runtime/curator.js')
 type LoadedAgent = import('../../src/agents/types.js').LoadedAgent
 const recallContext = async (agent: LoadedAgent, userText: string) => recallSection(await recallMemories(agent, userText))
 
@@ -642,7 +642,7 @@ async function llmSuite(): Promise<void> {
             const ids = await seed(agent, c.seed)
             const before = new Map((await listMemoryFiles(agent.id)).map(f => [f.id, f.content]))
             const { value: error, elapsed } = await timed(() =>
-                runCurator(agent, 'bench-session', c.user, c.assistant).then(
+                curate(agent, [{ user: c.user, assistant: c.assistant }]).then(
                     () => null,
                     e => String(e)
                 )

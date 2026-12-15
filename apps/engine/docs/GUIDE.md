@@ -37,7 +37,7 @@ HTTP (Hono)
         ├── tools: the families of section 8, plus MCP servers (its own and the Vault's)
         ├── persists transcript + telemetry ──►  agents/<id>/data/system.db
         ├── memory recall/write  ──►  memory/*.md + system.db (vector + FTS index)
-        └── curator (after run)  ──►  a durable memory
+        └── curator (every few turns)  ──►  durable memories
         │
         ▼
   Notifications ──► POST <app>/api/webhooks/engine
@@ -298,7 +298,7 @@ Lifecycle of a run:
 3. Build the tool set for this agent (enabled families + MCP servers). The families few runs use, and a heavy set of MCP tools, are held back and reached on demand, see [Tools on demand](#tools-on-demand) and [MCP](#mcp).
 4. Start a `runs` row (`running`), mark the agent `busy`, claim the session (one run per session at a time).
 5. Stream the model, executing tools each step and recording each step and tool call.
-6. On finish: persist the assistant + tool messages, mark `idle`, close the `runs` row (`done`), notify the app, and run the **curator**.
+6. On finish: persist the assistant + tool messages, mark `idle`, close the `runs` row (`done`), notify the app, and hand the turn to the **curator**.
 7. On error: the row ends `error`, and the model stream and the tools still in flight are stopped. A run stopped through `POST /agents/:id/runs/:rid/cancel` ends `cancelled`, and the conversation keeps what it had said and done, without the card it had put up; one cut by a restart is closed `error` at the next boot.
 
 `POST /agents/:id/chat` drives the loop over HTTP as a **stream** (SSE, AI SDK UI message stream). The session id and the run id come back in the `x-session-id` and `x-run-id` headers, and a client that lost the stream picks it up again with `GET /agents/:id/runs/:rid/stream`.
@@ -531,7 +531,7 @@ Embeddings use OpenAI `text-embedding-3-small` (1536 dims), computed by the app'
 
 ## 12. Self-improvement (the curator)
 
-When `selfImprovement.enabled` and `autoMemory` are true, after each run a curator step (`src/runtime/curator.ts`) reviews the exchange and decides, with a structured output call, whether a durable fact is worth keeping. It stores it as a memory, or updates the existing memory it refines. Anything that says how the work is done belongs to a skill, not a memory, so the curator leaves it out: skills come from `skill_propose`, which the user approves.
+When `selfImprovement.enabled` and `autoMemory` are true, a curator step (`src/runtime/curator.ts`) reviews the turns of a conversation and decides, with a structured output call, which durable facts are worth keeping. It stores each as a memory, or updates the existing memory it refines. It reads the turns a few at a time (`src/runtime/curator-batch.ts`): once five of them wait, or two minutes after the last one, the ten latest at most, each clipped to 4,000 characters. The last answer it read is marked on the conversation (`sessions.curated_through_id`): a turn still running when it passes is read the next time, and the turns a restart left waiting are read after the next turn of the conversation; a conversation it never read starts at its last turn. One search for related memories per turn, ten at most, are shown to it. A key or a plan that does not serve the small model leaves the curation to the run's own model. It runs on the small model of the run's own path (Haiku 5.5 for an Anthropic model, on the API or the `claude` subscription; GPT-6 Luna for an OpenAI one or `codex`; Fast on `rerun`), and on the run's model elsewhere. Anything that says how the work is done belongs to a skill, not a memory, so the curator leaves it out: skills come from `skill_propose`, which the user approves.
 
 Combined with the `self` tools (`soul_update`, `verbosity_set`, `tool_install`, `mcp_register`), an agent can extend its own capabilities and accumulate knowledge across conversations.
 

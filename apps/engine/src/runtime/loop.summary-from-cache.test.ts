@@ -14,7 +14,7 @@ vi.mock('./idle-compaction.js', async importOriginal => ({ ...(await importOrigi
 
 vi.mock('./compaction/estimate.js', async importOriginal => ({ ...(await importOriginal<typeof import('./compaction/estimate.js')>()), modelCharsPerToken: () => 4 }))
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 // A window of 80,000 tokens, a threshold of 60,000.
 vi.mock('@rerun/contracts', async importOriginal => ({ ...(await importOriginal<typeof import('@rerun/contracts')>()), modelContextWindow: () => 80_000 }))
 vi.mock('../tools/registry.js', async () => {

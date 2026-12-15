@@ -11,7 +11,7 @@ process.env.RERUN_LOG_LEVEL = 'fatal'
 const { clicks, answers, requests } = vi.hoisted(() => ({ clicks: [] as unknown[], answers: [] as string[][], requests: { count: 0 } }))
 
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 vi.mock('../desktop/session.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../desktop/session.js')>()),
     computerAvailable: () => true,

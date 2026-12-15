@@ -21,6 +21,9 @@ export const sessions = sqliteTable('sessions', {
     // The route Smart routing holds for this conversation (`RouteChoice` + `routedAt`), until the next
     // boundary. Null when it never routed.
     routeJson: text('route_json'),
+    // The last message the curator read (`curator-batch.ts`).
+    curatedThroughId: text('curated_through_id'),
+    curatedThroughAt: text('curated_through_at'),
 })
 
 export const messages = sqliteTable('messages', {

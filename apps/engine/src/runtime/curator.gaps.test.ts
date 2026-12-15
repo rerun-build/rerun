@@ -5,7 +5,7 @@ const state = vi.hoisted(() => ({
     recallFails: false,
     skills: [] as { slug: string; name: string; description: string }[],
     skillsFail: false,
-    output: { memory: null, obsoleteIds: [] } as { memory: { content: string; updateId: string | null } | null; obsoleteIds: string[] },
+    output: { memories: [], obsoleteIds: [] } as { memories: { content: string; updateId: string | null }[]; obsoleteIds: string[] },
     prompts: [] as string[],
     ops: [] as string[],
     failing: new Set<string>(),
@@ -50,7 +50,9 @@ vi.mock('../agents/structured.js', () => ({
 
 vi.mock('../lib/logger.js', () => ({ logger: { warn: (_obj: unknown, msg: string) => state.warnings.push(msg), info() {}, error() {}, debug() {} } }))
 
-const { runCurator } = await import('./curator.js')
+const { curate } = await import('./curator.js')
+
+const runCurator = (agent: unknown, _session: string, user: string, assistant: string) => curate(agent as never, [{ user, assistant }])
 
 function agentWith({ autoMemory = true, skills = true } = {}) {
     return { id: 'curated', config: { selfImprovement: { autoMemory }, tools: { skills } }, resolved: { provider: 'claude', model: 'claude-opus-5-5', connection: null } } as any
@@ -65,14 +67,14 @@ beforeEach(() => {
     state.recallFails = false
     state.skills = []
     state.skillsFail = false
-    state.output = { memory: null, obsoleteIds: [] }
+    state.output = { memories: [], obsoleteIds: [] }
     state.prompts = []
     state.ops = []
     state.failing.clear()
     state.warnings = []
 })
 
-describe('runCurator', () => {
+describe('curate', () => {
     it('does nothing when auto memory is off', async () => {
         await runCurator(agentWith({ autoMemory: false }), 's', 'I live in Lyon', 'Noted.')
         expect(state.prompts).toEqual([])
@@ -80,7 +82,7 @@ describe('runCurator', () => {
     })
 
     it('stores a new learned memory', async () => {
-        state.output = { memory: { content: 'Lives in Lyon', updateId: null }, obsoleteIds: [] }
+        state.output = { memories: [{ content: 'Lives in Lyon', updateId: null }], obsoleteIds: [] }
         await runCurator(agentWith(), 's', 'I live in Lyon', 'Noted.')
         expect(state.ops).toEqual(['write learned Lives in Lyon'])
         expect(state.prompts[0]).toContain('User: I live in Lyon')
@@ -88,21 +90,21 @@ describe('runCurator', () => {
 
     it('updates a known memory in place and does not also delete it', async () => {
         state.recalled = [memory('mem-1', 'Lives in Paris'), memory('mem-2', 'Works remotely from Paris')]
-        state.output = { memory: { content: 'Lives in Lyon', updateId: 'mem-1' }, obsoleteIds: ['mem-1', 'mem-2'] }
+        state.output = { memories: [{ content: 'Lives in Lyon', updateId: 'mem-1' }], obsoleteIds: ['mem-1', 'mem-2'] }
         await runCurator(agentWith(), 's', 'I moved to Lyon', 'Noted.')
         expect(state.ops).toEqual(['delete mem-2', 'update mem-1 Lives in Lyon'])
     })
 
     it('writes a new memory when the update id was never shown to the model', async () => {
         state.recalled = [memory('mem-1', 'Lives in Paris')]
-        state.output = { memory: { content: 'Lives in Lyon', updateId: 'invented-id' }, obsoleteIds: ['invented-id'] }
+        state.output = { memories: [{ content: 'Lives in Lyon', updateId: 'invented-id' }], obsoleteIds: ['invented-id'] }
         await runCurator(agentWith(), 's', 'I moved to Lyon', 'Noted.')
         expect(state.ops).toEqual(['write learned Lives in Lyon'])
     })
 
     it('only deletes obsolete memories it actually recalled', async () => {
         state.recalled = [memory('mem-1', 'Has a cat')]
-        state.output = { memory: null, obsoleteIds: ['mem-1', 'mem-999'] }
+        state.output = { memories: [], obsoleteIds: ['mem-1', 'mem-999'] }
         await runCurator(agentWith(), 's', 'The cat passed away', 'Sorry to hear.')
         expect(state.ops).toEqual(['delete mem-1'])
     })
@@ -110,7 +112,7 @@ describe('runCurator', () => {
     it('still curates when recall and skill listing both fail', async () => {
         state.recallFails = true
         state.skillsFail = true
-        state.output = { memory: { content: 'Prefers tea', updateId: null }, obsoleteIds: [] }
+        state.output = { memories: [{ content: 'Prefers tea', updateId: null }], obsoleteIds: [] }
         await runCurator(agentWith(), 's', 'I prefer tea', 'Noted.')
         expect(state.ops).toEqual(['write learned Prefers tea'])
         expect(state.prompts[0]).not.toContain('Existing related memories')
@@ -130,10 +132,10 @@ describe('runCurator', () => {
         state.failing = new Set(['write', 'update', 'delete'])
         state.recalled = [memory('mem-1', 'a'), memory('mem-2', 'b')]
 
-        state.output = { memory: { content: 'c', updateId: 'mem-1' }, obsoleteIds: ['mem-2'] }
+        state.output = { memories: [{ content: 'c', updateId: 'mem-1' }], obsoleteIds: ['mem-2'] }
         await expect(runCurator(agentWith(), 's', 'u', 'a')).resolves.toBeUndefined()
 
-        state.output = { memory: { content: 'd', updateId: null }, obsoleteIds: [] }
+        state.output = { memories: [{ content: 'd', updateId: null }], obsoleteIds: [] }
         await expect(runCurator(agentWith(), 's', 'u', 'a')).resolves.toBeUndefined()
 
         expect(state.warnings).toEqual(['auto memory delete failed', 'auto memory update failed', 'auto memory failed'])

@@ -23,7 +23,7 @@ import { keepInRunSummary } from '../compaction/in-run.js'
 import { cachesBriefly, routineOf, type PartialResult, type RunTrigger, type SkillProposalNotice } from '../context.js'
 import { armIdleCompaction } from '../idle-compaction.js'
 import { COMPACTION_IDLE_MIN_TOKENS } from '../compaction/config.js'
-import { runCurator } from '../curator.js'
+import { curateWhenDue } from '../curator-batch.js'
 import { pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from '../limit-resume.js'
 import type { AttemptOutcome, RunOutcome } from '../loop.js'
 import { partialResultsNote } from '../partial-results.js'
@@ -214,7 +214,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     }
 
     if (outcome.kind === 'done' && !pending && state.agent.config.selfImprovement.enabled && userText && !readOnly) {
-        void runCurator(state.agent, sessionId, userText, text ?? '', state.runOverride).catch(e => logger.warn({ err: e }, 'curator failed'))
+        void curateWhenDue(state.agent, sessionId, state.runOverride).catch(e => logger.warn({ err: e }, 'curator failed'))
     }
 
     return outcome

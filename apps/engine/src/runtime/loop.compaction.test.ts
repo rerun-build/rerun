@@ -25,7 +25,7 @@ vi.mock('./notify.js', async importOriginal => ({
     sendNotification: async () => ({ delivered: true }),
 }))
 
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 
 vi.mock('./compaction/compact.js', async importOriginal => ({
     ...(await importOriginal<typeof import('./compaction/compact.js')>()),

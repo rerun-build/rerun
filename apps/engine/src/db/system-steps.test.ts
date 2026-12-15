@@ -365,3 +365,16 @@ describe('system.db v19 to v20', () => {
         expect({ ...(await client.execute('SELECT cache_write_tokens, cache_write_5m_tokens, cache_write_1h_tokens, prefix_break FROM run_steps')).rows[0] }).toEqual({ cache_write_tokens: 1200, cache_write_5m_tokens: null, cache_write_1h_tokens: null, prefix_break: null })
     })
 })
+
+describe('system.db v20 to v21', () => {
+    it('adds where the curator stopped in a conversation, keeps the conversations already there, and replays without harm', async () => {
+        const client = freshFile('v20-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 20), 'v20-system.db')
+        await client.execute("INSERT INTO sessions (id, agent_id, created_at, updated_at) VALUES ('s1', 'a1', '2026-12-15T00:00:00.000Z', '2026-12-15T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v20-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[20].up(client)
+        expect(await columns(client, 'sessions')).toEqual(expect.arrayContaining(['curated_through_id', 'curated_through_at']))
+        expect({ ...(await client.execute('SELECT id, curated_through_id, curated_through_at FROM sessions')).rows[0] }).toEqual({ id: 's1', curated_through_id: null, curated_through_at: null })
+    })
+})

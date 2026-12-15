@@ -10,7 +10,7 @@ process.env.RERUN_LOG_LEVEL = 'fatal'
 
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
 vi.mock('../connections/cli-auth.js', () => ({ ensureCliAuth: () => Promise.resolve(() => {}) }))
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 vi.mock('../agents/openrouter-stream-retry.js', async importOriginal => {
     const original = await importOriginal<typeof import('../agents/openrouter-stream-retry.js')>()
     return { ...original, openrouterStreamRetryMiddleware: original.createStreamRetryMiddleware([0, 0]) }

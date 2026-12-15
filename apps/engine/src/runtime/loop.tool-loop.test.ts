@@ -23,7 +23,7 @@ vi.mock('./notify.js', async importOriginal => ({
     },
 }))
 
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 
 vi.mock('../connections/grok-plan-limits.js', () => ({ grokPlanLimits: { refresh: async () => {}, refreshStale: () => {}, pending: () => undefined, forget: () => {}, lastAttemptAt: () => 0 } }))
 

@@ -19,7 +19,7 @@ vi.mock('../connections/cli-auth.js', () => ({ ensureCliAuth: async () => () => 
 vi.mock('../connections/codex-auth.js', () => ({ syncCodexAuth: async () => {} }))
 vi.mock('../connections/codex-plan-limits.js', () => ({ codexPlanLimits: { refresh: async () => {}, refreshStale: () => {}, pending: () => undefined, forget: () => {}, lastAttemptAt: () => 0 } }))
 vi.mock('../connections/claude-plan-limits.js', async importOriginal => ({ ...(await importOriginal<typeof import('../connections/claude-plan-limits.js')>()), refreshClaudePlanLimitsAfterRun: async () => {} }))
-vi.mock('./curator.js', () => ({ runCurator: async () => {} }))
+vi.mock('./curator.js', () => ({ curate: async () => {} }))
 vi.mock('../agents/availability.js', async importOriginal => ({
     ...(await importOriginal<typeof import('../agents/availability.js')>()),
     resolveRunModel: async () => ({ provider: running.provider, model: 'some-model', connection: { id: 'cnx', provider: running.provider, env: {}, config: {} } }),

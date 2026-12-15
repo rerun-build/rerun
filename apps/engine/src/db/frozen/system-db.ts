@@ -414,6 +414,12 @@ export async function stepCacheTtlAndBreak(client: Client): Promise<void> {
     await ensureColumns(client, 'run_steps', ['cache_write_5m_tokens INTEGER', 'cache_write_1h_tokens INTEGER', 'prefix_break TEXT'])
 }
 
+// The last message of a conversation the curator has read: its turns are curated a few at a time, and
+// those after it are read at the next pass, a restart in between included.
+export async function sessionCuratedThrough(client: Client): Promise<void> {
+    await ensureColumns(client, 'sessions', ['curated_through_id TEXT', 'curated_through_at TEXT'])
+}
+
 // The route Smart routing took: on a session, the one it holds until the next boundary; on a run, the one
 // it ran on.
 export async function routeChoices(client: Client): Promise<void> {

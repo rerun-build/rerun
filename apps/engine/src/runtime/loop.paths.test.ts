@@ -58,8 +58,8 @@ vi.mock('../brain/files.js', async importOriginal => {
     }
 })
 
-vi.mock('./curator.js', () => ({
-    runCurator: async (...args: unknown[]) => {
+vi.mock('./curator-batch.js', () => ({
+    curateWhenDue: async (...args: unknown[]) => {
         curator.calls.push(args)
     },
 }))
@@ -1092,17 +1092,15 @@ describe('run loop paths', () => {
     })
 
     describe('the curator', () => {
-        it('reviews a finished turn with what was asked and answered', async () => {
+        it('hands a finished turn of the conversation to the curator', async () => {
             stream.parts = textTurn('Noted, you prefer mornings.')
 
             const { sessionId } = await run('I prefer mornings')
 
             expect(curator.calls).toHaveLength(1)
-            const [agent, calledSession, userText, assistantText] = curator.calls[0] as [{ id: string }, string, string, string]
+            const [agent, calledSession] = curator.calls[0] as [{ id: string }, string]
             expect(agent.id).toBe(id)
             expect(calledSession).toBe(sessionId)
-            expect(userText).toBe('I prefer mornings')
-            expect(assistantText).toBe('Noted, you prefer mornings.')
         })
 
         it('stays out of a failed turn', async () => {

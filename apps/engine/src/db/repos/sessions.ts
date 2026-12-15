@@ -19,6 +19,8 @@ export async function createSession(agentId: string, title = 'Untitled', origin?
         createdAt: now,
         updatedAt: now,
         routeJson: null,
+        curatedThroughId: null,
+        curatedThroughAt: null,
     }
     const { db } = await getSystemDb(agentId)
     await db.insert(sessions).values(row)
@@ -53,6 +55,11 @@ export async function setSessionRoute(agentId: string, id: string, routeJson: st
 export async function clearSessionRoute(agentId: string, id: string): Promise<void> {
     const { db } = await getSystemDb(agentId)
     await db.update(sessions).set({ routeJson: null }).where(and(eq(sessions.id, id), isNotNull(sessions.routeJson)))
+}
+
+export async function setCuratedThrough(agentId: string, id: string, through: { id: string; createdAt: string }): Promise<void> {
+    const { db } = await getSystemDb(agentId)
+    await db.update(sessions).set({ curatedThroughId: through.id, curatedThroughAt: through.createdAt }).where(eq(sessions.id, id))
 }
 
 export async function sessionBelongsToAgent(id: string, agentId: string): Promise<boolean> {
