@@ -10,7 +10,7 @@ import { loadServiceCatalog, type CatalogEntry } from '@/lib/templates/catalog'
 import { LIBRARY_COLUMNS, toLibraryTemplates, type LibraryRow, type LibraryTemplate } from '@/lib/templates/library'
 import { installTemplate, type TemplateInstallOutcome } from '@/lib/templates/install'
 import { assertTemplateInstallable } from '@/lib/templates/install-guard'
-import { isInLibraryScope, libraryRowsInScope, sessionLibraryScope } from '@/lib/templates/library-scope'
+import { isInLibraryScope, libraryRowsInScope, libraryStatusesFor, sessionLibraryScope } from '@/lib/templates/library-scope'
 import { ORGANIZATION_REACH_COLUMNS } from '@/lib/templates/organization-reach'
 import type { GridPosition, IsoAgent } from '@/lib/board/types'
 import { readBoardAgents } from '@/app/api/_services/agent.service'
@@ -32,10 +32,7 @@ export async function listLibraryTemplatesAction(): Promise<LibraryTemplate[]> {
     const isAdmin = (await getAdminEmail()) !== null
     const supabase = createServiceRoleClient()
 
-    // Being an admin only widens the statuses read; everything else works the same for them as for
-    // anybody else.
-    const statuses: TemplateStatus[] = isAdmin ? ['published', 'unlisted', 'draft'] : ['published']
-    const rows = await libraryRowsInScope(supabase, await sessionLibraryScope(supabase), statuses)
+    const rows = await libraryRowsInScope(supabase, await sessionLibraryScope(supabase), libraryStatusesFor(isAdmin))
     return toLibraryTemplates(rows)
 }
 

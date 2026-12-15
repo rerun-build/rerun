@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { createOpenAICompatible } from '@ai-sdk/openai-compatible'
-import { embed } from 'ai'
+import { embed, embedMany } from 'ai'
 import type { ServiceManifest } from './manifest'
 
 // Embeddings for the service library's semantic search and engine memory recall, via
@@ -38,6 +38,16 @@ export async function embedText(text: string): Promise<number[] | null> {
         const { embedding } = await embed({ model, value: text.slice(0, EMBED_RETRY_CHARS) })
         return embedding
     }
+}
+
+// Short texts only (a title and a sentence): one request for the whole batch, each text cut to the
+// same head as `embedText`.
+export async function embedTexts(texts: string[]): Promise<number[][] | null> {
+    const model = embedModel()
+    if (!model) return null
+    if (texts.length === 0) return []
+    const { embeddings } = await embedMany({ model, values: texts.map(text => text.slice(0, EMBED_MAX_CHARS)) })
+    return embeddings
 }
 
 // A coworker recalls its memories with the embedding of the message it was just sent, and waits for

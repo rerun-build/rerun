@@ -37,6 +37,11 @@ export function isInLibraryScope(row: OrganizationReachRow, scope: LibraryScope)
 type TemplateRow = Database['public']['Tables']['templates']['Row']
 type ReachColumn = (typeof ORGANIZATION_REACH_COLUMNS)[number]
 
+// Being a Rerun admin only widens the statuses read: `unlisted` and `draft` are never public.
+export function libraryStatusesFor(isAdmin: boolean): TemplateStatus[] {
+    return isAdmin ? ['published', 'unlisted', 'draft'] : ['published']
+}
+
 // The organization's templates this scope reaches, with `columns` and the reach.
 export async function organizationTemplatesInScope<K extends keyof TemplateRow>(supabase: SupabaseClient<Database>, scope: LibraryScope, columns: readonly K[]): Promise<Pick<TemplateRow, K | ReachColumn>[]> {
     if (!scope.organizationId) return []

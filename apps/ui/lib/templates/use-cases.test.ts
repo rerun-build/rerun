@@ -1,7 +1,7 @@
 import type { TemplateAgent } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { type LibraryTemplate, toLibraryTemplates } from './library'
-import { coworkerUseCases, findUseCases, useCaseSummary } from './use-cases'
+import { coworkerUseCases, findUseCases, useCaseDocument, useCaseSummary, type UseCaseRanking } from './use-cases'
 
 const gmail = { slug: 'gmail', name: 'Gmail', icon: null }
 const slack = { slug: 'slack', name: 'Slack', icon: null }
@@ -36,7 +36,7 @@ function template(slug: string, agents: TemplateAgent[]): LibraryTemplate {
     return base
 }
 
-const find = (templates: LibraryTemplate[], narrowed: { query?: string; connectorSlugs?: string[] } = {}) =>
+const find = (templates: LibraryTemplate[], narrowed: { query?: string; connectorSlugs?: string[]; ranking?: UseCaseRanking } = {}) =>
     findUseCases(templates.flatMap(coworkerUseCases), { query: '', connectorSlugs: [], ...narrowed }).map(useCase => useCase.name)
 
 describe('useCaseSummary', () => {
@@ -91,5 +91,29 @@ describe('findUseCases', () => {
     it("narrows a team to the coworkers that use the app, not to the team's apps", () => {
         const team = template('team', [agent('scout', { connectorSlugs: ['gmail'], skills: skills('Find leads') }), agent('poster', { connectorSlugs: ['slack'], skills: skills('Post leads') })])
         expect(find([team], { connectorSlugs: ['slack'] })).toEqual(['Post leads'])
+    })
+
+    it('follows the ranking by meaning, then adds what holds the query word for word', () => {
+        const ranking = [
+            { id: 'support:support:0', score: 0.5 },
+            { id: 'billing:billing:1', score: 0.4 },
+        ]
+        expect(find([billing, support], { query: 'e-invoices', ranking })).toEqual(['Sort the inbox', 'Add payment links', 'Produce e-invoices'])
+    })
+
+    it('keeps the App filter on a ranking by meaning', () => {
+        const ranking = [
+            { id: 'support:support:0', score: 0.5 },
+            { id: 'billing:billing:0', score: 0.4 },
+        ]
+        expect(find([billing, support], { query: 'répondre aux clients', connectorSlugs: ['gmail'], ranking })).toEqual(['Send invoices'])
+    })
+})
+
+describe('useCaseDocument', () => {
+    it('describes the task, then who does it and with which apps', () => {
+        const team = template('team', [agent('scout', { name: 'SDR', role: 'Finds leads', connectorSlugs: ['gmail', 'slack'], skills: [{ name: 'Build the list', description: 'Use when asked to find prospects.' }] })])
+        const [{ useCases }] = coworkerUseCases(team)
+        expect(useCaseDocument(useCases[0])).toBe('Build the list\nFind prospects.\nSDR, Finds leads\nGmail, Slack')
     })
 })

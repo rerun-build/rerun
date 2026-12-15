@@ -16,6 +16,9 @@ export type UseCase = {
 
 export type CoworkerUseCases = { agent: TemplateAgent; useCases: UseCase[] }
 
+// The use cases closest in meaning to a search, closest first, as `/api/use-case-search` returns them.
+export type UseCaseRanking = Array<{ id: string; score: number }>
+
 // A few older templates kept the folder name of the skill instead of a title.
 function useCaseName(skillName: string): string {
     return /^[a-z0-9]+(-[a-z0-9]+)+$/.test(skillName) ? capitalize(skillName.replaceAll('-', ' ')) : skillName
@@ -48,6 +51,12 @@ export function coworkerUseCases(template: LibraryTemplate): CoworkerUseCases[] 
     })
 }
 
+// What a search by meaning compares the query with: the task, then who does it and with which apps.
+export function useCaseDocument(useCase: UseCase): string {
+    const apps = useCase.connectors.map(connector => connector.name).join(', ')
+    return [useCase.name, useCase.summary, [useCase.agent.name, useCase.agent.role].filter(Boolean).join(', '), apps].filter(Boolean).join('\n')
+}
+
 function matchesUseCase(useCase: UseCase, query: string): boolean {
     const q = query.trim().toLowerCase()
     if (!q) return true
@@ -61,7 +70,18 @@ function interleave(groups: CoworkerUseCases[]): UseCase[] {
     return Array.from({ length: deepest }, (_, index) => groups.flatMap(group => group.useCases[index] ?? [])).flat()
 }
 
-export function findUseCases(coworkers: CoworkerUseCases[], { query, connectorSlugs }: { query: string; connectorSlugs: string[] }): UseCase[] {
-    const matches = (useCase: UseCase) => matchesUseCase(useCase, query) && (connectorSlugs.length === 0 || useCase.connectors.some(connector => connectorSlugs.includes(connector.slug)))
-    return interleave(coworkers.map(coworker => ({ ...coworker, useCases: coworker.useCases.filter(matches) })))
+// With a ranking, the order is the ranking's, and a use case whose text holds the query word for word
+// follows it even when the ranking left it out: a name typed as it is written is never lost.
+export function findUseCases(
+    coworkers: CoworkerUseCases[],
+    { query, connectorSlugs, ranking }: { query: string; connectorSlugs: string[]; ranking?: UseCaseRanking | null },
+): UseCase[] {
+    const usesApp = (useCase: UseCase) => connectorSlugs.length === 0 || useCase.connectors.some(connector => connectorSlugs.includes(connector.slug))
+    if (!ranking) return interleave(coworkers.map(coworker => ({ ...coworker, useCases: coworker.useCases.filter(useCase => usesApp(useCase) && matchesUseCase(useCase, query)) })))
+
+    const candidates = coworkers.flatMap(coworker => coworker.useCases).filter(usesApp)
+    const byId = new Map(candidates.map(useCase => [useCase.id, useCase]))
+    const ranked = ranking.flatMap(({ id }) => byId.get(id) ?? [])
+    const rankedIds = new Set(ranked.map(useCase => useCase.id))
+    return [...ranked, ...candidates.filter(useCase => !rankedIds.has(useCase.id) && matchesUseCase(useCase, query))]
 }
