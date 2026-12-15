@@ -1,5 +1,5 @@
 import type { ModelMessage } from 'ai'
-import { HELD_ALERT_FLAG } from '@rerun/contracts'
+import { HELD_ALERT_FLAG, type TriggerHoldReason } from '@rerun/contracts'
 import { automationModel } from '../agents/availability.js'
 import { getAgent } from '../agents/registry.js'
 import { appendMessage, listMessages, truncateSessionFrom } from '../db/repos/messages.js'
@@ -15,11 +15,21 @@ import { startHeadlessRun } from './headless-run.js'
 import { sendNotification } from './notify.js'
 
 // A message that fired a trigger and that the hub's screening read as orders planted for the
-// coworker: its conversation is opened and the message kept in it, but no model reads it until a
-// person of the workspace runs it anyway. The owner is told through the alert every app already
-// shows (notify_user, kind info), so the shipped mobile builds list it and can mark it read.
+// coworker, or that the hub asked to hold (a mail from outside the workspace): its conversation
+// is opened and the message kept in it, but no model reads it until a person of the workspace runs
+// it anyway. The owner is told through the alert every app already shows (notify_user, kind info),
+// so the shipped mobile builds list it and can mark it read.
 
-const heldAlert = () => productText('A message that should have started this coworker was held: it reads as orders planted for it, not as a request. Nothing was run. Read it in the conversation, then run it anyway if you trust it.')
+// Why a call waits for a person: the hub's screening read orders planted in it, or the hub asked
+// for it (a mail from someone outside the workspace).
+export type HoldReason = 'injection' | TriggerHoldReason
+
+const HELD_ALERTS: Record<HoldReason, string> = {
+    injection: 'A message that should have started this coworker was held: it reads as orders planted for it, not as a request. Nothing was run. Read it in the conversation, then run it anyway if you trust it.',
+    'unknown-sender': 'An email from someone outside the workspace is waiting. Nothing was run. Read it in the conversation, then run it anyway if you trust the sender.',
+}
+
+const heldAlert = (reason: HoldReason) => productText(HELD_ALERTS[reason])
 
 // Past this a flood of planted messages opens no more conversations: one an hour per trigger is
 // already one too many to read through.
@@ -36,7 +46,7 @@ function claimHold(agentId: string, slug: string, now = Date.now()): boolean {
 
 type HeldPart = { type?: string; text?: string; providerOptions?: { rerun?: { held?: { slug?: unknown } } } }
 
-export async function holdTrigger(agentId: string, trigger: Trigger, message: string): Promise<{ sessionId: string | null }> {
+export async function holdTrigger(agentId: string, trigger: Trigger, message: string, reason: HoldReason = 'injection'): Promise<{ sessionId: string | null }> {
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
     if (!claimHold(agentId, trigger.slug)) {
@@ -46,7 +56,7 @@ export async function holdTrigger(agentId: string, trigger: Trigger, message: st
     const session = await createSession(agentId, `trigger: ${trigger.slug}`, undefined, 'trigger')
     await appendMessage(agentId, session.id, { role: 'user', content: [{ type: 'text', text: message, providerOptions: { rerun: { held: { slug: trigger.slug } } } }] })
     const toolCallId = `held-${newId()}`
-    const alert = heldAlert()
+    const alert = heldAlert(reason)
     await appendMessage(agentId, session.id, { role: 'assistant', content: [{ type: 'tool-call', toolCallId, toolName: 'notify_user', input: { kind: 'info', message: alert, [HELD_ALERT_FLAG]: true } }] })
     await appendMessage(agentId, session.id, { role: 'tool', content: [{ type: 'tool-result', toolCallId, toolName: 'notify_user', output: { type: 'text', value: 'Delivered.' } }] })
     // Told in order (the hub only marks a conversation it knows of), without holding the caller up:
@@ -55,7 +65,7 @@ export async function holdTrigger(agentId: string, trigger: Trigger, message: st
         .then(() => sendNotification({ event: 'agent.notification', kind: 'info', agentId, sessionId: session.id, runId: null, message: alert, metadata: { toolCallId, toolName: 'notify_user', [HELD_ALERT_FLAG]: true }, title: trigger.name, source: 'trigger' }))
         .catch(err => logger.warn({ agent: agentId, err }, 'held alert not delivered'))
     void markFired(agentId, trigger.slug, nowIso()).catch(err => logger.warn({ agent: agentId, trigger: trigger.slug, err }, 'markFired failed'))
-    logger.warn({ agent: agentId, trigger: trigger.slug, session: session.id }, 'triggered run held: the message reads as planted orders')
+    logger.warn({ agent: agentId, trigger: trigger.slug, session: session.id, reason }, 'triggered run held, waiting for a person')
     return { sessionId: session.id }
 }
 

@@ -212,6 +212,11 @@ export const ENGINE_CAPABILITY_BRAIN_SEARCH = 'brain.search'
 // its run nor its history.
 export const ENGINE_CAPABILITY_SIDE_QUESTION = 'chat.side-question'
 
+// `POST /agents/:id/triggers/:slug/fire` takes `hold`: the call opens its conversation held, with no
+// run, until a person runs it anyway (a mail from someone outside the workspace). A hub never asks an
+// older box to hold: that box would run the call.
+export const ENGINE_CAPABILITY_HELD_TRIGGER = 'triggers.hold'
+
 // `GET`/`PUT /members/:id/instructions` answer, and the Chief of Staff reads a member's instructions on
 // each of their turns and saves them with save_instructions. A hub shows the field only to a box that says so.
 export const ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS = 'members.instructions'

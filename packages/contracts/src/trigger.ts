@@ -97,6 +97,9 @@ export const updateTriggerSchema = z.object({
     conversationKey: conversationKeyTemplateSchema.nullable().optional(),
 })
 
+export const triggerHoldReasonSchema = z.enum(['unknown-sender'])
+export type TriggerHoldReason = z.infer<typeof triggerHoldReasonSchema>
+
 // What the UI forwards to the engine when the public URL is called. The caller's headers only serve
 // the trigger's verification and delivery id: they carry credentials, so they never reach the run.
 export const triggerFireSchema = z.object({
@@ -108,5 +111,7 @@ export const triggerFireSchema = z.object({
     bodyBytes: z.number().int().nonnegative().default(0),
     // Lowercased names. A hub older than the field sends none, and a trigger that verifies refuses.
     headers: z.record(z.string(), z.string()).default({}),
+    // Why the hub asks the call to wait for a person before any model reads it (ENGINE_CAPABILITY_HELD_TRIGGER).
+    hold: triggerHoldReasonSchema.optional(),
 })
 export type TriggerFireInput = z.infer<typeof triggerFireSchema>

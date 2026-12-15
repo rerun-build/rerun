@@ -29,6 +29,7 @@ export {
     supportsForemanFiles,
     supportsForemanVault,
     supportsGrok,
+    supportsHeldTrigger,
     supportsMcpFileSecrets,
     supportsMemberInstructions,
     supportsMemoryUpdate,
