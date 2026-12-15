@@ -145,6 +145,7 @@
     "saveEventsFailed": "Không thể lưu các sự kiện",
     "loadSenderRoutesFailed": "Không thể tải danh sách người trả lời trên số này",
     "saveSenderRoutesFailed": "Không thể lưu danh sách người trả lời trên số này",
+    "loadWhatsappChatsFailed": "Không thể tải các cuộc chat của số này",
     "unknownIcon": "Biểu tượng không xác định",
     "imageUnreadable": "Không thể đọc hình ảnh này.",
     "createWorkspaceFailed": "Không thể tạo workspace",

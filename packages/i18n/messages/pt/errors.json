@@ -145,6 +145,7 @@
     "saveEventsFailed": "Não foi possível salvar os eventos",
     "loadSenderRoutesFailed": "Não foi possível carregar quem responde neste número",
     "saveSenderRoutesFailed": "Não foi possível salvar quem responde neste número",
+    "loadWhatsappChatsFailed": "Não foi possível carregar as conversas deste número",
     "unknownIcon": "Ícone desconhecido",
     "imageUnreadable": "Não foi possível ler essa imagem.",
     "createWorkspaceFailed": "Falha ao criar o workspace",

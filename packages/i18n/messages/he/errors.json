@@ -145,6 +145,7 @@
     "saveEventsFailed": "לא ניתן היה לשמור את האירועים",
     "loadSenderRoutesFailed": "לא ניתן היה לטעון מי עונה במספר הזה",
     "saveSenderRoutesFailed": "לא ניתן היה לשמור מי עונה במספר הזה",
+    "loadWhatsappChatsFailed": "לא ניתן היה לטעון את השיחות של המספר הזה",
     "unknownIcon": "סמל לא מוכר",
     "imageUnreadable": "לא ניתן היה לקרוא את התמונה הזו.",
     "createWorkspaceFailed": "יצירת סביבת העבודה נכשלה",

@@ -145,6 +145,7 @@
     "saveEventsFailed": "Не вдалося зберегти події",
     "loadSenderRoutesFailed": "Не вдалося завантажити, хто відповідає на цьому номері",
     "saveSenderRoutesFailed": "Не вдалося зберегти, хто відповідає на цьому номері",
+    "loadWhatsappChatsFailed": "Не вдалося завантажити чати цього номера",
     "unknownIcon": "Невідома іконка",
     "imageUnreadable": "Не вдалося прочитати це зображення.",
     "createWorkspaceFailed": "Не вдалося створити робочий простір",

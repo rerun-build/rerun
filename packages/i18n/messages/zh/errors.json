@@ -145,6 +145,7 @@
     "saveEventsFailed": "无法保存事件",
     "loadSenderRoutesFailed": "无法加载此号码的回复设置",
     "saveSenderRoutesFailed": "无法保存此号码的回复设置",
+    "loadWhatsappChatsFailed": "无法加载此号码的聊天",
     "unknownIcon": "未知图标",
     "imageUnreadable": "无法读取该图片。",
     "createWorkspaceFailed": "无法创建工作区",

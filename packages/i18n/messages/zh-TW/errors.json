@@ -145,6 +145,7 @@
     "saveEventsFailed": "無法儲存事件",
     "loadSenderRoutesFailed": "無法載入這個號碼的回覆設定",
     "saveSenderRoutesFailed": "無法儲存這個號碼的回覆設定",
+    "loadWhatsappChatsFailed": "無法載入這個號碼的對話",
     "unknownIcon": "未知的圖示",
     "imageUnreadable": "無法讀取該圖片。",
     "createWorkspaceFailed": "無法建立工作區",

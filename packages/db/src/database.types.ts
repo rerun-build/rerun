@@ -325,33 +325,48 @@ export type Database = {
       app_connection_agents: {
         Row: {
           agent_id: string
+          allowed_chats: string[] | null
           app_slug: string
           connection_id: string
           created_at: string
+          hidden_chats: string[]
+          read_only: boolean
           trigger_slug: string | null
           trigger_token: string | null
           updated_at: string
+          wake_keywords: string[]
           wake_on_events: string[]
+          wake_types: string[]
         }
         Insert: {
           agent_id: string
+          allowed_chats?: string[] | null
           app_slug: string
           connection_id: string
           created_at?: string
+          hidden_chats?: string[]
+          read_only?: boolean
           trigger_slug?: string | null
           trigger_token?: string | null
           updated_at?: string
+          wake_keywords?: string[]
           wake_on_events?: string[]
+          wake_types?: string[]
         }
         Update: {
           agent_id?: string
+          allowed_chats?: string[] | null
           app_slug?: string
           connection_id?: string
           created_at?: string
+          hidden_chats?: string[]
+          read_only?: boolean
           trigger_slug?: string | null
           trigger_token?: string | null
           updated_at?: string
+          wake_keywords?: string[]
           wake_on_events?: string[]
+          wake_types?: string[]
         }
         Relationships: [
           {

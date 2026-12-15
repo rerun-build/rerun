@@ -145,6 +145,7 @@
     "saveEventsFailed": "Kan de gebeurtenissen niet opslaan",
     "loadSenderRoutesFailed": "Kan niet laden wie op dit nummer antwoordt",
     "saveSenderRoutesFailed": "Kan niet opslaan wie op dit nummer antwoordt",
+    "loadWhatsappChatsFailed": "Kan de chats van dit nummer niet laden",
     "unknownIcon": "Onbekend icoon",
     "imageUnreadable": "Die afbeelding kon niet worden gelezen.",
     "createWorkspaceFailed": "Kan de workspace niet maken",

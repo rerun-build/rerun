@@ -243,6 +243,7 @@
     "saveEventsFailed": "Could not save the events",
     "loadSenderRoutesFailed": "Could not load who answers on this number",
     "saveSenderRoutesFailed": "Could not save who answers on this number",
+    "loadWhatsappChatsFailed": "Could not load the chats of this number",
     "unknownIcon": "Unknown icon",
     "imageUnreadable": "That image could not be read.",
     "createWorkspaceFailed": "Failed to create workspace",

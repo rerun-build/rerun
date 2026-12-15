@@ -145,6 +145,7 @@
     "saveEventsFailed": "تعذّر حفظ الأحداث",
     "loadSenderRoutesFailed": "تعذّر تحميل من يرد على هذا الرقم",
     "saveSenderRoutesFailed": "تعذّر حفظ من يرد على هذا الرقم",
+    "loadWhatsappChatsFailed": "تعذّر تحميل دردشات هذا الرقم",
     "unknownIcon": "أيقونة غير معروفة",
     "imageUnreadable": "تعذّرت قراءة هذه الصورة.",
     "createWorkspaceFailed": "تعذّر إنشاء مساحة العمل",

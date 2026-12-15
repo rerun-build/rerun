@@ -145,6 +145,7 @@
     "saveEventsFailed": "Olaylar kaydedilemedi",
     "loadSenderRoutesFailed": "Bu numarada kimin yanıtladığı yüklenemedi",
     "saveSenderRoutesFailed": "Bu numarada kimin yanıtladığı kaydedilemedi",
+    "loadWhatsappChatsFailed": "Bu numaranın sohbetleri yüklenemedi",
     "unknownIcon": "Bilinmeyen simge",
     "imageUnreadable": "Bu görsel okunamadı.",
     "createWorkspaceFailed": "Çalışma alanı oluşturulamadı",

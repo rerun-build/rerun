@@ -145,6 +145,7 @@
     "saveEventsFailed": "Evenimentele nu au putut fi salvate",
     "loadSenderRoutesFailed": "Nu s-a putut încărca cine răspunde pe acest număr",
     "saveSenderRoutesFailed": "Nu s-a putut salva cine răspunde pe acest număr",
+    "loadWhatsappChatsFailed": "Nu s-au putut încărca conversațiile acestui număr",
     "unknownIcon": "Pictogramă necunoscută",
     "imageUnreadable": "Imaginea nu a putut fi citită.",
     "createWorkspaceFailed": "Spațiul de lucru nu a putut fi creat",

@@ -9,6 +9,7 @@ import { appInfo } from './catalog'
 import { agentConnections, type AgentConnection } from './connections'
 import { removeCoworkerSlackApps } from './slack/connections'
 import type { AppSlug } from './types'
+import type { ChatAccessRow } from './whatsapp/chat-access'
 
 type Client = SupabaseClient<Database>
 type BindingUpdate = Database['public']['Tables']['app_connection_agents']['Update']
@@ -88,4 +89,14 @@ export async function syncAppConnector(supabase: Client, agentId: string, slug: 
     const server = (await getAgent(conn, agent.engine_agent_id)).config.mcpServers?.find(candidate => candidate.name === serverName)
     if (server?.url) await patchMcpServers(conn, agent.engine_agent_id, { upsert: [{ ...server, url: withAccounts(server.url, accountsFingerprint(accounts)) }] })
     return accounts.length
+}
+
+// What the coworker reads and does on the account (whatsapp/chat-access.ts).
+export async function setBindingAccess(supabase: Client, agentId: string, connectionId: string, access: ChatAccessRow): Promise<void> {
+    const { error } = await supabase
+        .from('app_connection_agents')
+        .update<BindingUpdate>({ ...access, updated_at: new Date().toISOString() })
+        .eq('agent_id', agentId)
+        .eq('connection_id', connectionId)
+    if (error) throw new Error(error.message)
 }
