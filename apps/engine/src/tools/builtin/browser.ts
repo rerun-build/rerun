@@ -7,7 +7,7 @@ import { bestEffort, siteAllows, type AgentConfig } from '@rerun/contracts'
 import { resolveInWorkspace } from '../sandbox.js'
 import { HostBreaker, hostOf, isFailureStatus, withHostBreaker, type HostAttempt } from '../host-breaker.js'
 import { detectBotWall, type BotWall } from '../bot-wall.js'
-import { holdDisplay, type DisplayHold } from '../virtual-display.js'
+import { displayEnv, holdDisplay, type DisplayHold } from '../virtual-display.js'
 import { offersTakeover } from './hitl.js'
 import { browserFreshProfileDir, browserProfileDir, workspaceDir } from '../../config/paths.js'
 import { memoryIsFull } from '../../runtime/resources/monitor.js'
@@ -264,7 +264,7 @@ export async function launchContext(profileDir: string, display: string | null, 
         channel: 'chromium',
         headless: !display,
         ...extra,
-        env: { ...process.env, ...(display ? { DISPLAY: display } : {}), ...regional.env, ...extra.env },
+        env: { ...process.env, ...(display ? displayEnv(display) : {}), ...regional.env, ...extra.env },
         args: [SOFTWARE_WEBGL_ARG, ...(regional.args ?? []), ...(extra.args ?? [])],
     }
     await mkdir(profileDir, { recursive: true })

@@ -61,6 +61,7 @@ export const virtualDisplayMock = (pw: Chromium) => ({
             },
         }
     },
+    displayEnv: (display: string) => ({ DISPLAY: display }),
 })
 export const desktopSessionMock = (pw: Chromium) => ({ desktopAvailable: () => pw.desktop })
 export const takeoverMock = (pw: Chromium) => ({ joinableBrowser: () => pw.joinable?.() ?? null, holdOpenBrowser: () => () => {} })

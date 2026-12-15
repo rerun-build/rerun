@@ -7,7 +7,7 @@ import { sleep, type EngineBrand } from '@rerun/contracts'
 import { readAgentConfig } from '../agents/loader.js'
 import { boxBrand, onBrandChange, refreshBrand } from '../brand/brand.js'
 import { desktopEnabled, env } from '../config/env.js'
-import { holdDisplay } from '../tools/virtual-display.js'
+import { displayEnv, holdDisplay } from '../tools/virtual-display.js'
 import { inheritedEnv } from '../lib/child-env.js'
 import { HttpError } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
@@ -66,7 +66,7 @@ export function computerAvailable(): boolean {
 // Shared by every process on the screen, the agent's own included: nothing of the engine's
 // configuration beyond what any agent process inherits.
 export function desktopEnv(display: string): Record<string, string> {
-    return { ...inheritedEnv(), ...INTERACTIVE_ENV, DISPLAY: display, GTK_THEME: 'Adwaita:dark' }
+    return { ...inheritedEnv(), ...INTERACTIVE_ENV, ...displayEnv(display), GTK_THEME: 'Adwaita:dark' }
 }
 
 function screenOf(agentId: string): Screen {

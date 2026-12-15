@@ -1,5 +1,5 @@
 import { spawn, type ChildProcess } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { accessSync, constants, existsSync, readdirSync, readFileSync, readlinkSync } from 'node:fs'
 import type { Readable } from 'node:stream'
 import { readAgentConfig } from '../agents/loader.js'
 import { logger } from '../lib/logger.js'
@@ -19,6 +19,8 @@ export type DisplayHold = { display: string | null; startedByEngine: boolean; re
 
 const slots = new Map<string, Slot>()
 const running = new Set<ChildProcess>()
+// The cookie (`-auth`) of an X server someone else runs on a pinned display, without which it refuses every client.
+const serverAuthorities = new Map<string, string>()
 let exitHooked = false
 
 const NOTHING_TO_RELEASE = () => {}
@@ -45,7 +47,10 @@ export async function holdDisplay(agentId: string): Promise<DisplayHold> {
             return { display: null, startedByEngine: false, release: NOTHING_TO_RELEASE }
         }
         // The socket of an Xvfb we started is ours: its holds are counted, or it would stop under them.
-        if (existsSync(`${X_SOCKETS_DIR}/X${pinned.slice(1)}`)) return { display: pinned, startedByEngine: false, release: NOTHING_TO_RELEASE }
+        if (existsSync(`${X_SOCKETS_DIR}/X${pinned.slice(1)}`)) {
+            rememberServerAuthority(pinned)
+            return { display: pinned, startedByEngine: false, release: NOTHING_TO_RELEASE }
+        }
     }
     if (!pinned && process.env.DISPLAY) return { display: process.env.DISPLAY, startedByEngine: false, release: NOTHING_TO_RELEASE }
     if (process.platform !== 'linux') return { display: null, startedByEngine: false, release: NOTHING_TO_RELEASE }
@@ -70,6 +75,96 @@ export async function holdDisplay(agentId: string): Promise<DisplayHold> {
     }
 }
 
+// What a process needs to draw on a display: its number, and the cookie its X server asks for when the engine did not start it.
+export function displayEnv(display: string): Record<string, string> {
+    const authority = serverAuthorities.get(display)
+    return authority ? { DISPLAY: display, XAUTHORITY: authority } : { DISPLAY: display }
+}
+
+// Read again on every hold: the server may have come back with another cookie.
+function rememberServerAuthority(display: string): void {
+    const authority = serverAuthorityOf(display)
+    if (authority) serverAuthorities.set(display, authority)
+    else serverAuthorities.delete(display)
+}
+
+// The server's command line does not always carry the number (`Xorg vt2 -displayfd 3 -auth …` under GDM), so it is
+// found by its lock or its socket. Its cookie is kept only when the engine may read it; one it cannot, like a display
+// manager's own under root, leaves the screen to whatever access the engine already has (xhost).
+function serverAuthorityOf(display: string): string | null {
+    const pid = serverPidOf(display.slice(1))
+    if (!pid) return null
+    let argv: string[]
+    try {
+        argv = readFileSync(`/proc/${pid}/cmdline`).toString().split('\0')
+    } catch {
+        return null
+    }
+    const auth = argv.indexOf('-auth')
+    const file = auth >= 0 ? argv[auth + 1] : undefined
+    if (!file) return null
+    try {
+        accessSync(file, constants.R_OK)
+        return file
+    } catch {
+        warnUnreadableAuthority(display, file)
+        return null
+    }
+}
+
+function serverPidOf(number: string): string | null {
+    try {
+        const pid = readFileSync(`/tmp/.X${number}-lock`, 'utf8').trim()
+        if (/^\d+$/.test(pid)) return pid
+    } catch {
+        // A server started with -displayfd (GDM, SDDM) writes no lock.
+    }
+    return socketOwnerOf(`${X_SOCKETS_DIR}/X${number}`)
+}
+
+// The process holding the display's listening socket, among those the engine may look into.
+function socketOwnerOf(path: string): string | null {
+    try {
+        const inodes = new Set(
+            readFileSync('/proc/net/unix', 'utf8')
+                .split('\n')
+                .filter(line => line.endsWith(` ${path}`))
+                .map(line => `socket:[${line.trim().split(/\s+/)[6]}]`),
+        )
+        if (inodes.size === 0) return null
+        for (const pid of readdirSync('/proc').filter(entry => /^\d+$/.test(entry))) {
+            let fds: string[]
+            try {
+                fds = readdirSync(`/proc/${pid}/fd`)
+            } catch {
+                continue
+            }
+            if (fds.some(fd => inodes.has(readLinkOrEmpty(`/proc/${pid}/fd/${fd}`)))) return pid
+        }
+    } catch {
+        return null
+    }
+    return null
+}
+
+function readLinkOrEmpty(path: string): string {
+    try {
+        return readlinkSync(path)
+    } catch {
+        return ''
+    }
+}
+
+const unreadableAuthoritiesWarned = new Set<string>()
+
+// Once per cookie: with xhost the screen still opens, and every page the browser reads holds the display again.
+function warnUnreadableAuthority(display: string, authority: string): void {
+    const key = `${display} ${authority}`
+    if (unreadableAuthoritiesWarned.has(key)) return
+    unreadableAuthoritiesWarned.add(key)
+    logger.warn({ display, authority }, 'the X server of the pinned display asks for a cookie the engine cannot read')
+}
+
 // An agent whose config cannot be read (the foreman before its first write, one being deleted)
 // simply has no pin.
 async function pinnedDisplayOf(agentId: string): Promise<string | null> {
@@ -83,6 +178,7 @@ async function pinnedDisplayOf(agentId: string): Promise<string | null> {
 const privateScreenOn = (display: string): boolean => [...slots.values()].some(slot => !slot.pinned && slot.display === display)
 
 function openSlot(key: string, display: string | null): Slot {
+    if (display) serverAuthorities.delete(display)
     const slot: Slot = {
         uses: 0,
         idleTimer: null,

@@ -8,6 +8,7 @@ const state = vi.hoisted(() => ({
     children: [] as unknown[],
     displays: {} as Record<string, string | null>,
     foreignDisplays: new Set<string>(),
+    serverAuthorities: {} as Record<string, string>,
     displayHolds: 0,
     binaries: true,
     panels: false,
@@ -72,6 +73,7 @@ vi.mock('../tools/virtual-display.js', () => ({
             },
         }
     },
+    displayEnv: (display: string) => (state.serverAuthorities[display] ? { DISPLAY: display, XAUTHORITY: state.serverAuthorities[display] } : { DISPLAY: display }),
 }))
 vi.mock('../lib/logger.js', () => ({ logger: { info() {}, warn() {} } }))
 vi.mock('../brand/brand.js', () => ({
@@ -103,6 +105,7 @@ beforeEach(() => {
     state.children.length = 0
     state.displays = { a1: ':42', a2: ':43' }
     state.foreignDisplays = new Set()
+    state.serverAuthorities = {}
     state.displayHolds = 0
     state.binaries = true
     state.panels = false
@@ -379,6 +382,17 @@ describe('desktop session', () => {
         for (const listener of state.brandListeners) listener({ ...state.brand, name: 'Northwind', whiteLabel: true })
         await vi.advanceTimersByTimeAsync(0)
         expect(state.spawns.map(s => s.command)).toEqual(['x11vnc'])
+    })
+
+    // RER-1178: a RustDesk Xvfb on :0 started with `-auth` refused the VNC server, and the screen never opened.
+    it('opens a screen it did not start with the cookie its X server asks for', async () => {
+        state.displays = { a1: ':0' }
+        state.foreignDisplays = new Set([':0'])
+        state.serverAuthorities = { ':0': '/run/rustdesk-x11/Xauthority' }
+        const session = await freshModule()
+        await session.ensureDesktop('a1')
+        expect(state.spawns.find(s => s.command === 'x11vnc')!.env).toMatchObject({ DISPLAY: ':0', XAUTHORITY: '/run/rustdesk-x11/Xauthority' })
+        expect(session.desktopEnv(':0')).toMatchObject({ DISPLAY: ':0', XAUTHORITY: '/run/rustdesk-x11/Xauthority' })
     })
 
     it('counts the viewers of one screen', async () => {
