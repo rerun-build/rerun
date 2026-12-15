@@ -1,6 +1,7 @@
 'use client'
 
 import type { BootIdPart, BootLine, BootParts, BootPlainPart } from '@/app/api/bootstrap/parts'
+import { BOOT_PART_ID, MAX_BOOT_PARTS } from './protocol'
 
 type Waiter = { resolve: (value: never) => void; reject: (error: Error) => void }
 
@@ -58,6 +59,8 @@ async function send(batch: Map<string, Waiter[]>): Promise<void> {
 
 function enqueue<T>(key: string): Promise<T> {
     return new Promise<T>((resolve, reject) => {
+        // A full batch goes out now, and this part starts the next one.
+        if (gathering && gathering.size >= MAX_BOOT_PARTS && !gathering.has(key)) gathering = null
         if (!gathering) {
             const batch = new Map<string, Waiter[]>()
             gathering = batch
@@ -79,5 +82,6 @@ export function readBootPart<K extends BootPlainPart>(part: K): Promise<BootPart
 
 // A part about one coworker or one conversation, named by its id.
 export function readBootPartFor<K extends BootIdPart>(part: K, id: string): Promise<BootParts[K]> {
+    if (!BOOT_PART_ID.test(id)) return Promise.reject(new BootPartError(part, 'invalidRequest'))
     return enqueue(`${part}:${id}`)
 }

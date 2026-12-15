@@ -1,4 +1,5 @@
 import { AppError } from '@/lib/i18n/action-error'
+import { MAX_BOOT_PARTS } from '@/lib/boot/protocol'
 import { withRequestMemo } from '@/lib/server/request-memo'
 import { getSessionIdentity } from '@/supabase/session/getServerSession'
 import { parseBootPart, readPart, type BootLine, type BootRequest } from './parts'
@@ -6,9 +7,6 @@ import { parseBootPart, readPart, type BootLine, type BootRequest } from './part
 // Private to the caller, never cached, and readable by our own pages only: a GET carries the session
 // cookie (SameSite=Lax) from another site too, but without CORS that site never sees the answer.
 const HEADERS = { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'private, no-store', 'x-content-type-options': 'nosniff' }
-
-// Enough for a board and its column; a longer list is not one this app sends.
-const MAX_PARTS = 24
 
 function errorCodeOf(err: unknown): string {
     return err instanceof AppError ? err.code : 'generic'
@@ -19,7 +17,7 @@ function errorCodeOf(err: unknown): string {
 export async function GET(request: Request): Promise<Response> {
     const asked = [...new Set(new URL(request.url).searchParams.get('parts')?.split(',') ?? [])]
     const parts = asked.map(parseBootPart).filter((part): part is BootRequest => part !== null)
-    if (parts.length === 0 || parts.length !== asked.length || parts.length > MAX_PARTS) return Response.json({ error: 'Unknown part' }, { status: 400 })
+    if (parts.length === 0 || parts.length !== asked.length || parts.length > MAX_BOOT_PARTS) return Response.json({ error: 'Unknown part' }, { status: 400 })
 
     return withRequestMemo(async () => {
         if (!(await getSessionIdentity())) return Response.json({ error: 'Unauthorized' }, { status: 401 })

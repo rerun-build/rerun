@@ -59,4 +59,18 @@ describe('readBootPart', () => {
         await vi.runAllTimersAsync()
         await recap
     })
+
+    it('splits a list too long for one GET, and refuses an id of another shape on its own', async () => {
+        const fetch = vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
+            const keys = new URL(String(input), 'http://hub.test').searchParams.get('parts')!.split(',')
+            return ndjson(keys.map(key => ({ key, data: key })))
+        })
+        const reads = Array.from({ length: 30 }, (_, index) => readBootPartFor('agentContext', `agent-${index}`))
+        const odd = expect(readBootPartFor('agentContext', 'not/an/id')).rejects.toThrow('invalidRequest')
+        await vi.runAllTimersAsync()
+        await odd
+        expect(await Promise.all(reads)).toEqual(Array.from({ length: 30 }, (_, index) => `agentContext:agent-${index}`))
+        expect(fetch).toHaveBeenCalledTimes(2)
+        expect(new URL(String(fetch.mock.calls[0][0]), 'http://hub.test').searchParams.get('parts')!.split(',')).toHaveLength(24)
+    })
 })

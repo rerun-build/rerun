@@ -11,6 +11,7 @@ import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.ac
 import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
 import { listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
 import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
+import { BOOT_PART_ID } from '@/lib/boot/protocol'
 
 // What the board reads on its own as it opens, or on an interval, that used to be one server action
 // each: Next runs a page's actions one after the other, so the last one landed seconds after the
@@ -47,7 +48,6 @@ export type BootIdPart = { [K in BootPartName]: PartArgs<K> extends [string?] ? 
 export type BootPlainPart = { [K in BootPartName]: [] extends PartArgs<K> ? K : never }[BootPartName]
 
 const OPTIONAL_ID: ReadonlySet<BootPartName> = new Set(['foremanConversations'])
-const ID = /^[A-Za-z0-9_-]{1,64}$/
 
 export type BootRequest = { name: BootPartName; id: string | null; key: string }
 
@@ -56,7 +56,7 @@ export function parseBootPart(key: string): BootRequest | null {
     const [name, id = null, ...rest] = key.split(':')
     if (rest.length > 0 || !Object.hasOwn(BOOT_PARTS, name)) return null
     const part = name as BootPartName
-    if (id !== null && !ID.test(id)) return null
+    if (id !== null && !BOOT_PART_ID.test(id)) return null
     // A parameter declared optional still counts in `length` once compiled.
     const takesId = BOOT_PARTS[part].length === 1
     const needsId = takesId && !OPTIONAL_ID.has(part)
