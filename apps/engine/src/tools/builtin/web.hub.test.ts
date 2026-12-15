@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import type { RunContext } from '../../runtime/context.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-web-hub-'))
 
@@ -27,8 +28,11 @@ function mockFetch(impl: (url: string, init?: RequestInit) => Promise<Response> 
     return fn
 }
 
+// Each context its own conversation: the web answers one test got are no earlier answers of the next.
+let conversations = 0
+
 function ctxWith(env: Record<string, string> = {}) {
-    return { agent: { id: 'surfer', env, config: { tools: { paidData: false } } }, sessionId: 's', logger: { warn: () => {} }, hostBreaker: new HostBreaker() } as any
+    return { agent: { id: 'surfer', env, config: { tools: { paidData: false } } }, sessionId: `s${++conversations}`, logger: { warn: () => {} }, hostBreaker: new HostBreaker() } as unknown as RunContext
 }
 
 // The line saying where the whole page is saved is asserted on its own, in the saved-page tests.

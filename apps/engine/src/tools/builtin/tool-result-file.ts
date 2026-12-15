@@ -24,7 +24,7 @@ const SELF_CAPPED_TOOLS = new Set(['paid_data', TOOL_RESULT_READ_TOOL])
 export const toolResultText = (result: unknown): string => (typeof result === 'string' ? result : (JSON.stringify(result) ?? ''))
 
 // Best effort: a full disk or an unwritable workspace leaves the result cut, only unsaved.
-async function saveToolResult(agentId: string, toolName: string, text: string): Promise<string | null> {
+export async function saveToolResult(agentId: string, toolName: string, text: string): Promise<string | null> {
     try {
         const dir = await resolveInWorkspace(agentId, TOOL_RESULTS_DIR)
         await mkdir(dir, { recursive: true })

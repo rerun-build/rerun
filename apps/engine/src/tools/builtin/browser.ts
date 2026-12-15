@@ -18,10 +18,10 @@ import { EngineAddressError, WORKSPACE_PREVIEW_ORIGIN, assertOpenableUrl, isEngi
 import type { RunContext } from '../../runtime/context.js'
 import { holdOpenBrowser, joinableBrowser } from '../../desktop/takeover.js'
 import { savePage } from './page-file.js'
+import { pageExcerpt } from './page-excerpt.js'
 import { runSeesImages } from './vision.js'
 
-const TEXT_LIMIT = 50_000
-const LINKS_LIMIT = 300
+const LINKS_LIMIT = 100
 const LINK_TEXT_LIMIT = 80
 const CHALLENGE_POLL_MS = 1_000
 const CHALLENGE_MAX_WAIT_MS = 15_000
@@ -393,7 +393,7 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
         const status = documentStatus ?? response?.status() ?? (reload ? 0 : undefined)
         const body = wall
             ? `Blocked by ${wall.provider} bot protection, so this page cannot be read from here. ${offersTakeover(ctx.agent.config) ? 'If the user can get past it by hand, call request_takeover with this URL; otherwise use another source.' : 'Use another source.'}`
-            : (await page.innerText('body')).replace(/\s+\n/g, '\n').trim().slice(0, TEXT_LIMIT)
+            : (await page.innerText('body')).replace(/\s+\n/g, '\n').trim()
         const linkList = links && !wall ? await readLinks(page) : ''
         const html = wall ? null : await page.content().catch(() => null)
         const saved = html === null ? null : await savePage(ctx.agent.id, { url, view: 'browser', body: html, ext: 'html', status, finalUrl: page.url() })
@@ -406,7 +406,7 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
         }
         const savedLine = saved ? `\nSaved whole: ${saved} (the rendered HTML: read or grep it for anything this text leaves out)` : ''
         const head = status === undefined ? '[already open on your screen]' : `[${status}]`
-        return { text: `${head} ${url}${savedLine}\n\n${body}${linkList}${note}`, failed: !!wall || (status !== undefined && isFailureStatus(status)) }
+        return { text: `${head} ${url}${savedLine}\n\n${wall ? body : await pageExcerpt(ctx.agent.id, 'browser_navigate', body)}${linkList}${note}`, failed: !!wall || (status !== undefined && isFailureStatus(status)) }
     } finally {
         page.off('response', onResponse)
     }

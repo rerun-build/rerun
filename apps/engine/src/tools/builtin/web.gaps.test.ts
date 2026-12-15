@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 import { vi } from 'vitest'
+import type { RunContext } from '../../runtime/context.js'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-web-gaps-'))
 
@@ -27,8 +28,11 @@ function mockFetch(impl: (url: string, init?: RequestInit) => Promise<Response> 
     return fn
 }
 
+// Each context its own conversation: the web answers one test got are no earlier answers of the next.
+let conversations = 0
+
 function ctxWith(env: Record<string, string> = {}, abortSignal?: AbortSignal) {
-    return { agent: { id: 'surfer', env, config: { tools: { paidData: false } } }, sessionId: 's', logger: { warn: () => {} }, hostBreaker: new HostBreaker(), abortSignal } as any
+    return { agent: { id: 'surfer', env, config: { tools: { paidData: false } } }, sessionId: `s${++conversations}`, logger: { warn: () => {} }, hostBreaker: new HostBreaker(), abortSignal } as unknown as RunContext
 }
 
 // The line saying where the whole page is saved is asserted on its own, in the saved-page tests.
@@ -88,10 +92,11 @@ describe('web_fetch', () => {
         expect(await call(ctxWith(), 'web_fetch', { url: 'https://example.com/', raw: true })).toBe('[200] https://example.com/\n\n<p>kept</p>')
     })
 
-    it('caps the returned text at 50 000 characters', async () => {
+    it('returns a page past 15,000 characters as its start and its end, with how to read the rest', async () => {
         mockFetch(() => new Response('a'.repeat(60_000)))
         const text = await call(ctxWith(), 'web_fetch', { url: 'https://example.com/', raw: true })
-        expect(text.length).toBe('[200] https://example.com/\n\n'.length + 50_000)
+        expect(text).toContain('[… 46000 characters of the middle of the page left out.')
+        expect(text.length).toBeLessThan(15_000 + 500)
     })
 
     it('rethrows when the run itself was stopped', async () => {

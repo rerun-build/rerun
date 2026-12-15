@@ -11,12 +11,13 @@ import type { RunContext } from '../../runtime/context.js'
 import { HUB_ROUTES, hubRead, type HubCaller } from '../../runtime/hub-fetch.js'
 import { pageFacts, stripHtml } from './page-facts.js'
 import { savePage, textExtension } from './page-file.js'
+import { pageExcerpt } from './page-excerpt.js'
+import { sessionWebCache } from './web-cache.js'
 import { productName, productText } from '../../brand/brand.js'
 
 export const FETCH_TIMEOUT_MS = 30_000
 const SEARCH_TIMEOUT_MS = 15_000
 const HUB_FETCH_TIMEOUT_MS = 60_000
-const MAX_FETCH_CHARS = 50_000
 const MAX_REDIRECTS = 10
 
 const USER_AGENT = { 'User-Agent': 'rerun-engine/1.0' }
@@ -82,15 +83,19 @@ function saveHubPage(agentId: string, url: string, page: HubPage): Promise<strin
     return savePage(agentId, { url, view: 'rendered', ...(page.rawHtml ? { body: page.rawHtml, ext: 'html' } : { body: page.markdown, ext: 'md' }) })
 }
 
-function hubPageText(url: string, note: string, page: HubPage, saved: string | null): string {
+async function hubPageText(agentId: string, url: string, note: string, page: HubPage, saved: string | null): Promise<string> {
     const facts = page.rawHtml ? pageFacts(page.rawHtml, { url, source: 'rendered' }) : null
-    return `[200] ${url} ${note}${savedLine(saved)}\n\n${facts ? `${facts}\n\n` : ''}${page.markdown.slice(0, MAX_FETCH_CHARS)}`
+    return `[200] ${url} ${note}${savedLine(saved)}\n\n${facts ? `${facts}\n\n` : ''}${await pageExcerpt(agentId, 'web_fetch', page.markdown)}`
 }
 
 const WEB_FETCH_DESCRIPTION =
     'Fetch a URL and return its text content (HTML is stripped to plain text). An HTML page starts with its page facts as the site serves them, before JavaScript: title, meta description, canonical, robots, hreflang, JSON-LD types, h1 and links, including those of the navigation and footer. Every page read is also saved whole under .rerun/pages/ in your workspace, to grep for anything the result leaves out.'
 
 const webSearchDescription = (paidData: boolean): string => `Search the web and return ranked results (title, URL, snippet). Use this to discover sources before fetching them.${paidData ? ' For people and their work emails or phones, lists of companies, social profiles and posts, SEO numbers or Google and Maps rows, use paid_data instead: it returns that as structured, verified rows, where a web search only finds pages that may mention it.' : ''}`
+
+// Only an answer is kept: a page that failed or a search that failed is asked again next time.
+const readsAPage = (text: string) => /^\[2\d\d\]/.test(text)
+const answersASearch = (text: string) => !text.startsWith('Search failed')
 
 export function webTools(ctx: RunContext, fetchTimeoutMs = FETCH_TIMEOUT_MS): ToolSet {
     const id = ctx.agent.id
@@ -99,12 +104,13 @@ export function webTools(ctx: RunContext, fetchTimeoutMs = FETCH_TIMEOUT_MS): To
         const host = hostOf(url)
         return host ? [host] : []
     }
+    const cache = sessionWebCache(id, ctx.sessionId)
     return {
         web_fetch: tool({
             description: WEB_FETCH_DESCRIPTION,
             inputSchema: z.object({ url: publicHttpUrl, raw: z.boolean().default(false).describe('Return raw body instead of stripped text') }),
             execute: async ({ url, raw }, { abortSignal }) =>
-                withHostBreaker(breaker, hostsOfUrl(url), async (): Promise<HostAttempt> => {
+                cache.read(`fetch ${raw ? 'raw' : 'text'} ${url}`, readsAPage, () => withHostBreaker(breaker, hostsOfUrl(url), async (): Promise<HostAttempt> => {
                     const runSignal = ctx.abortSignal ?? abortSignal
                     const signal = deadlineSignal(fetchTimeoutMs, runSignal)
                     let directStatus: number | null = null
@@ -123,7 +129,7 @@ export function webTools(ctx: RunContext, fetchTimeoutMs = FETCH_TIMEOUT_MS): To
                         const ext = textExtension(contentType)
                         const saved = ext ? await savePage(id, { url, view: 'served', body, ext, status: res.status, finalUrl, contentType, xRobotsTag }) : null
                         const text = raw ? body : stripHtml(body)
-                        direct = { text: `${statusLine(res.status, url)}${savedLine(saved)}\n\n${facts ? `${facts}\n\n` : ''}${text.slice(0, MAX_FETCH_CHARS)}`, failed: isFailureStatus(res.status) }
+                        direct = { text: `${statusLine(res.status, url)}${savedLine(saved)}\n\n${facts ? `${facts}\n\n` : ''}${await pageExcerpt(id, 'web_fetch', text)}`, failed: isFailureStatus(res.status) }
                     } catch (e) {
                         if (runSignal?.aborted) throw e
                         if (e instanceof NonPublicHostError) return refusal('Fetch', e, url)
@@ -137,21 +143,22 @@ export function webTools(ctx: RunContext, fetchTimeoutMs = FETCH_TIMEOUT_MS): To
                         directStatus === null
                             ? productText("(read through Rerun: Rerun's reader could not reach the site directly, not proof that the site is down)")
                             : productText(`(read through Rerun: the site answered ${directStatus} to Rerun's reader, not proof that Google or visitors get the same)`)
-                    return { text: hubPageText(url, note, page, await saveHubPage(id, url, page)), failed: false }
-                }),
+                    return { text: await hubPageText(id, url, note, page, await saveHubPage(id, url, page)), failed: false }
+                })),
         }),
         web_search: tool({
             description: webSearchDescription(ctx.agent.config.tools.paidData),
             inputSchema: z.object({ query: z.string(), maxResults: z.number().int().positive().max(20).default(5) }),
-            execute: async ({ query, maxResults }) => {
-                try {
-                    const results = await searchHub(ctx.agent, query, maxResults)
-                    if (results.length === 0) return 'No results.'
-                    return results.map((r, i) => `${i + 1}. ${r.title}\n   ${r.url}${r.snippet ? `\n   ${r.snippet}` : ''}`).join('\n\n')
-                } catch (e) {
-                    return `Search failed: ${(e as Error).message}`
-                }
-            },
+            execute: async ({ query, maxResults }) =>
+                cache.read(`search ${maxResults} ${query.trim().replace(/\s+/g, ' ').toLowerCase()}`, answersASearch, async () => {
+                    try {
+                        const results = await searchHub(ctx.agent, query, maxResults)
+                        if (results.length === 0) return 'No results.'
+                        return results.map((r, i) => `${i + 1}. ${r.title}\n   ${r.url}${r.snippet ? `\n   ${r.snippet}` : ''}`).join('\n\n')
+                    } catch (e) {
+                        return `Search failed: ${(e as Error).message}`
+                    }
+                }),
         }),
         download: tool({
             description: 'Download a URL into your workspace as a file (binary-safe). Use for assets you want to process locally.',

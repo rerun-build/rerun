@@ -140,10 +140,11 @@ describe('browser_navigate', () => {
         })
     })
 
-    it('caps the text at 50k characters', async () => {
+    it('keeps the start and the end of a page past 15,000 characters, and where to find the rest', async () => {
         pw.page.views = showing('z'.repeat(80_000))
         const out = await navigate(ctxWith(), { url: 'https://example.com/' })
-        expect(out).toBe(`[200] https://example.com/\n\n${'z'.repeat(50_000)}`)
+        expect(out.startsWith(`[200] https://example.com/\n\n${'z'.repeat(11_000)}\n\n[… 66000 characters of the middle of the page left out.`)).toBe(true)
+        expect(out.endsWith('z'.repeat(3_000))).toBe(true)
     })
 
     it('waits out a challenge and reports the status of the page it lands on', async () => {
@@ -208,7 +209,7 @@ describe('browser_navigate', () => {
     it('caps the links it lists', async () => {
         pw.page.views = [{ html: '<html></html>', body: 'Many', links: Array.from({ length: 400 }, (_, i) => ({ href: `https://example.com/${i}`, text: `Item ${i}` })) }]
         const out = await navigate(ctxWith(), { url: 'https://example.com/', links: true })
-        expect(out.split('\n').filter(line => line.startsWith('- '))).toHaveLength(300)
+        expect(out.split('\n').filter(line => line.startsWith('- '))).toHaveLength(100)
     })
 
     it('lists no links unless asked, nor behind a bot wall', async () => {
