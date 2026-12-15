@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "להריץ את העמיתים שלך על מינוי Claude או ChatGPT",
-        "titleWithoutClaude": "להריץ את העמיתים שלך על מינוי ChatGPT או מפתח API",
-        "back": "חזרה",
         "connect": "לחבר",
         "or": "או",
         "useApiKey": "להשתמש במפתח API",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro או Max",
             "codex": "ChatGPT Plus או Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "אני מעדיף להישאר עם הקרדיטים של {brand}",
-            "selfHosted": "אני מעדיף להישאר עם OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} עובדת טוב יותר עם מינוי Claude או ChatGPT שלך",
-            "description": "מחברים אותו, והעמיתים שלך פועלים על המינוי שאתה כבר משלם עליו.",
-            "titleWithoutClaude": "העמיתים שלך פועלים על ה-AI שלך",
-            "descriptionWithoutClaude": "מחברים את מינוי ה-ChatGPT שלך או מפתח API, והעמיתים שלך פועלים עליו."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "הנהלת חשבונות"
             }
         },
-        "plan": {
-            "title": "לחבר את מינוי ה-{name} שלך",
-            "linked": "העמיתים שלך פועלים על {name}",
-            "switching": "העמיתים שלך עוברים ל-{name}"
-        },
-        "key": {
-            "title": "להשתמש במפתח API",
-            "detail": "העמיתים שלך פועלים על המפתח שלך, בחיוב לפי טוקן אצל הספק שלו.",
-            "opencodeTitle": "לחבר את OpenCode",
-            "opencodeDetail": "להדביק את מפתח ה-OpenCode שלך: מודלי Go פועלים על המינוי שלך, ומודלי Console על הקרדיטים שלך.",
-            "field": "מפתח API",
-            "placeholder": "להדביק את המפתח שלך",
-            "add": "להוסיף מפתח",
-            "connecting": "מתחבר…",
-            "failed": "הוספת המפתח נכשלה",
-            "somethingWentWrong": "משהו השתבש. כדאי לנסות שוב."
-        },
-        "connected": {
-            "title": "{name} מחובר",
-            "planDetail": "העמיתים שלך פועלים עכשיו על מינוי ה-{name} שלך.",
-            "opencodeDetail": "העמיתים שלך פועלים עכשיו על מינוי ה-OpenCode Go שלך.",
-            "keyDetail": "העמיתים שלך פועלים עכשיו על המפתח הזה.",
-            "done": "סיום"
+        "nudge": {
+            "title": "תנו לעמיתים שלכם את ה-AI שלכם",
+            "description": "מחברים את תוכנית ה-AI שאתם כבר משלמים עליה: העמיתים שלכם עובדים עם מודלים חזקים יותר ומפסיקים לצרוך את הקרדיטים של {brand}.",
+            "later": "אחר כך"
         }
     },
     "boxPicker": {

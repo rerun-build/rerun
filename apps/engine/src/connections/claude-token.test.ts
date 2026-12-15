@@ -80,8 +80,8 @@ describe('when no refresh is due', () => {
         expect(fetchMock).not.toHaveBeenCalled()
     })
 
-    it('skips a token with more than four hours left', async () => {
-        await ensureFreshClaudeToken(await connection(expiring(4 * 60 + 1)))
+    it('skips a token with more than seven hours left', async () => {
+        await ensureFreshClaudeToken(await connection(expiring(7 * 60 + 1)))
         expect(fetchMock).not.toHaveBeenCalled()
     })
 })
@@ -127,10 +127,23 @@ describe('refreshing around the CLIs holding the token', () => {
     })
 
     it('does not refresh on release when the token still has hours left', async () => {
-        const cnx = await connection(expiring(5 * 60), 'released-early')
+        const cnx = await connection(expiring(7 * 60 + 1), 'released-early')
         acquireClaudeLease(cnx)()
         await Promise.resolve()
         expect(fetchMock).not.toHaveBeenCalled()
+    })
+
+    it('does not refresh a short-lived token again within the hour', async () => {
+        answer({ ...fresh, expires_in: 6 * 3600 })
+        const cnx = await connection(expiring(6 * 60), 'short-lived')
+
+        await ensureFreshClaudeToken(cnx)
+        await ensureFreshClaudeToken(cnx)
+        expect(fetchMock).toHaveBeenCalledTimes(1)
+
+        vi.setSystemTime(NOW + 61 * 60_000)
+        await ensureFreshClaudeToken(cnx)
+        expect(fetchMock).toHaveBeenCalledTimes(2)
     })
 
     it('waits before trying an ahead-of-time refresh again after a failure', async () => {
@@ -140,6 +153,27 @@ describe('refreshing around the CLIs holding the token', () => {
         await ensureFreshClaudeToken(cnx)
         expect(fetchMock).toHaveBeenCalledTimes(1)
         forgetCredentialRejected(cnx.id)
+    })
+})
+
+// RER-1188, box of 15/12/2026 (UTC): the token was issued at 03:48:53, a CLI was spawned alone on the
+// connection at 06:40:54 and its turn ran until 11:57:38. With 5 h 08 left it went out on the old token.
+describe('a CLI that starts alone on its connection', () => {
+    const issued = Date.parse('2026-12-15T03:48:53Z')
+    const spawned = Date.parse('2026-12-15T06:40:54Z')
+    const turnEnded = Date.parse('2026-12-15T11:57:38Z')
+
+    it('goes out on a token that outlives a five-hour turn', async () => {
+        vi.setSystemTime(spawned)
+        answer({ access_token: 'new-access-token', refresh_token: 'new-refresh-token', expires_in: 28_800 })
+        const cnx = await connection({ CLAUDE_CODE_OAUTH_TOKEN: 'old-access-token', CLAUDE_CODE_OAUTH_REFRESH_TOKEN: 'old-refresh-token', CLAUDE_CODE_OAUTH_EXPIRES_AT: String(issued + 8 * 3_600_000) }, 'alone-long-turn')
+
+        await ensureFreshClaudeToken(cnx)
+        const release = acquireClaudeLease(cnx)
+
+        expect(cnx.env.CLAUDE_CODE_OAUTH_TOKEN).toBe('new-access-token')
+        expect(Number(cnx.env.CLAUDE_CODE_OAUTH_EXPIRES_AT)).toBeGreaterThan(turnEnded)
+        release()
     })
 })
 

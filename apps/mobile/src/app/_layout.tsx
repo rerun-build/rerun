@@ -20,6 +20,7 @@ import { WaitlistNotice } from '@/components/onboarding/notices'
 import { Onboarding } from '@/components/onboarding/Onboarding'
 import { OnboardingShell } from '@/components/onboarding/OnboardingShell'
 import { useOnboardingRoute } from '@/components/onboarding/useOnboardingRoute'
+import { PlanNudgeWatch } from '@/components/plan-nudge/PlanNudgeWatch'
 import { SystemDialogHost } from '@/components/ui/system-dialogs'
 import { UpdateRequired } from '@/components/update/UpdateRequired'
 import { useUpdateRequired } from '@/components/update/useUpdateRequired'
@@ -154,6 +155,7 @@ function App() {
                                             <Stack.Screen name="new-coworker" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="new-box" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="plan-nudge" options={sheetOptions(scheme, [1])} />
                                         </Stack.Protected>
                                         <Stack.Protected guard={!signedIn} redirectTo="/">
                                             <Stack.Screen name="sign-in" />
@@ -162,6 +164,7 @@ function App() {
                                 </SplitShell>
                                 <MediaViewerHost />
                                 <SystemDialogHost />
+                                {signedIn && <PlanNudgeWatch />}
                                 {PERF_LOG && <FrameMonitor top={4} />}
                                 <OpenStartRoute />
                             </InboxProvider>

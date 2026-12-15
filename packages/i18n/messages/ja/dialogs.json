@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "ClaudeやChatGPTのプランでコワーカーを動かす",
-        "titleWithoutClaude": "ChatGPTのプランまたはAPIキーでコワーカーを動かす",
-        "back": "戻る",
         "connect": "接続",
         "or": "または",
         "useApiKey": "APIキーを使用",
@@ -793,16 +790,6 @@
             "claude": "Claude ProまたはMax",
             "codex": "ChatGPT PlusまたはPro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "{brand}のクレジットを使い続ける",
-            "selfHosted": "OpenRouterを使い続ける"
-        },
-        "offer": {
-            "title": "{brand}は、ClaudeやChatGPTのサブスクリプションでより快適に使えます",
-            "description": "接続すると、コワーカーはすでにお支払い中のプランで動作します。",
-            "titleWithoutClaude": "コワーカーはあなたのAIで動作します",
-            "descriptionWithoutClaude": "ChatGPTのプランまたはAPIキーを接続すると、コワーカーはそれを使って動作します。"
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "経理"
             }
         },
-        "plan": {
-            "title": "{name}のプランを接続",
-            "linked": "コワーカーは{name}で動作しています",
-            "switching": "コワーカーを{name}に切り替えています"
-        },
-        "key": {
-            "title": "APIキーを使用",
-            "detail": "コワーカーはあなたのキーで動作し、プロバイダーからトークン単位で請求されます。",
-            "opencodeTitle": "OpenCodeを接続",
-            "opencodeDetail": "OpenCodeのキーを貼り付けてください。Goのモデルはプランで、Consoleのモデルはクレジットで動作します。",
-            "field": "APIキー",
-            "placeholder": "キーを貼り付け",
-            "add": "キーを追加",
-            "connecting": "接続中…",
-            "failed": "キーを追加できませんでした",
-            "somethingWentWrong": "問題が発生しました。もう一度お試しください。"
-        },
-        "connected": {
-            "title": "{name}を接続しました",
-            "planDetail": "コワーカーは{name}のプランで動作するようになりました。",
-            "opencodeDetail": "コワーカーはOpenCode Goのプランで動作するようになりました。",
-            "keyDetail": "コワーカーはこのキーで動作するようになりました。",
-            "done": "完了"
+        "nudge": {
+            "title": "コワーカーに自分のAIを使わせよう",
+            "description": "すでに支払っているAIプランを接続しましょう。コワーカーがより強力なモデルを使い、{brand}のクレジットを消費しなくなります。",
+            "later": "あとで"
         }
     },
     "boxPicker": {

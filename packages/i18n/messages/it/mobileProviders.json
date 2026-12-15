@@ -199,5 +199,11 @@
         "enterHint": "Incolla il codice nella pagina di xAI e approva. Questa schermata se ne accorge da sola.",
         "plans": "Funziona con un piano Grok che include Grok Build, come SuperGrok.",
         "expired": "Quel codice è scaduto. Ottienine uno nuovo."
+    },
+    "nudge": {
+        "heading": "Dai ai tuoi coworker la tua AI",
+        "description": "Collega il piano AI che già paghi: i tuoi coworker usano modelli più potenti e smettono di consumare i tuoi crediti {brand}.",
+        "apiKey": "Usa una chiave API",
+        "later": "Più tardi"
     }
 }

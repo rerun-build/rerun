@@ -3,9 +3,9 @@
 import { BillingDialog } from '@rerun/cloud/billing.client'
 import { ToolbarAcademyDialog } from '@/components/academy/AcademyDialog'
 import { NotificationPermissionDialog } from '@/components/dialogs/NotificationPermissionDialog'
+import { PlanNudge } from '@/components/dialogs/subscription-offer/PlanNudge'
 import { ShortcutsDialog } from '@/components/dialogs/ShortcutsDialog'
 import { MobileAppDialog } from '@/components/mobile-app/MobileAppDialog'
-import { SubscriptionOfferDialog } from '@/components/dialogs/SubscriptionOfferDialog'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useInstallPrompt } from '@/components/pwa/useInstallPrompt'
 import { selectHasEntries, selectUnreadCount, useChangelogStore } from '@/stores/changelog.store'
@@ -136,7 +136,7 @@ export function ToolbarDialogs() {
             {billing && <BillingDialog />}
             {offerMobileApp && <MobileAppDialog />}
             <NotificationPermissionDialog />
-            <SubscriptionOfferDialog />
+            <PlanNudge />
             <ShortcutsDialog />
             {RERUN_CLOUD && <ToolbarAcademyDialog />}
         </>

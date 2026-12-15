@@ -10,9 +10,12 @@ const CLAUDE_OAUTH_CLIENT_ID = '9d1c250a-e61b-44d9-88ed-5944d1962f5e'
 const CLAUDE_OAUTH_TOKEN_URL = 'https://platform.claude.com/v1/oauth/token'
 const REFRESH_SKEW_MS = 5 * 60_000
 // Anthropic revokes the old access token the moment it hands out a new one, and a running CLI holds
-// the token it was spawned with. So a refresh happens while no CLI is out on this connection, hours
-// before the token runs out, and only the last minutes force one under a live run.
-const IDLE_REFRESH_WINDOW_MS = 4 * 3_600_000
+// the token it was spawned with until it exits, hours later for a long turn. So a refresh happens
+// while no CLI is out on this connection, as soon as the 8 h token has lost an hour: a CLI that
+// starts alone gets 7 h or more. Only the last minutes force one under a live run (RER-1188). A token
+// handed out shorter than that window is still renewed at most once an hour while idle.
+const IDLE_REFRESH_WINDOW_MS = 7 * 3_600_000
+const IDLE_REFRESH_MIN_GAP_MS = 3_600_000
 const IDLE_RETRY_BACKOFF_MS = 10 * 60_000
 const NETWORK_RETRY_DELAYS_MS = [1_000, 4_000]
 // A run waits on the refresh before it starts: an endpoint that never answers must not hold it for
@@ -26,6 +29,7 @@ const EXPIRES_KEY = 'CLAUDE_CODE_OAUTH_EXPIRES_AT'
 const inFlight = new Map<string, Promise<void>>()
 const leases = new Map<string, number>()
 const lastFailedAt = new Map<string, number>()
+const refreshedAt = new Map<string, number>()
 
 function isTransient(status: number): boolean {
     return status === 429 || status >= 500
@@ -82,6 +86,7 @@ async function refresh(connection: LoadedConnection, refreshToken: string): Prom
 
     forgetCredentialRejected(connection.id)
     lastFailedAt.delete(connection.id)
+    refreshedAt.set(connection.id, Date.now())
     logger.info({ connection: connection.id, expiresAt }, 'claude token refreshed')
 }
 
@@ -107,8 +112,9 @@ export async function ensureFreshClaudeToken(connection: LoadedConnection | null
         const leased = leases.get(connection.id) ?? 0
         const failedAt = lastFailedAt.get(connection.id)
         const backingOff = failedAt !== undefined && Date.now() - failedAt < IDLE_RETRY_BACKOFF_MS
-        if (leased > 0 || backingOff) {
-            logger.debug({ connection: connection.id, minutesLeft: Math.round(msLeft / 60_000), leased, backingOff }, 'claude token: refresh deferred')
+        const recentlyRefreshed = Date.now() - (refreshedAt.get(connection.id) ?? 0) < IDLE_REFRESH_MIN_GAP_MS
+        if (leased > 0 || backingOff || recentlyRefreshed) {
+            logger.debug({ connection: connection.id, minutesLeft: Math.round(msLeft / 60_000), leased, backingOff, recentlyRefreshed }, 'claude token: refresh deferred')
             return
         }
     }

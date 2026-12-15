@@ -199,5 +199,11 @@
         "enterHint": "Kodu xAI sayfasına yapıştırın ve onaylayın. Bu ekran bunu kendiliğinden algılar.",
         "plans": "SuperGrok gibi Grok Build içeren bir Grok planıyla çalışır.",
         "expired": "Bu kodun süresi doldu. Yeni bir kod alın."
+    },
+    "nudge": {
+        "heading": "Coworker'larınıza kendi yapay zekânızı verin",
+        "description": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız daha güçlü modeller kullanır ve {brand} kredilerinizi harcamaz.",
+        "apiKey": "API anahtarı kullan",
+        "later": "Daha sonra"
     }
 }

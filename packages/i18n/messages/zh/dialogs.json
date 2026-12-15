@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "让您的同事使用您的 Claude 或 ChatGPT 套餐运行",
-        "titleWithoutClaude": "让您的同事使用您的 ChatGPT 套餐或 API 密钥运行",
-        "back": "返回",
         "connect": "连接",
         "or": "或",
         "useApiKey": "使用 API 密钥",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro 或 Max",
             "codex": "ChatGPT Plus 或 Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "我还是继续使用 {brand} 积分",
-            "selfHosted": "我还是继续使用 OpenRouter"
-        },
-        "offer": {
-            "title": "搭配您的 Claude 或 ChatGPT 订阅，{brand} 效果更好",
-            "description": "连接后，您的同事将使用您已付费的套餐运行。",
-            "titleWithoutClaude": "您的同事使用您自己的 AI 运行",
-            "descriptionWithoutClaude": "连接您的 ChatGPT 套餐或 API 密钥，您的同事就会用它运行。"
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "会计"
             }
         },
-        "plan": {
-            "title": "连接您的 {name} 套餐",
-            "linked": "您的同事使用 {name} 运行",
-            "switching": "您的同事切换到 {name}"
-        },
-        "key": {
-            "title": "使用 API 密钥",
-            "detail": "您的同事使用您的密钥运行，由其服务商按 token 计费。",
-            "opencodeTitle": "连接 OpenCode",
-            "opencodeDetail": "粘贴您的 OpenCode 密钥：Go 模型使用您的套餐运行，Console 模型使用您的积分。",
-            "field": "API 密钥",
-            "placeholder": "粘贴您的密钥",
-            "add": "添加密钥",
-            "connecting": "正在连接…",
-            "failed": "密钥添加失败",
-            "somethingWentWrong": "出了点问题，请重试。"
-        },
-        "connected": {
-            "title": "{name} 已连接",
-            "planDetail": "您的同事现在使用您的 {name} 套餐运行。",
-            "opencodeDetail": "您的同事现在使用您的 OpenCode Go 套餐运行。",
-            "keyDetail": "您的同事现在使用此密钥运行。",
-            "done": "完成"
+        "nudge": {
+            "title": "让您的同事用上您自己的 AI",
+            "description": "连接您已在付费的 AI 套餐：您的同事将使用更强的模型，不再消耗您的 {brand} 积分。",
+            "later": "稍后"
         }
     },
     "boxPicker": {

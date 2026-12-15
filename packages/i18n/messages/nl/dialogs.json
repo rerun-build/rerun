@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Laat je coworkers draaien op je Claude- of ChatGPT-abonnement",
-        "titleWithoutClaude": "Laat je coworkers draaien op je ChatGPT-abonnement of een API-sleutel",
-        "back": "Terug",
         "connect": "Koppelen",
         "or": "of",
         "useApiKey": "API-sleutel gebruiken",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro of Max",
             "codex": "ChatGPT Plus of Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "Ik blijf liever op {brand}-credits",
-            "selfHosted": "Ik blijf liever op OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} werkt beter met je Claude- of ChatGPT-abonnement",
-            "description": "Koppel het en je coworkers draaien op het abonnement waar je al voor betaalt.",
-            "titleWithoutClaude": "Je coworkers draaien op je eigen AI",
-            "descriptionWithoutClaude": "Koppel je ChatGPT-abonnement of een API-sleutel, en je coworkers draaien erop."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Boekhouding"
             }
         },
-        "plan": {
-            "title": "Koppel je {name}-abonnement",
-            "linked": "Je coworkers draaien op {name}",
-            "switching": "Je coworkers stappen over op {name}"
-        },
-        "key": {
-            "title": "API-sleutel gebruiken",
-            "detail": "Je coworkers draaien op je sleutel, per token gefactureerd door de provider.",
-            "opencodeTitle": "OpenCode koppelen",
-            "opencodeDetail": "Plak je OpenCode-sleutel: de Go-modellen draaien op je abonnement, de Console-modellen op je credits.",
-            "field": "API-sleutel",
-            "placeholder": "Plak je sleutel",
-            "add": "Sleutel toevoegen",
-            "connecting": "Verbinden…",
-            "failed": "Sleutel toevoegen mislukt",
-            "somethingWentWrong": "Er ging iets mis. Probeer het opnieuw."
-        },
-        "connected": {
-            "title": "{name} is gekoppeld",
-            "planDetail": "Je coworkers draaien nu op je {name}-abonnement.",
-            "opencodeDetail": "Je coworkers draaien nu op je OpenCode Go-abonnement.",
-            "keyDetail": "Je coworkers draaien nu op deze sleutel.",
-            "done": "Klaar"
+        "nudge": {
+            "title": "Geef je coworkers je eigen AI",
+            "description": "Koppel het AI-abonnement waarvoor je al betaalt: je coworkers gebruiken sterkere modellen en verbruiken je {brand}-credits niet meer.",
+            "later": "Later"
         }
     },
     "boxPicker": {

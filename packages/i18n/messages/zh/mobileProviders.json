@@ -199,5 +199,11 @@
         "enterHint": "在 xAI 页面上粘贴代码并批准。此屏幕会自动检测。",
         "plans": "适用于包含 Grok Build 的 Grok 套餐，例如 SuperGrok。",
         "expired": "该代码已过期。请获取新代码。"
+    },
+    "nudge": {
+        "heading": "让您的同事用上您自己的 AI",
+        "description": "连接您已在付费的 AI 套餐：您的同事将使用更强的模型，不再消耗您的 {brand} 积分。",
+        "apiKey": "使用 API 密钥",
+        "later": "稍后"
     }
 }

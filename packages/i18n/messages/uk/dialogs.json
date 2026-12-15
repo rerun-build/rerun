@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Запускайте колег на своєму плані Claude або ChatGPT",
-        "titleWithoutClaude": "Запускайте колег на плані ChatGPT або з API-ключем",
-        "back": "Назад",
         "connect": "Підключити",
         "or": "або",
         "useApiKey": "Використати API-ключ",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro або Max",
             "codex": "ChatGPT Plus або Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "Краще залишуся на кредитах {brand}",
-            "selfHosted": "Краще залишуся на OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} працює краще з вашою підпискою Claude або ChatGPT",
-            "description": "Підключіть її, і ваші колеги працюватимуть на плані, за який ви вже платите.",
-            "titleWithoutClaude": "Ваші колеги працюють на вашому AI",
-            "descriptionWithoutClaude": "Підключіть план ChatGPT або API-ключ, і ваші колеги працюватимуть на ньому."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Бухгалтерія"
             }
         },
-        "plan": {
-            "title": "Підключіть план {name}",
-            "linked": "Ваші колеги працюють на {name}",
-            "switching": "Ваші колеги переходять на {name}"
-        },
-        "key": {
-            "title": "Використати API-ключ",
-            "detail": "Ваші колеги працюють на вашому ключі, провайдер рахує оплату за токени.",
-            "opencodeTitle": "Підключити OpenCode",
-            "opencodeDetail": "Вставте ключ OpenCode: моделі Go працюють на вашому плані, моделі Console на ваших кредитах.",
-            "field": "API-ключ",
-            "placeholder": "Вставте ключ",
-            "add": "Додати ключ",
-            "connecting": "Підключення…",
-            "failed": "Не вдалося додати ключ",
-            "somethingWentWrong": "Щось пішло не так. Спробуйте ще раз."
-        },
-        "connected": {
-            "title": "{name} підключено",
-            "planDetail": "Тепер ваші колеги працюють на вашому плані {name}.",
-            "opencodeDetail": "Тепер ваші колеги працюють на вашому плані OpenCode Go.",
-            "keyDetail": "Тепер ваші колеги працюють на цьому ключі.",
-            "done": "Готово"
+        "nudge": {
+            "title": "Дайте вашим колегам власний ШІ",
+            "description": "Підключіть план ШІ, за який ви вже платите: колеги працюватимуть на потужніших моделях і більше не витрачатимуть ваші кредити {brand}.",
+            "later": "Пізніше"
         }
     },
     "boxPicker": {

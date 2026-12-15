@@ -210,5 +210,11 @@
         "enterHint": "Paste the code on xAI's page and approve. This screen picks it up on its own.",
         "plans": "Works with a Grok plan that includes Grok Build, such as SuperGrok.",
         "expired": "That code ran out. Get a new one."
+    },
+    "nudge": {
+        "heading": "Give your coworkers your own AI",
+        "description": "Connect the AI plan you already pay for: your coworkers get stronger models and stop spending your {brand} credits.",
+        "apiKey": "Use an API key",
+        "later": "Later"
     }
 }

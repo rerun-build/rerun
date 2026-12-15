@@ -11,8 +11,9 @@ export const SUBSCRIPTION_OFFER_MOMENTS = ['first_coworker', 'low_credit'] as co
 export type SubscriptionOfferMoment = (typeof SUBSCRIPTION_OFFER_MOMENTS)[number]
 
 // Kept in the Chief of Staff's notes on the workspace (`answers.foreman`): the moments a person
-// answered "Not now" to, and when the one relaunch was handed to the Chief of Staff.
-export type SubscriptionOfferNotes = { declined?: SubscriptionOfferMoment[]; relaunchedAt?: string }
+// answered "Not now" to, when the one relaunch was handed to the Chief of Staff, and when the pop-in
+// that does without the Chief of Staff was shown (`planNudgeDue` of @rerun/contracts).
+export type SubscriptionOfferNotes = { declined?: SubscriptionOfferMoment[]; relaunchedAt?: string; nudgeShownAt?: string[] }
 
 export function isSubscriptionOfferMoment(value: unknown): value is SubscriptionOfferMoment {
     return typeof value === 'string' && (SUBSCRIPTION_OFFER_MOMENTS as readonly string[]).includes(value)

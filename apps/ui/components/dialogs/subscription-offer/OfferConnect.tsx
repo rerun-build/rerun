@@ -43,7 +43,7 @@ function PlanTile({ provider, plan, onConnect, className }: { provider: string; 
         <div className={cn('flex flex-col items-center gap-3 rounded-lg border bg-muted/20 p-4 text-center', className)}>
             <ProviderIcon provider={provider} className="size-6" />
             <span className="text-sm font-medium">{plan}</span>
-            <Button className="w-full" onClick={onConnect}>
+            <Button className="mt-auto w-full" onClick={onConnect}>
                 {t('connect')}
             </Button>
         </div>
