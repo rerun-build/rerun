@@ -3,6 +3,7 @@ import 'server-only'
 import type { Actor, UserActor } from '@/app/api/_auth/access'
 import { getSessionEngineContext, decideCoworkerSkillProposal } from '@/app/api/_services/chat.service'
 import { listPendingCards, readPendingRequest, type PendingCard } from '@/app/api/_services/conversation.service'
+import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { messageAuthorOf } from '@/app/api/_services/me.service'
 import { replyAs } from '@/app/api/_services/reply.service'
 import { ApiError } from '@/lib/api-error'
@@ -27,23 +28,18 @@ const clip = (text: string | null) => (text && text.length > CONTEXT_MAX ? `${te
 
 type CardKind = HitlKind | 'skill_proposal' | 'unknown'
 
-function kindOf(card: PendingCard): CardKind {
-    if (card.peek.pending) return card.peek.pending.kind
-    return card.peek.proposal ? 'skill_proposal' : 'unknown'
+function kindOf(peek: PendingRequestPeek): CardKind {
+    if (peek.pending) return peek.pending.kind
+    return peek.proposal ? 'skill_proposal' : 'unknown'
 }
 
-// One card as the Chief of Staff reads it: what the coworker asks, in its words, and how to answer.
-function projectCard(card: PendingCard) {
-    const { pending, proposal, ask, before } = card.peek
-    const kind = kindOf(card)
+// What the coworker asks on the card, in its words, and who answers it.
+function cardOf(peek: PendingRequestPeek) {
+    const { pending, proposal, ask, before } = peek
+    const kind = kindOf(peek)
     const input = pending?.input ?? {}
     const leftToUser = LEFT_TO_THE_USER[kind as HitlKind]
     return {
-        sessionId: card.sessionId,
-        coworker: card.agentName,
-        agentId: card.agentId,
-        conversation: card.title,
-        waitingSince: card.updatedAt,
         kind,
         ...(pending && { toolCallId: pending.toolCallId }),
         ask: clip(ask) || null,
@@ -52,8 +48,23 @@ function projectCard(card: PendingCard) {
         ...(kind === 'approval' && { approvals: pendingApprovals(input) }),
         ...(kind === 'spend' && { spend: pendingSpend(input) }),
         ...(proposal && { proposal: { proposalId: proposal.id, title: proposal.title, summary: proposal.summary } }),
-        ...(leftToUser ? { answeredBy: 'user', why: leftToUser } : kind === 'unknown' ? { answeredBy: 'user', why: 'Nothing on this conversation can be answered from here: tell the user to open it.' } : { answeredBy: 'answer_card' }),
+        ...(leftToUser ? { answeredBy: 'user' as const, why: leftToUser } : kind === 'unknown' ? { answeredBy: 'user' as const, why: 'Nothing on this conversation can be answered from here: tell the user to open it.' } : { answeredBy: 'answer_card' as const }),
     }
+}
+
+type WaitingCard = ReturnType<typeof cardOf>
+
+// One card as the Chief of Staff reads it in its inbox, with the conversation it waits in.
+function projectCard(card: PendingCard) {
+    return { sessionId: card.sessionId, coworker: card.agentName, agentId: card.agentId, conversation: card.title, waitingSince: card.updatedAt, ...cardOf(card.peek) }
+}
+
+// The card a run stopped on, read right after a run sent from outside the app: null when nothing
+// waits there. A skill proposal never pauses a run and stays undecided across turns, so it is left to
+// list_pending_cards rather than announced after every message.
+export async function waitingCardIn(conversationId: string, actor: Actor): Promise<WaitingCard | null> {
+    const peek = await readPendingRequest(conversationId, actor)
+    return peek.pending ? cardOf(peek) : null
 }
 
 // Who answers a card in the member's name: the Chief of Staff, whose answer the conversation shows as

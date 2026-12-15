@@ -1,9 +1,11 @@
-import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, sleep } from '@rerun/contracts'
+import { agentKindPolicy, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, reportBestEffortFailure, sleep } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { assertAgentInWorkspace, assertRunInReach, callableEngineAgentIds, runSessionsInReach, type Actor } from '@/app/api/_auth/access'
 import { refusedAsArchived, startChat } from '@/lib/chat/start-chat'
+import { waitingCardIn } from '@/lib/foreman/inbox-tools'
 import { sendForemanTurnAsMember } from '@/lib/foreman/member-turn'
+import { conversationUrl, webhookOrigin } from '@/lib/webhooks/payload'
 import { getRun as engineGetRun, getRunTools as engineGetRunTools, listRuns as engineListRuns } from '@/lib/engine/client'
 import type { EngineConnection, EngineRunDetail } from '@/lib/engine/types'
 import { mcpArg, parseArgs } from '@/lib/mcp/args'
@@ -32,6 +34,30 @@ const RUNNING_NOTE = 'Still running. On a Claude or ChatGPT subscription, steps,
 
 const ARCHIVED_CONVERSATION = 'This conversation is archived: restore it with restore_conversation before sending to it, or start a new one without sessionId.'
 
+// A card fills in only in the Rerun app, while the coworker's last message still points to "the card
+// below": a caller outside the app saw no card, and the user went round in circles (RER-1170). The
+// answer names the card, says who answers it and where. The app opens a chat tab by the conversation
+// it knows (`sessions.id`), never by the engine's session id. `linkAgentId` is null for the Chief of
+// Staff, whose conversations no link opens.
+async function waitingOn(run: EngineRunDetail, actor: Actor, conversationId: string | null, linkAgentId: string | null) {
+    if (run.status === 'running' || !conversationId) return {}
+    const card = await waitingCardIn(conversationId, actor).catch((error: unknown) => {
+        reportBestEffortFailure(error, 'send_message: read the waiting card', { workspaceId: actor.workspaceId })
+        return null
+    })
+    if (!card) return {}
+    const url = linkAgentId ? conversationUrl(await webhookOrigin(actor.workspaceId), linkAgentId, conversationId) : null
+    const where = url ? `open ${url}` : `open their conversation with the ${FOREMAN_DISPLAY_NAME} in the Rerun app`
+    const stopped = `The run stopped on a card (${card.kind})`
+    const note =
+        card.answeredBy === 'user'
+            ? `${stopped} only the person completes in the Rerun app: it never shows here, whatever the message above says about a card. Tell them to ${where} and complete it there, then continue with send_message.`
+            : linkAgentId
+              ? `${stopped}: answer it with answer_card (sessionId "${conversationId}", toolCallId "${card.toolCallId}") once the person decided, or tell them to ${where}.`
+              : `${stopped}: answer_card does not reach the ${FOREMAN_DISPLAY_NAME}'s conversations. Once the person decided, send their answer with send_message (agentId "${FOREMAN_AGENT_ID}", sessionId "${conversationId}"), or tell them to ${where}.`
+    return { waitingOn: { ...card, url }, note }
+}
+
 async function waitForRun(conn: EngineConnection, engineAgentId: string, runId: string, waitSeconds: number): Promise<EngineRunDetail> {
     const deadline = Date.now() + waitSeconds * 1000
     let run = await engineGetRun(conn, engineAgentId, runId)
@@ -53,6 +79,7 @@ async function messageChiefOfStaff(actor: Actor, message: string, sessionId: str
         conversationId: turn.conversationId,
         output: run.output ?? null,
         ...(run.status === 'running' ? { note: `Still working after ${waitSeconds}s. The run continues: read it later with get_run and agentId "${FOREMAN_AGENT_ID}".` } : {}),
+        ...(await waitingOn(run, actor, turn.conversationId, null)),
     }
 }
 
@@ -106,6 +133,7 @@ export const runTools: Record<string, AccountToolHandler> = {
             conversationId,
             output: run.output ?? null,
             ...(run.status === 'running' ? { note: `Still working after ${waitSeconds}s. The run continues — read it later with get_run.` } : {}),
+            ...(await waitingOn(run, actor, conversationId, agentId)),
         }
     },
 

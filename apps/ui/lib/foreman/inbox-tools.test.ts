@@ -19,7 +19,7 @@ vi.mock('@/app/api/_services/chat.service', () => ({ getSessionEngineContext: mo
 vi.mock('@/app/api/_services/me.service', () => ({ messageAuthorOf: ({ userId }: { userId: string }) => ({ id: userId, name: 'Ada Lovelace' }) }))
 vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => ({ auth: { admin: { getUserById: async (id: string) => ({ data: { user: { id } } }) } } }) }))
 
-const { dispatchInboxTool } = await import('./inbox-tools')
+const { dispatchInboxTool, waitingCardIn } = await import('./inbox-tools')
 
 const member = { kind: 'user', userId: 'u-1', workspaceId: 7, role: 'member', boxScope: 'all' } as const
 const checkin = { kind: 'workspace', workspaceId: 7 } as const
@@ -179,5 +179,20 @@ describe('answered from the account MCP server', () => {
         const refused = dispatchInboxTool(member, 'answer_card', { sessionId: 's1', toolCallId: 'call-s', action: 'approve' }, 'api')
         await expect(refused).rejects.toThrow('userApproved: true')
         await expect(dispatchInboxTool(member, 'answer_card', { sessionId: 's1', toolCallId: 'call-s', action: 'approve' }, 'api')).rejects.not.toThrow('request_approval')
+    })
+})
+
+describe('waitingCardIn', () => {
+    it('reads the card a run stopped on', async () => {
+        mocks.readPendingRequest.mockResolvedValue(approval)
+
+        await expect(waitingCardIn('s1', member)).resolves.toMatchObject({ kind: 'approval', toolCallId: 'call-a', answeredBy: 'answer_card' })
+        expect(mocks.readPendingRequest).toHaveBeenCalledWith('s1', member)
+    })
+
+    it('leaves an undecided skill proposal out: it never paused the run', async () => {
+        mocks.readPendingRequest.mockResolvedValue(peekOf(null, proposal))
+
+        await expect(waitingCardIn('s1', member)).resolves.toBeNull()
     })
 })

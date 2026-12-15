@@ -63,6 +63,25 @@ There, `sessionId` and `conversationId` are the same id: pass it back as `sessio
   A coworker can pause mid-run to ask you something or request an approval. When that happens the run finishes with the question waiting in the app, and `output` carries the coworker last message. See [Human in the loop](/agents/human-in-the-loop).
 </Note>
 
+### A card waiting in the app
+
+When the run stops on a card, the answer adds `waitingOn` and a `note`. `waitingOn` names the card: its `kind`, its `toolCallId`, what the coworker asks (`ask`), and who answers it (`answeredBy`).
+
+- `answeredBy: "answer_card"`: a question, an approval or a spend. Once the person decided, answer it with [`answer_card`](/api/tools/conversations#answer_card), passing the answer's `conversationId` as `sessionId` and `waitingOn.toolCallId`. For the Chief of Staff, send their answer with `send_message` in the same conversation instead.
+- `answeredBy: "user"`: an app to connect, a credential to type, a server to sign in to, a browser to take over. Only the person completes it, in the Rerun app. `url` opens the conversation there (`null` for the Chief of Staff, whose conversation is opened from the app). The coworker's message may mention "the card below": your client never shows it, so send the person to `url`.
+
+```json waitingOn
+{
+  "kind": "service",
+  "toolCallId": "…",
+  "ask": "Connect Figma with the card below so I can read your file.",
+  "earlier": null,
+  "answeredBy": "user",
+  "why": "Connecting an app signs the user in to it: tell them which app and to connect it from the card.",
+  "url": "https://app.rerun.build/?agent=…&session=…"
+}
+```
+
 ## list_runs
 
 Recent executions of a coworker, newest first.
