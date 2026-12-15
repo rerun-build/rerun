@@ -4,6 +4,7 @@ import { useBrand } from '@/components/brand/BrandProvider'
 import { isWhiteLabel } from '@rerun/contracts'
 import { EngineWaitlistDialog } from '@/components/dialogs/EngineWaitlistDialog'
 import { BuilderView } from '@/components/builder/BuilderView'
+import { WorkspaceGlanceProvider } from '@/components/coworker-glance/WorkspaceGlanceProvider'
 import { AgentPanel } from '@/components/agent/AgentPanel'
 import { SimplePhoneHome } from '@/components/workspace-view/SimplePhoneHome'
 import { SimpleWorkspace } from '@/components/workspace-view/SimpleWorkspace'
@@ -171,7 +172,9 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
         <div className="flex flex-col h-full bg-background overflow-hidden">
             <main className="@container/board flex-1 relative overflow-hidden">
                 {simple ? (
-                    <SimpleWorkspace />
+                    <WorkspaceGlanceProvider>
+                        <SimpleWorkspace />
+                    </WorkspaceGlanceProvider>
                 ) : phoneHome ? (
                     <>
                         <SimplePhoneHome />
@@ -179,7 +182,9 @@ export function HomeContent({ initialSpaces = [], initialWorkspaceId = null }: {
                     </>
                 ) : (
                     <>
-                        <BuilderView initialSpaces={serverBoardMatchesTab ? initialSpaces : []} />
+                        <WorkspaceGlanceProvider>
+                            <BuilderView initialSpaces={serverBoardMatchesTab ? initialSpaces : []} />
+                        </WorkspaceGlanceProvider>
                         <WorkspaceSwitcher />
                         <MachineTransitionOverlay besidePanel={agentPanelOpen} />
                     </>

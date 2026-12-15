@@ -83,5 +83,30 @@
         "failed": "Check-inul nu s-a terminat",
         "running": "Check-in în curs",
         "stopped": "Check-in oprit"
+    },
+    "glance": {
+        "kind": {
+            "question": "Întrebare",
+            "approval": "Aprobare",
+            "connector": "Aplicație de conectat",
+            "headsUp": "Notificare",
+            "error": "Eroare",
+            "mention": "Mențiune",
+            "done": "Finalizat",
+            "waiting": "Te așteaptă"
+        },
+        "action": {
+            "approve": "Aprobați",
+            "decline": "Refuză",
+            "markRead": "Marcați ca citit"
+        },
+        "openChat": "Deschide chatul",
+        "working": "Lucrează · {detail}",
+        "last": "Ultima · {detail}",
+        "asleep": "Inactiv",
+        "paused": "Suspendat",
+        "nothing": "Nimic nu te așteaptă",
+        "replyTo": "Răspunde lui {name}…",
+        "send": "Trimiteți"
     }
 }

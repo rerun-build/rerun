@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, createElement } from 'react'
+import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -13,6 +13,7 @@ vi.mock('@/hooks/useBoxAccess', () => ({ useCanManageAgent: () => access.canMana
 vi.mock('@rerun/ui/iso-grid', () => ({ AgentBuddy: ({ mood }: { mood: string }) => createElement('span', { 'data-mood': mood }) }))
 
 const { CoworkerTile } = await import('@/components/workspace-view/CoworkerTile')
+const { CoworkerGlanceProvider } = await import('@/components/coworker-glance/CoworkerGlance')
 
 const agent = (patch: Partial<IsoAgent> = {}): IsoAgent => ({ id: 'a1', name: 'Scout', handle: 'scout', description: 'Finds leads', templateId: null, status: 'idle', position: { col: 1, row: 1 }, workspaceId: 7, spaceId: 's1', disabledAt: null, disabledReason: null, ...patch })
 const preview = (patch: Partial<CoworkerPreview> = {}): CoworkerPreview => ({ sessionId: 's1', title: 'Q4 prospects', status: 'idle', updatedAt: new Date(Date.now() - 5 * 60_000).toISOString(), lastMessage: null, ...patch })
@@ -22,8 +23,12 @@ let root: Root
 const onOpen = vi.fn()
 const actions = { onNewConversation: vi.fn(), onOpenCard: vi.fn(), onRename: vi.fn(), onShare: vi.fn(), onDuplicate: vi.fn(), onMoveToBox: vi.fn(), onDelete: vi.fn(), onClearError: vi.fn() }
 
-async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; selected?: boolean; unseen?: boolean; unseenCount?: number }) {
-    await act(async () => root.render(createElement(CoworkerTile, { agent: props.agent ?? agent(), preview: props.preview, viewerId: 'me', selected: props.selected ?? false, unseen: props.unseen ?? false, unseenCount: props.unseenCount, onOpen, actions })))
+const GLANCES = { itemsOf: () => [], onOpenItem: vi.fn(), onOpenChat: vi.fn() }
+const withGlances = (tile: ReactElement) => <CoworkerGlanceProvider value={GLANCES}>{tile}</CoworkerGlanceProvider>
+
+async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; selected?: boolean; unseen?: boolean; unseenCount?: number; size?: 'compact' | 'large'; glances?: boolean }) {
+    const tile = createElement(CoworkerTile, { agent: props.agent ?? agent(), preview: props.preview, viewerId: 'me', selected: props.selected ?? false, unseen: props.unseen ?? false, unseenCount: props.unseenCount, onOpen, actions, size: props.size })
+    await act(async () => root.render(props.glances ? withGlances(tile) : tile))
 }
 
 const text = () => container.textContent ?? ''
@@ -202,6 +207,26 @@ describe('a coworker in error', () => {
         await render({ preview: preview() })
         await openMoreMenu()
         expect(menuItem('Clear the error')).toBeUndefined()
+    })
+
+    // RER-1150: kept under the pointer, a tile opens its glance; the phone's list has no pointer.
+    it('opens a glance on hover only inside a workspace that offers glances, never on the phone', async () => {
+        const hoverTrigger = () => container.querySelector('[data-slot="hover-card-trigger"]')
+        await render({ preview: preview() })
+        expect(hoverTrigger()).toBeNull()
+        await render({ preview: preview(), glances: true })
+        expect(hoverTrigger()).not.toBeNull()
+        await render({ preview: preview(), glances: true, size: 'large' })
+        expect(hoverTrigger()).toBeNull()
+    })
+
+    // A menu handing the focus back to the tile, or a tap on a touch screen, focuses it without a pointer resting on it.
+    it('never opens the glance on focus', async () => {
+        await render({ preview: preview(), glances: true })
+        await act(async () => openButton()!.focus())
+        await act(async () => new Promise(resolve => setTimeout(resolve, 500)))
+        expect(container.querySelector('[data-slot="hover-card-trigger"]')?.getAttribute('data-state')).toBe('closed')
+        expect(document.querySelector('[data-slot="hover-card-content"]')).toBeNull()
     })
 
     it('offers nothing to clear on a paused coworker', async () => {

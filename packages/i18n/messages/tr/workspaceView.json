@@ -83,5 +83,30 @@
         "failed": "Check-in tamamlanmadı",
         "running": "Check-in sürüyor",
         "stopped": "Check-in durduruldu"
+    },
+    "glance": {
+        "kind": {
+            "question": "Soru",
+            "approval": "Onay",
+            "connector": "Bağlanacak uygulama",
+            "headsUp": "Bilgi",
+            "error": "Hata",
+            "mention": "Bahsetme",
+            "done": "Tamamlandı",
+            "waiting": "Seni bekliyor"
+        },
+        "action": {
+            "approve": "Onayla",
+            "decline": "Reddet",
+            "markRead": "Okundu olarak işaretle"
+        },
+        "openChat": "Sohbeti aç",
+        "working": "Çalışıyor · {detail}",
+        "last": "Son · {detail}",
+        "asleep": "Uykuda",
+        "paused": "Duraklatıldı",
+        "nothing": "Seni bekleyen bir şey yok",
+        "replyTo": "{name} adlı kişiye yanıt ver…",
+        "send": "Gönder"
     }
 }

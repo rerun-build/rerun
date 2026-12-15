@@ -83,5 +83,30 @@
         "failed": "لم تكتمل المتابعة",
         "running": "تجري المتابعة",
         "stopped": "أُوقفت المتابعة"
+    },
+    "glance": {
+        "kind": {
+            "question": "سؤال",
+            "approval": "الموافقة",
+            "connector": "تطبيق للربط",
+            "headsUp": "تنبيه",
+            "error": "خطأ",
+            "mention": "إشارة",
+            "done": "انتهى",
+            "waiting": "بانتظارك"
+        },
+        "action": {
+            "approve": "موافقة",
+            "decline": "رفض",
+            "markRead": "تعليم كمقروء"
+        },
+        "openChat": "فتح المحادثة",
+        "working": "يعمل · {detail}",
+        "last": "آخر نشاط · {detail}",
+        "asleep": "نائم",
+        "paused": "متوقف مؤقتًا",
+        "nothing": "لا شيء بانتظارك",
+        "replyTo": "الرد على {name}…",
+        "send": "إرسال"
     }
 }

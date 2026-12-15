@@ -83,5 +83,30 @@
         "failed": "Check-in non terminé",
         "running": "Check-in en cours",
         "stopped": "Check-in arrêté"
+    },
+    "glance": {
+        "kind": {
+            "question": "Question",
+            "approval": "Validation",
+            "connector": "App à connecter",
+            "headsUp": "Info",
+            "error": "Erreur",
+            "mention": "Mention",
+            "done": "Terminé",
+            "waiting": "Vous attend"
+        },
+        "action": {
+            "approve": "Approuver",
+            "decline": "Refuser",
+            "markRead": "Marquer comme lu"
+        },
+        "openChat": "Ouvrir le chat",
+        "working": "Au travail · {detail}",
+        "last": "Dernier · {detail}",
+        "asleep": "Endormi",
+        "paused": "En pause",
+        "nothing": "Rien ne vous attend",
+        "replyTo": "Répondre à {name}…",
+        "send": "Envoyer"
     }
 }

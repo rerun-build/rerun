@@ -83,5 +83,30 @@
         "failed": "체크인이 끝나지 않았어요",
         "running": "체크인 중",
         "stopped": "체크인 중지됨"
+    },
+    "glance": {
+        "kind": {
+            "question": "질문",
+            "approval": "승인",
+            "connector": "연결할 앱",
+            "headsUp": "알림",
+            "error": "오류",
+            "mention": "멘션",
+            "done": "완료",
+            "waiting": "내 응답 대기 중"
+        },
+        "action": {
+            "approve": "승인",
+            "decline": "거절",
+            "markRead": "읽음으로 표시"
+        },
+        "openChat": "채팅 열기",
+        "working": "작업 중 · {detail}",
+        "last": "최근 · {detail}",
+        "asleep": "잠자는 중",
+        "paused": "일시 중지됨",
+        "nothing": "기다리는 항목 없음",
+        "replyTo": "{name}에게 답장…",
+        "send": "보내기"
     }
 }

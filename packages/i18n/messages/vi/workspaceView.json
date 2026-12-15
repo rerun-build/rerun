@@ -83,5 +83,30 @@
         "failed": "Check-in chưa hoàn tất",
         "running": "Đang check-in",
         "stopped": "Check-in đã dừng"
+    },
+    "glance": {
+        "kind": {
+            "question": "Câu hỏi",
+            "approval": "Yêu cầu duyệt",
+            "connector": "Ứng dụng cần kết nối",
+            "headsUp": "Thông báo",
+            "error": "Lỗi",
+            "mention": "Nhắc đến",
+            "done": "Đã xong",
+            "waiting": "Đang chờ bạn"
+        },
+        "action": {
+            "approve": "Phê duyệt",
+            "decline": "Từ chối",
+            "markRead": "Đánh dấu đã đọc"
+        },
+        "openChat": "Mở trò chuyện",
+        "working": "Đang làm việc · {detail}",
+        "last": "Gần nhất · {detail}",
+        "asleep": "Đang ngủ",
+        "paused": "Tạm dừng",
+        "nothing": "Không có gì đang chờ bạn",
+        "replyTo": "Trả lời {name}…",
+        "send": "Gửi"
     }
 }

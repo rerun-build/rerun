@@ -83,5 +83,30 @@
         "failed": "查看未完成",
         "running": "正在查看",
         "stopped": "查看已停止"
+    },
+    "glance": {
+        "kind": {
+            "question": "问题",
+            "approval": "批准",
+            "connector": "待连接的应用",
+            "headsUp": "提醒",
+            "error": "错误",
+            "mention": "提及",
+            "done": "已完成",
+            "waiting": "等你处理"
+        },
+        "action": {
+            "approve": "批准",
+            "decline": "拒绝",
+            "markRead": "标记为已读"
+        },
+        "openChat": "打开聊天",
+        "working": "工作中 · {detail}",
+        "last": "最近 · {detail}",
+        "asleep": "休眠中",
+        "paused": "已暂停",
+        "nothing": "没有等你处理的事项",
+        "replyTo": "回复 {name}…",
+        "send": "发送"
     }
 }

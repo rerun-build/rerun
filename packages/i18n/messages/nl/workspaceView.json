@@ -83,5 +83,30 @@
         "failed": "Check-in niet afgerond",
         "running": "Bezig met inchecken",
         "stopped": "Check-in gestopt"
+    },
+    "glance": {
+        "kind": {
+            "question": "Vraag",
+            "approval": "Goedkeuring",
+            "connector": "App om te koppelen",
+            "headsUp": "Melding",
+            "error": "Fout",
+            "mention": "Vermelding",
+            "done": "Klaar",
+            "waiting": "Wacht op jou"
+        },
+        "action": {
+            "approve": "Goedkeuren",
+            "decline": "Weigeren",
+            "markRead": "Markeren als gelezen"
+        },
+        "openChat": "Chat openen",
+        "working": "Aan het werk · {detail}",
+        "last": "Laatst · {detail}",
+        "asleep": "Slaapt",
+        "paused": "Gepauzeerd",
+        "nothing": "Niets wacht op jou",
+        "replyTo": "Antwoord {name}…",
+        "send": "Versturen"
     }
 }
