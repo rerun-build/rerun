@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { decideBrowserNavigation, decideNavigation, decideWindowOpen, isInsecureServer, isPaymentPage, isWebUrl, normalizeServerUrl } from '../src/main/url-policy'
+import { decideBrowserNavigation, decideNavigation, decideWindowOpen, isInsecureServer, isPageOf, isPaymentPage, isWebUrl, normalizeServerUrl } from '../src/main/url-policy'
 
 const SERVER = 'https://app.rerun.build'
 
@@ -102,5 +102,19 @@ describe('isWebUrl', () => {
         expect(isWebUrl('http://example.com')).toBe(true)
         expect(isWebUrl('mailto:hey@example.com')).toBe(false)
         expect(isWebUrl('javascript:alert(1)')).toBe(false)
+    })
+})
+
+describe('isPageOf', () => {
+    it('knows a page of the server by its path, whatever its query or hash', () => {
+        expect(isPageOf('https://app.rerun.build/notch-island', SERVER, '/notch-island')).toBe(true)
+        expect(isPageOf('https://app.rerun.build/notch-island?x=1#top', SERVER, '/notch-island')).toBe(true)
+    })
+
+    it('tells it from another page, another site or no URL at all', () => {
+        expect(isPageOf('https://app.rerun.build/auth', SERVER, '/notch-island')).toBe(false)
+        expect(isPageOf('https://app.rerun.build/notch-island/x', SERVER, '/notch-island')).toBe(false)
+        expect(isPageOf('https://app.rerun.build.evil.com/notch-island', SERVER, '/notch-island')).toBe(false)
+        expect(isPageOf('not a url', SERVER, '/notch-island')).toBe(false)
     })
 })

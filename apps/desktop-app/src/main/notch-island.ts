@@ -8,7 +8,7 @@ import { onQuickAskShortcutChange, quickAskShortcut, toggleQuickAsk } from './qu
 import { helperAvailable, ScreenHelper } from './remote-computer/screen/helper'
 import { partitionFor } from './server'
 import { readSettings, updateSettings } from './settings'
-import { decideNavigation } from './url-policy'
+import { decideNavigation, isPageOf } from './url-policy'
 
 // Rerun's island at the top of a Mac's screen, fused to the notch: a transparent window over the
 // menu bar, centred on the notch. The page draws the island; outside its shape, clicks go through to
@@ -106,10 +106,17 @@ function createIslandWindow(origin: string): BrowserWindow {
     place(window)
     const contents = window.webContents
     contents.setZoomMode('isolated')
+    // Whatever the window loads stays out of sight until it proves to be the island's page by asking
+    // for its view: a sign-in or an error page is never spread over the menu bar.
     contents.on('did-navigate', () => {
-        if (islandWindow === window) pageReady = false
+        if (islandWindow !== window) return
+        pageReady = false
+        setInteractive(false)
+        window.hide()
     })
     contents.on('will-navigate', (event, url) => {
+        // The page reloads itself onto a new deploy.
+        if (isPageOf(url, origin, NOTCH_ISLAND_PATH)) return
         event.preventDefault()
         if (decideNavigation(url, origin) === 'external') void openExternal(url)
     })

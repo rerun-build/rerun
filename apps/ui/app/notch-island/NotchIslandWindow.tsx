@@ -5,12 +5,14 @@ import { BuddyLooksProvider } from '@rerun/ui/iso-grid'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import type { IslandAlert, IslandDone, IslandRequest } from '@/components/desktop-shell/notch-island/island-model'
+import { deployedBuildChanged, reloadAtMostEvery, VERSION_CHECK_INTERVAL_MS } from '@/components/deploy-update/deployed-build'
 import { islandCrew } from '@/components/desktop-shell/notch-island/island-state'
 import { NotchIsland } from '@/components/desktop-shell/notch-island/NotchIsland'
 import { useIslandAlert, useIslandRequest } from '@/components/desktop-shell/notch-island/useIsland'
 import { HolidayTheme } from '@/components/festive/HolidayTheme'
 import { desktopShell } from '@/lib/desktop-shell/client'
 import { dockEntryIdOf, dockLooksOf } from '@/lib/desktop-shell/coworker-dock'
+import { DOCK_CLOCK_SKEW_MS } from '@/lib/desktop-shell/coworker-dock-notes'
 import { acceleratorKeycaps } from '@/lib/desktop-shell/shortcut'
 import { installWorkspaceHeader, pinTabWorkspace } from '@/lib/workspace/tab-workspace'
 
@@ -19,6 +21,12 @@ import { installWorkspaceHeader, pinTabWorkspace } from '@/lib/workspace/tab-wor
 installWorkspaceHeader()
 
 const NO_COWORKERS: never[] = []
+
+const RELOAD_KEY = 'notch-island-reloaded-at'
+const RELOAD_COOLDOWN_MS = 10 * 60_000
+// Long enough that a note let go just before is no longer fresh for the reloaded page, which would
+// open on it again.
+const RELOAD_AFTER_REST_MS = DOCK_CLOCK_SKEW_MS + 5_000
 
 function islandApi() {
     return desktopShell('notchIsland')?.notchIsland ?? null
@@ -36,6 +44,20 @@ function shortcutAnswer(event: KeyboardEvent, request: IslandRequest): string | 
     if (key === 'y') return 'allow'
     if (key === 'n') return 'deny'
     return null
+}
+
+// The window loads its page once and keeps it as long as the app runs, and the app's deploy watcher
+// stays out of it: it finds out about a deploy on its own, to reload once it rests.
+function useDeployedBuildChanged() {
+    const [changed, setChanged] = useState(false)
+    useEffect(() => {
+        if (changed) return
+        const interval = window.setInterval(async () => {
+            if (await deployedBuildChanged()) setChanged(true)
+        }, VERSION_CHECK_INTERVAL_MS)
+        return () => window.clearInterval(interval)
+    }, [changed])
+    return changed
 }
 
 /** The page of the desktop app's notch island: the state the main window publishes, drawn around the notch. */
@@ -136,6 +158,14 @@ export function NotchIslandWindow() {
         window.addEventListener('keydown', press)
         return () => window.removeEventListener('keydown', press)
     }, [takesKeys, alert, answer, dismiss])
+
+    const buildChanged = useDeployedBuildChanged()
+    const resting = !note && !over
+    useEffect(() => {
+        if (!buildChanged || !resting) return
+        const timer = window.setTimeout(() => reloadAtMostEvery(RELOAD_KEY, RELOAD_COOLDOWN_MS), RELOAD_AFTER_REST_MS)
+        return () => window.clearTimeout(timer)
+    }, [buildChanged, resting])
 
     const askShortcut = view?.quickAskShortcut ? acceleratorKeycaps(view.quickAskShortcut, 'mac').join('') : null
 

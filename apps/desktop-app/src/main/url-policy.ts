@@ -46,6 +46,12 @@ export function isSameOrigin(raw: string, origin: string): boolean {
     return !!url && originOf(url) === origin
 }
 
+// The page at `path` on the server, whatever its query or hash.
+export function isPageOf(raw: string, origin: string, path: string): boolean {
+    const url = parseUrl(raw)
+    return !!url && originOf(url) === origin && url.pathname === path
+}
+
 export function isExternalUrl(raw: string): boolean {
     const url = parseUrl(raw)
     return !!url && EXTERNAL_PROTOCOLS.has(url.protocol)

@@ -4,25 +4,19 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
 import { onPageShownOrHidden, pageAttention } from '@/lib/desktop-shell/attention'
+import { deployedBuildChanged, reloadAtMostEvery, VERSION_CHECK_INTERVAL_MS } from './deployed-build'
 import { dismissUpdateAvailableToast, showUpdateAvailableToast } from './showUpdateAvailableToast'
 import { UpdateRequiredDialog } from './UpdateRequiredDialog'
 
-const BUILD_SHA = process.env.NEXT_PUBLIC_BUILD_SHA
-const VERSION_CHECK_INTERVAL_MS = 5 * 60_000
 const ACTION_NOT_FOUND_HEADER = 'x-nextjs-action-not-found'
 const CHUNK_LOAD_FAILURE = /Loading chunk|Failed to load chunk|ChunkLoadError/
 const UNATTENDED_RELOAD_KEY = 'deploy-update-reloaded-at'
 const UNATTENDED_RELOAD_COOLDOWN_MS = 10 * 60_000
 
 // Nobody is looking at a hidden tab, so it catches up with the deploy on its own and its owner
-// comes back to a working app instead of a failed action. The cooldown keeps a build that never
-// matches its own /api/version from reloading in a loop.
+// comes back to a working app instead of a failed action.
 function reloadIfUnattended() {
-    if (pageAttention() !== 'hidden') return
-    const reloadedAt = Number(sessionStorage.getItem(UNATTENDED_RELOAD_KEY))
-    if (Date.now() - reloadedAt < UNATTENDED_RELOAD_COOLDOWN_MS) return
-    sessionStorage.setItem(UNATTENDED_RELOAD_KEY, String(Date.now()))
-    window.location.reload()
+    if (pageAttention() === 'hidden') reloadAtMostEvery(UNATTENDED_RELOAD_KEY, UNATTENDED_RELOAD_COOLDOWN_MS)
 }
 
 function isChunkLoadError(error: unknown) {
@@ -68,14 +62,9 @@ export function DeployUpdateWatcher() {
         }
 
         const checkVersion = async () => {
-            try {
-                const response = await fetch('/api/version', { cache: 'no-store' })
-                if (!response.ok) return
-                const { buildSha } = (await response.json()) as { buildSha?: string }
-                if (!buildSha || buildSha === BUILD_SHA) return
-                if (pageAttention() === 'hidden') reloadIfUnattended()
-                else showUpdateAvailableToast({ title: t('available.title'), description: t('available.description'), reload: t('reload') })
-            } catch {}
+            if (!(await deployedBuildChanged())) return
+            if (pageAttention() === 'hidden') reloadIfUnattended()
+            else showUpdateAvailableToast({ title: t('available.title'), description: t('available.description'), reload: t('reload') })
         }
 
         const interval = window.setInterval(checkVersion, VERSION_CHECK_INTERVAL_MS)
