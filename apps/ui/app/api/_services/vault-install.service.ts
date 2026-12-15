@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { paidAppFlags } from '@rerun/cloud/apps.server'
-import { bestEffort, mcpPlaceholderNames, type SecretVaultTarget, type VaultItemSummary, slugify, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
+import { bestEffort, mcpPlaceholderNames, type SecretVaultTarget, type VaultItemSummary, VAULT_ENTRY_NAME_MAX } from '@rerun/contracts'
 
 import { AccessDeniedError, signerIdOf, type Actor } from '@/app/api/_auth/access'
 import { appInfo } from '@/lib/apps/catalog'
@@ -18,6 +18,7 @@ import { checkFileCredentials } from '@/lib/services/file-credentials'
 import { checkShopifyCredentials } from '@/lib/services/shopify-credentials'
 import type { AuthMethodSummary, ComposioTarget, ManagedTarget, OAuthTarget } from '@/lib/services/types'
 import { VAULT_METHOD_KINDS, compileIntoVault } from '@/lib/vault/install'
+import { vaultServerName } from '@/lib/vault/server-name'
 import { assertCanAdd, assertCanChangeItem, assertManagesCoworker, recordVaultAdded, requireAdmin, rethrowConflict, vaultContext } from './vault.service'
 import { loadManifest, loadWorkspaceManifest, toAuthMethodSummaries } from './services.service'
 import { assertSignInConfigured } from './vault-sign-in.service'
@@ -272,13 +273,6 @@ export type AddVaultMcpInput = {
     agentIds?: string[]
     // Admins only.
     sharedWithAll?: boolean
-}
-
-const SERVER_NAME_MAX = 64
-
-// The server name the model sees its tools under: `<name>_<tool>`.
-export function vaultServerName(name: string): string {
-    return slugify(name, { maxLength: SERVER_NAME_MAX }) || 'mcp'
 }
 
 function entryVariable(server: string, key: string): string {

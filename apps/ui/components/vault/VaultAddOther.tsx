@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 
 import { addVaultMcpAction, addVaultSecretAction } from '@/app/api/_actions/vault.actions'
 import { McpJsonPasteSlot, McpPastedServers, PASTED_FIELD_TINT, useMcpJsonPaste } from '@/components/agent/McpJsonPaste'
+import { pairsOf } from '@/components/agent/mcp-server-form'
 import { CONNECTION_REVEAL_MS } from '@/components/services/ConnectionTestSteps'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
@@ -82,8 +83,6 @@ export function VaultAddSecret({ onAdded }: { onAdded: (itemId: string) => Promi
 }
 
 const EMPTY_FORM: VaultMcpForm = { name: '', target: '', headers: [EMPTY_HEADER], env: [], auth: NO_AUTH }
-
-const pairsOf = (record: Record<string, string>): Pair[] => Object.entries(record).map(([name, value]) => ({ name, value }))
 
 function formOfPasted(server: ParsedMcpServer): VaultMcpForm {
     const text = server.transport === 'stdio' ? [server.command, ...server.args].join(' ') : (server.url ?? '')

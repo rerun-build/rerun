@@ -6,7 +6,8 @@ import { createVaultItem, deleteVaultItem, getVaultItem, getVaultItemMcpStatuses
 import { selectAll, selectMany } from '@/supabase/supabase-helpers'
 import { serviceManifestSchema } from '@/lib/services/manifest'
 import { fetchPublic } from '@/lib/net/public-fetch'
-import { addTestedVaultMcp, addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, saveSecretsToVault, vaultCatalog, vaultServerName } from './vault-install.service'
+import { addTestedVaultMcp, addVaultMcp, addVaultSecret, addVaultService, reconfigureVaultService, saveSecretsToVault, vaultCatalog } from './vault-install.service'
+import { vaultServerName } from '@/lib/vault/server-name'
 import { loadManifest, toAuthMethodSummaries } from './services.service'
 import { assertManagesCoworker, shareVaultEntry } from './vault.service'
 

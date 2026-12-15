@@ -2,10 +2,13 @@
 
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
 import { getAgentDetailAction, patchAgentMcpServersAction } from '@/app/api/_actions/agent.actions'
+import { addVaultMcpAction } from '@/app/api/_actions/vault.actions'
+import type { AddVaultMcpInput } from '@/app/api/_services/vault-install.service'
 import { McpOAuthAuthorize } from '@/components/agent/McpOAuthAuthorize'
 import { McpServerEditor } from '@/components/agent/McpServerEditor'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
 import { CustomMcpRow } from '@/components/services/CustomMcpRow'
+import { useCoworkerVault, useVaultIcons } from '@/components/vault/CoworkerVaultSection'
 import { openPendingSignInPopup } from '@/components/services/sign-in-popup'
 import { Button } from '@/components/ui/button'
 import { Icon } from '@/components/ui/icon'
@@ -17,16 +20,18 @@ import { refreshMcpServerStatuses, useMcpServerStatuses } from '@/hooks/useMcpSe
 import type { EngineMcpServer } from '@/lib/engine/types'
 import type { CustomMcpServer } from '@/lib/services/types'
 import { serviceIconProps } from '@/lib/services/icons'
-import { BlocksIcon, PlugIcon, PlusIcon } from '@/lib/icons'
+import { BlocksIcon, LockKeyholeIcon, PlugIcon, PlusIcon } from '@/lib/icons'
 import { Badge } from '@rerun/ui/primitives'
+import type { McpServer } from '@rerun/contracts'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PanelEditorBody, PanelEditorHeader, PanelEditorShell } from '@/components/ui/panel-editor'
 import { PanelList, PanelListHeader, PanelScroller } from '@/components/ui/panel-list'
 import { PanelRow } from '@/components/ui/panel-row'
 import { PanelSteps } from '@/components/ui/panel-steps'
 import { SkeletonPanelRows } from '@/components/ui/skeleton'
+import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 type AgentPanelMcpProps = {
     agentId: string
@@ -34,8 +39,10 @@ type AgentPanelMcpProps = {
 
 type View = { mode: 'list' } | { mode: 'create' } | { mode: 'edit'; index: number; readOnly: boolean } | { mode: 'connect'; server: CustomMcpServer; popup: Window | null }
 
-function serverSummary(s: EngineMcpServer): string {
+// A server of the Vault may leave its transport out: the engine reads it from the address.
+function serverSummary(s: Pick<McpServer, 'transport' | 'url' | 'command' | 'args'>): string {
     if (s.transport === 'sse' || s.transport === 'http') return `${s.transport} · ${s.url ?? '—'}`
+    if (s.url) return s.url
     return `stdio · ${[s.command, ...(s.args ?? [])].filter(Boolean).join(' ') || '—'}`
 }
 
@@ -61,6 +68,8 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
         return computer ? t('summaryOnComputer', { command: serverSummary(server), computer: `#${computer.handle}` }) : serverSummary(server)
     }
 
+    const tAddMcp = useTranslations('vault.addMcp')
+
     const load = useCallback(async () => {
         setLoading(true)
         invalidateConnectorServices(agentId)
@@ -77,6 +86,41 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     useEffect(() => {
         load()
     }, [load])
+
+    const { vault, loaded: vaultLoaded, reload: reloadVault } = useCoworkerVault(agentId, 0, load, setError)
+    const vaultServers = useMemo(() => (vault?.attached ?? []).filter(item => item.kind === 'mcp'), [vault])
+    const vaultIconOf = useVaultIcons(vaultServers)
+
+    // A new server is lent by the Vault, so another coworker gets it later without typing it again. One
+    // that waits on a browser sign-in opens its entry, where it is signed in once for every coworker.
+    // `added`: the servers kept before one failed, which the editor takes out of a retry.
+    const saveToVault = useCallback(
+        async (inputs: AddVaultMcpInput[]): Promise<{ success: boolean; added: number } & Refusal> => {
+            const added: string[] = []
+            let signInFirst: string | null = null
+            let failure: (Refusal & { success: false }) | null = null
+            for (const input of inputs) {
+                const res = await addVaultMcpAction({ ...input, agentIds: [agentId] })
+                if (!res.ok) {
+                    const reason = errorText(res)
+                    failure = { success: false, error: added.length === 0 ? reason : tAddMcp('partlyAdded', { count: added.length, reason }), ...(added.length === 0 ? { code: res.code, params: res.params } : {}) }
+                    break
+                }
+                added.push(res.result.item.id)
+                if (!signInFirst && res.result.item.status === 'needs_auth') signInFirst = res.result.item.id
+            }
+            if (added.length > 0) {
+                invalidateConnectorServices(agentId)
+                refreshMcpServerStatuses(agentId)
+                // Read before the editor closes, so the list it goes back to already holds the new rows.
+                await reloadVault()
+            }
+            if (signInFirst) useWorkspaceSettingsStore.getState().openVault(signInFirst)
+            return { ...(failure ?? { success: true }), added: added.length }
+        },
+        [agentId, errorText, tAddMcp, reloadVault],
+    )
+    const vaultSave = useMemo(() => (vault?.canAttach ? { taken: new Set(servers.map(server => server.name)), save: saveToVault } : undefined), [vault, servers, saveToVault])
 
     // Mutate by delta: the engine merges by name under a per-agent lock, so a stale local
     // list can never clobber servers added elsewhere (other tabs, installs, the agent itself).
@@ -103,7 +147,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     if (view.mode === 'create') {
         return (
             <PanelSteps stepKey={stepKey} depth={stepDepth}>
-                <McpServerEditor agentId={agentId} onSave={async servers => mutate({ upsert: servers })} onDone={() => setView({ mode: 'list' })} onBack={() => setView({ mode: 'list' })} />
+                <McpServerEditor agentId={agentId} onSave={async servers => mutate({ upsert: servers })} vault={vaultSave} onDone={() => setView({ mode: 'list' })} onBack={() => setView({ mode: 'list' })} />
             </PanelSteps>
         )
     }
@@ -149,7 +193,7 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
         )
     }
 
-    if (loading || !connectorsLoaded) {
+    if (loading || !connectorsLoaded || !vaultLoaded) {
         return (
             <PanelSteps stepKey={stepKey} depth={stepDepth}>
                 <SkeletonPanelRows rows={5} />
@@ -174,11 +218,11 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
     return (
         <PanelSteps stepKey={stepKey} depth={stepDepth}>
             <div className="flex flex-col h-full">
-                <PanelListHeader countLabel={t('count', { count: servers.length })}>
+                <PanelListHeader countLabel={t('count', { count: servers.length + vaultServers.length })}>
                     {newButton}
                 </PanelListHeader>
 
-                {servers.length === 0 ? (
+                {servers.length + vaultServers.length === 0 ? (
                     <EmptyState
                         icon={PlugIcon}
                         title={t('emptyTitle')}
@@ -225,6 +269,20 @@ export function AgentPanelMcp({ agentId }: AgentPanelMcpProps) {
                                     />
                                 )
                             })}
+                            {vaultServers.map(item => (
+                                <PanelRow
+                                    key={item.id}
+                                    leading={vaultIconOf(item)}
+                                    onClick={() => useWorkspaceSettingsStore.getState().openVault(item.id)}
+                                    title={item.name}
+                                    description={item.mcpServers[0] ? serverSummary(item.mcpServers[0]) : undefined}
+                                    meta={
+                                        <Badge size="xs" tone="neutral" glow={false} leading={<LockKeyholeIcon className="size-2.5" />}>
+                                            {tApps('vault')}
+                                        </Badge>
+                                    }
+                                />
+                            ))}
                         </PanelList>
                     </PanelScroller>
                 )}

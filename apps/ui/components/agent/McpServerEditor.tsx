@@ -17,28 +17,13 @@ import { argsHaveSecret, externalizeArgs, externalizePairs, externalizeUrl, sani
 import type { ParsedMcpServer } from '@/lib/engine/parse-mcp-config'
 import type { EngineMcpServer } from '@/lib/engine/types'
 import { cn } from '@/lib/utils'
+import { parseArgLines, parsePairs, vaultMcpInputOf, type ServerForm } from '@/components/agent/mcp-server-form'
+import type { AddVaultMcpInput } from '@/app/api/_services/vault-install.service'
 import { MCP_SERVER_NAME_RE } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useCallback, useMemo, useState } from 'react'
 
 const VARIABLE_TOKEN = '${NAME}'
-
-type Transport = EngineMcpServer['transport']
-
-type ServerForm = { name: string; transport: Transport; command: string; argsText: string; url: string; envText: string; headersText: string; runsOn: string | null }
-
-const parseArgs = (text: string): string[] => text.split('\n').map(a => a.trim()).filter(Boolean)
-
-function parsePairs(text: string): Record<string, string> {
-    const out: Record<string, string> = {}
-    for (const line of text.split('\n')) {
-        const trimmed = line.trim()
-        if (!trimmed) continue
-        const eq = trimmed.indexOf('=')
-        if (eq > 0) out[trimmed.slice(0, eq).trim()] = trimmed.slice(eq + 1).trim()
-    }
-    return out
-}
 
 const pairsText = (pairs: Record<string, string> | undefined) =>
     Object.entries(pairs ?? {})
@@ -73,7 +58,7 @@ const formOfPasted = (server: ParsedMcpServer): ServerForm => ({
 function buildServer(form: ServerForm, previous?: EngineMcpServer): { server: EngineMcpServer; keys: Record<string, string> } {
     const serverName = form.name.trim()
     const isStdio = form.transport === 'stdio'
-    const stdioArgs = isStdio ? externalizeArgs(parseArgs(form.argsText), serverName) : null
+    const stdioArgs = isStdio ? externalizeArgs(parseArgLines(form.argsText), serverName) : null
     const httpUrl = isStdio ? null : externalizeUrl(form.url.trim(), serverName)
     const env = externalizePairs(parsePairs(form.envText))
     const headers = isStdio ? null : externalizePairs(parsePairs(form.headersText), `MCP_${sanitize(serverName)}_`)
@@ -100,12 +85,17 @@ export function McpServerEditor({
     onDelete,
     onDone,
     onBack,
+    vault,
 }: {
     agentId: string
     server?: EngineMcpServer
     readOnly?: boolean
     // Several servers only come from a pasted JSON, when creating.
     onSave: (servers: EngineMcpServer[]) => Promise<{ success: boolean } & Refusal>
+    // A new server goes to the workspace's Vault, lent to this coworker, when the Vault can hold every
+    // one as typed and none takes the name of a server the coworker already has; `onSave` otherwise.
+    // `added`: how many were kept before one failed.
+    vault?: { taken: ReadonlySet<string>; save: (inputs: AddVaultMcpInput[]) => Promise<{ success: boolean; added?: number } & Refusal> }
     onDelete?: () => Promise<{ success: boolean } & Refusal>
     onDone: () => void
     onBack: () => void
@@ -146,6 +136,17 @@ export function McpServerEditor({
             setError(t('duplicateName', { name: duplicate }))
             return
         }
+        const vaultInputs = vault && !isEdit && !names.some(name => vault.taken.has(name)) ? forms.map(vaultMcpInputOf) : []
+        if (vault && vaultInputs.length > 0 && vaultInputs.every(input => input !== null)) {
+            const result = await vault.save(vaultInputs)
+            setSaving(false)
+            if (result.success) return onDone()
+            // The servers already in the Vault leave the batch: sent again, they would clash with themselves.
+            if (result.added) paste.dropFirst(result.added)
+            setError(errorText(result, t('saveFailed')))
+            return
+        }
+
         const keysSet: Record<string, string> = {}
         const built = forms.map(item => {
             const draft = buildServer(item, server)
@@ -168,7 +169,7 @@ export function McpServerEditor({
         setSaving(false)
         if (result.success) onDone()
         else setError(errorText(result, t('saveFailed')))
-    }, [agentId, forms, server, vars, onSave, onDone, t, errorText])
+    }, [agentId, forms, server, vars, onSave, onDone, t, errorText, vault, isEdit, paste])
 
     const handleDelete = useCallback(async () => {
         if (!onDelete) return
@@ -182,7 +183,7 @@ export function McpServerEditor({
     const canSave = forms.every(isComplete)
     const keyCount = useMemo(() => (pasted ? Object.keys(buildServer(form).keys).length : 0), [pasted, form])
     const secretWarning = t('secretWarning', { token: VARIABLE_TOKEN })
-    const argsWarning = useMemo(() => (argsHaveSecret(parseArgs(form.argsText)) ? secretWarning : null), [form.argsText, secretWarning])
+    const argsWarning = useMemo(() => (argsHaveSecret(parseArgLines(form.argsText)) ? secretWarning : null), [form.argsText, secretWarning])
     const urlWarning = useMemo(() => (urlHasSecret(form.url.trim()) ? secretWarning : null), [form.url, secretWarning])
     const nameHelper = pasted?.nameProposed && form.name === pasted.name ? t('nameProposed', { source: pasted.url ? 'address' : 'package' }) : t('nameHelper', { prefix: form.name.trim() || t('namePrefixFallback'), tool: '<tool>' })
     const transportHelper = pasted?.transportGuessed && form.transport === pasted.transport ? t('transportGuessed') : undefined

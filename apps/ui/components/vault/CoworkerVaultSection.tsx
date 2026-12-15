@@ -12,24 +12,33 @@ import { PanelRow } from '@/components/ui/panel-row'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { useErrorText } from '@/hooks/useErrorText'
+import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import { KeyIcon, ServerIcon } from '@/lib/icons'
 import { serviceIconProps } from '@/lib/services/icons'
 import { type CoworkerVault, vaultAccountLabel, type VaultItemSummary } from '@rerun/contracts'
 
 type Change = (item: VaultItemSummary, attach: boolean) => Promise<void>
 
-// The coworker's side of the Vault, read with the tab and again each time its list changes.
+// The coworker's side of the Vault, read with the tab, again each time its list changes, and when the
+// Vault closes: an entry signed in or changed there shows on the coworker at once.
 export function useCoworkerVault(agentId: string, revision: number, onChanged: () => Promise<void>, onError: (message: string) => void) {
     const t = useTranslations('agent.agentPanelServices')
     const errorText = useErrorText()
     const [vault, setVault] = useState<CoworkerVault | null>(null)
+    // Null is also the answer of a workspace without a Vault: `loaded` says the first read is back.
+    const [loaded, setLoaded] = useState(false)
     const [busy, setBusy] = useState<string | null>(null)
+    const vaultOpen = useWorkspaceSettingsStore(s => s.panel === 'vault')
 
-    const read = useCallback(async () => setVault(await coworkerVaultAction(agentId)), [agentId])
+    const read = useCallback(async () => {
+        setVault(await coworkerVaultAction(agentId))
+        setLoaded(true)
+    }, [agentId])
     useEffect(() => {
+        if (vaultOpen) return
         // eslint-disable-next-line react-hooks/set-state-in-effect
         void read()
-    }, [read, revision])
+    }, [read, revision, vaultOpen])
 
     const change: Change = async (item, attach) => {
         setBusy(item.id)
@@ -39,7 +48,7 @@ export function useCoworkerVault(agentId: string, revision: number, onChanged: (
         setBusy(null)
     }
 
-    return { vault, busy, change }
+    return { vault, loaded, reload: read, busy, change }
 }
 
 type AvailableProps = { items: VaultItemSummary[]; canAttach: boolean; busy: string | null; change: Change; disabledReason?: string }

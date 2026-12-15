@@ -184,12 +184,16 @@ Apps you install for a coworker, from its **Apps** tab or from a suggestion in t
 - An entry still waiting on its sign-in, or connected but used by no coworker any more, is taken back and set up for the coworker, as long as you may change it.
 - Otherwise the app gets a new entry, switched on for that coworker only.
 
+A custom MCP server you add from a coworker's **MCP** tab, with **New**, goes to the Vault too: an entry of its own, lent to that coworker alone, its headers, variables and the key of its address kept in the entry. Lend it to another coworker from the Vault, nothing to type again. A server that signs in by OAuth opens its entry in the Vault, where you sign in once for every coworker that gets it. The server stays the coworker's own, as before, when it reads one of the coworker's variables (`${NAME}`), when a key sits in the arguments of its command or in the path or the password of its address, when its name holds more than lowercase letters, digits and dashes (`GitHub`, `brave_search`), when it takes the name of a server the coworker already has, and in a workspace without the Vault. Servers pasted together go as one: if one of them has to stay with the coworker, they all do. A server the coworker registers itself in a chat stays its own too.
+
 The apps a coworker is given when it is created, or that an AI assistant attaches to it through the [Rerun API](/api/introduction), follow the same rules: an account already connected is lent at once, the others wait in the Vault until you connect them, unless they need nothing to connect. Paid apps stay with the coworker. Open the Vault to hand them to other coworkers.
 
 In a coworker's **Apps** tab:
 
 - An app, server or secret lent by the Vault is a tile under **Installed**, like the coworker's own apps. **Remove** in its menu only takes it away from that coworker: it stays in the Vault, for the other coworkers and for later, and installing the app again gives the coworker that same entry. An entry shared with every coworker cannot be removed there: **Every coworker gets it from the Vault. Change it there.**
 - **Vault** lists every entry the coworker does not have yet, each with **Add**.
+
+Its **MCP** tab lists the servers the Vault lends it with its own, each marked **Vault**: a click opens its entry in the Vault, where it is changed.
 
 When a coworker suggests an app in the chat and the Vault already holds an account of it, the card offers **Use** that account in one click, or **New account**, which connects another account of the app, kept in the Vault as an entry of its own. In the web app, the card of an app the coworker already holds through one account still offers **Use** for the Vault's other accounts of that app, and **New account** when the app takes several accounts, except a paid app, whose other accounts are picked in its own window, so a coworker that needs two accounts gets the second from the chat too. Some apps, like Instagram, sign in with the account your browser is already signed in to: to connect another one, sign out of the app in that browser first.
 
