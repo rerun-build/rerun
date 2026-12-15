@@ -25,3 +25,7 @@ export async function fetchBoard(caller: Caller): Promise<BoardRead> {
 export async function createCoworker(caller: Caller, input: CreateCoworkerInput): Promise<CreatedCoworker> {
     return hub(mobileApi.createAgent, { ...caller, body: input })
 }
+
+export async function createBox(caller: Caller, name: string): Promise<Box> {
+    return hub(mobileApi.createBox, { ...caller, body: { name } })
+}

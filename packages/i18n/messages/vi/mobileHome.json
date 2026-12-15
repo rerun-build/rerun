@@ -5,6 +5,7 @@
     "empty": "Chưa có coworker nào.",
     "loadingCoworkers": "Đang tải coworker",
     "newCoworker": "Coworker mới",
+    "add": "Thêm",
     "untitledBox": "Box chưa đặt tên",
     "teammate": "Đồng đội",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "Đang thức dậy"
         },
         "composer": "Bạn có thể gửi tin nhắn khi máy hoạt động lại."
+    },
+    "boxes": {
+        "newBox": "Box mới",
+        "newCoworkerIn": "Coworker mới trong {box}",
+        "empty": "Chưa có coworker nào",
+        "count": "{count, plural, other {# coworker}}",
+        "openToAll": "Mở cho workspace",
+        "restricted": "Bị giới hạn",
+        "create": {
+            "title": "Box mới",
+            "stage": "Đặt tên cho Box",
+            "nameLabel": "Tên",
+            "placeholder": "Marketing",
+            "hint": "Box nhóm các coworker trên bảng. Tất cả dùng chung một máy.",
+            "submit": "Tạo Box",
+            "failed": "Không thể tạo Box"
+        }
     }
 }

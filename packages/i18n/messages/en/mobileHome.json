@@ -5,6 +5,7 @@
     "empty": "No coworkers yet.",
     "loadingCoworkers": "Loading coworkers",
     "newCoworker": "New coworker",
+    "add": "Add",
     "untitledBox": "Untitled Box",
     "teammate": "Teammate",
     "pinned": {
@@ -148,6 +149,23 @@
         "asks": "{name} asks",
         "othersAtWork": "+{count} at work"
     },
+    "boxes": {
+        "newBox": "New Box",
+        "newCoworkerIn": "New coworker in {box}",
+        "empty": "No coworker yet",
+        "count": "{count, plural, one {# coworker} other {# coworkers}}",
+        "openToAll": "Open to the workspace",
+        "restricted": "Restricted",
+        "create": {
+            "title": "New Box",
+            "stage": "Name your Box",
+            "nameLabel": "Name",
+            "placeholder": "Marketing",
+            "hint": "A Box groups coworkers on the board. They all share the same machine.",
+            "submit": "Create Box",
+            "failed": "Couldn't create the Box"
+        }
+    },
     "_context": {
         "title": "Large title of the Home: the list of the workspace's coworkers. The native launch screen draws the same word.",
         "line.workingOn": "Status line under a coworker's name: it is running, {detail} is the title of its conversation or its description.",
@@ -175,7 +193,10 @@
         "machineRecap.title": "Reminder on the Home: the machine of the workspace was saturated this long in total over the last 24 hours. {duration} is a duration such as \"7h 26m\".",
         "machineRecap.details": "Second line of the reminder on the Home, under \"Machine full 7h 26m\": the period the duration covers, then how many tasks of the coworkers failed while the machine was saturated (nothing when none).",
         "machineRecap.dismiss": "Accessibility label of the cross that puts the reminder away.",
-        "split.pick": "Shown in the empty right-hand pane of the app on a tablet or a wide window, beside the list of coworkers, when no conversation is open."
+        "split.pick": "Shown in the empty right-hand pane of the app on a tablet or a wide window, beside the list of coworkers, when no conversation is open.",
+        "add": "Accessibility label of the + button at the top of the Home, which opens a menu with New coworker and New Box.",
+        "boxes.create.hint": "Under the name field of the New Box sheet. A Box is a group of coworkers, not a machine.",
+        "boxes.create.failed": "Title of the alert when the hub refused to create the Box; the reason it gave is the message under it."
     },
     "machine": {
         "saturated": {

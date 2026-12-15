@@ -5,6 +5,7 @@
     "empty": "Nog geen coworkers.",
     "loadingCoworkers": "Coworkers laden",
     "newCoworker": "Nieuwe coworker",
+    "add": "Toevoegen",
     "untitledBox": "Naamloze Box",
     "teammate": "Teamgenoot",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "Wordt wakker"
         },
         "composer": "Je kunt je bericht versturen zodra de machine terug is."
+    },
+    "boxes": {
+        "newBox": "Nieuwe Box",
+        "newCoworkerIn": "Nieuwe coworker in {box}",
+        "empty": "Nog geen coworkers",
+        "count": "{count, plural, one {# coworker} other {# coworkers}}",
+        "openToAll": "Open voor de workspace",
+        "restricted": "Beperkt",
+        "create": {
+            "title": "Nieuwe Box",
+            "stage": "Geef je Box een naam",
+            "nameLabel": "Naam",
+            "placeholder": "Marketing",
+            "hint": "Een Box groepeert coworkers op het board. Ze delen allemaal dezelfde machine.",
+            "submit": "Box maken",
+            "failed": "Kan de Box niet maken"
+        }
     }
 }

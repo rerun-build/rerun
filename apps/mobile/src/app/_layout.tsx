@@ -139,6 +139,7 @@ function App() {
                                             <Stack.Screen name="coworker/[id]/table" options={sheetOptions(scheme, [0.6, 1])} />
                                             <Stack.Screen name="coworker/[id]/apps" />
                                             <Stack.Screen name="coworker/[id]/catalog" />
+                                            <Stack.Screen name="box/[id]" />
                                             <Stack.Screen name="coworker/[id]/add-app" />
                                             <Stack.Screen name="coworker/[id]/routines" />
                                             <Stack.Screen name="coworker/[id]/notifications" />
@@ -151,6 +152,7 @@ function App() {
                                             <Stack.Screen name="rewind" options={{ presentation: 'fullScreenModal' }} />
                                             <Stack.Screen name="settings" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="new-coworker" options={sheetOptions(scheme, [1])} />
+                                            <Stack.Screen name="new-box" options={sheetOptions(scheme, [1])} />
                                             <Stack.Screen name="providers" options={sheetOptions(scheme, [1])} />
                                         </Stack.Protected>
                                         <Stack.Protected guard={!signedIn} redirectTo="/">

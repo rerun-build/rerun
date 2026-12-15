@@ -5,6 +5,7 @@
     "empty": "還沒有同事。",
     "loadingCoworkers": "正在載入同事",
     "newCoworker": "新增同事",
+    "add": "新增",
     "untitledBox": "未命名的 Box",
     "teammate": "隊友",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "正在醒來"
         },
         "composer": "機器恢復後，你就可以傳送訊息了。"
+    },
+    "boxes": {
+        "newBox": "新增 Box",
+        "newCoworkerIn": "在 {box} 中新增同事",
+        "empty": "尚無同事",
+        "count": "{count, plural, other {# 位同事}}",
+        "openToAll": "對工作區開放",
+        "restricted": "受限",
+        "create": {
+            "title": "新增 Box",
+            "stage": "為你的 Box 命名",
+            "nameLabel": "名稱",
+            "placeholder": "行銷",
+            "hint": "Box 用來在看板上將同事分組。他們共用同一台機器。",
+            "submit": "建立 Box",
+            "failed": "無法建立 Box"
+        }
     }
 }

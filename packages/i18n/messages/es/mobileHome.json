@@ -5,6 +5,7 @@
     "empty": "Todavía no hay coworkers.",
     "loadingCoworkers": "Cargando coworkers",
     "newCoworker": "Nuevo coworker",
+    "add": "Añadir",
     "untitledBox": "Box sin nombre",
     "teammate": "Compañero",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "Despertando"
         },
         "composer": "Podrás enviar tu mensaje cuando la máquina vuelva."
+    },
+    "boxes": {
+        "newBox": "Nueva Box",
+        "newCoworkerIn": "Nuevo coworker en {box}",
+        "empty": "Aún no hay coworkers",
+        "count": "{count, plural, one {# coworker} other {# coworkers}}",
+        "openToAll": "Abierta al workspace",
+        "restricted": "Restringida",
+        "create": {
+            "title": "Nueva Box",
+            "stage": "Ponle nombre a tu Box",
+            "nameLabel": "Nombre",
+            "placeholder": "Marketing",
+            "hint": "Una Box agrupa coworkers en el tablero. Todos comparten la misma máquina.",
+            "submit": "Crear Box",
+            "failed": "No se pudo crear la Box"
+        }
     }
 }

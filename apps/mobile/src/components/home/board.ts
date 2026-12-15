@@ -1,4 +1,4 @@
-import { byRecency, coworkerLine, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, type AgentConversationsOverview, type AgentStatus, type BoardAgent, type CoworkerLine } from '@rerun/contracts'
+import { byRecency, coworkerLine, FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, sectionsByBox, type AgentConversationsOverview, type AgentStatus, type BoardAgent, type Box, type CoworkerLine, type CoworkerSection } from '@rerun/contracts'
 
 import type { GroupMode } from '@/components/home/useGroupMode'
 import { translatorFor } from '@/i18n/translator'
@@ -61,12 +61,21 @@ export function recentCoworkers(coworkers: HomeCoworker[]): HomeCoworker[] {
     return [...coworkers].sort(byRecency)
 }
 
-// How the Home lists the coworkers until the person picks a way in Preferences: by Box once they sit in
-// two Boxes or more, as on the web, else in one list.
-export function suggestedGroup(coworkers: readonly HomeCoworker[], boxes: readonly { id: string }[]): GroupMode {
-    const listed = new Set(boxes.map(box => box.id))
-    const filled = new Set(coworkers.map(coworker => coworker.spaceId).filter(id => listed.has(id)))
-    return filled.size > 1 ? 'box' : 'recent'
+// How the Home lists the coworkers until the person picks a way in Preferences: by Box once the caller
+// reaches two Boxes or more, an empty one included so a Box just made shows, else in one list.
+export function suggestedGroup(boxes: readonly { id: string }[]): GroupMode {
+    return boxes.length > 1 ? 'box' : 'recent'
+}
+
+export type HomeBoxSection = CoworkerSection<HomeCoworker, Box> & { held: number }
+
+// The Home's Boxes, listing the coworkers left once the pinned ones are drawn above, while `held` counts
+// every coworker of the Box. A Box listed without a row is one with no coworker at all: one whose
+// coworkers are all pinned is left out.
+export function homeBoxSections(coworkers: readonly HomeCoworker[], unpinned: readonly HomeCoworker[], boxes: readonly Box[], unnamedLabel: string): HomeBoxSection[] {
+    return sectionsByBox(unpinned, boxes, unnamedLabel, { keepEmpty: true })
+        .map(section => ({ ...section, held: coworkers.filter(coworker => coworker.spaceId === section.box.id).length }))
+        .filter(section => section.members.length > 0 || section.held === 0)
 }
 
 // The Foreman as a cell of the pinned grid: it can be pinned like a coworker, never listed among them.

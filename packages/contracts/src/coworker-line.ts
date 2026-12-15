@@ -45,13 +45,15 @@ export function byRecency(a: Dated, b: Dated): number {
     return (b.latest?.updatedAt ?? '').localeCompare(a.latest?.updatedAt ?? '')
 }
 
-export type CoworkerSection<T> = { key: string; label: string; members: T[] }
+export type CoworkerSection<T, B = { id: string; name: string | null }> = { key: string; label: string; box: B; members: T[] }
 
 // The coworkers by Box, in the order the Boxes were made, as on the web board, each Box's most recently
-// active first. A Box without a coworker left is left out; an unnamed one reads `unnamedLabel`.
-export function sectionsByBox<T extends Dated & { spaceId: string }>(coworkers: readonly T[], boxes: readonly { id: string; name: string | null }[], unnamedLabel: string): CoworkerSection<T>[] {
+// active first. A Box without a coworker left is left out unless `keepEmpty`, for a list where a Box just
+// made shows before its first coworker; an unnamed one reads `unnamedLabel`.
+export function sectionsByBox<T extends Dated & { spaceId: string }, B extends { id: string; name: string | null }>(coworkers: readonly T[], boxes: readonly B[], unnamedLabel: string, { keepEmpty = false }: { keepEmpty?: boolean } = {}): CoworkerSection<T, B>[] {
     const ordered = [...coworkers].sort(byRecency)
-    return boxes.map(box => ({ key: box.id, label: box.name?.trim() || unnamedLabel, members: ordered.filter(coworker => coworker.spaceId === box.id) })).filter(section => section.members.length > 0)
+    const sections = boxes.map(box => ({ key: box.id, label: box.name?.trim() || unnamedLabel, box, members: ordered.filter(coworker => coworker.spaceId === box.id) }))
+    return keepEmpty ? sections : sections.filter(section => section.members.length > 0)
 }
 
 // The coworkers pinned on this device, in the order they were arranged, and everyone else. A pin of a

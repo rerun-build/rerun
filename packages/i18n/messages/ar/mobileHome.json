@@ -5,6 +5,7 @@
     "empty": "لا يوجد زملاء بعد.",
     "loadingCoworkers": "جارٍ تحميل الزملاء",
     "newCoworker": "زميل جديد",
+    "add": "إضافة",
     "untitledBox": "Box بلا اسم",
     "teammate": "عضو في الفريق",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "يستيقظ"
         },
         "composer": "يمكنك إرسال رسالتك عند عودة الجهاز."
+    },
+    "boxes": {
+        "newBox": "Box جديد",
+        "newCoworkerIn": "زميل جديد في {box}",
+        "empty": "لا يوجد زملاء بعد",
+        "count": "{count, plural, zero {لا زملاء} one {زميل واحد} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}",
+        "openToAll": "مفتوح لمساحة العمل",
+        "restricted": "مقيّد",
+        "create": {
+            "title": "Box جديد",
+            "stage": "سمِّ الـ Box",
+            "nameLabel": "الاسم",
+            "placeholder": "التسويق",
+            "hint": "يجمع الـ Box الزملاء على اللوحة. وجميعهم يتشاركون الجهاز نفسه.",
+            "submit": "إنشاء Box",
+            "failed": "تعذّر إنشاء الـ Box"
+        }
     }
 }

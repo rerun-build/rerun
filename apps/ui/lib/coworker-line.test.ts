@@ -78,6 +78,11 @@ describe('sectionsByBox', () => {
             ['Sales', ['pulse', 'scout']],
         ])
     })
+
+    it('keeps an empty Box when asked, with the Box it lists', () => {
+        const empty = { id: 'empty', name: 'Empty' }
+        expect(sectionsByBox(coworkers, [empty], 'Untitled Box', { keepEmpty: true })).toEqual([{ key: 'empty', label: 'Empty', box: empty, members: [] }])
+    })
 })
 
 describe('withPinned', () => {

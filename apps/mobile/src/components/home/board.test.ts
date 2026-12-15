@@ -1,6 +1,6 @@
 import { byRecency, FOREMAN_AGENT_ID, sectionsByBox, withPinned, type AgentConversationsOverview, type BoardAgent } from '@rerun/contracts'
 
-import { foremanOnBoard, lineOf, minutesSince, moodStatus, moveIn, sectionOf, recentCoworkers, suggestedGroup, toHomeCoworkers } from '@/components/home/board'
+import { foremanOnBoard, homeBoxSections, lineOf, minutesSince, moodStatus, moveIn, sectionOf, recentCoworkers, suggestedGroup, toHomeCoworkers } from '@/components/home/board'
 
 const agent = (patch: Partial<BoardAgent>): BoardAgent => ({ id: 'a1', name: 'Scout', handle: 'scout', description: 'Finds leads', templateId: null, status: 'idle', workspaceId: 7, spaceId: 's1', disabledAt: null, disabledReason: null, ...patch })
 const latest = (patch: Partial<NonNullable<AgentConversationsOverview[number]['latest']>> = {}) => ({ id: 'c1', agentId: 'a1', engineSessionId: 'e1', title: 'Q4 prospects', status: 'idle' as const, source: 'dashboard' as const, updatedAt: '2026-10-21T10:00:00Z', originAgentName: null, ...patch })
@@ -75,6 +75,23 @@ describe('home sections', () => {
             ['Sales', ['pulse', 'scout']],
         ])
     })
+
+    it('keeps an empty Box when asked, so a Box just made shows before its first coworker', () => {
+        const sections = sectionsByBox(coworkers, [box('sales', 'Sales'), box('empty', 'Empty')], 'Untitled Box', { keepEmpty: true })
+        expect(sections.map(section => [section.box.id, section.members.length])).toEqual([
+            ['sales', 2],
+            ['empty', 0],
+        ])
+    })
+
+    it('counts the pinned coworkers of a Box, and leaves out a Box whose coworkers are all pinned', () => {
+        const unpinned = coworkers.filter(coworker => coworker.id !== 'pulse' && coworker.id !== 'ledger')
+        const sections = homeBoxSections(coworkers, unpinned, [box('sales', 'Sales'), box('support', 'Support'), box('empty', 'Empty')], 'Untitled Box')
+        expect(sections.map(section => [section.box.id, section.members.map(member => member.id), section.held])).toEqual([
+            ['sales', ['scout'], 2],
+            ['empty', [], 0],
+        ])
+    })
 })
 
 describe('withPinned', () => {
@@ -115,17 +132,12 @@ describe('foremanOnBoard', () => {
 
 
 describe('suggestedGroup', () => {
-    const boxes = [{ id: 's1' }, { id: 's2' }]
-    const inBox = (id: string, spaceId: string) => one({ id, spaceId })
-
-    it('lists by Box once the coworkers sit in two Boxes or more', () => {
-        expect(suggestedGroup([inBox('a1', 's1'), inBox('a2', 's2')], boxes)).toBe('box')
+    it('lists by Box once the caller reaches two Boxes or more, an empty one included', () => {
+        expect(suggestedGroup([{ id: 's1' }, { id: 's2' }])).toBe('box')
     })
 
-    it('keeps one list for a single Box, an empty second Box or a Box the caller does not see', () => {
-        expect(suggestedGroup([inBox('a1', 's1'), inBox('a2', 's1')], boxes)).toBe('recent')
-        expect(suggestedGroup([inBox('a1', 's1')], boxes)).toBe('recent')
-        expect(suggestedGroup([inBox('a1', 's1'), inBox('a2', 'hidden')], boxes)).toBe('recent')
-        expect(suggestedGroup([], boxes)).toBe('recent')
+    it('keeps one list for a single Box or none', () => {
+        expect(suggestedGroup([{ id: 's1' }])).toBe('recent')
+        expect(suggestedGroup([])).toBe('recent')
     })
 })

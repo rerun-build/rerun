@@ -5,6 +5,7 @@
     "empty": "还没有同事。",
     "loadingCoworkers": "正在加载同事",
     "newCoworker": "新同事",
+    "add": "添加",
     "untitledBox": "未命名 Box",
     "teammate": "团队成员",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "正在醒来"
         },
         "composer": "机器恢复后，你就可以发送消息了。"
+    },
+    "boxes": {
+        "newBox": "新建 Box",
+        "newCoworkerIn": "在 {box} 中新建同事",
+        "empty": "还没有同事",
+        "count": "{count, plural, other {# 位同事}}",
+        "openToAll": "对工作区开放",
+        "restricted": "受限",
+        "create": {
+            "title": "新建 Box",
+            "stage": "为你的 Box 命名",
+            "nameLabel": "名称",
+            "placeholder": "市场营销",
+            "hint": "Box 用于在看板上将同事分组。他们共用同一台机器。",
+            "submit": "创建 Box",
+            "failed": "无法创建 Box"
+        }
     }
 }

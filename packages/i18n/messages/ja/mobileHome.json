@@ -5,6 +5,7 @@
     "empty": "コワーカーはまだいません。",
     "loadingCoworkers": "コワーカーを読み込み中",
     "newCoworker": "新しいコワーカー",
+    "add": "追加",
     "untitledBox": "無題のBox",
     "teammate": "チームメイト",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "起動中"
         },
         "composer": "マシンが復帰したらメッセージを送れます。"
+    },
+    "boxes": {
+        "newBox": "新しいBox",
+        "newCoworkerIn": "{box}に新しいコワーカー",
+        "empty": "まだコワーカーがいません",
+        "count": "{count, plural, other {#人のコワーカー}}",
+        "openToAll": "ワークスペースに公開",
+        "restricted": "制限付き",
+        "create": {
+            "title": "新しいBox",
+            "stage": "Boxに名前を付ける",
+            "nameLabel": "名前",
+            "placeholder": "マーケティング",
+            "hint": "Boxはボード上でコワーカーをまとめます。全員が同じマシンを共有します。",
+            "submit": "Boxを作成",
+            "failed": "Boxを作成できませんでした"
+        }
     }
 }

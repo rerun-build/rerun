@@ -5,6 +5,7 @@
     "empty": "Колег ще немає.",
     "loadingCoworkers": "Завантаження колег",
     "newCoworker": "Новий колега",
+    "add": "Додати",
     "untitledBox": "Box без назви",
     "teammate": "Колега по команді",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "Прокидається"
         },
         "composer": "Надіслати повідомлення можна, коли машина повернеться."
+    },
+    "boxes": {
+        "newBox": "Нова Box",
+        "newCoworkerIn": "Новий колега в {box}",
+        "empty": "Ще немає колег",
+        "count": "{count, plural, one {# колега} few {# колеги} many {# колег} other {# колеги}}",
+        "openToAll": "Відкрита для робочого простору",
+        "restricted": "Обмежена",
+        "create": {
+            "title": "Нова Box",
+            "stage": "Назвіть свою Box",
+            "nameLabel": "Назва",
+            "placeholder": "Маркетинг",
+            "hint": "Box групує колег на дошці. Усі вони користуються однією машиною.",
+            "submit": "Створити Box",
+            "failed": "Не вдалося створити Box"
+        }
     }
 }

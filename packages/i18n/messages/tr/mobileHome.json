@@ -5,6 +5,7 @@
     "empty": "Henüz coworker yok.",
     "loadingCoworkers": "Coworker'lar yükleniyor",
     "newCoworker": "Yeni coworker",
+    "add": "Ekle",
     "untitledBox": "Adsız Box",
     "teammate": "Ekip arkadaşı",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "Uyanıyor"
         },
         "composer": "Makine geri döndüğünde mesajınızı gönderebilirsiniz."
+    },
+    "boxes": {
+        "newBox": "Yeni Box",
+        "newCoworkerIn": "{box} içinde yeni coworker",
+        "empty": "Henüz coworker yok",
+        "count": "{count, plural, one {# coworker} other {# coworker}}",
+        "openToAll": "Çalışma alanına açık",
+        "restricted": "Kısıtlı",
+        "create": {
+            "title": "Yeni Box",
+            "stage": "Box'ınıza bir ad verin",
+            "nameLabel": "Ad",
+            "placeholder": "Pazarlama",
+            "hint": "Bir Box, panodaki coworker'ları gruplar. Hepsi aynı makineyi paylaşır.",
+            "submit": "Box oluştur",
+            "failed": "Box oluşturulamadı"
+        }
     }
 }

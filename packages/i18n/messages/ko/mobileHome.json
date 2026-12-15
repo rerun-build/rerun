@@ -5,6 +5,7 @@
     "empty": "아직 동료가 없어요.",
     "loadingCoworkers": "동료 불러오는 중",
     "newCoworker": "새 동료",
+    "add": "추가",
     "untitledBox": "이름 없는 Box",
     "teammate": "팀원",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "깨어나는 중"
         },
         "composer": "머신이 돌아오면 메시지를 보낼 수 있어요."
+    },
+    "boxes": {
+        "newBox": "새 Box",
+        "newCoworkerIn": "{box}에 새 동료",
+        "empty": "아직 동료가 없습니다",
+        "count": "{count, plural, other {동료 #명}}",
+        "openToAll": "워크스페이스에 공개",
+        "restricted": "제한됨",
+        "create": {
+            "title": "새 Box",
+            "stage": "Box 이름 정하기",
+            "nameLabel": "이름",
+            "placeholder": "마케팅",
+            "hint": "Box는 보드에서 동료를 묶습니다. 모두 같은 머신을 공유합니다.",
+            "submit": "Box 만들기",
+            "failed": "Box를 만들 수 없습니다"
+        }
     }
 }

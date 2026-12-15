@@ -5,6 +5,7 @@
     "empty": "Încă nu există coworkeri.",
     "loadingCoworkers": "Se încarcă coworkerii",
     "newCoworker": "Coworker nou",
+    "add": "Adaugă",
     "untitledBox": "Box fără nume",
     "teammate": "Coleg",
     "pinned": {
@@ -228,5 +229,22 @@
             "restoring": "Se trezește"
         },
         "composer": "Puteți trimite mesajul după ce mașina revine."
+    },
+    "boxes": {
+        "newBox": "Box nou",
+        "newCoworkerIn": "Coworker nou în {box}",
+        "empty": "Niciun coworker deocamdată",
+        "count": "{count, plural, one {# coworker} few {# coworkeri} other {# de coworkeri}}",
+        "openToAll": "Deschis spațiului de lucru",
+        "restricted": "Restricționat",
+        "create": {
+            "title": "Box nou",
+            "stage": "Denumește Box-ul",
+            "nameLabel": "Nume",
+            "placeholder": "Marketing",
+            "hint": "Un Box grupează coworkeri pe board. Toți folosesc aceeași mașină.",
+            "submit": "Creează Box-ul",
+            "failed": "Box-ul nu a putut fi creat"
+        }
     }
 }
