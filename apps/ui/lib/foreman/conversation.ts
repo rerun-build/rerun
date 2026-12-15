@@ -5,12 +5,14 @@ import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
-import { FIRST_MESSAGE_MAX_CHARS, GENERAL_SESSION_TITLE, GeneralAlreadyOpenError, lastRunError, listSessionRuns, readUsageSeed, type GeneralSession, type SessionUsageSeed } from '@/app/api/_services/chat.service'
+import { actorFromContext } from '@/app/api/_auth/access'
+import { FIRST_MESSAGE_MAX_CHARS, GENERAL_SESSION_TITLE, GeneralAlreadyOpenError, findIdleSessions, lastRunError, listSessionRuns, readUsageSeed, type GeneralSession, type SessionUsageSeed } from '@/app/api/_services/chat.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import type { Database } from '@/app/api/database.types'
 import { generateSessionTitle } from '@/lib/ai/generate-title'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
+import { sweepZombieSessions } from '@/lib/board/live-sessions'
 import { openSkillProposal, pendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { cancelRun, getSessionMessagePage, getSessionMessages, listRuns, listSkillProposals } from '@/lib/engine/client'
 import { EMPTY_MESSAGE_PAGE } from '@/lib/engine/message-page'
@@ -264,6 +266,23 @@ export async function engineSessionOf(ctx: WorkspaceContext, sessionId: string):
 export async function findForemanGeneral(ctx: WorkspaceContext): Promise<GeneralSession | null> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['id', 'engine_session_id'] as const, { ...(await ownedBy(ctx)), kind: 'general' })
     return data ? { id: data.id, engineSessionId: data.engine_session_id } : null
+}
+
+// The caller's conversations left `working` with no run on the engine: the end of a run the hub never
+// heard of, or a thread it mirrored only once the run was over (RER-1169). The board sweeps the
+// coworkers of a Box the same way; nothing else ever puts these back. Never thrown.
+export async function sweepForemanThreads(ctx: WorkspaceContext): Promise<void> {
+    try {
+        const supabase = createServiceRoleClient()
+        const { data, error } = await selectMany(supabase, 'sessions', ['id', 'agent_id'] as const, { ...(await ownedBy(ctx)), status: 'working', archived_at: { isNull: true } })
+        if (error) throw error
+        const working = (data ?? []).map(row => ({ id: row.id, agentId: row.agent_id, originAgentId: null, status: 'working' as const }))
+        const actor = actorFromContext(ctx)
+        const swept = await sweepZombieSessions(supabase, working, sessionIds => findIdleSessions(sessionIds, actor))
+        for (const id of swept) await copyToShippedForemanRow(id)
+    } catch (err) {
+        reportBestEffortFailure(err, 'foreman threads not swept', { workspaceId: ctx.workspace.id })
+    }
 }
 
 // Throws GeneralAlreadyOpenError when a General is inserted for a member who already has one: two

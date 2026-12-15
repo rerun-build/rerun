@@ -338,6 +338,34 @@ describe('findIdleSessions', () => {
         await expect(findIdleSessions(['s'], workspaceActor(1))).resolves.toEqual(['s'])
         expect(mocks.listRuns).not.toHaveBeenCalled()
     })
+
+    // RER-1169: a thread the hub mirrored after its run ended, or whose end never reached the hub, stayed working for weeks.
+    describe('threads of the Chief of Staff', () => {
+        const foreman = { workspace_id: 1, space_id: null, engine_agent_id: 'foreman', kind: 'foreman' }
+
+        it("keeps the caller's own thread the engine no longer runs, asking the engine under the Chief of Staff's id", async () => {
+            mocks.selectManyWithJoins.mockResolvedValue({
+                data: [
+                    { id: 'stuck', engine_session_id: 'es-stuck', owner_user_id: 'u1', agent: foreman },
+                    { id: 'running', engine_session_id: 'es-running', owner_user_id: 'u1', agent: foreman },
+                ],
+                error: null,
+            })
+            mocks.listRuns.mockResolvedValue([run('r1', 'es-running', 'running', '2026-12-15')])
+
+            await expect(findIdleSessions(['stuck', 'running'], admin)).resolves.toEqual(['stuck'])
+            expect(mocks.listRuns).toHaveBeenCalledTimes(1)
+            expect(mocks.listRuns.mock.calls[0][1]).toBe('foreman')
+        })
+
+        it("leaves out another member's thread without asking the engine, whoever the caller is", async () => {
+            mocks.selectManyWithJoins.mockResolvedValue({ data: [{ id: 'theirs', engine_session_id: 'es-theirs', owner_user_id: 'u-other', agent: foreman }], error: null })
+
+            await expect(findIdleSessions(['theirs'], admin)).resolves.toEqual([])
+            await expect(findIdleSessions(['theirs'], workspaceActor(1))).resolves.toEqual([])
+            expect(mocks.listRuns).not.toHaveBeenCalled()
+        })
+    })
 })
 
 describe('clearSkillProposalAttention', () => {

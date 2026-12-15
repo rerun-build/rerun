@@ -380,16 +380,22 @@ export async function findSessionActiveRun(sessionId: string): Promise<string | 
 // Which of these sessions the engine confirms has no run in flight: one listing of the running runs
 // per agent rather than one per session. A session never mirrored to the engine, or on a workspace
 // that has no machine anymore, counts as idle; one whose agent could not be asked is left out, so it
-// stays as it was. Sessions of another workspace, or of a Box the caller cannot see, are ignored.
+// stays as it was. Sessions of another workspace, of a Box the caller cannot see, or a thread of the
+// Chief of Staff that is not the caller's own, are ignored.
 export async function findIdleSessions(sessionIds: string[], actor?: Actor): Promise<string[]> {
     const callerActor = actor ? Promise.resolve(actor) : requireLightSessionActor()
     const [resolvedActor, { data: rows }, engine] = await Promise.all([
         callerActor,
-        selectManyWithJoins(createServiceRoleClient(), 'sessions', ['id', 'engine_session_id'] as const, { agent: { table: 'agents', foreignKey: 'agents!sessions_agent_id_fkey', columns: ['workspace_id', 'space_id', 'engine_agent_id'] } } as const, { id: sessionIds }),
+        selectManyWithJoins(createServiceRoleClient(), 'sessions', ['id', 'engine_session_id', 'owner_user_id'] as const, { agent: { table: 'agents', foreignKey: 'agents!sessions_agent_id_fkey', columns: ['workspace_id', 'space_id', 'engine_agent_id', 'kind'] } } as const, { id: sessionIds }),
         callerActor.then(a => findWorkspaceEngine(a.workspaceId)),
     ])
     const visible = await visibleSpaceIds(resolvedActor)
-    const owned = (rows ?? []).filter(row => row.agent?.workspace_id === resolvedActor.workspaceId && row.agent.space_id !== null && (visible === 'all' || visible.has(row.agent.space_id)))
+    const callerId = resolvedActor.kind === 'user' ? resolvedActor.userId : null
+    const owned = (rows ?? []).filter(row => {
+        if (row.agent?.workspace_id !== resolvedActor.workspaceId) return false
+        if (row.agent.kind === 'foreman') return callerId !== null && row.owner_user_id === callerId
+        return row.agent.space_id !== null && (visible === 'all' || visible.has(row.agent.space_id))
+    })
     if (!engine) return owned.map(row => row.id)
 
     const idle: string[] = []
