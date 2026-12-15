@@ -14,8 +14,6 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 type ConnectionUpdate = Database['public']['Tables']['app_connections']['Update']
-type WebhookEventInsert = Database['public']['Tables']['app_webhook_events']['Insert']
-type WebhookEventUpdate = Database['public']['Tables']['app_webhook_events']['Update']
 
 // Linkup gives up on a delivery after 10 seconds, and every coworker is woken in parallel within it.
 // The voice notes of the message are transcribed first, in a share of that time: past it the coworker
@@ -33,30 +31,6 @@ export async function connectionForAccount(supabase: Client, accountId: string):
     const row = data?.[0]
     if (!row || !isAppSlug(row.app_slug)) return null
     return { ...row, app_slug: row.app_slug }
-}
-
-// Claimed before the handler runs and stamped after it succeeds, like stripe_events: a duplicate of
-// a processed delivery is dropped, a retry of one whose handler crashed runs again.
-export async function claimDelivery(supabase: Client, eventId: string, slug: AppSlug): Promise<boolean> {
-    const { error } = await supabase.from('app_webhook_events').insert<WebhookEventInsert>({ event_id: eventId, app_slug: slug })
-    if (!error) return true
-    const { data } = await selectMaybeSingle(supabase, 'app_webhook_events', ['processed_at'] as const, { event_id: eventId })
-    return !data?.processed_at
-}
-
-// Only a delivery never seen before: for a provider that redelivers while the first one may still be
-// running.
-export async function claimNewDelivery(supabase: Client, eventId: string, slug: AppSlug): Promise<boolean> {
-    const { error } = await supabase.from('app_webhook_events').insert<WebhookEventInsert>({ event_id: eventId, app_slug: slug })
-    return !error
-}
-
-export async function markDeliveryProcessed(supabase: Client, eventId: string): Promise<void> {
-    await supabase.from('app_webhook_events').update<WebhookEventUpdate>({ processed_at: new Date().toISOString() }).eq('event_id', eventId)
-}
-
-export async function releaseDelivery(supabase: Client, eventId: string): Promise<void> {
-    await supabase.from('app_webhook_events').delete().eq('event_id', eventId)
 }
 
 async function senderRoutingOf(supabase: Client, connectionId: string): Promise<SenderRouting> {

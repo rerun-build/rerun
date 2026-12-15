@@ -115,7 +115,7 @@ const NAMES_ALLOWED: Record<string, string> = {
     'ee/services/organization-team.service.ts': 'the console, read by the team alone',
     'ee/services/organization-sign-in.service.ts': 'the address a code is asked for, compared and never shown',
     'cloud/lib/newsletter/audience.ts': 'every account, as a recipient',
-    'app/api/_services/slack-inbound.service.ts': 'the members the helper lists, matched by address to who wrote on Slack, never shown',
+    'app/api/_services/member-emails.service.ts': 'the members the helper lists, matched by address to who wrote on Slack or by mail, never shown',
 }
 
 const READS_A_NAME = new Set(['getUserById', 'listUsers', 'resolveMemberIdentities', 'displayNameOf'])

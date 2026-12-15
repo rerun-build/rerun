@@ -3,12 +3,12 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { agentKindPolicy, FOREMAN_AGENT_ID, type MessageAuthor, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { memberActor } from '@/app/api/_auth/access'
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
 import { ApiError } from '@/lib/api-error'
 import { ensureSessionRow } from '@/app/api/_services/chat.service'
 import { NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
 import { replyAs } from '@/app/api/_services/reply.service'
 import { recordSessionParticipant } from '@/app/api/_services/notification-audience.service'
+import { memberIdsByEmail } from '@/app/api/_services/member-emails.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { claimQuota, connectionScope, markNeedsReconnect } from '@/lib/apps/connections'
@@ -73,27 +73,6 @@ async function slackUser(botToken: string, userId: string): Promise<SlackUser | 
 }
 
 // --- Who wrote ---
-
-const MEMBER_EMAILS_TTL_MS = 5 * 60_000
-const memberEmailsCache = new Map<number, { at: number; byEmail: Map<string, string> }>()
-
-// The workspace's members by email, read from the auth users: a workspace counts a few dozen at
-// most, and the answer is kept five minutes.
-async function memberIdsByEmail(supabase: Client, workspaceId: number): Promise<Map<string, string>> {
-    const cached = memberEmailsCache.get(workspaceId)
-    if (cached && Date.now() - cached.at < MEMBER_EMAILS_TTL_MS) return cached.byEmail
-    const { data: members } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
-    const byEmail = new Map<string, string>()
-    await Promise.all(
-        (members ?? []).map(async member => {
-            const { data } = await supabase.auth.admin.getUserById(member.user_id)
-            const email = data.user?.email?.toLowerCase()
-            if (email) byEmail.set(email, member.user_id)
-        }),
-    )
-    memberEmailsCache.set(workspaceId, { at: Date.now(), byEmail })
-    return byEmail
-}
 
 type Sender = SlackSender & { memberId: string | null; timezone: string | null }
 
