@@ -13,7 +13,7 @@ import { providerRuntime } from '../agents/provider-registry.js'
 import type { ClaudeCompaction } from '../agents/claude-context.js'
 import { offersQuickReplies, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
 import { forgetCodexThread, rememberCodexThread } from '../agents/codex-threads.js'
-import { toOverride, type RunModel } from '../agents/availability.js'
+import { toOverride, withCarriedEffort, type RunModel } from '../agents/availability.js'
 import { limitReached } from '../agents/backups.js'
 import { routeTurn } from '../agents/routing.js'
 import { claudeTokenOf } from '../connections/claude-token.js'
@@ -147,8 +147,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const tried = handover?.tried ?? new Set<string>()
 
     // An effort picked for the turn (a routine's, a trigger's, a chat pick) follows it to a backup,
-    // where `runEffort` brings it down to what that model takes.
-    const onBackup = (to: RunModel): ModelOverride => ({ ...toOverride(to), effort: override?.effort })
+    // where `runEffort` brings it down to what that model takes (see `withCarriedEffort`).
+    const onBackup = (to: RunModel): ModelOverride => withCarriedEffort(toOverride(to), override?.effort)
 
     const opening = handover?.to ?? baseAgent.resolved
     const state: AttemptState = {

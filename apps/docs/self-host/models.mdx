@@ -56,7 +56,7 @@ Under **API keys**, pick **Custom endpoint** to run coworkers on a model you hos
 | **Mistral** | `https://api.mistral.ai/v1` | your Mistral key |
 | **DeepSeek** | `https://api.deepseek.com/v1` | your DeepSeek key |
 
-A reasoning model's thinking, such as DeepSeek's or Mistral Large's (`mistral-large-latest`), shows in the chat as the coworker's reasoning, apart from its answer.
+A reasoning model's thinking, such as DeepSeek's or Mistral Large's (`mistral-large-latest`), shows in the chat as the coworker's reasoning, apart from its answer. How long it thinks is its [reasoning effort](/agents/configure#reasoning-effort): **Low**, **Medium** or **High** in the **…** menu of the model's row of the picker, or **Default** to send none.
 
 The engine is the one that calls the server, so the address has to work from the engine, not from your browser. With the Docker Compose setup, `localhost` inside the engine container is the container itself: Rerun tries `host.docker.internal` for you when `localhost` does not answer. It also tries `https` for an `http` address and adds `/v1` when you left it out, and the address that worked is the one saved. A new address typed in the connection later goes through the same check, and is only kept once the server answers there.
 

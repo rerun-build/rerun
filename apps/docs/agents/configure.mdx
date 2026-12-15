@@ -125,8 +125,11 @@ Each level goes to the provider under the same name, in the field its API or com
 | Grok plan | every model | Low, Medium, High | `reasoningEffort` of the Responses API |
 | Google key | Gemini | Low, Medium, High | `thinkingLevel` of the Gemini API |
 | OpenRouter | Claude (except Haiku 4.5), OpenAI and Google models | Low, Medium, High | `reasoning.effort` of the OpenRouter request |
+| Custom endpoint | every model | Low, Medium, High | `reasoning_effort` over the OpenAI chat format, `reasoning.effort` over the Responses API |
 
-The **Rerun** models, OpenCode and custom endpoints have no **Reasoning** levels: they run at the level their provider picks.
+The **Rerun** models and OpenCode have no **Reasoning** levels: they run at the level their provider picks.
+
+On a custom endpoint, **Default** sends no level and the model thinks as long as its server decides: MiniMax, for one, thinks at its deepest level unless asked otherwise, and **Low** makes it answer faster and spend fewer tokens. A server that does not know the field may refuse the request: pick **Default** again on that model.
 
 <Note>
   Connecting your own subscription or API key needs an active plan or a running trial. The picker offers **Start free trial** or **Subscribe** until then.

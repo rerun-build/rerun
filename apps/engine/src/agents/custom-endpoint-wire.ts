@@ -17,7 +17,18 @@ const unreplayableReasoningMiddleware: LanguageModelMiddleware = {
     }),
 }
 
-export const customResponsesMiddleware: LanguageModelMiddleware[] = [responsesStoreOffMiddleware, unreplayableReasoningMiddleware]
+// The SDK drops a picked effort on a model id it does not know to reason, over Responses only: the
+// level reaches `reasoning.effort` once it is told the model reasons.
+const responsesEffortMiddleware: LanguageModelMiddleware = {
+    specificationVersion: 'v3',
+    transformParams: async ({ params }) => {
+        const openai = params.providerOptions?.openai
+        if (!openai?.reasoningEffort) return params
+        return { ...params, providerOptions: { ...params.providerOptions, openai: { ...openai, forceReasoning: true } } }
+    },
+}
+
+export const customResponsesMiddleware: LanguageModelMiddleware[] = [responsesStoreOffMiddleware, unreplayableReasoningMiddleware, responsesEffortMiddleware]
 
 // Azure's GPT reasoning models refuse tools over chat with a 400 "… To use function tools, use
 // /v1/responses", OpenAI's Responses-only models with a 404, while other models of the same resource
