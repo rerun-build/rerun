@@ -31,7 +31,7 @@ export function InboxDetailCard({ entry, message, total, onClose, onBack, onSeeA
     const locale = useLocale()
     const status = (Object.hasOwn(ATTENTION_STATUS_META, entry.status) ? entry.status : 'waiting_human') as 'error' | 'awaiting_question' | 'awaiting_approval' | 'awaiting_ack' | 'done' | 'waiting_human'
     const subtitle = [entry.title || t(`status.${status}`), entry.updatedAt && shortRelativeTime(entry.updatedAt, locale)].filter(Boolean).join(' · ')
-    const plugins = useStreamdownPlugins(message)
+    const { plugins, key } = useStreamdownPlugins(message)
 
     return (
         <div className="flex flex-col gap-3 p-3">
@@ -51,7 +51,9 @@ export function InboxDetailCard({ entry, message, total, onClose, onBack, onSeeA
                 </Button>
             </div>
             <div className="max-h-40 overflow-y-auto text-sm break-words text-foreground/80 [&_li]:my-0.5 [&_ol]:my-1 [&_p]:my-1 [&_pre]:my-1 [&_ul]:my-1 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0">
-                <Streamdown plugins={plugins}>{message}</Streamdown>
+                <Streamdown key={key} plugins={plugins}>
+                    {message}
+                </Streamdown>
             </div>
             <div className="flex items-center justify-between gap-2">
                 <Button size="sm" variant="ghost" onClick={onSeeAll}>

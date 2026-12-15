@@ -19,7 +19,7 @@ interface NotificationToastProps {
 }
 
 export function NotificationToast({ title, message, agentId, Icon, iconColor, beamTone, onDismiss, onOpen }: NotificationToastProps) {
-    const plugins = useStreamdownPlugins(message)
+    const { plugins, key } = useStreamdownPlugins(message)
     const t = useTranslations('notifications.toast')
     const messageRef = useRef<HTMLDivElement>(null)
     const [isOverflowing, setIsOverflowing] = useState(false)
@@ -55,7 +55,9 @@ export function NotificationToast({ title, message, agentId, Icon, iconColor, be
                         ref={messageRef}
                         className="mt-0.5 max-h-32 overflow-hidden break-words text-sm text-foreground/80 max-sm:max-h-10 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0 [&_p]:my-0 [&_pre]:my-1"
                     >
-                        <Streamdown plugins={plugins}>{message}</Streamdown>
+                        <Streamdown key={key} plugins={plugins}>
+                            {message}
+                        </Streamdown>
                     </div>
                     {isOverflowing && (
                         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-popover to-transparent" />

@@ -1,6 +1,7 @@
 'use client'
 
 import { cjk } from '@streamdown/cjk'
+import { bestEffort } from '@rerun/contracts'
 import { useEffect, useMemo, useState } from 'react'
 import type { PluginConfig } from 'streamdown'
 
@@ -34,13 +35,25 @@ function load(plugin: HeavyPlugin): Promise<void> {
     return loading[plugin]
 }
 
+// Code blocks are the common case: the highlighter comes in once the browser is really idle, so a
+// fence met while an answer streams rarely draws the message a second time.
+let codeWarmed = false
+function warmCodeWhenIdle() {
+    if (codeWarmed || typeof window === 'undefined' || typeof window.requestIdleCallback !== 'function') return
+    codeWarmed = true
+    window.requestIdleCallback(() => bestEffort(load('code'), 'the code highlighter did not preload'))
+}
+
 // Streamdown's plugins for this text: the light ones at once, each heavy one as soon as it has loaded.
 // `extra` stays one object per caller, so the plugins object only changes when a plugin lands.
-export function useStreamdownPlugins(markdown: unknown, extra?: Pick<PluginConfig, 'renderers'>): PluginConfig {
+// Streamdown keeps each block it rendered and never renders it again for new plugins: `key` changes
+// with the plugins that landed, so the message is drawn anew with them.
+export function useStreamdownPlugins(markdown: unknown, extra?: Pick<PluginConfig, 'renderers'>): { plugins: PluginConfig; key: string } {
     const needs = typeof markdown === 'string' ? heavyPluginsFor(markdown) : []
     const missing = needs.filter(plugin => !loaded[plugin])
     const missingKey = missing.join(',')
     const [, landed] = useState(0)
+    useEffect(warmCodeWhenIdle, [])
     useEffect(() => {
         if (!missingKey) return
         let active = true
@@ -53,8 +66,9 @@ export function useStreamdownPlugins(markdown: unknown, extra?: Pick<PluginConfi
         }
     }, [missingKey])
     const readyKey = needs.filter(plugin => loaded[plugin]).join(',')
-    return useMemo(() => {
+    const plugins = useMemo(() => {
         const ready = Object.fromEntries(readyKey ? readyKey.split(',').map(plugin => [plugin, loaded[plugin as HeavyPlugin]]) : [])
         return { cjk, ...ready, ...extra } as PluginConfig
     }, [readyKey, extra])
+    return { plugins, key: readyKey }
 }
