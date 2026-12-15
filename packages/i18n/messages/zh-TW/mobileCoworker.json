@@ -41,7 +41,9 @@
         "openConversation": "開啟對話",
         "chatWith": "與 {name} 聊天",
         "addApp": "新增應用程式",
-        "appearance": "變更外觀"
+        "appearance": "變更外觀",
+        "copyEmail": "複製地址 {address}",
+        "emailCopied": "已複製地址"
     },
     "apps": {
         "title": "App",

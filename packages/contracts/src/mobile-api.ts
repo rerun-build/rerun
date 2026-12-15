@@ -4,7 +4,7 @@ import { featureRequestSendSchema } from './chat-hitl.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
-import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } from './board.js'
+import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
 import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
@@ -215,6 +215,8 @@ export const mobileApi = {
     // The look as it is saved, never adapted to an older build: what the appearance editor starts from.
     getAgentLook: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/look', response: savedCoworkerLookSchema }),
     deleteAgent: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}', response: 'none' }),
+    // The coworker's own email address, the Chief of Staff's under `foreman`: null when the install sends no mail.
+    getAgentEmail: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/email', response: coworkerEmailViewSchema }),
     listAgentFiles: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/files', response: coworkerFilesSchema }),
     // The first rows of a table the coworker keeps, or of the Box database with `scope: 'shared'`: 404 for a table it does not have.
     readAgentTable: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/tables/{table}', query: coworkerTableQuerySchema, response: coworkerTableSchema, errors: { 404: hubErrorSchema } }),

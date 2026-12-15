@@ -41,7 +41,9 @@
         "openConversation": "会話を開く",
         "chatWith": "{name}とチャット",
         "addApp": "アプリを追加",
-        "appearance": "外観を変更"
+        "appearance": "外観を変更",
+        "copyEmail": "アドレス{address}をコピー",
+        "emailCopied": "アドレスをコピーしました"
     },
     "apps": {
         "title": "アプリ",

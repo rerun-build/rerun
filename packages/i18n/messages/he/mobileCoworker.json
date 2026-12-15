@@ -41,7 +41,9 @@
         "openConversation": "לפתוח שיחה",
         "chatWith": "צ׳אט עם {name}",
         "addApp": "הוספת אפליקציה",
-        "appearance": "שינוי מראה"
+        "appearance": "שינוי מראה",
+        "copyEmail": "העתקת הכתובת {address}",
+        "emailCopied": "הכתובת הועתקה"
     },
     "apps": {
         "title": "אפליקציות",

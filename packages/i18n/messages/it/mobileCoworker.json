@@ -41,7 +41,9 @@
         "openConversation": "Apri conversazione",
         "chatWith": "Chatta con {name}",
         "addApp": "Aggiungi app",
-        "appearance": "Cambia aspetto"
+        "appearance": "Cambia aspetto",
+        "copyEmail": "Copia l'indirizzo {address}",
+        "emailCopied": "Indirizzo copiato"
     },
     "apps": {
         "title": "App",

@@ -41,7 +41,9 @@
         "openConversation": "Mở cuộc trò chuyện",
         "chatWith": "Trò chuyện với {name}",
         "addApp": "Thêm ứng dụng",
-        "appearance": "Đổi diện mạo"
+        "appearance": "Đổi diện mạo",
+        "copyEmail": "Sao chép địa chỉ {address}",
+        "emailCopied": "Đã sao chép địa chỉ"
     },
     "apps": {
         "title": "Ứng dụng",

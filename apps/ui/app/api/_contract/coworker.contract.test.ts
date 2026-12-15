@@ -1,7 +1,7 @@
 // Must stay the first import: it registers the mocks the modules imported below are bound to.
 import { CREATED, CURRENT_IOS, GENERAL, LEDGER, OLD_IOS, SCOUT, SPACE, STRANGER, THREAD, engine, notifications, resetCoworkerContract, restoreCoworkerContract, state, workspace, type Rows } from './coworker-contract.harness'
-import { agentViewSchema, mobileApi } from '@rerun/contracts'
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { agentViewSchema, mobileApi, type CoworkerEmailView } from '@rerun/contracts'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
@@ -117,6 +117,23 @@ describe('a coworker in the mobile app', () => {
             const { GET } = await import('@/app/api/v1/agents/[id]/look/route')
             expect(await expectContract(mobileApi.getAgentLook, await callRoute(GET, mobileApi.getAgentLook, { params: { id: SCOUT }, client: OLD_IOS }))).toEqual({ look })
             await expectContract(mobileApi.getAgentLook, await callRoute(GET, mobileApi.getAgentLook, { params: { id: STRANGER } }), 404)
+        })
+
+        it('reads its own email address, or none when the install sends no mail', async () => {
+            const { GET } = await import('@/app/api/v1/agents/[id]/email/route')
+            vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'rerun.email')
+            try {
+                // Never read before: the hub gives it one on this first read.
+                const given = (await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: SCOUT } }))) as CoworkerEmailView
+                expect(given.address).toMatch(/^scout\.[a-z2-9]{4}@rerun\.email$/)
+                Object.assign(state.rows.agents.find(row => (row as { id: string }).id === SCOUT)!, { email_local_part: 'scout.k7f2' })
+                expect(await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: SCOUT }, client: OLD_IOS }))).toEqual({ address: 'scout.k7f2@rerun.email' })
+                await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: STRANGER } }), 404)
+                vi.stubEnv('COWORKER_EMAIL_DOMAIN', '')
+                expect(await expectContract(mobileApi.getAgentEmail, await callRoute(GET, mobileApi.getAgentEmail, { params: { id: SCOUT } }))).toEqual({ address: null })
+            } finally {
+                vi.unstubAllEnvs()
+            }
         })
 
         it('refuses a body that changes nothing, a colour that is not a hex, or a material it does not know', async () => {

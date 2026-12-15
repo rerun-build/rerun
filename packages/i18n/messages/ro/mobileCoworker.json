@@ -41,7 +41,9 @@
         "openConversation": "Deschideți conversația",
         "chatWith": "Discută cu {name}",
         "addApp": "Adaugă o aplicație",
-        "appearance": "Schimbați aspectul"
+        "appearance": "Schimbați aspectul",
+        "copyEmail": "Copiază adresa {address}",
+        "emailCopied": "Adresă copiată"
     },
     "apps": {
         "title": "Aplicații",

@@ -13,6 +13,8 @@ jest.mock('react-native-svg', () => {
     return { __esModule: true, default: Shape, Svg: Shape, Path: Shape, G: Shape, Circle: Shape, Rect: Shape, Defs: Shape, LinearGradient: Shape, RadialGradient: Shape, Stop: Shape, Polygon: Shape, Ellipse: Shape, Line: Shape, ClipPath: Shape, Mask: Shape }
 })
 
+jest.mock('expo-clipboard', () => ({ setStringAsync: jest.fn(async () => true) }))
+
 // The ellipsis menu is native (SwiftUI, Jetpack Compose); the rows under test are not.
 jest.mock('@/components/ui/NativeMenu', () => ({ NativeMenu: () => null, MenuItem: () => null, CircleTrigger: () => null }))
 
@@ -97,5 +99,21 @@ describe('the actions under the name of the coworker', () => {
         expect(screen.getByRole('button', { name: 'Add app' }).props.accessibilityState).toMatchObject({ disabled: true })
         await fireEvent.press(screen.getByRole('button', { name: 'Chat with Scout' }))
         expect(calls.onChat).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('the coworker’s email address', () => {
+    it('shows under its name and copies with a tap', async () => {
+        const Clipboard = jest.requireMock('expo-clipboard') as { setStringAsync: jest.Mock }
+        await render(<CoworkerDetails coworker={{ id: 'agent-scout', name: 'Scout', status: 'idle', boxName: 'Sales', email: 'scout.k7f2@rerun.email' }} model={null} models={null} lastError={null} onOpenConversation={noop} files={null} apps={null} routines={null} notifications={null} computerUnavailable={null} canDelete lock={OPEN_LOCK} onBack={noop} onModel={noop} onLook={noop} onChat={noop} onAddApp={noop} onRename={noop} onDelete={noop} onFiles={noop} onApps={noop} onRoutines={noop} onComputer={noop} onNotifications={noop} />)
+        expect(screen.getByText('scout.k7f2@rerun.email')).toBeTruthy()
+        await fireEvent.press(screen.getByTestId('coworker-email'))
+        expect(Clipboard.setStringAsync).toHaveBeenCalledWith('scout.k7f2@rerun.email')
+        expect(screen.getByLabelText('Address copied')).toBeTruthy()
+    })
+
+    it('shows nothing while the address is not read, or when there is none', async () => {
+        await renderDetails(null)
+        expect(screen.queryByTestId('coworker-email')).toBeNull()
     })
 })

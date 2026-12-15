@@ -41,7 +41,9 @@
         "openConversation": "فتح المحادثة",
         "chatWith": "الدردشة مع {name}",
         "addApp": "إضافة تطبيق",
-        "appearance": "تغيير المظهر"
+        "appearance": "تغيير المظهر",
+        "copyEmail": "نسخ العنوان {address}",
+        "emailCopied": "تم نسخ العنوان"
     },
     "apps": {
         "title": "التطبيقات",

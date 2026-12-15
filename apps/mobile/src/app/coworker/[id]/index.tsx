@@ -6,7 +6,7 @@ import { useTranslations } from 'use-intl'
 
 import { fetchBoxes } from '@/api/board'
 import { fetchAgentView } from '@/api/chat'
-import { deleteCoworker, fetchCoworkerFiles, fetchInstalledServices, fetchRoutines, renameCoworker } from '@/api/coworker'
+import { deleteCoworker, fetchCoworkerEmail, fetchCoworkerFiles, fetchInstalledServices, fetchRoutines, renameCoworker } from '@/api/coworker'
 import { foremanManageLock, knownCoworkerAccess, manageLock } from '@/auth/access'
 import { useAuth, useIsWorkspaceAdmin } from '@/auth/AuthProvider'
 import { generalHref, LAST_CONVERSATION } from '@/components/chat/conversation-pages'
@@ -41,6 +41,7 @@ export default function CoworkerDetailsScreen() {
     const [routines, setRoutines] = useState<RoutineView[] | null>(kept.routines ?? null)
     const [unavailable, setUnavailable] = useState<Unavailable>({})
     const [name, setName] = useState(kept.view?.agent.name ?? nameParam ?? '')
+    const [email, setEmail] = useState<string | null>(null)
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
     const caller = accessToken && workspaceId ? { accessToken, workspaceId } : null
@@ -69,6 +70,7 @@ export default function CoworkerDetailsScreen() {
                     .catch(() => {})
                 detail('boxes', () => fetchBoxes(who)).then(setBoxes, () => {})
             }
+            fetchCoworkerEmail(who, agentId).then(setEmail, () => {})
             read('files', detail('files', () => fetchCoworkerFiles(who, agentId)), setFiles)
             read('apps', detail('apps', () => fetchInstalledServices(who, agentId)), setApps)
             read('routines', detail('routines', () => fetchRoutines(who, agentId)), setRoutines)
@@ -140,7 +142,7 @@ export default function CoworkerDetailsScreen() {
 
     return (
         <CoworkerDetails
-            coworker={{ id: agentId, kind: isForeman ? 'foreman' : 'coworker', name: shownName, status: switchedOff ? 'offline' : (agent?.status ?? 'idle'), boxName }}
+            coworker={{ id: agentId, kind: isForeman ? 'foreman' : 'coworker', name: shownName, status: switchedOff ? 'offline' : (agent?.status ?? 'idle'), boxName, email }}
             model={model}
             models={models}
             lastError={switchedOff ? null : (view?.lastError ?? null)}

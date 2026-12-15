@@ -41,7 +41,9 @@
         "openConversation": "Відкрити розмову",
         "chatWith": "Чат з {name}",
         "addApp": "Додати застосунок",
-        "appearance": "Змінити вигляд"
+        "appearance": "Змінити вигляд",
+        "copyEmail": "Скопіювати адресу {address}",
+        "emailCopied": "Адресу скопійовано"
     },
     "apps": {
         "title": "Застосунки",
