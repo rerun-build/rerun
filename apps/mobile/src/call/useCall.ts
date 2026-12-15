@@ -1,0 +1,97 @@
+import { callVoiceFor, FOREMAN_AGENT_ID, type CallVoice } from '@rerun/contracts'
+import { getLocales } from 'expo-localization'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useLocale, useTranslations } from 'use-intl'
+
+import { endCall, speechSource, startCall, type StartedCall } from '@/api/call'
+import type { Caller } from '@/api/client'
+import { useAuth } from '@/auth/AuthProvider'
+import { coworkerEndpoints, foremanEndpoints } from '@/chat/endpoints'
+import { useCoworkerChat } from '@/chat/useCoworkerChat'
+import { track } from '@/lib/analytics'
+
+import { readCallPrefs } from './call-prefs'
+import { CallSession } from './session'
+
+// The tag the recognizer hears the app's language in: the phone's own variant of it when it has one
+// ("fr-CA" for a phone in Quebec), else the language alone.
+function recognitionTag(locale: string): string {
+    const base = locale.split('-')[0]!.toLowerCase()
+    return getLocales().find(each => each.languageCode?.toLowerCase() === base)?.languageTag ?? locale
+}
+
+function newCallId(): string {
+    return `call-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`
+}
+
+// A call with a coworker or the Chief of Staff, in a conversation of its own that the pick-up opens.
+// Every message of the call names it, so the engine keeps the coworker's CLI open between turns.
+export function useCall(agentId: string, _name: string) {
+    const { me, session: signedIn } = useAuth()
+    const locale = useLocale()
+    const t = useTranslations('mobileChat.call')
+    const [callId] = useState(newCallId)
+    const foreman = agentId === FOREMAN_AGENT_ID
+    const caller: Caller | null = signedIn && me ? { accessToken: signedIn.access_token, workspaceId: me.workspace.id } : null
+    const [voice] = useState<CallVoice | null>(() => callVoiceFor(locale, readCallPrefs().voices[locale]))
+    // Undefined while the hub is asked, null when it could not be: the phone's own voice then.
+    const [started, setStarted] = useState<StartedCall | null | undefined>(undefined)
+    const [session] = useState(() => new CallSession({ lang: recognitionTag(locale), hanging: new Set(t('hangingWords').split(',').map(word => word.trim().toLowerCase()).filter(Boolean)), acks: [t('ack1'), t('ack2'), t('ack3'), t('ack4')] }))
+    const [endpoints] = useState(() => {
+        const base = foreman ? foremanEndpoints(() => true) : coworkerEndpoints(agentId)
+        // `queued`: a sentence sent right after an early answer was dropped waits for the conversation to be free.
+        return { ...base, sendBody: (sessionId: string | null, text: string) => ({ ...base.sendBody(sessionId, text), queued: true, call: { id: callId, thinking: 'off' as const, language: locale } }) }
+    })
+    const chat = useCoworkerChat({ endpoints, initialSessionId: null, keepStreamInBackground: true, onRefused: () => session.refused() })
+    const hubVoice = started?.speech && voice ? voice : null
+
+    useEffect(() => {
+        session.connect({
+            send: text => void chat.send(text),
+            stop: () => void chat.stop(),
+            speech: (text, previous) => (caller && started && hubVoice ? speechSource(caller, started, hubVoice, locale, text, previous) : null),
+        })
+    })
+
+    // Read once the call is over, to hang up on the hub with the account that called.
+    const endRef = useRef({ caller, hubVoice })
+    useEffect(() => {
+        endRef.current = { caller, hubVoice }
+    })
+
+    useEffect(() => {
+        let live = true
+        const who = endRef.current.caller
+        const asked = who
+            ? startCall(who, agentId, callId).catch(error => {
+                  console.warn('[call] not started on the hub, the phone speaks', error)
+                  return null
+              })
+            : Promise.resolve(null)
+        void asked.then(answer => {
+            if (!live) return
+            setStarted(answer)
+        })
+        return () => {
+            live = false
+            const summary = session.summary()
+            const pickedUp = session.getSnapshot().pickedUpAt !== null
+            session.dispose()
+            const { caller: last, hubVoice: spoke } = endRef.current
+            if (pickedUp) track('call_ended', { seconds: summary.seconds, turns: summary.turns, median_reply_ms: summary.medianReplyMs, voice: spoke ? 'hub' : 'phone', foreman })
+            if (last) endCall(last, agentId, callId).catch(error => console.warn('[call] hang-up not sent', error))
+        }
+    }, [session, agentId, callId, foreman])
+
+    // The call starts once the hub said how it speaks, so the first words already have their voice.
+    useEffect(() => {
+        if (started !== undefined) void session.start()
+    }, [session, started])
+
+    useEffect(() => {
+        session.onStream(chat.messages, chat.busy, chat.error)
+    }, [session, chat.messages, chat.busy, chat.error])
+
+    const state = useSyncExternalStore(session.subscribe, session.getSnapshot)
+    return { state, session }
+}

@@ -415,5 +415,29 @@
         "emptyPlace": "Chưa có luồng nào ở đây",
         "showOlder": "Hiện các luồng cũ hơn",
         "title": "Luồng"
+    },
+    "call": {
+        "call": "Gọi",
+        "noMachine": "Cuộc gọi cần máy của workspace",
+        "calling": "Đang gọi…",
+        "listening": "Đang nghe",
+        "thinking": "Đang suy nghĩ…",
+        "speaking": "Đang nói",
+        "muted": "Đã tắt tiếng",
+        "mute": "Tắt tiếng",
+        "unmute": "Bật tiếng",
+        "end": "Kết thúc cuộc gọi",
+        "showCaptions": "Hiện phụ đề",
+        "hideCaptions": "Ẩn phụ đề",
+        "interrupt": "Ngắt lời",
+        "microphoneBlocked": "Cho phép micrô và nhận dạng giọng nói trong Cài đặt",
+        "recognitionFailed": "Nhận dạng giọng nói đã dừng",
+        "stillAnswering": "Vẫn đang trả lời. Hãy nói lại.",
+        "sendFailed": "Không gửi được. Hãy nói lại.",
+        "ack1": "Ừm.",
+        "ack2": "Được, để mình xem.",
+        "ack3": "Ừm, đợi chút.",
+        "ack4": "Ok, để mình kiểm tra.",
+        "hangingWords": "và, nhưng, nên, hoặc, vì, mà, là, của, với, thì, ờ, ừm, à"
     }
 }

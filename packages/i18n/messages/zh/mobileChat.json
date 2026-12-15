@@ -415,5 +415,29 @@
         "emptyPlace": "这里还没有话题",
         "showOlder": "显示更早的话题",
         "title": "话题"
+    },
+    "call": {
+        "call": "通话",
+        "noMachine": "通话需要工作区的机器",
+        "calling": "正在呼叫…",
+        "listening": "正在聆听",
+        "thinking": "正在思考…",
+        "speaking": "正在说话",
+        "muted": "已静音",
+        "mute": "静音",
+        "unmute": "取消静音",
+        "end": "结束通话",
+        "showCaptions": "显示字幕",
+        "hideCaptions": "隐藏字幕",
+        "interrupt": "打断",
+        "microphoneBlocked": "请在“设置”中允许使用麦克风和语音识别",
+        "recognitionFailed": "语音识别已停止",
+        "stillAnswering": "还在回答，请再说一遍。",
+        "sendFailed": "发送失败，请再说一遍。",
+        "ack1": "嗯嗯。",
+        "ack2": "好的，我看看。",
+        "ack3": "嗯，稍等一下。",
+        "ack4": "好，我查一下。",
+        "hangingWords": "和, 但是, 所以, 或者, 因为, 那, 这, 一个, 的, 跟, 呃, 嗯, 就是, 然后"
     }
 }

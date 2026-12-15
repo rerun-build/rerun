@@ -415,5 +415,29 @@
         "emptyPlace": "Hier staan nog geen threads",
         "showOlder": "Oudere threads tonen",
         "title": "Threads"
+    },
+    "call": {
+        "call": "Bellen",
+        "noMachine": "Voor bellen is de machine van de workspace nodig",
+        "calling": "Bellen…",
+        "listening": "Luistert",
+        "thinking": "Denkt na…",
+        "speaking": "Praat",
+        "muted": "Gedempt",
+        "mute": "Dempen",
+        "unmute": "Dempen opheffen",
+        "end": "Gesprek beëindigen",
+        "showCaptions": "Ondertitels tonen",
+        "hideCaptions": "Ondertitels verbergen",
+        "interrupt": "Onderbreken",
+        "microphoneBlocked": "Sta de microfoon en spraakherkenning toe in Instellingen",
+        "recognitionFailed": "Spraakherkenning is gestopt",
+        "stillAnswering": "Nog bezig met antwoorden. Zeg het nog eens.",
+        "sendFailed": "Verzenden mislukt. Zeg het nog eens.",
+        "ack1": "Mm-hm.",
+        "ack2": "Tuurlijk, ik kijk even.",
+        "ack3": "Hmm, momentje.",
+        "ack4": "Oké, ik check het.",
+        "hangingWords": "en, maar, dus, of, omdat, dat, de, het, een, te, van, met, eh, uh, ehm"
     }
 }

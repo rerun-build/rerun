@@ -370,6 +370,10 @@ export interface AnalyticsEventMap {
     // how many items or fields went, once per call for as long as the app runs. A hub change a shipped
     // build does not know shows here first.
     api_answer_salvaged: { call: string; dropped: number }
+    // A voice call from the mobile app, once it hangs up: how long it lasted, how many turns the caller
+    // spoke, and the median wait from the end of their sentence to the first sound of the answer, the
+    // latency people feel (null when no answer was heard). `voice`: ElevenLabs or the phone's own.
+    call_ended: { seconds: number; turns: number; median_reply_ms: number | null; voice: 'hub' | 'phone'; foreman: boolean }
 }
 
 export type EventName = keyof AnalyticsEventMap

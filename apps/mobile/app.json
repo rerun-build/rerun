@@ -73,7 +73,14 @@
       [
         "expo-audio",
         {
-          "microphonePermission": "Rerun uses the microphone to record voice messages."
+          "microphonePermission": "Rerun uses the microphone for voice messages and calls."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Rerun uses the microphone for voice messages and calls.",
+          "speechRecognitionPermission": "Rerun turns what you say into text when you call a coworker."
         }
       ],
       "./plugins/with-notification-service",

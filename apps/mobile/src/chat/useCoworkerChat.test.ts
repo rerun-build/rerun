@@ -190,6 +190,18 @@ describe('useCoworkerChat in the background', () => {
         expect(result.current.busy).toBe(false)
     })
 
+    it('keeps the stream of a call on the way out: the call keeps the app running', async () => {
+        const endpoints = fakeEndpoints(null)
+        const { result } = await renderHook(() => useCoworkerChat({ endpoints, initialSessionId: 's1', keepStreamInBackground: true }))
+        await act(async () => {})
+        jest.clearAllMocks()
+
+        await act(async () => appStateListener('background'))
+
+        expect(mockChat.stop).not.toHaveBeenCalled()
+        expect(result.current.busy).toBe(true)
+    })
+
     it('keeps the stream of a conversation not born yet: its id only comes with the response', async () => {
         mockChat.initialStatus = 'submitted'
         const { result } = await openConversation(fakeEndpoints(null), null)

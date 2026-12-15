@@ -415,5 +415,29 @@
         "emptyPlace": "這裡還沒有討論串",
         "showOlder": "顯示較早的討論串",
         "title": "討論串"
+    },
+    "call": {
+        "call": "通話",
+        "noMachine": "通話需要工作區的機器",
+        "calling": "撥打中…",
+        "listening": "聆聽中",
+        "thinking": "思考中…",
+        "speaking": "說話中",
+        "muted": "已靜音",
+        "mute": "靜音",
+        "unmute": "取消靜音",
+        "end": "結束通話",
+        "showCaptions": "顯示字幕",
+        "hideCaptions": "隱藏字幕",
+        "interrupt": "打斷",
+        "microphoneBlocked": "請在「設定」中允許使用麥克風和語音辨識",
+        "recognitionFailed": "語音辨識已停止",
+        "stillAnswering": "還在回答，請再說一次。",
+        "sendFailed": "傳送失敗，請再說一次。",
+        "ack1": "嗯嗯。",
+        "ack2": "好的，我看看。",
+        "ack3": "嗯，等我一下。",
+        "ack4": "好，我查一下。",
+        "hangingWords": "和, 但是, 所以, 或者, 因為, 那, 這, 一個, 的, 跟, 呃, 嗯, 就是, 然後"
     }
 }

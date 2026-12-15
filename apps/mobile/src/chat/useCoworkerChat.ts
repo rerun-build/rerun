@@ -31,7 +31,9 @@ const OLDER_RETRY_MS = 5_000
 // or the list names another version than the one read.
 // A conversation read a page at a time (`endpoints.page`) holds its last turns and reads the older ones
 // with `loadOlder`; `seekId`, a message a link opened it on, is read back to.
-export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = null, onScreen = true, seekId, onSessionCreated, onRefused, onRunStarted }: { endpoints: ChatEndpoints; initialSessionId: string | null; knownUpdatedAt?: string | null; onScreen?: boolean; seekId?: string; onSessionCreated?: (sessionId: string) => void; onRefused?: (text: string, behindRunId: string | null) => void; onRunStarted?: (runId: string) => void }) {
+// `keepStreamInBackground`: a call goes on with the screen locked and keeps the app running itself, so
+// its stream is never let go on the way out.
+export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = null, onScreen = true, seekId, keepStreamInBackground = false, onSessionCreated, onRefused, onRunStarted }: { endpoints: ChatEndpoints; initialSessionId: string | null; knownUpdatedAt?: string | null; onScreen?: boolean; seekId?: string; keepStreamInBackground?: boolean; onSessionCreated?: (sessionId: string) => void; onRefused?: (text: string, behindRunId: string | null) => void; onRunStarted?: (runId: string) => void }) {
     const { session, me } = useAuth()
     const callerRef = useRef<Caller | null>(null)
     const sessionRef = useRef(initialSessionId)
@@ -266,6 +268,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
             )
         }
         const subscription = AppState.addEventListener('change', state => {
+            if (state === 'background' && keepStreamInBackground) return
             if (state === 'background' && busyRef.current && !awayRef.current && !graceRef.current && sessionRef.current) {
                 if (BackgroundGrace) holdStream()
                 else letGo()
@@ -295,7 +298,7 @@ export function useCoworkerChat({ endpoints, initialSessionId, knownUpdatedAt = 
             else staleRef.current = true
         })
         return () => subscription.remove()
-    }, [refresh, rejoin, letGo, endGrace, clearError, comeBack])
+    }, [refresh, rejoin, letGo, endGrace, clearError, comeBack, keepStreamInBackground])
 
     useEffect(() => {
         const arrived = onScreen && !onScreenRef.current

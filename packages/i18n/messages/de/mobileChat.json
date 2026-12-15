@@ -415,5 +415,29 @@
         "emptyPlace": "Noch keine Threads hier",
         "showOlder": "Ältere Threads anzeigen",
         "title": "Threads"
+    },
+    "call": {
+        "call": "Anrufen",
+        "noMachine": "Anrufe brauchen die Maschine des Workspace",
+        "calling": "Anruf läuft…",
+        "listening": "Hört zu",
+        "thinking": "Denkt nach…",
+        "speaking": "Spricht",
+        "muted": "Stumm",
+        "mute": "Stummschalten",
+        "unmute": "Stummschaltung aufheben",
+        "end": "Anruf beenden",
+        "showCaptions": "Untertitel anzeigen",
+        "hideCaptions": "Untertitel ausblenden",
+        "interrupt": "Unterbrechen",
+        "microphoneBlocked": "Erlaube Mikrofon und Spracherkennung in den Einstellungen",
+        "recognitionFailed": "Die Spracherkennung wurde beendet",
+        "stillAnswering": "Antwortet noch. Sag es nochmal.",
+        "sendFailed": "Senden fehlgeschlagen. Sag es nochmal.",
+        "ack1": "Mhm.",
+        "ack2": "Klar, ich schau mal.",
+        "ack3": "Hm, einen Moment.",
+        "ack4": "Okay, ich prüfe das.",
+        "hangingWords": "und, aber, also, oder, weil, dass, der, die, das, ein, zu, mit, äh, ähm"
     }
 }

@@ -415,5 +415,29 @@
         "emptyPlace": "Ancora nessun thread qui",
         "showOlder": "Mostra thread meno recenti",
         "title": "Thread"
+    },
+    "call": {
+        "call": "Chiama",
+        "noMachine": "Le chiamate richiedono la macchina del workspace",
+        "calling": "Chiamata in corso…",
+        "listening": "Ascolta",
+        "thinking": "Sta pensando…",
+        "speaking": "Parla",
+        "muted": "Muto",
+        "mute": "Silenzia",
+        "unmute": "Riattiva audio",
+        "end": "Termina chiamata",
+        "showCaptions": "Mostra sottotitoli",
+        "hideCaptions": "Nascondi sottotitoli",
+        "interrupt": "Interrompi",
+        "microphoneBlocked": "Consenti microfono e riconoscimento vocale in Impostazioni",
+        "recognitionFailed": "Il riconoscimento vocale si è interrotto",
+        "stillAnswering": "Sta ancora rispondendo. Ripeti.",
+        "sendFailed": "Invio non riuscito. Ripeti.",
+        "ack1": "Mm-hmm.",
+        "ack2": "Certo, controllo.",
+        "ack3": "Mmm, un secondo.",
+        "ack4": "Ok, verifico.",
+        "hangingWords": "e, ma, quindi, o, perché, che, il, la, un, di, con, ehm, eh, cioè"
     }
 }

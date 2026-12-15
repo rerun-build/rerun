@@ -415,5 +415,29 @@
         "emptyPlace": "여기에는 아직 스레드가 없어요",
         "showOlder": "이전 스레드 보기",
         "title": "스레드"
+    },
+    "call": {
+        "call": "통화",
+        "noMachine": "통화하려면 워크스페이스의 머신이 필요해요",
+        "calling": "전화 거는 중…",
+        "listening": "듣는 중",
+        "thinking": "생각하는 중…",
+        "speaking": "말하는 중",
+        "muted": "음소거됨",
+        "mute": "음소거",
+        "unmute": "음소거 해제",
+        "end": "통화 종료",
+        "showCaptions": "자막 표시",
+        "hideCaptions": "자막 숨기기",
+        "interrupt": "끼어들기",
+        "microphoneBlocked": "설정에서 마이크와 음성 인식을 허용해 주세요",
+        "recognitionFailed": "음성 인식이 중단됐어요",
+        "stillAnswering": "아직 답하는 중이에요. 다시 말해 주세요.",
+        "sendFailed": "보내지 못했어요. 다시 말해 주세요.",
+        "ack1": "음음.",
+        "ack2": "네, 한번 볼게요.",
+        "ack3": "음, 잠시만요.",
+        "ack4": "네, 확인해 볼게요.",
+        "hangingWords": "그리고, 근데, 그래서, 또는, 왜냐하면, 그, 이, 저, 음, 어, 그러니까, 그런데"
     }
 }

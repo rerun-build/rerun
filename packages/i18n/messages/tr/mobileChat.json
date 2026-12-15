@@ -415,5 +415,29 @@
         "emptyPlace": "Burada henüz konu yok",
         "showOlder": "Eski konuları göster",
         "title": "Konular"
+    },
+    "call": {
+        "call": "Ara",
+        "noMachine": "Aramalar için çalışma alanının makinesi gerekir",
+        "calling": "Aranıyor…",
+        "listening": "Dinliyor",
+        "thinking": "Düşünüyor…",
+        "speaking": "Konuşuyor",
+        "muted": "Sessize alındı",
+        "mute": "Sessize al",
+        "unmute": "Sesi aç",
+        "end": "Aramayı bitir",
+        "showCaptions": "Altyazıları göster",
+        "hideCaptions": "Altyazıları gizle",
+        "interrupt": "Sözünü kes",
+        "microphoneBlocked": "Ayarlar'dan mikrofona ve konuşma tanımaya izin verin",
+        "recognitionFailed": "Konuşma tanıma durdu",
+        "stillAnswering": "Hâlâ yanıtlıyor. Tekrar söyleyin.",
+        "sendFailed": "Gönderilemedi. Tekrar söyleyin.",
+        "ack1": "Hı hı.",
+        "ack2": "Tabii, bakayım.",
+        "ack3": "Hmm, bir saniye.",
+        "ack4": "Tamam, kontrol edeyim.",
+        "hangingWords": "ve, ama, yani, veya, çünkü, ki, bir, şu, bu, ile, işte, şey, ee, hani"
     }
 }

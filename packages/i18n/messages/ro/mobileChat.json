@@ -415,5 +415,29 @@
         "emptyPlace": "Niciun fir aici deocamdată",
         "showOlder": "Afișați firele mai vechi",
         "title": "Fire"
+    },
+    "call": {
+        "call": "Apel",
+        "noMachine": "Apelurile necesită mașina spațiului de lucru",
+        "calling": "Se apelează…",
+        "listening": "Ascultă",
+        "thinking": "Se gândește…",
+        "speaking": "Vorbește",
+        "muted": "Microfon dezactivat",
+        "mute": "Dezactivați microfonul",
+        "unmute": "Activați microfonul",
+        "end": "Încheiați apelul",
+        "showCaptions": "Afișați subtitrările",
+        "hideCaptions": "Ascundeți subtitrările",
+        "interrupt": "Întrerupeți",
+        "microphoneBlocked": "Permiteți microfonul și recunoașterea vocală în Setări",
+        "recognitionFailed": "Recunoașterea vocală s-a oprit",
+        "stillAnswering": "Încă răspunde. Repetați.",
+        "sendFailed": "Nu s-a putut trimite. Repetați.",
+        "ack1": "Mm-hmm.",
+        "ack2": "Sigur, mă uit.",
+        "ack3": "Hmm, o secundă.",
+        "ack4": "Bine, verific.",
+        "hangingWords": "și, dar, deci, sau, pentru că, că, un, o, de, cu, ăă, mm, adică"
     }
 }

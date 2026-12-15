@@ -415,5 +415,29 @@
         "emptyPlace": "ここにはまだスレッドがありません",
         "showOlder": "以前のスレッドを表示",
         "title": "スレッド"
+    },
+    "call": {
+        "call": "通話",
+        "noMachine": "通話にはワークスペースのマシンが必要です",
+        "calling": "発信中…",
+        "listening": "聞いています",
+        "thinking": "考え中…",
+        "speaking": "話しています",
+        "muted": "ミュート中",
+        "mute": "ミュート",
+        "unmute": "ミュート解除",
+        "end": "通話を終了",
+        "showCaptions": "字幕を表示",
+        "hideCaptions": "字幕を非表示",
+        "interrupt": "割り込む",
+        "microphoneBlocked": "設定でマイクと音声認識を許可してください",
+        "recognitionFailed": "音声認識が停止しました",
+        "stillAnswering": "まだ回答中です。もう一度話してください。",
+        "sendFailed": "送信できませんでした。もう一度話してください。",
+        "ack1": "うんうん。",
+        "ack2": "はい、確認しますね。",
+        "ack3": "えっと、少々お待ちください。",
+        "ack4": "わかりました、確認します。",
+        "hangingWords": "そして, でも, だから, または, なぜなら, が, を, に, は, の, と, で, えー, あの, えっと"
     }
 }
