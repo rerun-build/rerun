@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Aparência do mapa",
+        "size": "Tamanho dos nós",
+        "opacity": "Opacidade dos links",
+        "labels": "Densidade de rótulos",
+        "title": "Mapa de conversas",
+        "open": "Abrir conversa",
+        "link": "Vincular conversas neste dispositivo",
+        "pick": "Selecione uma conversa para adicionar ou remover um vínculo neste dispositivo.",
+        "recent": "Últimas {count}",
+        "saveFailed": "Não foi possível salvar o vínculo neste dispositivo."
+    },
     "planner": {
         "assignee": "Responsável",
         "unassigned": "Sem responsável",

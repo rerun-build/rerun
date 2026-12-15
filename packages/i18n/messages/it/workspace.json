@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Aspetto della mappa",
+        "size": "Dimensione dei nodi",
+        "opacity": "Opacità dei collegamenti",
+        "labels": "Densità delle etichette",
+        "title": "Mappa delle conversazioni",
+        "open": "Apri chat",
+        "link": "Collega conversazioni su questo dispositivo",
+        "pick": "Scegli una conversazione per aggiungere o rimuovere un collegamento su questo dispositivo.",
+        "recent": "Ultime {count}",
+        "saveFailed": "Impossibile salvare il collegamento su questo dispositivo."
+    },
     "planner": {
         "assignee": "Assegnatario",
         "unassigned": "Non assegnato",

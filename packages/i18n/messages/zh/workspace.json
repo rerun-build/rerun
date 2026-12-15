@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "地图外观",
+        "size": "节点大小",
+        "opacity": "连线不透明度",
+        "labels": "标签密度",
+        "title": "对话地图",
+        "open": "打开对话",
+        "link": "在此设备上关联对话",
+        "pick": "选择对话以在此设备上添加或移除关联。",
+        "recent": "最近 {count} 条",
+        "saveFailed": "无法在此设备上保存关联。"
+    },
     "planner": {
         "assignee": "负责人",
         "unassigned": "未分配",

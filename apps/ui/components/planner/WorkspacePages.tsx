@@ -19,7 +19,7 @@ import type { Notebook } from './useWorkspacePage'
 
 type Props = {
     workspaceId: number
-    page: WorkspacePageKey
+    page: Exclude<WorkspacePageKey, 'map'>
     onPage: (page: WorkspacePageKey | null) => void
     inline: boolean
     notebook: Notebook

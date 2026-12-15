@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Aspectul hărții",
+        "size": "Dimensiunea nodurilor",
+        "opacity": "Opacitatea legăturilor",
+        "labels": "Densitatea etichetelor",
+        "title": "Harta conversațiilor",
+        "open": "Deschide conversația",
+        "link": "Leagă conversații pe acest dispozitiv",
+        "pick": "Alege o conversație pentru a adăuga sau a elimina o legătură pe acest dispozitiv.",
+        "recent": "Ultimele {count}",
+        "saveFailed": "Nu s-a putut salva legătura pe acest dispozitiv."
+    },
     "planner": {
         "assignee": "Responsabil",
         "unassigned": "Neatribuit",

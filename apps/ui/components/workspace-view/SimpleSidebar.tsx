@@ -34,7 +34,7 @@ import type { IsoAgent } from '@/lib/board/types'
 import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { unseenCountsByAgent } from '@/lib/notifications/unseen-runs'
 import { loadCollapsedBoxes, saveCollapsedBoxes, sidebarSections } from '@/lib/workspace-view'
-import { BoxIcon, CirclePlusIcon, FileTextIcon, GridIcon, ListTodoIcon, PlusIcon, SearchIcon, SettingsIcon, UsersIcon } from '@/lib/icons'
+import { BoxIcon, CirclePlusIcon, FileTextIcon, GridIcon, ListTodoIcon, PlusIcon, SearchIcon, SettingsIcon, Share2Icon, UsersIcon } from '@/lib/icons'
 import { useAccountStore } from '@/stores/account.store'
 import { useBoardStore } from '@/stores/board.store'
 import { useBuilderDialogsStore } from '@/stores/builder-dialogs.store'
@@ -61,6 +61,7 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
     const t = useTranslations('workspaceView.list')
     const tBuilder = useTranslations('builder.toolbar')
     const tPlanner = useTranslations('workspace.planner')
+    const tMap = useTranslations('workspace.map')
     const agents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
     const selectedAgentId = useBoardStore(s => s.selectedAgentId)
@@ -111,16 +112,22 @@ export const SimpleSidebar = memo(function SimpleSidebar({ onOpenCoworker, actio
                     <span className="truncate">{t('search')}</span>
                 </button>
                 <WorkspaceInbox trigger="row" />
-                {workspaceId && (['planner', 'notes'] as const).map(destination => {
-                    const Icon = destination === 'planner' ? ListTodoIcon : FileTextIcon
-                    const current = page === destination
-                    return (
-                        <button key={destination} type="button" aria-current={current ? 'page' : undefined} onClick={() => setPage(destination)} className={cn(SIDEBAR_ROW, current && 'bg-accent text-foreground')}>
-                            <Icon className="size-4 shrink-0" />
-                            <span className="truncate">{tPlanner(destination === 'planner' ? 'title' : 'notes')}</span>
-                        </button>
-                    )
-                })}
+                {workspaceId &&
+                    (
+                        [
+                            ['planner', ListTodoIcon, tPlanner('title')],
+                            ['notes', FileTextIcon, tPlanner('notes')],
+                            ['map', Share2Icon, tMap('title')],
+                        ] as const
+                    ).map(([destination, Icon, label]) => {
+                        const current = page === destination
+                        return (
+                            <button key={destination} type="button" aria-current={current ? 'page' : undefined} onClick={() => setPage(destination)} className={cn(SIDEBAR_ROW, current && 'bg-accent text-foreground')}>
+                                <Icon className="size-4 shrink-0" />
+                                <span className="truncate">{label}</span>
+                            </button>
+                        )
+                    })}
                 {createCoworkers && (
                     <TooltipDisabledReason reason={needsMachineReason ?? undefined} className="flex w-full rounded-md">
                         <button type="button" disabled={!!needsMachineReason} onClick={() => openLibrary()} className={SIDEBAR_ROW}>

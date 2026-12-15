@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Affichage de la carte",
+        "size": "Taille des points",
+        "opacity": "Opacité des liens",
+        "labels": "Densité des libellés",
+        "title": "Carte des conversations",
+        "open": "Ouvrir la discussion",
+        "link": "Relier des conversations sur cet appareil",
+        "pick": "Choisissez une conversation pour ajouter ou retirer un lien sur cet appareil.",
+        "recent": "Les {count} dernières",
+        "saveFailed": "Impossible d’enregistrer le lien sur cet appareil."
+    },
     "planner": {
         "assignee": "Responsable",
         "unassigned": "Non attribuée",

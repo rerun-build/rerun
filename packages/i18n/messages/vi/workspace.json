@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Hiển thị bản đồ",
+        "size": "Kích thước nút",
+        "opacity": "Độ đậm đường nối",
+        "labels": "Mật độ nhãn",
+        "title": "Bản đồ hội thoại",
+        "open": "Mở trò chuyện",
+        "link": "Liên kết hội thoại trên thiết bị này",
+        "pick": "Chọn hội thoại để thêm hoặc xóa liên kết trên thiết bị này.",
+        "recent": "{count} cuộc gần đây",
+        "saveFailed": "Không thể lưu liên kết trên thiết bị này."
+    },
     "planner": {
         "assignee": "Người phụ trách",
         "unassigned": "Chưa giao",

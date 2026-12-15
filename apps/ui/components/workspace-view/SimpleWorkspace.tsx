@@ -1,6 +1,7 @@
 'use client'
 
 import { byRecency } from '@rerun/contracts'
+import dynamic from 'next/dynamic'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 import { useCoworkerMenu } from '@/components/agent/CoworkerMenuItems'
@@ -21,6 +22,11 @@ import { useSimpleDetailsStore } from '@/stores/simple-details.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { useSession } from '@/supabase/session/SessionProvider'
+import { SkeletonRows } from '@/components/ui/skeleton'
+
+const ConversationMap = dynamic(() => import('@/components/conversation-map/ConversationMap'), {
+    loading: () => <SkeletonRows className="flex-1 p-4" />,
+})
 
 const lastOpenedKey = (workspaceId: number) => `rerun:simple-view-coworker:${workspaceId}`
 
@@ -126,6 +132,20 @@ export function SimpleWorkspace({ page }: { page?: React.ReactNode }) {
         if (unseen) setOpenSessionRequest({ ...unseen, runId: null })
     }, [])
 
+    const mapOpen = useBoardStore(s => s.workspacePage === 'map')
+    const surface =
+        mapOpen && workspaceId ? (
+            <ConversationMap
+                key={workspaceId}
+                onOpen={(agentId, thread) => {
+                    setChatsOf(null)
+                    openCoworker(agentId, thread)
+                }}
+            />
+        ) : (
+            page
+        )
+
     const consumeNewThread = useCallback(() => setNewThreadFor(null), [])
     const consumeOpenSession = useCallback(() => setOpenSessionRequest(null), [])
     const changeChats = useCallback((filter: ChatsFilter | null) => setChatsOf(filter && selectedAgentId ? { agentId: selectedAgentId, filter } : null), [selectedAgentId])
@@ -138,9 +158,9 @@ export function SimpleWorkspace({ page }: { page?: React.ReactNode }) {
                 <SimpleSidebar onOpenCoworker={openCoworker} actionsFor={menu.actionsFor} />
                 <SidePanelResizeHandle panelRef={listRef} config={SIMPLE_LIST_WIDTH} widthVar="--simple-list-w" edge="right" look="line" varTarget={splitOf} />
             </div>
-            {page}
+            {surface}
             {/* A stream can keep going while another page or the Chief of Staff has the middle. */}
-            <div className={page || foremanInCenter ? 'hidden' : 'contents'}>
+            <div className={surface || foremanInCenter ? 'hidden' : 'contents'}>
                 <SimpleChatPane
                     chats={chats}
                     onChatsChange={changeChats}
@@ -152,7 +172,7 @@ export function SimpleWorkspace({ page }: { page?: React.ReactNode }) {
                 />
             </div>
             {/* Open with the page, before the workspace is restored, it is simply there. */}
-            {!page && agent && details.mounted && (
+            {!surface && agent && details.mounted && (
                 <SimpleDetailsPane
                     agent={agent}
                     open={detailsOpen}

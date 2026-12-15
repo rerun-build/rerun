@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Kaartweergave",
+        "size": "Puntgrootte",
+        "opacity": "Dekking van lijnen",
+        "labels": "Labeldichtheid",
+        "title": "Gesprekskaart",
+        "open": "Chat openen",
+        "link": "Gesprekken koppelen op dit apparaat",
+        "pick": "Kies een gesprek om een koppeling op dit apparaat toe te voegen of te verwijderen.",
+        "recent": "Laatste {count}",
+        "saveFailed": "Kan de koppeling niet opslaan op dit apparaat."
+    },
     "planner": {
         "assignee": "Toegewezen aan",
         "unassigned": "Niet toegewezen",

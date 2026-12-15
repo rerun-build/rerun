@@ -641,6 +641,9 @@ importers:
       cronstrue:
         specifier: ^3.14.0
         version: 3.14.0
+      d3-force:
+        specifier: ^3.0.0
+        version: 3.0.0
       emojibase-data:
         specifier: 18.0.0
         version: 18.0.0(emojibase@18.0.0)
@@ -762,6 +765,9 @@ importers:
       '@types/canvas-confetti':
         specifier: ^1.9.0
         version: 1.9.0
+      '@types/d3-force':
+        specifier: ^3.0.10
+        version: 3.0.10
       '@types/node':
         specifier: ^20
         version: 20.19.41

@@ -23,6 +23,6 @@ export function useWorkspacePage(workspaceId: number | undefined, inline: boolea
     const page = useBoardStore(s => s.workspacePage)
     const setPage = useBoardStore(s => s.setWorkspacePage)
     const notebook = useMemo(() => workspaceId ? createNotebook() : null, [workspaceId])
-    if (!workspaceId || !notebook || !page) return null
+    if (!workspaceId || !notebook || !page || page === 'map') return null
     return <WorkspacePages key={workspaceId} workspaceId={workspaceId} page={page} onPage={setPage} inline={inline} notebook={notebook} />
 }

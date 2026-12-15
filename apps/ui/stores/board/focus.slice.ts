@@ -6,7 +6,7 @@ type AgentSurface = 'newThread' | 'card'
 
 // What the board points at: the coworker or the Box selected, the tab or the item a panel must open
 // on, and where the camera goes.
-export type WorkspacePageKey = 'planner' | 'notes'
+export type WorkspacePageKey = 'planner' | 'notes' | 'map'
 
 export type AgentFocusSlice = {
     // Keep the last conversation mounted under a workspace page. Opening any conversation takes its place.

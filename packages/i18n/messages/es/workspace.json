@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Aspecto del mapa",
+        "size": "Tamaño de nodos",
+        "opacity": "Opacidad de enlaces",
+        "labels": "Densidad de etiquetas",
+        "title": "Mapa de conversaciones",
+        "open": "Abrir chat",
+        "link": "Vincular conversaciones en este dispositivo",
+        "pick": "Elige una conversación para añadir o quitar un vínculo en este dispositivo.",
+        "recent": "Últimas {count}",
+        "saveFailed": "No se pudo guardar el vínculo en este dispositivo."
+    },
     "planner": {
         "assignee": "Responsable",
         "unassigned": "Sin asignar",

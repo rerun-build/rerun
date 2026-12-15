@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Kartendarstellung",
+        "size": "Knotengröße",
+        "opacity": "Deckkraft der Linien",
+        "labels": "Beschriftungsdichte",
+        "title": "Gesprächskarte",
+        "open": "Chat öffnen",
+        "link": "Gespräche auf diesem Gerät verknüpfen",
+        "pick": "Wähle ein Gespräch, um eine Verknüpfung auf diesem Gerät hinzuzufügen oder zu entfernen.",
+        "recent": "Letzte {count}",
+        "saveFailed": "Die Verknüpfung konnte auf diesem Gerät nicht gespeichert werden."
+    },
     "planner": {
         "assignee": "Zuständig",
         "unassigned": "Nicht zugewiesen",

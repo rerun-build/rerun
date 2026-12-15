@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "Harita görünümü",
+        "size": "Nokta boyutu",
+        "opacity": "Çizgi belirginliği",
+        "labels": "Başlık yoğunluğu",
+        "title": "Sohbet haritası",
+        "open": "Sohbeti aç",
+        "link": "Bu cihazda sohbetleri bağla",
+        "pick": "Bu cihazda bağlantı eklemek veya kaldırmak için bir sohbet seç.",
+        "recent": "Son {count} sohbet",
+        "saveFailed": "Bağlantı bu cihaza kaydedilemedi."
+    },
     "planner": {
         "assignee": "Sorumlu",
         "unassigned": "Atanmamış",

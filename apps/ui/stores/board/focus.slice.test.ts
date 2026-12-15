@@ -12,13 +12,15 @@ function focusSlice(): () => AgentFocusSlice {
 }
 
 describe('workspace pages', () => {
-    it('preserves the current conversation across both pages and restores it on close', () => {
+    it('preserves the current conversation across workspace pages and restores it on close', () => {
         const state = focusSlice()
         state().selectAgent('agent-1')
         state().setWorkspacePage('planner')
         expect(state()).toMatchObject({ workspacePage: 'planner', selectedAgentId: 'agent-1' })
         state().setWorkspacePage('notes')
         expect(state()).toMatchObject({ workspacePage: 'notes', selectedAgentId: 'agent-1' })
+        state().setWorkspacePage('map')
+        expect(state()).toMatchObject({ workspacePage: 'map', selectedAgentId: 'agent-1' })
         state().setWorkspacePage(null)
         expect(state()).toMatchObject({ workspacePage: null, selectedAgentId: 'agent-1' })
     })

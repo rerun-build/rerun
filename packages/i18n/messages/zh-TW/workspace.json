@@ -1,4 +1,16 @@
 {
+    "map": {
+        "appearance": "地圖外觀",
+        "size": "節點大小",
+        "opacity": "連線不透明度",
+        "labels": "標籤密度",
+        "title": "對話地圖",
+        "open": "開啟對話",
+        "link": "在此裝置上連結對話",
+        "pick": "選擇對話以在此裝置上新增或移除連結。",
+        "recent": "最近 {count} 筆",
+        "saveFailed": "無法在此裝置上儲存連結。"
+    },
     "planner": {
         "assignee": "負責人",
         "unassigned": "未指派",

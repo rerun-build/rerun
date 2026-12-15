@@ -9,6 +9,18 @@
         "settings.delete.buttonShort": "The same button as \"Delete workspace\", on a phone screen where the full label does not fit. Keep it one short word.",
         "settings.delete.blocked.only": "Why the button is disabled: this is the last workspace of the account, so the user should delete the whole account instead."
     },
+    "map": {
+        "appearance": "Map appearance",
+        "size": "Node size",
+        "opacity": "Link opacity",
+        "labels": "Label density",
+        "title": "Conversation map",
+        "open": "Open chat",
+        "link": "Link conversations on this device",
+        "pick": "Pick a conversation to add or remove a link on this device.",
+        "recent": "Latest {count}",
+        "saveFailed": "Couldn’t save the link on this device."
+    },
     "planner": {
         "assignee": "Assignee",
         "unassigned": "Unassigned",
