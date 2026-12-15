@@ -34,7 +34,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useTheme } from 'next-themes'
 import { useEffect, useState, type ComponentType } from 'react'
 
-import { ControlCenterView } from './ControlCenterView'
+import dynamic from 'next/dynamic'
+import { useLazyMount } from '@/hooks/useLazyMount'
 import type { ControlRow, ControlSection, SourceChip } from './types'
 import { useConversationSearch } from './useConversationSearch'
 import { useWorkspaceSearch } from './useWorkspaceSearch'
@@ -42,6 +43,10 @@ import { createDoubleTapDetector, FOREMAN_AGENT_ID, type WorkspaceSearchHit } fr
 import { shortRelativeTime } from '@rerun/ui/time'
 import { openForemanConversation } from '@/lib/notifications/open-inbox-item'
 import { isApplePlatform } from '@/lib/platform'
+
+// cmdk and the view around it load the first time the Control center opens, or once the page is idle.
+const loadControlCenterView = () => import('./ControlCenterView').then(module => module.ControlCenterView)
+const ControlCenterView = dynamic(loadControlCenterView, { ssr: false })
 
 type Page = { kind: 'root' } | { kind: 'agent'; agentId: string } | { kind: 'box'; spaceId: string } | { kind: 'move'; agentId: string }
 
@@ -103,6 +108,7 @@ export function ControlCenter() {
     const agentTabs = useAgentTabs()
     const features = useWorkspaceFeatures()
     const open = useControlCenterStore(s => s.open)
+    const viewMounted = useLazyMount(open, loadControlCenterView)
     const setOpen = useControlCenterStore(s => s.setOpen)
     const recentAgentIds = useControlCenterStore(s => s.recentAgentIds)
     const agents = useBoardStore(s => s.agents)
@@ -496,6 +502,8 @@ export function ControlCenter() {
                 ? t('placeholder.box')
                 : t('placeholder.move')
     const emptyLabel = page.kind === 'box' && !text ? t('empty.box') : t('empty.noMatch')
+
+    if (!viewMounted) return null
 
     return (
         <ControlCenterView

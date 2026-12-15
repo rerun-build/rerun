@@ -13,7 +13,10 @@ import { rewindPalettesFor } from '@/lib/rewind/palettes'
 import { useRewindStore } from '@/stores/rewind.store'
 
 import { rewindInkStyle } from './palettes'
-import { RewindStage } from './RewindStage'
+import dynamic from 'next/dynamic'
+
+// The shader of the story (WebGL) loads with the card that shows it, never with the board.
+const RewindStage = dynamic(() => import('./RewindStage').then(module => module.RewindStage), { ssr: false })
 
 // A link that opens the story: `?rewind`, from the email or the mobile app.
 const REWIND_PARAM = 'rewind'

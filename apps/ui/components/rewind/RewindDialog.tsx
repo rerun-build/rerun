@@ -8,9 +8,12 @@ import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog'
 import { rewindPalettesFor } from '@/lib/rewind/palettes'
 import { useRewindStore } from '@/stores/rewind.store'
 
-import { RewindStory } from './RewindStory'
 import { useRewindSharing } from './useRewindSharing'
 import type { RewindYear } from './types'
+import dynamic from 'next/dynamic'
+
+// The story, its slides and their shaders load when it opens.
+const RewindStory = dynamic(() => import('./RewindStory').then(module => module.RewindStory), { ssr: false })
 
 // The story over the whole window, on a phone as on a computer: a viewer, not a form, so it opens
 // neither as a sheet nor under the header every dialog shares.

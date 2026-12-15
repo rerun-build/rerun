@@ -5,10 +5,7 @@ import { DRAFT_LANGUAGE, DraftBlock } from '@/components/chat/DraftBlock'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { MESSAGE_STREAM_ANIMATION } from '@/lib/chat/stream-animation'
 import { cn } from '@/lib/utils'
-import { cjk } from '@streamdown/cjk'
-import { code } from '@streamdown/code'
-import { math } from '@streamdown/math'
-import { mermaid } from '@streamdown/mermaid'
+import { useStreamdownPlugins } from '@/components/ai-elements/streamdown-plugins'
 import type { ComponentProps } from 'react'
 import { memo } from 'react'
 import { Streamdown } from 'streamdown'
@@ -54,24 +51,29 @@ export const MessageAction = ({ tooltip, children, label, variant = 'ghost', siz
 
 export type MessageResponseProps = ComponentProps<typeof Streamdown>
 
-const streamdownPlugins = { cjk, code, math, mermaid, renderers: [{ language: DRAFT_LANGUAGE, component: DraftBlock }] }
+const draftRenderer = { renderers: [{ language: DRAFT_LANGUAGE, component: DraftBlock }] }
 const linkSafetyOff = { enabled: false }
 
 // Streamdown only installs the animation plugin while `isAnimating` is on, so the word spans
 // exist for the answer being written and nowhere else: a read-only transcript stays plain DOM.
-export const MessageResponse = memo(
-    ({ className, isAnimating, animated, ...props }: MessageResponseProps) => (
+function Response({ className, isAnimating, animated, ...props }: MessageResponseProps) {
+    const plugins = useStreamdownPlugins(props.children, draftRenderer)
+    return (
         <div dir="auto" className="contents">
             <Streamdown
                 className={cn('size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0', className)}
-                plugins={streamdownPlugins}
+                plugins={plugins}
                 linkSafety={linkSafetyOff}
                 isAnimating={isAnimating}
                 animated={animated ?? (isAnimating ? MESSAGE_STREAM_ANIMATION : undefined)}
                 {...props}
             />
         </div>
-    ),
+    )
+}
+
+export const MessageResponse = memo(
+    Response,
     // remarkPlugins counts: the skills a message mentions can arrive after it has rendered.
     (prevProps, nextProps) => prevProps.children === nextProps.children && nextProps.isAnimating === prevProps.isAnimating && prevProps.animated === nextProps.animated && prevProps.remarkPlugins === nextProps.remarkPlugins
 )

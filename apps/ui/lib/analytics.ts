@@ -17,6 +17,9 @@ const POSTHOG_RUNTIME = {
     // No token in dev: analytics is deliberately off there, but the `rr_*` cookies are still written,
     // which makes the funnel testable locally.
     token: process.env.NODE_ENV === 'development' ? undefined : process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN,
+    // The recorder, heatmaps and dead clicks wait for the first gesture, or a few seconds after load:
+    // they were two long tasks in front of the board's first clicks.
+    lateExtensions: true,
 }
 
 export function startAppAnalytics() {

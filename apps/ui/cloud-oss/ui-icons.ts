@@ -286,21 +286,21 @@ import { SpinnerIcon } from '@rerun/ui/primitives/spinner'
 
 export type LucideIcon = FC<SVGProps<SVGSVGElement> & { size?: number | string; title?: string }>
 
-export const ArrowLeft: LucideIcon = mirroredInRtl(LucideArrowLeft)
-export const ArrowLeftIcon: LucideIcon = mirroredInRtl(LucideArrowLeftIcon)
-export const ArrowRight: LucideIcon = mirroredInRtl(LucideArrowRight)
-export const ArrowRightIcon: LucideIcon = mirroredInRtl(LucideArrowRightIcon)
-export const ChevronLeft: LucideIcon = mirroredInRtl(LucideChevronLeft)
-export const ChevronLeftIcon: LucideIcon = mirroredInRtl(LucideChevronLeftIcon)
-export const ChevronRight: LucideIcon = mirroredInRtl(LucideChevronRight)
-export const ChevronRightIcon: LucideIcon = mirroredInRtl(LucideChevronRightIcon)
+export const ArrowLeft: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideArrowLeft)
+export const ArrowLeftIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideArrowLeftIcon)
+export const ArrowRight: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideArrowRight)
+export const ArrowRightIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideArrowRightIcon)
+export const ChevronLeft: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideChevronLeft)
+export const ChevronLeftIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideChevronLeftIcon)
+export const ChevronRight: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideChevronRight)
+export const ChevronRightIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideChevronRightIcon)
 export const CornerDownLeftIcon: LucideIcon = LucideCornerDownLeftIcon
-export const SendIcon: LucideIcon = mirroredInRtl(LucideSendIcon)
-export const LogIn: LucideIcon = mirroredInRtl(LucideLogIn)
-export const LogInIcon: LucideIcon = mirroredInRtl(LucideLogInIcon)
-export const LogOutIcon: LucideIcon = mirroredInRtl(LucideLogOutIcon)
-export const PanelLeftCloseIcon: LucideIcon = mirroredInRtl(LucidePanelLeftCloseIcon)
-export const PanelRightCloseIcon: LucideIcon = mirroredInRtl(LucidePanelRightCloseIcon)
+export const SendIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideSendIcon)
+export const LogIn: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideLogIn)
+export const LogInIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideLogInIcon)
+export const LogOutIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideLogOutIcon)
+export const PanelLeftCloseIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucidePanelLeftCloseIcon)
+export const PanelRightCloseIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucidePanelRightCloseIcon)
 export const ActivityIcon: LucideIcon = LucideActivityIcon
 export const AlertCircle: LucideIcon = LucideAlertCircle
 export const AlertCircleIcon: LucideIcon = LucideAlertCircleIcon

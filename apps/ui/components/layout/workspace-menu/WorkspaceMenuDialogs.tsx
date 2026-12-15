@@ -3,13 +3,14 @@
 import { ComputersDialog } from '@/components/computers/ComputersDialog'
 import { AiProvidersDialog } from '@/components/dialogs/AiProvidersDialog'
 import { CreateWorkspaceDialog } from '@/components/dialogs/CreateWorkspaceDialog'
-import { KnowledgeBaseDialog } from '@/components/dialogs/KnowledgeBaseDialog'
 import { ServersDialog } from '@/components/dialogs/ServersDialog'
 import { WorkspacePowerDialog, type PowerAction } from '@/components/layout/WorkspacePowerControl'
-import { SettingsDialogHost } from '@/components/settings/SettingsDialogHost'
 import { VaultDialog } from '@/components/vault/VaultDialog'
 import type { AppSlug } from '@/lib/apps/types'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
+import { useSettingsStore } from '@/stores/settings.store'
+import { useLazyMount } from '@/hooks/useLazyMount'
+import { LazyKnowledgeBaseDialog, LazySettingsDialogHost, loadKnowledgeBaseDialog, loadSettingsDialogHost } from './lazy-menu-dialogs'
 import { SERVERS_ENABLED } from '@rerun/cloud/servers'
 import { PaidAppDialogs } from '@rerun/cloud/apps.client'
 import type { WorkspaceFeatures } from '@rerun/contracts'
@@ -52,6 +53,8 @@ export function WorkspaceMenuDialogs({
     const router = useRouter()
     const pathname = usePathname()
     const membersLinked = searchParams.get('members') === '1'
+    const settingsMounted = useLazyMount(useSettingsStore(s => s.open), loadSettingsDialogHost)
+    const knowledgeBaseMounted = useLazyMount(panel === 'knowledge_base', loadKnowledgeBaseDialog)
     useEffect(() => {
         if (!membersLinked) return
         setPanel('members')
@@ -60,7 +63,7 @@ export function WorkspaceMenuDialogs({
 
     return (
         <>
-            <SettingsDialogHost workspaceName={workspaceName} fallbackIconUrl={activeIcon} />
+            {settingsMounted && <LazySettingsDialogHost workspaceName={workspaceName} fallbackIconUrl={activeIcon} />}
             <CreateWorkspaceDialog open={createOpen} onOpenChange={onCreateOpenChange} />
             {SERVERS_ENABLED && <ServersDialog open={serversOpen} onOpenChange={onServersOpenChange} />}
             {features.aiProviders && <AiProvidersDialog open={panel === 'ai_providers'} onOpenChange={open => setPanel(open ? 'ai_providers' : null)} />}
@@ -74,7 +77,7 @@ export function WorkspaceMenuDialogs({
                 />
             )}
             <ComputersDialog open={panel === 'computers'} onOpenChange={open => setPanel(open ? 'computers' : null)} />
-            {features.brain && <KnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />}
+            {features.brain && knowledgeBaseMounted && <LazyKnowledgeBaseDialog open={panel === 'knowledge_base'} onOpenChange={open => setPanel(open ? 'knowledge_base' : null)} />}
             <PaidAppDialogs apps={paidApps} />
             <WorkspacePowerDialog action={powerAction} onOpenChange={open => onPowerActionChange(open ? powerAction : null)} />
         </>
