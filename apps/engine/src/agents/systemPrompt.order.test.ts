@@ -106,10 +106,11 @@ describe('the sections a prompt points at', () => {
         for (const tag of named) expect(prompt, tag).toContain(`<${tag}>`)
     })
 
-    it('says the schemas come further down, where they are', async () => {
-        const prompt = await promptFor('rerun', 'full')
-        expect(prompt).toContain('The database schemas further down')
-        expect(prompt.indexOf('<chat_cards>')).toBeLessThan(prompt.indexOf('<database>'))
+    it('tells the card where the views of a table are listed', async () => {
+        const ctx = { agent: agentFor('rerun', CONFIGS.full), sessionId: 's', logger: quiet, provider: 'rerun', model: 'm', turnOrder: 'message-first' } as never
+        const { tools, close } = await buildTools(ctx)
+        await close()
+        expect(tools.card_table.description).toContain('the database schemas list the views each table has')
     })
 
     it('points at the skill proposal only where the skills section holds it', async () => {

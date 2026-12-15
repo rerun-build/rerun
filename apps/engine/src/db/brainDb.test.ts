@@ -8,7 +8,7 @@ const { describe, expect, it } = await import('vitest')
 const { rm, writeFile } = await import('node:fs/promises')
 const { getBrainDb } = await import('./brainDb.js')
 const { brainDbDir } = await import('../config/paths.js')
-const { buildBrainSection, BRAIN_NOTE, EMPTY_FOR_AGENTS } = await import('../brain/prompt.js')
+const { buildBrainSection, EMPTY_FOR_AGENTS } = await import('../brain/prompt.js')
 const { writePage } = await import('../brain/pages.js')
 
 describe('getBrainDb', () => {
@@ -25,10 +25,13 @@ describe('getBrainDb', () => {
 
 describe('buildBrainSection on an open but empty brain', () => {
     it('still says it is empty, and lists pages without a company card when there is none', async () => {
-        expect(await buildBrainSection()).toBe(`${BRAIN_NOTE}\n\n${EMPTY_FOR_AGENTS}`)
+        expect(await buildBrainSection()).toBe(EMPTY_FOR_AGENTS)
+        await writePage('team', { title: 'Team', type: 'team', content: 'Ana runs sales.', sources: [], baseHash: null, author: 'user:1' })
+        expect(await buildBrainSection()).not.toContain('A section marked unconfirmed')
         await writePage('pricing', { title: 'Pricing', type: 'offering', content: 'Starter is 49.', sources: [], baseHash: null, author: 'seed' })
         const section = await buildBrainSection()
         expect(section).not.toContain('Company card')
         expect(section).toContain('- [[pricing]] Pricing (offering, unconfirmed: Overview)')
+        expect(section).toMatch(/^A section marked unconfirmed was imported from the public web/)
     })
 })

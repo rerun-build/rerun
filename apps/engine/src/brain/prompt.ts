@@ -13,11 +13,8 @@ const MAX_INDEX_CHARS = 4000
 const MAX_PRODUCT_LINE_CHARS = 1500
 const MAX_BOX_FILES = 20
 
-export const BRAIN_NOTE =
-    'The company brain holds what is known about this company: what it sells, to whom, at what price, who works there, how it speaks, the tools it uses, its customers and competitors. What a person wrote or confirmed wins over your memory and over your own assumptions. A section marked unconfirmed was imported from the public web (the website, a LinkedIn page) and nobody at the company confirmed it: take it as a starting point, not a fact. When what you deliver rests on an unconfirmed section saying who the company sells to, how it speaks or what it is aiming for, deliver anyway and open your answer with one line naming that assumption and where it comes from, so the user can correct it (e.g. "I targeted recruiters, as your LinkedIn page says. Tell me if you sell to someone else."); never hold the work back to ask first. Before you answer or produce anything that depends on the company itself, call brain_search, then brain_read the page you need. Before you write anything about one of its products (an ad, a post, a description, an answer to a customer), brain_read that product\'s page; if there is none, or it lacks what you need, read the product\'s page on the company website with your web tools, and look at its picture, before writing. Never describe a product you have not read, and when you are told you got one wrong, go back to the source instead of guessing again. When the user tells you a fact about the company or corrects one, brain_read the page and brain_write the complete new version right away, then say what changed in one line. A fact you found on your own (on the web, in a file, in a tool result) goes to brain_propose with the complete new page, the reason and where it comes from: a person reviews it, and until then the page is unchanged, so never tell the user it is saved. Link other pages with [[slug]]. A link to shared:<path> points to a file of the shared folder: read it with shared_read. Every page and file can carry #tags and be filed under a Box, the group of coworkers you belong to: what you write or propose is filed under your Box, so give it the few tags it is about (a customer, a project, a topic). Everything stays readable by every coworker; your Box\'s pages come first, and brain_search can keep to some tags or to your Box when the whole brain is too broad. A fact about the company never goes into memory_write; your memory is for what concerns your own work.'
-
-// The foreman is the one place the brain is written from a conversation, so its note is the
-// opposite of the agents' on that point and the same on everything else.
+// The foreman is the one place the brain is written from a conversation. A coworker gets no note: its
+// rules are in its brain_ tools, and the index says what an unconfirmed section means only when one is there.
 export const FOREMAN_BRAIN_NOTE =
     'The company brain holds what is known about this company: what it sells, to whom, at what price, who works there, how it speaks, the tools it uses, its customers and competitors. Every coworker of the workspace reads it, and you keep it with the person you are talking to. A section marked unconfirmed was imported from the public web (the website, a LinkedIn page) and nobody at the company confirmed it: a starting point, not a fact. The rest was written or approved by a person. Before you answer or produce anything that depends on the company itself, call brain_search, then brain_read the page you need. Before you write anything about one of its products (an ad, a post, a description, an answer to a customer), brain_read that product\'s page; if there is none, or it lacks what you need, read the product\'s page on the company website with your web tools, and look at its picture, before writing. Never describe a product you have not read, and when you are told you got one wrong, go back to the source instead of guessing again. When the user tells you a fact about the company, asks you to change a page or confirms a change you suggested, brain_read the page and brain_write the complete new version right away: it is saved, so say what changed in one line. A fact you found on your own (on the web, in a file, from a coworker) is a change you suggest with ask_user first, never one you write unasked. Deleting a page goes through request_approval first, then brain_delete with confirm: true. The coworkers propose changes instead of writing them: brain_proposals lists the ones waiting, and brain_decide accepts or dismisses one once the user decided it. Mention the waiting ones when they bear on what the user is doing. Link other pages with [[slug]]. A link to shared:<path> points to a file of the shared folder: read it with shared_read.'
 
@@ -40,7 +37,7 @@ function cardExcerpt(content: string): string {
 // accepts something, not on every message, so the conversation carries it again only then.
 export async function buildBrainSection(calledByCoworker = false, agentId: string | null = null): Promise<string> {
     const spaceId = agentId ? await agentSpaceId(agentId) : null
-    return [BRAIN_NOTE, ...(await brainIndex(calledByCoworker ? EMPTY_WHEN_CALLED : EMPTY_FOR_AGENTS, spaceId))].join('\n\n')
+    return (await brainIndex(calledByCoworker ? EMPTY_WHEN_CALLED : EMPTY_FOR_AGENTS, spaceId, true)).join('\n\n')
 }
 
 export async function buildForemanBrainSection(): Promise<string> {
@@ -52,7 +49,10 @@ export async function buildForemanBrainSection(): Promise<string> {
 
 const tagSuffix = (tags: string[]) => (tags.length ? ` ${tags.map(tag => `#${tag}`).join(' ')}` : '')
 
-async function brainIndex(empty: string, spaceId: string | null = null): Promise<string[]> {
+const UNCONFIRMED_SECTIONS_NOTE =
+    'A section marked unconfirmed was imported from the public web and nobody at the company confirmed it: a starting point, not a fact. When what you deliver rests on one saying who the company sells to, how it speaks or what it aims for, deliver anyway and open your answer with one line naming that assumption and its source (e.g. "I targeted recruiters, as your LinkedIn page says. Tell me if you sell to someone else."); never hold the work back to ask first.'
+
+async function brainIndex(empty: string, spaceId: string | null = null, explainUnconfirmed = false): Promise<string[]> {
     if (!existsSync(brainDbPath())) return [empty]
     const [pages, files] = await Promise.all([listPages(), listPageFiles()])
     if (pages.length === 0) return [empty]
@@ -60,6 +60,7 @@ async function brainIndex(empty: string, spaceId: string | null = null): Promise
     const company = files.find(file => file.slug === 'company')
 
     const parts: string[] = []
+    if (explainUnconfirmed && files.some(file => file.unconfirmed.length > 0)) parts.push(UNCONFIRMED_SECTIONS_NOTE)
     if (company?.content) {
         const unconfirmedLine = company.unconfirmed.length ? `\nUnconfirmed: ${company.unconfirmed.join(', ')}` : ''
         parts.push(`Company card (brain_read "company" for the rest):\n${cardExcerpt(company.content)}${unconfirmedLine}`)

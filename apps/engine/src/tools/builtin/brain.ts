@@ -51,7 +51,7 @@ function readTools(ownBox: OwnBox): ToolSet {
     return {
         brain_search: tool({
             description:
-                'Search the company brain, what is known about this company (offering, products, pricing, customers, competitors, team, voice, tools, decisions), by meaning and by keyword. Returns the best passages of each matching page and the pages linked to them. brain_read a page to get all of it. Your Box\'s pages come first; tags or onlyMyBox narrow the search, null for the whole brain.',
+                'Search the company brain, what is known about this company (offering, products, pricing, customers, competitors, team, voice, tools, decisions), by meaning and by keyword: the best passages of each matching page and the pages linked to them. Call it before you answer or produce anything that depends on the company itself, then brain_read the page you need: what a person wrote or confirmed there wins over your memory and your assumptions. Your Box\'s pages come first; tags or onlyMyBox narrow the search, null for the whole brain.',
             inputSchema: z.object({
                 query: z.string().min(1),
                 limit: z.number().int().positive().max(BRAIN_SEARCH_MAX_HITS).default(5),
@@ -79,7 +79,8 @@ function readTools(ownBox: OwnBox): ToolSet {
             },
         }),
         brain_read: tool({
-            description: 'Read one page of the company brain in full, with its hash (needed to propose a change to it), its sources and the pages that link to it.',
+            description:
+                'Read one page of the company brain in full, with its hash (needed to change it), its sources and the pages that link to it. Before you write about one of the company\'s products (an ad, a post, a description, an answer to a customer), read its page; when there is none or it lacks what you need, read the product\'s page on the company website and look at its picture first. Never describe a product you have not read, and when told you got one wrong, go back to the source rather than guess again. shared:<path> is a file of the shared folder: read it with shared_read.',
             inputSchema: z.object({ slug: z.string().min(1) }),
             execute: async ({ slug }) => {
                 const [page, ownSpaceId] = await Promise.all([getPage(slug), ownBox()])

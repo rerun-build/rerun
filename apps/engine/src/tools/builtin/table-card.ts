@@ -34,7 +34,7 @@ export const tableDisplayInput = {
     layout: z
         .enum(CARD_LAYOUTS)
         .optional()
-        .describe("table (default): values compared across columns; list: rows read by a name; gallery: rows recognised by a picture (fields.image); board: rows moving through statuses (groupBy)."),
+        .describe('table (default): to compare values; list: people, companies or messages read by a name; gallery: only when an image column is filled (fields.image); board: rows moving through statuses, a pipeline or tasks (groupBy).'),
     columns: z.array(z.string()).optional().describe(`table only: the columns shown, in order (default: the first ${CARD_MAX_COLUMNS}).`),
     widths: z
         .record(z.string(), z.number())

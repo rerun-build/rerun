@@ -1,3 +1,4 @@
+import { productText } from '../../../brand/brand.js'
 import type { PromptSection } from '../context.js'
 import { section } from '../section.js'
 
@@ -10,6 +11,22 @@ const serviceCatalogRest = (paidData: boolean) =>
 const computerRouteNote = (takeover: boolean, paidData: boolean) =>
     `Because you have a computer of your own, an app that acts in a website the user signs in to with their own account (WhatsApp, LinkedIn, Instagram, Facebook, X) gets two ways on its card: offer the catalog app that matches, paid or not, and always give it that site in the computer field of suggest_service ("WhatsApp Web", "LinkedIn"), even when the user did not mention your computer, so they pick the app or your computer. Follow their choice: an app they connected is the one you use; an app they left to your computer is done in that site, signed in to their account: open it with computer_open_app${takeover ? ', hand the sign-in to the user with request_takeover when it asks for one,' : ''} and do the work by hand. Leave the computer field out for the product's own official app reached through its API (Gmail, Notion, HubSpot, Slack) and for a site with no account of theirs in it. Reading public data from those sites (profiles, posts, search results) is not this case: get it with a connected app that reads it on the user's own account, else with ${paidData ? 'paid_data' : 'browser_navigate'}, never on your screen. `
 
-const serviceCatalogNote = (computer: boolean, takeover: boolean, paidData: boolean) => `${SERVICE_CATALOG_LEAD}${computer ? computerRouteNote(takeover, paidData) : ''}${serviceCatalogRest(paidData)}`
+const foremanServiceCatalogNote = (computer: boolean, takeover: boolean, paidData: boolean) => `${SERVICE_CATALOG_LEAD}${computer ? computerRouteNote(takeover, paidData) : ''}${serviceCatalogRest(paidData)}`
 
-export const serviceCatalogSection: PromptSection = ({ tools, computer, takeover, paidDataShown }) => (tools.hub ? section('service_catalog', serviceCatalogNote(computer, takeover, paidDataShown)) : '')
+// The hub's tools are reached on demand, so only this prompt makes a coworker search the catalog. How to
+// suggest an app, when, and what to deliver without it are in suggest_service.
+const COWORKER_SERVICE_CATALOG_NOTE =
+    'Whenever the user names an external product, service, app or brand, or asks you to connect, set up, automate or post to one (Postiz, Stripe, Notion…), even one you know, search the Rerun catalog for it with rerun_hub_service_search before building or wiring anything, whatever form it takes (API, MCP server, CLI, web app). Never assume a well-known product is missing; fall back to your own approach (web_search, tool_install, an MCP server registered by hand) only when the catalog has nothing relevant or an installed service does not work.'
+
+const coworkerComputerRouteNote = (takeover: boolean, paidData: boolean) =>
+    `An app the user connected is the one you use; one they left to your computer is done in that site, signed in to their account: open it with computer_open_app${takeover ? ', hand the sign-in to the user with request_takeover when it asks for one,' : ''} and do the work by hand. Reading public data from those sites (profiles, posts, search results) is not this case: get it with a connected app that reads it on the user's own account, else with ${paidData ? 'paid_data' : 'browser_navigate'}, never on your screen.`
+
+// Without suggest_service, what to deliver without the app stays here, since no tool carries it.
+const coworkerServiceCatalogNote = (computer: boolean, takeover: boolean, paidData: boolean, suggests: boolean) =>
+    [productText(COWORKER_SERVICE_CATALOG_NOTE), computer ? coworkerComputerRouteNote(takeover, paidData) : '', suggests ? '' : serviceCatalogRest(paidData).trim()].filter(Boolean).join(' ')
+
+export const serviceCatalogSection: PromptSection = ({ kind, tools, computer, takeover, paidDataShown }) => {
+    if (!tools.hub) return ''
+    const note = kind === 'coworker' ? coworkerServiceCatalogNote(computer, takeover, paidDataShown, tools.suggestService) : foremanServiceCatalogNote(computer, takeover, paidDataShown)
+    return section('service_catalog', note)
+}

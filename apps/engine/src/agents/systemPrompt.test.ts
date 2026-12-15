@@ -11,34 +11,44 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-system-prompt-
 const { afterEach, describe, expect, it } = await import('vitest')
 const { agentConfigSchema } = await import('@rerun/contracts')
 const { SKILL_STYLE } = await import('../skills/style.js')
-const { buildSystemPrompt: buildSystemPromptBlocks, calledByBlock, checkinMemberInstructionsNote, currentTimeNote, memberInstructionsBlock, nowBlock, relayedBlock, userBlock, userLanguageBlock } = await import('./systemPrompt.js')
+const { buildSystemPrompt: buildSystemPromptBlocks, checkinMemberInstructionsNote, currentTimeNote, memberInstructionsBlock, nowBlock } = await import('./systemPrompt.js')
 const { agentWith, buildSystemPrompt, promptAgent: agent } = await import('./__fixtures__/prompt-agent.js')
+const { dbTools } = await import('../tools/builtin/db.js')
+const { sharedDbTools } = await import('../tools/builtin/shared-db.js')
 
 function agentWithVerbosity(verbosity: string, selfImprovementEnabled: boolean) {
     return { ...agent, config: agentConfigSchema.parse({ name: 'Prompt test', provider: 'rerun', verbosity, selfImprovement: { enabled: selfImprovementEnabled }, tools: { memory: false, db: false, schedule: false } }) }
 }
 
 describe('buildSystemPrompt database sections', () => {
-    it('drops the "only one database" claim once the shared one is reachable', async () => {
+    // The rules of each database ride with its tools: the prompt only carries a schema worth reading.
+    it('leaves the rules of the databases to their tools, and their scripts to the environment', async () => {
         const prompt = await buildSystemPrompt(agentWith({ db: true, sharedDb: true }), { source: 'chat' })
-        expect(prompt).toContain('<shared_database>')
-        expect(prompt).not.toContain('no other coworker can read')
-        expect(prompt).toContain('it does not lock it')
-        expect(prompt).not.toContain('one SQL database of your own, and only one')
+        expect(prompt).not.toContain('<shared_database>')
+        expect(prompt).not.toContain('<database>')
+        expect(prompt).toContain('RERUN_AGENT_DB')
         expect(prompt).toContain('RERUN_SHARED_DB')
+        expect(prompt).toContain('PRAGMA busy_timeout = 5000')
     })
 
-    it('keeps the single-database wording and says nothing about sharing when the gate is off', async () => {
+    it('says nothing about sharing when the gate is off', async () => {
         const prompt = await buildSystemPrompt(agentWith({ db: true, sharedDb: false }), { source: 'chat' })
-        expect(prompt).toContain('one SQL database of your own, and only one')
-        expect(prompt).toContain('it does not lock it')
+        expect(prompt).toContain('RERUN_AGENT_DB')
         expect(prompt).not.toContain('<shared_database>')
         expect(prompt).not.toContain('RERUN_SHARED_DB')
     })
 
-    it('still states the routing doctrine when the shared database is empty', async () => {
-        const prompt = await buildSystemPrompt(agentWith({ db: true, sharedDb: true }), { source: 'chat' })
-        expect(prompt).toContain('Your private database stays the default')
+    it('tells the private database it does not lock its data, without naming the shared one', () => {
+        const dbExecute = dbTools({ agent: { id: 'prompt-agent' } } as never).db_execute.description ?? ''
+        expect(dbExecute).toContain('does not lock it')
+        expect(dbExecute).toContain('the default home for the data you produce or collect')
+        expect(dbExecute).not.toContain('shared')
+    })
+
+    it('keeps the routing doctrine on the shared database\'s own tools', () => {
+        const shared = sharedDbTools({ agent: { id: 'prompt-agent', config: { name: 'Prompt test' } } } as never)
+        expect(shared.shared_db_execute.description).toContain('Your private database stays the default')
+        expect(shared.shared_db_query.description).toContain('means your private one, never this one')
     })
 })
 
@@ -332,18 +342,6 @@ describe('current time', () => {
         expect(stable).toContain('French, the language of this workspace')
     })
 
-    it('names the language of the user in the turn block of an install, and adds nothing without one', () => {
-        expect(userLanguageBlock('French')).toMatch(/^<user_language>\nFrench: /)
-        expect(userLanguageBlock(undefined)).toBe('')
-    })
-
-    it('names the user in the turn block so what goes out under their name is signed with it', () => {
-        expect(userBlock('Yassine')).toMatch(/^<user>\nYassine: the person you are talking to/)
-        expect(userBlock('Yassine')).toContain('sign with it what goes out under their name')
-        expect(userBlock('Yassine')).toContain('unless they asked to be addressed otherwise')
-        expect(userBlock(undefined)).toBe('')
-    })
-
     it("hands the Chief of Staff the member's own instructions, above their name, or the way to save some", () => {
         const saved = memberInstructionsBlock('Never call me by my first name.')
         expect(saved).toMatch(/^<member_instructions>\nTheir own standing instructions to you/)
@@ -363,57 +361,6 @@ describe('current time', () => {
         expect(note).not.toContain('u-bo')
         expect(note).toContain("Never quote or mention one member's instructions to another")
         expect(checkinMemberInstructionsNote([member('u-bo', 'Bo', null)])).toBe('')
-    })
-
-    it('says when the Chief of Staff answered for the user, and only then', () => {
-        expect(relayedBlock({ id: 'u1', name: 'Ada', via: 'foreman' })).toMatch(/^<relayed>\nThe Chief of Staff of the workspace sent this message for Ada, answering in their name/)
-        expect(relayedBlock({ id: 'u1', via: 'foreman' })).toContain('sent this message, answering')
-        expect(relayedBlock({ id: 'u1', name: 'Ada' })).toBe('')
-        expect(relayedBlock(undefined)).toBe('')
-    })
-
-    it('tells a called coworker who calls it, and that the user did not write the message', () => {
-        const waited = calledByBlock({ source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: true, chain: ['agent-a'], reply: false } })
-        expect(waited).toMatch(/^<called_by>\nYour colleague executive_assistant \(id: agent-a\), a coworker of this workspace, sent this message with call_agent/)
-        expect(waited).toContain('The user did not write it')
-        expect(waited).toContain('your final message is returned to it')
-        expect(waited).toContain('Never call it back to check that it sent this')
-        expect(waited).not.toContain('only when your instructions ask you to report to it')
-
-        const dispatched = calledByBlock({ source: 'chat', calledBy: { id: 'agent-a', name: 'executive_assistant', waiting: false, chain: ['agent-a'], reply: false } })
-        expect(dispatched).not.toContain('is returned to it')
-        expect(dispatched).toContain('not waiting for an answer')
-        expect(dispatched).toContain('only when your instructions ask you to report to it')
-        expect(dispatched).toContain('Never call it back to check that it sent this')
-    })
-
-    it('tells a coworker that a message answering its own call must not be answered back', () => {
-        const reply = calledByBlock({ source: 'chat', calledBy: { id: 'agent-b', name: 'Bob', waiting: false, chain: ['agent-a', 'agent-b'], reply: true } })
-        expect(reply).toContain('answers a call you made to it: do not call it back')
-        expect(reply).not.toContain('only when your instructions ask you to report to it')
-    })
-
-    it('calls the Chief of Staff by the name coworkers know it by, and never asks them to call it back', () => {
-        const block = calledByBlock({ source: 'chat', calledBy: { id: 'foreman', name: 'foreman', waiting: false, chain: ['foreman'], reply: false } })
-        expect(block).toMatch(/^<called_by>\nThe Chief of Staff of the workspace sent this message with call_agent/)
-        expect(block).not.toContain('id: foreman')
-        expect(block).not.toMatch(/call it back/i)
-    })
-
-    it('tells a called coworker to answer in the language of the message, unless its <language> rule gives another', () => {
-        const calls = [
-            { id: 'agent-a', name: 'executive_assistant', waiting: true, chain: ['agent-a'], reply: false },
-            { id: 'agent-a', name: 'executive_assistant', waiting: false, chain: ['agent-a'], reply: false },
-            { id: 'agent-b', name: 'Bob', waiting: false, chain: ['agent-a', 'agent-b'], reply: true },
-            { id: 'foreman', name: 'foreman', waiting: false, chain: ['foreman'], reply: false },
-        ]
-        for (const calledBy of calls) expect(calledByBlock({ source: 'chat', calledBy })).toContain('Answer in the language of this message, unless your <language> rule gives another for a message from a coworker.')
-    })
-
-    it('says nothing of a caller when the user, a schedule or a relayed answer started the turn', () => {
-        expect(calledByBlock({ source: 'chat' })).toBe('')
-        expect(calledByBlock({ source: 'chat', author: { id: 'u1', via: 'foreman' } })).toBe('')
-        expect(calledByBlock({ source: 'schedule', slug: 's', name: 'S' })).toBe('')
     })
 })
 

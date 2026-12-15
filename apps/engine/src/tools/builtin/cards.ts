@@ -20,7 +20,7 @@ export function cardTools(ctx: RunContext): ToolSet {
     return {
         card_table: tool({
             description:
-                'Show the user a preview card of one of the views saved on a table: its first rows, drawn the way that view draws them, plus a button that opens the table on that tab. Use it right after you filled or updated a table, so they can see the result without leaving the conversation. A card only shows a saved view: when the table has none yet, or none showing the rows you mean, save one first with table_view_save. This is a display tool, not a way to read data: to actually look at rows yourself, call db_query or shared_db_query.',
+                'Show the user a preview card of one of the views saved on a table: its first rows, drawn the way that view draws them, and a button that opens the table on that tab. Send it right after you filled or updated a table, instead of describing the result or pasting rows into your answer. It shows only a saved view: when the table has none, or none showing the rows you mean (the top leads, the deals still open), save one first with table_view_save; the database schemas list the views each table has. It only displays: to read rows yourself, use db_query or shared_db_query.',
             inputSchema: tableCardInput,
             execute: async ({ scope, table, view: viewName, limit }) => {
                 try {
@@ -43,7 +43,7 @@ export function cardTools(ctx: RunContext): ToolSet {
         }),
         table_view_save: tool({
             description:
-                'Save a named view of one of your tables (how it is drawn, which rows): a tab of the table in the app, and what card_table shows. Save one after creating a table the user will browse. The same name replaces the view; change a view the user made only when they ask.',
+                'Save a named view of one of your tables (how it is drawn, which rows): a tab of the table in the app, and what card_table shows. Save one right after creating a table the user will browse. The same name replaces the view; change a view the user made only when they ask.',
             inputSchema: z.object({
                 ...tableTargetInput,
                 name: z.string().min(1).max(60).describe('Name of the view, shown as its tab, e.g. "Pipeline" or "Catalog"'),

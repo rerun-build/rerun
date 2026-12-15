@@ -139,7 +139,7 @@ On a custom endpoint, **Default** sends no level and the model thinks as long as
 
 A model running in Ollama on your own computer can run your coworkers through a **Custom endpoint**. On Rerun Cloud, your coworkers run on a machine of ours, which cannot reach your computer: expose Ollama through a tunnel first.
 
-1. Start Ollama with a context long enough for a coworker: its instructions and tools alone take about 28k tokens, and Ollama keeps 4k by default. Set `OLLAMA_CONTEXT_LENGTH=32768` (or more) before you start it. The **Context window** field of the connection only tells Rerun when to compact a conversation: it does not change Ollama's.
+1. Start Ollama with a context long enough for a coworker: its instructions and tools alone take about 20k tokens, and Ollama keeps 4k by default. Set `OLLAMA_CONTEXT_LENGTH=32768` (or more) before you start it. The **Context window** field of the connection only tells Rerun when to compact a conversation: it does not change Ollama's.
 2. Pick a model that can call tools, which a coworker does all the time. A model without them (`qwen:latest`) fails with "does not support tools". A model of 30B parameters or more gives far better results than a 4B one.
 3. Open the tunnel with Cloudflare's `cloudflared`, and give it `localhost` as the host Ollama sees, or Ollama refuses every request with a 403:
 

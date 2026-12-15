@@ -31,7 +31,7 @@ export function sharedDbTools(ctx: RunContext): ToolSet {
     return {
         shared_db_query: tool({
             description:
-                'Run a single read-only SQL SELECT against the shared database of this space and get the rows back as JSON. Every coworker of this space reads and writes this same database, so use it for data other coworkers need. Use ? placeholders with the params array for values instead of concatenating them into the SQL. Call shared_db_schema first when you are unsure which tables exist.',
+                'Run a single read-only SQL SELECT against the shared database of this space and get the rows back as JSON. Every coworker of this space reads and writes this same database. "Your database" or "the database" in your instructions means your private one, never this one. Use ? placeholders with the params array for values instead of concatenating them into the SQL. Call shared_db_schema first when you are unsure which tables exist.',
             inputSchema: z.object({
                 sql: z.string().describe('A single SELECT statement. Use ? placeholders for values.'),
                 params: paramSchema.describe('Values bound to the ? placeholders, in order'),
@@ -52,7 +52,7 @@ export function sharedDbTools(ctx: RunContext): ToolSet {
         }),
         shared_db_execute: tool({
             description:
-                'Execute SQL that changes the shared database of this space: CREATE/ALTER/DROP tables, or INSERT/UPDATE/DELETE rows. Every coworker of this space sees the result immediately, so always CREATE TABLE IF NOT EXISTS, never drop or alter a table you did not create, and never delete rows you did not insert. Pass one statement in sql, or an ordered list in statements to run atomically in one transaction, never both. Use ? placeholders with params for values.',
+                'Execute SQL that changes the shared database of this space, which every coworker sees at once. Your private database stays the default: put data here only when another coworker is expected to read or write it, or the user asked for a dataset of the whole workspace (a common catalog, a queue several coworkers work through); when you hesitate, choose private. A table has one home: move it rather than copy it. Name a table after its domain (leads, invoices), never after yourself. Always CREATE TABLE IF NOT EXISTS and extend a table with ALTER TABLE ADD COLUMN; never DROP or ALTER a table you did not create, nor DELETE rows you did not insert, unless the user asks. Pass one statement in sql, or an ordered list in statements to run atomically in one transaction, never both.',
             inputSchema: z.object({
                 sql: z.string().optional().describe('A single SQL statement to run'),
                 params: paramSchema.describe('Values bound to ? placeholders in sql, in order'),

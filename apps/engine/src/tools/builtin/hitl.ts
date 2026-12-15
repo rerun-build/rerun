@@ -252,7 +252,7 @@ export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?
     return {
         suggest_service: hitlTool(
             ctx.turnOrder,
-            'Suggest one or more catalog apps for the user to set up, then END YOUR TURN. Call it at the moment an action needs the app, after showing the user what you prepared, not as a first step. The UI shows a setup card per app where the user enters keys, signs in (OAuth), picks an account of a paid app, or skips. Use this — NOT rerun_hub_service_install — whenever a service needs credentials or a sign-in: never ask the user to paste secrets in the chat. Get exact slugs from rerun_hub_service_search / rerun_hub_service_details first.',
+            'Suggest one or more catalog apps for the user to set up, then END YOUR TURN: a setup card per app where they enter keys, sign in (OAuth), pick an account of a paid app, or skip. Use it, never rerun_hub_service_install, for an app that needs credentials or a sign-in, with exact slugs from rerun_hub_service_search; never ask for a secret in the chat. Result first: prepare everything you can without the app and show it, then suggest the app at the step that needs it, naming what it unlocks ("to send these 10 emails"); up front only when the work cannot start without the user\'s own data in it (their inbox, CRM, analytics). When it is not connected or skipped, deliver through the closest thing you have (a mailto: or wa.me link filled in, text to copy, a CSV, a published page) and suggest it again only when a later action needs it.',
             input,
             parsed => {
                 const agentId = 'agentId' in parsed && typeof parsed.agentId === 'string' ? parsed.agentId : null

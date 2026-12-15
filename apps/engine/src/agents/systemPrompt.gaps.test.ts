@@ -104,7 +104,7 @@ describe('buildSystemPrompt state sections', () => {
         expect(prompt).toContain('<scheduled_tasks>\n- daily-digest: every day at 09:00 UTC\n</scheduled_tasks>')
         expect(prompt).toContain('<webhook_triggers>\n- stripe-webhook: POST /t/abc\n</webhook_triggers>')
         expect(prompt).toContain('<memory_index>\n- (preference) prefers bullet points\n</memory_index>')
-        expect(prompt).toMatch(/<database>[\s\S]*\n\nleads\(id INTEGER PK, name TEXT\)\n<\/database>/)
+        expect(prompt).toContain('<database>\nleads(id INTEGER PK, name TEXT)\n</database>')
         expect(prompt).toContain('<connected_services>\n- notion (http): authenticated (OAuth)\n</connected_services>')
         expect(prompt).not.toContain('You have no skill yet')
     })
@@ -140,8 +140,9 @@ describe('buildSystemPrompt state sections', () => {
         expect(prompt).not.toContain('<webhook_triggers>')
         expect(prompt).not.toContain('<memory_index>')
         expect(prompt).not.toContain('<connected_services>')
-        expect(prompt).toMatch(/<database>[\s\S]*ask the user before choosing\.\n<\/database>/)
-        expect(prompt).toMatch(/<shared_database>[\s\S]*at the same time\.\n<\/shared_database>/)
+        // With no schema to read there is nothing to say: the rules are in the db_ tools.
+        expect(prompt).not.toContain('<database>')
+        expect(prompt).not.toContain('<shared_database>')
     })
 
     it('logs each section it leaves out, with its name and the error', async () => {

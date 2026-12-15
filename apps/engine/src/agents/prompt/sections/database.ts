@@ -11,8 +11,9 @@ const databaseNote = (sharedDb: boolean) =>
 const FOREMAN_COWORKER_DATABASES_NOTE =
     "That private database is yours. Each coworker's own database is another one, reached with coworker_db_query and coworker_db_execute, passing its id: never confuse the two."
 
+// A coworker's rules for its database are in its db_ tools: the section only carries the schema.
 export const databaseSection: PromptSection = ({ kind, tools, dbSchema }) => {
     if (!tools.db) return ''
-    const note = kind === 'coworker' ? productText(databaseNote(tools.sharedDb)) : `${productText(databaseNote(tools.sharedDb))} ${FOREMAN_COWORKER_DATABASES_NOTE}`
-    return section('database', `${note}${dbSchema ? `\n\n${dbSchema}` : ''}`)
+    if (kind === 'coworker') return section('database', dbSchema)
+    return section('database', `${productText(databaseNote(tools.sharedDb))} ${FOREMAN_COWORKER_DATABASES_NOTE}${dbSchema ? `\n\n${dbSchema}` : ''}`)
 }

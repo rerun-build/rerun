@@ -63,7 +63,7 @@ type PromptLayout = { stable: PromptSection[]; volatile: PromptSection[] }
 // what it may not do is left out of its prompt as it is out of its tools.
 const PROMPT_LAYOUT: Record<PromptKind, PromptLayout> = {
     coworker: {
-        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, readOnlySection, capabilitiesOffSection, setupSection, serviceCatalogSection, rerunDocsSection, paidDataSection, computerSection, reportingFailuresSection, untrustedContentSection, whatTheUserSeesSection, keepingTheUserPostedSection, chatCardsSection, askingTheUserSection, teamRequestsSection, quickRepliesSection, turnOrderSection, languageSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
+        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, readOnlySection, capabilitiesOffSection, setupSection, serviceCatalogSection, rerunDocsSection, paidDataSection, computerSection, reportingFailuresSection, untrustedContentSection, whatTheUserSeesSection, keepingTheUserPostedSection, askingTheUserSection, teamRequestsSection, quickRepliesSection, turnOrderSection, languageSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
         volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, linkedComputersSection, currentTimeSection],
     },
     foreman: {

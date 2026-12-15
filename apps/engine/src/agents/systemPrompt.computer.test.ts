@@ -18,7 +18,9 @@ vi.mock('../desktop/session.js', async importOriginal => ({
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { agentConfigSchema } = await import('@rerun/contracts')
+const { asSchema } = await import('ai')
 const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText } = await import('./systemPrompt.js')
+const { suggestServiceTool } = await import('../tools/builtin/hitl.js')
 
 // The tests read the prompt as the model does, both blocks joined.
 const buildSystemPrompt = async (...args: Parameters<typeof buildSystemPromptBlocks>) => systemPromptText(await buildSystemPromptBlocks(...args))
@@ -136,20 +138,25 @@ describe('computer section', () => {
 })
 
 describe('service catalog next to a computer', () => {
-    it('offers wa.me links next to mailto: links when a messaging app is not connected', async () => {
-        const prompt = await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' })
-        const section = prompt.slice(prompt.indexOf('<service_catalog>'), prompt.indexOf('</service_catalog>'))
-        expect(section).toContain('mailto: links with the subject and body filled in')
-        expect(section).toContain('wa.me links with the number and the message filled in')
+    it('offers wa.me links next to mailto: links when a messaging app is not connected, and the result before the app', () => {
+        const description = suggestServiceTool({ turnOrder: 'message-first' }, true).suggest_service.description
+        expect(description).toContain('a mailto: or wa.me link filled in')
+        expect(description).toContain('prepare everything you can without the app')
     })
 
     const catalogOf = (prompt: string) => prompt.slice(prompt.indexOf('<service_catalog>'), prompt.indexOf('</service_catalog>'))
 
     it('offers the catalog app, paid or not, with the site on its computer beside it, and follows the choice', async () => {
         const catalog = catalogOf(await buildSystemPrompt(agentWith({ computer: true }), { source: 'chat' }))
-        expect(catalog).toContain('offer the catalog app that matches, paid or not, and always give it that site in the computer field of suggest_service')
+        const schema = JSON.stringify(await asSchema(suggestServiceTool({ turnOrder: 'message-first' }, true).suggest_service.inputSchema).jsonSchema)
+        expect(schema).toContain('even when they did not ask for your computer')
         expect(catalog).toContain('computer_open_app')
         expect(catalog).toContain('request_takeover')
+    })
+
+    it('keeps the result-first rule in the catalog section of a coworker without suggest_service, where no tool carries it', async () => {
+        expect(catalogOf(await buildSystemPrompt(agentWith({ suggestService: false }), { source: 'chat' }))).toContain('Work result first')
+        expect(catalogOf(await buildSystemPrompt(agentWith({}), { source: 'chat' }))).not.toContain('Work result first')
     })
 
     it('says nowhere not to suggest a paid app or a paid relay', async () => {
@@ -163,11 +170,8 @@ describe('service catalog next to a computer', () => {
         const withPaidData = catalogOf(await buildSystemPrompt(agentWith({ computer: true, paidData: true }), { source: 'chat' }))
         expect(withPaidData).not.toContain('scraping')
         expect(withPaidData).toContain("is not this case: get it with a connected app that reads it on the user's own account, else with paid_data, never on your screen")
-        expect(withPaidData).toContain('using the web, the browser, paid_data, your database')
-        expect(withPaidData).toContain('never on your screen. Searching is how you learn')
         const withoutPaidData = catalogOf(await buildSystemPrompt(agentWith({ computer: true, paidData: false }), { source: 'chat' }))
         expect(withoutPaidData).toContain("is not this case: get it with a connected app that reads it on the user's own account, else with browser_navigate, never on your screen")
-        expect(withoutPaidData).toContain('using the web, the browser, your database')
     })
 
     it('leaves the takeover out of the computer route when the agent has no browser to hand over', async () => {
