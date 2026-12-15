@@ -24,6 +24,8 @@ type PagesOptions = {
     // The General's pane stays the one it opened with, even once the list names a General: it sends a
     // message of its own on opening, and mounted again it would send it twice.
     holdGeneralPane?: boolean
+    // A coworker's General, every member's; the Chief of Staff's is the person's own.
+    sharedGeneral?: boolean
 }
 
 /**
@@ -32,7 +34,7 @@ type PagesOptions = {
  * route opens, the pane it mounts and what its first send names, the conversation picked on another
  * device, the header's thread actions, and the read of an unread conversation once it is on screen.
  */
-export function useConversationPages(list: LiveConversations, { agentId, sessionId, knownGeneralId = null, holdGeneralPane = false }: PagesOptions) {
+export function useConversationPages(list: LiveConversations, { agentId, sessionId, knownGeneralId = null, holdGeneralPane = false, sharedGeneral = true }: PagesOptions) {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -43,7 +45,20 @@ export function useConversationPages(list: LiveConversations, { agentId, session
     const [openedAsGeneral] = useState(() => opensGeneral(sessionId, knownGeneralId))
     const [bornId, setBornId] = useState<string | null>(null)
     const [bornGeneralId, setBornGeneralId] = useState<string | null>(null)
-    const { generalId, general, conversationId } = pageOf(conversations, { sessionId, knownGeneralId, openedAsGeneral, bornId })
+    // A General the hub no longer names since the screen opened was reset, here or elsewhere: the id the
+    // route carried is not it anymore.
+    const generalNamed = conversations.some(item => item.kind === 'general')
+    const routeGeneralId = loaded && list.fresh && !generalNamed ? null : knownGeneralId
+    const { generalId, general, conversationId } = pageOf(conversations, { sessionId, knownGeneralId: routeGeneralId, openedAsGeneral, bornId })
+    // Each time General goes, its pane mounts again empty, whichever key it had. Followed while rendering,
+    // so the pane mounts once on its new key.
+    const [restarts, setRestarts] = useState(0)
+    const [seenGeneralId, setSeenGeneralId] = useState(generalId)
+    if (generalId !== seenGeneralId) {
+        setSeenGeneralId(generalId)
+        if (seenGeneralId) setBornGeneralId(null)
+        if (seenGeneralId && !generalId) setRestarts(count => count + 1)
+    }
     const conversation = conversationId ? conversations.find(item => item.id === conversationId) : undefined
     const { resume, select: pickChat, dismiss: dismissResume, settle: settleResume } = useOpenChats(agentId, { openedOn: general ? null : conversationId, activeId: general ? null : (conversationId ?? undefined) })
     const generalThreads = useGeneralThreads(caller, agentId, conversations, list.complete)
@@ -110,7 +125,9 @@ export function useConversationPages(list: LiveConversations, { agentId, session
         conversation,
         // General has no id the app knows yet, and no list to say it has none: its page waits.
         waitingForGeneral: general && !generalId && !loaded,
-        paneKey: !openedAsGeneral ? 'thread' : holdGeneralPane ? GENERAL_PAGE_ID : generalPaneKey(generalId, bornGeneralId),
+        paneKey: !openedAsGeneral ? 'thread' : `${holdGeneralPane ? GENERAL_PAGE_ID : generalPaneKey(generalId, bornGeneralId)}${restarts ? `:${restarts}` : ''}`,
+        // General was started over while on screen: what it owed on opening is not owed again.
+        restarted: restarts > 0,
         initialSessionId: general ? generalId : sessionId,
         onSessionCreated: general ? onGeneralCreated : onThreadCreated,
         threadFeed: general ? generalThreads : undefined,
@@ -126,5 +143,7 @@ export function useConversationPages(list: LiveConversations, { agentId, session
                   onDeleteSession: () => threadArchive.remove(threadId),
               }
             : undefined,
+        // Only once General has a row, and never while it answers: that would cut the answer.
+        onResetGeneral: general && generalId && conversation?.status !== 'working' ? () => threadArchive.reset(generalId, sharedGeneral) : undefined,
     }
 }

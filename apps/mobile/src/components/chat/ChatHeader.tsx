@@ -35,6 +35,8 @@ type ChatHeaderProps = {
     onOpenDetails?: () => void
     // On General: opens the sheet of its threads; `waiting` counts those that wait on the person.
     threads?: { waiting: number; onOpen: () => void }
+    // On a General that has a row: start it over.
+    onResetGeneral?: () => void
     // On a thread the hub knows.
     onRenameSession?: () => void
     onArchiveSession?: () => void
@@ -59,15 +61,18 @@ function ThreadsButton({ waiting, onOpen }: { waiting: number; onOpen: () => voi
     )
 }
 
-export function ChatHeader({ coworker, conversation, running, onBack, onOpenDetails, threads, onRenameSession, onArchiveSession, onDeleteSession }: ChatHeaderProps) {
+export function ChatHeader({ coworker, conversation, running, onBack, onOpenDetails, threads, onResetGeneral, onRenameSession, onArchiveSession, onDeleteSession }: ChatHeaderProps) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const insets = useSafeAreaInsets()
     const pane = usePaneInsets({ clearWindowControls: true })
     const t = useTranslations('mobileChat.header')
     const { width: paneWidth } = usePaneSize()
-    const pillWidth = Math.min(PILL_MAX_WIDTH, paneWidth - pane.left - pane.right - 2 * (spacing.lg + GLASS_BUTTON_SIZE + spacing.sm))
     const general = conversation.kind === 'general'
+    // General's menu sits beside its threads button: the side across holds as much room, so the pill stays centred.
+    const generalMenu = general && !!threads && !!onResetGeneral
+    const sideWidth = GLASS_BUTTON_SIZE + (generalMenu ? GLASS_BUTTON_SIZE + spacing.sm : 0)
+    const pillWidth = Math.min(PILL_MAX_WIDTH, paneWidth - pane.left - pane.right - 2 * (spacing.lg + sideWidth + spacing.sm))
     const title = general ? t('general') : (conversation.title ?? t('newThread'))
     const loading = conversation.kind === 'thread' && conversation.loading
     const identityLabel = t('identityLabel', { name: coworker.name, title })
@@ -99,7 +104,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
             {/* Android's pill is opaque, not glass: what scrolls under it is hidden down to its bottom, then fades. */}
             <EdgeFade edge="top" height={insets.top + CHAT_HEADER_HEIGHT + 16} solid={Platform.OS === 'android' ? insets.top + spacing.xs + PILL_HEIGHT : undefined} />
             <View pointerEvents="box-none" style={{ paddingTop: insets.top + spacing.xs, paddingLeft: spacing.lg + pane.left, paddingRight: spacing.lg + pane.right, flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                {onBack ? <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} /> : <View style={{ width: GLASS_BUTTON_SIZE }} />}
+                <View style={{ width: sideWidth, alignItems: 'flex-start' }}>{onBack && <GlassButton symbol="chevron-left" label={t('back')} onPress={onBack} />}</View>
                 <View pointerEvents="box-none" style={{ flex: 1, alignItems: 'center' }}>
                     {onOpenDetails ? (
                         <Pressable onPress={onOpenDetails} accessibilityRole="button" accessibilityLabel={identityLabel} accessibilityHint={t('coworkerDetails')}>
@@ -112,7 +117,16 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
                     )}
                 </View>
                 {general && threads ? (
-                    <ThreadsButton waiting={threads.waiting} onOpen={threads.onOpen} />
+                    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+                        {generalMenu && (
+                            <NativeMenu glass="circle" label={t('generalActions')} trigger={<CircleTrigger symbol="ellipsis" />}>
+                                <MenuSection>
+                                    <MenuItem label={t('resetGeneral')} icon="refresh-cw" onPress={onResetGeneral} />
+                                </MenuSection>
+                            </NativeMenu>
+                        )}
+                        <ThreadsButton waiting={threads.waiting} onOpen={threads.onOpen} />
+                    </View>
                 ) : hasMenu ? (
                     <NativeMenu glass="circle" label={t('threadActions')} trigger={<CircleTrigger symbol="ellipsis" />}>
                         {(onRenameSession || onArchiveSession) && (

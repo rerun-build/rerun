@@ -1,12 +1,12 @@
 import { Alert } from 'react-native'
 import { useTranslations } from 'use-intl'
 
-import { archiveConversation, deleteConversation } from '@/api/chat'
+import { archiveConversation, deleteConversation, resetGeneral } from '@/api/chat'
 import { useAuth } from '@/auth/AuthProvider'
 import * as Haptics from '@/lib/haptics'
 
-// Archives or deletes the thread on screen from the chat's header. Its page leaves the row once the hub
-// took it, the way closing it does; a refusal says why and leaves it there.
+// Archives or deletes the thread on screen from the chat's header, or starts General over. Its page
+// leaves the row once the hub took it, the way closing it does; a refusal says why and leaves it there.
 export function useConversationArchive({ onGone, reload }: { onGone: (id: string) => void; reload: () => Promise<unknown> }) {
     const t = useTranslations('mobileChat.header')
     const tCommon = useTranslations('mobileCommon')
@@ -14,12 +14,13 @@ export function useConversationArchive({ onGone, reload }: { onGone: (id: string
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
 
-    const settle = (id: string, act: typeof archiveConversation, failedTitle: string) => {
+    // `gone`: a thread leaves the screen; a General started over stays there, empty once the list is read again.
+    const settle = (id: string, act: typeof archiveConversation, failedTitle: string, gone = true) => {
         if (!accessToken || workspaceId === undefined) return
         act({ accessToken, workspaceId }, id)
             .then(() => {
                 Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
-                onGone(id)
+                if (gone) onGone(id)
                 return reload()
             })
             .catch((err: unknown) => Alert.alert(failedTitle, err instanceof Error ? err.message : tCommon('errors.tryAgainShortly')))
@@ -33,5 +34,12 @@ export function useConversationArchive({ onGone, reload }: { onGone: (id: string
             { text: t('deleteConversation'), style: 'destructive', onPress: () => settle(id, deleteConversation, t('deleteFailed')) },
         ])
 
-    return { archive, remove }
+    // `shared`: a coworker's General, which starts over for every member.
+    const reset = (id: string, shared: boolean) =>
+        Alert.alert(t('resetTitle'), shared ? t('resetMessage') : t('resetMessageOwn'), [
+            { text: tCommon('actions.cancel'), style: 'cancel' },
+            { text: t('resetConfirm'), onPress: () => settle(id, resetGeneral, t('resetFailed'), false) },
+        ])
+
+    return { archive, remove, reset }
 }

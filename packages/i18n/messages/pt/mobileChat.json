@@ -3,6 +3,9 @@
         "attach": "Anexar",
         "camera": "Câmera",
         "coworkers": "Coworkers",
+        "people": "Pessoas",
+        "coworkersAndPeople": "Coworkers e pessoas",
+        "cantSee": "Não vê {box}",
         "discardRecording": "Descartar gravação",
         "files": "Arquivos",
         "modelLabel": "Modelo, {model}",
@@ -47,9 +50,6 @@
                 "description": "Pergunta rápida, seu coworker continua trabalhando"
             }
         },
-        "people": "Pessoas",
-        "coworkersAndPeople": "Coworkers e pessoas",
-        "cantSee": "Não vê {box}",
         "defaultFor": "Padrão para {name}"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "As mensagens dele somem para sempre. Arquive-o em vez disso para mantê-las.",
         "deleteTitle": "Excluir este tópico?",
         "general": "Geral",
+        "generalActions": "Ações de Geral",
         "identityLabel": "{name}, {title}",
         "newThread": "Novo tópico",
         "rename": "Renomear",
         "renameConversation": "Renomear conversa",
         "renameFailed": "Não foi possível renomear",
+        "resetConfirm": "Redefinir",
+        "resetFailed": "Não foi possível redefinir",
+        "resetGeneral": "Redefinir Geral",
+        "resetMessage": "Apaga a conversa para todos.",
+        "resetMessageOwn": "Apaga a sua conversa.",
+        "resetTitle": "Redefinir Geral?",
         "save": "Salvar",
         "threadActions": "Ações do tópico",
         "threads": "Tópicos",

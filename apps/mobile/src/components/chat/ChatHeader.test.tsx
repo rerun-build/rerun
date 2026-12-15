@@ -42,6 +42,21 @@ describe('the header of General', () => {
     })
 })
 
+describe('the menu of General', () => {
+    it('starts General over from its menu, beside the threads', async () => {
+        const reset = jest.fn()
+        await render(<ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} onBack={() => {}} threads={{ waiting: 0, onOpen: () => {} }} onResetGeneral={reset} />)
+        expect(screen.getByLabelText('Threads')).toBeTruthy()
+        await fireEvent.press(screen.getByText('Reset General'))
+        expect(reset).toHaveBeenCalledTimes(1)
+    })
+
+    it('has nothing to offer before General has a row', async () => {
+        await render(<ChatHeader coworker={coworker} conversation={{ kind: 'general' }} running={false} threads={{ waiting: 0, onOpen: () => {} }} />)
+        expect(screen.queryByText('Reset General')).toBeNull()
+    })
+})
+
 describe('the header of a thread', () => {
     it('names the thread beside the coworker and acts on it', async () => {
         const rename = jest.fn()

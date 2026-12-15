@@ -3,6 +3,9 @@
         "attach": "Joindre",
         "camera": "Appareil photo",
         "coworkers": "Coworkers",
+        "people": "Personnes",
+        "coworkersAndPeople": "Coworkers et personnes",
+        "cantSee": "Ne voit pas {box}",
         "discardRecording": "Supprimer l'enregistrement",
         "files": "Fichiers",
         "modelLabel": "Modèle, {model}",
@@ -47,9 +50,6 @@
                 "description": "Question rapide, votre coworker continue de travailler"
             }
         },
-        "people": "Personnes",
-        "coworkersAndPeople": "Coworkers et personnes",
-        "cantSee": "Ne voit pas {box}",
         "defaultFor": "Par défaut pour {name}"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "Ses messages disparaissent pour de bon. Archivez-le plutôt pour les garder.",
         "deleteTitle": "Supprimer ce fil ?",
         "general": "Général",
+        "generalActions": "Actions de Général",
         "identityLabel": "{name}, {title}",
         "newThread": "Nouveau fil",
         "rename": "Renommer",
         "renameConversation": "Renommer la conversation",
         "renameFailed": "Impossible de renommer",
+        "resetConfirm": "Réinitialiser",
+        "resetFailed": "Échec de la réinitialisation",
+        "resetGeneral": "Réinitialiser Général",
+        "resetMessage": "Efface la conversation pour tout le monde.",
+        "resetMessageOwn": "Efface votre conversation.",
+        "resetTitle": "Réinitialiser Général ?",
         "save": "Enregistrer",
         "threadActions": "Actions du fil",
         "threads": "Fils",
