@@ -11,6 +11,7 @@ import { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { track } from '@/lib/analytics'
 
 import { readCallPrefs } from './call-prefs'
+import { startCallAudio, stopCallAudio } from './call-presence'
 import { CallSession } from './session'
 
 // The tag the recognizer hears the app's language in: the phone's own variant of it when it has one
@@ -62,6 +63,7 @@ export function useCall(agentId: string, _name: string) {
     useEffect(() => {
         let live = true
         const who = endRef.current.caller
+        startCallAudio()
         const asked = who
             ? startCall(who, agentId, callId).catch(error => {
                   console.warn('[call] not started on the hub, the phone speaks', error)
@@ -74,6 +76,7 @@ export function useCall(agentId: string, _name: string) {
         })
         return () => {
             live = false
+            stopCallAudio()
             const summary = session.summary()
             const pickedUp = session.getSnapshot().pickedUpAt !== null
             session.dispose()

@@ -53,6 +53,10 @@ export class Listener {
             addsPunctuation: true,
             requiresOnDeviceRecognition: this.onDevice,
             volumeChangeEventOptions: { enabled: true, intervalMillis: MIC_LEVEL_MS },
+            // Voice processing takes the coworker's voice out of the microphone, so the caller can talk
+            // over it; the recognizer's own `measurement` mode would also play the answer faintly.
+            iosCategory: { category: 'playAndRecord', categoryOptions: ['defaultToSpeaker', 'allowBluetooth'], mode: 'voiceChat' },
+            iosVoiceProcessingEnabled: true,
         })
     }
 
