@@ -33,6 +33,31 @@
                                         "minLength": 1,
                                         "type": "string"
                                     },
+                                    "call": {
+                                        "properties": {
+                                            "id": {
+                                                "maxLength": 64,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "language": {
+                                                "maxLength": 16,
+                                                "minLength": 2,
+                                                "type": "string"
+                                            },
+                                            "thinking": {
+                                                "enum": [
+                                                    "on",
+                                                    "off"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "id"
+                                        ],
+                                        "type": "object"
+                                    },
                                     "connectionId": {
                                         "type": "string"
                                     },
@@ -517,6 +542,31 @@
                         "application/json": {
                             "schema": {
                                 "properties": {
+                                    "call": {
+                                        "properties": {
+                                            "id": {
+                                                "maxLength": 64,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "language": {
+                                                "maxLength": 16,
+                                                "minLength": 2,
+                                                "type": "string"
+                                            },
+                                            "thinking": {
+                                                "enum": [
+                                                    "on",
+                                                    "off"
+                                                ],
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "id"
+                                        ],
+                                        "type": "object"
+                                    },
                                     "connectionId": {
                                         "type": "string"
                                     },
@@ -16201,6 +16251,224 @@
                     }
                 },
                 "x-mobile-api": "listWorkspaces"
+            }
+        },
+        "/api/voice/call": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentId": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "callId": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "agentId",
+                                    "callId"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "speech": {
+                                            "type": "boolean"
+                                        },
+                                        "token": {
+                                            "nullable": true,
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "token",
+                                        "speech"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "startCall"
+            }
+        },
+        "/api/voice/call/end": {
+            "post": {
+                "parameters": [],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "agentId": {
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
+                                    "callId": {
+                                        "maxLength": 64,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    }
+                                },
+                                "required": [
+                                    "agentId",
+                                    "callId"
+                                ],
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "closed": {
+                                            "type": "boolean"
+                                        }
+                                    },
+                                    "required": [
+                                        "closed"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "endCall"
+            }
+        },
+        "/api/voice/speak": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "token",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "text",
+                        "required": true,
+                        "schema": {
+                            "maxLength": 600,
+                            "minLength": 1,
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "voice",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "lang",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "in": "query",
+                        "name": "prev",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/octet-stream": {
+                                "schema": {
+                                    "format": "binary",
+                                    "type": "string"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "501": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": {},
+                                    "properties": {
+                                        "error": {
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "error"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "A failure the app tells apart"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "speakSentence"
             }
         },
         "/api/voice/transcribe": {

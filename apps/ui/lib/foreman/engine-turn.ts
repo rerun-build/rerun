@@ -11,7 +11,7 @@ import { mintForemanHubToken } from './hub-token'
 import type { ForemanState } from './phase'
 import { drawsPlanCard } from './subscription-offer'
 
-type ForemanTurnChoice = Pick<ChatParams, 'connectionId' | 'model' | 'effort' | 'source'> & { greeting?: boolean; typed?: boolean }
+type ForemanTurnChoice = Pick<ChatParams, 'connectionId' | 'model' | 'effort' | 'source' | 'call'> & { greeting?: boolean; typed?: boolean }
 
 // What the engine is handed with every message to the Chief of Staff, whoever sends it: the
 // instructions and the tools of where the workspace stands now, with a token that carries this

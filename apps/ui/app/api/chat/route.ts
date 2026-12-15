@@ -17,7 +17,7 @@ import { seedSessionTitle } from '@/lib/chat/session-title'
 import { preferredLanguage } from '@/lib/foreman/language'
 import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { bestEffort, FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource } from '@rerun/contracts'
+import { bestEffort, FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 
 type ChatRequestBody = {
@@ -27,6 +27,7 @@ type ChatRequestBody = {
     connectionId?: string
     model?: string
     effort?: unknown
+    call?: unknown
     source?: SessionSource
     queued?: boolean
     // `general` opens the coworker's main conversation when no `sessionId` names it yet. Read only
@@ -79,6 +80,8 @@ export async function POST(request: Request) {
     // coworker's own effort.
     const effort = reasoningEffortSchema.nullable().optional().catch(undefined).parse(body.effort)
     let { sessionId } = body
+    // A call this hub cannot read is dropped: the turn still goes, the usual way.
+    const call = voiceCallSchema.optional().catch(undefined).parse(body.call)
 
     if (typeof agentId !== 'string') {
         return Response.json({ error: 'Missing coworker id' }, { status: 400 })
@@ -132,7 +135,9 @@ export async function POST(request: Request) {
     // after the setup it starts, never after a summary of its guide.
     const install = parseInstallMessage(text)
     const quoted = parseQuote(text)
-    const sessionTitleSeed = install ? installSessionTitle(install.agentName) : stripVoiceMarker(stripAttachmentsRef(quoted?.text ?? text)) || (quoted?.quote.text ?? '')
+    // A call opens on the cue of its pick-up, which nobody said: it is named a call, never after the cue.
+    const pickUp = isCallPickUp(text)
+    const sessionTitleSeed = install ? installSessionTitle(install.agentName) : pickUp ? CALL_SESSION_TITLE : stripVoiceMarker(stripAttachmentsRef(quoted?.text ?? text)) || (quoted?.quote.text ?? '')
 
     // A tab that opens General before anyone spoke in it has no session id: the row may still exist,
     // written by another tab or another member a moment ago, and then it is the one to continue.
@@ -182,11 +187,11 @@ export async function POST(request: Request) {
         sender: actor,
         author,
         queued: queued === true,
-        engine: async () => ({ ...choice, ...privateSetup, source, callableAgentIds: await callablePromise, ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
+        engine: async () => ({ ...choice, ...privateSetup, ...(call && { call }), source, callableAgentIds: await callablePromise, ...(replaceFrom && { replaceFrom }), install: !!install && isNew, userLanguage: install && isNew ? (preferredLanguage(request.headers.get('accept-language')) ?? undefined) : undefined }),
         conversationId: sessionId,
         engineSessionId,
         log: `agent=${agentId}`,
-        preview: install ? null : text,
+        preview: install || pickUp ? null : text,
         sessionGone: sessionNotFound,
         // Started now and not awaited: the response is the coworker's stream, which `after` would wait
         // out, and the teammate has to hear of it while the coworker is still answering. Loaded here, so
@@ -206,10 +211,10 @@ export async function POST(request: Request) {
             return Response.json({ error: 'install_in_flight', sessionId: installSessionId }, { status: 409 })
         },
         open: async newEngineSessionId => {
-            const rowId = await createSessionRow(agentId, newEngineSessionId, sessionTitleSeed, null, source, general ? 'general' : 'thread', install ? null : sessionTitleSeed)
+            const rowId = await createSessionRow(agentId, newEngineSessionId, sessionTitleSeed, null, source, general ? 'general' : 'thread', install || pickUp ? null : sessionTitleSeed)
             // General keeps its name; a thread is named after what it opens with, unless someone
             // renamed it while the title was being written.
-            if (!install && !general) {
+            if (!install && !general && !pickUp) {
                 bestEffort(
                     generateSessionTitle(sessionTitleSeed).then(async title => {
                         await createServiceRoleClient().from('sessions').update<Database['public']['Tables']['sessions']['Update']>({ title }).eq('id', rowId).eq('title', seedSessionTitle(sessionTitleSeed))

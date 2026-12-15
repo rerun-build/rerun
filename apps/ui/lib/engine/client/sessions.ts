@@ -1,4 +1,4 @@
-import { MESSAGE_NOT_FOUND, sideQuestionErrorOf, sideQuestionReplySchema, type ForemanBrief, type MessageAuthor, type ReasoningEffort, type SideQuestionError, type SideQuestionRequest } from '@rerun/contracts'
+import { MESSAGE_NOT_FOUND, sideQuestionErrorOf, sideQuestionReplySchema, type ForemanBrief, type MessageAuthor, type ReasoningEffort, type SideQuestionError, type SideQuestionRequest, type VoiceCall } from '@rerun/contracts'
 
 import { pageOfMessages, type EngineMessagePage, type MessagePageQuery } from '../message-page'
 import { engineDeletedMessagesSchema, engineMessagesListSchema, engineSessionSchema, engineSessionsListSchema, type EngineConnection, type EngineMessage, type EngineSession, type SessionSource } from '../types'
@@ -64,7 +64,7 @@ export async function deleteSession(conn: EngineConnection, agentId: string, ses
 // the caller can read the `x-session-id` header and pipe the body straight through to the browser.
 // `teamRequests` comes from `offersTeamRequests` on the server: this module also lands in the browser
 // bundle, so it cannot read a workspace's brand itself.
-export async function chat(conn: EngineConnection, agentId: string, params: { sessionId?: string; message: string; connectionId?: string; model?: string; effort?: ReasoningEffort | null; source?: SessionSource; foreman?: ForemanBrief; author?: MessageAuthor; install?: boolean; userLanguage?: string; callableAgentIds?: string[]; teamRequests?: boolean; replaceFrom?: string; privateSetup?: boolean }): Promise<Response> {
+export async function chat(conn: EngineConnection, agentId: string, params: { sessionId?: string; message: string; connectionId?: string; model?: string; effort?: ReasoningEffort | null; source?: SessionSource; foreman?: ForemanBrief; author?: MessageAuthor; install?: boolean; userLanguage?: string; callableAgentIds?: string[]; teamRequests?: boolean; replaceFrom?: string; privateSetup?: boolean; call?: VoiceCall }): Promise<Response> {
     return fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/chat`, {
         method: 'POST',
         headers: buildHeaders(conn),
@@ -99,4 +99,12 @@ export async function reconnectRun(conn: EngineConnection, agentId: string, runI
         headers: buildHeaders(conn),
         signal: AbortSignal.timeout(CHAT_TIMEOUT_MS),
     })
+}
+
+// Lets go of the CLI a voice call kept open on the engine. An engine that predates calls answers 404:
+// it kept nothing open.
+export async function endCall(conn: EngineConnection, agentId: string, callId: string): Promise<boolean> {
+    const res = await fetchEngine(`${conn.baseUrl}/agents/${encodeURIComponent(agentId)}/call/end`, { method: 'POST', headers: buildHeaders(conn), body: JSON.stringify({ callId }), signal: AbortSignal.timeout(DEFAULT_TIMEOUT_MS) })
+    if (!res.ok) return false
+    return ((await res.json().catch(() => ({}))) as { closed?: boolean }).closed === true
 }

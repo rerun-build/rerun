@@ -1,0 +1,34 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+import { seal } from '@/lib/oauth/mobile-ticket'
+
+import { callTokenValid, mintCallToken } from './call-token'
+
+describe('the token of a call', () => {
+    beforeEach(() => vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'test-secret'))
+    afterEach(() => vi.unstubAllEnvs())
+
+    it('opens the voice of the call it was signed for', () => {
+        expect(callTokenValid(mintCallToken({ workspaceId: 7, agentId: 'agent-scout', callId: 'call-1' }))).toBe(true)
+    })
+
+    it('refuses a token tampered with, missing, or signed for something else', () => {
+        const token = mintCallToken({ workspaceId: 7, agentId: 'agent-scout', callId: 'call-1' })!
+        expect(callTokenValid(`${token}x`)).toBe(false)
+        expect(callTokenValid(undefined)).toBe(false)
+        expect(callTokenValid(seal({ kind: 'ticket', jti: 'x' }, 60_000))).toBe(false)
+    })
+
+    it('expires', () => {
+        vi.useFakeTimers()
+        const token = mintCallToken({ workspaceId: 7, agentId: 'agent-scout', callId: 'call-1' })
+        vi.advanceTimersByTime(2 * 60 * 60 * 1000 + 1)
+        expect(callTokenValid(token)).toBe(false)
+        vi.useRealTimers()
+    })
+
+    it('is not minted on a hub with nothing to sign with', () => {
+        vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', '')
+        expect(mintCallToken({ workspaceId: 7, agentId: 'agent-scout', callId: 'call-1' })).toBeNull()
+    })
+})

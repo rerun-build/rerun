@@ -1,0 +1,29 @@
+import type { CallVoice } from '@rerun/contracts'
+
+// What a coworker says on a call, read out loud by ElevenLabs. The hub only speaks when it holds a
+// key: without one (a self-hosted install that set none), the phone reads the answer with its own voice.
+const ELEVENLABS_ENDPOINT = 'https://api.elevenlabs.io/v1/text-to-speech'
+const ELEVENLABS_MODEL = 'eleven_flash_v2_5'
+// 64 kbit/s: the first bytes of a short sentence arrive sooner than at 128, with no audible loss on a phone.
+const ELEVENLABS_FORMAT = 'mp3_44100_64'
+const ELEVENLABS_SETTINGS = { stability: 0.45, similarity_boost: 0.8, style: 0, use_speaker_boost: true, speed: 1.05 }
+export const SPEAK_CONTEXT_CHARS = 300
+
+export function speechAvailable(): boolean {
+    return Boolean(process.env.ELEVENLABS_API_KEY)
+}
+
+// `previous` is what the voice said just before: ElevenLabs reads the new sentence in its continuity,
+// so an answer said a sentence at a time keeps one intonation instead of restarting at each full stop.
+// Without `language`, a voice reads another language with its own accent.
+export async function speechStream(text: string, voice: CallVoice, language: string, previous: string | null, signal?: AbortSignal): Promise<ReadableStream<Uint8Array>> {
+    const apiKey = process.env.ELEVENLABS_API_KEY
+    if (!apiKey) throw new Error('ELEVENLABS_API_KEY is not set')
+    const body = { text, model_id: ELEVENLABS_MODEL, voice_settings: ELEVENLABS_SETTINGS, language_code: language, ...(previous && { previous_text: previous.slice(-SPEAK_CONTEXT_CHARS) }) }
+    const res = await fetch(`${ELEVENLABS_ENDPOINT}/${voice.elevenLabsId}/stream?output_format=${ELEVENLABS_FORMAT}`, { method: 'POST', headers: { 'xi-api-key': apiKey, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal })
+    if (!res.ok || !res.body) {
+        const detail = await res.text().catch(() => '')
+        throw new Error(`Speech failed (${res.status})${detail ? `: ${detail.slice(0, 200)}` : ''}`)
+    }
+    return res.body
+}

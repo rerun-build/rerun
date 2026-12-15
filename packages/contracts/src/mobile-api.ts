@@ -66,6 +66,7 @@ import { sessionSourceSchema } from './session.js'
 import { skillProposalDecideRequestSchema, skillProposalSchema, skillProposalsListSchema } from './skill-proposal.js'
 import { skillSummariesViewSchema } from './skill.js'
 import { attachVaultAccountInputSchema, coworkerVaultAccountsSchema } from './vault.js'
+import { voiceCallSchema } from './voice-call.js'
 
 // The bodies and queries of the calls that had no schema of their own: the hub read them by hand, or
 // declared them in its route file, and the app sent an object literal.
@@ -118,6 +119,8 @@ export const hubChatRequestSchema = z.object({
     // The message this one replaces with everything after it (an edited message, a reply asked
     // again), by the id the transcript gives it. 409 `engine_outdated` on a machine that predates it.
     replaceFrom: z.string().optional(),
+    // A turn of a voice call.
+    call: voiceCallSchema.optional(),
 })
 
 export const chatResumeQuerySchema = z.object({ agentId: z.string(), runId: z.string() })
@@ -129,6 +132,7 @@ export const hubForemanChatRequestSchema = z.object({
     queued: z.boolean().optional(),
     connectionId: z.string().optional(),
     model: z.string().optional(),
+    call: voiceCallSchema.optional(),
 })
 
 // `paged=1`: only the last turns of the transcript, and the `olderCursor` of the turns above them.
@@ -153,6 +157,20 @@ export const foremanFileQuerySchema = z.object({ sessionId: z.string(), path: z.
 export const transcribeQuerySchema = z.object({ format: z.string() })
 
 export const transcriptionSchema = z.object({ text: z.string() })
+
+// A call names itself to the hub when it starts and when it hangs up. `token` signs the sentences the
+// call asks to hear, so each one skips checking the caller; null on a hub with nothing to sign with,
+// where the sentences carry the caller's headers instead. `speech: false`: the hub holds no voice,
+// the phone speaks with its own.
+export const callRequestSchema = z.object({ agentId: z.string().min(1), callId: voiceCallSchema.shape.id })
+export const startedCallSchema = z.object({ token: z.string().nullable(), speech: z.boolean() })
+export const endedCallSchema = z.object({ closed: z.boolean() })
+
+export const SPEAK_MAX_CHARS = 600
+
+// One sentence of a call, read out loud. `voice` is an id of CALL_VOICES, `lang` the app's locale,
+// `prev` what the voice said just before, so the sentence keeps its intonation.
+export const speakQuerySchema = z.object({ token: z.string().optional(), text: z.string().min(1).max(SPEAK_MAX_CHARS), voice: z.string(), lang: z.string(), prev: z.string().optional() })
 
 const accountDeletionRefusalSchema = z.looseObject({ error: z.string(), reason: z.string().optional(), blockers: z.array(z.object({ workspaceId: z.number(), name: z.string() })).optional() })
 
@@ -365,6 +383,9 @@ export const mobileApi = {
     readAgentFile: hubEndpoint({ method: 'GET', path: '/api/files/raw', query: agentFileQuerySchema, response: 'bytes' }),
     readForemanFile: hubEndpoint({ method: 'GET', path: '/api/foreman/files/raw', query: foremanFileQuerySchema, response: 'bytes' }),
     transcribeVoice: hubEndpoint({ method: 'POST', path: '/api/voice/transcribe', query: transcribeQuerySchema, body: 'bytes', response: transcriptionSchema }),
+    startCall: hubEndpoint({ method: 'POST', path: '/api/voice/call', body: callRequestSchema, response: startedCallSchema }),
+    endCall: hubEndpoint({ method: 'POST', path: '/api/voice/call/end', body: callRequestSchema, response: endedCallSchema }),
+    speakSentence: hubEndpoint({ method: 'GET', path: '/api/voice/speak', query: speakQuerySchema, response: 'bytes', errors: { 501: hubErrorSchema } }),
 } satisfies Record<string, HubEndpoint>
 
 export type MobileApi = typeof mobileApi

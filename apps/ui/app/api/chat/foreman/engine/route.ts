@@ -1,4 +1,4 @@
-import { FOREMAN_AGENT_ID, parseHitlReply, reasoningEffortSchema, SESSION_ARCHIVED, type SessionKind } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, isCallPickUp, parseHitlReply, reasoningEffortSchema, SESSION_ARCHIVED, type SessionKind, voiceCallSchema } from '@rerun/contracts'
 
 import { actorFromContext, assertRunInReach, runSessionsInReach } from '@/app/api/_auth/access'
 import { resolveAgentTarget, type AgentChatTarget } from '@/app/api/_services/chat.service'
@@ -29,7 +29,7 @@ import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
 // does for an agent. The model is picked as
 // for an agent, a Claude or Codex subscription included, which the hub cannot reach.
 
-type EngineForemanBody = { sessionId?: unknown; text?: unknown; connectionId?: unknown; model?: unknown; effort?: unknown; queued?: unknown; kind?: unknown }
+type EngineForemanBody = { sessionId?: unknown; text?: unknown; connectionId?: unknown; model?: unknown; effort?: unknown; queued?: unknown; kind?: unknown; call?: unknown }
 
 function requestedKind(kind: unknown): SessionKind | null {
     return kind === 'general' || kind === 'thread' ? kind : null
@@ -69,6 +69,8 @@ export async function POST(req: Request): Promise<Response> {
     const model = typeof body.model === 'string' ? body.model : undefined
     const effort = reasoningEffortSchema.nullable().optional().catch(undefined).parse(body.effort)
     const queued = body.queued === true
+    // A call this hub cannot read is dropped: the turn still goes, the usual way.
+    const call = voiceCallSchema.optional().catch(undefined).parse(body.call)
 
     // The zone only helps the Chief of Staff: a request it cannot be read from still sends.
     const timezone = await requestTimeZone().catch(() => undefined)
@@ -121,11 +123,11 @@ export async function POST(req: Request): Promise<Response> {
         sender: ctx,
         author: await messageAuthorOf(ctx, timezone),
         queued,
-        engine: () => foremanTurnParams(ctx, state, target, { connectionId, model, effort, source: 'dashboard', greeting, typed: !greeting && !parseHitlReply(text) }),
+        engine: () => foremanTurnParams(ctx, state, target, { connectionId, model, effort, source: 'dashboard', call, greeting, typed: !greeting && !parseHitlReply(text) }),
         conversationId: sessionId,
         engineSessionId: existing?.engineSessionId ?? undefined,
         log: 'agent=foreman',
-        preview: greeting ? null : text,
+        preview: greeting || isCallPickUp(text) ? null : text,
         // The first words the welcome page left owed, and the one relaunch of the plan card where it is
         // drawn, are spent once the engine took the turn.
         started: async () => {

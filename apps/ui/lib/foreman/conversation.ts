@@ -1,6 +1,6 @@
 import 'server-only'
 
-import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure } from '@rerun/contracts'
+import { ATTENTION_STATUSES, bestEffort, CONVERSATION_LIST_MAX, engineMessageIdOf, FOREMAN_AGENT_ID, isUuid, MESSAGE_PAGE_TURNS, type Conversation, type ConversationListPage, type SessionKind, type SessionSource, type SessionStatus, reportBestEffortFailure, CALL_SESSION_TITLE, isCallPickUp } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 
 import { workspaceFounderUserId, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -291,7 +291,9 @@ export async function sweepForemanThreads(ctx: WorkspaceContext): Promise<void> 
 // tabs raced to open it, and the one that lost is told which row won so the message can start over there.
 export async function startEngineConversation(ctx: WorkspaceContext, sessionId: string, engineSessionId: string, firstText: string, kind: SessionKind, source: SessionSource = 'dashboard'): Promise<void> {
     const supabase = createServiceRoleClient()
-    const seed = stripVoiceMarker(stripAttachmentsRef(firstText)).trim()
+    // A call opens on the cue of its pick-up, which nobody said: it is named a call, never after the cue.
+    const pickUp = isCallPickUp(firstText)
+    const seed = pickUp ? CALL_SESSION_TITLE : stripVoiceMarker(stripAttachmentsRef(firstText)).trim()
     const { error } = await supabase.from('sessions').insert<SessionInsert>({
         id: sessionId,
         ...(await ownedBy(ctx)),
@@ -300,7 +302,7 @@ export async function startEngineConversation(ctx: WorkspaceContext, sessionId: 
         status: 'working',
         source,
         title: kind === 'general' ? GENERAL_SESSION_TITLE : seedSessionTitle(seed),
-        first_message: kind === 'general' ? null : seed.slice(0, FIRST_MESSAGE_MAX_CHARS) || null,
+        first_message: kind === 'general' || pickUp ? null : seed.slice(0, FIRST_MESSAGE_MAX_CHARS) || null,
     })
     if (error) {
         if (kind === 'general' && error.code === UNIQUE_VIOLATION) {
@@ -313,7 +315,7 @@ export async function startEngineConversation(ctx: WorkspaceContext, sessionId: 
 
     // General keeps its name; a thread is named after what it opens with, unless someone renamed it
     // first. Not awaited: the stream is waiting on this row, not on its title.
-    if (kind === 'general' || !seed) return
+    if (kind === 'general' || pickUp || !seed) return
     bestEffort(
         generateSessionTitle(seed).then(async title => {
             if (!title) return
