@@ -18,6 +18,8 @@ const { sent, stream, prep, curator, recalls } = vi.hoisted(() => ({
         toolsGate: null as Promise<void> | null,
         closeError: null as Error | null,
         onContext: null as ((ctx: { abortSignal?: AbortSignal }) => void) | null,
+        // Called as a turn starts to settle, before anything of it is written.
+        onFileRunWrites: null as (() => void) | null,
         callTargets: [] as string[],
         // The MCP tools of the run and, when it holds them back, the catalog `buildTools` hands the loop.
         mcp: null as { tools: Record<string, unknown>; heldBackMcp?: unknown; heldBackTools?: unknown } | null,
@@ -44,6 +46,17 @@ vi.mock('./notify.js', async importOriginal => ({
         return { delivered: true }
     },
 }))
+
+vi.mock('../brain/files.js', async importOriginal => {
+    const actual = await importOriginal<typeof import('../brain/files.js')>()
+    return {
+        ...actual,
+        fileRunWrites: async (...args: Parameters<typeof actual.fileRunWrites>) => {
+            prep.onFileRunWrites?.()
+            return actual.fileRunWrites(...args)
+        },
+    }
+})
 
 vi.mock('./curator.js', () => ({
     runCurator: async (...args: unknown[]) => {
@@ -199,6 +212,7 @@ describe('run loop paths', () => {
         prep.toolsGate = null
         prep.closeError = null
         prep.onContext = null
+        prep.onFileRunWrites = null
         prep.mcp = null
         curator.calls = []
         recalls.length = 0
@@ -966,19 +980,62 @@ describe('run loop paths', () => {
                     keys: { CLAUDE_CODE_OAUTH_TOKEN: 'spawn-token', CLAUDE_CODE_OAUTH_REFRESH_TOKEN: 'refresh-token', CLAUDE_CODE_OAUTH_EXPIRES_AT: String(Date.now() + 8 * 3_600_000) },
                 })
 
-            it('reads a 401 on a token renewed mid-run as an interruption, not a signed-out connection', async () => {
+            // RER-1188: a five-hour turn outlived its token, and the run failed instead of going on.
+            it('picks a turn whose token was renewed mid-run back up on a fresh CLI, in the same run', async () => {
                 const cnx = await claudeSignIn()
-                stream.parts = revoked()
+                stream.turns = [revoked(), textTurn('carried on')]
                 stream.beforeStream = () => {
                     cnx.env.CLAUDE_CODE_OAUTH_TOKEN = 'renewed-token'
                 }
 
-                const { outcome } = await run('renewed under the run', { override: { connectionId: cnx.id } })
+                const { started, outcome } = await run('renewed under the run', { override: { connectionId: cnx.id } })
                 stream.beforeStream = null
 
+                expect(outcome.kind).toBe('done')
+                expect(stream.calls).toHaveLength(2)
+                expect((await getRun(id, started.runId))?.status).toBe('done')
+                expect(completions()).toHaveLength(1)
+                expect(completions()[0]).toMatchObject({ runId: started.runId, message: 'carried on' })
+                expect(isCredentialRejected(cnx.id)).toBe(false)
+            })
+
+            it('reads a second renewal in the same run as an interruption, without starting again', async () => {
+                const cnx = await claudeSignIn()
+                stream.parts = revoked()
+                let renewals = 0
+                stream.beforeStream = () => {
+                    cnx.env.CLAUDE_CODE_OAUTH_TOKEN = `renewed-token-${++renewals}`
+                }
+
+                const { outcome } = await run('renewed twice', { override: { connectionId: cnx.id } })
+                stream.beforeStream = null
+
+                expect(stream.calls).toHaveLength(2)
                 expect(outcome.errorCode).toBe('provider_auth_renewed')
                 expect(outcome.error).toContain('interrupted: Claude sign-in renewed during the run')
                 expect(isCredentialRejected(cnx.id)).toBe(false)
+            })
+
+            it('does not pick the turn back up when Stop lands while it settles', async () => {
+                const cnx = await claudeSignIn()
+                stream.parts = revoked()
+                const session = await createSession(id, 'stopped while renewed')
+                const row = await startRun(id, session.id)
+                claimSession(session.id, row.id)
+                stream.beforeStream = () => {
+                    cnx.env.CLAUDE_CODE_OAUTH_TOKEN = 'renewed-token'
+                }
+                prep.onFileRunWrites = () => {
+                    prep.onFileRunWrites = null
+                    void abortRun(row.id)
+                }
+
+                const started = await runAgent(await getAgent(id), session.id, 'stopped while renewed', { connectionId: cnx.id } as never, undefined, row.id)
+                const outcome = await started.settled
+                stream.beforeStream = null
+
+                expect(stream.calls).toHaveLength(1)
+                expect(outcome.errorCode).toBe('provider_auth_renewed')
             })
 
             it('still flags the connection when the token it ran on is the current one', async () => {

@@ -67,7 +67,7 @@ type RunEnd = {
     writeSidecar: (sidecar: Map<string, unknown[]>) => Promise<void>
     keepCodexThread: () => Promise<void>
     closeOrForgetThread: () => Promise<void>
-    handOver: (to: RunModel) => Promise<AttemptOutcome>
+    handOver: (to: RunModel, options?: { afterSignInRenewal?: boolean }) => Promise<AttemptOutcome>
     resolveStored: () => void
     resolveSettled: (outcome: AttemptOutcome) => void
 }
@@ -148,6 +148,11 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         // A turn that failed mid-flight still said things worth keeping; without this the user
         // loses everything the agent had already produced.
         await writeSidecar(await storeSwitches(await storeMessages(canonicalizeHitlNames(settlement.messages ?? []))))
+        // A CLI turn can outlast the token it was spawned with (RER-1188): a fresh CLI on a fresh
+        // token carries it on, once.
+        if (errorCode === RUN_ERROR_CODES.authRenewed && !state.afterSignInRenewal && !controller.signal.aborted) {
+            return handOver({ connection: state.connection, provider: state.provider, model: state.model }, { afterSignInRenewal: true })
+        }
         const backup = errorCode === RUN_ERROR_CODES.usageLimit && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups) : null
         if (backup) return handOver(backup)
         // No backup to take over: a plan that refills on its own is waited for rather than failed on.

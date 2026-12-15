@@ -79,7 +79,8 @@ export type AgentRun = {
 
 // What a backup takes over from the attempt that hit the limit: the run's abort controller and
 // session claim, the subscriptions already tried, and the switch lines not yet stored with a message.
-type Handover = { controller: AbortController; tried: Set<string>; to: RunModel; change: ProviderSwitch; unstored: ProviderSwitch[]; steps: number; route: RouteChoice | undefined; unstoredRoute: RouteChoice | undefined }
+// A turn picked back up on its own model after a Claude sign-in renewal has no switch line to show.
+type Handover = { controller: AbortController; tried: Set<string>; to: RunModel; change: ProviderSwitch | undefined; afterSignInRenewal: boolean; unstored: ProviderSwitch[]; steps: number; route: RouteChoice | undefined; unstoredRoute: RouteChoice | undefined }
 
 export type { RunTrigger }
 
@@ -157,7 +158,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         provider: opening.provider,
         model: opening.model,
         providerSwitch: handover?.change,
-        unstoredSwitches: [...(handover?.unstored ?? []), ...(handover ? [handover.change] : [])],
+        unstoredSwitches: [...(handover?.unstored ?? []), ...(handover?.change ? [handover.change] : [])],
         route: handover ? handover.route : routed?.choice,
         unstoredRoute: handover ? handover.unstoredRoute : routed?.announce ? routed.choice : undefined,
         closeTools: async () => {},
@@ -171,6 +172,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         spawnToken: undefined,
         codexThreadId: undefined,
         steps: handover?.steps ?? 0,
+        afterSignInRenewal: handover?.afterSignInRenewal ?? false,
         settled: false,
     }
     const partialResults: PartialResult[] = []
@@ -251,17 +253,20 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     }
 
     // The subscription is out and a backup is free: the run goes on there instead of failing. The
-    // session stays claimed and the run stays open, so nothing can slip in between the two.
-    const handOver = async (to: RunModel): Promise<AttemptOutcome> => {
+    // session stays claimed and the run stays open, so nothing can slip in between the two. A turn
+    // whose Claude token was renewed under it goes on the same way, on its own model, with a new CLI.
+    const handOver = async (to: RunModel, { afterSignInRenewal = false } = {}): Promise<AttemptOutcome> => {
         resolveStored()
         await closeOrForgetThread()
         void state.cliAuthP?.then(release => release(), () => {})
         const from = { connection: state.connection, provider: state.provider, model: state.model }
-        const change = limitReached(from, to)
-        logger.warn({ agent: state.agent.id, run: run.id, from: `${state.connection?.id}:${state.model}`, to: `${to.connection?.id}:${to.model}` }, 'subscription limit reached, handing the turn to a backup')
+        const change = afterSignInRenewal ? undefined : limitReached(from, to)
+        const handing = { agent: state.agent.id, run: run.id, from: `${state.connection?.id}:${state.model}`, to: `${to.connection?.id}:${to.model}` }
+        if (afterSignInRenewal) logger.warn(handing, 'claude sign-in renewed under the turn, picking it back up')
+        else logger.warn(handing, 'subscription limit reached, handing the turn to a backup')
         let outcome: AttemptOutcome
         try {
-            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, to, change, unstored: state.unstoredSwitches, steps: state.steps, route: state.route, unstoredRoute: state.unstoredRoute }, resume)
+            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, to, change, afterSignInRenewal, unstored: state.unstoredSwitches, steps: state.steps, route: state.route, unstoredRoute: state.unstoredRoute }, resume)
             outcome = { kind: 'handover', next }
         } catch (err) {
             // The backup's own preparation failed and already closed the run, row and event included.

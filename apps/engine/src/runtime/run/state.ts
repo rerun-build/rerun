@@ -36,5 +36,7 @@ export type AttemptState = {
     spawnToken: string | undefined
     codexThreadId: string | undefined
     steps: number
+    // Already the go a turn gets after its Claude token was renewed under it: a second one fails.
+    afterSignInRenewal: boolean
     settled: boolean
 }
