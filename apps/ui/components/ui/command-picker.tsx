@@ -18,8 +18,8 @@ export function PickerSearchRow({ placeholder }: { placeholder: string }) {
     )
 }
 
-// Rendered outside a dialog, a popover opened from inside it loses focus containment and its first
-// click counts as an outside interaction, so it is portalled into the dialog its trigger sits in.
+// The dialog the trigger sits in, as the popover's container: inside a dialog, the popover needs a
+// scroll lock of its own for its list to scroll (see useDialogPortalContainer in @rerun/ui/forms).
 export function useDialogPortal<T extends HTMLElement = HTMLButtonElement>() {
     const triggerRef = useRef<T>(null)
     const [container, setContainer] = useState<HTMLElement | null>(null)

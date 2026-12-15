@@ -48,8 +48,8 @@ export function FilterSelect<T extends string>({ label, options, values, onChang
     const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(null)
 
     const onOpenChange = (next: boolean) => {
-        // Rendered outside the dialog, the popover loses focus containment and its first click
-        // counts as an outside interaction, so it is portalled into the dialog when there is one.
+        // Inside a dialog, the popover needs a scroll lock of its own for its list to scroll:
+        // PopoverContent takes the dialog as its container for that (see useDialogPortalContainer).
         if (next) setPortalContainer(triggerRef.current?.closest<HTMLElement>('[data-slot="dialog-content"]') ?? null)
         setOpen(next)
     }

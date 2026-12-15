@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { Popover as PopoverPrimitive } from 'radix-ui'
+import { RemoveScroll } from 'react-remove-scroll'
 
 import { cn } from '../cn'
 
@@ -18,22 +19,39 @@ function PopoverContent({
     align = 'center',
     sideOffset = 4,
     container,
+    ref,
     ...props
 }: React.ComponentProps<typeof PopoverPrimitive.Content> & {
-    container?: React.ComponentProps<typeof PopoverPrimitive.Portal>['container']
+    container?: HTMLElement | null
 }) {
+    const content = (
+        <PopoverPrimitive.Content
+            ref={container ? undefined : ref}
+            data-slot="popover-content"
+            align={align}
+            sideOffset={sideOffset}
+            className={cn(
+                'z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
+                className,
+            )}
+            {...props}
+        />
+    )
+    // A `container` says the popover opens from a dialog. Portalled into it, the popover is cut at
+    // its edge: the dialog's centring translate makes it the containing block of the fixed popper,
+    // and its overflow clips it. So it stays on the body, under a scroll lock of its own: the
+    // dialog's lock drops every wheel outside the dialog, the topmost lock lets this list scroll, and
+    // the dialog is its shard so it still scrolls too. "Topmost" holds only while this lock and
+    // Radix's come from the same copy of react-remove-scroll: its lock stack lives in the module.
     return (
-        <PopoverPrimitive.Portal container={container}>
-            <PopoverPrimitive.Content
-                data-slot="popover-content"
-                align={align}
-                sideOffset={sideOffset}
-                className={cn(
-                    'z-50 flex w-72 origin-(--radix-popover-content-transform-origin) flex-col gap-2.5 rounded-lg bg-popover p-2.5 text-sm text-popover-foreground shadow-md ring-1 ring-foreground/10 outline-hidden duration-100 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',
-                    className,
-                )}
-                {...props}
-            />
+        <PopoverPrimitive.Portal>
+            {container ? (
+                <RemoveScroll ref={ref} forwardProps allowPinchZoom removeScrollBar={false} shards={[container]}>
+                    {content}
+                </RemoveScroll>
+            ) : (
+                content
+            )}
         </PopoverPrimitive.Portal>
     )
 }
