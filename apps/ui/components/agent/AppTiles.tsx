@@ -108,6 +108,12 @@ function TileActions({ tile, readOnly, handlers }: { tile: AppTile; readOnly: bo
                     </DropdownMenuItem>
                 </>
             )}
+            {tile.kind === 'vault' && tile.status === 'needs_auth' && (
+                <DropdownMenuItem disabled={readOnly} onSelect={() => handlers.onSignIn(tile)}>
+                    <LinkIcon />
+                    {t('connect')}
+                </DropdownMenuItem>
+            )}
             <DropdownMenuItem variant="destructive" disabled={readOnly || sharedWithAll} onSelect={() => handlers.onRemove(tile)}>
                 <Trash2Icon />
                 {tile.kind === 'mcp' || lent ? t('vaultRemoveAction') : t('uninstallAction')}

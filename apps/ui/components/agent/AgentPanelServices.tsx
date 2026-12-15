@@ -41,6 +41,7 @@ import { useCatalogServices } from '@/hooks/useCatalogServices'
 import { AppTileCard, AppsHeading, TILE_GRID, TileSkeletons, type TileHandlers } from '@/components/agent/AppTiles'
 import { type AppTile, groupTiles, takenSlugs, tileMatches, toTiles, vaultEntryMatches } from '@/components/agent/apps-tab'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
+import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 
 type AgentPanelServicesProps = {
     agentId: string
@@ -358,6 +359,8 @@ export function AgentPanelServices({ agentId }: AgentPanelServicesProps) {
             if (tile.kind === 'app') void (tile.service.app ? onReconnect(tile.key) : onInstall(tile.key))
             // The sign-in window opens inside the click, before anything is fetched, or the browser blocks it.
             if (tile.kind === 'mcp') setCustomStep({ kind: 'connect', server: tile.server, popup: openPendingSignInPopup(tile.server.displayName, tServices('signInPopup.connecting', { name: tile.server.displayName })) })
+            // A server of the Vault is signed in there, once for every coworker that has it.
+            if (tile.kind === 'vault') useWorkspaceSettingsStore.getState().openVault(tile.item.id)
         },
         onReconnect: tile => void onReconnect(tile.key),
         onEdit: tile => {

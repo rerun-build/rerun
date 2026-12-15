@@ -39,7 +39,7 @@ export function toTiles(installed: InstalledService[], custom: CustomMcpServer[]
             slug: item.slug ?? null,
             name: item.name,
             account: item.kind === 'secret' ? item.envKeys.join(', ') : vaultAccountLabel(item),
-            status: 'active',
+            status: item.status,
             item,
         })),
     ]

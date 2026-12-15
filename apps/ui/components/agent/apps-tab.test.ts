@@ -34,6 +34,11 @@ describe('the tiles of the Apps tab', () => {
         ])
     })
 
+    it('shows a server of the Vault still waiting on its sign-in as such', () => {
+        const server = vaultItem('v-crm', 'mcp', 'Acme CRM', { status: 'needs_auth' })
+        expect(toTiles([], [], new Map(), [server])[0].status).toBe('needs_auth')
+    })
+
     it('draws a server the engine could not probe without a status', () => {
         expect(toTiles([], [crm], new Map(), [])[0].status).toBe('unknown')
     })
