@@ -18,13 +18,13 @@ flowchart LR
   needs -.->|your answer| run
 ```
 
-Every automated run opens a thread of its own, so it never lands in the middle of your conversation. The one exception is a trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue): its calls about the same piece of work, like one GitHub issue, share one thread. Open **Threads** from the pill at the top left of the coworker panel and pick the task or the trigger under **Automations** to see its runs: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
+Every automated run opens a thread of its own, so it never lands in the middle of your conversation. There are two exceptions. A trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue) runs every call about the same piece of work, like one GitHub issue, in one shared thread. A task a coworker set up in a chat as its follow-up runs in that chat ([Follow-ups in the chat](#follow-ups-in-the-chat)). Open **Threads** from the pill at the top left of the coworker panel and pick the task or the trigger under **Automations** to see its runs: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
 
 When the Claude, ChatGPT or Grok plan of the coworker hit its usage limit and no [backup](/agents/configure#backups) is free, a scheduled task does not start and waits for the reset. A webhook call is never lost: its run starts, pauses on the limit and carries on by itself once the plan is back.
 
 ## Scheduled tasks
 
-A scheduled task is a schedule plus an instruction. When it fires, the coworker runs with no user message and follows that instruction, in a fresh thread each time.
+A scheduled task is a schedule plus an instruction. When it fires, the coworker runs with no user message and follows that instruction, in a fresh thread each time, unless the task is a [follow-up](#follow-ups-in-the-chat) of a chat.
 
 Click **New** on the **Scheduled** tab, or just ask the coworker to set it up.
 
@@ -62,7 +62,7 @@ Click **New** on the **Scheduled** tab, or just ask the coworker to set it up.
 
 Once the task exists, its editor also shows **Enabled**, to pause it without deleting it, **Notify me**, to get a [notification](/agents/human-in-the-loop#notifications) each time it finishes, and **History**, the runs it produced. To hear only when a task keeps failing, set an [alert](/agents/human-in-the-loop#alerts) instead.
 
-A one-off task fires once at its date. Once its run succeeds, it deletes itself: the run stays in the coworker's threads. If the run fails, is stopped or ends on a question waiting for your answer, the task stays, switched off, so you can see what happened and run it again.
+A one-off task fires once at its date. Once its run succeeds, it deletes itself: the run stays in the coworker's threads, or in the chat it followed up. If the run fails, is stopped or ends on a question waiting for your answer, the task stays, switched off, so you can see what happened and run it again.
 
 The **Scheduled** tab lists the tasks by when they run next (**This morning**, **Tomorrow**, **This week**, **Later**…), the paused ones folded under **Paused**, the same list as the [Chief of Staff's routines](/chief-of-staff#its-chat). Each row has a switch to pause or resume the task, and a menu to **Rename**, **Edit** or **Run now**.
 
@@ -104,9 +104,21 @@ On a linked computer, nobody is in the chat to approve the command: it runs only
 
 A coworker or the [Chief of Staff](/chief-of-staff) can set one up too when you ask: "run `python3 sync.py` every morning". A coworker sets up a command on the workspace machine only when its shell is on, and on a linked computer only when it reaches the linked computers; it can change the command later with the same checks. The Chief of Staff sets one up on a coworker you can manage. The script shows in the coworker's list like one you created.
 
+### Follow-ups in the chat
+
+When you ask a coworker or the Chief of Staff in a chat to set up a task, it decides where the runs go:
+
+- **In that chat**, when the task follows up the conversation and needs its context: "remind me in 10 minutes to run the test again", "check this here every 10 minutes". The reminder, its approvals and its questions show up there, and the coworker still has the whole conversation in front of it.
+- **In a thread of its own**, when the task stands alone, like a daily digest.
+
+When your request does not make it clear, the coworker asks you before setting the task up. For a task that runs in the chat:
+
+- If you are writing in the chat, or a card there is waiting for your answer, the run waits for that to finish before it starts.
+- If the chat was archived or deleted in the meantime, stayed busy for more than 12 hours, or you click **Run now** while it is busy, the run opens a fresh thread instead.
+
 ### Continuity between runs
 
-A scheduled run opens a fresh thread every time. The coworker does not remember last Monday's conversation.
+A scheduled run opens a fresh thread every time, unless it is a [follow-up](#follow-ups-in-the-chat) of a chat. The coworker does not remember last Monday's conversation.
 
 What carries over is [memory](/concepts#memory) and the [database](/agents/data). If a task needs to know where it left off, tell it to write that down.
 

@@ -1,6 +1,6 @@
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
-import { engineSlug, agentScriptInputSchema, providerSchema, scriptOfInput, scriptRunsOnRef, validTimeZone, type AgentScriptInput, type ScheduleScript } from '@rerun/contracts'
+import { engineSlug, agentScriptInputSchema, providerSchema, scriptOfInput, scriptRunsOnRef, sessionSourceSchema, threadOriginOf, validTimeZone, type AgentScriptInput, type ScheduleScript } from '@rerun/contracts'
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleWeeksText, scheduleZoneText, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
@@ -11,11 +11,15 @@ import { refusedCommand } from '../../remote/command-policy.js'
 import { listComputerViews } from '../../remote/registry.js'
 import { assertCommandAllowed } from '../sandbox.js'
 import type { RunContext } from '../../runtime/context.js'
+import { getSession } from '../../db/repos/sessions.js'
 import { PROVIDER_WITHOUT_MODEL, pinnedModel } from './automation-model.js'
 import { unknownComputer } from './remote-common.js'
 
 const SCHEDULE_CREATE_DESCRIPTION =
-    'Schedule a task to run without a user message: cron to recur, runAt (ISO 8601) for a one-shot. Something to do once ("at 7pm") is runAt, never a cron. Every few weeks ("every other Monday") is a weekly cron with everyWeeks, never a weekly run that checks the date. A one-shot deletes itself once it succeeds. The body is what you run when it fires. With script, the body is a shell command run as it is, with no model and no credit: use it for a fixed command that needs no judgement (run a script, a backup, a sync). Each run keeps its exit code and output, and the team hears of a failure.'
+    'Schedule a task to run without a user message: cron to recur, runAt (ISO 8601) for a one-shot. Something to do once ("at 7pm") is runAt, never a cron. Every few weeks ("every other Monday") is a weekly cron with everyWeeks, never a weekly run that checks the date. A one-shot deletes itself once it succeeds. The body is what you run when it fires. With script, the body is a shell command run as it is, with no model and no credit: use it for a fixed command that needs no judgement (run a script, a backup, a sync). Each run keeps its exit code and output, and the team hears of a failure. Created from a chat, you decide with inThisConversation where its runs go: here when it follows up this conversation and needs its context (a reminder, a check on what was just asked, "watch this here"), a thread of its own when it is work that stands alone (a daily digest, a recurring sweep). If the request leaves you unsure, ask the person before creating it.'
+
+const CONVERSATION_CHOICE =
+    'Nothing created: you are in a chat, so say where its runs go. inThisConversation true when it follows up this conversation and needs its context, false when it is work that stands alone in a thread of its own. If the request does not tell you, ask the person first.'
 
 const EVERY_WEEKS_INPUT = z
     .number()
@@ -36,6 +40,7 @@ const createInput = z.object({
     provider: providerSchema.optional().describe('Model provider to run this task under. Only with a model, and only for a provider plugged into this box.'),
     model: z.string().optional().describe("Model id to run this task under, e.g. 'claude-opus-4-8'. Only if the user asks for one: left out, the task follows your model."),
     script: agentScriptInputSchema.optional().describe('Run the body as a shell command, with no model. Ignored next to provider, model or checkIn.'),
+    inThisConversation: z.boolean().optional().describe('Required from a chat: true runs it in this conversation as its follow-up, false in a thread of its own.'),
 })
 
 // Only the Chief of Staff keeps a promise this way.
@@ -76,6 +81,15 @@ function savedScript(action: string, slug: string, warning: string | null): stri
     return warning ? `${action} schedule ${slug}, but it will fail as things stand: ${warning} Tell the user what to change.` : `${action} schedule ${slug}`
 }
 
+// A chat with a person only: a routine's own thread, a webhook's or another coworker's call is no
+// conversation to carry on.
+async function chatWithPerson(ctx: RunContext): Promise<string | null> {
+    if (ctx.called) return null
+    const session = await getSession(ctx.agent.id, ctx.sessionId)
+    const source = sessionSourceSchema.safeParse(session?.source)
+    return session && source.success && threadOriginOf(source.data) === 'chat' ? session.id : null
+}
+
 async function computerLabel(runsOn: string): Promise<string> {
     const view = (await listComputerViews()).find(computer => computer.id === runsOn)
     return view ? `#${view.handle}` : runsOn
@@ -85,7 +99,7 @@ export function scheduleTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
     const foreman = ctx.agent.config.kind === 'foreman'
     const workspaceTimezone = validTimeZone(ctx.agent.config.timezone)
-    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, checkIn, script }: z.infer<typeof foremanCreateInput>) => {
+    const create = async ({ name, description, body, cron, runAt, timezone: givenTimezone, everyWeeks, weeksFrom, provider, model, checkIn, script, inThisConversation }: z.infer<typeof foremanCreateInput>) => {
         if (!cron && !runAt) return 'Provide either cron (recurring) or runAt (one-shot).'
         if (cron && runAt) return 'Provide only one of cron or runAt, not both.'
         if (cron && !isValidCron(cron)) return `Invalid cron expression: ${cron}`
@@ -111,8 +125,16 @@ export function scheduleTools(ctx: RunContext): ToolSet {
         }
         const pin = await pinnedModel(ctx, provider, model)
         if ('refusal' in pin) return pin.refusal
-        const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, ...pin, ...(foreman && checkIn ? { checkIn: true } : {}) }, ctx.author)
-        const notes = [schedule.checkIn ? 'it wakes you in a check-in' : '', script ? 'an instruction run by a model, the script block was ignored since a script runs no model' : ''].filter(Boolean)
+        const chat = await chatWithPerson(ctx)
+        if (chat && inThisConversation === undefined) return CONVERSATION_CHOICE
+        const conversationId = inThisConversation ? chat : null
+        const schedule = await writeSchedule(id, { name, description, body, cron, runAt, timezone, everyWeeks, weeksFrom, ...pin, ...(foreman && checkIn ? { checkIn: true } : {}), conversationId }, ctx.author)
+        const notes = [
+            schedule.conversationId ? 'it runs in this conversation' : '',
+            inThisConversation && !schedule.conversationId ? 'it runs in a thread of its own, as this is no chat with a person' : '',
+            schedule.checkIn && !schedule.conversationId ? 'it wakes you in a check-in' : '',
+            script ? 'an instruction run by a model, the script block was ignored since a script runs no model' : '',
+        ].filter(Boolean)
         return notes.length ? `Created schedule ${schedule.slug}: ${notes.join('; ')}` : `Created schedule ${schedule.slug}`
     }
     return {
@@ -148,7 +170,8 @@ export function scheduleTools(ctx: RunContext): ToolSet {
                     schedule.enabled ? `Next run: ${nextRunAt(schedule, new Date()) ?? 'never'}` : '',
                     schedule.lastRunAt ? `Last run: ${schedule.lastRunAt}` : '',
                     schedule.model ? `Model: ${schedule.model}${schedule.provider ? ` (${schedule.provider})` : ''}` : '',
-                    schedule.checkIn ? 'Wakes you in a check-in' : '',
+                    schedule.conversationId ? 'Runs in the conversation it was created from' : '',
+                    schedule.checkIn && !schedule.conversationId ? 'Wakes you in a check-in' : '',
                     schedule.script
                         ? `Runs a command without a model, on ${schedule.script.runsOn ? `the linked computer ${await computerLabel(schedule.script.runsOn)}` : 'the workspace machine'}, in ${schedule.script.folder || 'its working folder'}, stopped after ${schedule.script.timeoutSec / 60} min, notifies ${schedule.script.notify === 'always' ? 'every run' : 'only a failure'}`
                         : '',

@@ -22,6 +22,7 @@ function make(overrides: Partial<Schedule>): Schedule {
         checkIn: false,
         kind: 'instruction',
         script: null,
+        conversationId: null,
         body: 'do something',
         createdAt: '2026-06-01T00:00:00.000Z',
         ...overrides,

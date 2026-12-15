@@ -531,6 +531,21 @@ describe('a turn whose subscription runs out with no backup waits for the plan t
         expect(sent[1]).toMatchObject({ metadata: expect.objectContaining({ status: 'paused' }) })
     })
 
+    it('names the routine only on the run it fired, not on the run that carries it on', async () => {
+        answers.set(primary, 'limit')
+        const sessionId = (await createSession(id, 'retest')).id
+        const fired = await runAgent(await getAgent(id), sessionId, 'run the test again', undefined, undefined, undefined, { source: 'schedule', slug: 'retest', name: 'Retest' })
+        await fired.settled
+        answers.set(primary, 'ok')
+
+        await resumeDueRuns(id, start, later(31 * 60_000))
+        await resumed[0].settled
+
+        const starts = sent.filter(n => n.event === 'agent.run.started')
+        expect(starts).toEqual([expect.objectContaining({ source: 'schedule', metadata: expect.objectContaining({ scheduleSlug: 'retest', scheduleName: 'Retest' }) }), expect.objectContaining({ source: 'schedule' })])
+        expect(starts[1].metadata).not.toHaveProperty('scheduleSlug')
+    })
+
     it('leaves a paused run another one lifted since it was read', async () => {
         answers.set(primary, 'limit')
         const first = await send('draft the report')

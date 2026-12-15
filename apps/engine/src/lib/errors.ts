@@ -32,6 +32,7 @@ export const setupPending = () => new HttpError(409, 'This coworker is still bei
 // The code names the hold a scheduled run ran into, so the scheduler can tell a routine skip from
 // a failure without reading the HTTP status.
 export const coworkerBusy = () => new HttpError(409, 'Another run of this coworker is live and it drives a screen; the scheduled run waits for it to end.', 'coworker_busy')
+export const conversationInUse = () => new HttpError(409, 'The conversation this routine carries on is busy; the scheduled run waits for its turn to end.', 'conversation_busy')
 
 export const subscriptionLimited = () => new HttpError(429, "This coworker's subscription has hit its usage limit; automated runs are paused until it resets or a backup is free.", 'subscription_limited')
 

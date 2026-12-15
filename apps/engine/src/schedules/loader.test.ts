@@ -55,6 +55,7 @@ describe('reading a schedule file', () => {
             checkIn: false,
             kind: 'instruction',
             script: null,
+            conversationId: null,
             body: 'Do the thing.',
             createdAt: '',
         })
@@ -352,6 +353,27 @@ describe('a script routine', () => {
         const next = await updateScheduleAt(id, 'sync', { kind: 'instruction', body: 'List the files.' })
         expect(next).toMatchObject({ kind: 'instruction', script: null, body: 'List the files.' })
         expect(await readFile(scheduleFile(id, 'sync'), 'utf8')).not.toContain('kind:')
+    })
+})
+
+describe('a routine that carries on its chat (RER-1186)', () => {
+    it('keeps its conversation across a write, an edit and a read', async () => {
+        await writeSchedule(id, { name: 'Retest', body: 'Run the test again.', runAt: '2026-12-15T10:10:00.000Z', conversationId: 'chat-1' })
+        expect(await readFile(scheduleFile(id, 'retest'), 'utf8')).toContain('conversation: chat-1')
+        await updateScheduleAt(id, 'retest', { body: 'Run both tests again.' })
+        await markFired(id, 'retest', '2026-12-15T10:10:01.000Z')
+        expect(await readSchedule(id, 'retest')).toMatchObject({ conversationId: 'chat-1', body: 'Run both tests again.' })
+    })
+
+    it('leaves the file of every other routine without the key', async () => {
+        await writeSchedule(id, { name: 'Brief', body: 'Write the brief.', cron: '0 8 * * *' })
+        expect(await readFile(scheduleFile(id, 'brief'), 'utf8')).not.toContain('conversation')
+        expect((await readSchedule(id, 'brief')).conversationId).toBeNull()
+    })
+
+    it('drops it on a script, which has no conversation', async () => {
+        await writeSchedule(id, { name: 'Sync', body: 'ls', cron: '0 9 * * *', kind: 'script', conversationId: 'chat-1' })
+        expect((await readSchedule(id, 'sync')).conversationId).toBeNull()
     })
 })
 
