@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "モバイルアプリを入手",
+        "cornerTitle": "あなたのコワーカーを、スマホで",
+        "scanShort": "スマホでスキャン",
+        "action": "アプリを入手",
+        "dismiss": "今はしない"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "コワーカーをもっと活用するための短い動画。",

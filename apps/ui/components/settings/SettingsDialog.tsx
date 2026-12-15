@@ -1,6 +1,7 @@
 'use client'
 
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
+import { MobileAppSettingsCard } from '@/components/mobile-app/MobileAppNudge'
 import type { SettingsSubPage } from '@/components/settings/settings-sub-page'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { Icon } from '@/components/ui/icon'
@@ -228,6 +229,7 @@ function SettingsSidebar({ entries, active, onSelect, workspace, account, onSign
                         ))}
                     </div>
                 </ScrollFade>
+                <MobileAppSettingsCard />
                 <div className="flex shrink-0 items-center gap-2 border-t p-2 ps-3">
                     <IdentityMark scope="account" identity={account} size="sm" />
                     <span dir="auto" className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">

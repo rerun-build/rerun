@@ -14,6 +14,7 @@ import { useWorkspaceFeature } from '@/components/workspace/workspace-features'
 import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
 import { RewindCornerCard } from '@/components/rewind/RewindEntry'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
+import { MobileAppPill } from '@/components/mobile-app/MobileAppNudge'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WorkspaceInbox } from '@/components/notifications/WorkspaceInbox'
 import { WorkspaceSwitcher } from '@/components/layout/WorkspaceSwitcher'
@@ -234,6 +235,7 @@ function SidebarFoot() {
             <div className="flex flex-wrap items-center gap-2 empty:hidden has-[>*]:pb-2">
                 <GettingStartedPill />
                 <UpgradePill />
+                <MobileAppPill />
             </div>
             <div className="flex items-center gap-1">
                 <button type="button" onClick={() => openAccount()} className="-ms-1 flex h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-1 text-start text-sm transition-colors hover:bg-accent">

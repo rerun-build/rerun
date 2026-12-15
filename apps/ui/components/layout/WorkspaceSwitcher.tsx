@@ -12,6 +12,7 @@ import { useEnabledPaidApps } from '@/components/layout/FeatureFlagsProvider'
 import { HelpButton } from '@/components/layout/HelpButton'
 import { WhatsNewMenuItem } from '@/components/layout/ToolbarActions'
 import { RewindMenuItem } from '@/components/rewind/RewindEntry'
+import { MobileAppMenuItem, useNudgeMobileApp } from '@/components/mobile-app/MobileAppNudge'
 import type { PowerAction } from '@/components/layout/WorkspacePowerControl'
 import { useVaultSignedOutCount } from '@/components/layout/workspace-menu/useVaultSignedOutCount'
 import { WorkspaceMenuApps } from '@/components/layout/workspace-menu/WorkspaceMenuApps'
@@ -67,6 +68,7 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
     const credit = useRerunCredit()
     const isMobile = useIsMobile()
     const [switching, setSwitching] = useState(false)
+    const nudgeMobileApp = useNudgeMobileApp()
 
     if (!workspace) return null
 
@@ -112,13 +114,15 @@ export function WorkspaceSwitcher({ placement = 'corner' }: { placement?: 'corne
         </>
     )
 
+    const mobileAppSection = nudgeMobileApp && <MobileAppMenuItem />
+
     const showAdmin = RERUN_CLOUD && isAdmin
     const rolesSection = showAdmin && <WorkspaceMenuRoles showAdmin={showAdmin} onPickPower={setPowerAction} />
 
     const footerSection = <WorkspaceMenuAccount onSignOut={signOut} />
 
     // From the workspace and what runs on it to the person using it. The other workspaces hang off the header.
-    const sections = (listInPlace ? [headerSection, workspacesSection] : [headerSection, workspaceItemsSection, rolesSection, footerSection]).filter(Boolean)
+    const sections = (listInPlace ? [headerSection, workspacesSection] : [headerSection, workspaceItemsSection, mobileAppSection, rolesSection, footerSection]).filter(Boolean)
 
     return (
         // Leaves room for the view controls in the top-right corner: on a phone the workspace name

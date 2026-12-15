@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "Tải ứng dụng di động",
+        "cornerTitle": "Coworker của bạn, ngay trên điện thoại",
+        "scanShort": "Quét bằng điện thoại",
+        "action": "Tải ứng dụng",
+        "dismiss": "Để sau"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Video ngắn giúp bạn tận dụng coworker tốt hơn.",

@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "모바일 앱 받기",
+        "cornerTitle": "휴대폰 속 내 동료",
+        "scanShort": "휴대폰으로 스캔하세요",
+        "action": "앱 받기",
+        "dismiss": "나중에"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "동료를 더 잘 활용하는 짧은 동영상.",

@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "Télécharger l’app mobile",
+        "cornerTitle": "Vos coworkers, sur votre téléphone",
+        "scanShort": "Scannez avec votre téléphone",
+        "action": "Télécharger l’app",
+        "dismiss": "Plus tard"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Des vidéos courtes pour tirer plus de vos coworkers.",

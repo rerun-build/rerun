@@ -6,6 +6,7 @@ import { NotificationPermissionDialog } from '@/components/dialogs/NotificationP
 import { PlanNudge } from '@/components/dialogs/subscription-offer/PlanNudge'
 import { ShortcutsDialog } from '@/components/dialogs/ShortcutsDialog'
 import { MobileAppDialog } from '@/components/mobile-app/MobileAppDialog'
+import { useOfferMobileApp } from '@/components/mobile-app/MobileAppNudge'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { useInstallPrompt } from '@/components/pwa/useInstallPrompt'
 import { selectHasEntries, selectUnreadCount, useChangelogStore } from '@/stores/changelog.store'
@@ -120,12 +121,6 @@ export function HelpMenuItems({ onOpenGettingStarted }: { onOpenGettingStarted: 
             )}
         </>
     )
-}
-
-// Rerun Cloud publishes the mobile app on the stores: offered on a computer, in the desktop app and on a phone alike.
-function useOfferMobileApp() {
-    const brand = useBrand()
-    return RERUN_CLOUD && !isWhiteLabel(brand)
 }
 
 export function ToolbarDialogs() {
