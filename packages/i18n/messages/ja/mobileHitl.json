@@ -162,7 +162,19 @@
         "interpreterWarning": "{program}を常に許可すると、それが実行するあらゆるコードを許可することになります",
         "alwaysFailed": "コンピューターにルールを保存できませんでした。今回のみ許可しました。",
         "inFolder": "{folder}内",
-        "folderNote": "「常に」を選ぶと{folder}内のすべてのファイルを許可します"
+        "folderNote": "「常に」を選ぶと{folder}内のすべてのファイルを許可します",
+        "screen": {
+            "title": "#{computer}で{app}を使用",
+            "titleBy": "{coworker}が#{computer}で{app}の使用を求めています",
+            "note": "完了するまでマウスとキーボードを使用します。マウスを動かすと操作を取り戻せます。",
+            "routinesOff": "ルーティンでは引き続き使用されません：このコンピューターは誰かがチャットにいるときだけ動作します",
+            "once": "今回のみ許可",
+            "longer": "より長く許可",
+            "hour": "1時間",
+            "tonight": "今夜まで",
+            "always": "常に",
+            "cancel": "キャンセル"
+        }
     },
     "feature": {
         "kinds": {

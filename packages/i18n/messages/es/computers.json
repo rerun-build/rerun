@@ -18,7 +18,7 @@
         "noKeychain": "Este sistema no tiene llavero: el vínculo se guarda en un archivo que solo tu cuenta puede leer.",
         "screen": {
             "label": "Control de pantalla",
-            "hint": "Un coworker puede usar una ventana que elijas, con tu aprobación cada vez",
+            "hint": "Un coworker puede usar una ventana que elijas, con tu aprobación",
             "allowed": "Permitido",
             "openSettings": "Abrir Ajustes del Sistema",
             "missing": "Activa {brand} en la lista y vuelve aquí. Hasta entonces, los coworkers serán rechazados.",
@@ -92,7 +92,7 @@
         "interpreterWarning": "Permitir un intérprete permite cualquier código que ejecute",
         "stopAllowing": "Dejar de permitir {label}",
         "screen": "Pantalla",
-        "screenOn": "Activado. Un coworker puede usar una ventana de esta computadora, con tu aprobación cada vez.",
+        "screenOn": "Activado. Un coworker puede usar una ventana de esta computadora, con tu aprobación.",
         "screenOff": "Desactivada. Solo se activa desde la app de {brand} de esta computadora.",
         "screenUnsupported": "Todavía no en Linux. Los coworkers pueden usar la pantalla de una Mac o de una PC con Windows.",
         "machine": "Máquina",
@@ -105,7 +105,13 @@
         "removeTitle": "¿Quitar {name}?",
         "removeBody": "Los coworkers ya no ejecutarán nada en ella. Sus reglas se olvidan y se puede volver a vincular desde la app de escritorio.",
         "removeConfirm": "Quitar",
-        "jobs": "Trabajos"
+        "jobs": "Trabajos",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Hasta {time}",
+            "always": "Siempre",
+            "remove": "Dejar de permitir {app}"
+        }
     },
     "linkDialog": {
         "title": "Vincular esta computadora",

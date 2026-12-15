@@ -18,7 +18,7 @@
         "noKeychain": "Ce système n'a pas de trousseau : le lien est gardé dans un fichier que seul votre compte peut lire.",
         "screen": {
             "label": "Contrôle de l'écran",
-            "hint": "Un coworker peut utiliser une fenêtre de votre choix, avec votre accord à chaque fois",
+            "hint": "Un coworker peut utiliser une fenêtre de votre choix, avec votre accord",
             "allowed": "Autorisé",
             "openSettings": "Ouvrir les Réglages Système",
             "missing": "Activez {brand} dans la liste, puis revenez ici. Les coworkers sont refusés d'ici là.",
@@ -92,7 +92,7 @@
         "interpreterWarning": "Autoriser un interpréteur, c'est autoriser tout code qu'il exécute",
         "stopAllowing": "Ne plus autoriser {label}",
         "screen": "Écran",
-        "screenOn": "Activé. Un coworker peut utiliser une fenêtre de cet ordinateur, avec un accord à chaque fois.",
+        "screenOn": "Activé. Un coworker peut utiliser une fenêtre de cet ordinateur, avec votre accord.",
         "screenOff": "Désactivé. Il ne s'active que depuis l'app {brand} de cet ordinateur.",
         "screenUnsupported": "Pas encore sur Linux. Les coworkers peuvent utiliser l'écran d'un Mac ou d'un PC Windows.",
         "machine": "Machine",
@@ -105,7 +105,13 @@
         "removeTitle": "Retirer {name} ?",
         "removeBody": "Les coworkers ne lanceront plus rien dessus. Ses règles sont oubliées, et il peut être lié à nouveau depuis l'app de bureau.",
         "removeConfirm": "Retirer",
-        "jobs": "Tâches"
+        "jobs": "Tâches",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Jusqu'à {time}",
+            "always": "Toujours",
+            "remove": "Ne plus autoriser {app}"
+        }
     },
     "linkDialog": {
         "title": "Lier cet ordinateur",

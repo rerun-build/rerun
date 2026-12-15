@@ -162,7 +162,19 @@
         "interpreterWarning": "Luôn cho phép {program} nghĩa là cho phép mọi mã mà nó chạy",
         "alwaysFailed": "Không thể giữ quy tắc trên máy tính: chỉ cho phép lần này.",
         "inFolder": "Trong {folder}",
-        "folderNote": "“Luôn cho phép” sẽ cho phép mọi tệp trong {folder}"
+        "folderNote": "“Luôn cho phép” sẽ cho phép mọi tệp trong {folder}",
+        "screen": {
+            "title": "Dùng {app} trên #{computer}",
+            "titleBy": "{coworker} muốn dùng {app} trên #{computer}",
+            "note": "Nó dùng chuột và bàn phím của bạn cho đến khi xong. Di chuyển chuột để lấy lại.",
+            "routinesOff": "Các tác vụ định kỳ vẫn sẽ không dùng nó: máy tính này chỉ hoạt động khi có người trong chat",
+            "once": "Cho phép một lần",
+            "longer": "Cho phép lâu hơn",
+            "hour": "Trong 1 giờ",
+            "tonight": "Đến tối nay",
+            "always": "Luôn luôn",
+            "cancel": "Hủy"
+        }
     },
     "feature": {
         "kinds": {

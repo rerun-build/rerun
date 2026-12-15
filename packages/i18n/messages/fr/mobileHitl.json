@@ -162,7 +162,19 @@
         "interpreterWarning": "Toujours autoriser {program}, c'est autoriser tout code qu'il exécute",
         "alwaysFailed": "La règle n'a pas pu être enregistrée sur l'ordinateur : autorisé cette fois seulement.",
         "inFolder": "Dans {folder}",
-        "folderNote": "« Toujours » autorise tous les fichiers de {folder}"
+        "folderNote": "« Toujours » autorise tous les fichiers de {folder}",
+        "screen": {
+            "title": "Utiliser {app} sur #{computer}",
+            "titleBy": "{coworker} veut utiliser {app} sur #{computer}",
+            "note": "Il utilise votre souris et votre clavier jusqu'à la fin. Bougez la souris pour les reprendre.",
+            "routinesOff": "Les routines ne l'utiliseront pas pour autant : cet ordinateur ne fonctionne que si quelqu'un est dans un chat",
+            "once": "Autoriser une fois",
+            "longer": "Autoriser plus longtemps",
+            "hour": "Pendant 1 heure",
+            "tonight": "Jusqu'à ce soir",
+            "always": "Toujours",
+            "cancel": "Annuler"
+        }
     },
     "feature": {
         "kinds": {

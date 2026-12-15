@@ -1,8 +1,9 @@
 import { mkdir, readFile } from 'node:fs/promises'
 import { z } from 'zod'
-import { remoteCapabilitySchema, remoteComputerIdentitySchema, remoteComputerSettingsSchema, remoteFactsSchema, type RemoteCapability, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteFacts } from '@rerun/contracts'
+import { activeScreenGrants, remoteCapabilitySchema, SCREEN_GRANTS_MAX, remoteComputerIdentitySchema, remoteComputerSettingsSchema, remoteFactsSchema, type RemoteCapability, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteFacts, type RemoteScreenGrant } from '@rerun/contracts'
 import { remoteComputersPath, remoteDir } from '../config/paths.js'
 import { writeFileAtomic } from '../lib/atomic-write.js'
+import { newId } from '../lib/ids.js'
 import { withKeyedLock } from '../lib/lock.js'
 import { logger } from '../lib/logger.js'
 
@@ -101,7 +102,25 @@ export function removeComputer(id: string): Promise<boolean> {
 
 const withEntry = (list: string[], entry: string): string[] => (list.includes(entry) ? list : [...list, entry])
 
-// An "always allow" answered on a card. Null for a computer the box does not know.
+// A window kept for a coworker replaces the one it kept before on the same window; the ones whose
+// time ran out go.
+function withScreenGrant(grants: RemoteScreenGrant[], grant: Omit<RemoteScreenGrant, 'id' | 'grantedAt'>, now: Date): RemoteScreenGrant[] {
+    const others = activeScreenGrants(grants, now).filter(kept => !(kept.agentId === grant.agentId && kept.app === grant.app && kept.title === grant.title))
+    return [...others, { ...grant, id: newId(), grantedAt: now.toISOString() }].slice(-SCREEN_GRANTS_MAX)
+}
+
+// One kept window taken off, by its id: a list sent back whole would undo a removal or a window kept
+// meanwhile. Null for a computer the box does not know.
+export function removeScreenGrant(id: string, grantId: string): Promise<StoredComputer | null> {
+    return updateComputers(computers => {
+        const current = computers.find(computer => computer.id === id)
+        if (!current) return { computers, result: null }
+        const next = { ...current, settings: { ...current.settings, screenGrants: current.settings.screenGrants.filter(grant => grant.id !== grantId) } }
+        return { computers: replaceOrAppend(computers, next), result: next }
+    })
+}
+
+// An "always allow" answered on a card, or a window kept for longer. Null for a computer the box does not know.
 export function addComputerRule(id: string, rule: RemoteComputerRule): Promise<StoredComputer | null> {
     return updateComputers(computers => {
         const current = computers.find(computer => computer.id === id)
@@ -110,6 +129,7 @@ export function addComputerRule(id: string, rule: RemoteComputerRule): Promise<S
         if (rule.kind === 'program') settings.allowedPrograms = withEntry(settings.allowedPrograms, rule.program)
         if (rule.kind === 'folder') settings.allowedFolders = withEntry(settings.allowedFolders, rule.folder)
         if (rule.kind === 'screen') settings.screenAlways = true
+        if (rule.kind === 'window') settings.screenGrants = withScreenGrant(settings.screenGrants, { agentId: rule.agentId, agentName: rule.agentName, app: rule.app, title: rule.title, until: rule.until }, new Date())
         const next = { ...current, settings: settingsOrDefaults.parse(settings) }
         return { computers: replaceOrAppend(computers, next), result: next }
     })

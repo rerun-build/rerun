@@ -25,7 +25,7 @@
         "noKeychain": "This system has no keychain: the link is kept in a file only your account can read.",
         "screen": {
             "label": "Screen control",
-            "hint": "A coworker may use one window you pick, with your yes each time",
+            "hint": "A coworker may use one window you pick, with your yes",
             "allowed": "Allowed",
             "openSettings": "Open System Settings",
             "missing": "Turn {brand} on in the list, then come back here. Coworkers are refused until then.",
@@ -99,7 +99,7 @@
         "interpreterWarning": "Allowing an interpreter allows any code it runs",
         "stopAllowing": "Stop allowing {label}",
         "screen": "Screen",
-        "screenOn": "On. A coworker may use one window of it, with a yes each time.",
+        "screenOn": "On. A coworker may use one window of it, with your yes.",
         "screenOff": "Off. It can only be turned on from the {brand} app on this computer.",
         "screenUnsupported": "Not on Linux yet. Coworkers can use the screen of a Mac or a Windows PC.",
         "machine": "Machine",
@@ -112,7 +112,13 @@
         "removeTitle": "Remove {name}?",
         "removeBody": "Coworkers will no longer run anything on it. Its rules are forgotten, and it can be linked again from the desktop app.",
         "removeConfirm": "Remove",
-        "jobs": "Jobs"
+        "jobs": "Jobs",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Until {time}",
+            "always": "Always",
+            "remove": "Stop allowing {app}"
+        }
     },
     "linkDialog": {
         "title": "Link this computer",

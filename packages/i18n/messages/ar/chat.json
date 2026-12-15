@@ -688,7 +688,17 @@
         "inFolder": "في {folder}",
         "titleWindow": "{coworker, select, none {استخدام {app} على <computer></computer>} other {يريد {coworker} استخدام {app} على <computer></computer>}}",
         "onlyThisWindow": "هذه النافذة فقط",
-        "screenNote": "يستخدم الفأرة ولوحة المفاتيح إلى أن ينتهي. حرّك الفأرة لاستعادتهما."
+        "screenNote": "يستخدم الفأرة ولوحة المفاتيح إلى أن ينتهي. حرّك الفأرة لاستعادتهما.",
+        "screenGrant": {
+            "allowOnce": "السماح مرة واحدة",
+            "moreDurations": "السماح لمدة أطول",
+            "routinesOff": "لن تستخدمه الروتينات رغم ذلك: يعمل هذا الكمبيوتر فقط أثناء وجود أحد في محادثة",
+            "menu": {
+                "hour": "لمدة ساعة واحدة",
+                "tonight": "حتى هذه الليلة",
+                "always": "دائمًا"
+            }
+        }
     },
     "computerLink": {
         "title": "اربط جهازك",

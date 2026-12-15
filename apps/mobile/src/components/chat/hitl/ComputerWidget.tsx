@@ -1,11 +1,12 @@
-import { computerCardFacts, pendingComputerAccess, serializeComputerAccessDecision, type ComputerAccessDecision } from '@rerun/contracts'
+import { computerCardFacts, pendingComputerAccess, screenAppName, SCREEN_GRANT_LASTING, screenGrantUntil, serializeComputerAccessDecision, type ComputerAccessDecision, type ScreenGrantDuration } from '@rerun/contracts'
 import { useRef, useState } from 'react'
 import { ScrollView, View } from 'react-native'
 import { useTranslations } from 'use-intl'
 
 import { allowOnComputer } from '@/api/computers'
-import { useAuth } from '@/auth/AuthProvider'
+import { useCaller } from '@/components/chat/cards/CardParts'
 import { AppText } from '@/components/ui/AppText'
+import { showActionSheet } from '@/components/ui/system-dialogs'
 import * as Haptics from '@/lib/haptics'
 import { useTheme } from '@/theme/theme'
 import { fonts, radius, spacing } from '@/theme/tokens'
@@ -13,14 +14,96 @@ import { fonts, radius, spacing } from '@/theme/tokens'
 import { HitlAction, HitlCard } from './HitlCard'
 import type { HitlWidgetProps } from './registry'
 
-// A coworker asks to run commands, or reach files, on a computer linked to the workspace: the web's
-// card, answered the same way. "Always allow" is written to the computer before the answer leaves;
-// a failed write still answers yes, once.
-export function ComputerWidget({ pending, onAnswer }: HitlWidgetProps) {
+// A coworker asks to run commands, reach files, or use one window of the screen, on a computer linked
+// to the workspace: the web's card, answered the same way. "Always allow", or a window kept for
+// longer, is written to the computer before the answer leaves; a failed write still answers yes, once.
+export function ComputerWidget(props: HitlWidgetProps) {
+    const request = pendingComputerAccess(props.pending.input)
+    return request.window ? <ScreenWidget {...props} /> : <CommandsWidget {...props} />
+}
+
+function ScreenWidget({ pending, coworkerName, onAnswer }: HitlWidgetProps) {
     const t = useTranslations('mobileHitl')
     const theme = useTheme()
-    const { session, me } = useAuth()
-    const caller = session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null
+    const caller = useCaller()
+    const request = pendingComputerAccess(pending.input)
+    const { computerId, window, lasting } = computerCardFacts(pending.output)
+    const shown = window ?? (request.window ? { app: request.window.app, title: request.window.title ?? '' } : null)
+    const [busy, setBusy] = useState(false)
+    const [failed, setFailed] = useState(false)
+    const sent = useRef(false)
+
+    const answer = (decision: ComputerAccessDecision['decision']) => {
+        if (sent.current) return
+        sent.current = true
+        onAnswer(serializeComputerAccessDecision({ computer: request.computer, decision }))
+    }
+
+    const allow = async (duration: ScreenGrantDuration) => {
+        Haptics.selectionAsync()
+        if (duration === 'once' || !computerId || !window || !lasting || !caller) return answer('approved')
+        setBusy(true)
+        try {
+            await allowOnComputer(caller, computerId, { kind: 'window', agentId: lasting.agentId, agentName: lasting.agentName, app: window.app, title: window.title, until: screenGrantUntil(duration, new Date()) })
+        } catch {
+            setFailed(true)
+        } finally {
+            setBusy(false)
+            answer('approved')
+        }
+    }
+
+    const chooseDuration = () =>
+        showActionSheet({ options: [...SCREEN_GRANT_LASTING.map(duration => t(`computer.screen.${duration}`)), t('computer.screen.cancel')], cancelButtonIndex: SCREEN_GRANT_LASTING.length }, index => {
+            const duration = SCREEN_GRANT_LASTING[index]
+            if (duration) void allow(duration)
+        })
+
+    const app = screenAppName(shown?.app ?? '')
+    return (
+        <HitlCard symbol="shield-check" beam="orange" label={coworkerName ? t('computer.screen.titleBy', { coworker: coworkerName, app, computer: request.computer }) : t('computer.screen.title', { app, computer: request.computer })}>
+            {request.reason ? <AppText variant="footnote">{request.reason}</AppText> : null}
+            {shown && (
+                <View style={{ borderRadius: radius.md, backgroundColor: theme.muted, padding: spacing.md, gap: 2 }}>
+                    <AppText variant="footnote" style={{ fontWeight: '600' }}>
+                        {app}
+                    </AppText>
+                    {shown.title ? (
+                        <AppText variant="footnote" tone="muted" numberOfLines={1}>
+                            {shown.title}
+                        </AppText>
+                    ) : null}
+                </View>
+            )}
+            <AppText variant="footnote" tone="muted">
+                {t('computer.screen.note')}
+            </AppText>
+            {lasting && !lasting.routines && (
+                <AppText variant="footnote" style={{ color: theme.warning }}>
+                    {t('computer.screen.routinesOff')}
+                </AppText>
+            )}
+            {failed && (
+                <AppText variant="footnote" tone="muted">
+                    {t('computer.alwaysFailed')}
+                </AppText>
+            )}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, justifyContent: 'flex-end' }}>
+                <HitlAction label={t('computer.deny')} tone="destructive" disabled={busy} onPress={() => {
+                        Haptics.selectionAsync()
+                        answer('declined')
+                    }} />
+                {lasting && computerId && <HitlAction label={t('computer.screen.longer')} disabled={busy} onPress={chooseDuration} />}
+                <HitlAction label={t('computer.screen.once')} primary disabled={busy} onPress={() => void allow('once')} />
+            </View>
+        </HitlCard>
+    )
+}
+
+function CommandsWidget({ pending, onAnswer }: HitlWidgetProps) {
+    const t = useTranslations('mobileHitl')
+    const theme = useTheme()
+    const caller = useCaller()
     const request = pendingComputerAccess(pending.input)
     const { computerId, always } = computerCardFacts(pending.output)
     const [busy, setBusy] = useState(false)

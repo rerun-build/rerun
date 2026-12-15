@@ -162,7 +162,19 @@
         "interpreterWarning": "{program} immer zu erlauben erlaubt jeden Code, den es ausführt",
         "alwaysFailed": "Die Regel konnte nicht auf dem Computer gespeichert werden: nur dieses Mal erlaubt.",
         "inFolder": "In {folder}",
-        "folderNote": "„Immer“ erlaubt alle Dateien in {folder}"
+        "folderNote": "„Immer“ erlaubt alle Dateien in {folder}",
+        "screen": {
+            "title": "{app} auf #{computer} nutzen",
+            "titleBy": "{coworker} möchte {app} auf #{computer} nutzen",
+            "note": "Er nutzt deine Maus und Tastatur, bis er fertig ist. Beweg die Maus, um sie zurückzunehmen.",
+            "routinesOff": "Routinen nutzen ihn trotzdem nicht: Dieser Computer arbeitet nur, solange jemand im Chat ist",
+            "once": "Einmal erlauben",
+            "longer": "Länger erlauben",
+            "hour": "Für 1 Stunde",
+            "tonight": "Bis heute Abend",
+            "always": "Immer",
+            "cancel": "Abbrechen"
+        }
     },
     "feature": {
         "kinds": {

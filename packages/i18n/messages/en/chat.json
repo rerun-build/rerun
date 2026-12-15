@@ -823,7 +823,17 @@
         "inFolder": "In {folder}",
         "titleWindow": "{coworker, select, none {Use {app} on <computer></computer>} other {{coworker} wants to use {app} on <computer></computer>}}",
         "onlyThisWindow": "Only this window",
-        "screenNote": "It uses your mouse and keyboard until it is done. Move the mouse to take them back."
+        "screenNote": "It uses your mouse and keyboard until it is done. Move the mouse to take them back.",
+        "screenGrant": {
+            "allowOnce": "Allow once",
+            "moreDurations": "Allow for longer",
+            "routinesOff": "Routines still won’t use it: this computer only works while someone is in a chat",
+            "menu": {
+                "hour": "For 1 hour",
+                "tonight": "Until tonight",
+                "always": "Always"
+            }
+        }
     },
     "computerLink": {
         "title": "Link your computer",

@@ -18,7 +18,7 @@
         "noKeychain": "Bu sistemde anahtar zinciri yok: bağlantı yalnızca hesabınızın okuyabildiği bir dosyada tutulur.",
         "screen": {
             "label": "Ekran kontrolü",
-            "hint": "Bir coworker, seçtiğiniz tek bir pencereyi her seferinde sizin onayınızla kullanabilir",
+            "hint": "Bir coworker, seçtiğiniz tek bir pencereyi sizin onayınızla kullanabilir",
             "allowed": "İzin verildi",
             "openSettings": "Sistem Ayarları'nı aç",
             "missing": "Listede {brand} uygulamasını açın, sonra buraya dönün. O zamana kadar coworker'lar reddedilir.",
@@ -92,7 +92,7 @@
         "interpreterWarning": "Bir yorumlayıcıya izin vermek, onun çalıştırdığı her koda izin verir",
         "stopAllowing": "İzni kaldır: {label}",
         "screen": "Ekran",
-        "screenOn": "Açık. Bir coworker, her seferinde bir onayla, bilgisayarın tek bir penceresini kullanabilir.",
+        "screenOn": "Açık. Bir coworker, sizin onayınızla, bilgisayarın tek bir penceresini kullanabilir.",
         "screenOff": "Kapalı. Yalnızca bu bilgisayardaki {brand} uygulamasından açılabilir.",
         "screenUnsupported": "Linux'ta henüz yok. Coworker'lar bir Mac'in veya Windows PC'nin ekranını kullanabilir.",
         "machine": "Makine",
@@ -105,7 +105,13 @@
         "removeTitle": "{name} kaldırılsın mı?",
         "removeBody": "Coworker'lar artık üzerinde hiçbir şey çalıştırmayacak. Kuralları unutulur ve masaüstü uygulamasından yeniden bağlanabilir.",
         "removeConfirm": "Kaldır",
-        "jobs": "İşler"
+        "jobs": "İşler",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Bitiş: {time}",
+            "always": "Her zaman",
+            "remove": "İzni kaldır: {app}"
+        }
     },
     "linkDialog": {
         "title": "Bu bilgisayarı bağla",

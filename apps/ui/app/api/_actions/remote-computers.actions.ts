@@ -4,7 +4,7 @@ import { remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteOsSc
 import { z } from 'zod'
 
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, listWorkspaceComputers, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, listWorkspaceComputers, removeScreenGrant, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { RemoteJob, RemoteJobLogs } from '@rerun/contracts'
 import type { ComputersList } from '@/lib/computers/types'
 import { assertComputersFor, canManageComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
@@ -74,6 +74,16 @@ export async function updateComputerSettingsAction(computerId: string, patch: Re
         if (!settings.success) return failure('generic')
         const { ctx } = await managedComputer(computerId)
         await updateComputerSettings(ctx.workspace.id, computerId, settings.data)
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+export async function removeScreenGrantAction(computerId: string, grantId: string): Promise<{ ok: true } | ActionFailure> {
+    try {
+        const { ctx } = await managedComputer(computerId)
+        await removeScreenGrant(ctx.workspace.id, computerId, grantId)
         return { ok: true }
     } catch (err) {
         return failureOf(err)

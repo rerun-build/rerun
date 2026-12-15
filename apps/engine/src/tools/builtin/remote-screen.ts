@@ -9,10 +9,10 @@ import { modelSeesImages } from '../../agents/opencode.js'
 import { productName } from '../../brand/brand.js'
 import { comparableView } from '../../desktop/control.js'
 import { newId } from '../../lib/ids.js'
-import { screenGranted, type ScreenGrant } from '../../remote/access.js'
+import { keptScreenGrant, screenGranted, type ScreenGrant } from '../../remote/access.js'
 import { RemoteCallError, type RemoteConnection } from '../../remote/connection.js'
 import { liveConnection } from '../../remote/registry.js'
-import { cardSpent, forgetScreenSession, keepScreenCapture, markScreenEnded, openScreenSession, remoteScreensDir, screenSessionOf, spendCard, stoppedSince, type ScreenSession } from '../../remote/screen-sessions.js'
+import { cardSpent, forgetScreenSession, keepScreenCapture, markScreenEnded, noteScreenTakenBack, openScreenSession, remoteScreensDir, screenSessionOf, spendCard, stoppedSince, type ScreenSession } from '../../remote/screen-sessions.js'
 import type { RunContext } from '../../runtime/context.js'
 import { createScreenBudget, noScreenshotLeft } from '../../runtime/screen-budget.js'
 import { createScreenshotStore } from '../../runtime/screenshots.js'
@@ -20,7 +20,8 @@ import { displayOff, findComputer, unknownComputer } from './remote-common.js'
 
 // One window of a linked computer's screen, driven the way a person would: a look, a click, some
 // typing, each answered with a fresh capture of that window only. The person said yes to that window
-// for one session, sees a banner on the computer while it lasts, and takes it back by moving the mouse.
+// for one session, or kept it for longer (its routines included), sees a banner on the computer while it
+// lasts, and takes it back by moving the mouse.
 
 const ACTIONS = ['look', 'click', 'double_click', 'right_click', 'move', 'drag', 'type', 'key', 'scroll', 'done'] as const
 type Action = (typeof ACTIONS)[number]
@@ -206,7 +207,15 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
             if (BLOCKING.has(refused.reason)) blocked.set(view.id, refused)
             return refused
         }
-        if (ctx.unattended) return block(refusal(view, 'unattended', 'Nobody is in the chat to watch the screen: it is only used while the user is there'))
+        if (ctx.unattended && !view.settings.unattended) return block(refusal(view, 'unattended', `#${view.handle} only takes work while someone is in the chat: its owner switched off work without anyone there`))
+        // With nobody in the chat, only a window the user kept for this coworker, taken up in this run:
+        // not one yet is no refusal, the ask that takes it up comes next.
+        if (ctx.unattended && !keptScreenGrant(ctx, view.handle)) {
+            return {
+                status: 'needs_approval',
+                instruction: `Not done: nobody is in the chat, so only a window the user kept for you can be used on #${view.handle}. Call request_computer_access with computer "#${view.handle}" and screen { app, window } naming the window you need: it takes up that window without a card, or says the user kept none.`,
+            }
+        }
         if (!view.online) return block(refusal(view, 'offline', `#${view.handle} is offline${view.lastSeenAt ? ` (last seen ${view.lastSeenAt})` : ''}`))
         if (view.paused) return block(refusal(view, 'paused', `#${view.handle} is paused by its owner`))
         const connection = liveConnection(view.id)
@@ -228,6 +237,7 @@ export function remoteScreenTools(ctx: RunContext): ToolSet {
             }
             if (stoppedSince(ctx, grant.approvedAt)) {
                 spendCard(grant.card)
+                noteScreenTakenBack(ctx, view.id)
                 return ended({ handle: view.handle, window: { app: grant.window.app, title: grant.window.title ?? '' } }, 'stopped')
             }
             if (input.action === 'done') return { status: 'gave_back', summary: input.summary ?? null }

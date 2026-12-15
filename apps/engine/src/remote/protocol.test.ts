@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { REMOTE_MAX_TEXT_FRAME_BYTES, REMOTE_PROTOCOL_MAX, remoteCapabilitiesFor, findScreenWindow, normalizeScreenCombo, screenKeysLeavingTheWindow, screenWindowLabel, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
+import { activeScreenGrants, computerCardFacts, screenGrantUntil, REMOTE_MAX_TEXT_FRAME_BYTES, REMOTE_PROTOCOL_MAX, remoteCapabilitiesFor, findScreenWindow, normalizeScreenCombo, screenKeysLeavingTheWindow, screenWindowLabel, negotiateRemoteProtocol, toolActivityOf, toolLabelOf, parseRemoteFrame, remoteHandleFromName, remoteHelloSchema, REMOTE_HANDLE_PATTERN } from '@rerun/contracts'
 
 describe('the remote computer protocol', () => {
     it('agrees on the highest version both ends speak, and on none when their ranges do not meet', () => {
@@ -66,6 +66,25 @@ describe('one window of the screen', () => {
         expect(findScreenWindow(windows, 'Figma', 'thumbnails')?.id).toBe('3')
         expect(findScreenWindow(windows, 'Chrome', 'Gmail')).toBeNull()
         expect(findScreenWindow(windows, 'Safari')).toBeNull()
+    })
+
+    // RER-1098: how long a window kept for longer holds, read on the device of the person who answers.
+    it('ends a kept window an hour on, at 23:59 of the same day, or never', () => {
+        const afternoon = new Date(2026, 11, 15, 17, 30)
+        expect(screenGrantUntil('hour', afternoon)).toBe(new Date(2026, 11, 15, 18, 30).toISOString())
+        expect(screenGrantUntil('tonight', afternoon)).toBe(new Date(2026, 11, 15, 23, 59).toISOString())
+        expect(screenGrantUntil('tonight', new Date(2026, 11, 15, 23, 59, 30))).toBe(new Date(2026, 11, 16, 23, 59).toISOString())
+        expect(screenGrantUntil('always', afternoon)).toBeNull()
+        const kept = [{ until: null }, { until: new Date(2026, 11, 15, 18).toISOString() }, { until: new Date(2026, 11, 15, 17).toISOString() }]
+        expect(activeScreenGrants(kept, afternoon)).toEqual(kept.slice(0, 2))
+    })
+
+    it('reads who a screen card keeps a window for only from an engine that says so, live or reloaded from the history', () => {
+        const window = { id: 'w1', app: 'Conductor', title: 'release' }
+        expect(computerCardFacts({ card: { computerId: 'c1', window, lasting: { agentId: 'a1', agentName: 'Julia', routines: false } } }).lasting).toEqual({ agentId: 'a1', agentName: 'Julia', routines: false })
+        expect(computerCardFacts({ type: 'json', value: { card: { computerId: 'c1', window, lasting: { agentId: 'a1', agentName: 'Julia', routines: true } } } })).toMatchObject({ computerId: 'c1', window, lasting: { agentId: 'a1', routines: true } })
+        expect(computerCardFacts({ card: { computerId: 'c1', window } }).lasting).toBeNull()
+        expect(computerCardFacts({ card: { computerId: 'c1', always: null, lasting: { agentId: 'a1' } } }).lasting).toBeNull()
     })
 
     it('refuses the keys that leave the window, however they are written', () => {

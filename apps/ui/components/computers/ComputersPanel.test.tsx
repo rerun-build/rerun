@@ -13,7 +13,9 @@ vi.mock('next-intl', async () => {
     return { useLocale: () => 'en', useTranslations: (namespace: string) => createTranslator({ locale: 'en', messages, namespace: namespace as never }) }
 })
 vi.mock('@rerun/ui', () => ({ BorderBeam: () => null }))
+const removeScreenGrant = vi.hoisted(() => vi.fn<(computerId: string, grantId: string) => Promise<{ ok: true }>>())
 vi.mock('@/app/api/_actions/remote-computers.actions', () => ({
+    removeScreenGrantAction: (computerId: string, grantId: string) => removeScreenGrant(computerId, grantId),
     computerJobsAction: async () => ({ ok: true, jobs: [] }),
     stopComputerJobAction: async () => ({ ok: true }),
     unlinkComputerAction: async () => ({ ok: true }),
@@ -43,7 +45,7 @@ function computer(overrides: Partial<ComputerItem>): ComputerItem {
         status: 'online',
         capabilities: ['shell', 'files', 'jobs'],
         facts: null,
-        settings: { mode: 'remember', unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false },
+        settings: { mode: 'remember', unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false, screenGrants: [] },
         runningJobs: 0,
         canManage: true,
         ...overrides,
@@ -96,8 +98,8 @@ afterEach(() => {
     delete window.rerunShell
 })
 
-async function openDetail(item: ComputerItem) {
-    await act(async () => root.render(createElement(ComputersPanel, { list: { computers: [MBP, LINUX, OTHER_MAC], engine: 'ok' }, error: null, onChanged: () => {} })))
+async function openDetail(item: ComputerItem, computers: ComputerItem[] = [MBP, LINUX, OTHER_MAC]) {
+    await act(async () => root.render(createElement(ComputersPanel, { list: { computers, engine: 'ok' }, error: null, onChanged: () => {} })))
     const row = [...container.querySelectorAll('button, [role="button"]')].find(element => element.textContent?.includes(item.name)) as HTMLElement
     await act(async () => row.click())
 }
@@ -143,5 +145,30 @@ describe('the Screen block of a computer', () => {
         await openDetail(OTHER_MAC)
         expect(container.textContent).toContain(SCREEN_OFF)
         expect(screenSwitch()).toBeNull()
+    })
+})
+
+// RER-1098: the windows kept for coworkers, each taken off by its id.
+describe('the windows kept on a computer', () => {
+    const until = new Date(Date.now() + 3_600_000).toISOString()
+    const grant = (id: string, app: string) => ({ id, agentId: 'a1', agentName: 'Julia', app, title: 'release', until, grantedAt: '2026-12-15T10:00:00.000Z' })
+    const KEPT = computer({ settings: { ...MBP.settings!, screenGrants: [grant('g1', 'Conductor'), grant('g2', 'Notes')] } })
+
+    it('takes one off by its id, gone from the list before the box answers', async () => {
+        let answer = (_value: { ok: true }) => {}
+        removeScreenGrant.mockReturnValue(new Promise(resolve => (answer = resolve)))
+        await openDetail(KEPT, [KEPT])
+        expect(container.textContent).toContain('Julia · Conductor')
+        const stop = container.querySelector<HTMLElement>('[aria-label="Stop allowing Conductor"]')
+        await act(async () => stop?.click())
+        expect(removeScreenGrant).toHaveBeenCalledWith(KEPT.id, 'g1')
+        expect(container.textContent).not.toContain('Julia · Conductor')
+        expect(container.textContent).toContain('Julia · Notes')
+        await act(async () => answer({ ok: true }))
+    })
+
+    it('shows nothing under Screen when no window is kept', async () => {
+        await openDetail(MBP)
+        expect(container.textContent).not.toContain('No window kept')
     })
 })

@@ -96,7 +96,7 @@ const grantsByRun = new WeakMap<RunContext, Promise<ComputerGrant[]>>()
 
 // Read once per run. The person's reply is still on its way to the database when the run starts,
 // hence the wait before the first read.
-export function runGrants(ctx: RunContext): Promise<ComputerGrant[]> {
+function runGrants(ctx: RunContext): Promise<ComputerGrant[]> {
     let grants = grantsByRun.get(ctx)
     if (!grants) {
         grants = Promise.resolve(ctx.userTurnStored)
@@ -120,7 +120,20 @@ export async function grantedPaths(ctx: RunContext, computer: string): Promise<s
     return (await runGrants(ctx)).filter(grant => grant.computer === computer).flatMap(grant => grant.paths)
 }
 
-// The window of the screen the person said yes to on this computer, for the run in progress.
+// The windows the person kept for this coworker that this run took up, by computer: no card was
+// raised for them, so the conversation holds no yes to read back.
+const keptByRun = new WeakMap<RunContext, Map<string, ScreenGrant>>()
+
+export function takeUpKeptScreen(ctx: RunContext, computer: string, grant: ScreenGrant): void {
+    const kept = keptByRun.get(ctx) ?? new Map<string, ScreenGrant>()
+    kept.set(computer, grant)
+    keptByRun.set(ctx, kept)
+}
+
+export const keptScreenGrant = (ctx: RunContext, computer: string): ScreenGrant | null => keptByRun.get(ctx)?.get(computer) ?? null
+
+// The window of the screen the person said yes to on this computer, for the run in progress: kept for
+// longer and taken up by this run (the latest ask), or on a card of this conversation.
 export async function screenGranted(ctx: RunContext, computer: string): Promise<ScreenGrant | null> {
-    return (await runGrants(ctx)).find(grant => grant.computer === computer && grant.screen)?.screen ?? null
+    return keptScreenGrant(ctx, computer) ?? (await runGrants(ctx)).find(grant => grant.computer === computer && grant.screen)?.screen ?? null
 }

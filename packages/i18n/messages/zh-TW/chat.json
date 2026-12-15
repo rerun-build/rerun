@@ -688,7 +688,17 @@
         "inFolder": "位於 {folder}",
         "titleWindow": "{coworker, select, none {在 <computer></computer> 上使用 {app}} other {{coworker} 想在 <computer></computer> 上使用 {app}}}",
         "onlyThisWindow": "僅限此視窗",
-        "screenNote": "它會使用您的滑鼠和鍵盤，直到完成。移動滑鼠即可收回控制。"
+        "screenNote": "它會使用您的滑鼠和鍵盤，直到完成。移動滑鼠即可收回控制。",
+        "screenGrant": {
+            "allowOnce": "允許一次",
+            "moreDurations": "允許更長時間",
+            "routinesOff": "例行工作仍不會使用它：這台電腦只在有人在對話中時運作",
+            "menu": {
+                "hour": "1 小時",
+                "tonight": "直到今晚",
+                "always": "永遠"
+            }
+        }
     },
     "computerLink": {
         "title": "連結您的電腦",

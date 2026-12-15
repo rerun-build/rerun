@@ -8,7 +8,7 @@ import { engineSocketUrl } from '@/app/api/_services/engine-socket.service'
 import { buildBaseUrl } from '@/lib/engine/base-url'
 import { getEngineHealth, supportsRemoteComputers } from '@/lib/engine/client'
 import { mintRemoteTicket } from '@/lib/engine/engine-ticket'
-import { addRemoteComputerRule, deleteRemoteComputer, getRemoteJobLogs, getRemoteScreenCapture, listRemoteComputers, listRemoteJobs, stopRemoteJob, stopRemoteScreen, upsertRemoteComputer } from '@/lib/engine/remote-client'
+import { addRemoteComputerRule, deleteRemoteComputer, deleteRemoteScreenGrant, getRemoteJobLogs, getRemoteScreenCapture, listRemoteComputers, listRemoteJobs, stopRemoteJob, stopRemoteScreen, upsertRemoteComputer } from '@/lib/engine/remote-client'
 import { getSessionEngineContext } from '@/app/api/_services/chat.service'
 import { EngineRequestError } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
@@ -191,6 +191,13 @@ export async function addComputerRule(workspaceId: number, computerId: string, r
     const conn = await requireComputersEngine(workspaceId)
     await syncToEngine(workspaceId, row)
     return addRemoteComputerRule(conn, row.id, rule)
+}
+
+// A window kept for a coworker, taken off by its id.
+export async function removeScreenGrant(workspaceId: number, computerId: string, grantId: string): Promise<RemoteComputerView> {
+    const row = await liveRow(workspaceId, computerId)
+    const conn = await requireComputersEngine(workspaceId)
+    return deleteRemoteScreenGrant(conn, row.id, grantId)
 }
 
 export type WorkspaceComputer = RemoteComputerRow & { view: RemoteComputerView | null }

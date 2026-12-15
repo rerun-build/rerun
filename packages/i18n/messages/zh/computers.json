@@ -18,7 +18,7 @@
         "noKeychain": "此系统没有钥匙串：关联信息保存在只有您的账户能读取的文件中。",
         "screen": {
             "label": "屏幕控制",
-            "hint": "同事可以使用您选择的一个窗口，每次都需要您同意",
+            "hint": "同事可以使用您选择的一个窗口，需要您同意",
             "allowed": "已允许",
             "openSettings": "打开系统设置",
             "missing": "请在列表中开启 {brand}，然后回到这里。在此之前，同事会被拒绝。",
@@ -92,7 +92,7 @@
         "interpreterWarning": "允许解释器即允许它运行的任何代码",
         "stopAllowing": "停止允许 {label}",
         "screen": "屏幕",
-        "screenOn": "已开启。同事可以使用其中一个窗口，每次都需要您同意。",
+        "screenOn": "已开启。同事可以使用其中一个窗口，需要您同意。",
         "screenOff": "已关闭。只能在这台电脑的 {brand} 应用中开启。",
         "screenUnsupported": "Linux 上暂不支持。同事可以使用 Mac 或 Windows 电脑的屏幕。",
         "machine": "机器",
@@ -105,7 +105,13 @@
         "removeTitle": "移除 {name}？",
         "removeBody": "同事将不再在其上运行任何内容。它的规则会被清除，之后可以从桌面应用重新关联。",
         "removeConfirm": "移除",
-        "jobs": "任务"
+        "jobs": "任务",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "直到 {time}",
+            "always": "始终",
+            "remove": "停止允许 {app}"
+        }
     },
     "linkDialog": {
         "title": "关联这台电脑",

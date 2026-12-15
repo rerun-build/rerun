@@ -63,6 +63,28 @@ describe('/remote/computers', () => {
         expect((await send('POST', '/remote/computers/c1/rules', { kind: 'program', program: '' })).status).toBe(400)
     })
 
+    // RER-1098: a window kept for a coworker replaces the one kept before on the same window, and the
+    // ones whose time ran out go; one is removed by its id, leaving the others, and never by the settings.
+    it('keeps a window for a coworker, once per window, and lets it be removed', async () => {
+        await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC' })
+        const window = { kind: 'window', agentId: 'a1', agentName: 'Julia', app: 'Conductor', title: 'release' }
+        const past = new Date(Date.now() - 1000).toISOString()
+        await send('POST', '/remote/computers/c1/rules', { ...window, title: 'old', until: past })
+        await send('POST', '/remote/computers/c1/rules', { ...window, until: null })
+        const tonight = new Date(Date.now() + 3_600_000).toISOString()
+        const res = await send('POST', '/remote/computers/c1/rules', { ...window, until: tonight })
+        const { screenGrants } = (await res.json()).settings
+        expect(screenGrants).toMatchObject([{ agentId: 'a1', agentName: 'Julia', app: 'Conductor', title: 'release', until: tonight }])
+        expect(typeof screenGrants[0].id).toBe('string')
+        expect((await send('POST', '/remote/computers/c1/rules', { ...window, until: 'tonight' })).status).toBe(400)
+        const notes = await send('POST', '/remote/computers/c1/rules', { ...window, app: 'Notes', title: 'Ideas', until: null })
+        expect((await notes.json()).settings.screenGrants).toHaveLength(2)
+        await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC', settings: { unattended: false, screenGrants: [] } })
+        const removed = await send('DELETE', `/remote/computers/c1/screen-grants/${screenGrants[0].id}`)
+        expect((await removed.json()).settings.screenGrants).toMatchObject([{ app: 'Notes', title: 'Ideas' }])
+        expect((await send('DELETE', `/remote/computers/c9/screen-grants/${screenGrants[0].id}`)).status).toBe(404)
+    })
+
     it('forgets an unlinked computer, and says so for one it never knew', async () => {
         await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC' })
         await send('PUT', '/remote/computers/c2', { handle: 'laptop', name: 'Laptop' })

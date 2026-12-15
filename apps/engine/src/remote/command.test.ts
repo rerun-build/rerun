@@ -110,7 +110,7 @@ describe('alwaysAllowFor', () => {
 })
 
 describe('commandVerdict', () => {
-    const view = (mode: 'ask' | 'remember' | 'full', allowedPrograms: string[] = [], shell = 'zsh') => ({ settings: { mode, unattended: true, allowedPrograms, allowedFolders: [], screenAlways: false }, facts: { shell } as never })
+    const view = (mode: 'ask' | 'remember' | 'full', allowedPrograms: string[] = [], shell = 'zsh') => ({ settings: { mode, unattended: true, allowedPrograms, allowedFolders: [], screenAlways: false, screenGrants: [] }, facts: { shell } as never })
 
     it('lets nothing through on "ask every time"', () => {
         expect(commandVerdict(view('ask', ['ffmpeg']), 'ffmpeg -version').allowed).toBe(false)

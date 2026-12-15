@@ -688,7 +688,17 @@
         "inFolder": "În {folder}",
         "titleWindow": "{coworker, select, none {Folosirea {app} pe <computer></computer>} other {{coworker} dorește să folosească {app} pe <computer></computer>}}",
         "onlyThisWindow": "Doar această fereastră",
-        "screenNote": "Folosește mouse-ul și tastatura dumneavoastră până termină. Mișcați mouse-ul ca să le preluați înapoi."
+        "screenNote": "Folosește mouse-ul și tastatura dumneavoastră până termină. Mișcați mouse-ul ca să le preluați înapoi.",
+        "screenGrant": {
+            "allowOnce": "Permiteți o dată",
+            "moreDurations": "Permiteți mai mult timp",
+            "routinesOff": "Rutinele tot nu îl vor folosi: acest computer funcționează doar cât timp cineva este într-un chat",
+            "menu": {
+                "hour": "Timp de o oră",
+                "tonight": "Până diseară",
+                "always": "Mereu"
+            }
+        }
     },
     "computerLink": {
         "title": "Conectați-vă computerul",

@@ -688,7 +688,17 @@
         "inFolder": "Klasör: {folder}",
         "titleWindow": "{coworker, select, none {<computer></computer> üzerinde {app} kullan} other {{coworker}, <computer></computer> üzerinde {app} kullanmak istiyor}}",
         "onlyThisWindow": "Yalnızca bu pencere",
-        "screenNote": "Bitirene kadar farenizi ve klavyenizi kullanır. Geri almak için fareyi oynatın."
+        "screenNote": "Bitirene kadar farenizi ve klavyenizi kullanır. Geri almak için fareyi oynatın.",
+        "screenGrant": {
+            "allowOnce": "Bir kez izin ver",
+            "moreDurations": "Daha uzun süre izin ver",
+            "routinesOff": "Rutinler yine de kullanmaz: bu bilgisayar yalnızca sohbette biri varken çalışır",
+            "menu": {
+                "hour": "1 saatliğine",
+                "tonight": "Bu akşama kadar",
+                "always": "Her zaman"
+            }
+        }
     },
     "computerLink": {
         "title": "Bilgisayarınızı bağlayın",

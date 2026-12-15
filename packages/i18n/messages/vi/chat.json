@@ -688,7 +688,17 @@
         "inFolder": "Trong {folder}",
         "titleWindow": "{coworker, select, none {Dùng {app} trên <computer></computer>} other {{coworker} muốn dùng {app} trên <computer></computer>}}",
         "onlyThisWindow": "Chỉ cửa sổ này",
-        "screenNote": "Nó dùng chuột và bàn phím của bạn cho đến khi xong. Di chuyển chuột để lấy lại."
+        "screenNote": "Nó dùng chuột và bàn phím của bạn cho đến khi xong. Di chuyển chuột để lấy lại.",
+        "screenGrant": {
+            "allowOnce": "Cho phép một lần",
+            "moreDurations": "Cho phép lâu hơn",
+            "routinesOff": "Các tác vụ định kỳ vẫn sẽ không dùng nó: máy tính này chỉ hoạt động khi có người trong chat",
+            "menu": {
+                "hour": "Trong 1 giờ",
+                "tonight": "Đến tối nay",
+                "always": "Luôn luôn"
+            }
+        }
     },
     "computerLink": {
         "title": "Liên kết máy tính của bạn",

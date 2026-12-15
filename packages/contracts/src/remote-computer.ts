@@ -468,6 +468,20 @@ export function parseRemoteFrame<S extends z.ZodTypeAny>(schema: S, raw: string)
 export const remoteAccessModeSchema = z.enum(['ask', 'remember', 'full'])
 export type RemoteAccessMode = z.infer<typeof remoteAccessModeSchema>
 
+// A lasting yes to one window of a computer, for one coworker: its next sessions and its routines
+// use that window without a card until `until` (an instant), or until removed when `until` is null.
+export const remoteScreenGrantSchema = z.object({
+    id: z.string().min(1).max(64),
+    agentId: z.string().min(1).max(64),
+    agentName: z.string().max(100),
+    app: z.string().min(1).max(200),
+    title: z.string().max(500),
+    until: z.string().datetime().nullable(),
+    grantedAt: z.string().datetime(),
+})
+export type RemoteScreenGrant = z.infer<typeof remoteScreenGrantSchema>
+export const SCREEN_GRANTS_MAX = 100
+
 export const remoteComputerSettingsSchema = z.object({
     mode: remoteAccessModeSchema.default('remember'),
     // Schedules, triggers and calls between coworkers may use it, with no one in the chat.
@@ -475,6 +489,7 @@ export const remoteComputerSettingsSchema = z.object({
     allowedPrograms: z.array(z.string().min(1).max(128)).max(500).default([]),
     allowedFolders: z.array(z.string().min(1).max(4096)).max(200).default([]),
     screenAlways: z.boolean().default(false),
+    screenGrants: z.array(remoteScreenGrantSchema).max(SCREEN_GRANTS_MAX).default([]),
 })
 export type RemoteComputerSettings = z.infer<typeof remoteComputerSettingsSchema>
 
@@ -499,7 +514,8 @@ export type RemoteComputerView = z.infer<typeof remoteComputerViewSchema>
 export const remoteComputersListSchema = z.object({ computers: z.array(remoteComputerViewSchema) })
 
 // What a person changes in a computer's settings, nothing else touched. No defaults here: a missing
-// field is one left as it is.
+// field is one left as it is. The kept windows are not in it: one is added by a card's rule and taken
+// off by its id, so two changes that cross never undo each other.
 export const remoteComputerSettingsPatchSchema = z.object({
     mode: remoteAccessModeSchema.optional(),
     unattended: z.boolean().optional(),
@@ -518,8 +534,28 @@ export const remoteComputerRuleSchema = z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('program'), program: z.string().min(1).max(128) }),
     z.object({ kind: z.literal('folder'), folder: z.string().min(1).max(4096) }),
     z.object({ kind: z.literal('screen') }),
+    remoteScreenGrantSchema.pick({ agentId: true, agentName: true, app: true, title: true, until: true }).extend({ kind: z.literal('window') }),
 ])
 export type RemoteComputerRule = z.infer<typeof remoteComputerRuleSchema>
+
+// How long a yes to one window holds. `once` ends with the session and is never kept.
+export const SCREEN_GRANT_LASTING = ['hour', 'tonight', 'always'] as const
+export type LastingScreenGrant = (typeof SCREEN_GRANT_LASTING)[number]
+export type ScreenGrantDuration = 'once' | LastingScreenGrant
+
+// The instant a lasting yes ends, read on the device of the person who answers: "tonight" is 23:59
+// of their own day (the next one once it has passed). Null for always.
+export function screenGrantUntil(duration: LastingScreenGrant, now: Date): string | null {
+    if (duration === 'always') return null
+    if (duration === 'hour') return new Date(now.getTime() + 60 * 60_000).toISOString()
+    const tonight = new Date(now)
+    tonight.setHours(23, 59, 0, 0)
+    if (tonight.getTime() <= now.getTime()) tonight.setDate(tonight.getDate() + 1)
+    return tonight.toISOString()
+}
+
+// The kept windows whose time has not run out.
+export const activeScreenGrants = <T extends Pick<RemoteScreenGrant, 'until'>>(grants: T[], now: Date): T[] => grants.filter(grant => grant.until === null || Date.parse(grant.until) > now.getTime())
 
 // What the hub reads of the jobs of a computer, `GET /remote/computers/:id/jobs[/:jobId]`.
 export const remoteJobsListSchema = z.object({ jobs: z.array(remoteJobSchema) })

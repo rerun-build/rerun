@@ -1,6 +1,6 @@
 'use client'
 
-import { screenAppName, type ComputerAccessDecision, type ComputerAccessRequest } from '@rerun/contracts'
+import { screenAppName, type ComputerAccessDecision, type ComputerAccessRequest, type ScreenGrantDuration } from '@rerun/contracts'
 import { BorderBeam } from '@rerun/ui'
 import { Icon, ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
@@ -10,8 +10,10 @@ import { ComputerHandle } from '@/components/computers/ComputerBits'
 import { Button } from '@/components/ui/button'
 import { GlobeIcon, MonitorIcon, MousePointer2Icon, ShieldAlertIcon } from '@/lib/icons'
 
+import { ScreenAccessActions } from './ScreenAccessActions'
+
 // What "Always allow" would keep, when the card offers it: a program or a folder; never the screen,
-// whose yes is for one session. `warning` says what keeping it gives away (an interpreter runs any code).
+// whose card keeps a window for longer instead. `warning` says what keeping it gives away (an interpreter runs any code).
 export type ComputerAccessAlways = { rule: string; label: string; warning?: string }
 
 // The window a request for the screen is about: the one the engine found open, else the one the
@@ -25,7 +27,10 @@ type ComputerAccessCardProps = {
     window?: ScreenWindowShown | null
     // Who asks, for a request for the screen: "Julia wants to use Chrome on #lea-mbp".
     coworkerName?: string
-    onSubmit: (decision: Omit<ComputerAccessDecision, 'computer'>) => void
+    // A request for one window offers a yes for an hour, until tonight or always, behind the arrow of Allow once.
+    screenDurations?: boolean
+    routinesOff?: boolean
+    onSubmit: (decision: Omit<ComputerAccessDecision, 'computer'> & { screenFor?: ScreenGrantDuration }) => void
 }
 
 const BROWSERS = new Set(['google chrome', 'chrome', 'safari', 'firefox', 'arc', 'microsoft edge', 'brave browser', 'opera', 'vivaldi', 'chromium'])
@@ -48,7 +53,7 @@ function WindowRow({ window }: { window: ScreenWindowShown }) {
 // The card of `request_computer_access`, in the family of the approval block: the same orange beam
 // and shield, each command in a code block, Deny and Allow. For the screen, the one window the
 // coworker will use, and how to take the mouse and keyboard back.
-export function ComputerAccessCard({ request, always, warning, window, coworkerName, onSubmit }: ComputerAccessCardProps) {
+export function ComputerAccessCard({ request, always, warning, window, coworkerName, screenDurations, routinesOff, onSubmit }: ComputerAccessCardProps) {
     const t = useTranslations('chat.computerAccess')
     const [submitted, setSubmitted] = useState(false)
     // Answering twice starts two runs on the same conversation: the latch has to be a ref.
@@ -58,7 +63,7 @@ export function ComputerAccessCard({ request, always, warning, window, coworkerN
     const lines = request.commands.length > 0 ? request.commands : request.paths
     const title = screen ? 'titleScreen' : request.commands.length > 1 ? 'titleCommands' : request.commands.length === 1 ? 'titleCommand' : 'titleFiles'
 
-    const decide = (decision: Omit<ComputerAccessDecision, 'computer'>) => {
+    const decide = (decision: Omit<ComputerAccessDecision, 'computer'> & { screenFor?: ScreenGrantDuration }) => {
         if (submittedRef.current) return
         submittedRef.current = true
         setSubmitted(true)
@@ -92,19 +97,23 @@ export function ComputerAccessCard({ request, always, warning, window, coworkerN
                 </ScrollFade>
             )}
             {(warning ?? always?.warning) && <p className="text-xs text-warning">{warning ?? always?.warning}</p>}
-            <div className="flex flex-wrap items-center justify-end gap-2">
-                <Button size="sm" variant="destructive" disabled={submitted} onClick={() => decide({ decision: 'declined' })} data-hitl="decline">
-                    {t('deny')}
-                </Button>
-                {always && (
-                    <Button size="sm" variant="outline" disabled={submitted} onClick={() => decide({ decision: 'approved', always: always.rule })}>
-                        {always.label}
+            {screen && shownWindow && screenDurations ? (
+                <ScreenAccessActions disabled={submitted} routinesOff={routinesOff} onDeny={() => decide({ decision: 'declined' })} onAllow={duration => decide({ decision: 'approved', screenFor: duration })} />
+            ) : (
+                <div className="flex flex-wrap items-center justify-end gap-2">
+                    <Button size="sm" variant="destructive" disabled={submitted} onClick={() => decide({ decision: 'declined' })} data-hitl="decline">
+                        {t('deny')}
                     </Button>
-                )}
-                <Button size="sm" disabled={submitted} onClick={() => decide({ decision: 'approved' })} data-hitl="approve">
-                    {t('allow')}
-                </Button>
-            </div>
+                    {always && (
+                        <Button size="sm" variant="outline" disabled={submitted} onClick={() => decide({ decision: 'approved', always: always.rule })}>
+                            {always.label}
+                        </Button>
+                    )}
+                    <Button size="sm" disabled={submitted} onClick={() => decide({ decision: 'approved' })} data-hitl="approve">
+                        {t('allow')}
+                    </Button>
+                </div>
+            )}
         </div>
     )
 }

@@ -18,7 +18,7 @@
         "noKeychain": "Dit systeem heeft geen sleutelhanger: de koppeling staat in een bestand dat alleen jouw account kan lezen.",
         "screen": {
             "label": "Schermbesturing",
-            "hint": "Een coworker mag één venster gebruiken dat je kiest, telkens met jouw ja",
+            "hint": "Een coworker mag één venster gebruiken dat je kiest, met jouw ja",
             "allowed": "Toegestaan",
             "openSettings": "Systeeminstellingen openen",
             "missing": "Zet {brand} aan in de lijst en kom dan hier terug. Tot dan worden coworkers geweigerd.",
@@ -92,7 +92,7 @@
         "interpreterWarning": "Een interpreter toestaan, staat alle code toe die hij uitvoert",
         "stopAllowing": "{label} niet meer toestaan",
         "screen": "Scherm",
-        "screenOn": "Aan. Een coworker mag één venster ervan gebruiken, telkens met een ja.",
+        "screenOn": "Aan. Een coworker mag één venster ervan gebruiken, met jouw ja.",
         "screenOff": "Uit. Kan alleen worden aangezet vanuit de {brand}-app op deze computer.",
         "screenUnsupported": "Nog niet op Linux. Coworkers kunnen het scherm van een Mac of een Windows-pc gebruiken.",
         "machine": "Machine",
@@ -105,7 +105,13 @@
         "removeTitle": "{name} verwijderen?",
         "removeBody": "Coworkers voeren er niets meer op uit. De regels worden vergeten en hij kan opnieuw worden gekoppeld vanuit de desktop-app.",
         "removeConfirm": "Verwijderen",
-        "jobs": "Taken"
+        "jobs": "Taken",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Tot {time}",
+            "always": "Altijd",
+            "remove": "{app} niet meer toestaan"
+        }
     },
     "linkDialog": {
         "title": "Deze computer koppelen",

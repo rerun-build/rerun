@@ -23,6 +23,10 @@ export async function addRemoteComputerRule(conn: EngineConnection, id: string, 
     return request(conn, `${computerPath(id)}/rules`, { method: 'POST', body: JSON.stringify(rule) }, d => remoteComputerViewSchema.parse(d))
 }
 
+export async function deleteRemoteScreenGrant(conn: EngineConnection, id: string, grantId: string): Promise<RemoteComputerView> {
+    return request(conn, `${computerPath(id)}/screen-grants/${encodeURIComponent(grantId)}`, { method: 'DELETE' }, d => remoteComputerViewSchema.parse(d))
+}
+
 export async function deleteRemoteComputer(conn: EngineConnection, id: string): Promise<void> {
     await request(conn, computerPath(id), { method: 'DELETE' }, () => undefined)
 }

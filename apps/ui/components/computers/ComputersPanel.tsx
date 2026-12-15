@@ -1,13 +1,13 @@
 'use client'
 
-import { isInterpreterProgram, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
+import { activeScreenGrants, isInterpreterProgram, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
 import { formatBytes, shortRelativeTime } from '@rerun/i18n/format'
 import { PanelRow, Skeleton } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
-import { unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
+import { removeScreenGrantAction, unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
 import { OPTION_LIST_CLASS, OptionWithDescription } from '@/components/dialogs/AccessLevelOption'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
@@ -27,6 +27,7 @@ import { cn } from '@/lib/utils'
 import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile, osGlyph, osLabel } from './ComputerBits'
 import { ComputerJobs } from './ComputerJobs'
 import { remoteComputerShell, useThisComputer } from './link-this-computer'
+import { ScreenGrants } from './ScreenGrants'
 import { canSetScreenHere, ScreenControlSetting, ThisComputerLinkRow } from './ThisComputer'
 
 const MODES: RemoteAccessMode[] = ['ask', 'remember', 'full']
@@ -251,6 +252,24 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
         }
     }
 
+    // A kept window goes from the list at once; it comes back only if the box refused to take it off.
+    const [removedGrants, setRemovedGrants] = useState<string[]>([])
+    const removeGrant = async (grantId: string) => {
+        setRemovedGrants(current => [...current, grantId])
+        const putBack = () => setRemovedGrants(current => current.filter(id => id !== grantId))
+        try {
+            const res = await removeScreenGrantAction(computer.id, grantId)
+            if (!res.ok) {
+                putBack()
+                toast.error(errorText(res))
+            }
+            await onChanged()
+        } catch {
+            putBack()
+            toast.error(errorText({ code: 'generic' }))
+        }
+    }
+
     const remove = async () => {
         setRemoving(true)
         const res = await unlinkComputerAction(computer.id)
@@ -328,6 +347,15 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
 
                 <DetailBlock title={tDetail('screen')}>
                     <ScreenOfComputer computer={computer} />
+                    {settings && (
+                        <ScreenGrants
+                            grants={activeScreenGrants(settings.screenGrants, new Date())
+                                .filter(grant => !removedGrants.includes(grant.id))
+                                .map(({ id, agentName, app, title, until }) => ({ id, coworker: agentName, app, title, until }))}
+                            reason={reason}
+                            onRemove={id => void removeGrant(id)}
+                        />
+                    )}
                 </DetailBlock>
 
                 {facts && (

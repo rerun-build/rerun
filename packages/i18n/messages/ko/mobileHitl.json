@@ -162,7 +162,19 @@
         "interpreterWarning": "{program} 프로그램을 항상 허용하면 그 프로그램이 실행하는 모든 코드가 허용돼요",
         "alwaysFailed": "컴퓨터에 규칙을 저장할 수 없어서 이번만 허용했어요.",
         "inFolder": "위치: {folder}",
-        "folderNote": "“항상”을 누르면 {folder}의 모든 파일이 허용돼요"
+        "folderNote": "“항상”을 누르면 {folder}의 모든 파일이 허용돼요",
+        "screen": {
+            "title": "#{computer}에서 {app} 사용",
+            "titleBy": "{coworker} 동료가 #{computer}에서 {app} 사용을 요청해요",
+            "note": "작업이 끝날 때까지 마우스와 키보드를 사용해요. 마우스를 움직이면 다시 가져올 수 있어요.",
+            "routinesOff": "루틴은 계속 사용할 수 없어요: 이 컴퓨터는 누군가 대화 중일 때만 작동해요",
+            "once": "한 번 허용",
+            "longer": "더 오래 허용",
+            "hour": "1시간 동안",
+            "tonight": "오늘 밤까지",
+            "always": "항상",
+            "cancel": "취소"
+        }
     },
     "feature": {
         "kinds": {

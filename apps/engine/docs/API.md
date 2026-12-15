@@ -312,7 +312,8 @@ Every computer the hub registered, online or not, read from the live socket:
 { "computers": [{ "id": "c1", "handle": "studio-pc", "name": "Studio PC", "online": true, "paused": false,
   "connectedAt": "…", "lastSeenAt": "…", "appVersion": "0.2.0", "protocol": 1,
   "capabilities": ["shell", "files", "jobs"], "facts": { "os": "mac", "shell": "zsh", "workDir": "/Users/claire/Rerun", "…": "…" },
-  "settings": { "mode": "remember", "unattended": true, "allowedPrograms": ["ffmpeg"], "allowedFolders": [], "screenAlways": false },
+  "settings": { "mode": "remember", "unattended": true, "allowedPrograms": ["ffmpeg"], "allowedFolders": [], "screenAlways": false,
+    "screenGrants": [{ "id": "…", "agentId": "a1", "agentName": "Julia", "app": "Conductor", "title": "release", "until": "2026-12-15T22:59:00.000Z", "grantedAt": "…" }] },
   "runningJobs": 0 }] }
 ```
 
@@ -325,6 +326,17 @@ Only the settings sent change. Answers the computer as listed above.
 
 An "always allow" answered on a card: `{ "kind": "program", "program": "ffmpeg" }`,
 `{ "kind": "folder", "folder": "/Volumes/Rushes" }` or `{ "kind": "screen" }`. `404` for a computer it does not know.
+
+A window of the screen kept for one coworker for longer: `{ "kind": "window", "agentId": "a1", "agentName": "Julia",
+"app": "Conductor", "title": "release", "until": "2026-12-15T22:59:00.000Z" }` (`until` null: until removed). It
+replaces the one kept before for the same coworker and window, and drops the kept windows whose time ran out. That
+coworker's `request_computer_access` for that window then answers without a card, in a chat and, when `unattended` is
+on, in a run with nobody there. `PUT /remote/computers/:id` never changes them.
+
+### `DELETE /remote/computers/:id/screen-grants/:grantId`
+
+Takes one kept window off, by its `id`, leaving the others. Answers the computer as listed above, `404` for a
+computer it does not know.
 
 ### `DELETE /remote/computers/:id`
 

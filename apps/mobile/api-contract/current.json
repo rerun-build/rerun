@@ -9963,6 +9963,49 @@
                                             "kind"
                                         ],
                                         "type": "object"
+                                    },
+                                    {
+                                        "properties": {
+                                            "agentId": {
+                                                "maxLength": 64,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "agentName": {
+                                                "maxLength": 100,
+                                                "type": "string"
+                                            },
+                                            "app": {
+                                                "maxLength": 200,
+                                                "minLength": 1,
+                                                "type": "string"
+                                            },
+                                            "kind": {
+                                                "enum": [
+                                                    "window"
+                                                ],
+                                                "type": "string"
+                                            },
+                                            "title": {
+                                                "maxLength": 500,
+                                                "type": "string"
+                                            },
+                                            "until": {
+                                                "format": "date-time",
+                                                "nullable": true,
+                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                                "type": "string"
+                                            }
+                                        },
+                                        "required": [
+                                            "agentId",
+                                            "agentName",
+                                            "app",
+                                            "title",
+                                            "until",
+                                            "kind"
+                                        ],
+                                        "type": "object"
                                     }
                                 ]
                             }

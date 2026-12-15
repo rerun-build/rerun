@@ -18,7 +18,7 @@
         "noKeychain": "Acest sistem nu are un keychain: legătura este păstrată într-un fișier pe care doar contul dumneavoastră îl poate citi.",
         "screen": {
             "label": "Controlul ecranului",
-            "hint": "Un coworker poate folosi o fereastră aleasă de dumneavoastră, cu acordul dumneavoastră de fiecare dată",
+            "hint": "Un coworker poate folosi o fereastră aleasă de dumneavoastră, cu acordul dumneavoastră",
             "allowed": "Permis",
             "openSettings": "Deschideți Setări de sistem",
             "missing": "Activați {brand} în listă, apoi reveniți aici. Până atunci, coworkerii sunt refuzați.",
@@ -92,7 +92,7 @@
         "interpreterWarning": "Dacă permiteți un interpretor, permiteți orice cod rulat de acesta",
         "stopAllowing": "Nu mai permiteți {label}",
         "screen": "Ecran",
-        "screenOn": "Activat. Un coworker poate folosi o fereastră a lui, cu acordul dumneavoastră de fiecare dată.",
+        "screenOn": "Activat. Un coworker poate folosi o fereastră a lui, cu acordul dumneavoastră.",
         "screenOff": "Dezactivat. Poate fi activat doar din aplicația {brand} de pe acest computer.",
         "screenUnsupported": "Încă nu pe Linux. Coworkerii pot folosi ecranul unui Mac sau al unui PC cu Windows.",
         "machine": "Mașină",
@@ -105,7 +105,13 @@
         "removeTitle": "Eliminați {name}?",
         "removeBody": "Coworkerii nu vor mai rula nimic pe el. Regulile lui sunt uitate și poate fi conectat din nou din aplicația desktop.",
         "removeConfirm": "Eliminați",
-        "jobs": "Procese"
+        "jobs": "Procese",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Până la {time}",
+            "always": "Mereu",
+            "remove": "Nu mai permiteți {app}"
+        }
     },
     "linkDialog": {
         "title": "Conectați acest computer",

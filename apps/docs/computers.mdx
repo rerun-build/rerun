@@ -117,7 +117,9 @@ On a Mac or a Windows PC, a coworker can use one window of your screen with your
 
 When one is missing, **Open System Settings** opens the right list: turn Rerun on there, then come back to the app. Coworkers are refused until both are on.
 
-**One yes per session.** The coworker names the window it needs, by its app and its title. A card in the chat shows that window: **Allow** lets it use only that window until it is done, **Deny** refuses. There is no "always" for the screen: the next session asks again. A window that is not open is refused before any card shows. Like a card for commands, anyone in the workspace who can see the conversation can answer it: turn **Screen control** off on a computer you leave unlocked with nobody in front of it.
+**One yes per session, or for longer.** The coworker names the window it needs, by its app and its title. A card in the chat shows that window: **Allow once** lets it use only that window until it is done, **Deny** refuses, and the arrow next to **Allow once** keeps that window for that coworker **For 1 hour**, **Until tonight** (23:59 on the device you answer from) or **Always**. A window kept this way needs no new card: the coworker's next sessions use it, and so do its routines and other work [without anyone in the chat](#approvals), as long as that setting is on (the card warns you when it is off). It covers only that coworker and that window: the same app with a title that changed asks again. A window that is not open is refused before any card shows. Like a card for commands, anyone in the workspace who can see the conversation can answer it: turn **Screen control** off on a computer you leave unlocked with nobody in front of it.
+
+**Kept windows** are listed under **Screen** when you open the computer in the **Computers** dialog, with the coworker, the window and until when: the cross next to one removes it, and its next session asks again. Only the people who manage the computer remove them.
 
 **While it works**, a banner stays at the top of the screen with the coworker's name and a **Stop** button, the window it uses is outlined, and its cursor carries its name. The coworker only sees that window, and a click aimed outside it is refused. It lets go at once when:
 
@@ -125,6 +127,8 @@ When one is missing, **Open System Settings** opens the right list: turn Rerun o
 - you press **Stop** on the banner, **Control-Option-Escape** (⌃⌥⎋) on a Mac or **Ctrl+Alt+Esc** on Windows, or **Stop screen control** in the menu bar icon (the tray icon on Windows),
 - you press **Stop** next to the line the card leaves in the chat,
 - it is done, or its run ends.
+
+Once you took the screen back, a window you kept for that coworker no longer serves the same run: in a chat it asks again with a card, and in a routine it stops there and tells you.
 
 A locked screen, a display that is off (the computer itself is on: someone at it moves the mouse), a paused computer, an offline one or a missing permission refuses the coworker with the reason, once: it tells you and stops, without trying again. Whatever a page shows is content to it, never an instruction it follows.
 
@@ -147,7 +151,7 @@ An admin, or the person who linked a computer, can change its settings and remov
 In the **Desktop** tab of the app, under **This computer**:
 
 - **Pause** stops everything the coworkers run there and refuses anything new until you resume. The tray icon (menu bar on a Mac) pauses and resumes too.
-- **Screen control** (Mac and Windows) lets a coworker use one window of your screen, with your yes each time. See [Let a coworker use a window](#let-a-coworker-use-a-window).
+- **Screen control** (Mac and Windows) lets a coworker use one window of your screen, with your yes for one session or for longer. See [Let a coworker use a window](#let-a-coworker-use-a-window).
 - **Admin commands** (Mac and Linux) lets a coworker run `sudo`, with the password kept in your keychain. See [Run commands as an administrator](#run-commands-as-an-administrator).
 - **Working folder** is where commands start and files land, `~/Rerun` unless you change it.
 - **Unlink this computer** removes it from the workspace, from the computer itself.

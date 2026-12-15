@@ -181,7 +181,19 @@
         "interpreterWarning": "Always allowing {program} allows any code it runs",
         "alwaysFailed": "Could not keep the rule on the computer: allowed this once.",
         "inFolder": "In {folder}",
-        "folderNote": "“Always” allows every file in {folder}"
+        "folderNote": "“Always” allows every file in {folder}",
+        "screen": {
+            "title": "Use {app} on #{computer}",
+            "titleBy": "{coworker} wants to use {app} on #{computer}",
+            "note": "It uses your mouse and keyboard until it is done. Move the mouse to take them back.",
+            "routinesOff": "Routines still won’t use it: this computer only works while someone is in a chat",
+            "once": "Allow once",
+            "longer": "Allow for longer",
+            "hour": "For 1 hour",
+            "tonight": "Until tonight",
+            "always": "Always",
+            "cancel": "Cancel"
+        }
     },
     "feature": {
         "kinds": {
