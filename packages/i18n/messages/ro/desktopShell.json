@@ -75,6 +75,8 @@
         "notchIslandHint": "Coworkerii dumneavoastră în jurul decupajului din partea de sus a ecranului.",
         "notchIslandSounds": "Sunetele insulei",
         "notchIslandSoundsHint": "Un sunet scurt când un coworker are nevoie de dumneavoastră sau termină o sarcină.",
+        "reduceMotionOnBattery": "Reduceți animațiile pe baterie",
+        "reduceMotionOnBatteryHint": "Animațiile se opresc cât timp acest computer funcționează pe baterie și revin imediat ce este conectat la priză.",
         "links": "Deschide linkurile",
         "linksHint": "Unde se deschide un link dintr-un chat. Conectarea la o aplicație folosește mereu browserul dumneavoastră.",
         "linksInApp": "În {brand}",

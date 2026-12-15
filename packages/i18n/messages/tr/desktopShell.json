@@ -75,6 +75,8 @@
         "notchIslandHint": "Coworker'larınız ekranın üstündeki çentiğin çevresinde.",
         "notchIslandSounds": "Ada sesleri",
         "notchIslandSoundsHint": "Bir coworker size ihtiyaç duyduğunda veya bir görevi bitirdiğinde kısa bir ses.",
+        "reduceMotionOnBattery": "Pildeyken hareketi azalt",
+        "reduceMotionOnBatteryHint": "Bu bilgisayar pille çalışırken animasyonlar durur, prize takıldığında geri gelir.",
         "links": "Bağlantıları aç",
         "linksHint": "Bir sohbetteki bağlantının açıldığı yer. Bir uygulamaya giriş her zaman tarayıcınızda yapılır.",
         "linksInApp": "{brand} içinde",

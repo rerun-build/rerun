@@ -110,6 +110,11 @@ export function DesktopAppPanel() {
                             <Switch id="desktop-notch-island-sounds" checked={settings.notchIslandSounds} onCheckedChange={(notchIslandSounds) => void change({ notchIslandSounds })} />
                         </Field>
                     )}
+                    {settings.reduceMotionOnBattery !== undefined && (
+                        <Field orientation="row" label={t('reduceMotionOnBattery')} helperText={t('reduceMotionOnBatteryHint')} htmlFor="desktop-reduce-motion-on-battery">
+                            <Switch id="desktop-reduce-motion-on-battery" checked={settings.reduceMotionOnBattery} onCheckedChange={(reduceMotionOnBattery) => void change({ reduceMotionOnBattery })} />
+                        </Field>
+                    )}
                     {settings.linkTarget !== undefined && <LinkTargetField value={settings.linkTarget} onChange={(linkTarget) => void change({ linkTarget })} />}
                     {shell.platform !== 'mac' && (
                         <Field orientation="row" label={t('closeToTray')} helperText={t('closeToTrayHint', { app: desktopAppName() })} htmlFor="desktop-close-to-tray">

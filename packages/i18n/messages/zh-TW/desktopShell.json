@@ -75,6 +75,8 @@
         "notchIslandHint": "您的同事會顯示在螢幕頂端的瀏海周圍。",
         "notchIslandSounds": "動態島提示音",
         "notchIslandSoundsHint": "同事需要您或完成任務時，會播放短促的提示音。",
+        "reduceMotionOnBattery": "使用電池時減少動態效果",
+        "reduceMotionOnBatteryHint": "這台電腦使用電池時動態效果會停止，接上電源後就會恢復。",
         "links": "開啟連結",
         "linksHint": "聊天中的連結在哪裡開啟。登入 App 一律使用您的瀏覽器。",
         "linksInApp": "在 {brand} 中",

@@ -35,19 +35,32 @@ function storedSetting(): boolean {
     }
 }
 
+// Kept here as well as in storage: a device that refuses to save the choice still gets it for the page.
+let manualReduces = false
+
+// The desktop app on battery, when the person asked it to stop animations then. Never saved: the
+// Reduce motion switch keeps what the person set by hand.
+let batteryReduces = false
+
 // motion reads its MotionConfig once, when a component mounts: this flag is read at every animation, so
 // a panel already on screen obeys the switch the moment it flips.
-function applyAppSetting(on: boolean) {
+function applyAppMotion() {
+    const on = manualReduces || batteryReduces
     document.documentElement.toggleAttribute(REDUCE_MOTION_ATTRIBUTE, on)
     MotionGlobalConfig.skipAnimations = on
+    // The setting may change while the battery keeps the attribute as it was.
+    appListeners.forEach(listener => listener())
 }
 
 if (typeof window !== 'undefined') {
     // Read from storage rather than from <html>: Next's async chunks may run before the inline script of
     // ReduceMotionBootstrap has put the attribute back.
-    MotionGlobalConfig.skipAnimations = storedSetting()
+    manualReduces = storedSetting()
+    MotionGlobalConfig.skipAnimations = manualReduces
     window.addEventListener('storage', event => {
-        if (event.key === REDUCE_MOTION_STORAGE_KEY || event.key === null) applyAppSetting(storedSetting())
+        if (event.key !== REDUCE_MOTION_STORAGE_KEY && event.key !== null) return
+        manualReduces = storedSetting()
+        applyAppMotion()
     })
 }
 
@@ -97,14 +110,25 @@ export function useSystemReducedMotion(): boolean {
     return useSyncExternalStore(subscribeSystem, systemReducesMotion, () => false)
 }
 
+function manualSetting(): boolean {
+    return manualReduces
+}
+
+// The Reduce motion setting as the person left it, whatever the battery does.
 export function useAppReducedMotion(): boolean {
-    return useSyncExternalStore(subscribeApp, appReducesMotion, () => false)
+    return useSyncExternalStore(subscribeApp, manualSetting, () => false)
 }
 
 export function setReduceMotion(on: boolean) {
-    applyAppSetting(on)
+    manualReduces = on
     try {
         if (on) localStorage.setItem(REDUCE_MOTION_STORAGE_KEY, '1')
         else localStorage.removeItem(REDUCE_MOTION_STORAGE_KEY)
     } catch {}
+    applyAppMotion()
+}
+
+export function setBatteryReducesMotion(on: boolean) {
+    batteryReduces = on
+    applyAppMotion()
 }

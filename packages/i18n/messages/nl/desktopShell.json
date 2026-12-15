@@ -75,6 +75,8 @@
         "notchIslandHint": "Je coworkers rond de notch bovenaan het scherm.",
         "notchIslandSounds": "Eilandgeluiden",
         "notchIslandSoundsHint": "Een kort geluid als een coworker je nodig heeft of een taak afrondt.",
+        "reduceMotionOnBattery": "Minder beweging op batterij",
+        "reduceMotionOnBatteryHint": "Animaties stoppen zolang deze computer op de batterij draait en komen terug zodra hij is aangesloten.",
         "links": "Links openen",
         "linksHint": "Waar een link uit een chat opent. Inloggen bij een app gaat altijd via je browser.",
         "linksInApp": "In {brand}",

@@ -75,6 +75,8 @@
         "notchIslandHint": "Vos coworkers autour de l’encoche, en haut de l’écran.",
         "notchIslandSounds": "Sons de l’île",
         "notchIslandSoundsHint": "Un court son quand un coworker a besoin de vous ou termine une tâche.",
+        "reduceMotionOnBattery": "Réduire les animations sur batterie",
+        "reduceMotionOnBatteryHint": "Les animations s’arrêtent quand cet ordinateur est sur batterie, et reviennent dès qu’il est branché.",
         "links": "Ouvrir les liens",
         "linksHint": "Où s’ouvre un lien d’un chat. La connexion à une app passe toujours par votre navigateur.",
         "linksInApp": "Dans {brand}",

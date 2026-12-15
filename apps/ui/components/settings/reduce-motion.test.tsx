@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { REDUCE_MOTION_ATTRIBUTE, REDUCE_MOTION_STORAGE_KEY, ReduceMotionBootstrap, setReduceMotion, usePrefersReducedMotion } from '@rerun/ui/motion'
+import { REDUCE_MOTION_ATTRIBUTE, REDUCE_MOTION_STORAGE_KEY, ReduceMotionBootstrap, setBatteryReducesMotion, setReduceMotion, usePrefersReducedMotion } from '@rerun/ui/motion'
 import type { Tile, TileLink } from '@rerun/ui/iso-grid'
 import { MotionGlobalConfig } from 'motion'
 import { act, createElement } from 'react'
@@ -42,6 +42,9 @@ function Probe() {
     return createElement('output', null, String(usePrefersReducedMotion()))
 }
 
+// happy-dom's Storage ignores a spy on its prototype: the whole object is swapped instead.
+const refuseToSave = () => vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => { throw new Error('QuotaExceededError') }, removeItem: () => {}, clear: () => {} })
+
 const appReduces = () => document.documentElement.hasAttribute(REDUCE_MOTION_ATTRIBUTE)
 const toggle = () => container.querySelector<HTMLButtonElement>('[role="switch"]')!
 
@@ -56,6 +59,9 @@ beforeEach(() => {
 afterEach(() => {
     act(() => root.unmount())
     container.remove()
+    vi.unstubAllGlobals()
+    setReduceMotion(false)
+    setBatteryReducesMotion(false)
     document.documentElement.removeAttribute(REDUCE_MOTION_ATTRIBUTE)
     localStorage.clear()
     MotionGlobalConfig.skipAnimations = false
@@ -109,6 +115,13 @@ describe('setReduceMotion', () => {
         config.skipAnimations = false
     })
 
+    it('applies the switch even when the device cannot save it', () => {
+        refuseToSave()
+        setReduceMotion(true)
+        expect(appReduces()).toBe(true)
+        expect(MotionGlobalConfig.skipAnimations).toBe(true)
+    })
+
     it('follows the choice made in another tab', () => {
         localStorage.setItem(REDUCE_MOTION_STORAGE_KEY, '1')
         window.dispatchEvent(new StorageEvent('storage', { key: REDUCE_MOTION_STORAGE_KEY, newValue: '1' }))
@@ -118,6 +131,52 @@ describe('setReduceMotion', () => {
         window.dispatchEvent(new StorageEvent('storage', { key: REDUCE_MOTION_STORAGE_KEY, newValue: null }))
         expect(appReduces()).toBe(false)
         expect(MotionGlobalConfig.skipAnimations).toBe(false)
+    })
+})
+
+describe('setBatteryReducesMotion', () => {
+    it('stops animations on battery and brings them back on the charger', () => {
+        setBatteryReducesMotion(true)
+        expect(appReduces()).toBe(true)
+        expect(MotionGlobalConfig.skipAnimations).toBe(true)
+        setBatteryReducesMotion(false)
+        expect(appReduces()).toBe(false)
+        expect(MotionGlobalConfig.skipAnimations).toBe(false)
+    })
+
+    it('never saves anything, nor drops the choice made by hand', () => {
+        setReduceMotion(true)
+        setBatteryReducesMotion(true)
+        setBatteryReducesMotion(false)
+        expect(appReduces()).toBe(true)
+        expect(localStorage.getItem(REDUCE_MOTION_STORAGE_KEY)).toBe('1')
+        setReduceMotion(false)
+        setBatteryReducesMotion(true)
+        expect(localStorage.getItem(REDUCE_MOTION_STORAGE_KEY)).toBeNull()
+    })
+
+    it('stops them before the first render of a desktop window opened on battery', async () => {
+        const { DESKTOP_SHELL_API_VERSION } = await import('@rerun/contracts')
+        window.rerunShell = { apiVersion: DESKTOP_SHELL_API_VERSION, capabilities: ['batteryMotion'], batteryMotion: { reducesMotion: true, get: async () => true, onChange: () => () => {} } } as unknown as Window['rerunShell']
+        try {
+            vi.resetModules()
+            const { MotionGlobalConfig: config } = await import('motion')
+            await import('@/components/layout/MotionPreference')
+            expect(appReduces()).toBe(true)
+            expect(config.skipAnimations).toBe(true)
+            config.skipAnimations = false
+        } finally {
+            delete window.rerunShell
+        }
+    })
+
+    it('keeps animations stopped when Reduce motion is turned off on battery', () => {
+        setReduceMotion(true)
+        setBatteryReducesMotion(true)
+        setReduceMotion(false)
+        expect(appReduces()).toBe(true)
+        setBatteryReducesMotion(false)
+        expect(appReduces()).toBe(false)
     })
 })
 
@@ -151,6 +210,26 @@ describe('ReduceMotionField', () => {
         expect(toggle().getAttribute('aria-checked')).toBe('true')
         await act(async () => toggle().click())
         expect(appReduces()).toBe(false)
+    })
+
+    it('shows the choice made by hand, not the battery', async () => {
+        await render(createElement(ReduceMotionField))
+        await act(async () => setBatteryReducesMotion(true))
+        expect(appReduces()).toBe(true)
+        expect(toggle().getAttribute('aria-checked')).toBe('false')
+        await act(async () => toggle().click())
+        expect(toggle().getAttribute('aria-checked')).toBe('true')
+        await act(async () => toggle().click())
+        expect(toggle().getAttribute('aria-checked')).toBe('false')
+        expect(appReduces()).toBe(true)
+    })
+
+    it('stays on when the device cannot save the choice', async () => {
+        refuseToSave()
+        await render(createElement(ReduceMotionField))
+        await act(async () => toggle().click())
+        expect(toggle().getAttribute('aria-checked')).toBe('true')
+        expect(appReduces()).toBe(true)
     })
 
     it('is on and greyed out when the system already reduces motion', async () => {

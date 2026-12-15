@@ -75,6 +75,8 @@
         "notchIslandHint": "העמיתים שלך סביב החריץ בראש המסך.",
         "notchIslandSounds": "צלילי האי",
         "notchIslandSoundsHint": "צליל קצר כשעמית צריך אותך או מסיים משימה.",
+        "reduceMotionOnBattery": "הפחתת תנועה בסוללה",
+        "reduceMotionOnBatteryHint": "האנימציות נעצרות כשהמחשב פועל על סוללה, וחוזרות ברגע שהוא מחובר לחשמל.",
         "links": "פתיחת קישורים",
         "linksHint": "היכן נפתח קישור מצ׳אט. התחברות לאפליקציה תמיד עוברת דרך הדפדפן שלך.",
         "linksInApp": "ב־{brand}",
