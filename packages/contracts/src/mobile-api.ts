@@ -55,6 +55,7 @@ import { messageFeedbackDetailsRequestSchema, messageFeedbackEntrySchema, messag
 import { notificationPrefsPatchSchema, notificationPrefsSchema } from './notifications.js'
 import { onboardingEngineSchema, onboardingStateSchema } from './onboarding.js'
 import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
+import { newBoxSchema } from './organization-api-schemas.js'
 import { paidDataAlwaysAllowSchema } from './paid-data.js'
 import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema, publishedPageOpenSchema } from './published.js'
 import { remoteComputerRuleSchema } from './remote-computer.js'
@@ -199,6 +200,8 @@ export const mobileApi = {
     createAgent: hubEndpoint({ method: 'POST', path: '/api/v1/agents', body: createCoworkerSchema, response: createdCoworkerSchema }),
     getConversationsOverview: hubEndpoint({ method: 'GET', path: '/api/v1/agents/conversations', response: agentConversationsOverviewSchema }),
     listBoxes: hubEndpoint({ method: 'GET', path: '/api/v1/boxes', response: z.array(boxSchema) }),
+    // An empty Box placed on the board as the web places it, its creator able to manage it: 422 when the workspace has no machine to run it.
+    createBox: hubEndpoint({ method: 'POST', path: '/api/v1/boxes', body: newBoxSchema, response: boxSchema, errors: { 422: hubErrorSchema } }),
     // The icon a coworker's sticker names, in the pack of the install: 404 for a name it does not know.
     getStickerIcon: hubEndpoint({ method: 'GET', path: '/api/v1/sticker-icons/{name}', response: stickerIconSchema, errors: { 404: hubErrorSchema } }),
     // The icons a sticker is picked from, a page at a time, the popular ones first or the ones `q` finds.

@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import type { Database } from '@/app/api/database.types'
 import { callRoute, contractContext, expectContract } from '@/test/mobile-contract'
-import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
+import { fakeSupabase, tableResolver, type FakeSupabase, type SupabaseResolver } from '@/test/supabase-fake'
 
 type Rows<T extends keyof Database['public']['Tables']> = Partial<Database['public']['Tables'][T]['Row']>[]
 
@@ -44,9 +44,23 @@ const users: Record<string, { id: string; email: string; user_metadata: Record<s
     'user-grace': { id: 'user-grace', email: 'grace@atelier-nord.fr', user_metadata: { full_name: 'Grace Hopper' } },
 }
 
+const CREATED_BOX = '5e4d3c2b-1a0f-4e9d-8c7b-6a5f4e3d2c1b'
+
+// A Box inserted is there for the next read, with the id the database gives it.
+function withBoxInserts(read: SupabaseResolver, rows: Rows<'spaces'>): SupabaseResolver {
+    return (table, calls) => {
+        const insert = calls.find(call => call.method === 'insert')
+        if (table !== 'spaces' || !insert) return read(table, calls)
+        const row = { id: CREATED_BOX, created_at: '2026-12-14T10:00:00.000Z', visibility: 'workspace' as const, ...(insert.args[0] as object) }
+        rows.push(row)
+        return { data: row }
+    }
+}
+
 describe('the Home of the mobile app', () => {
     beforeEach(() => {
-        const db = fakeSupabase(tableResolver(tables))
+        const boxes = spaces.map(row => ({ ...row }))
+        const db = fakeSupabase(withBoxInserts(tableResolver({ ...tables, spaces: boxes }), boxes))
         Object.assign(db.client, { auth: { admin: { getUserById: async (id: string) => ({ data: { user: users[id] ?? null } }) } } })
         state.db = db
         state.ctx = contractContext(db)
@@ -64,6 +78,25 @@ describe('the Home of the mobile app', () => {
     it('lists the Boxes the caller reaches', async () => {
         const { GET } = await import('@/app/api/v1/boxes/route')
         expect(await expectContract(mobileApi.listBoxes, await callRoute(GET, mobileApi.listBoxes))).toEqual([{ id: 'space-sales', name: 'Sales', createdAt: '2026-11-02T09:00:00.000Z', managed: true, visibility: 'workspace', access: 'manage' }])
+    })
+
+    it('creates a Box next to the others and answers it as the list reads it', async () => {
+        const { GET, POST } = await import('@/app/api/v1/boxes/route')
+        expect(await expectContract(mobileApi.createBox, await callRoute(POST, mobileApi.createBox, { body: { name: ' Ops ' } }))).toEqual({ id: CREATED_BOX, name: 'Ops', createdAt: '2026-12-14T10:00:00.000Z', managed: true, visibility: 'workspace', access: 'manage' })
+        const listed = (await expectContract(mobileApi.listBoxes, await callRoute(GET, mobileApi.listBoxes))) as { name: string }[]
+        expect(listed.map(box => box.name)).toEqual(['Sales', 'Ops'])
+    })
+
+    it('refuses a Box while the machine of the workspace is being restored', async () => {
+        const restoring = { ...tables, engine_pool: [], spaces: [], workspaces: [{ ...tables.workspaces[0], boxes_archived_at: '2026-12-01T00:00:00.000Z' }] }
+        // The machine found by the tests before stays in memory: forgotten, the workspace has none.
+        const { forgetMachine } = await import('@/lib/engine/engine-memory')
+        forgetMachine(7)
+        state.db = fakeSupabase(tableResolver(restoring))
+        state.ctx = contractContext(state.db)
+        const { POST } = await import('@/app/api/v1/boxes/route')
+        const res = await callRoute(POST, mobileApi.createBox, { body: { name: 'Ops' } })
+        expect(await expectContract(mobileApi.createBox, res, 422)).toMatchObject({ code: 'workspaceRestoring' })
     })
 
     it('lists the members with the name of their account', async () => {
