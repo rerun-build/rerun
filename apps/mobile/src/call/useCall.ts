@@ -11,7 +11,7 @@ import { useCoworkerChat } from '@/chat/useCoworkerChat'
 import { track } from '@/lib/analytics'
 
 import { readCallPrefs } from './call-prefs'
-import { startCallAudio, stopCallAudio } from './call-presence'
+import { endCallPresence, showCallPresence, startCallAudio, stopCallAudio } from './call-presence'
 import { CallSession } from './session'
 
 // The tag the recognizer hears the app's language in: the phone's own variant of it when it has one
@@ -27,7 +27,7 @@ function newCallId(): string {
 
 // A call with a coworker or the Chief of Staff, in a conversation of its own that the pick-up opens.
 // Every message of the call names it, so the engine keeps the coworker's CLI open between turns.
-export function useCall(agentId: string, _name: string) {
+export function useCall(agentId: string, name: string) {
     const { me, session: signedIn } = useAuth()
     const locale = useLocale()
     const t = useTranslations('mobileChat.call')
@@ -77,6 +77,7 @@ export function useCall(agentId: string, _name: string) {
         return () => {
             live = false
             stopCallAudio()
+            endCallPresence()
             const summary = session.summary()
             const pickedUp = session.getSnapshot().pickedUpAt !== null
             session.dispose()
@@ -96,5 +97,11 @@ export function useCall(agentId: string, _name: string) {
     }, [session, chat.messages, chat.busy, chat.error])
 
     const state = useSyncExternalStore(session.subscribe, session.getSnapshot)
+
+    // Once picked up, the call shows outside the app too, with its End button.
+    const [presence] = useState(() => ({ name, text: t('call'), endLabel: t('end') }))
+    useEffect(() => {
+        if (state.pickedUpAt !== null) showCallPresence({ ...presence, since: state.pickedUpAt, channel: presence.text })
+    }, [state.pickedUpAt, presence])
     return { state, session }
 }

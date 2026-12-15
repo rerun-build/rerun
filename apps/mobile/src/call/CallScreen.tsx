@@ -16,6 +16,7 @@ import * as Haptics from '@/lib/haptics'
 import { ThemeScope, useTheme } from '@/theme/theme'
 import { brand, fonts, spacing } from '@/theme/tokens'
 
+import { onHangUpRequest } from './call-control'
 import { changeCallPrefs, useCallPrefs } from './call-prefs'
 import { CallLight, Glow, useBuddyMotion, useCallSwell, type CallMoment } from './call-light'
 import type { CallState } from './session'
@@ -118,6 +119,11 @@ function CallBody({ agentId, name }: { agentId: string; name: string }) {
         if (router.canGoBack()) router.back()
         else router.replace('/')
     }
+    const hangUpRef = useRef(hangUp)
+    useEffect(() => {
+        hangUpRef.current = hangUp
+    })
+    useEffect(() => onHangUpRequest(() => hangUpRef.current()), [])
 
     const status = state.problem
         ? t(state.problem)

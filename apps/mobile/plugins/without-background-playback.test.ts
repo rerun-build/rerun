@@ -28,6 +28,12 @@ describe('without-background-playback', () => {
         expect(manifest.manifest.$['xmlns:tools']).toBe('http://schemas.android.com/tools')
     })
 
+    it('keeps the foreground service permission the call service needs', () => {
+        const manifest = removeBackgroundPlayback(manifestWith({ permissions: ['android.permission.FOREGROUND_SERVICE', 'android.permission.FOREGROUND_SERVICE_MICROPHONE', ...PLAYBACK_PERMISSIONS] }))
+
+        expect(permissionsOf(manifest)).toEqual([{ 'android:name': 'android.permission.FOREGROUND_SERVICE' }, { 'android:name': 'android.permission.FOREGROUND_SERVICE_MICROPHONE' }, ...PLAYBACK_PERMISSIONS.map(name => ({ 'android:name': name, 'tools:node': 'remove' }))])
+    })
+
     it('marks them even before expo-audio has written them, so it does not add them after', () => {
         const manifest = removeBackgroundPlayback(manifestWith())
 
