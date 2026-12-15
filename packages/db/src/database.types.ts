@@ -140,6 +140,11 @@ export type Database = {
           disabled_at: string | null
           disabled_reason: string | null
           disabled_schedule_slugs: string[]
+          email_allowed_senders: string[]
+          email_local_part: string | null
+          email_trigger_slug: string | null
+          email_trigger_token: string | null
+          email_unknown_senders: string
           engine_agent_id: string | null
           handle: string | null
           id: string
@@ -160,6 +165,11 @@ export type Database = {
           disabled_at?: string | null
           disabled_reason?: string | null
           disabled_schedule_slugs?: string[]
+          email_allowed_senders?: string[]
+          email_local_part?: string | null
+          email_trigger_slug?: string | null
+          email_trigger_token?: string | null
+          email_unknown_senders?: string
           engine_agent_id?: string | null
           handle?: string | null
           id?: string
@@ -180,6 +190,11 @@ export type Database = {
           disabled_at?: string | null
           disabled_reason?: string | null
           disabled_schedule_slugs?: string[]
+          email_allowed_senders?: string[]
+          email_local_part?: string | null
+          email_trigger_slug?: string | null
+          email_trigger_token?: string | null
+          email_unknown_senders?: string
           engine_agent_id?: string | null
           handle?: string | null
           id?: string

@@ -1411,5 +1411,26 @@
         "cancel": "Annulla",
         "done": "Generale reimpostato",
         "formerTitle": "Generale, {date}"
+    },
+    "coworkerEmail": {
+        "title": "Email",
+        "open": "Email {address}, chi può scrivere",
+        "addressLabel": "Indirizzo di {name}",
+        "copy": "Copia l'indirizzo",
+        "allowedLabel": "Autorizzati anche",
+        "allowedHelper": "I membri del workspace possono sempre scrivere.",
+        "addSender": "Aggiungi un mittente",
+        "addPlaceholder": "name@company.com o @company.com",
+        "add": "Aggiungi",
+        "remove": "Rimuovi {sender}",
+        "senderError": {
+            "invalid": "Inserisci un indirizzo, o un dominio come @company.com",
+            "duplicate": "Già nell'elenco"
+        },
+        "unknownLabel": "Chiunque altro",
+        "unknown": {
+            "ask": "Chiedimi prima",
+            "ignore": "Ignora"
+        }
     }
 }

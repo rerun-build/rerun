@@ -1411,5 +1411,26 @@
         "cancel": "ביטול",
         "done": "כללי אופס",
         "formerTitle": "כללי, {date}"
+    },
+    "coworkerEmail": {
+        "title": "אימייל",
+        "open": "אימייל {address}, מי יכול לכתוב",
+        "addressLabel": "הכתובת של {name}",
+        "copy": "העתקת הכתובת",
+        "allowedLabel": "מורשים נוספים",
+        "allowedHelper": "חברי סביבת העבודה תמיד יכולים לכתוב.",
+        "addSender": "הוספת שולח",
+        "addPlaceholder": "name@company.com או @company.com",
+        "add": "הוספה",
+        "remove": "הסרת {sender}",
+        "senderError": {
+            "invalid": "יש להזין כתובת, או דומיין כמו @company.com",
+            "duplicate": "כבר ברשימה"
+        },
+        "unknownLabel": "כל השאר",
+        "unknown": {
+            "ask": "לשאול אותי קודם",
+            "ignore": "להתעלם"
+        }
     }
 }

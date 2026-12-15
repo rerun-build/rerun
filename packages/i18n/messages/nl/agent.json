@@ -1411,5 +1411,26 @@
         "cancel": "Annuleren",
         "done": "General opnieuw ingesteld",
         "formerTitle": "Algemeen, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-mail",
+        "open": "E-mail {address}, wie mag schrijven",
+        "addressLabel": "Adres van {name}",
+        "copy": "Adres kopiëren",
+        "allowedLabel": "Ook toegestaan",
+        "allowedHelper": "Leden van de workspace mogen altijd schrijven.",
+        "addSender": "Afzender toevoegen",
+        "addPlaceholder": "name@company.com of @company.com",
+        "add": "Toevoegen",
+        "remove": "{sender} verwijderen",
+        "senderError": {
+            "invalid": "Voer een adres in, of een domein zoals @company.com",
+            "duplicate": "Staat al in de lijst"
+        },
+        "unknownLabel": "Iedereen verder",
+        "unknown": {
+            "ask": "Eerst vragen",
+            "ignore": "Negeren"
+        }
     }
 }

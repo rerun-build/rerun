@@ -1411,5 +1411,26 @@
         "cancel": "إلغاء",
         "done": "تمت إعادة تعيين عام",
         "formerTitle": "عام، {date}"
+    },
+    "coworkerEmail": {
+        "title": "البريد الإلكتروني",
+        "open": "البريد الإلكتروني {address}، من يمكنه الكتابة",
+        "addressLabel": "عنوان {name}",
+        "copy": "نسخ العنوان",
+        "allowedLabel": "مسموح أيضًا",
+        "allowedHelper": "يمكن لأعضاء مساحة العمل الكتابة دائمًا.",
+        "addSender": "إضافة مرسل",
+        "addPlaceholder": "name@company.com أو @company.com",
+        "add": "إضافة",
+        "remove": "إزالة {sender}",
+        "senderError": {
+            "invalid": "أدخل عنوانًا، أو نطاقًا مثل @company.com",
+            "duplicate": "موجود بالفعل في القائمة"
+        },
+        "unknownLabel": "أي شخص آخر",
+        "unknown": {
+            "ask": "اسألني أولًا",
+            "ignore": "تجاهل"
+        }
     }
 }

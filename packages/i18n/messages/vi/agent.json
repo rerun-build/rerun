@@ -1411,5 +1411,26 @@
         "cancel": "Hủy",
         "done": "Đã đặt lại Chung",
         "formerTitle": "Chung, {date}"
+    },
+    "coworkerEmail": {
+        "title": "Email",
+        "open": "Email {address}, ai có thể gửi thư",
+        "addressLabel": "Địa chỉ của {name}",
+        "copy": "Sao chép địa chỉ",
+        "allowedLabel": "Được phép thêm",
+        "allowedHelper": "Thành viên workspace luôn có thể gửi thư.",
+        "addSender": "Thêm người gửi",
+        "addPlaceholder": "name@company.com hoặc @company.com",
+        "add": "Thêm",
+        "remove": "Xóa {sender}",
+        "senderError": {
+            "invalid": "Nhập một địa chỉ, hoặc một tên miền như @company.com",
+            "duplicate": "Đã có trong danh sách"
+        },
+        "unknownLabel": "Bất kỳ ai khác",
+        "unknown": {
+            "ask": "Hỏi tôi trước",
+            "ignore": "Bỏ qua"
+        }
     }
 }

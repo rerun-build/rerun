@@ -1411,5 +1411,26 @@
         "cancel": "キャンセル",
         "done": "全般をリセットしました",
         "formerTitle": "全般（{date}）"
+    },
+    "coworkerEmail": {
+        "title": "メール",
+        "open": "メール{address}、送信できる人を設定",
+        "addressLabel": "{name}のアドレス",
+        "copy": "アドレスをコピー",
+        "allowedLabel": "追加で許可",
+        "allowedHelper": "ワークスペースのメンバーは常に送信できます。",
+        "addSender": "送信者を追加",
+        "addPlaceholder": "name@company.com / @company.com",
+        "add": "追加",
+        "remove": "{sender}を削除",
+        "senderError": {
+            "invalid": "アドレス、または@company.comのようなドメインを入力してください",
+            "duplicate": "すでにリストにあります"
+        },
+        "unknownLabel": "それ以外の全員",
+        "unknown": {
+            "ask": "先に確認",
+            "ignore": "無視"
+        }
     }
 }

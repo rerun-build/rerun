@@ -1525,5 +1525,26 @@
         "cancel": "Cancel",
         "done": "General reset",
         "formerTitle": "General, {date}"
+    },
+    "coworkerEmail": {
+        "title": "Email",
+        "open": "Email {address}, who can write",
+        "addressLabel": "{name}'s address",
+        "copy": "Copy the address",
+        "allowedLabel": "Also allowed",
+        "allowedHelper": "Workspace members can always write.",
+        "addSender": "Add a sender",
+        "addPlaceholder": "name@company.com or @company.com",
+        "add": "Add",
+        "remove": "Remove {sender}",
+        "senderError": {
+            "invalid": "Enter an address, or a domain like @company.com",
+            "duplicate": "Already in the list"
+        },
+        "unknownLabel": "Anyone else",
+        "unknown": {
+            "ask": "Ask me first",
+            "ignore": "Ignore"
+        }
     }
 }

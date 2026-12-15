@@ -1411,5 +1411,26 @@
         "cancel": "İptal",
         "done": "Genel sıfırlandı",
         "formerTitle": "Genel, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-posta",
+        "open": "{address} e-postası, kimler yazabilir",
+        "addressLabel": "{name} adresi",
+        "copy": "Adresi kopyala",
+        "allowedLabel": "Ayrıca izin verilenler",
+        "allowedHelper": "Çalışma alanı üyeleri her zaman yazabilir.",
+        "addSender": "Gönderen ekle",
+        "addPlaceholder": "name@company.com veya @company.com",
+        "add": "Ekle",
+        "remove": "{sender} kaldır",
+        "senderError": {
+            "invalid": "Bir adres ya da @company.com gibi bir alan adı girin",
+            "duplicate": "Zaten listede"
+        },
+        "unknownLabel": "Diğer herkes",
+        "unknown": {
+            "ask": "Önce bana sor",
+            "ignore": "Yok say"
+        }
     }
 }

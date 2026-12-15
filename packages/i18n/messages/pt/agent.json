@@ -1411,5 +1411,26 @@
         "cancel": "Cancelar",
         "done": "Geral redefinido",
         "formerTitle": "Geral, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-mail",
+        "open": "E-mail {address}, quem pode escrever",
+        "addressLabel": "Endereço de {name}",
+        "copy": "Copiar o endereço",
+        "allowedLabel": "Também permitidos",
+        "allowedHelper": "Os membros do workspace sempre podem escrever.",
+        "addSender": "Adicionar um remetente",
+        "addPlaceholder": "name@company.com ou @company.com",
+        "add": "Adicionar",
+        "remove": "Remover {sender}",
+        "senderError": {
+            "invalid": "Informe um endereço, ou um domínio como @company.com",
+            "duplicate": "Já está na lista"
+        },
+        "unknownLabel": "Qualquer outra pessoa",
+        "unknown": {
+            "ask": "Perguntar antes",
+            "ignore": "Ignorar"
+        }
     }
 }

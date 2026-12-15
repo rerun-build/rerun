@@ -1411,5 +1411,26 @@
         "cancel": "Скасувати",
         "done": "«Загальну» скинуто",
         "formerTitle": "Загальна, {date}"
+    },
+    "coworkerEmail": {
+        "title": "Електронна пошта",
+        "open": "Електронна адреса {address}, хто може писати",
+        "addressLabel": "Адреса {name}",
+        "copy": "Скопіювати адресу",
+        "allowedLabel": "Також дозволено",
+        "allowedHelper": "Учасники робочого простору завжди можуть писати.",
+        "addSender": "Додати відправника",
+        "addPlaceholder": "name@company.com або @company.com",
+        "add": "Додати",
+        "remove": "Видалити {sender}",
+        "senderError": {
+            "invalid": "Введіть адресу або домен на кшталт @company.com",
+            "duplicate": "Уже є в списку"
+        },
+        "unknownLabel": "Усі інші",
+        "unknown": {
+            "ask": "Спершу запитати мене",
+            "ignore": "Ігнорувати"
+        }
     }
 }

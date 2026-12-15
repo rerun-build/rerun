@@ -1411,5 +1411,26 @@
         "cancel": "Anulează",
         "done": "General resetat",
         "formerTitle": "General, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-mail",
+        "open": "E-mail {address}, cine poate scrie",
+        "addressLabel": "Adresa lui {name}",
+        "copy": "Copiați adresa",
+        "allowedLabel": "Permise în plus",
+        "allowedHelper": "Membrii spațiului de lucru pot scrie oricând.",
+        "addSender": "Adăugați un expeditor",
+        "addPlaceholder": "name@company.com sau @company.com",
+        "add": "Adăugați",
+        "remove": "Eliminați {sender}",
+        "senderError": {
+            "invalid": "Introduceți o adresă sau un domeniu precum @company.com",
+            "duplicate": "Este deja în listă"
+        },
+        "unknownLabel": "Oricine altcineva",
+        "unknown": {
+            "ask": "Întreabă-mă întâi",
+            "ignore": "Ignoră"
+        }
     }
 }

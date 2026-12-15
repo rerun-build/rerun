@@ -1411,5 +1411,26 @@
         "cancel": "取消",
         "done": "一般已重設",
         "formerTitle": "一般（{date}）"
+    },
+    "coworkerEmail": {
+        "title": "電子郵件",
+        "open": "電子郵件 {address}，設定誰可以寫信給它",
+        "addressLabel": "{name} 的電子郵件地址",
+        "copy": "複製地址",
+        "allowedLabel": "另外允許",
+        "allowedHelper": "工作區成員一律可以寄信。",
+        "addSender": "新增寄件者",
+        "addPlaceholder": "name@company.com 或 @company.com",
+        "add": "新增",
+        "remove": "移除 {sender}",
+        "senderError": {
+            "invalid": "請輸入電子郵件地址，或類似 @company.com 的網域",
+            "duplicate": "已在清單中"
+        },
+        "unknownLabel": "其他任何人",
+        "unknown": {
+            "ask": "先問我",
+            "ignore": "忽略"
+        }
     }
 }

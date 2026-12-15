@@ -1411,5 +1411,26 @@
         "cancel": "취소",
         "done": "일반 재설정됨",
         "formerTitle": "일반, {date}"
+    },
+    "coworkerEmail": {
+        "title": "이메일",
+        "open": "{address} 이메일, 보낼 수 있는 사람 설정",
+        "addressLabel": "{name}의 주소",
+        "copy": "주소 복사",
+        "allowedLabel": "추가 허용",
+        "allowedHelper": "워크스페이스 멤버는 항상 보낼 수 있어요.",
+        "addSender": "발신자 추가",
+        "addPlaceholder": "name@company.com 또는 @company.com",
+        "add": "추가",
+        "remove": "{sender} 제거",
+        "senderError": {
+            "invalid": "주소나 @company.com 같은 도메인을 입력하세요",
+            "duplicate": "이미 목록에 있어요"
+        },
+        "unknownLabel": "그 외 모든 사람",
+        "unknown": {
+            "ask": "먼저 물어보기",
+            "ignore": "무시"
+        }
     }
 }
