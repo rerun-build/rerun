@@ -34,6 +34,7 @@ import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { TimeZoneCookie } from "@/components/layout/TimeZoneCookie";
 import { UiLocaleProvider } from "@rerun/ui/locale";
 import { localeDirection } from "@rerun/i18n";
+import { pickMessageBranches, ROOT_MESSAGES } from "@/lib/i18n/route-messages";
 
 const inter = Inter({subsets:['latin'],variable:'--font-inter'});
 
@@ -134,7 +135,8 @@ export default async function RootLayout({
           }}
         />
         <BrandProvider brand={brand}>
-          <NextIntlClientProvider>
+          {/* The root's own chrome only: each segment sends what its pages read (RouteMessages). */}
+          <NextIntlClientProvider messages={pickMessageBranches(messages, ROOT_MESSAGES)}>
             <UiLocaleProvider locale={locale} messages={{ kit: messages.kit }}>
               <TimeZoneCookie />
               <ThemeProvider>

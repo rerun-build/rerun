@@ -32,6 +32,7 @@ import { runsOnOrganizationKey } from '@/ee/services/organization-workspace-mode
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isWhiteLabel } from '@rerun/contracts'
 import { getTranslations } from 'next-intl/server'
+import { RouteMessages } from '@/components/i18n/RouteMessages'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations('layout.dashboard')
@@ -60,7 +61,11 @@ export default async function DashboardLayout({ children }: { children: React.Re
         return null
     })
     const [apps, session, hostScope] = await Promise.all([flags, getServerSession(), requestHostScope()])
-    if (hostScope?.organizationId && session.session && !session.user) return <NoHostAccess organizationId={hostScope.organizationId} userId={session.session.id} />
+    if (hostScope?.organizationId && session.session && !session.user) return (
+            <RouteMessages route="app">
+                <NoHostAccess organizationId={hostScope.organizationId} userId={session.session.id} />
+            </RouteMessages>
+        )
     const cookieStore = await cookies()
     const managedWorkspace = session.workspace && isManagedWorkspace(session.workspace) ? session.workspace : null
     const [brand, supportChatToken, features, modelsOnOrganizationKey] = await Promise.all([
@@ -84,27 +89,29 @@ export default async function DashboardLayout({ children }: { children: React.Re
     }
 
     return (
-        <SessionProvider initial={initialSession} hostScope={hostScope}>
-            <WorkspaceBrandProvider initial={brand}>
-                <WorkspaceFeaturesProvider initial={initialFeatures}>
-                    <FeatureFlagsProvider apps={apps}>
-                        <WorkspaceMenuReadsProvider reads={menuReads}>
-                            <WorkspaceViewProvider initialView={workspaceView}>
-                                <HolidayTheme snow>
-                                    <CoworkerLooks>
-                                        <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
-                                    </CoworkerLooks>
-                                </HolidayTheme>
-                                <RerunOnly>
-                                    <CrispChat tokenId={supportChatToken} hideLauncher position="left" />
-                                </RerunOnly>
-                                <WorkspaceSwitchLoader />
-                                <QuickAskReceiver />
-                            </WorkspaceViewProvider>
-                        </WorkspaceMenuReadsProvider>
-                    </FeatureFlagsProvider>
-                </WorkspaceFeaturesProvider>
-            </WorkspaceBrandProvider>
-        </SessionProvider>
+        <RouteMessages route="app">
+            <SessionProvider initial={initialSession} hostScope={hostScope}>
+                <WorkspaceBrandProvider initial={brand}>
+                    <WorkspaceFeaturesProvider initial={initialFeatures}>
+                        <FeatureFlagsProvider apps={apps}>
+                            <WorkspaceMenuReadsProvider reads={menuReads}>
+                                <WorkspaceViewProvider initialView={workspaceView}>
+                                    <HolidayTheme snow>
+                                        <CoworkerLooks>
+                                            <BoardChatSplit initialOpen={foremanOpen} initialPlacement={foremanPlacement}>{children}</BoardChatSplit>
+                                        </CoworkerLooks>
+                                    </HolidayTheme>
+                                    <RerunOnly>
+                                        <CrispChat tokenId={supportChatToken} hideLauncher position="left" />
+                                    </RerunOnly>
+                                    <WorkspaceSwitchLoader />
+                                    <QuickAskReceiver />
+                                </WorkspaceViewProvider>
+                            </WorkspaceMenuReadsProvider>
+                        </FeatureFlagsProvider>
+                    </WorkspaceFeaturesProvider>
+                </WorkspaceBrandProvider>
+            </SessionProvider>
+        </RouteMessages>
     )
 }

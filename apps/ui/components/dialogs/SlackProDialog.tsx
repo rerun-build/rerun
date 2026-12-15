@@ -12,7 +12,7 @@ import { SlackProDialogView, type SlackProScreen } from '@/components/dialogs/Sl
 import { useErrorText } from '@/hooks/useErrorText'
 import { SLACK_ALLOW_LINK_TTL_MS, SLACK_COWORKER_PARAM, SLACK_RESULT_PARAM } from '@/lib/apps/types'
 import { clearSearchParams } from '@/lib/clear-search-params'
-import { isErrorCode } from '@/lib/i18n/action-error'
+import type { ErrorCode } from '@/lib/i18n/action-error'
 import { useBoardStore } from '@/stores/board.store'
 import { usePaidAppsStore } from '@/stores/paid-apps.store'
 
@@ -53,7 +53,7 @@ export function SlackProDialog() {
         const name = params.get(SLACK_COWORKER_PARAM) ?? ''
         clearSearchParams(SLACK_RESULT_PARAM, SLACK_COWORKER_PARAM)
         if (result === 'connected') toast.success(t('allowed', { name }))
-        else toast.error(isErrorCode(result) ? tErrors(result, { name, provider: 'Slack' }) : t('notAllowed'))
+        else toast.error(result !== '_context' && tErrors.has(result as ErrorCode) ? tErrors(result as ErrorCode, { name, provider: 'Slack' }) : t('notAllowed'))
     }, [open, t, tErrors])
 
     const allowing = open && screen.kind === 'allow' ? screen : null
