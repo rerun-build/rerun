@@ -1,0 +1,62 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+
+vi.unmock('@/lib/boot/read-boot-part')
+const { readBootPart, readBootPartFor } = await import('./read-boot-part')
+
+function ndjson(lines: unknown[], { split = false } = {}): Response {
+    const text = lines.map(line => `${JSON.stringify(line)}\n`).join('')
+    const chunks = split ? [text.slice(0, 7), text.slice(7)] : [text]
+    const body = new ReadableStream<Uint8Array>({
+        start(controller) {
+            for (const chunk of chunks) controller.enqueue(new TextEncoder().encode(chunk))
+            controller.close()
+        },
+    })
+    return new Response(body, { headers: { 'content-type': 'application/x-ndjson' } })
+}
+
+describe('readBootPart', () => {
+    beforeEach(() => vi.useFakeTimers({ toFake: ['setTimeout'] }))
+    afterEach(() => {
+        vi.useRealTimers()
+        vi.restoreAllMocks()
+    })
+
+    it('gathers the parts asked together into one GET and hands each its own line', async () => {
+        const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ndjson([{ key: 'agentThreads:foreman', data: { threads: [] } }, { key: 'machineDisk', data: null }], { split: true }))
+        const disk = readBootPart('machineDisk')
+        const threads = readBootPartFor('agentThreads', 'foreman')
+        await vi.runAllTimersAsync()
+        await expect(disk).resolves.toBeNull()
+        await expect(threads).resolves.toEqual({ threads: [] })
+        expect(fetch).toHaveBeenCalledTimes(1)
+        expect(String(fetch.mock.calls[0][0])).toBe('/api/bootstrap?parts=machineDisk,agentThreads:foreman')
+    })
+
+    it('answers two readers of the same part from one line', async () => {
+        const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(ndjson([{ key: 'brainProposals', data: 3 }]))
+        const first = readBootPart('brainProposals')
+        const second = readBootPart('brainProposals')
+        await vi.runAllTimersAsync()
+        expect(await Promise.all([first, second])).toEqual([3, 3])
+        expect(String(fetch.mock.calls[0][0])).toBe('/api/bootstrap?parts=brainProposals')
+    })
+
+    it('rejects the part whose action refused, and only that one', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValue(ndjson([{ key: 'changelog', error: 'notMember' }, { key: 'agentIdeas', data: null }]))
+        const changelog = expect(readBootPart('changelog')).rejects.toThrow('changelog: notMember')
+        const ideas = expect(readBootPart('agentIdeas')).resolves.toBeNull()
+        await vi.runAllTimersAsync()
+        await Promise.all([changelog, ideas])
+    })
+
+    it('rejects every part when the request fails, and a part the answer left out', async () => {
+        vi.spyOn(globalThis, 'fetch').mockResolvedValueOnce(new Response('no', { status: 401 })).mockResolvedValueOnce(ndjson([]))
+        const disk = expect(readBootPart('machineDisk')).rejects.toThrow('401')
+        await vi.runAllTimersAsync()
+        await disk
+        const recap = expect(readBootPart('machineSaturation')).rejects.toThrow('unanswered')
+        await vi.runAllTimersAsync()
+        await recap
+    })
+})

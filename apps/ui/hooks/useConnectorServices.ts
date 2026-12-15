@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { listAgentConnectorsAction } from '@/app/api/_actions/custom-mcp.actions'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import { buildConnectorMap, type ConnectorMap } from '@/lib/chat/connector-tools'
 import type { CustomMcpServer, InstalledService } from '@/lib/services/types'
 
@@ -32,7 +32,7 @@ function emit(agentId: string) {
     for (const listener of listeners.get(agentId) ?? []) listener()
 }
 
-// listAgentConnectorsAction already swallows every failure and answers empty lists, so an asleep Box, an
+// The action behind `agentConnectors` already swallows every failure and answers empty lists, so an asleep Box, an
 // unreachable engine and an agent without connectors all settle on the same loaded empty map. The
 // previous snapshot stays in place while the read runs: every tool row of the chat reads this store,
 // and would otherwise flash back to its generic icon on each refresh.
@@ -43,7 +43,7 @@ async function load(agentId: string) {
     }
     inflight.add(agentId)
     try {
-        const { services, custom } = await listAgentConnectorsAction(agentId)
+        const { services, custom } = await readBootPartFor('agentConnectors', agentId)
         snapshots.set(agentId, fromInstalled(services, custom))
     } catch {
         snapshots.set(agentId, { ...EMPTY, loaded: true })

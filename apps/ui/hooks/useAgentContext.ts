@@ -2,7 +2,8 @@
 
 import { isRecord, isToolPart, toolNameOf } from '@rerun/contracts'
 import { useCallback, useSyncExternalStore } from 'react'
-import { getAgentContextAction, type AgentContext, type ModelSelectorContext } from '@/app/api/_actions/agent.actions'
+import type { AgentContext, ModelSelectorContext } from '@/app/api/_actions/agent.actions'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 
 // The model picker and the setup gate both read the agent from its Box, and both mount with every
 // conversation tab, every composer swap and every panel. One store per agent keeps that to a
@@ -31,7 +32,7 @@ async function load(agentId: string, attempt = 0) {
     inflight.add(agentId)
     let context: AgentContext
     try {
-        context = await getAgentContextAction(agentId)
+        context = await readBootPartFor('agentContext', agentId)
         snapshots.set(agentId, { context, loaded: true })
     } finally {
         inflight.delete(agentId)

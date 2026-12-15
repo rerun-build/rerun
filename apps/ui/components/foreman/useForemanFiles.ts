@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { FOREMAN_AGENT_ID, MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 import { readFileAction } from '@/app/api/_actions/file.actions'
 import { readWorkspaceFileAction } from '@/app/api/_actions/workspace-file.actions'
-import { foremanCoworkerAction, foremanEngineFilesAction, readForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
+import { readForemanFileAction } from '@/app/api/_actions/foreman-file.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { agentFileRawUrl, foremanFileRawUrl, sharedFileRawUrl } from '@/lib/files/raw-url'
 import { useForemanStore } from '@/stores/foreman.store'
 
@@ -21,10 +22,10 @@ export function useForemanFiles({ open, sessionId }: { open: boolean | null; ses
     useEffect(() => {
         if (!readsEngine) return
         let cancelled = false
-        void foremanEngineFilesAction().then(supported => {
+        void readBootPart('foremanFiles').then(supported => {
             if (!cancelled) setFilesOnEngine(supported)
         })
-        void foremanCoworkerAction().then(capabilities => {
+        void readBootPart('foremanCoworker').then(capabilities => {
             if (!cancelled) useForemanStore.getState().setCardCapabilities(capabilities)
         })
         return () => {

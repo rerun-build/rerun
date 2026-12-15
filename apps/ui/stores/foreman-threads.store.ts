@@ -2,8 +2,7 @@ import { FOREMAN_AGENT_ID, THREAD_PAGE_SIZE, type Conversation } from '@rerun/co
 import { useMemo } from 'react'
 import { create } from 'zustand'
 
-import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
-import { listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { readBootPart, readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { SessionHistoryEntry } from '@rerun/contracts'
 
 // A run that ends writes its status, then its title: one read covers both.
@@ -95,7 +94,7 @@ export const useForemanThreadsStore = create<ForemanThreadsState>()((set, get) =
     // hand stay until then.
     load: async () => {
         const { owner, onScreen } = get()
-        const [rows, archived] = await Promise.all([listForemanConversationsAction(undefined, onScreen ?? undefined).catch(() => null), listArchivedAgentSessionsAction(FOREMAN_AGENT_ID).catch(() => null)])
+        const [rows, archived] = await Promise.all([(onScreen ? readBootPartFor('foremanConversations', onScreen) : readBootPart('foremanConversations')).catch(() => null), readBootPartFor('agentArchived', FOREMAN_AGENT_ID).catch(() => null)])
         if (get().owner !== owner) return
         if (rows) set(state => ({ conversations: withNewestConversations(state.conversations, rows), revision: state.revision + 1 }))
         if (archived) set({ archived: archived.entries })

@@ -122,5 +122,8 @@ export function useForemanThreadsSync() {
         // A DELETE reaches every tab of every workspace, unfiltered and carrying only its id (RER-796).
         onDelete: row => useForemanThreadsStore.getState().forget(row.id),
         onResync: refresh,
+        // `open` reads the list as the channel joins; any later change of this person's
+        // conversations reads it whole again, so the first join need not.
+        resyncOnFirstJoin: false,
     })
 }

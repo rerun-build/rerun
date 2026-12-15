@@ -25,7 +25,7 @@ import { clearSessionHintCookie, reportAdConversion } from '@rerun/contracts/bro
 import posthog from 'posthog-js'
 import { useRouter } from 'next/navigation'
 import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useRef, useState } from 'react'
-import { selectMany, selectMaybeSingle, selectSingle } from '../supabase-helpers'
+import { selectManyWithJoins, selectMaybeSingle, selectSingle } from '../supabase-helpers'
 import { SESSION_USER_COLUMNS, SESSION_WORKSPACE_COLUMNS } from './session-columns'
 
 type Workspace = Pick<
@@ -134,6 +134,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     const loadedWorkspaceRef = useRef<{ userId: string; workspaceId: number } | null>(null)
     const storedWorkspaceIdRef = useRef<number | null>(null)
     const initialRef = useRef(initial)
+    // The workspace the server's render already read, with the caller's role in it: not read again.
+    const givenWorkspaceRef = useRef<number | null>(null)
 
     // The `users` row is read from the auth events alone: INITIAL_SESSION fires as soon as the
     // listener is attached, so a read on mount on top of it fetched the same row twice.
@@ -180,7 +182,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             // A refreshed token carries the same account: the row it would read back is the one in
             // hand, and the realtime channel below already follows its changes.
             if (event === 'TOKEN_REFRESHED' && !switchedAccount && loadedUserIdRef.current === nextUserId) return
-            if (event === 'INITIAL_SESSION') applyInitialSession(nextUserId)
+            if (event === 'INITIAL_SESSION' && applyInitialSession(nextUserId)) return
             fetchUser()
         })
 
@@ -202,6 +204,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         loadedWorkspaceRef.current = { userId: user.id, workspaceId: user.workspace_id }
         pinTabWorkspace(user.workspace_id)
         if (hostScope?.organizationId) rememberHostWorkspace(user.workspace_id)
+        if (givenWorkspaceRef.current === user.workspace_id) return
         fetchWorkspace()
     }, [user?.id, user?.workspace_id])
 
@@ -219,6 +222,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     const memberNotificationPrefs = loadedRole && loadedRole.workspaceId === workspaceId ? loadedRole.notificationPrefs : undefined
     useEffect(() => {
         if (!memberId || workspaceId === null) return
+        if (roleReads === 0 && givenWorkspaceRef.current === workspaceId) return
         let cancelled = false
         void selectMaybeSingle(supabase, 'workspace_members', ['role', 'box_scope', 'organization_staff', 'notification_prefs'] as const, { user_id: memberId, workspace_id: workspaceId }).then(({ data }) => {
             if (!cancelled && data) setLoadedRole({ workspaceId, role: data.role, boxScope: toBoxScope(data.box_scope), organizationStaff: data.organization_staff, notificationPrefs: data.notification_prefs })
@@ -345,6 +349,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         channelId: 'phone-step-provider',
         filter: accountId ? { column: 'user_id', value: accountId } : undefined,
         enabled: !!accountId,
+        // The first read above runs once the signup is known, alongside the join.
+        resyncOnFirstJoin: false,
         onInsert: row => setPhoneRead({ userId: row.user_id, status: phoneStatusOf(row) }),
         onUpdate: row => setPhoneRead({ userId: row.user_id, status: phoneStatusOf(row) }),
         onResync: () => {
@@ -391,18 +397,23 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             if (row.user_id === user?.id) void fetchWorkspaces()
         },
         onResync: () => setRoleReads(reads => reads + 1),
+        // The role came with the page or from the read above.
+        resyncOnFirstJoin: false,
     })
 
     // Applied once the browser knows its own account, never at the first render: the server's HTML
     // stays the one it drew, and a session of another account, or a tab pinned to another workspace,
     // keeps the reads below. They still run behind it and replace it with what they find.
-    function applyInitialSession(accountId: string | null) {
+    // The server verified this session and read its rows for the page it renders: they stand as they
+    // are, and only a change, which realtime brings, is read again. Answers whether it applied.
+    function applyInitialSession(accountId: string | null): boolean {
         const given = initialRef.current
         initialRef.current = null
-        if (!given || given.user.id !== accountId) return
-        if (readUrlWorkspace() !== null) return
+        if (!given || given.user.id !== accountId) return false
+        if (readUrlWorkspace() !== null) return false
         const pinned = readTabWorkspace()
-        if (pinned !== null && pinned !== given.workspace.id) return
+        if (pinned !== null && pinned !== given.workspace.id) return false
+        givenWorkspaceRef.current = given.workspace.id
         loadedUserIdRef.current = given.user.id
         storedWorkspaceIdRef.current = given.user.workspace_id
         setUser(given.user)
@@ -410,6 +421,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         setWorkspace(given.workspace)
         setWorkspaceLoading(false)
         setLoadedRole({ workspaceId: given.workspace.id, role: given.role, boxScope: toBoxScope(given.boxScope), organizationStaff: given.organizationStaff, notificationPrefs: given.notificationPrefs })
+        return true
     }
 
     // Only the latest read lands: an older one still in flight, the one SIGNED_IN fired before the
@@ -450,15 +462,13 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
 
     async function readMemberships(userId: string): Promise<HostMembership[]> {
         const rows = await readOwnRows(userId)
-        if (rows.length === 0) return []
-        const { data } = await selectMany(supabase, 'workspaces', ['id', 'organization_id'] as const, { id: rows.map(row => row.workspace_id) })
-        const organizations = new Map((data ?? []).map(workspace => [workspace.id, workspace.organization_id]))
-        return rows.flatMap(row => (organizations.has(row.workspace_id) ? [{ workspaceId: row.workspace_id, organizationId: organizations.get(row.workspace_id) ?? null, joinedAt: row.created_at }] : []))
+        return rows.flatMap(row => (row.workspace ? [{ workspaceId: row.workspace_id, organizationId: row.workspace.organization_id ?? null, joinedAt: row.created_at }] : []))
     }
 
+    // The caller's memberships with their workspaces, in one read.
     async function readOwnRows(userId: string) {
-        const { data } = await selectMany(supabase, 'workspace_members', ['workspace_id', 'created_at'] as const, { user_id: userId })
-        return data ?? []
+        const { data } = await selectManyWithJoins(supabase, 'workspace_members', ['workspace_id', 'created_at'] as const, { workspace: { table: 'workspaces', foreignKey: 'workspaces!workspace_members_workspace_id_fkey', columns: SESSION_WORKSPACE_COLUMNS } } as const, { user_id: userId })
+        return (data ?? []).sort((a, b) => a.workspace_id - b.workspace_id)
     }
 
     // The list of workspaces carries the open one too: a rename shows in both.
@@ -475,7 +485,8 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
 
     async function fetchWorkspaces() {
         if (!user?.id) return
-        const ids = (await readOwnRows(user.id)).map(row => row.workspace_id)
+        const rows = await readOwnRows(user.id)
+        const ids = rows.map(row => row.workspace_id)
         // Removed from the workspace this tab is on: it reloads onto the one the server moved the
         // account to. Not when that is the stored one, which would reload into the same place.
         const tabWorkspaceId = user.workspace_id
@@ -483,12 +494,7 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
             enterActiveWorkspace()
             return
         }
-        if (ids.length === 0) {
-            setWorkspaces([])
-            return
-        }
-        const { data } = await selectMany(supabase, 'workspaces', SESSION_WORKSPACE_COLUMNS, { id: ids })
-        setWorkspaces((data ?? []).filter(row => opensOnHost(hostScope, row.organization_id)))
+        setWorkspaces(rows.flatMap(row => (row.workspace && opensOnHost(hostScope, row.workspace.organization_id) ? [row.workspace] : [])))
     }
 
     usePresenceHeartbeat(!!user?.id)

@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { countBrainProposalsAction } from '@/app/api/_actions/brain.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 
 // The number of agent changes waiting for a person, shown on the workspace menu and on the
 // Proposals tab. Refreshed on demand rather than pushed: the engine has no channel to the browser.
@@ -20,7 +20,7 @@ let pendingChange: ReturnType<typeof setTimeout> | null = null
 export const useBrainStore = create<BrainState>((set, get) => ({
     openProposals: 0,
     version: 0,
-    refreshProposalCount: async () => set({ openProposals: await countBrainProposalsAction() }),
+    refreshProposalCount: async () => set({ openProposals: await readBootPart('brainProposals') }),
     setOpenProposals: openProposals => set({ openProposals }),
     brainChanged: () => {
         if (pendingChange) clearTimeout(pendingChange)

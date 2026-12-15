@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 
-import { loadAgentIdeasAction } from '@/app/api/_actions/agent-ideas.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { useSession } from '@/supabase/session/SessionProvider'
 import type { StoredAgentIdeas, StoredIdea } from './stored'
 
@@ -16,7 +16,7 @@ const NO_IDEAS: StoredIdea[] = []
 function loadIdeas(workspaceId: number): Promise<StoredIdea[]> {
     let pending = loading.get(workspaceId)
     if (!pending) {
-        pending = loadAgentIdeasAction().finally(() => loading.delete(workspaceId))
+        pending = readBootPart('agentIdeas').finally(() => loading.delete(workspaceId))
         loading.set(workspaceId, pending)
     }
     return pending.then(row => {

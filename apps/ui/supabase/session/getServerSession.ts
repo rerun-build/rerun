@@ -9,6 +9,7 @@ import { cache } from 'react'
 import { selectMany, selectMaybeSingle, selectSingle } from '../supabase-helpers'
 import { SESSION_USER_COLUMNS, SESSION_WORKSPACE_COLUMNS } from './session-columns'
 import { logIfSlow, serverTiming } from '@/lib/perf/server-timing'
+import { memoizedPerRequest } from '@/lib/server/request-memo'
 
 // What the access token says about its bearer, checked against the project's signing key with no
 // round-trip to the auth server. It is as fresh as the token: a name or an email changed since it
@@ -31,10 +32,10 @@ async function readSessionIdentity(supabase: SupabaseClient<Database>, token: st
     }
 }
 
-const openSession = cache(async (): Promise<SessionBase> => {
+const openSession = memoizedPerRequest(cache(async (): Promise<SessionBase> => {
     const [supabase, token, requestedWorkspaceId, scope] = await Promise.all([createClient(), getRequestAccessToken(), getRequestWorkspaceId(), requestHostScope()])
     return { supabase, identity: await readSessionIdentity(supabase, token), requestedWorkspaceId, scope }
-})
+}))
 
 // Who is calling, from the token alone: no read of `users` nor of the workspace.
 export async function getSessionIdentity(): Promise<SessionIdentity | null> {
@@ -91,7 +92,7 @@ async function namedOpensHere({ supabase, scope }: SessionBase, workspaceId: num
 
 // Keyed on the session it reads for, so a render shares one read between everything that asks, and
 // a caller holding the session hands it over instead of opening a second one.
-const sessionWorkspaceOf = cache(async (base: SessionBase) => {
+const sessionWorkspaceOf = memoizedPerRequest(cache(async (base: SessionBase) => {
     const { supabase, identity, requestedWorkspaceId } = base
     // A request that names its workspace under a verified token has said everything both reads
     // need, so they leave together. Otherwise the membership waits for the row that names the
@@ -117,7 +118,7 @@ const sessionWorkspaceOf = cache(async (base: SessionBase) => {
     }
 
     return { supabase, user, workspaceRefused, membership }
-})
+}))
 
 // The caller's user row and the workspace it acts in, nothing more. The guards that only need a
 // workspace id stop here instead of paying for the workspace row.
@@ -125,7 +126,7 @@ export async function getSessionWorkspace() {
     return sessionWorkspaceOf(await openSession())
 }
 
-export const getServerSession = cache(async () => {
+export const getServerSession = memoizedPerRequest(cache(async () => {
     const timing = serverTiming()
     const base = await timing.measure('open', openSession())
     const { supabase, identity, requestedWorkspaceId } = base
@@ -140,7 +141,7 @@ export const getServerSession = cache(async () => {
     logIfSlow('session', timing)
 
     return { user, workspace, workspaceRefused, membership, session: identity }
-})
+}))
 
 // The account as the auth server holds it now, for what a token cannot say or says too late. Null
 // while the second step of its sign-in is still owed.

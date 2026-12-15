@@ -361,7 +361,8 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments } = useForemanFiles({ open, sessionId })
     const stopTask = useMemo(() => (activeRunId ? (taskId: string) => void cancelSubRunAction(FOREMAN_AGENT_ID, activeRunId, taskId) : undefined), [activeRunId])
 
-    const feedback = useMessageFeedback(sessionId, 'foreman')
+    // Read once the conversation is restored: before, `sessionId` is a draft no vote belongs to.
+    const feedback = useMessageFeedback(restoreDone ? sessionId : null, 'foreman')
     const { rate: rateMessage, votes } = feedback
     const messageActions = useMemo(() => ({ onRegenerate: regenerate, onRate: rateMessage, ratingOf: (messageId: string) => votes.get(messageId)?.rating ?? null }), [regenerate, rateMessage, votes])
 

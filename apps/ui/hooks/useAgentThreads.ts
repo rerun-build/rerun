@@ -4,6 +4,8 @@ import { withNewestPage } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 import { listAgentThreadsAction } from '@/app/api/_actions/session.actions'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
+import { bestEffort } from '@rerun/contracts'
 import type { ThreadPage, ThreadRow } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { useBoardStore } from '@/stores/board.store'
@@ -65,9 +67,10 @@ export function useAgentThreads(agentId: string, enabled = true): { feed: Thread
         if (timer.current) clearTimeout(timer.current)
         timer.current = setTimeout(() => {
             timer.current = null
-            void listAgentThreadsAction(agentId)
-                .then(page => takeNewest(agentId, page))
-                .catch(() => {})
+            bestEffort(
+                readBootPartFor('agentThreads', agentId).then(page => takeNewest(agentId, page)),
+                'threads not read',
+            )
         }, REFRESH_DEBOUNCE_MS)
     }, [agentId, enabled, takeNewest])
 
@@ -78,9 +81,10 @@ export function useAgentThreads(agentId: string, enabled = true): { feed: Thread
         setRows([])
         setCursor(null)
         setOlderFailed(false)
-        void listAgentThreadsAction(agentId)
-            .then(page => takeNewest(agentId, page))
-            .catch(() => {})
+        bestEffort(
+            readBootPartFor('agentThreads', agentId).then(page => takeNewest(agentId, page)),
+            'threads not read',
+        )
         return () => {
             if (timer.current) clearTimeout(timer.current)
         }

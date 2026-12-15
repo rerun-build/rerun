@@ -5,7 +5,8 @@ import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useEffect, useState } from 'react'
 
-import { getMachineDiskAlertAction, type MachineDiskAlert } from '@/app/api/_actions/machine.actions'
+import type { MachineDiskAlert } from '@/app/api/_actions/machine.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
@@ -30,7 +31,7 @@ function readDismissed(key: string): boolean {
 
 export function useMachineDiskAlert(): MachineDiskAlert | null {
     const [alert, setAlert] = useState<MachineDiskAlert | null>(null)
-    const sync = useCallback(async () => setAlert(await getMachineDiskAlertAction()), [])
+    const sync = useCallback(async () => setAlert(await readBootPart('machineDisk')), [])
     useVisibleInterval(sync, POLL_INTERVAL)
     return alert
 }

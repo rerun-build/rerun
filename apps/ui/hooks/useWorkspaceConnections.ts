@@ -1,7 +1,8 @@
 'use client'
 
 import type { AiConnectionsList } from '@/app/api/_services/ai-connection.service'
-import { createAiConnectionAction, deleteAiConnectionAction, listAiConnectionsAction, refreshAiConnectionsAction, setBackupModelsAction, setDefaultModelAction, setRoutesAction, updateAiConnectionAction, updateAiConnectionKeysAction } from '@/app/api/_actions/workspace-connection.actions'
+import { createAiConnectionAction, deleteAiConnectionAction, refreshAiConnectionsAction, setBackupModelsAction, setDefaultModelAction, setRoutesAction, updateAiConnectionAction, updateAiConnectionKeysAction } from '@/app/api/_actions/workspace-connection.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { invalidateLoadedAgentContexts } from '@/hooks/useAgentContext'
 import { connectionMethod, trackAiConnectionConnected, trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { BoxBackupModels, BoxConnection, BoxDefault, CreateBoxConnectionInput, UpdateBoxConnectionInput } from '@/lib/engine/types'
@@ -46,7 +47,7 @@ function subscribe(listener: () => void) {
 // every later action of the tab behind it. One the route cannot serve falls back on the plain list.
 async function readFreshList(): Promise<AiConnectionsList> {
     const res = await fetch('/api/ai-connections', { cache: 'no-store' }).catch(() => null)
-    return res?.ok ? ((await res.json()) as AiConnectionsList) : listAiConnectionsAction()
+    return res?.ok ? ((await res.json()) as AiConnectionsList) : readBootPart('aiConnections')
 }
 
 // Deduped: every mounted picker asks on mount, and they must add up to one request. A `fresh` ask
@@ -59,7 +60,7 @@ let lastLanded = 0
 function fetchList({ fresh = false }: { fresh?: boolean } = {}): Promise<void> {
     if (inflight && !fresh) return inflight
     const asked = ++lastAsked
-    const task: Promise<void> = (fresh ? readFreshList() : listAiConnectionsAction())
+    const task: Promise<void> = (fresh ? readFreshList() : readBootPart('aiConnections'))
         .then(list => {
             if (asked < lastLanded) return
             lastLanded = asked

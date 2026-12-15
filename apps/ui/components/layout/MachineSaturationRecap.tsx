@@ -6,7 +6,7 @@ import { formatDuration } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useState } from 'react'
 
-import { getMachineSaturationRecapAction } from '@/app/api/_actions/machine.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { Alert } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { useVisibleInterval } from '@/hooks/useVisibleInterval'
@@ -38,7 +38,7 @@ export function MachineSaturationRecap() {
     const openBilling = useBillingStore(s => s.openBilling)
     const [recap, setRecap] = useState<SaturationRecap | null>(null)
     const [dismissedNow, setDismissedNow] = useState<string | null>(null)
-    const sync = useCallback(async () => setRecap(await getMachineSaturationRecapAction()), [])
+    const sync = useCallback(async () => setRecap(await readBootPart('machineSaturation')), [])
     useVisibleInterval(sync, POLL_INTERVAL)
 
     const key = dismissedKey(workspace?.id)

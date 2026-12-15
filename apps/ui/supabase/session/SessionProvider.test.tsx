@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
     rows: {} as Record<string, unknown>,
     urlWorkspace: null as number | null,
     tabWorkspace: null as number | null,
-    subscriptions: {} as Record<string, { onDelete?: (row: { user_id: string; workspace_id: number }) => void }>,
+    subscriptions: {} as Record<string, { onDelete?: (row: { user_id: string; workspace_id: number }) => void; onResync?: () => void }>,
     signOut: vi.fn<(options?: { scope: string }) => Promise<void>>(async () => {}),
     resetCrisp: vi.fn(),
 }))
@@ -40,7 +40,7 @@ vi.mock('@/supabase/client', () => ({
 vi.mock('../supabase-helpers', () => ({
     selectSingle: (_client: unknown, table: string, _columns: unknown, filters: unknown) => heldRead(table, filters),
     selectMaybeSingle: (_client: unknown, table: string, _columns: unknown, filters: unknown) => heldRead(table, filters),
-    selectMany: (_client: unknown, table: string, _columns: unknown, filters: unknown) => heldRead(table, filters, true),
+    selectManyWithJoins: (_client: unknown, table: string, _columns: unknown, _joins: unknown, filters: unknown) => heldRead(table, filters, true),
 }))
 vi.mock('@/lib/workspace/tab-workspace', () => ({
     installWorkspaceHeader: () => {},
@@ -111,7 +111,7 @@ beforeEach(() => {
     mocks.onAuth = null
     mocks.reads = []
     mocks.pending = []
-    mocks.rows = { users: USER, workspaces: WORKSPACE, workspace_members: { role: 'member', box_scope: 'assigned', workspace_id: 7 } }
+    mocks.rows = { users: USER, workspaces: WORKSPACE, workspace_members: { role: 'member', box_scope: 'assigned', workspace_id: 7, workspace: WORKSPACE } }
     mocks.urlWorkspace = null
     mocks.tabWorkspace = null
     mocks.resetCrisp.mockClear()
@@ -140,14 +140,27 @@ describe('SessionProvider with the session the server read', () => {
         expect(seen.loading).toBe(false)
     })
 
-    it('still reads them again behind it, and keeps what the reads find', async () => {
+    it('trusts them: the user, the workspace and the role are not read again', async () => {
         await mount(INITIAL)
         await authEvent('INITIAL_SESSION', 'u1')
         await releaseReads()
-        expect(readTables()).toEqual(expect.arrayContaining(['users', 'workspaces', 'workspace_members']))
+        expect(readTables()).not.toContain('users')
+        expect(readTables()).not.toContain('workspaces')
+        // The list of the account's workspaces, with their rows, in one read.
+        expect(readTables().filter(table => table === 'workspace_members')).toHaveLength(1)
+        expect(seen.workspaces.map(workspace => workspace.id)).toEqual([7])
+        expect(seen.role).toBe('admin')
+        expect(seen.loading).toBe(false)
+    })
+
+    it('reads the role again when the membership channel catches up after a drop', async () => {
+        await mount(INITIAL)
+        await authEvent('INITIAL_SESSION', 'u1')
+        await releaseReads()
+        await act(async () => mocks.subscriptions.workspace_members.onResync?.())
+        await releaseReads()
         expect(seen.role).toBe('member')
         expect(seen.boxScope).toBe('assigned')
-        expect(seen.loading).toBe(false)
     })
 
     it('ignores it in a tab pinned to another workspace', async () => {

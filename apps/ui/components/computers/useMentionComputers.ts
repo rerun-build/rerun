@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import type { MentionComputer } from '@/components/chat/MentionAutocomplete'
 
 const FRESH_MS = 10_000
@@ -16,7 +16,7 @@ export function useMentionComputers(): { computers: MentionComputer[] | null; re
     const refresh = useCallback(() => {
         if (Date.now() - readAt.current < FRESH_MS) return
         readAt.current = Date.now()
-        void listMentionComputersAction().then(res => {
+        void readBootPart('mentionComputers').then(res => {
             if (res.ok) setComputers(res.computers.map(({ id, name, handle, os, status }) => ({ id, name, handle, os, status })))
         })
     }, [])

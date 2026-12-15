@@ -1,0 +1,73 @@
+import { getAgentContextAction } from '@/app/api/_actions/agent.actions'
+import { loadAgentIdeasAction } from '@/app/api/_actions/agent-ideas.actions'
+import { listSkillSummariesAction } from '@/app/api/_actions/agent-skills.actions'
+import { countBrainProposalsAction } from '@/app/api/_actions/brain.actions'
+import { listChangelogAction } from '@/app/api/_actions/changelog.actions'
+import { listAgentConnectorsAction } from '@/app/api/_actions/custom-mcp.actions'
+import { listForemanConversationsAction } from '@/app/api/_actions/foreman-conversation.actions'
+import { foremanCoworkerAction, foremanEngineFilesAction } from '@/app/api/_actions/foreman-file.actions'
+import { getMachineDiskAlertAction, getMachineSaturationRecapAction } from '@/app/api/_actions/machine.actions'
+import { readMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
+import { listMentionComputersAction } from '@/app/api/_actions/remote-computers.actions'
+import { listAgentThreadsAction, listArchivedAgentSessionsAction } from '@/app/api/_actions/session.actions'
+import { listAiConnectionsAction } from '@/app/api/_actions/workspace-connection.actions'
+
+// What the board reads on its own as it opens, or on an interval, that used to be one server action
+// each: Next runs a page's actions one after the other, so the last one landed seconds after the
+// board and a click waited behind them all. Each part is the action it replaces, guards included; a
+// part about one coworker takes its id, which that action checks like any other.
+const BOOT_PARTS = {
+    machineDisk: () => getMachineDiskAlertAction(),
+    machineSaturation: () => getMachineSaturationRecapAction(),
+    brainProposals: () => countBrainProposalsAction(),
+    changelog: () => listChangelogAction(),
+    mobileNudge: () => readMobileAppNudgeAction(),
+    agentIdeas: () => loadAgentIdeasAction(),
+    aiConnections: () => listAiConnectionsAction(),
+    mentionComputers: () => listMentionComputersAction(),
+    // With the id of the conversation on screen, kept in the list however far back it is.
+    foremanConversations: (shown?: string) => listForemanConversationsAction(undefined, shown),
+    foremanFiles: () => foremanEngineFilesAction(),
+    foremanCoworker: () => foremanCoworkerAction(),
+    agentThreads: (agentId: string) => listAgentThreadsAction(agentId),
+    agentArchived: (agentId: string) => listArchivedAgentSessionsAction(agentId),
+    agentSkills: (agentId: string) => listSkillSummariesAction(agentId),
+    agentContext: (agentId: string) => getAgentContextAction(agentId),
+    agentConnectors: (agentId: string) => listAgentConnectorsAction(agentId),
+} satisfies Record<string, (() => Promise<unknown>) | ((id: string) => Promise<unknown>) | ((id?: string) => Promise<unknown>)>
+
+type BootPartName = keyof typeof BOOT_PARTS
+
+export type BootParts = { [K in BootPartName]: Awaited<ReturnType<(typeof BOOT_PARTS)[K]>> }
+
+type PartArgs<K extends BootPartName> = Parameters<(typeof BOOT_PARTS)[K]>
+
+// The parts that may name a coworker or a conversation, and the ones read without one.
+export type BootIdPart = { [K in BootPartName]: PartArgs<K> extends [string?] ? (PartArgs<K> extends [] ? never : K) : never }[BootPartName]
+export type BootPlainPart = { [K in BootPartName]: [] extends PartArgs<K> ? K : never }[BootPartName]
+
+const OPTIONAL_ID: ReadonlySet<BootPartName> = new Set(['foremanConversations'])
+const ID = /^[A-Za-z0-9_-]{1,64}$/
+
+export type BootRequest = { name: BootPartName; id: string | null; key: string }
+
+// `name` or `name:id`, as the browser asks for it.
+export function parseBootPart(key: string): BootRequest | null {
+    const [name, id = null, ...rest] = key.split(':')
+    if (rest.length > 0 || !Object.hasOwn(BOOT_PARTS, name)) return null
+    const part = name as BootPartName
+    if (id !== null && !ID.test(id)) return null
+    // A parameter declared optional still counts in `length` once compiled.
+    const takesId = BOOT_PARTS[part].length === 1
+    const needsId = takesId && !OPTIONAL_ID.has(part)
+    if ((needsId && id === null) || (!takesId && id !== null)) return null
+    return { name: part, id, key }
+}
+
+export function readPart({ name, id }: BootRequest): Promise<unknown> {
+    const read = BOOT_PARTS[name] as (id?: string) => Promise<unknown>
+    return read(id ?? undefined)
+}
+
+// One line per part, sent as soon as it is read: a part waiting on the machine does not hold the others.
+export type BootLine = { key: string; data: unknown } | { key: string; error: string }

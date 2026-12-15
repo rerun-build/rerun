@@ -48,6 +48,12 @@ type UseRealtimeSubscriptionOptions<T extends TableName> = EventCallbacks<T> & {
      * the socket was down (the hook stays generic, it does not know what to refetch).
      */
     onResync?: () => void
+    /**
+     * Whether the first join resyncs too (default: true). Off for a consumer whose rows were read for
+     * this page after it subscribed, or handed by the server's render of it: reading them again the
+     * moment the channel opens only doubled the reads of every page load.
+     */
+    resyncOnFirstJoin?: boolean
 }
 
 /**
@@ -70,7 +76,7 @@ type UseRealtimeSubscriptionOptions<T extends TableName> = EventCallbacks<T> & {
  * })
  */
 export function useRealtimeSubscription<T extends TableName>(table: T, options: UseRealtimeSubscriptionOptions<T>) {
-    const { filter, onInsert, onUpdate, onDelete, onResync, enabled = true, channelId } = options
+    const { filter, onInsert, onUpdate, onDelete, onResync, enabled = true, channelId, resyncOnFirstJoin = true } = options
 
     // Refs to avoid needless re-subscriptions when callbacks change
     const callbacksRef = useRef({ onInsert, onUpdate, onDelete, onResync })
@@ -164,7 +170,8 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
             channel.subscribe(subStatus => {
                 if (disposed) return
                 if (subStatus === 'SUBSCRIBED') {
-                    scheduleResync(joinedOnce ? rejoinSpread() : 0)
+                    if (joinedOnce) scheduleResync(rejoinSpread())
+                    else if (resyncOnFirstJoin) scheduleResync(0)
                     joinedOnce = true
                 }
                 recovery.onStatus(channel, subStatus)
@@ -196,5 +203,7 @@ export function useRealtimeSubscription<T extends TableName>(table: T, options: 
             window.removeEventListener('online', onOnline)
             if (current) supabase.removeChannel(current)
         }
-    }, [table, filterKey, enabled, channelId])
+        // `filterKey` stands for `filter`, a new object at every render.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [table, filterKey, enabled, channelId, resyncOnFirstJoin])
 }

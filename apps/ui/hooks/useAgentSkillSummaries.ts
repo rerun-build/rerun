@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useSyncExternalStore } from 'react'
-import { listSkillSummariesAction } from '@/app/api/_actions/agent-skills.actions'
+import { readBootPartFor } from '@/lib/boot/read-boot-part'
 import type { EngineSkillSummary } from '@/lib/engine/types'
 
 // The `/` menu of every conversation tab of an agent lists the same skills. One store per agent
@@ -22,7 +22,7 @@ async function load(agentId: string) {
     if (inflight.has(agentId)) return
     inflight.add(agentId)
     try {
-        snapshots.set(agentId, await listSkillSummariesAction(agentId))
+        snapshots.set(agentId, await readBootPartFor('agentSkills', agentId))
     } finally {
         inflight.delete(agentId)
     }
@@ -72,11 +72,14 @@ export function useAgentSkillsRevision(agentId: string): number {
     )
 }
 
-export function useAgentSkillSummaries(agentId: string): EngineSkillSummary[] | null {
-    const subscribeToAgent = useCallback((listener: () => void) => subscribe(agentId, listener), [agentId])
+const NO_SUBSCRIPTION = () => () => {}
+
+// `null` reads nothing, for a menu that has nowhere to show the list yet.
+export function useAgentSkillSummaries(agentId: string | null): EngineSkillSummary[] | null {
+    const subscribeToAgent = useCallback((listener: () => void) => (agentId ? subscribe(agentId, listener) : NO_SUBSCRIPTION()), [agentId])
     return useSyncExternalStore(
         subscribeToAgent,
-        () => snapshots.get(agentId) ?? null,
+        () => (agentId ? (snapshots.get(agentId) ?? null) : null),
         () => null,
     )
 }

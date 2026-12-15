@@ -1,7 +1,8 @@
 import { bestEffort } from '@rerun/contracts'
 import { create } from 'zustand'
 
-import { readMobileAppNudgeAction, snoozeMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
+import { snoozeMobileAppNudgeAction } from '@/app/api/_actions/mobile-app-nudge.actions'
+import { readBootPart } from '@/lib/boot/read-boot-part'
 import { nudgeSnooze, nudgeSnoozedUntil, type MobileAppNudgeState } from '@/lib/mobile-app'
 
 type MobileAppState = {
@@ -24,7 +25,7 @@ export const useMobileAppStore = create<MobileAppState>((set, get) => ({
     loadNudge: () => {
         if (nudgeRequested) return
         nudgeRequested = true
-        readMobileAppNudgeAction().then(
+        readBootPart('mobileNudge').then(
             nudge => set({ nudge }),
             err => console.warn('[mobile-app] could not read whether the app was used', err),
         )
