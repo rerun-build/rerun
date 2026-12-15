@@ -23,3 +23,11 @@ export const COMPACTION_CHARS_PER_TOKEN = 4
 // leaves the history uncompacted on every turn.
 export const COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN = 3
 export const COMPACTION_PRUNE_OUTPUT_CHAR_THRESHOLD = 2_000
+// A conversation left for longer than its cache lives (an hour) is read again in full by its next turn.
+// Shortly before the cache runs out, a conversation past this share of its threshold, and past this
+// size, is summarised while the provider still reads it from the cache (`idle-compaction.ts`). One
+// large conversation in three comes back after such a pause (prod, 01-15/12/2026): under 60,000 tokens,
+// the summaries nobody reads cost more than the rewrites the others save.
+export const COMPACTION_IDLE_DELAY_MS = 54 * 60 * 1000
+export const COMPACTION_IDLE_THRESHOLD_SHARE = 0.5
+export const COMPACTION_IDLE_MIN_TOKENS = 60_000

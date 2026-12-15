@@ -35,6 +35,10 @@ export type AttemptState = {
     // The Claude token the CLI was spawned with.
     spawnToken: string | undefined
     codexThreadId: string | undefined
+    // Summarises the conversation on the edge of its cache, once the turn is over (`idle-compaction.ts`).
+    compactWhenIdle: (() => Promise<void>) | undefined
+    // What the last step of the attempt sent and received, as its provider counted it.
+    lastContextTokens: number
     steps: number
     // Already the go a turn gets after its Claude token was renewed under it: a second one fails.
     afterSignInRenewal: boolean

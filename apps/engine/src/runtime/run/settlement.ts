@@ -20,7 +20,9 @@ import { logger } from '../../lib/logger.js'
 import { canonicalHitlName, findPendingHitl, isHitlToolName, type PendingHitl } from '../../tools/builtin/hitl.js'
 import { clearBudgetLatch } from '../budget-latch.js'
 import { keepInRunSummary } from '../compaction/in-run.js'
-import { routineOf, type PartialResult, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { cachesBriefly, routineOf, type PartialResult, type RunTrigger, type SkillProposalNotice } from '../context.js'
+import { armIdleCompaction } from '../idle-compaction.js'
+import { COMPACTION_IDLE_MIN_TOKENS } from '../compaction/config.js'
 import { runCurator } from '../curator.js'
 import { pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from '../limit-resume.js'
 import type { AttemptOutcome, RunOutcome } from '../loop.js'
@@ -124,6 +126,8 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         if (providerRuntime(state.provider).keepsThread) await (readOnly ? Promise.resolve(forgetCodexThread(state.agent.id, sessionId)) : keepCodexThread()).catch(() => forgetCodexThread(state.agent.id, sessionId))
         await finishRun(state.agent.id, run.id, settlement.usage, state.steps, settlement.costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
         await touchSession(state.agent.id, sessionId).catch(failed('touching the session'))
+        // A conversation someone may come back to, and that the run did not just summarise itself.
+        if (state.compactWhenIdle && !pending && !readOnly && trigger.source === 'chat' && !cachesBriefly(trigger) && !state.inRunSummary && !state.agent.config.ephemeral && state.lastContextTokens >= COMPACTION_IDLE_MIN_TOKENS) armIdleCompaction(state.agent.id, sessionId, state.compactWhenIdle)
         text = settlement.text
         usage = settlement.usage
         costMicros = settlement.costMicros

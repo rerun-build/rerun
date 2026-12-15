@@ -167,6 +167,12 @@ export async function finishRun(agentId: string, id: string, usage: UsageTokens 
     }).where(eq(runs.id, id))
 }
 
+// What a conversation cost after its last run had finished (a summary taken while it was idle) goes to that run.
+export async function addRunCost(agentId: string, id: string, costMicros: number): Promise<void> {
+    const { db } = await getSystemDb(agentId)
+    await db.update(runs).set({ costMicros: sql`coalesce(${runs.costMicros}, 0) + ${costMicros}` }).where(eq(runs.id, id))
+}
+
 // Marks a run copied from a sub-coworker: it counts in Usage, and is never taken for a turn of the
 // coworker itself (its run list, its status, the errors the Chief of Staff reads).
 export const DELEGATE_RUN_SOURCE = 'delegate'

@@ -18,6 +18,9 @@ const schema = z.object({
     RERUN_REMOTE_COMPUTERS: z.string().optional(),
     // `off` stops every check-in of the Chief of Staff on this box, whatever its own switch says.
     RERUN_FOREMAN_CHECKINS: z.string().optional(),
+    // How long a conversation stays idle before it is summarised on the edge of its cache (54 minutes
+    // by default): the token bench and a test shorten it.
+    RERUN_IDLE_COMPACTION_DELAY_SEC: z.coerce.number().positive().optional().catch(undefined),
 })
 
 export type Env = z.infer<typeof schema>

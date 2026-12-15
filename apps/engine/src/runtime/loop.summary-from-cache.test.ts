@@ -7,7 +7,10 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-summary-from-c
 process.env.RERUN_API_KEY = ''
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
-const { model } = vi.hoisted(() => ({ model: { turns: [] as unknown[][], streamed: [] as unknown[], summarized: [] as unknown[], transcripts: 0 } }))
+const { model, armed } = vi.hoisted(() => ({ model: { turns: [] as unknown[][], streamed: [] as unknown[], summarized: [] as unknown[], transcripts: 0 }, armed: [] as Array<{ sessionId: string; compact: () => Promise<void> }> }))
+
+// The summary of an idle conversation is taken when the test says so, not on a timer.
+vi.mock('./idle-compaction.js', async importOriginal => ({ ...(await importOriginal<typeof import('./idle-compaction.js')>()), armIdleCompaction: (_agentId: string, sessionId: string, compact: () => Promise<void>) => armed.push({ sessionId, compact }) }))
 
 vi.mock('./compaction/estimate.js', async importOriginal => ({ ...(await importOriginal<typeof import('./compaction/estimate.js')>()), modelCharsPerToken: () => 4 }))
 vi.mock('./notify.js', async importOriginal => ({ ...(await importOriginal<typeof import('./notify.js')>()), sendNotification: async () => ({ delivered: true }) }))
@@ -21,43 +24,9 @@ vi.mock('../tools/registry.js', async () => {
     const dump = tool({ description: 'dump', inputSchema: z.object({}), execute: async () => `DUMP-${++calls}`.padEnd(40_000, '.') })
     return { buildTools: async () => ({ tools: { dump }, close: async () => {} }) }
 })
-vi.mock('../agents/providers.js', async importOriginal => {
-    const actual = await importOriginal<typeof import('../agents/providers.js')>()
-    const { MockLanguageModelV3 } = await import('ai/test')
-    const answer = (text: string, inputTokens: number) => ({
-        content: [{ type: 'text', text }],
-        finishReason: { unified: 'stop', raw: 'stop' },
-        usage: { inputTokens: { total: inputTokens, noCache: 10, cacheRead: inputTokens - 10, cacheWrite: 0 }, outputTokens: { total: 30, text: 30, reasoning: 0 } },
-        warnings: [],
-    })
-    return {
-        ...actual,
-        modelFor: () =>
-            new MockLanguageModelV3({
-                doGenerate: async () => {
-                    model.transcripts += 1
-                    return answer('## Historical Task Snapshot\nFROM A TRANSCRIPT', 900) as never
-                },
-            }),
-        resolveModel: () => ({
-            model: new MockLanguageModelV3({
-                doStream: async options => {
-                    model.streamed.push(options.prompt)
-                    const parts = model.turns.shift() ?? []
-                    return { stream: new ReadableStream({ start: controller => (parts.forEach(part => controller.enqueue(part as never)), controller.close()) }) }
-                },
-                doGenerate: async options => {
-                    model.summarized.push(options.prompt)
-                    return answer('## Historical Task Snapshot\nFROM THE CACHE', 70_000) as never
-                },
-            }),
-            close: async () => {},
-            quickReplies: () => undefined,
-        }),
-    }
-})
+vi.mock('../agents/providers.js', async importOriginal => (await import('./__fixtures__/summary-model.js')).providersWithSummaryModel(await importOriginal<object>(), model))
 
-const { beforeAll, describe, expect, it } = await import('vitest')
+const { beforeAll, beforeEach, describe, expect, it } = await import('vitest')
 const { mkdir } = await import('node:fs/promises')
 const { migrate } = await import('../db/migrate.js')
 const { agentConfigSchema } = await import('../agents/types.js')
@@ -66,6 +35,8 @@ const { agentDir } = await import('../config/paths.js')
 const { getAgent } = await import('../agents/registry.js')
 const { createSession } = await import('../db/repos/sessions.js')
 const { getLatestCheckpoint } = await import('../db/repos/checkpoints.js')
+const { getRun } = await import('../db/repos/runs.js')
+const { listRunSteps } = await import('../db/repos/telemetry.js')
 const { runAgent } = await import('./loop.js')
 const { withoutCacheMarkers } = await import('./__fixtures__/cache-markers.js')
 
@@ -111,5 +82,61 @@ describe('a summary taken before a turn', () => {
         expect(JSON.stringify(summaryRequest.at(-1))).toContain('Write the handoff summary now')
         expect((await getLatestCheckpoint(id, session.id))?.summaryJson).toContain('FROM THE CACHE')
         expect(JSON.stringify(model.streamed.at(-1))).toContain('FROM THE CACHE')
+    })
+})
+
+// A window of 80,000 tokens: an idle conversation is summarised past 60,000, its threshold.
+describe('a conversation left idle', () => {
+    const id = 'idlecompaction'
+    beforeAll(async () => {
+        await migrate()
+        await mkdir(agentDir(id), { recursive: true })
+        await writeAgentConfig(id, agentConfigSchema.parse({ name: 'idle', provider: 'anthropic', model: 'claude-sonnet-5-5', selfImprovement: { enabled: false } }))
+    })
+    beforeEach(() => {
+        armed.length = 0
+        model.summarized.length = 0
+        model.transcripts = 0
+    })
+
+    it('is summarised from the cache, its summary filed under its last run', async () => {
+        model.turns = [dumpTurn('call-1'), dumpTurn('call-2'), dumpTurn('call-3'), textTurn('All dumped.', 65_000)]
+        const session = await createSession(id, 'dump everything')
+        const run = await runAgent(await getAgent(id), session.id, 'dump everything')
+        expect(await run.settled).toEqual({ kind: 'done' })
+        expect(armed.map(entry => entry.sessionId)).toEqual([session.id])
+        const costBefore = (await getRun(id, run.runId))?.costMicros ?? 0
+
+        await armed[0]!.compact()
+
+        expect(model.summarized).toHaveLength(1)
+        expect((await getLatestCheckpoint(id, session.id))?.summaryJson).toContain('FROM THE CACHE')
+        expect((await getRun(id, run.runId))?.costMicros).toBe(costBefore + 2000)
+        expect((await listRunSteps(id, run.runId)).filter(step => step.finishReason === 'compaction')).toHaveLength(1)
+    })
+
+    // A small one costs little to read again, and would hold a timer and what it needs for nothing.
+    it('is never armed for a conversation under 60,000 tokens', async () => {
+        model.turns = [textTurn('Hello.', 2_000)]
+        const session = await createSession(id, 'hello')
+        expect(await (await runAgent(await getAgent(id), session.id, 'hello')).settled).toEqual({ kind: 'done' })
+        expect(armed).toHaveLength(0)
+    })
+
+    // An OpenAI cache lives minutes: a summary taken an hour on would read the whole conversation at full price.
+    it('is never armed for a model whose cache does not last an hour', async () => {
+        model.turns = [dumpTurn('call-1'), textTurn('All dumped.', 65_000)]
+        const session = await createSession(id, 'dump on openai')
+        expect(await (await runAgent(await getAgent(id), session.id, 'dump everything', { provider: 'openai', model: 'gpt-6-luna' } as never)).settled).toEqual({ kind: 'done' })
+        expect(armed).toHaveLength(0)
+    })
+
+    // Nobody comes back to a routine: its session ends with it.
+    it('is never armed for a run nobody waits on', async () => {
+        model.turns = [textTurn('Digest written.', 45_000)]
+        const session = await createSession(id, 'digest')
+        const run = await runAgent(await getAgent(id), session.id, 'Write the digest.', undefined, undefined, undefined, { source: 'schedule', slug: 'digest', name: 'Digest' })
+        expect(await run.settled).toEqual({ kind: 'done' })
+        expect(armed).toHaveLength(0)
     })
 })

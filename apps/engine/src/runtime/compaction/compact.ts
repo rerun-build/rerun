@@ -27,7 +27,7 @@ import { voiceMessageForModel } from '../voice-turn.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
 import { costMicrosFrom } from '../step-cost.js'
 import { cacheTelemetryOf } from '../run/step-telemetry.js'
-import { COMPACTION_CLI_MAX_TRIGGER_TOKENS, COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_PRICE_STEP_MARGIN_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
+import { COMPACTION_CLI_MAX_TRIGGER_TOKENS, COMPACTION_IDLE_MIN_TOKENS, COMPACTION_IDLE_THRESHOLD_SHARE, COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_PRICE_STEP_MARGIN_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { savedPointerOf, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs } from './repair.js'
@@ -189,7 +189,7 @@ async function summarizeMiddle(ctx: RunContext, override: ModelOverride | undefi
 
 // The providers whose own cache a summary can read the run's last request from. A CLI builds its
 // requests itself, and a server of one's own (`custom`) seldom caches: it reads a transcript of its size.
-function summarizesFromCache(provider: Provider): boolean {
+export function summarizesFromCache(provider: Provider): boolean {
     return !CLI_PROVIDERS.has(provider) && provider !== 'custom'
 }
 
@@ -325,6 +325,23 @@ function stillCached(ctx: RunContext, previous: ListedRun | undefined): boolean 
 // `lastCall` is the request the previous run of the session last sent, rebuilt with this run's prompt
 // and tools: a summary taken before the turn is asked at the end of it.
 export async function prepareRunHistory(ctx: RunContext, system: string, override?: ModelOverride, signSenders = false, toolChars = 0, skipMessageId?: string, keepLastTurn = false, lastCall?: () => LastCall): Promise<ModelMessage[]> {
+    return historyOf(ctx, system, { override, signSenders, toolChars, skipMessageId, keepLastTurn, lastCall })
+}
+
+export type IdleCompaction = { override?: ModelOverride; signSenders?: boolean; toolChars?: number; lastCall?: () => LastCall }
+
+/**
+ * A conversation idle for almost the lifetime of its cache, summarised while the provider still reads
+ * it from there: past half of its threshold, and 60,000 tokens. `ctx.runId` is its last run, which
+ * the summary's cost and step are filed under.
+ */
+export async function compactIdleConversation(ctx: RunContext, system: string, options: IdleCompaction): Promise<void> {
+    await historyOf(ctx, system, { ...options, idle: true })
+}
+
+type HistoryOptions = IdleCompaction & { skipMessageId?: string; keepLastTurn?: boolean; idle?: boolean }
+
+async function historyOf(ctx: RunContext, system: string, { override, signSenders = false, toolChars = 0, skipMessageId, keepLastTurn = false, lastCall, idle = false }: HistoryOptions): Promise<ModelMessage[]> {
     const agentId = ctx.agent.id
     const cp = await getLatestCheckpoint(agentId, ctx.sessionId)
     const rows = (await listMessagesAfter(agentId, ctx.sessionId, cp ? { id: cp.throughMessageId, createdAt: cp.throughCreatedAt } : undefined)).filter(row => row.id !== skipMessageId)
@@ -349,13 +366,15 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
     const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     // The previous run still sent its own results whole: what of them now goes as a pointer is not counted.
-    const previous = await latestFinishedRun(agentId, ctx.sessionId, ctx.runId).catch(() => undefined)
+    // An idle conversation is measured on the run that just ended: the one a turn starting would leave aside.
+    const previous = await latestFinishedRun(agentId, ctx.sessionId, idle ? undefined : ctx.runId).catch(() => undefined)
     const measured = (await measuredContextTokens(ctx, previous, cp?.createdAt).catch(() => 0)) - Math.ceil(lastTurnChars / charsPerToken)
     const estimated = estimateTokens(working, system, toolChars, charsPerToken)
-    if (Math.max(measured, estimated) < threshold) return working
+    const trigger = idle ? Math.max(threshold * COMPACTION_IDLE_THRESHOLD_SHARE, COMPACTION_IDLE_MIN_TOKENS) : threshold
+    if (Math.max(measured, estimated) < trigger) return working
     // A summary only shrinks the history. When the measure stays over the threshold without it (a CLI
     // that loads its own prompt and servers), every turn would be summarised again for nothing (RER-851).
-    if (CLI_PROVIDERS.has(ctx.provider) && estimated < threshold && measured -estimateTokens(working, undefined, 0, charsPerToken) + COMPACTION_TAIL_TOKEN_BUDGET + COMPACTION_SUMMARY_TEXT_TOKENS >= threshold) {
+    if (CLI_PROVIDERS.has(ctx.provider) && estimated < trigger && measured - estimateTokens(working, undefined, 0, charsPerToken) + COMPACTION_TAIL_TOKEN_BUDGET + COMPACTION_SUMMARY_TEXT_TOKENS >= trigger) {
         // On Codex that gap is the thread's own history, results it still holds whole: a new thread from `working` drops it (RER-954).
         if (providerRuntime(ctx.provider).keepsThread) forgetCodexThread(agentId, ctx.sessionId)
         return working

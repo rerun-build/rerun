@@ -5,6 +5,7 @@ import { mergeProviderOptions, requestProviderOptions } from '../agents/reasonin
 import { billedModel, compactionThreshold, runContextWindow } from './compaction/compact.js'
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
 import { createInRunCompactor } from './compaction/in-run.js'
+import { cancelIdleCompaction, idleCompactionSettled } from './idle-compaction.js'
 import type { LastCall } from './compaction/summary-from-cache.js'
 import { wholeWorkspaceState, workspaceStateUpdate } from '../agents/workspace-state.js'
 import { pruneToolOutputs } from './compaction/prune.js'
@@ -133,6 +134,10 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     }
     // Registered before the route is awaited, so a Stop sent while the hub answers finds the run.
     const controller = handover?.controller ?? registerRunAbort(run.id, baseAgent.id, { chain: trigger.source === 'chat' ? trigger.calledBy?.chain : undefined })
+    // A turn makes the summary of an idle conversation pointless, and waits for one already being
+    // written; a Stop meanwhile already reaches the run.
+    cancelIdleCompaction(baseAgent.id, sessionId)
+    await idleCompactionSettled(baseAgent.id, sessionId)
     if (controller.signal.aborted) routing.abort()
     else controller.signal.addEventListener('abort', () => routing.abort(), { once: true })
     const routed = await routedP
@@ -172,6 +177,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         cliAuthP: undefined,
         spawnToken: undefined,
         codexThreadId: undefined,
+        compactWhenIdle: undefined,
+        lastContextTokens: 0,
         steps: handover?.steps ?? 0,
         afterSignInRenewal: handover?.afterSignInRenewal ?? false,
         settled: false,
@@ -317,6 +324,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         controller.signal.throwIfAborted()
         const prepared = await prepareRun(state, { baseAgent, sessionId, runId: run.id, userText, override, trigger, author, writer, handedTo: handover?.to, continuing, readOnly, tried, attemptSignal, partialResults, skillProposals, onBackup })
         const { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId } = prepared
+        state.compactWhenIdle = prepared.compactWhenIdle
         const { agent, connection, provider, model } = state
         const runtime = providerRuntime(provider)
 
@@ -456,6 +464,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             onStepFinish: async step => {
                 streamed.stepFinished(step.response.messages)
                 state.steps += 1
+                state.lastContextTokens = (step.usage.inputTokens ?? 0) + (step.usage.outputTokens ?? 0)
                 const now = Date.now()
                 const durationMs = now - lastStepAt
                 lastStepAt = now
