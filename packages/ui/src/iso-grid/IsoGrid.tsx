@@ -6,8 +6,7 @@ import type { IsoGridProps, Tile, TileLink, TileToast } from './types'
 import { WORLD_OFFSET, containerContainsCell, spanOf, tileBox, type Cell } from './board-geometry'
 import { NO_INSET, SVG_HALF_H, SVG_HALF_W } from './camera'
 import { TileBlock } from './components/TileBlock'
-import { TileResultsCard } from './components/TileResultsCard'
-import { TileStatusBubble } from './components/TileStatusBubble'
+import { TileHover } from './components/TileHoverCard'
 import { TileToastBubble } from './components/TileToastBubble'
 import { TileLinks } from './components/TileLinks'
 import { BeamRing } from './components/BeamRing'
@@ -108,6 +107,7 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
         onCameraChange,
         onToastExpire,
         onPointerWorldMove,
+        renderTileHover,
         worldOverlay,
     } = props
 
@@ -613,12 +613,10 @@ export const IsoGrid = memo(function IsoGrid(props: IsoGridProps) {
                     })}
                 </BuddyZoomProvider>
 
-                {/* What the colour of the hovered block says. Rendered as a sibling of the tiles and
-                    not inside TileBlock: the block sets its own stacking context, so the pill would
-                    go behind the tiles standing in front of it. Always mounted, because it holds its
-                    own exit: unmounting it when the pointer leaves would cut it short. */}
-                <TileStatusBubble tile={hoveredTile ?? null} worldOffset={worldOffset} reducedMotion={reducedMotion} />
-                <TileResultsCard tile={hoveredTile ?? null} selected={!!hoveredTile && hoveredTile.id === selectedTileId} worldOffset={worldOffset} reducedMotion={reducedMotion} />
+                {/* What the hovered block says. Rendered as a sibling of the tiles and not inside
+                    TileBlock: the block sets its own stacking context, so it would go behind the tiles
+                    standing in front of it. */}
+                <TileHover tile={hoveredTile ?? null} tiles={placedTiles} selectedTileId={selectedTileId} worldOffset={worldOffset} reducedMotion={reducedMotion} render={renderTileHover} />
 
                 {/* Live toasts: what each tile is doing (thinking, then acting). */}
                 {toasts.map(toast => {

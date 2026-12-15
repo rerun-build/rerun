@@ -391,4 +391,7 @@ export type IsoGridProps = {
     // Overlay rendered INSIDE the transformed world layer (so subject to pan/zoom). Receives the current
     // zoom so the host can counter-scale its elements and keep a constant screen size.
     worldOverlay?: (zoom: number) => ReactNode
+    // A card opened above a tile kept under the pointer a moment, and kept open while the pointer is on it.
+    // `null` for a tile that has nothing to show. Never on a touch screen, which has no hover.
+    renderTileHover?: (tileId: string) => ReactNode
 }
