@@ -15,7 +15,6 @@ import { runToolsConfig } from '../../tools/read-only.js'
 import type { McpCatalogEntry } from '../../tools/mcp-search.js'
 import type { HeldGroup } from '../../tools/tool-search.js'
 import { buildTriggerIndex } from '../../triggers/index.js'
-import { modelSeesImages } from '../opencode.js'
 import { noComputerLinked, remoteComputersNote } from '../remote-computers-note.js'
 import type { TurnOrder } from '../turn-order.js'
 import type { LoadedAgent } from '../types.js'
@@ -26,8 +25,9 @@ import { SHARED_SCHEMA_BUDGET } from './sections/shared-database.js'
 export type PromptKind = 'coworker' | 'foreman' | 'checkin'
 
 // The tools a run does not send to the model: the MCP tools of a heavy set, and its own tools of the
-// families reached on demand.
-export type HeldBack = { mcp?: McpCatalogEntry[]; tools?: HeldGroup[] }
+// families reached on demand. `callAgent`: whether the run holds call_agent, which only a coworker it may
+// call brings.
+export type HeldBack = { mcp?: McpCatalogEntry[]; tools?: HeldGroup[]; callAgent?: boolean }
 
 export type PromptRun = { agent: LoadedAgent; trigger: RunTrigger; provider: Provider; order: TurnOrder; heldBack: Promise<HeldBack> }
 
@@ -40,8 +40,6 @@ export type PromptContext = Omit<PromptRun, 'heldBack'> & {
     // A sub-coworker talks to the coworker that called it, never to a person.
     conversational: boolean
     computer: boolean
-    // Whether the run's model is shown an image, or asks vision_analyze about it.
-    seesImages: boolean
     takeover: boolean
     paidDataShown: boolean
     computers: string | null
@@ -56,6 +54,7 @@ export type PromptContext = Omit<PromptRun, 'heldBack'> & {
     sharedDbSchema: string
     brain: string
     heldTools: HeldGroup[]
+    callAgent: boolean
     members: Member[]
 }
 
@@ -103,7 +102,6 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         learns: config.selfImprovement.enabled,
         conversational,
         computer: runOffersComputer(config, provider, agent.resolved.model, agent.resolved.connection),
-        seesImages: modelSeesImages(provider, agent.resolved.model, agent.resolved.connection),
         takeover: offersTakeover(config),
         paidDataShown,
         computers,
@@ -118,6 +116,7 @@ export async function readPromptContext(kind: PromptKind, { agent, trigger, prov
         sharedDbSchema,
         brain,
         heldTools: held.tools ?? [],
+        callAgent: held.callAgent ?? false,
         members,
     }
 }

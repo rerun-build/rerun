@@ -27,6 +27,7 @@ export {
     supportsForemanCheckinsClear,
     supportsForemanCoworker,
     supportsForemanFiles,
+    supportsForemanToolRules,
     supportsForemanVault,
     supportsGrok,
     supportsHeldTrigger,

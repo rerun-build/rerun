@@ -250,6 +250,9 @@ export const ENGINE_CAPABILITY_BRAIN_SKILL_EDITORS = 'brain.skills.editors'
 // connects the apps to the Chief of Staff itself.
 export const ENGINE_CAPABILITY_SERVICE_TARGET = 'hitl.service.target'
 
+// The Chief of Staff's prompt and tools carry the rules the hub's instructions used to say for them.
+export const ENGINE_CAPABILITY_FOREMAN_TOOL_RULES = 'foreman.tool-rules'
+
 // What the mobile app shows about the machine of the workspace: the hub picks the one alert that stops
 // the coworkers soonest. A shipped build parses `kind` strictly: a new kind goes only to the builds
 // that know it (see the mobile-api-change skill).

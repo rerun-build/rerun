@@ -5,6 +5,7 @@ import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { errorMessage, FOREMAN_AGENT_ID, brainSkillReadOnlyError, connectorSkillReadOnlyError } from '@rerun/contracts'
 import { parseFrontmatter } from '../../skills/frontmatter.js'
+import { SKILL_STYLE } from '../../skills/style.js'
 import { deleteSkill, deleteSkillFile, readShelfSkill, readSkill, resolveShelfSkillFile, skillExists, skillSlugFor, writeSkill, writeSkillFile, agentSkillShelf, type SkillShelf } from '../../skills/loader.js'
 import {
     brainSkillEditableBy,
@@ -219,7 +220,7 @@ export function skillTools(ctx: RunContext): ToolSet {
         }),
         skill_create: tool({
             description:
-                'Create a new reusable skill as a SKILL.md file. Capture a procedure you want to reuse later. Keep the body short and actionable; if it needs a long corpus, checklist or example bank, put that in a references/ file with skill_write_file and point at it from the body.',
+                `Create a new reusable skill as a SKILL.md file, only when the user asks for a skill outright or tells you to go ahead: never on your own initiative, which is what skill_propose is for. Write it in this style: ${SKILL_STYLE} Move a long checklist, example bank or corpus into a references/ file with skill_write_file, point at it from the procedure, and read it back with skill_read_file only at the step that needs it.`,
             inputSchema: z.object({
                 name: z.string(),
                 description: z.string().describe('One line describing when to use this skill'),

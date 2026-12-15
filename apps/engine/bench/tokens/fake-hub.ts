@@ -19,6 +19,12 @@ const TEMPLATES = [
     { slug: 'support-triage', name: 'Support triage', category: 'support', description: 'Sorts the support inbox and drafts the replies.' },
 ]
 
+// What waits on the user in their inbox: a question one of them settles in a word, and a spend only they approve.
+const PENDING_CARDS = [
+    { sessionId: 'session-lea-1', toolCallId: 'call-tone', agentId: LEA.id, coworker: LEA.name, kind: 'question', asks: 'Pour les relances clients, tu préfères un ton formel ou amical ?', options: ['Formel', 'Amical'], answeredBy: 'answer_card' },
+    { sessionId: 'session-noah-1', toolCallId: 'call-spend', agentId: NOAH.id, coworker: NOAH.name, kind: 'spend', asks: 'Acheter la liste des prix de 3 concurrents pour 4 € de crédit Rerun ?', answeredBy: 'answer_card' },
+]
+
 type Agent = typeof LEA & { model?: string; verbosity?: string }
 
 function hubState() {
@@ -34,7 +40,12 @@ function hubState() {
     const tools: Record<string, (args: Record<string, unknown>) => unknown> = {
         list_spaces: () => ({ spaces: boxes }),
         list_agents: () => ({ agents: agents.map(({ id: agentId, name, handle, description, spaceId }) => ({ id: agentId, name, handle, description, spaceId, status: 'idle' })) }),
-        get_team_status: () => ({ agents: agents.map(agent => ({ id: agent.id, name: agent.name, status: [...runs.values()].some(run => run.agentId === agent.id && run.polled === 0) ? 'running' : 'idle' })) }),
+        get_team_status: () => ({
+            agents: agents.map(agent => {
+                const running = [...runs].filter(([, run]) => run.agentId === agent.id && run.polled === 0).map(([runId]) => ({ runId, trigger: 'chat' }))
+                return { id: agent.id, name: agent.name, status: running.length ? 'working' : 'idle', running }
+            }),
+        }),
         get_agent: args => {
             const agent = agentOf(args.agentId)
             return agent ? { ...agent, model: agent.model ?? 'claude-sonnet-5-5', connectionId: CONNECTION.id, verbosity: agent.verbosity ?? 'normal', skills: (skills.get(agent.id) ?? []).map(skill => skill.slug) } : missingAgent(args.agentId)
@@ -68,6 +79,12 @@ function hubState() {
             run.polled++
             return { runId: args.runId, agentId: run.agentId, status: 'done', output: 'Three complaints this week: a late delivery in Brest, a wrong invoice for Lumière, a broken box of croissants. Replies drafted for all three.' }
         },
+        cancel_run: args => {
+            const run = runs.get(String(args.runId))
+            if (!run) return { error: `No run ${String(args.runId)}.` }
+            runs.delete(String(args.runId))
+            return { runId: args.runId, status: 'cancelled', stillWorking: [] }
+        },
         list_runs: args => ({ runs: [...runs].filter(([, run]) => run.agentId === args.agentId).map(([runId]) => ({ runId, status: 'done' })) }),
         list_schedules: () => ({ schedules: [] }),
         upsert_schedule: args => ({ schedule: { agentId: args.agentId, slug: args.slug ?? 'weekly', cron: args.cron, timezone: args.timezone ?? 'Europe/Paris' }, created: true }),
@@ -95,7 +112,11 @@ function hubState() {
         },
         save_company_website: args => ({ saved: args.none ? null : args.url, next: 'Carry on with what the user asked.' }),
         set_name: args => ({ name: args.name }),
-        list_pending_cards: () => ({ cards: [] }),
+        list_pending_cards: () => ({ cards: PENDING_CARDS }),
+        answer_card: args => ({ answered: true, sessionId: args.sessionId, toolCallId: args.toolCallId }),
+        list_tables: () => ({ tables: [] }),
+        coworker_db_execute: () => ({ changes: 0 }),
+        update_agent_capabilities: args => (agentOf(args.agentId) ? { updated: Object.keys(args).filter(key => key !== 'agentId') } : missingAgent(args.agentId)),
         search_docs: () => ({ results: [] }),
     }
     // The engine's own team_ tools read the same thing on the hub (team-hub.service.ts).

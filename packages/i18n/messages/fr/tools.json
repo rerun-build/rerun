@@ -104,6 +104,7 @@
         "create_agent": "Créer un coworker",
         "update_agent": "Modifier un coworker",
         "update_agent_look": "Changer l'apparence d'un coworker",
+        "update_agent_capabilities": "Changer les capacités d'un coworker",
         "delete_agent": "Supprimer un coworker",
         "list_ai_connections": "Lister les fournisseurs d'IA",
         "set_default_model": "Définir le modèle par défaut",

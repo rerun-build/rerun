@@ -104,6 +104,7 @@
         "create_agent": "コワーカーを作成",
         "update_agent": "コワーカーを更新",
         "update_agent_look": "コワーカーの見た目を変更",
+        "update_agent_capabilities": "コワーカーの機能を変更",
         "delete_agent": "コワーカーを削除",
         "list_ai_connections": "AIプロバイダー一覧",
         "set_default_model": "デフォルトモデルを設定",

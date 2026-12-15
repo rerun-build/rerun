@@ -135,6 +135,7 @@ const SKILL_WRITING_DESCRIPTION = 'Create, change, import, share and delete skil
 const FOREMAN_ENGINE_GROUPS: Readonly<Record<string, { description: string; names: string[] }>> = {
     tableViews: { description: 'Save or delete a view of one of your tables: how it is drawn and which rows it shows, the tab the user opens and what card_table shows. For a table the user will browse.', names: ['table_view_save', 'table_view_delete'] },
     computerLink: { description: 'Offer the user to link a computer of their own to the workspace, for work that needs it.', names: ['request_computer_link'] },
+    conversations: { description: 'Search and read word for word the earlier messages of this conversation, once a summary replaced them.', names: ['conversation_search', 'conversation_read'] },
 }
 
 // `heldBackMcp` lists the MCP tools the model is not sent, when the agent's set is too heavy to be,
@@ -158,8 +159,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const accountTools = ctx.agent.config.kind === 'foreman' ? foremanTools(ctx) : {}
     for (const group of foremanToolGroups(ctx, accountTools)) onDemand.set(group.name, { description: productText(group.description), names: group.tools })
     // Few of the Chief of Staff's runs need these (980 runs of 30 boxes, 12/12/2026: a table view in 1 %
-    // of them, a computer link in none), and they weigh 5K characters on every call. Called by a coworker it
-    // holds them as a coworker does.
+    // of them, a computer link in none; the earlier messages only once a summary replaced them), and they
+    // weigh 6K characters on every call. Called by a coworker it holds them as a coworker does.
     if (ctx.agent.config.kind === 'foreman' && !ctx.called) for (const [name, group] of Object.entries(FOREMAN_ENGINE_GROUPS)) onDemand.set(name, group)
     // Called by a coworker it reaches no other coworker's files: only its own, like a coworker.
     Object.assign(tools, accountTools, ctx.agent.config.kind === 'foreman' && !ctx.called ? agentFilesTools() : {})

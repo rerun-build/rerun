@@ -227,8 +227,9 @@ describe("the foreman's brain tools", () => {
         await propose(tools, { slug: 'refunds', title: 'Refunds', type: 'decision', content: '45 days.', baseHash: page.hash })
         const section = await buildForemanBrainSection()
         expect(section.startsWith(FOREMAN_BRAIN_NOTE)).toBe(true)
-        expect(section).toContain(`Changes proposed by the coworkers, waiting for review: ${await countOpenProposals()} (brain_proposals).`)
+        expect(section).toContain(`Changes proposed by the coworkers, waiting for review: ${await countOpenProposals()} (brain_proposals). Mention them when they bear on what the user is doing.`)
         expect(await buildBrainSection()).not.toContain('waiting for review')
+        expect(FOREMAN_BRAIN_NOTE).not.toContain('Mention them')
     })
 
     it('deletes a page', async () => {
@@ -285,9 +286,11 @@ describe('unconfirmed sections, as the agents see them', () => {
         expect(await buildBrainSection()).toContain('- [[icp]] Ideal customer (market, unconfirmed: Audience)')
     })
 
-    it('say what an unconfirmed section is worth to a coworker, the Chief of Staff having its own note', async () => {
+    // One rule, one place: the Chief of Staff reads the same line as a coworker, only when a section is unconfirmed.
+    it('say what an unconfirmed section is worth, to a coworker and to the Chief of Staff alike', async () => {
         expect(await buildBrainSection()).toContain('A section marked unconfirmed was imported from the public web')
-        expect(await buildForemanBrainSection()).not.toContain('open your answer with one line naming that assumption')
+        expect(await buildForemanBrainSection()).toContain('open your answer with one line naming that assumption')
+        expect(FOREMAN_BRAIN_NOTE).not.toContain('unconfirmed')
     })
 })
 

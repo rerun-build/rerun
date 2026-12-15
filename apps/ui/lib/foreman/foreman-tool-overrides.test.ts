@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ACCOUNT_TOOL_DEFS } from '@/lib/mcp/account-tools'
 
 import { foremanEngineBrief } from './engine-brief'
-import { FOREMAN_OVERRIDDEN_TOOL_NAMES, LOOK_TOOL_NAME } from './foreman-tool-overrides'
+import { CAPABILITIES_TOOL_NAME, FOREMAN_OVERRIDDEN_TOOL_NAMES, LOOK_TOOL_NAME } from './foreman-tool-overrides'
 import { FOREMAN_INBOX_TOOL_DEFS, FOREMAN_ONBOARDING_TOOL_DEFS } from './tool-defs'
 import type { ForemanState } from './phase'
 
@@ -22,40 +22,56 @@ function withoutDescriptions(value: unknown): unknown {
 
 // The account MCP server and the organizations API keep their descriptions: only the Chief of Staff,
 // who reads its charter beside them, gets them short (RER-1061).
+const FIELDS_APART: Record<string, string[]> = { create_agent: ['tools', 'selfImprovement'], update_agent: ['look', 'tools', 'selfImprovement'] }
+// Longer than the server's: each carries a rule its charter used to say (RER-678 for cancel_run).
+const RULE_CARRIERS = ['cancel_run', 'get_team_status', 'list_ai_connections', 'upsert_trigger']
+const updateAgentField = (field: string) => (original('update_agent').inputSchema as { properties: Record<string, unknown> }).properties[field]
+
 describe('the account tools the Chief of Staff is handed', () => {
-    it('keep every field, type and enum of the account tools, the look of update_agent apart', () => {
+    it('keep every field, type and enum of the account tools, but the look and the capabilities of a coworker', () => {
         for (const name of FOREMAN_OVERRIDDEN_TOOL_NAMES) {
             const expected = withoutDescriptions(original(name).inputSchema) as { properties: Record<string, unknown> }
-            if (name === 'update_agent') delete expected.properties.look
+            for (const field of FIELDS_APART[name] ?? []) delete expected.properties[field]
             expect(withoutDescriptions(sent(name).inputSchema), name).toEqual(expected)
         }
     })
 
-    it('are shorter than the account tools', () => {
-        for (const name of FOREMAN_OVERRIDDEN_TOOL_NAMES) expect(JSON.stringify(sent(name)).length, name).toBeLessThan(JSON.stringify(original(name)).length)
+    it('are shorter than the account tools, but the ones that carry a rule of the charter', () => {
+        for (const name of FOREMAN_OVERRIDDEN_TOOL_NAMES.filter(name => !RULE_CARRIERS.includes(name))) expect(JSON.stringify(sent(name)).length, name).toBeLessThan(JSON.stringify(original(name)).length)
     })
 
     it('leave the account MCP server as it was', () => {
         expect(original('update_agent').description).toContain('Renaming moves the handle too')
-        expect((original('update_agent').inputSchema as { properties: Record<string, unknown> }).properties).toHaveProperty('look')
+        for (const field of ['look', 'tools', 'selfImprovement']) expect((original('update_agent').inputSchema as { properties: Record<string, unknown> }).properties).toHaveProperty(field)
+        expect((original('create_agent').inputSchema as { properties: Record<string, unknown> }).properties).toHaveProperty('tools')
     })
 
     it('reach the look through a tool of its own, on demand, with the same look schema', () => {
         const look = sent(LOOK_TOOL_NAME).inputSchema as { properties: Record<string, unknown>; required: string[] }
-        expect(look.properties.look).toEqual((original('update_agent').inputSchema as { properties: Record<string, unknown> }).properties.look)
+        expect(look.properties.look).toEqual(updateAgentField('look'))
         expect(look.required).toEqual(['agentId', 'look'])
         expect(brief.toolsOnDemand?.find(group => group.name === 'coworker_look')?.tools).toEqual([LOOK_TOOL_NAME])
     })
 
+    it('reach the capabilities through a tool of their own, on demand, with the same schemas', () => {
+        const capabilities = sent(CAPABILITIES_TOOL_NAME).inputSchema as { properties: Record<string, unknown>; required: string[] }
+        expect(capabilities.properties.tools).toEqual(updateAgentField('tools'))
+        expect(capabilities.properties.selfImprovement).toEqual(updateAgentField('selfImprovement'))
+        expect(capabilities.required).toEqual(['agentId'])
+        expect(brief.toolsOnDemand?.find(group => group.name === 'coworker_capabilities')?.tools).toEqual([CAPABILITIES_TOOL_NAME])
+    })
+
     // The rules of account-tools.test.ts hold here too (RER-253): a capability goes off only on the
     // user's explicit word, and an example of one switched off is tied to what the user said.
-    it.each(['create_agent', 'update_agent'])('%s switches a capability off only when the user explicitly asks', name => {
-        const tool = sent(name) as unknown as { description: string; inputSchema: { properties: Record<string, { description?: string }> } }
+    it('switches a capability off only when the user explicitly asks', () => {
+        const tool = sent(CAPABILITIES_TOOL_NAME) as unknown as { description: string; inputSchema: { properties: Record<string, { description?: string }> } }
         const texts = [tool.description, tool.inputSchema.properties.tools?.description ?? '', tool.inputSchema.properties.selfImprovement?.description ?? '']
+        expect(tool.description).toMatch(/explicitly asks/)
         expect(tool.inputSchema.properties.tools?.description).toMatch(/explicitly asks/)
         expect(tool.inputSchema.properties.selfImprovement?.description).toMatch(/explicitly asks/)
         expect(texts.filter(text => /pass selfImprovement explicitly|pins the coworker/i.test(text))).toEqual([])
         expect(texts.filter(text => /": false/.test(text) && !/the user (said|asked)/i.test(text))).toEqual([])
-        expect(tool.description.length).toBeGreaterThanOrEqual(40)
+        expect(sent('create_agent').description).toMatch(/explicitly asks/)
+        expect((sent('create_agent').inputSchema as { properties: Record<string, unknown> }).properties).not.toHaveProperty('tools')
     })
 })

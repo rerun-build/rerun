@@ -6,8 +6,14 @@ import { triggerPublicUrl, urlLine } from '../../triggers/url.js'
 import type { RunContext } from '../../runtime/context.js'
 import { PROVIDER_WITHOUT_MODEL, pinnedModel } from './automation-model.js'
 
+// The Chief of Staff's own triggers wake it without its account tools, like its routines. The group that
+// reaches a coworker's triggers is named only to a run whose brief holds it.
+const foremanTriggerNote = (coworkerTriggers: boolean) =>
+    ` A run it starts has nobody in front of it and none of your account tools: when the work is a coworker's job, give that coworker the trigger instead${coworkerTriggers ? ' (coworker_triggers)' : ''}.`
+
 export function triggerTools(ctx: RunContext): ToolSet {
     const id = ctx.agent.id
+    const foremanNote = ctx.agent.config?.kind === 'foreman' ? foremanTriggerNote(!!ctx.agent.brief?.toolsOnDemand?.some(group => group.name === 'coworker_triggers')) : ''
     return {
         trigger_list: tool({
             description: 'List your webhook triggers. Each one exposes a public URL that starts a run when an external service calls it. Instruction bodies are not included here; read one in full with trigger_get.',
@@ -25,7 +31,7 @@ export function triggerTools(ctx: RunContext): ToolSet {
         }),
         trigger_create: tool({
             description:
-                'Create a webhook trigger: a public URL that starts a run when an external service calls it. The body is the instruction you will execute, and the caller payload is attached to it. Give the returned URL to the user so they can paste it into the other service.',
+                `Create a webhook trigger: a public URL that starts a run when an external service calls it. The body is the instruction you will execute, and the caller payload is attached to it. Give the returned URL to the user so they can paste it into the other service.${foremanNote}`,
             inputSchema: z.object({
                 name: z.string(),
                 description: z.string().describe('One line describing what this trigger reacts to'),

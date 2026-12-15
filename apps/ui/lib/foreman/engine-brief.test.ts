@@ -36,18 +36,21 @@ describe('foremanEngineBrief', () => {
     describe('the tools on demand', () => {
         const withVault = foremanEngineBrief(state, { vault: true })
         const onDemand = (withVault.toolsOnDemand ?? []).flatMap(group => group.tools)
+        const everything = foremanEngineBrief(state, { vault: true, brainSkills: true })
 
         it('names whole groups of hub tools the brief carries, never a board gesture', () => {
-            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look', 'models', 'coworker_skills', 'members', 'vault'])
+            expect(withVault.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'inbox', 'members', 'vault'])
+            expect(everything.toolsOnDemand?.map(group => group.name)).toContain('brain_skills')
             const kinds = new Map(withVault.tools.map(tool => [tool.name, tool.kind]))
             for (const name of onDemand) expect(kinds.get(name), name).toBe('hub')
             expect(new Set(onDemand).size).toBe(onDemand.length)
-            for (const group of FOREMAN_ON_DEMAND_GROUPS) expect(withVault.toolsOnDemand?.find(sent => sent.name === group.name)?.tools, group.name).toEqual(group.tools)
+            for (const group of FOREMAN_ON_DEMAND_GROUPS) expect(everything.toolsOnDemand?.find(sent => sent.name === group.name)?.tools, group.name).toEqual(group.tools)
         })
 
         it('keeps in the list what most conversations use', () => {
             const sent = withVault.tools.map(tool => tool.name).filter(name => !onDemand.includes(name))
-            expect(sent).toEqual(expect.arrayContaining(['list_agents', 'create_agent', 'update_agent', 'send_message', 'list_runs', 'coworker_db_query', 'create_boxes', 'search_docs', 'install_template', 'answer_card', 'open_vault', 'focus_agent']))
+            expect(sent).toEqual(expect.arrayContaining(['list_agents', 'create_agent', 'update_agent', 'send_message', 'list_runs', 'cancel_run', 'create_boxes', 'search_docs', 'install_template', 'open_vault', 'focus_agent']))
+            expect(onDemand).toEqual(expect.arrayContaining(['coworker_db_query', 'answer_card', 'list_pending_cards', 'update_agent_capabilities']))
         })
 
         // With the engine's own families on demand, the list a Chief of Staff is sent stays under the
@@ -57,7 +60,7 @@ describe('foremanEngineBrief', () => {
         })
 
         it('has no vault group for a box without the Vault, and none in a check-in', () => {
-            expect(brief.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'shares', 'coworker_look', 'models', 'coworker_skills', 'members'])
+            expect(brief.toolsOnDemand?.map(group => group.name)).toEqual(['coworker_schedules', 'coworker_triggers', 'coworker_apps', 'coworker_databases', 'shares', 'coworker_look', 'coworker_capabilities', 'models', 'coworker_skills', 'inbox', 'members'])
             expect(foremanCheckinBrief(state, 'pulse', { vault: true }).toolsOnDemand).toBeUndefined()
         })
     })
@@ -82,10 +85,12 @@ describe('foremanEngineBrief', () => {
         for (const name of [...FOREMAN_VAULT_TOOL_NAMES, 'add_vault_entry', 'open_vault']) expect(names).not.toContain(name)
         expect(brief.instructions).not.toContain('list_vault')
 
-        const withVault = foremanEngineBrief(state, { vault: true })
+        const withVault = foremanEngineBrief(state, { vault: true, toolRules: true })
         const kinds = Object.fromEntries(withVault.tools.map(tool => [tool.name, tool.kind]))
         for (const name of FOREMAN_VAULT_TOOL_NAMES) expect(kinds[name]).toBe('hub')
-        expect(withVault.instructions).toContain('list_vault')
+        expect(withVault.instructions).not.toContain('list_vault')
+        expect(withVault.tools.find(tool => tool.name === 'list_vault')?.description).toContain("Can manage on the coworker's Box")
+        expect(withVault.tools.find(tool => tool.name === 'open_vault')?.description).toContain('Change credentials')
         expect(kinds.add_vault_entry).toBe('hub')
         expect(kinds.open_vault).toBe('intent')
         expect(kinds).not.toHaveProperty('request_secret')
@@ -100,7 +105,7 @@ describe('foremanEngineBrief', () => {
     // schema would ride along on every call (RER-1061).
     describe('the surface a turn is read on', () => {
         const BOARD_ONLY = ['focus_agent', 'open_settings', 'open_brain_page', 'open_vault', 'open_template_card', 'recenter_board']
-        const sent = (surface: 'board' | 'app' | 'api', client = 'web') => foremanEngineBrief({ ...state, client } as ForemanState, { vault: true, surface })
+        const sent = (surface: 'board' | 'app' | 'api', client = 'web') => foremanEngineBrief({ ...state, client } as ForemanState, { vault: true, toolRules: true, surface })
 
         it('is told from the source of the turn and the client', () => {
             expect(foremanTurnSurface({ client: 'web' }, 'dashboard')).toBe('board')
@@ -118,9 +123,12 @@ describe('foremanEngineBrief', () => {
             }
         })
 
-        it('names no board gesture in the instructions of a turn read elsewhere', () => {
+        // The rules of a gesture ride with it, so only a surface that draws the board reads them. On the board,
+        // the notes of the plan and of the checklist still name open_settings.
+        it('names no board gesture in the instructions, whatever the surface', () => {
             for (const brief of [sent('app', 'ios'), sent('api')]) for (const name of BOARD_ONLY.filter(name => name !== 'open_vault')) expect(brief.instructions, name).not.toContain(name)
-            expect(sent('board').instructions).toContain('recenter_board')
+            for (const name of BOARD_ONLY.filter(name => name !== 'open_vault' && name !== 'open_settings')) expect(sent('board').instructions, name).not.toContain(name)
+            expect(sent('board').tools.find(tool => tool.name === 'focus_agent')?.description).toContain('never tell the user a tab does not exist without calling it')
             expect(sent('api').instructions).toContain('open_vault does not exist here')
         })
     })
@@ -220,15 +228,35 @@ describe('foremanEngineBrief', () => {
         expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('cancel_run')).toBe(true)
         expect((foremanEngineBrief(state, { vault: true }).toolsOnDemand ?? []).flatMap(group => group.tools)).not.toContain('cancel_run')
         expect(foremanCheckinBrief(state, 'pulse', { vault: true, brainSkills: true }).tools.map(tool => tool.name)).not.toContain('cancel_run')
-        expect(brief.instructions).toContain('then cancel_run on each of its runs in running')
-        expect(brief.instructions).toContain('Its stillWorking lists the coworkers still at work')
+        const cancelRun = brief.tools.find(tool => tool.name === 'cancel_run')?.description
+        expect(cancelRun).toContain('then cancel_run on each of its runs in running')
+        expect(cancelRun).toContain('Its stillWorking lists the coworkers still at work')
+        expect(cancelRun).toContain('Never delete a coworker, switch it off or send it a message to make it stop')
     })
 
     // The brain is written by the engine's own builtins; the browser only shows the page.
     it('opens the brain in the browser', () => {
         const kinds = Object.fromEntries(brief.tools.map(tool => [tool.name, tool.kind]))
         expect(kinds.open_brain_page).toBe('intent')
-        expect(brief.instructions).toContain('open_brain_page')
+        expect(brief.tools.find(tool => tool.name === 'open_brain_page')?.description).toContain('on the changes the coworkers proposed, with proposals set to true')
+    })
+
+    // RER-1061: the library stays in the list, so its rule rides with the tool that installs.
+    it('installs a template only once the user said yes to it', () => {
+        expect(brief.tools.find(tool => tool.name === 'install_template')?.description).toContain('only once the user said yes to that template')
+    })
+
+    // A check-in only reads: it holds neither answer_card nor ask_user, nor anything that changes the Vault.
+    it('tells a chat what to do with the cards and the Vault it reads, never a check-in', () => {
+        const description = (sent: { tools: { name: string; description: string }[] }, name: string) => sent.tools.find(tool => tool.name === name)?.description ?? ''
+        const chat = foremanEngineBrief(state, { vault: true })
+        const checkin = foremanCheckinBrief(state, 'pulse', { vault: true })
+        expect(description(chat, 'list_pending_cards')).toContain('ask them with ask_user about the rest')
+        expect(description(checkin, 'list_pending_cards')).toContain('answeredBy')
+        expect(description(checkin, 'list_pending_cards')).not.toContain('ask_user')
+        expect(description(chat, 'list_vault')).toContain('when a Vault tool refuses')
+        expect(description(checkin, 'list_vault')).not.toContain('when a Vault tool refuses')
+        expect(description(checkin, 'list_vault')).not.toContain('request_secret')
     })
 
     // They write the onboarding answers of the person going through it, not the workspace.
@@ -272,12 +300,13 @@ describe('foremanEngineBrief', () => {
     })
 
     // The look of a coworker leaves update_agent for a tool of its own, run by the hub as update_agent.
-    it('runs update_agent_look as update_agent, with the rights of an edit', () => {
-        expect(accountToolNameOf('update_agent_look')).toBe('update_agent')
-        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has('update_agent_look')).toBe(true)
+    // So do its capabilities (RER-253: switched only on the user's explicit word).
+    it.each(['update_agent_look', 'update_agent_capabilities'])('runs %s as update_agent, with the rights of an edit', name => {
+        expect(accountToolNameOf(name)).toBe('update_agent')
+        expect(FOREMAN_ENGINE_HUB_TOOL_NAMES.has(name)).toBe(true)
         const viewOnly = { ...FULL_ACCESS, coworkerConfig: 'view' as const }
-        expect(toolAllowed(viewOnly, 'update_agent_look')).toBe(false)
-        expect(toolAllowed(FULL_ACCESS, 'update_agent_look')).toBe(true)
+        expect(toolAllowed(viewOnly, name)).toBe(false)
+        expect(toolAllowed(FULL_ACCESS, name)).toBe(true)
     })
 
     it('sends the shared database to the engine tools, never to the hub tool it no longer carries', () => {
@@ -312,7 +341,7 @@ describe('foremanEngineBrief', () => {
     it('sends a paid app to its coworker through the card only when the engine keeps agentId', () => {
         const paidApp = (brief: ReturnType<typeof foremanEngineBrief>) => ({
             instructions: brief.instructions,
-            apps: brief.toolsOnDemand?.find(group => group.name === 'coworker_apps')?.description ?? '',
+            apps: brief.tools.find(tool => tool.name === 'attach_connector')?.description ?? '',
             vault: brief.tools.find(tool => tool.name === 'add_vault_entry')?.description ?? '',
         })
         const older = paidApp(foremanEngineBrief(state, { vault: true }))
@@ -321,21 +350,38 @@ describe('foremanEngineBrief', () => {
         expect(older.apps).not.toContain('suggest_service')
         expect(older.vault).toContain('open_vault without an entry, and they add it from there')
 
-        const current = paidApp(foremanEngineBrief(state, { vault: true, serviceTarget: true }))
-        expect(current.instructions).toContain("call suggest_service with that coworker's agentId")
+        const current = paidApp(foremanEngineBrief(state, { vault: true, serviceTarget: true, toolRules: true }))
         expect(current.instructions).not.toContain('never to you')
+        expect(current.instructions).not.toContain('agentId')
         expect(current.apps).toContain("offer it with suggest_service and the coworker's agentId")
         expect(current.vault).toContain('offer it with suggest_service, with the agentId of the coworker that needs it')
         expect(current.vault).not.toContain('open_vault without an entry')
     })
 
-    it('tells it to ask with ask_user and to get an approval before deleting', () => {
-        expect(brief.instructions).toContain('ask_user')
+    // A box older than ENGINE_CAPABILITY_FOREMAN_TOOL_RULES keeps the texts it shipped with, which left
+    // these rules to the instructions: they are said there until it is updated.
+    it('says the rules its tools carry now only to a box whose tools do not', () => {
+        const rules = [
+            'A question to the user is always ask_user, never a sentence ending in a question mark',
+            'One a coworker should run is created on that coworker with your account tools',
+            'ask with request_approval before a coworker_db_execute, a shared_db_execute or a db_execute that changes or removes data the user did not ask you to change',
+            'a run one starts has nobody in front of it and none of your account tools, like your own routines',
+            "call suggest_service with that coworker's agentId",
+            'and once they said yes install_template lands it in a Box',
+            'call open_vault on its entry and tell the user to click Change credentials there',
+        ]
+        const older = foremanEngineBrief(state, { vault: true, serviceTarget: true }).instructions
+        for (const rule of rules) expect(older, rule).toContain(rule)
+        const current = foremanEngineBrief(state, { vault: true, serviceTarget: true, toolRules: true }).instructions
+        for (const rule of rules) expect(current, rule).not.toContain(rule)
+    })
+
+    // How to ask is the engine's asking_the_user, the coworkers' files its environment, and the docs ride with search_docs.
+    it('tells it to get an approval before deleting, and leaves the rest to the tools', () => {
         expect(brief.instructions).toContain('request_approval')
         expect(brief.instructions).not.toContain('ask_choice')
         expect(brief.instructions).not.toContain('read_attachment')
         expect(brief.instructions).toContain('Workspace: Acme')
-        expect(brief.instructions).toContain('agent_files_')
-        expect(brief.instructions).toContain('search_docs')
+        expect(brief.tools.find(tool => tool.name === 'search_docs')?.description).toContain('nor invent a feature, a limit or a price')
     })
 })

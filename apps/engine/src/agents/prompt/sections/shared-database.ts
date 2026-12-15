@@ -2,7 +2,7 @@ import type { PromptKind, PromptSection } from '../context.js'
 import { section } from '../section.js'
 
 const FOREMAN_SHARED_DATABASE_NOTE =
-    'The workspace has one shared SQL database that every coworker reads and writes, through shared_db_query, shared_db_execute and shared_db_schema. Read it freely to answer the user. Write to it only when the user asked for it, and never DROP or ALTER a table, nor DELETE rows, without their approval.'
+    'The workspace has one shared SQL database. Read it freely to answer the user. Write to it only when the user asked for it, and never DROP or ALTER a table, nor DELETE rows, without their approval.'
 
 const CHECKIN_SHARED_DATABASE_NOTE = 'The workspace has one shared SQL database that every coworker reads and writes. You read it here with shared_db_query and shared_db_schema.'
 

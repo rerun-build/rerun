@@ -16,6 +16,7 @@ const { agentWith, buildSystemPrompt, promptAgent: agent } = await import('./__f
 const { dbTools } = await import('../tools/builtin/db.js')
 const { sharedDbTools } = await import('../tools/builtin/shared-db.js')
 const { memoryTools } = await import('../tools/builtin/memory.js')
+const { skillTools } = await import('../tools/builtin/skills.js')
 
 function agentWithVerbosity(verbosity: string, selfImprovementEnabled: boolean) {
     return { ...agent, config: agentConfigSchema.parse({ name: 'Prompt test', provider: 'rerun', verbosity, selfImprovement: { enabled: selfImprovementEnabled }, tools: { memory: false, db: false, schedule: false } }) }
@@ -202,8 +203,14 @@ describe('skills section', () => {
         const prompt = await buildSystemPrompt(agentWith({ skills: true }), { source: 'chat' })
         expect(prompt).toContain('<skills>')
         expect(prompt).toContain('You have no skill yet')
-        expect(prompt).toContain('Never write a skill on your own initiative')
-        expect(prompt).toContain(SKILL_STYLE)
+        expect(prompt).not.toContain(SKILL_STYLE)
+    })
+
+    // The skill writing tools are on demand: the rule of when and how to write one rides with skill_create.
+    it('leaves writing a skill to skill_create, never on its own initiative', () => {
+        const description = skillTools({ agent: { id: 'skills-prompt' } } as never).skill_create!.description
+        expect(description).toContain('never on your own initiative')
+        expect(description).toContain(SKILL_STYLE)
     })
 
     it('sends the capture through the inline proposal, never through a question', async () => {

@@ -251,7 +251,9 @@ export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?
     const input = foreman
         ? z.object({
               services,
-              agentId: nullTolerantOptional(z.string().min(1)).describe('The id get_team_status or list_agents gives for the coworker these apps are for, when they are for one of them rather than for you: the card connects them to that coworker. Leave out the computer field then: it offers your computer, not theirs.'),
+              agentId: nullTolerantOptional(z.string().min(1)).describe(
+                  "The id get_team_status or list_agents gives for the coworker that will use these apps rather than you (WhatsApp Pro, LinkedIn Pro for its outreach): the card connects them to it, a paid app's account picked there, never through attach_connector or open_connector_setup. Leave out the computer field then, and say nothing of your computer: it offers yours, not theirs.",
+              ),
           })
         : z.object({ services })
     return {
@@ -282,7 +284,9 @@ const SECRET_KEY = z.string().regex(/^[A-Z][A-Z0-9_]*$/)
 // there with the rights of the person who typed them, and a coworker never gets to choose that.
 const secretVaultSchema = z
     .object({
-        entryId: nullTolerantOptional(z.string().min(1)).describe('To replace the keys of an entry of the Vault (list_vault), for every coworker holding it. Leave out for a new entry.'),
+        entryId: nullTolerantOptional(z.string().min(1)).describe(
+            "To replace the keys of a secret or a custom MCP server of the Vault (list_vault), for every coworker holding it. Never an app account's: that is open_vault on its entry, Change credentials. Leave out for a new entry.",
+        ),
         name: nullTolerantOptional(z.string().min(1).max(60)).describe('New entry: its name, e.g. "OpenAI key".'),
         agentIds: nullTolerantOptional(jsonTolerantArray(z.array(z.string()).max(50))).describe('New entry: the coworkers to lend it to.'),
         sharedWithAll: nullTolerantOptional(z.boolean()).describe('New entry: true for every coworker (admins only).'),

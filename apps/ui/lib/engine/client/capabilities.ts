@@ -23,6 +23,7 @@ import {
     ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR,
     ENGINE_CAPABILITY_FOREMAN_COWORKER,
     ENGINE_CAPABILITY_FOREMAN_FILES,
+    ENGINE_CAPABILITY_FOREMAN_TOOL_RULES,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
     ENGINE_CAPABILITY_GROK,
     ENGINE_CAPABILITY_HELD_TRIGGER,
@@ -114,6 +115,8 @@ const CAPABILITY_CHECKS = {
     supportsForemanVault: ENGINE_CAPABILITY_FOREMAN_VAULT,
     // The Chief of Staff's suggest_service keeps the coworker its card connects the apps to.
     supportsServiceTarget: ENGINE_CAPABILITY_SERVICE_TARGET,
+    // The Chief of Staff's prompt and tools carry their own rules: an older box gets them in the instructions.
+    supportsForemanToolRules: ENGINE_CAPABILITY_FOREMAN_TOOL_RULES,
     // The Chief of Staff wakes on its own, and its settings and log answer under /checkins.
     supportsForemanCheckins: ENGINE_CAPABILITY_FOREMAN_CHECKINS,
     // Its Recent list of check-ins can be cleared: an older box answers 404.
@@ -174,6 +177,7 @@ export const {
     supportsVaultInstance,
     supportsForemanVault,
     supportsServiceTarget,
+    supportsForemanToolRules,
     supportsForemanCheckins,
     supportsForemanCheckinsClear,
     supportsRemoteComputers,

@@ -54,7 +54,7 @@ vi.mock('../memory/store.js', () => ({
 }))
 
 const { beforeEach, describe, expect, it } = await import('vitest')
-const { agentConfigSchema } = await import('@rerun/contracts')
+const { agentConfigSchema, serializeAnswers } = await import('@rerun/contracts')
 const { buildSystemPrompt: buildSystemPromptBlocks, coworkerIntroBlock, systemPromptText, recallMemories, recallSection } = await import('./systemPrompt.js')
 const { turnContext } = await import('../runtime/run/turn-message.js')
 const recallContext = async (agent: Parameters<typeof recallMemories>[0], userText: string, history?: ModelMessage[]) => recallSection(await recallMemories(agent, userText), history)
@@ -395,6 +395,27 @@ describe('buildSystemPrompt for the foreman', () => {
         expect(section).toContain('Having shown it a few messages earlier does not count')
         expect(section).toContain('a tag like <ask_user> shows to the user as raw text')
         expect(prompt).not.toContain('```draft')
+    })
+
+    // Each card carries its own rules, and the rules of a skip ride on the message that answers with one.
+    it('keeps to what holds for every card, and reads the rules of a skip on the turn that skips', async () => {
+        const prompt = await buildSystemPrompt(foreman())
+        const section = prompt.slice(prompt.indexOf('<asking_the_user>'), prompt.indexOf('</asking_the_user>'))
+        expect(section).toContain('never a sentence of your message ending in a question mark')
+        expect(section).not.toContain('a skip is never a yes')
+        expect(prompt).not.toContain('<chat_cards>')
+        const skipped = serializeAnswers([{ question: 'Format?', answers: [] }])
+        const after = JSON.stringify(turnContext({ recall: '', stateUpdate: '', shared: false, author: undefined, memberInstructions: '', trigger: { source: 'chat' }, timezone: null, userText: skipped, coworker: false }).after)
+        expect(after).toContain('<skipped_answers>')
+    })
+
+    it('names call_agent only when the run holds it, and leaves reading the memory first to memory_recall', async () => {
+        const notesOf = (prompt: string) => prompt.slice(prompt.indexOf('<operating_notes>'), prompt.indexOf('</operating_notes>'))
+        const without = notesOf(await buildSystemPrompt(foreman()))
+        expect(without).not.toContain('call_agent')
+        expect(without).not.toContain('call memory_recall first')
+        const withCalls = notesOf(systemPromptText(await buildSystemPromptBlocks(foreman() as never, { source: 'chat' }, 'rerun', 'message-first', Promise.resolve({ callAgent: true }))))
+        expect(withCalls).toContain('use call_agent with wait set to true')
     })
 
     it('ends a message on the replies a person sends in one click, like a coworker', async () => {

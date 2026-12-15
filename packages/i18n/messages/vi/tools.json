@@ -104,6 +104,7 @@
         "create_agent": "Tạo coworker",
         "update_agent": "Cập nhật coworker",
         "update_agent_look": "Đổi giao diện coworker",
+        "update_agent_capabilities": "Đổi khả năng coworker",
         "delete_agent": "Xóa coworker",
         "list_ai_connections": "Liệt kê nhà cung cấp AI",
         "set_default_model": "Đặt model mặc định",

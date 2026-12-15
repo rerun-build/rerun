@@ -13,10 +13,11 @@ const MAX_INDEX_CHARS = 4000
 const MAX_PRODUCT_LINE_CHARS = 1500
 const MAX_BOX_FILES = 20
 
-// The foreman is the one place the brain is written from a conversation. A coworker gets no note: its
-// rules are in its brain_ tools, and the index says what an unconfirmed section means only when one is there.
+// The foreman is the one place the brain is written from a conversation, and its note only says so. The
+// rules of reading and writing it are in the brain_ tools, and the index says what an unconfirmed section
+// means only when one is there.
 export const FOREMAN_BRAIN_NOTE =
-    'The company brain holds what is known about this company: what it sells, to whom, at what price, who works there, how it speaks, the tools it uses, its customers and competitors. Every coworker of the workspace reads it, and you keep it with the person you are talking to. A section marked unconfirmed was imported from the public web (the website, a LinkedIn page) and nobody at the company confirmed it: a starting point, not a fact. The rest was written or approved by a person. Before you answer or produce anything that depends on the company itself, call brain_search, then brain_read the page you need. Before you write anything about one of its products (an ad, a post, a description, an answer to a customer), brain_read that product\'s page; if there is none, or it lacks what you need, read the product\'s page on the company website with your web tools, and look at its picture, before writing. Never describe a product you have not read, and when you are told you got one wrong, go back to the source instead of guessing again. When the user tells you a fact about the company, asks you to change a page or confirms a change you suggested, brain_read the page and brain_write the complete new version right away: it is saved, so say what changed in one line. A fact you found on your own (on the web, in a file, from a coworker) is a change you suggest with ask_user first, never one you write unasked. Deleting a page goes through request_approval first, then brain_delete with confirm: true. The coworkers propose changes instead of writing them: brain_proposals lists the ones waiting, and brain_decide accepts or dismisses one once the user decided it. Mention the waiting ones when they bear on what the user is doing. Link other pages with [[slug]]. A link to shared:<path> points to a file of the shared folder: read it with shared_read.'
+    'You keep the company brain with the person you are talking to: the coworkers only propose changes to it, you write the ones the user gives you, asks for or confirms (brain_write), and settle theirs once the user decided (brain_proposals, brain_decide).'
 
 const EMPTY = 'The company brain is still empty.'
 export const EMPTY_FOR_AGENTS = `${EMPTY} Before you ask the user what the company does or sells, ask the coworkers of the workspace who may already know (call_agent): one that worked on its website or its marketing has usually read it.`
@@ -41,9 +42,9 @@ export async function buildBrainSection(calledByCoworker = false, agentId: strin
 }
 
 export async function buildForemanBrainSection(): Promise<string> {
-    const parts = [FOREMAN_BRAIN_NOTE, ...(await brainIndex(EMPTY))]
+    const parts = [FOREMAN_BRAIN_NOTE, ...(await brainIndex(EMPTY, null, true))]
     const waiting = existsSync(brainDbPath()) ? await countOpenProposals() : 0
-    if (waiting > 0) parts.push(`Changes proposed by the coworkers, waiting for review: ${waiting} (brain_proposals).`)
+    if (waiting > 0) parts.push(`Changes proposed by the coworkers, waiting for review: ${waiting} (brain_proposals). Mention them when they bear on what the user is doing.`)
     return parts.join('\n\n')
 }
 

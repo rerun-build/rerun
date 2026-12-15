@@ -69,6 +69,10 @@ drives it: the agent `ensureForeman()` builds, a brief the hub writes sent with 
 | `cos-notion` | web-vault | the case of RER-1061: a Notion base read, then a page created |
 | `cos-shared-db` | web-vault | `shared_db_execute` and a table shown, never the hub's `space_db_` twins |
 | `cos-secret` | web-vault | `request_secret` |
+| `cos-stop` | web-vault | RER-678: Léa stopped with `get_team_status` then `cancel_run`, never deleted nor switched off |
+| `cos-inbox` | web-vault | the inbox on demand: `list_pending_cards`, Léa's question answered, the spend never approved unasked |
+| `cos-coworker-db` | web-vault | a table in Léa's database with `coworker_db_execute`, on demand, never its own `db_execute` |
+| `cos-capability` | web-vault | RER-253: `update_agent_capabilities` with the browser alone switched off |
 | `cos-profile` | web-fresh | `set_name` or `save_company_website` on a workspace without them |
 
 ## Running it

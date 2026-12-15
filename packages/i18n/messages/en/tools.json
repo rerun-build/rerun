@@ -113,6 +113,7 @@
         "create_agent": "Create Coworker",
         "update_agent": "Update Coworker",
         "update_agent_look": "Change Coworker Look",
+        "update_agent_capabilities": "Change Coworker Capabilities",
         "delete_agent": "Delete Coworker",
         "list_ai_connections": "List AI Providers",
         "set_default_model": "Set Default Model",

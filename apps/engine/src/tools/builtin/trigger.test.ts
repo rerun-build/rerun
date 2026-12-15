@@ -83,3 +83,16 @@ describe('trigger_update', () => {
         expect(trigger.enabled).toBe(false)
     })
 })
+
+// A run of the Chief of Staff without a brief (a routine, a webhook, a coworker's call) holds no group
+// of account tools: naming one sends tool_search after nothing.
+describe('trigger_create of the Chief of Staff', () => {
+    const foreman = (brief?: unknown) => triggerTools({ ...ctx, agent: { ...ctx.agent, config: { kind: 'foreman' }, brief } }).trigger_create!.description ?? ''
+
+    it('names the coworkers\' triggers only to a run that holds them', () => {
+        expect(foreman({ tools: [], toolsOnDemand: [{ name: 'coworker_triggers', description: '', tools: ['upsert_trigger'] }] })).toContain('give that coworker the trigger instead (coworker_triggers).')
+        expect(foreman()).toContain('give that coworker the trigger instead.')
+        expect(foreman()).not.toContain('coworker_triggers')
+        expect(tools.trigger_create!.description).not.toContain('account tools')
+    })
+})

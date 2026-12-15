@@ -104,6 +104,7 @@
         "create_agent": "Coworker oluştur",
         "update_agent": "Coworker güncelle",
         "update_agent_look": "Coworker görünümünü değiştir",
+        "update_agent_capabilities": "Coworker yeteneklerini değiştir",
         "delete_agent": "Coworker sil",
         "list_ai_connections": "AI sağlayıcılarını listele",
         "set_default_model": "Varsayılan modeli ayarla",

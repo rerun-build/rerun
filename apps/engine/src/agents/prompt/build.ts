@@ -3,7 +3,6 @@ import { joinSections } from './section.js'
 import { askingTheUserSection } from './sections/asking-the-user.js'
 import { bridgedToolsSection } from './sections/bridged-tools.js'
 import { capabilitiesOffSection } from './sections/capabilities-off.js'
-import { chatCardsSection } from './sections/chat-cards.js'
 import { companyBrainSection } from './sections/company-brain.js'
 import { computerSection } from './sections/computer.js'
 import { connectedServicesSection } from './sections/connected-services.js'
@@ -67,7 +66,7 @@ const PROMPT_LAYOUT: Record<PromptKind, PromptLayout> = {
         volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, linkedComputersSection, currentTimeSection],
     },
     foreman: {
-        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, untrustedContentSection, serviceCatalogSection, paidDataSection, computerSection, showingFilesSection, chatCardsSection, askingTheUserSection, quickRepliesSection, teamRequestsSection, turnOrderSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
+        stable: [identitySection, vocabularySection, productSection, environmentSection, yourWorkspaceSection, bridgedToolsSection, toolsOnDemandSection, operatingNotesSection, untrustedContentSection, serviceCatalogSection, paidDataSection, computerSection, showingFilesSection, askingTheUserSection, quickRepliesSection, teamRequestsSection, turnOrderSection, verbositySection, sharedConversationSection, unattendedRunSection, phoneCallSection],
         volatile: [skillsSection, scheduledTasksSection, webhookTriggersSection, companyBrainSection, linkedComputersSection, memoryIndexSection, databaseSection, sharedDatabaseSection, connectedServicesSection, variablesSection, currentTimeSection],
     },
     checkin: {

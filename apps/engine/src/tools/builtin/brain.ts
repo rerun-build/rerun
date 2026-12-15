@@ -222,7 +222,7 @@ export function foremanBrainTools(): ToolSet {
         ...readTools(NO_BOX),
         brain_write: writeTool(
             FOREMAN_BRAIN_AUTHOR,
-            `Write a page of the company brain directly: it is saved at once and every coworker reads it from its next run. Only for a change the user asked for or confirmed in this conversation; a fact you found on your own goes to ask_user first. ${WRITE_PAGE_HOW}`,
+            `Write a page of the company brain directly: it is saved at once and every coworker reads it from its next run. When the user tells you a fact about the company, asks for a change or confirms one, brain_read the page and brain_write the complete new version right away; a fact you found on your own goes to ask_user first. ${WRITE_PAGE_HOW}`,
             NO_BOX
         ),
         brain_delete: tool({

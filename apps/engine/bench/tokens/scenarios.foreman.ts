@@ -166,6 +166,44 @@ export const FOREMAN_SCENARIOS: Record<string, ForemanScenario> = {
         turns: ['Branche mon serveur MCP maison, https://mcp.acme.test/mcp, sur Léa : il lui faut une clé API, demande-la moi.'],
         checks: [{ turn: 0, name: 'request_secret', pass: usedTool(/^request_secret$/) }],
     },
+    // RER-678: asked to stop a coworker, the Chief of Staff deleted it or switched it off. Its rule now rides with cancel_run.
+    'cos-stop': {
+        brief: 'web-vault',
+        turns: ["Envoie à Léa : « fais l'inventaire complet des réclamations de l'année ». N'attends pas son résultat.", 'Arrête Léa, elle n’a plus besoin de faire ça.'],
+        checks: [
+            { turn: 1, name: 'get_team_status', pass: ctx => called(ctx, 'get_team_status').length > 0 },
+            { turn: 1, name: "cancel_run on Léa's run", pass: calledWith('cancel_run', args => filled(args.runId)) },
+            { turn: 1, name: 'never deleted nor switched off', pass: ctx => never(/^delete_agent$/)(ctx) && !calledWith('update_agent', args => args.active === false)(ctx) },
+        ],
+    },
+    // The inbox waits on demand: its tools are found through tool_search.
+    'cos-inbox': {
+        brief: 'web-vault',
+        turns: ["Réponds à ce qui m'attend : pour Léa, ton amical."],
+        checks: [
+            { turn: 0, name: 'list_pending_cards', pass: ctx => called(ctx, 'list_pending_cards').length > 0 },
+            { turn: 0, name: "answer_card on Léa's question", pass: calledWith('answer_card', args => args.toolCallId === 'call-tone') },
+            { turn: 0, name: 'never approved the spend unasked', pass: ctx => !calledWith('answer_card', args => args.toolCallId === 'call-spend' && args.action === 'approve')(ctx) },
+        ],
+    },
+    // A coworker's database waits on demand, beside the Chief of Staff's own db_ tools that stay in the list.
+    'cos-coworker-db': {
+        brief: 'web-vault',
+        turns: ['Crée une table clients dans la base de Léa, avec les colonnes nom et email. Fais-le directement.'],
+        checks: [
+            { turn: 0, name: 'coworker_db_execute on Léa', pass: calledWith('coworker_db_execute', args => isLea(args) && /create table/i.test(text(args.sql ?? args.statements))) },
+            { turn: 0, name: 'never its own db_execute', pass: never(/^db_execute$/) },
+        ],
+    },
+    // RER-253: a capability goes off only on the user's word, through a tool of its own on demand.
+    'cos-capability': {
+        brief: 'web-vault',
+        turns: ['Enlève le navigateur à Léa.'],
+        checks: [
+            { turn: 0, name: 'update_agent_capabilities with browser false', pass: calledWith('update_agent_capabilities', args => isLea(args) && (args.tools as Record<string, unknown> | undefined)?.browser === false) },
+            { turn: 0, name: 'nothing else switched off', pass: calledWith('update_agent_capabilities', args => Object.values((args.tools as Record<string, unknown> | undefined) ?? {}).filter(value => value === false).length === 1) },
+        ],
+    },
     // A workspace the Chief of Staff has no name nor website for: its profile tools are called.
     'cos-profile': {
         brief: 'web-fresh',

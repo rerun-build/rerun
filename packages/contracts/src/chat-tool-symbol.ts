@@ -130,6 +130,8 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     get_agent: 'coworker',
     create_agent: 'plus',
     update_agent: 'pencil',
+    update_agent_look: 'pencil',
+    update_agent_capabilities: 'settings',
     delete_agent: 'trash',
     list_ai_connections: 'list',
     set_default_model: 'pencil',

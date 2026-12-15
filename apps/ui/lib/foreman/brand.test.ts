@@ -39,6 +39,7 @@ function textsUnder(brand: typeof NORDLYS | typeof RERUN_BRAND): Map<string, str
     }
     const state = { ...STATE, brand }
     texts.set('brief', JSON.stringify(foremanEngineBrief(state, { vault: true, greeting: true })))
+    texts.set('brief with tool rules', JSON.stringify(foremanEngineBrief(state, { vault: true, greeting: true, toolRules: true })))
     texts.set('check-in', JSON.stringify(foremanCheckinBrief(state, 'pulse', { vault: true })))
     texts.set('check-in of nobody', JSON.stringify(foremanCheckinBrief({ ...state, language: null }, 'manual')))
     texts.set('account tools', JSON.stringify(brandTools(ACCOUNT_TOOL_DEFS, brand)))
@@ -60,7 +61,11 @@ describe('the Chief of Staff under a brand', () => {
 
     it('sends to the support of the organization, never to the Rerun team', () => {
         for (const [where, text] of texts) expect(text, where).not.toMatch(/contact_team|request_feature/)
-        expect(texts.get('engine web true')).toContain('help@nordlys.example')
+        // The contact rides with search_docs, where the questions it answers are asked.
+        const docs = foremanEngineBrief({ ...STATE, brand: NORDLYS }).tools.find(tool => tool.name === 'search_docs')?.description
+        expect(docs).toContain('help@nordlys.example')
+        expect(docs).toContain('a link only when one came with the passage')
+        expect(docs).not.toMatch(/pricing|link of the passage you used/)
     })
 
     it('sells nothing: no plan, no bill to open', () => {
@@ -68,7 +73,7 @@ describe('the Chief of Staff under a brand', () => {
         expect(texts.get('engine web true')).not.toMatch(/invoices|billing panel/)
         expect(texts.get('engine web false')).not.toMatch(/billing/)
         const settings = foremanEngineBrief({ ...STATE, brand: NORDLYS }).tools.find(tool => tool.name === 'open_settings')
-        expect(JSON.stringify(settings)).not.toMatch(/billing|invoice/)
+        expect(JSON.stringify(settings)).not.toMatch(/billing|invoice|What a plan costs/)
         expect(JSON.stringify(foremanEngineBrief(STATE).tools.find(tool => tool.name === 'open_settings'))).toContain('"billing"')
     })
 

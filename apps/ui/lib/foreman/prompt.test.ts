@@ -60,11 +60,14 @@ describe('foremanEngineInstructions', () => {
         expect(instructions).not.toContain('when they changed it')
     })
 
-    it('sends the key of an app account to its entry in the Vault, never to a masked form that refuses it (RER-989)', () => {
-        const prompt = foremanEngineInstructions(stateWith({}), { vault: true })
-        expect(prompt).toContain('vault.entryId to replace the key of a secret or of a custom MCP server already there')
-        expect(prompt).toContain('The key or password of an app account (kind service) is never replaced through request_secret')
-        expect(prompt).toContain('call open_vault on its entry and tell the user to click Change credentials there')
+    // The rules of the Vault ride with its tools, held on demand: vault.entryId of request_secret on the
+    // engine, open_vault and list_vault in the brief (engine-brief.test.ts). A box older than that still
+    // reads them here.
+    it('leaves the rules of the Vault to its tools (RER-989)', () => {
+        const prompt = foremanEngineInstructions(stateWith({}), { vault: true, toolRules: true })
+        expect(prompt).not.toContain('list_vault')
+        expect(prompt).not.toContain('Change credentials')
+        expect(foremanEngineInstructions(stateWith({}), { vault: true })).toContain('call open_vault on its entry and tell the user to click Change credentials there')
     })
 
     it('says nothing of a plan for a workspace that never had one, or whose plan was a template', () => {

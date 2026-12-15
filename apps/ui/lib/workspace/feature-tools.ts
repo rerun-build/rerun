@@ -23,8 +23,9 @@ const TOOL_NEEDS: Readonly<Record<string, FeatureNeed>> = {
 
     get_agent: reads,
     update_agent: edits,
-    // The Chief of Staff's update_agent with only the look, run by the hub as update_agent.
+    // The Chief of Staff's update_agent with only the look, or only the capabilities, run by the hub as update_agent.
     update_agent_look: edits,
+    update_agent_capabilities: edits,
     list_skills: reads,
     get_skill: reads,
     read_skill_file: reads,

@@ -44,7 +44,7 @@ const FRESH = { ...SET_UP, answers: { onboarding: { greetPending: false } }, for
 const ON_THE_PHONE = { ...SET_UP, client: 'ios' } as ForemanState
 
 // What a box of today takes, as engine-turn.ts asks it.
-const BOX = { brainSkills: true, serviceTarget: true }
+const BOX = { brainSkills: true, serviceTarget: true, toolRules: true }
 
 const FOREMAN_BRIEF_VARIANTS = {
     // The web app or the desktop app, on a box with the Vault: the most common turn.

@@ -104,6 +104,7 @@
         "create_agent": "יצירת עמית",
         "update_agent": "עדכון עמית",
         "update_agent_look": "שינוי המראה של עמית",
+        "update_agent_capabilities": "שינוי היכולות של עמית",
         "delete_agent": "מחיקת עמית",
         "list_ai_connections": "רשימת ספקי AI",
         "set_default_model": "הגדרת מודל ברירת מחדל",

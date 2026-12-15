@@ -19,7 +19,8 @@ type TurnContextInput = {
     memberInstructions: string
     trigger: RunTrigger
     timezone: string | null
-    // What the person sent, read for the cues a coworker gets rules for on that turn only.
+    // What the person sent, read for the cues whose rules ride on that turn only: a skip, for a coworker
+    // and the Chief of Staff alike, and the first message of a coworker just created.
     userText: string
     coworker: boolean
 }
@@ -29,7 +30,7 @@ type TurnContextInput = {
 // A shared conversation already signs each turn with its sender.
 export function turnContext({ recall, stateUpdate, shared, author, memberInstructions, trigger, timezone, userText, coworker }: TurnContextInput): TurnContext {
     const chat = trigger.source === 'chat' ? trigger : undefined
-    const cues = coworker && chat ? [skippedAnswersBlock(userText), coworkerIntroBlock(isCoworkerIntro(userText))] : []
+    const cues = chat ? [skippedAnswersBlock(userText), coworkerIntroBlock(coworker && isCoworkerIntro(userText))] : []
     const suffix = [...cues, recall, shared ? '' : userBlock(author?.name), shared ? '' : memberInstructions, relayedBlock(author), calledByBlock(trigger), userLanguageBlock(chat?.userLanguage), privateSetupBlock(chat?.privateSetup), nowBlock(undefined, timezone)].filter(Boolean).join('\n\n')
     return { before: stateUpdate ? [contextTextPart(stateUpdate)] : [], after: suffix ? [contextTextPart(suffix)] : [] }
 }

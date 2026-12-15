@@ -1,12 +1,12 @@
 {
-    "systemChars": 22383,
+    "systemChars": 22419,
     "toolsChars": 38386,
     "sections": {
         "identity": 693,
         "vocabulary": 1448,
         "environment": 1196,
         "your_workspace": 577,
-        "tools_on_demand": 2592,
+        "tools_on_demand": 2610,
         "operating_notes": 2917,
         "capabilities_off": 414,
         "service_catalog": 580,
@@ -17,7 +17,7 @@
         "keeping_the_user_posted": 798,
         "asking_the_user": 1043,
         "quick_replies": 738,
-        "turn_order": 672,
+        "turn_order": 690,
         "language": 1457,
         "shared_conversation": 406,
         "company_brain": 261,

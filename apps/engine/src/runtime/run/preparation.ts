@@ -179,7 +179,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
         trigger,
         provider,
         order,
-        toolsP.then(built => ({ mcp: built.heldBackMcp, tools: built.heldBackTools })),
+        toolsP.then(built => ({ mcp: built.heldBackMcp, tools: built.heldBackTools, callAgent: Object.hasOwn(built.tools, 'call_agent') })),
     )
     // In a conversation the state of the workspace rides in the turn, so a change to it never moves
     // the start of the requests. A run nobody waits on opens a session of its own and is its only

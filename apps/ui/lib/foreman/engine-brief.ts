@@ -6,8 +6,8 @@ import { toolAllowed } from '@/lib/workspace/feature-tools'
 import { brandOf, isMobileApp, type ForemanState } from './phase'
 import { foremanCheckinInstructions } from './checkin-prompt'
 import { asksForAName, foremanEngineInstructions, owesWebsite } from './prompt'
-import { forTheChiefOfStaff, lookToolDef, LOOK_TOOL_NAME } from './foreman-tool-overrides'
-import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, withoutBillingPanel, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
+import { capabilitiesToolDef, CAPABILITIES_TOOL_NAME, forTheChiefOfStaff, lookToolDef, LOOK_TOOL_NAME } from './foreman-tool-overrides'
+import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, forAnOrganization, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
 
 // The belt of the foreman that runs on the engine. Everything the hub executes goes through
 // POST /api/hub; the board gestures only reach the browser, as transient data parts, so nothing
@@ -36,7 +36,7 @@ const SERIAL_TOOL_NAMES = new Set<string>(['create_agent', 'create_boxes', 'inst
 // coworker has: the account tools that reach a coworker's database take another name on its belt, so
 // neither replaces the other. The account MCP server keeps the original names.
 const BELT_NAMES: Readonly<Record<string, string>> = { db_query: 'coworker_db_query', db_execute: 'coworker_db_execute' }
-const ACCOUNT_NAMES: Readonly<Record<string, string>> = { ...Object.fromEntries(Object.entries(BELT_NAMES).map(([account, belt]) => [belt, account])), [LOOK_TOOL_NAME]: 'update_agent' }
+const ACCOUNT_NAMES: Readonly<Record<string, string>> = { ...Object.fromEntries(Object.entries(BELT_NAMES).map(([account, belt]) => [belt, account])), [LOOK_TOOL_NAME]: 'update_agent', [CAPABILITIES_TOOL_NAME]: 'update_agent' }
 const RENAMED_MENTION = /(?<!\w)(db_query|db_execute)(?!\w)/g
 
 export function accountToolNameOf(beltName: string): string {
@@ -56,18 +56,25 @@ function withSharedDbOnTheEngine(def: ForemanToolDef): ForemanToolDef {
     return { ...def, description: def.description.replace(SHARED_DB_ON_THE_HUB, SHARED_DB_ON_THE_ENGINE) }
 }
 
-const HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_MCP_TOOL_NAMES.map(accountToolDef), lookToolDef(accountToolDef('update_agent')), ...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_DOCS_TOOL_DEFS, ...FOREMAN_SELF_TOOL_DEFS, ...FOREMAN_INBOX_TOOL_DEFS, ...FOREMAN_ONBOARDING_TOOL_DEFS.filter(def => FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES.has(def.name))].map(onBelt).map(withSharedDbOnTheEngine).map(forTheChiefOfStaff)
+const HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_MCP_TOOL_NAMES.map(accountToolDef), lookToolDef(accountToolDef('update_agent')), capabilitiesToolDef(accountToolDef('update_agent')), ...FOREMAN_BOX_TOOL_DEFS, ...FOREMAN_DOCS_TOOL_DEFS, ...FOREMAN_SELF_TOOL_DEFS, ...FOREMAN_INBOX_TOOL_DEFS, ...FOREMAN_ONBOARDING_TOOL_DEFS.filter(def => FOREMAN_ENGINE_ONBOARDING_TOOL_NAMES.has(def.name))].map(onBelt).map(withSharedDbOnTheEngine).map(forTheChiefOfStaff)
+
+const VAULT_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_VAULT_TOOL_NAMES.map(accountToolDef), ...FOREMAN_VAULT_TOOL_DEFS]
 
 // The account MCP server tells an outside assistant that signing in stays in the app. The Chief of
 // Staff adds through add_vault_entry and opens the Vault on what is left for the user.
 const VAULT_ADDING_IN_THE_APP = 'Signing an entry in and typing its credentials happen in the Rerun app (workspace menu, Vault), never here: add_vault_entry adds an app or a custom MCP server without any.'
-const VAULT_ADDING_BY_THE_FOREMAN = 'Nothing is ever typed here: add an entry with add_vault_entry, a key with request_secret and its vault option, and open_vault on one that waits on a sign-in.'
+const VAULT_ADDING_BY_THE_FOREMAN =
+    "Nothing is ever typed here: add an entry with add_vault_entry, a key with request_secret and its vault option, and open_vault on one that waits on a sign-in. Read it before plugging an app into a coworker, and when a coworker says it cannot reach an app: an entry waiting on a sign-in is the usual cause. You act with the rights of the person you are talking to: when a Vault tool refuses, say what it takes (an admin, or Can manage on the coworker's Box) rather than trying again."
+const PENDING_CARDS_ANSWERED =
+    'Asked to clear their inbox, to answer what waits on them or to tell a coworker yes: read the cards, answer the ones the user gave you the answer to or plainly decided already, and ask them with ask_user about the rest instead of guessing. Then tell them, card by card, what you answered.'
 
-function foremanVaultDef(def: ForemanToolDef): ForemanToolDef {
-    return { ...def, description: def.description.replace(VAULT_ADDING_IN_THE_APP, VAULT_ADDING_BY_THE_FOREMAN) }
+// What to do with what list_vault and list_pending_cards find goes to a chat only: a check-in reads, and
+// holds none of the tools these rules send it to.
+function forAChat(def: ForemanToolDef): ForemanToolDef {
+    if (def.name === 'list_pending_cards') return { ...def, description: `${def.description} ${PENDING_CARDS_ANSWERED}` }
+    if (def.name === 'list_vault') return { ...def, description: def.description.replace(VAULT_ADDING_IN_THE_APP, VAULT_ADDING_BY_THE_FOREMAN) }
+    return def
 }
-
-const VAULT_HUB_TOOL_DEFS: ForemanToolDef[] = [...FOREMAN_VAULT_TOOL_NAMES.map(accountToolDef).map(foremanVaultDef), ...FOREMAN_VAULT_TOOL_DEFS]
 
 // A box with ENGINE_CAPABILITY_SERVICE_TARGET keeps the agentId of suggest_service: a paid app goes to
 // its coworker from a card in the chat. An older one drops it, so the Vault stays the way in.
@@ -76,7 +83,8 @@ const PAID_APP_FROM_A_CARD = 'A paid app (LinkedIn Pro, WhatsApp Pro) is not add
 const PAID_APP_ON_A_COWORKER = "A paid app (LinkedIn Pro, WhatsApp Pro) is never attached here: offer it with suggest_service and the coworker's agentId, and the user picks its account on the card in this chat."
 
 function withServiceTarget(def: ForemanToolDef): ForemanToolDef {
-    return { ...def, description: def.description.replace(PAID_APP_FROM_THE_VAULT, PAID_APP_FROM_A_CARD) }
+    const description = def.description.replace(PAID_APP_FROM_THE_VAULT, PAID_APP_FROM_A_CARD)
+    return { ...def, description: def.name === 'attach_connector' ? `${description} ${PAID_APP_ON_A_COWORKER}` : description }
 }
 
 const BRAIN_SKILL_HUB_TOOL_DEFS: ForemanToolDef[] = FOREMAN_BRAIN_SKILL_TOOL_NAMES.map(accountToolDef)
@@ -94,8 +102,8 @@ type ForemanBriefOptions = { greeting?: boolean; typed?: boolean; allowed?: Work
 
 // What the box can take beyond the belt every box takes: `vault` is a box with ENGINE_CAPABILITY_FOREMAN_VAULT,
 // `brainSkills` one with ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE,
-// `serviceTarget` one with ENGINE_CAPABILITY_SERVICE_TARGET.
-export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean; serviceTarget?: boolean }
+// `serviceTarget` one with ENGINE_CAPABILITY_SERVICE_TARGET, `toolRules` one with ENGINE_CAPABILITY_FOREMAN_TOOL_RULES.
+export type ForemanBoxFeatures = { vault?: boolean; brainSkills?: boolean; serviceTarget?: boolean; toolRules?: boolean }
 
 function hubToolDefs({ vault = false, brainSkills = false, serviceTarget = false }: ForemanBoxFeatures): ForemanToolDef[] {
     const defs = [...HUB_TOOL_DEFS, ...(brainSkills ? BRAIN_SKILL_HUB_TOOL_DEFS : []), ...(vault ? VAULT_HUB_TOOL_DEFS : [])]
@@ -139,54 +147,24 @@ export const FOREMAN_READ_TOOL_NAMES: ReadonlySet<string> = new Set([
 //   tools): left in the list beside a twin the model cannot see, the hub tool gets used in its place,
 //   on the wrong coworker;
 // - a group few conversations need (a month of calls, RER-616: under one run in ten; RER-1061, 980 runs of
-//   30 boxes: models 2.3 %, a coworker's skills 3.6 %, members 0 %).
-// A board gesture is never here: it only works called right away.
+//   30 boxes: models 2.3 %, a coworker's skills 3.6 %, members 0 %). Each one stands alone: a group that
+//   turns out to serve more runs leaves this list and its tools go back to every step.
+// A board gesture is never here: it only works called right away. The rule a tool carries rides with it.
 export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
-    {
-        name: 'coworker_schedules',
-        description: 'The scheduled tasks of any coworker of the workspace, named by its id: list them, create or change one, run one now, delete one. Your own scheduled tasks are the schedule_ tools.',
-        tools: ['list_schedules', 'upsert_schedule', 'run_schedule_now', 'delete_schedule'],
-    },
-    {
-        name: 'coworker_triggers',
-        description: 'The webhook triggers of any coworker of the workspace, named by its id: list them, create or change one, test one, give one a new token, delete one. Your own triggers are the trigger_ tools.',
-        tools: ['list_triggers', 'upsert_trigger', 'test_trigger', 'rotate_trigger_token', 'delete_trigger'],
-    },
-    {
-        name: 'coworker_apps',
-        description: 'The apps of a coworker: search the catalog, list what a coworker has, attach an app to it or detach one. Your own apps are the rerun_hub_service_ tools.',
-        tools: ['search_connectors', 'list_connectors', 'list_agent_connectors', 'attach_connector', 'detach_connector'],
-    },
-    {
-        name: 'shares',
-        description: 'Share a coworker as a template other workspaces install: check what a share would carry, create it, list the shares, revoke one.',
-        tools: ['plan_agent_share', 'create_agent_share', 'list_agent_shares', 'revoke_agent_share'],
-    },
-    {
-        name: 'coworker_look',
-        description: 'How a coworker looks on the board and in the app: the colour of its top, its eyes, its mouth, its material and its sticker.',
-        tools: ['update_agent_look'],
-    },
-    {
-        name: 'models',
-        description: 'What the coworkers run on: the AI connections of the workspace, the models they serve, its default model and its backup models. For any question or change of a model, a subscription or an AI provider.',
-        tools: ['list_ai_connections', 'set_default_model', 'set_backup_models'],
-    },
-    {
-        name: 'coworker_skills',
-        description: 'The skills of a coworker, named by its id: list, read, write or delete them, for a skill the user wants a coworker to have. Your own skills are the skill_ tools.',
-        tools: ['list_skills', 'get_skill', 'read_skill_file', 'upsert_skill', 'delete_skill'],
-    },
-    {
-        name: 'members',
-        description: 'Invite people to the workspace by their email.',
-        tools: ['invite_members'],
-    },
-    {
-        name: 'vault',
-        description: 'The Vault of the workspace, where the apps, keys and MCP servers of the coworkers are kept: list its entries, add one, attach one to a coworker or detach it, share, rename or delete one.',
-        tools: ['list_vault', 'add_vault_entry', 'attach_vault_entry', 'detach_vault_entry', 'share_vault_entry', 'rename_vault_entry', 'delete_vault_entry'],
-    },
+    { name: 'coworker_schedules', description: "Any coworker's scheduled tasks, by its id; yours are the schedule_ tools.", tools: ['list_schedules', 'upsert_schedule', 'run_schedule_now', 'delete_schedule'] },
+    { name: 'coworker_triggers', description: "Any coworker's webhook triggers, by its id; yours are the trigger_ tools.", tools: ['list_triggers', 'upsert_trigger', 'test_trigger', 'rotate_trigger_token', 'delete_trigger'] },
+    { name: 'coworker_apps', description: "A coworker's apps from the catalog: search, list, attach, detach; yours are the rerun_hub_service_ tools.", tools: ['search_connectors', 'list_connectors', 'list_agent_connectors', 'attach_connector', 'detach_connector'] },
+    // The twin of the Chief of Staff's own db_ tools, which stay in the list: its database section names these.
+    { name: 'coworker_databases', description: "A coworker's own database, by its id: its tables, read it, change it; yours are the db_ tools.", tools: ['list_tables', 'coworker_db_query', 'coworker_db_execute'] },
+    { name: 'shares', description: 'Share a coworker as a template other workspaces install.', tools: ['plan_agent_share', 'create_agent_share', 'list_agent_shares', 'revoke_agent_share'] },
+    { name: 'coworker_look', description: 'How a coworker looks: colour, eyes, mouth, material, sticker.', tools: [LOOK_TOOL_NAME] },
+    { name: 'coworker_capabilities', description: "What a coworker may use: switch its capability families or its self-improvement, only on the user's explicit word.", tools: [CAPABILITIES_TOOL_NAME] },
+    { name: 'models', description: 'What the coworkers run on: AI connections, models, the default and the backups. For any question or change of a model, a subscription or an AI provider.', tools: ['list_ai_connections', 'set_default_model', 'set_backup_models'] },
+    { name: 'coworker_skills', description: "Any coworker's skills, by its id; yours are the skill_ tools.", tools: ['list_skills', 'get_skill', 'read_skill_file', 'upsert_skill', 'delete_skill'] },
+    { name: 'brain_skills', description: "The skills of the Brain, one copy several coworkers share: list them, share a coworker's skill into it, change who uses one, delete one.", tools: ['list_brain_skills', 'share_skill_to_brain', 'set_brain_skill_audience', 'delete_brain_skill'] },
+    { name: 'inbox', description: "The cards your coworkers left waiting on the user (questions, approvals, spends, apps, keys): read them, answer one in the user's name.", tools: ['list_pending_cards', 'answer_card'] },
+    { name: 'members', description: 'Invite people to the workspace by email.', tools: ['invite_members'] },
+    { name: 'vault', description: 'The Vault, where the apps, keys and MCP servers of the coworkers are kept once and lent to them.', tools: ['list_vault', 'add_vault_entry', 'attach_vault_entry', 'detach_vault_entry', 'share_vault_entry', 'rename_vault_entry', 'delete_vault_entry'] },
 ]
 
 // Its own name and the company website are asked for once, when the workspace is new: past that, a
@@ -194,7 +172,7 @@ export const FOREMAN_ON_DEMAND_GROUPS: readonly ForemanToolGroup[] = [
 // While the prompt asks for them they stay in the list, where the model calls them right away.
 const WORKSPACE_PROFILE_GROUP: ForemanToolGroup = {
     name: 'workspace_profile',
-    description: 'Your own name and the website of the company: set_name when the user gives you a new name, save_company_website when they give or change the website, analyze_website to read what a company does from its site.',
+    description: 'Your own name and the company website: set them, or read what a company does from its site.',
     tools: ['set_name', 'save_company_website', 'analyze_website'],
 }
 
@@ -202,7 +180,7 @@ const WORKSPACE_PROFILE_GROUP: ForemanToolGroup = {
 // only once there is one.
 const BOXES_GROUP: ForemanToolGroup = {
     name: 'boxes',
-    description: 'The Boxes of the board: create, rename, delete or list them, for a new team, client or project to group coworkers in.',
+    description: 'The Boxes of the board: create, rename, delete or list them.',
     tools: ['create_boxes', 'rename_box', 'delete_box', 'list_spaces'],
 }
 
@@ -215,14 +193,14 @@ function groupsPastSetUp(state: ForemanState): ForemanToolGroup[] {
 }
 
 // Only the tools this brief carries, and no group left empty: a box without the Vault has no vault group.
-function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState, { serviceTarget = false }: ForemanBoxFeatures): ForemanToolGroup[] {
+function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState): ForemanToolGroup[] {
     const held = new Set(tools.filter(tool => tool.kind === 'hub').map(tool => tool.name))
-    return [...FOREMAN_ON_DEMAND_GROUPS, ...groupsPastSetUp(state)].map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
+    return [...FOREMAN_ON_DEMAND_GROUPS, ...groupsPastSetUp(state)].map(group => ({ ...group, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
 }
 
-// Under the brand of the workspace, whose clients have no bill to open when it is an organization's.
+// Under the brand of the workspace, whose clients have no bill to open and no price to read when it is an organization's.
 function spec(declared: ForemanToolDef, kind: ForemanToolSpec['kind'], brand: Brand): ForemanToolSpec {
-    const [def] = brandTools([isWhiteLabel(brand) ? withoutBillingPanel(declared) : declared], brand)
+    const [def] = brandTools([isWhiteLabel(brand) ? forAnOrganization(declared, brand) : declared], brand)
     return { name: def.name, description: def.description, inputSchema: def.inputSchema as Record<string, unknown>, kind, serial: SERIAL_TOOL_NAMES.has(def.name) }
 }
 
@@ -252,6 +230,6 @@ function intentSent(name: ForemanClientToolName, state: ForemanState, { surface 
 export function foremanEngineBrief(state: ForemanState, options: ForemanBriefOptions & ForemanBoxFeatures = {}): ForemanBrief {
     const brand = brandOf(state)
     const allowed = options.allowed ?? FULL_ACCESS
-    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent', brand))]
-    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, state, options) }
+    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(forAChat).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent', brand))]
+    return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, state) }
 }
