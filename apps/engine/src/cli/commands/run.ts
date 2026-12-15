@@ -27,6 +27,7 @@ import { refreshStaleGrokModels } from '../../connections/grok-models.js'
 import { env, remoteComputersEnabled } from '../../config/env.js'
 import { logger } from '../../lib/logger.js'
 import { closeAllMcp } from '../../tools/mcp-pool.js'
+import { closeAllCalls } from '../../runtime/call/call-session.js'
 import { resetCredentialFiles } from '../../tools/mcp-file-secrets.js'
 import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
 import { settleLastUpdateOnBoot } from '../../runtime/last-update.js'
@@ -144,6 +145,7 @@ export async function runCommand(): Promise<void> {
     const shutdown = () => {
         stopAskingForKeys()
         stopScheduler()
+        closeAllCalls()
         const grace = new Promise<void>(resolve => setTimeout(resolve, 2_000).unref())
         void Promise.race([closeAllMcp(), grace]).finally(() => process.exit(0))
     }

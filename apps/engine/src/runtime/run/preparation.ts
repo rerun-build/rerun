@@ -1,11 +1,12 @@
 import type { UIMessageStreamWriter } from 'ai'
-import { bestEffort, RERUN_CONNECTION_ID, visibleText, type MessageAuthor } from '@rerun/contracts'
+import { bestEffort, effortFor, RERUN_CONNECTION_ID, visibleText, type MessageAuthor } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
 import { hasBackups, servedRunModel, switchOpeningTurn } from '../../agents/backups.js'
 import { codexThreadToResume } from '../../agents/codex-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import type { ModelOverride } from '../../agents/providers.js'
 import { runEffort } from '../../agents/reasoning.js'
+import { CALL_EFFORT } from '../call/call-session.js'
 import { answeringModel } from '../../agents/rerun-upstream.js'
 import { buildSystemPrompt, memberInstructionsBlock, recallMemories, recallSection, systemPromptText } from '../../agents/systemPrompt.js'
 import { turnOrder } from '../../agents/turn-order.js'
@@ -118,7 +119,8 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const preparedSince = Date.now()
     const [order] = await Promise.all([answeringModel(provider, model).then(answering => turnOrder(provider, answering)), refreshBrand()])
     const callableAgentIds = trigger.source === 'chat' ? trigger.callableAgentIds : undefined
-    const effort = runEffort(baseAgent, state.runOverride, provider, model)
+    // A call answers fast on the coworker's own model: at the lowest effort it takes, whatever its own.
+    const effort = (trigger.source === 'chat' && trigger.call ? effortFor(provider, model, CALL_EFFORT) : null) ?? runEffort(baseAgent, state.runOverride, provider, model)
     const ctx: RunContext = { agent, sessionId, logger, provider, model, effort, turnOrder: order, author, writer, abortSignal: attemptSignal, callTargets: [], callableAgentIds, privateSetup: trigger.source === 'chat' ? trigger.privateSetup : undefined, hostBreaker: new HostBreaker(), partialResults: setup.partialResults, skillProposals: setup.skillProposals, unattended: runsUnattended(trigger), readOnly, routine: routineOf(trigger), called: trigger.source === 'chat' && trigger.calledBy !== undefined, calledBy: trigger.source === 'chat' ? trigger.calledBy : undefined, teamRequests: offersTeamRequests(trigger), screenBudget: createScreenBudget(provider) }
 
     ctx.runId = runId
@@ -145,9 +147,12 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // long result (RER-587: Codex dialing them itself never saved one). Claude takes the relay in
     // process, Codex over loopback HTTP, which closes with the run even when it ends before the
     // servers are reached. A call Codex makes on the relay stops with the run.
-    const pooledRelaysP = runtime.mcpRelay !== 'none' ? preparedP.then(servers => withPooledRelays(agent, servers, guardText({ caller: agent, signal: attemptSignal }), declaredMcp)) : preparedP
+    // On a call, the CLI keeps the relays its first turn handed it: a turn stopped there (the caller
+    // cutting in) must not end the tool calls of the turns after it.
+    const relaySignal = runtime.cli && trigger.source === 'chat' && trigger.call ? undefined : attemptSignal
+    const pooledRelaysP = runtime.mcpRelay !== 'none' ? preparedP.then(servers => withPooledRelays(agent, servers, guardText({ caller: agent, signal: relaySignal }), declaredMcp)) : preparedP
     const relayedP = agent.config.readOnly ? pooledRelaysP.then(readingRunServers) : pooledRelaysP
-    const httpRelaysP = runtime.mcpRelay === 'loopback-http' ? relayedP.then(servers => serveRelaysOverHttp(servers, { ...MCP_TOOL_CALL_OPTIONS, signal: attemptSignal })) : undefined
+    const httpRelaysP = runtime.mcpRelay === 'loopback-http' ? relayedP.then(servers => serveRelaysOverHttp(servers, { ...MCP_TOOL_CALL_OPTIONS, signal: relaySignal })) : undefined
     if (httpRelaysP) state.closeRelays = () => httpRelaysP.then(relays => relays.close(), () => {})
     const mcpServersP = httpRelaysP ? httpRelaysP.then(relays => relays.servers) : relayedP
     const cliAuthP = ensureCliAuth(provider, connection)

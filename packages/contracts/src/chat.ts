@@ -3,6 +3,7 @@ import { providerSchema } from './agent.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 import { sessionSourceSchema } from './session.js'
 import { foremanBriefSchema } from './foreman.js'
+import { voiceCallSchema } from './voice-call.js'
 
 // The engine has no notion of users: the hub names who typed a message and the engine keeps it as is.
 // `timezone` is the IANA zone of the device they wrote from, what the Chief of Staff reads the hour
@@ -41,6 +42,8 @@ export const chatRequestSchema = z.object({
     // the agent's model; null asks for the provider's default.
     effort: reasoningEffortSchema.nullable().optional(),
     source: sessionSourceSchema.optional(),
+    // A turn of a voice call. An engine that predates it drops it, and the turn runs the usual way.
+    call: voiceCallSchema.optional(),
     // Read only when the target is the foreman; any other agent ignores it.
     foreman: foremanBriefSchema.optional(),
     author: messageAuthorSchema.optional(),

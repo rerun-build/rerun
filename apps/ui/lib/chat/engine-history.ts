@@ -5,7 +5,7 @@ import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { encodePeaks } from '@/lib/voice/peaks'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { hitlKindOf } from '@/lib/chat-hitl'
-import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isCoworkerIntroMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
+import { ENGINE_MESSAGE_ID_PREFIX, PROVIDER_SWITCH_PART, ROUTE_PART, readProviderSwitchEntry, readRouteEntry, isContextPart, isUnwrittenCueMessage, visibleText, billedMicrosOf, capabilityOfCall, isPaidDataTool, paidCallReceipt, parseQuote, prependQuote, stripBridgePrefix, withHitlVersion, type ConversationAttachment, type ConversationMessage, type ConversationMessageMetadata, type ProviderSwitch, type RouteChoice } from '@rerun/contracts'
 import { randomUuid } from '@/lib/random-uuid'
 
 type TextPart = { type: 'text'; text: string }
@@ -230,7 +230,7 @@ function userMessageForApi(message: HistoryMessage): ConversationMessage {
 
 // The cue that has a new coworker speak first is left out: no build of the app is meant to show it.
 export function toApiMessages(messages: HistoryMessage[]): ConversationMessage[] {
-    return messages.filter(message => !isCoworkerIntroMessage(message)).map(message => {
+    return messages.filter(message => !isUnwrittenCueMessage(message)).map(message => {
         if (message.role === 'user') return userMessageForApi(message)
         return {
             id: message.id,

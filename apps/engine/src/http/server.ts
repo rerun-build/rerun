@@ -9,6 +9,7 @@ import { healthRoutes } from './routes/health.js'
 import { agentRoutes } from './routes/agents.js'
 import { connectionRoutes } from './routes/connections.js'
 import { chatRoutes } from './routes/chat.js'
+import { callRoutes } from './routes/call.js'
 import { sideQuestionRoutes } from './routes/side-question.js'
 import { checkinRoutes } from './routes/checkins.js'
 import { sessionRoutes } from './routes/sessions.js'
@@ -114,6 +115,7 @@ export function createServer(): Hono {
     api.route('/desktop', desktopRoutes)
     api.route('/agents/:id/desktop', agentDesktopRoutes)
     api.route('/agents/:id', chatRoutes)
+    api.route('/agents/:id', callRoutes)
     api.route('/agents/:id', sideQuestionRoutes)
     app.route('/', api)
 

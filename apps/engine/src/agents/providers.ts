@@ -13,6 +13,7 @@ import { childProcessEnv, envOverlay } from '../lib/child-env.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { claudeMcpConfig, codexMcpConfig, codexRelayOverrides, type CodexConfigOverrides, type ScreenshotLookup } from './cli-mcp-config.js'
 import { claudeContextCapture, type ClaudeCompaction, type ClaudeContextCapture } from './claude-context.js'
+import type { CallSession } from '../runtime/call/call-session.js'
 import { claudeScreenshotMiddleware } from './claude-stream.js'
 import { codexContextCapture, codexMcpCompatibilityMiddleware } from './codex-stream.js'
 import { createCodexImageMiddleware } from './codex-images.js'
@@ -150,12 +151,12 @@ function openaiChat(options: Parameters<typeof createOpenAI>[0]) {
 // (compaction, vision) passes the run's own, the others one of their own making.
 //
 // `readOnly` is a check-in: Codex runs its own shell in a sandbox that writes nowhere.
-export type CliModelOptions = { system?: string; claudeTools?: readonly string[]; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; historyAsBlocks?: boolean }
+export type CliModelOptions = { system?: string; claudeTools?: readonly string[]; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; historyAsBlocks?: boolean; liveTurn?: CallSession['liveTurn'] }
 
 // What a run hands its model beyond the tools: the prompt and the screenshots for the CLIs, the
 // conversation for OpenCode. `effort` reaches the transports that take it in their settings or their
 // request (the Claude CLI, OpenRouter); the others read it from the run's provider options.
-export type ResolveModelOptions = { system?: string; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; effort?: ReasoningEffort | null; onClaudeCompaction?: (compaction: ClaudeCompaction) => void }
+export type ResolveModelOptions = { system?: string; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; effort?: ReasoningEffort | null; onClaudeCompaction?: (compaction: ClaudeCompaction) => void; call?: CallSession }
 
 function oneShotSessionId(agent: LoadedAgent, options?: { sessionId?: string }): string {
     return options?.sessionId ?? `${agent.id}:one-shot`
@@ -222,6 +223,7 @@ function claudeProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpS
             ...(options.historyAsBlocks ? { streamingInput: 'always' as const } : {}),
             ...(allowedTools.length ? { mcpServers: servers, allowedTools } : {}),
             ...(capture ? { ...capture.settings, hooks: withCardTagNudge(capture.settings.hooks) } : {}),
+            ...(options.liveTurn ? { liveTurn: options.liveTurn } : {}),
         },
     })
 }
@@ -432,7 +434,7 @@ export type ResolvedModel = { model: ReturnType<typeof wrapLanguageModel>; close
 
 const noClose = async (): Promise<void> => {}
 
-export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools?: ToolSet, mcpServers?: RunMcpServer[], { system, screenshots, sessionId, readOnly, effort, onClaudeCompaction }: ResolveModelOptions = {}): ResolvedModel {
+export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools?: ToolSet, mcpServers?: RunMcpServer[], { system, screenshots, sessionId, readOnly, effort, onClaudeCompaction, call }: ResolveModelOptions = {}): ResolvedModel {
     const { provider, model } = pairFor(agent, override)
     // `wrapLanguageModel` runs the list from the end: the guard sits nearest the model, so no other
     // middleware ever reads a fake tool call, the card tags go next, and the quick replies read the
@@ -441,15 +443,19 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
     const cardTags = createCardTagGuard(agent.id, provider)
     const guard = createFakeToolCallGuard(agent.id)
     if (provider === 'codex') {
-        const codex = codexAppServerProvider(agent, tools, mcpServers, { system, readOnly })
+        // A voice call keeps its server, and the bridge in it, from one turn to the next: the call closes it.
+        const open = () => codexAppServerProvider(agent, call && tools ? call.routedTools(tools) : tools, mcpServers, { system, readOnly })
+        const codex = call ? call.keepCodex(open) : open()
         const context = codexContextCapture(model)
-        return { model: wrapLanguageModel({ model: codex(model), middleware: [codexMcpCompatibilityMiddleware, createCodexImageMiddleware(agent.id), replies.middleware, cardTags, guard, context.middleware] }), close: () => codex.close(), contextUsage: context.read, quickReplies: replies.read }
+        return { model: wrapLanguageModel({ model: codex(model), middleware: [codexMcpCompatibilityMiddleware, createCodexImageMiddleware(agent.id), replies.middleware, cardTags, guard, context.middleware] }), close: call ? noClose : () => codex.close(), contextUsage: context.read, quickReplies: replies.read }
     }
     if (provider === 'claude') {
-        const capture = claudeContextCapture(agent.resolved.connection?.id, onClaudeCompaction)
+        // A voice call keeps one CLI for all its turns: its context capture and its bridge are the call's.
+        const capture = call?.capture ?? claudeContextCapture(agent.resolved.connection?.id, onClaudeCompaction)
         // `ultra` is Codex's alone: `runEffort` never hands it to a Claude model.
         const claudeEffort = effort === 'ultra' ? null : effort
-        const claude = claudeProvider(agent, tools, mcpServers, capture, { system, screenshots, claudeTools: [CLAUDE_TOOL_SEARCH, ...(agent.config.tools.web ? CLAUDE_RUN_TOOLS : [])], historyAsBlocks: true }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
+        const bridged = call && tools ? call.routedTools(tools) : tools
+        const claude = claudeProvider(agent, bridged, mcpServers, capture, { system, screenshots, claudeTools: [CLAUDE_TOOL_SEARCH, ...(agent.config.tools.web ? CLAUDE_RUN_TOOLS : [])], historyAsBlocks: true, liveTurn: call?.liveTurn }).languageModel(model, claudeEffort ? { effort: claudeEffort } : undefined)
         return { model: wrapLanguageModel({ model: claude, middleware: [claudeScreenshotMiddleware, replies.middleware, cardTags, guard] }), close: noClose, contextUsage: capture.read, quickReplies: replies.read }
     }
     // OpenCode runs in Rerun's own loop, on the SDK of whichever format the model is served on.

@@ -18,7 +18,7 @@ import type { ComposerMention } from '@/lib/chat/composer-links'
 import { hitlCallBefore, hitlCallKind, isLatestUserMessage, screenSessionAfter, spentAfter } from '@/lib/chat/hitl-receipts'
 import { authorTurnsOf, type AuthorProfile } from '@/lib/chat/message-author'
 import { splitTurnsAtBreaks, timeBreaksOf } from '@/lib/chat/message-times'
-import { generalWindowOf, isCoworkerIntroMessage, paidDataSourcesByTurn, type ThreadRow } from '@rerun/contracts'
+import { generalWindowOf, isUnwrittenCueMessage, paidDataSourcesByTurn, type ThreadRow } from '@rerun/contracts'
 
 type Feedback = ReturnType<typeof useMessageFeedback>
 type SkillProposals = ReturnType<typeof useSkillProposals>
@@ -121,7 +121,7 @@ function useSteadyMessages(messages: UIMessage[], streaming: boolean): UIMessage
 
 // Rerun's cue for a new coworker to speak first is nobody's message: no row, no author, no time.
 function withoutIntro(messages: UIMessage[]): UIMessage[] {
-    return messages.some(isCoworkerIntroMessage) ? messages.filter(message => !isCoworkerIntroMessage(message)) : messages
+    return messages.some(isUnwrittenCueMessage) ? messages.filter(message => !isUnwrittenCueMessage(message)) : messages
 }
 
 export function ChatTranscript({ messages, streaming, ...props }: TranscriptProps) {

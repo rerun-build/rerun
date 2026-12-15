@@ -27,6 +27,8 @@ import { bumpRunStep, setRunStarter, startRun } from '../db/repos/runs.js'
 import { clearSessionRoute } from '../db/repos/sessions.js'
 import { settledWithin } from '../lib/abort.js'
 import { logger } from '../lib/logger.js'
+import { callSessionFor, callToolsKey, closeCallsOfSession, type CallSession } from './call/call-session.js'
+import { callTimingMiddleware } from './call/call-timing.js'
 import { newId } from '../lib/ids.js'
 import { heldCallMiddleware } from '../tools/held-wire.js'
 import { mcpWire } from '../tools/mcp-wire.js'
@@ -283,9 +285,12 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     // `onError` is ever called -- a CLI provider that wedges on an expired token simply stops
     // streaming -- so every way a turn can end funnels here, and the guard makes a second arrival
     // a no-op instead of a duplicate row write and a duplicate hub event.
+    let callSession: CallSession | undefined
     const settle = async (settlement: Settlement): Promise<AttemptOutcome> => {
         if (state.settled) return settledPromise
         state.settled = true
+        if (settlement.kind === 'error') callSession?.retire('turn failed')
+        callSession?.unbind(run.id)
         // An error part does not end `streamText`: it would go on calling the model and the tools of a
         // run Stop no longer reaches.
         if (settlement.kind === 'error') attempt.abort()
@@ -334,6 +339,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl })
         const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: state.runOverride, initialMessages: cached.messages, workspaceState: stateInSystem ? undefined : wholeWorkspaceState(system.volatile), onSummary: summary => (state.inRunSummary = summary) })
         logger.debug({ agent: agent.id, provider, prepMs: Date.now() - prepared.preparedSince }, 'run prep done')
+        const preparedAt = Date.now()
 
         state.spawnToken = claudeTokenOf(connection)
         let cliCompactionId = newId()
@@ -342,17 +348,33 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             writer?.write({ type: 'data-compaction', id: cliCompactionId, data: compaction })
             if (compaction.status === 'done') logger.info({ agent: agent.id, session: sessionId, run: run.id, tokensRecovered: compaction.tokensRecovered }, 'context compacted by the CLI')
         }
+        const callTrigger = trigger.source === 'chat' ? trigger.call : undefined
+        if (!callTrigger) closeCallsOfSession(agent.id, sessionId)
+        callSession = callTrigger && !continuing ? callSessionFor(agent.id, callTrigger.id, { sessionId, provider, connection, model, toolsKey: callToolsKey(sentTools, mcpServers.map(server => server.name)) }) : undefined
+        if (callSession) {
+            await callSession.lease()
+            callSession.bind({ tools: sentTools, onCompaction: onClaudeCompaction, runId: run.id, thinkingOff: callTrigger?.thinking === 'off' })
+            // Codex reaches the apps' servers through relays whose addresses its kept server was given.
+            if (provider === 'codex') {
+                if (callSession.adoptRelays(state.closeRelays)) state.closeRelays = async () => {}
+                callSession.codexTurn()
+            }
+        }
+        const call = callSession
+        const timing = callTrigger && trigger.source === 'chat' ? callTimingMiddleware({ runId: run.id, agentId: agent.id, receivedAt: trigger.receivedAt ?? preparedAt, preparedAt, call }) : null
         const wires = [...(heldBackMcp ? [mcpWire(heldBackMcp)] : []), ...(heldBackTools ? [toolWire(heldBackTools)] : [])]
         const heldCalls = wires.length > 0 ? heldCallMiddleware(wires) : null
         // A CLI is handed its tools through a bridge: only the ones sent, the rest run through the call tool.
         // The calls are renamed on each session, under the stretches of a CLI: those read a card held back
         // under its own name, and stop on it.
         const openModel = (): ResolvedModel => {
-            const opened = resolveModel(agent, state.runOverride, sentTools, mcpServers, { system: systemText, screenshots: id => ctx.screenshots?.get(id), sessionId, readOnly, effort, onClaudeCompaction })
-            return heldCalls ? { ...opened, model: wrapLanguageModel({ model: opened.model, middleware: heldCalls }) } : opened
+            const opened = resolveModel(agent, state.runOverride, sentTools, mcpServers, { system: systemText, screenshots: id => ctx.screenshots?.get(id), sessionId, readOnly, effort, onClaudeCompaction, call })
+            const held = heldCalls ? { ...opened, model: wrapLanguageModel({ model: opened.model, middleware: heldCalls }) } : opened
+            return timing ? { ...held, model: wrapLanguageModel({ model: held.model, middleware: timing }) } : held
         }
         const resolvedModel =
-            runtime.cli && ctx.screenBudget
+            // A call keeps one CLI for all its turns: it never starts a new one when the screenshots run out.
+            runtime.cli && ctx.screenBudget && !call
                 ? acrossScreenStretches(openModel, {
                       budget: ctx.screenBudget,
                       signal: attemptSignal,
@@ -397,7 +419,9 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const result = streamText({
             model: runtime.cli ? wrapLanguageModel({ model: resolvedModel.model, middleware: liveToolCallMiddleware(recordLiveToolCall) }) : resolvedModel.model,
             system: cached.system,
-            messages: cached.messages,
+            // A call's Claude Code already holds the conversation: from its second turn on, only the new
+            // message goes. Codex resumes its thread, which already sends only the new turn.
+            messages: call?.opened && provider === 'claude' ? cached.messages.slice(-1) : cached.messages,
             providerOptions: mergeProviderOptions(mergeProviderOptions(mergeProviderOptions(cached.providerOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort)), resumeThreadId ? { 'codex-app-server': { threadId: resumeThreadId } } : undefined),
             tools,
             activeTools: sentNames,

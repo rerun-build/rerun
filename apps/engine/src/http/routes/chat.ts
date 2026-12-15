@@ -27,6 +27,7 @@ async function resolveSession(agentId: string, sessionId: string | undefined, so
 }
 
 chatRoutes.post('/chat', async c => {
+    const receivedAt = Date.now()
     const agentId = c.req.param('id')!
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
@@ -73,7 +74,7 @@ chatRoutes.post('/chat', async c => {
     })
     const response = toResumableStreamResponse(run.id, async writer => {
         try {
-            const agentRun = await runAgent(runAgentView, session.id, body.message, override, writer, run.id, { source: 'chat', author: body.author, userLanguage: claim || isCoworkerIntro(body.message) ? body.userLanguage : undefined, callableAgentIds: body.callableAgentIds, teamRequests: body.teamRequests, privateSetup: body.privateSetup })
+            const agentRun = await runAgent(runAgentView, session.id, body.message, override, writer, run.id, { source: 'chat', author: body.author, userLanguage: claim || isCoworkerIntro(body.message) ? body.userLanguage : undefined, callableAgentIds: body.callableAgentIds, teamRequests: body.teamRequests, privateSetup: body.privateSetup, call: body.call, receivedAt })
             mergeRunStream(writer, agentRun)
         } catch (err) {
             // runAgent registers the run's abort controller itself, and unregistering it is what

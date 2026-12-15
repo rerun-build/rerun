@@ -1,5 +1,5 @@
 diff --git a/dist/index.cjs b/dist/index.cjs
-index 8e572ced98de7afa60e7d74ba21729fe3e32353d..d7031354a3b88c62f22c4590dcf63c943c3cdb39 100644
+index 8e572ced98de7afa60e7d74ba21729fe3e32353d..3af970d330772d190faa6129c2479d1be6951440 100644
 --- a/dist/index.cjs
 +++ b/dist/index.cjs
 @@ -342,9 +342,15 @@ ${joinedMessages}` : finalPrompt;
@@ -18,7 +18,44 @@ index 8e572ced98de7afa60e7d74ba21729fe3e32353d..d7031354a3b88c62f22c4590dcf63c94
          if (!accumulatedText) {
            accumulatedText = emittedText ? `
  
-@@ -3987,7 +3993,8 @@ function createCustomMcpServer(config) {
+@@ -711,6 +717,10 @@ var claudeCodeSettingsSchema = import_zod.z.object({
+   sdkOptions: import_zod.z.record(import_zod.z.string(), import_zod.z.any()).optional(),
+   maxToolResultSize: import_zod.z.number().int().min(100).max(1e6).optional(),
+   // Callback invoked when Query object is created - for mid-stream injection via streamInput()
++  // rerun patch: a voice call hands each turn to one CLI it keeps open for the whole call.
++  liveTurn: import_zod.z.any().refine((val) => val === void 0 || typeof val === "function", {
++    message: "liveTurn must be a function"
++  }).optional(),
+   onQueryCreated: import_zod.z.any().refine((val) => val === void 0 || typeof val === "function", {
+     message: "onQueryCreated must be a function"
+   }).optional(),
+@@ -2988,11 +2998,23 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
+           this.logger.debug(
+             `[claude-code] Starting stream query with streamingInput: ${wantsStreamInput}, session: ${effectiveResume ?? "new"}`
+           );
+-          const response = (0, import_claude_agent_sdk.query)({
++          // rerun patch: with `liveTurn`, the turn goes to a CLI the caller keeps open; it hands back
++          // this turn's messages only, up to its `result`, and the process outlives the turn.
++          const liveTurn = this.settings.liveTurn;
++          const response = liveTurn ? liveTurn({
++            message: {
++              type: "user",
++              message: { role: "user", content: streamingContentParts && streamingContentParts.length > 0 ? streamingContentParts : [{ type: "text", text: messagesPrompt }] },
++              parent_tool_use_id: null,
++              session_id: ""
++            },
++            options: queryOptions,
++            signal: options.abortSignal
++          }) : (0, import_claude_agent_sdk.query)({
+             prompt: sdkPrompt,
+             options: queryOptions
+           });
+-          this.settings.onQueryCreated?.(response);
++          if (!liveTurn) this.settings.onQueryCreated?.(response);
+           for await (const message of response) {
+             this.logger.debug(`[claude-code] Stream received message type: ${message.type}`);
+             if (message.type === "stream_event") {
+@@ -3987,7 +4009,8 @@ function createCustomMcpServer(config) {
        def.annotations ? { annotations: def.annotations } : void 0
      )
    );
@@ -29,10 +66,26 @@ index 8e572ced98de7afa60e7d74ba21729fe3e32353d..d7031354a3b88c62f22c4590dcf63c94
  var AI_SDK_SCHEMA_SYMBOL = Symbol.for("vercel.ai.schema");
  function isAiSdkJsonSchema(schema) {
 diff --git a/dist/index.d.cts b/dist/index.d.cts
-index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..712c35953d14072ef08f59004e679ea5b0003f03 100644
+index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..f34db8d10ade0f6eda00582a705a7cfe398d4b5c 100644
 --- a/dist/index.d.cts
 +++ b/dist/index.d.cts
-@@ -1059,6 +1059,7 @@ declare function createCustomMcpServer<Tools extends Record<string, {
+@@ -1,5 +1,5 @@
+ import { LanguageModelV3, ProviderV3, APICallError, LoadAPIKeyError } from '@ai-sdk/provider';
+-import { Options, ThinkingConfig, EffortLevel, PermissionMode, SdkBeta, SdkPluginConfig, SandboxSettings, Settings, ToolConfig, McpServerConfig, CanUseTool, OnUserDialog, AgentDefinition, SessionStore, SessionStoreFlush, SpawnOptions, SpawnedProcess, Query, SdkMcpToolDefinition, McpSdkServerConfigWithInstance } from '@anthropic-ai/claude-agent-sdk';
++import { Options, ThinkingConfig, EffortLevel, PermissionMode, SdkBeta, SdkPluginConfig, SandboxSettings, Settings, ToolConfig, McpServerConfig, CanUseTool, OnUserDialog, AgentDefinition, SessionStore, SessionStoreFlush, SpawnOptions, SpawnedProcess, Query, SdkMcpToolDefinition, McpSdkServerConfigWithInstance, SDKUserMessage, SDKMessage } from '@anthropic-ai/claude-agent-sdk';
+ export { AbortError, AccountInfo, AgentDefinition, AgentInfo, AgentMcpServerSpec, AsyncHookJSONOutput, CanUseTool, ConfigChangeHookInput, CwdChangedHookInput, CwdChangedHookSpecificOutput, EffortLevel, ElicitationHookInput, ElicitationHookSpecificOutput, ElicitationResultHookInput, ElicitationResultHookSpecificOutput, FileChangedHookInput, FileChangedHookSpecificOutput, ForkSessionOptions, ForkSessionResult, GetSessionInfoOptions, GetSessionMessagesOptions, GetSubagentMessagesOptions, HOOK_EVENTS, HookCallback, HookCallbackMatcher, HookEvent, HookInput, HookJSONOutput, HookPermissionDecision, ImportSessionToStoreOptions, InMemorySessionStore, InstructionsLoadedHookInput, ListSessionsOptions, ListSubagentsOptions, McpHttpServerConfig, McpSSEServerConfig, McpSdkServerConfig, McpSdkServerConfigWithInstance, McpServerConfig, McpServerConfigForProcessTransport, McpServerStatus, McpSetServersResult, McpStdioServerConfig, MessageDisplayHookInput, MessageDisplayHookSpecificOutput, ModelInfo, NotificationHookInput, NotificationHookSpecificOutput, OnUserDialog, Options, OutputFormat, PermissionBehavior, PermissionDecisionClassification, PermissionDeniedHookInput, PermissionDeniedHookSpecificOutput, PermissionMode, PermissionRequestHookInput, PermissionRequestHookSpecificOutput, PermissionResult, PermissionRuleValue, PermissionUpdate, PermissionUpdateDestination, PostCompactHookInput, PostToolBatchHookInput, PostToolBatchHookSpecificOutput, PostToolUseFailureHookInput, PostToolUseFailureHookSpecificOutput, PostToolUseHookInput, PostToolUseHookSpecificOutput, PreCompactHookInput, PreToolUseHookInput, PreToolUseHookSpecificOutput, Query, RewindFilesResult, SDKMessage, SDKMessageOrigin, SDKSessionInfo, SDKUserMessage, SYSTEM_PROMPT_DYNAMIC_BOUNDARY, SandboxFilesystemConfig, SandboxIgnoreViolations, SandboxNetworkConfig, SandboxSettings, SdkBeta, SdkPluginConfig, SessionCronSummary, SessionEndHookInput, SessionKey, SessionMessage, SessionMutationOptions, SessionStartHookInput, SessionStartHookSpecificOutput, SessionStore, SessionStoreEntry, SessionStoreFlush, SessionSummaryEntry, Settings, SetupHookInput, SetupHookSpecificOutput, SlashCommand, SpawnOptions, SpawnedProcess, StopFailureHookInput, StopHookInput, StopHookSpecificOutput, SubagentStartHookInput, SubagentStartHookSpecificOutput, SubagentStopHookInput, SubagentStopHookSpecificOutput, SyncHookJSONOutput, TaskCompletedHookInput, TaskCreatedHookInput, TeammateIdleHookInput, TerminalReason, ThinkingAdaptive, ThinkingConfig, ThinkingDisabled, ThinkingEnabled, ToolConfig, UserDialogRequest, UserDialogResult, UserPromptExpansionHookInput, UserPromptExpansionHookSpecificOutput, UserPromptSubmitHookInput, UserPromptSubmitHookSpecificOutput, WarmQuery, WorktreeCreateHookInput, WorktreeCreateHookSpecificOutput, WorktreeRemoveHookInput, createSdkMcpServer, deleteSession, foldSessionSummary, forkSession, getSessionInfo, getSessionMessages, getSubagentMessages, importSessionToStore, listSessions, listSubagents, renameSession, startup, tagSession, tool } from '@anthropic-ai/claude-agent-sdk';
+ import { ZodObject, ZodRawShape } from 'zod';
+ 
+@@ -538,6 +538,8 @@ interface ClaudeCodeSettings {
+      * ```
+      */
+     onQueryCreated?: (query: Query) => void;
++    /** rerun patch: hands the turn to a CLI kept open across turns; yields this turn's messages up to its `result`. */
++    liveTurn?: (turn: { message: SDKUserMessage; options: Options; signal?: AbortSignal }) => AsyncIterable<SDKMessage>;
+     /**
+      * Callback invoked when streaming input mode starts.
+      * Provides a MessageInjector that can be used to inject messages mid-session.
+@@ -1059,6 +1061,7 @@ declare function createCustomMcpServer<Tools extends Record<string, {
      name: string;
      version?: string;
      tools: Tools;
@@ -41,10 +94,26 @@ index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..712c35953d14072ef08f59004e679ea5
  /**
   * Minimal per-call options passed to an AI SDK tool's `execute` function
 diff --git a/dist/index.d.ts b/dist/index.d.ts
-index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..712c35953d14072ef08f59004e679ea5b0003f03 100644
+index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..f34db8d10ade0f6eda00582a705a7cfe398d4b5c 100644
 --- a/dist/index.d.ts
 +++ b/dist/index.d.ts
-@@ -1059,6 +1059,7 @@ declare function createCustomMcpServer<Tools extends Record<string, {
+@@ -1,5 +1,5 @@
+ import { LanguageModelV3, ProviderV3, APICallError, LoadAPIKeyError } from '@ai-sdk/provider';
+-import { Options, ThinkingConfig, EffortLevel, PermissionMode, SdkBeta, SdkPluginConfig, SandboxSettings, Settings, ToolConfig, McpServerConfig, CanUseTool, OnUserDialog, AgentDefinition, SessionStore, SessionStoreFlush, SpawnOptions, SpawnedProcess, Query, SdkMcpToolDefinition, McpSdkServerConfigWithInstance } from '@anthropic-ai/claude-agent-sdk';
++import { Options, ThinkingConfig, EffortLevel, PermissionMode, SdkBeta, SdkPluginConfig, SandboxSettings, Settings, ToolConfig, McpServerConfig, CanUseTool, OnUserDialog, AgentDefinition, SessionStore, SessionStoreFlush, SpawnOptions, SpawnedProcess, Query, SdkMcpToolDefinition, McpSdkServerConfigWithInstance, SDKUserMessage, SDKMessage } from '@anthropic-ai/claude-agent-sdk';
+ export { AbortError, AccountInfo, AgentDefinition, AgentInfo, AgentMcpServerSpec, AsyncHookJSONOutput, CanUseTool, ConfigChangeHookInput, CwdChangedHookInput, CwdChangedHookSpecificOutput, EffortLevel, ElicitationHookInput, ElicitationHookSpecificOutput, ElicitationResultHookInput, ElicitationResultHookSpecificOutput, FileChangedHookInput, FileChangedHookSpecificOutput, ForkSessionOptions, ForkSessionResult, GetSessionInfoOptions, GetSessionMessagesOptions, GetSubagentMessagesOptions, HOOK_EVENTS, HookCallback, HookCallbackMatcher, HookEvent, HookInput, HookJSONOutput, HookPermissionDecision, ImportSessionToStoreOptions, InMemorySessionStore, InstructionsLoadedHookInput, ListSessionsOptions, ListSubagentsOptions, McpHttpServerConfig, McpSSEServerConfig, McpSdkServerConfig, McpSdkServerConfigWithInstance, McpServerConfig, McpServerConfigForProcessTransport, McpServerStatus, McpSetServersResult, McpStdioServerConfig, MessageDisplayHookInput, MessageDisplayHookSpecificOutput, ModelInfo, NotificationHookInput, NotificationHookSpecificOutput, OnUserDialog, Options, OutputFormat, PermissionBehavior, PermissionDecisionClassification, PermissionDeniedHookInput, PermissionDeniedHookSpecificOutput, PermissionMode, PermissionRequestHookInput, PermissionRequestHookSpecificOutput, PermissionResult, PermissionRuleValue, PermissionUpdate, PermissionUpdateDestination, PostCompactHookInput, PostToolBatchHookInput, PostToolBatchHookSpecificOutput, PostToolUseFailureHookInput, PostToolUseFailureHookSpecificOutput, PostToolUseHookInput, PostToolUseHookSpecificOutput, PreCompactHookInput, PreToolUseHookInput, PreToolUseHookSpecificOutput, Query, RewindFilesResult, SDKMessage, SDKMessageOrigin, SDKSessionInfo, SDKUserMessage, SYSTEM_PROMPT_DYNAMIC_BOUNDARY, SandboxFilesystemConfig, SandboxIgnoreViolations, SandboxNetworkConfig, SandboxSettings, SdkBeta, SdkPluginConfig, SessionCronSummary, SessionEndHookInput, SessionKey, SessionMessage, SessionMutationOptions, SessionStartHookInput, SessionStartHookSpecificOutput, SessionStore, SessionStoreEntry, SessionStoreFlush, SessionSummaryEntry, Settings, SetupHookInput, SetupHookSpecificOutput, SlashCommand, SpawnOptions, SpawnedProcess, StopFailureHookInput, StopHookInput, StopHookSpecificOutput, SubagentStartHookInput, SubagentStartHookSpecificOutput, SubagentStopHookInput, SubagentStopHookSpecificOutput, SyncHookJSONOutput, TaskCompletedHookInput, TaskCreatedHookInput, TeammateIdleHookInput, TerminalReason, ThinkingAdaptive, ThinkingConfig, ThinkingDisabled, ThinkingEnabled, ToolConfig, UserDialogRequest, UserDialogResult, UserPromptExpansionHookInput, UserPromptExpansionHookSpecificOutput, UserPromptSubmitHookInput, UserPromptSubmitHookSpecificOutput, WarmQuery, WorktreeCreateHookInput, WorktreeCreateHookSpecificOutput, WorktreeRemoveHookInput, createSdkMcpServer, deleteSession, foldSessionSummary, forkSession, getSessionInfo, getSessionMessages, getSubagentMessages, importSessionToStore, listSessions, listSubagents, renameSession, startup, tagSession, tool } from '@anthropic-ai/claude-agent-sdk';
+ import { ZodObject, ZodRawShape } from 'zod';
+ 
+@@ -538,6 +538,8 @@ interface ClaudeCodeSettings {
+      * ```
+      */
+     onQueryCreated?: (query: Query) => void;
++    /** rerun patch: hands the turn to a CLI kept open across turns; yields this turn's messages up to its `result`. */
++    liveTurn?: (turn: { message: SDKUserMessage; options: Options; signal?: AbortSignal }) => AsyncIterable<SDKMessage>;
+     /**
+      * Callback invoked when streaming input mode starts.
+      * Provides a MessageInjector that can be used to inject messages mid-session.
+@@ -1059,6 +1061,7 @@ declare function createCustomMcpServer<Tools extends Record<string, {
      name: string;
      version?: string;
      tools: Tools;
@@ -53,7 +122,7 @@ index 10d2e06dfc5c2a7deda7ce880b371601095a3ccb..712c35953d14072ef08f59004e679ea5
  /**
   * Minimal per-call options passed to an AI SDK tool's `execute` function
 diff --git a/dist/index.js b/dist/index.js
-index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..7de24a237ac38855feea6eafca4352629fe59230 100644
+index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..c3bc12f3e5e1ab9d6ecc988c43d7505ae197672d 100644
 --- a/dist/index.js
 +++ b/dist/index.js
 @@ -288,9 +288,15 @@ ${joinedMessages}` : finalPrompt;
@@ -72,7 +141,44 @@ index a365cd15cdcb19ab37fc0f8388d53d4e8e841a25..7de24a237ac38855feea6eafca435262
          if (!accumulatedText) {
            accumulatedText = emittedText ? `
  
-@@ -3952,7 +3958,8 @@ function createCustomMcpServer(config) {
+@@ -657,6 +663,10 @@ var claudeCodeSettingsSchema = z.object({
+   sdkOptions: z.record(z.string(), z.any()).optional(),
+   maxToolResultSize: z.number().int().min(100).max(1e6).optional(),
+   // Callback invoked when Query object is created - for mid-stream injection via streamInput()
++  // rerun patch: a voice call hands each turn to one CLI it keeps open for the whole call.
++  liveTurn: z.any().refine((val) => val === void 0 || typeof val === "function", {
++    message: "liveTurn must be a function"
++  }).optional(),
+   onQueryCreated: z.any().refine((val) => val === void 0 || typeof val === "function", {
+     message: "onQueryCreated must be a function"
+   }).optional(),
+@@ -2934,11 +2944,23 @@ var ClaudeCodeLanguageModel = class _ClaudeCodeLanguageModel {
+           this.logger.debug(
+             `[claude-code] Starting stream query with streamingInput: ${wantsStreamInput}, session: ${effectiveResume ?? "new"}`
+           );
+-          const response = query({
++          // rerun patch: with `liveTurn`, the turn goes to a CLI the caller keeps open; it hands back
++          // this turn's messages only, up to its `result`, and the process outlives the turn.
++          const liveTurn = this.settings.liveTurn;
++          const response = liveTurn ? liveTurn({
++            message: {
++              type: "user",
++              message: { role: "user", content: streamingContentParts && streamingContentParts.length > 0 ? streamingContentParts : [{ type: "text", text: messagesPrompt }] },
++              parent_tool_use_id: null,
++              session_id: ""
++            },
++            options: queryOptions,
++            signal: options.abortSignal
++          }) : query({
+             prompt: sdkPrompt,
+             options: queryOptions
+           });
+-          this.settings.onQueryCreated?.(response);
++          if (!liveTurn) this.settings.onQueryCreated?.(response);
+           for await (const message of response) {
+             this.logger.debug(`[claude-code] Stream received message type: ${message.type}`);
+             if (message.type === "stream_event") {
+@@ -3952,7 +3974,8 @@ function createCustomMcpServer(config) {
        def.annotations ? { annotations: def.annotations } : void 0
      )
    );
