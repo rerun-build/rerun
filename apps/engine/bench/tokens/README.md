@@ -15,11 +15,14 @@ records.
 |---|---|---|
 | `research` | `scenarios.ts` | 9 turns, 4 web pages, a fact to keep, a file, questions on earlier reads |
 | `ops` | `scenarios.ts` | 10 turns on a lead table: database, memory, a routine, an export |
-| `long` | `scenarios.ts` | 21 turns and 12 pages: crosses the 100K price step of Haiku and the compaction threshold |
+| `long` | `scenarios.ts` | 22 turns and 12 pages: crosses the 100K price step of Haiku and the compaction threshold; asks at the end for a commit, a path and an order number given at the start, quoted exactly |
 | `pasted` | `scenarios.ts` | 5 order logs pasted whole, then 2 questions: crosses the 204K a Codex session is summarised at |
 | `skill` | `scenarios.ts` | a coworker with 2 skills and 10 memories, a task that needs one of the skills |
 | `ondemand` | `scenarios.ts` | a skill to create and a question on the model: tools reached through `tool_search` |
 | `call` | `scenarios.ts` | a coworker that calls another one twice, each call a new session |
+| `pause` | `scenarios.ts` | 12 turns past half of the compaction threshold, a real pause of `PAUSE_SEC` seconds (3,900 by default: the provider's cache expires, no clock of ours can stand in for it), then 3 turns on facts from before it |
+| `browse` | `scenarios.ts` | 8 visits in the browser to a small shop site on localhost (`site.ts`), the same pages read again after one line, one price, then a whole page changed |
+| `reread` | `scenarios.ts` | a skill of ~30K characters and 2 files read again in the same run, after the coworker edits one, then after a change made behind its back |
 | `mcp` | `scenarios.ts` | a Microsoft 365 connector too heavy to send (`fixtures/graph-mcp.mjs`): the agenda of the day through `mcp_search` and `mcp_call` |
 | `routine` | `routine.ts` | the same routine run cold, 2 minutes later, then 10 minutes later |
 | `routing` | `routing.ts` | 8 conversations on a fixed model, then on Smart routing (light routes on Haiku): the routed ones must cost less or as much, and never change model mid-conversation |
@@ -92,6 +95,23 @@ npx tsx bench/tokens/compare.ts --before=before --after=after
   `KEEP_BODIES=1` also keeps the requests, what `calibration.ts` builds the fixture of
   `src/runtime/compaction/estimate.calibration.test.ts` from.
 - A variant is a branch: run the same scenarios on the branch below and on the change, the same day.
+  `matrix.ts` does it in one go: every case on both trees, interleaved, `--parallel` at a time (3 by
+  default), then the verdict and what OpenRouter billed for the whole matrix.
+
+```sh
+npx tsx bench/tokens/matrix.ts --cases=long:openrouter,ops:claude --runs=3 --trees=before:<checkout of the branch below>/apps/engine,after:.
+```
+
+### What is counted
+
+- A cache write costs 1.25 times the input when it lives five minutes and twice when it lives an hour.
+  Anthropic splits its writes by TTL; OpenRouter only counts the whole, and the TTL of the request's tail
+  breakpoint stands for it. A CLI step that records no split counts its writes as an hour's.
+- A call that wrote a summary of the conversation is counted apart (`summ $`): on OpenRouter, the request
+  that ends on the ask of `compact.ts`; on a CLI, the step recorded as a compaction.
+- `reads`: the calls of a run that read on in a copy the engine saved (a page, a cut result). A shorter
+  result that makes the coworker read the rest anyway saves nothing.
+- `pause`: the first turn after the pause, the turns after it, and what ran while nobody wrote.
 
 ## The measurement rule
 

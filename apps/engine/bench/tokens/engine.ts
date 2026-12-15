@@ -99,9 +99,17 @@ export function engineGet(path: string): Promise<Response> {
 
 // `intents`: the board gestures the turn sent to the browser (`focus_agent`…), by tool name.
 // `heldMisses`: the answers of a tool held back that ran nothing, a name that is no tool or arguments it refused.
-export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; intents: string[]; heldMisses: number; compactions: number; context?: number; seconds: number }
+// `followUpReads`: the calls that read on in a copy the engine saved (a page, a cut result), what a
+// shorter result can cost back.
+export type Turn = { text: string; runId?: string; sessionId?: string; status?: string; steps?: number; requests: Captured[]; toolNames: string[]; intents: string[]; heldMisses: number; followUpReads: number; compactions: number; context?: number; seconds: number }
 
 const HELD_MISS = /None of your tools is named|These arguments do not fit/
+
+// On a CLI the tools come back under the name of their bridge (`mcp__rerun__fs_read`), or the CLI's own (`Read`).
+export function isFollowUpRead(toolName: string, input: unknown): boolean {
+    if (/tool_result_read$/.test(toolName)) return true
+    return /(fs_read|^Read|shell_exec|^Bash|^Grep)$/.test(toolName) && /\.rerun\/(pages|tool-results)\//.test(JSON.stringify(input ?? ''))
+}
 
 // `foreman`: the brief the hub sends with a message to the Chief of Staff.
 export async function chat(agentId: string, message: string, connectionId: string, sessionId?: string, foreman?: unknown): Promise<Turn> {
@@ -125,6 +133,7 @@ export async function chat(agentId: string, message: string, connectionId: strin
         steps: run?.stepCount,
         requests: captured.slice(first),
         toolNames: chunks.filter(c => c.type === 'tool-input-available').map(c => String(c.toolName)),
+        followUpReads: chunks.filter(c => c.type === 'tool-input-available' && isFollowUpRead(String(c.toolName), c.input)).length,
         intents: chunks.filter(c => c.type === FOREMAN_INTENT_PART).map(c => String((c.data as { tool?: string })?.tool)),
         heldMisses: chunks.filter(c => (c.type === 'tool-output-available' || c.type === 'tool-output-error') && HELD_MISS.test(JSON.stringify(c.output ?? c.errorText ?? ''))).length,
         // Every summary of the turn, Rerun's or the one the Claude CLI makes inside its own turn.
@@ -146,21 +155,42 @@ export async function waitForRun(agentId: string, runId: string, timeoutMs = 10 
 }
 
 // One model call as the bench counts it. `cost` is what OpenRouter billed upstream; a subscription
-// bills nothing per call, so its cost is computed from the tokens (`equivalentCost`).
-export type Call = { prompt: number; read: number; write: number; out: number; cost: number; tools: number; msgs: number }
+// bills nothing per call, so its cost is computed from the tokens (`equivalentCost`). `write5m` is the
+// share of `write` cached for five minutes, billed 1.25 times the input where an hour costs twice.
+// `compaction`: the call wrote a summary of the conversation.
+export type Call = { prompt: number; read: number; write: number; write5m: number; out: number; cost: number; tools: number; msgs: number; compaction: boolean }
+
+// The request of a summary ends on this ask, whatever else it carries (`SUMMARY_REQUEST` in compact.ts).
+const SUMMARY_ASK = 'Write the handoff summary now'
+
+function lastMessageText(body: Record<string, unknown>): string {
+    const last = (body.messages as { content?: unknown }[] | undefined)?.at(-1)?.content
+    return typeof last === 'string' ? last : JSON.stringify(last ?? '')
+}
+
+// Anthropic splits what it wrote by TTL; OpenRouter only counts the whole. The TTL of the tail breakpoint
+// then stands for it: the system blocks it also wrote for an hour are seldom written again.
+function fiveMinuteWrites(usage: Usage, write: number, body: Record<string, unknown>): number {
+    const split = (usage.cache_creation ?? usage.cache_write_details) as Record<string, number> | undefined
+    if (split) return Number(split.ephemeral_5m_input_tokens ?? split.ttl_5m ?? 0)
+    return (body.cache_control as { ttl?: string } | undefined)?.ttl === '5m' ? write : 0
+}
 
 export function callOf(req: Captured): Call {
     const u = req.usage ?? {}
     const details = (u.prompt_tokens_details ?? {}) as Record<string, number>
     const upstream = ((u.cost_details ?? {}) as Record<string, number>).upstream_inference_cost
+    const write = details.cache_write_tokens ?? 0
     return {
         prompt: Number(u.prompt_tokens ?? 0),
         read: details.cached_tokens ?? 0,
-        write: details.cache_write_tokens ?? 0,
+        write,
+        write5m: fiveMinuteWrites(u, write, req.body),
         out: Number(u.completion_tokens ?? 0),
         cost: upstream ?? Number(u.cost ?? 0),
         tools: ((req.body.tools as unknown[]) ?? []).length,
         msgs: ((req.body.messages as unknown[]) ?? []).length,
+        compaction: lastMessageText(req.body).includes(SUMMARY_ASK),
     }
 }
 
@@ -170,17 +200,19 @@ export async function recordedCalls(agentId: string, runId: string | undefined):
     if (!runId) return []
     const res = await engineGet(`/agents/${agentId}/runs/${runId}/steps`)
     const body = (await res.json()) as unknown
-    const steps = (Array.isArray(body) ? body : ((body as { steps?: unknown[] }).steps ?? [])) as Record<string, number>[]
-    return steps.map(s => ({ prompt: s.inputTokens ?? 0, read: s.cachedInputTokens ?? 0, write: s.cacheWriteTokens ?? 0, out: s.outputTokens ?? 0, cost: (s.costMicros ?? 0) / 1e6, tools: 0, msgs: 0 }))
+    const steps = (Array.isArray(body) ? body : ((body as { steps?: unknown[] }).steps ?? [])) as Record<string, number | string | null>[]
+    const n = (value: unknown) => (typeof value === 'number' ? value : 0)
+    // A step that predates the split of its writes counts every one as an hour's.
+    return steps.map(s => ({ prompt: n(s.inputTokens), read: n(s.cachedInputTokens), write: n(s.cacheWriteTokens), write5m: n(s.cacheWrite5mTokens), out: n(s.outputTokens), cost: n(s.costMicros) / 1e6, tools: 0, msgs: 0, compaction: s.finishReason === 'compaction' }))
 }
 
-// Per million tokens: input, cache read multiplier, cache write multiplier (1 h), output, and the
-// prompt size past which Haiku 5.5 bills every token five times over.
-const PRICES: Record<string, { input: number; read: number; write: number; output: number; tier?: number }> = {
-    haiku: { input: 0.1, read: 0.1, write: 2, output: 0.5, tier: 100_000 },
-    sonnet: { input: 2, read: 0.05, write: 2, output: 10 },
-    opus: { input: 4, read: 0.05, write: 2, output: 20 },
-    gpt: { input: 1.25, read: 0.1, write: 1, output: 10 },
+// Per million tokens: input, cache read multiplier, cache write multipliers (1 h, 5 min), output, and
+// the prompt size past which Haiku 5.5 bills every token five times over.
+const PRICES: Record<string, { input: number; read: number; write: number; write5m: number; output: number; tier?: number }> = {
+    haiku: { input: 0.1, read: 0.1, write: 2, write5m: 1.25, output: 0.5, tier: 100_000 },
+    sonnet: { input: 2, read: 0.05, write: 2, write5m: 1.25, output: 10 },
+    opus: { input: 4, read: 0.05, write: 2, write5m: 1.25, output: 20 },
+    gpt: { input: 1.25, read: 0.1, write: 1, write5m: 1, output: 10 },
 }
 
 function familyOf(model: string): keyof typeof PRICES {
@@ -191,10 +223,17 @@ export function equivalentCost(call: Call, model = MODEL): number {
     const price = PRICES[familyOf(model)]!
     const above = price.tier !== undefined && call.prompt > price.tier ? 5 : 1
     const plain = Math.max(0, call.prompt - call.read - call.write)
-    return ((plain + call.read * price.read + call.write * price.write) * price.input * above + call.out * price.output * above) / 1e6
+    const writes = (call.write - call.write5m) * price.write + call.write5m * price.write5m
+    return ((plain + call.read * price.read + writes) * price.input * above + call.out * price.output * above) / 1e6
 }
 
-export type Totals = { calls: number; prompt: number; read: number; write: number; uncached: number; out: number; billed: number; equivalent: number; maxPrompt: number; over100k: number }
+// What a call cost: billed dollars on OpenRouter, the full-price equivalent on a subscription.
+export function costOfCall(call: Call, model = MODEL): number {
+    return PROVIDER === 'openrouter' ? call.cost : equivalentCost(call, model)
+}
+
+// `compactions` and `compactionCost`: the calls that wrote a summary, and what they cost.
+export type Totals = { calls: number; prompt: number; read: number; write: number; write5m: number; uncached: number; out: number; billed: number; equivalent: number; maxPrompt: number; over100k: number; compactions: number; compactionCost: number }
 
 export function totalsOf(calls: Call[], model = MODEL): Totals {
     const counted = calls.filter(c => c.prompt > 0)
@@ -203,12 +242,15 @@ export function totalsOf(calls: Call[], model = MODEL): Totals {
         prompt: counted.reduce((s, c) => s + c.prompt, 0),
         read: counted.reduce((s, c) => s + c.read, 0),
         write: counted.reduce((s, c) => s + c.write, 0),
+        write5m: counted.reduce((s, c) => s + c.write5m, 0),
         uncached: counted.reduce((s, c) => s + Math.max(0, c.prompt - c.read - c.write), 0),
         out: counted.reduce((s, c) => s + c.out, 0),
         billed: Number(counted.reduce((s, c) => s + c.cost, 0).toFixed(5)),
         equivalent: Number(counted.reduce((s, c) => s + equivalentCost(c, model), 0).toFixed(5)),
         maxPrompt: Math.max(0, ...counted.map(c => c.prompt)),
         over100k: counted.filter(c => c.prompt > 100_000).length,
+        compactions: counted.filter(c => c.compaction).length,
+        compactionCost: Number(counted.filter(c => c.compaction).reduce((s, c) => s + costOfCall(c, model), 0).toFixed(5)),
     }
 }
 

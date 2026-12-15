@@ -9,8 +9,9 @@ const OUT = resolve(process.env.TOKBENCH_OUT ?? resolve(import.meta.dirname, '..
 const hours = Number(args.get('hours') ?? 24)
 const since = Date.now() - hours * 3600_000
 
-type Totals = { calls: number; prompt: number; read: number; write: number; uncached: number; out: number; billed: number; equivalent: number; maxPrompt: number; over100k: number }
-type Run = { scenario: string; provider: string; model: string; label: string; at: string; totals: Totals; checks: { pass: boolean }[] }
+type Totals = { calls: number; prompt: number; read: number; write: number; uncached: number; out: number; billed: number; equivalent: number; maxPrompt: number; over100k: number; compactionCost?: number }
+type Turn = { totals: Totals; followUpReads?: number }
+type Run = { scenario: string; provider: string; model: string; label: string; at: string; totals: Totals; checks: { pass: boolean }[]; turns?: Turn[]; pause?: { beforeTurn: number } }
 
 const runs: Run[] = readdirSync(OUT)
     .filter(f => f.endsWith('.json'))
@@ -19,7 +20,18 @@ const runs: Run[] = readdirSync(OUT)
 
 // What a run costs: billed dollars on OpenRouter, the full-price equivalent on a subscription.
 const costOf = (r: Run) => (r.provider === 'openrouter' ? r.totals.billed : r.totals.equivalent)
+const turnCost = (r: Run, turn: Turn | undefined) => (turn ? (r.provider === 'openrouter' ? turn.totals.billed : turn.totals.equivalent) : 0)
 const mean = (xs: number[]) => xs.reduce((s, x) => s + x, 0) / Math.max(1, xs.length)
+
+// Around a pause: the first turn after it, the turns after that one, and what ran while nobody wrote
+// (a summary taken on the edge of the cache), which is the run's total less every turn's.
+function pauseCosts(r: Run): { first: number; later: number; between: number } | undefined {
+    if (!r.pause || !r.turns) return undefined
+    const at = r.pause.beforeTurn
+    const turns = r.turns.map(turn => turnCost(r, turn))
+    const between = costOf(r) - turns.reduce((s, x) => s + x, 0)
+    return { first: turns[at] ?? 0, later: turns.slice(at + 1).reduce((s, x) => s + x, 0), between: Math.max(0, between) }
+}
 
 type Group = { key: string; scenario: string; provider: string; label: string; runs: Run[] }
 // A provider serves several models: the model is part of what a run is compared on.
@@ -48,22 +60,32 @@ function stats(group: Group) {
         over100k: mean(group.runs.map(r => r.totals.over100k / Math.max(1, r.totals.calls))),
         passed: checks.filter(c => c.pass).length,
         checks: checks.length,
+        compaction: mean(group.runs.map(r => r.totals.compactionCost ?? 0)),
+        followUpReads: mean(group.runs.map(r => (r.turns ?? []).reduce((s, t) => s + (t.followUpReads ?? 0), 0))),
     }
 }
 
+function pauseStats(group: Group) {
+    const costs = group.runs.map(pauseCosts).filter(c => c !== undefined)
+    if (!costs.length) return undefined
+    return { first: mean(costs.map(c => c.first)), later: mean(costs.map(c => c.later)), between: mean(costs.map(c => c.between)) }
+}
+
 const pad = (s: string | number, n: number) => String(s).padStart(n)
-console.log(`${'scenario/provider:model/label'.padEnd(48)} ${pad('n', 2)} ${pad('cost $', 8)} ${pad('min', 7)} ${pad('max', 7)} ${pad('calls', 5)} ${pad('uncached', 9)} ${pad('read', 9)} ${pad('write', 8)} ${pad('maxIn', 7)} ${pad('>100K', 6)} checks`)
+console.log(`${'scenario/provider:model/label'.padEnd(48)} ${pad('n', 2)} ${pad('cost $', 8)} ${pad('min', 7)} ${pad('max', 7)} ${pad('calls', 5)} ${pad('uncached', 9)} ${pad('read', 9)} ${pad('write', 8)} ${pad('maxIn', 7)} ${pad('>100K', 6)} ${pad('summ $', 7)} ${pad('reads', 5)} checks`)
 for (const group of [...groups.values()].sort((a, b) => a.key.localeCompare(b.key))) {
     const s = stats(group)
-    console.log(`${group.key.padEnd(48)} ${pad(s.n, 2)} ${pad(s.cost.toFixed(4), 8)} ${pad(s.min.toFixed(3), 7)} ${pad(s.max.toFixed(3), 7)} ${pad(s.calls, 5)} ${pad(s.uncached, 9)} ${pad(s.read, 9)} ${pad(s.write, 8)} ${pad(s.maxPrompt, 7)} ${pad(`${Math.round(s.over100k * 100)}%`, 6)} ${s.passed}/${s.checks}`)
+    console.log(`${group.key.padEnd(48)} ${pad(s.n, 2)} ${pad(s.cost.toFixed(4), 8)} ${pad(s.min.toFixed(3), 7)} ${pad(s.max.toFixed(3), 7)} ${pad(s.calls, 5)} ${pad(s.uncached, 9)} ${pad(s.read, 9)} ${pad(s.write, 8)} ${pad(s.maxPrompt, 7)} ${pad(`${Math.round(s.over100k * 100)}%`, 6)} ${pad(s.compaction.toFixed(3), 7)} ${pad(s.followUpReads.toFixed(1), 5)} ${s.passed}/${s.checks}`)
+    const p = pauseStats(group)
+    if (p) console.log(`${''.padEnd(48)}    pause: first turn after ${p.first.toFixed(4)} $, later turns ${p.later.toFixed(4)} $, while away ${p.between.toFixed(4)} $`)
 }
 
 const before = args.get('before')
 const after = args.get('after')
 if (before && after) {
     console.log(`\n${before} → ${after}`)
-    console.log('| scenario | provider | before $ (n) | after $ (n) | change | checks before → after | verdict |')
-    console.log('|---|---|---|---|---|---|---|')
+    console.log('| scenario | provider | before $ (n) | after $ (n) | change | summaries $ | follow-up reads | checks before → after | verdict |')
+    console.log('|---|---|---|---|---|---|---|---|---|')
     const pairs = [...groups.values()].filter(g => g.label === before)
     for (const b of pairs) {
         const a = groups.get(`${b.scenario}/${b.provider}/${after}`)
@@ -74,6 +96,9 @@ if (before && after) {
         const beyondNoise = sa.max < sb.min || (sa.n >= 5 && sb.n >= 5)
         const qualityHeld = sa.passed / Math.max(1, sa.checks) >= sb.passed / Math.max(1, sb.checks)
         const verdict = change <= -0.1 && beyondNoise && qualityHeld ? 'keep' : change > 0.03 ? 'loses' : 'not proven'
-        console.log(`| ${b.scenario} | ${b.provider} | ${sb.cost.toFixed(4)} (${sb.n}) | ${sa.cost.toFixed(4)} (${sa.n}) | ${(change * 100).toFixed(1)} % | ${sb.passed}/${sb.checks} → ${sa.passed}/${sa.checks} | ${verdict} |`)
+        console.log(`| ${b.scenario} | ${b.provider} | ${sb.cost.toFixed(4)} (${sb.n}) | ${sa.cost.toFixed(4)} (${sa.n}) | ${(change * 100).toFixed(1)} % | ${sb.compaction.toFixed(4)} → ${sa.compaction.toFixed(4)} | ${sb.followUpReads.toFixed(1)} → ${sa.followUpReads.toFixed(1)} | ${sb.passed}/${sb.checks} → ${sa.passed}/${sa.checks} | ${verdict} |`)
+        const pb = pauseStats(b)
+        const pa = pauseStats(a)
+        if (pb && pa) console.log(`|  | pause | first turn after ${pb.first.toFixed(4)} → ${pa.first.toFixed(4)}, later turns ${pb.later.toFixed(4)} → ${pa.later.toFixed(4)}, while away ${pb.between.toFixed(4)} → ${pa.between.toFixed(4)} |  |  |  |  |  |  |`)
     }
 }

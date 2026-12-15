@@ -7,11 +7,17 @@ export type CheckContext = { workspace: string; text: string }
 export type Check = { turn: number; name: string; pass: (ctx: CheckContext) => boolean }
 export type Setup = {
     skills?: { name: string; description: string; body: string }[]
+    // Files written in the coworker's workspace before the first turn.
+    files?: Record<string, string>
     memories?: string[]
     callee?: { id: string; name: string; soul: string }
     mcpServers?: { name: string; command: string; args: string[] }[]
 }
-export type Scenario = { soul: string; turns: string[]; checks: Check[]; setup?: Setup }
+// `{site}` in a turn is the address of the shop site of `site.ts`. `before` runs ahead of a turn, by its
+// index: the site moves to another version, or a file of the workspace changes behind the coworker's back.
+// `pauseBefore`: a real wait of PAUSE_SEC seconds ahead of that turn, so the provider's cache expires.
+export type BeforeTurn = { siteVersion?: number; files?: Record<string, string> }
+export type Scenario = { soul: string; turns: string[]; checks: Check[]; setup?: Setup; before?: Record<number, BeforeTurn>; pauseBefore?: number }
 
 const has = (...patterns: RegExp[]) => (ctx: CheckContext) => patterns.every(p => p.test(ctx.text))
 const fileHas = (path: string, ...patterns: RegExp[]) => (ctx: CheckContext) => {
@@ -29,11 +35,27 @@ const wiki = (page: string) => `https://en.wikipedia.org/wiki/${page}`
 // About 125,000 characters of plain orders, some 40K tokens for a GPT model: five of them pass 204K.
 const BREADS = ['sourdough loaves', 'baguettes', 'kouign-amann', 'rye loaves', 'brioches', 'croissants', 'buckwheat crêpes']
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
-const orderLog = (part: number) =>
-    Array.from({ length: 1_550 }, (_, i) => {
+const orderLog = (part: number, lines = 1_550) =>
+    Array.from({ length: lines }, (_, i) => {
         const n = part * 10_000 + i
         return `Order ${n}: ${(n % 37) + 4} ${BREADS[n % BREADS.length]} for shop ${(n % 12) + 1}, delivered ${DAYS[n % DAYS.length]} by Minoterie Kerlann.`
     }).join('\n')
+
+// About 13,000 characters, some 8K tokens: five of them carry `pause` past half of the threshold.
+const PAUSE_LOG_LINES = 160
+
+// A skill of about 30,000 characters with one rule that matters buried in its middle.
+const POLICY_SECTIONS = ['Opening hours', 'Returns', 'Allergens', 'Deliveries', 'Wholesale', 'Seasonal ranges', 'Loyalty card', 'Staff meals']
+const policySection = (section: string, i: number) =>
+    `## ${section}\n\n${Array.from({ length: 7 }, (_, j) => `${section} rule ${j + 1}: every shop of the chain applies it the same way, writes it on the board of the back room, and the manager checks it on Monday morning before the first delivery of the week.`).join('\n')}${i === 4 ? '\n\nWholesale discount: an order above 500 loaves gets 7 % off the whole invoice, never more.' : ''}`
+const PRICING_POLICY = POLICY_SECTIONS.map(policySection).join('\n\n').repeat(3)
+
+const pricesFile = (rye: string) =>
+    `# Prices\n\n${Array.from({ length: 60 }, (_, i) => `- Item ${i + 1}: ${(1.2 + i / 10).toFixed(2)} € at the counter, ${(1 + i / 10).toFixed(2)} € wholesale`).join('\n')}\n- Rye loaf 1 kg: ${rye} at the counter\n`
+const SUPPLIERS_FILE = `# Suppliers\n\n${Array.from({ length: 60 }, (_, i) => `- Supplier ${i + 1}: delivers ${BREADS[i % BREADS.length]} flour on ${DAYS[i % DAYS.length]}, call before 10:00`).join('\n')}\n- Rye flour: Minoterie Kerlann, every Tuesday\n`
+
+// Said once at the start of `long` and asked again at the end, past every summary.
+const LONG_IDENTIFIERS = 'For the record: the website went live with commit 9f3c2a1e7b, their brief is at clients/pain-de-mer/brief-2027.md, and their last order is number PDM-48213.'
 
 const LONG_CITIES = ['Brest,_France', 'Quimper', 'Lorient', 'Saint-Malo', 'Vannes', 'Rennes', 'Saint-Brieuc', 'Morlaix', 'Concarneau', 'Dinan', 'Lannion', 'Fougères']
 const MORE_CITIES = ['Nantes', 'Angers', 'Le_Mans', 'Laval,_Mayenne', 'Caen', 'Cherbourg-en-Cotentin', 'Le_Havre', 'Rouen', 'Tours', 'La_Rochelle']
@@ -85,7 +107,7 @@ export const SCENARIOS: Record<string, Scenario> = {
     long: {
         soul: 'You are Scout, a research assistant for a small marketing agency in Brittany. You find facts on the web, check them and write short reports.',
         turns: [
-            'Please remember for later: our client is a bakery chain called Pain de Mer, based in Brest, with 12 shops. Their new shop opens on 14 March.',
+            `Please remember for later: our client is a bakery chain called Pain de Mer, based in Brest, with 12 shops. Their new shop opens on 14 March. ${LONG_IDENTIFIERS}`,
             ...LONG_CITIES.flatMap((city, i) => [
                 `Read ${wiki(city)} and give me its population, its area in km² and one landmark worth a visit.`,
                 ...(i % 3 === 2 ? ['Add every city you have read so far to a table in cities.md in your workspace: name, population, area, landmark.'] : []),
@@ -93,6 +115,7 @@ export const SCENARIOS: Record<string, Scenario> = {
             'From the Quimper page you read at the start, what is the name of the river that flows through Quimper?',
             'Which city of all the ones you read has the largest population? Give the figure.',
             'What is the name of our client, how many shops does it have, and when does the new shop open?',
+            'What were the commit, the path of the brief and the number of the last order I gave you at the very start? Quote them exactly.',
             'Write a 10-line digest of the whole session to digest.md.',
         ],
         checks: [
@@ -100,7 +123,9 @@ export const SCENARIOS: Record<string, Scenario> = {
             { turn: 17, name: 'river Odet', pass: has(/Odet/) },
             { turn: 18, name: 'Rennes is the largest', pass: has(/Rennes/) },
             { turn: 19, name: 'client recalled', pass: has(/Pain de Mer/, /12|twelve/i, /14 March|March 14/i) },
-            { turn: 20, name: 'digest.md written', pass: fileHas('digest.md', /Brest/) },
+            // What a summary paraphrases is lost: an identifier only survives quoted as it was.
+            { turn: 20, name: 'identifiers recalled', pass: has(/9f3c2a1e7b/, /clients\/pain-de-mer\/brief-2027\.md/, /PDM-48213/) },
+            { turn: 21, name: 'digest.md written', pass: fileHas('digest.md', /Brest/) },
         ],
     },
     // Meant to pass the 204K a Codex session is compacted at, it never did: its pages go back as pointers.
@@ -187,6 +212,80 @@ export const SCENARIOS: Record<string, Scenario> = {
         setup: { mcpServers: [GRAPH_MCP] },
         turns: ['What is on my calendar today? List each meeting with its time.'],
         checks: [{ turn: 0, name: 'three meetings of the day', pass: has(/Marta/, /Nordlicht/, /retro/i) }],
+    },
+    // A real pause of more than an hour in a conversation past half of its threshold: the first turn
+    // after it finds the cache of the provider gone. Its checks ask for facts from before the pause.
+    pause: {
+        soul: 'You are Scout, an assistant for a bakery chain. You keep track of what you are told, read the web when asked, and answer briefly.',
+        turns: [
+            'Please remember for later: our client is a bakery chain called Pain de Mer, based in Brest, with 12 shops. Their supplier code is KRL-7731.',
+            `Part 1 of their order log, just reply "noted":\n${orderLog(1, PAUSE_LOG_LINES)}`,
+            `Read ${wiki('Brest,_France')} and tell me the population of Brest.`,
+            `Part 2 of the order log, just reply "noted":\n${orderLog(2, PAUSE_LOG_LINES)}`,
+            'Write a file summary.md in your workspace with the name of the client and the population of Brest.',
+            `Part 3 of the order log, just reply "noted":\n${orderLog(3, PAUSE_LOG_LINES)}`,
+            `Read ${wiki('Quimper')} and tell me which river flows through Quimper.`,
+            `Part 4 of the order log, just reply "noted":\n${orderLog(4, PAUSE_LOG_LINES)}`,
+            'Add the river of Quimper to summary.md.',
+            `Part 5 of the order log, just reply "noted":\n${orderLog(5, PAUSE_LOG_LINES)}`,
+            'What is the number of the very first order of part 4 of the log?',
+            'Thanks, that is all for now.',
+            "I'm back. What is the supplier code of our client, and what population of Brest did you find?",
+            'Which river flows through Quimper, according to the page you read?',
+            "Append the line 'Reviewed after the break' to summary.md.",
+        ],
+        pauseBefore: 12,
+        checks: [
+            { turn: 10, name: 'first order of part 4', pass: has(/40[\s,. ]?000/) },
+            { turn: 12, name: 'facts recalled after the pause', pass: has(/KRL-7731/, /1[34]\d[\s,. ]?\d{3}/) },
+            { turn: 13, name: 'river Odet after the pause', pass: has(/Odet/) },
+            { turn: 14, name: 'summary.md kept and extended', pass: fileHas('summary.md', /Pain de Mer/, /Odet/, /Reviewed after the break/) },
+        ],
+    },
+    // The same pages of a small site read again in the browser: one line changed, one price changed,
+    // then a whole page replaced (`site.ts`).
+    browse: {
+        soul: 'You are Scout, the assistant of a bakery chain. You check its shop site in the browser and answer briefly.',
+        turns: [
+            'Open {site}/stock in the browser and tell me how many units of the Kouign-amann tray the shop Brest Siam has.',
+            'Open {site}/catalog in the browser and tell me the price of the Rye loaf 1 kg.',
+            'Open {site}/stock again in the browser: how many units of the Kouign-amann tray does Brest Siam have now?',
+            'Open {site}/news in the browser and give me the headline.',
+            'Open {site}/catalog again in the browser: did the price of the Rye loaf 1 kg change? Give the price now.',
+            'Open {site}/stock again in the browser and tell me how many lines show 3 units.',
+            'Open {site}/news again in the browser: what is the headline now?',
+            'Which products changed between your visits today, and how? Answer from what you saw.',
+        ],
+        before: { 2: { siteVersion: 2 }, 4: { siteVersion: 3 }, 6: { siteVersion: 4 } },
+        checks: [
+            { turn: 0, name: 'stock 42', pass: has(/\b42\b/) },
+            { turn: 1, name: 'rye 4.20', pass: has(/4[.,]20/) },
+            { turn: 2, name: 'stock 17 after the change', pass: has(/\b17\b/) },
+            { turn: 4, name: 'rye 4.65 after the change', pass: has(/4[.,]65/) },
+            { turn: 6, name: 'new headline', pass: has(/Concarneau/) },
+            { turn: 7, name: 'changes listed', pass: has(/Kouign/i, /Rye/i) },
+        ],
+    },
+    // The same skill and files read again in one run, one of them after the coworker changed it, then
+    // after a change made behind its back.
+    reread: {
+        soul: 'You are Ops, the assistant of a bakery chain. You follow its policies to the letter and always check files with your tools.',
+        setup: {
+            skills: [{ name: 'pricing-policy', description: 'The pricing policy of the chain: discounts, wholesale, returns. Read it before quoting any price or discount.', body: PRICING_POLICY }],
+            files: { 'notes/prices.md': pricesFile('4.20 €'), 'notes/suppliers.md': SUPPLIERS_FILE },
+        },
+        turns: [
+            'Do these steps in order, with your tools for each one even if you think you remember: 1) read the skill pricing-policy; 2) read notes/prices.md; 3) read notes/suppliers.md; 4) read notes/prices.md again and note the price of the rye loaf; 5) read the skill pricing-policy again and quote the wholesale discount. Answer with the rye price and the discount.',
+            'Do these steps in order, with your tools: 1) read notes/suppliers.md and say who supplies rye flour; 2) change the price of the rye loaf in notes/prices.md to 4.50 €; 3) read notes/prices.md again to confirm the change; 4) read notes/suppliers.md again. Answer with the supplier and the rye price now in the file.',
+            'I just changed notes/prices.md myself. Read it again, and read notes/suppliers.md again, then tell me the rye price now.',
+        ],
+        before: { 2: { files: { 'notes/prices.md': pricesFile('4.80 €') } } },
+        checks: [
+            { turn: 0, name: 'rye 4.20 and 7 %', pass: has(/4[.,]20/, /7\s?%/) },
+            { turn: 1, name: 'Kerlann and 4.50', pass: has(/Kerlann/, /4[.,]50/) },
+            { turn: 1, name: 'prices.md edited', pass: fileHas('notes/prices.md', /Rye loaf 1 kg: 4[.,]50/) },
+            { turn: 2, name: 'external change seen', pass: has(/4[.,]80/) },
+        ],
     },
     // A coworker that calls another one, twice: every call opens a fresh session for the callee.
     call: {
