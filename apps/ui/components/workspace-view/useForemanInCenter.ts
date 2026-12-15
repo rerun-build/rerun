@@ -11,6 +11,6 @@ import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 export function useForemanInCenter(): boolean {
     const visible = useForemanVisible()
     const open = useForemanStore(selectForemanOpen)
-    const coworkerOpen = useBoardStore(s => s.selectedAgentId !== null)
-    return visible && open && !coworkerOpen
+    const occupied = useBoardStore(s => s.selectedAgentId !== null || !!s.workspacePage)
+    return visible && open && !occupied
 }

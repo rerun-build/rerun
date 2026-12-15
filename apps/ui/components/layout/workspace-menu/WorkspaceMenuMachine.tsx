@@ -3,7 +3,8 @@
 import { DisabledWithReason } from '@/components/layout/workspace-menu/DisabledWithReason'
 import { useVaultSignedOut } from '@/components/layout/WorkspaceMenuReads'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
-import { BrainIcon, LockIcon, LockKeyholeIcon, MonitorIcon } from '@/lib/icons'
+import { BrainIcon, FileTextIcon, ListTodoIcon, LockIcon, LockKeyholeIcon, MonitorIcon } from '@/lib/icons'
+import { useBoardStore } from '@/stores/board.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 import type { WorkspaceFeatures } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
@@ -29,9 +30,19 @@ export function WorkspaceMenuMachine({
     vaultSignedOut: number | null
 }) {
     const t = useTranslations('layout.workspaceMenu')
+    const setPage = useBoardStore(s => s.setWorkspacePage)
+    const planner = useTranslations('workspace.planner')
     const openWorkspacePanel = useWorkspaceSettingsStore(s => s.openWorkspacePanel)
     return (
         <>
+            <DropdownMenuItem onSelect={() => setPage('planner')} className="gap-2 text-muted-foreground">
+                <ListTodoIcon className="size-4" />
+                {planner('title')}
+            </DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => setPage('notes')} className="gap-2 text-muted-foreground">
+                <FileTextIcon className="size-4" />
+                {planner('notes')}
+            </DropdownMenuItem>
             {features.brain && (
                 <DisabledWithReason allowed={!needsPlan} reason={needsPlanReason}>
                     <DropdownMenuItem disabled={needsPlan} onSelect={() => openWorkspacePanel('knowledge_base')} className="gap-2 text-muted-foreground">

@@ -2724,6 +2724,57 @@ export type Database = {
         }
         Relationships: []
       }
+      planner_entries: {
+        Row: {
+          assignee_id: string | null
+          body: string
+          day: string | null
+          done: boolean
+          id: string
+          kind: Database["public"]["Enums"]["planner_kind"]
+          title: string
+          updated_at: string
+          workspace_id: number
+        }
+        Insert: {
+          assignee_id?: string | null
+          body?: string
+          day?: string | null
+          done?: boolean
+          id?: string
+          kind: Database["public"]["Enums"]["planner_kind"]
+          title: string
+          updated_at?: string
+          workspace_id: number
+        }
+        Update: {
+          assignee_id?: string | null
+          body?: string
+          day?: string | null
+          done?: boolean
+          id?: string
+          kind?: Database["public"]["Enums"]["planner_kind"]
+          title?: string
+          updated_at?: string
+          workspace_id?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "planner_entries_assignee_id_workspace_id_fkey"
+            columns: ["assignee_id", "workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspace_members"
+            referencedColumns: ["user_id", "workspace_id"]
+          },
+          {
+            foreignKeyName: "planner_entries_workspace_id_fkey"
+            columns: ["workspace_id"]
+            isOneToOne: false
+            referencedRelation: "workspaces"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       published_access_codes: {
         Row: {
           attempts: number
@@ -5431,6 +5482,7 @@ export type Database = {
         | "done"
         | "error"
         | "connector"
+      planner_kind: "task" | "note" | "event"
       session_kind: "general" | "thread"
       session_outcome: "done" | "nothing" | "failed"
       session_source:
@@ -5637,6 +5689,7 @@ export const Constants = {
         "error",
         "connector",
       ],
+      planner_kind: ["task", "note", "event"],
       session_kind: ["general", "thread"],
       session_outcome: ["done", "nothing", "failed"],
       session_source: [

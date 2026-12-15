@@ -54,7 +54,7 @@ const splitOf = (list: HTMLElement) => list.closest<HTMLElement>('[data-foreman-
  * writes the same state as the 3D board (the selected coworker, its tabs), so switching between the two
  * keeps the conversation that was open.
  */
-export function SimpleWorkspace() {
+export function SimpleWorkspace({ page }: { page?: React.ReactNode }) {
     const { workspace } = useSession()
     const workspaceId = workspace?.id
     const listRef = useRef<HTMLDivElement>(null)
@@ -138,8 +138,9 @@ export function SimpleWorkspace() {
                 <SimpleSidebar onOpenCoworker={openCoworker} actionsFor={menu.actionsFor} />
                 <SidePanelResizeHandle panelRef={listRef} config={SIMPLE_LIST_WIDTH} widthVar="--simple-list-w" edge="right" look="line" varTarget={splitOf} />
             </div>
-            {/* Hidden rather than unmounted while the Chief of Staff has the middle: a reply streaming keeps going. */}
-            <div className={foremanInCenter ? 'hidden' : 'contents'}>
+            {page}
+            {/* A stream can keep going while another page or the Chief of Staff has the middle. */}
+            <div className={page || foremanInCenter ? 'hidden' : 'contents'}>
                 <SimpleChatPane
                     chats={chats}
                     onChatsChange={changeChats}
@@ -151,7 +152,7 @@ export function SimpleWorkspace() {
                 />
             </div>
             {/* Open with the page, before the workspace is restored, it is simply there. */}
-            {agent && details.mounted && (
+            {!page && agent && details.mounted && (
                 <SimpleDetailsPane
                     agent={agent}
                     open={detailsOpen}
