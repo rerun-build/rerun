@@ -1,6 +1,6 @@
 {
     "systemChars": 49923,
-    "toolsChars": 75400,
+    "toolsChars": 75587,
     "sections": {
         "identity": 17125,
         "vocabulary": 229,
@@ -78,7 +78,7 @@
         "web_search": 659,
         "download": 409,
         "memory_write": 1123,
-        "memory_recall": 549,
+        "memory_recall": 736,
         "memory_delete": 293,
         "db_query": 862,
         "db_execute": 1442,

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { calledByBlock, privateSetupBlock, relayedBlock, userBlock, userLanguageBlock } from './turn-blocks.js'
+import { HITL_CANCELLED, type SecretRequestItem, serializeAnswers, serializeSecretResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { calledByBlock, privateSetupBlock, relayedBlock, skippedAnswersBlock, userBlock, userLanguageBlock } from './turn-blocks.js'
 
 describe('privateSetupBlock', () => {
     it('keeps the make-up private only where the hub asks it to', () => {
@@ -10,7 +11,31 @@ describe('privateSetupBlock', () => {
     })
 })
 
+const STRIPE_KEY: SecretRequestItem = { key: 'STRIPE_KEY', label: 'Stripe secret key' }
+
 describe('the blocks of a turn', () => {
+    it('takes a skipped question as an answer, never as a go-ahead', () => {
+        const block = skippedAnswersBlock(serializeAnswers([{ question: 'Format?', answers: [] }]))
+        expect(block).toContain('a skip is never a yes: state in one line the assumption you made in its place, deliver what they asked for')
+        expect(block).toContain('When it was a question (is this possible, did it work), answer it from what you know and what you can read, then end the turn')
+        expect(block).toContain('Until they ask for something to be built, every tool call after a skip only reads')
+        expect(block).toContain('even as a test you would clean up, is building what they did not ask for')
+        expect(block).toContain('Nothing is built, created, run or scheduled that they did not ask for')
+        expect(skippedAnswersBlock(serializeAnswers([{ question: 'Format?', answers: ['PDF'] }]))).toBe('')
+        expect(skippedAnswersBlock(serializeServiceSetupResult([{ slug: 'notion', name: 'Notion', outcome: 'skipped' }]))).toContain('<skipped_answers>')
+        expect(skippedAnswersBlock(serializeServiceSetupResult([{ slug: 'notion', name: 'Notion', outcome: 'connected' }]))).toBe('')
+    })
+
+    it.each(Object.entries(HITL_CANCELLED))('carries the rules of a skip when the %s card was closed without an answer, on the web as on mobile', (_kind, text) => {
+        expect(skippedAnswersBlock(text)).toContain('<skipped_answers>')
+    })
+
+    it('carries them for a key left out, and not for keys all given', () => {
+        expect(skippedAnswersBlock(serializeSecretResult([STRIPE_KEY], []))).toContain('<skipped_answers>')
+        expect(skippedAnswersBlock(serializeSecretResult([STRIPE_KEY], ['STRIPE_KEY']))).toBe('')
+        expect(skippedAnswersBlock('Thanks, carry on.')).toBe('')
+    })
+
     it('names the language of the user in the turn block of an install, and adds nothing without one', () => {
         expect(userLanguageBlock('French')).toMatch(/^<user_language>\nFrench: /)
         expect(userLanguageBlock(undefined)).toBe('')

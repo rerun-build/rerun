@@ -15,6 +15,7 @@ const { buildSystemPrompt: buildSystemPromptBlocks, checkinMemberInstructionsNot
 const { agentWith, buildSystemPrompt, promptAgent: agent } = await import('./__fixtures__/prompt-agent.js')
 const { dbTools } = await import('../tools/builtin/db.js')
 const { sharedDbTools } = await import('../tools/builtin/shared-db.js')
+const { memoryTools } = await import('../tools/builtin/memory.js')
 
 function agentWithVerbosity(verbosity: string, selfImprovementEnabled: boolean) {
     return { ...agent, config: agentConfigSchema.parse({ name: 'Prompt test', provider: 'rerun', verbosity, selfImprovement: { enabled: selfImprovementEnabled }, tools: { memory: false, db: false, schedule: false } }) }
@@ -85,7 +86,7 @@ describe('variables section', () => {
         expect(prompt).toContain('<variables>')
         expect(prompt).toContain('- FASTMOSS_API_KEY (yours)')
         expect(prompt).not.toContain('own-value')
-        expect(prompt).toContain('and that you do not already hold as one of your variables, call request_secret')
+        expect(prompt).toContain('Before you ask the user for a key, look here')
     })
 
     it('leaves the section out when the coworker holds no variable', async () => {
@@ -219,18 +220,14 @@ describe('skills section', () => {
         const prompt = await buildSystemPrompt(agentWith({ askUser: true }), { source: 'chat' })
         expect(prompt).toContain('The card never carries your explanation')
         expect(prompt).toContain('leaves the user with a bare card')
-        const without = await buildSystemPrompt(agentWith({ askUser: false, requestApproval: false }), { source: 'chat' })
+        const without = await buildSystemPrompt(agentWith({ askUser: false, requestApproval: false, suggestService: false, requestSecret: false }), { source: 'chat' })
         expect(without).not.toContain('The card never carries your explanation')
     })
 
-    it('takes a skipped question as an answer, never as a go-ahead', async () => {
+    it('keeps the rules of a skip out of the prompt: they ride with the message that skips', async () => {
         const prompt = await buildSystemPrompt(agentWith({ askUser: true }), { source: 'chat' })
         const section = prompt.slice(prompt.indexOf('<asking_the_user>'), prompt.indexOf('</asking_the_user>'))
-        expect(section).toContain('a skip is never a yes: state in one line the assumption you made in its place, deliver what they asked for')
-        expect(section).toContain('When it was a question (is this possible, did it work), answer it from what you know and what you can read, then end the turn')
-        expect(section).toContain('Until they ask for something to be built, every tool call after a skip only reads')
-        expect(section).toContain('even as a test you would clean up, is building what they did not ask for')
-        expect(section).toContain('Nothing is built, created, run or scheduled that they did not ask for')
+        expect(section).not.toContain('a skip is never a yes')
     })
 
     it('places the card below the message, whichever comes first in the reply', async () => {
@@ -440,6 +437,10 @@ describe('verbosity section', () => {
 })
 
 describe('memory routing', () => {
+    it('sends the coworker to its memory before it says it does not know', () => {
+        expect(memoryTools({ agent: { id: 'prompt-agent' } } as never).memory_recall.description).toContain('before ever saying you do not know')
+    })
+
     it('puts how-to knowledge in a skill and keeps memory as the fallback', async () => {
         const prompt = await buildSystemPrompt(agentWith({ memory: true, skills: true }), { source: 'chat' })
         expect(prompt).toContain('goes through the skill proposal described in your skills section, at the moment set there')

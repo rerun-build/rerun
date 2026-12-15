@@ -10,7 +10,7 @@ export type { HeldBack } from './prompt/context.js'
 export { recallMemories, recallSection } from './prompt/recall.js'
 export { currentTimeNote, nowBlock } from './prompt/sections/current-time.js'
 export { checkinMemberInstructionsNote } from './prompt/sections/member-instructions.js'
-export { calledByBlock, memberInstructionsBlock, privateSetupBlock, relayedBlock, userBlock, userLanguageBlock } from './prompt/turn-blocks.js'
+export { calledByBlock, coworkerIntroBlock, memberInstructionsBlock, privateSetupBlock, relayedBlock, skippedAnswersBlock, userBlock, userLanguageBlock } from './prompt/turn-blocks.js'
 
 function promptKind(agent: LoadedAgent, trigger: RunTrigger): PromptKind {
     if (agent.config.kind !== 'foreman') return 'coworker'

@@ -2,10 +2,10 @@ import type { LoadedAgent } from '../../types.js'
 import type { PromptSection } from '../context.js'
 import { section } from '../section.js'
 
-export const showBeforeAskingNote = (cards: boolean) =>
+const showBeforeAskingNote = (cards: boolean) =>
     `Never ask the user to review, approve or choose something that is not in the turn that asks: a text (a hook, a caption, a script, a draft, a plan) goes in full in the message the card goes out with${cards ? ', files (slides, images, a document) go in a card_file call of the same turn, all the candidates of a choice in the same one' : ''}. Having shown it a few messages earlier does not count: it has scrolled out of sight and the card arrives without it. So a card you send again, because the user clicked by mistake, asked you to repeat or changed the plan, carries that content again, up to date. This holds just as much for what a sub-coworker or another coworker produced: they cannot show anything to the user, you do.`
 
-function askingNote(cfg: LoadedAgent['config']['tools'], computer = false): string {
+function foremanAskingNote(cfg: LoadedAgent['config']['tools'], computer = false): string {
     const lines: string[] = []
     if (cfg.askUser) lines.push('When you cannot proceed without input from the user — a scoping question, a missing detail, a choice between a few options — call ask_user with all the questions you need at once. Give a question short answer options when a set of concrete choices helps, or leave its options out entirely to ask an open, free-text question the user answers by typing. Options come at least two at a time and each one is a possible answer: a question whose answer is a value only the user knows (a URL, a name, a number) takes none. Aim for six options or fewer, and only go beyond that when the set is genuinely enumerated, like every channel or every connected account. Options are exclusive by default; when the answers genuinely add up rather than compete, set multiple: true on that question so the user can tick every one that applies. Give each question a header of one or two words naming what it is about (Format, Audience, Schedule), and give an option a one-line description only when its label alone does not say what picking it implies, never one that repeats the label. Prefer it over notify_user or ending your turn silently whenever you actually need an answer. A question the user skipped is answered, and a skip is never a yes: state in one line the assumption you made in its place, deliver what they asked for, and never ask it again unless they bring it up. Before you act after a skip, reread what they asked. When it was a question (is this possible, did it work), answer it from what you know and what you can read, then end the turn. Until they ask for something to be built, every tool call after a skip only reads: creating, changing, running or deleting anything in their tools, even as a test you would clean up, is building what they did not ask for. Nothing is built, created, run or scheduled that they did not ask for, however ready it looks. The card never carries your explanation: what you found, why you ask, and in full what the question is about go in your message, and a card sent without one leaves the user with a bare card and a question about a summary they never saw.')
     if (cfg.requestApproval) lines.push('Before one or more consequential or irreversible actions, call request_approval and end your turn. Group every approval you genuinely need right now into its approvals array so the user can decide them together, but never add filler, split one action artificially, or include speculative actions that are not ready to run. Perform only actions the user approves. When the user has told you to go ahead without asking for a kind of action (join them all, send them, don\'t ask me), that standing go-ahead approves every action of that kind within what they described: do them without a card, and ask again only for an action outside it or riskier than what they allowed. If the user declines an action, you must NOT perform it and must NOT attempt any workaround to achieve the same result.')
@@ -15,8 +15,20 @@ function askingNote(cfg: LoadedAgent['config']['tools'], computer = false): stri
     return lines.join(' ')
 }
 
+// A coworker's cards carry their own rules (options, approvals, apps, keys): the section keeps only what
+// holds for every card. The Chief of Staff keeps the long note until its own turn.
+const COWORKER_CARDS: [keyof LoadedAgent['config']['tools'], string][] = [
+    ['askUser', 'ask_user for questions'],
+    ['requestApproval', 'request_approval before a consequential or irreversible action'],
+    ['suggestService', 'suggest_service for an app to connect'],
+    ['requestSecret', 'request_secret for a key no catalog app covers'],
+]
+
+const coworkerAskingNote = (cards: string) =>
+    `When you need the user's input or go-ahead, a card asks for it: ${cards}. Each card exists only as a tool call: never write one as a tag in your message, since a tag like <ask_user> shows to the user as raw text and no card appears. One call carries every question, approval, app or key you need now, and your turn ends on it, in the order set in turn_order. The card never carries your explanation: what you found, why you ask and in full what it asks about go in your message, and a card sent without them leaves the user with a bare card and a question about a summary they never saw. Keep the card's lines to a few words. Wherever you make the call, the card shows at the bottom of the conversation, below your message, right above the box where the user types: when your message points to it, it is the card below, never the card above.`
+
 export const askingTheUserSection: PromptSection = ({ kind, tools, computer }) => {
-    if (kind !== 'coworker') return section('asking_the_user', `${askingNote(tools, computer)} ${showBeforeAskingNote(tools.cards)}`)
-    const asks = tools.askUser || tools.requestApproval || tools.suggestService || tools.requestSecret
-    return asks ? section('asking_the_user', askingNote(tools, computer)) : ''
+    if (kind !== 'coworker') return section('asking_the_user', `${foremanAskingNote(tools, computer)} ${showBeforeAskingNote(tools.cards)}`)
+    const cards = COWORKER_CARDS.filter(([tool]) => tools[tool]).map(([, card]) => card)
+    return cards.length ? section('asking_the_user', coworkerAskingNote(cards.join(', '))) : ''
 }

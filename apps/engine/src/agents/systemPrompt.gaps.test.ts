@@ -55,7 +55,8 @@ vi.mock('../memory/store.js', () => ({
 
 const { beforeEach, describe, expect, it } = await import('vitest')
 const { agentConfigSchema } = await import('@rerun/contracts')
-const { buildSystemPrompt: buildSystemPromptBlocks, systemPromptText, recallMemories, recallSection } = await import('./systemPrompt.js')
+const { buildSystemPrompt: buildSystemPromptBlocks, coworkerIntroBlock, systemPromptText, recallMemories, recallSection } = await import('./systemPrompt.js')
+const { turnContext } = await import('../runtime/run/turn-message.js')
 const recallContext = async (agent: Parameters<typeof recallMemories>[0], userText: string, history?: ModelMessage[]) => recallSection(await recallMemories(agent, userText), history)
 const { contextTextPart, COWORKER_INTRO_MARKER } = await import('@rerun/contracts')
 
@@ -469,10 +470,15 @@ describe('buildSystemPrompt for the foreman', () => {
     // New coworker creates a coworker from a name, a look and a Box: the hub then opens its chat with
     // a hidden cue, and the coworker speaks first to ask what it should do (RER-909).
     it('has a coworker opened on the introduction cue speak first and ask what it should do', async () => {
-        const vocabulary = await vocabularyOf(true)
-        expect(vocabulary).toContain(`opens on the message ${COWORKER_INTRO_MARKER} was opened by Rerun`)
-        expect(vocabulary).toContain('ask what they want you to take care of')
+        expect(coworkerIntroBlock(true)).toContain('Rerun sent this message, not the user')
+        expect(coworkerIntroBlock(true)).toContain('ask what they want you to take care of')
+        expect(coworkerIntroBlock(false)).toBe('')
+        expect(await vocabularyOf(true)).not.toContain(COWORKER_INTRO_MARKER)
         expect(await buildSystemPrompt(foreman())).not.toContain(COWORKER_INTRO_MARKER)
+        const contextOf = (userText: string, coworker = true) => JSON.stringify(turnContext({ recall: '', stateUpdate: '', shared: false, author: undefined, memberInstructions: '', trigger: { source: 'chat' }, timezone: null, userText, coworker }).after)
+        expect(contextOf(COWORKER_INTRO_MARKER)).toContain('<coworker_intro>')
+        expect(contextOf('Hello')).not.toContain('<coworker_intro>')
+        expect(contextOf(COWORKER_INTRO_MARKER, false)).not.toContain('<coworker_intro>')
     })
 
     // New coworker sends what the user typed ("a coworker that…") as the first message of a coworker

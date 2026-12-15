@@ -26,7 +26,8 @@ export function memoryTools(ctx: RunContext): ToolSet {
             },
         }),
         memory_recall: tool({
-            description: 'Search your memories by semantic + keyword relevance. Memories fade over time when unused: dormant (faded) ones are excluded unless includeDormant is true.',
+            description:
+                'Search your memories by semantic + keyword relevance. Call it before answering anything about the user, past decisions or prior context, and before ever saying you do not know: your memory is the source of truth for what you have been told. Memories fade over time when unused: dormant (faded) ones are excluded unless includeDormant is true.',
             inputSchema: z.object({
                 query: z.string(),
                 limit: z.number().int().positive().max(20).default(5),

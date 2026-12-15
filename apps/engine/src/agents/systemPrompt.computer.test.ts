@@ -69,7 +69,6 @@ describe('computer section', () => {
         expect(section).toContain('never repeat it')
         expect(section).toContain('A one-time code works once')
         expect(section).toContain('request_takeover')
-        expect(prompt).toContain("or type them into a page with the computer tool's secret")
     })
 
     it('keeps handing a code to the user when the agent cannot ask for a secret', async () => {
