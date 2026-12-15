@@ -8,6 +8,9 @@ const SIGNED_OUT = 'claude 401: {"type":"error","error":{"type":"authentication_
 const SESSION_LIMIT = "You've hit your session limit · resets 4pm"
 const CREDITS = '402 Payment Required: {"error":"rerun_budget_exhausted"}'
 const THINKING_REPLAY = 'ProviderRefusedError: Provider returned error: messages.1.content.0: Invalid `signature` in `thinking` block. The block is bound to a different conversation.'
+const GOOGLE_QUOTA = 'AI_RetryError: Failed after 3 attempts. Last error: You exceeded your current quota, please check your plan and billing details. '
+const GEMINI_NO_FREE_TIER = `${GOOGLE_QUOTA}\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-4-carbon, description: Generate content requests per minute limit exceeded on Free Tier.\nPlease retry in 20m53s.`
+const GEMINI_PER_MINUTE = `${GOOGLE_QUOTA}\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier.\nPlease retry in 16s.`
 const TOOL_LOOP = 'Stopped: the coworker called mcp_search 20 times in a row with the same input and got the same answer each time.'
 
 const actions = () => ({ onRetry: jest.fn(), onReconnect: jest.fn(), onSwitchModel: jest.fn(), onConnect: jest.fn() })
@@ -52,6 +55,21 @@ describe('ErrorCard', () => {
         expect(screen.getByText('Try again')).toBeTruthy()
         await fireEvent.press(screen.getByText('Switch model'))
         expect(handlers.onSwitchModel).toHaveBeenCalled()
+    })
+
+    it('names a Gemini model Google leaves out of the free tier, and sends it to another model', async () => {
+        const handlers = actions()
+        await render(<ErrorCard message={GEMINI_NO_FREE_TIER} {...handlers} />)
+        expect(screen.getByText("Gemini 4 Carbon isn't in Google's free tier")).toBeTruthy()
+        expect(screen.getByText("Google's free tier doesn't include Gemini 4 Carbon. Turn on billing for your AI Studio key, or pick another model.")).toBeTruthy()
+        await fireEvent.press(screen.getByText('Switch model'))
+        expect(handlers.onSwitchModel).toHaveBeenCalled()
+    })
+
+    it('reads Google’s per-minute limit as a provider to retry in a moment', async () => {
+        await render(<ErrorCard message={GEMINI_PER_MINUTE} {...actions()} />)
+        expect(screen.getByText('Provider overloaded')).toBeTruthy()
+        expect(screen.queryByText(/usage limit/i)).toBeNull()
     })
 
     it('falls back to Try again where the screen offers no fix', async () => {

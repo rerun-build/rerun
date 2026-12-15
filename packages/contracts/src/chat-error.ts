@@ -121,6 +121,26 @@ export const PROVIDER_UNAUTHORIZED =
 // high demand." Shared with the engine's `classifyProviderError`.
 export const PROVIDER_OVERLOADED = /overloaded|rate.?limit|too many requests|at capacity|high demand|service unavailable/i
 
+// Google answers every quota with "You exceeded your current quota" (which `SUBSCRIPTION_LIMIT` reads
+// as a spent plan), then one line per quota the request ran into. A limit of 0 is a model the key's
+// tier does not serve at all (Gemini 4 Carbon on a free AI Studio key): waiting never brings it back,
+// and only a free-tier metric says that billing would. A per-minute quota frees up within the minute,
+// a per-day one is a spent allowance (RER-1158).
+export type GoogleQuota = { kind: 'model_excluded' | 'per_day' | 'per_minute'; model: string; freeTier: boolean }
+
+const GOOGLE_QUOTA_LINE = /quota exceeded for metric: generativelanguage\.googleapis\.com\/([^,\s]+), limit: (\d+), model: ([^,\s]+)(?:, description: ([^\n]*))?/gi
+
+export function googleQuotaOf(message: string): GoogleQuota | null {
+    const lines = [...message.matchAll(GOOGLE_QUOTA_LINE)].map(([, metric, limit, model, description = '']) => ({ limit: Number(limit), model: model!, freeTier: /free_tier/i.test(metric!), description: description.toLowerCase() }))
+    const quota = (kind: GoogleQuota['kind'], line: (typeof lines)[number]): GoogleQuota => ({ kind, model: line.model, freeTier: line.freeTier })
+    const excluded = lines.find(line => line.limit === 0)
+    if (excluded) return quota('model_excluded', excluded)
+    const daily = lines.find(line => line.description.includes('per day'))
+    if (daily) return quota('per_day', daily)
+    const perMinute = lines.find(line => line.description.includes('per minute'))
+    return perMinute ? quota('per_minute', perMinute) : null
+}
+
 // A conversation that no longer fits the model. Sending it again hits the same wall, so the way out
 // is a larger model or a fresh conversation. Shared with the engine's `classifyProviderError`.
 // The last one is `codex app-server` refusing a turn over 1,048,576 characters (JSON-RPC -32602).
@@ -182,6 +202,7 @@ export function classifyChatError(message: string): ChatErrorKind {
     if (m.includes('run_in_flight')) return 'run_in_flight'
     if (m.includes(SESSION_ARCHIVED)) return 'session_archived'
     if (m.includes(SESSION_NOT_FOUND) || m.includes(ENGINE_SESSION_NOT_FOUND)) return 'session_gone'
+    if (googleQuotaOf(m)?.kind === 'per_minute') return 'overloaded'
     if (SUBSCRIPTION_LIMIT.test(m)) return 'usage_limit'
     if (m.includes('interrupted: engine restarted') || m.includes('interrupted: claude sign-in renewed') || m.includes('ended the turn without a result')) return 'interrupted'
     if (PROVIDER_UNAUTHORIZED.test(m) || ANTHROPIC_KEY_NOT_SCOPED.test(m)) return 'unauthorized'

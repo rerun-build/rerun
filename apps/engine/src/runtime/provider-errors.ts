@@ -1,5 +1,5 @@
 import { APICallError, LoadAPIKeyError, RetryError } from 'ai'
-import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, urlHost, type Provider, type RunErrorCode } from '@rerun/contracts'
+import { ANTHROPIC_KEY_NOT_SCOPED, CHATGPT_SPEND_CAP, CHATGPT_WORKSPACE_CREDITS, CHATGPT_WORKSPACE_LIMIT, CONTEXT_WINDOW, googleQuotaOf, MODEL_NOT_IN_PLAN, OPENAI_API_CREDITS_USED_UP, PROVIDER_OVERLOADED, PROVIDER_UNAUTHORIZED, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES, stripErrorPrefix, SUBSCRIPTION_LIMIT, urlHost, type Provider, type RunErrorCode } from '@rerun/contracts'
 import { parseJsonOr } from '../lib/json.js'
 import { isRerunBudgetError } from './budget-latch.js'
 
@@ -203,6 +203,12 @@ export function classifyProviderError(provider: Provider, error: unknown): RunEr
     // Both CLIs surface a spent subscription as free text on a generic error, with no status code
     // and no error kind of their own. Claude Code names the window that ran out rather than saying
     // "usage limit" at all: "You've hit your session limit · resets 3pm".
+    // Google words every quota as a spent one: a per-minute quota frees up on its own (`googleFetch`
+    // already waited for it), a model outside the key's tier never does, so neither is paused for
+    // like a plan's window.
+    const googleQuota = googleQuotaOf(text)?.kind
+    if (googleQuota === 'model_excluded') return RUN_ERROR_CODES.modelNotInPlan
+    if (googleQuota === 'per_minute') return RUN_ERROR_CODES.overloaded
     if (MODEL_NOT_IN_PLAN.test(text)) return RUN_ERROR_CODES.modelNotInPlan
     if (SUBSCRIPTION_LIMIT.test(text)) return RUN_ERROR_CODES.usageLimit
     if (LoadAPIKeyError.isInstance(error)) return RUN_ERROR_CODES.unauthorized

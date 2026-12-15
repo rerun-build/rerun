@@ -68,7 +68,8 @@
             "opencode": "تم بلوغ حد OpenCode Go",
             "openaiCredits": "نفد رصيد OpenAI API",
             "anthropicCredits": "نفد رصيد Anthropic API",
-            "grokNoSubscription": "لا يوجد اشتراك Grok"
+            "grokNoSubscription": "لا يوجد اشتراك Grok",
+            "googleFreeTier": "{model} غير متاح في المستوى المجاني من Google"
         },
         "messages": {
             "openaiCredits": "لم يتبقَّ أي رصيد في حسابك على OpenAI API. أضف رصيدًا على platform.openai.com، أو انقل هذا الزميل إلى نموذج آخر.",
@@ -91,7 +92,8 @@
             "model": "بلغت خطة {plan} حد {model}. لا تزال نماذج {plan} الأخرى تعمل: انتقل إلى أحدها.",
             "sessionResets": "استنفدت خطة {plan} نافذة الاستخدام الحالية. تتجدد في {resetsAt}؛ انقل هذا الزميل إلى نموذج آخر في الأثناء.",
             "session": "استنفدت خطة {plan} نافذة الاستخدام الحالية. تتجدد تلقائيًا؛ انقل هذا الزميل إلى نموذج آخر في الأثناء.",
-            "grokNoSubscription": "لا يملك حساب xAI هذا اشتراك Grok يشمل Grok Build. اشترك عبر grok.com، أو انقل هذا الزميل إلى مزوّد آخر."
+            "grokNoSubscription": "لا يملك حساب xAI هذا اشتراك Grok يشمل Grok Build. اشترك عبر grok.com، أو انقل هذا الزميل إلى مزوّد آخر.",
+            "googleFreeTier": "لا يتضمن المستوى المجاني من Google النموذج {model}. فعّل الفوترة لمفتاح AI Studio الخاص بك، أو اختر نموذجًا آخر."
         }
     }
 }

@@ -68,7 +68,8 @@
             "opencode": "OpenCode Go-limiet bereikt",
             "openaiCredits": "OpenAI API-tegoed op",
             "anthropicCredits": "Anthropic API-tegoed op",
-            "grokNoSubscription": "Geen Grok-abonnement"
+            "grokNoSubscription": "Geen Grok-abonnement",
+            "googleFreeTier": "{model} zit niet in de gratis laag van Google"
         },
         "messages": {
             "openaiCredits": "Je OpenAI API-account heeft geen tegoed meer. Voeg credits toe op platform.openai.com, of zet deze coworker op een ander model.",
@@ -91,7 +92,8 @@
             "weekly": "Je {plan}-abonnement heeft zijn weeklimiet bereikt. Zet deze coworker op een ander model tot de nieuwe week begint.",
             "model": "Je {plan}-abonnement heeft zijn limiet voor {model} bereikt. De andere {plan}-modellen werken nog: stap over op een daarvan.",
             "sessionResets": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich weer om {resetsAt}; zet deze coworker in de tussentijd op een ander model.",
-            "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model."
+            "session": "Je {plan}-abonnement heeft het huidige gebruiksvenster opgemaakt. Het vult zich vanzelf weer; zet deze coworker in de tussentijd op een ander model.",
+            "googleFreeTier": "De gratis laag van Google bevat {model} niet. Zet facturering aan voor je AI Studio-sleutel, of kies een ander model."
         }
     }
 }

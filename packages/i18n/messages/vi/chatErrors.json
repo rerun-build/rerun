@@ -68,7 +68,8 @@
             "opencode": "Đã đạt giới hạn OpenCode Go",
             "openaiCredits": "Đã dùng hết credit OpenAI API",
             "anthropicCredits": "Đã dùng hết credit Anthropic API",
-            "grokNoSubscription": "Chưa đăng ký Grok"
+            "grokNoSubscription": "Chưa đăng ký Grok",
+            "googleFreeTier": "{model} không có trong gói miễn phí của Google"
         },
         "messages": {
             "openaiCredits": "Tài khoản OpenAI API của bạn đã hết credit. Hãy thêm credit tại platform.openai.com, hoặc chuyển coworker này sang model khác.",
@@ -91,7 +92,8 @@
             "weekly": "Gói {plan} của bạn đã đạt giới hạn hằng tuần. Hãy chuyển coworker này sang model khác cho đến khi sang tuần mới.",
             "model": "Gói {plan} của bạn đã đạt giới hạn {model}. Các model {plan} khác vẫn chạy được: hãy chuyển sang một trong số đó.",
             "sessionResets": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ được nạp lại lúc {resetsAt}; trong lúc đó hãy chuyển coworker này sang model khác.",
-            "session": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ tự nạp lại; trong lúc đó hãy chuyển coworker này sang model khác."
+            "session": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ tự nạp lại; trong lúc đó hãy chuyển coworker này sang model khác.",
+            "googleFreeTier": "Gói miễn phí của Google không bao gồm {model}. Hãy bật thanh toán cho khóa AI Studio của bạn, hoặc chọn mô hình khác."
         }
     }
 }

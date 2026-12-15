@@ -68,7 +68,8 @@
             "opencode": "Limite di OpenCode Go raggiunto",
             "openaiCredits": "Crediti API OpenAI esauriti",
             "anthropicCredits": "Crediti API Anthropic esauriti",
-            "grokNoSubscription": "Nessun abbonamento Grok"
+            "grokNoSubscription": "Nessun abbonamento Grok",
+            "googleFreeTier": "{model} non è incluso nel livello gratuito di Google"
         },
         "messages": {
             "openaiCredits": "Il tuo account API OpenAI non ha più crediti. Aggiungi crediti su platform.openai.com, oppure passa questo coworker a un altro modello.",
@@ -91,7 +92,8 @@
             "weekly": "Il tuo piano {plan} ha raggiunto il limite settimanale. Passa questo coworker a un altro modello fino al cambio di settimana.",
             "model": "Il tuo piano {plan} ha raggiunto il limite {model}. Gli altri modelli {plan} funzionano ancora: passa a uno di quelli.",
             "sessionResets": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica alle {resetsAt}; nel frattempo passa questo coworker a un altro modello.",
-            "session": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica da sola; nel frattempo passa questo coworker a un altro modello."
+            "session": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica da sola; nel frattempo passa questo coworker a un altro modello.",
+            "googleFreeTier": "Il livello gratuito di Google non include {model}. Attiva la fatturazione per la tua chiave AI Studio, oppure scegli un altro modello."
         }
     }
 }

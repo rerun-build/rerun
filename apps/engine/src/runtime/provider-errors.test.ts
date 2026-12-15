@@ -221,6 +221,32 @@ describe('classifyProviderError', () => {
         const rateLimited = apiError({ statusCode: 429, message: 'You exceeded your current quota, please check your plan and billing details.', isRetryable: true })
         expect(classifyProviderError('google', rateLimited)).toBe(RUN_ERROR_CODES.overloaded)
     })
+
+    // Google's 429s as a customer's box received them (RER-1158): the lines under the sentence say
+    // which quota ran out. A model with a limit of 0 is out of the free tier and never comes back.
+    describe('Google quota lines', () => {
+        const head = 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. '
+        const perMinute = `${head}\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 16.049627195s.`
+        const perDay = `${head}\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 20, model: gemini-3.6-flash, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 25m50.372990791s.`
+        const noFreeTier = `${head}\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-4-carbon, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-4-carbon, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 20m53.732797536s.`
+        const refused = (message: string) => afterRetries(apiError({ statusCode: 429, message, isRetryable: true }))
+
+        it('reads the per-minute limit as a rate limit', () => {
+            expect(classifyProviderError('google', refused(perMinute))).toBe(RUN_ERROR_CODES.overloaded)
+        })
+
+        it('keeps the per-day limit a usage limit', () => {
+            expect(classifyProviderError('google', refused(perDay))).toBe(RUN_ERROR_CODES.usageLimit)
+        })
+
+        it('reads a model with no free-tier quota as one the key does not include', () => {
+            expect(classifyProviderError('google', refused(noFreeTier))).toBe(RUN_ERROR_CODES.modelNotInPlan)
+        })
+
+        it('reads a model with no paid quota as one the key does not include too', () => {
+            expect(classifyProviderError('google', refused(noFreeTier.replaceAll('_free_tier_', '_paid_tier_')))).toBe(RUN_ERROR_CODES.modelNotInPlan)
+        })
+    })
 })
 
 describe('openAiCreditsError', () => {

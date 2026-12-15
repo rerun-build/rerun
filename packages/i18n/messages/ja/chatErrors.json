@@ -68,7 +68,8 @@
             "opencode": "OpenCode Goの上限に達しました",
             "openaiCredits": "OpenAI APIのクレジットを使い切りました",
             "anthropicCredits": "Anthropic APIのクレジットを使い切りました",
-            "grokNoSubscription": "Grokのサブスクリプションがありません"
+            "grokNoSubscription": "Grokのサブスクリプションがありません",
+            "googleFreeTier": "{model}はGoogleの無料枠に含まれていません"
         },
         "messages": {
             "openaiCredits": "OpenAI APIアカウントのクレジットが残っていません。platform.openai.comでクレジットを追加するか、このコワーカーを別のモデルに切り替えてください。",
@@ -91,7 +92,8 @@
             "weekly": "{plan}プランが週間上限に達しました。週が切り替わるまで、このコワーカーを別のモデルに切り替えてください。",
             "model": "{plan}プランが{model}の上限に達しました。{plan}の他のモデルは引き続き使えるので、そのいずれかに切り替えてください。",
             "sessionResets": "{plan}プランの現在の使用枠を使い切りました。{resetsAt}に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
-            "session": "{plan}プランの現在の使用枠を使い切りました。自動的に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。"
+            "session": "{plan}プランの現在の使用枠を使い切りました。自動的に回復します。それまでは、このコワーカーを別のモデルに切り替えてください。",
+            "googleFreeTier": "Googleの無料枠には{model}が含まれていません。AI Studioキーの課金を有効にするか、別のモデルを選択してください。"
         }
     }
 }

@@ -27,6 +27,7 @@ import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
 import { opencodeLanguageModel } from './opencode.js'
 import { grokLanguageModel } from './grok.js'
 import { customEndpointFetch } from './custom-endpoint-fetch.js'
+import { googleFetch } from './google-fetch.js'
 import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
 import { opencodeChatReasoningMiddleware, opencodeUsageMiddleware } from './opencode-stream.js'
 import { agentProcessEnv } from './process-env.js'
@@ -373,7 +374,7 @@ function registryProvider(agent: LoadedAgent, provider: Provider, tools?: ToolSe
         case 'openai':
             return createOpenAI(openaiOptions(agent, e.OPENAI_API_KEY))
         case 'google':
-            return createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY ?? e.GOOGLE_API_KEY })
+            return createGoogleGenerativeAI({ apiKey: e.GOOGLE_GENERATIVE_AI_API_KEY ?? e.GOOGLE_API_KEY, fetch: googleFetch() })
         case 'openrouter':
             return openaiChat(openrouterCompatibleOptions(agent, 'openrouter'))
         default:

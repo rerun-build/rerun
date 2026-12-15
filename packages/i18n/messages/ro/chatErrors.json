@@ -68,7 +68,8 @@
             "opencode": "Limita OpenCode Go atinsă",
             "openaiCredits": "Creditele OpenAI API s-au epuizat",
             "anthropicCredits": "Creditele Anthropic API s-au epuizat",
-            "grokNoSubscription": "Niciun abonament Grok"
+            "grokNoSubscription": "Niciun abonament Grok",
+            "googleFreeTier": "{model} nu este inclus în nivelul gratuit Google"
         },
         "messages": {
             "openaiCredits": "Contul dumneavoastră OpenAI API nu mai are credite. Adăugați credite pe platform.openai.com sau treceți acest coworker la alt model.",
@@ -91,7 +92,8 @@
             "weekly": "Planul dumneavoastră {plan} a atins limita săptămânală. Treceți acest coworker la alt model până la începutul săptămânii următoare.",
             "model": "Planul dumneavoastră {plan} a atins limita pentru {model}. Celelalte modele {plan} încă funcționează: treceți la unul dintre ele.",
             "sessionResets": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă la {resetsAt}; între timp, treceți acest coworker la alt model.",
-            "session": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă automat; între timp, treceți acest coworker la alt model."
+            "session": "Planul dumneavoastră {plan} și-a epuizat fereastra de utilizare curentă. Se reîncarcă automat; între timp, treceți acest coworker la alt model.",
+            "googleFreeTier": "Nivelul gratuit Google nu include {model}. Activează facturarea pentru cheia ta AI Studio sau alege alt model."
         }
     }
 }
