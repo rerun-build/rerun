@@ -779,7 +779,39 @@
             "unlistedTitle": "Yukarıda listelenmeyen bir numara",
             "unlistedHint": "Müşteriler, tedarikçiler, yeni gelen herkes",
             "everyone": "Numaradaki tüm coworker'lar",
-            "nobody": "Hiç kimse, yok say"
+            "nobody": "Hiç kimse, yok say",
+            "coworkers": "Coworker'lar",
+            "reach": "{seen}/{total} sohbeti görüyor",
+            "readOnly": "Salt okunur",
+            "coworkersHint": "Her biri neyi okur, yanıt verir mi",
+            "sendersHint": "Mesajları seçilen coworker'ı uyandırır",
+            "anyoneElseHint": "Yazan diğer tüm numaralar"
+        },
+        "access": {
+            "seesOf": "{count}/{total} sohbeti görüyor",
+            "hideAll": "Tümünü gizle",
+            "showAll": "Tümünü göster",
+            "hide": "Gizle: {name}",
+            "show": "Göster: {name}",
+            "keyword": "Anahtar kelime",
+            "removeKeyword": "Kaldır: {word}",
+            "anyWord": "Herhangi bir kelime",
+            "anyType": "Herhangi bir tür",
+            "type": {
+                "text": "Metin",
+                "voice": "Sesli mesaj",
+                "document": "Belge",
+                "image": "Görsel"
+            },
+            "canReply": "Yanıt verebilir",
+            "wakesOn": "Şunlarla uyanır",
+            "wakesOnHint": "Yalnızca eşleşen mesajlar",
+            "chats": "Okuduğu sohbetler",
+            "chatsHint": "Gizlenen sohbet gizli kalır",
+            "replies": "Yanıt verir",
+            "repliesHint": "Kapalıyken yalnızca okur",
+            "group": "Grup",
+            "noChats": "Henüz sohbet yok"
         }
     },
     "subscriptionOffer": {

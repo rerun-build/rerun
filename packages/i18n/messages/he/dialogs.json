@@ -779,7 +779,39 @@
             "unlistedTitle": "מספר שלא מופיע ברשימה למעלה",
             "unlistedHint": "לקוחות, ספקים, כל מי שחדש",
             "everyone": "כל העמיתים במספר הזה",
-            "nobody": "אף אחד, להתעלם"
+            "nobody": "אף אחד, להתעלם",
+            "coworkers": "עמיתים",
+            "reach": "רואה {seen} מתוך {total} שיחות",
+            "readOnly": "קריאה בלבד",
+            "coworkersHint": "מה כל אחד קורא, והאם הוא עונה",
+            "sendersHint": "ההודעות שלהם מעירות את העמית שנבחר",
+            "anyoneElseHint": "כל מספר אחר שכותב"
+        },
+        "access": {
+            "seesOf": "רואה {count} מתוך {total} שיחות",
+            "hideAll": "הסתר הכול",
+            "showAll": "הצג הכול",
+            "hide": "להסתיר את {name}",
+            "show": "להציג את {name}",
+            "keyword": "מילת מפתח",
+            "removeKeyword": "להסיר את {word}",
+            "anyWord": "כל מילה",
+            "anyType": "כל סוג",
+            "type": {
+                "text": "טקסט",
+                "voice": "קול",
+                "document": "מסמך",
+                "image": "תמונה"
+            },
+            "canReply": "יכול לענות",
+            "wakesOn": "מה מעיר אותו",
+            "wakesOnHint": "רק ההודעות שתואמות",
+            "chats": "שיחות שהוא קורא",
+            "chatsHint": "שיחה מוסתרת נשארת פרטית",
+            "replies": "עונה",
+            "repliesHint": "כשכבוי, הוא רק קורא",
+            "group": "קבוצה",
+            "noChats": "אין עדיין שיחות"
         }
     },
     "subscriptionOffer": {

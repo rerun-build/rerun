@@ -105,6 +105,7 @@ describe('WhatsApp Pro dialog', () => {
         label: 'Le Comptoir',
         senders: [{ id: 'r1', name: 'Deniz', number: '+905330002207', agentId: 'a-sales' }],
         unlisted: { kind: 'everyone' },
+        access: {},
         coworkers: [
             { id: 'a-chief', name: 'Chief of Staff' },
             { id: 'a-sales', name: 'Sales' },
@@ -168,6 +169,57 @@ describe('WhatsApp Pro dialog', () => {
         await act(async () => document.querySelector<HTMLFormElement>('[data-slot=dialog-content] form')?.requestSubmit())
         expect(senderRouting.onAdd).not.toHaveBeenCalled()
         expect(document.querySelector('[data-slot=dialog-content]')?.textContent).toContain('Pick the coworker who answers them.')
+    })
+})
+
+describe('WhatsApp Pro, what a coworker reads', () => {
+    const CHATS = [
+        { id: 'site@g.us', name: 'Chantier Lyon', kind: 'group' as const },
+        { id: 'family@g.us', name: 'Famille', kind: 'group' as const },
+    ]
+    const ACCESS_VIEW: SenderRoutingProps['view'] = { connectionId: 'c1', label: 'Le Comptoir', senders: [], unlisted: { kind: 'everyone' }, access: {}, coworkers: [{ id: 'a-front', name: 'Reception' }] }
+
+    const showAccess = (access: Record<string, unknown>, onChange: (agentId: string, access: unknown) => void) =>
+        act(() =>
+            root.render(
+                <WhatsappProDialogView
+                    open
+                    {...handlers}
+                    overview={overview('whatsapp')}
+                    screen={{ kind: 'access', connectionId: 'c1', label: 'Le Comptoir', agentId: 'a-front' }}
+                    pending={null}
+                    error={null}
+                    defaultCountry="FR"
+                    defaultMethod="qr"
+                    onSubmitNumber={noop}
+                    onNewCode={noop}
+                    onSwitchMethod={noop}
+                    senderRouting={{ view: { ...ACCESS_VIEW!, access: { 'a-front': access as never } }, onOpen: noop, onAdd: vi.fn(async () => true), onRouteAgent: noop, onRemove: noop, onUnlisted: noop }}
+                    chatAccess={{ chats: CHATS, onOpen: noop, onChange }}
+                />
+            )
+        )
+    const OPEN = { chats: null, hidden: [], keywords: [], types: [], readOnly: false }
+    const click = (label: string) => act(async () => document.querySelector<HTMLButtonElement>(`button[aria-label="${label}"]`)?.click())
+
+    it('hides one chat and leaves every other one, new ones included', async () => {
+        const onChange = vi.fn()
+        showAccess(OPEN, onChange)
+        await click('Hide Famille')
+        expect(onChange).toHaveBeenLastCalledWith('a-front', { ...OPEN, hidden: ['family@g.us'] })
+    })
+
+    it('gives only the chats shown after Hide all, and every chat back with Show all', async () => {
+        const onChange = vi.fn()
+        showAccess(OPEN, onChange)
+        await click('Hide all')
+        expect(onChange).toHaveBeenLastCalledWith('a-front', { ...OPEN, chats: [] })
+
+        showAccess({ ...OPEN, chats: [] }, onChange)
+        await click('Show Chantier Lyon')
+        expect(onChange).toHaveBeenLastCalledWith('a-front', { ...OPEN, chats: ['site@g.us'] })
+        await click('Show all')
+        expect(onChange).toHaveBeenLastCalledWith('a-front', OPEN)
     })
 })
 

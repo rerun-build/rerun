@@ -779,7 +779,39 @@
             "unlistedTitle": "未列在上方的號碼",
             "unlistedHint": "客戶、供應商或任何新聯絡人",
             "everyone": "這個號碼上的所有同事",
-            "nobody": "無人回覆，忽略"
+            "nobody": "無人回覆，忽略",
+            "coworkers": "同事",
+            "reach": "可檢視 {total} 個對話中的 {seen} 個",
+            "readOnly": "唯讀",
+            "coworkersHint": "每位同事讀取哪些內容，以及是否回覆",
+            "sendersHint": "他們的訊息會喚醒所選的同事",
+            "anyoneElseHint": "其他所有傳訊息的號碼"
+        },
+        "access": {
+            "seesOf": "可檢視 {total} 個對話中的 {count} 個",
+            "hideAll": "全部隱藏",
+            "showAll": "全部顯示",
+            "hide": "隱藏 {name}",
+            "show": "顯示 {name}",
+            "keyword": "關鍵字",
+            "removeKeyword": "移除 {word}",
+            "anyWord": "任何字詞",
+            "anyType": "任何類型",
+            "type": {
+                "text": "文字",
+                "voice": "語音",
+                "document": "文件",
+                "image": "圖片"
+            },
+            "canReply": "可以回覆",
+            "wakesOn": "喚醒條件",
+            "wakesOnHint": "僅限符合的訊息",
+            "chats": "可讀取的對話",
+            "chatsHint": "隱藏的對話會保持私密",
+            "replies": "回覆",
+            "repliesHint": "關閉時僅讀取",
+            "group": "群組",
+            "noChats": "還沒有對話"
         }
     },
     "subscriptionOffer": {

@@ -9,12 +9,12 @@ import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
-import { PanelScroller } from '@/components/ui/panel-list'
+import { PanelScroller, PanelSection } from '@/components/ui/panel-list'
 import { PANEL_CARD } from '@/components/ui/panel-row'
 import { PhoneNumberInput } from '@/components/ui/phone-number-input'
 import { Select, SelectContent, SelectItem, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
-import { AlertCircleIcon, ArrowRightIcon, PlusIcon, XIcon } from '@/lib/icons'
+import { AlertCircleIcon, ArrowRightIcon, ChevronRightIcon, EyeIcon, LockIcon, PlusIcon, XIcon } from '@/lib/icons'
 import { countryOfTyped, formatE164, toE164 } from '@/lib/phone/normalize'
 import { cn } from '@/lib/utils'
 import { AccountAvatar } from './PaidAppViews'
@@ -24,6 +24,11 @@ const EVERYONE = 'everyone'
 const NOBODY = 'nobody'
 
 export type NewSender = { number: string; name: string | null; agentId: string }
+
+// What a coworker reads on the number, shown on its row: the chats it sees, and whether it may reply.
+export type CoworkerReach = { seen: number; total: number; readOnly: boolean }
+// `reachOf` is null while the chats of the number load.
+type CoworkerAccessEntry = { reachOf: (agentId: string) => CoworkerReach | null; onOpen: (agentId: string) => void }
 
 type WhatsappRoutingScreenProps = {
     routing: SenderRoutingView | null
@@ -35,11 +40,12 @@ type WhatsappRoutingScreenProps = {
     onRouteAgent: (route: SenderRoute, agentId: string) => void
     onRemove: (route: SenderRoute) => void
     onUnlisted: (unlisted: UnlistedRoute) => void
+    coworkerAccess?: CoworkerAccessEntry
 }
 
 // Who answers on a WhatsApp number the whole team shares: each sender listed wakes their coworker,
 // anyone else the default one. Every choice is saved as it is made.
-export function WhatsappRoutingScreen({ routing, defaultCountry, pending, error, onAdd, onRouteAgent, onRemove, onUnlisted }: WhatsappRoutingScreenProps) {
+export function WhatsappRoutingScreen({ routing, defaultCountry, pending, error, onAdd, onRouteAgent, onRemove, onUnlisted, coworkerAccess }: WhatsappRoutingScreenProps) {
     const t = useTranslations('dialogs.whatsappPro.routing')
     if (!routing)
         return error ? (
@@ -50,11 +56,17 @@ export function WhatsappRoutingScreen({ routing, defaultCountry, pending, error,
             <RoutingSkeleton />
         )
     const { coworkers, unlisted } = routing
+    const holders = coworkers.filter(coworker => routing.access[coworker.id])
 
     return (
         <PanelScroller className="space-y-4 p-4">
             {error && <RoutingError error={error} />}
-            <Field label={t('senders')}>
+            {coworkerAccess && holders.length > 0 && (
+                <PanelSection label={t('coworkers')} description={t('coworkersHint')}>
+                    <CoworkerRows coworkers={holders} entry={coworkerAccess} />
+                </PanelSection>
+            )}
+            <PanelSection label={t('senders')} description={t('sendersHint')}>
                 <div className="space-y-1.5">
                     {routing.senders.map(route => {
                         const name = route.name ?? formatE164(route.number)
@@ -69,8 +81,8 @@ export function WhatsappRoutingScreen({ routing, defaultCountry, pending, error,
                     })}
                     {coworkers.length > 0 && <AddSender coworkers={coworkers} defaultCountry={defaultCountry} pending={pending === 'add'} onAdd={onAdd} />}
                 </div>
-            </Field>
-            <Field label={t('anyoneElse')}>
+            </PanelSection>
+            <PanelSection label={t('anyoneElse')} description={t('anyoneElseHint')}>
                 <RoutingCard
                     leading={
                         <span className="flex min-w-0 flex-1 flex-col">
@@ -96,12 +108,39 @@ export function WhatsappRoutingScreen({ routing, defaultCountry, pending, error,
                     />
                     <span className="size-8 shrink-0 max-sm:hidden" />
                 </RoutingCard>
-            </Field>
+            </PanelSection>
         </PanelScroller>
     )
 }
 
-function RoutingError({ error }: { error: string }) {
+function CoworkerRows({ coworkers, entry }: { coworkers: RoutingCoworker[]; entry: CoworkerAccessEntry }) {
+    const t = useTranslations('dialogs.whatsappPro.routing')
+    return (
+        <div className="space-y-1.5">
+            {coworkers.map(coworker => {
+                const reach = entry.reachOf(coworker.id)
+                return (
+                    <button key={coworker.id} type="button" onClick={() => entry.onOpen(coworker.id)} className={cn(PANEL_CARD, 'flex w-full items-center gap-3 p-3 text-start transition-colors hover:bg-accent/40')}>
+                        <AgentBuddy agentId={coworker.id} size={32} animated={false} facing="right" />
+                        <span className="min-w-0 flex-1 truncate text-sm font-medium">{coworker.name}</span>
+                        {reach ? (
+                            <span className="flex shrink-0 items-center gap-1 text-xs text-muted-foreground tabular-nums" aria-label={t('reach', { seen: reach.seen, total: reach.total })}>
+                                <EyeIcon className="size-3.5" />
+                                {reach.seen}/{reach.total}
+                            </span>
+                        ) : (
+                            <Skeleton className="h-3.5 w-9 shrink-0" />
+                        )}
+                        {reach?.readOnly && <LockIcon className="size-3.5 shrink-0 text-muted-foreground" aria-label={t('readOnly')} />}
+                        <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
+                    </button>
+                )
+            })}
+        </div>
+    )
+}
+
+export function RoutingError({ error }: { error: string }) {
     return (
         <Alert variant="danger">
             <AlertCircleIcon />

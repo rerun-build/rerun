@@ -779,7 +779,39 @@
             "unlistedTitle": "위 목록에 없는 번호",
             "unlistedHint": "고객, 공급업체, 새로운 연락처",
             "everyone": "이 번호의 모든 동료",
-            "nobody": "답장 안 함, 무시"
+            "nobody": "답장 안 함, 무시",
+            "coworkers": "동료",
+            "reach": "대화 {total}개 중 {seen}개 확인",
+            "readOnly": "읽기 전용",
+            "coworkersHint": "각 동료가 읽는 내용과 답장 여부",
+            "sendersHint": "이들의 메시지가 선택한 동료를 깨워요",
+            "anyoneElseHint": "메시지를 보내는 다른 모든 번호"
+        },
+        "access": {
+            "seesOf": "대화 {total}개 중 {count}개 확인",
+            "hideAll": "모두 숨기기",
+            "showAll": "모두 표시",
+            "hide": "{name} 숨기기",
+            "show": "{name} 표시",
+            "keyword": "키워드",
+            "removeKeyword": "{word} 제거",
+            "anyWord": "모든 단어",
+            "anyType": "모든 유형",
+            "type": {
+                "text": "텍스트",
+                "voice": "음성",
+                "document": "문서",
+                "image": "이미지"
+            },
+            "canReply": "답장 가능",
+            "wakesOn": "깨우는 조건",
+            "wakesOnHint": "조건에 맞는 메시지만",
+            "chats": "읽는 대화",
+            "chatsHint": "숨긴 대화는 비공개로 유지돼요",
+            "replies": "답장",
+            "repliesHint": "끄면 읽기만 해요",
+            "group": "그룹",
+            "noChats": "아직 대화가 없어요"
         }
     },
     "subscriptionOffer": {

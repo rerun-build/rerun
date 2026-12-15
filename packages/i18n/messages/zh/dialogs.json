@@ -779,7 +779,39 @@
             "unlistedTitle": "未在上方列出的号码",
             "unlistedHint": "客户、供应商或任何新联系人",
             "everyone": "该号码上的所有同事",
-            "nobody": "无人回复，忽略"
+            "nobody": "无人回复，忽略",
+            "coworkers": "同事",
+            "reach": "可查看 {total} 个聊天中的 {seen} 个",
+            "readOnly": "只读",
+            "coworkersHint": "每位同事读取哪些内容，以及是否回复",
+            "sendersHint": "他们的消息会唤醒所选同事",
+            "anyoneElseHint": "其他所有发消息的号码"
+        },
+        "access": {
+            "seesOf": "可查看 {total} 个聊天中的 {count} 个",
+            "hideAll": "全部隐藏",
+            "showAll": "全部显示",
+            "hide": "隐藏 {name}",
+            "show": "显示 {name}",
+            "keyword": "关键词",
+            "removeKeyword": "移除 {word}",
+            "anyWord": "任意词",
+            "anyType": "任意类型",
+            "type": {
+                "text": "文本",
+                "voice": "语音",
+                "document": "文档",
+                "image": "图片"
+            },
+            "canReply": "可以回复",
+            "wakesOn": "唤醒条件",
+            "wakesOnHint": "仅匹配的消息",
+            "chats": "可读取的聊天",
+            "chatsHint": "隐藏的聊天保持私密",
+            "replies": "回复",
+            "repliesHint": "关闭后仅读取",
+            "group": "群组",
+            "noChats": "暂无聊天"
         }
     },
     "subscriptionOffer": {
