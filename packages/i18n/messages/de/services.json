@@ -137,6 +137,10 @@
                 "title": "Server nicht erreichbar.",
                 "detail": "Unter {host} antwortet nichts."
             },
+            "blocked": {
+                "title": "{name} blockiert {brand}.",
+                "detail": "Sein Bot-Schutz weist die Server von {brand} ab. Bitte den Betreiber, sie durchzulassen, oder führe es auf einem verknüpften Computer aus."
+            },
             "outage": {
                 "title": "{name} antwortet nicht.",
                 "detail": "Schlüssel bleibt gespeichert. Versuche es in einer Minute erneut."

@@ -319,6 +319,7 @@
     "serviceKeyMasked": "Bu anahtar maskelenmiş görünüyor. Tam anahtarı {name} üzerinden kopyalayıp tekrar deneyin.",
     "serviceKeyForbidden": "Eksik izin: bu anahtar {name} hesabınızı okuyamıyor. Anahtara gereken erişimi verip tekrar deneyin.",
     "serviceUnreachable": "Sunucuya erişilemiyor: {host} adresinden yanıt gelmiyor. Adresi kontrol edip tekrar deneyin.",
+    "serviceBlocked": "{name}, {brand} sunucularını engelliyor: bot koruması (Cloudflare) onları geri çeviriyor. Sahibinden izin vermesini isteyin veya bağlı bir bilgisayarda çalıştırın.",
     "serviceConnectionFailed": "{name} bağlantı testini geçemedi: {reason}",
     "serviceCredentialNotJson": "{field} geçerli bir JSON değil. {name} tarafından verilen dosyanın tüm içeriğini yapıştırın veya dosyanın kendisini bırakın.",
     "serviceNeedsEngineUpdate": "{name}, workspace'inizin makinesinin daha yeni bir sürümünü gerektiriyor. Makine bir sonraki güncellemesiyle bu sürüme geçecek.",

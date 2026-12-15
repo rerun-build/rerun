@@ -137,6 +137,10 @@
                 "title": "无法访问服务器。",
                 "detail": "{host} 没有响应。"
             },
+            "blocked": {
+                "title": "{name} 屏蔽了 {brand}。",
+                "detail": "它的机器人防护拒绝了 {brand} 的服务器。请让其所有者放行，或在已关联的电脑上运行它。"
+            },
             "outage": {
                 "title": "{name} 没有响应。",
                 "detail": "密钥已保留，请一分钟后重试。"

@@ -319,6 +319,7 @@
     "serviceKeyMasked": "このキーは伏せ字になっているようです。{name}からキー全体をコピーして、再試行してください。",
     "serviceKeyForbidden": "権限が不足しています：このキーでは{name}アカウントを読み取れません。必要なアクセス権を付与して、再試行してください。",
     "serviceUnreachable": "サーバーに接続できません：{host}から応答がありません。アドレスを確認して、再試行してください。",
+    "serviceBlocked": "{name} が {brand} のサーバーをブロックしています: ボット対策（Cloudflare）が拒否しています。所有者に許可を依頼するか、リンクしたコンピューターで実行してください。",
     "serviceConnectionFailed": "{name}は接続テストに合格しませんでした：{reason}",
     "serviceCredentialNotJson": "{field}は有効なJSONではありません。{name}から受け取ったファイルの内容をすべて貼り付けるか、ファイルそのものをドロップしてください。",
     "serviceNeedsEngineUpdate": "{name}には、ワークスペースのマシンの新しいバージョンが必要です。次回のアップデートで反映されます。",

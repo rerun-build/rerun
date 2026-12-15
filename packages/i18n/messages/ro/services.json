@@ -196,6 +196,10 @@
                 "title": "Server inaccesibil.",
                 "detail": "Nimic nu răspunde la {host}."
             },
+            "blocked": {
+                "title": "{name} blochează {brand}.",
+                "detail": "Protecția sa anti-bot respinge serverele {brand}. Cereți proprietarului să le permită accesul sau rulați-l pe un computer conectat."
+            },
             "outage": {
                 "title": "{name} nu răspunde.",
                 "detail": "Cheia a fost păstrată. Încercați din nou peste un minut."

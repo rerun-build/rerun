@@ -196,6 +196,10 @@
                 "title": "Server non raggiungibile.",
                 "detail": "Nessuna risposta da {host}."
             },
+            "blocked": {
+                "title": "{name} blocca {brand}.",
+                "detail": "La sua protezione anti-bot respinge i server di {brand}. Chiedi al proprietario di lasciarli passare, o eseguilo su un computer collegato."
+            },
             "outage": {
                 "title": "{name} non risponde.",
                 "detail": "Chiave conservata. Riprova tra un minuto."

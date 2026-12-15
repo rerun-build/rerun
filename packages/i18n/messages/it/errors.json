@@ -319,6 +319,7 @@
     "serviceKeyMasked": "Questa chiave sembra mascherata. Copia la chiave completa da {name}, poi riprova.",
     "serviceKeyForbidden": "Permesso mancante: questa chiave non può leggere il tuo account {name}. Dalle l'accesso necessario, poi riprova.",
     "serviceUnreachable": "Server non raggiungibile: nessuna risposta da {host}. Controlla l'indirizzo, poi riprova.",
+    "serviceBlocked": "{name} blocca i server di {brand}: la sua protezione anti-bot (Cloudflare) li respinge. Chiedi al proprietario di lasciarli passare, o eseguilo su un computer collegato.",
     "serviceConnectionFailed": "{name} non ha superato il test di connessione: {reason}",
     "serviceCredentialNotJson": "{field} non è un JSON valido. Incolla l'intero contenuto del file che ti ha dato {name}, oppure trascina il file stesso.",
     "serviceNeedsEngineUpdate": "{name} ha bisogno di una versione più recente della macchina del tuo workspace. La riceve con il prossimo aggiornamento.",

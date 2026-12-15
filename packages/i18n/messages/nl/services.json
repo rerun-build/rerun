@@ -196,6 +196,10 @@
                 "title": "Server onbereikbaar.",
                 "detail": "Niets reageert op {host}."
             },
+            "blocked": {
+                "title": "{name} blokkeert {brand}.",
+                "detail": "De botbescherming weigert de servers van {brand}. Vraag de eigenaar om ze door te laten, of draai het op een gekoppelde computer."
+            },
             "outage": {
                 "title": "{name} reageert niet.",
                 "detail": "Sleutel bewaard. Probeer het over een minuut opnieuw."

@@ -55,7 +55,8 @@ export const VAULT_ACCOUNT_LABEL_MAX = 60
 export const VAULT_ENTRY_NAME_MAX = 120
 
 // Why a connection test failed. `outage`: the provider is down or slow, which says nothing about the key.
-export const connectionProblemSchema = z.enum(['masked', 'rejected', 'forbidden', 'unreachable', 'outage', 'failed'])
+// `blocked`: the server's bot protection turns Rerun's machines away, whatever the key.
+export const connectionProblemSchema = z.enum(['masked', 'rejected', 'forbidden', 'unreachable', 'outage', 'failed', 'blocked'])
 export type ConnectionProblem = z.infer<typeof connectionProblemSchema>
 
 // What the box last learned about an item's connection. The box itself records when it was signed in

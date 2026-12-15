@@ -319,6 +319,7 @@
     "serviceKeyMasked": "Această cheie pare mascată. Copiați cheia completă din {name}, apoi încercați din nou.",
     "serviceKeyForbidden": "Permisiune lipsă: această cheie nu poate citi contul {name}. Acordați-i accesul necesar, apoi încercați din nou.",
     "serviceUnreachable": "Server inaccesibil: nu răspunde nimic la {host}. Verificați adresa, apoi încercați din nou.",
+    "serviceBlocked": "{name} blochează serverele {brand}: protecția sa anti-bot (Cloudflare) le respinge. Cereți proprietarului să le permită accesul sau rulați-l pe un computer conectat.",
     "serviceConnectionFailed": "{name} nu a trecut testul de conexiune: {reason}",
     "serviceCredentialNotJson": "{field} nu este un JSON valid. Lipiți tot conținutul fișierului primit de la {name} sau trageți direct fișierul.",
     "serviceNeedsEngineUpdate": "{name} necesită o versiune mai nouă a mașinii spațiului de lucru. O va primi la următoarea actualizare.",

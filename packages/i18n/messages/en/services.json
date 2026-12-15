@@ -23,6 +23,8 @@
         "connectionTest.problem.masked.title": "The key pasted holds the dots or ellipsis of a page that hides it.",
         "connectionTest.problem.failed.detail": "{reason} is the raw error of the server, in English, kept as is.",
         "connectionTest.problem.unreachable.detail": "{host} is a host name (mcp.example.com), kept as is.",
+        "connectionTest.problem.blocked.title": "A connection test failed because the server's bot protection (Cloudflare) turns Rerun's machines away. {name} is the name of an app or of a custom MCP server, kept as is.",
+        "connectionTest.problem.blocked.detail": "What to do: ask whoever runs the server to let Rerun's machines through, or run the server from the person's own computer linked to Rerun.",
         "connectionTest.badge.notTested": "Status pill: the app did not answer the connection test, so it could not be checked.",
         "suggestion.unreachable": "Shown instead of the app card when the coworker the Chief of Staff suggested the apps for is gone or in a Box this person cannot open.",
         "suggestion.computer.or": "Divider label between the app's own buttons and the button that uses the site on the coworker's computer instead, under an app that costs nothing."
@@ -223,6 +225,10 @@
             "unreachable": {
                 "title": "Server unreachable.",
                 "detail": "Nothing answers at {host}."
+            },
+            "blocked": {
+                "title": "{name} blocks {brand}.",
+                "detail": "Its bot protection turns {brand}'s servers away. Ask its owner to let them through, or run it from a linked computer."
             },
             "outage": {
                 "title": "{name} isn't answering.",

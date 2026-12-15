@@ -319,6 +319,7 @@
     "serviceKeyMasked": "Dieser Schlüssel scheint maskiert zu sein. Kopiere den vollständigen Schlüssel aus {name} und versuche es erneut.",
     "serviceKeyForbidden": "Fehlende Berechtigung: Dieser Schlüssel kann dein Konto bei {name} nicht lesen. Gib ihm den nötigen Zugriff und versuche es erneut.",
     "serviceUnreachable": "Server nicht erreichbar: Unter {host} antwortet nichts. Prüfe die Adresse und versuche es erneut.",
+    "serviceBlocked": "{name} blockiert die Server von {brand}: Sein Bot-Schutz (Cloudflare) weist sie ab. Bitte den Betreiber, sie durchzulassen, oder führe es auf einem verknüpften Computer aus.",
     "serviceConnectionFailed": "{name} hat den Verbindungstest nicht bestanden: {reason}",
     "serviceCredentialNotJson": "{field} ist kein gültiges JSON. Füge den gesamten Inhalt der Datei ein, die du von {name} erhalten hast, oder lege die Datei selbst ab.",
     "serviceNeedsEngineUpdate": "{name} benötigt eine neuere Version der Maschine deines Workspace. Sie erhält sie mit dem nächsten Update.",

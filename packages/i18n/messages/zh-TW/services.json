@@ -137,6 +137,10 @@
                 "title": "無法連線至伺服器。",
                 "detail": "{host} 沒有回應。"
             },
+            "blocked": {
+                "title": "{name} 封鎖了 {brand}。",
+                "detail": "它的機器人防護拒絕了 {brand} 的伺服器。請其擁有者放行，或在已連結的電腦上執行它。"
+            },
             "outage": {
                 "title": "{name} 沒有回應。",
                 "detail": "已保留金鑰，請一分鐘後再試。"

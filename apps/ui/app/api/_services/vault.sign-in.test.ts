@@ -94,6 +94,16 @@ describe('testing a connection', () => {
         expect(alertLostVaultEntry).toHaveBeenCalledWith(WORKSPACE, 'item-1')
     })
 
+    it('still answers a server that blocks Rerun when the box is too old to keep that verdict', async () => {
+        vi.mocked(getVaultItem).mockResolvedValue(mcp() as never)
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValue([{ name: 'linear', status: 'error', transport: 'http', toolCount: 0, error: 'Error POSTing to endpoint: <title>Just a moment...</title> (HTTP 403)' }] as never)
+        vi.mocked(putVaultItemHealth).mockRejectedValue(new EngineRequestError('problem: Invalid enum value', 400))
+        await expect(testVaultEntry('item-1', admin)).resolves.toMatchObject({ problem: 'blocked', host: 'mcp.linear.app' })
+
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValue([{ name: 'linear', status: 'error', transport: 'http', toolCount: 0, error: 'HTTP 403 Forbidden' }] as never)
+        await expect(testVaultEntry('item-1', admin)).rejects.toBeInstanceOf(EngineRequestError)
+    })
+
     it('neither dates again nor announces again a connection already lost', async () => {
         vi.mocked(getVaultItem).mockResolvedValue(mcp({ status: 'needs_auth', health: { ...NO_HEALTH, testedAt: '2026-12-01T10:00:00.000Z', passedAt: '2026-12-01T10:00:00.000Z', toolCount: 9, lostAt: '2026-12-02T08:00:00.000Z' } }) as never)
         vi.mocked(getVaultItemMcpStatuses).mockResolvedValue([{ name: 'linear', status: 'needs_auth', transport: 'http', toolCount: 0, error: 'HTTP 401' }] as never)

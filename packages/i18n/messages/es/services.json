@@ -137,6 +137,10 @@
                 "title": "Servidor inaccesible.",
                 "detail": "Nada responde en {host}."
             },
+            "blocked": {
+                "title": "{name} bloquea {brand}.",
+                "detail": "Su protección antibots rechaza los servidores de {brand}. Pide a su propietario que los deje pasar, o ejecútalo en una computadora vinculada."
+            },
             "outage": {
                 "title": "{name} no responde.",
                 "detail": "Clave guardada. Vuelve a intentarlo en un minuto."

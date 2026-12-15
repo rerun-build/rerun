@@ -319,6 +319,7 @@
     "serviceKeyMasked": "Khóa này có vẻ đã bị che. Hãy sao chép khóa đầy đủ từ {name}, rồi thử lại.",
     "serviceKeyForbidden": "Thiếu quyền: khóa này không đọc được tài khoản {name} của bạn. Hãy cấp cho nó quyền truy cập cần thiết, rồi thử lại.",
     "serviceUnreachable": "Không kết nối được máy chủ: không có phản hồi tại {host}. Hãy kiểm tra địa chỉ, rồi thử lại.",
+    "serviceBlocked": "{name} chặn máy chủ của {brand}: lớp chống bot (Cloudflare) của nó từ chối chúng. Hãy nhờ chủ sở hữu cho phép, hoặc chạy nó trên một máy tính đã liên kết.",
     "serviceConnectionFailed": "{name} không qua được bước kiểm tra kết nối: {reason}",
     "serviceCredentialNotJson": "{field} không phải JSON hợp lệ. Hãy dán toàn bộ nội dung của tệp {name} đã đưa cho bạn, hoặc kéo thả chính tệp đó vào.",
     "serviceNeedsEngineUpdate": "{name} cần phiên bản mới hơn của máy trong workspace. Máy sẽ nhận bản này ở lần cập nhật tới.",

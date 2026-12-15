@@ -319,6 +319,7 @@
     "serviceKeyMasked": "Deze sleutel lijkt gemaskeerd. Kopieer de volledige sleutel uit {name} en probeer het opnieuw.",
     "serviceKeyForbidden": "Toestemming ontbreekt: deze sleutel kan je {name}-account niet lezen. Geef hem de toegang die hij nodig heeft en probeer het opnieuw.",
     "serviceUnreachable": "Server onbereikbaar: niets antwoordt op {host}. Controleer het adres en probeer het opnieuw.",
+    "serviceBlocked": "{name} blokkeert de servers van {brand}: de botbescherming (Cloudflare) weigert ze. Vraag de eigenaar om ze door te laten, of draai het op een gekoppelde computer.",
     "serviceConnectionFailed": "{name} heeft de verbindingstest niet doorstaan: {reason}",
     "serviceCredentialNotJson": "{field} is geen geldige JSON. Plak de volledige inhoud van het bestand dat {name} je gaf, of zet het bestand zelf hier neer.",
     "serviceNeedsEngineUpdate": "{name} heeft een nieuwere versie van de machine van je workspace nodig. Die krijgt hij bij de volgende update.",

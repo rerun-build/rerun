@@ -196,6 +196,10 @@
                 "title": "Không truy cập được máy chủ.",
                 "detail": "Không có phản hồi nào tại {host}."
             },
+            "blocked": {
+                "title": "{name} chặn {brand}.",
+                "detail": "Lớp chống bot của nó từ chối máy chủ của {brand}. Hãy nhờ chủ sở hữu cho phép, hoặc chạy nó trên một máy tính đã liên kết."
+            },
             "outage": {
                 "title": "{name} không phản hồi.",
                 "detail": "Khóa vẫn được giữ lại. Hãy thử lại sau một phút."

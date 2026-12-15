@@ -435,7 +435,11 @@ export async function testVaultEntry(itemId: string, actor?: Actor): Promise<Vau
                   ...(lost ? { lostAt: now } : {}),
               }
     if (verdict.outcome === 'refused' && item.composio && item.status === 'active') await patchVaultItem(ctx.conn, itemId, { status: 'needs_auth' })
-    const saved = await putVaultItemHealth(ctx.conn, itemId, findings)
+    // An engine older than `blocked` refuses it (400): the verdict is still answered, only not kept.
+    const saved = await putVaultItemHealth(ctx.conn, itemId, findings).catch(err => {
+        if (err instanceof EngineRequestError && err.status === 400 && findings.problem === 'blocked') return null
+        throw err
+    })
     const { workspaceId } = ctx.actor
     // After the answer: the alert reads the entry again on the machine and writes to the admins.
     if (findings.lostAt) after(() => alertLostVaultEntry(workspaceId, itemId))

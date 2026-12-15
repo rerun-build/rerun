@@ -137,6 +137,10 @@
                 "title": "Sunucuya erişilemiyor.",
                 "detail": "{host} adresinden yanıt gelmiyor."
             },
+            "blocked": {
+                "title": "{name}, {brand} erişimini engelliyor.",
+                "detail": "Bot koruması {brand} sunucularını geri çeviriyor. Sahibinden izin vermesini isteyin veya bağlı bir bilgisayarda çalıştırın."
+            },
             "outage": {
                 "title": "{name} yanıt vermiyor.",
                 "detail": "Anahtar saklandı. Bir dakika sonra tekrar deneyin."

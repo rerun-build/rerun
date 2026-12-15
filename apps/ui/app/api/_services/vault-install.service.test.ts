@@ -362,6 +362,13 @@ describe('addVaultMcp', () => {
         expect(deleteVaultItem).toHaveBeenCalledWith({}, 'new')
     })
 
+    it('takes back a server whose Cloudflare challenges Rerun, saying it blocks Rerun rather than blaming a key', async () => {
+        vi.mocked(fetchPublic).mockResolvedValueOnce(new Response('<title>Just a moment...</title>', { status: 403, headers: { 'cf-mitigated': 'challenge' } }))
+        vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'intermak', status: 'error', transport: 'http', toolCount: 0, error: 'Streamable HTTP error: Error POSTing to endpoint: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title></head></html> (HTTP 403)' }])
+        await expect(addVaultMcp({ name: 'Intermak', url: 'https://intermak.net/wp-json/akiso-yz-mcp/v1/public' })).rejects.toMatchObject({ code: 'serviceBlocked', params: { name: 'Intermak', host: 'intermak.net' } })
+        expect(deleteVaultItem).toHaveBeenCalledWith({}, 'new')
+    })
+
     it('answers the tools of a server that passes the test', async () => {
         vi.mocked(getVaultItemMcpStatuses).mockResolvedValueOnce([{ name: 'acme-crm', status: 'connected', transport: 'http', toolCount: 9 }])
         await expect(addTestedVaultMcp({ name: 'Acme CRM', url: 'https://mcp.acme-crm.test/mcp', headers: [{ name: 'Authorization', value: 'Bearer abc' }] })).resolves.toMatchObject({ test: { outcome: 'passed', host: 'mcp.acme-crm.test', toolCount: 9 } })

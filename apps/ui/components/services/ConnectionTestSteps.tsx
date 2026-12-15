@@ -34,11 +34,12 @@ function toneOf(state: ConnectionTestState): Tone {
     return state.problem === 'outage' ? 'warning' : 'danger'
 }
 
-// The field a failure points at: the key, or the address of a custom server nobody answers at.
+// The field a failure points at: the key, or the address of a custom server nobody answers at. A
+// server that blocks Rerun is wrong in neither.
 export function faultyFieldOf(state: ConnectionTestState | null): 'secret' | 'url' | null {
     if (state?.phase !== 'done' || !state.problem) return null
     if (state.problem === 'unreachable') return 'url'
-    return state.problem === 'outage' ? null : 'secret'
+    return state.problem === 'outage' || state.problem === 'blocked' ? null : 'secret'
 }
 
 type StepState = 'passed' | 'failed' | 'warning' | 'running'

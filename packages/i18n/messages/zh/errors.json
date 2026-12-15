@@ -319,6 +319,7 @@
     "serviceKeyMasked": "此密钥似乎被部分隐藏。请从 {name} 复制完整密钥，然后重试。",
     "serviceKeyForbidden": "缺少权限：此密钥无法读取您的 {name} 账号。请授予它所需的访问权限，然后重试。",
     "serviceUnreachable": "无法访问服务器：{host} 没有响应。请检查地址，然后重试。",
+    "serviceBlocked": "{name} 屏蔽了 {brand} 的服务器：它的机器人防护（Cloudflare）拒绝了这些请求。请让其所有者放行，或在已关联的电脑上运行它。",
     "serviceConnectionFailed": "{name} 未通过连接测试：{reason}",
     "serviceCredentialNotJson": "{field} 不是有效的 JSON。请粘贴 {name} 提供给你的文件的全部内容，或直接拖放该文件。",
     "serviceNeedsEngineUpdate": "{name} 需要更新版本的工作区机器。它会在下次更新时获得该版本。",

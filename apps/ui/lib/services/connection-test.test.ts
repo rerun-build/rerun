@@ -31,6 +31,25 @@ describe('problemOf', () => {
     it('reads a sign-in the server asks for as a refused key', () => {
         expect(problemOf({ name: 'acme', status: 'needs_auth', toolCount: 0 }, false)).toBe('rejected')
     })
+
+    // What a box got from intermak.net and public-api.finary.com on 15/12/2026 (RER-1168), cut short.
+    const cloudflareChallenge =
+        'Streamable HTTP error: Error POSTing to endpoint: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title></head><body><noscript>Enable JavaScript and cookies to continue</noscript><script>window._cf_chl_opt = {cType: \'managed\'};a.src = \'/cdn-cgi/challenge-platform/h/g/orchestrate/chl_page/v1\'</script></body></html> (HTTP 403)'
+
+    it('reads the bot challenge of Cloudflare as a server that blocks Rerun, never as a key', () => {
+        expect(problemOf(failing(cloudflareChallenge), true)).toBe('blocked')
+        expect(problemOf(failing(cloudflareChallenge), false)).toBe('blocked')
+    })
+
+    // Cloudflare puts this script on ordinary pages too, error pages included (discord.com, g2.com).
+    const pageWithCloudflareScript = (status: number) =>
+        `Streamable HTTP error: Error POSTing to endpoint: <!DOCTYPE html><html><head><title>Not here</title></head><body><script src="/cdn-cgi/challenge-platform/scripts/jsd/main.js"></script></body></html> (HTTP ${status})`
+
+    it('reads an ordinary page of a site behind Cloudflare by its status, never as a block', () => {
+        expect(problemOf(failing(pageWithCloudflareScript(404)), true)).toBe('unreachable')
+        expect(problemOf(failing(pageWithCloudflareScript(401)), true)).toBe('rejected')
+        expect(problemOf(failing(pageWithCloudflareScript(403)), true)).toBe('forbidden')
+    })
 })
 
 describe('judgeConnection', () => {
@@ -61,6 +80,7 @@ describe('judgeConnection', () => {
 describe('problemOfErrorCode', () => {
     it('finds the step a refusal came back with', () => {
         expect(problemOfErrorCode('serviceUnreachable')).toBe('unreachable')
+        expect(problemOfErrorCode('serviceBlocked')).toBe('blocked')
         expect(problemOfErrorCode('generic')).toBeNull()
         expect(problemOfErrorCode(undefined)).toBeNull()
     })

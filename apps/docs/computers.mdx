@@ -94,6 +94,8 @@ The command starts on that computer, the coworker lists its tools and calls them
 
 It needs a desktop app recent enough to run MCP servers: an older one tells the coworker to update it.
 
+A remote MCP server that **blocks Rerun** (its bot protection turns Rerun's servers away, while your browser gets through) can reach your coworkers this way too: add the command `npx -y mcp-remote <its address>`, run on your computer. `mcp-remote` calls the server from your computer and handles its sign-in in your browser.
+
 ## Files
 
 Coworkers work on your files where they are: a 14 GB rush stays on your computer, and the coworker reads only what it needs (a log, a list, the first lines of a file). It can copy a file of up to 100 MB to its own workspace, to show it to you, publish it or attach it to a message, and copy one of its files to your computer.
