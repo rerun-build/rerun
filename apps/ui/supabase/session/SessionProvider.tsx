@@ -24,9 +24,10 @@ import { reportAffiliateSignup } from '@rerun/contracts'
 import { clearSessionHintCookie, reportAdConversion } from '@rerun/contracts/browser'
 import posthog from 'posthog-js'
 import { useRouter } from 'next/navigation'
-import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, PropsWithChildren, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import { selectManyWithJoins, selectMaybeSingle, selectSingle } from '../supabase-helpers'
 import { SESSION_USER_COLUMNS, SESSION_WORKSPACE_COLUMNS } from './session-columns'
+import { creditOf, sameApartFromCredit, useWorkspaceCreditStore } from '@/stores/workspace-credit.store'
 
 type Workspace = Pick<
     Database['public']['Tables']['workspaces']['Row'],
@@ -471,10 +472,15 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         return (data ?? []).sort((a, b) => a.workspace_id - b.workspace_id)
     }
 
-    // The list of workspaces carries the open one too: a rename shows in both.
+    // The list of workspaces carries the open one too: a rename shows in both. A row whose credit alone
+    // moved keeps its object, so nothing that reads the session renders again for it: the credit goes
+    // to its own store (`useRerunCredit`).
     function showWorkspace(row: Workspace | null) {
-        setWorkspace(row)
-        if (row) setWorkspaces(list => list.map(item => (item.id === row.id ? row : item)))
+        const shown = row && (Object.fromEntries(SESSION_WORKSPACE_COLUMNS.map(column => [column, (row as Record<string, unknown>)[column]])) as Workspace)
+        if (shown) useWorkspaceCreditStore.setState({ workspaceId: shown.id, credit: creditOf(shown) })
+        const unchanged = (current: Workspace | null) => !!current && !!shown && current.id === shown.id && sameApartFromCredit(current, shown, SESSION_WORKSPACE_COLUMNS)
+        setWorkspace(current => (unchanged(current) ? current : shown))
+        if (shown) setWorkspaces(list => (list.some(item => item.id === shown.id && !unchanged(item)) ? list.map(item => (item.id === shown.id ? shown : item)) : list))
     }
 
     async function fetchWorkspace() {
@@ -505,7 +511,21 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
         router.push(routes.auth)
     }
 
-    return <SessionContext.Provider value={{ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading: userLoading || workspaceLoading, signOut, refreshWorkspace: fetchWorkspace, refreshUser: fetchUser }}>{children}</SessionContext.Provider>
+    // The reads close over this render's rows; the callbacks handed out stay the same object.
+    const latest = useRef({ signOut, fetchWorkspace, fetchUser })
+    latest.current = { signOut, fetchWorkspace, fetchUser }
+    const stableSignOut = useCallback(() => latest.current.signOut(), [])
+    const refreshWorkspace = useCallback(() => latest.current.fetchWorkspace(), [])
+    const refreshUser = useCallback(() => latest.current.fetchUser(), [])
+    const loading = userLoading || workspaceLoading
+
+    // A new value only when something in it changed: every `useSession()` renders again with it.
+    const value = useMemo<SessionContextValue>(
+        () => ({ user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading, signOut: stableSignOut, refreshWorkspace, refreshUser }),
+        [user, workspace, workspaceAnswers, refreshWorkspaceAnswers, role, boxScope, organizationStaff, memberNotificationPrefs, workspaces, session, phoneStep, phoneStatus, refreshPhoneStep, loading, stableSignOut, refreshWorkspace, refreshUser],
+    )
+
+    return <SessionContext.Provider value={value}>{children}</SessionContext.Provider>
 }
 
 // For the render labs, which draw session-bound components with no signed-in user behind them.

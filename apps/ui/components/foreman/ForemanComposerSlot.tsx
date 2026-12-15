@@ -1,7 +1,7 @@
 'use client'
 
 import { AnimatePresence, motion } from 'motion/react'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react'
+import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode, type Ref, type RefObject } from 'react'
 
 import { mentionMenuBox, useMentionAutocomplete, type MentionMenuBox } from '@/components/chat/MentionAutocomplete'
 import { useMentionComputers } from '@/components/computers/useMentionComputers'
@@ -50,7 +50,7 @@ type ForemanComposerSlotProps = Omit<ForemanComposerProps, keyof ForemanComposer
 
 const NO_SKILLS: ReturnType<typeof useAgentSkillSummaries> = []
 
-export function ForemanComposerSlot({ aside, sessionId, framed = false, above, onComposerKeyDown, fieldRef, ref, ...composer }: ForemanComposerSlotProps) {
+function ComposerSlot({ aside, sessionId, framed = false, above, onComposerKeyDown, fieldRef, ref, ...composer }: ForemanComposerSlotProps) {
     const bare = aside
 
     const { composerRef } = composer
@@ -123,3 +123,7 @@ export function ForemanComposerSlot({ aside, sessionId, framed = false, above, o
         </div>
     )
 }
+
+// The column renders again with every word the Chief of Staff streams: the composer, its mentions and
+// its menus only when one of their own props moves.
+export const ForemanComposerSlot = memo(ComposerSlot)

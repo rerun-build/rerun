@@ -359,6 +359,10 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     )
 
     const { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments } = useForemanFiles({ open, sessionId })
+    const proposalDock = useMemo(
+        () => skillProposals.pinned.length > 0 && <SkillProposalDock agentId={FOREMAN_AGENT_ID} proposals={skillProposals.pinned} pendingId={skillProposals.pendingId} onDecide={skillProposals.decide} />,
+        [skillProposals.pinned, skillProposals.pendingId, skillProposals.decide],
+    )
     const stopTask = useMemo(() => (activeRunId ? (taskId: string) => void cancelSubRunAction(FOREMAN_AGENT_ID, activeRunId, taskId) : undefined), [activeRunId])
 
     // Read once the conversation is restored: before, `sessionId` is a draft no vote belongs to.
@@ -564,7 +568,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             onResetGeneral={!inThread && generalResettable ? generalReset.request : undefined}
                             onComposerKeyDown={hasThreads ? selection.onComposerKeyDown : undefined}
                             fieldRef={composerFieldRef}
-                            above={skillProposals.pinned.length > 0 && <SkillProposalDock agentId={FOREMAN_AGENT_ID} proposals={skillProposals.pinned} pendingId={skillProposals.pendingId} onDecide={skillProposals.decide} />}
+                            above={proposalDock}
                         />
                     </div>
                     {selection.dialog}

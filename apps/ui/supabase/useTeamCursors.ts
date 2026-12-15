@@ -6,12 +6,38 @@ import { createChannelRecovery } from '@/supabase/channel-recovery'
 import { createClient } from '@/supabase/client'
 import { useSession } from '@/supabase/session/SessionProvider'
 import { REALTIME_CHANNEL_STATES, type RealtimeChannel } from '@supabase/supabase-js'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 export type { TeamCursor } from '@/lib/board/team-cursor'
 
 const STALE_MS = 5000
 const THROTTLE_MS = 100
+
+// The cursors live outside React's state: each message used to render the whole board again, up to
+// ten times a second per teammate. Only the layer that draws them reads this, once per frame.
+export type CursorStore = { get: () => TeamCursor[]; subscribe: (listener: () => void) => () => void }
+
+function createCursorStore(): CursorStore & { set: (cursors: TeamCursor[]) => void } {
+    let cursors: TeamCursor[] = []
+    const listeners = new Set<() => void>()
+    return {
+        get: () => cursors,
+        subscribe: listener => {
+            listeners.add(listener)
+            return () => listeners.delete(listener)
+        },
+        set: next => {
+            cursors = next
+            for (const listener of listeners) listener()
+        },
+    }
+}
+
+const NO_CURSORS: TeamCursor[] = []
+
+export function useCursors(store: CursorStore): TeamCursor[] {
+    return useSyncExternalStore(store.subscribe, store.get, () => NO_CURSORS)
+}
 
 export function useTeamCursors(workspaceId: number | undefined) {
     const { session, organizationStaff } = useSession()
@@ -28,8 +54,9 @@ export function useTeamCursors(workspaceId: number | undefined) {
         memberOfRef.current = memberOf
     })
 
-    const [cursors, setCursors] = useState<TeamCursor[]>([])
+    const [store] = useState(createCursorStore)
     const cursorsRef = useRef<Map<string, TimedCursor>>(new Map())
+    const frameRef = useRef(0)
     const channelRef = useRef<RealtimeChannel | null>(null)
     const lastSentRef = useRef(0)
     const visibleRef = useRef(visible)
@@ -39,7 +66,13 @@ export function useTeamCursors(workspaceId: number | undefined) {
         if (visible && userId && channel?.state === REALTIME_CHANNEL_STATES.joined) void channel.track({ userId })
     }, [visible, userId])
 
-    const flush = useCallback(() => setCursors(Array.from(cursorsRef.current.values())), [])
+    const flush = useCallback(() => {
+        if (frameRef.current) return
+        frameRef.current = requestAnimationFrame(() => {
+            frameRef.current = 0
+            store.set(Array.from(cursorsRef.current.values()))
+        })
+    }, [store])
 
     useEffect(() => {
         if (!channelKey || !userId) return
@@ -108,12 +141,14 @@ export function useTeamCursors(workspaceId: number | undefined) {
             disposed = true
             recovery.dispose()
             clearInterval(prune)
+            cancelAnimationFrame(frameRef.current)
+            frameRef.current = 0
             cursorsMap.clear()
-            setCursors([])
+            store.set([])
             channelRef.current = null
             if (channel) supabase.removeChannel(channel)
         }
-    }, [channelKey, userId, flush])
+    }, [channelKey, userId, flush, store])
 
     const onPointerWorldMove = useCallback(
         (world: { x: number; y: number } | null) => {
@@ -135,5 +170,5 @@ export function useTeamCursors(workspaceId: number | undefined) {
         [userId, visible]
     )
 
-    return { cursors, onPointerWorldMove }
+    return { cursors: store as CursorStore, onPointerWorldMove }
 }

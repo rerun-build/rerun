@@ -19,7 +19,7 @@ export function useBudgetNotice(): Pick<BudgetNoticeProps, 'trialing' | 'paused'
     const { workspace } = useSession()
     const rerunCredit = useRerunCredit()
     const manager = useWorkspaceManager()
-    return { trialing: workspace?.subscription_status === 'trialing', paused: !!workspace?.rerun_credit_paused_at, noCredit: rerunCredit.budgetMicros === 0, lifetime: isLifetimePlan(workspace), claudePlanOffered: isClaudePlanOffered(workspace), manager }
+    return { trialing: workspace?.subscription_status === 'trialing', paused: !!rerunCredit.paused, noCredit: rerunCredit.budgetMicros === 0, lifetime: isLifetimePlan(workspace), claudePlanOffered: isClaudePlanOffered(workspace), manager }
 }
 
 type ConversationErrorNoticeProps = {

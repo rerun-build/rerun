@@ -28,6 +28,8 @@ const { useTeamCursors } = await import('./useTeamCursors')
 let root: Root | null = null
 const drawn = vi.fn<(board: ReturnType<typeof useTeamCursors>) => void>()
 const board = () => drawn.mock.lastCall![0]
+const shownCursors = () => board().cursors.get()
+const nextFrame = () => act(async () => new Promise<void>(resolve => requestAnimationFrame(() => resolve())))
 
 function Probe() {
     drawn(useTeamCursors(7))
@@ -83,13 +85,15 @@ describe('useTeamCursors', () => {
     it('lets the team of the organization see the members', async () => {
         await openBoard(true)
         await act(async () => state.receive?.({ payload: { userId: 'ada', x: 3, y: 4 } }))
-        expect(board().cursors).toMatchObject([{ userId: 'ada', name: 'Ada', x: 3, y: 4 }])
+        await nextFrame()
+        expect(shownCursors()).toMatchObject([{ userId: 'ada', name: 'Ada', x: 3, y: 4 }])
     })
 
     it('draws no cursor for the brand, nor for an id no member holds', async () => {
         await openBoard(false)
         await act(async () => state.receive?.({ payload: { userId: 'organization', x: 3, y: 4 } }))
         await act(async () => state.receive?.({ payload: { userId: 'staff', name: 'Solveig', x: 3, y: 4 } }))
-        expect(board().cursors).toEqual([])
+        await nextFrame()
+        expect(shownCursors()).toEqual([])
     })
 })
