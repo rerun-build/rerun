@@ -1,9 +1,9 @@
-import { settledLayout, type Graph, type Point, type Positions } from './graph'
-import { fit, painter, zoomAt, type Filters, type View } from './paint'
+import { settledLayout, type Graph, type MapNode, type Positions } from './graph'
+import { fit, painter, zoomAt, type MapFilters, type MapCamera } from './paint'
 
-type Drag = { pointer: number; startX: number; startY: number; dx: number; dy: number; node?: Point; moved: boolean }
-export type MapSnapshot = { points: Positions; camera: View; width: number; height: number }
-type Options = Filters & { onSelect: (id: string | null) => void }
+type Drag = { pointer: number; startX: number; startY: number; dx: number; dy: number; node?: MapNode; moved: boolean }
+export type MapSnapshot = { points: Positions; camera: MapCamera; width: number; height: number }
+type Options = MapFilters & { onSelect: (id: string | null) => void }
 
 // Keep the interaction loop independent of React. Input is accumulated synchronously,
 // then drawn once per frame. At rest there is no timer, simulation or polling.
@@ -16,7 +16,7 @@ export function mountGraph(svg: SVGSVGElement, canvas: HTMLCanvasElement, graph:
     const paint = painter(canvas, targets, model)
     let width = 0,
         height = 0
-    let initial: View, camera: View, options: Options
+    let initial: MapCamera, camera: MapCamera, options: Options
     let drag: Drag | null = null,
         hover: string | null = null
     let frame = 0,

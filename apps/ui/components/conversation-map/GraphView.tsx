@@ -6,9 +6,9 @@ import { Button } from '@/components/ui/button'
 import { FocusCenterIcon, MinusIcon, PlusIcon } from '@/lib/icons'
 import type { Graph } from './graph'
 import { mountGraph, type MapSnapshot } from './interaction'
-import type { Filters } from './paint'
+import type { MapFilters } from './paint'
 
-type Props = Filters & {
+type Props = MapFilters & {
     graph: Graph
     colors: Map<string, string>
     title: string

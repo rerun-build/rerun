@@ -1,10 +1,10 @@
-import type { Graph, Point } from './graph'
+import type { Graph, MapNode } from './graph'
 
 export type Appearance = { size: number; opacity: number; labels: number }
-export type Filters = { appearance: Appearance; linking: boolean; selected?: string; matches: Set<string> | null }
-export type View = { x: number; y: number; k: number }
+export type MapFilters = { appearance: Appearance; linking: boolean; selected?: string; matches: Set<string> | null }
+export type MapCamera = { x: number; y: number; k: number }
 
-export function fit(points: Point[], width: number, height: number): View {
+export function fit(points: MapNode[], width: number, height: number): MapCamera {
     if (!points.length) return { x: width / 2, y: height / 2, k: 1 }
     let left = Infinity,
         right = -Infinity,
@@ -20,7 +20,7 @@ export function fit(points: Point[], width: number, height: number): View {
     return { k, x: width / 2 - ((left + right) * k) / 2, y: height / 2 - ((top + bottom) * k) / 2 }
 }
 
-export function zoomAt(view: View, factor: number, x: number, y: number, initial: number): View {
+export function zoomAt(view: MapCamera, factor: number, x: number, y: number, initial: number): MapCamera {
     const k = Math.max(initial * 0.35, Math.min(Math.max(5, initial * 7), view.k * factor))
     return { k, x: x - ((x - view.x) * k) / view.k, y: y - ((y - view.y) * k) / view.k }
 }
@@ -96,7 +96,7 @@ export function painter(canvas: HTMLCanvasElement, targets: SVGGElement, { nodes
     const hubs = new Occupancy()
 
     // Store paths in world space. Panning and wheel input only change the transform.
-    function makePaths(focus: (typeof dots)[number] | undefined, matches: Filters['matches']) {
+    function makePaths(focus: (typeof dots)[number] | undefined, matches: MapFilters['matches']) {
         const faint = new Path2D(),
             regular = new Path2D(),
             direct = new Path2D(),
@@ -114,7 +114,7 @@ export function painter(canvas: HTMLCanvasElement, targets: SVGGElement, { nodes
     let width = 0,
         height = 0,
         previousScale = -1,
-        previousView: View | null = null
+        previousView: MapCamera | null = null
 
     function theme() {
         const style = getComputedStyle(canvas)
@@ -143,7 +143,7 @@ export function painter(canvas: HTMLCanvasElement, targets: SVGGElement, { nodes
 
     // Lines, marks and text share a single high-DPI surface. The SVG keeps one focusable
     // target per node. Panning changes a single transform there, not every edge or point.
-    function draw(view: View, initial: number, { appearance, matches, selected, linking }: Filters, hover: string | null, moved: boolean, moving: boolean, dragged?: Point) {
+    function draw(view: MapCamera, initial: number, { appearance, matches, selected, linking }: MapFilters, hover: string | null, moved: boolean, moving: boolean, dragged?: MapNode) {
         if (!width || !height) return
         const { k } = view
         const scale = (Math.min(2.1, Math.max(0.75, Math.sqrt(k))) * appearance.size) / 100

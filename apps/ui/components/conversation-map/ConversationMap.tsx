@@ -17,7 +17,7 @@ import { useSession } from '@/supabase/session/SessionProvider'
 import { selectMany } from '@/supabase/supabase-helpers'
 import { GraphView } from './GraphView'
 import type { Appearance } from './paint'
-import { graphOf, readConnections, toggleConnection, type Coworker, type Thread } from './graph'
+import { graphOf, readConnections, toggleConnection, type MapCoworker, type MapThread } from './graph'
 
 type Props = { onOpen: (agentId: string, thread: { sessionId: string; title: string }) => void }
 const LIMIT = 350
@@ -42,7 +42,7 @@ export default function ConversationMap({ onOpen }: Props) {
     const setPage = useBoardStore(s => s.setWorkspacePage)
     // Status changes must not reshuffle a graph while someone is reading it.
     const signature = JSON.stringify(boardAgents.filter(a => access === 'live' && !a.disabledAt && a.workspaceId === workspace?.id).map(({ id, name, spaceId }) => ({ id, name, spaceId })))
-    const agents: Coworker[] = useMemo(() => JSON.parse(signature), [signature])
+    const agents: MapCoworker[] = useMemo(() => JSON.parse(signature), [signature])
     const ids = agents.map(a => a.id).sort()
     const key = 'rerun:map:' + workspace?.id + ':' + user?.id
     const read = useActionRead(user && workspace ? key + ':' + ids.join(',') : null, () => recent(ids))
@@ -85,7 +85,7 @@ export default function ConversationMap({ onOpen }: Props) {
     )
 }
 
-function MapBody({ appearance, agents, threads, query, storageKey, onOpen }: Props & { appearance: Appearance; agents: Coworker[]; threads: Thread[]; query: string; storageKey: string }) {
+function MapBody({ appearance, agents, threads, query, storageKey, onOpen }: Props & { appearance: Appearance; agents: MapCoworker[]; threads: MapThread[]; query: string; storageKey: string }) {
     const t = useTranslations('workspace.map')
     const ui = useTranslations('ui')
     const chats = useTranslations('agent.agentChatsList')

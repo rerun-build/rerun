@@ -1,9 +1,9 @@
 import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type SimulationNodeDatum } from 'd3-force'
 
-export type Coworker = { id: string; name: string; spaceId: string | null }
-export type Thread = { id: string; title: string; agent_id: string; origin_agent_id: string | null }
+export type MapCoworker = { id: string; name: string; spaceId: string | null }
+export type MapThread = { id: string; title: string; agent_id: string; origin_agent_id: string | null }
 export type Connection = [string, string]
-export type Point = SimulationNodeDatum & {
+export type MapNode = SimulationNodeDatum & {
     id: string
     title: string
     agentId: string
@@ -14,17 +14,17 @@ export type Point = SimulationNodeDatum & {
     x: number
     y: number
 }
-type Edge = { source: Point; target: Point }
-export type Graph = { nodes: Point[]; edges: Edge[] }
+type Edge = { source: MapNode; target: MapNode }
+export type Graph = { nodes: MapNode[]; edges: Edge[] }
 const chat = (id: string) => 'chat:' + id
 const agent = (id: string) => 'agent:' + id
 
 // Session ids and agent ids are separate namespaces. An origin is a coworker, never
 // evidence that one particular thread led to another. Only explicit links join two threads.
-export function graphOf(agents: Coworker[], sessions: Thread[], links: Connection[]): Graph {
-    const byId = new Map<string, Point>()
+export function graphOf(agents: MapCoworker[], sessions: MapThread[], links: Connection[]): Graph {
+    const byId = new Map<string, MapNode>()
     const edges: Edge[] = []
-    function connect(source: Point | undefined, target: Point | undefined) {
+    function connect(source: MapNode | undefined, target: MapNode | undefined) {
         if (!source || !target || source === target || source.adjacent.has(target.id)) return
         source.adjacent.add(target.id)
         target.adjacent.add(source.id)
@@ -38,7 +38,7 @@ export function graphOf(agents: Coworker[], sessions: Thread[], links: Connectio
         const parent = byId.get(agent(s.agent_id))
         const id = chat(s.id)
         if (!parent || byId.has(id)) continue
-        const node: Point = { id, sessionId: s.id, title: s.title, agentId: s.agent_id, box: parent.box, adjacent: new Set(), radius: 0, x: 0, y: 0 }
+        const node: MapNode = { id, sessionId: s.id, title: s.title, agentId: s.agent_id, box: parent.box, adjacent: new Set(), radius: 0, x: 0, y: 0 }
         byId.set(id, node)
         connect(parent, node)
         if (s.origin_agent_id) connect(byId.get(agent(s.origin_agent_id)), node)
@@ -69,7 +69,7 @@ export function readConnections(key: string): Connection[] {
 
 // Keep the same mental map while filtering. Box centers are gentle attractions, not boundaries.
 // D3 mutates only the coordinates of these private copies, never the board or Supabase rows.
-export function layout(graph: Graph) {
+function layout(graph: Graph) {
     const nodes = graph.nodes.map(node => ({ ...node }))
     const groups = [...new Set(nodes.map(n => n.box))]
     const radius = groups.length === 1 ? 0 : Math.max(105, 12 * Math.sqrt(nodes.length))
@@ -93,22 +93,22 @@ export function layout(graph: Graph) {
         .velocityDecay(0.37)
         .force(
             'charge',
-            forceManyBody<Point>()
+            forceManyBody<MapNode>()
                 .strength(n => (n.sessionId ? -106 : -590))
                 .distanceMax(340)
         )
         .force(
             'links',
-            forceLink<Point, Edge>(edges)
+            forceLink<MapNode, Edge>(edges)
                 .distance(e => (e.source.sessionId ? 55 : 52 + ((e.target.index! * 29) % 96)))
                 .strength(e => (e.source.sessionId ? 0.32 : e.source.box === e.target.box ? 0.11 : 0.024))
         )
         .force(
             'spacing',
-            forceCollide<Point>().radius(n => n.radius + (n.sessionId ? 6 : 23))
+            forceCollide<MapNode>().radius(n => n.radius + (n.sessionId ? 6 : 23))
         )
-        .force('x', forceX<Point>(n => centers.get(n.box)!.x).strength(0.031))
-        .force('y', forceY<Point>(n => centers.get(n.box)!.y).strength(0.052))
+        .force('x', forceX<MapNode>(n => centers.get(n.box)!.x).strength(0.031))
+        .force('y', forceY<MapNode>(n => centers.get(n.box)!.y).strength(0.052))
     return { simulation, nodes, edges }
 }
 
@@ -116,7 +116,7 @@ export function layout(graph: Graph) {
 // and coordinates survive the screen, never titles, user keys or conversation ids.
 let last: { shape: string; xy: number[] } | undefined
 
-export type Positions = Pick<Point, 'id' | 'box' | 'x' | 'y'>[]
+export type Positions = Pick<MapNode, 'id' | 'box' | 'x' | 'y'>[]
 
 // An edit to the links changes the forces but should not move the view under the pointer.
 function samePoints(graph: Graph, positions: Positions) {

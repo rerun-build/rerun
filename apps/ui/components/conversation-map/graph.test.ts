@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
-import { graphOf, settledLayout, toggleConnection, type Coworker, type Thread } from './graph'
+import { graphOf, settledLayout, toggleConnection, type MapCoworker, type MapThread } from './graph'
 import { closestTarget, fit, Occupancy, zoomAt } from './paint'
 
-const agents: Coworker[] = [
+const agents: MapCoworker[] = [
     { id: 'a', name: 'Editor', spaceId: 'one' },
     { id: 'b', name: 'Designer', spaceId: 'two' },
 ]
-const threads: Thread[] = [
+const threads: MapThread[] = [
     { id: 'a', agent_id: 'a', title: 'Bridge', origin_agent_id: null },
     { id: 'b', agent_id: 'b', title: 'Bridge', origin_agent_id: 'a' },
 ]
