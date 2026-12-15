@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Blog Rerun: ghiduri despre agenți AI, comparații și noutăți",
+        "pagedTitle": "Blog Rerun: ghiduri despre agenți AI, comparații și noutăți (pagina {page})",
+        "metaDescription": "Ghiduri practice despre agenții AI, comparații cinstite între uneltele pe care oamenii le cântăresc și ce lansăm, de la echipa care construiește Rerun.",
+        "blogName": "Blogul Rerun",
+        "home": "Acasă"
+    },
+    "index": {
+        "eyebrow": "Ghiduri, inginerie și noutăți despre produs",
+        "title": "Blog și noutăți",
+        "lede": "Cum construiți, rulați și urmăriți coworkeri: ghiduri practice, analize tehnice aprofundate și noutăți despre produs de la echipa din spatele Rerun.",
+        "empty": "Încă nu există articole aici.",
+        "latestLabel": "Recente",
+        "latestTitle": "Cele mai noi de la echipă.",
+        "latestInCategory": "Cele mai noi din {category}.",
+        "moreArticles": "Mai multe articole.",
+        "categoryArticles": "Articole din {category}.",
+        "pageLabel": "Pagina {page}",
+        "all": "Toate",
+        "readArticle": "Citiți articolul"
+    },
+    "categories": {
+        "Product": "Produs",
+        "Engineering": "Inginerie",
+        "Tutorials": "Tutoriale",
+        "Company": "Companie"
+    },
+    "pagination": {
+        "label": "Paginarea blogului",
+        "previous": "Înapoi",
+        "next": "Înainte"
+    },
+    "article": {
+        "breadcrumb": "Traseu de navigare",
+        "blog": "Blog",
+        "readingTime": "{minutes} min de citit",
+        "faq": "Întrebări frecvente",
+        "writtenBy": "Scris de",
+        "backToBlog": "Înapoi la blog",
+        "ctaTitle": "Puneți un coworker pe treabă",
+        "ctaBody": "Creați unul în câteva minute și urmăriți-l lucrând în direct.",
+        "ctaButton": "Începeți gratuit",
+        "compare": "Comparați Rerun",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "Articole similare",
+        "onThisPage": "Pe această pagină",
+        "shareX": "Rerun pe X",
+        "shareLinkedIn": "Rerun pe LinkedIn",
+        "copyLink": "Copiați linkul",
+        "summarizeWith": "Rezumați cu",
+        "summarizePrompt": "Rezumă și analizează ideile principale din {url}",
+        "copyCode": "Copiați codul",
+        "prompt": "Prompt",
+        "showFullPrompt": "Afișați promptul complet",
+        "collapse": "Restrângeți"
+    },
+    "feed": {
+        "title": "Blog Rerun",
+        "description": "Ghiduri, note de inginerie și noutăți despre produs de la echipa din spatele Rerun."
+    }
+}

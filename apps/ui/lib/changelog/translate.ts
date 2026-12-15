@@ -8,11 +8,11 @@ import { z } from 'zod'
 
 import type { Database } from '@/app/api/database.types'
 import { hasOpenRouterKey, openrouter } from '@/lib/ai/openrouter'
+import { CONTENT_TRANSLATION_MODEL, linkTargetsOf } from '@/lib/i18n/content-translation'
 import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 import { changelogEnglishText, changelogSourceHash, parseChangelogTranslations, type ChangelogText, type ChangelogTranslation, type ChangelogTranslations } from './translations'
 
-const TRANSLATION_MODEL = 'anthropic/claude-sonnet-5.5'
 const TIMEOUT_MS = 120_000
 const TARGET_LOCALES = LOCALES.filter(locale => locale !== DEFAULT_LOCALE)
 const TRANSLATED_COLUMNS = ['id', 'slug', 'title', 'body_md', 'image_alt', 'level', 'translations'] as const
@@ -28,8 +28,6 @@ export function staleLocales(row: TranslatedRow): string[] {
     const translations = parseChangelogTranslations(row.translations)
     return TARGET_LOCALES.filter(locale => translations[locale]?.source !== source)
 }
-
-const linkTargetsOf = (markdown: string) => [...markdown.matchAll(/\]\(\s*<?([^)\s>]+)/g)].map(match => match[1]).sort()
 
 export function translationProblem(english: ChangelogText, translated: z.infer<typeof translationSchema>): string | null {
     if (!translated.title.trim()) return 'empty title'
@@ -49,7 +47,7 @@ function systemPrompt(locale: string): string {
 async function translateInto(english: ChangelogText, locale: string): Promise<ChangelogTranslation | null> {
     try {
         const { object } = await generateObject({
-            model: openrouter(TRANSLATION_MODEL),
+            model: openrouter(CONTENT_TRANSLATION_MODEL),
             schema: translationSchema,
             system: systemPrompt(locale),
             prompt: JSON.stringify({ title: english.title, body_md: english.body_md, image_alt: english.image_alt ?? '' }, null, 2),

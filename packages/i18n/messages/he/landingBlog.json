@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "הבלוג של Rerun: מדריכים לסוכני AI, השוואות וחדשות מוצר",
+        "pagedTitle": "הבלוג של Rerun: מדריכים לסוכני AI, השוואות וחדשות מוצר (עמוד {page})",
+        "metaDescription": "מדריכים מעשיים לסוכני AI, השוואות הוגנות בין הכלים שאנשים שוקלים, ומה שאנחנו משיקים, מהצוות שבונה את Rerun.",
+        "blogName": "הבלוג של Rerun",
+        "home": "בית"
+    },
+    "index": {
+        "eyebrow": "מדריכים, הנדסה ועדכוני מוצר",
+        "title": "בלוג ועדכונים",
+        "lede": "איך לבנות עמיתים, להריץ אותם ולעקוב אחריהם: מדריכים מעשיים, צלילות הנדסיות ועדכוני מוצר מהצוות שמאחורי Rerun.",
+        "empty": "עדיין אין כאן מאמרים.",
+        "latestLabel": "החדש ביותר",
+        "latestTitle": "החדשות האחרונות מהצוות.",
+        "latestInCategory": "החדש ביותר ב{category}.",
+        "moreArticles": "עוד מאמרים.",
+        "categoryArticles": "מאמרי {category}.",
+        "pageLabel": "עמוד {page}",
+        "all": "הכול",
+        "readArticle": "לקרוא את המאמר"
+    },
+    "categories": {
+        "Product": "מוצר",
+        "Engineering": "הנדסה",
+        "Tutorials": "מדריכים",
+        "Company": "חברה"
+    },
+    "pagination": {
+        "label": "דפדוף בבלוג",
+        "previous": "הקודם",
+        "next": "הבא"
+    },
+    "article": {
+        "breadcrumb": "נתיב ניווט",
+        "blog": "בלוג",
+        "readingTime": "{minutes} דק׳ קריאה",
+        "faq": "שאלות נפוצות",
+        "writtenBy": "נכתב על ידי",
+        "backToBlog": "חזרה לבלוג",
+        "ctaTitle": "תנו לעמית לטפל בזה",
+        "ctaBody": "בנו אחד בדקות וצפו בו עובד בזמן אמת.",
+        "ctaButton": "להתחיל בחינם",
+        "compare": "להשוות את Rerun",
+        "compareWith": "Rerun לעומת {competitor}",
+        "related": "מאמרים קשורים",
+        "onThisPage": "בעמוד הזה",
+        "shareX": "Rerun ב-X",
+        "shareLinkedIn": "Rerun ב-LinkedIn",
+        "copyLink": "להעתיק קישור",
+        "summarizeWith": "לסכם עם",
+        "summarizePrompt": "סכם ונתח את התובנות המרכזיות מ-{url}",
+        "copyCode": "להעתיק קוד",
+        "prompt": "פרומפט",
+        "showFullPrompt": "להציג את הפרומפט המלא",
+        "collapse": "לכווץ"
+    },
+    "feed": {
+        "title": "הבלוג של Rerun",
+        "description": "מדריכים, הערות הנדסיות ועדכוני מוצר מהצוות שמאחורי Rerun."
+    }
+}

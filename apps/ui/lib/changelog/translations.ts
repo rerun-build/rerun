@@ -1,7 +1,7 @@
-import { createHash } from 'node:crypto'
 import { isRecord } from '@rerun/contracts'
 
 import type { Json } from '@/app/api/database.types'
+import { contentSourceHash } from '@/lib/i18n/content-translation'
 
 export type ChangelogText = { title: string; body_md: string; image_alt: string | null }
 
@@ -12,10 +12,7 @@ export type ChangelogTranslations = Record<string, ChangelogTranslation>
 export const changelogEnglishText = ({ title, body_md, image_alt }: ChangelogText): ChangelogText => ({ title, body_md, image_alt })
 
 export function changelogSourceHash({ title, body_md, image_alt }: ChangelogText): string {
-    return createHash('sha256')
-        .update(JSON.stringify([title, body_md, image_alt ?? '']))
-        .digest('hex')
-        .slice(0, 16)
+    return contentSourceHash([title, body_md, image_alt ?? ''])
 }
 
 export function parseChangelogTranslations(value: Json | undefined): ChangelogTranslations {

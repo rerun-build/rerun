@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "مدونة Rerun: أدلة الوكلاء الذكيين ومقارنات وأخبار المنتج",
+        "pagedTitle": "مدونة Rerun: أدلة الوكلاء الذكيين ومقارنات وأخبار المنتج (الصفحة {page})",
+        "metaDescription": "أدلة عملية عن وكلاء الذكاء الاصطناعي، ومقارنات صريحة بين الأدوات التي يوازن الناس بينها، وآخر ما نطلقه، من الفريق الذي يبني Rerun.",
+        "blogName": "مدونة Rerun",
+        "home": "الرئيسية"
+    },
+    "index": {
+        "eyebrow": "أدلة وهندسة وتحديثات المنتج",
+        "title": "المدونة والتحديثات",
+        "lede": "كيف تبني زملاء العمل وتشغّلهم وتتابعهم: أدلة عملية وتحليلات هندسية معمّقة وتحديثات المنتج من الفريق الذي يقف وراء Rerun.",
+        "empty": "لا توجد مقالات هنا بعد.",
+        "latestLabel": "الأحدث",
+        "latestTitle": "آخر ما نشره الفريق.",
+        "latestInCategory": "الأحدث في {category}.",
+        "moreArticles": "المزيد من المقالات.",
+        "categoryArticles": "مقالات {category}.",
+        "pageLabel": "الصفحة {page}",
+        "all": "الكل",
+        "readArticle": "اقرأ المقال"
+    },
+    "categories": {
+        "Product": "المنتج",
+        "Engineering": "الهندسة",
+        "Tutorials": "الدروس",
+        "Company": "الشركة"
+    },
+    "pagination": {
+        "label": "ترقيم صفحات المدونة",
+        "previous": "السابق",
+        "next": "التالي"
+    },
+    "article": {
+        "breadcrumb": "مسار التنقل",
+        "blog": "المدونة",
+        "readingTime": "قراءة في {minutes} د",
+        "faq": "الأسئلة الشائعة",
+        "writtenBy": "بقلم",
+        "backToBlog": "العودة إلى المدونة",
+        "ctaTitle": "كلّف زميلًا بالمهمة",
+        "ctaBody": "ابنِ واحدًا في دقائق وشاهده يعمل مباشرة.",
+        "ctaButton": "ابدأ مجانًا",
+        "compare": "قارن Rerun",
+        "compareWith": "Rerun مقابل {competitor}",
+        "related": "مقالات ذات صلة",
+        "onThisPage": "في هذه الصفحة",
+        "shareX": "Rerun على X",
+        "shareLinkedIn": "Rerun على LinkedIn",
+        "copyLink": "انسخ الرابط",
+        "summarizeWith": "لخّص باستخدام",
+        "summarizePrompt": "لخّص أبرز الأفكار الرئيسية من {url} وحلّلها",
+        "copyCode": "انسخ الكود",
+        "prompt": "الموجّه",
+        "showFullPrompt": "اعرض الموجّه كاملًا",
+        "collapse": "طيّ"
+    },
+    "feed": {
+        "title": "مدونة Rerun",
+        "description": "أدلة وملاحظات هندسية وتحديثات المنتج من الفريق الذي يقف وراء Rerun."
+    }
+}

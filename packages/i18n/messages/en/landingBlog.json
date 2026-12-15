@@ -1,0 +1,69 @@
+{
+    "_context": {
+        "seo.pagedTitle": "Title of page 2 and beyond of the blog index, in the browser tab and search results.",
+        "categories": "Category names of the blog posts, shown as filter buttons and labels.",
+        "article.compareWith": "Link to the page comparing Rerun with a competitor product, e.g. \"Rerun vs n8n\".",
+        "article.readingTime": "Estimated reading time of an article, in minutes.",
+        "article.summarizePrompt": "A question sent to an AI chatbot (ChatGPT, Claude...) about the article whose URL is given."
+    },
+    "seo": {
+        "metaTitle": "Rerun Blog: AI Agent Guides, Comparisons and Product News",
+        "pagedTitle": "Rerun Blog: AI Agent Guides, Comparisons and Product News (page {page})",
+        "metaDescription": "Practical guides to AI agents, honest comparisons of the tools people weigh against each other, and what we ship, from the team that builds Rerun.",
+        "blogName": "Rerun blog",
+        "home": "Home"
+    },
+    "index": {
+        "eyebrow": "Guides, engineering and product updates",
+        "title": "Blog & Updates",
+        "lede": "How to build, run and watch Coworkers: practical guides, engineering deep dives and product updates from the team behind Rerun.",
+        "empty": "No articles here yet.",
+        "latestLabel": "Latest",
+        "latestTitle": "The latest from the team.",
+        "latestInCategory": "The latest in {category}.",
+        "moreArticles": "More articles.",
+        "categoryArticles": "{category} articles.",
+        "pageLabel": "Page {page}",
+        "all": "All",
+        "readArticle": "Read article"
+    },
+    "categories": {
+        "Product": "Product",
+        "Engineering": "Engineering",
+        "Tutorials": "Tutorials",
+        "Company": "Company"
+    },
+    "pagination": {
+        "label": "Blog pagination",
+        "previous": "Previous",
+        "next": "Next"
+    },
+    "article": {
+        "breadcrumb": "Breadcrumb",
+        "blog": "Blog",
+        "readingTime": "{minutes} min read",
+        "faq": "Frequently asked questions",
+        "writtenBy": "Written by",
+        "backToBlog": "Back to blog",
+        "ctaTitle": "Put a coworker on it",
+        "ctaBody": "Build one in minutes and watch it work live.",
+        "ctaButton": "Start for free",
+        "compare": "Compare Rerun",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "Related articles",
+        "onThisPage": "On this page",
+        "shareX": "Rerun on X",
+        "shareLinkedIn": "Rerun on LinkedIn",
+        "copyLink": "Copy link",
+        "summarizeWith": "Summarize with",
+        "summarizePrompt": "Summarize and analyze the key insights from {url}",
+        "copyCode": "Copy code",
+        "prompt": "Prompt",
+        "showFullPrompt": "Show full prompt",
+        "collapse": "Collapse"
+    },
+    "feed": {
+        "title": "Rerun Blog",
+        "description": "Guides, engineering notes and product updates from the team behind Rerun."
+    }
+}

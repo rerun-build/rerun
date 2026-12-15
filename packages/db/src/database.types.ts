@@ -594,6 +594,53 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_post_translations: {
+        Row: {
+          body_mdx: string
+          excerpt: string | null
+          faq: Json
+          locale: string
+          meta_description: string | null
+          meta_title: string | null
+          post_id: string
+          source: string
+          title: string
+          translated_at: string
+        }
+        Insert: {
+          body_mdx: string
+          excerpt?: string | null
+          faq?: Json
+          locale: string
+          meta_description?: string | null
+          meta_title?: string | null
+          post_id: string
+          source: string
+          title: string
+          translated_at?: string
+        }
+        Update: {
+          body_mdx?: string
+          excerpt?: string | null
+          faq?: Json
+          locale?: string
+          meta_description?: string | null
+          meta_title?: string | null
+          post_id?: string
+          source?: string
+          title?: string
+          translated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_post_translations_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       blog_posts: {
         Row: {
           author_avatar: string | null
@@ -606,6 +653,7 @@ export type Database = {
           faq: Json
           featured: boolean
           id: string
+          locale: string
           meta_description: string | null
           meta_title: string | null
           published: boolean
@@ -626,6 +674,7 @@ export type Database = {
           faq?: Json
           featured?: boolean
           id?: string
+          locale?: string
           meta_description?: string | null
           meta_title?: string | null
           published?: boolean
@@ -646,6 +695,7 @@ export type Database = {
           faq?: Json
           featured?: boolean
           id?: string
+          locale?: string
           meta_description?: string | null
           meta_title?: string | null
           published?: boolean

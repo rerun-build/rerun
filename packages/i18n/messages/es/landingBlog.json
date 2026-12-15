@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Blog de Rerun: guías, comparativas y novedades de agentes IA",
+        "pagedTitle": "Blog de Rerun: guías, comparativas y novedades de IA (página {page})",
+        "metaDescription": "Guías prácticas sobre agentes de IA, comparativas honestas de las herramientas que se enfrentan y lo que lanzamos, del equipo que crea Rerun.",
+        "blogName": "Blog de Rerun",
+        "home": "Inicio"
+    },
+    "index": {
+        "eyebrow": "Guías, ingeniería y novedades del producto",
+        "title": "Blog y novedades",
+        "lede": "Cómo crear, ejecutar y supervisar coworkers: guías prácticas, análisis técnicos y novedades del producto del equipo detrás de Rerun.",
+        "empty": "Aún no hay artículos.",
+        "latestLabel": "Recientes",
+        "latestTitle": "Lo último del equipo.",
+        "latestInCategory": "Lo último en {category}.",
+        "moreArticles": "Más artículos.",
+        "categoryArticles": "Artículos de {category}.",
+        "pageLabel": "Página {page}",
+        "all": "Todos",
+        "readArticle": "Leer artículo"
+    },
+    "categories": {
+        "Product": "Producto",
+        "Engineering": "Ingeniería",
+        "Tutorials": "Tutoriales",
+        "Company": "Empresa"
+    },
+    "pagination": {
+        "label": "Paginación del blog",
+        "previous": "Anterior",
+        "next": "Siguiente"
+    },
+    "article": {
+        "breadcrumb": "Ruta de navegación",
+        "blog": "Blog",
+        "readingTime": "{minutes} min de lectura",
+        "faq": "Preguntas frecuentes",
+        "writtenBy": "Escrito por",
+        "backToBlog": "Volver al blog",
+        "ctaTitle": "Pon a un coworker a ello",
+        "ctaBody": "Crea uno en minutos y míralo trabajar en directo.",
+        "ctaButton": "Empieza gratis",
+        "compare": "Comparar Rerun",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "Artículos relacionados",
+        "onThisPage": "En esta página",
+        "shareX": "Rerun en X",
+        "shareLinkedIn": "Rerun en LinkedIn",
+        "copyLink": "Copiar enlace",
+        "summarizeWith": "Resumir con",
+        "summarizePrompt": "Resume y analiza las ideas clave de {url}",
+        "copyCode": "Copiar código",
+        "prompt": "Prompt",
+        "showFullPrompt": "Mostrar prompt completo",
+        "collapse": "Contraer"
+    },
+    "feed": {
+        "title": "Blog de Rerun",
+        "description": "Guías, notas de ingeniería y novedades del producto del equipo detrás de Rerun."
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Rerun 블로그: AI 에이전트 가이드, 비교, 제품 소식",
+        "pagedTitle": "Rerun 블로그: AI 에이전트 가이드, 비교, 제품 소식 ({page}페이지)",
+        "metaDescription": "AI 에이전트 실전 가이드, 자주 비교되는 도구들의 솔직한 비교, 새로 출시한 기능을 Rerun 팀이 전해드려요.",
+        "blogName": "Rerun 블로그",
+        "home": "홈"
+    },
+    "index": {
+        "eyebrow": "가이드, 엔지니어링, 제품 업데이트",
+        "title": "블로그 및 업데이트",
+        "lede": "동료를 만들고, 운영하고, 지켜보는 방법. Rerun 팀의 실전 가이드, 엔지니어링 심층 글, 제품 업데이트예요.",
+        "empty": "아직 글이 없어요.",
+        "latestLabel": "최신",
+        "latestTitle": "팀의 최신 글.",
+        "latestInCategory": "{category}의 최신 글.",
+        "moreArticles": "더 많은 글.",
+        "categoryArticles": "{category} 글.",
+        "pageLabel": "{page}페이지",
+        "all": "전체",
+        "readArticle": "글 읽기"
+    },
+    "categories": {
+        "Product": "제품",
+        "Engineering": "엔지니어링",
+        "Tutorials": "튜토리얼",
+        "Company": "회사"
+    },
+    "pagination": {
+        "label": "블로그 페이지 이동",
+        "previous": "이전",
+        "next": "다음"
+    },
+    "article": {
+        "breadcrumb": "이동 경로",
+        "blog": "블로그",
+        "readingTime": "읽는 데 약 {minutes}분",
+        "faq": "자주 묻는 질문",
+        "writtenBy": "작성자",
+        "backToBlog": "블로그로 돌아가기",
+        "ctaTitle": "동료에게 맡겨 보세요",
+        "ctaBody": "몇 분이면 만들고, 일하는 모습을 실시간으로 볼 수 있어요.",
+        "ctaButton": "무료로 시작",
+        "compare": "Rerun 비교",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "관련 글",
+        "onThisPage": "이 페이지의 내용",
+        "shareX": "Rerun의 X",
+        "shareLinkedIn": "Rerun의 LinkedIn",
+        "copyLink": "링크 복사",
+        "summarizeWith": "요약하기",
+        "summarizePrompt": "{url}의 핵심 내용을 요약하고 분석해 주세요",
+        "copyCode": "코드 복사",
+        "prompt": "프롬프트",
+        "showFullPrompt": "프롬프트 전체 보기",
+        "collapse": "접기"
+    },
+    "feed": {
+        "title": "Rerun 블로그",
+        "description": "Rerun 팀의 가이드, 엔지니어링 노트, 제품 업데이트."
+    }
+}
