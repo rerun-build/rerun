@@ -622,7 +622,7 @@
         "continue": {
             "title": "Continue the run",
             "cta": "Continue",
-            "description": "Picks up where the coworker was cut off."
+            "description": "Picks up where the run was cut off."
         },
         "retry": {
             "title": "Try again",

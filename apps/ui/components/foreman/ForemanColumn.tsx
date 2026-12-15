@@ -244,6 +244,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const noticeError = useMemo(() => (displayedError === null ? null : { kind: classifyChatError(displayedError), message: displayedError }), [displayedError])
     const limitResumesAt = useSessionLimitPause(sessionId, noticeError?.kind === 'usage_limit', dismissError)
     const canRetry = !busy && messages.some(message => message.role === 'user')
+    const continueInterruptedRun = useCallback(() => void send(tChat('continueWhereLeftOff')), [send, tChat])
     useForemanDockFeed({ messages, busy, open: open === true, pending: pendingWidget, failed: displayedError !== null })
 
     // ⌘K lands in whichever composer is on screen: this one once the column is open, the pill's
@@ -499,6 +500,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                                 onPrefill={prefill}
                                 onStop={handleStop}
                                 onRetry={canRetry ? retryLastTurn : undefined}
+                                onContinue={busy ? undefined : continueInterruptedRun}
                                 onStopTask={stopTask}
                                 actions={messageActions}
                                 rawUrlFor={rawUrlFor}

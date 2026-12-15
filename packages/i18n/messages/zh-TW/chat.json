@@ -487,7 +487,7 @@
         "continue": {
             "title": "繼續執行",
             "cta": "繼續",
-            "description": "從同事被中斷的地方接續。"
+            "description": "從執行中斷的地方接續。"
         },
         "retry": {
             "title": "再試一次",

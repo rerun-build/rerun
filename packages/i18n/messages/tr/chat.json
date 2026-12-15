@@ -487,7 +487,7 @@
         "continue": {
             "title": "Çalıştırmaya devam edin",
             "cta": "Devam et",
-            "description": "Coworker'ın kesildiği yerden devam eder."
+            "description": "Çalıştırmanın kesildiği yerden devam eder."
         },
         "retry": {
             "title": "Tekrar deneyin",

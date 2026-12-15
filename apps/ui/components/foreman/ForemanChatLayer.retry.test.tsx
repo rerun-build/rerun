@@ -7,12 +7,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 // A Codex turn that failed with a transient error ("thread … already has an active writer", RER-128)
 // left the Chief of Staff's card with nothing to press: the coworker chat offers Retry, this one did not.
 
-const notices = vi.hoisted(() => [] as Array<{ kind: string; onRetry?: () => void }>)
+const notices = vi.hoisted(() => [] as Array<{ kind: string; onRetry?: () => void; onContinue?: () => void }>)
 const budgetNotices = vi.hoisted(() => [] as Array<{ noCredit?: boolean; manager?: unknown }>)
 const state = vi.hoisted(() => ({ credit: { usedMicros: 0, budgetMicros: 0, resetAt: null, percent: 0 } as Record<string, unknown>, manager: null as { name: string; supportEmail: string | null } | null }))
 
 vi.mock('@/components/chat/ProviderErrorNotice', () => ({
-    ProviderErrorNotice: (props: { kind: string; onRetry?: () => void }) => {
+    ProviderErrorNotice: (props: { kind: string; onRetry?: () => void; onContinue?: () => void }) => {
         notices.push(props)
         return null
     },
@@ -61,6 +61,18 @@ describe('the Chief of Staff error card', () => {
         expect(notice?.kind).toBe('generic')
         notice?.onRetry?.()
         expect(onRetry).toHaveBeenCalledOnce()
+    })
+
+    // RER-1153: a run the engine's restart cut off showed "Run interrupted" with nothing to press here,
+    // while a coworker's chat offers Continue.
+    it('hands the way to continue a run the engine cut off to the notice', () => {
+        const onContinue = vi.fn()
+        const interrupted = { kind: 'interrupted' as const, message: 'interrupted: engine restarted' }
+        act(() => root.render(createElement(ForemanChatLayer, { messages, restored: true, error: interrupted, onContinue })))
+        const notice = notices.at(-1)
+        expect(notice?.kind).toBe('interrupted')
+        notice?.onContinue?.()
+        expect(onContinue).toHaveBeenCalledOnce()
     })
 })
 

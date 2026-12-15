@@ -487,7 +487,7 @@
         "continue": {
             "title": "De run voortzetten",
             "cta": "Doorgaan",
-            "description": "Gaat verder waar de coworker werd onderbroken."
+            "description": "Gaat verder waar de run werd onderbroken."
         },
         "retry": {
             "title": "Opnieuw proberen",

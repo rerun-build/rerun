@@ -95,6 +95,8 @@ type ForemanChatLayerProps = {
     onStop?: () => void
     /** Sends the failed turn's message again, offered on a transient error. */
     onRetry?: () => void
+    /** Asks for the rest of a run the engine cut off (a restart), as a coworker's chat does. */
+    onContinue?: () => void
     /** Stops one delegated task of the run being streamed. Absent, the task shows no stop. */
     onStopTask?: (taskId: string) => void
     /** The row under an answer: copy, regenerate, thumbs. Only the foreman on the engine has it. */
@@ -134,7 +136,7 @@ type ForemanChatLayerProps = {
  * Scrolling is that of an agent's chat: `Conversation` sticks to the bottom and renders the same
  * back-to-bottom button.
  */
-export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
+export function ForemanChatLayer({ messages, older, streaming, runHeld = false, restored, error, limitResumesAt = null, onWidgetAnswer, onWidgetDismiss, skillProposals, pending = null, answerAttachments = null, onSuggestion, onPrefill, onStop, onRetry, onContinue, onStopTask, actions, rawUrlFor, readFile, sharedFiles, onOpenTable, threads, windowStart = null, onOpenThread, underCrumb = false, framed = false, onStackElement, orbPaused, wrap, selectedId = null, handleRef, className }: ForemanChatLayerProps) {
     const tName = useTranslations('workspaceView.foreman')
     // A reply its message ends on is sent as the user's own message, word for word.
     const sendQuickReply = useMemo(() => (onSuggestion ? ({ text }: { text: string }) => onSuggestion(text) : undefined), [onSuggestion])
@@ -217,7 +219,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
 
     // No subscription cell nor model switch: there is no Box behind the Chief of Staff, so nowhere to
     // plug a Claude or ChatGPT plan into.
-    const notice = error ? <ConversationErrorNotice error={error} limitResumesAt={limitResumesAt} budget={{ preTrial: !entitled }} provider={{ onStopRun: onStop, onRetry, onRestore: onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined }} /> : null
+    const notice = error ? <ConversationErrorNotice error={error} limitResumesAt={limitResumesAt} budget={{ preTrial: !entitled }} provider={{ onStopRun: onStop, onRetry, onContinue, onRestore: onRetry && foremanConversationId ? () => void restoreConversationAction(foremanConversationId).then(restored => restored.ok && onRetry()) : undefined }} /> : null
 
     return (
         <FeatureRequestConversationProvider value={featureRequestConversation}>

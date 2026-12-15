@@ -487,7 +487,7 @@
         "continue": {
             "title": "Ausführung fortsetzen",
             "cta": "Weiter",
-            "description": "Macht dort weiter, wo der Coworker unterbrochen wurde."
+            "description": "Setzt die Ausführung dort fort, wo sie unterbrochen wurde."
         },
         "retry": {
             "title": "Erneut versuchen",

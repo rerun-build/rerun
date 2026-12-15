@@ -487,7 +487,7 @@
         "continue": {
             "title": "Continuați rularea",
             "cta": "Continuați",
-            "description": "Reia de unde a fost întrerupt coworkerul."
+            "description": "Reia rularea de unde a fost întreruptă."
         },
         "retry": {
             "title": "Încercați din nou",
