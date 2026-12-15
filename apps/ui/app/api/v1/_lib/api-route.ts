@@ -10,6 +10,7 @@ import { readAccount, readSettledUser } from '@/lib/auth/two-step/gate'
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { assertContextNeeds } from '@/lib/workspace/features.server'
+import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
 import { featureNeedsOf } from './feature-needs'
 
 // `public` is for what an app needs before anyone signs in (sign-in itself, the version gate). `user` only
@@ -99,6 +100,11 @@ async function authenticate<A extends AuthLevel>(level: A): Promise<ContextFor<A
     return (await requireWorkspaceContext()) as ContextFor<A>
 }
 
+function callerEmail(ctx: ContextFor<AuthLevel>): string | null {
+    if (!ctx) return null
+    return 'user' in ctx ? (ctx.user.email ?? null) : ctx.userEmail
+}
+
 async function readBody(req: Request): Promise<unknown> {
     const text = await req.text()
     if (!text) return {}
@@ -158,9 +164,10 @@ function route(options: Route, handler: (args: HandlerArgs<AuthLevel, z.ZodType 
     const answer: ContractRoute = async (req, segment) => {
         const client = req.headers.get(CLIENT_HEADER)
         const path = `${new URL(req.url).pathname}${client ? ` [${client}]` : ''}`
+        const timing = serverTiming()
         let ctx: ContextFor<AuthLevel>
         try {
-            ctx = await authenticate(options.auth)
+            ctx = await timing.measure('auth', authenticate(options.auth))
         } catch (err) {
             // A build that predates the second step reads the English text.
             if (err instanceof UnauthenticatedError && (await awaitsItsSecondStep())) return codedResponse(401, TWO_STEP_REQUIRED_TEXT, 'twoStepRequired')
@@ -173,11 +180,11 @@ function route(options: Route, handler: (args: HandlerArgs<AuthLevel, z.ZodType 
 
         let res: Response
         try {
-            if (ctx && 'workspace' in ctx) await assertContextNeeds(ctx, featureNeedsOf(endpoint))
+            if (ctx && 'workspace' in ctx) await timing.measure('features', assertContextNeeds(ctx, featureNeedsOf(endpoint)))
             const body = await readValidBody(req, options)
             const query = options.query ? options.query.parse(Object.fromEntries(new URL(req.url).searchParams)) : undefined
             const params = (await segment.params) ?? {}
-            res = body instanceof Response ? body : resultResponse(await handler({ req, params, ctx, body, query }))
+            res = body instanceof Response ? body : resultResponse(await timing.measure('handler', () => handler({ req, params, ctx, body, query })))
         } catch (err) {
             if (err instanceof z.ZodError) return codedResponse(400, 'Invalid request', 'invalidRequest', undefined, { issues: err.issues })
             if (err instanceof ApiError) return codedResponse(err.status, err.message, err.code, err.params)
@@ -191,7 +198,8 @@ function route(options: Route, handler: (args: HandlerArgs<AuthLevel, z.ZodType 
             console.error(`[api/v1] ${req.method} ${path} failed`, err)
             return codedResponse(500, 'Internal error', 'generic')
         }
-        return endpoint && CHECK_CONTRACT ? checkedResponse(endpoint, path, res) : res
+        const checked = endpoint && CHECK_CONTRACT ? await checkedResponse(endpoint, path, res) : res
+        return withServerTiming(checked, timing, callerEmail(ctx))
     }
     answer.endpoint = endpoint
     return answer

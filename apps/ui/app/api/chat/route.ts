@@ -19,6 +19,7 @@ import { stripVoiceMarker } from '@/lib/voice/marker'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { bestEffort, FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
 import { turnRulesFor } from '@/lib/workspace/features.server'
+import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
 
 type ChatRequestBody = {
     agentId?: unknown
@@ -51,10 +52,13 @@ export async function POST(request: Request) {
     let actor: UserActor
     let callablePromise: Promise<string[] | undefined>
     let workspaceId: number
+    let callerEmail: string | null
+    const timing = serverTiming()
     try {
-        const ctx = await requireWorkspaceContext()
+        const ctx = await timing.measure('auth', requireWorkspaceContext())
+        callerEmail = ctx.userEmail
         // The zone only helps the Chief of Staff: a request it cannot be read from still sends.
-        author = await messageAuthorOf(ctx, await requestTimeZone().catch(() => undefined))
+        author = await timing.measure('author', async () => messageAuthorOf(ctx, await requestTimeZone().catch(() => undefined)))
         actor = actorFromContext(ctx)
         workspaceId = ctx.workspace.id
         // Read alongside the body and awaited inside the engine call's try: a failure fails the send
@@ -119,7 +123,7 @@ export async function POST(request: Request) {
     // member's conversations apart.
     let target: Awaited<ReturnType<typeof resolveAgentTarget>>
     try {
-        target = await resolveAgentTarget(agentId, 'use', actor)
+        target = await timing.measure('target', resolveAgentTarget(agentId, 'use', actor))
     } catch (err) {
         return agentTargetRefusal(err)
     }
@@ -152,7 +156,7 @@ export async function POST(request: Request) {
     if (sessionId) {
         let existing: Awaited<ReturnType<typeof getExistingSession>>
         try {
-            existing = await (namedSession ?? getExistingSession(sessionId, actor))
+            existing = await timing.measure('session', namedSession ?? getExistingSession(sessionId, actor))
         } catch (err) {
             // Missing, in another workspace, or in a Box the caller cannot use: all the same to the
             // caller, a conversation that is not there, so the chat offers a new one instead of a retry.
@@ -178,10 +182,10 @@ export async function POST(request: Request) {
     }
 
     const isNew = !sessionId
-    const rules = await turnRulesFor(actor)
+    const rules = await timing.measure('rules', turnRulesFor(actor))
     const choice = rules.modelChoice ? { connectionId, model, effort } : {}
     const privateSetup = rules.privateSetup ? { privateSetup: true } : {}
-    return sendTurn({
+    const turn = await timing.measure('turn', sendTurn({
         target,
         text,
         sender: actor,
@@ -225,5 +229,6 @@ export async function POST(request: Request) {
             }
             return rowId
         },
-    })
+    }))
+    return withServerTiming(turn, timing, callerEmail)
 }

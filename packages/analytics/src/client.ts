@@ -63,6 +63,9 @@ const POSTHOG_BASE_CONFIG = {
     cross_subdomain_cookie: true,
     persistence: 'localStorage+cookie',
     before_send: dropHydrationNoiseOnTranslatedPage,
+    // Whether web vitals are captured stays the project's setting; this only adds to each one the
+    // element behind the LCP and the target of the INP.
+    capture_performance: { web_vitals_attribution: true },
 } as const
 
 // PostHog builds the properties of a `$snapshot` from the replay payload and a distinct id alone,

@@ -8,6 +8,7 @@ import { cookies } from 'next/headers'
 import { cache } from 'react'
 import { selectMany, selectMaybeSingle, selectSingle } from '../supabase-helpers'
 import { SESSION_USER_COLUMNS, SESSION_WORKSPACE_COLUMNS } from './session-columns'
+import { logIfSlow, serverTiming } from '@/lib/perf/server-timing'
 
 // What the access token says about its bearer, checked against the project's signing key with no
 // round-trip to the auth server. It is as fresh as the token: a name or an email changed since it
@@ -125,16 +126,18 @@ export async function getSessionWorkspace() {
 }
 
 export const getServerSession = cache(async () => {
-    const base = await openSession()
+    const timing = serverTiming()
+    const base = await timing.measure('open', openSession())
     const { supabase, identity, requestedWorkspaceId } = base
     const readWorkspace = (id: number) => selectSingle(supabase, 'workspaces', SESSION_WORKSPACE_COLUMNS, { id })
 
     // The workspace row of a named workspace is asked for alongside the membership that will
     // confirm it, and dropped when that membership refuses.
     const named = identity && requestedWorkspaceId !== null && !Number.isNaN(requestedWorkspaceId) ? readWorkspace(requestedWorkspaceId) : null
-    const { user, workspaceRefused, membership } = await sessionWorkspaceOf(base)
+    const { user, workspaceRefused, membership } = await timing.measure('member', sessionWorkspaceOf(base))
 
-    const { data: workspace } = !user ? { data: null } : await (named ?? readWorkspace(user.workspace_id))
+    const { data: workspace } = !user ? { data: null } : await timing.measure('workspace', named ?? readWorkspace(user.workspace_id))
+    logIfSlow('session', timing)
 
     return { user, workspace, workspaceRefused, membership, session: identity }
 })
