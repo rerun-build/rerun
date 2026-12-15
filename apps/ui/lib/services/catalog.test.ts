@@ -112,6 +112,15 @@ describe('the whole catalog', () => {
         expect(body).toMatch(/Carousel .*CREATE_CAROUSEL_CONTAINER.* Never pass `share_to_feed`: it is for Reels only\./)
     })
 
+    // A Google Ads connection reads the account whose ID was typed when connecting, and its sub-accounts
+    // when it is a manager: an agency that typed a client's ID was told to add a login on each client (RER-1165).
+    it('has a coworker find the account its Google Ads connection reaches before reading another one', () => {
+        const body = catalog.find(manifest => manifest.slug === 'google-ads')?.skills[0]?.body ?? ''
+        expect(body).toContain('`GOOGLEADS_SEARCH_GAQL` without `customer_id`: `SELECT customer.id, customer.descriptive_name, customer.manager FROM customer`')
+        expect(body).toContain("reconnect Google Ads and enter the manager (MCC) account's ID as Customer ID")
+        expect(body).toContain('Never ask them to add a login to each client account.')
+    })
+
     // cob-shopify-mcp ships a whole fulfillment order at a time; Rerun's fork takes the lines to ship (RER-981).
     it('lets a coworker ship a Shopify order, whole or line by line, with the scopes it needs asked at connection', () => {
         const shopify = catalog.find(manifest => manifest.slug === 'shopify')

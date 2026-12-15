@@ -102,6 +102,22 @@ function missingPermissionMessage(name: string, slug: string): string {
     return `${name} is connected without every permission it needs. Call suggest_service with slug "${slug}" so the user gets a Connect card, tell them to tick every box on Google's screen, then end your turn.`
 }
 
+// Composio sends the Customer ID typed when Google Ads was connected as the login-customer-id of every call,
+// and its tools take none of their own: a connection reaches that account, and its sub-accounts when it is
+// a manager, nothing else. Google's answer names the header, which led coworkers to blame the app (RER-1165).
+function isGoogleAdsManagerRefusal(toolkit: string, message: string): boolean {
+    return toolkit === 'googleads' && message.includes('USER_PERMISSION_DENIED') && message.includes('login-customer-id')
+}
+
+function googleAdsManagerRefusalMessage(customerId: unknown): string {
+    const account = typeof customerId === 'string' && customerId ? `account ${customerId}` : 'the account entered as Customer ID when Google Ads was connected'
+    return (
+        `Google Ads refused ${account}. A connection reaches that account only when this Google login opens it directly, plus the accounts under it when it is a manager (MCC), and nothing else. ` +
+        "To read a client account through a manager, ask the user to reconnect Google Ads and enter the manager (MCC) account's ID as Customer ID. For an account outside that manager, they connect another Google Ads account with that account's ID. " +
+        'Never ask them to add a login to each client account.'
+    )
+}
+
 // A 403 on a scope only sends the user back to sign in when signing in again can fix it: the account
 // is the caller's own, of this app, and lacks a permission the app asks for. A tool wanting one the
 // app never asks for would otherwise loop through Connect forever.
@@ -302,6 +318,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
         const failure = async (message: string): Promise<Response> => {
             if (isMissingPermissionError(message) && (await settleMissingPermission(missingPermission))) return toolError(id, missingPermissionMessage(manifest.name, slug))
             if (isNotConnectedError(message)) return notConnected(message)
+            if (isGoogleAdsManagerRefusal(toolkit, message)) return toolError(id, googleAdsManagerRefusalMessage(args.customer_id))
             return toolError(id, message)
         }
         // Only Composio's own error is classified: the provider's text can say "expired" about anything.

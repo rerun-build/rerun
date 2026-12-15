@@ -229,6 +229,63 @@ describe('POST /api/mcp/composio/[slug]', () => {
         expect(JSON.parse(body.result.content[0].text)).toEqual({ error })
     })
 
+    // Composio sends the Customer ID typed when Google Ads was connected as the login-customer-id of every
+    // call, so a connection reads that account and its sub-accounts only (RER-1165).
+    describe('a Google Ads account the connection does not reach', () => {
+        const googleAds = serviceManifestSchema.parse({
+            slug: 'google-ads',
+            name: 'Google Ads',
+            authMethods: [{ id: 'composio', kind: 'composio', composio: { toolkit: 'googleads', authConfigId: 'ac_1', allowedTools: ['GOOGLEADS_SEARCH_GAQL'] } }],
+        })
+        const googleError = (errorCode: Record<string, string>, message: string) =>
+            JSON.stringify({ error: { code: 403, message: 'The caller does not have permission', status: 'PERMISSION_DENIED', details: [{ '@type': 'type.googleapis.com/google.ads.googleads.v26.errors.GoogleAdsFailure', errors: [{ errorCode, message }] }] } })
+        const managerRefusal = googleError(
+            { authorizationError: 'USER_PERMISSION_DENIED' },
+            "User doesn't have permission to access customer. Note: If you're accessing a client customer, the manager's customer id must be set in the 'login-customer-id' header.",
+        )
+        const search = (args: Record<string, unknown>) => ({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'GOOGLEADS_SEARCH_GAQL', arguments: args } })
+
+        async function errorOf(body: unknown, toolkitManifest = googleAds): Promise<string> {
+            vi.mocked(loadManifest).mockResolvedValue(toolkitManifest)
+            const result = (await (await POST(request(body), context(toolkitManifest.slug))).json()).result
+            expect(result.isError).toBe(true)
+            return JSON.parse(result.content[0].text).error
+        }
+
+        it('tells the coworker to have Google Ads reconnected with the manager account ID', async () => {
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: managerRefusal })
+
+            const error = await errorOf(search({ customer_id: '7994573397', query: 'SELECT customer.id FROM customer' }))
+
+            expect(error).toContain('Google Ads refused account 7994573397')
+            expect(error).toContain('only when this Google login opens it directly')
+            expect(error).toContain("enter the manager (MCC) account's ID as Customer ID")
+            expect(error).toContain('Never ask them to add a login to each client account')
+            expect(error).not.toContain('login-customer-id')
+            expect(upsertRegistryEntry).not.toHaveBeenCalled()
+            expect(patchVaultItem).not.toHaveBeenCalled()
+        })
+
+        it('points at the account entered at connection when the call targeted no customer_id', async () => {
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: managerRefusal })
+
+            expect(await errorOf(search({ query: 'SELECT customer.id FROM customer' }))).toContain('Google Ads refused the account entered as Customer ID')
+        })
+
+        it('keeps any other Google Ads refusal as Google wrote it', async () => {
+            const notEnabled = googleError({ authorizationError: 'CUSTOMER_NOT_ENABLED' }, "The customer account can't be accessed because it is not yet enabled or has been deactivated.")
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: notEnabled })
+
+            expect(await errorOf(search({ customer_id: '7409338888' }))).toBe(notEnabled)
+        })
+
+        it('keeps the same refusal from another app as it came', async () => {
+            vi.mocked(executeTool).mockResolvedValue({ successful: false, data: null, error: managerRefusal })
+
+            expect(await errorOf(toolCall('GMAIL_LIST_THREADS'), manifest)).toBe(managerRefusal)
+        })
+    })
+
     describe('a Composio account that is not connected', () => {
         const NO_ACCOUNT = 'No connected account found for user local_agent_agent-own and toolkit gmail'
         const conn: EngineConnection = { baseUrl: 'https://box.test', apiKey: 'k' }
