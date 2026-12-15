@@ -353,4 +353,45 @@ describe('NotchIslandWindow', () => {
             expect(reload).toHaveBeenCalledTimes(1)
         })
     })
+
+    describe('a request left alone', () => {
+        const wait = (ms: number) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)))
+
+        beforeEach(() => {
+            vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] })
+            vi.setSystemTime(new Date(OPENED_AT))
+        })
+
+        it('folds away after ten seconds, without answering it nor opening the app', async () => {
+            await renderIsland(viewWith([]))
+            peekState.current = secretPeek
+            await publish(viewWith([question]))
+            await wait(9_900)
+            expect(container.textContent).toContain('Book the flight?')
+            await wait(100)
+            expect(container.textContent).not.toContain('Book the flight?')
+            expect(answer).not.toHaveBeenCalled()
+            expect(island.openNote).not.toHaveBeenCalled()
+        })
+
+        it('stays open while the pointer is over it, then folds away once the pointer leaves', async () => {
+            await renderIsland(viewWith([]))
+            peekState.current = secretPeek
+            await publish(viewWith([question]))
+            await pointAtIsland()
+            await wait(30_000)
+            expect(container.textContent).toContain('Book the flight?')
+            await act(async () => container.dispatchEvent(new PointerEvent('pointermove', { bubbles: true })))
+            await wait(10_000)
+            expect(container.textContent).not.toContain('Book the flight?')
+        })
+
+        it('gives its turn to the next request', async () => {
+            await renderIsland(viewWith([]))
+            peekState.current = secretPeek
+            await publish(viewWith([approval, question]))
+            await wait(10_000)
+            expect(container.textContent).toContain('Book the flight?')
+        })
+    })
 })

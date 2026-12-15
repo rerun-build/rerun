@@ -45,7 +45,7 @@ function MiniBuddies({ crew }: { crew: CrewMember[] }) {
 
 function alertSize(alert: IslandAlert, width: number, notch: NotchIslandNotch): IslandSize {
     if (alert.kind === 'done') return { width, height: notch.height + 56, radius: 26 }
-    return { width: width + 40, height: notch.height + requestHeight(alert.request), radius: 30 }
+    return { width, height: notch.height + requestHeight(alert.request), radius: 28 }
 }
 
 function alertBody(alert: IslandAlert, context: DrawContext) {

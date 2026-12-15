@@ -90,12 +90,14 @@ export function RequestCard({ request, onAnswer, onOpen, onDismiss }: RequestCar
     const answer = (value: string) => onAnswer?.(request, value)
     const busy = request.busy === true
     return (
-        <div className="flex h-full flex-col gap-3 px-4 pt-2 pb-4">
+        <div className="flex h-full flex-col gap-2 px-4 pt-1.5 pb-3">
             <div className="flex items-start gap-3">
                 <AttentionBuddy agentId={request.agentId} status={request.status} />
                 <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="text-sm font-medium text-foreground">{request.status === 'awaiting_approval' ? t('needsGo', { name: request.name }) : t('asks', { name: request.name })}</span>
-                    <p className="line-clamp-2 text-sm text-muted-foreground">{request.text}</p>
+                    <p title={request.text} className="truncate text-sm text-muted-foreground">
+                        {request.text}
+                    </p>
                 </div>
                 <Button variant="ghost" size="icon-xs" aria-label={t('dismiss')} title={t('dismiss')} onClick={event => event.detail <= 1 && onDismiss?.(request)} className="-me-1.5 shrink-0 rounded-full text-muted-foreground hover:bg-white/8 hover:text-foreground">
                     <XIcon />
@@ -110,7 +112,7 @@ export function RequestCard({ request, onAnswer, onOpen, onDismiss }: RequestCar
             ) : request.options?.length ? (
                 <div className="flex flex-col gap-1">
                     {request.options.map((option, index) => (
-                        <button key={option} type="button" disabled={busy} onClick={() => answer(option)} className="flex h-8 items-center gap-2 rounded-xl bg-white/6 px-3 text-start text-sm text-foreground transition-colors hover:bg-white/12">
+                        <button key={option} type="button" disabled={busy} onClick={() => answer(option)} className="flex h-7 items-center gap-2 rounded-lg bg-white/6 px-3 text-start text-sm text-foreground transition-colors hover:bg-white/12">
                             <span className="min-w-0 flex-1 truncate">{option}</span>
                             <Kbd className="border-white/10 bg-white/8 text-[10px] text-muted-foreground shadow-none">⌘{index + 1}</Kbd>
                         </button>
@@ -132,8 +134,10 @@ export function RequestCard({ request, onAnswer, onOpen, onDismiss }: RequestCar
     )
 }
 
+// The card above, line by line: its padding, the name and the question, then the options (28 + 4 apart)
+// or one row of buttons (28).
 export function requestHeight(request: IslandRequest) {
-    return request.options?.length ? 96 + request.options.length * 36 : 116
+    return request.options?.length ? 64 + request.options.length * 32 : 96
 }
 
 /** A run that ended: who finished what, and a click back to the chat. */

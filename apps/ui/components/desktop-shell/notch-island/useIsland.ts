@@ -8,8 +8,10 @@ import { DOCK_CLOCK_SKEW_MS, freshNotes } from '@/lib/desktop-shell/coworker-doc
 
 import { currentAlert, enqueueAlerts, isIslandRequest, islandAnswerText, islandRequestOf, noteKey, opensIsland } from './island-state'
 
-// How long a run that ended keeps the island open, unless the pointer holds it.
+// How long a run that ended, or a request, keeps the island open, unless the pointer holds it: a
+// request left alone folds away and keeps waiting in Rerun, instead of covering the window under it.
 const DONE_SHOWN_MS = 7000
+const REQUEST_SHOWN_MS = 10_000
 
 const NO_NOTES: CoworkerDockNote[] = []
 const LOADING: InboxPeek = { state: 'loading' }
@@ -29,8 +31,8 @@ function playIslandSound(sound: IslandSound): void {
 /**
  * The note the island opens on by itself, out of what a coworker said since the window opened, or
  * since the main window moved to another workspace: never what already waited. A request stays until
- * it is answered, here or anywhere else, or folded away by the person, and the next one waits its
- * turn; a run that ended goes after a few seconds. One short sound as each note comes in.
+ * it is answered, here or anywhere else, folded away by the person, or left alone a few seconds, and
+ * the next one waits its turn; a run that ended goes sooner. One short sound as each note comes in.
  */
 export function useIslandAlert(published: readonly CoworkerDockNote[] | undefined, workspaceKey: string | undefined, held: boolean, sounds: boolean) {
     const notes = published ?? NO_NOTES
@@ -59,12 +61,12 @@ export function useIslandAlert(published: readonly CoworkerDockNote[] | undefine
         if (currentId) letGo(currentId)
     }, [currentId, letGo])
 
-    const doneId = current?.status === 'done' ? current.id : null
+    const shownFor = current ? (current.status === 'done' ? DONE_SHOWN_MS : REQUEST_SHOWN_MS) : null
     useEffect(() => {
-        if (!doneId || held) return
-        const timer = setTimeout(() => letGo(doneId), DONE_SHOWN_MS)
+        if (!currentId || shownFor === null || held) return
+        const timer = setTimeout(() => letGo(currentId), shownFor)
         return () => clearTimeout(timer)
-    }, [doneId, held, letGo])
+    }, [currentId, shownFor, held, letGo])
 
     return { note: current, dismiss }
 }
