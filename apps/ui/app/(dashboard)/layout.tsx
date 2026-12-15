@@ -15,7 +15,7 @@ import { FOREMAN_PLACEMENT_COOKIE, parseForemanPlacement } from '@/lib/foreman-l
 import { FOREMAN_OPEN_COOKIE, parseForemanOpen } from '@/lib/foreman-open'
 import { parseWorkspaceView, WORKSPACE_VIEW_COOKIE } from '@/lib/workspace-view'
 import { isTeamSession, TEAM_SESSION_COOKIE } from '@/lib/auth/team-session'
-import { getServerSession } from '@/supabase/session/getServerSession'
+import { getServerSession, getSessionIdentity } from '@/supabase/session/getServerSession'
 import { supportChatTokenOf } from '@/app/api/_services/support-token.service'
 import { vaultSignedOutCount } from '@/app/api/_services/vault.service'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -38,6 +38,15 @@ export async function generateMetadata(): Promise<Metadata> {
     return { title: t('metaTitle'), description: t('metaDescription') }
 }
 
+// The team on a customer's account must not open that customer's conversation. On Rerun's address the
+// key is there whatever the workspace: going from a managed one to another reloads nothing. Read from
+// the token's account beside the session, rather than once the session is in.
+async function accountChatToken(): Promise<string | null> {
+    const [identity, hostBrand, cookieStore] = await Promise.all([getSessionIdentity(), getBrand(), cookies()])
+    if (!identity || isWhiteLabel(hostBrand) || isTeamSession(cookieStore.get(TEAM_SESSION_COOKIE)?.value, identity.id)) return null
+    return supportChatTokenOf(createServiceRoleClient(), identity.id)
+}
+
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
     // Once per server process, on the first board anyone opens: the crons a self-hosted app runs itself.
     startBackgroundSchedules()
@@ -46,16 +55,17 @@ export default async function DashboardLayout({ children }: { children: React.Re
         console.error('[apps] could not read the paid apps offered', err)
         return {}
     })
-    const [apps, session, hostBrand, hostScope] = await Promise.all([flags, getServerSession(), getBrand(), requestHostScope()])
+    const chatToken = accountChatToken().catch(err => {
+        console.error('[support-token] could not read the support chat key', err)
+        return null
+    })
+    const [apps, session, hostScope] = await Promise.all([flags, getServerSession(), requestHostScope()])
     if (hostScope?.organizationId && session.session && !session.user) return <NoHostAccess organizationId={hostScope.organizationId} userId={session.session.id} />
     const cookieStore = await cookies()
-    // The team on a customer's account must not open that customer's conversation. On Rerun's address the
-    // key is there whatever the workspace: going from a managed one to another reloads nothing.
-    const opensAccountChat = !isWhiteLabel(hostBrand) && !isTeamSession(cookieStore.get(TEAM_SESSION_COOKIE)?.value, session.user?.id)
     const managedWorkspace = session.workspace && isManagedWorkspace(session.workspace) ? session.workspace : null
     const [brand, supportChatToken, features, modelsOnOrganizationKey] = await Promise.all([
         getPageBrand(),
-        session.user && opensAccountChat ? supportChatTokenOf(createServiceRoleClient(), session.user.id) : null,
+        session.user ? chatToken : null,
         managedWorkspace ? (session.membership?.organization_staff ? staffFeaturesOf(managedWorkspace.id) : workspaceFeaturesOf(managedWorkspace.id)) : null,
         managedWorkspace ? runsOnOrganizationKey(managedWorkspace) : false,
     ])

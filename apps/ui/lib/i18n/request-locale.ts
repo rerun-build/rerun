@@ -2,18 +2,17 @@ import 'server-only'
 
 import { TIME_ZONE_COOKIE } from '@/lib/i18n/time-zone'
 import { getSessionWorkspace } from '@/supabase/session/getServerSession'
+import { hasSessionCookie } from '@/supabase/server'
 import { TIME_ZONE_HEADER, validTimeZone } from '@rerun/contracts'
 import { LOCALE_COOKIE, PSEUDO_LOCALE, resolveLocale, type AppLocale } from '@rerun/i18n'
 import { cookies, headers } from 'next/headers'
 import { cache } from 'react'
 
-const SUPABASE_SESSION_COOKIE = /^sb-.+-auth-token/
-
 // Read even when the device has a language cookie: that cookie only holds a choice made on this
 // device or on the landing, and the account may have picked another one elsewhere since. The users
 // row comes from the same cached read the dashboard makes anyway.
 async function storedAccountLocale(cookieStore: Awaited<ReturnType<typeof cookies>>): Promise<string | null> {
-    if (!cookieStore.getAll().some(cookie => SUPABASE_SESSION_COOKIE.test(cookie.name))) return null
+    if (!hasSessionCookie(cookieStore)) return null
     const { user } = await getSessionWorkspace()
     return user?.locale ?? null
 }

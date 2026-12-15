@@ -149,7 +149,7 @@ export async function workspaceSessionMock(state: ContractState, importOriginal:
         getAuthUser: async () => state.ctx?.authUser,
         getSessionWorkspace: async (): ReturnType<typeof original.getSessionWorkspace> => {
             const ctx = state.ctx!
-            return { supabase: ctx.supabase, user: contractSessionUser(ctx.userId, ctx.workspace.id), workspaceRefused: false, membership: { role: ctx.role, box_scope: ctx.boxScope, organization_staff: false, notification_prefs: null } }
+            return { supabase: ctx.supabase, user: contractSessionUser(ctx.userId, ctx.workspace.id), workspaceRefused: false, membership: { role: ctx.role, box_scope: ctx.boxScope, organization_staff: false, notification_prefs: null }, workspace: ctx.workspace }
         },
     }
 }

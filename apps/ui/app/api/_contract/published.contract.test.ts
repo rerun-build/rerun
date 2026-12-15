@@ -25,6 +25,7 @@ vi.mock('@/supabase/session/getServerSession', async importOriginal => ({
         user: contractSessionUser('user-ada', 7),
         workspaceRefused: false,
         membership: { role: 'admin', box_scope: 'all', organization_staff: false, notification_prefs: null },
+        workspace: null,
     }),
 }))
 

@@ -7,6 +7,12 @@ import { readQueryWorkspace } from '@/lib/workspace/query-workspace'
 import { PAGE_HEADER, WORKSPACE_HEADER } from '@/lib/workspace/workspace-header'
 
 const BEARER_PREFIX = 'Bearer '
+const SUPABASE_SESSION_COOKIE = /^sb-.+-auth-token/
+
+// Whether the browser holds a Supabase session at all, valid or not.
+export function hasSessionCookie(cookieStore: Awaited<ReturnType<typeof cookies>>): boolean {
+    return cookieStore.getAll().some(cookie => SUPABASE_SESSION_COOKIE.test(cookie.name))
+}
 
 // The mobile app authenticates with the user's Supabase access token instead of cookies. Outside a
 // request scope (build time, scripts) `headers()` throws, which reads as "no token".

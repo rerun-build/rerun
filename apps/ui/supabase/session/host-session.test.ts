@@ -31,6 +31,16 @@ vi.mock('../supabase-helpers', () => ({
         if (table === 'workspaces') return { data: filters.id! in OWNERS ? { organization_id: OWNERS[filters.id!] } : null }
         return { data: mocks.memberships.some(row => row.workspace_id === filters.workspace_id) ? { workspace_id: filters.workspace_id, role: 'member', box_scope: 'all', organization_staff: filters.workspace_id === 3 } : null }
     },
+    // The membership comes with its workspace, as `getServerSession` reads it.
+    selectMaybeSingleWithJoins: async (_c: unknown, table: string, _cols: unknown, _joins: unknown, filters: { workspace_id?: number }) => {
+        mocks.reads.push(table)
+        const row = mocks.memberships.find(membership => membership.workspace_id === filters.workspace_id)
+        return { data: row ? { workspace_id: row.workspace_id, role: 'member', box_scope: 'all', organization_staff: row.workspace_id === 3, workspace: { id: row.workspace_id, organization_id: OWNERS[row.workspace_id] ?? null } } : null }
+    },
+    selectManyWithJoins: async (_c: unknown, table: string) => {
+        mocks.reads.push(`${table}[]`)
+        return { data: mocks.memberships.map(row => ({ ...row, workspace: row.workspace_id in OWNERS ? { organization_id: OWNERS[row.workspace_id] } : null })) }
+    },
     selectMany: async (_c: unknown, table: string, _cols: unknown, filters: { id?: number[] }) => {
         mocks.reads.push(`${table}[]`)
         return { data: table === 'workspace_members' ? mocks.memberships : filters.id!.map(id => ({ id, organization_id: OWNERS[id] })) }

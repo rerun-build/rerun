@@ -1,4 +1,4 @@
-import { createClient, getRequestAccessToken, getRequestWorkspaceId, isPageRequest } from '@/supabase/server'
+import { createClient, getRequestAccessToken, getRequestWorkspaceId, hasSessionCookie, isPageRequest } from '@/supabase/server'
 import type { Database, Enums, Json } from '@/app/api/database.types'
 import { requestHostScope } from '@/lib/brand/host-scope'
 import { awaitsSecondStep, readAccount, readSettledUser } from '@/lib/auth/two-step/gate'
@@ -6,7 +6,7 @@ import { LAST_WORKSPACE_COOKIE, opensOnHost, pickHostWorkspace, readWorkspaceId,
 import type { SupabaseClient, User } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { cache } from 'react'
-import { selectMany, selectMaybeSingle, selectSingle } from '../supabase-helpers'
+import { selectManyWithJoins, selectMaybeSingleWithJoins, selectSingle } from '../supabase-helpers'
 import { SESSION_USER_COLUMNS, SESSION_WORKSPACE_COLUMNS } from './session-columns'
 import { logIfSlow, serverTiming } from '@/lib/perf/server-timing'
 import { memoizedPerRequest } from '@/lib/server/request-memo'
@@ -17,7 +17,8 @@ import { memoizedPerRequest } from '@/lib/server/request-memo'
 // identities, an email being changed) reads `getAuthUser`.
 export type SessionIdentity = Pick<User, 'id' | 'email' | 'is_anonymous' | 'user_metadata' | 'app_metadata'>
 
-type SessionBase = { supabase: SupabaseClient<Database>; identity: SessionIdentity | null; requestedWorkspaceId: number | null; scope: HostScope | null }
+// `credentials`: whether the request carries a token at all, verified here or not.
+type SessionBase = { supabase: SupabaseClient<Database>; identity: SessionIdentity | null; credentials: boolean; requestedWorkspaceId: number | null; scope: HostScope | null }
 
 // A bearer client keeps no session, so the token is handed over; a cookie client reads its own.
 async function readSessionIdentity(supabase: SupabaseClient<Database>, token: string | null): Promise<SessionIdentity | null> {
@@ -34,7 +35,7 @@ async function readSessionIdentity(supabase: SupabaseClient<Database>, token: st
 
 const openSession = memoizedPerRequest(cache(async (): Promise<SessionBase> => {
     const [supabase, token, requestedWorkspaceId, scope] = await Promise.all([createClient(), getRequestAccessToken(), getRequestWorkspaceId(), requestHostScope()])
-    return { supabase, identity: await readSessionIdentity(supabase, token), requestedWorkspaceId, scope }
+    return { supabase, identity: await readSessionIdentity(supabase, token), credentials: token !== null || (await carriesSessionCookie()), requestedWorkspaceId, scope }
 }))
 
 // Who is calling, from the token alone: no read of `users` nor of the workspace.
@@ -42,25 +43,37 @@ export async function getSessionIdentity(): Promise<SessionIdentity | null> {
     return (await openSession()).identity
 }
 
-// Filtered on the id even though RLS already keeps one row: the policy's bare `auth.uid()` cannot use
-// the primary key, so an empty filter scans every user. Without a verified token, RLS alone picks the row.
-function readStoredUser(supabase: SupabaseClient<Database>, userId: string | null) {
-    return selectSingle(supabase, 'users', SESSION_USER_COLUMNS, userId ? { id: userId } : {})
+async function carriesSessionCookie(): Promise<boolean> {
+    try {
+        return hasSessionCookie(await cookies())
+    } catch {
+        return false
+    }
 }
 
+// Filtered on the id even though RLS already keeps one row: the policy's bare `auth.uid()` cannot use
+// the primary key, so an empty filter scans every user. A token that cannot be verified here leaves the
+// row to RLS alone; a request without any token has no row to read.
+async function readStoredUser({ supabase, identity, credentials }: SessionBase) {
+    if (!identity && !credentials) return { data: null }
+    return selectSingle(supabase, 'users', SESSION_USER_COLUMNS, identity ? { id: identity.id } : {})
+}
+
+const MEMBERSHIP_COLUMNS = ['workspace_id', 'role', 'box_scope', 'organization_staff', 'notification_prefs'] as const
+const WORKSPACE_OF_MEMBERSHIP = { workspace: { table: 'workspaces', foreignKey: 'workspaces!workspace_members_workspace_id_fkey', columns: SESSION_WORKSPACE_COLUMNS } } as const
+
+// The membership and the workspace it opens, in one read: the workspace row only comes back through
+// the caller's own membership, under RLS.
 async function readMembership(supabase: SupabaseClient<Database>, userId: string, workspaceId: number) {
     if (Number.isNaN(workspaceId)) return null
-    const { data } = await selectMaybeSingle(supabase, 'workspace_members', ['workspace_id', 'role', 'box_scope', 'organization_staff', 'notification_prefs'] as const, { user_id: userId, workspace_id: workspaceId })
+    const { data } = await selectMaybeSingleWithJoins(supabase, 'workspace_members', MEMBERSHIP_COLUMNS, WORKSPACE_OF_MEMBERSHIP, { user_id: userId, workspace_id: workspaceId })
     return data
 }
 
-// The caller's workspaces and whose they are.
+// The caller's workspaces and whose they are, in one read.
 async function readHostMemberships(supabase: SupabaseClient<Database>, userId: string): Promise<HostMembership[]> {
-    const { data: rows } = await selectMany(supabase, 'workspace_members', ['workspace_id', 'created_at'] as const, { user_id: userId })
-    if (!rows?.length) return []
-    const { data: workspaces } = await selectMany(supabase, 'workspaces', ['id', 'organization_id'] as const, { id: rows.map(row => row.workspace_id) })
-    const organizations = new Map((workspaces ?? []).map(workspace => [workspace.id, workspace.organization_id]))
-    return rows.flatMap(row => (organizations.has(row.workspace_id) ? [{ workspaceId: row.workspace_id, organizationId: organizations.get(row.workspace_id) ?? null, joinedAt: row.created_at }] : []))
+    const { data: rows } = await selectManyWithJoins(supabase, 'workspace_members', ['workspace_id', 'created_at'] as const, { workspace: { table: 'workspaces', foreignKey: 'workspaces!workspace_members_workspace_id_fkey', columns: ['organization_id'] } } as const, { user_id: userId })
+    return (rows ?? []).flatMap(row => (row.workspace ? [{ workspaceId: row.workspace_id, organizationId: row.workspace.organization_id ?? null, joinedAt: row.created_at }] : []))
 }
 
 async function lastWorkspaceHere(): Promise<number | null> {
@@ -84,21 +97,22 @@ async function unnamedWorkspaceOf({ supabase, scope }: SessionBase, stored: { id
 
 // A workspace a request names opens on an organization's address only if it is that organization's. It
 // is refused rather than replaced: what was meant for one workspace is never done in another.
-async function namedOpensHere({ supabase, scope }: SessionBase, workspaceId: number): Promise<boolean> {
-    if (!scope?.organizationId || Number.isNaN(workspaceId)) return true
-    const { data } = await selectMaybeSingle(supabase, 'workspaces', ['organization_id'] as const, { id: workspaceId })
-    return opensOnHost(scope, data?.organization_id ?? null)
+// Read off the workspace the membership brought back.
+function namedOpensHere(scope: HostScope | null, organizationId: string | null): boolean {
+    return !scope?.organizationId || opensOnHost(scope, organizationId)
 }
 
 // Keyed on the session it reads for, so a render shares one read between everything that asks, and
 // a caller holding the session hands it over instead of opening a second one.
+type SessionWorkspaceRow = NonNullable<Awaited<ReturnType<typeof readMembership>>>['workspace']
+
 const sessionWorkspaceOf = memoizedPerRequest(cache(async (base: SessionBase) => {
     const { supabase, identity, requestedWorkspaceId } = base
     // A request that names its workspace under a verified token has said everything both reads
     // need, so they leave together. Otherwise the membership waits for the row that names the
     // workspace. Either way both go through RLS, which only answers a JWT PostgREST accepted.
     const named = identity && requestedWorkspaceId !== null ? readMembership(supabase, identity.id, requestedWorkspaceId) : null
-    const { data: storedUser } = await readStoredUser(supabase, identity?.id ?? null)
+    const { data: storedUser } = await readStoredUser(base)
 
     // The workspace, named by the request or stored on the row, only stands once the caller's own
     // membership proves it: users.workspace_id was once client-writable, and a membership can be
@@ -107,17 +121,19 @@ const sessionWorkspaceOf = memoizedPerRequest(cache(async (base: SessionBase) =>
     let workspaceRefused = false
     let user = storedUser
     let membership: { role: Enums<'workspace_role'>; box_scope: string; organization_staff: boolean; notification_prefs: Json | null } | null = null
+    let workspace: SessionWorkspaceRow | null = null
     if (storedUser) {
         const opened = requestedWorkspaceId ?? (await unnamedWorkspaceOf(base, storedUser))
         const workspaceId = opened ?? storedUser.workspace_id
-        const here = opened !== null && (requestedWorkspaceId === null || (await namedOpensHere(base, requestedWorkspaceId)))
-        const row = !here ? null : named && identity?.id === storedUser.id ? await named : await readMembership(supabase, storedUser.id, workspaceId)
+        const read = opened === null ? null : named && identity?.id === storedUser.id ? await named : await readMembership(supabase, storedUser.id, workspaceId)
+        const row = read && (requestedWorkspaceId === null || namedOpensHere(base.scope, read.workspace?.organization_id ?? null)) ? read : null
         membership = row ? { role: row.role, box_scope: row.box_scope, organization_staff: row.organization_staff, notification_prefs: row.notification_prefs } : null
+        workspace = row?.workspace ?? null
         workspaceRefused = !row
         user = row ? { ...storedUser, workspace_id: workspaceId } : null
     }
 
-    return { supabase, user, workspaceRefused, membership }
+    return { supabase, user, workspaceRefused, membership, workspace }
 }))
 
 // The caller's user row and the workspace it acts in, nothing more. The guards that only need a
@@ -129,18 +145,10 @@ export async function getSessionWorkspace() {
 export const getServerSession = memoizedPerRequest(cache(async () => {
     const timing = serverTiming()
     const base = await timing.measure('open', openSession())
-    const { supabase, identity, requestedWorkspaceId } = base
-    const readWorkspace = (id: number) => selectSingle(supabase, 'workspaces', SESSION_WORKSPACE_COLUMNS, { id })
-
-    // The workspace row of a named workspace is asked for alongside the membership that will
-    // confirm it, and dropped when that membership refuses.
-    const named = identity && requestedWorkspaceId !== null && !Number.isNaN(requestedWorkspaceId) ? readWorkspace(requestedWorkspaceId) : null
-    const { user, workspaceRefused, membership } = await timing.measure('member', sessionWorkspaceOf(base))
-
-    const { data: workspace } = !user ? { data: null } : await timing.measure('workspace', named ?? readWorkspace(user.workspace_id))
+    const { user, workspaceRefused, membership, workspace } = await timing.measure('member', sessionWorkspaceOf(base))
     logIfSlow('session', timing)
 
-    return { user, workspace, workspaceRefused, membership, session: identity }
+    return { user, workspace: user ? workspace : null, workspaceRefused, membership, session: base.identity }
 }))
 
 // The account as the auth server holds it now, for what a token cannot say or says too late. Null
