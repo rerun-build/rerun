@@ -1,4 +1,4 @@
-import type { ToolSet } from 'ai'
+import { asSchema, jsonSchema, type Tool, type ToolSet } from 'ai'
 import { filesystemTools } from './builtin/filesystem.js'
 import { sharedTools } from './builtin/shared.js'
 import { shellTools } from './builtin/shell.js'
@@ -253,7 +253,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     const inList = (name: string): boolean => Object.hasOwn(tools, name) && !heldNames.has(name) && !heldMcpNames.has(name)
     const offFamilyOf = new Map(switchedOffFamilies(config).flatMap(({ name: family, tools: names }) => names.map(name => [name, family] as const)))
     const switchedOff = (name: string): string | null => offFamilyOf.get(name) ?? null
-    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog), bridged ? {} : toolCallTool(heldBackTools, inList, name => heldMcpNames.has(name), switchedOff, heldLog))
+    if (heldOwn > 0) Object.assign(tools, toolSearchTool(heldBackTools, heldLog), bridged ? {} : toolCallTool(inList, name => heldMcpNames.has(name), switchedOff, heldLog))
 
     const sent = Object.keys(tools).length - heldOwn - (heldBackMcp?.length ?? 0)
     if (!bridged && sent > MAX_SENT_TOOLS) ctx.logger.warn({ agent: ctx.agent.id, sent }, 'more tools sent than a chat completions provider takes')
@@ -265,7 +265,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (heldOwn > 0 && bridged) Object.assign(capped, bridgedToolCallTool(name => (heldNames.has(name) ? capped[name] : undefined), inList, switchedOff, heldLog))
 
     return {
-        tools: capped,
+        tools: bridged ? capped : withoutSchemaUri(capped),
         heldBackMcp,
         ...(heldOwn > 0 ? { heldBackTools } : {}),
         // The shared database is one handle for the whole process, so it is deliberately left
@@ -276,4 +276,20 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
             closeAgentDb(ctx.agent.id)
         },
     }
+}
+
+// The AI SDK writes the `$schema` of draft 7 into every schema it sends: about fifty characters a tool,
+// on every step, that no provider reads. A CLI bridges the zod schemas themselves, so its run keeps them.
+function withoutSchemaUri(tools: ToolSet): ToolSet {
+    return Object.fromEntries(
+        Object.entries(tools).map(([name, t]): [string, Tool] => {
+            const schema = asSchema(t.inputSchema)
+            const stripped = () => {
+                const sent = { ...(schema.jsonSchema as Record<string, unknown>) }
+                delete sent.$schema
+                return sent
+            }
+            return [name, { ...t, inputSchema: jsonSchema(stripped, { validate: schema.validate }) } as Tool]
+        }),
+    )
 }

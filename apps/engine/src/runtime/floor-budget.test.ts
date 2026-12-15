@@ -32,7 +32,7 @@ const FOREMAN_BUDGET = resolve(import.meta.dirname, '__fixtures__/floor-budget.f
 // What the hub sends on a turn of the web app, on a box with the Vault (apps/ui/lib/foreman/engine-brief.fixtures.test.ts).
 const FOREMAN_BRIEF = resolve(import.meta.dirname, '__fixtures__/foreman-brief.web-vault.json')
 // A section or a tool may grow by this much before the budget fails: the date and a few names move.
-const GROWTH = 0.05
+const GROWTH = 0.02
 const SLACK_CHARS = 200
 
 type Floor = { systemChars: number; toolsChars: number; sections: Record<string, number>; tools: Record<string, number> }

@@ -7,8 +7,9 @@ import { section } from '../section.js'
 type TurnClosers = { cards: readonly HitlToolName[]; skillPropose: boolean }
 
 // The one place in the prompt that says whether the message or the calls closing the turn come
-// first. Each card's own description repeats it from the same turnOrder, and every other text says
-// what goes in the message and in the card, never which comes first.
+// first. Each card's own description points here, or repeats it for a model that writes its message
+// first (cardCallTiming), and every other text says what goes in the message and in the card, never
+// which comes first.
 function turnOrderNote(order: TurnOrder, { cards, skillPropose }: TurnClosers): string {
     const message = 'your message, complete: the full result when you deliver one, what you found, why you ask and, in full, what the card asks about when you ask something'
     const calls = [skillPropose ? 'skill_propose, when you propose a skill' : '', cards.length ? `at most one card that asks the user something (${cards.join(', ')})` : ''].filter(Boolean)

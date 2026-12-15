@@ -31,7 +31,7 @@ export function sharedDbTools(ctx: RunContext): ToolSet {
     return {
         shared_db_query: tool({
             description:
-                'Run a single read-only SQL SELECT against the shared database of this space and get the rows back as JSON. Every coworker of this space reads and writes this same database. "Your database" or "the database" in your instructions means your private one, never this one. Use ? placeholders with the params array for values instead of concatenating them into the SQL. Call shared_db_schema first when you are unsure which tables exist.',
+                'Run a single read-only SQL SELECT against the shared database every coworker of this space reads and writes, and get the rows back as JSON. "Your database" or "the database" in your instructions means your private one, never this one. Call shared_db_schema first when you are unsure which tables exist.',
             inputSchema: z.object({
                 sql: z.string().describe('A single SELECT statement. Use ? placeholders for values.'),
                 params: paramSchema.describe('Values bound to the ? placeholders, in order'),

@@ -46,7 +46,7 @@ export function cardTools(ctx: RunContext): ToolSet {
                 'Save a named view of one of your tables (how it is drawn, which rows): a tab of the table in the app, and what card_table shows. Save one right after creating a table the user will browse. The same name replaces the view; change a view the user made only when they ask.',
             inputSchema: z.object({
                 ...tableTargetInput,
-                name: z.string().min(1).max(60).describe('Name of the view, shown as its tab, e.g. "Pipeline" or "Catalog"'),
+                name: z.string().min(1).max(60).describe('Shown as its tab, e.g. "Pipeline"'),
                 ...tableDisplayInput,
             }),
             execute: async ({ scope, table, ...input }) => {
@@ -73,7 +73,7 @@ export function cardTools(ctx: RunContext): ToolSet {
         }),
         card_file: tool({
             description:
-                'Show the user one or several files as preview tiles in the conversation, which they can click to open. Use it when you produced or updated files they should look at, and always before you ask them to review, approve or choose among files: every candidate of a choice (the three images, the slides of a carousel) goes in the same call, in the order you will refer to them. A file of your workspace takes scope \'agent\', a file of the shared space (one another coworker wrote there) takes scope \'shared\'. This does not read the files for you: use fs_read or shared_read for that.',
+                'Show the user one or several files as preview tiles they can click to open, right after you produced or updated files they should look at, and before you ask them to review, approve or choose among files: every candidate of a choice (the three images, the slides of a carousel) in the same call, in the order you will refer to them. It does not read the files for you: use fs_read or shared_read.',
             inputSchema: z.object({
                 files: jsonTolerantArray(
                     z

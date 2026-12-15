@@ -27,7 +27,7 @@ const DEFAULT_LIMIT: Record<CardLayout, number> = { table: CARD_DEFAULT_ROWS, li
 // so it reads more groups than it shows before picking.
 const GROUPS_READ = 200
 
-const scopeInput = z.enum(['agent', 'shared']).describe("'agent' for your own private database, 'shared' for the database every coworker of this space shares")
+const scopeInput = z.enum(['agent', 'shared']).describe("'agent': your private database; 'shared': the one every coworker shares")
 
 // How a saved view draws the rows, and which rows. A card only ever shows a saved view.
 export const tableDisplayInput = {
@@ -35,11 +35,11 @@ export const tableDisplayInput = {
         .enum(CARD_LAYOUTS)
         .optional()
         .describe('table (default): to compare values; list: people, companies or messages read by a name; gallery: only when an image column is filled (fields.image); board: rows moving through statuses, a pipeline or tasks (groupBy).'),
-    columns: z.array(z.string()).optional().describe(`table only: the columns shown, in order (default: the first ${CARD_MAX_COLUMNS}).`),
+    columns: z.array(z.string()).optional().describe(`table: the columns shown, in order (default: the first ${CARD_MAX_COLUMNS}).`),
     widths: z
         .record(z.string(), z.number())
         .optional()
-        .describe(`table only: column to width in pixels (${TABLE_VIEW_COLUMN_WIDTH.min}-${TABLE_VIEW_COLUMN_WIDTH.max}), narrow for ids and numbers.`),
+        .describe(`table: pixels per column (${TABLE_VIEW_COLUMN_WIDTH.min}-${TABLE_VIEW_COLUMN_WIDTH.max}), narrow for ids and numbers.`),
     sort: z
         .object({ column: z.string(), dir: z.enum(['asc', 'desc']).default('asc') })
         .optional()
@@ -50,15 +50,15 @@ export const tableDisplayInput = {
         .describe('Only the rows matching all of these.'),
     fields: z
         .object({
-            title: z.string().optional().describe('Required but in a table'),
+            title: z.string().optional(),
             subtitle: z.string().optional(),
-            image: z.string().optional().describe('An image URL or a workspace path'),
-            badge: z.string().optional().describe('A colored badge, e.g. a status'),
-            value: z.string().optional().describe('The headline number'),
+            image: z.string().optional(),
+            badge: z.string().optional(),
+            value: z.string().optional(),
             date: z.string().optional(),
         })
         .optional()
-        .describe('The column playing each role in a list, gallery or board.'),
+        .describe('The column playing each role in a list, gallery or board: title (required there), image (a URL or a workspace path), badge (a status), value (the headline number).'),
     formats: z
         .record(z.string(), z.string())
         .optional()
@@ -67,11 +67,11 @@ export const tableDisplayInput = {
         .record(z.string(), z.enum(CARD_TONES))
         .optional()
         .describe('Badge value to color. On a board, the key order is the column order.'),
-    groupBy: z.string().optional().describe('board only: the column whose values become its columns'),
+    groupBy: z.string().optional().describe('board: the column whose values become its columns'),
     display: z
         .object({ shape: z.enum(CARD_GALLERY_SHAPES).optional(), arrangement: z.enum(CARD_GALLERY_ARRANGEMENTS).optional() })
         .optional()
-        .describe('gallery only: picture shape (square by default) and arrangement (grid by default)'),
+        .describe('gallery: picture shape and arrangement (square, grid by default)'),
 }
 
 export const tableTargetInput = {

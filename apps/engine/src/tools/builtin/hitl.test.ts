@@ -36,11 +36,6 @@ describe('ask_user description', () => {
     it('points at card_file only for a coworker that has the cards tool', () => {
         expect(descriptionWith(true)).toContain('card_file')
         expect(descriptionWith(false)).not.toContain('card_file')
-        expect(descriptionWith(false)).toContain('its text in your message.')
-    })
-
-    it('wants what it asks about in the turn that asks, even when it was shown before or the card is sent again', () => {
-        expect(descriptionWith(false)).toContain('even when you showed it earlier or are asking again')
     })
 })
 
@@ -120,9 +115,10 @@ describe('ask_user input schema', () => {
         expect(result.success).toBe(false)
     })
 
-    it('rejects a single suggestion', () => {
-        const result = askUserSchema().safeParse({ questions: [{ question: 'x', suggestions: ['a'] }] })
-        expect(result.success).toBe(false)
+    // suggestions is the former name of options, left out of the schema sent but still read.
+    it('takes suggestions as options, and still rejects a single one', () => {
+        expect(askUserSchema().safeParse({ questions: [{ question: 'x', suggestions: ['a'] }] }).success).toBe(false)
+        expect(askUserSchema().parse({ questions: [{ question: 'x', suggestions: ['a', 'b'] }] }).questions[0].options).toEqual(['a', 'b'])
     })
 
     it('accepts a multiple-choice question', () => {

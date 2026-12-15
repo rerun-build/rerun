@@ -42,8 +42,8 @@ describe('the order of a turn', () => {
         expect(turnOrder(provider, model)).toBe('message-first')
     })
 
-    it('tells a model that calls first that the card still shows below its message', () => {
-        expect(cardCallTiming('call-first')).toContain('the card still shows below that message')
-        expect(cardCallTiming('message-first')).not.toContain('below')
+    it('points a model that calls first to turn_order, and tells one that writes first to call in the same reply', () => {
+        expect(cardCallTiming('call-first')).toBe('Its place in your reply: turn_order.')
+        expect(cardCallTiming('message-first')).toContain('in the same reply as your message')
     })
 })

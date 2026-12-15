@@ -84,7 +84,7 @@ export function toolSearchTool(groups: HeldGroup[], log?: HeldLog): ToolSet {
     const all = heldToolsOf(groups)
     return {
         [TOOL_SEARCH_TOOL]: tool({
-            description: `Get the input schema of your tools that are not in your tool list, the ones your instructions list under tools_on_demand (groups: ${groups.map(group => group.name).join(', ')}). Give exact tool names, several at once when you need several, or a few words of what you need, and you get the name, the description and the input schema of the tools found. Run one with ${TOOL_CALL_TOOL}. Give a group alone to get its tools, and nothing to list the groups and the names of their tools.`,
+            description: `Get the input schema of the tools your instructions list under tools_on_demand: give exact names, several at once, or a few words of what you need, a group alone for its tools, nothing to list them. Run one with ${TOOL_CALL_TOOL}.`,
             inputSchema: z.object({
                 query: z.string().optional().describe('Exact tool names ("trigger_create trigger_delete"), or words for the action you need ("recurring task").'),
                 group: z.string().optional().describe('Name of a group, to search or list only its tools.'),
@@ -150,8 +150,8 @@ const TOOL_CALL_NAME_DESCRIPTION = 'Exact name of the tool, as your instructions
 // `inList` tells a tool the model is sent from a name that is no tool at all, `heldMcp` a tool of
 // the MCP servers the run holds back, which only `mcp_call` runs, and `switchedOff` a tool a person
 // took away with its family.
-export function toolCallTool(groups: HeldGroup[], inList: (name: string) => boolean, heldMcp: (name: string) => boolean, switchedOff?: SwitchedOffLookup, log?: HeldLog): ToolSet {
-    return { [TOOL_CALL_TOOL]: heldCallTool({ description: TOOL_CALL_DESCRIPTION, nameDescription: TOOL_CALL_NAME_DESCRIPTION, names: heldToolsOf(groups).map(held => held.name), notFound: asked => notFound(asked, inList, heldMcp, switchedOff, log) }) }
+export function toolCallTool(inList: (name: string) => boolean, heldMcp: (name: string) => boolean, switchedOff?: SwitchedOffLookup, log?: HeldLog): ToolSet {
+    return { [TOOL_CALL_TOOL]: heldCallTool({ description: TOOL_CALL_DESCRIPTION, nameDescription: TOOL_CALL_NAME_DESCRIPTION, notFound: asked => notFound(asked, inList, heldMcp, switchedOff, log) }) }
 }
 
 // A CLI runs the engine's tools through its bridge, where no middleware stands between the model and

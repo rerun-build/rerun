@@ -123,9 +123,8 @@ export function heldCallMiddleware(wires: HeldWire[]): LanguageModelMiddleware {
 const heldCallInput = z.looseObject({ tool: z.string() })
 
 // Only reached by a call the middleware could not hand to a tool: the name is not one of the agent's.
-// `names` lists the tools the call runs in the schema itself, where a model reads them each time it
-// picks a tool: only for a list short enough to ride along on every step.
-export function heldCallTool({ description, nameDescription, names, notFound }: { description: string; nameDescription: string; names?: readonly string[]; notFound: (asked: string) => string }): Tool {
+// The names it runs are listed in the prompt, not in the schema: an enum rode along on every step.
+export function heldCallTool({ description, nameDescription, notFound }: { description: string; nameDescription: string; notFound: (asked: string) => string }): Tool {
     return tool({
         description,
         // The model is sent this JSON schema, not zod's: the AI SDK would close `arguments` (`additionalProperties: false`), leaving `{}` as its only valid value.
@@ -133,7 +132,7 @@ export function heldCallTool({ description, nameDescription, names, notFound }: 
             {
                 type: 'object',
                 properties: {
-                    tool: { type: 'string', description: nameDescription, ...(names?.length ? { enum: [...names] } : {}) },
+                    tool: { type: 'string', description: nameDescription },
                     arguments: { type: 'object', additionalProperties: true, description: "The tool's arguments, following its input schema: {} when it takes none." },
                 },
                 // Optional, `arguments` is lost on a provider whose grammar writes keys in alphabetical order:

@@ -1,4 +1,4 @@
-import { isUuid } from '@rerun/contracts'
+import { isRecord, isUuid } from '@rerun/contracts'
 import { tool, type ModelMessage, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { productText } from '../../brand/brand.js'
@@ -174,7 +174,7 @@ export function offersTakeover(config: AgentConfig): boolean {
 // prompt: the description keeps the shape of a call, not the whole doctrine, since it rides along
 // on every step.
 const askUserDescription = (cards: boolean) =>
-    `Ask the user every question you cannot proceed without, in one form, then END YOUR TURN until they reply. What they review or choose among is in this turn, in full, even when you showed it earlier or are asking again: its text in your message${cards ? ', its files in a card_file call made before this one' : ''}. Options are short buttons, none for a value only the user knows; they can always type their own answer, attach files (they arrive as workspace paths) or skip.`
+    `Ask the user every question you cannot proceed without, in one form, then END YOUR TURN until they reply.${cards ? ' Files they review or choose among go in a card_file call made before this one.' : ''} Options are short buttons, none for a value only the user knows; they can always type their own answer, attach files (they arrive as workspace paths) or skip.`
 
 const questionOption = z.union([
     z.string().min(1),
@@ -183,6 +183,9 @@ const questionOption = z.union([
         description: nullTolerantOptional(z.string().min(1)).describe('Only when the label does not say what picking it implies.'),
     }),
 ])
+
+// The former name of options, left out of the schema sent: a model that still writes it gets its buttons.
+const withOptionsFromSuggestions = (question: unknown) => (isRecord(question) && question.options == null && question.suggestions != null ? { ...question, options: question.suggestions } : question)
 
 export function askUserTool(ctx: RunContext): ToolSet {
     return {
@@ -193,13 +196,15 @@ export function askUserTool(ctx: RunContext): ToolSet {
                 questions: jsonTolerantArray(
                     z
                         .array(
-                            z.object({
-                                question: z.string().min(1).describe('The question alone, one short line.'),
-                                header: nullTolerantOptional(z.string().min(1)).describe('One or two words above it, e.g. "Format".'),
-                                options: nullTolerantOptional(z.array(questionOption).min(2)).describe('Omit for free text. Two or more real answers, six or fewer unless enumerated; never "Other".'),
-                                multiple: nullTolerantOptional(z.boolean()).describe('True when several options may be ticked.'),
-                                suggestions: nullTolerantOptional(z.array(z.string().min(1)).min(2)).describe('Deprecated alias of options.'),
-                            }),
+                            z.preprocess(
+                                withOptionsFromSuggestions,
+                                z.object({
+                                    question: z.string().min(1).describe('The question alone, one short line.'),
+                                    header: nullTolerantOptional(z.string().min(1)).describe('One or two words above it, e.g. "Format".'),
+                                    options: nullTolerantOptional(z.array(questionOption).min(2)).describe('Omit for free text. Two or more real answers, six or fewer unless enumerated; never "Other".'),
+                                    multiple: nullTolerantOptional(z.boolean()).describe('True when several options may be ticked.'),
+                                }),
+                            ),
                         )
                         .min(1),
                 ).describe('Every question you need answered now.'),
@@ -234,8 +239,8 @@ export function requestApprovalTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet
 export function suggestServiceTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?: Pick<RunContext['agent'], 'config'> }, computer = false): ToolSet {
     const foreman = ctx.agent?.config.kind === 'foreman'
     const service = z.object({
-        slug: z.string().min(1).describe('Exact catalog slug from rerun_hub_service_search / rerun_hub_service_details.'),
-        reason: nullTolerantOptional(z.string().max(300)).describe('One short line telling the user why this app helps with their request. The card truncates it to a single line, so keep it to a brief phrase; put any longer explanation in your message.'),
+        slug: z.string().min(1).describe('Exact catalog slug.'),
+        reason: nullTolerantOptional(z.string().max(300)).describe('Why this app helps, in a few words: the card shows one line.'),
     })
     const withComputer = service.extend({
         computer: nullTolerantOptional(z.object({ site: z.string().min(1).max(60).describe('The site as the user knows it, e.g. "WhatsApp Web", "LinkedIn".') })).describe(
@@ -333,7 +338,7 @@ export function requestSecretTool(ctx: Pick<RunContext, 'turnOrder'> & { agent?:
     return {
         request_secret: hitlTool(
             ctx.turnOrder,
-            productText(`Ask the user for one or more credentials (API key, token, password) through a masked form, then END YOUR TURN; never ask for a secret in the chat. The values go into your coworker variables and are never shown to you: you get back the names filled, and reference one as \${KEY} in an MCP server config (headers, url, env, args) or a shell command. For a service of the Rerun catalog, use suggest_service instead. Group every credential of one setup in one call.${foreman ? ` ${FOREMAN_VAULT_SECRET_NOTE}` : ''}`),
+            productText(`Ask the user for one or more credentials (API key, token, password) through a masked form, then END YOUR TURN; never ask for a secret in the chat, and never repeat a value that reaches you anyway. The values go into your coworker variables, never shown to you: you get back the names filled, and reference one as \${KEY} in an MCP server config (headers, url, env, args) or a shell command. For a service of the Rerun catalog, use suggest_service instead. Group every credential of one setup in one call.${foreman ? ` ${FOREMAN_VAULT_SECRET_NOTE}` : ''}`),
             foreman ? secretInput.refine(vaultKeysMatchSecrets, 'vault.mcpServer.headers and vault.mcpServer.params must name every key of secrets, each once, and nothing else.') : secretInput,
         ),
     }
@@ -394,7 +399,7 @@ export function requestFeatureTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet 
 }
 
 export const REQUEST_COMPUTER_LINK_DESCRIPTION =
-    "Ask the user to link their own computer to the workspace, then END YOUR TURN. None is linked yet, so their files and programs are out of your reach. The card links the computer they read it on in one click from the Rerun desktop app, or offers to install the app. Only when the work truly needs their computer (files that live there, a program installed there), never for what your own tools already do, and never send them to the settings instead. Each new program still asks for their approval once linked. Offer it once per conversation: when they skip it, go on without it. When the reply says it is linked, go on with the work through your remote_ tools."
+    'Ask the user to link their own computer to the workspace, then END YOUR TURN; none is linked yet. The card links the computer they read it on from the Rerun desktop app in one click, or offers to install the app. Only when the work truly needs their computer (files or a program that live there), never for what your own tools do, and never send them to the settings instead. Offer it once per conversation and go on without it if they skip; once linked, work through your remote_ tools, each new program asking their approval.'
 
 export function requestComputerLinkTool(ctx: Pick<RunContext, 'turnOrder'>): ToolSet {
     return {

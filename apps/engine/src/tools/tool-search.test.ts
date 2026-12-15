@@ -83,15 +83,15 @@ describe('tool_search', () => {
 
 describe('tool_call', () => {
     const callTool = toolCallTool(
-        groups,
         name => name === 'fs_read',
         name => name === 'linear_list_issues',
         name => (name === 'shell_exec' ? 'shell' : null),
     )[TOOL_CALL_TOOL]
     const call = (asked: string) => callTool.execute!({ tool: asked }, { toolCallId: 'c', messages: [] }) as Promise<{ error: string }>
 
-    it('lists in its schema the names of the tools it runs', () => {
-        expect((asSchema(callTool.inputSchema).jsonSchema as { properties: { tool: { enum: string[] } } }).properties.tool.enum).toEqual(['trigger_create', 'trigger_delete', 'trigger_rotate_token', 'schedule_create', 'schedule_list'])
+    // The names ride in tools_on_demand: an enum here was paid on every step.
+    it('leaves the names of the tools it runs out of its schema', () => {
+        expect((asSchema(callTool.inputSchema).jsonSchema as { properties: { tool: { enum?: string[] } } }).properties.tool.enum).toBeUndefined()
     })
 
     it('says a tool of the list is called directly', async () => {
@@ -297,7 +297,7 @@ describe('the journal of the tools held back', () => {
 
     it('writes a name the call tool could not run, with why', async () => {
         const { lines, log } = recorder()
-        const callTool = toolCallTool(groups, name => name === 'fs_read', name => name === 'linear_list_issues', name => (name === 'shell_exec' ? 'shell' : null), log)[TOOL_CALL_TOOL]
+        const callTool = toolCallTool(name => name === 'fs_read', name => name === 'linear_list_issues', name => (name === 'shell_exec' ? 'shell' : null), log)[TOOL_CALL_TOOL]
         for (const asked of ['fs_read', 'linear_list_issues', 'shell_exec', 'trigger_explode']) await callTool.execute!({ tool: asked }, options)
         expect(lines.map(line => [line.level, line.message, line.fields.asked, line.fields.reason])).toEqual([
             ['warn', 'held tool not found', 'fs_read', 'inList'],

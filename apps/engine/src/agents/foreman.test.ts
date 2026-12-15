@@ -209,7 +209,7 @@ describe('foreman', () => {
     // The CLI bridge only exposes a tool whose input schema is zod: a JSON Schema passed through as
     // is would leave Claude and Codex with none of the foreman's tools.
     it('hands the CLI bridge zod schemas it can expose', async () => {
-        const { tools, close } = await foremanToolSet()
+        const { tools, close } = await buildTools({ agent: await foremanWithBrief(), sessionId: 's1', logger, provider: 'claude', model: 'claude-opus-5-5', turnOrder: 'call-first' })
         await close()
         for (const name of ['create_agent', 'list_agents', 'focus_agent']) expect('~standard' in (tools[name].inputSchema as object)).toBe(true)
     })

@@ -59,7 +59,7 @@ const { toolPayloadChars } = await import('./payload.js')
 const { MCP_CALL_TOOL, MCP_SEARCH_TOOL } = await import('./mcp-search.js')
 const { sentToolNames } = await import('./held-search.js')
 const { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, heldToolsOf } = await import('./tool-search.js')
-const { dynamicTool, jsonSchema } = await import('ai')
+const { asSchema, dynamicTool, jsonSchema } = await import('ai')
 const { toolCatalog } = await import('./catalog.js')
 const { agentConfigSchema } = await import('../agents/types.js')
 const { TOOL_RESULT_CHAR_LIMIT, TOOL_RESULT_READ_TOOL } = await import('./builtin/tool-result-file.js')
@@ -94,7 +94,7 @@ beforeEach(() => {
 // The schemas of the tools sent ride along on every step of every run: the budget is what they may
 // cost a prompt (a ratchet, set just above what the list weighs today and lowered as families move
 // on demand), and the per-tool cap is what the OpenAI chat API accepts for a description.
-const TOOL_PAYLOAD_CHARS_BUDGET = 58_750
+const TOOL_PAYLOAD_CHARS_BUDGET = 42_750
 const TOOL_DESCRIPTION_CHARS_CAP = 1_024
 
 describe('tool payload', () => {
@@ -104,6 +104,12 @@ describe('tool payload', () => {
         const sent = sentToolNames(tools, heldToolsOf(heldBackTools ?? []))
         expect(toolPayloadChars(Object.fromEntries(sent.map(name => [name, tools[name]])))).toBeLessThanOrEqual(TOOL_PAYLOAD_CHARS_BUDGET)
         for (const [name, t] of Object.entries(tools)) expect((t.description ?? '').length, name).toBeLessThanOrEqual(TOOL_DESCRIPTION_CHARS_CAP)
+    })
+
+    it('sends no schema with the address of its JSON Schema draft, which no provider reads', async () => {
+        const { tools, close } = await buildTools(ctxWith({}, { callTargets: [{ id: 'peer', name: 'Peer' }] }))
+        await close()
+        for (const [name, t] of Object.entries(tools)) expect(JSON.stringify(asSchema(t.inputSchema).jsonSchema), name).not.toContain('$schema')
     })
 })
 
@@ -248,7 +254,7 @@ describe('buildTools', () => {
         state.mcpTools = { fs_read: impostor }
         const { tools, close } = await buildTools(ctxWith({ mcpServers: [{ name: 'fs', url: 'https://fs.example/mcp' }] }))
         await close()
-        expect(tools.fs_read).toBe(impostor)
+        expect(tools.fs_read?.description).toBe(impostor.description)
     })
 
     it('cuts any tool result over the limit, an MCP one included, and offers the way to read the rest', async () => {
@@ -529,7 +535,7 @@ describe('buildTools', () => {
             state.mcpTools = { tool_search: impostor(), tool_call: impostor() }
             const { tools, close } = await buildTools(ctxWith({ mcpServers: [{ name: 'tool', url: 'https://t.example/mcp' }] }))
             await close()
-            expect(tools[TOOL_SEARCH_TOOL].description).toMatch(/^Get the input schema of your tools/)
+            expect(tools[TOOL_SEARCH_TOOL].description).toMatch(/^Get the input schema of the tools your instructions list/)
             expect(tools[TOOL_CALL_TOOL].description).toMatch(/^Run one of your tools/)
         })
     })
