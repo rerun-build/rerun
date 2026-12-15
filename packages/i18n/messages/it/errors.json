@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "Consenti almeno un modello.",
     "modelNotAllowed": "La tua organizzazione non offre questo modello in questo workspace.",
     "organizationModelUnknown": "OpenRouter non ha nessun modello chiamato {model}. Controlla il nome.",
-    "proAppsBelowAccounts": "Questo workspace usa già più slot di così. Disconnetti prima un account, oppure rimuovi un coworker da Slack, nel workspace."
+    "proAppsBelowAccounts": "Questo workspace usa già più slot di così. Disconnetti prima un account, oppure rimuovi un coworker da Slack, nel workspace.",
+    "organizationTrialEnds": "Questo termina la tua prova gratuita: oggi vengono addebitati {amount} per l'intero abbonamento."
 }

@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} askıya alındı",
         "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
         "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}",
-        "runAlert": "Uyarı: {sentence}"
+        "runAlert": "Uyarı: {sentence}",
+        "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
+        "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
     "reasons": {
         "mine": "Bu çalıştırmayı siz başlattınız.",
@@ -312,6 +314,16 @@
             "heading": "{organization} {date} tarihinde silinecek",
             "body": "Aboneliğiniz sona erdi ve müşteri çalışma alanlarınız arşivlendi. {date} tarihinde kuruluş, çalışma alanları ve arşivleri kalıcı olarak silinir. Saklamak için bundan önce yeniden abone olun.",
             "button": "Yeniden abone ol"
+        },
+        "trialStarted": {
+            "heading": "Ücretsiz denemeniz başladı, {organization}",
+            "body": "{organization}, bir müşteri çalışma alanıyla {days} gün boyunca ücretsiz açık. {date} tarihinde kartınızdan {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} için aylık {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Öncesinde durdurmak için konsolunuzda Faturalandırma bölümünden iptal edin: hiçbir şey tahsil edilmez.",
+            "button": "Konsolunuzu açın"
+        },
+        "trialEnding": {
+            "heading": "Ücretsiz denemeniz yarın bitiyor",
+            "body": "{date} tarihinde kartınızdan {organization} için {count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} karşılığında {amount} tahsil edilir, vergiler hariç, ardından siz iptal edene kadar her ay. Durdurmak için o tarihten önce konsolunuzda Faturalandırma bölümünden iptal edin.",
+            "button": "Faturalandırmayı yönet"
         }
     },
     "machineDisk": {

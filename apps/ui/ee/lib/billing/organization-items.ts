@@ -2,9 +2,14 @@ import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type Stripe from 'stripe'
 
+import { formatAmount } from '@rerun/contracts'
+
 import type { Database } from '@/app/api/database.types'
 import { stripe } from '@/ee/lib/billing/stripe'
+import { MACHINE_ITEM_KIND, PRO_APP_ITEM_KIND } from '@/ee/lib/billing/white-label'
+import { WORKSPACE_TRIAL_SLOT_CAP } from '@/lib/apps/slots'
 import { AppError } from '@/lib/i18n/action-error'
+import { requestLocale } from '@/lib/i18n/request-locale'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // What an organization adds to its white label subscription on top of its workspaces: the Pro app
@@ -26,9 +31,10 @@ export async function organizationSubscription(supabase: Client, organizationId:
     return stripe.subscriptions.retrieve(data.stripe_subscription_id)
 }
 
-// A raise waiting on the bank, or a card that failed: the next change waits for it to settle.
+// A raise waiting on the bank, or a card that failed: the next change waits for it to settle. A trial
+// takes add-ons too, through `setOrganizationAddOns`.
 export function assertSubscriptionEditable(subscription: Stripe.Subscription): void {
-    if (subscription.status !== 'active' || subscription.pending_update) throw new AppError('organizationSubscriptionNotActive')
+    if (!['active', 'trialing'].includes(subscription.status) || subscription.pending_update) throw new AppError('organizationSubscriptionNotActive')
 }
 
 export type RunningWorkspace = Pick<Database['public']['Tables']['workspaces']['Row'], 'id' | 'machine_size'>
@@ -71,4 +77,53 @@ export async function setOrganizationItems(subscription: Stripe.Subscription, wa
         throw err
     }
     if (!prorate && cuts.length > 0) await stripe.subscriptions.update(subscription.id, { items: cuts, proration_behavior: 'none' }, key('cut'))
+}
+
+// What the subscription would carry of one kind of add-on once `wanted` is applied.
+function quantityOfKind(subscription: Stripe.Subscription, wanted: WantedItem[], kind: string): number {
+    const changed = wanted.filter(each => each.kind === kind).reduce((sum, each) => sum + each.quantity, 0)
+    const untouched = subscription.items.data.filter(item => item.metadata?.kind === kind && !wanted.some(each => each.matches(item))).reduce((sum, item) => sum + (item.quantity ?? 0), 0)
+    return changed + untouched
+}
+
+// Like a plan's trial: one Pro app account over all its workspaces, and no larger machine. Anything
+// more ends the trial.
+function trialHoldsAddOns(subscription: Stripe.Subscription, wanted: WantedItem[]): boolean {
+    return quantityOfKind(subscription, wanted, PRO_APP_ITEM_KIND) <= WORKSPACE_TRIAL_SLOT_CAP && quantityOfKind(subscription, wanted, MACHINE_ITEM_KIND) === 0
+}
+
+function itemChanges(subscription: Stripe.Subscription, wanted: WantedItem[]): Stripe.SubscriptionUpdateParams.Item[] {
+    return wanted.filter(each => each.quantity !== (subscription.items.data.find(each.matches)?.quantity ?? 0)).map(each => itemChange(subscription, each))
+}
+
+// What ending the trial with these add-ons charges today: the whole first invoice, tax included.
+async function trialEndDueCents(subscription: Stripe.Subscription, wanted: WantedItem[]): Promise<number> {
+    const preview = await stripe.invoices.createPreview({
+        subscription: subscription.id,
+        subscription_details: { items: itemChanges(subscription, wanted), trial_end: 'now', proration_behavior: 'none' },
+    })
+    return Math.max(preview.amount_due ?? preview.total, 0)
+}
+
+// The add-ons of an organization, its trial included. Within what the trial holds, nothing is charged
+// before its end. Beyond it the trial ends and the whole subscription is billed now: refused with the
+// amount until the agency confirms it (`endTrial`), then charged, and refused rather than left unpaid
+// when the card declines.
+export async function setOrganizationAddOns(subscription: Stripe.Subscription, wanted: WantedItem[], options: { charge: boolean; prorate?: boolean; idempotencyKey?: string; endTrial?: boolean }): Promise<void> {
+    if (subscription.status !== 'trialing') return setOrganizationItems(subscription, wanted, options)
+    if (trialHoldsAddOns(subscription, wanted)) return setOrganizationItems(subscription, wanted, { charge: false, idempotencyKey: options.idempotencyKey })
+    if (!options.endTrial) {
+        const [dueCents, locale] = await Promise.all([trialEndDueCents(subscription, wanted), requestLocale()])
+        throw new AppError('organizationTrialEnds', { amount: formatAmount(dueCents, subscription.currency ?? 'usd', locale), cents: dueCents })
+    }
+    try {
+        await stripe.subscriptions.update(
+            subscription.id,
+            { items: itemChanges(subscription, wanted), trial_end: 'now', proration_behavior: 'none', payment_behavior: 'error_if_incomplete' },
+            options.idempotencyKey ? { idempotencyKey: `${options.idempotencyKey}-end-trial` } : undefined,
+        )
+    } catch (err) {
+        if ((err as { type?: string } | null)?.type === 'StripeCardError') throw new AppError('chargeRefused')
+        throw err
+    }
 }

@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} è sospesa",
         "organizationBillingDeletion": "{organization} e i suoi workspace vengono eliminati il {date}",
         "machineDisk": "{level, select, nearlyFull {Il disco di {workspace} è quasi pieno} other {Il disco di {workspace} è pieno al {percent}}}",
-        "runAlert": "Avviso: {sentence}"
+        "runAlert": "Avviso: {sentence}",
+        "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
+        "organizationBillingTrialEnding": "La tua prova gratuita di {organization} termina domani"
     },
     "reasons": {
         "mine": "Hai avviato tu questa esecuzione.",
@@ -312,6 +314,16 @@
             "heading": "{organization} viene eliminata il {date}",
             "body": "Il tuo abbonamento è terminato e i workspace dei tuoi clienti sono archiviati. Il {date}, l'organizzazione, i suoi workspace e i loro archivi vengono eliminati per sempre. Riabbonati prima per conservarli.",
             "button": "Riabbonati"
+        },
+        "trialStarted": {
+            "heading": "La tua prova gratuita è iniziata, {organization}",
+            "body": "{organization} è aperta per {days} giorni con un workspace cliente, gratis. Il {date} la tua carta viene addebitata di {amount} al mese per {count, plural, one {# workspace cliente} other {# workspace cliente}}, tasse escluse, poi ogni mese finché non disdici. Per fermarti prima, disdici da Fatturazione nella tua console: non verrà addebitato nulla.",
+            "button": "Apri la tua console"
+        },
+        "trialEnding": {
+            "heading": "La tua prova gratuita termina domani",
+            "body": "Il {date} la tua carta viene addebitata di {amount} per {count, plural, one {# workspace cliente} other {# workspace cliente}} di {organization}, tasse escluse, poi ogni mese finché non disdici. Per fermarti, disdici da Fatturazione nella tua console prima di quella data.",
+            "button": "Gestisci la fatturazione"
         }
     },
     "machineDisk": {

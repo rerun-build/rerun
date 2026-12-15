@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} este suspendată",
         "organizationBillingDeletion": "{organization} și spațiile sale de lucru vor fi șterse pe {date}",
         "machineDisk": "{level, select, nearlyFull {Discul spațiului de lucru {workspace} este aproape plin} other {Discul spațiului de lucru {workspace} este plin în proporție de {percent}}}",
-        "runAlert": "Alertă: {sentence}"
+        "runAlert": "Alertă: {sentence}",
+        "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
+        "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
     "reasons": {
         "mine": "Ați pornit această rulare.",
@@ -312,6 +314,16 @@
             "heading": "{organization} va fi ștearsă pe {date}",
             "body": "Abonamentul s-a încheiat, iar spațiile de lucru ale clienților sunt arhivate. Pe {date}, organizația, spațiile sale de lucru și arhivele lor vor fi șterse definitiv. Abonați-vă din nou înainte de această dată pentru a le păstra.",
             "button": "Abonați-vă din nou"
+        },
+        "trialStarted": {
+            "heading": "Perioada de probă gratuită a început, {organization}",
+            "body": "{organization} este deschisă timp de {days, plural, one {# zi} few {# zile} other {# de zile}}, cu un spațiu de lucru pentru clienți, gratuit. Pe {date}, cardul dumneavoastră este debitat cu {amount} pe lună pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri înainte, anulați din Facturare în consolă: nu se percepe nimic.",
+            "button": "Deschideți consola"
+        },
+        "trialEnding": {
+            "heading": "Perioada de probă gratuită se încheie mâine",
+            "body": "Pe {date}, cardul dumneavoastră este debitat cu {amount} pentru {count, plural, one {# spațiu de lucru pentru clienți} few {# spații de lucru pentru clienți} other {# de spații de lucru pentru clienți}} ale {organization}, taxe excluse, apoi în fiecare lună până anulați. Pentru a vă opri, anulați din Facturare în consolă înainte de această dată.",
+            "button": "Gestionați facturarea"
         }
     },
     "machineDisk": {

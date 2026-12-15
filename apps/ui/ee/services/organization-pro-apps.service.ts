@@ -3,7 +3,7 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { PLAN_PRICES_CENTS } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
-import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationItems, type WantedItem } from '@/ee/lib/billing/organization-items'
+import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationAddOns, type WantedItem } from '@/ee/lib/billing/organization-items'
 import { addonForPriceId, priceIdForAddon } from '@/ee/lib/billing/stripe'
 import { PRO_APP_ITEM_KIND } from '@/ee/lib/billing/white-label'
 import { targetAppStatus } from '@/lib/apps/status'
@@ -121,8 +121,9 @@ export async function clearGivenSlots(supabase: Client, workspaceId: number): Pr
 }
 
 // Stripe first: a card that declines leaves the workspace with what it had. A write that fails after it
-// is caught up by the next save, which counts again from the rows.
-export async function saveWorkspaceProApps(ctx: OrganizationContext, workspaceId: number, slots: ProAppSlots, requestId: string): Promise<WorkspaceProAppsView> {
+// is caught up by the next save, which counts again from the rows. During the trial, more than one
+// account ends it: `endTrial` once the agency confirmed the amount.
+export async function saveWorkspaceProApps(ctx: OrganizationContext, workspaceId: number, slots: ProAppSlots, requestId: string, { endTrial = false }: { endTrial?: boolean } = {}): Promise<WorkspaceProAppsView> {
     if (ctx.organization.status !== 'active') throw new AppError('organizationSuspended')
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
     if (workspace.organization_archived_at) throw new AppError('workspaceArchived')
@@ -135,7 +136,7 @@ export async function saveWorkspaceProApps(ctx: OrganizationContext, workspaceId
         const others = (await runningWorkspaceIds(ctx.supabase, ctx.organization.id)).filter(id => id !== workspaceId)
         const othersSlots = await slotsOf(ctx.supabase, others)
         const quantities = Object.fromEntries(ORGANIZATION_APP_SLUGS.map(slug => [slug, othersSlots[slug] + slots[slug]])) as ProAppSlots
-        await setOrganizationItems(subscription, proAppItemsFor(quantities), { charge: true, idempotencyKey: `pro-apps-${requestId}` })
+        await setOrganizationAddOns(subscription, proAppItemsFor(quantities), { charge: true, idempotencyKey: `pro-apps-${requestId}`, endTrial })
     }
     await writeSlots(ctx.supabase, workspaceId, slots)
     return loadWorkspaceProApps(ctx, workspaceId)

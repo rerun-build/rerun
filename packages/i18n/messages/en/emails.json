@@ -78,6 +78,8 @@
         "renewalReminder": "{daysLeft, plural, =1 {Your {brand} plan renews tomorrow} other {Your {brand} plan renews in # days}}",
         "organizationCreditOut": "{workspaceName} is out of credits",
         "organizationBillingWelcome": "{organization} is ready on {brand}",
+        "organizationBillingTrialStarted": "Your free trial of {organization} has started",
+        "organizationBillingTrialEnding": "Your free trial of {organization} ends tomorrow",
         "organizationBillingPaymentFailed": "Payment declined for {organization}",
         "organizationBillingSuspended": "{organization} is suspended",
         "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}",
@@ -317,6 +319,16 @@
             "heading": "Welcome to {brand}, {organization}",
             "body": "Your organization is open, with room for {count, plural, one {# client workspace} other {# client workspaces}}. Add your logo and your colour, connect your domain, invite your team, then open your first client.",
             "button": "Open your console"
+        },
+        "trialStarted": {
+            "heading": "Your free trial has started, {organization}",
+            "body": "{organization} is open for {days} days with one client workspace, free. On {date} your card is charged {amount} a month for {count, plural, one {# client workspace} other {# client workspaces}}, taxes excluded, then every month until you cancel. To stop before, cancel from Billing in your console: nothing is charged.",
+            "button": "Open your console"
+        },
+        "trialEnding": {
+            "heading": "Your free trial ends tomorrow",
+            "body": "On {date} your card is charged {amount} for {count, plural, one {# client workspace} other {# client workspaces}} of {organization}, taxes excluded, then every month until you cancel. To stop, cancel from Billing in your console before then.",
+            "button": "Manage billing"
         },
         "paymentFailed": {
             "heading": "Your payment was declined",

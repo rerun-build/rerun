@@ -1,4 +1,5 @@
 import type Stripe from 'stripe'
+import { whiteLabelMonthlyCents } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
@@ -43,6 +44,7 @@ vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: vi.fn(async ()
 vi.mock('@/trigger/sync-agent-activation', () => ({ requestAgentActivationSync: mocks.sync }))
 
 const billing = await import('./organization-billing.service')
+const notices = await import('./organization-billing-notices.service')
 const { fakeStripe } = await import('@/ee/test/stripe-fake')
 
 const PRICE = 'price_white_label'
@@ -159,6 +161,135 @@ describe('keeping the subscription in step', () => {
                 { price: 'price_whatsapp_slot', quantity: 2 },
             ],
         })
+    })
+})
+
+describe('the free trial', () => {
+    const TRIAL_END = Date.UTC(2026, 11, 19) / 1000
+    const trialing = (overrides: Partial<Stripe.Subscription> & { quantity?: number } = {}) => subscription({ status: 'trialing', trial_end: TRIAL_END, ...overrides })
+
+    it('holds one workspace while the trial runs, whatever it chose', async () => {
+        await billing.applyOrganizationSubscription(trialing({ quantity: 12 }))
+        expect(organization()).toMatchObject({ max_workspaces: 1, subscription_status: 'trialing', trial_ends_at: new Date(TRIAL_END * 1000).toISOString(), trial_converted_at: null })
+    })
+
+    // Stripe's first invoice after the trial: `open` for the hour before it charges the card.
+    const firstInvoice = (status: 'open' | 'paid') => mocks.stripe.invoices.retrieve.mockResolvedValue({ id: 'in_1', status, billing_reason: 'subscription_cycle' })
+
+    it('opens what it chose once the first invoice is paid, and dates it once', async () => {
+        firstInvoice('paid')
+        await billing.applyOrganizationSubscription(trialing({ quantity: 12 }))
+        await billing.applyOrganizationSubscription(subscription({ quantity: 12, trial_end: TRIAL_END }))
+        const convertedAt = organization().trial_converted_at
+        expect(organization()).toMatchObject({ max_workspaces: 12, subscription_status: 'active', trial_converted_at: expect.any(String) })
+
+        await billing.applyOrganizationSubscription(subscription({ quantity: 12, trial_end: TRIAL_END }))
+        expect(organization().trial_converted_at).toBe(convertedAt)
+    })
+
+    it('keeps the one workspace of the trial while Stripe has not charged the card yet', async () => {
+        firstInvoice('open')
+        await billing.applyOrganizationSubscription(trialing({ quantity: 12 }))
+        await billing.applyOrganizationSubscription(subscription({ quantity: 12, trial_end: TRIAL_END }))
+        expect(organization()).toMatchObject({ max_workspaces: 1, subscription_status: 'active', trial_converted_at: null, status: 'active' })
+    })
+
+    it('never counts the $0 invoice that opened the trial as paid', async () => {
+        mocks.stripe.invoices.retrieve.mockResolvedValue({ id: 'in_1', status: 'paid', billing_reason: 'subscription_create' })
+        await billing.applyOrganizationSubscription(subscription({ quantity: 12, trial_end: TRIAL_END }))
+        expect(organization()).toMatchObject({ max_workspaces: 1, trial_converted_at: null })
+    })
+
+    it('stops at once when the first invoice is refused, and comes back when it is paid', async () => {
+        firstInvoice('open')
+        await billing.applyOrganizationSubscription(trialing())
+        await billing.applyOrganizationSubscription(subscription({ status: 'active', trial_end: TRIAL_END }))
+        await billing.applyOrganizationSubscription(subscription({ status: 'past_due', trial_end: TRIAL_END }))
+        expect(organization()).toMatchObject({ status: 'suspended', suspended_by: 'billing', ended_at: expect.any(String), trial_converted_at: null })
+
+        firstInvoice('paid')
+        await billing.applyOrganizationSubscription(subscription({ status: 'active', trial_end: TRIAL_END }))
+        expect(organization()).toMatchObject({ status: 'active', ended_at: null, max_workspaces: 10, trial_converted_at: expect.any(String) })
+    })
+
+    it('waits for Stripe on a refused invoice of an organization that already paid', async () => {
+        open(paidOrganization({ trial_ends_at: '2026-10-01T00:00:00.000Z', trial_converted_at: '2026-10-01T00:00:00.000Z' }))
+        await billing.applyOrganizationSubscription(subscription({ status: 'past_due' }))
+        expect(organization()).toMatchObject({ status: 'active', ended_at: null })
+    })
+
+    it('ends the trial when the agency pays now, on the workspaces it chose, behind the bank if need be', async () => {
+        open(paidOrganization({ subscription_status: 'trialing', max_workspaces: 1, trial_ends_at: new Date(TRIAL_END * 1000).toISOString() }))
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(trialing({ quantity: 12 }))
+        mocks.stripe.invoices.createPreview.mockResolvedValue({ amount_due: 21_600, total: 21_600 })
+
+        expect(await billing.quoteOrganizationSeats(ctx(), 12)).toMatchObject({ seats: 12, endsTrial: true, dueNowCents: 21_600 })
+        expect(mocks.stripe.invoices.createPreview).toHaveBeenCalledWith(expect.objectContaining({ subscription_details: { items: [{ id: 'si_1', quantity: 12 }], trial_end: 'now', proration_behavior: 'none' } }))
+
+        mocks.updateWithPayment.mockResolvedValueOnce('pi_secret')
+        expect(await billing.changeOrganizationSeats(ctx(), 12)).toEqual({ paymentClientSecret: 'pi_secret' })
+        expect(mocks.updateWithPayment).toHaveBeenCalledExactlyOnceWith('sub_1', { items: [{ id: 'si_1', quantity: 12 }], trial_end: 'now', proration_behavior: 'none' })
+        expect(organization().max_workspaces).toBe(1)
+    })
+
+    it('shows the workspaces the trial will bill, not the one it holds', async () => {
+        open(paidOrganization({ subscription_status: 'trialing', max_workspaces: 1, trial_ends_at: new Date(TRIAL_END * 1000).toISOString() }))
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(trialing({ quantity: 12 }))
+        expect(await billing.loadOrganizationBilling(ctx())).toMatchObject({ status: 'trialing', seats: 12, trialEndsAt: new Date(TRIAL_END * 1000).toISOString(), monthlyCents: whiteLabelMonthlyCents(12) })
+    })
+
+    it('deletes a trial never paid 30 days after it ended', async () => {
+        open(paidOrganization({ subscription_status: 'canceled', ended_at: '2026-12-01T00:00:00.000Z', trial_ends_at: '2026-12-01T00:00:00.000Z' }))
+        const view = await billing.loadOrganizationBilling(ctx())
+        expect(view).toMatchObject({ mode: 'stripe', deletionAt: '2026-12-31T00:00:00.000Z' })
+    })
+})
+
+describe('the day before a trial ends', () => {
+    const NOW = new Date('2026-12-18T10:00:00.000Z')
+    const trialOrganization = (overrides: Record<string, unknown> = {}) => paidOrganization({ subscription_status: 'trialing', max_workspaces: 1, trial_ends_at: '2026-12-19T09:00:00.000Z', ...overrides })
+
+    beforeEach(() => {
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue(subscription({ status: 'trialing', quantity: 12 }))
+        mocks.stripe.invoices.createPreview.mockResolvedValue({ total_excluding_tax: 17_760, subtotal: 17_760, currency: 'usd' })
+    })
+
+    it('tells the owners once what is charged and when', async () => {
+        open(trialOrganization())
+        expect(await notices.remindEndingOrganizationTrials(world.client as never, NOW)).toEqual({ reminded: [organization().id], failed: [] })
+        expect(mocks.sendEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kind: 'trialEnding', workspaces: 12, amountLabel: '$177.60', organizationName: 'Nordlys' }))
+        expect(mocks.stripe.invoices.createPreview).toHaveBeenCalledWith({ subscription: 'sub_1' })
+        expect(organization().trial_reminder_sent_at).toBe(NOW.toISOString())
+
+        await notices.remindEndingOrganizationTrials(world.client as never, NOW)
+        expect(mocks.sendEmail).toHaveBeenCalledTimes(1)
+    })
+
+    it('says the first invoice as Stripe draws it, the Pro apps account of the trial included', async () => {
+        open(trialOrganization())
+        mocks.stripe.invoices.createPreview.mockResolvedValue({ total_excluding_tax: 19_760, subtotal: 19_760, currency: 'usd' })
+        await notices.remindEndingOrganizationTrials(world.client as never, NOW)
+        expect(mocks.sendEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kind: 'trialEnding', amountLabel: '$197.60' }))
+    })
+
+    it('tries again on the next sweep when Stripe could not be read', async () => {
+        open(trialOrganization())
+        mocks.stripe.subscriptions.retrieve.mockRejectedValueOnce(new Error('stripe down'))
+        expect(await notices.remindEndingOrganizationTrials(world.client as never, NOW)).toEqual({ reminded: [], failed: [organization().id] })
+        expect(organization().trial_reminder_sent_at ?? null).toBeNull()
+
+        expect(await notices.remindEndingOrganizationTrials(world.client as never, NOW)).toEqual({ reminded: [organization().id], failed: [] })
+        expect(mocks.sendEmail).toHaveBeenCalledTimes(1)
+    })
+
+    it.each([
+        ['a trial further than a day', { trial_ends_at: '2026-12-20T09:00:00.000Z' }],
+        ['a trial cancelled meanwhile', { cancel_at: '2026-12-19T09:00:00.000Z' }],
+        ['an organization that pays', { subscription_status: 'active' }],
+    ])('leaves alone %s', async (_case, overrides) => {
+        open(trialOrganization(overrides))
+        expect(await notices.remindEndingOrganizationTrials(world.client as never, NOW)).toEqual({ reminded: [], failed: [] })
+        expect(mocks.sendEmail).not.toHaveBeenCalled()
     })
 })
 

@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} מושעה",
         "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
         "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}",
-        "runAlert": "התרעה: {sentence}"
+        "runAlert": "התרעה: {sentence}",
+        "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
+        "organizationBillingTrialEnding": "ניסיון החינם של {organization} מסתיים מחר"
     },
     "reasons": {
         "mine": "אתה התחלת את ההרצה הזו.",
@@ -312,6 +314,16 @@
             "heading": "{organization} יימחק ב-{date}",
             "body": "המנוי שלך הסתיים וסביבות העבודה של הלקוחות שלך בארכיון. ב-{date} הארגון, סביבות העבודה שלו והארכיונים שלהן יימחקו לצמיתות. להירשם שוב לפני כן כדי לשמור אותם.",
             "button": "להירשם שוב"
+        },
+        "trialStarted": {
+            "heading": "ניסיון החינם שלך התחיל, {organization}",
+            "body": "{organization} פתוח ל-{days} ימים עם סביבת עבודה אחת של לקוח, בחינם. ב-{date} הכרטיס שלך יחויב ב-{amount} לחודש עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור לפני כן, לבטל דרך חיובים בקונסולה: לא יחויב דבר.",
+            "button": "לפתוח את הקונסולה"
+        },
+        "trialEnding": {
+            "heading": "ניסיון החינם שלך מסתיים מחר",
+            "body": "ב-{date} הכרטיס שלך יחויב ב-{amount} עבור {count, plural, one {סביבת עבודה אחת של לקוח} two {# סביבות עבודה של לקוחות} other {# סביבות עבודה של לקוחות}} של {organization}, לא כולל מסים, ואז בכל חודש עד שתבטל. כדי לעצור, לבטל דרך חיובים בקונסולה לפני כן.",
+            "button": "לנהל חיובים"
         }
     },
     "machineDisk": {

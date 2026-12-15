@@ -1,6 +1,7 @@
 import { BASE_PLAN_SLUG, perMonthCents } from '@/ee/lib/billing/plans'
 import { CANCEL_COMEBACK_METADATA_KEY, CANCEL_REASON_CHECK_METADATA_KEY } from '@/ee/lib/billing/cancel-flow'
 import { isTemplateSubscription, stripeTimestampIso } from '@/ee/lib/billing/marketplace'
+import { seatsOfSubscription } from '@/ee/lib/billing/white-label'
 import { intervalOfItems, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, subscriptionOfInvoice } from '@/ee/lib/billing/stripe'
 import { resolveWorkspaceMemberEmail, resolveWorkspaceOwner, type WorkspaceOwner } from '@/app/api/_services/workspace-owner.service'
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
@@ -8,7 +9,7 @@ import type { BillingPeriod, SubscriptionLifecycleProps } from '@rerun/analytics
 import { foremanClientSchema, type ForemanClient } from '@rerun/contracts'
 import type Stripe from 'stripe'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectCount } from '@/supabase/supabase-helpers'
+import { selectCount, selectMany } from '@/supabase/supabase-helpers'
 import { PLAN_LIMIT_REASON } from '@/lib/board/types'
 import { findWorkspaceId } from './billing'
 
@@ -214,5 +215,21 @@ export async function reportPlanInvoicePaid(invoice: Stripe.Invoice): Promise<vo
         )
     } catch (err) {
         console.error('[billing analytics] invoice capture failed', err)
+    }
+}
+
+export type WhiteLabelTrialEvent = 'white_label_trial_started' | 'white_label_trial_converted' | 'white_label_trial_canceled' | 'white_label_trial_failed'
+
+// Told under the account of its first owner, once per subscription and event.
+export async function reportWhiteLabelTrial(event: WhiteLabelTrialEvent, organizationId: string, subscription: Stripe.Subscription): Promise<void> {
+    try {
+        const supabase = createServiceRoleClient()
+        const { data: owners, error } = await selectMany(supabase, 'organization_members', ['user_id'] as const, { organization_id: organizationId, role: 'owner' }, { column: 'created_at' }, 1)
+        if (error) throw new Error(error.message)
+        const ownerId = owners?.[0]?.user_id
+        if (!ownerId) return
+        await captureServer(ownerId, event, { organization_id: organizationId, subscription_id: subscription.id, workspaces: seatsOfSubscription(subscription) }, { uuid: deterministicUuid(`${event}:${subscription.id}`) })
+    } catch (err) {
+        console.error('[billing analytics] white label trial capture failed', event, err)
     }
 }

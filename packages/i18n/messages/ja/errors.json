@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "少なくとも1つのモデルを許可してください。",
     "modelNotAllowed": "組織はこのワークスペースでこのモデルを提供していません。",
     "organizationModelUnknown": "OpenRouterに{model}という名前のモデルはありません。名前を確認してください。",
-    "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上の枠を使用しています。先にワークスペースでアカウントを切断するか、コワーカーをSlackから外してください。"
+    "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上の枠を使用しています。先にワークスペースでアカウントを切断するか、コワーカーをSlackから外してください。",
+    "organizationTrialEnds": "これで無料トライアルが終了し、サブスクリプション全体の{amount}が本日請求されます。"
 }

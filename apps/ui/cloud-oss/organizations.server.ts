@@ -90,7 +90,8 @@ export async function restartOrganizationMachine(_workspaceId: number): Promise<
     throw new Error(NO_ORGANIZATIONS)
 }
 
-export type NewOrganization = { organizationId: string; name: string; slug: string; workspaces: number; email: string | null; ownerMissing: boolean }
+// `trial`: it opened on the free trial, nothing is paid before its end.
+export type NewOrganization = { organizationId: string; name: string; slug: string; workspaces: number; email: string | null; ownerMissing: boolean; trial: boolean }
 
 // No workspace answers to an organization here, so none has a library of coworker images.
 export async function coworkerImagesOfWorkspace(_workspaceId: number): Promise<{ organizationId: string; images: OrganizationCoworkerImage[] } | null> {

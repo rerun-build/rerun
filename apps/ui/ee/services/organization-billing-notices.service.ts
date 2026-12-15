@@ -1,12 +1,13 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { formatAmount } from '@rerun/contracts'
+import { formatAmount, PLAN_CURRENCY, TRIAL_DAYS, whiteLabelMonthlyCents } from '@rerun/contracts'
 import { longDate } from '@rerun/i18n/format'
 import type { Locale } from '@rerun/i18n'
 
 import { sendOrganizationBillingEmail } from '@/app/api/_services/email.service'
 import type { Database } from '@/app/api/database.types'
-import { deletionDayOf } from '@/ee/lib/billing/white-label'
+import { stripe } from '@/ee/lib/billing/stripe'
+import { DAY_MS, deletionDayOf, retentionDaysOf, seatsOfSubscription } from '@/ee/lib/billing/white-label'
 import { CONSOLE_HOME } from '@/ee/lib/organizations/console-routes'
 import { loadEmailRecipient } from '@/lib/email/recipient'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
@@ -17,6 +18,7 @@ import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 // address, since its clients never see any of it.
 
 type Client = SupabaseClient<Database>
+type OrganizationUpdate = Database['public']['Tables']['organizations']['Update']
 
 const CONSOLE_URL = `${APP_URL}${CONSOLE_HOME}`
 const BILLING_URL = `${CONSOLE_URL}/billing`
@@ -36,7 +38,7 @@ async function ownersOf(supabase: Client, organizationId: string): Promise<Owner
 }
 
 async function organizationOf(supabase: Client, organizationId: string) {
-    const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['name', 'max_workspaces', 'ended_at', 'deletion_notice_at'] as const, { id: organizationId })
+    const { data, error } = await selectMaybeSingle(supabase, 'organizations', ['name', 'max_workspaces', 'ended_at', 'deletion_notice_at', 'trial_ends_at', 'trial_converted_at'] as const, { id: organizationId })
     if (error) throw new Error(error.message)
     return data
 }
@@ -59,6 +61,87 @@ export async function welcomeOrganization(supabase: Client, organizationId: stri
     )
 }
 
+// What the end of the trial bills: the workspaces it chose, every month from that day.
+export type TrialTerms = { workspaces: number; trialEndsAt: string }
+
+// What the card is charged every month from the end of the trial, before tax.
+type TrialCharge = { cents: number; currency: string }
+
+// The receipt of a trial the card networks ask for: how long it lasts, when the card is first charged,
+// how much, and how to cancel before. It just opened, with no add-on yet: the workspaces are the bill.
+export async function noticeOrganizationTrialStarted(supabase: Client, organizationId: string, terms: TrialTerms, locale?: Locale): Promise<boolean> {
+    const organization = await organizationOf(supabase, organizationId)
+    if (!organization) return false
+    const charge = { cents: whiteLabelMonthlyCents(terms.workspaces), currency: PLAN_CURRENCY }
+    return tellOwners(supabase, organizationId, owner => {
+        const language = locale ?? owner.locale
+        return sendOrganizationBillingEmail({ to: owner.email, kind: 'trialStarted', organizationName: organization.name, ...trialLabels(terms, charge, language), trialDays: TRIAL_DAYS, actionUrl: BILLING_URL, locale: language })
+    })
+}
+
+function trialLabels({ workspaces, trialEndsAt }: TrialTerms, charge: TrialCharge, locale: Locale) {
+    return { workspaces, amountLabel: formatAmount(charge.cents, charge.currency, locale), trialEndLabel: longDate(trialEndsAt, locale) }
+}
+
+// The first invoice as Stripe will draw it at the end of the trial: the workspaces and the Pro apps
+// account the trial gave, before tax.
+async function firstInvoiceCharge(subscriptionId: string): Promise<TrialCharge> {
+    const preview = await stripe.invoices.createPreview({ subscription: subscriptionId })
+    return { cents: preview.total_excluding_tax ?? preview.subtotal, currency: preview.currency }
+}
+
+export type TrialReminders = { reminded: string[]; failed: string[] }
+
+// The day before a trial ends, its owners are told what is charged and when, once: the organization is
+// taken before anyone is written to, and given back when nobody got it. A trial cancelled meanwhile
+// charges nothing, so it is not told.
+export async function remindEndingOrganizationTrials(supabase: Client, now: Date = new Date()): Promise<TrialReminders> {
+    const { data, error } = await selectAll(supabase, 'organizations', ['id', 'stripe_subscription_id', 'trial_ends_at'] as const, {
+        billing: 'stripe',
+        subscription_status: 'trialing',
+        cancel_at: { isNull: true },
+        trial_reminder_sent_at: { isNull: true },
+        trial_ends_at: { gt: now.toISOString(), lte: new Date(now.getTime() + DAY_MS).toISOString() },
+    })
+    if (error) throw new Error(error.message)
+    const outcome: TrialReminders = { reminded: [], failed: [] }
+    for (const organization of data) {
+        try {
+            if (await remindTrialEnd(supabase, organization, now)) outcome.reminded.push(organization.id)
+        } catch (err) {
+            console.error('[organizations] the reminder of an ending trial failed, the next sweep tries again', organization.id, err)
+            outcome.failed.push(organization.id)
+        }
+    }
+    return outcome
+}
+
+// Everything is read before the organization is taken, and it is given back whatever stops the
+// sending, so a failure is tried again by the next sweep.
+async function remindTrialEnd(supabase: Client, organization: { id: string; stripe_subscription_id: string | null; trial_ends_at: string | null }, now: Date): Promise<boolean> {
+    const { stripe_subscription_id: subscriptionId, trial_ends_at: trialEndsAt } = organization
+    if (!subscriptionId || !trialEndsAt) return false
+    const [subscription, charge, named] = await Promise.all([stripe.subscriptions.retrieve(subscriptionId), firstInvoiceCharge(subscriptionId), organizationOf(supabase, organization.id)])
+    if (!named) return false
+    const terms = { workspaces: seatsOfSubscription(subscription), trialEndsAt }
+
+    const { data: claimed, error } = await supabase.from('organizations').update<OrganizationUpdate>({ trial_reminder_sent_at: now.toISOString() }).eq('id', organization.id).is('trial_reminder_sent_at', null).select('id')
+    if (error) throw new Error(error.message)
+    if (!claimed?.length) return false
+    let reached = false
+    try {
+        reached = await tellOwners(supabase, organization.id, owner =>
+            sendOrganizationBillingEmail({ to: owner.email, kind: 'trialEnding', organizationName: named.name, ...trialLabels(terms, charge, owner.locale), actionUrl: BILLING_URL, locale: owner.locale }),
+        )
+    } finally {
+        if (!reached) {
+            const { error: releaseError } = await supabase.from('organizations').update<OrganizationUpdate>({ trial_reminder_sent_at: null }).eq('id', organization.id)
+            if (releaseError) console.error('[organizations] the reminder of an ending trial could not be given back', organization.id, releaseError)
+        }
+    }
+    return reached
+}
+
 export async function noticeOrganizationPaymentFailed(supabase: Client, organizationId: string, invoice: { amountDueCents: number; currency: string; hostedUrl: string | null }): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization) return false
@@ -69,7 +152,7 @@ export async function noticeOrganizationPaymentFailed(supabase: Client, organiza
 async function noticeDeletion(supabase: Client, organizationId: string, kind: 'suspended' | 'deletion'): Promise<boolean> {
     const organization = await organizationOf(supabase, organizationId)
     if (!organization?.ended_at) return false
-    const deletionDay = deletionDayOf(organization.ended_at, organization.deletion_notice_at)
+    const deletionDay = deletionDayOf(organization.ended_at, organization.deletion_notice_at, retentionDaysOf(organization))
     return tellOwners(supabase, organizationId, owner => sendOrganizationBillingEmail({ to: owner.email, kind, organizationName: organization.name, deletionLabel: longDate(deletionDay, owner.locale), actionUrl: BILLING_URL, locale: owner.locale }))
 }
 

@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "Permiteți cel puțin un model.",
     "modelNotAllowed": "Organizația dumneavoastră nu oferă acest model în acest spațiu de lucru.",
     "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele.",
-    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe locuri decât atât. Deconectați mai întâi un cont sau scoateți un coworker din Slack în workspace."
+    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe locuri decât atât. Deconectați mai întâi un cont sau scoateți un coworker din Slack în workspace.",
+    "organizationTrialEnds": "Aceasta încheie perioada de probă gratuită: {amount} se percep astăzi pentru întregul abonament."
 }

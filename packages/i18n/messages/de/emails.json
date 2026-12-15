@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} ist gesperrt",
         "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht",
         "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}",
-        "runAlert": "Warnung: {sentence}"
+        "runAlert": "Warnung: {sentence}",
+        "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
+        "organizationBillingTrialEnding": "Dein kostenloser Test von {organization} endet morgen"
     },
     "reasons": {
         "mine": "Du hast diese Ausführung gestartet.",
@@ -312,6 +314,16 @@
             "heading": "{organization} wird am {date} gelöscht",
             "body": "Dein Abo ist beendet und deine Kunden-Workspaces sind archiviert. Am {date} werden die Organisation, ihre Workspaces und deren Archive endgültig gelöscht. Schließe vorher ein neues Abo ab, um sie zu behalten.",
             "button": "Erneut abonnieren"
+        },
+        "trialStarted": {
+            "heading": "Dein kostenloser Test hat begonnen, {organization}",
+            "body": "{organization} ist {days} Tage lang geöffnet, mit einem Kunden-Workspace, kostenlos. Am {date} werden {amount} im Monat von deiner Karte abgebucht, für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}}, zzgl. Steuern, danach jeden Monat bis zur Kündigung. Um vorher zu stoppen, kündige unter Abrechnung in deiner Konsole: Es wird nichts abgebucht.",
+            "button": "Konsole öffnen"
+        },
+        "trialEnding": {
+            "heading": "Dein kostenloser Test endet morgen",
+            "body": "Am {date} werden {amount} von deiner Karte abgebucht, für {count, plural, one {# Kunden-Workspace} other {# Kunden-Workspaces}} von {organization}, zzgl. Steuern, danach jeden Monat bis zur Kündigung. Um zu stoppen, kündige vorher unter Abrechnung in deiner Konsole.",
+            "button": "Abrechnung verwalten"
         }
     },
     "machineDisk": {

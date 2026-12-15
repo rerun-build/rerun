@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization}は停止されました",
         "organizationBillingDeletion": "{organization}とそのワークスペースは{date}に削除されます",
         "machineDisk": "{level, select, nearlyFull {{workspace}のディスクがほぼいっぱいです} other {{workspace}のディスク使用率が{percent}に達しました}}",
-        "runAlert": "アラート：{sentence}"
+        "runAlert": "アラート：{sentence}",
+        "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
+        "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
     "reasons": {
         "mine": "あなたが開始した実行です。",
@@ -312,6 +314,16 @@
             "heading": "{organization}は{date}に削除されます",
             "body": "サブスクリプションが終了し、クライアントワークスペースはアーカイブされています。{date}に、組織、そのワークスペース、アーカイブは完全に削除されます。残したい場合は、それまでに再登録してください。",
             "button": "再登録する"
+        },
+        "trialStarted": {
+            "heading": "無料トライアルが始まりました、{organization}",
+            "body": "{organization}は{days}日間、クライアントのワークスペース1件で無料でご利用いただけます。{date}にカードへ月額{amount}が請求されます（{count, plural, other {クライアントのワークスペース#件}}、税抜）。以降は解約するまで毎月請求されます。それより前に止めるには、コンソールの請求から解約してください。請求は発生しません。",
+            "button": "コンソールを開く"
+        },
+        "trialEnding": {
+            "heading": "無料トライアルは明日終了します",
+            "body": "{date}に、{organization}の{count, plural, other {クライアントのワークスペース#件}}の分として{amount}がカードに請求されます（税抜）。以降は解約するまで毎月請求されます。止めるには、それまでにコンソールの請求から解約してください。",
+            "button": "請求を管理"
         }
     },
     "machineDisk": {

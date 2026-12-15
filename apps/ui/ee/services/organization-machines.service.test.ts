@@ -1,5 +1,5 @@
 import type { MachineReading } from '@rerun/contracts'
-import { whiteLabelMonthlyCents } from '@rerun/contracts'
+import { INCLUDED_MACHINE_SIZE, whiteLabelMonthlyCents } from '@rerun/contracts'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { CLIENT, NORDLYS, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
@@ -12,6 +12,7 @@ const m = vi.hoisted(() => ({
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@rerun/cloud/engines', async importOriginal => ({ ...(await importOriginal<object>()), readMachine: m.readMachine, applyMachineSize: m.applyMachineSize }))
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
 
 const { stripe } = await import('@/ee/lib/billing/stripe')
 const { seatItemOf } = await import('@/ee/lib/billing/white-label')
@@ -60,6 +61,23 @@ describe('the size of a client machine', () => {
         )
         expect(sizeOf(CLIENT)).toBe('medium')
         expect(m.applyMachineSize).toHaveBeenCalledExactlyOnceWith(CLIENT)
+    })
+
+    it('ends the trial for a larger machine, once the agency confirmed what it charges', async () => {
+        world.rows('workspaces').find(row => row.id === OTHER)!.machine_size = INCLUDED_MACHINE_SIZE
+        onStripe([SEATS], { status: 'trialing', currency: 'usd' })
+        vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 9_900, total: 9_900 } as never)
+
+        await expect(resizeOrganizationWorkspace(ctx(), CLIENT, 'medium', REQUEST)).rejects.toMatchObject({ code: 'organizationTrialEnds', params: { cents: 9_900 } })
+        expect(sizeOf(CLIENT)).not.toBe('medium')
+
+        await resizeOrganizationWorkspace(ctx(), CLIENT, 'medium', REQUEST, { endTrial: true })
+        expect(stripe.subscriptions.update).toHaveBeenCalledExactlyOnceWith(
+            'sub_org',
+            { items: [{ price: 'price_machine_medium', quantity: 1, metadata: { kind: 'organization_machine' } }], trial_end: 'now', proration_behavior: 'none', payment_behavior: 'error_if_incomplete' },
+            { idempotencyKey: `machine-${REQUEST}-end-trial` },
+        )
+        expect(sizeOf(CLIENT)).toBe('medium')
     })
 
     it('adds the item of a size the organization did not pay for yet', async () => {

@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { CLIENT, NORDLYS, organizationContext, organizationRow, organizationWorld, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
 
 vi.mock('@/ee/lib/billing/stripe', async importOriginal => ({ ...(await importOriginal<typeof import('@/ee/lib/billing/stripe')>()), stripe: (await import('@/ee/test/stripe-fake')).fakeStripe() }))
+vi.mock('@/lib/i18n/request-locale', () => ({ requestLocale: async () => 'en' }))
 
 const { stripe } = await import('@/ee/lib/billing/stripe')
 const { loadOrganizationBilling } = await import('./organization-billing.service')
@@ -152,6 +153,32 @@ describe('the accounts an organization gives a workspace', () => {
 
         await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0, slack: 0 }, REQUEST)).rejects.toMatchObject({ code: 'organizationSubscriptionNotActive' })
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
+    })
+
+    it('gives one account free during the trial, billed with the rest at its end', async () => {
+        onStripe({ status: 'trialing', currency: 'usd' })
+
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 1, linkedin: 0, slack: 0 }, REQUEST)
+
+        expect(stripe.subscriptions.update).toHaveBeenCalledExactlyOnceWith('sub_org', { items: [{ price: 'price_whatsapp_slot', quantity: 1, metadata: { kind: 'organization_pro_app' } }], proration_behavior: 'none' }, { idempotencyKey: `pro-apps-${REQUEST}-set` })
+        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 1, linkedin: 0, slack: 0 })
+    })
+
+    it('says what a second account charges before it ends the trial, then ends it once confirmed', async () => {
+        onStripe({ status: 'trialing', currency: 'usd' })
+        vi.mocked(stripe.invoices.createPreview).mockResolvedValue({ amount_due: 7_200, total: 7_200 } as never)
+
+        await expect(saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 2, linkedin: 0, slack: 0 }, REQUEST)).rejects.toMatchObject({ code: 'organizationTrialEnds', params: { amount: '$72', cents: 7_200 } })
+        expect(stripe.subscriptions.update).not.toHaveBeenCalled()
+        expect(slotsOf(CLIENT)).toEqual({})
+
+        await saveWorkspaceProApps(ctx(), CLIENT, { whatsapp: 2, linkedin: 0, slack: 0 }, REQUEST, { endTrial: true })
+        expect(stripe.subscriptions.update).toHaveBeenCalledExactlyOnceWith(
+            'sub_org',
+            { items: [{ price: 'price_whatsapp_slot', quantity: 2, metadata: { kind: 'organization_pro_app' } }], trial_end: 'now', proration_behavior: 'none', payment_behavior: 'error_if_incomplete' },
+            { idempotencyKey: `pro-apps-${REQUEST}-end-trial` },
+        )
+        expect(slotsOf(CLIENT)).toEqual({ whatsapp: 2, linkedin: 0, slack: 0 })
     })
 
     it('writes nothing to Stripe for an organization billed by hand', async () => {

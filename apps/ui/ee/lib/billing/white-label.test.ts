@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { organizationBillingStatus, PRO_APP_ITEM_KIND, readOrganizationCheckoutMetadata, seatsOfSubscription } from './white-label'
+import { deletionDayOf, organizationBillingStatus, PRO_APP_ITEM_KIND, readOrganizationCheckoutMetadata, retentionDaysOf, seatsOfSubscription } from './white-label'
 
 describe('organizationBillingStatus', () => {
     it.each([
@@ -9,8 +9,24 @@ describe('organizationBillingStatus', () => {
         [{ subscriptionStatus: 'past_due', cancelAt: null, endedAt: null }, 'past_due'],
         [{ subscriptionStatus: 'unpaid', cancelAt: null, endedAt: null }, 'ended'],
         [{ subscriptionStatus: 'canceled', cancelAt: null, endedAt: '2026-12-01' }, 'ended'],
+        [{ subscriptionStatus: 'trialing', cancelAt: null, endedAt: null }, 'trialing'],
+        [{ subscriptionStatus: 'trialing', cancelAt: '2026-12-19', endedAt: null }, 'canceling'],
     ])('%j is %s', (input, status) => {
         expect(organizationBillingStatus(input)).toBe(status)
+    })
+})
+
+describe('how long an ended organization is kept', () => {
+    it.each([
+        [{ trial_ends_at: null, trial_converted_at: null }, 90],
+        [{ trial_ends_at: '2026-12-19', trial_converted_at: '2026-12-19' }, 90],
+        [{ trial_ends_at: '2026-12-19', trial_converted_at: null }, 30],
+    ])('%j is kept %i days', (organization, days) => {
+        expect(retentionDaysOf(organization)).toBe(days)
+    })
+
+    it('never deletes sooner than 14 days after the owners were told', () => {
+        expect(deletionDayOf('2026-12-01T00:00:00.000Z', '2026-12-28T00:00:00.000Z', 30).toISOString()).toBe('2027-01-11T00:00:00.000Z')
     })
 })
 

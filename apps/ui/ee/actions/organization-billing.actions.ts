@@ -25,7 +25,7 @@ type Result<T = unknown> = ({ ok: true } & T) | ActionFailure
 const seatsSchema = z.number().int().min(1).max(1000)
 const sessionIdSchema = z.string().min(3).max(200)
 const workspaceIdSchema = z.number().int().positive().max(Number.MAX_SAFE_INTEGER)
-const startSchema = z.object({ name: z.string().max(200), slug: z.string().max(100), workspaces: seatsSchema })
+const startSchema = z.object({ name: z.string().max(200), slug: z.string().max(100), workspaces: seatsSchema, trial: z.boolean() })
 
 // What an agency reads is one of ours: a Stripe or a database error stays in the logs.
 async function attempt<T extends object>(work: () => Promise<T>, fallback: ErrorCode = 'generic'): Promise<Result<T>> {
@@ -48,7 +48,7 @@ export async function checkOrganizationSlugAction(slug: string): Promise<Result<
     })
 }
 
-export async function startOrganizationAction(start: { name: string; slug: string; workspaces: number }): Promise<Result<{ url: string }>> {
+export async function startOrganizationAction(start: { name: string; slug: string; workspaces: number; trial: boolean }): Promise<Result<{ url: string }>> {
     return attempt(() => createOrganizationCheckout(startSchema.parse(start)))
 }
 
@@ -89,10 +89,10 @@ export async function renewOrganizationAction(workspaces: number): Promise<Resul
 // --- The size of a client's machine ---------------------------------------------------------------
 
 // A larger machine is billed to the organization: owners only. `requestId` is minted once per click, so a
-// retry of the same click charges once.
-export async function resizeOrganizationWorkspaceAction(workspaceId: number, size: MachineSize, requestId: string): Promise<Result> {
+// retry of the same click charges once. `endTrial`: the agency confirmed that it ends its free trial.
+export async function resizeOrganizationWorkspaceAction(workspaceId: number, size: MachineSize, requestId: string, endTrial = false): Promise<Result> {
     return attempt(async () => {
-        await resizeOrganizationWorkspace(await requireActiveOrganization('owner'), workspaceIdSchema.parse(workspaceId), z.enum(MACHINE_SIZES).parse(size), z.guid().parse(requestId))
+        await resizeOrganizationWorkspace(await requireActiveOrganization('owner'), workspaceIdSchema.parse(workspaceId), z.enum(MACHINE_SIZES).parse(size), z.guid().parse(requestId), { endTrial: z.boolean().parse(endTrial) })
         return {}
     }, 'resizeMachineFailed')
 }

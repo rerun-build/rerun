@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "اسمح بنموذج واحد على الأقل.",
     "modelNotAllowed": "لا توفّر منظمتك هذا النموذج في مساحة العمل هذه.",
     "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه.",
-    "proAppsBelowAccounts": "تستخدم مساحة العمل هذه خانات أكثر من ذلك. افصل حسابًا، أو أخرج زميلًا من Slack، في مساحة العمل أولًا."
+    "proAppsBelowAccounts": "تستخدم مساحة العمل هذه خانات أكثر من ذلك. افصل حسابًا، أو أخرج زميلًا من Slack، في مساحة العمل أولًا.",
+    "organizationTrialEnds": "هذا يُنهي تجربتك المجانية: يُخصم {amount} اليوم عن الاشتراك كاملًا."
 }

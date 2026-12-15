@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "Autorisez au moins un modèle.",
     "modelNotAllowed": "Votre organisation ne propose pas ce modèle dans ce workspace.",
     "organizationModelUnknown": "OpenRouter n'a aucun modèle nommé {model}. Vérifiez son nom.",
-    "proAppsBelowAccounts": "Ce workspace utilise déjà plus d’emplacements que ça. Déconnectez un compte, ou retirez un coworker de Slack, dans le workspace d’abord."
+    "proAppsBelowAccounts": "Ce workspace utilise déjà plus d’emplacements que ça. Déconnectez un compte, ou retirez un coworker de Slack, dans le workspace d’abord.",
+    "organizationTrialEnds": "Cela met fin à votre essai gratuit : {amount} sont prélevés aujourd’hui pour tout l’abonnement."
 }

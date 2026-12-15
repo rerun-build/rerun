@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} 已停用",
         "organizationBillingDeletion": "{organization} 及其工作區將於 {date} 刪除",
         "machineDisk": "{level, select, nearlyFull {{workspace} 的磁碟快滿了} other {{workspace} 的磁碟已使用 {percent}}}",
-        "runAlert": "提醒：{sentence}"
+        "runAlert": "提醒：{sentence}",
+        "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
+        "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
     "reasons": {
         "mine": "這次執行是您啟動的。",
@@ -312,6 +314,16 @@
             "heading": "{organization} 將於 {date} 刪除",
             "body": "您的訂閱已結束，客戶工作區已封存。{date} 當天，組織、其工作區與封存檔將永久刪除。請在此之前重新訂閱以保留它們。",
             "button": "重新訂閱"
+        },
+        "trialStarted": {
+            "heading": "您的免費試用已開始，{organization}",
+            "body": "{organization} 已開通，免費使用 {days} 天，含一個客戶工作區。{date} 將從您的信用卡扣取每月 {amount}，對應 {count, plural, other {# 個客戶工作區}}，不含稅，之後每月扣款，直到您取消。如需提前停止，請在主控台的「帳單」中取消：不會收取任何費用。",
+            "button": "開啟您的主控台"
+        },
+        "trialEnding": {
+            "heading": "您的免費試用將於明天結束",
+            "body": "{date} 將從您的信用卡扣取 {amount}，對應 {organization} 的 {count, plural, other {# 個客戶工作區}}，不含稅，之後每月扣款，直到您取消。如需停止，請在此之前於主控台的「帳單」中取消。",
+            "button": "管理帳單"
         }
     },
     "machineDisk": {

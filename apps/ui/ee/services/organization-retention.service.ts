@@ -4,7 +4,7 @@ import { WHITE_LABEL_DELETION_NOTICE_DAYS } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { stopBilling } from '@/ee/lib/billing/stop-billing'
-import { deletionDayOf } from '@/ee/lib/billing/white-label'
+import { deletionDayOf, retentionDaysOf } from '@/ee/lib/billing/white-label'
 import { noticeOrganizationDeletion } from '@/ee/services/organization-billing-notices.service'
 import { readOrganization, type OrganizationContext } from '@/ee/services/organization-context.service'
 import { releaseOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
@@ -13,7 +13,7 @@ import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // What becomes of an organization whose subscription ended (White Label Partner Terms, section 12):
 // its owners are told 14 days ahead, and 90 days after the end the organization, its workspaces, their
-// machines and their archives are deleted. Never without that notice: told late, it is deleted 14 days
+// machines and their archives are deleted (30 days for a trial never paid). Never without that notice: told late, it is deleted 14 days
 // after it was told. Only for an organization that paid on its own: one billed by Rerun's team by hand
 // is never deleted by a clock.
 
@@ -25,12 +25,12 @@ const DAY_MS = 86_400_000
 export type RetentionOutcome = { noticed: string[]; deleted: string[]; failed: string[] }
 
 export async function sweepEndedOrganizations(supabase: Client, { now = new Date(), dryRun = false }: { now?: Date; dryRun?: boolean } = {}): Promise<RetentionOutcome> {
-    const { data, error } = await selectAll(supabase, 'organizations', ['id', 'ended_at', 'deletion_notice_at'] as const, { billing: 'stripe', status: 'suspended', ended_at: { notNull: true } }, { column: 'ended_at', ascending: true })
+    const { data, error } = await selectAll(supabase, 'organizations', ['id', 'ended_at', 'deletion_notice_at', 'trial_ends_at', 'trial_converted_at'] as const, { billing: 'stripe', status: 'suspended', ended_at: { notNull: true } }, { column: 'ended_at', ascending: true })
     if (error) throw new Error(error.message)
 
     const outcome: RetentionOutcome = { noticed: [], deleted: [], failed: [] }
     for (const organization of data) {
-        const deletionDay = deletionDayOf(organization.ended_at!, organization.deletion_notice_at)
+        const deletionDay = deletionDayOf(organization.ended_at!, organization.deletion_notice_at, retentionDaysOf(organization))
         try {
             if (organization.deletion_notice_at) {
                 if (now < deletionDay) continue
@@ -71,8 +71,8 @@ export async function deleteEndedOrganization(supabase: Client, organizationId: 
     const { data: organization, error } = await readOrganization(supabase, organizationId)
     if (error) throw new Error(error.message)
     if (!organization || organization.status === 'active') return
-    const { data: row } = await selectMaybeSingle(supabase, 'organizations', ['ended_at', 'deletion_notice_at', 'billing', 'stripe_customer_id'] as const, { id: organizationId })
-    if (row?.billing !== 'stripe' || !row.ended_at || !row.deletion_notice_at || deletionDayOf(row.ended_at, row.deletion_notice_at) > now) return
+    const { data: row } = await selectMaybeSingle(supabase, 'organizations', ['ended_at', 'deletion_notice_at', 'billing', 'stripe_customer_id', 'trial_ends_at', 'trial_converted_at'] as const, { id: organizationId })
+    if (row?.billing !== 'stripe' || !row.ended_at || !row.deletion_notice_at || deletionDayOf(row.ended_at, row.deletion_notice_at, retentionDaysOf(row)) > now) return
 
     const billingError = await stopBilling(row.stripe_customer_id)
     if (billingError) throw new Error(billingError)

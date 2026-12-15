@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} 일시 중지됨",
         "organizationBillingDeletion": "{date}에 {organization}과 워크스페이스가 삭제돼요",
         "machineDisk": "{level, select, nearlyFull {워크스페이스 디스크가 거의 가득 찼어요: {workspace}} other {워크스페이스 디스크 사용량 {percent}: {workspace}}}",
-        "runAlert": "알림: {sentence}"
+        "runAlert": "알림: {sentence}",
+        "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
+        "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
     "reasons": {
         "mine": "내가 시작한 실행이에요.",
@@ -312,6 +314,16 @@
             "heading": "{date}에 {organization} 삭제 예정",
             "body": "구독이 종료되어 고객 워크스페이스가 보관 처리됐어요. {date}에 조직, 워크스페이스, 보관본이 영구 삭제돼요. 유지하려면 그 전에 다시 구독해 주세요.",
             "button": "다시 구독"
+        },
+        "trialStarted": {
+            "heading": "무료 체험이 시작됐어요, {organization}",
+            "body": "{organization} 조직이 {days}일 동안 열려 있고, 고객 워크스페이스 1개를 무료로 쓸 수 있어요. {date}에 카드로 {count, plural, other {고객 워크스페이스 #개}} 요금이 청구돼요(세금 별도, 월 {amount}). 이후 취소할 때까지 매달 청구돼요. 그 전에 멈추려면 콘솔의 결제에서 취소하세요. 아무것도 청구되지 않아요.",
+            "button": "콘솔 열기"
+        },
+        "trialEnding": {
+            "heading": "무료 체험이 내일 끝나요",
+            "body": "{date}에 카드로 {organization}의 {count, plural, other {고객 워크스페이스 #개}} 요금이 청구돼요(세금 별도, {amount}). 이후 취소할 때까지 매달 청구돼요. 멈추려면 그 전에 콘솔의 결제에서 취소하세요.",
+            "button": "결제 관리"
         }
     },
     "machineDisk": {

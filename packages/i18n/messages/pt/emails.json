@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} está suspensa",
         "organizationBillingDeletion": "{organization} e seus workspaces serão apagados em {date}",
         "machineDisk": "{level, select, nearlyFull {O disco de {workspace} está quase cheio} other {O disco de {workspace} está {percent} cheio}}",
-        "runAlert": "Alerta: {sentence}"
+        "runAlert": "Alerta: {sentence}",
+        "organizationBillingTrialStarted": "Seu teste grátis de {organization} começou",
+        "organizationBillingTrialEnding": "Seu teste grátis de {organization} termina amanhã"
     },
     "reasons": {
         "mine": "Você iniciou esta execução.",
@@ -312,6 +314,16 @@
             "heading": "{organization} será apagada em {date}",
             "body": "Sua assinatura terminou e os workspaces dos seus clientes estão arquivados. Em {date}, a organização, seus workspaces e seus arquivos serão apagados de vez. Assine de novo antes disso para mantê-los.",
             "button": "Assinar de novo"
+        },
+        "trialStarted": {
+            "heading": "Seu teste grátis começou, {organization}",
+            "body": "{organization} está aberta por {days} dias com um workspace de cliente, grátis. Em {date}, seu cartão é cobrado em {amount} por mês por {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, sem impostos, e depois todo mês até você cancelar. Para parar antes, cancele em Cobrança no seu console: nada é cobrado.",
+            "button": "Abrir seu console"
+        },
+        "trialEnding": {
+            "heading": "Seu teste grátis termina amanhã",
+            "body": "Em {date}, seu cartão é cobrado em {amount} por {count, plural, one {# workspace de cliente} other {# workspaces de clientes}} de {organization}, sem impostos, e depois todo mês até você cancelar. Para parar, cancele em Cobrança no seu console antes disso.",
+            "button": "Gerenciar cobrança"
         }
     },
     "machineDisk": {

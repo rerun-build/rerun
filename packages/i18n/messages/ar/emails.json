@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "تم تعليق {organization}",
         "organizationBillingDeletion": "سيتم حذف {organization} ومساحات عملها في {date}",
         "machineDisk": "{level, select, nearlyFull {قرص {workspace} ممتلئ تقريبًا} other {قرص {workspace} ممتلئ بنسبة {percent}}}",
-        "runAlert": "تنبيه: {sentence}"
+        "runAlert": "تنبيه: {sentence}",
+        "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
+        "organizationBillingTrialEnding": "تنتهي تجربتك المجانية لمنظمة {organization} غدًا"
     },
     "reasons": {
         "mine": "أنت من بدأ هذا التشغيل.",
@@ -312,6 +314,16 @@
             "heading": "سيتم حذف {organization} في {date}",
             "body": "انتهى اشتراكك وتمت أرشفة مساحات عمل عملائك. في {date}، تُحذف المنظمة ومساحات عملها وأرشيفاتها نهائيًا. اشترك مجددًا قبل ذلك للاحتفاظ بها.",
             "button": "اشترك مجددًا"
+        },
+        "trialStarted": {
+            "heading": "بدأت تجربتك المجانية، {organization}",
+            "body": "{organization} مفتوحة مجانًا لمدة {days} أيام مع مساحة عمل واحدة للعملاء. في {date} يُخصم من بطاقتك {amount} شهريًا عن {count, plural, zero {لا مساحات عمل للعملاء} one {مساحة عمل واحدة للعملاء} two {مساحتي عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}}، دون احتساب الضرائب، ثم كل شهر حتى تلغي. للتوقف قبل ذلك، ألغِ من الفوترة في وحدة التحكم: لن يُخصم أي مبلغ.",
+            "button": "افتح وحدة التحكم"
+        },
+        "trialEnding": {
+            "heading": "تنتهي تجربتك المجانية غدًا",
+            "body": "في {date} يُخصم من بطاقتك {amount} عن {count, plural, zero {لا مساحات عمل للعملاء} one {مساحة عمل واحدة للعملاء} two {مساحتي عمل للعملاء} few {# مساحات عمل للعملاء} many {# مساحة عمل للعملاء} other {# مساحة عمل للعملاء}} في {organization}، دون احتساب الضرائب، ثم كل شهر حتى تلغي. للتوقف، ألغِ من الفوترة في وحدة التحكم قبل ذلك.",
+            "button": "إدارة الفوترة"
         }
     },
     "machineDisk": {

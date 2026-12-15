@@ -15,7 +15,7 @@ import { proAppItemsFor, proAppSlotsOf } from './organization-pro-apps.service'
 export async function resyncOrganizationItems(supabase: SupabaseClient<Database>, organizationId: string): Promise<void> {
     try {
         const subscription = await organizationSubscription(supabase, organizationId)
-        if (!subscription || subscription.status !== 'active') return
+        if (!subscription || !['active', 'trialing'].includes(subscription.status)) return
         const [slots, machines] = await Promise.all([proAppSlotsOf(supabase, organizationId), machineCountsOf(supabase, organizationId)])
         await setOrganizationItems(subscription, [...proAppItemsFor(slots), ...machineItemsFor(machines)], { charge: false })
     } catch (err) {

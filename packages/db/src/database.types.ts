@@ -2533,6 +2533,10 @@ export type Database = {
           terms_url: string | null
           terms_version: string | null
           theme: Json | null
+          trial_card_fingerprint: string | null
+          trial_converted_at: string | null
+          trial_ends_at: string | null
+          trial_reminder_sent_at: string | null
           updated_at: string
           workspace_defaults: Json | null
         }
@@ -2571,6 +2575,10 @@ export type Database = {
           terms_url?: string | null
           terms_version?: string | null
           theme?: Json | null
+          trial_card_fingerprint?: string | null
+          trial_converted_at?: string | null
+          trial_ends_at?: string | null
+          trial_reminder_sent_at?: string | null
           updated_at?: string
           workspace_defaults?: Json | null
         }
@@ -2609,6 +2617,10 @@ export type Database = {
           terms_url?: string | null
           terms_version?: string | null
           theme?: Json | null
+          trial_card_fingerprint?: string | null
+          trial_converted_at?: string | null
+          trial_ends_at?: string | null
+          trial_reminder_sent_at?: string | null
           updated_at?: string
           workspace_defaults?: Json | null
         }

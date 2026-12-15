@@ -3,15 +3,19 @@ import { AlertMessage } from "../components/AlertMessage";
 import type { HeroScene } from "../assets";
 import { emailTranslator, type EmailLocale } from "../i18n";
 
-export type OrganizationBillingKind = "welcome" | "paymentFailed" | "suspended" | "deletion";
+export type OrganizationBillingKind = "welcome" | "trialStarted" | "trialEnding" | "paymentFailed" | "suspended" | "deletion";
 
 export interface OrganizationBillingProps {
   kind: OrganizationBillingKind;
   organizationName: string;
-  /** How many client workspaces it pays for, for the welcome. */
+  /** How many client workspaces it pays for, for the welcome, or will pay for at the end of its trial. */
   workspaces?: number;
-  /** "$150.00", preformatted, for a declined payment. */
+  /** "$150.00", preformatted: a declined payment, or what the end of the trial charges every month. */
   amountLabel?: string;
+  /** "19 December 2026", preformatted: when the free trial ends and the card is first charged. */
+  trialEndLabel?: string;
+  /** How many days the free trial lasts. */
+  trialDays?: number;
   /** "28 February 2027", preformatted: when everything is deleted, for a suspension and its notice. */
   deletionLabel?: string;
   /** The console, or Stripe's page of the open invoice for a declined payment. */
@@ -23,16 +27,20 @@ export interface OrganizationBillingProps {
 
 const SCENES: Record<OrganizationBillingKind, HeroScene> = {
   welcome: "trial-started",
+  trialStarted: "trial-started",
+  trialEnding: "trial-ending",
   paymentFailed: "trial-ended",
   suspended: "subscription-ending",
   deletion: "trial-ended",
 };
 
 /** To the owners of an organization (an agency reselling Rerun), about what it pays Rerun. */
-export default function OrganizationBilling({ kind, organizationName, workspaces = 0, amountLabel, deletionLabel = "", actionUrl, appUrl, locale, brand }: OrganizationBillingProps) {
+export default function OrganizationBilling({ kind, organizationName, workspaces = 0, amountLabel = "", trialEndLabel = "", trialDays = 0, deletionLabel = "", actionUrl, appUrl, locale, brand }: OrganizationBillingProps) {
   const t = emailTranslator(locale, brand?.name);
   const body = {
     welcome: () => t("organizationBilling.welcome.body", { organization: organizationName, count: workspaces }),
+    trialStarted: () => t("organizationBilling.trialStarted.body", { organization: organizationName, days: trialDays, count: workspaces, amount: amountLabel, date: trialEndLabel }),
+    trialEnding: () => t("organizationBilling.trialEnding.body", { organization: organizationName, count: workspaces, amount: amountLabel, date: trialEndLabel }),
     paymentFailed: () => (amountLabel ? t("organizationBilling.paymentFailed.bodyWithAmount", { organization: organizationName, amount: amountLabel }) : t("organizationBilling.paymentFailed.body", { organization: organizationName })),
     suspended: () => t("organizationBilling.suspended.body", { organization: organizationName, date: deletionLabel }),
     deletion: () => t("organizationBilling.deletion.body", { organization: organizationName, date: deletionLabel }),

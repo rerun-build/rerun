@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "Sta minstens één model toe.",
     "modelNotAllowed": "Je organisatie biedt dit model niet aan in deze workspace.",
     "organizationModelUnknown": "OpenRouter heeft geen model met de naam {model}. Controleer de naam.",
-    "proAppsBelowAccounts": "Deze workspace gebruikt al meer slots dan dat. Koppel eerst een account los of haal een coworker uit Slack in de workspace."
+    "proAppsBelowAccounts": "Deze workspace gebruikt al meer slots dan dat. Koppel eerst een account los of haal een coworker uit Slack in de workspace.",
+    "organizationTrialEnds": "Hiermee eindigt je gratis proefperiode: {amount} wordt vandaag afgeschreven voor het hele abonnement."
 }

@@ -116,6 +116,12 @@ describe('opening a paid organization', () => {
         expect(mocks.announce).not.toHaveBeenCalled()
     })
 
+    it('counts the paid renewal of a trial that ended unpaid as its first payment', async () => {
+        ended({ trial_ends_at: '2026-10-25T00:00:00.000Z', trial_converted_at: null })
+        await renewal()
+        expect(world.rows('organizations')[0]).toMatchObject({ status: 'active', max_workspaces: 12, trial_converted_at: expect.any(String) })
+    })
+
     it('puts the Pro apps accounts its workspaces were given back on the renewed subscription', async () => {
         ended()
         world.rows('workspace_apps').push({ workspace_id: CLIENT, app_slug: 'whatsapp', slots: 2, status: 'active' })
@@ -149,11 +155,65 @@ describe('opening a paid organization', () => {
     })
 })
 
+describe('opening an organization on its free trial', () => {
+    const TRIAL_END = Date.UTC(2026, 11, 19) / 1000
+    const trialing = (id: string) => ({ ...subscription(id), status: 'trialing', trial_end: TRIAL_END, default_payment_method: 'pm_card' }) as unknown as Stripe.Subscription
+    const trialSession = () => session({ payment_status: 'no_payment_required' })
+
+    beforeEach(() => {
+        mocks.stripe.subscriptions.retrieve.mockImplementation(async (id: string) => trialing(id))
+        mocks.stripe.paymentMethods.retrieve.mockResolvedValue({ id: 'pm_card', card: { fingerprint: 'fp_new' } })
+    })
+
+    it('opens it with one workspace and remembers the card', async () => {
+        expect(await signup.deliverOrganizationCheckout(trialSession())).toEqual({ organizationId: opened()!.id, ownerUserId: STRANGER })
+        expect(opened()).toMatchObject({ max_workspaces: 1, subscription_status: 'trialing', trial_ends_at: new Date(TRIAL_END * 1000).toISOString(), trial_card_fingerprint: 'fp_new' })
+        expect(mocks.announce).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ workspaces: 12, trial: true }))
+        expect(mocks.sendEmail).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ kind: 'trialStarted', workspaces: 12, amountLabel: expect.stringContaining('177'), trialDays: 5, locale: 'fr' }))
+    })
+
+    it('opens it once when the webhook and the browser deliver it together, and never takes it for a second trial', async () => {
+        await Promise.all([signup.deliverOrganizationCheckout(trialSession()), signup.deliverOrganizationCheckout(trialSession())])
+        expect(world.rows('organizations').filter(row => row.stripe_subscription_id === 'sub_new')).toHaveLength(1)
+        expect(mocks.stripe.subscriptions.cancel).not.toHaveBeenCalled()
+    })
+
+    it('refuses a second trial on the same card, cancels it without charging, and says so on the way back', async () => {
+        Object.assign(world.rows('organizations')[0]!, { trial_card_fingerprint: 'fp_new', stripe_subscription_id: 'sub_old' })
+        mocks.stripe.checkout.sessions.retrieve.mockResolvedValue(trialSession())
+        mocks.stripe.subscriptions.cancel.mockResolvedValue({ ...trialing('sub_new'), status: 'canceled', cancellation_details: { comment: 'organization_trial_card_reused' } })
+
+        expect(await signup.readOrganizationCheckout('cs_new')).toEqual({ state: 'trialUsed', workspaces: 12 })
+        expect(opened()).toBeUndefined()
+        expect(mocks.stripe.subscriptions.cancel).toHaveBeenCalledExactlyOnceWith('sub_new', { cancellation_details: { comment: 'organization_trial_card_reused' } }, { idempotencyKey: 'org-trial-card-block:sub_new' })
+        expect(mocks.announce).not.toHaveBeenCalled()
+    })
+
+    it('knows a refused trial again when the webhook delivers it after the browser', async () => {
+        mocks.stripe.subscriptions.retrieve.mockResolvedValue({ ...trialing('sub_new'), status: 'canceled', cancellation_details: { comment: 'organization_trial_card_reused' } })
+        expect(await signup.deliverOrganizationCheckout(trialSession())).toBe('trialUsed')
+        expect(mocks.stripe.subscriptions.cancel).not.toHaveBeenCalled()
+        expect(opened()).toBeUndefined()
+    })
+
+    it('lets the trial through when Stripe does not describe the card', async () => {
+        mocks.stripe.paymentMethods.retrieve.mockRejectedValue(new Error('stripe down'))
+        await signup.deliverOrganizationCheckout(trialSession())
+        expect(opened()).toMatchObject({ subscription_status: 'trialing', trial_card_fingerprint: null })
+    })
+
+    it('opens nothing on a session that owes nothing without a trial', async () => {
+        mocks.stripe.subscriptions.retrieve.mockImplementation(async (id: string) => subscription(id))
+        expect(await signup.deliverOrganizationCheckout(trialSession())).toBeNull()
+        expect(opened()).toBeUndefined()
+    })
+})
+
 describe('the checkout', () => {
     beforeEach(() => mocks.stripe.checkout.sessions.create.mockResolvedValue({ url: 'https://checkout.test/cs' }))
 
     it('sells the workspaces asked at the white label price, with the terms and the account in it', async () => {
-        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', slug: 'studio-nova', workspaces: 12 })).toEqual({ url: 'https://checkout.test/cs' })
+        expect(await signup.createOrganizationCheckout({ name: ' Studio Nova ', slug: 'studio-nova', workspaces: 12, trial: true })).toEqual({ url: 'https://checkout.test/cs' })
         const params = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
         expect(params).toMatchObject({
             mode: 'subscription',
@@ -165,17 +225,27 @@ describe('the checkout', () => {
             success_url: 'https://app.test/organization/start/done?session_id={CHECKOUT_SESSION_ID}',
         })
         expect(params.custom_text.terms_of_service_acceptance.message).toContain('White Label Partner Terms')
-        expect(params.subscription_data.metadata.kind).toBe('organization_subscription')
+        expect(params.custom_text.terms_of_service_acceptance.message).toContain('Nothing is charged today')
+        expect(params.subscription_data).toMatchObject({ metadata: { kind: 'organization_subscription' }, trial_period_days: 5 })
+        expect(params.payment_method_collection).toBe('always')
+    })
+
+    it('bills the first month today for an account whose card already had its trial', async () => {
+        await signup.createOrganizationCheckout({ name: 'Studio Nova', slug: 'studio-nova', workspaces: 12, trial: false })
+        const params = mocks.stripe.checkout.sessions.create.mock.calls[0]![0]
+        expect(params.subscription_data.trial_period_days).toBeUndefined()
+        expect(params.custom_text.terms_of_service_acceptance.message).toContain('The subscription starts now')
+        expect(params.cancel_url).toContain('trial=0')
     })
 
     it.each([
-        [{ name: 'Studio', slug: 'studio', workspaces: 4 }, 'organizationWorkspaceCount'],
-        [{ name: 'Studio', slug: 'studio', workspaces: 61 }, 'organizationWorkspaceCount'],
-        [{ name: '', slug: 'studio', workspaces: 5 }, 'organizationNameInvalid'],
-        [{ name: 'A <b>', slug: 'studio', workspaces: 5 }, 'organizationNameInvalid'],
-        [{ name: 'Studio', slug: 'Studio!', workspaces: 5 }, 'organizationSlugInvalid'],
-        [{ name: 'Studio', slug: 'paypal-login', workspaces: 5 }, 'organizationSlugReserved'],
-        [{ name: 'Studio', slug: 'nordlys', workspaces: 5 }, 'organizationSlugTaken'],
+        [{ name: 'Studio', slug: 'studio', workspaces: 4, trial: true }, 'organizationWorkspaceCount'],
+        [{ name: 'Studio', slug: 'studio', workspaces: 61, trial: true }, 'organizationWorkspaceCount'],
+        [{ name: '', slug: 'studio', workspaces: 5, trial: true }, 'organizationNameInvalid'],
+        [{ name: 'A <b>', slug: 'studio', workspaces: 5, trial: true }, 'organizationNameInvalid'],
+        [{ name: 'Studio', slug: 'Studio!', workspaces: 5, trial: true }, 'organizationSlugInvalid'],
+        [{ name: 'Studio', slug: 'paypal-login', workspaces: 5, trial: true }, 'organizationSlugReserved'],
+        [{ name: 'Studio', slug: 'nordlys', workspaces: 5, trial: true }, 'organizationSlugTaken'],
     ])('refuses %j', async (start, code) => {
         await expect(signup.createOrganizationCheckout(start)).rejects.toMatchObject({ code })
         expect(mocks.stripe.checkout.sessions.create).not.toHaveBeenCalled()
@@ -183,12 +253,12 @@ describe('the checkout', () => {
 
     it('sends an account that already owns an organization to its console', async () => {
         mocks.identity = { id: OWNER, email: 'owner@nordlys.test', is_anonymous: false }
-        await expect(signup.createOrganizationCheckout({ name: 'Second', slug: 'second', workspaces: 5 })).rejects.toMatchObject({ code: 'organizationAlreadyOwned' })
+        await expect(signup.createOrganizationCheckout({ name: 'Second', slug: 'second', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'organizationAlreadyOwned' })
     })
 
     it('needs a real account', async () => {
         mocks.identity = { id: STRANGER, email: '', is_anonymous: true }
-        await expect(signup.createOrganizationCheckout({ name: 'Studio', slug: 'studio', workspaces: 5 })).rejects.toMatchObject({ code: 'notAuthenticated' })
+        await expect(signup.createOrganizationCheckout({ name: 'Studio', slug: 'studio', workspaces: 5, trial: true })).rejects.toMatchObject({ code: 'notAuthenticated' })
     })
 })
 

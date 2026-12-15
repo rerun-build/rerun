@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "Hãy cho phép ít nhất một model.",
     "modelNotAllowed": "Tổ chức của bạn không cung cấp model này trong workspace này.",
     "organizationModelUnknown": "OpenRouter không có model nào tên {model}. Hãy kiểm tra lại tên.",
-    "proAppsBelowAccounts": "Workspace này đang dùng nhiều chỗ hơn mức đó. Hãy ngắt kết nối một tài khoản, hoặc đưa một coworker ra khỏi Slack, trong workspace trước."
+    "proAppsBelowAccounts": "Workspace này đang dùng nhiều chỗ hơn mức đó. Hãy ngắt kết nối một tài khoản, hoặc đưa một coworker ra khỏi Slack, trong workspace trước.",
+    "organizationTrialEnds": "Việc này sẽ kết thúc bản dùng thử miễn phí của bạn: {amount} được tính hôm nay cho toàn bộ gói đăng ký."
 }

@@ -23,7 +23,12 @@ describe('resizing the machine of a client workspace', () => {
     it('is for the owners of an active organization', async () => {
         expect(await resizeOrganizationWorkspaceAction(20, 'medium', REQUEST)).toEqual({ ok: true })
         expect(m.requireActiveOrganization).toHaveBeenCalledExactlyOnceWith('owner')
-        expect(m.resize).toHaveBeenCalledExactlyOnceWith(CTX, 20, 'medium', REQUEST)
+        expect(m.resize).toHaveBeenCalledExactlyOnceWith(CTX, 20, 'medium', REQUEST, { endTrial: false })
+    })
+
+    it('ends the free trial once the agency confirmed it', async () => {
+        await resizeOrganizationWorkspaceAction(20, 'medium', REQUEST, true)
+        expect(m.resize).toHaveBeenCalledExactlyOnceWith(CTX, 20, 'medium', REQUEST, { endTrial: true })
     })
 
     it('answers the refusal of an admin', async () => {

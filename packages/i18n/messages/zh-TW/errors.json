@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "請至少允許一個模型。",
     "modelNotAllowed": "您的組織未在此工作區提供這個模型。",
     "organizationModelUnknown": "OpenRouter 沒有名為 {model} 的模型。請檢查名稱。",
-    "proAppsBelowAccounts": "此工作區已使用更多名額。請先在工作區中斷一個帳號，或將一位同事移出 Slack。"
+    "proAppsBelowAccounts": "此工作區已使用更多名額。請先在工作區中斷一個帳號，或將一位同事移出 Slack。",
+    "organizationTrialEnds": "這將結束您的免費試用：今天將為整個訂閱扣款 {amount}。"
 }

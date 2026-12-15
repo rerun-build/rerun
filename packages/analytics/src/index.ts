@@ -109,6 +109,9 @@ export type AiConnectionFailureReason = 'rejected' | 'invalid_token' | 'oauth_ex
 
 export type AiConnectionProps = { provider: string; method: AiConnectionMethod; surface: AiConnectionSurface }
 
+// `workspaces`: how many client workspaces the end of the trial bills.
+export type WhiteLabelTrialProps = { organization_id: string; subscription_id: string; workspaces: number }
+
 export interface AnalyticsEventMap {
     account_created: { method: SignupMethod } & Attribution
     // The card form opening. The lifecycle events below come from the webhook, so this is the only
@@ -129,6 +132,12 @@ export interface AnalyticsEventMap {
     // fraud verdict: one person with one card and two workspaces lands here too, and is simply
     // billed from day one. The card fingerprint stays out of it, PostHog has no business holding it.
     trial_skipped_card_reused: SubscriptionLifecycleProps
+    // The free trial of the white label (RER-1149), told apart from a workspace plan's: an organization
+    // opened on it, paid its first invoice, cancelled before its end, or had its first invoice refused.
+    white_label_trial_started: WhiteLabelTrialProps
+    white_label_trial_converted: WhiteLabelTrialProps
+    white_label_trial_canceled: WhiteLabelTrialProps
+    white_label_trial_failed: WhiteLabelTrialProps
     // A subscription that opens directly on `active`, without a trial. The trial path emits
     // `trial_started` then `trial_converted` instead.
     subscription_started: SubscriptionLifecycleProps

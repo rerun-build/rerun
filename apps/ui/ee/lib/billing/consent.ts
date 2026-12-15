@@ -68,15 +68,17 @@ export const LIFETIME_MACHINE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams,
 // happens to their workspaces when it stops paying). Stripe records the acceptance on the session; the
 // date is the version, bumped when /white-label-terms changes materially, and copied onto the
 // organization so the version each one accepted is read without Stripe.
-export const WHITE_LABEL_TERMS_VERSION = '2026-12-01'
+export const WHITE_LABEL_TERMS_VERSION = '2026-12-14'
 
-export function whiteLabelSubscriptionConsent(partnerTermsUrl: string): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
+// With a free trial, Stripe's own summary already says the amount and the date of the first charge:
+// the acknowledgement says what the trial holds and that cancelling before its end costs nothing.
+export function whiteLabelSubscriptionConsent(partnerTermsUrl: string, trial: { days: number; workspaces: number } | null = null): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
+    const terms = `I accept the Terms of Service and the [White Label Partner Terms](${partnerTermsUrl}) on behalf of my business.`
+    const billing = trial
+        ? `Nothing is charged today. The free trial lasts ${trial.days} days with ${trial.workspaces === 1 ? 'one client workspace' : `${trial.workspaces} client workspaces`}; at its end the subscription starts, renews every month until it is cancelled, and is billed for the number of client workspaces chosen. Cancel before the trial ends and nothing is charged.`
+        : 'The subscription starts now, renews every month until it is cancelled, and is billed for the number of client workspaces chosen.'
     return {
         consent_collection: { terms_of_service: 'required' },
-        custom_text: {
-            terms_of_service_acceptance: {
-                message: `I accept the Terms of Service and the [White Label Partner Terms](${partnerTermsUrl}) on behalf of my business. The subscription starts now, renews every month until it is cancelled, and is billed for the number of client workspaces chosen.`,
-            },
-        },
+        custom_text: { terms_of_service_acceptance: { message: `${terms} ${billing}` } },
     }
 }

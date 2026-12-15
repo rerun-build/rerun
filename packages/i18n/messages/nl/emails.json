@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} is opgeschort",
         "organizationBillingDeletion": "{organization} en zijn workspaces worden verwijderd op {date}",
         "machineDisk": "{level, select, nearlyFull {De schijf van {workspace} is bijna vol} other {De schijf van {workspace} is voor {percent} vol}}",
-        "runAlert": "Waarschuwing: {sentence}"
+        "runAlert": "Waarschuwing: {sentence}",
+        "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
+        "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
     "reasons": {
         "mine": "Je hebt deze run gestart.",
@@ -312,6 +314,16 @@
             "heading": "{organization} wordt verwijderd op {date}",
             "body": "Je abonnement is afgelopen en je klant-workspaces zijn gearchiveerd. Op {date} worden de organisatie, de workspaces en hun archieven definitief verwijderd. Neem vóór die datum opnieuw een abonnement om ze te houden.",
             "button": "Opnieuw abonneren"
+        },
+        "trialStarted": {
+            "heading": "Je gratis proefperiode is gestart, {organization}",
+            "body": "{organization} is {days} dagen open met één klant-workspace, gratis. Op {date} wordt {amount} per maand van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}}, excl. btw, daarna elke maand tot je opzegt. Om eerder te stoppen, zeg je op via Facturatie in je console: er wordt niets afgeschreven.",
+            "button": "Je console openen"
+        },
+        "trialEnding": {
+            "heading": "Je gratis proefperiode eindigt morgen",
+            "body": "Op {date} wordt {amount} van je kaart afgeschreven voor {count, plural, one {# klant-workspace} other {# klant-workspaces}} van {organization}, excl. btw, daarna elke maand tot je opzegt. Om te stoppen, zeg je tot dan op via Facturatie in je console.",
+            "button": "Facturatie beheren"
         }
     },
     "machineDisk": {

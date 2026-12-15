@@ -61,7 +61,9 @@
         "organizationBillingSuspended": "{organization} đã bị đình chỉ",
         "organizationBillingDeletion": "{organization} và các workspace của nó sẽ bị xóa vào {date}",
         "machineDisk": "{level, select, nearlyFull {Ổ đĩa của {workspace} sắp đầy} other {Ổ đĩa của {workspace} đã đầy {percent}}}",
-        "runAlert": "Cảnh báo: {sentence}"
+        "runAlert": "Cảnh báo: {sentence}",
+        "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
+        "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
     "reasons": {
         "mine": "Bạn đã bắt đầu lượt chạy này.",
@@ -312,6 +314,16 @@
             "heading": "{organization} sẽ bị xóa vào {date}",
             "body": "Gói đăng ký của bạn đã kết thúc và các workspace khách hàng đã được lưu trữ. Vào {date}, tổ chức, các workspace và bản lưu trữ của chúng sẽ bị xóa vĩnh viễn. Hãy đăng ký lại trước đó để giữ chúng.",
             "button": "Đăng ký lại"
+        },
+        "trialStarted": {
+            "heading": "Bản dùng thử miễn phí của bạn đã bắt đầu, {organization}",
+            "body": "{organization} mở trong {days} ngày với một workspace khách hàng, miễn phí. Vào {date}, thẻ của bạn bị tính {amount} mỗi tháng cho {count, plural, other {# workspace khách hàng}}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng trước đó, hãy hủy từ Thanh toán trong bảng điều khiển: sẽ không bị tính phí.",
+            "button": "Mở bảng điều khiển của bạn"
+        },
+        "trialEnding": {
+            "heading": "Bản dùng thử miễn phí của bạn kết thúc vào ngày mai",
+            "body": "Vào {date}, thẻ của bạn bị tính {amount} cho {count, plural, other {# workspace khách hàng}} của {organization}, chưa gồm thuế, rồi hằng tháng cho đến khi bạn hủy. Để dừng, hãy hủy từ Thanh toán trong bảng điều khiển trước thời điểm đó.",
+            "button": "Quản lý thanh toán"
         }
     },
     "machineDisk": {

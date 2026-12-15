@@ -4,7 +4,7 @@ import { applyMachineSize } from '@rerun/cloud/engines'
 import { INCLUDED_MACHINE_SIZE, PAID_MACHINE_SIZES, compareMachineSizes, machinePriceCents, parseMachineSize, type MachineSize, type PaidMachineSize } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
-import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationItems, type RunningWorkspace, type WantedItem } from '@/ee/lib/billing/organization-items'
+import { assertSubscriptionEditable, organizationSubscription, runningWorkspaces, setOrganizationAddOns, type RunningWorkspace, type WantedItem } from '@/ee/lib/billing/organization-items'
 import { machinePriceId, machineSizeForPriceId } from '@/ee/lib/billing/stripe'
 import { MACHINE_ITEM_KIND } from '@/ee/lib/billing/white-label'
 import { assertMachineHolds } from '@/ee/services/billing/plan-change'
@@ -53,7 +53,8 @@ export async function machinesMonthlyCents(supabase: Client, organizationId: str
 // smaller one moves to a fresh machine, both at once (the resize-engine task). A larger size is charged
 // now for the difference, the unused time of the smaller one paying toward it. Unlike a plan, a smaller
 // size is not held until the renewal: the organization is not credited, it pays less from its next bill.
-export async function resizeOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number, size: MachineSize, requestId: string): Promise<void> {
+// During the trial, a larger machine ends it: `endTrial` once the agency confirmed the amount.
+export async function resizeOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number, size: MachineSize, requestId: string, { endTrial = false }: { endTrial?: boolean } = {}): Promise<void> {
     if (ctx.organization.status !== 'active') throw new AppError('organizationSuspended')
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
     if (workspace.organization_archived_at) throw new AppError('workspaceArchived')
@@ -69,7 +70,7 @@ export async function resizeOrganizationWorkspace(ctx: OrganizationContext, work
         assertSubscriptionEditable(subscription)
         const workspaces = await runningWorkspaces(ctx.supabase, ctx.organization.id)
         const counts = countMachines(workspaces.map(each => (each.id === workspaceId ? { ...each, machine_size: size } : each)))
-        await setOrganizationItems(subscription, machineItemsFor(counts), { charge: grows, prorate: grows, idempotencyKey: `machine-${requestId}` })
+        await setOrganizationAddOns(subscription, machineItemsFor(counts), { charge: grows, prorate: grows, idempotencyKey: `machine-${requestId}`, endTrial })
     }
     const { error } = await ctx.supabase.from('workspaces').update<WorkspaceUpdate>({ machine_size: size }).eq('id', workspaceId).eq('organization_id', ctx.organization.id)
     if (error) throw new Error(error.message)

@@ -548,11 +548,12 @@ export async function loadWorkspaceProAppsAction(workspaceId: number): Promise<R
 }
 
 // The accounts it gives a workspace are billed to the organization: owners only. `requestId` is minted
-// once per save, so a retry of the same click charges once.
-export async function saveWorkspaceProAppsAction(workspaceId: number, slots: ProAppSlots, requestId: string): Promise<Result<{ proApps: WorkspaceProAppsView }>> {
+// once per save, so a retry of the same click charges once. `endTrial`: the agency confirmed that these
+// accounts end its free trial.
+export async function saveWorkspaceProAppsAction(workspaceId: number, slots: ProAppSlots, requestId: string, endTrial = false): Promise<Result<{ proApps: WorkspaceProAppsView }>> {
     try {
         const ctx = await requireActiveOrganization('owner')
-        return { ok: true, proApps: await saveWorkspaceProApps(ctx, workspaceIdSchema.parse(workspaceId), proAppSlotsSchema.parse(slots), uuidSchema.parse(requestId)) }
+        return { ok: true, proApps: await saveWorkspaceProApps(ctx, workspaceIdSchema.parse(workspaceId), proAppSlotsSchema.parse(slots), uuidSchema.parse(requestId), { endTrial: z.boolean().parse(endTrial) }) }
     } catch (err) {
         return refused(err)
     }

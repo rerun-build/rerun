@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "יש לאפשר לפחות מודל אחד.",
     "modelNotAllowed": "הארגון שלך לא מציע את המודל הזה בסביבת העבודה הזו.",
     "organizationModelUnknown": "ל-OpenRouter אין מודל בשם {model}. כדאי לבדוק את השם.",
-    "proAppsBelowAccounts": "ב-workspace הזה כבר נעשה שימוש ביותר משבצות. נתקו קודם חשבון, או הוציאו עמית מ-Slack, ב-workspace."
+    "proAppsBelowAccounts": "ב-workspace הזה כבר נעשה שימוש ביותר משבצות. נתקו קודם חשבון, או הוציאו עמית מ-Slack, ב-workspace.",
+    "organizationTrialEnds": "זה יסיים את תקופת הניסיון שלך: {amount} יחויבו היום עבור המנוי כולו."
 }

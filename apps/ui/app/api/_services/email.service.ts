@@ -171,6 +171,8 @@ type OrganizationBillingEmailInput = {
     organizationName: string
     workspaces?: number
     amountLabel?: string
+    trialEndLabel?: string
+    trialDays?: number
     deletionLabel?: string
     actionUrl: string
     locale?: Locale

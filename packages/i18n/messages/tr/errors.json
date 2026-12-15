@@ -701,5 +701,6 @@
     "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
     "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
     "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin.",
-    "proAppsBelowAccounts": "Bu workspace zaten daha fazla yer kullanıyor. Önce workspace içinde bir hesabı ayırın veya bir coworker'ı Slack'ten çıkarın."
+    "proAppsBelowAccounts": "Bu workspace zaten daha fazla yer kullanıyor. Önce workspace içinde bir hesabı ayırın veya bir coworker'ı Slack'ten çıkarın.",
+    "organizationTrialEnds": "Bu, ücretsiz denemenizi bitirir: tüm abonelik için bugün {amount} tahsil edilir."
 }
