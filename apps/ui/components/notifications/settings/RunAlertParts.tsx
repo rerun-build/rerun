@@ -1,12 +1,13 @@
 'use client'
 
 import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
+import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
 import { UsersIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
-import { CoworkerAvatar, type CoworkerOption } from './CoworkerRules'
+import { CoworkerAvatar } from './CoworkerRules'
 import type { RunAlert, RunAlertKind } from '@/lib/notifications/run-alerts'
 
 import { RUN_ALERT_ICONS, RUN_ALERT_TONES } from './run-alerts'

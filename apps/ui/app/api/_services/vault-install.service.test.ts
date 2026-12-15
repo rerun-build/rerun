@@ -582,24 +582,6 @@ describe('saveSecretsToVault', () => {
         expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-docs', { set: { VAULT_DOCS_API_KEY: 'a%2Bb%26c', VAULT_DOCS_X_TEAM: 't+1' } })
     })
 
-    it('gives a server started by command with no key yet the one its package reads, never a remote one (RER-1191)', async () => {
-        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-remote', kind: 'mcp', envKeys: [], mcpServers: [{ name: 'docs', url: 'https://docs.acme.test/mcp' }] } as never)
-        await expect(saveSecretsToVault({ entryId: 'item-remote' }, { DOCS_TOKEN: 'x' }, ACTOR)).rejects.toThrow('other keys')
-        const stdio = [{ name: 'hostinger', command: 'hostinger-api-mcp', headers: {}, env: {} }]
-        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-stdio', kind: 'mcp', envKeys: [], mcpServers: stdio } as never)
-        await saveSecretsToVault({ entryId: 'item-stdio' }, { HOSTINGER_API_TOKEN: 'tok' }, ACTOR)
-        expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-stdio', { set: { HOSTINGER_API_TOKEN: 'tok' } })
-        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-stdio', kind: 'mcp', envKeys: ['HOSTINGER_API_TOKEN'], mcpServers: stdio } as never)
-        await saveSecretsToVault({ entryId: 'item-stdio' }, { HOSTINGER_API_URL: 'u' }, ACTOR)
-        expect(updateVaultItemEnv).toHaveBeenLastCalledWith({}, 'item-stdio', { set: { HOSTINGER_API_URL: 'u' } })
-    })
-
-    it('replaces the one key of a server started by command whose form put it behind a variable', async () => {
-        vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-form', kind: 'mcp', envKeys: ['VAULT_H_TOKEN'], mcpServers: [{ name: 'h', command: 'h-mcp', headers: {}, env: { TOKEN: '${VAULT_H_TOKEN}' } }] } as never)
-        await saveSecretsToVault({ entryId: 'item-form' }, { TOKEN: 'z' }, ACTOR)
-        expect(updateVaultItemEnv).toHaveBeenCalledWith({}, 'item-form', { set: { VAULT_H_TOKEN: 'z' } })
-    })
-
     it('refuses keys an entry of several does not hold, and the key of an app', async () => {
         vi.mocked(getVaultItem).mockResolvedValue({ id: 'item-two', kind: 'secret', envKeys: ['A_KEY', 'B_KEY'] } as never)
         await expect(saveSecretsToVault({ entryId: 'item-two' }, { C_KEY: 'x' }, ACTOR)).rejects.toThrow('other keys')

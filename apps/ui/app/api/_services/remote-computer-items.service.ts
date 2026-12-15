@@ -17,7 +17,7 @@ export function computersOpenTo(ctx: WorkspaceContext): boolean {
 }
 
 // An admin, or the person who linked it.
-export const canManageComputer = (ctx: WorkspaceContext, computer: Pick<WorkspaceComputer, 'linked_by'>) => ctx.role === 'admin' || computer.linked_by === ctx.userId
+const canManageComputer = (ctx: WorkspaceContext, computer: Pick<WorkspaceComputer, 'linked_by'>) => ctx.role === 'admin' || computer.linked_by === ctx.userId
 
 function statusOf(computer: WorkspaceComputer): ComputerStatus {
     const view = computer.view
@@ -63,4 +63,13 @@ export async function workspaceComputerItems(ctx: WorkspaceContext): Promise<Com
 export async function mentionComputerItems(ctx: WorkspaceContext): Promise<ComputersList> {
     if (!(await hasLinkedComputers(ctx.workspace.id))) return { computers: [], engine: 'none' }
     return workspaceComputerItems(ctx)
+}
+
+// A computer of the workspace whose settings the caller may change: an admin, or the person who linked it.
+export async function managedComputer(ctx: WorkspaceContext, computerId: string): Promise<WorkspaceComputer> {
+    const { computers } = await listWorkspaceComputers(ctx.workspace.id)
+    const computer = computers.find(item => item.id === computerId)
+    if (!computer) throw new AppError('computerNotFound')
+    if (!canManageComputer(ctx, computer)) throw new AppError('computersAdminOnly')
+    return computer
 }

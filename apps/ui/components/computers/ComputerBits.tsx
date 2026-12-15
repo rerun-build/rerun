@@ -5,8 +5,10 @@ import { Badge, type BadgeTone } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import type { ReactNode } from 'react'
 
+import { Button } from '@/components/ui/button'
+import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { ComputerStatus } from '@/lib/computers/types'
-import { MonitorIcon, ServerIcon } from '@/lib/icons'
+import { MonitorIcon, ServerIcon, type TerminalIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 // The icon set has no OS logos: a monitor tile, the OS named in the subtitle.
@@ -53,4 +55,19 @@ export function ComputerNote({ tone = 'orange', children }: { tone?: 'orange' | 
 
 export function osLabel(os: RemoteOs): string {
     return os === 'mac' ? 'macOS' : os === 'win' ? 'Windows' : 'Linux'
+}
+
+export function AllowedChip({ icon: Glyph, label, reason, warn, removeLabel, onRemove }: { icon: typeof TerminalIcon; label: string; reason: string | undefined; warn?: boolean; removeLabel?: string; onRemove: () => void }) {
+    const t = useTranslations('computers.detail')
+    return (
+        <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-md border py-0.5 pe-1 ps-2 text-xs', warn ? 'border-warning/30 bg-warning/5' : 'bg-muted/30')} title={warn ? t('interpreterWarning') : undefined}>
+            <Glyph className="size-3 shrink-0 text-muted-foreground" />
+            <span className="truncate font-mono">{label}</span>
+            <TooltipDisabledReason reason={reason}>
+                <Button variant="ghost" size="icon-xs" className="size-5 text-muted-foreground" disabled={!!reason} aria-label={removeLabel ?? t('stopAllowing', { label })} onClick={onRemove}>
+                    <XIcon className="size-3" />
+                </Button>
+            </TooltipDisabledReason>
+        </span>
+    )
 }

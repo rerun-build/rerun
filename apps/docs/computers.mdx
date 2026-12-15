@@ -39,7 +39,7 @@ Always allowing a program that runs any code you give it (`python`, `node`…) a
 
 A command runs with no one at the keyboard of your computer, so a program cannot stop there to ask for its own approval. When Codex wants to call an MCP tool that needs your approval, it refuses the call, and the coworker asks you in the chat instead: the card shows the same `codex exec` command with that one tool approved (`-c mcp_servers.<server>.tools.<tool>.approval_mode=approve`). Allow it and the command runs again, with the tool call going through. A `codex` command that carries a setting (`-c`) asks every time: it cannot be always allowed.
 
-Each computer has an approval mode, set in **Computers**:
+Each computer has an approval mode, set in **Computers**, and a coworker may have its own (see [A mode for one coworker](#a-mode-for-one-coworker)):
 
 - **Ask, then remember** (the default): new programs ask, the ones you always allowed do not.
 - **Ask every time**: every command waits for your yes.
@@ -49,6 +49,19 @@ Whatever the mode, a coworker never runs a command that can wipe a disk or stop 
 
 `sudo` is refused too, unless you switch on **Admin commands** on the computer itself (see [Run commands as an administrator](#run-commands-as-an-administrator)).
 
+### A mode for one coworker
+
+Under **Per coworker**, in the same settings, a coworker can get a mode of its own on that computer, the Chief of Staff included: **Full access** for the one you trust with it, while every other coworker keeps the computer's mode. Pick how long it lasts: **No end date**, **For 1 hour**, **Until tonight** or **For 7 days**. Once it ends, the button says **Ended** and the coworker follows the computer's mode again. Remove a coworker from the list to give it back the computer's mode at once.
+
+While a coworker has a mode of its own, **Always asks** lists what still waits for your yes, whatever that mode: a program by its name (`git`), a program with some of its words (`git push`, which holds back `git push` and `git -C site push` but not `git status`), or a folder (`~/.ssh`, `/Volumes/Clients`). It applies to every coworker with a mode of its own, and the computer's own rules never let it through.
+
+- Once a program is listed, a command that hides what it runs (`bash -c "…"`, `xargs`, `env`, a substitution) asks too, since it could start that program.
+- A folder covers the files the coworker reads and writes there, and the commands it runs in that folder. A path written inside a command run elsewhere (`cat /Volumes/Clients/brief.txt`) is not checked against it.
+
+In the mobile app, the same list is in **Settings**, **Computers**.
+
+The mode of a coworker covers its commands and files in a chat, its routines and the scripts it sets up. An MCP server that runs on the computer follows the computer's mode, since every coworker shares it.
+
 ## Run commands as an administrator
 
 On a Mac or a Linux computer, a coworker can run `sudo` commands once you allow it, on that computer:
@@ -56,7 +69,7 @@ On a Mac or a Linux computer, a coworker can run `sudo` commands once you allow 
 1. In **Preferences**, **Desktop app** section, under **This computer**, switch **Admin commands** on.
 2. Type the password `sudo` asks you for, and click **Save**. The app checks it with `sudo` first, then keeps it in your system's keychain. It never leaves the computer: it is not sent to Rerun nor shown in a chat. A wrong password is not kept.
 
-A `sudo` command then follows the approval mode of the computer, like any command that hides what it runs: a card every time in **Ask, then remember** and **Ask every time**, no card in **Full access**, where a schedule can run it too. Like any card, anyone in the workspace who can see the conversation can approve it, and a workspace admin can give the computer **Full access**: with **Admin commands** on, they can all run commands as an administrator there. Switch it on only on a computer where that is fine with you.
+A `sudo` command then follows the approval mode of the coworker that runs it (its own, or the computer's), like any command that hides what it runs: a card every time in **Ask, then remember** and **Ask every time**, no card in **Full access**, where a schedule can run it too. Like any card, anyone in the workspace who can see the conversation can approve it, and a workspace admin can give the computer, or one coworker on it, **Full access**: with **Admin commands** on, they can all run commands as an administrator there. Switch it on only on a computer where that is fine with you.
 
 **Change** types a new password, **Remove** forgets it. Switching **Admin commands** off refuses `sudo` again at once and forgets the password, and so does unlinking the last workspace from the computer.
 
@@ -77,7 +90,7 @@ A render, a training or a big download runs as a job: the coworker starts it, te
 
 ### Scripts on a schedule
 
-A [scheduled task that runs a script](/agents/automations#run-a-script-without-a-model) can run on a linked computer, with no model: pick the computer in **Runs on**. It starts as a job, so it may last up to its **Stop after** limit (one hour at most), and its run keeps its exit code and the end of what it printed. It needs **Without anyone in the chat** on, and a program the approval mode lets through without a card: always allow it, or give the computer **Full access**. When the computer is offline, paused, or would ask first, nothing runs and the run fails with the reason. A computer that goes offline while the script runs fails the run a minute after its **Stop after** limit, and the script is stopped when the computer comes back. A restart of the workspace machine does not stop the script: it runs on, with the same limit.
+A [scheduled task that runs a script](/agents/automations#run-a-script-without-a-model) can run on a linked computer, with no model: pick the computer in **Runs on**. It starts as a job, so it may last up to its **Stop after** limit (one hour at most), and its run keeps its exit code and the end of what it printed. It needs **Without anyone in the chat** on, and a program the approval mode of the routine's coworker lets through without a card: always allow it, or give the computer or that coworker **Full access**. When the computer is offline, paused, or would ask first, nothing runs and the run fails with the reason. A computer that goes offline while the script runs fails the run a minute after its **Stop after** limit, and the script is stopped when the computer comes back. A restart of the workspace machine does not stop the script: it runs on, with the same limit.
 
 ## An MCP server on the computer
 

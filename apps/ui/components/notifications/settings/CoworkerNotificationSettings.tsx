@@ -1,9 +1,10 @@
 'use client'
 
+import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
 import type { CoworkerRule, NotificationPrefs, NotificationPrefsPatch } from '@/lib/notifications/prefs'
 import type { ReactNode } from 'react'
 
-import { CoworkerRules, type CoworkerOption, type CoworkerPickerProps } from './CoworkerRules'
+import { CoworkerRules, type CoworkerPickerProps } from './CoworkerRules'
 import { NotificationChannels } from './NotificationChannels'
 import { ScopeRadioList } from './ScopeRadioList'
 
