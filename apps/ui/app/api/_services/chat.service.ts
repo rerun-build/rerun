@@ -8,7 +8,7 @@ import { decideSkillProposal, EngineRequestError, getRunSteps, listRuns, runHeld
 import { ApiError } from '@/lib/api-error'
 import { AppError, refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, EngineModelPick, EngineRun, EngineSkillProposal, SessionSource } from '@/lib/engine/types'
-import { FOREMAN_AGENT_ID, agentKindPolicy, type AgentKind, type SessionKind, type Usage, reportBestEffortFailure } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, agentKindPolicy, bestEffort, type AgentKind, type SessionKind, type Usage, reportBestEffortFailure } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectManyWithJoins, selectMaybeSingle, selectMaybeSingleWithJoins } from '@/supabase/supabase-helpers'
 import { isPlanLimited } from './capacity.service'
@@ -247,9 +247,11 @@ export async function claimWaitingSession(sessionId: string, waitingAs: SessionS
 // What a message sent to a running coworker leaves behind: the conversation working, its author a
 // participant who has read it, and, for anything but an install's guide, the line under the coworker.
 // The preview is not awaited: it would land after the reply it asked for.
+// The status is awaited: it has to land before the run can end and set it back. The participant and
+// the read are not: the reply's stream does not wait on them, and a failed one does not fail the send.
 export async function recordMessageSent(sessionId: string, sender: MessageSender, preview: string | null) {
+    bestEffort(Promise.all([recordSessionParticipant(sessionId, participantIdOf(sender)), recordSessionRead(sessionId, sender.userId)]), 'participant or read not recorded', { sessionId })
     await updateSessionStatus(sessionId, 'working')
-    await Promise.all([recordSessionParticipant(sessionId, participantIdOf(sender)), recordSessionRead(sessionId, sender.userId)])
     if (preview !== null) void recordSentMessage(sessionId, preview, sender.userId)
 }
 

@@ -20,6 +20,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { bestEffort, FOREMAN_AGENT_ID, MESSAGE_EDIT_ENGINE_OUTDATED, MESSAGE_NOT_FOUND, SESSION_ARCHIVED, SESSION_NOT_FOUND, engineMessageIdOf, parseQuote, reasoningEffortSchema, type MessageAuthor, type SessionKind, type SessionSource, CALL_SESSION_TITLE, isCallPickUp, voiceCallSchema } from '@rerun/contracts'
 import { turnRulesFor } from '@/lib/workspace/features.server'
 import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
+import { withRequestMemo } from '@/lib/server/request-memo'
 
 type ChatRequestBody = {
     agentId?: unknown
@@ -43,7 +44,12 @@ type ChatRequestBody = {
 // conversation, instead of a red box quoting the engine.
 const sessionNotFound = () => Response.json({ error: SESSION_NOT_FOUND }, { status: 404 })
 
+// Every guard below reads the caller's session: inside one request, they share that read.
 export async function POST(request: Request) {
+    return withRequestMemo(() => send(request))
+}
+
+async function send(request: Request) {
     // Reject unauthenticated callers up front. resolveAgentTarget below also
     // enforces that the agent belongs to this workspace (defense in depth).
     let author: MessageAuthor
@@ -53,18 +59,24 @@ export async function POST(request: Request) {
     let callablePromise: Promise<string[] | undefined>
     let workspaceId: number
     let callerEmail: string | null
+    let rulesRead: Promise<{ rules: Awaited<ReturnType<typeof turnRulesFor>> } | { error: unknown }>
     const timing = serverTiming()
     try {
         const ctx = await timing.measure('auth', requireWorkspaceContext())
         callerEmail = ctx.userEmail
-        // The zone only helps the Chief of Staff: a request it cannot be read from still sends.
-        author = await timing.measure('author', async () => messageAuthorOf(ctx, await requestTimeZone().catch(() => undefined)))
         actor = actorFromContext(ctx)
         workspaceId = ctx.workspace.id
         // Read alongside the body and awaited inside the engine call's try: a failure fails the send
         // rather than letting it through with every coworker callable.
         callablePromise = callableEngineAgentIds(actor)
         callablePromise.catch(() => {})
+        // What the workspace's organization lets a turn choose, read while the coworker is.
+        rulesRead = turnRulesFor(actor, ctx.workspace).then(
+            rules => ({ rules }),
+            error => ({ error }),
+        )
+        // The zone only helps the Chief of Staff: a request it cannot be read from still sends.
+        author = await timing.measure('author', async () => messageAuthorOf(ctx, await requestTimeZone().catch(() => undefined)))
     } catch {
         return Response.json({ error: 'Unauthorized' }, { status: 401 })
     }
@@ -90,6 +102,9 @@ export async function POST(request: Request) {
     if (typeof agentId !== 'string') {
         return Response.json({ error: 'Missing coworker id' }, { status: 400 })
     }
+    // The Chief of Staff is talked to on its own route, which writes its brief and keeps each member's
+    // conversations apart: refused before anything is read, written or paid for.
+    if (agentId === FOREMAN_AGENT_ID) return Response.json({ error: COWORKER_UNAVAILABLE }, { status: 400 })
 
     const text = typeof body.text === 'string' ? body.text : ''
 
@@ -119,8 +134,7 @@ export async function POST(request: Request) {
     const namedSession = sessionId ? getExistingSession(sessionId, actor) : null
     namedSession?.catch(() => {})
 
-    // The Chief of Staff is talked to on its own route, which writes its brief and keeps each
-    // member's conversations apart.
+    // Its row named by its uuid comes this far.
     let target: Awaited<ReturnType<typeof resolveAgentTarget>>
     try {
         target = await timing.measure('target', resolveAgentTarget(agentId, 'use', actor))
@@ -182,7 +196,9 @@ export async function POST(request: Request) {
     }
 
     const isNew = !sessionId
-    const rules = await timing.measure('rules', turnRulesFor(actor))
+    const ruled = await timing.measure('rules', rulesRead)
+    if ('error' in ruled) throw ruled.error
+    const { rules } = ruled
     const choice = rules.modelChoice ? { connectionId, model, effort } : {}
     const privateSetup = rules.privateSetup ? { privateSetup: true } : {}
     const turn = await timing.measure('turn', sendTurn({

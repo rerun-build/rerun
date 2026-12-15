@@ -722,10 +722,10 @@ Every route under `/agents/:id` answers `404 { "error": "agent not found" }` for
 
 ### `GET /agents`
 
-List the agent index (the Chief of Staff is not in it).
+List the agent index (the Chief of Staff is not in it). A busy agent also carries `calledBy`: the id of the agent whose `call_agent` its live run answers, or `null` when a person, a schedule or a trigger started it.
 
 ```json
-{ "agents": [ { "id": "abc...", "name": "Scout", "status": "idle", "createdAt": "2026-06-02T..." } ] }
+{ "agents": [ { "id": "abc...", "name": "Scout", "status": "busy", "createdAt": "2026-06-02T...", "calledBy": "def..." } ] }
 ```
 
 ### `POST /agents`

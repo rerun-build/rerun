@@ -29,7 +29,7 @@ import { stopDesktop } from '../../desktop/session.js'
 import { finishTakeover } from '../../desktop/takeover.js'
 import { agentDir, agentMcpCredentialsDir, configPath, installPath, soulPath } from '../../config/paths.js'
 import { agentToolCatalog } from '../../tools/catalog.js'
-import { abortAgentRuns } from '../../runtime/run-control.js'
+import { abortAgentRuns, liveCallerOf } from '../../runtime/run-control.js'
 import { refreshBrand } from '../../brand/brand.js'
 import type { RunModel } from '../../agents/availability.js'
 import { copyVaultAttachments, forgetVaultAgent } from '../../vault/store.js'
@@ -42,9 +42,11 @@ function publicView(id: string, config: unknown, soul: string, install: string, 
     return { id, config, soul, install, resolvedConnectionId: resolved.connection?.id ?? null, resolvedProvider: resolved.provider, resolvedModel: resolved.model }
 }
 
+// `calledBy`, on a busy coworker only: the engine id of the coworker whose call it is answering. A hub
+// that predates it asks for the run instead; an older engine leaves it out.
 agentRoutes.get('/', async c => {
     const index = await listAgentIndex()
-    return c.json({ agents: index })
+    return c.json({ agents: index.map(agent => (agent.status === 'busy' ? { ...agent, calledBy: liveCallerOf(agent.id) } : agent)) })
 })
 
 agentRoutes.post('/', async c => {

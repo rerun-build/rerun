@@ -44,8 +44,9 @@ export async function featuresForActor(actor: Actor): Promise<WorkspaceFeatures>
 
 // What a turn takes of its sender's workspace: a closed model choice runs each coworker on its own
 // model, and a hidden make-up has the coworker keep it to itself.
-export async function turnRulesFor(actor: Actor): Promise<{ modelChoice: boolean; privateSetup: boolean }> {
-    const features = await featuresForActor(actor)
+// A caller that already holds the workspace row skips the read when no organization runs it.
+export async function turnRulesFor(actor: Actor, workspace?: { organization_id: string | null }): Promise<{ modelChoice: boolean; privateSetup: boolean }> {
+    const features = workspace && !workspace.organization_id ? FULL_ACCESS : await featuresForActor(actor)
     return { modelChoice: features.modelPicker, privateSetup: features.coworkerConfig === 'hidden' }
 }
 
@@ -85,7 +86,8 @@ export function requireCoworkerConfigContext(level: 'view' | 'edit'): Promise<Wo
 
 export async function assertContextNeeds(ctx: Pick<WorkspaceContext, 'workspace' | 'organizationStaff'>, needs: FeatureNeed[]): Promise<void> {
     if (ctx.organizationStaff || !needs.length) return
-    const features = await workspaceFeaturesOf(ctx.workspace.id)
+    // A workspace no organization runs has everything, and the session already read that.
+    const features = ctx.workspace.organization_id ? await workspaceFeaturesOf(ctx.workspace.id) : FULL_ACCESS
     if (!needs.every(need => meetsNeed(features, need))) throw new FeatureUnavailableError()
 }
 

@@ -50,26 +50,77 @@ export async function verifyEngine(conn: EngineConnection): Promise<EngineCheck>
     return { ok: true, activeAgents }
 }
 
+// `calledBy` is the coworker whose call a busy one answers; `undefined` from an engine that predates it.
+type EngineAgent = { status: string; calledBy?: string | null }
+
+const ENGINE_STATUS_TIMEOUT_MS = 3000
+
 // Fetches the engine's agent index, which carries the live run status
 // (busy/idle) for every agent on that Space regardless of what triggered the
-// run (user chat, schedule, call from another agent). null = engine unreachable.
-async function fetchEngineStatuses(conn: EngineConnection): Promise<Map<string, string> | null> {
+// run (user chat, schedule, call from another agent). `slow`: it did not answer in time; `down`:
+// it refused or is unreachable.
+async function fetchEngineStatuses(conn: EngineConnection): Promise<Map<string, EngineAgent> | 'slow' | 'down'> {
     try {
         const res = await fetch(`${conn.baseUrl}/agents`, {
-            signal: AbortSignal.timeout(8000),
+            signal: AbortSignal.timeout(ENGINE_STATUS_TIMEOUT_MS),
             headers: conn.apiKey ? { Authorization: `Bearer ${conn.apiKey}` } : {},
         })
-        if (!res.ok) return null
-        const body = (await res.json()) as { agents?: { id: string; status?: string }[] }
-        return new Map((body.agents ?? []).map(a => [a.id, a.status ?? 'idle']))
-    } catch {
-        return null
+        if (!res.ok) return 'down'
+        const body = (await res.json()) as { agents?: { id: string; status?: string; calledBy?: string | null }[] }
+        return new Map((body.agents ?? []).map(a => [a.id, { status: a.status ?? 'idle', calledBy: a.calledBy }]))
+    } catch (err) {
+        return err instanceof Error && err.name === 'TimeoutError' ? 'slow' : 'down'
     }
 }
 
-function statusFromEngine(statuses: Map<string, string> | null, engineAgentId: string): AgentStatus {
+function statusFromEngine(statuses: Map<string, EngineAgent> | null, engineAgentId: string): AgentStatus {
     if (!statuses) return 'offline'
-    return statuses.get(engineAgentId) === 'busy' ? 'working' : 'idle'
+    return statuses.get(engineAgentId)?.status === 'busy' ? 'working' : 'idle'
+}
+
+// What the workspace's machine says, the same for every member who asks: read once every few
+// seconds however many tabs poll, and filtered for each of them afterwards. An engine slow to answer
+// is shown as it last answered, for a short while, rather than as off.
+type EngineReading = { statuses: Map<string, EngineAgent> | null; sample: MachineResources | null; callers: Map<string, string | null> }
+
+const READING_TTL_MS = 5000
+const LAST_KNOWN_MS = 60_000
+const MAX_READINGS = 5000
+const readings = new Map<string, { at: number; reading: Promise<EngineReading> }>()
+const lastKnown = new Map<string, { at: number; statuses: Map<string, EngineAgent> }>()
+
+async function readEngine(key: string, conn: EngineConnection): Promise<EngineReading> {
+    const [answer, sample] = await Promise.all([fetchEngineStatuses(conn), getMachineResources(conn).catch(() => null)])
+    let statuses: Map<string, EngineAgent> | null = null
+    if (answer instanceof Map) {
+        statuses = answer
+        lastKnown.set(key, { at: Date.now(), statuses })
+    } else if (answer === 'slow') {
+        const known = lastKnown.get(key)
+        statuses = known && Date.now() - known.at < LAST_KNOWN_MS ? known.statuses : null
+    }
+    // An engine that names the caller of each busy coworker spares a round of calls per busy one.
+    const callers = new Map<string, string | null>()
+    if (answer instanceof Map) {
+        await Promise.all(
+            [...answer].filter(([, agent]) => agent.status === 'busy').map(async ([engineAgentId, agent]) => {
+                callers.set(engineAgentId, agent.calledBy !== undefined ? agent.calledBy : await resolveCaller(conn, engineAgentId))
+            })
+        )
+    }
+    return { statuses, sample, callers }
+}
+
+function engineReading(workspaceId: number, conn: EngineConnection): Promise<EngineReading> {
+    const key = `${workspaceId} ${conn.baseUrl}`
+    const held = readings.get(key)
+    if (held && Date.now() - held.at < READING_TTL_MS) return held.reading
+    if (readings.size >= MAX_READINGS) readings.clear()
+    if (lastKnown.size >= MAX_READINGS) lastKnown.clear()
+    const reading = readEngine(key, conn)
+    readings.set(key, { at: Date.now(), reading })
+    reading.catch(() => readings.delete(key))
+    return reading
 }
 
 export type AgentHealthResult = {
@@ -130,7 +181,9 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     // One machine per workspace, so one /agents call answers for the whole board however many
     // Boxes it is drawn in.
     const engine = await findWorkspaceEngine(workspaceId)
-    const [engineStatuses, sample] = engine ? await Promise.all([fetchEngineStatuses(engine.conn), getMachineResources(engine.conn).catch(() => null)]) : [null, null]
+    const reading = engine ? await engineReading(workspaceId, engine.conn) : null
+    const engineStatuses = reading?.statuses ?? null
+    const sample = reading?.sample ?? null
     // An engine that answers nothing may be alive under a load it cannot get out of: its host knows.
     const saturated = engine !== null && engineStatuses === null && isMachineSaturated(await readMachinePressure(workspaceId).catch(() => null))
     // The board knows its coworkers by their hub id: the heaviest are named in its terms, and one in a
@@ -138,8 +191,8 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     const resources = sample ? { ...sample, top: (sample.top ?? []).flatMap(consumer => (engineToSupabase.has(consumer.agentId) ? [{ ...consumer, agentId: engineToSupabase.get(consumer.agentId)! }] : [])) } : null
     // A saturated machine has its own banner; a silent one that is not says what it is going through.
     const silent = engine !== null && engineStatuses === null && !saturated
-    const reading = silent ? await readMachineTransition(workspaceId).catch(() => null) : null
-    const machine = { resources, saturated, transition: reading ? transitionView(reading) : null }
+    const transition = silent ? await readMachineTransition(workspaceId).catch(() => null) : null
+    const machine = { resources, saturated, transition: transition ? transitionView(transition) : null }
     const statuses: Record<string, AgentStatus | 'unconfigured'> = {}
 
     for (const agent of agents) {
@@ -147,18 +200,12 @@ export async function checkAllAgentsHealth(actor: Actor): Promise<AgentHealthRes
     }
 
     // For each busy agent, find the caller: a source-to-target edge.
-    const busy = agents.filter(a => a.engine_agent_id && statuses[a.id] === 'working')
-    const edges = await Promise.all(
-        busy.map(async agent => {
-            const conn = engine?.conn
-            if (!conn) return null
-            const originEngineId = await resolveCaller(conn, agent.engine_agent_id as string)
-            if (!originEngineId) return null
-            const source = engineToSupabase.get(originEngineId)
-            if (!source || source === agent.id) return null
-            return { source, target: agent.id } satisfies AgentLink
-        })
-    )
+    const links = agents.flatMap(agent => {
+        if (!agent.engine_agent_id || statuses[agent.id] !== 'working') return []
+        const originEngineId = reading?.callers.get(agent.engine_agent_id)
+        const source = originEngineId ? engineToSupabase.get(originEngineId) : undefined
+        return source && source !== agent.id ? [{ source, target: agent.id } satisfies AgentLink] : []
+    })
 
-    return { statuses, links: edges.filter((e): e is AgentLink => e !== null), spaceIds, machine }
+    return { statuses, links, spaceIds, machine }
 }

@@ -11,6 +11,7 @@ import { ApiError } from '@/lib/api-error'
 import { AppError, refusal, type ErrorCode, type ErrorParams } from '@/lib/i18n/action-error'
 import { assertContextNeeds } from '@/lib/workspace/features.server'
 import { serverTiming, withServerTiming } from '@/lib/perf/server-timing'
+import { withRequestMemo } from '@/lib/server/request-memo'
 import { featureNeedsOf } from './feature-needs'
 
 // `public` is for what an app needs before anyone signs in (sign-in itself, the version gate). `user` only
@@ -161,7 +162,7 @@ async function readValidBody(req: Request, options: Route): Promise<unknown> {
 
 function route(options: Route, handler: (args: HandlerArgs<AuthLevel, z.ZodType | undefined, z.ZodType | undefined>) => Promise<unknown>): ContractRoute {
     const { endpoint } = options
-    const answer: ContractRoute = async (req, segment) => {
+    const respond = async (req: Request, segment: RouteSegment): Promise<Response> => {
         const client = req.headers.get(CLIENT_HEADER)
         const path = `${new URL(req.url).pathname}${client ? ` [${client}]` : ''}`
         const timing = serverTiming()
@@ -201,6 +202,8 @@ function route(options: Route, handler: (args: HandlerArgs<AuthLevel, z.ZodType 
         const checked = endpoint && CHECK_CONTRACT ? await checkedResponse(endpoint, path, res) : res
         return withServerTiming(checked, timing, callerEmail(ctx))
     }
+    // Every guard of a call reads the caller's session: inside one call, they share that read.
+    const answer: ContractRoute = (req, segment) => withRequestMemo(() => respond(req, segment))
     answer.endpoint = endpoint
     return answer
 }

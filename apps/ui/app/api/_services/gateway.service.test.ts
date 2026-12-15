@@ -39,7 +39,7 @@ describe('checkAllAgentsHealth', () => {
     })
 
     it('hands on what the machine has left, its heaviest coworkers named by their hub id, without those of a Box the caller does not reach', async () => {
-        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine.test', apiKey: 'k' } })
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-1.test', apiKey: 'k' } })
         vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'idle' }] }))))
         const resources = { sampledAt: '2026-11-30T12:00:00Z', isolated: true, memory: { state: 'full', usedMb: 6700, limitMb: 6912, availableMb: 300, pressure: 40, oomKills: 1 }, cpu: { state: 'ok', pressure: 5 }, disk: { state: 'ok', freeMb: 9000, totalMb: 19000 }, top: [{ agentId: 'e2', memoryMb: 4100, processes: 12, browserProcesses: 9 }, { agentId: 'e1', memoryMb: 3200, processes: 9, browserProcesses: 7 }] }
         mocks.getMachineResources.mockResolvedValue(resources)
@@ -51,7 +51,7 @@ describe('checkAllAgentsHealth', () => {
     })
 
     it('reads the host of a machine whose engine does not answer, and says it is saturated when the VM is loaded', async () => {
-        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine.test', apiKey: 'k' } })
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-2.test', apiKey: 'k' } })
         vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('timeout') }))
         mocks.getMachineResources.mockRejectedValue(new Error('timeout'))
         mocks.readMachinePressure.mockResolvedValue({ sampledAt: new Date().toISOString(), memAvailableMb: 1800, memoryPressure: 5, cpuPressure: 97, load1: 28 })
@@ -63,7 +63,7 @@ describe('checkAllAgentsHealth', () => {
     })
 
     it('says what stopped a silent machine that is not saturated, and when it comes back', async () => {
-        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine.test', apiKey: 'k' } })
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-3.test', apiKey: 'k' } })
         vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('timeout') }))
         mocks.getMachineResources.mockRejectedValue(new Error('timeout'))
         mocks.readMachinePressure.mockResolvedValue(null)
@@ -73,6 +73,53 @@ describe('checkAllAgentsHealth', () => {
         expect(result.machine?.transition?.minutesLeft).toBeCloseTo(6, 1)
         mocks.readMachineTransition.mockResolvedValue(null)
         await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ machine: { saturated: false, transition: null } })
+        vi.unstubAllGlobals()
+    })
+
+    it('reads the machine once for every member who polls within a few seconds, and filters it for each', async () => {
+        const conn = { baseUrl: 'http://engine-shared.test', apiKey: 'k' }
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn })
+        mocks.getMachineResources.mockResolvedValue(null)
+        const fetch = vi.fn(async () => new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'busy', calledBy: 'e2' }, { id: 'e2', status: 'busy', calledBy: null }] })))
+        vi.stubGlobal('fetch', fetch)
+        const admin = { ...member, userId: 'u1', role: 'admin' as const }
+        mocks.spaceAccessMap.mockResolvedValueOnce(new Map([['open', 'use'], ['closed', 'manage']]))
+        const seenByAdmin = await checkAllAgentsHealth(admin)
+        const seenByMember = await checkAllAgentsHealth(member)
+        expect(fetch).toHaveBeenCalledTimes(1)
+        expect(seenByAdmin).toMatchObject({ statuses: { seen: 'working', hidden: 'working' }, links: [{ source: 'hidden', target: 'seen' }] })
+        // The member does not reach the Box of the caller: neither it nor the link shows.
+        expect(seenByMember).toMatchObject({ statuses: { seen: 'working' }, links: [] })
+        expect(seenByMember.statuses).not.toHaveProperty('hidden')
+        vi.unstubAllGlobals()
+    })
+
+    it('asks an engine that does not name the caller for the run, as before', async () => {
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-older.test', apiKey: 'k' } })
+        mocks.getMachineResources.mockResolvedValue(null)
+        const fetch = vi.fn(async (url: string) => {
+            if (url.endsWith('/agents')) return new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'busy' }] }))
+            if (url.includes('/runs')) return new Response(JSON.stringify({ runs: [] }))
+            return new Response('{}')
+        })
+        vi.stubGlobal('fetch', fetch)
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ statuses: { seen: 'working' }, links: [] })
+        expect(fetch.mock.calls.some(([url]) => String(url).includes('/runs'))).toBe(true)
+        vi.unstubAllGlobals()
+    })
+
+    it('shows a machine slow to answer as it last answered, for a while, rather than off', async () => {
+        vi.useFakeTimers({ toFake: ['Date'] })
+        mocks.findWorkspaceEngine.mockResolvedValue({ conn: { baseUrl: 'http://engine-slow.test', apiKey: 'k' } })
+        mocks.getMachineResources.mockResolvedValue(null)
+        vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ agents: [{ id: 'e1', status: 'busy', calledBy: null }] }))))
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ statuses: { seen: 'working' } })
+        vi.setSystemTime(Date.now() + 10_000)
+        vi.stubGlobal('fetch', vi.fn(async () => { throw Object.assign(new Error('timed out'), { name: 'TimeoutError' }) }))
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ statuses: { seen: 'working' } })
+        vi.setSystemTime(Date.now() + 120_000)
+        await expect(checkAllAgentsHealth(member)).resolves.toMatchObject({ statuses: { seen: 'offline' } })
+        vi.useRealTimers()
         vi.unstubAllGlobals()
     })
 })

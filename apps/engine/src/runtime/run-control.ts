@@ -90,6 +90,13 @@ export function agentHasLiveRun(agentId: string): boolean {
     return false
 }
 
+// The coworker whose call started the live run of this one, null when a person, a schedule or a
+// trigger did. The hub draws the link between the two on the board without asking for the run.
+export function liveCallerOf(agentId: string): string | null {
+    for (const handle of controllers.values()) if (handle.agentId === agentId && !handle.script) return handle.chain.at(-1) ?? null
+    return null
+}
+
 export function activeRunCount(): number {
     return controllers.size
 }

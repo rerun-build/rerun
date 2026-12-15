@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { abortAgentRuns, abortRun, activeRunCount, agentHasLiveRun, claimSession, markAgentLeaving, registerRunAbort, releaseSession, sessionClaim, sessionClaimCount, setRunCancel, unregisterRunAbort } from './run-control.js'
+import { abortAgentRuns, abortRun, activeRunCount, agentHasLiveRun, claimSession, liveCallerOf, markAgentLeaving, registerRunAbort, releaseSession, sessionClaim, sessionClaimCount, setRunCancel, unregisterRunAbort } from './run-control.js'
 
 describe('abortRun', () => {
     it('returns null for a run it never registered', () => {
@@ -224,5 +224,23 @@ describe('abortAgentRuns', () => {
         expect(late.controller?.signal.aborted).toBe(true)
         expect(lateClosed).toBe(true)
         expect(agentHasLiveRun('agent-v')).toBe(false)
+    })
+})
+
+describe('liveCallerOf', () => {
+    it('names the coworker whose call the live run answers', () => {
+        registerRunAbort('run-called', 'agent-called', { chain: ['agent-first', 'agent-caller'] })
+        expect(liveCallerOf('agent-called')).toBe('agent-caller')
+        unregisterRunAbort('run-called')
+        expect(liveCallerOf('agent-called')).toBeNull()
+    })
+
+    it('says nobody for a run a person started, or a script routine', () => {
+        registerRunAbort('run-person', 'agent-alone')
+        registerRunAbort('run-script', 'agent-script', { script: true, chain: ['agent-caller'] })
+        expect(liveCallerOf('agent-alone')).toBeNull()
+        expect(liveCallerOf('agent-script')).toBeNull()
+        unregisterRunAbort('run-person')
+        unregisterRunAbort('run-script')
     })
 })
