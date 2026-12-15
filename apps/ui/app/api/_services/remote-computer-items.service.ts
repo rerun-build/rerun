@@ -1,5 +1,5 @@
 import 'server-only'
-import { remoteOsSchema } from '@rerun/contracts'
+import { remoteOsSchema, type ComputerApprovals } from '@rerun/contracts'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
@@ -72,4 +72,15 @@ export async function managedComputer(ctx: WorkspaceContext, computerId: string)
     if (!computer) throw new AppError('computerNotFound')
     if (!canManageComputer(ctx, computer)) throw new AppError('computersAdminOnly')
     return computer
+}
+
+export function computerApprovalsOf(ctx: WorkspaceContext, computer: WorkspaceComputer): ComputerApprovals {
+    const settings = computer.view?.settings
+    return {
+        id: computer.id,
+        name: computer.name,
+        handle: computer.handle,
+        canManage: canManageComputer(ctx, computer),
+        settings: settings ? { mode: settings.mode, coworkers: settings.coworkers, askAlways: settings.askAlways } : null,
+    }
 }

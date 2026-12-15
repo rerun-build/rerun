@@ -20,6 +20,7 @@
         "notifications": "Meldingen",
         "pushOff": "Push uit",
         "storage": "Opslag",
+        "computers": "Computers",
         "support": "Support",
         "contactSupport": "Contact met support",
         "privacy": "Privacybeleid",
@@ -211,5 +212,44 @@
                 "description": "De machine van de workspace draait een oudere versie. Opslag verschijnt zodra hij is bijgewerkt."
             }
         }
+    },
+    "computers": {
+        "title": "Computers",
+        "loadFailed": "Computers laden mislukt",
+        "empty": "Geen computer gekoppeld",
+        "perCoworker": "Per coworker",
+        "everyoneElse": "Elke andere coworker volgt {mode}",
+        "add": "Coworker toevoegen",
+        "modeOf": "Goedkeuringsmodus van {name}",
+        "durationOf": "Hoe lang {name} de modus houdt",
+        "remove": "Terug naar de modus van de computer",
+        "modes": {
+            "ask": {
+                "label": "Elke keer vragen",
+                "description": "Elk commando wacht op een ja"
+            },
+            "remember": {
+                "label": "Vragen, dan onthouden",
+                "description": "Sta een programma altijd toe zodra je het vertrouwt"
+            },
+            "full": {
+                "label": "Volledige toegang",
+                "description": "Draait zonder te vragen, behalve gevoelige mappen"
+            }
+        },
+        "durations": {
+            "none": "Geen einddatum",
+            "hour": "1 uur lang",
+            "tonight": "Tot vanavond",
+            "week": "7 dagen lang"
+        },
+        "noEnd": "Geen einddatum",
+        "endsIn": "{unit, select, minute {Eindigt over {count} min} hour {Eindigt over {count} u} other {Eindigt over {count} d}}",
+        "ended": "Afgelopen",
+        "exclusions": "Vraagt altijd",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Niet meer vragen voor {label}",
+        "managersOnly": "Alleen een admin of degene die hem koppelde kan dit wijzigen",
+        "needsEngine": "Beschikbaar zodra de machine van de workspace reageert"
     }
 }

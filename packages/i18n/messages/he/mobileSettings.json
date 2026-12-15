@@ -20,6 +20,7 @@
         "notifications": "התראות",
         "pushOff": "התראות כבויות",
         "storage": "אחסון",
+        "computers": "מחשבים",
         "support": "תמיכה",
         "contactSupport": "לפנות לתמיכה",
         "privacy": "מדיניות פרטיות",
@@ -211,5 +212,44 @@
                 "description": "המכונה של סביבת העבודה מריצה גרסה ישנה יותר. האחסון יופיע אחרי שהיא תעודכן."
             }
         }
+    },
+    "computers": {
+        "title": "מחשבים",
+        "loadFailed": "לא ניתן לטעון את המחשבים",
+        "empty": "אין מחשב מקושר",
+        "perCoworker": "לכל עמית",
+        "everyoneElse": "כל שאר העמיתים לפי {mode}",
+        "add": "להוסיף עמית",
+        "modeOf": "מצב האישור של {name}",
+        "durationOf": "עד מתי {name} שומר על המצב שלו",
+        "remove": "חזרה למצב המחשב",
+        "modes": {
+            "ask": {
+                "label": "לשאול בכל פעם",
+                "description": "כל פקודה ממתינה לאישור"
+            },
+            "remember": {
+                "label": "לשאול ואז לזכור",
+                "description": "לאפשר תמיד תוכנה ברגע שאתה סומך עליה"
+            },
+            "full": {
+                "label": "גישה מלאה",
+                "description": "רץ בלי לשאול, חוץ מתיקיות רגישות"
+            }
+        },
+        "durations": {
+            "none": "בלי תאריך סיום",
+            "hour": "לשעה",
+            "tonight": "עד הערב",
+            "week": "ל-7 ימים"
+        },
+        "noEnd": "בלי תאריך סיום",
+        "endsIn": "{unit, select, minute {מסתיים בעוד {count} דק׳} hour {מסתיים בעוד {count} ש׳} other {מסתיים בעוד {count} י׳}}",
+        "ended": "הסתיים",
+        "exclusions": "תמיד שואל",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "להפסיק לשאול על {label}",
+        "managersOnly": "רק מנהל או מי שקישר אותו יכולים לשנות את זה",
+        "needsEngine": "יהיה זמין כשהמכונה של סביבת העבודה תענה"
     }
 }

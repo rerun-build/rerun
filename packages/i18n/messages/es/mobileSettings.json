@@ -20,6 +20,7 @@
         "notifications": "Notificaciones",
         "pushOff": "Push desactivado",
         "storage": "Almacenamiento",
+        "computers": "Computadoras",
         "support": "Soporte",
         "contactSupport": "Contactar con soporte",
         "privacy": "Política de privacidad",
@@ -211,5 +212,44 @@
                 "description": "La máquina del workspace usa una versión antigua. El almacenamiento aparece cuando se actualice."
             }
         }
+    },
+    "computers": {
+        "title": "Computadoras",
+        "loadFailed": "No se pudieron cargar las computadoras",
+        "empty": "Ninguna computadora vinculada",
+        "perCoworker": "Por coworker",
+        "everyoneElse": "Los demás coworkers siguen {mode}",
+        "add": "Agregar un coworker",
+        "modeOf": "Modo de aprobación de {name}",
+        "durationOf": "Cuánto tiempo mantiene {name} su modo",
+        "remove": "Volver al modo de la computadora",
+        "modes": {
+            "ask": {
+                "label": "Preguntar siempre",
+                "description": "Cada comando espera un sí"
+            },
+            "remember": {
+                "label": "Preguntar y recordar",
+                "description": "Permite un programa para siempre cuando confíes en él"
+            },
+            "full": {
+                "label": "Acceso completo",
+                "description": "Se ejecuta sin preguntar, salvo carpetas sensibles"
+            }
+        },
+        "durations": {
+            "none": "Sin fecha de fin",
+            "hour": "Durante 1 hora",
+            "tonight": "Hasta esta noche",
+            "week": "Durante 7 días"
+        },
+        "noEnd": "Sin fecha de fin",
+        "endsIn": "{unit, select, minute {Termina en {count} min} hour {Termina en {count} h} other {Termina en {count} d}}",
+        "ended": "Terminado",
+        "exclusions": "Siempre pregunta",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Dejar de preguntar por {label}",
+        "managersOnly": "Solo un admin o la persona que la vinculó puede cambiar esto",
+        "needsEngine": "Disponible cuando la máquina del workspace responda"
     }
 }

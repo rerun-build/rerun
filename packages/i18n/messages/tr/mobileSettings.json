@@ -20,6 +20,7 @@
         "notifications": "Bildirimler",
         "pushOff": "Bildirim kapalı",
         "storage": "Depolama",
+        "computers": "Bilgisayarlar",
         "support": "Destek",
         "contactSupport": "Destekle iletişime geçin",
         "privacy": "Gizlilik Politikası",
@@ -211,5 +212,44 @@
                 "description": "Çalışma alanının makinesi eski bir sürüm çalıştırıyor. Güncellenince depolama görünür."
             }
         }
+    },
+    "computers": {
+        "title": "Bilgisayarlar",
+        "loadFailed": "Bilgisayarlar yüklenemedi",
+        "empty": "Bağlı bilgisayar yok",
+        "perCoworker": "Coworker başına",
+        "everyoneElse": "Diğer tüm coworker'lar şunu izler: {mode}",
+        "add": "Coworker ekle",
+        "modeOf": "{name} için onay modu",
+        "durationOf": "{name} modunu ne kadar korur",
+        "remove": "Bilgisayarın moduna dön",
+        "modes": {
+            "ask": {
+                "label": "Her seferinde sor",
+                "description": "Her komut bir onay bekler"
+            },
+            "remember": {
+                "label": "Sor, sonra hatırla",
+                "description": "Güvendiğiniz bir programa her zaman izin verin"
+            },
+            "full": {
+                "label": "Tam erişim",
+                "description": "Hassas klasörler dışında sormadan çalışır"
+            }
+        },
+        "durations": {
+            "none": "Bitiş tarihi yok",
+            "hour": "1 saat boyunca",
+            "tonight": "Bu geceye kadar",
+            "week": "7 gün boyunca"
+        },
+        "noEnd": "Bitiş tarihi yok",
+        "endsIn": "{unit, select, minute {{count} dk sonra biter} hour {{count} sa sonra biter} other {{count} gün sonra biter}}",
+        "ended": "Sona erdi",
+        "exclusions": "Her zaman sorar",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "{label} için sormayı bırak",
+        "managersOnly": "Bunu yalnızca bir yönetici veya bağlayan kişi değiştirebilir",
+        "needsEngine": "Çalışma alanının makinesi yanıt verdiğinde kullanılabilir"
     }
 }

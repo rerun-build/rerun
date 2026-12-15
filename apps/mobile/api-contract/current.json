@@ -9939,6 +9939,288 @@
                 "x-mobile-api": "listComputers"
             }
         },
+        "/api/v1/computers/{id}": {
+            "get": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "canManage": {
+                                            "type": "boolean"
+                                        },
+                                        "handle": {
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "settings": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "askAlways": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "coworkers": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "agentId": {
+                                                                "maxLength": 128,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "expiresAt": {
+                                                                "format": "date-time",
+                                                                "nullable": true,
+                                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                                                "type": "string"
+                                                            },
+                                                            "mode": {
+                                                                "enum": [
+                                                                    "ask",
+                                                                    "remember",
+                                                                    "full"
+                                                                ],
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "agentId",
+                                                            "mode",
+                                                            "expiresAt"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "mode": {
+                                                    "enum": [
+                                                        "ask",
+                                                        "remember",
+                                                        "full"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "mode",
+                                                "coworkers",
+                                                "askAlways"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "handle",
+                                        "canManage",
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "getComputerApprovals"
+            },
+            "patch": {
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "properties": {
+                                    "askAlways": {
+                                        "items": {
+                                            "maxLength": 4096,
+                                            "minLength": 1,
+                                            "type": "string"
+                                        },
+                                        "maxItems": 200,
+                                        "type": "array"
+                                    },
+                                    "coworkers": {
+                                        "items": {
+                                            "properties": {
+                                                "agentId": {
+                                                    "maxLength": 128,
+                                                    "minLength": 1,
+                                                    "type": "string"
+                                                },
+                                                "expiresAt": {
+                                                    "format": "date-time",
+                                                    "nullable": true,
+                                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                                    "type": "string"
+                                                },
+                                                "mode": {
+                                                    "enum": [
+                                                        "ask",
+                                                        "remember",
+                                                        "full"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "agentId",
+                                                "mode",
+                                                "expiresAt"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "maxItems": 200,
+                                        "type": "array"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "canManage": {
+                                            "type": "boolean"
+                                        },
+                                        "handle": {
+                                            "type": "string"
+                                        },
+                                        "id": {
+                                            "type": "string"
+                                        },
+                                        "name": {
+                                            "type": "string"
+                                        },
+                                        "settings": {
+                                            "nullable": true,
+                                            "properties": {
+                                                "askAlways": {
+                                                    "items": {
+                                                        "type": "string"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "coworkers": {
+                                                    "items": {
+                                                        "properties": {
+                                                            "agentId": {
+                                                                "maxLength": 128,
+                                                                "minLength": 1,
+                                                                "type": "string"
+                                                            },
+                                                            "expiresAt": {
+                                                                "format": "date-time",
+                                                                "nullable": true,
+                                                                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$",
+                                                                "type": "string"
+                                                            },
+                                                            "mode": {
+                                                                "enum": [
+                                                                    "ask",
+                                                                    "remember",
+                                                                    "full"
+                                                                ],
+                                                                "type": "string"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "agentId",
+                                                            "mode",
+                                                            "expiresAt"
+                                                        ],
+                                                        "type": "object"
+                                                    },
+                                                    "type": "array"
+                                                },
+                                                "mode": {
+                                                    "enum": [
+                                                        "ask",
+                                                        "remember",
+                                                        "full"
+                                                    ],
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "mode",
+                                                "coworkers",
+                                                "askAlways"
+                                            ],
+                                            "type": "object"
+                                        }
+                                    },
+                                    "required": [
+                                        "id",
+                                        "name",
+                                        "handle",
+                                        "canManage",
+                                        "settings"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/HubError"
+                                }
+                            }
+                        },
+                        "description": "Any other failure"
+                    }
+                },
+                "x-mobile-api": "updateComputerApprovals"
+            }
+        },
         "/api/v1/computers/{id}/rules": {
             "post": {
                 "parameters": [

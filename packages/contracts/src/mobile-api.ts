@@ -59,7 +59,7 @@ import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
 import { newBoxSchema } from './organization-api-schemas.js'
 import { paidDataAlwaysAllowSchema } from './paid-data.js'
 import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema, publishedPageOpenSchema } from './published.js'
-import { remoteComputerRuleSchema } from './remote-computer.js'
+import { remoteAccessModeSchema, remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteCoworkerApprovalSchema } from './remote-computer.js'
 import { routineRunSchema, routinesViewSchema, updateRoutineSchema } from './routine.js'
 import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, serviceSearchQuerySchema, serviceSearchResultSchema, signInClaimSchema } from './service.js'
 import { sessionSourceSchema } from './session.js'
@@ -82,6 +82,20 @@ export const computerSummarySchema = z.object({ id: z.string(), name: z.string()
 export type ComputerSummary = z.infer<typeof computerSummarySchema>
 
 export const computersListSchema = z.object({ computers: z.array(computerSummarySchema) })
+
+// The approval modes of the coworkers on one computer, which the app sets. `settings` is null while
+// the workspace machine does not answer.
+export const computerApprovalsSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    handle: z.string(),
+    canManage: z.boolean(),
+    settings: z.object({ mode: remoteAccessModeSchema, coworkers: z.array(remoteCoworkerApprovalSchema), askAlways: z.array(z.string()) }).nullable(),
+})
+export type ComputerApprovals = z.infer<typeof computerApprovalsSchema>
+
+export const computerApprovalsPatchSchema = remoteComputerSettingsPatchSchema.pick({ coworkers: true, askAlways: true })
+export type ComputerApprovalsPatch = z.infer<typeof computerApprovalsPatchSchema>
 
 export const messageFeedbackListSchema = z.object({ feedback: z.array(messageFeedbackEntrySchema) })
 
@@ -303,6 +317,8 @@ export const mobileApi = {
 
     listComputers: hubEndpoint({ method: 'GET', path: '/api/v1/computers', response: computersListSchema }),
     allowOnComputer: hubEndpoint({ method: 'POST', path: '/api/v1/computers/{id}/rules', body: remoteComputerRuleSchema, response: 'none' }),
+    getComputerApprovals: hubEndpoint({ method: 'GET', path: '/api/v1/computers/{id}', response: computerApprovalsSchema }),
+    updateComputerApprovals: hubEndpoint({ method: 'PATCH', path: '/api/v1/computers/{id}', body: computerApprovalsPatchSchema, response: computerApprovalsSchema }),
 
     listAiConnections: hubEndpoint({ method: 'GET', path: '/api/v1/ai-connections', response: aiConnectionsViewSchema }),
     createAiConnection: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections', body: createAiConnectionInputSchema, response: aiConnectionCreatedSchema, errors: NO_PLAN }),
