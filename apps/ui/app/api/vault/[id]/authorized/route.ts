@@ -39,7 +39,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             return new NextResponse(null, { status: 204 })
         }
         if (parked.kind !== 'mcp' || !item.oauth || parked.serverName !== item.oauth.serverName || parked.mcpUrl !== item.oauth.url) throw new ApiError(409, refusal('signInForAnotherServer'))
-        await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, clientSecret: engineClientSecret({ mcpUrl: item.oauth.url, clientId: parked.token.clientId, clientSecret: parked.token.clientSecret }) })
+        await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, clientSecret: engineClientSecret({ ...parked.token, mcpUrl: item.oauth.url }) })
         return new NextResponse(null, { status: 204 })
     } catch (err) {
         return refusalResponse(err, 'authorizationFailed')

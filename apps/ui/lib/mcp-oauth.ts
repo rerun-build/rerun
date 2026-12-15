@@ -331,11 +331,13 @@ type PreRegisteredClient = { mcpOrigin: string; clientIdEnv: string; clientSecre
 // For authorization servers offering neither DCR nor Client ID Metadata Documents, an OAuth app
 // registered by Rerun itself. Keyed on the MCP origin rather than the authorization server, so
 // another MCP server naming github.com as its issuer cannot borrow our app. Its secret never
-// reaches the browser or the context cookie, and reaches the engine token store only when the
-// provider's tokens expire and its token endpoint refuses a refresh without it.
+// reaches the browser or the context cookie, and reaches the engine token store only with a token
+// that carries a refresh token, from a provider whose token endpoint refuses a refresh without it.
 const PRE_REGISTERED_CLIENTS: PreRegisteredClient[] = [
-    // GitHub OAuth App tokens never expire, so the engine never needs the secret to refresh.
-    { mcpOrigin: 'https://api.githubcopilot.com', clientIdEnv: 'RERUN_GITHUB_MCP_CLIENT_ID', clientSecretEnv: 'RERUN_GITHUB_MCP_CLIENT_SECRET' },
+    // A GitHub App, or an OAuth App with token expiration on, hands out 8-hour tokens, and GitHub refuses a
+    // refresh without the secret (RER-1167). An OAuth App without expiration hands out no refresh token,
+    // so the secret stays on the hub.
+    { mcpOrigin: 'https://api.githubcopilot.com', clientIdEnv: 'RERUN_GITHUB_MCP_CLIENT_ID', clientSecretEnv: 'RERUN_GITHUB_MCP_CLIENT_SECRET', engineRefreshes: true },
     // Asana access tokens last one hour and its token endpoint only takes authenticated clients.
     { mcpOrigin: 'https://mcp.asana.com', clientIdEnv: 'RERUN_ASANA_MCP_CLIENT_ID', clientSecretEnv: 'RERUN_ASANA_MCP_CLIENT_SECRET', engineRefreshes: true },
     // WordPress.com refuses to register a client from a datacenter address, the hub's included. Its OAuth 2.1
@@ -446,13 +448,13 @@ export async function resolveClient(metadata: DiscoveredMetadata, mcpUrl: string
 
 // Enough to name the client without a full context: the mobile claim only holds the MCP URL and
 // the client id of the parked bundle.
-type ClientRef = { mcpUrl: string; clientId?: string; clientSecret?: string }
+type ClientRef = { mcpUrl: string; clientId?: string; clientSecret?: string; refreshToken?: string }
 
 function clientSecret(ref: ClientRef, forEngine: boolean): string | undefined {
     if (ref.clientSecret) return ref.clientSecret
     const preRegistered = preRegisteredClient(ref.mcpUrl)
     if (!preRegistered || preRegistered.clientId !== ref.clientId) return undefined
-    return forEngine && !preRegistered.engineRefreshes ? undefined : preRegistered.clientSecret
+    return forEngine && (!preRegistered.engineRefreshes || !ref.refreshToken) ? undefined : preRegistered.clientSecret
 }
 
 function clientSecretFor(ref: ClientRef): string | undefined {

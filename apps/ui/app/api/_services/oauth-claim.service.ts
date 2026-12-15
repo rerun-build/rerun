@@ -39,7 +39,7 @@ async function storeParkedSignIn(agentId: string, actor: Actor, parked: ParkedSi
     }
     const { conn, engineAgentId } = await resolveAgentTarget(agentId, 'manage', actor)
     if (parked.kind === 'mcp') {
-        const clientSecret = parked.mcpUrl ? engineClientSecret({ mcpUrl: parked.mcpUrl, clientId: parked.token.clientId, clientSecret: parked.token.clientSecret }) : parked.token.clientSecret
+        const clientSecret = parked.mcpUrl ? engineClientSecret({ ...parked.token, mcpUrl: parked.mcpUrl }) : parked.token.clientSecret
         await putConnectorToken(conn, engineAgentId, parked.serverName, { ...parked.token, clientSecret })
         return
     }

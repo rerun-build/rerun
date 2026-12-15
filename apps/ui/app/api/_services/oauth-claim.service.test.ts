@@ -45,10 +45,17 @@ describe('finishParkedSignIn', () => {
         expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'asana', { ...TOKEN, clientId: 'asana-id', clientSecret: 'asana-secret' })
     })
 
-    it('keeps the GitHub secret on the hub', async () => {
+    it('reads the GitHub secret from the environment at the claim, for the engine to refresh its 8-hour tokens', async () => {
         await finishParkedSignIn('agent-1', ACTOR, parkedMcp({ serverName: 'github', mcpUrl: 'https://api.githubcopilot.com/mcp/', token: { ...TOKEN, clientId: 'gh-id' } }))
 
-        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'github', { ...TOKEN, clientId: 'gh-id', clientSecret: undefined })
+        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'github', { ...TOKEN, clientId: 'gh-id', clientSecret: 'gh-secret' })
+    })
+
+    it('keeps the GitHub secret on the hub for a token that cannot be refreshed', async () => {
+        const token = { accessToken: 'at', tokenEndpoint: TOKEN.tokenEndpoint, obtainedAt: 1, clientId: 'gh-id' }
+        await finishParkedSignIn('agent-1', ACTOR, parkedMcp({ serverName: 'github', mcpUrl: 'https://api.githubcopilot.com/mcp/', token }))
+
+        expect(putMcpToken).toHaveBeenCalledWith(CONN, 'engine-agent', 'github', { ...token, clientSecret: undefined })
     })
 
     it('writes a bundle parked by a hub that named no MCP server as it is', async () => {

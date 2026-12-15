@@ -415,6 +415,7 @@ describe('withAuth', () => {
 
     it.each([
         ['the token endpoint rejects the grant', () => json({ error: 'invalid_grant' }, 400)],
+        ['the token endpoint rejects the grant with a 200, as GitHub does', () => json({ error: 'bad_refresh_token' })],
         ['the token endpoint is unreachable', () => new Error('ECONNRESET')],
         ['the token endpoint answers garbage', () => new Response('oops', { status: 500 })],
     ])('sends the stale token when %s', async (_, response) => {

@@ -135,7 +135,7 @@ export async function GET(req: Request) {
             const vaultCtx = await vaultContext(actor)
             await assertCanAdd(actor)
             const token = await exchangeCode(ctx, code)
-            await putVaultToken(vaultCtx.conn, ctx.vault.itemId, ctx.serverName, { ...tokenBundle(ctx, token), clientSecret: engineClientSecret(ctx) })
+            await putVaultToken(vaultCtx.conn, ctx.vault.itemId, ctx.serverName, { ...tokenBundle(ctx, token), clientSecret: engineClientSecret({ ...ctx, refreshToken: token.refreshToken }) })
             return finish({ ok: true })
         }
         const grant = callbackGrant(ctx)
@@ -149,7 +149,7 @@ export async function GET(req: Request) {
             await parkSignIn(grant, { kind: 'mcp', serverName: ctx.serverName, mcpUrl: ctx.mcpUrl, token: bundle })
             return finish({ ok: true, claim: grant.jti })
         }
-        await putConnectorToken(conn, engineAgentId, ctx.serverName, { ...bundle, clientSecret: engineClientSecret(ctx) })
+        await putConnectorToken(conn, engineAgentId, ctx.serverName, { ...bundle, clientSecret: engineClientSecret({ ...ctx, refreshToken: bundle.refreshToken }) })
         return finish({ ok: true })
     } catch (err) {
         return finish({ ok: false, ...refusalOf(err, 'authorizationFailed') })

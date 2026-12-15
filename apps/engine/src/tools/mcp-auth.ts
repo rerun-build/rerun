@@ -125,7 +125,8 @@ function logRefreshRefused(res: Response, data: Record<string, unknown>): void {
 // the next call simply tries again.
 export type RefreshOutcome = { token: StoredToken } | { refused: true } | null
 
-const refusedForGood = (res: Response): boolean => res.status === 400 || res.status === 401
+// GitHub turns a refresh down with a 200 whose body holds the error (RER-1167).
+const refusedForGood = (res: Response, data: Record<string, unknown>): boolean => res.status === 400 || res.status === 401 || (res.ok && typeof data.error === 'string')
 
 // Refresh an authorization-code token straight against its stored token endpoint
 // (RFC 6749 form-encoded grant). Used for UI-driven OAuth, where the client id and
@@ -139,7 +140,8 @@ async function refreshWithEndpoint(token: StoredToken): Promise<RefreshOutcome> 
         if (token.resource) body.set('resource', token.resource)
         const res = await fetch(token.tokenEndpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            // Without it, GitHub answers form-encoded.
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
             body: body.toString(),
         })
         const data = (await res.json().catch(() => ({}))) as Record<string, unknown>
@@ -153,7 +155,7 @@ async function refreshWithEndpoint(token: StoredToken): Promise<RefreshOutcome> 
             return { token: next }
         }
         logRefreshRefused(res, data)
-        if (refusedForGood(res)) return { refused: true }
+        if (refusedForGood(res, data)) return { refused: true }
     } catch (e) {
         logger.warn({ err: (e as Error).message }, 'mcp token refresh failed')
     }
@@ -165,7 +167,7 @@ async function refreshToken(auth: DeviceAuth, token: StoredToken): Promise<Refre
     try {
         const res = await fetch(auth.tokenEndpoint, {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
             body: JSON.stringify({ grant_type: 'refresh_token', client_id: DEVICE_CLIENT_ID, refresh_token: token.refreshToken }),
         })
         const data = (await res.json().catch(() => ({}))) as Record<string, unknown>
@@ -175,7 +177,7 @@ async function refreshToken(auth: DeviceAuth, token: StoredToken): Promise<Refre
             return { token: next }
         }
         logRefreshRefused(res, data)
-        if (refusedForGood(res)) return { refused: true }
+        if (refusedForGood(res, data)) return { refused: true }
     } catch (e) {
         logger.warn({ err: (e as Error).message }, 'mcp token refresh failed')
     }

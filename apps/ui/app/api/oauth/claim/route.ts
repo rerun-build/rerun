@@ -40,7 +40,7 @@ async function finishForVault(back: HostReturn, vaultItem: string, parked: Parke
     if (parked.kind === 'managed') return connectVaultManaged(vault, vaultItem, parked.provider, parked.token, parked.email)
     const item = await getVaultItem(conn, vaultItem)
     if (parked.kind !== 'mcp' || !item.oauth || parked.serverName !== item.oauth.serverName || parked.mcpUrl !== item.oauth.url) throw new AppError('signInForAnotherServer')
-    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, clientSecret: engineClientSecret({ mcpUrl: item.oauth.url, clientId: parked.token.clientId, clientSecret: parked.token.clientSecret }) })
+    await putVaultToken(conn, item.id, parked.serverName, { ...parked.token, clientSecret: engineClientSecret({ ...parked.token, mcpUrl: item.oauth.url }) })
 }
 
 async function finish(back: HostReturn, claim: string): Promise<Finished> {

@@ -299,6 +299,48 @@ describe('preparing a Vault server', () => {
         expect(notified).toEqual([expect.objectContaining({ event: 'box.vault.signed_out', metadata: { itemId: id, slug: 'linear' } })])
     })
 
+    // What github.com/login/oauth/access_token answers a refresh it turns down (RER-1167): a 200 with the error in the body.
+    const githubItem = (agentIds: string[]) => ({
+        kind: 'service',
+        slug: 'github',
+        name: 'GitHub',
+        mcpServers: [{ name: 'github', transport: 'http', url: 'https://api.githubcopilot.com/mcp/' }],
+        agentIds,
+    })
+    const expiredGithubToken = { accessToken: 'ghu_expired', refreshToken: 'ghr_1', expiresAt: Date.now() - 1000, tokenEndpoint: 'https://github.com/login/oauth/access_token', clientId: 'gh-id', obtainedAt: 0 }
+
+    it('marks a GitHub item signed out when its token endpoint turns the refresh down with a 200', async () => {
+        const a = await createAgent('GitHub refused')
+        const id = await createItem(githubItem([a]))
+        await saveVaultToken(id, 'github', expiredGithubToken)
+        let sent: RequestInit | undefined
+        globalThis.fetch = vi.fn(async (_url: string | URL, init?: RequestInit) => {
+            sent = init
+            return json({ error: 'incorrect_client_credentials', error_description: 'The client_id and/or client_secret passed are incorrect.' })
+        }) as unknown as typeof fetch
+        const agent = await loaded(a)
+        await prepareMcpServer(a, agentMcpServers(agent)[0], agent.env)
+        expect((sent?.headers as Record<string, string>).Accept).toBe('application/json')
+        expect((await getVaultItem(id)).config.status).toBe('needs_auth')
+        expect(notified).toEqual([expect.objectContaining({ event: 'box.vault.signed_out', metadata: { itemId: id, slug: 'github' } })])
+    })
+
+    it('refreshes a GitHub token with the client secret the hub stored', async () => {
+        const a = await createAgent('GitHub refreshed')
+        const id = await createItem(githubItem([a]))
+        await saveVaultToken(id, 'github', { ...expiredGithubToken, clientSecret: 'gh-secret' })
+        let body = ''
+        globalThis.fetch = vi.fn(async (_url: string | URL, init?: RequestInit) => {
+            body = String(init?.body)
+            return json({ access_token: 'ghu_fresh', refresh_token: 'ghr_2', expires_in: 28800 })
+        }) as unknown as typeof fetch
+        const agent = await loaded(a)
+        const prepared = await prepareMcpServer(a, agentMcpServers(agent)[0], agent.env)
+        expect(new URLSearchParams(body).get('client_secret')).toBe('gh-secret')
+        expect(prepared.headers.Authorization).toBe('Bearer ghu_fresh')
+        expect((await getVaultItem(id)).config.status).toBe('active')
+    })
+
     it('leaves the item as it is when the refresh only failed to go through', async () => {
         const a = await createAgent('Transient')
         const id = await createItem(linearItem([a]))
