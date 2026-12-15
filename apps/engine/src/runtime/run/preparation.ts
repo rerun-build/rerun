@@ -1,11 +1,12 @@
-import type { UIMessageStreamWriter } from 'ai'
+import { wrapLanguageModel, type ModelMessage, type UIMessageStreamWriter } from 'ai'
 import { bestEffort, effortFor, RERUN_CONNECTION_ID, visibleText, type MessageAuthor } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
 import { hasBackups, servedRunModel, switchOpeningTurn } from '../../agents/backups.js'
 import { codexThreadToResume } from '../../agents/codex-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
-import type { ModelOverride } from '../../agents/providers.js'
-import { runEffort } from '../../agents/reasoning.js'
+import { applyCaching } from '../../agents/caching.js'
+import { resolveModel, type ModelOverride } from '../../agents/providers.js'
+import { requestProviderOptions, runEffort } from '../../agents/reasoning.js'
 import { CALL_EFFORT } from '../call/call-session.js'
 import { answeringModel } from '../../agents/rerun-upstream.js'
 import { buildSystemPrompt, memberInstructionsBlock, recallMemories, recallSection, systemPromptText } from '../../agents/systemPrompt.js'
@@ -31,10 +32,13 @@ import { serveRelaysOverHttp, withPooledRelays } from '../../tools/mcp-relay.js'
 import { readingRunServers } from '../../tools/read-only.js'
 import { toolPayloadChars } from '../../tools/payload.js'
 import { buildTools } from '../../tools/registry.js'
-import { heldToolsOf } from '../../tools/tool-search.js'
+import { heldToolsOf, toolWire } from '../../tools/tool-search.js'
+import { heldCallMiddleware } from '../../tools/held-wire.js'
+import { mcpWire } from '../../tools/mcp-wire.js'
 import { agentMcpServers } from '../../vault/runtime.js'
 import { prepareRunHistory } from '../compaction/compact.js'
 import { repairToolPairs, withToolResultsInToolMessages } from '../compaction/repair.js'
+import type { LastCall } from '../compaction/summary-from-cache.js'
 import { cachesBriefly, offersTeamRequests, routineOf, runsUnattended, type PartialResult, type RunContext, type RunTrigger, type SkillProposalNotice } from '../context.js'
 import { isSharedConversation } from '../message-authors.js'
 import { createScreenBudget } from '../screen-budget.js'
@@ -195,7 +199,18 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
                   return undefined
               })
             : undefined
-    const stored = await prepareRunHistory(ctx, systemPromptText(system), state.runOverride, shared, toolChars, repeatId, continuing)
+    // The request the previous run last sent, as this run sends its own: a summary taken before the turn
+    // is asked at the end of it, and the provider reads the conversation back from its cache.
+    // The calls of a held tool go out under the name of the tool that runs them: the rebuilt request too.
+    const wires = [...(heldBackMcp ? [mcpWire(heldBackMcp)] : []), ...(heldBackTools ? [toolWire(heldBackTools)] : [])]
+    const heldCalls = wires.length > 0 ? heldCallMiddleware(wires) : null
+    const lastCall = (): LastCall => {
+        const caching = (messages: ModelMessage[]) => applyCaching(provider, { system: sentSystem, messages, sessionId, model, ttl: agent.promptCacheTtl })
+        const { system: cachedSystem, providerOptions } = caching([])
+        const opened = resolveModel(agent, state.runOverride, tools, undefined, { system: systemText, sessionId, effort })
+        return { model: heldCalls ? wrapLanguageModel({ model: opened.model, middleware: heldCalls }) : opened.model, system: cachedSystem, tools, activeTools: sentNames, providerOptions: requestProviderOptions(provider, model, effort, providerOptions), messagesOf: conversation => caching(repairToolPairs(withToolResultsInToolMessages(conversation))).messages }
+    }
+    const stored = await prepareRunHistory(ctx, systemPromptText(system), state.runOverride, shared, toolChars, repeatId, continuing, runtime.cli ? undefined : lastCall)
     const history = repairToolPairs(runtime.cli ? stored : withToolResultsInToolMessages(stored))
 
     const [memories, mcpServers] = await Promise.all([memoriesP, mcpServersP, cliAuthP])
@@ -205,5 +220,5 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // hold nothing the thread has not seen.
     const resumeThreadId = runtime.keepsThread ? codexThreadToResume(agent.id, sessionId, connection?.id ?? RERUN_CONNECTION_ID, await lastMessageId(agent.id, sessionId)) : undefined
 
-    return { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackMcp, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId, memberInstructionsP, preparedSince }
+    return { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackMcp, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId, memberInstructionsP, preparedSince, heldCalls }
 }

@@ -1,10 +1,11 @@
 import { streamText, wrapLanguageModel, type ModelMessage, type StreamTextResult, type ToolSet, type UIMessageStreamWriter } from 'ai'
 import { bestEffort, RERUN_CONNECTION_ID, providerSwitchEntry, routeEntry, RUN_ERROR_CODES, type ContextOccupancy, type ProviderSwitch, type RouteChoice, type RunErrorCode } from '@rerun/contracts'
 import { applyCaching, withTailBreakpoint } from '../agents/caching.js'
-import { effortProviderOptions, mergeProviderOptions, reasoningProviderOptions } from '../agents/reasoning.js'
+import { mergeProviderOptions, requestProviderOptions } from '../agents/reasoning.js'
 import { billedModel, compactionThreshold, runContextWindow } from './compaction/compact.js'
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
 import { createInRunCompactor } from './compaction/in-run.js'
+import type { LastCall } from './compaction/summary-from-cache.js'
 import { wholeWorkspaceState, workspaceStateUpdate } from '../agents/workspace-state.js'
 import { pruneToolOutputs } from './compaction/prune.js'
 import { hitlStepLacksMessage, hitlTurnIsOver } from '../tools/builtin/hitl.js'
@@ -30,9 +31,7 @@ import { logger } from '../lib/logger.js'
 import { callSessionFor, callToolsKey, closeCallsOfSession, type CallSession } from './call/call-session.js'
 import { callTimingMiddleware } from './call/call-timing.js'
 import { newId } from '../lib/ids.js'
-import { heldCallMiddleware } from '../tools/held-wire.js'
-import { mcpWire } from '../tools/mcp-wire.js'
-import { heldToolsOf, toolWire } from '../tools/tool-search.js'
+import { heldToolsOf } from '../tools/tool-search.js'
 import { starterOf } from './run-starter.js'
 import { runsReadOnly, type PartialResult, type RunTrigger, type SkillProposalNotice } from './context.js'
 import { workOomKills } from './resources/monitor.js'
@@ -317,7 +316,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // Stopped before it began (during the routing, or a coworker being deleted): closed as cancelled.
         controller.signal.throwIfAborted()
         const prepared = await prepareRun(state, { baseAgent, sessionId, runId: run.id, userText, override, trigger, author, writer, handedTo: handover?.to, continuing, readOnly, tried, attemptSignal, partialResults, skillProposals, onBackup })
-        const { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackMcp, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId } = prepared
+        const { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId } = prepared
         const { agent, connection, provider, model } = state
         const runtime = providerRuntime(provider)
 
@@ -337,7 +336,15 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, userTurn(modelTurnText(userText, shared, author), context)]
 
         const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl })
-        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: state.runOverride, initialMessages: cached.messages, workspaceState: stateInSystem ? undefined : wholeWorkspaceState(system.volatile), onSummary: summary => (state.inRunSummary = summary) })
+        const providerOptions = mergeProviderOptions(requestProviderOptions(provider, model, effort, cached.providerOptions), resumeThreadId ? { 'codex-app-server': { threadId: resumeThreadId } } : undefined)
+        // The screenshots go back in on each step, and on Anthropic the breakpoint of the tail moves with it.
+        const sentMessages = (messages: ModelMessage[]): ModelMessage[] => {
+            const shown = stepWithScreenshots(messages, ctx.screenshots, provider, model, connection).messages ?? messages
+            return behaviourOf(provider, model) === 'anthropic' ? withTailBreakpoint(shown, agent.promptCacheTtl) : shown
+        }
+        // The request of the run's steps, known once the model is open below.
+        const stepCall: { current?: LastCall } = {}
+        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: state.runOverride, initialMessages: cached.messages, workspaceState: stateInSystem ? undefined : wholeWorkspaceState(system.volatile), onSummary: summary => (state.inRunSummary = summary), lastCall: () => stepCall.current })
         logger.debug({ agent: agent.id, provider, prepMs: Date.now() - prepared.preparedSince }, 'run prep done')
         const preparedAt = Date.now()
 
@@ -362,8 +369,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         }
         const call = callSession
         const timing = callTrigger && trigger.source === 'chat' ? callTimingMiddleware({ runId: run.id, agentId: agent.id, receivedAt: trigger.receivedAt ?? preparedAt, preparedAt, call }) : null
-        const wires = [...(heldBackMcp ? [mcpWire(heldBackMcp)] : []), ...(heldBackTools ? [toolWire(heldBackTools)] : [])]
-        const heldCalls = wires.length > 0 ? heldCallMiddleware(wires) : null
+        const { heldCalls } = prepared
         // A CLI is handed its tools through a bridge: only the ones sent, the rest run through the call tool.
         // The calls are renamed on each session, under the stretches of a CLI: those read a card held back
         // under its own name, and stop on it.
@@ -397,6 +403,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                   })
                 : openModel()
         state.closeModel = resolvedModel.close
+        stepCall.current = { model: resolvedModel.model, system: cached.system, tools, activeTools: sentNames, providerOptions, messagesOf: sentMessages }
         state.contextUsage = resolvedModel.contextUsage
         // Cut out of the text whoever wrote it; only a coworker that offers replies gets the buttons.
         if (offersQuickReplies(agent.config)) state.quickReplies = resolvedModel.quickReplies
@@ -422,7 +429,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             // A call's Claude Code already holds the conversation: from its second turn on, only the new
             // message goes. Codex resumes its thread, which already sends only the new turn.
             messages: call?.opened && provider === 'claude' ? cached.messages.slice(-1) : cached.messages,
-            providerOptions: mergeProviderOptions(mergeProviderOptions(mergeProviderOptions(cached.providerOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort)), resumeThreadId ? { 'codex-app-server': { threadId: resumeThreadId } } : undefined),
+            providerOptions,
             tools,
             activeTools: sentNames,
             abortSignal: attemptSignal,
@@ -435,9 +442,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             // summarised step has no screenshot left to show.
             prepareStep: async ({ messages, steps, stepNumber }) => {
                 const base = (await compactStep?.({ messages, steps, stepNumber })) ?? messages
-                const step = stepWithScreenshots(base, ctx.screenshots, provider, model, connection)
-                const shown = step.messages ?? base
-                const sent = behaviourOf(provider, model) === 'anthropic' ? withTailBreakpoint(shown, agent.promptCacheTtl) : shown
+                const sent = sentMessages(base)
                 return {
                     ...(sent !== messages ? { messages: sent } : {}),
                     ...(!runtime.cli && hitlStepLacksMessage(steps) ? { toolChoice: 'none' as const } : {}),

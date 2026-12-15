@@ -75,3 +75,9 @@ export function effortProviderOptions(provider: Provider, effort: ReasoningEffor
             return undefined
     }
 }
+
+// What every request of a run asks its provider beside the prompt: the cache key, the reasoning and the
+// effort. A summary read from the cache asks the same, or the provider would not read it.
+export function requestProviderOptions(provider: Provider, model: string, effort: ReasoningEffort | null | undefined, cachingOptions: ProviderOptions | undefined): ProviderOptions | undefined {
+    return mergeProviderOptions(mergeProviderOptions(cachingOptions, reasoningProviderOptions(provider, model)), effortProviderOptions(provider, effort ?? null))
+}

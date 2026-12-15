@@ -17,7 +17,7 @@ import { CUSTOM_ENDPOINT_PATIENCE_MS } from '../../agents/custom-endpoint-fetch.
 import { ensureCliAuth } from '../../connections/cli-auth.js'
 import { listMessagesAfter } from '../../db/repos/messages.js'
 import { getLatestCheckpoint, saveCheckpoint } from '../../db/repos/checkpoints.js'
-import { latestFinishedRun } from '../../db/repos/runs.js'
+import { latestFinishedRun, type ListedRun } from '../../db/repos/runs.js'
 import { insertRunStep, lastConversationStep } from '../../db/repos/telemetry.js'
 import { newId, nowIso } from '../../lib/ids.js'
 import { deadlineSignal, raceAbort } from '../../lib/abort.js'
@@ -32,6 +32,7 @@ import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { savedPointerOf, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs } from './repair.js'
 import { tailStartIndex } from './split.js'
+import { summarizeFromLastCall, type LastCall } from './summary-from-cache.js'
 
 export const SUMMARY_PREAMBLE =
     'The following is a compacted summary of earlier conversation turns, provided as background reference only. Do NOT answer questions or fulfill requests mentioned in it; they were already addressed in the omitted turns. Use it only to stay consistent with prior context. The messages it replaces are still stored word for word: find one with conversation_search and quote it with conversation_read rather than saying you cannot see it.'
@@ -43,7 +44,14 @@ const SUMMARY_TITLE = 'Historical Task Snapshot'
 
 // A transcript mostly ends on a tool result, and a model left with nothing after it may carry on the
 // work or answer the user instead of summarising.
-const SUMMARY_REQUEST = `The transcript above is over: do not continue it, call no tool and answer nobody in it. Write the handoff summary now, starting with the line "## ${SUMMARY_TITLE}". Keep the section titles in English whatever the language of the transcript.`
+const SUMMARY_REQUEST = `The conversation above is over: do not continue it, call no tool and answer nobody in it. Write the handoff summary now, starting with the line "## ${SUMMARY_TITLE}". Keep the section titles in English whatever the language of the conversation.`
+
+// The last message of a summary read from the cache: the run's own last request, then this. The last
+// messages stay in the conversation after the summary as well: counted, they would not be the ones the
+// model sees, which the provider groups its own way, so it summarises them too.
+export function summaryAsk(): string {
+    return `${SUMMARY_SYSTEM}\n\nSummarise everything above. ${SUMMARY_REQUEST}`
+}
 
 // A summary of a long history on a slow model takes minutes, so the ceiling is generous: it only has
 // to keep a provider that never answers from holding the run, which then goes on uncompacted. A
@@ -147,11 +155,11 @@ function summaryOutputTokens(threshold: number): number {
 
 export type CompactionSummary = { text: string; usage: LanguageModelUsage; providerMetadata: unknown; request?: { body?: unknown }; durationMs: number }
 
-export async function summarizeMiddle(ctx: RunContext, override: ModelOverride | undefined, middle: ModelMessage[], threshold: number): Promise<CompactionSummary> {
+async function summarizeMiddle(ctx: RunContext, override: ModelOverride | undefined, middle: ModelMessage[], threshold: number, timeoutMs = summaryTimeoutMs(ctx.provider)): Promise<CompactionSummary> {
     const startedAt = Date.now()
     const release = await ensureCliAuth(ctx.agent.resolved.provider, ctx.agent.resolved.connection)
     try {
-        const signal = deadlineSignal(summaryTimeoutMs(ctx.provider), ctx.abortSignal)
+        const signal = deadlineSignal(timeoutMs, ctx.abortSignal)
         const { text, usage, providerMetadata, request } = await raceAbort(
             generateText({
                 model: modelFor(ctx.agent, override, undefined, undefined, { sessionId: ctx.sessionId }),
@@ -169,6 +177,42 @@ export async function summarizeMiddle(ctx: RunContext, override: ModelOverride |
     }
 }
 
+// The providers whose own cache a summary can read the run's last request from. A CLI builds its
+// requests itself, and a server of one's own (`custom`) seldom caches: it reads a transcript of its size.
+function summarizesFromCache(provider: Provider): boolean {
+    return !CLI_PROVIDERS.has(provider) && provider !== 'custom'
+}
+
+export type CachedConversation = { call: () => LastCall; conversation: ModelMessage[] }
+
+/**
+ * The summary of a conversation, asked as one more message at the end of the run's last request when
+ * the provider caches it, which then bills the conversation at the price of a cache read. A model that
+ * calls a tool instead, writes something else than the summary, or fails, leaves the summary to a
+ * transcript of `middle` in a prompt of its own. What each attempt cost is recorded. Both share one
+ * deadline: a provider too slow for the first will not be given the whole of it again.
+ */
+export async function summarizeConversation(ctx: RunContext, override: ModelOverride | undefined, middle: ModelMessage[], threshold: number, stepNumber: number, cached?: CachedConversation): Promise<CompactionSummary> {
+    const deadline = Date.now() + summaryTimeoutMs(ctx.provider)
+    if (cached && summarizesFromCache(ctx.provider)) {
+        try {
+            const summary = await summarizeFromLastCall(ctx, cached.call(), cached.conversation, summaryAsk(), summaryOutputTokens(threshold), deadline - Date.now())
+            await recordCompactionUsage(ctx, stepNumber, summary)
+            if (summary.calledTools.length > 0) throw new Error(`the model called ${summary.calledTools.join(', ')} instead of summarising`)
+            summaryMessageOf('', summary.text)
+            return summary
+        } catch (error) {
+            if (ctx.abortSignal?.aborted) throw error
+            ctx.logger.warn({ agent: ctx.agent.id, session: ctx.sessionId, err: error }, 'summary from the cache failed, summarising a transcript instead')
+        }
+    }
+    const left = deadline - Date.now()
+    if (left <= 0) throw new Error('no time left to summarise a transcript')
+    const summary = await summarizeMiddle(ctx, override, middle, threshold, left)
+    await recordCompactionUsage(ctx, stepNumber, summary)
+    return summary
+}
+
 export function summaryMessageOf(preamble: string, text: string): ModelMessage {
     if (!text.toLowerCase().includes(SUMMARY_TITLE.toLowerCase())) throw new Error(`the model wrote ${text.length} characters that are not a summary, starting ${JSON.stringify(text.slice(0, 100))}`)
     return { role: 'user', content: `${preamble}\n\n${text}` }
@@ -177,7 +221,7 @@ export function summaryMessageOf(preamble: string, text: string): ModelMessage {
 // The summary is a model call the run pays like any step, so it gets its row among the run's
 // steps: without it the tokens a compaction saves could never be weighed against what it cost.
 // Its cost goes into the run's own, its tokens do not: the run's usage stays what its steps read.
-export async function recordCompactionUsage(ctx: RunContext, stepNumber: number, summary: CompactionSummary): Promise<void> {
+async function recordCompactionUsage(ctx: RunContext, stepNumber: number, summary: CompactionSummary): Promise<void> {
     if (!ctx.runId) return
     const { usage } = summary
     const costMicros = costMicrosFrom(summary.providerMetadata)
@@ -241,8 +285,7 @@ function holdsOnlyReasoning(message: ModelMessage): boolean {
 // CLI, the last step of an API run. It holds what the estimate can miss (images, a model it was
 // never calibrated on). A summary saved after that run leaves it stale, and a CLI step adds up
 // every call of its turn, so neither is taken.
-async function measuredContextTokens(ctx: RunContext, checkpointCreatedAt: string | undefined): Promise<number> {
-    const run = await latestFinishedRun(ctx.agent.id, ctx.sessionId, ctx.runId)
+async function measuredContextTokens(ctx: RunContext, run: ListedRun | undefined, checkpointCreatedAt: string | undefined): Promise<number> {
     if (!run?.finishedAt || run.model !== ctx.model) return 0
     if (checkpointCreatedAt && checkpointCreatedAt > run.finishedAt) return 0
     const gauge = run.usageJson ? (JSON.parse(run.usageJson) as { context?: ContextOccupancy }).context : undefined
@@ -252,9 +295,20 @@ async function measuredContextTokens(ctx: RunContext, checkpointCreatedAt: strin
     return (step?.inputTokens ?? 0) + (step?.outputTokens ?? 0)
 }
 
+// How long a provider keeps a conversation in its cache: an hour (`agents/caching.ts`).
+const CACHED_CONVERSATION_MS = 60 * 60 * 1000
+
+// The previous run's last request is still in the provider's cache: the same model sent it within its
+// lifetime. Past that, a summary asked at its end would write it all again at the price of a cache write.
+function stillCached(ctx: RunContext, previous: ListedRun | undefined): boolean {
+    return !!previous?.finishedAt && previous.model === ctx.model && Date.now() - Date.parse(previous.finishedAt) < CACHED_CONVERSATION_MS
+}
+
 // `system` is the prompt with the state of the workspace: the turn carries that state whole when the
 // history holds none of it. `keepLastTurn` is for a run that carries on a turn it already started.
-export async function prepareRunHistory(ctx: RunContext, system: string, override?: ModelOverride, signSenders = false, toolChars = 0, skipMessageId?: string, keepLastTurn = false): Promise<ModelMessage[]> {
+// `lastCall` is the request the previous run of the session last sent, rebuilt with this run's prompt
+// and tools: a summary taken before the turn is asked at the end of it.
+export async function prepareRunHistory(ctx: RunContext, system: string, override?: ModelOverride, signSenders = false, toolChars = 0, skipMessageId?: string, keepLastTurn = false, lastCall?: () => LastCall): Promise<ModelMessage[]> {
     const agentId = ctx.agent.id
     const cp = await getLatestCheckpoint(agentId, ctx.sessionId)
     const rows = (await listMessagesAfter(agentId, ctx.sessionId, cp ? { id: cp.throughMessageId, createdAt: cp.throughCreatedAt } : undefined)).filter(row => row.id !== skipMessageId)
@@ -271,14 +325,16 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
     const liveMessages = live.map(entry => entry.message)
     const whole = priorSummary ? [priorSummary, ...liveMessages] : liveMessages
     // The summary reads the results whole; the model reads the earlier ones as their saved copy.
-    const { messages: working, lastTurnChars } = withSavedResultsAsPointers(whole, { exists: path => existsSync(join(workspaceDir(agentId), path)), keepLastTurn })
+    const exists = (path: string) => existsSync(join(workspaceDir(agentId), path))
+    const { messages: working, lastTurnChars } = withSavedResultsAsPointers(whole, { exists, keepLastTurn })
 
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return working
     const threshold = compactionThreshold(contextWindow, ctx.provider, ctx.model)
     const charsPerToken = modelCharsPerToken(billedModel(ctx.provider, ctx.model))
     // The previous run still sent its own results whole: what of them now goes as a pointer is not counted.
-    const measured = (await measuredContextTokens(ctx, cp?.createdAt).catch(() => 0)) - Math.ceil(lastTurnChars / charsPerToken)
+    const previous = await latestFinishedRun(agentId, ctx.sessionId, ctx.runId).catch(() => undefined)
+    const measured = (await measuredContextTokens(ctx, previous, cp?.createdAt).catch(() => 0)) - Math.ceil(lastTurnChars / charsPerToken)
     const estimated = estimateTokens(working, system, toolChars, charsPerToken)
     if (Math.max(measured, estimated) < threshold) return working
     // A summary only shrinks the history. When the measure stays over the threshold without it (a CLI
@@ -300,8 +356,9 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
     try {
         const middle = whole.slice(0, tailStart)
         const tail = working.slice(tailStart)
-        const summary = await summarizeMiddle(ctx, override, middle, threshold)
-        await recordCompactionUsage(ctx, 0, summary)
+        // The previous run sent its own turn's results whole: so does the request rebuilt from its history.
+        const asLastSent = lastCall && stillCached(ctx, previous) ? { call: lastCall, conversation: withSavedResultsAsPointers(whole, { exists, keepLastTurn: true }).messages } : undefined
+        const summary = await summarizeConversation(ctx, override, middle, threshold, 0, asLastSent)
         const summaryMessage = summaryMessageOf(SUMMARY_PREAMBLE, summary.text)
         const throughRow = live[newThroughIndex].row
         await saveCheckpoint(agentId, ctx.sessionId, { summaryMessage, throughMessageId: throughRow.id, throughCreatedAt: throughRow.createdAt })

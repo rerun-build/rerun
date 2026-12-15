@@ -9,11 +9,12 @@ import type { MessageRow } from '../../db/schema.js'
 import { newId } from '../../lib/ids.js'
 import type { RunContext } from '../context.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
-import { billedModel, compactionThreshold, recordCompactionUsage, runContextWindow, summarizeMiddle, summaryMessageOf, SUMMARY_PREAMBLE } from './compact.js'
+import { billedModel, compactionThreshold, runContextWindow, summarizeConversation, summaryMessageOf, SUMMARY_PREAMBLE } from './compact.js'
 import { COMPACTION_TAIL_TOKEN_BUDGET } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { repairToolPairs } from './repair.js'
 import { tailStartIndex } from './split.js'
+import type { LastCall } from './summary-from-cache.js'
 
 // The summary taken before a run says its requests were already answered. One taken in the middle
 // of a run covers the very request still being worked on, which is repeated right after it.
@@ -35,7 +36,8 @@ export type InRunSummary = { text: string; lastCovered: ModelMessage; coversRequ
 
 // `workspaceState` is the whole state of the workspace as the run started (`wholeWorkspaceState`): the
 // turns that carried it may be among those the summary replaces, so it rides with the summary.
-export type InRunCompactorOptions = { system: string; toolChars: number; override?: ModelOverride; initialMessages: ModelMessage[]; workspaceState?: string; onSummary?: (summary: InRunSummary) => void }
+// `lastCall`: the request the run's steps send, once the model is open, for a summary read from the cache.
+export type InRunCompactorOptions = { system: string; toolChars: number; override?: ModelOverride; initialMessages: ModelMessage[]; workspaceState?: string; onSummary?: (summary: InRunSummary) => void; lastCall?: () => LastCall | undefined }
 
 function withWorkspaceState(summary: ModelMessage, workspaceState: string | undefined): ModelMessage {
     if (!workspaceState) return summary
@@ -74,7 +76,7 @@ function cutIndex(view: ModelMessage[], charsPerToken: number): number {
  * The CLI providers run a whole turn as one step, out of reach of the loop: only the providers whose
  * steps the loop drives (the APIs, OpenCode) can be compacted between two of them.
  */
-export function createInRunCompactor(ctx: RunContext, { system, toolChars, override, initialMessages, workspaceState, onSummary }: InRunCompactorOptions): InRunCompactor | undefined {
+export function createInRunCompactor(ctx: RunContext, { system, toolChars, override, initialMessages, workspaceState, onSummary, lastCall }: InRunCompactorOptions): InRunCompactor | undefined {
     if (CLI_PROVIDERS.has(ctx.provider)) return undefined
     const contextWindow = runContextWindow(ctx.model, ctx.provider, ctx.agent.resolved.connection)
     if (!contextWindow) return undefined
@@ -133,8 +135,8 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
         const checkpointId = newId()
         ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'running' } })
         try {
-            const summary = await summarizeMiddle(ctx, override, view.slice(0, cut), threshold)
-            await recordCompactionUsage(ctx, stepNumber, summary)
+            const call = lastCall?.()
+            const summary = await summarizeConversation(ctx, override, view.slice(0, cut), threshold, stepNumber, call ? { call: () => call, conversation: view } : undefined)
             compacted = { summary: withWorkspaceState(summaryMessageOf(IN_RUN_SUMMARY_PREAMBLE, summary.text), workspaceState), coveredCount, keptUntil: messages.length }
             onSummary?.({ text: summary.text, lastCovered: messages[coveredCount - 1], coversRequest: coveredCount - 1 === turnIndex, workspaceState })
             const tokensRecovered = Math.max(0, estimate(asSent(view.slice(0, cut))) - estimate([compacted.summary, ...pinned]))

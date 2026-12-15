@@ -455,3 +455,71 @@ describe('turnIndexOf', () => {
         expect(turnIndexOf([{ role: 'assistant', content: 'hi' }])).toBeUndefined()
     })
 })
+
+describe('a summary read from the cache of the run', () => {
+    type Answer = { type: 'text'; text: string } | { type: 'tool-call'; toolCallId: string; toolName: string; input: string }
+    async function lastCallAnswering(answer: Answer) {
+        const { MockLanguageModelV3 } = await import('ai/test')
+        const { tool } = await import('ai')
+        const { z } = await import('zod')
+        const seen = { conversations: [] as ModelMessage[][], tools: [] as string[][], prompts: [] as unknown[] }
+        const model = new MockLanguageModelV3({
+            doGenerate: async options => {
+                seen.prompts.push(options.prompt)
+                seen.tools.push((options.tools ?? []).map(t => t.name))
+                return { content: [answer], finishReason: { unified: answer.type === 'text' ? 'stop' : 'tool-calls', raw: 'stop' }, usage: { inputTokens: { total: 90_000, noCache: 10, cacheRead: 89_990, cacheWrite: 0 }, outputTokens: { total: 40, text: 40, reasoning: 0 } }, warnings: [] }
+            },
+        })
+        const shell_exec = tool({ description: 'run', inputSchema: z.object({ command: z.string() }), execute: async () => 'ran' })
+        const call = {
+            model,
+            system: 'THE SYSTEM',
+            tools: { shell_exec },
+            messagesOf: (conversation: ModelMessage[]) => {
+                seen.conversations.push(conversation)
+                return conversation
+            },
+        }
+        return { call, seen }
+    }
+
+    function compactorWith(ctx: never, call: unknown) {
+        const compact = createInRunCompactor(ctx, { system: 'system', toolChars: 0, initialMessages: OPENING, lastCall: () => call as never })
+        if (!compact) throw new Error('no compactor')
+        return compact
+    }
+
+    it("asks for the summary at the end of the step's own request, tools and system as they were sent", async () => {
+        const { call, seen } = await lastCallAnswering({ type: 'text', text: summary('FROM CACHE') })
+        const messages = runOf(12)
+
+        const sent = await compactorWith(context().ctx, call)({ messages, steps: noSteps, stepNumber: 12 })
+
+        expect(seen.conversations[0]!.slice(0, -1)).toEqual(messages)
+        expect(JSON.stringify(seen.conversations[0]!.at(-1))).toContain('Write the handoff summary now')
+        expect(seen.tools[0]).toEqual(['shell_exec'])
+        expect(JSON.stringify(seen.prompts[0])).toContain('THE SYSTEM')
+        expect(state.prompts).toHaveLength(0)
+        expect(JSON.stringify(sent?.[0])).toContain('FROM CACHE')
+        expect(state.steps).toHaveLength(1)
+    })
+
+    it('summarises a transcript instead when the model calls a tool, and records both calls', async () => {
+        const { call } = await lastCallAnswering({ type: 'tool-call', toolCallId: 't1', toolName: 'shell_exec', input: '{"command":"ls"}' })
+
+        const sent = await compactorWith(context().ctx, call)({ messages: runOf(12), steps: noSteps, stepNumber: 12 })
+
+        expect(state.prompts).toHaveLength(1)
+        expect(JSON.stringify(sent?.[0])).toContain('SUMMARY')
+        expect(state.steps).toHaveLength(2)
+    })
+
+    it('summarises a transcript instead when the answer is no summary', async () => {
+        const { call } = await lastCallAnswering({ type: 'text', text: 'Sure, here is what we did.' })
+
+        await compactorWith(context().ctx, call)({ messages: runOf(12), steps: noSteps, stepNumber: 12 })
+
+        expect(state.prompts).toHaveLength(1)
+        expect(state.steps).toHaveLength(2)
+    })
+})
