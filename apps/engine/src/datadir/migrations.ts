@@ -13,6 +13,7 @@ import { boxBrand } from './steps/10-box-brand.js'
 import { mcpCredentials } from './steps/11-mcp-credentials.js'
 import { boxRoutes } from './steps/12-box-routes.js'
 import { gpt63Models } from './steps/13-gpt-6-3-models.js'
+import { gemini4Models } from './steps/14-gemini-4-models.js'
 
 // One change to the layout of the data-dir: a file or folder moved, renamed, rewritten, or a schema
 // change of `rerun.db`. A shipped step is never edited nor removed, because an archived data-dir may
@@ -129,6 +130,17 @@ export const DATA_DIR_MIGRATIONS: DataDirMigration[] = [
         id: 'gpt-6-3-models',
         up: async () => {
             await gpt63Models(stepIo())
+            forgetStoreCaches()
+        },
+    },
+    {
+        // Gemini 4 Neon and Gemini 4 Hydrogen (15/12/2026), switched on for the Google connections that
+        // already exist, as a new connection has them. The ids are written out rather than read from
+        // today's defaults, so a data-dir restored later gets exactly these.
+        version: 14,
+        id: 'gemini-4-models',
+        up: async () => {
+            await gemini4Models(stepIo())
             forgetStoreCaches()
         },
     },

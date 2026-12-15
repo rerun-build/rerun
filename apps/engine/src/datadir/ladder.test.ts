@@ -576,6 +576,10 @@ describe('data-dir ladder', () => {
               13,
               "gpt-6-3-models",
             ],
+            [
+              14,
+              "gemini-4-models",
+            ],
           ]
         `)
     })

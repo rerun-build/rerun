@@ -26,13 +26,15 @@ beforeEach(async () => {
     await rm(connectionsDir(), { recursive: true, force: true })
 })
 
-async function expectSealedConnectionLeftAlone(step: (typeof DATA_DIR_MIGRATIONS)[number]) {
-    const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6-sol'], extraModels: [], keys: {} })
-    await writeFile(connectionEnvPath(codex.id), sealContent('CODEX_OAUTH_TOKEN=t', 'env', { id: '8888888888888888', key: randomBytes(32) }), 'utf8')
+const CODEX_SEALED = { name: 'Codex', provider: 'codex', models: ['gpt-6-sol'], env: 'CODEX_OAUTH_TOKEN=t' } as const
+
+async function expectSealedConnectionLeftAlone(step: (typeof DATA_DIR_MIGRATIONS)[number], sealed: { name: string; provider: 'codex' | 'google'; models: readonly string[]; env: string } = CODEX_SEALED) {
+    const connection = await createConnection({ name: sealed.name, provider: sealed.provider, models: [...sealed.models], extraModels: [], keys: {} })
+    await writeFile(connectionEnvPath(connection.id), sealContent(sealed.env, 'env', { id: '8888888888888888', key: randomBytes(32) }), 'utf8')
     resetKeyringForTests()
     try {
         await expect(step.up()).resolves.toBeUndefined()
-        expect(JSON.parse(await readFile(resolve(connectionsDir(), codex.id, 'connection.json'), 'utf8')).models).toEqual(['gpt-6-sol'])
+        expect(JSON.parse(await readFile(resolve(connectionsDir(), connection.id, 'connection.json'), 'utf8')).models).toEqual(sealed.models)
     } finally {
         await rm(connectionsDir(), { recursive: true, force: true })
         resetKeyringForTests()
@@ -127,5 +129,45 @@ describe('v12 to v13: gpt-6-3-models', () => {
 
     it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
         await expectSealedConnectionLeftAlone(gpt63)
+    })
+})
+
+describe('v13 to v14: gemini-4-models', () => {
+    const gemini4 = DATA_DIR_MIGRATIONS.find(s => s.id === 'gemini-4-models')!
+
+    // The connections a box carried before Gemini 4 Neon and Hydrogen, curated the way their owners left them.
+    async function connectionsFromV13() {
+        const google = await createConnection({ name: 'Google', provider: 'google', models: ['gemini-4-carbon', 'gemini-3.8-flash'], extraModels: [], keys: {} })
+        const openrouter = await createConnection({ name: 'OpenRouter', provider: 'openrouter', models: ['google/gemini-3.8-flash'], extraModels: [], keys: {} })
+        const codex = await createConnection({ name: 'Codex', provider: 'codex', models: ['gpt-6-sol', 'gpt-6.3-astra'], extraModels: [], keys: {} })
+        return { google: google.id, openrouter: openrouter.id, codex: codex.id }
+    }
+
+    it('switches Gemini 4 Neon and Hydrogen on after the models already there, from v13', async () => {
+        const ids = await connectionsFromV13()
+        await writeDataVersion(13)
+        await migrateDataDir()
+        expect(readDataVersion()).toBe(DATA_DIR_VERSION)
+        expect(await modelsOf(ids.google)).toEqual(['gemini-4-carbon', 'gemini-3.8-flash', 'gemini-4-neon', 'gemini-4-hydrogen'])
+        expect(await modelsOf(ids.openrouter)).toEqual(['google/gemini-3.8-flash'])
+        expect(await modelsOf(ids.codex)).toEqual(['gpt-6-sol', 'gpt-6.3-astra'])
+    })
+
+    it('keeps a model already switched on where it is, leaves one added by hand alone, and replays without harm', async () => {
+        const google = await createConnection({ name: 'Google', provider: 'google', models: ['gemini-4-hydrogen', 'gemini-4-carbon'], extraModels: ['gemini-4-neon'], keys: {} })
+        await gemini4.up()
+        await gemini4.up()
+        expect(await modelsOf(google.id)).toEqual(['gemini-4-hydrogen', 'gemini-4-carbon'])
+    })
+
+    it('leaves a connection it cannot read as it is', async () => {
+        await writeUnreadableConnection()
+        const google = await createConnection({ name: 'Google', provider: 'google', models: ['gemini-4-carbon'], extraModels: [], keys: {} })
+        await expect(gemini4.up()).resolves.toBeUndefined()
+        expect(await modelsOf(google.id)).toEqual(['gemini-4-carbon', 'gemini-4-neon', 'gemini-4-hydrogen'])
+    })
+
+    it('leaves a connection whose keys are sealed as it is while the engine holds no key', async () => {
+        await expectSealedConnectionLeftAlone(gemini4, { name: 'Google', provider: 'google', models: ['gemini-4-carbon'], env: 'GOOGLE_GENERATIVE_AI_API_KEY=k' })
     })
 })
