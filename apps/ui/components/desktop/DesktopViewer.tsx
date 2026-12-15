@@ -17,7 +17,9 @@ type GestureDetail = { type: string; clientX: number; clientY: number; magnitude
 type HeldGesture = { type: 'pinch'; start: ScreenView; magnitude: number; focal: Point } | { type: 'drag'; start: ScreenView; from: Point }
 
 const KEYSYM_CONTROL_LEFT = 0xffe3
-const KEYSYM_V = 0x0076
+const KEYSYM_SHIFT_LEFT = 0xffe1
+const KEYSYM_SHIFT_RIGHT = 0xffe2
+const KEYSYM_INSERT = 0xff63
 const KEYSYM_RETURN = 0xff0d
 
 // X11 keysyms: Latin-1 is its own code point, anything else is the code point offset into the
@@ -31,25 +33,24 @@ function keysymOf(char: string): number {
 // The keysym noVNC sends the machine for each modifier of a paste shortcut: on a Mac it turns the left
 // ⌘ into Alt and the right one into Super.
 const HELD_MODIFIER_KEYSYMS: Record<'apple' | 'other', Record<string, number>> = {
-    apple: { MetaLeft: 0xffe9, MetaRight: 0xffeb },
-    other: { ControlLeft: KEYSYM_CONTROL_LEFT, ControlRight: 0xffe4 },
+    apple: { MetaLeft: 0xffe9, MetaRight: 0xffeb, ShiftLeft: KEYSYM_SHIFT_LEFT, ShiftRight: KEYSYM_SHIFT_RIGHT },
+    other: { ControlLeft: KEYSYM_CONTROL_LEFT, ControlRight: 0xffe4, ShiftLeft: KEYSYM_SHIFT_LEFT, ShiftRight: KEYSYM_SHIFT_RIGHT },
 }
 
 type HeldModifier = { code: string; keysym: number }
 
-// The remote clipboard is not this computer's: the text is pushed there, then pasted with Ctrl+V. The
-// modifiers the person still holds on the machine are put back as they were, so a held Ctrl keeps
-// working and a held ⌘ does not turn the paste into Ctrl+Alt+V.
+// The remote clipboard is not this computer's: the text is pushed there, then pasted with Shift+Insert.
+// Ctrl+V pastes nothing in the terminal, where bash takes it as "insert the next key as it is"
+// (RER-1192); Shift+Insert pastes there, in the browser and in the file manager alike. The modifiers the
+// person still holds on the machine are let go around it, so a held Ctrl, ⌘ or Shift does not change
+// the shortcut, then pressed again.
 function pasteText(rfb: RFB, text: string, held: HeldModifier[] = []) {
-    const isControl = (modifier: HeldModifier) => modifier.code.startsWith('Control')
-    const controlHeld = held.some(isControl)
-    const others = held.filter(modifier => !isControl(modifier))
     rfb.clipboardPasteFrom(text)
-    for (const { keysym, code } of others) rfb.sendKey(keysym, code, false)
-    if (!controlHeld) rfb.sendKey(KEYSYM_CONTROL_LEFT, 'ControlLeft', true)
-    rfb.sendKey(KEYSYM_V, 'KeyV')
-    if (!controlHeld) rfb.sendKey(KEYSYM_CONTROL_LEFT, 'ControlLeft', false)
-    for (const { keysym, code } of others) rfb.sendKey(keysym, code, true)
+    for (const { keysym, code } of held) rfb.sendKey(keysym, code, false)
+    rfb.sendKey(KEYSYM_SHIFT_LEFT, 'ShiftLeft', true)
+    rfb.sendKey(KEYSYM_INSERT, 'Insert')
+    rfb.sendKey(KEYSYM_SHIFT_LEFT, 'ShiftLeft', false)
+    for (const { keysym, code } of held) rfb.sendKey(keysym, code, true)
     rfb.focus()
 }
 

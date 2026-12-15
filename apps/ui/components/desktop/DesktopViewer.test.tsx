@@ -163,7 +163,7 @@ describe('DesktopViewer gestures', () => {
 // never reads this computer's clipboard, so the box's empty one was pasted and a password copied from a
 // password manager could not get in (RER-486). The paste now carries what this computer copied.
 
-type Modifiers = { ctrlKey?: boolean; metaKey?: boolean }
+type Modifiers = { ctrlKey?: boolean; metaKey?: boolean; shiftKey?: boolean }
 
 function keyEvent(type: 'keydown' | 'keyup', init: KeyboardEventInit) {
     const event = new KeyboardEvent(type, { bubbles: true, cancelable: true, ...init })
@@ -178,7 +178,7 @@ function press(key: string, modifiers: Modifiers = { ctrlKey: true }, code = `Ke
 }
 
 // A modifier pressed on the screen and still held: noVNC has pressed it on the machine.
-const hold = (code: 'ControlLeft' | 'MetaLeft' | 'MetaRight') => keyEvent('keydown', { key: code.startsWith('Control') ? 'Control' : 'Meta', code })
+const hold = (code: 'ControlLeft' | 'MetaLeft' | 'MetaRight' | 'ShiftLeft') => keyEvent('keydown', { key: code.replace(/(Left|Right)$/, ''), code })
 
 const onApple = () => vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36')
 
@@ -192,15 +192,28 @@ function browserPaste(text: string, target: EventTarget = document.activeElement
     return event
 }
 
-const V = { keysym: 0x76, code: 'KeyV', down: undefined }
+const SHIFT_INSERT = [{ keysym: 0xffe1, code: 'ShiftLeft', down: true }, { keysym: 0xff63, code: 'Insert', down: undefined }, { keysym: 0xffe1, code: 'ShiftLeft', down: false }]
 
-const CTRL_V = [{ keysym: 0xffe3, code: 'ControlLeft', down: true }, V, { keysym: 0xffe3, code: 'ControlLeft', down: false }]
-
-// What noVNC pressed on the machine for a held ⌘ is let go around the Ctrl+V, then pressed again.
-const CTRL_V_UNDER = (keysym: number, code: string) => [{ keysym, code, down: false }, ...CTRL_V, { keysym, code, down: true }]
+// What noVNC pressed on the machine for a held Ctrl or ⌘ is let go around the Shift+Insert, then pressed again.
+const SHIFT_INSERT_UNDER = (keysym: number, code: string) => [{ keysym, code, down: false }, ...SHIFT_INSERT, { keysym, code, down: true }]
 
 describe('DesktopViewer clipboard', () => {
-    it('pastes what this computer copied when Ctrl+V is pressed on the screen, under the Ctrl already held', async () => {
+    // The paste reached the terminal as Ctrl+V, which bash takes as "insert the next key as it is", so
+    // nothing was pasted (RER-1192). Shift+Insert pastes in the terminal, the browser and the file manager.
+    it('pastes with Shift+Insert, which the terminal takes as a paste, never with Ctrl+V', async () => {
+        const viewer = createRef<DesktopViewerHandle>()
+        await render(false, viewer)
+        noVnc.canvas!.focus()
+
+        press('v')
+        browserPaste('s3cret')
+        act(() => viewer.current!.paste('s3cret'))
+
+        expect(noVnc.pasted).toEqual(['s3cret', 's3cret'])
+        expect(noVnc.sent).toEqual([...SHIFT_INSERT, ...SHIFT_INSERT])
+    })
+
+    it('pastes what this computer copied when Ctrl+V is pressed on the screen, letting go of the Ctrl held around the paste', async () => {
         await render()
         noVnc.canvas!.focus()
 
@@ -212,10 +225,10 @@ describe('DesktopViewer clipboard', () => {
         expect(keystroke.defaultPrevented).toBe(false)
         expect(paste.defaultPrevented).toBe(true)
         expect(noVnc.pasted).toEqual(['s3cret'])
-        expect(noVnc.sent).toEqual([V])
+        expect(noVnc.sent).toEqual(SHIFT_INSERT_UNDER(0xffe3, 'ControlLeft'))
     })
 
-    it('presses Ctrl itself once the Ctrl held on the screen was released', async () => {
+    it('presses no Ctrl again once the Ctrl held on the screen was released', async () => {
         await render()
         noVnc.canvas!.focus()
 
@@ -224,7 +237,26 @@ describe('DesktopViewer clipboard', () => {
         press('v')
         browserPaste('s3cret')
 
-        expect(noVnc.sent).toEqual(CTRL_V)
+        expect(noVnc.sent).toEqual(SHIFT_INSERT)
+    })
+
+    it('puts back a Shift held for Ctrl+Shift+V once the paste is done', async () => {
+        await render()
+        noVnc.canvas!.focus()
+
+        hold('ControlLeft')
+        hold('ShiftLeft')
+        press('V', { ctrlKey: true, shiftKey: true }, 'KeyV')
+        browserPaste('s3cret')
+
+        expect(noVnc.pasted).toEqual(['s3cret'])
+        expect(noVnc.sent).toEqual([
+            { keysym: 0xffe3, code: 'ControlLeft', down: false },
+            { keysym: 0xffe1, code: 'ShiftLeft', down: false },
+            ...SHIFT_INSERT,
+            { keysym: 0xffe3, code: 'ControlLeft', down: true },
+            { keysym: 0xffe1, code: 'ShiftLeft', down: true },
+        ])
     })
 
     it('pastes with Cmd+V on a Mac, letting go of the Cmd noVNC holds on the machine', async () => {
@@ -238,7 +270,7 @@ describe('DesktopViewer clipboard', () => {
 
         expect(noVnc.keysForwarded).toEqual(['Meta'])
         expect(noVnc.pasted).toEqual(['s3cret'])
-        expect(noVnc.sent).toEqual(CTRL_V_UNDER(0xffe9, 'MetaLeft'))
+        expect(noVnc.sent).toEqual(SHIFT_INSERT_UNDER(0xffe9, 'MetaLeft'))
     })
 
     it('does the same with the right Cmd, which noVNC sends as Super', async () => {
@@ -250,7 +282,7 @@ describe('DesktopViewer clipboard', () => {
         press('v', { metaKey: true })
         browserPaste('s3cret')
 
-        expect(noVnc.sent).toEqual(CTRL_V_UNDER(0xffeb, 'MetaRight'))
+        expect(noVnc.sent).toEqual(SHIFT_INSERT_UNDER(0xffeb, 'MetaRight'))
     })
 
     it('leaves Ctrl+V to the machine on a Mac, where the browser fires no paste for it', async () => {
@@ -284,7 +316,7 @@ describe('DesktopViewer clipboard', () => {
         expect(noVnc.pasted).toEqual(['s3cret'])
     })
 
-    it('sends the whole Ctrl+V for the Paste button, whatever is held', async () => {
+    it('sends the whole Shift+Insert for the Paste button, whatever is held', async () => {
         const viewer = createRef<DesktopViewerHandle>()
         await render(false, viewer)
         noVnc.canvas!.focus()
@@ -293,7 +325,7 @@ describe('DesktopViewer clipboard', () => {
         act(() => viewer.current!.paste('s3cret'))
 
         expect(noVnc.pasted).toEqual(['s3cret'])
-        expect(noVnc.sent).toEqual(CTRL_V)
+        expect(noVnc.sent).toEqual(SHIFT_INSERT)
     })
 
     it('still sends every other key, Ctrl shortcuts included, to the machine', async () => {
