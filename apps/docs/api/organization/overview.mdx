@@ -128,6 +128,8 @@ A call that times out may have gone through. Two fields let you send it again sa
 
 Creating a workspace, or restoring an archived one, past `workspaces.max` answers `409` with `workspace_limit_reached`. Archive a workspace to free its place, or have an owner raise the number in the console, under **Billing**: see [Change the number of workspaces](/organizations#change-the-number-of-workspaces). The API does not change your subscription.
 
+During the [free trial](/organizations#free-trial), `workspaces.max` is `1`, and the API never ends the trial: resizing a workspace to a Medium or Large machine is refused with the reason `organizationTrialEnds`. An owner ends the trial from **Billing** in the console.
+
 ## Credit
 
 Amounts you send are whole credits: one credit is $0.01, so 10,000 credits are $100. A single call moves from 1 to 10,000,000 credits.

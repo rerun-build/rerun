@@ -23,8 +23,8 @@ Start from the price of the [white label page](https://rerun.build/white-label),
   <Step title="Choose how many client workspaces">
     From 5 to 60: slide along the price tiers, or add and remove one workspace at a time. The price per workspace and the total per month follow your count, see [Billing](#billing). For more than 60, talk to our team.
   </Step>
-  <Step title="Accept the terms and pay">
-    Tick the [Terms of Service](https://rerun.build/terms) and the [White Label Partner Terms](https://rerun.build/white-label-terms), then **Continue to payment**. You pay the first month on Stripe, by card, with your business details and VAT number. There is no free trial.
+  <Step title="Accept the terms and start your free trial">
+    Tick the [Terms of Service](https://rerun.build/terms) and the [White Label Partner Terms](https://rerun.build/white-label-terms), then **Start my free trial**. On Stripe you add a card, your business details and VAT number: nothing is charged today. See [Free trial](#free-trial).
   </Step>
 </Steps>
 
@@ -388,9 +388,23 @@ You pay every month, in US dollars and before tax, for the number of client work
 
 Model credit is not included: see [Credit](#credit). The [Pro apps](#pro-apps) slots you give your clients are added to the same bill: $9 a month for each WhatsApp Pro or LinkedIn Pro account, $3 for each coworker in Slack Pro. Their larger [machines](#machine-size) are added too: $20 a month for Medium and $70 for Large.
 
+### Free trial
+
+A new organization starts with a free trial of 5 days, card required. During the trial:
+
+- your organization holds **1 client workspace**, whatever number you chose. **New workspace** is greyed out once it is created. Everything else in the console works as usual.
+- one [Pro apps](#pro-apps) account is free, over all your workspaces. A second account, or a Medium or Large [machine](#machine-size), ends the trial: the console says the amount charged today and asks you to confirm first.
+- every page of the console shows when the trial ends.
+
+At the end of the trial, your card is charged for the workspaces you chose, then every month. You get an email when the trial starts and the day before it ends. To open every workspace at once, click **Pay now** in **Billing** (or in the notice at the top of the console): the trial ends and the first month is charged today. You can change the number of workspaces in the same dialog.
+
+To stop, cancel from **Card and invoices** before the trial ends: nothing is charged, and the organization stops on the last day of the trial. If the card is refused at the end of the trial, the organization is suspended at once. In both cases, an organization that never paid is deleted 30 days after its trial ended (see [When the subscription ends](#when-the-subscription-ends)).
+
+One free trial per card: a card that already opened a trial is not charged and no organization opens, and you can subscribe with the first month paid instead. An organization that subscribes again after it ended never gets a new trial.
+
 ### Change the number of workspaces
 
-Click **Change**, pick a number and confirm.
+Click **Change**, pick a number and confirm. During the [free trial](#free-trial), this ends the trial and charges the first month today.
 
 - **Raising** it is charged today for the rest of the month, prorated, then at the new price every month. If your bank asks to confirm the payment, it opens over the page; until you confirm, nothing changes.
 - **Lowering** it takes the places away today, and the new price starts from your next invoice. Nothing is refunded for the current month. You cannot go under 5, nor under the number of workspaces you run: archive some first.
@@ -403,11 +417,11 @@ Above 60, write to [help@rerun.build](mailto:help@rerun.build).
 
 ### When a payment fails
 
-Stripe tries again over the next days and your owners get an email with the invoice to pay. The console says so on every page. If it stays unpaid, the organization is suspended.
+Stripe tries again over the next days and your owners get an email with the invoice to pay. The first payment after the [free trial](#free-trial) is the exception: refused, it suspends the organization at once, and paying the invoice brings it back. The console says so on every page. If it stays unpaid, the organization is suspended.
 
 ### When the subscription ends
 
-When a cancellation reaches its date, or an invoice stays unpaid, the organization is suspended: its workspaces stop and their machines are archived. Everything is kept for 90 days. Your owners get an email 14 days before the end, then the organization, its workspaces, their machines and their archives are deleted for good, with any credit left in them. Nothing is deleted sooner than 14 days after that email, and **Billing** shows the day.
+When a cancellation reaches its date, or an invoice stays unpaid, the organization is suspended: its workspaces stop and their machines are archived. Everything is kept for 90 days, or 30 days for an organization whose free trial ended without a payment. Your owners get an email 14 days before the end, then the organization, its workspaces, their machines and their archives are deleted for good, with any credit left in them. Nothing is deleted sooner than 14 days after that email, and **Billing** shows the day.
 
 Until then, **Subscribe again** in **Billing** brings it all back, for at least as many workspaces as you have not archived. Paying an unpaid invoice does the same.
 
