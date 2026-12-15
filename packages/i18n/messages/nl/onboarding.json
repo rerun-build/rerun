@@ -144,6 +144,7 @@
     "view": {
         "title": "Hoe wil je je team zien?",
         "description": "Kies er een, je kunt altijd wisselen.",
+        "popular": "Populairst",
         "options": {
             "simple": {
                 "line": "Je coworkers in een lijst, de chat ernaast."

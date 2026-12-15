@@ -144,6 +144,7 @@
     "view": {
         "title": "您想如何檢視您的團隊？",
         "description": "選擇一種，隨時都可以切換。",
+        "popular": "最受歡迎",
         "options": {
             "simple": {
                 "line": "您的同事以清單呈現，聊天就在旁邊。"

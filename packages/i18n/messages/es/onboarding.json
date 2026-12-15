@@ -144,6 +144,7 @@
     "view": {
         "title": "¿Cómo quieres ver a tu equipo?",
         "description": "Elige una, puedes cambiar cuando quieras.",
+        "popular": "Más popular",
         "options": {
             "simple": {
                 "line": "Tus coworkers en una lista, con el chat al lado."
