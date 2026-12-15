@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import type { ModelMessage, streamText } from 'ai'
 import type { PromptCacheTtl, Provider } from '@rerun/contracts'
 import { CLI_PROVIDERS } from './types.js'
@@ -14,7 +15,18 @@ type SystemMessage = Extract<ModelMessage, { role: 'system' }>
 const ephemeral = (ttl: PromptCacheTtl = '1h'): ProviderOptions => ({ anthropic: { cacheControl: { type: 'ephemeral', ttl } } })
 
 // `model` only matters on OpenCode, whose caching is the one of the format the model is served on.
-type CachingInput = { system: SystemPrompt; messages: ModelMessage[]; sessionId: string; model?: string; ttl?: PromptCacheTtl }
+// `cacheKey` routes the request to an OpenAI cache: the conversation's by default.
+type CachingInput = { system: SystemPrompt; messages: ModelMessage[]; sessionId: string; model?: string; ttl?: PromptCacheTtl; cacheKey?: string }
+
+/**
+ * A run nobody waits on (a routine, a webhook, a coworker's call) opens a session of its own, so a key
+ * per session sends its first call to a cache nothing has written yet. Its coworker's other such runs
+ * send the same instructions and tools: one key for all of them sends that first call to the cache
+ * their previous run left, read at a tenth of the price.
+ */
+export function unattendedCacheKey(agentId: string, stableSystem: string, toolNames: string[]): string {
+    return `pck_${createHash('sha256').update([agentId, stableSystem, ...[...toolNames].sort()].join('\n')).digest('hex').slice(0, 40)}`
+}
 type CachingOutput = { system?: string | SystemMessage[]; messages: ModelMessage[]; providerOptions?: ProviderOptions }
 
 function systemMessages(system: SystemPrompt, providerOptions?: ProviderOptions): SystemMessage[] {
@@ -35,7 +47,7 @@ export function withTailBreakpoint(messages: ModelMessage[], ttl?: PromptCacheTt
     })
 }
 
-export function applyCaching(runProvider: Provider, { system, messages, sessionId, model = '', ttl }: CachingInput): CachingOutput {
+export function applyCaching(runProvider: Provider, { system, messages, sessionId, model = '', ttl, cacheKey }: CachingInput): CachingOutput {
     const provider = behaviourOf(runProvider, model)
     if (provider === 'anthropic') return { system: systemMessages(system, ephemeral()), messages: withTailBreakpoint(messages, ttl) }
 
@@ -43,7 +55,7 @@ export function applyCaching(runProvider: Provider, { system, messages, sessionI
     // (for an Anthropic model on the user's OpenRouter key) mark each one on the way out. The cache
     // key routes every request of a session to the same OpenAI cache, and OpenRouter reads it as its
     // sticky routing key when no `session_id` is given.
-    if (provider === 'openai' || provider === 'openrouter') return { system: systemMessages(system), messages, providerOptions: { openai: { promptCacheKey: sessionId } } }
+    if (provider === 'openai' || provider === 'openrouter') return { system: systemMessages(system), messages, providerOptions: { openai: { promptCacheKey: cacheKey ?? sessionId } } }
     if (provider === 'rerun') return { system: systemMessages(system), messages }
 
     // The two CLIs take the prompt through their own settings (`systemPrompt` on Claude,

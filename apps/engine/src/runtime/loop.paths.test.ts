@@ -842,6 +842,18 @@ describe('run loop paths', () => {
         })
     })
 
+    it('sends an OpenAI model the coworker’s cache key on a routine, and the conversation’s in a chat', async () => {
+        stream.parts = textTurn('Done.')
+        const routine = await run('send the digest', { override: { provider: 'openai' }, trigger: { source: 'schedule', slug: 'digest', name: 'Morning digest' } })
+        const routineCalls = stream.calls.length
+        const chat = await run('hello', { override: { provider: 'openai' } })
+        const keyOf = (call: Record<string, unknown> | undefined) => (call?.providerOptions as { openai?: { promptCacheKey?: string } } | undefined)?.openai?.promptCacheKey
+
+        expect(keyOf(stream.calls[0])).toMatch(/^pck_[0-9a-f]{40}$/)
+        expect(keyOf(stream.calls[0])).not.toBe(routine.sessionId)
+        expect(keyOf(stream.calls[routineCalls])).toBe(chat.sessionId)
+    })
+
     it('keeps the reason a provider gave for turning the request down', async () => {
         const reason = 'tools.0.custom.input_schema: input_schema does not support oneOf, allOf, or anyOf at the top level'
         const refusal = new APICallError({

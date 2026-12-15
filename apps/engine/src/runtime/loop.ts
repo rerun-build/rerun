@@ -344,7 +344,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
 
         const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, userTurn(modelTurnText(userText, shared, author), context)]
 
-        const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl })
+        const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl, cacheKey: prepared.cacheKey })
         const providerOptions = mergeProviderOptions(requestProviderOptions(provider, model, effort, cached.providerOptions), resumeThreadId ? { 'codex-app-server': { threadId: resumeThreadId } } : undefined)
         // The screenshots go back in on each step, and on Anthropic the breakpoint of the tail moves with it.
         const sentMessages = (messages: ModelMessage[]): ModelMessage[] => {

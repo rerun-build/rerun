@@ -5,7 +5,7 @@ import type { RunModel } from '../../agents/availability.js'
 import { hasBackups, servedRunModel, switchOpeningTurn } from '../../agents/backups.js'
 import { codexThreadToResume } from '../../agents/codex-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
-import { applyCaching } from '../../agents/caching.js'
+import { applyCaching, unattendedCacheKey } from '../../agents/caching.js'
 import { resolveModel, type ModelOverride } from '../../agents/providers.js'
 import { requestProviderOptions, runEffort } from '../../agents/reasoning.js'
 import { CALL_EFFORT } from '../call/call-session.js'
@@ -214,8 +214,9 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // The calls of a held tool go out under the name of the tool that runs them: the rebuilt request too.
     const wires = [...(heldBackMcp ? [mcpWire(heldBackMcp)] : []), ...(heldBackTools ? [toolWire(heldBackTools)] : [])]
     const heldCalls = wires.length > 0 ? heldCallMiddleware(wires) : null
+    const cacheKey = stateInSystem ? unattendedCacheKey(agent.id, sentSystem.stable, sentNames ?? Object.keys(tools)) : undefined
     const lastCall = (): LastCall => {
-        const caching = (messages: ModelMessage[]) => applyCaching(provider, { system: sentSystem, messages, sessionId, model, ttl: agent.promptCacheTtl })
+        const caching = (messages: ModelMessage[]) => applyCaching(provider, { system: sentSystem, messages, sessionId, model, ttl: agent.promptCacheTtl, cacheKey })
         const { system: cachedSystem, providerOptions } = caching([])
         const opened = resolveModel(agent, state.runOverride, tools, undefined, { system: systemText, sessionId, effort })
         return { model: heldCalls ? wrapLanguageModel({ model: opened.model, middleware: heldCalls }) : opened.model, system: cachedSystem, tools, activeTools: sentNames, providerOptions: requestProviderOptions(provider, model, effort, providerOptions), messagesOf: conversation => caching(repairToolPairs(withToolResultsInToolMessages(conversation))).messages }
@@ -241,5 +242,5 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // hold nothing the thread has not seen.
     const resumeThreadId = runtime.keepsThread ? codexThreadToResume(agent.id, sessionId, connection?.id ?? RERUN_CONNECTION_ID, await lastMessageId(agent.id, sessionId)) : undefined
 
-    return { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackMcp, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId, memberInstructionsP, preparedSince, heldCalls, compactWhenIdle }
+    return { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackMcp, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId, memberInstructionsP, preparedSince, heldCalls, compactWhenIdle, cacheKey }
 }
