@@ -75,7 +75,7 @@ describe('the computer socket', () => {
         await vi.waitFor(async () => expect((await listComputerViews())[0]).toMatchObject({ ...computer, online: true, paused: false, appVersion: '0.3.0', protocol: REMOTE_PROTOCOL_MAX, capabilities: ['shell', 'files', 'jobs'] }))
         const [view] = await listComputerViews()
         expect(view.facts).toMatchObject({ os: 'mac', shell: 'zsh' })
-        expect(view.settings).toEqual({ mode: 'remember', unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false, screenGrants: [] })
+        expect(view.settings).toEqual({ mode: 'remember', unattended: true, allowedPrograms: [], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [] })
         expect(liveConnectionCount()).toBe(1)
         await fake.close()
         await vi.waitFor(async () => expect((await listComputerViews())[0]?.online).toBe(false))

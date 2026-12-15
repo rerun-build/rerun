@@ -7,6 +7,7 @@ import { workspaceDir } from '../../config/paths.js'
 import { fileSize, readByteStream, writeStream } from '../../files/store.js'
 import { grantedPaths } from '../../remote/access.js'
 import { fileDecision } from '../../remote/file-access.js'
+import { coworkerView } from '../../remote/policy.js'
 import { liveConnection } from '../../remote/registry.js'
 import type { RemoteConnection } from '../../remote/connection.js'
 import type { RunContext } from '../../runtime/context.js'
@@ -47,7 +48,7 @@ export function remoteFileTools(ctx: RunContext): ToolSet {
 
     // The scope the computer checks the path against, or why it is not reachable yet.
     async function scopeFor(target: Ready, path: string) {
-        const decision = fileDecision(target.view, path, await grantedPaths(ctx, target.view.handle))
+        const decision = fileDecision(coworkerView(target.view, ctx.agent.id), path, await grantedPaths(ctx, target.view.handle))
         if (decision.kind === 'ask') return { refusal: needsApproval(target.view, decision.path, decision.sensitive) }
         return { scope: { roots: decision.roots, sensitiveOk: decision.sensitiveOk }, path: decision.path }
     }

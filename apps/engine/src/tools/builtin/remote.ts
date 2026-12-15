@@ -5,8 +5,8 @@ import { newId } from '../../lib/ids.js'
 import { commandGranted, takeUpKeptScreen } from '../../remote/access.js'
 import { codexMcpApprovalNote, codexMcpRefusals } from '../../remote/codex-mcp-approval.js'
 import { refusedCommand } from '../../remote/command-policy.js'
-import { fileDecision } from '../../remote/file-access.js'
-import { commandVerdict } from '../../remote/policy.js'
+import { fileDecision, inAskAlwaysFolder } from '../../remote/file-access.js'
+import { commandVerdict, coworkerView } from '../../remote/policy.js'
 import { listComputerViews, liveConnection } from '../../remote/registry.js'
 import { callFailure, displayOff, findComputer, unavailable, unknownComputer } from './remote-common.js'
 import { remoteFileTools } from './remote-files.js'
@@ -53,10 +53,12 @@ function summary(view: RemoteComputerView) {
     }
 }
 
+// Nothing to keep for what "Always asks" holds back: it would ask again anyway.
 function alwaysOffer(view: RemoteComputerView, commands: string[], paths: string[]): ComputerAlways | null {
     if (view.settings.mode !== 'remember') return null
     if (commands.length > 0) {
         if (paths.length > 0) return null
+        if (commands.some(command => !asksForNothingMore(view, command))) return null
         const program = alwaysAllowFor(commands, shellOfComputer(view.facts?.shell))
         return program ? { rule: 'program', value: program.program, interpreter: program.interpreter } : null
     }
@@ -65,14 +67,23 @@ function alwaysOffer(view: RemoteComputerView, commands: string[], paths: string
     const resolved = paths.map(path => resolveRemotePath(path, facts.workDir, facts.os, facts.homeDir))
     if (resolved.some(path => isSensitiveRemotePath(path, facts.os, facts.homeDir))) return null
     const folders = [...new Set(resolved.map(remoteParentOf))]
-    return folders.length === 1 ? { rule: 'folder', value: folders[0]!, interpreter: false } : null
+    return folders.length === 1 && !inAskAlwaysFolder(view, folders[0]!) ? { rule: 'folder', value: folders[0]!, interpreter: false } : null
 }
+
+function asksForNothingMore(view: RemoteComputerView, command: string): boolean {
+    const verdict = commandVerdict(view, command)
+    return !verdict.asksAlways && !verdict.hidesAsksAlways
+}
+
+// A folder under "Always asks" holds back the commands run in it, and the files of the file tools.
+const heldCwd = (view: RemoteComputerView, cwd: string | undefined): boolean => !!cwd && !!view.facts && inAskAlwaysFolder(view, cwd)
 
 // Everything the card would ask for already goes through without a yes, by the same rules remote_exec
 // and the file tools apply: a card there would ask for nothing and could offer nothing to keep.
-function letsThrough(view: RemoteComputerView, commands: string[], paths: string[]): boolean {
+function letsThrough(view: RemoteComputerView, commands: string[], paths: string[], cwd: string | undefined): boolean {
     if (commands.length + paths.length === 0) return false
     if (paths.length > 0 && !view.facts) return false
+    if (commands.length > 0 && heldCwd(view, cwd)) return false
     return commands.every(command => !refusedCommand(command, view) && commandVerdict(view, command).allowed) && paths.every(path => fileDecision(view, path, []).kind === 'allowed')
 }
 
@@ -180,15 +191,16 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                 label: z.string().max(200).optional().describe('A short name for the job, shown to the user'),
             }),
             execute: async ({ computer, command, cwd, timeoutSeconds, background, label }) => {
-                const { view, known } = await findComputer(computer)
-                if (!view) return unknownComputer(computer, known)
+                const { view: found, known } = await findComputer(computer)
+                if (!found) return unknownComputer(computer, known)
+                const view = coworkerView(found, ctx.agent.id)
                 const refused = refusedCommand(command, view)
                 if (refused) return `Not run: ${refused}. Tell the user to run it themselves on #${view.handle} if they want it.`
                 const busy = unavailable(view)
                 if (busy) return busy
                 if (ctx.unattended && !view.settings.unattended) return `Not run: #${view.handle} only takes work while someone is in the chat (its owner switched off work without anyone there). Tell the user in your report.`
                 const verdict = commandVerdict(view, command)
-                if (!verdict.allowed && !(await commandGranted(ctx, view.handle, command, cwd, view.facts))) {
+                if ((!verdict.allowed || heldCwd(view, cwd)) && !(await commandGranted(ctx, view.handle, command, cwd, view.facts))) {
                     const why = verdict.analysis.opaque ? ' It hides what it runs from the approval (a substitution, a shell or a program that starts others, a variable assigned before the program, a program named by its path), so it asks every time: prefer a plain command, the program by its name, when you can.' : ''
                     return {
                         status: 'needs_approval',
@@ -239,8 +251,9 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
             // The card reads what "Always allow" would keep from here: the program named the way this
             // computer's shell names it, or the folder, and only where the owner's rules are kept at all.
             // The screen offers no "always allow": its card keeps a window for longer instead.
-            execute: async ({ computer, commands = [], paths = [], screen }) => {
-                const { view, known } = await findComputer(computer)
+            execute: async ({ computer, commands = [], paths = [], cwd, screen }) => {
+                const { view: found, known } = await findComputer(computer)
+                const view = found && coworkerView(found, ctx.agent.id)
                 // Thrown, as every card that would be of no use: no card shows and the turn goes on.
                 if (screen && commands.length === 0 && paths.length === 0) {
                     if (!view) throw new Error(unknownComputer(computer, known))
@@ -256,7 +269,7 @@ export function remoteComputerTools(ctx: RunContext): ToolSet {
                     const lasting = { agentId: ctx.agent.id, agentName: ctx.agent.config.name, routines: view.settings.unattended }
                     return { ...hitlAck(ctx.turnOrder), card: { computerId: view.id, always: null, window: checked.window, lasting } }
                 }
-                if (view && letsThrough(view, commands, paths)) {
+                if (view && letsThrough(view, commands, paths, cwd)) {
                     const why = view.settings.mode === 'full' ? 'has full access' : 'already lets these through: always allowed by its owner'
                     throw new Error(`Not asked: #${view.handle} ${why}, so they need no yes. Run them now with remote_exec or the remote_file tools, without a card.`)
                 }

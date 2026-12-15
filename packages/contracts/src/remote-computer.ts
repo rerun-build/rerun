@@ -482,6 +482,14 @@ export const remoteScreenGrantSchema = z.object({
 export type RemoteScreenGrant = z.infer<typeof remoteScreenGrantSchema>
 export const SCREEN_GRANTS_MAX = 100
 
+// A coworker's own mode on one computer, over the computer's, until `expiresAt` (null: until changed).
+export const remoteCoworkerApprovalSchema = z.object({ agentId: z.string().min(1).max(128), mode: remoteAccessModeSchema, expiresAt: z.string().datetime().nullable() })
+export type RemoteCoworkerApproval = z.infer<typeof remoteCoworkerApprovalSchema>
+
+const coworkerApprovals = z.array(remoteCoworkerApprovalSchema).max(200)
+// Programs by their name, or folders, that still ask a coworker that has a mode of its own.
+const askAlways = z.array(z.string().min(1).max(4096)).max(200)
+
 export const remoteComputerSettingsSchema = z.object({
     mode: remoteAccessModeSchema.default('remember'),
     // Schedules, triggers and calls between coworkers may use it, with no one in the chat.
@@ -490,6 +498,8 @@ export const remoteComputerSettingsSchema = z.object({
     allowedFolders: z.array(z.string().min(1).max(4096)).max(200).default([]),
     screenAlways: z.boolean().default(false),
     screenGrants: z.array(remoteScreenGrantSchema).max(SCREEN_GRANTS_MAX).default([]),
+    coworkers: coworkerApprovals.default([]),
+    askAlways: askAlways.default([]),
 })
 export type RemoteComputerSettings = z.infer<typeof remoteComputerSettingsSchema>
 
@@ -522,6 +532,8 @@ export const remoteComputerSettingsPatchSchema = z.object({
     allowedPrograms: z.array(z.string().min(1).max(128)).max(500).optional(),
     allowedFolders: z.array(z.string().min(1).max(4096)).max(200).optional(),
     screenAlways: z.boolean().optional(),
+    coworkers: coworkerApprovals.optional(),
+    askAlways: askAlways.optional(),
 })
 export type RemoteComputerSettingsPatch = z.infer<typeof remoteComputerSettingsPatchSchema>
 

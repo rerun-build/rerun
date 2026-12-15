@@ -45,6 +45,22 @@ describe('/remote/computers', () => {
         expect(await readComputers()).toHaveLength(1)
     })
 
+    it('reads a file of an engine that had no mode per coworker, and keeps its settings when one is added', async () => {
+        await mkdir(remoteDir(), { recursive: true })
+        const previous = { id: 'c1', handle: 'studio-pc', name: 'Studio PC', settings: { mode: 'ask', unattended: false, allowedPrograms: ['ffmpeg'], allowedFolders: ['/Volumes/Rushes'], screenAlways: true } }
+        await writeFile(remoteComputersPath(), JSON.stringify({ computers: [previous] }))
+        expect((await readComputers())[0]?.settings).toEqual({ ...previous.settings, screenGrants: [], coworkers: [], askAlways: [] })
+        const coworkers = [{ agentId: 'foreman', mode: 'full', expiresAt: '2026-12-22T10:00:00.000Z' }]
+        const res = await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC', settings: { coworkers, askAlways: ['git'] } })
+        expect((await res.json()).settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'] })
+        expect(JSON.parse(await readFile(remoteComputersPath(), 'utf8')).computers[0].settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'] })
+    })
+
+    it('refuses a coworker mode out of shape', async () => {
+        expect((await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'S', settings: { coworkers: [{ agentId: 'a', mode: 'yolo', expiresAt: null }] } })).status).toBe(400)
+        expect((await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'S', settings: { coworkers: [{ agentId: 'a', mode: 'full', expiresAt: 'tomorrow' }] } })).status).toBe(400)
+    })
+
     it('refuses a handle that could not be written as #handle, and settings out of shape', async () => {
         expect((await send('PUT', '/remote/computers/c1', { handle: 'Studio PC', name: 'Studio PC' })).status).toBe(400)
         expect((await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: '' })).status).toBe(400)

@@ -4,7 +4,7 @@ import { engineSlug, agentScriptInputSchema, providerSchema, scriptOfInput, scri
 import { deleteSchedule, listSchedules, readSchedule, scheduleExists, updateScheduleAt, writeSchedule } from '../../schedules/loader.js'
 import { isValidCron, isValidTimezone, nextRunAt, scheduleTimingText, scheduleWeeksText, scheduleZoneText, weeksRefusal } from '../../schedules/cron.js'
 import { isValidScriptFolder } from '../../schedules/script-run.js'
-import { computerSettingsRefusal } from '../../remote/policy.js'
+import { computerSettingsRefusal, coworkerView } from '../../remote/policy.js'
 import { scriptComputer } from '../../schedules/script-remote.js'
 import { remoteComputersEnabled } from '../../config/env.js'
 import { refusedCommand } from '../../remote/command-policy.js'
@@ -74,7 +74,7 @@ async function settledScript(ctx: RunContext, command: string, input: AgentScrip
     if (refused) return { refusal: `Not set up on #${view.handle}: ${refused}.` }
     const script = scriptOfInput(input, current, view.id)
     if ('error' in script) return { refusal: `${script.error}; nothing changed.` }
-    return { script, warning: computerSettingsRefusal(view, command) }
+    return { script, warning: computerSettingsRefusal(coworkerView(view, ctx.agent.id), command) }
 }
 
 function savedScript(action: string, slug: string, warning: string | null): string {

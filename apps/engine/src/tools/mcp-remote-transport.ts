@@ -7,7 +7,7 @@ import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import type { RemoteConnection } from '../remote/connection.js'
 import { listComputerViews, liveConnection } from '../remote/registry.js'
-import { computerRefusal } from '../remote/policy.js'
+import { computerRefusal, coworkerView } from '../remote/policy.js'
 
 export type RemoteStdioServer = { name: string; command: string; args: string[]; env: Record<string, string>; runsOn: string }
 
@@ -48,7 +48,8 @@ export class RemoteStdioTransport implements Transport {
         const asFile = (value: string) => value.includes('${file:')
         const unreadable = this.server.args.some(asFile) ? 'one of its arguments' : Object.entries(this.server.env).find(([, value]) => asFile(value))?.[0]
         if (unreadable) throw new Error(`${this.server.name} reads a secret as a file (${unreadable}), which a server on #${view.handle} cannot: pass it as a variable instead.`)
-        const refusal = computerRefusal(view, command)
+        // Every coworker shares the server: it follows the computer, with nothing of "Always asks".
+        const refusal = computerRefusal(coworkerView(view, null), command)
         if (refusal) throw new Error(refusal)
         const connection = liveConnection(view.id)
         if (!connection) throw new Error(`#${view.handle} was offline: the ${productName()} app is not running on it, or it is asleep.`)

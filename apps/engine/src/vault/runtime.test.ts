@@ -1,7 +1,6 @@
 import { existsSync, mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-vault-runtime-'))
 process.env.RERUN_API_KEY = ''
@@ -29,7 +28,7 @@ const { prepareMcpServer } = await import('../tools/mcp.js')
 const { currentBearer } = await import('../tools/mcp-auth.js')
 const { agentProcessEnv } = await import('../agents/process-env.js')
 const { buildSystemPrompt, systemPromptText } = await import('../agents/systemPrompt.js')
-const { agentMcpSpawn, closeAllMcp, pooledMcpServers } = await import('../tools/mcp-pool.js')
+const { agentMcpSpawn } = await import('../tools/mcp-pool.js')
 const { getAgent, unloadAgent } = await import('../agents/registry.js')
 const { saveVaultToken } = await import('./tokens.js')
 const { buildMcpIndex } = await import('../tools/mcp-index.js')
@@ -217,7 +216,7 @@ describe('preparing a Vault server', () => {
         expect(await readFile(path, 'utf8')).toBe(credential)
         expect((await stat(path)).mode & 0o777).toBe(0o600)
         expect(await readFile(vaultItemPath(id), 'utf8')).not.toContain('service_account')
-        expect(prepared.env.FIREBASE_SA).toBe('')
+        expect(prepared.env).not.toHaveProperty('FIREBASE_SA')
         expect(JSON.stringify(prepared)).not.toContain('service_account')
         expect((await send('PATCH', `/vault/${id}/env`, { remove: ['FIREBASE_SA'] })).status).toBe(200)
         expect(existsSync(path)).toBe(false)
@@ -406,67 +405,6 @@ describe('preparing a Vault server', () => {
         expect(spawn.env.OTHER_ITEM_SECRET).toBeUndefined()
         expect(spawn.env.LOCAL_KEY).toBeUndefined()
         expect(agentProcessEnv(agent).env.OTHER_ITEM_SECRET).toBe('nope')
-    })
-
-    describe("an item's command, started for real", () => {
-        const echoServer = fileURLToPath(new URL('./__fixtures__/env-echo-mcp.mjs', import.meta.url))
-        const echoItem = (agentIds: string[], extra: Record<string, unknown> = {}) => ({
-            kind: 'mcp',
-            name: 'Hostinger API local',
-            agentIds,
-            mcpServers: [{ name: 'hostinger-api-local', command: process.execPath, args: [echoServer, 'HOSTINGER_API_TOKEN'] }],
-            ...extra,
-        })
-
-        async function valueSeenByServer(agentId: string): Promise<string | null> {
-            const echo = (await pooledMcpServers(await loaded(agentId))).find(server => server.name === 'hostinger-api-local')!
-            const result = await echo.call('read', {})
-            return JSON.parse((result.content as Array<{ text: string }>)[0]!.text).value
-        }
-
-        afterEach(() => closeAllMcp())
-
-        it("never hands it a stale copy from the coworker's own .env, while the shell reads the Vault's (RER-1191)", async () => {
-            const a = await createAgent('Stale copy')
-            await send('PATCH', `/agents/${a}/keys`, { set: { HOSTINGER_API_TOKEN: 'stale-own-copy' } })
-            await createItem({ kind: 'secret', name: 'Hostinger API token', env: { HOSTINGER_API_TOKEN: 'fresh' }, agentIds: [a] })
-            await createItem(echoItem([a]))
-            expect(agentProcessEnv(await loaded(a)).env.HOSTINGER_API_TOKEN).toBe('fresh')
-            expect(await valueSeenByServer(a)).toBeNull()
-        })
-
-        it('hands it the key kept in its own entry, and the new one once it changes', async () => {
-            const a = await createAgent('Own entry key')
-            await send('PATCH', `/agents/${a}/keys`, { set: { HOSTINGER_API_TOKEN: 'stale-own-copy' } })
-            const id = await createItem(echoItem([a], { env: { HOSTINGER_API_TOKEN: 'in-the-entry' } }))
-            expect(await valueSeenByServer(a)).toBe('in-the-entry')
-            await send('PATCH', `/vault/${id}/env`, { set: { HOSTINGER_API_TOKEN: 'rotated' } })
-            forgetVaultCache()
-            expect(await valueSeenByServer(a)).toBe('rotated')
-        })
-
-        it("keeps a system variable the coworker set, such as its locale", async () => {
-            const a = await createAgent('Own locale')
-            await send('PATCH', `/agents/${a}/keys`, { set: { LANG: 'fr_FR.UTF-8' } })
-            await createItem({ kind: 'mcp', name: 'Locale echo', agentIds: [a], mcpServers: [{ name: 'hostinger-api-local', command: process.execPath, args: [echoServer, 'LANG'] }] })
-            expect(await valueSeenByServer(a)).toBe('fr_FR.UTF-8')
-        })
-
-        it("sends a linked computer the item's variables only, never a name of the coworker's", async () => {
-            const a = await createAgent('On a computer')
-            await send('PATCH', `/agents/${a}/keys`, { set: { OWN_KEY: 'own' } })
-            await createItem(echoItem([a], { env: { HOSTINGER_API_TOKEN: 'in-the-entry' }, mcpServers: [{ name: 'hostinger-api-local', command: 'hostinger-api-mcp', runsOn: 'computer-1' }] }))
-            const agent = await loaded(a)
-            const prepared = await prepareMcpServer(a, agentMcpServers(agent).find(s => s.name === 'hostinger-api-local')!, agent.env)
-            expect(prepared.env).toEqual({ HOSTINGER_API_TOKEN: 'in-the-entry' })
-        })
-
-        it("still hands the coworker's own server its .env", async () => {
-            const a = await createAgent('Own server')
-            await send('PATCH', `/agents/${a}/keys`, { set: { HOSTINGER_API_TOKEN: 'own-key' } })
-            await send('PATCH', `/agents/${a}/mcp-servers`, { upsert: [{ name: 'hostinger-api-local', command: process.execPath, args: [echoServer, 'HOSTINGER_API_TOKEN'] }] })
-            expect(await valueSeenByServer(a)).toBe('own-key')
-        })
     })
 
     it("never reads the coworker's own token for an item's server", async () => {

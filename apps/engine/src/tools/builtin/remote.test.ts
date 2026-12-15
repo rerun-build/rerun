@@ -217,8 +217,37 @@ describe('the rules of the computer', () => {
     })
 })
 
+describe('"Always asks" for a coworker with a mode of its own', () => {
+    const handlers = { 'exec.run': ({ command }: Record<string, unknown>) => ran(String(command)) }
+    const own = (mode: 'remember' | 'full', askAlways: string[]) => upsertComputer(studio, { mode: 'ask', coworkers: [{ agentId: 'a1', mode, expiresAt: null }], askAlways })
+
+    it('asks for a command run in one of its folders, in full access, until a yes covers it', async () => {
+        await own('full', ['/Volumes/Clients'])
+        const computer = await connect({ handlers })
+        expect(await run('remote_exec', { computer: '#studio-pc', command: 'ls', cwd: '/Volumes/Clients/acme' })).toMatchObject({ status: 'needs_approval' })
+        expect(await run('remote_exec', { computer: '#studio-pc', command: 'ls', cwd: '/Volumes/Rushes' })).toMatch(/^#studio-pc · exit 0/)
+        granted.commands.add('studio-pc:ls')
+        expect(await run('remote_exec', { computer: '#studio-pc', command: 'ls', cwd: '/Volumes/Clients/acme' })).toMatch(/^#studio-pc · exit 0/)
+        expect(computer.requests).toHaveLength(2)
+    })
+
+    it('shows the card for a command in one of its folders, rather than saying it needs none', async () => {
+        await own('full', ['/Volumes/Clients'])
+        await connect()
+        expect(((await run('request_computer_access', { computer: '#studio-pc', reason: 'x', commands: ['ls'], cwd: '/Volumes/Clients' })) as { status: string }).status).toBe('delivered')
+    })
+
+    it('offers no "always" for what it holds back', async () => {
+        await own('remember', ['git', '/Volumes/Clients'])
+        await connect()
+        expect(((await run('request_computer_access', { computer: '#studio-pc', reason: 'x', commands: ['git push'] })) as { card: unknown }).card).toEqual({ computerId: 'c1', always: null })
+        expect(((await run('request_computer_access', { computer: '#studio-pc', reason: 'x', paths: ['/Volumes/Clients/acme/a.pdf'] })) as { card: unknown }).card).toEqual({ computerId: 'c1', always: null })
+        expect(((await run('request_computer_access', { computer: '#studio-pc', reason: 'x', commands: ['ffmpeg -version'] })) as { card: unknown }).card).toEqual({ computerId: 'c1', always: { rule: 'program', value: 'ffmpeg', interpreter: false } })
+    })
+})
+
 describe('request_computer_access', () => {
-    it('is a card: it hands back the delivery note and what "Always allow" would keep there', async () => {
+    it('is a card:it hands back the delivery note and what "Always allow" would keep there', async () => {
         await connect()
         const result = (await run('request_computer_access', { computer: '#studio-pc', reason: 'Encode', commands: ['ffmpeg -i a.mov a.mp4'] })) as { status: string; card: unknown }
         expect(result.status).toBe('delivered')
