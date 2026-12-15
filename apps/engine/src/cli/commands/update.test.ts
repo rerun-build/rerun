@@ -178,6 +178,10 @@ beforeEach(() => {
     state.previousTarget = null
     state.pruned = []
     state.layoutWritten = []
+    // The engine is not running here: the restart does not wait for it (see update.restart.test.ts).
+    vi.stubGlobal('fetch', async () => {
+        throw new TypeError('fetch failed', { cause: Object.assign(new Error('connect ECONNREFUSED 127.0.0.1:3000'), { code: 'ECONNREFUSED' }) })
+    })
     out = ''
     rmSync(RELEASES, { recursive: true, force: true })
     rmSync(lastUpdatePath(), { force: true })
@@ -192,6 +196,7 @@ beforeEach(() => {
 afterEach(() => {
     vi.restoreAllMocks()
     vi.unstubAllEnvs()
+    vi.unstubAllGlobals()
 })
 
 describe('updateCommand from a git checkout', () => {
@@ -207,6 +212,7 @@ describe('updateCommand from a git checkout', () => {
             INSTALL_DESKTOP,
             INSTALL_PIP,
             '<prepareDataDir>',
+            'command -v systemctl',
             'command -v systemctl',
             'command -v sudo',
             'sudo systemctl restart rerun',
@@ -316,7 +322,7 @@ describe('updateCommand from an artifact', () => {
         state.layout = RELEASE_LAYOUT
         await updateCommand(ARTIFACT_ARGS)
 
-        expect(state.calls).toEqual([...happyPath, 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
+        expect(state.calls).toEqual([...happyPath, 'command -v systemctl', 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
         expect(existsSync(RELEASES) || existsSync(STAGING)).toBe(false)
         expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: COMMIT })
         expect(out).toContain('downloaded 42 bytes, checksum ok')
@@ -347,7 +353,7 @@ describe('updateCommand from an artifact', () => {
         state.failing = ['sudo -n rm -rf /root/', 'sudo -n fstrim']
         await updateCommand(ARTIFACT_ARGS)
 
-        expect(state.calls).toEqual([...happyPath, 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
+        expect(state.calls).toEqual([...happyPath, 'command -v systemctl', 'command -v systemctl', 'command -v sudo', 'sudo systemctl restart rerun'])
         expect(readLastUpdate()).toMatchObject({ status: 'restarting', commit: COMMIT })
         expect(out).toContain('root cache sweep failed (continuing): sudo exited with 1')
         expect(out).toContain('fstrim failed (continuing): sudo exited with 1')

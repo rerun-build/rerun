@@ -195,6 +195,10 @@ hash; otherwise `400`. Answers:
   browser takeover is live, unless `force` is true
 - `200 { "started": false, "reason": "already-updating" }`
 
+A run, a command left running or a screen viewer that starts while the update downloads and installs holds
+the restart back until `GET /health` reports none, for 10 minutes at most. After that the engine restarts
+anyway. `force` skips this wait.
+
 ---
 
 ## Desktop

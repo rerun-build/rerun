@@ -114,7 +114,7 @@ describe('POST /update', () => {
         expect(spawned).toHaveLength(1)
         const [{ command, args, options, child }] = spawned
         expect(command).toBe(process.execPath)
-        expect(args).toEqual([process.argv[1], 'update'])
+        expect(args).toEqual([process.argv[1], 'update', '--force'])
         expect(options.detached).toBe(true)
         expect(options.env?.CI).toBe('true')
         expect(child.unrefCalled).toBe(true)

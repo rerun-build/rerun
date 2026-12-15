@@ -178,7 +178,9 @@ rerun mcp status <agentId>      Check an agent's MCP server connections
 rerun mcp logout <id> <server>  Clear a stored MCP token
 rerun doctor                    Check the data-dir without changing it (exits 1 on a failure)
 rerun unseal [--forget]         Put the sealed credentials back in clear (engine stopped)
-rerun update [--no-restart]     Pull, rebuild, migrate and restart the service (git checkout)
+rerun update [--no-restart] [--force]
+                                Pull, rebuild, migrate and restart the service (git checkout),
+                                once no run is in flight (10 min at most; --force: at once)
 rerun update --artifact <url> --sha256 <hex> --commit <sha>
                                 Install a prebuilt release, migrate and restart the service
 rerun rollback                  Go back to the previous release and restart the service (kept

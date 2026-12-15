@@ -48,7 +48,7 @@ updateRoutes.post('/', async c => {
     updating = true
 
     const logFd = openSync(resolve(dataDir(), 'update.log'), 'a')
-    const child = spawn(process.execPath, [process.argv[1]!, 'update', ...(artifact ? artifactArgs(artifact) : [])], {
+    const child = spawn(process.execPath, [process.argv[1]!, 'update', ...(force ? ['--force'] : []), ...(artifact ? artifactArgs(artifact) : [])], {
         detached: true,
         stdio: ['ignore', logFd, logFd],
         env: { ...process.env, CI: 'true' },

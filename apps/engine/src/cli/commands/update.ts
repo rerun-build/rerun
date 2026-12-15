@@ -1,10 +1,10 @@
-import { errorMessage } from '@rerun/contracts'
+import { errorMessage, isRecord, sleep } from '@rerun/contracts'
 import { spawn } from 'node:child_process'
 import { existsSync, lstatSync, mkdirSync, readlinkSync, realpathSync, rmSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { basename, dirname, resolve } from 'node:path'
 import { prepareDataDir } from '../../datadir/ladder.js'
-import { desktopEnabled } from '../../config/env.js'
+import { desktopEnabled, env } from '../../config/env.js'
 import { detectLayout, type Layout } from '../../runtime/layout.js'
 import { readLastUpdate, writeLastUpdate } from '../../runtime/last-update.js'
 import { CODEX_VERSION, installedCodexVersion } from '../../runtime/codex-cli.js'
@@ -249,7 +249,53 @@ function restartService(): void {
     process.stdout.write(`restarted ${service}\n`)
 }
 
-function finishUpdate(noRestart: boolean): void {
+const IDLE_POLL_MS = 5_000
+const HEALTH_TIMEOUT_MS = 2_000
+const IDLE_WAIT_MAX_MS = 10 * 60_000
+
+type EngineActivity = { activeRuns?: number; backgroundCommands?: number; desktopViewers?: number }
+
+const connectionRefused = (err: unknown): boolean => isRecord(err) && isRecord(err.cause) && err.cause.code === 'ECONNREFUSED'
+
+// Only a refused connection means the engine is down. A slow or broken answer comes from an engine
+// still there, likely busy, and is read again.
+async function readEngineActivity(): Promise<EngineActivity | 'down' | 'unknown'> {
+    try {
+        const res = await fetch(`http://127.0.0.1:${env().RERUN_PORT}/health`, { signal: AbortSignal.timeout(HEALTH_TIMEOUT_MS) })
+        return res.ok ? ((await res.json()) as EngineActivity) : 'unknown'
+    } catch (err) {
+        return connectionRefused(err) ? 'down' : 'unknown'
+    }
+}
+
+const atRest = (activity: EngineActivity): boolean => !activity.activeRuns && !activity.backgroundCommands && !activity.desktopViewers
+
+// The engine refused the update only if something ran when it was asked. A message sent during the
+// download and the swap started a run that the restart would kill (RER-1153), so the restart waits for
+// it, for a bounded time: the hub waits for the box to come back, and a box always busy still updates.
+async function waitForIdleEngine(): Promise<void> {
+    const deadline = Date.now() + IDLE_WAIT_MAX_MS
+    let waiting = false
+    for (;;) {
+        const activity = await readEngineActivity()
+        if (activity === 'down' || (activity !== 'unknown' && atRest(activity))) return
+        if (Date.now() >= deadline) {
+            process.stdout.write(`engine still busy after ${IDLE_WAIT_MAX_MS / 60_000} min: restarting\n`)
+            return
+        }
+        if (!waiting) {
+            const holding = activity === 'unknown' ? 'engine slow to answer /health' : `${activity.activeRuns ?? 0} run(s), ${activity.backgroundCommands ?? 0} background command(s), ${activity.desktopViewers ?? 0} screen viewer(s)`
+            process.stdout.write(`waiting for the engine to be at rest before restarting (${holding})\n`)
+        }
+        waiting = true
+        await sleep(IDLE_POLL_MS)
+    }
+}
+
+// The memory goes back to the host right before the restart, once the engine is at rest: freed while
+// a run works, the cache would only fill again.
+async function finishUpdate(noRestart: boolean, force: boolean): Promise<void> {
+    if (!noRestart && !force && hasCommand('systemctl')) await waitForIdleEngine()
     returnMemoryToHost()
     if (noRestart) {
         process.stdout.write('skipping restart (--no-restart)\n')
@@ -260,15 +306,16 @@ function finishUpdate(noRestart: boolean): void {
 
 export async function updateCommand(args: string[]): Promise<void> {
     const noRestart = args.includes('--no-restart')
+    const force = args.includes('--force')
     const artifact = parseArtifactArgs(args)
     const layout = detectLayout()
-    if (artifact) return updateFromArtifact(layout, artifact, noRestart)
+    if (artifact) return updateFromArtifact(layout, artifact, noRestart, force)
     if (layout.kind === 'image') throw new Error('this engine was installed from an image: pull the new image to update it')
     if (layout.kind === 'release') throw new Error('this engine was installed from a release artifact: pass --artifact <url> --sha256 <hex> --commit <sha>')
-    await updateFromGit(layout, noRestart)
+    await updateFromGit(layout, noRestart, force)
 }
 
-async function updateFromGit(layout: Layout, noRestart: boolean): Promise<void> {
+async function updateFromGit(layout: Layout, noRestart: boolean, force: boolean): Promise<void> {
     const root = layout.root
     run('git', ['pull', '--ff-only'], { cwd: root })
     run('pnpm', ['--filter', 'rerun-engine...', 'install', '--prod=false', '--frozen-lockfile'], { cwd: root })
@@ -301,7 +348,7 @@ async function updateFromGit(layout: Layout, noRestart: boolean): Promise<void> 
 
     await prepareDataDir()
     process.stdout.write('migrated data dir\n')
-    finishUpdate(noRestart)
+    await finishUpdate(noRestart, force)
 }
 
 // The space the updater owns, freed only when the disk is short: a box filled by its coworkers' data
@@ -335,7 +382,7 @@ const UPDATE_STAGING_DIR = '/var/tmp'
 // Every step that runs code runs the NEW release's bin.js: this process is the old release, and its
 // own CLI_ENTRY resolves into the old folder. The updater dies with the restart it triggers, so the
 // `restarting` mark is its last word; the engine that comes up on the new build settles it.
-async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart: boolean): Promise<void> {
+async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart: boolean, force: boolean): Promise<void> {
     if (layout.kind === 'image') throw new Error('an image does not take release artifacts: pull the new image instead')
     const root = layout.root
     const previousUpdate = readLastUpdate()
@@ -422,7 +469,7 @@ async function updateFromArtifact(layout: Layout, artifact: Artifact, noRestart:
         writeLastUpdate({ status: 'error', commit: artifact.commit, error: errorMessage(err) })
         throw err
     }
-    finishUpdate(noRestart)
+    await finishUpdate(noRestart, force)
 }
 
 // A dangling link counts: it was placed on purpose and `existsSync` would follow it to nothing.
