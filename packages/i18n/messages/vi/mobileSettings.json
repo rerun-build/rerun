@@ -30,7 +30,8 @@
         "environment": "Môi trường",
         "signOut": "Đăng xuất",
         "deleteAccount": "Xóa tài khoản",
-        "server": "Máy chủ"
+        "server": "Máy chủ",
+        "voice": "Giọng cuộc gọi"
     },
     "notifications": {
         "title": "Thông báo",
@@ -251,5 +252,11 @@
         "stopAsking": "Ngừng hỏi cho {label}",
         "managersOnly": "Chỉ quản trị viên hoặc người đã liên kết mới đổi được mục này",
         "needsEngine": "Dùng được khi máy chủ của workspace phản hồi"
+    },
+    "voice": {
+        "title": "Giọng cuộc gọi",
+        "phone": "Giọng điện thoại",
+        "preview": "Chào bạn, mình là {name}. Mình giúp gì được cho bạn?",
+        "previewPhone": "Chào bạn, đây là giọng nói của điện thoại bạn. Mình giúp gì được cho bạn?"
     }
 }

@@ -30,7 +30,8 @@
         "environment": "Umgebung",
         "signOut": "Abmelden",
         "deleteAccount": "Konto löschen",
-        "server": "Server"
+        "server": "Server",
+        "voice": "Anrufstimme"
     },
     "notifications": {
         "title": "Benachrichtigungen",
@@ -251,5 +252,11 @@
         "stopAsking": "Nicht mehr nach {label} fragen",
         "managersOnly": "Nur ein Admin oder die Person, die ihn verknüpft hat, kann das ändern",
         "needsEngine": "Verfügbar, sobald die Maschine des Workspace antwortet"
+    },
+    "voice": {
+        "title": "Anrufstimme",
+        "phone": "Telefonstimme",
+        "preview": "Hi, hier ist {name}. Was kann ich für dich tun?",
+        "previewPhone": "Hi, hier ist die Stimme deines Telefons. Was kann ich für dich tun?"
     }
 }

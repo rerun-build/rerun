@@ -30,7 +30,8 @@
         "environment": "Ambiente",
         "signOut": "Esci",
         "deleteAccount": "Elimina account",
-        "server": "Server"
+        "server": "Server",
+        "voice": "Voce della chiamata"
     },
     "notifications": {
         "title": "Notifiche",
@@ -251,5 +252,11 @@
         "stopAsking": "Smetti di chiedere per {label}",
         "managersOnly": "Solo un admin o chi l'ha collegato può modificarlo",
         "needsEngine": "Disponibile quando la macchina del workspace risponde"
+    },
+    "voice": {
+        "title": "Voce della chiamata",
+        "phone": "Voce del telefono",
+        "preview": "Ciao, sono {name}. Cosa posso fare per te?",
+        "previewPhone": "Ciao, sono la voce del tuo telefono. Cosa posso fare per te?"
     }
 }

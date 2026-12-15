@@ -30,7 +30,8 @@
         "environment": "Entorno",
         "signOut": "Cerrar sesión",
         "deleteAccount": "Eliminar cuenta",
-        "server": "Servidor"
+        "server": "Servidor",
+        "voice": "Voz de llamada"
     },
     "notifications": {
         "title": "Notificaciones",
@@ -251,5 +252,11 @@
         "stopAsking": "Dejar de preguntar por {label}",
         "managersOnly": "Solo un admin o la persona que la vinculó puede cambiar esto",
         "needsEngine": "Disponible cuando la máquina del workspace responda"
+    },
+    "voice": {
+        "title": "Voz de llamada",
+        "phone": "Voz del teléfono",
+        "preview": "Hola, soy {name}. ¿En qué puedo ayudarte?",
+        "previewPhone": "Hola, soy la voz de tu teléfono. ¿En qué puedo ayudarte?"
     }
 }

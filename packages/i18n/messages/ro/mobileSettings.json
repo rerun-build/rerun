@@ -30,7 +30,8 @@
         "environment": "Mediu",
         "signOut": "Deconectați-vă",
         "deleteAccount": "Ștergeți contul",
-        "server": "Server"
+        "server": "Server",
+        "voice": "Vocea apelului"
     },
     "notifications": {
         "title": "Notificări",
@@ -251,5 +252,11 @@
         "stopAsking": "Nu mai întrebați pentru {label}",
         "managersOnly": "Doar un administrator sau persoana care l-a conectat poate schimba asta",
         "needsEngine": "Disponibil când mașina spațiului de lucru răspunde"
+    },
+    "voice": {
+        "title": "Vocea apelului",
+        "phone": "Vocea telefonului",
+        "preview": "Bună, sunt {name}. Cu ce vă pot ajuta?",
+        "previewPhone": "Bună, aceasta este vocea telefonului dumneavoastră. Cu ce vă pot ajuta?"
     }
 }

@@ -30,7 +30,8 @@
         "environment": "환경",
         "signOut": "로그아웃",
         "deleteAccount": "계정 삭제",
-        "server": "서버"
+        "server": "서버",
+        "voice": "통화 음성"
     },
     "notifications": {
         "title": "알림",
@@ -251,5 +252,11 @@
         "stopAsking": "{label} 묻기 중지",
         "managersOnly": "관리자나 연결한 사람만 바꿀 수 있어요",
         "needsEngine": "워크스페이스의 머신이 응답하면 사용할 수 있어요"
+    },
+    "voice": {
+        "title": "통화 음성",
+        "phone": "휴대폰 음성",
+        "preview": "안녕하세요, {name} 여기 있어요. 무엇을 도와드릴까요?",
+        "previewPhone": "안녕하세요, 휴대폰 음성이에요. 무엇을 도와드릴까요?"
     }
 }

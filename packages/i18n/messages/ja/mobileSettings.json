@@ -30,7 +30,8 @@
         "environment": "環境",
         "signOut": "サインアウト",
         "deleteAccount": "アカウントを削除",
-        "server": "サーバー"
+        "server": "サーバー",
+        "voice": "通話の音声"
     },
     "notifications": {
         "title": "通知",
@@ -251,5 +252,11 @@
         "stopAsking": "{label}の確認を停止",
         "managersOnly": "変更できるのは、管理者またはリンクした本人だけです",
         "needsEngine": "ワークスペースのマシンが応答すると利用できます"
+    },
+    "voice": {
+        "title": "通話の音声",
+        "phone": "スマートフォンの音声",
+        "preview": "こんにちは、{name}です。何をお手伝いしましょうか？",
+        "previewPhone": "こんにちは、スマートフォンの音声です。何をお手伝いしましょうか？"
     }
 }

@@ -30,7 +30,8 @@
         "environment": "Environment",
         "signOut": "Sign out",
         "deleteAccount": "Delete account",
-        "server": "Server"
+        "server": "Server",
+        "voice": "Call voice"
     },
     "notifications": {
         "title": "Notifications",
@@ -164,7 +165,9 @@
         "preferences.linksRerun": "Option of the \"Open links in\" setting: links open inside the app. Keep {brand}: it becomes the product name.",
         "storage.grew": "Under a size: how much it grew over the last 7 days. {size} is already formatted, such as \"1.2 GB\".",
         "storage.otherCoworkers": "One line for the coworkers of the Boxes the person cannot see: their names stay hidden.",
-        "computers.endsIn": "On a button: how long a coworker keeps its own approval mode. {count} is a number, {unit} is minute, hour or day."
+        "computers.endsIn": "On a button: how long a coworker keeps its own approval mode. {count} is a number, {unit} is minute, hour or day.",
+        "voice.preview": "Sentence said out loud by the voice {name} when the user taps it to hear it, as a coworker picking up a phone call would.",
+        "voice.phone": "The phone's own built-in text-to-speech voice, used instead of the hub's voices."
     },
     "storage": {
         "title": "Storage",
@@ -272,5 +275,11 @@
         "stopAsking": "Stop asking for {label}",
         "managersOnly": "Only an admin or the person who linked it can change this",
         "needsEngine": "Available once the workspace's machine answers"
+    },
+    "voice": {
+        "title": "Call voice",
+        "phone": "Phone voice",
+        "preview": "Hi, it's {name}. What can I do for you?",
+        "previewPhone": "Hi, this is your phone's voice. What can I do for you?"
     }
 }

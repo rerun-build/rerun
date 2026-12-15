@@ -30,7 +30,8 @@
         "environment": "Omgeving",
         "signOut": "Uitloggen",
         "deleteAccount": "Account verwijderen",
-        "server": "Server"
+        "server": "Server",
+        "voice": "Gespreksstem"
     },
     "notifications": {
         "title": "Meldingen",
@@ -251,5 +252,11 @@
         "stopAsking": "Niet meer vragen voor {label}",
         "managersOnly": "Alleen een admin of degene die hem koppelde kan dit wijzigen",
         "needsEngine": "Beschikbaar zodra de machine van de workspace reageert"
+    },
+    "voice": {
+        "title": "Gespreksstem",
+        "phone": "Telefoonstem",
+        "preview": "Hoi, met {name}. Wat kan ik voor je doen?",
+        "previewPhone": "Hoi, dit is de stem van je telefoon. Wat kan ik voor je doen?"
     }
 }

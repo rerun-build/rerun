@@ -30,7 +30,8 @@
         "environment": "環境",
         "signOut": "登出",
         "deleteAccount": "刪除帳號",
-        "server": "伺服器"
+        "server": "伺服器",
+        "voice": "通話語音"
     },
     "notifications": {
         "title": "通知",
@@ -251,5 +252,11 @@
         "stopAsking": "停止詢問 {label}",
         "managersOnly": "只有管理員或連結此電腦的人可以變更",
         "needsEngine": "工作區的機器回應後即可使用"
+    },
+    "voice": {
+        "title": "通話語音",
+        "phone": "手機語音",
+        "preview": "你好，我是{name}。有什麼可以幫您？",
+        "previewPhone": "你好，我是您手機的語音。有什麼可以幫您？"
     }
 }

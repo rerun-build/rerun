@@ -96,6 +96,8 @@ export function CoworkerChat({ agentId, sessionId, knownGeneralId = null, focusM
                 onOpenDetails={() => router.push({ pathname: '/coworker/[id]', params: { id: agentId, name: coworker.name, from: 'chat' } })}
                 threads={general ? { waiting: pages.waitingThreads, onOpen: () => router.push({ pathname: '/threads', params: { to: agentId, name: coworker.name } }) } : undefined}
                 onResetGeneral={pages.onResetGeneral}
+                callable
+                onCall={() => router.push({ pathname: '/call/[id]', params: { id: agentId, name: coworker.name } })}
                 {...pages.threadActions}
             />
         </View>

@@ -30,7 +30,8 @@
         "environment": "Ortam",
         "signOut": "Çıkış yap",
         "deleteAccount": "Hesabı sil",
-        "server": "Sunucu"
+        "server": "Sunucu",
+        "voice": "Arama sesi"
     },
     "notifications": {
         "title": "Bildirimler",
@@ -251,5 +252,11 @@
         "stopAsking": "{label} için sormayı bırak",
         "managersOnly": "Bunu yalnızca bir yönetici veya bağlayan kişi değiştirebilir",
         "needsEngine": "Çalışma alanının makinesi yanıt verdiğinde kullanılabilir"
+    },
+    "voice": {
+        "title": "Arama sesi",
+        "phone": "Telefon sesi",
+        "preview": "Merhaba, ben {name}. Sizin için ne yapabilirim?",
+        "previewPhone": "Merhaba, ben telefonunuzun sesiyim. Sizin için ne yapabilirim?"
     }
 }

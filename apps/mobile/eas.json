@@ -22,6 +22,16 @@
         "buildType": "apk"
       }
     },
+    "development-device": {
+      "extends": "development",
+      "env": {
+        "RERUN_ANDROID_DEV_CLIENT": "1",
+        "RERUN_PERSONAL_TEAM": "1"
+      },
+      "ios": {
+        "simulator": false
+      }
+    },
     "simulator-lab": {
       "extends": "development",
       "environment": "preview"

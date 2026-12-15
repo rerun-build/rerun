@@ -30,7 +30,8 @@
         "environment": "环境",
         "signOut": "退出登录",
         "deleteAccount": "删除账号",
-        "server": "服务器"
+        "server": "服务器",
+        "voice": "通话语音"
     },
     "notifications": {
         "title": "通知",
@@ -251,5 +252,11 @@
         "stopAsking": "停止询问 {label}",
         "managersOnly": "只有管理员或关联它的人可以更改此项",
         "needsEngine": "工作区的机器响应后即可使用"
+    },
+    "voice": {
+        "title": "通话语音",
+        "phone": "手机语音",
+        "preview": "你好，我是{name}。有什么可以帮您？",
+        "previewPhone": "你好，我是您手机的语音。有什么可以帮您？"
     }
 }
