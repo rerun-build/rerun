@@ -68,6 +68,9 @@ export type ConsoleEmailDomain = { domain: string; address: string; status: 'pen
 // `address` is what the emails leave from today, `available` whether a domain of their own may be added here.
 export type ConsoleEmailSending = { domain: ConsoleEmailDomain | null; address: string; available: boolean }
 
+// `current` is the domain its coworkers' addresses are on today.
+export type ConsoleCoworkerEmail = { domain: ConsoleEmailDomain | null; current: string; available: boolean }
+
 // Who may install a template of the agency: its own team only, every client workspace, or a few.
 export type TemplateReach = OrganizationTemplateReach
 

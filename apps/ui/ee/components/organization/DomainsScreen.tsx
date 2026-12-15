@@ -8,13 +8,14 @@ import type { OrganizationDomains } from '@/ee/services/organization-domains.ser
 import { addressOf } from './BrandScreenPreview'
 import { consoleDomainOf, consoleEmailOf } from './console-data'
 import { useConsole, useWriteBlock } from './ConsoleProvider'
-import { DomainsView, EMAIL_DOMAIN_CHECK } from './DomainsView'
+import { COWORKER_EMAIL_DOMAIN_CHECK, DomainsView, EMAIL_DOMAIN_CHECK } from './DomainsView'
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
 
 export function DomainsScreen({ initial }: { initial: OrganizationDomains }) {
     const t = useTranslations('organization.domains.problems')
     const tEmail = useTranslations('organization.domains.email.problems')
+    const tCoworkerEmail = useTranslations('organization.domains.coworkerEmail.problems')
     const { brand } = useConsole()
     const block = useWriteBlock('owner')
     const { data, expect, reload } = useConsoleData<OrganizationDomains>(initial, listOrganizationDomainsAction)
@@ -28,6 +29,7 @@ export function DomainsScreen({ initial }: { initial: OrganizationDomains }) {
             pages={data.pages && consoleDomainOf(data.pages, problem => t(problem))}
             pagesDefaultHostname={data.pagesDefaultHostname}
             email={consoleEmailOf(data.email, problem => tEmail(problem))}
+            coworkerEmail={data.coworkerEmail && consoleEmailOf(data.coworkerEmail, problem => tCoworkerEmail(problem))}
             checkingId={pending}
             block={block}
             onAdd={hostname => submit(() => addOrganizationDomainAction(hostname))}
@@ -38,10 +40,16 @@ export function DomainsScreen({ initial }: { initial: OrganizationDomains }) {
                 void change(() => removeOrganizationDomainAction(id), undo)
             }}
             onSetEmail={domain => submit(() => setOrganizationEmailDomainAction(domain))}
-            onCheckEmail={() => void run(EMAIL_DOMAIN_CHECK, checkOrganizationEmailDomainAction)}
+            onCheckEmail={() => void run(EMAIL_DOMAIN_CHECK, () => checkOrganizationEmailDomainAction())}
             onRemoveEmail={() => {
                 const undo = expect(current => ({ ...current, email: { ...current.email, domain: null } }))
-                void change(removeOrganizationEmailDomainAction, undo)
+                void change(() => removeOrganizationEmailDomainAction(), undo)
+            }}
+            onSetCoworkerEmail={domain => submit(() => setOrganizationEmailDomainAction(domain, 'coworkers'))}
+            onCheckCoworkerEmail={() => void run(COWORKER_EMAIL_DOMAIN_CHECK, () => checkOrganizationEmailDomainAction('coworkers'))}
+            onRemoveCoworkerEmail={() => {
+                const undo = expect(current => ({ ...current, coworkerEmail: current.coworkerEmail && { ...current.coworkerEmail, domain: null } }))
+                void change(() => removeOrganizationEmailDomainAction('coworkers'), undo)
             }}
         />
     )

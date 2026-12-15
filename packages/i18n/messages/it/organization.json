@@ -471,6 +471,30 @@
                 "apex": "Usa un sottodominio, come mail.{hostname}",
                 "submit": "Aggiungi il dominio"
             }
+        },
+        "coworkerEmail": {
+            "title": "Indirizzi dei coworker",
+            "add": "Usa il tuo dominio",
+            "shared": "Dominio condiviso",
+            "own": "Il tuo dominio",
+            "unavailable": "I domini propri non sono disponibili qui.",
+            "moving": "Passaggio a {domain}",
+            "steps": {
+                "verified": "Gli indirizzi dei tuoi coworker finiscono con @{domain}"
+            },
+            "removeDescription": "I tuoi coworker tornano al dominio condiviso.",
+            "problems": {
+                "records": "I record non ci sono ancora, o non sono corretti. Controllali e riprova.",
+                "removed": "Questo dominio non è più configurato. Rimuovilo e aggiungilo di nuovo."
+            },
+            "dialog": {
+                "title": "Indirizzi dei coworker sul tuo dominio",
+                "description": "I tuoi coworker ricevono e inviano email con esso.",
+                "domain": "Dominio",
+                "invalid": "Inserisci un dominio, come agents.acme.com",
+                "apex": "Usa un sottodominio, come agents.{hostname}",
+                "submit": "Aggiungi il dominio"
+            }
         }
     },
     "api": {

@@ -471,6 +471,30 @@
                 "apex": "请使用子域名，例如 mail.{hostname}",
                 "submit": "添加域名"
             }
+        },
+        "coworkerEmail": {
+            "title": "同事地址",
+            "add": "使用您的域名",
+            "shared": "共享域名",
+            "own": "您的域名",
+            "unavailable": "此处不支持自有域名。",
+            "moving": "正在迁移到 {domain}",
+            "steps": {
+                "verified": "您的同事的地址以 @{domain} 结尾"
+            },
+            "removeDescription": "您的同事将回到共享域名。",
+            "problems": {
+                "records": "记录尚未生效或不正确。请检查后重试。",
+                "removed": "此域名已不再设置。请移除后重新添加。"
+            },
+            "dialog": {
+                "title": "您域名上的同事地址",
+                "description": "您的同事通过它收发邮件。",
+                "domain": "域名",
+                "invalid": "请输入域名，例如 agents.acme.com",
+                "apex": "请使用子域名，例如 agents.{hostname}",
+                "submit": "添加域名"
+            }
         }
     },
     "api": {

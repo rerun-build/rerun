@@ -471,6 +471,30 @@
                 "apex": "Nimm eine Subdomain, etwa mail.{hostname}",
                 "submit": "Domain hinzufügen"
             }
+        },
+        "coworkerEmail": {
+            "title": "Coworker-Adressen",
+            "add": "Deine Domain nutzen",
+            "shared": "Gemeinsame Domain",
+            "own": "Deine Domain",
+            "unavailable": "Eigene Domains sind hier nicht verfügbar.",
+            "moving": "Umzug zu {domain}",
+            "steps": {
+                "verified": "Die Adressen deiner Coworker enden auf @{domain}"
+            },
+            "removeDescription": "Deine Coworker wechseln zurück zur gemeinsamen Domain.",
+            "problems": {
+                "records": "Die Einträge sind noch nicht da oder nicht richtig. Prüfe sie und versuch es noch einmal.",
+                "removed": "Diese Domain ist nicht mehr eingerichtet. Entferne sie und füge sie erneut hinzu."
+            },
+            "dialog": {
+                "title": "Coworker-Adressen auf deiner Domain",
+                "description": "Deine Coworker empfangen und senden darüber E-Mails.",
+                "domain": "Domain",
+                "invalid": "Gib eine Domain ein, etwa agents.acme.com",
+                "apex": "Nimm eine Subdomain, etwa agents.{hostname}",
+                "submit": "Domain hinzufügen"
+            }
         }
     },
     "api": {

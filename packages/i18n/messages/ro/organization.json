@@ -471,6 +471,30 @@
                 "apex": "Folosiți un subdomeniu, de exemplu mail.{hostname}",
                 "submit": "Adăugați domeniul"
             }
+        },
+        "coworkerEmail": {
+            "title": "Adresele coworkerilor",
+            "add": "Folosiți domeniul dvs.",
+            "shared": "Domeniu comun",
+            "own": "Domeniul dvs.",
+            "unavailable": "Domeniile proprii nu sunt disponibile aici.",
+            "moving": "Se mută pe {domain}",
+            "steps": {
+                "verified": "Adresele coworkerilor dvs. se termină cu @{domain}"
+            },
+            "removeDescription": "Coworkerii dvs. revin la domeniul comun.",
+            "problems": {
+                "records": "Înregistrările nu sunt încă acolo sau nu sunt corecte. Verificați-le și încercați din nou.",
+                "removed": "Acest domeniu nu mai este configurat. Eliminați-l și adăugați-l din nou."
+            },
+            "dialog": {
+                "title": "Adresele coworkerilor pe domeniul dvs.",
+                "description": "Coworkerii dvs. primesc și trimit e-mailuri prin el.",
+                "domain": "Domeniu",
+                "invalid": "Introduceți un domeniu, de exemplu agents.acme.com",
+                "apex": "Folosiți un subdomeniu, de exemplu agents.{hostname}",
+                "submit": "Adăugați domeniul"
+            }
         }
     },
     "api": {

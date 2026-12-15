@@ -24,7 +24,7 @@ import { cn } from '@/lib/utils'
 import { BrandScreenPreview } from './BrandScreenPreview'
 import { readHostname, type HostnameReading } from './input'
 import { Dot, Page, Section } from './parts'
-import type { ConsoleDomain, ConsoleEmailDomain, ConsoleEmailSending, ConsoleResult, WriteBlock } from './types'
+import type { ConsoleCoworkerEmail, ConsoleDomain, ConsoleEmailDomain, ConsoleEmailSending, ConsoleResult, WriteBlock } from './types'
 import { useBlockReason } from './useBlockReason'
 import { useHeldDialog, type Hold } from './useHeldDialog'
 
@@ -36,6 +36,8 @@ type DomainsViewProps = {
     // The shared domain the pages go under until the organization has its own. Null: pages have no host.
     pagesDefaultHostname: string | null
     email: ConsoleEmailSending
+    // The domain its coworkers' addresses are on. Null where coworkers have no address.
+    coworkerEmail: ConsoleCoworkerEmail | null
     checkingId: string | null
     block: WriteBlock | null
     onAdd: (hostname: string) => Promise<ConsoleResult>
@@ -45,16 +47,20 @@ type DomainsViewProps = {
     onSetEmail: (domain: string) => Promise<ConsoleResult>
     onCheckEmail: () => void
     onRemoveEmail: () => void
+    onSetCoworkerEmail: (domain: string) => Promise<ConsoleResult>
+    onCheckCoworkerEmail: () => void
+    onRemoveCoworkerEmail: () => void
 }
 
 // The id under which a check of the sending domain is pending.
 export const EMAIL_DOMAIN_CHECK = 'email'
+export const COWORKER_EMAIL_DOMAIN_CHECK = 'coworker-email'
 
 // Served and pointing here: nothing left to set up. One that is served and stopped pointing here shows
 // what to publish again.
 const isSettled = ({ status, error }: ConsoleDomain) => status === 'active' && !error
 
-export function DomainsView({ brand, defaultHostname, domains, pages, pagesDefaultHostname, email, checkingId, block, onAdd, onCheck, onRemove, onAddPages, onSetEmail, onCheckEmail, onRemoveEmail }: DomainsViewProps) {
+export function DomainsView({ brand, defaultHostname, domains, pages, pagesDefaultHostname, email, coworkerEmail, checkingId, block, onAdd, onCheck, onRemove, onAddPages, onSetEmail, onCheckEmail, onRemoveEmail, onSetCoworkerEmail, onCheckCoworkerEmail, onRemoveCoworkerEmail }: DomainsViewProps) {
     const t = useTranslations('organization.domains')
     const tDialog = useTranslations('organization.domains.dialog')
     const blockReason = useBlockReason(block)
@@ -95,7 +101,21 @@ export function DomainsView({ brand, defaultHostname, domains, pages, pagesDefau
                     {pagesDefaultHostname && (
                         <PagesDomain pages={pages} defaultHostname={pagesDefaultHostname} checking={!!pages && pages.id === checkingId} blockReason={blockReason} onAdd={onAddPages} onCheck={() => pages && onCheck(pages)} onRemove={() => pages && onRemove(pages)} />
                     )}
-                    <EmailSending email={email} checking={checkingId === EMAIL_DOMAIN_CHECK} blockReason={blockReason} onAdd={onSetEmail} onCheck={onCheckEmail} onRemove={onRemoveEmail} />
+                    <EmailDomainSection namespace="organization.domains.email" line={email.address} placeholder="mail.acme.com" domain={email.domain} available={email.available} checking={checkingId === EMAIL_DOMAIN_CHECK} blockReason={blockReason} onAdd={onSetEmail} onCheck={onCheckEmail} onRemove={onRemoveEmail} />
+                    {coworkerEmail && (
+                        <EmailDomainSection
+                            namespace="organization.domains.coworkerEmail"
+                            line={`@${coworkerEmail.current}`}
+                            placeholder="agents.acme.com"
+                            domain={coworkerEmail.domain}
+                            available={coworkerEmail.available}
+                            checking={checkingId === COWORKER_EMAIL_DOMAIN_CHECK}
+                            blockReason={blockReason}
+                            onAdd={onSetCoworkerEmail}
+                            onCheck={onCheckCoworkerEmail}
+                            onRemove={onRemoveCoworkerEmail}
+                        />
+                    )}
                 </div>
                 <BrandScreenPreview surface="auth" brand={brand} address={address} width={860} className="max-lg:hidden lg:sticky lg:top-10" frameClassName="aspect-[1.15]" />
             </div>
@@ -237,10 +257,27 @@ function PagesDomain({ pages, defaultHostname, checking, blockReason, onAdd, onC
     )
 }
 
-function EmailSending({ email, checking, blockReason, onAdd, onCheck, onRemove }: { email: ConsoleEmailSending; checking: boolean; blockReason?: string; onAdd: DomainsViewProps['onSetEmail']; onCheck: () => void; onRemove: () => void }) {
-    const t = useTranslations('organization.domains.email')
+// The texts of a domain an organization's mail goes through: the one its emails leave from, the one its
+// coworkers' addresses are on. Both namespaces hold the same keys.
+type EmailNamespace = 'organization.domains.email' | 'organization.domains.coworkerEmail'
+
+type EmailDomainSectionProps = {
+    namespace: EmailNamespace
+    // What its mail is on today.
+    line: string
+    placeholder: string
+    domain: ConsoleEmailDomain | null
+    available: boolean
+    checking: boolean
+    blockReason?: string
+    onAdd: (domain: string) => Promise<ConsoleResult>
+    onCheck: () => void
+    onRemove: () => void
+}
+
+function EmailDomainSection({ namespace, line, placeholder, domain, available, checking, blockReason, onAdd, onCheck, onRemove }: EmailDomainSectionProps) {
+    const t = useTranslations(namespace)
     const [adding, setAdding] = useState(false)
-    const { domain, address, available } = email
     const verified = domain?.status === 'verified'
     const addReason = blockReason ?? (available ? undefined : t('unavailable'))
     return (
@@ -259,25 +296,25 @@ function EmailSending({ email, checking, blockReason, onAdd, onCheck, onRemove }
                 }
             >
                 <div className="flex items-center gap-3 py-2.5">
-                    <span className="min-w-0 flex-1 truncate text-sm">{address}</span>
+                    <span className="min-w-0 flex-1 truncate text-sm">{line}</span>
                     <span className="shrink-0 text-sm text-muted-foreground">{t(verified ? 'own' : 'shared')}</span>
                     {verified && <DomainMenu hostname={domain.domain} reason={blockReason} onRemove={onRemove} description={t('removeDescription')} />}
                 </div>
             </Section>
-            {domain && !verified && <EmailDomainSetup domain={domain} checking={checking} blockReason={blockReason} onCheck={onCheck} onRemove={onRemove} />}
+            {domain && !verified && <EmailDomainSetup namespace={namespace} domain={domain} checking={checking} blockReason={blockReason} onCheck={onCheck} onRemove={onRemove} />}
             <AddDomainDialog
                 open={adding}
                 onOpenChange={setAdding}
                 onAdd={onAdd}
-                texts={{ icon: MailIcon, title: t('dialog.title'), description: t('dialog.description'), label: t('dialog.domain'), placeholder: 'mail.acme.com', submit: t('dialog.submit'), problem: (problem, hostname) => t(`dialog.${problem}`, { hostname }) }}
+                texts={{ icon: MailIcon, title: t('dialog.title'), description: t('dialog.description'), label: t('dialog.domain'), placeholder, submit: t('dialog.submit'), problem: (problem, hostname) => t(`dialog.${problem}`, { hostname }) }}
             />
         </>
     )
 }
 
-function EmailDomainSetup({ domain, checking, blockReason, onCheck, onRemove }: { domain: ConsoleEmailDomain; checking: boolean; blockReason?: string; onCheck: () => void; onRemove: () => void }) {
+function EmailDomainSetup({ namespace, domain, checking, blockReason, onCheck, onRemove }: { namespace: EmailNamespace; domain: ConsoleEmailDomain; checking: boolean; blockReason?: string; onCheck: () => void; onRemove: () => void }) {
     const t = useTranslations('organization.domains')
-    const tEmail = useTranslations('organization.domains.email')
+    const tEmail = useTranslations(namespace)
     const locale = useLocale()
     const { status, error, records, lastCheckedAt } = domain
     return (
@@ -315,7 +352,7 @@ function EmailDomainSetup({ domain, checking, blockReason, onCheck, onRemove }: 
                 <li className="border-b border-border py-3">
                     <p className="flex items-center gap-3 text-sm text-muted-foreground">
                         <span className="flex w-5 shrink-0 justify-center tabular-nums">2</span>
-                        {tEmail('steps.verified', { address: domain.address })}
+                        {tEmail('steps.verified', { address: domain.address, domain: domain.domain })}
                     </p>
                 </li>
             </ol>
