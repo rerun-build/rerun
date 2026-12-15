@@ -1,9 +1,10 @@
 import type { ModelMessage } from 'ai'
 import { COMPACTION_PRUNE_OUTPUT_CHAR_THRESHOLD } from './config.js'
-import { TOOL_RESULT_READ_TOOL } from '../../tools/builtin/tool-result-file.js'
+import { callCopyPath, TOOL_RESULT_READ_TOOL } from '../../tools/builtin/tool-result-file.js'
 
 type ToolResultOutput = { type: string; value?: unknown; reason?: string }
 type ToolResultPart = { type: 'tool-result'; toolCallId: string; toolName: string; output: ToolResultOutput; providerOptions?: unknown }
+type ToolCallPart = { type: 'tool-call'; toolCallId: string; input?: unknown }
 
 function isToolResultPart(part: unknown): part is ToolResultPart {
     return !!part && typeof part === 'object' && (part as { type?: unknown }).type === 'tool-result'
@@ -71,6 +72,25 @@ export function pruneToolOutputs(messages: ModelMessage[], tailStart: number): P
     return { messages: out, prunedCount, prunedChars }
 }
 
+const STUB_LINE_CHARS = 120
+
+const clipped = (line: string) => (line.length > STUB_LINE_CHARS ? `${line.slice(0, STUB_LINE_CHARS)}…` : line)
+
+// What an old result still says once its body has gone to its copy, worked out from the result alone
+// so it reads the same on every later turn: the file it came from, its size, its first and last lines
+// (the row count of a query, the exit of a command, the first line of a coworker's answer).
+function stubOf(value: string, input: unknown): string {
+    const lines = value.split('\n').filter(line => line.trim())
+    const path = input && typeof input === 'object' && typeof (input as { path?: unknown }).path === 'string' ? (input as { path: string }).path : undefined
+    return [path ? `of ${path}` : '', `${lines.length} lines`, lines[0] ? `first: ${clipped(lines[0].trim())}` : '', lines.length > 1 ? `last: ${clipped(lines.at(-1)!.trim())}` : ''].filter(Boolean).join('; ')
+}
+
+function callCopyOf(part: ToolResultPart, input: unknown): SavedCopy {
+    const value = typeof part.output.value === 'string' ? part.output.value : JSON.stringify(part.output.value ?? '')
+    const path = callCopyPath(part.toolName, part.toolCallId, value)
+    return { path, pointer: ` (${stubOf(value, input)}); the whole result is saved at ${path}: read it with ${TOOL_RESULT_READ_TOOL}, and call ${part.toolName} again only for a fresher answer` }
+}
+
 export type SavedResultsPruned = { messages: ModelMessage[]; lastTurnChars: number }
 
 // The browser's answer carries the links of the page and the path of its screenshot, which the saved
@@ -97,12 +117,16 @@ export function withSavedResultsAsPointers(messages: ModelMessage[], { exists, k
     // A page is saved once per address: read again later, its copy is the later read, so only the
     // latest result that points at a copy may stand for it.
     const latestAt = new Map<string, number>()
+    const inputs = new Map<string, unknown>()
     messages.forEach((message, index) => {
         if (message.role === 'user') lastRequest = index
-        if (Array.isArray(message.content)) for (const part of message.content as unknown[]) if (isToolResultPart(part)) {
-            const copy = savedCopyOf(part.output)
-            if (copy) latestAt.set(copy.path, index)
-        }
+        if (Array.isArray(message.content))
+            for (const part of message.content as unknown[]) {
+                if ((part as ToolCallPart | undefined)?.type === 'tool-call') inputs.set((part as ToolCallPart).toolCallId, (part as ToolCallPart).input)
+                if (!isToolResultPart(part)) continue
+                const copy = savedCopyOf(part.output)
+                if (copy) latestAt.set(copy.path, index)
+            }
     })
     let lastTurnChars = 0
     const out = messages.map((message, index) => {
@@ -110,8 +134,11 @@ export function withSavedResultsAsPointers(messages: ModelMessage[], { exists, k
         let changed = false
         const parts = (message.content as unknown[]).map(part => {
             if (!isToolResultPart(part) || !prunablePart(part) || KEPT_WHOLE_TOOLS.has(part.toolName)) return part
-            const copy = savedCopyOf(part.output)
-            if (!copy || latestAt.get(copy.path) !== index || !exists(copy.path)) return part
+            const saved = savedCopyOf(part.output)
+            if (saved && latestAt.get(saved.path) !== index) return part
+            // A result with no copy of its own may have been kept whole under the id of its call.
+            const copy = saved ?? callCopyOf(part, inputs.get(part.toolCallId))
+            if (!exists(copy.path)) return part
             const pointer = copy.pointer
             const size = outputSize(part.output)
             if (index > lastRequest) lastTurnChars += size

@@ -104,6 +104,30 @@ describe('withSavedResultsAsPointers', () => {
         expect(out).not.toContain('new new')
     })
 
+    // A result the history would prune is kept whole under the id of its call (capToolSet).
+    it('sends an old result with no copy of its own as a stub of the copy of its call', () => {
+        const rows = Array.from({ length: 120 }, (_, i) => ({ id: i, name: `lead ${i}` }))
+        const history: ModelMessage[] = [
+            userText('read'),
+            { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'r1', toolName: 'fs_read', input: { path: 'notes/prices.md' } }] } as ModelMessage,
+            { role: 'tool', content: [{ type: 'tool-result', toolCallId: 'r1', toolName: 'fs_read', output: { type: 'text', value: `# Prices\n${'- item\n'.repeat(500)}- Rye loaf: 4.20 €` } }] } as ModelMessage,
+            assistantCall('q1', 'db_query'),
+            toolResult('q1', `120 row(s)\n${JSON.stringify(rows)}`, 'db_query'),
+            userText('next'),
+            assistantCall('s1'),
+            toolResult('s1', 'x'.repeat(3_000)),
+        ]
+        const copies = { exists: (path: string) => path.includes('--') }
+        const out = withSavedResultsAsPointers(history, copies).messages
+        const read = JSON.stringify(out[2])
+        expect(read).toContain('of notes/prices.md; 502 lines; first: # Prices; last: - Rye loaf: 4.20 €')
+        expect(read).toMatch(/saved at \.rerun\/tool-results\/fs_read--[0-9a-f]{24}\.txt: read it with tool_result_read, and call fs_read again only for a fresher answer/)
+        expect(JSON.stringify(out[4])).toContain('first: 120 row(s)')
+        expect(sent(withSavedResultsAsPointers(history, { ...copies, keepLastTurn: true }).messages.slice(5))).toBe(sent(history.slice(5)))
+        expect(sent(withSavedResultsAsPointers(history, copies).messages)).toBe(sent(out))
+        expect(sent(withSavedResultsAsPointers(history, { exists: () => false }).messages)).toBe(sent(history))
+    })
+
     it('leaves the turn a run carries on whole, and counts what the last turn gave up', () => {
         const history = [userText('read'), ...fetched('c1', page('.rerun/pages/a.md'))]
         expect(sent(withSavedResultsAsPointers(history, { ...everyCopy, keepLastTurn: true }).messages)).toBe(sent(history))

@@ -5,11 +5,11 @@ import { join, resolve } from 'node:path'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-tool-results-'))
 
-const { describe, expect, it } = await import('vitest')
+const { describe, expect, it, vi } = await import('vitest')
 const { dynamicTool, jsonSchema, tool } = await import('ai')
 const { z } = await import('zod')
 const { workspaceDir } = await import('../../config/paths.js')
-const { capToolResult, capToolSet, readToolResult, TOOL_RESULT_CHAR_LIMIT, TOOL_RESULTS_DIR, toolResultReadTool } = await import('./tool-result-file.js')
+const { callCopyPath, capToolResult, capToolSet, readToolResult, savedResultToolName, TOOL_RESULT_CHAR_LIMIT, TOOL_RESULTS_DIR, toolResultReadTool } = await import('./tool-result-file.js')
 
 const { guardText } = await import('../../security/guard.js')
 const { untrustedSourceOf } = await import('../../security/tool-sources.js')
@@ -106,6 +106,19 @@ describe('capToolSet', () => {
             expect(out, name).toContain(`whole result of ${name} is saved at`)
             expect(JSON.parse(await readFile(join(workspaceDir(AGENT), savedPathOf(out)), 'utf8')), name).toEqual(big)
         }
+    })
+
+    it('keeps a copy of a result the history would later prune, under the id of its call, and returns it as it was', async () => {
+        const rows = { rows: Array.from({ length: 200 }, (_, i) => ({ id: i })) }
+        const copied = capToolSet({ db_query: tool({ description: 'db', inputSchema: z.object({}), execute: async () => rows }), db_count: tool({ description: 'db', inputSchema: z.object({}), execute: async () => 'one row' }) }, AGENT)
+        expect(await copied.db_query!.execute!({}, { ...options, toolCallId: 'call-7' })).toBe(rows)
+        const path = callCopyPath('db_query', 'call-7', JSON.stringify(rows))
+        await vi.waitFor(async () => expect(JSON.parse(await readFile(join(workspaceDir(AGENT), path), 'utf8'))).toEqual(rows))
+        expect(path).toMatch(new RegExp(`^${TOOL_RESULTS_DIR}/db_query--[0-9a-f]{24}\\.txt$`))
+        expect(callCopyPath('db_query', 'call-7', 'another answer')).not.toBe(path)
+        expect(savedResultToolName(path.slice(TOOL_RESULTS_DIR.length + 1))).toBe('db_query')
+        expect(await copied.db_count!.execute!({}, { ...options, toolCallId: 'call-8' })).toBe('one row')
+        await expect(readFile(join(workspaceDir(AGENT), callCopyPath('db_count', 'call-8', 'one row')), 'utf8')).rejects.toThrow()
     })
 
     it('leaves an object under the limit as it was', async () => {

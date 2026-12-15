@@ -1,11 +1,14 @@
+import { createHash } from 'node:crypto'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
+import { bestEffort } from '@rerun/contracts'
 import { tool, type ToolSet } from 'ai'
 import { z } from 'zod'
 import { newId } from '../../lib/ids.js'
 import type { UntrustedGuard } from '../../security/guard.js'
 import { resolveInWorkspace } from '../sandbox.js'
 import { fileSafe, pruneSavedFiles, READ_BUDGET } from './saved-files.js'
+import { COMPACTION_PRUNE_OUTPUT_CHAR_THRESHOLD } from '../../runtime/compaction/config.js'
 
 // A tool result lands in the conversation and is sent again on every later step of the run, so no
 // tool, whatever answers it (a native tool, the hub, an MCP server), hands the model more than this.
@@ -35,11 +38,44 @@ async function saveToolResult(agentId: string, toolName: string, text: string): 
 }
 
 const SAVED_RESULT_NAME = /^(.+)-\d{4}-\d{2}-\d{2}-[^-]+\.txt$/
+const CALL_COPY_NAME = /^(.+)--[\w.]+\.txt$/
 
-// The tool a saved result came from, read off the name saveToolResult gave its file.
+// The tool a saved result came from, read off the name saveToolResult or keepCallCopy gave its file.
 export function savedResultToolName(fileName: string): string | null {
-    return fileName.match(SAVED_RESULT_NAME)?.[1] ?? null
+    return fileName.match(CALL_COPY_NAME)?.[1] ?? fileName.match(SAVED_RESULT_NAME)?.[1] ?? null
 }
+
+/**
+ * Where a result the history would later prune is kept whole, under the id of its call: a later turn
+ * sends a short stub of it with this path rather than the result itself (`withSavedResultsAsPointers`),
+ * and what the tool answered stays as it was. A result cut at the limit has its copy already.
+ */
+// Named after the call and what it answered: some providers number their calls again in every answer, and
+// the same id may come back for another result.
+export const callCopyPath = (toolName: string, toolCallId: string, text: string): string =>
+    `${TOOL_RESULTS_DIR}/${fileSafe(toolName)}--${createHash('sha256').update(`${toolCallId}\n${text}`).digest('hex').slice(0, 24)}.txt`
+
+// The folder is pruned once in this many copies: listing it on every call would cost each of them.
+const PRUNE_EVERY = 50
+let copiesSincePrune = 0
+
+// Best effort, after the call has answered: without its copy, the result simply stays whole in the history.
+function keepCallCopy(agentId: string, toolName: string, toolCallId: string, text: string): void {
+    const keeping = (async () => {
+        const path = callCopyPath(toolName, toolCallId, text)
+        const dir = await resolveInWorkspace(agentId, TOOL_RESULTS_DIR)
+        await mkdir(dir, { recursive: true })
+        await writeFile(await resolveInWorkspace(agentId, path), text)
+        if (++copiesSincePrune >= PRUNE_EVERY) {
+            copiesSincePrune = 0
+            await pruneSavedFiles(dir, basename(path), '.txt')
+        }
+    })()
+    bestEffort(keeping, 'keeping a copy of a tool result failed', { agent: agentId, tool: toolName })
+}
+
+// A page read on the web is saved whole already: its result points at that copy.
+const hasPageCopy = (text: string) => text.includes('Saved whole: .rerun/pages/')
 
 // `guard` turns the part the model reads into what it may read (text written outside the workspace
 // goes in an untrusted block); the note on what was cut comes after it, in the engine's own words.
@@ -71,9 +107,12 @@ export function capToolSet(tools: ToolSet, agentId: string, untrusted?: Untruste
             execute: async (input: unknown, options: Parameters<typeof execute>[1]) => {
                 const result: unknown = await execute(input as never, options)
                 const source = untrusted && typeof result === 'string' ? untrusted.sourceOf(name, input) : null
-                if (source && untrusted) return capToolResult(agentId, name, result as string, text => untrusted.guard(source, text))
                 const text = toolResultText(result)
-                return text.length <= TOOL_RESULT_CHAR_LIMIT ? result : capToolResult(agentId, name, text)
+                // The copy holds what the model received, a text from outside already in its untrusted block.
+                const shown = source && untrusted ? await capToolResult(agentId, name, result as string, guarded => untrusted.guard(source, guarded)) : text.length <= TOOL_RESULT_CHAR_LIMIT ? result : await capToolResult(agentId, name, text)
+                const shownText = toolResultText(shown)
+                if (shownText.length > COMPACTION_PRUNE_OUTPUT_CHAR_THRESHOLD && text.length <= TOOL_RESULT_CHAR_LIMIT && options?.toolCallId && !hasPageCopy(shownText)) keepCallCopy(agentId, name, options.toolCallId, shownText)
+                return shown
             },
         } as typeof t
     }
