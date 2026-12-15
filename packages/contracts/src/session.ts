@@ -13,6 +13,8 @@ export const sessionSchema = z.object({
     originSessionId: z.string().nullable().default(null),
     createdAt: z.string(),
     updatedAt: z.string(),
+    // The messages a person sees, on the read of one session only. Absent from an older engine.
+    messageCount: z.number().nullish(),
 })
 export type Session = z.infer<typeof sessionSchema>
 

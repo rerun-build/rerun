@@ -69,7 +69,19 @@ describe('GET /agents/:id/sessions/:sid', () => {
         const session = await createSession(id, 'single')
         const res = await app.request(`/agents/${id}/sessions/${session.id}`)
         expect(res.status).toBe(200)
-        expect(await res.json()).toMatchObject({ id: session.id, title: 'single', agentId: id })
+        expect(await res.json()).toMatchObject({ id: session.id, title: 'single', agentId: id, messageCount: 0 })
+    })
+
+    it('counts the messages a person sees: an answer of several steps is one', async () => {
+        const session = await createSession(id, 'counted')
+        await appendMessage(id, session.id, { role: 'user', content: 'pull the report' })
+        await appendMessage(id, session.id, { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c1', toolName: 'read', input: {} }] })
+        await appendMessage(id, session.id, { role: 'tool', content: [{ type: 'tool-result', toolCallId: 'c1', toolName: 'read', output: { type: 'text', value: 'ok' } }] })
+        await appendMessage(id, session.id, { role: 'assistant', content: 'here it is' })
+        await appendMessage(id, session.id, { role: 'user', content: 'thanks' })
+        await appendMessage(id, session.id, { role: 'user', content: 'and the next one?' })
+        const res = await app.request(`/agents/${id}/sessions/${session.id}`)
+        expect(((await res.json()) as { messageCount: number }).messageCount).toBe(4)
     })
 
     it('404s on a session of another agent or none at all', async () => {

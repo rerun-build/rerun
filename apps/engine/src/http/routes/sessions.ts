@@ -2,7 +2,7 @@ import { MESSAGE_NOT_FOUND, MESSAGE_PAGE_MAX_TURNS, MESSAGE_PAGE_TURNS } from '@
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { deleteSession, getSession, listSessions, sessionBelongsToAgent, setSessionArchived } from '../../db/repos/sessions.js'
-import { deleteConversationMessage, listMessages, listMessagesFrom, listMessageTurns } from '../../db/repos/messages.js'
+import { countSessionMessages, deleteConversationMessage, listMessages, listMessagesFrom, listMessageTurns } from '../../db/repos/messages.js'
 import { forgetCodexThread } from '../../agents/codex-threads.js'
 import { newId } from '../../lib/ids.js'
 import { abortRun, claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
@@ -19,7 +19,7 @@ sessionRoutes.get('/:sid', async c => {
     const agentId = c.req.param('id')!
     const session = await getSession(agentId, c.req.param('sid'))
     if (!session || session.agentId !== agentId) return c.json({ error: 'session not found' }, 404)
-    return c.json(session)
+    return c.json({ ...session, messageCount: await countSessionMessages(agentId, session.id) })
 })
 
 const messagePageSchema = z.object({
