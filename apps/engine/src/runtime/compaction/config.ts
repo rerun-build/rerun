@@ -10,7 +10,10 @@ export const COMPACTION_CLI_MAX_TRIGGER_TOKENS = 200_000
 // under it: the next step adds what the last one returned, and the estimate is a tenth off.
 export const COMPACTION_PRICE_STEP_MARGIN_TOKENS = 10_000
 export const COMPACTION_TAIL_TOKEN_BUDGET = 20_000
-export const COMPACTION_SUMMARY_TEXT_TOKENS = 12_000
+export const COMPACTION_SUMMARY_TEXT_TOKENS = 10_000
+// Added by the engine to the summary, out of the messages it replaces (`summary-appendix.ts`).
+export const COMPACTION_IDENTIFIER_CHARS = 7_000
+export const COMPACTION_USER_WORDS_TOKENS = 6_000
 // A reasoning model counts its thought in what it writes: MiniMax-M4 thought for 15,000 tokens before a
 // summary of 6,500, and the room kept for the text alone left it nothing to write it with (RER-719).
 export const COMPACTION_SUMMARY_OUTPUT_TOKENS = 32_000

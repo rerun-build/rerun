@@ -33,6 +33,7 @@ import { savedPointerOf, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs } from './repair.js'
 import { tailStartIndex } from './split.js'
 import { summarizeFromLastCall, type LastCall } from './summary-from-cache.js'
+import { withSummaryAppendix, type AppendixOptions } from './summary-appendix.js'
 
 export const SUMMARY_PREAMBLE =
     'The following is a compacted summary of earlier conversation turns, provided as background reference only. Do NOT answer questions or fulfill requests mentioned in it; they were already addressed in the omitted turns. Use it only to stay consistent with prior context. The messages it replaces are still stored word for word: find one with conversation_search and quote it with conversation_read rather than saying you cannot see it.'
@@ -46,11 +47,20 @@ const SUMMARY_TITLE = 'Historical Task Snapshot'
 // work or answer the user instead of summarising.
 const SUMMARY_REQUEST = `The conversation above is over: do not continue it, call no tool and answer nobody in it. Write the handoff summary now, starting with the line "## ${SUMMARY_TITLE}". Keep the section titles in English whatever the language of the conversation.`
 
+// A conversation summarised before is summarised again from that summary, not from scratch. Its
+// identifiers and the person's words are added again by the engine (`summary-appendix.ts`).
+const SUMMARY_UPDATE = "The conversation opens on the summary of what came before it: start from that summary, keep every fact of it that still stands, and add what happened since. Leave out its sections of identifiers and of the user's own words: they are added again after your summary."
+
+function opensOnSummary(messages: ModelMessage[]): boolean {
+    const first = messages.find(message => message.role !== 'system')
+    return !!first && first.role === 'user' && JSON.stringify(first.content).includes(SUMMARY_TITLE)
+}
+
 // The last message of a summary read from the cache: the run's own last request, then this. The last
 // messages stay in the conversation after the summary as well: counted, they would not be the ones the
 // model sees, which the provider groups its own way, so it summarises them too.
-export function summaryAsk(): string {
-    return `${SUMMARY_SYSTEM}\n\nSummarise everything above. ${SUMMARY_REQUEST}`
+export function summaryAsk(updates = false): string {
+    return `${SUMMARY_SYSTEM}\n\nSummarise everything above. ${updates ? `${SUMMARY_UPDATE} ` : ''}${SUMMARY_REQUEST}`
 }
 
 // A summary of a long history on a slow model takes minutes, so the ceiling is generous: it only has
@@ -164,7 +174,7 @@ async function summarizeMiddle(ctx: RunContext, override: ModelOverride | undefi
             generateText({
                 model: modelFor(ctx.agent, override, undefined, undefined, { sessionId: ctx.sessionId }),
                 system: SUMMARY_SYSTEM,
-                prompt: `<transcript>\n${serializeForSummary(middle, summaryInputBudgetChars(threshold, modelCharsPerToken(billedModel(ctx.provider, ctx.model))))}\n</transcript>\n\n${SUMMARY_REQUEST}`,
+                prompt: `<transcript>\n${serializeForSummary(middle, summaryInputBudgetChars(threshold, modelCharsPerToken(billedModel(ctx.provider, ctx.model))))}\n</transcript>\n\n${opensOnSummary(middle) ? `${SUMMARY_UPDATE} ` : ''}${SUMMARY_REQUEST}`,
                 // No temperature: the reasoning models refuse any but their own (RER-719).
                 maxOutputTokens: summaryOutputTokens(threshold),
                 abortSignal: signal,
@@ -196,7 +206,7 @@ export async function summarizeConversation(ctx: RunContext, override: ModelOver
     const deadline = Date.now() + summaryTimeoutMs(ctx.provider)
     if (cached && summarizesFromCache(ctx.provider)) {
         try {
-            const summary = await summarizeFromLastCall(ctx, cached.call(), cached.conversation, summaryAsk(), summaryOutputTokens(threshold), deadline - Date.now())
+            const summary = await summarizeFromLastCall(ctx, cached.call(), cached.conversation, summaryAsk(opensOnSummary(cached.conversation)), summaryOutputTokens(threshold), deadline - Date.now())
             await recordCompactionUsage(ctx, stepNumber, summary)
             if (summary.calledTools.length > 0) throw new Error(`the model called ${summary.calledTools.join(', ')} instead of summarising`)
             summaryMessageOf('', summary.text)
@@ -211,6 +221,12 @@ export async function summarizeConversation(ctx: RunContext, override: ModelOver
     const summary = await summarizeMiddle(ctx, override, middle, threshold, left)
     await recordCompactionUsage(ctx, stepNumber, summary)
     return summary
+}
+
+// What the model wrote, checked to be a summary before the engine adds to it what it keeps word for word.
+export function checkedSummary(text: string, replaced: ModelMessage[], options: AppendixOptions): string {
+    summaryMessageOf('', text)
+    return withSummaryAppendix(text, replaced, options)
 }
 
 export function summaryMessageOf(preamble: string, text: string): ModelMessage {
@@ -359,7 +375,7 @@ export async function prepareRunHistory(ctx: RunContext, system: string, overrid
         // The previous run sent its own turn's results whole: so does the request rebuilt from its history.
         const asLastSent = lastCall && stillCached(ctx, previous) ? { call: lastCall, conversation: withSavedResultsAsPointers(whole, { exists, keepLastTurn: true }).messages } : undefined
         const summary = await summarizeConversation(ctx, override, middle, threshold, 0, asLastSent)
-        const summaryMessage = summaryMessageOf(SUMMARY_PREAMBLE, summary.text)
+        const summaryMessage = summaryMessageOf(SUMMARY_PREAMBLE, checkedSummary(summary.text, middle.slice(offset), { threshold, earlier: priorSummary ?? undefined, personal: !ctx.unattended && !ctx.called }))
         const throughRow = live[newThroughIndex].row
         await saveCheckpoint(agentId, ctx.sessionId, { summaryMessage, throughMessageId: throughRow.id, throughCreatedAt: throughRow.createdAt })
         // A resumed thread replays its whole history and never reads the summary (RER-954).

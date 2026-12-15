@@ -51,6 +51,8 @@ const { createInRunCompactor, IN_RUN_SUMMARY_PREAMBLE, turnIndexOf } = await imp
 const OUTPUT = 40_000
 const REQUEST: ModelMessage = { role: 'user', content: [{ type: 'text', text: 'THE REQUEST' }] }
 const OPENING: ModelMessage[] = [{ role: 'user', content: 'old question' }, { role: 'assistant', content: 'old answer' }, REQUEST]
+// What the engine adds to a summary of the opening: the person's words, the latest first (`summary-appendix.ts`).
+const WORDS_OF_THE_OPENING = "\n\n### The user's own words, latest first\n> THE REQUEST\n\n> old question"
 
 function toolStep(index: number, size = OUTPUT): ModelMessage[] {
     return [
@@ -110,7 +112,7 @@ describe('createInRunCompactor', () => {
         expect(state.prompts).toHaveLength(1)
         expect(state.prompts[0]).toContain('THE REQUEST')
         expect(state.prompts[0]).not.toContain('[pruned]')
-        expect(sent?.[0]).toEqual({ role: 'user', content: `${IN_RUN_SUMMARY_PREAMBLE}\n\n${summary('SUMMARY')}` })
+        expect(sent?.[0]).toEqual({ role: 'user', content: `${IN_RUN_SUMMARY_PREAMBLE}\n\n${summary('SUMMARY')}${WORDS_OF_THE_OPENING}` })
         expect(sent?.[1]).toEqual(REQUEST)
         expect(sent?.slice(2)).toEqual(messages.slice(messages.length - (sent?.length ?? 0) + 2))
         expect(sent?.[2].role).toBe('assistant')
@@ -161,9 +163,9 @@ describe('createInRunCompactor', () => {
 
         const [system, user] = JSON.parse(state.prompts[0]) as [{ content: string }, { content: Array<{ text: string }> }]
         const read = system.content.length + user.content.map(part => part.text).join('').length
-        // gpt-4o is compacted at 96k tokens, and keeps 12k of them for the summary it writes.
-        expect(read).toBeLessThanOrEqual((96_000 - 12_000) * 3)
-        expect(read).toBeGreaterThan((96_000 - 12_000) * 3 - 2_000)
+        // gpt-4o is compacted at 96k tokens, and keeps 10k of them for the summary it writes.
+        expect(read).toBeLessThanOrEqual((96_000 - 10_000) * 3)
+        expect(read).toBeGreaterThan((96_000 - 10_000) * 3 - 2_000)
         for (let i = 0; i < 12; i++) expect(user.content[0].text).toContain(`← shell_exec result: ${i}...`)
         expect(user.content[0].text).toContain('characters cut; the whole result is saved at .rerun/tool-results/big.txt, read it with tool_result_read]')
     })
@@ -237,7 +239,7 @@ describe('createInRunCompactor', () => {
         expect(state.prompts).toHaveLength(2)
         expect(state.prompts[1]).toContain('FIRST SUMMARY')
         expect(state.prompts[1]).toContain('THE REQUEST')
-        expect(sent?.[0]).toEqual({ role: 'user', content: `${IN_RUN_SUMMARY_PREAMBLE}\n\n${summary('SECOND SUMMARY')}` })
+        expect(sent?.[0]).toEqual({ role: 'user', content: `${IN_RUN_SUMMARY_PREAMBLE}\n\n${summary('SECOND SUMMARY')}\n\n### The user's own words, latest first\n> THE REQUEST` })
         expect(sent?.[1]).toEqual(REQUEST)
         expect(sent?.[2].role).toBe('assistant')
         expect(writes.filter(w => w.data.status === 'done')).toHaveLength(2)
@@ -340,7 +342,7 @@ describe('createInRunCompactor', () => {
         expect(state.steps).toHaveLength(1)
 
         const sent = await compact({ messages: runOf(15), steps: noSteps, stepNumber: 15 })
-        expect(sent?.[0]).toEqual({ role: 'user', content: `${IN_RUN_SUMMARY_PREAMBLE}\n\n${summary('SUMMARY')}` })
+        expect(sent?.[0]).toEqual({ role: 'user', content: `${IN_RUN_SUMMARY_PREAMBLE}\n\n${summary('SUMMARY')}${WORDS_OF_THE_OPENING}` })
     })
 })
 

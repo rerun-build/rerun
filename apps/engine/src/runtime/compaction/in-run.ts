@@ -9,7 +9,7 @@ import type { MessageRow } from '../../db/schema.js'
 import { newId } from '../../lib/ids.js'
 import type { RunContext } from '../context.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
-import { billedModel, compactionThreshold, runContextWindow, summarizeConversation, summaryMessageOf, SUMMARY_PREAMBLE } from './compact.js'
+import { billedModel, checkedSummary, compactionThreshold, runContextWindow, summarizeConversation, summaryMessageOf, SUMMARY_PREAMBLE } from './compact.js'
 import { COMPACTION_TAIL_TOKEN_BUDGET } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { repairToolPairs } from './repair.js'
@@ -137,8 +137,9 @@ export function createInRunCompactor(ctx: RunContext, { system, toolChars, overr
         try {
             const call = lastCall?.()
             const summary = await summarizeConversation(ctx, override, view.slice(0, cut), threshold, stepNumber, call ? { call: () => call, conversation: view } : undefined)
-            compacted = { summary: withWorkspaceState(summaryMessageOf(IN_RUN_SUMMARY_PREAMBLE, summary.text), workspaceState), coveredCount, keptUntil: messages.length }
-            onSummary?.({ text: summary.text, lastCovered: messages[coveredCount - 1], coversRequest: coveredCount - 1 === turnIndex, workspaceState })
+            const text = checkedSummary(summary.text, view.slice(compacted ? 1 : 0, cut), { threshold, earlier: compacted ? view[0] : undefined, personal: !ctx.unattended && !ctx.called })
+            compacted = { summary: withWorkspaceState(summaryMessageOf(IN_RUN_SUMMARY_PREAMBLE, text), workspaceState), coveredCount, keptUntil: messages.length }
+            onSummary?.({ text, lastCovered: messages[coveredCount - 1], coversRequest: coveredCount - 1 === turnIndex, workspaceState })
             const tokensRecovered = Math.max(0, estimate(asSent(view.slice(0, cut))) - estimate([compacted.summary, ...pinned]))
             ctx.writer?.write({ type: 'data-compaction', id: checkpointId, data: { status: 'done', messagesCompacted, tokensRecovered } })
             ctx.logger.info({ agent: ctx.agent.id, session: ctx.sessionId, run: ctx.runId, stepNumber, tokens, messagesCompacted, tokensRecovered, usage: summary.usage }, 'context compacted mid-run')

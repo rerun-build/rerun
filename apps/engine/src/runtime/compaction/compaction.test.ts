@@ -10,7 +10,7 @@ import { tailStartIndex } from './split.js'
 import { pruneToolOutputs, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs, withToolResultsInToolMessages } from './repair.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
-import { compactionThreshold } from './compact.js'
+import { compactionThreshold, summaryAsk } from './compact.js'
 
 function assistantCall(id: string, name = 'shell_exec'): ModelMessage {
     return { role: 'assistant', content: [{ type: 'tool-call', toolCallId: id, toolName: name, input: { command: 'ls' } }] } as ModelMessage
@@ -475,5 +475,15 @@ describe('withoutReasoning', () => {
         const input = body!.input
         expect(input.some(item => item.type === 'item_reference')).toBe(false)
         expect(input).toContainEqual(expect.objectContaining({ type: 'function_call', call_id: 'call_1', name: 'brain_search' }))
+    })
+})
+
+describe('summaryAsk', () => {
+    it('asks for a summary of everything, and carries an earlier summary over rather than starting again', () => {
+        expect(summaryAsk()).toContain('Summarise everything above.')
+        expect(summaryAsk()).not.toContain('start from that summary')
+        expect(summaryAsk(true)).toContain('start from that summary, keep every fact of it that still stands')
+        expect(summaryAsk(true)).toContain("Leave out its sections of identifiers and of the user's own words")
+        expect(summaryAsk(true)).toContain('Write the handoff summary now')
     })
 })

@@ -31,7 +31,7 @@ describe('prepareRunHistory', () => {
 
         expect(state.prompts).toHaveLength(1)
         const call = state.prompts[0]
-        expect(call.maxOutputTokens).toBe(28_000)
+        expect(call.maxOutputTokens).toBe(26_000)
         expect(call.temperature).toBeUndefined()
         const prompt = JSON.stringify(call.prompt)
         expect(prompt).toContain('dense handoff summary')
@@ -46,7 +46,7 @@ describe('prepareRunHistory', () => {
         expect(prompt).toContain(`first question ${'x'.repeat(20_000)}`)
         expect(prompt).toContain('characters cut]')
         const [system, user] = call.prompt as [{ content: string }, { content: Array<{ text: string }> }]
-        expect(system.content.length + user.content.map(part => part.text).join('').length).toBeLessThanOrEqual((96_000 - 12_000) * 3)
+        expect(system.content.length + user.content.map(part => part.text).join('').length).toBeLessThanOrEqual((96_000 - 10_000) * 3)
         expect(prompt).not.toContain('SECRET THOUGHT')
         expect(prompt).not.toContain('RECALLED MEMORY')
         expect(prompt).not.toContain('10....')
@@ -56,7 +56,8 @@ describe('prepareRunHistory', () => {
         expect(saved.throughMessageId).toBe('m9')
         expect(saved.throughCreatedAt).toBe(state.rows[9].createdAt)
         expect(saved.summaryMessage.role).toBe('user')
-        expect(saved.summaryMessage.content).toMatch(/^The following is a compacted summary[\s\S]*\n\n## Historical Task Snapshot\nCondensed history\.$/)
+        expect(saved.summaryMessage.content).toMatch(/^The following is a compacted summary[\s\S]*\n\n## Historical Task Snapshot\nCondensed history\.\n\n### The user's own words, latest first\n> /)
+        expect(saved.summaryMessage.content).toContain(`> first question ${'x'.repeat(1_985)} …[`)
 
         expect(history).toEqual([saved.summaryMessage, { role: 'user', content: '10'.padEnd(CHUNK, '.') }, { role: 'assistant', content: '11'.padEnd(CHUNK, '.') }])
 
@@ -153,7 +154,7 @@ describe('prepareRunHistory', () => {
         const call = state.prompts[0]
         const [system, user] = call.prompt as [{ content: string }, { content: Array<{ text: string }> }]
         const readTokens = (system.content.length + user.content.map(part => part.text).join('').length) / 3
-        expect(call.maxOutputTokens).toBe(16_000)
+        expect(call.maxOutputTokens).toBe(14_000)
         expect(readTokens + (call.maxOutputTokens as number)).toBeLessThanOrEqual(32_000 - 32_000 / 8)
     })
 
