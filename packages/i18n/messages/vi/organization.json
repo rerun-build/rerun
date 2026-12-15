@@ -365,6 +365,13 @@
             "name": "Tên ảnh",
             "namePlaceholder": "Tên",
             "remove": "Xóa {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Hiển thị trong các workspace bạn cấp cho.",
+            "chiefOfStaffInitials": "Nếu không có ảnh, nó sẽ hiện chữ cái đầu.",
+            "upload": "Tải lên",
+            "replace": "Thay thế",
+            "useInitials": "Dùng chữ cái đầu",
             "problems": {
                 "type": "{name} không phải ảnh PNG, JPEG hoặc WebP.",
                 "tooLarge": "{name} vượt quá {max} MB."
@@ -606,6 +613,7 @@
         "admin": "Quản trị",
         "search": "Tìm kiếm",
         "inbox": "Hộp thư",
+        "chief": "Chief of Staff",
         "credits": "Credit",
         "creditsLeft": "Còn {amount}",
         "tier": "Cân bằng",
@@ -619,6 +627,7 @@
         "optionSmall": "38 đội nhỏ",
         "optionHiring": "7 đội đang tuyển dụng",
         "lines": {
+            "chief": "Đã điểm danh buổi sáng xong.",
             "nova": "Bản nháp đã sẵn sàng: 900 từ, ba phần.",
             "ledger": "Hóa đơn tháng Mười",
             "pulse": "Duyệt các khách hàng tiềm năng ở Lyon",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "Nhật ký kiểm tra",
                 "description": "Ai đã làm gì trong workspace"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "Trợ lý xây dựng và điều hành đội ngũ"
             },
             "createCoworkers": {
                 "label": "Tạo coworker",

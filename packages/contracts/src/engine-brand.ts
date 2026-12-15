@@ -19,14 +19,20 @@ export const engineBrandSchema = z.object({
         .nullable()
         .catch(null),
     iconUrl: z.url({ protocol: /^https?$/ }).nullable().catch(null),
+    // Whether the workspace has its Chief of Staff. Absent from an older hub, which gave one to Rerun only.
+    chiefOfStaff: z.boolean().optional().catch(undefined),
 })
 
 export type EngineBrand = z.infer<typeof engineBrandSchema>
 
 export const RERUN_ENGINE_BRAND: EngineBrand = { name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null }
 
-export function engineBrandOf(brand: Brand): EngineBrand {
-    return isWhiteLabel(brand) ? { name: brand.name, whiteLabel: true, supportEmail: brand.supportEmail, color: brand.theme?.accent ?? brand.color, iconUrl: brand.iconUrl } : RERUN_ENGINE_BRAND
+export function engineBrandOf(brand: Brand, { chiefOfStaff = false }: { chiefOfStaff?: boolean } = {}): EngineBrand {
+    return isWhiteLabel(brand) ? { name: brand.name, whiteLabel: true, supportEmail: brand.supportEmail, color: brand.theme?.accent ?? brand.color, iconUrl: brand.iconUrl, chiefOfStaff } : RERUN_ENGINE_BRAND
+}
+
+export function engineHasChiefOfStaff({ whiteLabel, chiefOfStaff }: Pick<EngineBrand, 'whiteLabel' | 'chiefOfStaff'>): boolean {
+    return chiefOfStaff ?? !whiteLabel
 }
 
 const DOCS_ADDRESS = / \((?:https:\/\/)?docs\.rerun\.build\)/g

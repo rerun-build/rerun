@@ -365,6 +365,13 @@
             "name": "Numele imaginii",
             "namePlaceholder": "Nume",
             "remove": "Eliminați {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Afișat în spațiile de lucru cărora le dați unul.",
+            "chiefOfStaffInitials": "Fără imagine, afișează inițialele.",
+            "upload": "Încărcați",
+            "replace": "Înlocuiți",
+            "useInitials": "Folosiți inițialele",
             "problems": {
                 "type": "{name} nu este o imagine PNG, JPEG sau WebP.",
                 "tooLarge": "{name} depășește {max} MB."
@@ -606,6 +613,7 @@
         "admin": "Administrator",
         "search": "Căutare",
         "inbox": "Inbox",
+        "chief": "Chief of Staff",
         "credits": "Credite",
         "creditsLeft": "Rămas: {amount}",
         "tier": "Echilibrat",
@@ -619,6 +627,7 @@
         "optionSmall": "Celor 38 de echipe mici",
         "optionHiring": "Celor 7 care angajează",
         "lines": {
+            "chief": "Verificarea de dimineață este gata.",
             "nova": "Ciorna este gata: 900 de cuvinte, trei secțiuni.",
             "ledger": "Facturile din octombrie",
             "pulse": "Aprobați prospecții din Cluj",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "Jurnal de audit",
                 "description": "Cine ce a făcut în spațiul de lucru"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "Asistentul care construiește și conduce echipa"
             },
             "createCoworkers": {
                 "label": "Creați coworkeri",

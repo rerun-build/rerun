@@ -1,12 +1,13 @@
-import { FULL_ACCESS, type CheckinReason, type ForemanBrief, type ForemanToolGroup, type ForemanToolSpec, type WorkspaceFeatures } from '@rerun/contracts'
+import { FULL_ACCESS, isWhiteLabel, type Brand, type CheckinReason, type ForemanBrief, type ForemanToolGroup, type ForemanToolSpec, type WorkspaceFeatures } from '@rerun/contracts'
 
+import { brandTools } from '@/lib/brand/text'
 import { toolAllowed } from '@/lib/workspace/feature-tools'
 
-import { isMobileApp, type ForemanState } from './phase'
+import { brandOf, isMobileApp, type ForemanState } from './phase'
 import { foremanCheckinInstructions } from './checkin-prompt'
 import { asksForAName, foremanEngineInstructions, owesWebsite } from './prompt'
 import { forTheChiefOfStaff, lookToolDef, LOOK_TOOL_NAME } from './foreman-tool-overrides'
-import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
+import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_BRAIN_SKILL_TOOL_NAMES, FOREMAN_CLIENT_TOOL_DEFS, FOREMAN_DOCS_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS, FOREMAN_MCP_TOOL_NAMES, FOREMAN_ONBOARDING_TOOL_DEFS, FOREMAN_SELF_TOOL_DEFS, FOREMAN_VAULT_TOOL_DEFS, FOREMAN_VAULT_TOOL_NAMES, accountToolDef, withoutBillingPanel, type ForemanClientToolName, type ForemanToolDef } from './tool-defs'
 
 // The belt of the foreman that runs on the engine. Everything the hub executes goes through
 // POST /api/hub; the board gestures only reach the browser, as transient data parts, so nothing
@@ -219,7 +220,9 @@ function toolsOnDemand(tools: ForemanToolSpec[], state: ForemanState, { serviceT
     return [...FOREMAN_ON_DEMAND_GROUPS, ...groupsPastSetUp(state)].map(group => ({ ...group, description: serviceTarget && group.name === 'coworker_apps' ? `${group.description} ${PAID_APP_ON_A_COWORKER}` : group.description, tools: group.tools.filter(name => held.has(name)) })).filter(group => group.tools.length > 0)
 }
 
-function spec(def: ForemanToolDef, kind: ForemanToolSpec['kind']): ForemanToolSpec {
+// Under the brand of the workspace, whose clients have no bill to open when it is an organization's.
+function spec(declared: ForemanToolDef, kind: ForemanToolSpec['kind'], brand: Brand): ForemanToolSpec {
+    const [def] = brandTools([isWhiteLabel(brand) ? withoutBillingPanel(declared) : declared], brand)
     return { name: def.name, description: def.description, inputSchema: def.inputSchema as Record<string, unknown>, kind, serial: SERIAL_TOOL_NAMES.has(def.name) }
 }
 
@@ -230,7 +233,7 @@ export function foremanCheckinBrief(state: ForemanState, reason: CheckinReason, 
         instructions: foremanCheckinInstructions(state, reason),
         tools: hubToolDefs(features)
             .filter(def => FOREMAN_READ_TOOL_NAMES.has(def.name))
-            .map(def => spec(def, 'hub')),
+            .map(def => spec(def, 'hub', brandOf(state))),
     }
 }
 
@@ -247,7 +250,8 @@ function intentSent(name: ForemanClientToolName, state: ForemanState, { surface 
 // `surface`: where the turn is read (foremanTurnSurface). The gestures that move the board go only where a
 // board is drawn: anywhere else they would succeed without doing anything, on every call.
 export function foremanEngineBrief(state: ForemanState, options: ForemanBriefOptions & ForemanBoxFeatures = {}): ForemanBrief {
+    const brand = brandOf(state)
     const allowed = options.allowed ?? FULL_ACCESS
-    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub')), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent'))]
+    const tools = [...hubToolDefs(options).filter(def => toolAllowed(allowed, def.name)).map(def => spec(def, 'hub', brand)), ...FOREMAN_CLIENT_TOOL_DEFS.filter(def => intentSent(def.name, state, options)).map(def => spec(def, 'intent', brand))]
     return { instructions: foremanEngineInstructions(state, options), tools, toolsOnDemand: toolsOnDemand(tools, state, options) }
 }

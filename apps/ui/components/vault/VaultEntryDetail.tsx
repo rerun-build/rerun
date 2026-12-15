@@ -1,7 +1,6 @@
 'use client'
 
-import { useBrand } from '@/components/brand/BrandProvider'
-import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, hasChiefOfStaff, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, FOREMAN_DISPLAY_NAME, VAULT_ACCOUNT_LABEL_MAX, VAULT_ENTRY_NAME_MAX, vaultAccountLabel, type VaultEntryView, type VaultListing } from '@rerun/contracts'
 import { useRenameField } from '@rerun/ui/forms'
 import { useEffect, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
@@ -36,6 +35,7 @@ import { VaultCoworkersGroup } from './VaultCoworkersGroup'
 import { VaultMcpServerGroup } from './VaultMcpServerGroup'
 import { VaultStatusBadge } from './VaultPanel'
 import { vaultSetupDriver } from './vault-setup-driver'
+import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 // `signIn` and `onTestChange` are held by the panel, whose header shows the status and Reconnect.
 type Props = {
@@ -247,7 +247,7 @@ function SignInSection({ entry, kind, canAdd, signIn, onSignIn, onChanged, onTes
     // The one coworker that uses the entry, or else the Chief of Staff where there is one, picks the app up in its browser.
     const coworkers = entry.coworkers.filter(coworker => coworker.id !== FOREMAN_AGENT_ID)
     const helper = coworkers.length === 1 ? coworkers[0] : null
-    const chiefOfStaff = hasChiefOfStaff(useBrand())
+    const chiefOfStaff = useHasChiefOfStaff()
     const askHelper = async (prompt: string) => {
         if (!helper) {
             useWorkspaceSettingsStore.getState().setPanel(null)

@@ -365,6 +365,13 @@
             "name": "Bildname",
             "namePlaceholder": "Name",
             "remove": "{name} entfernen",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Wird in den Workspaces angezeigt, denen du einen gibst.",
+            "chiefOfStaffInitials": "Ohne Bild zeigt er seine Initialen.",
+            "upload": "Hochladen",
+            "replace": "Ersetzen",
+            "useInitials": "Initialen verwenden",
             "problems": {
                 "type": "{name} ist kein PNG-, JPEG- oder WebP-Bild.",
                 "tooLarge": "{name} ist größer als {max} MB."
@@ -606,6 +613,7 @@
         "admin": "Admin",
         "search": "Suchen",
         "inbox": "Posteingang",
+        "chief": "Chief of Staff",
         "credits": "Guthaben",
         "creditsLeft": "{amount} übrig",
         "tier": "Ausgewogen",
@@ -619,6 +627,7 @@
         "optionSmall": "Die 38 kleinen Teams",
         "optionHiring": "Die 7, die gerade einstellen",
         "lines": {
+            "chief": "Morgendlicher Check-in erledigt.",
             "nova": "Der Entwurf ist fertig: 900 Wörter, drei Abschnitte.",
             "ledger": "Rechnungen für Oktober",
             "pulse": "Lyon-Interessenten freigeben",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "Audit-Log",
                 "description": "Wer im Workspace was getan hat"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "Der Assistent, der das Team aufbaut und führt"
             },
             "createCoworkers": {
                 "label": "Coworker erstellen",

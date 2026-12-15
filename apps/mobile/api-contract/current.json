@@ -9385,6 +9385,9 @@
                                                         "brain": {
                                                             "type": "boolean"
                                                         },
+                                                        "chiefOfStaff": {
+                                                            "type": "boolean"
+                                                        },
                                                         "computer": {
                                                             "type": "boolean"
                                                         },
@@ -9444,6 +9447,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
                                                         "apiKeys",
@@ -13046,6 +13050,9 @@
                                                         "brain": {
                                                             "type": "boolean"
                                                         },
+                                                        "chiefOfStaff": {
+                                                            "type": "boolean"
+                                                        },
                                                         "computer": {
                                                             "type": "boolean"
                                                         },
@@ -13105,6 +13112,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
                                                         "apiKeys",
@@ -15551,6 +15559,9 @@
                                                     "brain": {
                                                         "type": "boolean"
                                                     },
+                                                    "chiefOfStaff": {
+                                                        "type": "boolean"
+                                                    },
                                                     "computer": {
                                                         "type": "boolean"
                                                     },
@@ -15610,6 +15621,7 @@
                                                     "computer",
                                                     "connectApps",
                                                     "routines",
+                                                    "chiefOfStaff",
                                                     "shareLinks",
                                                     "publish",
                                                     "apiKeys",

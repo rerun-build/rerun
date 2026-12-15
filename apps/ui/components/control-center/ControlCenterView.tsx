@@ -10,8 +10,6 @@ import { highlightParts, stepFilter, type SearchFilter } from '@/lib/control-cen
 import { ArrowLeftIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useForemanName } from '@/hooks/useForemanName'
-import { useBrand } from '@/components/brand/BrandProvider'
-import { hasChiefOfStaff } from '@rerun/contracts'
 import { Orb } from '@rerun/ui/foreman'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
 import { Badge, useScrollFade } from '@rerun/ui/primitives'
@@ -21,6 +19,7 @@ import { useTranslations } from 'next-intl'
 import { Fragment, useEffect, useState, type CSSProperties, type KeyboardEvent } from 'react'
 
 import type { ControlRow, ControlSection, SourceChip } from './types'
+import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 type ControlCenterPanelProps = {
     query: string
@@ -81,7 +80,7 @@ function measureOrbAnchor(): OrbAnchor | null {
 export function ControlCenterView({ open, onOpenChange, anchorToOrb = false, ...panel }: ControlCenterPanelProps & { open: boolean; onOpenChange: (open: boolean) => void; anchorToOrb?: boolean }) {
     const t = useTranslations('layout.controlCenter')
     const foremanName = useForemanName()
-    const chiefOfStaff = hasChiefOfStaff(useBrand())
+    const chiefOfStaff = useHasChiefOfStaff()
     const [anchor, setAnchor] = useState<OrbAnchor | null>(null)
     const [wasOpen, setWasOpen] = useState(false)
     if (wasOpen !== open) {

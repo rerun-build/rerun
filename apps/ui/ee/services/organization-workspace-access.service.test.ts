@@ -30,12 +30,13 @@ describe('loadWorkspaceAccess', () => {
         expect(await loadWorkspaceAccess(ctx, 1)).toEqual({ followsDefaults: true, settings: { features: WORKSPACE_ACCESS_PRESETS.useOnly } })
     })
 
-    // A feature its settings do not name is open for the hub (`workspaceFeaturesOf`): the console says the same.
+    // A feature its settings do not name is open for the hub (`workspaceFeaturesOf`), but for the Chief of
+    // Staff, closed until given: the console says the same.
     it('reads settings of its own as the hub does, whatever the defaults', async () => {
         rows.organizations = { workspace_defaults: { features: WORKSPACE_ACCESS_PRESETS.useOnly } }
         rows.workspaces = { organization_settings: { features: { vault: false } } }
 
-        expect(await loadWorkspaceAccess(ctx, 1)).toEqual({ followsDefaults: false, settings: { features: { ...FULL_ACCESS, vault: false } } })
+        expect(await loadWorkspaceAccess(ctx, 1)).toEqual({ followsDefaults: false, settings: { features: { ...FULL_ACCESS, chiefOfStaff: false, vault: false } } })
     })
 
     // Access and Models follow the organization each on their own: models of its own leave the access on the defaults.

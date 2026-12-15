@@ -4,7 +4,7 @@ import type { HubMethod } from './hub-endpoint.js'
 import { WEBHOOK_MAX_ENDPOINTS } from './webhooks.js'
 import { COWORKER_IMAGE_LIMIT, organizationCoworkerImageSchema } from './organization-images.js'
 import { organizationModelsSchema, updateOrganizationModelsSchema, updateWorkspaceModelsSchema, workspaceModelsSchema } from './organization-models.js'
-import { workspaceSettingsSchema } from './workspace-features.js'
+import { workspaceSettingsInputSchema, workspaceSettingsSchema } from './workspace-features.js'
 
 import { captureOrganizationTemplateSchema, confirmation, createOrganizationTemplateSchema, creditChangeSchema, creditMovementSchema, emailSchema, installedOrganizationTemplatesSchema, installOrganizationTemplatesSchema, operation, organizationTemplateSchema, organizationUsageSchema, organizationViewSchema, organizationWebhookSchema, pageQuery, teamInvitationSchema, teamMemberSchema, teamRoleSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationBrandSchema, updateOrganizationTemplateSchema, templatePath, workspacePath, workspaceToolSchema, workspaceUsageSchema } from './organization-api-schemas.js'
 import { workspaceOperations } from './organization-api-workspaces.js'
@@ -141,8 +141,7 @@ export const organizationApi = {
         path: '/organization/chief-of-staff-image',
         access: 'write',
         ownerOnly: true,
-        description: 'Deprecated, does nothing: a workspace the organization runs has no Chief of Staff, so there is no picture to set. Still accepted, and answers the library with `chiefOfStaffImageUrl: null`. Owner keys only.',
-        deprecated: true,
+        description: 'Set the picture of the Chief of Staff in the workspaces of the organization that have one: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square. `image: null` goes back to its initials. Owner keys only.',
         body: z.object({ image: imageUploadSchema.nullable() }),
         response: coworkerImagesViewSchema,
     }),
@@ -277,15 +276,15 @@ export const organizationApi = {
         method: 'GET',
         path: '/access',
         access: 'read',
-        description: 'Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). A workspace with no settings of its own follows these.',
+        description: 'Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). `chiefOfStaff` gives the workspaces the Chief of Staff, off until you turn it on. A workspace with no settings of its own follows these.',
         response: z.object({ settings: workspaceSettingsSchema }),
     }),
     updateAccessDefaults: operation({
         method: 'PUT',
         path: '/access',
         access: 'write',
-        description: 'Replace the default access of your clients: every workspace that follows the defaults takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.',
-        body: z.object({ settings: workspaceSettingsSchema }),
+        description: 'Replace the default access of your clients: every workspace that follows the defaults takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything but a Chief of Staff the workspace was not given. `chiefOfStaff` left out keeps the value it has now. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.',
+        body: z.object({ settings: workspaceSettingsInputSchema }),
         response: z.object({ settings: workspaceSettingsSchema }),
     }),
     getWorkspaceAccess: operation({
@@ -300,9 +299,9 @@ export const organizationApi = {
         method: 'PUT',
         path: '/workspaces/{workspaceId}/access',
         access: 'write',
-        description: 'Give one workspace settings of its own, or `settings: null` to put it back on your defaults.',
+        description: 'Give one workspace settings of its own, or `settings: null` to put it back on your defaults. `chiefOfStaff` left out keeps the value the workspace has now.',
         params: workspacePath,
-        body: z.object({ settings: workspaceSettingsSchema.nullable() }),
+        body: z.object({ settings: workspaceSettingsInputSchema.nullable() }),
         response: z.object({ followsDefaults: z.boolean(), settings: workspaceSettingsSchema }),
     }),
 

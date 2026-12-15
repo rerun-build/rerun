@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { cache } from 'react'
-import { FULL_ACCESS, effectiveWorkspaceFeatures, ownWorkspaceSettings, readWorkspaceSettings, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
+import { FULL_ACCESS, effectiveWorkspaceFeatures, organizationStaffFeatures, ownWorkspaceSettings, readWorkspaceSettings, type WorkspaceFeature, type WorkspaceFeatures } from '@rerun/contracts'
 
 import { AccessDeniedError, type Actor } from '@/app/api/_auth/access'
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
@@ -28,13 +28,18 @@ export const workspaceFeaturesOf = cache(async (workspaceId: number): Promise<Wo
     return effectiveWorkspaceFeatures(readWorkspaceSettings(organization?.workspace_defaults).features)
 })
 
-// The organization's own team sets up what its client does not see: nothing is held back from it.
-export function isOrganizationStaff(actor: Pick<Actor, 'kind'> & { organizationStaff?: boolean }): boolean {
+// The organization's own team sets up what its client does not see: nothing is held back from it but a
+// Chief of Staff the workspace was not given, which would only be refused there.
+export async function staffFeaturesOf(workspaceId: number): Promise<WorkspaceFeatures> {
+    return organizationStaffFeatures(await workspaceFeaturesOf(workspaceId))
+}
+
+function isOrganizationStaff(actor: Pick<Actor, 'kind'> & { organizationStaff?: boolean }): boolean {
     return actor.kind === 'user' && !!actor.organizationStaff
 }
 
 export async function featuresForActor(actor: Actor): Promise<WorkspaceFeatures> {
-    return isOrganizationStaff(actor) ? FULL_ACCESS : workspaceFeaturesOf(actor.workspaceId)
+    return isOrganizationStaff(actor) ? staffFeaturesOf(actor.workspaceId) : workspaceFeaturesOf(actor.workspaceId)
 }
 
 // What a turn takes of its sender's workspace: a closed model choice runs each coworker on its own

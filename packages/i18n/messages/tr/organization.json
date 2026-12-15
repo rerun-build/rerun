@@ -365,6 +365,13 @@
             "name": "Görsel adı",
             "namePlaceholder": "Ad",
             "remove": "{name} öğesini kaldır",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Bunu verdiğiniz çalışma alanlarında gösterilir.",
+            "chiefOfStaffInitials": "Görsel yoksa baş harflerini gösterir.",
+            "upload": "Yükle",
+            "replace": "Değiştir",
+            "useInitials": "Baş harfleri kullan",
             "problems": {
                 "type": "{name} bir PNG, JPEG veya WebP görseli değil.",
                 "tooLarge": "{name} {max} MB sınırını aşıyor."
@@ -606,6 +613,7 @@
         "admin": "Yönetici",
         "search": "Ara",
         "inbox": "Gelen kutusu",
+        "chief": "Chief of Staff",
         "credits": "Kredi",
         "creditsLeft": "{amount} kaldı",
         "tier": "Dengeli",
@@ -619,6 +627,7 @@
         "optionSmall": "38 küçük ekibe",
         "optionHiring": "İşe alım yapan 7 ajansa",
         "lines": {
+            "chief": "Sabah check-in'i tamamlandı.",
             "nova": "Taslak hazır: 900 kelime, üç bölüm.",
             "ledger": "Ekim faturaları",
             "pulse": "Lyon'daki potansiyel müşterileri onaylayın",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "Denetim günlüğü",
                 "description": "Çalışma alanında kim ne yaptı"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "Ekibi kuran ve yöneten asistan"
             },
             "createCoworkers": {
                 "label": "Coworker oluşturma",

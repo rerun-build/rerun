@@ -34,6 +34,7 @@ type BrandViewProps = {
     brand: Brand
     iconUrl: string | null
     coworkerImages: OrganizationCoworkerImage[]
+    chiefOfStaffImageUrl: string | null
     block: WriteBlock | null
     // `color` is a full hex or an empty string, the other fields are trimmed.
     onSave: (fields: BrandFields, icon: File | null, images: CoworkerImagesDraft | null) => Promise<ConsoleResult>
@@ -42,8 +43,9 @@ type BrandViewProps = {
 // A picture added and not saved yet: its file, and an address of this page to show it.
 type DraftImage = { id: string; name: string; url: string; file?: File }
 
-// What a save writes of the coworker images: the library in its order, an image added carrying its file.
-export type CoworkerImagesDraft = { library: { id: string; name: string; file?: File }[] }
+// What a save writes of the coworker images: the library in its order, an image added carrying its
+// file, and the Chief of Staff's new picture, `initials` to go back to them, null for no change.
+export type CoworkerImagesDraft = { library: { id: string; name: string; file?: File }[]; chiefOfStaff: File | 'initials' | null }
 
 const librarySignature = (images: { id: string; name: string }[]) => JSON.stringify(images.map(({ id, name }) => [id, name.trim()]))
 const fileName = (file: File) => file.name.replace(/\.[a-z0-9]+$/i, '').slice(0, 40)
@@ -51,7 +53,7 @@ const fileName = (file: File) => file.name.replace(/\.[a-z0-9]+$/i, '').slice(0,
 const FORM_ID = 'organization-brand'
 const PICKER_START = '#888888'
 
-export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block, onSave }: BrandViewProps) {
+export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, chiefOfStaffImageUrl, block, onSave }: BrandViewProps) {
     const t = useTranslations('organization.brand')
     const tCommon = useTranslations('common')
     const errorText = useErrorText()
@@ -66,13 +68,15 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block
     const savedImages = coworkerImages.map(image => ({ id: image.id, name: image.name, url: image.url }))
     const [images, setImages] = useState<DraftImage[]>(savedImages)
     const [imageProblem, setImageProblem] = useState<string | null>(null)
+    const [chiefOfStaff, setChiefOfStaff] = useState<{ file: File; url: string } | 'initials' | null>(null)
 
-    const savedKey = JSON.stringify([saved, coworkerImages])
+    const savedKey = JSON.stringify([saved, coworkerImages, chiefOfStaffImageUrl])
     const [startedFrom, setStartedFrom] = useState(savedKey)
     if (startedFrom !== savedKey) {
         setStartedFrom(savedKey)
         setDraft(saved)
         setImages(savedImages)
+        setChiefOfStaff(null)
     }
 
     // Every address made for a picked picture lives as long as the page: a removed image can come back
@@ -84,7 +88,9 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block
         pickedUrls.current.push(url)
         return url
     }
-    const imagesDirty = librarySignature(images) !== librarySignature(savedImages)
+    const chiefOfStaffUrl = typeof chiefOfStaff === 'object' ? chiefOfStaff?.url : undefined
+    const shownChiefOfStaff = chiefOfStaff === 'initials' ? null : (chiefOfStaffUrl ?? chiefOfStaffImageUrl)
+    const imagesDirty = chiefOfStaff !== null || librarySignature(images) !== librarySignature(savedImages)
 
     const problemOf = (file: File) => {
         const problem = coworkerImageProblem(file)
@@ -99,6 +105,12 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block
         setImageProblem(refused ? problemOf(refused) : valid.length > room ? errorText({ code: 'coworkerImageLimit', params: { max: COWORKER_IMAGE_LIMIT } }) : null)
         const stamp = Date.now().toString(36)
         setImages(current => [...current, ...accepted.map((file, index) => ({ id: `new-${stamp}-${index}`, name: fileName(file), url: urlOf(file), file }))])
+    }
+    const pickChiefOfStaff = (file: File | null) => {
+        setError(null)
+        if (!file) return setChiefOfStaff(chiefOfStaffImageUrl ? 'initials' : null)
+        setImageProblem(problemOf(file))
+        if (!coworkerImageProblem(file)) setChiefOfStaff({ file, url: urlOf(file) })
     }
 
     const pickedUrl = icon?.url
@@ -134,6 +146,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block
     const discard = () => {
         setDraft(saved)
         setImages(savedImages)
+        setChiefOfStaff(null)
         setImageProblem(null)
         setIcon(null)
         setIconProblem(null)
@@ -145,7 +158,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block
         if (!dirty || blocked || saving || Object.keys(problems).length > 0) return
         setSaving(true)
         setError(null)
-        const imagesDraft = imagesDirty ? { library: images.map(({ id, name, file }) => ({ id, name: name.trim(), file })) } : null
+        const imagesDraft = imagesDirty ? { library: images.map(({ id, name, file }) => ({ id, name: name.trim(), file })), chiefOfStaff: chiefOfStaff === 'initials' ? ('initials' as const) : (chiefOfStaff?.file ?? null) } : null
         const result = await onSave({ ...clean, color: color ?? '' }, icon?.file ?? null, imagesDraft)
         setSaving(false)
         if (!result.ok) return setError(errorText(result))
@@ -153,7 +166,7 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block
     }
 
     const invalid = Object.keys(problems).length > 0
-    const draftBrand: Brand = { ...brand, name: draft.name.trim() || saved.name, iconUrl: shownIcon, color, supportEmail: clean.supportEmail || null }
+    const draftBrand: Brand = { ...brand, name: draft.name.trim() || saved.name, iconUrl: shownIcon, color, chiefOfStaffImageUrl: shownChiefOfStaff, supportEmail: clean.supportEmail || null }
 
     return (
         <>
@@ -239,11 +252,13 @@ export function BrandView({ fields: saved, brand, iconUrl, coworkerImages, block
                     </form>
                     <CoworkerImages
                         images={images.map(({ id, name, url }) => ({ id, name, imageUrl: url }))}
+                        chiefOfStaffImageUrl={shownChiefOfStaff}
                         disabled={blocked}
                         problem={imageProblem}
                         onAdd={addImages}
                         onRename={(id, name) => setImages(current => current.map(image => (image.id === id ? { ...image, name } : image)))}
                         onRemove={id => setImages(current => current.filter(image => image.id !== id))}
+                        onChiefOfStaffImage={pickChiefOfStaff}
                     />
                 </div>
             </Page>

@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-pulse-'))
 process.env.RERUN_API_KEY = 'pulse-key'
 process.env.RERUN_LOG_LEVEL = 'fatal'
 
-const state = vi.hoisted(() => ({ decision: 'checkin' as 'checkin' | 'skip' | 'ask', triage: false, started: [] as string[], live: false, digests: 0, whiteLabel: false }))
+const state = vi.hoisted(() => ({ decision: 'checkin' as 'checkin' | 'skip' | 'ask', triage: false, started: [] as string[], live: false, digests: 0, whiteLabel: false, chiefOfStaff: undefined as boolean | undefined }))
 
 vi.mock('./digest.js', () => ({ buildDigest: async () => (state.digests++, { workspaceAgeDays: 1 }) }))
 vi.mock('./rules.js', () => ({ decide: () => state.decision }))
@@ -15,7 +15,8 @@ vi.mock('./triage.js', () => ({ askTriage: async () => state.triage }))
 vi.mock('./run.js', () => ({ checkinInFlight: () => false, startCheckin: async (reason: string) => (state.started.push(reason), { runId: 'r', sessionId: 's' }) }))
 vi.mock('../brand/brand.js', async importOriginal => {
     const original = await importOriginal<typeof import('../brand/brand.js')>()
-    return { ...original, boxBrand: () => ({ ...original.boxBrand(), whiteLabel: state.whiteLabel }) }
+    const { engineHasChiefOfStaff } = await import('@rerun/contracts')
+    return { ...original, boxHasChiefOfStaff: () => engineHasChiefOfStaff(state) }
 })
 vi.mock('../runtime/run-control.js', async importOriginal => ({ ...(await importOriginal<typeof import('../runtime/run-control.js')>()), agentHasLiveRun: () => state.live }))
 
@@ -47,6 +48,7 @@ beforeEach(async () => {
     state.live = false
     state.digests = 0
     state.whiteLabel = false
+    state.chiefOfStaff = undefined
     await forgetToday()
 })
 
@@ -67,12 +69,22 @@ describe('the daily pulse', () => {
         expect(state.started).toEqual(['pulse', 'pulse'])
     })
 
-    it("never wakes on an organization's machine, which has no Chief of Staff", async () => {
+    it("never wakes on an organization's machine it gave no Chief of Staff", async () => {
         await touchMember({ id: 'u-owner', name: 'Owner', timezone: 'Europe/Paris' }, '2026-11-01T08:00:00.000Z')
         state.whiteLabel = true
         await runPulseIfDue(NOON_IN_PARIS)
+        state.chiefOfStaff = false
+        await runPulseIfDue(NOON_IN_PARIS)
         expect(state.digests).toBe(0)
         expect(state.started).toEqual([])
+    })
+
+    it("wakes on an organization's machine it gave a Chief of Staff", async () => {
+        await touchMember({ id: 'u-owner', name: 'Owner', timezone: 'Europe/Paris' }, '2026-11-01T08:00:00.000Z')
+        state.whiteLabel = true
+        state.chiefOfStaff = true
+        await runPulseIfDue(NOON_IN_PARIS)
+        expect(state.started).toEqual(['pulse'])
     })
 
     it('never pulses at night or before the day starts where the owner is', async () => {

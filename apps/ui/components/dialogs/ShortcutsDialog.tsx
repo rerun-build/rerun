@@ -8,8 +8,7 @@ import { useModKeyLabel } from '@/hooks/useModKeyLabel'
 import { useShortcutsStore } from '@/stores/shortcuts.store'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useTranslations } from 'next-intl'
-import { hasChiefOfStaff } from '@rerun/contracts'
-import { useBrand } from '@/components/brand/BrandProvider'
+import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 type ShortcutAction = 'controlCenter' | 'askRerun' | 'askRerunAnywhere' | 'holdToTalk' | 'searchInPage' | 'newConversation' | 'closeTab' | 'sendMessage' | 'newLine' | 'selectMessage' | 'editMessage' | 'regenerateReply' | 'quoteSelection' | 'copyMessage' | 'copyMessageLink' | 'deleteMessage' | 'deselectMessage' | 'previousFile' | 'nextFile' | 'zoomIn' | 'zoomOut' | 'fitBoard' | 'fitBox'
 type Shortcut = { keys: string[]; action: ShortcutAction }
@@ -73,7 +72,7 @@ export function ShortcutsDialog() {
     const { open, setOpen } = useShortcutsStore()
     const mod = useModKeyLabel()
 
-    const groups = buildGroups(mod, hasChiefOfStaff(useBrand()))
+    const groups = buildGroups(mod, useHasChiefOfStaff())
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>

@@ -28,10 +28,11 @@ vi.doMock('../../runtime/headless-run.js', () => ({
     },
 }))
 
-const brand = { whiteLabel: false }
+const brand: { whiteLabel: boolean; chiefOfStaff?: boolean } = { whiteLabel: false }
 vi.doMock('../../brand/brand.js', async () => {
     const original = await vi.importActual<typeof import('../../brand/brand.js')>('../../brand/brand.js')
-    return { ...original, boxBrand: () => ({ ...original.boxBrand(), whiteLabel: brand.whiteLabel }) }
+    const { engineHasChiefOfStaff } = await import('@rerun/contracts')
+    return { ...original, boxHasChiefOfStaff: () => engineHasChiefOfStaff(brand) }
 })
 
 vi.doMock('../../agents/registry.js', () => ({
@@ -102,12 +103,17 @@ describe('callTargetsOf', () => {
         expect(callTargetsOf(withForeman(await agents()), 'foreman').map(a => a.id)).not.toContain('foreman')
     })
 
-    it("offers no Chief of Staff on an organization's machine, even when the hub names it", async () => {
+    it("offers no Chief of Staff on an organization's machine it gave none, even when the hub names it", async () => {
         brand.whiteLabel = true
         try {
             expect(callTargetsOf(withForeman(await agents()), 'agent-a', ['foreman', 'agent-c']).map(a => a.id)).toEqual(['agent-c'])
+            brand.chiefOfStaff = false
+            expect(callTargetsOf(withForeman(await agents()), 'agent-a', ['foreman', 'agent-c']).map(a => a.id)).toEqual(['agent-c'])
+            brand.chiefOfStaff = true
+            expect(callTargetsOf(withForeman(await agents()), 'agent-a', ['foreman', 'agent-c']).map(a => a.id)).toEqual(['agent-c', 'foreman'])
         } finally {
             brand.whiteLabel = false
+            delete brand.chiefOfStaff
         }
     })
 

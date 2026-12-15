@@ -5,7 +5,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { isSharedDocsPage, rewriteDocs } from './docs'
 
 const NORDLYS = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', supportEmail: 'help@nordlys.example' }
-const said = (text: string, brand: Brand = NORDLYS) => rewriteDocs(text, brand)
+const WITHOUT_CHIEF = { chiefOfStaff: false }
+const WITH_CHIEF = { chiefOfStaff: true }
+const said = (text: string, brand: Brand = NORDLYS, reader = WITHOUT_CHIEF) => rewriteDocs(text, brand, reader)
 
 vi.mock('./urls', () => ({ brandAppUrl: () => 'https://nordlys.rerun.work' }))
 
@@ -39,9 +41,15 @@ describe('a passage of the documentation under a brand', () => {
         for (const line of ['Pro costs \\$29 a month.', 'Pro costs $29 a month.', 'The free trial lasts 5 days.', '| **Plan** | See [billing](/billing#plans) |', '> On a self-hosted install, set the key.', '**Ask.** Click **Request an app**.', 'Get the iPhone app.']) expect(said(line), line).toBe('')
     })
 
-    it("says nothing of the Chief of Staff, which an organization's workspace has none of", () => {
+    it('says nothing of the Chief of Staff to a workspace its organization gave none', () => {
         expect(said('Ask the Chief of Staff to do it. Coworkers run on the machine.')).toBe('Coworkers run on the machine.')
         expect(said('- **Chief of Staff.** It runs the workspace.\n- **Coworkers.** They do the work.')).toBe('- **Coworkers.** They do the work.')
+    })
+
+    it('speaks of the Chief of Staff to a workspace that has one', () => {
+        expect(said('Ask the Chief of Staff to do it. Coworkers run on the machine.', NORDLYS, WITH_CHIEF)).toBe('Ask the Chief of Staff to do it. Coworkers run on the machine.')
+        expect(isSharedDocsPage('https://docs.rerun.build/chief-of-staff', WITH_CHIEF)).toBe(true)
+        expect(isSharedDocsPage('https://docs.rerun.build/chief-of-staff', WITHOUT_CHIEF)).toBe(false)
     })
 
     it('answers help with the support of the organization', () => {
@@ -65,7 +73,7 @@ const pages = readdirSync(DOCS, { recursive: true, encoding: 'utf8' })
     .map(file => ({ file, url: `https://docs.rerun.build/${file.replace(/\.mdx$/, '')}` }))
 
 describe('the documentation as it is today', () => {
-    const shared = pages.filter(page => isSharedDocsPage(page.url))
+    const shared = pages.filter(page => isSharedDocsPage(page.url, WITHOUT_CHIEF))
 
     it('leaves what Rerun sells, hosts and ships out', () => {
         const urls = shared.map(page => new URL(page.url).pathname)
@@ -78,5 +86,12 @@ describe('the documentation as it is today', () => {
         const text = said(source)
         expect(text.replace(/nordlys\.rerun\.work/g, '').match(/.{0,40}(?:rerun|discord|chief of staff|\$\d).{0,40}/gi) ?? []).toEqual([])
         expect(text.length).toBeGreaterThan(source.length / 3)
+    })
+
+    it("tells a workspace with a Chief of Staff about it, without a word of Rerun", () => {
+        const source = readFileSync(path.join(DOCS, 'chief-of-staff.mdx'), 'utf8').replace(/^---[\s\S]*?^---/m, '')
+        const text = said(source, NORDLYS, WITH_CHIEF)
+        expect(text).toMatch(/Chief of Staff/)
+        expect(text.replace(/nordlys\.rerun\.work/g, '').match(/.{0,40}(?:rerun|discord|\$\d).{0,40}/gi) ?? []).toEqual([])
     })
 })

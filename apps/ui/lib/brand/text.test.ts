@@ -1,4 +1,4 @@
-import { RERUN_BRAND, engineBrandOf } from '@rerun/contracts'
+import { RERUN_BRAND, engineBrandOf, engineHasChiefOfStaff } from '@rerun/contracts'
 import { describe, expect, it } from 'vitest'
 import { brandContact, brandDiscretion, brandStrings, brandText, brandTools } from './text'
 
@@ -16,6 +16,14 @@ describe('a text under a brand', () => {
         expect(brandTools([TOOL], RERUN_BRAND)[0]).toBe(TOOL)
         expect(brandDiscretion(RERUN_BRAND)).toBe('')
         expect(engineBrandOf({ ...RERUN_BRAND, supportEmail: 'x@y.z' })).toEqual({ name: 'Rerun', whiteLabel: false, supportEmail: null, color: null, iconUrl: null })
+    })
+
+    it('tells the machine whether the workspace has its Chief of Staff', () => {
+        expect(engineHasChiefOfStaff(engineBrandOf(RERUN_BRAND))).toBe(true)
+        expect(engineHasChiefOfStaff(engineBrandOf(NORDLYS))).toBe(false)
+        expect(engineHasChiefOfStaff(engineBrandOf(NORDLYS, { chiefOfStaff: true }))).toBe(true)
+        // What an older hub answers names no Chief of Staff: an organization's machine has none.
+        expect(engineHasChiefOfStaff({ whiteLabel: true })).toBe(false)
     })
 
     it('names the organization in what a tool says, never in what it is', () => {

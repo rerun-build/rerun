@@ -27,10 +27,10 @@ import { getPageBrand } from '@/lib/brand/page'
 import { RerunOnly } from '@/components/brand/RerunOnly'
 import { WorkspaceBrandProvider } from '@/components/brand/WorkspaceBrandProvider'
 import { WorkspaceFeaturesProvider, type InitialWorkspaceFeatures } from '@/components/workspace/WorkspaceFeaturesProvider'
-import { workspaceFeaturesOf } from '@/lib/workspace/features.server'
+import { staffFeaturesOf, workspaceFeaturesOf } from '@/lib/workspace/features.server'
 import { runsOnOrganizationKey } from '@/ee/services/organization-workspace-models.service'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
-import { FULL_ACCESS, isWhiteLabel } from '@rerun/contracts'
+import { isWhiteLabel } from '@rerun/contracts'
 import { getTranslations } from 'next-intl/server'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -56,7 +56,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
     const [brand, supportChatToken, features, modelsOnOrganizationKey] = await Promise.all([
         getPageBrand(),
         session.user && opensAccountChat ? supportChatTokenOf(createServiceRoleClient(), session.user.id) : null,
-        managedWorkspace ? (session.membership?.organization_staff ? FULL_ACCESS : workspaceFeaturesOf(managedWorkspace.id)) : null,
+        managedWorkspace ? (session.membership?.organization_staff ? staffFeaturesOf(managedWorkspace.id) : workspaceFeaturesOf(managedWorkspace.id)) : null,
         managedWorkspace ? runsOnOrganizationKey(managedWorkspace) : false,
     ])
     const initialFeatures: InitialWorkspaceFeatures = managedWorkspace && features ? { workspaceId: managedWorkspace.id, features, modelsOnOrganizationKey } : null

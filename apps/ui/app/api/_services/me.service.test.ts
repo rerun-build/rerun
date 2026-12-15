@@ -51,12 +51,16 @@ describe('loadMe', () => {
         expect(me.user.name).toBe('Ada')
     })
 
-    it("says whether the workspace has a Chief of Staff: an organization's has none", async () => {
+    // The organization's default leaves it closed; the workspace it gave one to is in availability's tests.
+    it("says whether the workspace has a Chief of Staff: an organization's has none until it gives one", async () => {
         getAuthUser.mockReset()
-        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND })
-        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.chiefOfStaff).toBe(true)
-        workspaceBrand.mockResolvedValueOnce({ ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' })
-        expect((await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.chiefOfStaff).toBe(false)
+        const nordlys = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
+        const me = async (brand: object) => {
+            workspaceBrand.mockResolvedValueOnce(brand).mockResolvedValueOnce(brand)
+            return (await loadMe(context({ user_metadata: { full_name: 'Ada' }, app_metadata: {} }))).workspace.chiefOfStaff
+        }
+        expect(await me({ ...RERUN_BRAND })).toBe(true)
+        expect(await me(nordlys)).toBe(false)
     })
 
     it('names the organization that runs the workspace, for the app to speak under it, and nothing for Rerun', async () => {

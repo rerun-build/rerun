@@ -1,4 +1,4 @@
-import { isSharedDocsPage, rewriteDocs } from '@/lib/brand/docs'
+import { isSharedDocsPage, rewriteDocs, type DocsReader } from '@/lib/brand/docs'
 import { brandDocsUrl } from '@/lib/brand/links'
 import { brandContact } from '@/lib/brand/text'
 import { docsUrl } from '@/lib/site'
@@ -139,8 +139,8 @@ function sectionTitle(section: DocsSection): string {
  * Answers a question about Rerun itself out of the public documentation. Never throws: a
  * documentation the app cannot reach right now still has a home page worth handing to the user.
  */
-export async function searchDocs(query: string, brand: Brand = RERUN_BRAND): Promise<DocsSearchResult> {
-    return isWhiteLabel(brand) ? searchBrandedDocs(query, brand) : searchRerunDocs(query)
+export async function searchDocs(query: string, brand: Brand = RERUN_BRAND, reader: DocsReader = { chiefOfStaff: true }): Promise<DocsSearchResult> {
+    return isWhiteLabel(brand) ? searchBrandedDocs(query, brand, reader) : searchRerunDocs(query)
 }
 
 async function searchRerunDocs(query: string): Promise<DocsSearchResult> {
@@ -167,14 +167,14 @@ async function searchRerunDocs(query: string): Promise<DocsSearchResult> {
 
 // The same documentation as the clients of an organization read it. Its own pages hold other words, so
 // a passage carries no link: only the organization's documentation, when it has one.
-async function searchBrandedDocs(query: string, brand: Brand): Promise<DocsSearchResult> {
+async function searchBrandedDocs(query: string, brand: Brand, reader: DocsReader): Promise<DocsSearchResult> {
     const own = brandDocsUrl(brand)
     const documentation = own ? { documentation: own } : {}
     const help = `Prices, plans and bills are not in here: never state one, send the user to ${brandContact(brand)} for those and for anything left unanswered.`
 
     let sections: DocsSection[]
     try {
-        sections = brandedSections(await loadSections(), brand)
+        sections = brandedSections(await loadSections(), brand, reader)
     } catch {
         return { ...documentation, passages: [], note: `The documentation could not be read. Say so rather than answering from memory. ${help}` }
     }
@@ -187,10 +187,10 @@ async function searchBrandedDocs(query: string, brand: Brand): Promise<DocsSearc
     return { ...documentation, passages: hits.map(section => ({ title: sectionTitle(section), text: section.body.slice(0, PASSAGE_CHARS) })), note: help }
 }
 
-function brandedSections(sections: DocsSection[], brand: Brand): DocsSection[] {
+function brandedSections(sections: DocsSection[], brand: Brand, reader: DocsReader): DocsSection[] {
     return sections
-        .filter(section => isSharedDocsPage(section.url))
-        .map(section => ({ ...section, page: rewriteDocs(section.page, brand), heading: section.heading === null ? null : rewriteDocs(section.heading, brand), body: rewriteDocs(section.body, brand) }))
+        .filter(section => isSharedDocsPage(section.url, reader))
+        .map(section => ({ ...section, page: rewriteDocs(section.page, brand, reader), heading: section.heading === null ? null : rewriteDocs(section.heading, brand, reader), body: rewriteDocs(section.body, brand, reader) }))
         .filter(section => section.page && section.heading !== '' && section.body.split('\n').some(line => line.trim() && !/^#+ /.test(line)))
 }
 

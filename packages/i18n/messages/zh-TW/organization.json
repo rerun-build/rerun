@@ -365,6 +365,13 @@
             "name": "圖片名稱",
             "namePlaceholder": "名稱",
             "remove": "移除 {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "顯示在您為其配備的工作區中。",
+            "chiefOfStaffInitials": "沒有圖片時，會顯示其縮寫。",
+            "upload": "上傳",
+            "replace": "更換",
+            "useInitials": "使用縮寫",
             "problems": {
                 "type": "{name} 不是 PNG、JPEG 或 WebP 圖片。",
                 "tooLarge": "{name} 超過 {max} MB。"
@@ -606,6 +613,7 @@
         "admin": "管理員",
         "search": "搜尋",
         "inbox": "收件匣",
+        "chief": "Chief of Staff",
         "credits": "點數",
         "creditsLeft": "剩餘 {amount}",
         "tier": "平衡",
@@ -619,6 +627,7 @@
         "optionSmall": "38 個小團隊",
         "optionHiring": "7 家正在徵人的公司",
         "lines": {
+            "chief": "晨間例行檢查完成。",
             "nova": "草稿已完成：900 字，分成三個段落。",
             "ledger": "10 月發票",
             "pulse": "核准里昂的潛在客戶",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "稽核記錄",
                 "description": "誰在工作區裡做了什麼"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "組建並管理團隊的助理"
             },
             "createCoworkers": {
                 "label": "建立同事",

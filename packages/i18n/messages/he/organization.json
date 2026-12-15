@@ -365,6 +365,13 @@
             "name": "שם התמונה",
             "namePlaceholder": "שם",
             "remove": "להסיר את {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "מוצג בסביבות העבודה שאתם נותנים להן אחד.",
+            "chiefOfStaffInitials": "בלי תמונה, יוצגו ראשי התיבות שלו.",
+            "upload": "להעלות",
+            "replace": "להחליף",
+            "useInitials": "להשתמש בראשי תיבות",
             "problems": {
                 "type": "{name} אינו קובץ תמונה מסוג PNG, JPEG או WebP.",
                 "tooLarge": "{name} גדול מ-{max}MB."
@@ -606,6 +613,7 @@
         "admin": "מנהל",
         "search": "חיפוש",
         "inbox": "תיבת דואר",
+        "chief": "Chief of Staff",
         "credits": "קרדיטים",
         "creditsLeft": "נשארו {amount}",
         "tier": "מאוזן",
@@ -619,6 +627,7 @@
         "optionSmall": "38 הצוותים הקטנים",
         "optionHiring": "7 הסוכנויות שמגייסות",
         "lines": {
+            "chief": "עדכון הבוקר הושלם.",
             "nova": "הטיוטה מוכנה: 900 מילים, שלושה חלקים.",
             "ledger": "חשבוניות אוקטובר",
             "pulse": "לאשר את הלידים מליון",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "יומן ביקורת",
                 "description": "מי עשה מה בסביבת העבודה"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "העוזר שבונה ומנהל את הצוות"
             },
             "createCoworkers": {
                 "label": "יצירת עמיתים",

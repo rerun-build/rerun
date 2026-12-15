@@ -51,7 +51,7 @@ export function useForemanName(): string | null {
     return snapshot.workspaceId === workspaceId ? snapshot.name : (cachedForeman(workspaceId).read()?.name ?? null)
 }
 
-// An organization's workspace has no Chief of Staff. A hub older than the field, or an account not read
+// An organization's workspace has a Chief of Staff only once the organization gave it. A hub older than the field, or an account not read
 // yet, says nothing: the workspace has one.
 export function useChiefOfStaff(): boolean {
     return useAuth().me?.workspace.chiefOfStaff !== false

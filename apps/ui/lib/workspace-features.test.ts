@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { DEFAULT_WORKSPACE_SETTINGS, FULL_ACCESS, WORKSPACE_ACCESS_PRESETS, WORKSPACE_FEATURE_GROUPS, WORKSPACE_FEATURES, effectiveWorkspaceFeatures, readWorkspaceSettings, workspaceSettingsSchema } from '@rerun/contracts'
+import { DEFAULT_WORKSPACE_SETTINGS, FULL_ACCESS, RERUN_BRAND, WORKSPACE_ACCESS_PRESETS, WORKSPACE_FEATURE_GROUPS, WORKSPACE_FEATURES, effectiveWorkspaceFeatures, hasChiefOfStaff, readWorkspaceSettings, withChiefOfStaffOf, workspaceSettingsInputSchema, workspaceSettingsSchema } from '@rerun/contracts'
 
 describe('workspace features', () => {
     it('puts every feature in exactly one group of the console', () => {
@@ -11,14 +11,15 @@ describe('workspace features', () => {
         for (const features of Object.values(WORKSPACE_ACCESS_PRESETS)) expect(workspaceSettingsSchema.safeParse({ features }).success).toBe(true)
     })
 
-    it('reads nothing stored as every feature open', () => {
+    it('reads nothing stored as every feature open but the Chief of Staff', () => {
+        expect(DEFAULT_WORKSPACE_SETTINGS.features).toEqual({ ...FULL_ACCESS, chiefOfStaff: false })
         expect(readWorkspaceSettings(null)).toEqual(DEFAULT_WORKSPACE_SETTINGS)
         expect(readWorkspaceSettings({ features: 'nope' })).toEqual(DEFAULT_WORKSPACE_SETTINGS)
     })
 
     it('keeps the fallback for a feature the stored value does not know', () => {
         const stored = { features: { billing: false, coworkerConfig: 'view', ghost: false } }
-        expect(readWorkspaceSettings(stored).features).toEqual({ ...FULL_ACCESS, billing: false, coworkerConfig: 'view' })
+        expect(readWorkspaceSettings(stored).features).toEqual({ ...FULL_ACCESS, chiefOfStaff: false, billing: false, coworkerConfig: 'view' })
         const fallback = { features: { ...FULL_ACCESS, vault: false } }
         expect(readWorkspaceSettings({ features: { billing: false } }, fallback).features).toEqual({ ...FULL_ACCESS, vault: false, billing: false })
     })
@@ -28,6 +29,22 @@ describe('workspace features', () => {
         expect(readWorkspaceSettings({ features: storedBefore }).features.auditLog).toBe(true)
         expect(WORKSPACE_ACCESS_PRESETS.standard.auditLog).toBe(true)
         expect(WORKSPACE_ACCESS_PRESETS.useOnly.auditLog).toBe(false)
+    })
+
+    it('keeps the Chief of Staff off until the organization gives it', () => {
+        const storedBefore = Object.fromEntries(Object.entries(FULL_ACCESS).filter(([feature]) => feature !== 'chiefOfStaff'))
+        expect(readWorkspaceSettings({ features: storedBefore }).features.chiefOfStaff).toBe(false)
+        expect(readWorkspaceSettings({ features: { ...storedBefore, chiefOfStaff: true } }).features.chiefOfStaff).toBe(true)
+        expect(workspaceSettingsSchema.safeParse({ features: storedBefore }).success).toBe(false)
+        expect(withChiefOfStaffOf(workspaceSettingsInputSchema.parse({ features: storedBefore }), { features: { ...FULL_ACCESS, chiefOfStaff: true } }).features.chiefOfStaff).toBe(true)
+        expect(WORKSPACE_ACCESS_PRESETS.useOnly.chiefOfStaff).toBe(false)
+    })
+
+    it('gives every workspace of Rerun its Chief of Staff, and an organization\'s only once it is on', () => {
+        const nordlys = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
+        expect(hasChiefOfStaff(RERUN_BRAND, { chiefOfStaff: false })).toBe(true)
+        expect(hasChiefOfStaff(nordlys, { chiefOfStaff: false })).toBe(false)
+        expect(hasChiefOfStaff(nordlys, { chiefOfStaff: true })).toBe(true)
     })
 
     it('closes what would read a hidden make-up', () => {

@@ -4,6 +4,7 @@ import { getServiceDetails, installService, listInstalledServices, searchService
 import { brandStrings } from '@/lib/brand/text'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { searchDocs } from '@/lib/foreman/search-docs'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { asCsvList, asStringOrEmpty, requireString } from '@/lib/mcp/args'
 import { isPublishedAccess } from '@/lib/published/access'
 import { isDataGrantLevel } from '@/lib/published/data-grants'
@@ -74,7 +75,7 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
         case 'trigger_url':
             return { url: await triggerWebhookUrl(agentId, workspaceId, requireString(args.slug, 'slug'), requireString(args.token, 'token')) }
         case 'search_docs':
-            return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId))
+            return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId), { chiefOfStaff: await workspaceHasChiefOfStaff(workspaceId) })
         default:
             throw new Error(`Unknown Hub tool: ${name}`)
     }

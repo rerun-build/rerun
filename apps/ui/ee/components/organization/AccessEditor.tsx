@@ -14,8 +14,11 @@ import { Section } from './parts'
 const PRESETS = Object.keys(WORKSPACE_ACCESS_PRESETS) as WorkspaceAccessPreset[]
 const LOCKED_BY_CONFIG = new Set<WorkspaceFeature>(FEATURES_HIDDEN_WITH_COWORKER_CONFIG)
 
+// A shortcut leaves the Chief of Staff as it is: giving one is a choice of its own, not a level of access.
+const withPreset = (preset: WorkspaceAccessPreset, { chiefOfStaff }: WorkspaceFeatures): WorkspaceFeatures => ({ ...WORKSPACE_ACCESS_PRESETS[preset], chiefOfStaff })
+
 function presetOf(features: WorkspaceFeatures): WorkspaceAccessPreset | null {
-    return PRESETS.find(preset => JSON.stringify(WORKSPACE_ACCESS_PRESETS[preset]) === JSON.stringify(features)) ?? null
+    return PRESETS.find(preset => JSON.stringify(withPreset(preset, features)) === JSON.stringify(features)) ?? null
 }
 
 type AccessEditorProps = {
@@ -42,7 +45,7 @@ export function AccessEditor({ value, onChange, disabledReason }: AccessEditorPr
                     className="w-full max-w-md"
                     options={PRESETS.map(preset => ({ value: preset, label: t(`presets.${preset}`) }))}
                     value={presetOf(value)}
-                    onChange={preset => !disabled && onChange(WORKSPACE_ACCESS_PRESETS[preset])}
+                    onChange={preset => !disabled && onChange(withPreset(preset, value))}
                 />
             </TooltipDisabledReason>
             <Section title={t('coworkerConfig.title')}>

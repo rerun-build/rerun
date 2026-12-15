@@ -15,7 +15,7 @@ export default function Chat() {
     const chiefOfStaff = useChiefOfStaff()
     if (!ROUTE_ID_PATTERN.test(id) || [to, general, message].some(param => param !== undefined && !ROUTE_ID_PATTERN.test(param))) return <Redirect href="/" />
     const sessionId = id === NEW_THREAD ? null : id
-    // An organization's workspace has no Chief of Staff: a link to it opens the home.
+    // A workspace without a Chief of Staff (an organization's that gave it none): a link to it opens the home.
     if (!to || to === FOREMAN_AGENT_ID) return chiefOfStaff ? <ForemanChat sessionId={sessionId} /> : <Redirect href="/" />
     return <CoworkerChat key={to} agentId={to} sessionId={sessionId} knownGeneralId={general ?? null} focusMessageId={message} />
 }

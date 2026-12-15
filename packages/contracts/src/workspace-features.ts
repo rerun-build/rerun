@@ -6,7 +6,8 @@ import { isRecord } from './record.js'
 // library of Rerun's own free templates, next to the ones the organization offers. A switched-off feature
 // is gone for every account of the client: hidden in the app, refused by the hub. The organization's
 // own team and its API key are never held back: they set up what the client does not see. A workspace
-// outside any organization has every feature, always.
+// outside any organization has every feature, always. `chiefOfStaff` is the one an organization opens
+// rather than closes: closed until it gives it, and closed for its own team too where it did not.
 
 export const WORKSPACE_FEATURES = [
     'billing',
@@ -22,6 +23,7 @@ export const WORKSPACE_FEATURES = [
     'computer',
     'connectApps',
     'routines',
+    'chiefOfStaff',
     'shareLinks',
     'publish',
     'apiKeys',
@@ -36,7 +38,7 @@ export type CoworkerConfigAccess = (typeof COWORKER_CONFIG_ACCESS)[number]
 
 export const WORKSPACE_FEATURE_GROUPS = {
     workspace: ['billing', 'aiProviders', 'modelPicker', 'inviteMembers', 'brain', 'vault', 'usage', 'auditLog'],
-    coworkers: ['createCoworkers', 'rerunTemplates', 'computer', 'connectApps', 'routines'],
+    coworkers: ['chiefOfStaff', 'createCoworkers', 'rerunTemplates', 'computer', 'connectApps', 'routines'],
     sharing: ['shareLinks', 'publish', 'apiKeys', 'webhooks'],
 } as const satisfies Record<string, readonly WorkspaceFeature[]>
 
@@ -50,6 +52,15 @@ export type WorkspaceFeatures = z.infer<typeof workspaceFeaturesSchema>
 // `organization_settings`, next to its `models`: each part absent follows the organization on its own.
 export const workspaceSettingsSchema = z.object({ features: workspaceFeaturesSchema })
 export type WorkspaceSettings = z.infer<typeof workspaceSettingsSchema>
+
+// What a client of the organization API sends. One written before `chiefOfStaff` leaves it out, and the
+// Chief of Staff keeps what it has rather than being turned off by a call that never named it.
+export const workspaceSettingsInputSchema = z.object({ features: workspaceFeaturesSchema.extend({ chiefOfStaff: z.boolean().optional() }) })
+export type WorkspaceSettingsInput = z.infer<typeof workspaceSettingsInputSchema>
+
+export function withChiefOfStaffOf(input: WorkspaceSettingsInput, current: WorkspaceSettings): WorkspaceSettings {
+    return { features: { ...input.features, chiefOfStaff: input.features.chiefOfStaff ?? current.features.chiefOfStaff } }
+}
 
 export const FULL_ACCESS: WorkspaceFeatures = {
     ...(Object.fromEntries(WORKSPACE_FEATURES.map(feature => [feature, true])) as Record<WorkspaceFeature, boolean>),
@@ -67,7 +78,10 @@ export const WORKSPACE_ACCESS_PRESETS = {
 } as const satisfies Record<string, WorkspaceFeatures>
 export type WorkspaceAccessPreset = keyof typeof WORKSPACE_ACCESS_PRESETS
 
-export const DEFAULT_WORKSPACE_SETTINGS: WorkspaceSettings = { features: FULL_ACCESS }
+export const DEFAULT_WORKSPACE_SETTINGS: WorkspaceSettings = { features: { ...FULL_ACCESS, chiefOfStaff: false } }
+
+// The organization's own team keeps every feature but a Chief of Staff the workspace was not given.
+export const organizationStaffFeatures = ({ chiefOfStaff }: Pick<WorkspaceFeatures, 'chiefOfStaff'>): WorkspaceFeatures => ({ ...FULL_ACCESS, chiefOfStaff })
 
 // With the make-up hidden, these would read it anyway: the terminal and the files open the SOUL, a
 // share link or an API key exports it.

@@ -365,6 +365,13 @@
             "name": "Nombre de la imagen",
             "namePlaceholder": "Nombre",
             "remove": "Quitar {name}",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Se muestra en los workspaces a los que se lo das.",
+            "chiefOfStaffInitials": "Sin imagen, muestra sus iniciales.",
+            "upload": "Subir",
+            "replace": "Reemplazar",
+            "useInitials": "Usar iniciales",
             "problems": {
                 "type": "{name} no es una imagen PNG, JPEG o WebP.",
                 "tooLarge": "{name} supera los {max} MB."
@@ -606,6 +613,7 @@
         "admin": "Admin",
         "search": "Buscar",
         "inbox": "Bandeja de entrada",
+        "chief": "Chief of Staff",
         "credits": "Créditos",
         "creditsLeft": "Quedan {amount}",
         "tier": "Equilibrado",
@@ -619,6 +627,7 @@
         "optionSmall": "Los 38 equipos pequeños",
         "optionHiring": "Las 7 que están contratando",
         "lines": {
+            "chief": "Check-in de la mañana hecho.",
             "nova": "El borrador está listo: 900 palabras, tres secciones.",
             "ledger": "Facturas de octubre",
             "pulse": "Aprobar los prospectos de Lyon",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "Registro de auditoría",
                 "description": "Quién hizo qué en el workspace"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "El asistente que crea y dirige el equipo"
             },
             "createCoworkers": {
                 "label": "Crear coworkers",

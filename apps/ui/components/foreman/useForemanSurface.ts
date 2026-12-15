@@ -54,7 +54,7 @@ export function useForemanSurface() {
     }, [identity])
 }
 
-// Where no Chief of Staff column is mounted (a white label workspace), what the column asked on
+// Where no Chief of Staff column is mounted (a white label workspace with none), what the column asked on
 // opening is still asked: the onboarding funnel and the waitlist read it.
 export function ForemanSurfaceSync() {
     useForemanSurface()

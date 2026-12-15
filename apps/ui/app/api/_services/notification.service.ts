@@ -63,7 +63,7 @@ export async function recordNotification(token: string, payload: NotificationPay
 
     const engine = await authenticateEngineToken(token)
     if (!engine) return { ok: false, status: 401, error: 'Unauthorized' }
-    // A white label workspace has no Chief of Staff to hear from, even on a machine that still runs one.
+    // A white label workspace its organization gave no Chief of Staff has none to hear from, even on a machine that still runs one.
     if (agentKindOfEngineId(payload.agentId) === 'foreman' && !(await workspaceHasChiefOfStaff(engine.workspaceId))) return { ok: true }
 
     const agent = await notifyingAgent(supabase, engine.workspaceId, payload.agentId)

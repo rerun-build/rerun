@@ -65,7 +65,7 @@
     "paths": {
         "/access": {
             "get": {
-                "description": "Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). A workspace with no settings of its own follows these.",
+                "description": "Read what the clients of your workspaces may do by default: each feature on or off, and how much of a coworker (its instructions, skills, memory and tools) they reach with `coworkerConfig` (`edit`, `view` or `hidden`). `chiefOfStaff` gives the workspaces the Chief of Staff, off until you turn it on. A workspace with no settings of its own follows these.",
                 "operationId": "getAccessDefaults",
                 "parameters": [],
                 "responses": {
@@ -94,6 +94,9 @@
                                                             "type": "boolean"
                                                         },
                                                         "brain": {
+                                                            "type": "boolean"
+                                                        },
+                                                        "chiefOfStaff": {
                                                             "type": "boolean"
                                                         },
                                                         "computer": {
@@ -155,6 +158,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
                                                         "apiKeys",
@@ -210,7 +214,7 @@
                 }
             },
             "put": {
-                "description": "Replace the default access of your clients: every workspace that follows the defaults takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.",
+                "description": "Replace the default access of your clients: every workspace that follows the defaults takes the change at once. A closed feature disappears from the app of the client and the hub refuses it; your own team keeps everything but a Chief of Staff the workspace was not given. `chiefOfStaff` left out keeps the value it has now. `coworkerConfig: hidden` also closes `computer`, `shareLinks` and `apiKeys`.",
                 "operationId": "updateAccessDefaults",
                 "parameters": [],
                 "requestBody": {
@@ -235,6 +239,9 @@
                                                         "type": "boolean"
                                                     },
                                                     "brain": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "chiefOfStaff": {
                                                         "type": "boolean"
                                                     },
                                                     "computer": {
@@ -348,6 +355,9 @@
                                                         "brain": {
                                                             "type": "boolean"
                                                         },
+                                                        "chiefOfStaff": {
+                                                            "type": "boolean"
+                                                        },
                                                         "computer": {
                                                             "type": "boolean"
                                                         },
@@ -407,6 +417,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
                                                         "apiKeys",
@@ -2798,8 +2809,7 @@
         },
         "/organization/chief-of-staff-image": {
             "put": {
-                "deprecated": true,
-                "description": "Deprecated, does nothing: a workspace the organization runs has no Chief of Staff, so there is no picture to set. Still accepted, and answers the library with `chiefOfStaffImageUrl: null`. Owner keys only.",
+                "description": "Set the picture of the Chief of Staff in the workspaces of the organization that have one: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square. `image: null` goes back to its initials. Owner keys only.",
                 "operationId": "setChiefOfStaffImage",
                 "parameters": [],
                 "requestBody": {
@@ -2918,7 +2928,7 @@
                         ]
                     }
                 ],
-                "summary": "Deprecated, does nothing: a workspace the organization runs has no Chief of Staff, so there is no picture to set.",
+                "summary": "Set the picture of the Chief of Staff in the workspaces of the organization that have one: a PNG, JPEG or WebP file in base64 (some 6 MB at most), cut to its centred square.",
                 "tags": [
                     "organization"
                 ],
@@ -6362,6 +6372,9 @@
                                                         "brain": {
                                                             "type": "boolean"
                                                         },
+                                                        "chiefOfStaff": {
+                                                            "type": "boolean"
+                                                        },
                                                         "computer": {
                                                             "type": "boolean"
                                                         },
@@ -6421,6 +6434,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
                                                         "apiKeys",
@@ -6477,7 +6491,7 @@
                 }
             },
             "put": {
-                "description": "Give one workspace settings of its own, or `settings: null` to put it back on your defaults.",
+                "description": "Give one workspace settings of its own, or `settings: null` to put it back on your defaults. `chiefOfStaff` left out keeps the value the workspace has now.",
                 "operationId": "updateWorkspaceAccess",
                 "parameters": [
                     {
@@ -6515,6 +6529,9 @@
                                                                 "type": "boolean"
                                                             },
                                                             "brain": {
+                                                                "type": "boolean"
+                                                            },
+                                                            "chiefOfStaff": {
                                                                 "type": "boolean"
                                                             },
                                                             "computer": {
@@ -6636,6 +6653,9 @@
                                                         "brain": {
                                                             "type": "boolean"
                                                         },
+                                                        "chiefOfStaff": {
+                                                            "type": "boolean"
+                                                        },
                                                         "computer": {
                                                             "type": "boolean"
                                                         },
@@ -6695,6 +6715,7 @@
                                                         "computer",
                                                         "connectApps",
                                                         "routines",
+                                                        "chiefOfStaff",
                                                         "shareLinks",
                                                         "publish",
                                                         "apiKeys",

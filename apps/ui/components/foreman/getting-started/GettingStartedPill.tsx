@@ -3,9 +3,6 @@
 import { track } from '@rerun/analytics/client'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
-import { hasChiefOfStaff } from '@rerun/contracts'
-
-import { useBrand } from '@/components/brand/BrandProvider'
 
 import { GettingStartedPopover } from '@/components/foreman/getting-started/GettingStartedPopover'
 import { useGettingStarted } from '@/hooks/useGettingStarted'
@@ -14,6 +11,7 @@ import { useAccountStore } from '@/stores/account.store'
 import { useBillingStore } from '@/stores/billing.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
+import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 /**
  * The checklist in the board's bottom-left corner. Steps without a settings panel are handed to the Foreman,
@@ -23,7 +21,7 @@ import { useWorkspaceSettingsStore } from '@/stores/workspace-settings.store'
 export function GettingStartedPill() {
     const t = useTranslations('foreman.gettingStarted.prompts')
     const companion = useForemanStore(state => state.funnel === 'companion' && state.surface === 'engine')
-    const chiefOfStaff = hasChiefOfStaff(useBrand())
+    const chiefOfStaff = useHasChiefOfStaff()
     const enabled = companion && chiefOfStaff
 
     const [open, setOpen] = useState(false)

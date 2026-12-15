@@ -1,6 +1,6 @@
 'use client'
 
-import { loadWorkspaceBrandAction } from '@/app/api/_actions/workspace-brand.actions'
+import { loadWorkspaceHasChiefOfStaffAction } from '@/app/api/_actions/workspace-brand.actions'
 import { VoiceRecorderBar } from '@/components/chat/VoiceRecorderBar'
 import { Button } from '@/components/ui/button'
 import { Kbd } from '@/components/ui/kbd'
@@ -11,7 +11,7 @@ import { handOverQuickAsk, QUICK_ASK_MAX_LENGTH } from '@/lib/desktop-shell/quic
 import { isTalkKey } from '@/lib/foreman/push-to-talk'
 import { CheckIcon, MicIcon, XIcon } from '@/lib/icons'
 import { transcribeVoiceRecording } from '@/lib/voice/client'
-import { bestEffort, hasChiefOfStaff } from '@rerun/contracts'
+import { bestEffort } from '@rerun/contracts'
 import { Badge } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
@@ -46,7 +46,7 @@ export function QuickAskComposer() {
     })
 
     // The window outlives a change of workspace in the main one, so whether there is a Chief of Staff
-    // to ask is read again each time it comes back. An organization's workspace has none: what was
+    // to ask is read again each time it comes back. An organization's workspace may have none: what was
     // typed stays in the field rather than being handed to nobody.
     const [chiefOfStaff, setChiefOfStaff] = useState<boolean | null>(null)
     useEffect(() => {
@@ -54,10 +54,10 @@ export function QuickAskComposer() {
         // Unread, the window behaves as it always did.
         const read = () =>
             bestEffort(
-                loadWorkspaceBrandAction().then(brand => {
-                    if (current) setChiefOfStaff(hasChiefOfStaff(brand))
+                loadWorkspaceHasChiefOfStaffAction().then(has => {
+                    if (current) setChiefOfStaff(has)
                 }),
-                'quick ask: read the workspace brand'
+                'quick ask: read whether the workspace has a Chief of Staff'
             )
         read()
         window.addEventListener('focus', read)

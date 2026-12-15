@@ -362,7 +362,6 @@ type OperationInput = {
     status?: number
     // Only an owner of the organization may: the team, the brand.
     ownerOnly?: true
-    deprecated?: true
     // Runs this account tool in the workspace, its arguments the body: the same code as the workspace's
     // own MCP server, acting as the organization's team.
     accountTool?: string

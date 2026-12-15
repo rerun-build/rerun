@@ -15,6 +15,7 @@ import { firstCoworkersOffer } from '@/lib/foreman/prompt'
 import { saveForemanName } from '@/lib/foreman/profile'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { searchDocs } from '@/lib/foreman/search-docs'
+import { workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { FOREMAN_BOX_TOOL_DEFS, FOREMAN_INBOX_TOOL_DEFS } from '@/lib/foreman/tool-defs'
 import { asString, asStringArray, requireString } from '@/lib/mcp/args'
 import { inviteMember, resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
@@ -34,7 +35,7 @@ export async function dispatchForemanHubTool(actor: Actor, tool: string, args: R
     if (!FOREMAN_ENGINE_HUB_TOOL_NAMES.has(tool)) throw new Error(`Unknown foreman tool: ${tool}`)
     await assertToolAllowed(actor, tool, args)
 
-    if (tool === 'search_docs') return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId))
+    if (tool === 'search_docs') return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId), { chiefOfStaff: await workspaceHasChiefOfStaff(workspaceId) })
     if (tool === 'set_name') return setName(actor, args)
     if (tool === 'invite_members') return inviteMembers(actor, args)
     if (tool === 'save_company_website') return saveCompanyWebsite(actor, args)

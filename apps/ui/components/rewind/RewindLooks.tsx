@@ -15,9 +15,10 @@ export function RewindLooks({ year, children }: { year: RewindYear; children: Re
     const brand = useBrand()
     const looks = useMemo(() => new Map<string, BuddyLook>(year.coworkers.flatMap(coworker => (coworker.look ? [[coworker.id, coworker.look] as const] : []))), [year.coworkers])
     const portraits = useMemo(() => new Map(year.coworkers.map(coworker => [coworker.id, { name: coworker.name, imageUrl: coworker.look?.image?.url ?? null }])), [year.coworkers])
+    const chiefOfStaff = useMemo(() => ({ name: '', imageUrl: brand.chiefOfStaffImageUrl }), [brand.chiefOfStaffImageUrl])
     const looked = <BuddyLooksProvider looks={looks}>{children}</BuddyLooksProvider>
     return isWhiteLabel(brand) ? (
-        <CoworkerPortraitsProvider coworkers={portraits}>
+        <CoworkerPortraitsProvider coworkers={portraits} chiefOfStaff={chiefOfStaff}>
             {looked}
         </CoworkerPortraitsProvider>
     ) : (

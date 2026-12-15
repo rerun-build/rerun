@@ -5,12 +5,17 @@ import type { Brand } from '@rerun/contracts'
 
 // The pages of Rerun's documentation that hold for the clients of an organization too. A page that is
 // not named here (billing, self-hosting, Rerun's own apps and sign-up) never
-// reaches them, and neither does one written tomorrow until someone puts it here.
+// reaches them, and neither does one written tomorrow until someone puts it here. The Chief of Staff's
+// page reaches only a workspace its organization gave one.
 const SHARED_PAGES = ['/agents/', '/api/', '/brain', '/concepts', '/teams', '/vault', '/templates/install']
+const CHIEF_OF_STAFF_PAGE = '/chief-of-staff'
 
-export function isSharedDocsPage(url: string): boolean {
+// Whether the workspace the documentation is read for has its Chief of Staff.
+export type DocsReader = { chiefOfStaff: boolean }
+
+export function isSharedDocsPage(url: string, { chiefOfStaff }: DocsReader): boolean {
     const path = URL.canParse(url) ? new URL(url).pathname : url
-    return SHARED_PAGES.some(page => (page.endsWith('/') ? path.startsWith(page) : path === page))
+    return (chiefOfStaff && path === CHIEF_OF_STAFF_PAGE) || SHARED_PAGES.some(page => (page.endsWith('/') ? path.startsWith(page) : path === page))
 }
 
 // What an organization sells, and what Rerun does for its own customers alone: never said to its clients.
@@ -20,9 +25,10 @@ const RERUN_ONLY = [
     /\bplan(?:'s)? (?:quotas?|limits?)\b|\bneeds an active plan\b|\b(?:Pro|Rerun|your) plan\b|\*\*Subscribe\*\*/i,
     /\(\/billing|\(\/self-host|self-host/i,
     /\b(?:mobile|iphone|android|desktop) app\b|linked computers?/i,
-    // Rerun's own assistant: an organization's workspace has none.
-    /\bChief of Staff\b/i,
 ]
+
+// The assistant a workspace has only once its organization gave it.
+const CHIEF_OF_STAFF = /\bChief of Staff\b/i
 
 // Asking Rerun for a feature or an app goes with the whole line that explains how.
 const RERUN_REQUEST = /request (?:to|for) the Rerun team|Request an app/i
@@ -89,10 +95,10 @@ function namesRerun(text: string, brand: Brand): boolean {
     return LEFTOVER.test((app ? text.replaceAll(appHost(app), '') : text).replaceAll(brand.name, ''))
 }
 
-const isRerunOnly = (text: string): boolean => RERUN_ONLY.some(pattern => pattern.test(text))
+const isRerunOnly = (text: string, { chiefOfStaff }: DocsReader): boolean => RERUN_ONLY.some(pattern => pattern.test(text)) || (!chiefOfStaff && CHIEF_OF_STAFF.test(text))
 
-function rewritePart(part: string, brand: Brand): string {
-    if (!part.trim() || isRerunOnly(part)) return ''
+function rewritePart(part: string, brand: Brand, reader: DocsReader): string {
+    if (!part.trim() || isRerunOnly(part, reader)) return ''
     const rewritten = rewriteProse(redirectContacts(rewriteLinks(part, brand), brand), brand)
     return namesRerun(rewritten, brand) ? '' : rewritten
 }
@@ -101,11 +107,11 @@ function rewritePart(part: string, brand: Brand): string {
 const WHOLE_LINE = /^\s*(?:>|\||[-*] |\d+\. |#)/
 const SENTENCES = /(?<=[.!?](?:\*\*)?) (?=[A-Z*`[])/
 
-function rewriteLine(line: string, brand: Brand): string | null {
+function rewriteLine(line: string, brand: Brand, reader: DocsReader): string | null {
     if (!line.trim()) return line
     if (RERUN_REQUEST.test(line)) return null
     const rewritten = (WHOLE_LINE.test(line) ? [line] : line.split(SENTENCES))
-        .map(part => rewritePart(part, brand))
+        .map(part => rewritePart(part, brand, reader))
         .filter(part => part.trim())
         .join(' ')
     return rewritten || null
@@ -114,15 +120,15 @@ function rewriteLine(line: string, brand: Brand): string | null {
 // One passage of the documentation as a client of the organization reads it: the brand's name, no
 // address of Rerun, nothing about what Rerun sells, and help at the organization's. A fenced block is
 // kept or dropped whole.
-export function rewriteDocs(text: string, brand: Brand): string {
+export function rewriteDocs(text: string, brand: Brand, reader: DocsReader): string {
     const kept = text.split(/(^ *```[\s\S]*?^ *```[^\n]*$)/m).map(part => {
         if (/^ *```/.test(part)) {
             const code = rewriteCode(redirectContacts(rewriteLinks(part, brand), brand), brand)
-            return isRerunOnly(part) || namesRerun(code, brand) ? '' : code
+            return isRerunOnly(part, reader) || namesRerun(code, brand) ? '' : code
         }
         return part
             .split('\n')
-            .map(line => rewriteLine(line, brand))
+            .map(line => rewriteLine(line, brand, reader))
             .filter(line => line !== null)
             .join('\n')
     })

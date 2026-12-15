@@ -19,8 +19,7 @@ import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useForemanVisible } from '@/components/foreman/useForemanVisible'
 import { ForemanSurfaceSync } from '@/components/foreman/useForemanSurface'
-import { useBrand } from '@/components/brand/BrandProvider'
-import { hasChiefOfStaff } from '@rerun/contracts'
+import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 /**
  * The dashboard frame: the board card and, docked to its right or left, the orb's chat. Docked,
@@ -39,7 +38,7 @@ import { hasChiefOfStaff } from '@rerun/contracts'
 export function BoardChatSplit({ initialOpen, initialPlacement, children }: { initialOpen: boolean | null; initialPlacement: ForemanPlacement | null; children: ReactNode }) {
     useForemanThreadsSync()
     const visible = useForemanVisible()
-    const chiefOfStaff = hasChiefOfStaff(useBrand())
+    const chiefOfStaff = useHasChiefOfStaff()
     const requested = useForemanStore(state => state.open)
     const resolved = requested ?? initialOpen
     // The Simple view, from `md`: the column takes the middle beside the list, and only while no coworker

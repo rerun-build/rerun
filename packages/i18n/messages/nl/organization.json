@@ -365,6 +365,13 @@
             "name": "Naam van afbeelding",
             "namePlaceholder": "Naam",
             "remove": "{name} verwijderen",
+            "chiefOfStaff": "Chief of Staff",
+            "chiefOfStaffName": "Chief of Staff",
+            "chiefOfStaffHint": "Te zien in de workspaces waaraan je er een geeft.",
+            "chiefOfStaffInitials": "Zonder afbeelding toont hij zijn initialen.",
+            "upload": "Uploaden",
+            "replace": "Vervangen",
+            "useInitials": "Initialen gebruiken",
             "problems": {
                 "type": "{name} is geen PNG-, JPEG- of WebP-afbeelding.",
                 "tooLarge": "{name} is groter dan {max} MB."
@@ -606,6 +613,7 @@
         "admin": "Admin",
         "search": "Zoeken",
         "inbox": "Inbox",
+        "chief": "Chief of Staff",
         "credits": "Credits",
         "creditsLeft": "{amount} over",
         "tier": "Gebalanceerd",
@@ -619,6 +627,7 @@
         "optionSmall": "De 38 kleine teams",
         "optionHiring": "De 7 met vacatures",
         "lines": {
+            "chief": "Ochtendcheck gedaan.",
             "nova": "Het concept is klaar: 900 woorden, drie secties.",
             "ledger": "Facturen van oktober",
             "pulse": "Prospects in Lyon goedkeuren",
@@ -908,6 +917,10 @@
             "auditLog": {
                 "label": "Auditlog",
                 "description": "Wie wat deed in de workspace"
+            },
+            "chiefOfStaff": {
+                "label": "Chief of Staff",
+                "description": "De assistent die het team opzet en aanstuurt"
             },
             "createCoworkers": {
                 "label": "Coworkers maken",

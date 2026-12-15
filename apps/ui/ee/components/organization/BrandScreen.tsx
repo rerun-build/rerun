@@ -12,25 +12,30 @@ import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
 
 // The pictures of a save, each hosted in its own call before the save names them by their address.
-type HostedImages = { library: { id: string; name: string; url?: string }[] }
+type HostedImages = { library: { id: string; name: string; url?: string }[]; chiefOfStaff: string | null }
 
-async function hostImage(file: File) {
+async function hostImage(folder: 'library' | 'chief-of-staff', file: File) {
     const form = new FormData()
-    form.append('folder', 'library')
+    form.append('folder', folder)
     form.append('image', file)
     return uploadOrganizationCoworkerImageAction(form)
 }
 
-async function hostImages({ library }: CoworkerImagesDraft) {
-    const hosted: HostedImages = { library: [] }
+async function hostImages({ library, chiefOfStaff }: CoworkerImagesDraft) {
+    const hosted: HostedImages = { library: [], chiefOfStaff: chiefOfStaff === 'initials' ? 'initials' : null }
     for (const { id, name, file } of library) {
         if (!file) {
             hosted.library.push({ id, name })
             continue
         }
-        const result = await hostImage(file)
+        const result = await hostImage('library', file)
         if (!result.ok) return result
         hosted.library.push({ id, name, url: result.url })
+    }
+    if (chiefOfStaff instanceof File) {
+        const result = await hostImage('chief-of-staff', chiefOfStaff)
+        if (!result.ok) return result
+        hosted.chiefOfStaff = result.url
     }
     return { ok: true as const, ...hosted }
 }
@@ -39,7 +44,10 @@ function formOf(fields: BrandFields, icon: File | null, images: HostedImages | n
     const form = new FormData()
     for (const [key, value] of Object.entries(fields)) form.append(key, value)
     if (icon) form.append('icon', icon)
-    if (images) form.append('coworkerImages', JSON.stringify(images.library))
+    if (images) {
+        form.append('coworkerImages', JSON.stringify(images.library))
+        if (images.chiefOfStaff) form.append('chiefOfStaffImage', images.chiefOfStaff)
+    }
     return form
 }
 

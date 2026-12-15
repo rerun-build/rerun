@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { AGENCY_HOME, CLIENT, memberRow, NORDLYS, organizationContext, organizationTables, organizationWorld, RIVAL_WORKSPACE, workspaceRow, type OrganizationWorld } from '@/ee/test/organization-world'
-import type { OrganizationApi, OrganizationOperationName } from '@rerun/contracts'
+import { FULL_ACCESS, type OrganizationApi, type OrganizationOperationName } from '@rerun/contracts'
 import type { z } from 'zod'
 import type { OrganizationApiCall } from './handlers'
 import { withServiceRole } from '@/test/service-role'
@@ -169,6 +169,24 @@ describe('resizeWorkspace', () => {
     it('refuses a size it does not sell', async () => {
         await expect(run('resizeWorkspace', { params: { workspaceId: String(CLIENT) }, body: { size: 'huge' } })).rejects.toBeInstanceOf(Error)
         expect(mocks.applyMachineSize).not.toHaveBeenCalled()
+    })
+})
+
+describe('the access of the clients', () => {
+    // A client of the API written before the Chief of Staff never names it: its call keeps what is set.
+    const withoutChief = Object.fromEntries(Object.entries(FULL_ACCESS).filter(([feature]) => feature !== 'chiefOfStaff'))
+
+    it("keeps the defaults' Chief of Staff when a call leaves it out, and changes it when one names it", async () => {
+        await run('updateAccessDefaults', { body: { settings: { features: { ...FULL_ACCESS, chiefOfStaff: true } } } })
+        await expect(run('updateAccessDefaults', { body: { settings: { features: { ...withoutChief, vault: false } } } })).resolves.toMatchObject({ settings: { features: { chiefOfStaff: true, vault: false } } })
+        await expect(run('updateAccessDefaults', { body: { settings: { features: { ...FULL_ACCESS, chiefOfStaff: false } } } })).resolves.toMatchObject({ settings: { features: { chiefOfStaff: false } } })
+    })
+
+    it("keeps a workspace's Chief of Staff when a call leaves it out", async () => {
+        open({ workspaces: [workspaceRow(CLIENT, { name: 'Acme', organization_settings: { features: { ...FULL_ACCESS, chiefOfStaff: true } } })] })
+        const params = { workspaceId: String(CLIENT) }
+        await expect(run('updateWorkspaceAccess', { params, body: { settings: { features: { ...withoutChief, vault: false } } } })).resolves.toMatchObject({ followsDefaults: false, settings: { features: { chiefOfStaff: true, vault: false } } })
+        await expect(run('updateWorkspaceAccess', { params, body: { settings: { features: { ...FULL_ACCESS, chiefOfStaff: false } } } })).resolves.toMatchObject({ settings: { features: { chiefOfStaff: false } } })
     })
 })
 

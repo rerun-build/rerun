@@ -1,9 +1,10 @@
 import 'server-only'
-import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, withChiefOfStaffOf, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
 import type { z } from 'zod'
 
 import { workspaceActor } from '@/app/api/_auth/access'
 import { AuthorizationError } from '@/app/api/_auth/errors'
+import type { Database } from '@/app/api/database.types'
 import { changeMemberBoxScope } from '@/app/api/_services/members.service'
 import { grantSpaceAccess, listSpaceGrants, revokeSpaceAccess } from '@/app/api/_services/space-access.service'
 import { getCreditUsage } from '@/ee/services/credit-usage.service'
@@ -14,7 +15,7 @@ import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, pe
 import { hostCoworkerImage, readCoworkerImageLibrary, writeCoworkerImageLibrary } from '@/ee/services/organization-coworker-images.service'
 import { brandSettingsOf, saveOrganizationBrand } from '@/ee/services/organization-settings.service'
 import { saveOrganizationTheme } from '@/ee/services/organization-theme.service'
-import { storedTheme } from '@/ee/services/organization-brand.service'
+import { forgetOrganizationBrands, storedTheme } from '@/ee/services/organization-brand.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
 import { loadOrganizationDefaults, loadWorkspaceAccess, saveOrganizationDefaults, saveWorkspaceAccess } from '@/ee/services/organization-workspace-access.service'
 import { checkWorkspaceModelSettings, loadWorkspaceModels, saveWorkspaceModels, type WorkspaceModelsView } from '@/ee/services/organization-workspace-models.service'
@@ -157,8 +158,7 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
         return organizationView({ ...ctx, organization })
     },
 
-    // `chiefOfStaffImageUrl` stays in the answer for the clients written against it: there is no Chief of Staff to picture.
-    listCoworkerImages: async ({ ctx }) => ({ images: parseCoworkerImageLibrary(ctx.organization.coworker_images), chiefOfStaffImageUrl: null }),
+    listCoworkerImages: async ({ ctx }) => ({ images: parseCoworkerImageLibrary(ctx.organization.coworker_images), chiefOfStaffImageUrl: ctx.organization.chief_of_staff_image_url }),
     addCoworkerImage: async ({ ctx }, { body }) => {
         if ((await freshLibrary(ctx)).length >= COWORKER_IMAGE_LIMIT) throw new AppError('coworkerImageLimit', { max: COWORKER_IMAGE_LIMIT })
         const image = { id: randomUuid(), name: body.name, url: await hostCoworkerImage(ctx.supabase, ctx.organization.id, 'library', imageFile(body)) }
@@ -184,8 +184,13 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
             library.filter(image => image.id !== params.imageId),
         )
     },
-    // Deprecated: a workspace an organization runs has no Chief of Staff. Still accepted, and changes nothing.
-    setChiefOfStaffImage: async ({ ctx }) => ({ images: await freshLibrary(ctx), chiefOfStaffImageUrl: null }),
+    setChiefOfStaffImage: async ({ ctx }, { body }) => {
+        const url = body.image ? await hostCoworkerImage(ctx.supabase, ctx.organization.id, 'chief-of-staff', imageFile(body.image)) : null
+        const { error } = await ctx.supabase.from('organizations').update<Database['public']['Tables']['organizations']['Update']>({ chief_of_staff_image_url: url }).eq('id', ctx.organization.id)
+        if (error) throw new Error(error.message)
+        forgetOrganizationBrands()
+        return { images: await freshLibrary(ctx), chiefOfStaffImageUrl: url }
+    },
 
     listWorkspaces: async ({ ctx }, { query }) => {
         const rows = (await readOrganizationWorkspaces(ctx)).filter(row => (query.externalId === undefined || row.external_id === query.externalId) && (query.status === undefined || organizationWorkspaceStatus(row) === query.status))
@@ -378,9 +383,9 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
     },
 
     getAccessDefaults: async ({ ctx }) => ({ settings: await loadOrganizationDefaults(ctx) }),
-    updateAccessDefaults: async ({ ctx }, { body }) => ({ settings: await saveOrganizationDefaults(ctx, body.settings) }),
+    updateAccessDefaults: async ({ ctx }, { body }) => ({ settings: await saveOrganizationDefaults(ctx, withChiefOfStaffOf(body.settings, await loadOrganizationDefaults(ctx))) }),
     getWorkspaceAccess: async ({ ctx }, { params }) => loadWorkspaceAccess(ctx, params.workspaceId),
-    updateWorkspaceAccess: async ({ ctx }, { params, body }) => saveWorkspaceAccess(ctx, params.workspaceId, body.settings),
+    updateWorkspaceAccess: async ({ ctx }, { params, body }) => saveWorkspaceAccess(ctx, params.workspaceId, body.settings && withChiefOfStaffOf(body.settings, (await loadWorkspaceAccess(ctx, params.workspaceId)).settings)),
 
     getModels: async ({ ctx }) => loadOrganizationModels(ctx),
     updateModels: async ({ ctx }, { body }) => saveOrganizationModels(ctx, body),

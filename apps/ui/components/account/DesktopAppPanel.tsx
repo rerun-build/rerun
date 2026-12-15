@@ -7,11 +7,11 @@ import { Switch } from '@/components/ui/switch'
 import { ShortcutRecorder } from '@/components/account/ShortcutRecorder'
 import { LinkTargetField } from '@/components/desktop-shell/browser/LinkTargetField'
 import { desktopAppName, desktopShell } from '@/lib/desktop-shell/client'
-import { useBrand } from '@/components/brand/BrandProvider'
-import { hasChiefOfStaff, type DesktopSettings, type DesktopUpdateState, type QuickAskShortcutKind } from '@rerun/contracts'
+import { type DesktopSettings, type DesktopUpdateState, type QuickAskShortcutKind } from '@rerun/contracts'
 import { Skeleton } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
+import { useHasChiefOfStaff } from '@/components/foreman/useHasChiefOfStaff'
 
 // The desktop app's own settings, in the account dialog of the desktop app only.
 export function DesktopAppPanel() {
@@ -19,7 +19,7 @@ export function DesktopAppPanel() {
     const shell = desktopShell('settings')
     const [settings, setSettings] = useState<DesktopSettings | null>(null)
     const [update, setUpdate] = useState<DesktopUpdateState>({ status: 'idle' })
-    const chiefOfStaff = hasChiefOfStaff(useBrand())
+    const chiefOfStaff = useHasChiefOfStaff()
 
     useEffect(() => {
         if (!shell) return
@@ -62,7 +62,7 @@ export function DesktopAppPanel() {
                     <Field orientation="row" label={t('openAtLogin')} helperText={shell.platform === 'mac' ? t('openAtLoginMac', { app: desktopAppName() }) : t('openAtLoginOther', { app: desktopAppName() })} htmlFor="desktop-open-at-login">
                         <Switch id="desktop-open-at-login" checked={settings.openAtLogin} onCheckedChange={(openAtLogin) => void change({ openAtLogin })} />
                     </Field>
-                    {/* Quick ask speaks to the Chief of Staff, which an organization's workspace has none of. */}
+                    {/* Quick ask speaks to the Chief of Staff, which an organization's workspace has only once the organization gave it. */}
                     {chiefOfStaff && (
                         <>
                         {shortcuts ? (
