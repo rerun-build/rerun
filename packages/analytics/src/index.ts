@@ -100,9 +100,8 @@ export type CancelFlowPhase = 'paid' | 'trial'
 // `oauth` is a sign-in the app ran (Claude's "Get token", Codex's device code), `token` a Claude
 // setup-token pasted by hand, `api_key` any provider billed per token.
 export type AiConnectionMethod = 'oauth' | 'token' | 'api_key'
-// The AI providers panel, the sign-in again of a connection the provider turned away, or the offer
-// made over the first install.
-export type AiConnectionSurface = 'add_provider' | 'reconnect' | 'subscription_offer'
+// The AI providers panel, or the sign-in again of a connection the provider turned away.
+export type AiConnectionSurface = 'add_provider' | 'reconnect'
 // `rejected` is the engine or the hub refusing the credential; the others fail in the browser,
 // before anything is saved.
 export type AiConnectionFailureReason = 'rejected' | 'invalid_token' | 'oauth_exchange_failed' | 'code_expired' | 'device_auth_failed' | 'start_failed'
@@ -286,6 +285,12 @@ export interface AnalyticsEventMap {
     agent_install_skipped: { agent_id: string }
 
     connection_cta_clicked: { source: string }
+    // The pop-in asking a workspace that runs on nothing of its own to connect its plan (RER-1053).
+    // `show` is 1 the first time, 2 the one return; a pick goes out as `connection_cta_clicked` with
+    // `source: 'plan_nudge_<plan>'` (`ios_plan_nudge_<plan>` on the phone), and whether it ended
+    // connected as `ai_connection_connected`.
+    plan_nudge_shown: { show: number; plans: string[] }
+    plan_nudge_later: { show: number }
     // A workspace's own AI credential saved, which is what `connection_cta_clicked` cannot say. A
     // `reconnect` is the same connection signed in again, so a first connection is the first of
     // these for a person, or any with another surface.

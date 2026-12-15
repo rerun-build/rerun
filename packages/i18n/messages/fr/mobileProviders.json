@@ -199,5 +199,11 @@
         "enterHint": "Collez le code sur la page de xAI et approuvez. Cet écran le détecte tout seul.",
         "plans": "Fonctionne avec un abonnement Grok qui inclut Grok Build, comme SuperGrok.",
         "expired": "Ce code a expiré. Obtenez-en un nouveau."
+    },
+    "nudge": {
+        "heading": "Donnez à vos coworkers votre propre IA",
+        "description": "Connectez l'abonnement IA que vous payez déjà : vos coworkers passent sur des modèles plus puissants et ne consomment plus vos crédits {brand}.",
+        "apiKey": "Utiliser une clé API",
+        "later": "Plus tard"
     }
 }

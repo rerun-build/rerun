@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Coworker'larınızı Claude veya ChatGPT planınızla çalıştırın",
-        "titleWithoutClaude": "Coworker'larınızı ChatGPT planınızla veya bir API anahtarıyla çalıştırın",
-        "back": "Geri",
         "connect": "Bağla",
         "or": "veya",
         "useApiKey": "API anahtarı kullan",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro veya Max",
             "codex": "ChatGPT Plus veya Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "{brand} kredileriyle devam edeyim",
-            "selfHosted": "OpenRouter ile devam edeyim"
-        },
-        "offer": {
-            "title": "{brand}, Claude veya ChatGPT aboneliğinizle daha iyi çalışır",
-            "description": "Bağlayın, coworker'larınız zaten ödediğiniz planla çalışsın.",
-            "titleWithoutClaude": "Coworker'larınız kendi yapay zekanızla çalışır",
-            "descriptionWithoutClaude": "ChatGPT planınızı veya bir API anahtarını bağlayın, coworker'larınız onunla çalışsın."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Muhasebe"
             }
         },
-        "plan": {
-            "title": "{name} planınızı bağlayın",
-            "linked": "Coworker'larınız {name} ile çalışıyor",
-            "switching": "Coworker'larınız {name} planına geçiyor"
-        },
-        "key": {
-            "title": "API anahtarı kullan",
-            "detail": "Coworker'larınız anahtarınızla çalışır, sağlayıcısı token başına faturalandırır.",
-            "opencodeTitle": "OpenCode'u bağla",
-            "opencodeDetail": "OpenCode anahtarınızı yapıştırın: Go modelleri planınızla, Console modelleri kredilerinizle çalışır.",
-            "field": "API anahtarı",
-            "placeholder": "Anahtarınızı yapıştırın",
-            "add": "Anahtar ekle",
-            "connecting": "Bağlanıyor…",
-            "failed": "Anahtar eklenemedi",
-            "somethingWentWrong": "Bir sorun oluştu. Lütfen tekrar deneyin."
-        },
-        "connected": {
-            "title": "{name} bağlandı",
-            "planDetail": "Coworker'larınız artık {name} planınızla çalışıyor.",
-            "opencodeDetail": "Coworker'larınız artık OpenCode Go planınızla çalışıyor.",
-            "keyDetail": "Coworker'larınız artık bu anahtarla çalışıyor.",
-            "done": "Bitti"
+        "nudge": {
+            "title": "Coworker'larınıza kendi yapay zekânızı verin",
+            "description": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız daha güçlü modeller kullanır ve {brand} kredilerinizi harcamaz.",
+            "later": "Daha sonra"
         }
     },
     "boxPicker": {

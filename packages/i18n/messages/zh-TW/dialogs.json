@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "讓您的同事使用您的 Claude 或 ChatGPT 方案",
-        "titleWithoutClaude": "讓您的同事使用您的 ChatGPT 方案或 API 金鑰",
-        "back": "返回",
         "connect": "連結",
         "or": "或",
         "useApiKey": "使用 API 金鑰",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro 或 Max",
             "codex": "ChatGPT Plus 或 Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "我想繼續使用 {brand} 點數",
-            "selfHosted": "我想繼續使用 OpenRouter"
-        },
-        "offer": {
-            "title": "搭配您的 Claude 或 ChatGPT 訂閱，{brand} 會更好用",
-            "description": "連結後，您的同事就會使用您已付費的方案。",
-            "titleWithoutClaude": "您的同事使用您自己的 AI",
-            "descriptionWithoutClaude": "連結您的 ChatGPT 方案或 API 金鑰，您的同事就會使用它。"
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "會計"
             }
         },
-        "plan": {
-            "title": "連結您的 {name} 方案",
-            "linked": "您的同事使用 {name}",
-            "switching": "您的同事將改用 {name}"
-        },
-        "key": {
-            "title": "使用 API 金鑰",
-            "detail": "您的同事使用您的金鑰，由其供應商按 Token 計費。",
-            "opencodeTitle": "連結 OpenCode",
-            "opencodeDetail": "貼上您的 OpenCode 金鑰：Go 模型使用您的方案，Console 模型使用您的點數。",
-            "field": "API 金鑰",
-            "placeholder": "貼上您的金鑰",
-            "add": "新增金鑰",
-            "connecting": "連結中…",
-            "failed": "無法新增金鑰",
-            "somethingWentWrong": "發生錯誤，請再試一次。"
-        },
-        "connected": {
-            "title": "{name} 已連結",
-            "planDetail": "您的同事現在使用您的 {name} 方案。",
-            "opencodeDetail": "您的同事現在使用您的 OpenCode Go 方案。",
-            "keyDetail": "您的同事現在使用此金鑰。",
-            "done": "完成"
+        "nudge": {
+            "title": "讓您的同事用上您自己的 AI",
+            "description": "連結您已在付費的 AI 方案：您的同事將使用更強的模型，不再消耗您的 {brand} 點數。",
+            "later": "稍後"
         }
     },
     "boxPicker": {

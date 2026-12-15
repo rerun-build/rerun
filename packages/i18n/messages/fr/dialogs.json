@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Faites tourner vos coworkers sur votre abonnement Claude ou ChatGPT",
-        "titleWithoutClaude": "Faites tourner vos coworkers sur votre abonnement ChatGPT ou une clé API",
-        "back": "Retour",
         "connect": "Connecter",
         "or": "ou",
         "useApiKey": "Utiliser une clé API",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro ou Max",
             "codex": "ChatGPT Plus ou Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "Je préfère rester sur les crédits {brand}",
-            "selfHosted": "Je préfère rester sur OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} fonctionne mieux avec votre abonnement Claude ou ChatGPT",
-            "description": "Connectez-le et vos coworkers tournent sur l'abonnement que vous payez déjà.",
-            "titleWithoutClaude": "Vos coworkers tournent sur votre propre IA",
-            "descriptionWithoutClaude": "Connectez votre abonnement ChatGPT ou une clé API, et vos coworkers tournent dessus."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Comptabilité"
             }
         },
-        "plan": {
-            "title": "Connectez votre abonnement {name}",
-            "linked": "Vos coworkers tournent sur {name}",
-            "switching": "Vos coworkers passent sur {name}"
-        },
-        "key": {
-            "title": "Utiliser une clé API",
-            "detail": "Vos coworkers tournent sur votre clé, facturée au token par son fournisseur.",
-            "opencodeTitle": "Connecter OpenCode",
-            "opencodeDetail": "Collez votre clé OpenCode : les modèles Go tournent sur votre abonnement, ceux de la Console sur vos crédits.",
-            "field": "Clé API",
-            "placeholder": "Collez votre clé",
-            "add": "Ajouter la clé",
-            "connecting": "Connexion…",
-            "failed": "Impossible d'ajouter la clé",
-            "somethingWentWrong": "Une erreur est survenue. Veuillez réessayer."
-        },
-        "connected": {
-            "title": "{name} est connecté",
-            "planDetail": "Vos coworkers tournent désormais sur votre abonnement {name}.",
-            "opencodeDetail": "Vos coworkers tournent désormais sur votre abonnement OpenCode Go.",
-            "keyDetail": "Vos coworkers tournent désormais sur cette clé.",
-            "done": "Terminé"
+        "nudge": {
+            "title": "Donnez à vos coworkers votre propre IA",
+            "description": "Connectez l'abonnement IA que vous payez déjà : vos coworkers passent sur des modèles plus puissants et ne consomment plus vos crédits {brand}.",
+            "later": "Plus tard"
         }
     },
     "boxPicker": {

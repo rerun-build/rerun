@@ -875,9 +875,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Run your coworkers on your Claude or ChatGPT plan",
-        "titleWithoutClaude": "Run your coworkers on your ChatGPT plan or an API key",
-        "back": "Back",
         "connect": "Connect",
         "or": "or",
         "useApiKey": "Use an API key",
@@ -885,16 +882,6 @@
             "claude": "Claude Pro or Max",
             "codex": "ChatGPT Plus or Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "I'd rather stay on {brand} credits",
-            "selfHosted": "I'd rather stay on OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} works better with your Claude or ChatGPT subscription",
-            "description": "Connect it and your coworkers run on the plan you already pay for.",
-            "titleWithoutClaude": "Your coworkers run on your own AI",
-            "descriptionWithoutClaude": "Connect your ChatGPT plan or an API key, and your coworkers run on it."
         },
         "arguments": {
             "ownPlan": {
@@ -920,29 +907,10 @@
                 "accounting": "Accounting"
             }
         },
-        "plan": {
-            "title": "Connect your {name} plan",
-            "linked": "Your coworkers run on {name}",
-            "switching": "Your coworkers switch to {name}"
-        },
-        "key": {
-            "title": "Use an API key",
-            "detail": "Your coworkers run on your key, billed per token by its provider.",
-            "opencodeTitle": "Connect OpenCode",
-            "opencodeDetail": "Paste your OpenCode key: the Go models run on your plan, the Console ones on your credits.",
-            "field": "API key",
-            "placeholder": "Paste your key",
-            "add": "Add key",
-            "connecting": "Connecting…",
-            "failed": "Failed to add the key",
-            "somethingWentWrong": "Something went wrong. Please try again."
-        },
-        "connected": {
-            "title": "{name} is connected",
-            "planDetail": "Your coworkers now run on your {name} plan.",
-            "opencodeDetail": "Your coworkers now run on your OpenCode Go plan.",
-            "keyDetail": "Your coworkers now run on this key.",
-            "done": "Done"
+        "nudge": {
+            "title": "Give your coworkers your own AI",
+            "description": "Connect the AI plan you already pay for: your coworkers get stronger models and stop spending your {brand} credits.",
+            "later": "Later"
         }
     },
     "boxPicker": {

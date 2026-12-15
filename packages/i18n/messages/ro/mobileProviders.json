@@ -199,5 +199,11 @@
         "enterHint": "Lipiți codul pe pagina xAI și aprobați. Acest ecran îl preia singur.",
         "plans": "Funcționează cu un abonament Grok care include Grok Build, cum ar fi SuperGrok.",
         "expired": "Codul a expirat. Obțineți unul nou."
+    },
+    "nudge": {
+        "heading": "Dați coworkerilor dumneavoastră propriul AI",
+        "description": "Conectați planul de AI pe care îl plătiți deja: coworkerii folosesc modele mai puternice și nu vă mai consumă creditele {brand}.",
+        "apiKey": "Folosiți o cheie API",
+        "later": "Mai târziu"
     }
 }

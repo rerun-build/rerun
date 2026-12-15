@@ -199,5 +199,11 @@
         "enterHint": "Dán mã trên trang của xAI và phê duyệt. Màn hình này tự nhận được.",
         "plans": "Dùng được với gói Grok có Grok Build, như SuperGrok.",
         "expired": "Mã đó đã hết hạn. Hãy lấy mã mới."
+    },
+    "nudge": {
+        "heading": "Cho coworker của bạn dùng AI của chính bạn",
+        "description": "Kết nối gói AI bạn đã trả phí: coworker dùng các mô hình mạnh hơn và không tiêu credit {brand} của bạn nữa.",
+        "apiKey": "Dùng API key",
+        "later": "Để sau"
     }
 }

@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Rode seus coworkers no seu plano do Claude ou do ChatGPT",
-        "titleWithoutClaude": "Rode seus coworkers no seu plano do ChatGPT ou com uma chave de API",
-        "back": "Voltar",
         "connect": "Conectar",
         "or": "ou",
         "useApiKey": "Usar uma chave de API",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro ou Max",
             "codex": "ChatGPT Plus ou Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "Prefiro ficar nos créditos {brand}",
-            "selfHosted": "Prefiro ficar no OpenRouter"
-        },
-        "offer": {
-            "title": "O {brand} funciona melhor com sua assinatura do Claude ou do ChatGPT",
-            "description": "Conecte-a e seus coworkers rodam no plano que você já paga.",
-            "titleWithoutClaude": "Seus coworkers rodam na sua própria IA",
-            "descriptionWithoutClaude": "Conecte seu plano do ChatGPT ou uma chave de API, e seus coworkers rodam nele."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Contabilidade"
             }
         },
-        "plan": {
-            "title": "Conecte seu plano {name}",
-            "linked": "Seus coworkers rodam no {name}",
-            "switching": "Seus coworkers passam para o {name}"
-        },
-        "key": {
-            "title": "Usar uma chave de API",
-            "detail": "Seus coworkers rodam na sua chave, cobrada por token pelo provedor.",
-            "opencodeTitle": "Conectar o OpenCode",
-            "opencodeDetail": "Cole sua chave do OpenCode: os modelos Go rodam no seu plano, os do Console nos seus créditos.",
-            "field": "Chave de API",
-            "placeholder": "Cole sua chave",
-            "add": "Adicionar chave",
-            "connecting": "Conectando…",
-            "failed": "Não foi possível adicionar a chave",
-            "somethingWentWrong": "Algo deu errado. Tente de novo."
-        },
-        "connected": {
-            "title": "{name} está conectado",
-            "planDetail": "Seus coworkers agora rodam no seu plano {name}.",
-            "opencodeDetail": "Seus coworkers agora rodam no seu plano OpenCode Go.",
-            "keyDetail": "Seus coworkers agora rodam nesta chave.",
-            "done": "Concluído"
+        "nudge": {
+            "title": "Dê aos seus coworkers a sua própria IA",
+            "description": "Conecte o plano de IA que você já paga: seus coworkers usam modelos mais fortes e param de gastar seus créditos {brand}.",
+            "later": "Depois"
         }
     },
     "boxPicker": {

@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Chạy coworker của bạn bằng gói Claude hoặc ChatGPT",
-        "titleWithoutClaude": "Chạy coworker của bạn bằng gói ChatGPT hoặc API key",
-        "back": "Quay lại",
         "connect": "Kết nối",
         "or": "hoặc",
         "useApiKey": "Dùng API key",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro hoặc Max",
             "codex": "ChatGPT Plus hoặc Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "Tôi muốn tiếp tục dùng credit {brand}",
-            "selfHosted": "Tôi muốn tiếp tục dùng OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} chạy tốt hơn với gói Claude hoặc ChatGPT của bạn",
-            "description": "Kết nối và coworker của bạn sẽ chạy trên gói bạn đang trả phí.",
-            "titleWithoutClaude": "Coworker của bạn chạy trên AI của riêng bạn",
-            "descriptionWithoutClaude": "Kết nối gói ChatGPT hoặc API key, và coworker của bạn sẽ chạy trên đó."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Kế toán"
             }
         },
-        "plan": {
-            "title": "Kết nối gói {name} của bạn",
-            "linked": "Coworker của bạn chạy trên {name}",
-            "switching": "Coworker của bạn chuyển sang {name}"
-        },
-        "key": {
-            "title": "Dùng API key",
-            "detail": "Coworker của bạn chạy trên key của bạn, nhà cung cấp tính phí theo token.",
-            "opencodeTitle": "Kết nối OpenCode",
-            "opencodeDetail": "Dán key OpenCode của bạn: các model Go chạy trên gói của bạn, các model Console chạy trên credit của bạn.",
-            "field": "API key",
-            "placeholder": "Dán key của bạn",
-            "add": "Thêm key",
-            "connecting": "Đang kết nối…",
-            "failed": "Không thể thêm key",
-            "somethingWentWrong": "Đã xảy ra lỗi. Vui lòng thử lại."
-        },
-        "connected": {
-            "title": "Đã kết nối {name}",
-            "planDetail": "Coworker của bạn giờ chạy trên gói {name} của bạn.",
-            "opencodeDetail": "Coworker của bạn giờ chạy trên gói OpenCode Go của bạn.",
-            "keyDetail": "Coworker của bạn giờ chạy trên key này.",
-            "done": "Xong"
+        "nudge": {
+            "title": "Cho coworker của bạn dùng AI của chính bạn",
+            "description": "Kết nối gói AI bạn đã trả phí: coworker dùng các mô hình mạnh hơn và không tiêu credit {brand} của bạn nữa.",
+            "later": "Để sau"
         }
     },
     "boxPicker": {

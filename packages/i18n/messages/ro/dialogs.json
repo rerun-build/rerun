@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Rulați coworkerii pe abonamentul Claude sau ChatGPT",
-        "titleWithoutClaude": "Rulați coworkerii pe abonamentul ChatGPT sau cu o cheie API",
-        "back": "Înapoi",
         "connect": "Conectați",
         "or": "sau",
         "useApiKey": "Folosiți o cheie API",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro sau Max",
             "codex": "ChatGPT Plus sau Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "Prefer să rămân pe creditele {brand}",
-            "selfHosted": "Prefer să rămân pe OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} funcționează mai bine cu abonamentul dumneavoastră Claude sau ChatGPT",
-            "description": "Conectați-l, iar coworkerii rulează pe abonamentul pe care îl plătiți deja.",
-            "titleWithoutClaude": "Coworkerii rulează pe propriul dumneavoastră AI",
-            "descriptionWithoutClaude": "Conectați abonamentul ChatGPT sau o cheie API, iar coworkerii rulează pe acesta."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Contabilitate"
             }
         },
-        "plan": {
-            "title": "Conectați abonamentul {name}",
-            "linked": "Coworkerii rulează pe {name}",
-            "switching": "Coworkerii trec pe {name}"
-        },
-        "key": {
-            "title": "Folosiți o cheie API",
-            "detail": "Coworkerii rulează pe cheia dumneavoastră, facturată per token de furnizorul ei.",
-            "opencodeTitle": "Conectați OpenCode",
-            "opencodeDetail": "Lipiți cheia OpenCode: modelele Go rulează pe abonamentul dumneavoastră, cele din Console pe creditele dumneavoastră.",
-            "field": "Cheie API",
-            "placeholder": "Lipiți cheia",
-            "add": "Adăugați cheia",
-            "connecting": "Se conectează…",
-            "failed": "Cheia nu a putut fi adăugată",
-            "somethingWentWrong": "A apărut o eroare. Încercați din nou."
-        },
-        "connected": {
-            "title": "{name} este conectat",
-            "planDetail": "Coworkerii rulează acum pe abonamentul {name}.",
-            "opencodeDetail": "Coworkerii rulează acum pe abonamentul OpenCode Go.",
-            "keyDetail": "Coworkerii rulează acum pe această cheie.",
-            "done": "Gata"
+        "nudge": {
+            "title": "Dați coworkerilor dumneavoastră propriul AI",
+            "description": "Conectați planul de AI pe care îl plătiți deja: coworkerii folosesc modele mai puternice și nu vă mai consumă creditele {brand}.",
+            "later": "Mai târziu"
         }
     },
     "boxPicker": {

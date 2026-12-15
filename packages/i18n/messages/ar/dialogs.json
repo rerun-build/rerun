@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "شغّل زملاءك على خطة Claude أو ChatGPT الخاصة بك",
-        "titleWithoutClaude": "شغّل زملاءك على خطة ChatGPT أو مفتاح API",
-        "back": "رجوع",
         "connect": "ربط",
         "or": "أو",
         "useApiKey": "استخدام مفتاح API",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro أو Max",
             "codex": "ChatGPT Plus أو Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "أفضّل البقاء على أرصدة {brand}",
-            "selfHosted": "أفضّل البقاء على OpenRouter"
-        },
-        "offer": {
-            "title": "يعمل {brand} بشكل أفضل مع اشتراك Claude أو ChatGPT",
-            "description": "اربطه وسيعمل زملاؤك على الخطة التي تدفع ثمنها أصلًا.",
-            "titleWithoutClaude": "يعمل زملاؤك على ذكائك الاصطناعي الخاص",
-            "descriptionWithoutClaude": "اربط خطة ChatGPT أو مفتاح API، وسيعمل زملاؤك عليه."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "المحاسبة"
             }
         },
-        "plan": {
-            "title": "اربط خطة {name}",
-            "linked": "يعمل زملاؤك على {name}",
-            "switching": "ينتقل زملاؤك إلى {name}"
-        },
-        "key": {
-            "title": "استخدام مفتاح API",
-            "detail": "يعمل زملاؤك على مفتاحك، ويحاسبك مزوّده حسب الرموز.",
-            "opencodeTitle": "ربط OpenCode",
-            "opencodeDetail": "الصق مفتاح OpenCode: تعمل نماذج Go على خطتك، ونماذج Console على رصيدك.",
-            "field": "مفتاح API",
-            "placeholder": "الصق مفتاحك",
-            "add": "إضافة المفتاح",
-            "connecting": "جارٍ الربط…",
-            "failed": "تعذّرت إضافة المفتاح",
-            "somethingWentWrong": "حدث خطأ ما. يُرجى المحاولة مرة أخرى."
-        },
-        "connected": {
-            "title": "تم ربط {name}",
-            "planDetail": "يعمل زملاؤك الآن على خطة {name} الخاصة بك.",
-            "opencodeDetail": "يعمل زملاؤك الآن على خطة OpenCode Go الخاصة بك.",
-            "keyDetail": "يعمل زملاؤك الآن على هذا المفتاح.",
-            "done": "تم"
+        "nudge": {
+            "title": "امنح زملاءك الذكاء الاصطناعي الخاص بك",
+            "description": "اربط خطة الذكاء الاصطناعي التي تدفع ثمنها بالفعل: يستخدم زملاؤك نماذج أقوى ولا يستهلكون أرصدة {brand} الخاصة بك.",
+            "later": "لاحقًا"
         }
     },
     "boxPicker": {

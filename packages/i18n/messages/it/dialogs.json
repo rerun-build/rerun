@@ -783,9 +783,6 @@
         }
     },
     "subscriptionOffer": {
-        "title": "Fai girare i tuoi coworker sul tuo piano Claude o ChatGPT",
-        "titleWithoutClaude": "Fai girare i tuoi coworker sul tuo piano ChatGPT o con una chiave API",
-        "back": "Indietro",
         "connect": "Collega",
         "or": "oppure",
         "useApiKey": "Usa una chiave API",
@@ -793,16 +790,6 @@
             "claude": "Claude Pro o Max",
             "codex": "ChatGPT Plus o Pro",
             "grok": "SuperGrok"
-        },
-        "decline": {
-            "cloud": "Preferisco restare sui crediti {brand}",
-            "selfHosted": "Preferisco restare su OpenRouter"
-        },
-        "offer": {
-            "title": "{brand} funziona meglio con il tuo abbonamento Claude o ChatGPT",
-            "description": "Collegalo e i tuoi coworker girano sul piano che già paghi.",
-            "titleWithoutClaude": "I tuoi coworker girano sulla tua AI",
-            "descriptionWithoutClaude": "Collega il tuo piano ChatGPT o una chiave API e i tuoi coworker girano su quello."
         },
         "arguments": {
             "ownPlan": {
@@ -828,29 +815,10 @@
                 "accounting": "Contabilità"
             }
         },
-        "plan": {
-            "title": "Collega il tuo piano {name}",
-            "linked": "I tuoi coworker girano su {name}",
-            "switching": "I tuoi coworker passano a {name}"
-        },
-        "key": {
-            "title": "Usa una chiave API",
-            "detail": "I tuoi coworker girano sulla tua chiave, fatturata a token dal suo provider.",
-            "opencodeTitle": "Collega OpenCode",
-            "opencodeDetail": "Incolla la tua chiave OpenCode: i modelli Go girano sul tuo piano, quelli della Console sui tuoi crediti.",
-            "field": "Chiave API",
-            "placeholder": "Incolla la tua chiave",
-            "add": "Aggiungi chiave",
-            "connecting": "Collegamento in corso…",
-            "failed": "Impossibile aggiungere la chiave",
-            "somethingWentWrong": "Qualcosa è andato storto. Riprova."
-        },
-        "connected": {
-            "title": "{name} è collegato",
-            "planDetail": "Ora i tuoi coworker girano sul tuo piano {name}.",
-            "opencodeDetail": "Ora i tuoi coworker girano sul tuo piano OpenCode Go.",
-            "keyDetail": "Ora i tuoi coworker girano su questa chiave.",
-            "done": "Fatto"
+        "nudge": {
+            "title": "Dai ai tuoi coworker la tua AI",
+            "description": "Collega il piano AI che già paghi: i tuoi coworker usano modelli più potenti e smettono di consumare i tuoi crediti {brand}.",
+            "later": "Più tardi"
         }
     },
     "boxPicker": {
