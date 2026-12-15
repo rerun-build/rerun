@@ -5,14 +5,14 @@ import { assertAgentAccess, assertSessionInWorkspace, visibleSpaceIds, type Acto
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
-import { cancelRun, deleteSession, EngineRequestError, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, supportsSessionArchive } from '@/lib/engine/client'
+import { cancelRun, deleteSession, getSession, getSessionMessagePage, getSessionMessages, listRuns, listSessions, listSkillProposals, setSessionArchived, supportsSessionArchive } from '@/lib/engine/client'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { fakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptEngineSession, cancelSessionRuns, clearGeneralConversation, deleteConversation, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, searchWorkspaceConversations } from './conversation.service'
+import { adoptEngineSession, cancelSessionRuns, deleteConversation, generalMessageCount, finalizeSession, listPendingCards, markSessionsHandled, readSessionPage, readSessionSnapshot, readSessionTail, renameSession, resetGeneral, searchWorkspaceConversations } from './conversation.service'
 import { EMPTY_SESSION_SNAPSHOT } from '@/lib/chat/session-snapshot'
 
 const ctx = { userId: 'admin', role: 'admin', boxScope: 'all', supabase: {}, workspace: { id: 7 } } as unknown as WorkspaceContext
@@ -230,83 +230,106 @@ describe('renameSession', () => {
     })
 })
 
-describe('clearGeneralConversation', () => {
+describe('resetGeneral', () => {
     const conn = { baseUrl: 'http://engine', apiKey: 'key' }
 
-    function conversation(kind: 'general' | 'thread', ownerUserId: string | null = 'admin') {
-        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'general-1', agent_id: 'cos-1', engine_session_id: 'engine-general', engine_agent_id: 'foreman', updated_at: '2026-12-04T08:00:00Z', owner_user_id: ownerUserId, archived_at: null })
-        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { kind }, error: null } as never)
-        vi.mocked(getSessionEngineContext).mockResolvedValue({ agentId: 'cos-1', conn, engineAgentId: 'foreman', engineSessionId: 'engine-general' } as never)
-        vi.mocked(supportsSessionArchive).mockResolvedValue(true)
-        const db = fakeSupabase()
+    // `matched`: whether the update finds a General under that id.
+    function conversation({ matched = true, ownerUserId = null as string | null, archivable = true } = {}) {
+        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'general-1', agent_id: 'agent-1', engine_session_id: 'engine-general', engine_agent_id: 'engine-agent', updated_at: '2026-12-04T08:00:00Z', owner_user_id: ownerUserId, archived_at: null })
+        vi.mocked(getSessionEngineContext).mockResolvedValue({ agentId: 'agent-1', conn, engineAgentId: 'engine-agent', engineSessionId: 'engine-general' } as never)
+        vi.mocked(supportsSessionArchive).mockResolvedValue(archivable)
+        vi.mocked(selectMany).mockResolvedValue({ data: [], error: null } as never)
+        vi.mocked(listRuns).mockResolvedValue([])
+        const db = fakeSupabase((table, calls) => (table === 'sessions' && calls.some(call => call.method === 'update') ? { data: matched ? [{ id: 'general-1' }] : [] } : undefined))
         withServiceRole(db)
         return db
     }
 
     beforeEach(() => vi.clearAllMocks())
 
-    it('deletes what was said on the machine, then the row and its copy for the shipped builds', async () => {
-        const db = conversation('general')
+    it('turns the shared General into an archived thread, for every member, and archives it on the machine', async () => {
+        const db = conversation()
 
-        expect(await clearGeneralConversation('general-1', adminActor)).toBe(true)
+        expect(await resetGeneral('general-1', adminActor)).toBe(true)
 
-        expect(deleteSession).toHaveBeenCalledWith(conn, 'foreman', 'engine-general')
-        expect(db.writes('sessions')).toEqual([{ method: 'delete', payload: undefined, filters: [{ table: 'sessions', method: 'eq', args: ['id', 'general-1'] }] }])
-        expect(db.writes('foreman_conversations').map(write => write.method)).toEqual(['delete'])
-    })
-
-    it('still clears a General the machine no longer holds', async () => {
-        const db = conversation('general')
-        vi.mocked(deleteSession).mockRejectedValue(new EngineRequestError('session not found', 404))
-
-        expect(await clearGeneralConversation('general-1', adminActor)).toBe(true)
-
-        expect(db.writes('sessions').map(write => write.method)).toEqual(['delete'])
-    })
-
-    it('leaves a thread to Delete', async () => {
-        const db = conversation('thread')
-
-        expect(await clearGeneralConversation('general-1', adminActor)).toBe(false)
-
+        const [write] = db.writes('sessions')
+        expect(write).toMatchObject({ method: 'update', payload: { kind: 'thread', status: 'idle', title: expect.stringMatching(/^General, \w{3} \d{1,2}$/), archived_at: expect.any(String), general_reset_at: expect.any(String) } })
+        expect(write.filters).toContainEqual({ table: 'sessions', method: 'eq', args: ['kind', 'general'] })
+        expect(setSessionArchived).toHaveBeenCalledWith(conn, 'engine-agent', 'engine-general', true)
         expect(deleteSession).not.toHaveBeenCalled()
-        expect(db.writes('sessions')).toEqual([])
+        expect(db.writes('open_chats').map(w => w.method)).toEqual(['delete'])
+        expect(db.writes('foreman_conversations').map(w => w.method)).toEqual(['delete'])
     })
 
-    it('never clears a General every member shares', async () => {
-        const db = conversation('general', null)
+    it("resets the Chief of Staff's General of the caller", async () => {
+        const db = conversation({ ownerUserId: 'admin' })
 
-        expect(await clearGeneralConversation('general-1', adminActor)).toBe(false)
+        expect(await resetGeneral('general-1', adminActor)).toBe(true)
 
-        expect(deleteSession).not.toHaveBeenCalled()
-        expect(db.writes('sessions')).toEqual([])
+        expect(db.writes('sessions').map(w => w.method)).toEqual(['update'])
     })
 
-    it('keeps everything on a machine that predates deleting a conversation', async () => {
-        const db = conversation('general')
-        vi.mocked(supportsSessionArchive).mockResolvedValue(false)
+    it('stops its runs on a machine that predates archiving, and still resets it', async () => {
+        const db = conversation({ archivable: false })
 
-        await expect(clearGeneralConversation('general-1', adminActor)).rejects.toMatchObject({ code: 'conversationDeleteEngineOutdated' })
+        expect(await resetGeneral('general-1', adminActor)).toBe(true)
 
-        expect(deleteSession).not.toHaveBeenCalled()
-        expect(db.writes('sessions')).toEqual([])
+        expect(setSessionArchived).not.toHaveBeenCalled()
+        expect(db.writes('sessions').map(w => w.method)).toContain('update')
+    })
+
+    it('leaves a thread alone', async () => {
+        const db = conversation({ matched: false })
+
+        expect(await resetGeneral('general-1', adminActor)).toBe(false)
+
+        expect(setSessionArchived).not.toHaveBeenCalled()
+        expect(db.writes('open_chats')).toEqual([])
     })
 
     it('reaches nothing of another member', async () => {
-        const db = conversation('general')
+        const db = conversation()
         vi.mocked(assertSessionInWorkspace).mockRejectedValue(new AuthorizationError('sessionNotFound'))
 
-        await expect(clearGeneralConversation('general-1', adminActor)).rejects.toBeInstanceOf(AuthorizationError)
+        await expect(resetGeneral('general-1', adminActor)).rejects.toBeInstanceOf(AuthorizationError)
 
         expect(db.writes('sessions')).toEqual([])
     })
 
     it('leaves deleteConversation refusing General', async () => {
-        const db = conversation('general')
+        const db = conversation()
+        vi.mocked(selectMaybeSingle).mockResolvedValue({ data: { kind: 'general' }, error: null } as never)
 
         expect(await deleteConversation('general-1', adminActor)).toBe(false)
 
         expect(db.writes('sessions')).toEqual([])
+    })
+})
+
+describe('generalMessageCount', () => {
+    const conn = { baseUrl: 'http://engine', apiKey: 'key' }
+
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(assertSessionInWorkspace).mockResolvedValue({ id: 'general-1' } as never)
+        vi.mocked(getSessionEngineContext).mockResolvedValue({ agentId: 'agent-1', conn, engineAgentId: 'engine-agent', engineSessionId: 'engine-general' } as never)
+    })
+
+    it('reads the count the machine keeps', async () => {
+        vi.mocked(getSession).mockResolvedValue({ id: 'engine-general', messageCount: 342 } as never)
+        expect(await generalMessageCount('general-1', adminActor)).toBe(342)
+    })
+
+    it('is unknown on a machine that predates counting, or that does not answer', async () => {
+        vi.mocked(getSession).mockResolvedValue({ id: 'engine-general' } as never)
+        expect(await generalMessageCount('general-1', adminActor)).toBeNull()
+        vi.mocked(getSession).mockRejectedValue(new Error('down'))
+        expect(await generalMessageCount('general-1', adminActor)).toBeNull()
+    })
+
+    it('is zero before anything was said', async () => {
+        vi.mocked(getSessionEngineContext).mockResolvedValue({ agentId: 'agent-1', conn, engineAgentId: 'engine-agent', engineSessionId: null } as never)
+        expect(await generalMessageCount('general-1', adminActor)).toBe(0)
     })
 })
 

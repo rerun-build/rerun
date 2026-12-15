@@ -110,9 +110,13 @@ export async function resolveAgentTargetForTrigger(segment: string): Promise<Age
 
 // Resolve an existing Supabase session row to its engine session id.
 // `archived`: the conversation refuses every turn until it is restored.
-export async function getExistingSession(sessionId: string, actor?: Actor): Promise<{ sessionId: string; agentId: string; engineSessionId: string | null; archived: boolean }> {
+// `formerGeneral`: archived by Reset General, so a client that has not heard of the reset yet still
+// names it for General.
+export async function getExistingSession(sessionId: string, actor?: Actor): Promise<{ sessionId: string; agentId: string; engineSessionId: string | null; archived: boolean; formerGeneral: boolean }> {
     const session = await assertSessionInWorkspace(sessionId, actor)
-    return { sessionId: session.id, agentId: session.agent_id, engineSessionId: session.engine_session_id || null, archived: !!session.archived_at }
+    const archived = !!session.archived_at
+    const formerGeneral = archived && !!(await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['general_reset_at'] as const, { id: session.id })).data?.general_reset_at
+    return { sessionId: session.id, agentId: session.agent_id, engineSessionId: session.engine_session_id || null, archived, formerGeneral }
 }
 
 export const GENERAL_SESSION_TITLE = 'General'

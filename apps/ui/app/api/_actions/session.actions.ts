@@ -9,7 +9,7 @@ import { failure, failureOf, type ActionFailure, type ErrorCode } from '@/lib/i1
 import { historyCursorSchema, historyOptionsSchema, sessionHistoryFilterSchema, type HistoryOptions, type SessionHistoryFilter } from '@/lib/chat/history-filter'
 import type { PendingRequestPeek } from '@/lib/chat/pending-request-peek'
 import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service'
-import { adoptEngineSession, archiveConversation, cancelSessionRuns, clearGeneralConversation, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, readPendingRequest, renameSession, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
+import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, readPendingRequest, renameSession, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { listAgentSessions, listArchivedAgentSessions } from '@/app/api/_services/session-history.service'
 import { listAgentThreads } from '@/app/api/_services/general-threads.service'
 
@@ -95,8 +95,13 @@ export async function deleteConversationAction(sessionId: string): Promise<Threa
     return threadAction(() => deleteConversation(sessionId))
 }
 
-export async function clearGeneralConversationAction(sessionId: string): Promise<ThreadActionResult> {
-    return threadAction(() => clearGeneralConversation(sessionId), 'generalNotClearable')
+export async function resetGeneralAction(sessionId: string): Promise<ThreadActionResult> {
+    return threadAction(() => resetGeneral(sessionId), 'generalNotResettable')
+}
+
+// Null when the machine cannot count: the reset dialog then says what goes without a number.
+export async function generalMessageCountAction(sessionId: string): Promise<number | null> {
+    return generalMessageCount(sessionId)
 }
 
 export async function renameSessionAction(sessionId: string, title: string): Promise<boolean> {

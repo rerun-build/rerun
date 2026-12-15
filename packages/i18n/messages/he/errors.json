@@ -50,7 +50,7 @@
     "conversationArchived": "השרשור הזה בארכיון. כדי להמשיך, יש לשחזר אותו.",
     "conversationNotArchivable": "אי אפשר להעביר את השיחה כללי לארכיון או למחוק אותה.",
     "conversationDeleteEngineOutdated": "יש לעדכן את המכונה של סביבת העבודה הזו כדי למחוק שרשורים. בינתיים אפשר להעביר אותם לארכיון.",
-    "generalNotClearable": "אפשר לנקות רק את כללי שלך.",
+    "generalNotResettable": "לא ניתן לאפס את כללי הזה.",
     "invalidFeatureRequest": "לבקשה הזו חסרה כותרת או שהיא ארוכה מדי.",
     "featureRequestsUnavailable": "בקשות לצוות {brand} לא זמינות בהתקנה הזו.",
     "requestAlreadyAnswered": "כבר ניתנה תשובה לבקשה הזו.",
@@ -684,6 +684,7 @@
     "organizationSeatsAboveMax": "מעל {max} סביבות עבודה של לקוחות, כדאי לדבר עם הצוות שלנו.",
     "organizationSeatsBelowActive": "יש לך {count} סביבות עבודה פעילות. צריך להעביר חלק מהן לארכיון לפני שיורדים מתחת למספר הזה.",
     "organizationSeatsUnchanged": "זה כבר מספר סביבות העבודה שאתה משלם עליהן.",
+    "organizationTrialEnds": "זה יסיים את תקופת הניסיון שלך: {amount} יחויבו היום עבור המנוי כולו.",
     "organizationStillSubscribed": "המנוי שלך עדיין פעיל.",
     "memberInstructionsTooLong": "ההנחיות שלך ארוכות מדי: יש לשמור אותן מתחת ל-{max, number} תווים.",
     "saveMemberInstructionsFailed": "לא ניתן היה לשמור את ההנחיות שלך.",
@@ -706,6 +707,5 @@
     "workspaceModelsNoneAllowed": "יש לאפשר לפחות מודל אחד.",
     "modelNotAllowed": "הארגון שלך לא מציע את המודל הזה בסביבת העבודה הזו.",
     "organizationModelUnknown": "ל-OpenRouter אין מודל בשם {model}. כדאי לבדוק את השם.",
-    "proAppsBelowAccounts": "ב-workspace הזה כבר נעשה שימוש ביותר משבצות. נתקו קודם חשבון, או הוציאו עמית מ-Slack, ב-workspace.",
-    "organizationTrialEnds": "זה יסיים את תקופת הניסיון שלך: {amount} יחויבו היום עבור המנוי כולו."
+    "proAppsBelowAccounts": "ב-workspace הזה כבר נעשה שימוש ביותר משבצות. נתקו קודם חשבון, או הוציאו עמית מ-Slack, ב-workspace."
 }

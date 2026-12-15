@@ -50,7 +50,7 @@
     "conversationArchived": "Questo thread è archiviato. Ripristinalo per continuare.",
     "conversationNotArchivable": "General non può essere archiviato né eliminato.",
     "conversationDeleteEngineOutdated": "Aggiorna la macchina di questo workspace per eliminare i thread. Nel frattempo puoi archiviarli.",
-    "generalNotClearable": "Puoi svuotare solo il tuo General.",
+    "generalNotResettable": "Questo Generale non può essere reimpostato.",
     "invalidFeatureRequest": "A questa richiesta manca un titolo oppure è troppo lunga.",
     "featureRequestsUnavailable": "Le richieste al team {brand} non sono disponibili in questa installazione.",
     "requestAlreadyAnswered": "A questa richiesta è già stata data risposta.",
@@ -684,6 +684,7 @@
     "organizationSeatsAboveMax": "Oltre {max} workspace cliente, parla con il nostro team.",
     "organizationSeatsBelowActive": "Gestisci {count} workspace attivi. Archiviane alcuni prima di scendere sotto questo numero.",
     "organizationSeatsUnchanged": "Questo è già il numero di workspace che paghi.",
+    "organizationTrialEnds": "Questo termina la tua prova gratuita: oggi vengono addebitati {amount} per l'intero abbonamento.",
     "organizationStillSubscribed": "Il tuo abbonamento è ancora attivo.",
     "memberInstructionsTooLong": "Le tue istruzioni sono troppo lunghe: usa al massimo {max, number} caratteri.",
     "saveMemberInstructionsFailed": "Impossibile salvare le tue istruzioni.",
@@ -706,6 +707,5 @@
     "workspaceModelsNoneAllowed": "Consenti almeno un modello.",
     "modelNotAllowed": "La tua organizzazione non offre questo modello in questo workspace.",
     "organizationModelUnknown": "OpenRouter non ha nessun modello chiamato {model}. Controlla il nome.",
-    "proAppsBelowAccounts": "Questo workspace usa già più slot di così. Disconnetti prima un account, oppure rimuovi un coworker da Slack, nel workspace.",
-    "organizationTrialEnds": "Questo termina la tua prova gratuita: oggi vengono addebitati {amount} per l'intero abbonamento."
+    "proAppsBelowAccounts": "Questo workspace usa già più slot di così. Disconnetti prima un account, oppure rimuovi un coworker da Slack, nel workspace."
 }

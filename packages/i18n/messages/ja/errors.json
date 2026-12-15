@@ -50,7 +50,7 @@
     "conversationArchived": "このスレッドはアーカイブされています。続けるには復元してください。",
     "conversationNotArchivable": "「全般」はアーカイブも削除もできません。",
     "conversationDeleteEngineOutdated": "スレッドを削除するには、このワークスペースのマシンをアップデートしてください。それまではアーカイブできます。",
-    "generalNotClearable": "クリアできるのは自分の「全般」だけです。",
+    "generalNotResettable": "この全般はリセットできません。",
     "invalidFeatureRequest": "このリクエストはタイトルがないか、長すぎます。",
     "featureRequestsUnavailable": "この環境では{brand}チームへのリクエストは利用できません。",
     "requestAlreadyAnswered": "このリクエストにはすでに回答済みです。",
@@ -684,6 +684,7 @@
     "organizationSeatsAboveMax": "クライアントワークスペースが{max}を超える場合は、当社チームにご相談ください。",
     "organizationSeatsBelowActive": "有効なワークスペースが{count}件あります。それより少なくするには、先にいくつかアーカイブしてください。",
     "organizationSeatsUnchanged": "すでにその数のワークスペースを契約しています。",
+    "organizationTrialEnds": "これで無料トライアルが終了し、サブスクリプション全体の{amount}が本日請求されます。",
     "organizationStillSubscribed": "サブスクリプションはまだ継続中です。",
     "memberInstructionsTooLong": "指示が長すぎます：{max, number}文字以内にしてください。",
     "saveMemberInstructionsFailed": "指示を保存できませんでした。",
@@ -706,6 +707,5 @@
     "workspaceModelsNoneAllowed": "少なくとも1つのモデルを許可してください。",
     "modelNotAllowed": "組織はこのワークスペースでこのモデルを提供していません。",
     "organizationModelUnknown": "OpenRouterに{model}という名前のモデルはありません。名前を確認してください。",
-    "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上の枠を使用しています。先にワークスペースでアカウントを切断するか、コワーカーをSlackから外してください。",
-    "organizationTrialEnds": "これで無料トライアルが終了し、サブスクリプション全体の{amount}が本日請求されます。"
+    "proAppsBelowAccounts": "このワークスペースは、すでにそれ以上の枠を使用しています。先にワークスペースでアカウントを切断するか、コワーカーをSlackから外してください。"
 }

@@ -50,7 +50,7 @@
     "conversationArchived": "Dieser Thread ist archiviert. Stelle ihn wieder her, um weiterzumachen.",
     "conversationNotArchivable": "Allgemein kann weder archiviert noch gelöscht werden.",
     "conversationDeleteEngineOutdated": "Aktualisiere die Maschine dieses Workspace, um Threads zu löschen. Bis dahin kannst du sie archivieren.",
-    "generalNotClearable": "Nur dein eigenes Allgemein kann geleert werden.",
+    "generalNotResettable": "Dieses Allgemein lässt sich nicht zurücksetzen.",
     "invalidFeatureRequest": "Dieser Anfrage fehlt ein Titel oder sie ist zu lang.",
     "featureRequestsUnavailable": "Anfragen an das {brand}-Team sind in dieser Installation nicht verfügbar.",
     "requestAlreadyAnswered": "Diese Anfrage wurde bereits beantwortet.",
@@ -684,6 +684,7 @@
     "organizationSeatsAboveMax": "Für mehr als {max} Kunden-Workspaces sprich mit unserem Team.",
     "organizationSeatsBelowActive": "Du betreibst {count} aktive Workspaces. Archiviere einige, bevor du darunter gehst.",
     "organizationSeatsUnchanged": "Das ist bereits die Anzahl der Workspaces, für die du zahlst.",
+    "organizationTrialEnds": "Damit endet dein kostenloser Test: {amount} werden heute für das gesamte Abo abgebucht.",
     "organizationStillSubscribed": "Dein Abo läuft noch.",
     "memberInstructionsTooLong": "Deine Anweisungen sind zu lang: Halte sie unter {max, number} Zeichen.",
     "saveMemberInstructionsFailed": "Deine Anweisungen konnten nicht gespeichert werden.",
@@ -706,6 +707,5 @@
     "workspaceModelsNoneAllowed": "Erlaube mindestens ein Modell.",
     "modelNotAllowed": "Deine Organisation bietet dieses Modell in diesem Workspace nicht an.",
     "organizationModelUnknown": "OpenRouter hat kein Modell namens {model}. Prüfe den Namen.",
-    "proAppsBelowAccounts": "Dieser Workspace nutzt bereits mehr Slots. Trenne im Workspace zuerst ein Konto oder nimm einen Coworker aus Slack.",
-    "organizationTrialEnds": "Damit endet dein kostenloser Test: {amount} werden heute für das gesamte Abo abgebucht."
+    "proAppsBelowAccounts": "Dieser Workspace nutzt bereits mehr Slots. Trenne im Workspace zuerst ein Konto oder nimm einen Coworker aus Slack."
 }

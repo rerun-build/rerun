@@ -50,7 +50,7 @@
     "conversationArchived": "這個討論串已封存。請還原後繼續。",
     "conversationNotArchivable": "一般對話無法封存或刪除。",
     "conversationDeleteEngineOutdated": "請更新這個工作區的機器，才能刪除討論串。在此之前，您可以先將其封存。",
-    "generalNotClearable": "只能清空您自己的一般對話。",
+    "generalNotResettable": "無法重設此一般對話。",
     "invalidFeatureRequest": "此請求缺少標題或內容過長。",
     "featureRequestsUnavailable": "此安裝版本無法向 {brand} 團隊提出請求。",
     "requestAlreadyAnswered": "此請求已經回覆過了。",
@@ -684,6 +684,7 @@
     "organizationSeatsAboveMax": "超過 {max} 個客戶工作區，請與我們的團隊聯絡。",
     "organizationSeatsBelowActive": "您目前有 {count} 個運作中的工作區。請先封存部分工作區，才能調降至此數量以下。",
     "organizationSeatsUnchanged": "這已經是您付費的工作區數量。",
+    "organizationTrialEnds": "這將結束您的免費試用：今天將為整個訂閱扣款 {amount}。",
     "organizationStillSubscribed": "您的訂閱仍在進行中。",
     "memberInstructionsTooLong": "您的指示太長了：請控制在 {max, number} 個字元以內。",
     "saveMemberInstructionsFailed": "無法儲存您的指示。",
@@ -706,6 +707,5 @@
     "workspaceModelsNoneAllowed": "請至少允許一個模型。",
     "modelNotAllowed": "您的組織未在此工作區提供這個模型。",
     "organizationModelUnknown": "OpenRouter 沒有名為 {model} 的模型。請檢查名稱。",
-    "proAppsBelowAccounts": "此工作區已使用更多名額。請先在工作區中斷一個帳號，或將一位同事移出 Slack。",
-    "organizationTrialEnds": "這將結束您的免費試用：今天將為整個訂閱扣款 {amount}。"
+    "proAppsBelowAccounts": "此工作區已使用更多名額。請先在工作區中斷一個帳號，或將一位同事移出 Slack。"
 }

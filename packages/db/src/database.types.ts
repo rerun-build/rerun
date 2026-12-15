@@ -3381,6 +3381,7 @@ export type Database = {
           created_at: string
           engine_session_id: string
           first_message: string | null
+          general_reset_at: string | null
           id: string
           kind: Database["public"]["Enums"]["session_kind"]
           last_message: string | null
@@ -3405,6 +3406,7 @@ export type Database = {
           created_at?: string
           engine_session_id: string
           first_message?: string | null
+          general_reset_at?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["session_kind"]
           last_message?: string | null
@@ -3429,6 +3431,7 @@ export type Database = {
           created_at?: string
           engine_session_id?: string
           first_message?: string | null
+          general_reset_at?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["session_kind"]
           last_message?: string | null
