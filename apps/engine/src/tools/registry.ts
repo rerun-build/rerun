@@ -37,6 +37,7 @@ import { conversationTools } from './builtin/conversation.js'
 import { hasPendingSetup } from '../agents/setup.js'
 import { pooledMcpServers, pooledMcpToolSet } from './mcp-pool.js'
 import { capToolSet, toolResultReadTool } from './builtin/tool-result-file.js'
+import { withReadLedger } from './read-ledger.js'
 import { mcpToolNameFor } from './mcp.js'
 import { guardText, type UntrustedGuard } from '../security/guard.js'
 import { untrustedSourceOf } from '../security/tool-sources.js'
@@ -256,7 +257,8 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
 
     const sent = Object.keys(tools).length - heldOwn - (heldBackMcp?.length ?? 0)
     if (!bridged && sent > MAX_SENT_TOOLS) ctx.logger.warn({ agent: ctx.agent.id, sent }, 'more tools sent than a chat completions provider takes')
-    const capped = capToolSet(tools, ctx.agent.id, untrusted)
+    ctx.readLedger ??= new Map()
+    const capped = withReadLedger(capToolSet(tools, ctx.agent.id, untrusted), ctx.readLedger)
     // A CLI runs a tool held back through its bridge, where the call tool runs it itself: the tool it
     // runs is cut already, so the call tool is left uncut, or a long result would be cut twice and lose
     // the path of the whole one.

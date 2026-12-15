@@ -89,4 +89,6 @@ export type RunContext = {
     routine?: string
     // See `offersTeamRequests`.
     teamRequests?: boolean
+    // What the run has read, by tool and arguments (`withReadLedger`): a summary of the run clears it.
+    readLedger?: Map<string, string>
 }

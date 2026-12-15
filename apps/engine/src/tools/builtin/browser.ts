@@ -19,6 +19,7 @@ import type { RunContext } from '../../runtime/context.js'
 import { holdOpenBrowser, joinableBrowser } from '../../desktop/takeover.js'
 import { savePage } from './page-file.js'
 import { pageExcerpt } from './page-excerpt.js'
+import { changesSinceLastRead } from './page-reads.js'
 import { runSeesImages } from './vision.js'
 
 const LINKS_LIMIT = 100
@@ -406,7 +407,8 @@ async function readPage(ctx: RunContext, page: Page, { url, screenshotPath, link
         }
         const savedLine = saved ? `\nSaved whole: ${saved} (the rendered HTML: read or grep it for anything this text leaves out)` : ''
         const head = status === undefined ? '[already open on your screen]' : `[${status}]`
-        return { text: `${head} ${url}${savedLine}\n\n${wall ? body : await pageExcerpt(ctx.agent.id, 'browser_navigate', body)}${linkList}${note}`, failed: !!wall || (status !== undefined && isFailureStatus(status)) }
+        const shown = wall ? body : (changesSinceLastRead(ctx.agent.id, ctx.sessionId, url, body) ?? (await pageExcerpt(ctx.agent.id, 'browser_navigate', body)))
+        return { text: `${head} ${url}${savedLine}\n\n${shown}${linkList}${note}`, failed: !!wall || (status !== undefined && isFailureStatus(status)) }
     } finally {
         page.off('response', onResponse)
     }

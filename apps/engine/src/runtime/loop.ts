@@ -6,6 +6,7 @@ import { billedModel, compactionThreshold, runContextWindow } from './compaction
 import { estimateTokens, modelCharsPerToken } from './compaction/estimate.js'
 import { createInRunCompactor } from './compaction/in-run.js'
 import { cancelIdleCompaction, idleCompactionSettled } from './idle-compaction.js'
+import { forgetPageReads } from '../tools/builtin/page-reads.js'
 import type { LastCall } from './compaction/summary-from-cache.js'
 import { wholeWorkspaceState, workspaceStateUpdate } from '../agents/workspace-state.js'
 import { pruneToolOutputs } from './compaction/prune.js'
@@ -350,9 +351,20 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
             const shown = stepWithScreenshots(messages, ctx.screenshots, provider, model, connection).messages ?? messages
             return behaviourOf(provider, model) === 'anthropic' ? withTailBreakpoint(shown, agent.promptCacheTtl) : shown
         }
+        // Whatever replaced the earlier results (a summary of the run or of the CLI's turn, a new CLI
+        // session) leaves nothing above for a note to point at: a read again comes back whole.
+        const forgetEarlierReads = (): void => {
+            ctx.readLedger?.clear()
+            forgetPageReads(agent.id, sessionId)
+        }
         // The request of the run's steps, known once the model is open below.
         const stepCall: { current?: LastCall } = {}
-        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: state.runOverride, initialMessages: cached.messages, workspaceState: stateInSystem ? undefined : wholeWorkspaceState(system.volatile), onSummary: summary => (state.inRunSummary = summary), lastCall: () => stepCall.current })
+        const compactStep = createInRunCompactor(ctx, { system: systemText, toolChars, override: state.runOverride, initialMessages: cached.messages, workspaceState: stateInSystem ? undefined : wholeWorkspaceState(system.volatile), onSummary: summary => {
+                state.inRunSummary = summary
+                forgetEarlierReads()
+            },
+            lastCall: () => stepCall.current,
+        })
         logger.debug({ agent: agent.id, provider, prepMs: Date.now() - prepared.preparedSince }, 'run prep done')
         const preparedAt = Date.now()
 
@@ -361,7 +373,10 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const onClaudeCompaction = (compaction: ClaudeCompaction): void => {
             if (compaction.status === 'running') cliCompactionId = newId()
             writer?.write({ type: 'data-compaction', id: cliCompactionId, data: compaction })
-            if (compaction.status === 'done') logger.info({ agent: agent.id, session: sessionId, run: run.id, tokensRecovered: compaction.tokensRecovered }, 'context compacted by the CLI')
+            if (compaction.status === 'done') {
+                logger.info({ agent: agent.id, session: sessionId, run: run.id, tokensRecovered: compaction.tokensRecovered }, 'context compacted by the CLI')
+                forgetEarlierReads()
+            }
         }
         const callTrigger = trigger.source === 'chat' ? trigger.call : undefined
         if (!callTrigger) closeCallsOfSession(agent.id, sessionId)
@@ -395,6 +410,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                       teardown,
                       betweenStretches: async () => {
                           logger.info({ agent: agent.id, run: run.id, provider }, 'screenshots of the stretch used up, carrying on in a new session')
+                          forgetEarlierReads()
                           if (runtime.syncAuthAfterExit) await runtime.syncAuthAfterExit(connection).catch(failed('syncing the codex sign-in'))
                           await state.cliAuthP?.then(release => release())
                           if (state.settled) return

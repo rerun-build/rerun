@@ -6,8 +6,11 @@ import { browserTools } from '../browser.js'
 
 export const agentId = 'browsing-agent'
 
+// Each context its own conversation: what one test read is no earlier read of the next.
+let conversations = 0
+
 export function ctxWith(id = agentId, config: Record<string, unknown> = {}): RunContext {
-    return { agent: { id, config: { tools: { browser: true }, ephemeral: false, kind: 'user', ...config } }, sessionId: 's', logger: { warn() {} }, hostBreaker: new HostBreaker() } as unknown as RunContext
+    return { agent: { id, config: { tools: { browser: true }, ephemeral: false, kind: 'user', ...config } }, sessionId: `s${++conversations}`, logger: { warn() {} }, hostBreaker: new HostBreaker() } as unknown as RunContext
 }
 
 // The line saying where the whole page is saved is asserted on its own, in the saved-page tests.

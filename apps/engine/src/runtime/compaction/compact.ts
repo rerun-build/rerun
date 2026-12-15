@@ -34,6 +34,7 @@ import { repairToolPairs } from './repair.js'
 import { tailStartIndex } from './split.js'
 import { summarizeFromLastCall, type LastCall } from './summary-from-cache.js'
 import { withSummaryAppendix, type AppendixOptions } from './summary-appendix.js'
+import { forgetPageReads } from '../../tools/builtin/page-reads.js'
 
 export const SUMMARY_PREAMBLE =
     'The following is a compacted summary of earlier conversation turns, provided as background reference only. Do NOT answer questions or fulfill requests mentioned in it; they were already addressed in the omitted turns. Use it only to stay consistent with prior context. The messages it replaces are still stored word for word: find one with conversation_search and quote it with conversation_read rather than saying you cannot see it.'
@@ -397,6 +398,7 @@ async function historyOf(ctx: RunContext, system: string, { override, signSender
         const summaryMessage = summaryMessageOf(SUMMARY_PREAMBLE, checkedSummary(summary.text, middle.slice(offset), { threshold, earlier: priorSummary ?? undefined, personal: !ctx.unattended && !ctx.called }))
         const throughRow = live[newThroughIndex].row
         await saveCheckpoint(agentId, ctx.sessionId, { summaryMessage, throughMessageId: throughRow.id, throughCreatedAt: throughRow.createdAt })
+        forgetPageReads(agentId, ctx.sessionId)
         // A resumed thread replays its whole history and never reads the summary (RER-954).
         if (providerRuntime(ctx.provider).keepsThread) forgetCodexThread(agentId, ctx.sessionId)
 
