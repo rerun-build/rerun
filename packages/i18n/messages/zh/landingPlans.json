@@ -104,8 +104,8 @@
             "answer": "有，{trialDays} 天，可同时运行 {trialAgents} 位同事，并赠送 {trialCredits} 积分。绑定银行卡即可开始试用，今天扣费 {free}。在第 {trialDays} 天前取消，您无需支付任何费用。"
         },
         "6": {
-            "question": "包含 LinkedIn 和 WhatsApp 吗？",
-            "answer": "它们是付费应用：LinkedIn Pro 每个账号每月 {linkedinPrice}，WhatsApp Pro 每个号码每月 {whatsappPrice}，与您的套餐合并在同一张发票上。库中的其他应用均已包含。"
+            "question": "哪些应用需要付费？",
+            "answer": "有三个付费应用，与您的套餐合并在同一张发票上：LinkedIn Pro 每个账号每月 {linkedinPrice}，WhatsApp Pro 每个号码每月 {whatsappPrice}，Slack Pro 每个加入 Slack 的同事每月 {slackPrice}。库中的其他应用均已包含。"
         },
         "7": {
             "question": "模板包含在内吗？",

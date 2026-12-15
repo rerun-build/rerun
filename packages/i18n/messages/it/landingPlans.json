@@ -104,8 +104,8 @@
             "answer": "Sì, {trialDays} giorni con {trialAgents} coworker attivi insieme e {trialCredits} crediti. La prova parte con una carta e oggi ti addebitiamo {free}. Annulla prima del giorno {trialDays} e non paghi nulla."
         },
         "6": {
-            "question": "LinkedIn e WhatsApp sono inclusi?",
-            "answer": "Sono app a pagamento: LinkedIn Pro a {linkedinPrice} al mese per account e WhatsApp Pro a {whatsappPrice} al mese per numero, sulla stessa fattura del tuo piano. Tutte le altre app della libreria sono incluse."
+            "question": "Quali app sono a pagamento?",
+            "answer": "Tre app sono a pagamento, nella stessa fattura del tuo piano: LinkedIn Pro a {linkedinPrice} al mese per account, WhatsApp Pro a {whatsappPrice} al mese per numero e Slack Pro a {slackPrice} al mese per ogni coworker aggiunto a Slack. Tutte le altre app della libreria sono incluse."
         },
         "7": {
             "question": "I template sono inclusi?",

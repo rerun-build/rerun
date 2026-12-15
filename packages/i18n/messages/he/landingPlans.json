@@ -104,8 +104,8 @@
             "answer": "כן, {trialDays} ימים עם {trialAgents} עמיתים שרצים במקביל ו-{trialCredits} קרדיטים. כרטיס אשראי מתחיל את הניסיון, ו-{free} מחויבים היום. מבטלים לפני יום {trialDays} ולא משלמים כלום."
         },
         "6": {
-            "question": "האם LinkedIn ו-WhatsApp כלולים?",
-            "answer": "אלה אפליקציות בתשלום: LinkedIn Pro ב-{linkedinPrice} לחודש לכל חשבון ו-WhatsApp Pro ב-{whatsappPrice} לחודש לכל מספר, באותה חשבונית של התוכנית שלך. כל שאר האפליקציות בספרייה כלולות."
+            "question": "אילו אפליקציות בתשלום?",
+            "answer": "שלוש אפליקציות הן בתשלום, באותה חשבונית של התוכנית שלך: LinkedIn Pro ב-{linkedinPrice} לחודש לכל חשבון, WhatsApp Pro ב-{whatsappPrice} לחודש לכל מספר ו-Slack Pro ב-{slackPrice} לחודש לכל עמית שמוסיפים ל-Slack. כל שאר האפליקציות בספרייה כלולות."
         },
         "7": {
             "question": "האם התבניות כלולות?",

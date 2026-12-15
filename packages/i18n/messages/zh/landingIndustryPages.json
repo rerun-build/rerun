@@ -387,7 +387,7 @@
                 },
                 "5": {
                     "question": "费用会随团队增长吗？",
-                    "answer": "不会。Pro 套餐的同事、席位和运行次数都不限。额外收费的只有您选择使用的部分：用 Rerun 积分支付的付费数据，以及按已连接账户计费的 LinkedIn Pro 或 WhatsApp Pro。"
+                    "answer": "不会。Pro 套餐的同事、席位和运行次数都不限。额外收费的只有您选择使用的部分：用 Rerun 积分支付的付费数据、按已连接账户计费的 LinkedIn Pro 或 WhatsApp Pro，以及按加入 Slack 的同事计费的 Slack Pro。"
                 }
             }
         },

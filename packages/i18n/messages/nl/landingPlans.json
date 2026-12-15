@@ -104,8 +104,8 @@
             "answer": "Ja, {trialDays} dagen met {trialAgents} Coworkers tegelijk en {trialCredits} credits. Je start de proefperiode met een kaart en vandaag wordt {free} afgeschreven. Zeg je op vóór dag {trialDays}, dan betaal je niets."
         },
         "6": {
-            "question": "Zijn LinkedIn en WhatsApp inbegrepen?",
-            "answer": "Dat zijn betaalde apps: LinkedIn Pro voor {linkedinPrice} per maand per account en WhatsApp Pro voor {whatsappPrice} per maand per nummer, op dezelfde factuur als je abonnement. Elke andere app uit de bibliotheek is inbegrepen."
+            "question": "Welke apps zijn betaald?",
+            "answer": "Drie apps zijn betaald, op dezelfde factuur als je abonnement: LinkedIn Pro voor {linkedinPrice} per maand per account, WhatsApp Pro voor {whatsappPrice} per maand per nummer en Slack Pro voor {slackPrice} per maand per Coworker in Slack. Alle andere apps uit de bibliotheek zijn inbegrepen."
         },
         "7": {
             "question": "Zijn templates inbegrepen?",

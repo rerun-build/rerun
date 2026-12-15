@@ -104,8 +104,8 @@
             "answer": "はい。{trialDays}日間、コワーカー{trialAgents}人を同時に稼働でき、{trialCredits}クレジットが付きます。トライアルの開始にはカードが必要で、本日の請求額は{free}です。{trialDays}日目より前に解約すれば、料金は一切かかりません。"
         },
         "6": {
-            "question": "LinkedInとWhatsAppは含まれていますか？",
-            "answer": "これらは有料アプリです。LinkedIn Proは1アカウントにつき月額{linkedinPrice}、WhatsApp Proは1番号につき月額{whatsappPrice}で、プランと同じ請求書に記載されます。ライブラリのその他のアプリはすべて含まれます。"
+            "question": "有料のアプリはどれですか？",
+            "answer": "有料アプリは3つで、プランと同じ請求書に記載されます。LinkedIn Proは1アカウントにつき月額{linkedinPrice}、WhatsApp Proは1番号につき月額{whatsappPrice}、Slack ProはSlackに追加したコワーカー1人につき月額{slackPrice}です。ライブラリのその他のアプリはすべて含まれます。"
         },
         "7": {
             "question": "テンプレートは含まれていますか？",

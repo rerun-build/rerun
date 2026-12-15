@@ -19,13 +19,13 @@
                 "5": "Más de {connectors} apps",
                 "6": "Tu propia IA sin coste extra"
             },
-            "extras": "LinkedIn Pro y WhatsApp Pro son apps de pago, y más créditos en packs de {packCredits} por {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro y Slack Pro son apps de pago, y más créditos en packs de {packCredits} por {packPrice}.",
             "cta": "Ver los planes"
         },
         "faq": {
             "1": {
                 "question": "¿Están todas estas funciones en un solo plan?",
-                "answer": "Sí. Pro incluye todas las funciones de esta página, con Coworkers y puestos ilimitados y {monthlyCredits} créditos de Rerun al mes. Solo LinkedIn Pro, WhatsApp Pro y los créditos extra se facturan aparte."
+                "answer": "Sí. Pro incluye todas las funciones de esta página, con Coworkers y puestos ilimitados y {monthlyCredits} créditos de Rerun al mes. Solo LinkedIn Pro, WhatsApp Pro, Slack Pro y los créditos extra se facturan aparte."
             },
             "2": {
                 "question": "¿Puedo probarlas antes de pagar?",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "¿Las apps conectadas cuestan extra?",
-                    "answer": "No. Todas las apps de la biblioteca están en el plan, igual que cualquier servidor MCP o API que conectes tú. Solo LinkedIn Pro y WhatsApp Pro se venden aparte, por cuenta conectada."
+                    "answer": "No. Todas las apps de la biblioteca están en el plan, igual que cualquier servidor MCP o API que conectes tú. Solo LinkedIn Pro, WhatsApp Pro y Slack Pro se venden aparte, por cuenta conectada o por cada Coworker que pongas en Slack."
                 },
                 "4": {
                     "question": "¿Cuánto cuestan LinkedIn Pro y WhatsApp Pro?",

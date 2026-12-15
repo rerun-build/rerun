@@ -104,8 +104,8 @@
             "answer": "Da, {trialDays, plural, one {# zi} few {# zile} other {# de zile}} cu {trialAgents, plural, one {# Coworker activ} few {# Coworkeri activi} other {# de Coworkeri activi}} simultan și {trialCredits} de credite. Perioada de probă pornește cu un card și astăzi se percep {free}. Anulați înainte de ziua {trialDays} și nu plătiți nimic."
         },
         "6": {
-            "question": "LinkedIn și WhatsApp sunt incluse?",
-            "answer": "Sunt aplicații plătite: LinkedIn Pro la {linkedinPrice} pe lună per cont și WhatsApp Pro la {whatsappPrice} pe lună per număr, pe aceeași factură cu planul dumneavoastră. Toate celelalte aplicații din bibliotecă sunt incluse."
+            "question": "Ce aplicații sunt contra cost?",
+            "answer": "Trei aplicații sunt contra cost, pe aceeași factură cu planul dumneavoastră: LinkedIn Pro la {linkedinPrice} pe lună pentru fiecare cont, WhatsApp Pro la {whatsappPrice} pe lună pentru fiecare număr și Slack Pro la {slackPrice} pe lună pentru fiecare Coworker adăugat în Slack. Toate celelalte aplicații din bibliotecă sunt incluse."
         },
         "7": {
             "question": "Șabloanele sunt incluse?",

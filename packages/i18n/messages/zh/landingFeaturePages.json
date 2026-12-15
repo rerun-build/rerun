@@ -19,13 +19,13 @@
                 "5": "{connectors}+ 款应用",
                 "6": "自带 AI，无需额外付费"
             },
-            "extras": "LinkedIn Pro 和 WhatsApp Pro 为付费应用，更多积分以 {packCredits} 积分一包购买，每包 {packPrice}。",
+            "extras": "LinkedIn Pro、WhatsApp Pro 和 Slack Pro 为付费应用，更多积分以 {packCredits} 积分一包购买，每包 {packPrice}。",
             "cta": "查看套餐"
         },
         "faq": {
             "1": {
                 "question": "这些功能都在同一个套餐里吗？",
-                "answer": "是的。Pro 包含本页的所有功能，同事和成员席位不限数量，每月还有 {monthlyCredits} Rerun 积分。只有 LinkedIn Pro、WhatsApp Pro 和额外积分另行计费。"
+                "answer": "是的。Pro 包含本页的所有功能，同事和成员席位不限数量，每月还有 {monthlyCredits} Rerun 积分。只有 LinkedIn Pro、WhatsApp Pro、Slack Pro 和额外积分另行计费。"
             },
             "2": {
                 "question": "付费前可以先试用吗？",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "连接的应用需要额外付费吗？",
-                    "answer": "不需要。应用库中的每个应用都包含在套餐中，您自己接入的任何 MCP 服务器或 API 也一样。只有 LinkedIn Pro 和 WhatsApp Pro 按已连接账户单独收费。"
+                    "answer": "不需要。应用库中的每个应用都包含在套餐中，您自己接入的任何 MCP 服务器或 API 也一样。只有 LinkedIn Pro、WhatsApp Pro 和 Slack Pro 单独收费：前两者按已连接账户，Slack Pro 按加入 Slack 的同事。"
                 },
                 "4": {
                     "question": "LinkedIn Pro 和 WhatsApp Pro 多少钱？",

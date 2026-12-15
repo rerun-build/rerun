@@ -387,7 +387,7 @@
                 },
                 "5": {
                     "question": "帳單會隨團隊變大而增加嗎？",
-                    "answer": "不會。Pro 方案的同事、席次和執行都不限數量。需要額外付費的只有您選擇使用的項目：以 Rerun 點數支付的付費資料，以及按連結帳號計費的 LinkedIn Pro 或 WhatsApp Pro。"
+                    "answer": "不會。Pro 方案的同事、席次和執行都不限數量。需要額外付費的只有您選擇使用的項目：以 Rerun 點數支付的付費資料、按連結帳號計費的 LinkedIn Pro 或 WhatsApp Pro，以及按加入 Slack 的同事計費的 Slack Pro。"
                 }
             }
         },

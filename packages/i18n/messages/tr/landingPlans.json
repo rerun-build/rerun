@@ -104,8 +104,8 @@
             "answer": "Evet, aynı anda çalışan {trialAgents} coworker ve {trialCredits} krediyle {trialDays} gün. Deneme bir kartla başlar ve bugün {free} tahsil edilir. {trialDays}. günden önce iptal ederseniz hiçbir şey ödemezsiniz."
         },
         "6": {
-            "question": "LinkedIn ve WhatsApp dahil mi?",
-            "answer": "Bunlar ücretli uygulamalardır: hesap başına ayda {linkedinPrice} ile LinkedIn Pro ve numara başına ayda {whatsappPrice} ile WhatsApp Pro, planınızla aynı faturada. Kütüphanedeki diğer tüm uygulamalar dahildir."
+            "question": "Hangi uygulamalar ücretli?",
+            "answer": "Üç uygulama ücretlidir ve planınızla aynı faturada yer alır: hesap başına ayda {linkedinPrice} ile LinkedIn Pro, numara başına ayda {whatsappPrice} ile WhatsApp Pro ve Slack'e eklenen coworker başına ayda {slackPrice} ile Slack Pro. Kütüphanedeki diğer tüm uygulamalar dahildir."
         },
         "7": {
             "question": "Şablonlar dahil mi?",

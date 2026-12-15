@@ -19,13 +19,13 @@
                 "5": "أكثر من {connectors} تطبيق",
                 "6": "ذكاؤك الاصطناعي الخاص دون تكلفة إضافية"
             },
-            "extras": "LinkedIn Pro وWhatsApp Pro تطبيقان مدفوعان، وتأتي أرصدة إضافية في حزم من {packCredits} مقابل {packPrice}.",
+            "extras": "LinkedIn Pro وWhatsApp Pro وSlack Pro تطبيقات مدفوعة، وتأتي أرصدة إضافية في حزم من {packCredits} مقابل {packPrice}.",
             "cta": "عرض الخطط"
         },
         "faq": {
             "1": {
                 "question": "هل كل هذه الميزات في خطة واحدة؟",
-                "answer": "نعم. تشمل Pro كل ميزة في هذه الصفحة، مع زملاء ومقاعد غير محدودة و{monthlyCredits} رصيد Rerun شهريًا. تُحاسَب على حدة فقط LinkedIn Pro وWhatsApp Pro والأرصدة الإضافية."
+                "answer": "نعم. تشمل Pro كل ميزة في هذه الصفحة، مع زملاء ومقاعد غير محدودة و{monthlyCredits} رصيد Rerun شهريًا. تُحاسَب على حدة فقط LinkedIn Pro وWhatsApp Pro وSlack Pro والأرصدة الإضافية."
             },
             "2": {
                 "question": "هل يمكنني تجربتها قبل الدفع؟",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "هل تكلّف التطبيقات المتصلة مبلغًا إضافيًا؟",
-                    "answer": "لا. كل تطبيق في المكتبة ضمن الخطة، وكذلك أي خادم MCP أو API توصله بنفسك. يُباع LinkedIn Pro وWhatsApp Pro وحدهما على حدة، لكل حساب متصل."
+                    "answer": "لا. كل تطبيق في المكتبة ضمن الخطة، وكذلك أي خادم MCP أو API توصله بنفسك. تُباع LinkedIn Pro وWhatsApp Pro وSlack Pro وحدها على حدة، لكل حساب متصل أو لكل زميل تضيفه إلى Slack."
                 },
                 "4": {
                     "question": "كم تكلّف LinkedIn Pro وWhatsApp Pro؟",

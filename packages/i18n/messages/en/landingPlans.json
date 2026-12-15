@@ -128,8 +128,8 @@
             "answer": "Yes, {trialDays} days with {trialAgents} Coworkers running at once and {trialCredits} credits. A card starts the trial and {free} is charged today. Cancel before day {trialDays} and you pay nothing."
         },
         "6": {
-            "question": "Are LinkedIn and WhatsApp included?",
-            "answer": "They are paid apps: LinkedIn Pro at {linkedinPrice} a month per account and WhatsApp Pro at {whatsappPrice} a month per number, on the same invoice as your plan. Every other app of the library is included."
+            "question": "Which apps are paid?",
+            "answer": "Three apps are paid, on the same invoice as your plan: LinkedIn Pro at {linkedinPrice} a month per account, WhatsApp Pro at {whatsappPrice} a month per number and Slack Pro at {slackPrice} a month per Coworker put in Slack. Every other app of the library is included."
         },
         "7": {
             "question": "Are templates included?",

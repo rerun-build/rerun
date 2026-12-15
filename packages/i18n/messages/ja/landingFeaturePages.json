@@ -19,13 +19,13 @@
                 "5": "{connectors}以上のアプリ",
                 "6": "手持ちのAIを追加料金なしで"
             },
-            "extras": "LinkedIn ProとWhatsApp Proは有料アプリです。追加クレジットは{packCredits}クレジットのパックで{packPrice}です。",
+            "extras": "LinkedIn Pro、WhatsApp Pro、Slack Proは有料アプリです。追加クレジットは{packCredits}クレジットのパックで{packPrice}です。",
             "cta": "プランを見る"
         },
         "faq": {
             "1": {
                 "question": "これらの機能はすべて1つのプランに含まれますか？",
-                "answer": "はい。Proにはこのページのすべての機能が含まれ、コワーカー数とシート数は無制限、毎月{monthlyCredits} Rerunクレジットが付きます。別途請求されるのは、LinkedIn Pro、WhatsApp Pro、追加クレジットだけです。"
+                "answer": "はい。Proにはこのページのすべての機能が含まれ、コワーカー数とシート数は無制限、毎月{monthlyCredits} Rerunクレジットが付きます。別途請求されるのは、LinkedIn Pro、WhatsApp Pro、Slack Pro、追加クレジットだけです。"
             },
             "2": {
                 "question": "支払いの前に試せますか？",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "連携したアプリに追加料金はかかりますか？",
-                    "answer": "いいえ。ライブラリのすべてのアプリがプランに含まれ、自分で接続したMCPサーバーやAPIも同様です。別売りなのはLinkedIn ProとWhatsApp Proだけで、連携するアカウントごとの料金です。"
+                    "answer": "いいえ。ライブラリのすべてのアプリがプランに含まれ、自分で接続したMCPサーバーやAPIも同様です。別売りなのはLinkedIn Pro、WhatsApp Pro、Slack Proだけで、連携するアカウントごと、またはSlackに追加したコワーカーごとの料金です。"
                 },
                 "4": {
                     "question": "LinkedIn ProとWhatsApp Proの料金はいくらですか？",

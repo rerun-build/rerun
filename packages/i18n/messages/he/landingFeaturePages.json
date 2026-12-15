@@ -19,13 +19,13 @@
                 "5": "{connectors}+ אפליקציות",
                 "6": "ה-AI שלך בלי עלות נוספת"
             },
-            "extras": "LinkedIn Pro ו-WhatsApp Pro הן אפליקציות בתשלום, וקרדיטים נוספים מגיעים בחבילות של {packCredits} ב-{packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro ו-Slack Pro הן אפליקציות בתשלום, וקרדיטים נוספים מגיעים בחבילות של {packCredits} ב-{packPrice}.",
             "cta": "לראות את התוכניות"
         },
         "faq": {
             "1": {
                 "question": "כל התכונות האלה באותה תוכנית?",
-                "answer": "כן. ב-Pro יש כל תכונה שבדף הזה, עם עמיתים ומושבים ללא הגבלה ו-{monthlyCredits} קרדיטים של Rerun בחודש. רק LinkedIn Pro, WhatsApp Pro וקרדיטים נוספים מחויבים בנפרד."
+                "answer": "כן. ב-Pro יש כל תכונה שבדף הזה, עם עמיתים ומושבים ללא הגבלה ו-{monthlyCredits} קרדיטים של Rerun בחודש. רק LinkedIn Pro, WhatsApp Pro, Slack Pro וקרדיטים נוספים מחויבים בנפרד."
             },
             "2": {
                 "question": "אפשר לנסות אותן לפני שמשלמים?",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "אפליקציות מחוברות עולות תוספת?",
-                    "answer": "לא. כל אפליקציה בספרייה כלולה בתוכנית, וכך גם כל שרת MCP או API שמחברים בעצמך. רק LinkedIn Pro ו-WhatsApp Pro נמכרים בנפרד, לפי חשבון מחובר."
+                    "answer": "לא. כל אפליקציה בספרייה כלולה בתוכנית, וכך גם כל שרת MCP או API שמחברים בעצמך. רק LinkedIn Pro, WhatsApp Pro ו-Slack Pro נמכרים בנפרד, לפי חשבון מחובר או לפי עמית שמוסיפים ל-Slack."
                 },
                 "4": {
                     "question": "כמה עולים LinkedIn Pro ו-WhatsApp Pro?",

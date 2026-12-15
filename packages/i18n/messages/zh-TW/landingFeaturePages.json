@@ -19,13 +19,13 @@
                 "5": "{connectors}+ 個應用程式",
                 "6": "使用您自己的 AI，不另收費"
             },
-            "extras": "LinkedIn Pro 和 WhatsApp Pro 是付費應用程式，額外點數則以每包 {packCredits} 點、{packPrice} 的方式購買。",
+            "extras": "LinkedIn Pro、WhatsApp Pro 和 Slack Pro 是付費應用程式，額外點數則以每包 {packCredits} 點、{packPrice} 的方式購買。",
             "cta": "查看方案"
         },
         "faq": {
             "1": {
                 "question": "這些功能都包含在同一個方案中嗎？",
-                "answer": "是的。Pro 方案包含本頁所有功能，同事與席位不限數量，每月還有 {monthlyCredits} Rerun 點數。只有 LinkedIn Pro、WhatsApp Pro 和額外點數會另外計費。"
+                "answer": "是的。Pro 方案包含本頁所有功能，同事與席位不限數量，每月還有 {monthlyCredits} Rerun 點數。只有 LinkedIn Pro、WhatsApp Pro、Slack Pro 和額外點數會另外計費。"
             },
             "2": {
                 "question": "付款前可以先試用嗎？",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "連結的應用程式需要額外付費嗎？",
-                    "answer": "不需要。資源庫中的每個應用程式都包含在方案中，您自行串接的任何 MCP 伺服器或 API 也是。只有 LinkedIn Pro 和 WhatsApp Pro 按連結的帳號另外販售。"
+                    "answer": "不需要。資源庫中的每個應用程式都包含在方案中，您自行串接的任何 MCP 伺服器或 API 也是。只有 LinkedIn Pro、WhatsApp Pro 和 Slack Pro 另外販售：前兩者按連結的帳號，Slack Pro 按加入 Slack 的同事。"
                 },
                 "4": {
                     "question": "LinkedIn Pro 和 WhatsApp Pro 多少錢？",

@@ -19,13 +19,13 @@
                 "5": "Hơn {connectors} ứng dụng",
                 "6": "AI của riêng bạn, không tốn thêm"
             },
-            "extras": "LinkedIn Pro và WhatsApp Pro là ứng dụng trả phí, và credit thêm được bán theo gói {packCredits} với giá {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro và Slack Pro là ứng dụng trả phí, và credit thêm được bán theo gói {packCredits} với giá {packPrice}.",
             "cta": "Xem các gói"
         },
         "faq": {
             "1": {
                 "question": "Tất cả các tính năng này có trong một gói không?",
-                "answer": "Có. Pro có mọi tính năng trên trang này, với coworker và chỗ ngồi không giới hạn và {monthlyCredits} credit Rerun mỗi tháng. Chỉ LinkedIn Pro, WhatsApp Pro và credit thêm được tính phí riêng."
+                "answer": "Có. Pro có mọi tính năng trên trang này, với coworker và chỗ ngồi không giới hạn và {monthlyCredits} credit Rerun mỗi tháng. Chỉ LinkedIn Pro, WhatsApp Pro, Slack Pro và credit thêm được tính phí riêng."
             },
             "2": {
                 "question": "Tôi có thể thử trước khi trả tiền không?",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "Ứng dụng đã kết nối có tốn thêm phí không?",
-                    "answer": "Không. Mọi ứng dụng trong thư viện đều nằm trong gói, MCP server hoặc API bạn tự kết nối cũng vậy. Chỉ LinkedIn Pro và WhatsApp Pro bán riêng, theo từng tài khoản đã kết nối."
+                    "answer": "Không. Mọi ứng dụng trong thư viện đều nằm trong gói, MCP server hoặc API bạn tự kết nối cũng vậy. Chỉ LinkedIn Pro, WhatsApp Pro và Slack Pro bán riêng, theo từng tài khoản đã kết nối hoặc từng coworker được thêm vào Slack."
                 },
                 "4": {
                     "question": "LinkedIn Pro và WhatsApp Pro giá bao nhiêu?",

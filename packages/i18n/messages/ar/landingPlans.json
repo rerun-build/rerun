@@ -104,8 +104,8 @@
             "answer": "نعم، لمدة {trialDays, plural, zero {# يوم} one {يوم واحد} two {يومين} few {# أيام} many {# يومًا} other {# يوم}} مع {trialAgents} زملاء يعملون في وقت واحد و{trialCredits} رصيد. تبدأ التجربة ببطاقة ولا يُخصم اليوم سوى {free}. ألغِ قبل اليوم {trialDays} ولن تدفع شيئًا."
         },
         "6": {
-            "question": "هل LinkedIn وWhatsApp مشمولان؟",
-            "answer": "هما تطبيقان مدفوعان: LinkedIn Pro بسعر {linkedinPrice} شهريًا لكل حساب، وWhatsApp Pro بسعر {whatsappPrice} شهريًا لكل رقم، على فاتورة خطتك نفسها. كل تطبيق آخر في المكتبة مشمول."
+            "question": "ما التطبيقات المدفوعة؟",
+            "answer": "ثلاثة تطبيقات مدفوعة، على فاتورة خطتك نفسها: LinkedIn Pro بسعر {linkedinPrice} شهريًا لكل حساب، وWhatsApp Pro بسعر {whatsappPrice} شهريًا لكل رقم، وSlack Pro بسعر {slackPrice} شهريًا لكل زميل تضيفه إلى Slack. كل تطبيق آخر في المكتبة مشمول."
         },
         "7": {
             "question": "هل القوالب مشمولة؟",

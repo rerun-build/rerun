@@ -19,13 +19,13 @@
                 "5": "{connectors}+ aplicații",
                 "6": "Propriul AI, fără cost suplimentar"
             },
-            "extras": "LinkedIn Pro și WhatsApp Pro sunt aplicații plătite, iar creditele suplimentare vin în pachete de {packCredits} la {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro și Slack Pro sunt aplicații plătite, iar creditele suplimentare vin în pachete de {packCredits} la {packPrice}.",
             "cta": "Vedeți planurile"
         },
         "faq": {
             "1": {
                 "question": "Sunt toate aceste funcționalități într-un singur plan?",
-                "answer": "Da. Pro include toate funcționalitățile de pe această pagină, cu coworkeri și locuri nelimitate și {monthlyCredits} credite Rerun pe lună. Doar LinkedIn Pro, WhatsApp Pro și creditele suplimentare se facturează separat."
+                "answer": "Da. Pro include toate funcționalitățile de pe această pagină, cu coworkeri și locuri nelimitate și {monthlyCredits} credite Rerun pe lună. Doar LinkedIn Pro, WhatsApp Pro, Slack Pro și creditele suplimentare se facturează separat."
             },
             "2": {
                 "question": "Le pot încerca înainte să plătesc?",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "Costă în plus aplicațiile conectate?",
-                    "answer": "Nu. Toate aplicațiile din bibliotecă sunt incluse în plan, la fel orice server MCP sau API pe care îl conectați singur. Doar LinkedIn Pro și WhatsApp Pro se vând separat, per cont conectat."
+                    "answer": "Nu. Toate aplicațiile din bibliotecă sunt incluse în plan, la fel orice server MCP sau API pe care îl conectați singur. Doar LinkedIn Pro, WhatsApp Pro și Slack Pro se vând separat, per cont conectat sau per coworker adăugat în Slack."
                 },
                 "4": {
                     "question": "Cât costă LinkedIn Pro și WhatsApp Pro?",

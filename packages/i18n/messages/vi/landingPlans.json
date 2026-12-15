@@ -104,8 +104,8 @@
             "answer": "Có, {trialDays} ngày với {trialAgents} coworker chạy cùng lúc và {trialCredits} credit. Thẻ dùng để bắt đầu dùng thử và hôm nay bạn bị trừ {free}. Hủy trước ngày thứ {trialDays} và bạn không phải trả gì."
         },
         "6": {
-            "question": "LinkedIn và WhatsApp có được bao gồm không?",
-            "answer": "Đây là các ứng dụng trả phí: LinkedIn Pro giá {linkedinPrice} mỗi tháng cho mỗi tài khoản và WhatsApp Pro giá {whatsappPrice} mỗi tháng cho mỗi số, tính chung trên hóa đơn của gói. Mọi ứng dụng khác trong thư viện đều được bao gồm."
+            "question": "Những ứng dụng nào phải trả phí?",
+            "answer": "Có ba ứng dụng trả phí, tính chung trên hóa đơn của gói: LinkedIn Pro giá {linkedinPrice} mỗi tháng cho mỗi tài khoản, WhatsApp Pro giá {whatsappPrice} mỗi tháng cho mỗi số và Slack Pro giá {slackPrice} mỗi tháng cho mỗi coworker được thêm vào Slack. Mọi ứng dụng khác trong thư viện đều được bao gồm."
         },
         "7": {
             "question": "Các mẫu có được bao gồm không?",

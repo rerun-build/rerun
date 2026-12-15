@@ -104,8 +104,8 @@
             "answer": "Ja, {trialDays} Tage mit {trialAgents} gleichzeitig laufenden Coworkern und {trialCredits} Credits. Eine Karte startet den Test, heute werden {free} abgebucht. Kündige vor Tag {trialDays}, und du zahlst nichts."
         },
         "6": {
-            "question": "Sind LinkedIn und WhatsApp enthalten?",
-            "answer": "Das sind kostenpflichtige Apps: LinkedIn Pro für {linkedinPrice} im Monat pro Konto und WhatsApp Pro für {whatsappPrice} im Monat pro Nummer, auf derselben Rechnung wie dein Tarif. Jede andere App der Bibliothek ist enthalten."
+            "question": "Welche Apps kosten extra?",
+            "answer": "Drei Apps kosten extra, auf derselben Rechnung wie dein Tarif: LinkedIn Pro für {linkedinPrice} im Monat pro Konto, WhatsApp Pro für {whatsappPrice} im Monat pro Nummer und Slack Pro für {slackPrice} im Monat pro Coworker in Slack. Jede andere App der Bibliothek ist enthalten."
         },
         "7": {
             "question": "Sind Vorlagen enthalten?",

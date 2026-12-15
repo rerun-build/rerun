@@ -104,8 +104,8 @@
             "answer": "有，{trialDays} 天，可同時執行 {trialAgents} 位同事，並附 {trialCredits} 點。以信用卡開始試用，今天不會收取費用（{free}）。在第 {trialDays} 天前取消就不用付費。"
         },
         "6": {
-            "question": "LinkedIn 和 WhatsApp 有包含嗎？",
-            "answer": "它們是付費 App：LinkedIn Pro 每個帳號每月 {linkedinPrice}，WhatsApp Pro 每個號碼每月 {whatsappPrice}，與您的方案列在同一張帳單上。資料庫中的其他 App 都已包含。"
+            "question": "哪些 App 需要付費？",
+            "answer": "有三個付費 App，與您的方案列在同一張帳單上：LinkedIn Pro 每個帳號每月 {linkedinPrice}，WhatsApp Pro 每個號碼每月 {whatsappPrice}，Slack Pro 每位加入 Slack 的同事每月 {slackPrice}。資料庫中的其他 App 都已包含。"
         },
         "7": {
             "question": "範本有包含嗎？",

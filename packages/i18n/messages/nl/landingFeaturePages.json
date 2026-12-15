@@ -19,13 +19,13 @@
                 "5": "{connectors}+ apps",
                 "6": "Je eigen AI zonder extra kosten"
             },
-            "extras": "LinkedIn Pro en WhatsApp Pro zijn betaalde apps, en extra credits koop je in pakketten van {packCredits} voor {packPrice}.",
+            "extras": "LinkedIn Pro, WhatsApp Pro en Slack Pro zijn betaalde apps, en extra credits koop je in pakketten van {packCredits} voor {packPrice}.",
             "cta": "Bekijk de abonnementen"
         },
         "faq": {
             "1": {
                 "question": "Zitten al deze functies in één abonnement?",
-                "answer": "Ja. Pro heeft elke functie op deze pagina, met onbeperkt Coworkers en gebruikers en {monthlyCredits} Rerun-credits per maand. Alleen LinkedIn Pro, WhatsApp Pro en extra credits worden apart gefactureerd."
+                "answer": "Ja. Pro heeft elke functie op deze pagina, met onbeperkt Coworkers en gebruikers en {monthlyCredits} Rerun-credits per maand. Alleen LinkedIn Pro, WhatsApp Pro, Slack Pro en extra credits worden apart gefactureerd."
             },
             "2": {
                 "question": "Kan ik ze proberen voordat ik betaal?",
@@ -614,7 +614,7 @@
                 },
                 "3": {
                     "question": "Kosten gekoppelde apps extra?",
-                    "answer": "Nee. Elke app uit de bibliotheek zit in het abonnement, net als elke MCP-server of API die je zelf aansluit. Alleen LinkedIn Pro en WhatsApp Pro worden apart verkocht, per gekoppeld account."
+                    "answer": "Nee. Elke app uit de bibliotheek zit in het abonnement, net als elke MCP-server of API die je zelf aansluit. Alleen LinkedIn Pro, WhatsApp Pro en Slack Pro worden apart verkocht, per gekoppeld account of per Coworker in Slack."
                 },
                 "4": {
                     "question": "Wat kosten LinkedIn Pro en WhatsApp Pro?",
