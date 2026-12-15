@@ -4,7 +4,7 @@ import { GlassStatus } from '@rerun/ui/primitives'
 import { AnimatePresence, motion } from 'motion/react'
 import { usePrefersReducedMotion } from '@rerun/ui/motion'
 import { useTranslations } from 'next-intl'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Gauge } from '@/components/ui/gauge'
@@ -14,10 +14,11 @@ import { TooltipLabeled } from '@/components/ui/tooltip'
 import { useWorkspaceConnections } from '@/hooks/useWorkspaceConnections'
 import { ProviderIcon } from '@/lib/engine/provider-icons'
 import { ArrowRightIcon, EyeOffIcon, TrophyIcon } from '@/lib/icons'
-import { doneCount, GETTING_STARTED_REWARD_DAYS, nextStep, stepsOf, type GettingStartedProgress, type GettingStartedReward as Reward, type GettingStartedStep } from '@/lib/onboarding/getting-started'
+import { doneCount, GETTING_STARTED_REWARD_DAYS, nextStep, stepsOf, type GettingStartedProgress, type GettingStartedReward as Reward, type GettingStartedStep, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
 import { cn } from '@/lib/utils'
 
 export type OnGettingStartedStep = (step: GettingStartedStep) => void
+export type OnSkipGettingStartedStep = (step: GettingStartedStepId) => Promise<void>
 
 const SPRING = { type: 'spring', stiffness: 520, damping: 26 } as const
 const PROGRESS_GRADIENT = ['var(--brand)', 'color-mix(in oklab, var(--brand), white 20%)'] as const
@@ -51,26 +52,36 @@ export function GettingStartedHeader({ progress, onHide, className }: { progress
     )
 }
 
-function StepRow({ step, done, highlighted, onStep }: { step: GettingStartedStep; done: boolean; highlighted: boolean; onStep: OnGettingStartedStep }) {
+function StepRow({ step, done, highlighted, onStep, onSkip }: { step: GettingStartedStep; done: boolean; highlighted: boolean; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep }) {
     const t = useTranslations('foreman.gettingStarted.steps')
+    const tSkip = useTranslations('foreman.gettingStarted')
+    const [skipping, setSkipping] = useState(false)
+    const skippable = !done && step.skippable && onSkip
+    const skip = () => {
+        if (!onSkip) return
+        setSkipping(true)
+        void onSkip(step.id)
+            .catch(err => console.error('[getting started] skip failed', err))
+            .finally(() => setSkipping(false))
+    }
     // Grok shows until the machine is known not to run it.
     const { grokOffered, loading } = useWorkspaceConnections()
     const providers = step.providers?.filter(provider => provider !== 'grok' || grokOffered || loading)
     return (
-        <li>
+        <li className={cn(skippable && ['flex items-start gap-1 rounded-lg transition-colors hover:bg-accent', highlighted && 'bg-muted/60'])}>
             <button
                 type="button"
                 disabled={done}
                 onClick={() => onStep(step)}
                 className={cn(
-                    'group flex w-full items-start gap-3 rounded-lg px-2.5 py-2 text-start transition-colors',
-                    done ? 'cursor-default' : 'hover:bg-accent',
-                    highlighted && 'bg-muted/60'
+                    'group flex w-full min-w-0 items-start gap-3 rounded-lg px-2.5 py-2 text-start transition-colors',
+                    done ? 'cursor-default' : !skippable && 'hover:bg-accent',
+                    highlighted && !skippable && 'bg-muted/60'
                 )}
             >
                 <span className="pt-px">{done ? <GlassStatus size="md" /> : <IconBadge tone="neutral" glow={false} />}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                    <span className={cn('truncate text-sm transition-colors duration-300', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{t(`${step.id}.title`)}</span>
+                    <span className={cn('text-sm transition-colors duration-300', skippable ? 'break-words' : 'truncate', done ? 'text-muted-foreground line-through decoration-muted-foreground/60' : 'font-medium text-foreground')}>{t(`${step.id}.title`)}</span>
                     {!done && <span className="text-xs text-muted-foreground">{t(`${step.id}.description`)}</span>}
                     {!done && providers && (
                         <span className="mt-1 flex items-center gap-1.5 text-muted-foreground">
@@ -82,16 +93,21 @@ function StepRow({ step, done, highlighted, onStep }: { step: GettingStartedStep
                 </span>
                 {!done && <ArrowRightIcon className={cn('mt-0.5 size-3.5 shrink-0 text-muted-foreground transition-opacity', highlighted ? 'opacity-100' : 'opacity-0 group-hover:opacity-100')} />}
             </button>
+            {skippable && (
+                <Button variant="ghost" size="xs" disabled={skipping} onClick={skip} aria-label={tSkip('skipLabel', { step: t(`${step.id}.title`) })} className="mt-1.5 shrink-0 text-muted-foreground">
+                    {tSkip('skip')}
+                </Button>
+            )}
         </li>
     )
 }
 
-export function GettingStartedList({ progress, onStep, className }: { progress: GettingStartedProgress; onStep: OnGettingStartedStep; className?: string }) {
+function GettingStartedList({ progress, onStep, onSkip, className }: { progress: GettingStartedProgress; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep; className?: string }) {
     const next = nextStep(progress)
     return (
         <ul className={cn('flex flex-col gap-0.5', className)}>
             {stepsOf(progress).map(step => (
-                <StepRow key={step.id} step={step} done={!!progress[step.id]} highlighted={next?.id === step.id} onStep={onStep} />
+                <StepRow key={step.id} step={step} done={!!progress[step.id]} highlighted={next?.id === step.id} onStep={onStep} onSkip={onSkip} />
             ))}
         </ul>
     )
@@ -160,13 +176,13 @@ export function GettingStartedReward({ progress, reward, className }: { progress
     )
 }
 
-type GettingStartedPanelProps = { progress: GettingStartedProgress; reward: Reward; onStep: OnGettingStartedStep; onHide?: () => void; className?: string }
+type GettingStartedPanelProps = { progress: GettingStartedProgress; reward: Reward; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep; onHide?: () => void; className?: string }
 
-export function GettingStartedPanel({ progress, reward, onStep, onHide, className }: GettingStartedPanelProps) {
+export function GettingStartedPanel({ progress, reward, onStep, onSkip, onHide, className }: GettingStartedPanelProps) {
     return (
         <div className={cn('flex flex-col gap-3', className)}>
             <GettingStartedHeader progress={progress} onHide={onHide} />
-            <GettingStartedList progress={progress} onStep={onStep} />
+            <GettingStartedList progress={progress} onStep={onStep} onSkip={onSkip} />
             <GettingStartedReward progress={progress} reward={reward} />
         </div>
     )

@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "Başlarken",
         "hide": "Gizle",
+        "skip": "Atla",
+        "skipLabel": "Atla: {step}",
         "pillLabel": "Başlarken: {done} / {total} tamamlandı",
         "steps": {
             "phone": {

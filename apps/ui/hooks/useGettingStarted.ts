@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
-import { dismissGettingStartedAction, restoreGettingStartedAction } from '@/app/api/_actions/getting-started.actions'
+import { dismissGettingStartedAction, restoreGettingStartedAction, skipGettingStartedStepAction } from '@/app/api/_actions/getting-started.actions'
 import { GETTING_STARTED_STEPS, isComplete, progressOf, rewardOf, type GettingStartedState, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { isPhoneStepDone } from '@rerun/cloud/phone'
@@ -76,23 +76,26 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
         setItems(next)
     }, [])
 
+    // A row that lands, told by realtime or by the skip that wrote it, whichever comes first.
+    const land = (item: string) => {
+        if (itemsRef.current.has(item)) return
+        const next = new Set(itemsRef.current).add(item)
+        apply(next)
+        if (item === 'dismissed') {
+            setVisible(false)
+            setDismissed(true)
+        }
+        if (!STEP_IDS.has(item)) return
+        const complete = isComplete(progressOf(next, phoneRef.current, { sold }))
+        onLiveStep?.({ step: item as GettingStartedStepId, complete })
+        if (complete && !next.has('reward')) void syncGettingStarted()
+    }
+
     useRealtimeSubscription('workspace_getting_started', {
         channelId: `getting-started-ws-${workspaceId}`,
         filter: workspaceId ? { column: 'workspace_id', value: workspaceId } : undefined,
         enabled: enabled && visible && !!workspaceId,
-        onInsert: row => {
-            if (itemsRef.current.has(row.item)) return
-            const next = new Set(itemsRef.current).add(row.item)
-            apply(next)
-            if (row.item === 'dismissed') {
-                setVisible(false)
-                setDismissed(true)
-            }
-            if (!STEP_IDS.has(row.item)) return
-            const complete = isComplete(progressOf(next, phoneRef.current, { sold }))
-            onLiveStep?.({ step: row.item as GettingStartedStepId, complete })
-            if (complete && !next.has('reward')) void syncGettingStarted()
-        },
+        onInsert: row => land(row.item),
         // Only the reward claim is ever deleted, when Stripe refused the extension.
         onDelete: row => {
             // Deletes cannot be filtered server side: every workspace's arrive here.
@@ -130,10 +133,15 @@ export function useGettingStarted({ enabled, onLiveStep }: { enabled: boolean; o
         await load()
     }, [dismissed, load])
 
+    const skip = async (step: GettingStartedStepId) => {
+        await skipGettingStartedStepAction(step)
+        land(step)
+    }
+
     const state = useMemo<GettingStartedState | null>(() => {
         if (!items || !workspace) return null
         return { progress: progressOf(items, phoneStatus, { sold }), reward: sold ? rewardOf(items, workspace) : null }
     }, [items, workspace, phoneStatus, sold])
 
-    return { state: visible ? state : null, dismiss, restore }
+    return { state: visible ? state : null, dismiss, restore, skip }
 }

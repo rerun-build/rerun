@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "البدء",
         "hide": "إخفاء",
+        "skip": "تخطي",
+        "skipLabel": "تخطي: {step}",
         "pillLabel": "البدء: {done} من {total} مكتملة",
         "steps": {
             "phone": {

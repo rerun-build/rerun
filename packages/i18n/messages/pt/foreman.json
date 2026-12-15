@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "Primeiros passos",
         "hide": "Ocultar",
+        "skip": "Pular",
+        "skipLabel": "Pular: {step}",
         "pillLabel": "Primeiros passos: {done} de {total} concluídos",
         "steps": {
             "phone": {

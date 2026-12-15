@@ -26,7 +26,7 @@ export function GettingStartedPill() {
 
     const [open, setOpen] = useState(false)
     const [pulse, setPulse] = useState(0)
-    const { state, dismiss, restore } = useGettingStarted({
+    const { state, dismiss, restore, skip } = useGettingStarted({
         enabled,
         onLiveStep: ({ complete }) => {
             setPulse(value => value + 1)
@@ -57,5 +57,5 @@ export function GettingStartedPill() {
         else if (step.prompt) useForemanStore.getState().askForeman(t.has(step.id as never) ? t(step.id as never) : step.prompt)
     }
 
-    return <GettingStartedPopover {...state} open={open} onOpenChange={setOpen} onStep={handleStep} onHide={dismiss} pulse={pulse} />
+    return <GettingStartedPopover {...state} open={open} onOpenChange={setOpen} onStep={handleStep} onSkip={skip} onHide={dismiss} pulse={pulse} />
 }

@@ -8,7 +8,7 @@ import { isSubscriptionEntitled } from '@rerun/cloud/billing'
 import { extendTrial, subscriptionHasCard } from '@rerun/cloud/billing.server'
 import { listConnections, listSchedules } from '@/lib/engine/client'
 import { GETTING_STARTED_EVENT_STEP, type EngineConnection, type EngineCreatedEvent } from '@/lib/engine/types'
-import { GETTING_STARTED_REWARD_DAYS, GETTING_STARTED_STEPS, isComplete, progressOf, type GettingStartedItem } from '@/lib/onboarding/getting-started'
+import { GETTING_STARTED_REWARD_DAYS, GETTING_STARTED_STEPS, isComplete, progressOf, type GettingStartedItem, type GettingStartedStepId } from '@/lib/onboarding/getting-started'
 import { PHONE_STATUS_COLUMNS, phoneStatusOf, type PhoneStatus } from '@rerun/cloud/phone'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectMaybeSingle, selectSingle } from '@/supabase/supabase-helpers'
@@ -68,6 +68,27 @@ export async function reportGettingStartedSteps(supabase: ServiceRoleClient, wor
         }
     } catch (err) {
         console.error('[getting started] step capture failed', err)
+    }
+}
+
+/**
+ * A step passed rather than done counts as done for the list and the trial days. Its row is written
+ * already reported, so analytics hears of a skip and never of a completion; a second click writes
+ * nothing and tells nobody.
+ */
+export async function skipGettingStartedStep(supabase: ServiceRoleClient, workspaceId: number, step: GettingStartedStepId): Promise<void> {
+    const { data, error } = await supabase
+        .from('workspace_getting_started')
+        .upsert<GettingStartedInsert>({ workspace_id: workspaceId, item: step, reported_at: new Date().toISOString() }, { onConflict: 'workspace_id,item', ignoreDuplicates: true })
+        .select('item')
+    if (error) throw new Error(error.message)
+    if (!data?.length) return
+
+    try {
+        const owner = await resolveWorkspaceOwner(workspaceId)
+        if (owner) await captureServer(owner.email, 'getting_started_step_skipped', { step }, { uuid: deterministicUuid(`getting_started_skipped:${workspaceId}:${step}`) })
+    } catch (err) {
+        console.error('[getting started] skip capture failed', err)
     }
 }
 

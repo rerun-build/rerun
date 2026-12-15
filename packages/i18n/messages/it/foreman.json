@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "Per iniziare",
         "hide": "Nascondi",
+        "skip": "Salta",
+        "skipLabel": "Salta: {step}",
         "pillLabel": "Per iniziare: {done} su {total} completati",
         "steps": {
             "phone": {

@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "צעדים ראשונים",
         "hide": "להסתיר",
+        "skip": "לדלג",
+        "skipLabel": "לדלג: {step}",
         "pillLabel": "צעדים ראשונים: {done} מתוך {total} הושלמו",
         "steps": {
             "phone": {

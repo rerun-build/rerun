@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "Aan de slag",
         "hide": "Verbergen",
+        "skip": "Overslaan",
+        "skipLabel": "Overslaan: {step}",
         "pillLabel": "Aan de slag: {done} van {total} klaar",
         "steps": {
             "phone": {

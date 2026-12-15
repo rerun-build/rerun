@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "はじめに",
         "hide": "非表示",
+        "skip": "スキップ",
+        "skipLabel": "スキップ：{step}",
         "pillLabel": "はじめに：{total}件中{done}件完了",
         "steps": {
             "phone": {

@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "入门指南",
         "hide": "隐藏",
+        "skip": "跳过",
+        "skipLabel": "跳过：{step}",
         "pillLabel": "入门指南：已完成 {done} / {total}",
         "steps": {
             "phone": {

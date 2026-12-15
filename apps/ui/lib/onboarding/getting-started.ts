@@ -15,6 +15,8 @@ export type GettingStartedStep = {
     panel?: WorkspaceDialogPanel
     // Catalog provider ids, drawn with ProviderIcon.
     providers?: readonly string[]
+    // Can be passed and counted as done: inviting nobody is a fine answer for someone who works alone.
+    skippable?: boolean
 }
 
 export type GettingStartedStepId = GettingStartedStep['id']
@@ -44,6 +46,7 @@ export const GETTING_STARTED_STEPS: readonly GettingStartedStep[] = [
         id: 'invite',
         prompt: 'Help me invite a teammate to my workspace',
         panel: 'members',
+        skippable: true,
     },
     {
         id: 'schedule',

@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "Bắt đầu",
         "hide": "Ẩn",
+        "skip": "Bỏ qua",
+        "skipLabel": "Bỏ qua: {step}",
         "pillLabel": "Bắt đầu: đã xong {done} trên {total}",
         "steps": {
             "phone": {

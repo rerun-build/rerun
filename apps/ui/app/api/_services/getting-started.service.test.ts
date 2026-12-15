@@ -5,7 +5,7 @@ import type { GettingStartedItem } from '@/lib/onboarding/getting-started'
 import { fakeSupabase, writeMethodOf, type FakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { resolveWorkspaceOwner } from './workspace-owner.service'
 import { extendTrial } from '@rerun/cloud/billing.server'
-import { grantGettingStartedReward, markGettingStarted, reportGettingStartedSteps } from './getting-started.service'
+import { grantGettingStartedReward, markGettingStarted, reportGettingStartedSteps, skipGettingStartedStep } from './getting-started.service'
 vi.mock('@rerun/cloud/phone', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_PHONE }))
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
@@ -23,6 +23,7 @@ let workspace: { subscription_status: string | null; stripe_subscription_id: str
 let ownerPhone: { verified_at: string | null; skipped_at: string | null; unverifiable_at?: string | null } | null
 let claim: SupabaseResult
 let unreported: { item: string; done_at: string }[]
+let skipped: SupabaseResult
 let db: FakeSupabase
 
 beforeEach(() => {
@@ -32,11 +33,13 @@ beforeEach(() => {
     ownerPhone = null
     claim = { error: null }
     unreported = []
+    skipped = { data: [{ item: 'invite' }], error: null }
     db = fakeSupabase((table, calls) => {
         if (table === 'workspaces') return { data: workspace }
         if (table === 'user_phones') return { data: ownerPhone }
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'insert') return claim
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'update') return { data: unreported.splice(0) }
+        if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'upsert') return skipped
         return undefined
     })
     vi.mocked(extendTrial).mockResolvedValue(true as never)
@@ -192,5 +195,34 @@ describe('markGettingStarted', () => {
 
         expect(db.writes('workspace_getting_started').map(write => write.method)).toEqual(['upsert', 'update'])
         expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'getting_started_step_completed', { step: 'payment_method' }, expect.anything())
+    })
+})
+
+describe('skipGettingStartedStep', () => {
+    it('writes the step already reported, and tells analytics of a skip, never of a completion', async () => {
+        await skipGettingStartedStep(db.client, WORKSPACE_ID, 'invite')
+
+        const writes = db.writes('workspace_getting_started')
+        expect(writes.map(write => write.method)).toEqual(['upsert'])
+        expect(writes[0].payload).toEqual({ workspace_id: WORKSPACE_ID, item: 'invite', reported_at: expect.any(String) })
+        expect(captureServer).toHaveBeenCalledTimes(1)
+        expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'getting_started_step_skipped', { step: 'invite' }, { uuid: expect.any(String) })
+    })
+
+    it('tells nobody when the step was already there', async () => {
+        skipped = { data: [], error: null }
+        await skipGettingStartedStep(db.client, WORKSPACE_ID, 'invite')
+
+        expect(captureServer).not.toHaveBeenCalled()
+    })
+
+    it('fails when the row cannot be written', async () => {
+        skipped = { data: null, error: { message: 'down' } }
+        await expect(skipGettingStartedStep(db.client, WORKSPACE_ID, 'invite')).rejects.toThrow('down')
+    })
+
+    it('never fails its caller when analytics does', async () => {
+        vi.mocked(captureServer).mockRejectedValueOnce(new Error('posthog down'))
+        await expect(skipGettingStartedStep(db.client, WORKSPACE_ID, 'invite')).resolves.toBeUndefined()
     })
 })

@@ -235,9 +235,11 @@ export interface AnalyticsEventMap {
     // The chips under a freshly built team: 'open_chat', 'billing', or the label of a request sent to the foreman.
     onboarding_next_step_clicked: { step: string }
     // The board's getting-started checklist. `completed` is server-side, the moment the thing exists;
-    // `clicked` is the step handed to the Foreman. Kept apart from `onboarding_step_*`, the funnel's.
+    // `clicked` is the step handed to the Foreman, `skipped` one passed by someone who works alone,
+    // never reported as completed. Kept apart from `onboarding_step_*`, the funnel's.
     getting_started_step_completed: { step: string }
     getting_started_step_clicked: { step: string }
+    getting_started_step_skipped: { step: string }
     // The 3D board or the Simple view, picked by hand in the workspace menu.
     workspace_view_switched: { view: 'board' | 'simple' }
     // Days added to a running trial, and what earned them.

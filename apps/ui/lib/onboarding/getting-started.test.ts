@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@rerun/cloud/billing', async importOriginal => ({ ...(await importOriginal<object>()), ...(await import('@/test/cloud-fakes')).CLOUD_ENTITLEMENTS }))
 
-import { doneCount, isComplete, nextStep, NO_PROGRESS, progressOf, rewardOf, stepsOf } from './getting-started'
+import { doneCount, GETTING_STARTED_STEPS, isComplete, nextStep, NO_PROGRESS, progressOf, rewardOf, stepsOf } from './getting-started'
 
 const trialing = { subscription_status: 'trialing', trial_ends_at: '2026-09-26T12:00:00Z' }
 const paid = { subscription_status: 'active', trial_ends_at: null }
@@ -72,5 +72,11 @@ describe('rewardOf', () => {
 
     it('offers nothing to a trial without an end date', () => {
         expect(rewardOf(new Set(), { subscription_status: 'trialing', trial_ends_at: null })).toBeNull()
+    })
+})
+
+describe('skippable steps', () => {
+    it('only lets the invitation be skipped', () => {
+        expect(GETTING_STARTED_STEPS.filter(step => step.skippable).map(step => step.id)).toEqual(['invite'])
     })
 })

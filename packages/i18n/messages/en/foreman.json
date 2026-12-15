@@ -108,6 +108,8 @@
     "gettingStarted": {
         "title": "Getting started",
         "hide": "Hide",
+        "skip": "Skip",
+        "skipLabel": "Skip {step}",
         "pillLabel": "Getting started: {done} of {total} done",
         "steps": {
             "phone": {

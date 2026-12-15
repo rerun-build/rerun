@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "시작하기",
         "hide": "숨기기",
+        "skip": "건너뛰기",
+        "skipLabel": "건너뛰기: {step}",
         "pillLabel": "시작하기: {total}개 중 {done}개 완료",
         "steps": {
             "phone": {

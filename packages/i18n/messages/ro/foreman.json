@@ -78,6 +78,8 @@
     "gettingStarted": {
         "title": "Primii pași",
         "hide": "Ascundeți",
+        "skip": "Omiteți",
+        "skipLabel": "Omiteți: {step}",
         "pillLabel": "Primii pași: {done} din {total} finalizați",
         "steps": {
             "phone": {
