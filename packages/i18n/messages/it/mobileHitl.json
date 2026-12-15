@@ -162,7 +162,19 @@
         "interpreterWarning": "Consentire sempre {program} consente qualsiasi codice che esegue",
         "alwaysFailed": "Impossibile mantenere la regola sul computer: consentito solo questa volta.",
         "inFolder": "In {folder}",
-        "folderNote": "“Sempre” consente ogni file in {folder}"
+        "folderNote": "“Sempre” consente ogni file in {folder}",
+        "screen": {
+            "title": "Usa {app} su #{computer}",
+            "titleBy": "{coworker} vuole usare {app} su #{computer}",
+            "note": "Usa il tuo mouse e la tua tastiera finché non ha finito. Muovi il mouse per riprenderli.",
+            "routinesOff": "Le routine non lo useranno comunque: questo computer funziona solo mentre qualcuno è in chat",
+            "once": "Consenti una volta",
+            "longer": "Consenti più a lungo",
+            "hour": "Per 1 ora",
+            "tonight": "Fino a stasera",
+            "always": "Sempre",
+            "cancel": "Annulla"
+        }
     },
     "feature": {
         "kinds": {

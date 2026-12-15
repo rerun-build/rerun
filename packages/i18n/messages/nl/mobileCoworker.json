@@ -41,7 +41,9 @@
         "openConversation": "Gesprek openen",
         "chatWith": "Chatten met {name}",
         "addApp": "App toevoegen",
-        "appearance": "Uiterlijk wijzigen"
+        "appearance": "Uiterlijk wijzigen",
+        "copyEmail": "Adres {address} kopiëren",
+        "emailCopied": "Adres gekopieerd"
     },
     "apps": {
         "title": "Apps",

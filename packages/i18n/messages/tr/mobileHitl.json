@@ -162,7 +162,19 @@
         "interpreterWarning": "{program} için her zaman izin vermek, çalıştırdığı her koda izin verir",
         "alwaysFailed": "Kural bilgisayarda tutulamadı: yalnızca bu seferlik izin verildi.",
         "inFolder": "Klasör: {folder}",
-        "folderNote": "“Her zaman”, {folder} içindeki her dosyaya izin verir"
+        "folderNote": "“Her zaman”, {folder} içindeki her dosyaya izin verir",
+        "screen": {
+            "title": "#{computer} üzerinde {app} kullan",
+            "titleBy": "{coworker}, #{computer} üzerinde {app} kullanmak istiyor",
+            "note": "Bitirene kadar farenizi ve klavyenizi kullanır. Geri almak için fareyi oynatın.",
+            "routinesOff": "Rutinler yine de kullanmaz: bu bilgisayar yalnızca sohbette biri varken çalışır",
+            "once": "Bir kez izin ver",
+            "longer": "Daha uzun süre izin ver",
+            "hour": "1 saatliğine",
+            "tonight": "Bu akşama kadar",
+            "always": "Her zaman",
+            "cancel": "İptal"
+        }
     },
     "feature": {
         "kinds": {

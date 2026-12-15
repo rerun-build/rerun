@@ -7,6 +7,7 @@ import { Badge } from '@rerun/ui/primitives'
 
 import { useAgentTabAllowed } from '@/components/agent/agent-tabs'
 import { AgentComputerThumbnail } from '@/components/agent/sheet/AgentComputerThumbnail'
+import { CoworkerEmail } from '@/components/agent/email/CoworkerEmail'
 import { useWorkspaceFeatures } from '@/components/workspace/workspace-features'
 import { BuddyCustomizer } from '@/components/agent/sheet/BuddyCustomizer'
 import { CoworkerNotificationBell } from '@/components/agent/sheet/CoworkerNotificationBell'
@@ -244,6 +245,7 @@ function CardIdentity({ agent, canRename }: { agent: IsoAgent; canRename: boolea
                     </button>
                 </TooltipDisabledReason>
             )}
+            <CoworkerEmail key={agent.id} agentId={agent.id} name={agent.name} />
             <span className="text-xs text-muted-foreground">{boxName}</span>
             {(preset === 'readOnly' || preset === 'chatOnly') && (
                 <Badge size="xs" tone="cyan" glow={false} leading={<EyeIcon className="size-3" />} className="mt-1.5">

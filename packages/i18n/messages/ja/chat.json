@@ -688,7 +688,17 @@
         "inFolder": "{folder}内",
         "titleWindow": "{coworker, select, none {<computer></computer>で{app}を使用} other {{coworker}が<computer></computer>で{app}の使用を求めています}}",
         "onlyThisWindow": "このウィンドウのみ",
-        "screenNote": "完了するまでマウスとキーボードを使用します。マウスを動かすと操作を取り戻せます。"
+        "screenNote": "完了するまでマウスとキーボードを使用します。マウスを動かすと操作を取り戻せます。",
+        "screenGrant": {
+            "allowOnce": "今回のみ許可",
+            "moreDurations": "より長く許可",
+            "routinesOff": "ルーティンでは引き続き使用されません：このコンピューターは誰かがチャットにいるときだけ動作します",
+            "menu": {
+                "hour": "1時間",
+                "tonight": "今夜まで",
+                "always": "常に"
+            }
+        }
     },
     "computerLink": {
         "title": "コンピューターをリンク",

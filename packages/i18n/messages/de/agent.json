@@ -294,6 +294,11 @@
                 "blurb": "Mit Dateien im Workspace arbeiten",
                 "help": "Erlaubt dem Coworker, Dateien in seinem eigenen Workspace zu öffnen, zu erstellen und zu bearbeiten."
             },
+            "shared": {
+                "label": "Geteilte Dateien",
+                "blurb": "Mit den Dateien arbeiten, die alle Coworker teilen",
+                "help": "Erlaubt dem Coworker, die Dateien im Ordner zu öffnen, zu erstellen und zu bearbeiten, den alle Coworker des Workspace teilen."
+            },
             "shell": {
                 "label": "Befehle ausführen",
                 "blurb": "Befehle auf seiner Maschine ausführen",
@@ -408,11 +413,6 @@
                 "label": "Nach Zugangsdaten fragen",
                 "blurb": "Sicher nach einem Schlüssel fragen",
                 "help": "Erlaubt dem Coworker, anzuhalten und dich in einem maskierten Formular nach einem API-Schlüssel oder Token zu fragen. Der Wert wird als Coworker-Variable gespeichert und gelangt nie in die Unterhaltung."
-            },
-            "shared": {
-                "label": "Geteilte Dateien",
-                "blurb": "Mit den Dateien arbeiten, die alle Coworker teilen",
-                "help": "Erlaubt dem Coworker, die Dateien im Ordner zu öffnen, zu erstellen und zu bearbeiten, den alle Coworker des Workspace teilen."
             }
         },
         "paidDataAlwaysAllow": {
@@ -1385,6 +1385,52 @@
             "moveUp": "{model} nach oben",
             "moveDown": "{model} nach unten",
             "remove": "{model} entfernen"
+        }
+    },
+    "resetGeneral": {
+        "menu": "Allgemein zurücksetzen…",
+        "title": "Allgemein zurücksetzen?",
+        "description": "Leert die Unterhaltung für alle.",
+        "descriptionOwn": "Leert deine Unterhaltung.",
+        "goes": {
+            "title": "Verschwindet",
+            "messages": "{count, plural, one {# Nachricht} other {# Nachrichten}}",
+            "messagesUnknown": "Nachrichten",
+            "context": "Kontext, {percent} %",
+            "contextUnknown": "Kontext"
+        },
+        "stays": {
+            "title": "Bleibt",
+            "memory": "Gedächtnis",
+            "skills": "Skills",
+            "files": "Dateien",
+            "routines": "Routinen",
+            "threads": "Andere Unterhaltungen"
+        },
+        "confirm": "Zurücksetzen",
+        "cancel": "Abbrechen",
+        "done": "Allgemein zurückgesetzt",
+        "formerTitle": "Allgemein, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-Mail",
+        "open": "E-Mail {address}, wer schreiben darf",
+        "addressLabel": "Adresse von {name}",
+        "copy": "Adresse kopieren",
+        "allowedLabel": "Zusätzlich erlaubt",
+        "allowedHelper": "Workspace-Mitglieder dürfen immer schreiben.",
+        "addSender": "Absender hinzufügen",
+        "addPlaceholder": "name@company.com oder @company.com",
+        "add": "Hinzufügen",
+        "remove": "{sender} entfernen",
+        "senderError": {
+            "invalid": "Gib eine Adresse oder eine Domain wie @company.com ein",
+            "duplicate": "Steht bereits in der Liste"
+        },
+        "unknownLabel": "Alle anderen",
+        "unknown": {
+            "ask": "Zuerst fragen",
+            "ignore": "Ignorieren"
         }
     }
 }

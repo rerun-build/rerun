@@ -1,6 +1,9 @@
 import { FOREMAN_AGENT_ID, FOREMAN_KICKOFF_MARKER, hubPath, mobilePages, type Conversation, type ResumeChat } from '@rerun/contracts'
 import { act, fireEvent, render, screen } from '@testing-library/react-native'
 import { router } from 'expo-router'
+import { Alert } from 'react-native'
+
+import { resetGeneral } from '@/api/chat'
 
 import { fetchForemanEngineFiles, fetchForemanState } from '@/api/foreman'
 import { markInboxRead } from '@/api/inbox'
@@ -14,7 +17,7 @@ import { useAgentModels } from '@/data/useAgentModels'
 // The pane and the header are stood in for: what is checked is the page, not what they draw.
 
 type PaneProps = Record<string, unknown> & { initialSessionId: string | null; onSessionCreated: (id: string) => void; onOpenThread?: (id: string) => void; aboveComposer?: unknown }
-type HeaderProps = Record<string, unknown> & { conversation: unknown; onBack?: () => void; onOpenDetails?: () => void; threads?: { waiting: number; onOpen: () => void }; onRenameSession?: () => void; onArchiveSession?: () => void; onDeleteSession?: () => void }
+type HeaderProps = Record<string, unknown> & { conversation: unknown; onBack?: () => void; onOpenDetails?: () => void; threads?: { waiting: number; onOpen: () => void }; onResetGeneral?: () => void; onRenameSession?: () => void; onArchiveSession?: () => void; onDeleteSession?: () => void }
 type ListState = { conversations: Conversation[]; loaded: boolean; fresh: boolean; reload: () => Promise<unknown> }
 
 const mockPane = { props: null as PaneProps | null, mounts: [] as (string | null)[] }
@@ -76,7 +79,7 @@ jest.mock('@/auth/AuthProvider', () => {
     return { useAuth: () => auth }
 })
 jest.mock('@/api/inbox', () => ({ markInboxRead: jest.fn(async () => {}) }))
-jest.mock('@/api/chat', () => ({ fetchAgentView: jest.fn(), renameConversation: jest.fn(), archiveConversation: jest.fn(), deleteConversation: jest.fn() }))
+jest.mock('@/api/chat', () => ({ fetchAgentView: jest.fn(), renameConversation: jest.fn(), archiveConversation: jest.fn(), deleteConversation: jest.fn(), resetGeneral: jest.fn(async () => {}) }))
 jest.mock('@/api/foreman', () => ({ fetchForemanState: jest.fn(), fetchForemanEngineFiles: jest.fn(), fetchForemanConversations: jest.fn() }))
 jest.mock('@/data/hub-store', () => ({ useHub: () => mockView }))
 jest.mock('@/data/local-cache', () => ({ coworkerScreenPart: () => undefined, cachedForeman: () => ({ read: () => mockForemanKept.value }) }))
@@ -273,6 +276,38 @@ describe('a coworker’s chat', () => {
         expect(mockPane.mounts).toEqual([null])
     })
 
+    it('starts General over from its header: confirmed, then an empty pane whose first send opens a new General', async () => {
+        const alert = jest.spyOn(Alert, 'alert')
+        listOf([general('g1'), conversation('t1')])
+        await open('general', { knownGeneralId: 'g1' })
+        expect(pane().initialSessionId).toBe('g1')
+        await act(async () => header().onResetGeneral!())
+        const [title, message, buttons] = alert.mock.calls[0]
+        expect([title, message]).toEqual(['Reset General?', 'Clears the conversation for everyone.'])
+        await act(async () => (buttons as { onPress?: () => void }[])[1].onPress!())
+        expect(resetGeneral).toHaveBeenCalledWith({ accessToken: 'token', workspaceId: 7 }, 'g1')
+        expect(mockReload).toHaveBeenCalled()
+        expect(router.replace).not.toHaveBeenCalled()
+        await act(async () => mockList.set({ ...mockList.state, conversations: [conversation('t1')] }))
+        expect(pane().initialSessionId).toBeNull()
+        expect(mockPane.mounts).toEqual(['g1', null])
+        expect(header().onResetGeneral).toBeUndefined()
+    })
+
+    it('empties the pane of a General born here when it is reset on another device', async () => {
+        await open('general')
+        await act(async () => pane().onSessionCreated('g9'))
+        await act(async () => mockList.set({ ...mockList.state, conversations: [general('g9')] }))
+        await act(async () => mockList.set({ ...mockList.state, conversations: [] }))
+        expect(mockPane.mounts).toEqual([null, null])
+    })
+
+    it('offers no reset while General answers', async () => {
+        listOf([general('g1', { status: 'working' })])
+        await open('general')
+        expect(header().onResetGeneral).toBeUndefined()
+    })
+
     it('opens the pane again on a General born on another device', async () => {
         await open('general')
         await act(async () => mockList.set({ ...mockList.state, conversations: [general('g2')] }))
@@ -383,6 +418,19 @@ describe('the Chief of Staff’s chat', () => {
         hubSays({ surface: 'engine', greet: true })
         await open('general')
         expect(pane().initialMessage).toBe(FOREMAN_KICKOFF_MARKER)
+    })
+
+    it('starts its own General over without greeting nor asking again', async () => {
+        hubSays({ surface: 'engine', greet: true })
+        setPendingAsk('Find my invoices')
+        listOf([general('g1')])
+        await open('general')
+        const alert = jest.spyOn(Alert, 'alert')
+        await act(async () => header().onResetGeneral!())
+        expect(alert.mock.calls[0][1]).toBe('Clears your conversation.')
+        await act(async () => mockList.set({ ...mockList.state, conversations: [] }))
+        expect(mockPane.mounts).toHaveLength(2)
+        expect(pane().initialMessage).toBeUndefined()
     })
 
     it('does not greet into a General that already exists', async () => {

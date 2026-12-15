@@ -30,8 +30,8 @@ export const dynamic = 'force-dynamic'
 // itself exactly as a coworker of the box does, so these need no token. That is what lets a routine
 // or a webhook run of the foreman, which carries no brief and so no token, still reach them, as the
 // workspace. A turn whose token names a member still acts with that member's access. Its published
-// files belong to its agent row, as a coworker's to its own.
-const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published', 'show_published'])
+// files belong to its agent row, as a coworker's to its own, and it writes from its own address.
+const FOREMAN_COWORKER_HUB_TOOLS = new Set(['team_status', 'team_list_schedules', 'team_list_triggers', 'team_list_runs', 'team_get_run', 'rerun_credit', 'service_search', 'service_details', 'service_install', 'service_list_installed', 'service_uninstall', 'trigger_url', 'publish_file', 'unpublish_file', 'list_published', 'show_published', 'email_send'])
 
 // A coworker's run calls a tool every few seconds at most: past these, it is a loop, and it is held
 // back before it loads the hub for everyone. Counted per coworker first, so one that loops does not

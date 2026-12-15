@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Rerun Blog: AI Ajanı Rehberleri, Karşılaştırmalar, Haberler",
+        "pagedTitle": "Rerun Blog: AI Ajanı Rehberleri, Karşılaştırmalar, Haberler (sayfa {page})",
+        "metaDescription": "AI ajanlarına dair pratik rehberler, birbirine karşı tartılan araçların dürüst karşılaştırmaları ve Rerun'ı geliştiren ekipten yeni çıkanlar.",
+        "blogName": "Rerun blogu",
+        "home": "Ana sayfa"
+    },
+    "index": {
+        "eyebrow": "Rehberler, mühendislik ve ürün güncellemeleri",
+        "title": "Blog ve Güncellemeler",
+        "lede": "Coworker'lar nasıl kurulur, çalıştırılır ve izlenir: Rerun'ın arkasındaki ekipten pratik rehberler, mühendislik yazıları ve ürün güncellemeleri.",
+        "empty": "Burada henüz makale yok.",
+        "latestLabel": "En yeni",
+        "latestTitle": "Ekipten en son haberler.",
+        "latestInCategory": "{category} kategorisindeki en yeniler.",
+        "moreArticles": "Daha fazla makale.",
+        "categoryArticles": "{category} makaleleri.",
+        "pageLabel": "Sayfa {page}",
+        "all": "Tümü",
+        "readArticle": "Makaleyi oku"
+    },
+    "categories": {
+        "Product": "Ürün",
+        "Engineering": "Mühendislik",
+        "Tutorials": "Eğitimler",
+        "Company": "Şirket"
+    },
+    "pagination": {
+        "label": "Blog sayfalandırması",
+        "previous": "Önceki",
+        "next": "Sonraki"
+    },
+    "article": {
+        "breadcrumb": "Gezinti yolu",
+        "blog": "Blog",
+        "readingTime": "{minutes} dk okuma",
+        "faq": "Sık sorulan sorular",
+        "writtenBy": "Yazan",
+        "backToBlog": "Bloga dön",
+        "ctaTitle": "Bir coworker görevlendirin",
+        "ctaBody": "Dakikalar içinde bir tane kurun ve çalışmasını canlı izleyin.",
+        "ctaButton": "Ücretsiz başlayın",
+        "compare": "Rerun'ı karşılaştırın",
+        "compareWith": "Rerun ve {competitor}",
+        "related": "İlgili makaleler",
+        "onThisPage": "Bu sayfada",
+        "shareX": "Rerun, X'te",
+        "shareLinkedIn": "Rerun, LinkedIn'de",
+        "copyLink": "Bağlantıyı kopyala",
+        "summarizeWith": "Şununla özetle",
+        "summarizePrompt": "{url} adresindeki içeriği özetle ve temel çıkarımları analiz et",
+        "copyCode": "Kodu kopyala",
+        "prompt": "Prompt",
+        "showFullPrompt": "Tüm prompt'u göster",
+        "collapse": "Daralt"
+    },
+    "feed": {
+        "title": "Rerun Blog",
+        "description": "Rerun'ın arkasındaki ekipten rehberler, mühendislik notları ve ürün güncellemeleri."
+    }
+}

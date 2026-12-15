@@ -4,7 +4,7 @@ import { featureRequestSendSchema } from './chat-hitl.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
-import { agentViewSchema, boardAgentSchema, boxSchema, workspaceSummarySchema } from './board.js'
+import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
 import { brainRevertRequestSchema } from './brain.js'
 import { clientConfigSchema } from './client.js'
 import { machineHealthViewSchema, machineSaturationViewSchema } from './health.js'
@@ -59,7 +59,7 @@ import { changeOpenChatsSchema, openChatsSchema } from './open-chats.js'
 import { newBoxSchema } from './organization-api-schemas.js'
 import { paidDataAlwaysAllowSchema } from './paid-data.js'
 import { makePublishedPublicSchema, publishedLinkChangedSchema, publishedLinkReadSchema, publishedPageOpenSchema } from './published.js'
-import { remoteComputerRuleSchema } from './remote-computer.js'
+import { remoteAccessModeSchema, remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteCoworkerApprovalSchema } from './remote-computer.js'
 import { routineRunSchema, routinesViewSchema, updateRoutineSchema } from './routine.js'
 import { connectTargetSchema, installedServiceSchema, installResultSchema, installServiceInputSchema, mcpServerViewSchema, resolvedServiceSchema, resolveServicesInputSchema, serviceSearchQuerySchema, serviceSearchResultSchema, signInClaimSchema } from './service.js'
 import { sessionSourceSchema } from './session.js'
@@ -82,6 +82,20 @@ export const computerSummarySchema = z.object({ id: z.string(), name: z.string()
 export type ComputerSummary = z.infer<typeof computerSummarySchema>
 
 export const computersListSchema = z.object({ computers: z.array(computerSummarySchema) })
+
+// The approval modes of the coworkers on one computer, which the app sets. `settings` is null while
+// the workspace machine does not answer.
+export const computerApprovalsSchema = z.object({
+    id: z.string(),
+    name: z.string(),
+    handle: z.string(),
+    canManage: z.boolean(),
+    settings: z.object({ mode: remoteAccessModeSchema, coworkers: z.array(remoteCoworkerApprovalSchema), askAlways: z.array(z.string()) }).nullable(),
+})
+export type ComputerApprovals = z.infer<typeof computerApprovalsSchema>
+
+export const computerApprovalsPatchSchema = remoteComputerSettingsPatchSchema.pick({ coworkers: true, askAlways: true })
+export type ComputerApprovalsPatch = z.infer<typeof computerApprovalsPatchSchema>
 
 export const messageFeedbackListSchema = z.object({ feedback: z.array(messageFeedbackEntrySchema) })
 
@@ -215,6 +229,8 @@ export const mobileApi = {
     // The look as it is saved, never adapted to an older build: what the appearance editor starts from.
     getAgentLook: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/look', response: savedCoworkerLookSchema }),
     deleteAgent: hubEndpoint({ method: 'DELETE', path: '/api/v1/agents/{id}', response: 'none' }),
+    // The coworker's own email address, the Chief of Staff's under `foreman`: null when the install sends no mail.
+    getAgentEmail: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/email', response: coworkerEmailViewSchema }),
     listAgentFiles: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/files', response: coworkerFilesSchema }),
     // The first rows of a table the coworker keeps, or of the Box database with `scope: 'shared'`: 404 for a table it does not have.
     readAgentTable: hubEndpoint({ method: 'GET', path: '/api/v1/agents/{id}/tables/{table}', query: coworkerTableQuerySchema, response: coworkerTableSchema, errors: { 404: hubErrorSchema } }),
@@ -272,6 +288,8 @@ export const mobileApi = {
     // Out of every list, its run stopped, and refused any message until restored. 409 on General.
     archiveConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/archive', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     restoreConversation: hubEndpoint({ method: 'DELETE', path: '/api/v1/conversations/{id}/archive', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
+    // General starts over empty: the one it was becomes an archived thread. 409 on a thread.
+    resetGeneral: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/reset', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     // For good. 409 on General, and when the machine of the workspace predates it.
     deleteConversation: hubEndpoint({ method: 'DELETE', path: '/api/v1/conversations/{id}', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     acknowledgeConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/acknowledge', response: 'none' }),
@@ -299,6 +317,8 @@ export const mobileApi = {
 
     listComputers: hubEndpoint({ method: 'GET', path: '/api/v1/computers', response: computersListSchema }),
     allowOnComputer: hubEndpoint({ method: 'POST', path: '/api/v1/computers/{id}/rules', body: remoteComputerRuleSchema, response: 'none' }),
+    getComputerApprovals: hubEndpoint({ method: 'GET', path: '/api/v1/computers/{id}', response: computerApprovalsSchema }),
+    updateComputerApprovals: hubEndpoint({ method: 'PATCH', path: '/api/v1/computers/{id}', body: computerApprovalsPatchSchema, response: computerApprovalsSchema }),
 
     listAiConnections: hubEndpoint({ method: 'GET', path: '/api/v1/ai-connections', response: aiConnectionsViewSchema }),
     createAiConnection: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections', body: createAiConnectionInputSchema, response: aiConnectionCreatedSchema, errors: NO_PLAN }),

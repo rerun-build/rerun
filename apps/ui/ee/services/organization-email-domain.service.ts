@@ -1,7 +1,7 @@
 // No 'server-only': the hourly check is a Trigger.dev task.
 import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import type { GetDomainResponseSuccess, Resend } from 'resend'
+import type { CreateDomainResponse, CreateDomainResponseSuccess, GetDomainResponseSuccess, Resend } from 'resend'
 
 import type { Database, Json } from '@/app/api/database.types'
 import { isReservedHostname, normalizeHostname } from '@/ee/lib/organizations/hostname'
@@ -10,16 +10,16 @@ import type { OrganizationContext } from '@/ee/services/organization-context.ser
 import { canonicalHostname } from '@/lib/brand/host'
 import { legacyRootDomains, organizationRootDomain } from '@/lib/brand/root-domain'
 import { getResendDomainsClient } from '@/lib/email/client'
-import { addressOnDomain, organizationSenderAddress } from '@/lib/email/sender'
+import { addressOnDomain, coworkerEmailDomain, organizationSenderAddress, sharedOrganizationEmailDomain } from '@/lib/email/sender'
 import { AppError } from '@/lib/i18n/action-error'
 import { sharedPublishHostnames } from '@/lib/published/host'
-import { selectAll, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
 type EmailDomainInsert = Database['public']['Tables']['organization_email_domains']['Insert']
 type EmailDomainUpdate = Database['public']['Tables']['organization_email_domains']['Update']
 
-const EMAIL_DOMAIN_COLUMNS = ['id', 'organization_id', 'domain', 'resend_domain_id', 'records', 'status', 'problem', 'verified_at', 'last_checked_at', 'created_at'] as const
+const EMAIL_DOMAIN_COLUMNS = ['id', 'organization_id', 'purpose', 'domain', 'resend_domain_id', 'records', 'status', 'problem', 'verified_at', 'last_checked_at', 'created_at'] as const
 
 type EmailDomainRow = Pick<Database['public']['Tables']['organization_email_domains']['Row'], (typeof EMAIL_DOMAIN_COLUMNS)[number]>
 
@@ -30,6 +30,12 @@ const CHECK_PACE_MS = 5_000
 const PENDING_CHECKED_FOR_MS = 7 * 24 * 60 * 60 * 1000
 
 export type EmailDomainStatus = 'pending' | 'verified' | 'error'
+// `sending`: the organization's emails leave from it. `coworkers`: its coworkers' addresses are on it,
+// so it receives too.
+export type EmailDomainPurpose = 'sending' | 'coworkers'
+// What Resend says of a domain. The SDK the app runs predates receiving, and with it the statuses of a
+// domain whose two capabilities are not verified alike.
+type ResendDomainStatus = GetDomainResponseSuccess['status'] | 'partially_verified' | 'partially_failed' | 'not_found'
 export const EMAIL_DOMAIN_PROBLEMS = ['records', 'removed'] as const
 export type EmailDomainProblem = (typeof EMAIL_DOMAIN_PROBLEMS)[number]
 export type EmailDomainRecord = { type: 'MX' | 'TXT' | 'CNAME'; name: string; value: string; priority: number | null }
@@ -67,8 +73,8 @@ function requireResend(): Resend {
     return resend
 }
 
-export async function readOrganizationEmailDomain({ supabase, organization }: OrganizationContext): Promise<OrganizationEmailDomain | null> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', EMAIL_DOMAIN_COLUMNS, { organization_id: organization.id })
+export async function readOrganizationEmailDomain({ supabase, organization }: OrganizationContext, purpose: EmailDomainPurpose = 'sending'): Promise<OrganizationEmailDomain | null> {
+    const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', EMAIL_DOMAIN_COLUMNS, { organization_id: organization.id, purpose })
     if (error) throw new Error(error.message)
     return data && viewOf(data)
 }
@@ -81,8 +87,26 @@ export async function readOrganizationEmailSending(ctx: OrganizationContext): Pr
     return { domain, address: organizationSenderAddress(domain?.status === 'verified' ? domain.domain : null), available: getResendDomainsClient() !== null }
 }
 
-// One domain per organization: changing it is removing the one it has first.
-export async function setOrganizationEmailDomain({ supabase, organization }: OrganizationContext, rawDomain: string): Promise<void> {
+// `current` is the domain its coworkers' addresses are on today: its own once verified, else the shared
+// one. Null where coworkers have no address, and for an organization that would only get Rerun's.
+export type OrganizationCoworkerEmail = { domain: OrganizationEmailDomain | null; current: string; available: boolean }
+
+export async function readOrganizationCoworkerEmail(ctx: OrganizationContext): Promise<OrganizationCoworkerEmail | null> {
+    if (!coworkerEmailDomain()) return null
+    const domain = await readOrganizationEmailDomain(ctx, 'coworkers')
+    const current = domain?.status === 'verified' ? domain.domain : sharedOrganizationEmailDomain()
+    if (!current && !domain) return null
+    return { domain, current: current ?? '', available: getResendDomainsClient() !== null }
+}
+
+// Received on as well as sent from: Resend adds the MX of its inbound servers to the records to publish.
+async function createOnResend(resend: Resend, domain: string, purpose: EmailDomainPurpose): Promise<CreateDomainResponse> {
+    if (purpose === 'sending') return resend.domains.create({ name: domain, region: 'eu-west-1' })
+    return resend.post<CreateDomainResponseSuccess>('/domains', { name: domain, region: 'eu-west-1', capabilities: { sending: 'enabled', receiving: 'enabled' } })
+}
+
+// One domain per organization and purpose: changing it is removing the one it has first.
+export async function setOrganizationEmailDomain({ supabase, organization }: OrganizationContext, rawDomain: string, purpose: EmailDomainPurpose = 'sending'): Promise<void> {
     const resend = requireResend()
     const domain = normalizeHostname(rawDomain)
     if (!domain) throw new AppError('domainInvalid')
@@ -91,16 +115,17 @@ export async function setOrganizationEmailDomain({ supabase, organization }: Org
     const { data: existing, error: existingError } = await selectMaybeSingle(supabase, 'organization_email_domains', ['organization_id'] as const, { domain })
     if (existingError) throw new Error(existingError.message)
     if (existing) throw new AppError(existing.organization_id === organization.id ? 'domainAlreadyAdded' : 'domainTaken')
-    const { data: own, error: ownError } = await selectMaybeSingle(supabase, 'organization_email_domains', ['id'] as const, { organization_id: organization.id })
+    const { data: own, error: ownError } = await selectMaybeSingle(supabase, 'organization_email_domains', ['id'] as const, { organization_id: organization.id, purpose })
     if (ownError) throw new Error(ownError.message)
     if (own) throw new AppError('emailDomainAlreadySet')
 
-    const { data: created, error: createError } = await resend.domains.create({ name: domain, region: 'eu-west-1' })
+    const { data: created, error: createError } = await createOnResend(resend, domain, purpose)
     if (createError && /already/i.test(createError.message)) throw new AppError('domainTaken')
     if (createError || !created) throw new Error(`Resend refused domain ${domain}: ${createError?.message ?? 'no answer'}`)
 
     const { error } = await supabase.from('organization_email_domains').insert<EmailDomainInsert>({
         organization_id: organization.id,
+        purpose,
         domain,
         resend_domain_id: created.id,
         records: resendRecords(created.records),
@@ -113,27 +138,27 @@ export async function setOrganizationEmailDomain({ supabase, organization }: Org
     }
 }
 
-async function requireEmailDomain({ supabase, organization }: OrganizationContext): Promise<EmailDomainRow> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', EMAIL_DOMAIN_COLUMNS, { organization_id: organization.id })
+async function requireEmailDomain({ supabase, organization }: OrganizationContext, purpose: EmailDomainPurpose): Promise<EmailDomainRow> {
+    const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', EMAIL_DOMAIN_COLUMNS, { organization_id: organization.id, purpose })
     if (error) throw new Error(error.message)
     if (!data) throw new AppError('domainNotFound')
     return data
 }
 
-export async function removeOrganizationEmailDomain(ctx: OrganizationContext): Promise<void> {
-    const row = await requireEmailDomain(ctx)
+export async function removeOrganizationEmailDomain(ctx: OrganizationContext, purpose: EmailDomainPurpose = 'sending'): Promise<void> {
+    const row = await requireEmailDomain(ctx, purpose)
     await forgetOnResend(requireResend(), row.resend_domain_id)
     const { error } = await ctx.supabase.from('organization_email_domains').delete().eq('id', row.id)
     if (error) throw new Error(error.message)
     forgetOrganizationBrands()
 }
 
-// Before an organization goes: its row leaves with it, the domain Resend keeps for it would not.
+// Before an organization goes: its rows leave with it, the domains Resend keeps for it would not.
 export async function releaseOrganizationEmailDomain(supabase: Client, organizationId: string): Promise<void> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', ['resend_domain_id'] as const, { organization_id: organizationId })
+    const { data, error } = await selectMany(supabase, 'organization_email_domains', ['resend_domain_id'] as const, { organization_id: organizationId })
     if (error) throw new Error(error.message)
     const resend = getResendDomainsClient()
-    if (data && resend) await forgetOnResend(resend, data.resend_domain_id)
+    if (resend) for (const row of data ?? []) await forgetOnResend(resend, row.resend_domain_id)
 }
 
 async function forgetOnResend(resend: Resend, resendDomainId: string): Promise<void> {
@@ -141,17 +166,18 @@ async function forgetOnResend(resend: Resend, resendDomainId: string): Promise<v
     if (error && error.name !== 'not_found') throw new Error(`Resend kept domain ${resendDomainId}: ${error.message}`)
 }
 
-export async function checkOrganizationEmailDomain(ctx: OrganizationContext): Promise<void> {
-    const row = await requireEmailDomain(ctx)
+export async function checkOrganizationEmailDomain(ctx: OrganizationContext, purpose: EmailDomainPurpose = 'sending'): Promise<void> {
+    const row = await requireEmailDomain(ctx, purpose)
     if (row.last_checked_at && Date.now() - Date.parse(row.last_checked_at) < CHECK_PACE_MS) return
     await checkEmailDomain(ctx.supabase, requireResend(), row, { askAgain: true })
 }
 
-// What Resend says of a domain. A verified one Resend only fails to reach for a while keeps sending.
-export function nextEmailDomainState(status: EmailDomainStatus, resendStatus: GetDomainResponseSuccess['status'] | 'not_found'): { status: EmailDomainStatus; problem: EmailDomainProblem | null } {
+// What Resend says of a domain. A verified one Resend only fails to reach for a while keeps sending. A
+// domain sent from and received on is verified once both are: one of them failing fails it.
+export function nextEmailDomainState(status: EmailDomainStatus, resendStatus: ResendDomainStatus): { status: EmailDomainStatus; problem: EmailDomainProblem | null } {
     if (resendStatus === 'not_found') return { status: 'error', problem: 'removed' }
     if (resendStatus === 'verified') return { status: 'verified', problem: null }
-    if (resendStatus === 'failed') return { status: 'error', problem: 'records' }
+    if (resendStatus === 'failed' || resendStatus === 'partially_failed') return { status: 'error', problem: 'records' }
     if (resendStatus === 'temporary_failure') return status === 'verified' ? { status, problem: null } : { status: 'pending', problem: 'records' }
     return { status: status === 'verified' ? status : 'pending', problem: null }
 }
@@ -165,12 +191,21 @@ async function checkEmailDomain(supabase: Client, resend: Resend, row: EmailDoma
     if (error && error.name !== 'not_found') throw new Error(`Resend could not read domain ${row.domain}: ${error.message}`)
 
     const now = new Date().toISOString()
-    const next = nextEmailDomainState(status, data?.status ?? 'not_found')
+    const next = nextEmailDomainState(status, (data?.status as ResendDomainStatus | undefined) ?? 'not_found')
     const update: EmailDomainUpdate = { ...next, last_checked_at: now, ...(data ? { records: resendRecords(data.records) } : {}), ...(next.status === 'verified' && status !== 'verified' ? { verified_at: now } : {}) }
     const { error: writeError } = await supabase.from('organization_email_domains').update<EmailDomainUpdate>(update).eq('id', row.id).eq('status', row.status)
     if (writeError) throw new Error(writeError.message)
     if (next.status !== status) forgetOrganizationBrands()
     return next.status
+}
+
+// The organization each of these domains is the coworkers' domain of, once verified: a mail sent to one
+// reaches that organization's workspaces only.
+export async function organizationsOfCoworkerDomains(supabase: Client, domains: string[]): Promise<Map<string, string>> {
+    if (domains.length === 0) return new Map()
+    const { data, error } = await selectMany(supabase, 'organization_email_domains', ['domain', 'organization_id'] as const, { domain: domains, purpose: 'coworkers', status: 'verified' })
+    if (error) throw new Error(`Could not read the organizations of coworkers' domains: ${error.message}`)
+    return new Map((data ?? []).map(row => [row.domain, row.organization_id]))
 }
 
 export type EmailDomainSweep = { checked: number; verified: string[]; lost: string[]; failed: string[] }

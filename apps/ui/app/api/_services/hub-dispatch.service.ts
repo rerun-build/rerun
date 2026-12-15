@@ -13,6 +13,7 @@ import { showPublished } from '@/lib/services/publish'
 import { listPublished, publishWithThumbnail, unpublishFile } from '@/lib/services/publish-thumbnail'
 import { triggerWebhookUrl } from '@/lib/triggers/webhook'
 import { assertToolAllowed } from '@/lib/workspace/features.server'
+import { sendCoworkerEmail } from '@/app/api/_services/coworker-email-send.service'
 
 // The hub tools a coworker's engine calls, dispatched for app/api/hub/route.ts.
 
@@ -76,6 +77,9 @@ export async function dispatchHubTool(agentId: string, name: string, args: Recor
             return { url: await triggerWebhookUrl(agentId, workspaceId, requireString(args.slug, 'slug'), requireString(args.token, 'token')) }
         case 'search_docs':
             return searchDocs(requireString(args.query, 'query'), await workspaceBrand(workspaceId), { chiefOfStaff: await workspaceHasChiefOfStaff(workspaceId) })
+        // From the coworker's own address, under its own name: what it sends is its doing.
+        case 'email_send':
+            return sendCoworkerEmail(agentId, workspaceId, args)
         default:
             throw new Error(`Unknown Hub tool: ${name}`)
     }

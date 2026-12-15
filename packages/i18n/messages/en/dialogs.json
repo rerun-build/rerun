@@ -871,7 +871,39 @@
             "unlistedTitle": "A number not listed above",
             "unlistedHint": "Customers, suppliers, anyone new",
             "everyone": "Every coworker on it",
-            "nobody": "Nobody, ignore it"
+            "nobody": "Nobody, ignore it",
+            "coworkers": "Coworkers",
+            "reach": "Sees {seen} of {total} chats",
+            "readOnly": "Read only",
+            "coworkersHint": "What each one reads, and if it answers",
+            "sendersHint": "Their messages wake the chosen coworker",
+            "anyoneElseHint": "Every other number that writes"
+        },
+        "access": {
+            "seesOf": "Sees {count} of {total} chats",
+            "hideAll": "Hide all",
+            "showAll": "Show all",
+            "hide": "Hide {name}",
+            "show": "Show {name}",
+            "keyword": "Keyword",
+            "removeKeyword": "Remove {word}",
+            "anyWord": "Any word",
+            "anyType": "Any type",
+            "type": {
+                "text": "Text",
+                "voice": "Voice",
+                "document": "Document",
+                "image": "Image"
+            },
+            "canReply": "Can reply",
+            "wakesOn": "Wakes up on",
+            "wakesOnHint": "Only the messages that match",
+            "chats": "Chats it reads",
+            "chatsHint": "A hidden chat stays private",
+            "replies": "Replies",
+            "repliesHint": "Off, it only reads",
+            "group": "Group",
+            "noChats": "No chats yet"
         }
     },
     "subscriptionOffer": {

@@ -24,13 +24,15 @@ type ForemanTopBarProps = {
     active?: boolean
     /** General's row, once read: its tab never learns it, and the mark of a result not opened yet needs it. */
     generalId?: string | null
+    /** General's right-click menu: start it over. */
+    onResetGeneral?: () => void
 }
 
 /**
  * The Chief of Staff's bar in the Simple view's middle, the one a coworker's chat has: General pinned
  * first, then the threads opened here, between its card button and its history.
  */
-export function ForemanTopBar({ conversations, onNewTask, start, history, active = true, generalId = null }: ForemanTopBarProps) {
+export function ForemanTopBar({ conversations, onNewTask, start, history, active = true, generalId = null, onResetGeneral }: ForemanTopBarProps) {
     const t = useTranslations('foreman.threads')
     const generalTitle = t('general')
     const { tabs, activeIndex, rowById, show, close, closeOthers, move, updateTabTitle } = conversations
@@ -79,7 +81,7 @@ export function ForemanTopBar({ conversations, onNewTask, start, history, active
         <div className="flex min-h-12 shrink-0 items-center gap-1 border-b border-border px-2">
             {start}
             <div className="min-w-0 flex-1">
-                <OpenChatsTabs tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={onNewTask} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} />
+                <OpenChatsTabs tabs={shownTabs} activeIndex={activeIndex} onSelect={show} onClose={requestClose} onCloseOthers={index => closeOthers(index, tab => !!tab.id && rowById.get(tab.id)?.status === 'working')} onCreate={onNewTask} onMove={move} rename={rename} statusOf={tab => (tab.id ? rowById.get(tab.id)?.status : undefined)} unseenIds={unseenIds} onResetGeneral={onResetGeneral} />
             </div>
             {history}
             <CloseRunningTabDialog

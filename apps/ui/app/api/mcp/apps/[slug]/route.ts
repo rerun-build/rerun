@@ -11,6 +11,7 @@ import { slackToolFailure } from '@/lib/apps/slack/tool-failure'
 import { appDefinition } from '@/lib/apps/registry'
 import { AppToolRefusal, missingRequired, toolParams } from '@/lib/apps/tools'
 import { isAppSlug } from '@/lib/apps/types'
+import { accessOfRow, CHAT_ACCESS_COLUMNS, chatAccessRefusal, keepsChats, listVisibleConversations, visibleToolResult, type WhatsappChatAccess } from '@/lib/apps/whatsapp/chat-access'
 import { negotiatedProtocolVersion, rpcError, rpcResult, toolError, toolResult, type RpcRequest } from '@/lib/mcp/hub-rpc'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -28,6 +29,14 @@ async function callingAgent(supabase: ReturnType<typeof createServiceRoleClient>
     const { data } = await selectMaybeSingle(supabase, 'agents', ['id'] as const, { engine_agent_id: engineAgentId, workspace_id: workspaceId })
     return data
 }
+
+// Null when it cannot be read: the call is then refused rather than run with no limit.
+async function chatAccessOf(supabase: ReturnType<typeof createServiceRoleClient>, agentId: string, connectionId: string): Promise<WhatsappChatAccess | null> {
+    const { data, error } = await selectMaybeSingle(supabase, 'app_connection_agents', CHAT_ACCESS_COLUMNS, { agent_id: agentId, connection_id: connectionId })
+    return error || !data ? null : accessOfRow(data)
+}
+
+const ACCESS_UNCHECKED = 'Your access to this account could not be checked. Nothing was read or sent. Try again in a minute.'
 
 export async function POST(req: Request, { params }: { params: Promise<{ slug: string }> }): Promise<Response> {
     const { slug } = await params
@@ -103,6 +112,10 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
     const linkupParams = toolParams(tool, args)
     const missing = missingRequired(tool, linkupParams)
     if (missing.length > 0) return toolError(id, `Missing ${missing.join(', ')}.`)
+    const access = app.provider === 'linkup' && app.chatAccess ? await chatAccessOf(supabase, agent.id, connection.id) : undefined
+    if (access === null) return toolError(id, ACCESS_UNCHECKED)
+    const refusal = access && chatAccessRefusal(tool, linkupParams, access)
+    if (refusal) return toolError(id, refusal)
 
     try {
         const extra = await tool.extraQuota?.(connection.provider_account_id, linkupParams)
@@ -119,12 +132,15 @@ export async function POST(req: Request, { params }: { params: Promise<{ slug: s
             }
         }
         const accountId = connection.provider_account_id
+        const { category, action } = tool
         const result = tool.run
             ? await tool.run({ slug, accountId, connectionId: connection.id, engineAgentId, engine: () => getWorkspaceConnection(engine.workspaceId) }, linkupParams)
-            : tool.category
-              ? await runAction(accountId, tool.category, tool.action, linkupParams)
+            : category
+              ? access && keepsChats(access) && tool.name === 'list_conversations'
+                  ? await listVisibleConversations(params => runAction(accountId, category, action, params), linkupParams, access)
+                  : await runAction(accountId, category, action, linkupParams)
               : null
-        return toolResult(id, result, notes)
+        return toolResult(id, access ? visibleToolResult(tool.name, result, access) : result, notes)
     } catch (err) {
         if (err instanceof AppToolRefusal) return toolError(id, err.message)
         const failure = app.provider === 'linkup' ? await linkupToolFailure(supabase, err, { slug, toolName: tool.name, connection }) : await slackToolFailure(supabase, err, { toolName: tool.name, connection })

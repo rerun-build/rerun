@@ -50,7 +50,7 @@
     "conversationArchived": "Chủ đề này đã được lưu trữ. Hãy khôi phục để tiếp tục.",
     "conversationNotArchivable": "Không thể lưu trữ hoặc xóa General.",
     "conversationDeleteEngineOutdated": "Hãy cập nhật máy của workspace này để xóa chủ đề. Trong lúc đó bạn có thể lưu trữ chúng.",
-    "generalNotClearable": "Chỉ General của riêng bạn mới có thể được xóa sạch.",
+    "generalNotResettable": "Không thể đặt lại Chung này.",
     "invalidFeatureRequest": "Yêu cầu này thiếu tiêu đề hoặc quá dài.",
     "featureRequestsUnavailable": "Chưa thể gửi yêu cầu đến đội ngũ {brand} trên bản cài đặt này.",
     "requestAlreadyAnswered": "Yêu cầu này đã được trả lời.",
@@ -145,6 +145,7 @@
     "saveEventsFailed": "Không thể lưu các sự kiện",
     "loadSenderRoutesFailed": "Không thể tải danh sách người trả lời trên số này",
     "saveSenderRoutesFailed": "Không thể lưu danh sách người trả lời trên số này",
+    "loadWhatsappChatsFailed": "Không thể tải các cuộc chat của số này",
     "unknownIcon": "Biểu tượng không xác định",
     "imageUnreadable": "Không thể đọc hình ảnh này.",
     "createWorkspaceFailed": "Không thể tạo workspace",
@@ -684,6 +685,7 @@
     "organizationSeatsAboveMax": "Trên {max} workspace khách hàng, hãy liên hệ với nhóm của chúng tôi.",
     "organizationSeatsBelowActive": "Bạn đang có {count} workspace hoạt động. Hãy lưu trữ bớt trước khi giảm xuống dưới mức đó.",
     "organizationSeatsUnchanged": "Đó đã là số workspace bạn đang trả phí.",
+    "organizationTrialEnds": "Việc này sẽ kết thúc bản dùng thử miễn phí của bạn: {amount} được tính hôm nay cho toàn bộ gói đăng ký.",
     "organizationStillSubscribed": "Gói đăng ký của bạn vẫn đang chạy.",
     "memberInstructionsTooLong": "Hướng dẫn của bạn quá dài: hãy giữ dưới {max, number} ký tự.",
     "saveMemberInstructionsFailed": "Không thể lưu hướng dẫn của bạn.",
@@ -706,6 +708,5 @@
     "workspaceModelsNoneAllowed": "Hãy cho phép ít nhất một model.",
     "modelNotAllowed": "Tổ chức của bạn không cung cấp model này trong workspace này.",
     "organizationModelUnknown": "OpenRouter không có model nào tên {model}. Hãy kiểm tra lại tên.",
-    "proAppsBelowAccounts": "Workspace này đang dùng nhiều chỗ hơn mức đó. Hãy ngắt kết nối một tài khoản, hoặc đưa một coworker ra khỏi Slack, trong workspace trước.",
-    "organizationTrialEnds": "Việc này sẽ kết thúc bản dùng thử miễn phí của bạn: {amount} được tính hôm nay cho toàn bộ gói đăng ký."
+    "proAppsBelowAccounts": "Workspace này đang dùng nhiều chỗ hơn mức đó. Hãy ngắt kết nối một tài khoản, hoặc đưa một coworker ra khỏi Slack, trong workspace trước."
 }

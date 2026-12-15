@@ -20,6 +20,7 @@
         "notifications": "الإشعارات",
         "pushOff": "الإشعارات متوقفة",
         "storage": "التخزين",
+        "computers": "الأجهزة",
         "support": "الدعم",
         "contactSupport": "التواصل مع الدعم",
         "privacy": "سياسة الخصوصية",
@@ -211,5 +212,44 @@
                 "description": "يعمل جهاز مساحة العمل بإصدار أقدم. يظهر التخزين بعد تحديثه."
             }
         }
+    },
+    "computers": {
+        "title": "الأجهزة",
+        "loadFailed": "تعذّر تحميل الأجهزة",
+        "empty": "لا يوجد جهاز مرتبط",
+        "perCoworker": "لكل زميل",
+        "everyoneElse": "كل زميل آخر يتبع {mode}",
+        "add": "إضافة زميل",
+        "modeOf": "وضع الموافقة لـ {name}",
+        "durationOf": "مدة احتفاظ {name} بوضعه",
+        "remove": "العودة إلى وضع الجهاز",
+        "modes": {
+            "ask": {
+                "label": "السؤال في كل مرة",
+                "description": "ينتظر كل أمر موافقتك"
+            },
+            "remember": {
+                "label": "السؤال ثم التذكّر",
+                "description": "السماح دائمًا لبرنامج بعد أن تثق به"
+            },
+            "full": {
+                "label": "وصول كامل",
+                "description": "يعمل دون سؤال، باستثناء المجلدات الحساسة"
+            }
+        },
+        "durations": {
+            "none": "بلا تاريخ انتهاء",
+            "hour": "لمدة ساعة",
+            "tonight": "حتى الليلة",
+            "week": "لمدة 7 أيام"
+        },
+        "noEnd": "بلا تاريخ انتهاء",
+        "endsIn": "{unit, select, minute {ينتهي خلال {count} د} hour {ينتهي خلال {count} س} other {ينتهي خلال {count} ي}}",
+        "ended": "انتهى",
+        "exclusions": "يسأل دائمًا",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "إيقاف السؤال عن {label}",
+        "managersOnly": "لا يمكن تغيير هذا إلا للمسؤول أو للشخص الذي ربطه",
+        "needsEngine": "متاح عندما يستجيب جهاز مساحة العمل"
     }
 }

@@ -87,7 +87,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const list = useForemanConversations(sessionId)
     // What the search asked is sent by the pane it opened: mounted again on a General the list names
     // meanwhile, it would ask twice. That send lands in the same General, read once it ends.
-    const pages = useConversationPages(list, { agentId: FOREMAN_AGENT_ID, sessionId, holdGeneralPane: Boolean(ask) })
+    const pages = useConversationPages(list, { agentId: FOREMAN_AGENT_ID, sessionId, holdGeneralPane: Boolean(ask), sharedGeneral: false })
     const { general, conversation } = pages
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     // Read by the pane's endpoints at upload time, long after the render that built them.
@@ -141,7 +141,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     }, [surface, workspaceId])
 
     // The first words the onboarding left owed, asked for once General is known to be empty.
-    const greeting = greetOwed && list.loaded && !pages.generalId ? FOREMAN_KICKOFF_MARKER : undefined
+    const greeting = greetOwed && list.loaded && !pages.generalId && !pages.restarted ? FOREMAN_KICKOFF_MARKER : undefined
     const engine = surface === 'engine'
 
     return (
@@ -162,7 +162,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                     onStatusChange={list.reload}
                     onRunFinished={reloadModels}
                     webUrl={`${environment.apiUrl}${hubPath(mobilePages.webApp, {})}`}
-                    initialMessage={general ? (ask ?? greeting) : undefined}
+                    initialMessage={general && !pages.restarted ? (ask ?? greeting) : undefined}
                     canAttach={filesOnEngine}
                     threadFeed={pages.threadFeed}
                     onOpenThread={pages.openThread}
@@ -187,6 +187,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                 onBack={general ? chatBack : pages.backToGeneral}
                 onOpenDetails={engine ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name, from: 'chat' } }) : undefined}
                 threads={general && engine ? { waiting: pages.waitingThreads, onOpen: () => router.push({ pathname: '/threads', params: { name: foreman.name } }) } : undefined}
+                onResetGeneral={engine ? pages.onResetGeneral : undefined}
                 {...(engine ? pages.threadActions : undefined)}
             />
         </View>

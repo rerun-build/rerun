@@ -144,6 +144,7 @@
     "view": {
         "title": "Bạn muốn xem đội của mình như thế nào?",
         "description": "Chọn một kiểu, bạn có thể đổi bất cứ lúc nào.",
+        "popular": "Phổ biến nhất",
         "options": {
             "simple": {
                 "line": "Các coworker của bạn trong một danh sách, chat nằm bên cạnh."

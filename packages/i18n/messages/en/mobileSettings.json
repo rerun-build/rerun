@@ -20,6 +20,7 @@
         "notifications": "Notifications",
         "pushOff": "Push off",
         "storage": "Storage",
+        "computers": "Computers",
         "support": "Support",
         "contactSupport": "Contact support",
         "privacy": "Privacy Policy",
@@ -162,7 +163,8 @@
         "preferences.linksBrowser": "Option of the \"Open links in\" setting: links open in the phone's own web browser (Safari, Chrome).",
         "preferences.linksRerun": "Option of the \"Open links in\" setting: links open inside the app. Keep {brand}: it becomes the product name.",
         "storage.grew": "Under a size: how much it grew over the last 7 days. {size} is already formatted, such as \"1.2 GB\".",
-        "storage.otherCoworkers": "One line for the coworkers of the Boxes the person cannot see: their names stay hidden."
+        "storage.otherCoworkers": "One line for the coworkers of the Boxes the person cannot see: their names stay hidden.",
+        "computers.endsIn": "On a button: how long a coworker keeps its own approval mode. {count} is a number, {unit} is minute, hour or day."
     },
     "storage": {
         "title": "Storage",
@@ -231,5 +233,44 @@
                 "description": "The workspace's machine runs an older version. Storage shows up once it is updated."
             }
         }
+    },
+    "computers": {
+        "title": "Computers",
+        "loadFailed": "Couldn't load the computers",
+        "empty": "No computer linked",
+        "perCoworker": "Per coworker",
+        "everyoneElse": "Every other coworker follows {mode}",
+        "add": "Add a coworker",
+        "modeOf": "Approval mode of {name}",
+        "durationOf": "How long {name} keeps its mode",
+        "remove": "Back to the computer's mode",
+        "modes": {
+            "ask": {
+                "label": "Ask every time",
+                "description": "Every command waits for a yes"
+            },
+            "remember": {
+                "label": "Ask, then remember",
+                "description": "Always allow a program once you trust it"
+            },
+            "full": {
+                "label": "Full access",
+                "description": "Runs without asking, except sensitive folders"
+            }
+        },
+        "durations": {
+            "none": "No end date",
+            "hour": "For 1 hour",
+            "tonight": "Until tonight",
+            "week": "For 7 days"
+        },
+        "noEnd": "No end date",
+        "endsIn": "{unit, select, minute {Ends in {count} min} hour {Ends in {count}h} other {Ends in {count}d}}",
+        "ended": "Ended",
+        "exclusions": "Always asks",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Stop asking for {label}",
+        "managersOnly": "Only an admin or the person who linked it can change this",
+        "needsEngine": "Available once the workspace's machine answers"
     }
 }

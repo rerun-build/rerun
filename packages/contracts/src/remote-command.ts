@@ -187,6 +187,24 @@ export function analyzeCommand(command: string, shell: CommandShell = 'posix'): 
     return { programs, opaque, interpreter: programs.some(isInterpreterProgram) }
 }
 
+// The entries of "Always asks" that hold a command back: `git` holds every git command, `git push`
+// the git commands that pass `push`, whatever comes between (`git -C repo push`). A wrong match only asks.
+export function heldPrograms(command: string, entries: string[], shell: CommandShell = 'posix'): string[] {
+    const segments = segmentsOf(command, shell)
+    if (!segments || entries.length === 0) return []
+    const started = segments.flatMap(segment => {
+        const words = commandWords(segment)
+        const at = words.findIndex(token => !(shell === 'posix' && !token.quoted && ENV_ASSIGNMENT.test(token.text)))
+        const first = words[at]
+        return first ? [{ program: programName(first.text, shell), args: words.slice(at + 1).map(token => token.text) }] : []
+    })
+    return entries.filter(entry => {
+        const [head = '', ...rest] = entry.trim().split(/\s+/)
+        const program = programName(head, shell)
+        return started.some(start => start.program === program && rest.every(word => start.args.includes(word)))
+    })
+}
+
 export function shellOfComputer(shell: string | undefined): CommandShell {
     return /^(powershell|pwsh)/i.test(shell ?? '') ? 'powershell' : 'posix'
 }

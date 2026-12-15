@@ -471,6 +471,30 @@
                 "apex": "Bir alt alan adı kullanın, örneğin mail.{hostname}",
                 "submit": "Alan adı ekle"
             }
+        },
+        "coworkerEmail": {
+            "title": "Coworker adresleri",
+            "add": "Alan adınızı kullanın",
+            "shared": "Ortak alan adı",
+            "own": "Alan adınız",
+            "unavailable": "Kendi alan adlarınız burada kullanılamıyor.",
+            "moving": "{domain} alan adına geçiliyor",
+            "steps": {
+                "verified": "Coworker'larınızın adresleri @{domain} ile biter"
+            },
+            "removeDescription": "Coworker'larınız ortak alan adına geri döner.",
+            "problems": {
+                "records": "Kayıtlar henüz yok ya da doğru değil. Kontrol edip tekrar deneyin.",
+                "removed": "Bu alan adı artık ayarlı değil. Kaldırıp yeniden ekleyin."
+            },
+            "dialog": {
+                "title": "Alan adınızda coworker adresleri",
+                "description": "Coworker'larınız bunun üzerinden e-posta alır ve gönderir.",
+                "domain": "Alan adı",
+                "invalid": "agents.acme.com gibi bir alan adı girin",
+                "apex": "Bir alt alan adı kullanın, örneğin agents.{hostname}",
+                "submit": "Alan adı ekle"
+            }
         }
     },
     "api": {

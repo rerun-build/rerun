@@ -1,5 +1,6 @@
 'use client'
 
+import { screenGrantUntil, type LastingScreenGrant, type ScreenGrantDuration } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
@@ -10,15 +11,22 @@ import { ComputerAccessCard } from './ComputerAccessCard'
 
 type ComputerAccessBlockProps = { input: Record<string, unknown>; output: unknown; coworkerName?: string; onReply: (text: string) => void }
 
-// The card where it waits in the chat. "Always allow" is written to the computer before the reply
-// goes out, so the run the reply starts already follows it. A failed write still answers yes, once,
-// and the reply drops the "always": the coworker would otherwise read a rule the computer never got.
+// The card where it waits in the chat. "Always allow", or a window kept for longer, is written to the
+// computer before the reply goes out, so the run the reply starts already follows it. A failed write
+// still answers yes, once, and the reply drops the "always": the coworker would otherwise read a rule
+// the computer never got.
 export function ComputerAccessBlock({ input, output, coworkerName, onReply }: ComputerAccessBlockProps) {
     const t = useTranslations('chat.computerAccess')
     const request = pendingComputerAccess(input)
-    const { computerId, always, window } = computerCardFacts(output)
+    const { computerId, always, window, lasting } = computerCardFacts(output)
 
-    const submit = async (decision: Omit<ComputerAccessDecision, 'computer'>) => {
+    const keepWindow = async (duration: LastingScreenGrant) => {
+        if (!computerId || !window || !lasting) return
+        const result = await allowOnComputerAction(computerId, { kind: 'window', agentId: lasting.agentId, agentName: lasting.agentName, app: window.app, title: window.title, until: screenGrantUntil(duration, new Date()) })
+        if (!result.ok) toast.error(t('alwaysFailed'))
+    }
+
+    const submit = async ({ screenFor, ...decision }: Omit<ComputerAccessDecision, 'computer'> & { screenFor?: ScreenGrantDuration }) => {
         let granted: ComputerAccessDecision = { computer: request.computer, ...decision }
         if (decision.always && computerId && always) {
             const result = await allowOnComputerAction(computerId, always.rule === 'folder' ? { kind: 'folder', folder: always.value } : { kind: 'program', program: always.value })
@@ -27,6 +35,7 @@ export function ComputerAccessBlock({ input, output, coworkerName, onReply }: Co
                 granted = { computer: request.computer, decision: 'approved' }
             }
         }
+        if (decision.decision === 'approved' && screenFor && screenFor !== 'once') await keepWindow(screenFor)
         onReply(serializeComputerAccessDecision(granted))
     }
 
@@ -35,6 +44,8 @@ export function ComputerAccessBlock({ input, output, coworkerName, onReply }: Co
             request={request}
             window={window}
             coworkerName={coworkerName}
+            screenDurations={!!lasting && !!computerId}
+            routinesOff={lasting ? !lasting.routines : false}
             always={
                 always && computerId
                     ? { rule: always.value, label: always.rule === 'folder' ? t('alwaysAllowFolder') : t('alwaysAllow', { program: always.value }), warning: always.interpreter ? t('interpreterWarning', { program: always.value }) : always.rule === 'folder' ? t('folderNote', { folder: always.value }) : undefined }

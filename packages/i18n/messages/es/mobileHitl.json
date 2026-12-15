@@ -162,7 +162,19 @@
         "interpreterWarning": "Permitir siempre {program} permite cualquier código que ejecute",
         "alwaysFailed": "No se pudo guardar la regla en la computadora: permitido solo esta vez.",
         "inFolder": "En {folder}",
-        "folderNote": "«Siempre» permite todos los archivos de {folder}"
+        "folderNote": "«Siempre» permite todos los archivos de {folder}",
+        "screen": {
+            "title": "Usar {app} en #{computer}",
+            "titleBy": "{coworker} quiere usar {app} en #{computer}",
+            "note": "Usa tu ratón y tu teclado hasta terminar. Mueve el ratón para recuperarlos.",
+            "routinesOff": "Las rutinas seguirán sin usarla: esta computadora solo funciona mientras alguien está en un chat",
+            "once": "Permitir una vez",
+            "longer": "Permitir por más tiempo",
+            "hour": "Durante 1 hora",
+            "tonight": "Hasta esta noche",
+            "always": "Siempre",
+            "cancel": "Cancelar"
+        }
     },
     "feature": {
         "kinds": {

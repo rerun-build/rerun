@@ -779,7 +779,39 @@
             "unlistedTitle": "Um número fora da lista",
             "unlistedHint": "Clientes, fornecedores, contatos novos",
             "everyone": "Todos os coworkers do número",
-            "nobody": "Ninguém, ignorar"
+            "nobody": "Ninguém, ignorar",
+            "coworkers": "Coworkers",
+            "reach": "Vê {seen} de {total} conversas",
+            "readOnly": "Somente leitura",
+            "coworkersHint": "O que cada um lê e se responde",
+            "sendersHint": "As mensagens deles acionam o coworker escolhido",
+            "anyoneElseHint": "Qualquer outro número que escreva"
+        },
+        "access": {
+            "seesOf": "Vê {count} de {total} conversas",
+            "hideAll": "Ocultar tudo",
+            "showAll": "Mostrar tudo",
+            "hide": "Ocultar {name}",
+            "show": "Mostrar {name}",
+            "keyword": "Palavra-chave",
+            "removeKeyword": "Remover {word}",
+            "anyWord": "Qualquer palavra",
+            "anyType": "Qualquer tipo",
+            "type": {
+                "text": "Texto",
+                "voice": "Voz",
+                "document": "Documento",
+                "image": "Imagem"
+            },
+            "canReply": "Pode responder",
+            "wakesOn": "É acionado por",
+            "wakesOnHint": "Só as mensagens que correspondem",
+            "chats": "Conversas que lê",
+            "chatsHint": "Uma conversa oculta continua privada",
+            "replies": "Responde",
+            "repliesHint": "Desativado, só lê",
+            "group": "Grupo",
+            "noChats": "Nenhuma conversa ainda"
         }
     },
     "subscriptionOffer": {

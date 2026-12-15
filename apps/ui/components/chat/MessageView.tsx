@@ -1,6 +1,7 @@
 'use client'
 
 import { Message, MessageAction, MessageActions, MessageContent } from '@/components/ai-elements/message'
+import { openChatLinkInRerun } from '@/components/browser/chat-links'
 import { Source, Sources, SourcesContent, SourcesTrigger } from '@/components/ai-elements/sources'
 import { Suggestion, Suggestions } from '@/components/ai-elements/suggestion'
 import { ApprovalBlock } from '@/components/chat/ApprovalBlock'
@@ -420,7 +421,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     return (
         <OpenTableContext.Provider value={onOpenTable}>
         <TouchedTablesContext.Provider value={touchedTables}>
-        <Message from={message.role}>
+        <Message from={message.role} onClickCapture={openChatLinkInRerun}>
             {attachments && <MessageAttachments agentId={agentId} paths={attachments.paths} rawUrlFor={rawUrlFor} readFile={readFile} />}
             {inkBubble ? <QuotableBubble side="user">{content}</QuotableBubble> : content}
             {inkBubble && userText && mentions && <MentionNotifiedLine text={userText} mentions={mentions} />}

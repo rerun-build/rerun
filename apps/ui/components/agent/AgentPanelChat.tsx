@@ -6,18 +6,20 @@ import { useOpenChatsSync } from '@/hooks/useOpenChatsSync'
 import { useAgentSetup } from '@/hooks/useAgentSetup'
 import { useAgentThreads } from '@/hooks/useAgentThreads'
 import { invalidateAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
-import { isGeneralTab, NEW_THREAD_TITLE, useSessionTabs, type SessionTab } from '@/hooks/useSessionTabs'
+import { isGeneralTab, NEW_THREAD_TITLE, tabChatKey, useSessionTabs, type SessionTab } from '@/hooks/useSessionTabs'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
 import { installSessionTitle } from '@/lib/chat/install-marker'
 import { useBoardStore } from '@/stores/board.store'
 import { useRealtimeSubscription } from '@/supabase/useRealtimeSubscription'
+import { bestEffort } from '@rerun/contracts'
 import { AnimatePresence } from 'motion/react'
 import { useTranslations } from 'next-intl'
-import { useCallback, useEffect, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { AgentSheetChat } from '@/components/agent/AgentSheetChat'
 import { AgentChatsList, type ChatsFilter } from '@/components/agent/sheet/AgentChatsList'
 import { FloatingSurface } from '@/components/agent/sheet/floating'
 import { OpenChatsTabs } from '@/components/agent/sheet/OpenChatsTabs'
+import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
 import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
 import { useSessionRename } from '@/components/agent/sheet/SessionRename'
 import { CloseRunningTabDialog } from '@/components/dialogs/CloseRunningTabDialog'
@@ -72,24 +74,40 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
     const tView = useTranslations('workspaceView.chat')
     const sessionTabs = useSessionTabs(agentId)
     const unseenIds = useCountedUnseenSessionIds(agentId)
-    const { tabs, activeIndex, createNew, selectTab, closeTab, closeOtherTabs, moveTab, openTab, updateTabByUid, updateTabTitle, setGeneralSessionId } = sessionTabs
+    const { tabs, activeIndex, createNew, selectTab, closeTab, closeOtherTabs, moveTab, openTab, updateTabByUid, updateTabTitle, setGeneralSessionId, startGeneralOver } = sessionTabs
     const { resume, dismiss: dismissResume, stay } = useOpenChatsSync({ agentId, storageKey: agentId, tabs: sessionTabs, onScreen: selected })
     const { feed: threadFeed, refresh: refreshThreads, patch: patchThread } = useAgentThreads(agentId)
 
-    // General's row exists once someone has spoken in it; until then its tab opens on nothing, and
-    // the first message sent there creates it. A General opened after this read, by another tab or
-    // a teammate, arrives through the sessions channel below.
+    // General's row exists once someone has spoken in it; until then its tab opens on nothing. One opened
+    // or reset after this read arrives through the sessions channel below, and is read again when that
+    // channel comes back: a change made meanwhile sent no event this tab heard.
+    const generalIdRef = useRef<string | null>(null)
+    const readGeneral = useCallback(
+        (alive: () => boolean = () => true) =>
+            fetchGeneralSession(agentId).then(general => {
+                const shown = generalIdRef.current
+                if (!alive() || (general?.id ?? null) === shown) return
+                if (shown) startGeneralOver()
+                if (general) setGeneralSessionId(general.id)
+            }),
+        [agentId, setGeneralSessionId, startGeneralOver]
+    )
     const [generalLookedUp, setGeneralLookedUp] = useState(false)
     useEffect(() => {
         let alive = true
-        fetchGeneralSession(agentId)
-            .then(general => alive && general && setGeneralSessionId(general.id))
+        readGeneral(() => alive)
             .catch(() => {})
             .finally(() => alive && setGeneralLookedUp(true))
         return () => {
             alive = false
         }
-    }, [agentId, setGeneralSessionId])
+    }, [readGeneral])
+    const generalId = isGeneralTab(tabs[0]) ? tabs[0].id : null
+    useEffect(() => {
+        generalIdRef.current = generalId
+    }, [generalId])
+    const generalWorking = useBoardStore(s => !!generalId && s.sessions.some(session => session.id === generalId && session.status === 'working'))
+    const generalReset = useResetGeneral({ sessionId: generalId, shared: true, onDone: startGeneralOver })
     const [pendingCloseIndex, setPendingCloseIndex] = useState<number | null>(null)
     // Read once per agent rather than per conversation tab: every tab shows the same gate, and it
     // is the engine that decides when the install is over.
@@ -256,17 +274,22 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
             refreshThreads()
         },
         onUpdate: updated => {
+            // General reset by another member, or on another device: it left as an archived thread.
+            if (updated.id === generalId && updated.kind !== 'general') startGeneralOver()
             if (updated.title) {
                 updateTabTitle(updated.id, updated.title)
             }
             patchThread(updated)
             refreshThreads()
         },
-        onResync: refreshThreads,
+        onResync: () => {
+            refreshThreads()
+            bestEffort(readGeneral(), 'general not read again', { agentId })
+        },
     })
 
     const docked = presentation === 'docked'
-    const openChatsTabs = <OpenChatsTabs tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} unseenIds={unseenIds} />
+    const openChatsTabs = <OpenChatsTabs tabs={tabs} activeIndex={activeIndex} onSelect={selectTab} onClose={requestCloseTab} onCloseOthers={closeOtherThreads} onCreate={createNew} onMove={moveTab} rename={tabRename} unseenIds={unseenIds} onResetGeneral={generalWorking ? undefined : generalReset.request} />
     // Closing sets `chats` to null while the popover is still fading out: its list stays on the last filter until it has left.
     const [lastChats, setLastChats] = useState(chats)
     if (chats && chats !== lastChats) setLastChats(chats)
@@ -352,7 +375,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                 if (!mountedUids.includes(tab.uid)) return null
                 const active = index === activeIndex
                 return (
-                    <div key={tab.uid} className={active ? 'flex flex-1 flex-col overflow-hidden' : 'hidden'}>
+                    <div key={tabChatKey(tab)} className={active ? 'flex flex-1 flex-col overflow-hidden' : 'hidden'}>
                         <AgentSheetChat
                             uid={tab.uid}
                             active={active}
@@ -372,6 +395,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                             kind={tab.kind}
                             title={tab.title}
                             threadFeed={isGeneralTab(tab) ? threadFeed : undefined}
+                            generalReset={isGeneralTab(tab) && tab.id ? generalReset : undefined}
                             onOpenThread={openTab}
                             aboveComposer={active && <ResumeChatPill resume={resume} onContinue={openTab} onDismiss={dismissResume} />}
                         />
@@ -385,6 +409,7 @@ export function AgentPanelChat({ agentId, agentName, selected, openSessionReques
                     </FloatingSurface>
                 )}
             </AnimatePresence>
+            {generalReset.dialog}
             <CloseRunningTabDialog
                 open={pendingCloseIndex !== null}
                 onOpenChange={open => {

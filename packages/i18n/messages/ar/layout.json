@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "احصل على تطبيق الجوال",
+        "cornerTitle": "زملاؤك، على هاتفك",
+        "scanShort": "امسحه بهاتفك",
+        "action": "احصل على التطبيق",
+        "dismiss": "ليس الآن"
+    },
     "academy": {
         "title": "أكاديمية {brand}",
         "description": "فيديوهات قصيرة لتستفيد أكثر من زملائك.",

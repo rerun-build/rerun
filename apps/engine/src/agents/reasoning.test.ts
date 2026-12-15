@@ -69,7 +69,7 @@ describe('reasoning provider options', () => {
 })
 
 describe('which models take an effort', () => {
-    it('lets the API and subscription models pick one, never the Rerun tiers nor OpenCode', () => {
+    it('lets the API, subscription and custom endpoint models pick one, never the Rerun tiers nor OpenCode', () => {
         expect(acceptsReasoningEffort('claude', 'claude-opus-5-5')).toBe(true)
         expect(acceptsReasoningEffort('anthropic', 'claude-sonnet-5-5')).toBe(true)
         expect(acceptsReasoningEffort('claude', 'claude-haiku-4-5')).toBe(false)
@@ -81,7 +81,8 @@ describe('which models take an effort', () => {
         expect(acceptsReasoningEffort('openrouter', 'moonshotai/kimi-k3.1-pro')).toBe(false)
         expect(acceptsReasoningEffort('rerun', 'rerun-fast')).toBe(false)
         expect(acceptsReasoningEffort('opencode', 'go/kimi-k3')).toBe(false)
-        expect(acceptsReasoningEffort('custom', 'gpt-6-sol')).toBe(false)
+        expect(acceptsReasoningEffort('custom', 'gpt-6-sol')).toBe(true)
+        expect(acceptsReasoningEffort('custom', 'MiniMax-M4')).toBe(true)
     })
 })
 
@@ -127,6 +128,7 @@ describe('the levels each model takes', () => {
         expect(reasoningEffortsOf('openai', 'gpt-6.2-sol')).toEqual(LOW_TO_HIGH)
         expect(reasoningEffortsOf('google', 'gemini-4-argon')).toEqual(LOW_TO_HIGH)
         expect(reasoningEffortsOf('grok', 'grok-4.7')).toEqual(LOW_TO_HIGH)
+        expect(reasoningEffortsOf('custom', 'MiniMax-M4')).toEqual(LOW_TO_HIGH)
         expect(reasoningEffortsOf('openrouter', 'anthropic/claude-opus-5.5')).toEqual(LOW_TO_HIGH)
         expect(reasoningEffortsOf('openrouter', 'anthropic/claude-haiku-4.5')).toEqual([])
     })
@@ -136,6 +138,7 @@ describe('the levels each model takes', () => {
         expect(effortFor('claude', 'claude-sonnet-4-6', 'xhigh')).toBe('high')
         expect(effortFor('anthropic', 'claude-opus-5-5', 'ultra')).toBe('max')
         expect(effortFor('openai', 'gpt-6-sol', 'max')).toBe('high')
+        expect(effortFor('custom', 'MiniMax-M4', 'max')).toBe('high')
         expect(effortFor('codex', 'gpt-6-sol', 'ultra')).toBe('ultra')
         expect(effortFor('claude', 'claude-haiku-4-5', 'low')).toBeNull()
         expect(effortFor('claude', 'claude-opus-5-5', null)).toBeNull()
@@ -175,10 +178,11 @@ describe('effort provider options', () => {
         expect(effortProviderOptions('codex', 'high')).toEqual({ 'codex-app-server': { effort: 'high' } })
         expect(effortProviderOptions('anthropic', 'max')).toEqual({ anthropic: { effort: 'max' } })
         expect(effortProviderOptions('codex', 'ultra')).toEqual({ 'codex-app-server': { effort: 'ultra' } })
+        expect(effortProviderOptions('custom', 'low')).toEqual({ openai: { reasoningEffort: 'low' } })
     })
 
     it('adds nothing on Default, so the request stays the one sent before', () => {
-        for (const provider of ['anthropic', 'openai', 'google', 'codex', 'claude', 'openrouter', 'rerun'] as const) {
+        for (const provider of ['anthropic', 'openai', 'google', 'codex', 'claude', 'openrouter', 'rerun', 'custom'] as const) {
             expect(effortProviderOptions(provider, null)).toBeUndefined()
             const today = reasoningProviderOptions(provider)
             expect(mergeProviderOptions(today, effortProviderOptions(provider, null))).toEqual(today)

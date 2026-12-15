@@ -59,8 +59,9 @@ function codexEfforts(model: string): readonly ReasoningEffort[] {
 }
 
 // The levels a model takes on this connection, lightest first; empty when it takes none. The Rerun
-// tiers set their own on the hub, OpenCode and custom endpoints serve models nobody vouches for: none
-// of them gets one. The OpenAI API, Gemini, Grok and OpenRouter keep the three common levels.
+// tiers set their own on the hub and OpenCode serves models nobody vouches for: neither gets one.
+// The OpenAI API, Gemini, Grok, OpenRouter and custom endpoints keep the three common levels; a custom
+// endpoint's model (MiniMax thinks at `max` unless told otherwise) is sent one only once it is picked.
 export function reasoningEffortsOf(provider: Provider | null | undefined, model: string | null | undefined): readonly ReasoningEffort[] {
     if (!provider || !model) return NONE
     switch (provider) {
@@ -70,6 +71,7 @@ export function reasoningEffortsOf(provider: Provider | null | undefined, model:
         case 'codex':
             return codexEfforts(model)
         case 'grok':
+        case 'custom':
             return LOW_TO_HIGH
         case 'openai':
             return /^gpt-[56]/.test(model) ? LOW_TO_HIGH : NONE

@@ -165,6 +165,7 @@
     "view": {
         "title": "How do you want to see your team?",
         "description": "Pick one, you can switch anytime.",
+        "popular": "Most popular",
         "options": {
             "simple": {
                 "line": "Your coworkers in a list, the chat beside them."

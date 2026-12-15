@@ -20,6 +20,7 @@
         "notifications": "Notificări",
         "pushOff": "Push dezactivat",
         "storage": "Stocare",
+        "computers": "Computere",
         "support": "Asistență",
         "contactSupport": "Contactați asistența",
         "privacy": "Politica de confidențialitate",
@@ -211,5 +212,44 @@
                 "description": "Mașina spațiului de lucru rulează o versiune mai veche. Stocarea apare după actualizare."
             }
         }
+    },
+    "computers": {
+        "title": "Computere",
+        "loadFailed": "Computerele nu au putut fi încărcate",
+        "empty": "Niciun computer conectat",
+        "perCoworker": "Pe coworker",
+        "everyoneElse": "Ceilalți coworkeri folosesc {mode}",
+        "add": "Adăugați un coworker",
+        "modeOf": "Modul de aprobare al lui {name}",
+        "durationOf": "Cât timp își păstrează {name} modul",
+        "remove": "Înapoi la modul computerului",
+        "modes": {
+            "ask": {
+                "label": "Întreabă de fiecare dată",
+                "description": "Fiecare comandă așteaptă un „da”"
+            },
+            "remember": {
+                "label": "Întreabă, apoi reține",
+                "description": "Permiteți mereu un program după ce aveți încredere în el"
+            },
+            "full": {
+                "label": "Acces complet",
+                "description": "Rulează fără să întrebe, cu excepția dosarelor sensibile"
+            }
+        },
+        "durations": {
+            "none": "Fără dată de final",
+            "hour": "Pentru 1 oră",
+            "tonight": "Până diseară",
+            "week": "Pentru 7 zile"
+        },
+        "noEnd": "Fără dată de final",
+        "endsIn": "{unit, select, minute {Se încheie în {count} min} hour {Se încheie în {count} h} other {Se încheie în {count} z}}",
+        "ended": "Încheiat",
+        "exclusions": "Întreabă mereu",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Nu mai întrebați pentru {label}",
+        "managersOnly": "Doar un administrator sau persoana care l-a conectat poate schimba asta",
+        "needsEngine": "Disponibil când mașina spațiului de lucru răspunde"
     }
 }

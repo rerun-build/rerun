@@ -471,6 +471,30 @@
                 "apex": "mail.{hostname}のようなサブドメインを使用してください",
                 "submit": "ドメインを追加"
             }
+        },
+        "coworkerEmail": {
+            "title": "コワーカーのアドレス",
+            "add": "独自ドメインを使用",
+            "shared": "共有ドメイン",
+            "own": "独自ドメイン",
+            "unavailable": "独自ドメインはここでは利用できません。",
+            "moving": "{domain}に移行中",
+            "steps": {
+                "verified": "コワーカーのアドレスは@{domain}で終わります"
+            },
+            "removeDescription": "コワーカーは共有ドメインに戻ります。",
+            "problems": {
+                "records": "レコードがまだないか、正しくありません。確認してから再試行してください。",
+                "removed": "このドメインは設定されていません。削除してから再度追加してください。"
+            },
+            "dialog": {
+                "title": "独自ドメインのコワーカーアドレス",
+                "description": "コワーカーはこのドメインでメールを送受信します。",
+                "domain": "ドメイン",
+                "invalid": "agents.acme.comのようなドメインを入力してください",
+                "apex": "agents.{hostname}のようなサブドメインを使用してください",
+                "submit": "ドメインを追加"
+            }
         }
     },
     "api": {

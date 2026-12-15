@@ -471,6 +471,30 @@
                 "apex": "Gebruik een subdomein, zoals mail.{hostname}",
                 "submit": "Domein toevoegen"
             }
+        },
+        "coworkerEmail": {
+            "title": "Coworker-adressen",
+            "add": "Je domein gebruiken",
+            "shared": "Gedeeld domein",
+            "own": "Je domein",
+            "unavailable": "Eigen domeinen zijn hier niet beschikbaar.",
+            "moving": "Verhuizen naar {domain}",
+            "steps": {
+                "verified": "De adressen van je coworkers eindigen op @{domain}"
+            },
+            "removeDescription": "Je coworkers gaan terug naar het gedeelde domein.",
+            "problems": {
+                "records": "De records staan er nog niet, of niet goed. Controleer ze en probeer het opnieuw.",
+                "removed": "Dit domein is niet meer ingesteld. Verwijder het en voeg het opnieuw toe."
+            },
+            "dialog": {
+                "title": "Coworker-adressen op je domein",
+                "description": "Je coworkers ontvangen en versturen e-mail via dit domein.",
+                "domain": "Domein",
+                "invalid": "Vul een domein in, zoals agents.acme.com",
+                "apex": "Gebruik een subdomein, zoals agents.{hostname}",
+                "submit": "Domein toevoegen"
+            }
         }
     },
     "api": {

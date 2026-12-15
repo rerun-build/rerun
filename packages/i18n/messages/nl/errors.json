@@ -50,7 +50,7 @@
     "conversationArchived": "Deze thread is gearchiveerd. Zet hem terug om verder te gaan.",
     "conversationNotArchivable": "General kan niet worden gearchiveerd of verwijderd.",
     "conversationDeleteEngineOutdated": "Werk de machine van deze workspace bij om threads te verwijderen. Archiveren kan intussen wel.",
-    "generalNotClearable": "Alleen je eigen General kan worden gewist.",
+    "generalNotResettable": "Deze General kan niet opnieuw worden ingesteld.",
     "invalidFeatureRequest": "Dit verzoek heeft geen titel of is te lang.",
     "featureRequestsUnavailable": "Verzoeken aan het {brand}-team zijn niet beschikbaar op deze installatie.",
     "requestAlreadyAnswered": "Dit verzoek is al beantwoord.",
@@ -145,6 +145,7 @@
     "saveEventsFailed": "Kan de gebeurtenissen niet opslaan",
     "loadSenderRoutesFailed": "Kan niet laden wie op dit nummer antwoordt",
     "saveSenderRoutesFailed": "Kan niet opslaan wie op dit nummer antwoordt",
+    "loadWhatsappChatsFailed": "Kan de chats van dit nummer niet laden",
     "unknownIcon": "Onbekend icoon",
     "imageUnreadable": "Die afbeelding kon niet worden gelezen.",
     "createWorkspaceFailed": "Kan de workspace niet maken",
@@ -684,6 +685,7 @@
     "organizationSeatsAboveMax": "Boven {max} klantworkspaces, praat met ons team.",
     "organizationSeatsBelowActive": "Je hebt {count} actieve workspaces. Archiveer er een paar voordat je daaronder gaat.",
     "organizationSeatsUnchanged": "Dat is al het aantal workspaces waarvoor je betaalt.",
+    "organizationTrialEnds": "Hiermee eindigt je gratis proefperiode: {amount} wordt vandaag afgeschreven voor het hele abonnement.",
     "organizationStillSubscribed": "Je abonnement loopt nog.",
     "memberInstructionsTooLong": "Je instructies zijn te lang: houd ze onder {max, number} tekens.",
     "saveMemberInstructionsFailed": "Kan je instructies niet opslaan.",
@@ -706,6 +708,5 @@
     "workspaceModelsNoneAllowed": "Sta minstens één model toe.",
     "modelNotAllowed": "Je organisatie biedt dit model niet aan in deze workspace.",
     "organizationModelUnknown": "OpenRouter heeft geen model met de naam {model}. Controleer de naam.",
-    "proAppsBelowAccounts": "Deze workspace gebruikt al meer slots dan dat. Koppel eerst een account los of haal een coworker uit Slack in de workspace.",
-    "organizationTrialEnds": "Hiermee eindigt je gratis proefperiode: {amount} wordt vandaag afgeschreven voor het hele abonnement."
+    "proAppsBelowAccounts": "Deze workspace gebruikt al meer slots dan dat. Koppel eerst een account los of haal een coworker uit Slack in de workspace."
 }

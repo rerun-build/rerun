@@ -150,7 +150,11 @@ function createBrowser(host: WebContents, window: BrowserWindow, url: string): B
 // False when `from` hosts no browser: the link then opens in the system's browser.
 export function showInAppBrowser(from: WebContents, url: string): boolean {
     if (browser && (browser.view.webContents === from || browser.host === from)) {
-        if (follow(browser, url) === 'stay') void browser.view.webContents.loadURL(url)
+        const current = browser
+        if (follow(current, url) !== 'stay') return true
+        void current.view.webContents.loadURL(url)
+        // A new link from the app: its window comes back to the front, unfolded if it was minimized.
+        if (current.host === from) from.send(IPC_EVENTS.browserOpen, url)
         return true
     }
     if (!hosts.has(from.id)) return false

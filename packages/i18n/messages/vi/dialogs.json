@@ -779,7 +779,39 @@
             "unlistedTitle": "Một số không có trong danh sách trên",
             "unlistedHint": "Khách hàng, nhà cung cấp, bất kỳ ai mới",
             "everyone": "Mọi coworker đang dùng số này",
-            "nobody": "Không ai, bỏ qua"
+            "nobody": "Không ai, bỏ qua",
+            "coworkers": "Coworker",
+            "reach": "Xem được {seen} trên {total} cuộc chat",
+            "readOnly": "Chỉ đọc",
+            "coworkersHint": "Mỗi coworker đọc gì, và có trả lời không",
+            "sendersHint": "Tin nhắn của họ đánh thức coworker được chọn",
+            "anyoneElseHint": "Mọi số khác nhắn tới"
+        },
+        "access": {
+            "seesOf": "Xem được {count} trên {total} cuộc chat",
+            "hideAll": "Ẩn tất cả",
+            "showAll": "Hiện tất cả",
+            "hide": "Ẩn {name}",
+            "show": "Hiện {name}",
+            "keyword": "Từ khóa",
+            "removeKeyword": "Xóa {word}",
+            "anyWord": "Bất kỳ từ nào",
+            "anyType": "Bất kỳ loại nào",
+            "type": {
+                "text": "Văn bản",
+                "voice": "Giọng nói",
+                "document": "Tài liệu",
+                "image": "Hình ảnh"
+            },
+            "canReply": "Có thể trả lời",
+            "wakesOn": "Thức dậy khi có",
+            "wakesOnHint": "Chỉ những tin nhắn khớp",
+            "chats": "Cuộc chat được đọc",
+            "chatsHint": "Cuộc chat bị ẩn vẫn riêng tư",
+            "replies": "Trả lời",
+            "repliesHint": "Tắt thì chỉ đọc",
+            "group": "Nhóm",
+            "noChats": "Chưa có cuộc chat nào"
         }
     },
     "subscriptionOffer": {

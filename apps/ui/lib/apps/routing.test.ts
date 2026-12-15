@@ -8,15 +8,16 @@ const TEAM: SenderRouting = {
         { senderNumber: '+905320001001', agentId: 'chief' },
         { senderNumber: '+905330002207', agentId: 'sales' },
     ],
+    chatRoutes: [],
     unlistedAgentId: null,
     ignoreUnlisted: false,
 }
 
-const woken = (routing: SenderRouting, sender: string | null) => routedSubscribers(SUBSCRIBERS, routing, sender).map(subscriber => subscriber.agent_id)
+const woken = (routing: SenderRouting, sender: string | null, chatId: string | null = null) => routedSubscribers(SUBSCRIBERS, routing, sender, chatId).map(subscriber => subscriber.agent_id)
 
 describe('routedSubscribers', () => {
     it('wakes every coworker of a number nobody routed, as before', () => {
-        expect(woken({ routes: [], unlistedAgentId: null, ignoreUnlisted: false }, '+905320001001')).toEqual(['chief', 'sales', 'assistant', 'front'])
+        expect(woken({ routes: [], chatRoutes: [], unlistedAgentId: null, ignoreUnlisted: false }, '+905320001001')).toEqual(['chief', 'sales', 'assistant', 'front'])
     })
 
     it('wakes only the coworker a listed sender goes to', () => {
@@ -37,5 +38,12 @@ describe('routedSubscribers', () => {
 
     it('wakes nobody else when the routed coworker no longer wakes on the number', () => {
         expect(woken({ ...TEAM, routes: [{ senderNumber: '+905350003744', agentId: 'gone' }] }, '+905350003744')).toEqual([])
+    })
+
+    it('sends a chat to the coworkers that chose it, after a listed sender and before anyone else', () => {
+        const routing = { ...TEAM, unlistedAgentId: 'front', chatRoutes: [{ chatId: 'site@g.us', agentId: 'assistant' }] }
+        expect(woken(routing, '+33612345678', 'site@g.us')).toEqual(['assistant'])
+        expect(woken(routing, '+905320001001', 'site@g.us')).toEqual(['chief'])
+        expect(woken(routing, '+33612345678', 'family@g.us')).toEqual(['front'])
     })
 })

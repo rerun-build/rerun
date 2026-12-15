@@ -16,6 +16,7 @@ import { AppChrome } from "@/components/layout/AppChrome";
 import { CookieConsent } from "@/components/layout/CookieConsent";
 import { DeployUpdateWatcher } from "@/components/deploy-update/DeployUpdateWatcher";
 import { DesktopShellBridge } from "@/components/desktop-shell/DesktopShellBridge";
+import { BrowserWindowsHost } from "@/components/browser/BrowserWindowsHost";
 import { DesktopBrowserHost } from "@/components/desktop-shell/browser/DesktopBrowserHost";
 import { OpenInDesktopPrompt } from "@/components/desktop-shell/OpenInDesktopPrompt";
 import { PageAttentionWatcher } from "@/components/layout/PageAttentionWatcher";
@@ -152,6 +153,7 @@ export default async function RootLayout({
                       <DeployUpdateWatcher />
                       <DesktopShellBridge brandName={isWhiteLabel(pageBrand) ? pageBrand.name : null} />
                       <DesktopBrowserHost />
+                      <BrowserWindowsHost />
                       <PageAttentionWatcher />
                       {!isWhiteLabel(pageBrand) && <OpenInDesktopPrompt />}
                       <RegisterSW />

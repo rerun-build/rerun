@@ -140,6 +140,11 @@ export type Database = {
           disabled_at: string | null
           disabled_reason: string | null
           disabled_schedule_slugs: string[]
+          email_allowed_senders: string[]
+          email_local_part: string | null
+          email_trigger_slug: string | null
+          email_trigger_token: string | null
+          email_unknown_senders: string
           engine_agent_id: string | null
           handle: string | null
           id: string
@@ -160,6 +165,11 @@ export type Database = {
           disabled_at?: string | null
           disabled_reason?: string | null
           disabled_schedule_slugs?: string[]
+          email_allowed_senders?: string[]
+          email_local_part?: string | null
+          email_trigger_slug?: string | null
+          email_trigger_token?: string | null
+          email_unknown_senders?: string
           engine_agent_id?: string | null
           handle?: string | null
           id?: string
@@ -180,6 +190,11 @@ export type Database = {
           disabled_at?: string | null
           disabled_reason?: string | null
           disabled_schedule_slugs?: string[]
+          email_allowed_senders?: string[]
+          email_local_part?: string | null
+          email_trigger_slug?: string | null
+          email_trigger_token?: string | null
+          email_unknown_senders?: string
           engine_agent_id?: string | null
           handle?: string | null
           id?: string
@@ -310,33 +325,48 @@ export type Database = {
       app_connection_agents: {
         Row: {
           agent_id: string
+          allowed_chats: string[] | null
           app_slug: string
           connection_id: string
           created_at: string
+          hidden_chats: string[]
+          read_only: boolean
           trigger_slug: string | null
           trigger_token: string | null
           updated_at: string
+          wake_keywords: string[]
           wake_on_events: string[]
+          wake_types: string[]
         }
         Insert: {
           agent_id: string
+          allowed_chats?: string[] | null
           app_slug: string
           connection_id: string
           created_at?: string
+          hidden_chats?: string[]
+          read_only?: boolean
           trigger_slug?: string | null
           trigger_token?: string | null
           updated_at?: string
+          wake_keywords?: string[]
           wake_on_events?: string[]
+          wake_types?: string[]
         }
         Update: {
           agent_id?: string
+          allowed_chats?: string[] | null
           app_slug?: string
           connection_id?: string
           created_at?: string
+          hidden_chats?: string[]
+          read_only?: boolean
           trigger_slug?: string | null
           trigger_token?: string | null
           updated_at?: string
+          wake_keywords?: string[]
           wake_on_events?: string[]
+          wake_types?: string[]
         }
         Relationships: [
           {
@@ -579,6 +609,53 @@ export type Database = {
         }
         Relationships: []
       }
+      blog_post_translations: {
+        Row: {
+          body_mdx: string
+          excerpt: string | null
+          faq: Json
+          locale: string
+          meta_description: string | null
+          meta_title: string | null
+          post_id: string
+          source: string
+          title: string
+          translated_at: string
+        }
+        Insert: {
+          body_mdx: string
+          excerpt?: string | null
+          faq?: Json
+          locale: string
+          meta_description?: string | null
+          meta_title?: string | null
+          post_id: string
+          source: string
+          title: string
+          translated_at?: string
+        }
+        Update: {
+          body_mdx?: string
+          excerpt?: string | null
+          faq?: Json
+          locale?: string
+          meta_description?: string | null
+          meta_title?: string | null
+          post_id?: string
+          source?: string
+          title?: string
+          translated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "blog_post_translations_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "blog_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       blog_posts: {
         Row: {
           author_avatar: string | null
@@ -591,6 +668,7 @@ export type Database = {
           faq: Json
           featured: boolean
           id: string
+          locale: string
           meta_description: string | null
           meta_title: string | null
           published: boolean
@@ -611,6 +689,7 @@ export type Database = {
           faq?: Json
           featured?: boolean
           id?: string
+          locale?: string
           meta_description?: string | null
           meta_title?: string | null
           published?: boolean
@@ -631,6 +710,7 @@ export type Database = {
           faq?: Json
           featured?: boolean
           id?: string
+          locale?: string
           meta_description?: string | null
           meta_title?: string | null
           published?: boolean
@@ -2368,6 +2448,7 @@ export type Database = {
           last_checked_at: string | null
           organization_id: string
           problem: string | null
+          purpose: string
           records: Json
           resend_domain_id: string
           status: string
@@ -2380,6 +2461,7 @@ export type Database = {
           last_checked_at?: string | null
           organization_id: string
           problem?: string | null
+          purpose?: string
           records?: Json
           resend_domain_id: string
           status?: string
@@ -2392,6 +2474,7 @@ export type Database = {
           last_checked_at?: string | null
           organization_id?: string
           problem?: string | null
+          purpose?: string
           records?: Json
           resend_domain_id?: string
           status?: string
@@ -2401,7 +2484,7 @@ export type Database = {
           {
             foreignKeyName: "organization_email_domains_organization_id_fkey"
             columns: ["organization_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
@@ -3432,6 +3515,7 @@ export type Database = {
           created_at: string
           engine_session_id: string
           first_message: string | null
+          general_reset_at: string | null
           id: string
           kind: Database["public"]["Enums"]["session_kind"]
           last_message: string | null
@@ -3456,6 +3540,7 @@ export type Database = {
           created_at?: string
           engine_session_id: string
           first_message?: string | null
+          general_reset_at?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["session_kind"]
           last_message?: string | null
@@ -3480,6 +3565,7 @@ export type Database = {
           created_at?: string
           engine_session_id?: string
           first_message?: string | null
+          general_reset_at?: string | null
           id?: string
           kind?: Database["public"]["Enums"]["session_kind"]
           last_message?: string | null

@@ -18,6 +18,9 @@ const hash = (token: string) => createHash('sha256').update(token).digest('hex')
 
 type Row = Record<string, unknown>
 
+// What the box answers for a computer, with no coworker of its own mode.
+const boxView = (id: string, online: boolean, extra: Row = {}) => ({ id, online, settings: { coworkers: [] }, ...extra }) as never
+
 let db: FakeSupabase
 let computers: Row[]
 let members: Row[]
@@ -66,7 +69,7 @@ beforeEach(() => {
     })
     withServiceRole(db)
     vi.mocked(supportsRemoteComputers).mockResolvedValue(true)
-    vi.mocked(upsertRemoteComputer).mockImplementation(async (_conn, id, body) => ({ id, handle: body.handle, name: body.name, online: false }) as never)
+    vi.mocked(upsertRemoteComputer).mockImplementation(async (_conn, id, body) => boxView(id, false, { handle: body.handle, name: body.name }))
     vi.mocked(deleteRemoteComputer).mockResolvedValue(undefined)
 })
 
@@ -230,7 +233,7 @@ describe('listWorkspaceComputers', () => {
     it('reads each computer with what the box says of it now, and registers one the box missed', async () => {
         await link()
         await link({ name: 'Laptop' })
-        vi.mocked(listRemoteComputers).mockResolvedValue([{ id: 'c1', online: true } as never])
+        vi.mocked(listRemoteComputers).mockResolvedValue([boxView('c1', true)])
         const { computers: listed, engine } = await service.listWorkspaceComputers(7)
         expect(engine).toBe('ok')
         expect(listed.map(row => [row.handle, row.view?.online])).toEqual([
@@ -243,7 +246,7 @@ describe('listWorkspaceComputers', () => {
         await link()
         await link({ name: 'Laptop' })
         computers[1].revoked_at = new Date().toISOString()
-        vi.mocked(listRemoteComputers).mockResolvedValue([{ id: 'c1', online: true }, { id: 'c2', online: false }, { id: 'from-another-hub', online: true }] as never)
+        vi.mocked(listRemoteComputers).mockResolvedValue([boxView('c1', true), boxView('c2', false), boxView('from-another-hub', true)])
         vi.mocked(deleteRemoteComputer).mockClear()
         const { computers: listed } = await service.listWorkspaceComputers(7)
         expect(listed.map(row => row.handle)).toEqual(['studio-pc'])
@@ -254,7 +257,7 @@ describe('listWorkspaceComputers', () => {
         await link()
         vi.mocked(listRemoteComputers).mockImplementation(async () => {
             computers.push({ id: 'c-fresh', workspace_id: 7, name: 'Laptop', handle: 'laptop', revoked_at: null, created_at: new Date().toISOString() })
-            return [{ id: 'c1', online: true }, { id: 'c-fresh', online: false }] as never
+            return [boxView('c1', true), boxView('c-fresh', false)]
         })
         vi.mocked(deleteRemoteComputer).mockClear()
         await service.listWorkspaceComputers(7)

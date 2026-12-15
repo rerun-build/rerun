@@ -23,7 +23,7 @@ vi.mock('@/app/api/_auth/access', async importOriginal => {
 vi.mock('@/app/api/_services/chat.service', () => ({ createSessionRow: vi.fn(), resolveAgentTarget: vi.fn(), getSessionEngineContext: vi.fn(), updateSessionStatus: vi.fn(), lastRunError: vi.fn(), listSessionRuns: vi.fn(), readUsageSeed: vi.fn() }))
 vi.mock('@/lib/engine/client', async importOriginal => {
     const { EngineRequestError } = await importOriginal<typeof import('@/lib/engine/client')>()
-    return { EngineRequestError, cancelRun: vi.fn(), deleteSession: vi.fn(), getSession: vi.fn(), getSessionMessagePage: vi.fn(), getSessionMessages: vi.fn(), listRuns: vi.fn(), listSessions: vi.fn(), listSkillProposals: vi.fn(), supportsSessionArchive: vi.fn() }
+    return { EngineRequestError, cancelRun: vi.fn(), deleteSession: vi.fn(), getSession: vi.fn(), getSessionMessagePage: vi.fn(), getSessionMessages: vi.fn(), listRuns: vi.fn(), listSessions: vi.fn(), listSkillProposals: vi.fn(), setSessionArchived: vi.fn(), supportsSessionArchive: vi.fn() }
 })
 vi.mock('@/lib/chat/engine-history', () => ({ transformEngineMessages: vi.fn() }))
 

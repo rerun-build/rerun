@@ -1,6 +1,5 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { z } from 'zod'
 import { PLAN_PRICES_CENTS, TRIAL_DAYS } from '@rerun/contracts'
 import { assertAgentAccess, assertAgentInWorkspace, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, requireWorkspaceContext } from '@/app/api/_auth/ownership'
@@ -9,6 +8,8 @@ import { auditByOfCaller, recordAudit } from '@/app/api/_services/audit.service'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { reportWorkspaceEvent } from '@/lib/apps/analytics'
 import { dropWakeTrigger, syncAppConnector, unbindAccount, unbindConnection } from '@/lib/apps/bindings'
+import { parseDisconnectedSetup, readSetup } from '@/lib/apps/disconnected-setup'
+import type { ChatAccessRow } from '@/lib/apps/whatsapp/chat-access'
 import { claimQuota, updateConnection, workspaceScope } from '@/lib/apps/connections'
 import { appInfo, isWakeEventOf } from '@/lib/apps/catalog'
 import { workspaceBrand } from '@/lib/brand/workspace'
@@ -450,30 +451,6 @@ export async function disconnectConnection(slug: AppSlug, connectionId: string):
 
 // --- An account connected again ---
 
-// A number frozen at Linkup stays "connected" and is only fixed by disconnecting it and connecting it
-// again, which makes a new connection (RER-734): what held the old one is kept on its row for that.
-const disconnectedSetupSchema = z.object({
-    coworkers: z.array(z.object({ agentId: z.string(), wakeOnEvents: z.array(z.string()) })),
-    routes: z.array(z.object({ agentId: z.string(), senderNumber: z.string(), senderName: z.string().nullable() })),
-    unlistedAgentId: z.string().nullable(),
-    ignoreUnlisted: z.boolean(),
-})
-type DisconnectedSetup = z.infer<typeof disconnectedSetupSchema>
-
-async function readSetup(supabase: Client, connectionId: string, connection: { unlisted_agent_id: string | null; ignore_unlisted: boolean }): Promise<DisconnectedSetup | null> {
-    const [{ data: bindings }, { data: routes }] = await Promise.all([
-        selectMany(supabase, 'app_connection_agents', ['agent_id', 'wake_on_events'] as const, { connection_id: connectionId }),
-        selectMany(supabase, 'app_connection_routes', ['agent_id', 'sender_number', 'sender_name'] as const, { connection_id: connectionId }),
-    ])
-    if (!bindings?.length) return null
-    return {
-        coworkers: bindings.map(binding => ({ agentId: binding.agent_id, wakeOnEvents: binding.wake_on_events })),
-        routes: (routes ?? []).map(route => ({ agentId: route.agent_id, senderNumber: route.sender_number, senderName: route.sender_name })),
-        unlistedAgentId: connection.unlisted_agent_id,
-        ignoreUnlisted: connection.ignore_unlisted,
-    }
-}
-
 // Long enough for a disconnect followed by a connect; past it, a number connected again for another
 // use does not wake its former coworkers behind the user's back.
 const RESTORE_WINDOW_DAYS = 7
@@ -498,7 +475,7 @@ async function restorePreviousSetup(supabase: Client, slug: AppSlug, workspaceId
         )
         const previous = candidates?.[0]
         if (!previous) return null
-        const setup = disconnectedSetupSchema.safeParse(previous.disconnected_setup)
+        const setup = parseDisconnectedSetup(previous.disconnected_setup)
         await updateConnection(supabase, previous.id, { disconnected_setup: null })
         if (!setup.success) return null
         pending = setup.data.coworkers.length
@@ -514,7 +491,8 @@ async function restorePreviousSetup(supabase: Client, slug: AppSlug, workspaceId
             try {
                 // An app uninstalled from the coworker meanwhile would wake it with no tools to answer.
                 if (!(await readRegistry(conn, agent.engine_agent_id)).services[serviceSlug]?.app) continue
-                await bindAccount(supabase, agent.id, slug, connectionId)
+                // The private chats stay private: given back with the line itself, never after it.
+                await bindAccount(supabase, agent.id, slug, connectionId, coworker.access)
                 restored.add(agent.id)
                 if (coworker.wakeOnEvents.length > 0) await applyWakeEvents(supabase, workspaceId, agent, slug, connectionId, coworker.wakeOnEvents)
                 outcome.restored += 1
@@ -571,8 +549,8 @@ export async function attachAgentToConnection(slug: AppSlug, agentId: string, co
     void recordAccountHolders(resolved, slug, connectionId, agent.id, 'given')
 }
 
-async function bindAccount(supabase: Client, agentId: string, slug: AppSlug, connectionId: string): Promise<void> {
-    const { error } = await supabase.from('app_connection_agents').upsert<BindingInsert>({ agent_id: agentId, app_slug: slug, connection_id: connectionId }, { onConflict: 'agent_id,connection_id', ignoreDuplicates: true })
+async function bindAccount(supabase: Client, agentId: string, slug: AppSlug, connectionId: string, access?: ChatAccessRow): Promise<void> {
+    const { error } = await supabase.from('app_connection_agents').upsert<BindingInsert>({ agent_id: agentId, app_slug: slug, connection_id: connectionId, ...access }, { onConflict: 'agent_id,connection_id', ignoreDuplicates: true })
     if (error) throw new Error(error.message)
     await syncAppConnector(supabase, agentId, slug)
 }

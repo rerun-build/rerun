@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Rerunブログ：AIエージェントの活用ガイド、比較、製品ニュース",
+        "pagedTitle": "Rerunブログ：AIエージェントの活用ガイド、比較、製品ニュース（{page}ページ）",
+        "metaDescription": "AIエージェントの実践ガイド、比較されがちなツールの公平な比較、新しいリリース情報をRerunのチームがお届けします。",
+        "blogName": "Rerunブログ",
+        "home": "ホーム"
+    },
+    "index": {
+        "eyebrow": "ガイド、エンジニアリング、製品アップデート",
+        "title": "ブログとアップデート",
+        "lede": "コワーカーの作り方、動かし方、見守り方。Rerunのチームによる実践ガイド、技術の深掘り、製品アップデート。",
+        "empty": "まだ記事がありません。",
+        "latestLabel": "最新",
+        "latestTitle": "チームの最新記事。",
+        "latestInCategory": "{category}の最新記事。",
+        "moreArticles": "その他の記事。",
+        "categoryArticles": "{category}の記事。",
+        "pageLabel": "{page}ページ",
+        "all": "すべて",
+        "readArticle": "記事を読む"
+    },
+    "categories": {
+        "Product": "プロダクト",
+        "Engineering": "エンジニアリング",
+        "Tutorials": "チュートリアル",
+        "Company": "会社"
+    },
+    "pagination": {
+        "label": "ブログのページ送り",
+        "previous": "前へ",
+        "next": "次へ"
+    },
+    "article": {
+        "breadcrumb": "パンくずリスト",
+        "blog": "ブログ",
+        "readingTime": "読了時間：約{minutes}分",
+        "faq": "よくある質問",
+        "writtenBy": "執筆者",
+        "backToBlog": "ブログに戻る",
+        "ctaTitle": "コワーカーに任せよう",
+        "ctaBody": "数分で作成して、働く様子をライブで確認。",
+        "ctaButton": "無料で始める",
+        "compare": "Rerunを比較",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "関連記事",
+        "onThisPage": "このページの内容",
+        "shareX": "RerunのX",
+        "shareLinkedIn": "RerunのLinkedIn",
+        "copyLink": "リンクをコピー",
+        "summarizeWith": "で要約",
+        "summarizePrompt": "{url}の要点を要約して分析してください",
+        "copyCode": "コードをコピー",
+        "prompt": "プロンプト",
+        "showFullPrompt": "プロンプト全文を表示",
+        "collapse": "折りたたむ"
+    },
+    "feed": {
+        "title": "Rerunブログ",
+        "description": "Rerunのチームによるガイド、エンジニアリングノート、製品アップデート。"
+    }
+}

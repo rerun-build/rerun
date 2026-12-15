@@ -3,6 +3,7 @@
 import { Button } from '@/components/ui/button'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
 import { CalendarClock, Plus, XIcon } from '@/lib/icons'
 import { COWORKER_MODES, DEFAULT_COWORKER_RULE, hasOwnRule, resetRule, type CoworkerMode, type CoworkerRule } from '@/lib/notifications/prefs'
 import { cn } from '@/lib/utils'
@@ -11,8 +12,6 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
 import { SETTINGS_CARD, SettingsSection } from './SettingsSection'
-
-export type CoworkerOption = { id: string; name: string }
 
 export type CoworkerPickerProps = { exclude: string[]; onPick: (agentId: string) => void }
 

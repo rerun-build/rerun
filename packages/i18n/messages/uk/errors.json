@@ -50,7 +50,7 @@
     "conversationArchived": "Ця гілка архівована. Відновіть її, щоб продовжити.",
     "conversationNotArchivable": "General не можна архівувати чи видалити.",
     "conversationDeleteEngineOutdated": "Оновіть машину цього робочого простору, щоб видаляти гілки. Тим часом їх можна архівувати.",
-    "generalNotClearable": "Очистити можна лише власну Загальну.",
+    "generalNotResettable": "Цю «Загальну» не можна скинути.",
     "invalidFeatureRequest": "У цьому запиті немає назви або він задовгий.",
     "featureRequestsUnavailable": "Запити до команди {brand} недоступні в цьому встановленні.",
     "requestAlreadyAnswered": "На цей запит уже відповіли.",
@@ -145,6 +145,7 @@
     "saveEventsFailed": "Не вдалося зберегти події",
     "loadSenderRoutesFailed": "Не вдалося завантажити, хто відповідає на цьому номері",
     "saveSenderRoutesFailed": "Не вдалося зберегти, хто відповідає на цьому номері",
+    "loadWhatsappChatsFailed": "Не вдалося завантажити чати цього номера",
     "unknownIcon": "Невідома іконка",
     "imageUnreadable": "Не вдалося прочитати це зображення.",
     "createWorkspaceFailed": "Не вдалося створити робочий простір",
@@ -684,6 +685,7 @@
     "organizationSeatsAboveMax": "Понад {max} клієнтських робочих просторів: звʼяжіться з нашою командою.",
     "organizationSeatsBelowActive": "У вас {count, plural, one {# активний робочий простір} few {# активні робочі простори} many {# активних робочих просторів} other {# активного робочого простору}}. Архівуйте частину, перш ніж зменшувати кількість.",
     "organizationSeatsUnchanged": "Ви вже платите саме за стільки робочих просторів.",
+    "organizationTrialEnds": "Це завершить безкоштовний пробний період: сьогодні буде списано {amount} за всю підписку.",
     "organizationStillSubscribed": "Ваша підписка ще діє.",
     "memberInstructionsTooLong": "Ваші інструкції задовгі: не більше {max, number} символів.",
     "saveMemberInstructionsFailed": "Не вдалося зберегти ваші інструкції.",
@@ -706,6 +708,5 @@
     "workspaceModelsNoneAllowed": "Дозвольте хоча б одну модель.",
     "modelNotAllowed": "Ваша організація не пропонує цю модель у цьому робочому просторі.",
     "organizationModelUnknown": "В OpenRouter немає моделі з назвою {model}. Перевірте назву.",
-    "proAppsBelowAccounts": "Цей workspace уже використовує більше слотів. Спершу відключіть обліковий запис або приберіть колегу зі Slack у workspace.",
-    "organizationTrialEnds": "Це завершить безкоштовний пробний період: сьогодні буде списано {amount} за всю підписку."
+    "proAppsBelowAccounts": "Цей workspace уже використовує більше слотів. Спершу відключіть обліковий запис або приберіть колегу зі Slack у workspace."
 }

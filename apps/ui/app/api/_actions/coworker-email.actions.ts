@@ -1,0 +1,39 @@
+'use server'
+
+import { assertAgentInWorkspace } from '@/app/api/_auth/access'
+import type { Database } from '@/app/api/database.types'
+import { ensureCoworkerAddress } from '@/lib/email/coworker-address'
+import { isUnknownSenderPolicy, normalizeSenders, type CoworkerEmailSettings, type UnknownSenderPolicy } from '@/lib/email/coworker-senders'
+import { refusal, refusalOf, type SuccessResult } from '@/lib/i18n/action-error'
+import { createServiceRoleClient } from '@/supabase/serviceRole'
+
+type AgentUpdate = Database['public']['Tables']['agents']['Update']
+
+// Every member who reaches the coworker reads its address; the Chief of Staff, `foreman`, is reached
+// by all. Null when the install sends no mail or the coworker is out of reach.
+export async function getCoworkerEmailAction(agentId: string): Promise<CoworkerEmailSettings | null> {
+    try {
+        const agent = await assertAgentInWorkspace(agentId, 'use')
+        return await ensureCoworkerAddress(createServiceRoleClient(), agent.id)
+    } catch (err) {
+        console.error('[coworker-email] address not read', err)
+        return null
+    }
+}
+
+// Who may write without asking is changed by whoever manages the coworker: its Box's managers, an
+// admin for the Chief of Staff.
+export async function updateCoworkerEmailAction(agentId: string, input: { allowedSenders: string[]; unknownSenders: UnknownSenderPolicy }): Promise<SuccessResult & { email?: CoworkerEmailSettings }> {
+    try {
+        const agent = await assertAgentInWorkspace(agentId, 'manage')
+        const allowedSenders = normalizeSenders(input.allowedSenders)
+        if (!allowedSenders || !isUnknownSenderPolicy(input.unknownSenders)) return { success: false, ...refusal('invalidEmail') }
+        const supabase = createServiceRoleClient()
+        const { error } = await supabase.from('agents').update<AgentUpdate>({ email_allowed_senders: allowedSenders, email_unknown_senders: input.unknownSenders }).eq('id', agent.id)
+        if (error) throw new Error(`Failed to save the email settings of coworker ${agent.id}: ${error.message}`)
+        const email = await ensureCoworkerAddress(supabase, agent.id)
+        return email ? { success: true, email } : { success: false, ...refusal('generic') }
+    } catch (err) {
+        return { success: false, ...refusalOf(err) }
+    }
+}

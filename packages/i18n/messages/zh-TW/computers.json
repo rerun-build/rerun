@@ -18,7 +18,7 @@
         "noKeychain": "此系統沒有鑰匙圈：連結資訊會存放在只有您的帳號能讀取的檔案中。",
         "screen": {
             "label": "螢幕控制",
-            "hint": "同事可以使用您選擇的一個視窗，每次都需要您同意",
+            "hint": "同事可以使用您選擇的一個視窗，需要您同意",
             "allowed": "已允許",
             "openSettings": "開啟系統設定",
             "missing": "請在清單中開啟 {brand}，然後回到這裡。在此之前，同事會被拒絕。",
@@ -91,8 +91,31 @@
         "nothingAllowed": "目前沒有。請在對話中的核准請求上選擇「永遠允許」。",
         "interpreterWarning": "允許直譯器即等於允許它執行的任何程式碼",
         "stopAllowing": "停止允許 {label}",
+        "coworkers": {
+            "title": "依同事設定",
+            "everyoneElse": "其他同事皆為{mode}",
+            "add": "新增同事",
+            "pick": "選擇同事",
+            "allListed": "所有同事皆已列出",
+            "modeFor": "{name} 在這台電腦上的核准模式",
+            "untilFor": "{name} 的模式保留多久",
+            "remove": "{name} 改回電腦的模式",
+            "durations": {
+                "none": "無結束日期",
+                "hour": "1 小時",
+                "tonight": "到今晚",
+                "week": "7 天"
+            },
+            "noEnd": "無結束日期",
+            "ends": "{when}結束",
+            "ended": "已結束",
+            "exclusions": "永遠詢問",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "新增永遠詢問的程式或資料夾",
+            "stopAsking": "停止詢問 {label}"
+        },
         "screen": "螢幕",
-        "screenOn": "已開啟。同事可以使用其中一個視窗，每次都需要您同意。",
+        "screenOn": "已開啟。同事可以使用其中一個視窗，需要您同意。",
         "screenOff": "已關閉。只能從這台電腦上的 {brand} App 開啟。",
         "screenUnsupported": "Linux 上尚未支援。同事可以使用 Mac 或 Windows 電腦的螢幕。",
         "machine": "機器",
@@ -105,7 +128,13 @@
         "removeTitle": "要移除 {name} 嗎？",
         "removeBody": "同事將不再於其上執行任何工作。它的規則會被清除，之後可從桌面版 App 再次連結。",
         "removeConfirm": "移除",
-        "jobs": "工作"
+        "jobs": "工作",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "直到 {time}",
+            "always": "永遠",
+            "remove": "停止允許 {app}"
+        }
     },
     "linkDialog": {
         "title": "連結這台電腦",

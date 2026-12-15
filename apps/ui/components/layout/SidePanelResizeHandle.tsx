@@ -4,7 +4,6 @@ import type { KeyboardEvent, PointerEvent, RefObject } from 'react'
 import { useCallback, useEffect, useRef } from 'react'
 
 import { SIDE_PANEL_WIDTH, clampSidePanelWidth, getSidePanelMaxWidth, loadSidePanelWidth, saveSidePanelWidth, type PanelWidthConfig } from '@/lib/side-panel-width'
-import { GripVerticalIcon } from '@/lib/icons'
 import { useUiDirection } from '@rerun/ui/locale'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
@@ -30,8 +29,6 @@ type SidePanelResizeHandleProps = {
     // The panel's edge the handle sits on, as laid out in a left-to-right language (a right-to-left one
     // mirrors it): dragging away from the panel widens it.
     edge?: 'left' | 'right'
-    // `grip`: a pill always drawn. `line`: nothing at rest, a line on hover, focus and while dragging.
-    look?: 'grip' | 'line'
     // Where `widthVar` is written, when something beside the panel also reads it.
     varTarget?: (panel: HTMLElement) => HTMLElement
     className?: string
@@ -39,7 +36,7 @@ type SidePanelResizeHandleProps = {
 
 // The grip on a panel's edge. `config` and `widthVar` say which panel: the board's side panel by
 // default, whose width the agent panel and every other side panel share.
-export function SidePanelResizeHandle({ panelRef, config = SIDE_PANEL_WIDTH, widthVar = '--side-panel-width', edge: readingEdge = 'left', look = 'grip', varTarget, className }: SidePanelResizeHandleProps) {
+export function SidePanelResizeHandle({ panelRef, config = SIDE_PANEL_WIDTH, widthVar = '--side-panel-width', edge: readingEdge = 'left', varTarget, className }: SidePanelResizeHandleProps) {
     const edge = useUiDirection() === 'rtl' ? (readingEdge === 'left' ? 'right' : 'left') : readingEdge
     const t = useTranslations('layout.sidePanel')
     const handleRef = useRef<HTMLDivElement>(null)
@@ -187,7 +184,7 @@ export function SidePanelResizeHandle({ panelRef, config = SIDE_PANEL_WIDTH, wid
             data-dragging="false"
             tabIndex={0}
             // On a right edge it stays inside the panel: what sits beside it may clip it, and the panel keeps its scrollbar clear of it.
-            className={cn('group absolute inset-y-0 z-10 hidden cursor-col-resize touch-none focus-visible:outline-none md:block', readingEdge === 'right' ? 'end-0 w-2' : '-start-[9px] w-4', className)}
+            className={cn('group/resize absolute inset-y-0 z-10 hidden cursor-col-resize touch-none focus-visible:outline-none md:block', readingEdge === 'right' ? 'end-0 w-2' : '-start-2 w-4', className)}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={event => finishResize(event.pointerId)}
@@ -196,13 +193,23 @@ export function SidePanelResizeHandle({ panelRef, config = SIDE_PANEL_WIDTH, wid
             onKeyDown={handleKeyDown}
             onDoubleClick={resetWidth}
         >
-            {look === 'line' ? (
-                <span className="absolute inset-y-0 end-0 w-0.5 bg-transparent transition-colors group-hover:bg-brand/60 group-focus-visible:bg-brand group-data-[dragging=true]:bg-brand" />
-            ) : (
-                <span className="absolute top-1/2 left-1/2 flex h-9 w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-border/50 bg-background/85 text-muted-foreground shadow-sm backdrop-blur-xl transition-colors duration-200 group-hover:bg-accent group-hover:text-foreground group-focus-visible:bg-accent group-focus-visible:text-foreground group-focus-visible:ring-2 group-focus-visible:ring-ring/40 group-data-[dragging=true]:bg-accent group-data-[dragging=true]:text-foreground">
-                    <GripVerticalIcon className="size-3" />
-                </span>
-            )}
+            {/* Drawn over the panel's own border: its last pixel on a right edge, its first one on a left edge. */}
+            <ResizeLine className={readingEdge === 'right' ? 'end-0' : 'start-2'} />
         </div>
+    )
+}
+
+// The line a resize handle shows under the pointer, as in Linear: a hairline that fades out toward both
+// ends. It reads its state from the handle, a `group/resize`: hover, focus, and `data-dragging="true"` while dragged.
+export function ResizeLine({ className }: { className?: string }) {
+    return (
+        <span
+            aria-hidden
+            className={cn(
+                'pointer-events-none absolute inset-y-0 w-px bg-foreground/50 opacity-0 transition-[opacity,background-color] duration-150 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent)]',
+                'group-hover/resize:opacity-100 group-focus-visible/resize:bg-foreground/80 group-focus-visible/resize:opacity-100 group-data-[dragging=true]/resize:bg-foreground/80 group-data-[dragging=true]/resize:opacity-100',
+                className
+            )}
+        />
     )
 }

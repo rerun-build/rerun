@@ -548,6 +548,30 @@
                 "apex": "Use a subdomain, like mail.{hostname}",
                 "submit": "Add domain"
             }
+        },
+        "coworkerEmail": {
+            "title": "Coworker addresses",
+            "add": "Use your domain",
+            "shared": "Shared domain",
+            "own": "Your domain",
+            "unavailable": "Domains of your own are not available here.",
+            "moving": "Moving to {domain}",
+            "steps": {
+                "verified": "Your coworkers' addresses end with @{domain}"
+            },
+            "removeDescription": "Your coworkers go back to the shared domain.",
+            "problems": {
+                "records": "The records are not there yet, or not right. Check them and try again.",
+                "removed": "This domain is no longer set up. Remove it and add it again."
+            },
+            "dialog": {
+                "title": "Coworker addresses on your domain",
+                "description": "Your coworkers receive and send mail on it.",
+                "domain": "Domain",
+                "invalid": "Enter a domain, like agents.acme.com",
+                "apex": "Use a subdomain, like agents.{hostname}",
+                "submit": "Add domain"
+            }
         }
     },
     "api": {

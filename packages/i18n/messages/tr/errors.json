@@ -50,7 +50,7 @@
     "conversationArchived": "Bu konu arşivlendi. Devam etmek için geri yükleyin.",
     "conversationNotArchivable": "Genel arşivlenemez veya silinemez.",
     "conversationDeleteEngineOutdated": "Konuları silmek için bu çalışma alanının makinesini güncelleyin. Bu arada onları arşivleyebilirsiniz.",
-    "generalNotClearable": "Yalnızca kendi Genel sohbetiniz temizlenebilir.",
+    "generalNotResettable": "Bu Genel sıfırlanamaz.",
     "invalidFeatureRequest": "Bu talebin başlığı yok ya da çok uzun.",
     "featureRequestsUnavailable": "{brand} ekibine talepler bu kurulumda kullanılamıyor.",
     "requestAlreadyAnswered": "Bu isteğe zaten yanıt verildi.",
@@ -145,6 +145,7 @@
     "saveEventsFailed": "Olaylar kaydedilemedi",
     "loadSenderRoutesFailed": "Bu numarada kimin yanıtladığı yüklenemedi",
     "saveSenderRoutesFailed": "Bu numarada kimin yanıtladığı kaydedilemedi",
+    "loadWhatsappChatsFailed": "Bu numaranın sohbetleri yüklenemedi",
     "unknownIcon": "Bilinmeyen simge",
     "imageUnreadable": "Bu görsel okunamadı.",
     "createWorkspaceFailed": "Çalışma alanı oluşturulamadı",
@@ -684,6 +685,7 @@
     "organizationSeatsAboveMax": "{max} müşteri çalışma alanının üzerinde ekibimizle görüşün.",
     "organizationSeatsBelowActive": "{count} etkin çalışma alanı yönetiyorsunuz. Bunun altına inmeden önce bazılarını arşivleyin.",
     "organizationSeatsUnchanged": "Ödediğiniz çalışma alanı sayısı zaten bu.",
+    "organizationTrialEnds": "Bu, ücretsiz denemenizi bitirir: tüm abonelik için bugün {amount} tahsil edilir.",
     "organizationStillSubscribed": "Aboneliğiniz hâlâ devam ediyor.",
     "memberInstructionsTooLong": "Talimatlarınız çok uzun: karakter sayısını {max, number} altında tutun.",
     "saveMemberInstructionsFailed": "Talimatlarınız kaydedilemedi.",
@@ -706,6 +708,5 @@
     "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
     "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
     "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin.",
-    "proAppsBelowAccounts": "Bu workspace zaten daha fazla yer kullanıyor. Önce workspace içinde bir hesabı ayırın veya bir coworker'ı Slack'ten çıkarın.",
-    "organizationTrialEnds": "Bu, ücretsiz denemenizi bitirir: tüm abonelik için bugün {amount} tahsil edilir."
+    "proAppsBelowAccounts": "Bu workspace zaten daha fazla yer kullanıyor. Önce workspace içinde bir hesabı ayırın veya bir coworker'ı Slack'ten çıkarın."
 }

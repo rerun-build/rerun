@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "להוריד את האפליקציה לנייד",
+        "cornerTitle": "העמיתים שלך, בטלפון שלך",
+        "scanShort": "לסרוק בטלפון",
+        "action": "להוריד את האפליקציה",
+        "dismiss": "לא עכשיו"
+    },
     "academy": {
         "title": "האקדמיה של {brand}",
         "description": "סרטונים קצרים כדי להפיק יותר מהעמיתים שלך.",

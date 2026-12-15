@@ -1,91 +1,19 @@
 // @vitest-environment happy-dom
-import { MICROS_PER_CREDIT, RERUN_BRAND, type Brand } from '@rerun/contracts'
-import { act, type ReactNode } from 'react'
-import { createRoot, type Root } from 'react-dom/client'
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MICROS_PER_CREDIT } from '@rerun/contracts'
+import { act } from 'react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { BRAND, button, buttons, clear, click, container, isOff, item, lastButton, menu, noop, ok, reasonOf, render, submit, type } from '@/ee/test/console-dom'
 
 import { ApiView } from './ApiView'
 import { BrandView } from './BrandView'
 import { CreditView } from './CreditView'
-import { DomainsView } from './DomainsView'
 import { NewWorkspaceView } from './NewWorkspaceView'
 import { INVITED_WORKSPACE } from '@/ee/lib/organizations/invitation-preview'
 import { TeamView } from './TeamView'
-import { consoleStatusOf, type BrandFields, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type ConsoleWorkspaceStatus, type ConsoleRefusal, type ConsoleEmailDomain, type ConsoleEmailSending, type CreditTransfer, type OrganizationRole } from './types'
+import { consoleStatusOf, type BrandFields, type ConsolePerson, type ConsoleResult, type ConsoleWorkspace, type ConsoleWorkspaceStatus, type ConsoleRefusal, type CreditTransfer, type OrganizationRole } from './types'
 import { WorkspaceDetailView, type ClientRole } from './WorkspaceDetailView'
 import { WorkspacesView } from './WorkspacesView'
-
-let container: HTMLDivElement
-let root: Root
-
-beforeEach(() => {
-    ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-    Element.prototype.scrollIntoView ??= () => {}
-    container = document.createElement('div')
-    document.body.appendChild(container)
-    root = createRoot(container)
-})
-
-afterEach(() => {
-    act(() => root.unmount())
-    document.body.innerHTML = ''
-})
-
-const render = (node: ReactNode) => act(async () => root.render(<TooltipProvider>{node}</TooltipProvider>))
-
-const buttons = () => [...document.querySelectorAll<HTMLButtonElement>('button')]
-
-function button(name: string): HTMLButtonElement {
-    const found = buttons().find(candidate => candidate.textContent?.trim() === name || candidate.getAttribute('aria-label') === name)
-    if (!found) throw new Error(`no button "${name}", only: ${buttons().map(candidate => candidate.textContent || candidate.getAttribute('aria-label')).join(', ')}`)
-    return found
-}
-
-const click = (element: HTMLElement) => act(async () => element.click())
-
-// The last one: a dialog is portaled after the page.
-const lastButton = (name: string) => buttons().findLast(candidate => candidate.textContent?.trim() === name)!
-
-async function type(selector: string, value: string) {
-    const input = document.querySelector<HTMLInputElement>(selector)
-    if (!input) throw new Error(`no field ${selector}`)
-    await act(async () => {
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value)
-        input.dispatchEvent(new Event('input', { bubbles: true }))
-    })
-}
-
-const submit = () => act(async () => void [...document.querySelectorAll('form')].at(-1)!.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })))
-
-// A disabled button sits in a focusable wrapper whose tooltip says why.
-async function reasonOf(control: HTMLElement): Promise<string> {
-    const wrapper = control.closest<HTMLElement>('span[tabindex="0"]')
-    if (!wrapper) throw new Error('no reason around this control')
-    await act(async () => wrapper.focus())
-    const reason = document.querySelector('[role="tooltip"]')?.textContent ?? ''
-    await act(async () => wrapper.blur())
-    return reason
-}
-
-const noop = () => {}
-const BRAND: Brand = { ...RERUN_BRAND, organizationId: 'o1', name: 'Nordlys', appUrl: 'https://nordlys.rerun.work' }
-
-// A menu opens from the keyboard here: happy-dom has no pointer capture.
-async function menu(trigger: string) {
-    await act(async () => void button(trigger).dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })))
-}
-
-function item(name: string): HTMLElement {
-    const found = [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(candidate => candidate.textContent?.trim() === name)
-    if (!found) throw new Error(`no menu item "${name}"`)
-    return found
-}
-
-const isOff = (element: HTMLElement) => element.getAttribute('aria-disabled') === 'true'
-
-const ok = async () => ({ ok: true as const })
 
 const workspace = (name: string, creditCount = 100, status: ConsoleWorkspaceStatus = 'active', overrides: Partial<ConsoleWorkspace> = {}): ConsoleWorkspace => ({ id: 7, name: `Client ${name}`, iconUrl: null, status, memberCount: 2, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, creditMicros: creditCount * MICROS_PER_CREDIT, creditGiven: true, spentPerDayMicros: 0, machine: 'running', diskPercent: null, lastActivityAt: null, ...overrides })
 
@@ -360,7 +288,7 @@ describe('CreditView', () => {
         expect(container.textContent).toContain('Create a workspace first')
         await menu('More')
         expect(isOff(item('Take back'))).toBe(true)
-        await act(async () => root.render(null))
+        await clear()
         await render(view(10, two))
         await menu('More')
         await click(item('Take back'))
@@ -828,173 +756,5 @@ describe('BrandView', () => {
         await render(view(vi.fn(ok), 'ownerOnly'))
         expect([...document.querySelectorAll('fieldset')].every(fieldset => fieldset.disabled)).toBe(true)
         expect(document.body.textContent).toContain('Only an owner can do this')
-    })
-})
-
-describe('DomainsView', () => {
-    const SHARED: ConsoleEmailSending = { domain: null, address: 'hey@rerun.work', available: true }
-    const sending = (email: ConsoleEmailSending = SHARED, handlers: { onSetEmail?: (domain: string) => Promise<{ ok: true }>; onCheckEmail?: () => void; onRemoveEmail?: () => void } = {}) => ({ email, onSetEmail: vi.fn(ok), onCheckEmail: noop, onRemoveEmail: noop, pages: null, pagesDefaultHostname: null, onAddPages: vi.fn(ok), ...handlers })
-    const view = (onAdd = vi.fn(ok), block: 'ownerOnly' | null = null) => (
-        <DomainsView
-            {...sending()}
-            brand={BRAND}
-            defaultHostname="nordlys.rerun.work"
-            domains={[
-                { id: 'd1', hostname: 'app.nordlys.agency', status: 'error', error: 'It points elsewhere.', records: [{ type: 'CNAME', name: 'app', value: 'edge.rerun.work' }], lastCheckedAt: null },
-                { id: 'd2', hostname: 'live.nordlys.agency', status: 'active', error: null, records: [{ type: 'CNAME', name: 'live', value: 'edge.rerun.work' }], lastCheckedAt: null },
-            ]}
-            checkingId={null}
-            block={block}
-            onAdd={onAdd}
-            onCheck={noop}
-            onRemove={noop}
-        />
-    )
-
-    it('says where the published pages open, then what to publish for a pages domain of their own', async () => {
-        const pending = { id: 'p1', hostname: 'pages.nordlys.agency', status: 'pending' as const, error: null, records: [{ type: 'CNAME' as const, name: '*.pages.nordlys.agency', value: 'edge.teamhq.cloud' }], lastCheckedAt: null }
-        await render(<DomainsView {...sending()} pagesDefaultHostname="sharedpage.space" brand={BRAND} defaultHostname="nordlys.teamhq.cloud" domains={[]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={noop} onRemove={noop} />)
-        expect(container.textContent).toContain('Published pages')
-        expect(container.textContent).toContain('your-page.sharedpage.space')
-        expect(buttons().filter(candidate => candidate.textContent === 'Use your domain')).toHaveLength(2)
-
-        await render(<DomainsView {...sending()} pages={pending} pagesDefaultHostname="sharedpage.space" brand={BRAND} defaultHostname="nordlys.teamhq.cloud" domains={[]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={noop} onRemove={noop} />)
-        expect(container.textContent).toContain('*.pages.nordlys.agency')
-        expect(container.textContent).toContain('Moving to pages.nordlys.agency')
-    })
-
-    it('has no pages section where pages have no host', async () => {
-        await render(view())
-        expect(container.textContent).not.toContain('Published pages')
-    })
-
-    it('shows the record and the reason until the domain is live', async () => {
-        await render(view())
-        expect(container.textContent).toContain('It points elsewhere.')
-        expect(container.textContent).toContain('edge.rerun.work')
-        expect(buttons().filter(candidate => candidate.textContent === 'Check now')).toHaveLength(1)
-    })
-
-    it('shows what to publish again, and a check, for a domain still served whose DNS left', async () => {
-        const failing = { id: 'd3', hostname: 'gone.nordlys.agency', status: 'active' as const, error: 'This domain points somewhere else.', records: [{ type: 'CNAME' as const, name: 'gone', value: 'edge.rerun.work' }], lastCheckedAt: null }
-        const onCheck = vi.fn()
-        await render(<DomainsView {...sending()} brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[failing]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={onCheck} onRemove={noop} />)
-        expect(container.textContent).toContain('gone.nordlys.agency stopped pointing here')
-        expect(container.textContent).toContain('This domain points somewhere else.')
-        expect(container.textContent).toContain('edge.rerun.work')
-        await click(button('Check now'))
-        expect(onCheck).toHaveBeenCalledWith(failing)
-    })
-
-    it('stays open, Cancel off, until the domain it sent is answered', async () => {
-        let answer: (result: { ok: true }) => void = noop
-        const onAdd = vi.fn(() => new Promise<{ ok: true }>(resolve => (answer = resolve)))
-        await render(view(onAdd))
-        await click(button('Add a domain'))
-        await type('#organization-hostname', 'app.acme.com')
-        await submit()
-        expect(lastButton('Cancel').disabled).toBe(true)
-        await act(async () => void document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })))
-        expect(document.querySelector('#organization-hostname')).not.toBeNull()
-
-        await act(async () => answer({ ok: true }))
-        expect(document.querySelector('#organization-hostname')).toBeNull()
-    })
-
-    it('adds the domain of a pasted address, and refuses a bare one', async () => {
-        const onAdd = vi.fn(ok)
-        await render(view(onAdd))
-        await click(button('Add a domain'))
-        await type('#organization-hostname', 'acme.com')
-        await submit()
-        expect(onAdd).not.toHaveBeenCalled()
-        expect(document.body.textContent).toContain('Use a subdomain, like app.acme.com')
-
-        await type('#organization-hostname', 'https://App.acme.com/')
-        await submit()
-        expect(onAdd).toHaveBeenCalledWith('app.acme.com')
-    })
-
-    it('is read only for an admin', async () => {
-        await render(view(vi.fn(ok), 'ownerOnly'))
-        for (const name of ['Add a domain', 'Check now']) expect(await reasonOf(button(name)), name).toBe('Only an owner can do this')
-        await menu('More about app.nordlys.agency')
-        expect(isOff(item('Remove'))).toBe(true)
-    })
-
-    it('leads with the domain being served, the included address under it', async () => {
-        const onRemove = vi.fn()
-        await render(<DomainsView {...sending()} brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[{ id: 'd2', hostname: 'live.nordlys.agency', status: 'active', error: null, records: [], lastCheckedAt: null }]} checkingId={null} block={null} onAdd={vi.fn(ok)} onCheck={noop} onRemove={onRemove} />)
-        expect(container.querySelector('h1')!.textContent).toBe('live.nordlys.agency')
-        expect(container.textContent).toContain('Also answers')
-        await menu('More about live.nordlys.agency')
-        await click(item('Remove'))
-        expect(onRemove).not.toHaveBeenCalled()
-        await click(lastButton('Remove'))
-        expect(onRemove).toHaveBeenCalledTimes(1)
-    })
-
-    describe('emails', () => {
-        const pending: ConsoleEmailDomain = {
-            domain: 'mail.nordlys.agency',
-            address: 'hey@mail.nordlys.agency',
-            status: 'pending',
-            error: null,
-            records: [
-                { type: 'TXT', name: 'resend._domainkey.mail', value: 'p=MIGf', priority: null },
-                { type: 'MX', name: 'send.mail', value: 'feedback-smtp.eu-west-1.amazonses.com', priority: 10 },
-            ],
-            lastCheckedAt: null,
-        }
-        const emails = (email: ConsoleEmailSending, handlers = {}, block: 'ownerOnly' | null = null) => (
-            <DomainsView {...sending(email, handlers)} brand={BRAND} defaultHostname="nordlys.rerun.work" domains={[]} checkingId={null} block={block} onAdd={vi.fn(ok)} onCheck={noop} onRemove={noop} />
-        )
-
-        it('shows the shared address they leave from, and adds a domain of their own', async () => {
-            const onSetEmail = vi.fn(ok)
-            await render(emails(SHARED, { onSetEmail }))
-            expect(container.textContent).toContain('hey@rerun.work')
-            expect(container.textContent).toContain('Shared address')
-            await click(button('Use your domain'))
-            await type('#organization-hostname', 'nordlys.agency')
-            await submit()
-            expect(onSetEmail).not.toHaveBeenCalled()
-            expect(document.body.textContent).toContain('Use a subdomain, like mail.nordlys.agency')
-            await type('#organization-hostname', 'Mail.Nordlys.agency')
-            await submit()
-            expect(onSetEmail).toHaveBeenCalledWith('mail.nordlys.agency')
-        })
-
-        it('shows the records to publish, the priority of the MX, and a check, until Resend verified it', async () => {
-            const onCheckEmail = vi.fn()
-            await render(emails({ ...SHARED, domain: { ...pending, error: 'The records are not there yet.' } }, { onCheckEmail }))
-            expect(container.textContent).toContain('Sending from mail.nordlys.agency')
-            expect(container.textContent).toContain('The records are not there yet.')
-            expect(container.textContent).toContain('Priority 10')
-            expect(container.textContent).toContain('Your emails leave from hey@mail.nordlys.agency')
-            expect(buttons().some(candidate => candidate.textContent === 'Use your domain')).toBe(false)
-            await click(button('Check now'))
-            expect(onCheckEmail).toHaveBeenCalledOnce()
-        })
-
-        it('sends from the verified domain, and gives it up after a confirmation', async () => {
-            const onRemoveEmail = vi.fn()
-            await render(emails({ domain: { ...pending, status: 'verified', records: [] }, address: 'hey@mail.nordlys.agency', available: true }, { onRemoveEmail }))
-            expect(container.textContent).toContain('hey@mail.nordlys.agency')
-            expect(container.textContent).toContain('Your domain')
-            expect(container.textContent).not.toContain('Sending from')
-            await menu('More about mail.nordlys.agency')
-            await click(item('Remove'))
-            expect(document.body.textContent).toContain('Your emails go back to the shared address.')
-            await click(lastButton('Remove'))
-            expect(onRemoveEmail).toHaveBeenCalledOnce()
-        })
-
-        it('says why a domain cannot be added, to an admin and where it is not offered', async () => {
-            await render(emails(SHARED, {}, 'ownerOnly'))
-            expect(await reasonOf(button('Use your domain'))).toBe('Only an owner can do this')
-            await render(emails({ ...SHARED, available: false }))
-            expect(await reasonOf(button('Use your domain'))).toBe('Sending domains are not available here.')
-        })
     })
 })

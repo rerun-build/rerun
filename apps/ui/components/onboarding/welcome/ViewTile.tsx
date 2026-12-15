@@ -73,7 +73,7 @@ function PickedMark({ selected }: { selected: boolean }) {
 }
 
 // One view to pick, drawn small, with its name, a check once picked, and whatever the step says of it.
-export function ViewTile({ view, icon: ViewIcon, label, selected, children, ...props }: Omit<ComponentProps<'button'>, 'className'> & { view: WorkspaceView; icon: ComponentType<{ className?: string }>; label: ReactNode; selected: boolean }) {
+export function ViewTile({ view, icon: ViewIcon, label, badge, selected, children, ...props }: Omit<ComponentProps<'button'>, 'className'> & { view: WorkspaceView; icon: ComponentType<{ className?: string }>; label: ReactNode; badge?: ReactNode; selected: boolean }) {
     return (
         <button type="button" role="radio" aria-checked={selected} data-selected={selected} className={TILE} {...props}>
             {view === 'board' ? <BoardDrawing /> : <ClassicDrawing />}
@@ -83,6 +83,8 @@ export function ViewTile({ view, icon: ViewIcon, label, selected, children, ...p
             </span>
             {children}
             <PickedMark selected={selected} />
+            {/* The kit's soft fill is translucent: the opaque backing hides the tile's border behind the badge. */}
+            {badge && <span className="absolute end-3 top-0 z-10 -translate-y-1/2 rounded-full bg-card">{badge}</span>}
         </button>
     )
 }

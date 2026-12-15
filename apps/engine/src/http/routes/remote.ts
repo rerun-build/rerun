@@ -5,7 +5,7 @@ import { notFound } from '../../lib/errors.js'
 import { forgetComputer, listComputerViews, liveConnection, viewOf } from '../../remote/registry.js'
 import { RemoteCallError } from '../../remote/connection.js'
 import { HttpError } from '../../lib/errors.js'
-import { addComputerRule, upsertComputer } from '../../remote/store.js'
+import { addComputerRule, removeScreenGrant, upsertComputer } from '../../remote/store.js'
 import { screenCapture, stopScreenSessions } from '../../remote/screen-sessions.js'
 import { z } from 'zod'
 
@@ -29,6 +29,12 @@ remoteRoutes.put('/computers/:computerId', async c => {
 remoteRoutes.post('/computers/:computerId/rules', async c => {
     const rule = remoteComputerRuleSchema.parse(await c.req.json())
     const stored = await addComputerRule(c.req.param('computerId'), rule)
+    if (!stored) throw notFound('computer')
+    return c.json(viewOf(stored))
+})
+
+remoteRoutes.delete('/computers/:computerId/screen-grants/:grantId', async c => {
+    const stored = await removeScreenGrant(c.req.param('computerId'), c.req.param('grantId'))
     if (!stored) throw notFound('computer')
     return c.json(viewOf(stored))
 })

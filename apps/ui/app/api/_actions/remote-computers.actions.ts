@@ -4,10 +4,10 @@ import { remoteComputerRuleSchema, remoteComputerSettingsPatchSchema, remoteOsSc
 import { z } from 'zod'
 
 import { requireWorkspaceContext, type WorkspaceContext } from '@/app/api/_auth/ownership'
-import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, listWorkspaceComputers, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
+import { addComputerRule, computerIdByHandle, computerJobLogs, computerJobs, linkComputer, removeScreenGrant, revokeComputer, screenCaptureOf, stopComputerJob, stopScreenControl, updateComputerSettings, type WorkspaceComputer } from '@/app/api/_services/remote-computers.service'
 import type { RemoteJob, RemoteJobLogs } from '@rerun/contracts'
 import type { ComputersList } from '@/lib/computers/types'
-import { assertComputersFor, canManageComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
+import { assertComputersFor, managedComputer, mentionComputerItems, workspaceComputerItems } from '@/app/api/_services/remote-computer-items.service'
 import { EngineRequestError } from '@/lib/engine/client'
 import { AppError, failure, failureOf, type ActionFailure } from '@/lib/i18n/action-error'
 
@@ -59,21 +59,27 @@ export async function linkThisComputerAction(input: LinkThisComputerInput): Prom
     }
 }
 
-async function managedComputer(computerId: string): Promise<{ ctx: WorkspaceContext; computer: WorkspaceComputer }> {
+async function managedComputerOfCaller(computerId: string): Promise<{ ctx: WorkspaceContext; computer: WorkspaceComputer }> {
     const ctx = await computersContext()
-    const { computers } = await listWorkspaceComputers(ctx.workspace.id)
-    const computer = computers.find(item => item.id === computerId)
-    if (!computer) throw new AppError('computerNotFound')
-    if (!canManageComputer(ctx, computer)) throw new AppError('computersAdminOnly')
-    return { ctx, computer }
+    return { ctx, computer: await managedComputer(ctx, computerId) }
 }
 
 export async function updateComputerSettingsAction(computerId: string, patch: RemoteComputerSettingsPatch): Promise<{ ok: true } | ActionFailure> {
     try {
         const settings = remoteComputerSettingsPatchSchema.safeParse(patch)
         if (!settings.success) return failure('generic')
-        const { ctx } = await managedComputer(computerId)
+        const { ctx } = await managedComputerOfCaller(computerId)
         await updateComputerSettings(ctx.workspace.id, computerId, settings.data)
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err)
+    }
+}
+
+export async function removeScreenGrantAction(computerId: string, grantId: string): Promise<{ ok: true } | ActionFailure> {
+    try {
+        const { ctx } = await managedComputerOfCaller(computerId)
+        await removeScreenGrant(ctx.workspace.id, computerId, grantId)
         return { ok: true }
     } catch (err) {
         return failureOf(err)
@@ -82,7 +88,7 @@ export async function updateComputerSettingsAction(computerId: string, patch: Re
 
 export async function unlinkComputerAction(computerId: string): Promise<{ ok: true } | ActionFailure> {
     try {
-        const { ctx } = await managedComputer(computerId)
+        const { ctx } = await managedComputerOfCaller(computerId)
         await revokeComputer(ctx.workspace.id, computerId)
         return { ok: true }
     } catch (err) {

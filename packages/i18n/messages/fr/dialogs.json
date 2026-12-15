@@ -779,7 +779,39 @@
             "unlistedTitle": "Un numéro absent de la liste",
             "unlistedHint": "Clients, fournisseurs, nouveaux contacts",
             "everyone": "Tous les coworkers du numéro",
-            "nobody": "Personne, l’ignorer"
+            "nobody": "Personne, l’ignorer",
+            "coworkers": "Coworkers",
+            "reach": "Voit {seen} sur {total} discussions",
+            "readOnly": "Lecture seule",
+            "coworkersHint": "Ce que chacun lit, et s’il répond",
+            "sendersHint": "Leurs messages réveillent le coworker choisi",
+            "anyoneElseHint": "Tout autre numéro qui écrit"
+        },
+        "access": {
+            "seesOf": "Voit {count} sur {total} discussions",
+            "hideAll": "Tout masquer",
+            "showAll": "Tout afficher",
+            "hide": "Masquer {name}",
+            "show": "Afficher {name}",
+            "keyword": "Mot-clé",
+            "removeKeyword": "Retirer {word}",
+            "anyWord": "N’importe quel mot",
+            "anyType": "N’importe quel type",
+            "type": {
+                "text": "Texte",
+                "voice": "Vocal",
+                "document": "Document",
+                "image": "Image"
+            },
+            "canReply": "Peut répondre",
+            "wakesOn": "Réveillé par",
+            "wakesOnHint": "Seulement les messages qui correspondent",
+            "chats": "Discussions qu’il lit",
+            "chatsHint": "Une discussion masquée reste privée",
+            "replies": "Répond",
+            "repliesHint": "Désactivé, il lit seulement",
+            "group": "Groupe",
+            "noChats": "Aucune discussion pour l’instant"
         }
     },
     "subscriptionOffer": {

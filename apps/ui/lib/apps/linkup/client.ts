@@ -4,7 +4,8 @@
 //
 // Reference: https://docs.linkupapi.com (V2). Every answer is `{ success, data | error, metadata }`.
 
-const BASE_URL = 'https://api.linkupapi.com'
+// LINKUP_API_URL points the hub at a stand-in Linkup, for the local checks of the screens that read it.
+const baseUrl = () => process.env.LINKUP_API_URL || 'https://api.linkupapi.com'
 const TIMEOUT_MS = 60_000
 
 export type LinkupErrorCode =
@@ -58,7 +59,7 @@ export function parseEnvelope<T>(text: string): Envelope<T> | null {
 async function call<T>(method: 'GET' | 'POST' | 'DELETE', path: string, body?: unknown): Promise<T> {
     let res: Response
     try {
-        res = await fetch(`${BASE_URL}${path}`, {
+        res = await fetch(`${baseUrl()}${path}`, {
             method,
             headers: { 'x-api-key': apiKey(), ...(body ? { 'content-type': 'application/json' } : {}) },
             body: body ? JSON.stringify(body) : undefined,
@@ -200,7 +201,7 @@ export async function downloadAttachment(accountId: string, ref: AttachmentRef, 
     for (const key of ATTACHMENT_REF_KEYS) if (ref[key]) query.set(key, ref[key])
     let res: Response
     try {
-        res = await fetch(`${BASE_URL}${ATTACHMENT_PATH}?${query}`, { headers: { 'x-api-key': apiKey() }, signal: signal ?? AbortSignal.timeout(TIMEOUT_MS) })
+        res = await fetch(`${baseUrl()}${ATTACHMENT_PATH}?${query}`, { headers: { 'x-api-key': apiKey() }, signal: signal ?? AbortSignal.timeout(TIMEOUT_MS) })
     } catch (err) {
         if (err instanceof LinkupError) throw err
         throw new LinkupError('NETWORK_ERROR', err instanceof Error ? err.message : 'Linkup is unreachable', 0)

@@ -200,7 +200,7 @@ A self-hosted install can allow them with `RERUN_WEBHOOKS_PRIVATE_URLS=on`, to p
 
 | Event | Occurs when |
 | --- | --- |
-| `schedule.fired` | A schedule comes due and wakes its coworker. |
+| `schedule.fired` | A schedule comes due and wakes its coworker. `schedule.conversation_id` is the thread of the run: a fresh one, or the chat a [follow-up](/agents/automations#follow-ups-in-the-chat) runs in. |
 | `trigger.received` | An incoming webhook reaches a trigger. |
 
 ### Coworkers

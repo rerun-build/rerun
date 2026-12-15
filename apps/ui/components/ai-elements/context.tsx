@@ -5,6 +5,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/h
 import { cn } from '@/lib/utils'
 import { formatNumber } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
+import type { ReactNode } from 'react'
 
 export type ContextUsage = {
     inputTokens?: number
@@ -18,6 +19,8 @@ export type ContextProps = {
     maxTokens?: number
     usage?: ContextUsage
     modelId?: string
+    /** Under the totals: what can be done about a context getting full (reset the conversation). */
+    action?: ReactNode
 }
 
 function toneFor(ratio: number): string {
@@ -38,7 +41,7 @@ function UsageRow({ label, value }: { label: string; value: number }) {
 // The gauge only shows once the context is getting short: below this there is nothing to act on.
 const CONTEXT_GAUGE_FROM = 0.75
 
-export function Context({ usedTokens, maxTokens, usage }: ContextProps) {
+export function Context({ usedTokens, maxTokens, usage, action }: ContextProps) {
     const t = useTranslations('chat.context')
     const locale = useLocale()
     if (!maxTokens || usedTokens <= 0) return null
@@ -54,7 +57,7 @@ export function Context({ usedTokens, maxTokens, usage }: ContextProps) {
                     <Gauge ratio={ratio} className={tone} />
                 </button>
             </HoverCardTrigger>
-            <HoverCardContent align="start" className="w-56">
+            <HoverCardContent align="start" collisionPadding={8} className="w-56">
                 <div className="mb-2 flex items-center justify-between gap-4">
                     <span className="text-xs font-medium">{t('title')}</span>
                     <span className={cn('text-xs font-medium tabular-nums', tone)}>{percent}%</span>
@@ -71,6 +74,7 @@ export function Context({ usedTokens, maxTokens, usage }: ContextProps) {
                         </span>
                     </div>
                 </div>
+                {action && <div className="mt-2 border-t border-border pt-2">{action}</div>}
             </HoverCardContent>
         </HoverCard>
     )

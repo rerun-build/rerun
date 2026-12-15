@@ -20,6 +20,7 @@
         "notifications": "Thông báo",
         "pushOff": "Push đang tắt",
         "storage": "Lưu trữ",
+        "computers": "Máy tính",
         "support": "Hỗ trợ",
         "contactSupport": "Liên hệ hỗ trợ",
         "privacy": "Chính sách quyền riêng tư",
@@ -211,5 +212,44 @@
                 "description": "Máy của workspace đang chạy phiên bản cũ. Mục lưu trữ sẽ hiện sau khi máy được cập nhật."
             }
         }
+    },
+    "computers": {
+        "title": "Máy tính",
+        "loadFailed": "Không tải được danh sách máy tính",
+        "empty": "Chưa liên kết máy tính nào",
+        "perCoworker": "Theo từng coworker",
+        "everyoneElse": "Mọi coworker khác dùng {mode}",
+        "add": "Thêm coworker",
+        "modeOf": "Chế độ phê duyệt của {name}",
+        "durationOf": "Thời hạn {name} giữ chế độ",
+        "remove": "Quay lại chế độ của máy tính",
+        "modes": {
+            "ask": {
+                "label": "Hỏi mỗi lần",
+                "description": "Mỗi lệnh đều chờ bạn đồng ý"
+            },
+            "remember": {
+                "label": "Hỏi, rồi ghi nhớ",
+                "description": "Luôn cho phép một chương trình khi bạn đã tin tưởng nó"
+            },
+            "full": {
+                "label": "Toàn quyền truy cập",
+                "description": "Chạy không cần hỏi, trừ các thư mục nhạy cảm"
+            }
+        },
+        "durations": {
+            "none": "Không có ngày kết thúc",
+            "hour": "Trong 1 giờ",
+            "tonight": "Đến tối nay",
+            "week": "Trong 7 ngày"
+        },
+        "noEnd": "Không có ngày kết thúc",
+        "endsIn": "{unit, select, minute {Kết thúc sau {count} phút} hour {Kết thúc sau {count} giờ} other {Kết thúc sau {count} ngày}}",
+        "ended": "Đã kết thúc",
+        "exclusions": "Luôn hỏi",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Ngừng hỏi cho {label}",
+        "managersOnly": "Chỉ quản trị viên hoặc người đã liên kết mới đổi được mục này",
+        "needsEngine": "Dùng được khi máy chủ của workspace phản hồi"
     }
 }

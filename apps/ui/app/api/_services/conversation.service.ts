@@ -1,4 +1,4 @@
-import { actorFromContext, assertAgentAccess, assertSessionInWorkspace, keepVisible, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
+import { actorFromContext, assertAgentAccess, assertSessionInWorkspace, keepVisible, requireLightSessionActor, visibleSpaceIds, type Actor } from '@/app/api/_auth/access'
 import { AuthorizationError, type WorkspaceContext } from '@/app/api/_auth/ownership'
 import { createSessionRow, getSessionEngineContext, lastRunError, listSessionRuns, readUsageSeed, resolveAgentTarget, updateSessionStatus } from '@/app/api/_services/chat.service'
 import { type HistoryMessage, transformEngineMessages } from '@/lib/chat/engine-history'
@@ -9,7 +9,7 @@ import { recordTranscriptEnd } from '@/app/api/_services/session-preview.service
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { readNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 import { getBrand } from '@/lib/brand/server'
-import { recipientLocale } from '@/lib/i18n/recipient-locale'
+import { recipientLocale, workspaceLocale } from '@/lib/i18n/recipient-locale'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { ATTENTION_NOTIFICATION_COLUMNS, attentionDetailsOf, attentionNotificationsFilter } from '@/lib/notifications/attention-details'
 import { inboxShowsFinishedRuns } from '@/lib/notifications/routing'
@@ -20,6 +20,7 @@ import { refusal } from '@/lib/i18n/action-error'
 import type { EngineConnection, SessionSource } from '@/lib/engine/types'
 import { EMPTY_MESSAGE_PAGE, type MessagePageQuery } from '@/lib/engine/message-page'
 import { historyEntryById, listAgentSessions, NOT_ARCHIVED } from '@/app/api/_services/session-history.service'
+import { formatDate } from '@rerun/i18n/format'
 import { ATTENTION_STATUSES, CONVERSATION_TITLE_MAX, FOREMAN_AGENT_ID, engineMessageIdOf, MESSAGE_PAGE_TURNS, NEEDS_YOU_STATUSES, needsHuman, needsYou, type AgentConversationsOverview, type Conversation, type ConversationHit, type ConversationListPage, type SessionStatus, type ToHandleList, reportBestEffortFailure } from '@rerun/contracts'
 import type { Database, Json } from '@/app/api/database.types'
 import type { SupabaseClient } from '@supabase/supabase-js'
@@ -302,11 +303,17 @@ export async function archiveConversation(sessionId: string, actor?: Actor): Pro
     const { data, error } = await supabase.from('sessions').update<SessionUpdate>({ archived_at: new Date().toISOString(), status: 'idle' }).eq('id', session.id).eq('kind', 'thread').select('id')
     if (error) throw new Error(`Failed to archive session ${session.id}: ${error.message}`)
     if (!data?.length) return false
-    await archiveOnEngine(session.id, true, actor).catch(err => console.error('[conversation] the machine did not archive the conversation', err))
-    // Its tab closes on every device of every member at their next look; the copy the shipped builds
-    // of the app list the Chief of Staff's conversations from goes with it.
-    await Promise.all([supabase.from('open_chats').delete().eq('session_id', session.id), supabase.from('foreman_conversations').delete().eq('id', session.id), markSeenByRecipients(session)])
+    await settleArchived(session, actor)
     return true
+}
+
+// Once its row is archived: the machine archives it too, its tab closes on every device of every member
+// at their next look, and the copy the shipped builds of the app list the Chief of Staff's conversations
+// from goes with it.
+async function settleArchived(session: { id: string; agent_id: string; engine_session_id: string | null }, actor?: Actor): Promise<void> {
+    await archiveOnEngine(session.id, true, actor).catch(err => console.error('[conversation] the machine did not archive the conversation', err))
+    const supabase = createServiceRoleClient()
+    await Promise.all([supabase.from('open_chats').delete().eq('session_id', session.id), supabase.from('foreman_conversations').delete().eq('id', session.id), markSeenByRecipients(session)])
 }
 
 type SessionReadInsert = Database['public']['Tables']['session_reads']['Insert']
@@ -344,7 +351,7 @@ export async function restoreConversation(sessionId: string, actor?: Actor): Pro
     } catch (err) {
         if (!(err instanceof EngineRequestError && err.status === 404)) throw err
     }
-    const { error } = await supabase.from('sessions').update<SessionUpdate>({ archived_at: null }).eq('id', session.id)
+    const { error } = await supabase.from('sessions').update<SessionUpdate>({ archived_at: null, general_reset_at: null }).eq('id', session.id)
     if (error) throw new Error(`Failed to restore session ${session.id}: ${error.message}`)
     await copyToShippedForemanRow(session.id)
     return true
@@ -361,15 +368,40 @@ export async function deleteConversation(sessionId: string, actor?: Actor): Prom
     return true
 }
 
-// A General held by one member, emptied for good on their word: the machine deletes what was said and
-// the row goes, so the next message opens a new General. One every member shares is never emptied
-// for all of them. Its threads stay.
-export async function clearGeneralConversation(sessionId: string, actor?: Actor): Promise<boolean> {
-    const session = await assertSessionInWorkspace(sessionId, actor)
-    const { data: row } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['kind'] as const, { id: session.id })
-    if (row?.kind !== 'general' || !session.owner_user_id) return false
-    await removeConversation(session.id, actor)
+// General starts over empty: the one it was leaves as an archived thread, never deleted, so it can be
+// restored from Archived, and the next message opens a new General. A coworker's General is shared, so
+// it starts over for every member; the Chief of Staff's is the caller's own.
+export async function resetGeneral(sessionId: string, actor?: Actor): Promise<boolean> {
+    const caller = actor ?? (await requireLightSessionActor())
+    const session = await assertSessionInWorkspace(sessionId, caller)
+    const supabase = createServiceRoleClient()
+    const now = new Date()
+    const { data, error } = await supabase
+        .from('sessions')
+        .update<SessionUpdate>({ kind: 'thread', title: await formerGeneralTitle(supabase, caller, now), archived_at: now.toISOString(), general_reset_at: now.toISOString(), status: 'idle' })
+        .eq('id', session.id)
+        .eq('kind', 'general')
+        .select('id')
+    if (error) throw new Error(`Failed to reset General ${session.id}: ${error.message}`)
+    if (!data?.length) return false
+    await settleArchived(session, actor)
     return true
+}
+
+// Named after the day it was reset, in the caller's language, so it is told apart from the new General.
+async function formerGeneralTitle(supabase: SupabaseClient<Database>, caller: Actor, at: Date): Promise<string> {
+    const locale = caller.kind === 'user' ? await recipientLocale(supabase, caller.userId, caller.workspaceId) : await workspaceLocale(supabase, caller.workspaceId)
+    const t = await translatorFor(locale, 'agent.resetGeneral')
+    return t('formerTitle', { date: formatDate(at, locale, { month: 'short', day: 'numeric' }) })
+}
+
+// What a reset of General takes away. Null when the machine predates counting them or does not answer.
+export async function generalMessageCount(sessionId: string, actor?: Actor): Promise<number | null> {
+    await assertSessionInWorkspace(sessionId, actor)
+    const ctx = await getSessionEngineContext(sessionId, actor)
+    if (!ctx?.engineSessionId) return 0
+    const session = await getSession(ctx.conn, ctx.engineAgentId, ctx.engineSessionId).catch(() => null)
+    return session?.messageCount ?? null
 }
 
 async function removeConversation(sessionId: string, actor?: Actor): Promise<void> {

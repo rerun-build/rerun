@@ -7,7 +7,7 @@ import { sessionClaim } from './run-control.js'
 
 const CONVERSATION_POLL_MS = 3_000
 // A conversation that stays busy this long is not waited on any more.
-const CONVERSATION_GIVE_UP_MS = 12 * 60 * 60 * 1000
+export const CONVERSATION_GIVE_UP_MS = 12 * 60 * 60 * 1000
 
 // `until`: an absolute deadline, kept across several waits; `giveUpMs` counts from the call otherwise.
 export type ConversationWait = { pollMs?: number; giveUpMs?: number; until?: number }

@@ -1,5 +1,5 @@
 import 'server-only'
-import { remoteOsSchema } from '@rerun/contracts'
+import { remoteOsSchema, type ComputerApprovals } from '@rerun/contracts'
 
 import type { WorkspaceContext } from '@/app/api/_auth/ownership'
 import { resolveWorkspaceIdentities } from '@/app/api/_services/members.service'
@@ -17,7 +17,7 @@ export function computersOpenTo(ctx: WorkspaceContext): boolean {
 }
 
 // An admin, or the person who linked it.
-export const canManageComputer = (ctx: WorkspaceContext, computer: Pick<WorkspaceComputer, 'linked_by'>) => ctx.role === 'admin' || computer.linked_by === ctx.userId
+const canManageComputer = (ctx: WorkspaceContext, computer: Pick<WorkspaceComputer, 'linked_by'>) => ctx.role === 'admin' || computer.linked_by === ctx.userId
 
 function statusOf(computer: WorkspaceComputer): ComputerStatus {
     const view = computer.view
@@ -63,4 +63,24 @@ export async function workspaceComputerItems(ctx: WorkspaceContext): Promise<Com
 export async function mentionComputerItems(ctx: WorkspaceContext): Promise<ComputersList> {
     if (!(await hasLinkedComputers(ctx.workspace.id))) return { computers: [], engine: 'none' }
     return workspaceComputerItems(ctx)
+}
+
+// A computer of the workspace whose settings the caller may change: an admin, or the person who linked it.
+export async function managedComputer(ctx: WorkspaceContext, computerId: string): Promise<WorkspaceComputer> {
+    const { computers } = await listWorkspaceComputers(ctx.workspace.id)
+    const computer = computers.find(item => item.id === computerId)
+    if (!computer) throw new AppError('computerNotFound')
+    if (!canManageComputer(ctx, computer)) throw new AppError('computersAdminOnly')
+    return computer
+}
+
+export function computerApprovalsOf(ctx: WorkspaceContext, computer: WorkspaceComputer): ComputerApprovals {
+    const settings = computer.view?.settings
+    return {
+        id: computer.id,
+        name: computer.name,
+        handle: computer.handle,
+        canManage: canManageComputer(ctx, computer),
+        settings: settings ? { mode: settings.mode, coworkers: settings.coworkers, askAlways: settings.askAlways } : null,
+    }
 }

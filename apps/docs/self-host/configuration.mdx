@@ -113,6 +113,21 @@ With it, the app emails invitations to a workspace and the access codes of pages
 
 Sign-in codes go out through Supabase unless you set up that hook. See [Set up Supabase](/self-host/install#2-set-up-supabase).
 
+### Coworker email addresses
+
+Each coworker can have an [email address of its own](/agents/email) on a domain you give it. Without `COWORKER_EMAIL_DOMAIN`, coworkers have none: no address shows on their card, nothing is received and nothing is sent.
+
+1. In Resend, add the domain (a domain or a subdomain used for nothing else, like `team.example.com`), verify it for sending (SPF and DKIM records) and turn **Receiving** on (its MX record). Add a DMARC record too.
+2. Add a webhook in Resend for the `email.received` event, pointed at `NEXT_PUBLIC_APP_URL/api/webhooks/email`, and copy its signing secret.
+3. Set the variables below and restart the app.
+
+| Variable | Required | Default | What it does |
+| --- | --- | --- | --- |
+| `COWORKER_EMAIL_DOMAIN` | Optional | empty | Turns coworker addresses on, on this domain. Needs `RESEND_API_KEY`. |
+| `RESEND_WEBHOOK_SECRET` | With addresses | empty | The signing secret of the `email.received` webhook. Mail is refused without it. |
+
+A held mail from a stranger needs an engine that can hold it: an older engine leaves such mail unread until it updates.
+
 ## Browser notifications
 
 With a VAPID key pair, the app subscribes each browser where someone allows notifications, and a question, an approval or an error shows as a system notification even with every Rerun tab closed. It follows the same settings and limits as the phone app's push notifications. Without the pair, notifications only appear while a Rerun tab is open.

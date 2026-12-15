@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 
 import { findForemanThreadAction } from '@/app/api/_actions/foreman-conversation.actions'
 import { renameForemanAction } from '@/app/api/_actions/foreman-name.actions'
+import { CoworkerEmail } from '@/components/agent/email/CoworkerEmail'
 import { AgentCard } from '@/components/agent/sheet/AgentCard'
 import { AgentView } from '@/components/agent/sheet/AgentView'
 import { WELCOME_ORB_SIZE } from '@/components/foreman/constants'
@@ -61,6 +62,7 @@ export function ForemanIdentity() {
             ) : (
                 <span className="mt-2 max-w-full truncate text-base leading-tight font-semibold">{t('name', foremanName)}</span>
             )}
+            <CoworkerEmail agentId={FOREMAN_AGENT_ID} name={t('name', foremanName)} />
             <span className="text-xs text-muted-foreground">{t('line')}</span>
         </div>
     )

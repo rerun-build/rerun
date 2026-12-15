@@ -3,6 +3,9 @@
         "attach": "Adjuntar",
         "camera": "Cámara",
         "coworkers": "Coworkers",
+        "people": "Personas",
+        "coworkersAndPeople": "Coworkers y personas",
+        "cantSee": "No ve {box}",
         "discardRecording": "Descartar la grabación",
         "files": "Archivos",
         "modelLabel": "Modelo, {model}",
@@ -47,9 +50,6 @@
                 "description": "Pregunta rápida, tu coworker sigue trabajando"
             }
         },
-        "people": "Personas",
-        "coworkersAndPeople": "Coworkers y personas",
-        "cantSee": "No ve {box}",
         "defaultFor": "Predeterminado para {name}"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "Sus mensajes desaparecen para siempre. Archívalo en su lugar para conservarlos.",
         "deleteTitle": "¿Eliminar este hilo?",
         "general": "General",
+        "generalActions": "Acciones de General",
         "identityLabel": "{name}, {title}",
         "newThread": "Nuevo hilo",
         "rename": "Renombrar",
         "renameConversation": "Renombrar conversación",
         "renameFailed": "No se pudo renombrar",
+        "resetConfirm": "Restablecer",
+        "resetFailed": "No se pudo restablecer",
+        "resetGeneral": "Restablecer General",
+        "resetMessage": "Borra la conversación para todos.",
+        "resetMessageOwn": "Borra tu conversación.",
+        "resetTitle": "¿Restablecer General?",
         "save": "Guardar",
         "threadActions": "Acciones del hilo",
         "threads": "Hilos",

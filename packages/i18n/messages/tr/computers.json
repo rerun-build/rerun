@@ -18,7 +18,7 @@
         "noKeychain": "Bu sistemde anahtar zinciri yok: bağlantı yalnızca hesabınızın okuyabildiği bir dosyada tutulur.",
         "screen": {
             "label": "Ekran kontrolü",
-            "hint": "Bir coworker, seçtiğiniz tek bir pencereyi her seferinde sizin onayınızla kullanabilir",
+            "hint": "Bir coworker, seçtiğiniz tek bir pencereyi sizin onayınızla kullanabilir",
             "allowed": "İzin verildi",
             "openSettings": "Sistem Ayarları'nı aç",
             "missing": "Listede {brand} uygulamasını açın, sonra buraya dönün. O zamana kadar coworker'lar reddedilir.",
@@ -91,8 +91,31 @@
         "nothingAllowed": "Henüz hiçbir şey yok. Sohbetteki bir onayda “Her zaman izin ver”i seçin.",
         "interpreterWarning": "Bir yorumlayıcıya izin vermek, onun çalıştırdığı her koda izin verir",
         "stopAllowing": "İzni kaldır: {label}",
+        "coworkers": {
+            "title": "Coworker başına",
+            "everyoneElse": "Diğer tüm coworker'lar şunu izler: {mode}",
+            "add": "Coworker ekle",
+            "pick": "Coworker seçin",
+            "allListed": "Tüm coworker'lar listede",
+            "modeFor": "{name} için bu bilgisayardaki onay modu",
+            "untilFor": "{name} modunu ne kadar korur",
+            "remove": "{name} için bilgisayarın moduna dön",
+            "durations": {
+                "none": "Bitiş tarihi yok",
+                "hour": "1 saat boyunca",
+                "tonight": "Bu geceye kadar",
+                "week": "7 gün boyunca"
+            },
+            "noEnd": "Bitiş tarihi yok",
+            "ends": "Bitiş: {when}",
+            "ended": "Sona erdi",
+            "exclusions": "Her zaman sorar",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Her zaman soran bir program veya klasör ekleyin",
+            "stopAsking": "{label} için sormayı bırak"
+        },
         "screen": "Ekran",
-        "screenOn": "Açık. Bir coworker, her seferinde bir onayla, bilgisayarın tek bir penceresini kullanabilir.",
+        "screenOn": "Açık. Bir coworker, sizin onayınızla, bilgisayarın tek bir penceresini kullanabilir.",
         "screenOff": "Kapalı. Yalnızca bu bilgisayardaki {brand} uygulamasından açılabilir.",
         "screenUnsupported": "Linux'ta henüz yok. Coworker'lar bir Mac'in veya Windows PC'nin ekranını kullanabilir.",
         "machine": "Makine",
@@ -105,7 +128,13 @@
         "removeTitle": "{name} kaldırılsın mı?",
         "removeBody": "Coworker'lar artık üzerinde hiçbir şey çalıştırmayacak. Kuralları unutulur ve masaüstü uygulamasından yeniden bağlanabilir.",
         "removeConfirm": "Kaldır",
-        "jobs": "İşler"
+        "jobs": "İşler",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Bitiş: {time}",
+            "always": "Her zaman",
+            "remove": "İzni kaldır: {app}"
+        }
     },
     "linkDialog": {
         "title": "Bu bilgisayarı bağla",

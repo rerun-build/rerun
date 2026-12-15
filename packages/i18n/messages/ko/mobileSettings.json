@@ -20,6 +20,7 @@
         "notifications": "알림",
         "pushOff": "푸시 꺼짐",
         "storage": "저장 공간",
+        "computers": "컴퓨터",
         "support": "지원",
         "contactSupport": "고객 지원 문의",
         "privacy": "개인정보처리방침",
@@ -211,5 +212,44 @@
                 "description": "워크스페이스 머신이 이전 버전으로 실행 중이에요. 업데이트되면 저장 공간이 표시돼요."
             }
         }
+    },
+    "computers": {
+        "title": "컴퓨터",
+        "loadFailed": "컴퓨터를 불러오지 못했어요",
+        "empty": "연결된 컴퓨터가 없어요",
+        "perCoworker": "동료별",
+        "everyoneElse": "나머지 모든 동료의 모드: {mode}",
+        "add": "동료 추가",
+        "modeOf": "{name}의 승인 모드",
+        "durationOf": "{name}의 모드 유지 기간",
+        "remove": "컴퓨터 모드로 되돌리기",
+        "modes": {
+            "ask": {
+                "label": "매번 묻기",
+                "description": "모든 명령이 승인을 기다려요"
+            },
+            "remember": {
+                "label": "묻고 기억하기",
+                "description": "신뢰하는 프로그램은 항상 허용"
+            },
+            "full": {
+                "label": "전체 권한",
+                "description": "민감한 폴더를 빼고 묻지 않고 실행해요"
+            }
+        },
+        "durations": {
+            "none": "종료일 없음",
+            "hour": "1시간 동안",
+            "tonight": "오늘 밤까지",
+            "week": "7일 동안"
+        },
+        "noEnd": "종료일 없음",
+        "endsIn": "{unit, select, minute {{count}분 후 종료} hour {{count}시간 후 종료} other {{count}일 후 종료}}",
+        "ended": "종료됨",
+        "exclusions": "항상 묻기",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "{label} 묻기 중지",
+        "managersOnly": "관리자나 연결한 사람만 바꿀 수 있어요",
+        "needsEngine": "워크스페이스의 머신이 응답하면 사용할 수 있어요"
     }
 }

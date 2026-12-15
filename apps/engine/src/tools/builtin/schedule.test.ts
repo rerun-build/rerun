@@ -15,17 +15,18 @@ process.env.RERUN_DATA_DIR = dataDir
 
 const { describe, expect, it, beforeEach } = await import('vitest')
 const { scheduleTools } = await import('./schedule.js')
-const { readSchedule, writeSchedule } = await import('../../schedules/loader.js')
+const { readSchedule, scheduleExists, writeSchedule } = await import('../../schedules/loader.js')
+const { createSession } = await import('../../db/repos/sessions.js')
 
 const id = 'testagent'
-const ctx = { agent: { id, config: { kind: 'user', tools: { shell: true, remoteComputers: true } }, resolved: { connection: { id: 'cnx-claude' }, provider: 'claude', model: 'claude-opus-4-8' } }, provider: 'claude', model: 'claude-opus-4-8' } as any
+const ctx = { agent: { id, config: { kind: 'user', tools: { shell: true, remoteComputers: true } }, resolved: { connection: { id: 'cnx-claude' }, provider: 'claude', model: 'claude-opus-4-8' } }, sessionId: 'no-session', provider: 'claude', model: 'claude-opus-4-8' } as any
 const tools = scheduleTools(ctx)
 const slug = 'daily-research'
 
 const BODY = ['Run the daily research.', '', '1. Map both sources.', '2. Scrape only the unseen listings.', '3. Save exactly 10 ideas.'].join('\n')
 
-async function run(name: string, args: Record<string, unknown>): Promise<string> {
-    return (await (tools[name] as any).execute(args, {} as any)) as string
+async function run(name: string, args: Record<string, unknown>, from = tools): Promise<string> {
+    return (await from[name].execute!(args, { toolCallId: 'c', messages: [] })) as string
 }
 
 beforeEach(async () => {
@@ -156,6 +157,55 @@ describe('a promise of the Chief of Staff', () => {
     })
 })
 
+describe('a routine created from a chat (RER-1186)', () => {
+    const create = async (input: Record<string, unknown>, from: Record<string, unknown> = {}, agentId = id) => {
+        const chat = await createSession(agentId, 'Test the export', undefined, 'dashboard')
+        const own = scheduleTools({ ...ctx, agent: { ...ctx.agent, id: agentId, config: agentId === id ? ctx.agent.config : { kind: 'foreman' } }, sessionId: chat.id, ...from })
+        const res = await run('schedule_create', { description: 'x', body: 'Run the export test again.', ...input }, own)
+        return { res, chat }
+    }
+    const IN_TEN = '2026-12-15T10:10:00.000Z'
+
+    it('creates nothing until the coworker says where its runs go', async () => {
+        for (const timing of [{ runAt: IN_TEN }, { cron: '*/10 * * * *' }]) {
+            const { res } = await create({ name: 'Undecided', ...timing })
+            expect(res).toMatch(/^Nothing created: you are in a chat, so say where its runs go\..*ask the person first\.$/)
+            expect(scheduleExists(id, 'undecided')).toBe(false)
+        }
+    })
+
+    it('carries on that chat when the coworker says so', async () => {
+        const { res, chat } = await create({ name: 'Retest', runAt: IN_TEN, inThisConversation: true })
+        expect(res).toBe('Created schedule retest: it runs in this conversation')
+        expect((await readSchedule(id, 'retest')).conversationId).toBe(chat.id)
+        expect(await run('schedule_get', { slug: 'retest' })).toContain('Runs in the conversation it was created from')
+        const { chat: watched } = await create({ name: 'Watch here', cron: '*/10 * * * *', inThisConversation: true })
+        expect((await readSchedule(id, 'watch-here')).conversationId).toBe(watched.id)
+    })
+
+    it('runs in a thread of its own when the coworker says so, even once', async () => {
+        await create({ name: 'Elsewhere', runAt: IN_TEN, inThisConversation: false })
+        expect((await readSchedule(id, 'elsewhere')).conversationId).toBeNull()
+        await create({ name: 'Digest', cron: '0 8 * * *', inThisConversation: false })
+        expect((await readSchedule(id, 'digest')).conversationId).toBeNull()
+    })
+
+    it("never carries on a routine's own thread nor a call from another coworker", async () => {
+        const thread = await createSession(id, 'schedule: daily', undefined, 'schedule')
+        const fromThread = scheduleTools({ ...ctx, sessionId: thread.id })
+        expect(await run('schedule_create', { name: 'From a thread', description: 'x', body: 'y', runAt: IN_TEN, inThisConversation: true }, fromThread)).toBe('Created schedule from-a-thread: it runs in a thread of its own, as this is no chat with a person')
+        expect((await readSchedule(id, 'from-a-thread')).conversationId).toBeNull()
+        await create({ name: 'Called', runAt: IN_TEN }, { called: true })
+        expect((await readSchedule(id, 'called')).conversationId).toBeNull()
+    })
+
+    it('carries on the chat of the Chief of Staff too, which then answers there instead of checking in', async () => {
+        const { res, chat } = await create({ name: 'Remind me', runAt: IN_TEN, checkIn: true, inThisConversation: true }, {}, 'foreman')
+        expect(res).toBe('Created schedule remind-me: it runs in this conversation')
+        expect(await readSchedule('foreman', 'remind-me')).toMatchObject({ conversationId: chat.id, checkIn: true })
+    })
+})
+
 function computer(settings: Partial<RemoteComputerView['settings']> = {}): RemoteComputerView {
     return {
         id: 'c1',
@@ -169,7 +219,7 @@ function computer(settings: Partial<RemoteComputerView['settings']> = {}): Remot
         protocol: 1,
         capabilities: ['shell', 'jobs'],
         facts: null,
-        settings: { mode: 'remember', unattended: true, allowedPrograms: ['python3'], allowedFolders: [], screenAlways: false, ...settings },
+        settings: { mode: 'remember', unattended: true, allowedPrograms: ['python3'], allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [], ...settings },
         runningJobs: 0,
     }
 }

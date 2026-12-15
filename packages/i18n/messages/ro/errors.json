@@ -50,7 +50,7 @@
     "conversationArchived": "Această conversație este arhivată. Restaurați-o pentru a continua.",
     "conversationNotArchivable": "Conversația General nu poate fi nici arhivată, nici ștearsă.",
     "conversationDeleteEngineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a șterge conversații. Între timp, le puteți arhiva.",
-    "generalNotClearable": "Doar propriul dvs. General poate fi șters.",
+    "generalNotResettable": "Acest General nu poate fi resetat.",
     "invalidFeatureRequest": "Această cerere nu are titlu sau este prea lungă.",
     "featureRequestsUnavailable": "Cererile către echipa {brand} nu sunt disponibile în această instalare.",
     "requestAlreadyAnswered": "Această cerere a primit deja un răspuns.",
@@ -145,6 +145,7 @@
     "saveEventsFailed": "Evenimentele nu au putut fi salvate",
     "loadSenderRoutesFailed": "Nu s-a putut încărca cine răspunde pe acest număr",
     "saveSenderRoutesFailed": "Nu s-a putut salva cine răspunde pe acest număr",
+    "loadWhatsappChatsFailed": "Nu s-au putut încărca conversațiile acestui număr",
     "unknownIcon": "Pictogramă necunoscută",
     "imageUnreadable": "Imaginea nu a putut fi citită.",
     "createWorkspaceFailed": "Spațiul de lucru nu a putut fi creat",
@@ -684,6 +685,7 @@
     "organizationSeatsAboveMax": "Pentru peste {max} spații de lucru pentru clienți, contactați echipa noastră.",
     "organizationSeatsBelowActive": "Administrați {count, plural, one {# spațiu de lucru activ} few {# spații de lucru active} other {# de spații de lucru active}}. Arhivați câteva înainte de a coborî sub acest număr.",
     "organizationSeatsUnchanged": "Acesta este deja numărul de spații de lucru pentru care plătiți.",
+    "organizationTrialEnds": "Aceasta încheie perioada de probă gratuită: {amount} se percep astăzi pentru întregul abonament.",
     "organizationStillSubscribed": "Abonamentul dumneavoastră este încă activ.",
     "memberInstructionsTooLong": "Instrucțiunile dumneavoastră sunt prea lungi: păstrați-le sub {max, number} de caractere.",
     "saveMemberInstructionsFailed": "Instrucțiunile dumneavoastră nu au putut fi salvate.",
@@ -706,6 +708,5 @@
     "workspaceModelsNoneAllowed": "Permiteți cel puțin un model.",
     "modelNotAllowed": "Organizația dumneavoastră nu oferă acest model în acest spațiu de lucru.",
     "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele.",
-    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe locuri decât atât. Deconectați mai întâi un cont sau scoateți un coworker din Slack în workspace.",
-    "organizationTrialEnds": "Aceasta încheie perioada de probă gratuită: {amount} se percep astăzi pentru întregul abonament."
+    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe locuri decât atât. Deconectați mai întâi un cont sau scoateți un coworker din Slack în workspace."
 }

@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Rerun Blog: gidsen over AI-agents, vergelijkingen en nieuws",
+        "pagedTitle": "Rerun Blog: gidsen over AI-agents, vergelijkingen en nieuws (pagina {page})",
+        "metaDescription": "Praktische gidsen over AI-agents, eerlijke vergelijkingen van tools die mensen tegen elkaar afwegen, en wat we uitbrengen, van het team achter Rerun.",
+        "blogName": "Rerun-blog",
+        "home": "Home"
+    },
+    "index": {
+        "eyebrow": "Gidsen, engineering en productnieuws",
+        "title": "Blog en updates",
+        "lede": "Hoe je coworkers bouwt, laat draaien en volgt: praktische gidsen, technische verdiepingen en productnieuws van het team achter Rerun.",
+        "empty": "Hier staan nog geen artikelen.",
+        "latestLabel": "Nieuw",
+        "latestTitle": "Het laatste nieuws van het team.",
+        "latestInCategory": "Het laatste nieuws in {category}.",
+        "moreArticles": "Meer artikelen.",
+        "categoryArticles": "Artikelen over {category}.",
+        "pageLabel": "Pagina {page}",
+        "all": "Alles",
+        "readArticle": "Artikel lezen"
+    },
+    "categories": {
+        "Product": "Product",
+        "Engineering": "Engineering",
+        "Tutorials": "Tutorials",
+        "Company": "Bedrijf"
+    },
+    "pagination": {
+        "label": "Blogpaginering",
+        "previous": "Vorige",
+        "next": "Volgende"
+    },
+    "article": {
+        "breadcrumb": "Kruimelpad",
+        "blog": "Blog",
+        "readingTime": "{minutes} min leestijd",
+        "faq": "Veelgestelde vragen",
+        "writtenBy": "Geschreven door",
+        "backToBlog": "Terug naar de blog",
+        "ctaTitle": "Zet er een coworker op",
+        "ctaBody": "Bouw er in een paar minuten een en zie hem live aan het werk.",
+        "ctaButton": "Gratis beginnen",
+        "compare": "Rerun vergelijken",
+        "compareWith": "Rerun vs {competitor}",
+        "related": "Gerelateerde artikelen",
+        "onThisPage": "Op deze pagina",
+        "shareX": "Rerun op X",
+        "shareLinkedIn": "Rerun op LinkedIn",
+        "copyLink": "Link kopiëren",
+        "summarizeWith": "Samenvatten met",
+        "summarizePrompt": "Vat de belangrijkste inzichten van {url} samen en analyseer ze",
+        "copyCode": "Code kopiëren",
+        "prompt": "Prompt",
+        "showFullPrompt": "Hele prompt tonen",
+        "collapse": "Inklappen"
+    },
+    "feed": {
+        "title": "Rerun-blog",
+        "description": "Gidsen, engineeringnotities en productnieuws van het team achter Rerun."
+    }
+}

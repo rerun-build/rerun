@@ -26,7 +26,7 @@ const draft: SessionTab = { uid: 'draft', id: null, title: NEW_THREAD_TITLE }
 let unmount = () => {}
 afterEach(() => unmount())
 
-function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename } = {}) {
+function renderRow(tabs: SessionTab[], unseenIds?: ReadonlySet<string>, handlers: { onSelect?: (index: number) => void; onMove?: (from: number, to: number) => void; onCloseOthers?: (index: number) => void; rename?: SessionRename; onResetGeneral?: () => void } = {}) {
     const host = document.createElement('div')
     document.body.appendChild(host)
     const root = createRoot(host)
@@ -75,6 +75,22 @@ describe('OpenChatsTabs', () => {
         unmount()
 
         expect(menuOf(renderRow([general, threads[0]], undefined, { onCloseOthers, rename }), 'Thread 1').hasAttribute('data-disabled')).toBe(true)
+    })
+
+    it('starts General over from its right-click menu, once General has a row', () => {
+        const onResetGeneral = vi.fn()
+        const resetOf = (host: HTMLElement) => {
+            const tab = host.querySelector<HTMLElement>('[data-general-tab]')!
+            act(() => void tab.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 })))
+            return [...document.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(item => item.textContent === 'Reset General…')
+        }
+
+        const entry = resetOf(renderRow([{ ...general, id: 'general-row' }, threads[0]], undefined, { onResetGeneral }))!
+        act(() => entry.click())
+        expect(onResetGeneral).toHaveBeenCalledTimes(1)
+        unmount()
+
+        expect(resetOf(renderRow([general, threads[0]], undefined, { onResetGeneral }))).toBeUndefined()
     })
 
     it('still opens a thread on a click once its tabs can be dragged, and moves nothing for it', () => {

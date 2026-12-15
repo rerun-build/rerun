@@ -779,7 +779,39 @@
             "unlistedTitle": "上記にない番号",
             "unlistedHint": "顧客、仕入先、新しい相手",
             "everyone": "この番号のすべてのコワーカー",
-            "nobody": "誰も応答しない（無視）"
+            "nobody": "誰も応答しない（無視）",
+            "coworkers": "コワーカー",
+            "reach": "{total}件中{seen}件のチャットを閲覧",
+            "readOnly": "読み取り専用",
+            "coworkersHint": "各コワーカーが読む内容と応答の有無",
+            "sendersHint": "メッセージで選んだコワーカーが起動します",
+            "anyoneElseHint": "その他すべての送信元番号"
+        },
+        "access": {
+            "seesOf": "{total}件中{count}件のチャットを閲覧",
+            "hideAll": "すべて非表示",
+            "showAll": "すべて表示",
+            "hide": "{name}を非表示",
+            "show": "{name}を表示",
+            "keyword": "キーワード",
+            "removeKeyword": "{word}を削除",
+            "anyWord": "すべての語句",
+            "anyType": "すべての種類",
+            "type": {
+                "text": "テキスト",
+                "voice": "音声",
+                "document": "ドキュメント",
+                "image": "画像"
+            },
+            "canReply": "応答可能",
+            "wakesOn": "起動条件",
+            "wakesOnHint": "一致するメッセージのみ",
+            "chats": "読むチャット",
+            "chatsHint": "非表示のチャットは非公開のままです",
+            "replies": "応答",
+            "repliesHint": "オフにすると読むだけです",
+            "group": "グループ",
+            "noChats": "チャットはまだありません"
         }
     },
     "subscriptionOffer": {

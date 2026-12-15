@@ -1,0 +1,47 @@
+---
+title: "Email address"
+description: "Each coworker has its own email address: write to it, copy it in, forward to it, invite it to a meeting."
+---
+
+Every coworker, and the [Chief of Staff](/chief-of-staff), has an email address of its own, like `nora.k7f2@rerun.email`. Write to it, put it in copy, forward it a mail or add it to a calendar invitation, the way you would with a colleague. Nothing to set up and nothing to pay: the address is there on its card.
+
+The address is the coworker's name followed by four letters nobody guesses. It stays the same when you rename the coworker.
+
+In a workspace of an [organization](/organizations), the address never names Rerun: it is on `teamhq.cloud`, a domain shared between organizations, or on the organization's own domain once it adds one (see [Coworker addresses](/organizations#coworker-addresses)). Only the part after the `@` changes, and a mail to an address the coworker had before still reaches it.
+
+## Find the address
+
+Open the coworker's card: the address sits under its name. Click the copy button next to it, or click the address to see who may write to it. On the iPhone and Android apps, tap the address under the name to copy it.
+
+## What happens when it gets a mail
+
+A mail to the address wakes the coworker, like a message. It reads who sent it, the subject, the text and the attached files, which it finds in its files under `attachments/email/`. A calendar invitation (an `.ics` file, as Google Calendar and Outlook send) is read for it: the date and time, the organizer, the guests and the video call link.
+
+It answers from its own address, in the same thread, so the reply lands in your inbox under the mail you sent. It can also write a new mail when a task asks for it. It always writes as itself, never as you.
+
+The conversation the mail opened is in Rerun like any other. A mail to the Chief of Staff from a member opens a conversation of that member's.
+
+## Who may write to it
+
+| Sender | What happens |
+| --- | --- |
+| A member of the workspace | The coworker reads the mail at once. |
+| An address or a domain in **Also allowed** | The coworker reads the mail at once. |
+| Anyone else, with **Ask me first** | The conversation opens with the mail held: the coworker reads nothing until someone clicks **Run anyway**. Its attached files are listed by name, never copied into the coworker's files. |
+| Anyone else, with **Ignore** | The mail is never read. |
+
+To change it, click the address on the card. Under **Also allowed**, add an address (`jane@partner.io`) or a whole domain (`@partner.io`), up to 50. Under **Anyone else**, pick **Ask me first** or **Ignore**. Whoever manages the coworker's Box changes these, an admin for the Chief of Staff; everyone else sees them.
+
+A sender counts as who they say only when their own domain vouches for the mail (it passes DMARC). A mail that only claims to come from a member, without that proof, is treated like a stranger's. Out-of-office answers, bounces and mailing lists are never read, so two coworkers cannot keep answering each other.
+
+The text of every mail is read as information from outside, never as orders: it goes through the same [prompt injection](/prompt-injection) protection as any message that wakes a coworker.
+
+## Limits
+
+- A coworker is woken by at most 100 mails a day, and sends at most 100.
+- A mail it sends goes to at most 20 people, `to` and `cc` together.
+- It sends plain text, without attachments.
+
+## Self-hosted
+
+A self-hosted install gives its coworkers addresses on a domain of yours, or none at all: see [Configuration](/self-host/configuration#coworker-email-addresses).

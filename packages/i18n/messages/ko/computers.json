@@ -18,7 +18,7 @@
         "noKeychain": "이 시스템에는 키체인이 없어요. 연결 정보는 내 계정만 읽을 수 있는 파일에 보관돼요.",
         "screen": {
             "label": "화면 제어",
-            "hint": "동료가 선택한 창 하나를 사용할 수 있어요. 매번 허용이 필요해요",
+            "hint": "동료가 선택한 창 하나를 사용할 수 있어요. 허용이 필요해요",
             "allowed": "허용됨",
             "openSettings": "시스템 설정 열기",
             "missing": "목록에서 {brand}을(를) 켠 다음 여기로 돌아오세요. 그 전까지 동료의 요청은 거부돼요.",
@@ -91,8 +91,31 @@
         "nothingAllowed": "아직 없어요. 대화의 승인 요청에서 “항상 허용”을 선택하세요.",
         "interpreterWarning": "인터프리터를 허용하면 그 인터프리터가 실행하는 모든 코드가 허용돼요",
         "stopAllowing": "{label} 허용 중지",
+        "coworkers": {
+            "title": "동료별",
+            "everyoneElse": "나머지 모든 동료의 모드: {mode}",
+            "add": "동료 추가",
+            "pick": "동료 선택",
+            "allListed": "모든 동료가 목록에 있어요",
+            "modeFor": "이 컴퓨터에서 {name}의 승인 모드",
+            "untilFor": "{name}의 모드 유지 기간",
+            "remove": "{name}: 컴퓨터 모드로 되돌리기",
+            "durations": {
+                "none": "종료일 없음",
+                "hour": "1시간 동안",
+                "tonight": "오늘 밤까지",
+                "week": "7일 동안"
+            },
+            "noEnd": "종료일 없음",
+            "ends": "종료: {when}",
+            "ended": "종료됨",
+            "exclusions": "항상 묻기",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "항상 묻는 프로그램이나 폴더 추가",
+            "stopAsking": "{label} 묻기 중지"
+        },
         "screen": "화면",
-        "screenOn": "켜짐. 동료가 창 하나를 사용할 수 있고, 매번 허용이 필요해요.",
+        "screenOn": "켜짐. 동료가 창 하나를 사용할 수 있고, 허용이 필요해요.",
         "screenOff": "꺼짐. 이 컴퓨터의 {brand} 앱에서만 켤 수 있어요.",
         "screenUnsupported": "Linux에서는 아직 지원하지 않아요. 동료가 Mac이나 Windows PC의 화면을 사용할 수 있어요.",
         "machine": "머신",
@@ -105,7 +128,13 @@
         "removeTitle": "{name} 삭제할까요?",
         "removeBody": "동료는 더 이상 이 컴퓨터에서 아무것도 실행하지 않아요. 규칙은 삭제되고, 데스크톱 앱에서 다시 연결할 수 있어요.",
         "removeConfirm": "삭제",
-        "jobs": "작업"
+        "jobs": "작업",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "{time}까지",
+            "always": "항상",
+            "remove": "{app} 허용 중지"
+        }
     },
     "linkDialog": {
         "title": "이 컴퓨터 연결",

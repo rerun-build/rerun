@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "Mobiele app downloaden",
+        "cornerTitle": "Je coworkers op je telefoon",
+        "scanShort": "Scan met je telefoon",
+        "action": "Download de app",
+        "dismiss": "Niet nu"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Korte video's om meer uit je coworkers te halen.",

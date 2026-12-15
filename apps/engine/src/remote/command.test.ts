@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alwaysAllowFor, analyzeCommand, programName, shellOfComputer } from '@rerun/contracts'
+import { alwaysAllowFor, analyzeCommand, heldPrograms, programName, shellOfComputer } from '@rerun/contracts'
 import { commandVerdict } from './policy.js'
 
 const programsOf = (command: string, shell: 'posix' | 'powershell' = 'posix') => analyzeCommand(command, shell).programs
@@ -109,8 +109,25 @@ describe('alwaysAllowFor', () => {
     })
 })
 
+describe('heldPrograms', () => {
+    it('holds a command back by its program, or by its program and some of its words', () => {
+        expect(heldPrograms('git push origin main', ['git push'])).toEqual(['git push'])
+        expect(heldPrograms('git -C repo push', ['git push'])).toEqual(['git push'])
+        expect(heldPrograms('git status', ['git push'])).toEqual([])
+        expect(heldPrograms('ls && git status', ['git', 'rsync'])).toEqual(['git'])
+        expect(heldPrograms('FOO=1 rsync -a a b > log', ['rsync'])).toEqual(['rsync'])
+        expect(heldPrograms('echo git push', ['git push'])).toEqual([])
+    })
+
+    it('names a program the way the shell does', () => {
+        expect(heldPrograms('git.exe push', ['Git.exe'], 'powershell')).toEqual(['Git.exe'])
+        expect(heldPrograms('Git push', ['git'])).toEqual(['git'])
+        expect(heldPrograms('ls D:\\', ['get-childitem'], 'powershell')).toEqual(['get-childitem'])
+    })
+})
+
 describe('commandVerdict', () => {
-    const view = (mode: 'ask' | 'remember' | 'full', allowedPrograms: string[] = [], shell = 'zsh') => ({ settings: { mode, unattended: true, allowedPrograms, allowedFolders: [], screenAlways: false }, facts: { shell } as never })
+    const view = (mode: 'ask' | 'remember' | 'full', allowedPrograms: string[] = [], shell = 'zsh') => ({ settings: { mode, unattended: true, allowedPrograms, allowedFolders: [], screenAlways: false, screenGrants: [], coworkers: [], askAlways: [] }, facts: { shell } as never })
 
     it('lets nothing through on "ask every time"', () => {
         expect(commandVerdict(view('ask', ['ffmpeg']), 'ffmpeg -version').allowed).toBe(false)

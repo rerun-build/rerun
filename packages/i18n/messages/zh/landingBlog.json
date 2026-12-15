@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Rerun 博客：AI 智能体指南、产品对比与产品动态",
+        "pagedTitle": "Rerun 博客：AI 智能体指南、产品对比与产品动态（第 {page} 页）",
+        "metaDescription": "AI 智能体实用指南、对常见工具的客观对比，以及我们的最新发布，来自 Rerun 团队。",
+        "blogName": "Rerun 博客",
+        "home": "首页"
+    },
+    "index": {
+        "eyebrow": "指南、工程与产品动态",
+        "title": "博客与动态",
+        "lede": "如何搭建、运行和监督同事：来自 Rerun 团队的实用指南、工程深度文章和产品动态。",
+        "empty": "这里还没有文章。",
+        "latestLabel": "最新",
+        "latestTitle": "团队的最新内容。",
+        "latestInCategory": "{category}的最新内容。",
+        "moreArticles": "更多文章。",
+        "categoryArticles": "{category}文章。",
+        "pageLabel": "第 {page} 页",
+        "all": "全部",
+        "readArticle": "阅读文章"
+    },
+    "categories": {
+        "Product": "产品",
+        "Engineering": "工程",
+        "Tutorials": "教程",
+        "Company": "公司"
+    },
+    "pagination": {
+        "label": "博客分页",
+        "previous": "上一页",
+        "next": "下一页"
+    },
+    "article": {
+        "breadcrumb": "面包屑导航",
+        "blog": "博客",
+        "readingTime": "阅读约 {minutes} 分钟",
+        "faq": "常见问题",
+        "writtenBy": "作者",
+        "backToBlog": "返回博客",
+        "ctaTitle": "交给同事来办",
+        "ctaBody": "几分钟即可创建，并实时查看它工作。",
+        "ctaButton": "免费开始",
+        "compare": "对比 Rerun",
+        "compareWith": "Rerun 与 {competitor}",
+        "related": "相关文章",
+        "onThisPage": "本页内容",
+        "shareX": "Rerun 的 X",
+        "shareLinkedIn": "Rerun 的 LinkedIn",
+        "copyLink": "复制链接",
+        "summarizeWith": "用以下工具总结",
+        "summarizePrompt": "总结并分析 {url} 的关键要点",
+        "copyCode": "复制代码",
+        "prompt": "提示词",
+        "showFullPrompt": "显示完整提示词",
+        "collapse": "收起"
+    },
+    "feed": {
+        "title": "Rerun 博客",
+        "description": "来自 Rerun 团队的指南、工程笔记和产品动态。"
+    }
+}

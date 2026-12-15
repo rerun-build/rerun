@@ -80,11 +80,24 @@ export function openScreenSession(ctx: RunContext, fields: Pick<ScreenSession, '
     return session
 }
 
+// The computers whose screen the person took back during a run (moved the mouse, pressed Stop): a
+// window they kept for longer no longer serves that run without a new yes.
+const takenBackByRun = new WeakMap<RunContext, Set<string>>()
+
+export function noteScreenTakenBack(run: RunContext, computerId: string): void {
+    const taken = takenBackByRun.get(run) ?? new Set<string>()
+    taken.add(computerId)
+    takenBackByRun.set(run, taken)
+}
+
+export const screenTakenBackInRun = (run: RunContext, computerId: string): boolean => takenBackByRun.get(run)?.has(computerId) ?? false
+
 // The session is over for good: its card is spent, and the next call of the coworker reads why.
 export function markScreenEnded(session: ScreenSession, reason: RemoteScreenEndReason): void {
     if (session.ended) return
     session.ended = reason
     spend(session.card)
+    if (reason === 'taken_back' || reason === 'stopped') noteScreenTakenBack(session.run, session.computerId)
 }
 
 export function forgetScreenSession(session: ScreenSession): void {

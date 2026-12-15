@@ -18,7 +18,7 @@
         "noKeychain": "Dieses System hat keinen Schlüsselbund: Die Verknüpfung liegt in einer Datei, die nur dein Konto lesen kann.",
         "screen": {
             "label": "Bildschirmsteuerung",
-            "hint": "Ein Coworker darf ein Fenster nutzen, das du wählst, jedes Mal mit deiner Freigabe",
+            "hint": "Ein Coworker darf ein Fenster nutzen, das du wählst, mit deiner Freigabe",
             "allowed": "Erlaubt",
             "openSettings": "Systemeinstellungen öffnen",
             "missing": "Aktiviere {brand} in der Liste und komm dann hierher zurück. Bis dahin werden Coworker abgelehnt.",
@@ -91,8 +91,31 @@
         "nothingAllowed": "Noch nichts. Wähle „Immer erlauben“ bei einer Freigabe im Chat.",
         "interpreterWarning": "Einen Interpreter zu erlauben erlaubt jeden Code, den er ausführt",
         "stopAllowing": "{label} nicht mehr erlauben",
+        "coworkers": {
+            "title": "Pro Coworker",
+            "everyoneElse": "Alle anderen Coworker folgen {mode}",
+            "add": "Coworker hinzufügen",
+            "pick": "Coworker auswählen",
+            "allListed": "Alle Coworker sind aufgelistet",
+            "modeFor": "Freigabemodus von {name} auf diesem Computer",
+            "untilFor": "Wie lange {name} den Modus behält",
+            "remove": "Zurück zum Modus des Computers für {name}",
+            "durations": {
+                "none": "Ohne Enddatum",
+                "hour": "Für 1 Stunde",
+                "tonight": "Bis heute Abend",
+                "week": "Für 7 Tage"
+            },
+            "noEnd": "Ohne Enddatum",
+            "ends": "Endet {when}",
+            "ended": "Beendet",
+            "exclusions": "Fragt immer",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Programm oder Ordner hinzufügen, der immer fragt",
+            "stopAsking": "Nicht mehr nach {label} fragen"
+        },
         "screen": "Bildschirm",
-        "screenOn": "An. Ein Coworker darf ein Fenster dieses Computers nutzen, jedes Mal mit einer Freigabe.",
+        "screenOn": "An. Ein Coworker darf ein Fenster dieses Computers nutzen, mit deiner Freigabe.",
         "screenOff": "Aus. Er lässt sich nur in der {brand}-App dieses Computers einschalten.",
         "screenUnsupported": "Unter Linux noch nicht. Coworker können den Bildschirm eines Mac oder Windows-PCs nutzen.",
         "machine": "Gerät",
@@ -105,7 +128,13 @@
         "removeTitle": "{name} entfernen?",
         "removeBody": "Coworker führen darauf nichts mehr aus. Seine Regeln werden vergessen, und er lässt sich über die Desktop-App wieder verknüpfen.",
         "removeConfirm": "Entfernen",
-        "jobs": "Jobs"
+        "jobs": "Jobs",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Bis {time}",
+            "always": "Immer",
+            "remove": "{app} nicht mehr erlauben"
+        }
     },
     "linkDialog": {
         "title": "Diesen Computer verknüpfen",

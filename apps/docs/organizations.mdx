@@ -278,6 +278,24 @@ The emails your clients receive (sign-in codes, invitations, alerts) carry your 
 
 If the records of a sending domain stop being right, your emails go back to the shared address until you fix them. **Remove** is in the **...** menu of the domain, and sends your emails from the shared address again.
 
+### Coworker addresses
+
+Every coworker of your clients has an [email address](/agents/email) of its own. Under **Coworker addresses**, the page shows the domain they are on: until you add one of your own, `teamhq.cloud`, shared between organizations, like `nora.k7f2@teamhq.cloud`.
+
+<Steps>
+  <Step title="Add the domain">
+    Click **Use your domain**, then enter a subdomain that receives no mail yet, like `agents.acme.com`. A bare domain like `acme.com` is refused: its mail would stop reaching your own inboxes. It is a second domain, apart from the one your emails leave from.
+  </Step>
+  <Step title="Publish the records">
+    The console shows the DNS records to add: the ones that let the domain send, and an MX record that brings the mail sent to your coworkers. Use the priority shown next to each MX record.
+  </Step>
+  <Step title="Check">
+    Click **Check now**. Once the records are read, every coworker of every workspace of yours is on your domain, like `nora.k7f2@agents.acme.com`. The part before the `@` stays the same, and mail to the shared address still reaches the coworker. The console checks the domain again every hour.
+  </Step>
+</Steps>
+
+**Remove**, in the **...** menu of the domain, puts your coworkers back on the shared domain.
+
 ### Published pages
 
 The pages and files your clients' coworkers publish each get an address of their own. Under **Published pages**, the page shows where they open: until you add a domain of your own, `your-page.sharedpage.space`, a domain shared between organizations that never names Rerun and is never the one your clients sign in at.

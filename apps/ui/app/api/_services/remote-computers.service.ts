@@ -1,20 +1,20 @@
 import 'server-only'
 import { createHash, randomBytes } from 'node:crypto'
 
-import { REMOTE_COMPUTER_TOKEN_PREFIX, REMOTE_WS_PATH, computerHandleOf, remoteHandleFromName, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteComputerView, type RemoteJob, type RemoteJobLogs, type RemoteOs } from '@rerun/contracts'
+import { FOREMAN_AGENT_ID, REMOTE_COMPUTER_TOKEN_PREFIX, REMOTE_WS_PATH, computerHandleOf, remoteHandleFromName, type RemoteComputerIdentity, type RemoteComputerRule, type RemoteComputerSettingsPatch, type RemoteComputerView, type RemoteJob, type RemoteJobLogs, type RemoteOs } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { engineSocketUrl } from '@/app/api/_services/engine-socket.service'
 import { buildBaseUrl } from '@/lib/engine/base-url'
 import { getEngineHealth, supportsRemoteComputers } from '@/lib/engine/client'
 import { mintRemoteTicket } from '@/lib/engine/engine-ticket'
-import { addRemoteComputerRule, deleteRemoteComputer, getRemoteJobLogs, getRemoteScreenCapture, listRemoteComputers, listRemoteJobs, stopRemoteJob, stopRemoteScreen, upsertRemoteComputer } from '@/lib/engine/remote-client'
+import { addRemoteComputerRule, deleteRemoteComputer, deleteRemoteScreenGrant, getRemoteJobLogs, getRemoteScreenCapture, listRemoteComputers, listRemoteJobs, stopRemoteJob, stopRemoteScreen, upsertRemoteComputer } from '@/lib/engine/remote-client'
 import { getSessionEngineContext } from '@/app/api/_services/chat.service'
 import { EngineRequestError } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectAll, selectCount, selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 // The computers people link to a workspace from the desktop app. The hub holds who they are and the
 // token each app keeps (its hash only); the workspace's engine holds the socket, the rules and the
@@ -181,7 +181,9 @@ async function requireComputersEngine(workspaceId: number): Promise<EngineConnec
 export async function updateComputerSettings(workspaceId: number, computerId: string, settings: RemoteComputerSettingsPatch): Promise<RemoteComputerView> {
     const row = await liveRow(workspaceId, computerId)
     const conn = await requireComputersEngine(workspaceId)
-    return upsertRemoteComputer(conn, row.id, { handle: row.handle, name: row.name, settings })
+    const forEngine = settings.coworkers ? { ...settings, coworkers: renamed(settings.coworkers, (await agentIdMaps(workspaceId)).toEngine) } : settings
+    const [view] = await withHubAgentIds(workspaceId, [await upsertRemoteComputer(conn, row.id, { handle: row.handle, name: row.name, settings: forEngine })])
+    return view!
 }
 
 // An "always allow" answered on a card: written before the answer goes to the coworker, so the run
@@ -193,7 +195,34 @@ export async function addComputerRule(workspaceId: number, computerId: string, r
     return addRemoteComputerRule(conn, row.id, rule)
 }
 
+// A window kept for a coworker, taken off by its id.
+export async function removeScreenGrant(workspaceId: number, computerId: string, grantId: string): Promise<RemoteComputerView> {
+    const row = await liveRow(workspaceId, computerId)
+    const conn = await requireComputersEngine(workspaceId)
+    return deleteRemoteScreenGrant(conn, row.id, grantId)
+}
+
 export type WorkspaceComputer = RemoteComputerRow & { view: RemoteComputerView | null }
+
+type CoworkerApprovals = RemoteComputerView['settings']['coworkers']
+
+// The engine knows a coworker by its own id, the apps by the hub's. The Chief of Staff is `foreman` on
+// both, though its row of `agents` has an id of its own. An id with no match (a coworker deleted
+// since) is kept as it is.
+async function agentIdMaps(workspaceId: number): Promise<{ toEngine: Map<string, string>; toHub: Map<string, string> }> {
+    const { data, error } = await selectMany(createServiceRoleClient(), 'agents', ['id', 'engine_agent_id'] as const, { workspace_id: workspaceId })
+    if (error) throw new Error(error.message)
+    const pairs = (data ?? []).flatMap(agent => (agent.engine_agent_id && agent.engine_agent_id !== FOREMAN_AGENT_ID ? [[agent.id, agent.engine_agent_id] as const] : []))
+    return { toEngine: new Map(pairs), toHub: new Map(pairs.map(([hub, engine]) => [engine, hub])) }
+}
+
+const renamed = (coworkers: CoworkerApprovals, ids: Map<string, string>): CoworkerApprovals => coworkers.map(approval => ({ ...approval, agentId: ids.get(approval.agentId) ?? approval.agentId }))
+
+async function withHubAgentIds(workspaceId: number, views: RemoteComputerView[]): Promise<RemoteComputerView[]> {
+    if (!views.some(view => view.settings.coworkers.length > 0)) return views
+    const { toHub } = await agentIdMaps(workspaceId)
+    return views.map(view => ({ ...view, settings: { ...view.settings, coworkers: renamed(view.settings.coworkers, toHub) } }))
+}
 
 // What the hub knows, with what the engine says of each computer now. `engine` is false when the
 // box did not answer: every computer then reads offline rather than as it was last seen.
@@ -216,7 +245,8 @@ export async function listWorkspaceComputers(workspaceId: number): Promise<{ com
         const view = await syncToEngine(workspaceId, row).catch(() => null)
         if (view) byId.set(row.id, view)
     }
-    return { computers: rows.map(row => ({ ...row, view: byId.get(row.id) ?? null })), engine: 'ok' }
+    const hubViews = new Map((await withHubAgentIds(workspaceId, [...byId.values()])).map(view => [view.id, view]))
+    return { computers: rows.map(row => ({ ...row, view: hubViews.get(row.id) ?? null })), engine: 'ok' }
 }
 
 // A box that could not be told of an unlink (it was away, or the call failed) still lists the

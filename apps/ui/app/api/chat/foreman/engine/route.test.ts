@@ -5,7 +5,7 @@ import { GeneralAlreadyOpenError, recordMessageSent, resolveAgentTarget } from '
 import { startChat } from '@/lib/chat/start-chat'
 import { cancelRun } from '@/lib/engine/client'
 import { isPhoneStepPending } from '@rerun/cloud/phone.server'
-import { cancelForemanSessionRuns, copyToShippedForemanRow, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
+import { cancelForemanSessionRuns, copyToShippedForemanRow, engineSessionOf, findForemanGeneral, loadForemanConversation, loadForemanConversationById, startEngineConversation } from '@/lib/foreman/conversation'
 import { foremanEngineBrief } from '@/lib/foreman/engine-brief'
 import { readAnswers, writeAnswers } from '@/lib/foreman/profile'
 import { loadForemanState } from '@/lib/foreman/state'
@@ -254,6 +254,39 @@ describe('/api/chat/foreman/engine', () => {
             expect(copyToShippedForemanRow).toHaveBeenCalledWith('general')
             expect(startEngineConversation).not.toHaveBeenCalled()
             expect(response.headers.get('X-Session-Id')).toBe('general')
+        })
+
+        it('takes a message sent to a General reset meanwhile to the General of now, whatever kind the client names', async () => {
+            vi.mocked(engineSessionOf).mockResolvedValueOnce({ engineSessionId: 'engine-old', archived: true, formerGeneral: true })
+            vi.mocked(findForemanGeneral).mockResolvedValue({ id: 'general', engineSessionId: 'engine-general' })
+            vi.mocked(startChat).mockResolvedValue(engineStream('engine-general', 'run-3'))
+
+            const response = await POST(post({ kind: 'thread' }))
+
+            expect(vi.mocked(startChat).mock.calls[0][2]).toMatchObject({ sessionId: 'engine-general' })
+            expect(response.headers.get('X-Session-Id')).toBe('general')
+        })
+
+        it('opens a new General, under an id of its own, for a message sent to a General reset meanwhile', async () => {
+            vi.mocked(engineSessionOf).mockResolvedValueOnce({ engineSessionId: 'engine-old', archived: true, formerGeneral: true })
+            vi.mocked(findForemanGeneral).mockResolvedValue(null)
+            vi.mocked(startChat).mockResolvedValue(engineStream('engine-1', 'run-1'))
+
+            const response = await POST(post({ kind: 'general' }))
+
+            const [, newId, , , kind] = vi.mocked(startEngineConversation).mock.calls[0]
+            expect(kind).toBe('general')
+            expect(newId).not.toBe('session')
+            expect(response.headers.get('X-Session-Id')).toBe(newId)
+        })
+
+        it('still refuses a message to a thread archived by hand', async () => {
+            vi.mocked(engineSessionOf).mockResolvedValueOnce({ engineSessionId: 'engine-old', archived: true, formerGeneral: false })
+
+            const response = await POST(post({ kind: 'thread' }))
+
+            expect(response.status).toBe(409)
+            expect(startChat).not.toHaveBeenCalled()
         })
 
         it('starts the message over on the General another tab opened meanwhile, and stops the orphan run', async () => {

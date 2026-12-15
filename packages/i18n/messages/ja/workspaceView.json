@@ -83,5 +83,30 @@
         "failed": "チェックインが完了しませんでした",
         "running": "チェックイン中",
         "stopped": "チェックインを停止しました"
+    },
+    "glance": {
+        "kind": {
+            "question": "質問",
+            "approval": "承認",
+            "connector": "接続するアプリ",
+            "headsUp": "お知らせ",
+            "error": "エラー",
+            "mention": "メンション",
+            "done": "完了",
+            "waiting": "あなたの対応待ち"
+        },
+        "action": {
+            "approve": "承認",
+            "decline": "却下",
+            "markRead": "既読にする"
+        },
+        "openChat": "チャットを開く",
+        "working": "作業中 · {detail}",
+        "last": "最近 · {detail}",
+        "asleep": "スリープ中",
+        "paused": "一時停止中",
+        "nothing": "対応待ちはありません",
+        "replyTo": "{name}に返信…",
+        "send": "送信"
     }
 }

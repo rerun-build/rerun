@@ -153,5 +153,16 @@
         "askChief": "Chiedi al Chief of Staff",
         "openInRerun": "Apri in {brand}",
         "dismiss": "Nascondi"
+    },
+    "window": {
+        "keepInView": "Tieni in vista",
+        "move": "Trascina per spostare",
+        "enlarge": "Ingrandisci",
+        "shrink": "Riduci",
+        "minimize": "Riduci a icona",
+        "restore": "Ripristina",
+        "updated": "Aggiornato ora",
+        "blockedTitle": "{host} non può essere mostrato in {brand}",
+        "blockedHint": "Questo sito non permette ad altre app di mostrarlo. Aprilo nel browser."
     }
 }

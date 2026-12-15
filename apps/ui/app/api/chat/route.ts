@@ -136,7 +136,7 @@ export async function POST(request: Request) {
 
     // A tab that opens General before anyone spoke in it has no session id: the row may still exist,
     // written by another tab or another member a moment ago, and then it is the one to continue.
-    const general = body.kind === 'general' && !sessionId && !install
+    let general = body.kind === 'general' && !sessionId && !install
     if (general) {
         const existing = await findGeneralSession(agentId).catch(() => null)
         if (existing) sessionId = existing.id
@@ -161,8 +161,15 @@ export async function POST(request: Request) {
             console.warn(`[CHAT SESSION MISMATCH] agent=${agentId} session=${sessionId} owner=${existing.agentId}`)
             return sessionNotFound()
         }
-        if (existing.archived) return Response.json({ error: SESSION_ARCHIVED }, { status: 409 })
-        engineSessionId = existing.engineSessionId ?? undefined
+        if (existing.archived && (!existing.formerGeneral || install)) return Response.json({ error: SESSION_ARCHIVED }, { status: 409 })
+        if (existing.archived) {
+            // General was reset while this client still held it (an app build that predates the reset,
+            // a tab asleep through it): the message goes to General as it is now, or opens it.
+            const current = await findGeneralSession(agentId).catch(() => null)
+            general = true
+            sessionId = current?.id
+            engineSessionId = current?.engineSessionId ?? undefined
+        } else engineSessionId = existing.engineSessionId ?? undefined
     }
 
     const isNew = !sessionId

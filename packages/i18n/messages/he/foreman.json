@@ -18,16 +18,8 @@
     "history": {
         "title": "שיחות",
         "moreForGeneral": "עוד עבור כללי",
-        "clear": "ניקוי השיחה",
-        "clearEmpty": "אין עדיין מה לנקות",
-        "clearBusy": "יש להמתין עד שהתשובה תסתיים",
-        "clearOutdated": "יש לעדכן את המכונה של סביבת העבודה הזו כדי לנקות את כללי.",
-        "cleared": "כללי נוקתה",
-        "clearConfirm": {
-            "title": "לנקות את כללי?",
-            "description": "כל ההודעות בכללי נמחקות לצמיתות, עבורך ועבור {named, select, yes {{name}} other {ה-Chief of Staff שלך}}. השרשורים שלך נשארים.",
-            "confirm": "ניקוי"
-        }
+        "resetEmpty": "אין עדיין מה לאפס",
+        "resetBusy": "המתן לסיום התשובה"
     },
     "resize": "לשנות את גודל הצ'אט",
     "dock": {

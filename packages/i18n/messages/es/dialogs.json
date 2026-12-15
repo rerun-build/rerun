@@ -779,7 +779,39 @@
             "unlistedTitle": "Un número que no está en la lista",
             "unlistedHint": "Clientes, proveedores, contactos nuevos",
             "everyone": "Todos los coworkers del número",
-            "nobody": "Nadie, ignorarlo"
+            "nobody": "Nadie, ignorarlo",
+            "coworkers": "Coworkers",
+            "reach": "Ve {seen} de {total} chats",
+            "readOnly": "Solo lectura",
+            "coworkersHint": "Qué lee cada uno y si responde",
+            "sendersHint": "Sus mensajes despiertan al coworker elegido",
+            "anyoneElseHint": "Cualquier otro número que escriba"
+        },
+        "access": {
+            "seesOf": "Ve {count} de {total} chats",
+            "hideAll": "Ocultar todo",
+            "showAll": "Mostrar todo",
+            "hide": "Ocultar {name}",
+            "show": "Mostrar {name}",
+            "keyword": "Palabra clave",
+            "removeKeyword": "Quitar {word}",
+            "anyWord": "Cualquier palabra",
+            "anyType": "Cualquier tipo",
+            "type": {
+                "text": "Texto",
+                "voice": "Voz",
+                "document": "Documento",
+                "image": "Imagen"
+            },
+            "canReply": "Puede responder",
+            "wakesOn": "Se despierta con",
+            "wakesOnHint": "Solo los mensajes que coinciden",
+            "chats": "Chats que lee",
+            "chatsHint": "Un chat oculto sigue siendo privado",
+            "replies": "Responde",
+            "repliesHint": "Desactivado, solo lee",
+            "group": "Grupo",
+            "noChats": "Aún no hay chats"
         }
     },
     "subscriptionOffer": {

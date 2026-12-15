@@ -3,6 +3,9 @@
         "attach": "Ekle",
         "camera": "Kamera",
         "coworkers": "Coworker'lar",
+        "people": "Kişiler",
+        "coworkersAndPeople": "Coworker'lar ve kişiler",
+        "cantSee": "Erişimi yok: {box}",
         "discardRecording": "Kaydı sil",
         "files": "Dosyalar",
         "modelLabel": "Model: {model}",
@@ -47,9 +50,6 @@
                 "description": "Kısa soru, coworker'ınız çalışmaya devam eder"
             }
         },
-        "people": "Kişiler",
-        "coworkersAndPeople": "Coworker'lar ve kişiler",
-        "cantSee": "Erişimi yok: {box}",
         "defaultFor": "{name} için varsayılan"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "Mesajları kalıcı olarak silinir. Saklamak için bunun yerine arşivleyin.",
         "deleteTitle": "Bu konu silinsin mi?",
         "general": "Genel",
+        "generalActions": "Genel eylemleri",
         "identityLabel": "{name}, {title}",
         "newThread": "Yeni konu",
         "rename": "Yeniden adlandır",
         "renameConversation": "Sohbeti yeniden adlandır",
         "renameFailed": "Yeniden adlandırılamadı",
+        "resetConfirm": "Sıfırla",
+        "resetFailed": "Sıfırlanamadı",
+        "resetGeneral": "Genel’i sıfırla",
+        "resetMessage": "Sohbeti herkes için temizler.",
+        "resetMessageOwn": "Sohbetinizi temizler.",
+        "resetTitle": "Genel sıfırlansın mı?",
         "save": "Kaydet",
         "threadActions": "Konu işlemleri",
         "threads": "Konular",

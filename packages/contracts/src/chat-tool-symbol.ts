@@ -179,6 +179,7 @@ const SYMBOL_OF_TOOL: Record<LabelledTool, ToolSymbol> = {
     read_attachment: 'file-search',
     search_docs: 'book',
     rerun_hub_search_docs: 'book',
+    rerun_hub_email_send: 'mail',
     analyze_website: 'globe',
     save_company_website: 'globe',
     save_profile: 'users',

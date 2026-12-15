@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "Descărcați aplicația mobilă",
+        "cornerTitle": "Coworkerii dvs., pe telefon",
+        "scanShort": "Scanați cu telefonul",
+        "action": "Descărcați aplicația",
+        "dismiss": "Nu acum"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Videoclipuri scurte ca să obții mai mult de la coworkerii tăi.",

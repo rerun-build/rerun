@@ -3,6 +3,9 @@
         "attach": "附件",
         "camera": "相机",
         "coworkers": "同事",
+        "people": "团队成员",
+        "coworkersAndPeople": "同事和团队成员",
+        "cantSee": "无法查看 {box}",
         "discardRecording": "放弃录音",
         "files": "文件",
         "modelLabel": "模型，{model}",
@@ -47,9 +50,6 @@
                 "description": "快速提问，您的同事继续工作"
             }
         },
-        "people": "团队成员",
-        "coworkersAndPeople": "同事和团队成员",
-        "cantSee": "无法查看 {box}",
         "defaultFor": "{name} 的默认模型"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "其中的消息将被永久删除。如需保留，请改为归档。",
         "deleteTitle": "删除此话题？",
         "general": "常规",
+        "generalActions": "常规操作",
         "identityLabel": "{name}，{title}",
         "newThread": "新话题",
         "rename": "重命名",
         "renameConversation": "重命名对话",
         "renameFailed": "无法重命名",
+        "resetConfirm": "重置",
+        "resetFailed": "无法重置",
+        "resetGeneral": "重置常规",
+        "resetMessage": "为所有人清空对话。",
+        "resetMessageOwn": "清空你的对话。",
+        "resetTitle": "重置常规？",
         "save": "保存",
         "threadActions": "话题操作",
         "threads": "话题",

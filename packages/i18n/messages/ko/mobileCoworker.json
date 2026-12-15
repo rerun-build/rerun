@@ -41,7 +41,9 @@
         "openConversation": "대화 열기",
         "chatWith": "{name}와(과) 채팅",
         "addApp": "앱 추가",
-        "appearance": "외형 변경"
+        "appearance": "외형 변경",
+        "copyEmail": "{address} 주소 복사",
+        "emailCopied": "주소를 복사했어요"
     },
     "apps": {
         "title": "앱",

@@ -72,7 +72,7 @@ export function DetailsColumn({ label, open, slideIn, onClose, children }: Detai
             style={{ '--details-width': `${DETAILS_COLUMN_WIDTH.defaultWidth}px` } as CSSProperties}
             className={cn('relative flex w-(--details-width) max-w-[45vw] shrink-0 flex-col border-s border-border bg-background will-change-transform', !inFlow && 'hidden')}
         >
-            <SidePanelResizeHandle panelRef={columnRef} config={DETAILS_COLUMN_WIDTH} widthVar="--details-width" className="-start-2" />
+            <SidePanelResizeHandle panelRef={columnRef} config={DETAILS_COLUMN_WIDTH} widthVar="--details-width" />
             {children}
         </motion.aside>
     )

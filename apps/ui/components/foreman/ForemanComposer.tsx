@@ -4,12 +4,12 @@ import type { ChatStatus } from 'ai'
 import { FOREMAN_AGENT_ID, MAX_UPLOAD_FILE_BYTES } from '@rerun/contracts'
 import { type ComponentProps, type RefObject } from 'react'
 
+import { ResetGeneralAction } from '@/components/agent/sheet/ResetGeneralDialog'
 import { Context } from '@/components/ai-elements/context'
 import { ChatComposer, type ChatComposerHandle, type ComposerQueue } from '@/components/chat/ChatComposer'
 import { ForemanModelPill } from '@/components/foreman/ForemanModelPill'
 import { useMachineComposerGate } from '@/components/machine/useMachineComposerGate'
-import type { ContextStats } from '@/lib/chat/context-stats'
-import { modelContextWindow } from '@/lib/engine/models'
+import { contextWindowOf, type ContextStats } from '@/lib/chat/context-stats'
 
 export type ForemanComposerProps = {
     /** Where the draft is kept: one per conversation, so what is typed in one thread never shows in another (RER-654). */
@@ -24,6 +24,8 @@ export type ForemanComposerProps = {
     /** The engine takes the Chief of Staff's files in its own workspace. Without it, no file goes. */
     filesOnEngine: boolean
     contextStats: ContextStats | null
+    /** On General: its context gauge offers to start it over. */
+    onResetGeneral?: () => void
     placeholder?: string
 } & ForemanComposerMentionProps
 
@@ -33,7 +35,7 @@ export type ForemanComposerMentionProps = Pick<ComponentProps<typeof ChatCompose
 // the message names.
 const UPLOAD_TARGET = { kind: 'agent', agentId: FOREMAN_AGENT_ID } as const
 
-export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
+export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, onStop, onUploadingChange, composerRef, filesOnEngine, contextStats, onResetGeneral, placeholder, textareaRef, textareaProps, mentionTokens, commands, side }: ForemanComposerProps) {
     const gate = useMachineComposerGate() ?? undefined
 
     return (
@@ -59,7 +61,7 @@ export function ForemanComposer({ uid = 'foreman', status, busy, queue, onSend, 
             attachmentsEnabled={filesOnEngine}
             {...(placeholder ? { placeholder } : {})}
             modelSlot={<ForemanModelPill />}
-            contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextStats.max ?? modelContextWindow(contextStats.model, contextStats.provider)} usage={contextStats.usage} modelId={contextStats.model} />}
+            contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} modelId={contextStats.model} action={onResetGeneral && <ResetGeneralAction onReset={onResetGeneral} />} />}
         />
     )
 }

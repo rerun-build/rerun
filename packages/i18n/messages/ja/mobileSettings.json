@@ -20,6 +20,7 @@
         "notifications": "通知",
         "pushOff": "プッシュオフ",
         "storage": "ストレージ",
+        "computers": "コンピューター",
         "support": "サポート",
         "contactSupport": "サポートに連絡",
         "privacy": "プライバシーポリシー",
@@ -211,5 +212,44 @@
                 "description": "ワークスペースのマシンは古いバージョンで動作しています。更新されるとストレージが表示されます。"
             }
         }
+    },
+    "computers": {
+        "title": "コンピューター",
+        "loadFailed": "コンピューターを読み込めませんでした",
+        "empty": "リンクされたコンピューターはありません",
+        "perCoworker": "コワーカー別",
+        "everyoneElse": "ほかのコワーカーは{mode}に従います",
+        "add": "コワーカーを追加",
+        "modeOf": "{name}の承認モード",
+        "durationOf": "{name}がモードを維持する期間",
+        "remove": "コンピューターのモードに戻す",
+        "modes": {
+            "ask": {
+                "label": "毎回確認",
+                "description": "すべてのコマンドが承認を待ちます"
+            },
+            "remember": {
+                "label": "確認して記憶",
+                "description": "信頼したプログラムは常に許可します"
+            },
+            "full": {
+                "label": "フルアクセス",
+                "description": "機密フォルダーを除き、確認なしで実行します"
+            }
+        },
+        "durations": {
+            "none": "終了日なし",
+            "hour": "1時間",
+            "tonight": "今夜まで",
+            "week": "7日間"
+        },
+        "noEnd": "終了日なし",
+        "endsIn": "{unit, select, minute {あと{count}分で終了} hour {あと{count}時間で終了} other {あと{count}日で終了}}",
+        "ended": "終了しました",
+        "exclusions": "常に確認",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "{label}の確認を停止",
+        "managersOnly": "変更できるのは、管理者またはリンクした本人だけです",
+        "needsEngine": "ワークスペースのマシンが応答すると利用できます"
     }
 }

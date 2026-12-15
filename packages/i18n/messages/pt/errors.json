@@ -50,7 +50,7 @@
     "conversationArchived": "Este tópico está arquivado. Restaure-o para continuar.",
     "conversationNotArchivable": "Geral não pode ser arquivado nem excluído.",
     "conversationDeleteEngineOutdated": "Atualize a máquina deste workspace para excluir tópicos. Enquanto isso, você pode arquivá-los.",
-    "generalNotClearable": "Só o seu próprio Geral pode ser limpo.",
+    "generalNotResettable": "Este Geral não pode ser redefinido.",
     "invalidFeatureRequest": "Falta um título nesta solicitação ou ela é longa demais.",
     "featureRequestsUnavailable": "As solicitações ao time do {brand} não estão disponíveis nesta instalação.",
     "requestAlreadyAnswered": "Este pedido já foi respondido.",
@@ -145,6 +145,7 @@
     "saveEventsFailed": "Não foi possível salvar os eventos",
     "loadSenderRoutesFailed": "Não foi possível carregar quem responde neste número",
     "saveSenderRoutesFailed": "Não foi possível salvar quem responde neste número",
+    "loadWhatsappChatsFailed": "Não foi possível carregar as conversas deste número",
     "unknownIcon": "Ícone desconhecido",
     "imageUnreadable": "Não foi possível ler essa imagem.",
     "createWorkspaceFailed": "Falha ao criar o workspace",
@@ -684,6 +685,7 @@
     "organizationSeatsAboveMax": "Acima de {max} workspaces de clientes, fale com nossa equipe.",
     "organizationSeatsBelowActive": "Você tem {count} workspaces ativos. Arquive alguns antes de reduzir abaixo disso.",
     "organizationSeatsUnchanged": "Esse já é o número de workspaces que você paga.",
+    "organizationTrialEnds": "Isso encerra seu teste grátis: {amount} são cobrados hoje por toda a assinatura.",
     "organizationStillSubscribed": "Sua assinatura ainda está ativa.",
     "memberInstructionsTooLong": "Suas instruções estão longas demais: mantenha-as abaixo de {max, number} caracteres.",
     "saveMemberInstructionsFailed": "Não foi possível salvar suas instruções.",
@@ -706,6 +708,5 @@
     "workspaceModelsNoneAllowed": "Permita pelo menos um modelo.",
     "modelNotAllowed": "Sua organização não oferece este modelo neste workspace.",
     "organizationModelUnknown": "O OpenRouter não tem nenhum modelo chamado {model}. Verifique o nome.",
-    "proAppsBelowAccounts": "Este workspace já usa mais vagas. Desconecte uma conta, ou tire um coworker do Slack, no workspace primeiro.",
-    "organizationTrialEnds": "Isso encerra seu teste grátis: {amount} são cobrados hoje por toda a assinatura."
+    "proAppsBelowAccounts": "Este workspace já usa mais vagas. Desconecte uma conta, ou tire um coworker do Slack, no workspace primeiro."
 }

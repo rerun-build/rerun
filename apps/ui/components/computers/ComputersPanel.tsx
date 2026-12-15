@@ -1,13 +1,13 @@
 'use client'
 
-import { isInterpreterProgram, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
+import { activeScreenGrants, isInterpreterProgram, remoteAccessModeSchema, type RemoteAccessMode, type RemoteComputerSettingsPatch } from '@rerun/contracts'
 import { formatBytes, shortRelativeTime } from '@rerun/i18n/format'
 import { PanelRow, Skeleton } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState, type ReactNode } from 'react'
 import { toast } from 'sonner'
 
-import { unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
+import { removeScreenGrantAction, unlinkComputerAction, updateComputerSettingsAction } from '@/app/api/_actions/remote-computers.actions'
 import { OPTION_LIST_CLASS, OptionWithDescription } from '@/components/dialogs/AccessLevelOption'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
@@ -17,19 +17,20 @@ import { PanelSteps } from '@/components/ui/panel-steps'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { useCoworkerOptions } from '@/hooks/useCoworkerOptions'
 import { useErrorText } from '@/hooks/useErrorText'
 import type { ComputerItem, ComputersList } from '@/lib/computers/types'
 import { desktopShell } from '@/lib/desktop-shell/client'
-import { ChevronRightIcon, DownloadIcon, FolderIcon, MonitorIcon, TerminalIcon, XIcon } from '@/lib/icons'
+import { ChevronRightIcon, DownloadIcon, FolderIcon, MonitorIcon, TerminalIcon } from '@/lib/icons'
 import { landingUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-import { ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile, osGlyph, osLabel } from './ComputerBits'
+import { AllowedChip, ComputerHandle, ComputerNote, ComputerStatusBadge, OsTile, osGlyph, osLabel } from './ComputerBits'
 import { ComputerJobs } from './ComputerJobs'
+import { CoworkerApprovals } from './CoworkerApprovals'
 import { remoteComputerShell, useThisComputer } from './link-this-computer'
+import { ScreenGrants } from './ScreenGrants'
 import { canSetScreenHere, ScreenControlSetting, ThisComputerLinkRow } from './ThisComputer'
-
-const MODES: RemoteAccessMode[] = ['ask', 'remember', 'full']
 
 type PanelProps = { list: ComputersList | null; error: string | null; onChanged: () => Promise<void> | void }
 
@@ -234,6 +235,9 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
     const mode: RemoteAccessMode = picked.mode ?? settings?.mode ?? 'remember'
     const unattended = picked.unattended ?? settings?.unattended ?? true
     const readOnly = !computer.canManage
+    const coworkers = useCoworkerOptions()
+    const approvals = picked.coworkers ?? settings?.coworkers ?? []
+    const exclusions = picked.askAlways ?? settings?.askAlways ?? []
     const reason = readOnly ? t('managersOnly') : !settings ? t('settingsNeedEngine') : undefined
     const locked = readOnly || !settings
 
@@ -248,6 +252,24 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
             toast.error(errorText({ code: 'generic' }))
         } finally {
             setPicked({})
+        }
+    }
+
+    // A kept window goes from the list at once; it comes back only if the box refused to take it off.
+    const [removedGrants, setRemovedGrants] = useState<string[]>([])
+    const removeGrant = async (grantId: string) => {
+        setRemovedGrants(current => [...current, grantId])
+        const putBack = () => setRemovedGrants(current => current.filter(id => id !== grantId))
+        try {
+            const res = await removeScreenGrantAction(computer.id, grantId)
+            if (!res.ok) {
+                putBack()
+                toast.error(errorText(res))
+            }
+            await onChanged()
+        } catch {
+            putBack()
+            toast.error(errorText({ code: 'generic' }))
         }
     }
 
@@ -286,7 +308,7 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                                             <SelectValue>{t(`modes.${mode}.label`)}</SelectValue>
                                         </SelectTrigger>
                                         <SelectContent position="popper" align="end" className={OPTION_LIST_CLASS}>
-                                            {MODES.map(value => (
+                                            {remoteAccessModeSchema.options.map(value => (
                                                 <SelectItem key={value} value={value}>
                                                     <OptionWithDescription label={t(`modes.${value}.label`)} description={t(`modes.${value}.description`)} />
                                                 </SelectItem>
@@ -305,6 +327,17 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
                                     />
                                 </TooltipDisabledReason>
                             </SettingRow>
+                            <div className="border-t pt-4">
+                                <CoworkerApprovals
+                                    computerMode={mode}
+                                    coworkers={coworkers}
+                                    approvals={approvals}
+                                    onApprovalsChange={coworkers => void save({ coworkers })}
+                                    exclusions={exclusions}
+                                    onExclusionsChange={askAlways => void save({ askAlways })}
+                                    reason={reason}
+                                />
+                            </div>
                         </div>
                     ) : (
                         // What the box follows is unknown while it does not answer: no value is shown rather than a default.
@@ -328,6 +361,15 @@ function ComputerDetail({ computer, onBack, onChanged }: { computer: ComputerIte
 
                 <DetailBlock title={tDetail('screen')}>
                     <ScreenOfComputer computer={computer} />
+                    {settings && (
+                        <ScreenGrants
+                            grants={activeScreenGrants(settings.screenGrants, new Date())
+                                .filter(grant => !removedGrants.includes(grant.id))
+                                .map(({ id, agentName, app, title, until }) => ({ id, coworker: agentName, app, title, until }))}
+                            reason={reason}
+                            onRemove={id => void removeGrant(id)}
+                        />
+                    )}
                 </DetailBlock>
 
                 {facts && (
@@ -389,19 +431,3 @@ function ScreenOfComputer({ computer }: { computer: ComputerItem }) {
     if (computer.os === 'linux') return <p className="text-xs text-muted-foreground">{tDetail('screenUnsupported')}</p>
     return <p className="text-xs text-muted-foreground">{computer.capabilities.includes('screen') ? tDetail('screenOn') : tDetail('screenOff')}</p>
 }
-
-function AllowedChip({ icon: Glyph, label, reason, warn, onRemove }: { icon: typeof TerminalIcon; label: string; reason: string | undefined; warn?: boolean; onRemove: () => void }) {
-    const t = useTranslations('computers.detail')
-    return (
-        <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-md border py-0.5 pe-1 ps-2 text-xs', warn ? 'border-warning/30 bg-warning/5' : 'bg-muted/30')} title={warn ? t('interpreterWarning') : undefined}>
-            <Glyph className="size-3 shrink-0 text-muted-foreground" />
-            <span className="truncate font-mono">{label}</span>
-            <TooltipDisabledReason reason={reason}>
-                <Button variant="ghost" size="icon-xs" className="size-5 text-muted-foreground" disabled={!!reason} aria-label={t('stopAllowing', { label })} onClick={onRemove}>
-                    <XIcon className="size-3" />
-                </Button>
-            </TooltipDisabledReason>
-        </span>
-    )
-}
-

@@ -50,7 +50,7 @@
     "conversationArchived": "هذه المحادثة مؤرشفة. استعدها للمتابعة.",
     "conversationNotArchivable": "لا يمكن أرشفة محادثة عام أو حذفها.",
     "conversationDeleteEngineOutdated": "حدّث جهاز مساحة العمل هذه لحذف المحادثات. يمكنك أرشفتها في الأثناء.",
-    "generalNotClearable": "يمكن مسح محادثة عام الخاصة بك فقط.",
+    "generalNotResettable": "لا يمكن إعادة تعيين هذه المحادثة العامة.",
     "invalidFeatureRequest": "هذا الطلب بلا عنوان أو طويل جدًا.",
     "featureRequestsUnavailable": "الطلبات إلى فريق {brand} غير متاحة في هذا التثبيت.",
     "requestAlreadyAnswered": "تمت الإجابة عن هذا الطلب بالفعل.",
@@ -145,6 +145,7 @@
     "saveEventsFailed": "تعذّر حفظ الأحداث",
     "loadSenderRoutesFailed": "تعذّر تحميل من يرد على هذا الرقم",
     "saveSenderRoutesFailed": "تعذّر حفظ من يرد على هذا الرقم",
+    "loadWhatsappChatsFailed": "تعذّر تحميل دردشات هذا الرقم",
     "unknownIcon": "أيقونة غير معروفة",
     "imageUnreadable": "تعذّرت قراءة هذه الصورة.",
     "createWorkspaceFailed": "تعذّر إنشاء مساحة العمل",
@@ -684,6 +685,7 @@
     "organizationSeatsAboveMax": "لأكثر من {max} من مساحات عمل العملاء، تحدث مع فريقنا.",
     "organizationSeatsBelowActive": "لديك {count, plural, zero {لا مساحات عمل نشطة} one {مساحة عمل نشطة واحدة} two {مساحتا عمل نشطتان} few {# مساحات عمل نشطة} many {# مساحة عمل نشطة} other {# مساحة عمل نشطة}}. أرشف بعضها قبل النزول عن هذا العدد.",
     "organizationSeatsUnchanged": "هذا هو بالفعل عدد مساحات العمل التي تدفع مقابلها.",
+    "organizationTrialEnds": "هذا يُنهي تجربتك المجانية: يُخصم {amount} اليوم عن الاشتراك كاملًا.",
     "organizationStillSubscribed": "اشتراكك لا يزال ساريًا.",
     "memberInstructionsTooLong": "تعليماتك طويلة جدًا: اجعلها أقل من {max, number} حرف.",
     "saveMemberInstructionsFailed": "تعذّر حفظ تعليماتك.",
@@ -706,6 +708,5 @@
     "workspaceModelsNoneAllowed": "اسمح بنموذج واحد على الأقل.",
     "modelNotAllowed": "لا توفّر منظمتك هذا النموذج في مساحة العمل هذه.",
     "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه.",
-    "proAppsBelowAccounts": "تستخدم مساحة العمل هذه خانات أكثر من ذلك. افصل حسابًا، أو أخرج زميلًا من Slack، في مساحة العمل أولًا.",
-    "organizationTrialEnds": "هذا يُنهي تجربتك المجانية: يُخصم {amount} اليوم عن الاشتراك كاملًا."
+    "proAppsBelowAccounts": "تستخدم مساحة العمل هذه خانات أكثر من ذلك. افصل حسابًا، أو أخرج زميلًا من Slack، في مساحة العمل أولًا."
 }

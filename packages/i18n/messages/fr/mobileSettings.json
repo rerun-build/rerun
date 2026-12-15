@@ -20,6 +20,7 @@
         "notifications": "Notifications",
         "pushOff": "Push désactivé",
         "storage": "Stockage",
+        "computers": "Ordinateurs",
         "support": "Assistance",
         "contactSupport": "Contacter le support",
         "privacy": "Politique de confidentialité",
@@ -211,5 +212,44 @@
                 "description": "La machine du workspace utilise une ancienne version. Le stockage s’affiche une fois qu’elle est à jour."
             }
         }
+    },
+    "computers": {
+        "title": "Ordinateurs",
+        "loadFailed": "Impossible de charger les ordinateurs",
+        "empty": "Aucun ordinateur lié",
+        "perCoworker": "Par coworker",
+        "everyoneElse": "Les autres coworkers suivent {mode}",
+        "add": "Ajouter un coworker",
+        "modeOf": "Mode d'autorisation de {name}",
+        "durationOf": "Durée du mode de {name}",
+        "remove": "Revenir au mode de l'ordinateur",
+        "modes": {
+            "ask": {
+                "label": "Demander à chaque fois",
+                "description": "Chaque commande attend un oui"
+            },
+            "remember": {
+                "label": "Demander, puis retenir",
+                "description": "Autorisez un programme pour toujours une fois en confiance"
+            },
+            "full": {
+                "label": "Accès complet",
+                "description": "Tourne sans demander, sauf les dossiers sensibles"
+            }
+        },
+        "durations": {
+            "none": "Sans date de fin",
+            "hour": "Pendant 1 heure",
+            "tonight": "Jusqu'à ce soir",
+            "week": "Pendant 7 jours"
+        },
+        "noEnd": "Sans date de fin",
+        "endsIn": "{unit, select, minute {Fin dans {count} min} hour {Fin dans {count} h} other {Fin dans {count} j}}",
+        "ended": "Terminé",
+        "exclusions": "Demande toujours",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Ne plus demander pour {label}",
+        "managersOnly": "Seuls un admin ou la personne qui l'a lié peuvent modifier ceci",
+        "needsEngine": "Disponible quand la machine du workspace répond"
     }
 }

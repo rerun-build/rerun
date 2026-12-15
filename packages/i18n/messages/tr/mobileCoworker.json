@@ -41,7 +41,9 @@
         "openConversation": "Sohbeti aç",
         "chatWith": "{name} ile sohbet et",
         "addApp": "Uygulama ekle",
-        "appearance": "Görünümü değiştir"
+        "appearance": "Görünümü değiştir",
+        "copyEmail": "{address} adresini kopyala",
+        "emailCopied": "Adres kopyalandı"
     },
     "apps": {
         "title": "Uygulamalar",

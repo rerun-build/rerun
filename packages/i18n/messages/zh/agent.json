@@ -294,6 +294,11 @@
                 "blurb": "处理其工作区中的文件",
                 "help": "允许同事在自己的工作区中打开、创建和编辑文件。"
             },
+            "shared": {
+                "label": "共享文件",
+                "blurb": "处理所有同事共享的文件",
+                "help": "允许同事打开、创建和编辑工作区中所有同事共享的文件夹里的文件。"
+            },
             "shell": {
                 "label": "运行命令",
                 "blurb": "在其机器上执行命令",
@@ -408,11 +413,6 @@
                 "label": "索取凭据",
                 "blurb": "暂停等待安全输入密钥",
                 "help": "允许同事暂停，并通过隐藏输入的表单向您索取 API 密钥或令牌。该值会保存为同事变量，绝不会进入对话。"
-            },
-            "shared": {
-                "label": "共享文件",
-                "blurb": "处理所有同事共享的文件",
-                "help": "允许同事打开、创建和编辑工作区中所有同事共享的文件夹里的文件。"
             }
         },
         "paidDataAlwaysAllow": {
@@ -1385,6 +1385,52 @@
             "moveUp": "上移 {model}",
             "moveDown": "下移 {model}",
             "remove": "移除 {model}"
+        }
+    },
+    "resetGeneral": {
+        "menu": "重置常规…",
+        "title": "重置常规？",
+        "description": "为所有人清空对话。",
+        "descriptionOwn": "清空你的对话。",
+        "goes": {
+            "title": "清除",
+            "messages": "{count, plural, other {# 条消息}}",
+            "messagesUnknown": "消息",
+            "context": "上下文，{percent}%",
+            "contextUnknown": "上下文"
+        },
+        "stays": {
+            "title": "保留",
+            "memory": "记忆",
+            "skills": "技能",
+            "files": "文件",
+            "routines": "例行任务",
+            "threads": "其他对话"
+        },
+        "confirm": "重置",
+        "cancel": "取消",
+        "done": "常规已重置",
+        "formerTitle": "常规（{date}）"
+    },
+    "coworkerEmail": {
+        "title": "邮箱",
+        "open": "邮箱 {address}，设置谁可以给它发邮件",
+        "addressLabel": "{name} 的邮箱地址",
+        "copy": "复制地址",
+        "allowedLabel": "另外允许",
+        "allowedHelper": "工作区成员始终可以发送。",
+        "addSender": "添加发件人",
+        "addPlaceholder": "name@company.com 或 @company.com",
+        "add": "添加",
+        "remove": "移除 {sender}",
+        "senderError": {
+            "invalid": "请输入邮箱地址，或类似 @company.com 的域名",
+            "duplicate": "已在列表中"
+        },
+        "unknownLabel": "其他任何人",
+        "unknown": {
+            "ask": "先问我",
+            "ignore": "忽略"
         }
     }
 }

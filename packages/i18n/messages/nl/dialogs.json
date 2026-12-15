@@ -779,7 +779,39 @@
             "unlistedTitle": "Een nummer dat niet in de lijst staat",
             "unlistedHint": "Klanten, leveranciers, nieuwe contacten",
             "everyone": "Elke coworker op dit nummer",
-            "nobody": "Niemand, negeren"
+            "nobody": "Niemand, negeren",
+            "coworkers": "Coworkers",
+            "reach": "Ziet {seen} van {total} chats",
+            "readOnly": "Alleen lezen",
+            "coworkersHint": "Wat ieder leest en of die antwoordt",
+            "sendersHint": "Hun berichten wekken de gekozen coworker",
+            "anyoneElseHint": "Elk ander nummer dat schrijft"
+        },
+        "access": {
+            "seesOf": "Ziet {count} van {total} chats",
+            "hideAll": "Alles verbergen",
+            "showAll": "Alles tonen",
+            "hide": "{name} verbergen",
+            "show": "{name} tonen",
+            "keyword": "Trefwoord",
+            "removeKeyword": "{word} verwijderen",
+            "anyWord": "Elk woord",
+            "anyType": "Elk type",
+            "type": {
+                "text": "Tekst",
+                "voice": "Spraakbericht",
+                "document": "Document",
+                "image": "Afbeelding"
+            },
+            "canReply": "Mag antwoorden",
+            "wakesOn": "Wordt wakker bij",
+            "wakesOnHint": "Alleen berichten die overeenkomen",
+            "chats": "Gelezen chats",
+            "chatsHint": "Een verborgen chat blijft privé",
+            "replies": "Antwoordt",
+            "repliesHint": "Uit: alleen lezen",
+            "group": "Groep",
+            "noChats": "Nog geen chats"
         }
     },
     "subscriptionOffer": {

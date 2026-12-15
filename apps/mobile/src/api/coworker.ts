@@ -20,6 +20,10 @@ export async function deleteCoworker(caller: Caller, agentId: string): Promise<v
     await hub(mobileApi.deleteAgent, { ...caller, params: { id: agentId } })
 }
 
+export async function fetchCoworkerEmail(caller: Caller, agentId: string): Promise<string | null> {
+    return (await hub(mobileApi.getAgentEmail, { ...caller, params: { id: agentId } })).address
+}
+
 export async function fetchCoworkerFiles(caller: Caller, agentId: string): Promise<CoworkerFiles> {
     return hub(mobileApi.listAgentFiles, { ...caller, params: { id: agentId } })
 }

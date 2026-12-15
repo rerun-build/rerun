@@ -8,7 +8,7 @@ import { systemDbExists } from '../db/systemDb.js'
 import { logger } from '../lib/logger.js'
 import { RemoteCallError, type RemoteConnection } from '../remote/connection.js'
 import { jobContext, type JobContext } from '../remote/job-wake.js'
-import { computerRefusal } from '../remote/policy.js'
+import { computerRefusal, coworkerView } from '../remote/policy.js'
 import { listComputerViews, liveConnection } from '../remote/registry.js'
 import { getComputer } from '../remote/store.js'
 import { registerRunAbort, setRunCancel, unregisterRunAbort } from '../runtime/run-control.js'
@@ -90,8 +90,9 @@ function callFailureText(view: RemoteComputerView, err: unknown): string {
 }
 
 export async function runOnComputer(agent: LoadedAgent, command: string, script: ScheduleScript, run: { runId: string; slug: string; name?: string; abort?: AbortSignal }): Promise<CommandResult> {
-    const view = (await listComputerViews()).find(computer => computer.id === script.runsOn)
-    if (!view) return failure('The computer this routine runs on is no longer linked to the workspace. Nothing was run.')
+    const found = (await listComputerViews()).find(computer => computer.id === script.runsOn)
+    if (!found) return failure('The computer this routine runs on is no longer linked to the workspace. Nothing was run.')
+    const view = coworkerView(found, agent.id)
     const refusal = computerRefusal(view, command)
     if (refusal) return failure(refusal)
     const connection = liveConnection(view.id)

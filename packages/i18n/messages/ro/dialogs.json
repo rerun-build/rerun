@@ -779,7 +779,39 @@
             "unlistedTitle": "Un număr care nu este listat mai sus",
             "unlistedHint": "Clienți, furnizori, oricine nou",
             "everyone": "Toți coworkerii de pe el",
-            "nobody": "Nimeni, ignorați-l"
+            "nobody": "Nimeni, ignorați-l",
+            "coworkers": "Coworkeri",
+            "reach": "Conversații văzute: {seen} din {total}",
+            "readOnly": "Doar citire",
+            "coworkersHint": "Ce citește fiecare și dacă răspunde",
+            "sendersHint": "Mesajele lor trezesc coworkerul ales",
+            "anyoneElseHint": "Orice alt număr care scrie"
+        },
+        "access": {
+            "seesOf": "Conversații văzute: {count} din {total}",
+            "hideAll": "Ascunde tot",
+            "showAll": "Afișează tot",
+            "hide": "Ascundeți {name}",
+            "show": "Afișați {name}",
+            "keyword": "Cuvânt-cheie",
+            "removeKeyword": "Eliminați {word}",
+            "anyWord": "Orice cuvânt",
+            "anyType": "Orice tip",
+            "type": {
+                "text": "Text",
+                "voice": "Vocal",
+                "document": "Document",
+                "image": "Imagine"
+            },
+            "canReply": "Poate răspunde",
+            "wakesOn": "Se trezește la",
+            "wakesOnHint": "Doar mesajele care se potrivesc",
+            "chats": "Conversații citite",
+            "chatsHint": "O conversație ascunsă rămâne privată",
+            "replies": "Răspunde",
+            "repliesHint": "Dezactivat, doar citește",
+            "group": "Grup",
+            "noChats": "Nicio conversație încă"
         }
     },
     "subscriptionOffer": {

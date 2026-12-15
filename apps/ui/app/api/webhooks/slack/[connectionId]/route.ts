@@ -1,6 +1,6 @@
 import { after } from 'next/server'
 import { handleSlackEvent, type SlackEnvelope } from '@/app/api/_services/slack-inbound.service'
-import { claimDelivery, claimNewDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/inbound'
+import { claimDelivery, claimNewDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/webhook-deliveries'
 import { SLACK_APP_SLUG } from '@/lib/apps/slack/config-token'
 import { wakeDecision } from '@/lib/apps/slack/events'
 import { verifySlackSignature } from '@/lib/apps/slack/signature'

@@ -3,6 +3,9 @@
         "attach": "Anhängen",
         "camera": "Kamera",
         "coworkers": "Coworker",
+        "people": "Personen",
+        "coworkersAndPeople": "Coworker und Personen",
+        "cantSee": "Sieht {box} nicht",
         "discardRecording": "Aufnahme verwerfen",
         "files": "Dateien",
         "modelLabel": "Modell, {model}",
@@ -47,9 +50,6 @@
                 "description": "Kurze Frage, dein Coworker arbeitet weiter"
             }
         },
-        "people": "Personen",
-        "coworkersAndPeople": "Coworker und Personen",
-        "cantSee": "Sieht {box} nicht",
         "defaultFor": "Standard für {name}"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "Seine Nachrichten sind dann endgültig weg. Archiviere ihn stattdessen, um sie zu behalten.",
         "deleteTitle": "Diesen Thread löschen?",
         "general": "Allgemein",
+        "generalActions": "Aktionen für Allgemein",
         "identityLabel": "{name}, {title}",
         "newThread": "Neuer Thread",
         "rename": "Umbenennen",
         "renameConversation": "Unterhaltung umbenennen",
         "renameFailed": "Umbenennen fehlgeschlagen",
+        "resetConfirm": "Zurücksetzen",
+        "resetFailed": "Zurücksetzen fehlgeschlagen",
+        "resetGeneral": "Allgemein zurücksetzen",
+        "resetMessage": "Leert die Unterhaltung für alle.",
+        "resetMessageOwn": "Leert deine Unterhaltung.",
+        "resetTitle": "Allgemein zurücksetzen?",
         "save": "Speichern",
         "threadActions": "Thread-Aktionen",
         "threads": "Threads",

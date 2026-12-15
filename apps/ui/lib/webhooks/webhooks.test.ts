@@ -8,7 +8,7 @@ import { withServiceRole } from '@/test/service-role'
 
 import { nextOutcome } from './deliver'
 import { emitWebhookEvent } from './emit'
-import { webhookEventOfEngineEvent, webhookEventsOfNotification } from './engine-events'
+import { scheduleFiredInConversation, webhookEventOfEngineEvent, webhookEventsOfNotification } from './engine-events'
 import { buildEnvelope } from './payload'
 import { generateWebhookSecret, webhookSecretSealer } from './secret'
 import { webhookSignatureHeader } from './signature'
@@ -138,6 +138,16 @@ describe('what an engine message stands for', () => {
         expect(webhookEventOfEngineEvent({ ...base, event: 'agent.run.started', metadata: { starter: { kind: 'person', id: 'u1' } } }, 'agent-row', ORIGIN)).toMatchObject({ type: 'run.started', dedupKey: 'run:run-2:run.started', data: { run: { starter: { kind: 'person', id: 'u1' } } } })
         const skipped = { ...base, event: 'agent.schedule.skipped' as const, runId: null, message: 'budget_latched', metadata: { scheduleSlug: 'digest', reason: 'budget_latched', occurrence: '2026-12-01T08:00:00.000Z' } }
         expect(webhookEventOfEngineEvent(skipped, 'agent-row', ORIGIN)).toMatchObject({ type: 'run.skipped', dedupKey: 'skip:agent-row:digest:2026-12-01T08:00:00.000Z', data: { run: { status: 'skipped', reason: 'budget_latched' } } })
+    })
+
+    it('counts a routine run in the chat it was created from as fired, once per run', () => {
+        const started = { event: 'agent.run.started' as const, agentId: 'engine-agent', sessionId: 'chat-1', runId: 'run-3', message: 'schedule', title: null, source: 'schedule', metadata: { scheduleSlug: 'retest', scheduleName: 'Retest' } }
+        expect(scheduleFiredInConversation(started, 'agent-row', ORIGIN)).toEqual({
+            type: 'schedule.fired',
+            agentId: 'agent-row',
+            dedupKey: 'sched:run:run-3',
+            data: { schedule: { name: 'Retest', slug: 'retest', conversation_id: 'chat-1', url: expect.stringContaining('chat-1') } },
+        })
     })
 })
 

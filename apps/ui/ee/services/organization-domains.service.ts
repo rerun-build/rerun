@@ -10,7 +10,7 @@ import { isPagesHostname, isReservedHostname, normalizeHostname } from '@/ee/lib
 import { forgetOrganizationBrands, organizationOfHost } from '@/ee/services/organization-brand.service'
 import type { OrganizationContext } from '@/ee/services/organization-context.service'
 import { pageDomainUnder, pageOfDomainHost, servedPageDomainHostnames } from '@/ee/services/page-domains.service'
-import { readOrganizationEmailSending, type OrganizationEmailSending } from '@/ee/services/organization-email-domain.service'
+import { readOrganizationCoworkerEmail, readOrganizationEmailSending, type OrganizationCoworkerEmail, type OrganizationEmailSending } from '@/ee/services/organization-email-domain.service'
 import { canonicalHostname, classifyHost, edgeHostname, edgeHostnames, organizationDefaultHostname } from '@/lib/brand/host'
 import { legacyRootDomains, organizationRootDomain } from '@/lib/brand/root-domain'
 import { AppError } from '@/lib/i18n/action-error'
@@ -37,7 +37,7 @@ export type DomainRecord = { type: 'CNAME' | 'TXT'; name: string; value: string 
 export type OrganizationDomain = { id: string; hostname: string; status: DomainStatus; problem: DomainProblem | null; records: DomainRecord[]; lastCheckedAt: string | null }
 // `pages`: the domain the workspaces' published pages go under, one label below it, and
 // `pagesDefaultHostname` the shared one they use until then (null where pages have no host).
-export type OrganizationDomains = { defaultHostname: string | null; domains: OrganizationDomain[]; pages: OrganizationDomain | null; pagesDefaultHostname: string | null; email: OrganizationEmailSending }
+export type OrganizationDomains = { defaultHostname: string | null; domains: OrganizationDomain[]; pages: OrganizationDomain | null; pagesDefaultHostname: string | null; email: OrganizationEmailSending; coworkerEmail: OrganizationCoworkerEmail | null }
 
 const kindOf = (row: Pick<DomainRow, 'kind'>): DomainKind => (row.kind === 'pages' ? 'pages' : 'app')
 
@@ -81,9 +81,10 @@ function viewOf(row: DomainRow): OrganizationDomain {
 }
 
 export async function listOrganizationDomains(ctx: OrganizationContext): Promise<OrganizationDomains> {
-    const [{ data, error }, email] = await Promise.all([
+    const [{ data, error }, email, coworkerEmail] = await Promise.all([
         selectAll(ctx.supabase, 'organization_domains', DOMAIN_COLUMNS, { organization_id: ctx.organization.id }, { column: 'created_at', ascending: true }),
         readOrganizationEmailSending(ctx),
+        readOrganizationCoworkerEmail(ctx),
     ])
     if (error) throw new Error(error.message)
     const pages = data.find(row => kindOf(row) === 'pages')
@@ -94,6 +95,7 @@ export async function listOrganizationDomains(ctx: OrganizationContext): Promise
         pages: pages ? viewOf(pages) : null,
         pagesDefaultHostname: pagesDefault ? pagesDefault.split(':')[0] : null,
         email,
+        coworkerEmail,
     }
 }
 

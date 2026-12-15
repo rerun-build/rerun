@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "Отримати мобільний застосунок",
+        "cornerTitle": "Ваші колеги у вашому телефоні",
+        "scanShort": "Відскануйте телефоном",
+        "action": "Отримати застосунок",
+        "dismiss": "Не зараз"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Короткі відео, щоб отримати більше від ваших колег.",

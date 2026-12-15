@@ -13,11 +13,36 @@ export function PanelGrid({ children, className }: { children: ReactNode; classN
     return <div className={cn('grid grid-cols-2 content-start gap-2', className)}>{children}</div>
 }
 
-export function PanelSection({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
+type PanelSectionProps = {
+    label: ReactNode
+    children?: ReactNode
+    className?: string
+} & (
+    // A small grey label over a list.
+    | { description?: undefined; aside?: undefined }
+    // A section of a settings page: a real title, the line that says what it does, and on its right
+    // a count or a toggle.
+    | { description: ReactNode; aside?: ReactNode }
+)
+
+export function PanelSection({ label, description, aside, children, className }: PanelSectionProps) {
+    if (description === undefined)
+        return (
+            <section className={cn('space-y-2', className)}>
+                <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</h3>
+                {children}
+            </section>
+        )
     return (
-        <section className={cn('space-y-2', className)}>
-            <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</h3>
-            {children}
+        <section className={cn('space-y-2.5', className)}>
+            <header className="flex items-start gap-3">
+                <div className="min-w-0 flex-1">
+                    <h3 className="text-sm font-medium">{label}</h3>
+                    <p className="text-xs text-muted-foreground">{description}</p>
+                </div>
+                {aside && <div className="flex shrink-0 items-center self-center">{aside}</div>}
+            </header>
+            {children && <div className="space-y-1.5">{children}</div>}
         </section>
     )
 }

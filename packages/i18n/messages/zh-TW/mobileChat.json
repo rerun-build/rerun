@@ -3,6 +3,9 @@
         "attach": "附加",
         "camera": "相機",
         "coworkers": "同事",
+        "people": "團隊成員",
+        "coworkersAndPeople": "同事與團隊成員",
+        "cantSee": "無法查看 {box}",
         "discardRecording": "捨棄錄音",
         "files": "檔案",
         "modelLabel": "模型，{model}",
@@ -47,9 +50,6 @@
                 "description": "快速提問，你的同事會繼續工作"
             }
         },
-        "people": "團隊成員",
-        "coworkersAndPeople": "同事與團隊成員",
-        "cantSee": "無法查看 {box}",
         "defaultFor": "{name} 的預設模型"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "其中的訊息將永久刪除。若要保留，請改為封存。",
         "deleteTitle": "要刪除這個討論串嗎？",
         "general": "一般",
+        "generalActions": "一般操作",
         "identityLabel": "{name}，{title}",
         "newThread": "新討論串",
         "rename": "重新命名",
         "renameConversation": "重新命名對話",
         "renameFailed": "無法重新命名",
+        "resetConfirm": "重設",
+        "resetFailed": "無法重設",
+        "resetGeneral": "重設一般",
+        "resetMessage": "為所有人清空對話。",
+        "resetMessageOwn": "清空你的對話。",
+        "resetTitle": "重設一般？",
         "save": "儲存",
         "threadActions": "討論串動作",
         "threads": "討論串",

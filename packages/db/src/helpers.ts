@@ -72,6 +72,7 @@ const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & strin
     app_usage_counters: ['scope', 'action', 'period'],
     app_webhook_events: ['event_id'],
     blocked_email_domains: ['domain'],
+    blog_post_translations: ['post_id', 'locale'],
     creator_accounts: ['user_id'],
     desktop_auth_codes: ['code_hash'],
     email_sign_up_limits: ['scope'],

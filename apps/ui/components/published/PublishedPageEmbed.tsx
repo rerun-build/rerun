@@ -1,7 +1,7 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
+import { type CSSProperties, useState } from 'react'
 import { useClientValue } from '@rerun/ui/primitives'
 
 import { AddressBar, DesktopBrowserDialog, IconAction } from '@/components/desktop-shell/browser/DesktopBrowserDialog'
@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import type { PublishedAccess } from '@/lib/published/access'
-import { ExternalLinkIcon, Maximize2Icon, RotateCwIcon } from '@/lib/icons'
+import { ExternalLinkIcon, Maximize2Icon, PictureInPicture2Icon, RotateCwIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { AccessIcon, useAccessCopy } from './access'
@@ -26,6 +26,8 @@ export type PublishedPageEmbedProps = {
     access: PublishedAccess
     // Asks for a fresh `src`: a ticket lasts a minute, and the page's cookie may have expired since.
     onReload: () => void
+    // Keeps the page in view in Rerun's browser window while the conversation goes on (RER-1163).
+    onKeepInView?: () => void
 }
 
 // The page keeps its own origin: scripts, its forms and its data calls run there, never in the app's.
@@ -34,11 +36,11 @@ const FRAME_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups 
 // The frame is drawn once the page is hydrated: a frame from the server's HTML can finish loading
 // before React listens, and its skeleton would never go. Every fresh ticket is a new `src`, which
 // loads the frame again.
-function PageFrame({ src, title, className }: { src: string | null; title: string; className?: string }) {
+export function PageFrame({ src, title, className, style }: { src: string | null; title: string; className?: string; style?: CSSProperties }) {
     const hydrated = useClientValue(() => true, false)
     const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
     return (
-        <div className={cn('relative overflow-hidden bg-white', className)}>
+        <div className={cn('relative overflow-hidden bg-white', className)} style={style}>
             {hydrated && src && <iframe key={src} src={src} title={title} sandbox={FRAME_SANDBOX} onLoad={() => setLoadedSrc(src)} className="absolute inset-0 size-full border-0" />}
             {(!src || loadedSrc !== src) && <Skeleton className="pointer-events-none absolute inset-0 rounded-none" />}
         </div>
@@ -77,8 +79,9 @@ function PageAddress({ url, access, className }: { url: string; access: Publishe
 type BarProps = PublishedPageEmbedProps & { onFullScreen: () => void }
 
 // One bar, the address in the middle, like Safari on a Mac.
-function BrowserBar({ url, tabHref, access, onReload, onFullScreen }: BarProps) {
+function BrowserBar({ url, tabHref, access, onReload, onFullScreen, onKeepInView }: BarProps) {
     const t = useTranslations('published.embed')
+    const windowT = useTranslations('desktopShell.window')
     return (
         <div className="flex h-11 items-center gap-2 border-b border-border bg-muted/40 px-2">
             <div className="flex flex-1 basis-0 items-center gap-1 max-sm:hidden">
@@ -88,6 +91,7 @@ function BrowserBar({ url, tabHref, access, onReload, onFullScreen }: BarProps) 
             <div className="flex flex-1 basis-0 items-center justify-end max-sm:flex-none">
                 <IconAction label={t('reload')} icon={RotateCwIcon} onClick={onReload} />
                 <OpenInTab href={tabHref} />
+                {onKeepInView && <IconAction label={windowT('keepInView')} icon={PictureInPicture2Icon} onClick={onKeepInView} />}
                 <IconAction label={t('fullScreen')} icon={Maximize2Icon} onClick={onFullScreen} />
             </div>
         </div>

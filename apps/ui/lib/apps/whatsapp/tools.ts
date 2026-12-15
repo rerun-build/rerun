@@ -108,6 +108,7 @@ async function isNewRecipient(accountId: string, params: Record<string, unknown>
 export const WHATSAPP_TOOLS: WhatsappTool[] = [
     {
         name: 'get_my_profile',
+        reads: true,
         description: 'The WhatsApp number you act with: its number, display name, about text and, for a WhatsApp Business number, its business profile.',
         inputSchema: { type: 'object', properties: {} },
         category: 'profiles',
@@ -115,6 +116,7 @@ export const WHATSAPP_TOOLS: WhatsappTool[] = [
     },
     {
         name: 'get_contact_profile',
+        reads: true,
         scope: 'messages',
         description: 'The WhatsApp profile of a number: display name, about text, picture and, for a WhatsApp Business number, its business profile.',
         inputSchema: { type: 'object', properties: { phone_number: phoneNumber }, required: ['phone_number'] },
@@ -123,6 +125,7 @@ export const WHATSAPP_TOOLS: WhatsappTool[] = [
     },
     {
         name: 'check_numbers',
+        reads: true,
         description: 'Which phone numbers have WhatsApp, up to 50 per call. Nothing is sent to them.',
         inputSchema: { type: 'object', properties: { phone_numbers: { type: 'array', items: { type: 'string' }, maxItems: 50, description: 'Numbers in international format' } }, required: ['phone_numbers'] },
         category: 'messages',
@@ -131,6 +134,7 @@ export const WHATSAPP_TOOLS: WhatsappTool[] = [
     },
     {
         name: 'list_conversations',
+        reads: true,
         description:
             "The user's WhatsApp chats, most recent first: each with its conversation_id, the other person's number (none for a group), the last message and the unread count. Pass next_cursor from the last answer to go further back.",
         inputSchema: { type: 'object', properties: { archived: { type: 'boolean', description: 'true lists only the archived chats, false leaves them out' }, count: count(50), cursor: { type: 'string' } } },
@@ -140,6 +144,7 @@ export const WHATSAPP_TOOLS: WhatsappTool[] = [
     },
     {
         name: 'get_conversation',
+        reads: true,
         description:
             'The messages of one chat, most recent first, by the other person’s phone_number or by a conversation_id from whatsapp_pro_list_conversations (the only way to read a group). A message the user sent carries is_me. Pass next_cursor from the last answer to go further back. Read it before every message you send. To open a voice note, image or file in a message, pass its download_url to whatsapp_pro_download_attachment.',
         inputSchema: { type: 'object', properties: { phone_number: phoneNumber, conversation_id: { type: 'string' }, count: count(50), cursor: { type: 'string' } } },
@@ -213,6 +218,7 @@ export const WHATSAPP_TOOLS: WhatsappTool[] = [
     },
     {
         name: 'sync_history',
+        reads: true,
         scope: 'messages',
         description: 'Pull older messages of a chat from the phone, 50 at most, when whatsapp_pro_get_conversation stops short. They show up there a few seconds later.',
         inputSchema: { type: 'object', properties: { conversation_id: conversationId, count: count(50) }, required: ['conversation_id'] },
@@ -270,6 +276,7 @@ export const WHATSAPP_TOOLS: WhatsappTool[] = [
     },
     {
         name: 'get_group',
+        reads: true,
         scope: 'groups',
         description: 'A group: name, description, and participants with who is admin.',
         inputSchema: { type: 'object', properties: { conversation_id: conversationId }, required: ['conversation_id'] },
@@ -330,5 +337,5 @@ export const WHATSAPP_TOOLS: WhatsappTool[] = [
         category: 'content',
         action: 'create',
     },
-    attachmentTool('attachment_download'),
+    { ...attachmentTool('attachment_download'), reads: true },
 ]

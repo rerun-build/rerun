@@ -20,6 +20,7 @@
         "notifications": "通知",
         "pushOff": "推播已關閉",
         "storage": "儲存空間",
+        "computers": "電腦",
         "support": "支援",
         "contactSupport": "聯絡支援團隊",
         "privacy": "隱私權政策",
@@ -211,5 +212,44 @@
                 "description": "工作區的機器執行的是舊版本。更新後就會顯示儲存空間。"
             }
         }
+    },
+    "computers": {
+        "title": "電腦",
+        "loadFailed": "無法載入電腦",
+        "empty": "沒有已連結的電腦",
+        "perCoworker": "依同事設定",
+        "everyoneElse": "其他同事皆為{mode}",
+        "add": "新增同事",
+        "modeOf": "{name} 的核准模式",
+        "durationOf": "{name} 的模式保留多久",
+        "remove": "改回電腦的模式",
+        "modes": {
+            "ask": {
+                "label": "每次都詢問",
+                "description": "每個指令都需等待您同意"
+            },
+            "remember": {
+                "label": "詢問後記住",
+                "description": "信任某個程式後即永遠允許"
+            },
+            "full": {
+                "label": "完整存取",
+                "description": "不經詢問直接執行，敏感資料夾除外"
+            }
+        },
+        "durations": {
+            "none": "無結束日期",
+            "hour": "1 小時",
+            "tonight": "到今晚",
+            "week": "7 天"
+        },
+        "noEnd": "無結束日期",
+        "endsIn": "{unit, select, minute {{count} 分鐘後結束} hour {{count} 小時後結束} other {{count} 天後結束}}",
+        "ended": "已結束",
+        "exclusions": "永遠詢問",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "停止詢問 {label}",
+        "managersOnly": "只有管理員或連結此電腦的人可以變更",
+        "needsEngine": "工作區的機器回應後即可使用"
     }
 }

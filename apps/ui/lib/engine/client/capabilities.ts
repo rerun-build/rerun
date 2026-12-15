@@ -25,6 +25,7 @@ import {
     ENGINE_CAPABILITY_FOREMAN_FILES,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
     ENGINE_CAPABILITY_GROK,
+    ENGINE_CAPABILITY_HELD_TRIGGER,
     ENGINE_CAPABILITY_MCP_FILE_SECRETS,
     ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS,
     ENGINE_CAPABILITY_MEMORY_UPDATE,
@@ -129,6 +130,8 @@ const CAPABILITY_CHECKS = {
     // A read-only coworker only reads on a box that lists this: an older one keeps every tool.
     supportsReadOnly: ENGINE_CAPABILITY_READ_ONLY,
     supportsCoworkerIntro: ENGINE_CAPABILITY_COWORKER_INTRO,
+    // A trigger call may ask to wait for a person: an older box would run it at once.
+    supportsHeldTrigger: ENGINE_CAPABILITY_HELD_TRIGGER,
 } as const
 
 type CapabilityCheck = (conn: EngineConnection) => Promise<boolean>
@@ -178,6 +181,7 @@ export const {
     supportsModelRoutes,
     supportsReadOnly,
     supportsCoworkerIntro,
+    supportsHeldTrigger,
 } = capabilityChecks(CAPABILITY_CHECKS)
 
 // A box older than ENGINE_CAPABILITY_DEEP_EFFORT refuses an effort past `high`, in an agent's config as

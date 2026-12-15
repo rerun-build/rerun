@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 
 import { WhatsNewCornerCard } from '@/components/changelog/WhatsNewCorner'
 import { RewindCornerCard } from '@/components/rewind/RewindEntry'
+import { MobileAppCornerCard } from '@/components/mobile-app/MobileAppNudge'
 import { GettingStartedPill } from '@/components/foreman/getting-started/GettingStartedPill'
 import { WorkspaceInbox } from '@/components/notifications/WorkspaceInbox'
 
@@ -33,6 +34,7 @@ export function BoardCornerActions() {
             <div className="absolute bottom-full start-0 flex flex-col gap-2 pb-2 empty:hidden max-sm:hidden group-has-[[data-inbox-card]]/corner:hidden group-has-[[data-inbox-announcement]]/corner:hidden">
                 <RewindCornerCard />
                 <WhatsNewCornerCard />
+                <MobileAppCornerCard />
             </div>
             <WorkspaceInbox />
             <GettingStartedPill />

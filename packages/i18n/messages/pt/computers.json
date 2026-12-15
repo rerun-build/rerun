@@ -18,7 +18,7 @@
         "noKeychain": "Este sistema não tem chaveiro: o vínculo fica em um arquivo que só a sua conta pode ler.",
         "screen": {
             "label": "Controle da tela",
-            "hint": "Um coworker pode usar uma janela que você escolher, com o seu aval a cada vez",
+            "hint": "Um coworker pode usar uma janela que você escolher, com o seu aval",
             "allowed": "Permitido",
             "openSettings": "Abrir Ajustes do Sistema",
             "missing": "Ative o {brand} na lista e volte aqui. Até lá, os coworkers são recusados.",
@@ -91,8 +91,31 @@
         "nothingAllowed": "Nada por enquanto. Escolha \"Sempre permitir\" em uma aprovação no chat.",
         "interpreterWarning": "Permitir um interpretador permite qualquer código que ele execute",
         "stopAllowing": "Deixar de permitir {label}",
+        "coworkers": {
+            "title": "Por coworker",
+            "everyoneElse": "Os outros coworkers seguem {mode}",
+            "add": "Adicionar um coworker",
+            "pick": "Escolha um coworker",
+            "allListed": "Todos os coworkers estão na lista",
+            "modeFor": "Modo de aprovação de {name} neste computador",
+            "untilFor": "Por quanto tempo {name} mantém o modo",
+            "remove": "Voltar ao modo do computador para {name}",
+            "durations": {
+                "none": "Sem data de término",
+                "hour": "Por 1 hora",
+                "tonight": "Até a noite",
+                "week": "Por 7 dias"
+            },
+            "noEnd": "Sem data de término",
+            "ends": "Termina {when}",
+            "ended": "Encerrado",
+            "exclusions": "Sempre pergunta",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Adicione um programa ou uma pasta que sempre pergunta",
+            "stopAsking": "Deixar de perguntar por {label}"
+        },
         "screen": "Tela",
-        "screenOn": "Ativado. Um coworker pode usar uma janela deste computador, com o seu aval a cada vez.",
+        "screenOn": "Ativado. Um coworker pode usar uma janela deste computador, com o seu aval.",
         "screenOff": "Desativada. Só pode ser ativada pelo app do {brand} neste computador.",
         "screenUnsupported": "Ainda não no Linux. Os coworkers podem usar a tela de um Mac ou de um PC com Windows.",
         "machine": "Máquina",
@@ -105,7 +128,13 @@
         "removeTitle": "Remover {name}?",
         "removeBody": "Os coworkers não vão mais executar nada nele. As regras são esquecidas e ele pode ser vinculado de novo pelo app para desktop.",
         "removeConfirm": "Remover",
-        "jobs": "Tarefas"
+        "jobs": "Tarefas",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Até {time}",
+            "always": "Sempre",
+            "remove": "Deixar de permitir {app}"
+        }
     },
     "linkDialog": {
         "title": "Vincular este computador",

@@ -322,6 +322,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "Get the mobile app",
+        "cornerTitle": "Your coworkers, on your phone",
+        "scanShort": "Scan with your phone",
+        "action": "Get the app",
+        "dismiss": "Not now"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Short videos to get more out of your coworkers.",

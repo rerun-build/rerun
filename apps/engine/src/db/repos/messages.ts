@@ -121,6 +121,20 @@ export async function listMessagesFrom(agentId: string, sessionId: string, from:
     return pageFrom(agentId, sessionId, start, null)
 }
 
+// The messages a person sees in the conversation: each message of the user, and each answer, an answer
+// being every assistant row that follows a user message (one per step of a run) taken together.
+export async function countSessionMessages(agentId: string, sessionId: string): Promise<number> {
+    const { client } = await getSystemDb(agentId)
+    const { rows } = await client.execute({
+        sql: `SELECT COUNT(*) AS shown FROM (
+                SELECT role, LAG(role) OVER (ORDER BY created_at, rowid) AS previous
+                FROM messages WHERE session_id = ? AND role IN ('user', 'assistant')
+              ) WHERE role = 'user' OR previous IS NULL OR previous != 'assistant'`,
+        args: [sessionId],
+    })
+    return Number(rows[0]?.shown ?? 0)
+}
+
 export type MessageHit = { id: string; role: string; createdAt: string; authorName: string | null; excerpt: string }
 
 const EXCERPT_REACH = 100

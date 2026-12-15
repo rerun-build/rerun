@@ -779,7 +779,39 @@
             "unlistedTitle": "رقم غير مدرج أعلاه",
             "unlistedHint": "العملاء، الموردون، أي شخص جديد",
             "everyone": "كل الزملاء على هذا الرقم",
-            "nobody": "لا أحد، تجاهله"
+            "nobody": "لا أحد، تجاهله",
+            "coworkers": "الزملاء",
+            "reach": "يرى {seen} من {total} من الدردشات",
+            "readOnly": "قراءة فقط",
+            "coworkersHint": "ما يقرأه كل زميل، وهل يرد",
+            "sendersHint": "رسائلهم توقظ الزميل المختار",
+            "anyoneElseHint": "أي رقم آخر يراسل"
+        },
+        "access": {
+            "seesOf": "يرى {count} من {total} من الدردشات",
+            "hideAll": "إخفاء الكل",
+            "showAll": "إظهار الكل",
+            "hide": "إخفاء {name}",
+            "show": "إظهار {name}",
+            "keyword": "كلمة مفتاحية",
+            "removeKeyword": "إزالة {word}",
+            "anyWord": "أي كلمة",
+            "anyType": "أي نوع",
+            "type": {
+                "text": "نص",
+                "voice": "صوت",
+                "document": "مستند",
+                "image": "صورة"
+            },
+            "canReply": "يمكنه الرد",
+            "wakesOn": "يستيقظ عند",
+            "wakesOnHint": "الرسائل المطابقة فقط",
+            "chats": "الدردشات التي يقرأها",
+            "chatsHint": "تبقى الدردشة المخفية خاصة",
+            "replies": "الرد",
+            "repliesHint": "عند الإيقاف، يقرأ فقط",
+            "group": "مجموعة",
+            "noChats": "لا توجد دردشات بعد"
         }
     },
     "subscriptionOffer": {

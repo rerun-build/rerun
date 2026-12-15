@@ -128,12 +128,19 @@ export function toOverride(run: RunModel): ModelOverride {
     return { connectionId: run.connection?.id, provider: run.provider, model: run.model }
 }
 
+// An effort picked for one model and carried to another (a backup, a fallback): `runEffort` brings it
+// down to what that model takes, except on a custom endpoint, whose server nobody vouches reads the
+// field and a strict one answers 400. There the run takes the agent's own effort for it, or none.
+export function withCarriedEffort(override: ModelOverride, effort: ReasoningEffort | null | undefined): ModelOverride {
+    return override.provider === 'custom' ? override : { ...override, effort }
+}
+
 type Automation = { slug: string; connectionId: string | null; model: string | null; effort?: ReasoningEffort | null }
 
 // What a schedule or a trigger runs under. `warn` rather than `info` on the fallback: a connection
 // swapped without anyone asking changes both the bill and the quality of the answer. An effort of its
-// own rides along, and `runEffort` brings it down to the model the run really lands on; without one,
-// the run takes the agent's.
+// own rides along, and `runEffort` brings it down to the model the run really lands on (on a fallback,
+// see `withCarriedEffort`); without one, the run takes the agent's.
 export async function automationModel(agent: LoadedAgent, automation: Automation, source: 'schedule' | 'trigger' | 'checkin'): Promise<ModelOverride> {
     const requested = automation.model ? { connectionId: automation.connectionId ?? undefined, model: automation.model } : undefined
     const resolved = await resolveAutomationModel(agent, requested)
@@ -141,5 +148,6 @@ export async function automationModel(agent: LoadedAgent, automation: Automation
     const using = `${resolved.connectionId ?? 'none'}:${resolved.model}`
     const fields = { agent: agent.id, source, slug: automation.slug, requested: asked, using }
     if (asked !== using) logger.warn(fields, 'connection unavailable, falling back')
-    return automation.effort ? { ...resolved, effort: automation.effort } : resolved
+    if (!automation.effort) return resolved
+    return asked === using ? { ...resolved, effort: automation.effort } : withCarriedEffort(resolved, automation.effort)
 }

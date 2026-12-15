@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { HAVRE, NORDLYS, organizationContext, organizationWorld, RIVAL, type OrganizationWorld } from '@/ee/test/organization-world'
 import { withServiceRole } from '@/test/service-role'
 
-type ResendStatus = 'pending' | 'verified' | 'failed' | 'temporary_failure' | 'not_started'
+type ResendStatus = 'pending' | 'verified' | 'failed' | 'temporary_failure' | 'not_started' | 'partially_verified' | 'partially_failed'
 
 const mocks = vi.hoisted(() => ({ resend: null as unknown }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
@@ -21,6 +21,8 @@ const { forgetOrganizationBrands, organizationBrandOfWorkspace } = await import(
 const { CLIENT } = await import('@/ee/test/organization-world')
 
 const DOMAIN = 'mail.nordlys.no'
+const COWORKERS_DOMAIN = 'agents.nordlys.no'
+const RECEIVING = { record: 'Receiving', name: 'agents', value: 'receive-euw1.forge.rmta.net', type: 'MX', ttl: 'Auto', status: 'not_started', priority: 10 }
 const RECORDS = [
     { record: 'DKIM', name: 'resend._domainkey.mail', value: 'p=MIGf', type: 'TXT', ttl: 'Auto', status: 'not_started' },
     { record: 'SPF', name: 'send.mail', value: 'feedback-smtp.eu-west-1.amazonses.com', type: 'MX', ttl: 'Auto', status: 'not_started', priority: 10 },
@@ -33,14 +35,16 @@ let refuse: string | null
 
 function fakeResend() {
     let next = 0
+    const created = (name: string, records: object[]) => {
+        if (refuse) return { data: null, error: { name: 'validation_error', message: refuse } }
+        const id = `rd-${++next}`
+        onResend.set(id, { name, status: 'not_started' })
+        return { data: { id, name, status: 'not_started', records }, error: null }
+    }
     return {
+        post: vi.fn(async (_path: string, { name }: { name: string }) => created(name, [...RECORDS, RECEIVING])),
         domains: {
-            create: vi.fn(async ({ name }: { name: string }) => {
-                if (refuse) return { data: null, error: { name: 'validation_error', message: refuse } }
-                const id = `rd-${++next}`
-                onResend.set(id, { name, status: 'not_started' })
-                return { data: { id, name, status: 'not_started', records: RECORDS }, error: null }
-            }),
+            create: vi.fn(async ({ name }: { name: string }) => created(name, RECORDS)),
             get: vi.fn(async (id: string) => {
                 const domain = onResend.get(id)
                 return domain ? { data: { id, ...domain, records: RECORDS }, error: null } : { data: null, error: { name: 'not_found', message: 'Domain not found' } }
@@ -54,7 +58,7 @@ function fakeResend() {
 const resend = () => mocks.resend as ReturnType<typeof fakeResend>
 const ours = () => organizationContext(world)
 const theirs = () => organizationContext(world, { organizationId: HAVRE, userId: RIVAL })
-const row = () => world.rows('organization_email_domains').find(domain => domain.organization_id === NORDLYS) as Record<string, string>
+const row = (purpose = 'sending') => world.rows('organization_email_domains').find(domain => domain.organization_id === NORDLYS && domain.purpose === purpose) as Record<string, string>
 const resendSays = (status: ResendStatus) => onResend.set(row().resend_domain_id, { name: DOMAIN, status })
 const check = () => {
     row().last_checked_at = '2026-01-01T00:00:00Z'
@@ -166,6 +170,9 @@ describe('what Resend says', () => {
         ['verified', 'pending', 'verified', null],
         ['error', 'pending', 'pending', null],
         ['verified', 'not_found', 'error', 'removed'],
+        ['pending', 'partially_verified', 'pending', null],
+        ['pending', 'partially_failed', 'error', 'records'],
+        ['verified', 'partially_failed', 'error', 'records'],
     ] as const)('takes a %s domain Resend calls %s for %s', (status, resendStatus, next, problem) => {
         expect(nextEmailDomainState(status, resendStatus)).toEqual({ status: next, problem })
     })
@@ -187,6 +194,39 @@ describe('the hourly check', () => {
     })
 })
 
+describe("the coworkers' domain", () => {
+    it('is added on Resend to receive as well as send, beside the sending domain, with the MX to publish', async () => {
+        await setOrganizationEmailDomain(ours(), DOMAIN)
+        await setOrganizationEmailDomain(ours(), COWORKERS_DOMAIN, 'coworkers')
+        expect(resend().post).toHaveBeenCalledExactlyOnceWith('/domains', { name: COWORKERS_DOMAIN, region: 'eu-west-1', capabilities: { sending: 'enabled', receiving: 'enabled' } })
+        expect(resend().domains.create).toHaveBeenCalledOnce()
+        expect((await readOrganizationEmailDomain(ours(), 'coworkers'))?.records).toContainEqual({ type: 'MX', name: 'agents', value: 'receive-euw1.forge.rmta.net', priority: 10 })
+        expect((await readOrganizationEmailDomain(ours()))?.domain).toBe(DOMAIN)
+    })
+
+    it('keeps one per organization, and never the sending domain twice', async () => {
+        await setOrganizationEmailDomain(ours(), DOMAIN)
+        await expect(setOrganizationEmailDomain(ours(), DOMAIN, 'coworkers')).rejects.toMatchObject({ code: 'domainAlreadyAdded' })
+        await setOrganizationEmailDomain(ours(), COWORKERS_DOMAIN, 'coworkers')
+        await expect(setOrganizationEmailDomain(ours(), 'team.nordlys.no', 'coworkers')).rejects.toMatchObject({ code: 'emailDomainAlreadySet' })
+    })
+
+    it('is checked and removed on its own, leaving the sending domain as it was', async () => {
+        await setOrganizationEmailDomain(ours(), DOMAIN)
+        await setOrganizationEmailDomain(ours(), COWORKERS_DOMAIN, 'coworkers')
+        onResend.set(row('coworkers').resend_domain_id, { name: COWORKERS_DOMAIN, status: 'verified' })
+        row('coworkers').last_checked_at = '2026-01-01T00:00:00Z'
+        await checkOrganizationEmailDomain(ours(), 'coworkers')
+        expect(row('coworkers')).toMatchObject({ status: 'verified' })
+        expect(row()).toMatchObject({ status: 'pending' })
+        expect((await organizationBrandOfWorkspace(CLIENT))?.emailDomain).toBeNull()
+
+        await removeOrganizationEmailDomain(ours(), 'coworkers')
+        expect(world.rows('organization_email_domains').map(domain => domain.domain)).toEqual([DOMAIN])
+        expect([...onResend.values()].map(domain => domain.name)).toEqual([DOMAIN])
+    })
+})
+
 describe('removing it', () => {
     it('lets Resend forget it, and the emails go back to the shared address', async () => {
         await setOrganizationEmailDomain(ours(), DOMAIN)
@@ -200,6 +240,7 @@ describe('removing it', () => {
 
     it('leaves nothing on Resend when the organization goes', async () => {
         await setOrganizationEmailDomain(ours(), DOMAIN)
+        await setOrganizationEmailDomain(ours(), COWORKERS_DOMAIN, 'coworkers')
         await releaseOrganizationEmailDomain(world.client as never, NORDLYS)
         expect(onResend.size).toBe(0)
         await expect(releaseOrganizationEmailDomain(world.client as never, HAVRE)).resolves.toBeUndefined()

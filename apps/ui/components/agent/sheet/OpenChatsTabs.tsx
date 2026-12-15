@@ -12,7 +12,7 @@ import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator,
 import { isGeneralTab, type SessionTab } from '@/hooks/useSessionTabs'
 import { ATTENTION_STATUSES } from '@/lib/board/attention'
 import type { SessionStatus } from '@/lib/board/types'
-import { MessagesSquare, PencilIcon, PlusIcon, XIcon } from '@/lib/icons'
+import { MessagesSquare, PencilIcon, PlusIcon, RefreshCcwIcon, XIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
 
@@ -42,6 +42,8 @@ type OpenChatsTabsProps = {
     statusOf?: (tab: SessionTab) => SessionStatus | undefined
     // The conversations its coworker's number counts: General, behind another tab, says it holds one.
     unseenIds?: ReadonlySet<string>
+    // General's right-click menu; without it, General has none.
+    onResetGeneral?: () => void
 }
 
 /**
@@ -51,7 +53,7 @@ type OpenChatsTabsProps = {
  * where its title stands: the tab turns into a field, and a save that failed says so under the row.
  * A thread is dragged left or right to another place, never before General.
  */
-export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds }: OpenChatsTabsProps) {
+export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOthers, onCreate, onMove, rename, statusOf, unseenIds, onResetGeneral }: OpenChatsTabsProps) {
     const t = useTranslations('agent.openChatsTabs')
     const tRename = useTranslations('agent.sessionRename')
     const [scroller, setScroller] = useState<HTMLDivElement | null>(null)
@@ -77,7 +79,7 @@ export function OpenChatsTabs({ tabs, activeIndex, onSelect, onClose, onCloseOth
             <div className="flex w-full items-center gap-1 px-3">
                 {general && (
                     <>
-                        <MainChatTab active={activeIndex === 0} unseen={!!general.id && !!unseenIds?.has(general.id)} onSelect={() => onSelect(0)} />
+                        <MainChatTab active={activeIndex === 0} unseen={!!general.id && !!unseenIds?.has(general.id)} onSelect={() => onSelect(0)} onReset={general.id ? onResetGeneral : undefined} />
                         <span aria-hidden className="mx-0.5 h-4 w-px shrink-0 bg-border" />
                     </>
                 )}
@@ -259,11 +261,12 @@ function ThreadTab({ tab, active, state, onSelect, onClose, onCloseOthers, onRen
  * and pauses where it is in the default color otherwise. Two beams fade into each other, so the
  * color changes without the ring jumping.
  */
-function MainChatTab({ active, unseen, onSelect }: { active: boolean; unseen: boolean; onSelect: () => void }) {
+function MainChatTab({ active, unseen, onSelect, onReset }: { active: boolean; unseen: boolean; onSelect: () => void; onReset?: () => void }) {
     const t = useTranslations('agent.openChatsTabs')
     const tList = useTranslations('agent.agentChatsList')
+    const tReset = useTranslations('agent.resetGeneral')
     const animationPlayState = active ? 'running' : 'paused'
-    return (
+    const tab = (
         <button
             type="button"
             data-general-tab
@@ -277,6 +280,18 @@ function MainChatTab({ active, unseen, onSelect }: { active: boolean; unseen: bo
             {t('general')}
             {unseen && <StatusDot tone="brand" label={tList('notOpened')} />}
         </button>
+    )
+    if (!onReset) return tab
+    return (
+        <ContextMenu>
+            <ContextMenuTrigger asChild>{tab}</ContextMenuTrigger>
+            <ContextMenuContent>
+                <ContextMenuItem onSelect={onReset}>
+                    <RefreshCcwIcon className="size-4" />
+                    {tReset('menu')}
+                </ContextMenuItem>
+            </ContextMenuContent>
+        </ContextMenu>
     )
 }
 

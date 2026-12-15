@@ -144,6 +144,7 @@
     "view": {
         "title": "팀을 어떻게 보고 싶으세요?",
         "description": "하나를 고르세요. 언제든 바꿀 수 있어요.",
+        "popular": "가장 인기",
         "options": {
             "simple": {
                 "line": "동료 목록과 그 옆의 채팅."

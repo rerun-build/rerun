@@ -7,7 +7,7 @@ import { deleteFiredOneOff, listSchedules, markFired, type Schedule } from '../s
 import { buildScheduledRunMessage } from '../schedules/message.js'
 import { fireScript } from '../schedules/script-run.js'
 import { SCRIPT_RUN_SESSION_ID } from '../db/repos/runs.js'
-import { isDue } from '../schedules/cron.js'
+import { dueAt, isDue } from '../schedules/cron.js'
 import { sweepMemoriesIfDue } from '../memory/maintenance.js'
 import { maintainBrainIfDue } from '../brain/maintenance.js'
 import { sweepCodexHomesIfDue } from '../connections/codex-sweep.js'
@@ -16,12 +16,17 @@ import { startHeadlessRun } from './headless-run.js'
 import { resumeDueRuns } from './limit-resume.js'
 import { sendNotification } from './notify.js'
 import { openAutomationSession, refuseLatchedAutomation } from './automation-start.js'
-import { agentHasLiveRun } from './run-control.js'
-import { nowIso } from '../lib/ids.js'
+import { agentHasLiveRun, claimSession, releaseSession } from './run-control.js'
+import { conversationBusy, CONVERSATION_GIVE_UP_MS } from './conversation-free.js'
+import type { AgentRun } from './loop.js'
+import type { LoadedAgent } from '../agents/types.js'
+import type { ModelOverride } from '../agents/providers.js'
+import { getSession, isArchived } from '../db/repos/sessions.js'
+import { newId, nowIso } from '../lib/ids.js'
 import { PROMISE_DAILY_CAP, checkinInFlight, promisesInLastDay, refuseLatchedCheckin, startCheckin } from '../checkins/run.js'
 import { announcePendingCheckins } from '../checkins/settle.js'
 import { runPulseIfDue } from '../checkins/pulse.js'
-import { agentDisabled, checkinBusy, coworkerBusy, HttpError, promiseCapReached } from '../lib/errors.js'
+import { agentDisabled, checkinBusy, conversationInUse, coworkerBusy, HttpError, promiseCapReached } from '../lib/errors.js'
 import { logger } from '../lib/logger.js'
 
 const TICK_MS = 30_000
@@ -35,7 +40,9 @@ export async function fireSchedule(agentId: string, schedule: Schedule, opts?: {
 
     const agent = await getAgent(agentId)
     if (!agent.config.enabled) throw agentDisabled()
-    if (agent.config.kind === 'foreman' && schedule.checkIn) return firePromise(schedule, opts)
+    // The chat the routine carries on comes before a check-in: the Chief of Staff answers there as any coworker.
+    const conversationId = await carriedOnConversation(agentId, schedule, opts)
+    if (!conversationId && agent.config.kind === 'foreman' && schedule.checkIn) return firePromise(schedule, opts)
     // A script runs no model and drives no screen: no budget, subscription or busy coworker holds it.
     if (schedule.kind === 'script') {
         const { runId, settled } = await fireScript(agent, schedule, opts)
@@ -57,13 +64,12 @@ export async function fireSchedule(agentId: string, schedule: Schedule, opts?: {
     // crash mid-run costs that occurrence instead of replaying work that may already be done.
     const stamped = opts?.markFired !== false
     const firedAt = nowIso()
-    if (stamped) await markFired(agentId, schedule.slug, firedAt)
-    const session = await openAutomationSession(agentId, 'schedule', schedule.slug, { message: `Scheduled run: ${schedule.name}`, title: schedule.name })
-    const { runId, settled } = await startHeadlessRun(agent, session.id, buildScheduledRunMessage(schedule), override, { source: 'schedule', slug: schedule.slug, name: schedule.name })
+    const conversation = conversationId ? claimConversation(conversationId, opts) : null
+    const { runId, sessionId, settled } = await startScheduledRun(agent, schedule, override, conversation, stamped ? firedAt : null)
 
-    const started = { runId, sessionId: session.id }
+    const started = { runId, sessionId }
     inFlight.set(key, started)
-    logger.info({ agent: agentId, schedule: schedule.slug, runId, session: session.id }, 'scheduled run fired')
+    logger.info({ agent: agentId, schedule: schedule.slug, runId, session: sessionId }, conversation ? 'scheduled run fired in its conversation' : 'scheduled run fired')
 
     // `settled` always resolves; `result.finishReason` does not when a provider stream hangs, and
     // an entry left in `inFlight` freezes this schedule for the lifetime of the process.
@@ -82,6 +88,44 @@ export async function fireSchedule(agentId: string, schedule: Schedule, opts?: {
         .finally(() => inFlight.delete(key))
 
     return started
+}
+
+// The chat a routine created there carries on, while it is still there (RER-1186). A busy one keeps the
+// routine due: it runs on the first tick after the turn, and nothing is lost if the engine restarts
+// meanwhile. One deleted, archived, or busy for longer than a conversation is waited on, and Run now
+// on a busy one, fall back on a thread of its own.
+async function carriedOnConversation(agentId: string, schedule: Schedule, opts?: { manual?: boolean }): Promise<string | null> {
+    if (schedule.kind !== 'instruction' || !schedule.conversationId) return null
+    const session = await getSession(agentId, schedule.conversationId)
+    if (!session || isArchived(session)) return null
+    if (!(await conversationBusy(agentId, session.id))) return session.id
+    if (opts?.manual) return null
+    const due = dueAt(schedule, new Date())
+    if (due && Date.now() - due.getTime() > CONVERSATION_GIVE_UP_MS) return null
+    throw conversationInUse()
+}
+
+type ClaimedConversation = { sessionId: string; runId: string }
+
+// Claimed after the awaits that follow the busy check: a chat message sent meanwhile wins, and the
+// routine waits for it in turn. Null, on a Run now, opens a thread of its own instead.
+function claimConversation(sessionId: string, opts?: { manual?: boolean }): ClaimedConversation | null {
+    const runId = newId()
+    if (!claimSession(sessionId, runId)) return { sessionId, runId }
+    if (opts?.manual) return null
+    throw conversationInUse()
+}
+
+async function startScheduledRun(agent: LoadedAgent, schedule: Schedule, override: ModelOverride, conversation: ClaimedConversation | null, firedAt: string | null): Promise<AgentRun & { sessionId: string }> {
+    try {
+        if (firedAt) await markFired(agent.id, schedule.slug, firedAt)
+        const sessionId = conversation?.sessionId ?? (await openAutomationSession(agent.id, 'schedule', schedule.slug, { message: `Scheduled run: ${schedule.name}`, title: schedule.name })).id
+        const run = await startHeadlessRun(agent, sessionId, buildScheduledRunMessage(schedule), override, { source: 'schedule', slug: schedule.slug, name: schedule.name }, conversation ? { runId: conversation.runId } : {})
+        return { ...run, sessionId }
+    } catch (err) {
+        if (conversation) releaseSession(conversation.runId)
+        throw err
+    }
 }
 
 // A routine the Chief of Staff set itself to come back to something: a check-in. A recurring one
@@ -106,6 +150,7 @@ const SKIP_REASONS: Record<string, string> = {
     coworker_busy: 'another run of the coworker is live',
     checkin_busy: 'the Chief of Staff is already checking in',
     subscription_limited: 'subscription limit latched',
+    conversation_busy: 'the conversation it carries on is busy',
 }
 
 // A due schedule that cannot start on credit or on the subscription stays due and is tried again at

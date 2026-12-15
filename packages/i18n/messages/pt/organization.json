@@ -471,6 +471,30 @@
                 "apex": "Use um subdomínio, como mail.{hostname}",
                 "submit": "Adicionar domínio"
             }
+        },
+        "coworkerEmail": {
+            "title": "Endereços dos coworkers",
+            "add": "Usar seu domínio",
+            "shared": "Domínio compartilhado",
+            "own": "Seu domínio",
+            "unavailable": "Domínios próprios não estão disponíveis aqui.",
+            "moving": "Mudando para {domain}",
+            "steps": {
+                "verified": "Os endereços dos seus coworkers terminam em @{domain}"
+            },
+            "removeDescription": "Seus coworkers voltam ao domínio compartilhado.",
+            "problems": {
+                "records": "Os registros ainda não estão lá, ou não estão certos. Confira e tente de novo.",
+                "removed": "Este domínio não está mais configurado. Remova e adicione de novo."
+            },
+            "dialog": {
+                "title": "Endereços dos coworkers no seu domínio",
+                "description": "Seus coworkers recebem e enviam e-mails por ele.",
+                "domain": "Domínio",
+                "invalid": "Digite um domínio, como agents.acme.com",
+                "apex": "Use um subdomínio, como agents.{hostname}",
+                "submit": "Adicionar domínio"
+            }
         }
     },
     "api": {

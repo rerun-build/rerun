@@ -66,7 +66,7 @@ function readConversationsDeletable(): Promise<boolean> {
 }
 
 // Whether the machine of the workspace can delete a conversation: an older engine cannot.
-export function useConversationsDeletable(): boolean {
+function useConversationsDeletable(): boolean {
     const [deletable, setDeletable] = useState(true)
     useEffect(() => {
         let alive = true

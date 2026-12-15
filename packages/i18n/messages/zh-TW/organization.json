@@ -471,6 +471,30 @@
                 "apex": "請使用子網域，例如 mail.{hostname}",
                 "submit": "新增網域"
             }
+        },
+        "coworkerEmail": {
+            "title": "同事地址",
+            "add": "使用您的網域",
+            "shared": "共用網域",
+            "own": "您的網域",
+            "unavailable": "此處無法使用自有網域。",
+            "moving": "正在移轉至 {domain}",
+            "steps": {
+                "verified": "您的同事的地址以 @{domain} 結尾"
+            },
+            "removeDescription": "您的同事將改回使用共用網域。",
+            "problems": {
+                "records": "記錄尚未生效或不正確。請檢查後再試一次。",
+                "removed": "這個網域已不再設定。請移除後重新新增。"
+            },
+            "dialog": {
+                "title": "您網域上的同事地址",
+                "description": "您的同事透過它收發郵件。",
+                "domain": "網域",
+                "invalid": "請輸入網域，例如 agents.acme.com",
+                "apex": "請使用子網域，例如 agents.{hostname}",
+                "submit": "新增網域"
+            }
         }
     },
     "api": {

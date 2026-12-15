@@ -153,5 +153,16 @@
         "askChief": "Hỏi Chief of Staff",
         "openInRerun": "Mở trong {brand}",
         "dismiss": "Ẩn"
+    },
+    "window": {
+        "keepInView": "Giữ trong tầm nhìn",
+        "move": "Kéo để di chuyển",
+        "enlarge": "Phóng to",
+        "shrink": "Thu nhỏ",
+        "minimize": "Thu gọn",
+        "restore": "Khôi phục",
+        "updated": "Vừa cập nhật",
+        "blockedTitle": "Không thể hiển thị {host} trong {brand}",
+        "blockedHint": "Trang này không cho phép ứng dụng khác hiển thị. Hãy mở trong trình duyệt."
     }
 }

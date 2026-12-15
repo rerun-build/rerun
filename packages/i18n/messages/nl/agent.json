@@ -294,6 +294,11 @@
                 "blurb": "Werken met bestanden in zijn workspace",
                 "help": "Laat de coworker bestanden openen, aanmaken en bewerken in zijn eigen workspace."
             },
+            "shared": {
+                "label": "Gedeelde bestanden",
+                "blurb": "Werken met de bestanden die elke coworker deelt",
+                "help": "Laat de coworker bestanden openen, aanmaken en bewerken in de map die elke coworker van de workspace deelt."
+            },
             "shell": {
                 "label": "Commando's uitvoeren",
                 "blurb": "Commando's uitvoeren op zijn machine",
@@ -408,11 +413,6 @@
                 "label": "Om inloggegevens vragen",
                 "blurb": "Pauzeren voor een sleutel, veilig ingevuld",
                 "help": "Laat de coworker pauzeren en je via een afgeschermd formulier om een API-sleutel of token vragen. De waarde wordt opgeslagen als coworker-variabele en komt nooit in het gesprek."
-            },
-            "shared": {
-                "label": "Gedeelde bestanden",
-                "blurb": "Werken met de bestanden die elke coworker deelt",
-                "help": "Laat de coworker bestanden openen, aanmaken en bewerken in de map die elke coworker van de workspace deelt."
             }
         },
         "paidDataAlwaysAllow": {
@@ -1385,6 +1385,52 @@
             "moveUp": "{model} omhoog",
             "moveDown": "{model} omlaag",
             "remove": "{model} verwijderen"
+        }
+    },
+    "resetGeneral": {
+        "menu": "General opnieuw instellen…",
+        "title": "General opnieuw instellen?",
+        "description": "Wist het gesprek voor iedereen.",
+        "descriptionOwn": "Wist je gesprek.",
+        "goes": {
+            "title": "Verdwijnt",
+            "messages": "{count, plural, one {# bericht} other {# berichten}}",
+            "messagesUnknown": "Berichten",
+            "context": "Context, {percent}%",
+            "contextUnknown": "Context"
+        },
+        "stays": {
+            "title": "Blijft",
+            "memory": "Geheugen",
+            "skills": "Skills",
+            "files": "Bestanden",
+            "routines": "Routines",
+            "threads": "Andere gesprekken"
+        },
+        "confirm": "Opnieuw instellen",
+        "cancel": "Annuleren",
+        "done": "General opnieuw ingesteld",
+        "formerTitle": "Algemeen, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-mail",
+        "open": "E-mail {address}, wie mag schrijven",
+        "addressLabel": "Adres van {name}",
+        "copy": "Adres kopiëren",
+        "allowedLabel": "Ook toegestaan",
+        "allowedHelper": "Leden van de workspace mogen altijd schrijven.",
+        "addSender": "Afzender toevoegen",
+        "addPlaceholder": "name@company.com of @company.com",
+        "add": "Toevoegen",
+        "remove": "{sender} verwijderen",
+        "senderError": {
+            "invalid": "Voer een adres in, of een domein zoals @company.com",
+            "duplicate": "Staat al in de lijst"
+        },
+        "unknownLabel": "Iedereen verder",
+        "unknown": {
+            "ask": "Eerst vragen",
+            "ignore": "Negeren"
         }
     }
 }

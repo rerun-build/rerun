@@ -1,18 +1,15 @@
 'use client'
 
-import { usePrefersReducedMotion } from '@rerun/ui/motion'
-import { motion } from 'motion/react'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
 
 import { useBrand } from '@/components/brand/BrandProvider'
-import { Button } from '@/components/ui/button'
+import { CornerCard } from '@/components/layout/CornerCard'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { clearSearchParams } from '@/lib/clear-search-params'
-import { HistoryIcon, XIcon } from '@/lib/icons'
+import { HistoryIcon } from '@/lib/icons'
 import { rewindPalettesFor } from '@/lib/rewind/palettes'
-import { cn } from '@/lib/utils'
 import { useRewindStore } from '@/stores/rewind.store'
 
 import { rewindInkStyle } from './palettes'
@@ -50,37 +47,17 @@ export function RewindCornerCard({ className }: { className?: string }) {
     const year = useRewindStore(s => s.year)
     const shown = useRewindStore(s => s.cornerShown)
     const brand = useBrand()
-    const reducedMotion = usePrefersReducedMotion()
     if (!year || !shown) return null
     const palette = rewindPalettesFor(brand).intro
 
     return (
-        <motion.div
-            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.94 }}
-            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
-            transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-            style={{ transformOrigin: 'bottom left' }}
-            className={cn('relative w-[min(18rem,calc(100cqw-2rem))]', className)}
-        >
-            <div className="relative overflow-hidden rounded-xl border border-border bg-card shadow-2xl">
-                <button type="button" onClick={() => useRewindStore.getState().openRewind()} className="block w-full text-start transition-colors hover:bg-accent">
-                    <span className="relative isolate flex aspect-video items-end overflow-hidden border-b border-border p-3 text-(--rw-ink)" style={rewindInkStyle(palette)}>
-                        <RewindStage palette={palette} />
-                        <span className="relative text-4xl leading-none font-semibold tracking-tight">{year.year}</span>
-                    </span>
-                    <span className="block p-3 pe-10 text-sm font-medium text-balance text-foreground">{t('title', { year: year.year })}</span>
-                </button>
-                <Button
-                    variant="ghost"
-                    size="icon-xs"
-                    aria-label={t('dismiss')}
-                    onClick={() => useRewindStore.getState().dismissCorner()}
-                    className="absolute top-2 end-2 rounded-full bg-card shadow-sm ring-1 ring-border hover:bg-card"
-                >
-                    <XIcon />
-                </Button>
-            </div>
-        </motion.div>
+        <CornerCard onOpen={() => useRewindStore.getState().openRewind()} onDismiss={() => useRewindStore.getState().dismissCorner()} dismissLabel={t('dismiss')} className={className}>
+            <span className="relative isolate flex aspect-video items-end overflow-hidden border-b border-border p-3 text-(--rw-ink)" style={rewindInkStyle(palette)}>
+                <RewindStage palette={palette} />
+                <span className="relative text-4xl leading-none font-semibold tracking-tight">{year.year}</span>
+            </span>
+            <span className="block p-3 pe-10 text-sm font-medium text-balance text-foreground">{t('title', { year: year.year })}</span>
+        </CornerCard>
     )
 }
 

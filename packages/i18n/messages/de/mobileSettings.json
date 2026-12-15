@@ -20,6 +20,7 @@
         "notifications": "Benachrichtigungen",
         "pushOff": "Push aus",
         "storage": "Speicher",
+        "computers": "Computer",
         "support": "Support",
         "contactSupport": "Support kontaktieren",
         "privacy": "Datenschutzerklärung",
@@ -211,5 +212,44 @@
                 "description": "Die Maschine des Workspace läuft mit einer älteren Version. Der Speicher erscheint nach dem Update."
             }
         }
+    },
+    "computers": {
+        "title": "Computer",
+        "loadFailed": "Computer konnten nicht geladen werden",
+        "empty": "Kein Computer verknüpft",
+        "perCoworker": "Pro Coworker",
+        "everyoneElse": "Alle anderen Coworker folgen {mode}",
+        "add": "Coworker hinzufügen",
+        "modeOf": "Freigabemodus von {name}",
+        "durationOf": "Wie lange {name} den Modus behält",
+        "remove": "Zurück zum Modus des Computers",
+        "modes": {
+            "ask": {
+                "label": "Jedes Mal fragen",
+                "description": "Jeder Befehl wartet auf ein Ja"
+            },
+            "remember": {
+                "label": "Fragen, dann merken",
+                "description": "Erlaube ein Programm dauerhaft, sobald du ihm vertraust"
+            },
+            "full": {
+                "label": "Voller Zugriff",
+                "description": "Läuft ohne Rückfrage, außer in sensiblen Ordnern"
+            }
+        },
+        "durations": {
+            "none": "Ohne Enddatum",
+            "hour": "Für 1 Stunde",
+            "tonight": "Bis heute Abend",
+            "week": "Für 7 Tage"
+        },
+        "noEnd": "Ohne Enddatum",
+        "endsIn": "{unit, select, minute {Endet in {count} Min.} hour {Endet in {count} Std.} other {Endet in {count} T.}}",
+        "ended": "Beendet",
+        "exclusions": "Fragt immer",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Nicht mehr nach {label} fragen",
+        "managersOnly": "Nur ein Admin oder die Person, die ihn verknüpft hat, kann das ändern",
+        "needsEngine": "Verfügbar, sobald die Maschine des Workspace antwortet"
     }
 }

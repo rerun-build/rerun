@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import type { ComponentProps, ReactNode } from 'react'
 
-import type { CoworkerOption } from './CoworkerRules'
+import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
 import { CoworkerStack, EstimateLine, ScopeMenu, useAlertLabels } from './RunAlertParts'
 import { ALERT_STEPS, FAILURE_WINDOWS, type FailureWindow, type RunAlert } from '@/lib/notifications/run-alerts'
 

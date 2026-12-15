@@ -6,8 +6,9 @@ import { useCoworkerPortraits } from '@rerun/ui/inbox'
 import { AgentBuddy, type BuddyMood } from '@rerun/ui/iso-grid'
 import { StatusDot } from '@rerun/ui/primitives'
 import { useLocale, useTranslations } from 'next-intl'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
+import { CoworkerGlanceHover, glanceActivityState, useCoworkerGlance } from '@/components/coworker-glance/CoworkerGlance'
 import { CONTEXT_KIT, CoworkerMenuItems, DROPDOWN_KIT, type CoworkerMenuActions } from '@/components/agent/CoworkerMenuItems'
 import { Button } from '@/components/ui/button'
 import { ContextMenu, ContextMenuContent, ContextMenuTrigger } from '@/components/ui/context-menu'
@@ -74,9 +75,11 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
     const bold = needsYou(state)
     const whiteLabel = useCoworkerPortraits() !== null
     const avatarSize = large ? 48 : 36
+    const [menuOpen, setMenuOpen] = useState(false)
+    const glance = useCoworkerGlance({ id: agent.id, name: agent.name, avatar }, { state: glanceActivityState(agent, !!machine), text: state === 'working' ? detail || stated.text : detail, at: preview?.updatedAt ?? null })
 
-    return (
-        <TileMenu agent={agent} actions={actions}>
+    const tile = (
+        <TileMenu agent={agent} actions={actions} onOpenChange={setMenuOpen}>
             <div className={cn('group relative flex items-center rounded-lg transition-colors', selected ? 'bg-accent text-accent-foreground' : 'hover:bg-accent/60')}>
                 <button type="button" onClick={onOpen} aria-current={selected ? 'true' : undefined} className={cn('flex min-w-0 flex-1 items-center text-start', large ? 'gap-4 py-[17px] pe-12 ps-5' : 'gap-3 py-2.5 pe-1 ps-2')}>
                     <span className="relative flex shrink-0 items-center justify-center" style={{ width: avatarSize, height: avatarSize }}>
@@ -91,9 +94,16 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
                         <span className={cn('block truncate', lineTone, large ? 'text-[15px] leading-5' : 'text-[13px] leading-[18px]')}>{lineText || '\u00a0'}</span>
                     </span>
                 </button>
-                <TileMoreMenu agent={agent} actions={actions} large={large} />
+                <TileMoreMenu agent={agent} actions={actions} large={large} onOpenChange={setMenuOpen} />
             </div>
         </TileMenu>
+    )
+    // The phone's list has no pointer to hover with.
+    if (!glance || large) return tile
+    return (
+        <CoworkerGlanceHover side="right" suppressed={menuOpen} {...glance} onOpenChat={onOpen}>
+            <div>{tile}</div>
+        </CoworkerGlanceHover>
     )
 }
 
@@ -129,9 +139,9 @@ function AvatarMark({ state, count, locale }: { state: TileState; count: number;
     return null
 }
 
-function TileMenu({ agent, actions, children }: { agent: IsoAgent; actions: CoworkerMenuActions; children: ReactNode }) {
+function TileMenu({ agent, actions, onOpenChange, children }: { agent: IsoAgent; actions: CoworkerMenuActions; onOpenChange?: (open: boolean) => void; children: ReactNode }) {
     return (
-        <ContextMenu>
+        <ContextMenu onOpenChange={onOpenChange}>
             <ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
             <ContextMenuContent>
                 <CoworkerMenuItems agent={agent} actions={actions} kit={CONTEXT_KIT} />
@@ -142,10 +152,10 @@ function TileMenu({ agent, actions, children }: { agent: IsoAgent; actions: Cowo
 
 // Where the time sits, on hover or focus: the same actions as a right click, for a mouse that does not
 // know about it and for a touch screen, where it is always there.
-function TileMoreMenu({ agent, actions, large }: { agent: IsoAgent; actions: CoworkerMenuActions; large: boolean }) {
+function TileMoreMenu({ agent, actions, large, onOpenChange }: { agent: IsoAgent; actions: CoworkerMenuActions; large: boolean; onOpenChange?: (open: boolean) => void }) {
     const t = useTranslations('workspaceView.tile')
     return (
-        <DropdownMenu>
+        <DropdownMenu onOpenChange={onOpenChange}>
             <DropdownMenuTrigger asChild>
                 <Button
                     variant="ghost"

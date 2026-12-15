@@ -7,7 +7,7 @@ import type Stripe from 'stripe'
 // the acknowledgement has to be collected before the payment, not written in the Terms alone.
 //
 // Stripe records the acceptance against the session, which is the evidence a dispute actually turns
-// on. See /terms section 7 and /refunds section 8.
+// on. See /terms section 2 and /refunds section 7.
 //
 // Requires a Terms of Service URL in Settings > Checkout and Payment Links, in both test and live
 // mode: without it Stripe rejects `consent_collection` and no session is created at all.
@@ -68,7 +68,7 @@ export const LIFETIME_MACHINE_CONSENT: Pick<Stripe.Checkout.SessionCreateParams,
 // happens to their workspaces when it stops paying). Stripe records the acceptance on the session; the
 // date is the version, bumped when /white-label-terms changes materially, and copied onto the
 // organization so the version each one accepted is read without Stripe.
-export const WHITE_LABEL_TERMS_VERSION = '2026-12-14'
+export const WHITE_LABEL_TERMS_VERSION = '2026-12-15'
 
 // With a free trial, Stripe's own summary already says the amount and the date of the first charge:
 // the acknowledgement says what the trial holds and that cancelling before its end costs nothing.

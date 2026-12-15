@@ -18,16 +18,8 @@
     "history": {
         "title": "Conversazioni",
         "moreForGeneral": "Altro per Generale",
-        "clear": "Cancella conversazione",
-        "clearEmpty": "Niente da cancellare",
-        "clearBusy": "Aspetta che la risposta sia finita",
-        "clearOutdated": "Aggiorna la macchina di questo workspace per cancellare Generale.",
-        "cleared": "Generale cancellato",
-        "clearConfirm": {
-            "title": "Cancellare Generale?",
-            "description": "Tutti i messaggi di Generale vengono eliminati definitivamente, per te e per {named, select, yes {{name}} other {il Chief of Staff}}. I tuoi thread restano.",
-            "confirm": "Cancella"
-        }
+        "resetEmpty": "Ancora niente da reimpostare",
+        "resetBusy": "Aspetta che la risposta sia finita"
     },
     "resize": "Ridimensiona la chat",
     "dock": {

@@ -20,6 +20,7 @@
         "notifications": "Notifiche",
         "pushOff": "Push disattivate",
         "storage": "Archiviazione",
+        "computers": "Computer",
         "support": "Supporto",
         "contactSupport": "Contatta il supporto",
         "privacy": "Informativa sulla privacy",
@@ -211,5 +212,44 @@
                 "description": "La macchina del workspace usa una versione più vecchia. Lo spazio compare quando viene aggiornata."
             }
         }
+    },
+    "computers": {
+        "title": "Computer",
+        "loadFailed": "Impossibile caricare i computer",
+        "empty": "Nessun computer collegato",
+        "perCoworker": "Per coworker",
+        "everyoneElse": "Ogni altro coworker segue {mode}",
+        "add": "Aggiungi un coworker",
+        "modeOf": "Modalità di approvazione di {name}",
+        "durationOf": "Per quanto tempo {name} mantiene la modalità",
+        "remove": "Torna alla modalità del computer",
+        "modes": {
+            "ask": {
+                "label": "Chiedi ogni volta",
+                "description": "Ogni comando aspetta un ok"
+            },
+            "remember": {
+                "label": "Chiedi, poi ricorda",
+                "description": "Consenti sempre un programma quando ti fidi"
+            },
+            "full": {
+                "label": "Accesso completo",
+                "description": "Esegue senza chiedere, tranne nelle cartelle sensibili"
+            }
+        },
+        "durations": {
+            "none": "Nessuna scadenza",
+            "hour": "Per 1 ora",
+            "tonight": "Fino a stasera",
+            "week": "Per 7 giorni"
+        },
+        "noEnd": "Nessuna scadenza",
+        "endsIn": "{unit, select, minute {Scade tra {count} min} hour {Scade tra {count} h} other {Scade tra {count} g}}",
+        "ended": "Scaduto",
+        "exclusions": "Chiede sempre",
+        "exclusionPlaceholder": "git push, ~/.ssh…",
+        "stopAsking": "Smetti di chiedere per {label}",
+        "managersOnly": "Solo un admin o chi l'ha collegato può modificarlo",
+        "needsEngine": "Disponibile quando la macchina del workspace risponde"
     }
 }

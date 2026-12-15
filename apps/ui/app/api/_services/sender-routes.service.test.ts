@@ -4,7 +4,8 @@ import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 import { withServiceRole } from '@/test/service-role'
 import { setAgentWakeEvents } from './apps.service'
-import { addSenderRoute, removeSenderRoute, setSenderRouteAgent, setUnlistedRoute } from './sender-routes.service'
+import { runAction } from '@/lib/apps/linkup/client'
+import { addSenderRoute, getSenderRouting, getWhatsappChats, removeSenderRoute, setChatAccess, setSenderRouteAgent, setUnlistedRoute } from './sender-routes.service'
 import { attachVaultPaidAccount } from './vault-apps.service'
 
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
@@ -25,6 +26,7 @@ vi.mock('./apps.service', () => ({
 }))
 vi.mock('./vault-apps.service', () => ({ attachVaultPaidAccount: vi.fn() }))
 vi.mock('@/lib/foreman/agent-row', () => ({ ensureForemanAgentRow: vi.fn(async () => 'chief') }))
+vi.mock('@/lib/apps/linkup/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/apps/linkup/client')>()), runAction: vi.fn() }))
 
 const WORKSPACE = 7
 const NUMBER = 'conn-team'
@@ -37,14 +39,15 @@ const AGENTS = [
 ]
 
 const CONNECTIONS = [
-    { id: NUMBER, workspace_id: WORKSPACE, app_slug: 'whatsapp', label: 'Le Comptoir', status: 'connected', unlisted_agent_id: null, ignore_unlisted: false },
+    { id: NUMBER, workspace_id: WORKSPACE, app_slug: 'whatsapp', label: 'Le Comptoir', status: 'connected', unlisted_agent_id: null, ignore_unlisted: false, provider_account_id: 'linkup-team' },
     { id: 'conn-elsewhere', workspace_id: 99, app_slug: 'whatsapp', label: 'Not ours', status: 'connected', unlisted_agent_id: null, ignore_unlisted: false },
 ]
 
 let supabase: FakeSupabase
 
 function seed(tables: { bindings?: object[]; routes?: object[] } = {}) {
-    supabase = fakeSupabase(tableResolver({ agents: AGENTS, app_connections: CONNECTIONS, app_connection_agents: tables.bindings ?? [], app_connection_routes: tables.routes ?? [] }))
+    const bindings = (tables.bindings ?? []).map(binding => ({ allowed_chats: null, hidden_chats: [], wake_keywords: [], wake_types: [], read_only: false, created_at: '1', ...binding }))
+    supabase = fakeSupabase(tableResolver({ agents: AGENTS, app_connections: CONNECTIONS, app_connection_agents: bindings, app_connection_routes: tables.routes ?? [] }))
     withServiceRole(supabase)
     vi.mocked(requireWorkspaceContext).mockResolvedValue({ workspace: { id: WORKSPACE }, supabase: supabase.client } as never)
 }
@@ -123,5 +126,54 @@ describe('setUnlistedRoute', () => {
         await setUnlistedRoute(NUMBER, { kind: 'agent', agentId: 'front' })
         expect(attachVaultPaidAccount).toHaveBeenCalledWith('whatsapp', NUMBER, 'front')
         expect(supabase.writes('app_connections')).toEqual([expect.objectContaining({ payload: { unlisted_agent_id: 'front', ignore_unlisted: false } })])
+    })
+})
+
+describe('what each coworker reads on the number', () => {
+    const SITE = '120363000000000001@g.us'
+    const FAMILY = '120363000000000003@g.us'
+
+    it('lists the access of the coworkers that hold the number, and of them only', async () => {
+        seed({ bindings: [{ agent_id: 'sales', connection_id: NUMBER, allowed_chats: [SITE], read_only: true }] })
+        const view = await getSenderRouting(NUMBER)
+        expect(view.access).toEqual({ sales: { chats: [SITE], hidden: [], keywords: [], types: [], readOnly: true } })
+    })
+
+    it('saves it tidied, for a coworker that holds the number', async () => {
+        seed({ bindings: [{ agent_id: 'sales', connection_id: NUMBER }] })
+        await setChatAccess(NUMBER, 'sales', { chats: [SITE, SITE], hidden: [FAMILY], keywords: [' Devis ', 'dévis'], types: ['voice', 'voice'], readOnly: true })
+        await setChatAccess(NUMBER, 'sales', { chats: null, hidden: [FAMILY, FAMILY], keywords: [], types: [], readOnly: false })
+        expect(supabase.writes('app_connection_agents')).toEqual([
+            expect.objectContaining({ method: 'update', payload: expect.objectContaining({ allowed_chats: [SITE], hidden_chats: [], wake_keywords: ['Devis'], wake_types: ['voice'], read_only: true }) }),
+            expect.objectContaining({ method: 'update', payload: expect.objectContaining({ allowed_chats: null, hidden_chats: [FAMILY] }) }),
+        ])
+    })
+
+    it('refuses a coworker that does not hold the number', async () => {
+        await expect(setChatAccess(NUMBER, 'front', { chats: null, hidden: [], keywords: [], types: [], readOnly: false })).rejects.toThrow()
+        expect(supabase.writes('app_connection_agents')).toEqual([])
+    })
+
+    it('keeps the words of a chat no coworker reads on the server', async () => {
+        seed({ bindings: [{ agent_id: 'sales', connection_id: NUMBER, allowed_chats: [SITE] }] })
+        vi.mocked(runAction).mockResolvedValue({
+            conversations: [
+                { conversation_id: SITE, is_group_chat: true, title: 'Chantier', last_message: { text: 'Livraison jeudi', time: 1_765_791_660_000 } },
+                { conversation_id: FAMILY, is_group_chat: true, title: 'Famille', last_message: { text: 'Dessert dimanche ?', time: 1_765_791_000_000 } },
+            ],
+        })
+        const chats = await getWhatsappChats(NUMBER)
+        expect(runAction).toHaveBeenCalledWith('linkup-team', 'messages', 'list_inbox', { count: 50 })
+        expect(chats.map(chat => [chat.name, chat.last?.text, chat.last?.masked])).toEqual([
+            ['Chantier', 'Livraison jeudi', undefined],
+            ['Famille', '', true],
+        ])
+    })
+
+    it('lists an older chat a coworker is kept from, so it can be shown again', async () => {
+        seed({ bindings: [{ agent_id: 'sales', connection_id: NUMBER, hidden_chats: [FAMILY] }] })
+        vi.mocked(runAction).mockResolvedValue({ conversations: [{ conversation_id: SITE, is_group_chat: true, title: 'Chantier' }] })
+        const chats = await getWhatsappChats(NUMBER)
+        expect(chats.map(chat => chat.id)).toEqual([SITE, FAMILY])
     })
 })

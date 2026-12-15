@@ -83,5 +83,30 @@
         "failed": "הבדיקה לא הסתיימה",
         "running": "בודק",
         "stopped": "הבדיקה הופסקה"
+    },
+    "glance": {
+        "kind": {
+            "question": "שאלה",
+            "approval": "אישור",
+            "connector": "אפליקציה לחיבור",
+            "headsUp": "עדכון",
+            "error": "שגיאה",
+            "mention": "אזכור",
+            "done": "הסתיים",
+            "waiting": "ממתין לך"
+        },
+        "action": {
+            "approve": "לאשר",
+            "decline": "דחייה",
+            "markRead": "לסמן כנקרא"
+        },
+        "openChat": "פתיחת הצ׳אט",
+        "working": "עובד · {detail}",
+        "last": "אחרון · {detail}",
+        "asleep": "ישן",
+        "paused": "מושהה",
+        "nothing": "שום דבר לא ממתין לך",
+        "replyTo": "תשובה ל{name}…",
+        "send": "לשלוח"
     }
 }

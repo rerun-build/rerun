@@ -10,6 +10,7 @@ import { useLocale, useTranslations } from 'use-intl'
 import { appBuild } from '@/api/client'
 import { useAuth } from '@/auth/AuthProvider'
 import { useLegalUrl } from '@/data/useBrand'
+import { useMentionComputers } from '@/data/useMentionComputers'
 import { useHolidaySeason, useHolidayThemeChoice } from '@/components/festive/holiday-theme'
 import { askToDeleteAccount, askToLeaveServer, initialsOf, supportAction } from '@/components/home/account-actions'
 import { useGroupMode, type GroupMode } from '@/components/home/useGroupMode'
@@ -59,6 +60,7 @@ export function PreferencesSheet() {
     const holidaySeason = useHolidaySeason()
     const [holidayTheme, chooseHolidayTheme] = useHolidayThemeChoice()
     const push = usePushPermission()
+    const computers = useMentionComputers()
     const t = useTranslations('mobileSettings.preferences')
     const locale = useLocale()
 
@@ -144,6 +146,12 @@ export function PreferencesSheet() {
                 <SettingsRow testID="row-notifications" label={t('notifications')} value={push.status !== null && (push.status !== 'granted' || push.on === false) ? t('pushOff') : undefined} accessory="chevron" onPress={() => router.push('/settings/notifications')} />
                 <Separator />
                 <SettingsRow testID="row-storage" label={t('storage')} accessory="chevron" onPress={() => router.push('/settings/storage')} />
+                {computers && computers.length > 0 && (
+                    <>
+                        <Separator />
+                        <SettingsRow testID="row-computers" label={t('computers')} accessory="chevron" onPress={() => router.push('/settings/computers')} />
+                    </>
+                )}
             </Section>
 
             {supportRows.length > 0 && (

@@ -18,7 +18,7 @@
         "noKeychain": "Questo sistema non ha un portachiavi: il collegamento è salvato in un file leggibile solo dal tuo account.",
         "screen": {
             "label": "Controllo dello schermo",
-            "hint": "Un coworker può usare una finestra a tua scelta, con il tuo ok ogni volta",
+            "hint": "Un coworker può usare una finestra a tua scelta, con il tuo ok",
             "allowed": "Consentito",
             "openSettings": "Apri Impostazioni di Sistema",
             "missing": "Attiva {brand} nell'elenco, poi torna qui. Finché non lo fai, i coworker vengono rifiutati.",
@@ -91,8 +91,31 @@
         "nothingAllowed": "Ancora nulla. Scegli «Consenti sempre» su un'approvazione in chat.",
         "interpreterWarning": "Consentire un interprete consente qualsiasi codice che esegue",
         "stopAllowing": "Non consentire più {label}",
+        "coworkers": {
+            "title": "Per coworker",
+            "everyoneElse": "Ogni altro coworker segue {mode}",
+            "add": "Aggiungi un coworker",
+            "pick": "Scegli un coworker",
+            "allListed": "Tutti i coworker sono nell'elenco",
+            "modeFor": "Modalità di approvazione di {name} su questo computer",
+            "untilFor": "Per quanto tempo {name} mantiene la modalità",
+            "remove": "Torna alla modalità del computer per {name}",
+            "durations": {
+                "none": "Nessuna scadenza",
+                "hour": "Per 1 ora",
+                "tonight": "Fino a stasera",
+                "week": "Per 7 giorni"
+            },
+            "noEnd": "Nessuna scadenza",
+            "ends": "Scade {when}",
+            "ended": "Scaduto",
+            "exclusions": "Chiede sempre",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Aggiungi un programma o una cartella per cui chiedere sempre",
+            "stopAsking": "Smetti di chiedere per {label}"
+        },
         "screen": "Schermo",
-        "screenOn": "Attivo. Un coworker può usarne una finestra, con un ok ogni volta.",
+        "screenOn": "Attivo. Un coworker può usarne una finestra, con il tuo ok.",
         "screenOff": "Disattivato. Si può attivare solo dall'app {brand} su questo computer.",
         "screenUnsupported": "Non ancora su Linux. I coworker possono usare lo schermo di un Mac o di un PC Windows.",
         "machine": "Macchina",
@@ -105,7 +128,13 @@
         "removeTitle": "Rimuovere {name}?",
         "removeBody": "I coworker non eseguiranno più nulla su di esso. Le sue regole vengono dimenticate e potrai ricollegarlo dall'app desktop.",
         "removeConfirm": "Rimuovi",
-        "jobs": "Lavori"
+        "jobs": "Lavori",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Fino alle {time}",
+            "always": "Sempre",
+            "remove": "Non consentire più {app}"
+        }
     },
     "linkDialog": {
         "title": "Collega questo computer",

@@ -30,10 +30,7 @@ export const TileResultsCard = memo(function TileResultsCard({ tile, selected = 
 
     const span = tile.span ?? DEFAULT_SPAN
     const pos = isoPosition(tile.position.col, tile.position.row)
-    // The same point TileBlock floats its pill at, from the back corner of the footprint rather than
-    // the top of the tile's box.
-    const blockHeight = tile.style.depth ?? BLOCK_HEIGHT
-    const headTop = (tile.style.buddy ? buddyBadgeTop(tile.style, span, selected) : -18) - blockHeight
+    const headTop = tileHeadTop(tile, selected)
     // A tile with a status shows its bubble on hover too, higher than the pill: the card rests on the
     // top of the bubble's box, whose line box already leaves room above the bubble itself.
     const cardBottom = tile.style.status ? Math.min(headTop - CARD_GAP, STATUS_BUBBLE_TOP - tileHeadLift(tile.style, span)) : headTop - CARD_GAP
@@ -51,6 +48,14 @@ export const TileResultsCard = memo(function TileResultsCard({ tile, selected = 
         </div>
     )
 })
+
+// The point TileBlock floats its pill at, from the back corner of the footprint rather than the top of
+// the tile's box: what rises above a tile rests there.
+export function tileHeadTop(tile: Tile, selected: boolean): number {
+    const span = tile.span ?? DEFAULT_SPAN
+    const blockHeight = tile.style.depth ?? BLOCK_HEIGHT
+    return (tile.style.buddy ? buddyBadgeTop(tile.style, span, selected) : -18) - blockHeight
+}
 
 export function TileResultsList({ results, animated = true }: { results: TileResults; animated?: boolean }) {
     const locale = useUiLocale()

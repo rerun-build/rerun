@@ -7,7 +7,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import type { EngineWebhookEvent } from '@/lib/engine/types'
 
 import { emitWebhookEvent, lastStateEvent, stateDedupKey, workspaceHasWebhooks, type WebhookEmit } from './emit'
-import { webhookEventOfEngineEvent } from './engine-events'
+import { scheduleFiredInConversation, webhookEventOfEngineEvent } from './engine-events'
 import { conversationUrl, coworkerUrl, webhookOrigin } from './payload'
 
 type EndpointUpdate = Database['public']['Tables']['webhook_endpoints']['Update']
@@ -43,6 +43,10 @@ export function emitCoworkerEvent(coworker: CoworkerFilter, emit: CoworkerEmit):
 
 export function emitEngineWebhook(workspaceId: number, event: EngineWebhookEvent): Promise<void> {
     return emitAboutCoworker({ workspaceId, engineAgentId: event.agentId }, (origin, agentId) => webhookEventOfEngineEvent(event, agentId, origin))
+}
+
+export function emitScheduleFiredInConversation(workspaceId: number, event: EngineWebhookEvent): Promise<void> {
+    return emitAboutCoworker({ workspaceId, engineAgentId: event.agentId }, (origin, agentId) => scheduleFiredInConversation(event, agentId, origin))
 }
 
 // A person answering what a coworker asked for: the text sent back is the protocol the engine reads,

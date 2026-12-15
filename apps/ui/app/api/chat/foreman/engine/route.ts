@@ -20,6 +20,7 @@ import { resolveForemanSurface } from '@/lib/foreman/surface.server'
 import { chiefOfStaffRefusal, workspaceHasChiefOfStaff } from '@/lib/foreman/availability.server'
 import { drawsPlanCard } from '@/lib/foreman/subscription-offer'
 import { clientOf } from '@/app/api/v1/_lib/client-platform'
+import { randomUuid } from '@/lib/random-uuid'
 import { PHONE_REQUIRED_MESSAGE } from '@rerun/cloud/phone'
 
 // The foreman of every workspace past its onboarding, running on the workspace's engine. The loop,
@@ -72,7 +73,14 @@ export async function POST(req: Request): Promise<Response> {
     // The zone only helps the Chief of Staff: a request it cannot be read from still sends.
     const timezone = await requestTimeZone().catch(() => undefined)
     let existing = await engineSessionOf(ctx, sessionId)
-    if (existing?.archived) return Response.json({ error: SESSION_ARCHIVED }, { status: 409 })
+    if (existing?.archived && !existing.formerGeneral) return Response.json({ error: SESSION_ARCHIVED }, { status: 409 })
+    // General was reset while this client still held it (an app build that predates the reset, a tab
+    // asleep through it): the message goes to General as it is now, or opens one under an id of its own.
+    const formerGeneral = !!existing?.formerGeneral
+    if (formerGeneral) {
+        existing = null
+        sessionId = randomUuid()
+    }
 
     // The app sends its platform (`x-rerun-client`), the web nothing.
     const state = await loadForemanState(ctx, shownLanguage(req.headers), clientOf(req)?.platform ?? 'web')
@@ -90,10 +98,10 @@ export async function POST(req: Request): Promise<Response> {
     let kind: SessionKind = 'thread'
     if (!existing) {
         const general = await findForemanGeneral(ctx).catch(() => null)
-        kind = requestedKind(body.kind) ?? (general ? 'thread' : 'general')
+        kind = formerGeneral ? 'general' : (requestedKind(body.kind) ?? (general ? 'thread' : 'general'))
         if (kind === 'general' && general) {
             sessionId = general.id
-            existing = { engineSessionId: general.engineSessionId, archived: false }
+            existing = { engineSessionId: general.engineSessionId, archived: false, formerGeneral: false }
         }
     }
 

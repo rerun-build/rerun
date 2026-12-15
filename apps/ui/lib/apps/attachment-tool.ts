@@ -14,7 +14,10 @@ function timestamp(now: Date): string {
     return now.toISOString().slice(0, 19).replace(/[-:]/g, '').replace('T', '-')
 }
 
-export async function copyToFiles(context: AppToolContext, body: ReadableStream<Uint8Array>, name: string, size: number | null): Promise<{ path: string; size: number } | { fileError: string }> {
+// Filed under `attachments/<slug>/` of the coworker's files: an app's, or `email`.
+export type FileCopyTarget = Pick<AppToolContext, 'engineAgentId' | 'engine'> & { slug: string }
+
+export async function copyToFiles(context: FileCopyTarget, body: ReadableStream<Uint8Array>, name: string, size: number | null): Promise<{ path: string; size: number } | { fileError: string }> {
     if (size !== null && size > MAX_UPLOAD_FILE_BYTES) {
         discardBody(body)
         return { fileError: `The file is over ${MAX_UPLOAD_FILE_BYTES / 1024 / 1024} MB, too large to copy into your files.` }

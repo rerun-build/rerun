@@ -471,6 +471,30 @@
                 "apex": "Hãy dùng tên miền phụ, như mail.{hostname}",
                 "submit": "Thêm tên miền"
             }
+        },
+        "coworkerEmail": {
+            "title": "Địa chỉ coworker",
+            "add": "Dùng tên miền của bạn",
+            "shared": "Tên miền dùng chung",
+            "own": "Tên miền của bạn",
+            "unavailable": "Tên miền riêng không khả dụng ở đây.",
+            "moving": "Đang chuyển sang {domain}",
+            "steps": {
+                "verified": "Địa chỉ của các coworker kết thúc bằng @{domain}"
+            },
+            "removeDescription": "Các coworker sẽ quay về tên miền dùng chung.",
+            "problems": {
+                "records": "Các bản ghi chưa có hoặc chưa đúng. Hãy kiểm tra và thử lại.",
+                "removed": "Tên miền này không còn được thiết lập. Hãy xóa và thêm lại."
+            },
+            "dialog": {
+                "title": "Địa chỉ coworker trên tên miền của bạn",
+                "description": "Các coworker nhận và gửi email qua đó.",
+                "domain": "Tên miền",
+                "invalid": "Hãy nhập một tên miền, như agents.acme.com",
+                "apex": "Hãy dùng tên miền phụ, như agents.{hostname}",
+                "submit": "Thêm tên miền"
+            }
         }
     },
     "api": {

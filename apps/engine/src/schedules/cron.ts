@@ -55,16 +55,18 @@ export function firstWeekOf(schedule: CronTiming, now: Date): string | null {
     }
 }
 
-export function isDue(schedule: Schedule, now: Date): boolean {
-    if (!schedule.enabled) return false
-    if (schedule.runAt) {
-        if (schedule.lastRunAt) return false
-        return now.getTime() >= new Date(schedule.runAt).getTime()
-    }
-    if (!schedule.cron) return false
+// The occurrence the routine is waiting to run: its date, or the cron's first run since it last ran.
+export function dueAt(schedule: Schedule, now: Date): Date | null {
+    if (!schedule.enabled) return null
+    if (schedule.runAt) return schedule.lastRunAt ? null : new Date(schedule.runAt)
+    if (!schedule.cron) return null
     const baseline = schedule.lastRunAt ?? schedule.createdAt
-    const next = nextCronRun(schedule, baseline ? new Date(baseline) : now)
-    return Boolean(next && next.getTime() <= now.getTime())
+    return nextCronRun(schedule, baseline ? new Date(baseline) : now)
+}
+
+export function isDue(schedule: Schedule, now: Date): boolean {
+    const due = dueAt(schedule, now)
+    return Boolean(due && due.getTime() <= now.getTime())
 }
 
 export function nextRunAt(schedule: Schedule, now: Date): string | null {

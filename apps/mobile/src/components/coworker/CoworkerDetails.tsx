@@ -20,11 +20,13 @@ import { useTheme } from '@/theme/theme'
 import { spacing } from '@/theme/tokens'
 import { webHost } from '@/config/environment'
 
+import { CoworkerEmailLine } from './CoworkerEmailLine'
 import { ChatButton, RenamableName } from './CoworkerHero'
 
 const BUDDY_SIZE = 96
 
-export type CoworkerSummary = { id: string; kind?: 'coworker' | 'foreman'; name: string; status: AgentStatus; boxName: string | null }
+// `email`: its own address, absent while on its way or when the install sends no mail.
+export type CoworkerSummary = { id: string; kind?: 'coworker' | 'foreman'; name: string; status: AgentStatus; boxName: string | null; email?: string | null }
 
 type CoworkerDetailsProps = {
     coworker: CoworkerSummary
@@ -130,6 +132,7 @@ export function CoworkerDetails({ coworker, model, models, lastError, files, app
                 )}
                 <View style={{ alignItems: 'center', gap: 2, alignSelf: 'stretch' }}>
                     <RenamableName name={coworker.name} canRename={!lock.locked} onRename={onRename} />
+                    {coworker.email ? <CoworkerEmailLine address={coworker.email} /> : null}
                     {coworker.boxName ? (
                         <AppText variant="footnote" tone="muted" numberOfLines={1}>
                             {coworker.boxName}

@@ -18,7 +18,7 @@
         "noKeychain": "このシステムにはキーチェーンがありません。リンク情報は、あなたのアカウントだけが読めるファイルに保存されます。",
         "screen": {
             "label": "画面操作",
-            "hint": "コワーカーは、あなたが選んだウィンドウを1つ、その都度あなたの許可を得て使えます",
+            "hint": "コワーカーは、あなたが選んだウィンドウを1つ、あなたの許可を得て使えます",
             "allowed": "許可済み",
             "openSettings": "システム設定を開く",
             "missing": "一覧で{brand}をオンにしてから、ここに戻ってください。それまでコワーカーは拒否されます。",
@@ -91,8 +91,31 @@
         "nothingAllowed": "まだありません。チャットの承認で「常に許可」を選んでください。",
         "interpreterWarning": "インタープリターを許可すると、それが実行するあらゆるコードを許可することになります",
         "stopAllowing": "{label}の許可を取り消す",
+        "coworkers": {
+            "title": "コワーカー別",
+            "everyoneElse": "ほかのコワーカーは{mode}に従います",
+            "add": "コワーカーを追加",
+            "pick": "コワーカーを選択",
+            "allListed": "すべてのコワーカーを表示中",
+            "modeFor": "このコンピューターでの{name}の承認モード",
+            "untilFor": "{name}がモードを維持する期間",
+            "remove": "{name}をコンピューターのモードに戻す",
+            "durations": {
+                "none": "終了日なし",
+                "hour": "1時間",
+                "tonight": "今夜まで",
+                "week": "7日間"
+            },
+            "noEnd": "終了日なし",
+            "ends": "{when}に終了",
+            "ended": "終了しました",
+            "exclusions": "常に確認",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "常に確認するプログラムやフォルダーを追加",
+            "stopAsking": "{label}の確認を停止"
+        },
         "screen": "画面",
-        "screenOn": "オン。コワーカーはそのウィンドウを1つ、その都度許可を得て使えます。",
+        "screenOn": "オン。コワーカーはそのウィンドウを1つ、あなたの許可を得て使えます。",
         "screenOff": "オフ。このコンピューターの{brand}アプリからのみオンにできます。",
         "screenUnsupported": "Linuxにはまだ対応していません。コワーカーはMacまたはWindows PCの画面を使えます。",
         "machine": "マシン",
@@ -105,7 +128,13 @@
         "removeTitle": "{name}を削除しますか？",
         "removeBody": "コワーカーはこのコンピューターで何も実行しなくなります。ルールは消去され、デスクトップアプリから再度リンクできます。",
         "removeConfirm": "削除",
-        "jobs": "ジョブ"
+        "jobs": "ジョブ",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "{time}まで",
+            "always": "常に",
+            "remove": "{app}の許可を取り消す"
+        }
     },
     "linkDialog": {
         "title": "このコンピューターをリンク",

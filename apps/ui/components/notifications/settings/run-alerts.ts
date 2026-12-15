@@ -1,7 +1,7 @@
 import { AlertTriangle, HandIcon, Repeat, type LucideIcon } from '@/lib/icons'
 import type { RunAlert, RunAlertKind } from '@/lib/notifications/run-alerts'
 
-import type { CoworkerOption } from './CoworkerRules'
+import type { CoworkerOption } from '@/hooks/useCoworkerOptions'
 
 export type RunAlertsProps = { alerts: RunAlert[]; coworkers: CoworkerOption[]; onChange: (alerts: RunAlert[]) => void }
 

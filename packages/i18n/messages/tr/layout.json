@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "Mobil uygulamayı edinin",
+        "cornerTitle": "Coworker'larınız telefonunuzda",
+        "scanShort": "Telefonunuzla tarayın",
+        "action": "Uygulamayı edinin",
+        "dismiss": "Şimdi değil"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "Coworker'larınızdan daha fazlasını almak için kısa videolar.",

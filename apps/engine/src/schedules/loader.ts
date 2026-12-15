@@ -35,6 +35,8 @@ export type Schedule = {
     // A script runs `body` as a shell command, with no model: see `script-run.ts`.
     kind: ScheduleKind
     script: ScheduleScript | null
+    // The chat it was created from, to carry on there (RER-1186); null runs in a thread of its own.
+    conversationId: string | null
     body: string
     createdAt: string
 }
@@ -57,6 +59,7 @@ export type ScheduleInput = {
     checkIn?: boolean
     kind?: ScheduleKind
     script?: ScheduleScript | null
+    conversationId?: string | null
 }
 
 const PROVIDERS: Provider[] = providerSchema.options
@@ -91,7 +94,7 @@ function toScript(data: Record<string, unknown>): ScheduleScript {
 function normalized(schedule: Schedule): Schedule {
     const timed = withWeeks(schedule)
     if (timed.kind !== 'script') return { ...timed, script: null }
-    return { ...timed, script: timed.script ?? scheduleScriptSchema.parse({}), connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false }
+    return { ...timed, script: timed.script ?? scheduleScriptSchema.parse({}), connectionId: null, provider: null, model: null, effort: null, smartRoute: null, checkIn: false, conversationId: null }
 }
 
 // A cadence belongs to a cron: a one-off, or an interval of one week, keeps neither field.
@@ -134,6 +137,7 @@ function toSchedule(slug: string, raw: string): Schedule {
         checkIn: data.checkIn === true,
         kind,
         script: kind === 'script' ? toScript(data) : null,
+        conversationId: str(data.conversation),
         body: parsed.content.trim(),
         createdAt: typeof data.createdAt === 'string' ? data.createdAt : '',
     })
@@ -157,6 +161,7 @@ function serialize(schedule: Schedule): string {
         ...(schedule.effort ? { effort: schedule.effort } : {}),
         ...(schedule.smartRoute ? { smartRoute: schedule.smartRoute } : {}),
         ...(schedule.checkIn ? { checkIn: true } : {}),
+        ...(schedule.conversationId ? { conversation: schedule.conversationId } : {}),
         ...(schedule.kind === 'script' && schedule.script
             ? { kind: 'script', runsOn: schedule.script.runsOn, folder: schedule.script.folder, timeoutSec: schedule.script.timeoutSec, notify: schedule.script.notify }
             : {}),
@@ -231,6 +236,7 @@ export async function writeSchedule(agentId: string, input: ScheduleInput, autho
             checkIn: input.checkIn ?? existing?.checkIn ?? false,
             kind: input.kind ?? existing?.kind ?? 'instruction',
             script: input.script !== undefined ? input.script : (existing?.script ?? null),
+            conversationId: input.conversationId !== undefined ? input.conversationId : (existing?.conversationId ?? null),
             body: input.body,
             createdAt: existing?.createdAt || nowIso(),
         })

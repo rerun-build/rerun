@@ -92,3 +92,8 @@ export const agentViewSchema = z.object({
     lastError: z.object({ message: z.string(), conversationId: z.string() }).nullable().optional(),
 })
 export type AgentView = z.infer<typeof agentViewSchema>
+
+// A coworker's own email address, read apart from its sheet so the Chief of Staff, who sits in no Box,
+// has one too. Null when the install sends no mail.
+export const coworkerEmailViewSchema = z.object({ address: z.string().nullable() })
+export type CoworkerEmailView = z.infer<typeof coworkerEmailViewSchema>

@@ -45,6 +45,22 @@ describe('/remote/computers', () => {
         expect(await readComputers()).toHaveLength(1)
     })
 
+    it('reads a file of an engine that had no mode per coworker, and keeps its settings when one is added', async () => {
+        await mkdir(remoteDir(), { recursive: true })
+        const previous = { id: 'c1', handle: 'studio-pc', name: 'Studio PC', settings: { mode: 'ask', unattended: false, allowedPrograms: ['ffmpeg'], allowedFolders: ['/Volumes/Rushes'], screenAlways: true } }
+        await writeFile(remoteComputersPath(), JSON.stringify({ computers: [previous] }))
+        expect((await readComputers())[0]?.settings).toEqual({ ...previous.settings, screenGrants: [], coworkers: [], askAlways: [] })
+        const coworkers = [{ agentId: 'foreman', mode: 'full', expiresAt: '2026-12-22T10:00:00.000Z' }]
+        const res = await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC', settings: { coworkers, askAlways: ['git'] } })
+        expect((await res.json()).settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'] })
+        expect(JSON.parse(await readFile(remoteComputersPath(), 'utf8')).computers[0].settings).toEqual({ ...previous.settings, screenGrants: [], coworkers, askAlways: ['git'] })
+    })
+
+    it('refuses a coworker mode out of shape', async () => {
+        expect((await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'S', settings: { coworkers: [{ agentId: 'a', mode: 'yolo', expiresAt: null }] } })).status).toBe(400)
+        expect((await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'S', settings: { coworkers: [{ agentId: 'a', mode: 'full', expiresAt: 'tomorrow' }] } })).status).toBe(400)
+    })
+
     it('refuses a handle that could not be written as #handle, and settings out of shape', async () => {
         expect((await send('PUT', '/remote/computers/c1', { handle: 'Studio PC', name: 'Studio PC' })).status).toBe(400)
         expect((await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: '' })).status).toBe(400)
@@ -61,6 +77,28 @@ describe('/remote/computers', () => {
         expect((await res.json()).settings).toMatchObject({ allowedPrograms: ['ffmpeg'], allowedFolders: ['/Volumes/Rushes'], screenAlways: true })
         expect((await send('POST', '/remote/computers/c9/rules', { kind: 'screen' })).status).toBe(404)
         expect((await send('POST', '/remote/computers/c1/rules', { kind: 'program', program: '' })).status).toBe(400)
+    })
+
+    // RER-1098: a window kept for a coworker replaces the one kept before on the same window, and the
+    // ones whose time ran out go; one is removed by its id, leaving the others, and never by the settings.
+    it('keeps a window for a coworker, once per window, and lets it be removed', async () => {
+        await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC' })
+        const window = { kind: 'window', agentId: 'a1', agentName: 'Julia', app: 'Conductor', title: 'release' }
+        const past = new Date(Date.now() - 1000).toISOString()
+        await send('POST', '/remote/computers/c1/rules', { ...window, title: 'old', until: past })
+        await send('POST', '/remote/computers/c1/rules', { ...window, until: null })
+        const tonight = new Date(Date.now() + 3_600_000).toISOString()
+        const res = await send('POST', '/remote/computers/c1/rules', { ...window, until: tonight })
+        const { screenGrants } = (await res.json()).settings
+        expect(screenGrants).toMatchObject([{ agentId: 'a1', agentName: 'Julia', app: 'Conductor', title: 'release', until: tonight }])
+        expect(typeof screenGrants[0].id).toBe('string')
+        expect((await send('POST', '/remote/computers/c1/rules', { ...window, until: 'tonight' })).status).toBe(400)
+        const notes = await send('POST', '/remote/computers/c1/rules', { ...window, app: 'Notes', title: 'Ideas', until: null })
+        expect((await notes.json()).settings.screenGrants).toHaveLength(2)
+        await send('PUT', '/remote/computers/c1', { handle: 'studio-pc', name: 'Studio PC', settings: { unattended: false, screenGrants: [] } })
+        const removed = await send('DELETE', `/remote/computers/c1/screen-grants/${screenGrants[0].id}`)
+        expect((await removed.json()).settings.screenGrants).toMatchObject([{ app: 'Notes', title: 'Ideas' }])
+        expect((await send('DELETE', `/remote/computers/c9/screen-grants/${screenGrants[0].id}`)).status).toBe(404)
     })
 
     it('forgets an unlinked computer, and says so for one it never knew', async () => {

@@ -66,7 +66,7 @@ preload that exposes a fixed API and never `ipcRenderer`. Every IPC handler chec
 rest of the web opens in the browser, Stripe's hosted pages in a window of the app's session.
 With **Open links** set to In Rerun (`linkTarget`, `browser` capability), a link opens instead in
 Rerun's own browser (`src/main/in-app-browser.ts`): one page at a time, a `WebContentsView` laid over
-the dialog the web app draws, in a partition of its own (`persist:rerun-browser`, never the app's
+the floating window the web app draws, in a partition of its own (`persist:rerun-browser`, never the app's
 cookies), with every permission refused but clipboard writes. A page of the server goes back to the
 window, mail to the system; sign-ins (Rerun's, a service's, a model provider's) always use the system
 browser.

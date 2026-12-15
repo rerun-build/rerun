@@ -156,7 +156,7 @@ export function SimpleWorkspace({ page }: { page?: React.ReactNode }) {
             {/* With the Chief of Staff in the middle the card is the list's width: its own edge is the line. */}
             <div ref={listRef} className={cn('relative h-full w-[var(--simple-list-w,18rem)] shrink-0 bg-sidebar', !foremanInCenter && 'border-e border-border')}>
                 <SimpleSidebar onOpenCoworker={openCoworker} actionsFor={menu.actionsFor} />
-                <SidePanelResizeHandle panelRef={listRef} config={SIMPLE_LIST_WIDTH} widthVar="--simple-list-w" edge="right" look="line" varTarget={splitOf} />
+                <SidePanelResizeHandle panelRef={listRef} config={SIMPLE_LIST_WIDTH} widthVar="--simple-list-w" edge="right" varTarget={splitOf} />
             </div>
             {surface}
             {/* A stream can keep going while another page or the Chief of Staff has the middle. */}

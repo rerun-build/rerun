@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Блог Rerun: гайди про AI-агентів, порівняння, новини",
+        "pagedTitle": "Блог Rerun: гайди про AI-агентів, порівняння, новини (сторінка {page})",
+        "metaDescription": "Практичні гайди про AI-агентів, чесні порівняння інструментів і новини про те, що ми випускаємо, від команди, яка створює Rerun.",
+        "blogName": "Блог Rerun",
+        "home": "Головна"
+    },
+    "index": {
+        "eyebrow": "Гайди, інженерія та новини продукту",
+        "title": "Блог і новини",
+        "lede": "Як створювати, запускати й відстежувати колег: практичні гайди, технічні розбори та новини продукту від команди Rerun.",
+        "empty": "Статей поки немає.",
+        "latestLabel": "Нове",
+        "latestTitle": "Свіже від команди.",
+        "latestInCategory": "Свіже в категорії «{category}».",
+        "moreArticles": "Більше статей.",
+        "categoryArticles": "Статті: {category}.",
+        "pageLabel": "Сторінка {page}",
+        "all": "Усі",
+        "readArticle": "Читати статтю"
+    },
+    "categories": {
+        "Product": "Продукт",
+        "Engineering": "Інженерія",
+        "Tutorials": "Навчання",
+        "Company": "Компанія"
+    },
+    "pagination": {
+        "label": "Навігація блогом",
+        "previous": "Назад",
+        "next": "Далі"
+    },
+    "article": {
+        "breadcrumb": "Навігаційний ланцюжок",
+        "blog": "Блог",
+        "readingTime": "{minutes} хв читання",
+        "faq": "Часті запитання",
+        "writtenBy": "Автор",
+        "backToBlog": "Назад до блогу",
+        "ctaTitle": "Доручіть це колезі",
+        "ctaBody": "Створіть колегу за кілька хвилин і дивіться, як він працює наживо.",
+        "ctaButton": "Почати безкоштовно",
+        "compare": "Порівняти Rerun",
+        "compareWith": "Rerun проти {competitor}",
+        "related": "Схожі статті",
+        "onThisPage": "На цій сторінці",
+        "shareX": "Rerun в X",
+        "shareLinkedIn": "Rerun у LinkedIn",
+        "copyLink": "Копіювати посилання",
+        "summarizeWith": "Підсумувати за допомогою",
+        "summarizePrompt": "Підсумуй і проаналізуй ключові висновки зі сторінки {url}",
+        "copyCode": "Копіювати код",
+        "prompt": "Промпт",
+        "showFullPrompt": "Показати весь промпт",
+        "collapse": "Згорнути"
+    },
+    "feed": {
+        "title": "Блог Rerun",
+        "description": "Гайди, технічні нотатки та новини продукту від команди Rerun."
+    }
+}

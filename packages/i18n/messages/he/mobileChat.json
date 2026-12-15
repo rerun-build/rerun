@@ -3,6 +3,9 @@
         "attach": "לצרף",
         "camera": "מצלמה",
         "coworkers": "עמיתים",
+        "people": "אנשי צוות",
+        "coworkersAndPeople": "עמיתים ואנשי צוות",
+        "cantSee": "ללא גישה: {box}",
         "discardRecording": "למחוק את ההקלטה",
         "files": "קבצים",
         "modelLabel": "מודל, {model}",
@@ -47,9 +50,6 @@
                 "description": "שאלה מהירה, העמית שלך ממשיך לעבוד"
             }
         },
-        "people": "אנשי צוות",
-        "coworkersAndPeople": "עמיתים ואנשי צוות",
-        "cantSee": "ללא גישה: {box}",
         "defaultFor": "ברירת מחדל עבור {name}"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "ההודעות שלו יימחקו לתמיד. כדי לשמור אותן, אפשר להעביר אותו לארכיון במקום.",
         "deleteTitle": "למחוק את השרשור הזה?",
         "general": "כללי",
+        "generalActions": "פעולות עבור כללי",
         "identityLabel": "{name}, {title}",
         "newThread": "שרשור חדש",
         "rename": "שינוי שם",
         "renameConversation": "לשנות את שם השיחה",
         "renameFailed": "לא ניתן לשנות את השם",
+        "resetConfirm": "איפוס",
+        "resetFailed": "האיפוס נכשל",
+        "resetGeneral": "איפוס כללי",
+        "resetMessage": "מנקה את השיחה עבור כולם.",
+        "resetMessageOwn": "מנקה את השיחה שלך.",
+        "resetTitle": "לאפס את כללי?",
         "save": "לשמור",
         "threadActions": "פעולות לשרשור",
         "threads": "שרשורים",

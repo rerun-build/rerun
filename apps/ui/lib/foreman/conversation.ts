@@ -257,9 +257,11 @@ export async function cancelForemanSessionRuns(ctx: WorkspaceContext, sessionId:
 // The engine session a conversation of the caller continues: null for a conversation that is not
 // theirs, `engineSessionId` null for one that has not started yet.
 // `archived`: the conversation refuses every turn until it is restored.
-export async function engineSessionOf(ctx: WorkspaceContext, sessionId: string): Promise<{ engineSessionId: string | null; archived: boolean } | null> {
-    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['engine_session_id', 'archived_at'] as const, { ...(await ownedBy(ctx)), id: sessionId })
-    return data ? { engineSessionId: data.engine_session_id, archived: !!data.archived_at } : null
+// `formerGeneral`: archived by Reset General, so a client that has not heard of the reset yet still
+// names it for General.
+export async function engineSessionOf(ctx: WorkspaceContext, sessionId: string): Promise<{ engineSessionId: string | null; archived: boolean; formerGeneral: boolean } | null> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'sessions', ['engine_session_id', 'archived_at', 'general_reset_at'] as const, { ...(await ownedBy(ctx)), id: sessionId })
+    return data ? { engineSessionId: data.engine_session_id, archived: !!data.archived_at, formerGeneral: !!data.archived_at && !!data.general_reset_at } : null
 }
 
 // This person's General, once they have spoken in it.

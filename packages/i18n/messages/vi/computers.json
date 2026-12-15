@@ -18,7 +18,7 @@
         "noKeychain": "Hệ thống này không có keychain: liên kết được lưu trong một tệp mà chỉ tài khoản của bạn đọc được.",
         "screen": {
             "label": "Điều khiển màn hình",
-            "hint": "Coworker có thể dùng một cửa sổ do bạn chọn, mỗi lần đều cần bạn đồng ý",
+            "hint": "Coworker có thể dùng một cửa sổ do bạn chọn, khi bạn đồng ý",
             "allowed": "Đã cho phép",
             "openSettings": "Mở Cài đặt hệ thống",
             "missing": "Hãy bật {brand} trong danh sách, rồi quay lại đây. Cho đến lúc đó các coworker sẽ bị từ chối.",
@@ -91,8 +91,31 @@
         "nothingAllowed": "Chưa có gì. Hãy chọn “Luôn cho phép” ở một yêu cầu phê duyệt trong chat.",
         "interpreterWarning": "Cho phép một trình thông dịch nghĩa là cho phép mọi mã mà nó chạy",
         "stopAllowing": "Ngừng cho phép {label}",
+        "coworkers": {
+            "title": "Theo từng coworker",
+            "everyoneElse": "Mọi coworker khác dùng {mode}",
+            "add": "Thêm coworker",
+            "pick": "Chọn một coworker",
+            "allListed": "Đã liệt kê mọi coworker",
+            "modeFor": "Chế độ phê duyệt của {name} trên máy tính này",
+            "untilFor": "Thời hạn {name} giữ chế độ",
+            "remove": "Quay lại chế độ của máy tính cho {name}",
+            "durations": {
+                "none": "Không có ngày kết thúc",
+                "hour": "Trong 1 giờ",
+                "tonight": "Đến tối nay",
+                "week": "Trong 7 ngày"
+            },
+            "noEnd": "Không có ngày kết thúc",
+            "ends": "Kết thúc {when}",
+            "ended": "Đã kết thúc",
+            "exclusions": "Luôn hỏi",
+            "exclusionPlaceholder": "git push, ~/.ssh…",
+            "exclusionLabel": "Thêm chương trình hoặc thư mục luôn cần hỏi",
+            "stopAsking": "Ngừng hỏi cho {label}"
+        },
         "screen": "Màn hình",
-        "screenOn": "Đang bật. Coworker có thể dùng một cửa sổ, mỗi lần đều cần bạn đồng ý.",
+        "screenOn": "Đang bật. Coworker có thể dùng một cửa sổ, khi bạn đồng ý.",
         "screenOff": "Đang tắt. Chỉ có thể bật từ ứng dụng {brand} trên máy tính này.",
         "screenUnsupported": "Chưa hỗ trợ trên Linux. Các coworker có thể dùng màn hình của Mac hoặc PC Windows.",
         "machine": "Máy",
@@ -105,7 +128,13 @@
         "removeTitle": "Gỡ {name}?",
         "removeBody": "Các coworker sẽ không chạy gì trên máy này nữa. Các quy tắc của máy sẽ bị xóa, và bạn có thể liên kết lại từ ứng dụng desktop.",
         "removeConfirm": "Gỡ",
-        "jobs": "Tác vụ"
+        "jobs": "Tác vụ",
+        "screenGrants": {
+            "window": "{coworker} · {app}",
+            "until": "Đến {time}",
+            "always": "Luôn luôn",
+            "remove": "Ngừng cho phép {app}"
+        }
     },
     "linkDialog": {
         "title": "Liên kết máy tính này",

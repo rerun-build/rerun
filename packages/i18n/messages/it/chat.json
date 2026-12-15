@@ -688,7 +688,17 @@
         "inFolder": "In {folder}",
         "titleWindow": "{coworker, select, none {Usa {app} su <computer></computer>} other {{coworker} vuole usare {app} su <computer></computer>}}",
         "onlyThisWindow": "Solo questa finestra",
-        "screenNote": "Usa il tuo mouse e la tua tastiera finché non ha finito. Muovi il mouse per riprenderli."
+        "screenNote": "Usa il tuo mouse e la tua tastiera finché non ha finito. Muovi il mouse per riprenderli.",
+        "screenGrant": {
+            "allowOnce": "Consenti una volta",
+            "moreDurations": "Consenti più a lungo",
+            "routinesOff": "Le routine non lo useranno comunque: questo computer funziona solo mentre qualcuno è in chat",
+            "menu": {
+                "hour": "Per 1 ora",
+                "tonight": "Fino a stasera",
+                "always": "Sempre"
+            }
+        }
     },
     "computerLink": {
         "title": "Collega il tuo computer",

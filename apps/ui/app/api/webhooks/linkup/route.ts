@@ -1,4 +1,5 @@
-import { claimDelivery, connectionForAccount, handleLinkupEnvelope, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/inbound'
+import { connectionForAccount, handleLinkupEnvelope } from '@/lib/apps/inbound'
+import { claimDelivery, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/webhook-deliveries'
 import { eventIdOf, parseEnvelope, verifyLinkupSignature } from '@/lib/apps/linkup/envelope'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 

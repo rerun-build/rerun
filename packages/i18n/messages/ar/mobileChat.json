@@ -3,6 +3,9 @@
         "attach": "إرفاق",
         "camera": "الكاميرا",
         "coworkers": "الزملاء",
+        "people": "أعضاء الفريق",
+        "coworkersAndPeople": "الزملاء وأعضاء الفريق",
+        "cantSee": "لا يرى {box}",
         "discardRecording": "حذف التسجيل",
         "files": "الملفات",
         "modelLabel": "النموذج، {model}",
@@ -47,9 +50,6 @@
                 "description": "سؤال سريع، ويواصل زميلك عمله"
             }
         },
-        "people": "أعضاء الفريق",
-        "coworkersAndPeople": "الزملاء وأعضاء الفريق",
-        "cantSee": "لا يرى {box}",
         "defaultFor": "افتراضي لـ {name}"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "ستُحذف رسائلها نهائيًا. أرشفها بدلًا من ذلك للاحتفاظ بها.",
         "deleteTitle": "حذف هذه السلسلة؟",
         "general": "عام",
+        "generalActions": "إجراءات عام",
         "identityLabel": "{name}، {title}",
         "newThread": "سلسلة جديدة",
         "rename": "إعادة تسمية",
         "renameConversation": "إعادة تسمية المحادثة",
         "renameFailed": "تعذّرت إعادة التسمية",
+        "resetConfirm": "إعادة التعيين",
+        "resetFailed": "تعذّرت إعادة التعيين",
+        "resetGeneral": "إعادة تعيين عام",
+        "resetMessage": "تمسح المحادثة للجميع.",
+        "resetMessageOwn": "تمسح محادثتك.",
+        "resetTitle": "إعادة تعيين عام؟",
         "save": "حفظ",
         "threadActions": "إجراءات السلسلة",
         "threads": "السلاسل",

@@ -68,7 +68,7 @@ describe('paths on a linked computer', () => {
 })
 
 describe('fileDecision', () => {
-    const view = (mode: 'ask' | 'remember' | 'full', allowedFolders: string[] = []) => ({ settings: { mode, unattended: true, allowedPrograms: [], allowedFolders, screenAlways: false }, facts: { os: 'mac', workDir: '/Users/claire/Rerun', homeDir: MAC_HOME, shell: 'zsh' } as never })
+    const view = (mode: 'ask' | 'remember' | 'full', allowedFolders: string[] = []) => ({ settings: { mode, unattended: true, allowedPrograms: [], allowedFolders, screenAlways: false, screenGrants: [], coworkers: [], askAlways: [] }, facts: { os: 'mac', workDir: '/Users/claire/Rerun', homeDir: MAC_HOME, shell: 'zsh' } as never })
 
     it('lets the working folder and the folders always allowed through, in every mode', () => {
         expect(fileDecision(view('ask'), 'teaser.mp4', [])).toEqual({ kind: 'allowed', path: '/Users/claire/Rerun/teaser.mp4', roots: ['/Users/claire/Rerun'], sensitiveOk: false })

@@ -162,7 +162,19 @@
         "interpreterWarning": "一律允許 {program} 等於允許它執行的任何程式碼",
         "alwaysFailed": "無法在電腦上保留此規則：僅允許這一次。",
         "inFolder": "位於 {folder}",
-        "folderNote": "「一律」會允許 {folder} 中的所有檔案"
+        "folderNote": "「一律」會允許 {folder} 中的所有檔案",
+        "screen": {
+            "title": "在 #{computer} 上使用 {app}",
+            "titleBy": "{coworker} 想在 #{computer} 上使用 {app}",
+            "note": "它會使用您的滑鼠和鍵盤，直到完成。移動滑鼠即可收回控制。",
+            "routinesOff": "例行工作仍不會使用它：這台電腦只在有人在對話中時運作",
+            "once": "允許一次",
+            "longer": "允許更長時間",
+            "hour": "1 小時",
+            "tonight": "直到今晚",
+            "always": "永遠",
+            "cancel": "取消"
+        }
     },
     "feature": {
         "kinds": {

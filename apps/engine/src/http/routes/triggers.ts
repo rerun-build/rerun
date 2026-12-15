@@ -99,8 +99,9 @@ triggerRoutes.post('/:slug/fire', async c => {
         // What the caller wrote is read for orders planted for the coworker before any model reads it;
         // a payload read as one opens its conversation held, with no run.
         const screened = await screenWithHub(agent, { kind: 'trigger', source: `trigger:${slug}`, content: callerText(call).slice(0, SCREEN_MAX_CHARS) })
-        if (screened.verdict === 'injection') {
-            const { sessionId } = await holdTrigger(agentId, trigger, message)
+        const holdReason = screened.verdict === 'injection' ? 'injection' : (fire.hold ?? null)
+        if (holdReason) {
+            const { sessionId } = await holdTrigger(agentId, trigger, message, holdReason)
             return c.json({ runId: null, sessionId, triggerSlug: slug, held: true }, 202)
         }
         const fired = await fireTrigger(agentId, trigger, message, call)

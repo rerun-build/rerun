@@ -18,16 +18,8 @@
     "history": {
         "title": "Conversas",
         "moreForGeneral": "Mais para Geral",
-        "clear": "Limpar conversa",
-        "clearEmpty": "Ainda não há nada para limpar",
-        "clearBusy": "Aguarde até a resposta terminar",
-        "clearOutdated": "Atualize a máquina deste workspace para limpar Geral.",
-        "cleared": "Geral limpo",
-        "clearConfirm": {
-            "title": "Limpar Geral?",
-            "description": "Todas as mensagens de Geral são excluídas definitivamente, para você e para {named, select, yes {{name}} other {o seu Chief of Staff}}. Seus tópicos continuam.",
-            "confirm": "Limpar"
-        }
+        "resetEmpty": "Nada para redefinir",
+        "resetBusy": "Aguarde o fim da resposta"
     },
     "resize": "Redimensionar o chat",
     "dock": {

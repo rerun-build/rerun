@@ -533,7 +533,7 @@ describe('a conversation in the mobile app', () => {
 
         it('restores it', async () => {
             await expectContract(mobileApi.restoreConversation, await restore(PRICING))
-            expect(state.db!.writes('sessions')[0]).toMatchObject({ method: 'update', payload: { archived_at: null } })
+            expect(state.db!.writes('sessions')[0]).toMatchObject({ method: 'update', payload: { archived_at: null, general_reset_at: null } })
             expect(engine.setSessionArchived).toHaveBeenCalledWith(expect.anything(), 'scout', 'eng-pricing', false)
         })
 

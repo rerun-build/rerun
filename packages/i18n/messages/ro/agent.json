@@ -294,6 +294,11 @@
                 "blurb": "Lucrează cu fișierele din spațiul său de lucru",
                 "help": "Permite coworkerului să deschidă, să creeze și să editeze fișiere în propriul spațiu de lucru."
             },
+            "shared": {
+                "label": "Fișiere partajate",
+                "blurb": "Lucrează cu fișierele partajate de toți coworkerii",
+                "help": "Permite coworkerului să deschidă, să creeze și să editeze fișierele din dosarul partajat de toți coworkerii spațiului de lucru."
+            },
             "shell": {
                 "label": "Executare comenzi",
                 "blurb": "Execută comenzi pe mașina sa",
@@ -408,11 +413,6 @@
                 "label": "Cerere de date de acces",
                 "blurb": "Așteaptă o cheie, introdusă în siguranță",
                 "help": "Permite coworkerului să se oprească și să vă ceară o cheie API sau un token într-un formular mascat. Valoarea este stocată ca variabilă a coworkerului și nu ajunge niciodată în conversație."
-            },
-            "shared": {
-                "label": "Fișiere partajate",
-                "blurb": "Lucrează cu fișierele partajate de toți coworkerii",
-                "help": "Permite coworkerului să deschidă, să creeze și să editeze fișierele din dosarul partajat de toți coworkerii spațiului de lucru."
             }
         },
         "paidDataAlwaysAllow": {
@@ -1385,6 +1385,52 @@
             "moveUp": "Mutați {model} mai sus",
             "moveDown": "Mutați {model} mai jos",
             "remove": "Eliminați {model}"
+        }
+    },
+    "resetGeneral": {
+        "menu": "Resetați General…",
+        "title": "Resetați General?",
+        "description": "Șterge conversația pentru toți.",
+        "descriptionOwn": "Vă șterge conversația.",
+        "goes": {
+            "title": "Dispare",
+            "messages": "{count, plural, one {# mesaj} few {# mesaje} other {# de mesaje}}",
+            "messagesUnknown": "Mesaje",
+            "context": "Context, {percent}%",
+            "contextUnknown": "Context"
+        },
+        "stays": {
+            "title": "Rămâne",
+            "memory": "Memorie",
+            "skills": "Skill-uri",
+            "files": "Fișiere",
+            "routines": "Rutine",
+            "threads": "Alte conversații"
+        },
+        "confirm": "Resetați",
+        "cancel": "Anulează",
+        "done": "General resetat",
+        "formerTitle": "General, {date}"
+    },
+    "coworkerEmail": {
+        "title": "E-mail",
+        "open": "E-mail {address}, cine poate scrie",
+        "addressLabel": "Adresa lui {name}",
+        "copy": "Copiați adresa",
+        "allowedLabel": "Permise în plus",
+        "allowedHelper": "Membrii spațiului de lucru pot scrie oricând.",
+        "addSender": "Adăugați un expeditor",
+        "addPlaceholder": "name@company.com sau @company.com",
+        "add": "Adăugați",
+        "remove": "Eliminați {sender}",
+        "senderError": {
+            "invalid": "Introduceți o adresă sau un domeniu precum @company.com",
+            "duplicate": "Este deja în listă"
+        },
+        "unknownLabel": "Oricine altcineva",
+        "unknown": {
+            "ask": "Întreabă-mă întâi",
+            "ignore": "Ignoră"
         }
     }
 }

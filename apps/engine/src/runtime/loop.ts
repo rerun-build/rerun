@@ -13,7 +13,7 @@ import { providerRuntime } from '../agents/provider-registry.js'
 import type { ClaudeCompaction } from '../agents/claude-context.js'
 import { offersQuickReplies, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
 import { forgetCodexThread, rememberCodexThread } from '../agents/codex-threads.js'
-import { toOverride, type RunModel } from '../agents/availability.js'
+import { toOverride, withCarriedEffort, type RunModel } from '../agents/availability.js'
 import { limitReached } from '../agents/backups.js'
 import { routeTurn } from '../agents/routing.js'
 import { claudeTokenOf } from '../connections/claude-token.js'
@@ -126,7 +126,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const starter = starterOf(trigger)
         await setRunStarter(baseAgent.id, run.id, starter).catch(err => logger.warn({ err }, 'run starter not recorded'))
         // A check-in announces nothing of its own: it speaks through settleCheckin, or not at all.
-        const started = trigger.source === 'checkin' ? Promise.resolve() : sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter }, source: trigger.source }).then(() => {}, () => {})
+        const started = trigger.source === 'checkin' ? Promise.resolve() : sendNotification({ event: 'agent.run.started', kind: 'info', agentId: baseAgent.id, sessionId, runId: run.id, message: starter.kind, metadata: { starter, ...(trigger.source === 'schedule' && !resume ? { scheduleSlug: trigger.slug, scheduleName: trigger.name } : {}) }, source: trigger.source }).then(() => {}, () => {})
         // The hub lifts the pause on this start: it has to land before this run, if it pauses again, says so.
         if (resume || liftedPause) await started
     }
@@ -147,8 +147,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const tried = handover?.tried ?? new Set<string>()
 
     // An effort picked for the turn (a routine's, a trigger's, a chat pick) follows it to a backup,
-    // where `runEffort` brings it down to what that model takes.
-    const onBackup = (to: RunModel): ModelOverride => ({ ...toOverride(to), effort: override?.effort })
+    // where `runEffort` brings it down to what that model takes (see `withCarriedEffort`).
+    const onBackup = (to: RunModel): ModelOverride => withCarriedEffort(toOverride(to), override?.effort)
 
     const opening = handover?.to ?? baseAgent.resolved
     const state: AttemptState = {

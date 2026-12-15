@@ -3,6 +3,9 @@
         "attach": "첨부",
         "camera": "카메라",
         "coworkers": "동료",
+        "people": "팀원",
+        "coworkersAndPeople": "동료와 팀원",
+        "cantSee": "{box} 볼 수 없음",
         "discardRecording": "녹음 삭제",
         "files": "파일",
         "modelLabel": "모델, {model}",
@@ -47,9 +50,6 @@
                 "description": "빠른 질문, 코워커는 계속 작업합니다"
             }
         },
-        "people": "팀원",
-        "coworkersAndPeople": "동료와 팀원",
-        "cantSee": "{box} 볼 수 없음",
         "defaultFor": "{name}의 기본 모델"
     },
     "desktop": {
@@ -181,11 +181,18 @@
         "deleteMessage": "메시지가 영구적으로 사라져요. 메시지를 남기려면 대신 보관하세요.",
         "deleteTitle": "이 스레드를 삭제할까요?",
         "general": "일반",
+        "generalActions": "일반 작업",
         "identityLabel": "{name}, {title}",
         "newThread": "새 스레드",
         "rename": "이름 바꾸기",
         "renameConversation": "대화 이름 바꾸기",
         "renameFailed": "이름을 바꾸지 못했어요",
+        "resetConfirm": "재설정",
+        "resetFailed": "재설정하지 못했습니다",
+        "resetGeneral": "일반 재설정",
+        "resetMessage": "모두에게서 대화를 지웁니다.",
+        "resetMessageOwn": "내 대화를 지웁니다.",
+        "resetTitle": "일반을 재설정할까요?",
         "save": "저장",
         "threadActions": "스레드 작업",
         "threads": "스레드",

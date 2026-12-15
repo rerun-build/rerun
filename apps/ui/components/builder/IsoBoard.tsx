@@ -37,6 +37,8 @@ import { useCountedUnseenGroups, useCountedUnseenRuns } from '@/hooks/useUnseenG
 import { wasOpenedHere } from '@/hooks/useSessionTabs'
 import { openFromNumber } from '@/lib/notifications/open-inbox-item'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
+import { useCoworkerPreviewsStore } from '@/stores/coworker-previews.store'
+import { useTileGlance } from '@/components/coworker-glance/CoworkerGlance'
 import { containerFromSpace, linksFromSessions, tileFromAgent } from '@/lib/board/iso-adapter'
 import { useKitTranslations } from '@rerun/ui/locale'
 import { useAgentIdeas } from '@/lib/agent-ideas/useAgentIdeas'
@@ -468,6 +470,8 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
         () => (cameraFocus ? { tileId: cameraFocus.agentId, nonce: cameraFocus.nonce, insetRight: belowMd ? 0 : loadSidePanelWidth(window.innerWidth) + SIDE_PANEL_GAP } : null),
         [cameraFocus, belowMd]
     )
+    const previews = useCoworkerPreviewsStore(s => s.byAgent)
+    const renderTileHover = useTileGlance(agents, previews)
     const handleTileContextMenu = useCallback((agentId: string) => setContextTarget({ kind: 'agent', id: agentId }), [])
     const handleContainerContextMenu = useCallback((spaceId: string) => setContextTarget({ kind: 'space', id: spaceId }), [])
 
@@ -518,6 +522,7 @@ export function IsoBoard({ onRequestRecruitAgent, onRequestBoxAgent, initialSpac
                     onTileContextMenu={handleTileContextMenu}
                     onContainerContextMenu={showPlaceholder ? undefined : handleContainerContextMenu}
                     onPointerWorldMove={onPointerWorldMove}
+                    renderTileHover={mode === 'space' ? undefined : renderTileHover}
                     worldOverlay={zoom => <CursorOverlay cursors={cursors} zoom={zoom} />}
                 />
             </BoardContextMenu>

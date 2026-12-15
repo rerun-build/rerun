@@ -153,5 +153,16 @@
         "askChief": "询问 Chief of Staff",
         "openInRerun": "在 {brand} 中打开",
         "dismiss": "隐藏"
+    },
+    "window": {
+        "keepInView": "保持显示",
+        "move": "拖动以移动",
+        "enlarge": "放大",
+        "shrink": "缩小",
+        "minimize": "最小化",
+        "restore": "恢复",
+        "updated": "刚刚更新",
+        "blockedTitle": "{host} 无法在 {brand} 中显示",
+        "blockedHint": "该网站不允许其他应用显示它。请在浏览器中打开。"
     }
 }

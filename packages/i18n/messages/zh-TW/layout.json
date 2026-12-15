@@ -269,6 +269,13 @@
         "appStore": "App Store",
         "playStore": "Google Play"
     },
+    "mobileAppNudge": {
+        "menuTitle": "下載行動版 App",
+        "cornerTitle": "您的同事，就在手機上",
+        "scanShort": "用手機掃描",
+        "action": "下載 App",
+        "dismiss": "以後再說"
+    },
     "academy": {
         "title": "{brand} Academy",
         "description": "簡短影片，幫你更善用同事。",

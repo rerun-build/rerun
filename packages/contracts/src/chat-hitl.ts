@@ -558,23 +558,6 @@ export function pendingComputerAccess(input: Record<string, unknown>): ComputerA
     }
 }
 
-// What the engine adds to the card it delivered: the computer it named, what "Always allow" would
-// keep there: a program or a folder (null where the owner's rules are not kept, a command that hides
-// what it runs, or a place where secrets live), and for the screen the window it found open.
-export type ComputerAlways = { rule: 'program' | 'folder'; value: string; interpreter: boolean }
-// `window.id` is the window the computer listed: the session opens on that one, not on whichever
-// window of the app is in front once the person said yes.
-export type ComputerCardFacts = { computerId: string | null; always: ComputerAlways | null; window: { id: string | null; app: string; title: string } | null }
-
-export function computerCardFacts(output: unknown): ComputerCardFacts {
-    const card = (output as { card?: { computerId?: unknown; always?: { rule?: unknown; value?: unknown; program?: unknown; interpreter?: unknown } | null; window?: { id?: unknown; app?: unknown; title?: unknown } | null } } | null)?.card
-    const always = card?.always
-    const rule = always?.rule === 'folder' ? 'folder' : 'program'
-    const value = typeof always?.value === 'string' && always.value ? always.value : null
-    const window = typeof card?.window?.app === 'string' && card.window.app ? { id: typeof card.window.id === 'string' && card.window.id ? card.window.id : null, app: card.window.app, title: typeof card.window.title === 'string' ? card.window.title : '' } : null
-    return { computerId: typeof card?.computerId === 'string' ? card.computerId : null, always: value ? { rule, value, interpreter: always?.interpreter === true } : null, window }
-}
-
 const COMPUTER_APPROVED_NEXT = 'Go on: run exactly what you asked for, nothing else, and ask again for anything new.'
 const COMPUTER_DECLINED_NEXT = 'Do not run it, nor a variant of it, on this computer. Tell me what you would do instead, or ask what to change.'
 

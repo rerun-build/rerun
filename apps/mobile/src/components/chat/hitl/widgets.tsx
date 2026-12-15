@@ -19,6 +19,6 @@ export const HITL_WIDGETS: HitlWidgets = {
     takeover: { maxVersion: 1, render: props => <TakeoverWidget {...props} /> },
     mcp: { maxVersion: 1, render: props => <McpWidget {...props} /> },
     spend: { maxVersion: 1, render: props => <SpendWidget {...props} /> },
-    computer: { maxVersion: 1, render: props => <ComputerWidget {...props} /> },
+    computer: { maxVersion: 2, render: props => <ComputerWidget {...props} /> },
     feature: { maxVersion: 1, render: props => <FeatureRequestWidget {...props} /> },
 }
