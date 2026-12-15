@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import type { UIMessage } from 'ai'
-import { act, createElement as h, type ComponentProps, type ReactNode, type Ref } from 'react'
+import { act, createElement as h, type ComponentProps, type ReactElement, type ReactNode, type Ref } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { RunReconnectTarget } from '@/hooks/useRunReconnect'
@@ -281,6 +281,21 @@ describe('AgentChat', () => {
 
         expect(history.fetchSessionPage).toHaveBeenCalledWith('session-1', 'engine-u1')
         expect(shownIds()[0]).toBe('engine-u0')
+    })
+
+    it("offers to start General over under its context gauge, told how full the context is; a thread's gauge offers nothing", async () => {
+        const answered = { id: 'engine-a1', role: 'assistant', parts: [{ type: 'text', text: 'Done' }], metadata: { usage: { inputTokens: 174_000, context: { usedTokens: 174_000, maxTokens: 200_000 } }, model: 'gpt-5', provider: 'openai' } } as UIMessage
+        history.fetchSessionSnapshot.mockResolvedValue({ ...EMPTY_SNAPSHOT, messages: [said('engine-u1', 'user', 'Report'), answered] })
+        const generalReset = { request: vi.fn(), reportContext: vi.fn() }
+        const { rerender } = await mount({ generalReset })
+
+        expect(generalReset.reportContext).toHaveBeenLastCalledWith(87)
+        const gauge = () => ui.composer!.contextSlot as ReactElement<{ action?: ReactElement<{ onReset: () => void }> }>
+        gauge().props.action!.props.onReset()
+        expect(generalReset.request).toHaveBeenCalledTimes(1)
+
+        await rerender({ generalReset: undefined })
+        expect(gauge().props.action).toBeFalsy()
     })
 
     it('sends a typed message signed by its author, and only once while the first has not left', async () => {

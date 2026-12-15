@@ -1386,5 +1386,30 @@
             "moveDown": "Sposta {model} giù",
             "remove": "Rimuovi {model}"
         }
+    },
+    "resetGeneral": {
+        "menu": "Reimposta Generale…",
+        "title": "Reimpostare Generale?",
+        "description": "Cancella la conversazione per tutti.",
+        "descriptionOwn": "Cancella la tua conversazione.",
+        "goes": {
+            "title": "Se ne va",
+            "messages": "{count, plural, one {# messaggio} other {# messaggi}}",
+            "messagesUnknown": "Messaggi",
+            "context": "Contesto, {percent}%",
+            "contextUnknown": "Contesto"
+        },
+        "stays": {
+            "title": "Resta",
+            "memory": "Memoria",
+            "skills": "Skill",
+            "files": "File",
+            "routines": "Routine",
+            "threads": "Altre conversazioni"
+        },
+        "confirm": "Reimposta",
+        "cancel": "Annulla",
+        "done": "Generale reimpostato",
+        "formerTitle": "Generale, {date}"
     }
 }

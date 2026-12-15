@@ -1,6 +1,7 @@
 'use client'
 
 import type { ThreadFeed } from '@/hooks/useAgentThreads'
+import type { GeneralReset } from '@/components/agent/sheet/ResetGeneralDialog'
 import { AgentChat } from '@/components/chat/AgentChat'
 import type { MentionAgent, MentionPeople } from '@/components/chat/MentionAutocomplete'
 import { useAgentSkillSummaries } from '@/hooks/useAgentSkillSummaries'
@@ -41,11 +42,13 @@ type AgentSheetChatProps = {
     kind?: 'general'
     title?: string
     threadFeed?: ThreadFeed
+    // General once it has a row: its context gauge offers to start it over.
+    generalReset?: GeneralReset
     onOpenThread?: (sessionId: string, title: string) => void
     aboveComposer?: ReactNode
 }
 
-export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, onOpenThread, aboveComposer }: AgentSheetChatProps) {
+export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sessionPending, onSessionCreated, initialRunId, arrival, focusMessageId, setup, onSetupSkipped, onOpenInstall, onRunFinished, onNewConversation, kind, title, threadFeed, generalReset, onOpenThread, aboveComposer }: AgentSheetChatProps) {
     const t = useTranslations('agent')
     const boardAgents = useBoardStore(s => s.agents)
     const spaces = useBoardStore(s => s.spaces)
@@ -153,6 +156,7 @@ export function AgentSheetChat({ uid, active, onScreen, agentId, sessionId, sess
             onSessionInserted={onSessionInsert}
             onSessionStatusChange={setSessionStatus}
             threadFeed={threadFeed}
+            generalReset={generalReset}
             onOpenThread={onOpenThread}
             composerPlaceholder={composerPlaceholder}
             aboveComposer={aboveComposer}

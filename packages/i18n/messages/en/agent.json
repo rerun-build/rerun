@@ -111,7 +111,8 @@
         "memberInstructions.label": "Field in the Chief of Staff's settings where a person writes their own standing instructions to it (an AI assistant).",
         "memberInstructions.helper": "Under that field. \"it\" is the Chief of Staff. {max} is a number of characters.",
         "memberInstructions.placeholder": "Example instructions, written by the person to the Chief of Staff, in the first person.",
-        "modelSelector.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name."
+        "modelSelector.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name.",
+        "resetGeneral.formerTitle": "Name given to a coworker's former main conversation (General) once it was reset and archived, so it can be told apart from the new General. {date} is a short day and month already formatted for the language, e.g. \"Dec 15\"."
     },
     "agentCard": {
         "destinations": {
@@ -1499,5 +1500,30 @@
             "moveDown": "Move {model} down",
             "remove": "Remove {model}"
         }
+    },
+    "resetGeneral": {
+        "menu": "Reset General…",
+        "title": "Reset General?",
+        "description": "Clears the conversation for everyone.",
+        "descriptionOwn": "Clears your conversation.",
+        "goes": {
+            "title": "Leaves",
+            "messages": "{count, plural, one {# message} other {# messages}}",
+            "messagesUnknown": "Messages",
+            "context": "Context, {percent}%",
+            "contextUnknown": "Context"
+        },
+        "stays": {
+            "title": "Stays",
+            "memory": "Memory",
+            "skills": "Skills",
+            "files": "Files",
+            "routines": "Routines",
+            "threads": "Other conversations"
+        },
+        "confirm": "Reset",
+        "cancel": "Cancel",
+        "done": "General reset",
+        "formerTitle": "General, {date}"
     }
 }

@@ -96,6 +96,7 @@ Simple confirmations (delete, clear, close tab) stay on `ConfirmDialog`.
 
 - All UI labels in English.
 - No em dashes in the copy.
+- As little text as possible: a short title, a description of a few words at most, no reassurance line ("Archived, not deleted: ...") and no label that repeats what an icon, a list or the gesture already says. The dialog reads without reading.
 - Client component (`'use client'`) like the other dialogs.
 - Responsive from the first version: check at 375, 768, desktop and at 700 px tall.
 - Never use the Lucide `Sparkles` icon (banned).

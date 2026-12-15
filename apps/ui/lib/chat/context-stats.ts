@@ -1,4 +1,5 @@
 import type { MessageUsageMetadata, Usage } from '@rerun/contracts'
+import { modelContextWindow } from '@/lib/engine/models'
 
 export type ContextStats = { used: number; max: number | undefined; usage: Usage; model: string | undefined; provider: string | undefined }
 
@@ -30,4 +31,15 @@ export function contextStatsOf(messages: readonly MessageLike[], seed: UsageSeed
         return statsFrom(meta.usage, meta.provider, meta.model ?? fallbackModel)
     }
     return seed ? statsFrom(seed.usage, seed.provider ?? undefined, fallbackModel) : null
+}
+
+// The size of the window: the engine's word, else the model's.
+export function contextWindowOf(stats: ContextStats): number | undefined {
+    return stats.max ?? modelContextWindow(stats.model, stats.provider)
+}
+
+// How full the window is, as the gauge says it. Null when neither the engine nor the model says how big it is.
+export function contextPercentOf(stats: ContextStats | null): number | null {
+    const max = stats && contextWindowOf(stats)
+    return stats && max ? Math.round((stats.used / max) * 100) : null
 }

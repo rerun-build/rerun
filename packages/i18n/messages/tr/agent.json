@@ -294,6 +294,11 @@
                 "blurb": "Çalışma alanındaki dosyalarla çalışır",
                 "help": "Coworker'ın kendi çalışma alanında dosya açmasına, oluşturmasına ve düzenlemesine izin verir."
             },
+            "shared": {
+                "label": "Paylaşılan dosyalar",
+                "blurb": "Tüm coworker'ların paylaştığı dosyalarla çalışır",
+                "help": "Coworker'ın, çalışma alanındaki tüm coworker'ların paylaştığı klasörün dosyalarını açmasına, oluşturmasına ve düzenlemesine izin verir."
+            },
             "shell": {
                 "label": "Komut çalıştırma",
                 "blurb": "Kendi makinesinde komut çalıştırır",
@@ -408,11 +413,6 @@
                 "label": "Kimlik bilgisi isteme",
                 "blurb": "Güvenle girilen bir anahtar için bekler",
                 "help": "Coworker'ın durup sizden maskelenmiş bir formda API anahtarı veya token istemesine izin verir. Değer bir coworker değişkeni olarak saklanır ve sohbete asla girmez."
-            },
-            "shared": {
-                "label": "Paylaşılan dosyalar",
-                "blurb": "Tüm coworker'ların paylaştığı dosyalarla çalışır",
-                "help": "Coworker'ın, çalışma alanındaki tüm coworker'ların paylaştığı klasörün dosyalarını açmasına, oluşturmasına ve düzenlemesine izin verir."
             }
         },
         "paidDataAlwaysAllow": {
@@ -1386,5 +1386,30 @@
             "moveDown": "{model} modelini aşağı taşı",
             "remove": "{model} modelini kaldır"
         }
+    },
+    "resetGeneral": {
+        "menu": "Genel’i sıfırla…",
+        "title": "Genel sıfırlansın mı?",
+        "description": "Sohbeti herkes için temizler.",
+        "descriptionOwn": "Sohbetinizi temizler.",
+        "goes": {
+            "title": "Gider",
+            "messages": "{count, plural, one {# mesaj} other {# mesaj}}",
+            "messagesUnknown": "Mesajlar",
+            "context": "Bağlam, %{percent}",
+            "contextUnknown": "Bağlam"
+        },
+        "stays": {
+            "title": "Kalır",
+            "memory": "Hafıza",
+            "skills": "Skill'ler",
+            "files": "Dosyalar",
+            "routines": "Rutinler",
+            "threads": "Diğer sohbetler"
+        },
+        "confirm": "Sıfırla",
+        "cancel": "İptal",
+        "done": "Genel sıfırlandı",
+        "formerTitle": "Genel, {date}"
     }
 }

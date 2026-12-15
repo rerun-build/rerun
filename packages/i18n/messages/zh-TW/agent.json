@@ -294,6 +294,11 @@
                 "blurb": "處理其工作區中的檔案",
                 "help": "讓同事在自己的工作區中開啟、建立和編輯檔案。"
             },
+            "shared": {
+                "label": "共用檔案",
+                "blurb": "處理所有同事共用的檔案",
+                "help": "讓同事開啟、建立和編輯工作區中所有同事共用的資料夾裡的檔案。"
+            },
             "shell": {
                 "label": "執行指令",
                 "blurb": "在其機器上執行指令",
@@ -408,11 +413,6 @@
                 "label": "索取憑證",
                 "blurb": "暫停以安全輸入金鑰",
                 "help": "讓同事暫停，透過遮罩表單向您索取 API 金鑰或權杖。此值會儲存為同事變數，絕不會進入對話。"
-            },
-            "shared": {
-                "label": "共用檔案",
-                "blurb": "處理所有同事共用的檔案",
-                "help": "讓同事開啟、建立和編輯工作區中所有同事共用的資料夾裡的檔案。"
             }
         },
         "paidDataAlwaysAllow": {
@@ -1386,5 +1386,30 @@
             "moveDown": "將 {model} 下移",
             "remove": "移除 {model}"
         }
+    },
+    "resetGeneral": {
+        "menu": "重設一般…",
+        "title": "重設一般？",
+        "description": "為所有人清空對話。",
+        "descriptionOwn": "清空你的對話。",
+        "goes": {
+            "title": "清除",
+            "messages": "{count, plural, other {# 則訊息}}",
+            "messagesUnknown": "訊息",
+            "context": "上下文，{percent}%",
+            "contextUnknown": "上下文"
+        },
+        "stays": {
+            "title": "保留",
+            "memory": "記憶",
+            "skills": "技能",
+            "files": "檔案",
+            "routines": "例行工作",
+            "threads": "其他對話"
+        },
+        "confirm": "重設",
+        "cancel": "取消",
+        "done": "一般已重設",
+        "formerTitle": "一般（{date}）"
     }
 }

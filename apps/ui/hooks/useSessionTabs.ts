@@ -12,6 +12,9 @@ export type SessionTab = {
     title: string
     // The coworker's main conversation: pinned first, never closed, never written to storage.
     kind?: 'general'
+    // How many times General started over here: its chat mounts again on each, under the same uid, so
+    // its draft keeps its key across a reload.
+    restarts?: number
 }
 
 export type SessionTabsState = {
@@ -28,7 +31,7 @@ export const isGeneralTab = (tab: SessionTab | undefined): boolean => tab?.kind 
 
 const isBlankThread = (tab: SessionTab): boolean => tab.id === null && !isGeneralTab(tab)
 
-export const generalTabUid = (agentId: string) => `general:${agentId}`
+const generalTabUid = (agentId: string) => `general:${agentId}`
 
 // Its id is null until the row is known: read on mount, or created by the first message sent there.
 function generalTab(agentId: string): SessionTab {
@@ -46,6 +49,17 @@ export function adoptGeneralId(state: SessionTabsState, sessionId: string): Sess
     const activeIndex = duplicates.includes(state.activeIndex) ? 0 : state.activeIndex - duplicates.filter(index => index < state.activeIndex).length
     return { ...state, tabs, activeIndex }
 }
+
+// General starts over empty: its tab forgets the row it had, and its chat mounts again without the
+// messages it held.
+export function restartGeneral(state: SessionTabsState): SessionTabsState {
+    const general = state.tabs[0]
+    if (!isGeneralTab(general)) return state
+    return { ...state, tabs: [{ ...general, id: null, restarts: (general.restarts ?? 0) + 1 }, ...state.tabs.slice(1)] }
+}
+
+// What a chat of a tab is keyed on: General mounts again each time it starts over.
+export const tabChatKey = (tab: SessionTab) => (tab.restarts ? `${tab.uid}:${tab.restarts}` : tab.uid)
 
 // A thread dragged to another place in the row. General stays first: nothing moves to or from it.
 export function moveTabs(state: SessionTabsState, from: number, to: number): SessionTabsState {
@@ -236,6 +250,10 @@ export function useSessionTabs(agentId: string) {
         [agentId]
     )
 
+    const startGeneralOver = useCallback(() => {
+        setState(restartGeneral)
+    }, [])
+
     const moveTab = useCallback((from: number, to: number) => {
         setState(prev => moveTabs(prev, from, to))
     }, [])
@@ -258,6 +276,7 @@ export function useSessionTabs(agentId: string) {
         updateTabByUid,
         updateTabTitle,
         setGeneralSessionId,
+        startGeneralOver,
         applyArrival,
     }
 }

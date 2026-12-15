@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { adoptGeneralId, arriveTabs, closeOthers, loadFromStorage, moveTabs, saveToStorage, wasOpenedHere, type SessionTab } from '@/hooks/useSessionTabs'
+import { adoptGeneralId, arriveTabs, closeOthers, loadFromStorage, moveTabs, restartGeneral, saveToStorage, tabChatKey, wasOpenedHere, type SessionTab } from '@/hooks/useSessionTabs'
 
 // The suite runs in a bare Node environment: the storage is a map standing in for the browser's.
 beforeEach(() => {
@@ -132,5 +132,20 @@ describe('wasOpenedHere', () => {
             },
         })
         expect(wasOpenedHere('a1')).toBe(false)
+    })
+})
+
+describe('restartGeneral', () => {
+    const general: SessionTab = { uid: 'general:a1', id: 'general-row', title: 'General', kind: 'general' }
+
+    it('forgets the row of General and mounts its chat again under the same uid, threads and the tab on screen untouched', () => {
+        const state = { tabs: [general, tab(1)], activeIndex: 1 }
+        const restarted = restartGeneral(state)
+        expect(restarted.tabs[0]).toMatchObject({ uid: 'general:a1', id: null, kind: 'general', title: 'General', restarts: 1 })
+        expect(tabChatKey(restarted.tabs[0])).not.toBe(tabChatKey(general))
+        expect(restarted.tabs[1]).toBe(state.tabs[1])
+        expect(restarted.activeIndex).toBe(1)
+        expect(restartGeneral(restarted).tabs[0].restarts).toBe(2)
+        expect(tabChatKey(tab(1))).toBe(tab(1).uid)
     })
 })

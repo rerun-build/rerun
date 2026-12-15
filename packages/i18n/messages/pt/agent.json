@@ -294,6 +294,11 @@
                 "blurb": "Trabalha com arquivos do seu workspace",
                 "help": "Permite que o coworker abra, crie e edite arquivos no próprio workspace."
             },
+            "shared": {
+                "label": "Arquivos compartilhados",
+                "blurb": "Trabalha com os arquivos que todos os coworkers compartilham",
+                "help": "Permite que o coworker abra, crie e edite os arquivos da pasta que todos os coworkers do workspace compartilham."
+            },
             "shell": {
                 "label": "Executar comandos",
                 "blurb": "Executa comandos na sua máquina",
@@ -408,11 +413,6 @@
                 "label": "Pedir uma credencial",
                 "blurb": "Pausa por uma chave, digitada com segurança",
                 "help": "Permite que o coworker pause e peça uma chave de API ou token em um formulário mascarado. O valor é guardado como variável do coworker e nunca entra na conversa."
-            },
-            "shared": {
-                "label": "Arquivos compartilhados",
-                "blurb": "Trabalha com os arquivos que todos os coworkers compartilham",
-                "help": "Permite que o coworker abra, crie e edite os arquivos da pasta que todos os coworkers do workspace compartilham."
             }
         },
         "paidDataAlwaysAllow": {
@@ -1386,5 +1386,30 @@
             "moveDown": "Descer {model}",
             "remove": "Remover {model}"
         }
+    },
+    "resetGeneral": {
+        "menu": "Redefinir Geral…",
+        "title": "Redefinir Geral?",
+        "description": "Apaga a conversa para todos.",
+        "descriptionOwn": "Apaga a sua conversa.",
+        "goes": {
+            "title": "Sai",
+            "messages": "{count, plural, one {# mensagem} other {# mensagens}}",
+            "messagesUnknown": "Mensagens",
+            "context": "Contexto, {percent}%",
+            "contextUnknown": "Contexto"
+        },
+        "stays": {
+            "title": "Fica",
+            "memory": "Memória",
+            "skills": "Skills",
+            "files": "Arquivos",
+            "routines": "Rotinas",
+            "threads": "Outras conversas"
+        },
+        "confirm": "Redefinir",
+        "cancel": "Cancelar",
+        "done": "Geral redefinido",
+        "formerTitle": "Geral, {date}"
     }
 }

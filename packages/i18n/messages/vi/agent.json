@@ -294,6 +294,11 @@
                 "blurb": "Làm việc với các tệp trong workspace của nó",
                 "help": "Cho phép coworker mở, tạo và chỉnh sửa tệp trong workspace riêng của nó."
             },
+            "shared": {
+                "label": "Tệp dùng chung",
+                "blurb": "Làm việc với các tệp mà mọi coworker dùng chung",
+                "help": "Cho phép coworker mở, tạo và chỉnh sửa tệp trong thư mục mà mọi coworker của workspace dùng chung."
+            },
             "shell": {
                 "label": "Chạy lệnh",
                 "blurb": "Thực thi lệnh trên máy của nó",
@@ -408,11 +413,6 @@
                 "label": "Yêu cầu thông tin xác thực",
                 "blurb": "Tạm dừng để nhận khóa, nhập an toàn",
                 "help": "Cho phép coworker tạm dừng và yêu cầu bạn nhập khóa API hoặc token trong một ô được ẩn. Giá trị được lưu thành biến của coworker và không bao giờ xuất hiện trong cuộc trò chuyện."
-            },
-            "shared": {
-                "label": "Tệp dùng chung",
-                "blurb": "Làm việc với các tệp mà mọi coworker dùng chung",
-                "help": "Cho phép coworker mở, tạo và chỉnh sửa tệp trong thư mục mà mọi coworker của workspace dùng chung."
             }
         },
         "paidDataAlwaysAllow": {
@@ -1386,5 +1386,30 @@
             "moveDown": "Chuyển {model} xuống",
             "remove": "Xóa {model}"
         }
+    },
+    "resetGeneral": {
+        "menu": "Đặt lại Chung…",
+        "title": "Đặt lại Chung?",
+        "description": "Xóa cuộc trò chuyện cho mọi người.",
+        "descriptionOwn": "Xóa cuộc trò chuyện của bạn.",
+        "goes": {
+            "title": "Sẽ mất",
+            "messages": "{count, plural, other {# tin nhắn}}",
+            "messagesUnknown": "Tin nhắn",
+            "context": "Ngữ cảnh, {percent}%",
+            "contextUnknown": "Ngữ cảnh"
+        },
+        "stays": {
+            "title": "Được giữ",
+            "memory": "Bộ nhớ",
+            "skills": "Skills",
+            "files": "Tệp",
+            "routines": "Tác vụ định kỳ",
+            "threads": "Các cuộc trò chuyện khác"
+        },
+        "confirm": "Đặt lại",
+        "cancel": "Hủy",
+        "done": "Đã đặt lại Chung",
+        "formerTitle": "Chung, {date}"
     }
 }
