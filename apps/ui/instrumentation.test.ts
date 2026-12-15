@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const captureServerException = vi.hoisted(() => vi.fn(async () => undefined))
 vi.mock('@rerun/analytics/server', () => ({ captureServerException }))
+vi.mock('@/lib/net/keep-alive', () => ({ installKeepAlive: vi.fn() }))
 
 import { AuthorizationError, UnauthenticatedError } from '@/app/api/_auth/errors'
 import { AppError } from '@/lib/i18n/action-error'

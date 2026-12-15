@@ -10,7 +10,7 @@
 
 export type OpenRouterUsage = { prompt_tokens?: number; completion_tokens?: number; cost?: number; cost_details?: { upstream_inference_cost?: number | null } | null }
 
-export function readUsage(value: unknown): OpenRouterUsage | null {
+function readUsage(value: unknown): OpenRouterUsage | null {
     if (!value || typeof value !== 'object') return null
     const usage = (value as { usage?: unknown }).usage
     if (!usage || typeof usage !== 'object') return null
@@ -62,24 +62,31 @@ export function meteredFetch(onUsage: (usage: OpenRouterUsage) => void): typeof 
         let captured: OpenRouterUsage | null = null
         const decoder = new TextDecoder()
 
+        // Only the last frame carries the usage: the deltas before it are not parsed, which on a long
+        // answer was most of what this proxy spent its CPU on.
+        const readLine = (line: string) => {
+            if (!line.includes('"usage"')) return
+            const trimmed = line.trim()
+            if (!trimmed.startsWith('data:')) return
+            const payload = trimmed.slice(5).trim()
+            if (!payload || payload === '[DONE]') return
+            try {
+                const usage = readUsage(JSON.parse(payload))
+                if (usage) captured = usage
+            } catch {}
+        }
+
         const tee = new TransformStream<Uint8Array, Uint8Array>({
             transform(chunk, controller) {
                 controller.enqueue(chunk)
                 pending += decoder.decode(chunk, { stream: true })
                 const lines = pending.split('\n')
                 pending = lines.pop() ?? ''
-                for (const line of lines) {
-                    const trimmed = line.trim()
-                    if (!trimmed.startsWith('data:')) continue
-                    const payload = trimmed.slice(5).trim()
-                    if (!payload || payload === '[DONE]') continue
-                    try {
-                        const usage = readUsage(JSON.parse(payload))
-                        if (usage) captured = usage
-                    } catch {}
-                }
+                for (const line of lines) readLine(line)
             },
+            // A last frame sent without its trailing newline is still read.
             flush() {
+                readLine(pending + decoder.decode())
                 if (captured) onUsage(captured)
             },
         })

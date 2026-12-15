@@ -131,7 +131,9 @@ export async function runCommand(): Promise<void> {
     const { RERUN_PORT, RERUN_HOST, RERUN_API_KEY } = env()
     // Node closes any request that takes more than 5 minutes, which a 100 MB upload on a slow link
     // reaches. Raised rather than disabled: a zero here would drop the Slowloris guard with it.
-    const serverOptions = { requestTimeout: 30 * 60 * 1000, headersTimeout: 60_000 }
+    // The hub calls a box every few seconds per open tab: a connection kept a minute is reused
+    // instead of a new TCP handshake per call. The hub reads the `Keep-Alive: timeout` this sends.
+    const serverOptions = { requestTimeout: 30 * 60 * 1000, headersTimeout: 66_000, keepAliveTimeout: 65_000 }
     const server = serve({ fetch: createServer().fetch, port: RERUN_PORT, hostname: RERUN_HOST, serverOptions }, info => {
         logger.info({ port: info.port, host: RERUN_HOST, authenticated: Boolean(RERUN_API_KEY) }, 'rerun-engine listening')
         void pairWithHub()

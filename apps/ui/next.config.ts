@@ -42,6 +42,9 @@ const nextConfig: NextConfig = {
     ];
   },
   skipTrailingSlashRedirect: true,
+  // Behind a reverse proxy that compresses (Rerun Cloud's Traefik), Node leaves it to the proxy
+  // instead of spending its one event loop on gzip. Read when the server starts.
+  compress: process.env.RERUN_PROXY_COMPRESSES !== "true",
 };
 
 // A build that reports no errors (staging leaves the project token empty) has no source maps to upload.

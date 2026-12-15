@@ -6,7 +6,8 @@ import { WORKSPACE_HEADER } from '@/lib/workspace/workspace-header'
 // imports behind the runtime check.
 export async function register() {
     if (process.env.NEXT_RUNTIME !== 'nodejs') return
-    const [{ setBestEffortReporter, warnBestEffortFailure }, { captureServerException }] = await Promise.all([import('@rerun/contracts'), import('@rerun/analytics/server')])
+    const [{ setBestEffortReporter, warnBestEffortFailure }, { captureServerException }, { installKeepAlive }] = await Promise.all([import('@rerun/contracts'), import('@rerun/analytics/server'), import('@/lib/net/keep-alive')])
+    installKeepAlive()
     setBestEffortReporter((error, label, context) => {
         warnBestEffortFailure(error, label, context)
         void captureServerException(error, { ...context, source: label })
