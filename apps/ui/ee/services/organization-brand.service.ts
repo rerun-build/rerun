@@ -18,8 +18,12 @@ const BRAND_COLUMNS = ['id', 'name', 'slug', 'status', 'icon_url', 'color', 'chi
 
 type BrandRow = Pick<Database['public']['Tables']['organizations']['Row'], (typeof BRAND_COLUMNS)[number]>
 
-// `hostname` is the domain of theirs being served, `emailDomain` the one their emails leave from.
-export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: string | null = null, emailDomain: string | null = null): Brand {
+// Their verified email domains: the one their emails leave from, the one their coworkers' addresses are on.
+type EmailDomains = { sending: string | null; coworkers: string | null }
+const NO_EMAIL_DOMAINS: EmailDomains = { sending: null, coworkers: null }
+
+// `hostname` is the domain of theirs being served.
+export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: string | null = null, emailDomains: EmailDomains = NO_EMAIL_DOMAINS): Brand {
     return {
         organizationId: row.id,
         name: row.name,
@@ -27,7 +31,8 @@ export function organizationBrand(row: Omit<BrandRow, 'status'>, hostname: strin
         color: row.color,
         chiefOfStaffImageUrl: row.chief_of_staff_image_url,
         supportEmail: row.support_email,
-        emailDomain,
+        emailDomain: emailDomains.sending,
+        coworkerEmailDomain: emailDomains.coworkers,
         appUrl: organizationOrigin(row.slug, hostname),
         links: { docs: row.docs_url, terms: row.terms_url, privacy: row.privacy_url, billing: row.billing_url },
         theme: brandThemeOfRow(row.theme),
@@ -52,14 +57,15 @@ function brandThemeOfRow(value: unknown): BrandTheme | null {
 }
 
 export async function brandOfOrganization(supabase: Client, row: Omit<BrandRow, 'status'>): Promise<Brand> {
-    const [hostname, emailDomain] = await Promise.all([organizationDefaultOrigin(row.slug) ? readServedHostname(supabase, row.id) : null, readEmailDomain(supabase, row.id)])
-    return organizationBrand(row, hostname, emailDomain)
+    const [hostname, emailDomains] = await Promise.all([organizationDefaultOrigin(row.slug) ? readServedHostname(supabase, row.id) : null, readEmailDomains(supabase, row.id)])
+    return organizationBrand(row, hostname, emailDomains)
 }
 
-async function readEmailDomain(supabase: Client, organizationId: string): Promise<string | null> {
-    const { data, error } = await selectMaybeSingle(supabase, 'organization_email_domains', ['domain'] as const, { organization_id: organizationId, status: 'verified' })
-    if (error) throw new Error(`Could not read the email domain of organization ${organizationId}: ${error.message}`)
-    return data?.domain ?? null
+async function readEmailDomains(supabase: Client, organizationId: string): Promise<EmailDomains> {
+    const { data, error } = await selectMany(supabase, 'organization_email_domains', ['domain', 'purpose'] as const, { organization_id: organizationId, status: 'verified' })
+    if (error) throw new Error(`Could not read the email domains of organization ${organizationId}: ${error.message}`)
+    const verified = (purpose: string) => data?.find(domain => domain.purpose === purpose)?.domain ?? null
+    return { sending: verified('sending'), coworkers: verified('coworkers') }
 }
 
 // The first domain they had served keeps being the one they are reached at, while it points here: one

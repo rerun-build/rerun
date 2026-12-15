@@ -15,6 +15,8 @@ export type Brand = {
     supportEmail: string | null
     // The domain of its own its emails leave from, once Resend verified it.
     emailDomain: string | null
+    // The domain of its own its coworkers have their addresses on, once Resend verified it.
+    coworkerEmailDomain: string | null
     // Where its people open the app, without a trailing slash. Null is Rerun's own address.
     appUrl: string | null
     // `billing` is where its clients pay it: served with the brand to anyone, shown to the admins of a workspace it runs.
@@ -31,6 +33,7 @@ export const RERUN_BRAND: Brand = {
     chiefOfStaffImageUrl: null,
     supportEmail: null,
     emailDomain: null,
+    coworkerEmailDomain: null,
     appUrl: null,
     links: { docs: null, terms: null, privacy: null, billing: null },
     theme: null,

@@ -12,7 +12,7 @@ import { requireActiveOrganization, requireOrganizationContext } from '@/ee/serv
 import { confirmOrganizationCreditCheckout, createOrganizationCreditCheckout } from '@/ee/services/organization-credit-purchase.service'
 import { allocateOrganizationCredit, loadOrganizationCredit, MAX_CREDITS_PER_MOVEMENT, takeBackOrganizationCredit, type OrganizationCredit } from '@/ee/services/organization-credit.service'
 import { addOrganizationDomain, checkOrganizationDomain, listOrganizationDomains, removeOrganizationDomain, type OrganizationDomains } from '@/ee/services/organization-domains.service'
-import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain } from '@/ee/services/organization-email-domain.service'
+import { checkOrganizationEmailDomain, removeOrganizationEmailDomain, setOrganizationEmailDomain, type EmailDomainPurpose } from '@/ee/services/organization-email-domain.service'
 import { inviteOrganizationWorkspaceMember, listOrganizationWorkspaceMembers, readOrganizationWorkspaceInvitationUrl, removeOrganizationWorkspaceMember, resendOrganizationWorkspaceInvitation, revokeOrganizationWorkspaceInvitation, setOrganizationWorkspaceMemberRole } from '@/ee/services/organization-members.service'
 import { loadOrganizationOverview, type OrganizationOverview } from '@/ee/services/organization-overview.service'
 import { loadOrganizationModels, saveOrganizationModels } from '@/ee/services/organization-models.service'
@@ -447,28 +447,30 @@ export async function removeOrganizationDomainAction(domainId: string): Promise<
     }
 }
 
-export async function setOrganizationEmailDomainAction(domain: string): Promise<Result> {
+const emailDomainPurposeSchema = z.enum(['sending', 'coworkers'])
+
+export async function setOrganizationEmailDomainAction(domain: string, purpose: EmailDomainPurpose = 'sending'): Promise<Result> {
     try {
         const ctx = await requireActiveOrganization('owner')
-        await setOrganizationEmailDomain(ctx, hostnameSchema.parse(domain))
+        await setOrganizationEmailDomain(ctx, hostnameSchema.parse(domain), emailDomainPurposeSchema.parse(purpose))
         return { ok: true }
     } catch (err) {
         return refused(err)
     }
 }
 
-export async function checkOrganizationEmailDomainAction(): Promise<Result> {
+export async function checkOrganizationEmailDomainAction(purpose: EmailDomainPurpose = 'sending'): Promise<Result> {
     try {
-        await checkOrganizationEmailDomain(await requireActiveOrganization('owner'))
+        await checkOrganizationEmailDomain(await requireActiveOrganization('owner'), emailDomainPurposeSchema.parse(purpose))
         return { ok: true }
     } catch (err) {
         return refused(err)
     }
 }
 
-export async function removeOrganizationEmailDomainAction(): Promise<Result> {
+export async function removeOrganizationEmailDomainAction(purpose: EmailDomainPurpose = 'sending'): Promise<Result> {
     try {
-        await removeOrganizationEmailDomain(await requireActiveOrganization('owner'))
+        await removeOrganizationEmailDomain(await requireActiveOrganization('owner'), emailDomainPurposeSchema.parse(purpose))
         return { ok: true }
     } catch (err) {
         return refused(err)

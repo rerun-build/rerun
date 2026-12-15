@@ -23,8 +23,19 @@ export function addressOf(from: string): string {
 // ORGANIZATION_EMAIL_FROM_DOMAIN names once it is verified too, else from Rerun's, under the same local
 // part. The variable is read at each send: a switch.
 function organizationAddress(from: string, emailDomain: string | null): string {
-    const domain = emailDomain ?? process.env.ORGANIZATION_EMAIL_FROM_DOMAIN?.trim().toLowerCase()
+    const domain = emailDomain ?? sharedOrganizationEmailDomain()
     return domain ? addressOnDomain(domain, from) : addressOf(from)
+}
+
+// The domain Rerun's coworkers' addresses are on. Unset, the feature is off: no address is shown nor
+// written, and nothing is received or sent. Read at each call, like the other switches of the mailer.
+export function coworkerEmailDomain(): string | null {
+    return process.env.COWORKER_EMAIL_DOMAIN?.trim().toLowerCase() || null
+}
+
+// The domain the organizations without one of their own share, which never names Rerun.
+export function sharedOrganizationEmailDomain(): string | null {
+    return process.env.ORGANIZATION_EMAIL_FROM_DOMAIN?.trim().toLowerCase() || null
 }
 
 // What an organization's clients read in the From of its emails, besides its name.

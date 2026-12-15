@@ -1,14 +1,25 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import { RERUN_BRAND, type Brand } from '@rerun/contracts'
+
 import { fakeSupabase, writeMethodOf } from '@/test/supabase-fake'
 
+const brand = vi.hoisted(() => ({ current: null as Brand | null }))
+
 vi.mock('server-only', () => ({}))
+vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => brand.current ?? RERUN_BRAND }))
 
-const { ensureCoworkerAddress, localPartOnDomain } = await import('./coworker-address')
+const { coworkerEmailDomainOf, ensureCoworkerAddress, splitAddress } = await import('./coworker-address')
 
-const ROW = { kind: 'coworker', handle: 'nora', name: 'Nora', email_local_part: null, email_allowed_senders: ['@clientco.com'], email_unknown_senders: 'ignore' }
+const AGENCY: Brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
 
-beforeEach(() => vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'Rerun.Email'))
+const ROW = { workspace_id: 7, kind: 'coworker', handle: 'nora', name: 'Nora', email_local_part: null, email_allowed_senders: ['@clientco.com'], email_unknown_senders: 'ignore' }
+
+beforeEach(() => {
+    vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'Rerun.Email')
+    vi.stubEnv('ORGANIZATION_EMAIL_FROM_DOMAIN', 'teamhq.cloud')
+    brand.current = null
+})
 afterEach(() => vi.unstubAllEnvs())
 
 describe('ensureCoworkerAddress', () => {
@@ -43,10 +54,40 @@ describe('ensureCoworkerAddress', () => {
     })
 })
 
-describe('localPartOnDomain', () => {
-    it('reads the part before the @ of an address on the domain only', () => {
-        expect(localPartOnDomain('Nora.K7F2@rerun.email', 'rerun.email')).toBe('nora.k7f2')
-        expect(localPartOnDomain('nora.k7f2@rerun.email.evil.com', 'rerun.email')).toBeNull()
-        expect(localPartOnDomain('@rerun.email', 'rerun.email')).toBeNull()
+describe('the domain of a workspace’s coworkers', () => {
+    it('is Rerun’s for a workspace of Rerun', async () => {
+        expect(await coworkerEmailDomainOf(7)).toBe('rerun.email')
+    })
+
+    it('is an organization’s own once verified, else the one its emails share, never Rerun’s', async () => {
+        brand.current = AGENCY
+        expect(await coworkerEmailDomainOf(7)).toBe('teamhq.cloud')
+        brand.current = { ...AGENCY, coworkerEmailDomain: 'agents.nordlys.no' }
+        expect(await coworkerEmailDomainOf(7)).toBe('agents.nordlys.no')
+        brand.current = AGENCY
+        vi.stubEnv('ORGANIZATION_EMAIL_FROM_DOMAIN', '')
+        expect(await coworkerEmailDomainOf(7)).toBeNull()
+    })
+
+    it('moves a coworker’s address to it, keeping the part before the @', async () => {
+        brand.current = { ...AGENCY, coworkerEmailDomain: 'agents.nordlys.no' }
+        const db = fakeSupabase(() => ({ data: { ...ROW, email_local_part: 'nora.k7f2' } }))
+        expect((await ensureCoworkerAddress(db.client, 'agent-1'))?.address).toBe('nora.k7f2@agents.nordlys.no')
+    })
+
+    it('gives no address in an organization that has neither', async () => {
+        brand.current = AGENCY
+        vi.stubEnv('ORGANIZATION_EMAIL_FROM_DOMAIN', '')
+        const db = fakeSupabase(() => ({ data: ROW }))
+        expect(await ensureCoworkerAddress(db.client, 'agent-1')).toBeNull()
+        expect(db.writes('agents')).toHaveLength(0)
+    })
+})
+
+describe('splitAddress', () => {
+    it('reads both parts of an address, in lowercase', () => {
+        expect(splitAddress(' Nora.K7F2@Agents.Nordlys.no ')).toEqual({ localPart: 'nora.k7f2', domain: 'agents.nordlys.no' })
+        expect(splitAddress('@rerun.email')).toBeNull()
+        expect(splitAddress('nora@')).toBeNull()
     })
 })

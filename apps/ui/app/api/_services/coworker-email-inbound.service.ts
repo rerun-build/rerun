@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { organizationsOfCoworkerDomains } from '@rerun/cloud/organizations.server'
 import { reportBestEffortFailure } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Database } from '@/app/api/database.types'
@@ -10,12 +11,12 @@ import { readCapped, safeFileName } from '@/lib/apps/attachments'
 import { claimQuota } from '@/lib/apps/connections'
 import { claimDeliveryOnce, markDeliveryProcessed, releaseDelivery } from '@/lib/apps/webhook-deliveries'
 import { dayKey } from '@/lib/apps/quotas'
-import { coworkerAddress, coworkerEmailDomain, localPartOnDomain } from '@/lib/email/coworker-address'
+import { sharedCoworkerEmailDomains, splitAddress } from '@/lib/email/coworker-address'
 import { isUnknownSenderPolicy } from '@/lib/email/coworker-senders'
 import { isCalendarFile, readInvitation, type Invitation } from '@/lib/email/ics'
 import { decideSender } from '@/lib/email/inbound-policy'
 import { listReceivedAttachments, readReceivedEmail, type ReceivedAttachment, type ReceivedEmail } from '@/lib/email/received'
-import { addressOf } from '@/lib/email/sender'
+import { addressOf, coworkerEmailDomain } from '@/lib/email/sender'
 import { createTrigger, fireTrigger, supportsHeldTrigger, type TriggerFireOutcome } from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { openForemanRoutineThread } from '@/lib/foreman/conversation'
@@ -64,9 +65,32 @@ type Recipient = {
 
 type FiledAttachment = { name: string; contentType: string | null; size: number | null; path?: string; error?: string }
 
-function recipientLocalParts(event: ReceivedEvent, domain: string): string[] {
-    const addresses = event.received_for?.length ? event.received_for : [...(event.to ?? []), ...(event.cc ?? [])]
-    return [...new Set(addresses.flatMap(address => localPartOnDomain(addressOf(address), domain) ?? []))]
+type CoworkerAddress = { localPart: string; domain: string; address: string }
+
+// Every address the mail was sent to on a domain coworkers have theirs on, and the organization each of
+// those domains is the own one of.
+async function coworkerAddressesOf(event: ReceivedEvent): Promise<{ addresses: CoworkerAddress[]; organizationOf: Map<string, string> }> {
+    const sentTo = event.received_for?.length ? event.received_for : [...(event.to ?? []), ...(event.cc ?? [])]
+    const split = new Map<string, CoworkerAddress>()
+    for (const sent of sentTo) {
+        const parts = splitAddress(addressOf(sent))
+        if (parts) split.set(`${parts.localPart}@${parts.domain}`, { ...parts, address: `${parts.localPart}@${parts.domain}` })
+    }
+    const shared = new Set(sharedCoworkerEmailDomains())
+    const organizationOf = await organizationsOfCoworkerDomains([...new Set([...split.values()].map(address => address.domain).filter(domain => !shared.has(domain)))])
+    return { addresses: [...split.values()].filter(address => shared.has(address.domain) || organizationOf.has(address.domain)), organizationOf }
+}
+
+// The address a coworker was written at. An organization's own domain reaches its workspaces only.
+function addressOfRecipient(agent: Recipient, addresses: CoworkerAddress[], organizationOf: Map<string, string>, organizationOfWorkspace: Map<number, string | null>): string | null {
+    const organization = organizationOfWorkspace.get(agent.workspace_id) ?? null
+    return addresses.find(address => address.localPart === agent.email_local_part && (!organizationOf.has(address.domain) || organizationOf.get(address.domain) === organization))?.address ?? null
+}
+
+async function organizationsOfWorkspaces(supabase: Client, workspaceIds: number[]): Promise<Map<number, string | null>> {
+    const { data, error } = await selectMany(supabase, 'workspaces', ['id', 'organization_id'] as const, { id: workspaceIds })
+    if (error) throw new Error(`Failed to read the organizations of the workspaces a mail was sent to: ${error.message}`)
+    return new Map((data ?? []).map(workspace => [workspace.id, workspace.organization_id]))
 }
 
 function senderName(email: ReceivedEmail): string | null {
@@ -132,12 +156,11 @@ async function giveThreadToMember(supabase: Client, workspaceId: number, agentRo
     if (error) reportBestEffortFailure(error, 'coworker-email: give the thread to its member', { agent: agentRowId })
 }
 
-type Delivery = { email: ReceivedEmail; attachments: () => Promise<ReceivedAttachment[]>; domain: string }
+type Delivery = { email: ReceivedEmail; attachments: () => Promise<ReceivedAttachment[]> }
 
-async function deliverTo(supabase: Client, agent: Recipient, delivery: Delivery): Promise<void> {
-    const { email, domain } = delivery
-    if (!agent.engine_agent_id || agent.disabled_at || !agent.email_local_part) return
-    const ownAddress = coworkerAddress(agent.email_local_part, domain)
+async function deliverTo(supabase: Client, agent: Recipient, ownAddress: string, delivery: Delivery): Promise<void> {
+    const { email } = delivery
+    if (!agent.engine_agent_id || agent.disabled_at) return
     const fromAddress = addressOf(email.from).trim().toLowerCase()
     const memberId = (await memberIdsByEmail(supabase, agent.workspace_id)).get(fromAddress) ?? null
     const decision = decideSender({
@@ -186,21 +209,26 @@ async function deliverTo(supabase: Client, agent: Recipient, delivery: Delivery)
 // Every coworker the mail was sent to, each on its own: one that fails is retried by Resend without
 // waking the others twice.
 export async function handleReceivedEmail(supabase: Client, event: ReceivedEvent): Promise<{ failed: boolean }> {
-    const domain = coworkerEmailDomain()
-    if (!domain) return { failed: false }
-    const localParts = recipientLocalParts(event, domain)
-    if (localParts.length === 0) return { failed: false }
-    const { data: agents, error } = await selectMany(supabase, 'agents', RECIPIENT_COLUMNS, { email_local_part: localParts })
+    if (!coworkerEmailDomain()) return { failed: false }
+    const { addresses, organizationOf } = await coworkerAddressesOf(event)
+    if (addresses.length === 0) return { failed: false }
+    const { data: agents, error } = await selectMany(supabase, 'agents', RECIPIENT_COLUMNS, { email_local_part: [...new Set(addresses.map(address => address.localPart))] })
     if (error) throw new Error(`Failed to read the coworkers a mail was sent to: ${error.message}`)
     if (!agents?.length) return { failed: false }
+    const organizationOfWorkspace = organizationOf.size > 0 ? await organizationsOfWorkspaces(supabase, [...new Set(agents.map(agent => agent.workspace_id))]) : new Map<number, string | null>()
+    const recipients = agents.flatMap(agent => {
+        const ownAddress = addressOfRecipient(agent, addresses, organizationOf, organizationOfWorkspace)
+        return ownAddress ? [{ agent, ownAddress }] : []
+    })
+    if (recipients.length === 0) return { failed: false }
 
     const email = await readReceivedEmail(event.email_id)
     // Listed once, by the first coworker that wakes: a mail every coworker drops lists nothing.
     let listed: Promise<ReceivedAttachment[]> | null = null
-    const delivery: Delivery = { email, domain, attachments: () => (listed ??= listReceivedAttachments(event.email_id)) }
+    const delivery: Delivery = { email, attachments: () => (listed ??= listReceivedAttachments(event.email_id)) }
     let failed = false
     await Promise.all(
-        agents.map(async agent => {
+        recipients.map(async ({ agent, ownAddress }) => {
             // Claimed per coworker before anything runs, stamped once it did: Resend redelivers until
             // it is answered, and one mail to two coworkers wakes each once.
             const eventId = `email:${event.email_id}:${agent.id}`
@@ -212,7 +240,7 @@ export async function handleReceivedEmail(supabase: Client, event: ReceivedEvent
                 return
             }
             try {
-                await deliverTo(supabase, agent, delivery)
+                await deliverTo(supabase, agent, ownAddress, delivery)
                 await markDeliveryProcessed(supabase, eventId)
             } catch (err) {
                 failed = true

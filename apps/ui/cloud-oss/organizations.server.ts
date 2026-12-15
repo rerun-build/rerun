@@ -34,6 +34,11 @@ export async function organizationOfPagesHost(_hostname: string): Promise<{ orga
     return null
 }
 
+// No organization has a domain of its own for its coworkers' addresses.
+export async function organizationsOfCoworkerDomains(_domains: string[]): Promise<Map<string, string>> {
+    return new Map()
+}
+
 // Whether the edge may get a certificate for a name.
 export async function isServedHostname(_hostname: string): Promise<boolean> {
     return false

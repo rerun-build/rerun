@@ -2383,6 +2383,7 @@ export type Database = {
           last_checked_at: string | null
           organization_id: string
           problem: string | null
+          purpose: string
           records: Json
           resend_domain_id: string
           status: string
@@ -2395,6 +2396,7 @@ export type Database = {
           last_checked_at?: string | null
           organization_id: string
           problem?: string | null
+          purpose?: string
           records?: Json
           resend_domain_id: string
           status?: string
@@ -2407,6 +2409,7 @@ export type Database = {
           last_checked_at?: string | null
           organization_id?: string
           problem?: string | null
+          purpose?: string
           records?: Json
           resend_domain_id?: string
           status?: string
@@ -2416,7 +2419,7 @@ export type Database = {
           {
             foreignKeyName: "organization_email_domains_organization_id_fkey"
             columns: ["organization_id"]
-            isOneToOne: true
+            isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },

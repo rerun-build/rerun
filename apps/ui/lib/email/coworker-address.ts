@@ -2,9 +2,11 @@ import 'server-only'
 
 import { randomInt } from 'node:crypto'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { slugify } from '@rerun/contracts'
+import { isWhiteLabel, slugify } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
+import { workspaceBrand } from '@/lib/brand/workspace'
 import { isUnknownSenderPolicy, type CoworkerEmailSettings } from '@/lib/email/coworker-senders'
+import { coworkerEmailDomain, sharedOrganizationEmailDomain } from '@/lib/email/sender'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 
 type Client = SupabaseClient<Database>
@@ -17,11 +19,20 @@ const SUFFIX_LENGTH = 4
 const SUFFIX_ALPHABET = 'abcdefghjkmnpqrstuvwxyz23456789'
 const ALLOCATION_ATTEMPTS = 5
 
-// The domain every coworker's address is on. Unset, the feature is off: no address is shown nor
-// written, and nothing is received or sent. Read at each call, like the other switches of the mailer.
-export function coworkerEmailDomain(): string | null {
-    const domain = process.env.COWORKER_EMAIL_DOMAIN?.trim().toLowerCase()
-    return domain || null
+// An organization's clients never read Rerun's name: its coworkers are on its own domain, else on the
+// one its emails share, else have no address.
+export async function coworkerEmailDomainOf(workspaceId: number): Promise<string | null> {
+    const domain = coworkerEmailDomain()
+    if (!domain) return null
+    const brand = await workspaceBrand(workspaceId)
+    if (!isWhiteLabel(brand)) return domain
+    return brand.coworkerEmailDomain ?? sharedOrganizationEmailDomain()
+}
+
+// Where a mail to a coworker is taken without asking whose it is: the domains every workspace's
+// addresses were ever given on. An organization's own domain reaches its workspaces only.
+export function sharedCoworkerEmailDomains(): string[] {
+    return [coworkerEmailDomain(), sharedOrganizationEmailDomain()].filter(domain => domain !== null)
 }
 
 type AddressedAgent = { kind: Database['public']['Enums']['agent_kind']; handle: string | null; name: string }
@@ -33,28 +44,29 @@ function localPartOf(agent: AddressedAgent): string {
     return `${base}.${suffix}`
 }
 
-export function coworkerAddress(localPart: string, domain: string): string {
+function coworkerAddress(localPart: string, domain: string): string {
     return `${localPart}@${domain}`
 }
 
-// The part before the @ of an address on the domain, else null.
-export function localPartOnDomain(address: string, domain: string): string | null {
+// An address as its two parts, in lowercase. Null for what is not one.
+export function splitAddress(address: string): { localPart: string; domain: string } | null {
     const lower = address.trim().toLowerCase()
     const at = lower.lastIndexOf('@')
-    if (at <= 0 || lower.slice(at + 1) !== domain) return null
-    return lower.slice(0, at)
+    if (at <= 0 || at === lower.length - 1) return null
+    return { localPart: lower.slice(0, at), domain: lower.slice(at + 1) }
 }
 
-const SETTINGS_COLUMNS = ['kind', 'handle', 'name', 'email_local_part', 'email_allowed_senders', 'email_unknown_senders'] as const
+const SETTINGS_COLUMNS = ['workspace_id', 'kind', 'handle', 'name', 'email_local_part', 'email_allowed_senders', 'email_unknown_senders'] as const
 
 // A coworker's address, given the first time it is asked for and kept through a rename. Null when
 // the feature is off or the coworker is gone.
 export async function ensureCoworkerAddress(supabase: Client, agentRowId: string): Promise<CoworkerEmailSettings | null> {
-    const domain = coworkerEmailDomain()
-    if (!domain) return null
+    if (!coworkerEmailDomain()) return null
     const { data: agent, error } = await selectMaybeSingle(supabase, 'agents', SETTINGS_COLUMNS, { id: agentRowId })
     if (error) throw new Error(`Failed to read the email address of coworker ${agentRowId}: ${error.message}`)
     if (!agent) return null
+    const domain = await coworkerEmailDomainOf(agent.workspace_id)
+    if (!domain) return null
     const settings = (localPart: string): CoworkerEmailSettings => ({
         address: coworkerAddress(localPart, domain),
         allowedSenders: agent.email_allowed_senders,

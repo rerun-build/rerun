@@ -8,9 +8,12 @@ const engine = vi.hoisted(() => ({
     outcomes: [] as Array<Record<string, unknown>>,
     heldSupported: true,
 }))
+// The coworkers' domains organizations verified, and the organization of each workspace.
+const organizations = vi.hoisted(() => ({ ofDomain: new Map<string, string>(), ofWorkspace: new Map<number, string>() }))
 const mail = vi.hoisted(() => ({ verified: true, from: 'Jane Doe <jane@acme.com>', headers: {} as Record<string, string> }))
 
 vi.mock('server-only', () => ({}))
+vi.mock('@rerun/cloud/organizations.server', () => ({ organizationsOfCoworkerDomains: async (domains: string[]) => new Map([...organizations.ofDomain].filter(([domain]) => domains.includes(domain))) }))
 vi.mock('@/app/api/_services/workspace-engine.service', () => ({ getWorkspaceConnection: async () => ({ baseUrl: 'http://engine', apiKey: 'k' }) }))
 vi.mock('@/app/api/_services/member-emails.service', () => ({ memberIdsByEmail: async () => new Map([['jane@acme.com', 'user-jane']]) }))
 vi.mock('@/lib/apps/connections', () => ({ claimQuota: async () => true }))
@@ -56,6 +59,7 @@ const nora = (over: AgentRow = {}): AgentRow => ({
 function world(agents: AgentRow[], deliveries = new Set<string>()) {
     return fakeSupabase((table: string, calls: readonly SupabaseCall[]) => {
         if (table === 'agents' && !writeMethodOf(calls)) return { data: agents }
+        if (table === 'workspaces') return { data: [...new Set(agents.map(agent => agent.workspace_id as number))].map(id => ({ id, organization_id: organizations.ofWorkspace.get(id) ?? null })) }
         if (table === 'app_webhook_events' && writeMethodOf(calls) === 'insert') {
             const id = (calls.find(call => call.method === 'insert')?.args[0] as { event_id: string }).event_id
             if (deliveries.has(id)) return { error: { code: '23505', message: 'duplicate' } }
@@ -69,6 +73,9 @@ const EVENT = { email_id: 'email-1', to: ['Nora <nora.k7f2@rerun.email>'], cc: [
 
 beforeEach(() => {
     vi.stubEnv('COWORKER_EMAIL_DOMAIN', 'rerun.email')
+    vi.stubEnv('ORGANIZATION_EMAIL_FROM_DOMAIN', 'teamhq.cloud')
+    organizations.ofDomain = new Map([['agents.nordlys.no', 'org-nordlys'], ['agents.havre.fr', 'org-havre']])
+    organizations.ofWorkspace = new Map()
     vi.stubGlobal('fetch', vi.fn(async () => new Response(ICS)))
     engine.fires.length = 0
     engine.outcomes.length = 0
@@ -193,6 +200,22 @@ describe('a mail to a coworker’s address', () => {
         await handleReceivedEmail(world([nora()]).client, { ...EVENT, to: ['nora.k7f2@elsewhere.com'] })
         vi.stubEnv('COWORKER_EMAIL_DOMAIN', '')
         await handleReceivedEmail(world([nora()]).client, EVENT)
+        expect(engine.fires).toHaveLength(0)
+    })
+
+    it('reaches an organization’s coworker at its own domain, at the shared one and at the address it had before', async () => {
+        organizations.ofWorkspace.set(7, 'org-nordlys')
+        for (const [id, to] of [['email-own', 'nora.k7f2@agents.nordlys.no'], ['email-shared', 'nora.k7f2@teamhq.cloud'], ['email-before', 'nora.k7f2@rerun.email']]) {
+            await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: id, to: [to] })
+        }
+        expect(engine.fires.map(fire => JSON.parse(fire.payload.body).to)).toEqual(['nora.k7f2@agents.nordlys.no', 'nora.k7f2@teamhq.cloud', 'nora.k7f2@rerun.email'])
+    })
+
+    it('never lets another organization’s domain reach a coworker, nor Rerun’s own', async () => {
+        organizations.ofWorkspace.set(7, 'org-nordlys')
+        await handleReceivedEmail(world([nora()]).client, { ...EVENT, to: ['nora.k7f2@agents.havre.fr'] })
+        organizations.ofWorkspace.clear()
+        await handleReceivedEmail(world([nora()]).client, { ...EVENT, email_id: 'email-2', to: ['nora.k7f2@agents.nordlys.no'] })
         expect(engine.fires).toHaveLength(0)
     })
 
