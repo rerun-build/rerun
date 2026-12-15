@@ -194,5 +194,16 @@
         "askChief": "Ask the Chief of Staff",
         "openInRerun": "Open in {brand}",
         "dismiss": "Dismiss"
+    },
+    "window": {
+        "keepInView": "Keep in view",
+        "move": "Drag to move",
+        "enlarge": "Enlarge",
+        "shrink": "Shrink",
+        "minimize": "Minimize",
+        "restore": "Restore",
+        "updated": "Updated just now",
+        "blockedTitle": "{host} can't be shown inside {brand}",
+        "blockedHint": "This site doesn't let other apps show it. Open it in your browser."
     }
 }

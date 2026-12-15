@@ -153,5 +153,16 @@
         "askChief": "Perguntar ao Chief of Staff",
         "openInRerun": "Abrir no {brand}",
         "dismiss": "Ocultar"
+    },
+    "window": {
+        "keepInView": "Manter à vista",
+        "move": "Arraste para mover",
+        "enlarge": "Ampliar",
+        "shrink": "Reduzir",
+        "minimize": "Minimizar",
+        "restore": "Restaurar",
+        "updated": "Atualizado agora mesmo",
+        "blockedTitle": "{host} não pode ser exibido no {brand}",
+        "blockedHint": "Este site não permite que outros apps o exibam. Abra-o no seu navegador."
     }
 }

@@ -153,5 +153,16 @@
         "askChief": "לשאול את Chief of Staff",
         "openInRerun": "לפתוח ב-{brand}",
         "dismiss": "הסתרה"
+    },
+    "window": {
+        "keepInView": "להשאיר מול העיניים",
+        "move": "גרירה להזזה",
+        "enlarge": "הגדלה",
+        "shrink": "הקטנה",
+        "minimize": "מזעור",
+        "restore": "שחזור",
+        "updated": "עודכן עכשיו",
+        "blockedTitle": "אי אפשר להציג את {host} בתוך {brand}",
+        "blockedHint": "האתר הזה לא מאפשר לאפליקציות אחרות להציג אותו. אפשר לפתוח אותו בדפדפן."
     }
 }

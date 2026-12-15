@@ -153,5 +153,16 @@
         "askChief": "Chief of Staff에게 묻기",
         "openInRerun": "{brand}에서 열기",
         "dismiss": "숨기기"
+    },
+    "window": {
+        "keepInView": "화면에 계속 표시",
+        "move": "드래그하여 이동",
+        "enlarge": "크게",
+        "shrink": "작게",
+        "minimize": "최소화",
+        "restore": "복원",
+        "updated": "방금 업데이트됨",
+        "blockedTitle": "{host}을(를) {brand}에서 표시할 수 없습니다",
+        "blockedHint": "이 사이트는 다른 앱에서 표시되는 것을 허용하지 않습니다. 브라우저에서 여세요."
     }
 }

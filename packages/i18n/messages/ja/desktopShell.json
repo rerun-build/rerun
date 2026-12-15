@@ -153,5 +153,16 @@
         "askChief": "Chief of Staffに聞く",
         "openInRerun": "{brand}で開く",
         "dismiss": "非表示"
+    },
+    "window": {
+        "keepInView": "表示したままにする",
+        "move": "ドラッグして移動",
+        "enlarge": "拡大",
+        "shrink": "縮小",
+        "minimize": "最小化",
+        "restore": "元に戻す",
+        "updated": "たった今更新",
+        "blockedTitle": "{host} は {brand} 内に表示できません",
+        "blockedHint": "このサイトは他のアプリでの表示を許可していません。ブラウザで開いてください。"
     }
 }

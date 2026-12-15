@@ -13,10 +13,7 @@ export type DesktopBrowserDialogProps = {
     open: boolean
     onOpenChange: (open: boolean) => void
     url: string
-    // What the page itself tells the shell once loaded.
     pageTitle?: string
-    favicon?: string
-    loading?: boolean
     canGoBack: boolean
     canGoForward: boolean
     onBack: () => void
@@ -24,8 +21,6 @@ export type DesktopBrowserDialogProps = {
     onReload: () => void
     onCopyLink: () => void
     onOpenInBrowser: () => void
-    // The shell lays the page itself over this box: nothing of the web app can be drawn above it, so
-    // the bar keeps every control outside it and opens no menu over it.
     children: ReactNode
 }
 
@@ -39,7 +34,7 @@ function splitUrl(url: string): { host: string; rest: string; secure: boolean } 
     }
 }
 
-// A link opened in Rerun: a full-screen viewer like the Knowledge base, a browser bar for a header.
+// A published page in full screen: a viewer like the Knowledge base, a browser bar for a header.
 // The history on the left, the address in the middle, the way out on the right.
 export function DesktopBrowserDialog(props: DesktopBrowserDialogProps) {
     const t = useTranslations('desktopShell.browser')
@@ -55,7 +50,7 @@ export function DesktopBrowserDialog(props: DesktopBrowserDialogProps) {
                         <IconAction label={t('forward')} icon={ArrowRightIcon} onClick={props.onForward} disabled={!props.canGoForward} />
                         <IconAction label={t('reload')} icon={RotateCwIcon} onClick={props.onReload} />
                     </div>
-                    <AddressBar url={props.url} favicon={props.favicon} className="w-full max-w-2xl min-w-0" />
+                    <AddressBar url={props.url} className="w-full max-w-2xl min-w-0" />
                     <div className="flex flex-1 basis-0 items-center justify-end gap-1">
                         <IconAction label={t('copyLink')} icon={CopyIcon} onClick={props.onCopyLink} className="max-sm:hidden" />
                         <TooltipLabeled label={t('openInBrowser')}>
@@ -73,7 +68,6 @@ export function DesktopBrowserDialog(props: DesktopBrowserDialogProps) {
                         </TooltipLabeled>
                     </div>
                 </div>
-                <div className="relative h-0.5 shrink-0 overflow-hidden">{props.loading && <div className="progress-indeterminate absolute inset-y-0 w-2/5 bg-brand" />}</div>
                 <div className="relative min-h-0 flex-1 overflow-hidden bg-white">{props.children}</div>
             </PanelDialogContent>
         </Dialog>
@@ -81,16 +75,13 @@ export function DesktopBrowserDialog(props: DesktopBrowserDialogProps) {
 }
 
 // `leading` stands in for the padlock: a page of Rerun shows who may open it instead.
-export function AddressBar({ url, favicon, leading, className }: { url: string; favicon?: string; leading?: ReactNode; className?: string }) {
+export function AddressBar({ url, leading, className }: { url: string; leading?: ReactNode; className?: string }) {
     const t = useTranslations('desktopShell.browser')
     const { host, rest, secure } = splitUrl(url)
     const Glyph = secure ? LockIcon : GlobeIcon
     return (
         <TooltipLabeled label={url}>
             <div className={cn('flex h-8 items-center gap-2 rounded-full bg-muted/70 px-3 text-[0.8rem]', className)}>
-                {favicon && (
-                    <img src={favicon} alt="" className="size-4 shrink-0 rounded-sm" />
-                )}
                 {leading ?? <Glyph aria-label={secure ? t('secure') : t('notSecure')} className={cn('size-3.5 shrink-0', secure ? 'text-muted-foreground' : 'text-warning')} />}
                 <span className="flex min-w-0 items-baseline overflow-hidden">
                     <span className="min-w-0 truncate font-medium text-foreground">{host}</span>

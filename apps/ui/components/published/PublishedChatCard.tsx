@@ -16,6 +16,7 @@ import type { PublishedFile } from '@/lib/services/types'
 import { ChevronDownIcon, ExternalLinkIcon, GlobeIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBoardStore } from '@/stores/board.store'
+import { useBrowserWindowsStore } from '@/stores/browser-windows.store'
 
 import { AccessIcon, useAccessCopy, useWorkspaceName } from './access'
 import { PublishedPageEmbed } from './PublishedPageEmbed'
@@ -48,6 +49,13 @@ export function PublishedChatCard({ agentId, card }: { agentId?: string; card: P
         }
     }, [slug])
     useAwaitedThumbnail(live, setLive)
+
+    // A page published again is a new call in the conversation, so a new card: it tells the window
+    // that keeps the page in view, which loads the new version.
+    const liveUpdatedAt = live?.updatedAt
+    useEffect(() => {
+        if (liveUpdatedAt) useBrowserWindowsStore.getState().markUpdated(slug, liveUpdatedAt)
+    }, [slug, liveUpdatedAt])
 
     // A ticket lasts a minute: each load of the frame asks for a fresh one. Null (no host of its own, a
     // link out of reach, a failure) draws the card instead of a window that could not open.
@@ -103,7 +111,15 @@ export function PublishedChatCard({ agentId, card }: { agentId?: string; card: P
     if (showsLive && frameSrc !== null) {
         return (
             <div className="flex w-full max-w-2xl flex-col gap-2">
-                <PublishedPageEmbed title={live?.title ?? card.title} url={live?.url ?? card.url} src={frameSrc ?? null} tabHref={openPublishedHref(slug)} access={access} onReload={loadFrame} />
+                <PublishedPageEmbed
+                    title={live?.title ?? card.title}
+                    url={live?.url ?? card.url}
+                    src={frameSrc ?? null}
+                    tabHref={openPublishedHref(slug)}
+                    access={access}
+                    onReload={loadFrame}
+                    onKeepInView={() => useBrowserWindowsStore.getState().openPublished({ slug, url: live?.url ?? card.url, title: live?.title ?? card.title, access, updatedAt: live?.updatedAt })}
+                />
                 {request && <div className={cn(PANEL_CARD, '@container overflow-hidden p-0 [&>*]:border-t-0')}>{request}</div>}
             </div>
         )

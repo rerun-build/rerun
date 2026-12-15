@@ -153,5 +153,16 @@
         "askChief": "Vraag het aan de Chief of Staff",
         "openInRerun": "Openen in {brand}",
         "dismiss": "Verbergen"
+    },
+    "window": {
+        "keepInView": "In beeld houden",
+        "move": "Sleep om te verplaatsen",
+        "enlarge": "Vergroten",
+        "shrink": "Verkleinen",
+        "minimize": "Minimaliseren",
+        "restore": "Herstellen",
+        "updated": "Zojuist bijgewerkt",
+        "blockedTitle": "{host} kan niet in {brand} worden getoond",
+        "blockedHint": "Deze site laat zich niet in andere apps tonen. Open hem in je browser."
     }
 }

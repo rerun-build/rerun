@@ -153,5 +153,16 @@
         "askChief": "Întrebați Chief of Staff",
         "openInRerun": "Deschideți în {brand}",
         "dismiss": "Ascunde"
+    },
+    "window": {
+        "keepInView": "Păstrează la vedere",
+        "move": "Trage pentru a muta",
+        "enlarge": "Mărește",
+        "shrink": "Micșorează",
+        "minimize": "Minimizează",
+        "restore": "Restaurează",
+        "updated": "Actualizat chiar acum",
+        "blockedTitle": "{host} nu poate fi afișat în {brand}",
+        "blockedHint": "Acest site nu permite altor aplicații să-l afișeze. Deschide-l în browser."
     }
 }

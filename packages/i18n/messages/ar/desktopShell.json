@@ -153,5 +153,16 @@
         "askChief": "اسأل Chief of Staff",
         "openInRerun": "فتح في {brand}",
         "dismiss": "إخفاء"
+    },
+    "window": {
+        "keepInView": "إبقاؤها ظاهرة",
+        "move": "اسحب للنقل",
+        "enlarge": "تكبير",
+        "shrink": "تصغير",
+        "minimize": "تصغير إلى شريط",
+        "restore": "استعادة",
+        "updated": "تم التحديث للتو",
+        "blockedTitle": "لا يمكن عرض {host} داخل {brand}",
+        "blockedHint": "لا يسمح هذا الموقع للتطبيقات الأخرى بعرضه. افتحه في متصفحك."
     }
 }

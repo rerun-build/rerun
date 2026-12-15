@@ -153,5 +153,16 @@
         "askChief": "詢問 Chief of Staff",
         "openInRerun": "在 {brand} 中開啟",
         "dismiss": "隱藏"
+    },
+    "window": {
+        "keepInView": "保持顯示",
+        "move": "拖曳以移動",
+        "enlarge": "放大",
+        "shrink": "縮小",
+        "minimize": "最小化",
+        "restore": "還原",
+        "updated": "剛剛更新",
+        "blockedTitle": "{host} 無法在 {brand} 中顯示",
+        "blockedHint": "此網站不允許其他 App 顯示它。請在瀏覽器中開啟。"
     }
 }

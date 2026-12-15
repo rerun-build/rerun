@@ -153,5 +153,16 @@
         "askChief": "Demander au Chief of Staff",
         "openInRerun": "Ouvrir dans {brand}",
         "dismiss": "Masquer"
+    },
+    "window": {
+        "keepInView": "Garder à l'écran",
+        "move": "Faire glisser pour déplacer",
+        "enlarge": "Agrandir",
+        "shrink": "Rétrécir",
+        "minimize": "Réduire",
+        "restore": "Restaurer",
+        "updated": "Mise à jour à l'instant",
+        "blockedTitle": "{host} ne peut pas s'afficher dans {brand}",
+        "blockedHint": "Ce site interdit aux autres apps de l'afficher. Ouvrez-le dans votre navigateur."
     }
 }

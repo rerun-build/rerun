@@ -153,5 +153,16 @@
         "askChief": "Den Chief of Staff fragen",
         "openInRerun": "In {brand} öffnen",
         "dismiss": "Ausblenden"
+    },
+    "window": {
+        "keepInView": "Im Blick behalten",
+        "move": "Zum Verschieben ziehen",
+        "enlarge": "Vergrößern",
+        "shrink": "Verkleinern",
+        "minimize": "Minimieren",
+        "restore": "Wiederherstellen",
+        "updated": "Gerade aktualisiert",
+        "blockedTitle": "{host} kann nicht in {brand} angezeigt werden",
+        "blockedHint": "Diese Website lässt sich nicht in anderen Apps anzeigen. Öffne sie in deinem Browser."
     }
 }

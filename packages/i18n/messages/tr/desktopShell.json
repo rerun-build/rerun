@@ -153,5 +153,16 @@
         "askChief": "Chief of Staff'a sor",
         "openInRerun": "{brand}'da aç",
         "dismiss": "Gizle"
+    },
+    "window": {
+        "keepInView": "Görünür tut",
+        "move": "Taşımak için sürükle",
+        "enlarge": "Büyüt",
+        "shrink": "Küçült",
+        "minimize": "Simge durumuna küçült",
+        "restore": "Geri yükle",
+        "updated": "Az önce güncellendi",
+        "blockedTitle": "{host}, {brand} içinde gösterilemiyor",
+        "blockedHint": "Bu site başka uygulamaların kendisini göstermesine izin vermiyor. Tarayıcında aç."
     }
 }
