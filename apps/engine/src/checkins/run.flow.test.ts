@@ -151,6 +151,18 @@ describe('a check-in of the Chief of Staff', () => {
         expect(sent).toEqual([])
     })
 
+    it('still opens the thread of a check-in cleared from the list before the hub heard it', async () => {
+        const run = await startRun(FOREMAN_AGENT_ID, sessionId)
+        await setRunContext(FOREMAN_AGENT_ID, run.id, { provider: 'custom', model: 'scripted', triggerSource: 'checkin', triggerSlug: 'checkin' })
+        await writeCheckinLog(run.id, { reason: 'pulse', title: 'Invoices keep failing', note: 'Its Stripe sign-in expired.' })
+        await finishRun(FOREMAN_AGENT_ID, run.id, null, 1)
+        expect((await send('DELETE', `/agents/${FOREMAN_AGENT_ID}/checkins`)).status).toBe(200)
+        sent.length = 0
+        await announcePendingCheckins()
+        expect(sent.map(event => event.event)).toEqual(['agent.session.created', 'agent.schedule.completed'])
+        expect(await readCheckinLog(run.id)).toMatchObject({ announcedAt: expect.any(String), clearedAt: expect.any(String) })
+    })
+
     it('refuses to start once an admin switched them off', async () => {
         expect((await send('PATCH', `/agents/${FOREMAN_AGENT_ID}`, { proactive: { enabled: false } })).status).toBe(200)
         expect((await send('POST', `/agents/${FOREMAN_AGENT_ID}/checkins/run`)).status).toBe(403)

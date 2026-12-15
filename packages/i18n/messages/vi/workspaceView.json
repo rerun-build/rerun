@@ -69,6 +69,12 @@
         "runNow": "Check-in ngay",
         "started": "Đang check-in. Nó chỉ nhắn cho bạn nếu có điều cần nói.",
         "empty": "Chưa có check-in nào",
+        "clear": "Xóa",
+        "clearTitle": "Xóa các check-in gần đây?",
+        "clearDescription": "Chúng sẽ rời khỏi danh sách này, và các check-in tiếp theo sẽ không còn biết những gì các check-in này đã nói với bạn. Các cuộc trò chuyện của chúng trong Chung vẫn được giữ.",
+        "nothingToClear": "Không có gì để xóa",
+        "clearUnsupported": "Hãy cập nhật máy để xóa check-in",
+        "cleared": "Đã xóa check-in",
         "reasons": {
             "pulse": "Xem hằng ngày, không có gì để báo",
             "promise": "Quay lại như đã hứa, không có gì mới",

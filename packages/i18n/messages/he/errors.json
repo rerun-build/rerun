@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "לא ניתן היה לשמור את השם.",
     "saveCheckinsFailed": "לא ניתן היה לשמור את הגדרות העדכונים התקופתיים.",
     "runCheckinFailed": "לא ניתן היה להתחיל עדכון תקופתי.",
+    "clearCheckinsFailed": "לא ניתן היה לנקות את הבדיקות.",
     "organizationOwnerOnly": "רק בעלים יכול לעשות זאת.",
     "organizationSuspended": "הארגון שלך מושעה. לא ניתן לשנות דבר כרגע.",
     "workspaceNotFound": "סביבת העבודה לא נמצאה",

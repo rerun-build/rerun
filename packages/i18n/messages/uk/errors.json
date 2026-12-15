@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "Не вдалося зберегти імʼя.",
     "saveCheckinsFailed": "Не вдалося зберегти налаштування перевірок.",
     "runCheckinFailed": "Не вдалося почати перевірку.",
+    "clearCheckinsFailed": "Не вдалося очистити перевірки.",
     "organizationOwnerOnly": "Це може зробити лише власник.",
     "organizationSuspended": "Вашу організацію призупинено. Поки що нічого не можна змінити.",
     "workspaceNotFound": "Робочий простір не знайдено",

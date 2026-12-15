@@ -69,6 +69,12 @@
         "runNow": "Nu inchecken",
         "started": "Bezig met inchecken. Je krijgt alleen een bericht als er iets te melden is.",
         "empty": "Nog geen check-in",
+        "clear": "Wissen",
+        "clearTitle": "Recente check-ins wissen?",
+        "clearDescription": "Ze verdwijnen uit deze lijst, en de volgende check-ins weten niet meer wat deze je al hebben verteld. Hun gesprekken in Algemeen blijven.",
+        "nothingToClear": "Niets om te wissen",
+        "clearUnsupported": "Werk de machine bij om check-ins te wissen",
+        "cleared": "Check-ins gewist",
         "reasons": {
             "pulse": "Dagelijkse check, niets te melden",
             "promise": "Teruggekomen zoals beloofd, niets nieuws",

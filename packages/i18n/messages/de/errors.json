@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "Der Name konnte nicht gespeichert werden.",
     "saveCheckinsFailed": "Die Check-in-Einstellungen konnten nicht gespeichert werden.",
     "runCheckinFailed": "Der Check-in konnte nicht gestartet werden.",
+    "clearCheckinsFailed": "Die Check-ins konnten nicht geleert werden.",
     "organizationOwnerOnly": "Das kann nur ein Inhaber tun.",
     "organizationSuspended": "Deine Organisation ist gesperrt. Im Moment lässt sich nichts ändern.",
     "workspaceNotFound": "Workspace nicht gefunden",

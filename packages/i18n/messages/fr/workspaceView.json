@@ -69,6 +69,12 @@
         "runNow": "Faire un check-in maintenant",
         "started": "Check-in en cours. Il ne vous écrit que s'il a quelque chose à dire.",
         "empty": "Aucun check-in pour l'instant",
+        "clear": "Effacer",
+        "clearTitle": "Effacer les check-ins récents ?",
+        "clearDescription": "Ils quittent cette liste, et les prochains check-ins ne savent plus ce que ceux-ci vous ont déjà dit. Leurs fils dans Général restent.",
+        "nothingToClear": "Rien à effacer",
+        "clearUnsupported": "Mettez à jour la machine pour effacer les check-ins",
+        "cleared": "Check-ins effacés",
         "reasons": {
             "pulse": "Passage quotidien, rien à signaler",
             "promise": "Revenu comme promis, rien de nouveau",

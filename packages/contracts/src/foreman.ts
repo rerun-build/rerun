@@ -113,6 +113,9 @@ export type ForemanCheckins = z.infer<typeof foremanCheckinsSchema>
 // POST /agents/foreman/checkins/run: the check-in it started, or the one already under way.
 export const checkinStartedSchema = z.object({ runId: z.string(), sessionId: z.string() })
 
+// DELETE /agents/foreman/checkins: how many finished check-ins left its Recent list. One under way stays.
+export const checkinsClearedSchema = z.object({ cleared: z.number() })
+
 // Which foreman the workspace talks to: the onboarding's on the hub, the everyday one on the engine, or
 // none at all for a workspace past its onboarding with no machine.
 export const foremanSurfaceSchema = z.enum(['onboarding', 'engine', 'none'])

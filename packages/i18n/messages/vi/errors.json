@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "Không thể lưu tên.",
     "saveCheckinsFailed": "Không thể lưu cài đặt check-in.",
     "runCheckinFailed": "Không thể bắt đầu check-in.",
+    "clearCheckinsFailed": "Không thể xóa check-in.",
     "organizationOwnerOnly": "Chỉ chủ sở hữu mới có thể làm điều này.",
     "organizationSuspended": "Tổ chức của bạn đang bị tạm ngưng. Hiện chưa thể thay đổi gì.",
     "workspaceNotFound": "Không tìm thấy workspace",

@@ -7,21 +7,24 @@ import { useLocale, useTranslations } from 'next-intl'
 import { type ReactNode, useCallback, useEffect, useState } from 'react'
 import { toast } from 'sonner'
 
-import { loadForemanCheckinsAction, runForemanCheckinAction, updateForemanCheckinsAction } from '@/app/api/_actions/foreman-checkins.actions'
+import { clearForemanCheckinsAction, loadForemanCheckinsAction, runForemanCheckinAction, updateForemanCheckinsAction, type LoadedForemanCheckins } from '@/app/api/_actions/foreman-checkins.actions'
 import { CardRowButton } from '@/components/agent/sheet/AgentCard'
 import { AgentViewHeader } from '@/components/agent/sheet/AgentView'
+import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { Switch } from '@/components/ui/switch'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
-import { Play, Sunrise } from '@/lib/icons'
+import { Play, Sunrise, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 type CheckinsControls = {
-    checkins: Checkins | null | undefined
+    checkins: LoadedForemanCheckins | null | undefined
     running: boolean
+    clearing: boolean
     setEnabled: (enabled: boolean) => void
     runNow: () => void
+    clear: () => void
 }
 
 const UNDER_WAY_POLL_MS = 5_000
@@ -31,8 +34,9 @@ const UNDER_WAY_POLL_MS = 5_000
 function useForemanCheckins(active: boolean): CheckinsControls {
     const t = useTranslations('workspaceView.checkins')
     const errorText = useErrorText()
-    const [checkins, setCheckins] = useState<Checkins | null | undefined>(undefined)
+    const [checkins, setCheckins] = useState<LoadedForemanCheckins | null | undefined>(undefined)
     const [running, setRunning] = useState(false)
+    const [clearing, setClearing] = useState(false)
 
     // A reload that fails keeps what is on screen: only a first load says there is nothing to show.
     const reload = useCallback(() => {
@@ -70,7 +74,18 @@ function useForemanCheckins(active: boolean): CheckinsControls {
         reload()
     }
 
-    return { checkins, running, setEnabled: enabled => void setEnabled(enabled), runNow: () => void runNow() }
+    // A check-in under way is not cleared: it stays in the list and ends there as usual.
+    const clear = async () => {
+        setClearing(true)
+        const result = await clearForemanCheckinsAction()
+        setClearing(false)
+        if (!result.ok) return void toast.error(errorText(result))
+        setCheckins(current => current && { ...current, checkins: current.checkins.filter(checkin => checkin.status === 'running') })
+        toast.success(t('cleared'))
+        reload()
+    }
+
+    return { checkins, running, clearing, setEnabled: enabled => void setEnabled(enabled), runNow: () => void runNow(), clear: () => void clear() }
 }
 
 function useCheckinsStatus(checkins: Checkins, now?: Date): string {
@@ -97,7 +112,7 @@ function ForemanCheckinsRowView({ checkins, onOpen, now }: { checkins: Checkins;
 /** The screen of the card its row opens: the switch, a discreet way to check in now, and what it did. */
 export function ForemanCheckinsScreen({ name, avatar, onBack, onClose }: { name: string; avatar: ReactNode; onBack: () => void; onClose: () => void }) {
     const t = useTranslations('workspaceView.checkins')
-    const { checkins, running, setEnabled, runNow } = useForemanCheckins(true)
+    const { checkins, running, clearing, setEnabled, runNow, clear } = useForemanCheckins(true)
     // Nothing to show on this box, or none to reach: back to the card, where the row is gone too.
     useEffect(() => {
         if (checkins === null) onBack()
@@ -105,7 +120,7 @@ export function ForemanCheckinsScreen({ name, avatar, onBack, onClose }: { name:
     return (
         <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
             <AgentViewHeader name={name} avatar={avatar} title={t('title')} onBack={onBack} onClose={onClose} />
-            <div className="min-h-0 flex-1 overflow-y-auto">{checkins ? <ForemanCheckinsView checkins={checkins} running={running} onEnabledChange={setEnabled} onRunNow={runNow} /> : <ForemanCheckinsSkeleton />}</div>
+            <div className="min-h-0 flex-1 overflow-y-auto">{checkins ? <ForemanCheckinsView checkins={checkins} running={running} onEnabledChange={setEnabled} onRunNow={runNow} clear={{ supported: checkins.canClear, pending: clearing, onClear: clear }} /> : <ForemanCheckinsSkeleton />}</div>
         </div>
     )
 }
@@ -138,10 +153,14 @@ type ForemanCheckinsViewProps = {
     running: boolean
     onEnabledChange: (enabled: boolean) => void
     onRunNow: () => void
+    clear?: CheckinsClear
     now?: Date
 }
 
-export function ForemanCheckinsView({ checkins, running, onEnabledChange, onRunNow, now }: ForemanCheckinsViewProps) {
+// Clearing the Recent list, on a box that knows how: an older one keeps the button, switched off.
+type CheckinsClear = { supported: boolean; pending: boolean; onClear: () => void }
+
+export function ForemanCheckinsView({ checkins, running, onEnabledChange, onRunNow, clear, now }: ForemanCheckinsViewProps) {
     const t = useTranslations('workspaceView.checkins')
     const status = useCheckinsStatus(checkins, now)
     const on = checkins.available && checkins.proactive.enabled
@@ -158,18 +177,39 @@ export function ForemanCheckinsView({ checkins, running, onEnabledChange, onRunN
                 </TooltipDisabledReason>
             </div>
             <section className="space-y-3" aria-label={t('recent')}>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                     <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">{t('recent')}</h3>
-                    <TooltipDisabledReason reason={on ? undefined : t('switchedOff')}>
-                        <Button variant="ghost" size="sm" className="-me-2 h-7 gap-1.5 px-2 text-xs text-muted-foreground" disabled={!on || running} onClick={onRunNow}>
-                            <Play className="size-3" />
-                            {t('runNow')}
-                        </Button>
-                    </TooltipDisabledReason>
+                    <div className="-me-2 flex flex-wrap items-center justify-end gap-1">
+                        {clear && <ClearCheckinsButton clear={clear} checkins={checkins.checkins} />}
+                        <TooltipDisabledReason reason={on ? undefined : t('switchedOff')}>
+                            <Button variant="ghost" size="sm" className="h-7 gap-1.5 px-2 text-xs text-muted-foreground" disabled={!on || running} onClick={onRunNow}>
+                                <Play className="size-3" />
+                                {t('runNow')}
+                            </Button>
+                        </TooltipDisabledReason>
+                    </div>
                 </div>
                 {checkins.checkins.length > 0 ? <CheckinTimeline checkins={checkins.checkins} now={now} /> : <p className="text-xs text-muted-foreground">{t('empty')}</p>}
             </section>
         </div>
+    )
+}
+
+function ClearCheckinsButton({ clear, checkins }: { clear: CheckinsClear; checkins: CheckinEntry[] }) {
+    const t = useTranslations('workspaceView.checkins')
+    const finished = checkins.some(checkin => checkin.status !== 'running')
+    const reason = !clear.supported ? t('clearUnsupported') : !finished ? t('nothingToClear') : undefined
+    const button = (
+        <Button variant="ghost" size="sm" className="h-7 gap-1.5 px-2 text-xs text-muted-foreground" disabled={!!reason || clear.pending}>
+            <Trash2Icon className="size-3" />
+            {t('clear')}
+        </Button>
+    )
+    if (reason) return <TooltipDisabledReason reason={reason}>{button}</TooltipDisabledReason>
+    return (
+        <ConfirmDialog title={t('clearTitle')} description={t('clearDescription')} confirmLabel={t('clear')} pending={clear.pending} onConfirm={clear.onClear}>
+            {button}
+        </ConfirmDialog>
     )
 }
 

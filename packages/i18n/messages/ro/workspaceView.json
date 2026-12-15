@@ -69,6 +69,12 @@
         "runNow": "Check-in acum",
         "started": "Check-in în curs. Vă scrie doar dacă are ceva de spus.",
         "empty": "Niciun check-in încă",
+        "clear": "Șterge",
+        "clearTitle": "Ștergi check-inurile recente?",
+        "clearDescription": "Dispar din această listă, iar următoarele check-inuri nu mai știu ce ți-au spus deja acestea. Conversațiile lor din General rămân.",
+        "nothingToClear": "Nimic de șters",
+        "clearUnsupported": "Actualizează mașina pentru a șterge check-inurile",
+        "cleared": "Check-inuri șterse",
         "reasons": {
             "pulse": "Verificare zilnică, nimic de spus",
             "promise": "A revenit cum a promis, nimic nou",

@@ -1,9 +1,9 @@
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 import { Hono } from 'hono'
 import { getAgent } from '../../agents/registry.js'
-import { listCheckins } from '../../checkins/log.js'
+import { clearCheckins, listCheckins } from '../../checkins/log.js'
 import { nextPulseAt } from '../../checkins/pulse.js'
-import { startCheckin } from '../../checkins/run.js'
+import { runningCheckinId, startCheckin } from '../../checkins/run.js'
 import { checkinsEnabled } from '../../config/env.js'
 import { notFound } from '../../lib/errors.js'
 import { nextRunAt } from '../../schedules/cron.js'
@@ -32,4 +32,9 @@ checkinRoutes.get('/', async c => {
     const available = checkinsEnabled()
     const [checkins, nextAt] = await Promise.all([listCheckins(), nextCheckinAt(available && foreman.config.proactive.enabled, new Date())])
     return c.json({ proactive: foreman.config.proactive, available, checkins, nextAt })
+})
+
+checkinRoutes.delete('/', async c => {
+    if (c.req.param('id') !== FOREMAN_AGENT_ID) throw notFound('Check-ins')
+    return c.json({ cleared: await clearCheckins({ keep: runningCheckinId() }) })
 })

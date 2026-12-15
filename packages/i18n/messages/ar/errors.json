@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "تعذّر حفظ الاسم.",
     "saveCheckinsFailed": "تعذّر حفظ إعدادات المتابعة الدورية.",
     "runCheckinFailed": "تعذّر بدء متابعة دورية.",
+    "clearCheckinsFailed": "تعذّر مسح المتابعات.",
     "organizationOwnerOnly": "يمكن للمالك فقط تنفيذ هذا الإجراء.",
     "organizationSuspended": "تم تعليق منظمتك. لا يمكن تغيير أي شيء حاليًا.",
     "workspaceNotFound": "مساحة العمل غير موجودة",

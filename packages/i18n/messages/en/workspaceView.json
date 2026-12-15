@@ -105,6 +105,12 @@
         "runNow": "Check in now",
         "started": "Checking in. It writes to you only if there is something to say.",
         "empty": "No check-in yet",
+        "clear": "Clear",
+        "clearTitle": "Clear the recent check-ins?",
+        "clearDescription": "They leave this list, and the next check-ins no longer know what these ones already told you. Their threads in General stay.",
+        "nothingToClear": "Nothing to clear",
+        "clearUnsupported": "Update the machine to clear check-ins",
+        "cleared": "Check-ins cleared",
         "reasons": {
             "pulse": "Daily look, nothing to say",
             "promise": "Came back as promised, nothing new",

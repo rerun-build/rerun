@@ -19,6 +19,7 @@ import {
     ENGINE_CAPABILITY_FILES_ZIP,
     ENGINE_CAPABILITY_FOREMAN_AGENT,
     ENGINE_CAPABILITY_FOREMAN_CHECKINS,
+    ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR,
     ENGINE_CAPABILITY_FOREMAN_COWORKER,
     ENGINE_CAPABILITY_FOREMAN_FILES,
     ENGINE_CAPABILITY_FOREMAN_VAULT,
@@ -110,6 +111,8 @@ const CAPABILITY_CHECKS = {
     supportsServiceTarget: ENGINE_CAPABILITY_SERVICE_TARGET,
     // The Chief of Staff wakes on its own, and its settings and log answer under /checkins.
     supportsForemanCheckins: ENGINE_CAPABILITY_FOREMAN_CHECKINS,
+    // Its Recent list of check-ins can be cleared: an older box answers 404.
+    supportsForemanCheckinsClear: ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR,
     supportsRemoteComputers: ENGINE_CAPABILITY_REMOTE_COMPUTERS,
     // The coworker's browser holds to `browserAllowedSites`: an older box drops the list without a word.
     supportsBrowserAllowedSites: ENGINE_CAPABILITY_BROWSER_ALLOWED_SITES,
@@ -163,6 +166,7 @@ export const {
     supportsForemanVault,
     supportsServiceTarget,
     supportsForemanCheckins,
+    supportsForemanCheckinsClear,
     supportsRemoteComputers,
     supportsBrowserAllowedSites,
     supportsBrowserKeepConsentBanners,

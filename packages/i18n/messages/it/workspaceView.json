@@ -69,6 +69,12 @@
         "runNow": "Fai check-in ora",
         "started": "Check-in in corso. Ti scrive solo se ha qualcosa da dire.",
         "empty": "Ancora nessun check-in",
+        "clear": "Cancella",
+        "clearTitle": "Cancellare i check-in recenti?",
+        "clearDescription": "Escono da questo elenco e i prossimi check-in non sapranno più cosa questi ti hanno già detto. Le loro conversazioni in Generale restano.",
+        "nothingToClear": "Niente da cancellare",
+        "clearUnsupported": "Aggiorna la macchina per cancellare i check-in",
+        "cleared": "Check-in cancellati",
         "reasons": {
             "pulse": "Sguardo quotidiano, niente da dire",
             "promise": "Tornato come promesso, niente di nuovo",

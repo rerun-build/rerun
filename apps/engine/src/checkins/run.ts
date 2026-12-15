@@ -32,6 +32,10 @@ export function checkinInFlight(): boolean {
     return running !== null || inFlight !== null
 }
 
+export function runningCheckinId(): string | null {
+    return running?.runId ?? null
+}
+
 type Promised = Pick<Schedule, 'slug' | 'name' | 'body' | 'connectionId' | 'model'>
 
 // A session nobody is told about: it only ever shows once the check-in decided to speak. The run

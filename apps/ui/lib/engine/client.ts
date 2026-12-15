@@ -23,6 +23,7 @@ export {
     supportsFolderZip,
     supportsForemanAgent,
     supportsForemanCheckins,
+    supportsForemanCheckinsClear,
     supportsForemanCoworker,
     supportsForemanFiles,
     supportsForemanVault,
@@ -107,7 +108,7 @@ export type { SideQuestionResult } from './client/sessions'
 
 export { clearMemories, createMemory, deleteMemory, listMemories, recallMemories, updateMemory } from './client/memories'
 
-export { getForemanCheckins, readMemberInstructions, runForemanCheckin, saveMemberInstructions } from './client/foreman'
+export { clearForemanCheckins, getForemanCheckins, readMemberInstructions, runForemanCheckin, saveMemberInstructions } from './client/foreman'
 
 export { finishTakeover, openDesktopApp, startDesktop, startTakeover } from './client/desktop'
 

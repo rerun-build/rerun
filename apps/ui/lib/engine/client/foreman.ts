@@ -1,4 +1,4 @@
-import { checkinStartedSchema, FOREMAN_AGENT_ID, foremanCheckinsSchema, memberInstructionsSchema, type ForemanCheckins } from '@rerun/contracts'
+import { checkinsClearedSchema, checkinStartedSchema, FOREMAN_AGENT_ID, foremanCheckinsSchema, memberInstructionsSchema, type ForemanCheckins } from '@rerun/contracts'
 
 import type { EngineConnection } from '../types'
 import { request } from './http'
@@ -18,4 +18,8 @@ export async function getForemanCheckins(conn: EngineConnection): Promise<Forema
 
 export async function runForemanCheckin(conn: EngineConnection): Promise<{ runId: string; sessionId: string }> {
     return request(conn, `/agents/${FOREMAN_AGENT_ID}/checkins/run`, { method: 'POST' }, d => checkinStartedSchema.parse(d))
+}
+
+export async function clearForemanCheckins(conn: EngineConnection): Promise<number> {
+    return request(conn, `/agents/${FOREMAN_AGENT_ID}/checkins`, { method: 'DELETE' }, d => checkinsClearedSchema.parse(d).cleared)
 }

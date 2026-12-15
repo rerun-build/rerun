@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "名前を保存できませんでした。",
     "saveCheckinsFailed": "チェックインの設定を保存できませんでした。",
     "runCheckinFailed": "チェックインを開始できませんでした。",
+    "clearCheckinsFailed": "チェックインをクリアできませんでした。",
     "organizationOwnerOnly": "この操作ができるのはオーナーのみです。",
     "organizationSuspended": "組織は停止中です。現在は何も変更できません。",
     "workspaceNotFound": "ワークスペースが見つかりません",

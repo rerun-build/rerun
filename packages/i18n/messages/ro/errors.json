@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "Numele nu a putut fi salvat.",
     "saveCheckinsFailed": "Setările de check-in nu au putut fi salvate.",
     "runCheckinFailed": "Nu s-a putut porni un check-in.",
+    "clearCheckinsFailed": "Check-inurile nu au putut fi șterse.",
     "organizationOwnerOnly": "Doar un proprietar poate face acest lucru.",
     "organizationSuspended": "Organizația dumneavoastră este suspendată. Deocamdată nu se poate modifica nimic.",
     "workspaceNotFound": "Spațiu de lucru negăsit",

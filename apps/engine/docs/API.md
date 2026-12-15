@@ -34,8 +34,8 @@ start. The desktop WebSocket is the one exception: it takes a signed ticket (see
 
 `foreman` is the agent id of the Chief of Staff, the built-in agent whose configuration the engine
 rewrites from code at every boot. It is not in `GET /agents`. Under `/agents/foreman` it answers
-every route a coworker answers, plus `GET /checkins` (its check-ins and their settings) and
-`POST /checkins/run` (a check-in now, see [Check-ins](#check-ins)), except what its kind does not do
+every route a coworker answers, plus `GET /checkins` (its check-ins and their settings),
+`POST /checkins/run` (a check-in now) and `DELETE /checkins` (clears its list, see [Check-ins](#check-ins)), except what its kind does not do
 (`AGENT_KIND_POLICY.foreman` in `@rerun/contracts`):
 
 - `DELETE` itself, `POST /duplicate`, `GET /archive` and `/archive/plan`, `POST /automations/activate`;
@@ -109,7 +109,7 @@ version the folder is at against the one this build takes it to.
   running after its turn (`nohup … &`) and started less than 12 hours ago, which hold an update back like a
   run, `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
-  routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
+  routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
   takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
@@ -2008,7 +2008,7 @@ foreman busy tries again on the next tick.
 
 What the card of the Chief of Staff reads: `{ "proactive", "available", "checkins", "nextAt" }`.
 `proactive` is its settings, `available` is `false` when `RERUN_FOREMAN_CHECKINS=off`, `checkins` its
-last 20 check-ins, newest first (`{ runId, sessionId, status, startedAt, reason, note?, title?,
+last 20 check-ins not cleared, newest first (`{ runId, sessionId, status, startedAt, reason, note?, title?,
 reportedTo?, announcedAt? }`: `status` is the run's, `running` while it is under way, `title` and
 `reportedTo` only when it decided to speak, `announcedAt` once the app was told), and `nextAt` the
 earliest of its next pulse and its own promises, `null` while its check-ins are off. Any other agent
@@ -2018,6 +2018,14 @@ answers `404`.
 
 Starts a check-in now. `202 { "runId", "sessionId" }`, the one already running when there is one.
 `403` (`checkins_disabled`) when they are switched off. Any other agent answers `404`.
+
+#### `DELETE /agents/foreman/checkins`
+
+Clears its list of check-ins: `200 { "cleared": 2 }`, how many left it. A check-in under way, or one
+still writing what it concluded, stays and ends as usual. A cleared check-in leaves `GET` and what
+the next check-ins know of what was already raised, so they may bring it up again; its run stays,
+with its usage, and still counts against the daily cap of promises. One that spoke and that the app
+never heard is still sent on the next ticks. Any other agent answers `404`.
 
 ---
 

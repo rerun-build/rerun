@@ -69,6 +69,12 @@
         "runNow": "Hacer un check-in ahora",
         "started": "Haciendo un check-in. Solo te escribe si tiene algo que decir.",
         "empty": "Todavía no hay check-ins",
+        "clear": "Borrar",
+        "clearTitle": "¿Borrar los check-ins recientes?",
+        "clearDescription": "Salen de esta lista y los próximos check-ins ya no sabrán lo que estos ya te dijeron. Sus hilos en General se quedan.",
+        "nothingToClear": "No hay nada que borrar",
+        "clearUnsupported": "Actualiza la máquina para borrar los check-ins",
+        "cleared": "Check-ins borrados",
         "reasons": {
             "pulse": "Revisión diaria, nada que contar",
             "promise": "Volvió como prometió, nada nuevo",

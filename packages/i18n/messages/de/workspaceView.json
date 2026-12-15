@@ -69,6 +69,12 @@
         "runNow": "Jetzt einchecken",
         "started": "Check-in läuft. Er schreibt dir nur, wenn es etwas zu sagen gibt.",
         "empty": "Noch kein Check-in",
+        "clear": "Leeren",
+        "clearTitle": "Letzte Check-ins leeren?",
+        "clearDescription": "Sie verschwinden aus dieser Liste, und die nächsten Check-ins wissen nicht mehr, was diese dir schon gesagt haben. Ihre Threads in Allgemein bleiben.",
+        "nothingToClear": "Nichts zu leeren",
+        "clearUnsupported": "Aktualisiere die Maschine, um Check-ins zu leeren",
+        "cleared": "Check-ins geleert",
         "reasons": {
             "pulse": "Täglicher Blick, nichts zu melden",
             "promise": "Wie versprochen zurück, nichts Neues",

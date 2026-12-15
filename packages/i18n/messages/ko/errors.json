@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "이름을 저장하지 못했어요.",
     "saveCheckinsFailed": "체크인 설정을 저장하지 못했어요.",
     "runCheckinFailed": "체크인을 시작하지 못했어요.",
+    "clearCheckinsFailed": "체크인을 지우지 못했어요.",
     "organizationOwnerOnly": "소유자만 할 수 있어요.",
     "organizationSuspended": "조직이 정지되었어요. 지금은 아무것도 바꿀 수 없어요.",
     "workspaceNotFound": "워크스페이스를 찾을 수 없어요",

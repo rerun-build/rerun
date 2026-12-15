@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "無法儲存名稱。",
     "saveCheckinsFailed": "無法儲存定期回報設定。",
     "runCheckinFailed": "無法開始定期回報。",
+    "clearCheckinsFailed": "無法清除巡查紀錄。",
     "organizationOwnerOnly": "只有擁有者可以執行此操作。",
     "organizationSuspended": "您的組織已被停權，目前無法進行任何變更。",
     "workspaceNotFound": "找不到工作區",

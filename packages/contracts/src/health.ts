@@ -100,6 +100,9 @@ export const ENGINE_CAPABILITY_FOREMAN_COWORKER = 'foreman.coworker'
 // `/agents/foreman/checkins`. A hub shows their settings only to a box that says so.
 export const ENGINE_CAPABILITY_FOREMAN_CHECKINS = 'foreman.checkins'
 
+// DELETE /agents/foreman/checkins clears its Recent list: an older box answers 404.
+export const ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR = 'foreman.checkins.clear'
+
 // The box has a window manager and a VNC server, so its screen can be watched and driven.
 export const ENGINE_CAPABILITY_DESKTOP = 'desktop'
 

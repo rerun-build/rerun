@@ -384,6 +384,7 @@ describe('engine capabilities', () => {
         ['supportsForemanVault', contracts.ENGINE_CAPABILITY_FOREMAN_VAULT],
         ['supportsServiceTarget', contracts.ENGINE_CAPABILITY_SERVICE_TARGET],
         ['supportsForemanCheckins', contracts.ENGINE_CAPABILITY_FOREMAN_CHECKINS],
+        ['supportsForemanCheckinsClear', contracts.ENGINE_CAPABILITY_FOREMAN_CHECKINS_CLEAR],
         ['supportsRemoteComputers', contracts.ENGINE_CAPABILITY_REMOTE_COMPUTERS],
     ]
 
@@ -415,6 +416,7 @@ describe('engine capabilities', () => {
                 'supportsFolderZip',
                 'supportsForemanAgent',
                 'supportsForemanCheckins',
+                'supportsForemanCheckinsClear',
                 'supportsForemanCoworker',
                 'supportsForemanFiles',
                 'supportsForemanVault',

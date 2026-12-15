@@ -5,17 +5,20 @@ import { FOREMAN_AGENT_ID, type ForemanCheckins, type Proactive } from '@rerun/c
 import { requireAdminContext } from '@/app/api/_auth/ownership'
 import { getWorkspaceConnection } from '@/app/api/_services/workspace-engine.service'
 import { failureOf } from '@/lib/i18n/action-error'
-import { getForemanCheckins, patchAgent, runForemanCheckin, supportsForemanCheckins } from '@/lib/engine/client'
+import { clearForemanCheckins, getForemanCheckins, patchAgent, runForemanCheckin, supportsForemanCheckins, supportsForemanCheckinsClear } from '@/lib/engine/client'
 import type { ActionResult } from './space.actions'
+
+export type LoadedForemanCheckins = ForemanCheckins & { canClear: boolean }
 
 // The check-ins of the Chief of Staff, as its card shows them to an admin. Null on a box that has
 // none yet, or none to reach: the section stays out of the card.
-export async function loadForemanCheckinsAction(): Promise<ForemanCheckins | null> {
+export async function loadForemanCheckinsAction(): Promise<LoadedForemanCheckins | null> {
     try {
         const ctx = await requireAdminContext()
         const conn = await getWorkspaceConnection(ctx.workspace.id)
         if (!(await supportsForemanCheckins(conn))) return null
-        return await getForemanCheckins(conn)
+        const [checkins, canClear] = await Promise.all([getForemanCheckins(conn), supportsForemanCheckinsClear(conn)])
+        return { ...checkins, canClear }
     } catch {
         return null
     }
@@ -38,5 +41,15 @@ export async function runForemanCheckinAction(): Promise<ActionResult> {
         return { ok: true }
     } catch (err) {
         return failureOf(err, 'runCheckinFailed')
+    }
+}
+
+export async function clearForemanCheckinsAction(): Promise<ActionResult> {
+    try {
+        const ctx = await requireAdminContext()
+        await clearForemanCheckins(await getWorkspaceConnection(ctx.workspace.id))
+        return { ok: true }
+    } catch (err) {
+        return failureOf(err, 'clearCheckinsFailed')
     }
 }

@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "无法保存名称。",
     "saveCheckinsFailed": "无法保存签到设置。",
     "runCheckinFailed": "无法开始签到。",
+    "clearCheckinsFailed": "无法清除查看记录。",
     "organizationOwnerOnly": "只有所有者可以执行此操作。",
     "organizationSuspended": "您的组织已被暂停，暂时无法更改任何内容。",
     "workspaceNotFound": "未找到工作区",

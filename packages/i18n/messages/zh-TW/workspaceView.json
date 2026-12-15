@@ -69,6 +69,12 @@
         "runNow": "立即巡查",
         "started": "正在巡查。只有在有事要說時才會傳訊息給您。",
         "empty": "還沒有巡查紀錄",
+        "clear": "清除",
+        "clearTitle": "要清除最近的巡查紀錄嗎？",
+        "clearDescription": "它們會從這個清單移除，之後的巡查將不再知道這些紀錄已經告訴過你什麼。它們在一般中的對話會保留。",
+        "nothingToClear": "沒有可清除的內容",
+        "clearUnsupported": "請更新機器以清除巡查紀錄",
+        "cleared": "已清除巡查紀錄",
         "reasons": {
             "pulse": "每日巡查，沒有需要回報的事",
             "promise": "依約回來查看，沒有新動態",

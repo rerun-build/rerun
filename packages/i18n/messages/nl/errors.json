@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "Kan de naam niet opslaan.",
     "saveCheckinsFailed": "Kan de check-in-instellingen niet opslaan.",
     "runCheckinFailed": "Kan geen check-in starten.",
+    "clearCheckinsFailed": "Kan de check-ins niet wissen.",
     "organizationOwnerOnly": "Alleen een eigenaar kan dit doen.",
     "organizationSuspended": "Je organisatie is opgeschort. Er kan voorlopig niets worden gewijzigd.",
     "workspaceNotFound": "Workspace niet gevonden",

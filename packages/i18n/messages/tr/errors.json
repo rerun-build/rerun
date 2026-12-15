@@ -611,6 +611,7 @@
     "saveForemanNameFailed": "Ad kaydedilemedi.",
     "saveCheckinsFailed": "Check-in ayarları kaydedilemedi.",
     "runCheckinFailed": "Check-in başlatılamadı.",
+    "clearCheckinsFailed": "Check-in'ler temizlenemedi.",
     "organizationOwnerOnly": "Bunu yalnızca bir sahip yapabilir.",
     "organizationSuspended": "Kuruluşunuz askıya alındı. Şimdilik hiçbir şey değiştirilemez.",
     "workspaceNotFound": "Çalışma alanı bulunamadı",
