@@ -297,6 +297,7 @@
         "emptyTitle": "Aucun skill dans le Brain pour l'instant",
         "emptyDescription": "Écrivez-en un ici, ou partagez celui d'un coworker.",
         "usedBy": "Utilisé par",
+        "canEdit": "Peut modifier",
         "addedBy": "Ajouté par",
         "files": "Fichiers",
         "edit": "Modifier",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "Tout le workspace",
             "edit": "Modifier",
             "search": "Rechercher une Box ou un coworker",
+            "searchCoworker": "Rechercher un coworker",
             "empty": "Aucun résultat.",
             "boxes": "Boxes",
             "coworkers": "Coworkers",
@@ -336,6 +338,10 @@
             "remove": "Retirer {name}",
             "summary": "{boxCount, plural, =0 {} one {{boxName}} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} one {{coworkerName}} other {# coworkers}}",
             "nobody": "Personne pour l'instant"
+        },
+        "editors": {
+            "peopleOnly": "Personnes uniquement",
+            "adminOnly": "Seul un admin choisit les coworkers qui peuvent le modifier"
         },
         "shareDialog": {
             "title": "Partager {name} dans le Brain",

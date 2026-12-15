@@ -297,6 +297,7 @@
         "emptyTitle": "لا توجد مهارات في Brain بعد",
         "emptyDescription": "اكتب واحدة هنا، أو شارك مهارة يملكها زميل بالفعل.",
         "usedBy": "يستخدمها",
+        "canEdit": "يمكنه التعديل",
         "addedBy": "أضافها",
         "files": "الملفات",
         "edit": "تعديل",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "مساحة العمل كلها",
             "edit": "تعديل",
             "search": "ابحث عن Box أو زميل",
+            "searchCoworker": "ابحث عن زميل",
             "empty": "لا شيء مطابق.",
             "boxes": "Boxes",
             "coworkers": "الزملاء",
@@ -336,6 +338,10 @@
             "remove": "إزالة {name}",
             "summary": "{boxCount, plural, =0 {} one {{boxName}} two {# Boxes} few {# Boxes} many {# Boxes} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} one {{coworkerName}} two {زميلان} few {# زملاء} many {# زميلًا} other {# زميل}}",
             "nobody": "لا أحد بعد"
+        },
+        "editors": {
+            "peopleOnly": "الأشخاص فقط",
+            "adminOnly": "المسؤول وحده يختار الزملاء الذين يمكنهم تعديلها"
         },
         "shareDialog": {
             "title": "مشاركة {name} مع Brain",

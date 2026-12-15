@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs'
+import { existsSync, mkdtempSync } from 'node:fs'
 import { lstat, mkdir, symlink, writeFile, readFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
@@ -350,3 +350,54 @@ describe('Brain skills with an audience', () => {
         expect(await run('skill_share', { slug: 'purchasing', wholeWorkspace: true })).toContain('the whole workspace')
     })
 })
+
+describe('Brain skills a coworker edits', () => {
+    beforeAll(async () => {
+        const { createBrainSkill, setBrainSkillAudience, setBrainSkillEditors } = await import('../../skills/brain.js')
+        await createBrainSkill({ name: 'Ops handbook', description: 'How we run the yard', body: 'Open at seven.', author: 'user:ada@acme.test' })
+        await setBrainSkillAudience('ops-handbook', { boxes: ['box-yard'], coworkers: ['someone-else'] })
+        await setBrainSkillEditors('ops-handbook', [id])
+        await createBrainSkill({ name: 'Safety rules', description: 'Not ours', body: 'Hard hats.', author: 'user:ada@acme.test' })
+        await setBrainSkillEditors('safety-rules', ['someone-else'])
+    })
+
+    it('reads it and says it can edit it, even outside its audience', async () => {
+        const read = await run('skill_read', { slug: 'ops-handbook' })
+        expect(read).toContain('Open at seven.')
+        expect(read).toContain('You can edit its content')
+        expect(await run('skill_brain_list', {})).toContain('- Ops handbook (ops-handbook): How we run the yard [you can edit it]')
+    })
+
+    it('changes the one copy of the Brain, its audience and editors kept', async () => {
+        const { listBrainSkills, readBrainSkill } = await import('../../skills/brain.js')
+        expect(await run('skill_edit', { slug: 'ops-handbook', oldString: 'seven', newString: 'six' })).toContain('Edited skill ops-handbook')
+        expect((await readBrainSkill('ops-handbook')).body).toBe('Open at six.')
+        expect(await run('skill_update', { slug: 'ops-handbook', description: 'Yard routine', body: 'Open at six. Lock at five.' })).toBe('Updated skill ops-handbook in the Brain')
+        expect(await run('skill_write_file', { slug: 'ops-handbook', path: 'references/keys.md', content: 'Key box code.' })).toContain('Wrote references/keys.md')
+        const skill = await readBrainSkill('ops-handbook')
+        expect(skill).toMatchObject({ name: 'Ops handbook', description: 'Yard routine', body: 'Open at six. Lock at five.', files: ['references/keys.md'], author: 'user:ada@acme.test' })
+        expect(skill.audience).toEqual({ boxes: ['box-yard'], coworkers: ['someone-else'] })
+        expect(skill.editors).toEqual([id])
+        expect(await run('skill_delete_file', { slug: 'ops-handbook', path: 'references/keys.md' })).toContain('Deleted references/keys.md')
+        expect((await readBrainSkill('ops-handbook')).files).toEqual([])
+        expect((await listBrainSkills()).filter(item => item.name === 'Ops handbook')).toHaveLength(1)
+        expect(skillExistsOwn('ops-handbook')).toBe(false)
+    })
+
+    it('neither deletes it nor makes a copy of it, and leaves the Brain skills it does not edit alone', async () => {
+        const { brainSkillExists } = await import('../../skills/brain.js')
+        expect(await run('skill_delete', { slug: 'ops-handbook' })).toContain('only a person removes it')
+        expect(brainSkillExists('ops-handbook')).toBe(true)
+        expect(await run('skill_delete_file', { slug: 'ops-handbook', path: '.' })).toContain('Could not delete')
+        expect(await run('skill_delete_file', { slug: 'ops-handbook', path: '' })).toContain('Could not delete')
+        expect(brainSkillExists('ops-handbook')).toBe(true)
+        expect(await run('skill_create', { name: 'Ops handbook', description: 'copy', body: 'Mine.' })).toContain('change it with skill_edit')
+        expect(skillExistsOwn('ops-handbook')).toBe(false)
+        expect(await run('skill_edit', { slug: 'safety-rules', oldString: 'Hard', newString: 'Soft' })).toContain('is shared from the Brain and is read-only')
+        expect(await run('skill_update', { slug: 'safety-rules', description: 'x', body: 'y' })).toContain('is shared from the Brain and is read-only')
+    })
+})
+
+function skillExistsOwn(slug: string): boolean {
+    return existsSync(resolve(skillDir(id, slug), 'SKILL.md'))
+}

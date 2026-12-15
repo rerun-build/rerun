@@ -187,19 +187,26 @@ export function writeSkillFolder(agentId: string, input: SkillFolderInput): Prom
     return writeShelfSkillFolder(agentSkillShelf(agentId), input)
 }
 
-export async function writeSkillFile(agentId: string, slug: string, path: string, content: string): Promise<void> {
-    const shelf = agentSkillShelf(agentId)
+export async function writeShelfSkillFile(shelf: SkillShelf, slug: string, path: string, content: string): Promise<void> {
     const target = await resolveWithinReal(shelfSkillDir(shelf, slug), path)
     if (target === shelfSkillFile(shelf, slug)) throw new Error('Use the skill body to change SKILL.md')
     await mkdir(resolve(target, '..'), { recursive: true })
     await writeFile(target, content, 'utf8')
 }
 
-export async function deleteSkillFile(agentId: string, slug: string, path: string): Promise<void> {
-    const shelf = agentSkillShelf(agentId)
+export async function deleteShelfSkillFile(shelf: SkillShelf, slug: string, path: string): Promise<void> {
     const target = await resolveWithinReal(shelfSkillDir(shelf, slug), path, { followLast: false })
     if (target === shelfSkillFile(shelf, slug)) throw new Error('Delete the whole skill instead of its SKILL.md')
+    if (target === shelfSkillDir(shelf, slug)) throw new Error('Name a file bundled with the skill, not the skill itself')
     await rm(target, { recursive: true, force: true })
+}
+
+export function writeSkillFile(agentId: string, slug: string, path: string, content: string): Promise<void> {
+    return writeShelfSkillFile(agentSkillShelf(agentId), slug, path, content)
+}
+
+export function deleteSkillFile(agentId: string, slug: string, path: string): Promise<void> {
+    return deleteShelfSkillFile(agentSkillShelf(agentId), slug, path)
 }
 
 export function skillExists(agentId: string, slug: string): boolean {

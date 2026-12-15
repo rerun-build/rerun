@@ -1,6 +1,6 @@
 'use client'
 
-import { createBrainSkillAction, deleteBrainSkillAction, listShareableSkillsAction, setBrainSkillAudienceAction, updateBrainSkillAction, type ShareableSkills } from '@/app/api/_actions/brain.actions'
+import { createBrainSkillAction, deleteBrainSkillAction, listShareableSkillsAction, setBrainSkillAudienceAction, setBrainSkillEditorsAction, updateBrainSkillAction, type ShareableSkills } from '@/app/api/_actions/brain.actions'
 import { BrainAddedBy } from '@/components/brain/BrainItemProperties'
 import { PageColumn, PageProperty } from '@/components/brain/BrainPageParts'
 import { BrainTopBar, type BrainCrumb } from '@/components/brain/BrainTopBar'
@@ -21,6 +21,7 @@ import { coworkerOfAuthor, type BrainFiling } from '@/lib/brain/items'
 import type { SkillAudience } from '@/lib/brain/skill-audience'
 import { FileTextIcon, LayersIcon, PencilIcon, PlusIcon, Share2Icon, Trash2Icon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
+import { useIsWorkspaceAdmin } from '@/supabase/session/SessionProvider'
 import { shortRelativeTime } from '@rerun/i18n/format'
 import type { BrainSkill } from '@rerun/contracts'
 import { AgentBuddy } from '@rerun/ui/iso-grid'
@@ -105,13 +106,15 @@ type SkillPageProps = {
     skill: BrainSkill
     filing: BrainFiling
     audienceAvailable: boolean
+    editorsAvailable: boolean
     onOpenList: () => void
     onSaved: (skill: BrainSkill) => void
     onDeleted: (slug: string) => void
 }
 
-export function BrainSkillPage({ skill, filing, audienceAvailable, onOpenList, onSaved, onDeleted }: SkillPageProps) {
+export function BrainSkillPage({ skill, filing, audienceAvailable, editorsAvailable, onOpenList, onSaved, onDeleted }: SkillPageProps) {
     const t = useTranslations('brain.skills')
+    const isAdmin = useIsWorkspaceAdmin()
     const locale = useLocale()
     const errorText = useErrorText()
     const skillsCrumb = useSkillsCrumb(onOpenList)
@@ -141,15 +144,22 @@ export function BrainSkillPage({ skill, filing, audienceAvailable, onOpenList, o
     }
 
     // Shown at once: the badges follow the click, and go back if the machine refuses it.
-    const changeAudience = async (audience: SkillAudience) => {
-        onSaved({ ...skill, audience })
-        const result = await setBrainSkillAudienceAction(skill.slug, audience)
+    const saveAtOnce = async (shown: BrainSkill, persist: () => ReturnType<typeof setBrainSkillAudienceAction>) => {
+        onSaved(shown)
+        const result = await persist()
         if (!result.ok) {
             toast.error(errorText(result))
             onSaved(skill)
             return
         }
         onSaved(result.skill)
+    }
+
+    const changeAudience = (audience: SkillAudience) => saveAtOnce({ ...skill, audience }, () => setBrainSkillAudienceAction(skill.slug, audience))
+
+    const changeEditors = (audience: SkillAudience) => {
+        const editors = audience?.coworkers ?? []
+        return saveAtOnce({ ...skill, editors }, () => setBrainSkillEditorsAction(skill.slug, editors))
     }
 
     const remove = async () => {
@@ -185,6 +195,19 @@ export function BrainSkillPage({ skill, filing, audienceAvailable, onOpenList, o
                         <PageProperty label={t('usedBy')}>
                             <SkillUsedBy audience={skill.audience} directory={filing} editable={audienceAvailable} onChange={audience => void changeAudience(audience)} />
                         </PageProperty>
+                        {editorsAvailable && (
+                            <PageProperty label={t('canEdit')}>
+                                <SkillUsedBy
+                                    audience={{ boxes: [], coworkers: skill.editors }}
+                                    directory={filing}
+                                    editable={isAdmin}
+                                    onChange={audience => void changeEditors(audience)}
+                                    coworkersOnly
+                                    emptyLabel={t('editors.peopleOnly')}
+                                    disabledReason={t('editors.adminOnly')}
+                                />
+                            </PageProperty>
+                        )}
                         <PageProperty label={t('addedBy')}>
                             <BrainAddedBy author={skill.author} filing={filing} />
                             <span className="text-muted-foreground">· {shortRelativeTime(skill.addedAt, locale)}</span>

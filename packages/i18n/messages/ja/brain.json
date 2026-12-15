@@ -297,6 +297,7 @@
         "emptyTitle": "Brainにはまだスキルがありません",
         "emptyDescription": "ここで作成するか、コワーカーがすでに持っているスキルを共有してください。",
         "usedBy": "使用対象",
+        "canEdit": "編集できる",
         "addedBy": "追加者",
         "files": "ファイル",
         "edit": "編集",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "ワークスペース全体",
             "edit": "編集",
             "search": "Boxまたはコワーカーを検索",
+            "searchCoworker": "コワーカーを検索",
             "empty": "一致するものはありません。",
             "boxes": "Boxes",
             "coworkers": "コワーカー",
@@ -336,6 +338,10 @@
             "remove": "{name}を削除",
             "summary": "{boxCount, plural, =0 {} =1 {{boxName}} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} =1 {{coworkerName}} other {#人のコワーカー}}",
             "nobody": "まだ誰もいません"
+        },
+        "editors": {
+            "peopleOnly": "人のみ",
+            "adminOnly": "編集できるコワーカーを選べるのは管理者のみです"
         },
         "shareDialog": {
             "title": "{name}をBrainに共有",

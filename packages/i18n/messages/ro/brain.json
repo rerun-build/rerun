@@ -297,6 +297,7 @@
         "emptyTitle": "Încă nu există skill-uri în Brain",
         "emptyDescription": "Scrieți unul aici sau partajați unul pe care un coworker îl are deja.",
         "usedBy": "Folosit de",
+        "canEdit": "Poate edita",
         "addedBy": "Adăugat de",
         "files": "Fișiere",
         "edit": "Editați",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "Tot spațiul de lucru",
             "edit": "Editați",
             "search": "Căutați un Box sau un coworker",
+            "searchCoworker": "Căutați un coworker",
             "empty": "Nimic nu se potrivește.",
             "boxes": "Boxes",
             "coworkers": "Coworkeri",
@@ -336,6 +338,10 @@
             "remove": "Eliminați {name}",
             "summary": "{boxCount, plural, =0 {} one {{boxName}} few {# Boxes} other {# de Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} one {{coworkerName}} few {# coworkeri} other {# de coworkeri}}",
             "nobody": "Încă nimeni"
+        },
+        "editors": {
+            "peopleOnly": "Doar oameni",
+            "adminOnly": "Doar un administrator alege ce coworkeri îl pot edita"
         },
         "shareDialog": {
             "title": "Partajați {name} în Brain",

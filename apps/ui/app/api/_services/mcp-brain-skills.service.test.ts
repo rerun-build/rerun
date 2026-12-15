@@ -61,7 +61,7 @@ const directory = {
     ],
 }
 
-const skill = (audience: BrainSkill['audience']): BrainSkill => ({ slug: 'planning-qc', name: 'Planning QC', description: 'Hold points', body: 'Check.', files: [], author: null, addedAt: '2026-12-01', updatedAt: '2026-12-01', audience })
+const skill = (audience: BrainSkill['audience'], editors: string[] = []): BrainSkill => ({ slug: 'planning-qc', name: 'Planning QC', description: 'Hold points', body: 'Check.', files: [], author: null, addedAt: '2026-12-01', updatedAt: '2026-12-01', audience, editors })
 
 beforeEach(() => {
     vi.clearAllMocks()
@@ -140,5 +140,13 @@ describe('delete_brain_skill', () => {
     it('says the Brain has no such skill when the machine answers 404', async () => {
         mocks.deleteBrainSkill.mockRejectedValue(new EngineRequestError('not found', 404))
         await expect(dispatchBrainSkillTool(ADMIN, 'delete_brain_skill', { slug: 'nope', confirm: true })).rejects.toThrow('No skill "nope" in the Brain')
+    })
+})
+
+describe('list_brain_skills', () => {
+    it('names the coworkers that can edit each skill, among the ones the member sees', async () => {
+        mocks.listBrainSkills.mockResolvedValue([skill(null, ['engine-assistant', 'engine-ivy'])])
+        const out = (await dispatchBrainSkillTool(MEMBER, 'list_brain_skills', {})) as { skills: { editors: unknown }[] }
+        expect(out.skills[0].editors).toEqual([{ id: 'assistant', name: 'Assistant' }])
     })
 })

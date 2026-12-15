@@ -297,6 +297,7 @@
         "emptyTitle": "브레인에 아직 스킬이 없어요",
         "emptyDescription": "여기서 직접 쓰거나, 동료가 이미 가진 스킬을 공유하세요.",
         "usedBy": "사용하는 동료",
+        "canEdit": "편집 가능",
         "addedBy": "추가한 사람",
         "files": "파일",
         "edit": "편집",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "워크스페이스 전체",
             "edit": "편집",
             "search": "Box 또는 동료 검색",
+            "searchCoworker": "동료 검색",
             "empty": "일치하는 항목이 없어요.",
             "boxes": "Boxes",
             "coworkers": "동료",
@@ -336,6 +338,10 @@
             "remove": "{name} 제거",
             "summary": "{boxCount, plural, =0 {} =1 {{boxName}} other {Boxes #개}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} =1 {{coworkerName}} other {동료 #명}}",
             "nobody": "아직 아무도 없어요"
+        },
+        "editors": {
+            "peopleOnly": "사람만",
+            "adminOnly": "편집할 수 있는 동료는 관리자만 고를 수 있어요"
         },
         "shareDialog": {
             "title": "{name}을(를) 브레인에 공유",

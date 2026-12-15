@@ -297,6 +297,7 @@
         "emptyTitle": "עדיין אין מיומנויות ב-Brain",
         "emptyDescription": "אפשר לכתוב אחת כאן, או לשתף מיומנות שכבר יש לעמית.",
         "usedBy": "בשימוש של",
+        "canEdit": "יכולים לערוך",
         "addedBy": "נוסף על ידי",
         "files": "קבצים",
         "edit": "לערוך",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "כל סביבת העבודה",
             "edit": "עריכה",
             "search": "לחפש Box או עמית",
+            "searchCoworker": "לחפש עמית",
             "empty": "אין התאמות.",
             "boxes": "Boxes",
             "coworkers": "עמיתים",
@@ -336,6 +338,10 @@
             "remove": "להסיר את {name}",
             "summary": "{boxCount, plural, =0 {} one {{boxName}} two {# Boxes} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} one {{coworkerName}} two {שני עמיתים} other {# עמיתים}}",
             "nobody": "עדיין אף אחד"
+        },
+        "editors": {
+            "peopleOnly": "אנשים בלבד",
+            "adminOnly": "רק מנהל בוחר אילו עמיתים יכולים לערוך אותה"
         },
         "shareDialog": {
             "title": "לשתף את {name} ב-Brain",

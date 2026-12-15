@@ -232,6 +232,10 @@ export const ENGINE_CAPABILITY_AUTOMATION_EFFORT = 'automations.effort'
 // takes one, and a coworker only uses the skills of the Brain it is in the audience of.
 export const ENGINE_CAPABILITY_BRAIN_SKILL_AUDIENCE = 'brain.skills.audience'
 
+// A skill of the Brain has editors: `PUT /brain/skills/:slug/editors` answers, and the coworkers named
+// change its content with their own skill tools.
+export const ENGINE_CAPABILITY_BRAIN_SKILL_EDITORS = 'brain.skills.editors'
+
 // The Chief of Staff's suggest_service keeps an `agentId`, the coworker its card connects the apps to,
 // and refuses one that is not the hub's id of a coworker. An older box drops the field, and the card
 // connects the apps to the Chief of Staff itself.

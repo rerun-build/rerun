@@ -150,7 +150,7 @@ export const KNOWLEDGE_TOOL_DEFS = [
     {
         name: 'list_brain_skills',
         description:
-            'List the skills of the Brain: one shared copy each, kept in one place. `audience` says who uses it: `wholeWorkspace` true for every coworker, otherwise the Boxes (every coworker in them, the ones added later included) and the coworkers named, with their ids and names.',
+            'List the skills of the Brain: one shared copy each, kept in one place. `audience` says who uses it: `wholeWorkspace` true for every coworker, otherwise the Boxes (every coworker in them, the ones added later included) and the coworkers named, with their ids and names. `editors` lists the coworkers an admin let change its content (an admin chooses them in the Brain); they never change who uses it nor delete it.',
         inputSchema: { type: 'object', properties: {} },
     },
     {

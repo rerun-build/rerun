@@ -1,12 +1,12 @@
 'use server'
 
 import { actorFromContext, manageableSpaceIds, visibleSpaceIds } from '@/app/api/_auth/access'
-import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { brainAuthorOf } from '@/app/api/_auth/signature'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
-import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience } from '@/app/api/_services/brain-skill-audience.service'
+import { engineAudienceOf, hubSkillOf, readAudienceDirectory, requireSkillAudience, saveSkillAudience, saveSkillEditors } from '@/app/api/_services/brain-skill-audience.service'
 import { reasonOf, toggleCoworker, type SkillAudience } from '@/lib/brain/skill-audience'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
@@ -33,7 +33,7 @@ async function authorContext() {
 // A workspace gets its machine when its first coworker is built: until then, an onboarding user who
 // opens the Brain reaches a workspace with nowhere to keep it.
 export type BrainOverview =
-    | { available: true; pages: BrainPageSummary[]; openProposals: number; boxes: BrainBox[]; coworkers: BrainCoworker[]; files: BrainFileMeta[]; skills: BrainSkill[]; skillsAvailable: boolean; audienceAvailable: boolean }
+    | { available: true; pages: BrainPageSummary[]; openProposals: number; boxes: BrainBox[]; coworkers: BrainCoworker[]; files: BrainFileMeta[]; skills: BrainSkill[]; skillsAvailable: boolean; audienceAvailable: boolean; editorsAvailable: boolean }
     | { available: false; reason: 'no_machine' | 'outdated' }
 
 // The Boxes the person can open, in the order of the sidebar, and the coworkers sitting in them: a
@@ -79,6 +79,7 @@ async function readBrainSkills(conn: EngineConnection, workspaceId: number): Pro
 }
 
 const readAudienceAvailable = (conn: EngineConnection) => engine.supportsBrainSkillAudience(conn).catch(() => false)
+const readEditorsAvailable = (conn: EngineConnection) => engine.supportsBrainSkillEditors(conn).catch(() => false)
 
 const visibleOf = ({ boxes, coworkers }: { boxes: BrainBox[]; coworkers: BrainCoworker[] }) => ({ boxes: new Set(boxes.map(box => box.id)), coworkers: new Set(coworkers.map(coworker => coworker.id)) })
 
@@ -97,16 +98,17 @@ export async function loadBrainAction(): Promise<BrainOverview> {
         await requireFeatureContext('brain')
         const conn = await requireWorkspaceConnection()
         const seen = readBoxes()
-        const [pages, openProposals, files, skills, audienceAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
+        const [pages, openProposals, files, skills, audienceAvailable, editorsAvailable, { boxes, coworkers, workspaceId }] = await Promise.all([
             engine.listBrainPages(conn),
             engine.countBrainProposals(conn),
             readFileMeta(conn),
             seen.then(({ workspaceId }) => readBrainSkills(conn, workspaceId)),
             readAudienceAvailable(conn),
+            readEditorsAvailable(conn),
             seen,
         ])
         await syncCoworkerBoxes(workspaceId)
-        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable }
+        return { available: true, pages, openProposals, boxes, coworkers, files, skills: skills ?? [], skillsAvailable: skills !== null, audienceAvailable, editorsAvailable }
     } catch (err) {
         if (err instanceof NoEngineError) return { available: false, reason: 'no_machine' }
         if (isMissingRoute(err)) return { available: false, reason: 'outdated' }
@@ -286,6 +288,18 @@ export async function setBrainSkillAudienceAction(slug: string, audience: SkillA
         return { ok: true, skill: await saveSkillAudience({ conn, workspaceId: seen.workspaceId, slug, audience, visible: visibleOf(seen) }) }
     } catch (err) {
         return failureOf(err, 'saveBrainSkillAudienceFailed')
+    }
+}
+
+// The coworkers that may change what a skill says, never who uses it nor whether it stays: an admin's call.
+export async function setBrainSkillEditorsAction(slug: string, editors: string[]): Promise<BrainSkillResult> {
+    try {
+        await requireFeatureContext('brain')
+        const ctx = await requireAdminContext('adminOnlyBrainSkillEditors')
+        const conn = await requireWorkspaceConnection()
+        return { ok: true, skill: await saveSkillEditors({ conn, workspaceId: ctx.workspace.id, slug, editors }) }
+    } catch (err) {
+        return failureOf(err, 'saveBrainSkillEditorsFailed')
     }
 }
 

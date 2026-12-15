@@ -297,6 +297,7 @@
         "emptyTitle": "Brain'de henüz skill yok",
         "emptyDescription": "Burada bir tane yazın veya bir coworker'ın zaten sahip olduğu birini paylaşın.",
         "usedBy": "Kullananlar",
+        "canEdit": "Düzenleyebilir",
         "addedBy": "Ekleyen",
         "files": "Dosyalar",
         "edit": "Düzenle",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "Tüm çalışma alanı",
             "edit": "Düzenle",
             "search": "Bir Box ya da coworker arayın",
+            "searchCoworker": "Bir coworker arayın",
             "empty": "Eşleşen bir şey yok.",
             "boxes": "Boxes",
             "coworkers": "Coworker'lar",
@@ -336,6 +338,10 @@
             "remove": "{name} öğesini kaldır",
             "summary": "{boxCount, plural, =0 {} one {{boxName}} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} one {{coworkerName}} other {# coworker}}",
             "nobody": "Henüz kimse yok"
+        },
+        "editors": {
+            "peopleOnly": "Yalnızca kişiler",
+            "adminOnly": "Hangi coworker'ların düzenleyebileceğini yalnızca bir yönetici seçer"
         },
         "shareDialog": {
             "title": "{name} skill'ini Brain ile paylaş",

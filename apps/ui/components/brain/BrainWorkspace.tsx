@@ -539,7 +539,7 @@ export function BrainWorkspace({ request, publishedEnabled, onRequestConsumed, o
             case 'skill': {
                 const skill = skills.find(item => item.slug === selection.slug)
                 if (!skill) return <BrainSkillMissing slug={selection.slug} onOpenList={openSkills} />
-                return <BrainSkillPage key={skill.slug} skill={skill} filing={filing} audienceAvailable={audienceAvailable} onOpenList={openSkills} onSaved={savedSkill} onDeleted={deletedSkill} />
+                return <BrainSkillPage key={skill.slug} skill={skill} filing={filing} audienceAvailable={audienceAvailable} editorsAvailable={overview?.available === true && overview.editorsAvailable} onOpenList={openSkills} onSaved={savedSkill} onDeleted={deletedSkill} />
             }
             case 'new-skill':
                 return <BrainNewSkill onOpenList={openSkills} onCreated={createdSkill} />

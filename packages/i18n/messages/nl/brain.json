@@ -297,6 +297,7 @@
         "emptyTitle": "Nog geen skills in het Brain",
         "emptyDescription": "Schrijf er hier een, of deel er een die een coworker al heeft.",
         "usedBy": "Gebruikt door",
+        "canEdit": "Mag bewerken",
         "addedBy": "Toegevoegd door",
         "files": "Bestanden",
         "edit": "Bewerken",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "Hele workspace",
             "edit": "Bewerken",
             "search": "Zoek een Box of een coworker",
+            "searchCoworker": "Zoek een coworker",
             "empty": "Niets gevonden.",
             "boxes": "Boxes",
             "coworkers": "Coworkers",
@@ -336,6 +338,10 @@
             "remove": "{name} verwijderen",
             "summary": "{boxCount, plural, =0 {} one {{boxName}} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} one {{coworkerName}} other {# coworkers}}",
             "nobody": "Nog niemand"
+        },
+        "editors": {
+            "peopleOnly": "Alleen mensen",
+            "adminOnly": "Alleen een admin kiest welke coworkers deze mogen bewerken"
         },
         "shareDialog": {
             "title": "{name} delen met het Brain",

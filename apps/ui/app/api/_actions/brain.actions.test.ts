@@ -1,16 +1,17 @@
 import { visibleSpaceIds } from '@/app/api/_auth/access'
-import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { requireAdminContext, requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { AuthorizationError } from '@/app/api/_auth/errors'
 import { requireWorkspaceConnection } from '@/app/api/_auth/workspace-target'
 import { syncCoworkerBoxes } from '@/app/api/_services/coworker-box.service'
 import { getWorkspaceConnection, NoEngineError } from '@/app/api/_services/workspace-engine.service'
 import * as engine from '@/lib/engine/client'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { createBrainSkillAction, listBrainProposalsAction, listBrainSkillsAction, loadBrainAction, saveBrainPageAction, setBrainFilesMetaAction, setBrainSkillAudienceAction, setCoworkerUsesBrainSkillAction, shareSkillToBrainAction } from './brain.actions'
+import { createBrainSkillAction, listBrainProposalsAction, listBrainSkillsAction, loadBrainAction, saveBrainPageAction, setBrainFilesMetaAction, setBrainSkillAudienceAction, setBrainSkillEditorsAction, setCoworkerUsesBrainSkillAction, shareSkillToBrainAction } from './brain.actions'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { listWorkspaceTablesAction } from './workspace-db.actions'
 import { listWorkspaceFilesAction } from './workspace-file.actions'
 
-vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn() }))
+vi.mock('@/app/api/_auth/ownership', () => ({ requireWorkspaceContext: vi.fn(), requireAdminContext: vi.fn() }))
 vi.mock('@/lib/brand/workspace', () => ({ workspaceBrand: async () => ({ name: 'Nordlys' }) }))
 vi.mock('@/app/api/_auth/access', () => ({ actorFromContext: (ctx: unknown) => ctx, visibleSpaceIds: vi.fn(), manageableSpaceIds: vi.fn() }))
 vi.mock('@/app/api/_services/chat.service', () => ({ resolveAgentTarget: vi.fn() }))
@@ -39,8 +40,10 @@ vi.mock('@/lib/engine/client', () => ({
     readBrainSkill: vi.fn(),
     createBrainSkill: vi.fn(),
     setBrainSkillAudience: vi.fn(),
+    setBrainSkillEditors: vi.fn(),
     shareSkillToBrain: vi.fn(),
     supportsBrainSkillAudience: vi.fn(async () => true),
+    supportsBrainSkillEditors: vi.fn(async () => true),
     setBrainFileMeta: vi.fn(),
     writeBrainPage: vi.fn(),
     setBrainPageMeta: vi.fn(),
@@ -145,6 +148,7 @@ describe('the Boxes the Brain files under', () => {
             skills: [],
             skillsAvailable: true,
             audienceAvailable: true,
+            editorsAvailable: true,
         })
         expect(syncCoworkerBoxes).toHaveBeenCalledWith(7)
     })
@@ -218,7 +222,7 @@ describe('a page written from the Brain', () => {
 })
 
 describe('who uses a skill of the Brain', () => {
-    const skill = (audience: unknown) => ({ slug: 'planning-qc', name: 'Planning QC', description: '', body: 'Steps.', files: [], author: null, addedAt: '2026-01-01', updatedAt: '2026-01-01', audience }) as never
+    const skill = (audience: unknown, editors: string[] = []) => ({ slug: 'planning-qc', name: 'Planning QC', description: '', body: 'Steps.', files: [], author: null, addedAt: '2026-01-01', updatedAt: '2026-01-01', audience, editors }) as never
 
     beforeEach(() => {
         vi.clearAllMocks()
@@ -273,5 +277,42 @@ describe('who uses a skill of the Brain', () => {
         const result = await shareSkillToBrainAction('a1', 'planning-qc', { boxes: [], coworkers: ['a1', 'a3'] })
         expect(engine.shareSkillToBrain).toHaveBeenCalledWith(conn, 'e1', 'planning-qc', 'agent:beck', { boxes: [], coworkers: ['e1', 'e3'] })
         expect(result).toMatchObject({ ok: true, skill: { audience: { boxes: [], coworkers: ['a1', 'a3'] } } })
+    })
+})
+
+describe('which coworkers can edit a skill of the Brain', () => {
+    const skill = (editors: string[]) => ({ slug: 'planning-qc', name: 'Planning QC', description: '', body: 'Steps.', files: [], author: null, addedAt: '2026-01-01', updatedAt: '2026-01-01', audience: { boxes: ['b1'], coworkers: [] }, editors }) as never
+
+    beforeEach(() => {
+        vi.clearAllMocks()
+        vi.mocked(requireWorkspaceConnection).mockResolvedValue(conn)
+        vi.mocked(requireAdminContext).mockResolvedValue({ workspace: { id: 7 }, userId: 'u1', role: 'admin', supabase: {} } as never)
+        vi.mocked(engine.supportsBrainSkillEditors).mockResolvedValue(true)
+        rows.spaces = [{ id: 'b1', name: 'Site', sidebar_order: 1, created_at: '2026-01-01' }]
+        rows.agents = [
+            { id: 'a1', name: 'Beck', handle: 'beck', space_id: 'b1', engine_agent_id: 'e1' },
+            { id: 'a3', name: 'Assistant', handle: 'assistant', space_id: 'b1', engine_agent_id: 'e3' },
+        ]
+    })
+
+    it('saves them in the engine ids and hands them back in the hub ids, the audience untouched', async () => {
+        vi.mocked(engine.setBrainSkillEditors).mockImplementation(async (_conn, _slug, editors) => skill([...editors, 'e-gone']))
+        const result = await setBrainSkillEditorsAction('planning-qc', ['a3', 'a-unknown'])
+        expect(requireAdminContext).toHaveBeenCalledWith('adminOnlyBrainSkillEditors')
+        expect(engine.setBrainSkillEditors).toHaveBeenCalledWith(conn, 'planning-qc', ['e3'])
+        expect(result).toMatchObject({ ok: true, skill: { editors: ['a3'], audience: { boxes: ['b1'], coworkers: [] } } })
+        expect(engine.setBrainSkillAudience).not.toHaveBeenCalled()
+    })
+
+    it('refuses a member who is not an admin', async () => {
+        vi.mocked(requireAdminContext).mockRejectedValue(new AuthorizationError('adminOnlyBrainSkillEditors'))
+        expect(await setBrainSkillEditorsAction('planning-qc', ['a3'])).toMatchObject({ ok: false, code: 'adminOnlyBrainSkillEditors' })
+        expect(engine.setBrainSkillEditors).not.toHaveBeenCalled()
+    })
+
+    it('refuses on a machine from before the editors', async () => {
+        vi.mocked(engine.supportsBrainSkillEditors).mockResolvedValue(false)
+        expect(await setBrainSkillEditorsAction('planning-qc', ['a3'])).toMatchObject({ ok: false, code: 'brainSkillEditorsOutdated' })
+        expect(engine.setBrainSkillEditors).not.toHaveBeenCalled()
     })
 })

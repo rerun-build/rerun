@@ -297,6 +297,7 @@
         "emptyTitle": "Brain chưa có skill nào",
         "emptyDescription": "Hãy viết một skill tại đây, hoặc chia sẻ skill mà một coworker đã có.",
         "usedBy": "Được dùng bởi",
+        "canEdit": "Có thể sửa",
         "addedBy": "Thêm bởi",
         "files": "Tệp",
         "edit": "Chỉnh sửa",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "Toàn bộ workspace",
             "edit": "Chỉnh sửa",
             "search": "Tìm một Box hoặc coworker",
+            "searchCoworker": "Tìm một coworker",
             "empty": "Không có kết quả phù hợp.",
             "boxes": "Boxes",
             "coworkers": "Coworker",
@@ -336,6 +338,10 @@
             "remove": "Gỡ {name}",
             "summary": "{boxCount, plural, =0 {} =1 {{boxName}} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} =1 {{coworkerName}} other {# coworker}}",
             "nobody": "Chưa có ai"
+        },
+        "editors": {
+            "peopleOnly": "Chỉ con người",
+            "adminOnly": "Chỉ quản trị viên mới chọn coworker nào được sửa skill này"
         },
         "shareDialog": {
             "title": "Chia sẻ {name} vào Brain",

@@ -297,6 +297,7 @@
         "emptyTitle": "Noch keine Skills im Brain",
         "emptyDescription": "Schreib hier einen oder teile einen, den ein Coworker schon hat.",
         "usedBy": "Genutzt von",
+        "canEdit": "Darf bearbeiten",
         "addedBy": "Hinzugefügt von",
         "files": "Dateien",
         "edit": "Bearbeiten",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "Ganzer Workspace",
             "edit": "Bearbeiten",
             "search": "Box oder Coworker suchen",
+            "searchCoworker": "Coworker suchen",
             "empty": "Nichts gefunden.",
             "boxes": "Boxes",
             "coworkers": "Coworker",
@@ -336,6 +338,10 @@
             "remove": "{name} entfernen",
             "summary": "{boxCount, plural, =0 {} one {{boxName}} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} one {{coworkerName}} other {# Coworker}}",
             "nobody": "Noch niemand"
+        },
+        "editors": {
+            "peopleOnly": "Nur Personen",
+            "adminOnly": "Nur ein Admin wählt, welche Coworker ihn bearbeiten dürfen"
         },
         "shareDialog": {
             "title": "{name} im Brain teilen",

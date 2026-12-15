@@ -111,6 +111,11 @@ export async function setBrainSkillAudience(conn: EngineConnection, slug: string
     return request(conn, `${skillPath(slug)}/audience`, { method: 'PUT', body: JSON.stringify({ audience }) }, d => brainSkillSchema.parse(d))
 }
 
+// Editors are engine agent ids.
+export async function setBrainSkillEditors(conn: EngineConnection, slug: string, editors: string[]): Promise<BrainSkill> {
+    return request(conn, `${skillPath(slug)}/editors`, { method: 'PUT', body: JSON.stringify({ editors }) }, d => brainSkillSchema.parse(d))
+}
+
 // How the Brain files the shared folder: tags, who added each file and its Box.
 export async function listBrainFileMeta(conn: EngineConnection): Promise<BrainFileMeta[]> {
     return request(conn, '/brain/files/meta', { method: 'GET' }, d => brainFilesMetaListSchema.parse(d).files)

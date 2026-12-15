@@ -52,7 +52,11 @@ export function keepHidden(current: SkillAudience, next: SkillAudience, visible:
 
 // Engine and hub name a coworker differently: an id without a match (a coworker deleted since, one on
 // no engine yet) is left out.
+export function mapCoworkerIds(coworkers: string[], ids: ReadonlyMap<string, string>): string[] {
+    return coworkers.flatMap(id => (ids.has(id) ? [ids.get(id) as string] : []))
+}
+
 export function mapAudienceCoworkers(audience: SkillAudience, ids: ReadonlyMap<string, string>): SkillAudience {
     if (!audience) return null
-    return { boxes: audience.boxes, coworkers: audience.coworkers.flatMap(id => (ids.has(id) ? [ids.get(id) as string] : [])) }
+    return { boxes: audience.boxes, coworkers: mapCoworkerIds(audience.coworkers, ids) }
 }

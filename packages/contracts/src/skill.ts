@@ -41,14 +41,20 @@ export const brainSkillAudienceSchema = z
     .nullable()
 export type BrainSkillAudience = z.infer<typeof brainSkillAudienceSchema>
 
-// A skill of the Brain: used by the coworkers of its audience, who read it and never write it.
-// `author` follows the Brain's pages (`user:<email>`, `agent:<handle>`), `addedAt` is when it entered
-// the Brain, `updatedAt` its last change. An engine older than the audience sends none: the whole workspace.
+// The coworkers an admin let change what a skill of the Brain says (its body, description and files),
+// never who uses it nor whether it stays: engine agent ids on the engine, the hub's ids on screen.
+const brainSkillEditorsSchema = z.array(z.string().min(1).max(120)).max(500)
+
+// A skill of the Brain: used by the coworkers of its audience, who read it, and written only by its
+// editors. `author` follows the Brain's pages (`user:<email>`, `agent:<handle>`), `addedAt` is when it
+// entered the Brain, `updatedAt` its last change. An engine older than the audience sends none: the
+// whole workspace; one older than the editors sends none: no coworker writes it.
 export const brainSkillSchema = skillSchema.extend({
     author: z.string().nullable(),
     addedAt: z.string(),
     updatedAt: z.string(),
     audience: brainSkillAudienceSchema.default(null),
+    editors: brainSkillEditorsSchema.default([]),
 })
 export type BrainSkill = z.infer<typeof brainSkillSchema>
 export const brainSkillsListSchema = z.object({ skills: z.array(brainSkillSchema) })
@@ -77,6 +83,8 @@ export const brainSkillShareSchema = z.object({
 
 export const brainSkillAudienceUpdateSchema = z.object({ audience: brainSkillAudienceSchema })
 
+export const brainSkillEditorsUpdateSchema = z.object({ editors: brainSkillEditorsSchema })
+
 export function brainSkillReadOnlyError(slug: string): string {
-    return `Skill "${slug}" is shared from the Brain and is read-only here. Ask a person to change it in the Brain, or create a skill of your own under another name.`
+    return `Skill "${slug}" is shared from the Brain and is read-only here. Ask a person to change it in the Brain or to let you edit it, or create a skill of your own under another name.`
 }

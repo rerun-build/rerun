@@ -297,6 +297,7 @@
         "emptyTitle": "У Brain ще немає навичок",
         "emptyDescription": "Напишіть навичку тут або поділіться тією, що вже є в колеги.",
         "usedBy": "Хто використовує",
+        "canEdit": "Може редагувати",
         "addedBy": "Додав",
         "files": "Файли",
         "edit": "Змінити",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "Увесь робочий простір",
             "edit": "Змінити",
             "search": "Шукати Box або колегу",
+            "searchCoworker": "Шукати колегу",
             "empty": "Нічого не знайдено.",
             "boxes": "Boxes",
             "coworkers": "Колеги",
@@ -336,6 +338,10 @@
             "remove": "Прибрати {name}",
             "summary": "{boxCount, plural, =0 {} =1 {{boxName}} other {# Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} =1 {{coworkerName}} one {# колега} few {# колеги} many {# колег} other {# колеги}}",
             "nobody": "Поки нікого"
+        },
+        "editors": {
+            "peopleOnly": "Лише люди",
+            "adminOnly": "Лише адміністратор обирає, які колеги можуть її редагувати"
         },
         "shareDialog": {
             "title": "Поділитися навичкою {name} у Brain",

@@ -36,8 +36,20 @@ function audienceView(audience: SkillAudience, directory: AudienceDirectory, vis
     }
 }
 
+// The coworkers an admin let change what the skill says, among the ones the member can see.
+function editorsView(editors: string[], directory: AudienceDirectory, visible: { coworkers: ReadonlySet<string> }) {
+    return directory.coworkers.filter(coworker => editors.includes(coworker.id) && visible.coworkers.has(coworker.id)).map(coworker => ({ id: coworker.id, name: coworker.name }))
+}
+
 function skillView(skill: BrainSkill, directory: AudienceDirectory, visible: { boxes: ReadonlySet<string>; coworkers: ReadonlySet<string> }) {
-    return { slug: skill.slug, name: skill.name, description: skill.description, author: skill.author, audience: audienceView(skill.audience, directory, visible) }
+    return {
+        slug: skill.slug,
+        name: skill.name,
+        description: skill.description,
+        author: skill.author,
+        audience: audienceView(skill.audience, directory, visible),
+        editors: editorsView(skill.editors, directory, visible),
+    }
 }
 
 // Ids the member named: every one must be a Box or a coworker they can see.

@@ -297,6 +297,7 @@
         "emptyTitle": "Brain 中还没有技能",
         "emptyDescription": "在这里撰写一个，或共享某位同事已有的技能。",
         "usedBy": "使用者",
+        "canEdit": "可编辑",
         "addedBy": "添加者",
         "files": "文件",
         "edit": "编辑",
@@ -328,6 +329,7 @@
             "wholeWorkspace": "整个工作区",
             "edit": "编辑",
             "search": "搜索 Box 或同事",
+            "searchCoworker": "搜索同事",
             "empty": "没有匹配项。",
             "boxes": "Boxes",
             "coworkers": "同事",
@@ -336,6 +338,10 @@
             "remove": "移除 {name}",
             "summary": "{boxCount, plural, =0 {} =1 {{boxName}} other {# 个 Boxes}}{both, select, yes { · } other {}}{coworkerCount, plural, =0 {} =1 {{coworkerName}} other {# 位同事}}",
             "nobody": "暂无"
+        },
+        "editors": {
+            "peopleOnly": "仅限人员",
+            "adminOnly": "只有管理员可以选择哪些同事能编辑它"
         },
         "shareDialog": {
             "title": "将 {name} 共享到 Brain",

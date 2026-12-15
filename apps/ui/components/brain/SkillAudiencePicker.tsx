@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList, CommandSeparator } from '@/components/ui/command'
 import { PICKER_ITEM, PickerSearchRow, useDialogPortal } from '@/components/ui/command-picker'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import type { BrainBox, BrainCoworker } from '@/lib/brain/items'
 import { membersOf, toggleBox, toggleCoworker, toggleEveryone, type SkillAudience } from '@/lib/brain/skill-audience'
 import { BoxIcon, ChevronDownIcon, GlobeIcon, PencilIcon, XIcon } from '@/lib/icons'
@@ -36,22 +37,27 @@ export function useAudienceSummary(directory: AudienceDirectory) {
     }
 }
 
-function AudienceList({ audience, onChange, directory, locked }: { audience: SkillAudience; onChange: (audience: SkillAudience) => void; directory: AudienceDirectory; locked?: string }) {
+// `coworkersOnly` picks coworkers one by one, for the editors of a skill: no whole workspace, no Box.
+type ListProps = { audience: SkillAudience; onChange: (audience: SkillAudience) => void; directory: AudienceDirectory; locked?: string; coworkersOnly?: boolean }
+
+function AudienceList({ audience, onChange, directory, locked, coworkersOnly = false }: ListProps) {
     const t = useTranslations('brain.skills.audience')
     const boxLabel = useBoxLabel()
     const boxOf = (spaceId: string) => directory.boxes.find(box => box.id === spaceId) ?? null
     return (
         <Command>
-            <PickerSearchRow placeholder={t('search')} />
+            <PickerSearchRow placeholder={coworkersOnly ? t('searchCoworker') : t('search')} />
             <CommandList className="max-h-80 border-t border-border/50 pt-1">
                 <CommandEmpty>{t('empty')}</CommandEmpty>
-                <CommandItem value={t('wholeWorkspace')} onSelect={() => onChange(toggleEveryone(audience, locked))} className={PICKER_ITEM}>
-                    <Checkbox size="sm" checked={audience === null} className="pointer-events-none" />
-                    <GlobeIcon className="size-4 text-muted-foreground" />
-                    <span className="flex-1 truncate">{t('wholeWorkspace')}</span>
-                    <span className="text-xs text-muted-foreground">{directory.coworkers.length}</span>
-                </CommandItem>
-                {directory.boxes.length > 0 && (
+                {!coworkersOnly && (
+                    <CommandItem value={t('wholeWorkspace')} onSelect={() => onChange(toggleEveryone(audience, locked))} className={PICKER_ITEM}>
+                        <Checkbox size="sm" checked={audience === null} className="pointer-events-none" />
+                        <GlobeIcon className="size-4 text-muted-foreground" />
+                        <span className="flex-1 truncate">{t('wholeWorkspace')}</span>
+                        <span className="text-xs text-muted-foreground">{directory.coworkers.length}</span>
+                    </CommandItem>
+                )}
+                {!coworkersOnly && directory.boxes.length > 0 && (
                     <>
                         <CommandSeparator className="my-1" />
                         <CommandGroup heading={t('boxes')}>
@@ -66,7 +72,7 @@ function AudienceList({ audience, onChange, directory, locked }: { audience: Ski
                         </CommandGroup>
                     </>
                 )}
-                <CommandSeparator className="my-1" />
+                {!coworkersOnly && <CommandSeparator className="my-1" />}
                 <CommandGroup heading={t('coworkers')}>
                     {directory.coworkers.map(coworker => {
                         const box = boxOf(coworker.spaceId)
@@ -94,16 +100,12 @@ function AudienceList({ audience, onChange, directory, locked }: { audience: Ski
     )
 }
 
-type PopoverProps = {
-    audience: SkillAudience
-    onChange: (audience: SkillAudience) => void
-    directory: AudienceDirectory
-    locked?: string
+type PopoverProps = ListProps & {
     trigger: (open: boolean, ref: Ref<HTMLButtonElement>) => ReactNode
     className?: string
 }
 
-function AudiencePopover({ audience, onChange, directory, locked, trigger, className }: PopoverProps) {
+function AudiencePopover({ audience, onChange, directory, locked, coworkersOnly, trigger, className }: PopoverProps) {
     const [open, setOpen] = useState(false)
     const { triggerRef, container, capture } = useDialogPortal()
     const onOpenChange = (next: boolean) => {
@@ -114,7 +116,7 @@ function AudiencePopover({ audience, onChange, directory, locked, trigger, class
         <Popover open={open} onOpenChange={onOpenChange}>
             <PopoverTrigger asChild>{trigger(open, triggerRef)}</PopoverTrigger>
             <PopoverContent container={container} align="start" className={cn('w-[min(20rem,calc(100vw-2rem))] p-0 pt-2', className)}>
-                <AudienceList audience={audience} onChange={onChange} directory={directory} locked={locked} />
+                <AudienceList audience={audience} onChange={onChange} directory={directory} locked={locked} coworkersOnly={coworkersOnly} />
             </PopoverContent>
         </Popover>
     )
@@ -137,9 +139,20 @@ export function WholeWorkspaceBadge() {
     )
 }
 
+type UsedByProps = {
+    audience: SkillAudience
+    directory: AudienceDirectory
+    editable: boolean
+    onChange: (audience: SkillAudience) => void
+    coworkersOnly?: boolean
+    emptyLabel?: string
+    disabledReason?: string
+}
+
 // The "Used by" of a skill of the Brain: its audience as badges, each with a cross, and the picker.
-// On an engine from before the audience it reads as the whole workspace, with nothing to change.
-export function SkillUsedBy({ audience, directory, editable, onChange }: { audience: SkillAudience; directory: AudienceDirectory; editable: boolean; onChange: (audience: SkillAudience) => void }) {
+// On an engine from before the audience it reads as the whole workspace, with nothing to change. With
+// `coworkersOnly` it is the "Can edit" line, and `disabledReason` shows the picker to whoever may not use it.
+export function SkillUsedBy({ audience, directory, editable, onChange, coworkersOnly, emptyLabel, disabledReason }: UsedByProps) {
     const t = useTranslations('brain.skills.audience')
     const boxLabel = useBoxLabel()
     const boxes = audience ? directory.boxes.filter(box => audience.boxes.includes(box.id)) : []
@@ -174,7 +187,7 @@ export function SkillUsedBy({ audience, directory, editable, onChange }: { audie
                             {coworker.name}
                         </Badge>
                     ))}
-                    {boxes.length === 0 && coworkers.length === 0 && <span className="text-sm text-muted-foreground">{t('nobody')}</span>}
+                    {boxes.length === 0 && coworkers.length === 0 && <span className="text-sm text-muted-foreground">{emptyLabel ?? t('nobody')}</span>}
                 </>
             )}
             {editable && (
@@ -182,12 +195,20 @@ export function SkillUsedBy({ audience, directory, editable, onChange }: { audie
                     audience={audience}
                     onChange={onChange}
                     directory={directory}
+                    coworkersOnly={coworkersOnly}
                     trigger={(_, ref) => (
                         <Button ref={ref} size="xs" variant="ghost" className="text-muted-foreground">
                             <PencilIcon /> {t('edit')}
                         </Button>
                     )}
                 />
+            )}
+            {!editable && disabledReason && (
+                <TooltipDisabledReason reason={disabledReason}>
+                    <Button size="xs" variant="ghost" className="text-muted-foreground" disabled>
+                        <PencilIcon /> {t('edit')}
+                    </Button>
+                </TooltipDisabledReason>
             )}
         </>
     )

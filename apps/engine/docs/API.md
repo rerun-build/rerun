@@ -122,7 +122,8 @@ version the folder is at against the one this build takes it to.
   `agents.deep-effort` (an agent's `effort` and a chat turn's take `xhigh`, `max` and `ultra`),
   `automations.effort` (a schedule and a trigger keep an `effort` of their own, see
   [`POST /agents/:id/schedules`](#post-agentsidschedules)), `brain.skills.audience` (a skill of the Brain has an
-  audience), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
+  audience), `brain.skills.editors` (a skill of the Brain has editors, see
+  [`PUT /brain/skills/:slug/editors`](#put-brainskillsslugeditors)), `hitl.service.target` (the Chief of Staff's `suggest_service` takes the `agentId` of the coworker
   its card connects the apps to, the hub's id that `get_team_status` gives), `agent.backups` (an agent's
   config keeps its own `backups`, see [`PATCH /agents/:id`](#patch-agentsid)), and `desktop`
   only when the desktop packages are installed.
@@ -1658,10 +1659,11 @@ in the `capabilities` of `/health`.
 ### `GET /brain/skills` · `GET /brain/skills/:slug`
 
 ```json
-{ "skills": [ { "slug": "brand-voice", "name": "Brand voice", "description": "...", "body": "...", "files": [], "author": "user:ada@acme.com", "addedAt": "...", "updatedAt": "...", "audience": null } ] }
+{ "skills": [ { "slug": "brand-voice", "name": "Brand voice", "description": "...", "body": "...", "files": [], "author": "user:ada@acme.com", "addedAt": "...", "updatedAt": "...", "audience": null, "editors": [] } ] }
 ```
 
-One skill answers the object alone, `404` for an unknown slug.
+One skill answers the object alone, `404` for an unknown slug. `editors` lists the coworkers (engine agent
+ids) that may change its content; an entry written before them has none.
 
 ### `POST /brain/skills`
 
@@ -1677,6 +1679,13 @@ away from every coworker that used it.
 
 `{ "audience": null | { "boxes": [...], "coworkers": [...] } }`: who uses the skill from now on, ids
 deduplicated. `200` with the skill, `404` for an unknown slug.
+
+### `PUT /brain/skills/:slug/editors`
+
+`{ "editors": [...] }`: the coworkers that change the skill's body, description and bundled files from now
+on, with `skill_edit`, `skill_update`, `skill_write_file` and `skill_delete_file`, ids deduplicated. They
+never delete it nor change its audience. `200` with the skill, `404` for an unknown slug. Announced by the
+capability `brain.skills.editors`.
 
 ### `POST /brain/skills/share`
 

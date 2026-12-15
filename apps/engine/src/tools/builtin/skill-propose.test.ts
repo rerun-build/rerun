@@ -134,6 +134,16 @@ describe('skill_propose', () => {
         expect(await listSessionSkillProposals(id, 'session-2')).toHaveLength(0)
     })
 
+    it('points an editor of a skill of the Brain at skill_edit instead of a proposal', async () => {
+        const { createBrainSkill, setBrainSkillEditors } = await import('../../skills/brain.js')
+        await createBrainSkill({ name: 'Site checks', description: 'Morning walk', body: 'Gates, fences.', author: 'user:ada@acme.test' })
+        await setBrainSkillEditors('site-checks', [id])
+        const result = await propose(otherSession, { ...rule, mode: 'edit', slug: 'site-checks' })
+        expect(result).toContain('you can edit it')
+        expect(result).toContain('skill_edit')
+        expect(await listSessionSkillProposals(id, 'session-2')).toHaveLength(0)
+    })
+
     it('never proposes the same rule twice, in any conversation or any state', async () => {
         const rows = await listSessionSkillProposals(id, 'session-1')
         await transitionSkillProposal(id, rows[0].id, ['proposed'], 'dismissed')

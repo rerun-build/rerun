@@ -3,7 +3,7 @@ import 'server-only'
 import * as engine from '@/lib/engine/client'
 import type { EngineConnection } from '@/lib/engine/types'
 import { AppError } from '@/lib/i18n/action-error'
-import { keepHidden, mapAudienceCoworkers, type SkillAudience } from '@/lib/brain/skill-audience'
+import { keepHidden, mapAudienceCoworkers, mapCoworkerIds, type SkillAudience } from '@/lib/brain/skill-audience'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany } from '@/supabase/supabase-helpers'
 import type { BrainSkill } from '@rerun/contracts'
@@ -31,9 +31,10 @@ export async function readAudienceDirectory(workspaceId: number): Promise<Audien
 const engineToHub = (directory: AudienceDirectory) => new Map(directory.coworkers.map(coworker => [coworker.engineAgentId, coworker.id]))
 const hubToEngine = (directory: AudienceDirectory) => new Map(directory.coworkers.map(coworker => [coworker.id, coworker.engineAgentId]))
 
-// The skill as the screen reads it: its audience in the hub's ids.
+// The skill as the screen reads it: its audience and its editors in the hub's ids.
 export function hubSkillOf(skill: BrainSkill, directory: AudienceDirectory): BrainSkill {
-    return { ...skill, audience: mapAudienceCoworkers(skill.audience, engineToHub(directory)) }
+    const ids = engineToHub(directory)
+    return { ...skill, audience: mapAudienceCoworkers(skill.audience, ids), editors: mapCoworkerIds(skill.editors, ids) }
 }
 
 export function engineAudienceOf(audience: SkillAudience, directory: AudienceDirectory): SkillAudience {
@@ -42,6 +43,14 @@ export function engineAudienceOf(audience: SkillAudience, directory: AudienceDir
 
 export async function requireSkillAudience(conn: EngineConnection): Promise<void> {
     if (!(await engine.supportsBrainSkillAudience(conn))) throw new AppError('brainSkillAudienceOutdated')
+}
+
+// Saves which coworkers may change what a skill says, in the hub's ids. Only an admin calls it, and an
+// admin sees every coworker: the list is taken as it is.
+export async function saveSkillEditors(params: { conn: EngineConnection; workspaceId: number; slug: string; editors: string[] }): Promise<BrainSkill> {
+    if (!(await engine.supportsBrainSkillEditors(params.conn))) throw new AppError('brainSkillEditorsOutdated')
+    const directory = await readAudienceDirectory(params.workspaceId)
+    return hubSkillOf(await engine.setBrainSkillEditors(params.conn, params.slug, mapCoworkerIds(params.editors, hubToEngine(directory))), directory)
 }
 
 // Saves who uses a skill, in the hub's ids. The Boxes and coworkers the person cannot see keep their
