@@ -56,6 +56,12 @@ describe('hubTools', () => {
         ['rerun_hub_list_published', {}, 'list_published', {}],
         ['rerun_hub_show_published', { slug: 'command-center-k3m9xqw7pt' }, 'show_published', { slug: 'command-center-k3m9xqw7pt' }],
         ['rerun_hub_search_docs', { query: 'webhook trigger token' }, 'search_docs', { query: 'webhook trigger token' }],
+        [
+            'rerun_hub_email_send',
+            { to: ['jane@acme.com'], subject: 'Pipeline review', text: 'I will join.', inReplyTo: '<m1@acme.com>', references: '<m0@acme.com>' },
+            'email_send',
+            { to: ['jane@acme.com'], cc: undefined, subject: 'Pipeline review', text: 'I will join.', inReplyTo: '<m1@acme.com>', references: '<m0@acme.com>' },
+        ],
         ['rerun_hub_list_threads', {}, 'list_threads', { before: undefined }],
         ['rerun_hub_archive_thread', { sessionId: 'old-test' }, 'archive_thread', { sessionId: 'old-test', automation: undefined, currentSessionId: 'session-now' }],
         ['rerun_hub_archive_thread', { sessionId: 'old-run', automation: true }, 'archive_thread', { sessionId: 'old-run', automation: true, currentSessionId: 'session-now' }],
@@ -83,7 +89,7 @@ describe('hubTools', () => {
         expect(foremanToolNames.filter(name => name.includes('board'))).toEqual([])
     })
 
-    it('exposes exactly the catalog, board, publishing, documentation and thread tools', () => {
+    it('exposes exactly the catalog, board, publishing, documentation, email and thread tools', () => {
         expect(Object.keys(tools)).toEqual([
             'rerun_hub_service_search',
             'rerun_hub_service_details',
@@ -97,6 +103,7 @@ describe('hubTools', () => {
             'rerun_hub_list_published',
             'rerun_hub_show_published',
             'rerun_hub_search_docs',
+            'rerun_hub_email_send',
             'rerun_hub_list_threads',
             'rerun_hub_archive_thread',
         ])

@@ -112,6 +112,19 @@ export function hubTools(ctx: RunContext): ToolSet {
             inputSchema: z.object({ query: z.string().describe('e.g. "webhook trigger token"') }),
             execute: ({ query }) => call('search_docs', { query }),
         }),
+        rerun_hub_email_send: tool({
+            description:
+                'Send an email from your own address, under your own name: a new mail, or an answer in the thread of one you received (pass its `messageId` as `inReplyTo` and its `references`, and its sender as `to`). Plain text. Write as yourself, never as a person of the workspace, and only to people the task is about.',
+            inputSchema: z.object({
+                to: z.array(z.string()).min(1).describe('Recipient addresses.'),
+                cc: z.array(z.string()).optional().describe('Addresses in copy.'),
+                subject: z.string().describe('The subject. An answer keeps the subject of the mail it answers.'),
+                text: z.string().describe('The body, in plain text.'),
+                inReplyTo: z.string().optional().describe('The `messageId` of the mail you answer, as it came, e.g. <abc@example.com>.'),
+                references: z.string().optional().describe('The `references` of the mail you answer, as it came.'),
+            }),
+            execute: ({ to, cc, subject, text, inReplyTo, references }) => call('email_send', { to, cc, subject, text, inReplyTo, references }),
+        }),
         rerun_hub_list_threads: tool({
             description: 'List your threads, newest first, archived ones left out. Pass `before` from the answer for older ones.',
             inputSchema: z.object({ before: z.string().optional() }),
