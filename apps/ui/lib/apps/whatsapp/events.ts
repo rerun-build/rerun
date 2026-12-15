@@ -1,6 +1,7 @@
 import type { AttachmentSummary } from '@/lib/apps/attachments'
 import type { AttachmentRef } from '@/lib/apps/linkup/client'
 import { WAKE_ACCOUNT_HINT, type EnvelopeKind, type LinkupEnvelope, type WakeAccount } from '@/lib/apps/linkup/envelope'
+import { messageTypeOf, type InboundMessage } from './chat-access'
 import { WAKE_EVENT_LABELS, type WakeEvent } from './wake-events'
 
 // What a WhatsApp delivery means to the coworkers woken by it. Linkup documents the LinkedIn shape
@@ -45,6 +46,11 @@ function conversationOf(envelope: LinkupEnvelope): { conversationId: string | nu
 export function senderNumber(envelope: LinkupEnvelope): string | null {
     const { conversationId, groupChat } = conversationOf(envelope)
     return numberOf(envelope.event.sender?.phone_number ?? envelope.event.sender?.jid) ?? (groupChat ? null : numberOf(conversationId ?? undefined))
+}
+
+// The chat, kind and words of a message, which each coworker's access is checked against.
+export function inboundMessage(envelope: LinkupEnvelope): InboundMessage {
+    return { chatId: conversationOf(envelope).conversationId, type: messageTypeOf(envelope.event.attachments ?? []), text: envelope.event.message_text ?? '' }
 }
 
 // What the coworker reads in its trigger payload: who wrote, from which number, and what. The

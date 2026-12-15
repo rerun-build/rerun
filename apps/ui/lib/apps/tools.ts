@@ -43,6 +43,9 @@ export type AppTool<Q extends string = string, S extends string = string> = {
     // Defaults and caps applied after the agent's arguments, so an agent cannot ask for a page of
     // a thousand profiles in one call.
     clamp?: Record<string, { default: number; max: number }>
+    // Sends nothing and changes nothing anyone sees: the only tools a coworker set to read an
+    // account only keeps.
+    reads?: true
 } & (
     // One Linkup action, or a tool that is more than one, run by the hub in place of `action`.
     | { category: LinkupCategory; action: string; run?: AppToolRun }

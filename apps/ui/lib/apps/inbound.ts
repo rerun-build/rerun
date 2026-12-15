@@ -9,6 +9,7 @@ import { DAILY_WAKE_LIMIT, dayKey } from '@/lib/apps/quotas'
 import { linkupApp, linkupSlugs } from '@/lib/apps/registry'
 import { routedSubscribers, type SenderRouting } from '@/lib/apps/routing'
 import { isAppSlug, type AppSlug } from '@/lib/apps/types'
+import { accessOfRow, CHAT_ACCESS_COLUMNS, wakesOnChatAndType, wakesOnKeywords } from '@/lib/apps/whatsapp/chat-access'
 import { fireTrigger } from '@/lib/engine/client'
 import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 
@@ -33,13 +34,16 @@ export async function connectionForAccount(supabase: Client, accountId: string):
     return { ...row, app_slug: row.app_slug }
 }
 
-async function senderRoutingOf(supabase: Client, connectionId: string): Promise<SenderRouting> {
+// A coworker that does not wake on messages chose its chats to read them, not to answer them: it
+// takes none of them from anyone else.
+async function senderRoutingOf(supabase: Client, connectionId: string, awake: { agent_id: string; allowed_chats: string[] | null }[]): Promise<SenderRouting> {
     const [{ data: routes }, { data: connection }] = await Promise.all([
         selectMany(supabase, 'app_connection_routes', ['sender_number', 'agent_id'] as const, { connection_id: connectionId }),
         selectMaybeSingle(supabase, 'app_connections', ['unlisted_agent_id', 'ignore_unlisted'] as const, { id: connectionId }),
     ])
     return {
         routes: (routes ?? []).map(route => ({ senderNumber: route.sender_number, agentId: route.agent_id })),
+        chatRoutes: awake.flatMap(binding => (binding.allowed_chats ?? []).map(chatId => ({ chatId, agentId: binding.agent_id }))),
         unlistedAgentId: connection?.unlisted_agent_id ?? null,
         ignoreUnlisted: connection?.ignore_unlisted ?? false,
     }
@@ -50,13 +54,18 @@ async function wakeSubscribers(supabase: Client, connection: InboundConnection, 
     const { data: app } = await selectMaybeSingle(supabase, 'workspace_apps', ['status'] as const, { workspace_id: connection.workspace_id, app_slug: connection.app_slug })
     if (app?.status !== 'active' || connection.status !== 'connected') return 0
 
-    const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['agent_id', 'wake_on_events', 'trigger_slug', 'trigger_token'] as const, { connection_id: connection.id })
+    const { data: bindings } = await selectMany(supabase, 'app_connection_agents', ['agent_id', 'wake_on_events', 'trigger_slug', 'trigger_token', ...CHAT_ACCESS_COLUMNS] as const, { connection_id: connection.id })
     const awake = (bindings ?? []).filter(binding => binding.wake_on_events.includes(event) && binding.trigger_slug && binding.trigger_token)
     const definition = linkupApp(connection.app_slug)
-    const subscribers = definition.senderNumber && awake.length > 0 ? routedSubscribers(awake, await senderRoutingOf(supabase, connection.id), definition.senderNumber(envelope)) : awake
-    if (subscribers.length === 0) return 0
+    const message = definition.chatAccess?.messageOf(envelope) ?? null
+    const routed = definition.senderNumber && awake.length > 0 ? routedSubscribers(awake, await senderRoutingOf(supabase, connection.id, awake), definition.senderNumber(envelope), message?.chatId ?? null) : awake
+    // What each coworker asked to be woken by: its chats and kinds of message now, its keywords once
+    // the voice notes are words. Nothing it did not ask for reaches the model, and no voice note is
+    // transcribed for nobody.
+    const reached = message ? routed.filter(binding => wakesOnChatAndType(accessOfRow(binding), message)) : routed
+    if (reached.length === 0) return 0
 
-    const { data: agents } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'disabled_at'] as const, { id: subscribers.map(binding => binding.agent_id) })
+    const { data: agents } = await selectMany(supabase, 'agents', ['id', 'engine_agent_id', 'disabled_at'] as const, { id: reached.map(binding => binding.agent_id) })
     const agentById = new Map((agents ?? []).map(agent => [agent.id, agent]))
     const conn = await getWorkspaceConnection(connection.workspace_id)
     const attachments = await summarizeAttachments({
@@ -66,6 +75,9 @@ async function wakeSubscribers(supabase: Client, connection: InboundConnection, 
         base: definition.attachmentBase(envelope),
         budgetMs: TRANSCRIBE_BUDGET_MS,
     })
+    const words = message ? [message.text, ...attachments.map(attachment => attachment.transcript ?? '')].join('\n') : ''
+    const subscribers = message ? reached.filter(binding => wakesOnKeywords(accessOfRow(binding), words)) : reached
+    if (subscribers.length === 0) return 0
     const body = JSON.stringify(definition.wakePayload(event, envelope, { label: connection.label, id: connection.provider_member_id }, attachments))
     const fireTimeoutMs = Math.max(MIN_FIRE_TIMEOUT_MS, FIRE_TIMEOUT_MS - (Date.now() - startedAt))
     const day = dayKey(new Date())

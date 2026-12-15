@@ -7,6 +7,7 @@ import * as linkedinQuotas from './linkedin/quotas'
 import { LINKEDIN_SCOPES, LINKEDIN_TOOLS } from './linkedin/tools'
 import { deleteAccount, type LinkupError, type LinkupPlatform } from './linkup/client'
 import { WHATSAPP_WEBHOOK_EVENTS, whatsappProfile, whatsappSessionClosed, whatsappSignInRefusal } from './whatsapp/connect'
+import type { InboundMessage } from './whatsapp/chat-access'
 import * as whatsappEvents from './whatsapp/events'
 import * as whatsappQuotas from './whatsapp/quotas'
 import { WHATSAPP_SCOPES, WHATSAPP_TOOLS } from './whatsapp/tools'
@@ -52,6 +53,10 @@ export type LinkupApp = PaidApp & {
     attachmentBase(envelope: LinkupEnvelope): AttachmentRef
     // Who wrote, for an app whose account routes each sender to a coworker of their own.
     senderNumber?(envelope: LinkupEnvelope): string | null
+    // For an account that holds someone's private chats: each coworker reads only the chats it is
+    // given, is woken only by the messages it asked for, and may be set to read only
+    // (whatsapp/chat-access.ts). The chat, kind and words of a message, which that is checked on.
+    chatAccess?: { messageOf(envelope: LinkupEnvelope): InboundMessage }
     wakeTrigger: { name: string; description(brandName: string): string; prompt(events: string[]): string }
     // What the account is called in the app, and the id that tells one person from another across
     // reconnects: the free trial is claimed on it.
@@ -105,6 +110,7 @@ const APPS: Record<AppSlug, AppDefinition> = {
         wakePayload: whatsappEvents.wakePayload,
         attachmentBase: whatsappEvents.attachmentBase,
         senderNumber: whatsappEvents.senderNumber,
+        chatAccess: { messageOf: whatsappEvents.inboundMessage },
         wakeTrigger: { name: 'WhatsApp messages', description: brandName => `Created by WhatsApp Pro. Fired by ${brandName} when a message reaches the WhatsApp number.`, prompt: whatsappEvents.wakeTriggerPrompt },
         profile: whatsappProfile,
         signInRefusal: whatsappSignInRefusal,
