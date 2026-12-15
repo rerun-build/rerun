@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "订阅前可以先试用吗？",
-                "answer": "白标本身没有免费试用。想了解智能体如何工作，可以先开通一个普通的 Rerun 工作区并使用其免费试用：如果之后订阅白标，我们会应您的要求把该工作区迁入您的组织。"
+                "answer": "可以：免费 {days} 天，含一个客户工作区，需绑定银行卡。试用结束前不会收取任何费用，您也可以在此之前从控制台取消。试用结束后，您选择的客户工作区按月计费；如果您提前付款以全部开通，则立即计费。"
             },
             "oneClient": {
                 "question": "可以只从一位客户开始吗？",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "白标定价，按客户计算。",
-        "lead": "在其上运行的客户越多，每位客户的成本越低。选择您有多少位客户，即可开始：订阅后您的组织立即开通。",
+        "lead": "在其上运行的客户越多，每位客户的成本越低。选择您有多少位客户，并开始免费试用：{days} 天，含一个客户工作区，试用结束前不收取任何费用。",
         "costAnswer": "按客户工作区定价，按月计费，{min} 个工作区起：{min} 个时每个 {start}，每多一个工作区便宜 {firstStep}，直到 {breakAt} 个时降至 {breakPrice}，之后每多一个便宜 {secondStep}，从 {floorFrom} 个起降至 {floor}。每个工作区都按您达到的数量所对应的价格付费：{exampleCount} 个工作区每个 {examplePrice}，每月共 {exampleTotal}。",
         "card": {
             "title": "白标",
@@ -387,7 +387,7 @@
             "perMonth": "/月",
             "total": "{count, plural, other {# 位客户}}，每月 <total></total>",
             "totalAtLeast": "{count, plural, other {# 位客户}}，每月 <total></total>，每多一位 {price}",
-            "start": "立即开始",
+            "start": "开始我的免费试用",
             "included": {
                 "label": "您将获得",
                 "brand": "<b>您的网址、配色和标志</b>：客户永远看不到 Rerun",

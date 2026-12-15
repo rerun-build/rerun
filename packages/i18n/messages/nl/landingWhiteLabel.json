@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Kan ik het proberen voordat ik me abonneer?",
-                "answer": "De white label zelf heeft geen gratis proefperiode. Om te zien hoe de agents werken, start je een gewone Rerun-workspace met de gratis proefperiode: abonneer je daarna op de white label, dan verplaatsen we die workspace op verzoek naar je organisatie."
+                "answer": "Ja: {days} dagen gratis met één klantworkspace, kaart vereist. Er wordt niets afgeschreven vóór het einde van de proefperiode en je kunt eerder opzeggen via je console. Na afloop worden de klantworkspaces die je hebt gekozen elke maand gefactureerd, of meteen als je eerder betaalt om ze allemaal te openen."
             },
             "oneClient": {
                 "question": "Kan ik met één klant beginnen?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "White label-prijzen, per klant.",
-        "lead": "Hoe meer klanten je erop laat draaien, hoe minder elke klant kost. Kies hoeveel je er hebt en begin: je organisatie opent zodra je je abonneert.",
+        "lead": "Hoe meer klanten je erop laat draaien, hoe minder elke klant kost. Kies hoeveel je er hebt en start je gratis proefperiode: {days} dagen met één klantworkspace, niets afgeschreven vóór het einde.",
         "costAnswer": "Een prijs per klantworkspace, maandelijks gefactureerd, vanaf {min} workspaces: {start} per stuk bij {min}, {firstStep} minder voor elke workspace die je toevoegt tot {breakPrice} bij {breakAt}, daarna {secondStep} minder voor elke extra workspace, tot {floor} vanaf {floorFrom}. Elke workspace betaalt de prijs van het aantal dat je bereikt: {exampleCount} workspaces kosten {examplePrice} per stuk, {exampleTotal} per maand.",
         "card": {
             "title": "White label",
@@ -387,7 +387,7 @@
             "perMonth": "/maand",
             "total": "<total></total> per maand voor {count, plural, one {# klant} other {# klanten}}",
             "totalAtLeast": "<total></total> per maand voor {count, plural, one {# klant} other {# klanten}}, daarna {price} voor elke extra klant",
-            "start": "Aan de slag",
+            "start": "Mijn gratis proefperiode starten",
             "included": {
                 "label": "Wat je krijgt",
                 "brand": "<b>Jouw url, kleuren en logo</b>: je klanten zien Rerun nooit",

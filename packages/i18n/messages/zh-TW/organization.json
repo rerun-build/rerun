@@ -50,7 +50,8 @@
         "board": "{count, plural, other {{name} 的看板，# 位同事}}",
         "credit": "{count, plural, other {{amount} 點，{runway}}}",
         "unnamed": "未命名工作區",
-        "ownAi": "自有 AI · 未給點數"
+        "ownAi": "自有 AI · 未給點數",
+        "limitReachedTrial": "{max, plural, other {免費試用最多包含 # 個工作區}}。請在「帳單」中立即付款，以開通其餘工作區。"
     },
     "create": {
         "title": "新增工作區",
@@ -726,29 +727,37 @@
                 "clients": "每位客戶一個工作區與一台專屬機器",
                 "team": "您的團隊可進入每個客戶工作區，客戶看不到",
                 "credit": "另行購買的模型點數，$20 起"
-            }
+            },
+            "dueToday": "今日應付",
+            "trialTerms": "免費 {days} 天，含 {count, plural, other {# 個客戶工作區}}，需綁定信用卡。之後自 {date} 起按月以美元計費，不含稅。在此之前取消，不會收取任何費用。"
         },
         "owned": {
             "title": "您已經在經營 {name}",
             "description": "從其主控台擴充：更多工作區、客戶的點數、您的品牌與您的團隊。",
             "open": "開啟主控台"
-        }
+        },
+        "submitTrial": "開始我的免費試用"
     },
     "startDone": {
         "title": "正在開啟您的組織",
-        "pending": "您的付款已完成。您的組織將在幾秒內開通。",
+        "pending": "一切就緒。您的組織將在幾秒內開通。",
         "slow": {
             "title": "花的時間比平常久",
-            "description": "您的付款安全無虞，組織會自動開通。準備好時我們會寄信通知您，也可以<contact>與我們聯絡</contact>。"
+            "description": "不會遺失任何內容，您的組織會自動開通。準備好後我們會以電子郵件通知您，您也可以<contact>聯絡我們</contact>。"
         },
         "failed": {
             "title": "目前無法檢查您的組織",
-            "description": "您的付款安全無虞。請稍後重新整理此頁面，或<contact>與我們聯絡</contact>。"
+            "description": "不會遺失任何內容。請稍後重新整理此頁面，或<contact>聯絡我們</contact>。"
         },
         "canceled": {
             "title": "付款已取消",
             "description": "尚未扣款。",
             "back": "返回表單"
+        },
+        "trialUsed": {
+            "title": "此信用卡已使用過免費試用",
+            "description": "未收取任何費用，也未開通組織。您可以使用同一張信用卡訂閱，首月費用今天支付。",
+            "back": "訂閱"
         }
     },
     "billing": {
@@ -759,7 +768,8 @@
             "active": "使用中",
             "past_due": "待付款",
             "canceling": "已取消",
-            "ended": "已結束"
+            "ended": "已結束",
+            "trialing": "免費試用"
         },
         "seats": "{count, plural, other {# 個客戶工作區}}",
         "running": "{count, plural, =0 {尚無運作中的工作區} other {# 個運作中}}，不含已封存的",
@@ -790,7 +800,12 @@
         "manual": {
             "title": "由我們的團隊計費",
             "description": "您的組織由我們的團隊開立帳單。如需變更方案，請寫信至 <email></email>。"
-        }
+        },
+        "trialEnds": "免費試用至 {date}",
+        "trialHint": "在此之前僅有一個客戶工作區。您選擇的工作區將在當天計費，除非您提前在「信用卡與帳單」中取消。",
+        "cancelingTrialHint": "不會收取任何費用。您的客戶工作區會在當天停止，並於 30 天後刪除。",
+        "payNowLead": "{count, plural, other {今天就開通您的 # 個客戶工作區}}，無需等到試用結束。",
+        "payNow": "立即付款"
     },
     "seats": {
         "title": "客戶工作區",
@@ -808,7 +823,12 @@
         "unchanged": "請選擇其他數量",
         "max": "超過 {max} 個？<call>與我們的團隊聯絡</call>。",
         "pay": "支付 {amount}",
-        "confirm": "確認"
+        "confirm": "確認",
+        "trial": {
+            "title": "立即付款",
+            "description": "結束免費試用，並開通您付費的所有客戶工作區。",
+            "due": "您的免費試用即將結束：今天將扣款 {amount}（含稅），之後每月扣款。"
+        }
     },
     "billingNotice": {
         "past_due": {
@@ -825,6 +845,11 @@
             "title": "您的訂閱已結束",
             "description": "您的客戶工作區已封存，並將於 {date} 刪除。",
             "action": "重新訂閱"
+        },
+        "trialing": {
+            "title": "免費試用至 {date}",
+            "description": "{max, plural, other {# 個工作區}}中已使用 {taken} 個。立即付款，開通您選擇的所有工作區。",
+            "action": "立即付款"
         }
     },
     "access": {
@@ -1246,5 +1271,10 @@
             "hint": "每月計入您的 White Label 帳單。您的客戶最多可使用您提供的數量，使用您的品牌。",
             "hintManual": "每月計入您的合約帳單。您的客戶最多可使用您提供的數量，使用您的品牌。"
         }
+    },
+    "trialEnd": {
+        "title": "結束您的免費試用？",
+        "description": "這超出了免費試用的範圍。您的試用將立即結束，今天將為您選擇的所有客戶工作區和這次變更扣款 {amount}（含稅）。",
+        "confirm": "支付 {amount}"
     }
 }

@@ -12,6 +12,9 @@ export const CONSOLE_BRAND_THEME = `${CONSOLE_HOME}/brand/theme`
 export const START_PATH = `${CONSOLE_HOME}/start`
 export const START_DONE_PATH = `${START_PATH}/done`
 
+// The sign-up again, without the trial its card already had, for the workspaces it chose.
+export const startWithoutTrialPath = (workspaces: number) => `${START_PATH}?${new URLSearchParams({ workspaces: String(workspaces), trial: '0' })}`
+
 export const consoleWorkspacePath = (workspaceId: number) => `${CONSOLE_HOME}/workspaces/${workspaceId}`
 
 // A page that belongs to none of the others is one of a workspace.

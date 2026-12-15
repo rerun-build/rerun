@@ -28,6 +28,8 @@ type WorkspacesViewProps = {
     maxWorkspaces: number
     // Room is bought from the page of a new workspace, past the maximum.
     canAddPlace?: boolean
+    // On its free trial: the maximum is the trial's, lifted by paying.
+    trialing?: boolean
     reserveMicros: number
     block: WriteBlock | null
     resendingId: number | null
@@ -35,7 +37,7 @@ type WorkspacesViewProps = {
     onResend: (workspace: ConsoleWorkspace) => void
 }
 
-export function WorkspacesView({ workspaces, maxWorkspaces, canAddPlace = false, reserveMicros, block, resendingId, onAddCredit, onResend }: WorkspacesViewProps) {
+export function WorkspacesView({ workspaces, maxWorkspaces, canAddPlace = false, trialing = false, reserveMicros, block, resendingId, onAddCredit, onResend }: WorkspacesViewProps) {
     const t = useTranslations('organization.workspaces')
     const tCredit = useTranslations('organization.credit')
     const tFirstVisit = useTranslations('organization.firstVisit')
@@ -56,7 +58,7 @@ export function WorkspacesView({ workspaces, maxWorkspaces, canAddPlace = false,
                     actions={
                         <>
                             <Search label={t('search')} value={query} onChange={setQuery} className="w-44 sm:w-56" />
-                            <NewWorkspaceButton reason={blockReason ?? (full ? t('limitReached', { max: maxWorkspaces }) : undefined)} />
+                            <NewWorkspaceButton reason={blockReason ?? (full ? t(trialing ? 'limitReachedTrial' : 'limitReached', { max: maxWorkspaces }) : undefined)} />
                         </>
                     }
                 />

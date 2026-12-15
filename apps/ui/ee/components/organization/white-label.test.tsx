@@ -22,6 +22,7 @@ describe('the console’s Billing', () => {
         machinesCents: 0,
         monthlyCents: 15_000,
         periodEnd: '2027-01-01T00:00:00.000Z',
+        trialEndsAt: null,
         cancelAt: null,
         endedAt: null,
         deletionAt: null,
@@ -63,6 +64,18 @@ describe('the console’s Billing', () => {
         await render(<BillingView billing={stripe({ status: 'past_due' })} block={null} {...handlers()} />)
         expect(button('Change')!.disabled).toBe(true)
         expect(text()).toContain('Payment due')
+    })
+
+    it('says when the trial ends and opens the payment that ends it, on the workspaces it chose', async () => {
+        const actions = { ...handlers(), onQuote: vi.fn(async () => ({ ok: true as const, quote: { seats: 12, direction: 'up' as const, endsTrial: true, dueNowCents: 21_600, nextMonthlyCents: 21_600, periodEnd: null } })) }
+        await render(<BillingView billing={stripe({ status: 'trialing', seats: 12, activeWorkspaces: 1, trialEndsAt: '2026-12-19T00:00:00.000Z' })} block={null} {...actions} />)
+        expect(text()).toContain('Free trial until')
+        expect(text()).toContain('Open your 12 client workspaces today')
+        await act(async () => button('Pay now')!.click())
+        await act(async () => new Promise(resolve => setTimeout(resolve, 400)))
+        expect(actions.onQuote).toHaveBeenCalledWith(12)
+        expect(text()).toContain('Your free trial ends now: $216 is charged today')
+        expect(button('Pay $216')!.disabled).toBe(false)
     })
 
     it('takes a cancellation back', async () => {

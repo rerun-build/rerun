@@ -43,7 +43,7 @@ const loadConsoleChangelog = async (): Promise<ChangelogFeed> => {
 type ConsoleFrameProps = { organization: OrganizationIdentity; hosted: boolean; children: ReactNode }
 
 export function ConsoleFrame({ organization, hosted, children }: ConsoleFrameProps) {
-    const { userId, suspended, billingNotice, role, viewer, workspaces, reserveMicros } = useConsole()
+    const { userId, suspended, billingNotice, role, viewer, workspaces, reserveMicros, placesTaken, maxWorkspaces } = useConsole()
     const pathname = usePathname()
     const workspaceId = consoleWorkspaceIdOf(pathname)
     const current = workspaces.find(workspace => workspace.id === workspaceId)
@@ -56,6 +56,7 @@ export function ConsoleFrame({ organization, hosted, children }: ConsoleFramePro
             hrefs={hrefsOf(hosted, role === 'owner')}
             suspended={suspended}
             billingNotice={billingNotice}
+            places={{ taken: placesTaken, max: maxWorkspaces }}
             viewer={viewer}
             reserveMicros={reserveMicros}
             alerts={countAlerts(workspaces)}

@@ -50,7 +50,8 @@
         "board": "{count, plural, one {Board de {name}, # coworker} other {Board de {name}, # coworkers}}",
         "credit": "{count, plural, one {{amount} crédito, {runway}} other {{amount} créditos, {runway}}}",
         "unnamed": "Workspace sem nome",
-        "ownAi": "IA própria · nenhum crédito dado"
+        "ownAi": "IA própria · nenhum crédito dado",
+        "limitReachedTrial": "{max, plural, one {O teste grátis inclui # workspace} other {O teste grátis inclui # workspaces}}. Pague agora em Cobrança para abrir os outros."
     },
     "create": {
         "title": "Novo workspace",
@@ -726,29 +727,37 @@
                 "clients": "Um workspace e uma máquina privada por cliente",
                 "team": "Sua equipe em cada workspace de cliente, invisível para ele",
                 "credit": "Crédito de modelos comprado à parte, a partir de $20"
-            }
+            },
+            "dueToday": "A pagar hoje",
+            "trialTerms": "Grátis por {days} dias com {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, cartão obrigatório. Depois cobrado todo mês em dólares americanos a partir de {date}, sem impostos. Cancele antes e nada é cobrado."
         },
         "owned": {
             "title": "Você já tem {name}",
             "description": "Faça-a crescer pelo console: mais workspaces, crédito para seus clientes, sua marca e sua equipe.",
             "open": "Abrir o console"
-        }
+        },
+        "submitTrial": "Começar meu teste grátis"
     },
     "startDone": {
         "title": "Abrindo sua organização",
-        "pending": "Seu pagamento foi aprovado. Sua organização abre em alguns segundos.",
+        "pending": "Tudo pronto. Sua organização abre em alguns segundos.",
         "slow": {
             "title": "Está demorando mais que o normal",
-            "description": "Seu pagamento está seguro e sua organização vai abrir sozinha. Avisamos por e-mail quando estiver pronta, ou <contact>escreva para nós</contact>."
+            "description": "Nada se perde e sua organização vai abrir sozinha. Avisamos por e-mail quando estiver pronta, ou <contact>escreva para nós</contact>."
         },
         "failed": {
             "title": "Não conseguimos verificar sua organização agora",
-            "description": "Seu pagamento está seguro. Recarregue esta página em instantes, ou <contact>escreva para nós</contact>."
+            "description": "Nada se perde. Recarregue esta página em instantes, ou <contact>escreva para nós</contact>."
         },
         "canceled": {
             "title": "Pagamento cancelado",
             "description": "Nada foi cobrado.",
             "back": "Voltar ao formulário"
+        },
+        "trialUsed": {
+            "title": "Este cartão já teve um teste grátis",
+            "description": "Nada foi cobrado e nenhuma organização foi aberta. Você pode assinar com o mesmo cartão, com o primeiro mês pago hoje.",
+            "back": "Assinar"
         }
     },
     "billing": {
@@ -759,7 +768,8 @@
             "active": "Ativa",
             "past_due": "Pagamento pendente",
             "canceling": "Cancelada",
-            "ended": "Encerrada"
+            "ended": "Encerrada",
+            "trialing": "Teste grátis"
         },
         "seats": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
         "running": "{count, plural, =0 {Nenhum em execução ainda} one {# em execução} other {# em execução}}, sem contar os arquivados",
@@ -790,7 +800,12 @@
         "manual": {
             "title": "Cobrada pela nossa equipe",
             "description": "Sua organização é faturada pela nossa equipe. Escreva para <email></email> para alterar seu plano."
-        }
+        },
+        "trialEnds": "Teste grátis até {date}",
+        "trialHint": "Um workspace de cliente até lá. Os workspaces que você escolheu são cobrados nesse dia, a menos que você cancele antes em Cartão e faturas.",
+        "cancelingTrialHint": "Nada é cobrado. O workspace do seu cliente é parado nesse dia e apagado 30 dias depois.",
+        "payNowLead": "{count, plural, one {Abra hoje o seu # workspace de cliente} other {Abra hoje os seus # workspaces de clientes}}, sem esperar o fim do teste.",
+        "payNow": "Pagar agora"
     },
     "seats": {
         "title": "Workspaces de clientes",
@@ -808,7 +823,12 @@
         "unchanged": "Escolha outro número",
         "max": "Mais de {max}? <call>Fale com nossa equipe</call>.",
         "pay": "Pagar {amount}",
-        "confirm": "Confirmar"
+        "confirm": "Confirmar",
+        "trial": {
+            "title": "Pagar agora",
+            "description": "Encerre o teste grátis e abra todos os workspaces de clientes que você paga.",
+            "due": "Seu teste grátis termina agora: {amount} são cobrados hoje, com impostos, e depois todo mês."
+        }
     },
     "billingNotice": {
         "past_due": {
@@ -825,6 +845,11 @@
             "title": "Sua assinatura terminou",
             "description": "Os workspaces dos seus clientes estão arquivados e serão apagados em {date}.",
             "action": "Assinar de novo"
+        },
+        "trialing": {
+            "title": "Teste grátis até {date}",
+            "description": "{taken} de {max, plural, one {# workspace usado} other {# workspaces usados}}. Pague agora para abrir todos os workspaces que você escolheu.",
+            "action": "Pagar agora"
         }
     },
     "access": {
@@ -1246,5 +1271,10 @@
             "hint": "Somado todo mês à sua fatura white label. Seu cliente usa até o que você der, com a sua marca.",
             "hintManual": "Somado todo mês à fatura do seu contrato. Seu cliente usa até o que você der, com a sua marca."
         }
+    },
+    "trialEnd": {
+        "title": "Encerrar seu teste grátis?",
+        "description": "Isso passa do que o teste grátis inclui. Seu teste termina agora e {amount} são cobrados hoje, com impostos, por cada workspace de cliente escolhido e por esta mudança.",
+        "confirm": "Pagar {amount}"
     }
 }

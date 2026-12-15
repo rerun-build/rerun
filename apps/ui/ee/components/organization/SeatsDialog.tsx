@@ -32,6 +32,8 @@ type SeatsFormProps = {
     initial?: number
     // The Pro apps accounts it gives its workspaces and their larger machines, on the same monthly bill.
     addOnsCents?: number
+    // On the free trial: paying ends it, on the count it chose or another one.
+    endsTrial?: boolean
     onQuote: (seats: number) => Promise<ConsoleResult<{ quote: SeatsQuote }>>
     onChange: (seats: number) => Promise<ConsoleResult>
 }
@@ -45,8 +47,9 @@ export function SeatsDialog({ open, onOpenChange, ...form }: SeatsFormProps & { 
     )
 }
 
-function useQuote(target: number, current: number, onQuote: SeatsFormProps['onQuote']): { quote: SeatsQuote | null; failed: boolean } {
-    const [state, setState] = useState<{ target: number; quote: SeatsQuote | null; failed: boolean }>({ target: current, quote: null, failed: false })
+// `current`: the count nothing is quoted for, null when every count is (ending a trial).
+function useQuote(target: number, current: number | null, onQuote: SeatsFormProps['onQuote']): { quote: SeatsQuote | null; failed: boolean } {
+    const [state, setState] = useState<{ target: number | null; quote: SeatsQuote | null; failed: boolean }>({ target: current, quote: null, failed: false })
     const latest = useRef(onQuote)
     useEffect(() => {
         latest.current = onQuote
@@ -67,8 +70,9 @@ function useQuote(target: number, current: number, onQuote: SeatsFormProps['onQu
 }
 
 // How many client workspaces the organization pays for. A raise is charged today, prorated; a cut
-// starts from the next invoice. Everyone pays the price the total reaches.
-function SeatsForm({ seats, floor, initial, addOnsCents = 0, onQuote, onChange, hold, onClose }: SeatsFormProps & { hold: Hold; onClose: () => void }) {
+// starts from the next invoice. Everyone pays the price the total reaches. On the free trial, paying
+// ends it: the first invoice is charged today.
+function SeatsForm({ seats, floor, initial, addOnsCents = 0, endsTrial = false, onQuote, onChange, hold, onClose }: SeatsFormProps & { hold: Hold; onClose: () => void }) {
     const t = useTranslations('organization.seats')
     const tCommon = useTranslations('common')
     const locale = useLocale()
@@ -78,10 +82,10 @@ function SeatsForm({ seats, floor, initial, addOnsCents = 0, onQuote, onChange, 
     const [sending, setSending] = useState(false)
     const sendingNow = useRef(false)
     const [error, setError] = useState<string | null>(null)
-    const { quote, failed } = useQuote(target, seats, onQuote)
+    const { quote, failed } = useQuote(target, endsTrial ? null : seats, onQuote)
     const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
 
-    const unchanged = target === seats
+    const unchanged = target === seats && !endsTrial
     const reason = unchanged ? t('unchanged') : !quote ? (failed ? t('quoteFailed') : t('quoting')) : undefined
 
     const submit = async (event: FormEvent) => {
@@ -99,7 +103,7 @@ function SeatsForm({ seats, floor, initial, addOnsCents = 0, onQuote, onChange, 
 
     return (
         <form onSubmit={submit} className="contents">
-            <DialogHeaderBar icon={LayoutGridIcon} title={t('title')} description={t('description')} />
+            <DialogHeaderBar icon={LayoutGridIcon} title={t(endsTrial ? 'trial.title' : 'title')} description={t(endsTrial ? 'trial.description' : 'description')} />
             <div className="space-y-4">
                 <Field label={t('count')} htmlFor="seats-count" error={error ?? undefined} helperText={floor > WHITE_LABEL_MIN_WORKSPACES && target <= min ? t('floor', { count: floor }) : undefined}>
                     <CountStepper id="seats-count" value={target} min={min} max={WHITE_LABEL_SELF_SERVE_MAX} labels={{ fewer: t('fewer'), more: t('more') }} onChange={next => (setTarget(next), setError(null))} />
@@ -111,7 +115,9 @@ function SeatsForm({ seats, floor, initial, addOnsCents = 0, onQuote, onChange, 
                         <div className="border-t border-border pt-2">
                             {quote ? (
                                 <p className="text-sm text-pretty">
-                                    {quote.direction === 'up'
+                                    {quote.endsTrial
+                                        ? t('trial.due', { amount: money(quote.dueNowCents) })
+                                        : quote.direction === 'up'
                                         ? t('up', { amount: money(quote.dueNowCents) })
                                         : t('down', { date: quote.periodEnd ? longDate(quote.periodEnd, locale) : '', amount: money(quote.nextMonthlyCents) })}
                                 </p>

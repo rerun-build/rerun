@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Abone olmadan önce deneyebilir miyim?",
-                "answer": "White label'ın kendisinin ücretsiz denemesi yok. Agent'ların nasıl çalıştığını görmek için ücretsiz denemesiyle normal bir Rerun workspace'i başlatın: sonradan white label'a abone olursanız, bu workspace'i isteğiniz üzerine organizasyonunuza taşırız."
+                "answer": "Evet: bir müşteri çalışma alanıyla {days} gün ücretsiz, kart gerekli. Deneme bitmeden hiçbir şey tahsil edilmez ve öncesinde konsolunuzdan iptal edebilirsiniz. Deneme bitince seçtiğiniz müşteri çalışma alanları her ay faturalandırılır; hepsini açmak için daha erken öderseniz hemen faturalandırılır."
             },
             "oneClient": {
                 "question": "Tek bir müşteriyle başlayabilir miyim?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "Beyaz etiket fiyatlandırması, müşteri başına.",
-        "lead": "Üzerinde ne kadar çok müşteri çalıştırırsanız, her biri o kadar ucuza gelir. Kaç müşteriniz olduğunu seçin ve başlayın: abone olur olmaz organizasyonunuz açılır.",
+        "lead": "Üzerinde ne kadar çok müşteri çalıştırırsanız, her biri o kadar ucuza gelir. Kaç müşteriniz olduğunu seçin ve ücretsiz denemenizi başlatın: bir müşteri çalışma alanıyla {days} gün, deneme bitmeden hiçbir şey tahsil edilmez.",
         "costAnswer": "Müşteri workspace'i başına, aylık faturalandırılan, {min} workspace'ten başlayan bir fiyat: {min} workspace'te tanesi {start}, eklediğiniz her workspace için {breakAt} workspace'te {breakPrice} olana kadar {firstStep} daha az, ardından her ek workspace için {secondStep} daha az, {floorFrom} workspace'ten itibaren {floor} olana kadar. Her workspace, ulaştığınız sayının fiyatını öder: {exampleCount} workspace'in tanesi {examplePrice}, ayda {exampleTotal}.",
         "card": {
             "title": "White label",
@@ -387,7 +387,7 @@
             "perMonth": "/ay",
             "total": "{count, plural, one {# müşteri} other {# müşteri}} için ayda <total></total>",
             "totalAtLeast": "{count, plural, one {# müşteri} other {# müşteri}} için ayda <total></total>, sonrası her ek müşteri için {price}",
-            "start": "Başlayın",
+            "start": "Ücretsiz denememi başlat",
             "included": {
                 "label": "Neler alırsınız",
                 "brand": "<b>Sizin URL'niz, renkleriniz ve logonuz</b>: müşterileriniz Rerun'ı hiç görmez",

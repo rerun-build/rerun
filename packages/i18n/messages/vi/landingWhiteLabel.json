@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Tôi có dùng thử trước khi đăng ký được không?",
-                "answer": "Bản white label không có dùng thử miễn phí. Để xem các agent hoạt động ra sao, hãy bắt đầu một workspace Rerun thường với bản dùng thử miễn phí: nếu sau đó bạn đăng ký white label, chúng tôi chuyển workspace đó vào tổ chức của bạn khi được yêu cầu."
+                "answer": "Có: miễn phí {days} ngày với một workspace khách hàng, cần có thẻ. Sẽ không bị tính phí trước khi hết thời gian dùng thử, và bạn có thể hủy trước đó từ bảng điều khiển. Khi hết dùng thử, các workspace khách hàng bạn đã chọn được tính phí hằng tháng, hoặc ngay lập tức nếu bạn thanh toán sớm hơn để mở tất cả."
             },
             "oneClient": {
                 "question": "Tôi có thể bắt đầu với một khách hàng không?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "Giá white label, theo từng khách hàng.",
-        "lead": "Càng chạy nhiều khách hàng, mỗi khách càng rẻ. Chọn số lượng bạn có và bắt đầu: tổ chức của bạn mở ngay khi bạn đăng ký.",
+        "lead": "Càng chạy nhiều khách hàng, mỗi khách càng rẻ. Chọn số lượng bạn có và bắt đầu dùng thử miễn phí: {days} ngày với một workspace khách hàng, không tính phí trước khi hết dùng thử.",
         "costAnswer": "Giá theo mỗi workspace khách hàng, tính hằng tháng, từ {min} workspace: {start} mỗi workspace ở mức {min}, giảm {firstStep} cho mỗi workspace bạn thêm cho đến {breakPrice} ở mức {breakAt}, rồi giảm {secondStep} cho mỗi workspace thêm nữa, xuống còn {floor} từ {floorFrom}. Mọi workspace đều trả giá của số lượng bạn đạt tới: {exampleCount} workspace giá {examplePrice} mỗi workspace, {exampleTotal} mỗi tháng.",
         "card": {
             "title": "White label",
@@ -387,7 +387,7 @@
             "perMonth": "/tháng",
             "total": "<total></total> mỗi tháng cho {count, plural, other {# khách hàng}}",
             "totalAtLeast": "<total></total> mỗi tháng cho {count, plural, other {# khách hàng}}, rồi {price} cho mỗi khách hàng thêm",
-            "start": "Bắt đầu",
+            "start": "Bắt đầu dùng thử miễn phí",
             "included": {
                 "label": "Bạn nhận được",
                 "brand": "<b>URL, màu sắc và logo của bạn</b>: khách hàng không bao giờ thấy Rerun",

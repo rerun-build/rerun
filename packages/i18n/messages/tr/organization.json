@@ -50,7 +50,8 @@
         "board": "{count, plural, one {{name} panosu, # coworker} other {{name} panosu, # coworker}}",
         "credit": "{count, plural, one {{amount} kredi, {runway}} other {{amount} kredi, {runway}}}",
         "unnamed": "Adsız çalışma alanı",
-        "ownAi": "Kendi yapay zekâsı · kredi verilmedi"
+        "ownAi": "Kendi yapay zekâsı · kredi verilmedi",
+        "limitReachedTrial": "Ücretsiz deneme {max, plural, one {# çalışma alanı} other {# çalışma alanı}} içerir. Diğerlerini açmak için Faturalandırma bölümünden şimdi ödeyin."
     },
     "create": {
         "title": "Yeni çalışma alanı",
@@ -726,29 +727,37 @@
                 "clients": "Her müşteri için bir çalışma alanı ve özel bir makine",
                 "team": "Ekibiniz her müşteri çalışma alanında, onlara görünmeden",
                 "credit": "Model kredisi ayrıca satın alınır, 20 $'dan başlayarak"
-            }
+            },
+            "dueToday": "Bugün ödenecek",
+            "trialTerms": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}} ile {days} gün ücretsiz, kart gerekli. Ardından {date} tarihinden itibaren ABD doları cinsinden aylık faturalandırılır, vergiler hariç. Öncesinde iptal ederseniz hiçbir şey tahsil edilmez."
         },
         "owned": {
             "title": "Zaten {name} yönetiyorsunuz",
             "description": "Konsolundan büyütün: daha fazla çalışma alanı, müşterileriniz için kredi, markanız ve ekibiniz.",
             "open": "Konsolu aç"
-        }
+        },
+        "submitTrial": "Ücretsiz denememi başlat"
     },
     "startDone": {
         "title": "Kuruluşunuz açılıyor",
-        "pending": "Ödemeniz alındı. Kuruluşunuz birkaç saniye içinde açılacak.",
+        "pending": "Her şey hazır. Kuruluşunuz birkaç saniye içinde açılacak.",
         "slow": {
             "title": "Bu her zamankinden uzun sürüyor",
-            "description": "Ödemeniz güvende ve kuruluşunuz kendiliğinden açılacak. Hazır olduğunda size e-posta göndeririz ya da <contact>bize yazın</contact>."
+            "description": "Hiçbir şey kaybolmaz ve kuruluşunuz kendiliğinden açılacak. Hazır olduğunda size e-posta göndeririz ya da <contact>bize yazın</contact>."
         },
         "failed": {
             "title": "Kuruluşunuzu şu an kontrol edemiyoruz",
-            "description": "Ödemeniz güvende. Biraz sonra bu sayfayı yenileyin ya da <contact>bize yazın</contact>."
+            "description": "Hiçbir şey kaybolmaz. Biraz sonra bu sayfayı yenileyin ya da <contact>bize yazın</contact>."
         },
         "canceled": {
             "title": "Ödeme iptal edildi",
             "description": "Hiçbir şey tahsil edilmedi.",
             "back": "Forma dön"
+        },
+        "trialUsed": {
+            "title": "Bu kart zaten ücretsiz denemede kullanıldı",
+            "description": "Hiçbir şey tahsil edilmedi ve hiçbir kuruluş açılmadı. Aynı kartla abone olabilirsiniz, ilk ay bugün ödenir.",
+            "back": "Abone ol"
         }
     },
     "billing": {
@@ -759,7 +768,8 @@
             "active": "Etkin",
             "past_due": "Ödeme bekleniyor",
             "canceling": "İptal edildi",
-            "ended": "Sona erdi"
+            "ended": "Sona erdi",
+            "trialing": "Ücretsiz deneme"
         },
         "seats": "{count, plural, one {# müşteri çalışma alanı} other {# müşteri çalışma alanı}}",
         "running": "{count, plural, =0 {Henüz çalışan yok} one {# çalışıyor} other {# çalışıyor}}, arşivlenenler hariç",
@@ -790,7 +800,12 @@
         "manual": {
             "title": "Faturaları ekibimiz düzenliyor",
             "description": "Kuruluşunuzun faturalarını ekibimiz düzenliyor. Planınızı değiştirmek için <email></email> adresine yazın."
-        }
+        },
+        "trialEnds": "{date} tarihine kadar ücretsiz deneme",
+        "trialHint": "O zamana kadar bir müşteri çalışma alanı. Seçtiğiniz çalışma alanları, öncesinde Kart ve faturalar bölümünden iptal etmezseniz o gün faturalandırılır.",
+        "cancelingTrialHint": "Hiçbir şey tahsil edilmez. Müşteri çalışma alanınız o gün durur, 30 gün sonra silinir.",
+        "payNowLead": "Denemenin bitmesini beklemeden {count, plural, one {# müşteri çalışma alanınızı} other {# müşteri çalışma alanınızı}} bugün açın.",
+        "payNow": "Şimdi öde"
     },
     "seats": {
         "title": "Müşteri çalışma alanları",
@@ -808,7 +823,12 @@
         "unchanged": "Başka bir sayı seçin",
         "max": "{max} üzerinde mi? <call>Ekibimizle görüşün</call>.",
         "pay": "{amount} öde",
-        "confirm": "Onayla"
+        "confirm": "Onayla",
+        "trial": {
+            "title": "Şimdi öde",
+            "description": "Ücretsiz denemeyi bitirin ve ödediğiniz tüm müşteri çalışma alanlarını açın.",
+            "due": "Ücretsiz denemeniz şimdi bitiyor: bugün vergiler dahil {amount} tahsil edilir, ardından her ay."
+        }
     },
     "billingNotice": {
         "past_due": {
@@ -825,6 +845,11 @@
             "title": "Aboneliğiniz sona erdi",
             "description": "Müşteri çalışma alanlarınız arşivlendi ve {date} tarihinde silinecek.",
             "action": "Yeniden abone ol"
+        },
+        "trialing": {
+            "title": "{date} tarihine kadar ücretsiz deneme",
+            "description": "{max, plural, one {# çalışma alanının} other {# çalışma alanının}} {taken} tanesi kullanıldı. Seçtiğiniz tüm çalışma alanlarını açmak için şimdi ödeyin.",
+            "action": "Şimdi öde"
         }
     },
     "access": {
@@ -1246,5 +1271,10 @@
             "hint": "Her ay white label faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında.",
             "hintManual": "Her ay sözleşme faturanıza eklenir. Müşteriniz verdiğiniz sayıya kadar kullanır, markanız altında."
         }
+    },
+    "trialEnd": {
+        "title": "Ücretsiz denemeniz bitsin mi?",
+        "description": "Bu, ücretsiz denemenin kapsadığını aşıyor. Denemeniz şimdi biter ve seçtiğiniz her müşteri çalışma alanı ile bu değişiklik için bugün vergiler dahil {amount} tahsil edilir.",
+        "confirm": "{amount} öde"
     }
 }

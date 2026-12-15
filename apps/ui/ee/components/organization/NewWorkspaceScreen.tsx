@@ -14,7 +14,7 @@ import { useConsoleChange } from './useConsoleChange'
 
 export function NewWorkspaceScreen({ email, templates }: { email: string; templates: PickableTemplate[] }) {
     const locale = useLocale()
-    const { brand, placesTaken, maxWorkspaces, reserveMicros, reload } = useConsole()
+    const { brand, placesTaken, maxWorkspaces, reserveMicros, billingNotice, reload } = useConsole()
     const block = useWriteBlock()
     const canAddPlace = useCanAddPlace()
     const { submit } = useConsoleChange(reload)
@@ -34,6 +34,7 @@ export function NewWorkspaceScreen({ email, templates }: { email: string; templa
             email={email}
             reserveMicros={reserveMicros}
             limitReached={placesTaken >= maxWorkspaces ? maxWorkspaces : null}
+            trialing={billingNotice?.status === 'trialing'}
             addPlace={canAddPlace ? { seats: maxWorkspaces, floor: placesTaken, onQuote: quoteOrganizationSeatsAction, onChange: seats => submit(() => runOrganizationSeatsChange(seats)) } : null}
             block={block}
             templates={templates}

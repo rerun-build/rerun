@@ -38,7 +38,7 @@ describe('the white label sign-up', () => {
     const start = (overrides: Partial<Parameters<typeof StartView>[0]> = {}) => {
         const onCheckSlug = vi.fn(async (slug: string) => (slug === 'nordlys' ? ('taken' as const) : ('available' as const)))
         const onStart = vi.fn(async () => ({ ok: true as const }))
-        return { onCheckSlug, onStart, rendered: render(<StartView initial={{ name: '', slug: '', workspaces: 10 }} canceled={false} rootDomain="rerun.work" email="founder@studio.test" closeHref="/" onCheckSlug={onCheckSlug} onStart={onStart} {...overrides} />) }
+        return { onCheckSlug, onStart, rendered: render(<StartView initial={{ name: '', slug: '', workspaces: 10, trial: true }} canceled={false} rootDomain="rerun.work" email="founder@studio.test" closeHref="/" onCheckSlug={onCheckSlug} onStart={onStart} {...overrides} />) }
     }
 
     it('prices every workspace at the total, as the count moves', async () => {
@@ -82,7 +82,7 @@ describe('the white label sign-up', () => {
         vi.useFakeTimers()
         const { onCheckSlug, onStart, rendered } = start()
         await rendered
-        const submit = () => buttons().filter(candidate => candidate.textContent === 'Continue to payment')
+        const submit = () => buttons().filter(candidate => candidate.textContent === 'Start my free trial')
         expect(submit().every(candidate => candidate.disabled)).toBe(true)
 
         await act(async () => type(input('white-label-name'), 'Nordlys'))
@@ -102,11 +102,28 @@ describe('the white label sign-up', () => {
         await act(async () => (document.querySelector('[role="checkbox"]') as HTMLButtonElement).click())
         expect(submit().some(candidate => !candidate.disabled)).toBe(true)
         await act(async () => (document.getElementById('white-label-start') as HTMLFormElement).requestSubmit())
-        expect(onStart).toHaveBeenCalledExactlyOnceWith({ name: 'Nordlys', slug: 'nordlys-studio', workspaces: 10 })
+        expect(onStart).toHaveBeenCalledExactlyOnceWith({ name: 'Nordlys', slug: 'nordlys-studio', workspaces: 10, trial: true })
+    })
+
+    it('offers the free trial, nothing due today, or the first month for a card that had one', async () => {
+        await start().rendered
+        expect(text()).toContain('Start my free trial')
+        expect(text()).toContain('Due today')
+        expect(text()).toContain('Free for 5 days with 1 client workspace')
+
+        await start({ initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: false } }).rendered
+        expect(text()).toContain('Continue to payment')
+        expect(text()).not.toContain('Due today')
+    })
+
+    it('says a card that had its trial charged nothing, and leads to subscribing', async () => {
+        await render(<StartDoneView state="trialUsed" retryHref="/organization/start?workspaces=12&trial=0" closeHref="/" />)
+        expect(text()).toContain('This card already had a free trial')
+        expect(document.querySelector('a[href="/organization/start?workspaces=12&trial=0"]')?.textContent).toBe('Subscribe')
     })
 
     it('says a canceled payment charged nothing, and keeps what was chosen', async () => {
-        await start({ canceled: true, initial: { name: 'Studio Nova', slug: 'studio-nova', workspaces: 20 } }).rendered
+        await start({ canceled: true, initial: { name: 'Studio Nova', slug: 'studio-nova', workspaces: 20, trial: true } }).rendered
         expect(text()).toContain('Payment canceled')
         expect(input('white-label-name').value).toBe('Studio Nova')
         expect(slider().getAttribute('aria-valuetext')).toBe('20 workspaces')
@@ -115,7 +132,7 @@ describe('the white label sign-up', () => {
     it('says a refusal from the server, and lets the agency try again', async () => {
         vi.useFakeTimers()
         const onStart = vi.fn(async () => ({ ok: false as const, error: 'taken', code: 'organizationSlugTaken' as const }))
-        await start({ onStart, initial: { name: 'Studio', slug: 'studio', workspaces: 10 } }).rendered
+        await start({ onStart, initial: { name: 'Studio', slug: 'studio', workspaces: 10, trial: true } }).rendered
         await act(async () => vi.advanceTimersByTimeAsync(400))
         expect(document.querySelector('[aria-label="Available"]')).not.toBeNull()
         await act(async () => (document.querySelector('[role="checkbox"]') as HTMLButtonElement).click())

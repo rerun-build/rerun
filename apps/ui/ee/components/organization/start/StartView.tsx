@@ -1,7 +1,8 @@
 'use client'
 
 import NumberFlow from '@number-flow/react'
-import { AMOUNT_LOCALE, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { AMOUNT_LOCALE, TRIAL_DAYS, trialEndDate, WHITE_LABEL_MIN_WORKSPACES, WHITE_LABEL_SELF_SERVE_MAX, WHITE_LABEL_TIERS, WHITE_LABEL_TRIAL_WORKSPACES, whiteLabelMonthlyCents, whiteLabelWorkspaceCents } from '@rerun/contracts'
+import { longDate } from '@rerun/i18n/format'
 import { ExpertAvatar, initialsFromName } from '@rerun/ui/experts'
 import { Logo } from '@rerun/ui/logo'
 import { Badge, Spinner, useScrollFade } from '@rerun/ui/primitives'
@@ -32,7 +33,8 @@ import { WorkspacesPicker } from './WorkspacesPicker'
 const FORM_ID = 'white-label-start'
 const SLUG_CHECK_DELAY_MS = 350
 
-export type StartValues = { name: string; slug: string; workspaces: number }
+// `trial`: the free trial, unless the agency's card already had one.
+export type StartValues = { name: string; slug: string; workspaces: number; trial: boolean }
 
 export type SlugCheck = 'idle' | 'checking' | SlugAvailability
 
@@ -82,7 +84,7 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
         startingNow.current = true
         setStarting(true)
         setError(null)
-        const result = await onStart({ name: name.trim(), slug, workspaces })
+        const result = await onStart({ name: name.trim(), slug, workspaces, trial: initial.trial })
         // On success the page is leaving for Stripe: the button stays busy until it is gone.
         if (!result.ok) {
             startingNow.current = false
@@ -104,7 +106,7 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                     <p className="min-w-0 flex-1 truncate text-sm font-medium">{t('title')}</p>
                     <TooltipDisabledReason reason={reason} className="max-sm:hidden">
                         <Button type="submit" form={FORM_ID} loading={starting} disabled={!ready}>
-                            {t('submit')}
+                            {t(initial.trial ? 'submitTrial' : 'submit')}
                         </Button>
                     </TooltipDisabledReason>
                 </div>
@@ -138,14 +140,14 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                             />
                             <WorkspacesField workspaces={workspaces} onChange={setWorkspaces} />
                             <div className="space-y-8 lg:hidden">
-                                <Summary workspaces={workspaces} brand={brand} />
+                                <Summary workspaces={workspaces} brand={brand} trial={initial.trial} />
                                 <AgencyQuote />
                             </div>
                             <TermsField accepted={accepted} onChange={setAccepted} />
                             {error && <p className="text-sm text-destructive">{error}</p>}
                             <TooltipDisabledReason reason={reason} className="w-full sm:hidden">
                                 <Button type="submit" className="w-full" loading={starting} disabled={!ready}>
-                                    {t('submit')}
+                                    {t(initial.trial ? 'submitTrial' : 'submit')}
                                 </Button>
                             </TooltipDisabledReason>
                         </form>
@@ -162,7 +164,7 @@ export function StartView({ initial, canceled, rootDomain, email, closeHref, onC
                 <OnboardingPanel>
                     <FadeScroller className="relative h-full">
                         <div className="my-auto flex w-full flex-col items-center gap-8 px-8 py-10">
-                            <Summary workspaces={workspaces} brand={brand} />
+                            <Summary workspaces={workspaces} brand={brand} trial={initial.trial} />
                             <AgencyQuote />
                         </div>
                     </FadeScroller>
@@ -269,9 +271,10 @@ const BASE_CENTS = WHITE_LABEL_TIERS[0]!.cents
 type BrandPreview = { name: string; address: string }
 
 // What the count costs, every workspace at the price the total reaches, under the agency's own brand
-// as it is typed.
-function Summary({ workspaces, brand }: { workspaces: number; brand: BrandPreview }) {
+// as it is typed. With the trial, nothing today and the total from the day it ends.
+function Summary({ workspaces, brand, trial }: { workspaces: number; brand: BrandPreview; trial: boolean }) {
     const t = useTranslations('organization.start')
+    const locale = useLocale()
     const workspaceCents = whiteLabelWorkspaceCents(workspaces)
     const totalCents = whiteLabelMonthlyCents(workspaces)
     const savedCents = Math.max(workspaces, WHITE_LABEL_MIN_WORKSPACES) * (BASE_CENTS - workspaceCents)
@@ -319,6 +322,14 @@ function Summary({ workspaces, brand }: { workspaces: number; brand: BrandPrevie
                             <UsdFlow cents={totalCents} />
                         </dd>
                     </div>
+                    {trial && (
+                        <div className="flex items-center justify-between gap-3">
+                            <dt className="font-medium">{t('summary.dueToday')}</dt>
+                            <dd className="text-xl font-medium tabular-nums">
+                                <UsdFlow cents={0} />
+                            </dd>
+                        </div>
+                    )}
                 </dl>
                 <ul className="space-y-2.5 border-t border-border pt-4">
                     {INCLUDED.map(id => (
@@ -328,7 +339,9 @@ function Summary({ workspaces, brand }: { workspaces: number; brand: BrandPrevie
                         </li>
                     ))}
                 </ul>
-                <p className="text-xs text-muted-foreground text-pretty">{t('summary.terms')}</p>
+                <p className="text-xs text-muted-foreground text-pretty">
+                    {trial ? t('summary.trialTerms', { days: TRIAL_DAYS, count: WHITE_LABEL_TRIAL_WORKSPACES, date: longDate(trialEndDate(), locale) }) : t('summary.terms')}
+                </p>
             </div>
         </section>
     )

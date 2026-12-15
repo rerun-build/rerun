@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Posso provarlo prima di abbonarmi?",
-                "answer": "Il white label in sé non ha una prova gratuita. Per vedere come funzionano gli agenti, avvia un normale workspace Rerun con la sua prova gratuita: se poi ti abboni al white label, su richiesta spostiamo quel workspace nella tua organizzazione."
+                "answer": "Sì: {days} giorni gratis con un workspace cliente, carta richiesta. Non viene addebitato nulla prima della fine della prova e puoi disdire prima dalla tua console. Alla fine, i workspace cliente che hai scelto vengono fatturati ogni mese, o subito se paghi prima per aprirli tutti."
             },
             "oneClient": {
                 "question": "Posso partire con un solo cliente?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "Prezzi del white label, per cliente.",
-        "lead": "Più clienti gestisci, meno costa ciascuno. Scegli quanti ne hai e parti: la tua organizzazione si apre appena ti abboni.",
+        "lead": "Più clienti gestisci, meno costa ciascuno. Scegli quanti ne hai e inizia la tua prova gratuita: {days} giorni con un workspace cliente, nulla addebitato prima della fine.",
         "costAnswer": "Un prezzo per workspace cliente, fatturato mensilmente, da {min} workspace: {start} ciascuno a {min}, {firstStep} in meno per ogni workspace che aggiungi fino a {breakPrice} a {breakAt}, poi {secondStep} in meno per ognuno in più, fino a {floor} da {floorFrom}. Ogni workspace paga il prezzo del numero che raggiungi: {exampleCount} workspace costano {examplePrice} ciascuno, {exampleTotal} al mese.",
         "card": {
             "title": "White label",
@@ -387,7 +387,7 @@
             "perMonth": "/mese",
             "total": "<total></total> al mese per {count, plural, one {# cliente} other {# clienti}}",
             "totalAtLeast": "<total></total> al mese per {count, plural, one {# cliente} other {# clienti}}, poi {price} per ognuno in più",
-            "start": "Inizia",
+            "start": "Inizia la mia prova gratuita",
             "included": {
                 "label": "Cosa ottieni",
                 "brand": "<b>Il tuo URL, i tuoi colori e il tuo logo</b>: i tuoi clienti non vedono mai Rerun",

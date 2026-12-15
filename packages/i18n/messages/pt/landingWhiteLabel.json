@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Posso testar antes de assinar?",
-                "answer": "O white label em si não tem teste grátis. Para ver como os agentes funcionam, comece um workspace Rerun comum com o teste grátis dele: se depois você assinar o white label, movemos esse workspace para a sua organização a pedido."
+                "answer": "Sim: {days} dias grátis com um workspace de cliente, cartão obrigatório. Nada é cobrado antes do fim do teste, e você pode cancelar antes pelo seu console. No fim, os workspaces de clientes que você escolheu são cobrados todo mês, ou na hora se você pagar antes para abrir todos."
             },
             "oneClient": {
                 "question": "Posso começar com um único cliente?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "Preço do white label, por cliente.",
-        "lead": "Quanto mais clientes você atende, menos cada um custa. Escolha quantos tem e comece: sua organização abre assim que você assinar.",
+        "lead": "Quanto mais clientes você atende, menos cada um custa. Escolha quantos tem e comece seu teste grátis: {days} dias com um workspace de cliente, nada cobrado antes do fim.",
         "costAnswer": "Um preço por workspace de cliente, cobrado por mês, a partir de {min} workspaces: {start} cada um com {min}, {firstStep} a menos para cada workspace adicionado até {breakPrice} com {breakAt}, depois {secondStep} a menos para cada um a mais, até {floor} a partir de {floorFrom}. Cada workspace paga o preço da contagem que você alcança: {exampleCount} workspaces custam {examplePrice} cada, {exampleTotal} por mês.",
         "card": {
             "title": "White label",
@@ -387,7 +387,7 @@
             "perMonth": "/mês",
             "total": "<total></total> por mês para {count, plural, one {# cliente} many {# clientes} other {# clientes}}",
             "totalAtLeast": "<total></total> por mês para {count, plural, one {# cliente} many {# clientes} other {# clientes}}, depois {price} por cada um a mais",
-            "start": "Começar",
+            "start": "Começar meu teste grátis",
             "included": {
                 "label": "O que você recebe",
                 "brand": "<b>Sua URL, cores e logo</b>: seus clientes nunca veem o Rerun",

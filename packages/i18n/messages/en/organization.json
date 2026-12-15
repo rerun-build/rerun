@@ -121,6 +121,7 @@
         "count": "{count} of {max}",
         "new": "New workspace",
         "limitReached": "{max, plural, one {Your organization is limited to # workspace} other {Your organization is limited to # workspaces}}",
+        "limitReachedTrial": "{max, plural, one {The free trial holds # workspace} other {The free trial holds # workspaces}}. Pay now from Billing to open the others.",
         "search": "Find a workspace",
         "noMatch": "No workspace matches “{query}”",
         "showMore": "Show more",
@@ -779,6 +780,7 @@
         "moreThanMax": "Need more than {max}? <call>Talk to our team</call>.",
         "terms": "I accept the <terms>Terms of Service</terms> and the <partner>White Label Partner Terms</partner> on behalf of my business.",
         "submit": "Continue to payment",
+        "submitTrial": "Start my free trial",
         "missing": {
             "name": "Name your organization",
             "slug": "Choose an address that is available",
@@ -797,7 +799,9 @@
             "saved": "You save <amount></amount> a month",
             "line": "{count, plural, one {<n></n> workspace} other {<n></n> workspaces}} × <price></price>",
             "total": "Total per month",
+            "dueToday": "Due today",
             "terms": "Billed monthly in US dollars, taxes excluded. First month charged today, cancel anytime.",
+            "trialTerms": "Free for {days} days with {count, plural, one {# client workspace} other {# client workspaces}}, card required. Then billed monthly in US dollars from {date}, taxes excluded. Cancel before and nothing is charged.",
             "included": {
                 "brand": "Your logo, your colour and your own domain",
                 "clients": "A workspace and a private machine per client",
@@ -813,19 +817,24 @@
     },
     "startDone": {
         "title": "Opening your organization",
-        "pending": "Your payment went through. Your organization opens in a few seconds.",
+        "pending": "All set. Your organization opens in a few seconds.",
         "slow": {
             "title": "This is taking longer than usual",
-            "description": "Your payment is safe and your organization will open on its own. We email you when it is ready, or <contact>write to us</contact>."
+            "description": "Nothing is lost and your organization will open on its own. We email you when it is ready, or <contact>write to us</contact>."
         },
         "failed": {
             "title": "We can’t check your organization right now",
-            "description": "Your payment is safe. Reload this page in a moment, or <contact>write to us</contact>."
+            "description": "Nothing is lost. Reload this page in a moment, or <contact>write to us</contact>."
         },
         "canceled": {
             "title": "Payment canceled",
             "description": "Nothing was charged.",
             "back": "Back to the form"
+        },
+        "trialUsed": {
+            "title": "This card already had a free trial",
+            "description": "Nothing was charged and no organization was opened. You can subscribe with the same card, the first month paid today.",
+            "back": "Subscribe"
         }
     },
     "billing": {
@@ -834,6 +843,7 @@
         "payment": "Payment",
         "status": {
             "active": "Active",
+            "trialing": "Free trial",
             "past_due": "Payment due",
             "canceling": "Canceled",
             "ended": "Ended"
@@ -847,6 +857,11 @@
         "perWorkspaceAndMachines": "{workspace} per workspace and {machines} for larger machines, taxes excluded",
         "perWorkspaceAppsAndMachines": "{workspace} per workspace, {apps} for Pro apps and {machines} for larger machines, taxes excluded",
         "renews": "Renews on {date}",
+        "trialEnds": "Free trial until {date}",
+        "trialHint": "One client workspace until then. The workspaces you chose are billed that day, unless you cancel from Card and invoices before.",
+        "cancelingTrialHint": "Nothing is charged. Your client workspace stops that day, then is deleted 30 days later.",
+        "payNowLead": "{count, plural, one {Open your # client workspace today} other {Open your # client workspaces today}}, without waiting for the end of the trial.",
+        "payNow": "Pay now",
         "pastDue": "Your last payment failed",
         "endsOn": "Ends on {date}",
         "deletedOn": "Deleted on {date}",
@@ -870,6 +885,11 @@
         }
     },
     "seats": {
+        "trial": {
+            "title": "Pay now",
+            "description": "End the free trial and open every client workspace you pay for.",
+            "due": "Your free trial ends now: {amount} is charged today, taxes included, then every month."
+        },
         "title": "Client workspaces",
         "description": "Everyone pays the price the total reaches.",
         "count": "Workspaces you pay for",
@@ -887,7 +907,17 @@
         "pay": "Pay {amount}",
         "confirm": "Confirm"
     },
+    "trialEnd": {
+        "title": "End your free trial?",
+        "description": "This goes beyond what the free trial holds. Your trial ends now and {amount} is charged today, taxes included, for every client workspace you chose and this change.",
+        "confirm": "Pay {amount}"
+    },
     "billingNotice": {
+        "trialing": {
+            "title": "Free trial until {date}",
+            "description": "{taken} of {max, plural, one {# workspace} other {# workspaces}} used. Pay now to open every workspace you chose.",
+            "action": "Pay now"
+        },
         "past_due": {
             "title": "Your last payment failed",
             "description": "Update your card or pay the invoice to keep your client workspaces running.",

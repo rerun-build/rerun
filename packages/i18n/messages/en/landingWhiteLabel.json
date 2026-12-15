@@ -231,7 +231,7 @@
             },
             "trial": {
                 "question": "Can I try it before I subscribe?",
-                "answer": "The white label itself has no free trial. To see how the agents work, start a regular Rerun workspace on its free trial: if you subscribe to the white label afterwards, we move that workspace into your organization on request."
+                "answer": "Yes: {days} days free with one client workspace, card required. Nothing is charged before the end of the trial, and you can cancel before it from your console. At its end, the client workspaces you chose are billed every month, or right away if you pay sooner to open them all."
             },
             "oneClient": {
                 "question": "Can I start with a single client?",
@@ -433,7 +433,7 @@
     },
     "pricing": {
         "title": "White label pricing, per client.",
-        "lead": "The more clients you run on it, the less each one costs. Pick how many you have and start: your organization opens as soon as you subscribe.",
+        "lead": "The more clients you run on it, the less each one costs. Pick how many you have and start your free trial: {days} days with one client workspace, nothing charged before its end.",
         "costAnswer": "A price per client workspace, billed monthly, from {min} workspaces: {start} each at {min}, {firstStep} less for each workspace you add down to {breakPrice} at {breakAt}, then {secondStep} less for each one more, down to {floor} from {floorFrom}. Every workspace pays the price of the count you reach: {exampleCount} workspaces cost {examplePrice} each, {exampleTotal} a month.",
         "card": {
             "title": "White label",
@@ -447,7 +447,7 @@
             "perMonth": "/month",
             "total": "<total></total> a month for {count, plural, one {# client} other {# clients}}",
             "totalAtLeast": "<total></total> a month for {count, plural, one {# client} other {# clients}}, then {price} for each one more",
-            "start": "Get started",
+            "start": "Start my free trial",
             "included": {
                 "label": "What you get",
                 "brand": "<b>Your URL, colors and logo</b>: your clients never see Rerun",

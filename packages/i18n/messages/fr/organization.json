@@ -50,7 +50,8 @@
         "board": "{count, plural, one {Board de {name}, # coworker} other {Board de {name}, # coworkers}}",
         "credit": "{count, plural, one {{amount} crédit, {runway}} other {{amount} crédits, {runway}}}",
         "unnamed": "Workspace sans nom",
-        "ownAi": "Leur IA · aucun crédit donné"
+        "ownAi": "Leur IA · aucun crédit donné",
+        "limitReachedTrial": "{max, plural, one {L’essai gratuit comprend # workspace} other {L’essai gratuit comprend # workspaces}}. Payez maintenant depuis Facturation pour ouvrir les autres."
     },
     "create": {
         "title": "Nouveau workspace",
@@ -726,29 +727,37 @@
                 "clients": "Un workspace et une machine privée par client",
                 "team": "Votre équipe dans chaque workspace client, invisible pour eux",
                 "credit": "Crédit de modèles acheté à part, dès $20"
-            }
+            },
+            "dueToday": "À payer aujourd’hui",
+            "trialTerms": "Gratuit pendant {days} jours avec {count, plural, one {# workspace client} other {# workspaces clients}}, carte requise. Puis facturé chaque mois en dollars US à partir du {date}, hors taxes. Résiliez avant et rien n’est prélevé."
         },
         "owned": {
             "title": "Vous gérez déjà {name}",
             "description": "Faites-la grandir depuis sa console : plus de workspaces, du crédit pour vos clients, votre marque et votre équipe.",
             "open": "Ouvrir la console"
-        }
+        },
+        "submitTrial": "Démarrer mon essai gratuit"
     },
     "startDone": {
         "title": "Ouverture de votre organisation",
-        "pending": "Votre paiement est passé. Votre organisation s’ouvre dans quelques secondes.",
+        "pending": "Tout est prêt. Votre organisation s’ouvre dans quelques secondes.",
         "slow": {
             "title": "Cela prend plus de temps que prévu",
-            "description": "Votre paiement est bien enregistré et votre organisation s’ouvrira toute seule. Nous vous écrivons dès qu’elle est prête, ou <contact>écrivez-nous</contact>."
+            "description": "Rien n’est perdu et votre organisation s’ouvrira toute seule. Nous vous écrivons par email quand elle est prête, ou <contact>écrivez-nous</contact>."
         },
         "failed": {
             "title": "Impossible de vérifier votre organisation pour le moment",
-            "description": "Votre paiement est bien enregistré. Rechargez cette page dans un instant, ou <contact>écrivez-nous</contact>."
+            "description": "Rien n’est perdu. Rechargez cette page dans un instant, ou <contact>écrivez-nous</contact>."
         },
         "canceled": {
             "title": "Paiement annulé",
             "description": "Rien n’a été débité.",
             "back": "Retour au formulaire"
+        },
+        "trialUsed": {
+            "title": "Cette carte a déjà eu un essai gratuit",
+            "description": "Rien n’a été prélevé et aucune organisation n’a été ouverte. Vous pouvez vous abonner avec la même carte, le premier mois payé aujourd’hui.",
+            "back": "S’abonner"
         }
     },
     "billing": {
@@ -759,7 +768,8 @@
             "active": "Actif",
             "past_due": "Paiement dû",
             "canceling": "Résilié",
-            "ended": "Terminé"
+            "ended": "Terminé",
+            "trialing": "Essai gratuit"
         },
         "seats": "{count, plural, one {# workspace client} other {# workspaces clients}}",
         "running": "{count, plural, =0 {Aucun en ligne pour l’instant} one {# en ligne} other {# en ligne}}, hors archivés",
@@ -790,7 +800,12 @@
         "manual": {
             "title": "Facturé par notre équipe",
             "description": "Votre organisation est facturée par notre équipe. Écrivez à <email></email> pour modifier votre offre."
-        }
+        },
+        "trialEnds": "Essai gratuit jusqu’au {date}",
+        "trialHint": "Un workspace client d’ici là. Les workspaces que vous avez choisis sont facturés ce jour-là, sauf si vous résiliez avant depuis Carte et factures.",
+        "cancelingTrialHint": "Rien n’est prélevé. Votre workspace client s’arrête ce jour-là, puis est supprimé 30 jours plus tard.",
+        "payNowLead": "{count, plural, one {Ouvrez votre # workspace client dès aujourd’hui} other {Ouvrez vos # workspaces clients dès aujourd’hui}}, sans attendre la fin de l’essai.",
+        "payNow": "Payer maintenant"
     },
     "seats": {
         "title": "Workspaces clients",
@@ -808,7 +823,12 @@
         "unchanged": "Choisissez un autre nombre",
         "max": "Plus de {max} ? <call>Parlez à notre équipe</call>.",
         "pay": "Payer {amount}",
-        "confirm": "Confirmer"
+        "confirm": "Confirmer",
+        "trial": {
+            "title": "Payer maintenant",
+            "description": "Terminez l’essai gratuit et ouvrez tous les workspaces clients que vous payez.",
+            "due": "Votre essai gratuit se termine maintenant : {amount} sont prélevés aujourd’hui, taxes comprises, puis chaque mois."
+        }
     },
     "billingNotice": {
         "past_due": {
@@ -825,6 +845,11 @@
             "title": "Votre abonnement est terminé",
             "description": "Vos workspaces clients sont archivés, puis supprimés le {date}.",
             "action": "Se réabonner"
+        },
+        "trialing": {
+            "title": "Essai gratuit jusqu’au {date}",
+            "description": "{taken} sur {max, plural, one {# workspace} other {# workspaces}} utilisés. Payez maintenant pour ouvrir tous les workspaces choisis.",
+            "action": "Payer maintenant"
         }
     },
     "access": {
@@ -1246,5 +1271,10 @@
             "hint": "Ajouté chaque mois à votre facture white label. Votre client utilise au maximum ce que vous lui donnez, sous votre marque.",
             "hintManual": "Ajouté chaque mois à la facture de votre contrat. Votre client utilise au maximum ce que vous lui donnez, sous votre marque."
         }
+    },
+    "trialEnd": {
+        "title": "Terminer votre essai gratuit ?",
+        "description": "Cela dépasse ce que comprend l’essai gratuit. Votre essai se termine maintenant et {amount} sont prélevés aujourd’hui, taxes comprises, pour chaque workspace client choisi et cette modification.",
+        "confirm": "Payer {amount}"
     }
 }

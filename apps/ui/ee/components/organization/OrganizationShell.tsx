@@ -14,7 +14,7 @@ import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipLabeled } from '@/components/ui/tooltip'
 import type { BillingNotice } from '@/ee/lib/organizations/billing-notice'
 import { CONSOLE_HOME, CONSOLE_NEW_WORKSPACE, consoleWorkspacePath } from '@/ee/lib/organizations/console-routes'
-import { ChevronsUpDownIcon, PlusIcon, TriangleAlertIcon } from '@/lib/icons'
+import { ChevronsUpDownIcon, ClockIcon, PlusIcon, TriangleAlertIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import type { ConsoleViewer } from './ConsoleProvider'
@@ -31,6 +31,8 @@ type OrganizationShellProps = {
     hrefs: Partial<Record<ConsoleSection, string>>
     suspended?: boolean
     billingNotice?: BillingNotice | null
+    // The workspaces it holds and may hold, said by the notice of its trial.
+    places?: { taken: number; max: number }
     viewer: ConsoleViewer | null
     // Null while they are read.
     reserveMicros: number | null
@@ -40,7 +42,7 @@ type OrganizationShellProps = {
     children: ReactNode
 }
 
-export function OrganizationShell({ organization, active, hrefs, suspended = false, billingNotice = null, viewer, reserveMicros, alerts, current, children }: OrganizationShellProps) {
+export function OrganizationShell({ organization, active, hrefs, suspended = false, billingNotice = null, places, viewer, reserveMicros, alerts, current, children }: OrganizationShellProps) {
     const t = useTranslations('organization')
     return (
         <div className="flex h-dvh flex-col bg-background text-foreground">
@@ -73,7 +75,7 @@ export function OrganizationShell({ organization, active, hrefs, suspended = fal
             </header>
             <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-t-2xl border border-b-0 border-border bg-card sm:mx-2">
                 {billingNotice ? (
-                    <BillingNoticeBar notice={billingNotice} billingHref={hrefs.billing} />
+                    <BillingNoticeBar notice={billingNotice} places={places} billingHref={hrefs.billing} />
                 ) : (
                     suspended && (
                         <div className="mx-auto w-full max-w-6xl shrink-0 px-4 pt-4 sm:px-8">
@@ -167,24 +169,27 @@ function SectionTab({ href, active, label, alerts }: { href: string; active: boo
     )
 }
 
-// A payment to settle, a cancellation on its way, or an organization whose subscription ended: said on
-// every page, with the way to Billing for an owner.
-function BillingNoticeBar({ notice, billingHref }: { notice: BillingNotice; billingHref?: string }) {
+const NOTICE_VARIANTS = { trialing: 'default', canceling: 'warning', past_due: 'danger', ended: 'danger' } as const
+
+// The free trial and its end, a payment to settle, a cancellation on its way, or an organization whose
+// subscription ended: said on every page, with the way to Billing for an owner.
+function BillingNoticeBar({ notice, places, billingHref }: { notice: BillingNotice; places?: { taken: number; max: number }; billingHref?: string }) {
     const t = useTranslations('organization.billingNotice')
     const locale = useLocale()
     const date = notice.date ? longDate(notice.date, locale) : ''
+    const values = { date, taken: places?.taken ?? 0, max: places?.max ?? 0 }
     return (
         <div className="mx-auto w-full max-w-6xl shrink-0 px-4 pt-4 sm:px-8">
-            <Alert variant={notice.status === 'canceling' ? 'warning' : 'danger'} animated={false} glow={false}>
-                <TriangleAlertIcon />
-                <AlertTitle>{t(`${notice.status}.title`, { date })}</AlertTitle>
-                <AlertDescription>{t(`${notice.status}.description`, { date })}</AlertDescription>
+            <Alert variant={NOTICE_VARIANTS[notice.status]} beam={false} stripes className="flex flex-wrap items-center gap-x-4 gap-y-2 rounded-xl px-4 py-3">
+                {notice.status === 'trialing' ? <ClockIcon className="relative size-4 shrink-0 text-muted-foreground" /> : <TriangleAlertIcon className="relative size-4 shrink-0" />}
+                <div className="relative min-w-0 flex-1 basis-56">
+                    <AlertTitle>{t(`${notice.status}.title`, values)}</AlertTitle>
+                    <AlertDescription>{t(`${notice.status}.description`, values)}</AlertDescription>
+                </div>
                 {billingHref && (
-                    <div className="col-start-2 mt-2">
-                        <Button variant="outline" size="sm" asChild>
-                            <Link href={billingHref}>{t(`${notice.status}.action`)}</Link>
-                        </Button>
-                    </div>
+                    <Button variant="outline" size="sm" className="relative shrink-0" asChild>
+                        <Link href={billingHref}>{t(`${notice.status}.action`)}</Link>
+                    </Button>
                 )}
             </Alert>
         </div>

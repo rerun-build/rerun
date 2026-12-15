@@ -48,6 +48,7 @@ import { consoleStatusOf, isBusy, type CreditTransfer, type WriteBlock } from '.
 import { useConsoleChange } from './useConsoleChange'
 import { useConsoleData } from './useConsoleData'
 import { useTakeBackNotice } from './useTakeBackNotice'
+import { useTrialEndConfirm } from './useTrialEndConfirm'
 import { useBuyCredit } from './useBuyCredit'
 import type { PickableTemplate } from './TemplatePicker'
 import { WorkspaceDetailView, type DetailAction } from './WorkspaceDetailView'
@@ -75,6 +76,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
     const templating = useConsoleChange(reload)
     const credit = useConsoleChange(reload)
     const resizeChange = useConsoleChange(reload)
+    const resizeTrial = useTrialEndConfirm()
     // A larger machine is billed to the organization: owners only, like its Pro apps.
     const resizeBlock = useBlockReason(useWriteBlock('owner'))
     const access = useConsoleChange(() => Promise.all([people.reload(), reload()]))
@@ -132,68 +134,72 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
     }
 
     return (
-        <WorkspaceDetailView
-            workspace={shown}
-            {...consoleMembersOf(people.data, userId)}
-            reserveMicros={reserveMicros}
-            machine={consoleMachineOf(workspace)}
-            performance={consoleMachinePerformanceOf(workspace)}
-            resize={{
-                current: workspace.sizing.size,
-                machine: workspace.sizing.reading,
-                storagePacks: workspace.sizing.storagePacks,
-                giftedStorageGib: workspace.sizing.giftedStorageGib,
-                resizing: workspace.sizing.resizing,
-                blockReason: resizeBlock,
-                onResize: async size => {
-                    const result = await resizeChange.change(() => resizeOrganizationWorkspaceAction(workspaceId, size, randomUuid()))
-                    if (result.ok) toast.success(t('machine.size.resizing'))
-                    return result
-                },
-            }}
-            access={<AccessOfWorkspace workspaceId={workspace.id} block={block} />}
-            models={<ModelsOfWorkspace workspaceId={workspace.id} />}
-            proApps={<ProAppsOfWorkspace workspaceId={workspace.id} />}
-            usage={
-                <Suspense fallback={<WorkspaceUsage balance={null} usage={null} />}>
-                    <SpentCredit usage={usage} usedMicros={workspace.usedMicros} leftMicros={workspace.leftMicros} />
-                </Suspense>
-            }
-            pending={pending}
-            block={block}
-            onOpenWorkspace={openWorkspace}
-            onInvite={(email, role) => access.submit(() => inviteOrganizationWorkspaceMemberAction(workspaceId, email, role))}
-            onRoleChange={(person, role) => {
-                const undo = expectMembers(members => members.map(member => (member.userId === person.userId ? { ...member, role } : member)))
-                void access.change(() => setOrganizationWorkspaceMemberRoleAction(workspaceId, person.userId, role), undo)
-            }}
-            onRemove={person => {
-                const undo = expectMembers(members => members.filter(member => member.userId !== person.userId))
-                void access.change(() => removeOrganizationWorkspaceMemberAction(workspaceId, person.userId), undo)
-            }}
-            onRevoke={invitation => {
-                const undo = people.expect(current => ({ ...current, invites: current.invites.filter(invite => invite.id !== invitation.id) }))
-                void access.change(() => revokeOrganizationWorkspaceInvitationAction(workspaceId, invitation.id), undo)
-            }}
-            onResend={resend}
-            onCopyLink={copyLink}
-            onAllocate={transfer => credit.submit(() => allocateOrganizationCreditAction(transfer))}
-            onBuy={buy}
-            onTakeBack={takeBack}
-            onRestart={() => run('restart', () => restartOrganizationWorkspaceAction(workspaceId), { done: () => toast.success(t('machine.restarting')) })}
-            onArchive={() => run('archive', () => archiveOrganizationWorkspaceAction(workspaceId))}
-            onRestore={() => run('restore', () => restoreOrganizationWorkspaceAction(workspaceId))}
-            onDelete={() => run('delete', () => deleteOrganizationWorkspaceAction(workspaceId), { leave: leaveDeleted })}
-            templates={templates}
-            onInstallTemplates={templateIds => {
-                const name = shown.name
-                const installing = toast.loading(t('templates.install.started', { name }))
-                void templating.change(() => installOrganizationTemplatesAction(workspaceId, templateIds)).then(result => {
-                    toast.dismiss(installing)
-                    if (result.ok && 'installed' in result) toast.success(t('templates.install.done', { count: Number(result.installed), name }))
-                })
-            }}
-        />
+        <>
+            {resizeTrial.dialog}
+            <WorkspaceDetailView
+                workspace={shown}
+                {...consoleMembersOf(people.data, userId)}
+                reserveMicros={reserveMicros}
+                machine={consoleMachineOf(workspace)}
+                performance={consoleMachinePerformanceOf(workspace)}
+                resize={{
+                    current: workspace.sizing.size,
+                    machine: workspace.sizing.reading,
+                    storagePacks: workspace.sizing.storagePacks,
+                    giftedStorageGib: workspace.sizing.giftedStorageGib,
+                    resizing: workspace.sizing.resizing,
+                    blockReason: resizeBlock,
+                    onResize: async size => {
+                        const requestId = randomUuid()
+                        const result = await resizeChange.change(() => resizeTrial.confirmTrialEnd(endTrial => resizeOrganizationWorkspaceAction(workspaceId, size, requestId, endTrial)))
+                        if (result.ok) toast.success(t('machine.size.resizing'))
+                        return result
+                    },
+                }}
+                access={<AccessOfWorkspace workspaceId={workspace.id} block={block} />}
+                models={<ModelsOfWorkspace workspaceId={workspace.id} />}
+                proApps={<ProAppsOfWorkspace workspaceId={workspace.id} />}
+                usage={
+                    <Suspense fallback={<WorkspaceUsage balance={null} usage={null} />}>
+                        <SpentCredit usage={usage} usedMicros={workspace.usedMicros} leftMicros={workspace.leftMicros} />
+                    </Suspense>
+                }
+                pending={pending}
+                block={block}
+                onOpenWorkspace={openWorkspace}
+                onInvite={(email, role) => access.submit(() => inviteOrganizationWorkspaceMemberAction(workspaceId, email, role))}
+                onRoleChange={(person, role) => {
+                    const undo = expectMembers(members => members.map(member => (member.userId === person.userId ? { ...member, role } : member)))
+                    void access.change(() => setOrganizationWorkspaceMemberRoleAction(workspaceId, person.userId, role), undo)
+                }}
+                onRemove={person => {
+                    const undo = expectMembers(members => members.filter(member => member.userId !== person.userId))
+                    void access.change(() => removeOrganizationWorkspaceMemberAction(workspaceId, person.userId), undo)
+                }}
+                onRevoke={invitation => {
+                    const undo = people.expect(current => ({ ...current, invites: current.invites.filter(invite => invite.id !== invitation.id) }))
+                    void access.change(() => revokeOrganizationWorkspaceInvitationAction(workspaceId, invitation.id), undo)
+                }}
+                onResend={resend}
+                onCopyLink={copyLink}
+                onAllocate={transfer => credit.submit(() => allocateOrganizationCreditAction(transfer))}
+                onBuy={buy}
+                onTakeBack={takeBack}
+                onRestart={() => run('restart', () => restartOrganizationWorkspaceAction(workspaceId), { done: () => toast.success(t('machine.restarting')) })}
+                onArchive={() => run('archive', () => archiveOrganizationWorkspaceAction(workspaceId))}
+                onRestore={() => run('restore', () => restoreOrganizationWorkspaceAction(workspaceId))}
+                onDelete={() => run('delete', () => deleteOrganizationWorkspaceAction(workspaceId), { leave: leaveDeleted })}
+                templates={templates}
+                onInstallTemplates={templateIds => {
+                    const name = shown.name
+                    const installing = toast.loading(t('templates.install.started', { name }))
+                    void templating.change(() => installOrganizationTemplatesAction(workspaceId, templateIds)).then(result => {
+                        toast.dismiss(installing)
+                        if (result.ok && 'installed' in result) toast.success(t('templates.install.done', { count: Number(result.installed), name }))
+                    })
+                }}
+            />
+        </>
     )
 }
 
@@ -217,6 +223,7 @@ function ModelsOfWorkspace({ workspaceId }: { workspaceId: number }) {
 function ProAppsOfWorkspace({ workspaceId }: { workspaceId: number }) {
     const t = useTranslations('organization.proApps')
     const blockReason = useBlockReason(useWriteBlock('owner'))
+    const trial = useTrialEndConfirm()
     const read = useActionRead(String(workspaceId), async () => {
         const result = await loadWorkspaceProAppsAction(workspaceId)
         if (!result.ok) throw new RefusalError(result)
@@ -229,9 +236,15 @@ function ProAppsOfWorkspace({ workspaceId }: { workspaceId: number }) {
             </Section>
         )
     const save = async (slots: Parameters<typeof saveWorkspaceProAppsAction>[1]) => {
-        const result = await saveWorkspaceProAppsAction(workspaceId, slots, randomUuid())
+        const requestId = randomUuid()
+        const result = await trial.confirmTrialEnd(endTrial => saveWorkspaceProAppsAction(workspaceId, slots, requestId, endTrial))
         if (result.ok) read.update(() => result.proApps)
         return result
     }
-    return <WorkspaceProApps apps={read.data.apps} manual={read.data.manual} blockReason={blockReason} onSave={save} />
+    return (
+        <>
+            {trial.dialog}
+            <WorkspaceProApps apps={read.data.apps} manual={read.data.manual} blockReason={blockReason} onSave={save} />
+        </>
+    )
 }

@@ -22,7 +22,7 @@ import { useBlockReason } from './useBlockReason'
 const WIDTH = 'max-w-3xl'
 const HELP_EMAIL = 'help@rerun.build'
 
-const TONES: Record<OrganizationBillingStatus, BadgeTone> = { active: 'green', past_due: 'red', canceling: 'orange', ended: 'neutral' }
+const TONES: Record<OrganizationBillingStatus, BadgeTone> = { trialing: 'cyan', active: 'green', past_due: 'red', canceling: 'orange', ended: 'neutral' }
 
 type BillingViewProps = {
     billing: OrganizationBilling
@@ -65,6 +65,8 @@ function ManualBilling() {
 
 type Pending = 'portal' | 'keep' | 'renew' | null
 
+type Hints = Record<OrganizationBillingStatus, string>
+
 function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKeep, onRenew }: Omit<BillingViewProps, 'billing'> & { billing: Extract<OrganizationBilling, { mode: 'stripe' }> }) {
     const t = useTranslations('organization.billing')
     const locale = useLocale()
@@ -76,7 +78,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
     const [error, setError] = useState<string | null>(null)
     const money = (cents: number) => formatAmount(cents, PLAN_CURRENCY, locale)
     const date = (iso: string | null) => (iso ? longDate(iso, locale) : '')
-    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, cancelAt, deletionAt, card } = billing
+    const { status, seats, activeWorkspaces, workspaceCents, proAppsCents, machinesCents, monthlyCents, periodEnd, trialEndsAt, cancelAt, deletionAt, card } = billing
     const addOnsCents = proAppsCents + machinesCents
     const monthlyDetail = () => {
         const parts = { workspace: money(workspaceCents), apps: money(proAppsCents), machines: money(machinesCents) }
@@ -98,7 +100,8 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
 
     const renewSeats = Math.max(seats, activeWorkspaces, WHITE_LABEL_MIN_WORKSPACES)
     const changeReason = blockReason ?? (status === 'past_due' ? t('settleFirst') : status === 'ended' ? t('endedFirst') : undefined)
-    const when = { active: t('renews', { date: date(periodEnd) }), past_due: t('pastDue'), canceling: t('endsOn', { date: date(cancelAt) }), ended: t('deletedOn', { date: date(deletionAt) }) }[status]
+    const when: Hints = { trialing: t('trialEnds', { date: date(trialEndsAt) }), active: t('renews', { date: date(periodEnd) }), past_due: t('pastDue'), canceling: t('endsOn', { date: date(cancelAt) }), ended: t('deletedOn', { date: date(deletionAt) }) }
+    const hint: Hints = { trialing: t('trialHint'), active: t('cancelHint'), past_due: t('pastDueHint'), canceling: trialEndsAt ? t('cancelingTrialHint') : t('cancelingHint'), ended: t('endedHint') }
 
     return (
         <>
@@ -115,7 +118,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                     }
                 />
                 <Row label={t('monthly', { amount: money(monthlyCents) })} detail={monthlyDetail()} />
-                <Row label={when} detail={status === 'active' ? t('cancelHint') : status === 'ended' ? t('endedHint') : status === 'canceling' ? t('cancelingHint') : t('pastDueHint')} />
+                <Row label={when[status]} detail={hint[status]} />
             </Section>
             <Section title={t('payment')}>
                 <Row
@@ -130,6 +133,16 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                     }
                 />
             </Section>
+            {status === 'trialing' && (
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
+                    <p className="min-w-0 text-sm text-pretty">{t('payNowLead', { count: seats })}</p>
+                    <TooltipDisabledReason reason={blockReason}>
+                        <Button disabled={!!blockReason} onClick={() => setChanging(true)}>
+                            {t('payNow')}
+                        </Button>
+                    </TooltipDisabledReason>
+                </div>
+            )}
             {(status === 'canceling' || status === 'ended') && (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
                     <p className="min-w-0 text-sm text-pretty">{status === 'canceling' ? t('keepLead', { date: date(cancelAt) }) : t('renewLead', { count: renewSeats, amount: money(whiteLabelMonthlyCents(renewSeats) + addOnsCents), date: date(deletionAt) })}</p>
@@ -149,7 +162,7 @@ function StripeBilling({ billing, block, onQuote, onChangeSeats, onPortal, onKee
                 </div>
             )}
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <SeatsDialog open={changing} onOpenChange={setChanging} seats={seats} floor={activeWorkspaces} addOnsCents={addOnsCents} onQuote={onQuote} onChange={onChangeSeats} />
+            <SeatsDialog open={changing} onOpenChange={setChanging} seats={seats} floor={activeWorkspaces} addOnsCents={addOnsCents} endsTrial={status === 'trialing'} onQuote={onQuote} onChange={onChangeSeats} />
         </>
     )
 }

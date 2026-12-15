@@ -50,7 +50,8 @@
         "board": "{count, plural, one {Bord van {name}, # coworker} other {Bord van {name}, # coworkers}}",
         "credit": "{count, plural, one {{amount} credit, {runway}} other {{amount} credits, {runway}}}",
         "unnamed": "Naamloze workspace",
-        "ownAi": "Eigen AI · geen tegoed gegeven"
+        "ownAi": "Eigen AI · geen tegoed gegeven",
+        "limitReachedTrial": "{max, plural, one {De gratis proefperiode bevat # workspace} other {De gratis proefperiode bevat # workspaces}}. Betaal nu via Facturatie om de andere te openen."
     },
     "create": {
         "title": "Nieuwe workspace",
@@ -726,29 +727,37 @@
                 "clients": "Een workspace en een privémachine per klant",
                 "team": "Je team in elke klantworkspace, onzichtbaar voor hen",
                 "credit": "Modeltegoed apart te koop, vanaf $20"
-            }
+            },
+            "dueToday": "Vandaag verschuldigd",
+            "trialTerms": "{days} dagen gratis met {count, plural, one {# klantworkspace} other {# klantworkspaces}}, kaart vereist. Daarna maandelijks gefactureerd in Amerikaanse dollars vanaf {date}, excl. btw. Zeg eerder op en er wordt niets afgeschreven."
         },
         "owned": {
             "title": "Je beheert {name} al",
             "description": "Laat hem groeien vanuit de console: meer workspaces, tegoed voor je klanten, je merk en je team.",
             "open": "Console openen"
-        }
+        },
+        "submitTrial": "Mijn gratis proefperiode starten"
     },
     "startDone": {
         "title": "Je organisatie wordt geopend",
-        "pending": "Je betaling is gelukt. Je organisatie gaat over een paar seconden open.",
+        "pending": "Alles klaar. Je organisatie gaat over een paar seconden open.",
         "slow": {
             "title": "Dit duurt langer dan normaal",
-            "description": "Je betaling is veilig en je organisatie gaat vanzelf open. We mailen je zodra hij klaar is, of <contact>schrijf ons</contact>."
+            "description": "Er gaat niets verloren en je organisatie gaat vanzelf open. We mailen je zodra hij klaar is, of <contact>schrijf ons</contact>."
         },
         "failed": {
             "title": "We kunnen je organisatie nu niet controleren",
-            "description": "Je betaling is veilig. Laad deze pagina zo opnieuw, of <contact>schrijf ons</contact>."
+            "description": "Er gaat niets verloren. Laad deze pagina zo opnieuw, of <contact>schrijf ons</contact>."
         },
         "canceled": {
             "title": "Betaling geannuleerd",
             "description": "Er is niets afgeschreven.",
             "back": "Terug naar het formulier"
+        },
+        "trialUsed": {
+            "title": "Met deze kaart is al een gratis proefperiode gebruikt",
+            "description": "Er is niets afgeschreven en er is geen organisatie geopend. Je kunt je met dezelfde kaart abonneren, de eerste maand wordt vandaag betaald.",
+            "back": "Abonneren"
         }
     },
     "billing": {
@@ -759,7 +768,8 @@
             "active": "Actief",
             "past_due": "Betaling openstaand",
             "canceling": "Opgezegd",
-            "ended": "Beëindigd"
+            "ended": "Beëindigd",
+            "trialing": "Gratis proefperiode"
         },
         "seats": "{count, plural, one {# klantworkspace} other {# klantworkspaces}}",
         "running": "{count, plural, =0 {Nog geen actief} one {# actief} other {# actief}}, gearchiveerde niet meegeteld",
@@ -790,7 +800,12 @@
         "manual": {
             "title": "Gefactureerd door ons team",
             "description": "Je organisatie wordt door ons team gefactureerd. Schrijf naar <email></email> om je abonnement te wijzigen."
-        }
+        },
+        "trialEnds": "Gratis proefperiode tot {date}",
+        "trialHint": "Tot dan één klantworkspace. De workspaces die je hebt gekozen worden die dag gefactureerd, tenzij je eerder opzegt via Kaart en facturen.",
+        "cancelingTrialHint": "Er wordt niets afgeschreven. Je klantworkspace stopt die dag en wordt 30 dagen later verwijderd.",
+        "payNowLead": "{count, plural, one {Open vandaag je # klantworkspace} other {Open vandaag je # klantworkspaces}}, zonder het einde van de proefperiode af te wachten.",
+        "payNow": "Nu betalen"
     },
     "seats": {
         "title": "Klantworkspaces",
@@ -808,7 +823,12 @@
         "unchanged": "Kies een ander aantal",
         "max": "Meer dan {max}? <call>Praat met ons team</call>.",
         "pay": "{amount} betalen",
-        "confirm": "Bevestigen"
+        "confirm": "Bevestigen",
+        "trial": {
+            "title": "Nu betalen",
+            "description": "Beëindig de gratis proefperiode en open elke klantworkspace waarvoor je betaalt.",
+            "due": "Je gratis proefperiode eindigt nu: {amount} wordt vandaag afgeschreven, incl. btw, daarna elke maand."
+        }
     },
     "billingNotice": {
         "past_due": {
@@ -825,6 +845,11 @@
             "title": "Je abonnement is beëindigd",
             "description": "Je klantworkspaces zijn gearchiveerd en worden verwijderd op {date}.",
             "action": "Opnieuw abonneren"
+        },
+        "trialing": {
+            "title": "Gratis proefperiode tot {date}",
+            "description": "{taken} van {max, plural, one {# workspace} other {# workspaces}} gebruikt. Betaal nu om elke workspace die je hebt gekozen te openen.",
+            "action": "Nu betalen"
         }
     },
     "access": {
@@ -1246,5 +1271,10 @@
             "hint": "Elke maand bovenop je white label-factuur. Je klant gebruikt maximaal wat je geeft, onder jouw merk.",
             "hintManual": "Elke maand bovenop de factuur van je contract. Je klant gebruikt maximaal wat je geeft, onder jouw merk."
         }
+    },
+    "trialEnd": {
+        "title": "Je gratis proefperiode beëindigen?",
+        "description": "Dit gaat verder dan wat de gratis proefperiode bevat. Je proefperiode eindigt nu en {amount} wordt vandaag afgeschreven, incl. btw, voor elke klantworkspace die je hebt gekozen en deze wijziging.",
+        "confirm": "{amount} betalen"
     }
 }

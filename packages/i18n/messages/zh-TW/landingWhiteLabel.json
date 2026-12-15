@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "訂閱前可以先試用嗎？",
-                "answer": "白牌本身沒有免費試用。想了解智慧代理如何運作，可以先建立一個一般的 Rerun 工作區並使用其免費試用：如果之後訂閱白牌，我們會依您的要求把該工作區移入您的組織。"
+                "answer": "可以：免費 {days} 天，含一個客戶工作區，需綁定信用卡。試用結束前不會收取任何費用，您也可以在此之前從主控台取消。試用結束後，您選擇的客戶工作區按月計費；如果您提前付款以全部開通，則立即計費。"
             },
             "oneClient": {
                 "question": "可以只從一位客戶開始嗎？",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "白牌定價，按客戶計算。",
-        "lead": "在其上營運的客戶越多，每位客戶的成本越低。選擇您有多少位客戶，即可開始：訂閱後您的組織立即開通。",
+        "lead": "在其上營運的客戶越多，每位客戶的成本越低。選擇您有多少位客戶，並開始免費試用：{days} 天，含一個客戶工作區，試用結束前不收取任何費用。",
         "costAnswer": "按客戶工作區定價，按月計費，{min} 個工作區起：{min} 個時每個 {start}，每多一個工作區便宜 {firstStep}，直到 {breakAt} 個時降至 {breakPrice}，之後每多一個便宜 {secondStep}，從 {floorFrom} 個起降至 {floor}。每個工作區都按您達到的數量所對應的價格付費：{exampleCount} 個工作區每個 {examplePrice}，每月共 {exampleTotal}。",
         "card": {
             "title": "白牌",
@@ -387,7 +387,7 @@
             "perMonth": "/月",
             "total": "{count, plural, other {# 位客戶}}，每月 <total></total>",
             "totalAtLeast": "{count, plural, other {# 位客戶}}，每月 <total></total>，每多一位 {price}",
-            "start": "立即開始",
+            "start": "開始我的免費試用",
             "included": {
                 "label": "您將獲得",
                 "brand": "<b>您的網址、配色和標誌</b>：客戶永遠看不到 Rerun",

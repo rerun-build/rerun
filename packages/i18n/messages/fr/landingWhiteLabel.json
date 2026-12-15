@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Puis-je essayer avant de m’abonner ?",
-                "answer": "La marque blanche elle-même n’a pas d’essai gratuit. Pour voir comment fonctionnent les agents, démarrez un workspace Rerun classique avec son essai gratuit : si vous vous abonnez ensuite à la marque blanche, nous déplaçons ce workspace dans votre organisation sur demande."
+                "answer": "Oui : {days} jours gratuits avec un workspace client, carte requise. Rien n’est prélevé avant la fin de l’essai, et vous pouvez résilier avant depuis votre console. À la fin, les workspaces clients que vous avez choisis sont facturés chaque mois, ou tout de suite si vous payez plus tôt pour les ouvrir tous."
             },
             "oneClient": {
                 "question": "Puis-je commencer avec un seul client ?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "Tarif de la marque blanche, par client.",
-        "lead": "Plus vous avez de clients dessus, moins chacun coûte. Choisissez votre nombre et lancez-vous : votre organisation s’ouvre dès votre abonnement.",
+        "lead": "Plus vous avez de clients dessus, moins chacun coûte. Choisissez votre nombre et lancez votre essai gratuit : {days} jours avec un workspace client, rien n’est prélevé avant la fin.",
         "costAnswer": "Un prix par workspace client, facturé au mois, à partir de {min} workspaces : {start} chacun à {min}, {firstStep} de moins pour chaque workspace ajouté jusqu’à {breakPrice} à {breakAt}, puis {secondStep} de moins pour chacun de plus, jusqu’à {floor} à partir de {floorFrom}. Chaque workspace paie le prix du nombre atteint : {exampleCount} workspaces coûtent {examplePrice} chacun, soit {exampleTotal} par mois.",
         "card": {
             "title": "Marque blanche",
@@ -387,7 +387,7 @@
             "perMonth": "/mois",
             "total": "<total></total> par mois pour {count, plural, one {# client} many {# clients} other {# clients}}",
             "totalAtLeast": "<total></total> par mois pour {count, plural, one {# client} many {# clients} other {# clients}}, puis {price} par client en plus",
-            "start": "Démarrer",
+            "start": "Démarrer mon essai gratuit",
             "included": {
                 "label": "Ce que vous obtenez",
                 "brand": "<b>Votre URL, vos couleurs et votre logo</b> : vos clients ne voient jamais Rerun",

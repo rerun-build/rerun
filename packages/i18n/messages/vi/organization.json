@@ -50,7 +50,8 @@
         "board": "{count, plural, other {Board của {name}, # coworker}}",
         "credit": "{count, plural, other {{amount} credit, {runway}}}",
         "unnamed": "Workspace chưa đặt tên",
-        "ownAi": "AI riêng · không cấp credit"
+        "ownAi": "AI riêng · không cấp credit",
+        "limitReachedTrial": "{max, plural, other {Bản dùng thử miễn phí chứa # workspace}}. Hãy thanh toán ngay từ mục Thanh toán để mở các workspace còn lại."
     },
     "create": {
         "title": "Workspace mới",
@@ -726,29 +727,37 @@
                 "clients": "Một workspace và một máy riêng cho mỗi khách hàng",
                 "team": "Đội của bạn có mặt trong mọi workspace khách hàng, mà khách không thấy",
                 "credit": "Credit model mua riêng, từ 20 $"
-            }
+            },
+            "dueToday": "Cần thanh toán hôm nay",
+            "trialTerms": "Miễn phí {days} ngày với {count, plural, other {# workspace khách hàng}}, cần có thẻ. Sau đó tính phí hằng tháng bằng đô la Mỹ từ {date}, chưa gồm thuế. Hủy trước đó thì sẽ không bị tính phí."
         },
         "owned": {
             "title": "Bạn đã vận hành {name}",
             "description": "Mở rộng từ bảng điều khiển của nó: thêm workspace, credit cho khách hàng, thương hiệu và đội của bạn.",
             "open": "Mở bảng điều khiển"
-        }
+        },
+        "submitTrial": "Bắt đầu dùng thử miễn phí"
     },
     "startDone": {
         "title": "Đang mở tổ chức của bạn",
-        "pending": "Thanh toán của bạn đã hoàn tất. Tổ chức của bạn sẽ mở sau vài giây.",
+        "pending": "Xong rồi. Tổ chức của bạn sẽ mở sau vài giây.",
         "slow": {
             "title": "Việc này đang mất nhiều thời gian hơn thường lệ",
-            "description": "Thanh toán của bạn an toàn và tổ chức sẽ tự mở. Chúng tôi sẽ gửi email khi sẵn sàng, hoặc bạn có thể <contact>viết thư cho chúng tôi</contact>."
+            "description": "Không có gì bị mất và tổ chức của bạn sẽ tự mở. Chúng tôi sẽ gửi email khi sẵn sàng, hoặc bạn có thể <contact>viết thư cho chúng tôi</contact>."
         },
         "failed": {
             "title": "Chúng tôi chưa thể kiểm tra tổ chức của bạn lúc này",
-            "description": "Thanh toán của bạn an toàn. Hãy tải lại trang này sau giây lát, hoặc <contact>viết thư cho chúng tôi</contact>."
+            "description": "Không có gì bị mất. Hãy tải lại trang này sau giây lát, hoặc <contact>viết thư cho chúng tôi</contact>."
         },
         "canceled": {
             "title": "Đã hủy thanh toán",
             "description": "Chưa có khoản nào bị trừ.",
             "back": "Quay lại biểu mẫu"
+        },
+        "trialUsed": {
+            "title": "Thẻ này đã dùng thử miễn phí rồi",
+            "description": "Không có khoản nào bị tính phí và không có tổ chức nào được mở. Bạn có thể đăng ký bằng cùng thẻ này, tháng đầu tiên thanh toán hôm nay.",
+            "back": "Đăng ký"
         }
     },
     "billing": {
@@ -759,7 +768,8 @@
             "active": "Đang hoạt động",
             "past_due": "Đến hạn thanh toán",
             "canceling": "Đã hủy",
-            "ended": "Đã kết thúc"
+            "ended": "Đã kết thúc",
+            "trialing": "Dùng thử miễn phí"
         },
         "seats": "{count, plural, other {# workspace khách hàng}}",
         "running": "{count, plural, =0 {Chưa có workspace nào đang chạy} other {# đang chạy}}, không tính các workspace đã lưu trữ",
@@ -790,7 +800,12 @@
         "manual": {
             "title": "Do đội ngũ của chúng tôi lập hóa đơn",
             "description": "Tổ chức của bạn được đội ngũ của chúng tôi lập hóa đơn. Hãy viết thư đến <email></email> để thay đổi gói."
-        }
+        },
+        "trialEnds": "Dùng thử miễn phí đến {date}",
+        "trialHint": "Đến lúc đó chỉ có một workspace khách hàng. Các workspace bạn đã chọn sẽ được tính phí vào ngày đó, trừ khi bạn hủy trước từ Thẻ và hóa đơn.",
+        "cancelingTrialHint": "Không có khoản nào bị tính phí. Workspace khách hàng của bạn sẽ dừng vào ngày đó, rồi bị xóa sau 30 ngày.",
+        "payNowLead": "{count, plural, other {Mở # workspace khách hàng của bạn ngay hôm nay}}, không cần chờ hết thời gian dùng thử.",
+        "payNow": "Thanh toán ngay"
     },
     "seats": {
         "title": "Workspace của khách hàng",
@@ -808,7 +823,12 @@
         "unchanged": "Hãy chọn một số khác",
         "max": "Hơn {max}? <call>Liên hệ đội ngũ của chúng tôi</call>.",
         "pay": "Thanh toán {amount}",
-        "confirm": "Xác nhận"
+        "confirm": "Xác nhận",
+        "trial": {
+            "title": "Thanh toán ngay",
+            "description": "Kết thúc dùng thử miễn phí và mở mọi workspace khách hàng bạn trả phí.",
+            "due": "Bản dùng thử miễn phí của bạn kết thúc ngay bây giờ: {amount} được tính hôm nay, đã gồm thuế, rồi hằng tháng."
+        }
     },
     "billingNotice": {
         "past_due": {
@@ -825,6 +845,11 @@
             "title": "Gói đăng ký của bạn đã kết thúc",
             "description": "Các workspace khách hàng của bạn đã được lưu trữ, và sẽ bị xóa vào {date}.",
             "action": "Đăng ký lại"
+        },
+        "trialing": {
+            "title": "Dùng thử miễn phí đến {date}",
+            "description": "Đã dùng {taken} trên {max, plural, other {# workspace}}. Hãy thanh toán ngay để mở mọi workspace bạn đã chọn.",
+            "action": "Thanh toán ngay"
         }
     },
     "access": {
@@ -1246,5 +1271,10 @@
             "hint": "Được cộng vào hóa đơn white label của bạn mỗi tháng. Khách hàng của bạn dùng tối đa số bạn cấp, dưới thương hiệu của bạn.",
             "hintManual": "Được cộng vào hóa đơn hợp đồng của bạn mỗi tháng. Khách hàng của bạn dùng tối đa số bạn cấp, dưới thương hiệu của bạn."
         }
+    },
+    "trialEnd": {
+        "title": "Kết thúc dùng thử miễn phí?",
+        "description": "Thay đổi này vượt quá những gì bản dùng thử miễn phí có. Bản dùng thử của bạn kết thúc ngay và {amount} được tính hôm nay, đã gồm thuế, cho mọi workspace khách hàng bạn đã chọn và thay đổi này.",
+        "confirm": "Thanh toán {amount}"
     }
 }

@@ -50,7 +50,8 @@
         "board": "{count, plural, one {Tablero de {name}, # coworker} other {Tablero de {name}, # coworkers}}",
         "credit": "{count, plural, one {{amount} crédito, {runway}} other {{amount} créditos, {runway}}}",
         "unnamed": "Workspace sin nombre",
-        "ownAi": "Su propia IA · sin crédito dado"
+        "ownAi": "Su propia IA · sin crédito dado",
+        "limitReachedTrial": "{max, plural, one {La prueba gratuita incluye # workspace} other {La prueba gratuita incluye # workspaces}}. Paga ahora desde Facturación para abrir los demás."
     },
     "create": {
         "title": "Nuevo workspace",
@@ -726,29 +727,37 @@
                 "clients": "Un workspace y una máquina privada por cliente",
                 "team": "Tu equipo en cada workspace de cliente, invisible para ellos",
                 "credit": "Crédito de modelos comprado aparte, desde $20"
-            }
+            },
+            "dueToday": "A pagar hoy",
+            "trialTerms": "Gratis durante {days} días con {count, plural, one {# workspace de cliente} other {# workspaces de clientes}}, tarjeta obligatoria. Después se factura cada mes en dólares estadounidenses a partir del {date}, sin impuestos. Cancela antes y no se cobra nada."
         },
         "owned": {
             "title": "Ya gestionas {name}",
             "description": "Hazla crecer desde su consola: más workspaces, crédito para tus clientes, tu marca y tu equipo.",
             "open": "Abrir la consola"
-        }
+        },
+        "submitTrial": "Empezar mi prueba gratuita"
     },
     "startDone": {
         "title": "Abriendo tu organización",
-        "pending": "Tu pago se realizó. Tu organización se abre en unos segundos.",
+        "pending": "Todo listo. Tu organización se abre en unos segundos.",
         "slow": {
             "title": "Esto tarda más de lo habitual",
-            "description": "Tu pago está a salvo y tu organización se abrirá sola. Te enviaremos un email cuando esté lista, o <contact>escríbenos</contact>."
+            "description": "No se pierde nada y tu organización se abrirá sola. Te escribimos por email cuando esté lista, o <contact>escríbenos</contact>."
         },
         "failed": {
             "title": "No podemos comprobar tu organización ahora mismo",
-            "description": "Tu pago está a salvo. Vuelve a cargar esta página en un momento o <contact>escríbenos</contact>."
+            "description": "No se pierde nada. Recarga esta página en un momento, o <contact>escríbenos</contact>."
         },
         "canceled": {
             "title": "Pago cancelado",
             "description": "No se cobró nada.",
             "back": "Volver al formulario"
+        },
+        "trialUsed": {
+            "title": "Esta tarjeta ya tuvo una prueba gratuita",
+            "description": "No se cobró nada y no se abrió ninguna organización. Puedes suscribirte con la misma tarjeta, con el primer mes pagado hoy.",
+            "back": "Suscribirme"
         }
     },
     "billing": {
@@ -759,7 +768,8 @@
             "active": "Activa",
             "past_due": "Pago pendiente",
             "canceling": "Cancelada",
-            "ended": "Terminada"
+            "ended": "Terminada",
+            "trialing": "Prueba gratuita"
         },
         "seats": "{count, plural, one {# workspace de cliente} other {# workspaces de clientes}}",
         "running": "{count, plural, =0 {Ninguno en marcha todavía} one {# en marcha} other {# en marcha}}, sin contar los archivados",
@@ -790,7 +800,12 @@
         "manual": {
             "title": "Facturado por nuestro equipo",
             "description": "Tu organización la factura nuestro equipo. Escribe a <email></email> para cambiar tu plan."
-        }
+        },
+        "trialEnds": "Prueba gratuita hasta el {date}",
+        "trialHint": "Un workspace de cliente hasta entonces. Los workspaces que elegiste se facturan ese día, salvo que canceles antes desde Tarjeta y facturas.",
+        "cancelingTrialHint": "No se cobra nada. Tu workspace de cliente se detiene ese día y se elimina 30 días después.",
+        "payNowLead": "{count, plural, one {Abre hoy tu # workspace de cliente} other {Abre hoy tus # workspaces de clientes}}, sin esperar al final de la prueba.",
+        "payNow": "Pagar ahora"
     },
     "seats": {
         "title": "Workspaces de clientes",
@@ -808,7 +823,12 @@
         "unchanged": "Elige otro número",
         "max": "¿Más de {max}? <call>Habla con nuestro equipo</call>.",
         "pay": "Pagar {amount}",
-        "confirm": "Confirmar"
+        "confirm": "Confirmar",
+        "trial": {
+            "title": "Pagar ahora",
+            "description": "Termina la prueba gratuita y abre todos los workspaces de clientes que pagas.",
+            "due": "Tu prueba gratuita termina ahora: se cobran {amount} hoy, impuestos incluidos, y después cada mes."
+        }
     },
     "billingNotice": {
         "past_due": {
@@ -825,6 +845,11 @@
             "title": "Tu suscripción terminó",
             "description": "Tus workspaces de clientes están archivados y se eliminan el {date}.",
             "action": "Suscribirme de nuevo"
+        },
+        "trialing": {
+            "title": "Prueba gratuita hasta el {date}",
+            "description": "{taken} de {max, plural, one {# workspace usado} other {# workspaces usados}}. Paga ahora para abrir todos los workspaces que elegiste.",
+            "action": "Pagar ahora"
         }
     },
     "access": {
@@ -1246,5 +1271,10 @@
             "hint": "Se suma cada mes a tu factura white label. Tu cliente usa hasta lo que le des, con tu marca.",
             "hintManual": "Se suma cada mes a la factura de tu contrato. Tu cliente usa hasta lo que le des, con tu marca."
         }
+    },
+    "trialEnd": {
+        "title": "¿Terminar tu prueba gratuita?",
+        "description": "Esto supera lo que incluye la prueba gratuita. Tu prueba termina ahora y se cobran {amount} hoy, impuestos incluidos, por cada workspace de cliente que elegiste y por este cambio.",
+        "confirm": "Pagar {amount}"
     }
 }

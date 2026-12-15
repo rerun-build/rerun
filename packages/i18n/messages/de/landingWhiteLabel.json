@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Kann ich es testen, bevor ich abonniere?",
-                "answer": "Das White Label selbst hat keinen kostenlosen Test. Um zu sehen, wie die Agenten arbeiten, starte einen normalen Rerun-Workspace mit seinem kostenlosen Test: Wenn du danach das White Label abonnierst, verschieben wir diesen Workspace auf Anfrage in deine Organisation."
+                "answer": "Ja: {days} Tage kostenlos mit einem Kunden-Workspace, Karte erforderlich. Vor Ende des Tests wird nichts abgebucht, und du kannst vorher in deiner Konsole kündigen. Danach werden die gewählten Kunden-Workspaces monatlich abgerechnet, oder sofort, wenn du früher zahlst, um alle zu öffnen."
             },
             "oneClient": {
                 "question": "Kann ich mit einem einzigen Kunden starten?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "White-Label-Preise, pro Kunde.",
-        "lead": "Je mehr Kunden du darauf betreibst, desto weniger kostet jeder. Wähle, wie viele du hast, und leg los: Deine Organisation öffnet sich, sobald du abonnierst.",
+        "lead": "Je mehr Kunden du darauf betreibst, desto weniger kostet jeder. Wähle, wie viele du hast, und starte deinen kostenlosen Test: {days} Tage mit einem Kunden-Workspace, vor Ende wird nichts abgebucht.",
         "costAnswer": "Ein Preis pro Kunden-Workspace, monatlich abgerechnet, ab {min} Workspaces: {start} pro Workspace bei {min}, für jeden weiteren Workspace {firstStep} weniger bis auf {breakPrice} bei {breakAt}, dann {secondStep} weniger für jeden weiteren, bis auf {floor} ab {floorFrom}. Jeder Workspace zahlt den Preis der erreichten Anzahl: {exampleCount} Workspaces kosten je {examplePrice}, {exampleTotal} im Monat.",
         "card": {
             "title": "White Label",
@@ -387,7 +387,7 @@
             "perMonth": "/Monat",
             "total": "<total></total> im Monat für {count, plural, one {# Kunde} other {# Kunden}}",
             "totalAtLeast": "<total></total> im Monat für {count, plural, one {# Kunde} other {# Kunden}}, dann {price} für jeden weiteren",
-            "start": "Loslegen",
+            "start": "Kostenlosen Test starten",
             "included": {
                 "label": "Das bekommst du",
                 "brand": "<b>Deine URL, Farben und dein Logo</b>: Deine Kunden sehen Rerun nie",

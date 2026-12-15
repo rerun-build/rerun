@@ -171,7 +171,7 @@
             },
             "trial": {
                 "question": "Pot încerca înainte de a mă abona?",
-                "answer": "White label-ul în sine nu are perioadă de probă gratuită. Pentru a vedea cum funcționează agenții, începeți un spațiu de lucru Rerun obișnuit, cu perioada lui de probă gratuită: dacă vă abonați apoi la white label, mutăm acel spațiu de lucru în organizația dumneavoastră, la cerere."
+                "answer": "Da: {days, plural, one {# zi gratuită} few {# zile gratuite} other {# de zile gratuite}} cu un spațiu de lucru pentru clienți, cardul este necesar. Nu se percepe nimic înainte de sfârșitul perioadei de probă, iar puteți anula înainte din consolă. La final, spațiile de lucru pentru clienți alese se facturează lunar, sau imediat dacă plătiți mai devreme pentru a le deschide pe toate."
             },
             "oneClient": {
                 "question": "Pot începe cu un singur client?",
@@ -373,7 +373,7 @@
     },
     "pricing": {
         "title": "Prețul white label, per client.",
-        "lead": "Cu cât rulați mai mulți clienți, cu atât fiecare costă mai puțin. Alegeți câți aveți și începeți: organizația se deschide imediat ce vă abonați.",
+        "lead": "Cu cât rulați mai mulți clienți, cu atât fiecare costă mai puțin. Alegeți câți aveți și începeți perioada de probă gratuită: {days, plural, one {# zi} few {# zile} other {# de zile}} cu un spațiu de lucru pentru clienți, nimic perceput înainte de sfârșitul ei.",
         "costAnswer": "Un preț per spațiu de lucru al clientului, facturat lunar, de la {min} spații de lucru: {start} fiecare la {min}, cu {firstStep} mai puțin pentru fiecare spațiu de lucru adăugat, până la {breakPrice} la {breakAt}, apoi cu {secondStep} mai puțin pentru fiecare în plus, până la {floor} de la {floorFrom}. Fiecare spațiu de lucru plătește prețul numărului atins: {exampleCount} spații de lucru costă {examplePrice} fiecare, {exampleTotal} pe lună.",
         "card": {
             "title": "White label",
@@ -387,7 +387,7 @@
             "perMonth": "/lună",
             "total": "<total></total> pe lună pentru {count, plural, one {# client} few {# clienți} other {# de clienți}}",
             "totalAtLeast": "<total></total> pe lună pentru {count, plural, one {# client} few {# clienți} other {# de clienți}}, apoi {price} pentru fiecare în plus",
-            "start": "Începeți",
+            "start": "Începeți perioada de probă gratuită",
             "included": {
                 "label": "Ce primiți",
                 "brand": "<b>URL-ul, culorile și logoul dumneavoastră</b>: clienții nu văd niciodată Rerun",

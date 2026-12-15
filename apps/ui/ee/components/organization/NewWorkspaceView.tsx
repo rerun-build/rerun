@@ -48,6 +48,8 @@ type NewWorkspaceViewProps = {
     email: string
     reserveMicros: number
     limitReached: number | null
+    // On its free trial: the maximum is the trial's, lifted by paying.
+    trialing?: boolean
     // At the maximum, for an organization that pays on its own: one more place, bought from here.
     addPlace?: AddPlace | null
     block: WriteBlock | null
@@ -56,7 +58,7 @@ type NewWorkspaceViewProps = {
     onCreate: (workspace: NewWorkspace) => Promise<ConsoleResult<CreatedWorkspace>>
 }
 
-export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, addPlace = null, block, templates = [], onCreate }: NewWorkspaceViewProps) {
+export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limitReached, trialing = false, addPlace = null, block, templates = [], onCreate }: NewWorkspaceViewProps) {
     const t = useTranslations('organization.create')
     const tWorkspaces = useTranslations('organization.workspaces')
     const errorText = useErrorText()
@@ -83,7 +85,7 @@ export function NewWorkspaceView({ brand, email: invitation, reserveMicros, limi
     const adminEmail = email.trim().toLowerCase()
     const nameTooLong = name.trim().length > WORKSPACE_NAME_MAX
     const ready = !!name.trim() && !nameTooLong && isEmail(adminEmail)
-    const reason = blockReason ?? (limitReached === null ? undefined : tWorkspaces('limitReached', { max: limitReached }))
+    const reason = blockReason ?? (limitReached === null ? undefined : tWorkspaces(trialing ? 'limitReachedTrial' : 'limitReached', { max: limitReached }))
 
     const pickLogo = (file: File) => {
         const tooLarge = file.size > LOGO_MAX_BYTES

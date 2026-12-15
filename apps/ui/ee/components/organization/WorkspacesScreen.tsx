@@ -16,7 +16,7 @@ import { WorkspacesView } from './WorkspacesView'
 
 export function WorkspacesScreen({ setup }: { setup: ConsoleSetup | null }) {
     const t = useTranslations('organization')
-    const { workspaces, maxWorkspaces, reserveMicros, brand, reload } = useConsole()
+    const { workspaces, maxWorkspaces, reserveMicros, brand, billingNotice, reload } = useConsole()
     const block = useWriteBlock()
     const canAddPlace = useCanAddPlace()
     const { pending, run, submit } = useConsoleChange<string>(reload)
@@ -36,6 +36,7 @@ export function WorkspacesScreen({ setup }: { setup: ConsoleSetup | null }) {
                 workspaces={workspaces}
                 maxWorkspaces={maxWorkspaces}
                 canAddPlace={canAddPlace}
+                trialing={billingNotice?.status === 'trialing'}
                 reserveMicros={reserveMicros}
                 block={block}
                 resendingId={pending ? Number(pending) : null}
