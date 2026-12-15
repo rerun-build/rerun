@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
 
@@ -51,7 +51,7 @@ const { z } = await import('zod')
 const { agentConfigSchema, connectionConfigSchema } = await import('@rerun/contracts')
 const { CLAUDE_COMPACTION_ENV, CLAUDE_HARNESS_ENV, CODEX_HARNESS_OVERRIDES, CODEX_ONE_SHOT_INSTRUCTIONS, modelFor, resolveModel } = await import('./providers.js')
 const { applyCaching } = await import('./caching.js')
-const { codexHomeDir, workspaceDir } = await import('../config/paths.js')
+const { claudeConfigDir, codexHomeDir, workspaceDir } = await import('../config/paths.js')
 
 type Provider = import('@rerun/contracts').Provider
 
@@ -480,9 +480,12 @@ describe('resolveModel on the claude subscription', () => {
         expect(settings.cwd).toBe(workspaceDir('agent-claude'))
         expect(settings.tools).toEqual(['ToolSearch', 'WebSearch'])
         expect(settings.persistSession).toBe(false)
+        expect(settings.settingSources).toEqual([])
         expect(settings.env).toMatchObject({ ...CLAUDE_HARNESS_ENV, ...CLAUDE_COMPACTION_ENV, CLAUDE_CODE_OAUTH_TOKEN: 'oauth-token', MCP_TOOL_TIMEOUT: '3600000', AGENT_SECRET: 's' })
         expect(settings.env.ANTHROPIC_API_KEY).toBeUndefined()
         expect(settings).not.toHaveProperty('mcpServers')
+        expect(settings.env.CLAUDE_CONFIG_DIR).toBe(claudeConfigDir('claude-cnx'))
+        expect(existsSync(settings.env.CLAUDE_CONFIG_DIR)).toBe(true)
     })
 
     it('exposes the bridged tools and reports no context occupancy before the run', () => {

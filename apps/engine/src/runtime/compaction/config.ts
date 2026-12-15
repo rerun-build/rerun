@@ -1,8 +1,11 @@
 export const COMPACTION_TRIGGER_RATIO = 0.75
 // The window alone is a poor trigger on an API model: a 922k tier would carry 690k tokens of
-// history before its first summary, and every step pays that history again. A CLI keeps the ratio,
-// its window is already the plan's allowance, far below the model's.
+// history before its first summary, and every step pays that history again.
 export const COMPACTION_MAX_TRIGGER_TOKENS = 150_000
+// A subscription bills no token, but every turn past this size is slower, closer to the plan's limits,
+// and a CLI carrying a million-token window compacted at 750,000: a summary at this size keeps what
+// matters and `conversation_search` reaches the rest.
+export const COMPACTION_CLI_MAX_TRIGGER_TOKENS = 200_000
 // A model billed at a higher rate past a prompt size (`MODEL_PRICE_STEP_TOKENS`) is compacted this far
 // under it: the next step adds what the last one returned, and the estimate is a tenth off.
 export const COMPACTION_PRICE_STEP_MARGIN_TOKENS = 10_000

@@ -4,7 +4,7 @@ import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenAI } from '@ai-sdk/openai'
 import { generateText, type LanguageModel, type ModelMessage } from 'ai'
 import { modelContextWindow } from '@rerun/contracts'
-import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_TRIGGER_RATIO } from './config.js'
+import { COMPACTION_CLI_MAX_TRIGGER_TOKENS, COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens } from './estimate.js'
 import { tailStartIndex } from './split.js'
 import { pruneToolOutputs, withSavedResultsAsPointers } from './prune.js'
@@ -42,12 +42,18 @@ describe('estimateTokens', () => {
 })
 
 describe('compactionThreshold', () => {
-    it('caps an API model well under its window, and leaves a CLI on the ratio of its plan window', () => {
+    it('caps an API model well under its window, and a CLI at the ratio of its plan window up to 200K', () => {
         expect(compactionThreshold(922_000, 'rerun')).toBe(COMPACTION_MAX_TRIGGER_TOKENS)
         expect(compactionThreshold(1_000_000, 'anthropic')).toBe(COMPACTION_MAX_TRIGGER_TOKENS)
         expect(compactionThreshold(128_000, 'openai')).toBe(96_000)
-        expect(compactionThreshold(272_000, 'codex')).toBe(204_000)
         expect(compactionThreshold(200_000, 'claude')).toBe(150_000)
+    })
+
+    // A million-token Claude compacted at 750,000, and every turn up to there carried the whole of it.
+    it('compacts a million-token CLI model and Codex at 200K', () => {
+        expect(compactionThreshold(1_000_000, 'claude', 'claude-sonnet-5-5[1m]')).toBe(COMPACTION_CLI_MAX_TRIGGER_TOKENS)
+        expect(compactionThreshold(272_000, 'codex')).toBe(COMPACTION_CLI_MAX_TRIGGER_TOKENS)
+        expect(COMPACTION_CLI_MAX_TRIGGER_TOKENS).toBe(200_000)
     })
 
     // Haiku 5.5 bills every token of a call five times over past 100K of prompt.

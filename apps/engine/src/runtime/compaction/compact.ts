@@ -27,7 +27,7 @@ import { voiceMessageForModel } from '../voice-turn.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
 import { costMicrosFrom } from '../step-cost.js'
 import { cacheTelemetryOf } from '../run/step-telemetry.js'
-import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_PRICE_STEP_MARGIN_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
+import { COMPACTION_CLI_MAX_TRIGGER_TOKENS, COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_PRICE_STEP_MARGIN_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { savedPointerOf, withSavedResultsAsPointers } from './prune.js'
 import { repairToolPairs } from './repair.js'
@@ -226,7 +226,7 @@ export function billedModel(provider: Provider, model: string): string {
 // summary it reads stays under it too (`summaryInputTokens`).
 export function compactionThreshold(contextWindow: number, provider: Provider, model?: string): number {
     const ratio = contextWindow * COMPACTION_TRIGGER_RATIO
-    if (CLI_PROVIDERS.has(provider)) return ratio
+    if (CLI_PROVIDERS.has(provider)) return Math.min(ratio, COMPACTION_CLI_MAX_TRIGGER_TOKENS)
     const step = modelPriceStep(model && billedModel(provider, model))
     return Math.min(ratio, COMPACTION_MAX_TRIGGER_TOKENS, step ? step - COMPACTION_PRICE_STEP_MARGIN_TOKENS : Infinity)
 }

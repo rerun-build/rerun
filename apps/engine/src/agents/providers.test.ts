@@ -131,7 +131,7 @@ describe('CLAUDE_HARNESS_ENV', () => {
     it('holds environment variable names with a set value, since an empty one reads as off', () => {
         for (const [name, value] of Object.entries(CLAUDE_HARNESS_ENV)) {
             expect(name).toMatch(/^[A-Z][A-Z0-9_]+$/)
-            expect(value).toBe('1')
+            expect(value).toMatch(/^(1|off)$/)
         }
     })
 })

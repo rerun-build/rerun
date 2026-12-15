@@ -87,9 +87,9 @@ npx tsx bench/tokens/compare.ts --before=before --after=after
 
 - `openrouter` reads `OPENROUTER_API_KEY` from the environment or `apps/ui/.env` (default model
   `anthropic/claude-haiku-5.5`, the model of Rerun Balanced, on the same caching path).
-- `claude` needs `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`), and `CLAUDE_CONFIG_DIR` pointed at an
-  empty directory: the CLI the engine starts loads every setting it finds, your own `CLAUDE.md`
-  included, and follows it (a "reply in French" there made a whole session French). `codex` copies the Mac's
+- `claude` needs `CLAUDE_CODE_OAUTH_TOKEN` (`claude setup-token`). The engine gives the CLI no setting source
+  and a config folder of its own per connection, so your own `CLAUDE.md` stays out of the bench; it once
+  did not, and a "reply in French" there made a whole session French. `codex` copies the Mac's
   `~/.codex/auth.json` without its refresh token, so the engine never rotates it.
 - Runs are written to `.context/tokens-bench/` at the root of the checkout (`TOKBENCH_OUT` moves it).
   `KEEP_BODIES=1` also keeps the requests, what `calibration.ts` builds the fixture of

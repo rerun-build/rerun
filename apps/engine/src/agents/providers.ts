@@ -1,3 +1,4 @@
+import { mkdirSync } from 'node:fs'
 import { createProviderRegistry, wrapLanguageModel, type LanguageModel, type LanguageModelMiddleware, type ToolSet } from 'ai'
 import { createAnthropic } from '@ai-sdk/anthropic'
 import { createOpenAI } from '@ai-sdk/openai'
@@ -7,7 +8,7 @@ import { createCodexAppServer, createCodexExec, type CodexAppServerSettings, typ
 import type { ContextOccupancy, McpServer, Provider, ReasoningEffort } from '@rerun/contracts'
 import { env } from '../config/env.js'
 import { codexHasAgentsSwitch, codexPath } from '../runtime/codex-cli.js'
-import { codexHomeDir } from '../config/paths.js'
+import { claudeConfigDir, codexHomeDir } from '../config/paths.js'
 import { CONNECTION_TOKEN_KEY, PROMPT_CACHE_TTL_HEADER, RERUN_CONNECTION_ID, customHeadersOf, trimBaseUrl } from '@rerun/contracts'
 import { childProcessEnv, envOverlay } from '../lib/child-env.js'
 import type { RunMcpServer } from '../tools/mcp-relay.js'
@@ -65,12 +66,16 @@ export const CLAUDE_HARNESS_ENV = {
     // The CLI process exits with the turn, so nothing started in the background would outlive it.
     CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: '1',
     CLAUDE_CODE_DISABLE_CRON: '1',
+    // The tokens left in the plan, a reminder added to the first message and after every batch of tool results.
+    CLAUDE_CODE_TOTAL_TOKENS_REMINDER: 'off',
 } as const
 
 // Rerun compacts the conversation before the turn, but a whole turn is a single step to the loop:
 // only the CLI can compact a long one as it goes. It does so in its own process, which
 // `persistSession: false` throws away with the turn, so the history Rerun stores stays whole. The
-// CLI reads the override as a percentage of the window, and still keeps 13k tokens below it.
+// CLI reads the override as a percentage of the window, and still keeps 13k tokens below it. Capping
+// that window as well (`CLAUDE_CODE_AUTO_COMPACT_WINDOW`) made a million-token model summarise in
+// nearly every turn, each summary some 65,000 tokens of output (token bench, 15/12/2026).
 export const CLAUDE_COMPACTION_ENV = {
     CLAUDE_AUTOCOMPACT_PCT_OVERRIDE: String(Math.round(COMPACTION_TRIGGER_RATIO * 100)),
 } as const
@@ -193,12 +198,23 @@ export function withCardTagNudge(hooks: ClaudeHooks | undefined): ClaudeHooks {
     return { ...hooks, Stop: [...stop, { hooks: [cardTagStopHook] }] }
 }
 
+// The CLI keeps the account it signed in with in its config folder, and writes it into the first message
+// of every request. One folder per connection: in a shared one, two subscriptions of a box would read
+// each other's account, and the start of the prompt would change from one to the other.
+function claudeConfigFolder(agent: LoadedAgent): string {
+    const dir = claudeConfigDir(agent.resolved.connection?.id ?? RERUN_CONNECTION_ID)
+    mkdirSync(dir, { recursive: true, mode: 0o700 })
+    return dir
+}
+
 function claudeProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpServer[] = [], capture?: ClaudeContextCapture, options: CliModelOptions = {}) {
     const { mcpServers: servers, allowedTools } = claudeMcpConfig(tools, mcpServers, options.screenshots)
     const { cwd, env: agentEnv } = agentProcessEnv(agent)
     return createClaudeCode({
         defaultSettings: {
             persistSession: false,
+            // No settings file, no skill and no CLAUDE.md of the machine, whatever the provider's default.
+            settingSources: [],
             permissionMode: 'bypassPermissions',
             allowDangerouslySkipPermissions: true,
             tools: [...(options.claudeTools ?? [])],
@@ -213,6 +229,7 @@ function claudeProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers: RunMcpS
                 ...CLAUDE_HARNESS_ENV,
                 ...CLAUDE_COMPACTION_ENV,
                 ...claudeAuthEnv(connectionEnv(agent)),
+                CLAUDE_CONFIG_DIR: claudeConfigFolder(agent),
                 ANTHROPIC_API_KEY: undefined,
                 MCP_TOOL_TIMEOUT: String(BRIDGE_TOOL_TIMEOUT_SEC * 1000),
             },

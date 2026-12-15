@@ -182,6 +182,7 @@ export const triggerFile = (id: string, slug: string) => resolve(triggersDir(id)
 // the credential is the connection's, so every agent drawing on it shares one refresh lineage
 // instead of racing to rotate its own copy.
 export const codexHomeDir = (connectionId: string) => resolve(connectionDir(connectionId), '.codex')
+export const claudeConfigDir = (connectionId: string) => resolve(connectionDir(connectionId), '.claude')
 
 export const codexAuthPath = (connectionId: string) => resolve(codexHomeDir(connectionId), 'auth.json')
 
