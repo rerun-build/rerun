@@ -3,7 +3,7 @@ import { COMPACTION_FINISH_REASON } from '@rerun/contracts'
 import { getSystemDb } from '../systemDb.js'
 import { runSteps, toolCalls, type RunStepRow, type ToolCallRow } from '../schema.js'
 
-export async function insertRunStep(agentId: string, row: RunStepRow): Promise<void> {
+export async function insertRunStep(agentId: string, row: typeof runSteps.$inferInsert): Promise<void> {
     const { db } = await getSystemDb(agentId)
     await db.insert(runSteps).values(row)
 }

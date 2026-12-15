@@ -26,6 +26,7 @@ import { signHistoryMessage } from '../message-authors.js'
 import { voiceMessageForModel } from '../voice-turn.js'
 import { withoutReasoning } from '../replayed-reasoning.js'
 import { costMicrosFrom } from '../step-cost.js'
+import { cacheTelemetryOf } from '../run/step-telemetry.js'
 import { COMPACTION_MAX_TRIGGER_TOKENS, COMPACTION_PRICE_STEP_MARGIN_TOKENS, COMPACTION_SUMMARY_INPUT_CHARS_PER_TOKEN, COMPACTION_SUMMARY_OUTPUT_TOKENS, COMPACTION_SUMMARY_TEXT_TOKENS, COMPACTION_TAIL_TOKEN_BUDGET, COMPACTION_TRIGGER_RATIO } from './config.js'
 import { estimateTokens, modelCharsPerToken } from './estimate.js'
 import { savedPointerOf, withSavedResultsAsPointers } from './prune.js'
@@ -144,14 +145,14 @@ function summaryOutputTokens(threshold: number): number {
     return Math.max(COMPACTION_SUMMARY_TEXT_TOKENS, Math.min(COMPACTION_SUMMARY_OUTPUT_TOKENS, room))
 }
 
-export type CompactionSummary = { text: string; usage: LanguageModelUsage; providerMetadata: unknown; durationMs: number }
+export type CompactionSummary = { text: string; usage: LanguageModelUsage; providerMetadata: unknown; request?: { body?: unknown }; durationMs: number }
 
 export async function summarizeMiddle(ctx: RunContext, override: ModelOverride | undefined, middle: ModelMessage[], threshold: number): Promise<CompactionSummary> {
     const startedAt = Date.now()
     const release = await ensureCliAuth(ctx.agent.resolved.provider, ctx.agent.resolved.connection)
     try {
         const signal = deadlineSignal(summaryTimeoutMs(ctx.provider), ctx.abortSignal)
-        const { text, usage, providerMetadata } = await raceAbort(
+        const { text, usage, providerMetadata, request } = await raceAbort(
             generateText({
                 model: modelFor(ctx.agent, override, undefined, undefined, { sessionId: ctx.sessionId }),
                 system: SUMMARY_SYSTEM,
@@ -162,7 +163,7 @@ export async function summarizeMiddle(ctx: RunContext, override: ModelOverride |
             }),
             signal,
         )
-        return { text: text.trim(), usage, providerMetadata, durationMs: Date.now() - startedAt }
+        return { text: text.trim(), usage, providerMetadata, request, durationMs: Date.now() - startedAt }
     } finally {
         release()
     }
@@ -182,6 +183,7 @@ export async function recordCompactionUsage(ctx: RunContext, stepNumber: number,
     const costMicros = costMicrosFrom(summary.providerMetadata)
     if (costMicros !== null) ctx.compactionCostMicros = (ctx.compactionCostMicros ?? 0) + costMicros
     await insertRunStep(ctx.agent.id, {
+        ...cacheTelemetryOf({ agentId: ctx.agent.id, sessionId: ctx.sessionId, provider: ctx.provider }, summary, { summary: true }),
         id: newId(),
         runId: ctx.runId,
         agentId: ctx.agent.id,

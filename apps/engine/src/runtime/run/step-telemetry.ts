@@ -1,7 +1,10 @@
 import type { LanguageModelMiddleware } from 'ai'
+import type { Provider } from '@rerun/contracts'
+import { CLI_PROVIDERS } from '../../agents/types.js'
 import { insertRunStep, insertToolCall } from '../../db/repos/telemetry.js'
 import { newId, nowIso } from '../../lib/ids.js'
 import { parseJsonOr } from '../../lib/json.js'
+import { cacheWriteSplit, notePrefix } from './cache-telemetry.js'
 
 type WrapStream = NonNullable<LanguageModelMiddleware['wrapStream']>
 type StreamResult = Awaited<ReturnType<Parameters<WrapStream>[0]['doStream']>>
@@ -22,8 +25,9 @@ type ToolResultLike = { toolCallId?: string; output?: unknown; isError?: boolean
 type StepLike = {
     finishReason?: string
     text?: string
-    usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number; reasoningTokens?: number; cachedInputTokens?: number; inputTokenDetails?: { cacheWriteTokens?: number } }
+    usage?: { inputTokens?: number; outputTokens?: number; totalTokens?: number; reasoningTokens?: number; cachedInputTokens?: number; inputTokenDetails?: { cacheWriteTokens?: number }; raw?: unknown }
     providerMetadata?: unknown
+    request?: { body?: unknown }
     toolCalls?: ToolCallLike[]
     toolResults?: ToolResultLike[]
 }
@@ -82,12 +86,22 @@ export function liveToolCallMiddleware(onResult: (call: LiveToolCall) => void): 
     }
 }
 
+// What a call wrote to the cache by TTL, and what broke the cached prefix of its conversation. A CLI
+// builds its requests itself, out of the engine's sight: only its split is known. A summary is
+// compared with the step before it but does not stand for the conversation's last request.
+export function cacheTelemetryOf({ agentId, sessionId, provider }: { agentId: string; sessionId: string; provider: string }, step: Pick<StepLike, 'usage' | 'providerMetadata' | 'request'>, { summary = false } = {}) {
+    const split = cacheWriteSplit(step.usage, step.providerMetadata)
+    const body = CLI_PROVIDERS.has(provider as Provider) ? undefined : step.request?.body
+    return { cacheWrite5mTokens: split.fiveMinutes, cacheWrite1hTokens: split.hour, prefixBreak: notePrefix(`${agentId}:${sessionId}`, body, step.usage, { keep: !summary }) }
+}
+
 // `recorded`: the calls a CLI turn already wrote as their results came back, while its single step ran.
 export async function recordStepTelemetry(telemetry: StepTelemetry, step: StepLike, recorded: ReadonlySet<string> = new Set()): Promise<void> {
     const { agentId, sessionId, runId, provider, model, stepNumber, durationMs, costMicros } = telemetry
     const calls = step.toolCalls ?? []
     const results = step.toolResults ?? []
     await insertRunStep(agentId, {
+        ...cacheTelemetryOf(telemetry, step),
         id: newId(),
         runId,
         agentId,

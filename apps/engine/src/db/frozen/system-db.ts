@@ -407,6 +407,13 @@ export async function runCacheWrite(client: Client): Promise<void> {
     `)
 }
 
+// What a step wrote to the cache for five minutes and for an hour (they are billed 1.25 and 2 times the
+// input), and the first piece of the request that differed from the step before it when the provider
+// read less of the cache than that step had left there.
+export async function stepCacheTtlAndBreak(client: Client): Promise<void> {
+    await ensureColumns(client, 'run_steps', ['cache_write_5m_tokens INTEGER', 'cache_write_1h_tokens INTEGER', 'prefix_break TEXT'])
+}
+
 // The route Smart routing took: on a session, the one it holds until the next boundary; on a run, the one
 // it ran on.
 export async function routeChoices(client: Client): Promise<void> {

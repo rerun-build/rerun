@@ -352,3 +352,16 @@ describe('system.db v18 to v19', () => {
         expect((await client.execute('SELECT route_json FROM runs')).rows[0].route_json).toBeNull()
     })
 })
+
+describe('system.db v19 to v20', () => {
+    it('adds the cache writes of a step by TTL and what broke its prefix, keeps the steps already there, and replays without harm', async () => {
+        const client = freshFile('v19-system')
+        await migrateSqlite(client, SYSTEM_DB_MIGRATIONS.slice(0, 19), 'v19-system.db')
+        await client.execute("INSERT INTO run_steps (id, run_id, agent_id, session_id, step_number, cache_write_tokens, created_at) VALUES ('st1', 'r1', 'a1', 's1', 1, 1200, '2026-12-15T00:00:00.000Z')")
+        await migrateSystemDb(client, 'v19-system.db')
+        expect(await sqliteVersion(client)).toBe(SYSTEM_DB_VERSION)
+        await SYSTEM_DB_MIGRATIONS[19].up(client)
+        expect(await columns(client, 'run_steps')).toEqual(expect.arrayContaining(['cache_write_5m_tokens', 'cache_write_1h_tokens', 'prefix_break']))
+        expect({ ...(await client.execute('SELECT cache_write_tokens, cache_write_5m_tokens, cache_write_1h_tokens, prefix_break FROM run_steps')).rows[0] }).toEqual({ cache_write_tokens: 1200, cache_write_5m_tokens: null, cache_write_1h_tokens: null, prefix_break: null })
+    })
+})

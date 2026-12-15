@@ -153,6 +153,10 @@ describe('sqlite ladders', () => {
               19,
               "route-choices",
             ],
+            [
+              20,
+              "step-cache-ttl-break",
+            ],
           ]
         `)
         expect(SHARED_DB_MIGRATIONS.map(s => [s.version, s.id])).toMatchInlineSnapshot(`
