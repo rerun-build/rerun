@@ -64,11 +64,6 @@ export async function archiveConversation(caller: Caller, sessionId: string): Pr
     await hub(mobileApi.archiveConversation, { ...caller, params: { id: sessionId } })
 }
 
-// General starts over empty: the one it was becomes an archived thread, restored from the web.
-export async function resetGeneral(caller: Caller, sessionId: string): Promise<void> {
-    await hub(mobileApi.resetGeneral, { ...caller, params: { id: sessionId } })
-}
-
 export async function deleteConversation(caller: Caller, sessionId: string): Promise<void> {
     await hub(mobileApi.deleteConversation, { ...caller, params: { id: sessionId } })
 }

@@ -1,27 +1,21 @@
-import { useEffect, useId } from 'react'
+import { useEffect, useId, type ReactNode } from 'react'
 import { Platform, StyleSheet, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native'
-import Animated, { Easing, useAnimatedStyle, useFrameCallback, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue } from 'react-native-reanimated'
-import Svg, { Defs, LinearGradient, RadialGradient, Rect, Stop } from 'react-native-svg'
+import Animated, { FadeIn, FadeOut, useAnimatedStyle, useFrameCallback, useReducedMotion, useSharedValue, withSpring, withTiming, type SharedValue } from 'react-native-reanimated'
+import Svg, { Defs, FeGaussianBlur, Filter, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg'
 
 import type { CallPhase } from './session'
 
-// The light of the call runs around the edge of the screen, like Siri's: three colours turning, the
-// colour of the moment (ringing, listening, working, answering) fading in over the last one, swelling
-// with the voice on a damped spring that follows the flow of speech rather than each syllable.
+// The light of the call runs along the edge of the screen, like Siri's: a bright thread on the very
+// edge, a soft halo inside it and a wide wave the voice pushes in. Three colours turn around the
+// screen, the colours of the moment (ringing, listening, working, answering) fading in over the last.
 export type CallMoment = Exclude<CallPhase, 'blocked'>
 
-const MOMENTS: readonly CallMoment[] = ['ringing', 'listening', 'thinking', 'speaking']
 // One turn of the colours, in milliseconds: faster while the coworker works.
 const TURN_MS: Record<CallMoment, number> = { ringing: 5200, listening: 7000, thinking: 2600, speaking: 6000 }
 // How much the light swells with the voice.
 const LIGHT_GAIN: Record<CallMoment, number> = { ringing: 0.6, listening: 0.55, thinking: 0.4, speaking: 1 }
 const FADE_MS = 1200
 const LIGHT_SPRING = { damping: 26, stiffness: 90, overshootClamping: true }
-// The dark that covers the middle of the screen, from fully clear at the edge to fully dark inside:
-// the halo (34 pt) and the light itself (12 pt), and the wave the voice pushes in, up to 70 pt more.
-const HALO = 34
-const LIGHT = 12
-const WAVE = 70
 const CORNER = Platform.OS === 'ios' ? 54 : 32
 
 // A soft disc of light, `color` at its heart and gone at its edge.
@@ -43,118 +37,143 @@ export function Glow({ color, size, opacity = 1, style }: { color: string; size:
     )
 }
 
-// Three discs of colour on a wheel larger than the screen: turned, each one sweeps along the edges.
-function ColourWheel({ colors, shown, diameter }: { colors: readonly string[]; shown: boolean; diameter: number }) {
-    const opacity = useSharedValue(shown ? 1 : 0)
-    useEffect(() => {
-        opacity.set(withTiming(shown ? 1 : 0, { duration: FADE_MS, easing: Easing.inOut(Easing.quad) }))
-    }, [shown, opacity])
-    const style = useAnimatedStyle(() => ({ opacity: opacity.get() }))
-    const blob = diameter * 0.62
-    return (
-        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, style]}>
-            {colors.map((color, index) => {
-                const angle = (index / colors.length) * Math.PI * 2
-                const reach = diameter * 0.3
-                return <Glow key={index} color={color} size={blob} style={{ left: diameter / 2 + Math.cos(angle) * reach - blob / 2, top: diameter / 2 + Math.sin(angle) * reach - blob / 2 }} />
-            })}
-        </Animated.View>
-    )
+// A stroke on the edge of the screen, blurred inward: `width` is how far it reaches into the screen.
+type Stroke = { width: number; opacity: number; blur: number }
+
+const THREAD: Stroke[] = [
+    { width: 5, opacity: 0.9, blur: 3 },
+    { width: 1.6, opacity: 1, blur: 0 },
+]
+const HALO: Stroke[] = [
+    { width: 34, opacity: 0.85, blur: 26 },
+    { width: 12, opacity: 0.7, blur: 9 },
+]
+const WAVE: Stroke[] = [{ width: 70, opacity: 0.75, blur: 55 }]
+
+// react-native-svg draws no filter on Android: there, a blurred stroke becomes bands of light nested
+// from the edge inward, 2 pt apart, whose opacities add up to a light fading out over the same reach.
+// Each band keeps the screen's rounded corner on its inner side, the way a blur rounds it.
+const BAND_STEP = 2
+const BLUR_DRAWN = Platform.OS === 'ios'
+
+function roundedRect(x: number, y: number, width: number, height: number, radius: number): string {
+    const r = Math.min(radius, width / 2, height / 2)
+    return `M${x + r},${y}H${x + width - r}A${r},${r} 0 0 1 ${x + width},${y + r}V${y + height - r}A${r},${r} 0 0 1 ${x + width - r},${y + height}H${x + r}A${r},${r} 0 0 1 ${x},${y + height - r}V${y + r}A${r},${r} 0 0 1 ${x + r},${y}Z`
 }
 
-// The background over the middle of the screen, clear at the very edge and opaque `HALO + LIGHT` in:
-// four strips and four corners of gradient around a solid centre, which hide the colours everywhere
-// but along the edges. Gradients rather than rings: rings leave a line of the background between two.
-const FADE_STOPS = Array.from({ length: 13 }, (_, index) => index / 12)
-
-// react-native-svg reads the stops of a gradient among its direct children: an array, not a component.
-function fadeStops(color: string, inward: boolean) {
-    return FADE_STOPS.map(offset => {
-        const depth = inward ? offset : 1 - offset
-        // Flat at both ends: a curve that reaches the opaque middle with a slope draws its outline.
-        return <Stop key={offset} offset={offset} stopColor={color} stopOpacity={depth * depth * (3 - 2 * depth)} />
+// The bands of one blurred stroke, widest first: band k reaches `inset` into the screen, and over the
+// ring where k bands overlap, the light comes out at `opacity × (1 − depth)²` of the reach.
+function bandsOf(stroke: Stroke): { inset: number; opacity: number }[] {
+    const reach = stroke.width + stroke.blur
+    const count = Math.max(2, Math.round(reach / BAND_STEP))
+    const coverage = (band: number) => (band > count ? 0 : stroke.opacity * Math.pow(1 - (band - 0.5) / count, 2))
+    return Array.from({ length: count }, (_, index) => {
+        const band = count - index
+        const opacity = 1 - (1 - coverage(band)) / (1 - coverage(band + 1))
+        return { inset: (reach * band) / count, opacity }
     })
 }
 
-function EdgeMask({ width, height, background }: { width: number; height: number; background: string }) {
+// The three directions of the gradient that take turns, a third of a turn apart.
+const ANGLES = [45, 165, 285]
+
+function EdgeStrokes({ colors, angle, strokes, width, height }: { colors: readonly string[]; angle: number; strokes: Stroke[]; width: number; height: number }) {
     const id = useId().replace(/[^a-zA-Z0-9]/g, '')
-    const inner = HALO + LIGHT
-    const middleWidth = width - inner * 2
-    const middleHeight = height - inner * 2
-    const corners = [
-        { x: 0, y: 0, cx: inner, cy: inner },
-        { x: width - inner, y: 0, cx: width - inner, cy: inner },
-        { x: 0, y: height - inner, cx: inner, cy: height - inner },
-        { x: width - inner, y: height - inner, cx: width - inner, cy: height - inner },
-    ]
+    const edge = roundedRect(0, 0, width, height, CORNER)
+    const radians = (angle * Math.PI) / 180
+    const dx = Math.cos(radians) / 2
+    const dy = Math.sin(radians) / 2
+    const blurId = (stroke: Stroke) => `${id}blur${Math.round(stroke.width * 10)}`
     return (
-        <Svg pointerEvents="none" width={width} height={height} style={StyleSheet.absoluteFill}>
+        <Svg width={width} height={height} style={StyleSheet.absoluteFill}>
             <Defs>
-                <LinearGradient id={`${id}t`} x1="0" y1="0" x2="0" y2="1">
-                    {fadeStops(background, true)}
+                <LinearGradient id={id} x1={0.5 - dx} y1={0.5 - dy} x2={0.5 + dx} y2={0.5 + dy}>
+                    {colors.map((color, index) => (
+                        <Stop key={index} offset={index / (colors.length - 1)} stopColor={color} />
+                    ))}
                 </LinearGradient>
-                <LinearGradient id={`${id}b`} x1="0" y1="1" x2="0" y2="0">
-                    {fadeStops(background, true)}
-                </LinearGradient>
-                <LinearGradient id={`${id}l`} x1="0" y1="0" x2="1" y2="0">
-                    {fadeStops(background, true)}
-                </LinearGradient>
-                <LinearGradient id={`${id}r`} x1="1" y1="0" x2="0" y2="0">
-                    {fadeStops(background, true)}
-                </LinearGradient>
-                {corners.map((corner, index) => (
-                    <RadialGradient key={index} id={`${id}c${index}`} gradientUnits="userSpaceOnUse" cx={corner.cx} cy={corner.cy} r={inner} fx={corner.cx} fy={corner.cy}>
-                        {fadeStops(background, false)}
-                    </RadialGradient>
-                ))}
+                {strokes.map(stroke =>
+                    BLUR_DRAWN && stroke.blur > 0 ? (
+                        <Filter key={blurId(stroke)} id={blurId(stroke)} x="-20%" y="-20%" width="140%" height="140%">
+                            <FeGaussianBlur stdDeviation={stroke.blur} />
+                        </Filter>
+                    ) : null,
+                )}
             </Defs>
-            {/* One point under the strips: Android antialiases where two shapes meet, and left a hairline there. */}
-            <Rect x={inner - 1} y={inner - 1} width={middleWidth + 2} height={middleHeight + 2} fill={background} />
-            <Rect x={inner} y={0} width={middleWidth} height={inner} fill={`url(#${id}t)`} />
-            <Rect x={inner} y={height - inner} width={middleWidth} height={inner} fill={`url(#${id}b)`} />
-            <Rect x={0} y={inner} width={inner} height={middleHeight} fill={`url(#${id}l)`} />
-            <Rect x={width - inner} y={inner} width={inner} height={middleHeight} fill={`url(#${id}r)`} />
-            {corners.map((corner, index) => (
-                <Rect key={index} x={corner.x} y={corner.y} width={inner} height={inner} fill={`url(#${id}c${index})`} />
-            ))}
+            {strokes.map((stroke, index) =>
+                BLUR_DRAWN || stroke.blur === 0 ? (
+                    // Drawn on the very edge, so only the inner half of each stroke shows.
+                    <Rect key={index} x={0} y={0} width={width} height={height} rx={CORNER} ry={CORNER} fill="none" stroke={`url(#${id})`} strokeWidth={stroke.width * 2} strokeOpacity={stroke.opacity} filter={stroke.blur > 0 ? `url(#${blurId(stroke)})` : undefined} />
+                ) : (
+                    bandsOf(stroke).map(band => <Path key={`${index}-${band.inset}`} d={edge + roundedRect(band.inset, band.inset, width - band.inset * 2, height - band.inset * 2, CORNER)} fillRule="evenodd" fill={`url(#${id})`} fillOpacity={band.opacity} />)
+                ),
+            )}
         </Svg>
     )
 }
 
-type CallLightProps = { moment: CallMoment; colors: Record<CallMoment, readonly string[]>; swell: SharedValue<number>; background: string }
+function turned(colors: readonly string[], by: number): readonly string[] {
+    return colors.map((_, index) => colors[(index + by) % colors.length]!)
+}
 
-export function CallLight({ moment, colors, swell, background }: CallLightProps) {
+// One direction of the gradient, its colours turned by a third: the three take turns on the clock,
+// so the colours seem to run around the screen.
+function FlowTurn({ clock, turn, children }: { clock: SharedValue<number>; turn: number; children: ReactNode }) {
+    const style = useAnimatedStyle(() => ({ opacity: 0.5 + 0.5 * Math.sin(clock.get() + (turn * Math.PI * 2) / ANGLES.length) }))
+    return (
+        <Animated.View renderToHardwareTextureAndroid style={[StyleSheet.absoluteFill, style]}>
+            {children}
+        </Animated.View>
+    )
+}
+
+function FlowingEdge({ colors, strokes, clock, width, height }: { colors: readonly string[]; strokes: Stroke[]; clock: SharedValue<number>; width: number; height: number }) {
+    return (
+        <>
+            {ANGLES.map((angle, turn) => (
+                <FlowTurn key={angle} clock={clock} turn={turn}>
+                    <EdgeStrokes colors={turned(colors, turn)} angle={angle} strokes={strokes} width={width} height={height} />
+                </FlowTurn>
+            ))}
+        </>
+    )
+}
+
+type CallLightProps = { moment: CallMoment; colors: Record<CallMoment, readonly string[]>; swell: SharedValue<number> }
+
+export function CallLight({ moment, colors, swell }: CallLightProps) {
     const { width, height } = useWindowDimensions()
     const reducedMotion = useReducedMotion()
-    const diameter = Math.hypot(width, height) * 1.15
-    const turn = useSharedValue(0)
-    const speed = useSharedValue(360 / TURN_MS[moment])
+    const clock = useSharedValue(0)
+    const speed = useSharedValue((Math.PI * 2) / TURN_MS[moment])
 
     useEffect(() => {
-        speed.set(withTiming(360 / TURN_MS[moment], { duration: FADE_MS }))
+        speed.set(withTiming((Math.PI * 2) / TURN_MS[moment], { duration: FADE_MS }))
     }, [moment, speed])
 
     useFrameCallback(frame => {
         if (reducedMotion) return
-        turn.set((turn.get() + (frame.timeSincePreviousFrame ?? 16) * speed.get()) % 360)
+        clock.set((clock.get() + (frame.timeSincePreviousFrame ?? 16) * speed.get()) % (Math.PI * 2))
     })
 
-    const wheel = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.get()}deg` }] }))
-    // The dark of the middle draws back as the voice swells, the light moving in by up to WAVE.
-    const mask = useAnimatedStyle(() => {
-        const inset = swell.get() * WAVE
-        return { transform: [{ scaleX: 1 - (inset * 2) / width }, { scaleY: 1 - (inset * 2) / height }] }
-    })
+    const wave = useAnimatedStyle(() => ({ opacity: Math.min(0.85, swell.get() * 0.9) }))
+    const halo = useAnimatedStyle(() => ({ opacity: Math.min(1, 0.55 + swell.get() * 0.45) }))
+    const thread = useAnimatedStyle(() => ({ opacity: Math.min(1, 0.8 + swell.get() * 0.2) }))
 
     return (
-        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: background, overflow: 'hidden', borderRadius: CORNER }]}>
-            <Animated.View style={[{ position: 'absolute', width: diameter, height: diameter, left: (width - diameter) / 2, top: (height - diameter) / 2 }, wheel]}>
-                {MOMENTS.map(each => (
-                    <ColourWheel key={each} colors={colors[each]} shown={each === moment} diameter={diameter} />
-                ))}
-            </Animated.View>
-            <Animated.View style={[StyleSheet.absoluteFill, mask]}>
-                <EdgeMask width={width} height={height} background={background} />
+        <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+            <Animated.View key={moment} entering={FadeIn.duration(FADE_MS)} exiting={FadeOut.duration(FADE_MS)} style={StyleSheet.absoluteFill}>
+                {!reducedMotion && (
+                    <Animated.View style={[StyleSheet.absoluteFill, wave]}>
+                        <FlowingEdge colors={colors[moment]} strokes={WAVE} clock={clock} width={width} height={height} />
+                    </Animated.View>
+                )}
+                <Animated.View style={[StyleSheet.absoluteFill, halo]}>
+                    <FlowingEdge colors={colors[moment]} strokes={HALO} clock={clock} width={width} height={height} />
+                </Animated.View>
+                <Animated.View style={[StyleSheet.absoluteFill, thread]}>
+                    <FlowingEdge colors={colors[moment]} strokes={THREAD} clock={clock} width={width} height={height} />
+                </Animated.View>
             </Animated.View>
         </View>
     )

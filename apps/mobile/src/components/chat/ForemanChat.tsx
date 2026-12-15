@@ -87,7 +87,7 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
     const list = useForemanConversations(sessionId)
     // What the search asked is sent by the pane it opened: mounted again on a General the list names
     // meanwhile, it would ask twice. That send lands in the same General, read once it ends.
-    const pages = useConversationPages(list, { agentId: FOREMAN_AGENT_ID, sessionId, holdGeneralPane: Boolean(ask), sharedGeneral: false })
+    const pages = useConversationPages(list, { agentId: FOREMAN_AGENT_ID, sessionId, holdGeneralPane: Boolean(ask) })
     const { general, conversation } = pages
     const [filesOnEngine, setFilesOnEngine] = useState(false)
     // Read by the pane's endpoints at upload time, long after the render that built them.
@@ -187,7 +187,6 @@ export function ForemanChat({ sessionId }: { sessionId: string | null }) {
                 onBack={general ? chatBack : pages.backToGeneral}
                 onOpenDetails={engine ? () => router.push({ pathname: '/coworker/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name, from: 'chat' } }) : undefined}
                 threads={general && engine ? { waiting: pages.waitingThreads, onOpen: () => router.push({ pathname: '/threads', params: { name: foreman.name } }) } : undefined}
-                onResetGeneral={engine ? pages.onResetGeneral : undefined}
                 callable
                 onCall={engine ? () => router.push({ pathname: '/call/[id]', params: { id: FOREMAN_AGENT_ID, name: foreman.name } }) : undefined}
                 {...(engine ? pages.threadActions : undefined)}

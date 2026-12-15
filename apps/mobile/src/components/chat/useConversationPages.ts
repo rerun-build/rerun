@@ -24,8 +24,6 @@ type PagesOptions = {
     // The General's pane stays the one it opened with, even once the list names a General: it sends a
     // message of its own on opening, and mounted again it would send it twice.
     holdGeneralPane?: boolean
-    // A coworker's General, every member's; the Chief of Staff's is the person's own.
-    sharedGeneral?: boolean
 }
 
 /**
@@ -34,7 +32,7 @@ type PagesOptions = {
  * route opens, the pane it mounts and what its first send names, the conversation picked on another
  * device, the header's thread actions, and the read of an unread conversation once it is on screen.
  */
-export function useConversationPages(list: LiveConversations, { agentId, sessionId, knownGeneralId = null, holdGeneralPane = false, sharedGeneral = true }: PagesOptions) {
+export function useConversationPages(list: LiveConversations, { agentId, sessionId, knownGeneralId = null, holdGeneralPane = false }: PagesOptions) {
     const { session, me } = useAuth()
     const accessToken = session?.access_token
     const workspaceId = me?.workspace.id
@@ -143,7 +141,5 @@ export function useConversationPages(list: LiveConversations, { agentId, session
                   onDeleteSession: () => threadArchive.remove(threadId),
               }
             : undefined,
-        // Only once General has a row, and never while it answers: that would cut the answer.
-        onResetGeneral: general && generalId && conversation?.status !== 'working' ? () => threadArchive.reset(generalId, sharedGeneral) : undefined,
     }
 }

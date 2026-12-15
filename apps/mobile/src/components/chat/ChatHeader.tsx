@@ -35,8 +35,6 @@ type ChatHeaderProps = {
     onOpenDetails?: () => void
     // On General: opens the sheet of its threads; `waiting` counts those that wait on the person.
     threads?: { waiting: number; onOpen: () => void }
-    // On a General that has a row: start it over.
-    onResetGeneral?: () => void
     // On a thread the hub knows.
     onRenameSession?: () => void
     onArchiveSession?: () => void
@@ -64,7 +62,7 @@ function ThreadsButton({ waiting, onOpen }: { waiting: number; onOpen: () => voi
     )
 }
 
-export function ChatHeader({ coworker, conversation, running, onBack, onOpenDetails, threads, onResetGeneral, onRenameSession, onArchiveSession, onDeleteSession, onCall, callable = false }: ChatHeaderProps) {
+export function ChatHeader({ coworker, conversation, running, onBack, onOpenDetails, threads, onRenameSession, onArchiveSession, onDeleteSession, onCall, callable = false }: ChatHeaderProps) {
     const theme = useTheme()
     const glass = useGlassStyle()
     const insets = useSafeAreaInsets()
@@ -73,9 +71,8 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
     const tCall = useTranslations('mobileChat.call')
     const { width: paneWidth } = usePaneSize()
     const general = conversation.kind === 'general'
-    // General's menu and the Call button sit beside its threads button: the side across holds as much room, so the pill stays centred.
-    const generalMenu = general && !!threads && !!onResetGeneral
-    const sideWidth = GLASS_BUTTON_SIZE + (generalMenu ? GLASS_BUTTON_SIZE + spacing.sm : 0) + (callable ? GLASS_BUTTON_SIZE + spacing.sm : 0)
+    // The Call button sits beside the last button: the side across holds as much room, so the pill stays centred.
+    const sideWidth = GLASS_BUTTON_SIZE + (callable ? GLASS_BUTTON_SIZE + spacing.sm : 0)
     const pillWidth = Math.min(PILL_MAX_WIDTH, paneWidth - pane.left - pane.right - 2 * (spacing.lg + sideWidth + spacing.sm))
     const title = general ? t('general') : (conversation.title ?? t('newThread'))
     const loading = conversation.kind === 'thread' && conversation.loading
@@ -126,16 +123,7 @@ export function ChatHeader({ coworker, conversation, running, onBack, onOpenDeta
                     </View>
                 )}
                 {general && threads ? (
-                    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-                        {generalMenu && (
-                            <NativeMenu glass="circle" label={t('generalActions')} trigger={<CircleTrigger symbol="ellipsis" />}>
-                                <MenuSection>
-                                    <MenuItem label={t('resetGeneral')} icon="refresh-cw" onPress={onResetGeneral} />
-                                </MenuSection>
-                            </NativeMenu>
-                        )}
-                        <ThreadsButton waiting={threads.waiting} onOpen={threads.onOpen} />
-                    </View>
+                    <ThreadsButton waiting={threads.waiting} onOpen={threads.onOpen} />
                 ) : hasMenu ? (
                     <NativeMenu glass="circle" label={t('threadActions')} trigger={<CircleTrigger symbol="ellipsis" />}>
                         {(onRenameSession || onArchiveSession) && (

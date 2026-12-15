@@ -142,7 +142,7 @@ function CallBody({ agentId, name }: { agentId: string; name: string }) {
     return (
         <View style={{ flex: 1, backgroundColor: theme.background }}>
             <StatusBar barStyle="light-content" />
-            <CallLight moment={moment} colors={colors} swell={swell.light} background={theme.background} />
+            <CallLight moment={moment} colors={colors} swell={swell.light} />
             <View style={{ flex: 1, paddingTop: insets.top + spacing.md, paddingBottom: insets.bottom + spacing.lg, paddingHorizontal: spacing.xl }}>
                 <View style={{ alignItems: 'center', gap: 2 }}>
                     <AppText variant="headline" numberOfLines={1}>
