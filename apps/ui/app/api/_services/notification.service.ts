@@ -1,5 +1,5 @@
 import { after } from 'next/server'
-import { agentAddress, agentKindOfEngineId, agentKindPolicy, FOREMAN_AGENT_ID, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type AgentKind, type Brand, type CoworkerLook } from '@rerun/contracts'
+import { agentAddress, agentKindOfEngineId, agentKindPolicy, FOREMAN_AGENT_ID, isScheduledSource, ORGANIZATION_AUTHOR_ID, parseCoworkerLook, RERUN_BUDGET_ERROR_CODE, RERUN_CONNECTION_ID, RUN_ERROR_CODES, type AgentKind, type Brand, type CoworkerLook } from '@rerun/contracts'
 
 import { memberActor } from '@/app/api/_auth/access'
 import { membersReachingBox } from '@/app/api/_auth/box-reach'
@@ -256,6 +256,24 @@ export async function liftLimitPause(workspaceId: number, engineAgentId: string,
     if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
 }
 
+// A routine created from a chat runs in that chat (RER-1186): nothing creates a session, so the
+// conversation is marked working here for an open chat to attach to the run. True when it was one.
+export async function markRunInConversation(workspaceId: number, engineAgentId: string, engineSessionId: string): Promise<boolean> {
+    const supabase = createServiceRoleClient()
+    const agent = await notifyingAgent(supabase, workspaceId, engineAgentId)
+    if (!agent) return false
+    const { data: updated, error } = await supabase
+        .from('sessions')
+        .update<SessionUpdate>({ status: 'working' })
+        .eq('agent_id', agent.id)
+        .eq('engine_session_id', engineSessionId)
+        .not('source', 'in', '(schedule,trigger)')
+        .select('id')
+    if (error) console.error('[notification] failed to mark the conversation of a routine run', error)
+    if (agent.kind === 'foreman') for (const row of updated ?? []) await copyToShippedForemanRow(row.id)
+    return (updated ?? []).length > 0
+}
+
 async function applySessionStatus(supabase: ServiceRoleClient, agent: { id: string; kind: AgentKind } | null, notification: StoredNotification): Promise<void> {
     const status = completionStatus(notification)
     const agentId = agent?.id
@@ -297,8 +315,9 @@ async function retitleAutomatedRun(supabase: ServiceRoleClient, agentId: string 
     const run = automatedRunReport(notification)
     if (!run || !agentId || !notification.sessionId) return
     try {
-        const { data: session } = await selectMaybeSingle(supabase, 'sessions', ['id', 'title', 'automation_name'] as const, { agent_id: agentId, engine_session_id: notification.sessionId })
-        if (!session) return
+        const { data: session } = await selectMaybeSingle(supabase, 'sessions', ['id', 'title', 'automation_name', 'source'] as const, { agent_id: agentId, engine_session_id: notification.sessionId })
+        // A routine run in the chat it was created from (RER-1186) leaves that chat's title alone.
+        if (!session || !isScheduledSource(session.source)) return
         const routineName = session.automation_name ?? session.title
         const generated = run.report ? await generateRunTitle(routineName, run.report, run.failed) : null
         const renamed = session.title !== seedSessionTitle(routineName)

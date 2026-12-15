@@ -3,11 +3,11 @@ import { after } from 'next/server'
 import { closeReconnectedAccounts, releaseSignedOutSessions } from '@/app/api/_services/ai-account-alert.service'
 import { recordGettingStartedEvent } from '@/app/api/_services/getting-started.service'
 import { followAuthorOfCreatedTask } from '@/app/api/_services/notification-audience.service'
-import { liftLimitPause, recordNotification } from '@/app/api/_services/notification.service'
+import { liftLimitPause, markRunInConversation, recordNotification } from '@/app/api/_services/notification.service'
 import { alertLostVaultEntry } from '@/app/api/_services/vault-alert.service'
 import { authenticateEngineToken } from '@/app/api/_services/workspace-engine.service'
 import { engineCreatedEventSchema, engineVaultSignedOutSchema, engineWebhookEventSchema, notificationPayloadSchema } from '@/lib/engine/types'
-import { aiAccountStateKey, emitConnectionEvent, emitEngineWebhook } from '@/lib/webhooks/hub-events'
+import { aiAccountStateKey, emitConnectionEvent, emitEngineWebhook, emitScheduleFiredInConversation } from '@/lib/webhooks/hub-events'
 
 export async function POST(req: Request) {
     const header = req.headers.get('authorization') ?? ''
@@ -39,6 +39,15 @@ export async function POST(req: Request) {
     if (forwarded.success) {
         const event = forwarded.data
         if (event.event === 'agent.run.started' && event.sessionId) await liftLimitPause(engine.workspaceId, event.agentId, event.sessionId).catch(err => console.error('[webhooks:engine] lifting the paused session failed', err))
+        // A run back from its plan's pause names no routine: it carries on an occurrence that already fired.
+        const firedRoutine = typeof event.metadata?.scheduleSlug === 'string' && event.metadata.scheduleSlug !== ''
+        if (event.event === 'agent.run.started' && event.sessionId && event.source === 'schedule' && firedRoutine) {
+            const inConversation = await markRunInConversation(engine.workspaceId, event.agentId, event.sessionId).catch(err => {
+                console.error('[webhooks:engine] marking the conversation of a routine run failed', err)
+                return false
+            })
+            if (inConversation) after(() => emitScheduleFiredInConversation(engine.workspaceId, event))
+        }
         after(() => emitEngineWebhook(engine.workspaceId, event))
         return Response.json({ ok: true }, { status: 202 })
     }
