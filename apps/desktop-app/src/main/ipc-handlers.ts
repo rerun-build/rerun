@@ -1,6 +1,7 @@
 import { app, BrowserWindow, ipcMain, session as electronSession } from 'electron'
 import { isDesktopOpenPath, type DesktopNotification, type DesktopSettings, type DesktopUpdateState } from '@rerun/contracts'
 import { IPC, type FindRequest, type ServerConnectResult, type ServerInfo, type ShellBootstrap } from '../shared/ipc-channels'
+import { batteryMotionSupported, batteryReducesMotion } from './battery-motion'
 import { completeFromPastedCode, startBrowserSignIn } from './browser-sign-in'
 import { coworkerDockHandlers, resetCoworkerDock } from './coworker-dock'
 import { notchIslandHandlers, resetNotchIsland } from './notch-island'
@@ -24,7 +25,7 @@ export function registerIpcHandlers(): void {
     ipcMain.on(IPC.bootstrap, (event) => {
         const audience = audienceOf(event)
         let payload: ShellBootstrap = null
-        if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperAvailable() ? (['quickAskDoubleControl'] as const) : []), ...(process.platform === 'darwin' ? (['notchIsland'] as const) : [])]) }
+        if (audience === 'app') payload = { audience, ...bootstrapPayload([...(updatesEnabled() ? (['update'] as const) : []), ...(helperAvailable() ? (['quickAskDoubleControl'] as const) : []), ...(process.platform === 'darwin' ? (['notchIsland'] as const) : []), ...(batteryMotionSupported ? (['batteryMotion'] as const) : [])]), ...(batteryMotionSupported ? { batteryReducesMotion: batteryReducesMotion() } : {}) }
         if (audience === 'local') payload = { audience, locale: shellLocale(), brandName: brandName(), platform: shellPlatform() }
         event.returnValue = payload
     })
@@ -56,7 +57,7 @@ export function registerIpcHandlers(): void {
     handle(IPC.badgeSet, ['app'], (_event, count: number) => setBadge(Number(count)))
     handle(IPC.settingsGet, ['app'], () => desktopSettings())
     handle(IPC.settingsSet, ['app'], (_event, patch: Partial<DesktopSettings>) =>
-        changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock, notchIsland: patch?.notchIsland, notchIslandSounds: patch?.notchIslandSounds, linkTarget: patch?.linkTarget }),
+        changeDesktopSettings({ openAtLogin: patch?.openAtLogin, closeToTray: patch?.closeToTray, quickAsk: patch?.quickAsk, coworkerDock: patch?.coworkerDock, notchIsland: patch?.notchIsland, notchIslandSounds: patch?.notchIslandSounds, linkTarget: patch?.linkTarget, reduceMotionOnBattery: patch?.reduceMotionOnBattery }),
     )
     handle(IPC.browserAttach, ['app'], (event) => attachBrowserHost(event.sender))
     handle(IPC.browserSetBounds, ['app'], (event, bounds: unknown) => setBrowserBounds(event.sender, bounds))
@@ -102,6 +103,7 @@ export function registerIpcHandlers(): void {
     handle(IPC.notchIslandOpenChat, ['app'], notchIslandHandlers.openChat)
     handle(IPC.notchIslandMarkRead, ['app'], notchIslandHandlers.markRead)
     handle(IPC.notchIslandAsk, ['app'], notchIslandHandlers.ask)
+    handle(IPC.batteryMotionGet, ['app'], () => batteryReducesMotion())
     handle(IPC.localeSet, ['app'], (_event, locale: string) => setShellLocale(String(locale).slice(0, 16)))
     handle(IPC.brandSet, ['app'], (_event, name: string | null) => setShellBrand(typeof name === 'string' && name.trim() ? name.trim().slice(0, 80) : null))
 

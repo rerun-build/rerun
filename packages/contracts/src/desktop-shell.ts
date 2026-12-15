@@ -14,7 +14,7 @@ export type DesktopShellPlatform = (typeof DESKTOP_SHELL_PLATFORMS)[number]
 export const DESKTOP_SHELL_CHANNELS = ['stable', 'staging', 'dev'] as const
 export type DesktopShellChannel = (typeof DESKTOP_SHELL_CHANNELS)[number]
 
-export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand', 'notchIsland'] as const
+export const DESKTOP_SHELL_CAPABILITIES = ['window', 'find', 'links', 'update', 'auth', 'downloads', 'oauth', 'notifications', 'badge', 'settings', 'locale', 'quickAsk', 'server', 'quickAskShortcut', 'quickAskVoice', 'quickAskVoiceShortcut', 'quickAskDoubleControl', 'remoteComputer', 'coworkerDock', 'coworkerDockArrange', 'coworkerDockNotes', 'coworkerDockChat', 'remoteScreen', 'browser', 'brand', 'notchIsland', 'batteryMotion'] as const
 export type DesktopShellCapability = (typeof DESKTOP_SHELL_CAPABILITIES)[number]
 
 // Appended to the browser's User-Agent by the shell: `RerunDesktop/0.1.0 (mac; stable)`. The server
@@ -132,6 +132,8 @@ export type DesktopSettings = {
     notchIslandSounds?: boolean
     // Where a link to another site opens. `browser` capability.
     linkTarget?: DesktopLinkTarget
+    // Animations stop while the computer runs on battery. `batteryMotion` capability.
+    reduceMotionOnBattery?: boolean
 }
 
 // `app`: Rerun's own browser, over the window. `browser`: the system's browser, where the person is
@@ -437,6 +439,14 @@ export type DesktopShellApi = {
         markRead(noteId: string): void
         // Brings up Quick ask.
         ask(): void
+    }
+    // Only with the `batteryMotion` capability, in every window of the app. True while the computer runs
+    // on battery and the person asked for animations to stop then (`DesktopSettings.reduceMotionOnBattery`).
+    batteryMotion?: {
+        // The answer when the page loaded, read before its first render.
+        reducesMotion: boolean
+        get(): Promise<boolean>
+        onChange(callback: (reducesMotion: boolean) => void): Unsubscribe
     }
     // Only with the `browser` capability, in the main window. The shell draws the page itself over the
     // box the web app gives it: nothing of the web app shows above it.

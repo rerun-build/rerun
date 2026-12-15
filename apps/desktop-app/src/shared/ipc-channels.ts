@@ -68,6 +68,7 @@ export const IPC = {
     notchIslandOpenChat: 'rerun-shell:notch-island:open-chat',
     notchIslandMarkRead: 'rerun-shell:notch-island:mark-read',
     notchIslandAsk: 'rerun-shell:notch-island:ask',
+    batteryMotionGet: 'rerun-shell:battery-motion:get',
     browserAttach: 'rerun-shell:browser:attach',
     browserSetBounds: 'rerun-shell:browser:set-bounds',
     browserBack: 'rerun-shell:browser:back',
@@ -97,6 +98,7 @@ export const IPC_EVENTS = {
     coworkerDockMarkRead: 'rerun-shell:event:coworker-dock-mark-read',
     coworkerDockOpenChat: 'rerun-shell:event:coworker-dock-open-chat',
     notchIslandView: 'rerun-shell:event:notch-island-view',
+    batteryMotion: 'rerun-shell:event:battery-motion',
     browserOpen: 'rerun-shell:event:browser-open',
     browserState: 'rerun-shell:event:browser-state',
 } as const
@@ -109,6 +111,8 @@ type AppBootstrap = {
     channel: DesktopShellChannel
     productName: string
     capabilities: readonly DesktopShellCapability[]
+    // With the `batteryMotion` capability: whether animations are stopped when the page loads.
+    batteryReducesMotion?: boolean
 }
 
 // `brandName`: what the shell's own pages call the product (main/messages.ts).

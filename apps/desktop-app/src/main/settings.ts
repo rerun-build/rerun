@@ -33,6 +33,8 @@ export type ShellSettings = {
     notchIsland?: StoredNotchIsland
     // Where a link to another site opens; unset, the system's browser.
     linkTarget?: 'app' | 'browser'
+    // Animations stop while the computer runs on battery (battery-motion.ts). Off unless turned on.
+    reduceMotionOnBattery?: boolean
 }
 
 // `arrangements`: the order and the hidden coworkers of each server and workspace (coworker-dock-arrangement).

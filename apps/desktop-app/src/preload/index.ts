@@ -62,7 +62,7 @@ if (bootstrap?.audience === 'app') {
         },
         settings: {
             get: () => ipcRenderer.invoke(IPC.settingsGet) as Promise<DesktopSettings>,
-            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock, notchIsland: patch.notchIsland, notchIslandSounds: patch.notchIslandSounds, linkTarget: patch.linkTarget }) as Promise<DesktopSettings>,
+            set: (patch) => ipcRenderer.invoke(IPC.settingsSet, { openAtLogin: patch.openAtLogin, closeToTray: patch.closeToTray, quickAsk: patch.quickAsk, coworkerDock: patch.coworkerDock, notchIsland: patch.notchIsland, notchIslandSounds: patch.notchIslandSounds, linkTarget: patch.linkTarget, reduceMotionOnBattery: patch.reduceMotionOnBattery }) as Promise<DesktopSettings>,
         },
         locale: {
             set: (locale) => void ipcRenderer.invoke(IPC.localeSet, String(locale)),
@@ -141,6 +141,11 @@ if (bootstrap?.audience === 'app') {
             openChat: (agentId, sessionId) => void ipcRenderer.invoke(IPC.notchIslandOpenChat, String(agentId), String(sessionId)),
             markRead: (noteId) => void ipcRenderer.invoke(IPC.notchIslandMarkRead, String(noteId)),
             ask: () => void ipcRenderer.invoke(IPC.notchIslandAsk),
+        },
+        batteryMotion: {
+            reducesMotion: bootstrap.batteryReducesMotion === true,
+            get: () => ipcRenderer.invoke(IPC.batteryMotionGet) as Promise<boolean>,
+            onChange: (callback) => subscribe<boolean>(IPC_EVENTS.batteryMotion, callback),
         },
         browser: {
             attach: () => void ipcRenderer.invoke(IPC.browserAttach),
