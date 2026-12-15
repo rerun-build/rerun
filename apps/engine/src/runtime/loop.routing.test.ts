@@ -174,6 +174,15 @@ describe('Smart routing picks a model per conversation and never moves it betwee
         expect(later.run.route).toMatchObject({ name: 'Code', boundary: 'idle', effort: 'high' })
     })
 
+    it('routes again after six minutes when the conversation caches for five', async () => {
+        answers.push({ status: 'routed', route: 'Summaries', confidence: 0.9 }, { status: 'routed', route: 'Code', confidence: 0.95 })
+        const { sessionId } = await send('Summarize this email thread')
+        await ageMessages(sessionId, 6 * 60 * 1000)
+        const later = await send('Fix the failing test in the repository', sessionId)
+
+        expect(later.run.route).toMatchObject({ name: 'Code', boundary: 'idle' })
+    })
+
     it('routes again after a compaction, quietly when the route stays', async () => {
         answers.push({ status: 'routed', route: 'Summaries', confidence: 0.9 }, { status: 'routed', route: 'Summaries', confidence: 0.8 })
         const { sessionId } = await send('Summarize this email thread')

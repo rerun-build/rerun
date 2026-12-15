@@ -1,11 +1,12 @@
 import { wrapLanguageModel, type ModelMessage, type UIMessageStreamWriter } from 'ai'
 import { existsSync } from 'node:fs'
-import { bestEffort, effortFor, RERUN_CONNECTION_ID, visibleText, type MessageAuthor, type Provider } from '@rerun/contracts'
+import { bestEffort, effortFor, RERUN_CONNECTION_ID, visibleText, type MessageAuthor, type PromptCacheTtl, type Provider } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
 import { hasBackups, servedRunModel, switchOpeningTurn } from '../../agents/backups.js'
 import { codexThreadToResume } from '../../agents/codex-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import { applyCaching, unattendedCacheKey } from '../../agents/caching.js'
+import { chatCacheTtl, pausedLong } from '../../agents/chat-cache-ttl.js'
 import { resolveModel, type ModelOverride } from '../../agents/providers.js'
 import { requestProviderOptions, runEffort } from '../../agents/reasoning.js'
 import { CALL_EFFORT } from '../call/call-session.js'
@@ -21,7 +22,7 @@ import { listAgentIndex, setAgentStatus } from '../../db/repos/agents.js'
 import { getLatestCheckpoint } from '../../db/repos/checkpoints.js'
 import { lastMessage, lastMessageId, lastProviderSwitch, listSessionAuthorIds } from '../../db/repos/messages.js'
 import { readMemberInstructions } from '../../db/repos/members.js'
-import { addRunCost, setRunContext } from '../../db/repos/runs.js'
+import { addRunCost, listRunsByAgent, setRunContext } from '../../db/repos/runs.js'
 import type { MessageRow } from '../../db/schema.js'
 import { logger } from '../../lib/logger.js'
 import { guardText } from '../../security/guard.js'
@@ -107,6 +108,12 @@ function cachesForAnHour(provider: Provider, model: string, answering: string): 
     return summarizesFromCache(provider) && (behaviourOf(provider, model) === 'anthropic' || /^(anthropic\/)?claude-/.test(answering))
 }
 
+// A person in the chat: the tail lives five minutes until the conversation shows a longer pause.
+async function chatTurnCacheTtl(agentId: string, sessionId: string): Promise<PromptCacheTtl> {
+    const runs = await listRunsByAgent(agentId, { sessionId, limit: 50 }).catch(() => [])
+    return chatCacheTtl(agentId, sessionId, pausedLong(runs))
+}
+
 // Everything a turn needs before the model is called: the model and the connection it bills, the
 // tools, the MCP servers and their relays, the prompt and the history. Whatever has to be closed at
 // the end of the run lands in `state` as soon as it exists, so a preparation that throws half way
@@ -121,9 +128,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     // off a view of the agent bound to the connection it will actually bill. The connection object
     // itself stays the shared instance, so a token refreshed here is refreshed for everyone.
     const resolved = setup.handedTo ?? (await servedOpening(state, setup))
-    const agent: LoadedAgent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive', runSessionId: sessionId, ...(cachesBriefly(trigger) ? { promptCacheTtl: '5m' as const } : {}) }
     const { connection, provider, model } = resolved
-    state.agent = agent
     state.connection = connection
     state.provider = provider
     state.model = model
@@ -131,6 +136,11 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     if (connection) setup.tried.add(connection.id)
     const preparedSince = Date.now()
     const [answering] = await Promise.all([answeringModel(provider, model), refreshBrand()])
+    const cachedForAnHour = cachesForAnHour(provider, model, answering)
+    // Only where the engine chooses the lifetime of a Claude cache: a CLI and an OpenAI model keep their own.
+    const promptCacheTtl = cachesBriefly(trigger) ? '5m' : trigger.source === 'chat' && cachedForAnHour ? await chatTurnCacheTtl(baseAgent.id, sessionId) : undefined
+    const agent: LoadedAgent = { ...baseAgent, resolved, runClass: runsUnattended(trigger) ? 'background' : 'interactive', runSessionId: sessionId, ...(promptCacheTtl ? { promptCacheTtl } : {}) }
+    state.agent = agent
     const order = turnOrder(provider, answering)
     const callableAgentIds = trigger.source === 'chat' ? trigger.callableAgentIds : undefined
     // A call answers fast on the coworker's own model: at the lowest effort it takes, whatever its own.
@@ -224,7 +234,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     const stored = await prepareRunHistory(ctx, systemPromptText(system), state.runOverride, shared, toolChars, repeatId, continuing, runtime.cli ? undefined : lastCall)
     // The run is over by then: its summary streams to nobody, and its cost is added to the run's. A
     // summary that cannot read the cache costs about what it would save: none is armed.
-    const compactWhenIdle = cachesForAnHour(provider, model, answering)
+    const compactWhenIdle = cachedForAnHour
         ? async (): Promise<void> => {
               // A coworker deleted since is left alone: reading its database would bring its folder back.
               if (!existsSync(agentDir(agent.id))) return

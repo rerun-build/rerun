@@ -10,6 +10,7 @@ import { HUB_ROUTES, hubLinked, hubRead, type HubCaller } from '../runtime/hub-f
 import { isUsable } from './availability.js'
 import type { ModelOverride } from './providers.js'
 import type { LoadedAgent } from './types.js'
+import { chatCacheLifetimeMs } from './chat-cache-ttl.js'
 
 // Smart routing: a coworker that has it picks one of its routes per conversation, on the person's
 // message, and keeps it until the prompt cache is empty anyway. Changing the model (or the effort)
@@ -22,8 +23,6 @@ import type { LoadedAgent } from './types.js'
 // The hub answers in ~210 ms; past this the run takes its fallback model.
 const ROUTE_TIMEOUT_MS = 2000
 
-// How long a provider keeps a conversation's cache: an hour for a chat (`agents/caching.ts`).
-const CHAT_CACHE_TTL_MS = 60 * 60 * 1000
 
 const storedRouteSchema = routeChoiceSchema.extend({ routedAt: z.string() })
 type StoredRoute = z.infer<typeof storedRouteSchema>
@@ -61,7 +60,7 @@ export async function delegationRoutes(agent: LoadedAgent): Promise<ModelRoute[]
 async function routeBoundary(agentId: string, sessionId: string, stored: StoredRoute | null, now = Date.now()): Promise<RouteBoundary | null> {
     const last = await lastMessage(agentId, sessionId)
     if (!last || (!stored && last.role === 'user')) return 'first-message'
-    if (now - Date.parse(last.createdAt) > CHAT_CACHE_TTL_MS) return 'idle'
+    if (now - Date.parse(last.createdAt) > chatCacheLifetimeMs(agentId, sessionId)) return 'idle'
     const checkpoint = stored ? await getLatestCheckpoint(agentId, sessionId) : null
     if (stored && checkpoint && checkpoint.createdAt > stored.routedAt) return 'compaction'
     return null

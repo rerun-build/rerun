@@ -1,9 +1,10 @@
 import { env } from '../config/env.js'
 import { settledWithin } from '../lib/abort.js'
 import { logger } from '../lib/logger.js'
-import { COMPACTION_IDLE_DELAY_MS } from './compaction/config.js'
+import { chatCacheLifetimeMs } from '../agents/chat-cache-ttl.js'
+import { COMPACTION_IDLE_MARGIN_MS, COMPACTION_IDLE_SHARE_OF_CACHE_LIFETIME } from './compaction/config.js'
 
-// A conversation left alone past the lifetime of its cache (an hour) is read again in full, at the
+// A conversation left alone past the lifetime of its cache (five minutes or an hour) is read again in full, at the
 // price of a cache write, by its next turn. A few minutes before the cache runs out, the conversation
 // is summarised, from that cache, so the next turn starts from the summary. One timer per conversation,
 // in memory: a restart forgets them, and the next turn compacts before it starts as it always did.
@@ -16,9 +17,10 @@ const MAX_IDLE_CONVERSATIONS = 200
 const conversations = new Map<string, Idle>()
 const keyOf = (agentId: string, sessionId: string) => `${agentId}:${sessionId}`
 
-export function idleCompactionDelayMs(): number {
+// 3.5 minutes while the conversation's cache lives five, 53 once it lives an hour.
+export function idleCompactionDelayMs(agentId: string, sessionId: string): number {
     const seconds = env().RERUN_IDLE_COMPACTION_DELAY_SEC
-    return seconds ? seconds * 1000 : COMPACTION_IDLE_DELAY_MS
+    return seconds ? seconds * 1000 : Math.round(chatCacheLifetimeMs(agentId, sessionId) * COMPACTION_IDLE_SHARE_OF_CACHE_LIFETIME) - COMPACTION_IDLE_MARGIN_MS
 }
 
 /** Summarises the conversation once, `idleCompactionDelayMs` after its last turn, unless another turn comes first. */
@@ -33,7 +35,7 @@ export function armIdleCompaction(agentId: string, sessionId: string, compact: (
             .finally(() => {
                 if (conversations.get(key) === idle) conversations.delete(key)
             })
-    }, idleCompactionDelayMs())
+    }, idleCompactionDelayMs(agentId, sessionId))
     idle.timer.unref?.()
     conversations.set(key, idle)
     if (conversations.size > MAX_IDLE_CONVERSATIONS) {

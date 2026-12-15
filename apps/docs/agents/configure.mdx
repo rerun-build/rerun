@@ -198,7 +198,7 @@ A workspace starts with no route. It holds up to 6, and two routes cannot share 
 **When it changes.** Changing the model in the middle of a conversation makes the provider read the whole conversation again without its cache, which costs more than a lighter model saves. So a conversation keeps its route, and the route is only read again:
 
 - after the conversation was summarized because it grew too long;
-- after a pause longer than an hour, once the cache is gone.
+- after a pause longer than the provider keeps the conversation in its cache: five minutes while its messages have followed each other quickly, an hour once it has had a longer pause.
 
 The line appears again only when the route changes. A conversation that started before its coworker was put on Smart routing keeps its model until one of these moments.
 

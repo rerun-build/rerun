@@ -1,14 +1,21 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { armIdleCompaction, cancelIdleCompaction, idleCompactionDelayMs, idleCompactionSettled } from './idle-compaction.js'
-import { COMPACTION_IDLE_DELAY_MS } from './compaction/config.js'
+import { chatCacheTtl } from '../agents/chat-cache-ttl.js'
+
+// A conversation that has not paused past four minutes: its cache lives five.
+const COMPACTION_IDLE_DELAY_MS = 3.5 * 60 * 1000
 
 describe('the summary of an idle conversation', () => {
-    beforeEach(() => vi.useFakeTimers())
+    beforeEach(() => {
+        vi.useFakeTimers()
+        for (let i = 1; i <= 7; i++) chatCacheTtl('a', `s${i}`, false)
+    })
     afterEach(() => vi.useRealTimers())
 
-    it('waits 54 minutes, nine tenths of the hour its cache lives', () => {
-        expect(idleCompactionDelayMs()).toBe(COMPACTION_IDLE_DELAY_MS)
-        expect(COMPACTION_IDLE_DELAY_MS).toBe(54 * 60 * 1000)
+    it('waits nine tenths of the lifetime of the conversation’s cache, less a minute', () => {
+        chatCacheTtl('a', 'quick', false)
+        expect(idleCompactionDelayMs('a', 'quick')).toBe(3.5 * 60 * 1000)
+        expect(idleCompactionDelayMs('a', 'slow')).toBe(53 * 60 * 1000)
     })
 
     it('runs once, after the delay', async () => {
