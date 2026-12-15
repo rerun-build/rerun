@@ -18,16 +18,8 @@
     "history": {
         "title": "Các cuộc trò chuyện",
         "moreForGeneral": "Thêm tùy chọn cho Chung",
-        "clear": "Xóa cuộc trò chuyện",
-        "clearEmpty": "Chưa có gì để xóa",
-        "clearBusy": "Hãy chờ đến khi câu trả lời hoàn tất",
-        "clearOutdated": "Hãy cập nhật máy của workspace này để xóa Chung.",
-        "cleared": "Đã xóa Chung",
-        "clearConfirm": {
-            "title": "Xóa Chung?",
-            "description": "Mọi tin nhắn trong Chung sẽ bị xóa vĩnh viễn, với cả bạn và {named, select, yes {{name}} other {Chief of Staff}}. Các chủ đề của bạn vẫn còn.",
-            "confirm": "Xóa"
-        }
+        "resetEmpty": "Chưa có gì để đặt lại",
+        "resetBusy": "Chờ phản hồi hoàn tất"
     },
     "resize": "Đổi kích thước chat",
     "dock": {

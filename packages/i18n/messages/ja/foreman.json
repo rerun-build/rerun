@@ -18,16 +18,8 @@
     "history": {
         "title": "会話",
         "moreForGeneral": "全般のその他の操作",
-        "clear": "会話をクリア",
-        "clearEmpty": "クリアする内容はまだありません",
-        "clearBusy": "回答が終わるまでお待ちください",
-        "clearOutdated": "全般をクリアするには、このワークスペースのマシンを更新してください。",
-        "cleared": "全般をクリアしました",
-        "clearConfirm": {
-            "title": "全般をクリアしますか？",
-            "description": "全般のメッセージはすべて完全に削除されます。あなたと{named, select, yes {{name}} other {Chief of Staff}}の両方から消えます。スレッドは残ります。",
-            "confirm": "クリア"
-        }
+        "resetEmpty": "リセットする内容はまだありません",
+        "resetBusy": "回答が終わるまでお待ちください"
     },
     "resize": "チャットのサイズを変更",
     "dock": {

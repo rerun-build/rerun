@@ -3,21 +3,16 @@
 import { FOREMAN_AGENT_ID, type SessionStatus } from '@rerun/contracts'
 import { StatusDot } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
-import { toast as notify } from 'sonner'
 
-import { clearGeneralConversationAction, renameSessionAction } from '@/app/api/_actions/session.actions'
+import { renameSessionAction } from '@/app/api/_actions/session.actions'
 import { AgentChatsList } from '@/components/agent/sheet/AgentChatsList'
-import { useConversationsDeletable } from '@/components/agent/sheet/ThreadArchive'
-import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
-import { useErrorText } from '@/hooks/useErrorText'
 import { useForemanName } from '@/hooks/useForemanName'
 import { useCountedUnseenSessionIds } from '@/hooks/useUnseenGroups'
-import { EllipsisIcon, HistoryIcon, MessageCircle, MessagesSquare, Trash2Icon } from '@/lib/icons'
+import { EllipsisIcon, HistoryIcon, MessageCircle, MessagesSquare, RefreshCcwIcon } from '@/lib/icons'
 import { isTypingTarget } from '@/lib/typing-target'
 import { cn } from '@/lib/utils'
 
@@ -33,20 +28,20 @@ type ForemanHistoryProps = {
     onNewTask: () => void
     /** Archived or deleted: its tab closes, and the column goes back to General if it was on screen. */
     onThreadGone: (sessionId: string) => void
-    /** A thread renamed or General cleared: the column's list is read again. */
+    /** A thread renamed: the column's list is read again. */
     onChanged: () => void
-    /** This person's General once they spoke in it, null before: only then is there something to clear. */
+    /** This person's General once they spoke in it, null before: only then is there something to reset. */
     general: { id: string; status: SessionStatus } | null
-    /** General is answering on screen: clearing it would cut the answer. */
+    /** General is answering on screen: resetting it would cut the answer. */
     generalBusy: boolean
-    /** General was cleared: the column opens on an empty one. */
-    onGeneralCleared: () => void
+    /** Opens the dialog that starts General over. */
+    onResetGeneral: () => void
     /** At the start of the bar over the chat, where a coworker keeps its conversations: their button, and the list opens under it. */
     inBar?: boolean
 }
 
 /** Every conversation with the Chief of Staff, under its button in the header: a coworker's list of threads, General pinned on top of its chats. */
-export function ForemanHistory({ open, onOpenChange, waiting, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, onThreadGone, onChanged, general, generalBusy, onGeneralCleared, inBar = false }: ForemanHistoryProps) {
+export function ForemanHistory({ open, onOpenChange, waiting, activeThreadId, onOpenGeneral, onOpenThread, onNewTask, onThreadGone, onChanged, general, generalBusy, onResetGeneral, inBar = false }: ForemanHistoryProps) {
     const t = useTranslations('foreman.history')
     const tHeader = useTranslations('foreman.header')
     const tView = useTranslations('workspaceView.foreman')
@@ -100,42 +95,23 @@ export function ForemanHistory({ open, onOpenChange, waiting, activeThreadId, on
                     onCreateNew={pick(onNewTask)}
                     onClose={close}
                     labels={{ title: t('title'), create: tHeader('newConversation') }}
-                    pinned={<GeneralRow active={activeThreadId === null} general={general} busy={generalBusy} onOpen={pick(onOpenGeneral)} onCleared={onGeneralCleared} onChanged={onChanged} />}
+                    pinned={<GeneralRow active={activeThreadId === null} general={general} busy={generalBusy} onOpen={pick(onOpenGeneral)} onReset={onResetGeneral} />}
                 />
             </PopoverContent>
         </Popover>
     )
 }
 
-type GeneralRowProps = { active: boolean; general: ForemanHistoryProps['general']; busy: boolean; onOpen: () => void; onCleared: () => void; onChanged: () => void }
+type GeneralRowProps = { active: boolean; general: ForemanHistoryProps['general']; busy: boolean; onOpen: () => void; onReset: () => void }
 
-// General, on top of the chats, with what can be done to it: clear it.
-function GeneralRow({ active, general, busy, onOpen, onCleared, onChanged }: GeneralRowProps) {
+// General, on top of the chats, with what can be done to it: start it over.
+function GeneralRow({ active, general, busy, onOpen, onReset }: GeneralRowProps) {
     const t = useTranslations('foreman.history')
     const tThreads = useTranslations('foreman.threads')
     const tList = useTranslations('agent.agentChatsList')
-    const errorText = useErrorText()
-    const foremanName = useForemanName()
-    const deletable = useConversationsDeletable()
+    const tReset = useTranslations('agent.resetGeneral')
     const unseen = useCountedUnseenSessionIds(FOREMAN_AGENT_ID).has(general?.id ?? '')
-    const [confirming, setConfirming] = useState(false)
-    const [clearing, setClearing] = useState(false)
-    const lockedReason = !general ? t('clearEmpty') : busy || general.status === 'working' ? t('clearBusy') : !deletable ? t('clearOutdated') : undefined
-
-    const clear = async () => {
-        if (!general) return
-        setClearing(true)
-        try {
-            const result = await clearGeneralConversationAction(general.id).catch(() => ({ ok: false as const, error: '' }))
-            if (!result.ok) return void notify.error(errorText(result))
-            notify(t('cleared'))
-            onCleared()
-            onChanged()
-        } finally {
-            setClearing(false)
-            setConfirming(false)
-        }
-    }
+    const lockedReason = !general ? t('resetEmpty') : busy || general.status === 'working' ? t('resetBusy') : undefined
 
     return (
         <div className="group/row relative [@media(hover:none)]:pe-8">
@@ -158,26 +134,14 @@ function GeneralRow({ active, general, busy, onOpen, onCleared, onChanged }: Gen
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="end" className="w-auto">
                         <TooltipDisabledReason reason={lockedReason} side="left" className="flex w-full">
-                            <DropdownMenuItem variant="destructive" disabled={!!lockedReason} onSelect={() => setConfirming(true)} className="w-full">
-                                <Trash2Icon />
-                                {t('clear')}
+                            <DropdownMenuItem disabled={!!lockedReason} onSelect={onReset} className="w-full">
+                                <RefreshCcwIcon />
+                                {tReset('menu')}
                             </DropdownMenuItem>
                         </TooltipDisabledReason>
                     </DropdownMenuContent>
                 </DropdownMenu>
             </div>
-            <ConfirmDialog
-                open={confirming}
-                onOpenChange={next => !next && !clearing && setConfirming(false)}
-                title={t('clearConfirm.title')}
-                description={t('clearConfirm.description', foremanName)}
-                confirmLabel={t('clearConfirm.confirm')}
-                pending={clearing}
-                onConfirm={event => {
-                    event.preventDefault()
-                    void clear()
-                }}
-            />
         </div>
     )
 }

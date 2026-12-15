@@ -18,16 +18,8 @@
     "history": {
         "title": "المحادثات",
         "moreForGeneral": "المزيد لـ عام",
-        "clear": "مسح المحادثة",
-        "clearEmpty": "لا شيء لمسحه بعد",
-        "clearBusy": "انتظر حتى تنتهي الإجابة",
-        "clearOutdated": "حدّث جهاز مساحة العمل هذه لمسح عام.",
-        "cleared": "تم مسح عام",
-        "clearConfirm": {
-            "title": "مسح عام؟",
-            "description": "تُحذف كل رسائل عام نهائيًا، لك ولـ {named, select, yes {{name}} other {Chief of Staff}}. تبقى سلاسلك.",
-            "confirm": "مسح"
-        }
+        "resetEmpty": "لا شيء لإعادة تعيينه بعد",
+        "resetBusy": "انتظر حتى تنتهي الإجابة"
     },
     "resize": "تغيير حجم المحادثة",
     "dock": {

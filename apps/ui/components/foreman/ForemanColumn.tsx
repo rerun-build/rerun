@@ -14,6 +14,7 @@ import { Orb } from '@/components/foreman/Orb'
 import { ForemanTopBar } from '@/components/foreman/ForemanTopBar'
 import { useForemanTabs } from '@/components/foreman/useForemanTabs'
 import { ResumeChatPill } from '@/components/agent/sheet/ResumeChatPill'
+import { useResetGeneral } from '@/components/agent/sheet/ResetGeneralDialog'
 import { ForemanCard } from '@/components/foreman/ForemanCard'
 import { ForemanDetails } from '@/components/foreman/ForemanDetails'
 import { DetailsColumn } from '@/components/workspace-view/DetailsColumn'
@@ -42,6 +43,7 @@ import { useQueuedFlush } from '@/hooks/useQueuedFlush'
 import { classifyChatError, unwrapChatError } from '@/lib/chat-error'
 import { cn } from '@/lib/utils'
 import type { MessageAction } from '@/lib/chat/message-actions'
+import { contextPercentOf } from '@/lib/chat/context-stats'
 import { mergeQueued, shouldFlush, shouldKeepQueue } from '@/lib/chat/queued-message'
 import { KICKOFF_MARKER } from '@/lib/foreman/kickoff-marker'
 import { keepsComposer } from '@/lib/foreman/pending-widget'
@@ -160,6 +162,29 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     useForemanThreadOnScreen(inThread ? sessionId : null)
     // A new id for General: its chat starts empty, and the next message opens a new one on the server.
     const startGeneralOver = useCallback(() => useForemanStore.getState().startGeneralOver(), [])
+    const generalReset = useResetGeneral({
+        sessionId: foremanGeneral?.id ?? null,
+        shared: false,
+        onDone: () => {
+            startGeneralOver()
+            refreshThreads()
+        },
+    })
+    // General reset on another device: the row this column writes to left as an archived thread.
+    const threadsRead = open === true && hasThreads
+    const knownGeneralId = useRef<string | null>(null)
+    useEffect(() => {
+        const was = knownGeneralId.current
+        knownGeneralId.current = threadsRead ? (foremanGeneral?.id ?? null) : null
+        if (threadsRead && was && !foremanGeneral && useForemanStore.getState().generalId === was) startGeneralOver()
+    }, [threadsRead, foremanGeneral, startGeneralOver])
+    // Only once it has something to start over, and never while it is answering: that would cut the answer.
+    const generalResettable = !!foremanGeneral && foremanGeneral.status !== 'working' && !(busy && !inThread)
+    const reportGeneralContext = generalReset.reportContext
+    const generalContextPercent = inThread ? null : contextPercentOf(contextStats)
+    useEffect(() => {
+        if (!inThread) reportGeneralContext(generalContextPercent)
+    }, [inThread, reportGeneralContext, generalContextPercent])
     const threadWaiting = useMemo(() => threads.some(thread => threadStateOf(thread.status) === 'needs'), [threads])
     const [historyOpen, setHistoryOpen] = useState(false)
     const openThread = useCallback((id: string) => useForemanStore.getState().openThread(id), [])
@@ -387,7 +412,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     )
 
     // The same list of conversations in the top bar of the Simple view and in the header of the column.
-    const history = (inBar: boolean) => hasThreads && <ForemanHistory inBar={inBar} open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onGeneralCleared={startGeneralOver} />
+    const history = (inBar: boolean) => hasThreads && <ForemanHistory inBar={inBar} open={historyOpen} onOpenChange={setHistoryOpen} waiting={threadWaiting} activeThreadId={inThread ? sessionId : null} onOpenGeneral={backToGeneral} onOpenThread={openThread} onNewTask={startNewChat} onThreadGone={threadGone} onChanged={refreshThreads} general={foremanGeneral} generalBusy={!inThread && busy} onResetGeneral={generalReset.request} />
 
     return (
         // `inert` rather than `hidden`: the folded column keeps its scroll position, it only has to
@@ -458,6 +483,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                         <ForemanTopBar
                             conversations={conversations}
                             generalId={foremanGeneral?.id ?? null}
+                            onResetGeneral={generalResettable ? generalReset.request : undefined}
                             onNewTask={startNewChat}
                             active={open === true}
                             start={<DetailsToggle label={tView('card', foremanName)} avatar={<Orb size={24} facing="right" />} />}
@@ -534,12 +560,14 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
                             onUploadingChange={setUploading}
                             filesOnEngine={filesOnEngine}
                             contextStats={contextStats}
+                            onResetGeneral={!inThread && generalResettable ? generalReset.request : undefined}
                             onComposerKeyDown={hasThreads ? selection.onComposerKeyDown : undefined}
                             fieldRef={composerFieldRef}
                             above={skillProposals.pinned.length > 0 && <SkillProposalDock agentId={FOREMAN_AGENT_ID} proposals={skillProposals.pinned} pendingId={skillProposals.pendingId} onDecide={skillProposals.decide} />}
                         />
                     </div>
                     {selection.dialog}
+                    {generalReset.dialog}
                     <MessageFeedbackDialog open={feedback.dialogOpen} rating={feedback.dialogRating} onOpenChange={feedback.onDialogOpenChange} onSubmit={feedback.submitDetails} />
                     {onRoutines && !hasCard && <ForemanRoutines docked={placement.mode === 'dock'} className="min-h-0 flex-1 pt-24" />}
                     {onRoutines && hasCard && (

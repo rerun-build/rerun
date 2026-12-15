@@ -181,7 +181,7 @@ Click a message to select it, or press <kbd>↑</kbd> in an empty message box to
 - **Copy link** (<kbd>L</kbd>) copies a link that opens the conversation on that message, to send to a teammate or paste into a message to another coworker.
 - **Delete** (<kbd>⌫</kbd>) asks first, then removes the message for good: the coworker no longer sees it either. Deleting a message you wrote keeps the answers around it; deleting an answer removes the whole answer, the steps it took included.
 
-Edit, Regenerate and Delete wait while the coworker is answering. In your conversations with the Chief of Staff, a selected message offers **Copy** and **Delete** only; to empty **General** at once, see [Clear General](/chief-of-staff#clear-general). On a self-hosted install, they need an engine that has been updated since they shipped.
+Edit, Regenerate and Delete wait while the coworker is answering. In your conversations with the Chief of Staff, a selected message offers **Copy** and **Delete** only; to start **General** over, see [Reset General](#reset-general). On a self-hosted install, they need an engine that has been updated since they shipped.
 
 ### Reply to a passage
 
@@ -224,7 +224,17 @@ The toast at the bottom of the list offers **Undo** for 6 seconds. Archived thre
 
 ### Delete a conversation
 
-**Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never archived nor deleted.
+**Delete** in the **…** menu removes a thread for good, after you confirm: its messages, the inputs and results of its tool calls and its cards go, and it cannot be brought back. The tokens its runs used still count in [Usage](/usage). A machine that has not updated yet can archive but not delete; update it from the workspace settings. **General** is never deleted: reset it instead.
+
+### Reset General
+
+When a coworker's **General** grows too long, start it over: right-click the **General** tab and pick **Reset General…**, or, once the conversation fills 75% of its context, hover the context gauge of the message box and pick **Reset General…** under it. The dialog says what leaves, the messages of General and its context, and what stays: the coworker's memory, its skills, its files, its routines and its other conversations. After **Reset**:
+
+- **General** is empty, for every member of the workspace, on every device; the next message starts a new one;
+- the former General is archived, never deleted, under the day it was reset (**General, Dec 15**): it folds into **Archived** at the bottom of **Threads**, where **Restore** brings it back as a thread;
+- its run stops if one was going; **Reset General…** is not offered while General is answering.
+
+The [Chief of Staff](/chief-of-staff#reset-general) has the same action on your own General, and the [iPhone and Android app](/iphone-app) in the **…** menu of **General**.
 
 The [Chief of Staff](/chief-of-staff) has the same controls in its **Conversations** list, and the [iPhone and Android app](/iphone-app) in the **…** menu of an open thread. A coworker can archive its own finished threads (tests, setups, skill installs) with its `rerun_hub_archive_thread` tool, never the thread it works in nor one still running, and never the run of a scheduled task or a trigger unless you asked for exactly that. Through the API, see [`archive_conversation`](/api/tools/conversations#archive_conversation).
 
