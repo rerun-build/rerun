@@ -24,17 +24,6 @@ const iconVariants = cva(
     },
 )
 
-// The cva cannot inject numbers into the SVG: parallel table for the grid cell size
-// (≈ box/4 → ~4 cells).
-const CELL: Record<NonNullable<VariantProps<typeof iconVariants>['size']>, number> = {
-    xs: 5,
-    sm: 8,
-    md: 10,
-    lg: 12,
-    xl: 16,
-    fill: 12,
-}
-
 // Size of the glyph/image, aligned on the cva's SVG variants above (a brand <img> does not inherit the
 // `[&_svg…]` selector, so it is sized explicitly).
 const GLYPH_SIZE: Record<NonNullable<VariantProps<typeof iconVariants>['size']>, string> = {
@@ -61,7 +50,7 @@ type IconProps = React.ComponentProps<'span'> &
         // An off-screen logo grid (connector wall) must be able to defer its images: otherwise every <img> goes
         // eager and fights with the top-of-page visual.
         loading?: 'eager' | 'lazy'
-        // `className` dresses the box: an animation put on it spins the whole box, grid and border included.
+        // `className` dresses the box: an animation put on it spins the whole box, border included.
         // What moves (a spinner) is declared here.
         glyphClassName?: string
     }
@@ -69,28 +58,9 @@ type IconProps = React.ComponentProps<'span'> &
 function Icon({ size = 'md', tone = 'neutral', className, glyphClassName, loading, ...props }: IconProps) {
     const { icon: Glyph, src, ...rest } = props as { icon?: React.ComponentType<{ className?: string }>; src?: string } & React.ComponentProps<'span'>
     const id = React.useId()
-    const c = CELL[size ?? 'md']
     return (
         <span data-slot="icon" data-size={size} className={cn(iconVariants({ size }), className)} {...rest}>
             {size !== 'fill' && <BorderBeam tone={tone} animated={false} angle={beamAngle(id)} />}
-            {/* faint square grid: currentColor inherits text-foreground, attenuated by --icon-grid-opacity (dark
-                only, see styles.css). Faded towards the edges via a radial mask (fade effect). */}
-            <svg
-                aria-hidden
-                className="pointer-events-none absolute inset-0 size-full text-foreground"
-                style={{
-                    opacity: 'var(--icon-grid-opacity)',
-                    maskImage: 'radial-gradient(circle at 50% 50%, black 0%, transparent 78%)',
-                    WebkitMaskImage: 'radial-gradient(circle at 50% 50%, black 0%, transparent 78%)',
-                }}
-            >
-                <defs>
-                    <pattern id={id} width={c} height={c} patternUnits="userSpaceOnUse">
-                        <path d={`M ${c} 0 L 0 0 L 0 ${c}`} fill="none" stroke="currentColor" strokeWidth={0.5} />
-                    </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill={`url(#${id})`} />
-            </svg>
             {/* light effect: soft centred highlight */}
             <span
                 aria-hidden

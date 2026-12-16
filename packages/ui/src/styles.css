@@ -9,14 +9,12 @@
    Only assets classed as too dark use --dark-brand-icon-filter on a dark surface, and assets classed
    as too light use --light-brand-icon-filter on a light surface.
    `--icon-glint` is an rgb triplet, not a colour. In light mode the glint is black on a near-white
-   background: at equal intensity it carries more, hence the lower opacities. The grid only shows in dark:
-   on a light tile it muddies the logo. */
+   background: at equal intensity it carries more, hence the lower opacities. */
 :root,
 .light {
     --icon-glint: 0 0 0;
     --icon-glint-core: 0.05;
     --icon-glint-halo: 0.012;
-    --icon-grid-opacity: 0;
     --dark-brand-icon-filter: none;
     --light-brand-icon-filter: brightness(0);
     --stripes-ink: rgb(0 0 0 / 0.03);
@@ -27,7 +25,6 @@
     --icon-glint: 255 255 255;
     --icon-glint-core: 0.18;
     --icon-glint-halo: 0.04;
-    --icon-grid-opacity: 0.25;
     --dark-brand-icon-filter: brightness(0) invert(1);
     --light-brand-icon-filter: none;
     --stripes-ink: rgb(255 255 255 / 0.025);
