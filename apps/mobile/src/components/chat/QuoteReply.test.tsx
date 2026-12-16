@@ -91,7 +91,7 @@ describe('useMessageActions, the Reply action', () => {
         await act(async () => result.current.open(answer))
 
         const [request, onSelect] = mockSheet.mock.calls[0]
-        expect(request.options).toEqual(['Reply', 'Regenerate', 'Copy', 'Copy link', 'Delete', 'Cancel'])
+        expect(request.options).toEqual(['Reply', 'Regenerate', 'Copy', 'Copy link', 'Fork', 'Delete', 'Cancel'])
         onSelect(0)
         expect(quote).toHaveBeenCalledTimes(1)
     })
@@ -99,6 +99,6 @@ describe('useMessageActions, the Reply action', () => {
     it('is left out when the press landed on nothing quotable', async () => {
         const { result } = await actionsWith(() => null)
         await act(async () => result.current.open(answer))
-        expect(mockSheet.mock.calls[0][0].options).toEqual(['Regenerate', 'Copy', 'Copy link', 'Delete', 'Cancel'])
+        expect(mockSheet.mock.calls[0][0].options).toEqual(['Regenerate', 'Copy', 'Copy link', 'Fork', 'Delete', 'Cancel'])
     })
 })
