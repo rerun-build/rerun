@@ -223,7 +223,7 @@
         "connect": {
             "tab": "Ваш ИИ-тариф",
             "title": "Подключите свою ИИ-подписку.",
-            "line": "Ваши коллеги работают на тарифе Claude, ChatGPT, SuperGrok или OpenCode, который вы уже оплачиваете. Хотите платить за токены? Подключите ключ Anthropic, OpenAI, Google или OpenRouter либо собственную модель."
+            "line": "Ваши коллеги работают на тарифе Claude, ChatGPT, SuperGrok, Google AI или OpenCode, который вы уже оплачиваете. Хотите платить за токены? Подключите ключ Anthropic, OpenAI, Google или OpenRouter либо собственную модель."
         },
         "create": {
             "tab": "Коллеги",

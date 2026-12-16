@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "Разрешите хотя бы одну модель.",
     "modelNotAllowed": "Ваша организация не предлагает эту модель в этом рабочем пространстве.",
     "organizationModelUnknown": "В OpenRouter нет модели с названием {model}. Проверьте название.",
-    "proAppsBelowAccounts": "Это рабочее пространство уже использует больше мест. Сначала отключите аккаунт или уберите коллегу из Slack в рабочем пространстве."
+    "proAppsBelowAccounts": "Это рабочее пространство уже использует больше мест. Сначала отключите аккаунт или уберите коллегу из Slack в рабочем пространстве.",
+    "antigravityNeedsUpdate": "Gemini по тарифу Google AI появится с ближайшим обновлением этой машины. Попробуйте чуть позже.",
+    "antigravitySignInOnly": "Тариф Google AI подключается входом в Google, а не вставкой ключа.",
+    "antigravitySignInExpired": "Срок действия этого входа в Google истёк. Получите новую ссылку и войдите снова.",
+    "antigravityCodeRefused": "Google не принял этот код. Получите новую ссылку и войдите снова.",
+    "antigravityAccountAlreadyConnected": "Этот аккаунт Google уже подключён к этому рабочему пространству.",
+    "antigravitySignInBusy": "Сейчас выполняется слишком много входов в Google. Попробуйте через несколько минут.",
+    "antigravityRuntimeUnavailable": "Этой машине не удалось начать вход в Google. Попробуйте чуть позже."
 }
