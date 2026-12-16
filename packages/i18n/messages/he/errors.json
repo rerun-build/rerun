@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "זה כבר מספר סביבות העבודה שאתה משלם עליהן.",
     "organizationTrialEnds": "זה יסיים את תקופת הניסיון שלך: {amount} יחויבו היום עבור המנוי כולו.",
     "organizationStillSubscribed": "המנוי שלך עדיין פעיל.",
+    "organizationAppsPackOwned": "האפליקציות שלך כבר כלולות בחבילה.",
     "memberInstructionsTooLong": "ההנחיות שלך ארוכות מדי: יש לשמור אותן מתחת ל-{max, number} תווים.",
     "saveMemberInstructionsFailed": "לא ניתן היה לשמור את ההנחיות שלך.",
     "adminOnlyWebhooks": "רק מנהל יכול לנהל וובהוקים",

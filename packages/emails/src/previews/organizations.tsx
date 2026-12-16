@@ -72,4 +72,10 @@ export const ORGANIZATION_PREVIEWS: EmailPreview[] = [
       />
     ),
   },
+  {
+    id: "organization-billing/apps-pack",
+    group: "Organization billing",
+    label: "Apps pack bought",
+    element: <OrganizationBilling kind="appsPack" organizationName="Nordlys" actionUrl={`${APP_URL}/organization/apps`} appUrl={APP_URL} />,
+  },
 ];

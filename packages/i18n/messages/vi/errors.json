@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "Đó đã là số workspace bạn đang trả phí.",
     "organizationTrialEnds": "Việc này sẽ kết thúc bản dùng thử miễn phí của bạn: {amount} được tính hôm nay cho toàn bộ gói đăng ký.",
     "organizationStillSubscribed": "Gói đăng ký của bạn vẫn đang chạy.",
+    "organizationAppsPackOwned": "Ứng dụng của bạn đã có trong gói.",
     "memberInstructionsTooLong": "Hướng dẫn của bạn quá dài: hãy giữ dưới {max, number} ký tự.",
     "saveMemberInstructionsFailed": "Không thể lưu hướng dẫn của bạn.",
     "adminOnlyWebhooks": "Chỉ quản trị viên mới có thể quản lý webhook",

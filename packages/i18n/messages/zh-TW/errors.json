@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "這已經是您付費的工作區數量。",
     "organizationTrialEnds": "這將結束您的免費試用：今天將為整個訂閱扣款 {amount}。",
     "organizationStillSubscribed": "您的訂閱仍在進行中。",
+    "organizationAppsPackOwned": "您的應用程式已包含在方案中。",
     "memberInstructionsTooLong": "您的指示太長了：請控制在 {max, number} 個字元以內。",
     "saveMemberInstructionsFailed": "無法儲存您的指示。",
     "adminOnlyWebhooks": "只有管理員可以管理 Webhook",

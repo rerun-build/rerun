@@ -20,6 +20,8 @@ import { isLifetimeAddonsCheckoutSession } from '@/ee/lib/billing/lifetime-addon
 import { applyLifetimeAddonsSubscription, finishPendingLifetimeMachineChange } from '@/ee/services/lifetime-addons.service'
 import { rewardReferral } from '@/ee/services/referral.service'
 import { isOrganizationCheckoutSession } from '@/ee/lib/billing/white-label'
+import { isAppsPackCheckoutSession } from '@/ee/lib/billing/apps-pack'
+import { applyAppsPackSubscription, deliverAppsPackCheckout, endAppsPackSubscription, recordAppsPackInvoice } from '@/ee/services/organization-apps.service'
 import { routeSubscription } from '@/ee/lib/billing/subscription-kind'
 import { applyOrganizationSubscription, endOrganizationSubscription, recordOrganizationInvoice } from '@/ee/services/organization-billing.service'
 import { deliverOrganizationCheckout } from '@/ee/services/organization-signup.service'
@@ -30,8 +32,8 @@ import { claimStripeEvent, markStripeEventProcessed, releaseStripeEvent, unclaim
 // raw request body, so this route must read req.text() (never req.json()).
 //
 // Every subscription case routes on the kind of the subscription (`routeSubscription`) before touching
-// anything: an organization's, which bills no workspace at all, the one that holds a lifetime
-// workspace's slots, or the plan's. A template subscription left from the retired marketplace has no
+// anything: an organization's, which bills no workspace at all, its apps pack (taken on by its checkout
+// alone), the one that holds a lifetime workspace's slots, or the plan's. A template subscription left from the retired marketplace has no
 // handler, so it is ignored. The billing service repeats that check, deliberately: nothing but a plan
 // may rewrite a workspace's billing state.
 export async function POST(req: Request) {
@@ -56,6 +58,10 @@ export async function POST(req: Request) {
         switch (event.type) {
             case 'checkout.session.completed': {
                 const session = event.data.object
+                if (isAppsPackCheckoutSession(session)) {
+                    await deliverAppsPackCheckout(session)
+                    break
+                }
                 if (isOrganizationCheckoutSession(session)) {
                     await deliverOrganizationCheckout(session)
                     break
@@ -128,6 +134,7 @@ export async function POST(req: Request) {
             case 'customer.subscription.updated': {
                 const previousAttributes = event.data.previous_attributes
                 await routeSubscription(event.data.object, {
+                    apps_pack: applyAppsPackSubscription,
                     organization: applyOrganizationSubscription,
                     lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: false }),
                     // An update is a lifecycle event, not a purchase: it may refresh the workspace's own
@@ -146,6 +153,7 @@ export async function POST(req: Request) {
             }
             case 'customer.subscription.deleted':
                 await routeSubscription(event.data.object, {
+                    apps_pack: endAppsPackSubscription,
                     organization: endOrganizationSubscription,
                     lifetime_addons: subscription => applyLifetimeAddonsSubscription(subscription, { adopt: false }),
                     plan: markSubscriptionCanceled,
@@ -156,6 +164,7 @@ export async function POST(req: Request) {
             // refreshes the workspace as usual.
             case 'customer.subscription.pending_update_applied':
                 await routeSubscription(event.data.object, {
+                    apps_pack: applyAppsPackSubscription,
                     organization: applyOrganizationSubscription,
                     lifetime_addons: finishPendingLifetimeMachineChange,
                     plan: finishPendingPlanChange,
@@ -165,6 +174,7 @@ export async function POST(req: Request) {
             // back the plan's own stamp through every retry. All of them are safe to replay.
             case 'invoice.paid': {
                 const invoice = event.data.object
+                if (await recordAppsPackInvoice(invoice)) break
                 if (await recordOrganizationInvoice(invoice, 'paid')) break
                 await runEach([
                     () => recordCreditInvoice(invoice),
@@ -178,6 +188,7 @@ export async function POST(req: Request) {
             }
             case 'invoice.payment_failed': {
                 const invoice = event.data.object
+                if (await recordAppsPackInvoice(invoice)) break
                 if (await recordOrganizationInvoice(invoice, 'failed')) break
                 const subscription = await subscriptionOfInvoice(invoice)
                 if (!subscription) break

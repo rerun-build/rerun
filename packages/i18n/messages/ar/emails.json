@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "تم رفض الدفع لمنظمة {organization}",
         "organizationBillingSuspended": "تم تعليق {organization}",
         "organizationBillingDeletion": "سيتم حذف {organization} ومساحات عملها في {date}",
+        "organizationBillingAppsPack": "تطبيقات {organization} في الطريق إليك",
         "machineDisk": "{level, select, nearlyFull {قرص {workspace} ممتلئ تقريبًا} other {قرص {workspace} ممتلئ بنسبة {percent}}}",
         "runAlert": "تنبيه: {sentence}",
         "organizationBillingTrialStarted": "بدأت تجربتك المجانية لمنظمة {organization}",
@@ -314,6 +315,11 @@
             "heading": "سيتم حذف {organization} في {date}",
             "body": "انتهى اشتراكك وتمت أرشفة مساحات عمل عملائك. في {date}، تُحذف المنظمة ومساحات عملها وأرشيفاتها نهائيًا. اشترك مجددًا قبل ذلك للاحتفاظ بها.",
             "button": "اشترك مجددًا"
+        },
+        "appsPack": {
+            "heading": "تطبيقاتك في الطريق، {organization}",
+            "body": "أصبح لدى {organization} تطبيقاته الخاصة بعلامته التجارية. يعرض الدليل الحسابات المطلوب فتحها ومن تدعوه. نبني التطبيقات ونختبرها وننشرها عند إنهاء دورك. تابع حالة كل خطوة في تبويب التطبيقات بلوحة التحكم.",
+            "button": "افتح الدليل"
         },
         "trialStarted": {
             "heading": "بدأت تجربتك المجانية، {organization}",

@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "Plată refuzată pentru {organization}",
         "organizationBillingSuspended": "{organization} este suspendată",
         "organizationBillingDeletion": "{organization} și spațiile sale de lucru vor fi șterse pe {date}",
+        "organizationBillingAppsPack": "Aplicațiile {organization} sunt pe drum",
         "machineDisk": "{level, select, nearlyFull {Discul spațiului de lucru {workspace} este aproape plin} other {Discul spațiului de lucru {workspace} este plin în proporție de {percent}}}",
         "runAlert": "Alertă: {sentence}",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
@@ -314,6 +315,11 @@
             "heading": "{organization} va fi ștearsă pe {date}",
             "body": "Abonamentul s-a încheiat, iar spațiile de lucru ale clienților sunt arhivate. Pe {date}, organizația, spațiile sale de lucru și arhivele lor vor fi șterse definitiv. Abonați-vă din nou înainte de această dată pentru a le păstra.",
             "button": "Abonați-vă din nou"
+        },
+        "appsPack": {
+            "heading": "Aplicațiile dumneavoastră sunt pe drum, {organization}",
+            "body": "{organization} are acum aplicații proprii, sub brandul său. Ghidul enumeră conturile de deschis și persoanele de invitat. Noi construim, testăm și publicăm aplicațiile după ce partea dumneavoastră este gata. Urmăriți stadiul fiecărui pas în fila Aplicații din consolă.",
+            "button": "Deschideți ghidul"
         },
         "trialStarted": {
             "heading": "Perioada de probă gratuită a început, {organization}",

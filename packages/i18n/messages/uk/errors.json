@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "Ви вже платите саме за стільки робочих просторів.",
     "organizationTrialEnds": "Це завершить безкоштовний пробний період: сьогодні буде списано {amount} за всю підписку.",
     "organizationStillSubscribed": "Ваша підписка ще діє.",
+    "organizationAppsPackOwned": "Ваші застосунки вже входять у пакет.",
     "memberInstructionsTooLong": "Ваші інструкції задовгі: не більше {max, number} символів.",
     "saveMemberInstructionsFailed": "Не вдалося зберегти ваші інструкції.",
     "adminOnlyWebhooks": "Лише адміністратор може керувати вебхуками",

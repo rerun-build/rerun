@@ -18,6 +18,12 @@ describe('subscriptionKindOf', () => {
         expect(subscriptionKindOf(subscription({ plan: 'base' }))).toBe('plan')
     })
 
+    it('reads an organization’s apps pack before its white label subscription, on the same customer and whatever its price', () => {
+        vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_MONTHLY', 'price_white_label')
+        expect(subscriptionKindOf(subscription({ kind: 'organization_apps_pack' }, ['price_apps_pack']))).toBe('apps_pack')
+        expect(subscriptionKindOf(subscription({ kind: 'organization_apps_pack' }, ['price_white_label']))).toBe('apps_pack')
+    })
+
     it('knows an organization by its white label price when the metadata says nothing', () => {
         vi.stubEnv('STRIPE_PRICE_WHITE_LABEL_MONTHLY', 'price_white_label')
         expect(subscriptionKindOf(subscription({}, ['price_white_label']))).toBe('organization')

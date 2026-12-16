@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "{organization}のお支払いが拒否されました",
         "organizationBillingSuspended": "{organization}は停止されました",
         "organizationBillingDeletion": "{organization}とそのワークスペースは{date}に削除されます",
+        "organizationBillingAppsPack": "{organization}のアプリをまもなくお届けします",
         "machineDisk": "{level, select, nearlyFull {{workspace}のディスクがほぼいっぱいです} other {{workspace}のディスク使用率が{percent}に達しました}}",
         "runAlert": "アラート：{sentence}",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
@@ -314,6 +315,11 @@
             "heading": "{organization}は{date}に削除されます",
             "body": "サブスクリプションが終了し、クライアントワークスペースはアーカイブされています。{date}に、組織、そのワークスペース、アーカイブは完全に削除されます。残したい場合は、それまでに再登録してください。",
             "button": "再登録する"
+        },
+        "appsPack": {
+            "heading": "アプリをまもなくお届けします、{organization}",
+            "body": "{organization}に、ブランド名の専用アプリができました。ガイドには、開設するアカウントと招待する相手が載っています。お客様の作業が終わり次第、アプリのビルド、テスト、公開は私たちが行います。各ステップの進み具合は、コンソールのアプリタブで確認できます。",
+            "button": "ガイドを開く"
         },
         "trialStarted": {
             "heading": "無料トライアルが始まりました、{organization}",

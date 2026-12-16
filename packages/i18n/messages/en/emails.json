@@ -83,6 +83,7 @@
         "organizationBillingPaymentFailed": "Payment declined for {organization}",
         "organizationBillingSuspended": "{organization} is suspended",
         "organizationBillingDeletion": "{organization} and its workspaces are deleted on {date}",
+        "organizationBillingAppsPack": "Your {organization} apps are on their way",
         "machineDisk": "{level, select, nearlyFull {The disk of {workspace} is nearly full} other {The disk of {workspace} is {percent} full}}",
         "runAlert": "Alert: {sentence}"
     },
@@ -345,6 +346,11 @@
             "heading": "{organization} is deleted on {date}",
             "body": "Your subscription ended and your client workspaces are archived. On {date}, the organization, its workspaces and their archives are deleted for good. Subscribe again before then to keep them.",
             "button": "Subscribe again"
+        },
+        "appsPack": {
+            "heading": "Your apps are on their way, {organization}",
+            "body": "{organization} now has its own apps under its brand. The guide lists the accounts to open and who to invite; we build, test and publish the apps once your part is done. Follow where each step stands in the Apps tab of your console.",
+            "button": "Open the guide"
         }
     },
     "machineDisk": {

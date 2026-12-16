@@ -6,10 +6,11 @@ import type Stripe from 'stripe'
 
 import { UnauthenticatedError } from '@/app/api/_auth/errors'
 import type { Database } from '@/app/api/database.types'
+import { isAppsPackSubscription } from '@/ee/lib/billing/apps-pack'
 import { WHITE_LABEL_TERMS_VERSION, whiteLabelSubscriptionConsent } from '@/ee/lib/billing/consent'
 import { stopBilling } from '@/ee/lib/billing/stop-billing'
 import { idOf, stripe } from '@/ee/lib/billing/stripe'
-import { subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
+import { subscriptionCancelAtIso, subscriptionPeriodEndIso } from '@/ee/lib/billing/marketplace'
 import { isHeldByRerun, isUnpaidTrial, organizationCheckoutMetadata, readOrganizationCheckoutMetadata, seatsOfSubscription, whiteLabelPriceId, type OrganizationCheckoutMetadata } from '@/ee/lib/billing/white-label'
 import { START_DONE_PATH, START_PATH } from '@/ee/lib/organizations/console-routes'
 import { isOrganizationName, ORGANIZATION_NAME_MAX } from '@/ee/lib/organizations/names'
@@ -144,14 +145,13 @@ function slugCandidate(slug: string, attempt: number): string {
 // Stripe bills them. The date its trial ends is kept once the trial is over, never cleared: it is what
 // says the organization had its trial.
 export function subscriptionColumns(subscription: Stripe.Subscription): Pick<OrganizationUpdate, 'stripe_customer_id' | 'stripe_subscription_id' | 'subscription_status' | 'current_period_end' | 'cancel_at' | 'max_workspaces' | 'trial_ends_at'> {
-    const cancelAt = subscription.cancel_at ?? (subscription.cancel_at_period_end ? Date.parse(subscriptionPeriodEndIso(subscription) ?? '') / 1000 : null)
     const seats = seatsOfSubscription(subscription)
     return {
         stripe_customer_id: idOf(subscription.customer),
         stripe_subscription_id: subscription.id,
         subscription_status: subscription.status,
         current_period_end: subscriptionPeriodEndIso(subscription),
-        cancel_at: cancelAt && Number.isFinite(cancelAt) ? new Date(cancelAt * 1000).toISOString() : null,
+        cancel_at: subscriptionCancelAtIso(subscription),
         max_workspaces: subscription.status === 'trialing' ? Math.min(seats, WHITE_LABEL_TRIAL_WORKSPACES) : seats,
         ...(subscription.trial_end ? { trial_ends_at: new Date(subscription.trial_end * 1000).toISOString() } : {}),
     }
@@ -232,7 +232,8 @@ async function addOwner(supabase: Client, organizationId: string, userId: string
 
 // A subscription opened again for an organization whose last one ended: it takes the new one and its
 // workspaces come back, unless Rerun's team is who suspended it. The subscription it replaces is
-// cancelled with its open invoices: left `unpaid`, paying its last invoice would bill a second one.
+// cancelled with its open invoices: left `unpaid`, paying its last invoice would bill a second one. Its
+// apps pack, a subscription of its own on the same customer, runs on.
 async function renewOrganization(supabase: Client, meta: OrganizationCheckoutMetadata & { organizationId: string }, subscription: Stripe.Subscription, acceptedAt: string): Promise<Opened> {
     const { data: organization, error } = await selectMaybeSingle(
         supabase,
@@ -251,7 +252,7 @@ async function renewOrganization(supabase: Client, meta: OrganizationCheckoutMet
         .update<OrganizationUpdate>({ ...subscriptionColumns(subscription), billing: 'stripe', terms_version: meta.termsVersion, terms_accepted_at: acceptedAt, ended_at: null, deletion_notice_at: null, ...converted })
         .eq('id', organization.id)
     if (writeError) throw new Error(writeError.message)
-    const billingError = await stopBilling(organization.stripe_customer_id, { keep: subscription.id })
+    const billingError = await stopBilling(organization.stripe_customer_id, { keep: kept => kept.id === subscription.id || isAppsPackSubscription(kept) })
     if (billingError) console.error('[organizations] the subscription a renewal replaces is still open at Stripe', { organizationId: organization.id, replacedBy: subscription.id, billingError })
     if (organization.status !== 'active' && !isHeldByRerun(organization)) await resumeOrganization(supabase, organization.id)
     // The Checkout carried the accounts it gave its workspaces: this only catches up what it missed.

@@ -147,6 +147,16 @@ describe('opening a paid organization', () => {
         expect(mocks.stripe.invoices.voidInvoice).toHaveBeenCalledExactlyOnceWith('in_old')
     })
 
+    it('leaves the apps pack of the organization running, with its open invoice', async () => {
+        ended({ stripe_customer_id: 'cus_old' })
+        const pack = { id: 'sub_apps', status: 'past_due', metadata: { kind: 'organization_apps_pack' } }
+        mocks.stripe.subscriptions.list.mockResolvedValue({ data: [{ id: 'sub_old', status: 'unpaid' }, pack, { id: 'sub_new', status: 'active' }] })
+        mocks.stripe.invoices.list.mockResolvedValue({ data: [{ id: 'in_old', parent: { subscription_details: { subscription: 'sub_old' } } }, { id: 'in_apps', parent: { subscription_details: { subscription: 'sub_apps' } } }] })
+        await renewal()
+        expect(mocks.stripe.subscriptions.cancel).toHaveBeenCalledExactlyOnceWith('sub_old', { invoice_now: false, prorate: false })
+        expect(mocks.stripe.invoices.voidInvoice).toHaveBeenCalledExactlyOnceWith('in_old')
+    })
+
     it('keeps a paid renewal even when the old subscription could not be cancelled', async () => {
         ended({ stripe_customer_id: 'cus_old' })
         mocks.stripe.subscriptions.list.mockRejectedValue(new Error('Stripe is down'))

@@ -788,6 +788,7 @@
     "organizationSeatsUnchanged": "That is already the number of workspaces you pay for.",
     "organizationTrialEnds": "This ends your free trial: {amount} is charged today for the whole subscription.",
     "organizationStillSubscribed": "Your subscription is still running.",
+    "organizationAppsPackOwned": "Your apps are already in your pack.",
     "memberInstructionsTooLong": "Your instructions are too long: keep them under {max, number} characters.",
     "saveMemberInstructionsFailed": "Could not save your instructions.",
     "adminOnlyWebhooks": "Only an admin can manage webhooks",

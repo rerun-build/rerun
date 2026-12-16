@@ -48,6 +48,11 @@ export function organizationRow(overrides: MemoryRow = {}): MemoryRow {
         trial_converted_at: null,
         trial_card_fingerprint: null,
         trial_reminder_sent_at: null,
+        apps_pack: null,
+        apps_pack_subscription_id: null,
+        apps_pack_period_end: null,
+        apps_pack_cancel_at: null,
+        apps_setup: {},
         ...overrides,
     }
 }
@@ -101,6 +106,7 @@ export function organizationTables(overrides: MemoryTables = {}): MemoryTables {
         organization_invitations: [],
         organization_credit_movements: [],
         organization_api_keys: [],
+        organization_apps: [],
         workspaces: [workspaceRow(AGENCY_HOME, { organization_id: null, plan: 'base' }), workspaceRow(CLIENT, { name: 'Acme' }), workspaceRow(RIVAL_WORKSPACE, { name: 'Rival client', organization_id: HAVRE })],
         workspace_members: [memberRow(OWNER, AGENCY_HOME), memberRow(ADMIN, AGENCY_HOME, { role: 'member' }), memberRow(CLIENT_ADMIN, CLIENT), memberRow(RIVAL_CLIENT, RIVAL_WORKSPACE), memberRow(STRANGER, 99)],
         workspace_invitations: [],

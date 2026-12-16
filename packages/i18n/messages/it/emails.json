@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "Pagamento rifiutato per {organization}",
         "organizationBillingSuspended": "{organization} è sospesa",
         "organizationBillingDeletion": "{organization} e i suoi workspace vengono eliminati il {date}",
+        "organizationBillingAppsPack": "Le app di {organization} stanno arrivando",
         "machineDisk": "{level, select, nearlyFull {Il disco di {workspace} è quasi pieno} other {Il disco di {workspace} è pieno al {percent}}}",
         "runAlert": "Avviso: {sentence}",
         "organizationBillingTrialStarted": "La tua prova gratuita di {organization} è iniziata",
@@ -314,6 +315,11 @@
             "heading": "{organization} viene eliminata il {date}",
             "body": "Il tuo abbonamento è terminato e i workspace dei tuoi clienti sono archiviati. Il {date}, l'organizzazione, i suoi workspace e i loro archivi vengono eliminati per sempre. Riabbonati prima per conservarli.",
             "button": "Riabbonati"
+        },
+        "appsPack": {
+            "heading": "Le tue app stanno arrivando, {organization}",
+            "body": "{organization} ha ora le sue app con il suo brand. La guida elenca gli account da aprire e chi invitare; noi creiamo, testiamo e pubblichiamo le app appena hai finito la tua parte. Segui a che punto è ogni passaggio nella scheda App della tua console.",
+            "button": "Apri la guida"
         },
         "trialStarted": {
             "heading": "La tua prova gratuita è iniziata, {organization}",

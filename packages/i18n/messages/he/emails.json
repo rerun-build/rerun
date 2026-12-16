@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "התשלום של {organization} נדחה",
         "organizationBillingSuspended": "{organization} מושעה",
         "organizationBillingDeletion": "{organization} וסביבות העבודה שלו יימחקו ב-{date}",
+        "organizationBillingAppsPack": "האפליקציות של {organization} בדרך אליכם",
         "machineDisk": "{level, select, nearlyFull {הדיסק של {workspace} כמעט מלא} other {הדיסק של {workspace} מלא ב-{percent}}}",
         "runAlert": "התרעה: {sentence}",
         "organizationBillingTrialStarted": "ניסיון החינם של {organization} התחיל",
@@ -314,6 +315,11 @@
             "heading": "{organization} יימחק ב-{date}",
             "body": "המנוי שלך הסתיים וסביבות העבודה של הלקוחות שלך בארכיון. ב-{date} הארגון, סביבות העבודה שלו והארכיונים שלהן יימחקו לצמיתות. להירשם שוב לפני כן כדי לשמור אותם.",
             "button": "להירשם שוב"
+        },
+        "appsPack": {
+            "heading": "האפליקציות שלכם בדרך, {organization}",
+            "body": "ל-{organization} יש עכשיו אפליקציות משלה תחת המותג שלה. המדריך מפרט את החשבונות לפתוח ואת מי להזמין. אנחנו בונים, בודקים ומפרסמים את האפליקציות ברגע שהחלק שלכם הושלם. אפשר לעקוב אחרי כל שלב בלשונית האפליקציות של הקונסולה.",
+            "button": "לפתוח את המדריך"
         },
         "trialStarted": {
             "heading": "ניסיון החינם שלך התחיל, {organization}",

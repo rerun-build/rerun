@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "这已经是您当前付费的工作区数量。",
     "organizationTrialEnds": "这将结束您的免费试用：今天将为整个订阅扣款 {amount}。",
     "organizationStillSubscribed": "您的订阅仍在生效。",
+    "organizationAppsPackOwned": "您的应用已包含在套餐中。",
     "memberInstructionsTooLong": "您的指示太长了：请控制在 {max, number} 个字符以内。",
     "saveMemberInstructionsFailed": "无法保存您的指示。",
     "adminOnlyWebhooks": "只有管理员可以管理 Webhook",

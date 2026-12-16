@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "Dat is al het aantal workspaces waarvoor je betaalt.",
     "organizationTrialEnds": "Hiermee eindigt je gratis proefperiode: {amount} wordt vandaag afgeschreven voor het hele abonnement.",
     "organizationStillSubscribed": "Je abonnement loopt nog.",
+    "organizationAppsPackOwned": "Je apps zitten al in je pakket.",
     "memberInstructionsTooLong": "Je instructies zijn te lang: houd ze onder {max, number} tekens.",
     "saveMemberInstructionsFailed": "Kan je instructies niet opslaan.",
     "adminOnlyWebhooks": "Alleen een admin kan webhooks beheren",

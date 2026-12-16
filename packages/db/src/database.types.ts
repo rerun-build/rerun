@@ -2313,6 +2313,41 @@ export type Database = {
           },
         ]
       }
+      organization_apps: {
+        Row: {
+          organization_id: string
+          platform: string
+          status: string
+          updated_at: string
+          url: string | null
+          version: string | null
+        }
+        Insert: {
+          organization_id: string
+          platform: string
+          status?: string
+          updated_at?: string
+          url?: string | null
+          version?: string | null
+        }
+        Update: {
+          organization_id?: string
+          platform?: string
+          status?: string
+          updated_at?: string
+          url?: string | null
+          version?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "organization_apps_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       organization_credit_movements: {
         Row: {
           actor_user_id: string | null
@@ -2585,6 +2620,11 @@ export type Database = {
       }
       organizations: {
         Row: {
+          apps_pack: string | null
+          apps_pack_cancel_at: string | null
+          apps_pack_period_end: string | null
+          apps_pack_subscription_id: string | null
+          apps_setup: Json
           billing: string
           billing_url: string | null
           cancel_at: string | null
@@ -2627,6 +2667,11 @@ export type Database = {
           workspace_defaults: Json | null
         }
         Insert: {
+          apps_pack?: string | null
+          apps_pack_cancel_at?: string | null
+          apps_pack_period_end?: string | null
+          apps_pack_subscription_id?: string | null
+          apps_setup?: Json
           billing?: string
           billing_url?: string | null
           cancel_at?: string | null
@@ -2669,6 +2714,11 @@ export type Database = {
           workspace_defaults?: Json | null
         }
         Update: {
+          apps_pack?: string | null
+          apps_pack_cancel_at?: string | null
+          apps_pack_period_end?: string | null
+          apps_pack_subscription_id?: string | null
+          apps_setup?: Json
           billing?: string
           billing_url?: string | null
           cancel_at?: string | null
@@ -5448,6 +5498,13 @@ export type Database = {
       open_notification_incident: {
         Args: { p_source_key: string; p_user_id: string }
         Returns: boolean
+      }
+      organization_app_usage: {
+        Args: { p_organization_id: string }
+        Returns: {
+          active_7d: number
+          installs: number
+        }[]
       }
       rerun_credit_usage: {
         Args: {

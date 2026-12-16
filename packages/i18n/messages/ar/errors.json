@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "هذا هو بالفعل عدد مساحات العمل التي تدفع مقابلها.",
     "organizationTrialEnds": "هذا يُنهي تجربتك المجانية: يُخصم {amount} اليوم عن الاشتراك كاملًا.",
     "organizationStillSubscribed": "اشتراكك لا يزال ساريًا.",
+    "organizationAppsPackOwned": "تطبيقاتك ضمن باقتك بالفعل.",
     "memberInstructionsTooLong": "تعليماتك طويلة جدًا: اجعلها أقل من {max, number} حرف.",
     "saveMemberInstructionsFailed": "تعذّر حفظ تعليماتك.",
     "adminOnlyWebhooks": "لا يمكن إدارة خطافات الويب إلا لمشرف",

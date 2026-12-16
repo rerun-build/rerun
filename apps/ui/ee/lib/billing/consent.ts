@@ -82,3 +82,9 @@ export function whiteLabelSubscriptionConsent(partnerTermsUrl: string, trial: { 
         custom_text: { terms_of_service_acceptance: { message: `${terms} ${billing}` } },
     }
 }
+
+// The agency's own apps: bought for a year at a time, built and published for it from the day it pays.
+export function appsPackSubscriptionConsent(partnerTermsUrl: string): Pick<Stripe.Checkout.SessionCreateParams, 'consent_collection' | 'custom_text'> {
+    const message = `I accept the Terms of Service and the [White Label Partner Terms](${partnerTermsUrl}) on behalf of my business. The subscription starts now and renews every year until it is cancelled; the setup of the apps starts with it.`
+    return { consent_collection: { terms_of_service: 'required' }, custom_text: { terms_of_service_acceptance: { message } } }
+}

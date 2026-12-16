@@ -6,6 +6,7 @@ import { GET as partnerOfferCheckout } from '@/app/(ee)/api/public/offer/[partne
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { startAppTrial } from '@/app/api/v1/onboarding/_lib/start-trial'
 import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
+import { buyAppsPackAction, requestAppsPackAction } from '@/ee/actions/organization-apps.actions'
 import { changeOrganizationSeatsAction, renewOrganizationAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
 import { buyOrganizationCreditAction } from '@/ee/actions/organization.actions'
 import { refuseWithoutBilling } from '@/ee/lib/billing/selling'
@@ -46,6 +47,8 @@ const SALES: [string, () => Promise<unknown>][] = [
     ['the renewal of an organization', () => renewOrganizationAction(3)],
     ['more workspaces for an organization', () => changeOrganizationSeatsAction(4)],
     ['credit for an organization', () => buyOrganizationCreditAction({ dollars: 100 })],
+    ["an organization's apps pack", () => buyAppsPackAction('pack')],
+    ["an organization's request for its apps pack", () => requestAppsPackAction('pack')],
 ]
 
 beforeEach(() => {

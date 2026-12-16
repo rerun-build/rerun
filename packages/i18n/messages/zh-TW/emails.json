@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "{organization} 的付款被拒",
         "organizationBillingSuspended": "{organization} 已停用",
         "organizationBillingDeletion": "{organization} 及其工作區將於 {date} 刪除",
+        "organizationBillingAppsPack": "您的 {organization} 應用程式正在路上",
         "machineDisk": "{level, select, nearlyFull {{workspace} 的磁碟快滿了} other {{workspace} 的磁碟已使用 {percent}}}",
         "runAlert": "提醒：{sentence}",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
@@ -314,6 +315,11 @@
             "heading": "{organization} 將於 {date} 刪除",
             "body": "您的訂閱已結束，客戶工作區已封存。{date} 當天，組織、其工作區與封存檔將永久刪除。請在此之前重新訂閱以保留它們。",
             "button": "重新訂閱"
+        },
+        "appsPack": {
+            "heading": "您的應用程式正在路上，{organization}",
+            "body": "{organization} 現在擁有以自己品牌推出的應用程式。指南列出要開設的帳號與要邀請的人。您完成自己的部分後，我們會建置、測試並發布應用程式。可在主控台的「應用程式」分頁查看每個步驟的進度。",
+            "button": "開啟指南"
         },
         "trialStarted": {
             "heading": "您的免費試用已開始，{organization}",

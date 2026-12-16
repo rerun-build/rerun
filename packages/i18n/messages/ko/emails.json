@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "{organization} 결제 실패",
         "organizationBillingSuspended": "{organization} 일시 중지됨",
         "organizationBillingDeletion": "{date}에 {organization}과 워크스페이스가 삭제돼요",
+        "organizationBillingAppsPack": "{organization}의 앱이 준비되고 있어요",
         "machineDisk": "{level, select, nearlyFull {워크스페이스 디스크가 거의 가득 찼어요: {workspace}} other {워크스페이스 디스크 사용량 {percent}: {workspace}}}",
         "runAlert": "알림: {sentence}",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
@@ -314,6 +315,11 @@
             "heading": "{date}에 {organization} 삭제 예정",
             "body": "구독이 종료되어 고객 워크스페이스가 보관 처리됐어요. {date}에 조직, 워크스페이스, 보관본이 영구 삭제돼요. 유지하려면 그 전에 다시 구독해 주세요.",
             "button": "다시 구독"
+        },
+        "appsPack": {
+            "heading": "앱이 준비되고 있어요, {organization}",
+            "body": "{organization}에 이제 브랜드를 담은 자체 앱이 생겼어요. 가이드에서 만들어야 할 계정과 초대할 사람을 확인하세요. 고객님 단계가 끝나면 저희가 앱을 빌드, 테스트, 게시해요. 각 단계의 진행 상황은 콘솔의 앱 탭에서 볼 수 있어요.",
+            "button": "가이드 열기"
         },
         "trialStarted": {
             "heading": "무료 체험이 시작됐어요, {organization}",

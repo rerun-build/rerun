@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "{organization} için ödeme reddedildi",
         "organizationBillingSuspended": "{organization} askıya alındı",
         "organizationBillingDeletion": "{organization} ve çalışma alanları {date} tarihinde silinecek",
+        "organizationBillingAppsPack": "{organization} uygulamalarınız yolda",
         "machineDisk": "{level, select, nearlyFull {{workspace} diski neredeyse dolu} other {{workspace} diski {percent} dolu}}",
         "runAlert": "Uyarı: {sentence}",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
@@ -314,6 +315,11 @@
             "heading": "{organization} {date} tarihinde silinecek",
             "body": "Aboneliğiniz sona erdi ve müşteri çalışma alanlarınız arşivlendi. {date} tarihinde kuruluş, çalışma alanları ve arşivleri kalıcı olarak silinir. Saklamak için bundan önce yeniden abone olun.",
             "button": "Yeniden abone ol"
+        },
+        "appsPack": {
+            "heading": "Uygulamalarınız yolda, {organization}",
+            "body": "{organization} artık markası altında kendi uygulamalarına sahip. Kılavuz, açılacak hesapları ve davet edilecek kişileri listeler. Sizin payınıza düşenler bitince uygulamaları biz derler, test eder ve yayınlarız. Her adımın durumunu konsolunuzun Uygulamalar sekmesinden izleyin.",
+            "button": "Kılavuzu aç"
         },
         "trialStarted": {
             "heading": "Ücretsiz denemeniz başladı, {organization}",

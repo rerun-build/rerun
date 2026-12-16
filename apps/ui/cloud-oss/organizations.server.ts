@@ -109,3 +109,9 @@ export async function hostCoworkerImage(_organizationId: string, _folder: string
 
 // Who would be told: nobody runs organizations here.
 export async function announceNewOrganization(_organization: NewOrganization): Promise<void> {}
+
+// An agency bought its apps pack (`paid`), or asked for it while billed by hand. `duplicateOf`: the
+// subscription its pack already holds, when `subscriptionId` paid for it a second time.
+export type AppsPackNews = { organizationId: string; name: string; pack: string; email: string | null; paid: boolean; duplicateOf?: string; subscriptionId?: string }
+
+export async function announceAppsPack(_news: AppsPackNews): Promise<void> {}

@@ -83,6 +83,7 @@ const PRIMARY_KEYS: { [T in TableWithoutId]: readonly (keyof TableRow<T> & strin
     oauth_pending_grants: ['jti'],
     open_chat_states: ['user_id', 'agent_id'],
     open_chats: ['user_id', 'session_id'],
+    organization_apps: ['organization_id', 'platform'],
     organization_members: ['organization_id', 'user_id'],
     phone_sign_in_send_limits: ['scope'],
     phone_sign_in_sends: ['phone'],

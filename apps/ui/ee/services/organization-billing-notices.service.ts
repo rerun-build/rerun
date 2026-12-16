@@ -61,6 +61,15 @@ export async function welcomeOrganization(supabase: Client, organizationId: stri
     )
 }
 
+// The apps pack is paid: its owners get the guide of the setup, or the console's Apps tab where there is none.
+export async function noticeAppsPackStarted(supabase: Client, organizationId: string, guideUrl: string | null): Promise<boolean> {
+    const organization = await organizationOf(supabase, organizationId)
+    if (!organization) return false
+    return tellOwners(supabase, organizationId, owner =>
+        sendOrganizationBillingEmail({ to: owner.email, kind: 'appsPack', organizationName: organization.name, actionUrl: guideUrl ?? `${CONSOLE_URL}/apps`, locale: owner.locale }),
+    )
+}
+
 // What the end of the trial bills: the workspaces it chose, every month from that day.
 export type TrialTerms = { workspaces: number; trialEndsAt: string }
 

@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "Ödediğiniz çalışma alanı sayısı zaten bu.",
     "organizationTrialEnds": "Bu, ücretsiz denemenizi bitirir: tüm abonelik için bugün {amount} tahsil edilir.",
     "organizationStillSubscribed": "Aboneliğiniz hâlâ devam ediyor.",
+    "organizationAppsPackOwned": "Uygulamalarınız zaten paketinizde.",
     "memberInstructionsTooLong": "Talimatlarınız çok uzun: karakter sayısını {max, number} altında tutun.",
     "saveMemberInstructionsFailed": "Talimatlarınız kaydedilemedi.",
     "adminOnlyWebhooks": "Webhook'ları yalnızca bir yönetici yönetebilir",

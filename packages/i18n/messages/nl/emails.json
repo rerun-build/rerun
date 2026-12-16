@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "Betaling geweigerd voor {organization}",
         "organizationBillingSuspended": "{organization} is opgeschort",
         "organizationBillingDeletion": "{organization} en zijn workspaces worden verwijderd op {date}",
+        "organizationBillingAppsPack": "Je apps van {organization} komen eraan",
         "machineDisk": "{level, select, nearlyFull {De schijf van {workspace} is bijna vol} other {De schijf van {workspace} is voor {percent} vol}}",
         "runAlert": "Waarschuwing: {sentence}",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
@@ -314,6 +315,11 @@
             "heading": "{organization} wordt verwijderd op {date}",
             "body": "Je abonnement is afgelopen en je klant-workspaces zijn gearchiveerd. Op {date} worden de organisatie, de workspaces en hun archieven definitief verwijderd. Neem vóór die datum opnieuw een abonnement om ze te houden.",
             "button": "Opnieuw abonneren"
+        },
+        "appsPack": {
+            "heading": "Je apps komen eraan, {organization}",
+            "body": "{organization} heeft nu eigen apps onder het eigen merk. In de gids staan de accounts die je opent en wie je uitnodigt; wij bouwen, testen en publiceren de apps zodra jouw deel klaar is. In het tabblad Apps van je console zie je hoe ver elke stap is.",
+            "button": "Open de gids"
         },
         "trialStarted": {
             "heading": "Je gratis proefperiode is gestart, {organization}",

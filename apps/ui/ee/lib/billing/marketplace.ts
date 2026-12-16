@@ -38,3 +38,10 @@ export function subscriptionPeriodEndIso(subscription: Stripe.Subscription): str
 export function stripeTimestampIso(seconds: number | null | undefined): string | null {
     return seconds ? new Date(seconds * 1000).toISOString() : null
 }
+
+// The day a cancellation asked for ends the subscription: a date set on it, or the end of the period
+// it was cancelled at.
+export function subscriptionCancelAtIso(subscription: Stripe.Subscription): string | null {
+    const cancelAt = subscription.cancel_at ?? (subscription.cancel_at_period_end ? Date.parse(subscriptionPeriodEndIso(subscription) ?? '') / 1000 : null)
+    return cancelAt && Number.isFinite(cancelAt) ? new Date(cancelAt * 1000).toISOString() : null
+}

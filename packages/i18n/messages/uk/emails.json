@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "Платіж для {organization} відхилено",
         "organizationBillingSuspended": "Організацію {organization} призупинено",
         "organizationBillingDeletion": "{organization} і її робочі простори буде видалено {date}",
+        "organizationBillingAppsPack": "Застосунки {organization} уже в дорозі",
         "machineDisk": "{level, select, nearlyFull {Диск простору {workspace} майже заповнений} other {Диск простору {workspace} заповнено на {percent}}}",
         "runAlert": "Попередження: {sentence}",
         "organizationBillingTrialStarted": "Безкоштовний пробний період {organization} розпочато",
@@ -314,6 +315,11 @@
             "heading": "{organization} буде видалено {date}",
             "body": "Ваша підписка закінчилася, а клієнтські робочі простори архівовано. {date} організацію, її робочі простори та їхні архіви буде остаточно видалено. Оформіть підписку знову до цієї дати, щоб їх зберегти.",
             "button": "Підписатися знову"
+        },
+        "appsPack": {
+            "heading": "Ваші застосунки вже в дорозі, {organization}",
+            "body": "Тепер у {organization} є власні застосунки під вашим брендом. У посібнику перелічено облікові записи, які потрібно створити, і кого запросити. Щойно ви завершите свою частину, ми зберемо, протестуємо та опублікуємо застосунки. Стежте за кожним кроком у вкладці «Застосунки» консолі.",
+            "button": "Відкрити посібник"
         },
         "trialStarted": {
             "heading": "Ваш безкоштовний пробний період розпочато, {organization}",

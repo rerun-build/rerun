@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "Zahlung für {organization} abgelehnt",
         "organizationBillingSuspended": "{organization} ist gesperrt",
         "organizationBillingDeletion": "{organization} und seine Workspaces werden am {date} gelöscht",
+        "organizationBillingAppsPack": "Deine {organization}-Apps sind unterwegs",
         "machineDisk": "{level, select, nearlyFull {Die Festplatte von {workspace} ist fast voll} other {Die Festplatte von {workspace} ist zu {percent} voll}}",
         "runAlert": "Warnung: {sentence}",
         "organizationBillingTrialStarted": "Dein kostenloser Test von {organization} hat begonnen",
@@ -314,6 +315,11 @@
             "heading": "{organization} wird am {date} gelöscht",
             "body": "Dein Abo ist beendet und deine Kunden-Workspaces sind archiviert. Am {date} werden die Organisation, ihre Workspaces und deren Archive endgültig gelöscht. Schließe vorher ein neues Abo ab, um sie zu behalten.",
             "button": "Erneut abonnieren"
+        },
+        "appsPack": {
+            "heading": "Deine Apps sind unterwegs, {organization}",
+            "body": "{organization} hat jetzt eigene Apps unter eigener Marke. Die Anleitung listet die Konten, die du eröffnen musst, und wen du einladen sollst; wir erstellen, testen und veröffentlichen die Apps, sobald dein Teil erledigt ist. Den Stand jedes Schritts siehst du im Tab Apps deiner Konsole.",
+            "button": "Anleitung öffnen"
         },
         "trialStarted": {
             "heading": "Dein kostenloser Test hat begonnen, {organization}",

@@ -3,7 +3,7 @@ import { AlertMessage } from "../components/AlertMessage";
 import type { HeroScene } from "../assets";
 import { emailTranslator, type EmailLocale } from "../i18n";
 
-export type OrganizationBillingKind = "welcome" | "trialStarted" | "trialEnding" | "paymentFailed" | "suspended" | "deletion";
+export type OrganizationBillingKind = "welcome" | "trialStarted" | "trialEnding" | "paymentFailed" | "suspended" | "deletion" | "appsPack";
 
 export interface OrganizationBillingProps {
   kind: OrganizationBillingKind;
@@ -18,7 +18,7 @@ export interface OrganizationBillingProps {
   trialDays?: number;
   /** "28 February 2027", preformatted: when everything is deleted, for a suspension and its notice. */
   deletionLabel?: string;
-  /** The console, or Stripe's page of the open invoice for a declined payment. */
+  /** The console, Stripe's page of the open invoice for a declined payment, or the guide of the apps pack. */
   actionUrl: string;
   appUrl: string;
   locale?: EmailLocale;
@@ -32,6 +32,7 @@ const SCENES: Record<OrganizationBillingKind, HeroScene> = {
   paymentFailed: "trial-ended",
   suspended: "subscription-ending",
   deletion: "trial-ended",
+  appsPack: "trial-started",
 };
 
 /** To the owners of an organization (an agency reselling Rerun), about what it pays Rerun. */
@@ -44,6 +45,7 @@ export default function OrganizationBilling({ kind, organizationName, workspaces
     paymentFailed: () => (amountLabel ? t("organizationBilling.paymentFailed.bodyWithAmount", { organization: organizationName, amount: amountLabel }) : t("organizationBilling.paymentFailed.body", { organization: organizationName })),
     suspended: () => t("organizationBilling.suspended.body", { organization: organizationName, date: deletionLabel }),
     deletion: () => t("organizationBilling.deletion.body", { organization: organizationName, date: deletionLabel }),
+    appsPack: () => t("organizationBilling.appsPack.body", { organization: organizationName }),
   }[kind]();
   return (
     <AlertMessage

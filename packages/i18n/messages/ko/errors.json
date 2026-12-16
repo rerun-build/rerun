@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "이미 결제 중인 워크스페이스 수예요.",
     "organizationTrialEnds": "이 작업은 무료 체험을 끝내요. 오늘 전체 구독 요금이 청구돼요: {amount}",
     "organizationStillSubscribed": "구독이 아직 진행 중이에요.",
+    "organizationAppsPackOwned": "앱이 이미 팩에 포함되어 있어요.",
     "memberInstructionsTooLong": "지침이 너무 길어요. {max, number}자 이내로 줄여 주세요.",
     "saveMemberInstructionsFailed": "지침을 저장하지 못했어요.",
     "adminOnlyWebhooks": "관리자만 웹훅을 관리할 수 있어요",

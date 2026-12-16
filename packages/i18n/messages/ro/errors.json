@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "Acesta este deja numărul de spații de lucru pentru care plătiți.",
     "organizationTrialEnds": "Aceasta încheie perioada de probă gratuită: {amount} se percep astăzi pentru întregul abonament.",
     "organizationStillSubscribed": "Abonamentul dumneavoastră este încă activ.",
+    "organizationAppsPackOwned": "Aplicațiile dumneavoastră sunt deja în pachet.",
     "memberInstructionsTooLong": "Instrucțiunile dumneavoastră sunt prea lungi: păstrați-le sub {max, number} de caractere.",
     "saveMemberInstructionsFailed": "Instrucțiunile dumneavoastră nu au putut fi salvate.",
     "adminOnlyWebhooks": "Doar un administrator poate gestiona webhook-urile",

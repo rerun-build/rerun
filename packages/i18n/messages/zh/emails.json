@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "{organization} 的付款被拒绝",
         "organizationBillingSuspended": "{organization} 已被暂停",
         "organizationBillingDeletion": "{organization} 及其工作区将于 {date} 删除",
+        "organizationBillingAppsPack": "您的 {organization} 应用正在路上",
         "machineDisk": "{level, select, nearlyFull {{workspace} 的磁盘快满了} other {{workspace} 的磁盘已用 {percent}}}",
         "runAlert": "提醒：{sentence}",
         "organizationBillingTrialStarted": "{organization} 的免费试用已开始",
@@ -314,6 +315,11 @@
             "heading": "{organization} 将于 {date} 删除",
             "body": "您的订阅已结束，您的客户工作区已归档。{date} 当天，组织、其工作区及其归档将被永久删除。请在此之前重新订阅以保留它们。",
             "button": "重新订阅"
+        },
+        "appsPack": {
+            "heading": "您的应用正在路上，{organization}",
+            "body": "{organization} 现已拥有以自己品牌命名的应用。指南列出了要开通的账号和要邀请的人。您完成自己的部分后，我们会构建、测试并发布应用。可在控制台的“应用”标签页查看每一步的进度。",
+            "button": "打开指南"
         },
         "trialStarted": {
             "heading": "您的免费试用已开始，{organization}",

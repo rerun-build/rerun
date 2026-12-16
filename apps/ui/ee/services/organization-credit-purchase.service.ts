@@ -43,7 +43,7 @@ async function readOrganizationStripeCustomer(supabase: SupabaseClient<Database>
 
 // Written only over an empty column: of two first purchases at once, the second keeps the first one's
 // customer and drops its own.
-async function ensureOrganizationStripeCustomer(ctx: OrganizationContext): Promise<string> {
+export async function ensureOrganizationStripeCustomer(ctx: OrganizationContext): Promise<string> {
     const supabase = createServiceRoleClient()
     const known = await readOrganizationStripeCustomer(supabase, ctx.organization.id)
     if (known) return known

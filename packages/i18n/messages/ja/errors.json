@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "すでにその数のワークスペースを契約しています。",
     "organizationTrialEnds": "これで無料トライアルが終了し、サブスクリプション全体の{amount}が本日請求されます。",
     "organizationStillSubscribed": "サブスクリプションはまだ継続中です。",
+    "organizationAppsPackOwned": "アプリはすでにパックに含まれています。",
     "memberInstructionsTooLong": "指示が長すぎます：{max, number}文字以内にしてください。",
     "saveMemberInstructionsFailed": "指示を保存できませんでした。",
     "adminOnlyWebhooks": "Webhookを管理できるのは管理者のみです",

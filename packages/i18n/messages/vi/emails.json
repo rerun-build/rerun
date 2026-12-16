@@ -60,6 +60,7 @@
         "organizationBillingPaymentFailed": "Thanh toán của {organization} bị từ chối",
         "organizationBillingSuspended": "{organization} đã bị đình chỉ",
         "organizationBillingDeletion": "{organization} và các workspace của nó sẽ bị xóa vào {date}",
+        "organizationBillingAppsPack": "Ứng dụng {organization} của bạn sắp có mặt",
         "machineDisk": "{level, select, nearlyFull {Ổ đĩa của {workspace} sắp đầy} other {Ổ đĩa của {workspace} đã đầy {percent}}}",
         "runAlert": "Cảnh báo: {sentence}",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
@@ -314,6 +315,11 @@
             "heading": "{organization} sẽ bị xóa vào {date}",
             "body": "Gói đăng ký của bạn đã kết thúc và các workspace khách hàng đã được lưu trữ. Vào {date}, tổ chức, các workspace và bản lưu trữ của chúng sẽ bị xóa vĩnh viễn. Hãy đăng ký lại trước đó để giữ chúng.",
             "button": "Đăng ký lại"
+        },
+        "appsPack": {
+            "heading": "Ứng dụng của bạn sắp có mặt, {organization}",
+            "body": "{organization} giờ đã có ứng dụng riêng mang thương hiệu của mình. Hướng dẫn liệt kê các tài khoản cần mở và người cần mời; chúng tôi sẽ xây dựng, thử nghiệm và xuất bản ứng dụng khi phần việc của bạn hoàn tất. Theo dõi tiến độ từng bước trong tab Ứng dụng của console.",
+            "button": "Mở hướng dẫn"
         },
         "trialStarted": {
             "heading": "Bản dùng thử miễn phí của bạn đã bắt đầu, {organization}",

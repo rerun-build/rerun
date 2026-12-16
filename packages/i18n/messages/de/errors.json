@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "Das ist bereits die Anzahl der Workspaces, für die du zahlst.",
     "organizationTrialEnds": "Damit endet dein kostenloser Test: {amount} werden heute für das gesamte Abo abgebucht.",
     "organizationStillSubscribed": "Dein Abo läuft noch.",
+    "organizationAppsPackOwned": "Deine Apps sind schon in deinem Pack.",
     "memberInstructionsTooLong": "Deine Anweisungen sind zu lang: Halte sie unter {max, number} Zeichen.",
     "saveMemberInstructionsFailed": "Deine Anweisungen konnten nicht gespeichert werden.",
     "adminOnlyWebhooks": "Nur Admins können Webhooks verwalten",
