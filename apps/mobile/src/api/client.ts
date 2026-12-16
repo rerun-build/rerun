@@ -6,6 +6,7 @@ import { environment } from '@/config/environment'
 import type { MobileMessages } from '@/i18n/messages'
 import { translatorFor } from '@/i18n/translator'
 import { clientPlatform } from '@/lib/client-platform'
+import { deviceTimeZone } from '@/lib/time'
 
 const WORKSPACE_HEADER = 'x-workspace-id'
 
@@ -58,14 +59,6 @@ export function apiErrorOf(status: number, payload: unknown, fallback: string): 
     const code = stringFieldOf(payload, 'code')
     const params = paramsOf(payload)
     return new ApiError(status, translatedRefusal(code, params) ?? stringFieldOf(payload, 'error') ?? fallback, payload, code, params)
-}
-
-function deviceTimeZone(): string | null {
-    try {
-        return Intl.DateTimeFormat().resolvedOptions().timeZone || null
-    } catch {
-        return null
-    }
 }
 
 // What every call to the hub carries: the build, and once signed in the token, the workspace and the

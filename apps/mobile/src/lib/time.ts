@@ -14,6 +14,14 @@ function clock(locale: string): Intl.DateTimeFormat {
     return format
 }
 
+export function deviceTimeZone(): string | null {
+    try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone || null
+    } catch {
+        return null
+    }
+}
+
 export function messageTime(iso: string, locale: string): string {
     return clock(locale).format(new Date(iso))
 }
