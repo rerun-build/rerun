@@ -21,7 +21,7 @@ const FIRST_MISSION_STEPS = 2
 const EVERY_MORNING = '0 8 * * *'
 const NAME_MAX = 60
 
-export function parseRoutineOffer(value: Json | null | undefined): RoutineOffer | null {
+function parseRoutineOffer(value: Json | null | undefined): RoutineOffer | null {
     const offer = value as Partial<RoutineOffer> | null | undefined
     return offer && typeof offer.sessionId === 'string' && typeof offer.request === 'string' && typeof offer.offeredAt === 'string' ? (offer as RoutineOffer) : null
 }

@@ -18,13 +18,13 @@ const MOBILE_APP_DAY = 3
 // The offer of the last day, by whom it speaks to (ee/lib/billing/more-time.ts): one of the two, once.
 export const MORE_TIME_MESSAGES = { regular: 'trial_more_time', light: 'trial_more_time_light' } as const
 
-export type MoreTimeAudience = keyof typeof MORE_TIME_MESSAGES
+type MoreTimeAudience = keyof typeof MORE_TIME_MESSAGES
 
 export type TrialMessageKey = 'trial_connect_ai' | 'trial_connect_channels' | 'trial_invite_team' | 'trial_mobile_app' | (typeof MORE_TIME_MESSAGES)[MoreTimeAudience]
 
 // The three actions that make a trial pay off, in the order the messages ask for them, each with the
 // message that asks for it.
-export const ACTION_MESSAGES = [
+const ACTION_MESSAGES = [
     { action: 'ai', key: 'trial_connect_ai' },
     { action: 'tool', key: 'trial_connect_channels' },
     { action: 'team', key: 'trial_invite_team' },

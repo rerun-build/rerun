@@ -12,11 +12,11 @@ export type NotificationReason = (typeof NOTIFICATION_REASONS)[number]
 export type NotificationRecipients = Record<string, NotificationReason>
 
 // What waits for someone, or broke: the only kinds worth an email.
-export const INCIDENT_KINDS = ['question', 'approval', 'connector', 'error'] as const satisfies readonly NotificationKind[]
+const INCIDENT_KINDS = ['question', 'approval', 'connector', 'error'] as const satisfies readonly NotificationKind[]
 
 export type IncidentKind = (typeof INCIDENT_KINDS)[number]
 
-export const isUrgentKind = (kind: NotificationKind): kind is IncidentKind => (INCIDENT_KINDS as readonly NotificationKind[]).includes(kind)
+const isUrgentKind = (kind: NotificationKind): kind is IncidentKind => (INCIDENT_KINDS as readonly NotificationKind[]).includes(kind)
 
 // A coworker that breaks is told in the inbox, on its own screen and by the alerts a member set:
 // only what waits for someone is worth an email.
@@ -29,7 +29,7 @@ export const isEmailedKind = (kind: NotificationKind): kind is EmailedKind => (E
 // The reasons that make it your run rather than news about someone else's.
 const CONCERNED = new Set<NotificationReason>(['mine', 'participant', 'followed', 'workspace', 'mentioned'])
 
-export const isConcerned = (reason: NotificationReason) => CONCERNED.has(reason)
+const isConcerned = (reason: NotificationReason) => CONCERNED.has(reason)
 
 export type RoutedEvent = {
     agentId: string | null
