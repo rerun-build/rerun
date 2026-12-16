@@ -17,6 +17,7 @@ const { claimSession, registerRunAbort, releaseSession, sessionClaim } = await i
 const { getSession } = await import('../../db/repos/sessions.js')
 const { listMessages } = await import('../../db/repos/messages.js')
 const { startRun, getRun } = await import('../../db/repos/runs.js')
+const { parseForkedFrom } = await import('@rerun/contracts')
 
 const id = 'sessionagent'
 const app = createServer()
@@ -186,6 +187,59 @@ describe('DELETE /agents/:id/sessions/:sid/messages/:mid', () => {
         const foreign = await createSession('otheragent', 'not yours')
         const theirs = await appendMessage('otheragent', foreign.id, { role: 'user', content: 'mine' })
         expect((await remove(foreign.id, theirs.id)).status).toBe(404)
+    })
+})
+
+describe('POST /agents/:id/sessions/:sid/messages/:mid/fork', () => {
+    type Row = { id: string; role: string; contentJson: string; authorId: string | null }
+    const origin = { thread: 'hub-thread-1', title: 'Weekly agency follow-up' }
+
+    async function fork(sid: string, mid: string, body: unknown = origin) {
+        return app.request(`/agents/${id}/sessions/${sid}/messages/${mid}/fork`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+    }
+
+    async function rowsOf(sid: string): Promise<Row[]> {
+        return ((await (await app.request(`/agents/${id}/sessions/${sid}/messages`)).json()) as { messages: Row[] }).messages
+    }
+
+    it('opens a new conversation on where it came from, then the reply copied without its tool calls', async () => {
+        const session = await createSession(id, 'fork source')
+        await appendMessage(id, session.id, { role: 'user', content: 'who answered?' })
+        const reply = await appendMessage(id, session.id, {
+            role: 'assistant',
+            content: [
+                { type: 'text', text: 'Three agencies answered: **Atelier Nord** wants a call.' },
+                { type: 'tool-call', toolCallId: 'c1', toolName: 'read_mail', input: {} },
+            ],
+        })
+        const res = await fork(session.id, reply.id)
+        expect(res.status).toBe(201)
+        const forked = (await res.json()) as { sessionId: string; text: string }
+        expect(forked.text).toBe('Three agencies answered: **Atelier Nord** wants a call.')
+        const rows = await rowsOf(forked.sessionId)
+        expect(rows.map(row => row.role)).toEqual(['user', 'assistant'])
+        expect(parseForkedFrom(JSON.parse(rows[0].contentJson)[0].text)).toEqual({ sessionId: origin.thread, title: origin.title })
+        expect(JSON.parse(rows[1].contentJson)).toEqual([{ type: 'text', text: forked.text }])
+        expect((await rowsOf(session.id)).length).toBe(2)
+    })
+
+    it('keeps the author of a question it copies', async () => {
+        const session = await createSession(id, 'fork question')
+        const ask = await appendMessage(id, session.id, { role: 'user', content: 'Draft the rates' }, { id: 'member-1', name: 'Ada' })
+        const forked = (await (await fork(session.id, ask.id)).json()) as { sessionId: string }
+        const [, copy] = await rowsOf(forked.sessionId)
+        expect(copy.role).toBe('user')
+        expect(copy.authorId).toBe('member-1')
+        expect(JSON.parse(copy.contentJson)).toEqual([{ type: 'text', text: 'Draft the rates' }])
+    })
+
+    it('404s on a message with nothing to carry or of another conversation, 400s without its origin', async () => {
+        const session = await createSession(id, 'fork empty')
+        const call = await appendMessage(id, session.id, { role: 'assistant', content: [{ type: 'tool-call', toolCallId: 'c2', toolName: 'read_mail', input: {} }] })
+        expect((await fork(session.id, call.id)).status).toBe(404)
+        const other = await createSession(id, 'fork other')
+        expect((await fork(other.id, call.id)).status).toBe(404)
+        expect((await fork(session.id, call.id, { title: 'no thread' })).status).toBe(400)
     })
 })
 

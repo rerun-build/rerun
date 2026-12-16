@@ -2,7 +2,7 @@ import { MESSAGE_NOT_FOUND, MESSAGE_PAGE_MAX_TURNS, MESSAGE_PAGE_TURNS } from '@
 import { Hono } from 'hono'
 import { z } from 'zod'
 import { deleteSession, getSession, listSessions, sessionBelongsToAgent, setSessionArchived } from '../../db/repos/sessions.js'
-import { countSessionMessages, deleteConversationMessage, listMessages, listMessagesFrom, listMessageTurns } from '../../db/repos/messages.js'
+import { countSessionMessages, deleteConversationMessage, forkConversationMessage, listMessages, listMessagesFrom, listMessageTurns } from '../../db/repos/messages.js'
 import { forgetCodexThread } from '../../agents/codex-threads.js'
 import { newId } from '../../lib/ids.js'
 import { abortRun, claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
@@ -69,6 +69,21 @@ sessionRoutes.delete('/:sid/messages/:mid', async c => {
     } finally {
         releaseSession(holdId)
     }
+})
+
+const forkSchema = z.object({ thread: z.string().min(1), title: z.string().max(500) })
+
+// A new conversation of the coworker, on a copy of the message: the one it comes from stays as it is.
+// `thread` and `title` name the conversation as the hub shows it, for the way back.
+sessionRoutes.post('/:sid/messages/:mid/fork', async c => {
+    const agentId = c.req.param('id')!
+    const sid = c.req.param('sid')
+    if (!(await sessionBelongsToAgent(sid, agentId))) return c.json({ error: 'session not found' }, 404)
+    const body = forkSchema.safeParse(await c.req.json().catch(() => null))
+    if (!body.success) return c.json({ error: 'invalid fork' }, 400)
+    const forked = await forkConversationMessage(agentId, sid, c.req.param('mid'), { sessionId: body.data.thread, title: body.data.title })
+    if (!forked) return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
+    return c.json(forked, 201)
 })
 
 const sessionPatchSchema = z.object({ archived: z.boolean() })

@@ -217,6 +217,10 @@ export const ENGINE_CAPABILITY_SIDE_QUESTION = 'chat.side-question'
 // older box to hold: that box would run the call.
 export const ENGINE_CAPABILITY_HELD_TRIGGER = 'triggers.hold'
 
+// `POST /agents/:id/sessions/:sid/messages/:mid/fork` opens a new conversation of the coworker on a
+// copy of that message, without a run.
+export const ENGINE_CAPABILITY_MESSAGE_FORK = 'messages.fork'
+
 // `GET`/`PUT /members/:id/instructions` answer, and the Chief of Staff reads a member's instructions on
 // each of their turns and saves them with save_instructions. A hub shows the field only to a box that says so.
 export const ENGINE_CAPABILITY_MEMBER_INSTRUCTIONS = 'members.instructions'

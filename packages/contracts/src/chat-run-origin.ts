@@ -96,6 +96,26 @@ export function parseInstallMessage(text: string): InstallMessage | null {
     }
 }
 
+export type ForkedFrom = { sessionId: string; title: string }
+
+// A thread forked from a message opens on this block, then the message copied as it was: the chat
+// draws "Forked from" with a way back, and the model reads where what follows comes from. The block
+// is the entire message, like a scheduled run's.
+const FORKED_FROM_BLOCK = /^<forked_from thread="([^"]*)">\n?([\s\S]*?)\n?<\/forked_from>$/
+const FORKED_FROM_CLOSING_TAG = '</forked_from>'
+const ESCAPED_FORKED_FROM_CLOSING_TAG = '<\\/forked_from>'
+
+export function buildForkedFromMessage({ sessionId, title }: ForkedFrom): string {
+    const body = title.trim().replaceAll(FORKED_FROM_CLOSING_TAG, ESCAPED_FORKED_FROM_CLOSING_TAG)
+    return `<forked_from thread="${escapeMarkerAttribute(sessionId)}">\n${body}\n${FORKED_FROM_CLOSING_TAG}`
+}
+
+export function parseForkedFrom(text: string): ForkedFrom | null {
+    const match = FORKED_FROM_BLOCK.exec(text.trim())
+    if (!match) return null
+    return { sessionId: unescapeMarkerAttribute(match[1]), title: match[2].replaceAll(ESCAPED_FORKED_FROM_CLOSING_TAG, FORKED_FROM_CLOSING_TAG) }
+}
+
 export type JobEnd = { computer: string; jobId: string; state: RemoteJobState; label: string | null; report: string }
 
 // The end of a job a coworker started on a linked computer wakes it in the conversation it started

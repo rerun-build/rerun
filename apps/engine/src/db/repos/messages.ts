@@ -1,7 +1,8 @@
 import { and, asc, desc, eq, gte, inArray, isNotNull, like, sql } from 'drizzle-orm'
 import type { ModelMessage } from 'ai'
-import { PROVIDER_SWITCH_ENTRY, readProviderSwitchEntry, visibleText, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
+import { buildForkedFromMessage, isContextPart, PROVIDER_SWITCH_ENTRY, readProviderSwitchEntry, visibleText, type ForkedFrom, type MessageAuthor, type ProviderSwitch } from '@rerun/contracts'
 import { getSystemDb } from '../systemDb.js'
+import { createSession } from './sessions.js'
 import { compactionCheckpoints, messages, type MessageRow } from '../schema.js'
 import { newId, nowIso } from '../../lib/ids.js'
 import { matchTerms, toMatchQuery } from '../../lib/fts.js'
@@ -216,6 +217,31 @@ export async function readMessageInContext(agentId: string, sessionId: string, m
         .limit(around)
     const spoken = (rows: MessageRow[]) => rows.flatMap(row => spokenOf(row) ?? [])
     return [...spoken(earlier).reverse(), own, ...spoken(later)]
+}
+
+export type ForkedConversation = { sessionId: string; text: string; role: 'user' | 'assistant' }
+
+// A new conversation of the coworker that opens on where it came from, then the message copied as
+// it was said: its text parts and its author, never its tool calls nor the context the engine added.
+// Null when the message is not of this conversation, or says nothing a fork could carry.
+export async function forkConversationMessage(agentId: string, sessionId: string, messageId: string, origin: ForkedFrom): Promise<ForkedConversation | null> {
+    const { db } = await getSystemDb(agentId)
+    const [source] = await db
+        .select()
+        .from(messages)
+        .where(and(eq(messages.sessionId, sessionId), eq(messages.id, messageId)))
+        .limit(1)
+    if (!source || (source.role !== 'user' && source.role !== 'assistant')) return null
+    const content: unknown = JSON.parse(source.contentJson)
+    const parts = typeof content === 'string' ? [{ type: 'text' as const, text: content }] : Array.isArray(content) ? content.filter(part => part?.type === 'text' && !isContextPart(part)).map(part => ({ type: 'text' as const, text: String(part.text ?? '') })) : []
+    const text = extractText(parts)
+    if (!text.trim()) return null
+    const session = await createSession(agentId, origin.title)
+    await appendMessage(agentId, session.id, { role: 'user', content: [{ type: 'text', text: buildForkedFromMessage(origin) }] })
+    const author = source.authorId ? { id: source.authorId, ...(source.authorName && { name: source.authorName }), ...(source.authorVia === 'foreman' && { via: 'foreman' as const }) } : undefined
+    if (source.role === 'user') await appendMessage(agentId, session.id, { role: 'user', content: parts }, author)
+    else await appendMessage(agentId, session.id, { role: 'assistant', content: parts })
+    return { sessionId: session.id, text, role: source.role }
 }
 
 // Two messages of one turn can share a millisecond, so the insertion order breaks the tie.
