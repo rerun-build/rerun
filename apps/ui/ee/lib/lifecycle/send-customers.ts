@@ -20,8 +20,10 @@ import { ensureReferralCode, userById } from '@/ee/services/referral-attach.serv
 import { arePaidAppsOffered, isStoragePackOffered, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
 import { intervalOfItems, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
 import { formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlySavingPercent, type Brand } from '@rerun/contracts'
+import { DEFAULT_LOCALE } from '@rerun/i18n'
 import type { TeamStatus } from '@/lib/og/team-board'
 import { PAID_APP_PARAM } from '@/lib/apps/types'
+import { templatePitchIn } from '@/lib/templates/pitch-language'
 import { recommendTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import { selectAll, selectCount, selectMany } from '@/supabase/supabase-helpers'
 import { activeDaysWithin } from './activity'
@@ -164,9 +166,10 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
                 { appUrl, now, useModel: false },
             )
             const pick = recommended.ok ? recommended.picks[0] : undefined
+            const pitch = pick && (await templatePitchIn({ title: pick.title, line: pick.line.replace(/[.\s]+$/, '') }, to.locale ?? DEFAULT_LOCALE))
             const shownRuns = runs ? runs : undefined
-            if (!shownRuns && !pick) return { skip: 'nothing to tell' }
-            return { send: () => sendUsageDropEmail(to, { firstName: recipient.firstName, runs: shownRuns, idea: pick && { title: pick.title, line: pick.line, url: pick.url } }) }
+            if (!shownRuns && !pitch) return { skip: 'nothing to tell' }
+            return { send: () => sendUsageDropEmail(to, { firstName: recipient.firstName, runs: shownRuns, idea: pick && pitch ? { ...pitch, url: pick.url } : undefined }) }
         }
 
         case 'agency_white_label':
