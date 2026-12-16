@@ -26,6 +26,7 @@ let workspace: { subscription_status: string | null; stripe_subscription_id: str
 let claim: SupabaseResult
 let unreported: { item: string; done_at: string }[]
 let skipped: SupabaseResult
+let invitations: number
 let db: FakeSupabase
 
 beforeEach(() => {
@@ -35,8 +36,11 @@ beforeEach(() => {
     claim = { error: null }
     unreported = []
     skipped = { data: [{ item: 'invite' }], error: null }
+    invitations = 1
     db = fakeSupabase((table, calls) => {
         if (table === 'workspaces') return { data: workspace }
+        if (table === 'workspace_invitations') return { count: invitations }
+        if (table === 'workspace_members') return { count: 1 }
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'insert') return claim
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'update') return { data: unreported.splice(0) }
         if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'upsert') return skipped
@@ -64,6 +68,14 @@ describe('grantGettingStartedRewards', () => {
         ])
         expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'trial_extended', { days: 1, source: 'getting_started', step: 'invite' }, expect.objectContaining({ uuid: expect.any(String) }))
         expect(rewards).toEqual({ ai_provider: 'granted', work_tool: 'available', invite: 'granted' })
+    })
+
+    it('adds no day for an invitation step passed with Skip, with nobody invited behind it', async () => {
+        invitations = 0
+        const rewards = await grantGettingStartedRewards(db.client, WORKSPACE_ID, new Set<GettingStartedItem>(['ai_provider', 'invite']))
+
+        expect(rewardWrites().filter(write => write.method === 'insert').map(write => write.payload)).toEqual([{ workspace_id: WORKSPACE_ID, item: 'reward_ai_provider' }])
+        expect(rewards.invite).not.toBe('granted')
     })
 
     it('adds nothing for a day already added, nor to a workspace that won the former three days', async () => {

@@ -12,7 +12,8 @@ import { GETTING_STARTED_EVENT_STEP, type EngineConnection, type EngineCreatedEv
 import { DAYS_PER_STEP, GETTING_STARTED_ITEMS, isRewardedStep, REWARDED_STEPS, rewardItemOf, rewardsOf, type GettingStartedItem, type GettingStartedRewards, type GettingStartedStepId, type RewardedStepId } from '@/lib/onboarding/getting-started'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
-import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
+import { countWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { selectCount, selectMany, selectSingle } from '@/supabase/supabase-helpers'
 import { resolveWorkspaceOwner } from './workspace-owner.service'
 import { findWorkspaceEngine } from './workspace-engine.service'
 
@@ -80,7 +81,8 @@ export async function reportGettingStartedSteps(supabase: ServiceRoleClient, wor
 }
 
 /**
- * A step passed rather than done counts as done for the list and the trial days. Its row is written
+ * A step passed rather than done counts as done for the list, and wins no trial day: the day of the
+ * invitation goes to a workspace that invited someone (`hasInvitedSomeone`). Its row is written
  * already reported, so analytics hears of a skip and never of a completion; a second click writes
  * nothing and tells nobody.
  */
@@ -224,6 +226,7 @@ export async function grantGettingStartedRewards(supabase: ServiceRoleClient, wo
     if (subscriptionId && !items.has('reward')) {
         for (const step of REWARDED_STEPS) {
             if (!items.has(step) || items.has(rewardItemOf(step))) continue
+            if (step === 'invite' && !(await hasInvitedSomeone(supabase, workspaceId))) continue
             if (grantableTrialDays({ startedAt, endsAt }, DAYS_PER_STEP) < DAYS_PER_STEP) break
             if (!(await grantStepDay(supabase, workspaceId, subscriptionId, step))) continue
             items.add(rewardItemOf(step))
@@ -232,6 +235,12 @@ export async function grantGettingStartedRewards(supabase: ServiceRoleClient, wo
     }
 
     return rewardsOf(items, { running: !!subscriptionId, room: grantableTrialDays({ startedAt, endsAt }, REWARDED_STEPS.length * DAYS_PER_STEP) })
+}
+
+// "Skip" ticks the invitation step of someone who works alone, with nobody invited behind it.
+async function hasInvitedSomeone(supabase: ServiceRoleClient, workspaceId: number): Promise<boolean> {
+    const [{ data: invitations }, { data: members }] = await Promise.all([selectCount(supabase, 'workspace_invitations', { workspace_id: workspaceId }), countWorkspaceMembers(supabase, { workspace_id: workspaceId })])
+    return (invitations ?? 0) > 0 || (members ?? 0) > 1
 }
 
 async function grantStepDay(supabase: ServiceRoleClient, workspaceId: number, subscriptionId: string, step: RewardedStepId): Promise<boolean> {

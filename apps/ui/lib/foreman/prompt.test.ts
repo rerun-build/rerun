@@ -199,7 +199,7 @@ describe('foremanEngineInstructions and the getting-started checklist', () => {
 
     it('names the brand of an organization in the checklist and the relaunch, never Rerun', () => {
         const brand = { ...RERUN_BRAND, organizationId: 'org-nordlys', name: 'Nordlys' }
-        const text = foremanEngineInstructions(stateWith({ brand, subscriptionRelaunch: true, gettingStarted: { phone: null, first_agent: false, ai_provider: false, invite: false, schedule: false, payment_method: false } }), { planCard: true })
+        const text = foremanEngineInstructions(stateWith({ brand, subscriptionRelaunch: true, gettingStarted: { ai_provider: false, work_tool: false, invite: false, phone: null, mobile_app: null } }), { planCard: true })
         expect(text).toContain('their Nordlys credit')
         expect(text).not.toContain('Rerun credit')
     })

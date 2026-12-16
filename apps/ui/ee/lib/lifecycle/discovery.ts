@@ -42,7 +42,6 @@ type Client = SupabaseClient<Database>
 export type WorkspaceRow = {
     id: number
     name: string | null
-    plan: string | null
     trial_started_at: string | null
     trial_ends_at: string | null
     subscription_status: string | null

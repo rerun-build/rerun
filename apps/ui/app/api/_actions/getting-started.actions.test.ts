@@ -24,7 +24,7 @@ describe('skipGettingStartedStepAction', () => {
     })
 
     it('refuses a step that has to be done', async () => {
-        await expect(skipGettingStartedStepAction('first_agent')).rejects.toThrow()
+        await expect(skipGettingStartedStepAction('ai_provider')).rejects.toThrow()
         expect(skipGettingStartedStep).not.toHaveBeenCalled()
     })
 })
