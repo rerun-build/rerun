@@ -39,7 +39,8 @@ export function useWorkspaceAccess(): WorkspaceAccessState {
     const t = useTranslations('workspace.access')
     const tManaged = useTranslations('managed.paused')
     const manager = useWorkspaceManager()
-    const now = useNow(PAUSE_CLOCK_MS)
+    // Only a workspace with a pause set has a date to cross while the board is open.
+    const now = useNow(workspace?.pause_starts_at && workspace.pause_ends_at ? PAUSE_CLOCK_MS : null)
     const locale = useLocale()
     if (!workspace) return LIVE
 

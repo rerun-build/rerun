@@ -982,6 +982,7 @@
                 "endsTitle": "התוכנית שלך מסתיימת ב-{date}.",
                 "trialEndsTitle": "תקופת הניסיון שלך מסתיימת ב-{date}.",
                 "endsBody": "אחרי זה סביבת העבודה מושהית ונשמרת למשך {days} ימים.",
+                "pauseTitle": "מושהה מ-{start} עד {end}",
                 "resumePro": "לחדש את Pro",
                 "resumeTrial": "לחדש את תקופת הניסיון",
                 "trialResumedTitle": "תקופת הניסיון חודשה",

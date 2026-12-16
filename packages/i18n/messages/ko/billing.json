@@ -982,6 +982,7 @@
                 "endsTitle": "요금제가 {date}에 끝나요.",
                 "trialEndsTitle": "체험이 {date}에 끝나요.",
                 "endsBody": "그 후 워크스페이스가 일시 중지되고 {days}일 동안 보관돼요.",
+                "pauseTitle": "{start}부터 {end}까지 일시 중지",
                 "resumePro": "Pro 다시 시작",
                 "resumeTrial": "체험 다시 시작",
                 "trialResumedTitle": "체험이 다시 시작됐어요",

@@ -982,6 +982,7 @@
                 "endsTitle": "您的套餐将于 {date} 结束。",
                 "trialEndsTitle": "您的试用将于 {date} 结束。",
                 "endsBody": "之后工作区将暂停，并保存 {days} 天。",
+                "pauseTitle": "{start} 至 {end} 暂停",
                 "resumePro": "恢复 Pro",
                 "resumeTrial": "恢复试用",
                 "trialResumedTitle": "试用已恢复",

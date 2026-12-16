@@ -982,6 +982,7 @@
                 "endsTitle": "Seu plano termina em {date}.",
                 "trialEndsTitle": "Seu teste termina em {date}.",
                 "endsBody": "Depois o workspace é pausado e fica salvo por {days} dias.",
+                "pauseTitle": "Em pausa de {start} a {end}",
                 "resumePro": "Retomar o Pro",
                 "resumeTrial": "Retomar o teste",
                 "trialResumedTitle": "Teste retomado",

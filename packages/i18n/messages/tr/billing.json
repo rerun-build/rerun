@@ -982,6 +982,7 @@
                 "endsTitle": "Planınız {date} tarihinde bitiyor.",
                 "trialEndsTitle": "Denemeniz {date} tarihinde bitiyor.",
                 "endsBody": "Ardından çalışma alanı duraklatılır ve {days} gün saklanır.",
+                "pauseTitle": "{start} ile {end} arasında duraklatıldı",
                 "resumePro": "Pro'yu sürdür",
                 "resumeTrial": "Denemeyi sürdür",
                 "trialResumedTitle": "Deneme sürdürüldü",

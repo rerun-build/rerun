@@ -35,6 +35,9 @@ export type CancelFlowState = {
     reminderAt: string | null
     paidLeftCents: number
     offer: CancelFlowOffer | null
+    // The pause of the cancel flow is under way: nothing runs nor is billed, so leaving ends the plan
+    // on the spot rather than at a date.
+    paused: boolean
 }
 
 const DAY_MS = 24 * 60 * 60_000
@@ -112,6 +115,7 @@ export async function getCancelFlowState(): Promise<CancelFlowState> {
         reminderAt: reminderDate(phase, endsAt, now)?.toISOString() ?? null,
         paidLeftCents: phase === 'paid' && periodStart && !paused ? paidLeftCents(monthlyCents, periodStart, endsAt, now) : 0,
         offer: offerOf(cancellable),
+        paused,
     }
 }
 
@@ -126,16 +130,24 @@ function pauseStarted(subscription: Stripe.Subscription, now: Date): boolean {
 // `cancellation_details.comment` and the reason they were filed under in `feedback`, where
 // the `customer.subscription.updated` webhook reads it into `subscription_cancel_requested`, which is
 // also the one writer of `subscription_cancel_at`.
+//
+// A pause under way is the exception: nothing is paid for nor running, and the pause lifts an hour
+// before the renewal, so a plan left to run to that date would get its machine back for that hour.
+// It ends at once, and the archive made when the pause started is what stays.
 export async function cancelSubscription(input: { reason: CancelReason; comeback: CancelComeback; comment: string; check: CancelReasonCheck }): Promise<void> {
     const { subscription: loaded } = await requireCancellableSubscription()
     if (loaded.cancel_at_period_end) return
     const subscription = await releasePendingSwitch(loaded)
+    const cancellation_details = { feedback: input.reason, comment: input.comment }
+    const metadata = { [CANCEL_COMEBACK_METADATA_KEY]: input.comeback, [CANCEL_REASON_CHECK_METADATA_KEY]: input.check }
 
-    await stripe.subscriptions.update(subscription.id, {
-        cancel_at_period_end: true,
-        cancellation_details: { feedback: input.reason, comment: input.comment },
-        metadata: { [CANCEL_COMEBACK_METADATA_KEY]: input.comeback, [CANCEL_REASON_CHECK_METADATA_KEY]: input.check },
-    })
+    if (pauseStarted(subscription, new Date())) {
+        await stripe.subscriptions.update(subscription.id, { metadata })
+        await stripe.subscriptions.cancel(subscription.id, { invoice_now: false, prorate: false, cancellation_details }, { idempotencyKey: `cancel-paused:${subscription.id}` })
+        return
+    }
+
+    await stripe.subscriptions.update(subscription.id, { cancel_at_period_end: true, cancellation_details, metadata })
 }
 
 export async function resumeSubscription(): Promise<void> {
@@ -211,11 +223,17 @@ export async function resumePausedSubscription(now = new Date()): Promise<void> 
     if (!subscription.pause_collection) return
 
     const started = pauseStarted(subscription, now)
-    await stripe.subscriptions.update(subscription.id, {
-        pause_collection: '',
-        metadata: { [PAUSE_STARTS_AT_METADATA_KEY]: '' },
-        ...(started ? { billing_cycle_anchor: 'now' as const, proration_behavior: 'none' as const } : {}),
-    })
+    // The one call of this flow that charges on the spot: two clicks at once (two admins, two tabs)
+    // must not start two months.
+    await stripe.subscriptions.update(
+        subscription.id,
+        {
+            pause_collection: '',
+            metadata: { [PAUSE_STARTS_AT_METADATA_KEY]: '' },
+            ...(started ? { billing_cycle_anchor: 'now' as const, proration_behavior: 'none' as const } : {}),
+        },
+        { idempotencyKey: `resume-pause:${subscription.id}:${subscription.metadata?.[PAUSE_STARTS_AT_METADATA_KEY] ?? ''}` },
+    )
     await writePause(workspaceId, { pause_starts_at: null, pause_ends_at: null })
 }
 

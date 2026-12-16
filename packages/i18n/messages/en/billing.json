@@ -1095,6 +1095,7 @@
                 "endsTitle": "Your plan ends on {date}.",
                 "trialEndsTitle": "Your trial ends on {date}.",
                 "endsBody": "Then the workspace pauses, saved for {days} days.",
+                "pauseTitle": "Paused from {start} to {end}",
                 "resumePro": "Resume Pro",
                 "resumeTrial": "Resume trial",
                 "trialResumedTitle": "Trial resumed",

@@ -21,7 +21,7 @@ export function TrialMoreTimeBanner() {
     return null
 }
 
-export function ResumePauseButton(_props: { variant?: 'default' | 'outline' }) {
+export function ResumePauseButton(_props: { variant?: 'default' | 'outline'; size?: 'sm'; onResumed?: () => void | Promise<void> }) {
     return null
 }
 

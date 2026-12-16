@@ -982,6 +982,7 @@
                 "endsTitle": "Gói của bạn kết thúc vào {date}.",
                 "trialEndsTitle": "Bản dùng thử của bạn kết thúc vào {date}.",
                 "endsBody": "Sau đó workspace sẽ tạm dừng và được lưu trong {days} ngày.",
+                "pauseTitle": "Tạm dừng từ {start} đến {end}",
                 "resumePro": "Tiếp tục Pro",
                 "resumeTrial": "Tiếp tục dùng thử",
                 "trialResumedTitle": "Đã tiếp tục dùng thử",

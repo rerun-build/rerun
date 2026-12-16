@@ -16,6 +16,7 @@ import { Progress } from '@/components/ui/progress'
 import { Skeleton } from '@/components/ui/skeleton'
 import { TooltipDisabledReason } from '@/components/ui/tooltip'
 import { resumeSubscriptionAction } from '@/ee/actions/billing.actions'
+import { ResumePauseButton } from '@/ee/components/layout/ResumePauseButton'
 import { cardBrandName } from '@/ee/lib/billing/card-brand'
 import { PLAN_PRICES_CENTS, machineDiskGib, type MachineSize } from '@/ee/lib/billing/plans'
 import type { SubscriptionState } from '@/ee/services/billing'
@@ -39,6 +40,9 @@ import type { PanelProps, TilesData } from './views'
 type Glyph = ComponentType<{ className?: string }>
 
 const HISTORY_ROWS = 4
+
+// `onChanged` reads the plan again after a change that shows no success screen of its own.
+type HomeProps = Pick<PanelProps, 'state' | 'data' | 'go' | 'onDone'> & { onChanged: () => Promise<void> }
 
 export function Tile({ icon, title, children, actions }: { icon: Glyph; title: string; children: ReactNode; actions?: ReactNode }) {
     return (
@@ -116,12 +120,19 @@ function PlanMachineTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
     )
 }
 
-function StateNotice({ state, data, go, onDone }: Pick<PanelProps, 'state' | 'data' | 'go' | 'onDone'>) {
+// The pause of the cancel flow, set or under way: its dates, as the workspace row keeps them.
+function usePlanPause(): { startsAt: string; endsAt: string } | null {
+    const { workspace } = useSession()
+    return workspace?.pause_starts_at && workspace.pause_ends_at ? { startsAt: workspace.pause_starts_at, endsAt: workspace.pause_ends_at } : null
+}
+
+function StateNotice({ state, data, go, onDone, onChanged }: HomeProps) {
     const t = useTranslations('billing.tiles.home.notice')
     const tPlan = useTranslations('billing.plan')
     const locale = useLocale()
     const errorText = useErrorText()
     const { access } = useWorkspaceAccess()
+    const pause = usePlanPause()
     const [resuming, setResuming] = useState(false)
     const kind = tilesAccountState(state, data.credit.balance?.leftMicros ?? null)
     const ends = state.periodEnd ? billingDate(state.periodEnd, locale) : tPlan('cancelPending.endOfPeriod')
@@ -147,6 +158,16 @@ function StateNotice({ state, data, go, onDone }: Pick<PanelProps, 'state' | 'da
                         {tPlan('pastDue.cta')}
                     </Button>
                 ),
+            }
+        }
+        // A pause locks the plan from the moment it is taken, weeks before it starts: this is where it
+        // shows and where it is lifted, the board only offers it once the workspace sleeps.
+        if (pause && kind !== 'canceling') {
+            return {
+                danger: false,
+                title: t('pauseTitle', { start: billingDate(pause.startsAt, locale), end: billingDate(pause.endsAt, locale) }),
+                body: null,
+                action: <ResumePauseButton variant="outline" size="sm" onResumed={onChanged} />,
             }
         }
         if (kind === 'low') {
@@ -187,7 +208,7 @@ function StateNotice({ state, data, go, onDone }: Pick<PanelProps, 'state' | 'da
             <TriangleAlertIcon className="size-4 shrink-0" />
             <div className="min-w-0 flex-1 basis-48">
                 <AlertTitle>{notice.title}</AlertTitle>
-                <AlertDescription>{notice.body}</AlertDescription>
+                {notice.body && <AlertDescription>{notice.body}</AlertDescription>}
             </div>
             {notice.action}
         </Alert>
@@ -199,7 +220,10 @@ function PlanCard({ state, data, go }: Pick<PanelProps, 'state' | 'data' | 'go'>
     const locale = useLocale()
     const badge = planBadge(state)
     const trial = state.status === 'trialing'
-    const date = state.periodEnd ? billingDate(state.periodEnd, locale) : ''
+    const pause = usePlanPause()
+    // Every invoice is voided until the pause ends: that is the next date the plan is billed on.
+    const renewsAt = pause && !state.cancelAtPeriodEnd ? pause.endsAt : state.periodEnd
+    const date = renewsAt ? billingDate(renewsAt, locale) : ''
     const amount = usd(planBillCents(state, state.quantities, state.interval))
     const badgeLabel =
         badge.kind === 'ends'
@@ -374,7 +398,7 @@ function PaymentTile({ state, go }: Pick<PanelProps, 'state' | 'go'>) {
     )
 }
 
-export function Home({ state, data, go, onDone }: Pick<PanelProps, 'state' | 'data' | 'go' | 'onDone'>) {
+export function Home({ state, data, go, onDone, onChanged }: HomeProps) {
     const t = useTranslations('billing.tiles.home')
     const trial = state.status === 'trialing'
     const monthsEarned = data.referrals.overview?.monthsEarned ?? 0
@@ -382,7 +406,7 @@ export function Home({ state, data, go, onDone }: Pick<PanelProps, 'state' | 'da
 
     return (
         <div className="flex flex-col gap-4">
-            <StateNotice state={state} data={data} go={go} onDone={onDone} />
+            <StateNotice state={state} data={data} go={go} onDone={onDone} onChanged={onChanged} />
             <PlanCard state={state} data={data} go={go} />
 
             <div className="grid gap-3 @lg:grid-cols-2">

@@ -982,6 +982,7 @@
                 "endsTitle": "Dein Tarif endet am {date}.",
                 "trialEndsTitle": "Deine Testphase endet am {date}.",
                 "endsBody": "Danach wird der Workspace pausiert und {days} Tage lang aufbewahrt.",
+                "pauseTitle": "Pausiert vom {start} bis {end}",
                 "resumePro": "Pro fortsetzen",
                 "resumeTrial": "Testphase fortsetzen",
                 "trialResumedTitle": "Testphase fortgesetzt",

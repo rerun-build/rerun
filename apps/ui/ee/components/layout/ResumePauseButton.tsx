@@ -15,7 +15,7 @@ import { useIsWorkspaceAdmin, useSession } from '@/supabase/session/SessionProvi
  * started, a new month starts and is billed that day, and the machine comes back on its own within
  * minutes. Only an admin pays.
  */
-export function ResumePauseButton({ variant = 'default' }: { variant?: 'default' | 'outline' }) {
+export function ResumePauseButton({ variant = 'default', size, onResumed }: { variant?: 'default' | 'outline'; size?: 'sm'; onResumed?: () => void | Promise<void> }) {
     const t = useTranslations('billing.pause')
     const tAdmin = useTranslations('layout.workspaceMenu.adminOnly')
     const admin = useIsWorkspaceAdmin()
@@ -33,11 +33,12 @@ export function ResumePauseButton({ variant = 'default' }: { variant?: 'default'
         }
         toast.success(t('resumed'))
         await refreshWorkspace()
+        await onResumed?.()
     }
 
     return (
         <TooltipDisabledReason reason={admin ? undefined : tAdmin('billing')}>
-            <Button variant={variant} highlight={variant === 'outline'} disabled={!admin || busy} onClick={() => void resume()}>
+            <Button variant={variant} size={size} highlight={variant === 'outline' && !size} disabled={!admin || busy} onClick={() => void resume()}>
                 {t('resumeNow')}
             </Button>
         </TooltipDisabledReason>

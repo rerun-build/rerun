@@ -982,6 +982,7 @@
                 "endsTitle": "تنتهي خطتك في {date}.",
                 "trialEndsTitle": "تنتهي تجربتك في {date}.",
                 "endsBody": "بعدها تتوقف مساحة العمل مؤقتًا، وتُحفظ لمدة {days} يومًا.",
+                "pauseTitle": "متوقفة مؤقتًا من {start} إلى {end}",
                 "resumePro": "استئناف Pro",
                 "resumeTrial": "استئناف التجربة",
                 "trialResumedTitle": "عادت التجربة",

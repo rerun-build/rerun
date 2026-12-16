@@ -982,6 +982,7 @@
                 "endsTitle": "Je abonnement eindigt op {date}.",
                 "trialEndsTitle": "Je proefperiode eindigt op {date}.",
                 "endsBody": "Daarna wordt de workspace gepauzeerd en {days} dagen bewaard.",
+                "pauseTitle": "Gepauzeerd van {start} tot {end}",
                 "resumePro": "Pro hervatten",
                 "resumeTrial": "Proefperiode hervatten",
                 "trialResumedTitle": "Proefperiode hervat",

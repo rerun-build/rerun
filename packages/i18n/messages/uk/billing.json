@@ -982,6 +982,7 @@
                 "endsTitle": "Ваш план завершується {date}.",
                 "trialEndsTitle": "Ваш пробний період завершується {date}.",
                 "endsBody": "Потім робочий простір буде призупинено й збережено на {days, plural, one {# день} few {# дні} many {# днів} other {# дня}}.",
+                "pauseTitle": "Призупинено з {start} до {end}",
                 "resumePro": "Відновити Pro",
                 "resumeTrial": "Відновити пробний",
                 "trialResumedTitle": "Пробний період відновлено",

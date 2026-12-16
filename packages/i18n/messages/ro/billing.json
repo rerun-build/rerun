@@ -982,6 +982,7 @@
                 "endsTitle": "Planul dvs. se încheie pe {date}.",
                 "trialEndsTitle": "Proba se încheie pe {date}.",
                 "endsBody": "Apoi spațiul de lucru intră în pauză și e păstrat {days} zile.",
+                "pauseTitle": "În pauză de la {start} până la {end}",
                 "resumePro": "Reluați Pro",
                 "resumeTrial": "Reluați proba",
                 "trialResumedTitle": "Probă reluată",

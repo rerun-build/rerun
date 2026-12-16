@@ -221,7 +221,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
         if (outcome === 'claimed' && offer?.kind === 'pause') return { icon: PauseIcon, title: t('cancel.header.pausedTitle'), description: t('cancel.header.pausedDescription') }
         if (outcome === 'claimed') return { icon: CircleCheckIcon, title: t('cancel.header.claimedTitle'), description: t('cancel.header.claimedDescription') }
         if (outcome === 'reminded') return { icon: BellIcon, title: t('cancel.header.remindedTitle', { date: reminderOn ?? '' }), description: t('cancel.header.remindedDescription') }
-        return { icon: CircleCheckIcon, title: t('cancel.header.cancelledTitle'), description: t('cancel.header.cancelledDescription', { date: endsOn }) }
+        return { icon: CircleCheckIcon, title: t('cancel.header.cancelledTitle'), description: state.paused ? t('cancel.header.farewellDescription') : t('cancel.header.cancelledDescription', { date: endsOn }) }
     })()
 
     const milestones = useMemo((): CancelMilestone[] => {
@@ -248,7 +248,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
         <>
             {step === 'done' ? (
                 <>
-                    {outcome === 'cancelled' && (
+                    {outcome === 'cancelled' && !state.paused && (
                         <Button variant="outline" disabled={busy} onClick={resume}>
                             {trial ? t('cancel.buttons.resumeTrial') : t('cancel.buttons.resumeSubscription')}
                         </Button>
@@ -403,7 +403,7 @@ export function CancelFlow({ state, activity, activityLoading, agentCount, credi
                             </Button>
                         </div>
                     )}
-                    {step === 'done' && <DoneBody trial={trial} outcome={outcome} endsOn={endsOn} keptUntil={keptUntil} reminderOn={reminderOn} claimedDescription={offerCopy?.claimedDescription ?? null} claimedTitle={offerCopy?.claimedTitle ?? null} />}
+                    {step === 'done' && <DoneBody trial={trial} paused={state.paused} outcome={outcome} endsOn={endsOn} keptUntil={keptUntil} reminderOn={reminderOn} claimedDescription={offerCopy?.claimedDescription ?? null} claimedTitle={offerCopy?.claimedTitle ?? null} />}
                 </StepTransition>
             </div>
 
@@ -473,6 +473,7 @@ function sunkFigures({ t, trial, state, activity, agentCount, creditLeftLabel, l
 
 function DoneBody({
     trial,
+    paused,
     outcome,
     endsOn,
     keptUntil,
@@ -481,6 +482,7 @@ function DoneBody({
     claimedDescription,
 }: {
     trial: boolean
+    paused: boolean
     outcome: CancelOutcome
     endsOn: string
     keptUntil: string
@@ -494,6 +496,9 @@ function DoneBody({
     }
 
     if (outcome === 'claimed' && claimedTitle && claimedDescription) return <CancelNote leading={<GlassStatus size="lg" />} title={claimedTitle} description={claimedDescription} />
+
+    // Left during the pause: the plan ended on the spot, there is no date to run to nor to resume before.
+    if (paused) return <CancelNote icon={ShieldCheckIcon} title={t('cancel.saved.title', { date: keptUntil })} description={t('cancel.saved.description')} />
 
     return (
         <div className="flex flex-col gap-3">

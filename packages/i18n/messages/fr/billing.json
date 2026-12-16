@@ -982,6 +982,7 @@
                 "endsTitle": "Votre abonnement prend fin le {date}.",
                 "trialEndsTitle": "Votre essai prend fin le {date}.",
                 "endsBody": "Ensuite, le workspace se met en pause et reste conservé {days} jours.",
+                "pauseTitle": "En pause du {start} au {end}",
                 "resumePro": "Reprendre Pro",
                 "resumeTrial": "Reprendre l'essai",
                 "trialResumedTitle": "Essai réactivé",

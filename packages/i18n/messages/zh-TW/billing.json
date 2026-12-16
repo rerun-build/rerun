@@ -982,6 +982,7 @@
                 "endsTitle": "您的方案將於 {date} 結束。",
                 "trialEndsTitle": "您的試用將於 {date} 結束。",
                 "endsBody": "之後工作區會暫停，並保留 {days} 天。",
+                "pauseTitle": "{start} 至 {end} 暫停",
                 "resumePro": "恢復 Pro",
                 "resumeTrial": "恢復試用",
                 "trialResumedTitle": "試用已恢復",

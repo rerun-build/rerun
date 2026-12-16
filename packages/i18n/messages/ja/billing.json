@@ -982,6 +982,7 @@
                 "endsTitle": "プランは{date}に終了します。",
                 "trialEndsTitle": "トライアルは{date}に終了します。",
                 "endsBody": "その後ワークスペースは一時停止され、{days}日間保存されます。",
+                "pauseTitle": "{start}から{end}まで一時停止",
                 "resumePro": "Proを再開",
                 "resumeTrial": "トライアルを再開",
                 "trialResumedTitle": "トライアルを再開しました",

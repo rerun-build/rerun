@@ -207,7 +207,7 @@ export function BillingTilesDialog({ state, initialView = 'home', onChanged }: {
     ) : view === 'cancelFlow' ? (
         <CancelFlowPanel onHeader={setCancelHeader} onLeave={go} onChanged={refresh} />
     ) : (
-        <Home state={state} data={data} go={go} onDone={done} />
+        <Home state={state} data={data} go={go} onDone={done} onChanged={reload} />
     )
 
     return (

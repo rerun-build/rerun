@@ -109,6 +109,30 @@ describe('the cancel flow', () => {
         expect(stripe.subscriptions.update).not.toHaveBeenCalled()
     })
 
+    it('ends the plan at once when it is left during its pause, and tells the dialog so', async () => {
+        useDb({ row: paidRow })
+        const startsAt = new Date((nowS() - 3 * DAY_S) * 1000).toISOString()
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ pause_collection: { behavior: 'void', resumes_at: nowS() + 27 * DAY_S }, metadata: { pause_starts_at: startsAt } }) as never)
+
+        expect(await getCancelFlowState()).toMatchObject({ paused: true, paidLeftCents: 0, offer: null })
+        await cancelSubscription({ reason: 'unused', comeback: 'not_coming_back', comment: 'We stopped the project', check: 'genuine' })
+
+        expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { metadata: { cancel_comeback: 'not_coming_back', cancel_reason_check: 'genuine' } })
+        expect(stripe.subscriptions.cancel).toHaveBeenCalledWith('sub_1', { invoice_now: false, prorate: false, cancellation_details: { feedback: 'unused', comment: 'We stopped the project' } }, { idempotencyKey: 'cancel-paused:sub_1' })
+    })
+
+    it('lets the period already paid run when the pause it is left in has not started', async () => {
+        useDb({ row: paidRow })
+        const startsAt = new Date((nowS() + 20 * DAY_S) * 1000).toISOString()
+        vi.mocked(stripe.subscriptions.retrieve).mockResolvedValue(paying({ pause_collection: { behavior: 'void', resumes_at: nowS() + 50 * DAY_S }, metadata: { pause_starts_at: startsAt } }) as never)
+
+        expect(await getCancelFlowState()).toMatchObject({ paused: false })
+        await cancelSubscription({ reason: 'unused', comeback: 'not_coming_back', comment: 'We stopped the project', check: 'genuine' })
+
+        expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', expect.objectContaining({ cancel_at_period_end: true }))
+        expect(stripe.subscriptions.cancel).not.toHaveBeenCalled()
+    })
+
     describe('claimRetentionOffer', () => {
         it('pauses from the end of the period paid, voiding the invoices until billing resumes, and stamps the claim', async () => {
             const db = useDb({ row: paidRow })
@@ -168,7 +192,7 @@ describe('the cancel flow', () => {
 
             await resumePausedSubscription()
 
-            expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { pause_collection: '', metadata: { pause_starts_at: '' } })
+            expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { pause_collection: '', metadata: { pause_starts_at: '' } }, { idempotencyKey: `resume-pause:sub_1:${startsAt}` })
             expect(db.updates()).toEqual([{ pause_starts_at: null, pause_ends_at: null }])
         })
 
@@ -179,7 +203,8 @@ describe('the cancel flow', () => {
 
             await resumePausedSubscription()
 
-            expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { pause_collection: '', metadata: { pause_starts_at: '' }, billing_cycle_anchor: 'now', proration_behavior: 'none' })
+            // One key for the pause it lifts: a second click at the same moment starts no second month.
+            expect(stripe.subscriptions.update).toHaveBeenCalledWith('sub_1', { pause_collection: '', metadata: { pause_starts_at: '' }, billing_cycle_anchor: 'now', proration_behavior: 'none' }, { idempotencyKey: `resume-pause:sub_1:${startsAt}` })
         })
 
         it('leaves a subscription that is not paused alone', async () => {
