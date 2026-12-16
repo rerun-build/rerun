@@ -5,16 +5,17 @@ import { loadWhatsAppRecipient } from './recipient'
 import { deliverWhatsApp } from './send'
 import { applyWhatsAppFailure, claimWhatsAppMessage, markWhatsAppMessageAccepted, releaseWhatsAppMessage } from './store'
 import { marketingRefusal } from '@/lib/notifications/marketing-audience'
-import { paymentFailedMessage, trialWeekRecapMessage } from './templates'
+import { trialConnectAiMessage, trialMoreTimeMessage } from './templates'
 
 vi.mock('./client', () => ({ sendWhatsAppTemplate: vi.fn() }))
 vi.mock('./recipient', () => ({ loadWhatsAppRecipient: vi.fn() }))
 vi.mock('@/lib/notifications/marketing-audience', () => ({ marketingRefusal: vi.fn() }))
 vi.mock('./store', () => ({ applyWhatsAppFailure: vi.fn(), claimWhatsAppMessage: vi.fn(), markWhatsAppMessageAccepted: vi.fn(), releaseWhatsAppMessage: vi.fn() }))
 
-const MESSAGE = { ...paymentFailedMessage({ imageUrl: 'https://app.rerun.build/og/board?scene=x', team: 'Inbox Assistant', path: 'w/acme?billing=1' }), language: 'fr' as const }
+// No template of the code is a utility one today: the rules a utility send follows are tested on one made up.
+const MESSAGE = { ...trialConnectAiMessage({ imageUrl: 'https://app.rerun.build/og/board?scene=x', path: 'w/acme?billing=1' }), category: 'utility' as const, language: 'fr' as const }
 
-const deliver = () => deliverWhatsApp(fakeSupabase().client, { userId: 'user-1', workspaceId: 7, agentId: 'agent-1', message: MESSAGE, dedupeKey: 'payment_failed:in_1' })
+const deliver = () => deliverWhatsApp(fakeSupabase().client, { userId: 'user-1', workspaceId: 7, agentId: 'agent-1', message: MESSAGE, dedupeKey: 'trial:7:day0' })
 
 beforeEach(() => {
     vi.resetAllMocks()
@@ -29,14 +30,14 @@ describe('deliverWhatsApp', () => {
         expect(await deliver()).toEqual({ sent: true, id: 'row-1' })
 
         expect(vi.mocked(loadWhatsAppRecipient).mock.calls[0].slice(1)).toEqual(['user-1', 'utility'])
-        expect(vi.mocked(claimWhatsAppMessage).mock.calls[0][1]).toEqual({ userId: 'user-1', workspaceId: 7, agentId: 'agent-1', phone: '+32492000000', message: MESSAGE, language: 'fr', dedupeKey: 'payment_failed:in_1' })
+        expect(vi.mocked(claimWhatsAppMessage).mock.calls[0][1]).toEqual({ userId: 'user-1', workspaceId: 7, agentId: 'agent-1', phone: '+32492000000', message: MESSAGE, language: 'fr', dedupeKey: 'trial:7:day0' })
         expect(sendWhatsAppTemplate).toHaveBeenCalledWith({
             to: '+32492000000',
-            slug: 'rerun_payment_failed',
+            slug: 'rerun_trial_connect_ai',
             language: 'fr',
             components: MESSAGE.components,
             idempotencyKey: 'whatsapp:row-1',
-            tags: [{ name: 'template', value: 'payment_failed' }],
+            tags: [{ name: 'template', value: 'trial_connect_ai' }],
             metadata: { message_id: 'row-1' },
         })
         expect(vi.mocked(markWhatsAppMessageAccepted).mock.calls[0].slice(1)).toEqual(['row-1', 'wam_1'])
@@ -81,9 +82,9 @@ describe('deliverWhatsApp', () => {
 
     it('holds a marketing message back from the team and the inactive, never a utility one', async () => {
         vi.mocked(marketingRefusal).mockResolvedValue('inactive')
-        const recap = trialWeekRecapMessage({ imageUrl: 'https://app.rerun.build/og/board?scene=x', firstName: 'Lucien', taskCount: 9, path: 'w' })
+        const offer = trialMoreTimeMessage({ imageUrl: 'https://app.rerun.build/og/board?scene=x', firstName: 'Lucien', coworker: 'Lead Scout', path: 'w' })
 
-        expect(await deliverWhatsApp(fakeSupabase().client, { userId: 'user-1', message: recap })).toEqual({ sent: false, reason: 'inactive' })
+        expect(await deliverWhatsApp(fakeSupabase().client, { userId: 'user-1', message: offer })).toEqual({ sent: false, reason: 'inactive' })
         expect(claimWhatsAppMessage).not.toHaveBeenCalled()
 
         expect(await deliver()).toEqual({ sent: true, id: 'row-1' })

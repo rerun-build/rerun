@@ -56,7 +56,6 @@ const EE_IMPORTERS = [
   'lib/apps/stripe-slots.ts',
   'lib/apps/trials.ts',
   'lib/brand/host-paths.ts',
-  'lib/whatsapp/access-ending.ts',
   'lib/whatsapp/trial-sequence.ts',
   'supabase/middleware.ts',
   'trigger/paid-apps.ts',

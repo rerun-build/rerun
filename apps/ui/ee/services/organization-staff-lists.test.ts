@@ -43,7 +43,7 @@ vi.mock('@rerun/cloud/email', () => ({
     sendIncidentResolvedEmail: told('resolved email', { ok: true }),
     pushNotification: async (_db: unknown, push: { recipients: unknown; members: unknown }) => void state.heard.push(['push', push.recipients, push.members]),
 }))
-vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, BANNER_WARM_INLINE_MS: 0, emailBoardBanner: async () => undefined, teamBoardBanner: async () => undefined }))
+vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_BACKGROUND_MS: 0, BANNER_WARM_INLINE_MS: 0, emailBoardBanner: async () => undefined, teamBoardBanner: async () => undefined, alertBanner: async () => undefined }))
 vi.mock('@/app/api/_services/email.service', () => ({ sendBudgetExhaustedEmail: told('budget email', { ok: true }) }))
 vi.mock('@/ee/lib/email/lifecycle-emails', () => ({ sendTrialStartedEmail: told('trial email', { ok: true }), sendPaymentFailedEmail: told('payment email', { ok: true }) }))
 vi.mock('@/lib/email/client', async importOriginal => ({ ...(await importOriginal<typeof import('@/lib/email/client')>()), getResendClient: () => ({ emails: { send: told('email', { data: {} }) } }), redirectDelivery: (to: string, subject: string) => ({ to, subject }) }))
@@ -129,7 +129,6 @@ const LISTS: Case[] = [
     { list: 'who hears that the credit is out', run: async () => (await import('@/ee/services/budgetNotification.service')).notifyBudgetExhausted(WORKSPACE) },
     { list: 'the emails of a paid app', run: async db => (await import('@/lib/apps/notify')).notifyWorkspace(db.client, WORKSPACE, { appName: 'LinkedIn', message: 'Paused', copy: { key: 'budgetExhausted' } as never, email: true }) },
     { list: 'the person behind the analytics of a paid app', run: async db => (await import('@/lib/apps/analytics')).reportWorkspaceEvent(db.client, WORKSPACE, 'app_connected' as never, {} as never) },
-    { list: 'the WhatsApp message of an ending access', workspace: { subscription_cancel_at: soon }, run: async db => (await import('@/lib/whatsapp/access-ending')).sweepAccessEnding(db.client, NOW) },
     { list: 'the WhatsApp sequence of a trial', workspace: { subscription_status: 'trialing', trial_started_at: new Date(NOW.getTime() - 26 * 60 * 60_000).toISOString(), trial_ends_at: new Date(NOW.getTime() + 46 * 60 * 60_000).toISOString() }, run: async db => (await import('@/lib/whatsapp/trial-sequence')).sweepTrialSequence(db.client, NOW) },
     { list: 'the person a company exploration looks for', run: async db => (await import('@/trigger/explore-company')).readSignup(db.client, WORKSPACE) },
     { list: 'the receipt of a trial', run: async db => (await import('@/ee/lib/lifecycle/trial-receipt')).sendTrialStartedReceipt(db.client, WORKSPACE, soon, 3, true) },

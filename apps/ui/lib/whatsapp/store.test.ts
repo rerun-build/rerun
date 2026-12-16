@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { fakeSupabase, writeMethodOf } from '@/test/supabase-fake'
 import { applyWhatsAppFailure, applyWhatsAppProgress, claimWhatsAppMessage, markWhatsAppMessageAccepted, releaseWhatsAppMessage, type ClaimInput } from './store'
 
-const CLAIM: ClaimInput = { userId: 'user-1', workspaceId: 7, agentId: null, phone: '+32492000000', message: { key: 'payment_failed', category: 'utility' }, language: 'fr', dedupeKey: 'payment_failed:in_1' }
+const CLAIM: ClaimInput = { userId: 'user-1', workspaceId: 7, agentId: null, phone: '+32492000000', message: { key: 'trial_connect_ai', category: 'marketing' }, language: 'fr', dedupeKey: 'trial:7:day0' }
 
 beforeEach(() => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -22,10 +22,10 @@ describe('claimWhatsAppMessage', () => {
             workspace_id: 7,
             agent_id: null,
             phone: '+32492000000',
-            template_key: 'payment_failed',
+            template_key: 'trial_connect_ai',
             language: 'fr',
-            category: 'utility',
-            dedupe_key: 'payment_failed:in_1',
+            category: 'marketing',
+            dedupe_key: 'trial:7:day0',
         })
     })
 

@@ -18,13 +18,7 @@ function signals(overrides: Partial<TrialSignals> = {}): TrialSignals {
         cancelled: false,
         repliedAt: null,
         lastWhatsAppAt: null,
-        askedForOk: false,
-        recapSent: false,
-        doneRuns: [],
-        chats: [],
-        hasSchedule: false,
-        waitingOnThem: false,
-        // The three actions done: the cases below are about the day's own messages.
+        // The three actions done: the cases below are about the days without an action to ask for.
         done: { ai: true, tool: true, team: true },
         sent: new Set(),
         sendable: () => true,
@@ -36,8 +30,6 @@ function signals(overrides: Partial<TrialSignals> = {}): TrialSignals {
 
 const pick = (day: number, overrides: Partial<TrialSignals> = {}) => pickTrialMessage(signals(overrides), slotOf(day), nowOf(day))
 const pickExtended = (day: number, overrides: Partial<TrialSignals> = {}) => pickTrialMessage(signals(overrides), slotOf(day, 7), nowOf(day))
-
-const TWO_JOBS = { doneRuns: [{ at: at(1), scheduled: false }, { at: at(30), scheduled: true }] }
 
 describe('openTrialSlot', () => {
     it('opens day 0 three hours after the signup, and every other day at the signup hour', () => {
@@ -63,57 +55,18 @@ describe('openTrialSlot', () => {
 })
 
 describe('pickTrialMessage', () => {
-    it('day 0: celebrates a first job done, unless it already runs on a schedule', () => {
-        expect(pick(0, { doneRuns: [{ at: at(1), scheduled: false }] })).toEqual({ key: 'trial_first_job_done', day: 0 })
-        expect(pick(0, { doneRuns: [{ at: at(1), scheduled: false }], hasSchedule: true })).toEqual({ skip: 'nothing_to_say' })
-        expect(pick(0)).toEqual({ skip: 'nothing_to_say' })
-    })
+    const none = { ai: false, tool: false, team: false }
 
-    it('day 1: the morning report after a scheduled run, the nudge to someone who never gave a job', () => {
-        expect(pick(1, { doneRuns: [{ at: at(20), scheduled: true }] })).toEqual({ key: 'trial_morning_report', day: 1 })
-        expect(pick(1)).toEqual({ key: 'trial_no_first_job', day: 1 })
-        expect(pick(1, { doneRuns: [{ at: at(1), scheduled: false }] })).toEqual({ skip: 'nothing_to_say' })
-    })
-
-    it('day 2: an idea for someone who worked on day 0 and went quiet', () => {
-        const workedDayZero = { doneRuns: [{ at: at(1), scheduled: false }] }
-        expect(pick(2, workedDayZero)).toEqual({ key: 'trial_idea_for_you', day: 2 })
-        expect(pick(2, { ...workedDayZero, chats: [at(30)] })).toEqual({ skip: 'nothing_to_say' })
-        expect(pick(2)).toEqual({ skip: 'nothing_to_say' })
-    })
-
-    it('day 3: asks what is in the way of someone not seen since day 1', () => {
-        expect(pick(3, { chats: [at(30)] })).toEqual({ key: 'trial_anything_blocking', day: 3 })
-        expect(pick(3)).toEqual({ key: 'trial_anything_blocking', day: 3 })
-        expect(pick(3, { chats: [at(50)] })).toEqual({ skip: 'nothing_to_say' })
-    })
-
-    it('last day: the week recap from two jobs done, and leaves a cancelled trial to the access-ending notice', () => {
-        expect(pick(4, TWO_JOBS)).toEqual({ key: 'trial_week_recap', day: 4 })
-        expect(pick(4, { doneRuns: [{ at: at(1), scheduled: false }] })).toEqual({ skip: 'nothing_to_say' })
-        expect(pick(4, { ...TWO_JOBS, cancelled: true })).toEqual({ skip: 'access_ending' })
-    })
-
-    it('an extended trial says nothing between day 3 and its last day, then recaps once', () => {
-        expect(pickExtended(4, TWO_JOBS)).toEqual({ skip: 'nothing_to_say' })
-        expect(pickExtended(4, { ...TWO_JOBS, cancelled: true })).toEqual({ skip: 'nothing_to_say' })
-        expect(pickExtended(5, TWO_JOBS)).toEqual({ skip: 'nothing_to_say' })
-        expect(pickExtended(6, TWO_JOBS)).toEqual({ skip: 'nothing_to_say' })
-        expect(pickExtended(7, TWO_JOBS)).toEqual({ key: 'trial_week_recap', day: 7 })
-        expect(pickExtended(7, { ...TWO_JOBS, cancelled: true })).toEqual({ skip: 'access_ending' })
-        expect(pickExtended(7, { ...TWO_JOBS, recapSent: true })).toEqual({ skip: 'nothing_to_say' })
-    })
-
-    it('a coworker waiting on them takes the day’s place, once per trial', () => {
-        expect(pick(1, { waitingOnThem: true })).toEqual({ key: 'trial_needs_your_ok', day: 1 })
-        expect(pick(1, { waitingOnThem: true, askedForOk: true })).toEqual({ key: 'trial_no_first_job', day: 1 })
+    it('says nothing once the three actions are done, until the last day', () => {
+        for (const day of [0, 1, 2, 3]) expect(pick(day)).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(4)).toEqual({ skip: 'nothing_to_say' })
     })
 
     it('stops for someone who replied, and never sends twice within the same day', () => {
-        expect(pick(1, { repliedAt: at(10) })).toEqual({ skip: 'replied' })
-        expect(pick(1, { repliedAt: at(-48) })).toEqual({ key: 'trial_no_first_job', day: 1 })
-        expect(pick(1, { lastWhatsAppAt: at(10) })).toEqual({ skip: 'daily_cap' })
-        expect(pick(1, { lastWhatsAppAt: at(3.5) })).toEqual({ key: 'trial_no_first_job', day: 1 })
+        expect(pick(1, { done: none, repliedAt: at(10) })).toEqual({ skip: 'replied' })
+        expect(pick(1, { done: none, repliedAt: at(-48) })).toEqual({ key: 'trial_connect_ai', day: 1 })
+        expect(pick(1, { done: none, lastWhatsAppAt: at(10) })).toEqual({ skip: 'daily_cap' })
+        expect(pick(1, { done: none, lastWhatsAppAt: at(3.5) })).toEqual({ key: 'trial_connect_ai', day: 1 })
     })
 })
 
@@ -131,9 +84,8 @@ describe('the three actions', () => {
         expect(pick(2, { done: none, sent: new Set(['trial_connect_ai', 'trial_connect_channels', 'trial_invite_team']) })).toEqual({ skip: 'nothing_to_say' })
     })
 
-    it('leaves a coworker waiting on them first, and day 3 and the last day to their own messages', () => {
-        expect(pick(1, { done: none, waitingOnThem: true })).toEqual({ key: 'trial_needs_your_ok', day: 1 })
-        expect(pick(3, { done: none })).toEqual({ key: 'trial_anything_blocking', day: 3 })
+    it('asks for nothing after day 2', () => {
+        expect(pick(3, { done: none })).toEqual({ skip: 'nothing_to_say' })
     })
 
     it('leaves a subject an email asked for in the last day', () => {
@@ -142,22 +94,28 @@ describe('the three actions', () => {
 
     it('skips a message whose template Bird has not approved yet', () => {
         expect(pick(0, { done: none, sendable: key => key !== 'trial_connect_ai' })).toEqual({ key: 'trial_connect_channels', day: 0 })
-        expect(pick(1, { done: none, sendable: () => false })).toEqual({ key: 'trial_no_first_job', day: 1 })
+        expect(pick(1, { done: none, sendable: () => false })).toEqual({ skip: 'nothing_to_say' })
     })
 })
 
 describe('the offer of the last day', () => {
-    it('takes the place of the recap for someone it applies to, once', () => {
-        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true })).toEqual({ key: 'trial_more_time', day: 4 })
-        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true, sent: new Set(['trial_more_time']) })).toEqual({ key: 'trial_week_recap', day: 4 })
-        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: false })).toEqual({ key: 'trial_week_recap', day: 4 })
+    it('goes once, on the last day, to someone it applies to', () => {
+        expect(pick(4, { moreTimeOffered: true })).toEqual({ key: 'trial_more_time', day: 4 })
+        expect(pick(4, { moreTimeOffered: true, sent: new Set(['trial_more_time']) })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(4, { moreTimeOffered: false })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(3, { moreTimeOffered: true })).toEqual({ skip: 'nothing_to_say' })
     })
 
-    it('leaves the recap until Bird approves the template', () => {
-        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true, sendable: key => key !== 'trial_more_time' })).toEqual({ key: 'trial_week_recap', day: 4 })
+    it('waits for Bird to approve the template', () => {
+        expect(pick(4, { moreTimeOffered: true, sendable: key => key !== 'trial_more_time' })).toEqual({ skip: 'nothing_to_say' })
     })
 
     it('never goes to a trial cancelled since', () => {
-        expect(pick(4, { ...TWO_JOBS, moreTimeOffered: true, cancelled: true })).toEqual({ skip: 'access_ending' })
+        expect(pick(4, { moreTimeOffered: true, cancelled: true })).toEqual({ skip: 'cancelled' })
+    })
+
+    it('waits for the last day of an extended trial', () => {
+        expect(pickExtended(4, { moreTimeOffered: true })).toEqual({ skip: 'nothing_to_say' })
+        expect(pickExtended(7, { moreTimeOffered: true })).toEqual({ key: 'trial_more_time', day: 7 })
     })
 })

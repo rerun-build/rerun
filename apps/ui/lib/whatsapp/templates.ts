@@ -12,22 +12,12 @@ export type WhatsAppCategory = 'marketing' | 'utility'
 // person's language would then sit inside an English message. Adding a language here is the step
 // that follows its approval in Bird.
 export const WHATSAPP_TEMPLATES = {
-    access_ends_recap: { slug: 'rerun_access_ends_coworker', category: 'marketing', languages: ['en'] },
-    access_ends_help: { slug: 'rerun_access_ends_help', category: 'marketing', languages: ['en'] },
-    payment_failed: { slug: 'rerun_payment_failed', category: 'utility', languages: ['en'] },
-    trial_first_job_done: { slug: 'rerun_trial_first_job_done', category: 'marketing', languages: ['en'] },
-    trial_morning_report: { slug: 'rerun_trial_morning_report', category: 'marketing', languages: ['en'] },
-    trial_no_first_job: { slug: 'rerun_trial_no_first_job', category: 'marketing', languages: ['en'] },
-    trial_idea_for_you: { slug: 'rerun_trial_idea_for_you', category: 'marketing', languages: ['en'] },
-    trial_anything_blocking: { slug: 'rerun_trial_anything_blocking', category: 'marketing', languages: ['en'] },
-    trial_needs_your_ok: { slug: 'rerun_trial_needs_your_ok', category: 'marketing', languages: ['en'] },
-    trial_week_recap: { slug: 'rerun_trial_week_recap', category: 'marketing', languages: ['en'] },
     // The three actions that make a trial pay off, each worth a trial day. Written for Bird in en, fr
     // and pt-BR (.context of RER-1079), not approved yet: nothing sends them until a language is.
     trial_connect_ai: { slug: 'rerun_trial_connect_ai', category: 'marketing', languages: [] },
     trial_connect_channels: { slug: 'rerun_trial_connect_channels', category: 'marketing', languages: [] },
     trial_invite_team: { slug: 'rerun_trial_invite_team', category: 'marketing', languages: [] },
-    // The offer of the last day, in place of the recap. Not approved yet either.
+    // The offer of the last day. Not approved yet either.
     trial_more_time: { slug: 'rerun_trial_more_time', category: 'marketing', languages: [] },
 } as const satisfies Record<string, { slug: string; category: WhatsAppCategory; languages: readonly WhatsAppLanguage[] }>
 
@@ -84,36 +74,24 @@ function build(key: WhatsAppTemplateKey, { language = 'en', imageUrl, body, path
 
 // The words a message slots in when it has nothing of the person's own to say, in each language a
 // template can be approved in.
-type FallbackWords = { greeting: string; yourCoworkers: string; and: string; others: (count: number) => string; yourBusiness: string; neverChatted: string; aWorkTool: string; aWorkAction: string }
+type FallbackWords = { greeting: string; yourBusiness: string; aWorkTool: string; aWorkAction: string }
 
 const FALLBACK_WORDS: Record<WhatsAppLanguage, FallbackWords> = {
     en: {
         greeting: 'Hey',
-        yourCoworkers: 'your coworkers',
-        and: 'and',
-        others: count => `${count} ${count === 1 ? 'other' : 'others'}`,
         yourBusiness: 'your business',
-        neverChatted: 'you signed up',
         aWorkTool: 'LinkedIn and WhatsApp',
         aWorkAction: 'prospect and answer your messages',
     },
     fr: {
         greeting: 'Salut',
-        yourCoworkers: 'tes coworkers',
-        and: 'et',
-        others: count => `${count} ${count === 1 ? 'autre' : 'autres'}`,
         yourBusiness: 'ton entreprise',
-        neverChatted: 'ton inscription',
         aWorkTool: 'LinkedIn et WhatsApp',
         aWorkAction: 'prospecter et répondre à tes messages',
     },
     'pt-BR': {
         greeting: 'Oi',
-        yourCoworkers: 'seus coworkers',
-        and: 'e',
-        others: count => `${count} ${count === 1 ? 'outro' : 'outros'}`,
         yourBusiness: 'sua empresa',
-        neverChatted: 'seu cadastro',
         aWorkTool: 'LinkedIn e WhatsApp',
         aWorkAction: 'prospectar e responder às suas mensagens',
     },
@@ -123,8 +101,8 @@ export function fallbackWords(language: WhatsAppLanguage) {
     return FALLBACK_WORDS[language]
 }
 
-// Every message of the trial and the access-ending recap speak as a coworker, and open on the
-// person's first name. Without one, the greeting reads right at the head of each of their hooks.
+// The offer of the last day speaks as a coworker, and opens on the person's first name, or on a
+// greeting without one.
 function greeting(firstName: string | null, language: WhatsAppLanguage): string {
     return firstName?.trim() || FALLBACK_WORDS[language].greeting
 }
@@ -134,42 +112,6 @@ type CoworkerVoice = { imageUrl: string; firstName: string | null; path: string;
 function voiced(key: WhatsAppTemplateKey, input: CoworkerVoice, body: Record<string, string>): WhatsAppMessage {
     const language = templateLanguage(key, input.language ?? 'en')
     return build(key, { language, imageUrl: input.imageUrl, body: { first_name: greeting(input.firstName, language), ...body }, path: input.path })
-}
-
-export function accessEndsRecapMessage(input: CoworkerVoice & { taskCount: number }): WhatsAppMessage {
-    return voiced('access_ends_recap', input, { task_count: String(input.taskCount) })
-}
-
-export function accessEndsHelpMessage(input: { imageUrl: string; path: string; language?: WhatsAppLanguage }): WhatsAppMessage {
-    return build('access_ends_help', { language: input.language, imageUrl: input.imageUrl, path: input.path })
-}
-
-export function paymentFailedMessage(input: { imageUrl: string; team: string; path: string; language?: WhatsAppLanguage }): WhatsAppMessage {
-    return build('payment_failed', { language: input.language, imageUrl: input.imageUrl, body: { team: input.team }, path: input.path })
-}
-
-export function trialFirstJobDoneMessage(input: CoworkerVoice & { result: string }): WhatsAppMessage {
-    return voiced('trial_first_job_done', input, { result: input.result })
-}
-
-export function trialMorningReportMessage(input: CoworkerVoice & { result: string; teaser: string }): WhatsAppMessage {
-    return voiced('trial_morning_report', input, { result: input.result, teaser: input.teaser })
-}
-
-export function trialNoFirstJobMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
-    return voiced('trial_no_first_job', input, { coworker: input.coworker })
-}
-
-export function trialIdeaForYouMessage(input: CoworkerVoice & { company: string; idea: string }): WhatsAppMessage {
-    return voiced('trial_idea_for_you', input, { company: input.company, idea: input.idea })
-}
-
-export function trialAnythingBlockingMessage(input: CoworkerVoice & { lastDay: string }): WhatsAppMessage {
-    return voiced('trial_anything_blocking', input, { last_day: input.lastDay })
-}
-
-export function trialNeedsYourOkMessage(input: CoworkerVoice & { action: string }): WhatsAppMessage {
-    return voiced('trial_needs_your_ok', input, { action: input.action })
 }
 
 // The three nudges of the first trial days speak for the product, not as a coworker: no name to
@@ -197,19 +139,6 @@ export function trialMoreTimeMessage(input: CoworkerVoice & { coworker: string }
     return voiced('trial_more_time', input, { coworker: input.coworker })
 }
 
-export function trialWeekRecapMessage(input: CoworkerVoice & { taskCount: number }): WhatsAppMessage {
-    return voiced('trial_week_recap', input, { task_count: String(input.taskCount) })
-}
-
-// How a message names the coworkers of a workspace. Two by name at most: a variable is one line of
-// a phone screen, and a team of nine would fill the message with its roster.
-export function teamLabel(names: string[], language: WhatsAppLanguage = 'en'): string {
-    const words = FALLBACK_WORDS[language]
-    if (names.length === 0) return words.yourCoworkers
-    if (names.length <= 2) return names.join(` ${words.and} `)
-    return `${names[0]}, ${names[1]} ${words.and} ${words.others(names.length - 2)}`
-}
-
 export function whatsappLanguage(locale: string | null | undefined): WhatsAppLanguage {
     const language = locale?.toLowerCase().split(/[-_]/)[0]
     if (language === 'fr') return 'fr'
@@ -222,9 +151,4 @@ export function whatsappLanguage(locale: string | null | undefined): WhatsAppLan
 export function templateLanguage(key: WhatsAppTemplateKey, preferred: WhatsAppLanguage): WhatsAppLanguage {
     const approved: readonly WhatsAppLanguage[] = WHATSAPP_TEMPLATES[key].languages
     return approved.includes(preferred) ? preferred : 'en'
-}
-
-// Dates and weekdays a message carries, written the way its language writes them.
-export function whatsappIntlLocale(language: WhatsAppLanguage): string {
-    return language === 'en' ? 'en-US' : language
 }
