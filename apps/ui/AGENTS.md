@@ -65,6 +65,7 @@ quelques pages qui lisent une vraie base).
   `apps/ui/components/<domaine>/`, avec le kit et les composants de l'app. Les 2 ou 3 variantes sont
   des props ou des fichiers voisins ; celles qui ne sont pas retenues sont supprimées dès que le design
   est validé, et le build reprend ce même composant sans le réécrire ailleurs.
+- Avant de dessiner, s'inspirer d'écrans réels avec le MCP `mobbin` (`search_screens`, `search_flows`).
 - Sa page de lab (`cloud/apps/admin/app/render/lab/<sujet>/`) reste mince : elle importe ce composant
   et ne porte que des fixtures, les états (vide, texte long, erreur, désactivé…) et le toggle de thème.
 - Le lab est supprimé dès que le design est validé, avec ce qu'il était seul à utiliser : ce qui est

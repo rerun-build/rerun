@@ -99,6 +99,8 @@ component in `apps/ui/components/<domain>/`, with the kit and the app's own comp
 variants are props or sibling files, the ones not chosen are deleted once the design is validated, and
 the build carries on with that same component.
 
+- Before drawing, look at real screens for inspiration with the `mobbin` MCP (`search_screens`,
+  `search_flows`).
 - Its lab page (`cloud/apps/admin/app/render/lab/<topic>/`, private) stays thin: it imports the
   component and only holds fixtures, states and the theme toggle.
 - A change to a screen that already exists is made in that screen, without a lab, and shown with
