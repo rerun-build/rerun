@@ -37,7 +37,7 @@ type TranscriptProps = {
     // General only: the threads hung under the message each one was opened after.
     threadRows: { leading: ThreadItem[]; after: Map<number, ThreadItem[]> }
     onOpenThread: (sessionId: string) => void
-    // The long press of a message; none in the Chief of Staff's conversations.
+    // The long press of a message: Copy, Fork and Delete alone in the Chief of Staff's conversations.
     onMessageActions?: (message: UIMessage) => void
     // The message a mention opened the conversation on, held by `focusRef` for the pane to scroll to.
     focusMessageId?: string
@@ -64,7 +64,7 @@ export const Transcript = memo(function Transcript({ messages, from, to, busy, a
                 renderMessage={(message, index, stamp) => (
                     <Fragment key={message.id}>
                         <FocusTarget focused={message.id === focusMessageId} focusRef={focusRef}>
-                            <MessageView message={message} isLastAssistant={index === lastAssistant} running={busy && (index >= turnStart || index === lastAssistant)} settled={!busy || index < turnStart} agentId={agentId} fileOwner={fileOwner} coworkerName={coworkerName} connectionNames={connectionNames} hiddenCallId={hiddenCallId} skillProposals={skillProposals} onStopTask={onStopTask} onRegenerate={index === lastAssistant ? onRegenerate : undefined} rating={ratingOf(message.id)} onRate={onRate} stamp={stamp} paidSources={paidSourcesByTurn.get(message.id)} publishedCards={publishedCards.get(message.id)} onActions={onMessageActions} />
+                            <MessageView message={message} isLastAssistant={index === lastAssistant} running={busy && (index >= turnStart || index === lastAssistant)} settled={!busy || index < turnStart} agentId={agentId} fileOwner={fileOwner} coworkerName={coworkerName} connectionNames={connectionNames} hiddenCallId={hiddenCallId} skillProposals={skillProposals} onStopTask={onStopTask} onRegenerate={index === lastAssistant ? onRegenerate : undefined} rating={ratingOf(message.id)} onRate={onRate} stamp={stamp} paidSources={paidSourcesByTurn.get(message.id)} publishedCards={publishedCards.get(message.id)} onActions={onMessageActions} onOpenThread={onOpenThread} />
                         </FocusTarget>
                         {branches(threadRows.after.get(index))}
                     </Fragment>

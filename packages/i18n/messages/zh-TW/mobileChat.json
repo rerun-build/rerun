@@ -383,6 +383,7 @@
         "regenerate": "重新產生",
         "copy": "複製",
         "copyLink": "複製連結",
+        "fork": "分岔",
         "delete": "刪除",
         "cancel": "取消",
         "editing": "正在編輯訊息",
@@ -395,6 +396,13 @@
         "engineOutdated": "請更新這個工作區的機器，才能編輯訊息。",
         "notReady": "這則訊息仍在儲存中，請稍後再試。",
         "failed": "無法修改這則訊息，請再試一次。"
+    },
+    "fork": {
+        "forkedNew": "已分岔到新討論串",
+        "open": "開啟",
+        "dismiss": "好",
+        "forkedFrom": "分岔自",
+        "failed": "無法分岔這則訊息。"
     },
     "limitPause": {
         "resumesAt": "{time} 恢復",

@@ -430,6 +430,8 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
             composer.current?.focus()
         },
         replyTo,
+        onOpenThread: openThread,
+        foreman: isForeman,
     })
     const cancelEdit = () => {
         messageActions.cancelEdit()
@@ -447,7 +449,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const connectionNamesKey = models?.groups.map(group => `${group.connectionId}\u0000${group.label}`).join('\u0001') ?? ''
     // eslint-disable-next-line react-hooks/exhaustive-deps -- only the names matter, and the key holds them all
     const connectionNames = useMemo(() => new Map(models?.groups.map(group => [group.connectionId, group.label])), [connectionNamesKey])
-    const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: isForeman ? undefined : messageActions.open, focusMessageId, focusRef: thread.focusRef }
+    const transcript = { messages: shownMessages, busy: chat.busy, agentId: isForeman ? null : coworker.id, coworkerName: coworker.name, connectionNames, fileOwner, hiddenCallId: alert?.toolCallId ?? null, skillProposals, onStopTask: stopTask, onRegenerate: pending ? undefined : regenerate, ratingOf: feedback.ratingOf, onRate: feedback.rate, paidSourcesByTurn, authorOf, startedBy: banner, threadRows, onOpenThread: openThread, onMessageActions: messageActions.open, focusMessageId, focusRef: thread.focusRef }
     const placeholder = answersBlock || unknownCall ? t('answerPlaceholder', { name: coworker.name }) : side.mode ? tSide('placeholder', { name: coworker.name }) : quote ? tQuote('placeholder') : tComposer(isForeman ? 'placeholderNoSkill' : 'placeholder')
 
     const timeChatOpen = () => {

@@ -383,6 +383,7 @@
         "regenerate": "Rigenera",
         "copy": "Copia",
         "copyLink": "Copia link",
+        "fork": "Dirama",
         "delete": "Elimina",
         "cancel": "Annulla",
         "editing": "Modifica del messaggio",
@@ -395,6 +396,13 @@
         "engineOutdated": "Aggiorna la macchina di questo workspace per modificare i messaggi.",
         "notReady": "Questo messaggio è ancora in fase di salvataggio. Riprova tra un attimo.",
         "failed": "Non è stato possibile modificare il messaggio. Riprova."
+    },
+    "fork": {
+        "forkedNew": "Diramato in un nuovo thread",
+        "open": "Apri",
+        "dismiss": "OK",
+        "forkedFrom": "Diramato da",
+        "failed": "Non è stato possibile diramare il messaggio."
     },
     "limitPause": {
         "resumesAt": "riprende alle {time}",

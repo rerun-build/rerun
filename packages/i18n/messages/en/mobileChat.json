@@ -383,6 +383,7 @@
         "regenerate": "Regenerate",
         "copy": "Copy",
         "copyLink": "Copy link",
+        "fork": "Fork",
         "delete": "Delete",
         "cancel": "Cancel",
         "editing": "Editing message",
@@ -395,6 +396,13 @@
         "engineOutdated": "Update the machine of this workspace to edit messages.",
         "notReady": "This message is still being saved. Try again in a moment.",
         "failed": "The message could not be changed. Try again."
+    },
+    "fork": {
+        "forkedNew": "Forked to a new thread",
+        "open": "Open",
+        "dismiss": "OK",
+        "forkedFrom": "Forked from",
+        "failed": "The message could not be forked."
     },
     "limitPause": {
         "resumesAt": "resumes at {time}",

@@ -1,4 +1,4 @@
-import { modelLabel, REASONING_EFFORT_KEY, RERUN_CONNECTION_ID, type JobEnd, type RouteChoice, type ScheduledRun, type TriggerPayload } from '@rerun/contracts'
+import { modelLabel, REASONING_EFFORT_KEY, RERUN_CONNECTION_ID, type ForkedFrom, type JobEnd, type RouteChoice, type ScheduledRun, type TriggerPayload } from '@rerun/contracts'
 import { fullDateTime } from '@rerun/i18n/format'
 import * as Clipboard from 'expo-clipboard'
 import { useState, type ReactNode } from 'react'
@@ -256,5 +256,20 @@ export function JobEndDivider({ end, owner }: { end: JobEnd; owner: FileOwner | 
                 <Markdown text={end.report} owner={owner} />
             </OriginSheet>
         </>
+    )
+}
+
+// A thread forked from a message of another: where it came from, one tap away.
+export function ForkedFromDivider({ from, onOpen }: { from: ForkedFrom; onOpen?: (sessionId: string) => void }) {
+    const t = useTranslations('mobileChat.fork')
+    return (
+        <ThreadDivider
+            symbol="git-fork"
+            pieces={[
+                { kind: 'text', text: t('forkedFrom') },
+                { kind: 'name', text: from.title },
+                ...(onOpen ? [{ kind: 'link' as const, text: t('open'), onPress: () => onOpen(from.sessionId) }] : []),
+            ]}
+        />
     )
 }

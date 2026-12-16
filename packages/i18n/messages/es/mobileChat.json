@@ -383,6 +383,7 @@
         "regenerate": "Regenerar",
         "copy": "Copiar",
         "copyLink": "Copiar enlace",
+        "fork": "Bifurcar",
         "delete": "Eliminar",
         "cancel": "Cancelar",
         "editing": "Editando el mensaje",
@@ -395,6 +396,13 @@
         "engineOutdated": "Actualiza la máquina de este workspace para editar mensajes.",
         "notReady": "Este mensaje todavía se está guardando. Inténtalo de nuevo en un momento.",
         "failed": "No se pudo cambiar el mensaje. Inténtalo de nuevo."
+    },
+    "fork": {
+        "forkedNew": "Bifurcado a un nuevo hilo",
+        "open": "Abrir",
+        "dismiss": "OK",
+        "forkedFrom": "Bifurcado de",
+        "failed": "No se pudo bifurcar el mensaje."
     },
     "limitPause": {
         "resumesAt": "se reanuda a las {time}",

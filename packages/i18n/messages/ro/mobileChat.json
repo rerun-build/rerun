@@ -383,6 +383,7 @@
         "regenerate": "Regenerați",
         "copy": "Copiați",
         "copyLink": "Copiați linkul",
+        "fork": "Ramifică",
         "delete": "Ștergeți",
         "cancel": "Anulați",
         "editing": "Editarea mesajului",
@@ -395,6 +396,13 @@
         "engineOutdated": "Actualizați mașina acestui spațiu de lucru pentru a edita mesaje.",
         "notReady": "Acest mesaj încă se salvează. Încercați din nou peste câteva momente.",
         "failed": "Mesajul nu a putut fi modificat. Încercați din nou."
+    },
+    "fork": {
+        "forkedNew": "Ramificat într-un fir nou",
+        "open": "Deschideți",
+        "dismiss": "OK",
+        "forkedFrom": "Ramificat din",
+        "failed": "Mesajul nu a putut fi ramificat."
     },
     "limitPause": {
         "resumesAt": "se reia la {time}",

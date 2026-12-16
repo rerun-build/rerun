@@ -383,6 +383,7 @@
         "regenerate": "Tạo lại",
         "copy": "Sao chép",
         "copyLink": "Sao chép liên kết",
+        "fork": "Tách nhánh",
         "delete": "Xóa",
         "cancel": "Hủy",
         "editing": "Đang sửa tin nhắn",
@@ -395,6 +396,13 @@
         "engineOutdated": "Hãy cập nhật máy chủ của workspace này để sửa tin nhắn.",
         "notReady": "Tin nhắn này vẫn đang được lưu. Hãy thử lại sau ít phút.",
         "failed": "Không thể thay đổi tin nhắn. Hãy thử lại."
+    },
+    "fork": {
+        "forkedNew": "Đã tách sang chuỗi trò chuyện mới",
+        "open": "Mở",
+        "dismiss": "OK",
+        "forkedFrom": "Tách nhánh từ",
+        "failed": "Không thể tách nhánh tin nhắn."
     },
     "limitPause": {
         "resumesAt": "tiếp tục lúc {time}",

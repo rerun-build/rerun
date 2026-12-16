@@ -1,6 +1,14 @@
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { renderHook } from '@testing-library/react-native'
 
-import { opensGeneral, threadBackTarget, threadHref } from '@/components/chat/threads/thread-navigation'
+import { opensGeneral, threadBackTarget, threadHref, useThreadNavigation } from '@/components/chat/threads/thread-navigation'
+
+const mockRouter = { push: jest.fn(), back: jest.fn(), replace: jest.fn() }
+jest.mock('expo-router', () => ({
+    router: { push: (...args: unknown[]) => mockRouter.push(...args), back: (...args: unknown[]) => mockRouter.back(...args), replace: (...args: unknown[]) => mockRouter.replace(...args) },
+    useNavigation: () => ({ getState: () => ({ index: 1, routes: [{ name: 'chat/[id]', params: { id: 'g1', to: 'pulse' } }, { name: 'chat/[id]', params: { id: 't1', to: 'pulse' } }] }) }),
+}))
+jest.mock('@/lib/haptics', () => ({ selectionAsync: jest.fn() }))
 
 const chat = (params: { id: string; to?: string }) => ({ name: 'chat/[id]', params })
 
@@ -37,5 +45,18 @@ describe('threadHref', () => {
     it('names the coworker, never the Foreman', () => {
         expect(threadHref('pulse', 't1')).toEqual({ pathname: '/chat/[id]', params: { id: 't1', to: 'pulse' } })
         expect(threadHref(FOREMAN_AGENT_ID, 't1')).toEqual({ pathname: '/chat/[id]', params: { id: 't1' } })
+    })
+})
+
+describe('useThreadNavigation', () => {
+    beforeEach(() => jest.clearAllMocks())
+
+    it('pushes a thread, and goes back down to General instead of pushing it again', async () => {
+        const { result } = await renderHook(() => useThreadNavigation('pulse', 'g1'))
+        result.current.openThread('t2')
+        expect(mockRouter.push).toHaveBeenCalledWith(threadHref('pulse', 't2'))
+        result.current.openThread('g1')
+        expect(mockRouter.back).toHaveBeenCalledTimes(1)
+        expect(mockRouter.push).toHaveBeenCalledTimes(1)
     })
 })

@@ -1,4 +1,4 @@
-import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
+import { chatCardOf, connectCardOf, eventCardOf, FOREMAN_AGENT_ID, hitlKindOf, isSubRunLive, pairSubRuns, parseForkedFrom, parseHitlReply, parseInstallMessage, parseJobEnd, parseScheduledRun, parseTriggerPayload, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, isToolPart, readCompactionData, messageText, skillProposalIdOf, SUB_RUN_TOOL_NAMES, toolActivityOf, toolLabelOf, toolNameOf, type ConversationMessageMetadata, type ForkedFrom, type JobEnd, type MessageFeedbackRating, type PaidTurnSources, type PublishCard, type TriggerPayload } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { memo } from 'react'
 import { View } from 'react-native'
@@ -20,7 +20,7 @@ import { FileCardView } from './cards/FileCardView'
 import { TableCardView } from './cards/TableCardView'
 import { ApprovalReceipt, CancelledReceipt, McpReceipt, QuestionReceipt, SecretReceipt, ServiceReceipt, SpendReceipt, TakeoverReceipt, FeatureRequestReceipt, ComputerLinkedReceipt } from './hitl/Receipts'
 import { attachmentsOf, quoteOf, userTextOf, voiceOf } from './message-text'
-import { InstallDivider, JobEndDivider, RouteDivider, ScheduledRunDivider, WebhookRunDivider } from './origins/RunOrigins'
+import { ForkedFromDivider, InstallDivider, JobEndDivider, RouteDivider, ScheduledRunDivider, WebhookRunDivider } from './origins/RunOrigins'
 import { ParagraphSelectable } from './Markdown'
 import { AssistantMessage, UserBubble } from './Messages'
 import { MessageTimeReveal, type MessageStamp } from './MessageTimeReveal'
@@ -44,7 +44,7 @@ function isStep(part: ToolPart): boolean {
     return !hitlKindOf(name) || part.state === 'output-error'
 }
 
-type Origin = { kind: 'install'; agentName: string; guide: string } | { kind: 'scheduled'; name: string; prompt: string } | { kind: 'webhook'; payload: TriggerPayload } | { kind: 'jobEnd'; end: JobEnd }
+type Origin = { kind: 'install'; agentName: string; guide: string } | { kind: 'scheduled'; name: string; prompt: string } | { kind: 'webhook'; payload: TriggerPayload } | { kind: 'jobEnd'; end: JobEnd } | { kind: 'forkedFrom'; from: ForkedFrom }
 
 // A first message no one typed. The hub lifts the install and the routine into metadata and keeps
 // the bare guide or prompt as text; a message streamed before that still carries its raw marker.
@@ -60,7 +60,9 @@ function originOf(message: UIMessage): Origin | null {
     const payload = parseTriggerPayload(text)
     if (payload) return { kind: 'webhook', payload }
     const end = parseJobEnd(text)
-    return end ? { kind: 'jobEnd', end } : null
+    if (end) return { kind: 'jobEnd', end }
+    const forkedFrom = parseForkedFrom(text)
+    return forkedFrom ? { kind: 'forkedFrom', from: forkedFrom } : null
 }
 
 type MessageViewProps = {
@@ -96,6 +98,8 @@ type MessageViewProps = {
     publishedCards?: PublishCard[]
     // A long press on what the person wrote or what the coworker answered: edit, copy, delete…
     onActions?: (message: UIMessage) => void
+    // Opens another thread of this coworker: the one a forked thread came from.
+    onOpenThread?: (sessionId: string) => void
 }
 
 type Block = { key: string; node: React.ReactNode }
@@ -121,7 +125,7 @@ function MessageViewBody(props: MessageViewProps) {
     return props.onActions ? <ParagraphSelectable value={false}>{body}</ParagraphSelectable> : body
 }
 
-function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions }: MessageViewProps) {
+function MessageViewContent({ message, isLastAssistant, running, settled = false, agentId, fileOwner, coworkerName, connectionNames, hiddenCallId, skillProposals, onStopTask, onRegenerate, rating = null, onRate, stamp: timeStamp, paidSources, publishedCards, onActions, onOpenThread }: MessageViewProps) {
     noteRender('MessageView')
     const stamp = timeStamp && onActions ? { ...timeStamp, onLongPress: () => onActions(message) } : timeStamp
     const t = useTranslations('mobileChat.messages')
@@ -132,6 +136,7 @@ function MessageViewContent({ message, isLastAssistant, running, settled = false
         if (origin?.kind === 'scheduled') return <ScheduledRunDivider run={origin} owner={fileOwner} />
         if (origin?.kind === 'webhook') return <WebhookRunDivider payload={origin.payload} owner={fileOwner} />
         if (origin?.kind === 'jobEnd') return <JobEndDivider end={origin.end} owner={fileOwner} />
+        if (origin?.kind === 'forkedFrom') return <ForkedFromDivider from={origin.from} onOpen={onOpenThread} />
         const text = userTextOf(message)
         const reply = parseHitlReply(text)
         if (reply?.kind === 'question') return <QuestionReceipt answers={reply.answers} />

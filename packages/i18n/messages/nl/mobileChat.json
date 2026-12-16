@@ -383,6 +383,7 @@
         "regenerate": "Opnieuw genereren",
         "copy": "Kopiëren",
         "copyLink": "Link kopiëren",
+        "fork": "Afsplitsen",
         "delete": "Verwijderen",
         "cancel": "Annuleren",
         "editing": "Bericht bewerken",
@@ -395,6 +396,13 @@
         "engineOutdated": "Werk de machine van deze workspace bij om berichten te bewerken.",
         "notReady": "Dit bericht wordt nog opgeslagen. Probeer het zo opnieuw.",
         "failed": "Het bericht kon niet worden gewijzigd. Probeer het opnieuw."
+    },
+    "fork": {
+        "forkedNew": "Afgesplitst naar een nieuwe thread",
+        "open": "Openen",
+        "dismiss": "OK",
+        "forkedFrom": "Afgesplitst van",
+        "failed": "Het bericht kon niet worden afgesplitst."
     },
     "limitPause": {
         "resumesAt": "gaat verder om {time}",

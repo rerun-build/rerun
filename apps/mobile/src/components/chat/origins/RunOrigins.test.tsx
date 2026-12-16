@@ -1,7 +1,7 @@
 import type { RouteChoice } from '@rerun/contracts'
-import { render, screen } from '@testing-library/react-native'
+import { fireEvent, render, screen } from '@testing-library/react-native'
 
-import { RouteDivider } from './RunOrigins'
+import { ForkedFromDivider, RouteDivider } from './RunOrigins'
 
 jest.mock('@/config/environment', () => ({ environment: { apiUrl: 'https://hub.test' } }))
 jest.mock('@/auth/AuthProvider', () => ({ AuthProvider: ({ children }: { children: unknown }) => children, useAuth: () => ({ status: 'signedIn', workspaceId: 1, caller: {} }), useIsWorkspaceAdmin: () => false }))
@@ -26,5 +26,16 @@ describe('RouteDivider', () => {
         await render(<RouteDivider choice={fallback('cnx-gone')} connectionNames={NAMES} />)
         expect(screen.getByText(/GPT-6 Astra/)).toBeTruthy()
         expect(screen.queryByText(/ on /)).toBeNull()
+    })
+})
+
+describe('ForkedFromDivider', () => {
+    it('names the thread it came from and opens it', async () => {
+        const onOpen = jest.fn()
+        await render(<ForkedFromDivider from={{ sessionId: 's-origin', title: 'Weekly agency follow-up' }} onOpen={onOpen} />)
+        expect(screen.getByText('Forked from')).toBeTruthy()
+        expect(screen.getByText('Weekly agency follow-up')).toBeTruthy()
+        fireEvent.press(screen.getByText('Open'))
+        expect(onOpen).toHaveBeenCalledWith('s-origin')
     })
 })

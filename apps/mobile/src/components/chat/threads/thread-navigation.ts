@@ -42,14 +42,6 @@ export function threadBackTarget(below: StackRoute | undefined, agentId: string,
 export function useThreadNavigation(agentId: string, generalId: string | null) {
     const navigation = useNavigation()
 
-    const openThread = useCallback(
-        (id: string) => {
-            Haptics.selectionAsync()
-            router.push(threadHref(agentId, id))
-        },
-        [agentId]
-    )
-
     const backToGeneral = useCallback(() => {
         const state = navigation.getState()
         const below = state ? (state.routes[state.index - 1] as StackRoute | undefined) : undefined
@@ -60,6 +52,16 @@ export function useThreadNavigation(agentId: string, generalId: string | null) {
         const general = generalOf(agentId, generalId)
         router.replace({ ...general, params: { ...general.params, [RETURNING]: '1' } })
     }, [navigation, agentId, generalId])
+
+    // General is never pushed over a thread: a link back to it (Forked from) goes back down instead.
+    const openThread = useCallback(
+        (id: string) => {
+            if (id === generalId) return backToGeneral()
+            Haptics.selectionAsync()
+            router.push(threadHref(agentId, id))
+        },
+        [agentId, generalId, backToGeneral]
+    )
 
     return { openThread, backToGeneral }
 }

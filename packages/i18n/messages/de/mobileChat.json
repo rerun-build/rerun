@@ -383,6 +383,7 @@
         "regenerate": "Neu generieren",
         "copy": "Kopieren",
         "copyLink": "Link kopieren",
+        "fork": "Abzweigen",
         "delete": "Löschen",
         "cancel": "Abbrechen",
         "editing": "Nachricht wird bearbeitet",
@@ -395,6 +396,13 @@
         "engineOutdated": "Aktualisiere die Maschine dieses Workspace, um Nachrichten zu bearbeiten.",
         "notReady": "Diese Nachricht wird noch gespeichert. Versuch es gleich noch einmal.",
         "failed": "Die Nachricht konnte nicht geändert werden. Versuch es erneut."
+    },
+    "fork": {
+        "forkedNew": "In einen neuen Thread abgezweigt",
+        "open": "Öffnen",
+        "dismiss": "OK",
+        "forkedFrom": "Abgezweigt aus",
+        "failed": "Die Nachricht konnte nicht abgezweigt werden."
     },
     "limitPause": {
         "resumesAt": "geht um {time} weiter",

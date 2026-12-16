@@ -53,6 +53,7 @@ export const ICON_NAMES = [
     'flag',
     'focus',
     'folder',
+    'git-fork',
     'globe',
     'hand',
     'hand-fill',

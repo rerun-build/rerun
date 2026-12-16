@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Alert } from 'react-native'
 
 import type { Caller } from '@/api/client'
-import { deleteConversationMessage } from '@/api/chat'
+import { deleteConversationMessage, forkConversationMessage } from '@/api/chat'
 import type { ChatEndpoints } from '@/chat/endpoints'
 import { showActionSheet } from '@/components/ui/system-dialogs'
 import { environment } from '@/config/environment'
@@ -36,12 +36,18 @@ type MessageActionsOptions = {
     onEdit: (text: string) => void
     // Quotes the bubble of this message under the finger, or null when the press landed on nothing quotable.
     replyTo?: (message: UIMessage) => (() => void) | null
+    // Opens a thread of this coworker: the one a message was just forked into.
+    onOpenThread?: (sessionId: string) => void
+    // The Chief of Staff's route replays no turn and a link to one of its messages opens nothing: Copy,
+    // Fork and Delete, as on the web.
+    foreman?: boolean
 }
 
 // The long press of a message: the same actions as the web's menu. An edit goes through the composer,
 // with a line above it saying so.
-export function useMessageActions({ chat, caller, endpoints, agentId, coworkerName, onEdit, replyTo }: MessageActionsOptions) {
+export function useMessageActions({ chat, caller, endpoints, agentId, coworkerName, onEdit, replyTo, onOpenThread, foreman = false }: MessageActionsOptions) {
     const t = useTranslations('mobileChat.messageActions')
+    const tFork = useTranslations('mobileChat.fork')
     const [editingId, setEditingId] = useState<string | null>(null)
     const live = useRef(chat)
     useEffect(() => {
@@ -139,15 +145,37 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
     }
 
+    // A second Fork while the first is on its way would open a second thread.
+    const forking = useRef(new Set<string>())
+    const fork = async (messageId: string) => {
+        if (forking.current.has(messageId)) return
+        forking.current.add(messageId)
+        try {
+            const resolved = await withEngineId(messageId)
+            const sessionId = live.current.sessionId
+            if (!resolved || !caller || !sessionId) return failed('notReady')
+            let forked: { sessionId: string }
+            try {
+                forked = await forkConversationMessage(caller, sessionId, resolved.id)
+            } catch (error) {
+                return Alert.alert(tFork('failed'), error instanceof Error ? error.message : undefined)
+            }
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+            Alert.alert(tFork('forkedNew'), undefined, [{ text: tFork('dismiss'), style: 'cancel' }, ...(onOpenThread ? [{ text: tFork('open'), onPress: () => onOpenThread(forked.sessionId) }] : [])])
+        } finally {
+            forking.current.delete(messageId)
+        }
+    }
+
     const open = useStableCallback((message: UIMessage) => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
         const isUser = message.role === 'user'
         const editable = isUser ? editableTextOf(message) : null
         const changing = (run: () => void) => () => (live.current.busy ? failed('busy') : run())
         const actions: { label: string; run: () => void }[] = []
-        const reply = replyTo?.(message)
+        const reply = foreman ? null : replyTo?.(message)
         if (reply) actions.push({ label: t('reply'), run: reply })
-        if (editable)
+        if (editable && !foreman)
             actions.push({
                 label: t('edit'),
                 run: changing(() => {
@@ -155,7 +183,7 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
                     onEdit(editable.text)
                 }),
             })
-        if (!isUser) actions.push({ label: t('regenerate'), run: changing(() => void regenerateReply(message.id)) })
+        if (!isUser && !foreman) actions.push({ label: t('regenerate'), run: changing(() => void regenerateReply(message.id)) })
         actions.push({
             label: t('copy'),
             run: () => {
@@ -163,7 +191,8 @@ export function useMessageActions({ chat, caller, endpoints, agentId, coworkerNa
                 Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
             },
         })
-        actions.push({ label: t('copyLink'), run: () => void copyLink(message.id) })
+        if (!foreman) actions.push({ label: t('copyLink'), run: () => void copyLink(message.id) })
+        actions.push({ label: t('fork'), run: () => void fork(message.id) })
         actions.push({ label: t('delete'), run: changing(() => confirmDelete(message)) })
         showActionSheet({ options: [...actions.map(action => action.label), t('cancel')], cancelButtonIndex: actions.length, destructiveButtonIndex: actions.length - 1 }, index => actions[index]?.run())
     })

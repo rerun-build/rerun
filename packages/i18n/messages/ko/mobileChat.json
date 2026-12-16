@@ -383,6 +383,7 @@
         "regenerate": "다시 생성",
         "copy": "복사",
         "copyLink": "링크 복사",
+        "fork": "포크",
         "delete": "삭제",
         "cancel": "취소",
         "editing": "메시지 수정 중",
@@ -395,6 +396,13 @@
         "engineOutdated": "메시지를 수정하려면 이 워크스페이스의 머신을 업데이트하세요.",
         "notReady": "이 메시지는 아직 저장 중이에요. 잠시 후 다시 시도하세요.",
         "failed": "메시지를 바꾸지 못했어요. 다시 시도하세요."
+    },
+    "fork": {
+        "forkedNew": "새 스레드로 포크됨",
+        "open": "열기",
+        "dismiss": "확인",
+        "forkedFrom": "포크한 위치",
+        "failed": "메시지를 포크하지 못했어요."
     },
     "limitPause": {
         "resumesAt": "{time}에 재개",
