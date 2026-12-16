@@ -3,6 +3,7 @@ import { act, createElement, type ReactElement } from 'react'
 import { createRoot, type Root } from 'react-dom/client'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
+import type { InboxItem } from '@/hooks/useInboxItems'
 import type { IsoAgent } from '@/lib/board/types'
 import type { CoworkerPreview } from '@/stores/coworker-previews.store'
 
@@ -23,12 +24,13 @@ let root: Root
 const onOpen = vi.fn()
 const actions = { onNewConversation: vi.fn(), onOpenCard: vi.fn(), onRename: vi.fn(), onShare: vi.fn(), onDuplicate: vi.fn(), onMoveToBox: vi.fn(), onDelete: vi.fn(), onClearError: vi.fn() }
 
-const GLANCES = { itemsOf: () => [], onOpenItem: vi.fn(), onOpenChat: vi.fn() }
-const withGlances = (tile: ReactElement) => <CoworkerGlanceProvider value={GLANCES}>{tile}</CoworkerGlanceProvider>
+const WAITING = { id: 'session-1', agentId: 'a1', agentName: 'Scout', engineSessionId: null, status: 'awaiting_approval', title: 'Q4 prospects', message: 'Send the intro email?', updatedAt: new Date().toISOString() } as InboxItem
+const glances = (items: InboxItem[]) => ({ itemsOf: () => items, onOpenItem: vi.fn(), onOpenChat: vi.fn() })
+const withGlances = (tile: ReactElement, items: InboxItem[]) => <CoworkerGlanceProvider value={glances(items)}>{tile}</CoworkerGlanceProvider>
 
-async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; selected?: boolean; unseen?: boolean; unseenCount?: number; size?: 'compact' | 'large'; glances?: boolean }) {
+async function render(props: { agent?: IsoAgent; preview?: CoworkerPreview; selected?: boolean; unseen?: boolean; unseenCount?: number; size?: 'compact' | 'large'; glances?: boolean; waiting?: InboxItem[] }) {
     const tile = createElement(CoworkerTile, { agent: props.agent ?? agent(), preview: props.preview, viewerId: 'me', selected: props.selected ?? false, unseen: props.unseen ?? false, unseenCount: props.unseenCount, onOpen, actions, size: props.size })
-    await act(async () => root.render(props.glances ? withGlances(tile) : tile))
+    await act(async () => root.render(props.glances ? withGlances(tile, props.waiting ?? [WAITING]) : tile))
 }
 
 const text = () => container.textContent ?? ''
@@ -218,6 +220,12 @@ describe('a coworker in error', () => {
         expect(hoverTrigger()).not.toBeNull()
         await render({ preview: preview(), glances: true, size: 'large' })
         expect(hoverTrigger()).toBeNull()
+    })
+
+    // With nothing waiting on the reader, the glance would only repeat the tile's own line.
+    it('opens no glance on a coworker with nothing waiting', async () => {
+        await render({ preview: preview(), glances: true, waiting: [] })
+        expect(container.querySelector('[data-slot="hover-card-trigger"]')).toBeNull()
     })
 
     // A menu handing the focus back to the tile, or a tap on a touch screen, focuses it without a pointer resting on it.

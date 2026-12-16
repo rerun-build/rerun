@@ -98,8 +98,8 @@ export function CoworkerTile({ agent, preview, viewerId, selected, unseen, unsee
             </div>
         </TileMenu>
     )
-    // The phone's list has no pointer to hover with.
-    if (!glance || large) return tile
+    // The phone's list has no pointer to hover with, and with nothing waiting the glance would only repeat the line.
+    if (!glance || large || glance.items.length === 0) return tile
     return (
         <CoworkerGlanceHover side="right" suppressed={menuOpen} {...glance} onOpenChat={onOpen}>
             <div>{tile}</div>
