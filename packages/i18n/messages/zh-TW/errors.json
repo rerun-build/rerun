@@ -621,6 +621,8 @@
     "organizationSuspended": "您的組織已被停權，目前無法進行任何變更。",
     "workspaceNotFound": "找不到工作區",
     "organizationWorkspaceLimit": "您已達到 {max, plural, other {# 個工作區}}的上限。",
+    "regionUnknown": "此區域不存在。",
+    "regionUnavailable": "此區域暫無空閒機器，請選擇其他區域。",
     "workspaceArchived": "此工作區已封存。請先還原。",
     "externalIdTaken": "您組織中的另一個工作區已在使用此外部 ID。",
     "tooManyOrganizationWebhooks": "您的組織已有 {max} 個 Webhook。請刪除一個後再建立。",

@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Fără: coworkerii lor rulează pe propriul Claude sau ChatGPT.",
         "templates": "Șabloane",
-        "templatesHint": "Se instalează după ce spațiul de lucru este configurat. Fiecare este o copie."
+        "templatesHint": "Se instalează după ce spațiul de lucru este configurat. Fiecare este o copie.",
+        "region": "Regiune",
+        "regionFull": "Nicio mașină liberă aici momentan",
+        "regionsFull": "Nicio regiune nu are o mașină liberă momentan"
     },
     "detail": {
         "open": "Deschideți",

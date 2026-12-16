@@ -1,5 +1,6 @@
 'use client'
 
+import type { RegionPlace } from '@rerun/cloud/engines'
 import { MACHINE_SPECS, type MachineReading } from '@rerun/contracts'
 import { formatDuration } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
@@ -9,6 +10,7 @@ import { MachineUsage } from '@/ee/components/dialogs/billing/tiles/MachineUsage
 
 import { MachineSizeButton, type MachineResize } from './MachineSize'
 import { Dot, Section } from './parts'
+import { RegionLabel } from './RegionField'
 
 // How the client's machine holds up: what it uses right now, and the minutes of each of the last 24
 // hours it was full. `hours` is null until the machine has run.
@@ -18,10 +20,12 @@ type MachineSectionProps = {
     workspaceName: string
     resize: MachineResize
     performance: MachinePerformance
+    // Where the machine runs; none on a self-hosted install.
+    region?: RegionPlace | null
     reason?: string
 }
 
-export function MachineSection({ workspaceName, resize, performance, reason }: MachineSectionProps) {
+export function MachineSection({ workspaceName, resize, performance, region, reason }: MachineSectionProps) {
     const t = useTranslations('organization.machine.perf')
     const tResize = useTranslations('organization.machine.size')
     const tSize = useTranslations('billing.machine.sizes')
@@ -29,7 +33,17 @@ export function MachineSection({ workspaceName, resize, performance, reason }: M
     return (
         <Section
             title={t('title')}
-            meta={tSize(resize.current)}
+            meta={
+                region ? (
+                    <span className="inline-flex items-center gap-2">
+                        {tSize(resize.current)}
+                        <span aria-hidden="true">·</span>
+                        <RegionLabel region={region} />
+                    </span>
+                ) : (
+                    tSize(resize.current)
+                )
+            }
             actions={<MachineSizeButton workspaceName={workspaceName} resize={resize} reason={reason} />}
         >
             <div className="@container flex flex-col gap-4 pt-4">

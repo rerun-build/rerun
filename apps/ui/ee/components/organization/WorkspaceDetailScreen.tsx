@@ -143,6 +143,7 @@ export function WorkspaceDetailScreen({ initial, initialPeople, usage, templates
                 reserveMicros={reserveMicros}
                 machine={consoleMachineOf(workspace)}
                 performance={consoleMachinePerformanceOf(workspace)}
+                region={workspace.region}
                 resize={{
                     current: workspace.sizing.size,
                     machine: workspace.sizing.reading,

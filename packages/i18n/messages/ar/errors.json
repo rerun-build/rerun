@@ -621,6 +621,8 @@
     "organizationSuspended": "تم تعليق منظمتك. لا يمكن تغيير أي شيء حاليًا.",
     "workspaceNotFound": "مساحة العمل غير موجودة",
     "organizationWorkspaceLimit": "وصلت إلى حدك البالغ {max, plural, zero {لا مساحات عمل} one {مساحة عمل واحدة} two {مساحتا عمل} few {# مساحات عمل} many {# مساحة عمل} other {# مساحة عمل}}.",
+    "regionUnknown": "هذه المنطقة غير موجودة.",
+    "regionUnavailable": "لا يوجد جهاز متاح في هذه المنطقة حاليًا. اختر منطقة أخرى.",
     "workspaceArchived": "مساحة العمل هذه مؤرشفة. استعدها أولًا.",
     "externalIdTaken": "لدى مساحة عمل أخرى في منظمتك هذا المعرّف الخارجي بالفعل.",
     "tooManyOrganizationWebhooks": "بلغت منظمتك الحد الأقصى من خطافات الويب ({max}). احذف واحدًا لإنشاء آخر.",

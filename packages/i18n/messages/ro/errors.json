@@ -621,6 +621,8 @@
     "organizationSuspended": "Organizația dumneavoastră este suspendată. Deocamdată nu se poate modifica nimic.",
     "workspaceNotFound": "Spațiu de lucru negăsit",
     "organizationWorkspaceLimit": "Ați atins limita de {max, plural, one {# spațiu de lucru} few {# spații de lucru} other {# de spații de lucru}}.",
+    "regionUnknown": "Această regiune nu există.",
+    "regionUnavailable": "Nicio mașină nu este liberă în această regiune momentan. Alegeți alta.",
     "workspaceArchived": "Acest spațiu de lucru este arhivat. Restaurați-l mai întâi.",
     "externalIdTaken": "Un alt spațiu de lucru al organizației dumneavoastră are deja acest ID extern.",
     "tooManyOrganizationWebhooks": "Organizația dumneavoastră a atins limita de webhook-uri ({max}). Ștergeți unul pentru a crea altul.",

@@ -1,3 +1,4 @@
+import { listWorkspaceRegions } from '@rerun/cloud/engines'
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
 
@@ -14,6 +15,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NewWorkspacePage() {
     const ctx = await openConsole()
-    const [brand, templates] = await Promise.all([brandOfOrganization(ctx.supabase, ctx.organization), pickableTemplates(ctx)])
-    return <NewWorkspaceScreen email={await renderInvitationPreview(brand, await getLocale())} templates={templates} />
+    const [brand, templates, regions] = await Promise.all([brandOfOrganization(ctx.supabase, ctx.organization), pickableTemplates(ctx), listWorkspaceRegions()])
+    return <NewWorkspaceScreen email={await renderInvitationPreview(brand, await getLocale())} templates={templates} regions={regions} />
 }

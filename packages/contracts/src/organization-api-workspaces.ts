@@ -1,6 +1,6 @@
 import { z } from 'zod'
 
-import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, newWorkspaceMemberSchema, operation, organizationWorkspaceSchema, pageOf, queryBoolean, resizeOrganizationWorkspaceSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath } from './organization-api-schemas.js'
+import { BOX_ACCESS_LEVELS, boxPath, boxScopeSchema, boxSummarySchema, confirmation, coworkerPath, createdOrganizationWorkspaceSchema, createOrganizationWorkspaceSchema, invitationPath, invitedMemberSchema, memberPath, newWorkspaceMemberSchema, operation, organizationRegionSchema, organizationWorkspaceSchema, pageOf, queryBoolean, resizeOrganizationWorkspaceSchema, toolArgumentsSchema, toolResultSchema, updateOrganizationWorkspaceSchema, workspaceInvitationSchema, workspaceListQuerySchema, workspaceMemberSchema, workspacePath } from './organization-api-schemas.js'
 import { workspaceRoleSchema } from './board.js'
 import { MACHINE_DISK_FILL_LIMIT } from './machine.js'
 
@@ -15,12 +15,19 @@ export const workspaceOperations = {
         query: workspaceListQuerySchema,
         response: pageOf(organizationWorkspaceSchema),
     }),
+    listRegions: operation({
+        method: 'GET',
+        path: '/regions',
+        access: 'read',
+        description: 'List the regions a new workspace\'s machine can run in, each with `available` while a machine is free there. Pass an `id` as `region` to createWorkspace. Empty on a self-hosted install, which has one machine.',
+        response: z.object({ regions: z.array(organizationRegionSchema) }),
+    }),
     createWorkspace: operation({
         method: 'POST',
         path: '/workspaces',
         access: 'write',
         description:
-            'Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces in Billing. With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.',
+            'Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces in Billing. With `region`, its machine is only ever taken in that region (listRegions); a region with no machine free is refused (`refused`, reason `regionUnavailable`). With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.',
         body: createOrganizationWorkspaceSchema,
         response: createdOrganizationWorkspaceSchema,
         status: 201,

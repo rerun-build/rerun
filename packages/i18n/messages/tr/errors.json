@@ -621,6 +621,8 @@
     "organizationSuspended": "Kuruluşunuz askıya alındı. Şimdilik hiçbir şey değiştirilemez.",
     "workspaceNotFound": "Çalışma alanı bulunamadı",
     "organizationWorkspaceLimit": "{max, plural, one {# çalışma alanı} other {# çalışma alanı}} sınırınıza ulaştınız.",
+    "regionUnknown": "Bu bölge mevcut değil.",
+    "regionUnavailable": "Şu anda bu bölgede boş makine yok. Başka bir bölge seçin.",
     "workspaceArchived": "Bu çalışma alanı arşivlendi. Önce geri yükleyin.",
     "externalIdTaken": "Kuruluşunuzdaki başka bir çalışma alanı bu harici kimliğe zaten sahip.",
     "tooManyOrganizationWebhooks": "Kuruluşunuzda zaten {max} webhook var. Yenisini oluşturmak için birini silin.",

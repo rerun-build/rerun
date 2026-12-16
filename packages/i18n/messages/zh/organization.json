@@ -85,7 +85,10 @@
         },
         "noCreditHint": "无：他们的同事使用自己的 Claude 或 ChatGPT 运行。",
         "templates": "模板",
-        "templatesHint": "工作区设置完成后安装。每个模板都是一份副本。"
+        "templatesHint": "工作区设置完成后安装。每个模板都是一份副本。",
+        "region": "区域",
+        "regionFull": "此处暂无空闲机器",
+        "regionsFull": "所有区域暂无空闲机器"
     },
     "detail": {
         "open": "打开",

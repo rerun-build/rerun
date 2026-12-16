@@ -621,6 +621,8 @@
     "organizationSuspended": "Tu organización está suspendida. No se puede cambiar nada por ahora.",
     "workspaceNotFound": "Workspace no encontrado",
     "organizationWorkspaceLimit": "Has alcanzado tu límite de {max, plural, one {# workspace} other {# workspaces}}.",
+    "regionUnknown": "Esta región no existe.",
+    "regionUnavailable": "No hay ninguna máquina libre en esta región ahora mismo. Elige otra.",
     "workspaceArchived": "Este workspace está archivado. Restáuralo primero.",
     "externalIdTaken": "Otro workspace de tu organización ya tiene este ID externo.",
     "tooManyOrganizationWebhooks": "Tu organización ya tiene {max} webhooks. Elimina uno para crear otro.",

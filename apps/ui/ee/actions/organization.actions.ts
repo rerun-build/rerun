@@ -98,7 +98,7 @@ export async function loadOrganizationWorkspaceAction(workspaceId: number): Prom
     }
 }
 
-// name, adminEmail, locale and the logo of a workspace form (iconFile, logoFile or logoLink). The
+// name, adminEmail, locale, region and the logo of a workspace form (iconFile, logoFile or logoLink). The
 // templates are installed by the setup, in the background, once the workspace exists.
 export async function createOrganizationWorkspaceAction(formData: FormData, starting?: { credits: number; requestId: string }, templateIds: string[] = []): Promise<Result<CreatedWorkspace>> {
     try {

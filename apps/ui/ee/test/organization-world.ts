@@ -78,6 +78,7 @@ export function workspaceRow(id: number, overrides: MemoryRow = {}): MemoryRow {
         machine_size: 'small',
         storage_packs: 0,
         gifted_storage_gib: 0,
+        region: null,
         ...overrides,
     }
 }

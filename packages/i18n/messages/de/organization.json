@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Keins: Ihre Coworker laufen mit ihrem eigenen Claude oder ChatGPT.",
         "templates": "Vorlagen",
-        "templatesHint": "Werden installiert, sobald der Workspace eingerichtet ist. Jede ist eine Kopie."
+        "templatesHint": "Werden installiert, sobald der Workspace eingerichtet ist. Jede ist eine Kopie.",
+        "region": "Region",
+        "regionFull": "Hier ist gerade keine Maschine frei",
+        "regionsFull": "In keiner Region ist gerade eine Maschine frei"
     },
     "detail": {
         "open": "Öffnen",

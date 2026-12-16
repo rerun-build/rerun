@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Không có: coworker của họ chạy bằng Claude hoặc ChatGPT của riêng họ.",
         "templates": "Mẫu",
-        "templatesHint": "Được cài sau khi workspace thiết lập xong. Mỗi cái là một bản sao."
+        "templatesHint": "Được cài sau khi workspace thiết lập xong. Mỗi cái là một bản sao.",
+        "region": "Khu vực",
+        "regionFull": "Hiện không có máy trống ở đây",
+        "regionsFull": "Hiện không khu vực nào có máy trống"
     },
     "detail": {
         "open": "Mở",

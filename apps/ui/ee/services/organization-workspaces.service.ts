@@ -26,7 +26,7 @@ import { readWorkspaceLogo } from '@/lib/workspace/read-logo'
 import { selectAll, selectCount, selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { requestAgentActivationSync } from '@/trigger/sync-agent-activation'
 import { archiveOrganizationMachine, readOrganizationMachine, readOrganizationMachines, restartOrganizationMachine, restoreOrganizationMachine, type OrganizationMachine } from '@rerun/cloud/organizations.server'
-import { readMachine } from '@rerun/cloud/engines'
+import { listWorkspaceRegions, readMachine, readWorkspaceRegion, type RegionPlace } from '@rerun/cloud/engines'
 import { isMachineResizing, machineDiskGib, parseCoworkerLook, parseMachineSize, type CoworkerLook, type MachineReading, type MachineSaturationRecap, type MachineSize } from '@rerun/contracts'
 import { DEFAULT_LOCALE, isStableLocale } from '@rerun/i18n'
 
@@ -145,7 +145,7 @@ export async function listOrganizationWorkspaces(ctx: OrganizationContext): Prom
 // of each of the last 24 hours it was full. `reading` is null until the machine has run.
 type OrganizationMachineSizing = { size: MachineSize; storagePacks: number; giftedStorageGib: number; resizing: boolean; reading: MachineReading | null; saturation: MachineSaturationRecap | null }
 
-export type OrganizationWorkspaceDetail = OrganizationWorkspaceSummary & { locale: string; hardware: OrganizationMachine | null; sizing: OrganizationMachineSizing }
+export type OrganizationWorkspaceDetail = OrganizationWorkspaceSummary & { locale: string; hardware: OrganizationMachine | null; sizing: OrganizationMachineSizing; region: RegionPlace | null }
 
 type SizedWorkspace = Pick<OrganizationWorkspaceRow, 'id' | 'machine_size' | 'storage_packs' | 'gifted_storage_gib' | 'boxes_archived_at' | 'boxes_disabled_at'>
 
@@ -161,8 +161,8 @@ async function readMachineSizing(workspace: SizedWorkspace): Promise<Organizatio
 
 export async function loadOrganizationWorkspace(ctx: OrganizationContext, workspaceId: number): Promise<OrganizationWorkspaceDetail> {
     const workspace = await requireOrganizationWorkspace(ctx, workspaceId)
-    const [[summary], hardware, sizing] = await Promise.all([summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, [workspace]), readOrganizationMachine(workspaceId), readMachineSizing(workspace)])
-    return { ...summary, locale: workspace.locale, hardware, sizing }
+    const [[summary], hardware, sizing, region] = await Promise.all([summarizeOrganizationWorkspaces(ctx.supabase, ctx.organization.id, [workspace]), readOrganizationMachine(workspaceId), readMachineSizing(workspace), readWorkspaceRegion(workspaceId, workspace.region)])
+    return { ...summary, locale: workspace.locale, hardware, sizing, region }
 }
 
 function workspaceNameOf(raw: string): string {
@@ -170,6 +170,16 @@ function workspaceNameOf(raw: string): string {
     if (!name) throw new AppError('nameRequired')
     if (name.length > WORKSPACE_NAME_MAX) throw new AppError('nameTooLong', { max: WORKSPACE_NAME_MAX })
     return name
+}
+
+// Checked when the workspace is made, while its machine is taken later: a region full by then makes
+// the claim wait for the refill of that region, never take a machine elsewhere.
+async function workspaceRegionOf(raw: string | null | undefined): Promise<string | null> {
+    if (!raw) return null
+    const region = (await listWorkspaceRegions()).find(each => each.id === raw)
+    if (!region) throw new AppError('regionUnknown')
+    if (!region.available) throw new AppError('regionUnavailable')
+    return region.id
 }
 
 function workspaceLocaleOf(raw: string | null | undefined): string | undefined {
@@ -198,6 +208,9 @@ export type NewOrganizationWorkspace = {
     // The partner's id for its client: a second creation with it answers the workspace already made.
     externalId?: string | null
     members: NewWorkspaceMember[]
+    // An id of listWorkspaceRegions: its machine is only ever taken there. Left out, from any region,
+    // every time it needs one.
+    region?: string | null
     // The console's form, for the logo it carries (iconFile, logoFile or logoLink).
     logoForm?: FormData
 }
@@ -217,7 +230,7 @@ async function workspaceOfExternalId(supabase: Client, organizationId: string, e
     return data?.id ?? null
 }
 
-// name, adminEmail, locale and the logo of a workspace form (iconFile, logoFile or logoLink): the
+// name, adminEmail, locale, region and the logo of a workspace form (iconFile, logoFile or logoLink): the
 // console's creation, its admin told by email.
 export async function createOrganizationWorkspace(ctx: OrganizationContext, formData: FormData, starting: StartingCredit | null = null): Promise<CreatedWorkspace> {
     const adminEmail = String(formData.get('adminEmail') ?? '').trim()
@@ -228,6 +241,7 @@ export async function createOrganizationWorkspace(ctx: OrganizationContext, form
             name: String(formData.get('name') ?? ''),
             locale: formData.get('locale') === null ? undefined : String(formData.get('locale')),
             members: [{ email: adminEmail, role: 'admin', boxScope: 'all', notify: true }],
+            region: formData.get('region') === null ? null : String(formData.get('region')),
             logoForm: formData,
         },
         starting,
@@ -252,6 +266,7 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
         if (existing !== null) return replay(existing)
     }
     if ((await countActiveWorkspaces(supabase, organization.id)) >= organization.max_workspaces) throw limitReached(organization.max_workspaces)
+    const region = await workspaceRegionOf(input.region)
 
     const { data: created, error } = await supabase
         .from('workspaces')
@@ -263,6 +278,7 @@ export async function createOrganizationWorkspaceFor(ctx: OrganizationContext, i
             ...organizationLimitsToColumns(),
             organization_id: organization.id,
             external_id: externalId,
+            region,
             ...(locale ? { locale } : {}),
         })
         .select('id')

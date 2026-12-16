@@ -76,3 +76,17 @@ describe('dataKeyCallerMatches', () => {
         await expect(dataKeyCallerMatches(4, 'unknown')).resolves.toBe(true)
     })
 })
+
+describe('listWorkspaceRegions', () => {
+    it('offers no region on a self-hosted install, which runs its engines where it runs', async () => {
+        const { listWorkspaceRegions } = await import('./engines')
+        await expect(listWorkspaceRegions()).resolves.toEqual([])
+        expect(db.calls).toEqual([])
+    })
+
+    it('shows no region for a machine of a self-hosted install', async () => {
+        const { readWorkspaceRegion } = await import('./engines')
+        await expect(readWorkspaceRegion(7, 'de')).resolves.toBeNull()
+        expect(db.calls).toEqual([])
+    })
+})

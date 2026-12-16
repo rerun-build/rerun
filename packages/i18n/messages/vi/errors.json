@@ -621,6 +621,8 @@
     "organizationSuspended": "Tổ chức của bạn đang bị tạm ngưng. Hiện chưa thể thay đổi gì.",
     "workspaceNotFound": "Không tìm thấy workspace",
     "organizationWorkspaceLimit": "Bạn đã đạt giới hạn {max, plural, other {# workspace}}.",
+    "regionUnknown": "Khu vực này không tồn tại.",
+    "regionUnavailable": "Hiện không có máy trống trong khu vực này. Hãy chọn khu vực khác.",
     "workspaceArchived": "Workspace này đã được lưu trữ. Hãy khôi phục nó trước.",
     "externalIdTaken": "Một workspace khác trong tổ chức của bạn đã dùng external id này.",
     "tooManyOrganizationWebhooks": "Tổ chức của bạn đã có {max} webhook. Hãy xóa một cái để tạo cái khác.",

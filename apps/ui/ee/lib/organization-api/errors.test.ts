@@ -37,6 +37,7 @@ describe('apiFailureOf', () => {
         ['userNotMember', 404, 'not_found'],
         ['invitationNotFound', 404, 'not_found'],
         ['webhookNotFound', 404, 'not_found'],
+        ['regionUnknown', 400, 'invalid_request'],
     ] as const)('names what an integration has to do for %s', (code, status, apiCode) => {
         expect(apiFailureOf(new AppError(code, code === 'organizationWorkspaceLimit' ? { max: 3 } : undefined), 'x')).toMatchObject({ status, body: { error: { code: apiCode, reason: code } } })
     })
@@ -48,6 +49,7 @@ describe('apiFailureOf', () => {
 
     it('answers any other refusal of the hub with a 422 and its code', () => {
         expect(apiFailureOf(new AppError('nameRequired'), 'x')).toMatchObject({ status: 422, body: { error: { code: 'refused', reason: 'nameRequired' } } })
+        expect(apiFailureOf(new AppError('regionUnavailable'), 'x')).toMatchObject({ status: 422, body: { error: { code: 'refused', reason: 'regionUnavailable' } } })
     })
 
     it('keeps what is unexpected in the logs and says nothing of it', () => {

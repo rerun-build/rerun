@@ -1,6 +1,6 @@
 import 'server-only'
 
-import type { MachinePressure, MachineReading, MachineSaturationSamples, MachineTransitionReading } from '@rerun/contracts'
+import type { MachinePressure, MachineReading, MachineSaturationSamples, MachineTransitionReading, OrganizationRegion } from '@rerun/contracts'
 import type { Database } from '@/app/api/database.types'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
@@ -8,6 +8,15 @@ import { selectMaybeSingle } from '@/supabase/supabase-helpers'
 export type ClaimedInstance = { id: string; engineHost: string; engineApiKey: string | null }
 
 export type EngineClaim = { ok: true; instance: ClaimedInstance } | { ok: false; error: string; raced: boolean }
+
+export type Continent = 'europe' | 'northAmerica'
+
+// Where a workspace's machine can run: a region of the organization API, with the continent the
+// console picks the closest one by.
+export type WorkspaceRegion = OrganizationRegion & { continent: Continent }
+
+// A region as the console shows where a machine runs, without whether one is free there.
+export type RegionPlace = Omit<WorkspaceRegion, 'available'>
 
 const NO_SERVER = 'This workspace has no server yet. Add one from Servers, in the workspace menu.'
 
@@ -57,6 +66,15 @@ export async function restartManagedEngine(_instanceId: string): Promise<void> {
 // No pool to run out of: a workspace without an engine is asked to pair one, never put on a list.
 export async function poolHasRoom(): Promise<boolean> {
     return true
+}
+
+// A self-hosted install runs its engines where it runs: there is no region to choose.
+export async function listWorkspaceRegions(): Promise<WorkspaceRegion[]> {
+    return []
+}
+
+export async function readWorkspaceRegion(_workspaceId: number, _chosen: string | null): Promise<RegionPlace | null> {
+    return null
 }
 
 // A self-hosted server is the size of the machine it runs on: nothing here is sold in sizes.

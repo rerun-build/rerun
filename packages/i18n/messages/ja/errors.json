@@ -621,6 +621,8 @@
     "organizationSuspended": "組織は停止中です。現在は何も変更できません。",
     "workspaceNotFound": "ワークスペースが見つかりません",
     "organizationWorkspaceLimit": "ワークスペースの上限（{max, plural, other {#件}}）に達しました。",
+    "regionUnknown": "このリージョンは存在しません。",
+    "regionUnavailable": "現在このリージョンに空いているマシンはありません。別のリージョンを選んでください。",
     "workspaceArchived": "このワークスペースはアーカイブされています。先に復元してください。",
     "externalIdTaken": "組織内の別のワークスペースがすでにこの外部IDを使っています。",
     "tooManyOrganizationWebhooks": "組織にはすでに{max}件のWebhookがあります。新しく作成するには1件削除してください。",

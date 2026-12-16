@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Ninguno: sus coworkers funcionan con su propio Claude o ChatGPT.",
         "templates": "Plantillas",
-        "templatesHint": "Se instalan cuando el workspace está listo. Cada una es una copia."
+        "templatesHint": "Se instalan cuando el workspace está listo. Cada una es una copia.",
+        "region": "Región",
+        "regionFull": "Ninguna máquina libre aquí ahora mismo",
+        "regionsFull": "Ninguna región tiene una máquina libre ahora mismo"
     },
     "detail": {
         "open": "Abrir",

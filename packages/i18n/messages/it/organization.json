@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Nessuno: i suoi coworker usano il suo Claude o ChatGPT.",
         "templates": "Template",
-        "templatesHint": "Installati dopo la configurazione del workspace. Ognuno è una copia."
+        "templatesHint": "Installati dopo la configurazione del workspace. Ognuno è una copia.",
+        "region": "Regione",
+        "regionFull": "Nessuna macchina libera qui al momento",
+        "regionsFull": "Nessuna regione ha una macchina libera al momento"
     },
     "detail": {
         "open": "Apri",

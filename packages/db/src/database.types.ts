@@ -1111,6 +1111,7 @@ export type Database = {
           name: string
           notes: string | null
           public_ip: string
+          region: string | null
           ssh_user: string
           updated_at: string
         }
@@ -1122,6 +1123,7 @@ export type Database = {
           name: string
           notes?: string | null
           public_ip: string
+          region?: string | null
           ssh_user?: string
           updated_at?: string
         }
@@ -1133,6 +1135,7 @@ export type Database = {
           name?: string
           notes?: string | null
           public_ip?: string
+          region?: string | null
           ssh_user?: string
           updated_at?: string
         }
@@ -5096,6 +5099,7 @@ export type Database = {
           payment_failed_at: string | null
           plan: string
           publish_policy: string | null
+          region: string | null
           renewal_reminder_at: string | null
           renewal_reminder_user_id: string | null
           rerun_budget_micros: number
@@ -5150,6 +5154,7 @@ export type Database = {
           payment_failed_at?: string | null
           plan?: string
           publish_policy?: string | null
+          region?: string | null
           renewal_reminder_at?: string | null
           renewal_reminder_user_id?: string | null
           rerun_budget_micros?: number
@@ -5204,6 +5209,7 @@ export type Database = {
           payment_failed_at?: string | null
           plan?: string
           publish_policy?: string | null
+          region?: string | null
           renewal_reminder_at?: string | null
           renewal_reminder_user_id?: string | null
           rerun_budget_micros?: number

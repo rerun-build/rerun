@@ -621,6 +621,8 @@
     "organizationSuspended": "הארגון שלך מושעה. לא ניתן לשנות דבר כרגע.",
     "workspaceNotFound": "סביבת העבודה לא נמצאה",
     "organizationWorkspaceLimit": "הגעת למגבלה של {max, plural, one {סביבת עבודה אחת} two {# סביבות עבודה} other {# סביבות עבודה}}.",
+    "regionUnknown": "האזור הזה לא קיים.",
+    "regionUnavailable": "אין כרגע מכונה פנויה באזור הזה. יש לבחור אזור אחר.",
     "workspaceArchived": "סביבת העבודה הזו בארכיון. יש לשחזר אותה קודם.",
     "externalIdTaken": "לסביבת עבודה אחרת בארגון שלך כבר יש את המזהה החיצוני הזה.",
     "tooManyOrganizationWebhooks": "בארגון שלך כבר יש {max} וובהוקים. יש למחוק אחד כדי ליצור אחר.",

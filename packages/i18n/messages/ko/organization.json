@@ -85,7 +85,10 @@
         },
         "noCreditHint": "없음: 동료가 자체 Claude 또는 ChatGPT로 실행돼요.",
         "templates": "템플릿",
-        "templatesHint": "워크스페이스 설정이 끝나면 설치돼요. 각각 사본이에요."
+        "templatesHint": "워크스페이스 설정이 끝나면 설치돼요. 각각 사본이에요.",
+        "region": "지역",
+        "regionFull": "지금 이곳에는 사용 가능한 머신이 없어요",
+        "regionsFull": "지금 사용 가능한 머신이 있는 지역이 없어요"
     },
     "detail": {
         "open": "열기",

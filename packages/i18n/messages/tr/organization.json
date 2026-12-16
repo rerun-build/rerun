@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Yok: coworker'ları kendi Claude veya ChatGPT'leriyle çalışır.",
         "templates": "Şablonlar",
-        "templatesHint": "Çalışma alanı kurulduktan sonra yüklenir. Her biri bir kopyadır."
+        "templatesHint": "Çalışma alanı kurulduktan sonra yüklenir. Her biri bir kopyadır.",
+        "region": "Bölge",
+        "regionFull": "Şu anda burada boş makine yok",
+        "regionsFull": "Şu anda hiçbir bölgede boş makine yok"
     },
     "detail": {
         "open": "Aç",

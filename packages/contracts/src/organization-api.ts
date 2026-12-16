@@ -64,6 +64,7 @@ export type {
     OrganizationView,
     WorkspaceSetup,
     OrganizationWorkspace,
+    OrganizationRegion,
     OrganizationTemplateReachKind,
     OrganizationTemplateReach,
     OrganizationTemplate,

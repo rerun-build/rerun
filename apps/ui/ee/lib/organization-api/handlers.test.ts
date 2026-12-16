@@ -4,9 +4,10 @@ import { AGENCY_HOME, CLIENT, memberRow, NORDLYS, organizationContext, organizat
 import { FULL_ACCESS, type OrganizationApi, type OrganizationOperationName } from '@rerun/contracts'
 import type { z } from 'zod'
 import type { OrganizationApiCall } from './handlers'
+import type { WorkspaceRegion } from '@rerun/cloud/engines'
 import { withServiceRole } from '@/test/service-role'
 
-const mocks = vi.hoisted(() => ({ applyMachineSize: vi.fn<(workspaceId: number) => Promise<void>>(async () => {}), startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[] }))
+const mocks = vi.hoisted(() => ({ applyMachineSize: vi.fn<(workspaceId: number) => Promise<void>>(async () => {}), startSetup: vi.fn(async () => {}), recordAudit: vi.fn(async () => {}), auditCalls: [] as unknown[], regions: vi.fn(async () => [] as WorkspaceRegion[]) }))
 vi.mock('@/supabase/serviceRole', () => import('@/test/service-role'))
 vi.mock('@/supabase/session/getServerSession', () => ({ getSessionIdentity: vi.fn(), getSessionWorkspace: vi.fn() }))
 vi.mock('@rerun/cloud/organizations', () => ({ ORGANIZATIONS_ENABLED: true }))
@@ -18,7 +19,7 @@ vi.mock('@rerun/cloud/organizations.server', () => ({
     readOrganizationMachine: async () => null,
     readOrganizationMachines: async () => new Map(),
 }))
-vi.mock('@rerun/cloud/engines', async importOriginal => ({ ...(await importOriginal<object>()), readMachine: async () => null, readMachineSaturation: async () => null, applyMachineSize: mocks.applyMachineSize }))
+vi.mock('@rerun/cloud/engines', async importOriginal => ({ ...(await importOriginal<object>()), readMachine: async () => null, readMachineSaturation: async () => null, applyMachineSize: mocks.applyMachineSize, listWorkspaceRegions: mocks.regions, readWorkspaceRegion: async () => null }))
 vi.mock('@rerun/cloud/account', () => ({ destroyWorkspaceMachine: vi.fn(async () => {}), subscriptionStillCharges: async () => false }))
 vi.mock('@rerun/cloud/illustrations', () => ({ ILLUSTRATION_ENTRIES: [] }))
 vi.mock('@rerun/cloud/email', () => ({ EMAIL_DELIVERY: true, sendWorkspaceInviteEmail: vi.fn(async () => ({ ok: true, id: null })), BANNER_WARM_BACKGROUND_MS: 0, emailBoardBanner: vi.fn(async () => 'https://app.test/og') }))
@@ -56,7 +57,23 @@ const run = <N extends OrganizationOperationName>(name: N, parts: { params?: Rec
 beforeEach(() => {
     vi.clearAllMocks()
     mocks.auditCalls.length = 0
+    mocks.regions.mockResolvedValue([])
     open()
+})
+
+const CANADA: WorkspaceRegion = { id: 'ca', country: 'CA', city: 'Montréal', timeZone: 'America/Toronto', continent: 'northAmerica', available: true }
+
+describe('listRegions', () => {
+    it('lists every region with whether a machine is free there, and none on a self-hosted install', async () => {
+        await expect(run('listRegions')).resolves.toEqual({ regions: [] })
+        mocks.regions.mockResolvedValue([CANADA, { ...CANADA, id: 'us', country: 'US', available: false }])
+        await expect(run('listRegions')).resolves.toEqual({
+            regions: [
+                { id: 'ca', country: 'CA', city: 'Montréal', timeZone: 'America/Toronto', available: true },
+                { id: 'us', country: 'US', city: 'Montréal', timeZone: 'America/Toronto', available: false },
+            ],
+        })
+    })
 })
 
 describe('createWorkspace', () => {
@@ -76,6 +93,20 @@ describe('createWorkspace', () => {
         expect(mocks.startSetup).toHaveBeenCalledTimes(1)
         expect(world.rows('workspace_invitations')).toHaveLength(1)
         expect(world.rows('workspaces').filter(row => row.external_id === 'crm-42')).toHaveLength(1)
+    })
+
+    it('makes it in the region asked, and answers that region', async () => {
+        mocks.regions.mockResolvedValue([CANADA])
+        const created = await run('createWorkspace', { body: { name: 'Globex', region: 'ca' } })
+        expect(created.workspace).toMatchObject({ region: 'ca' })
+        await expect(run('getWorkspace', { params: { workspaceId: created.workspace.id } })).resolves.toMatchObject({ region: 'ca' })
+    })
+
+    it('refuses a region with no machine free, and one that does not exist, before making anything', async () => {
+        mocks.regions.mockResolvedValue([{ ...CANADA, available: false }])
+        await expect(run('createWorkspace', { body: { name: 'Globex', region: 'ca' } })).rejects.toMatchObject({ code: 'regionUnavailable' })
+        await expect(run('createWorkspace', { body: { name: 'Globex', region: 'mars' } })).rejects.toMatchObject({ code: 'regionUnknown' })
+        expect(world.rows('workspaces').filter(row => row.name === 'Globex')).toHaveLength(0)
     })
 
     it('starts nothing in the background for a workspace without Boxes nor coworkers', async () => {

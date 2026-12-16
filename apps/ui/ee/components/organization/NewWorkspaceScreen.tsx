@@ -1,5 +1,6 @@
 'use client'
 
+import type { WorkspaceRegion } from '@rerun/cloud/engines'
 import { isStableLocale } from '@rerun/i18n'
 import { useLocale } from 'next-intl'
 
@@ -12,19 +13,20 @@ import { NewWorkspaceView, type NewWorkspace } from './NewWorkspaceView'
 import type { PickableTemplate } from './TemplatePicker'
 import { useConsoleChange } from './useConsoleChange'
 
-export function NewWorkspaceScreen({ email, templates }: { email: string; templates: PickableTemplate[] }) {
+export function NewWorkspaceScreen({ email, templates, regions }: { email: string; templates: PickableTemplate[]; regions: WorkspaceRegion[] }) {
     const locale = useLocale()
     const { brand, placesTaken, maxWorkspaces, reserveMicros, billingNotice, reload } = useConsole()
     const block = useWriteBlock()
     const canAddPlace = useCanAddPlace()
     const { submit } = useConsoleChange(reload)
 
-    const create = ({ name, adminEmail, logo, starting, templateIds }: NewWorkspace) => {
+    const create = ({ name, adminEmail, logo, starting, templateIds, region }: NewWorkspace) => {
         const form = new FormData()
         form.append('name', name)
         form.append('adminEmail', adminEmail)
         if (isStableLocale(locale)) form.append('locale', locale)
         if (logo) form.append('logoFile', logo)
+        if (region) form.append('region', region)
         return submit(() => createOrganizationWorkspaceAction(form, starting ?? undefined, templateIds))
     }
 
@@ -38,6 +40,7 @@ export function NewWorkspaceScreen({ email, templates }: { email: string; templa
             addPlace={canAddPlace ? { seats: maxWorkspaces, floor: placesTaken, onQuote: quoteOrganizationSeatsAction, onChange: seats => submit(() => runOrganizationSeatsChange(seats)) } : null}
             block={block}
             templates={templates}
+            regions={regions}
             onCreate={create}
         />
     )

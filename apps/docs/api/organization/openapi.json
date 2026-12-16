@@ -3282,6 +3282,91 @@
                 }
             }
         },
+        "/regions": {
+            "get": {
+                "description": "List the regions a new workspace's machine can run in, each with `available` while a machine is free there. Pass an `id` as `region` to createWorkspace. Empty on a self-hosted install, which has one machine.",
+                "operationId": "listRegions",
+                "parameters": [],
+                "responses": {
+                    "200": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                        "regions": {
+                                            "items": {
+                                                "additionalProperties": false,
+                                                "properties": {
+                                                    "available": {
+                                                        "type": "boolean"
+                                                    },
+                                                    "city": {
+                                                        "type": "string"
+                                                    },
+                                                    "country": {
+                                                        "description": "ISO 3166-1 alpha-2 code of the country.",
+                                                        "type": "string"
+                                                    },
+                                                    "id": {
+                                                        "type": "string"
+                                                    },
+                                                    "timeZone": {
+                                                        "type": "string"
+                                                    }
+                                                },
+                                                "required": [
+                                                    "id",
+                                                    "country",
+                                                    "city",
+                                                    "timeZone",
+                                                    "available"
+                                                ],
+                                                "type": "object"
+                                            },
+                                            "type": "array"
+                                        }
+                                    },
+                                    "required": [
+                                        "regions"
+                                    ],
+                                    "type": "object"
+                                }
+                            }
+                        },
+                        "description": "Success"
+                    },
+                    "default": {
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/OrganizationApiError"
+                                }
+                            }
+                        },
+                        "description": "A refusal, see [Errors](/api/organization/overview#errors)."
+                    }
+                },
+                "security": [
+                    {
+                        "organizationKey": [
+                            "read"
+                        ]
+                    }
+                ],
+                "summary": "List the regions a new workspace's machine can run in, each with `available` while a machine is free there.",
+                "tags": [
+                    "workspaces"
+                ],
+                "x-mint": {
+                    "content": "**Key**: Read only, or Read and write.\n\n**MCP tool**: `list_regions`.",
+                    "metadata": {
+                        "sidebarTitle": "List regions",
+                        "title": "List regions"
+                    }
+                }
+            }
+        },
         "/team": {
             "get": {
                 "description": "List the people of your organization (owners and admins) and the invitations still pending.",
@@ -5206,6 +5291,13 @@
                                                             "null"
                                                         ]
                                                     },
+                                                    "region": {
+                                                        "description": "The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ]
+                                                    },
                                                     "setup": {
                                                         "anyOf": [
                                                             {
@@ -5286,7 +5378,8 @@
                                                     "memberCount",
                                                     "coworkerCount",
                                                     "credit",
-                                                    "setup"
+                                                    "setup",
+                                                    "region"
                                                 ],
                                                 "type": "object"
                                             },
@@ -5340,7 +5433,7 @@
                 }
             },
             "post": {
-                "description": "Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces in Billing. With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.",
+                "description": "Create a workspace for a client, with its members, and optionally its Boxes and coworkers. Refused with `workspace_limit_reached` past the quantity paid for: an owner adds workspaces in Billing. With `region`, its machine is only ever taken in that region (listRegions); a region with no machine free is refused (`refused`, reason `regionUnavailable`). With `externalId`, calling again answers the workspace already made (`replayed: true`). Members are invited at once; Boxes and coworkers are created in the background once the machine is up: read `setup` with getWorkspace, or listen to `workspace.ready`.",
                 "operationId": "createWorkspace",
                 "parameters": [],
                 "requestBody": {
@@ -5514,6 +5607,12 @@
                                         "minLength": 1,
                                         "type": "string"
                                     },
+                                    "region": {
+                                        "description": "Where its machine runs: the `id` of a region of listRegions. Refused when no machine is free there. Left out, the machine comes from any region.",
+                                        "maxLength": 32,
+                                        "minLength": 1,
+                                        "type": "string"
+                                    },
                                     "templates": {
                                         "default": [],
                                         "description": "Templates of the organization, installed after the Boxes and the coworkers: follow `setup`.",
@@ -5666,6 +5765,13 @@
                                                         "null"
                                                     ]
                                                 },
+                                                "region": {
+                                                    "description": "The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.",
+                                                    "type": [
+                                                        "string",
+                                                        "null"
+                                                    ]
+                                                },
                                                 "setup": {
                                                     "anyOf": [
                                                         {
@@ -5746,7 +5852,8 @@
                                                 "memberCount",
                                                 "coworkerCount",
                                                 "credit",
-                                                "setup"
+                                                "setup",
+                                                "region"
                                             ],
                                             "type": "object"
                                         }
@@ -5954,6 +6061,13 @@
                                                 "null"
                                             ]
                                         },
+                                        "region": {
+                                            "description": "The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
                                         "setup": {
                                             "anyOf": [
                                                 {
@@ -6034,7 +6148,8 @@
                                         "memberCount",
                                         "coworkerCount",
                                         "credit",
-                                        "setup"
+                                        "setup",
+                                        "region"
                                     ],
                                     "type": "object"
                                 }
@@ -6206,6 +6321,13 @@
                                                 "null"
                                             ]
                                         },
+                                        "region": {
+                                            "description": "The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
                                         "setup": {
                                             "anyOf": [
                                                 {
@@ -6286,7 +6408,8 @@
                                         "memberCount",
                                         "coworkerCount",
                                         "credit",
-                                        "setup"
+                                        "setup",
+                                        "region"
                                     ],
                                     "type": "object"
                                 }
@@ -6873,6 +6996,13 @@
                                                 "null"
                                             ]
                                         },
+                                        "region": {
+                                            "description": "The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
                                         "setup": {
                                             "anyOf": [
                                                 {
@@ -6953,7 +7083,8 @@
                                         "memberCount",
                                         "coworkerCount",
                                         "credit",
-                                        "setup"
+                                        "setup",
+                                        "region"
                                     ],
                                     "type": "object"
                                 }
@@ -9164,6 +9295,13 @@
                                                 "null"
                                             ]
                                         },
+                                        "region": {
+                                            "description": "The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
                                         "setup": {
                                             "anyOf": [
                                                 {
@@ -9244,7 +9382,8 @@
                                         "memberCount",
                                         "coworkerCount",
                                         "credit",
-                                        "setup"
+                                        "setup",
+                                        "region"
                                     ],
                                     "type": "object"
                                 }
@@ -9385,6 +9524,13 @@
                                                 "null"
                                             ]
                                         },
+                                        "region": {
+                                            "description": "The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.",
+                                            "type": [
+                                                "string",
+                                                "null"
+                                            ]
+                                        },
                                         "setup": {
                                             "anyOf": [
                                                 {
@@ -9465,7 +9611,8 @@
                                         "memberCount",
                                         "coworkerCount",
                                         "credit",
-                                        "setup"
+                                        "setup",
+                                        "region"
                                     ],
                                     "type": "object"
                                 }
@@ -10023,7 +10170,7 @@
         },
         {
             "name": "workspaces",
-            "description": "One workspace per client: create, read, rename, archive, restore and delete them.",
+            "description": "One workspace per client: create, read, rename, archive, restore and delete them, and the regions their machines run in.",
             "x-group": "Workspaces"
         },
         {

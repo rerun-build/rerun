@@ -156,8 +156,23 @@ export const organizationWorkspaceSchema = z.object({
     // Spent since its month began and what it can still spend, in millionths of a dollar.
     credit: z.object({ usedMicros: z.number(), leftMicros: z.number(), given: z.boolean() }),
     setup: workspaceSetupSchema.nullable(),
+    region: z
+        .string()
+        .nullable()
+        .describe('The `id` of the region chosen at creation (listRegions): its machine is only ever taken there. Null when none was chosen: its machine then comes from any region.'),
 })
 export type OrganizationWorkspace = z.infer<typeof organizationWorkspaceSchema>
+
+// A region of Rerun Cloud a workspace's machine can run in: a country, with the city of its
+// datacenter. `available` while a machine is free there right now.
+export const organizationRegionSchema = z.object({
+    id: z.string(),
+    country: z.string().describe('ISO 3166-1 alpha-2 code of the country.'),
+    city: z.string(),
+    timeZone: z.string(),
+    available: z.boolean(),
+})
+export type OrganizationRegion = z.infer<typeof organizationRegionSchema>
 
 const machineSizeLine = (size: MachineSize) => {
     const { vcpus, memoryGib, diskGib } = MACHINE_SPECS[size]
@@ -271,6 +286,13 @@ export const createOrganizationWorkspaceSchema = z.object({
     name: z.string().trim().min(1).max(60),
     locale: z.string().max(10).optional().describe('The language of the workspace, as a language code (`fr`, `es`, `zh-TW`…). Defaults to English.'),
     externalId: externalIdSchema.optional(),
+    region: z
+        .string()
+        .trim()
+        .min(1)
+        .max(32)
+        .optional()
+        .describe('Where its machine runs: the `id` of a region of listRegions. Refused when no machine is free there. Left out, the machine comes from any region.'),
     credits: creditsSchema.optional().describe('Credit moved from the organization to the new workspace.'),
     members: z.array(newWorkspaceMemberSchema).max(50).default([]),
     boxes: z.array(newBoxSchema).max(20).default([]).describe('Created once the machine of the workspace is up: follow `setup`.'),

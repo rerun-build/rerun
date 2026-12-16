@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { TooltipProvider } from '@/components/ui/tooltip'
 import type { CreditMovement, OrganizationCredit } from '@/ee/services/organization-credit.service'
 import type { OrganizationWorkspaceDetail } from '@/ee/services/organization-workspaces.service'
+import type { WorkspaceRegion } from '@rerun/cloud/engines'
 
 const actions = vi.hoisted(() => Object.fromEntries(
     [
@@ -92,7 +93,7 @@ afterEach(() => {
     vi.useRealTimers()
 })
 
-const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, sizing: { size: 'small', storagePacks: 0, giftedStorageGib: 0, resizing: false, reading: null, saturation: null }, ...overrides })
+const workspace = (overrides: Partial<OrganizationWorkspaceDetail> = {}): OrganizationWorkspaceDetail => ({ id: 7, name: 'Acme', iconUrl: null, status: 'active', createdAt: '2026-11-01T00:00:00Z', lastActiveAt: null, memberCount: 1, coworkerCount: 1, coworkers: [{ id: 'c1', name: 'Nova', look: null, status: 'idle' }], pendingAdmin: null, spentPerDayMicros: 0, diskPercent: null, usedMicros: 0, leftMicros: 50 * MICROS_PER_CREDIT, creditGiven: true, machine: 'running', locale: 'en', hardware: null, sizing: { size: 'small', storagePacks: 0, giftedStorageGib: 0, resizing: false, reading: null, saturation: null }, region: null, ...overrides })
 const overview = (workspaces = [workspace()], reserve = 1000) => ({ workspaces, maxWorkspaces: 3, reserveMicros: reserve * MICROS_PER_CREDIT })
 const people = () => ({
     members: [
@@ -216,18 +217,31 @@ describe('WorkspacesScreen', () => {
 
 describe('NewWorkspaceScreen', () => {
     const create = async (options?: Console, credits?: string) => {
-        await inConsole(<NewWorkspaceScreen email="" templates={[]} />, options)
+        await inConsole(<NewWorkspaceScreen email="" templates={[]} regions={[]} />, options)
         await type('#new-workspace-name', 'Globex')
         await type('#new-workspace-email', 'Hank@Globex.test')
         if (credits) await click(button(credits))
         await submit()
     }
+    const region = (id: string, available = true): WorkspaceRegion => ({ id, country: id.toUpperCase(), city: 'City', timeZone: 'UTC', continent: 'europe', available })
+    const radio = (country: string) => [...container.querySelectorAll<HTMLButtonElement>('[role="radio"]')].find(each => each.textContent?.includes(country))!
+
+    it('creates the workspace in the region picked, the first free one picked first and a full one greyed out', async () => {
+        actions.createOrganizationWorkspaceAction.mockResolvedValue({ ok: true, workspaceId: 9 })
+        await inConsole(<NewWorkspaceScreen email="" templates={[]} regions={[region('de', false), region('fi'), region('ca')]} />)
+        expect([radio('Germany').disabled, radio('Finland').getAttribute('aria-checked')]).toEqual([true, 'true'])
+        await type('#new-workspace-name', 'Globex')
+        await type('#new-workspace-email', 'Hank@Globex.test')
+        await click(radio('Canada'))
+        await submit()
+        expect((actions.createOrganizationWorkspaceAction.mock.calls[0] as [FormData])[0].get('region')).toBe('ca')
+    })
 
     it('creates a workspace with its credit, and reads the console again', async () => {
         actions.createOrganizationWorkspaceAction.mockResolvedValue({ ok: true, workspaceId: 9 })
         await create(undefined, '500')
         const [form, starting] = actions.createOrganizationWorkspaceAction.mock.calls[0] as [FormData, unknown]
-        expect([form.get('name'), form.get('adminEmail'), form.get('locale'), form.get('logoFile')]).toEqual(['Globex', 'hank@globex.test', 'en', null])
+        expect([form.get('name'), form.get('adminEmail'), form.get('locale'), form.get('logoFile'), form.get('region')]).toEqual(['Globex', 'hank@globex.test', 'en', null, null])
         expect(starting).toEqual({ credits: 500, requestId: expect.any(String) })
         expect(actions.loadOrganizationOverviewAction).toHaveBeenCalled()
         expect(container.querySelector('a[href="/organization/workspaces/9"]')).not.toBeNull()

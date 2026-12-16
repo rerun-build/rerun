@@ -29,6 +29,7 @@ curl https://app.rerun.build/api/organization/v1/workspaces \
     "name": "Acme Bakery",
     "externalId": "crm-4821",
     "locale": "en",
+    "region": "us",
     "credits": 50000,
     "members": [
       { "email": "lea@acme-bakery.com", "role": "admin", "notify": false }
@@ -47,6 +48,7 @@ curl https://app.rerun.build/api/organization/v1/workspaces \
 | `name` | The name of the workspace, 1 to 60 characters. Required |
 | `externalId` | Your own id for this client, up to 200 characters. Send it again on a retry: the second call answers the workspace already made, with `"replayed": true`, instead of a new one |
 | `locale` | The language of the workspace: `en`, `fr`, `es`, `pt`, `de`, `tr`, `ar`, `zh`, `zh-TW`, `he`, `ko`, `ro`, `uk` or `nl`. English when you leave it out. Any other value is refused |
+| `region` | Where its machine runs, by the `id` of a region of [List regions](/api/organization/reference/workspaces/list-regions) (`GET /regions`). Its machine is only ever taken in that region. A region with no machine free right now answers `422` with `refused` and the reason `regionUnavailable`; an unknown one answers `400` with `invalid_request`. Leave it out and the machine comes from any region |
 | `credits` | Credit moved from your reserve to the workspace, in whole credits (1 credit = $0.01). Leave it out and the workspace runs on its people's own Claude or ChatGPT plan |
 | `members` | Up to 50 people to invite, see [Invite without an email](#invite-without-an-email) |
 | `boxes` | Up to 20 Boxes, by name, 1 to 60 characters each, in the order they read on the board |
@@ -65,6 +67,7 @@ The call answers `201`:
     "locale": "en",
     "status": "active",
     "machine": "none",
+    "region": "us",
     "memberCount": 0,
     "coworkerCount": 0,
     "credit": { "usedMicros": 0, "leftMicros": 500000000, "given": true },
@@ -86,6 +89,7 @@ The call answers `201`:
 
 - `creditMoved: false` means the workspace exists but the credit could not move, for example because your reserve is short. Give it again with [Allocate credit](/api/organization/reference/credit/allocate-credit).
 - A replayed call (`"replayed": true`) creates nothing, invites nobody and starts no setup: `members` is empty.
+- `GET /regions` lists every region with `available: true` while a machine is free there. A workspace created with a region keeps it: a move to another size or a restore stays in it. Without one, `region` is `null` and its machine comes from any region, each time it needs one. A self-hosted install lists no region.
 - Past the number of workspaces your organization pays for, the call answers `409` with `workspace_limit_reached` and creates nothing. See [Workspaces you pay for](/api/organization/overview#workspaces-you-pay-for).
 
 ## Invite without an email

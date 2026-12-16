@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Geen: hun coworkers draaien op hun eigen Claude of ChatGPT.",
         "templates": "Templates",
-        "templatesHint": "Geïnstalleerd zodra de workspace klaarstaat. Elke template is een kopie."
+        "templatesHint": "Geïnstalleerd zodra de workspace klaarstaat. Elke template is een kopie.",
+        "region": "Regio",
+        "regionFull": "Hier is nu geen machine vrij",
+        "regionsFull": "In geen enkele regio is nu een machine vrij"
     },
     "detail": {
         "open": "Openen",

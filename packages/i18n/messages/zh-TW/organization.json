@@ -85,7 +85,10 @@
         },
         "noCreditHint": "無：他們的同事使用自己的 Claude 或 ChatGPT 執行。",
         "templates": "範本",
-        "templatesHint": "工作區設定完成後安裝。每個範本都是一份副本。"
+        "templatesHint": "工作區設定完成後安裝。每個範本都是一份副本。",
+        "region": "區域",
+        "regionFull": "此處暫無空閒機器",
+        "regionsFull": "所有區域暫無空閒機器"
     },
     "detail": {
         "open": "開啟",

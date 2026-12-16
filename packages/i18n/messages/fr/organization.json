@@ -85,7 +85,10 @@
         },
         "noCreditHint": "Aucun : leurs coworkers tournent sur leur propre Claude ou ChatGPT.",
         "templates": "Templates",
-        "templatesHint": "Installés une fois le workspace prêt. Chacun est une copie."
+        "templatesHint": "Installés une fois le workspace prêt. Chacun est une copie.",
+        "region": "Région",
+        "regionFull": "Aucune machine libre ici pour le moment",
+        "regionsFull": "Aucune région n’a de machine libre pour le moment"
     },
     "detail": {
         "open": "Ouvrir",

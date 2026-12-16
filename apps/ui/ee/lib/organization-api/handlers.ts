@@ -1,5 +1,6 @@
 import 'server-only'
 import { COWORKER_IMAGE_LIMIT, EMPTY_THEME, withChiefOfStaffOf, parseCoworkerImageLibrary, parseMachineSize, workspaceSetupSchema, type OrganizationApi, type OrganizationCoworkerImage, type OrganizationOperationName, type OrganizationView, type OrganizationWorkspace, type WorkspaceSetup } from '@rerun/contracts'
+import { listWorkspaceRegions } from '@rerun/cloud/engines'
 import type { z } from 'zod'
 
 import { workspaceActor } from '@/app/api/_auth/access'
@@ -112,6 +113,7 @@ function workspaceView(row: OrganizationWorkspaceRow, summary: OrganizationWorks
         coworkerCount: summary.coworkerCount,
         credit: { usedMicros: summary.usedMicros, leftMicros: summary.leftMicros, given: summary.creditGiven },
         setup: setupOf(row.organization_setup),
+        region: row.region,
     }
 }
 
@@ -206,11 +208,13 @@ export const ORGANIZATION_HANDLERS: { [N in OrganizationOperationName]: Handler<
         return { data: page.map((row, index) => workspaceView(row, summaries[index])), nextCursor: more && page.length > 0 ? String(page[page.length - 1].id) : null }
     },
 
+    listRegions: async () => ({ regions: (await listWorkspaceRegions()).map(({ id, country, city, timeZone, available }) => ({ id, country, city, timeZone, available })) }),
+
     createWorkspace: async ({ ctx }, { body }) => {
         // Models of its own spend the organization's money, as on the Models page: an owner's key, and
         // checked against the catalogue before anything is made.
         const models = body.models ? await checkWorkspaceModelSettings(ctx, body.models) : null
-        const created = await createOrganizationWorkspaceFor(ctx, { name: body.name, locale: body.locale, externalId: body.externalId ?? null, members: body.members }, body.credits ? { credits: body.credits, requestId: randomUuid() } : null)
+        const created = await createOrganizationWorkspaceFor(ctx, { name: body.name, locale: body.locale, externalId: body.externalId ?? null, region: body.region ?? null, members: body.members }, body.credits ? { credits: body.credits, requestId: randomUuid() } : null)
         if (!created.replayed && models) await saveWorkspaceModels(ctx, created.workspaceId, { settings: models })
         if (!created.replayed && (body.boxes.length > 0 || body.coworkers.length > 0 || body.templates.length > 0)) await startWorkspaceSetup(ctx, created.workspaceId, { boxes: body.boxes, coworkers: body.coworkers, templates: body.templates })
         const members = await Promise.all(created.invited.map(async email => ({ email, inviteUrl: await invitationUrl(ctx, created.workspaceId, email) })))

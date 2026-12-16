@@ -19,9 +19,12 @@ const DOCS_DIRECTORY = 'api/organization/reference'
 // (REST_ONLY of apps/ui/ee/lib/organization-api/mcp.ts).
 const REST_ONLY = new Set(['listWorkspaceTools', 'runWorkspaceTool'])
 
+// A first segment that belongs to another tag: the regions are read to create a workspace.
+const TAG_OF_ROOT = { usage: 'credit', regions: 'workspaces' }
+
 const TAGS = [
     { name: 'organization', label: 'Organization', description: 'The organization itself: its brand, its status, the workspaces it holds against the quantity paid for.' },
-    { name: 'workspaces', label: 'Workspaces', description: 'One workspace per client: create, read, rename, archive, restore and delete them.' },
+    { name: 'workspaces', label: 'Workspaces', description: 'One workspace per client: create, read, rename, archive, restore and delete them, and the regions their machines run in.' },
     { name: 'access', label: 'Access', description: 'What the clients of your workspaces may do: the defaults of the organization and the settings of each workspace.' },
     { name: 'models', label: 'Models', description: 'Where the coworkers of your workspaces get their models (the Rerun credit or your own OpenRouter key), your catalogue, and the models, cap and key of each workspace.' },
     { name: 'members', label: 'Members', description: 'The people of a client workspace and their pending invitations.' },
@@ -36,7 +39,7 @@ const TAGS = [
 
 function tagOf(route) {
     const [first, , third] = route.split('/').filter(Boolean)
-    if (first !== 'workspaces') return first === 'usage' ? 'credit' : first
+    if (first !== 'workspaces') return TAG_OF_ROOT[first] ?? first
     if (third === undefined || third === 'archive' || third === 'restore' || third === 'resize') return 'workspaces'
     if (third === 'invitations') return 'members'
     if (third === 'usage') return 'credit'
