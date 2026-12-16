@@ -185,7 +185,7 @@ describe('installService on an app the Vault already holds (RER-438)', () => {
     it('logs a new account typed for the coworker as added to the Vault, and an entry still waiting for its sign-in as nothing yet', async () => {
         vi.mocked(compileIntoVault).mockResolvedValueOnce({ toolNames: ['linear'], oauth: null, managed: null, composio: null, app: null, item: { id: 'item-1' } } as never)
         await installService('agent-1', 'linear', { TOKEN: 'secret' }, 'key')
-        expect(recordVaultAdded).toHaveBeenCalledWith(expect.anything(), { id: 'item-1' }, expect.anything())
+        expect(recordVaultAdded).toHaveBeenCalledWith(expect.anything(), { id: 'item-1' }, expect.anything(), false)
         vi.mocked(recordVaultAdded).mockClear()
         await installService('agent-1', 'linear', {}, 'oauth')
         expect(recordVaultAdded).not.toHaveBeenCalled()
