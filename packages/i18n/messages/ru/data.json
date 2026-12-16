@@ -1,0 +1,129 @@
+{
+    "browser": {
+        "tableNotFound": "Таблица не найдена",
+        "deleteRowsFailed": "Не удалось удалить строки",
+        "saveRowFailed": "Не удалось сохранить строку",
+        "deleteTableFailed": "Не удалось удалить таблицу",
+        "purgeTableFailed": "Не удалось очистить таблицу",
+        "addViewFailed": "Не удалось добавить представление",
+        "deleteViewFailed": "Не удалось удалить представление",
+        "saveWidthFailed": "Не удалось сохранить ширину столбца",
+        "unavailable": "База данных недоступна",
+        "tryAgain": "Повторить",
+        "rowCount": "{count, plural, one {{total} строка} few {{total} строки} many {{total} строк} other {{total} строки}}",
+        "rowCountFound": "{count, plural, one {Найдена {total} строка} few {Найдено {total} строки} many {Найдено {total} строк} other {Найдено {total} строки}}",
+        "noRows": "Нет строк",
+        "noSearchMatch": "Нет строк по этому запросу.",
+        "tableEmpty": "Таблица пуста."
+    },
+    "pagination": {
+        "count": "Всего <value>{count}</value>",
+        "rowsPerPage": "Строк на странице",
+        "perPage": "{size} на странице",
+        "range": "{range} из {total}",
+        "firstPage": "Первая страница",
+        "previousPage": "Предыдущая страница",
+        "nextPage": "Следующая страница",
+        "lastPage": "Последняя страница"
+    },
+    "toolbar": {
+        "selected": "{count, plural, one {Выбрана #} few {Выбрано #} many {Выбрано #} other {Выбрано #}}",
+        "deleteRowTitle": "Удалить строку?",
+        "deleteRowsTitle": "Удалить строки: {count}?",
+        "deleteRowDescription": "Строка будет удалена из таблицы навсегда. Это нельзя отменить.",
+        "deleteRowsDescription": "Строки будут удалены из таблицы навсегда. Это нельзя отменить.",
+        "delete": "Удалить",
+        "clearSelection": "Снять выбор",
+        "search": "Поиск",
+        "searchRows": "Поиск по строкам",
+        "clearSearch": "Очистить поиск",
+        "tableActions": "Действия с таблицей",
+        "export": "Экспорт",
+        "purgeTable": "Очистить таблицу",
+        "deleteTable": "Удалить таблицу"
+    },
+    "viewBar": {
+        "allRows": "Все строки",
+        "viewOptions": "Параметры: {name}",
+        "editView": "Изменить представление",
+        "deleteView": "Удалить представление",
+        "addView": "Добавить представление",
+        "addNewView": "Добавить новое представление",
+        "expand": "Развернуть",
+        "deleteViewTitle": "Удалить представление «{name}»?",
+        "deleteViewDescription": "Удалится только представление. Строки таблицы останутся."
+    },
+    "layouts": {
+        "table": "Таблица",
+        "list": "Список",
+        "gallery": "Галерея",
+        "board": "Доска"
+    },
+    "table": {
+        "selectAllRows": "Выбрать все строки на странице",
+        "selectRow": "Выбрать строку",
+        "sources": "Источники",
+        "resizeColumn": "Изменить ширину: {column}",
+        "openRow": "Открыть строку"
+    },
+    "cell": {
+        "yes": "Да",
+        "no": "Нет"
+    },
+    "board": {
+        "moveFailed": "Не удалось переместить строку",
+        "unavailable": "Доска недоступна",
+        "showMore": "Показать ещё {count}"
+    },
+    "sources": {
+        "verdicts": {
+            "verified": {
+                "label": "Подтверждён",
+                "detail": "Почтовый ящик существует"
+            },
+            "unconfirmed": {
+                "label": "Не подтверждён",
+                "detail": "Почтовый ящик не подтверждён"
+            },
+            "invalid": {
+                "label": "Недействителен",
+                "detail": "Почтового ящика не существует"
+            }
+        },
+        "openSource": "Открыть источник",
+        "verified": "Подтверждено",
+        "row": "Строка",
+        "cellLabel": "Источники: {names}"
+    },
+    "shared": {
+        "emptyTitle": "Общих таблиц пока нет",
+        "emptyDescription": "Все коллеги рабочего пространства читают эту базу и пишут в неё. Когда им нужна общая запись (каталог, очередь, список для нескольких коллег), они создают здесь таблицы, которые вы можете открыть в любой момент.",
+        "unreachable": "Не удалось связаться с машиной этого рабочего пространства."
+    },
+    "attachments": {
+        "title": "Файлы",
+        "privacy": "Эти файлы видят только участники рабочего пространства",
+        "summary": "Проверено {verified} из {total} · только для участников",
+        "request": "Запросить файл",
+        "requestPlaceholder": "Назовите нужный файл",
+        "add": "Добавить",
+        "upload": "Загрузить",
+        "drop": "Перетащите записи экрана, фото или PDF",
+        "browse": "Обзор",
+        "dropOverlay": "Отпустите, чтобы прикрепить к строке",
+        "unsupported": "К строке можно прикрепить только записи экрана, фото и PDF.",
+        "uploadFailed": "Не удалось загрузить файл.",
+        "waiting": "Ждём файл",
+        "uploading": "Загрузка · {percent}%",
+        "fileMeta": "{size} · {name}",
+        "download": "Скачать",
+        "remove": "Удалить",
+        "more": "Другие действия",
+        "status": {
+            "requested": "Запрошен",
+            "received": "Получен",
+            "verified": "Проверен",
+            "change": "Изменить статус"
+        }
+    }
+}

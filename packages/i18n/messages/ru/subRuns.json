@@ -1,0 +1,30 @@
+{
+    "untitledTask": "Субколлега {index}",
+    "untitledAgent": "Коллега",
+    "trouble": {
+        "stalled": "{count, plural, one {# завис} few {# зависли} many {# зависли} other {# зависли}}",
+        "failing": "{count, plural, one {# с ошибками} few {# с ошибками} many {# с ошибками} other {# с ошибками}}"
+    },
+    "progress": {
+        "step": "Шаг {steps}",
+        "calls": "{count, plural, =0 {# вызовов} one {# вызов} few {# вызова} many {# вызовов} other {# вызова}}"
+    },
+    "headline": {
+        "messageSent": "Сообщение отправлено: {name}",
+        "calling": "Обращение к {name}",
+        "callFailed": "{name}: ошибка",
+        "callStopped": "{name}: остановлено",
+        "callAnswered": "{name} ответил(а)",
+        "building": "Создаём: {name}",
+        "buildFailed": "Не удалось создать: {name}",
+        "built": "Создан(а): {name}",
+        "buildingTeam": "Собираем вашу команду · {count, plural, =0 {# коллег} one {# коллега} few {# коллеги} many {# коллег} other {# коллеги}}",
+        "delegating": "Делегируем · {count, plural, =0 {# задач} one {# задача} few {# задачи} many {# задач} other {# задачи}}",
+        "doneOfTotal": "Готово: {done} из {total}",
+        "coworkersBuilt": "Создано: {count, plural, =0 {# коллег} one {# коллега} few {# коллеги} many {# коллег} other {# коллеги}}",
+        "openFromBoard": "Откройте на доске",
+        "tasksDone": "Выполнено: {count, plural, =0 {# задач} one {# задача} few {# задачи} many {# задач} other {# задачи}}",
+        "doneAndFailed": "Готово: {done} · ошибок: {failed}",
+        "doneAndStopped": "Готово: {done} · остановлено: {stopped}"
+    }
+}

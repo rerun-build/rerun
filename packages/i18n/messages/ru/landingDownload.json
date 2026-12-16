@@ -1,0 +1,68 @@
+{
+    "title": "Скачайте приложение Rerun для компьютера",
+    "eyebrow": "Приложение для компьютера",
+    "headline": "Rerun на вашем компьютере",
+    "description": "Ваши коллеги в отдельном окне: с уведомлениями, значком в строке меню или в системном трее и быстрым вопросом.",
+    "mac": "Скачать для macOS",
+    "windows": "Скачать для Windows",
+    "linux": "Скачать для Linux",
+    "allPlatforms": "Все платформы",
+    "alternatives": {
+        "macIntel": "Скачать для Mac с Intel",
+        "macAppleSilicon": "Скачать для Mac с Apple Silicon",
+        "windowsArm64": "Скачать для Windows на Arm",
+        "windowsX64": "Скачать для Windows x64"
+    },
+    "beta": "Бета",
+    "webApp": "Rerun работает и в браузере: <link>откройте веб-версию</link>.",
+    "platforms": {
+        "label": "Скачать",
+        "title": "macOS, Windows и Linux",
+        "mac": {
+            "name": "macOS",
+            "requirements": "macOS 13 и новее, Apple Silicon и Intel.",
+            "appleSilicon": "Apple Silicon",
+            "intel": "Intel"
+        },
+        "windows": {
+            "name": "Windows",
+            "requirements": "Windows 10 и новее, x64 и Arm.",
+            "warning": "Приложение для Windows пока не подписано. Если Windows покажет «Windows защитила ваш компьютер», нажмите «Подробнее», затем «Выполнить в любом случае».",
+            "x64": "x64",
+            "arm64": "Arm"
+        },
+        "linux": {
+            "name": "Linux",
+            "requirements": "x64. AppImage работает в большинстве дистрибутивов и обновляется сам.",
+            "appImage": "AppImage",
+            "deb": ".deb (Debian, Ubuntu)",
+            "rpm": ".rpm (Fedora, openSUSE)"
+        }
+    },
+    "features": {
+        "label": "Что добавляет приложение",
+        "title": "Всё из Rerun в одном касании",
+        "notifications": {
+            "title": "Уведомления, которые возвращают вас",
+            "body": "Коллеги найдут вас, даже когда вы в другом приложении, а по клику откроется разговор."
+        },
+        "quickAsk": {
+            "title": "Быстрый вопрос",
+            "body": "⌘⇧Space на Mac, Ctrl+Shift+Space в Windows и Linux: задайте вопрос своему Chief of Staff из любого приложения, а ответ будет ждать в Rerun."
+        },
+        "always": {
+            "title": "Всегда на связи",
+            "body": "Если закрыть окно, Rerun останется в строке меню или в трее, а на значке будет число того, что вас ждёт."
+        }
+    },
+    "section": {
+        "title": "Скачайте Rerun",
+        "lead": "Ваши коллеги на компьютере и в кармане. Подключите ChatGPT, Claude или OpenCode один раз и следите за ними откуда угодно.",
+        "macMeta": "macOS 13+ · Apple Silicon и Intel",
+        "windowsMeta": "Windows 10+ · x64 и Arm",
+        "linuxMeta": "x64 · AppImage",
+        "iphone": "iPhone",
+        "android": "Android",
+        "phoneMeta": "Ваши коллеги в кармане"
+    }
+}

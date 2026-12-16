@@ -1,0 +1,144 @@
+{
+    "contextMenu": {
+        "newCoworker": "Новый коллега",
+        "rename": "Переименовать",
+        "share": "Поделиться",
+        "duplicate": "Дублировать",
+        "saveAsTemplate": "Сохранить как шаблон",
+        "moveToBox": "Переместить в Box",
+        "noOtherBox": "Нет других Box под вашим управлением",
+        "delete": "Удалить",
+        "manageAccess": "Управление доступом",
+        "boxAccessAdminOnly": "Менять доступ к Box может только администратор",
+        "manageReason": "Это может сделать только администратор или менеджер этого Box",
+        "untitledBox": "Box без названия",
+        "thisCoworker": "этого коллегу"
+    },
+    "toolbar": {
+        "placementPrompt": "Разместите {name} в Box",
+        "placementPromptDefault": "Разместите коллегу в Box",
+        "placementProgress": "Коллега {current} из {total}",
+        "newCoworker": "Новый коллега",
+        "template": "Шаблон",
+        "create": "Создать",
+        "search": "Поиск",
+        "unplaced": "Не размещено: {count}"
+    },
+    "isoBoard": {
+        "boxCta": "Шаблоны для {name}",
+        "boxCtaFallback": "Смотреть шаблоны",
+        "recruitFirst": "Нажмите, чтобы нанять первого коллегу",
+        "createBox": "Нажмите, чтобы создать Box",
+        "settingUpTemplate": "Настраиваю {title}…",
+        "settingUpCoworker": "Настраиваю вашего коллегу…",
+        "installTemplate": "Нажмите, чтобы установить {title}",
+        "addBoxOnSide": "Добавить Box с этой стороны",
+        "numberedBox": "{number} · {name}",
+        "keys": {
+            "wholeBoard": "Вся доска",
+            "noBox": "Нет Box {number}"
+        }
+    },
+    "discoveries": {
+        "statusDigging": "Знакомимся с {name}",
+        "statusDone": "{name} в двух словах",
+        "found": "Найдено: {count}",
+        "sources": {
+            "website": "Ваш сайт",
+            "domain": "Ваш домен",
+            "registry": "Публичный реестр",
+            "web": "Интернет"
+        },
+        "teasers": {
+            "profile": "Читаю {domain}…",
+            "stack": "Заглядываю под капот {domain}…",
+            "dns": "Проверяю, как устроена ваша почта…",
+            "registry": "Ищу вас в публичном реестре…",
+            "site": "Читаю все страницы {domain}…",
+            "search": "Ищу в интернете {name}…",
+            "linkedinPerson": "Ищу вас в LinkedIn…",
+            "linkedinCompany": "Ищу {name} в LinkedIn…",
+            "googleBusiness": "Читаю ваши отзывы в Google…",
+            "catalog": "Просматриваю магазин {domain}…",
+            "synthesis": "Собираю всё вместе…"
+        },
+        "cards": {
+            "identity": {
+                "title": "Нашли вас"
+            },
+            "audience": {
+                "title": "Кому вы продаёте"
+            },
+            "tools": {
+                "title": "Замеченные инструменты"
+            },
+            "mail": {
+                "title": "Ваша почта",
+                "runsOn": "Почта работает на <b>{provider}</b>"
+            },
+            "social": {
+                "title": "Где вы присутствуете"
+            },
+            "brand": {
+                "title": "Ваш бренд"
+            },
+            "registry": {
+                "title": "По документам",
+                "since": "С <b>{year}</b> года",
+                "people": "Сотрудников: <b>{headcount}</b>"
+            },
+            "person": {
+                "title": "{firstName}, это вы?"
+            },
+            "linkedin": {
+                "title": "Ваша страница в LinkedIn",
+                "followers": "подписчиков",
+                "team": "в команде"
+            },
+            "reviews": {
+                "title": "Что говорят клиенты",
+                "count": "Отзывов в Google: <n>{count}</n>"
+            },
+            "products": {
+                "title": "Что вы продаёте"
+            },
+            "competitors": {
+                "title": "Ваши конкуренты"
+            },
+            "customers": {
+                "title": "Кто уже покупает"
+            },
+            "brain": {
+                "title": "Company Brain",
+                "pages": "{count, plural, one {# страница} few {# страницы} many {# страниц} other {# страницы}}, которые ваши коллеги читают перед началом работы",
+                "productsAndCompetitors": "+ {products, plural, one {# продукт} few {# продукта} many {# продуктов} other {# продукта}}, {competitors, plural, one {# конкурент} few {# конкурента} many {# конкурентов} other {# конкурента}}",
+                "productsOnly": "+ {products, plural, one {# продукт} few {# продукта} many {# продуктов} other {# продукта}}",
+                "competitorsOnly": "+ {competitors, plural, one {# конкурент} few {# конкурента} many {# конкурентов} other {# конкурента}}"
+            }
+        }
+    },
+    "boardToasts": {
+        "createdInactive": "«{name}» создан, но неактивен",
+        "createdInactiveHint": "В вашем тарифе нет свободного места для коллеги. Включите его на панели коллеги.",
+        "addFailed": "Не удалось добавить коллегу",
+        "lookFailed": "Не удалось изменить внешний вид коллеги",
+        "duplicateFailed": "Не удалось дублировать коллегу",
+        "importFailed": "Не удалось импортировать шаблон",
+        "importInterrupted": "Импорт прерван",
+        "importInterruptedHint": "Проверьте свою машину, прежде чем импортировать снова.",
+        "moveAgentFailed": "Не удалось переместить коллегу",
+        "moveBoxFailed": "Не удалось переместить Box",
+        "renameAgentFailed": "Не удалось переименовать коллегу",
+        "renameBoxFailed": "Не удалось переименовать Box",
+        "resizeBoxFailed": "Не удалось изменить размер Box",
+        "markReadFailed": "Не удалось отметить как прочитанное",
+        "deleteBoxFailed": "Не удалось удалить Box",
+        "checkConnection": "Проверьте подключение и попробуйте ещё раз.",
+        "shareLinkGone": "Эта ссылка больше недоступна",
+        "prepareBoxFailed": "Не удалось подготовить Box",
+        "startCoworkerFailed": "Не удалось запустить коллегу",
+        "placeOutsideBox": "Нажмите на свободное место внутри Box",
+        "placeOnTakenSpot": "Это место занято. Выберите свободное.",
+        "placeInBox": "Нажмите на свободное место в {box}"
+    }
+}

@@ -1,0 +1,44 @@
+{
+    "group": {
+        "steps": "{count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}",
+        "stepsWithFailures": "{count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}, ошибок: {failed}",
+        "failed": "Ошибок: {failed}"
+    },
+    "tool": {
+        "input": "Входные данные",
+        "error": "Ошибка",
+        "output": "Результат",
+        "completedInMs": "Выполнено за {ms} мс",
+        "completedInSeconds": "Выполнено за {seconds} с",
+        "tableAction": "{action, select, created {Таблица создана} updated {Таблица обновлена} other {Таблица прочитана}}"
+    },
+    "reasoning": {
+        "thinking": "Думаю...",
+        "thought": "Размышление"
+    },
+    "compaction": {
+        "running": "Сжимаю контекст…",
+        "failed": "Не удалось сжать контекст",
+        "done": "Контекст сжат",
+        "summarized": "Подытожено сообщений: {count}",
+        "recovered": "Освобождено ~{count} токенов"
+    },
+    "subRun": {
+        "failures": "{count, plural, one {# ошибка} few {# ошибки} many {# ошибок} other {# ошибки}}",
+        "idle": "Простой {minutes} мин",
+        "stop": "Остановить задачу",
+        "failed": "Ошибка",
+        "stopped": "Остановлено, частичный результат сохранён",
+        "stoppedWithRun": "Остановлено вместе с запуском",
+        "earlier": "+{count} ранее",
+        "verbs": {
+            "web_search": "Ищу {summary}",
+            "web_fetch": "Читаю {summary}",
+            "browser_navigate": "Открываю {summary}",
+            "shell_exec": "Выполняю {summary}",
+            "fs_read": "Читаю {summary}",
+            "fs_write": "Записываю {summary}",
+            "fs_edit": "Редактирую {summary}"
+        }
+    }
+}

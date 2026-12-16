@@ -1,0 +1,62 @@
+{
+    "seo": {
+        "metaTitle": "Блог Rerun: гайды по ИИ-агентам, сравнения, новости",
+        "pagedTitle": "Блог Rerun: гайды по ИИ-агентам и новости (стр. {page})",
+        "metaDescription": "Практические гайды по ИИ-агентам, честные сравнения инструментов, которые выбирают между собой, и наши релизы от команды Rerun.",
+        "blogName": "Блог Rerun",
+        "home": "Главная"
+    },
+    "index": {
+        "eyebrow": "Гайды, инженерия и новости продукта",
+        "title": "Блог и обновления",
+        "lede": "Как создавать коллег, запускать их и следить за ними: практические гайды, технические разборы и новости продукта от команды Rerun.",
+        "empty": "Здесь пока нет статей.",
+        "latestLabel": "Новое",
+        "latestTitle": "Последнее от команды.",
+        "latestInCategory": "Последнее в разделе «{category}».",
+        "moreArticles": "Ещё статьи.",
+        "categoryArticles": "Статьи: {category}.",
+        "pageLabel": "Страница {page}",
+        "all": "Все",
+        "readArticle": "Читать статью"
+    },
+    "categories": {
+        "Product": "Продукт",
+        "Engineering": "Инженерия",
+        "Tutorials": "Руководства",
+        "Company": "Компания"
+    },
+    "pagination": {
+        "label": "Страницы блога",
+        "previous": "Назад",
+        "next": "Вперёд"
+    },
+    "article": {
+        "breadcrumb": "Навигационная цепочка",
+        "blog": "Блог",
+        "readingTime": "{minutes} мин чтения",
+        "faq": "Частые вопросы",
+        "writtenBy": "Автор",
+        "backToBlog": "Назад в блог",
+        "ctaTitle": "Поручите это коллеге",
+        "ctaBody": "Создайте его за минуты и смотрите, как он работает.",
+        "ctaButton": "Начать бесплатно",
+        "compare": "Сравнить Rerun",
+        "compareWith": "Rerun и {competitor}",
+        "related": "Похожие статьи",
+        "onThisPage": "На этой странице",
+        "shareX": "Rerun в X",
+        "shareLinkedIn": "Rerun в LinkedIn",
+        "copyLink": "Копировать ссылку",
+        "summarizeWith": "Пересказать в",
+        "summarizePrompt": "Перескажи и проанализируй главные мысли из {url}",
+        "copyCode": "Копировать код",
+        "prompt": "Промпт",
+        "showFullPrompt": "Показать весь промпт",
+        "collapse": "Свернуть"
+    },
+    "feed": {
+        "title": "Блог Rerun",
+        "description": "Гайды, инженерные заметки и новости продукта от команды Rerun."
+    }
+}

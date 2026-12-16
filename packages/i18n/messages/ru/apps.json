@@ -1,0 +1,256 @@
+{
+    "menu": {
+        "label": "Приложения"
+    },
+    "linkedToRerun": "{provider} связан с {brand}",
+    "slotPrice": {
+        "monthly": "{price}/мес.",
+        "yearly": "{price}/год"
+    },
+    "blocked": {
+        "notSubscribed": "Сначала оформите подписку на {brand}",
+        "paused": "Ваше рабочее пространство приостановлено",
+        "trialSlot": "Пробный период включает один слот {provider}. Перейдите на другой тариф, чтобы добавить ещё.",
+        "lifetimeTrialSlot": "Бесплатный пробный период включает один слот {provider}. Добавить ещё можно после его окончания.",
+        "adminOnly": "Платными приложениями может управлять только администратор"
+    },
+    "slots": {
+        "footer": "<b>Занято {used} из {total, plural, one {# слота} few {# слотов} many {# слотов} other {# слота}}</b>, {description}",
+        "subscriberTrial": "первый бесплатно до {date}, затем {price}",
+        "workspaceTrial": "0 $ в пробный период, затем оплата вместе с тарифом",
+        "paid": "по {price} за слот, оплата вместе с тарифом",
+        "lifetime": "по {price} за слот, оплата помесячно",
+        "lifetimeTrial": "бесплатно в пробный период, затем по {price} за слот",
+        "lifetimeEnding": "они закончатся {date}"
+    },
+    "offer": {
+        "subscriberTrial": {
+            "headline": "Бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+            "detail": "Затем {price} за аккаунт, оплата вместе с тарифом"
+        },
+        "workspaceTrial": {
+            "headline": "0 $ в пробный период",
+            "detail": "Затем {price} за аккаунт, оплата вместе с тарифом"
+        },
+        "lifetimeTrial": {
+            "detail": "Затем {price} за аккаунт, оплата помесячно"
+        },
+        "freeSlot": {
+            "headline": "Слот ждёт вас",
+            "detail": "Он уже входит в ваш тариф",
+            "detailLifetime": "Уже входит в ваши ежемесячные слоты",
+            "detailLifetimeEnding": "Ваши слоты закончатся {date}"
+        },
+        "buySlot": {
+            "headline": "{price} за аккаунт",
+            "detail": "Добавится к тарифу, оплата сегодня за остаток периода"
+        },
+        "lifetimeSlot": {
+            "detail": "Оплата помесячно, отдельно от пожизненного тарифа"
+        },
+        "perCoworker": {
+            "subscriberTrial": "Затем {price} за коллегу, оплата вместе с тарифом",
+            "workspaceTrial": "Затем {price} за коллегу, оплата вместе с тарифом",
+            "lifetimeTrial": "Затем {price} за коллегу, оплата помесячно",
+            "buySlot": "{price} за коллегу"
+        }
+    },
+    "connectHint": {
+        "reconnect": "Войдите снова как {label}",
+        "subscriberTrial": "Бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}, затем {price}",
+        "workspaceTrial": "0 $ в пробный период, затем {price} с тарифом",
+        "default": "Аккаунт, от имени которого работают ваши коллеги"
+    },
+    "addSlot": {
+        "title": "Добавить слот {provider}?",
+        "description": "{price} добавится к вашему тарифу. Сегодня спишем оплату за остаток текущего периода.",
+        "descriptionLifetime": "{price} добавится к вашим ежемесячным слотам. Сегодня спишем оплату за остаток месяца.",
+        "confirm": "Добавить слот",
+        "button": "Добавить слот",
+        "startTrial": "Начать бесплатный период"
+    },
+    "intro": {
+        "connect": "Подключить {provider}"
+    },
+    "presentation": {
+        "pitch": {
+            "linkedin": "Ваши коллеги ищут клиентов из вашего аккаунта LinkedIn: пишут, знакомятся и ведут переписку за вас.",
+            "whatsapp": "Ваши коллеги отвечают с вашего номера WhatsApp: читают переписку, отвечают и напоминают о себе за вас.",
+            "slack": "Ваши коллеги заходят в Slack под своими именами. Их можно упомянуть или написать им в личные сообщения."
+        },
+        "capabilities": {
+            "linkedinMessages": {
+                "title": "Сообщения и приглашения",
+                "text": "Пишет потенциальным клиентам и напоминает о себе в рамках дневных лимитов LinkedIn."
+            },
+            "linkedinSearch": {
+                "title": "Поиск и чтение профилей",
+                "text": "Находит нужных людей и читает их профиль перед тем, как написать."
+            },
+            "linkedinReplies": {
+                "title": "Просыпается по ответу",
+                "text": "Ответ или принятое приглашение сразу запускает коллегу."
+            },
+            "whatsappReplies": {
+                "title": "Ответы и напоминания",
+                "text": "Отвечает тем, кто вам пишет, текстом, файлами и голосовыми сообщениями."
+            },
+            "whatsappMessages": {
+                "title": "Просыпается по сообщению",
+                "text": "Новое сообщение сразу запускает коллегу."
+            },
+            "whatsappCareful": {
+                "title": "Бережно к вашему номеру",
+                "text": "Соблюдает дневные лимиты WhatsApp и не пишет незнакомым."
+            },
+            "slackProfile": {
+                "title": "Свой профиль",
+                "text": "Каждый коллега это приложение в вашем Slack со своим именем и лицом."
+            },
+            "slackThreads": {
+                "title": "Отвечает в треде",
+                "text": "Упоминание или личное сообщение запускает коллегу, ответ приходит в тот же тред."
+            },
+            "slackApprovals": {
+                "title": "Вопросы в виде кнопок",
+                "text": "Согласования и вопросы приходят кнопками, а переписка есть и в {brand}."
+            }
+        }
+    },
+    "accounts": {
+        "pausedAlert": "Ваше рабочее пространство приостановлено, поэтому аккаунты {provider} вышли из системы. Возобновите пространство и подключите их снова.",
+        "freeSlot": "Свободный слот",
+        "freeSlotHint": {
+            "subscriberTrial": "Подключите аккаунт, бесплатно на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+            "workspaceTrial": "Подключите аккаунт, 0 $ в пробный период",
+            "default": "Подключите аккаунт {provider}, чтобы занять слот",
+            "slack": "Добавьте коллегу в Slack, чтобы занять слот"
+        },
+        "addAnother": "Добавить ещё аккаунт",
+        "addAnotherCoworker": "Добавить ещё коллегу",
+        "addAnotherHint": "Добавит слот за {price} к вашему тарифу",
+        "addAnotherHintLifetime": "Добавит слот за {price}",
+        "status": {
+            "connected": "Готов",
+            "needsReconnect": "Войдите снова",
+            "paused": "Приостановлен",
+            "connecting": "Подключение",
+            "disconnected": "Отключён"
+        },
+        "summary": {
+            "signedOutWhilePaused": "Вышел из системы, пока пространство было приостановлено",
+            "signedOut": "{provider} вывел этот аккаунт из системы",
+            "rateLimited": "Отдыхает сутки: {provider} попросил снизить темп",
+            "unpaid": "Слот не оплачен",
+            "unused": "Пока ни один коллега его не использует. Выберите его в разделе «Сервисы» коллеги.",
+            "usedBy": "Использует: {names}",
+            "slackIn": "В Slack",
+            "slackWaiting": "Ждёт разрешения в Slack",
+            "slackRemoved": "Удалён из Slack, разрешите снова"
+        },
+        "defaultName": "Аккаунт {provider}",
+        "reconnect": "Подключить снова",
+        "resume": "Возобновить",
+        "disconnectLabel": "Отключить {name}",
+        "routing": "Кто отвечает в {name}",
+        "routingTooltip": "Кто отвечает",
+        "disconnectTitle": "Отключить {name}?",
+        "disconnectDescription": "Его коллеги сразу потеряют инструменты {provider}. Слот останется в вашем тарифе, пока вы не удалите его в разделе «Оплата».",
+        "disconnectDescriptionLifetime": "Его коллеги сразу потеряют инструменты {provider}. Слот останется за вами, пока вы не вернёте его здесь.",
+        "disconnect": "Отключить",
+        "disconnectTooltip": "Отключить этот аккаунт",
+        "giveBack": "Вернуть",
+        "giveBackTitle": "Вернуть этот слот {provider}?",
+        "giveBackDescription": "Со следующего продления он не оплачивается, а до тех пор остаётся доступным."
+    },
+    "success": {
+        "connectedIcon": "{provider} подключён",
+        "title": "{app} включён",
+        "body": "<b>{label}</b> подключён. Выберите его в разделе «Сервисы» коллеги, чтобы он начал работать.",
+        "bodySlack": "<b>{label}</b> теперь в вашем Slack. Напишите ему в личные сообщения или пригласите в канал и упомяните.",
+        "yourAccount": "Ваш аккаунт",
+        "done": "Готово"
+    },
+    "linkedin": {
+        "method": {
+            "password": "Почта и пароль",
+            "cookie": "Cookie сессии"
+        },
+        "cookieLabel": "Cookie сессии (li_at)",
+        "cookieHelp": "Для аккаунта, в который вы входите через Google или Apple. Скопируйте cookie li_at сайта linkedin.com из браузера.",
+        "emailLabel": "Почта LinkedIn",
+        "emailPlaceholder": "jane@company.com",
+        "passwordLabel": "Пароль LinkedIn",
+        "passwordPlaceholder": "Ваш пароль LinkedIn",
+        "signInFrom": "Войти из",
+        "signInFromHelp": "LinkedIn доверяет входу из страны, откуда вы обычно работаете.",
+        "searchCountry": "Найти страну",
+        "noCountry": "Страна не найдена",
+        "neverStored": "{brand} никогда не хранит ваш пароль и cookie.",
+        "connect": "Подключить",
+        "approval": {
+            "figureLabel": "Телефон с запросом на вход и подсвеченной кнопкой подтверждения",
+            "title": "Подтвердите на телефоне",
+            "body": "LinkedIn отправил запрос на вход на ваш телефон. Откройте приложение LinkedIn и нажмите <b>Да</b>.",
+            "approved": "Я подтвердил(а)",
+            "polling": "Ждём вашего подтверждения",
+            "slow": "Всё ещё ничего? Проверьте приложение LinkedIn и нажмите ниже."
+        },
+        "code": {
+            "title": "Введите код",
+            "description": "{length}-значный код {where}.",
+            "where": {
+                "authenticator": "из вашего приложения-аутентификатора",
+                "sentTo": "который LinkedIn отправил на {sentTo}",
+                "sms": "который LinkedIn отправил в SMS",
+                "email": "который LinkedIn отправил по почте"
+            },
+            "resend": "Отправить новый код",
+            "verify": "Проверить"
+        }
+    },
+    "whatsapp": {
+        "connect": {
+            "phoneLabel": "Номер WhatsApp",
+            "invalidPhone": "Это не похоже на полный номер телефона.",
+            "linkBy": "Способ привязки",
+            "linkByQr": "Вы сканируете показанный здесь код телефоном.",
+            "linkByCode": "Если эта страница открыта на самом телефоне: вы вводите код в WhatsApp.",
+            "method": {
+                "qr": "Сканировать QR-код",
+                "code": "Ввести код"
+            },
+            "linkedDevice": "{brand} подключается как связанное устройство, как WhatsApp Web. Ваш телефон продолжает работать как обычно.",
+            "submit": "Получить код"
+        },
+        "link": {
+            "steps": {
+                "open": "Откройте WhatsApp на телефоне",
+                "settings": "Настройки, затем «Связанные устройства», затем «Привязка устройства»",
+                "pointQr": "Наведите телефон на этот код",
+                "typeCode": "Нажмите «Привязать по номеру телефона» и введите этот код"
+            },
+            "expiredTitle": "Срок действия кода истёк",
+            "scanTitle": "Отсканируйте в WhatsApp",
+            "typeTitle": "Введите этот код в WhatsApp",
+            "expiredBody": "Код действует три минуты. Запросите новый и сразу привяжите телефон.",
+            "onPhone": "На телефоне <b>{phone}</b>",
+            "waiting": "Ждём телефон",
+            "switchToCode": "Ввести код вместо этого",
+            "switchToQr": "Сканировать QR-код вместо этого",
+            "newCode": "Новый код",
+            "codeLabel": "Код {code}",
+            "qrAlt": "QR-код для привязки WhatsApp"
+        }
+    },
+    "managed": {
+        "slots": "предоставлено: {organization}",
+        "given": "Предоставлено: {organization}",
+        "full": "Все аккаунты используются",
+        "fullCoworkers": "Все слоты Slack заняты",
+        "askMore": "Попросите {organization} добавить аккаунт",
+        "askMoreCoworker": "Попросите {organization} добавить ещё слот Slack",
+        "disconnectDescription": "Его коллеги сразу потеряют инструменты {provider}. Место останется свободным для другого аккаунта.",
+        "disconnectDescriptionCoworker": "Он сразу покинет ваш Slack. Его слот останется свободным для другого коллеги."
+    }
+}

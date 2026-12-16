@@ -1,0 +1,551 @@
+{
+    "close": "Закрыть",
+    "chat": {
+        "actionApproval": {
+            "title": "Нужно подтверждение",
+            "previous": "Предыдущее подтверждение",
+            "next": "Следующее подтверждение",
+            "decline": "Не сейчас",
+            "explain": "Объяснить",
+            "approve": "Подтвердить",
+            "approved": "Подтверждено"
+        },
+        "alert": {
+            "title": "Уведомление",
+            "markAsRead": "Отметить прочитанным",
+            "heldTitle": "Сообщение задержано",
+            "heldMessage": "Сообщение похоже на скрытые указания для коллеги, поэтому его не выполнили. Прочитайте его выше и запускайте, только если доверяете отправителю.",
+            "runAnyway": "Всё равно выполнить"
+        },
+        "approval": {
+            "title": "Нужно подтверждение: {label}",
+            "responded": "Ответ: <b>{choice}</b>",
+            "choices": {
+                "once": "Разрешить один раз",
+                "session": "На эту сессию",
+                "always": "Всегда",
+                "deny": "Запретить"
+            }
+        },
+        "decline": {
+            "placeholder": "Почему нет? (необязательно)",
+            "back": "Назад",
+            "confirm": "Подтвердить"
+        },
+        "question": {
+            "typeAnswer": "Введите ответ…",
+            "somethingElse": "Другое",
+            "attachFiles": "Прикрепить файлы",
+            "dropFiles": "Отпустите, чтобы прикрепить файлы",
+            "record": "Ответить голосом",
+            "useRecording": "Использовать запись",
+            "discardRecording": "Удалить запись",
+            "selectAll": "Выберите всё подходящее",
+            "dismiss": "Закрыть вопросы",
+            "skip": "Пропустить",
+            "submit": "Отправить ответы",
+            "next": "Следующий вопрос"
+        },
+        "reasoning": {
+            "thinking": "Думает...",
+            "thoughtFor": "Думал {duration}",
+            "thought": "Подумал"
+        },
+        "secret": {
+            "saveFailed": "Не удалось сохранить учётные данные",
+            "titleOne": "Нужны учётные данные",
+            "titleMany": "Нужны учётные данные",
+            "dismiss": "Закрыть запрос учётных данных",
+            "storedAs": "Хранится как {key}",
+            "replacePlaceholder": "Уже сохранено. Введите значение, чтобы заменить",
+            "placeholder": "Вставьте значение",
+            "whereToFind": "Где найти",
+            "storageNote": "Хранится на вашем engine как переменная коллеги. Модели не передаётся.",
+            "vaultNote": "Сохранено в Vault вашего рабочего пространства. Модели не передаётся.",
+            "skip": "Пропустить",
+            "saving": "Сохраняем…",
+            "save": "Сохранить"
+        },
+        "skillProposal": {
+            "remembering": "Запоминаем",
+            "remembered": "Запомнено",
+            "failed": "Не удалось запомнить",
+            "retry": "Повторить",
+            "dismiss": "Закрыть",
+            "notRemembered": "Не запомнено",
+            "remember": "Запомнить",
+            "no": "Нет",
+            "view": "Посмотреть",
+            "hideDetails": "Скрыть детали",
+            "showDetails": "Показать детали"
+        },
+        "steps": {
+            "previous": "Предыдущий шаг",
+            "next": "Следующий шаг",
+            "goTo": "Перейти к шагу {step}"
+        },
+        "table": {
+            "boxDatabase": "База Box",
+            "coworkerDatabase": "База коллеги",
+            "rows": "{count, plural, one {# строка} few {# строки} many {# строк} other {# строки}}",
+            "columnsHidden": "часть столбцов скрыта",
+            "groupedBy": "группировка: {column}",
+            "open": "Открыть базу",
+            "empty": "Строк пока нет.",
+            "more": "+ ещё {count}",
+            "rating": "{value} из 5"
+        }
+    },
+    "canvas": {
+        "zoomIn": "Увеличить",
+        "zoomOut": "Уменьшить",
+        "recenter": "По центру",
+        "recenterView": "Вернуть в центр"
+    },
+    "consent": {
+        "rejectAll": "Отклонить все",
+        "acceptAll": "Принять все",
+        "region": "Согласие на cookie",
+        "title": "Cookie",
+        "short": "Мы используем {ads, select, true {аналитические и рекламные cookie} other {аналитические cookie}}. <policy>Политика cookie</policy>",
+        "long": "{ads, select, true {Мы используем аналитические и рекламные cookie, чтобы понимать, как люди пользуются {brand}, и оценивать рекламу.} other {Мы используем аналитические cookie, чтобы понимать, как люди пользуются {brand}.}} Cookie для входа, чата поддержки и сохранения настроек включены всегда. <policy>Политика cookie</policy>"
+    },
+    "experts": {
+        "wizard": {
+            "steps": {
+                "identity": {
+                    "title": "О вас",
+                    "description": "Фото, баннер, имя и формат работы."
+                },
+                "about": {
+                    "title": "Подробнее",
+                    "description": "Где вы и чем занимаетесь."
+                },
+                "pricing": {
+                    "title": "Ставки и занятость",
+                    "description": "Ваша занятость и примерные ставки."
+                },
+                "expertise": {
+                    "title": "Ваша экспертиза",
+                    "description": "Навыки и языки, с которыми вы работаете. Необязательно."
+                },
+                "links": {
+                    "title": "Ссылки и публикация",
+                    "description": "Добавьте ссылки и опубликуйте профиль."
+                }
+            },
+            "name": "Имя",
+            "namePlaceholder": "Например, Mira Labs",
+            "email": "Почта",
+            "emailHelper": "Скрыта. Видна только команде Rerun.",
+            "type": "Тип",
+            "location": "Местоположение",
+            "locationPlaceholder": "Например, Москва",
+            "bio": "О себе",
+            "bioPlaceholder": "Что вы создаёте и кому помогаете.",
+            "availability": "Занятость",
+            "budget": "Бюджет",
+            "budgetPlaceholder": "Выберите диапазон",
+            "skills": "Навыки",
+            "skillsPlaceholder": "Выберите навыки",
+            "languages": "Языки",
+            "languagesPlaceholder": "Выберите языки",
+            "website": "Сайт",
+            "back": "Назад",
+            "continue": "Продолжить"
+        },
+        "types": {
+            "studio": {
+                "title": "Студия",
+                "description": "Агентство или команда, работающая на клиентов"
+            },
+            "freelancer": {
+                "title": "Фрилансер",
+                "description": "Независимый специалист, работающий в одиночку"
+            },
+            "expert": {
+                "title": "Эксперт",
+                "description": "Специалист, который консультирует и направляет"
+            }
+        },
+        "availability": {
+            "tooltip": "{label}: {hint}",
+            "available": {
+                "label": "Свободен",
+                "hint": "Берёт новые задачи"
+            },
+            "soon": {
+                "label": "Скоро освободится",
+                "hint": "Скоро появятся окна"
+            },
+            "unavailable": {
+                "label": "Занят",
+                "hint": "Пока всё занято"
+            }
+        },
+        "validation": {
+            "nameRequired": "Укажите имя",
+            "nameTooLong": "Слишком длинное имя",
+            "nameInvalid": "Имя не может содержать < или >",
+            "emailRequired": "Укажите почту",
+            "emailInvalid": "Неверный адрес почты",
+            "bioTooLong": "Слишком длинный текст о себе",
+            "budgetInvalid": "Неверный бюджет",
+            "skillInvalid": "Неверный навык",
+            "languageInvalid": "Неверный язык"
+        },
+        "images": {
+            "title": "Фото и баннер",
+            "drop": "Перетащите",
+            "dropBanner": "Перетащите баннер",
+            "dropPhoto": "Перетащите фото",
+            "upload": "Загрузить",
+            "uploading": "Загрузка…",
+            "changeBanner": "Сменить баннер",
+            "uploadPhoto": "Загрузить фото",
+            "remove": "Удалить",
+            "notAnImage": "Выберите файл изображения."
+        },
+        "card": {
+            "location": "Местоположение",
+            "status": "Статус",
+            "links": "Ссылки",
+            "namePlaceholder": "Ваше имя",
+            "rolePlaceholder": "Эксперт Rerun"
+        },
+        "preview": {
+            "hire": "Нанять"
+        },
+        "skills": {
+            "agentDesign": "Проектирование агентов",
+            "workflowAutomation": "Автоматизация процессов",
+            "ragKnowledgeBases": "RAG и базы знаний",
+            "integrationsApis": "Интеграции и API",
+            "mcpServers": "MCP-серверы",
+            "promptEngineering": "Промпт-инжиниринг",
+            "dataPipelines": "Конвейеры данных",
+            "chatbotsSupport": "Чат-боты и поддержка",
+            "voiceAgents": "Голосовые агенты",
+            "leadGenOutreach": "Лидогенерация и аутрич",
+            "crmAutomation": "Автоматизация CRM",
+            "webScraping": "Веб-скрейпинг",
+            "ecommerceAutomation": "Автоматизация e-commerce",
+            "analyticsReporting": "Аналитика и отчёты",
+            "fineTuning": "Дообучение моделей",
+            "noCodeAutomation": "No-code автоматизация"
+        }
+    },
+    "foreman": {
+        "orbLabel": "Спросить Chief of Staff",
+        "tabsLabel": "Chief of Staff",
+        "empty": {
+            "title": "Спросите что угодно о рабочем пространстве",
+            "description": "Chief of Staff создаёт коллег и управляет ими вместе с вами"
+        },
+        "header": {
+            "closeChat": "Закрыть чат",
+            "resize": "Изменить размер чата"
+        },
+        "tabs": {
+            "assistant": "Спросить",
+            "tasks": "Задачи",
+            "routines": "Рутины",
+            "card": "Карточка"
+        },
+        "periods": {
+            "running": "Выполняются",
+            "morning": "Сегодня утром",
+            "afternoon": "Сегодня днём",
+            "tonight": "Сегодня вечером",
+            "tomorrow": "Завтра",
+            "week": "На этой неделе",
+            "later": "Позже",
+            "paused": "На паузе"
+        },
+        "routines": {
+            "setupFirst": "Сначала завершите настройку",
+            "pause": "Поставить на паузу: {name}",
+            "resume": "Возобновить: {name}",
+            "nameLabel": "Название рутины",
+            "runningJustNow": "Идёт · <1 мин",
+            "runningMinutes": "Идёт · {minutes} мин",
+            "runningHours": "Идёт · {hours} ч",
+            "startsNow": "Запускается сейчас",
+            "startsInMinutes": "Запуск через {minutes} мин",
+            "startsInHours": "Запуск через {hours} ч"
+        },
+        "agentPicker": {
+            "openTab": "Открыть «{tab}» для {name}"
+        }
+    },
+    "forms": {
+        "optional": "Необязательно",
+        "hidePassword": "Скрыть пароль",
+        "showPassword": "Показать пароль",
+        "select": "Выбрать…",
+        "search": "Начните вводить для поиска…",
+        "noResults": "Ничего не найдено",
+        "dropFile": "Перетащите файл сюда",
+        "remove": "Убрать: {item}",
+        "colorPicker": {
+            "saturationBrightness": "Насыщенность и яркость",
+            "saturationBrightnessValue": "Насыщенность {saturation}%, яркость {brightness}%",
+            "hue": "Оттенок",
+            "hex": "Цвет в формате hex"
+        },
+        "combobox": {
+            "placeholder": "Выберите вариант",
+            "placeholderMultiple": "Выберите варианты",
+            "search": "Поиск…",
+            "empty": "Ничего не найдено",
+            "selected": "Выбрано",
+            "remove": "Убрать: {option}",
+            "reorder": "Изменить порядок: {option}"
+        },
+        "filter": {
+            "search": "Поиск: {label}…",
+            "empty": "Нет совпадений",
+            "clear": "Сбросить"
+        }
+    },
+    "primitives": {
+        "loading": "Загрузка",
+        "scrollLeft": "Прокрутить влево",
+        "scrollRight": "Прокрутить вправо",
+        "carousel": {
+            "previous": "Назад: {label}",
+            "next": "Вперёд: {label}",
+            "goTo": "Перейти: {label} {index}"
+        },
+        "intelligence": "Интеллект: {tier, select, light {лёгкий} balanced {сбалансированный} smart {умный} other {самый умный}} ({power} из {max})",
+        "waveform": {
+            "live": "Звуковая волна в реальном времени",
+            "processing": "Обработка звука",
+            "idle": "Звуковая волна не активна"
+        },
+        "uploadProgress": "Ход загрузки"
+    },
+    "monitoring": {
+        "metrics": {
+            "count": "Количество",
+            "totalTokens": "Всего токенов",
+            "inputTokens": "Входные токены",
+            "outputTokens": "Выходные токены",
+            "cachedInputTokens": "Токены из кэша",
+            "reasoningTokens": "Токены рассуждений",
+            "cost": "Стоимость",
+            "avgDurationMs": "Средняя длительность",
+            "errorCount": "Ошибки",
+            "errorRate": "Доля ошибок"
+        },
+        "live": "В эфире",
+        "runStatus": {
+            "running": "Идёт",
+            "done": "Готово",
+            "error": "Ошибка",
+            "cancelled": "Отменён"
+        },
+        "runs": {
+            "emptyTitle": "Запусков пока нет",
+            "emptyDescription": "Здесь записывается каждый запуск коллеги",
+            "steps": "{count, plural, one {# шаг} few {# шага} many {# шагов} other {# шага}}",
+            "tokens": "{tokens} токенов"
+        },
+        "agentStatus": {
+            "idle": "Свободен",
+            "working": "Работает",
+            "error": "Ошибка",
+            "waiting_human": "Ждёт человека",
+            "offline": "Не в сети",
+            "empty": "Нет коллег для показа."
+        },
+        "chart": {
+            "rowCount": {
+                "runs": "Запусков: {count}",
+                "runSteps": "Шагов запуска: {count}",
+                "toolCalls": "Вызовов инструментов: {count}",
+                "sessions": "Сессий: {count}"
+            },
+            "other": "Другое",
+            "loading": "Загрузка...",
+            "noData": "Нет данных за этот период."
+        },
+        "usage": {
+            "input": "Вход",
+            "output": "Выход",
+            "cached": "Из кэша",
+            "cost": "Стоимость",
+            "tokens": "Токены",
+            "totalCost": "Общая стоимость",
+            "totalTokens": "Всего токенов",
+            "runs": "{count, plural, one {# запуск} few {# запуска} many {# запусков} other {# запуска}}",
+            "noUsage": "Нет использования за этот период."
+        }
+    },
+    "inbox": {
+        "title": "Уведомления",
+        "resize": "Изменить размер уведомлений",
+        "close": "Закрыть уведомления",
+        "preferences": "Настройки",
+        "preferencesUnavailable": "Настройки здесь недоступны",
+        "markAllRead": "Отметить все прочитанными",
+        "nothingToMark": "Нечего отмечать прочитанным",
+        "markRead": "Отметить прочитанным",
+        "noUpdates": "Нет новостей",
+        "pillLabel": "Уведомления: {summary}",
+        "pillLabelEmpty": "Уведомления: нет новостей",
+        "needsYouRow": "Ждут вас",
+        "needsYouCount": "{count, plural, one {# ждёт вас} few {# ждут вас} many {# ждут вас} other {# ждут вас}}",
+        "doneCount": "{count, plural, one {# готово} few {# готово} many {# готово} other {# готово}}",
+        "needsYouRich": "{count, plural, one {<b>#</b> ждёт вас} few {<b>#</b> ждут вас} many {<b>#</b> ждут вас} other {<b>#</b> ждут вас}}",
+        "doneRich": "{count, plural, one {<b>#</b> готово} few {<b>#</b> готово} many {<b>#</b> готово} other {<b>#</b> готово}}",
+        "newUpdates": "{count, plural, one {<b>#</b> новое обновление} few {<b>#</b> новых обновления} many {<b>#</b> новых обновлений} other {<b>#</b> нового обновления}}",
+        "running": "{count, plural, one {<n>#</n> задача выполняется} few {<n>#</n> задачи выполняются} many {<n>#</n> задач выполняются} other {<n>#</n> задачи выполняются}}",
+        "empty": {
+            "title": "Ничего не требует внимания",
+            "description": "Когда коллеге понадобитесь вы или он закончит задачу, это появится здесь."
+        },
+        "sections": {
+            "needsYou": "Ждут вас",
+            "headsUps": "Предупреждения",
+            "errors": "Ошибки",
+            "done": "Готово"
+        },
+        "sentences": {
+            "awaiting_question": "{agent} задал вам вопрос",
+            "awaiting_approval": "{agent} ждёт вашего подтверждения",
+            "awaiting_connector": "{agent} нужно подключить приложение",
+            "waiting_human": "{agent} ждёт вас",
+            "awaiting_ack": "{agent} оставил вам заметку",
+            "error": "{agent} столкнулся с ошибкой",
+            "done": "{agent} завершил запуск"
+        }
+    },
+    "richText": {
+        "bold": "Жирный",
+        "italic": "Курсив",
+        "heading": "Заголовок",
+        "subheading": "Подзаголовок",
+        "bulletList": "Маркированный список",
+        "numberedList": "Нумерованный список",
+        "quote": "Цитата",
+        "inlineCode": "Код в строке",
+        "codeBlock": "Блок кода",
+        "link": "Ссылка",
+        "linkPrompt": "Адрес ссылки"
+    },
+    "theme": {
+        "label": "Тема",
+        "options": {
+            "system": "Системная",
+            "light": "Светлая",
+            "dark": "Тёмная"
+        }
+    },
+    "newAgent": {
+        "create": "Создать: {name}",
+        "createCoworker": "Создать коллегу",
+        "createShort": "Создать",
+        "apps": "Приложения",
+        "pickedApps": "Приложения: {apps}",
+        "or": "Или",
+        "browseTemplates": "Смотреть шаблоны",
+        "job": {
+            "placeholder": "Опишите задачу так, как поставили бы её коллеге.",
+            "label": "Что должен делать новый коллега?"
+        },
+        "name": {
+            "placeholder": "Назовите коллегу",
+            "label": "Имя коллеги"
+        },
+        "forYou": {
+            "heading": "Или начните с подобранного для вас",
+            "closeToIdea": "Близко к вашей идее",
+            "otherIdeas": "Другие идеи"
+        },
+        "appsPicker": {
+            "search": "Поиск приложений",
+            "all": "Все",
+            "empty": "Приложения с таким названием нет.",
+            "limit": "Для старта до {max} приложений. Остальные ваш агент подключит позже.",
+            "categories": {
+                "payments": "Платежи",
+                "ecommerce": "E-commerce",
+                "crm": "CRM",
+                "marketing": "Маркетинг",
+                "seo": "SEO",
+                "analytics": "Аналитика",
+                "dev": "Разработка",
+                "productivity": "Продуктивность",
+                "other": "Другое"
+            }
+        },
+        "schedule": {
+            "button": "Расписание",
+            "readFromDescription": "Понято из вашего описания",
+            "onASchedule": "По расписанию",
+            "custom": "Своё",
+            "noSchedule": "Без расписания",
+            "onDemand": "Только по моему запросу",
+            "timeOfDay": "Время суток",
+            "presets": {
+                "weekday": {
+                    "label": "По будням в 9:00",
+                    "detail": "С понедельника по пятницу"
+                },
+                "monday": {
+                    "label": "По понедельникам в 9:00",
+                    "detail": "Раз в неделю"
+                }
+            },
+            "everyDay": "Каждый день в {time}",
+            "everyWeekday": "По будням в {time}",
+            "everyDays": "{days} в {time}"
+        }
+    },
+    "isoGrid": {
+        "board": "Доска коллег",
+        "addBlock": "Добавить блок с этой стороны",
+        "status": {
+            "idle": "Свободен",
+            "working": "Работает",
+            "error": "Ошибка",
+            "offline": "Не в сети",
+            "waiting_human": "Ждёт вас",
+            "disabled": "Неактивен",
+            "paused": "На паузе",
+            "restoring": "Восстановление"
+        },
+        "countdown": {
+            "seconds": "{count} с",
+            "minutes": "{count} м",
+            "hours": "{count} ч",
+            "days": "{count} д"
+        },
+        "untitledBox": "Box без названия",
+        "boxAria": "Box: {name}",
+        "tileAria": "{name}, {state}{toHandle, plural, =0 {} one {, # ждёт вас} few {, # ждут вас} many {, # ждут вас} other {, # ждут вас}}{results, plural, =0 {} one {, # новый результат} few {, # новых результата} many {, # новых результатов} other {, # нового результата}}"
+    },
+    "templateStory": {
+        "states": {
+            "running": "Идёт",
+            "approval": "Ждёт вас",
+            "success": "Готово",
+            "done": "Готово"
+        },
+        "approve": "Подтвердить",
+        "edit": "Изменить"
+    },
+    "tour": {
+        "boxes": {
+            "marketing": "Маркетинг",
+            "sales": "Продажи",
+            "ops": "Операции"
+        },
+        "roles": {
+            "headOfGrowth": "Руководитель роста",
+            "accountExecutive": "Менеджер по продажам",
+            "operationsSpecialist": "Специалист по операциям"
+        }
+    }
+}

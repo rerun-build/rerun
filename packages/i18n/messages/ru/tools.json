@@ -1,0 +1,430 @@
+{
+    "labels": {
+        "shell_exec": "Терминал",
+        "fs_read": "Чтение файла",
+        "fs_write": "Запись файла",
+        "fs_edit": "Правка файла",
+        "fs_list": "Список файлов",
+        "fs_search": "Поиск файлов",
+        "shared_read": "Чтение общего файла",
+        "shared_write": "Запись общего файла",
+        "shared_edit": "Правка общего файла",
+        "shared_list": "Список общих файлов",
+        "shared_search": "Поиск общих файлов",
+        "browser_navigate": "Просмотр сайта",
+        "computer": "Работал на своём компьютере",
+        "computer_open_app": "Открыл приложение",
+        "web_fetch": "Загрузка страницы",
+        "web_search": "Поиск в интернете",
+        "WebSearch": "Поиск в интернете",
+        "leads_people_search": "Поиск людей",
+        "leads_email_find": "Поиск почты",
+        "leads_email_verify": "Проверка почты",
+        "leads_phone_find": "Поиск телефона",
+        "google_serp": "Выдача Google",
+        "google_maps_search": "Google Maps",
+        "paid_data": "Платные данные",
+        "paid_data_catalog": "Каталог платных данных",
+        "paid_data_read": "Чтение платных данных",
+        "tool_result_read": "Чтение полного результата",
+        "download": "Скачивание",
+        "memory_write": "Сохранение в память",
+        "memory_recall": "Вспоминание из памяти",
+        "conversation_search": "Поиск по разговору",
+        "conversation_read": "Чтение разговора",
+        "brain_search": "Поиск в Brain",
+        "brain_read": "Чтение Brain",
+        "brain_propose": "Предложение для Brain",
+        "brain_write": "Запись в Brain",
+        "brain_delete": "Удаление из Brain",
+        "brain_proposals": "Просмотр изменений Brain",
+        "brain_decide": "Решение по изменению Brain",
+        "vision_analyze": "Анализ изображения",
+        "delegate_tasks": "Передача задач",
+        "call_agent": "Вызов коллеги",
+        "team_status": "Статус команды",
+        "team_list_schedules": "Расписания коллеги",
+        "team_list_triggers": "Триггеры коллеги",
+        "team_list_runs": "Запуски коллеги",
+        "team_get_run": "Чтение запуска коллеги",
+        "ai_status": "Проверка ИИ-провайдеров",
+        "schedule_list": "Список расписаний",
+        "schedule_create": "Создание расписания",
+        "schedule_update": "Обновление расписания",
+        "schedule_delete": "Удаление расписания",
+        "trigger_list": "Список триггеров",
+        "trigger_create": "Создание триггера",
+        "trigger_get": "Чтение триггера",
+        "trigger_update": "Обновление триггера",
+        "trigger_rotate_token": "Смена секрета триггера",
+        "trigger_delete": "Удаление триггера",
+        "skill_list": "Список навыков",
+        "skill_read": "Чтение навыка",
+        "skill_read_file": "Чтение файла навыка",
+        "skill_write_file": "Запись файла навыка",
+        "skill_delete_file": "Удаление файла навыка",
+        "skill_create": "Создание навыка",
+        "skill_import": "Импорт навыка",
+        "skill_edit": "Правка навыка",
+        "skill_update": "Обновление навыка",
+        "skill_delete": "Удаление навыка",
+        "skill_propose": "Предложение навыка",
+        "skill_brain_list": "Навыки Brain",
+        "skill_brain_join": "Навык из Brain",
+        "skill_share": "Навык в Brain",
+        "soul_update": "Обновление характера",
+        "verbosity_set": "Длина ответов",
+        "tool_install": "Установка инструмента",
+        "mcp_register": "Подключение интеграции",
+        "mcp_login": "Вход в интеграцию",
+        "mcp_login_complete": "Завершение входа",
+        "mcp_status": "Статус интеграции",
+        "mcp_search": "Поиск инструментов",
+        "tool_search": "Поиск инструментов",
+        "ToolSearch": "Поиск инструментов",
+        "card_table": "Показал таблицу",
+        "card_file": "Показал файл",
+        "image_generation": "Создал изображение",
+        "table_view_save": "Сохранил вид таблицы",
+        "table_view_delete": "Удалил вид таблицы",
+        "rerun_hub_service_search": "Поиск приложений",
+        "rerun_hub_service_details": "О приложении",
+        "rerun_hub_service_install": "Установка приложения",
+        "rerun_hub_service_list_installed": "Список приложений",
+        "rerun_hub_service_uninstall": "Удаление приложения",
+        "rerun_hub_board_look": "Просмотр доски",
+        "rerun_hub_board_move": "Перемещение по доске",
+        "rerun_hub_publish_file": "Публикация файла",
+        "rerun_hub_unpublish_file": "Снятие файла с публикации",
+        "rerun_hub_list_published": "Опубликованные файлы",
+        "rerun_hub_show_published": "Опубликованная страница",
+        "task_complete": "Задача выполнена",
+        "list_spaces": "Список Boxes",
+        "list_agents": "Список коллег",
+        "get_agent": "Чтение коллеги",
+        "create_agent": "Создание коллеги",
+        "update_agent": "Обновление коллеги",
+        "update_agent_look": "Смена внешнего вида коллеги",
+        "update_agent_capabilities": "Смена возможностей коллеги",
+        "delete_agent": "Удаление коллеги",
+        "list_ai_connections": "Список ИИ-провайдеров",
+        "set_default_model": "Выбор модели по умолчанию",
+        "set_backup_models": "Выбор запасных моделей",
+        "list_skills": "Список навыков",
+        "get_skill": "Чтение навыка",
+        "upsert_skill": "Запись навыка",
+        "delete_skill": "Удаление навыка",
+        "list_brain_skills": "Навыки Brain",
+        "share_skill_to_brain": "Навык в Brain",
+        "set_brain_skill_audience": "Кому доступен навык",
+        "delete_brain_skill": "Удаление навыка Brain",
+        "list_schedules": "Запланированные задачи",
+        "upsert_schedule": "Планирование задачи",
+        "run_schedule_now": "Запуск задачи сейчас",
+        "delete_schedule": "Удаление запланированной задачи",
+        "list_runs": "Список запусков",
+        "get_run": "Чтение запуска",
+        "cancel_run": "Остановка запуска",
+        "search_connectors": "Поиск приложений",
+        "list_agent_connectors": "Список приложений",
+        "attach_connector": "Добавление приложения",
+        "detach_connector": "Удаление приложения",
+        "list_vault": "Чтение Vault",
+        "attach_vault_entry": "Выдача из Vault",
+        "detach_vault_entry": "Возврат в Vault",
+        "share_vault_entry": "Доступ к записи Vault",
+        "rename_vault_entry": "Переименование записи Vault",
+        "delete_vault_entry": "Удаление записи Vault",
+        "add_vault_entry": "Добавление в Vault",
+        "open_vault": "Открытие Vault",
+        "send_message": "Сообщение коллеге",
+        "list_pending_cards": "Чтение входящих",
+        "answer_card": "Ответ на карточку",
+        "create_boxes": "Создание Boxes",
+        "build_team": "Сборка команды",
+        "write_agent": "Пишет SOUL и установку",
+        "rename_box": "Переименование Box",
+        "delete_box": "Удаление Box",
+        "focus_agent": "Открытие коллеги",
+        "show_agents": "Показ коллег",
+        "open_connector_setup": "Настройка приложения",
+        "offer_subscription": "Ваш ИИ-тариф",
+        "open_settings": "Открытие настроек",
+        "recenter_board": "Центрирование доски",
+        "open_brain_page": "Открытие Brain",
+        "read_attachment": "Чтение вложения",
+        "search_docs": "Поиск в документации",
+        "rerun_hub_search_docs": "Поиск в документации",
+        "rerun_hub_email_send": "Отправка письма",
+        "analyze_website": "Чтение сайта",
+        "save_company_website": "Сохранение сайта компании",
+        "save_profile": "Сохранение профиля",
+        "save_needs": "Сохранение потребностей",
+        "list_templates": "Обзор шаблонов",
+        "propose_plan": "Составление плана",
+        "install_template": "Установка шаблона",
+        "install_shared_agent": "Установка общего коллеги",
+        "open_template_card": "Открытие шаблона",
+        "start_agent_setup": "Передача настройки",
+        "open_checkout": "Начало пробного периода",
+        "open_template_purchase": "Покупка шаблона",
+        "ask_choice": "Спросил вас",
+        "ask_either": "Спросил вас",
+        "ask_input": "Спросил вас",
+        "show_templates": "Показал шаблоны",
+        "show_plan": "Показал план",
+        "show_starter_pack": "Показал стартовый набор",
+        "contact_team": "Предложил связаться с командой",
+        "ask_user": "Спросил вас",
+        "request_approval": "Запросил согласование",
+        "suggest_service": "Предложил приложение",
+        "request_secret": "Запросил доступ",
+        "request_mcp_sign_in": "Попросил вас войти на сервер MCP",
+        "request_takeover": "Попросил вас взять управление браузером",
+        "request_spend": "Попросил потратить кредиты",
+        "notify_user": "Уведомил вас",
+        "install_complete": "Завершил настройку",
+        "remote_computers": "Посмотрел подключённые компьютеры",
+        "remote_exec": "{program, select, none {Выполнил команду} other {Запустил {program}}} на #{computer}",
+        "request_computer_access": "Попросил доступ к #{computer}",
+        "request_computer_link": "Попросил подключить ваш компьютер",
+        "remote_job": "Проверил задание на #{computer}",
+        "remote_file_list": "Посмотрел файлы на #{computer}",
+        "remote_file_read": "Прочитал файл на #{computer}",
+        "remote_file_write": "Записал файл на #{computer}",
+        "remote_transfer": "Скопировал файл с #{computer}",
+        "remote_screen": "{action, select, look {Посмотрел на #{computer}} click {Нажал на #{computer}} double_click {Нажал на #{computer}} right_click {Нажал на #{computer}} type {Ввёл текст на #{computer}} key {Нажал клавиши на #{computer}} scroll {Прокрутил на #{computer}} done {Вернул экран #{computer}} other {Работал с экраном #{computer}}}",
+        "request_feature": "Подготовил запрос для команды {brand}"
+    },
+    "activities": {
+        "shell_exec": "Выполняет команду",
+        "fs_read": "Читает файл",
+        "fs_write": "Пишет файл",
+        "fs_edit": "Правит файл",
+        "fs_list": "Смотрит файлы",
+        "fs_search": "Ищет файлы",
+        "shared_read": "Читает общий файл",
+        "shared_write": "Пишет общий файл",
+        "shared_edit": "Правит общий файл",
+        "shared_list": "Смотрит общие файлы",
+        "shared_search": "Ищет общие файлы",
+        "browser_navigate": "Просматривает сайт",
+        "computer": "Работает на своём компьютере",
+        "computer_open_app": "Открывает приложение",
+        "web_fetch": "Читает страницу",
+        "web_search": "Ищет в интернете",
+        "WebSearch": "Ищет в интернете",
+        "leads_people_search": "Ищет людей",
+        "leads_email_find": "Ищет почту",
+        "leads_email_verify": "Проверяет почту",
+        "leads_phone_find": "Ищет телефон",
+        "google_serp": "Ищет в Google",
+        "google_maps_search": "Ищет в Google Maps",
+        "download": "Скачивает",
+        "memory_write": "Сохраняет в память",
+        "memory_recall": "Вспоминает",
+        "conversation_search": "Ищет по разговору",
+        "conversation_read": "Перечитывает разговор",
+        "brain_search": "Ищет в Brain",
+        "brain_read": "Читает Brain",
+        "brain_propose": "Предлагает изменение в Brain",
+        "brain_write": "Пишет в Brain",
+        "vision_analyze": "Смотрит на изображение",
+        "image_generation": "Создаёт изображение",
+        "delegate_tasks": "Передаёт задачи",
+        "call_agent": "Вызывает коллегу",
+        "team_status": "Проверяет команду",
+        "team_list_runs": "Читает запуски коллеги",
+        "team_get_run": "Читает запуск коллеги",
+        "ai_status": "Проверяет ИИ-провайдеров",
+        "skill_read": "Читает навык",
+        "skill_read_file": "Читает навык",
+        "skill_create": "Создаёт навык",
+        "skill_edit": "Правит навык",
+        "skill_update": "Обновляет навык",
+        "skill_brain_join": "Берёт навык из Brain",
+        "skill_share": "Делится навыком в Brain",
+        "mcp_search": "Ищет инструменты",
+        "tool_search": "Ищет инструменты",
+        "ToolSearch": "Ищет инструменты",
+        "rerun_hub_service_search": "Ищет приложения",
+        "rerun_hub_service_install": "Устанавливает приложение",
+        "rerun_hub_board_look": "Смотрит на доску",
+        "rerun_hub_board_move": "Двигается по доске",
+        "list_agents": "Смотрит на команду",
+        "create_agent": "Создаёт коллегу",
+        "update_agent": "Обновляет коллегу",
+        "update_agent_look": "Меняет внешний вид коллеги",
+        "send_message": "Пишет коллеге",
+        "list_pending_cards": "Читает входящие",
+        "answer_card": "Отвечает на карточку",
+        "build_team": "Собирает команду",
+        "search_docs": "Ищет в документации",
+        "rerun_hub_search_docs": "Ищет в документации",
+        "rerun_hub_email_send": "Отправляет письмо",
+        "analyze_website": "Читает сайт",
+        "save_company_website": "Читает сайт компании",
+        "list_templates": "Смотрит шаблоны",
+        "propose_plan": "Составляет план",
+        "install_template": "Устанавливает шаблон",
+        "remote_computers": "Смотрит на подключённые компьютеры",
+        "remote_exec": "{program, select, none {Выполняет команду} other {Запускает {program}}} на #{computer}",
+        "remote_screen": "{action, select, look {Смотрит на #{computer}} type {Вводит текст на #{computer}} done {Возвращает экран #{computer}} other {Работает с экраном #{computer}}}"
+    },
+    "paidData": {
+        "people": {
+            "search": "Ищет людей",
+            "email": {
+                "find": "Ищет почту",
+                "verify": "Проверяет почту"
+            },
+            "phone": {
+                "find": "Ищет телефоны"
+            },
+            "enrich": "Дополняет данные о людях",
+            "identity": {
+                "resolve": "Ищет профили LinkedIn"
+            }
+        },
+        "companies": {
+            "search": "Ищет компании",
+            "enrich": "Дополняет данные о компаниях",
+            "similar": "Ищет похожие компании",
+            "jobs": {
+                "search": "Читает вакансии"
+            },
+            "news": "Читает новости компании"
+        },
+        "google": {
+            "serp": {
+                "organic": "Читает выдачу Google",
+                "maps": "Ищет в Google Maps",
+                "local": "Читает локальную выдачу",
+                "news": "Читает Google Новости"
+            },
+            "keywords": {
+                "volume": "Проверяет частоту запросов",
+                "ideas": "Ищет идеи ключевых слов",
+                "trends": "Читает Google Trends"
+            }
+        },
+        "web": {
+            "backlinks": {
+                "summary": "Читает обратные ссылки",
+                "list": "Смотрит обратные ссылки"
+            },
+            "anchors": {
+                "list": "Читает анкоры ссылок"
+            },
+            "url": {
+                "metrics": "Проверяет авторитетность домена"
+            }
+        },
+        "linkedin": {
+            "user": {
+                "profile": "Читает LinkedIn",
+                "posts": "Читает посты в LinkedIn"
+            },
+            "company": {
+                "profile": "Читает LinkedIn"
+            },
+            "post": {
+                "detail": "Читает посты в LinkedIn",
+                "comments": "Читает комментарии в LinkedIn",
+                "reactions": "Читает реакции в LinkedIn"
+            }
+        },
+        "tiktok": {
+            "user": {
+                "profile": "Читает TikTok",
+                "videos": "Читает видео в TikTok"
+            },
+            "search": {
+                "users": "Ищет в TikTok",
+                "videos": "Ищет в TikTok"
+            },
+            "video": {
+                "detail": "Читает видео в TikTok",
+                "comments": "Читает комментарии в TikTok"
+            },
+            "comment": {
+                "replies": "Читает комментарии в TikTok"
+            }
+        },
+        "instagram": {
+            "user": {
+                "profile": "Читает Instagram",
+                "posts": "Читает посты в Instagram",
+                "reels": "Читает Reels в Instagram"
+            },
+            "search": {
+                "users": "Ищет в Instagram",
+                "reels": "Ищет в Instagram"
+            },
+            "hashtag": {
+                "posts": "Читает хештеги в Instagram"
+            },
+            "post": {
+                "detail": "Читает посты в Instagram",
+                "comments": "Читает комментарии в Instagram"
+            }
+        },
+        "x": {
+            "user": {
+                "profile": "Читает X",
+                "posts": "Читает посты в X"
+            },
+            "search": {
+                "posts": "Ищет в X"
+            },
+            "post": {
+                "comments": "Читает ответы в X"
+            }
+        },
+        "youtube": {
+            "channel": {
+                "profile": "Читает YouTube",
+                "videos": "Читает видео в YouTube"
+            },
+            "search": {
+                "videos": "Ищет в YouTube"
+            },
+            "video": {
+                "detail": "Читает видео в YouTube",
+                "comments": "Читает комментарии в YouTube"
+            }
+        },
+        "facebook": {
+            "user": {
+                "profile": "Читает Facebook",
+                "posts": "Читает посты в Facebook"
+            },
+            "post": {
+                "comments": "Читает комментарии в Facebook"
+            }
+        },
+        "reddit": {
+            "subreddit": {
+                "posts": "Читает Reddit"
+            },
+            "post": {
+                "detail": "Читает Reddit"
+            }
+        },
+        "video": {
+            "generate": "Создаёт видео",
+            "sound": {
+                "generate": "Создаёт видео со звуком"
+            }
+        },
+        "music": {
+            "generate": "Создаёт музыку"
+        },
+        "image": {
+            "generate": "Создаёт изображение"
+        }
+    },
+    "errors": {
+        "notFound": "Инструмент не найден"
+    }
+}

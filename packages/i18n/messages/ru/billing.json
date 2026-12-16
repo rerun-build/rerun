@@ -1,0 +1,1310 @@
+{
+    "credits": "{count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}",
+    "plan": {
+        "billed": {
+            "monthly": "{price}/мес.",
+            "yearly": "{price}/год"
+        },
+        "yourRenewal": "ваше продление",
+        "status": {
+            "ends": "До {date}"
+        },
+        "success": {
+            "done": "Готово",
+            "backOnTitle": "Pro снова включён",
+            "backOnBody": "Ваш тариф продлится {date}."
+        },
+        "acceptTerms": "Сначала примите условия",
+        "pleaseWait": "Подождите",
+        "nextInvoice": "Следующий счёт",
+        "overview": {
+            "title": "Оплата",
+            "invoices": "Счета",
+            "viewAll": "Все",
+            "creditUsage": "Расход кредитов",
+            "creditsLeft": "Осталось: {credits}"
+        },
+        "referrals": {
+            "linkLabel": "Ваша реферальная ссылка",
+            "copy": "Копировать",
+            "copied": "Скопировано",
+            "capped": "Все {cap} мес. получены. Ваша ссылка по-прежнему дарит друзьям месяц.",
+            "freeMonths": "Бесплатные месяцы",
+            "monthsOf": "{earned} из {cap}",
+            "progressLabel": "Получено бесплатных месяцев: {earned} из {cap}",
+            "friends": "Друзья",
+            "empty": "Здесь появятся друзья, которые зарегистрируются по вашей ссылке.",
+            "more": "+ ещё {count}",
+            "status": {
+                "subscribed": "+1 месяц",
+                "trial": "Пробный период",
+                "signed_up": "Зарегистрировался",
+                "canceled": "Отменил"
+            }
+        },
+        "change": {
+            "changeScheduledTitle": "Изменение запланировано",
+            "changeToSlots": "Изменить на {count, plural, one {<n></n> слот {provider}} few {<n></n> слота {provider}} many {<n></n> слотов {provider}} other {<n></n> слота {provider}}}",
+            "changeAppSlots": "Изменить слоты приложений",
+            "dueTodayTaxIncluded": "К оплате сегодня, с налогом",
+            "from": "С {date}",
+            "until": "До {date}",
+            "keepMyPlan": "Оставить мой тариф",
+            "confirmAndPay": "Подтвердить и оплатить",
+            "scheduleFor": "Запланировать на {date}",
+            "nothingToday": "Сегодня ничего не списывается."
+        },
+        "cancelPending": {
+            "endOfPeriod": "конец вашего периода",
+            "resumeFailed": "Не удалось возобновить тариф"
+        },
+        "card": {
+            "notSaved": "Не удалось сохранить карту"
+        },
+        "pastDue": {
+            "declinedOn": "Платёж на {amount} от {date} отклонён.",
+            "lastDeclined": "Ваш последний платёж отклонён.",
+            "paused": "Ваше рабочее пространство приостановлено и вернётся, как только платёж пройдёт.",
+            "keepRunning": "Оплатите сейчас, чтобы пространство продолжало работать.",
+            "cta": "Обновить карту и оплатить"
+        },
+        "invoices": {
+            "loadFailed": "Не удалось загрузить счета",
+            "title": "Счета",
+            "empty": "Счетов пока нет.",
+            "status": {
+                "draft": "Черновик",
+                "open": "Открыт",
+                "uncollectible": "Не взыскан",
+                "void": "Аннулирован"
+            }
+        },
+        "credit": {
+            "addedTitle": "Кредиты добавлены",
+            "addedBody": "{count, plural, one {# кредит уже} few {# кредита уже} many {# кредитов уже} other {# кредита уже}} в вашем пространстве. Они не сгорают, а коллеги продолжат с того места, где остановились.",
+            "title": "Купить кредиты {brand}",
+            "eachPack": "Каждый пакет добавляет {count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} за {price}, оплата один раз. Они не сгорают.",
+            "packs": "{count, plural, one {# пакет} few {# пакета} many {# пакетов} other {# пакета}}",
+            "packCredits": "{count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}, не сгорают",
+            "lessAria": "На один пакет меньше",
+            "moreAria": "На один пакет больше",
+            "dueBeforeTax": "К оплате сегодня, до налога",
+            "buy": "Купить кредиты",
+            "payOnStripe": "Оплатить в Stripe",
+            "chargedOnce": "Спишется один раз с этой карты.",
+            "checkoutFootnote": "Вы платите на защищённой странице Stripe, затем возвращаетесь сюда."
+        }
+    },
+    "lifetime": {
+        "badge": "Пожизненный",
+        "title": "Rerun Lifetime",
+        "subtitle": "Неограниченно коллег · оплата один раз, навсегда ваше",
+        "appsDescription": "Дополнительные суперсилы для ваших коллег, оплата помесячно отдельно от пожизненного предложения.",
+        "overview": {
+            "deal": "Пожизненное предложение",
+            "paidOnce": "Оплачено один раз",
+            "apps": "Приложения",
+            "aiProviders": "ИИ-провайдеры",
+            "machine": "Машина"
+        },
+        "slots": {
+            "oneOnCheckout": "Один слот при первом платеже, остальные можно добавить сразу после",
+            "oneDuringTrial": "Один слот на приложение в бесплатный период",
+            "slotLine": "{count, plural, one {# слот {provider}} few {# слота {provider}} many {# слотов {provider}} other {# слота {provider}}}",
+            "freeThen": "Бесплатно {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}, затем {price}",
+            "monthlyBill": "Приложения, в месяц",
+            "billedToday": "Сегодня спишем за остаток месяца, затем помесячно вместе с другими слотами.",
+            "freeDuringTrial": "Бесплатно до конца пробного периода, затем помесячная оплата.",
+            "continueToPayment": "Перейти к оплате",
+            "confirm": "Подтвердить",
+            "addedTitle": "Слоты добавлены",
+            "addedBody": "Подключите аккаунт в приложении, чтобы они заработали.",
+            "scheduledBody": "Возвращённые слоты остаются доступными до {date}, затем исчезнут из счёта."
+        }
+    },
+    "apps": {
+        "title": "Приложения",
+        "description": "Дополнительные суперсилы для ваших коллег, в одном счёте с тарифом.",
+        "unit": {
+            "monthly": "/мес.",
+            "yearly": "/год"
+        },
+        "lessReason": {
+            "freeUntil": "Бесплатно до {date}",
+            "loading": "Загружаем ваши аккаунты",
+            "disconnectFirst": "Сначала отключите аккаунт в {app}"
+        },
+        "free": "Бесплатно",
+        "slots": {
+            "none": "Слотов пока нет",
+            "used": "{total, plural, one {Занято <used></used> из <n></n> слота} few {Занято <used></used> из <n></n> слотов} many {Занято <used></used> из <n></n> слотов} other {Занято <used></used> из <n></n> слота}}",
+            "count": "{total, plural, one {<n></n> слот} few {<n></n> слота} many {<n></n> слотов} other {<n></n> слота}}",
+            "lineMonthly": "<slots></slots>, по {price}/мес. за каждый",
+            "lineYearly": "<slots></slots>, по {price}/год за каждый"
+        },
+        "trial": {
+            "free": "<b>1 слот бесплатно до {date}</b>, затем {price}",
+            "withPaid": "{count, plural, one {<trial></trial>, плюс <n></n> платный слот} few {<trial></trial>, плюс <n></n> платных слота} many {<trial></trial>, плюс <n></n> платных слотов} other {<trial></trial>, плюс <n></n> платных слота}}",
+            "withPaidInUse": "{count, plural, one {<trial></trial>, плюс <n></n> платный слот (используется: <inUse></inUse>)} few {<trial></trial>, плюс <n></n> платных слота (используется: <inUse></inUse>)} many {<trial></trial>, плюс <n></n> платных слотов (используется: <inUse></inUse>)} other {<trial></trial>, плюс <n></n> платных слота (используется: <inUse></inUse>)}}"
+        },
+        "lessAria": "На один слот {provider} меньше",
+        "moreAria": "На один слот {provider} больше",
+        "leaving": "{count, plural, one {# слот уйдёт {date}} few {# слота уйдут {date}} many {# слотов уйдут {date}} other {# слота уйдут {date}}}"
+    },
+    "business": {
+        "noAddress": "Сначала добавьте карту",
+        "title": "Данные компании",
+        "add": "Добавить",
+        "saved": "Данные компании сохранены",
+        "removeFailed": "Не удалось удалить номер",
+        "removed": "Номер удалён",
+        "noTaxId": "Stripe не принимает налоговый номер для страны: {country}.",
+        "nameLabel": "Название компании",
+        "typeLabel": "Тип",
+        "euVat": "НДС ЕС",
+        "field": {
+            "vat": "Номер плательщика НДС",
+            "taxId": "Налоговый номер"
+        },
+        "confirm": {
+            "title": "Удалить этот номер?",
+            "description": "В следующих счетах его не будет.",
+            "confirm": "Удалить"
+        },
+        "removeNumber": "Удалить номер",
+        "save": "Сохранить",
+        "footnote": "Будет указан в следующих счетах.",
+        "status": {
+            "verified": "Проверен",
+            "pending": "Проверяется",
+            "unverified": "Не проверен"
+        }
+    },
+    "dialog": {
+        "title": "Оплата",
+        "adminOnly": {
+            "title": "Оплатой управляет администратор",
+            "description": "Попросите администратора этого пространства сменить тариф или добавить кредиты.",
+            "gotIt": "Понятно"
+        },
+        "error": {
+            "title": "Не удалось загрузить ваш тариф",
+            "description": "Stripe не ответил. Ваша подписка не изменилась, попробуйте ещё раз через минуту.",
+            "retry": "Повторить"
+        }
+    },
+    "postPayment": {
+        "title": "Всё готово",
+        "ready": {
+            "place": "Ваш тариф активен. Разместите «{title}» на доске.",
+            "setUp": "Ваш тариф активен. Настроим «{title}»?",
+            "first": "Ваш тариф активен. Оживим вашего первого коллегу?"
+        },
+        "finalizing": "Завершаем оформление подписки, это займёт мгновение.",
+        "button": {
+            "placeOne": "Разместить коллегу",
+            "placeMany": "Разместить коллег: {count}",
+            "placingOne": "Размещаем коллегу",
+            "placingMany": "Размещаем коллег: {count}",
+            "startOne": "Запустить коллегу",
+            "startMany": "Запустить коллег: {count}",
+            "startingOne": "Запускаем коллегу",
+            "startingMany": "Запускаем коллег: {count}",
+            "finalizing": "Оформляем подписку"
+        }
+    },
+    "checkout": {
+        "trialEndFallback": "конец пробного периода",
+        "badge": {
+            "freeTrial": "Пробный период",
+            "freeTrialEndsToday": "Пробный период · заканчивается сегодня",
+            "freeTrialDaysLeft": "Пробный период · {count, plural, one {остался # день} few {осталось # дня} many {осталось # дней} other {осталось # дня}}",
+            "trialDays": "Бесплатный период: {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+            "complimentary": "Бесплатный доступ",
+            "paused": "Приостановлено",
+            "pausedUntil": "Приостановлено · хранится до {date}",
+            "yourCoworker": "Ваш коллега",
+            "parkedMany": "{title} · коллег: {count}"
+        },
+        "timeline": {
+            "today": "Сегодня",
+            "anytime": "В любой момент",
+            "cancelTitle": "Отмена в один клик",
+            "noNotice": "Без срока уведомления",
+            "reminderDayBefore": "Напоминание за день",
+            "proStarts": "Начинается Pro",
+            "unlimitedCoworkers": "Неограниченно коллег",
+            "nextInvoice": "Следующий счёт",
+            "billedExclVat": "<billed></billed>, без НДС",
+            "trialEndsProStarts": "Пробный период заканчивается, начинается Pro",
+            "chargedToday": "<billed></billed> списывается сегодня, неограниченно коллег",
+            "trialRunning": "Идёт пробный период",
+            "zeroToday": "0 $ сегодня",
+            "trialEnds": "Пробный период заканчивается",
+            "nothingCharged": "Ничего не списывается",
+            "reminder": "Напоминание по почте",
+            "reminderDetail": "За день, чтобы спокойно решить",
+            "firstCharge": "{charge}, отмените до этого и ничего не платите",
+            "trialStarts": "Начинается пробный период",
+            "trialStartsDetail": "0 $ сегодня, коллег: {agents} и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} на ИИ",
+            "proStartsDetail": "Спишется {charge}, неограниченно коллег и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} в месяц",
+            "restoreStarts": "Начинается восстановление",
+            "restoreDetail": "Коллеги вернутся через минуту",
+            "installs": "Устанавливается",
+            "placedCount": "{count, plural, one {Размещён # коллега} few {Размещено # коллеги} many {Размещено # коллег} other {Размещено # коллеги}}",
+            "placedOnBoard": "Размещено на вашей доске"
+        },
+        "variants": {
+            "startTrial": {
+                "title": "Начните бесплатный период",
+                "subtitle": "Нужна карта, сегодня 0 $. {price} спишется {date}, если не отменить раньше.",
+                "cta": "Начать бесплатно",
+                "footnote": "Сегодня 0 $. Отмените до {date}, и деньги не спишутся."
+            },
+            "trialCardless": {
+                "title": "Перейти на Pro",
+                "subtitle": "Всё, что вы создали за пробный период, сохранится и продолжит работать.",
+                "cta": "Завершить пробный период и подписаться"
+            },
+            "trialCard": {
+                "title": "Ваш пробный период",
+                "subtitle": "Сегодня платить не нужно. Pro начнётся {date} автоматически.",
+                "subtitleWithReminder": "Сегодня платить не нужно. Pro начнётся {date} автоматически, а накануне мы напишем вам.",
+                "subtitleCancelled": "Вы отменили пробный период. Коллеги работают до {date}, ничего не списывается.",
+                "cta": "Перейти на Pro сейчас"
+            },
+            "trialCardPayNow": {
+                "title": "Перейти на Pro",
+                "subtitle": "В пробный период работают коллеги: {agents}. Начните Pro сейчас для неограниченного числа коллег или дождитесь, пока пробный период перейдёт в Pro {date}.",
+                "cta": "Завершить пробный период и начать Pro",
+                "footnote": "Бесплатный период закончится сегодня. Чтобы сегодня ничего не платить, оставьте пробный период: Pro начнётся {date} автоматически."
+            },
+            "creditLocked": {
+                "title": "Кредиты {brand} входят в Pro",
+                "titleCoworker": "Продолжайте с Pro",
+                "subtitle": "Пробные кредиты ({trialCredits, number}) закончились. В Pro каждый месяц {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}, а ещё можно докупить в любой момент.",
+                "subtitleCoworker": "{coworker} продолжит с того места, где остановился.",
+                "cta": "Завершить пробный период и подписаться",
+                "ctaCoworker": "Оплатить и продолжить",
+                "payCta": "Оплатить {amount} и продолжить",
+                "footnote": "Закройте окно, и ничего не спишется. Пробный период останется как есть."
+            },
+            "noPlan": {
+                "title": "Подписаться на Pro",
+                "subtitle": "Неограниченно коллег, одна цена. Отмена в любой момент.",
+                "cta": "Подписаться"
+            },
+            "complimentary": {
+                "title": "Подписаться на Pro",
+                "subtitle": "У вашего пространства бесплатный доступ. Подпишитесь, чтобы добавить кредиты сверху.",
+                "cta": "Подписаться"
+            },
+            "paused": {
+                "title": "Возобновить Pro",
+                "subtitle": "Ваши коллеги, воспоминания и файлы в архиве. Они вернутся в точности такими, какими вы их оставили.",
+                "cta": "Возобновить Pro"
+            },
+            "template": {
+                "title": "Оформите Pro, чтобы установить",
+                "subtitle": "Всё готово. Он появится на доске, как только вы подпишетесь.",
+                "cta": "Подписаться"
+            }
+        },
+        "refusal": {
+            "unchanged": "{message} Пробный период не изменился.",
+            "nothingCharged": "{message} Ничего не списано, пробный период не изменился."
+        },
+        "usageBack": {
+            "trial": "Пробный период",
+            "back": "Назад"
+        },
+        "pastInvoices": "Прошлые счета",
+        "success": {
+            "plan": "Тариф",
+            "planValue": "Pro · Неограниченно коллег",
+            "nextInvoice": "Следующий счёт",
+            "backToBoard": "Вернуться на доску",
+            "lastDayFallback": "последний день пробного периода",
+            "placeCoworkers": "Разместить коллег: {count}",
+            "placeOnBoard": "Разместить на доске",
+            "startCoworker": "Запустить коллегу",
+            "paid": {
+                "title": "Вы на Pro",
+                "body": "Квитанция уже едет к вам по почте."
+            },
+            "cardSaved": {
+                "title": "Карта сохранена",
+                "body": "Пробный период продолжается. Pro начнётся {date}, с этой карты спишется {charge}."
+            },
+            "trialStarted": {
+                "title": "Пробный период начался",
+                "body": "Сегодня ничего не списывается. {charge} спишется {date}, если не отменить раньше.",
+                "cta": "Создать коллег"
+            },
+            "restoring": {
+                "title": "С возвращением",
+                "body": "Ваше пространство восстанавливается. Коллеги проснутся примерно через минуту."
+            },
+            "creditUnlocked": {
+                "body": "{coworker} готов вернуться к задаче. Квитанция уже едет к вам по почте.",
+                "bodyNoCoworker": "Ваш коллега готов вернуться к задаче. Квитанция уже едет к вам по почте.",
+                "credits": "Кредиты",
+                "creditsValue": "{credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} в месяц",
+                "coworkers": "Коллеги",
+                "coworkersValue": "Неограниченно",
+                "resume": "Продолжить задачу"
+            }
+        },
+        "pay": {
+            "tryAgain": "Попробовать ещё раз",
+            "trialRefused": "У этой карты уже был пробный период",
+            "trialRefusedDescription": "Вы всё равно можете подписаться, оплата сегодня.",
+            "genericError": "Что-то пошло не так",
+            "acceptTerms": "Сначала примите условия",
+            "updateFailed": "Не удалось обновить тариф",
+            "stillUpdating": "Тариф ещё обновляется",
+            "pleaseWait": "Подождите",
+            "freeFor": "{brand} Pro, бесплатно {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+            "subscribe": "Подписаться на {brand} Pro",
+            "dueToday": "к оплате сегодня",
+            "perYear": "в год",
+            "perMonth": "в месяц",
+            "thenPerMonth": "Затем <amount></amount> в месяц, без НДС.",
+            "authorize": "Оформляя подписку, вы разрешаете Rerun списывать оплату, пока вы не отмените её."
+        },
+        "card": {
+            "exclVat": "Без НДС, рассчитывается по вашему адресу.",
+            "payLaterFootnote": "Оплата сейчас завершит пробный период сегодня, и вы разрешаете Rerun списывать оплату, пока вы не отмените подписку. Лучше дойти до конца пробного периода? <later></later>",
+            "saving": "Сохраняем…",
+            "payOn": "Оплатить {date}",
+            "payOnLastDay": "Оплатить в последний день"
+        },
+        "cardOnFile": {
+            "back": "Ваш пробный период",
+            "title": "Начать Pro сегодня",
+            "header": "Завершить пробный период и начать {brand} Pro",
+            "tax": "Налог",
+            "taxFromAddress": "Налог, по вашему адресу",
+            "dueToday": "К оплате сегодня",
+            "change": "Изменить"
+        },
+        "cancelTrial": "Отменить пробный период",
+        "referral": {
+            "trial": "Пробный период",
+            "trialValue": "{days, plural, one {# день бесплатно} few {# дня бесплатно} many {# дней бесплатно} other {# дня бесплатно}}",
+            "invitedBy": "Пригласил(а) {name}",
+            "invitedByFriend": "Пригласил друг",
+            "secondMonthFree": "2-й месяц бесплатно"
+        },
+        "trial": {
+            "title": "Ваш пробный период",
+            "included": "Включено",
+            "includedValue": "Коллег: {agents} и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}",
+            "slots": "{count, plural, one {Слот {provider} × #} few {Слоты {provider} × #} many {Слоты {provider} × #} other {Слоты {provider} × #}}",
+            "slotPriceMonthly": "Сейчас 0 $, с {date} {amount}/мес.",
+            "slotPriceYearly": "Сейчас 0 $, с {date} {amount}/год",
+            "ends": "Пробный период заканчивается",
+            "reminder": "Напоминание по почте",
+            "firstCharge": "Первое списание",
+            "firstChargeValue": "<charge></charge>, {date}",
+            "cancelBefore": "Отмените до {date}, и ничего не спишется. Коллеги работают до этого времени.",
+            "continue": "Продолжить пробный период"
+        },
+        "trialCancelled": {
+            "resumeFailed": "Не удалось возобновить пробный период",
+            "title": "Пробный период заканчивается",
+            "unit": "ничего не списывается",
+            "body": "Вы отменили пробный период. Коллеги работают до этого времени, ничего не списывается.",
+            "resume": "Возобновить пробный период"
+        },
+        "paneError": "Не удалось открыть форму оплаты"
+    },
+    "parts": {
+        "interval": {
+            "monthly": "Помесячно",
+            "yearly": "За год",
+            "perYear": "<amount></amount>/год",
+            "perMonth": "<amount></amount>/мес."
+        },
+        "features": {
+            "runs": "<b>Неограниченные запуски</b>, 24/7",
+            "models": "<b>Умные модели</b> включены",
+            "autopilot": "<b>Автопилот</b> для вашего бизнеса",
+            "trial": {
+                "agents": "<b>Коллег: {count}</b> в пробный период, в Pro без ограничений",
+                "teammates": "Приглашайте <b>команду</b> с первого дня",
+                "credit": "<b>{credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} на ИИ</b>, затем {monthly, number} в месяц"
+            },
+            "pro": {
+                "agents": "<b>Неограниченно коллег</b> в работе",
+                "teammates": "Приглашайте <b>всех коллег по команде</b>",
+                "credit": "<b>{credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} на ИИ</b> в месяц"
+            },
+            "lifetime": {
+                "ownAi": "Работает на <b>вашем ИИ</b>",
+                "credit": "<b>Кредиты {brand}</b>, когда понадобятся"
+            }
+        },
+        "plan": {
+            "title": "Тариф Pro",
+            "freeTrialLine": "Бесплатный период, затем неограниченно коллег",
+            "freeTrialShort": "Бесплатный период",
+            "unlimited": "Неограниченно коллег",
+            "billedYearly": "оплата <amount></amount> в год",
+            "billedMonthly": "оплата помесячно",
+            "forDays": "на {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+            "perMonth": "в месяц"
+        },
+        "showTestimonial": "Показать: {company}",
+        "quoted": "«{quote}»",
+        "cardOnFile": "Сохранённая карта",
+        "promo": {
+            "add": "Добавить промокод",
+            "label": "Промокод",
+            "apply": "Применить",
+            "remove": "Удалить промокод"
+        },
+        "backToPlan": "Тариф",
+        "terms": "Я принимаю <terms>Условия</terms> и прошу Rerun начать работу сразу. Если я потребитель, моё право на отказ прекращается, когда услуга начала оказываться.",
+        "lifetime": {
+            "title": "Пожизненное предложение",
+            "line": "Неограниченно коллег · оплата один раз",
+            "paidOnce": "Оплачено один раз",
+            "forGood": "навсегда ваше"
+        },
+        "included": "Что входит ({count})"
+    },
+    "stripe": {
+        "orPayWithCard": "или оплатите картой",
+        "percentOff": "Скидка {percent}%",
+        "amountOff": "Скидка {amount}"
+    },
+    "perks": {
+        "feature": "Возможность",
+        "trial": "Пробный",
+        "pro": "Pro",
+        "rows": {
+            "credits": {
+                "title": "Использование ИИ",
+                "trial": "{credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}, один раз",
+                "pro": "{credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} каждый месяц"
+            },
+            "coworkers": {
+                "title": "Коллеги",
+                "trial": "Активно: {count}",
+                "pro": "Без ограничений"
+            },
+            "team": {
+                "title": "Участники команды",
+                "trial": "Только вы",
+                "pro": "Приглашайте всю команду"
+            }
+        },
+        "headlines": {
+            "credits": "{credits, plural, one {# кредит/мес.} few {# кредита/мес.} many {# кредитов/мес.} other {# кредита/мес.}}",
+            "coworkers": "Неограниченно коллег",
+            "team": "Приглашайте команду"
+        }
+    },
+    "cancel": {
+        "toasts": {
+            "openFailed": "Не удалось открыть отмену",
+            "remindFailed": "Не удалось поставить напоминание",
+            "claimFailed": "Не удалось применить предложение",
+            "cancelFailed": "Не удалось отменить подписку",
+            "resumeFailed": "Не удалось возобновить подписку",
+            "trialResumed": "Пробный период снова идёт",
+            "subscriptionResumed": "Подписка снова активна"
+        },
+        "header": {
+            "goodbyeTitle": "Ещё не уверены? Решите {date}",
+            "goodbyeTrialDescription": "Оставьте пробный период. Мы напишем вам за день до первого списания.",
+            "goodbyePaidDescription": "Пусть коллеги продолжают работать. Мы напишем за неделю до списания, чтобы вы ещё могли отменить.",
+            "sunkTrialTitle": "Ваши коллеги уже настроены",
+            "sunkTrialDescription": "Самое трудное сделано. Если уйти сейчас, они перестанут работать.",
+            "sunkPaidTitle": "Вы уже заплатили",
+            "sunkPaidDescription": "Это ваше до {date} в любом случае. Неиспользованные кредиты уйдут вместе с ним.",
+            "reasonTitle": "Почему вы уходите?",
+            "reasonDescription": "Своими словами. Это подскажет, что исправить в первую очередь.",
+            "offerDescription": "Ваш тариф и ваши коллеги останутся в точности как есть.",
+            "farewellTitle": "Ваши коллеги замолчат {date}",
+            "farewellDescription": "Расписания перестанут срабатывать, а пространство будет приостановлено.",
+            "claimedTitle": "Спасибо, что остаётесь",
+            "claimedDescription": "Ваши коллеги ни на минуту не прекращали работу.",
+            "remindedTitle": "Напомним вам {date}",
+            "remindedDescription": "До этого ничего не изменится. Ваши коллеги продолжают работать.",
+            "cancelledTitle": "Отмена подтверждена",
+            "cancelledDescription": "Больше списаний не будет. Ваши коллеги работают до {date}."
+        },
+        "offerTitle": {
+            "too_expensive": "Лучше снизим цену, чем потеряем вас",
+            "unused": "Дайте ему ещё месяц",
+            "too_complex": "Возьмите ещё месяц на настройку",
+            "low_quality": "Жаль, что мы вас подвели",
+            "missing_features": "Мы выпускаем обновления каждую неделю",
+            "switched_service": "Прежде чем вы перейдёте",
+            "other": "Прежде чем вы уйдёте"
+        },
+        "comeback": {
+            "coming_back": "Я вернусь!",
+            "maybe": "Возможно, вернусь.",
+            "not_coming_back": "Вряд ли."
+        },
+        "reason": {
+            "field": "Почему вы решили уйти?",
+            "placeholder": "Достаточно одного предложения",
+            "comebackField": "Будете ли вы снова пользоваться {brand}?",
+            "missingComment": "Расскажите в паре слов, почему уходите",
+            "missingComeback": "Скажите, вернётесь ли вы",
+            "required": "Расскажите в паре слов, почему вы уходите.",
+            "tooLong": "Не больше {max, number} символов.",
+            "notAReason": "Это не похоже на причину. Почему вы решили уйти?"
+        },
+        "milestones": {
+            "youStay": "Вы остаётесь",
+            "email": "Письмо",
+            "reminder": "Напоминание",
+            "firstCharge": "Первое списание",
+            "renewal": "Продление"
+        },
+        "daysLeft": {
+            "trial": "В вашем пробном периоде ещё <days>{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}</days>",
+            "paid": "В вашем тарифе осталось <days>{count, plural, one {# день} few {# дня} many {# дней} other {# дня}}</days>",
+            "runsSoFar": "{count, plural, one {<figure>#</figure> запуск на данный момент} few {<figure>#</figure> запуска на данный момент} many {<figure>#</figure> запусков на данный момент} other {<figure>#</figure> запуска на данный момент}}",
+            "runsThisWeek": "{count, plural, one {<figure>#</figure> запуск на этой неделе} few {<figure>#</figure> запуска на этой неделе} many {<figure>#</figure> запусков на этой неделе} other {<figure>#</figure> запуска на этой неделе}}"
+        },
+        "offerCard": {
+            "billedOn": "{date}"
+        },
+        "offer": {
+            "trialHalf": {
+                "headline": "Скидка 50% на первый месяц",
+                "terms": "Затем {full}/мес. с {fullFrom}. Мы напишем вам до {endsOn}, и до тех пор можно бесплатно отменить.",
+                "claim": "Получить скидку 50%",
+                "claimed": "Первый счёт на {price} будет {endsOn}, затем {full}/мес."
+            },
+            "nextMonth": {
+                "headline": "Следующий месяц за 1 $",
+                "terms": "Затем {full}/мес. с {fullFrom}.",
+                "termsWithAddons": "Ваши дополнения остаются по {addons}/мес. Затем {full}/мес. с {fullFrom}.",
+                "claim": "Получить следующий месяц за 1 $",
+                "claimed": "Следующий счёт будет на {price}. С {fullFrom} оплата вернётся к {full}/мес."
+            }
+        },
+        "sunk": {
+            "paidCaption": "этого месяца, уже оплачено",
+            "creditsLeft": "Осталось кредитов",
+            "runsThisMonth": "Запусков в этом месяце",
+            "agents": "{count, plural, one {# агент} few {# агента} many {# агентов} other {# агента}}",
+            "agentsCaption": "настроены, подключены и работают",
+            "creditsCaption": "осталось кредитов {brand}",
+            "runsSoFar": "Запусков на данный момент",
+            "schedules": "Расписания"
+        },
+        "remindMe": "Напомнить {date}",
+        "keepRunning": "Оставить коллег в работе",
+        "keepCoworkers": "Оставить коллег",
+        "saved": {
+            "title": "Хранится до {date}",
+            "description": "Воспоминания, файлы и навыки сохранены. Оформите подписку снова до этого срока, и всё вернётся."
+        },
+        "done": {
+            "emailTitle": "Письмо {date}",
+            "emailTrialDescription": "За день до первого списания. Из этого письма можно отменить подписку.",
+            "emailPaidDescription": "За неделю до продления тарифа {date}.",
+            "activeTitle": "Активно до {date}",
+            "activeTrialDescription": "Пробный период идёт до конца. Ничего не списывается.",
+            "activePaidDescription": "Всё продолжает работать до этого времени.",
+            "changedMindTitle": "Передумали?",
+            "changedMindDescription": "Возобновите до {endsOn}, и ничего не остановится. После этого пространство будет храниться до {keptUntil}."
+        },
+        "buttons": {
+            "resumeTrial": "Возобновить пробный период",
+            "resumeSubscription": "Возобновить подписку",
+            "done": "Готово",
+            "goBack": "Назад",
+            "continueToCancel": "Продолжить отмену",
+            "continue": "Продолжить",
+            "noThanks": "Нет, спасибо",
+            "cancelTrial": "Отменить пробный период",
+            "cancelSubscription": "Отменить подписку"
+        }
+    },
+    "usage": {
+        "card": {
+            "title": "Кредиты {brand}",
+            "subtitle": "Тратятся коллегами на модели {brand} и платные данные",
+            "addCredits": "Добавить кредиты",
+            "startProNow": "Начать Pro сейчас",
+            "usedTrial": "Использовано · пробные кредиты",
+            "used": "Использовано",
+            "usedResets": "Использовано · обновится {date}",
+            "usedOf": "{used} из {whole} кредитов",
+            "seeUsage": "Подробнее"
+        },
+        "outOfCredits": {
+            "trialTitle": "Пробные кредиты закончились",
+            "title": "Кредиты закончились",
+            "trialDescription": "Ваши коллеги не могут использовать модели {brand} и платные данные. В Pro каждый месяц {count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}.",
+            "description": "Ваши коллеги не могут использовать модели {brand} и платные данные.",
+            "descriptionUntil": "Ваши коллеги не могут использовать модели {brand} и платные данные до {date}."
+        },
+        "switch": {
+            "label": "Разрешить траты",
+            "on": "Коллеги могут использовать модели {brand} и платные данные.",
+            "off": "Приостановлено. Коллеги не могут использовать модели {brand} и платные данные."
+        },
+        "kind": {
+            "ai": "ИИ-модели",
+            "data": "Платные данные"
+        },
+        "tier": {
+            "fast": "Быстрая модель",
+            "balanced": "Сбалансированная модель",
+            "smart": "Умная модель"
+        },
+        "bar": {
+            "aiSpent": "ИИ-модели · кредитов: {figure}",
+            "dataSpent": "Платные данные · кредитов: {figure}",
+            "leftThisMonth": "Осталось в этом месяце · кредитов: {figure}",
+            "left": "Осталось · кредитов: {figure}",
+            "topup": "Пополнение, не сгорает · кредитов: {figure}"
+        },
+        "legendLeft": "Осталось",
+        "calls": "{count, plural, one {# вызов} few {# вызова} many {# вызовов} other {# вызова}}",
+        "otherCoworker": "Другие",
+        "pace": {
+            "onTopup": "Кредиты этого месяца потрачены. Коллеги расходуют ваше пополнение, осталось {figure}.",
+            "runsOutBeforeTrialEnds": "При таком темпе кредиты закончатся около {date}, за {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} до конца пробного периода.",
+            "runsOutBeforeReset": "При таком темпе кредиты закончатся около {date}, за {days, plural, one {# день} few {# дня} many {# дней} other {# дня}} до обновления."
+        },
+        "pane": {
+            "title": "Расход кредитов",
+            "loadFailed": "Не удалось загрузить расход кредитов. Попробуйте ещё раз через минуту.",
+            "creditsUsed": "{figure} <muted>кредитов использовано</muted>",
+            "periodLeft": "{start} - {end} · осталось {left}",
+            "perDay": "По дням",
+            "pace": "Темп",
+            "nothingSpentTrial": "В этом пробном периоде пока ничего не потрачено.",
+            "nothingSpentPeriod": "В этом периоде пока ничего не потрачено.",
+            "bySource": "По источникам",
+            "byCoworker": "По коллегам",
+            "latestCharges": "Последние списания"
+        },
+        "chart": {
+            "spentSoFar": "Потрачено: <value>{figure}</value>",
+            "ai": "ИИ <value>{figure}</value>",
+            "data": "Данные <value>{figure}</value>",
+            "perDay": "Кредиты по дням",
+            "paceCaption": "Потрачено на данный момент и куда ведёт этот темп",
+            "monthly": "В месяц {figure}",
+            "trialCredits": "Пробные кредиты {figure}",
+            "topup": "+ пополнение {figure}",
+            "credits": "Кредиты {figure}",
+            "today": "Сегодня",
+            "trialEnds": "Пробный период заканчивается {date}",
+            "resets": "Обновится {date}"
+        },
+        "paidData": {
+            "people": {
+                "search": "Профили",
+                "email": {
+                    "find": "Рабочие адреса почты",
+                    "verify": "Проверки почты"
+                },
+                "phone": {
+                    "find": "Номера телефонов"
+                },
+                "enrich": "Профили людей",
+                "identity": {
+                    "resolve": "Поиск в LinkedIn"
+                }
+            },
+            "companies": {
+                "search": "Компании",
+                "enrich": "Профили компаний",
+                "similar": "Поиск похожих",
+                "jobs": {
+                    "search": "Поиск вакансий"
+                },
+                "news": "Поиск новостей о компаниях"
+            },
+            "google": {
+                "serp": {
+                    "organic": "Позиции в Google",
+                    "maps": "Поиск в Google Maps",
+                    "local": "Локальные позиции",
+                    "news": "Поиск в Google News"
+                },
+                "keywords": {
+                    "volume": "Проверки частоты ключевых слов",
+                    "ideas": "Списки идей ключевых слов",
+                    "trends": "Графики трендов"
+                }
+            },
+            "web": {
+                "backlinks": {
+                    "summary": "Отчёты по обратным ссылкам",
+                    "list": "Списки обратных ссылок"
+                },
+                "anchors": {
+                    "list": "Списки анкоров"
+                },
+                "url": {
+                    "metrics": "Проверки авторитетности"
+                }
+            },
+            "linkedin": {
+                "user": {
+                    "profile": "Профили LinkedIn",
+                    "posts": "Списки постов LinkedIn"
+                },
+                "company": {
+                    "profile": "Страницы компаний LinkedIn"
+                },
+                "post": {
+                    "detail": "Посты LinkedIn",
+                    "comments": "Списки комментариев LinkedIn",
+                    "reactions": "Списки реакций LinkedIn"
+                }
+            },
+            "tiktok": {
+                "user": {
+                    "profile": "Профили TikTok",
+                    "videos": "Списки видео TikTok"
+                },
+                "search": {
+                    "users": "Поиск аккаунтов TikTok",
+                    "videos": "Поиск видео TikTok"
+                },
+                "video": {
+                    "detail": "Видео TikTok",
+                    "comments": "Списки комментариев TikTok"
+                },
+                "comment": {
+                    "replies": "Списки ответов TikTok"
+                }
+            },
+            "instagram": {
+                "user": {
+                    "profile": "Профили Instagram",
+                    "posts": "Списки постов Instagram",
+                    "reels": "Списки reels Instagram"
+                },
+                "search": {
+                    "users": "Поиск аккаунтов Instagram",
+                    "reels": "Поиск reels Instagram"
+                },
+                "hashtag": {
+                    "posts": "Поиск по хэштегам Instagram"
+                },
+                "post": {
+                    "detail": "Посты Instagram",
+                    "comments": "Списки комментариев Instagram"
+                }
+            },
+            "x": {
+                "user": {
+                    "profile": "Профили X",
+                    "posts": "Списки постов X"
+                },
+                "search": {
+                    "posts": "Поиск в X"
+                },
+                "post": {
+                    "comments": "Списки ответов X"
+                }
+            },
+            "youtube": {
+                "channel": {
+                    "profile": "Каналы YouTube",
+                    "videos": "Списки видео YouTube"
+                },
+                "search": {
+                    "videos": "Поиск в YouTube"
+                },
+                "video": {
+                    "detail": "Видео YouTube",
+                    "comments": "Списки комментариев YouTube"
+                }
+            },
+            "facebook": {
+                "user": {
+                    "profile": "Страницы Facebook",
+                    "posts": "Списки постов Facebook"
+                },
+                "post": {
+                    "comments": "Списки комментариев Facebook"
+                }
+            },
+            "reddit": {
+                "subreddit": {
+                    "posts": "Ленты сабреддитов"
+                },
+                "post": {
+                    "detail": "Посты Reddit"
+                }
+            },
+            "video": {
+                "generate": "Секунды видео",
+                "sound": {
+                    "generate": "Секунды видео со звуком"
+                }
+            },
+            "music": {
+                "generate": "Музыкальные треки"
+            },
+            "image": {
+                "generate": "Изображения"
+            }
+        }
+    },
+    "layout": {
+        "pill": {
+            "updatePayment": "Обновить оплату",
+            "freeTrial": "Пробный период",
+            "upgrade": "Улучшить",
+            "daysLeft": "{count} дн.",
+            "underADayLeft": "'<'1 дн."
+        },
+        "meter": {
+            "trialCredits": "Пробные кредиты",
+            "credits": "Кредиты",
+            "noTrialCreditsLeft": "Пробные кредиты закончились",
+            "outOfCredits": "Кредиты закончились",
+            "left": "Осталось: {figure}",
+            "ariaUsed": "Использовано кредитов {brand}"
+        }
+    },
+    "creditsBar": {
+        "used": "Использовано кредитов",
+        "resetsOn": "Обновится {date}"
+    },
+    "trialOffer": {
+        "limitsDuringTrial": "Коллег: {agents} и {credits, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} в пробный период.",
+        "chargeLine": "Нужна карта, сегодня 0 $. {price} спишется {date}, если не отменить раньше.",
+        "cardlessLine": "Карта не нужна, сегодня 0 $. Добавьте её до {date}, чтобы продолжить за {price}/мес.",
+        "startTrial": "Начать бесплатный период: {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}",
+        "subscribe": "Подписаться за {price}/мес.",
+        "billedToday": "Оплата сегодня. Отмена в любой момент.",
+        "trialUsed": "Ваш бесплатный период уже использован. Оплата сегодня, отмена в любой момент."
+    },
+    "startPlan": {
+        "trialFailed": "Не удалось начать пробный период",
+        "trialStarted": "Пробный период начался"
+    },
+    "tiles": {
+        "pages": {
+            "billing": "Оплата",
+            "home": {
+                "title": "Оплата",
+                "renews": "{brand} Pro · продление {date}",
+                "ends": "{brand} Pro · до {date}",
+                "declined": "{brand} Pro · платёж отклонён",
+                "trial": "Пробный период · {count, plural, one {остался # день} few {осталось # дня} many {осталось # дней} other {осталось # дня}}"
+            },
+            "plan": {
+                "title": "Управление тарифом",
+                "description": "Как вы платите и что входит в Pro.",
+                "trialTitle": "Начать {brand} Pro",
+                "trialDescription": "Завершите пробный период сегодня и сохраните всё настроенное."
+            },
+            "credits": {
+                "title": "Кредиты {brand}",
+                "description": "Ими оплачиваются модели {brand} и платные данные.",
+                "trialDescription": "Пробные кредиты переносятся, когда начинается Pro."
+            },
+            "usage": {
+                "title": "Расход кредитов",
+                "description": "Что потратили ваши коллеги и на что."
+            },
+            "machine": {
+                "title": "Машина",
+                "description": "Одна машина на пространство, общая для всех коллег."
+            },
+            "apps": {
+                "title": "Платные приложения",
+                "description": "Один слот на каждый аккаунт, которым пользуются коллеги."
+            },
+            "payment": {
+                "title": "Оплата",
+                "description": "Карта, с которой мы списываем, и то, что попадёт в счета."
+            },
+            "card": {
+                "replaceTitle": "Заменить карту",
+                "addTitle": "Добавить карту",
+                "payTitle": "Обновить карту и оплатить",
+                "description": "Защищено Stripe. {brand} не видит данные вашей карты."
+            },
+            "business": {
+                "title": "Данные компании",
+                "description": "Будут печататься в каждом счёте."
+            },
+            "invoices": {
+                "title": "Счета",
+                "description": "Каждое списание, готовое к скачиванию."
+            },
+            "referral": {
+                "title": "Пригласить друга",
+                "description": "Друг оплачивает Pro, и вы оба получаете месяц бесплатно."
+            },
+            "cancel": {
+                "title": "Отменить {brand} Pro",
+                "trialTitle": "Отменить пробный период",
+                "description": "Вот что будет дальше."
+            }
+        },
+        "card": {
+            "number": "{network} •••• {last4}",
+            "expires": "Действует до {date}",
+            "none": "Карта не привязана"
+        },
+        "home": {
+            "notice": {
+                "lowTitle": "Осталось всего {count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}.",
+                "lowBody": "Коллеги на моделях {brand} остановятся на нуле.",
+                "addCredits": "Добавить кредиты",
+                "endsTitle": "Ваш тариф заканчивается {date}.",
+                "trialEndsTitle": "Ваш пробный период заканчивается {date}.",
+                "endsBody": "Затем пространство приостановится и будет храниться {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}.",
+                "resumePro": "Возобновить Pro",
+                "resumeTrial": "Возобновить пробный период",
+                "trialResumedTitle": "Пробный период возобновлён",
+                "trialResumedBody": "Pro начнётся автоматически {date}.",
+                "trialTitle": "{amount} {date}, до этого ничего.",
+                "trialBody": "Мы напишем вам накануне."
+            },
+            "plan": {
+                "name": "{brand} Pro",
+                "manage": "Управление тарифом",
+                "startPro": "Начать Pro сейчас",
+                "badge": {
+                    "monthly": "Помесячно",
+                    "yearly": "За год",
+                    "trial": "Пробный",
+                    "declined": "Платёж отклонён",
+                    "ends": "До {date}",
+                    "monthlyFrom": "Помесячно с {date}"
+                },
+                "monthlyRenews": "{amount} в месяц · продление {date}",
+                "monthlyEnds": "{amount} в месяц · до {date}",
+                "yearlyRenews": "{amount} в год · продление {date}",
+                "yearlyEnds": "{amount} в год · до {date}",
+                "trialLine": "Бесплатно до {date}, затем {amount} в месяц"
+            },
+            "credits": {
+                "title": "Кредиты {brand}",
+                "add": "Добавить кредиты",
+                "seeUsage": "Расход",
+                "details": "Подробнее",
+                "leftLabel": "Осталось кредитов",
+                "month": "{month} из {total} в этом месяце",
+                "monthAndPacks": "{month} из {total} в этом месяце · {packs} из пакетов",
+                "trialLine": "Пробные кредиты, переносятся, когда начинается Pro",
+                "locked": {
+                    "pastDue": "Сначала оплатите отклонённый счёт.",
+                    "canceling": "Возобновите Pro, чтобы добавить кредиты."
+                }
+            },
+            "machine": {
+                "title": "Машина",
+                "change": "Сменить размер",
+                "locked": {
+                    "pastDue": "Сначала оплатите отклонённый счёт.",
+                    "canceling": "Возобновите Pro, чтобы изменить машину."
+                },
+                "from": "{size} с {date}",
+                "usage": {
+                    "disk": "Диск",
+                    "memory": "Память",
+                    "cpu": "Процессор",
+                    "used": "{used} из {total} ГБ",
+                    "total": "{total} ГБ",
+                    "vcpus": "{count} vCPU"
+                }
+            },
+            "apps": {
+                "title": "Платные приложения",
+                "manage": "Управление слотами",
+                "off": "Выкл.",
+                "slots": "{count} · {amount}"
+            },
+            "payment": {
+                "title": "Оплата",
+                "update": "Обновить",
+                "add": "Добавить карту",
+                "noCard": "Карты пока нет"
+            },
+            "history": "История",
+            "allInvoices": "Все счета",
+            "noInvoice": "Счетов пока нет.",
+            "noInvoiceTrial": "Счетов пока нет. Первый появится, когда начнётся Pro.",
+            "refer": "Пригласить друга",
+            "referEarned": "Пригласить друга · {count, plural, one {получен # месяц} few {получено # месяца} many {получено # месяцев} other {получено # месяца}}",
+            "cancelPlan": "Отменить тариф",
+            "cancelTrial": "Отменить пробный период"
+        },
+        "plan": {
+            "name": "{brand} Pro",
+            "billedMonthly": "Оплата каждый месяц",
+            "billedYearly": "Оплата <amount></amount> в год",
+            "perMonth": "<amount></amount><unit> / месяц</unit>",
+            "included": {
+                "coworkers": "Неограниченно коллег и мест",
+                "machine": "Ваша собственная машина",
+                "credits": "{credits} кредитов {brand} каждый месяц",
+                "apps": "Все приложения библиотеки, на вашем ИИ или нашем",
+                "api": "API {brand}, неограниченные запуски"
+            },
+            "yearlySaves": "Годовая оплата экономит {amount} в год на тарифе. Слоты приложений остаются по той же цене.",
+            "proMonthly": "{brand} Pro, помесячно",
+            "proYearly": "{brand} Pro, за год",
+            "appLine": "{app} × {count}",
+            "unusedMonth": "Неиспользованная часть этого периода",
+            "dueToday": "К оплате сегодня, с налогом",
+            "startPro": "Завершить пробный период и начать Pro",
+            "switchYearly": "Перейти на годовую оплату",
+            "keepTrial": "Или оставьте пробный период: Pro начнётся автоматически {date}.",
+            "yearStartsToday": "Ваш год начинается сегодня. Неиспользованная часть этого периода вычитается.",
+            "acceptTerms": "Сначала примите условия",
+            "until": "До {date}",
+            "from": "С {date}",
+            "yearlyAt": "За год · {amount}",
+            "monthlyAt": "{amount} в месяц",
+            "switchOn": "Перейти {date}",
+            "nothingToday": "Сегодня платить не нужно. Оплаченный год продолжается до конца.",
+            "pendingSwitch": "Оплата станет помесячной {date}.",
+            "keepYearly": "Оставить годовую оплату",
+            "yourRenewal": "ваше продление",
+            "locked": {
+                "pastDue": "Оплатите отклонённый счёт, прежде чем менять оплату.",
+                "canceling": "Возобновите Pro, прежде чем менять оплату."
+            },
+            "success": {
+                "proTitle": "Добро пожаловать в Pro",
+                "proBody": "Пробный период закончился, Pro начинается сегодня. Отключённые коллеги снова включатся.",
+                "yearlyTitle": "Вы на годовой оплате",
+                "yearlyBody": "Ваш год начинается сегодня и продлится {date}.",
+                "monthlyTitle": "Помесячно с {date}",
+                "monthlyBody": "Годовой тариф продолжится до конца, затем оплата станет помесячной.",
+                "keptYearlyTitle": "Вы остаётесь на годовой оплате",
+                "keptYearlyBody": "Ваш тариф продлится {date} на год."
+            }
+        },
+        "credits": {
+            "leftLabel": "Осталось кредитов",
+            "ownAi": "Коллеги на вашем ИИ их не тратят.",
+            "thisMonth": "В этом месяце",
+            "thisMonthResets": "В этом месяце, обновится {date}",
+            "monthOf": "{left} из {total}",
+            "fromPacks": "Из пакетов, не сгорают",
+            "packs": "Пакеты кредитов",
+            "packLine": "{count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}} за {price}, оплата один раз",
+            "lessAria": "На один пакет меньше",
+            "moreAria": "На один пакет больше",
+            "addsCredits": "+<n></n> {count, plural, one {кредит} few {кредита} many {кредитов} other {кредита}}",
+            "seeUsage": "Расход",
+            "pay": "Оплатить <amount></amount>",
+            "payOnStripe": "Оплатить в Stripe",
+            "chargedOnce": "Списывается один раз. Кредиты поступят сразу.",
+            "checkoutFootnote": "Вы платите на защищённой странице Stripe, затем возвращаетесь сюда.",
+            "acceptTerms": "Сначала примите условия",
+            "trialLeft": "Осталось пробных кредитов, из {trial}. Pro добавляет ещё {monthly} каждый месяц.",
+            "packsAfterTrial": "Пакеты кредитов откроются, когда начнётся Pro.",
+            "startPro": "Начать Pro сейчас",
+            "locked": {
+                "pastDue": "Сначала оплатите отклонённый счёт.",
+                "canceling": "Возобновите Pro, чтобы добавить кредиты."
+            },
+            "success": {
+                "title": "{count, plural, one {Добавлен # кредит} few {Добавлено # кредита} many {Добавлено # кредитов} other {Добавлено # кредита}}",
+                "body": "Теперь у вас {count, plural, one {# кредит} few {# кредита} many {# кредитов} other {# кредита}}.",
+                "chargedTo": "Списано с {card}"
+            }
+        },
+        "usage": {
+            "lastDays": "{count, plural, =1 {Последний день} one {Последний # день} few {Последние # дня} many {Последние # дней} other {Последние # дня}} · кредитов: {credits}",
+            "byCoworker": "По коллегам",
+            "empty": "В этом периоде пока ничего не потрачено."
+        },
+        "apps": {
+            "inUse": "Занято {used} из {count, plural, one {# слота} few {# слотов} many {# слотов} other {# слота}}",
+            "noSlotMonthly": "Нет слота · {price} в месяц",
+            "noSlotYearly": "Нет слота · {price} в год",
+            "freeUntil": "Один слот бесплатно до {date}",
+            "lessAria": "На один слот {app} меньше",
+            "moreAria": "На один слот {app} больше",
+            "loading": "Проверяем используемые аккаунты…",
+            "disconnectFirst": "Сначала отключите аккаунт {app}.",
+            "trialOneSlot": "В пробный период доступен один слот. Начните Pro, чтобы получить больше.",
+            "trialKeepsSlot": "Пробный слот остаётся, пока не начнётся Pro.",
+            "connectHint": "Подключайте аккаунты в самом приложении: каждый занимает слот.",
+            "cantRemoveUsed": "Слот с аккаунтом удалить нельзя: сначала отключите аккаунт.",
+            "addedLine": "{app}, +{count, plural, one {# слот} few {# слота} many {# слотов} other {# слота}}",
+            "removedLine": "{app}, -{count, plural, one {# слот} few {# слота} many {# слотов} other {# слота}}",
+            "newTotal": "Новый итог",
+            "dueToday": "К оплате сегодня, за остаток периода",
+            "dueTodayTrial": "К оплате сегодня, в пробный период",
+            "removedNote": "Удалённый слот остаётся в тарифе до {date}.",
+            "addAndPay": "Добавить {count, plural, one {# слот} few {# слота} many {# слотов} other {# слота}} · оплатить <amount></amount>",
+            "save": "Сохранить",
+            "acceptTerms": "Сначала примите условия",
+            "yourRenewal": "ваше продление",
+            "locked": {
+                "pastDue": "Оплатите отклонённый счёт, прежде чем менять слоты.",
+                "canceling": "Возобновите Pro, прежде чем менять слоты."
+            },
+            "success": {
+                "title": "Слоты обновлены",
+                "addedBody": "Подключите новый аккаунт в приложении, чтобы слот заработал.",
+                "removedBody": "Слот уйдёт из тарифа {date}."
+            }
+        },
+        "payment": {
+            "card": "Карта",
+            "replace": "Заменить",
+            "add": "Добавить",
+            "everyCharge": "Все списания идут с этой карты.",
+            "onInvoices": "В ваших счетах",
+            "edit": "Изменить",
+            "company": "Компания",
+            "country": "Страна",
+            "taxId": "Номер плательщика НДС или налоговый номер",
+            "saveCard": "Сохранить карту",
+            "saveAndPay": "Сохранить карту и оплатить {amount}",
+            "cardFootnote": "Следующие счета будут списываться с этой карты.",
+            "invoiceOf": "Счёт от {date}",
+            "success": {
+                "cardTitle": "Карта сохранена",
+                "cardBody": "Следующие списания пойдут с этой карты.",
+                "paidTitle": "Платёж получен",
+                "paidBody": "Ваше пространство снова работает как обычно.",
+                "detailsTitle": "Данные сохранены",
+                "numberRemovedTitle": "Номер удалён",
+                "detailsBody": "Они появятся в следующих счетах."
+            }
+        },
+        "invoice": {
+            "plan": "{brand} Pro",
+            "machine": "Машина: {size}",
+            "storage": "{count, plural, =1 {Пакет хранилища} one {Пакеты хранилища × #} few {Пакеты хранилища × #} many {Пакеты хранилища × #} other {Пакеты хранилища × #}}",
+            "appSlots": "{count, plural, one {{app}} few {{app} × #} many {{app} × #} other {{app} × #}}",
+            "creditPacks": "{count, plural, =1 {Пакет кредитов} one {Пакеты кредитов × #} few {Пакеты кредитов × #} many {Пакеты кредитов × #} other {Пакеты кредитов × #}}",
+            "prorated": "{items} (пропорционально)",
+            "other": "Счёт",
+            "paid": "Оплачен",
+            "unpaid": "Не оплачен",
+            "download": "Скачать счёт"
+        },
+        "invoices": {
+            "empty": "Счетов пока нет.",
+            "emptyTrial": "Счетов пока нет. Первый появится, когда начнётся Pro."
+        },
+        "cancel": {
+            "periodEnd": "конец вашего периода",
+            "trial": {
+                "nothingCharged": "Ничего не списывается.",
+                "keepRunning": "Ваши коллеги работают до конца пробного периода, ещё {count, plural, one {# день} few {# дня} many {# дней} other {# дня}}.",
+                "saved": "Затем пространство приостановится и будет храниться {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}."
+            },
+            "paid": {
+                "keepRunning": "Ваши коллеги работают до {date}.",
+                "pauses": "Затем расписания остановятся, а пространство приостановится.",
+                "saved": "Коллеги, воспоминания, навыки и файлы хранятся {days, plural, one {# день} few {# дня} many {# дней} other {# дня}}.",
+                "restart": "Возобновите Pro в любой момент и продолжите с того же места."
+            },
+            "keep": "Оставить мой тариф",
+            "cancelPlan": "Отменить тариф",
+            "cancelTrial": "Отменить пробный период"
+        }
+    },
+    "onboardingTrial": {
+        "addCardFree": "Добавьте карту, сегодня {amount}",
+        "addCard": "Добавить карту"
+    },
+    "machine": {
+        "sizes": {
+            "small": "Малая",
+            "medium": "Средняя",
+            "large": "Большая"
+        },
+        "current": "Текущая",
+        "included": "Включена",
+        "extraMonthly": "+{amount} / месяц",
+        "extraYearly": "+{amount} / месяц, оплата за год",
+        "specs": {
+            "disk": "Хранилище: {gb} ГБ",
+            "memory": "Память: {gb} ГБ",
+            "vcpus": "{count} vCPU",
+            "backups": "{days, plural, =0 {Без резервных копий} one {Резервные копии за # день} few {Резервные копии за # дня} many {Резервные копии за # дней} other {Резервные копии за # дня}}"
+        },
+        "storage": {
+            "title": "Дополнительное хранилище",
+            "line": "+{gb} ГБ за {amount} в месяц каждый",
+            "less": "На один пакет хранилища меньше",
+            "more": "Ещё один пакет хранилища",
+            "max": "Не более {count, plural, one {# пакета} few {# пакетов} many {# пакетов} other {# пакета}}."
+        },
+        "lifetimeTrialReason": "Пробный период приложений ещё идёт. Выберите размер машины после его окончания.",
+        "locked": {
+            "pastDue": "Сначала оплатите отклонённый счёт.",
+            "canceling": "Возобновите Pro, чтобы изменить машину."
+        },
+        "yourRenewal": "ваше продление",
+        "tooFull": "На вашей машине {used} ГБ, это больше, чем {size} ГБ.",
+        "acceptTerms": "Сначала примите условия",
+        "nothingToday": "Сегодня платить не нужно.",
+        "rows": {
+            "storage": "Хранилище",
+            "change": "{from} → {to} {unit}",
+            "dueToday": "К оплате сегодня",
+            "until": "До {date}",
+            "from": "С {date}",
+            "machine": "{size}, {disk} ГБ",
+            "monthly": "Каждый месяц",
+            "perMonth": "{amount} в месяц"
+        },
+        "notes": {
+            "diskLive": "Диск растёт на месте. Ничего не перезапускается.",
+            "partLater": "Возвращённое остаётся до {date}.",
+            "move": "{date} ваше пространство переедет на новую машину этого размера: несколько минут без работы, и всё переедет вместе с ним.",
+            "pending": "{date} ваша машина станет {size} с диском {disk} ГБ. Выберите нынешний размер, чтобы сохранить его.",
+            "resizing": "Размер машины меняется. Через несколько минут она будет готова.",
+            "diskUsed": "Занято {used} из {total} ГБ диска. На более крупной машине больше места для файлов и больше коллег одновременно.",
+            "lifetimeCheckout": "Оплата каждый месяц вместе со слотами приложений, начиная с сегодняшнего дня.",
+            "lifetimeProrated": "Сегодня спишем за остаток месяца, затем каждый месяц вместе со слотами приложений.",
+            "restartShort": "Машина перезапустится один раз меньше чем за минуту. Файлы, коллеги и чаты сохранятся."
+        },
+        "cta": {
+            "upgrade": "Улучшить · оплатить <amount></amount>",
+            "upgradePlain": "Улучшить",
+            "keep": "Оставить {size}",
+            "switchOn": "Перейти {date}",
+            "subscribe": "Подписаться · {amount} в месяц",
+            "startPro": "Начать Pro · оплатить <amount></amount>",
+            "startProPlain": "Начать Pro"
+        },
+        "success": {
+            "upTitle": "Машина {size} уже в пути",
+            "upBody": "Ваша машина вырастет в ближайшие минуты.",
+            "keptTitle": "Машина {size} сохранена",
+            "keptBody": "В счёте ничего не меняется.",
+            "downTitle": "Машина {size} с {date}",
+            "downBody": "До этого у вас остаётся более крупная машина.",
+            "proTitle": "Pro начался, машина {size} уже в пути"
+        },
+        "lifetimeTitle": "Машина",
+        "trial": {
+            "body": "Выберите размер побольше, чтобы начать Pro сегодня, оплата вместе с ним."
+        },
+        "total": {
+            "then": "Затем <amount></amount>",
+            "startsProBadge": "Начинает Pro сегодня"
+        },
+        "payment": {
+            "needed": "Сначала добавьте способ оплаты.",
+            "add": "Добавить способ оплаты",
+            "change": "Изменить"
+        }
+    }
+}

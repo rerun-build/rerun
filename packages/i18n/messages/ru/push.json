@@ -1,0 +1,17 @@
+{
+    "states": {
+        "done": "Готово",
+        "error": "Сбой",
+        "question": "Вопрос",
+        "approval": "Нужно подтверждение",
+        "connector": "Нужно приложение",
+        "info": "Обновление"
+    },
+    "subtitle": "{source} · {state}",
+    "androidTitle": "{agent} · {subtitle}",
+    "fallbackAgent": "ваш коллега",
+    "mention": {
+        "title": "{name} упоминает вас",
+        "body": "В чате «{agent}»: {message}"
+    }
+}

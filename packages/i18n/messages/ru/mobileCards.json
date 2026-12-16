@@ -1,0 +1,111 @@
+{
+    "agentPicker": {
+        "open": "{tab, select, chat {Открыть чат: {name}} actions {Открыть «К решению»: {name}} services {Открыть приложения: {name}} mcp {Открыть MCP: {name}} skills {Открыть навыки: {name}} data {Открыть базу данных: {name}} memories {Открыть знания: {name}} files {Открыть файлы: {name}} scheduled {Открыть рутины: {name}} triggers {Открыть триггеры: {name}} other {{name}}}"
+    },
+    "connect": {
+        "added": "{name} добавлено",
+        "connectedNote": "Подключено, коллега может пользоваться",
+        "signInNote": "Войдите один раз, и коллега сможет пользоваться",
+        "connected": "Подключено",
+        "signingIn": "Входим…",
+        "signIn": "Войти",
+        "connectNew": "Новый аккаунт",
+        "signInNeeded": "Нужен вход",
+        "unreachable": "Недоступно",
+        "couldNotConnect": "Не удалось подключить {name}",
+        "notAdded": "Не добавлено",
+        "customServer": "Свой MCP-сервер",
+        "customServerAt": "Свой MCP-сервер · {host}",
+        "connecting": "Подключаем…",
+        "connect": "Подключить",
+        "installed": "{name} установлено",
+        "availableNextTurn": "Будет доступно на следующем шаге: {tools}"
+    },
+    "event": {
+        "notification": "Отправил вам уведомление",
+        "setUp": "{name} настроен",
+        "setupComplete": "Настройка завершена",
+        "schedules": "{count, plural, one {# расписание включено} few {# расписания включено} many {# расписаний включено} other {# расписания включено}}",
+        "triggers": "{count, plural, one {# триггер включён} few {# триггера включено} many {# триггеров включено} other {# триггера включено}}",
+        "newBrainPage": "Новая страница Brain: {title}",
+        "brainChange": "Изменение в Brain: {title}",
+        "proposedNote": "Предложено на проверку. Пока никто не примет, ничего не изменится.",
+        "undone": "Отменено: {title}",
+        "undoneNote": "Предыдущая версия возвращена.",
+        "undo": "Отменить",
+        "undoFailed": "Не удалось отменить изменение",
+        "tryAgainShortly": "Попробуйте ещё раз через минуту."
+    },
+    "brain": {
+        "saved": "Brain обновлён: {title}",
+        "created": "Новая страница Brain: {title}",
+        "deleted": "Удалено из Brain: {title}",
+        "accepted": "Изменение принято: {title}",
+        "acceptedBy": "Принято изменение от {name}: {title}",
+        "dismissed": "Изменение отклонено: {title}",
+        "dismissedBy": "Отклонено изменение от {name}: {title}",
+        "notes": {
+            "saved": "Сохранено. Каждый коллега прочитает это при следующем запуске.",
+            "deleted": "Теперь никто из коллег это не читает. История сохранена.",
+            "accepted": "Сохранено. Каждый коллега прочитает это при следующем запуске.",
+            "dismissed": "Страница не изменилась."
+        }
+    },
+    "file": {
+        "open": "Открыть {name}",
+        "play": "Воспроизвести {name}",
+        "pause": "Пауза: {name}",
+        "seek": "Перемотать {name}",
+        "title": "{count, plural, =0 {Файл} one {# файл} few {# файла} many {# файлов} other {# файла}}",
+        "size": {
+            "b": "{value} Б",
+            "kb": "{value} КБ",
+            "mb": "{value} МБ"
+        }
+    },
+    "skill": {
+        "remembering": "Запоминаем",
+        "remembered": "Запомнено",
+        "failed": "Не удалось запомнить",
+        "retry": "Повторить",
+        "dismiss": "Скрыть",
+        "notRemembered": "Не запомнено",
+        "remember": "Запомнить",
+        "no": "Нет",
+        "hideDetails": "Скрыть подробности",
+        "showDetails": "Показать подробности"
+    },
+    "sources": {
+        "count": "{count, plural, one {# источник} few {# источника} many {# источников} other {# источника}}"
+    },
+    "table": {
+        "partial": "{shown} из {total}",
+        "open": "Открыть таблицу",
+        "openTable": "Открыть таблицу {table}",
+        "rowsAndColumns": "{rows, plural, one {# строка} few {# строки} many {# строк} other {# строки}} · {columns, plural, one {# столбец} few {# столбца} many {# столбцов} other {# столбца}}",
+        "boxDatabase": "База данных Box",
+        "empty": "В этой таблице пока нет строк."
+    },
+    "published": {
+        "asksPublic": "{coworker} хочет, чтобы страница открывалась всем, у кого есть ссылка",
+        "keepPrivate": "Оставить закрытой",
+        "makePublic": "Сделать публичной",
+        "madePublicByYou": "Вы сделали публичной",
+        "madePublic": "Сделана публичной",
+        "keptFor": "Только для участников пространства {workspace}",
+        "unpublished": "Снята с публикации",
+        "copy": "Копировать ссылку",
+        "copied": "Скопировано",
+        "open": "Открыть",
+        "reload": "Обновить",
+        "updateFailed": "Не удалось обновить ссылку",
+        "fallbackCoworker": "Ваш коллега",
+        "fallbackWorkspace": "Рабочее пространство",
+        "access": {
+            "public": "Все, у кого есть ссылка",
+            "workspace": "Участники пространства {workspace}",
+            "password": "Все, кто знает пароль",
+            "invited": "Только приглашённые"
+        }
+    }
+}

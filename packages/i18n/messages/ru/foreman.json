@@ -1,0 +1,192 @@
+{
+    "header": {
+        "move": "Переместить",
+        "moveChat": "Переместить чат",
+        "position": {
+            "dockLeft": "Закрепить слева",
+            "dockRight": "Закрепить справа",
+            "float": "Плавающее окно"
+        },
+        "newConversation": "Новый диалог",
+        "conversations": "Диалоги"
+    },
+    "threads": {
+        "general": "Общий",
+        "back": "Назад в «Общий»",
+        "untitled": "Новый диалог"
+    },
+    "history": {
+        "title": "Диалоги",
+        "moreForGeneral": "Ещё для «Общего»",
+        "resetEmpty": "Пока нечего сбрасывать",
+        "resetBusy": "Дождитесь окончания ответа"
+    },
+    "resize": "Изменить размер чата",
+    "dock": {
+        "tooltip": "{named, select, yes {Найти или спросить: {name}} other {Найти или спросить Chief of Staff}} <key>{shortcut}</key>",
+        "failedReply": "Здесь что-то пошло не так."
+    },
+    "nudge": {
+        "approval": "Нужно ваше одобрение",
+        "question": "Нужен ваш ответ",
+        "more": "+{count} ещё",
+        "review": "Проверить",
+        "answer": "Ответить",
+        "later": "Позже"
+    },
+    "reply": {
+        "open": "Открыть диалог",
+        "dismiss": "Закрыть"
+    },
+    "voice": {
+        "listening": "Слушаю · отпустите пробел, чтобы отправить",
+        "transcribing": "Расшифровываем...",
+        "nothingHeard": "В этой записи ничего не слышно.",
+        "sendFailed": "Не удалось отправить голосовое сообщение."
+    },
+    "pill": {
+        "prompts": {
+            "lastNight": "Что запускалось этой ночью?",
+            "failedRun": "Почему этот запуск не удался?",
+            "newCoworker": "Создай мне нового коллегу"
+        },
+        "ask": "{named, select, yes {Спросить: {name}} other {Спросить Chief of Staff}}",
+        "send": "Отправить"
+    },
+    "routines": {
+        "resumeFailed": "Не удалось возобновить: {name}",
+        "pauseFailed": "Не удалось приостановить: {name}",
+        "renameFailed": "Не удалось переименовать: {name}",
+        "runFailed": "Не удалось запустить: {name}",
+        "started": "Запущено: {name}",
+        "emptyTitle": "Рутин пока нет",
+        "emptyDescription": "Попросите коллегу делать что-то по расписанию (ежедневный отчёт, еженедельную сводку), и это появится здесь.",
+        "unknownCoworker": "Неизвестный коллега",
+        "options": "Параметры: {name}",
+        "rename": "Переименовать",
+        "edit": "Изменить",
+        "runNow": "Запустить сейчас"
+    },
+    "gettingStarted": {
+        "title": "Первые шаги",
+        "hide": "Скрыть",
+        "skip": "Пропустить",
+        "skipLabel": "Пропустить: {step}",
+        "pillLabel": "Первые шаги: выполнено {done} из {total}",
+        "steps": {
+            "phone": {
+                "title": "Подтвердите номер телефона",
+                "description": "Защитите аккаунт и получайте сообщения от коллег в WhatsApp или по SMS."
+            },
+            "first_agent": {
+                "title": "Создайте первого коллегу",
+                "description": "Участник команды, который работает, пока вас нет."
+            },
+            "ai_provider": {
+                "title": "Подключите ИИ-подписку",
+                "description": "Claude, ChatGPT, SuperGrok или собственный ключ API."
+            },
+            "invite": {
+                "title": "Пригласите коллегу по команде",
+                "description": "Поделитесь своими коллегами с теми, с кем работаете."
+            },
+            "schedule": {
+                "title": "Настройте повторяющуюся задачу",
+                "description": "Переведите одного из коллег на автопилот."
+            },
+            "payment_method": {
+                "title": "Добавьте способ оплаты",
+                "description": "Коллеги продолжат работать после пробного периода. Сегодня ничего не спишется."
+            }
+        },
+        "reward": {
+            "grantedTitle": "К пробному периоду добавлено дней: {days}",
+            "grantedDescription": "Рабочее пространство готово. Пользуйтесь дополнительным временем.",
+            "claimingTitle": "Добавляем дней к пробному периоду: {days}",
+            "claimingDescription": "Минуту.",
+            "doneTitle": "Рабочее пространство готово",
+            "doneDescription": "Теперь ваши коллеги могут работать сами.",
+            "lockedTitle": "Ещё дней бесплатного пробного периода: {days}",
+            "lockedDescription": "Выполните шаги выше: всего {total}. Осталось: {remaining}."
+        },
+        "prompts": {
+            "first_agent": "Помоги мне создать первого коллегу",
+            "ai_provider": "Помоги мне подключить подписку Claude, ChatGPT или SuperGrok, либо ключ API",
+            "invite": "Помоги мне пригласить коллегу по команде в моё рабочее пространство",
+            "schedule": "Настрой повторяющуюся задачу для одного из моих коллег"
+        }
+    },
+    "agentTabs": {
+        "chat": "Чат",
+        "actions": "К выполнению",
+        "services": "Приложения",
+        "mcp": "MCP",
+        "skills": "Навыки",
+        "data": "База данных",
+        "memories": "Знания",
+        "files": "Файлы",
+        "published": "Опубликовано",
+        "scheduled": "Рутины",
+        "triggers": "Триггеры",
+        "tools": "Возможности",
+        "monitoring": "Мониторинг",
+        "logs": "Логи",
+        "settings": "Настройки"
+    },
+    "teamPulse": {
+        "coworkers": "{count, plural, one {# коллега} few {# коллеги} many {# коллег} other {# коллеги}}",
+        "working": "Сейчас работают: {count}"
+    },
+    "teamEmptyState": {
+        "greeting": "{named, select, yes {Привет, я {name}} other {Привет, я ваш Chief of Staff}}",
+        "greetingNamed": "{named, select, yes {Привет, {firstName}, я {name}} other {Привет, {firstName}, я ваш Chief of Staff}}",
+        "greetingWithTeam": "{greeting}. Вот ваша команда.",
+        "emptySubtitle": "У вас пока нет коллег. Расскажите, какую работу хотите передать, и я создам первого.",
+        "buildPrompt": "Создай мне коллегу, который ",
+        "buildFirst": {
+            "title": "Создать первого коллегу",
+            "description": "Опишите задачу одним предложением"
+        },
+        "template": {
+            "title": "Начать с шаблона",
+            "description": "Готовые коллеги для вашего бизнеса",
+            "send": "Покажи шаблоны, которые подходят моему бизнесу"
+        },
+        "guide": {
+            "title": "Как это работает?",
+            "description": "Коллеги, Boxes, рутины за две минуты",
+            "send": "Как работает {brand}?"
+        },
+        "checkWorking": {
+            "title": "Чем занят {name}?",
+            "description": "Работает сейчас",
+            "send": "Что сейчас делает {mention}?"
+        },
+        "checkIdle": {
+            "title": "Что сегодня сделал {name}?",
+            "description": "Узнайте о его последних запусках",
+            "send": "Что сегодня сделал {mention}?"
+        },
+        "handOff": {
+            "title": "Поручить задачу: {name}",
+            "description": "Я поставлю её и прослежу за выполнением",
+            "prefill": "Попроси {mention} "
+        },
+        "build": {
+            "title": "Создать нового коллегу",
+            "description": "Для работы, которой в команде пока никто не занимается"
+        }
+    },
+    "subscriptionCard": {
+        "title": "Запускайте коллег по своей подписке",
+        "creditLeft": "Осталось кредитов: {left} из {total}",
+        "ownPlan": "По вашей подписке запуск не тратит кредиты",
+        "connect": "Подключить",
+        "apiKey": "Использовать ключ API",
+        "notNow": "Не сейчас",
+        "connected": "Подключено: {name}",
+        "connectedDetail": "Теперь ваши коллеги работают на ней.",
+        "declined": "Пока остаёмся на кредитах {brand}",
+        "connectLater": "Подключить подписку"
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "close": "Закрыть",
+    "back": "Назад",
+    "deleteConfirmTitle": "{label}?",
+    "command": {
+        "title": "Палитра команд",
+        "description": "Найдите команду для запуска..."
+    },
+    "phone": {
+        "code": "Телефонный код страны: введите код или страну",
+        "noCountry": "Страна не найдена"
+    },
+    "markdown": {
+        "openEditor": "Открыть полный редактор",
+        "done": "Готово"
+    },
+    "upload": {
+        "menu": "Загрузить",
+        "files": "Загрузить файлы",
+        "folder": "Загрузить папку",
+        "failed": "Не удалось загрузить",
+        "finishing": "Завершаем",
+        "waiting": "Ожидание · {size}",
+        "uploadingFile": "Загрузка: {name}",
+        "totalProgress": "Общий ход загрузки",
+        "retry": "Повторить",
+        "cancel": "Отменить",
+        "cancelAll": "Отменить все",
+        "dismiss": "Закрыть",
+        "headingFailed": "Не удалось загрузить файлов: {failed} из {total}",
+        "headingDone": "{count, plural, one {Загружен # файл} few {Загружено # файла} many {Загружено # файлов} other {Загружено # файла}}",
+        "headingUploading": "Загрузка {current} из {total}",
+        "more": "+ ещё {count}"
+    }
+}

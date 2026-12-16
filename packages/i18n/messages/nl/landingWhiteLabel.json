@@ -251,7 +251,7 @@
             },
             "languages": {
                 "question": "Welke talen spreekt de app?",
-                "answer": "{languages}: Engels, Frans, Spaans, Portugees, Duits, Turks, Arabisch, vereenvoudigd en traditioneel Chinees, Hebreeuws, Koreaans, Roemeens, Oekraïens, Nederlands, Vietnamees en Japans. Iedereen kiest zijn eigen taal."
+                "answer": "{languages}: Engels, Frans, Spaans, Portugees, Duits, Turks, Arabisch, vereenvoudigd en traditioneel Chinees, Hebreeuws, Koreaans, Roemeens, Oekraïens, Nederlands, Vietnamees, Japans, Italiaans en Russisch. Iedereen kiest zijn eigen taal."
             },
             "firstLogin": {
                 "question": "Wat ziet een klant bij de eerste keer inloggen?",

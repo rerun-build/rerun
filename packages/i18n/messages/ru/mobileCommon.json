@@ -1,0 +1,35 @@
+{
+    "time": {
+        "today": "Сегодня",
+        "yesterday": "Вчера",
+        "now": "сейчас",
+        "minutesAgo": "{count} мин",
+        "hoursAgo": "{count} ч",
+        "daysAgo": "{count} дн"
+    },
+    "actions": {
+        "close": "Закрыть",
+        "cancel": "Отмена",
+        "done": "Готово",
+        "share": "Поделиться",
+        "update": "Обновить"
+    },
+    "errors": {
+        "tryAgainShortly": "Попробуйте ещё раз через минуту.",
+        "generic": "Что-то пошло не так. Попробуйте ещё раз.",
+        "requestFailed": "Запрос не выполнен: {status}",
+        "uploadFailed": "Не удалось загрузить: {status}"
+    },
+    "unread": "Непрочитанное",
+    "viewer": {
+        "shareFailed": "Не удалось поделиться файлом",
+        "noPreview": "Для этого файла нет предпросмотра. Поделитесь им, чтобы открыть в другом приложении.",
+        "position": "{index} / {total}"
+    },
+    "vault": {
+        "fromVault": "Уже в Vault",
+        "useAccount": "Использовать {label}",
+        "manageBox": "Вы не управляете Box этого коллеги",
+        "lendFailed": "Не удалось использовать этот аккаунт"
+    }
+}

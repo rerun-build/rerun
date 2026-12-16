@@ -1,0 +1,21 @@
+{
+    "price": {
+        "useForFree": "Использовать бесплатно"
+    },
+    "categories": {
+        "agencies": "Агентства",
+        "ecommerce": "E-commerce",
+        "saas": "SaaS",
+        "sales": "Продажи",
+        "recruiting": "Подбор персонала",
+        "real-estate": "Недвижимость",
+        "legal": "Право и комплаенс",
+        "creators": "Авторы",
+        "productivity": "Продуктивность",
+        "other": "Другое"
+    },
+    "connectors": {
+        "none": "Приложения не нужны",
+        "label": "Приложения: {apps}"
+    }
+}

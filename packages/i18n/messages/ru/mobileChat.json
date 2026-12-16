@@ -1,0 +1,451 @@
+{
+    "composer": {
+        "attach": "Прикрепить",
+        "camera": "Камера",
+        "coworkers": "Коллеги",
+        "people": "Люди",
+        "coworkersAndPeople": "Коллеги и люди",
+        "cantSee": "{box} не видит этого",
+        "discardRecording": "Удалить запись",
+        "files": "Файлы",
+        "modelLabel": "Модель, {model}",
+        "modelUsageLabel": "Модель, {model}, {usage}",
+        "windowUsed": "{name}: использовано {percent}%",
+        "photos": "Фото",
+        "recordVoice": "Записать голосовое сообщение",
+        "removeAttachment": "Убрать {name}",
+        "retryRecording": "Отправить запись ещё раз",
+        "send": "Отправить",
+        "sendRecording": "Отправить запись",
+        "skills": "Навыки",
+        "stop": "Стоп",
+        "tooLargeBody": "{files}: не больше {megabytes} МБ.",
+        "tooLargeTitle": "{count, plural, =1 {Этот файл слишком большой} one {Эти файлы слишком большие} few {Эти файлы слишком большие} many {Эти файлы слишком большие} other {Эти файлы слишком большие}}",
+        "tooManyBody": "Не больше {max}: пропущено {files}.",
+        "tooManyTitle": "Слишком много файлов",
+        "computers": "Компьютеры",
+        "offline": "не в сети",
+        "placeholder": "@ коллега, / навык, # компьютер",
+        "placeholderNoSkill": "@ коллега, # компьютер",
+        "commands": {
+            "coworker": {
+                "menuLabel": "@ Упомянуть коллегу",
+                "description": "Позвать коллегу в этот разговор",
+                "empty": "В этом рабочем пространстве пока нет других коллег",
+                "descriptionWithPeople": "Позвать коллегу или уведомить сотрудника",
+                "emptyWithPeople": "Никто не найден"
+            },
+            "skill": {
+                "menuLabel": "/ Использовать навык",
+                "description": "Запустить сохранённую инструкцию, которую знает коллега",
+                "empty": "У этого коллеги пока нет навыков"
+            },
+            "computer": {
+                "menuLabel": "# Использовать компьютер",
+                "description": "Пусть коллега поработает на подключённом компьютере",
+                "empty": "Компьютеров пока нет"
+            },
+            "side": {
+                "menuLabel": "/btw Спросить в сторонке",
+                "description": "Быстрый вопрос, коллега продолжает работу"
+            }
+        },
+        "defaultFor": "По умолчанию для {name}"
+    },
+    "desktop": {
+        "connecting": "Подключаемся к экрану…",
+        "dropping": "Экран постоянно отключается. Попробуйте чуть позже.",
+        "handingBack": "Возвращаем…",
+        "keys": {
+            "delete": "Delete",
+            "return": "Return",
+            "tab": "Tab"
+        },
+        "retry": "Повторить",
+        "screen": "Экран",
+        "screenOf": "Экран: {name}",
+        "type": "Ввод",
+        "typePlaceholder": "Ввести на экране",
+        "unreachable": "Не удалось подключиться к экрану."
+    },
+    "empty": {
+        "asleep": "Спит. Сообщение его разбудит.",
+        "loading": "Загрузка",
+        "pulseCoworkers": "{count, plural, one {# коллега} few {# коллеги} many {# коллег} other {# коллеги}}",
+        "pulseWorking": "Сейчас работают: {count}",
+        "sendToCoworker": "Написать этому коллеге",
+        "startTitle": "Начните разговор",
+        "starters": {
+            "capabilities": "Чем ты можешь мне помочь?",
+            "recentWork": "Расскажи кратко о недавней работе",
+            "projectFiles": "Просмотри файлы моего проекта",
+            "tools": "К каким инструментам у тебя есть доступ?"
+        },
+        "team": {
+            "greeting": "{named, select, yes {Привет, я {name}} other {Привет, я ваш Chief of Staff}}",
+            "greetingNamed": "{named, select, yes {Привет, {firstName}, я {name}} other {Привет, {firstName}, я ваш Chief of Staff}}",
+            "greetingWithTeam": "{greeting}. Вот ваша команда.",
+            "emptySubtitle": "У вас пока нет коллег. Расскажите, какую работу хотите передать, и я создам первого.",
+            "buildPrompt": "Создай мне коллегу, который ",
+            "buildFirst": {
+                "title": "Создать первого коллегу",
+                "description": "Опишите задачу одной фразой"
+            },
+            "template": {
+                "title": "Начать с шаблона",
+                "description": "Готовые коллеги для вашего бизнеса",
+                "send": "Покажи шаблоны для моего бизнеса"
+            },
+            "guide": {
+                "title": "Как это работает?",
+                "description": "Коллеги, Boxes, рутины за две минуты",
+                "send": "Как работает Rerun?"
+            },
+            "checkWorking": {
+                "title": "Чем занят {name}?",
+                "description": "Работает сейчас",
+                "send": "Чем сейчас занят {mention}?"
+            },
+            "checkIdle": {
+                "title": "Что {name} сделал сегодня?",
+                "description": "Узнайте о последних запусках",
+                "send": "Что сегодня сделал {mention}?"
+            },
+            "handOff": {
+                "title": "Дать задачу: {name}",
+                "description": "Я поставлю задачу и прослежу за ней",
+                "prefill": "Попроси {mention} "
+            },
+            "build": {
+                "title": "Создать нового коллегу",
+                "description": "Для задачи, которой в команде пока никто не занимается"
+            }
+        }
+    },
+    "error": {
+        "connectChatGpt": "Подключить ChatGPT",
+        "connectClaude": "Подключить Claude",
+        "creditsBody": "Кредиты {brand} на этот период закончились. Уже платите за Claude или ChatGPT? Запускайте коллег на этой подписке, без доплаты здесь.",
+        "creditsTitle": "Кредиты {brand}",
+        "fallbackTitle": "Что-то пошло не так",
+        "reconnect": "Подключить заново",
+        "switchModel": "Сменить модель",
+        "tryAgain": "Попробовать снова"
+    },
+    "feedback": {
+        "cancel": "Отмена",
+        "categories": {
+            "did_not_follow": "Не выполнил мой запрос",
+            "incomplete": "Неполный ответ",
+            "memory": "Проблема с памятью",
+            "not_factual": "Фактически неверно",
+            "other": "Другое",
+            "too_slow": "Слишком медленно",
+            "tool_error": "Ошибка инструмента или подключения",
+            "ui_bug": "Ошибка интерфейса",
+            "wrong_tool": "Использован не тот инструмент или приложение"
+        },
+        "categoryLabel": "О какой проблеме вы хотите сообщить?",
+        "disclaimer": "Отправляя жалобу, вы делитесь этим разговором с командой Rerun, чтобы мы могли улучшить ваших коллег.",
+        "negativePlaceholder": "Что не устроило в этом ответе?",
+        "negativeTitle": "Отрицательный отзыв",
+        "positivePlaceholder": "Что понравилось в этом ответе?",
+        "removeFailed": "Не удалось удалить отзыв",
+        "saveFailed": "Не удалось сохранить отзыв",
+        "skip": "Пропустить",
+        "submit": "Отправить"
+    },
+    "foreman": {
+        "away": {
+            "none": {
+                "body": "У этого рабочего пространства сейчас нет машины. Проверьте на {host}.",
+                "title": "Rerun не запущен"
+            },
+            "onboarding": {
+                "body": "Завершите настройку на {host}.",
+                "title": "Rerun настраивает ваше рабочее пространство"
+            }
+        },
+        "retry": "Повторить",
+        "role": "Ваш Chief of Staff",
+        "unreachableBody": "Проверьте подключение и попробуйте ещё раз.",
+        "unreachableTitle": "Не удалось связаться с Rerun"
+    },
+    "header": {
+        "archiveConversation": "В архив",
+        "archiveFailed": "Не удалось архивировать",
+        "back": "Назад",
+        "coworkerDetails": "О коллеге",
+        "deleteConversation": "Удалить",
+        "deleteFailed": "Не удалось удалить",
+        "deleteMessage": "Сообщения будут удалены навсегда. Архивируйте ветку, чтобы их сохранить.",
+        "deleteTitle": "Удалить эту ветку?",
+        "general": "Общий чат",
+        "generalActions": "Действия с общим чатом",
+        "identityLabel": "{name}, {title}",
+        "newThread": "Новая ветка",
+        "rename": "Переименовать",
+        "renameConversation": "Переименовать разговор",
+        "renameFailed": "Не удалось переименовать",
+        "resetConfirm": "Сбросить",
+        "resetFailed": "Не удалось сбросить",
+        "resetGeneral": "Сбросить общий чат",
+        "resetMessage": "Разговор будет очищен для всех.",
+        "resetMessageOwn": "Ваш разговор будет очищен.",
+        "resetTitle": "Сбросить общий чат?",
+        "save": "Сохранить",
+        "threadActions": "Действия с веткой",
+        "threads": "Ветки",
+        "threadsWaiting": "Ветки, ждут вас: {count}"
+    },
+    "markdown": {
+        "code": "код",
+        "copied": "Скопировано",
+        "copy": "Копировать",
+        "draft": "Черновик",
+        "image": "Изображение"
+    },
+    "messages": {
+        "badResponse": "Плохой ответ",
+        "compacting": "Сжатие",
+        "copy": "Копировать",
+        "goodResponse": "Хороший ответ",
+        "open": "Открыть {name}",
+        "photo": "Фото",
+        "regenerate": "Создать заново",
+        "runningTool": "Выполняется: {tool}",
+        "scrollToLatest": "К последнему сообщению",
+        "sentBy": "Отправлено: {name}",
+        "relayedFor": "{named, select, yes {{name} (от имени: {person})} other {Chief of Staff (от имени: {person})}}",
+        "share": "Поделиться",
+        "showLess": "Свернуть",
+        "showMore": "Показать ещё",
+        "thinking": "Думает"
+    },
+    "origins": {
+        "copied": "Скопировано",
+        "copy": "Копировать",
+        "installComplete": "Установка завершена",
+        "installGuideOf": "Руководство по установке: {name}",
+        "installStarted": "Установка начата",
+        "noPayload": "Нет данных",
+        "payload": "Данные запроса",
+        "prompt": "Промпт",
+        "promptOf": "Промпт: {name}",
+        "scheduledRun": "Запуск по расписанию",
+        "startedBy": "Эту сессию начал <strong>{name}</strong>",
+        "truncated": "обрезано",
+        "viewDetails": "Подробнее",
+        "viewGuide": "Открыть руководство",
+        "viewPayload": "Открыть данные",
+        "viewPrompt": "Открыть промпт",
+        "webhookReceived": "Получен вебхук",
+        "jobEnded": "Задание завершено на #{computer}",
+        "viewReport": "Открыть отчёт",
+        "reportOf": "Отчёт #{computer}",
+        "smartRouting": "Умная маршрутизация",
+        "routeOtherwise": "Всё остальное",
+        "routeModelOn": "{model} через {connection}",
+        "routeWhy": "Почему",
+        "routeWhyTitle": "Почему: {route}",
+        "routeBoundary": {
+            "first-message": "Умная маршрутизация прочитала первое сообщение этого чата.",
+            "compaction": "Умная маршрутизация прочитала сообщение заново после сжатия этого чата.",
+            "idle": "Умная маршрутизация прочитала сообщение заново после паузы, которая дольше, чем кэш хранит чат."
+        },
+        "routeMatched": "Подошёл маршрут:",
+        "routeMatchedSure": "Подошёл маршрут, уверенность {percent}%:",
+        "routeUnsure": "Ни один маршрут явно не подошёл, поэтому чат работает на {model}, модели по умолчанию.",
+        "routeUnavailable": "Умная маршрутизация не ответила вовремя, поэтому чат работает на {model}, модели по умолчанию.",
+        "routeStays": "Чат остаётся на {model} до следующей паузы или сжатия, чтобы кэш продолжал работать."
+    },
+    "paidSources": {
+        "count": "{count, plural, one {# источник} few {# источника} many {# источников} other {# источника}}",
+        "emailsVerified": "Проверено {valid} из {checked, plural, one {# адреса} few {# адресов} many {# адресов} other {# адреса}}",
+        "title": "Источники"
+    },
+    "pane": {
+        "answerPlaceholder": "Ответить: {name}",
+        "attachFailed": "Не удалось прикрепить файлы",
+        "attachConnectionLost": "Соединение оборвалось при отправке файлов. Попробуйте ещё раз при более стабильной связи.",
+        "defaultModel": "По умолчанию · {model}",
+        "smartRouting": "Умная маршрутизация",
+        "loadFailed": "Не удалось загрузить этот разговор.",
+        "loading": "Загрузка разговора",
+        "openBrowser": "Открыть браузер",
+        "retry": "Повторить",
+        "stopTaskFailed": "Не удалось остановить эту задачу",
+        "stopRunFailed": "Не удалось остановить этот запуск",
+        "takeControl": "Взять управление"
+    },
+    "queued": {
+        "attachmentsOnly": "Только вложения",
+        "badge": "В очереди",
+        "remove": "Убрать сообщение из очереди",
+        "sendNow": "Отправить сейчас",
+        "sendNowStops": "Отправить сейчас, текущий запуск остановится",
+        "badgeCount": "В очереди · {count}",
+        "order": "Отправляются по одному, по порядку",
+        "clear": "Очистить",
+        "clearLabel": "Убрать все сообщения из очереди"
+    },
+    "side": {
+        "strip": "{name} продолжает работу · не добавляется в разговор",
+        "exit": "Вернуться к обычному сообщению",
+        "placeholder": "Спросить, не останавливая: {name}",
+        "badge": "В сторонке",
+        "close": "Закрыть",
+        "answering": "{name} отвечает…",
+        "footer": "Не добавляется в разговор",
+        "errors": {
+            "engineOutdated": "Машина вашего рабочего пространства пока не может отвечать в сторонке. Она обновится сама, попробуйте позже.",
+            "budget": "Кредиты {brand} закончились, поэтому {name} не смог ответить.",
+            "planLimit": "Тариф этой модели достиг лимита использования. Выберите другую модель и спросите снова.",
+            "sessionNotFound": "Этого разговора больше нет. Откройте его снова, чтобы спросить в сторонке.",
+            "failed": "{name} не смог ответить. Попробуйте ещё раз."
+        }
+    },
+    "runPhase": {
+        "label": "{name}: {phase}",
+        "thinking": "Думает",
+        "waking": "Просыпается",
+        "working": "Работает"
+    },
+    "resume": {
+        "continue": "<verb>Продолжить</verb> <name>{title}</name>",
+        "dismiss": "Скрыть",
+        "untitled": "Новый разговор"
+    },
+    "screen": {
+        "disconnected": "Экран отключился",
+        "error": "Экран недоступен",
+        "handBackFailed": "Не удалось вернуть браузер",
+        "resize": "Изменить размер экрана"
+    },
+    "skillUpdateFailed": "Не удалось обновить навык",
+    "takeover": {
+        "closing": "Закрываем…",
+        "done": "Готово",
+        "openAgain": "Открыть снова",
+        "openBrowser": "Открыть браузер",
+        "opened": "Браузер открыт на рабочем столе вашего коллеги. Вернитесь сюда, когда закончите.",
+        "opensBrowser": "Откроется браузер коллеги, управлять им будете вы.",
+        "opensSite": "Откроется {site} в браузере коллеги, управлять им будете вы.",
+        "privacy": "Всё, во что вы войдёте, останется в браузере этого коллеги на вашей машине.",
+        "skip": "Пропустить",
+        "skipTakeover": "Пропустить управление браузером"
+    },
+    "threadBranch": {
+        "needs": "Нужны вы",
+        "error": "Ошибка",
+        "running": "Выполняется",
+        "open": "Открыть ветку {title}",
+        "opener": {
+            "schedule": "Запуск по расписанию · {name}",
+            "trigger": "Вебхук · {name}",
+            "askedBy": "Запрос: {name}",
+            "askedByUnknown": "Запрос другого коллеги",
+            "started": "Начата ветка"
+        }
+    },
+    "voice": {
+        "copyTranscript": "Копировать расшифровку",
+        "hideTranscript": "Скрыть расшифровку",
+        "pause": "Пауза",
+        "play": "Воспроизвести голосовое сообщение",
+        "recording": "Запись",
+        "seek": "Перемотка",
+        "sendFailed": "Не удалось отправить запись.",
+        "sending": "Отправка записи",
+        "silent": "В записи ничего не слышно.",
+        "transcript": "Расшифровка",
+        "waitingForMicrophone": "Ждём микрофон…"
+    },
+    "browser": {
+        "close": "Закрыть",
+        "reload": "Обновить",
+        "pageActions": "Действия для {host}",
+        "share": "Поделиться",
+        "openInBrowser": "Открыть в браузере",
+        "copyLink": "Копировать ссылку",
+        "backToChat": "Назад к разговору",
+        "brand": "{brand}"
+    },
+    "quote": {
+        "placeholder": "Ответить на этот фрагмент…",
+        "remove": "Убрать цитату",
+        "you": "Вы",
+        "showSource": "К цитируемому сообщению"
+    },
+    "messageActions": {
+        "reply": "Ответить",
+        "edit": "Изменить",
+        "regenerate": "Создать заново",
+        "copy": "Копировать",
+        "copyLink": "Копировать ссылку",
+        "fork": "Ответвить",
+        "delete": "Удалить",
+        "cancel": "Отмена",
+        "editing": "Изменение сообщения",
+        "editHint": "Ответы после него будут заменены.",
+        "cancelEdit": "Отменить изменение",
+        "deleteTitle": "Удалить это сообщение?",
+        "deleteUserDescription": "{name} тоже его больше не увидит. Ответы останутся в разговоре.",
+        "deleteReplyDescription": "Оно исчезнет из разговора, и {name} его тоже больше не увидит.",
+        "busy": "Дождитесь конца ответа, прежде чем менять сообщение.",
+        "engineOutdated": "Обновите машину этого рабочего пространства, чтобы изменять сообщения.",
+        "notReady": "Сообщение ещё сохраняется. Попробуйте через минуту.",
+        "failed": "Не удалось изменить сообщение. Попробуйте ещё раз."
+    },
+    "fork": {
+        "forkedNew": "Создана новая ветка",
+        "open": "Открыть",
+        "dismiss": "OK",
+        "forkedFrom": "Ответвлено от",
+        "failed": "Не удалось создать ветку из сообщения."
+    },
+    "limitPause": {
+        "resumesAt": "продолжит в {time}",
+        "resumesOn": "продолжит {date}, {time}",
+        "resuming": "продолжает сейчас"
+    },
+    "threadsSheet": {
+        "close": "Закрыть",
+        "emptyDescription": "Ветка появляется, когда вы её начинаете или когда рутина либо другой коллега даёт этому коллеге работу.",
+        "emptyTitle": "Веток пока нет",
+        "places": {
+            "needsYou": "Нужны вы",
+            "chats": "Чаты",
+            "fromCoworkers": "От коллег"
+        },
+        "placesLabel": "Разделы веток",
+        "emptyNeeds": "Вас никто не ждёт",
+        "emptyPlace": "Здесь пока нет веток",
+        "showOlder": "Показать старые ветки",
+        "title": "Ветки"
+    },
+    "call": {
+        "call": "Позвонить",
+        "noMachine": "Для звонков нужна машина рабочего пространства",
+        "calling": "Звоним…",
+        "listening": "Слушает",
+        "thinking": "Думает…",
+        "speaking": "Говорит",
+        "muted": "Звук выключен",
+        "mute": "Выключить звук",
+        "unmute": "Включить звук",
+        "end": "Завершить звонок",
+        "showCaptions": "Показать субтитры",
+        "hideCaptions": "Скрыть субтитры",
+        "interrupt": "Прервать",
+        "microphoneBlocked": "Разрешите микрофон и распознавание речи в настройках",
+        "recognitionFailed": "Распознавание речи остановилось",
+        "stillAnswering": "Ещё отвечает. Повторите.",
+        "sendFailed": "Не удалось отправить. Повторите.",
+        "ack1": "Угу.",
+        "ack2": "Конечно, сейчас гляну.",
+        "ack3": "Хм, секунду.",
+        "ack4": "Хорошо, сейчас проверю.",
+        "hangingWords": "и, а, но, так, или, потому, что, чтобы, это, как, ну, э, эм"
+    }
+}

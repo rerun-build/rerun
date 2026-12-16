@@ -1,0 +1,112 @@
+{
+    "switch": {
+        "label": "Вид",
+        "board": "Доска",
+        "simple": "Классический"
+    },
+    "list": {
+        "label": "Коллеги",
+        "search": "Поиск",
+        "templates": "Шаблоны",
+        "empty": "Коллег пока нет",
+        "newBox": "Новый Box",
+        "emptyBox": "Нет коллег",
+        "boxMore": "Действия для {name}"
+    },
+    "tile": {
+        "more": "Ещё для {name}",
+        "newConversation": "Новый разговор",
+        "card": "Карточка коллеги",
+        "pin": "Закрепить вверху",
+        "unpin": "Открепить",
+        "clearError": "Сбросить ошибку"
+    },
+    "chat": {
+        "allConversations": "Все разговоры",
+        "pick": "Выберите коллегу слева.",
+        "card": "Карточка коллеги"
+    },
+    "line": {
+        "paused": "Приостановлен",
+        "waiting": "Ждёт вас",
+        "error": "Что-то пошло не так",
+        "working": "Работает",
+        "workingOn": "Работает · {detail}",
+        "asleep": "Спит",
+        "asleepAbout": "Спит · {about}",
+        "you": "Вы: {message}"
+    },
+    "state": {
+        "waiting": "Ваш ход",
+        "waitingOn": "Ваш ход · {detail}",
+        "done": "Готово",
+        "doneWith": "Готово · {message}"
+    },
+    "foreman": {
+        "name": "{named, select, yes {{name}} other {Chief of Staff}}",
+        "line": "Спросите о чём угодно",
+        "card": "{named, select, yes {Карточка: {name}} other {Карточка Chief of Staff}}",
+        "rename": "Назовите своего Chief of Staff"
+    },
+    "details": {
+        "label": "Карточка: {name}"
+    },
+    "phone": {
+        "pinned": "Закреплённые",
+        "recent": "Недавние",
+        "byBox": "По Box",
+        "section": "{label}, {count}"
+    },
+    "checkins": {
+        "title": "Проверки",
+        "toggle": "Проверять самостоятельно",
+        "next": "Следующая проверка {when}",
+        "waiting": "Ждёт, пока кто-нибудь напишет первым",
+        "off": "Выключено",
+        "unavailable": "Выключено на этом сервере",
+        "switchedOff": "Сначала включите проверки",
+        "recent": "Недавние",
+        "runNow": "Проверить сейчас",
+        "started": "Проверяет. Напишет вам, только если будет что сказать.",
+        "empty": "Проверок пока не было",
+        "clear": "Очистить",
+        "clearTitle": "Очистить недавние проверки?",
+        "clearDescription": "Они исчезнут из этого списка, а следующие проверки уже не будут знать, о чём вам сообщили эти. Их разговоры в General останутся.",
+        "nothingToClear": "Нечего очищать",
+        "clearUnsupported": "Обновите машину, чтобы очищать проверки",
+        "cleared": "Проверки очищены",
+        "reasons": {
+            "pulse": "Ежедневный взгляд, сказать нечего",
+            "promise": "Вернулся, как обещал, новостей нет",
+            "manual": "Проверил, сказать нечего"
+        },
+        "failed": "Проверка не завершилась",
+        "running": "Проверяет",
+        "stopped": "Проверка остановлена"
+    },
+    "glance": {
+        "kind": {
+            "question": "Вопрос",
+            "approval": "Согласование",
+            "connector": "Приложение для подключения",
+            "headsUp": "Предупреждение",
+            "error": "Ошибка",
+            "mention": "Упоминание",
+            "done": "Завершено",
+            "waiting": "Ждёт вас"
+        },
+        "action": {
+            "approve": "Одобрить",
+            "decline": "Отклонить",
+            "markRead": "Отметить прочитанным"
+        },
+        "openChat": "Открыть чат",
+        "working": "Работает · {detail}",
+        "last": "Последнее · {detail}",
+        "asleep": "Спит",
+        "paused": "Приостановлен",
+        "nothing": "Вас никто не ждёт",
+        "replyTo": "Ответить {name}…",
+        "send": "Отправить"
+    }
+}

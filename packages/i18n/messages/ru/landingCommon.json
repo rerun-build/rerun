@@ -1,0 +1,512 @@
+{
+    "site": {
+        "title": "Rerun: ИИ-коллеги на вашей подписке ChatGPT или Claude",
+        "description": "ИИ-коллеги для продаж, поддержки, маркетинга и админки. Работают на вашей подписке ChatGPT или Claude, на кредитах или API-ключе. {trialDays} дней бесплатно."
+    },
+    "nav": {
+        "items": {
+            "features": "Возможности",
+            "useCases": "Сценарии",
+            "industries": "Отрасли",
+            "templates": "Шаблоны",
+            "whiteLabel": "White label",
+            "pricing": "Цены",
+            "community": "Сообщество",
+            "resources": "Ресурсы"
+        },
+        "features": {
+            "coworkers": {
+                "label": "Коллеги",
+                "description": "Дайте задачу, и коллега вернёт готовую работу."
+            },
+            "coworker-manager": {
+                "label": "Менеджер коллег",
+                "description": "Скажите, что нужно, и он поручит это нужному коллеге."
+            },
+            "computer-use": {
+                "label": "Управление компьютером",
+                "description": "Работает в ваших приложениях как человек."
+            },
+            "tools": {
+                "label": "{count}+ инструментов",
+                "description": "Gmail, Stripe, HubSpot и любой MCP-сервер."
+            },
+            "human-in-the-loop": {
+                "label": "Человек в контуре",
+                "description": "Спрашивают, прежде чем сделать что-то важное."
+            },
+            "runs-24-7": {
+                "label": "Работают 24/7 в облаке",
+                "description": "Ночью, в выходные, при закрытом ноутбуке: работа идёт."
+            },
+            "second-brain": {
+                "label": "Второй мозг",
+                "description": "Знает ваше предложение, рынок и тон."
+            },
+            "workspaces": {
+                "label": "Рабочие пространства",
+                "description": "Один аккаунт, по пространству на каждый бизнес."
+            },
+            "invite-your-team": {
+                "label": "Позовите всю команду",
+                "description": "Все на одной доске, без доплаты."
+            },
+            "coworkers-work-together": {
+                "label": "Коллеги работают вместе",
+                "description": "Один находит лидов, другой пишет им."
+            }
+        },
+        "industries": {
+            "agencies": {
+                "label": "Агентство",
+                "description": "Новые клиенты, выполнение и отчёты."
+            },
+            "freelancers": {
+                "label": "Фриланс",
+                "description": "Бэк-офис, до которого вечно не доходили руки."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Заказы, склад, отзывы и конкуренты."
+            },
+            "real-estate": {
+                "label": "Недвижимость",
+                "description": "Продавцы, обращения, объекты и аренда."
+            },
+            "startups": {
+                "label": "Стартап",
+                "description": "Воронка, запуски, метрики и поддержка."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Отток, отзывы, релизы и входящие."
+            },
+            "legal": {
+                "label": "Право и комплаенс",
+                "description": "Договоры, обязательства, сроки и аудиты."
+            },
+            "recruiting": {
+                "label": "Подбор и HR",
+                "description": "Скрининг, собеседования и работа с кандидатами."
+            }
+        },
+        "useCases": {
+            "findLeads": {
+                "label": "Поиск лидов",
+                "description": "Вакансии, штат и ваша CRM в одном месте."
+            },
+            "trackSales": {
+                "label": "Учёт продаж",
+                "description": "Выручка, воронка и таблица каждое утро."
+            },
+            "runAds": {
+                "label": "Ведение рекламы",
+                "description": "Расходы каждый день, убыточные кампании на паузе."
+            },
+            "watchCompetitors": {
+                "label": "Слежка за конкурентами",
+                "description": "Их цены, запуски и ваши пробелы в запросах."
+            },
+            "createContent": {
+                "label": "Создание контента",
+                "description": "От упавшего запроса до обновлённого поста."
+            },
+            "postSocial": {
+                "label": "Посты в соцсетях",
+                "description": "Пост каждое утро, ответы на комментарии."
+            },
+            "replyCustomers": {
+                "label": "Ответы клиентам",
+                "description": "Непрочитанные письма разобраны и отвечены в вашем тоне."
+            },
+            "triageInbox": {
+                "label": "Разбор почты",
+                "description": "Метки, черновики ответов, вам остались два письма."
+            },
+            "prepareMeetings": {
+                "label": "Подготовка к встречам",
+                "description": "Краткая справка о собеседнике перед каждым звонком."
+            },
+            "trackOrders": {
+                "label": "Контроль заказов",
+                "description": "Задержки видны сразу, клиенты узнают первыми."
+            }
+        },
+        "community": {
+            "experts": {
+                "label": "Эксперты",
+                "description": "Проверенные создатели коллег: выберите и наймите."
+            },
+            "discord": {
+                "label": "Discord",
+                "description": "Присоединяйтесь к сообществу и получайте помощь сразу."
+            }
+        },
+        "resources": {
+            "docs": {
+                "label": "Документация",
+                "description": "Создавайте, подключайте и запускайте коллег."
+            },
+            "blog": {
+                "label": "Блог",
+                "description": "Новости продукта, руководства и сценарии для коллег."
+            }
+        },
+        "faq": "Вопросы и ответы",
+        "solution": "Решение",
+        "trialCta": "Начать за $0",
+        "openMenu": "Открыть меню",
+        "closeMenu": "Закрыть меню",
+        "menu": "Меню",
+        "main": "Главное",
+        "starOnGithub": "Звезда на GitHub",
+        "login": "Войти",
+        "download": "Скачать",
+        "openWebApp": "Открыть веб-приложение",
+        "browseAll": {
+            "label": "Все шаблоны",
+            "description": "Вся библиотека, все категории на одной странице."
+        },
+        "becomeExpert": "Стать экспертом",
+        "startFree": "Начать бесплатно",
+        "goToApp": "Перейти в приложение",
+        "logo": {
+            "brandKit": "Открыть бренд-кит",
+            "copy": "Копировать логотип (SVG)",
+            "download": "Скачать логотип"
+        },
+        "featureGroups": {
+            "coworkers": "Ваши коллеги",
+            "how": "Как они работают",
+            "everywhere": "Везде",
+            "control": "Контроль за вами"
+        },
+        "featurePages": {
+            "coworkers": {
+                "label": "Коллеги",
+                "description": "Дайте задачу, и коллега вернёт готовую работу."
+            },
+            "chief-of-staff": {
+                "label": "Chief of Staff",
+                "description": "Скажите, что нужно, и он поставит задачу нужному коллеге."
+            },
+            "coworkers-work-together": {
+                "label": "Коллеги работают вместе",
+                "description": "Один находит лидов, другой пишет им."
+            },
+            "second-brain": {
+                "label": "Второй мозг",
+                "description": "Ваше предложение, рынок и тон в одном месте."
+            },
+            "computer-use": {
+                "label": "Управление компьютером",
+                "description": "Работает в ваших приложениях как человек."
+            },
+            "your-computer": {
+                "label": "Ваш компьютер",
+                "description": "Подключите Mac или ПК и вызывайте его через # в чате."
+            },
+            "tools": {
+                "label": "{connectors}+ инструментов",
+                "description": "Gmail, Stripe, LinkedIn, WhatsApp и любой MCP-сервер."
+            },
+            "lead-data": {
+                "label": "Данные о лидах и SEO",
+                "description": "Почты, телефоны и позиции по запросу."
+            },
+            "desktop-app": {
+                "label": "Приложение для компьютера",
+                "description": "Быстрый вопрос из любого приложения, коллеги в доке."
+            },
+            "mobile-app": {
+                "label": "Мобильное приложение",
+                "description": "iPhone, iPad и Android, с виджетами."
+            },
+            "runs-24-7": {
+                "label": "Работают 24/7 в облаке",
+                "description": "Рутины и вебхуки, даже при закрытом ноутбуке."
+            },
+            "human-in-the-loop": {
+                "label": "Человек в контуре",
+                "description": "Спрашивают, прежде чем сделать что-то важное."
+            },
+            "bring-your-own-ai": {
+                "label": "Своя ИИ-модель",
+                "description": "Подписка Claude или ChatGPT либо ваш API-ключ."
+            },
+            "security": {
+                "label": "Безопасность",
+                "description": "Своя машина для каждого пространства, шифрованные ночные копии."
+            },
+            "workspaces": {
+                "label": "Пространства и команда",
+                "description": "Пространство на каждый бизнес, вся команда бесплатно."
+            }
+        },
+        "industryPages": {
+            "agencies": {
+                "label": "Агентство",
+                "description": "Новые клиенты, выполнение и отчёты."
+            },
+            "freelancers": {
+                "label": "Фриланс",
+                "description": "Бэк-офис, до которого вечно не доходили руки."
+            },
+            "ecommerce": {
+                "label": "E-commerce",
+                "description": "Заказы, склад, отзывы и конкуренты."
+            },
+            "real-estate": {
+                "label": "Недвижимость",
+                "description": "Продавцы, обращения, объекты и аренда."
+            },
+            "startups": {
+                "label": "Стартап",
+                "description": "Привлечение инвестиций, воронка и запуск."
+            },
+            "saas": {
+                "label": "SaaS",
+                "description": "Отток, поддержка, онбординг и релизы."
+            },
+            "legal": {
+                "label": "Право и комплаенс",
+                "description": "Договоры, обязательства, сроки и аудиты."
+            },
+            "recruiting": {
+                "label": "Подбор и HR",
+                "description": "Скрининг, собеседования и работа с кандидатами."
+            },
+            "creators": {
+                "label": "Авторы и медиа",
+                "description": "Сценарии, монтаж, спонсоры и сообщество."
+            },
+            "consulting": {
+                "label": "Консалтинг и коучинг",
+                "description": "Первые звонки, результаты и follow-up."
+            },
+            "accounting": {
+                "label": "Бухгалтерия и финансы",
+                "description": "Дебиторка, кредиторка, закрытие периода и налоги."
+            },
+            "marketing": {
+                "label": "Команда маркетинга",
+                "description": "Кампании, контент, SEO и цифры."
+            },
+            "sales": {
+                "label": "Команда продаж",
+                "description": "Поиск клиентов, воронка и работа с аккаунтами."
+            },
+            "hospitality": {
+                "label": "Гостеприимство",
+                "description": "Гости, отзывы, персонал и события."
+            },
+            "local-business": {
+                "label": "Местный бизнес",
+                "description": "Обращения, отзывы, счета и учёт."
+            }
+        },
+        "useCasePages": {
+            "find-leads": {
+                "label": "Поиск лидов",
+                "description": "Вакансии, штат и ваша CRM в одном месте."
+            },
+            "track-sales": {
+                "label": "Учёт продаж",
+                "description": "Выручка, воронка и таблица каждое утро."
+            },
+            "run-ads": {
+                "label": "Ведение рекламы",
+                "description": "Расходы каждый день, убыточные кампании на паузе."
+            },
+            "watch-competitors": {
+                "label": "Слежка за конкурентами",
+                "description": "Их цены, запуски и ваши пробелы в запросах."
+            },
+            "create-content": {
+                "label": "Создание контента",
+                "description": "От упавшего запроса до обновлённого поста."
+            },
+            "post-on-social": {
+                "label": "Посты в соцсетях",
+                "description": "Пост каждое утро, ответы на комментарии."
+            },
+            "reply-to-customers": {
+                "label": "Ответы клиентам",
+                "description": "Непрочитанные письма разобраны и отвечены в вашем тоне."
+            },
+            "triage-inbox": {
+                "label": "Разбор почты",
+                "description": "Метки, черновики ответов, вам остались два письма."
+            },
+            "prepare-meetings": {
+                "label": "Подготовка к встречам",
+                "description": "Краткая справка о собеседнике перед каждым звонком."
+            },
+            "track-orders": {
+                "label": "Контроль заказов",
+                "description": "Задержки видны сразу, клиенты узнают первыми."
+            },
+            "chase-invoices": {
+                "label": "Взыскание счетов",
+                "description": "Напоминания по просрочке, платежи сверены."
+            },
+            "screen-candidates": {
+                "label": "Скрининг кандидатов",
+                "description": "Отклики прочитаны, шорт-лист с обоснованием."
+            }
+        },
+        "breadcrumb": "Навигационная цепочка"
+    },
+    "github": {
+        "star": "Звезда",
+        "ariaStar": "Поставить звезду Rerun на GitHub",
+        "ariaCount": "Rerun на GitHub, звёзд: {count}"
+    },
+    "heroCta": "Начать бесплатно",
+    "finalCta": {
+        "proof": "Более {count} компаний работают на Rerun",
+        "titleLead": "Наймите коллег на подписке <switch></switch>,",
+        "titleTail": "<mark>за которую вы уже платите.</mark>",
+        "steps": {
+            "plug": "Подключите подписку",
+            "hire": "Настройте коллег",
+            "run": "Ведите бизнес вместе с коллегами"
+        },
+        "step": "{rank}. {label}"
+    },
+    "openSource": {
+        "announce": "Rerun теперь с открытым кодом<wide> под AGPL-3.0</wide>",
+        "cta": "Поставьте звезду на GitHub"
+    },
+    "footer": {
+        "ctaTitle": "Ваш первый коллега<br></br>в трёх минутах",
+        "ctaButton": "Начать бесплатно",
+        "tagline": "Доверьте работу коллегам. Создавайте их, наблюдайте за ними и держите всё под контролем.",
+        "productHuntAlt": "Rerun: ИИ-коллеги с открытым кодом, которые правда выполняют работу | Product Hunt",
+        "columns": {
+            "features": "Возможности",
+            "industries": "Отрасли",
+            "solutions": "Решения",
+            "compare": "Сравнение",
+            "guides": "Руководства",
+            "resources": "Ресурсы",
+            "legal": "Правовая информация"
+        },
+        "resources": {
+            "about": "О нас",
+            "docs": "Документация",
+            "github": "GitHub",
+            "pricing": "Цены",
+            "support": "Поддержка",
+            "templates": "Шаблоны",
+            "compare": "Сравнение",
+            "blog": "Блог",
+            "academy": "Академия",
+            "findExpert": "Найти эксперта",
+            "becomeExpert": "Стать экспертом",
+            "whatsNew": "Что нового",
+            "brandKit": "Бренд-кит",
+            "community": "Сообщество",
+            "affiliate": "Партнёрская программа",
+            "partnerBadge": "Значок партнёра"
+        },
+        "compareLink": "Rerun и {name}",
+        "guides": {
+            "aiEmployees": "ИИ-сотрудники",
+            "smallBusiness": "ИИ-агенты для малого бизнеса",
+            "cost": "Стоимость ИИ-сотрудника",
+            "noCode": "No-code конструкторы ИИ-агентов",
+            "n8n": "Альтернативы n8n",
+            "personal": "Личные ИИ-агенты",
+            "hermes": "Альтернативы Hermes"
+        },
+        "legal": {
+            "terms": "Условия использования",
+            "refunds": "Политика возврата",
+            "acceptableUse": "Допустимое использование",
+            "privacy": "Политика конфиденциальности",
+            "cookies": "Политика в отношении cookie",
+            "dpa": "DPA",
+            "partnerTerms": "Условия White label"
+        },
+        "copyright": "© {year} Rerun, {legalName}. Все права защищены.",
+        "language": "Язык",
+        "categories": {
+            "agencies": "Агентства",
+            "ecommerce": "E-commerce",
+            "saas": "SaaS",
+            "sales": "Продажи",
+            "recruiting": "Подбор персонала",
+            "real-estate": "Недвижимость",
+            "legal": "Право и комплаенс",
+            "creators": "Авторы",
+            "productivity": "Продуктивность",
+            "other": "Другое"
+        },
+        "cookieSettings": "Настройки cookie"
+    },
+    "discord": "Присоединяйтесь к Discord",
+    "tabNudge": {
+        "firstCoworker": "3 минуты до первого коллеги",
+        "allDay": "Коллеги, которые работают за вас 24/7",
+        "welcomeGuest": "С возвращением. Ваш первый коллега в трёх минутах.",
+        "welcomeMember": "С возвращением. Ваши коллеги работают в приложении.",
+        "start": "Начать бесплатно",
+        "goToApp": "Перейти в приложение",
+        "dismiss": "Скрыть"
+    },
+    "notFound": {
+        "homeAria": "Главная Rerun",
+        "title": "Эта страница ушла в самоволку.",
+        "body": "Страницы, которую вы ищете, нет или она переехала. Давайте вернёмся на верный путь.",
+        "back": "На главную"
+    },
+    "crash": {
+        "title": "Что-то пошло не так.",
+        "body": "На этой странице произошла непредвиденная ошибка. Перезагрузите её и продолжите с того же места.",
+        "reload": "Перезагрузить",
+        "back": "На главную"
+    },
+    "og": {
+        "default": {
+            "line1": "Пусть ИИ",
+            "line2": "делает ваши задачи",
+            "accent": "Даже пока вы спите."
+        },
+        "experts": {
+            "line1": "Наймите лучших",
+            "accent": "ИИ-экспертов",
+            "cta": "Нанять эксперта",
+            "hire": "Нанять",
+            "badges": {
+                "Studio": "Студия",
+                "Freelancer": "Фрилансер",
+                "Expert": "Эксперт"
+            }
+        },
+        "compare": {
+            "vs": "Rerun и",
+            "cta": "Смотреть сравнение"
+        }
+    },
+    "composerPlaceholder": "Отправьте сообщение...",
+    "dialog": {
+        "close": "Закрыть"
+    },
+    "app": {
+        "download": "Скачать приложение",
+        "appStore": "Загрузите в App Store",
+        "testFlight": "Получите в TestFlight",
+        "playStore": "Доступно в Google Play",
+        "menu": "macOS, Windows и Linux",
+        "desktop": "Приложение для компьютера",
+        "mac": "macOS",
+        "windows": "Windows",
+        "linux": "Linux",
+        "appleSilicon": "Apple Silicon",
+        "intel": "Intel",
+        "x64": "x64",
+        "arm64": "Arm",
+        "appImage": "AppImage"
+    }
+}

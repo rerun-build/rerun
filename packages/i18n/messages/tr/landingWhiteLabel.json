@@ -251,7 +251,7 @@
             },
             "languages": {
                 "question": "Uygulama hangi dilleri konuşuyor?",
-                "answer": "{languages} dil: İngilizce, Fransızca, İspanyolca, Portekizce, Almanca, Türkçe, Arapça, Basitleştirilmiş ve Geleneksel Çince, İbranice, Korece, Romence, Ukraynaca, Felemenkçe, Vietnamca ve Japonca. Herkes kendi dilini seçer."
+                "answer": "{languages} dil: İngilizce, Fransızca, İspanyolca, Portekizce, Almanca, Türkçe, Arapça, Basitleştirilmiş ve Geleneksel Çince, İbranice, Korece, Romence, Ukraynaca, Felemenkçe, Vietnamca, Japonca, İtalyanca ve Rusça. Herkes kendi dilini seçer."
             },
             "firstLogin": {
                 "question": "Bir müşteri ilk girişte ne görür?",
