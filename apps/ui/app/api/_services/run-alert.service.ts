@@ -18,7 +18,7 @@ import { inBatches, selectAll, selectMany, selectMaybeSingle } from '@/supabase/
 import { toJson } from '@rerun/db/json'
 
 import { sendRunAlertEmail } from './email.service'
-import { sendWithinCap } from './email-cap.service'
+import { RUN_ALERT_KEY_PREFIX, sendWithinCap } from './email-cap.service'
 import { readMembersNotificationPrefs } from '@/app/api/_services/notification-prefs.service'
 
 type Client = SupabaseClient<Database>
@@ -38,7 +38,6 @@ const REQUEST_LOOKBACK_MS = 30 * 24 * HOUR_MS
 
 // The streak of a routine for one alert lives in `notification_incidents`: opened by its first failure,
 // closed by any run that works, the silent ones of a script included, which leave no row to count.
-const STREAK_PREFIX = 'run-alert:'
 
 export type Coworker = { id: string; name: string; space_id: string | null }
 
@@ -123,7 +122,7 @@ async function checkFailures(supabase: Client, workspaceId: number, alert: RunAl
 // The failure that opens the streak opens its incident, just after its own row was written: the
 // failures counted after it are the rest of the streak.
 async function checkRoutine(supabase: Client, workspaceId: number, userId: string, alert: RunAlert, end: RunEndAlertInput, routine: Routine): Promise<Omit<Firing, 'conversation'> | null> {
-    const key = `${STREAK_PREFIX}${alert.id}:${streakSuffix(end.agent.id, routine)}`
+    const key = `${RUN_ALERT_KEY_PREFIX}${alert.id}:${streakSuffix(end.agent.id, routine)}`
     const { data: opened, error: openError } = await supabase.rpc('open_notification_incident', { p_user_id: userId, p_source_key: key })
     if (openError) throw new Error(openError.message)
     let streak = 1
@@ -148,7 +147,7 @@ async function checkRoutine(supabase: Client, workspaceId: number, userId: strin
 }
 
 async function closeStreaks(supabase: Client, agentId: string, routine: Routine): Promise<void> {
-    const { data: open } = await selectAll(supabase, 'notification_incidents', ['source_key'] as const, { source_key: { ilike: `${STREAK_PREFIX}%:${escapeLike(streakSuffix(agentId, routine))}` }, resolved_at: { isNull: true } })
+    const { data: open } = await selectAll(supabase, 'notification_incidents', ['source_key'] as const, { source_key: { ilike: `${RUN_ALERT_KEY_PREFIX}%:${escapeLike(streakSuffix(agentId, routine))}` }, resolved_at: { isNull: true } })
     for (const key of new Set((open ?? []).map(incident => incident.source_key))) {
         const { error } = await supabase.rpc('resolve_notification_incidents', { p_source_key: key })
         if (error) console.error('[run-alert] failed to close the streak of a routine', key, error)
@@ -283,7 +282,7 @@ async function fire(supabase: Client, workspaceId: number, userId: string, alert
         agentId: singleAgentId,
         agentName: agentName ?? brand.name,
         conversationId: session?.id ?? null,
-        sourceKey: `${STREAK_PREFIX}${alert.id}`,
+        sourceKey: `${RUN_ALERT_KEY_PREFIX}${alert.id}`,
         notification: { event: 'agent.notification', kind, agentId: '', message, metadata: { notice }, timestamp: notifiedAt },
         recipients,
         members,
@@ -300,7 +299,7 @@ async function emailAlert(supabase: Client, { workspaceId, userId, alert, notice
     if (!workspace || !recipient) return
     const locale = await recipientLocale(supabase, userId, workspaceId)
     const sentence = noticeText({ message: '', metadata: { notice } }, await translatorFor(locale, 'notifications.notices', brand.name))
-    await sendWithinCap(supabase, { notificationId, workspaceId, kind, key: `${STREAK_PREFIX}${alert.id}`, userId, now: new Date() }, async () => {
+    await sendWithinCap(supabase, { notificationId, workspaceId, kind, key: `${RUN_ALERT_KEY_PREFIX}${alert.id}`, userId, now: new Date() }, async () => {
         const sent = await sendRunAlertEmail({ to: recipient.email, kind: alert.kind, sentence, url: brandNotificationUrl(notificationId, workspaceId, brand), unsubscribeUrl: buildUnsubscribeUrl(userId, brandAppUrl(brand), 'alerts'), locale, brand })
         return sent.ok
     }).catch((err: unknown) => console.error('[run-alert] failed to email an alert', alert.id, err))

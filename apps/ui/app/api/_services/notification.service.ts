@@ -464,7 +464,8 @@ type IncidentEmail = { kind: IncidentKind; key: string; userId: string; reason: 
 async function emailIncident(supabase: ServiceRoleClient, context: IncidentContext, { kind, key, userId, reason, now, content, brand }: IncidentEmail): Promise<void> {
     const recipient = await loadEmailRecipient(supabase, userId)
     if (!recipient) return
-    if (kind === 'error' && (await failureAlreadyEmailed(supabase, { userId, agentId: context.notification.agentId, now }))) return
+    const failureOf = kind === 'error' ? context.notification.agentId : undefined
+    if (failureOf && (await failureAlreadyEmailed(supabase, { userId, workspaceId: context.workspaceId, agentId: failureOf, now }))) return
     const { data: opened, error } = await supabase.rpc('open_notification_incident', { p_user_id: userId, p_source_key: key })
     if (error) throw new Error(error.message)
     if (!opened) return
@@ -493,7 +494,7 @@ async function emailIncident(supabase: ServiceRoleClient, context: IncidentConte
         })
         return ok
     }
-    if (!(await attempted(() => sendWithinCap(supabase, { notificationId: context.notificationId, workspaceId: context.workspaceId, kind, key, userId, now }, send)))) await dropIncident(supabase, userId, key)
+    if (!(await attempted(() => sendWithinCap(supabase, { notificationId: context.notificationId, workspaceId: context.workspaceId, kind, key, userId, now, failureOf }, send)))) await dropIncident(supabase, userId, key)
 }
 
 async function resolveIncidents(supabase: ServiceRoleClient, keys: string[]): Promise<void> {

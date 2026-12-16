@@ -100,7 +100,11 @@ function resolve(table: string, calls: readonly SupabaseCall[]) {
     if (table === 'rpc:open_notification_incident') return { data: incidentOpens }
     if (table === 'rpc:resolve_notification_incidents') return { data: resolvedUsers }
     if (table === 'rpc:email_domain_is_blocked') return { data: blockedDomain }
-    if (table === 'notification_email_dispatches') return writeMethodOf(calls) ? { data: { id: 'dispatch-1' } } : { count: eqValue(calls, 'kind') === 'error' ? failuresEmailed : sentToday }
+    if (table === 'notification_email_dispatches') {
+        if (writeMethodOf(calls)) return { data: { id: 'dispatch-1', created_at: '2026-12-15T12:00:00.000Z' } }
+        if (eqValue(calls, 'kind') !== 'error') return { count: sentToday }
+        return { data: Array.from({ length: failuresEmailed }, (_, index) => ({ id: `dispatch-earlier-${index}`, created_at: '2026-12-14T12:00:00.000Z', source_key: 'agent-own:schedule:weekly' })) }
+    }
     if (table === 'services') return { data: [{ slug: 'gmail', name: 'Gmail', icon: null, category: 'communication' }] }
     if (table === 'workspace_getting_started') return { data: [] }
     if (table === 'workspace_onboarding') return { data: null }
@@ -574,6 +578,7 @@ describe('POST /api/webhooks/engine', () => {
             expect(db.chainsOn('rpc:open_notification_incident')).toHaveLength(0)
             const [week, coworker] = db.chainsOn('notification_email_dispatches').filter(chain => !writeMethodOf(chain))
             expect(week.some(call => call.method === 'gte' && call.args[0] === 'created_at')).toBe(true)
+            expect(week.some(call => call.method === 'eq' && call.args[0] === 'workspace_id' && call.args[1] === WORKSPACE_ID)).toBe(true)
             expect(coworker.some(call => call.method === 'like' && call.args[0] === 'source_key' && String(call.args[1]).endsWith(':%'))).toBe(true)
         })
 
