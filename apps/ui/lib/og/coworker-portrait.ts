@@ -4,7 +4,7 @@ import { hashedBuddyLook } from '@rerun/ui/iso-grid/buddy-look'
 import { APP_URL } from '@/lib/app-url'
 
 // Bump on any change to the drawing: phones and proxies keep a portrait for good.
-export const PORTRAIT_VERSION = '1'
+export const PORTRAIT_VERSION = '2'
 
 // Captured at 2x. A phone crops it to a circle of 64 points at most.
 export const PORTRAIT_SIZE = 128
