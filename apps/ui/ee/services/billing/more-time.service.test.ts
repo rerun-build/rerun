@@ -58,7 +58,7 @@ describe('the offer of three more days', () => {
     it('claims the offer on the workspace, then moves the end of the trial on Stripe', async () => {
         const db = world()
         await expect(claimMoreTime(42, 'owner', NOW)).resolves.toEqual({ endsAt: new Date(ENDS.getTime() + 3 * DAY).toISOString() })
-        expect(extendTrial).toHaveBeenCalledWith('sub_1', 3, 'trial-more-time-ws-42')
+        expect(extendTrial).toHaveBeenCalledWith(42, 'sub_1', 3, 'trial-more-time-ws-42')
         expect(db.writes('workspaces')).toEqual([expect.objectContaining({ method: 'update', payload: { trial_more_time_at: NOW.toISOString() } })])
     })
 

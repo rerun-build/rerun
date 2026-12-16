@@ -6,6 +6,8 @@ import { planItemChanges, withinHeldMachine, type PlanItemChange } from '@/ee/li
 import { addonForPriceId, basePriceId, intervalOfItems, isBasePriceId, isLegacyPlanItemPriceId, machineOfItems, machinePriceId, machineSizeForPriceId, priceIdForAddon, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
 import { fitsOnDisk, machineDiskGib } from '@rerun/contracts'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
+import type { Database } from '@/app/api/database.types'
+import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { SLOT_PAUSE_REASONS, subscriberTrialOpen } from '@/lib/apps/slots-sync'
 import { APP_ADDON_KEYS, APP_SLUGS, SLOT_HOLDING_STATUSES } from '@/lib/apps/types'
 import { APP_INFO } from '@/lib/apps/catalog'
@@ -15,6 +17,8 @@ import { readMachine } from '@rerun/cloud/engines'
 import type Stripe from 'stripe'
 import { assertValidSelection, type FullPlanSelection, fullSelection, parsePlanSelection, planLineItems, type PlanSelection, selectionOfSubscription } from './selection'
 import { requireEditablePlanSubscription, subscriptionHasPaymentMethod } from './subscription'
+
+type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 
 // A machine is only made smaller once what it holds fits on the smaller disk: the move at the renewal
 // copies everything across. Read off the machine itself, so a disk the workspace filled since is seen.
@@ -123,16 +127,48 @@ function trialEndPreview(invoice: Stripe.Invoice, subscription: Stripe.Subscript
     }
 }
 
-// Pushes a running trial's end back by `days`, read off Stripe rather than the workspace row so a
-// webhook still in flight cannot shorten it. Like `endTrialNow`, nothing is written here: the
-// `customer.subscription.updated` webhook moves `trial_ends_at`, and realtime carries it to the
-// billing dialog. Returns false when there is no trial left to extend.
-export async function extendTrial(subscriptionId: string, days: number, idempotencyKey: string): Promise<boolean> {
-    const subscription = await stripe.subscriptions.retrieve(subscriptionId)
-    if (subscription.status !== 'trialing' || !subscription.trial_end) return false
+const TRIAL_EXTENSION_LEASE_MS = 30_000
 
-    await stripe.subscriptions.update(subscription.id, { trial_end: subscription.trial_end + days * 86_400, proration_behavior: 'none' }, { idempotencyKey })
-    return true
+/**
+ * Runs `extend` while holding the workspace's trial-extension lease: every way a trial gets more
+ * days reads its end on Stripe and writes it back moved, so two at once would add one extension
+ * instead of two. Answers false, without running it, while another extension holds the lease.
+ */
+export async function withTrialExtension(workspaceId: number, extend: () => Promise<boolean>): Promise<boolean> {
+    const supabase = createServiceRoleClient()
+    const now = new Date()
+    const { data: leased, error } = await supabase
+        .from('workspaces')
+        .update<WorkspaceUpdate>({ trial_extending_until: new Date(now.getTime() + TRIAL_EXTENSION_LEASE_MS).toISOString() })
+        .eq('id', workspaceId)
+        .or(`trial_extending_until.is.null,trial_extending_until.lt.${now.toISOString()}`)
+        .select('id')
+    if (error) throw new Error(error.message)
+    if (!leased?.length) return false
+    try {
+        return await extend()
+    } finally {
+        const { error: releaseError } = await supabase.from('workspaces').update<WorkspaceUpdate>({ trial_extending_until: null }).eq('id', workspaceId)
+        if (releaseError) console.error('[billing] trial extension lease not released', releaseError.message)
+    }
+}
+
+// Pushes a running trial's end back by `days`, read off Stripe rather than the workspace row so a
+// webhook still in flight cannot shorten it, and only while the days still fit under the ceiling
+// every extension shares, counted on Stripe's own dates. Like `endTrialNow`, nothing is written here:
+// the `customer.subscription.updated` webhook moves `trial_ends_at`, and realtime carries it to the
+// billing dialog. Returns false when there is no trial left to extend, no room under the ceiling, or
+// another extension running.
+export async function extendTrial(workspaceId: number, subscriptionId: string, days: number, idempotencyKey: string): Promise<boolean> {
+    return withTrialExtension(workspaceId, async () => {
+        const subscription = await stripe.subscriptions.retrieve(subscriptionId)
+        if (subscription.status !== 'trialing' || !subscription.trial_end) return false
+        const trial = { startedAt: subscription.trial_start ? new Date(subscription.trial_start * 1000) : null, endsAt: new Date(subscription.trial_end * 1000) }
+        if (grantableTrialDays(trial, days) < days) return false
+
+        await stripe.subscriptions.update(subscription.id, { trial_end: subscription.trial_end + days * 86_400, proration_behavior: 'none' }, { idempotencyKey })
+        return true
+    })
 }
 
 function trialConversionState(subscription: Stripe.Subscription, hasPaymentMethod: boolean): { status: string; hasPaymentMethod: boolean; cancelAtPeriodEnd: boolean } {

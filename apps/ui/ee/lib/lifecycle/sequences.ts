@@ -89,6 +89,8 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // opts out of an email they requested a minute ago.
     renewal_reminder_7d: { category: 'billing', scope: 'user', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: 4 * DAY, rank: 2 },
     trial_ended: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: 2 * DAY, rank: 3 },
+    // The two reminders before a trial's first charge go once per end date, kept out of the once-only
+    // index: a trial pushed back is reminded again before its new end (decide.ts, alreadySent).
     trial_ending_2h: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: TRIAL_FINAL_NOTICE_LEAD_MS, rank: 4 },
     // Closes where the two-hour notice opens, so a trial never gets both in its last two hours.
     trial_ending_3d: { category: 'billing', scope: 'workspace', urgent: true, mandatory: true, delayMs: 0, maxAgeMs: DAY - TRIAL_FINAL_NOTICE_LEAD_MS, rank: 5 },

@@ -24,7 +24,11 @@ export async function POST(): Promise<Response> {
     const workspaceId = ctx.workspace.id
     await reportGettingStartedSteps(ctx.supabase, workspaceId)
     const items = await readGettingStartedItems(ctx.supabase, workspaceId)
-    if (items.has('dismissed')) return Response.json({ visible: false, dismissed: true })
+    if (items.has('dismissed')) {
+        // A hidden list still owes the days of the steps done while it was hidden.
+        await grantGettingStartedRewards(ctx.supabase, workspaceId, items)
+        return Response.json({ visible: false, dismissed: true })
+    }
 
     const found = (await Promise.all([catchUpEngineSteps(ctx.supabase, workspaceId, items), catchUpPaymentMethod(ctx.supabase, workspaceId, items)])).flat()
     await markGettingStarted(ctx.supabase, workspaceId, found)

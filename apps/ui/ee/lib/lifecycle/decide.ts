@@ -137,6 +137,10 @@ type Rung = { agentId: string | null; agentName: string | null; at: Date; delayM
 // Most sequences go once. A few come back: the renewal reminder answers a request, and the same person
 // can ask again for a later renewal, so a send only covers the request it went out after; the notices
 // of a pause cover the pause they went out in; the usage drop waits a month between two.
+// The sweeper's clock and the one that dates a send are not the same: a reminder that went out a little
+// before its window opened, by the other's reckoning, still counts.
+const REMINDER_CLOCK_SKEW_MS = 60 * 60_000
+
 function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, agentId: string | null, now: Date): boolean {
     // Once per archive: a notice about an earlier pause says nothing about the one in place now.
     if (key === 'workspace_archive_expiring') {
@@ -150,6 +154,13 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
     if (key === 'workspace_paused') {
         const pausedAt = snapshot.boxesArchivedAt
         return !!pausedAt && snapshot.sent.some(sent => sent.sequenceKey === key && sent.sentAt >= pausedAt)
+    }
+    // Once per end date: a trial pushed back since (a getting-started day, the offer of its last day,
+    // the days of the cancel flow) is owed the reminder again before its new end.
+    if (key === 'trial_ending_3d' || key === 'trial_ending_2h') {
+        const lead = key === 'trial_ending_3d' ? TRIAL_ENDING_LEAD_MS : TRIAL_FINAL_NOTICE_LEAD_MS
+        const opensAt = snapshot.trialEndsAt ? snapshot.trialEndsAt.getTime() - lead - REMINDER_CLOCK_SKEW_MS : null
+        return snapshot.sent.some(sent => sent.sequenceKey === key && (opensAt === null || sent.sentAt.getTime() >= opensAt))
     }
     const scope = LIFECYCLE_SEQUENCES[key].scope
     // Comes back, but not within a month of the last one this person got.

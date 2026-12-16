@@ -10,7 +10,7 @@ import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { getSessionWorkspace } from '@/supabase/session/getServerSession'
 import { AppError } from '@/lib/i18n/action-error'
 import type Stripe from 'stripe'
-import { releasePendingSwitch } from './plan-change'
+import { releasePendingSwitch, withTrialExtension } from './plan-change'
 import { requireEditablePlanSubscription, subscriptionHasPaymentMethod } from './subscription'
 
 export type CancelFlowOffer =
@@ -144,12 +144,22 @@ export async function claimRetentionOffer(months?: PauseMonths): Promise<Retenti
     if (!offer) throw new AppError('offerUnavailable')
 
     if (offer.kind === 'trial_days') {
-        if (!subscription.trial_end) throw new AppError('offerUnavailable')
-        await stripe.subscriptions.update(
-            subscription.id,
-            { trial_end: subscription.trial_end + offer.days * DAY_SECONDS, proration_behavior: 'none', metadata: { [RETENTION_CLAIMED_METADATA_KEY]: new Date().toISOString() } },
-            { idempotencyKey: `retention-offer:${subscription.id}` },
-        )
+        // Read again under the lease every trial extension shares: another one (a getting-started
+        // day, the last-day offer) may have moved the end since the dialog opened, or another tab
+        // taken the offer or set the trial to cancel.
+        const extended = await withTrialExtension(workspaceId, async () => {
+            const fresh = await stripe.subscriptions.retrieve(subscription.id)
+            if (fresh.status !== 'trialing' || !fresh.trial_end || fresh.cancel_at_period_end || fresh.metadata?.[RETENTION_CLAIMED_METADATA_KEY]) return false
+            const days = Math.min(offer.days, trialDaysLeftToGive(fresh))
+            if (days <= 0) return false
+            await stripe.subscriptions.update(
+                fresh.id,
+                { trial_end: fresh.trial_end + days * DAY_SECONDS, proration_behavior: 'none', metadata: { [RETENTION_CLAIMED_METADATA_KEY]: new Date().toISOString() } },
+                { idempotencyKey: `retention-offer:${fresh.id}` },
+            )
+            return true
+        })
+        if (!extended) throw new AppError('offerUnavailable')
         return offer.kind
     }
 

@@ -162,8 +162,14 @@ describe('pickLifecycleEmail', () => {
     })
 
     it('never repeats a workspace-scoped email', () => {
-        const reminded = snapshot({ trialEndsAt: ahead(12 * HOUR), sent: [sent('trial_ending_3d')] })
+        const reminded = snapshot({ trialEndsAt: ahead(12 * HOUR), sent: [sent('trial_ending_3d', { sentAt: ago(HOUR) })] })
         expect(pickLifecycleEmail(reminded, NOW)).toBeNull()
+    })
+
+    it('reminds a trial again before the new end it was pushed back to', () => {
+        // Reminded the day before its first end, then given three more days on that last day.
+        const pushedBack = snapshot({ trialEndsAt: ahead(20 * HOUR), sent: [sent('trial_ending_3d', { sentAt: ago(3 * DAY) })] })
+        expect(pickLifecycleEmail(pushedBack, NOW)?.sequenceKey).toBe('trial_ending_3d')
     })
 
     it('never sends a paused sequence', () => {
@@ -264,7 +270,7 @@ describe('the end-of-access rungs', () => {
     it('sends only the two-hour notice in the last two hours', () => {
         const lastHours = snapshot({ trialEndsAt: ahead(HOUR) })
         expect(pickLifecycleEmail(lastHours, NOW)?.sequenceKey).toBe('trial_ending_2h')
-        expect(pickLifecycleEmail({ ...lastHours, sent: [sent('trial_ending_2h')] }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...lastHours, sent: [sent('trial_ending_2h', { sentAt: ago(30 * 60_000) })] }, NOW)).toBeNull()
     })
 
     it('says nothing two hours out to a trial already converted', () => {

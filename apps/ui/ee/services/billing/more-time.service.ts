@@ -53,7 +53,7 @@ export async function claimMoreTime(workspaceId: number, userId: string, now = n
 
     const release = () => supabase.from('workspaces').update<WorkspaceUpdate>({ trial_more_time_at: null }).eq('id', workspaceId)
     try {
-        if (!(await extendTrial(subscriptionId, MORE_TIME_DAYS, `trial-more-time-ws-${workspaceId}`))) {
+        if (!(await extendTrial(workspaceId, subscriptionId, MORE_TIME_DAYS, `trial-more-time-ws-${workspaceId}`))) {
             await release()
             throw new AppError('offerUnavailable')
         }

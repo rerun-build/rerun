@@ -64,7 +64,8 @@ type Row = Record<string, unknown> | null
 // Every read of `workspaces` answers the same row: each function only picks the columns it asked for.
 export function useDb({ row = null, updateError = null, readError = null, members = 1, invites = 0 }: { row?: Row; updateError?: unknown; readError?: unknown; members?: number; invites?: number } = {}) {
     const fake = fakeSupabase((table, calls) => {
-        if (table === 'workspaces') return writeMethodOf(calls) ? { error: updateError } : readError ? { data: null, error: readError } : { data: row }
+        // A write that reads its rows back (the lease of a trial extension) gets the workspace.
+        if (table === 'workspaces') return writeMethodOf(calls) ? { data: updateError ? null : [{ id: WORKSPACE_ID }], error: updateError } : readError ? { data: null, error: readError } : { data: row }
         if (table === 'workspace_members') return { count: members }
         if (table === 'workspace_invitations') return { count: invites }
         return undefined

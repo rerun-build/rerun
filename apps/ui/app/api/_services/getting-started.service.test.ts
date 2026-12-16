@@ -59,8 +59,8 @@ describe('grantGettingStartedRewards', () => {
             { workspace_id: WORKSPACE_ID, item: 'reward_invite' },
         ])
         expect(vi.mocked(extendTrial).mock.calls).toEqual([
-            ['sub_1', 1, 'getting-started-ws-42-ai'],
-            ['sub_1', 1, 'getting-started-ws-42-invite'],
+            [WORKSPACE_ID, 'sub_1', 1, 'getting-started-ws-42-ai'],
+            [WORKSPACE_ID, 'sub_1', 1, 'getting-started-ws-42-invite'],
         ])
         expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'trial_extended', { days: 1, source: 'getting_started', step: 'invite' }, expect.objectContaining({ uuid: expect.any(String) }))
         expect(rewards).toEqual({ ai_provider: 'granted', work_tool: 'available', invite: 'granted' })
@@ -154,6 +154,19 @@ describe('markGettingStarted', () => {
 
         expect(db.writes('workspace_getting_started').map(write => write.method)).toEqual(['upsert', 'update'])
         expect(captureServer).toHaveBeenCalledWith('owner@rerun.test', 'getting_started_step_completed', { step: 'payment_method' }, expect.anything())
+        expect(extendTrial).not.toHaveBeenCalled()
+    })
+
+    it('adds the trial day a step wins where the step lands, whether or not a board shows the list', async () => {
+        const stored = fakeSupabase((table, calls) => {
+            if (table === 'workspaces') return { data: workspace }
+            if (table === 'workspace_getting_started' && !writeMethodOf(calls)) return { data: [{ item: 'ai_provider' }, { item: 'dismissed' }] }
+            if (table === 'workspace_getting_started' && writeMethodOf(calls) === 'insert') return claim
+            return undefined
+        })
+        await markGettingStarted(stored.client, WORKSPACE_ID, ['ai_provider'])
+
+        expect(vi.mocked(extendTrial).mock.calls).toEqual([[WORKSPACE_ID, 'sub_1', 1, 'getting-started-ws-42-ai']])
     })
 })
 

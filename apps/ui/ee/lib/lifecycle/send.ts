@@ -91,18 +91,18 @@ function keptUntilLabel(pausedAt: Date, locale: Locale): string {
     return emailDateLabel(new Date(pausedAt.getTime() + ARCHIVE_RETENTION_DAYS * 24 * 60 * 60_000), locale)
 }
 
-// Asked of Stripe at send time: nothing in the database says which kind of trial this is. A failed
-// lookup answers `false`, whose copy ("add a card or the workspace is paused") is still true, only
-// alarming, for someone who does have one.
-async function trialHasCard(customerId: string | null): Promise<boolean> {
+// Whether the trial's first charge has a card to go on. Unknown (null) when Stripe could not be read:
+// the email is left for the next sweep rather than telling someone with a card that their workspace
+// will be paused, or someone without one that they will be charged.
+async function trialHasCard(customerId: string | null): Promise<boolean | null> {
     if (!customerId) return false
     try {
         const [customer, subscriptions] = await Promise.all([stripe.customers.retrieve(customerId), stripe.subscriptions.list({ customer: customerId, status: 'trialing', limit: 5 })])
         const customerCard = !customer.deleted && !!customer.invoice_settings?.default_payment_method
         return customerCard || subscriptions.data.some(subscription => !!subscription.default_payment_method)
     } catch (err) {
-        console.error('[lifecycle] could not read the payment method, sending the no-card notice', customerId, err)
-        return false
+        console.error('[lifecycle] could not read the payment method, trying again on the next sweep', customerId, err)
+        return null
     }
 }
 
@@ -283,6 +283,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             if (snapshot.trialEndsAt <= now) return { skip: 'trial already over' }
             const trialEndsAt = snapshot.trialEndsAt
             const hasCard = await trialHasCard(workspace?.stripe_customer_id ?? null)
+            if (hasCard === null) return { skip: 'payment method unknown' }
             // `trial_ended` goes out on the first sweep after the deadline and the grace runs from
             // that send, so this is the earliest the workspace can be paused.
             const pausedAt = new Date(trialEndsAt.getTime() + BOX_DELETION_GRACE_MS)
@@ -307,6 +308,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const trialEndsAt = snapshot.trialEndsAt
             // With a card this is the reminder the card screen promises: the first charge, its time and its amount.
             const hasCard = await trialHasCard(workspace?.stripe_customer_id ?? null)
+            if (hasCard === null) return { skip: 'payment method unknown' }
             const amountLabel = hasCard ? await renewalAmountLabel(workspace?.stripe_subscription_id ?? null) : undefined
             const boardUrl = await banner('working')
             return {
@@ -372,7 +374,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const facts = await loadMoreTimeFacts(supabase, candidate.workspaceId, candidate.userId)
             if (!facts || !isMoreTimeOffered(facts, now)) return { skip: 'offer no longer applies' }
             // The getting-started row can outlive a card removed since; the email promises no charge until the end.
-            if (!(await trialHasCard(workspace?.stripe_customer_id ?? null))) return { skip: 'no card on the trial' }
+            if ((await trialHasCard(workspace?.stripe_customer_id ?? null)) !== true) return { skip: 'no card on the trial' }
             const boardUrl = await banner('working')
             return {
                 send: () =>

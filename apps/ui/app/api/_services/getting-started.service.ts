@@ -9,7 +9,7 @@ import { extendTrial, subscriptionHasCard } from '@rerun/cloud/billing.server'
 import { listConnections, listSchedules, supportsVault } from '@/lib/engine/client'
 import { listVaultItems } from '@/lib/engine/vault-client'
 import { GETTING_STARTED_EVENT_STEP, type EngineConnection, type EngineCreatedEvent } from '@/lib/engine/types'
-import { DAYS_PER_STEP, GETTING_STARTED_ITEMS, REWARDED_STEPS, rewardItemOf, rewardsOf, type GettingStartedItem, type GettingStartedRewards, type GettingStartedStepId, type RewardedStepId } from '@/lib/onboarding/getting-started'
+import { DAYS_PER_STEP, GETTING_STARTED_ITEMS, isRewardedStep, REWARDED_STEPS, rewardItemOf, rewardsOf, type GettingStartedItem, type GettingStartedRewards, type GettingStartedStepId, type RewardedStepId } from '@/lib/onboarding/getting-started'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMany, selectSingle } from '@/supabase/supabase-helpers'
@@ -44,6 +44,12 @@ export async function markGettingStarted(supabase: ServiceRoleClient, workspaceI
     const { error } = await supabase.from('workspace_getting_started').upsert<GettingStartedInsert>(rows, { onConflict: 'workspace_id,item', ignoreDuplicates: true })
     if (error) throw new Error(error.message)
     await reportGettingStartedSteps(supabase, workspaceId)
+    // The trial day a step wins is added where the step lands (the engine's webhook, an app or the
+    // Vault connected), not only when a board shows the list: a hidden list, or a step done from the
+    // phone, earns it too. Each day is claimed by its own row, so the list's own sync adds it once.
+    if (items.some(isRewardedStep)) {
+        await grantGettingStartedRewards(supabase, workspaceId, await readGettingStartedItems(supabase, workspaceId)).catch(err => console.error('[getting started] trial day not granted', err))
+    }
 }
 
 /**
@@ -220,7 +226,7 @@ async function grantStepDay(supabase: ServiceRoleClient, workspaceId: number, su
 
     const release = () => supabase.from('workspace_getting_started').delete().eq('workspace_id', workspaceId).eq('item', item)
     try {
-        if (!(await extendTrial(subscriptionId, DAYS_PER_STEP, `getting-started-ws-${workspaceId}-${STEP_KEYS[step]}`))) {
+        if (!(await extendTrial(workspaceId, subscriptionId, DAYS_PER_STEP, `getting-started-ws-${workspaceId}-${STEP_KEYS[step]}`))) {
             await release()
             return false
         }

@@ -414,12 +414,12 @@ describe('deliverLifecycleEmail', () => {
         expect(emails.sendRenewalReminderEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ amountLabel: undefined }))
     })
 
-    it('sends the no-card final notice when Stripe cannot be read', async () => {
+    it('leaves the final notice for the next sweep when Stripe cannot say whether the trial has a card', async () => {
         vi.mocked(stripe.customers.retrieve).mockRejectedValue(new Error('stripe down'))
 
-        await deliver(input('trial_ending_2h', { snapshot: { trialEndsAt: new Date(NOW.getTime() + HOUR) } }))
+        await expect(deliver(input('trial_ending_2h', { snapshot: { trialEndsAt: new Date(NOW.getTime() + HOUR) } }))).resolves.toEqual({ sent: false, reason: 'payment method unknown' })
 
-        expect(emails.sendTrialFinalNoticeEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ hasCard: false }))
+        expect(emails.sendTrialFinalNoticeEmail).not.toHaveBeenCalled()
     })
 
     it('reminds a trial with a card the day before, with the time and the amount of the first charge', async () => {
