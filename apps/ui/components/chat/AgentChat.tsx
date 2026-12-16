@@ -361,9 +361,15 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
     const composerGate = machineGate && !machineGate.ready ? machineGate : { ready: models.modelReady, onBlocked: models.blockSend, hint: models.modelHint ?? machineGate?.hint }
     const { features } = models
 
+    // Read through a ref: the transcript is memoised, and the board passes a new arrow on each render.
+    const onOpenThreadRef = useRef(onOpenThread)
+    useEffect(() => {
+        onOpenThreadRef.current = onOpenThread
+    })
+    const openThread = useCallback((threadId: string, title: string) => onOpenThreadRef.current?.(threadId, title), [])
     const stopFollowing = useCallback(() => conversationRef.current?.stopScroll(), [])
     const focusComposer = useCallback(() => composerRef.current?.focus(), [])
-    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError })
+    const messageActions = useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory: readHistoryOrNothing, applyHistory, replay: replayTurn, busy: status === 'submitted' || status === 'streaming', rootRef: chatRootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, onOpenThread: openThread })
     // Inline, this arrow would be a new prop on every render and would defeat the transcript's memo.
     const { regenerateReply: handleRegenerate, onComposerKeyDown } = messageActions
     const composerTextareaProps = useMemo(
@@ -392,12 +398,6 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
         if (restored.ok) retryLastTurn()
     }, [sessionId, retryLastTurn])
 
-    // Read through a ref: the transcript is memoised, and the board passes a new arrow on each render.
-    const onOpenThreadRef = useRef(onOpenThread)
-    useEffect(() => {
-        onOpenThreadRef.current = onOpenThread
-    })
-    const openThread = useCallback((threadId: string, title: string) => onOpenThreadRef.current?.(threadId, title), [])
     const authorIds = useMemo(() => [...new Set(authorTurnsOf(messages).flatMap(turn => (turn.authorId ? [turn.authorId] : [])))], [messages])
     const profileOf = useMemberProfiles(workspace?.id, authorIds)
     // A passage of the person is theirs; one of another member of a shared conversation is named.

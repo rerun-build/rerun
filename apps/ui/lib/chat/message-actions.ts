@@ -1,13 +1,13 @@
-import { messageText, parseJobEnd } from '@rerun/contracts'
+import { messageText, parseForkedFrom, parseJobEnd } from '@rerun/contracts'
 
 import { parseHitlReply } from '@/lib/chat-hitl'
 import { parseInstallMessage } from '@/lib/chat/install-marker'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 
-export type MessageAction = 'edit' | 'regenerate' | 'copy' | 'link' | 'delete'
+export type MessageAction = 'edit' | 'regenerate' | 'copy' | 'link' | 'fork' | 'delete'
 
-export const MESSAGE_ACTION_KEYS: Record<MessageAction, string> = { edit: 'E', regenerate: 'R', copy: 'C', link: 'L', delete: '⌫' }
+export const MESSAGE_ACTION_KEYS: Record<MessageAction, string> = { edit: 'E', regenerate: 'R', copy: 'C', link: 'L', fork: 'F', delete: '⌫' }
 
 type PartLike = { type: string; text?: string }
 type MessageLike = { id: string; role: string; parts: readonly PartLike[] }
@@ -23,6 +23,8 @@ export function actionForKey(key: string): MessageAction | null {
             return 'copy'
         case 'l':
             return 'link'
+        case 'f':
+            return 'fork'
         default:
             return null
     }
@@ -51,11 +53,11 @@ export function selectedTextIn(row: Element, selection: Selection | null): strin
 }
 
 // What the person wrote, or what the coworker answered in words. A divider (an install, a routine,
-// a webhook, the end of a job), the receipt of a card, or a turn of tool calls alone is not a message
+// a webhook, the end of a job, where a fork came from), the receipt of a card, or a turn of tool calls alone is not a message
 // anyone edits, copies or deletes on its own.
 export function isSelectableMessage(message: MessageLike): boolean {
     const text = messageText(message)
     if (message.role === 'assistant') return text.length > 0
     if (message.role !== 'user') return false
-    return !parseInstallMessage(text) && !parseHitlReply(text) && !parseScheduledRun(text) && !parseTriggerPayload(text) && !parseJobEnd(text)
+    return !parseInstallMessage(text) && !parseHitlReply(text) && !parseScheduledRun(text) && !parseTriggerPayload(text) && !parseJobEnd(text) && !parseForkedFrom(text)
 }

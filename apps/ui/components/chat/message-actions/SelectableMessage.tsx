@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 import { MessageSelectionBar } from './MessageSelectionBar'
 import type { MessageActionItem } from './message-action-items'
 
-const MENU_LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'copyLink', delete: 'delete' } as const
+const MENU_LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'copyLink', fork: 'fork', delete: 'delete' } as const
 
 // A click on a link, a button or a step of the message does what it does there, and dragging over
 // text to copy it selects nothing.

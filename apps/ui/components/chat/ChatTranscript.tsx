@@ -185,6 +185,7 @@ const TranscriptRows = memo(function TranscriptRows({ messages, agentId, agentNa
                             pendingAlertToolCallId={pendingAlertToolCallId}
                             activeRunId={activeRunId}
                             onSendMessage={onSendMessage}
+                            onOpenThread={onOpenThread}
                             onDraftReply={onDraftReply}
                             showQuickReplies={isLast && quickRepliesOpen}
                             onRegenerate={(isLast && hitlPending) || selectedId === message.id ? undefined : onRegenerate}

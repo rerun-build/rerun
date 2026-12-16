@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 
-import { CopyIcon, LinkIcon, PencilIcon, RefreshCcwIcon, Trash2Icon } from '@/lib/icons'
+import { CopyIcon, ForkIcon, LinkIcon, PencilIcon, RefreshCcwIcon, Trash2Icon } from '@/lib/icons'
 import type { MessageAction } from '@/lib/chat/message-actions'
 
 export type MessageActionItem = {
@@ -19,6 +19,7 @@ export function messageActionItems({ isUser, editBlockedReason, changeBlockedRea
         isUser ? { action: 'edit', icon: PencilIcon, disabledReason: changeBlockedReason ?? editBlockedReason } : { action: 'regenerate', icon: RefreshCcwIcon, disabledReason: changeBlockedReason },
         { action: 'copy', icon: CopyIcon },
         { action: 'link', icon: LinkIcon },
+        { action: 'fork', icon: ForkIcon },
         { action: 'delete', icon: Trash2Icon, disabledReason: changeBlockedReason },
     ]
     return offered ? items.filter(item => offered.includes(item.action)) : items

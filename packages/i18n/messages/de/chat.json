@@ -14,6 +14,7 @@
         "copy": "Kopieren",
         "copyLink": "Link kopieren",
         "link": "Link",
+        "fork": "Abzweigen",
         "delete": "Löschen",
         "editHint": "Die Antworten nach dieser Nachricht werden ersetzt.",
         "cancel": "Abbrechen",
@@ -798,5 +799,10 @@
         "pause": "{name} pausieren",
         "seek": "In {name} springen",
         "download": "{name} herunterladen"
+    },
+    "fork": {
+        "forkedNew": "In einen neuen Thread abgezweigt",
+        "open": "Öffnen",
+        "forkedFrom": "Abgezweigt aus"
     }
 }

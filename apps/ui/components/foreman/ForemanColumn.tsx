@@ -61,7 +61,7 @@ import { useSessionLimitPause } from '@/hooks/useSessionLimitPause'
 import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 
-const FOREMAN_MESSAGE_ACTIONS = ['copy', 'delete'] as const satisfies readonly MessageAction[]
+const FOREMAN_MESSAGE_ACTIONS = ['copy', 'fork', 'delete'] as const satisfies readonly MessageAction[]
 const NO_REPLAY = () => {}
 
 // `open` is `null` until the preference is settled, during hydration: the grid track opens anyway
@@ -371,7 +371,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     const messageActions = useMemo(() => ({ onRegenerate: regenerate, onRate: rateMessage, ratingOf: (messageId: string) => votes.get(messageId)?.rating ?? null }), [regenerate, rateMessage, votes])
 
     // A message is selected and deleted as in a coworker's chat. Its route replays no turn and a link
-    // to one of its messages opens nothing, so it offers only Copy and Delete.
+    // to one of its messages opens nothing, so it offers only Copy, Fork and Delete.
     const layerRef = useRef<ForemanChatLayerHandle>(null)
     const layerRootRef = useMemo<RefObject<HTMLElement | null>>(() => ({ get current() { return layerRef.current?.root() ?? null } }), [])
     const stopFollowing = useCallback(() => layerRef.current?.stopFollowing(), [])
@@ -395,6 +395,7 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
         error,
         clearError,
         offered: FOREMAN_MESSAGE_ACTIONS,
+        onOpenThread: openThread,
     })
 
     const panelRef = useRef<HTMLDivElement>(null)

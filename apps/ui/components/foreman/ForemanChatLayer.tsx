@@ -270,6 +270,7 @@ export function ForemanChatLayer({ messages, older, streaming, runHeld = false, 
                                         hitlCall={hitlCallBefore(visible, index)}
                                         showQuickReplies={index === visible.length - 1 && !streaming && !engineHitl}
                                         onSendMessage={sendQuickReply}
+                                        onOpenThread={onOpenThread}
                                         onDraftReply={onPrefill}
                                         onOpenTable={onOpenTable}
                                         turnTables={tablesByTurn.get(message.id)}

@@ -39,6 +39,7 @@ import { SubRunBlock } from '@/components/chat/SubRunBlock'
 import { ToolCallStep, toolStatusOf, type ToolState } from '@/components/chat/ToolCallBlock'
 import { VoiceUserMessage } from '@/components/chat/VoiceUserMessage'
 import { WebhookRunBlock } from '@/components/chat/WebhookRunBlock'
+import { ForkedFromDivider } from '@/components/chat/fork/ForkedFromDivider'
 import { RunOriginLink } from '@/components/chat/trigger-origin/RunOriginLink'
 import { ServiceInstalledBlock } from '@/components/services/ServiceInstalledBlock'
 import { PublishedChatCard } from '@/components/published/PublishedChatCard'
@@ -58,7 +59,7 @@ import { parseTriggerPayload } from '@/lib/triggers/trigger-payload'
 import { parseScheduledRun } from '@/lib/schedules/scheduled-run'
 import { parseVoiceMessage } from '@/lib/voice/marker'
 import { cn } from '@/lib/utils'
-import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
+import { PROVIDER_SWITCH_PART, QUICK_REPLIES_TOOL, ROUTE_PART, routeChoiceSchema, chatCardOf, connectCardOf, eventCardOf, messageText, parseForkedFrom, parseJobEnd, providerSwitchSchema, parseQuote, publishCardOf, quickRepliesOf, quickReplyDraft, readCompactionData, skillProposalIdOf, startedComputerJobOf, tableRefsOfParts, toolActivityOf, toolNameOf, type EventCard, type TableRef, type TableTarget, type MessageFeedbackRating, type PaidTurnSources } from '@rerun/contracts'
 import type { UIMessage } from 'ai'
 import { BrainIcon, FoldVerticalIcon, RefreshCcwIcon, ThumbsDownIcon, ThumbsUpIcon } from '@/lib/icons'
 import { useTranslations } from 'next-intl'
@@ -142,6 +143,8 @@ export type MessageViewProps = {
     activeRunId?: string | null
     onStopTask?: (taskId: string) => void
     onSendMessage?: (opts: { text: string }) => unknown
+    // Opens another thread of this coworker: the one a forked thread came from.
+    onOpenThread?: (sessionId: string, title: string) => void
     // Where a quick reply that still needs a value from the user goes to be finished. Without it,
     // such a reply is not offered at all: sent as is, it would reach the coworker empty-handed.
     onDraftReply?: (text: string) => void
@@ -192,7 +195,7 @@ export function UnderText({ children }: { children: ReactNode }) {
     return children
 }
 
-function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, turnTables, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources }: MessageViewProps) {
+function MessageViewInner({ message, isActive = false, settled = false, isLastAssistant = false, agentId, pendingHitlToolCallId, pendingMcpSignIn, hitlCall, spentMicros, spendRunning, screenSession, onStopScreen, coworkerName, pendingAlertToolCallId, activeRunId, onStopTask: stopTaskOverride, onSendMessage, onOpenThread, onDraftReply, showQuickReplies = false, onRegenerate, onRateMessage, feedbackRating = null, rawUrlFor, readFile, sharedFiles, onOpenTable, turnTables, skillProposals, decidingProposalId, onDecideProposal, pinnedProposalIds, renderToolPart, installing, mentions, assistantLayout, createdAt, paidSources }: MessageViewProps) {
     const t = useTranslations('chat')
     const tTools = useTranslations('tools')
     const toolDisplay = useToolDisplay(agentId)
@@ -204,6 +207,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     const scheduledRun = message.role === 'user' && !install && !hitlReply ? parseScheduledRun(messageText(message)) : null
     const triggerPayload = message.role === 'user' && !install && !hitlReply && !scheduledRun ? parseTriggerPayload(messageText(message)) : null
     const jobEnd = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload ? parseJobEnd(messageText(message)) : null
+    const forkedFrom = message.role === 'user' && !install && !hitlReply && !scheduledRun && !triggerPayload && !jobEnd ? parseForkedFrom(messageText(message)) : null
     const automated = !!scheduledRun || !!triggerPayload || !!jobEnd
     // A reply opens on the passage it quotes; a voice message sent with files carries the attachments
     // marker after its voice marker.
@@ -390,6 +394,7 @@ function MessageViewInner({ message, isActive = false, settled = false, isLastAs
     if (scheduledRun) return <ScheduledRunBlock agentId={agentId} run={scheduledRun} name={<RunOriginLink agentId={agentId} kind="routine" slug={scheduledRun.slug} name={scheduledRun.name} />} />
     if (triggerPayload) return <WebhookRunBlock agentId={agentId} payload={triggerPayload} name={<RunOriginLink agentId={agentId} kind="webhook" slug={triggerPayload.slug} name={triggerPayload.slug} />} />
     if (jobEnd) return <JobEndBlock agentId={agentId} end={jobEnd} />
+    if (forkedFrom) return <ForkedFromDivider threadTitle={forkedFrom.title} onOpen={onOpenThread && (() => onOpenThread(forkedFrom.sessionId, forkedFrom.title))} />
 
     // A setup block answered: what the user decided, not the reply written for the agent.
     if (hitlReply) return <HitlReceipt reply={hitlReply} call={hitlCall} spentMicros={spentMicros} spendRunning={spendRunning} screenSession={screenSession} onStopScreen={onStopScreen} coworkerName={coworkerName} agentId={agentId} rawUrlFor={rawUrlFor} readFile={readFile} onSendMessage={onSendMessage} />

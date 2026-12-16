@@ -25,6 +25,7 @@ type FloatingMessageProps = {
     hitlCall?: MessageViewProps['hitlCall']
     showQuickReplies?: boolean
     onSendMessage?: MessageViewProps['onSendMessage']
+    onOpenThread?: MessageViewProps['onOpenThread']
     onDraftReply?: MessageViewProps['onDraftReply']
     onOpenTable?: MessageViewProps['onOpenTable']
     turnTables?: MessageViewProps['turnTables']
@@ -32,9 +33,9 @@ type FloatingMessageProps = {
     wrap?: (message: UIMessage, view: ReactElement) => ReactNode
 }
 
-export const FloatingMessage = memo(function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onDraftReply, onOpenTable, turnTables, wrap }: FloatingMessageProps) {
+export const FloatingMessage = memo(function FloatingMessage({ message, isActive, settled, rawUrlFor, readFile, sharedFiles, renderToolPart, mentions, onStopTask, onRegenerate, onRateMessage, feedbackRating, hitlCall, showQuickReplies, onSendMessage, onOpenThread, onDraftReply, onOpenTable, turnTables, wrap }: FloatingMessageProps) {
     const reducedMotion = usePrefersReducedMotion()
-    const view = <MessageView message={message} isActive={isActive} settled={settled} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} renderToolPart={renderToolPart} mentions={mentions} onStopTask={onStopTask} onRegenerate={onRegenerate} onRateMessage={onRateMessage} feedbackRating={feedbackRating} hitlCall={hitlCall} showQuickReplies={showQuickReplies} onSendMessage={onSendMessage} onDraftReply={onDraftReply} onOpenTable={onOpenTable} turnTables={turnTables} />
+    const view = <MessageView message={message} isActive={isActive} settled={settled} rawUrlFor={rawUrlFor} readFile={readFile} sharedFiles={sharedFiles} renderToolPart={renderToolPart} mentions={mentions} onStopTask={onStopTask} onRegenerate={onRegenerate} onRateMessage={onRateMessage} feedbackRating={feedbackRating} hitlCall={hitlCall} showQuickReplies={showQuickReplies} onSendMessage={onSendMessage} onOpenThread={onOpenThread} onDraftReply={onDraftReply} onOpenTable={onOpenTable} turnTables={turnTables} />
 
     return (
         <motion.div

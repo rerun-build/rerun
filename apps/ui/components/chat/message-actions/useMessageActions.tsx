@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactElement, type ReactNode, type RefObject } from 'react'
 import { toast } from 'sonner'
 
-import { deleteConversationMessageAction, messageEditsAvailableAction } from '@/app/api/_actions/session.actions'
+import { deleteConversationMessageAction, forkConversationMessageAction, messageEditsAvailableAction } from '@/app/api/_actions/session.actions'
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
 import { useErrorText } from '@/hooks/useErrorText'
 import { actionForKey, isSelectableMessage, keepsMessageSelection, type MessageAction } from '@/lib/chat/message-actions'
@@ -48,6 +48,8 @@ type MessageActionsOptions = {
     clearError: () => void
     // The actions this chat runs, all of them when absent: the Chief of Staff's neither edits nor replays.
     offered?: readonly MessageAction[]
+    // Opens a thread of this coworker: the one a message was just forked into.
+    onOpenThread?: (sessionId: string, title: string) => void
 }
 
 // Parsing the markers of every message on every streamed chunk adds up; a message object only
@@ -68,8 +70,9 @@ function rowOf(root: HTMLElement | null, messageId: string): HTMLElement | null 
     return root?.querySelector<HTMLElement>(`[data-message-id="${CSS.escape(messageId)}"]`) ?? null
 }
 
-export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, offered }: MessageActionsOptions) {
+export function useMessageActions({ active, agentId, agentName, sessionId, messages, setMessages, readHistory, applyHistory, replay, busy, rootRef, stopFollowing, inputRef, focusMessageId, arrival, error, clearError, offered, onOpenThread }: MessageActionsOptions) {
     const t = useTranslations('chat.messageActions')
+    const tFork = useTranslations('chat.fork')
     const errorText = useErrorText()
     const [selectedId, setSelectedId] = useState<string | null>(null)
     const [editingId, setEditingId] = useState<string | null>(null)
@@ -180,6 +183,25 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
         [withEngineIds, sessionId, agentId, t]
     )
 
+    // A second press, or F held down, while the first fork is on its way would open a second thread.
+    const forking = useRef(new Set<string>())
+    const forkMessage = useCallback(
+        async (messageId: string) => {
+            if (forking.current.has(messageId)) return
+            forking.current.add(messageId)
+            try {
+                const resolved = await withEngineIds(messageId)
+                if (!resolved || !sessionId) return void toast.error(t('notReady'))
+                const result = await forkConversationMessageAction(sessionId, resolved.id)
+                if (!result.ok) return void toast.error(errorText(result))
+                toast(tFork('forkedNew'), onOpenThread ? { action: { label: tFork('open'), onClick: () => onOpenThread(result.sessionId, result.title) } } : undefined)
+            } finally {
+                forking.current.delete(messageId)
+            }
+        },
+        [withEngineIds, sessionId, errorText, onOpenThread, t, tFork]
+    )
+
     const run = useCallback(
         (action: MessageAction, message: UIMessage, selectedText?: string) => {
             if (offered && !offered.includes(action)) return
@@ -195,9 +217,10 @@ export function useMessageActions({ active, agentId, agentName, sessionId, messa
                 void navigator.clipboard.writeText(text).then(() => toast.success(t(selectedText ? 'selectionCopied' : 'copied')))
             }
             if (action === 'link') void copyLink(message.id)
+            if (action === 'fork') void forkMessage(message.id)
             if (action === 'delete') setDeletingId(message.id)
         },
-        [offered, busy, regenerateReply, copyLink, t]
+        [offered, busy, regenerateReply, copyLink, forkMessage, t]
     )
 
     const confirmDelete = useCallback(async () => {

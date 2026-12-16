@@ -14,6 +14,7 @@
         "copy": "Copia",
         "copyLink": "Copia link",
         "link": "Link",
+        "fork": "Dirama",
         "delete": "Elimina",
         "editHint": "Le risposte dopo questo messaggio vengono sostituite.",
         "cancel": "Annulla",
@@ -798,5 +799,10 @@
         "pause": "Metti in pausa {name}",
         "seek": "Cerca in {name}",
         "download": "Scarica {name}"
+    },
+    "fork": {
+        "forkedNew": "Diramato in un nuovo thread",
+        "open": "Apri",
+        "forkedFrom": "Diramato da"
     }
 }

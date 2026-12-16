@@ -14,6 +14,7 @@
         "copy": "Copier",
         "copyLink": "Copier le lien",
         "link": "Lien",
+        "fork": "Bifurquer",
         "delete": "Supprimer",
         "editHint": "Les réponses après ce message sont remplacées.",
         "cancel": "Annuler",
@@ -798,5 +799,10 @@
         "pause": "Mettre {name} en pause",
         "seek": "Se déplacer dans {name}",
         "download": "Télécharger {name}"
+    },
+    "fork": {
+        "forkedNew": "Bifurqué vers un nouveau fil",
+        "open": "Ouvrir",
+        "forkedFrom": "Bifurqué depuis"
     }
 }

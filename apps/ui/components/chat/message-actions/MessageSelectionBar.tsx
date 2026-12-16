@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 
 import type { MessageActionItem } from './message-action-items'
 
-const LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'link', delete: 'delete' } as const
+const LABEL_KEYS = { edit: 'edit', regenerate: 'regenerate', copy: 'copy', link: 'link', fork: 'fork', delete: 'delete' } as const
 
 // Under the selected message, each action with its key. Below 480px of chat, the icons alone. Once the
 // message is let go, it fades and folds away so the thread closes up smoothly instead of jumping.

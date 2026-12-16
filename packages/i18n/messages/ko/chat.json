@@ -14,6 +14,7 @@
         "copy": "복사",
         "copyLink": "링크 복사",
         "link": "링크",
+        "fork": "포크",
         "delete": "삭제",
         "editHint": "이 메시지 뒤의 답변은 새로 바뀌어요.",
         "cancel": "취소",
@@ -798,5 +799,10 @@
         "pause": "{name} 일시 정지",
         "seek": "{name} 재생 위치 이동",
         "download": "{name} 다운로드"
+    },
+    "fork": {
+        "forkedNew": "새 스레드로 포크됨",
+        "open": "열기",
+        "forkedFrom": "포크한 위치"
     }
 }

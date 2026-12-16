@@ -14,6 +14,7 @@
         "copy": "Kopyala",
         "copyLink": "Bağlantıyı kopyala",
         "link": "Bağlantı",
+        "fork": "Dallandır",
         "delete": "Sil",
         "editHint": "Bu mesajdan sonraki yanıtlar değiştirilir.",
         "cancel": "İptal",
@@ -798,5 +799,10 @@
         "pause": "Duraklat: {name}",
         "seek": "İlerlet: {name}",
         "download": "İndir: {name}"
+    },
+    "fork": {
+        "forkedNew": "Yeni bir konuya dallandırıldı",
+        "open": "Aç",
+        "forkedFrom": "Şuradan dallandırıldı"
     }
 }

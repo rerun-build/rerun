@@ -14,6 +14,7 @@
         "copy": "复制",
         "copyLink": "复制链接",
         "link": "链接",
+        "fork": "分叉",
         "delete": "删除",
         "editHint": "此消息之后的回复将被替换。",
         "cancel": "取消",
@@ -798,5 +799,10 @@
         "pause": "暂停 {name}",
         "seek": "在 {name} 中跳转",
         "download": "下载 {name}"
+    },
+    "fork": {
+        "forkedNew": "已分叉到新话题",
+        "open": "打开",
+        "forkedFrom": "分叉自"
     }
 }

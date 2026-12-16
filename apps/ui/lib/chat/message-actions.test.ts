@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 import { describe, expect, it } from 'vitest'
 
-import { buildAttachmentsRef, counterpartIn, editableTextOf, messageEditRefusalOf, messageLinkOf, replyBounds, userIndexBefore } from '@rerun/contracts'
+import { buildAttachmentsRef, buildForkedFromMessage, counterpartIn, editableTextOf, messageEditRefusalOf, messageLinkOf, replyBounds, userIndexBefore } from '@rerun/contracts'
 
 import { actionForKey, isSelectableMessage, selectedTextIn } from './message-actions'
 import { buildInstallMessage } from './install-marker'
@@ -11,7 +11,7 @@ const say = (id: string, role: 'user' | 'assistant', text: string) => ({ id, rol
 
 describe('actionForKey', () => {
     it('reads the letters in either case and both delete keys', () => {
-        expect(['e', 'R', 'c', 'L', 'Backspace', 'Delete', 'x'].map(actionForKey)).toEqual(['edit', 'regenerate', 'copy', 'link', 'delete', 'delete', null])
+        expect(['e', 'R', 'c', 'L', 'f', 'Backspace', 'Delete', 'x'].map(actionForKey)).toEqual(['edit', 'regenerate', 'copy', 'link', 'fork', 'delete', 'delete', null])
     })
 })
 
@@ -21,9 +21,10 @@ describe('isSelectableMessage', () => {
         expect(isSelectableMessage(say('a', 'assistant', 'found 20'))).toBe(true)
     })
 
-    it('leaves out a turn of tool calls alone and the divider of an install', () => {
+    it('leaves out a turn of tool calls alone and the divider of an install or of a fork', () => {
         expect(isSelectableMessage(say('a', 'assistant', ''))).toBe(false)
         expect(isSelectableMessage(say('u', 'user', buildInstallMessage('Set up the CRM', 'Léa')))).toBe(false)
+        expect(isSelectableMessage(say('u', 'user', buildForkedFromMessage({ sessionId: 's1', title: 'Q1 plan' })))).toBe(false)
     })
 })
 

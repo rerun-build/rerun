@@ -14,6 +14,7 @@
         "copy": "複製",
         "copyLink": "複製連結",
         "link": "連結",
+        "fork": "分岔",
         "delete": "刪除",
         "editHint": "這則訊息之後的回覆將會被取代。",
         "cancel": "取消",
@@ -798,5 +799,10 @@
         "pause": "暫停 {name}",
         "seek": "在 {name} 中跳轉",
         "download": "下載 {name}"
+    },
+    "fork": {
+        "forkedNew": "已分岔到新討論串",
+        "open": "開啟",
+        "forkedFrom": "分岔自"
     }
 }

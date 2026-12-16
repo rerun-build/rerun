@@ -149,6 +149,7 @@
         "copy": "Copy",
         "copyLink": "Copy link",
         "link": "Link",
+        "fork": "Fork",
         "delete": "Delete",
         "editHint": "The replies after this message are replaced.",
         "cancel": "Cancel",
@@ -933,5 +934,10 @@
         "pause": "Pause {name}",
         "seek": "Seek in {name}",
         "download": "Download {name}"
+    },
+    "fork": {
+        "forkedNew": "Forked to a new thread",
+        "open": "Open",
+        "forkedFrom": "Forked from"
     }
 }

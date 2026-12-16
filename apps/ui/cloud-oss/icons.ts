@@ -212,6 +212,7 @@ import {
     MessageSquare as LucideMessageSquare,
     MessageSquareIcon as LucideMessageSquareIcon,
     MessageSquarePlus as LucideMessageSquarePlus,
+    GitFork as LucideGitFork,
     MessageSquareReply as LucideMessageSquareReply,
     MessageSquareText as LucideMessageSquareText,
     MessagesSquare as LucideMessagesSquare,
@@ -569,6 +570,7 @@ export const MessageCircle: LucideIcon = LucideMessageCircle
 export const MessageCircleQuestionIcon: LucideIcon = LucideMessageCircleQuestionIcon
 export const MessageSquareIcon: LucideIcon = LucideMessageSquareIcon
 export const MessagePlusIcon: LucideIcon = LucideMessageSquarePlus
+export const ForkIcon: LucideIcon = LucideGitFork
 export const CornerDownRightIcon: LucideIcon = /*#__PURE__*/ mirroredInRtl(LucideCornerDownRightIcon)
 export const MessageCirclePlusIcon: LucideIcon = LucideMessageCirclePlusIcon
 export const MessagesSquare: LucideIcon = LucideMessagesSquare

@@ -14,6 +14,7 @@
         "copy": "コピー",
         "copyLink": "リンクをコピー",
         "link": "リンク",
+        "fork": "フォーク",
         "delete": "削除",
         "editHint": "このメッセージ以降の返信は置き換えられます。",
         "cancel": "キャンセル",
@@ -798,5 +799,10 @@
         "pause": "{name}を一時停止",
         "seek": "{name}の再生位置を移動",
         "download": "{name}をダウンロード"
+    },
+    "fork": {
+        "forkedNew": "新しいスレッドにフォークしました",
+        "open": "開く",
+        "forkedFrom": "フォーク元"
     }
 }

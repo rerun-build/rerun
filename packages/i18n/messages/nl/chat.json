@@ -14,6 +14,7 @@
         "copy": "Kopiëren",
         "copyLink": "Link kopiëren",
         "link": "Link",
+        "fork": "Afsplitsen",
         "delete": "Verwijderen",
         "editHint": "De antwoorden na dit bericht worden vervangen.",
         "cancel": "Annuleren",
@@ -798,5 +799,10 @@
         "pause": "{name} pauzeren",
         "seek": "Spoelen in {name}",
         "download": "{name} downloaden"
+    },
+    "fork": {
+        "forkedNew": "Afgesplitst naar een nieuwe thread",
+        "open": "Openen",
+        "forkedFrom": "Afgesplitst van"
     }
 }

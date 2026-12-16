@@ -14,6 +14,7 @@
         "copy": "Sao chép",
         "copyLink": "Sao chép liên kết",
         "link": "Liên kết",
+        "fork": "Tách nhánh",
         "delete": "Xóa",
         "editHint": "Các câu trả lời sau tin nhắn này sẽ bị thay thế.",
         "cancel": "Hủy",
@@ -798,5 +799,10 @@
         "pause": "Tạm dừng {name}",
         "seek": "Tua trong {name}",
         "download": "Tải xuống {name}"
+    },
+    "fork": {
+        "forkedNew": "Đã tách sang chuỗi trò chuyện mới",
+        "open": "Mở",
+        "forkedFrom": "Tách nhánh từ"
     }
 }
