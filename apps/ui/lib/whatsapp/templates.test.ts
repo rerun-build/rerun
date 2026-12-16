@@ -68,11 +68,14 @@ describe('WhatsApp template builders', () => {
 })
 
 describe('the language of a message', () => {
-    it('keeps English for a template not approved in the person\'s language, its greeting included', () => {
-        const message = trialMoreTimeMessage({ imageUrl: IMAGE, firstName: null, coworker: 'Lead Scout', path: 'w', language: 'fr' })
+    it.each([
+        ['fr', 'Salut'],
+        ['pt-BR', 'Oi'],
+    ] as const)('writes a message in %s for someone who reads Rerun in it, its greeting included', (language, greeting) => {
+        const message = trialMoreTimeMessage({ imageUrl: IMAGE, firstName: null, coworker: 'Lead Scout', path: 'w', language })
 
-        expect(message.language).toBe('en')
-        expect(message.components[1].parameters[0]).toEqual({ type: 'text', name: 'first_name', text: 'Hey' })
+        expect(message.language).toBe(language)
+        expect(message.components[1].parameters[0]).toEqual({ type: 'text', name: 'first_name', text: greeting })
     })
 
     it('reads the person\'s language only where the template is approved in it', () => {

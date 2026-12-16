@@ -12,17 +12,16 @@ export type WhatsAppCategory = 'marketing' | 'utility'
 // person's language would then sit inside an English message. Adding a language here is the step
 // that follows its approval in Bird.
 export const WHATSAPP_TEMPLATES = {
-    // The three actions that make a trial pay off, each worth a trial day. Written for Bird in en, fr
-    // and pt-BR (.context of RER-1079), not approved yet: nothing sends them until a language is.
-    trial_connect_ai: { slug: 'rerun_trial_connect_ai', category: 'marketing', languages: [] },
-    trial_connect_channels: { slug: 'rerun_trial_connect_channels', category: 'marketing', languages: [] },
-    trial_invite_team: { slug: 'rerun_trial_invite_team', category: 'marketing', languages: [] },
-    // The link to the mobile app on day 3, for someone who does not have it. Not approved yet either.
-    trial_mobile_app: { slug: 'rerun_trial_mobile_app', category: 'marketing', languages: [] },
+    // The three actions that make a trial pay off, each worth a trial day.
+    trial_connect_ai: { slug: 'rerun_trial_connect_ai', category: 'marketing', languages: WHATSAPP_LANGUAGES },
+    trial_connect_channels: { slug: 'rerun_trial_connect_channels', category: 'marketing', languages: WHATSAPP_LANGUAGES },
+    trial_invite_team: { slug: 'rerun_trial_invite_team', category: 'marketing', languages: WHATSAPP_LANGUAGES },
+    // The link to the mobile app on day 3, for someone who does not have it.
+    trial_mobile_app: { slug: 'rerun_trial_mobile_app', category: 'marketing', languages: WHATSAPP_LANGUAGES },
     // The offer of the last day, to someone who kept coming back, and to someone who tried and has
-    // not seen enough yet. Not approved yet either.
-    trial_more_time: { slug: 'rerun_trial_more_time', category: 'marketing', languages: [] },
-    trial_more_time_light: { slug: 'rerun_trial_more_time_low', category: 'marketing', languages: [] },
+    // not seen enough yet.
+    trial_more_time: { slug: 'rerun_trial_more_time', category: 'marketing', languages: WHATSAPP_LANGUAGES },
+    trial_more_time_light: { slug: 'rerun_trial_more_time_low', category: 'marketing', languages: WHATSAPP_LANGUAGES },
 } as const satisfies Record<string, { slug: string; category: WhatsAppCategory; languages: readonly WhatsAppLanguage[] }>
 
 // A template sends once Bird has approved it in at least one language.
