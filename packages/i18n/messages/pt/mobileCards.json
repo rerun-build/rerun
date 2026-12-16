@@ -107,5 +107,13 @@
             "invited": "Só pessoas que você convidar"
         },
         "reload": "Recarregar"
+    },
+    "routineOffer": {
+        "title": "{name} concluiu sua primeira tarefa",
+        "text": "Quer que ela seja repetida toda manhã, sem pedir? Transforme em uma rotina com um clique.",
+        "accept": "Sim, toda manhã",
+        "notNow": "Agora não",
+        "created": "Rotina criada: toda manhã às 8h",
+        "failed": "Não foi possível criar a rotina. Tente de novo em instantes."
     }
 }

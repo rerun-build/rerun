@@ -4,11 +4,13 @@ import { View } from 'react-native'
 import Animated, { FadeInDown, FadeOutDown, SlideOutDown } from 'react-native-reanimated'
 
 import type { SideQuestionController } from '@/chat/useSideQuestion'
+import type { RoutineOffer } from '@/chat/useRoutineOffer'
 import type { SkillProposals } from '@/chat/useSkillProposals'
 import type { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { CHAT_COLUMN_MAX_WIDTH } from '@/components/layout/split'
 import { spacing } from '@/theme/tokens'
 
+import { RoutineOfferCard } from './cards/RoutineOfferCard'
 import { PinnedSkillProposal } from './cards/SkillProposalRow'
 import { EditingBanner } from './EditingBanner'
 import { AlertWidget } from './hitl/AlertWidget'
@@ -26,6 +28,7 @@ type ConversationFooterProps = {
     alert: PendingAlert | null
     onAcknowledgeAlert: (alert: PendingAlert) => Promise<void>
     skillProposals: Pick<SkillProposals, 'pinned' | 'pendingId' | 'decide'>
+    routineOffer: RoutineOffer
     aboveComposer?: ReactNode
     machineNotice: ReactNode
     // Already empty while something is typed or queued.
@@ -48,12 +51,17 @@ type ConversationFooterProps = {
 }
 
 // Everything under the transcript: what waits on the person, what they are about to send, and the composer.
-export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, skillProposals, aboveComposer, machineNotice, replies, onPickReply, side, queue, queued, busy, stopping, onSendQueuedNow, editing, onCancelEdit, quote, onShowQuoteSource, onRemoveQuote, sessionId, mentionsShown, composer }: ConversationFooterProps) {
+export function ConversationFooter({ onHeight, coworkerName, composerReplaced, alert, onAcknowledgeAlert, skillProposals, routineOffer, aboveComposer, machineNotice, replies, onPickReply, side, queue, queued, busy, stopping, onSendQueuedNow, editing, onCancelEdit, quote, onShowQuoteSource, onRemoveQuote, sessionId, mentionsShown, composer }: ConversationFooterProps) {
     return (
         <View onLayout={event => onHeight(event.nativeEvent.layout.height)} style={{ gap: spacing.md, width: '100%', maxWidth: CHAT_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingTop: composerReplaced && !alert ? 0 : spacing.sm }}>
             {alert && (
                 <Animated.View entering={FadeInDown.duration(280)} exiting={FadeOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
                     <AlertWidget message={alert.message} onAcknowledge={() => onAcknowledgeAlert(alert)} />
+                </Animated.View>
+            )}
+            {routineOffer.shown && (
+                <Animated.View entering={FadeInDown.duration(280)} exiting={FadeOutDown.duration(280)} style={{ paddingHorizontal: spacing.md }}>
+                    <RoutineOfferCard coworkerName={coworkerName} shown={routineOffer.shown} onDecide={decision => void routineOffer.decide(decision)} />
                 </Animated.View>
             )}
             {skillProposals.pinned.map(proposal => (

@@ -30,7 +30,7 @@ beforeEach(() => {
     status = 'trialing'
     claimed = [{ id: 'agent-1' }]
     db = fakeSupabase((table, calls) => {
-        if (table === 'agents') return writeMethodOf(calls) ? { data: claimed, error: null } : { data: { routine_offer: agentOffer } }
+        if (table === 'agents') return writeMethodOf(calls) ? { data: claimed, error: null } : { data: { routine_offer: agentOffer, name: 'Scout' } }
         if (table === 'workspaces') return { data: { subscription_status: status } }
         if (table === 'sessions') return { data: { id: 'session-1', title: 'Founders hiring in Paris' } }
         return undefined
@@ -76,7 +76,7 @@ describe('offerRoutineAfterRun', () => {
 describe('the offer of a conversation', () => {
     it('shows only in the conversation the mission ran in, until it is answered', async () => {
         agentOffer = OFFER
-        expect(await readRoutineOffer('agent-1', 'session-1')).toEqual({ request: OFFER.request })
+        expect(await readRoutineOffer('agent-1', 'session-1')).toEqual({ request: OFFER.request, coworkerName: 'Scout' })
         expect(await readRoutineOffer('agent-1', 'session-2')).toBeNull()
         agentOffer = { ...OFFER, decision: 'dismissed' }
         expect(await readRoutineOffer('agent-1', 'session-1')).toBeNull()

@@ -120,7 +120,7 @@ jest.mock('@/components/chat/screen/useAgentScreen', () => {
 jest.mock('@/components/chat/screen/useTakeoverRequest', () => ({ useTakeoverRequest: () => undefined }))
 jest.mock('@/notifications/push', () => ({ askForPushOnce: async () => {}, setConversationOnScreen: () => {} }))
 jest.mock('@/api/uploads', () => ({}))
-jest.mock('@/api/chat', () => ({ acknowledgeAlert: jest.fn(async () => {}), cancelSubRun: jest.fn(async () => {}) }))
+jest.mock('@/api/chat', () => ({ acknowledgeAlert: jest.fn(async () => {}), cancelSubRun: jest.fn(async () => {}), fetchRoutineOffer: jest.fn(async () => null), decideRoutineOffer: jest.fn(async () => null) }))
 jest.mock('@/lib/analytics', () => ({ track: () => {} }))
 jest.mock('expo-router', () => {
     const { useEffect } = jest.requireActual<typeof import('react')>('react')

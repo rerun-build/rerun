@@ -1,4 +1,4 @@
-import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
+import { conversationListQueryOf, TRANSCRIPT_UPDATED_AT_HEADER, mobileApi, type AgentView, type ConversationListPage, type ConversationReply, type ConversationReplyResult, type Conversation, type ConversationMessage, type ForkedThread, type GeneralThreadPage, type MessageFeedbackCategory, type MessageFeedbackEntry, type MessageFeedbackRating, type MessageFeedbackScope, type RoutineOfferDecision, type RoutineRef, type SkillProposal, type SkillProposalDecision, type ThreadOrigin, type ThreadPlaces } from '@rerun/contracts'
 
 import { hub, hubConditional, type Caller } from '@/api/client'
 
@@ -88,6 +88,14 @@ export async function fetchSkillProposals(caller: Caller, sessionId: string): Pr
 
 export async function decideSkillProposal(caller: Caller, sessionId: string, proposalId: string, decision: SkillProposalDecision): Promise<SkillProposal> {
     return (await hub(mobileApi.decideSkillProposal, { ...caller, params: { id: sessionId }, body: { proposalId, decision } })).proposal
+}
+
+export async function fetchRoutineOffer(caller: Caller, sessionId: string): Promise<{ request: string; coworkerName: string } | null> {
+    return (await hub(mobileApi.getRoutineOffer, { ...caller, params: { id: sessionId } })).offer
+}
+
+export async function decideRoutineOffer(caller: Caller, sessionId: string, decision: RoutineOfferDecision, timezone: string): Promise<string | null> {
+    return (await hub(mobileApi.decideRoutineOffer, { ...caller, params: { id: sessionId }, body: { decision, timezone } })).slug
 }
 
 // The chat's Undo on a Brain change. A 409 means the page changed again since.

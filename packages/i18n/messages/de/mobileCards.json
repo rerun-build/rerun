@@ -107,5 +107,13 @@
             "invited": "Nur Personen, die du einlädst"
         },
         "reload": "Neu laden"
+    },
+    "routineOffer": {
+        "title": "{name} hat die erste Aufgabe erledigt",
+        "text": "Soll sie jeden Morgen automatisch wiederholt werden? Mit einem Klick wird daraus eine Routine.",
+        "accept": "Ja, jeden Morgen",
+        "notNow": "Nicht jetzt",
+        "created": "Routine erstellt: jeden Morgen um 8 Uhr",
+        "failed": "Die Routine konnte nicht erstellt werden. Versuch es gleich noch einmal."
     }
 }

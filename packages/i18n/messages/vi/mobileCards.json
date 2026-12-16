@@ -107,5 +107,13 @@
             "invited": "Chỉ những người bạn mời"
         },
         "reload": "Tải lại"
+    },
+    "routineOffer": {
+        "title": "{name} đã hoàn thành tác vụ đầu tiên",
+        "text": "Muốn lặp lại mỗi sáng mà không cần nhờ? Biến nó thành tác vụ định kỳ chỉ với một cú nhấp.",
+        "accept": "Có, mỗi sáng",
+        "notNow": "Để sau",
+        "created": "Đã tạo tác vụ định kỳ: mỗi sáng lúc 8 giờ",
+        "failed": "Không thể tạo tác vụ định kỳ. Hãy thử lại sau giây lát."
     }
 }

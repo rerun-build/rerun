@@ -107,5 +107,13 @@
             "invited": "Yalnızca davet ettiğiniz kişiler"
         },
         "reload": "Yeniden yükle"
+    },
+    "routineOffer": {
+        "title": "{name} ilk işini tamamladı",
+        "text": "Her sabah, istemeden tekrar yapılsın mı? Tek tıkla rutine dönüştürün.",
+        "accept": "Evet, her sabah",
+        "notNow": "Şimdi değil",
+        "created": "Rutin oluşturuldu: her sabah 08.00",
+        "failed": "Rutin oluşturulamadı. Birazdan tekrar deneyin."
     }
 }

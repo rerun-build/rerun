@@ -69,11 +69,11 @@ export async function offerRoutineAfterRun(supabase: SupabaseClient<Database>, w
     }
 }
 
-/** The offer a conversation shows, still waiting on an answer. */
-export async function readRoutineOffer(agentId: string, sessionId: string): Promise<{ request: string } | null> {
-    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'agents', ['routine_offer'] as const, { id: agentId })
+/** The offer a conversation shows, still waiting on an answer, with the name of its coworker. */
+export async function readRoutineOffer(agentId: string, sessionId: string): Promise<{ request: string; coworkerName: string } | null> {
+    const { data } = await selectMaybeSingle(createServiceRoleClient(), 'agents', ['routine_offer', 'name'] as const, { id: agentId })
     const offer = parseRoutineOffer(data?.routine_offer)
-    return offer && !offer.decision && offer.sessionId === sessionId ? { request: offer.request } : null
+    return data && offer && !offer.decision && offer.sessionId === sessionId ? { request: offer.request, coworkerName: data.name } : null
 }
 
 /**

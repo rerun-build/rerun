@@ -28,6 +28,7 @@ import { useMessageFeedback } from '@/chat/useMessageFeedback'
 import { useQueueFlush } from '@/chat/useQueueFlush'
 import { useQueuedMessage } from '@/chat/useQueuedMessage'
 import { useSideQuestion } from '@/chat/useSideQuestion'
+import { useRoutineOffer } from '@/chat/useRoutineOffer'
 import { useSkillProposals } from '@/chat/useSkillProposals'
 import { cachedBoard } from '@/data/local-cache'
 import { useMentionComputers } from '@/data/useMentionComputers'
@@ -167,6 +168,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
     const queue = useQueuedMessage(`${coworker.id}-${chat.sessionId ?? 'new'}`)
     const side = useSideQuestion(caller, { kind: coworker.kind, agentId: coworker.id }, chat.sessionId)
     const proposals = useSkillProposals(coworker.kind === 'coworker' ? chat.sessionId : null, chat.busy)
+    const routineOffer = useRoutineOffer(chat.sessionId, chat.busy)
     // A decision lifts the wait the proposal raised on the session, as on the web.
     const statusChanged = useStableCallback(onStatusChange)
     const runFinished = useStableCallback(() => onRunFinished?.())
@@ -554,7 +556,7 @@ function ConversationPaneBody({ coworker, makeEndpoints, initialSessionId, onSes
 
                     <ConversationFooter
                         onHeight={setFooterHeight} coworkerName={coworker.name} composerReplaced={composerReplaced} alert={alert} onAcknowledgeAlert={acknowledgeShownAlert}
-                        skillProposals={skillProposals} aboveComposer={aboveComposer} machineNotice={machine.notice} replies={draft || queued ? [] : replies} onPickReply={pickReply}
+                        skillProposals={skillProposals} routineOffer={routineOffer} aboveComposer={aboveComposer} machineNotice={machine.notice} replies={draft || queued ? [] : replies} onPickReply={pickReply}
                         side={side} queue={queue} queued={!!queued} busy={chat.busy} stopping={stopping} onSendQueuedNow={sendQueuedNow}
                         editing={!!messageActions.editingId} onCancelEdit={cancelEdit} quote={quote} onShowQuoteSource={showQuoteSource} onRemoveQuote={() => setQuote(null)}
                         sessionId={chat.sessionId} mentionsShown={focused && chat.history === 'ready'}

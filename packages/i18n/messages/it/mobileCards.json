@@ -107,5 +107,13 @@
             "password": "Chiunque abbia la password",
             "invited": "Solo le persone che inviti"
         }
+    },
+    "routineOffer": {
+        "title": "{name} ha finito il suo primo lavoro",
+        "text": "Vuoi che lo rifaccia ogni mattina, senza chiederlo? Trasformalo in una routine con un clic.",
+        "accept": "Sì, ogni mattina",
+        "notNow": "Non ora",
+        "created": "Routine creata: ogni mattina alle 8",
+        "failed": "Non è stato possibile creare la routine. Riprova tra un momento."
     }
 }

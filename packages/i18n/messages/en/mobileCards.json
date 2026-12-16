@@ -125,5 +125,13 @@
         "published.fallbackCoworker": "Stands in for the name of a coworker that no longer exists.",
         "published.fallbackWorkspace": "Stands in for the name of a workspace that has none.",
         "published.access.public": "Screen reader label of the small badge on a published page's thumbnail: who can open the link. {workspace} in the workspace label is the name of the workspace."
+    },
+    "routineOffer": {
+        "title": "{name} finished its first job",
+        "text": "Want it done again every morning, without asking? Turn it into a routine in one click.",
+        "accept": "Yes, every morning",
+        "notNow": "Not now",
+        "created": "Routine created: every morning at 8",
+        "failed": "The routine could not be created. Try again in a moment."
     }
 }

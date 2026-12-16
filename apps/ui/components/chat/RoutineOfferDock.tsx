@@ -16,7 +16,7 @@ const SLIDE = { initial: { height: 0, opacity: 0 }, animate: { height: 'auto', o
 // How long "Routine created" stays before the card leaves.
 const CREATED_SHOWN_MS = 6000
 
-type Shown = { sessionId: string; state: RoutineOfferState; slug: string | null }
+type Shown = { sessionId: string; state: RoutineOfferState; slug: string | null; coworkerName: string }
 
 /**
  * The offer to turn a coworker's first real mission of a trial into a routine, above the composer of
@@ -31,15 +31,29 @@ export function RoutineOfferDock({ agentId, agentName, sessionId, runStatus }: {
     const openAgentSchedule = useBoardStore(state => state.openAgentSchedule)
     const current = shown && shown.sessionId === sessionId ? shown : null
 
+    const show = useCallback(
+        (offer: { coworkerName: string } | null) => {
+            if (!sessionId) return
+            setShown(previous => (offer ? { sessionId, state: 'offered', slug: null, coworkerName: offer.coworkerName } : previous?.sessionId === sessionId && previous.state !== 'offered' ? previous : null))
+        },
+        [sessionId]
+    )
+
     const refresh = useCallback(async () => {
-        if (!sessionId) return
-        const offer = await readRoutineOfferAction(sessionId)
-        setShown(previous => (offer ? { sessionId, state: 'offered', slug: null } : previous?.sessionId === sessionId && previous.state !== 'offered' ? previous : null))
-    }, [sessionId])
+        if (sessionId) show(await readRoutineOfferAction(sessionId))
+    }, [sessionId, show])
 
     useEffect(() => {
-        bestEffort(refresh(), 'routine offer: read')
-    }, [refresh])
+        if (!sessionId) return
+        let cancelled = false
+        bestEffort(
+            readRoutineOfferAction(sessionId).then(offer => !cancelled && show(offer)),
+            'routine offer: read'
+        )
+        return () => {
+            cancelled = true
+        }
+    }, [sessionId, show])
 
     const previousStatus = useRef(runStatus)
     useEffect(() => {
@@ -58,15 +72,16 @@ export function RoutineOfferDock({ agentId, agentName, sessionId, runStatus }: {
 
     const decide = async (decision: 'create' | 'dismiss') => {
         if (!sessionId) return
+        const coworkerName = current?.coworkerName ?? ''
         if (decision === 'dismiss') setShown(null)
-        else setShown({ sessionId, state: 'creating', slug: null })
+        else setShown({ sessionId, state: 'creating', slug: null, coworkerName })
         const result = await decideRoutineOfferAction(sessionId, decision, Intl.DateTimeFormat().resolvedOptions().timeZone)
         if (!result.success) {
             toast.error(errorText(result))
             await refresh()
             return
         }
-        if (decision === 'create') setShown({ sessionId, state: 'created', slug: result.slug ?? null })
+        if (decision === 'create') setShown({ sessionId, state: 'created', slug: result.slug ?? null, coworkerName })
     }
 
     // The Chief of Staff's routines live in its own column, not in a coworker's panel of the board.
@@ -79,7 +94,7 @@ export function RoutineOfferDock({ agentId, agentName, sessionId, runStatus }: {
                 <motion.div key="routine-offer" {...SLIDE} className="overflow-hidden">
                     <div className="pb-2">
                         <RoutineOfferBlock
-                            agentName={agentName}
+                            agentName={agentId === FOREMAN_AGENT_ID ? agentName : current.coworkerName || agentName}
                             state={current.state}
                             onAccept={() => void decide('create')}
                             onDismiss={() => void decide('dismiss')}
