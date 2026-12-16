@@ -8,6 +8,8 @@ export const RUN_ERROR_CODES = {
     unauthorized: 'provider_unauthorized',
     authRenewed: 'provider_auth_renewed',
     overloaded: 'provider_overloaded',
+    // A server error, a timeout or a connection cut: the provider failed this turn, not the request.
+    unavailable: 'provider_unavailable',
     contextWindow: 'provider_context_window',
     turnFailed: 'provider_turn_failed',
     streamIncomplete: 'provider_stream_incomplete',

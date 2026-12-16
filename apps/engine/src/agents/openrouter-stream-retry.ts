@@ -34,7 +34,7 @@ function isRetryableOpenError(error: unknown): boolean {
 // A refusal the same request would get again: a spent plan, a rejected key, a blown context, a 4xx.
 function isLastingRefusal(error: unknown): boolean {
     const errorCode = classifyProviderError('openrouter', error)
-    if (errorCode && errorCode !== RUN_ERROR_CODES.overloaded) return true
+    if (errorCode && errorCode !== RUN_ERROR_CODES.overloaded && errorCode !== RUN_ERROR_CODES.unavailable) return true
     const status = Number((error as { code?: unknown } | null)?.code)
     return status >= 400 && status < 500 && status !== 408 && status !== 429
 }

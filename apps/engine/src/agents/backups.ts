@@ -17,18 +17,24 @@ async function chainOf(own: OwnBackups): Promise<{ backups: readonly BoxDefaultM
     return { backups: own ?? box.backups, rerunCreditLastResort: box.rerunCreditLastResort }
 }
 
-// The next model a turn can move to once the subscription it ran on is out: the listed backups in
-// their order, then the Rerun credit when the owner switched it on. A backup on a connection already
-// tried is skipped whatever its model, since the limit belongs to the subscription, and so is one whose
-// provider turned its credential away: the turn would only fail on another error.
-export async function pickBackup(tried: ReadonlySet<string>, own: OwnBackups): Promise<RunModel | null> {
+export const triedModelKey = (connectionId: string, model: string): string => `${connectionId}:${model}`
+
+// The next model a turn can move to once the subscription it ran on is out, or its model failed: the
+// listed backups in their order, then, after a limit only, the Rerun credit when the owner switched it
+// on (it is spent once every plan is out, never for a model that failed). After a limit, a backup on a
+// connection already tried is skipped whatever its model, since the limit belongs to the subscription.
+// After a failed model (`triedModels`), only the pairs already tried are, so another model of the same
+// key can take over. A connection at its limit, or whose provider turned its credential away, is
+// skipped either way: the turn would only fail on another error.
+export async function pickBackup(tried: ReadonlySet<string>, own: OwnBackups, triedModels?: ReadonlySet<string>): Promise<RunModel | null> {
     const { backups, rerunCreditLastResort } = await chainOf(own)
+    const wasTried = (connectionId: string, model: string) => (triedModels ? triedModels.has(triedModelKey(connectionId, model)) : tried.has(connectionId))
     for (const backup of backups) {
-        if (tried.has(backup.connectionId) || isPlanLimitLatched(backup.connectionId) || isCredentialRejected(backup.connectionId)) continue
+        if (wasTried(backup.connectionId, backup.model) || isPlanLimitLatched(backup.connectionId) || isCredentialRejected(backup.connectionId)) continue
         const connection = await findConnection(backup.connectionId)
         if (connection && isUsable(connection, backup.model)) return { connection, provider: connection.config.provider, model: backup.model }
     }
-    if (!rerunCreditLastResort || tried.has(RERUN_CONNECTION_ID) || isBudgetLatched()) return null
+    if (triedModels || !rerunCreditLastResort || tried.has(RERUN_CONNECTION_ID) || isBudgetLatched()) return null
     const rerun = await findConnection(RERUN_CONNECTION_ID)
     if (!rerun) return null
     const model = defaultModelOf(rerun)
@@ -56,16 +62,21 @@ function endOf(run: RunModel): ProviderSwitch['from'] {
 
 const samePair = (end: ProviderSwitch['to'], run: RunModel): boolean => end.connectionId === (run.connection?.id ?? RERUN_CONNECTION_ID) && end.model === run.model
 
-export function limitReached(from: RunModel, to: RunModel): ProviderSwitch {
+// A limit is the reason a line states by saying none, as every line did before there was another.
+export type SwitchReason = NonNullable<ProviderSwitch['reason']>
+
+export function switchedTo(from: RunModel, to: RunModel, reason: SwitchReason = 'limit'): ProviderSwitch {
+    if (reason === 'error') return { kind: 'switch', from: endOf(from), to: endOf(to), resetsAt: null, reason }
     const resetsAt = from.connection ? (spentPlanWindow(from.connection.id)?.resetsAt ?? null) : null
     return { kind: 'switch', from: endOf(from), to: endOf(to), resetsAt }
 }
 
 // The line a turn opens with, if any. A conversation already on this backup says nothing again; one
 // that ran on a backup and is now served by the subscription it left says it is back, unless that
-// subscription is still out and only serves the turn because no backup is free.
+// subscription is still out and only serves the turn because no backup is free. `last` never is a
+// move after a model that failed (`lastProviderSwitch`): nothing says such a model is back.
 export function switchOpeningTurn(asked: RunModel, served: RunModel, last: ProviderSwitch | null, askedOut: boolean): ProviderSwitch | undefined {
-    if (served !== asked) return last?.kind === 'switch' && samePair(last.to, served) ? undefined : limitReached(asked, served)
+    if (served !== asked) return last?.kind === 'switch' && samePair(last.to, served) ? undefined : switchedTo(asked, served)
     if (askedOut || last?.kind !== 'switch' || last.from.connectionId !== served.connection?.id || samePair(last.to, served)) return undefined
     return { kind: 'back', from: last.to, to: endOf(served), resetsAt: null }
 }

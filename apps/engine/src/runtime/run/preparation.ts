@@ -2,7 +2,7 @@ import { wrapLanguageModel, type ModelMessage, type UIMessageStreamWriter } from
 import { existsSync } from 'node:fs'
 import { bestEffort, effortFor, RERUN_CONNECTION_ID, visibleText, type MessageAuthor, type PromptCacheTtl, type Provider } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
-import { hasBackups, servedRunModel, switchOpeningTurn } from '../../agents/backups.js'
+import { hasBackups, servedRunModel, switchOpeningTurn, triedModelKey } from '../../agents/backups.js'
 import { codexThreadToResume } from '../../agents/codex-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import { applyCaching, unattendedCacheKey } from '../../agents/caching.js'
@@ -65,6 +65,8 @@ type AttemptSetup = {
     readOnly: boolean
     // The connections the run has tried so far, backups included.
     tried: Set<string>
+    // The connection:model pairs the run already ran on, which a model that failed skips.
+    triedModels: Set<string>
     attemptSignal: AbortSignal
     partialResults: PartialResult[]
     skillProposals: SkillProposalNotice[]
@@ -133,7 +135,10 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
     state.provider = provider
     state.model = model
     const runtime = providerRuntime(provider)
-    if (connection) setup.tried.add(connection.id)
+    if (connection) {
+        setup.tried.add(connection.id)
+        setup.triedModels.add(triedModelKey(connection.id, model))
+    }
     const preparedSince = Date.now()
     const [answering] = await Promise.all([answeringModel(provider, model), refreshBrand()])
     const cachedForAnHour = cachesForAnHour(provider, model, answering)

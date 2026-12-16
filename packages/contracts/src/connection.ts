@@ -160,7 +160,7 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
 })
 export type ConnectionSummary = z.infer<typeof connectionSummarySchema>
 
-// Where a run goes when the subscription it runs on hits its usage limit, in order. The Rerun credit
+// Where a run goes when the subscription it runs on hits its usage limit or its model fails, in order. The Rerun credit
 // is never one of them: spending it is its own switch, tried only once every listed plan is out.
 export const boxBackupsSchema = z.object({
     backups: z.array(boxDefaultModelSchema).max(MAX_BOX_BACKUPS).default([]),

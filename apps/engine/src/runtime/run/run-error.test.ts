@@ -63,10 +63,13 @@ describe('explainRunError', () => {
         expect((explainRunError({ error }, on('anthropic'), undefined).error as Error).message).toBe(DISK_FULL_MESSAGE)
     })
 
-    it('blames a loaded machine for a model that timed out on it', () => {
+    it('blames a loaded machine for a model that timed out on it, and moves to no backup for it', () => {
         const error = new Error('Headers Timeout Error')
-        expect(explainRunError({ error }, on('anthropic'), undefined).error).toBe(error)
+        const failure = { error, errorCode: RUN_ERROR_CODES.unavailable }
+        expect(explainRunError(failure, on('anthropic'), undefined)).toMatchObject({ error, errorCode: RUN_ERROR_CODES.unavailable })
         machine.busy = true
-        expect((explainRunError({ error }, on('anthropic'), undefined).error as Error).message).toBe(MACHINE_BUSY_MESSAGE)
+        const explained = explainRunError(failure, on('anthropic'), undefined)
+        expect((explained.error as Error).message).toBe(MACHINE_BUSY_MESSAGE)
+        expect(explained.errorCode).toBeNull()
     })
 })

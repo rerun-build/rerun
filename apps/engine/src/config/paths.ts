@@ -88,7 +88,7 @@ export const vaultTokenPath = (id: string, server: string) => resolve(vaultToken
 // this file stays invisible to the listing.
 export const boxDefaultPath = () => resolve(connectionsDir(), 'default.json')
 
-// The models a run moves to when its subscription hits its usage limit, beside the default.
+// The models a run moves to when its subscription hits its usage limit or its model fails, beside the default.
 export const boxBackupsPath = () => resolve(connectionsDir(), 'backups.json')
 
 // The workspace's Smart routing: its switch and its routes, beside the default and the backups.

@@ -1,7 +1,7 @@
 import type { LanguageModelUsage, ModelMessage } from 'ai'
 import { RERUN_CONNECTION_ID, RUN_ERROR_CODES, type MessageAuthor, type RunErrorCode } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
-import { pickBackup } from '../../agents/backups.js'
+import { pickBackup, type SwitchReason } from '../../agents/backups.js'
 import { forgetCodexThread } from '../../agents/codex-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import type { ModelOverride } from '../../agents/providers.js'
@@ -27,7 +27,7 @@ import { curateWhenDue } from '../curator-batch.js'
 import { pauseForLimit, pausesOnLimit, withinLimitPause, type LimitResume } from '../limit-resume.js'
 import type { AttemptOutcome, RunOutcome } from '../loop.js'
 import { partialResultsNote } from '../partial-results.js'
-import { errorMessageOf } from '../provider-errors.js'
+import { errorMessageOf, isPassingFailure } from '../provider-errors.js'
 import { memoryNoteForTurn, type workOomKills } from '../resources/monitor.js'
 import { unregisterRunAbort } from '../run-control.js'
 import { emitRunTerminal } from '../run-events.js'
@@ -59,6 +59,7 @@ type RunEnd = {
     resume: LimitResume | undefined
     controller: AbortController
     tried: Set<string>
+    triedModels: Set<string>
     streamed: ReturnType<typeof streamedTurn>
     partialResults: PartialResult[]
     skillProposals: SkillProposalNotice[]
@@ -69,7 +70,7 @@ type RunEnd = {
     writeSidecar: (sidecar: Map<string, unknown[]>) => Promise<void>
     keepCodexThread: () => Promise<void>
     closeOrForgetThread: () => Promise<void>
-    handOver: (to: RunModel, options?: { afterSignInRenewal?: boolean }) => Promise<AttemptOutcome>
+    handOver: (to: RunModel, options?: { afterSignInRenewal?: boolean; reason?: SwitchReason }) => Promise<AttemptOutcome>
     resolveStored: () => void
     resolveSettled: (outcome: AttemptOutcome) => void
 }
@@ -93,7 +94,7 @@ function canonicalizeHitlNames(messages: ModelMessage[]): ModelMessage[] {
 // Writes what the turn leaves behind (the transcript, the run row, the session), frees the agent
 // and tells the hub, in that order.
 export async function settleRun(end: RunEnd, settlement: Settlement): Promise<AttemptOutcome> {
-    const { state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled } = end
+    const { state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled } = end
     await state.appendP.catch(() => {})
     if (!readOnly) await fileRunWrites({ agentId: state.agent.id, author: fileAuthorOf(state.agent.config.name, routineOf(trigger)), sinceMs: startedAt })
 
@@ -157,8 +158,9 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         if (errorCode === RUN_ERROR_CODES.authRenewed && !state.afterSignInRenewal && !controller.signal.aborted) {
             return handOver({ connection: state.connection, provider: state.provider, model: state.model }, { afterSignInRenewal: true })
         }
-        const backup = errorCode === RUN_ERROR_CODES.usageLimit && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups) : null
-        if (backup) return handOver(backup)
+        const reason: SwitchReason | null = errorCode === RUN_ERROR_CODES.usageLimit ? 'limit' : isPassingFailure(errorCode) ? 'error' : null
+        const backup = reason && state.connection && !controller.signal.aborted ? await pickBackup(tried, baseAgent.config.backups, reason === 'error' ? triedModels : undefined) : null
+        if (backup && reason) return handOver(backup, { reason })
         // No backup to take over: a plan that refills on its own is waited for rather than failed on.
         // Credits or a spend cap that ran out do not come back with the plan's window.
         const since = resume?.pausedSince ?? nowIso()

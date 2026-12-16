@@ -197,6 +197,29 @@ function apiCallErrorCode(error: unknown): RunErrorCode | null {
     return null
 }
 
+function isServerError(error: unknown): boolean {
+    const cause = RetryError.isInstance(error) ? error.lastError : error
+    return APICallError.isInstance(cause) && cause.statusCode !== undefined && cause.statusCode >= 500
+}
+
+// undici's own words when the server hangs up mid-answer ("TypeError: terminated", "other side
+// closed") or the socket dies under it, and the AI SDK's for a request that never got an answer.
+const CONNECTION_CUT = /^terminated\b|TypeError: terminated|other side closed|socket hang up|Cannot connect to API|\b(ECONNRESET|EPIPE|UND_ERR_SOCKET)\b/i
+
+function isConnectionLost(error: unknown): boolean {
+    const cause = RetryError.isInstance(error) ? error.lastError : error
+    const nested = (cause as { cause?: unknown })?.cause
+    return [cause, nested].some(e => CONNECTION_CUT.test(errorText(e)) || UNREACHABLE.test(errorText(e)))
+}
+
+// A failure of the provider rather than of the request: the next model of the chain takes the turn
+// over, where the same request would only be turned down again after a refusal or a bad key.
+const PASSING_FAILURES = new Set<RunErrorCode>([RUN_ERROR_CODES.overloaded, RUN_ERROR_CODES.streamIncomplete, RUN_ERROR_CODES.unavailable])
+
+export function isPassingFailure(errorCode: RunErrorCode | null | undefined): boolean {
+    return errorCode != null && PASSING_FAILURES.has(errorCode)
+}
+
 export function classifyProviderError(provider: Provider, error: unknown): RunErrorCode | null {
     if (provider === 'rerun' && isRerunBudgetError(error)) return RERUN_BUDGET_ERROR_CODE
     const text = `${errorText(error)} ${upstreamReason(error) ?? ''} ${providerErrorCodeOf(error) ?? ''}`
@@ -219,6 +242,8 @@ export function classifyProviderError(provider: Provider, error: unknown): RunEr
     if (PROVIDER_UNAUTHORIZED.test(text)) return RUN_ERROR_CODES.unauthorized
     if (PROVIDER_OVERLOADED.test(text)) return RUN_ERROR_CODES.overloaded
     if (CONTEXT_WINDOW.test(text)) return RUN_ERROR_CODES.contextWindow
+    // After the reasons: a gateway answers a blown context or a refused key upstream with a 5xx of its own.
+    if (isServerError(error) || isFetchTimeout(error) || isConnectionLost(error)) return RUN_ERROR_CODES.unavailable
     // Checked last: a 400 that says why, a blown context or a bad key, is classified by its reason.
     if (APICallError.isInstance(error) && error.statusCode === 400) return RUN_ERROR_CODES.refused
     return null

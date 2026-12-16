@@ -17,7 +17,7 @@ import type { ClaudeCompaction } from '../agents/claude-context.js'
 import { offersQuickReplies, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
 import { forgetCodexThread, rememberCodexThread } from '../agents/codex-threads.js'
 import { toOverride, withCarriedEffort, type RunModel } from '../agents/availability.js'
-import { limitReached } from '../agents/backups.js'
+import { switchedTo, type SwitchReason } from '../agents/backups.js'
 import { routeTurn } from '../agents/routing.js'
 import { claudeTokenOf } from '../connections/claude-token.js'
 import { ensureCliAuth } from '../connections/cli-auth.js'
@@ -83,7 +83,7 @@ export type AgentRun = {
 // What a backup takes over from the attempt that hit the limit: the run's abort controller and
 // session claim, the subscriptions already tried, and the switch lines not yet stored with a message.
 // A turn picked back up on its own model after a Claude sign-in renewal has no switch line to show.
-type Handover = { controller: AbortController; tried: Set<string>; to: RunModel; change: ProviderSwitch | undefined; afterSignInRenewal: boolean; unstored: ProviderSwitch[]; steps: number; route: RouteChoice | undefined; unstoredRoute: RouteChoice | undefined }
+type Handover = { controller: AbortController; tried: Set<string>; triedModels: Set<string>; to: RunModel; change: ProviderSwitch | undefined; afterSignInRenewal: boolean; unstored: ProviderSwitch[]; steps: number; route: RouteChoice | undefined; unstoredRoute: RouteChoice | undefined }
 
 export type { RunTrigger }
 
@@ -152,6 +152,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     const author = trigger.source === 'chat' ? trigger.author : undefined
     const readOnly = runsReadOnly(trigger)
     const tried = handover?.tried ?? new Set<string>()
+    const triedModels = handover?.triedModels ?? new Set<string>()
 
     // An effort picked for the turn (a routine's, a trigger's, a chat pick) follows it to a backup,
     // where `runEffort` brings it down to what that model takes (see `withCarriedEffort`).
@@ -261,21 +262,22 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         if (!(await closeSafely()) && providerRuntime(state.provider).keepsThread) forgetCodexThread(state.agent.id, sessionId)
     }
 
-    // The subscription is out and a backup is free: the run goes on there instead of failing. The
-    // session stays claimed and the run stays open, so nothing can slip in between the two. A turn
-    // whose Claude token was renewed under it goes on the same way, on its own model, with a new CLI.
-    const handOver = async (to: RunModel, { afterSignInRenewal = false } = {}): Promise<AttemptOutcome> => {
+    // The subscription is out, or its model failed on a passing error, and a backup is free: the run
+    // goes on there instead of failing. The session stays claimed and the run stays open, so nothing
+    // can slip in between the two. A turn whose Claude token was renewed under it goes on the same
+    // way, on its own model, with a new CLI.
+    const handOver = async (to: RunModel, { afterSignInRenewal = false, reason = 'limit' as SwitchReason } = {}): Promise<AttemptOutcome> => {
         resolveStored()
         await closeOrForgetThread()
         void state.cliAuthP?.then(release => release(), () => {})
         const from = { connection: state.connection, provider: state.provider, model: state.model }
-        const change = afterSignInRenewal ? undefined : limitReached(from, to)
+        const change = afterSignInRenewal ? undefined : switchedTo(from, to, reason)
         const handing = { agent: state.agent.id, run: run.id, from: `${state.connection?.id}:${state.model}`, to: `${to.connection?.id}:${to.model}` }
         if (afterSignInRenewal) logger.warn(handing, 'claude sign-in renewed under the turn, picking it back up')
-        else logger.warn(handing, 'subscription limit reached, handing the turn to a backup')
+        else logger.warn({ ...handing, reason }, reason === 'error' ? 'model failed, handing the turn to a backup' : 'subscription limit reached, handing the turn to a backup')
         let outcome: AttemptOutcome
         try {
-            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, to, change, afterSignInRenewal, unstored: state.unstoredSwitches, steps: state.steps, route: state.route, unstoredRoute: state.unstoredRoute }, resume)
+            const next = await runTurn(baseAgent, sessionId, userText, override, writer, run.id, trigger, { controller, tried, triedModels, to, change, afterSignInRenewal, unstored: state.unstoredSwitches, steps: state.steps, route: state.route, unstoredRoute: state.unstoredRoute }, resume)
             outcome = { kind: 'handover', next }
         } catch (err) {
             // The backup's own preparation failed and already closed the run, row and event included.
@@ -286,7 +288,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     }
 
     const endRun = (settlement: Settlement): Promise<AttemptOutcome> =>
-        settleRun({ state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled }, settlement)
+        settleRun({ state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled }, settlement)
 
     // The one and only terminal path of a run. `streamText` gives no guarantee that `onFinish` or
     // `onError` is ever called -- a CLI provider that wedges on an expired token simply stops
@@ -323,7 +325,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     try {
         // Stopped before it began (during the routing, or a coworker being deleted): closed as cancelled.
         controller.signal.throwIfAborted()
-        const prepared = await prepareRun(state, { baseAgent, sessionId, runId: run.id, userText, override, trigger, author, writer, handedTo: handover?.to, continuing, readOnly, tried, attemptSignal, partialResults, skillProposals, onBackup })
+        const prepared = await prepareRun(state, { baseAgent, sessionId, runId: run.id, userText, override, trigger, author, writer, handedTo: handover?.to, continuing, readOnly, tried, triedModels, attemptSignal, partialResults, skillProposals, onBackup })
         const { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId } = prepared
         state.compactWhenIdle = prepared.compactWhenIdle
         const { agent, connection, provider, model } = state

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { createOpenAI } from '@ai-sdk/openai'
 import { APICallError, generateText, LoadAPIKeyError, RetryError } from 'ai'
 import { classifyChatError, describeSubscriptionLimit, RERUN_BUDGET_ERROR_CODE, RUN_ERROR_CODES } from '@rerun/contracts'
-import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, openAiCreditsError, ProviderRefusedError, refusalReason, STREAM_CUT_RAW_REASON, unreachableEndpointError, upstreamReason } from './provider-errors.js'
+import { chatGptWorkspaceError, classifyFinishReason, classifyProviderError, errorMessageOf, isFailedFinish, isFetchTimeout, isPassingFailure, openAiCreditsError, ProviderRefusedError, refusalReason, STREAM_CUT_RAW_REASON, unreachableEndpointError, upstreamReason } from './provider-errors.js'
 
 const apiError = (init: { statusCode?: number; message?: string; data?: unknown; isRetryable?: boolean; responseBody?: string }) =>
     new APICallError({
@@ -145,7 +145,29 @@ describe('classifyProviderError', () => {
     })
 
     it('leaves an unrecognised failure unclassified', () => {
-        expect(classifyProviderError('openai', new Error('ECONNRESET'))).toBeNull()
+        expect(classifyProviderError('openai', new Error('Unexpected token in the tool input'))).toBeNull()
+    })
+
+    // RER-1252: the failures a backup takes the turn over from, where an API key never reports a limit.
+    it('reads a server error, a timeout and a cut connection as a provider that failed the turn', () => {
+        for (const statusCode of [500, 502, 504]) expect(classifyProviderError('openrouter', apiError({ statusCode, message: 'Bad gateway' }))).toBe(RUN_ERROR_CODES.unavailable)
+        expect(classifyProviderError('openrouter', afterRetries(apiError({ statusCode: 502, message: 'Bad gateway', isRetryable: true })))).toBe(RUN_ERROR_CODES.unavailable)
+        expect(classifyProviderError('openai', apiError({ statusCode: 503, message: 'The server is overloaded', isRetryable: true }))).toBe(RUN_ERROR_CODES.overloaded)
+        // A gateway that wraps the upstream reason in a 5xx of its own: the reason wins.
+        expect(classifyProviderError('custom', apiError({ statusCode: 502, message: 'prompt is too long: 210000 tokens > 200000 maximum' }))).toBe(RUN_ERROR_CODES.contextWindow)
+        expect(classifyProviderError('custom', afterRetries(apiError({ statusCode: 500, message: 'Upstream answered: unauthorized', isRetryable: true })))).toBe(RUN_ERROR_CODES.unauthorized)
+        expect(classifyProviderError('custom', new TypeError('terminated', { cause: new Error('other side closed') }))).toBe(RUN_ERROR_CODES.unavailable)
+        expect(classifyProviderError('openai', apiError({ message: 'Cannot connect to API: fetch failed', isRetryable: true }))).toBe(RUN_ERROR_CODES.unavailable)
+        expect(classifyProviderError('openai', new Error('read ECONNRESET'))).toBe(RUN_ERROR_CODES.unavailable)
+        expect(classifyProviderError('openai', new Error('Cannot connect to API: Headers Timeout Error'))).toBe(RUN_ERROR_CODES.unavailable)
+        expect(classifyProviderError('custom', apiError({ message: 'Cannot connect to API: connect ECONNREFUSED 10.0.0.2:11434' }))).toBe(RUN_ERROR_CODES.unavailable)
+        expect(classifyProviderError('openai', apiError({ statusCode: 401 }))).toBe(RUN_ERROR_CODES.unauthorized)
+        expect(classifyProviderError('openai', apiError({ statusCode: 400 }))).toBe(RUN_ERROR_CODES.refused)
+    })
+
+    it('moves to a backup on a passing failure only', () => {
+        for (const code of [RUN_ERROR_CODES.overloaded, RUN_ERROR_CODES.streamIncomplete, RUN_ERROR_CODES.unavailable]) expect(isPassingFailure(code)).toBe(true)
+        for (const code of [RUN_ERROR_CODES.usageLimit, RUN_ERROR_CODES.refused, RUN_ERROR_CODES.contextWindow, RUN_ERROR_CODES.unauthorized, RUN_ERROR_CODES.modelNotInPlan, RUN_ERROR_CODES.turnFailed, RERUN_BUDGET_ERROR_CODE, null] as const) expect(isPassingFailure(code)).toBe(false)
     })
 
     it('reads a 400 as a refusal, unless its reason says otherwise', () => {

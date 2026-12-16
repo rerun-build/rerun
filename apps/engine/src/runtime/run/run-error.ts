@@ -35,8 +35,12 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
     if (outOfCredits) error = outOfCredits
     // A run whose writes failed for want of space says so instead of SQLITE_FULL.
     if (isDiskFullError(error) && diskIsShortNow()) error = new Error(DISK_FULL_MESSAGE)
-    // A model that timed out on a loaded machine: the machine made the engine late, not the provider.
-    if (isFetchTimeout(error) && machineIsBusy()) error = new Error(MACHINE_BUSY_MESSAGE)
+    // A model that timed out on a loaded machine: the machine made the engine late, not the provider,
+    // and a backup on the same machine would be late too.
+    if (isFetchTimeout(error) && machineIsBusy()) {
+        error = new Error(MACHINE_BUSY_MESSAGE)
+        errorCode = null
+    }
     return { error, errorCode: errorCode ?? null, outOfCredits: outOfCredits !== null }
 }
 

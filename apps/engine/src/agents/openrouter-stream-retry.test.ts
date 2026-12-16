@@ -237,6 +237,16 @@ describe('OpenRouter stream retry', () => {
             expect(errorsOf(parts)).toEqual([kept === 'first' ? upstream500 : second])
         })
 
+        // RER-1252: a server error reads as a provider that failed the turn, not as a refusal for good.
+        it('replays a step a server error cut, whatever shape the error has', async () => {
+            const badGateway = { type: 'error', error: new APICallError({ message: 'Bad gateway', url: 'https://openrouter.test', requestBodyValues: {}, statusCode: 502, isRetryable: true }) }
+            const { parts, calls } = await run([[streamStart, ...thought, { type: 'reasoning-end', id: 'reasoning-0' }, badGateway, errorFinish], answer])
+
+            expect(calls).toBe(2)
+            expect(errorsOf(parts)).toEqual([])
+            expect(finishOf(parts)).toEqual([realFinish])
+        })
+
         it('drops it when the replay is refused for good', async () => {
             const spent = new APICallError({ message: 'Payment Required', url: 'https://hub.test', requestBodyValues: {}, statusCode: 402, isRetryable: false })
             const { parts } = await run([failed, { throws: spent }])

@@ -43,19 +43,25 @@ export async function setMessageToolCalls(agentId: string, messageId: string, ca
     await db.update(messages).set({ toolCallsJson: JSON.stringify(calls) }).where(eq(messages.id, messageId))
 }
 
+const SWITCH_ROWS_READ = 50
+
 // The last time this conversation moved between a subscription and a backup, read off the markers
-// stored beside its messages.
+// stored beside its messages. A move after a model that failed is left out: the next turn tries that
+// model again, so it says nothing of where the conversation stands.
 export async function lastProviderSwitch(agentId: string, sessionId: string): Promise<ProviderSwitch | null> {
     const { db } = await getSystemDb(agentId)
-    const [row] = await db
+    const rows = await db
         .select({ toolCallsJson: messages.toolCallsJson })
         .from(messages)
         .where(and(eq(messages.sessionId, sessionId), like(messages.toolCallsJson, `%"${PROVIDER_SWITCH_ENTRY}"%`)))
         .orderBy(desc(messages.createdAt), desc(sql`rowid`))
-        .limit(1)
-    if (!row?.toolCallsJson) return null
-    const entries = JSON.parse(row.toolCallsJson) as unknown[]
-    return entries.map(readProviderSwitchEntry).filter(change => change !== null).at(-1) ?? null
+        .limit(SWITCH_ROWS_READ)
+    for (const row of rows) {
+        const entries = row.toolCallsJson ? (JSON.parse(row.toolCallsJson) as unknown[]) : []
+        const standing = entries.map(readProviderSwitchEntry).findLast(change => change !== null && change.reason !== 'error')
+        if (standing) return standing
+    }
+    return null
 }
 
 export async function listMessages(agentId: string, sessionId: string): Promise<MessageRow[]> {
