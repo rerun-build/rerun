@@ -25,6 +25,7 @@
         "./locale": "./src/locale/index.tsx",
         "./logo": "./src/logo/index.ts",
         "./markdown": "./src/markdown/index.ts",
+        "./mobile-app": "./src/mobile-app/index.ts",
         "./primitives": "./src/primitives/index.ts",
         "./primitives/spinner": "./src/primitives/spinner.tsx",
         "./primitives/mirrored-icon": "./src/primitives/mirrored-icon.tsx",

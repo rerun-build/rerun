@@ -39,6 +39,19 @@ export function mobileStoreUrl(os: MobileOs, iosStore: IosStore = 'appStore'): s
     return os === 'ios' && iosStore === 'testFlight' ? TESTFLIGHT_URL : MOBILE_STORE_URLS[os]
 }
 
+// Closing an offer of the mobile app (the board's card, the install banner of a phone's browser), or
+// opening the app from it, puts that offer away for this long.
+export const MOBILE_APP_SNOOZE_DAYS = 7
+
+export function mobileAppSnoozeUntil(now: Date): string {
+    return new Date(now.getTime() + MOBILE_APP_SNOOZE_DAYS * 86_400_000).toISOString()
+}
+
+// Nothing stored, or something that is not a date, lets the offer show.
+export function mobileAppSnoozed(snoozedUntil: string | null, now: number): boolean {
+    return snoozedUntil !== null && Date.parse(snoozedUntil) > now
+}
+
 export function detectMobileOs(userAgent: string): MobileOs | null {
     if (/Android/i.test(userAgent)) return 'android'
     if (/iPhone|iPad|iPod/i.test(userAgent)) return 'ios'

@@ -547,5 +547,13 @@
             "accountExecutive": "営業担当",
             "operationsSpecialist": "業務担当"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "{brand} アプリを入手",
+            "title": "{brand}",
+            "line": "アプリならもっと便利",
+            "install": "入手"
+        }
     }
 }

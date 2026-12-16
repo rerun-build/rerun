@@ -547,5 +547,13 @@
             "accountExecutive": "Chuyên viên kinh doanh",
             "operationsSpecialist": "Chuyên viên vận hành"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Tải ứng dụng {brand}",
+            "title": "{brand}",
+            "line": "Tốt hơn trong ứng dụng",
+            "install": "Tải"
+        }
     }
 }

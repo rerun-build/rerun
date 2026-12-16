@@ -547,5 +547,13 @@
             "accountExecutive": "Agent de vânzări",
             "operationsSpecialist": "Specialist operațiuni"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Descarcă aplicația {brand}",
+            "title": "{brand}",
+            "line": "Mai bine în aplicație",
+            "install": "Obține"
+        }
     }
 }

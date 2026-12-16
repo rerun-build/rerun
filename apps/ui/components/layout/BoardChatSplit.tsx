@@ -8,6 +8,7 @@ import { ForemanDropPreview } from '@/components/foreman/ForemanDropPreview'
 import { useForemanThreadsSync } from '@/components/foreman/useForemanThreads'
 import { AppBootCover } from '@/components/layout/AppBootCover'
 import { MachineHealthBanner } from '@/components/layout/MachineHealthBanner'
+import { MobileAppInstallBanner } from '@/components/mobile-app/MobileAppInstallBanner'
 import { ProviderStatusBanner } from '@/components/layout/ProviderStatusBanner'
 import { useForemanInCenter } from '@/components/workspace-view/useForemanInCenter'
 import { useWorkspaceView } from '@/components/workspace-view/WorkspaceViewProvider'
@@ -101,6 +102,7 @@ export function BoardChatSplit({ initialOpen, initialPlacement, children }: { in
                 simple ? '[--simple-list-track:calc(var(--simple-list-w,288px)+2px)] [--foreman-dock-track:calc(100vw-1rem-var(--simple-list-track))]' : '[--foreman-dock-track:min(var(--foreman-dock-w),60vw)]'
             )}
         >
+            <MobileAppInstallBanner />
             {onboarded && <ProviderStatusBanner />}
             {onboarded && <MachineHealthBanner />}
             <div

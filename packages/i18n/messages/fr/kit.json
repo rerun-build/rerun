@@ -547,5 +547,13 @@
             "accountExecutive": "Commerciale",
             "operationsSpecialist": "Chargé des opérations"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Obtenir l'app {brand}",
+            "title": "{brand}",
+            "line": "Mieux dans l'app",
+            "install": "Obtenir"
+        }
     }
 }

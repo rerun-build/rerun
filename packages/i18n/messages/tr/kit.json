@@ -547,5 +547,13 @@
             "accountExecutive": "Satış temsilcisi",
             "operationsSpecialist": "Operasyon uzmanı"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "{brand} uygulamasını edinin",
+            "title": "{brand}",
+            "line": "Uygulamada daha iyi",
+            "install": "Al"
+        }
     }
 }

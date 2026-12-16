@@ -547,5 +547,13 @@
             "accountExecutive": "Менеджер з продажу",
             "operationsSpecialist": "Операційний фахівець"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Завантажте застосунок {brand}",
+            "title": "{brand}",
+            "line": "Зручніше в застосунку",
+            "install": "Отримати"
+        }
     }
 }

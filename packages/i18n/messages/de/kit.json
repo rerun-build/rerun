@@ -547,5 +547,13 @@
             "accountExecutive": "Account Executive",
             "operationsSpecialist": "Operations-Spezialist"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Hol dir die {brand}-App",
+            "title": "{brand}",
+            "line": "Besser in der App",
+            "install": "Laden"
+        }
     }
 }

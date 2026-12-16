@@ -547,5 +547,13 @@
             "accountExecutive": "Менеджер по продажам",
             "operationsSpecialist": "Специалист по операциям"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Скачайте приложение {brand}",
+            "title": "{brand}",
+            "line": "Удобнее в приложении",
+            "install": "Получить"
+        }
     }
 }

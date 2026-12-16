@@ -86,7 +86,9 @@
         "forms.combobox.reorder": "Screen reader label of the handle that drags an option to change its order. {option} is the option.",
         "forms.filter.search": "Placeholder of the search field of a filter. {label} is the name of the filter in lower case, such as 'status'.",
         "primitives.intelligence": "Tooltip and screen reader label of the brain icon rating how capable an AI model is, on a scale of {max}. {tier} names the level: light, balanced, smart or smartest.",
-        "primitives.waveform.idle": "Screen reader label of a flat audio waveform while nothing is recorded."
+        "primitives.waveform.idle": "Screen reader label of a flat audio waveform while nothing is recorded.",
+        "mobileApp.installBanner.line": "Short line under the app's name in the banner that offers the mobile app to someone browsing on a phone.",
+        "mobileApp.installBanner.install": "Button of that banner: opens the app's page on the phone's store. Keep it to one short word."
     },
     "close": "Close",
     "chat": {
@@ -635,6 +637,14 @@
             "headOfGrowth": "Head of growth",
             "accountExecutive": "Account executive",
             "operationsSpecialist": "Operations specialist"
+        }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Get the {brand} app",
+            "title": "{brand}",
+            "line": "Better in the app",
+            "install": "Get"
         }
     }
 }

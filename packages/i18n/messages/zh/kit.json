@@ -547,5 +547,13 @@
             "accountExecutive": "客户主管",
             "operationsSpecialist": "运营专员"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "获取 {brand} 应用",
+            "title": "{brand}",
+            "line": "在应用中体验更佳",
+            "install": "获取"
+        }
     }
 }

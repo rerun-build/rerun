@@ -547,5 +547,13 @@
             "accountExecutive": "業務專員",
             "operationsSpecialist": "營運專員"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "取得 {brand} App",
+            "title": "{brand}",
+            "line": "在 App 中體驗更好",
+            "install": "取得"
+        }
     }
 }

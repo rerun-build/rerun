@@ -1,6 +1,6 @@
 'use client'
 
-import { detectMobileOs } from '@rerun/contracts'
+import { detectMobileOs, mobileAppSnoozed } from '@rerun/contracts'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { ChromePill } from '@rerun/ui/chrome'
 import { useClientValue } from '@rerun/ui/primitives'
@@ -10,7 +10,6 @@ import { useEffect, useState } from 'react'
 import { CornerCard } from '@/components/layout/CornerCard'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Smartphone } from '@/lib/icons'
-import { nudgeSnoozed } from '@/lib/mobile-app'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useMobileAppStore } from '@/stores/mobile-app.store'
@@ -59,7 +58,7 @@ function useNudgeNow() {
     const nudged = useNudgeMobileApp()
     const activeUse = useActiveUse()
     const snoozedUntil = useMobileAppStore(s => s.nudge?.snoozedUntil ?? null)
-    const snoozed = useClientValue(() => nudgeSnoozed(snoozedUntil, Date.now()), true)
+    const snoozed = useClientValue(() => mobileAppSnoozed(snoozedUntil, Date.now()), true)
     return nudged && activeUse && !snoozed
 }
 

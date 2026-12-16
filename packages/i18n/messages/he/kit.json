@@ -547,5 +547,13 @@
             "accountExecutive": "מנהל לקוחות",
             "operationsSpecialist": "מומחה תפעול"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "הורידו את אפליקציית {brand}",
+            "title": "{brand}",
+            "line": "טוב יותר באפליקציה",
+            "install": "הורדה"
+        }
     }
 }

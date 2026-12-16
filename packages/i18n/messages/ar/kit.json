@@ -547,5 +547,13 @@
             "accountExecutive": "مدير حسابات",
             "operationsSpecialist": "أخصائي عمليات"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "احصل على تطبيق {brand}",
+            "title": "{brand}",
+            "line": "أفضل في التطبيق",
+            "install": "تنزيل"
+        }
     }
 }

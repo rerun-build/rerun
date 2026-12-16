@@ -547,5 +547,13 @@
             "accountExecutive": "Ejecutiva de cuentas",
             "operationsSpecialist": "Especialista en operaciones"
         }
+    },
+    "mobileApp": {
+        "installBanner": {
+            "region": "Descarga la app de {brand}",
+            "title": "{brand}",
+            "line": "Mejor en la app",
+            "install": "Obtener"
+        }
     }
 }
