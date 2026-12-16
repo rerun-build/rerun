@@ -1,12 +1,9 @@
 import { pendingMcpSignIn, pendingServices } from '@rerun/contracts'
 
-import type { Json } from '@/app/api/database.types'
-import type { ChatErrorCopy } from '@/lib/chat-error'
 import type { AlertState } from '@/lib/og/alert-board'
 
-import { errorHeadline } from './attention-details'
 import type { StoredNotification } from './inbound'
-import type { IncidentKind } from './routing'
+import type { EmailedKind } from './routing'
 
 // Three a day for one person, whatever the number of coworkers: past that, the app holds the rest.
 export const DAILY_EMAIL_CAP = 3
@@ -17,7 +14,7 @@ export function holdsARun({ metadata }: Pick<StoredNotification, 'metadata'>): b
     return metadata?.toolName !== 'skill_propose'
 }
 
-export const ALERT_STATE_OF_KIND: Record<IncidentKind, AlertState> = { question: 'question', approval: 'approval', connector: 'connector', error: 'failed' }
+export const ALERT_STATE_OF_KIND: Record<EmailedKind, AlertState> = { question: 'question', approval: 'approval', connector: 'connector' }
 
 // Taking over a browser, or linking a computer from the desktop app, is neither approved nor denied:
 // the email only opens the conversation.
@@ -43,9 +40,7 @@ export function awaitedApp({ metadata }: Pick<StoredNotification, 'metadata'>): 
     return {}
 }
 
-// What the bubble says: the reason the coworker gave for the app it waits for, the inbox's line for a
-// run that broke, its own words otherwise.
-export function incidentMessage(notification: StoredNotification, tErrors: ChatErrorCopy): string {
-    if (notification.kind === 'error') return errorHeadline({ message: notification.message, metadata: (notification.metadata ?? null) as Json | null }, tErrors)
+// What the bubble says: the reason the coworker gave for the app it waits for, its own words otherwise.
+export function incidentMessage(notification: StoredNotification): string {
     return (notification.kind === 'connector' && awaitedApp(notification).reason) || notification.message
 }

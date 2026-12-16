@@ -1,7 +1,7 @@
 # @rerun/emails
 
 The emails Rerun sends, written with React Email: sign-in codes, invitations, coworker notifications,
-failed runs, the trial and billing notices, the newsletters. One template per file in `emails/`
+the trial and billing notices, the newsletters. One template per file in `emails/`
 (newsletters in `emails/newsletters/`), the shared blocks in `components/`, the colors in `theme.ts`.
 `renderEmail()` (`src/render.ts`) turns a template into its HTML and plain-text bodies.
 

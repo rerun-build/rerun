@@ -280,7 +280,6 @@
         "endsOn": "Perioada de probă pentru <strong>{workspace}</strong> se încheie pe <strong>{date}</strong>. Pentru ca coworkerii dumneavoastră să continue să ruleze, activați abonamentul aici: durează un minut, pe pagina securizată Stripe. Fără el, spațiul de lucru este pus în pauză la 2 ore după încheierea probei.",
         "nothingDeleted": "Nu se șterge nimic: coworkerii și tot ce știu sunt salvate până pe {keptUntil}, iar un abonament readuce totul exact cum l-ați lăsat.",
         "button": "Activați abonamentul",
-        "footnote": "Nu intenționați să continuați? Anulați înainte de {date} din Facturare, în meniul spațiului de lucru, și nu se debitează nimic.",
         "card": {
             "heading": "Planul dumneavoastră începe mâine",
             "chargeWithAmount": "Proba pentru <strong>{workspace}</strong> se încheie pe <strong>{when}</strong>. Atunci începe planul: se debitează <strong>{amount}</strong> de pe cardul salvat, apoi în fiecare lună.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Coworkerii dumneavoastră sunt la un pas",
-            "headingNamed": "Proba de {days} zile {brand} vă așteaptă",
             "heading": "Proba de {days} zile {brand} vă așteaptă",
             "body": "Răspunsurile dumneavoastră sunt salvate, iar spațiul de lucru este pregătit: începeți proba de {days} zile și Chief of Staff creează împreună cu dumneavoastră primii coworkeri.",
             "button": "Începeți proba gratuită",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "{days} zile de probă, fără card",
-            "headingNamed": "Încercați {brand} timp de {days} zile, fără card",
             "heading": "Încercați {brand} timp de {days} zile, fără card",
             "body": "Începeți acum proba de {days} zile, fără card: Chief of Staff creează împreună cu dumneavoastră primii coworkeri, și nu se debitează nimic.",
             "button": "Începeți proba fără card",

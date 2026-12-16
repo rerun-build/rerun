@@ -280,7 +280,6 @@
         "endsOn": "<strong>{workspace}</strong> 的試用將於 <strong>{date}</strong> 結束。若要讓您的同事繼續運作，請在此啟用訂閱：只需一分鐘，在 Stripe 的安全頁面完成。否則，工作區會在試用結束 2 小時後暫停。",
         "nothingDeleted": "不會刪除任何內容：您的同事和他們所知道的一切都會保留至 {keptUntil}，訂閱即可完全恢復成您離開時的樣子。",
         "button": "啟用我的訂閱",
-        "footnote": "不打算繼續嗎？請在 {date} 前從工作區選單的「帳單」取消，就不會收取任何費用。",
         "card": {
             "heading": "您的方案明天開始",
             "chargeWithAmount": "<strong>{workspace}</strong> 的試用將於 <strong>{when}</strong> 結束。屆時您的方案開始：將從已儲存的信用卡扣款 <strong>{amount}</strong>，之後每月扣款。",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "您的同事只差一步",
-            "headingNamed": "您的 {days} 天 {brand} 試用正在等您",
             "heading": "您的 {days} 天 {brand} 試用正在等您",
             "body": "您的回答已儲存，工作區已就緒：開始 {days} 天試用，您的 Chief of Staff 會與您一起建立第一批同事。",
             "button": "開始免費試用",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "{days} 天試用，不需信用卡",
-            "headingNamed": "免費試用 {brand} {days} 天，不需信用卡",
             "heading": "免費試用 {brand} {days} 天，不需信用卡",
             "body": "立即開始 {days} 天試用，不需信用卡：您的 Chief of Staff 會與您一起建立第一批同事，不會產生任何扣款。",
             "button": "不需信用卡，開始我的試用",

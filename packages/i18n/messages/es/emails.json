@@ -280,7 +280,6 @@
         "endsOn": "La prueba de <strong>{workspace}</strong> termina el <strong>{date}</strong>. Para que tus coworkers sigan funcionando, activa tu suscripción aquí: toma un minuto, en la página segura de Stripe. Sin ella, tu workspace se pausa 2 horas después de que termine la prueba.",
         "nothingDeleted": "No se elimina nada: tus coworkers y todo lo que saben se guardan hasta el {keptUntil}, y al suscribirte todo vuelve tal como lo dejaste.",
         "button": "Activar mi suscripción",
-        "footnote": "¿No piensas continuar? Cancela antes del {date} desde Facturación, en el menú de tu workspace, y no se cobrará nada.",
         "card": {
             "heading": "Tu plan empieza mañana",
             "chargeWithAmount": "La prueba de <strong>{workspace}</strong> termina el <strong>{when}</strong>. Entonces empieza tu plan: se cobran <strong>{amount}</strong> a la tarjeta guardada, y después cada mes.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Tus coworkers están a un paso",
-            "headingNamed": "Tu prueba de {days} días de {brand} te está esperando",
             "heading": "Tu prueba de {days} días de {brand} te está esperando",
             "body": "Tus respuestas están guardadas y tu workspace está listo: empieza tu prueba de {days} días y tu Chief of Staff crea contigo tus primeros coworkers.",
             "button": "Empezar mi prueba gratis",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "{days} días para probarlo, sin tarjeta",
-            "headingNamed": "Prueba {brand} durante {days} días, sin tarjeta",
             "heading": "Prueba {brand} durante {days} días, sin tarjeta",
             "body": "Empieza ya tu prueba de {days} días, sin tarjeta: tu Chief of Staff crea contigo tus primeros coworkers, y no se cobra nada.",
             "button": "Empezar mi prueba sin tarjeta",

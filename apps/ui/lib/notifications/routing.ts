@@ -11,7 +11,7 @@ export type NotificationReason = (typeof NOTIFICATION_REASONS)[number]
 
 export type NotificationRecipients = Record<string, NotificationReason>
 
-// What waits for someone, or broke: the only kinds worth an email.
+// What waits for someone, or broke: the kinds that ring at once, whatever the channel.
 const INCIDENT_KINDS = ['question', 'approval', 'connector', 'error'] as const satisfies readonly NotificationKind[]
 
 export type IncidentKind = (typeof INCIDENT_KINDS)[number]

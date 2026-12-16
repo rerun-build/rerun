@@ -140,13 +140,13 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // A subscriber who comes back much less than before (activity.ts, isUsageDropping): what the
     // coworkers did, and an idea. Not once for life: at most one every USAGE_DROP_EVERY_MS, per person.
     usage_drop: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: DAY, rank: 14 },
-    // An account that looks like an agency (decide.ts, agencySignal): the white label a week after it
-    // signed up, a second video a week later unless it started an organization, or, if it cancels,
-    // one email three days after asking in place of that second one. Each once per person.
+    // An account that builds for clients (decide.ts, agencySignal): the white label a week after it
+    // signed up, with its video, and one email three days after asking if it cancels. Each once per
+    // person.
     agency_white_label: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
     agency_cancelled: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
-    // A review on Trustpilot, asked of every customer at the same moment of their plan whatever they
-    // think of it: Trustpilot forbids inviting only the happy ones. Once per person, for life.
+    // A review on Trustpilot, asked of a power user only (TRUSTPILOT_ACTIVE_DAYS below, and nothing
+    // gone wrong for a week). Once per person, for life.
     trustpilot_invite: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 7 * DAY, rank: 16 },
     // Fired inline when the trial starts, never by the sweeper: it is a receipt, and a receipt that
     // arrives fifteen minutes late is a worse receipt.

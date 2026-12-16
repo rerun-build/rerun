@@ -209,7 +209,7 @@ async function signInWithNumber(session: SupabaseClient<Database>, phone: string
 }
 
 export type PhoneChangeFailure = PhoneSignInFailure | 'taken' | 'same_number'
-export type PhoneChangeContext = 'settings' | 'prompt'
+type PhoneChangeContext = 'settings' | 'prompt'
 export type PhoneChangeStart = { ok: true; channel: VerificationChannel } | PhoneRefusal<PhoneChangeFailure>
 export type PhoneChangeResult = { ok: true } | PhoneRefusal<PhoneChangeFailure>
 

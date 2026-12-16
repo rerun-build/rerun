@@ -9,7 +9,6 @@ import { text } from "../theme";
 export interface CardAbandonedProps {
   /** `reminder` an hour after the card screen, `cardless` a day after it, with a trial that asks for no card. */
   variant: "reminder" | "cardless";
-  firstName: string | null;
   /** The app for the reminder, the signed link that starts the trial without a card for `cardless`. */
   actionUrl: string;
   appUrl: string;
@@ -23,11 +22,11 @@ export interface CardAbandonedProps {
  * of the screen (an email the day before the first charge, a cancel in one click); the next day's
  * email takes the card out of the way.
  */
-export default function CardAbandoned({ variant, firstName, actionUrl, appUrl, unsubscribeUrl, locale, brand }: CardAbandonedProps) {
+export default function CardAbandoned({ variant, actionUrl, appUrl, unsubscribeUrl, locale, brand }: CardAbandonedProps) {
   const t = emailTranslator(locale, brand?.name);
   return (
     <Layout preview={t(`cardAbandoned.${variant}.preview`, { days: TRIAL_DAYS })} hero={{ scene: "onboarding-resume" }} appUrl={appUrl} unsubscribeUrl={unsubscribeUrl} locale={locale} brand={brand}>
-      <Heading style={text.heading}>{firstName ? t(`cardAbandoned.${variant}.headingNamed`, { firstName, days: TRIAL_DAYS }) : t(`cardAbandoned.${variant}.heading`, { days: TRIAL_DAYS })}</Heading>
+      <Heading style={text.heading}>{t(`cardAbandoned.${variant}.heading`, { days: TRIAL_DAYS })}</Heading>
       <Text style={text.paragraph}>{t(`cardAbandoned.${variant}.body`, { days: TRIAL_DAYS })}</Text>
       <Section style={cta}>
         <Button brand={brand} href={actionUrl}>{t(`cardAbandoned.${variant}.button`)}</Button>
@@ -39,7 +38,6 @@ export default function CardAbandoned({ variant, firstName, actionUrl, appUrl, u
 
 CardAbandoned.PreviewProps = {
   variant: "reminder",
-  firstName: "Ada",
   actionUrl: "https://app.rerun.build",
   appUrl: "https://app.rerun.build",
   unsubscribeUrl: "https://app.rerun.build/unsubscribe",

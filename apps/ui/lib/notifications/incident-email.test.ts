@@ -4,7 +4,6 @@ import { awaitedApp, holdsARun, incidentMessage, opensConversation } from './inc
 import type { StoredNotification } from './inbound'
 
 const notification = (kind: StoredNotification['kind'], metadata: Record<string, unknown> = {}, message = 'Set up gmail') => ({ event: 'agent.notification', kind, agentId: 'a', message, metadata, timestamp: '2026-11-24T10:00:00Z' }) as StoredNotification
-const tErrors = ((key: string) => key) as never
 
 describe('awaitedApp', () => {
     it('reads the one app a coworker suggests', () => {
@@ -25,12 +24,8 @@ describe('awaitedApp', () => {
 
 describe('incidentMessage', () => {
     it('keeps the words of the coworker', () => {
-        expect(incidentMessage(notification('question', {}, 'Which one?'), tErrors)).toBe('Which one?')
-        expect(incidentMessage(notification('connector'), tErrors)).toBe('Set up gmail')
-    })
-
-    it('never shows the raw line of a failed run', () => {
-        expect(incidentMessage(notification('error', { error: 'The token expired.' }, 'Schedule "weekly" failed: The token expired.'), tErrors)).toBe('The token expired.')
+        expect(incidentMessage(notification('question', {}, 'Which one?'))).toBe('Which one?')
+        expect(incidentMessage(notification('connector'))).toBe('Set up gmail')
     })
 })
 

@@ -8,7 +8,6 @@
         "agentIdle.createdHoursAgo": "Value of the \"Created\" row of a table: how long ago a coworker was created.",
         "agentIdle.createdYesterday": "Value of the \"Created\" row of a table: how long ago a coworker was created.",
         "agentIdle.createdDaysAgo": "Value of the \"Created\" row of a table: how long ago a coworker was created. Never 1, which reads createdYesterday.",
-        "automateAgent.periods": "Used as {period} in automateAgent.body: \"in the last week\".",
         "trialStarted.perMonth": "{price} is an amount with its currency (\"$29\").",
         "accountSignedOut": "Email to the admins of a workspace when the AI account its coworkers run on stopped working. {account} is a provider (\"Claude\", \"ChatGPT\", \"OpenAI\"), {coworkers} an already formatted list of names, {workspace} the workspace's name.",
         "accountSignedOut.app": "The same email for an app of the Vault (HubSpot, a custom MCP server) whose sign-in was lost or whose server refused a test. {account} is the app's name.",
@@ -305,7 +304,6 @@
         "endsOn": "The trial for <strong>{workspace}</strong> ends on <strong>{date}</strong>. To keep your coworkers running, activate your subscription here: it takes a minute, on Stripe's secure page. Without it, your workspace is paused 2 hours after your trial ends.",
         "nothingDeleted": "Nothing is deleted: your coworkers and everything they know are saved until {keptUntil}, and subscribing brings it all back exactly as you left it.",
         "button": "Activate my subscription",
-        "footnote": "Not planning to continue? Cancel before {date} from Billing, in your workspace menu, and nothing is charged.",
         "card": {
             "heading": "Your plan starts tomorrow",
             "chargeWithAmount": "Your trial of <strong>{workspace}</strong> ends on <strong>{when}</strong>. Your plan starts then: <strong>{amount}</strong> is charged to the card on file, then every month.",
@@ -439,7 +437,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Your coworkers are one step away",
-            "headingNamed": "Your {days}-day {brand} trial is waiting for you",
             "heading": "Your {days}-day {brand} trial is waiting for you",
             "body": "Your answers are saved and your workspace is ready: start your {days}-day trial and your Chief of Staff builds your first coworkers with you.",
             "button": "Start my free trial",
@@ -447,7 +444,6 @@
         },
         "cardless": {
             "preview": "{days} days to try it, without a card",
-            "headingNamed": "Try {brand} for {days} days, no card needed",
             "heading": "Try {brand} for {days} days, no card needed",
             "body": "Start your {days}-day trial now, no card needed: your Chief of Staff builds your first coworkers with you, and nothing is charged.",
             "button": "Start my trial without a card",

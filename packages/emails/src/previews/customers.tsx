@@ -89,7 +89,7 @@ export const CUSTOMER_PREVIEWS: EmailPreview[] = [
   {
     id: "trustpilot-invite/named",
     group: "Trustpilot",
-    label: "Every customer, at the same point of their plan",
+    label: "A power user, once",
     element: <TrustpilotInvite firstName="Ada" reviewUrl="https://www.trustpilot.com/evaluate/rerun.build" appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
 ];

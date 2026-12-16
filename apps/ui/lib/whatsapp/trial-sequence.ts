@@ -93,7 +93,7 @@ function board(ctx: Context, status: TeamStatus): string {
     return teamBoardUrl(ctx.team, status)
 }
 
-async function ideaContext(ctx: Context): Promise<{ company: string; context: string }> {
+async function ideaContext(ctx: Context): Promise<string> {
     const { data } = await selectMaybeSingle(ctx.supabase, 'workspace_onboarding', ['answers', 'agent_ideas'] as const, { workspace_id: ctx.workspaceId })
     const answers = (data?.answers ?? {}) as ForemanAnswers
     const ideas = (data?.agent_ideas as StoredAgentIdeas | null)?.ideas ?? []
@@ -108,7 +108,7 @@ async function ideaContext(ctx: Context): Promise<{ company: string; context: st
         ...ideas.slice(0, 5).map(idea => `Idea already imagined for them: ${idea.name}, ${idea.hook}`),
         ...ctx.runs.filter(run => run.kind === 'done').slice(0, 3).map(run => `A job already done: ${run.message}`),
     ]
-    return { company: company ?? fallbackWords(ctx.language).yourBusiness, context: lines.filter(Boolean).join('\n') }
+    return lines.filter(Boolean).join('\n')
 }
 
 // Null when the message has nothing true and specific enough to say.
@@ -124,7 +124,7 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             const words = fallbackWords(ctx.language)
             const { data } = await selectMaybeSingle(ctx.supabase, 'workspace_onboarding', ['answers'] as const, { workspace_id: ctx.workspaceId })
             const tool = firstWorkTool(data?.answers)
-            const action = tool && (await workActionPhrase((await ideaContext(ctx)).context, tool, ctx.language))
+            const action = tool && (await workActionPhrase(await ideaContext(ctx), tool, ctx.language))
             const named = tool && action ? { tool, action } : { tool: words.aWorkTool, action: words.aWorkAction }
             return trialConnectChannelsMessage({ language: ctx.language, imageUrl: board(ctx, {}), ...named, path: '?panel=vault' })
         }

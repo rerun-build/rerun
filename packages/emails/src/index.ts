@@ -1,6 +1,5 @@
 export { renderEmail } from "./render";
 
-
 export { default as BudgetExhausted } from "../emails/budget-exhausted";
 export type { BudgetExhaustedProps } from "../emails/budget-exhausted";
 

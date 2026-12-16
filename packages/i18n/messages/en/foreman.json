@@ -13,7 +13,6 @@
         "routines.options": "Accessible label of the menu button of a routine. {name} is the routine's name.",
         "routines.started": "{name} is the routine's name.",
         "gettingStarted.pillLabel": "Accessible label of the checklist pill.",
-        "gettingStarted.reward.lockedDescription": "{total} is the number of steps of the checklist, {remaining} how many are left.",
         "teamPulse.working": "{count} coworkers are running right now.",
         "teamEmptyState.buildPrompt": "Prefilled in the composer: the start of the user's own sentence to the assistant, completed by them. Keep the trailing space.",
         "gettingStarted.prompts": "Messages sent to the assistant in the user's name when they click a step of the getting started checklist. First person, the user speaking.",

@@ -9,7 +9,7 @@ import { isTemplateApproved, type WhatsAppTemplateKey } from '@/lib/whatsapp/tem
 const HOUR_MS = 60 * 60_000
 const DAY_MS = 24 * HOUR_MS
 
-export const WHATSAPP_HEAD_START_MS = DAY_MS
+const WHATSAPP_HEAD_START_MS = DAY_MS
 
 // The WhatsApp messages of the actions go out on the first days of a trial only. A message still not
 // sent by then never will be (a send that failed, a reply that stopped the sequence, a slot another
@@ -18,7 +18,7 @@ const WHATSAPP_ACTIONS_MS = (LAST_ACTION_DAY + 1) * DAY_MS
 
 export type TrialSubject = 'ai' | 'tool' | 'team'
 
-export const TRIAL_SUBJECTS: Record<TrialSubject, { step: 'ai_provider' | 'work_tool' | 'invite'; whatsapp: WhatsAppTemplateKey }> = {
+const TRIAL_SUBJECTS: Record<TrialSubject, { step: 'ai_provider' | 'work_tool' | 'invite'; whatsapp: WhatsAppTemplateKey }> = {
     ai: { step: 'ai_provider', whatsapp: 'trial_connect_ai' },
     tool: { step: 'work_tool', whatsapp: 'trial_connect_channels' },
     team: { step: 'invite', whatsapp: 'trial_invite_team' },

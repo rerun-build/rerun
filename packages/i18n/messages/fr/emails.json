@@ -280,7 +280,6 @@
         "endsOn": "L'essai de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Pour que vos coworkers continuent de tourner, activez votre abonnement ici : cela prend une minute, sur la page sécurisée de Stripe. Sans cela, votre workspace est mis en pause 2 heures après la fin de l'essai.",
         "nothingDeleted": "Rien n'est supprimé : vos coworkers et tout ce qu'ils savent sont conservés jusqu'au {keptUntil}, et un abonnement remet tout exactement comme vous l'avez laissé.",
         "button": "Activer mon abonnement",
-        "footnote": "Vous ne comptez pas continuer ? Résiliez avant le {date} depuis Facturation, dans le menu de votre workspace, et rien ne sera prélevé.",
         "card": {
             "heading": "Votre abonnement démarre demain",
             "chargeWithAmount": "Votre essai de <strong>{workspace}</strong> se termine le <strong>{when}</strong>. Votre abonnement démarre alors : <strong>{amount}</strong> sont prélevés sur la carte enregistrée, puis chaque mois.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Vos coworkers sont à un pas",
-            "headingNamed": "{days} jours d'essai de {brand} vous attendent",
             "heading": "{days} jours d'essai de {brand} vous attendent",
             "body": "Vos réponses sont enregistrées et votre workspace est prêt : démarrez votre essai de {days} jours et votre Chief of Staff construit avec vous vos premiers coworkers.",
             "button": "Démarrer mon essai gratuit",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "{days} jours pour l'essayer, sans carte",
-            "headingNamed": "Essayez {brand} {days} jours, sans carte",
             "heading": "Essayez {brand} {days} jours, sans carte",
             "body": "Démarrez dès maintenant votre essai de {days} jours, sans carte : votre Chief of Staff construit avec vous vos premiers coworkers, et rien n'est prélevé.",
             "button": "Démarrer mon essai sans carte",

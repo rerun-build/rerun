@@ -78,24 +78,21 @@ function build(key: WhatsAppTemplateKey, { language = 'en', imageUrl, body, path
 
 // The words a message slots in when it has nothing of the person's own to say, in each language a
 // template can be approved in.
-type FallbackWords = { greeting: string; yourBusiness: string; aWorkTool: string; aWorkAction: string }
+type FallbackWords = { greeting: string; aWorkTool: string; aWorkAction: string }
 
 const FALLBACK_WORDS: Record<WhatsAppLanguage, FallbackWords> = {
     en: {
         greeting: 'Hey',
-        yourBusiness: 'your business',
         aWorkTool: 'LinkedIn and WhatsApp',
         aWorkAction: 'prospect and answer your messages',
     },
     fr: {
         greeting: 'Salut',
-        yourBusiness: 'ton entreprise',
         aWorkTool: 'LinkedIn et WhatsApp',
         aWorkAction: 'prospecter et répondre à tes messages',
     },
     'pt-BR': {
         greeting: 'Oi',
-        yourBusiness: 'sua empresa',
         aWorkTool: 'LinkedIn e WhatsApp',
         aWorkAction: 'prospectar e responder às suas mensagens',
     },

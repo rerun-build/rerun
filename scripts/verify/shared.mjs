@@ -189,13 +189,6 @@ export async function deleteTestAccount(admin, email) {
     log(`Deleted ${email} and its pool row.`)
 }
 
-// The web asks every new account for a phone number before the app opens. The throwaway account
-// takes the wall's own "Skip for now".
-export async function skipPhoneStep(admin, userId) {
-    const { error } = await admin.from('user_phones').update({ skipped_at: new Date().toISOString() }).eq('user_id', userId).is('skipped_at', null)
-    if (error) log(`Could not skip the phone step: ${error.message}`)
-}
-
 export async function signIn(context, base, account) {
     const page = await context.newPage()
     await signInPage(page, base, account)
@@ -218,7 +211,6 @@ export async function signInPage(page, base, account) {
         await confirm.click({ timeout: 120_000 })
     }
     await page.waitForURL((url) => !url.pathname.startsWith('/auth'), { timeout: 180_000 })
-    await skipPhoneStep(account.admin, account.userId)
 }
 
 // Records what goes wrong on a page into `report`. Returns what stops the recording.

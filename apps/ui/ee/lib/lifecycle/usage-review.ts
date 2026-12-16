@@ -1,6 +1,6 @@
 // The one thing the quarterly review puts forward, chosen by how the workspace is used: storage once
 // its disk is past this share, else the paid app it has no slot of. Nothing when nothing fits.
-export const USAGE_REVIEW_DISK_SHARE = 0.7
+const USAGE_REVIEW_DISK_SHARE = 0.7
 
 export type UsageHighlightKind = 'storage' | 'linkedin' | 'whatsapp'
 

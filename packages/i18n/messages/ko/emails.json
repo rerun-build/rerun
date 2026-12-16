@@ -280,7 +280,6 @@
         "endsOn": "<strong>{workspace}</strong> 체험이 <strong>{date}</strong>에 끝나요. 동료가 계속 일하게 하려면 여기서 구독을 활성화하세요. Stripe의 보안 페이지에서 1분이면 돼요. 활성화하지 않으면 체험이 끝나고 2시간 뒤 워크스페이스가 일시 중지돼요.",
         "nothingDeleted": "삭제되는 것은 없어요. 동료와 동료가 아는 모든 것은 {keptUntil}까지 저장되며, 구독하면 떠날 때 그대로 모두 돌아와요.",
         "button": "구독 활성화",
-        "footnote": "계속 쓰지 않으실 건가요? {date} 전에 워크스페이스 메뉴의 결제에서 취소하면 청구되지 않아요.",
         "card": {
             "heading": "내일 요금제가 시작돼요",
             "chargeWithAmount": "<strong>{workspace}</strong> 체험이 <strong>{when}</strong>에 끝나요. 그때 요금제가 시작되고, 등록된 카드로 <strong>{amount}</strong>이 결제되며, 이후 매달 결제돼요.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "동료들이 한 걸음 앞에 있어요",
-            "headingNamed": "{brand} {days}일 체험이 기다리고 있어요",
             "heading": "{brand} {days}일 체험이 기다리고 있어요",
             "body": "답변은 저장되어 있고 워크스페이스도 준비됐어요. {days}일 체험을 시작하면 Chief of Staff가 첫 동료를 함께 만들어 줘요.",
             "button": "무료 체험 시작",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "카드 없이 {days}일 동안 체험해 보세요",
-            "headingNamed": "{days}일 동안 {brand} 체험, 카드 없이",
             "heading": "{days}일 동안 {brand} 체험, 카드 없이",
             "body": "지금 카드 없이 {days}일 체험을 시작하세요. Chief of Staff가 첫 동료를 함께 만들어 주고, 아무것도 결제되지 않아요.",
             "button": "카드 없이 체험 시작하기",

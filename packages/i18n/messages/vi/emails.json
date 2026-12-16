@@ -280,7 +280,6 @@
         "endsOn": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{date}</strong>. Để các coworker của bạn tiếp tục chạy, hãy kích hoạt gói đăng ký tại đây: chỉ mất một phút, trên trang bảo mật của Stripe. Nếu không, workspace sẽ bị tạm dừng 2 giờ sau khi bản dùng thử kết thúc.",
         "nothingDeleted": "Không có gì bị xóa: các coworker và mọi thứ họ biết được lưu đến {keptUntil}, và khi đăng ký, mọi thứ sẽ trở về đúng như bạn để lại.",
         "button": "Kích hoạt gói đăng ký của tôi",
-        "footnote": "Không định tiếp tục? Hãy hủy trước {date} trong Thanh toán, ở menu workspace, và bạn sẽ không bị trừ tiền.",
         "card": {
             "heading": "Gói của bạn bắt đầu vào ngày mai",
             "chargeWithAmount": "Bản dùng thử của <strong>{workspace}</strong> kết thúc vào <strong>{when}</strong>. Khi đó gói của bạn bắt đầu: <strong>{amount}</strong> sẽ được trừ vào thẻ đã lưu, rồi hằng tháng.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Các coworker của bạn chỉ còn cách một bước",
-            "headingNamed": "Bản dùng thử {brand} {days} ngày đang chờ bạn",
             "heading": "Bản dùng thử {brand} {days} ngày đang chờ bạn",
             "body": "Câu trả lời của bạn đã được lưu và workspace đã sẵn sàng: hãy bắt đầu bản dùng thử {days} ngày và Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên.",
             "button": "Bắt đầu dùng thử miễn phí",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "{days} ngày để thử, không cần thẻ",
-            "headingNamed": "Dùng thử {brand} {days} ngày, không cần thẻ",
             "heading": "Dùng thử {brand} {days} ngày, không cần thẻ",
             "body": "Bắt đầu ngay bản dùng thử {days} ngày, không cần thẻ: Chief of Staff sẽ cùng bạn tạo những coworker đầu tiên, và sẽ không bị trừ khoản nào.",
             "button": "Bắt đầu dùng thử không cần thẻ",

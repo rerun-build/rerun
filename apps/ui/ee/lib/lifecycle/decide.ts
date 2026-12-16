@@ -82,8 +82,9 @@ export type LifecycleSnapshot = TrialCalendarFacts & {
     planInterval: 'monthly' | 'yearly' | 'lifetime' | null
     // When the lifetime deal was redeemed on this workspace, for a lifetime plan.
     lifetimeSince: Date | null
-    // Whether this account looks like an agency: the line of work picked at onboarding is an agency, a
-    // freelance or a consultancy, or the person is in two workspaces or more.
+    // Whether this account builds for clients: a line of work that does (agency, freelance,
+    // consultancy, software), and a sign of clients: two workspaces started or more, or "yes" to the
+    // question of the onboarding.
     agencySignal: boolean
     // Whether the person runs or belongs to an organization, the white label's way in.
     inOrganization: boolean

@@ -154,7 +154,7 @@ export function sendConnectAiEmail(recipient: Recipient, input: { agentName: str
     return deliver(recipient, 'connect_ai', translatorFor(recipient)('subjects.connectAi'), React.createElement(ConnectAi, { ...input, ...frameOf(recipient) }))
 }
 
-export function sendCardAbandonedEmail(recipient: Recipient, input: { variant: 'reminder' | 'cardless'; firstName: string | null; actionUrl: string }): Promise<SendEmailResult> {
+export function sendCardAbandonedEmail(recipient: Recipient, input: { variant: 'reminder' | 'cardless'; actionUrl: string }): Promise<SendEmailResult> {
     const key = input.variant === 'reminder' ? 'card_abandoned_1h' : 'card_abandoned_24h'
     const subject = input.variant === 'reminder' ? translatorFor(recipient)('subjects.cardAbandonedReminder') : translatorFor(recipient)('subjects.cardAbandonedCardless', { days: TRIAL_DAYS })
     return deliver(recipient, key, subject, React.createElement(CardAbandoned, { ...input, ...frameOf(recipient) }))

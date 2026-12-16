@@ -120,8 +120,6 @@ export async function verifyPhoneChangeCodeAction(input: z.input<typeof signInSc
     return result.ok ? result : refused(result.error)
 }
 
-// "Later" on the prompt that asks for the number: it does not come back. The row is the account's
-// own, created here when it has none yet, and only this column is written.
 // The trial's WhatsApp messages go to the member who started it: the prompt asks only them. A member
 // list the browser cannot read (each person sees their own row), so the server answers.
 export async function isTrialOwnerAction(): Promise<boolean> {
@@ -134,6 +132,8 @@ export async function isTrialOwnerAction(): Promise<boolean> {
     }
 }
 
+// "Later" on the prompt that asks for the number: it does not come back. The row is the account's
+// own, created here when it has none yet, and only this column is written.
 export async function dismissPhonePromptAction(): Promise<PhoneActionResult> {
     const account = await signedInAccount()
     if (!account) return signInFirst()

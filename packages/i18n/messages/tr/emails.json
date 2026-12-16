@@ -280,7 +280,6 @@
         "endsOn": "<strong>{workspace}</strong> deneme süresi <strong>{date}</strong> tarihinde bitiyor. Coworker'larınızın çalışmaya devam etmesi için aboneliğinizi buradan etkinleştirin: Stripe'ın güvenli sayfasında bir dakika sürer. Etkinleştirmezseniz çalışma alanınız deneme bittikten 2 saat sonra duraklatılır.",
         "nothingDeleted": "Hiçbir şey silinmez: coworker'larınız ve bildikleri her şey {keptUntil} tarihine kadar saklanır; abone olursanız her şey tam bıraktığınız gibi geri gelir.",
         "button": "Aboneliğimi etkinleştir",
-        "footnote": "Devam etmeyi düşünmüyor musunuz? {date} tarihinden önce çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, hiçbir ücret alınmaz.",
         "card": {
             "heading": "Planınız yarın başlıyor",
             "chargeWithAmount": "<strong>{workspace}</strong> deneme süreniz <strong>{when}</strong> tarihinde bitiyor. Planınız o zaman başlar: kayıtlı karttan <strong>{amount}</strong> tahsil edilir, sonra her ay.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Coworker'larınız bir adım uzakta",
-            "headingNamed": "{brand} {days} günlük denemeniz sizi bekliyor",
             "heading": "{brand} {days} günlük denemeniz sizi bekliyor",
             "body": "Yanıtlarınız kaydedildi ve çalışma alanınız hazır: {days} günlük denemenizi başlatın, Chief of Staff'ınız ilk coworker'larınızı sizinle birlikte oluştursun.",
             "button": "Ücretsiz denememi başlat",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "Kartsız denemek için {days} gün",
-            "headingNamed": "{brand} ürününü {days} gün deneyin, kart gerekmez",
             "heading": "{brand} ürününü {days} gün deneyin, kart gerekmez",
             "body": "{days} günlük denemenizi şimdi başlatın, kart gerekmez: Chief of Staff'ınız ilk coworker'larınızı sizinle birlikte oluşturur ve hiçbir ücret alınmaz.",
             "button": "Denememi kartsız başlat",

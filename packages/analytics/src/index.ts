@@ -33,8 +33,8 @@ export function expertDistinctId(expert: { id: string; email?: string | null }):
     return expert.email?.trim().toLowerCase() || `expert:${expert.id}`
 }
 
-// A phone number typed to sign in, the one the wall asks of an account that already exists, or the
-// one an account moves to from its settings.
+// A phone number typed to sign in, the one the prompt asks a trial owner for after their first
+// coworker, or the one an account moves to from its settings.
 export type PhoneVerificationContext = 'sign_in' | 'prompt' | 'settings'
 export type CaptchaProvider = 'turnstile' | 'hcaptcha'
 export type PhoneDeliveryStatus = 'sent' | 'delivered' | 'undelivered' | 'failed' | 'verified'

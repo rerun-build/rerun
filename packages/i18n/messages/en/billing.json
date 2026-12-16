@@ -24,7 +24,6 @@
         "cancel.milestones.youStay": "Short label under today's calendar tile on a timeline.",
         "cancel.offer.pause.claim": "Button of the cancel flow: pause the paid plan for {count} months. {date} is the short date it comes back and is billed again, e.g. 'Feb 12'.",
         "cancel.offer.pause.terms": "{startsOn} is the short date the paid period ends and the pause begins.",
-        "cancel.offer.trialHalf.terms": "{full} is the full monthly price, {fullFrom} the date it applies from, {endsOn} the end of the trial.",
         "cancel.saved.title": "{date}: until when the archived workspace (memories, files) is kept.",
         "cancel.sunk.agentsCaption": "Under a big figure like '3 agents'.",
         "cancel.sunk.paidCaption": "Under a big dollar amount: the part of this month the customer already paid for.",

@@ -17,8 +17,8 @@ export interface TrustpilotInviteProps {
 }
 
 /**
- * A review on Trustpilot, asked of every customer at the same moment of their plan, whatever they
- * think of it: no reward, and nothing that steers the review either way.
+ * A review on Trustpilot, asked of a customer who uses Rerun most days: no reward, and nothing that
+ * steers the review either way.
  */
 export default function TrustpilotInvite({ firstName, reviewUrl, appUrl, unsubscribeUrl, locale, brand }: TrustpilotInviteProps) {
   const t = emailTranslator(locale, brand?.name);

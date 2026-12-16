@@ -163,12 +163,12 @@ export const ONBOARDING_PREVIEWS: EmailPreview[] = [
     id: "card-abandoned/reminder",
     group: "Before the trial",
     label: "An hour after the card screen",
-    element: <CardAbandoned variant="reminder" firstName="Ada" actionUrl={APP_URL} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+    element: <CardAbandoned variant="reminder" actionUrl={APP_URL} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
   {
     id: "card-abandoned/cardless",
     group: "Before the trial",
     label: "A day after the card screen, without a card",
-    element: <CardAbandoned variant="cardless" firstName={null} actionUrl={`${APP_URL}/go/token`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+    element: <CardAbandoned variant="cardless" actionUrl={`${APP_URL}/go/token`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
 ];

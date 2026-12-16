@@ -79,7 +79,7 @@ export function alertSampleUrl(name: AlertSample): string {
   return `${ASSET_ORIGIN}/email/alert/${name}.png?v=${ART_VERSION}`;
 }
 
-export type AlertSample = "question" | "approval" | "connector" | "failed" | "claude" | "key" | "credits" | "payment" | "portrait";
+export type AlertSample = "question" | "approval" | "connector" | "claude" | "key" | "credits" | "payment" | "portrait";
 
 // The previews cannot sign a board of their own (the secret lives with the app), so they show one
 // captured once from /og/board at the frame of a scene and kept as a flat file.

@@ -58,7 +58,6 @@ import { recordLifecycleEmail } from './store'
 import { DAYS_PER_STEP, REWARDED_STEPS, rewardsOf, type RewardedStepId } from '@/lib/onboarding/getting-started'
 import { firstWorkTool } from '@/lib/onboarding/work-tools'
 import { grantableTrialDays } from '@/lib/onboarding/trial-extension'
-import { selectMany } from '@/supabase/supabase-helpers'
 import type { UserRow, WorkspaceRow } from './discovery'
 
 type Client = SupabaseClient<Database>
@@ -175,7 +174,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
             const reminder = candidate.sequenceKey === 'card_abandoned_1h'
             const actionUrl = reminder ? appUrl : actionLinkUrl(appUrl, 'trial', candidate.userId, candidate.workspaceId, now)
-            return { send: () => sendCardAbandonedEmail(to, { variant: reminder ? 'reminder' : 'cardless', firstName: recipient.firstName, actionUrl }) }
+            return { send: () => sendCardAbandonedEmail(to, { variant: reminder ? 'reminder' : 'cardless', actionUrl }) }
         }
 
         case 'founder_note':
@@ -400,12 +399,11 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
 
         case 'connect_ai': {
             if (snapshot.stepsDone.has('ai_provider')) return { skip: 'AI already plugged in' }
-            const firstCoworker = await firstCoworkerName(supabase, candidate.workspaceId)
             const boardUrl = await banner('idle')
             return {
                 send: () =>
                     sendConnectAiEmail(to, {
-                        agentName: firstCoworker ?? t('teamInvite.fallbackAgent'),
+                        agentName: snapshot.firstAgent?.name ?? t('teamInvite.fallbackAgent'),
                         connectUrl: `${appUrl}/?panel=ai_providers`,
                         dayOnUs: trialDayOnUs(snapshot, workspace, 'ai_provider'),
                         boardUrl,
@@ -489,11 +487,6 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'payment_failed':
             return { skip: 'sent inline, never from the sweeper' }
     }
-}
-
-async function firstCoworkerName(supabase: Client, workspaceId: number): Promise<string | null> {
-    const { data } = await selectMany(supabase, 'agents', ['name'] as const, { workspace_id: workspaceId, kind: 'coworker' }, { column: 'created_at', ascending: true }, 1)
-    return data?.[0]?.name ?? null
 }
 
 // Whether doing this step still adds a trial day, as the checklist says it.

@@ -7,7 +7,7 @@
 // No 'server-only': the lifecycle emails that write these links are sent from Trigger.dev tasks.
 import { createHmac, timingSafeEqual } from 'node:crypto'
 
-export const ACTION_LINK_ACTIONS = ['checkout', 'trial', 'more_time'] as const
+const ACTION_LINK_ACTIONS = ['checkout', 'trial', 'more_time'] as const
 export type ActionLinkAction = (typeof ACTION_LINK_ACTIONS)[number]
 
 export type ActionLink = { action: ActionLinkAction; userId: string; workspaceId: number; expiresAt: number }

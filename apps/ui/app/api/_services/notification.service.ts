@@ -19,9 +19,8 @@ import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { isPresent } from '@/lib/notifications/presence'
 import { emailReasonSentence } from '@/lib/notifications/reason-copy'
-import { computeRecipients, isEmailedKind, needsOwnerFollow, wantsIncidentEmail, type EmailedKind, type IncidentKind, type NotificationReason, type NotificationRecipients, type RoutedEvent, type RoutedMember } from '@/lib/notifications/routing'
+import { computeRecipients, isEmailedKind, needsOwnerFollow, wantsIncidentEmail, type EmailedKind, type NotificationReason, type NotificationRecipients, type RoutedEvent, type RoutedMember } from '@/lib/notifications/routing'
 import { loadEmailRecipient } from '@/lib/email/recipient'
-import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerAlertBoard } from '@/lib/og/alert-crew'
 import { loadServiceCatalog } from '@/lib/templates/catalog'
 import { copyToShippedForemanRow, openForemanRoutineThread } from '@/lib/foreman/conversation'
@@ -479,7 +478,7 @@ async function emailIncident(supabase: ServiceRoleClient, context: IncidentConte
             to: recipient.email,
             kind,
             agentName: context.agentName,
-            message: incidentMessage(context.notification, await translatorFor(locale, 'chatErrors', brand.name)),
+            message: incidentMessage(context.notification),
             app,
             opensConversation: opensConversation(context.notification),
             reason: emailReasonSentence(reason, context.agentName, emailTranslator(locale, brand.name)),
@@ -506,12 +505,12 @@ type IncidentContent = { app: string | undefined; look: CoworkerLook | null; boa
 
 // The same picture and the same words of the catalog whoever the notification goes to, read by the
 // first email that leaves.
-function lazyContent(supabase: ServiceRoleClient, context: IncidentContext, kind: IncidentKind, brand: Brand): () => Promise<IncidentContent> {
+function lazyContent(supabase: ServiceRoleClient, context: IncidentContext, kind: EmailedKind, brand: Brand): () => Promise<IncidentContent> {
     let content: Promise<IncidentContent> | undefined
     return () => (content ??= loadContent(supabase, context, kind, brand))
 }
 
-async function loadContent(supabase: ServiceRoleClient, { workspaceId, boardAgentId, agentId, notification }: IncidentContext, kind: IncidentKind, brand: Brand): Promise<IncidentContent> {
+async function loadContent(supabase: ServiceRoleClient, { workspaceId, boardAgentId, agentId, notification }: IncidentContext, kind: EmailedKind, brand: Brand): Promise<IncidentContent> {
     const awaited = kind === 'connector' ? awaitedApp(notification) : {}
     const [catalog, { data: agent }] = await Promise.all([
         awaited.slug ? loadServiceCatalog(supabase, [awaited.slug]) : null,

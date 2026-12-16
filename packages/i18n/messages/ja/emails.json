@@ -280,7 +280,6 @@
         "endsOn": "<strong>{workspace}</strong>の無料トライアルは<strong>{date}</strong>に終了します。コワーカーを動かし続けるには、ここでサブスクリプションを有効にしてください。Stripeの安全なページで1分で完了します。有効にしないと、トライアル終了の2時間後にワークスペースが一時停止されます。",
         "nothingDeleted": "データは削除されません。コワーカーとその知識は{keptUntil}まで保存され、登録すれば離れたときのままの状態ですべて戻ります。",
         "button": "サブスクリプションを有効にする",
-        "footnote": "続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、請求は発生しません。",
         "card": {
             "heading": "プランは明日から始まります",
             "chargeWithAmount": "<strong>{workspace}</strong>のトライアルは<strong>{when}</strong>に終了します。そのときプランが始まり、登録済みのカードに<strong>{amount}</strong>が請求され、以降は毎月請求されます。",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "コワーカーまであと一歩です",
-            "headingNamed": "{brand}の{days}日間トライアルがお待ちしています",
             "heading": "{brand}の{days}日間トライアルがお待ちしています",
             "body": "回答は保存され、ワークスペースの準備もできています。{days}日間のトライアルを始めると、Chief of Staffが最初のコワーカーを一緒に作ります。",
             "button": "無料トライアルを始める",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "カード不要で{days}日間お試しください",
-            "headingNamed": "{brand}を{days}日間お試し、カード不要",
             "heading": "{brand}を{days}日間お試し、カード不要",
             "body": "カード不要で、今すぐ{days}日間のトライアルを始めましょう。Chief of Staffが最初のコワーカーを一緒に作ります。請求は一切発生しません。",
             "button": "カードなしでトライアルを始める",

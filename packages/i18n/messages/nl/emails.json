@@ -280,7 +280,6 @@
         "endsOn": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Activeer hier je abonnement zodat je coworkers blijven draaien: het duurt een minuut, op de beveiligde pagina van Stripe. Zonder abonnement wordt je workspace 2 uur na het einde van je proefperiode gepauzeerd.",
         "nothingDeleted": "Er wordt niets verwijderd: je coworkers en alles wat ze weten worden bewaard tot {keptUntil}, en met een abonnement komt alles precies zo terug als je het achterliet.",
         "button": "Mijn abonnement activeren",
-        "footnote": "Ga je niet door? Zeg vóór {date} op via Facturatie in je workspace-menu, dan wordt er niets afgeschreven.",
         "card": {
             "heading": "Je abonnement start morgen",
             "chargeWithAmount": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{when}</strong>. Dan start je abonnement: er wordt <strong>{amount}</strong> afgeschreven van de opgeslagen kaart, daarna elke maand.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Je coworkers zijn nog maar één stap verwijderd",
-            "headingNamed": "Je proefperiode van {days} dagen voor {brand} wacht op je",
             "heading": "Je proefperiode van {days} dagen voor {brand} wacht op je",
             "body": "Je antwoorden zijn bewaard en je workspace staat klaar: start je proefperiode van {days} dagen en je Chief of Staff bouwt samen met jou je eerste coworkers.",
             "button": "Start mijn gratis proefperiode",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "{days} dagen om te proberen, zonder kaart",
-            "headingNamed": "Probeer {brand} {days} dagen, zonder kaart",
             "heading": "Probeer {brand} {days} dagen, zonder kaart",
             "body": "Start nu je proefperiode van {days} dagen, zonder kaart: je Chief of Staff bouwt samen met jou je eerste coworkers, en er wordt niets afgeschreven.",
             "button": "Start mijn proefperiode zonder kaart",

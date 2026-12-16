@@ -280,7 +280,6 @@
         "endsOn": "Die Testphase von <strong>{workspace}</strong> endet am <strong>{date}</strong>. Damit deine Coworker weiterlaufen, aktiviere hier dein Abo: Das dauert eine Minute, auf der sicheren Seite von Stripe. Ohne Abo wird dein Workspace 2 Stunden nach Ende der Testphase pausiert.",
         "nothingDeleted": "Nichts wird gelöscht: Deine Coworker und alles, was sie wissen, sind bis {keptUntil} gespeichert, und mit einem Abo kommt alles genau so zurück, wie du es verlassen hast.",
         "button": "Mein Abo aktivieren",
-        "footnote": "Du willst nicht weitermachen? Kündige vor dem {date} unter Abrechnung in deinem Workspace-Menü, dann wird nichts berechnet.",
         "card": {
             "heading": "Dein Tarif startet morgen",
             "chargeWithAmount": "Die Testphase von <strong>{workspace}</strong> endet am <strong>{when}</strong>. Dann startet dein Tarif: <strong>{amount}</strong> werden von der hinterlegten Karte abgebucht, danach jeden Monat.",
@@ -414,7 +413,6 @@
     "cardAbandoned": {
         "reminder": {
             "preview": "Deine Coworker sind nur einen Schritt entfernt",
-            "headingNamed": "Deine {days}-tägige {brand}-Testphase wartet auf dich",
             "heading": "Deine {days}-tägige {brand}-Testphase wartet auf dich",
             "body": "Deine Antworten sind gespeichert und dein Workspace ist bereit: Starte deine {days}-tägige Testphase und dein Chief of Staff baut mit dir deine ersten Coworker.",
             "button": "Kostenlose Testphase starten",
@@ -422,7 +420,6 @@
         },
         "cardless": {
             "preview": "{days} Tage zum Ausprobieren, ohne Karte",
-            "headingNamed": "Teste {brand} {days} Tage lang, ohne Karte",
             "heading": "Teste {brand} {days} Tage lang, ohne Karte",
             "body": "Starte jetzt deine {days}-tägige Testphase, ohne Karte: Dein Chief of Staff baut mit dir deine ersten Coworker, und es wird nichts berechnet.",
             "button": "Meine Testphase ohne Karte starten",
