@@ -49,15 +49,15 @@ export type AcpUpdate =
     | { sessionUpdate: 'usage_update'; used: number; size: number; _meta?: { antigravity?: { turnUsage?: AcpTurnUsage } } }
     | { sessionUpdate: string; [key: string]: unknown }
 
-export type AcpPermissionOption = { optionId: string; name?: string; kind: 'allow_once' | 'allow_always' | 'reject_once' | 'reject_always' | string }
+type AcpPermissionOption = { optionId: string; name?: string; kind: 'allow_once' | 'allow_always' | 'reject_once' | 'reject_always' | string }
 export type AcpPermissionRequest = { sessionId: string; toolCall: AcpToolCall; options: AcpPermissionOption[] }
 export type AcpPermissionOutcome = { outcome: { outcome: 'selected'; optionId: string } | { outcome: 'cancelled' } }
 
 export type AcpStopReason = 'end_turn' | 'cancelled' | 'refusal' | 'max_tokens' | 'max_turn_requests' | string
 export type AcpPromptResult = { stopReason: AcpStopReason; usage?: AcpTurnUsage }
 
-export type AcpConfigOption = { id: string; category?: string; type?: string; currentValue?: string; options?: Array<{ value: string; name?: string }> }
-export type AcpTier = { id: string; name: string; upgradeUri?: string }
+type AcpConfigOption = { id: string; category?: string; type?: string; currentValue?: string; options?: Array<{ value: string; name?: string }> }
+type AcpTier = { id: string; name: string; upgradeUri?: string }
 export type AcpSession = {
     sessionId: string
     models?: { availableModels?: Array<{ modelId: string; name?: string }>; currentModelId?: string }
@@ -65,8 +65,8 @@ export type AcpSession = {
     _meta?: { antigravity?: { tier?: AcpTier } }
 }
 
-export type AcpHttpServer = { type: 'http'; name: string; url: string; headers: Array<{ name: string; value: string }> }
-export type AcpStdioServer = { name: string; command: string; args: string[]; env: Array<{ name: string; value: string }> }
+type AcpHttpServer = { type: 'http'; name: string; url: string; headers: Array<{ name: string; value: string }> }
+type AcpStdioServer = { name: string; command: string; args: string[]; env: Array<{ name: string; value: string }> }
 export type AcpMcpServer = AcpHttpServer | AcpStdioServer
 
 export type AcpSessionMeta = { antigravity: { systemPrompt?: { append: string }; eagerMcpServers?: string[] } }

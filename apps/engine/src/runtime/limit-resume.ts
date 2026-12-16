@@ -44,7 +44,8 @@ function readPlanLimitsNow(connection: LoadedConnection): Promise<void> {
 // `connectionIds`: every subscription the turn ran out on, the one it asked for and the backups it
 // moved to. `override` is what the turn asked for: once back, the run is served like any other, on
 // that plan if it is back or on a backup free by then.
-export type LimitPause = { agentId: string; sessionId: string; runId: string; connectionIds: string[]; override: ModelOverride | undefined; trigger: RunTrigger; pausedSince: string }
+// `modelOf` names the model a plan refused, where it is known: on a Google AI plan only its part of the plan is waited for.
+export type LimitPause = { agentId: string; sessionId: string; runId: string; connectionIds: string[]; modelOf?: Record<string, string>; override: ModelOverride | undefined; trigger: RunTrigger; pausedSince: string }
 
 // Written before the run lets go of the conversation, so a message sent right after it finds the
 // pause and lifts it. Returns the hour the run carries on at: the first of those plans to come back.
@@ -52,7 +53,7 @@ export async function pauseForLimit(pause: LimitPause): Promise<string> {
     const connections = (await Promise.all(pause.connectionIds.map(id => findConnection(id)))).filter(connection => connection !== null)
     await settledWithin(Promise.all(connections.map(readPlanLimitsNow)), PLAN_READ_WAIT_MS)
     const first = pause.connectionIds
-        .map(id => ({ id, endsAt: planLimitLatchEndsAt(id) }))
+        .map(id => ({ id, endsAt: planLimitLatchEndsAt(id, pause.modelOf?.[id]) }))
         .filter((latch): latch is { id: string; endsAt: number } => latch.endsAt !== null)
         .sort((a, b) => a.endsAt - b.endsAt)[0]
     const resumesAt = new Date(first?.endsAt ?? Date.now() + PROBE_FALLBACK_MS).toISOString()

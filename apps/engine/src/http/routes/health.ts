@@ -14,6 +14,7 @@ import { liveConnectionCount } from '../../remote/registry.js'
 import { machineResources } from '../../runtime/resources/monitor.js'
 import { sampledHoldingCommandCount } from '../../runtime/resources/background-commands.js'
 import { secretsHealth } from '../../secrets/keyring.js'
+import { agyRunsHere } from '../../runtime/agy-cli.js'
 
 export const healthRoutes = new Hono()
 
@@ -56,7 +57,7 @@ healthRoutes.get('/health', c => {
             ENGINE_CAPABILITY_CUSTOM_HEADERS,
             ENGINE_CAPABILITY_OPENAI_BASE_URL,
             ENGINE_CAPABILITY_GROK,
-            ENGINE_CAPABILITY_ANTIGRAVITY,
+            ...(agyRunsHere() ? [ENGINE_CAPABILITY_ANTIGRAVITY] : []),
             ENGINE_CAPABILITY_VAULT,
             ENGINE_CAPABILITY_VAULT_RENAME,
             ENGINE_CAPABILITY_VAULT_INSTANCE,

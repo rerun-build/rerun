@@ -3,7 +3,8 @@ import { randomBytes } from 'node:crypto'
 import { mkdir, rename, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { ANTIGRAVITY_CODE_MAX_LENGTH, DEFAULT_CONNECTION_MODELS, PROVIDER_LABELS } from '@rerun/contracts'
-import { agyHomeDir, agySignInDir } from '../config/paths.js'
+import { agyHomeDir, agySignInDir, connectionDir } from '../config/paths.js'
+import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
 import { agyAcpArgs, agyProcessEnv, ensureAgyInstalled } from '../runtime/agy-cli.js'
 import { AGY_EMAIL_KEY, AGY_REFRESH_KEY, lockAgyTokenFile, readAgyAccount } from './agy-auth.js'
@@ -16,10 +17,11 @@ import type { LoadedConnection } from './types.js'
 // code is bound to the process that printed the link (PKCE): the process waits with it, and a session
 // lost (expired, killed, the engine restarted) answers `expired`, so the screen asks for a new link.
 const LINK_TIMEOUT_MS = 30_000
-export const AGY_SIGN_IN_TTL_MS = 10 * 60_000
+const AGY_SIGN_IN_TTL_MS = 10 * 60_000
 const CODE_TIMEOUT_MS = 60_000
 const OUTPUT_CAP = 64 * 1024
-// A person signing in twice at once is plenty; more is something calling the route in a loop.
+// Each sign-in holds a process. Past this many, the oldest one nobody is finishing gives way: a link
+// asked again from a phone, a tab left open.
 const MAX_SESSIONS = 4
 
 export type AgySignInErrorCode = 'expired' | 'code_refused' | 'account_already_connected' | 'not_antigravity' | 'busy'
@@ -36,6 +38,8 @@ export class AgySignInError extends Error {
 type Session = { id: string; home: string; child: ChildProcess; output: string; exited: boolean; exitCode: number | null; expiresAt: number; submitting: boolean; timer: NodeJS.Timeout }
 
 const sessions = new Map<string, Session>()
+// Sign-ins between their call and their process (the CLI downloads on the first one): they count already.
+let starting = 0
 
 const ANSI = /\u001b\[[0-9;?]*[A-Za-z]/g
 const GOOGLE_LINK = /https:\/\/accounts\.google\.com\/o\/oauth2\/(?:v2\/)?auth\?[^\s"'<>]+/
@@ -88,8 +92,34 @@ function waitForLink(session: Session): Promise<string> {
 
 export type AgySignInStart = { signInId: string; verificationUrl: string; expiresAt: number }
 
+// Synchronous, so two starts at once never both take the last place.
+function takePlace(): void {
+    while (sessions.size + starting >= MAX_SESSIONS) {
+        const oldest = [...sessions.values()].filter(session => !session.submitting).sort((a, b) => a.expiresAt - b.expiresAt)[0]
+        if (!oldest) throw new AgySignInError('busy', 'Too many Google sign-ins in progress on this machine')
+        void forget(oldest)
+    }
+    starting++
+}
+
 export async function startAgySignIn(): Promise<AgySignInStart> {
-    if (sessions.size >= MAX_SESSIONS) throw new AgySignInError('busy', 'Too many Google sign-ins in progress on this machine')
+    takePlace()
+    let session: Session
+    try {
+        session = await spawnSignIn()
+    } finally {
+        starting--
+    }
+    try {
+        const link = await waitForLink(session)
+        return { signInId: session.id, verificationUrl: withAccountChooser(link), expiresAt: session.expiresAt }
+    } catch (error) {
+        await forget(session)
+        throw error
+    }
+}
+
+async function spawnSignIn(): Promise<Session> {
     const bin = await ensureAgyInstalled()
     const id = randomBytes(16).toString('hex')
     const home = agySignInDir(id)
@@ -113,13 +143,7 @@ export async function startAgySignIn(): Promise<AgySignInStart> {
         logger.warn({ err }, 'antigravity sign-in process failed')
     })
     sessions.set(id, session)
-    try {
-        const link = await waitForLink(session)
-        return { signInId: id, verificationUrl: withAccountChooser(link), expiresAt }
-    } catch (error) {
-        await forget(session)
-        throw error
-    }
+    return session
 }
 
 function liveSession(id: string): Session {
@@ -166,12 +190,13 @@ export async function finishAgySignIn(signInId: string, { code, connectionId, na
     if (session.submitting) throw new AgySignInError('busy', 'This code is already being checked')
     const value = code.trim()
     if (!value || value.length > ANTIGRAVITY_CODE_MAX_LENGTH || /[\u0000-\u001f\u007f]/.test(value)) throw new AgySignInError('code_refused', 'That is not a Google sign-in code')
-    if (connectionId) {
-        const existing = await getConnection(connectionId)
-        if (existing.config.provider !== 'antigravity') throw new AgySignInError('not_antigravity', 'This connection is not a Google AI plan')
-    }
+    // Before any wait: a second send of the same code (a paste and a click) is turned away, not run twice.
     session.submitting = true
     try {
+        if (connectionId) {
+            const existing = await getConnection(connectionId)
+            if (existing.config.provider !== 'antigravity') throw new AgySignInError('not_antigravity', 'This connection is not a Google AI plan')
+        }
         session.child.stdin?.write(`${value}\n`)
         const exitCode = await waitForExit(session)
         const account = exitCode === 0 ? await readAgyAccount(session.home) : null
@@ -192,9 +217,16 @@ export async function finishAgySignIn(signInId: string, { code, connectionId, na
             await updateConnectionKeys(connectionId, { set: keys, remove: [] })
             return getConnection(connectionId)
         }
-        const connection = await createConnection({ name: name ?? PROVIDER_LABELS.antigravity, provider: 'antigravity', models: DEFAULT_CONNECTION_MODELS.antigravity, extraModels: [], keys })
-        await adoptHome(session, connection.id)
-        return connection
+        // The folder is in place before the connection shows: nothing starts the CLI on a home about to be replaced.
+        const id = newId()
+        await mkdir(connectionDir(id), { recursive: true, mode: 0o700 })
+        try {
+            await adoptHome(session, id)
+            return await createConnection({ name: name ?? PROVIDER_LABELS.antigravity, provider: 'antigravity', models: DEFAULT_CONNECTION_MODELS.antigravity, extraModels: [], keys }, id)
+        } catch (error) {
+            await rm(connectionDir(id), { recursive: true, force: true }).catch(() => {})
+            throw error
+        }
     } finally {
         session.submitting = false
         if (sessions.get(session.id) === session && session.exited) void forget(session)

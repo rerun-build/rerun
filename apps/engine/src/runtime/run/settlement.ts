@@ -134,7 +134,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         costMicros = settlement.costMicros
         if (state.connection) {
             forgetCredentialRejected(state.connection.id)
-            clearPlanLimitLatch(state.connection.id)
+            clearPlanLimitLatch(state.connection.id, state.model)
         }
         outcome = pending ? { kind: 'done', awaitingHuman: true } : { kind: 'done' }
     } else if (settlement.kind === 'cancelled') {
@@ -179,7 +179,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     await closeOrForgetThread()
     void state.cliAuthP?.then(release => release(), () => {})
     const pausedUntil = pausedSince
-        ? await pauseForLimit({ agentId: state.agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), override, trigger, pausedSince }).catch(err => {
+        ? await pauseForLimit({ agentId: state.agent.id, sessionId, runId: run.id, connectionIds: [...tried].filter(id => id !== RERUN_CONNECTION_ID), modelOf: state.connection ? { [state.connection.id]: state.model } : {}, override, trigger, pausedSince }).catch(err => {
               logger.warn({ err, agent: state.agent.id, run: run.id }, 'pausing the run on the plan limit failed')
               return null
           })

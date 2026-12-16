@@ -13,7 +13,7 @@ import type { GrokSignInTarget } from './use-grok-device-auth'
 import type { CodeFlow } from './plan-connect/CodeInput'
 
 // `expired`: the machine let the sign-in go (ten minutes, a code refused): only a new link helps.
-export type AntigravitySignInPhase = CodeFlow['phase'] | 'expired'
+type AntigravitySignInPhase = CodeFlow['phase'] | 'expired'
 
 export type AntigravitySignIn = Omit<CodeFlow, 'phase'> & { phase: AntigravitySignInPhase; opening: boolean; start: () => Promise<void> }
 

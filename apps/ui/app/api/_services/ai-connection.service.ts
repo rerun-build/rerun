@@ -189,7 +189,7 @@ export async function isGrokOffered(conn: EngineConnection | null | undefined): 
 
 // A Google AI plan runs through Antigravity's CLI, which only an engine that announces it installs and
 // signs in. Offered without a machine yet, for the same reason as OpenCode.
-export async function isAntigravityOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+async function isAntigravityOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
     return !conn || (await supportsAntigravity(conn))
 }
 

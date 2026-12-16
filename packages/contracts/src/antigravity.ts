@@ -1,3 +1,5 @@
+import { z } from 'zod'
+
 // A Google AI plan runs through Antigravity's own CLI (`agy`), the way a ChatGPT plan runs through
 // Codex. The CLI names its models without a provider (`gemini-4-neon`, `claude-opus-5-5`), and those
 // names already belong to the Gemini API and to Claude: Rerun writes them `agy/<id>`, so a model of
@@ -45,3 +47,25 @@ export function antigravityWindowMeters(window: { kind: string; label: string | 
     if (antigravityQuotaGroup(model) === '3p') return window.label === AGY_THIRD_PARTY_WINDOW_LABEL
     return window.label === null || (window.kind === 'model' && window.label === modelName)
 }
+
+// Antigravity signs in on the box itself: `agy` prints a Google link, the person signs in and pastes
+// back the code Google shows, and only the CLI that printed the link can redeem it. `ticket` seals the
+// box's sign-in session to the person who started it; `expiresAt` (ms) is when the box lets it go.
+export const antigravitySignInStartSchema = z.object({ ticket: z.string(), verificationUrl: z.string(), expiresAt: z.number() })
+export type AntigravitySignInStart = z.infer<typeof antigravitySignInStartSchema>
+
+// The code Google shows, or the whole address of the page it is shown on: the CLI takes either.
+export const ANTIGRAVITY_CODE_MAX_LENGTH = 2048
+
+export const antigravitySignInFinishInputSchema = z.object({
+    ticket: z.string().min(1),
+    code: z
+        .string()
+        .trim()
+        .min(1)
+        .max(ANTIGRAVITY_CODE_MAX_LENGTH)
+        .refine(code => !/[\u0000-\u001f\u007f]/.test(code)),
+    connectionId: z.string().optional(),
+    name: z.string().trim().min(1).optional(),
+})
+export type AntigravitySignInFinishInput = z.infer<typeof antigravitySignInFinishInputSchema>

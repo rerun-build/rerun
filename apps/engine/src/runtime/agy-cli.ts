@@ -46,6 +46,11 @@ export function agyAsset(os = platform(), cpu = arch(), musl = os === 'linux' &&
     return null
 }
 
+// A machine Google publishes no CLI for runs Google AI only on a binary of its own (`RERUN_AGY_PATH`).
+export function agyRunsHere(): boolean {
+    return Boolean(env().RERUN_AGY_PATH) || agyAsset() !== null
+}
+
 export function installedAgyPath(version = AGY_VERSION): string {
     return join(agyToolsDir(version), BINARY)
 }

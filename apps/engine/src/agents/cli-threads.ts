@@ -44,3 +44,7 @@ export function forgetCliThread(agentId: string, sessionId: string): void {
 export function forgetCliThreadsOf(connectionId: string): void {
     for (const [key, thread] of threads) if (thread.connectionId === connectionId) threads.delete(key)
 }
+
+export function cliThreadIdsOf(connectionId: string): Set<string> {
+    return new Set([...threads.values()].filter(thread => thread.connectionId === connectionId).map(thread => thread.threadId))
+}

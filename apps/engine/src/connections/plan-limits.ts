@@ -183,20 +183,28 @@ export function spentPlanWindow(connectionId: string, model?: string): PlanLimit
 // PLAN_LIMIT_PROBE_MS, and the next due run is the probe.
 const PLAN_LIMIT_PROBE_MS = 30 * 60_000
 
-// Keyed by connection, and on a Google AI plan by the group of models that ran out as well: Gemini
-// keeps running when Claude's window is spent.
+// Keyed by connection, and on a Google AI plan by what ran out: the group of models (Gemini keeps
+// running when Claude's window is spent), or one model with a window of its own (Gemini 4 Argon on Ultra).
 const limitLatches = new Map<string, number>()
 
-const latchKey = (connectionId: string, model?: string): string => (model && isAgyModel(model) ? `${connectionId}#${antigravityQuotaGroup(model)}` : connectionId)
+const groupKey = (connectionId: string, model: string): string => `${connectionId}#${antigravityQuotaGroup(model)}`
+const ownKey = (connectionId: string, model: string): string => `${connectionId}#model:${model}`
+
+// The keys that hold `model`: on a Google AI plan its group and its own window, elsewhere the connection.
+const keysOf = (connectionId: string, model: string | undefined): string[] => (model && isAgyModel(model) ? [groupKey(connectionId, model), ownKey(connectionId, model)] : [connectionId])
 
 const latchKeysOf = (connectionId: string): string[] => [...limitLatches.keys()].filter(key => key === connectionId || key.startsWith(`${connectionId}#`))
 
+// A model refused on its own window is held alone: the rest of its group still has room. A reading
+// not in yet holds the whole group, the safe side, until the probe.
 export function armPlanLimitLatch(connectionId: string, now = Date.now(), model?: string): void {
-    limitLatches.set(latchKey(connectionId, model), now)
+    if (!model || !isAgyModel(model)) return void limitLatches.set(connectionId, now)
+    limitLatches.set(spentPlanWindow(connectionId, model)?.kind === 'model' ? ownKey(connectionId, model) : groupKey(connectionId, model), now)
 }
 
-export function clearPlanLimitLatch(connectionId: string): void {
-    for (const key of latchKeysOf(connectionId)) limitLatches.delete(key)
+// A run that went through frees what it ran on, and nothing else of the plan.
+export function clearPlanLimitLatch(connectionId: string, model?: string): void {
+    for (const key of model ? keysOf(connectionId, model) : latchKeysOf(connectionId)) limitLatches.delete(key)
 }
 
 function latchEndsAt(key: string, connectionId: string, model: string | undefined): number | null {
@@ -208,9 +216,9 @@ function latchEndsAt(key: string, connectionId: string, model: string | undefine
 
 // With a model, when that model can run again; without one, when the first held part of the plan does.
 export function planLimitLatchEndsAt(connectionId: string, model?: string): number | null {
-    if (model) return latchEndsAt(latchKey(connectionId, model), connectionId, model)
-    const ends = latchKeysOf(connectionId).map(key => latchEndsAt(key, connectionId, undefined)).filter((end): end is number => end !== null)
-    return ends.length ? Math.min(...ends) : null
+    const ends = (model ? keysOf(connectionId, model) : latchKeysOf(connectionId)).map(key => latchEndsAt(key, connectionId, model)).filter((end): end is number => end !== null)
+    if (!ends.length) return null
+    return model ? Math.max(...ends) : Math.min(...ends)
 }
 
 export function isPlanLimitLatched(connectionId: string, now = Date.now(), model?: string): boolean {

@@ -201,4 +201,29 @@ describe('a Google AI plan out of one group of models', () => {
         expect(isPlanLimitLatched(id)).toBe(false)
         forgetPlanLimits(id)
     })
+
+    it('keeps Claude held when a Gemini run goes through', () => {
+        recordPlanLimits(id, spentClaude)
+        armPlanLimitLatch(id, Date.now(), 'agy/claude-opus-5-5')
+        clearPlanLimitLatch(id, 'agy/gemini-4-neon')
+        expect(isPlanLimitLatched(id, Date.now(), 'agy/claude-opus-5-5')).toBe(true)
+        clearPlanLimitLatch(id, 'agy/claude-sonnet-5-5')
+        expect(isPlanLimitLatched(id, Date.now(), 'agy/claude-opus-5-5')).toBe(false)
+        forgetPlanLimits(id)
+    })
+
+    it('holds only the Gemini model whose own window ran out', () => {
+        recordPlanLimits(id, [
+            { kind: 'session', label: null, usedPercent: 20, resetsAt: '2099-12-16T15:00:00.000Z' },
+            { kind: 'model', label: 'Gemini 4 Argon', usedPercent: 100, resetsAt: '2099-12-20T09:00:00.000Z' },
+        ])
+        armPlanLimitLatch(id, Date.now(), 'agy/gemini-4-argon')
+        expect(isPlanLimitLatched(id, Date.now(), 'agy/gemini-4-argon')).toBe(true)
+        expect(planLimitLatchEndsAt(id, 'agy/gemini-4-argon')).toBe(Date.parse('2099-12-20T09:00:00.000Z'))
+        expect(isPlanLimitLatched(id, Date.now(), 'agy/gemini-4-neon')).toBe(false)
+        clearPlanLimitLatch(id, 'agy/gemini-4-neon')
+        expect(isPlanLimitLatched(id, Date.now(), 'agy/gemini-4-argon')).toBe(true)
+        clearPlanLimitLatch(id)
+        forgetPlanLimits(id)
+    })
 })

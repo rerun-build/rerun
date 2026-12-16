@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 
 process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-agy-bridge-'))
 
-const { afterEach, describe, expect, it } = await import('vitest')
+const { afterEach, describe, expect, it, vi } = await import('vitest')
 const { tool } = await import('ai')
 const { z } = await import('zod')
 const { Client } = await import('@modelcontextprotocol/sdk/client/index.js')
@@ -12,12 +12,15 @@ const { StreamableHTTPClientTransport } = await import('@modelcontextprotocol/sd
 const { AGY_RESULT_MAX_BYTES, AGY_WAIT_TOOL, charsWithinBytes, serveAgyBridge } = await import('./agy-bridge.js')
 const { mkdir } = await import('node:fs/promises')
 const { workspaceDir } = await import('../config/paths.js')
+const { saveToolResult, toolResultReadTool, TOOL_RESULT_READ_TOOL } = await import('./builtin/tool-result-file.js')
 
 const AGENT = 'bridge-agent'
 await mkdir(workspaceDir(AGENT), { recursive: true })
 
 let gate: () => void = () => {}
+let aborted: unknown = null
 const tools = {
+    ...toolResultReadTool(AGENT),
     echo: tool({ description: 'Echo the text.', inputSchema: z.object({ text: z.string() }), execute: async ({ text }) => ({ echoed: text }) }),
     long: tool({ description: 'A long answer.', inputSchema: z.object({}), execute: async () => `${'é'.repeat(20_000)}END` }),
     slow: tool({ description: 'Waits for the test.', inputSchema: z.object({ reason: z.string().optional() }), execute: (): Promise<string> => new Promise<string>(resolve => (gate = () => resolve('slow done'))) }),
@@ -25,6 +28,17 @@ const tools = {
         throw new Error('it broke')
     } }),
     shot: tool({ description: 'A screenshot.', inputSchema: z.object({}), execute: async () => ({ screenshotId: 'shot-1' }) }),
+    stuck: tool({
+        description: 'Runs until it is stopped.',
+        inputSchema: z.object({}),
+        execute: (_input, { abortSignal }): Promise<string> =>
+            new Promise<string>(resolve =>
+                abortSignal?.addEventListener('abort', () => {
+                    aborted = abortSignal.reason
+                    resolve('stopped')
+                }),
+            ),
+    }),
 }
 
 const closers: Array<() => Promise<void>> = []
@@ -50,8 +64,8 @@ describe('the MCP server of Rerun tools for Antigravity', () => {
     it('lists the tools with their schemas and the wait tool', async () => {
         const { client } = await connect()
         const { tools: listed } = await client.listTools()
-        expect(listed.map(t => t.name)).toEqual(['echo', 'long', 'slow', 'failing', 'shot', AGY_WAIT_TOOL])
-        expect(listed[0]!.inputSchema).toMatchObject({ type: 'object', properties: { text: { type: 'string' } }, required: ['text'] })
+        expect(listed.map(t => t.name)).toEqual([TOOL_RESULT_READ_TOOL, 'echo', 'long', 'slow', 'failing', 'shot', 'stuck', AGY_WAIT_TOOL])
+        expect(listed[1]!.inputSchema).toMatchObject({ type: 'object', properties: { text: { type: 'string' } }, required: ['text'] })
     })
 
     it('runs a tool and answers its result', async () => {
@@ -86,6 +100,22 @@ describe('the MCP server of Rerun tools for Antigravity', () => {
         const { client } = await connect()
         const result = await client.callTool({ name: 'shot', arguments: {} })
         expect((result.content as Array<{ type: string }>).map(part => part.type)).toEqual(['text', 'image'])
+    })
+
+    it('reads a saved result in pages that pass whole, whatever the bytes of a character', async () => {
+        const { client } = await connect()
+        const saved = await saveToolResult(AGENT, 'web_fetch', `${'é'.repeat(30_000)}END`)
+        const page = textOf(await client.callTool({ name: TOOL_RESULT_READ_TOOL, arguments: { saved, offset: 0 } }))
+        expect(Buffer.byteLength(page)).toBeLessThanOrEqual(AGY_RESULT_MAX_BYTES)
+        expect(page).not.toContain('Cut at')
+        expect(page).toMatch(/\[Characters 0 to \d+ of 30003 of the result saved at .*: read on with tool_result_read from offset \d+\.\]$/)
+    })
+
+    it('stops a call still running when the turn ends', async () => {
+        const { bridge, client } = await connect(50)
+        expect(textOf(await client.callTool({ name: 'stuck', arguments: {} }))).toContain('stuck is still running')
+        await bridge.close()
+        await vi.waitFor(() => expect(aborted).toBeInstanceOf(Error))
     })
 
     it('refuses a request without its token', async () => {

@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { featureRequestSendSchema } from './chat-hitl.js'
 import { hubForemanSideQuestionRequestSchema, hubSideQuestionRequestSchema, sideQuestionErrorSchema, sideQuestionReplySchema } from './chat-side-question.js'
+import { antigravitySignInFinishInputSchema, antigravitySignInStartSchema } from './antigravity.js'
 import { agentKeysListSchema, createCoworkerSchema, createdCoworkerSchema, updateAgentKeysSchema, updateCoworkerSchema } from './agent.js'
 import { accountDeletionStatusSchema, appSessionSchema, backupCodeRequestSchema, deleteAccountRequestSchema, emailCodePreparedSchema, emailCodeRequestSchema, passkeyAloneSignInRequestSchema, passkeyOptionsSchema, passkeySignInRequestSchema, phoneCodeRequestSchema, phoneCodeSentSchema, phoneSignInRequestSchema, raisedSessionSchema, signInRefusalSchema } from './app-auth.js'
 import { agentViewSchema, boardAgentSchema, boxSchema, coworkerEmailViewSchema, workspaceSummarySchema } from './board.js'
@@ -23,8 +24,6 @@ import {
     grokSignInPollInputSchema,
     grokSignInPollSchema,
     grokSignInStartSchema,
-    antigravitySignInStartSchema,
-    antigravitySignInFinishInputSchema,
     connectionUsageSchema,
     modelPinInputSchema,
     modelPinsSchema,

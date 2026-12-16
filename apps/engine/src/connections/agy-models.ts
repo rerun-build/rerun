@@ -3,6 +3,7 @@ import { agyHost } from '../agents/acp/host.js'
 import { logger } from '../lib/logger.js'
 import { ensureAgyAuth } from './agy-auth.js'
 import { recordAgySession } from './agy-account.js'
+import { onAgyHomeReplaced, onConnectionDeleting } from './connection-hooks.js'
 import type { LoadedConnection } from './types.js'
 
 const STALE_AFTER_MS = 24 * 60 * 60_000
@@ -38,6 +39,10 @@ export function refreshStaleAgyModels(connections: LoadedConnection[]): void {
     }
 }
 
-export function forgetAgyModelsAttempt(connectionId: string): void {
+// A connection removed or signed in again on another account has its models read afresh.
+async function forgetAgyModelsAttempt(connectionId: string): Promise<void> {
     attemptedAt.delete(connectionId)
 }
+
+onConnectionDeleting(forgetAgyModelsAttempt)
+onAgyHomeReplaced(forgetAgyModelsAttempt)

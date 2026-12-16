@@ -110,7 +110,7 @@ version the folder is at against the one this build takes it to.
   run, `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
-  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections), `vault`, `vault.rename` (a
+  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections; absent on a machine Google publishes no CLI for, unless `RERUN_AGY_PATH` names one), `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
@@ -645,8 +645,9 @@ The connection keeps the refresh token in `.env` (`ANTIGRAVITY_OAUTH_REFRESH_TOK
 it runs: the CLI's token file (chmod 600, written back from `.env` when it is missing), its settings
 and its conversations. Every process gets an emptied environment (no variable of the engine), its
 updater off and its telemetry off. A refresh token the CLI was handed since is copied back to `.env`
-after each run. `DELETE /connections/:id` stops its process, removes the folder and revokes the
-refresh token at `https://oauth2.googleapis.com/revoke`, best effort.
+after each run. `DELETE /connections/:id` stops its process and removes the folder with the token.
+It does not revoke the token at Google: a revocation ends the grant of Antigravity's own client, so it
+would also sign the person out of Antigravity on their own computer.
 
 A run goes through `agy acp`, one process per connection (closed after 5 minutes without a session),
 over the Agent Client Protocol:

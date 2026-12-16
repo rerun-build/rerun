@@ -119,8 +119,11 @@ export function AntigravitySignIn({ phase, error, code, onCode, onOpenGoogle, on
                     {
                         title: t('signInStep'),
                         body: (
-                            <View style={{ alignSelf: 'flex-start' }}>
-                                <Button label={phase === 'expired' ? t('newLink') : opened ? t('openAgain') : t('open')} variant={opened ? 'outline' : 'default'} icon={<ProviderLogo provider="google" size={16} />} onPress={onOpenGoogle} disabled={busy || linked} />
+                            <View style={{ gap: spacing.sm }}>
+                                <View style={{ alignSelf: 'flex-start' }}>
+                                    <Button label={phase === 'expired' ? t('newLink') : opened ? t('openAgain') : t('open')} variant={opened ? 'outline' : 'default'} icon={<ProviderLogo provider="google" size={16} />} onPress={onOpenGoogle} disabled={busy || linked} />
+                                </View>
+                                {!opened && <ErrorLine error={error} />}
                             </View>
                         ),
                     },
@@ -133,7 +136,7 @@ export function AntigravitySignIn({ phase, error, code, onCode, onOpenGoogle, on
                                     <Button label={t('paste')} symbol="clipboard-paste" variant={code.trim() ? 'outline' : 'default'} onPress={onPaste} disabled={busy || !opened} />
                                     {code.trim() !== '' && <Button label={t('connect')} onPress={onSubmit} loading={busy} disabled={!opened} />}
                                 </View>
-                                <ErrorLine error={error} />
+                                {opened && <ErrorLine error={error} />}
                             </View>
                         ),
                     },

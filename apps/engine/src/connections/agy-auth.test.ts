@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-agy-auth-'))
 const { afterEach, beforeEach, describe, expect, it, vi } = await import('vitest')
 const { mkdir, readFile, rm, stat, writeFile } = await import('node:fs/promises')
 const { connectionConfigSchema } = await import('@rerun/contracts')
-const { ensureAgyAuth, parseAgyTokenFile, revokeAgyToken, syncAgyAuth } = await import('./agy-auth.js')
+const { ensureAgyAuth, parseAgyTokenFile, syncAgyAuth } = await import('./agy-auth.js')
 const { readEnvFile } = await import('../lib/env-file.js')
 const { agyHomeDir, agyStateDir, agyTokenPath, connectionDir, connectionEnvPath } = await import('../config/paths.js')
 
@@ -83,22 +83,5 @@ describe('syncAgyAuth', () => {
         await syncAgyAuth(held)
         await syncAgyAuth(null)
         expect(await readEnvFile(connectionEnvPath(ID))).toEqual({})
-    })
-})
-
-describe('revokeAgyToken', () => {
-    it('revokes the refresh token at Google', async () => {
-        const fetchMock = vi.spyOn(globalThis, 'fetch').mockResolvedValue(new Response('', { status: 200 }))
-        await revokeAgyToken({ ANTIGRAVITY_OAUTH_REFRESH_TOKEN: 'refresh-1' })
-        expect(fetchMock).toHaveBeenCalledWith('https://oauth2.googleapis.com/revoke', expect.objectContaining({ method: 'POST' }))
-        expect(String((fetchMock.mock.calls[0]![1] as RequestInit).body)).toBe('token=refresh-1')
-    })
-
-    it('never throws when Google is out of reach, and calls nobody without a token', async () => {
-        const fetchMock = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('offline'))
-        await expect(revokeAgyToken({ ANTIGRAVITY_OAUTH_REFRESH_TOKEN: 'r' })).resolves.toBeUndefined()
-        fetchMock.mockClear()
-        await revokeAgyToken({})
-        expect(fetchMock).not.toHaveBeenCalled()
     })
 })

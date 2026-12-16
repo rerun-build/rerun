@@ -13,7 +13,7 @@ export const AGY_EMAIL_KEY = 'ANTIGRAVITY_ACCOUNT_EMAIL'
 // What `agy` writes after a sign-in (1.5.32), and reads back at every start. An access token past its
 // expiry is renewed by the CLI from the refresh token, so a file written back from the connection
 // carries none.
-export type AgyTokenFile = {
+type AgyTokenFile = {
     token: { access_token: string; token_type: string; refresh_token: string; expiry: string; expires_in?: number }
     auth_method: string
     id_token_email: string
@@ -93,19 +93,4 @@ export async function syncAgyAuth(connection: LoadedConnection | null): Promise<
         await writeEnvFile(path, env)
     })
     logger.info({ connection: connection.id }, 'antigravity refresh token rotated by the CLI, synced back')
-}
-
-const GOOGLE_REVOKE_URL = 'https://oauth2.googleapis.com/revoke'
-
-// A deleted connection must not leave a sign-in alive at Google. Best effort: Google out of reach must
-// not hold the delete. The person can always revoke it at myaccount.google.com/permissions.
-export async function revokeAgyToken(env: Record<string, string>): Promise<void> {
-    const token = env[AGY_REFRESH_KEY]
-    if (!token) return
-    try {
-        const response = await fetch(GOOGLE_REVOKE_URL, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ token }), signal: AbortSignal.timeout(10_000) })
-        if (!response.ok && response.status !== 400) logger.warn({ status: response.status }, 'antigravity sign-in revocation refused')
-    } catch (err) {
-        logger.warn({ err }, 'antigravity sign-in revocation failed')
-    }
 }

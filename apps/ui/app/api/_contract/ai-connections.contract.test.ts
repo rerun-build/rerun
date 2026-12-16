@@ -1,147 +1,18 @@
+// Must stay the first import: it registers the mocks the modules imported below are bound to.
+import { ADA_PINS, LIFETIME_WORKSPACE, asMember, boxConnection, claude, claudeToken, codexApproved, engine, openDatabase, providerEndpoints, rerun, resetAiConnectionsContract, restoreAiConnectionsContract, state, withoutPlan } from './ai-connections-contract.harness'
 import { aiConnectionsViewSchema, mobileApi, MODEL_PINS_MAX, RERUN_MODELS, OPENCODE_DEFAULT_MODEL, type HubEndpoint } from '@rerun/contracts'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { z } from 'zod'
 
-import type { WorkspaceContext } from '@/app/api/_auth/ownership'
-import type { Database } from '@/app/api/database.types'
 import { CLAUDE_OAUTH } from '@/lib/engine/claude-oauth'
 import { CODEX_OAUTH } from '@/lib/engine/codex-oauth'
-import { forgetMachine } from '@/lib/engine/engine-memory'
-import { mintAntigravitySignIn, mintClaudeSignIn, mintCodexSignIn, mintGrokSignIn } from '@/lib/engine/sign-in-ticket'
-import { EngineRequestError } from '@/lib/engine/client/errors'
-import type { BoxConnection, CreateBoxConnectionInput } from '@/lib/engine/types'
-import { CONTRACT_WORKSPACE, callRoute, contractContext, expectContract } from '@/test/mobile-contract'
+import { mintClaudeSignIn, mintCodexSignIn, mintGrokSignIn } from '@/lib/engine/sign-in-ticket'
+import type { BoxConnection } from '@/lib/engine/types'
+import { callRoute, expectContract } from '@/test/mobile-contract'
 import { shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
-import { fakeSupabase, tableResolver, type FakeSupabase } from '@/test/supabase-fake'
 
-type Rows<T extends keyof Database['public']['Tables']> = Partial<Database['public']['Tables'][T]['Row']>[]
-type EngineClient = typeof import('@/lib/engine/client')
-
-// The AI providers screen of the app. The services run for real on a fake database; the machine is
-// replaced at its HTTP client, and Anthropic and OpenAI at their sign-in endpoints.
-const state = vi.hoisted(() => ({ db: null as FakeSupabase | null, ctx: null as WorkspaceContext | null }))
-const engine = vi.hoisted(() => ({
-    listConnections: vi.fn<EngineClient['listConnections']>(),
-    supportsOpencode: vi.fn<EngineClient['supportsOpencode']>(),
-    supportsCustomProvider: vi.fn<EngineClient['supportsCustomProvider']>(),
-    supportsGrok: vi.fn<EngineClient['supportsGrok']>(),
-    supportsAntigravity: vi.fn<EngineClient['supportsAntigravity']>(),
-    startAntigravitySignIn: vi.fn<EngineClient['startAntigravitySignIn']>(),
-    submitAntigravitySignInCode: vi.fn<EngineClient['submitAntigravitySignInCode']>(),
-    cancelAntigravitySignIn: vi.fn<EngineClient['cancelAntigravitySignIn']>(),
-    createConnection: vi.fn<EngineClient['createConnection']>(),
-    patchConnection: vi.fn<EngineClient['patchConnection']>(),
-    updateConnectionKeys: vi.fn<EngineClient['updateConnectionKeys']>(),
-    setBoxDefault: vi.fn<EngineClient['setBoxDefault']>(),
-    getConnectionUsage: vi.fn<EngineClient['getConnectionUsage']>(),
-    deleteConnection: vi.fn<EngineClient['deleteConnection']>(),
-}))
-const providerKeyProblem = vi.hoisted(() => vi.fn<typeof import('@/lib/engine/verify-provider-key').providerKeyProblem>())
-
-vi.mock('@/app/api/_auth/ownership', async importOriginal => {
-    const actual = await importOriginal<typeof import('@/app/api/_auth/ownership')>()
-    return {
-        ...actual,
-        requireWorkspaceContext: async () => state.ctx,
-        requireAdminContext: async () => {
-            if (state.ctx?.role !== 'admin') throw new actual.AuthorizationError(actual.ADMIN_ONLY)
-            return state.ctx
-        },
-    }
-})
-vi.mock('@/supabase/serviceRole', () => ({ createServiceRoleClient: () => state.db?.client }))
-vi.mock('@/supabase/server', async () => (await import('@/test/mobile-contract')).serverClientMock(state))
-// Rerun Cloud's plans, whatever the build resolves @rerun/cloud/billing to: a self-hosted install has
-// no plan to lack, so the no_plan refusal only exists there.
-vi.mock('@rerun/cloud/billing', async () => ({
-    ...(await vi.importActual<typeof import('@/ee/lib/billing/entitlement')>('@/ee/lib/billing/entitlement')),
-    ...(await vi.importActual<typeof import('@/ee/lib/billing/plans')>('@/ee/lib/billing/plans')),
-    BILLING_ENABLED: true,
-}))
-vi.mock('@/lib/engine/client', async importOriginal => ({ ...(await importOriginal<EngineClient>()), ...engine }))
-vi.mock('@/lib/engine/verify-provider-key', () => ({ providerKeyProblem }))
-// An empty pool, whichever side @rerun/cloud/engines resolves to.
-vi.mock('@rerun/cloud/engines', async importOriginal => ({
-    ...(await importOriginal<typeof import('@rerun/cloud/engines')>()),
-    claimPoolEngine: async () => ({ ok: false, raced: false, error: 'No machine is available right now, new ones are being prepared. Please try again in a few minutes.' }),
-}))
-
-function boxConnection(fields: Pick<BoxConnection, 'id' | 'name' | 'provider' | 'models'> & Partial<BoxConnection>): BoxConnection {
-    return { extraModels: [], createdAt: '2026-11-02T09:00:00.000Z', connected: true, credentialRejected: false, planLimits: null, cliModels: null, providerModels: null, discoveredModels: null, customHeaders: [], ...fields }
-}
-
-const rerun = boxConnection({ id: 'rerun', name: 'Rerun', provider: 'rerun', models: [RERUN_MODELS.balanced] })
-const claude = boxConnection({
-    id: 'cnx-claude',
-    name: 'Claude',
-    provider: 'claude',
-    models: ['claude-opus-5-5', 'claude-sonnet-4-6'],
-    planLimits: { windows: [{ kind: 'weekly', label: null, usedPercent: 42, resetsAt: '2026-11-24T08:00:00.000Z' }], capturedAt: '2026-11-19T08:00:00.000Z' },
-})
-const opencode = boxConnection({ id: 'cnx-oc', name: 'OpenCode', provider: 'opencode', models: [OPENCODE_DEFAULT_MODEL] })
-const custom = boxConnection({ id: 'cnx-custom', name: 'Ollama', provider: 'custom', models: ['qwen3:4b'], baseUrl: 'https://llm.atelier-nord.fr/v1', discoveredModels: [{ id: 'qwen3:4b', contextWindow: 32768 }] })
-
-const enginePool: Rows<'engine_pool'> = [{ id: 'pool-1', engine_host: 'box-001.rerun.internal', engine_api_key: 'key', provider_server_id: 'srv-1', claimed_by_workspace_id: 7 }]
-const workspace: Rows<'workspaces'>[number] = { id: 7, name: 'Atelier Nord', plan: 'pro', subscription_status: 'active', boxes_archived_at: null }
-// Ada keeps the Rerun model at the top of her pickers; a pin of a connection gone since stays saved.
-const ADA_PINS = [{ connectionId: 'rerun', model: RERUN_MODELS.balanced }, { connectionId: 'cnx-gone', model: 'gpt-5' }]
-const members: Rows<'workspace_members'> = [{ workspace_id: 7, user_id: 'user-ada', role: 'admin', pinned_models: ADA_PINS }]
-
-function openDatabase(overrides: { engine_pool?: Rows<'engine_pool'>; workspaces?: Rows<'workspaces'>; workspace_members?: Rows<'workspace_members'> } = {}, ctx: Partial<WorkspaceContext> = {}) {
-    forgetMachine(7)
-    const db = fakeSupabase(tableResolver({ engine_pool: enginePool, workspaces: [workspace], users: [], workspace_members: members, ...overrides }))
-    state.db = db
-    state.ctx = contractContext(db, { workspace: PRO_WORKSPACE, ...ctx })
-}
-
-// A paid plan comes with its month of Rerun credit; a lifetime plan with none (RER-498).
-const PRO_WORKSPACE = { ...CONTRACT_WORKSPACE, rerun_budget_micros: 10_000_000 }
-const LIFETIME_WORKSPACE = { ...CONTRACT_WORKSPACE, plan: 'lifetime', rerun_budget_micros: 0, rerun_used_micros: 0, rerun_topup_micros: 0 }
-
-// A workspace whose subscription ended: no machine yet, and none to claim.
-const withoutPlan = () => openDatabase({ engine_pool: [], workspaces: [{ ...workspace, subscription_status: 'canceled' }] })
-
-const asMember = () => openDatabase({}, { role: 'member', boxScope: 'assigned' })
-
-function providerEndpoints(answers: Record<string, () => Response>) {
-    vi.stubGlobal(
-        'fetch',
-        vi.fn<typeof fetch>(async input => {
-            const url = input instanceof Request ? input.url : String(input)
-            const answer = answers[url]
-            if (!answer) throw new Error(`Unexpected request to ${url}`)
-            return answer()
-        })
-    )
-}
-
-const claudeToken = () => Response.json({ access_token: 'sk-ant-oat01-access', refresh_token: 'sk-ant-ort01-refresh', expires_in: 28_800 })
-const codexApproved = { [CODEX_OAUTH.devicePollUrl]: () => Response.json({ authorization_code: 'ac_01', code_verifier: 'cv_01' }), [CODEX_OAUTH.tokenUrl]: () => Response.json({ access_token: 'codex-access', refresh_token: 'codex-refresh', id_token: '' }) }
-
-beforeEach(() => {
-    vi.clearAllMocks()
-    vi.stubEnv('MOBILE_OAUTH_TICKET_SECRET', 'contract-secret')
-    vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
-    vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '50')
-    openDatabase()
-    engine.listConnections.mockResolvedValue({ connections: [claude, opencode, custom, rerun], default: { connectionId: 'cnx-claude', model: 'claude-sonnet-4-6' }, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
-    engine.supportsOpencode.mockResolvedValue(true)
-    engine.supportsCustomProvider.mockResolvedValue(true)
-    engine.supportsGrok.mockResolvedValue(true)
-    engine.supportsAntigravity.mockResolvedValue(false)
-    engine.createConnection.mockImplementation(async (_conn, params: CreateBoxConnectionInput) => boxConnection({ id: `cnx-${params.provider}-2`, name: params.name, provider: params.provider, models: params.models }))
-    engine.patchConnection.mockImplementation(async (_conn, id, patch) => ({ ...claude, id, ...patch }))
-    engine.updateConnectionKeys.mockResolvedValue(['CLAUDE_CODE_OAUTH_TOKEN'])
-    engine.setBoxDefault.mockResolvedValue(undefined)
-    engine.getConnectionUsage.mockResolvedValue({ agents: [{ id: 'agent-scout', name: 'Scout' }], automations: [{ agentId: 'agent-scout', kind: 'schedule', slug: 'monday-leads' }], isBoxDefault: true })
-    engine.deleteConnection.mockResolvedValue({ agents: [{ id: 'agent-scout', name: 'Scout' }], automations: [], isBoxDefault: false })
-    providerKeyProblem.mockResolvedValue(null)
-})
-
-afterEach(() => {
-    vi.unstubAllEnvs()
-    vi.unstubAllGlobals()
-})
+beforeEach(resetAiConnectionsContract)
+afterEach(restoreAiConnectionsContract)
 
 describe('the AI providers of the mobile app', () => {
     it('lists every provider of the machine to a build that knows them all', async () => {
@@ -559,92 +430,6 @@ describe('the Grok sign-in of the mobile app', () => {
 
 // Every write on the providers is the admin's: a member reads the list and the usage, and gets the
 // 403 the app reads with the same schema as a missing plan.
-describe('the Google AI plan sign-in of the mobile app', () => {
-    const agy = boxConnection({ id: 'cnx-agy', name: 'Gemini', provider: 'antigravity', models: ['agy/gemini-4-hydrogen'] })
-    const refusedBy = (status: number, code: string) => new EngineRequestError(`engine ${status}`, status, { method: 'POST', path: '/connections/antigravity/sign-in/agy-session-1/code', body: { error: 'refused', code } })
-
-    beforeEach(() => {
-        engine.supportsAntigravity.mockResolvedValue(true)
-        engine.startAntigravitySignIn.mockResolvedValue({ signInId: 'agy-session-1', verificationUrl: 'https://accounts.google.com/o/oauth2/auth?prompt=consent+select_account', expiresAt: Date.now() + 600_000 })
-        engine.submitAntigravitySignInCode.mockResolvedValue(agy)
-    })
-
-    it('offers the plan on a machine that runs it, to a build that knows it', async () => {
-        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
-        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
-        const { GET } = await import('@/app/api/v1/ai-connections/route')
-        const view = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.9.0 (90)' }))) as z.infer<typeof aiConnectionsViewSchema>
-        expect(view.addable.map(entry => entry.provider)).toEqual(['claude', 'codex', 'grok', 'antigravity', 'opencode', 'anthropic', 'openai', 'google', 'openrouter', 'custom'])
-        expect(view.addable.find(entry => entry.provider === 'antigravity')).toMatchObject({ kind: 'plan', title: 'Google AI Pro or Ultra', suggestedName: 'Google AI', guide: null })
-        const older = (await expectContract(mobileApi.listAiConnections, await callRoute(GET, mobileApi.listAiConnections, { client: 'ios/1.8.0 (84)' }))) as z.infer<typeof aiConnectionsViewSchema>
-        expect(older.addable.map(entry => entry.provider)).not.toContain('antigravity')
-    })
-
-    it('starts the sign-in on the machine and hands the link out, the session sealed in the ticket', async () => {
-        const { POST } = await import('@/app/api/v1/ai-connections/antigravity/start/route')
-        const start = await expectContract(mobileApi.startAntigravitySignIn, await callRoute(POST, mobileApi.startAntigravitySignIn))
-        expect(start).toMatchObject({ ticket: expect.any(String), verificationUrl: 'https://accounts.google.com/o/oauth2/auth?prompt=consent+select_account', expiresAt: expect.any(Number) })
-        expect(JSON.stringify(start)).not.toContain('agy-session-1')
-    })
-
-    it('says the machine has to update first when its engine does not run the plan', async () => {
-        engine.supportsAntigravity.mockResolvedValue(false)
-        const { POST } = await import('@/app/api/v1/ai-connections/antigravity/start/route')
-        const res = await callRoute(POST, mobileApi.startAntigravitySignIn)
-        expect(await expectContract(mobileApi.startAntigravitySignIn, res, 400)).toMatchObject({ code: 'antigravityNeedsUpdate' })
-        expect(engine.startAntigravitySignIn).not.toHaveBeenCalled()
-    })
-
-    it('hands the code to the machine, which creates the connection, and gives back only its id', async () => {
-        const { POST } = await import('@/app/api/v1/ai-connections/antigravity/finish/route')
-        const ticket = mintAntigravitySignIn('user-ada', 7, { signInId: 'agy-session-1', expiresAt: Date.now() + 600_000 })
-        const done = await expectContract(mobileApi.finishAntigravitySignIn, await callRoute(POST, mobileApi.finishAntigravitySignIn, { body: { ticket, code: '4/0-code' } }))
-        expect(done).toEqual({ connectionId: 'cnx-agy' })
-        expect(engine.submitAntigravitySignInCode).toHaveBeenCalledWith(expect.anything(), 'agy-session-1', { code: '4/0-code', name: 'Google AI' })
-        expect(engine.createConnection).not.toHaveBeenCalled()
-    })
-
-    it.each([
-        [410, 'expired', 'antigravitySignInExpired'],
-        [400, 'code_refused', 'antigravityCodeRefused'],
-        [409, 'account_already_connected', 'antigravityAccountAlreadyConnected'],
-    ])('reads the machine answering %s %s as %s', async (status, engineCode, code) => {
-        engine.submitAntigravitySignInCode.mockRejectedValue(refusedBy(status, engineCode))
-        const { POST } = await import('@/app/api/v1/ai-connections/antigravity/finish/route')
-        const ticket = mintAntigravitySignIn('user-ada', 7, { signInId: 'agy-session-1', expiresAt: Date.now() + 600_000 })
-        const res = await callRoute(POST, mobileApi.finishAntigravitySignIn, { body: { ticket, code: '4/0-code' } })
-        expect(await expectContract(mobileApi.finishAntigravitySignIn, res, 400)).toMatchObject({ code })
-    })
-
-    it('refuses a ticket of another person, or one past its life, before the machine sees the code', async () => {
-        const { POST } = await import('@/app/api/v1/ai-connections/antigravity/finish/route')
-        const someoneElse = mintAntigravitySignIn('user-bob', 7, { signInId: 'agy-session-1', expiresAt: Date.now() + 600_000 })
-        expect((await callRoute(POST, mobileApi.finishAntigravitySignIn, { body: { ticket: someoneElse, code: '4/0-code' } })).status).toBe(400)
-        const expired = mintAntigravitySignIn('user-ada', 7, { signInId: 'agy-session-1', expiresAt: Date.now() + 5 })
-        await new Promise(resolve => setTimeout(resolve, 20))
-        const res = await callRoute(POST, mobileApi.finishAntigravitySignIn, { body: { ticket: expired, code: '4/0-code' } })
-        expect(await expectContract(mobileApi.finishAntigravitySignIn, res, 400)).toMatchObject({ code: 'antigravitySignInExpired' })
-        expect(engine.submitAntigravitySignInCode).not.toHaveBeenCalled()
-    })
-
-    it('signs an existing Google connection in again, and refuses to land on another provider', async () => {
-        engine.listConnections.mockResolvedValue({ connections: [claude, rerun, agy], default: null, backups: { backups: [], rerunCreditLastResort: false }, routes: { enabled: false, routes: [] } })
-        const { POST } = await import('@/app/api/v1/ai-connections/antigravity/finish/route')
-        const ticket = mintAntigravitySignIn('user-ada', 7, { signInId: 'agy-session-1', expiresAt: Date.now() + 600_000 })
-        expect(await expectContract(mobileApi.finishAntigravitySignIn, await callRoute(POST, mobileApi.finishAntigravitySignIn, { body: { ticket, code: '4/0-code', connectionId: 'cnx-agy' } }))).toEqual({ connectionId: 'cnx-agy' })
-        expect(engine.submitAntigravitySignInCode).toHaveBeenCalledWith(expect.anything(), 'agy-session-1', { code: '4/0-code', connectionId: 'cnx-agy' })
-        const res = await callRoute(POST, mobileApi.finishAntigravitySignIn, { body: { ticket, code: '4/0-code', connectionId: 'cnx-claude' } })
-        expect(await expectContract(mobileApi.finishAntigravitySignIn, res, 400)).toMatchObject({ code: 'signInOtherProvider' })
-    })
-
-    it('refuses a Google AI plan pasted as a key', async () => {
-        const { POST } = await import('@/app/api/v1/ai-connections/route')
-        const res = await callRoute(POST, mobileApi.createAiConnection, { body: { provider: 'antigravity', apiKey: 'refresh-token' } })
-        expect(res.status).toBe(400)
-        expect(engine.createConnection).not.toHaveBeenCalled()
-    })
-})
-
 describe('a member who does not run the workspace', () => {
     type Call = [string, HubEndpoint, () => Promise<Response>]
     const calls: Call[] = [

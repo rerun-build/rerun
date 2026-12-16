@@ -1,10 +1,11 @@
 import { spawn } from 'node:child_process'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { agyGeminiDir, agyHomeDir } from '../../config/paths.js'
+import { agyGeminiDir, agyHomeDir, agyStateDir } from '../../config/paths.js'
 import { onAgyHomeReplaced, onConnectionDeleting } from '../../connections/connection-hooks.js'
 import { logger } from '../../lib/logger.js'
-import { forgetCliThreadsOf } from '../cli-threads.js'
+import { bestEffort } from '@rerun/contracts'
+import { cliThreadIdsOf, forgetCliThreadsOf } from '../cli-threads.js'
 import { agyAcpArgs, agyProcessEnv, ensureAgyInstalled } from '../../runtime/agy-cli.js'
 import { AcpConnection, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpSessionMeta, type AcpUpdate, type AcpContentBlock } from './client.js'
 
@@ -42,7 +43,7 @@ const START_TIMEOUT_MS = 90_000
 
 // Sessions open in the same folder, empty: every `session/new` adds its folder to a list the process
 // keeps (AG#2302), and an AGENTS.md or GEMINI.md found there would become a second prompt.
-export const agyWorkDir = (home: string) => resolve(home, 'work')
+const agyWorkDir = (home: string) => resolve(home, 'work')
 
 async function writeAgents(home: string): Promise<void> {
     const dir = resolve(agyGeminiDir(home), 'config', 'agents')
@@ -51,11 +52,36 @@ async function writeAgents(home: string): Promise<void> {
     await mkdir(agyWorkDir(home), { recursive: true, mode: 0o700 })
 }
 
+// Antigravity keeps every session on disk, closed ones included: a database of 400 KB or more each
+// (1.5.32), one for every chat thread, one-shot call and model probe. One no thread of Rerun resumes,
+// left untouched a day, goes when a process starts; a session in use is written to all along.
+const SESSION_KEEP_MS = 24 * 60 * 60_000
+const SESSION_DB = /^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.db$/
+
+export async function pruneAgySessions(home: string, keep: ReadonlySet<string>, now = Date.now()): Promise<void> {
+    const state = agyStateDir(home)
+    const conversations = resolve(state, 'conversations')
+    for (const name of await readdir(conversations).catch(() => [])) {
+        const id = SESSION_DB.exec(name)?.[1]
+        if (!id || keep.has(id)) continue
+        const touched = await stat(resolve(conversations, name)).then(
+            info => info.mtimeMs,
+            () => now,
+        )
+        if (now - touched < SESSION_KEEP_MS) continue
+        await Promise.all([...['.db', '.db-wal', '.db-shm'].map(suffix => rm(resolve(conversations, `${id}${suffix}`), { force: true })), rm(resolve(state, 'brain', id), { recursive: true, force: true })])
+    }
+}
+
 const CLIENT_INFO = { name: 'rerun', title: 'Rerun', version: '1.0.0' }
 
 export class AgyHost {
     private connection: AcpConnection | null = null
     private starting: Promise<AcpConnection> | null = null
+    // Moves on with every stop: a process still starting from before it is let go once it is up.
+    private generation = 0
+    // Out of the list of hosts (its connection deleted or signed in again): it starts nothing any more.
+    private retired = false
     private readonly listeners = new Map<string, AgySessionListener>()
     private idleTimer: NodeJS.Timeout | null = null
 
@@ -75,6 +101,7 @@ export class AgyHost {
     private async start(): Promise<AcpConnection> {
         const bin = await ensureAgyInstalled()
         await writeAgents(this.home)
+        bestEffort(pruneAgySessions(this.home, cliThreadIdsOf(this.connectionId)), 'pruning old antigravity sessions', { connection: this.connectionId })
         const child = spawn(bin, agyAcpArgs(this.home, ['--agent', this.agent]), { cwd: this.workDir, env: agyProcessEnv(this.home), stdio: ['pipe', 'pipe', 'pipe'] })
         let stderr = ''
         child.stderr?.on('data', (chunk: Buffer) => {
@@ -103,15 +130,21 @@ export class AgyHost {
 
     // One process per connection and agent, started on the first session and again after it died.
     async acp(): Promise<AcpConnection> {
+        if (this.retired) throw new Error('This Google AI connection was removed or signed in again')
         if (this.connection && !this.connection.closed) return this.connection
+        const generation = this.generation
         this.starting ??= this.start().then(
             connection => {
+                if (generation !== this.generation) {
+                    connection.kill()
+                    throw new Error('Antigravity was stopped while it started')
+                }
                 this.connection = connection
                 this.starting = null
                 return connection
             },
             error => {
-                this.starting = null
+                if (generation === this.generation) this.starting = null
                 throw error
             },
         )
@@ -132,17 +165,24 @@ export class AgyHost {
         this.idleTimer.unref()
     }
 
-    async newSession(mcpServers: AcpMcpServer[], meta: AcpSessionMeta, signal?: AbortSignal): Promise<AcpSession> {
+    // Held while it opens; a session that never opened lets the process go idle again.
+    private async opening<T>(open: (acp: AcpConnection) => Promise<T>): Promise<T> {
         this.hold()
-        const acp = await this.acp()
-        return acp.request<AcpSession>('session/new', { cwd: this.workDir, mcpServers, _meta: meta }, signal ?? AbortSignal.timeout(START_TIMEOUT_MS))
+        try {
+            return await open(await this.acp())
+        } catch (error) {
+            this.releaseWhenIdle()
+            throw error
+        }
+    }
+
+    async newSession(mcpServers: AcpMcpServer[], meta: AcpSessionMeta, signal?: AbortSignal): Promise<AcpSession> {
+        return this.opening(acp => acp.request<AcpSession>('session/new', { cwd: this.workDir, mcpServers, _meta: meta }, signal ?? AbortSignal.timeout(START_TIMEOUT_MS)))
     }
 
     // Without replaying the history: the process reads it from its own folder.
     async resumeSession(sessionId: string, mcpServers: AcpMcpServer[], meta: AcpSessionMeta, signal?: AbortSignal): Promise<AcpSession> {
-        this.hold()
-        const acp = await this.acp()
-        const resumed = await acp.request<Omit<AcpSession, 'sessionId'> | null>('session/resume', { sessionId, cwd: this.workDir, mcpServers, _meta: meta }, signal ?? AbortSignal.timeout(START_TIMEOUT_MS))
+        const resumed = await this.opening(acp => acp.request<Omit<AcpSession, 'sessionId'> | null>('session/resume', { sessionId, cwd: this.workDir, mcpServers, _meta: meta }, signal ?? AbortSignal.timeout(START_TIMEOUT_MS)))
         return { ...(resumed ?? {}), sessionId }
     }
 
@@ -172,9 +212,16 @@ export class AgyHost {
 
     stop(): void {
         this.hold()
+        this.generation++
+        this.starting = null
         this.listeners.clear()
         this.connection?.kill()
         this.connection = null
+    }
+
+    retire(): void {
+        this.retired = true
+        this.stop()
     }
 }
 
@@ -190,16 +237,16 @@ export function agyHost(connectionId: string, agent: AgyAgent): AgyHost {
     return host
 }
 
-export async function stopAgyHostsOf(connectionId: string): Promise<void> {
+async function stopAgyHostsOf(connectionId: string): Promise<void> {
     for (const [key, host] of hosts) {
         if (host.connectionId !== connectionId) continue
-        host.stop()
+        host.retire()
         hosts.delete(key)
     }
 }
 
 export function stopAllAgyHosts(): void {
-    for (const host of hosts.values()) host.stop()
+    for (const host of hosts.values()) host.retire()
     hosts.clear()
 }
 

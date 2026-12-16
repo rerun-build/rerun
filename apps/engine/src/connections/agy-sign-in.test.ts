@@ -105,6 +105,24 @@ describe('an Antigravity sign-in on the box', () => {
         expect(again.env.ANTIGRAVITY_OAUTH_REFRESH_TOKEN).toBe('refresh-new')
     })
 
+    it('lets the oldest sign-in go rather than turn a new one away', async () => {
+        const started = [await startAgySignIn(), await startAgySignIn(), await startAgySignIn(), await startAgySignIn()]
+        const fifth = await startAgySignIn()
+        expect(await codeError(finishAgySignIn(started[0]!.signInId, { code: 'good-code' }))).toBe('expired')
+        expect(existsSync(agySignInDir(started[0]!.signInId))).toBe(false)
+        for (const { signInId } of [...started.slice(1), fifth]) await cancelAgySignIn(signInId)
+    })
+
+    it('checks a code sent twice at once only once', async () => {
+        fake.set({ email: 'twice@example.com', refreshToken: 'refresh-t' })
+        const first = await finishAgySignIn((await startAgySignIn()).signInId, { code: 'good-code' })
+        const { signInId } = await startAgySignIn()
+        const sends = [finishAgySignIn(signInId, { code: 'good-code', connectionId: first.id }), finishAgySignIn(signInId, { code: 'good-code', connectionId: first.id })]
+        expect(await codeError(sends[1]!)).toBe('busy')
+        expect((await sends[0]!).id).toBe(first.id)
+        expect(existsSync(agyTokenPath(agyHomeDir(first.id)))).toBe(true)
+    })
+
     it('fails to start when the CLI shows no link', async () => {
         fake.set({ noLink: true })
         await expect(startAgySignIn()).rejects.toThrow(/before showing a sign-in link/)

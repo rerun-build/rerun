@@ -202,6 +202,13 @@ describe('a turn on Antigravity', () => {
         expect(parts.some(part => part.type === 'error')).toBe(false)
     })
 
+    it('keeps the order of an answer that opened like a failure and went on in another message', async () => {
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: '⚠ Careful.' }, messageId: 'step-1' }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: ' Done.' }, messageId: 'step-2' }] } })
+        const agy = antigravityLanguageModel({ connection, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        const parts = await partsOf(agy.model, [userTurn('Hello')])
+        expect(parts.filter(part => part.type === 'text-delta').map(part => part.delta).join('')).toBe('⚠ Careful. Done.')
+    })
+
     it('keeps the tier and the models the session listed for the connection', async () => {
         fake.set({ acp: { turn: [], tier: { id: 'free-tier', name: 'Antigravity Starter Quota' }, models: ['gemini-4-hydrogen'] } })
         const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-free' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })

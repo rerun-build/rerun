@@ -90,8 +90,9 @@ const antigravitySignInSessionSchema = z.object({ signInId: z.string(), verifica
 
 // The CLI unpacks itself before it prints the link, and the first sign-in of a machine downloads it.
 const AGY_SIGN_IN_START_TIMEOUT_MS = 180_000
-// Google checks the code, then the machine reads the account's tier, models and limits.
-const AGY_SIGN_IN_CODE_TIMEOUT_MS = 120_000
+// Google checks the code (up to a minute), then the machine starts the CLI on the new connection to
+// read the account's tier, models and limits (a cold start, up to three minutes at worst).
+const AGY_SIGN_IN_CODE_TIMEOUT_MS = 240_000
 
 export async function startAntigravitySignIn(conn: EngineConnection): Promise<AntigravitySignInSession> {
     return request(conn, '/connections/antigravity/sign-in', { method: 'POST', body: '{}', signal: AbortSignal.timeout(AGY_SIGN_IN_START_TIMEOUT_MS) }, d => antigravitySignInSessionSchema.parse(d))

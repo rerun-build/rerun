@@ -27,7 +27,6 @@ import { forgetPlanLimitAttempts } from './plan-limit-readers.js'
 import { forgetCustomCatalog } from './custom-catalog.js'
 import { forgetGrokTokenState, revokeGrokTokens } from './grok-token.js'
 import { forgetGrokModelsAttempt } from './grok-models.js'
-import { revokeAgyToken } from './agy-auth.js'
 import { forgetAgyAccount } from './agy-account.js'
 import { runConnectionDeleting } from './connection-hooks.js'
 import { getConnection, reloadConnection, unloadConnection } from './registry.js'
@@ -123,15 +122,11 @@ export function assertConnectionDeletable(id: string): void {
     if (id === RERUN_CONNECTION_ID) throw badRequest(productText('The Rerun connection cannot be deleted'))
 }
 
-type SignInToRevoke = { provider: 'grok' | 'antigravity'; env: Record<string, string> }
-
 // A connection that cannot be read any more has nothing left to hand back.
-async function signInOf(id: string): Promise<SignInToRevoke | null> {
+async function grokSignInOf(id: string): Promise<Record<string, string> | null> {
     const connection = await loadConnectionFromDisk(id).catch(() => null)
-    const provider = connection?.config.provider
-    return connection && (provider === 'grok' || provider === 'antigravity') ? { provider, env: connection.env } : null
+    return connection?.config.provider === 'grok' ? connection.env : null
 }
-
 
 // Read under the connection's lock: a refresh in flight writes its new lineage first, and that
 // lineage is the one handed back, never one already spent. The revocation itself is not waited for:
@@ -139,13 +134,12 @@ async function signInOf(id: string): Promise<SignInToRevoke | null> {
 export async function deleteConnection(id: string): Promise<void> {
     assertConnectionDeletable(id)
     await runConnectionDeleting(id)
-    const signIn = await withConnectionLock(id, async () => {
-        const held = await signInOf(id)
+    const grokSignIn = await withConnectionLock(id, async () => {
+        const signIn = await grokSignInOf(id)
         await rm(connectionDir(id), { recursive: true, force: true })
-        return held
+        return signIn
     })
-    if (signIn?.provider === 'grok') void revokeGrokTokens(signIn.env)
-    if (signIn?.provider === 'antigravity') void revokeAgyToken(signIn.env)
+    if (grokSignIn) void revokeGrokTokens(grokSignIn)
     unloadConnection(id)
     forgetPlanLimits(id)
     forgetCliModels(id)

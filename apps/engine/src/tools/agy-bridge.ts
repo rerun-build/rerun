@@ -19,10 +19,11 @@ import { capToolResult, TOOL_RESULT_READ_TOOL, toolResultText } from './builtin/
 //   goes on; `tool_result_wait` waits for it, as long as the run lasts;
 // - a result past 10 KiB, or an image, is saved to a file instead of being read: the text is cut
 //   below that here and saved whole in the workspace, for `tool_result_read` to read on.
-export const AGY_TOOL_ANSWER_MS = 165_000
+const AGY_TOOL_ANSWER_MS = 165_000
 export const AGY_RESULT_MAX_BYTES = 9_000
 export const AGY_WAIT_TOOL = 'tool_result_wait'
 const WAIT_MS = 150_000
+const MIN_PAGE_CHARS = 500
 
 type Pending = { name: string; result: Promise<CallToolResult> }
 
@@ -61,6 +62,11 @@ export async function serveAgyBridge(tools: ToolSet, { agentId, screenshots, sig
     const bearerToken = randomBytes(32).toString('hex')
     const pending = new Map<string, Pending>()
     const listed = listedTools(tools)
+    // A call still running when the turn ends goes with the run, never on its own after it.
+    const calls = new AbortController()
+    const stopCalls = () => calls.abort(signal?.reason)
+    if (signal?.aborted) stopCalls()
+    else signal?.addEventListener('abort', stopCalls, { once: true })
 
     const text = (value: string, isError = false): CallToolResult => ({ content: [{ type: 'text', text: value }], ...(isError ? { isError: true } : {}) })
 
@@ -73,13 +79,25 @@ export async function serveAgyBridge(tools: ToolSet, { agentId, screenshots, sig
         return { content: [{ type: 'text', text: cut }, ...(screenshot ? [{ type: 'image' as const, data: screenshot.image.toString('base64'), mimeType: screenshot.mediaType }] : [])] }
     }
 
-    const run = async (name: string, args: Record<string, unknown>, abortSignal: AbortSignal | undefined): Promise<CallToolResult> => {
+    // A page of a saved result is never cut again: its copy would be saved under `tool_result_read`, whose
+    // pages come back without the untrusted block of the tool that first answered. A page past the budget
+    // (a script of 3 bytes a character, the block around it) is read again, shorter.
+    const readPage = async (execute: NonNullable<ToolSet[string]['execute']>, args: Record<string, unknown>, abortSignal: AbortSignal): Promise<string> => {
+        let limit = Math.min(Number(args.limit) || AGY_RESULT_MAX_BYTES, AGY_RESULT_MAX_BYTES)
+        for (;;) {
+            const page = toolResultText(await execute({ ...args, limit }, { toolCallId: newId(), messages: [], abortSignal }))
+            const bytes = Buffer.byteLength(page)
+            if (bytes <= AGY_RESULT_MAX_BYTES || limit <= MIN_PAGE_CHARS) return page
+            limit = Math.max(MIN_PAGE_CHARS, Math.floor((limit * AGY_RESULT_MAX_BYTES * 0.9) / bytes))
+        }
+    }
+
+    const run = async (name: string, args: Record<string, unknown>): Promise<CallToolResult> => {
         const t = tools[name]
         if (!t?.execute) return text(`No tool named ${name}.`, true)
-        // A page of a saved result is read in pieces that pass whole.
-        const input = name === TOOL_RESULT_READ_TOOL ? { ...args, limit: Math.min(Number(args.limit) || AGY_RESULT_MAX_BYTES, AGY_RESULT_MAX_BYTES) } : args
         try {
-            return await shown(name, await t.execute(input, { toolCallId: newId(), messages: [], abortSignal }))
+            if (name === TOOL_RESULT_READ_TOOL) return text(await readPage(t.execute, args, calls.signal))
+            return await shown(name, await t.execute(args, { toolCallId: newId(), messages: [], abortSignal: calls.signal }))
         } catch (error) {
             return text(errorMessage(error), true)
         }
@@ -108,7 +126,7 @@ export async function serveAgyBridge(tools: ToolSet, { agentId, screenshots, sig
             return answerInTime(held.name, held.result, waitMs, id)
         }
         // The work belongs to the run, not to Antigravity's request: a call cut at 180 s keeps going.
-        return answerInTime(name, run(name, args, signal), answerMs)
+        return answerInTime(name, run(name, args), answerMs)
     }
 
     const server: Server = createServer((req, res) => {
@@ -135,6 +153,8 @@ export async function serveAgyBridge(tools: ToolSet, { agentId, screenshots, sig
         bearerToken,
         close: () =>
             new Promise(resolve => {
+                signal?.removeEventListener('abort', stopCalls)
+                calls.abort(new Error('The turn ended before this call answered.'))
                 pending.clear()
                 server.close(() => resolve())
                 server.closeAllConnections()

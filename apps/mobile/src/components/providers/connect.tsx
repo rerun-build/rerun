@@ -332,8 +332,11 @@ export function AntigravityConnect({ reconnectId }: { reconnectId: string | null
         return () => clearTimeout(timer)
     }, [session])
 
+    // Each link holds a sign-in on the machine: a second tap while one is asked for starts none.
+    const opening = useRef(false)
     const open = async () => {
-        if (!caller) return
+        if (!caller || opening.current) return
+        opening.current = true
         setError(null)
         try {
             const start = await startAntigravitySignIn(caller)
@@ -344,6 +347,8 @@ export function AntigravityConnect({ reconnectId }: { reconnectId: string | null
             const message = messageOf(err, t('startFailed'))
             setError(message)
             track('ai_connection_failed', { provider: 'antigravity', method: 'oauth', surface, reason: 'start_failed', error: message.slice(0, 200) })
+        } finally {
+            opening.current = false
         }
     }
 

@@ -172,7 +172,7 @@ export type AgyFailure =
 const DURATION_UNITS: Record<string, number> = { ns: 1e-6, us: 1e-3, µs: 1e-3, μs: 1e-3, ms: 1, s: 1000, m: 60_000, h: 3_600_000 }
 
 // "Resets in 4m42s", Go's way of writing a duration.
-export function goDurationMs(text: string): number | null {
+function goDurationMs(text: string): number | null {
     const parts = [...text.matchAll(/(\d+(?:\.\d+)?)(ns|us|µs|μs|ms|h|m|s)/gu)]
     if (!parts.length) return null
     return Math.round(parts.reduce((total, [, value, unit]) => total + Number(value) * (DURATION_UNITS[unit!] ?? 0), 0))

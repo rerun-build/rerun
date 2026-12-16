@@ -18,7 +18,7 @@ import type { ScreenshotLookup } from './cli-mcp-config.js'
 import type { LanguageModelV3 } from './opencode.js'
 import { BRIDGE_SERVER_NAME } from './types.js'
 
-export const ANTIGRAVITY_PROVIDER = 'antigravity'
+const ANTIGRAVITY_PROVIDER = 'antigravity'
 
 // What a run hands the model beyond its prompt. `tools` are Rerun's own, bridged to Antigravity over
 // MCP; `mcpServers` the coworker's, through the engine's relays. A one-shot call (compaction, the
@@ -41,7 +41,7 @@ export type AntigravityModelOptions = {
 
 export type AntigravityModel = { model: LanguageModelV3; close: () => Promise<void>; contextUsage: () => ContextOccupancy | undefined }
 
-export class AntigravityError extends Error {
+class AntigravityError extends Error {
     constructor(message: string) {
         super(message)
         this.name = 'AntigravityError'
@@ -69,7 +69,7 @@ const SESSION_GONE = new Set([-32002, -32602, -32603])
 
 // The sentence a refusal is stored as, the one the chat knows (`describeSubscriptionLimit`), never
 // Antigravity's own. A spent quota is read again to say which window ran out and when it comes back.
-export async function agyFailureSentence(failure: AgyFailure, connection: LoadedConnection, model: string): Promise<string> {
+async function agyFailureSentence(failure: AgyFailure, connection: LoadedConnection, model: string): Promise<string> {
     switch (failure.kind) {
         case 'quota': {
             await antigravityPlanLimits.refresh(connection)
@@ -94,7 +94,7 @@ export async function agyFailureSentence(failure: AgyFailure, connection: Loaded
 
 // Google out of reach reads as a sign-in refused (`-32000` at `session/new`, "token may still be
 // valid"): the sign-in is only taken as refused once it has failed again over half a minute.
-export const AUTH_RECHECK_DELAYS_MS = [5_000, 10_000, 20_000]
+const AUTH_RECHECK_DELAYS_MS = [5_000, 10_000, 20_000]
 
 async function newSessionRechecked(open: () => Promise<AcpSession>, delays: readonly number[]): Promise<AcpSession> {
     for (let attempt = 0; ; attempt++) {
@@ -196,8 +196,9 @@ class TurnTranslator {
             this.held.text += delta
             return
         }
+        // Another message came after it: the held one was part of the answer, and goes out first.
+        this.releaseHeld()
         if (!this.answered.has(key) && opensLikeAFailure(delta)) {
-            this.releaseHeld()
             this.held = { messageId, text: delta }
             return
         }
@@ -222,6 +223,7 @@ class TurnTranslator {
     }
 
     private thought(delta: string, messageId: string | undefined): void {
+        this.releaseHeld()
         const id = `reasoning-${messageId ?? 'turn'}`
         this.closeText()
         if (this.open.reasoning !== id) {

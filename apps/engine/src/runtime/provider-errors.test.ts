@@ -246,6 +246,17 @@ describe('classifyProviderError', () => {
 
     // Google's 429s as a customer's box received them (RER-1158): the lines under the sentence say
     // which quota ran out. A model with a limit of 0 is out of the free tier and never comes back.
+    it('waits for no window on a Google account its owner has to verify, and asks no sign-in again', () => {
+        const error = new Error('Google needs to verify this account · https://accounts.google.com/signin/continue?sarp=1')
+        expect(classifyProviderError('antigravity', error)).toBeNull()
+        expect(classifyChatError(error.message)).toBe('usage_limit')
+    })
+
+    it('reads a spent Google AI plan as a usage limit, and a model outside it as one it does not include', () => {
+        expect(classifyProviderError('antigravity', new Error('Google AI plan limit reached · resets in 2h'))).toBe(RUN_ERROR_CODES.usageLimit)
+        expect(classifyProviderError('antigravity', new Error('Google AI plan does not include `agy/claude-opus-5-5`'))).toBe(RUN_ERROR_CODES.modelNotInPlan)
+    })
+
     describe('Google quota lines', () => {
         const head = 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. '
         const perMinute = `${head}\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 250000, model: gemini-3.5-flash-lite, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 16.049627195s.`
