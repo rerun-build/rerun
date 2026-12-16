@@ -7,6 +7,7 @@ import { countWorkspaceMembers, organizationStaffAmong, selectWorkspaceMembers }
 import type { Database } from '@/app/api/database.types'
 import { recordAudit, type AuditBy } from '@/app/api/_services/audit.service'
 import { moveToOtherWorkspace } from '@/app/api/_services/default-workspace.service'
+import { markTeammateInvited } from '@/app/api/_services/getting-started.service'
 import { displayNameOf, readProfile } from '@/app/api/_services/me.service'
 import { revokeMemberComputers } from '@/app/api/_services/remote-computers.service'
 import { BANNER_WARM_BACKGROUND_MS, EMAIL_DELIVERY, emailBoardBanner, sendWorkspaceInviteEmail } from '@rerun/cloud/email'
@@ -229,6 +230,7 @@ export async function inviteMember({ supabase, workspace, invitedBy, auditBy }: 
             expires_at: new Date(Date.now() + INVITE_TTL_MS).toISOString(),
         })
         if (error) return { ok: false, error: error.message }
+        markTeammateInvited(workspace.id)
     } else {
         const changed: Database['public']['Tables']['workspace_invitations']['Update'] = {
             ...(toBoxScope(existingInvite.box_scope) !== boxScope ? { box_scope: boxScope } : {}),

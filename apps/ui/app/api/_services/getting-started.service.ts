@@ -1,7 +1,7 @@
 import 'server-only'
 
 import { captureServer, deterministicUuid } from '@rerun/analytics/server'
-import { RERUN_CONNECTION_ID } from '@rerun/contracts'
+import { RERUN_CONNECTION_ID, type VaultItemSummary } from '@rerun/contracts'
 
 import type { Database } from '@/app/api/database.types'
 import { isSubscriptionEntitled } from '@rerun/cloud/billing'
@@ -111,6 +111,13 @@ export function markWorkToolConnected(workspaceId: number): void {
     markGettingStarted(createServiceRoleClient(), workspaceId, ['work_tool']).catch(err => console.warn('[getting started] work tool step not written', err))
 }
 
+// A teammate invited. A trigger ticks the step with the invitation's row, and has no way to add the
+// trial day it wins: said here, the day comes whether the invitation was sent from the web, by the
+// Chief of Staff or from a phone, without waiting for a board to load.
+export function markTeammateInvited(workspaceId: number): void {
+    markGettingStarted(createServiceRoleClient(), workspaceId, ['invite']).catch(err => console.warn('[getting started] invite step not written', err))
+}
+
 /** The engine webhook's side: `token` is the box's RERUN_API_KEY, which names its workspace. */
 export async function recordGettingStartedEvent(workspaceId: number, event: EngineCreatedEvent['event']): Promise<void> {
     const step = GETTING_STARTED_EVENT_STEP[event]
@@ -138,10 +145,18 @@ async function hasSchedule(supabase: ServiceRoleClient, conn: EngineConnection, 
     return lists.some(list => list.length > 0)
 }
 
+// The rule of an install (services.service.ts, recordInstalled): something was typed or signed in
+// for it. An app that asks for nothing is `active` from the start, and is no tool connected.
+function isConnectedTool(item: VaultItemSummary): boolean {
+    if (item.status !== 'active') return false
+    const typed = item.envKeys.length > 0 || Object.values(item.config).some(value => value.trim() !== '')
+    return typed || item.tokens.length > 0 || !!item.managed || !!item.composio || !!item.app
+}
+
 async function hasConnectedVaultApp(conn: EngineConnection): Promise<boolean> {
     if (!(await supportsVault(conn))) return false
     const items = await listVaultItems(conn, undefined, { signal: AbortSignal.timeout(ENGINE_CHECK_TIMEOUT_MS) })
-    return items.some(item => item.status === 'active')
+    return items.some(isConnectedTool)
 }
 
 /**

@@ -215,13 +215,25 @@ describe('catchUpEngineSteps', () => {
         vi.mocked(supportsVault).mockResolvedValue(true)
     })
 
-    it('counts an app of the Vault connected before the step existed', async () => {
-        vi.mocked(listVaultItems).mockResolvedValue([{ status: 'active' }] as never)
+    const vaultItem = (overrides: Record<string, unknown> = {}) => ({ status: 'active', envKeys: [], tokens: [], config: {}, ...overrides })
+
+    it.each([
+        ['a key was typed for', { envKeys: ['HUBSPOT_TOKEN'] }],
+        ['a field was filled for', { config: { subdomain: 'acme' } }],
+        ['someone signed in to', { tokens: ['notion'] }],
+        ['an account is connected to', { composio: { toolkit: 'gmail', serverName: 'gmail', connectedAccountId: 'ca_1' } }],
+    ])('counts an app of the Vault %s before the step existed', async (_what, connected) => {
+        vi.mocked(listVaultItems).mockResolvedValue([vaultItem(connected)] as never)
         expect(await catchUpEngineSteps(db.client, WORKSPACE_ID, DONE_ELSEWHERE)).toEqual(['work_tool'])
     })
 
     it('does not count an entry still waiting for its form or its sign-in', async () => {
-        vi.mocked(listVaultItems).mockResolvedValue([{ status: 'needs_auth' }, { status: 'needs_config' }] as never)
+        vi.mocked(listVaultItems).mockResolvedValue([vaultItem({ status: 'needs_auth', composio: { toolkit: 'gmail', serverName: 'gmail' } }), vaultItem({ status: 'needs_config' })] as never)
+        expect(await catchUpEngineSteps(db.client, WORKSPACE_ID, DONE_ELSEWHERE)).toEqual([])
+    })
+
+    it('does not count an app installed with nothing typed, as an install does not', async () => {
+        vi.mocked(listVaultItems).mockResolvedValue([vaultItem(), vaultItem({ config: { region: ' ' } })] as never)
         expect(await catchUpEngineSteps(db.client, WORKSPACE_ID, DONE_ELSEWHERE)).toEqual([])
     })
 

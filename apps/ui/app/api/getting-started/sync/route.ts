@@ -32,9 +32,10 @@ export async function POST(): Promise<Response> {
 
     const found = (await Promise.all([catchUpEngineSteps(ctx.supabase, workspaceId, items), catchUpPaymentMethod(ctx.supabase, workspaceId, items)])).flat()
     await markGettingStarted(ctx.supabase, workspaceId, found)
-    for (const item of found) items.add(item)
+    // Read again: marking a step already claimed its day, and the list must show it as added.
+    const current = found.length ? await readGettingStartedItems(ctx.supabase, workspaceId) : items
 
-    const [rewards, { data: appDays }] = await Promise.all([grantGettingStartedRewards(ctx.supabase, workspaceId, items), selectCount(ctx.supabase, 'app_build_days', { user_id: ctx.userId })])
+    const [rewards, { data: appDays }] = await Promise.all([grantGettingStartedRewards(ctx.supabase, workspaceId, current), selectCount(ctx.supabase, 'app_build_days', { user_id: ctx.userId })])
     // The app is only offered where Rerun Cloud runs, and never under an organization's brand.
     const mobileApp = RERUN_CLOUD && !isManagedWorkspace(ctx.workspace) ? (appDays ?? 0) > 0 : undefined
     return Response.json({ visible: true, rewards, mobileApp })
