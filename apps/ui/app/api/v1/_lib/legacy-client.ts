@@ -1,4 +1,4 @@
-import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
+import { type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ClientPlatform, type ConversationMessage, COWORKER_COLORS, parseForkedFrom, nearestHashedCoworkerColor, type Provider, quoteAsMarkdown, commonReasoningEffort, parseServiceSetupResult, serializeServiceSetupResult } from '@rerun/contracts'
 import { clientOf } from './client-platform'
 
 // The builds already in people's hands parse `providerSchema` strictly: one provider they do not know
@@ -182,7 +182,17 @@ function computerChoiceAsSkipped(text: string): string {
     return serializeServiceSetupResult(entries.map(entry => ({ slug: entry.name, name: entry.name, replaces: entry.replaces, outcome: entry.outcome === 'computer' ? 'skipped' : entry.outcome })))
 }
 
+// A thread forked from a message opens on a block naming where it came from only since these builds:
+// an older one would show the block's tags in a bubble. It reads that line in words instead.
+const FIRST_FORKED_FROM_BUILD_ENV: Record<ClientPlatform, string> = { ios: 'MOBILE_IOS_FORKED_FROM_BUILD', android: 'MOBILE_ANDROID_FORKED_FROM_BUILD' }
+
+function forkedFromInWords(text: string): string {
+    const forkedFrom = parseForkedFrom(text)
+    return forkedFrom ? `Forked from **${forkedFrom.title}**` : text
+}
+
 export function messagesForClient(req: Request, messages: ConversationMessage[]): ConversationMessage[] {
     const quoted = clientAtOrPast(req, FIRST_QUOTE_BUILD_ENV) ? messages : messages.map(withUserText(quoteAsMarkdown))
-    return clientAtOrPast(req, FIRST_SERVICE_COMPUTER_BUILD_ENV) ? quoted : quoted.map(withUserText(computerChoiceAsSkipped))
+    const chosen = clientAtOrPast(req, FIRST_SERVICE_COMPUTER_BUILD_ENV) ? quoted : quoted.map(withUserText(computerChoiceAsSkipped))
+    return clientAtOrPast(req, FIRST_FORKED_FROM_BUILD_ENV) ? chosen : chosen.map(withUserText(forkedFromInWords))
 }

@@ -33,7 +33,7 @@ import {
     updateConnectionSchema,
     workspaceDefaultInputSchema,
 } from './connection.js'
-import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, generalThreadPageQuerySchema, generalThreadPageSchema, threadPlacesSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
+import { activeRunSchema, agentConversationsOverviewSchema, conversationHitSchema, conversationListQuerySchema, conversationMessageSchema, conversationPageQuerySchema, conversationPageSchema, generalThreadPageQuerySchema, generalThreadPageSchema, threadPlacesSchema, conversationReplyResultSchema, conversationReplySchema, conversationSchema, forkedConversationSchema, inboxSchema, markHandledSchema, renameConversationSchema, sessionKindSchema } from './conversation.js'
 import { desktopSocketRequestSchema, desktopSocketSchema, takeoverRequestSchema, takeoverResultSchema } from './desktop.js'
 import { coworkerStickerSchema, stickerIconSchema } from './coworker-look.js'
 import { savedCoworkerLookSchema, stickerIconPageQuerySchema, stickerIconPageSchema, stickerPictureSchema } from './sticker-catalog.js'
@@ -300,6 +300,9 @@ export const mobileApi = {
     // A message of the conversation, by the id the transcript gives it: a reply goes whole. 409 while a
     // reply is running, or when the machine of the workspace predates message edits.
     deleteConversationMessage: hubEndpoint({ method: 'DELETE', path: '/api/v1/conversations/{id}/messages/{messageId}', response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
+    // A new thread of the same coworker that opens on a copy of the message; the conversation stays as
+    // it is. 404 when the message has nothing to copy, 409 when the machine of the workspace predates it.
+    forkConversationMessage: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/messages/{messageId}/fork', response: forkedConversationSchema, errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     // 409 on General, which keeps its name.
     renameConversation: hubEndpoint({ method: 'PATCH', path: '/api/v1/conversations/{id}', body: renameConversationSchema, response: 'none', errors: { 404: hubErrorSchema, 409: hubErrorSchema } }),
     stopConversation: hubEndpoint({ method: 'POST', path: '/api/v1/conversations/{id}/stop', response: 'none' }),

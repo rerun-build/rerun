@@ -138,7 +138,7 @@ export class GeneralAlreadyOpenError extends Error {
 export const FIRST_MESSAGE_MAX_CHARS = 300
 
 // A conversation of a coworker whose conversations are each member's own is opened by its own route,
-// which names the member who holds it: a row written here would be shared with every member. A row
+// or names the member who holds it: a row written without one would be shared with every member. A row
 // that is not there is left to the foreign key.
 async function opensSharedConversations(agentId: string): Promise<boolean> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'agents', ['kind'] as const, { id: agentId })
@@ -147,14 +147,15 @@ async function opensSharedConversations(agentId: string): Promise<boolean> {
 
 // Persist a Supabase session row pointing at the engine-created session. A `general` row is the
 // coworker's main conversation: fixed title, one per coworker, and no opening message to show.
-export async function createSessionRow(agentId: string, engineSessionId: string, title: string, originAgentId?: string | null, source?: SessionSource, kind: SessionKind = 'thread', firstMessage?: string | null): Promise<string> {
+export async function createSessionRow(agentId: string, engineSessionId: string, title: string, originAgentId?: string | null, source?: SessionSource, kind: SessionKind = 'thread', firstMessage?: string | null, ownerUserId?: string | null): Promise<string> {
     const supabase = createServiceRoleClient()
-    if (!(await opensSharedConversations(agentId))) throw new AuthorizationError(COWORKER_NOT_FOUND)
+    if (!ownerUserId && !(await opensSharedConversations(agentId))) throw new AuthorizationError(COWORKER_NOT_FOUND)
 
     const { data: session, error } = await supabase
         .from('sessions')
         .insert<Database['public']['Tables']['sessions']['Insert']>({
             agent_id: agentId,
+            owner_user_id: ownerUserId ?? null,
             engine_session_id: engineSessionId,
             title: kind === 'general' ? GENERAL_SESSION_TITLE : seedSessionTitle(title),
             origin_agent_id: originAgentId ?? null,

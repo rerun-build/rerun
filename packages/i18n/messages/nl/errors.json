@@ -152,6 +152,7 @@
     "invalidFeedback": "Ongeldige feedback",
     "messageNotFound": "Bericht niet gevonden",
     "messageEditEngineOutdated": "Werk de machine van deze workspace bij om berichten te bewerken of te verwijderen.",
+    "messageForkEngineOutdated": "Werk de machine van deze workspace bij om berichten af te splitsen.",
     "messageEditRunInFlight": "Wacht tot het antwoord klaar is, of stop het, voordat je een bericht wijzigt.",
     "saveFeedbackFailed": "Kan je feedback niet opslaan",
     "feedbackNotFound": "Feedback niet gevonden",

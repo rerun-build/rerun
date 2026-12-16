@@ -152,6 +152,7 @@
     "invalidFeedback": "잘못된 피드백",
     "messageNotFound": "메시지를 찾을 수 없어요",
     "messageEditEngineOutdated": "메시지를 수정하거나 삭제하려면 이 워크스페이스의 머신을 업데이트하세요.",
+    "messageForkEngineOutdated": "메시지를 포크하려면 이 워크스페이스의 머신을 업데이트하세요.",
     "messageEditRunInFlight": "메시지를 바꾸기 전에 답변이 끝날 때까지 기다리거나 중지하세요.",
     "saveFeedbackFailed": "피드백을 저장하지 못했어요",
     "feedbackNotFound": "피드백을 찾을 수 없어요",

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { agentViewSchema, boardAgentSchema, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
+import { agentViewSchema, boardAgentSchema, buildForkedFromMessage, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
 import { z } from 'zod'
 
 import { shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
@@ -362,9 +362,29 @@ describe('messagesForClient', () => {
         vi.stubEnv('MOBILE_ANDROID_QUOTE_BUILD', '19')
         vi.stubEnv('MOBILE_IOS_SERVICE_COMPUTER_BUILD', '52')
         vi.stubEnv('MOBILE_ANDROID_SERVICE_COMPUTER_BUILD', '19')
+        vi.stubEnv('MOBILE_IOS_FORKED_FROM_BUILD', '52')
+        vi.stubEnv('MOBILE_ANDROID_FORKED_FROM_BUILD', '19')
         expect(messagesForClient(request('ios/1.1.0 (52)'), messages)).toBe(messages)
         expect(messagesForClient(request('android/1.1.0 (19)'), messages)).toBe(messages)
         expect(messagesForClient(request('ios/1.0.9 (51)'), messages)[0].parts[0]).toMatchObject({ text: expect.stringMatching(/^> \*\*Nova\*\*/) })
+    })
+})
+
+describe('the line a forked thread opens on', () => {
+    const opening: ConversationMessage = { id: 'u1', role: 'user', parts: [{ type: 'text', text: buildForkedFromMessage({ sessionId: 's-origin', title: 'Weekly agency follow-up' }) }] }
+
+    it('reads in words to a build from before forks', () => {
+        for (const client of [undefined, 'ios/1.0.9 (51)', 'android/1.0.9 (18)']) {
+            expect(messagesForClient(request(client), [opening])[0].parts).toEqual([{ type: 'text', text: 'Forked from **Weekly agency follow-up**' }])
+        }
+    })
+
+    it('stays a block from the build named for its platform', () => {
+        vi.stubEnv('MOBILE_IOS_FORKED_FROM_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_FORKED_FROM_BUILD', '50')
+        expect(messagesForClient(request('ios/1.3.0 (90)'), [opening])[0].parts).toEqual(opening.parts)
+        expect(messagesForClient(request('android/1.3.0 (50)'), [opening])[0].parts).toEqual(opening.parts)
+        expect(messagesForClient(request('ios/1.2.9 (89)'), [opening])[0].parts[0]).toMatchObject({ text: 'Forked from **Weekly agency follow-up**' })
     })
 })
 

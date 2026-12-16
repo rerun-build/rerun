@@ -250,6 +250,7 @@
     "invalidFeedback": "Invalid feedback",
     "messageNotFound": "Message not found",
     "messageEditEngineOutdated": "Update the machine of this workspace to edit or delete messages.",
+    "messageForkEngineOutdated": "Update the machine of this workspace to fork messages.",
     "messageEditRunInFlight": "Wait for the reply to finish, or stop it, before changing a message.",
     "saveFeedbackFailed": "Could not save your feedback",
     "feedbackNotFound": "Feedback not found",

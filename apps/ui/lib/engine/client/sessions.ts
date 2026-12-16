@@ -1,7 +1,7 @@
 import { MESSAGE_NOT_FOUND, sideQuestionErrorOf, sideQuestionReplySchema, type ForemanBrief, type MessageAuthor, type ReasoningEffort, type SideQuestionError, type SideQuestionRequest, type VoiceCall } from '@rerun/contracts'
 
 import { pageOfMessages, type EngineMessagePage, type MessagePageQuery } from '../message-page'
-import { engineDeletedMessagesSchema, engineMessagesListSchema, engineSessionSchema, engineSessionsListSchema, type EngineConnection, type EngineMessage, type EngineSession, type SessionSource } from '../types'
+import { engineDeletedMessagesSchema, engineForkedConversationSchema, engineMessagesListSchema, engineSessionSchema, engineSessionsListSchema, type EngineConnection, type EngineForkedConversation, type EngineMessage, type EngineSession, type SessionSource } from '../types'
 import { supportsMessagePaging, withEffortForEngine } from './capabilities'
 import { EngineRequestError, jsonObjectOf } from './errors'
 import { buildHeaders, CHAT_TIMEOUT_MS, DEFAULT_TIMEOUT_MS, fetchEngine, refusedRequest, request } from './http'
@@ -49,6 +49,12 @@ export async function getSessionMessagePage(conn: EngineConnection, agentId: str
 // The ids of the rows that went: a reply takes its tool calls and their results with it.
 export async function deleteSessionMessage(conn: EngineConnection, agentId: string, sessionId: string, messageId: string): Promise<string[]> {
     return request(conn, `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages/${encodeURIComponent(messageId)}`, { method: 'DELETE' }, d => engineDeletedMessagesSchema.parse(d).deletedIds)
+}
+
+// A new session of the coworker, opening on `origin` (the conversation as the hub names it) and a
+// copy of the message. The session it comes from is left as it is.
+export async function forkSessionMessage(conn: EngineConnection, agentId: string, sessionId: string, messageId: string, origin: { thread: string; title: string }): Promise<EngineForkedConversation> {
+    return request(conn, `/agents/${encodeURIComponent(agentId)}/sessions/${encodeURIComponent(sessionId)}/messages/${encodeURIComponent(messageId)}/fork`, { method: 'POST', body: JSON.stringify(origin) }, d => engineForkedConversationSchema.parse(d))
 }
 
 // An archived session refuses every run until it is restored; archiving stops the one in flight.

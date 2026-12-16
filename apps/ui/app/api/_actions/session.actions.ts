@@ -1,6 +1,6 @@
 'use server'
 
-import { reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces } from '@rerun/contracts'
+import { reportBestEffortFailure, THREAD_PAGE_SIZE, type SessionHistoryEntry, type SessionHistoryPage, type ThreadPage, type ThreadPlaces, type ForkedThread } from '@rerun/contracts'
 import { assertSessionInWorkspace } from '@/app/api/_auth/access'
 import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
 import { clearSessionAlert, findIdleSessions, findSessionActiveRun, runHeldSessionMessage } from '@/app/api/_services/chat.service'
@@ -12,6 +12,7 @@ import { listAgentThreadPlaces } from '@/app/api/_services/thread-places.service
 import { adoptEngineSession, archiveConversation, cancelSessionRuns, conversationsDeletable, conversationTakesMessageEdits, deleteConversation, deleteConversationMessage, finalizeSession, generalMessageCount, readPendingRequest, renameSession, resetGeneral, restoreConversation, searchWorkspaceConversations, type ConversationHit } from '@/app/api/_services/conversation.service'
 import { listAgentSessions, listArchivedAgentSessions } from '@/app/api/_services/session-history.service'
 import { listAgentThreads } from '@/app/api/_services/general-threads.service'
+import { forkConversationMessage } from '@/app/api/_services/conversation-fork.service'
 
 export async function finalizeSessionAction(sessionId: string, status: 'idle' | 'error', options?: { onlyWhileWorking?: boolean }): Promise<void> {
     await finalizeSession(sessionId, status, options).catch(err => reportBestEffortFailure(err, 'session not finalized', { sessionId }))
@@ -134,6 +135,15 @@ export async function cancelSessionRunsAction(sessionId: string): Promise<boolea
 export async function deleteConversationMessageAction(sessionId: string, messageId: string): Promise<{ ok: true; deletedIds: string[] } | ActionFailure> {
     try {
         return { ok: true, deletedIds: await deleteConversationMessage(sessionId, messageId) }
+    } catch (err) {
+        if (err instanceof ApiError && err.code) return failure(err.code)
+        return failureOf(err)
+    }
+}
+
+export async function forkConversationMessageAction(sessionId: string, messageId: string): Promise<({ ok: true } & ForkedThread) | ActionFailure> {
+    try {
+        return { ok: true, ...(await forkConversationMessage(sessionId, messageId)) }
     } catch (err) {
         if (err instanceof ApiError && err.code) return failure(err.code)
         return failureOf(err)

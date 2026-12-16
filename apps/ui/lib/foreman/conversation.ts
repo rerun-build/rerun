@@ -316,10 +316,16 @@ export async function startEngineConversation(ctx: WorkspaceContext, sessionId: 
     // General keeps its name; a thread is named after what it opens with, unless someone renamed it
     // first. Not awaited: the stream is waiting on this row, not on its title.
     if (kind === 'general' || pickUp || !seed) return
+    nameThreadAfter(sessionId, seed)
+}
+
+// Not awaited: the thread's row is there, only its title comes later, and only if nobody renamed it
+// in the meantime.
+export function nameThreadAfter(sessionId: string, seed: string): void {
     bestEffort(
         generateSessionTitle(seed).then(async title => {
             if (!title) return
-            const { data } = await supabase.from('sessions').update<SessionUpdate>({ title }).eq('id', sessionId).eq('title', seedSessionTitle(seed)).select('id')
+            const { data } = await createServiceRoleClient().from('sessions').update<SessionUpdate>({ title }).eq('id', sessionId).eq('title', seedSessionTitle(seed)).select('id')
             if (data?.length) await copyToShippedForemanRow(sessionId)
         }),
         'session title not written',

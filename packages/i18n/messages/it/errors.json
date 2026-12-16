@@ -152,6 +152,7 @@
     "invalidFeedback": "Feedback non valido",
     "messageNotFound": "Messaggio non trovato",
     "messageEditEngineOutdated": "Aggiorna la macchina di questo workspace per modificare o eliminare i messaggi.",
+    "messageForkEngineOutdated": "Aggiorna la macchina di questo workspace per diramare i messaggi.",
     "messageEditRunInFlight": "Aspetta che la risposta finisca, o fermala, prima di modificare un messaggio.",
     "saveFeedbackFailed": "Impossibile salvare il tuo feedback",
     "feedbackNotFound": "Feedback non trovato",
