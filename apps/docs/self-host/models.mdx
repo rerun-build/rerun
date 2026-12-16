@@ -1,6 +1,6 @@
 ---
 title: "AI models"
-description: "The Rerun models on your OpenRouter key, your own API keys, and your Claude, ChatGPT, Grok or OpenCode plan."
+description: "The Rerun models on your OpenRouter key, your own API keys, and your Claude, ChatGPT, Grok, Google AI or OpenCode plan."
 ---
 
 import { Shot } from '/snippets/media.jsx'
@@ -80,13 +80,14 @@ Small models are uneven at calling tools, which every coworker does all the time
 
 On Rerun Cloud, the address has to be a public one: a cloud machine cannot reach your computer. Expose a local server through a tunnel to use it there, as in [Your own Ollama](/agents/configure#your-own-ollama).
 
-## Your Claude, ChatGPT or Grok plan
+## Your Claude, ChatGPT, Grok or Google AI plan
 
 In the same **AI providers** dialog, under **Subscriptions**, connect a plan you already pay for:
 
 - **Claude**, with a Pro or Max plan
 - **ChatGPT**, with a Plus or Pro plan
 - **Grok**, with a plan that includes Grok Build, such as SuperGrok
+- **Gemini**, with a Google AI Pro or Ultra plan
 
 Sign in once and your coworkers run on the plan. The engine image ships the official Claude Code and Codex command-line tools that make this work, so there is nothing to install on the server.
 
@@ -114,6 +115,30 @@ The sign-in needs `MOBILE_OAUTH_TICKET_SECRET` set, like every other sign-in of 
 
 <Note>
   The app offers Grok on a server whose engine is recent enough to run it. On an older engine it is not listed until the engine is updated.
+</Note>
+
+### Google AI
+
+Click **Google AI Pro or Ultra**, then **Sign in with Google**: the machine starts Google's sign-in and opens Google's page. Approve it with your Google account, paste the code Google shows, and name the connection (**Google AI** by default). A link lives 10 minutes: if it expires, or Google refuses the code, click **Get a new link**. There is no key to paste: a Google AI plan only arrives through this sign-in. The app does the same from **Add subscription**. The tokens stay on the machine, never in the browser, the phone or the hub.
+
+- One Google account per connection: the same account a second time is refused.
+- Use a personal Google account for Google AI Pro or Ultra. A Google Workspace (work) account always gets Antigravity's free quota, whatever its Workspace plan: only Gemini 4 Hydrogen, with a weekly allowance. The connection then says **On the free quota of Antigravity**. It shows the tier Google serves the account on, for example **Google AI Pro**.
+- Gemini 4 Hydrogen is the default and runs on every tier. The plan also offers Gemini 4 Neon and Gemini 4 Carbon; Claude Sonnet 5.5 and Claude Opus 5.5 from Google AI Pro; Gemini 4 Argon and GPT-OSS 120B on Ultra. Rerun reads which ones your account is served when it connects, on every session, and once a day: a model the plan leaves out shows **Not in your Google AI plan**.
+- Reasoning effort: Neon and Hydrogen go from Low to Extra high, Carbon and the Claude models from Low to High, Argon Medium and High. GPT-OSS has none.
+- Coworkers use up to 500k tokens of context on Google AI, and Rerun compacts a conversation before it fills it.
+- Every model of the plan reads images except GPT-OSS.
+- The connection shows two groups of limits, each with a **5-hour** and a **weekly** window: the Gemini models, and Claude and GPT (**Claude and GPT 5-hour**, **Claude and GPT weekly**). When one group runs out, only its models stop: Gemini keeps running when the Claude window is spent, and the other way round. When a window runs out, the chat says **Google AI weekly limit reached** (**Google AI usage limit reached** for a 5-hour window) with its reset, and coworkers move to your backup models, if you set any.
+- A Google account held back by Google reads **Google needs to verify this account**.
+- Google AI runs through Antigravity's command-line tool, on the machine. If Google turns the sign-in away, the connection asks you to **Sign in again**.
+- Removing the connection revokes its Google sign-in. You can also revoke it at myaccount.google.com/permissions.
+- A run on a Google AI plan costs no Rerun credit and shows **No price** in [Usage](/usage).
+
+The engine downloads Antigravity's command-line tool the first time you sign in with Google on a machine: about 126 MB, 355 MB once unpacked under `<data dir>/tools/agy/`, with about 1.25 GB of free disk needed. A machine that never connects Google never downloads it. It runs on Linux (x64 and arm64) and on Apple Silicon Macs. The machine must reach accounts.google.com, oauth2.googleapis.com, antigravity.google, cloudcode-pa.googleapis.com, daily-cloudcode-pa.googleapis.com and github.com. To use another binary instead of downloading, set `RERUN_AGY_PATH` (see [Configuration](/self-host/configuration#engine-variables)).
+
+The sign-in needs `MOBILE_OAUTH_TICKET_SECRET` set: see [Secrets](/self-host/configuration#secrets).
+
+<Note>
+  The app offers Google AI on a server whose engine is recent enough to run it. On an older engine it is not listed until the engine is updated.
 </Note>
 
 ### OpenCode

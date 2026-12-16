@@ -183,21 +183,34 @@ OpenCode turned the model away because of the OpenCode account, not Rerun:
 
 See [Grok](/self-host/models#grok).
 
+## A coworker on Google AI stops on "Google AI weekly limit reached" or a sign-in
+
+- **Google AI weekly limit reached**: a usage window of the plan is spent. The message says when it refills; until then coworkers move to your backup models, if you set any in **AI providers**, and routines wait for the reset. Gemini and Claude and GPT have their own windows: when one group runs out, the other keeps running.
+- **Google needs to verify this account**: Google holds the account back until its owner verifies it. Follow the link in the chat when Google gave one.
+- **Not in your Google AI plan**, or "Your Google AI plan doesn't include" a model: the account is not served that model. Pick another one of the connection.
+- **On the free quota of Antigravity**: a Google Workspace (work) account always gets the free quota, with only Gemini 4 Hydrogen. Sign in with a personal Google account to use Google AI Pro or Ultra.
+- The sign-in link expired or Google refused the code: click **Get a new link**.
+- **Sign in again**: Google turned the sign-in away. Open the connection in **AI providers** and sign in again.
+- **Google AI Pro or Ultra** missing from **Add subscription**: the engine is older than Google AI. Update it.
+- The machine could not download the command-line tool: it needs about 1.25 GB of free disk and must reach github.com and Google's hosts listed in [Google AI](/self-host/models#google-ai). Or set `RERUN_AGY_PATH` to a binary you installed.
+
+See [Google AI](/self-host/models#google-ai).
+
 ## A coworker on Claude stops on "Model not in your Claude plan"
 
 The Claude plan does not serve the model picked: a **1M** variant (such as **Opus 4.6 1M**) that it only serves with usage credits turned on, or a model it does not include, such as Fable. Click **Switch** and pick a model without **1M** (Opus 5.5, Sonnet 5.5, Sonnet 4.6…), or turn on usage credits in your Claude settings. The plan itself is not spent, so the coworker does not move to your backup models nor to the Rerun credit.
 
-See [Your Claude, ChatGPT or Grok plan](/self-host/models#your-claude-chatgpt-or-grok-plan).
+See [Your Claude, ChatGPT, Grok or Google AI plan](/self-host/models#your-claude-chatgpt-grok-or-google-ai-plan).
 
 ## A coworker on ChatGPT stops on "Connection signed out"
 
 OpenAI no longer renews the ChatGPT sign-in: its refresh token was already used, expired or was revoked. An older version shows the Codex message instead: "Your access token could not be refreshed". The chat offers **Reconnect**, the connection shows as signed out in **AI providers**, and your backup models no longer pick it. Open the connection and click **Sign in again**. An older engine could lose a renewed sign-in when several coworkers used the same ChatGPT plan at once: update the engine. The same notice shows when the ChatGPT workspace of that sign-in was deactivated, a Team or Business plan that ended (`deactivated_workspace`): signing in again with the same account fails the same way, so sign in with an account whose plan is active, or pick another model for the coworker.
 
-See [Your Claude, ChatGPT or Grok plan](/self-host/models#your-claude-chatgpt-or-grok-plan).
+See [Your Claude, ChatGPT, Grok or Google AI plan](/self-host/models#your-claude-chatgpt-grok-or-google-ai-plan).
 
 ## The Chief of Staff does not answer
 
-The Chief of Staff runs on the workspace's engine, on the model picked for it like any coworker. If it answers "Set OPENROUTER_API_KEY to run the Rerun models", set the key, or connect a provider or your Claude, ChatGPT or Grok plan from its model picker and pick it. Look for `[llm]` or OpenRouter errors in `docker compose logs app`: an empty balance or a spending limit on the key stops it too.
+The Chief of Staff runs on the workspace's engine, on the model picked for it like any coworker. If it answers "Set OPENROUTER_API_KEY to run the Rerun models", set the key, or connect a provider or your Claude, ChatGPT, Grok or Google AI plan from its model picker and pick it. Look for `[llm]` or OpenRouter errors in `docker compose logs app`: an empty balance or a spending limit on the key stops it too.
 
 ## "MOBILE_OAUTH_TICKET_SECRET is not configured on this server."
 

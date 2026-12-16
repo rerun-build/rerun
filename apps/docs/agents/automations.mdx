@@ -20,7 +20,7 @@ flowchart LR
 
 Every automated run opens a thread of its own, so it never lands in the middle of your conversation. There are two exceptions. A trigger with a [Conversation key](/api/webhooks#one-conversation-per-issue) runs every call about the same piece of work, like one GitHub issue, in one shared thread. A task a coworker set up in a chat as its follow-up runs in that chat ([Follow-ups in the chat](#follow-ups-in-the-chat)). Open **Threads** from the pill at the top left of the coworker panel and pick the task or the trigger under **Automations** to see its runs: a scheduled run opens with **Scheduled run** and the task's name (**Scheduled run · Daily digest**), a webhook run with **Webhook received** and the trigger's name. Click that name to see the task or the trigger as it is now: whether it is active, when it runs or its URL, its last run and its instruction. **Open in Scheduled** or **Open in Triggers** takes you to its settings to change it. Every run is also recorded on the **Activity** screen, in **Monitoring** and **Logs**.
 
-When the Claude, ChatGPT or Grok plan of the coworker hit its usage limit and no [backup](/agents/configure#backups) is free, a scheduled task does not start and waits for the reset. A webhook call is never lost: its run starts, pauses on the limit and carries on by itself once the plan is back.
+When the Claude, ChatGPT, Grok or Google AI plan of the coworker hit its usage limit and no [backup](/agents/configure#backups) is free, a scheduled task does not start and waits for the reset. A webhook call is never lost: its run starts, pauses on the limit and carries on by itself once the plan is back.
 
 ## Scheduled tasks
 
