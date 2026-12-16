@@ -1,19 +1,19 @@
 import type { AiConnectionMethod } from '@rerun/analytics'
-import { claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInStart } from '@rerun/contracts'
+import { claudeTokenIssue, GROK_SLOW_DOWN_STEP_MS, type AddableProvider, type AiConnectionsView, type AntigravitySignInStart, type ClaudeSignInStart, type CodexSignInStart, type GrokSignInStart } from '@rerun/contracts'
 import * as Clipboard from 'expo-clipboard'
 import * as WebBrowser from 'expo-web-browser'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'use-intl'
 
 import { ApiError, type Caller } from '@/api/client'
-import { createAiConnection, finishClaudeSignIn, pollCodexSignIn, pollGrokSignIn, replaceAiConnectionKey, startClaudeSignIn, startCodexSignIn, startGrokSignIn, updateAiConnection } from '@/api/aiConnections'
+import { createAiConnection, finishAntigravitySignIn, finishClaudeSignIn, pollCodexSignIn, pollGrokSignIn, replaceAiConnectionKey, startAntigravitySignIn, startClaudeSignIn, startCodexSignIn, startGrokSignIn, updateAiConnection } from '@/api/aiConnections'
 import { messageOf, useAiConnections } from '@/data/useAiConnections'
 import { track } from '@/lib/analytics'
 import * as Haptics from '@/lib/haptics'
 
 import { ApiKeyForm } from './ApiKeyForm'
 import { leave } from './routes'
-import { ChatGptSignIn, ClaudeSignIn, GrokSignIn, type ChatGptPhase, type ClaudePhase, type GrokPhase, type SignInEnding } from './PlanSignIn'
+import { AntigravitySignIn, ChatGptSignIn, ClaudeSignIn, GrokSignIn, type AntigravityPhase, type ChatGptPhase, type ClaudePhase, type GrokPhase, type SignInEnding } from './PlanSignIn'
 
 // OpenAI refuses the code on its own page while the setting is off, and the app only ever sees the
 // wait go on: past this, the wait is more likely that than a slow user.
@@ -308,7 +308,79 @@ export function GrokConnect({ reconnectId }: { reconnectId: string | null }) {
     return <GrokSignIn phase={phase} pending={shown} expired={expired} error={error} onGetCode={getCode} ending={ending} onBack={() => leave()} />
 }
 
-export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Exclude<AddableProvider, 'claude' | 'codex' | 'grok'>; reconnectId?: string | null }) {
+// A refusal after which the code can only go to a new link: the machine has let the sign-in go.
+const ANTIGRAVITY_LINK_ENDED: ReadonlySet<string> = new Set(['antigravitySignInExpired', 'antigravityCodeRefused'])
+
+export function AntigravityConnect({ reconnectId }: { reconnectId: string | null }) {
+    const { view, caller } = useAiConnections()
+    const surface: Surface = reconnectId ? 'reconnect' : 'add_provider'
+    const [session, setSession] = useState<AntigravitySignInStart | null>(null)
+    const [phase, setPhase] = useState<AntigravityPhase>('idle')
+    const [code, setCode] = useState('')
+    const [error, setError] = useState<string | null>(null)
+    const [connectionId, setConnectionId] = useState<string | null>(null)
+    const ending = useEnding('antigravity', connectionId, Boolean(reconnectId), view, caller)
+    const t = useTranslations('mobileProviders.connect')
+
+    // The link ends with the machine's session: the screen asks for a new one rather than send a dead code.
+    useEffect(() => {
+        if (!session) return
+        const timer = setTimeout(() => {
+            setSession(null)
+            setPhase(current => (current === 'connected' ? current : 'expired'))
+        }, Math.max(session.expiresAt - Date.now(), 0))
+        return () => clearTimeout(timer)
+    }, [session])
+
+    const open = async () => {
+        if (!caller) return
+        setError(null)
+        try {
+            const start = await startAntigravitySignIn(caller)
+            setSession(start)
+            setPhase('waiting')
+            await WebBrowser.openBrowserAsync(start.verificationUrl)
+        } catch (err) {
+            const message = messageOf(err, t('startFailed'))
+            setError(message)
+            track('ai_connection_failed', { provider: 'antigravity', method: 'oauth', surface, reason: 'start_failed', error: message.slice(0, 200) })
+        }
+    }
+
+    const submit = async (raw: string) => {
+        const text = raw.trim()
+        if (!text || !caller || !session || phase === 'checking') return
+        setError(null)
+        setPhase('checking')
+        try {
+            const id = await finishAntigravitySignIn(caller, { ticket: session.ticket, code: text, ...(reconnectId ? { connectionId: reconnectId } : {}) })
+            setCode('')
+            setSession(null)
+            setConnectionId(id)
+            setPhase('connected')
+            connected('antigravity', 'oauth', surface)
+            if (reconnectId) leave()
+        } catch (err) {
+            const message = messageOf(err)
+            const ended = err instanceof ApiError && ANTIGRAVITY_LINK_ENDED.has(err.code ?? '')
+            if (ended) setSession(null)
+            setPhase(ended ? 'expired' : 'waiting')
+            setError(message)
+            track('ai_connection_failed', { provider: 'antigravity', method: 'oauth', surface, reason: 'oauth_exchange_failed', error: message.slice(0, 200) })
+        }
+    }
+
+    const paste = async () => {
+        const text = (await Clipboard.getStringAsync().catch(() => '')).trim()
+        if (!text) return
+        setCode(text)
+        submit(text)
+    }
+
+    return <AntigravitySignIn phase={phase} error={error} code={code} onCode={setCode} onOpenGoogle={open} onPaste={paste} onSubmit={() => submit(code)} ending={ending} onBack={() => leave()} />
+}
+
+export function ApiKeyConnect({ provider, reconnectId = null }: { provider: Exclude<AddableProvider, 'claude' | 'codex' | 'grok' | 'antigravity'>; reconnectId?: string | null }) {
     const { view, caller } = useAiConnections()
     const entry = view?.addable.find(candidate => candidate.provider === provider)
     const [name, setName] = useState<string | null>(null)

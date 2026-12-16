@@ -205,5 +205,16 @@
         "description": "Verbinde den KI-Tarif, den du schon bezahlst: Deine Coworker nutzen stärkere Modelle und verbrauchen kein {brand}-Guthaben mehr.",
         "apiKey": "API-Schlüssel nutzen",
         "later": "Später"
+    },
+    "antigravity": {
+        "signInStep": "Bei Google anmelden",
+        "open": "Mit Google anmelden",
+        "openAgain": "Google erneut öffnen",
+        "newLink": "Neuen Link holen",
+        "pasteStep": "Code einfügen",
+        "codeLabel": "Code von Google",
+        "checking": "Code wird geprüft…",
+        "paste": "Einfügen",
+        "connect": "Verbinden"
     }
 }

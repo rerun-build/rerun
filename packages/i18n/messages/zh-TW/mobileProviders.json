@@ -205,5 +205,16 @@
         "description": "連結您已在付費的 AI 方案：您的同事將使用更強的模型，不再消耗您的 {brand} 點數。",
         "apiKey": "使用 API 金鑰",
         "later": "稍後"
+    },
+    "antigravity": {
+        "signInStep": "登入 Google",
+        "open": "使用 Google 登入",
+        "openAgain": "再次開啟 Google",
+        "newLink": "取得新連結",
+        "pasteStep": "貼上代碼",
+        "codeLabel": "來自 Google 的代碼",
+        "checking": "正在檢查代碼…",
+        "paste": "貼上",
+        "connect": "連線"
     }
 }

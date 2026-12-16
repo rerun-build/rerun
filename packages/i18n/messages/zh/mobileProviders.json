@@ -205,5 +205,16 @@
         "description": "连接您已在付费的 AI 套餐：您的同事将使用更强的模型，不再消耗您的 {brand} 积分。",
         "apiKey": "使用 API 密钥",
         "later": "稍后"
+    },
+    "antigravity": {
+        "signInStep": "登录 Google",
+        "open": "使用 Google 登录",
+        "openAgain": "再次打开 Google",
+        "newLink": "获取新链接",
+        "pasteStep": "粘贴代码",
+        "codeLabel": "来自 Google 的代码",
+        "checking": "正在检查代码…",
+        "paste": "粘贴",
+        "connect": "连接"
     }
 }

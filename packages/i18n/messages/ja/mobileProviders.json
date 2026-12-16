@@ -205,5 +205,16 @@
         "description": "すでに支払っているAIプランを接続しましょう。コワーカーがより強力なモデルを使い、{brand}のクレジットを消費しなくなります。",
         "apiKey": "APIキーを使用",
         "later": "あとで"
+    },
+    "antigravity": {
+        "signInStep": "Googleにサインイン",
+        "open": "Googleでサインイン",
+        "openAgain": "Googleをもう一度開く",
+        "newLink": "新しいリンクを取得",
+        "pasteStep": "コードを貼り付け",
+        "codeLabel": "Googleのコード",
+        "checking": "コードを確認中…",
+        "paste": "貼り付け",
+        "connect": "接続"
     }
 }

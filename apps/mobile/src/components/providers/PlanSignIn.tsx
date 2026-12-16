@@ -98,6 +98,52 @@ export function ClaudeSignIn({ phase, error, code, onCode, onOpenClaude, onPaste
     )
 }
 
+export type AntigravityPhase = 'idle' | 'waiting' | 'checking' | 'expired' | 'connected'
+
+type AntigravitySignInProps = Omit<ClaudeSignInProps, 'phase' | 'onOpenClaude'> & { phase: AntigravityPhase; onOpenGoogle: () => void }
+
+// The web's AntigravityPlanSteps: sign in on Google's page, paste back the code Google shows. A link
+// lives ten minutes on the machine; past that, or after a refused code, the first step makes a new one.
+export function AntigravitySignIn({ phase, error, code, onCode, onOpenGoogle, onPaste, onSubmit, ending, onBack }: AntigravitySignInProps) {
+    const opened = phase === 'waiting' || phase === 'checking' || phase === 'connected'
+    const busy = phase === 'checking'
+    const linked = phase === 'connected'
+    const t = useTranslations('mobileProviders.antigravity')
+    const tEnding = useTranslations('mobileProviders.ending')
+    return (
+        <SheetFrame title="Google AI" onBack={onBack}>
+            <StepTrack
+                at={linked ? 2 : opened ? 1 : 0}
+                done={linked ? 3 : opened ? 1 : 0}
+                steps={[
+                    {
+                        title: t('signInStep'),
+                        body: (
+                            <View style={{ alignSelf: 'flex-start' }}>
+                                <Button label={phase === 'expired' ? t('newLink') : opened ? t('openAgain') : t('open')} variant={opened ? 'outline' : 'default'} icon={<ProviderLogo provider="google" size={16} />} onPress={onOpenGoogle} disabled={busy || linked} />
+                            </View>
+                        ),
+                    },
+                    {
+                        title: t('pasteStep'),
+                        body: (
+                            <View style={{ gap: spacing.sm }}>
+                                <TextField id="google-code" label={t('codeLabel')} value={code} onChangeText={onCode} placeholder={busy ? t('checking') : t('codeLabel')} secret />
+                                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+                                    <Button label={t('paste')} symbol="clipboard-paste" variant={code.trim() ? 'outline' : 'default'} onPress={onPaste} disabled={busy || !opened} />
+                                    {code.trim() !== '' && <Button label={t('connect')} onPress={onSubmit} loading={busy} disabled={!opened} />}
+                                </View>
+                                <ErrorLine error={error} />
+                            </View>
+                        ),
+                    },
+                    lastStep(ending, linked, tEnding),
+                ]}
+            />
+        </SheetFrame>
+    )
+}
+
 export type ChatGptPhase = 'idle' | 'starting' | 'waiting' | 'connected'
 
 type ChatGptSignInProps = {

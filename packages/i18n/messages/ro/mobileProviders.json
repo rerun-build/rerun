@@ -205,5 +205,16 @@
         "description": "Conectați planul de AI pe care îl plătiți deja: coworkerii folosesc modele mai puternice și nu vă mai consumă creditele {brand}.",
         "apiKey": "Folosiți o cheie API",
         "later": "Mai târziu"
+    },
+    "antigravity": {
+        "signInStep": "Conectați-vă la Google",
+        "open": "Conectare cu Google",
+        "openAgain": "Deschideți din nou Google",
+        "newLink": "Obțineți un link nou",
+        "pasteStep": "Lipiți codul",
+        "codeLabel": "Codul de la Google",
+        "checking": "Se verifică codul…",
+        "paste": "Lipiți",
+        "connect": "Conectați"
     }
 }

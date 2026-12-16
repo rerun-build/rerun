@@ -205,5 +205,16 @@
         "description": "Zaten ödediğiniz yapay zekâ planını bağlayın: coworker'larınız daha güçlü modeller kullanır ve {brand} kredilerinizi harcamaz.",
         "apiKey": "API anahtarı kullan",
         "later": "Daha sonra"
+    },
+    "antigravity": {
+        "signInStep": "Google'da giriş yapın",
+        "open": "Google ile giriş yap",
+        "openAgain": "Google'ı yeniden aç",
+        "newLink": "Yeni bağlantı al",
+        "pasteStep": "Kodu yapıştırın",
+        "codeLabel": "Google'dan gelen kod",
+        "checking": "Kod kontrol ediliyor…",
+        "paste": "Yapıştır",
+        "connect": "Bağla"
     }
 }

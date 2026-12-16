@@ -205,5 +205,16 @@
         "description": "Koppel het AI-abonnement waarvoor je al betaalt: je coworkers gebruiken sterkere modellen en verbruiken je {brand}-credits niet meer.",
         "apiKey": "API-sleutel gebruiken",
         "later": "Later"
+    },
+    "antigravity": {
+        "signInStep": "Log in bij Google",
+        "open": "Inloggen met Google",
+        "openAgain": "Google opnieuw openen",
+        "newLink": "Nieuwe link ophalen",
+        "pasteStep": "Plak de code",
+        "codeLabel": "Code van Google",
+        "checking": "Code controleren…",
+        "paste": "Plakken",
+        "connect": "Verbinden"
     }
 }

@@ -205,5 +205,16 @@
         "description": "Conecte o plano de IA que você já paga: seus coworkers usam modelos mais fortes e param de gastar seus créditos {brand}.",
         "apiKey": "Usar uma chave de API",
         "later": "Depois"
+    },
+    "antigravity": {
+        "signInStep": "Entre no Google",
+        "open": "Entrar com o Google",
+        "openAgain": "Abrir o Google de novo",
+        "newLink": "Obter um novo link",
+        "pasteStep": "Cole o código",
+        "codeLabel": "Código do Google",
+        "checking": "Verificando o código…",
+        "paste": "Colar",
+        "connect": "Conectar"
     }
 }

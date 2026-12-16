@@ -205,5 +205,16 @@
         "description": "اربط خطة الذكاء الاصطناعي التي تدفع ثمنها بالفعل: يستخدم زملاؤك نماذج أقوى ولا يستهلكون أرصدة {brand} الخاصة بك.",
         "apiKey": "استخدام مفتاح API",
         "later": "لاحقًا"
+    },
+    "antigravity": {
+        "signInStep": "سجّل الدخول إلى Google",
+        "open": "سجّل الدخول عبر Google",
+        "openAgain": "افتح Google مجددًا",
+        "newLink": "احصل على رابط جديد",
+        "pasteStep": "الصق الرمز",
+        "codeLabel": "الرمز من Google",
+        "checking": "جارٍ التحقق من الرمز…",
+        "paste": "لصق",
+        "connect": "ربط"
     }
 }

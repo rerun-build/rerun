@@ -205,5 +205,16 @@
         "description": "Kết nối gói AI bạn đã trả phí: coworker dùng các mô hình mạnh hơn và không tiêu credit {brand} của bạn nữa.",
         "apiKey": "Dùng API key",
         "later": "Để sau"
+    },
+    "antigravity": {
+        "signInStep": "Đăng nhập Google",
+        "open": "Đăng nhập bằng Google",
+        "openAgain": "Mở lại Google",
+        "newLink": "Lấy liên kết mới",
+        "pasteStep": "Dán mã",
+        "codeLabel": "Mã từ Google",
+        "checking": "Đang kiểm tra mã…",
+        "paste": "Dán",
+        "connect": "Kết nối"
     }
 }

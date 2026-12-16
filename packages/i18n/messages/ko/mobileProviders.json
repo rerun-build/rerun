@@ -205,5 +205,16 @@
         "description": "이미 결제 중인 AI 요금제를 연결해 보세요. 동료가 더 강력한 모델을 쓰고 {brand} 크레딧은 더 이상 쓰지 않아요.",
         "apiKey": "API 키 사용",
         "later": "나중에"
+    },
+    "antigravity": {
+        "signInStep": "Google에 로그인",
+        "open": "Google로 로그인",
+        "openAgain": "Google 다시 열기",
+        "newLink": "새 링크 받기",
+        "pasteStep": "코드 붙여 넣기",
+        "codeLabel": "Google에서 받은 코드",
+        "checking": "코드를 확인하는 중…",
+        "paste": "붙여 넣기",
+        "connect": "연결"
     }
 }

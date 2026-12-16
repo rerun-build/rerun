@@ -205,5 +205,16 @@
         "description": "Connectez l'abonnement IA que vous payez déjà : vos coworkers passent sur des modèles plus puissants et ne consomment plus vos crédits {brand}.",
         "apiKey": "Utiliser une clé API",
         "later": "Plus tard"
+    },
+    "antigravity": {
+        "signInStep": "Connectez-vous à Google",
+        "open": "Se connecter avec Google",
+        "openAgain": "Rouvrir Google",
+        "newLink": "Obtenir un nouveau lien",
+        "pasteStep": "Collez le code",
+        "codeLabel": "Code de Google",
+        "checking": "Vérification du code…",
+        "paste": "Coller",
+        "connect": "Connecter"
     }
 }

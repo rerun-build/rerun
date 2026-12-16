@@ -216,5 +216,16 @@
         "description": "Connect the AI plan you already pay for: your coworkers get stronger models and stop spending your {brand} credits.",
         "apiKey": "Use an API key",
         "later": "Later"
+    },
+    "antigravity": {
+        "signInStep": "Sign in to Google",
+        "open": "Sign in with Google",
+        "openAgain": "Open Google again",
+        "newLink": "Get a new link",
+        "pasteStep": "Paste the code",
+        "codeLabel": "Code from Google",
+        "checking": "Checking the code…",
+        "paste": "Paste",
+        "connect": "Connect"
     }
 }

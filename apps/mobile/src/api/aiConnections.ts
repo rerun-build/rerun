@@ -11,6 +11,8 @@ import {
     type GrokSignInPoll,
     type GrokSignInPollInput,
     type GrokSignInStart,
+    type AntigravitySignInFinishInput,
+    type AntigravitySignInStart,
     type UpdateConnectionInput,
     type WorkspaceDefaultInput,
 } from '@rerun/contracts'
@@ -68,4 +70,14 @@ export async function startGrokSignIn(caller: Caller): Promise<GrokSignInStart> 
 // The hub stores the approval itself: what comes back is the connection, never a token.
 export async function pollGrokSignIn(caller: Caller, input: GrokSignInPollInput): Promise<GrokSignInPoll> {
     return hub(mobileApi.pollGrokSignIn, { ...caller, body: input })
+}
+
+// The machine runs Google's sign-in: the app opens the link, then sends the code Google shows. The
+// machine creates the connection itself: what comes back is its id, never a token.
+export async function startAntigravitySignIn(caller: Caller): Promise<AntigravitySignInStart> {
+    return hub(mobileApi.startAntigravitySignIn, caller)
+}
+
+export async function finishAntigravitySignIn(caller: Caller, input: AntigravitySignInFinishInput): Promise<string> {
+    return (await hub(mobileApi.finishAntigravitySignIn, { ...caller, body: input })).connectionId
 }
