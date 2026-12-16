@@ -12,6 +12,7 @@ import { workspaceBrand } from '@/lib/brand/workspace'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import type { NotificationPayload } from '@/lib/engine/types'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
+import { offerRoutineAfterRun } from '@/app/api/_services/routine-offer.service'
 import { ALERT_STATE_OF_KIND, awaitedApp, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
 import { incidentKeyFor, resolvedIncidentKeysFor } from '@/lib/notifications/incidents'
 import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus, endsWell, isCancelled, isQuietCompletion, isRunCompletion, isSilentRoutineEnd, limitResumesAt, storedKind, type StoredNotification } from '@/lib/notifications/inbound'
@@ -135,6 +136,8 @@ export async function recordNotification(token: string, payload: NotificationPay
 
     // A run of the Chief of Staff says nothing about whether the team the workspace hired is put to use.
     if (agent?.kind !== 'foreman') await reportChatRun(engine.workspaceId, agent?.id ?? notification.agentId, notification)
+    // The first real mission of a trial offers to run again every morning, the Chief of Staff's too.
+    if (agent && notification.kind === 'done') after(() => offerRoutineAfterRun(supabase, engine.workspaceId, { id: agent.id, engineAgentId: payload.agentId }, notification))
 
     // Best-effort: a delivery failure must never fail the webhook, the notification is already
     // stored.

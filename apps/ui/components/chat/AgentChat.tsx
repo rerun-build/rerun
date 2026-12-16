@@ -7,6 +7,7 @@ import { Conversation, ConversationContent, ConversationEmptyState, type Convers
 import { Message, MessageContent } from '@/components/ai-elements/message'
 import { Suggestion, Suggestions } from '@/components/ai-elements/suggestion'
 import { AgentChatFooter } from '@/components/chat/agent-chat/AgentChatFooter'
+import { RoutineOfferDock } from '@/components/chat/RoutineOfferDock'
 import { AgentChatPendingHitl } from '@/components/chat/agent-chat/AgentChatPendingHitl'
 import { useAlertAcknowledge } from '@/components/chat/agent-chat/useAlertAcknowledge'
 import { useChatModelControls } from '@/components/chat/agent-chat/useChatModelControls'
@@ -549,6 +550,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                         agentId={agentId}
                         alert={alert.pendingAlert ? { message: alert.pendingAlert.message, at: alert.alertAt, pending: alert.acknowledging, onAcknowledge: () => void alert.acknowledgeAlert(), onRunAnyway: alert.pendingAlert.held ? () => void alert.runHeldAnyway() : undefined, runningAnyway: alert.runningAnyway } : null}
                         proposals={{ proposals: skillProposals.pinned, pendingId: skillProposals.pendingId, onDecide: skillProposals.decide }}
+                        routineOffer={<RoutineOfferDock agentId={agentId} agentName={agentName} sessionId={sessionId ?? null} runStatus={status} />}
                         field={
                             !composerKept
                                 ? null

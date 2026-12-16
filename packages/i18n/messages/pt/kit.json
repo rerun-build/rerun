@@ -94,6 +94,14 @@
             "empty": "Nenhuma linha ainda.",
             "more": "+ {count} a mais",
             "rating": "{value} de 5"
+        },
+        "routineOffer": {
+            "title": "{name} concluiu sua primeira tarefa",
+            "text": "Quer que ela seja repetida toda manhã, sem pedir? Transforme em uma rotina com um clique.",
+            "accept": "Sim, toda manhã",
+            "notNow": "Agora não",
+            "created": "Rotina criada: toda manhã às 8h",
+            "view": "Ver"
         }
     },
     "canvas": {

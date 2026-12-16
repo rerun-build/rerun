@@ -94,6 +94,14 @@
             "empty": "Ancora nessuna riga.",
             "more": "+ altre {count}",
             "rating": "{value} su 5"
+        },
+        "routineOffer": {
+            "title": "{name} ha finito il suo primo lavoro",
+            "text": "Vuoi che lo rifaccia ogni mattina, senza chiederlo? Trasformalo in una routine con un clic.",
+            "accept": "Sì, ogni mattina",
+            "notNow": "Non ora",
+            "created": "Routine creata: ogni mattina alle 8",
+            "view": "Vedi"
         }
     },
     "canvas": {

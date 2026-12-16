@@ -26,6 +26,8 @@ export { cellText, formatCell, formatText, isNumericFormat, toneOf } from './tab
 export { BoardColumnHeader, BoardItem, GalleryItem, GALLERY_ASPECT, ListItem } from './table-card/items'
 export type { BoardColumnHeaderProps, GalleryShape, RowItemProps } from './table-card/items'
 export type { CellContext } from './table-card/format-cell'
+export { RoutineOfferBlock } from './RoutineOfferBlock'
+export type { RoutineOfferBlockProps, RoutineOfferState } from './RoutineOfferBlock'
 export { SkillProposalBlock } from './SkillProposalBlock'
 export type { SkillProposalBlockProps, SkillProposalMode, SkillProposalState } from './SkillProposalBlock'
 export { ToolCallRow } from './ToolCallRow'

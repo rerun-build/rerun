@@ -3,10 +3,9 @@
 import { FOREMAN_AGENT_ID } from '@rerun/contracts'
 
 import { SkillProposalBlock as SkillProposalBlockBase } from '@rerun/ui/chat'
-import { boxAccessFor } from '@/lib/board/box-access'
 import { useBoxManageReason } from '@/hooks/useBoxManageReason'
+import { useCanDecideForCoworker } from '@/hooks/useCanDecideForCoworker'
 import { useBoardStore } from '@/stores/board.store'
-import { useOptionalSession } from '@/supabase/session/SessionProvider'
 import type { EngineSkillProposal } from '@/lib/engine/types'
 
 export type SkillProposalBlockProps = {
@@ -22,7 +21,7 @@ export type SkillProposalBlockProps = {
 export function SkillProposalBlock({ agentId, proposal, pending, pinned, onDecide, onOpenSkill }: SkillProposalBlockProps) {
     const manageReason = useBoxManageReason(agentId)
     const openAgentSkill = useBoardStore(s => s.openAgentSkill)
-    const canManage = useCanDecide(agentId)
+    const canManage = useCanDecideForCoworker(agentId)
     const decidable = Boolean(onDecide)
     const appliedSlug = proposal.appliedSlug
     // The Chief of Staff is no coworker of the board: selecting it there opens a panel on nobody.
@@ -45,19 +44,4 @@ export function SkillProposalBlock({ agentId, proposal, pending, pinned, onDecid
             onOpenSkill={appliedSlug && openSkill ? () => openSkill(appliedSlug) : undefined}
         />
     )
-}
-
-// The labs draw this card with no session behind it, where `useCanManageAgent` would throw: there
-// the decision stays open, as it was before access by Box.
-function useCanDecide(agentId: string | undefined): boolean {
-    const session = useOptionalSession()
-    const space = useBoardStore(state => {
-        const spaceId = state.agents.find(agent => agent.id === agentId)?.spaceId
-        return spaceId ? state.spaces.find(candidate => candidate.id === spaceId) : undefined
-    })
-    const grants = useBoardStore(state => state.spaceGrants)
-    if (!session) return true
-    // The Chief of Staff sits in no Box: what it keeps is a workspace admin's to change.
-    if (agentId === FOREMAN_AGENT_ID) return session.role === 'admin'
-    return boxAccessFor({ userId: session.user?.id ?? null, role: session.role, boxScope: session.boxScope }, space, grants) === 'manage'
 }

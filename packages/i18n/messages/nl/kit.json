@@ -94,6 +94,14 @@
             "empty": "Nog geen rijen.",
             "more": "+ {count} meer",
             "rating": "{value} van 5"
+        },
+        "routineOffer": {
+            "title": "{name} heeft de eerste taak afgerond",
+            "text": "Wil je dat dit elke ochtend opnieuw gebeurt, zonder te vragen? Maak er met één klik een routine van.",
+            "accept": "Ja, elke ochtend",
+            "notNow": "Nu niet",
+            "created": "Routine gemaakt: elke ochtend om 8 uur",
+            "view": "Bekijken"
         }
     },
     "canvas": {

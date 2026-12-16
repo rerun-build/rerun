@@ -6,6 +6,7 @@ import { cancelSubRunAction } from '@/app/api/_actions/agent.actions'
 import type { ChatComposerHandle } from '@/components/chat/ChatComposer'
 import { useMessageActions } from '@/components/chat/message-actions/useMessageActions'
 import { MessageFeedbackDialog } from '@/components/chat/MessageFeedbackDialog'
+import { RoutineOfferDock } from '@/components/chat/RoutineOfferDock'
 import { SkillProposalDock } from '@/components/chat/SkillProposalDock'
 import { ForemanChatLayer, type ForemanChatLayerHandle } from '@/components/foreman/ForemanChatLayer'
 import { ForemanHeader } from '@/components/foreman/ForemanHeader'
@@ -359,9 +360,16 @@ export function ForemanColumn({ open, placement, pinned = false }: { open: boole
     )
 
     const { filesOnEngine, rawUrlFor, readFile, sharedFiles, answerAttachments } = useForemanFiles({ open, sessionId })
+    const routineOfferSessionId = hasCard ? sessionId : null
+    const routineOfferAgentName = tView('name', foremanName)
     const proposalDock = useMemo(
-        () => skillProposals.pinned.length > 0 && <SkillProposalDock agentId={FOREMAN_AGENT_ID} proposals={skillProposals.pinned} pendingId={skillProposals.pendingId} onDecide={skillProposals.decide} />,
-        [skillProposals.pinned, skillProposals.pendingId, skillProposals.decide],
+        () => (
+            <>
+                <RoutineOfferDock agentId={FOREMAN_AGENT_ID} agentName={routineOfferAgentName} sessionId={routineOfferSessionId} runStatus={status} />
+                {skillProposals.pinned.length > 0 && <SkillProposalDock agentId={FOREMAN_AGENT_ID} proposals={skillProposals.pinned} pendingId={skillProposals.pendingId} onDecide={skillProposals.decide} />}
+            </>
+        ),
+        [routineOfferAgentName, routineOfferSessionId, status, skillProposals.pinned, skillProposals.pendingId, skillProposals.decide],
     )
     const stopTask = useMemo(() => (activeRunId ? (taskId: string) => void cancelSubRunAction(FOREMAN_AGENT_ID, activeRunId, taskId) : undefined), [activeRunId])
 

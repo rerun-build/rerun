@@ -13,12 +13,14 @@ type AgentChatFooterProps = {
     // An alert the coworker raised and nobody read yet, pinned while it keeps working.
     alert: ComponentProps<typeof AlertBlock> | null
     proposals: Omit<ComponentProps<typeof SkillProposalDock>, 'agentId'>
+    // The offer to make the first real mission of a trial a routine (RoutineOfferDock).
+    routineOffer?: ReactNode
     // The field at the bottom: the composer, the install's gate, or nothing while a request holds it.
     field: { key: 'composer' | 'install-gate'; content: ReactNode } | null
 }
 
-/** The bottom of a coworker's conversation: the unread alert, the pinned skill proposals, and the field. */
-export function AgentChatFooter({ agentId, alert, proposals, field }: AgentChatFooterProps) {
+/** The bottom of a coworker's conversation: the unread alert, the routine offer, the pinned skill proposals, and the field. */
+export function AgentChatFooter({ agentId, alert, proposals, routineOffer, field }: AgentChatFooterProps) {
     return (
         <div className="border-t border-border p-3 *:mx-auto *:max-w-[var(--chat-column,none)]">
             <AnimatePresence initial={false}>
@@ -28,6 +30,7 @@ export function AgentChatFooter({ agentId, alert, proposals, field }: AgentChatF
                     </motion.div>
                 )}
             </AnimatePresence>
+            {routineOffer}
             <SkillProposalDock agentId={agentId} {...proposals} />
             <AnimatePresence initial={false} mode="popLayout">
                 {field && (

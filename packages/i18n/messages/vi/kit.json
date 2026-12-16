@@ -94,6 +94,14 @@
             "empty": "Chưa có dòng nào.",
             "more": "+ {count} nữa",
             "rating": "{value} trên 5"
+        },
+        "routineOffer": {
+            "title": "{name} đã hoàn thành tác vụ đầu tiên",
+            "text": "Muốn lặp lại mỗi sáng mà không cần nhờ? Biến nó thành tác vụ định kỳ chỉ với một cú nhấp.",
+            "accept": "Có, mỗi sáng",
+            "notNow": "Để sau",
+            "created": "Đã tạo tác vụ định kỳ: mỗi sáng lúc 8 giờ",
+            "view": "Xem"
         }
     },
     "canvas": {

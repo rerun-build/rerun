@@ -151,6 +151,7 @@ export type Database = {
           kind: Database["public"]["Enums"]["agent_kind"]
           look: Json | null
           name: string
+          routine_offer: Json | null
           row: number
           sidebar_order: number | null
           space_id: string | null
@@ -176,6 +177,7 @@ export type Database = {
           kind?: Database["public"]["Enums"]["agent_kind"]
           look?: Json | null
           name: string
+          routine_offer?: Json | null
           row?: number
           sidebar_order?: number | null
           space_id?: string | null
@@ -201,6 +203,7 @@ export type Database = {
           kind?: Database["public"]["Enums"]["agent_kind"]
           look?: Json | null
           name?: string
+          routine_offer?: Json | null
           row?: number
           sidebar_order?: number | null
           space_id?: string | null

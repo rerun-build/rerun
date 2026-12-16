@@ -94,6 +94,14 @@
             "empty": "아직 행이 없어요.",
             "more": "+ {count}개 더",
             "rating": "5점 중 {value}점"
+        },
+        "routineOffer": {
+            "title": "{name}: 첫 작업 완료",
+            "text": "매일 아침 요청 없이 다시 실행할까요? 한 번에 루틴으로 만드세요.",
+            "accept": "네, 매일 아침",
+            "notNow": "나중에",
+            "created": "루틴을 만들었어요: 매일 오전 8시",
+            "view": "보기"
         }
     },
     "canvas": {

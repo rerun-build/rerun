@@ -94,6 +94,14 @@
             "empty": "尚無任何資料列。",
             "more": "還有 {count} 張",
             "rating": "{value} 分（滿分 5 分）"
+        },
+        "routineOffer": {
+            "title": "{name} 完成了第一項任務",
+            "text": "想讓它每天早上自動再做一次嗎？一鍵轉為例行工作。",
+            "accept": "好，每天早上",
+            "notNow": "暫時不要",
+            "created": "已建立例行工作：每天早上 8 點",
+            "view": "檢視"
         }
     },
     "canvas": {

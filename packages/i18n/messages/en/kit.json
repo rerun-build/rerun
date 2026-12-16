@@ -87,6 +87,8 @@
         "forms.filter.search": "Placeholder of the search field of a filter. {label} is the name of the filter in lower case, such as 'status'.",
         "primitives.intelligence": "Tooltip and screen reader label of the brain icon rating how capable an AI model is, on a scale of {max}. {tier} names the level: light, balanced, smart or smartest.",
         "primitives.waveform.idle": "Screen reader label of a flat audio waveform while nothing is recorded.",
+        "chat.routineOffer.title": "{name} is the coworker. Shown after its first real job during a trial.",
+        "chat.routineOffer.created": "The routine runs every morning at 8, in the person's time zone.",
         "mobileApp.installBanner.line": "Short line under the app's name in the banner that offers the mobile app to someone browsing on a phone.",
         "mobileApp.installBanner.install": "Button of that banner: opens the app's page on the phone's store. Keep it to one short word."
     },
@@ -185,6 +187,14 @@
             "empty": "No rows yet.",
             "more": "+ {count} more",
             "rating": "{value} out of 5"
+        },
+        "routineOffer": {
+            "title": "{name} finished its first job",
+            "text": "Want it done again every morning, without asking? Turn it into a routine in one click.",
+            "accept": "Yes, every morning",
+            "notNow": "Not now",
+            "created": "Routine created: every morning at 8",
+            "view": "View"
         }
     },
     "canvas": {
