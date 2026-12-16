@@ -90,7 +90,7 @@ export async function decideSkillProposal(caller: Caller, sessionId: string, pro
     return (await hub(mobileApi.decideSkillProposal, { ...caller, params: { id: sessionId }, body: { proposalId, decision } })).proposal
 }
 
-export async function fetchRoutineOffer(caller: Caller, sessionId: string): Promise<{ request: string; coworkerName: string } | null> {
+export async function fetchRoutineOffer(caller: Caller, sessionId: string): Promise<{ coworkerName: string } | null> {
     return (await hub(mobileApi.getRoutineOffer, { ...caller, params: { id: sessionId } })).offer
 }
 

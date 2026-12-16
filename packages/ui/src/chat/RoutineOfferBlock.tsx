@@ -13,7 +13,7 @@ export type RoutineOfferBlockProps = {
     state: RoutineOfferState
     onAccept?: () => void
     onDismiss?: () => void
-    // Why this viewer cannot make the routine: the card still shows, its buttons disabled.
+    // Why this viewer cannot make the routine: the card still shows, and anyone may put it away.
     decisionDisabledReason?: string
     onOpenRoutine?: () => void
     className?: string
@@ -50,16 +50,16 @@ export function RoutineOfferBlock({ agentName, state, onAccept, onDismiss, decis
             {/* On a line of their own: the card sits in a chat column that can be much narrower than the screen. */}
             {!created && (
                 <div className="relative mt-2 flex justify-end">
-                    <TooltipDisabledReason reason={decisionDisabledReason}>
-                        <div className="flex flex-wrap items-center justify-end gap-1">
-                            <Button size="xs" variant="ghost" disabled={!!decisionDisabledReason || state === 'creating'} onClick={onDismiss}>
-                                {t('chat.routineOffer.notNow')}
-                            </Button>
+                    <div className="flex flex-wrap items-center justify-end gap-1">
+                        <Button size="xs" variant="ghost" disabled={state === 'creating'} onClick={onDismiss}>
+                            {t('chat.routineOffer.notNow')}
+                        </Button>
+                        <TooltipDisabledReason reason={decisionDisabledReason}>
                             <Button size="xs" disabled={!!decisionDisabledReason} loading={state === 'creating'} onClick={onAccept}>
                                 {t('chat.routineOffer.accept')}
                             </Button>
-                        </div>
-                    </TooltipDisabledReason>
+                        </TooltipDisabledReason>
+                    </div>
                 </div>
             )}
         </div>

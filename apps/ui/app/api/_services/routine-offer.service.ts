@@ -4,11 +4,13 @@ import type { Actor } from '@/app/api/_auth/access'
 import type { Database, Json } from '@/app/api/database.types'
 import { resolveAgentTarget } from '@/app/api/_services/chat.service'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
-import { transformEngineMessages } from '@/lib/chat/engine-history'
+import { toApiMessages, transformEngineMessages } from '@/lib/chat/engine-history'
 import { createSchedule, getSessionMessages, listSchedules } from '@/lib/engine/client'
-import type { StoredNotification } from '@/lib/notifications/inbound'
+import { isKickoffText } from '@/lib/foreman/kickoff-marker'
+import { endsWell, type StoredNotification } from '@/lib/notifications/inbound'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
 import { selectMaybeSingle } from '@/supabase/supabase-helpers'
+import { parseJobEnd, stripQuote } from '@rerun/contracts'
 
 type AgentUpdate = Database['public']['Tables']['agents']['Update']
 
@@ -26,12 +28,16 @@ function parseRoutineOffer(value: Json | null | undefined): RoutineOffer | null 
     return offer && typeof offer.sessionId === 'string' && typeof offer.request === 'string' && typeof offer.offeredAt === 'string' ? (offer as RoutineOffer) : null
 }
 
-// What the person asked for in the run that just ended: the last thing they wrote.
+// What the person asked for in the run that just ended: the last thing they wrote, in their own
+// words. An install guide, a routine's own prompt, the cue that starts a conversation or the report of
+// a remote job is nothing to run again every morning.
 async function lastRequestOf(conn: Parameters<typeof getSessionMessages>[0], engineAgentId: string, engineSessionId: string): Promise<string | null> {
-    const history = transformEngineMessages(await getSessionMessages(conn, engineAgentId, engineSessionId))
+    const history = toApiMessages(transformEngineMessages(await getSessionMessages(conn, engineAgentId, engineSessionId)))
     const asked = history.findLast(message => message.role === 'user')
-    const text = asked?.parts.flatMap(part => (part.type === 'text' ? [part.text] : [])).join('\n').trim()
-    return text || null
+    if (!asked || asked.metadata?.install || asked.metadata?.scheduledRun) return null
+    const written = asked.parts.flatMap(part => (part.type === 'text' && typeof part.text === 'string' ? [part.text] : [])).join('\n')
+    if (isKickoffText(written) || parseJobEnd(written)) return null
+    return stripQuote(written).trim() || asked.metadata?.voice?.transcript.trim() || null
 }
 
 /**
@@ -40,9 +46,10 @@ async function lastRequestOf(conn: Parameters<typeof getSessionMessages>[0], eng
  */
 export async function offerRoutineAfterRun(supabase: SupabaseClient<Database>, workspaceId: number, agent: { id: string; engineAgentId: string }, notification: StoredNotification): Promise<void> {
     try {
-        if (notification.event !== 'agent.message.completed' || notification.kind !== 'done' || !notification.sessionId) return
-        const steps = notification.metadata?.stepCount
-        if (typeof steps !== 'number' || steps < FIRST_MISSION_STEPS) return
+        // A run someone stopped, or one another coworker asked for, is not a mission to offer again.
+        if (notification.event !== 'agent.message.completed' || !endsWell(notification) || !notification.sessionId) return
+        const { stepCount: steps, authorId } = (notification.metadata ?? {}) as { stepCount?: unknown; authorId?: unknown }
+        if (typeof steps !== 'number' || steps < FIRST_MISSION_STEPS || typeof authorId !== 'string') return
         const [{ data: row }, { data: workspace }] = await Promise.all([
             selectMaybeSingle(supabase, 'agents', ['routine_offer'] as const, { id: agent.id }),
             selectMaybeSingle(supabase, 'workspaces', ['subscription_status'] as const, { id: workspaceId }),
@@ -57,6 +64,8 @@ export async function offerRoutineAfterRun(supabase: SupabaseClient<Database>, w
         if (!session) return
         const now = new Date().toISOString()
         const request = schedules.length ? null : await lastRequestOf(engine.conn, agent.engineAgentId, notification.sessionId)
+        // Nothing asked in this run leaves the coworker free to be offered its next one.
+        if (!schedules.length && !request) return
         const offer: RoutineOffer = request ? { sessionId: session.id, request, offeredAt: now } : { sessionId: session.id, request: '', offeredAt: now, decision: 'not_needed', decidedAt: now }
         const { error } = await supabase
             .from('agents')
@@ -70,22 +79,23 @@ export async function offerRoutineAfterRun(supabase: SupabaseClient<Database>, w
 }
 
 /** The offer a conversation shows, still waiting on an answer, with the name of its coworker. */
-export async function readRoutineOffer(agentId: string, sessionId: string): Promise<{ request: string; coworkerName: string } | null> {
+export async function readRoutineOffer(agentId: string, sessionId: string): Promise<{ coworkerName: string } | null> {
     const { data } = await selectMaybeSingle(createServiceRoleClient(), 'agents', ['routine_offer', 'name'] as const, { id: agentId })
     const offer = parseRoutineOffer(data?.routine_offer)
-    return data && offer && !offer.decision && offer.sessionId === sessionId ? { request: offer.request, coworkerName: data.name } : null
+    return data && offer && !offer.decision && offer.sessionId === sessionId ? { coworkerName: data.name } : null
 }
 
 /**
  * "Yes, every morning" makes the routine at once, from what was asked, at 8 in the person's own time;
  * "Not now" puts the offer away. Either way it never comes back. The routine is the coworker's like
- * any other: whoever may manage the coworker may answer.
+ * any other: whoever may manage the coworker may make it, and it is answered from the conversation it
+ * was offered in, the only one that shows it.
  */
-export async function decideRoutineOffer(agentId: string, decision: 'create' | 'dismiss', { timezone, actor }: { timezone: string; actor?: Actor }): Promise<{ slug: string | null } | null> {
+export async function decideRoutineOffer(agentId: string, sessionId: string, decision: 'create' | 'dismiss', { timezone, actor }: { timezone: string; actor?: Actor }): Promise<{ slug: string | null } | null> {
     const supabase = createServiceRoleClient()
     const { data } = await selectMaybeSingle(supabase, 'agents', ['routine_offer'] as const, { id: agentId })
     const offer = parseRoutineOffer(data?.routine_offer)
-    if (!offer || offer.decision) return null
+    if (!offer || offer.decision || offer.sessionId !== sessionId) return null
     const target = decision === 'create' ? await resolveAgentTarget(agentId, 'manage', actor) : null
 
     // The answer is written before the routine is made, so a second click (the web and the phone)

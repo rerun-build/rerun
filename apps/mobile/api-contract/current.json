@@ -12028,13 +12028,9 @@
                                             "properties": {
                                                 "coworkerName": {
                                                     "type": "string"
-                                                },
-                                                "request": {
-                                                    "type": "string"
                                                 }
                                             },
                                             "required": [
-                                                "request",
                                                 "coworkerName"
                                             ],
                                             "type": "object"

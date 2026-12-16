@@ -1,3 +1,4 @@
+import { ROUTINE_OFFER_SETTLE_MS } from '@rerun/contracts'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Alert } from 'react-native'
 
@@ -11,8 +12,8 @@ export type RoutineOfferShown = { state: 'offered' | 'creating' | 'created'; cow
 const CREATED_SHOWN_MS = 6000
 
 // The web's RoutineOfferDock: the offer to make the first real mission of a trial a routine, in the
-// conversation it ran in. The hub writes it when the run ends, so it is read on opening the
-// conversation and again each time a turn is over.
+// conversation it ran in. The hub writes it a moment after the run ends, so it is read on opening the
+// conversation and again shortly after each turn.
 export function useRoutineOffer(sessionId: string | null, busy: boolean) {
     const { session, me } = useAuth()
     const caller = useMemo(() => (session && me ? { accessToken: session.access_token, workspaceId: me.workspace.id } : null), [session, me])
@@ -42,8 +43,11 @@ export function useRoutineOffer(sessionId: string | null, busy: boolean) {
 
     const wasBusy = useRef(busy)
     useEffect(() => {
-        if (wasBusy.current && !busy) refresh().catch(() => {})
+        const turnEnded = wasBusy.current && !busy
         wasBusy.current = busy
+        if (!turnEnded) return
+        const timer = setTimeout(() => refresh().catch(() => {}), ROUTINE_OFFER_SETTLE_MS)
+        return () => clearTimeout(timer)
     }, [busy, refresh])
 
     useEffect(() => {

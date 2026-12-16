@@ -1,6 +1,6 @@
 'use client'
 
-import { bestEffort, FOREMAN_AGENT_ID } from '@rerun/contracts'
+import { bestEffort, FOREMAN_AGENT_ID, ROUTINE_OFFER_SETTLE_MS } from '@rerun/contracts'
 import { RoutineOfferBlock, type RoutineOfferState } from '@rerun/ui/chat'
 import { AnimatePresence, motion } from 'motion/react'
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -20,8 +20,8 @@ type Shown = { sessionId: string; state: RoutineOfferState; slug: string | null;
 
 /**
  * The offer to turn a coworker's first real mission of a trial into a routine, above the composer of
- * the conversation it ran in. The hub writes it when the run ends: it is read again each time a turn
- * is over, and on opening the conversation.
+ * the conversation it ran in. The hub writes it a moment after the run ends: it is read again shortly
+ * after each turn, and on opening the conversation.
  */
 // `nameShown` replaces the coworker's name the offer carries: the Chief of Staff's column knows the name it was given.
 export function RoutineOfferDock({ agentId, nameShown, sessionId, runStatus }: { agentId: string; nameShown?: string; sessionId: string | null; runStatus: string }) {
@@ -62,7 +62,8 @@ export function RoutineOfferDock({ agentId, nameShown, sessionId, runStatus }: {
         previousStatus.current = runStatus
         if (runStatus === 'streaming' || runStatus === 'submitted') return
         if (previous !== 'streaming' && previous !== 'submitted') return
-        bestEffort(refresh(), 'routine offer: read after a turn')
+        const timer = setTimeout(() => bestEffort(refresh(), 'routine offer: read after a turn'), ROUTINE_OFFER_SETTLE_MS)
+        return () => clearTimeout(timer)
     }, [runStatus, refresh])
 
     useEffect(() => {
@@ -82,7 +83,7 @@ export function RoutineOfferDock({ agentId, nameShown, sessionId, runStatus }: {
             await refresh()
             return
         }
-        if (decision === 'create') setShown({ sessionId, state: 'created', slug: result.slug ?? null, coworkerName })
+        if (decision === 'create') setShown({ sessionId, state: 'created', slug: result.slug, coworkerName })
     }
 
     // The Chief of Staff's routines live in its own column, not in a coworker's panel of the board.

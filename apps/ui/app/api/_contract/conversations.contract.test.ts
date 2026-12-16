@@ -674,7 +674,7 @@ describe('a conversation in the mobile app', () => {
     describe('the offer to make the first mission a routine', () => {
         it('reads the offer waiting in the conversation the mission ran in', async () => {
             const { GET } = await import('@/app/api/v1/conversations/[id]/routine-offer/route')
-            expect(await expectContract(mobileApi.getRoutineOffer, await callRoute(GET, mobileApi.getRoutineOffer, { params: { id: BAKERIES } }))).toEqual({ offer: { request: 'Find 10 bakeries in Lyon', coworkerName: 'Scout' } })
+            expect(await expectContract(mobileApi.getRoutineOffer, await callRoute(GET, mobileApi.getRoutineOffer, { params: { id: BAKERIES } }))).toEqual({ offer: { coworkerName: 'Scout' } })
             expect(await expectContract(mobileApi.getRoutineOffer, await callRoute(GET, mobileApi.getRoutineOffer, { params: { id: PRICING } }))).toEqual({ offer: null })
         })
 
