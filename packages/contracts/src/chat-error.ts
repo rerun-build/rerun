@@ -59,6 +59,15 @@ export const GROK_WEEKLY_LIMIT = 'Grok weekly limit reached'
 export const GROK_NO_SUBSCRIPTION = 'No Grok subscription on this xAI account'
 export const GROK_MODEL_NOT_IN_PLAN = 'Grok plan does not include'
 
+// What the engine stores when a Google AI plan refuses a run, in place of Antigravity's own words: a
+// spent window of the model's quota group ("Google AI plan limit reached: weekly window, Gemini models
+// · resets Dec 23, 10:09 AM UTC"), a model the account's tier does not serve ("Google AI plan does not
+// include `agy/gemini-4-neon`"), or an account Google wants verified before it serves it, with the link
+// Google gave ("Google needs to verify this account · https://accounts.google.com/…").
+export const ANTIGRAVITY_LIMIT = 'Google AI plan limit reached'
+export const ANTIGRAVITY_MODEL_NOT_IN_PLAN = 'Google AI plan does not include'
+export const ANTIGRAVITY_VERIFY_ACCOUNT = 'Google needs to verify this account'
+
 // What the engine stores when a custom endpoint answers 402, ahead of the server's own sentence. What
 // a 402 means is up to each server, so the chat shows that sentence as it is.
 export const CUSTOM_ENDPOINT_REFUSED = 'Custom endpoint refused the request'
@@ -74,7 +83,7 @@ export const CUSTOM_ENDPOINT_REFUSED = 'Custom endpoint refused the request'
 // "The 'gpt-6-astra' model is not supported when using Codex with a ChatGPT account".
 // Shared with the engine's `classifyProviderError`, so both ends agree.
 export const SUBSCRIPTION_LIMIT =
-    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include/i
+    /hit your (?:session|weekly|opus|sonnet|usage) limit|usage limit reached|usage_limit_exceeded|5-hour limit|quota exceeded|monthly spend limit|usage credits|not supported when using codex with a chatgpt account|does not exist or you do not have access|opencode console credits used up|opencode go limit reached|active opencode go subscription is required|openai api credits used up|no credits remaining|insufficient_quota|credit balance is too low|workspace is out of credits\. (?:add credits to continue|ask your workspace owner)|hit your spend cap set (?:in|by)|grok weekly limit reached|no grok subscription on this xai account|grok plan does not include|google ai plan limit reached|google ai plan does not include|google needs to verify this account/i
 
 // The subset of `SUBSCRIPTION_LIMIT` that names OpenAI: the engine's sentence, or OpenAI's own one,
 // which points at platform.openai.com. An OpenAI-compatible gateway answering `insufficient_quota`
@@ -99,7 +108,7 @@ export const CHATGPT_SPEND_CAP = /hit your spend cap set (?:in|by)/i
 // window that ran out. The chat words both the same way, but the engine reports it under its own
 // code: waiting for a reset does not bring the model back, and the funnel must not read it as a
 // spent quota.
-export const MODEL_NOT_IN_PLAN = /not supported when using codex with a chatgpt account|does not exist or you do not have access|requires usage credits|usage credits required|model_not_found|active opencode go subscription is required|grok plan does not include/i
+export const MODEL_NOT_IN_PLAN = /not supported when using codex with a chatgpt account|does not exist or you do not have access|requires usage credits|usage credits required|model_not_found|active opencode go subscription is required|grok plan does not include|google ai plan does not include/i
 
 // OpenCode turns a Go model away when the account's privacy settings exclude it: served outside
 // Europe and the United States, or by an endpoint that trains on what it is sent. Only the account

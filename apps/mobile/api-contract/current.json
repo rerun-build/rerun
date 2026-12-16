@@ -2525,7 +2525,8 @@
                                                                 "openrouter",
                                                                 "opencode",
                                                                 "custom",
-                                                                "grok"
+                                                                "grok",
+                                                                "antigravity"
                                                             ],
                                                             "nullable": true,
                                                             "type": "string"
@@ -2829,7 +2830,8 @@
                                                         "openrouter",
                                                         "opencode",
                                                         "custom",
-                                                        "grok"
+                                                        "grok",
+                                                        "antigravity"
                                                     ],
                                                     "nullable": true,
                                                     "type": "string"
@@ -4423,7 +4425,8 @@
                                                             "openrouter",
                                                             "opencode",
                                                             "custom",
-                                                            "grok"
+                                                            "grok",
+                                                            "antigravity"
                                                         ],
                                                         "type": "string"
                                                     }
@@ -6799,7 +6802,8 @@
                                                             "openrouter",
                                                             "opencode",
                                                             "custom",
-                                                            "grok"
+                                                            "grok",
+                                                            "antigravity"
                                                         ],
                                                         "type": "string"
                                                     },
@@ -6926,7 +6930,8 @@
                                                             "openrouter",
                                                             "opencode",
                                                             "custom",
-                                                            "grok"
+                                                            "grok",
+                                                            "antigravity"
                                                         ],
                                                         "type": "string"
                                                     },
@@ -7069,7 +7074,8 @@
                                             "openrouter",
                                             "opencode",
                                             "custom",
-                                            "grok"
+                                            "grok",
+                                            "antigravity"
                                         ],
                                         "type": "string"
                                     }

@@ -3,6 +3,7 @@ import { MAX_BOX_BACKUPS, RERUN_MODELS, boxDefaultModelSchema, providerSchema, t
 import { NO_BOX_ROUTES, boxRoutesSchema } from './model-route.js'
 import { OPENCODE_DEFAULT_MODEL, isFreeOpencodeModel, providerModelSchema, type ProviderModel } from './opencode.js'
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
+import { AGY_DEFAULT_MODEL, agyModelId } from './antigravity.js'
 import { reasoningEffortSchema } from './reasoning-effort.js'
 
 // The API a `custom` endpoint is spoken to in. Azure's reasoning models refuse tools over chat
@@ -97,7 +98,8 @@ export type PlanLimits = z.infer<typeof planLimitsSchema>
 // never heard of a new model, a free plan is not offered a paid one, and `outdated` tells the two
 // apart (the binary is not the one this engine release pins). Claude Code only names its own picker,
 // a model it leaves out still runs, so its reading is kept for diagnosis and refuses nothing. Grok
-// has no binary: its list is the account's, read off the subscription's own endpoint.
+// has no binary: its list is the account's, read off the subscription's own endpoint. Antigravity
+// answers for the account in the session it opens (`configOptions.model` of `session/new`).
 export const cliModelsSchema = z.object({
     models: z.array(z.string()),
     version: z.string().nullable(),
@@ -109,7 +111,7 @@ export type CliModels = z.infer<typeof cliModelsSchema>
 // The 1M-context variants of a Claude model run on the same binary entry as the model itself.
 const cliModelKey = (id: string): string => id.replace(/\[1m\]$/, '')
 
-const ACCOUNT_LISTED_PROVIDERS: ReadonlySet<Provider> = new Set(['codex', 'grok'])
+const ACCOUNT_LISTED_PROVIDERS: ReadonlySet<Provider> = new Set(['codex', 'grok', 'antigravity'])
 
 // Without a reading nothing is refused: a probe that failed must never lock models that work.
 export function cliServesModel(provider: Provider, cliModels: CliModels | null | undefined, id: string): boolean {
@@ -134,6 +136,11 @@ export type DiscoveredModel = z.infer<typeof discoveredModelSchema>
 export const organizationCatalogModelSchema = z.object({ id: z.string(), label: z.string().nullable(), description: z.string().nullable() })
 export type OrganizationCatalogModel = z.infer<typeof organizationCatalogModelSchema>
 
+// The tier Google serves an Antigravity account on, as `session/new` names it (`free-tier` "Antigravity
+// Starter Quota", `g1-pro-tier` "Google AI Pro"…). Read by the engine, never stored with the keys.
+export const accountTierSchema = z.object({ id: z.string(), name: z.string() })
+export type AccountTier = z.infer<typeof accountTierSchema>
+
 export const connectionSummarySchema = connectionConfigSchema.extend({
     id: z.string(),
     // Whether the credential behind it is present. The value itself is never returned.
@@ -154,6 +161,9 @@ export const connectionSummarySchema = connectionConfigSchema.extend({
     // The names of the headers a `custom` endpoint is sent, never their values. Empty on every other
     // provider, and on an engine older than them.
     customHeaders: z.array(z.string()).default([]),
+    // The tier of a Google AI plan, read when the engine last opened a session on it. Null on every
+    // other provider, before that first session, and on an engine older than it.
+    accountTier: accountTierSchema.nullable().optional(),
     // Set by the hub, never the engine, on the Rerun connection of an organization's workspace: the
     // models it may pick, in the organization's order. A picker lists these and nothing else.
     organizationCatalog: z.array(organizationCatalogModelSchema).optional(),
@@ -244,6 +254,9 @@ export const CONNECTION_TOKEN_KEY: Record<z.infer<typeof providerSchema>, string
     // Optional: a local server (Ollama, LM Studio) takes requests without one.
     custom: 'CUSTOM_API_KEY',
     grok: 'GROK_OAUTH_TOKEN',
+    // The Google refresh token `agy` signed in with. The CLI keeps it in its own file, which the
+    // engine writes back from here when the folder is gone (a restored data-dir, a moved box).
+    antigravity: 'ANTIGRAVITY_OAUTH_REFRESH_TOKEN',
 }
 
 // What is wrong with a value about to be stored as a Claude subscription token, or null when it
@@ -273,6 +286,8 @@ export const CONNECTION_SATELLITE_KEYS: Record<z.infer<typeof providerSchema>, s
     custom: [],
     // `ACCOUNT_ID` is the `sub` of the xAI sign-in, `EXPIRES_AT` the access token's end in ms.
     grok: ['GROK_OAUTH_REFRESH_TOKEN', 'GROK_OAUTH_ID_TOKEN', 'GROK_OAUTH_ACCOUNT_ID', 'GROK_OAUTH_EXPIRES_AT'],
+    // The Google account it signed in as: one account per connection, a second sign-in of it is refused.
+    antigravity: ['ANTIGRAVITY_ACCOUNT_EMAIL'],
 }
 
 // Every env var name that used to live on an agent and now belongs to a connection. What the boot
@@ -362,6 +377,11 @@ export const DEFAULT_CONNECTION_MODELS: Record<z.infer<typeof providerSchema>, s
     // Grok Build's own list for the account (`GET /v1/models`), the fast variant after the model it
     // speeds up: it spends the week's allowance twice as fast.
     grok: ['grok-4.6', 'grok-4.7', 'grok-4.7-build-fast', 'grok-4.5'],
+    // What Antigravity's `session/new` lists on Google AI Pro (16/12/2026), Hydrogen first: the only
+    // model every tier serves. Argon and GPT-OSS come with Ultra. The account's own list decides what
+    // a connection runs (`cliServesModel`). The Orchestrator models drive Antigravity's own sub-agents,
+    // which Rerun closes: they are never offered.
+    antigravity: [AGY_DEFAULT_MODEL, agyModelId('gemini-4-neon'), agyModelId('gemini-4-carbon'), agyModelId('claude-sonnet-5-5'), agyModelId('claude-opus-5-5'), agyModelId('gemini-4-argon'), agyModelId('gpt-oss-120b')],
 }
 
 // How a connection names itself when nobody has yet: the boot migration builds "Claude (Theo)"
@@ -377,6 +397,7 @@ export const PROVIDER_LABELS: Record<z.infer<typeof providerSchema>, string> = {
     opencode: 'OpenCode',
     custom: 'Custom',
     grok: 'Grok',
+    antigravity: 'Gemini',
 }
 
 // The model the app's picker offers for one coworker, grouped and labelled by the hub with the web
@@ -571,3 +592,25 @@ export const grokSignInPollInputSchema = codexSignInPollInputSchema
 export type GrokSignInPollInput = CodexSignInPollInput
 export const grokSignInPollSchema = z.discriminatedUnion('status', [z.object({ status: z.literal('pending'), slowDown: z.boolean().optional() }), z.object({ status: z.literal('connected'), connectionId: z.string() })])
 export type GrokSignInPoll = z.infer<typeof grokSignInPollSchema>
+
+// Antigravity signs in on the box itself: `agy` prints a Google link, the person signs in and pastes
+// back the code Google shows, and only the CLI that printed the link can redeem it. `ticket` seals the
+// box's sign-in session to the person who started it; `expiresAt` (ms) is when the box lets it go.
+export const antigravitySignInStartSchema = z.object({ ticket: z.string(), verificationUrl: z.string(), expiresAt: z.number() })
+export type AntigravitySignInStart = z.infer<typeof antigravitySignInStartSchema>
+
+// The code Google shows, or the whole address of the page it is shown on: the CLI takes either.
+export const ANTIGRAVITY_CODE_MAX_LENGTH = 2048
+
+export const antigravitySignInFinishInputSchema = z.object({
+    ticket: z.string().min(1),
+    code: z
+        .string()
+        .trim()
+        .min(1)
+        .max(ANTIGRAVITY_CODE_MAX_LENGTH)
+        .refine(code => !/[\u0000-\u001f\u007f]/.test(code)),
+    connectionId: z.string().optional(),
+    name: z.string().trim().min(1).optional(),
+})
+export type AntigravitySignInFinishInput = z.infer<typeof antigravitySignInFinishInputSchema>

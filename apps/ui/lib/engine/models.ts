@@ -6,7 +6,7 @@
 // per-agent API key that must be set for its models to be "available". Edit freely to
 // add/remove models.
 
-import { DEFAULT_CONNECTION_MODELS, MODEL_LABEL, OPENCODE_SNAPSHOT, RERUN_BRAND, isFreeOpencodeModel, modelLabel } from '@rerun/contracts'
+import { AGY_DEFAULT_MODEL, DEFAULT_CONNECTION_MODELS, MODEL_LABEL, agyModelId, OPENCODE_SNAPSHOT, RERUN_BRAND, isFreeOpencodeModel, modelLabel } from '@rerun/contracts'
 
 import { RERUN_DEMO_MODEL_IDS } from './constants'
 
@@ -126,6 +126,24 @@ export const ENGINE_MODEL_CATALOG: CatalogProvider[] = [
         // Grok Build's own list for the account: a model it leaves out is locked (`cliModels`). The
         // fast variant spends the week's allowance twice as fast as the model it speeds up.
         models: [model('grok-4.6', 4), model('grok-4.7', 5), model('grok-4.7-build-fast', 5), model('grok-4.5', 3)],
+    },
+    {
+        provider: 'antigravity',
+        label: 'Gemini (Subscription)',
+        keyName: 'ANTIGRAVITY_OAUTH_REFRESH_TOKEN',
+        section: 'subscription',
+        apiKeyUrl: 'https://antigravity.google/docs/plans',
+        // What Antigravity lists for the account decides (`cliModels`): Hydrogen on every tier, Neon,
+        // Carbon and the two Claude from Google AI Pro, Argon and GPT-OSS from Ultra.
+        models: [
+            model(AGY_DEFAULT_MODEL, 4),
+            model(agyModelId('gemini-4-neon'), 5),
+            model(agyModelId('gemini-4-carbon'), 5),
+            model(agyModelId('claude-sonnet-5-5'), 4),
+            model(agyModelId('claude-opus-5-5'), 5),
+            model(agyModelId('gemini-4-argon'), 6),
+            model(agyModelId('gpt-oss-120b'), 3),
+        ],
     },
     {
         provider: 'openai',

@@ -1,6 +1,19 @@
 import { RERUN_MODEL, type Provider } from './agent.js'
 import { RERUN_BRAND } from './brand.js'
 import { OPENCODE_SNAPSHOT } from './opencode-snapshot.js'
+import { agyModelId } from './antigravity.js'
+
+// The models of a Google AI plan, by the id Antigravity's CLI gives them, with the window its
+// `usage_update.size` reports (1,048,576 for Gemini 4, 16/12/2026) and the name it shows.
+const AGY_MODELS: Record<string, { window: number; label: string }> = {
+    'gemini-4-hydrogen': { window: 1_000_000, label: 'Gemini 4 Hydrogen' },
+    'gemini-4-neon': { window: 1_000_000, label: 'Gemini 4 Neon' },
+    'gemini-4-carbon': { window: 1_000_000, label: 'Gemini 4 Carbon' },
+    'gemini-4-argon': { window: 1_000_000, label: 'Gemini 4 Argon' },
+    'claude-sonnet-5-5': { window: 1_000_000, label: 'Claude Sonnet 5.5' },
+    'claude-opus-5-5': { window: 1_000_000, label: 'Claude Opus 5.5' },
+    'gpt-oss-120b': { window: 128_000, label: 'GPT-OSS 120B' },
+}
 
 // What each model accepts when reached through its own API.
 export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
@@ -106,6 +119,7 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
     // `go/…` and `console/…` collide with no other id. A model OpenCode publishes after this snapshot
     // is read off the engine's live catalog instead.
     ...Object.fromEntries(OPENCODE_SNAPSHOT.map(model => [model.id, model.contextWindow])),
+    ...Object.fromEntries(Object.entries(AGY_MODELS).map(([id, model]) => [agyModelId(id), model.window])),
 }
 
 // A CLI provider does not serve the model's own window: it serves whatever its client allows on
@@ -121,10 +135,14 @@ export const MODEL_CONTEXT_WINDOW: Record<string, number> = {
 //
 // The Grok subscription serves 256k of the 500k its models take (`context_window` of its
 // `/v1/models`, read 2026-11-26), the larger one only to a client that asks for it.
+//
+// Antigravity compacts a session on its own near 510k tokens of Gemini 4 (AG#1812): Rerun's window
+// stays under it, so Rerun is the one that summarises, and its history stays whole.
 const CLI_CONTEXT_WINDOW: Partial<Record<Provider, (id: string) => number>> = {
     codex: () => 272_000,
     claude: id => (id.endsWith('[1m]') ? 1_000_000 : 200_000),
     grok: () => 256_000,
+    antigravity: () => 500_000,
 }
 
 // Past this many tokens of prompt, cache reads included, the model bills every token of the call at a
@@ -236,6 +254,7 @@ export const MODEL_LABEL: Record<string, string> = {
     'minimax/minimax-m3.1-flash': 'MiniMax M3.1 Flash',
     'minimax/minimax-m3': 'MiniMax M3',
     ...Object.fromEntries(OPENCODE_SNAPSHOT.map(model => [model.id, model.label])),
+    ...Object.fromEntries(Object.entries(AGY_MODELS).map(([id, model]) => [agyModelId(id), model.label])),
 }
 
 // Friendly label for a model id; falls back to the raw id for custom/unknown models. Rerun's own

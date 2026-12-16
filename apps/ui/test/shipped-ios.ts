@@ -25,4 +25,7 @@ export const shippedIosAgentModelsSchema = shippedIos.agentModels
 export const shippedIosAgentViewSchema = shippedIos.agentView
 
 // Every build, iOS and Android, from before Grok.
-export const shippedBeforeGrok = shippedSchemas(providerSchema.exclude(['grok']))
+export const shippedBeforeGrok = shippedSchemas(providerSchema.exclude(['grok', 'antigravity']))
+
+// Every build, iOS and Android, from before Gemini by the Google AI plan (Antigravity).
+export const shippedBeforeAntigravity = shippedSchemas(providerSchema.exclude(['antigravity']))

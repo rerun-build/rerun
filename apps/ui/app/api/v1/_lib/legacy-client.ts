@@ -12,6 +12,7 @@ const FIRST_BUILD_ENV: Partial<Record<Provider, Partial<Record<ClientPlatform, s
     opencode: { ios: 'MOBILE_IOS_OPENCODE_BUILD' },
     custom: { ios: 'MOBILE_IOS_CUSTOM_BUILD' },
     grok: { ios: 'MOBILE_IOS_GROK_BUILD', android: 'MOBILE_ANDROID_GROK_BUILD' },
+    antigravity: { ios: 'MOBILE_IOS_ANTIGRAVITY_BUILD', android: 'MOBILE_ANDROID_ANTIGRAVITY_BUILD' },
 }
 
 const PROVIDERS_UNKNOWN_TO_LEGACY = Object.keys(FIRST_BUILD_ENV) as Provider[]

@@ -93,6 +93,17 @@ function GrokIcon({ className = 'size-3.5' }: IconProps) {
     )
 }
 
+// The Gemini mark, for a Google AI plan run through Antigravity: in `currentColor` like Grok's.
+function AntigravityIcon({ className = 'size-3.5' }: IconProps) {
+    return (
+        <svg className={className} viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            {MODEL_LOGOS.googlegemini.paths.map(d => (
+                <path key={d} d={d} />
+            ))}
+        </svg>
+    )
+}
+
 const PROVIDER_ICONS: Record<string, (p: IconProps) => JSX.Element> = {
     rerun: RerunIcon,
     anthropic: AnthropicIcon,
@@ -105,6 +116,7 @@ const PROVIDER_ICONS: Record<string, (p: IconProps) => JSX.Element> = {
     openrouter: OpenRouterIcon,
     opencode: OpenCodeMark,
     grok: GrokIcon,
+    antigravity: AntigravityIcon,
 }
 
 // Brand logo for a catalog provider id. A provider with no logo of its own — a user's own

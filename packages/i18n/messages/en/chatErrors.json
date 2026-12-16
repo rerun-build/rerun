@@ -22,7 +22,10 @@
         "limits.messages.grokNoSubscription": "Grok is xAI's assistant, Grok Build its coding agent: both are product names. An xAI account is the person's account at xAI. Keep grok.com as it is.",
         "limits.messages.opencodeNoGo": "OpenCode Go is the name of a paid plan, Console the pay-as-you-go side of OpenCode. Both are product names.",
         "limits.titles.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). Google's free tier is the free use of the Gemini API that a key without billing gets.",
-        "limits.messages.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). An AI Studio key is a Gemini API key made on Google AI Studio; turning on billing makes it a paid key. Keep AI Studio as it is."
+        "limits.messages.googleFreeTier": "{model} is a Gemini model (e.g. Gemini 4 Carbon). An AI Studio key is a Gemini API key made on Google AI Studio; turning on billing makes it a paid key. Keep AI Studio as it is.",
+        "limits.titles.antigravityVerify": "Google checks some accounts before it lets them use Antigravity, Google's coding agent and the way a Google AI plan runs here.",
+        "limits.messages.antigravityVerify": "Antigravity is Google's coding agent, a product name. Google AI is the name of Google's paid plans.",
+        "limits.messages.antigravityVerifyLink": "{url} is the address of Google's verification page, keep it as it is."
     },
     "generic": "Something went wrong. Try sending your message again.",
     "modelAtCapacity": {
@@ -94,7 +97,8 @@
             "openaiCredits": "OpenAI API credits used up",
             "anthropicCredits": "Anthropic API credits used up",
             "grokNoSubscription": "No Grok subscription",
-            "googleFreeTier": "{model} isn't in Google's free tier"
+            "googleFreeTier": "{model} isn't in Google's free tier",
+            "antigravityVerify": "Google needs to verify this account"
         },
         "messages": {
             "openaiCredits": "Your OpenAI API account has no credits left. Add credits on platform.openai.com, or switch this coworker to another model.",
@@ -118,7 +122,9 @@
             "weekly": "Your {plan} plan has reached its weekly limit. Switch this coworker to another model until the week rolls over.",
             "model": "Your {plan} plan has reached its {model} limit. The other {plan} models still run: switch to one of them.",
             "sessionResets": "Your {plan} plan has used up its current usage window. It refills at {resetsAt}; switch this coworker to another model in the meantime.",
-            "session": "Your {plan} plan has used up its current usage window. It refills on its own; switch this coworker to another model in the meantime."
+            "session": "Your {plan} plan has used up its current usage window. It refills on its own; switch this coworker to another model in the meantime.",
+            "antigravityVerify": "Google holds this account back until you verify it. Sign in to Antigravity with it on a computer, follow Google's steps, then send your message again.",
+            "antigravityVerifyLink": "Google holds this account back until you verify it. Open {url}, follow Google's steps, then send your message again."
         }
     }
 }

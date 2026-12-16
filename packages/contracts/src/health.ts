@@ -126,6 +126,10 @@ export const ENGINE_CAPABILITY_OPENCODE = 'connections.opencode'
 // The engine runs Grok subscription connections: the hub offers Grok only to a box that says so.
 export const ENGINE_CAPABILITY_GROK = 'connections.grok'
 
+// The engine runs Google AI plan connections through Antigravity's CLI and signs them in on the box
+// (`POST /connections/antigravity/sign-in`): the hub offers Gemini by subscription only to a box that says so.
+export const ENGINE_CAPABILITY_ANTIGRAVITY = 'connections.antigravity'
+
 // The engine runs custom OpenAI-compatible connections and answers `POST /connections/probe`.
 export const ENGINE_CAPABILITY_CUSTOM = 'connections.custom'
 

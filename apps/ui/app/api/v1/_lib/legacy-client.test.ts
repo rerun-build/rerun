@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { agentViewSchema, boardAgentSchema, buildForkedFromMessage, COWORKER_COLORS, coworkerLookSchema, prependQuote, QUOTE_FROM_USER, serializeServiceSetupResult, type AgentModels, type AgentView, type AiConnectionsView, type BoardAgent, type ConversationMessage } from '@rerun/contracts'
 import { z } from 'zod'
 
-import { shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
+import { shippedBeforeAntigravity, shippedBeforeGrok, shippedIosAgentModelsSchema, shippedIosAgentViewSchema, shippedIosConnectionsViewSchema } from '@/test/shipped-ios'
 import { agentModelsForClient, agentViewForClient, aiConnectionsForClient, boardAgentsForClient, clientKnowsProvider, clientReadsForemanRuns, messagesForClient } from './legacy-client'
 
 const request = (client?: string) => new Request('https://app.rerun.build/api/v1/agents/a1', { headers: client ? { 'x-rerun-client': client } : {} })
@@ -135,6 +135,7 @@ describe('responses for an older build', () => {
         vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
         vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
         vi.stubEnv('MOBILE_IOS_GROK_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '40')
         const current = request('ios/1.4.0 (40)')
         expect(aiConnectionsForClient(current, view)).toBe(view)
         expect(agentModelsForClient(current, models)).toBe(models)
@@ -169,8 +170,46 @@ describe('responses for a build from before Grok', () => {
         vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
         vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
         vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '25')
         expect(aiConnectionsForClient(request('ios/1.6.0 (60)'), grokView)).toBe(grokView)
         expect(aiConnectionsForClient(request('android/1.6.0 (25)'), grokView)).toBe(grokView)
+    })
+})
+
+// Gemini by the Google AI plan came after every build in people's hands, Android ones included.
+describe('responses for a build from before Antigravity', () => {
+    const agyView: AiConnectionsView = {
+        ...view,
+        connections: [...view.connections, { id: 'cnx-agy', name: 'Gemini', provider: 'antigravity', kind: 'plan', status: 'connected', credentialOnFile: true, summary: '', isDefault: false, models: [], baseUrl: '', extraModels: [], planWindows: [] }],
+        addable: [...view.addable, { provider: 'antigravity', kind: 'plan', title: 'Gemini', hint: '', suggestedName: 'Gemini', guide: null }],
+    }
+    const agyModels: AgentModels = { ...models, groups: [...models.groups, { connectionId: 'cnx-agy', label: 'Gemini', provider: 'antigravity', models: [{ id: 'agy/gemini-4-hydrogen', label: 'Gemini 4 Hydrogen' }], defaultModel: 'agy/gemini-4-hydrogen' }] }
+    const onAgy: AgentView = agentViewSchema.parse({ ...agentView, detail: { ...agentView.detail, config: { name: 'Scout', provider: 'antigravity', connectionId: 'cnx-agy', model: 'agy/gemini-4-hydrogen' }, resolvedConnectionId: 'cnx-agy', resolvedProvider: 'antigravity', resolvedModel: 'agy/gemini-4-hydrogen' } })
+
+    it.each(['android/1.0.9 (45)', 'ios/1.0.9 (84)', 'ios/1.0.6'])('leaves Gemini out for %s, which then parses the answer', client => {
+        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
+        const req = request(client)
+        expect(shippedBeforeAntigravity.connectionsView.safeParse(agyView).success).toBe(false)
+        expect(shippedBeforeAntigravity.connectionsView.safeParse(aiConnectionsForClient(req, agyView)).success).toBe(true)
+        expect(shippedBeforeAntigravity.agentModels.safeParse(agentModelsForClient(req, agyModels)).success).toBe(true)
+        expect(shippedBeforeAntigravity.agentView.safeParse(onAgy).success).toBe(false)
+        expect(shippedBeforeAntigravity.agentView.safeParse(agentViewForClient(req, onAgy)).success).toBe(true)
+        expect(agentViewForClient(req, onAgy).detail).toMatchObject({ resolvedProvider: null, config: { provider: null, model: null } })
+    })
+
+    it('hands Gemini to the builds that know it, on either platform', () => {
+        vi.stubEnv('MOBILE_IOS_OPENCODE_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_CUSTOM_BUILD', '40')
+        vi.stubEnv('MOBILE_IOS_GROK_BUILD', '60')
+        vi.stubEnv('MOBILE_ANDROID_GROK_BUILD', '25')
+        vi.stubEnv('MOBILE_IOS_ANTIGRAVITY_BUILD', '90')
+        vi.stubEnv('MOBILE_ANDROID_ANTIGRAVITY_BUILD', '50')
+        expect(aiConnectionsForClient(request('ios/1.9.0 (90)'), agyView)).toBe(agyView)
+        expect(aiConnectionsForClient(request('android/1.9.0 (50)'), agyView)).toBe(agyView)
     })
 })
 

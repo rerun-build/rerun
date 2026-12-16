@@ -1,0 +1,36 @@
+// A Google AI plan runs through Antigravity's own CLI (`agy`), the way a ChatGPT plan runs through
+// Codex. The CLI names its models without a provider (`gemini-4-neon`, `claude-opus-5-5`), and those
+// names already belong to the Gemini API and to Claude: Rerun writes them `agy/<id>`, so a model of
+// the plan never reads as the same model reached with a key.
+export const AGY_MODEL_PREFIX = 'agy/'
+
+// The one model every tier serves, the free one included (`session/new` on a Workspace account,
+// 16/12/2026): what a connection runs before anyone picks.
+export const AGY_DEFAULT_MODEL = `${AGY_MODEL_PREFIX}gemini-4-hydrogen`
+
+export function agyModelId(cliModel: string): string {
+    return `${AGY_MODEL_PREFIX}${cliModel}`
+}
+
+// The id the CLI takes back in `session/set_config_option`.
+export function agyCliModel(model: string): string {
+    return model.startsWith(AGY_MODEL_PREFIX) ? model.slice(AGY_MODEL_PREFIX.length) : model
+}
+
+// What `_meta.antigravity.tier` names the tier of an account with no Google AI plan: Hydrogen alone, on
+// a weekly allowance. A Google Workspace account is always on it, whatever its Workspace plan.
+export const ANTIGRAVITY_FREE_TIER = 'free-tier'
+
+// Every model of the plan takes an image in the prompt (`promptCapabilities.image`), GPT-OSS aside.
+export function antigravitySeesImages(model: string): boolean {
+    return !agyCliModel(model).startsWith('gpt-oss')
+}
+
+// The plan meters Claude and GPT apart from Gemini (`agy usage --json`: groups "Gemini Models" and
+// "Claude and GPT models", bucket ids `gemini-*` and `3p-*`): one spent leaves the other running.
+export type AntigravityQuotaGroup = 'gemini' | '3p'
+
+export function antigravityQuotaGroup(model: string): AntigravityQuotaGroup {
+    const cli = agyCliModel(model)
+    return cli.startsWith('claude-') || cli.startsWith('gpt-') ? '3p' : 'gemini'
+}
