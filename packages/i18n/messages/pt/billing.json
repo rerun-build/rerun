@@ -1353,7 +1353,8 @@
             "subtitle": "Você voltou várias vezes a {workspace}: seu teste ganha 3 dias, sem custo. Seu cartão só é cobrado quando ele termina.",
             "button": "Adicionar 3 dias ao meu teste",
             "doneTitle": "Seus 3 dias extras foram adicionados",
-            "doneSubtitle": "Seu teste dura 3 dias a mais. Abra o app para continuar com seus coworkers."
+            "doneSubtitle": "Seu teste dura 3 dias a mais. Abra o app para continuar com seus coworkers.",
+            "subtitleLight": "Seu teste de {workspace} ganha mais 3 dias, sem custo. Seu cartão só é cobrado quando ele termina."
         }
     },
     "moreTime": {

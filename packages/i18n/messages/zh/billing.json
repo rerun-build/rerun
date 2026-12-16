@@ -1353,7 +1353,8 @@
             "subtitle": "您常常回到 {workspace}：您的试用增加 3 天，免费。试用结束时才会从银行卡扣款。",
             "button": "为我的试用增加 3 天",
             "doneTitle": "您的 3 天额外试用已添加",
-            "doneSubtitle": "您的试用延长了 3 天。打开应用，继续和您的同事一起工作。"
+            "doneSubtitle": "您的试用延长了 3 天。打开应用，继续和您的同事一起工作。",
+            "subtitleLight": "您的 {workspace} 试用再增加 3 天，免费。试用结束时才会从银行卡扣款。"
         }
     },
     "moreTime": {

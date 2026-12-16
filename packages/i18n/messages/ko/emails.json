@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "떠나시기 전에: {brand} White Label, 맞을까요?",
         "trustpilotInvite": "{brand}에 대한 의견을 들려 주세요, 큰 도움이 돼요",
         "connectToolAny": "LinkedIn과 WhatsApp을 {brand}에 연결해 동료가 그 안에서 일하게 하세요",
+        "moreTimeLight": "시간이 더 필요하세요? 체험 {count}일을 더 받으세요",
         "organizationBillingTrialStarted": "{organization} 무료 체험이 시작됐어요",
         "organizationBillingTrialEnding": "{organization} 무료 체험이 내일 끝나요"
     },
@@ -511,5 +512,11 @@
         "body": "어떻게 생각하시든, Trustpilot 후기는 다음 팀에게 무엇을 기대할지, 저희에게는 무엇을 고쳐야 할지 알려 줘요. 2분이면 돼요.",
         "button": "후기 쓰기",
         "footnote": "2분이면 되고, 모든 후기를 읽어요."
+    },
+    "moreTimeLight": {
+        "preview": "체험 {count}일을 무료로 더 드려요",
+        "heading": "체험 {count}일을 무료로 더 드려요",
+        "body": "아직 {brand}의 가능성을 다 살펴보지 못하신 것 같아요. 그래서 {brand}를 조금 더 써 보실 수 있도록 {count}일을 무료로 더 드려요.",
+        "button": "{count, plural, other {내 체험에 #일 더 추가}}"
     }
 }

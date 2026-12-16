@@ -1466,7 +1466,8 @@
             "subtitle": "You kept coming back to {workspace}: your trial gets 3 more days, at no charge. Your card is charged only when it ends.",
             "button": "Add 3 days to my trial",
             "doneTitle": "Your 3 extra days are added",
-            "doneSubtitle": "Your trial runs 3 days longer. Open the app to carry on with your coworkers."
+            "doneSubtitle": "Your trial runs 3 days longer. Open the app to carry on with your coworkers.",
+            "subtitleLight": "Your trial of {workspace} gets 3 more days, at no charge. Your card is charged only when it ends."
         }
     },
     "moreTime": {

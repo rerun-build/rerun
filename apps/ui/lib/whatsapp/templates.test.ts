@@ -4,6 +4,7 @@ import {
     trialConnectChannelsMessage,
     trialInviteTeamMessage,
     trialMobileAppMessage,
+    trialMoreTimeLightMessage,
     trialMoreTimeMessage,
     WHATSAPP_TEMPLATES,
     WHATSAPP_TEMPLATE_KEYS,
@@ -42,6 +43,7 @@ describe('WhatsApp template builders', () => {
         [trialInviteTeamMessage({ imageUrl: IMAGE, path: 'w' }), 'rerun_trial_invite_team', undefined],
         [trialMobileAppMessage({ imageUrl: IMAGE, firstName: 'L', path: 'w' }), 'rerun_trial_mobile_app', ['first_name']],
         [trialMoreTimeMessage({ imageUrl: IMAGE, firstName: 'L', coworker: 'c', path: 'w' }), 'rerun_trial_more_time', ['first_name', 'coworker']],
+        [trialMoreTimeLightMessage({ imageUrl: IMAGE, path: 'w' }), 'rerun_trial_more_time_low', undefined],
     ])('declares what %o needs', (message, slug, names) => {
         expect(message.slug).toBe(slug)
         expect(message.category).toBe('marketing')

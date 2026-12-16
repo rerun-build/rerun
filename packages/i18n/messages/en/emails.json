@@ -21,7 +21,8 @@
         "trialEnding.card": "Sent the day before a trial with a card on file turns into the paid plan. {when} is a date and a time with its zone, like '12 March, 14:00 UTC'. {amount} is a price with its currency, like '$29.00'.",
         "founderNote": "A plain-text note from Théo, co-founder, a day into the trial. Written in his own voice: in French it uses \"tu\" on purpose, unlike the rest of the app. Keep it short and personal, and keep \"Templates\" as the button is named in the app.",
         "subjects.connectToolAny": "Subject of the \"connect a tool\" email when the person ticked no tool at sign-up: it names LinkedIn and WhatsApp.",
-        "agencyWhiteLabel.button": "\"White Label\" is the product name, kept in English."
+        "agencyWhiteLabel.button": "\"White Label\" is the product name, kept in English.",
+        "moreTimeLight.body": "Sent on the last day of a trial to someone who launched a coworker but came back only once or twice. Signed by the team (\"we\"), not by a person."
     },
     "common": {
         "footer": {
@@ -104,7 +105,8 @@
         "agencyWhiteLabelIntro": "Meet {brand} White Label: sell AI agents to your clients",
         "agencyWhiteLabelCancelled": "Before you go: could {brand} White Label be a fit?",
         "trustpilotInvite": "Your feedback on {brand} would help us a ton",
-        "connectToolAny": "Connect LinkedIn and WhatsApp to {brand} so your coworkers can work inside them"
+        "connectToolAny": "Connect LinkedIn and WhatsApp to {brand} so your coworkers can work inside them",
+        "moreTimeLight": "Need more time? Take {count} more days of trial"
     },
     "reasons": {
         "mine": "You started this run.",
@@ -535,5 +537,11 @@
         "body": "Whatever you think of it, a review on Trustpilot tells the next teams what to expect, and tells us what to fix. It takes two minutes.",
         "button": "Write a review",
         "footnote": "It takes two minutes, and we read every review."
+    },
+    "moreTimeLight": {
+        "preview": "{count} more days of free trial for you",
+        "heading": "{count} more days of free trial for you",
+        "body": "We feel like you haven't fully explored {brand}'s potential yet. That's why we're giving you {count} more days for free, so you can try {brand} some more.",
+        "button": "{count, plural, one {Add # more day to my trial} other {Add # more days to my trial}}"
     }
 }

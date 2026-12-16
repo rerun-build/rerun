@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "Voordat je gaat: past {brand} White Label bij je?",
         "trustpilotInvite": "Je feedback over {brand} zou ons enorm helpen",
         "connectToolAny": "Koppel LinkedIn en WhatsApp aan {brand} zodat je coworkers erin kunnen werken",
+        "moreTimeLight": "Meer tijd nodig? Neem {count} extra dagen proefperiode",
         "organizationBillingTrialStarted": "Je gratis proefperiode van {organization} is gestart",
         "organizationBillingTrialEnding": "Je gratis proefperiode van {organization} eindigt morgen"
     },
@@ -511,5 +512,11 @@
         "body": "Wat je er ook van vindt: een review op Trustpilot vertelt de volgende teams wat ze kunnen verwachten, en ons wat we moeten verbeteren. Het kost twee minuten.",
         "button": "Schrijf een review",
         "footnote": "Het kost twee minuten en we lezen elke review."
+    },
+    "moreTimeLight": {
+        "preview": "{count} extra dagen gratis proefperiode voor jou",
+        "heading": "{count} extra dagen gratis proefperiode voor jou",
+        "body": "We denken dat je het potentieel van {brand} nog niet helemaal hebt verkend. Daarom geven we je {count} extra dagen gratis, zodat je {brand} nog wat langer kunt proberen.",
+        "button": "{count, plural, one {# extra dag aan mijn proefperiode toevoegen} other {# extra dagen aan mijn proefperiode toevoegen}}"
     }
 }

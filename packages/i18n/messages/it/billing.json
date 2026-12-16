@@ -1353,7 +1353,8 @@
             "subtitle": "Hai ripreso spesso {workspace}: la tua prova guadagna 3 giorni, senza costi. La tua carta viene addebitata solo alla fine.",
             "button": "Aggiungi 3 giorni alla mia prova",
             "doneTitle": "I tuoi 3 giorni extra sono stati aggiunti",
-            "doneSubtitle": "La tua prova dura 3 giorni in più. Apri l'app per continuare con i tuoi coworker."
+            "doneSubtitle": "La tua prova dura 3 giorni in più. Apri l'app per continuare con i tuoi coworker.",
+            "subtitleLight": "La prova di {workspace} guadagna 3 giorni, senza costi. La tua carta viene addebitata solo alla fine."
         }
     },
     "moreTime": {

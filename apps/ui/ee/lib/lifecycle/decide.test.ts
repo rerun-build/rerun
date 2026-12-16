@@ -514,6 +514,12 @@ describe('more_time', () => {
         expect(pickLifecycleEmail(lastDay({ moreTimeClaimedAt: ago(HOUR) }), NOW)).toBeNull()
     })
 
+    it('offers them too to someone who launched a coworker but came back only once or twice', () => {
+        const once = new Set([dayOf(startedAt)])
+        expect(pickLifecycleEmail(lastDay({ activeDays: once, stepsDone: new Set([...everythingDone, 'first_agent']) }), NOW)?.sequenceKey).toBe('more_time')
+        expect(pickLifecycleEmail(lastDay({ activeDays: once }), NOW)).toBeNull()
+    })
+
     it('counts among the three marketing emails of the trial', () => {
         const three = ['connect_ai', 'founder_note', 'connect_tool'].map((key, index) => sent(key as never, { sentAt: ago((4 - index) * DAY) }))
         expect(pickLifecycleEmail(lastDay({ sent: [...lastDay().sent, ...three] }), NOW)).toBeNull()

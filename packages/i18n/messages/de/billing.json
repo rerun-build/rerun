@@ -1353,7 +1353,8 @@
             "subtitle": "Du bist immer wieder zu {workspace} zurückgekommen: Deine Testphase bekommt 3 Tage dazu, kostenlos. Deine Karte wird erst belastet, wenn sie endet.",
             "button": "3 Tage zu meiner Testphase hinzufügen",
             "doneTitle": "Deine 3 zusätzlichen Tage sind hinzugefügt",
-            "doneSubtitle": "Deine Testphase läuft 3 Tage länger. Öffne die App, um mit deinen Coworkern weiterzumachen."
+            "doneSubtitle": "Deine Testphase läuft 3 Tage länger. Öffne die App, um mit deinen Coworkern weiterzumachen.",
+            "subtitleLight": "Deine Testphase von {workspace} bekommt 3 Tage dazu, kostenlos. Deine Karte wird erst belastet, wenn sie endet."
         }
     },
     "moreTime": {

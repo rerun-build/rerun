@@ -103,10 +103,16 @@ describe('the billing link of an email', () => {
 
         it('offers them while the offer applies, and adds them on the click, back to its own page', async () => {
             world(trialing)
-            vi.mocked(readMoreTimeOffer).mockResolvedValue({ offered: true, days: 3, endsAt: '2026-12-20T00:00:00Z' })
-            expect(await readActionLink(token('more_time'))).toEqual({ kind: 'ready', action: 'more_time', workspaceName: 'Acme' })
+            vi.mocked(readMoreTimeOffer).mockResolvedValue({ offered: true, days: 3, endsAt: '2026-12-20T00:00:00Z', tier: 'regular' })
+            expect(await readActionLink(token('more_time'))).toEqual({ kind: 'ready', action: 'more_time', workspaceName: 'Acme', light: false })
             expect(await runActionLink(token('more_time'))).toBe(`https://app.rerun.test/go/${token('more_time')}`)
             expect(claimMoreTime).toHaveBeenCalledWith(42, 'user-1')
+        })
+
+        it('tells someone who has not seen enough yet that the trial gets more days, without the praise', async () => {
+            world(trialing)
+            vi.mocked(readMoreTimeOffer).mockResolvedValue({ offered: true, days: 3, endsAt: '2026-12-20T00:00:00Z', tier: 'light' })
+            expect(await readActionLink(token('more_time'))).toEqual({ kind: 'ready', action: 'more_time', workspaceName: 'Acme', light: true })
         })
 
         it('says they are added once taken, and that the link no longer works once the offer ended untaken', async () => {

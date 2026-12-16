@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "Avant de partir : {brand} White Label pourrait vous convenir ?",
         "trustpilotInvite": "Votre avis sur {brand} nous aiderait énormément",
         "connectToolAny": "Connectez LinkedIn et WhatsApp à {brand} pour que vos coworkers y travaillent",
+        "moreTimeLight": "Besoin de plus de temps ? Prenez {count} jours d'essai de plus",
         "organizationBillingTrialStarted": "Votre essai gratuit de {organization} a commencé",
         "organizationBillingTrialEnding": "Votre essai gratuit de {organization} se termine demain"
     },
@@ -511,5 +512,11 @@
         "body": "Quel que soit votre avis, un avis sur Trustpilot dit aux prochaines équipes à quoi s'attendre, et à nous ce qu'il faut corriger. Cela prend deux minutes.",
         "button": "Écrire un avis",
         "footnote": "Cela prend deux minutes, et nous lisons chaque avis."
+    },
+    "moreTimeLight": {
+        "preview": "{count} jours d'essai gratuits en plus pour vous",
+        "heading": "{count} jours d'essai gratuits en plus pour vous",
+        "body": "On a l'impression que vous n'avez pas encore exploré tout le potentiel de {brand}. C'est pour ça qu'on vous offre {count} jours de plus, pour l'essayer encore un peu.",
+        "button": "{count, plural, one {Ajouter # jour à mon essai} other {Ajouter # jours à mon essai}}"
     }
 }

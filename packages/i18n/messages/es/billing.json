@@ -1353,7 +1353,8 @@
             "subtitle": "Has vuelto varias veces a {workspace}: tu prueba gana 3 días, sin coste. Tu tarjeta solo se cobra cuando termina.",
             "button": "Añadir 3 días a mi prueba",
             "doneTitle": "Tus 3 días extra están añadidos",
-            "doneSubtitle": "Tu prueba dura 3 días más. Abre la app para seguir con tus coworkers."
+            "doneSubtitle": "Tu prueba dura 3 días más. Abre la app para seguir con tus coworkers.",
+            "subtitleLight": "Tu prueba de {workspace} gana 3 días más, sin coste. Tu tarjeta solo se cobra cuando termina."
         }
     },
     "moreTime": {

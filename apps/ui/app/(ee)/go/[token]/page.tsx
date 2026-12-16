@@ -38,7 +38,7 @@ export default async function ActionLinkPage({ params, searchParams }: { params:
 
     const workspace = state.workspaceName ?? t('yourWorkspace')
     return (
-        <AuthShell title={t(`${state.action}.title`)} subtitle={t(`${state.action}.subtitle`, { workspace })}>
+        <AuthShell title={t(`${state.action}.title`)} subtitle={state.light ? t('more_time.subtitleLight', { workspace }) : t(`${state.action}.subtitle`, { workspace })}>
             <div className="flex flex-col gap-3">
                 {error && <p className="text-center text-sm text-destructive">{tErrors.has(error as never) ? tErrors(error as never) : tErrors('generic')}</p>}
                 <form action={runActionLinkAction.bind(null, decodeURIComponent(token))}>

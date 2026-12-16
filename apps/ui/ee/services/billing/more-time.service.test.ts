@@ -24,7 +24,7 @@ const NOW = new Date('2026-12-15T12:00:00.000Z')
 const STARTED = new Date(NOW.getTime() - 4 * DAY - 18 * HOUR)
 const ENDS = new Date(NOW.getTime() + 6 * HOUR)
 
-const OFFERED: MoreTimeFacts = { trialing: true, startedAt: STARTED, endsAt: ENDS, cancelling: false, hasCard: true, claimedAt: null, activeDays: new Set(['2026-12-10', '2026-12-11', '2026-12-12']) }
+const OFFERED: MoreTimeFacts = { trialing: true, startedAt: STARTED, endsAt: ENDS, cancelling: false, hasCard: true, claimedAt: null, coworkerLaunched: true, activeDays: new Set(['2026-12-10', '2026-12-11', '2026-12-12']) }
 
 const isClaim = (calls: readonly SupabaseCall[]) => calls.some(call => call.method === 'update' && (call.args[0] as { trial_more_time_at?: string | null }).trial_more_time_at)
 
@@ -51,8 +51,14 @@ describe('the offer of three more days', () => {
 
     it('is offered to the owner only', async () => {
         world()
-        expect(await readMoreTimeOffer(42, 'owner', NOW)).toEqual({ offered: true, days: 3, endsAt: ENDS.toISOString() })
+        expect(await readMoreTimeOffer(42, 'owner', NOW)).toEqual({ offered: true, days: 3, endsAt: ENDS.toISOString(), tier: 'regular' })
         expect(await readMoreTimeOffer(42, 'teammate', NOW)).toEqual({ offered: false })
+    })
+
+    it('says whom it speaks to: someone who came back only once or twice gets the light words', async () => {
+        world()
+        vi.mocked(loadMoreTimeFacts).mockResolvedValueOnce({ ...OFFERED, activeDays: new Set(['2026-12-10']) })
+        expect(await readMoreTimeOffer(42, 'owner', NOW)).toMatchObject({ offered: true, tier: 'light' })
     })
 
     it('claims the offer on the workspace, then moves the end of the trial on Stripe', async () => {

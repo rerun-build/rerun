@@ -19,8 +19,10 @@ export const WHATSAPP_TEMPLATES = {
     trial_invite_team: { slug: 'rerun_trial_invite_team', category: 'marketing', languages: [] },
     // The link to the mobile app on day 3, for someone who does not have it. Not approved yet either.
     trial_mobile_app: { slug: 'rerun_trial_mobile_app', category: 'marketing', languages: [] },
-    // The offer of the last day. Not approved yet either.
+    // The offer of the last day, to someone who kept coming back, and to someone who tried and has
+    // not seen enough yet. Not approved yet either.
     trial_more_time: { slug: 'rerun_trial_more_time', category: 'marketing', languages: [] },
+    trial_more_time_light: { slug: 'rerun_trial_more_time_low', category: 'marketing', languages: [] },
 } as const satisfies Record<string, { slug: string; category: WhatsAppCategory; languages: readonly WhatsAppLanguage[] }>
 
 // A template sends once Bird has approved it in at least one language.
@@ -144,6 +146,11 @@ export function trialMobileAppMessage(input: CoworkerVoice): WhatsAppMessage {
 // `path` is the signed link that adds the days: one tap, no sign-in.
 export function trialMoreTimeMessage(input: CoworkerVoice & { coworker: string }): WhatsAppMessage {
     return voiced('trial_more_time', input, { coworker: input.coworker })
+}
+
+// Speaks for the product, like the nudges: no name to open on.
+export function trialMoreTimeLightMessage(input: TrialNudge): WhatsAppMessage {
+    return nudge('trial_more_time_light', input)
 }
 
 export function whatsappLanguage(locale: string | null | undefined): WhatsAppLanguage {

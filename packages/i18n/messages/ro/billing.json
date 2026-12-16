@@ -1353,7 +1353,8 @@
             "subtitle": "Ați revenit des la {workspace}: proba primește încă 3 zile, fără costuri. Cardul este debitat doar când se încheie.",
             "button": "Adăugați 3 zile la proba mea",
             "doneTitle": "Cele 3 zile suplimentare au fost adăugate",
-            "doneSubtitle": "Proba dumneavoastră durează cu 3 zile mai mult. Deschideți aplicația ca să continuați cu coworkerii dumneavoastră."
+            "doneSubtitle": "Proba dumneavoastră durează cu 3 zile mai mult. Deschideți aplicația ca să continuați cu coworkerii dumneavoastră.",
+            "subtitleLight": "Proba pentru {workspace} primește încă 3 zile, fără costuri. Cardul este debitat doar când se încheie."
         }
     },
     "moreTime": {

@@ -15,7 +15,12 @@ export const LAST_ACTION_DAY = 2
 // Then the link to the mobile app, for someone who does not have it.
 const MOBILE_APP_DAY = 3
 
-export type TrialMessageKey = 'trial_connect_ai' | 'trial_connect_channels' | 'trial_invite_team' | 'trial_mobile_app' | 'trial_more_time'
+// The offer of the last day, by whom it speaks to (ee/lib/billing/more-time.ts): one of the two, once.
+export const MORE_TIME_MESSAGES = { regular: 'trial_more_time', light: 'trial_more_time_light' } as const
+
+export type MoreTimeAudience = keyof typeof MORE_TIME_MESSAGES
+
+export type TrialMessageKey = 'trial_connect_ai' | 'trial_connect_channels' | 'trial_invite_team' | 'trial_mobile_app' | (typeof MORE_TIME_MESSAGES)[MoreTimeAudience]
 
 // The three actions that make a trial pay off, in the order the messages ask for them, each with the
 // message that asks for it.
@@ -40,8 +45,8 @@ export type TrialSignals = {
     // The actions an email asked for in the last day: the same subject never goes by both channels
     // within a day.
     emailedRecently: ReadonlySet<TrialAction>
-    // The last day's offer of three more days applies (ee/lib/billing/more-time.ts).
-    moreTimeOffered: boolean
+    // Whom the last day's offer of three more days speaks to, if it applies.
+    moreTimeOffered: MoreTimeAudience | null
     // The person runs the mobile app, or has a phone that takes its notifications.
     hasMobileApp: boolean
 }
@@ -67,7 +72,11 @@ export function openTrialSlot(startedAt: Date, endsAt: Date, now: Date): TrialSl
 
 function plannedMessage(signals: TrialSignals, slot: TrialSlot): TrialMessageKey | null {
     const once = (key: TrialMessageKey) => !signals.sent.has(key) && signals.sendable(key)
-    if (slot.day === slot.lastDay) return signals.moreTimeOffered && once('trial_more_time') ? 'trial_more_time' : null
+    if (slot.day === slot.lastDay) {
+        if (!signals.moreTimeOffered || Object.values(MORE_TIME_MESSAGES).some(key => signals.sent.has(key))) return null
+        const key = MORE_TIME_MESSAGES[signals.moreTimeOffered]
+        return once(key) ? key : null
+    }
     if (slot.day === MOBILE_APP_DAY) return !signals.hasMobileApp && once('trial_mobile_app') ? 'trial_mobile_app' : null
     return null
 }

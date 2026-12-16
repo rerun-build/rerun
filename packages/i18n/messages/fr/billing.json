@@ -1350,10 +1350,11 @@
         },
         "more_time": {
             "title": "Prenez 3 jours d'essai de plus",
-            "subtitle": "Vous avez souvent repris {workspace} : votre essai gagne 3 jours, sans frais. Votre carte n'est débitée qu'à la fin de l'essai.",
+            "subtitle": "Vous êtes souvent revenu sur {workspace} : votre essai gagne 3 jours, sans frais. Votre carte n'est débitée qu'à la fin.",
             "button": "Ajouter 3 jours à mon essai",
             "doneTitle": "Vos 3 jours en plus sont ajoutés",
-            "doneSubtitle": "Votre essai dure 3 jours de plus. Ouvrez l'app pour continuer avec vos coworkers."
+            "doneSubtitle": "Votre essai dure 3 jours de plus. Ouvrez l'app pour continuer avec vos coworkers.",
+            "subtitleLight": "Votre essai sur {workspace} gagne 3 jours, sans frais. Votre carte n'est débitée qu'à la fin."
         }
     },
     "moreTime": {

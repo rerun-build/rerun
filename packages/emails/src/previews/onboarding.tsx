@@ -154,6 +154,12 @@ export const ONBOARDING_PREVIEWS: EmailPreview[] = [
     element: <MoreTime agentName="Atlas" days={3} claimUrl={`${APP_URL}/go/token`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
   },
   {
+    id: "more-time/light",
+    group: "More time",
+    label: "Last day: three more days, to someone who has not seen enough yet",
+    element: <MoreTime light agentName="Atlas" days={3} claimUrl={`${APP_URL}/go/token`} appUrl={APP_URL} unsubscribeUrl={`${APP_URL}/unsubscribe`} />,
+  },
+  {
     id: "card-abandoned/reminder",
     group: "Before the trial",
     label: "An hour after the card screen",

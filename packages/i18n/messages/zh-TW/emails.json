@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "離開之前：{brand} White Label 適合您嗎？",
         "trustpilotInvite": "您對 {brand} 的意見對我們幫助很大",
         "connectToolAny": "把 LinkedIn 和 WhatsApp 連結到 {brand}，讓您的同事在其中工作",
+        "moreTimeLight": "需要更多時間？再領取 {count} 天試用",
         "organizationBillingTrialStarted": "{organization} 的免費試用已開始",
         "organizationBillingTrialEnding": "{organization} 的免費試用將於明天結束"
     },
@@ -511,5 +512,11 @@
         "body": "無論您怎麼想，在 Trustpilot 上的一則評價都能告訴後來的團隊會遇到什麼，也告訴我們該改進什麼。只需兩分鐘。",
         "button": "撰寫評價",
         "footnote": "只需兩分鐘，我們會閱讀每一則評價。"
+    },
+    "moreTimeLight": {
+        "preview": "再送您 {count} 天免費試用",
+        "heading": "再送您 {count} 天免費試用",
+        "body": "我們覺得您還沒有充分發掘 {brand} 的潛力。所以我們再免費送您 {count} 天，讓您繼續試用 {brand}。",
+        "button": "{count, plural, other {為我的試用再增加 # 天}}"
     }
 }

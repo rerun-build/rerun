@@ -23,7 +23,7 @@ function signals(overrides: Partial<TrialSignals> = {}): TrialSignals {
         sent: new Set(),
         sendable: () => true,
         emailedRecently: new Set(),
-        moreTimeOffered: false,
+        moreTimeOffered: null,
         hasMobileApp: true,
         ...overrides,
     }
@@ -112,28 +112,34 @@ describe('the mobile app on day 3', () => {
     })
 
     it('leaves a 4-day trial to the offer of its last day', () => {
-        expect(pickTrialMessage(signals({ hasMobileApp: false, moreTimeOffered: true }), slotOf(3, 3), nowOf(3))).toEqual({ key: 'trial_more_time', day: 3 })
+        expect(pickTrialMessage(signals({ hasMobileApp: false, moreTimeOffered: 'regular' }), slotOf(3, 3), nowOf(3))).toEqual({ key: 'trial_more_time', day: 3 })
     })
 })
 
 describe('the offer of the last day', () => {
     it('goes once, on the last day, to someone it applies to', () => {
-        expect(pick(4, { moreTimeOffered: true })).toEqual({ key: 'trial_more_time', day: 4 })
-        expect(pick(4, { moreTimeOffered: true, sent: new Set(['trial_more_time']) })).toEqual({ skip: 'nothing_to_say' })
-        expect(pick(4, { moreTimeOffered: false })).toEqual({ skip: 'nothing_to_say' })
-        expect(pick(3, { moreTimeOffered: true })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(4, { moreTimeOffered: 'regular' })).toEqual({ key: 'trial_more_time', day: 4 })
+        expect(pick(4, { moreTimeOffered: 'regular', sent: new Set(['trial_more_time']) })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(4, { moreTimeOffered: null })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(3, { moreTimeOffered: 'regular' })).toEqual({ skip: 'nothing_to_say' })
+    })
+
+    it('speaks to someone who tried and has not seen enough yet with its own message, never both', () => {
+        expect(pick(4, { moreTimeOffered: 'light' })).toEqual({ key: 'trial_more_time_light', day: 4 })
+        expect(pick(4, { moreTimeOffered: 'light', sent: new Set(['trial_more_time']) })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(4, { moreTimeOffered: 'regular', sent: new Set(['trial_more_time_light']) })).toEqual({ skip: 'nothing_to_say' })
     })
 
     it('waits for Bird to approve the template', () => {
-        expect(pick(4, { moreTimeOffered: true, sendable: key => key !== 'trial_more_time' })).toEqual({ skip: 'nothing_to_say' })
+        expect(pick(4, { moreTimeOffered: 'regular', sendable: key => key !== 'trial_more_time' })).toEqual({ skip: 'nothing_to_say' })
     })
 
     it('never goes to a trial cancelled since', () => {
-        expect(pick(4, { moreTimeOffered: true, cancelled: true })).toEqual({ skip: 'cancelled' })
+        expect(pick(4, { moreTimeOffered: 'regular', cancelled: true })).toEqual({ skip: 'cancelled' })
     })
 
     it('waits for the last day of an extended trial', () => {
-        expect(pickExtended(4, { moreTimeOffered: true })).toEqual({ skip: 'nothing_to_say' })
-        expect(pickExtended(7, { moreTimeOffered: true })).toEqual({ key: 'trial_more_time', day: 7 })
+        expect(pickExtended(4, { moreTimeOffered: 'regular' })).toEqual({ skip: 'nothing_to_say' })
+        expect(pickExtended(7, { moreTimeOffered: 'regular' })).toEqual({ key: 'trial_more_time', day: 7 })
     })
 })

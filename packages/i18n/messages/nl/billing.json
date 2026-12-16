@@ -1353,7 +1353,8 @@
             "subtitle": "Je bent vaak teruggekomen bij {workspace}: je proefperiode krijgt er 3 dagen bij, gratis. Je kaart wordt pas belast als hij eindigt.",
             "button": "3 dagen aan mijn proefperiode toevoegen",
             "doneTitle": "Je 3 extra dagen zijn toegevoegd",
-            "doneSubtitle": "Je proefperiode duurt 3 dagen langer. Open de app om verder te gaan met je coworkers."
+            "doneSubtitle": "Je proefperiode duurt 3 dagen langer. Open de app om verder te gaan met je coworkers.",
+            "subtitleLight": "Je proefperiode van {workspace} krijgt er 3 dagen bij, gratis. Je kaart wordt pas belast als hij eindigt."
         }
     },
     "moreTime": {

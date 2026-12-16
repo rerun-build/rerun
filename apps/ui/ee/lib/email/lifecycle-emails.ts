@@ -160,8 +160,9 @@ export function sendCardAbandonedEmail(recipient: Recipient, input: { variant: '
     return deliver(recipient, key, subject, React.createElement(CardAbandoned, { ...input, ...frameOf(recipient) }))
 }
 
-export function sendMoreTimeEmail(recipient: Recipient, input: { agentName: string; days: number; claimUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
-    return deliver(recipient, 'more_time', translatorFor(recipient)('subjects.moreTime', { count: input.days }), React.createElement(MoreTime, { ...input, ...frameOf(recipient) }))
+export function sendMoreTimeEmail(recipient: Recipient, input: { light: boolean; agentName: string; days: number; claimUrl: string; boardUrl?: string }): Promise<SendEmailResult> {
+    const subject = translatorFor(recipient)(input.light ? 'subjects.moreTimeLight' : 'subjects.moreTime', { count: input.days })
+    return deliver(recipient, 'more_time', subject, React.createElement(MoreTime, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendConnectToolEmail(recipient: Recipient, input: { agentName: string; toolName?: string; connectUrl: string; videoUrl?: string; dayOnUs: boolean; boardUrl?: string }): Promise<SendEmailResult> {

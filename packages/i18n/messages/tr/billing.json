@@ -1353,7 +1353,8 @@
             "subtitle": "{workspace} alanına sık sık geri geldiniz: denemenize 3 gün ekleniyor, ücretsiz. Kartınızdan yalnızca deneme bittiğinde ödeme alınır.",
             "button": "Denememe 3 gün ekle",
             "doneTitle": "Fazladan 3 gününüz eklendi",
-            "doneSubtitle": "Denemeniz 3 gün daha uzun sürüyor. Coworker'larınızla devam etmek için uygulamayı açın."
+            "doneSubtitle": "Denemeniz 3 gün daha uzun sürüyor. Coworker'larınızla devam etmek için uygulamayı açın.",
+            "subtitleLight": "{workspace} denemenize 3 gün daha ekleniyor, ücretsiz. Kartınızdan yalnızca deneme bittiğinde ödeme alınır."
         }
     },
     "moreTime": {

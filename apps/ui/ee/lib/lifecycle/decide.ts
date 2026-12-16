@@ -1,8 +1,9 @@
 import type { EmailCategory } from '@/lib/notifications/prefs'
 import { addMonths } from '@/ee/lib/billing/cancel-flow'
-import { isMoreTimeOffered, moreTimeOpensAt } from '@/ee/lib/billing/more-time'
+import { moreTimeOpensAt, moreTimeTier } from '@/ee/lib/billing/more-time'
 import { isInactive } from '@/lib/notifications/marketing-audience'
 import { isTemplateApproved } from '@/lib/whatsapp/templates'
+import { MORE_TIME_MESSAGES } from '@/lib/whatsapp/trial-sequence-decide'
 import { activeDaysWithin, isUsageDropping } from './activity'
 import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
@@ -295,9 +296,10 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'more_time': {
             // The WhatsApp message carries the offer wherever it can; the app shows it either way.
             if (!snapshot.isFounder || !inTrial(snapshot, now) || !snapshot.trialEndsAt) return null
-            if (snapshot.whatsappReachable && isTemplateApproved('trial_more_time')) return null
-            const facts = { trialing: true, startedAt: snapshot.trialStartedAt, endsAt: snapshot.trialEndsAt, cancelling: !!snapshot.subscriptionCancelAt, hasCard: snapshot.stepsDone.has('payment_method'), claimedAt: snapshot.moreTimeClaimedAt, activeDays: snapshot.activeDays }
-            return isMoreTimeOffered(facts, now) ? { agentId: null, agentName: null, at: moreTimeOpensAt(snapshot.trialEndsAt) } : null
+            const facts = { trialing: true, startedAt: snapshot.trialStartedAt, endsAt: snapshot.trialEndsAt, cancelling: !!snapshot.subscriptionCancelAt, hasCard: snapshot.stepsDone.has('payment_method'), claimedAt: snapshot.moreTimeClaimedAt, coworkerLaunched: snapshot.stepsDone.has('first_agent'), activeDays: snapshot.activeDays }
+            const tier = moreTimeTier(facts, now)
+            if (!tier || (snapshot.whatsappReachable && isTemplateApproved(MORE_TIME_MESSAGES[tier]))) return null
+            return { agentId: null, agentName: null, at: moreTimeOpensAt(snapshot.trialEndsAt) }
         }
         case 'founder_note': {
             if (!snapshot.isFounder || !inTrial(snapshot, now)) return null

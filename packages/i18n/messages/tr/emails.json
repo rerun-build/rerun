@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "Ayrılmadan önce: {brand} White Label size uygun olabilir mi?",
         "trustpilotInvite": "{brand} hakkındaki geri bildiriminiz bize çok yardımcı olur",
         "connectToolAny": "LinkedIn ve WhatsApp'ı {brand} ürününe bağlayın, coworker'larınız içlerinde çalışsın",
+        "moreTimeLight": "Daha fazla zamana mı ihtiyacınız var? {count} gün daha deneme alın",
         "organizationBillingTrialStarted": "{organization} için ücretsiz denemeniz başladı",
         "organizationBillingTrialEnding": "{organization} için ücretsiz denemeniz yarın bitiyor"
     },
@@ -511,5 +512,11 @@
         "body": "Ne düşünürseniz düşünün, Trustpilot'taki bir yorum sonraki ekiplere ne bekleyeceklerini, bize de neyi düzeltmemiz gerektiğini söyler. İki dakika sürer.",
         "button": "Yorum yaz",
         "footnote": "İki dakika sürer ve her yorumu okuyoruz."
+    },
+    "moreTimeLight": {
+        "preview": "Size {count} gün daha ücretsiz deneme",
+        "heading": "Size {count} gün daha ücretsiz deneme",
+        "body": "{brand} platformunun potansiyelini henüz tam olarak keşfetmediğinizi düşünüyoruz. Bu yüzden {brand} platformunu biraz daha denemeniz için size ücretsiz olarak {count} gün daha veriyoruz.",
+        "button": "{count, plural, one {Denememe # gün daha ekle} other {Denememe # gün daha ekle}}"
     }
 }

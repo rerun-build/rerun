@@ -8,6 +8,8 @@ import { emailTranslator, type EmailLocale } from "../i18n";
 import { text } from "../theme";
 
 export interface MoreTimeProps {
+  /** Someone who tried a coworker but came back only once or twice: Théo's words, not the regular's. */
+  light?: boolean;
   agentName: string;
   days: number;
   /** The signed link that adds the days, without signing in. */
@@ -21,17 +23,18 @@ export interface MoreTimeProps {
 }
 
 /**
- * The last day of a trial its owner kept coming back to: a few more days, taken in one click. Sent
- * only where the WhatsApp message cannot carry the offer.
+ * The last day of a trial: a few more days, taken in one click. Sent only where the WhatsApp message
+ * cannot carry the offer.
  */
-export default function MoreTime({ agentName, days, claimUrl, boardUrl, appUrl, unsubscribeUrl, locale, brand }: MoreTimeProps) {
+export default function MoreTime({ light, agentName, days, claimUrl, boardUrl, appUrl, unsubscribeUrl, locale, brand }: MoreTimeProps) {
   const t = emailTranslator(locale, brand?.name);
+  const copy = light ? "moreTimeLight" : "moreTime";
   return (
-    <Layout preview={t("moreTime.preview", { count: days })} hero={{ scene: "trial-ending", board: boardUrl }} appUrl={appUrl} unsubscribeUrl={unsubscribeUrl} locale={locale} brand={brand}>
-      <Heading style={text.heading}>{t("moreTime.heading")}</Heading>
-      <Text style={text.paragraph}>{t.rich("moreTime.body", { agentName, count: days, strong })}</Text>
+    <Layout preview={t(`${copy}.preview`, { count: days })} hero={{ scene: "trial-ending", board: boardUrl }} appUrl={appUrl} unsubscribeUrl={unsubscribeUrl} locale={locale} brand={brand}>
+      <Heading style={text.heading}>{light ? t("moreTimeLight.heading", { count: days }) : t("moreTime.heading")}</Heading>
+      <Text style={text.paragraph}>{light ? t("moreTimeLight.body", { count: days }) : t.rich("moreTime.body", { agentName, count: days, strong })}</Text>
       <Section style={cta}>
-        <Button brand={brand} href={claimUrl}>{t("moreTime.button", { count: days })}</Button>
+        <Button brand={brand} href={claimUrl}>{t(`${copy}.button`, { count: days })}</Button>
       </Section>
       <Text style={text.footnote}>{t("moreTime.footnote")}</Text>
     </Layout>

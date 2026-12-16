@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "お帰りになる前に：{brand} White Labelは合いそうですか？",
         "trustpilotInvite": "{brand}についてのご意見が、私たちの大きな助けになります",
         "connectToolAny": "LinkedInとWhatsAppを{brand}に接続して、コワーカーがその中で働けるようにしましょう",
+        "moreTimeLight": "もっと時間が必要ですか？トライアルをあと{count}日どうぞ",
         "organizationBillingTrialStarted": "{organization}の無料トライアルが始まりました",
         "organizationBillingTrialEnding": "{organization}の無料トライアルは明日終了します"
     },
@@ -511,5 +512,11 @@
         "body": "どんなご意見でも、Trustpilotのレビューは、次に使うチームには何を期待できるかを、私たちには何を直すべきかを教えてくれます。所要時間は2分です。",
         "button": "レビューを書く",
         "footnote": "所要時間は2分です。すべてのレビューに目を通します。"
+    },
+    "moreTimeLight": {
+        "preview": "トライアルを無料であと{count}日分",
+        "heading": "トライアルを無料であと{count}日分",
+        "body": "{brand}の可能性をまだ十分に試せていないようです。そこで、{brand}をもう少し試していただけるよう、無料であと{count}日分をご用意しました。",
+        "button": "{count, plural, other {トライアルをさらに#日延長する}}"
     }
 }

@@ -22,7 +22,8 @@ type LinkWorkspace = { id: number; name: string | null; plan: string | null; sub
 
 // What the page of a link shows. `done` is a link whose step is behind the workspace already: a trial
 // that started, a plan that is paid. `invalid` covers a forged, expired or foreign link alike.
-export type ActionLinkState = { kind: 'ready'; action: ActionLinkAction; workspaceName: string | null } | { kind: 'done'; action: ActionLinkAction } | { kind: 'invalid' }
+// `light`: the offer of more days to someone who has not seen enough yet, whose page says so.
+export type ActionLinkState = { kind: 'ready'; action: ActionLinkAction; workspaceName: string | null; light?: boolean } | { kind: 'done'; action: ActionLinkAction } | { kind: 'invalid' }
 
 async function loadLink(token: string): Promise<{ link: ActionLink; workspace: LinkWorkspace } | null> {
     const link = verifyActionLinkToken(token)
@@ -54,7 +55,10 @@ export async function readActionLink(token: string): Promise<ActionLinkState> {
     const loaded = await loadLink(token)
     if (!loaded) return { kind: 'invalid' }
     const { link, workspace } = loaded
-    if (await stepAhead(link, workspace)) return { kind: 'ready', action: link.action, workspaceName: workspace.name }
+    if (link.action === 'more_time') {
+        const offer = await readMoreTimeOffer(workspace.id, link.userId)
+        if (offer.offered) return { kind: 'ready', action: link.action, workspaceName: workspace.name, light: offer.tier === 'light' }
+    } else if (await stepAhead(link, workspace)) return { kind: 'ready', action: link.action, workspaceName: workspace.name }
     // An offer that ended without being taken has nothing done to show.
     if (link.action === 'more_time' && !(await moreTimeClaimed(workspace.id))) return { kind: 'invalid' }
     return { kind: 'done', action: link.action }

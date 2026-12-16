@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "Înainte să plecați: ar putea {brand} White Label să vi se potrivească?",
         "trustpilotInvite": "Părerea dumneavoastră despre {brand} ne-ar ajuta enorm",
         "connectToolAny": "Conectați LinkedIn și WhatsApp la {brand} ca să lucreze coworkerii dumneavoastră în ele",
+        "moreTimeLight": "Aveți nevoie de mai mult timp? Luați încă {count} zile de probă",
         "organizationBillingTrialStarted": "Perioada de probă gratuită pentru {organization} a început",
         "organizationBillingTrialEnding": "Perioada de probă gratuită pentru {organization} se încheie mâine"
     },
@@ -511,5 +512,11 @@
         "body": "Indiferent ce părere aveți, o recenzie pe Trustpilot le spune următoarelor echipe la ce să se aștepte, iar nouă ne spune ce să reparăm. Durează două minute.",
         "button": "Scrieți o recenzie",
         "footnote": "Durează două minute și citim fiecare recenzie."
+    },
+    "moreTimeLight": {
+        "preview": "Încă {count} zile de probă gratuită pentru dumneavoastră",
+        "heading": "Încă {count} zile de probă gratuită pentru dumneavoastră",
+        "body": "Credem că nu ați explorat încă tot potențialul {brand}. De aceea vă oferim încă {count} zile gratuit, ca să mai puteți încerca {brand}.",
+        "button": "{count, plural, one {Adăugați încă # zi la proba mea} few {Adăugați încă # zile la proba mea} other {Adăugați încă # de zile la proba mea}}"
     }
 }

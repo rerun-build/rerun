@@ -4,7 +4,7 @@ import { captureServer, deterministicUuid } from '@rerun/analytics/server'
 
 import type { Database } from '@/app/api/database.types'
 import { resolveWorkspaceOwner } from '@/app/api/_services/workspace-owner.service'
-import { isMoreTimeOffered, loadMoreTimeFacts, MORE_TIME_DAYS } from '@/ee/lib/billing/more-time'
+import { loadMoreTimeFacts, MORE_TIME_DAYS, moreTimeTier, type MoreTimeTier } from '@/ee/lib/billing/more-time'
 import { stripe } from '@/ee/lib/billing/stripe'
 import { AppError } from '@/lib/i18n/action-error'
 import { createServiceRoleClient } from '@/supabase/serviceRole'
@@ -14,7 +14,7 @@ import { subscriptionHasPaymentMethod } from './subscription'
 
 type WorkspaceUpdate = Database['public']['Tables']['workspaces']['Update']
 
-export type MoreTimeOffer = { offered: false } | { offered: true; days: number; endsAt: string }
+export type MoreTimeOffer = { offered: false } | { offered: true; days: number; endsAt: string; tier: MoreTimeTier }
 
 // The offer as this person would see it now. Only the trial's owner is offered it: the days it
 // counts are theirs.
@@ -22,8 +22,9 @@ export async function readMoreTimeOffer(workspaceId: number, userId: string, now
     const owner = await resolveWorkspaceOwner(workspaceId)
     if (owner?.userId !== userId) return { offered: false }
     const facts = await loadMoreTimeFacts(createServiceRoleClient(), workspaceId, userId)
-    if (!facts?.endsAt || !isMoreTimeOffered(facts, now)) return { offered: false }
-    return { offered: true, days: MORE_TIME_DAYS, endsAt: facts.endsAt.toISOString() }
+    const tier = facts?.endsAt ? moreTimeTier(facts, now) : null
+    if (!facts?.endsAt || !tier) return { offered: false }
+    return { offered: true, days: MORE_TIME_DAYS, endsAt: facts.endsAt.toISOString(), tier }
 }
 
 export async function moreTimeClaimed(workspaceId: number): Promise<boolean> {

@@ -17,13 +17,14 @@ import { teamBoardUrl } from './team'
 import { workActionPhrase } from './trial-phrases'
 import { openTrialSlot, pickTrialMessage, type TrialAction, type TrialMessageKey, type TrialSignals } from './trial-sequence-decide'
 import { firstWorkTool } from '@/lib/onboarding/work-tools'
-import { isMoreTimeOffered, loadMoreTimeFacts } from '@/ee/lib/billing/more-time'
+import { loadMoreTimeFacts, moreTimeTier } from '@/ee/lib/billing/more-time'
 import { ACTION_LINK_PATH, ACTION_LINK_TTL_MS, createActionLinkToken } from '@/ee/lib/billing/action-link'
 import {
     trialConnectAiMessage,
     trialConnectChannelsMessage,
     trialInviteTeamMessage,
     trialMobileAppMessage,
+    trialMoreTimeLightMessage,
     trialMoreTimeMessage,
     isTemplateApproved,
     fallbackWords,
@@ -83,7 +84,7 @@ async function signalsOf(supabase: Client, workspace: { id: number; startedAt: D
         sent: new Set((sent ?? []).map(row => row.template_key)),
         sendable: isTemplateApproved,
         emailedRecently: new Set((emails ?? []).flatMap(row => EMAILED_ACTIONS[row.sequence_key] ?? [])),
-        moreTimeOffered: !!moreTime && isMoreTimeOffered(moreTime, now),
+        moreTimeOffered: moreTime && moreTimeTier(moreTime, now),
         hasMobileApp: (appDays ?? 0) > 0 || (phones ?? 0) > 0,
     }
 }
@@ -134,6 +135,10 @@ async function messageFor(ctx: Context, key: TrialMessageKey): Promise<WhatsAppM
             if (!coworker) return null
             const token = createActionLinkToken({ action: 'more_time', userId: ctx.userId, workspaceId: ctx.workspaceId, expiresAt: ctx.now.getTime() + ACTION_LINK_TTL_MS })
             return trialMoreTimeMessage({ ...voice, imageUrl: board(ctx, 'working'), coworker: coworker.name, path: `${ACTION_LINK_PATH}/${token}` })
+        }
+        case 'trial_more_time_light': {
+            const token = createActionLinkToken({ action: 'more_time', userId: ctx.userId, workspaceId: ctx.workspaceId, expiresAt: ctx.now.getTime() + ACTION_LINK_TTL_MS })
+            return trialMoreTimeLightMessage({ language: ctx.language, imageUrl: board(ctx, 'working'), path: `${ACTION_LINK_PATH}/${token}` })
         }
     }
 }

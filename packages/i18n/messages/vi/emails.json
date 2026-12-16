@@ -79,6 +79,7 @@
         "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} White Label có phù hợp với bạn không?",
         "trustpilotInvite": "Phản hồi của bạn về {brand} sẽ giúp chúng tôi rất nhiều",
         "connectToolAny": "Kết nối LinkedIn và WhatsApp với {brand} để các coworker làm việc ngay bên trong",
+        "moreTimeLight": "Cần thêm thời gian? Nhận thêm {count} ngày dùng thử",
         "organizationBillingTrialStarted": "Bản dùng thử miễn phí của {organization} đã bắt đầu",
         "organizationBillingTrialEnding": "Bản dùng thử miễn phí của {organization} kết thúc vào ngày mai"
     },
@@ -511,5 +512,11 @@
         "body": "Dù bạn nghĩ gì, một đánh giá trên Trustpilot cho các nhóm sau biết điều cần mong đợi, và cho chúng tôi biết cần sửa gì. Chỉ mất hai phút.",
         "button": "Viết đánh giá",
         "footnote": "Chỉ mất hai phút, và chúng tôi đọc mọi đánh giá."
+    },
+    "moreTimeLight": {
+        "preview": "Thêm {count} ngày dùng thử miễn phí dành cho bạn",
+        "heading": "Thêm {count} ngày dùng thử miễn phí dành cho bạn",
+        "body": "Chúng tôi thấy bạn vẫn chưa khám phá hết tiềm năng của {brand}. Vì vậy, chúng tôi tặng bạn thêm {count} ngày miễn phí để bạn dùng thử {brand} thêm một chút.",
+        "button": "{count, plural, other {Thêm # ngày nữa vào bản dùng thử của tôi}}"
     }
 }
