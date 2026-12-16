@@ -97,6 +97,27 @@ export async function pushNotification(supabase: SupabaseClient<Database>, conte
     }
 }
 
+// A notice of the workspace no coworker sends (a declined payment), to the phones of one member
+// that run the mobile app: a browser has the email. No agent nor conversation: a tap opens the app.
+// Best-effort like every push; true when one left.
+export async function pushWorkspaceNotice(supabase: SupabaseClient<Database>, notice: { workspaceId: number; userId: string; title: string; body: string }): Promise<boolean> {
+    try {
+        const { data: active, error } = await selectMany(supabase, 'device_tokens', DEVICE_COLUMNS, { user_id: notice.userId, revoked_at: { isNull: true } })
+        if (error) throw error
+        const phones = (active ?? []).filter(device => device.platform !== WEB_PUSH_PLATFORM && ringsFor(device, notice.workspaceId))
+        if (!phones.length) return false
+        const data: PushData = { workspaceId: notice.workspaceId, agentId: null, conversationId: null, kind: 'notice' }
+        const message = { title: notice.title, body: notice.body, data }
+        return await sendToExpo(
+            supabase,
+            phones.map((device): ExpoMessage => (device.platform === 'android' ? { ...message, ...androidFieldsOf(false), to: device.token } : { ...message, sound: 'default', to: device.token })),
+        )
+    } catch (err) {
+        console.error('[push] failed to send a workspace notice', err)
+        return false
+    }
+}
+
 // The Live Activity, the Live Update and the widgets read the crew again only when the app is open or a push
 // wakes it (RER-1112). Every phone the change did not already wake gets a push with nothing to show, which
 // counts against no cap: past the cap, kept quiet by the person's settings, left by a routine that ended in

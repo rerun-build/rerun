@@ -13,5 +13,9 @@
     "mention": {
         "title": "{name} đã nhắc đến bạn",
         "body": "Trong {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Thanh toán {brand} của bạn không thành công",
+        "body": "Hãy cập nhật thẻ trước {date} để các coworker của bạn tiếp tục làm việc. Liên kết có trong email của chúng tôi."
     }
 }

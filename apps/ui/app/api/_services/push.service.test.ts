@@ -16,7 +16,7 @@ vi.mock('@/lib/og/warm', () => ({ warmImage }))
 const sendNotification = vi.fn()
 vi.mock('web-push', () => ({ default: { sendNotification } }))
 
-const { pushNotification } = await import('./push.service')
+const { pushNotification, pushWorkspaceNotice } = await import('./push.service')
 
 const inserted: unknown[] = []
 const revoked: string[][] = []
@@ -344,5 +344,34 @@ describe('pushNotification', () => {
     it('never throws when Expo is unreachable', async () => {
         expo.mockRejectedValue(new Error('offline'))
         await expect(pushNotification(supabase, context())).resolves.toBeUndefined()
+    })
+})
+
+describe('pushWorkspaceNotice', () => {
+    beforeEach(() => {
+        devices = [
+            { token: 'ExponentPushToken[ios]', platform: 'ios' },
+            { token: 'ExponentPushToken[android]', platform: 'android' },
+            { token: 'https://fcm.googleapis.com/x', platform: 'web', web_push_p256dh: 'p', web_push_auth: 'a' },
+        ]
+        sendNotification.mockReset()
+        expo.mockReset().mockResolvedValue(new Response(JSON.stringify({ data: [{ status: 'ok' }, { status: 'ok' }] })))
+        vi.stubGlobal('fetch', expo)
+    })
+
+    it('rings the phones of the member, never the browser, with nothing for the app to open but itself', async () => {
+        expect(await pushWorkspaceNotice(supabase, { workspaceId: 1, userId: 'user-1', title: 'Payment', body: 'Update your card.' })).toBe(true)
+        const notice = { workspaceId: 1, agentId: null, conversationId: null, kind: 'notice' }
+        expect(JSON.parse(expo.mock.calls[0][1].body)).toEqual([
+            { to: 'ExponentPushToken[ios]', title: 'Payment', body: 'Update your card.', sound: 'default', data: notice },
+            { to: 'ExponentPushToken[android]', title: 'Payment', body: 'Update your card.', channelId: 'messages', priority: 'high', data: notice },
+        ])
+        expect(sendNotification).not.toHaveBeenCalled()
+    })
+
+    it('sends nothing to someone without the mobile app', async () => {
+        devices = [{ token: 'https://fcm.googleapis.com/x', platform: 'web', web_push_p256dh: 'p', web_push_auth: 'a' }]
+        expect(await pushWorkspaceNotice(supabase, { workspaceId: 1, userId: 'user-1', title: 'Payment', body: 'Update your card.' })).toBe(false)
+        expect(expo).not.toHaveBeenCalled()
     })
 })

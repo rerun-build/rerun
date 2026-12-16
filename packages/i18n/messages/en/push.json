@@ -4,7 +4,8 @@
         "subtitle": "Second line of a push notification on a phone lock screen: the routine's name, then what happened to it.",
         "androidTitle": "Title of a push notification on Android, which has no second line: the coworker's name, then the subtitle (what happened, and the routine's name if any).",
         "mention.title": "Title of a push notification: a teammate ({name}) mentioned the reader with @ in a conversation.",
-        "mention.body": "Body of that push: {agent} is the coworker whose conversation it is, {message} what the teammate wrote."
+        "mention.body": "Body of that push: {agent} is the coworker whose conversation it is, {message} what the teammate wrote.",
+        "paymentFailed.body": "{date} is a day and month already formatted (\"25 November\"): the day the workspace is paused if the card is not updated."
     },
     "states": {
         "done": "Done",
@@ -20,5 +21,9 @@
     "mention": {
         "title": "{name} mentioned you",
         "body": "In {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Your {brand} payment didn't go through",
+        "body": "Update your card before {date} to keep your coworkers running. The link is in our email."
     }
 }

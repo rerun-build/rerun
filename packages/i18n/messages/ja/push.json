@@ -13,5 +13,9 @@
     "mention": {
         "title": "{name}さんがあなたをメンションしました",
         "body": "{agent}の会話：{message}"
+    },
+    "paymentFailed": {
+        "title": "{brand} のお支払いが完了しませんでした",
+        "body": "コワーカーが動き続けるよう、{date} までにカードを更新してください。リンクはメールに記載しています。"
     }
 }

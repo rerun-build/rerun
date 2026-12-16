@@ -13,5 +13,9 @@
     "mention": {
         "title": "{name} noemde je",
         "body": "In {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Je betaling aan {brand} is niet gelukt",
+        "body": "Werk je kaart bij vóór {date} zodat je coworkers blijven werken. De link staat in onze e-mail."
     }
 }

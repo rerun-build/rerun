@@ -13,5 +13,9 @@
     "mention": {
         "title": "{name} sizden bahsetti",
         "body": "{agent} içinde: {message}"
+    },
+    "paymentFailed": {
+        "title": "{brand} ödemeniz gerçekleşmedi",
+        "body": "Coworker'larınızın çalışmaya devam etmesi için kartınızı {date} tarihinden önce güncelleyin. Bağlantı e-postamızda."
     }
 }

@@ -9,7 +9,9 @@ import type { Database } from '@/app/api/database.types'
 import { alertBanner, BANNER_WARM_INLINE_MS } from '@/lib/email/board-banner'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
-import { emailTimeLabel } from '@/lib/email/date-labels'
+import { emailDateLabel, emailTimeLabel } from '@/lib/email/date-labels'
+import { translatorFor } from '@/lib/i18n/server-translator'
+import { pushWorkspaceNotice } from '@/app/api/_services/push.service'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { sendPaymentFailedEmail } from '@/ee/lib/email/lifecycle-emails'
 import { paymentFailedGraceDays, paymentFailedPauseAt } from '@/ee/lib/billing/grace'
@@ -29,7 +31,7 @@ export type DeclinedInvoice = {
     currency: string
     hostedUrl: string | null
     // Never charged before. After a trial its email is `trial_ended`, which the sweeper sends with what
-    // the trial produced, so only the WhatsApp message leaves from here.
+    // the trial produced, so nothing leaves from here.
     firstCharge: boolean
 }
 
@@ -59,6 +61,9 @@ async function emailAdmin(supabase: SupabaseClient<Database>, workspace: NoticeW
         },
     )
     await recordLifecycleEmail(supabase, { sequenceKey: SEQUENCE_KEY, userId, workspaceId: workspace.id, agentId: null }, result.ok ? 'sent' : 'failed', { invoice_id: invoice.id })
+    // The phone that has the mobile app rings too: the app has no payment screen, the link stays in the email.
+    const t = await translatorFor(locale, 'push.paymentFailed', brand.name)
+    await pushWorkspaceNotice(supabase, { workspaceId: workspace.id, userId, title: t('title'), body: t('body', { date: emailDateLabel(pausedAt, locale) }) })
 }
 
 async function emailAdmins(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, invoice: DeclinedInvoice, now: Date): Promise<void> {
@@ -71,8 +76,9 @@ async function emailAdmins(supabase: SupabaseClient<Database>, workspace: Notice
 }
 
 /**
- * Says that a charge was declined and when the workspace is paused, to its admins by email: the
- * link to pay lives there, since the mobile app has no payment screen. Mandatory, like every
+ * Says that a charge was declined and when the workspace is paused, to its admins by email, and to
+ * the phones of those who run the mobile app: the link to pay lives in the email, since the app has
+ * no payment screen. Mandatory, like every
  * end-of-access notice: no preference is read and no unsubscribe link travels with the email.
  *
  * The caller sends it for the first declined attempt only. There is no unique index behind this

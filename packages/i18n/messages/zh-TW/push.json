@@ -13,5 +13,9 @@
     "mention": {
         "title": "{name} 提及了您",
         "body": "在 {agent} 中：{message}"
+    },
+    "paymentFailed": {
+        "title": "您的 {brand} 付款未成功",
+        "body": "請在 {date} 前更新您的信用卡，讓您的同事繼續工作。連結在我們的郵件中。"
     }
 }

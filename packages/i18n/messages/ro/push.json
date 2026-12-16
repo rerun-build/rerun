@@ -13,5 +13,9 @@
     "mention": {
         "title": "{name} v-a menționat",
         "body": "În {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Plata dumneavoastră {brand} nu a fost procesată",
+        "body": "Actualizați cardul înainte de {date} pentru ca coworkerii să continue să lucreze. Linkul este în e-mailul nostru."
     }
 }

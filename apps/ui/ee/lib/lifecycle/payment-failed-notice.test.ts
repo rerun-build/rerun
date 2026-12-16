@@ -1,11 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { RERUN_BRAND } from '@rerun/contracts'
+import { pushWorkspaceNotice } from '@/app/api/_services/push.service'
 import { sendPaymentFailedEmail } from '@/ee/lib/email/lifecycle-emails'
 import { fakeSupabase, type SupabaseResult } from '@/test/supabase-fake'
 import { sendPaymentFailedNotice, type DeclinedInvoice } from './payment-failed-notice'
 import { loadRecipient } from './recipient'
 
 vi.mock('@/ee/lib/email/lifecycle-emails', () => ({ sendPaymentFailedEmail: vi.fn() }))
+vi.mock('@/app/api/_services/push.service', () => ({ pushWorkspaceNotice: vi.fn(async () => true) }))
 vi.mock('@/lib/brand/workspace', async () => ({ workspaceBrand: async () => (await import('@rerun/contracts')).RERUN_BRAND }))
 vi.mock('./recipient', () => ({ loadRecipient: vi.fn() }))
 vi.mock('@/lib/email/board-banner', () => ({ BANNER_WARM_INLINE_MS: 0, alertBanner: vi.fn(async () => 'https://app.rerun.build/og/board?sig=banner') }))
@@ -70,6 +72,17 @@ describe('sendPaymentFailedNotice', () => {
         await sendPaymentFailedNotice(db.client, 1, { ...INVOICE, firstCharge: true }, NOW)
 
         expect(sendPaymentFailedEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ firstCharge: true, pausedLabel: '6 October, 06:10 UTC', pausedInDays: 1 }))
+    })
+
+    it('rings the phone of each admin who runs the mobile app, with the day of the pause, the link left to the email', async () => {
+        await sendPaymentFailedNotice(database().client, 1, INVOICE, NOW)
+
+        expect(pushWorkspaceNotice).toHaveBeenCalledWith(expect.anything(), { workspaceId: 1, userId: 'owner', title: "Your Rerun payment didn't go through", body: 'Update your card before 10 October to keep your coworkers running. The link is in our email.' })
+    })
+
+    it("rings no phone for a trial's first charge, left to the trial_ended email", async () => {
+        await sendPaymentFailedNotice(database().client, 1, { ...INVOICE, firstCharge: true }, NOW)
+        expect(pushWorkspaceNotice).not.toHaveBeenCalled()
     })
 
     it('falls back to the billing dialog when Stripe gave no hosted page', async () => {

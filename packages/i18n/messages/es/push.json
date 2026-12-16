@@ -13,5 +13,9 @@
     "mention": {
         "title": "{name} te mencionó",
         "body": "En {agent}: {message}"
+    },
+    "paymentFailed": {
+        "title": "Tu pago de {brand} no se ha procesado",
+        "body": "Actualiza tu tarjeta antes del {date} para que tus coworkers sigan funcionando. El enlace está en nuestro email."
     }
 }
