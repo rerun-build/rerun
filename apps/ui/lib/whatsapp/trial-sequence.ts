@@ -3,7 +3,7 @@
 // 'server-only', like the rest of this folder: a Trigger.dev task runs it.
 import { errorMessage } from '@rerun/contracts'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { selectWorkspaceMembers } from '@/app/api/_auth/workspace-members'
+import { earliestMember } from '@/app/api/_auth/workspace-members'
 import type { Database } from '@/app/api/database.types'
 import { findWorkspaceEngine } from '@/app/api/_services/workspace-engine.service'
 import { transformEngineMessages } from '@/lib/chat/engine-history'
@@ -77,11 +77,6 @@ type Context = {
     language: WhatsAppLanguage
     runs: Run[]
     waiting: Run | null
-}
-
-async function ownerOf(supabase: Client, workspaceId: number): Promise<string | null> {
-    const { data } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
-    return data?.[0]?.user_id ?? null
 }
 
 // The request a coworker is waiting on: the newest question, approval or connection it asked for
@@ -243,7 +238,7 @@ async function sweepWorkspace(supabase: Client, workspace: TrialWorkspace, now: 
     const slot = openTrialSlot(new Date(workspace.trial_started_at), new Date(workspace.trial_ends_at), now)
     if (!slot) return null
 
-    const userId = await ownerOf(supabase, workspace.id)
+    const userId = await earliestMember(supabase, workspace.id)
     if (!userId) return { skipped: 'no_owner' }
     // Checked before any model or engine is asked anything: most refusals are a missing number.
     const recipient = await loadWhatsAppRecipient(supabase, userId, 'marketing')

@@ -5,6 +5,7 @@ import { GET as lifetimeCheckout } from '@/app/(ee)/api/public/lifetime/checkout
 import { GET as partnerOfferCheckout } from '@/app/(ee)/api/public/offer/[partner]/checkout/route'
 import { AuthorizationError } from '@/app/api/_auth/errors'
 import { startAppTrial } from '@/app/api/v1/onboarding/_lib/start-trial'
+import { runActionLinkAction } from '@/ee/actions/action-link.actions'
 import { buyCreditAction, changeLifetimeMachineAction, changePlanAction, createPlanCardSetupAction, createPlanCheckoutAction, startTrialAction } from '@/ee/actions/billing.actions'
 import { buyAppsPackAction, requestAppsPackAction } from '@/ee/actions/organization-apps.actions'
 import { changeOrganizationSeatsAction, renewOrganizationAction, startOrganizationAction } from '@/ee/actions/organization-billing.actions'
@@ -63,6 +64,12 @@ describe('a self-hosted install', () => {
 
     it.each(SALES)('refuses %s before it reads the caller or reaches Stripe', async (_sale, sell) => {
         await expect(sell()).resolves.toMatchObject({ ok: false })
+        expect(mocks.stripeTouched).not.toHaveBeenCalled()
+        for (const read of [getServerSession, getSessionIdentity, getAuthUser, createServiceRoleClient]) expect(read).not.toHaveBeenCalled()
+    })
+
+    it('sends the signed link of an email home before it reads the caller or reaches Stripe', async () => {
+        await expect(runActionLinkAction('a-signed-token')).rejects.toThrow('NEXT_REDIRECT')
         expect(mocks.stripeTouched).not.toHaveBeenCalled()
         for (const read of [getServerSession, getSessionIdentity, getAuthUser, createServiceRoleClient]) expect(read).not.toHaveBeenCalled()
     })

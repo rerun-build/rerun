@@ -168,15 +168,3 @@ export function GettingStartedDone({ progress, className }: { progress: GettingS
     const finished = doneCount(progress) === stepsOf(progress).length
     return <AnimatePresence initial={false}>{finished && <Celebration key="done" title={t('title')} description={t('description')} className={className} />}</AnimatePresence>
 }
-
-type GettingStartedPanelProps = { progress: GettingStartedProgress; rewards: GettingStartedRewards; onStep: OnGettingStartedStep; onSkip?: OnSkipGettingStartedStep; onHide?: () => void; className?: string }
-
-export function GettingStartedPanel({ progress, rewards, onStep, onSkip, onHide, className }: GettingStartedPanelProps) {
-    return (
-        <div className={cn('flex flex-col gap-3', className)}>
-            <GettingStartedHeader progress={progress} onHide={onHide} />
-            <GettingStartedList progress={progress} rewards={rewards} onStep={onStep} onSkip={onSkip} />
-            <GettingStartedDone progress={progress} />
-        </div>
-    )
-}

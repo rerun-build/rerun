@@ -7,7 +7,7 @@ import { ScrollFade } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from 'react'
 
-import { GettingStartedPanel, GettingStartedProgressMark, type OnGettingStartedStep, type OnSkipGettingStartedStep } from '@/components/foreman/getting-started/GettingStartedPanel'
+import { GettingStartedDone, GettingStartedHeader, GettingStartedList, GettingStartedProgressMark, type OnGettingStartedStep, type OnSkipGettingStartedStep } from '@/components/foreman/getting-started/GettingStartedPanel'
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { doneCount, stepsOf, type GettingStartedState } from '@/lib/onboarding/getting-started'
 
@@ -104,11 +104,14 @@ export function GettingStartedPopover({ progress, rewards, open, onOpenChange, o
                 onPointerEnter={openOnHover}
                 onPointerLeave={closeOnLeave}
                 onOpenAutoFocus={event => event.preventDefault()}
-                // Five steps are taller than a phone leaves under the pill: the list scrolls inside the room Radix measures.
-                className="max-h-(--radix-popover-content-available-height) w-[min(20rem,calc(100vw-1rem))]"
+                // Five steps are taller than a phone leaves under the pill: the steps scroll inside the room Radix
+                // measures, under a header that stays.
+                className="max-h-(--radix-popover-content-available-height) w-[min(20rem,calc(100vw-1rem))] gap-3"
             >
+                <GettingStartedHeader progress={progress} onHide={onHide} className="shrink-0" />
                 <ScrollFade className="min-h-0 flex-1">
-                    <GettingStartedPanel progress={progress} rewards={rewards} onStep={onStep} onSkip={onSkip} onHide={onHide} />
+                    <GettingStartedList progress={progress} rewards={rewards} onStep={onStep} onSkip={onSkip} />
+                    <GettingStartedDone progress={progress} className="mt-3" />
                 </ScrollFade>
             </PopoverContent>
         </Popover>

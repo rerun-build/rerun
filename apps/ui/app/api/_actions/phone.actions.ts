@@ -3,6 +3,8 @@
 import { headers } from 'next/headers'
 import { z } from 'zod'
 
+import { requireWorkspaceContext } from '@/app/api/_auth/ownership'
+import { earliestMember } from '@/app/api/_auth/workspace-members'
 import { type PhoneAccount } from '@/app/api/_services/phone-ownership.service'
 import { completePhoneChange, completePhoneSignIn, startPhoneChange, startPhoneSignIn, type SessionTokens } from '@/app/api/_services/phone-sign-in.service'
 import { callerIp } from '@/lib/auth/caller-ip'
@@ -120,6 +122,18 @@ export async function verifyPhoneChangeCodeAction(input: z.input<typeof signInSc
 
 // "Later" on the prompt that asks for the number: it does not come back. The row is the account's
 // own, created here when it has none yet, and only this column is written.
+// The trial's WhatsApp messages go to the member who started it: the prompt asks only them. A member
+// list the browser cannot read (each person sees their own row), so the server answers.
+export async function isTrialOwnerAction(): Promise<boolean> {
+    if (!(await signedInAccount())) return false
+    try {
+        const ctx = await requireWorkspaceContext()
+        return (await earliestMember(ctx.supabase, ctx.workspace.id)) === ctx.userId
+    } catch {
+        return false
+    }
+}
+
 export async function dismissPhonePromptAction(): Promise<PhoneActionResult> {
     const account = await signedInAccount()
     if (!account) return signInFirst()

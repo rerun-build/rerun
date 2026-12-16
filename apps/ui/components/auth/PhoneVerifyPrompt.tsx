@@ -6,7 +6,7 @@ import { isWhiteLabel } from '@rerun/contracts'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState } from 'react'
 
-import { dismissPhonePromptAction, sendPhoneChangeCodeAction, verifyPhoneChangeCodeAction } from '@/app/api/_actions/phone.actions'
+import { dismissPhonePromptAction, isTrialOwnerAction, sendPhoneChangeCodeAction, verifyPhoneChangeCodeAction } from '@/app/api/_actions/phone.actions'
 import { PhoneCodeForm, type PhoneCodeRequest } from '@/components/auth/PhoneCodeForm'
 import { sendPhoneCode } from '@/components/auth/phone-send'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
@@ -35,10 +35,12 @@ export function PhoneVerifyPrompt({ blocked }: { blocked: boolean }) {
     const whiteLabel = isWhiteLabel(useBrand())
     const firstCoworker = useFirstCoworker(workspace?.id)
     const [open, setOpen] = useState(false)
+    const trialOwner = useTrialOwner(workspace?.id, workspace?.subscription_status === 'trialing')
 
     const eligible = shouldAskForPhone({
         blocked,
         whiteLabel,
+        trialOwner,
         firstCoworker,
         subscriptionStatus: workspace?.subscription_status,
         onboarded: !!workspace?.onboarded_at,
@@ -94,4 +96,21 @@ export function PhoneVerifyPrompt({ blocked }: { blocked: boolean }) {
             </DialogContent>
         </Dialog>
     )
+}
+
+// Asked of the server once per trialing workspace: a member invited into a trial is not who its
+// WhatsApp messages go to.
+function useTrialOwner(workspaceId: number | undefined, trialing: boolean): boolean {
+    const [owner, setOwner] = useState<{ workspaceId: number; owner: boolean } | null>(null)
+    useEffect(() => {
+        if (!workspaceId || !trialing) return
+        let cancelled = false
+        void isTrialOwnerAction().then(result => {
+            if (!cancelled) setOwner({ workspaceId, owner: result })
+        })
+        return () => {
+            cancelled = true
+        }
+    }, [workspaceId, trialing])
+    return !!owner && owner.workspaceId === workspaceId && owner.owner
 }

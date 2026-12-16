@@ -24,6 +24,12 @@ export async function organizationStaffAmong(supabase: SupabaseClient<Database>,
     return new Set(data.map(row => row.user_id))
 }
 
+// Who a trial's messages go to: the workspace's oldest member, the one who started it.
+export async function earliestMember(supabase: SupabaseClient<Database>, workspaceId: number): Promise<string | null> {
+    const { data } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspaceId })
+    return data?.[0]?.user_id ?? null
+}
+
 export async function earliestOrganizationStaff(supabase: SupabaseClient<Database>, workspaceId: number): Promise<string | null> {
     const { data } = await selectAll(supabase, 'workspace_members', ['user_id'] as const, { workspace_id: workspaceId, organization_staff: true }, { column: 'created_at', ascending: true })
     return data?.[0]?.user_id ?? null

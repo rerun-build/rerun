@@ -342,7 +342,9 @@ export function SessionProvider({ children, initial = null, hostScope = null }: 
     // that asks for it. Read once the signup is stamped, so an account being born is read as itself.
     const readPhoneStatus = useCallback(async () => {
         if (!accountId) return null
-        const { data } = await selectMaybeSingle(supabase, 'user_phones', [...PHONE_STATUS_COLUMNS, 'phone', 'prompt_dismissed_at'] as const, { user_id: accountId })
+        const { data, error } = await selectMaybeSingle(supabase, 'user_phones', [...PHONE_STATUS_COLUMNS, 'phone', 'prompt_dismissed_at'] as const, { user_id: accountId })
+        // Unknown rather than "no number": a failed read must not ask a verified account again.
+        if (error) return null
         return phoneReadOf(accountId, data)
     }, [accountId])
     useEffect(() => {

@@ -1,5 +1,6 @@
 'use server'
 
+import { BILLING_ENABLED } from '@rerun/cloud/billing'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
 
@@ -11,6 +12,8 @@ const tokenSchema = z.string().min(1).max(512)
 // The button of a `/go` page. The token is the whole authorization: it is checked again here, and
 // the step runs only for the workspace and the person it names.
 export async function runActionLinkAction(token: string): Promise<void> {
+    // A self-hosted install sells nothing: its links lead home before anything is read.
+    if (!BILLING_ENABLED) redirect('/')
     const parsed = tokenSchema.safeParse(token)
     if (!parsed.success) redirect('/')
     let target: string
@@ -23,3 +26,4 @@ export async function runActionLinkAction(token: string): Promise<void> {
     }
     redirect(target)
 }
+

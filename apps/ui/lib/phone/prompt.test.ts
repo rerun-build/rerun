@@ -4,6 +4,7 @@ import { shouldAskForPhone, type PhonePromptState } from './prompt'
 const TRIAL_AFTER_FIRST_COWORKER: PhonePromptState = {
     blocked: false,
     whiteLabel: false,
+    trialOwner: true,
     firstCoworker: true,
     subscriptionStatus: 'trialing',
     onboarded: true,
@@ -19,6 +20,7 @@ describe('shouldAskForPhone', () => {
     })
 
     it.each([
+        ['to a member invited into the trial', { trialOwner: false }],
         ['before the first coworker', { firstCoworker: false }],
         ['a verified number', { phoneStatus: 'verified' }],
         ['a number not read yet', { phoneStatus: null }],

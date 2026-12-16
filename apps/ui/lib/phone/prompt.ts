@@ -3,6 +3,8 @@ import type { PhoneStatus } from './verification'
 export type PhonePromptState = {
     blocked: boolean
     whiteLabel: boolean
+    // The member who started the trial: its WhatsApp messages go to them alone.
+    trialOwner: boolean
     firstCoworker: boolean
     subscriptionStatus: string | null | undefined
     onboarded: boolean
@@ -16,6 +18,7 @@ export function shouldAskForPhone(state: PhonePromptState): boolean {
     return (
         !state.blocked &&
         !state.whiteLabel &&
+        state.trialOwner &&
         state.firstCoworker &&
         state.subscriptionStatus === 'trialing' &&
         state.onboarded &&
