@@ -11,6 +11,7 @@ export const WORK_TOOLS = [
     { slug: 'notion', name: 'Notion', file: 'notion.svg?tone=dark', category: 'productivity' },
     { slug: 'google-calendar', name: 'Google Calendar', file: 'google-calendar.svg', category: 'productivity' },
     { slug: 'google-sheets', name: 'Google Sheets', file: 'google-sheets.svg', category: 'productivity' },
+    { slug: 'google-drive', name: 'Google Drive', file: 'google-drive.svg', category: 'productivity' },
     { slug: 'hubspot', name: 'HubSpot', file: 'hubspot.svg', category: 'crm' },
     { slug: 'pipedrive', name: 'Pipedrive', file: 'pipedrive.png', category: 'crm' },
     { slug: 'instagram', name: 'Instagram', file: 'instagram.svg', category: 'marketing' },
@@ -26,25 +27,28 @@ export type WorkToolSlug = (typeof WORK_TOOLS)[number]['slug']
 const SLUGS = new Set<string>(WORK_TOOLS.map(tool => tool.slug))
 
 // What a line of work most often runs on, checked before anyone answers: a guess they untick.
+// Every line of work without its own list starts from these.
+const GENERIC_TOOLS: WorkToolSlug[] = ['gmail', 'google-calendar']
+
 export const SECTOR_TOOLS: Record<SectorId, WorkToolSlug[]> = {
-    freelance: ['gmail', 'notion', 'google-calendar'],
-    agency: ['gmail', 'slack', 'linkedin', 'notion'],
-    consulting: ['gmail', 'linkedin', 'google-calendar', 'notion'],
-    creators: ['instagram', 'linkedin', 'gmail'],
-    ecommerce: ['shopify', 'instagram', 'gmail', 'stripe'],
-    saas: ['slack', 'github', 'hubspot', 'notion'],
-    sales: ['linkedin', 'hubspot', 'gmail', 'pipedrive'],
-    'real-estate': ['whatsapp', 'gmail', 'google-calendar'],
-    legal: ['gmail', 'google-calendar'],
-    finance: ['gmail', 'google-sheets', 'stripe'],
-    recruiting: ['linkedin', 'gmail', 'google-calendar'],
-    health: ['whatsapp', 'gmail', 'google-calendar'],
-    education: ['gmail', 'google-calendar'],
-    hospitality: ['whatsapp', 'instagram'],
-    trades: ['whatsapp', 'gmail'],
-    nonprofit: ['gmail', 'mailchimp'],
-    personal: ['gmail', 'whatsapp', 'google-calendar'],
-    student: ['gmail', 'notion'],
+    freelance: ['gmail', 'notion', 'linkedin'],
+    agency: ['notion', 'slack', 'gmail', 'google-drive'],
+    consulting: GENERIC_TOOLS,
+    creators: GENERIC_TOOLS,
+    ecommerce: ['shopify', 'gmail', 'instagram'],
+    saas: ['slack', 'notion', 'stripe', 'github'],
+    sales: ['linkedin', 'gmail', 'hubspot'],
+    'real-estate': GENERIC_TOOLS,
+    legal: GENERIC_TOOLS,
+    finance: GENERIC_TOOLS,
+    recruiting: GENERIC_TOOLS,
+    health: GENERIC_TOOLS,
+    education: GENERIC_TOOLS,
+    hospitality: GENERIC_TOOLS,
+    trades: GENERIC_TOOLS,
+    nonprofit: GENERIC_TOOLS,
+    personal: GENERIC_TOOLS,
+    student: GENERIC_TOOLS,
 }
 
 // Only the tools of the list, each once, in the list's order: what a request may write.

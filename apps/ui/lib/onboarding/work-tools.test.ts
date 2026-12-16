@@ -12,6 +12,12 @@ describe('work tools', () => {
         for (const sector of SECTORS) for (const slug of SECTOR_TOOLS[sector.id]) expect(slugs.has(slug)).toBe(true)
     })
 
+    it('checks for each line of work what Théo listed, and Gmail with Google Calendar for the others', () => {
+        expect(SECTOR_TOOLS.agency).toEqual(['notion', 'slack', 'gmail', 'google-drive'])
+        expect(SECTOR_TOOLS.saas).toEqual(['slack', 'notion', 'stripe', 'github'])
+        expect(SECTOR_TOOLS.legal).toEqual(['gmail', 'google-calendar'])
+    })
+
     it('names a tool by its slug', () => {
         expect(workToolName('google-sheets')).toBe('Google Sheets')
         expect(workToolName('unknown')).toBeNull()
