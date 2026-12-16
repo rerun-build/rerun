@@ -21,6 +21,23 @@ export function openSignInPage(url: string): void {
     else window.open(url, '_blank', 'noopener,noreferrer')
 }
 
+export type ReservedSignInPage = { open: (url: string) => void; release: () => void }
+
+// Safari opens a tab only inside the click itself, not seconds later once the machine has made the
+// link: the tab is opened blank on the click, then sent to the link when it comes.
+export function reserveSignInPage(): ReservedSignInPage {
+    if (desktopShell('links')) return { open: openSignInPage, release: () => {} }
+    const tab = window.open('', '_blank')
+    if (tab) tab.opener = null
+    return {
+        open: (url) => {
+            if (tab && !tab.closed) tab.location.href = url
+            else openSignInPage(url)
+        },
+        release: () => tab?.close(),
+    }
+}
+
 export function desktopServiceSignInAvailable(): boolean {
     return desktopShell('oauth') !== null
 }

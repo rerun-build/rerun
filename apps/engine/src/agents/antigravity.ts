@@ -160,6 +160,7 @@ class TurnTranslator {
     constructor(
         private readonly emit: (part: StreamPart) => void,
         private readonly serverNames: readonly string[],
+        private readonly bridgeTools: ReadonlySet<string>,
         private readonly maxTokens: number | undefined,
         private readonly onOccupancy: (occupancy: ContextOccupancy) => void,
     ) {}
@@ -239,7 +240,7 @@ class TurnTranslator {
         if (!known) {
             this.releaseHeld()
             this.closeAll()
-            const { toolName, input } = agyToolCall(update, this.serverNames)
+            const { toolName, input } = agyToolCall(update, this.serverNames, this.bridgeTools)
             const json = JSON.stringify(input)
             this.calls.set(update.toolCallId, { toolName, done: false })
             this.emit({ type: 'tool-input-start', id: update.toolCallId, toolName, providerExecuted: true, dynamic: true })
@@ -341,6 +342,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
         }
         // Antigravity only names a tool `mcp_rerun_…` when it comes from Rerun's own server.
         const serverNames = [BRIDGE_SERVER_NAME, ...mcpServers.map(server => server.name)]
+        const bridgeTools = new Set(Object.keys(tools ?? {}))
         const blocks = [...agyPromptBlocks(callOptions.prompt as Prompt, resumed), ...jsonAnswerBlock(callOptions)]
 
         let closed = false
@@ -359,7 +361,7 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
                     closed = true
                     controller.close()
                 }
-                const translator = new TurnTranslator(emit, serverNames, modelContextWindow(model, 'antigravity'), reading => {
+                const translator = new TurnTranslator(emit, serverNames, bridgeTools, modelContextWindow(model, 'antigravity'), reading => {
                     occupancy = reading
                 })
                 const abort = () => host.cancel(sessionId)

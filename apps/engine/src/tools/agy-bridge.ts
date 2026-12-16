@@ -95,9 +95,15 @@ export async function serveAgyBridge(tools: ToolSet, { agentId, screenshots, sig
     const run = async (name: string, args: Record<string, unknown>): Promise<CallToolResult> => {
         const t = tools[name]
         if (!t?.execute) return text(`No tool named ${name}.`, true)
+        // The AI SDK checks a call against the tool's schema, and fills its defaults, before it runs it:
+        // a call through Antigravity reaches the tool raw unless the bridge does the same.
+        const schema = asSchema(t.inputSchema)
+        const checked = schema.validate ? await schema.validate(args) : { success: true as const, value: args }
+        if (!checked.success) return text(`These arguments do not fit ${name}: ${checked.error.message} Nothing was run.`, true)
+        const input = checked.value as Record<string, unknown>
         try {
-            if (name === TOOL_RESULT_READ_TOOL) return text(await readPage(t.execute, args, calls.signal))
-            return await shown(name, await t.execute(args, { toolCallId: newId(), messages: [], abortSignal: calls.signal }))
+            if (name === TOOL_RESULT_READ_TOOL) return text(await readPage(t.execute, input, calls.signal))
+            return await shown(name, await t.execute(input, { toolCallId: newId(), messages: [], abortSignal: calls.signal }))
         } catch (error) {
             return text(errorMessage(error), true)
         }

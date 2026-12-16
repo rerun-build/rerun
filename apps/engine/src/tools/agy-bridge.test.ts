@@ -27,6 +27,7 @@ const tools = {
     failing: tool({ description: 'Throws.', inputSchema: z.object({ reason: z.string().optional() }), execute: async (): Promise<string> => {
         throw new Error('it broke')
     } }),
+    list: tool({ description: 'Lists a folder.', inputSchema: z.object({ path: z.string().default('.') }), execute: async ({ path }) => ({ listed: path }) }),
     shot: tool({ description: 'A screenshot.', inputSchema: z.object({}), execute: async () => ({ screenshotId: 'shot-1' }) }),
     stuck: tool({
         description: 'Runs until it is stopped.',
@@ -64,13 +65,21 @@ describe('the MCP server of Rerun tools for Antigravity', () => {
     it('lists the tools with their schemas and the wait tool', async () => {
         const { client } = await connect()
         const { tools: listed } = await client.listTools()
-        expect(listed.map(t => t.name)).toEqual([TOOL_RESULT_READ_TOOL, 'echo', 'long', 'slow', 'failing', 'shot', 'stuck', AGY_WAIT_TOOL])
+        expect(listed.map(t => t.name)).toEqual([TOOL_RESULT_READ_TOOL, 'echo', 'long', 'slow', 'failing', 'list', 'shot', 'stuck', AGY_WAIT_TOOL])
         expect(listed[1]!.inputSchema).toMatchObject({ type: 'object', properties: { text: { type: 'string' } }, required: ['text'] })
     })
 
     it('runs a tool and answers its result', async () => {
         const { client } = await connect()
         expect(JSON.parse(textOf(await client.callTool({ name: 'echo', arguments: { text: 'hi' } })))).toEqual({ echoed: 'hi' })
+    })
+
+    it('checks a call against the schema of its tool first, and fills its defaults, as the AI SDK would', async () => {
+        const { client } = await connect()
+        expect(JSON.parse(textOf(await client.callTool({ name: 'list', arguments: {} })))).toEqual({ listed: '.' })
+        const refused = await client.callTool({ name: 'echo', arguments: {} })
+        expect(refused).toMatchObject({ isError: true })
+        expect(textOf(refused)).toMatch(/^These arguments do not fit echo: .+ Nothing was run\.$/s)
     })
 
     it('cuts a result to what Antigravity reads inline, and saves it whole', async () => {

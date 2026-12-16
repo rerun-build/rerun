@@ -14,8 +14,10 @@ type FinishReason = Extract<StreamPart, { type: 'finish' }>['finishReason']
 // `agy` names an eager tool of a client server `mcp_<server>_<tool>`, and a lazy one goes through its
 // `call_mcp_tool` with `{ ServerName, ToolName, Arguments }`. Both are written back the way Claude names
 // them (`mcp__<server>__<tool>`), which every reader of the engine already takes apart. It adds a
-// `toolSummary` argument of its own to every call: the tool never sees it, nor does the chat.
-export function agyToolCall(call: Pick<AcpToolCall, 'name' | 'title' | 'rawInput'>, serverNames: readonly string[]): { toolName: string; input: Record<string, unknown> } {
+// `toolSummary` argument of its own to every call: the tool never sees it, nor does the chat. In some
+// sessions it puts 8 hex characters before the name of a tool of Rerun's server (`mcp_rerun_aaca1482_fs_list`,
+// 1.5.32): a name that only exists that way among `bridgeTools` is written back without them.
+export function agyToolCall(call: Pick<AcpToolCall, 'name' | 'title' | 'rawInput'>, serverNames: readonly string[], bridgeTools: ReadonlySet<string> = new Set()): { toolName: string; input: Record<string, unknown> } {
     const raw = isRecord(call.rawInput) ? call.rawInput : {}
     const input = Object.fromEntries(Object.entries(raw).filter(([key]) => key !== 'toolSummary'))
     const lazyTool = typeof raw.ServerName === 'string' && typeof raw.ToolName === 'string'
@@ -24,8 +26,14 @@ export function agyToolCall(call: Pick<AcpToolCall, 'name' | 'title' | 'rawInput
     }
     const name = call.name ?? call.title?.replace(/^Run /, '') ?? 'tool'
     const server = [...serverNames].sort((a, b) => b.length - a.length).find(candidate => name.startsWith(`mcp_${candidate}_`))
-    if (server) return { toolName: `mcp__${server}__${name.slice(server.length + 5)}`, input }
+    if (server) return { toolName: `mcp__${server}__${unprefixed(name.slice(server.length + 5), bridgeTools)}`, input }
     return { toolName: name, input }
+}
+
+function unprefixed(tool: string, bridgeTools: ReadonlySet<string>): string {
+    if (bridgeTools.has(tool)) return tool
+    const bare = /^[0-9a-f]{8}_(.+)$/.exec(tool)?.[1]
+    return bare && bridgeTools.has(bare) ? bare : tool
 }
 
 // An MCP tool of a client server, run by Rerun's bridge or relays: the only calls Rerun approves.

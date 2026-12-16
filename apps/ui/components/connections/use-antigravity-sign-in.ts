@@ -2,7 +2,7 @@
 
 import { cancelAntigravitySignInAction, finishAntigravitySignInAction, startAntigravitySignInAction } from '@/app/api/_actions/workspace-connection.actions'
 import { useErrorText, type Refusal } from '@/hooks/useErrorText'
-import { openSignInPage } from '@/lib/desktop-shell/service-sign-in'
+import { reserveSignInPage } from '@/lib/desktop-shell/service-sign-in'
 import { trackAiConnectionFailed } from '@/lib/engine/ai-connection-analytics'
 import type { AiConnectionSurface } from '@rerun/analytics'
 import { sleep } from '@rerun/contracts'
@@ -65,19 +65,22 @@ export function useAntigravitySignIn(onConnected: ConnectedHandler, surface: AiC
         openingRef.current = true
         setOpening(true)
         const lock = sleep(OPEN_LOCK_MS)
+        const page = reserveSignInPage()
         setError(null)
         setExpired(false)
         try {
             const res = await startAntigravitySignInAction(ticketRef.current ?? undefined)
             if (!res.ok) {
+                page.release()
                 setError(errorText(res, t('startFailed')))
                 trackAiConnectionFailed('antigravity', 'oauth', surface, 'start_failed', res.error)
                 return
             }
             ticketRef.current = res.ticket
             setSession({ ticket: res.ticket, expiresAt: res.expiresAt })
-            openSignInPage(res.verificationUrl)
+            page.open(res.verificationUrl)
         } catch {
+            page.release()
             setError(t('startFailed'))
             trackAiConnectionFailed('antigravity', 'oauth', surface, 'start_failed')
         } finally {

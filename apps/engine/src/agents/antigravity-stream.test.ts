@@ -15,6 +15,13 @@ describe('agyToolCall', () => {
         expect(agyToolCall({ name: 'mcp_google_drive_list' }, ['google', 'google_drive'])).toEqual({ toolName: 'mcp__google_drive__list', input: {} })
     })
 
+    it('takes off the 8 hex characters Antigravity sometimes puts before a tool of Rerun, and only then', () => {
+        const bridge = new Set(['fs_list'])
+        expect(agyToolCall({ name: 'mcp_rerun_aaca1482_fs_list', rawInput: { path: '.' } }, ['rerun'], bridge)).toEqual({ toolName: 'mcp__rerun__fs_list', input: { path: '.' } })
+        expect(agyToolCall({ name: 'mcp_rerun_fs_list' }, ['rerun'], bridge).toolName).toBe('mcp__rerun__fs_list')
+        expect(agyToolCall({ name: 'mcp_rerun_deadbeef_report' }, ['rerun'], bridge).toolName).toBe('mcp__rerun__deadbeef_report')
+    })
+
     it('leaves a tool of Antigravity itself as it is', () => {
         expect(agyToolCall({ title: 'Run read_file', rawInput: { Path: '/x.png' } }, ['rerun'])).toEqual({ toolName: 'read_file', input: { Path: '/x.png' } })
     })

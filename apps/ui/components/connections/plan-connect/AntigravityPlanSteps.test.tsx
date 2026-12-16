@@ -23,6 +23,7 @@ const { PlanConnect } = await import('./PlanConnect')
 const LINK = 'https://accounts.google.com/o/oauth2/auth?prompt=consent+select_account'
 const REFUSED = { ok: false, error: 'Google did not accept this code. Get a new link and sign in again.', code: 'antigravityCodeRefused' }
 
+let tab: { opener: unknown; closed: boolean; location: { href: string }; close: ReturnType<typeof vi.fn> }
 let container: HTMLDivElement
 let root: Root
 let clipboard = ''
@@ -53,7 +54,8 @@ function render(target: { connectionId?: string; name?: string } = { name: 'Goog
 
 beforeEach(() => {
     ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
-    vi.stubGlobal('open', vi.fn())
+    tab = { opener: window, closed: false, location: { href: '' }, close: vi.fn() }
+    vi.stubGlobal('open', vi.fn(() => tab))
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { readText: async () => clipboard } })
     actions.startAntigravitySignInAction.mockResolvedValue({ ok: true, ticket: 'ticket-1', verificationUrl: LINK, expiresAt: Date.now() + 600_000 })
     actions.finishAntigravitySignInAction.mockResolvedValue({ ok: true, connectionId: 'cnx-agy' })
@@ -73,11 +75,24 @@ describe('connecting a Google AI plan', () => {
     it('opens Google, sends the code it shows to the machine and hands over the connection it made', async () => {
         render()
         await signIn()
-        expect(window.open).toHaveBeenCalledWith(LINK, '_blank', expect.anything())
+        expect(window.open).toHaveBeenCalledTimes(1)
+        expect(tab.location.href).toBe(LINK)
+        expect(tab.opener).toBeNull()
         await paste('4/0-code')
         expect(actions.finishAntigravitySignInAction).toHaveBeenCalledWith({ ticket: 'ticket-1', code: '4/0-code', name: 'Google AI' })
         expect(onSignedIn).toHaveBeenCalledWith('cnx-agy')
         expect(container.textContent).toContain('All set!')
+    })
+
+    it('opens the tab in the click itself, before the machine has made the link, so Safari lets it through', async () => {
+        let answer: (value: unknown) => void = () => {}
+        actions.startAntigravitySignInAction.mockReturnValue(new Promise((resolve) => (answer = resolve)))
+        render()
+        act(() => button('Sign in with Google')!.click())
+        expect(window.open).toHaveBeenCalledWith('', '_blank')
+        expect(tab.location.href).toBe('')
+        await act(async () => answer({ ok: true, ticket: 'ticket-1', verificationUrl: LINK, expiresAt: Date.now() + 600_000 }))
+        expect(tab.location.href).toBe(LINK)
     })
 
     it('signs the same connection in again', async () => {
@@ -113,7 +128,8 @@ describe('connecting a Google AI plan', () => {
         render()
         await signIn()
         expect(container.textContent).toContain("This machine could not start Google's sign-in.")
-        expect(window.open).not.toHaveBeenCalled()
+        expect(tab.close).toHaveBeenCalled()
+        expect(tab.location.href).toBe('')
     })
 
     it('lets the machine drop the sign-in when the screen closes before the code', async () => {
