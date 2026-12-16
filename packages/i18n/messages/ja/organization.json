@@ -400,6 +400,8 @@
         },
         "checkedAt": "最終確認：{time}",
         "check": "今すぐ確認",
+        "copyPrompt": "プロンプトをコピー",
+        "prompt": "{domain} のDNSを管理しているサービスで、次のDNSレコードを追加してください。各レコードは書かれているとおりに作成し、TTLはAutoにしてください。Cloudflareでは、すべてのレコードをDNS onlyにし、Proxiedにはしないでください。ゾーンで終わらない名前は、そのゾーンからの相対名です。\n\n{records}\n\nその後、各名前が値を返すことを確認し（dig +short TYPE NAME）、すべて返るようになったら教えてください。",
         "remove": "削除",
         "removeConfirm": {
             "title": "{hostname}を削除しますか？",

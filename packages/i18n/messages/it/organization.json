@@ -400,6 +400,8 @@
         },
         "checkedAt": "Ultimo controllo: {time}",
         "check": "Controlla ora",
+        "copyPrompt": "Copia il prompt",
+        "prompt": "Aggiungi questi record DNS per {domain} dove è gestito il suo DNS. Crea ciascuno esattamente come è scritto, TTL Auto. Su Cloudflare, imposta ogni record su DNS only, mai Proxied. Un nome che non termina con la zona è relativo a essa.\n\n{records}\n\nPoi controlla che ogni nome risponda con il suo valore (dig +short TYPE NAME) e avvisami quando tutti lo fanno.",
         "remove": "Rimuovi",
         "removeConfirm": {
             "title": "Rimuovere {hostname}?",

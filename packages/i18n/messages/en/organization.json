@@ -11,6 +11,8 @@
         "brand.guarded": "{status} is error, waiting or running: what this color already means in the app.",
         "brand.billing": "Title of the section where the agency sets the page its clients pay it on.",
         "domains.record.name": "The Name column of a DNS record.",
+        "domains.copyPrompt": "Button: copies every DNS record of the domain as a prompt to paste to an AI assistant.",
+        "domains.prompt": "Copied to the clipboard and pasted to an AI assistant that manages DNS. Keep {records} alone between two blank lines. Keep DNS only, Proxied, TTL Auto and dig as they are: they are names in Cloudflare and commands.",
         "machine.states.none": "The workspace has no server yet.",
         "nav.reserve": "The credit the agency can still give, at the top of its console. The <hint> part is dropped on a phone.",
         "nav.switch": "Accessibility name of the menu that changes the workspace being looked at.",
@@ -479,6 +481,8 @@
         },
         "checkedAt": "Last check: {time}",
         "check": "Check now",
+        "copyPrompt": "Copy prompt",
+        "prompt": "Add these DNS records for {domain} where its DNS is managed. Create each one exactly as written, TTL Auto. On Cloudflare, set every record to DNS only, never Proxied. A name that does not end with the zone is relative to it.\n\n{records}\n\nThen check that each name answers its value (dig +short TYPE NAME), and tell me once they all do.",
         "remove": "Remove",
         "removeConfirm": {
             "title": "Remove {hostname}?",

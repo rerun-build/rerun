@@ -251,10 +251,10 @@ A coworker or a Chief of Staff without a picture shows its initials on your colo
     Click **Add a domain**, then enter a subdomain of a domain you own, like `app.acme.com`. A bare domain like `acme.com` is refused.
   </Step>
   <Step title="Publish the records">
-    The console shows two DNS records: one that points the domain to Rerun, and a TXT record that proves it is yours. Add both where your domain is managed. They can take an hour to show.
+    The console shows two DNS records: one that points the domain to Rerun, and a TXT record that proves it is yours. Add both where your domain is managed. They can take an hour to show. **Copy prompt** copies them all, values in full, ready to paste to an AI assistant that manages your DNS.
   </Step>
   <Step title="Check">
-    Click **Check now**. Once both records are read, the domain becomes the address your clients sign in at, and the one Rerun gave you moves under **Also answers**. The domain answers in HTTPS about a minute later, with a certificate Rerun gets and renews for you.
+    Click the refresh button, **Check now**. Once both records are read, the domain becomes the address your clients sign in at, and the one Rerun gave you moves under **Also answers**. The domain answers in HTTPS about a minute later, with a certificate Rerun gets and renews for you.
   </Step>
 </Steps>
 
@@ -273,10 +273,10 @@ The emails your clients receive (sign-in codes, invitations, alerts) carry your 
     Click **Use your domain**, then enter a subdomain of a domain you own, like `mail.acme.com`. A bare domain like `acme.com` is refused. An organization has one sending domain.
   </Step>
   <Step title="Publish the records">
-    The console shows the DNS records that let the domain send: a TXT record that signs your emails, and an MX and a TXT record for the bounces. Add them where your domain is managed. An MX record also has a priority: use the one shown next to its type.
+    The console shows the DNS records that let the domain send: a TXT record that signs your emails, and an MX and a TXT record for the bounces. Add them where your domain is managed. An MX record also has a priority: use the one shown next to its type. **Copy prompt** copies them all, values in full, ready to paste to an AI assistant that manages your DNS.
   </Step>
   <Step title="Check">
-    Click **Check now**. Once the records are read, your emails leave from `hey@` your domain. The console checks the domain again every hour.
+    Click the refresh button, **Check now**. Once the records are read, your emails leave from `hey@` your domain. The console checks the domain again every hour.
   </Step>
 </Steps>
 
@@ -291,10 +291,10 @@ Every coworker of your clients has an [email address](/agents/email) of its own.
     Click **Use your domain**, then enter a subdomain that receives no mail yet, like `agents.acme.com`. A bare domain like `acme.com` is refused: its mail would stop reaching your own inboxes. It is a second domain, apart from the one your emails leave from.
   </Step>
   <Step title="Publish the records">
-    The console shows the DNS records to add: the ones that let the domain send, and an MX record that brings the mail sent to your coworkers. Use the priority shown next to each MX record.
+    The console shows the DNS records to add: the ones that let the domain send, and an MX record that brings the mail sent to your coworkers. Use the priority shown next to each MX record. **Copy prompt** copies them all, values in full, ready to paste to an AI assistant that manages your DNS.
   </Step>
   <Step title="Check">
-    Click **Check now**. Once the records are read, every coworker of every workspace of yours is on your domain, like `nora.k7f2@agents.acme.com`. The part before the `@` stays the same, and mail to the shared address still reaches the coworker. The console checks the domain again every hour.
+    Click the refresh button, **Check now**. Once the records are read, every coworker of every workspace of yours is on your domain, like `nora.k7f2@agents.acme.com`. The part before the `@` stays the same, and mail to the shared address still reaches the coworker. The console checks the domain again every hour.
   </Step>
 </Steps>
 
@@ -309,10 +309,10 @@ The pages and files your clients' coworkers publish each get an address of their
     Click **Use your domain**, then enter a subdomain that starts with `pages.`, like `pages.acme-sites.com`. Every page then opens one level under it, like `q1-report-k3m9xqw7pt.pages.acme-sites.com`. An organization has one pages domain.
   </Step>
   <Step title="Publish the records">
-    The console shows three DNS records: a wildcard CNAME, `*.pages.acme-sites.com`, that points every page to Rerun; a CNAME on `_acme-challenge.pages.acme-sites.com` that lets Rerun get the certificate of the domain; and a TXT record that proves the domain is yours.
+    The console shows three DNS records: a wildcard CNAME, `*.pages.acme-sites.com`, that points every page to Rerun; a CNAME on `_acme-challenge.pages.acme-sites.com` that lets Rerun get the certificate of the domain; and a TXT record that proves the domain is yours. **Copy prompt** copies them all, values in full, ready to paste to an AI assistant that manages your DNS.
   </Step>
   <Step title="Check">
-    Click **Check now**. Once the three records are read, every page of your workspaces opens under your domain, the links already shared included: their old address sends visitors on. A few minutes after the check, the domain gets one certificate for all its pages, which Rerun renews for you.
+    Click the refresh button, **Check now**. Once the three records are read, every page of your workspaces opens under your domain, the links already shared included: their old address sends visitors on. A few minutes after the check, the domain gets one certificate for all its pages, which Rerun renews for you.
   </Step>
 </Steps>
 

@@ -400,6 +400,8 @@
         },
         "checkedAt": "Lần kiểm tra gần nhất: {time}",
         "check": "Kiểm tra ngay",
+        "copyPrompt": "Sao chép prompt",
+        "prompt": "Thêm các bản ghi DNS này cho {domain} tại nơi quản lý DNS của nó. Tạo từng bản ghi đúng như đã viết, TTL Auto. Trên Cloudflare, đặt mọi bản ghi ở chế độ DNS only, không bao giờ Proxied. Một tên không kết thúc bằng vùng thì là tên tương đối theo vùng đó.\n\n{records}\n\nSau đó kiểm tra rằng mỗi tên trả về giá trị của nó (dig +short TYPE NAME), và báo cho tôi khi tất cả đều trả về.",
         "remove": "Xóa",
         "removeConfirm": {
             "title": "Xóa {hostname}?",

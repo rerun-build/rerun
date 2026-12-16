@@ -400,6 +400,8 @@
         },
         "checkedAt": "Son kontrol: {time}",
         "check": "Şimdi kontrol et",
+        "copyPrompt": "Prompt'u kopyala",
+        "prompt": "{domain} için bu DNS kayıtlarını, DNS'inin yönetildiği yere ekleyin. Her birini tam yazıldığı gibi oluşturun, TTL Auto. Cloudflare'de her kaydı DNS only yapın, asla Proxied yapmayın. Bölgeyle bitmeyen bir ad, o bölgeye göredir.\n\n{records}\n\nArdından her adın kendi değerini döndürdüğünü kontrol edin (dig +short TYPE NAME) ve hepsi döndürdüğünde bana haber verin.",
         "remove": "Kaldır",
         "removeConfirm": {
             "title": "{hostname} kaldırılsın mı?",

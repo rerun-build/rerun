@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { useState, type FormEvent, type ReactNode } from 'react'
 
 import { ConfirmDialog } from '@/components/dialogs/ConfirmDialog'
-import { DnsRecordFields } from '@/components/domains/DnsRecordFields'
+import { CopyRecordsPrompt, DnsRecordFields } from '@/components/domains/DnsRecordFields'
 import { DialogHeaderBar } from '@/components/dialogs/DialogHeaderBar'
 import { Button } from '@/components/ui/button'
 import { CopyIconButton } from '@/components/ui/copy-icon-button'
@@ -16,9 +16,9 @@ import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Spinner } from '@/components/ui/spinner'
-import { TooltipDisabledReason } from '@/components/ui/tooltip'
+import { TooltipDisabledReason, TooltipLabeled } from '@/components/ui/tooltip'
 import { useErrorText } from '@/hooks/useErrorText'
-import { EllipsisIcon, FileTextIcon, GlobeIcon, MailIcon, PlusIcon, Trash2Icon, type LucideIcon } from '@/lib/icons'
+import { EllipsisIcon, FileTextIcon, GlobeIcon, MailIcon, PlusIcon, RefreshCwIcon, Trash2Icon, type LucideIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 
 import { BrandScreenPreview } from './BrandScreenPreview'
@@ -169,6 +169,18 @@ function DomainMenu({ hostname, reason, onRemove, description }: { hostname: str
     )
 }
 
+// An icon only: the section's title keeps the room the domain's name needs.
+function CheckButton({ checking, blockReason, onCheck }: { checking: boolean; blockReason?: string; onCheck: () => void }) {
+    const t = useTranslations('organization.domains')
+    const button = (
+        <Button variant="ghost" size="icon-sm" aria-label={t('check')} disabled={!!blockReason} loading={checking} onClick={onCheck}>
+            <RefreshCwIcon />
+        </Button>
+    )
+    if (blockReason) return <TooltipDisabledReason reason={blockReason}>{button}</TooltipDisabledReason>
+    return <TooltipLabeled label={t('check')}>{button}</TooltipLabeled>
+}
+
 function DomainSetup({ domain, checking, blockReason, onCheck, onRemove, removeDescription }: { domain: ConsoleDomain; checking: boolean; blockReason?: string; onCheck: () => void; onRemove: () => void; removeDescription?: string }) {
     const t = useTranslations('organization.domains')
     const locale = useLocale()
@@ -179,11 +191,8 @@ function DomainSetup({ domain, checking, blockReason, onCheck, onRemove, removeD
             title={t(status === 'pending' ? 'moving' : 'lost', { hostname })}
             actions={
                 <>
-                    <TooltipDisabledReason reason={blockReason}>
-                        <Button variant="outline" size="sm" disabled={!!blockReason} loading={checking} onClick={onCheck}>
-                            {t('check')}
-                        </Button>
-                    </TooltipDisabledReason>
+                    <CopyRecordsPrompt domain={hostname} records={records} />
+                    <CheckButton checking={checking} blockReason={blockReason} onCheck={onCheck} />
                     <DomainMenu hostname={domain.hostname} reason={blockReason} onRemove={onRemove} description={removeDescription} />
                 </>
             }
@@ -322,11 +331,8 @@ function EmailDomainSetup({ namespace, domain, checking, blockReason, onCheck, o
             title={tEmail('moving', { domain: domain.domain })}
             actions={
                 <>
-                    <TooltipDisabledReason reason={blockReason}>
-                        <Button variant="outline" size="sm" disabled={!!blockReason} loading={checking} onClick={onCheck}>
-                            {t('check')}
-                        </Button>
-                    </TooltipDisabledReason>
+                    <CopyRecordsPrompt domain={domain.domain} records={records} />
+                    <CheckButton checking={checking} blockReason={blockReason} onCheck={onCheck} />
                     <DomainMenu hostname={domain.domain} reason={blockReason} onRemove={onRemove} description={tEmail('removeDescription')} />
                 </>
             }

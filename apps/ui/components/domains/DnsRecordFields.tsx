@@ -1,9 +1,15 @@
 'use client'
 
+import { GlassStatus } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { Fragment } from 'react'
 
+import { Button } from '@/components/ui/button'
 import { CopyIconButton } from '@/components/ui/copy-icon-button'
+import { CopyIcon } from '@/lib/icons'
+import { useCopy } from '@/lib/use-copy'
+
+import { dnsRecordLines } from './dns-record-lines'
 
 export type DnsRecord = { type: 'CNAME' | 'TXT' | 'MX'; name: string; value: string; priority?: number | null }
 
@@ -29,6 +35,18 @@ export function DnsRecordFields({ record }: { record: DnsRecord }) {
                 </div>
             ))}
         </dl>
+    )
+}
+
+// Every record of a domain in one prompt, for an assistant that manages its DNS to publish them all at once.
+export function CopyRecordsPrompt({ domain, records }: { domain: string; records: readonly DnsRecord[] }) {
+    const t = useTranslations('organization.domains')
+    const { copied, copy } = useCopy()
+    return (
+        <Button variant="outline" size="sm" onClick={() => copy(t('prompt', { domain, records: dnsRecordLines(records) }))}>
+            {copied ? <GlassStatus size="xs" animated /> : <CopyIcon />}
+            <span className="max-sm:sr-only">{t('copyPrompt')}</span>
+        </Button>
     )
 }
 

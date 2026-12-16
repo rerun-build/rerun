@@ -400,6 +400,8 @@
         },
         "checkedAt": "Laatste controle: {time}",
         "check": "Nu controleren",
+        "copyPrompt": "Prompt kopiëren",
+        "prompt": "Voeg deze DNS-records voor {domain} toe waar de DNS ervan beheerd wordt. Maak elk record precies zoals het geschreven staat, TTL Auto. Zet in Cloudflare elk record op DNS only, nooit Proxied. Een naam die niet op de zone eindigt, is relatief ten opzichte ervan.\n\n{records}\n\nControleer daarna of elke naam zijn waarde teruggeeft (dig +short TYPE NAME), en laat het me weten zodra ze dat allemaal doen.",
         "remove": "Verwijderen",
         "removeConfirm": {
             "title": "{hostname} verwijderen?",

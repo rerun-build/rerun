@@ -400,6 +400,8 @@
         },
         "checkedAt": "Última verificação: {time}",
         "check": "Verificar agora",
+        "copyPrompt": "Copiar prompt",
+        "prompt": "Adicione estes registros DNS para {domain} onde o DNS dele é gerenciado. Crie cada um exatamente como está escrito, TTL Auto. No Cloudflare, deixe cada registro em DNS only, nunca Proxied. Um nome que não termina com a zona é relativo a ela.\n\n{records}\n\nDepois confira se cada nome responde o seu valor (dig +short TYPE NAME) e me avise quando todos responderem.",
         "remove": "Remover",
         "removeConfirm": {
             "title": "Remover {hostname}?",

@@ -400,6 +400,8 @@
         },
         "checkedAt": "上次检查：{time}",
         "check": "立即检查",
+        "copyPrompt": "复制提示词",
+        "prompt": "请在管理 {domain} DNS 的地方添加以下 DNS 记录。每条记录都按原样创建，TTL 设为 Auto。在 Cloudflare 上，每条记录都设为 DNS only，不要设为 Proxied。不以该区域结尾的名称是相对于该区域的。\n\n{records}\n\n然后检查每个名称是否返回对应的值（dig +short TYPE NAME），全部返回后告诉我。",
         "remove": "移除",
         "removeConfirm": {
             "title": "移除 {hostname}？",

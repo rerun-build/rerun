@@ -400,6 +400,8 @@
         },
         "checkedAt": "آخر فحص: {time}",
         "check": "فحص الآن",
+        "copyPrompt": "نسخ الموجّه",
+        "prompt": "أضف سجلات DNS هذه للنطاق {domain} حيث تتم إدارة DNS الخاص به. أنشئ كل سجل تمامًا كما هو مكتوب، مع TTL Auto. في Cloudflare، اجعل كل سجل DNS only، وليس Proxied أبدًا. الاسم الذي لا ينتهي بالمنطقة يكون نسبيًا إليها.\n\n{records}\n\nثم تحقق من أن كل اسم يعيد قيمته (dig +short TYPE NAME)، وأخبرني عندما تعيدها جميعًا.",
         "remove": "إزالة",
         "removeConfirm": {
             "title": "إزالة {hostname}؟",

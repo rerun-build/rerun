@@ -400,6 +400,8 @@
         },
         "checkedAt": "마지막 확인: {time}",
         "check": "지금 확인",
+        "copyPrompt": "프롬프트 복사",
+        "prompt": "DNS를 관리하는 곳에서 다음 도메인의 DNS 레코드를 추가하세요: {domain}. 각 레코드는 적힌 그대로 만들고 TTL은 Auto로 하세요. Cloudflare에서는 모든 레코드를 DNS only로 두고, Proxied로 하지 마세요. 영역으로 끝나지 않는 이름은 그 영역을 기준으로 해요.\n\n{records}\n\n그다음 각 이름이 해당 값을 반환하는지 확인하고(dig +short TYPE NAME), 모두 반환되면 알려 주세요.",
         "remove": "제거",
         "removeConfirm": {
             "title": "{hostname} 도메인을 제거할까요?",
