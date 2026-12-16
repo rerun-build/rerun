@@ -7,7 +7,7 @@ process.env.RERUN_DATA_DIR = mkdtempSync(resolve(tmpdir(), 'rerun-mcp-index-'))
 process.env.RERUN_API_KEY = ''
 
 const { describe, expect, it } = await import('vitest')
-const { buildMcpIndex, describeConnectorState } = await import('./mcp-index.js')
+const { buildMcpIndex, describeConnectorState, mcpSignInStep } = await import('./mcp-index.js')
 const { saveToken } = await import('./mcp-auth.js')
 const { createVaultItem } = await import('../vault/store.js')
 const { saveVaultToken } = await import('../vault/tokens.js')
@@ -186,5 +186,19 @@ describe('describeConnectorState', () => {
 
     it('does not call the base account the default when the other servers are its own', () => {
         expect(describeConnectorState({ ...base, label: 'me@acme.com' }, new Map([['gmail', base], ['gmail-extra', base]]))).toBe('app "gmail", account me@acme.com')
+    })
+})
+
+describe('mcpSignInStep', () => {
+    const server = agentWith('step', [{ name: 'gsc', url: 'https://gsc.example/mcp' }]).config.mcpServers[0]
+    const app = { key: 'google-search-console', slug: 'google-search-console', status: 'active', isDefault: true }
+
+    it('sends the server of a catalog app to its setup card, never to the sign-in card that cannot connect it', () => {
+        expect(mcpSignInStep(agentWith('step', []), server, app)).toBe('call suggest_service with slug "google-search-console" and end your turn')
+        expect(mcpSignInStep(agentWith('step', [], false), server, app)).toBe('ask the user to connect it from the Apps panel of this coworker')
+    })
+
+    it('keeps the sign-in card for a server of the coworker', () => {
+        expect(mcpSignInStep(agentWith('step', []), server)).toBe('call request_mcp_sign_in with its name and end your turn')
     })
 })

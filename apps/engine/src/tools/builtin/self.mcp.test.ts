@@ -278,6 +278,27 @@ describe('request_mcp_sign_in', () => {
         }
         expect(await call('request_mcp_sign_in', { name: 'docs' })).toMatchObject({ status: 'delivered' })
     })
+
+    // RER-1206: the card only signs in a server of the coworker's own, so for an app of the catalog
+    // its Connect stayed disabled; the app is connected from its setup card.
+    it('refuses the server of a catalog app and points to its setup card', async () => {
+        const registryDir = resolve(workspaceDir(id), '.rerun')
+        await mkdir(registryDir, { recursive: true })
+        await writeFile(resolve(registryDir, 'services.json'), JSON.stringify({ services: { 'google-search-console': { status: 'needs_auth', mcpServers: ['google-search-console'], composio: { serverName: 'google-search-console' } } } }), 'utf8')
+        try {
+            await seedServers([{ name: 'google-search-console', url: 'https://hub.example/api/mcp/composio/google-search-console' }])
+            const note = '"google-search-console" is the server of the catalog app "google-search-console": the sign-in card cannot connect it, so call suggest_service with slug "google-search-console" and end your turn.'
+            await expect(call('request_mcp_sign_in', { name: 'google-search-console' })).rejects.toThrow(note)
+            expect(await call('mcp_login', { name: 'google-search-console' })).toBe(note)
+            expect(mocks.auth.discoverDeviceAuth).not.toHaveBeenCalled()
+
+            const withoutSuggest = ctxWith()
+            withoutSuggest.agent.config.tools.suggestService = false
+            await expect(call('request_mcp_sign_in', { name: 'google-search-console' }, withoutSuggest)).rejects.toThrow('cannot connect it, so ask the user to connect it from the Apps panel of this coworker.')
+        } finally {
+            await rm(registryDir, { recursive: true, force: true })
+        }
+    })
 })
 
 describe('mcp_status', () => {
@@ -312,6 +333,19 @@ describe('mcp_status', () => {
         } finally {
             await deleteVaultItem(open.id)
             await deleteVaultItem(keyed.id)
+        }
+    })
+
+    it('sends the server of a catalog app whose sign-in is turned down to its setup card', async () => {
+        const registryDir = resolve(workspaceDir(id), '.rerun')
+        await mkdir(registryDir, { recursive: true })
+        await writeFile(resolve(registryDir, 'services.json'), JSON.stringify({ services: { gsc: { status: 'active', mcpServers: ['gsc'], oauth: { serverName: 'gsc' } } } }), 'utf8')
+        try {
+            await seedServers([{ name: 'gsc', url: 'https://gsc.example/mcp' }])
+            mocks.probes.set('gsc', { ok: false, transport: 'http', toolNames: [], error: 'Unauthorized (HTTP 401)' })
+            expect(await call('mcp_status', {})).toBe('needs sign-in gsc (http): call suggest_service with slug "gsc" and end your turn')
+        } finally {
+            await rm(registryDir, { recursive: true, force: true })
         }
     })
 

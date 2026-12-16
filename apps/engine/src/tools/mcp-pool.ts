@@ -5,10 +5,11 @@ import type { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { DEFAULT_REQUEST_TIMEOUT_MSEC, type RequestOptions } from '@modelcontextprotocol/sdk/shared/protocol.js'
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js'
 import type { LoadedAgent, McpServer } from '../agents/types.js'
+import type { ConnectorServerState } from '../services/registry.js'
 import { agentProcessEnv } from '../agents/process-env.js'
 import { agentMcpServers, recordMissingScopes, type AgentMcpServer } from '../vault/runtime.js'
 import { currentBearer } from './mcp-auth.js'
-import { mcpSignInStep } from './mcp-index.js'
+import { agentConnectorStates, mcpSignInStep } from './mcp-index.js'
 import { childProcessEnv } from '../lib/child-env.js'
 import { logger } from '../lib/logger.js'
 import { callMcpTool, clearRefusedCall, listAllTools, mcpToolSet, noteRefusedCall, openMcpClient, prepareMcpServer, resolveTransport, type McpCallResult, type McpSpawn, type McpTool } from './mcp.js'
@@ -265,16 +266,17 @@ export function agentMcpSpawn(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' |
 }
 
 // What a pooled server asks for its bearer: the token of the server as the agent declares it.
-export function mcpBearerFor(agent: Pick<LoadedAgent, 'id' | 'config'>, declared: AgentMcpServer): McpBearer {
-    return { token: refused => currentBearer(agent.id, declared, refused), signInStep: mcpSignInStep(agent, declared) }
+// `state` is set when a catalog app owns the server, which is then signed in again from its setup card.
+export function mcpBearerFor(agent: Pick<LoadedAgent, 'id' | 'config'>, declared: AgentMcpServer, state?: ConnectorServerState): McpBearer {
+    return { token: refused => currentBearer(agent.id, declared, refused), signInStep: mcpSignInStep(agent, declared, state) }
 }
 
 // The agent's MCP servers that answered, on the pooled connections, in the order it declares them.
 export async function pooledMcpServers(agent: LoadedAgent): Promise<PooledMcp[]> {
     const spawn = agentMcpSpawn(agent)
     const declared = agentMcpServers(agent)
-    const prepared = await Promise.all(declared.map(server => prepareMcpServer(agent.id, server, agent.env, agent.hubAgentId)))
-    const pooled = await Promise.all(prepared.map((server, i) => acquireMcp(agent.id, server, spawn, agent.hubAgentId, mcpBearerFor(agent, declared[i]!))))
+    const [prepared, states] = await Promise.all([Promise.all(declared.map(server => prepareMcpServer(agent.id, server, agent.env, agent.hubAgentId))), agentConnectorStates(agent)])
+    const pooled = await Promise.all(prepared.map((server, i) => acquireMcp(agent.id, server, spawn, agent.hubAgentId, mcpBearerFor(agent, declared[i]!, states.get(declared[i]!.name)))))
     return pooled.filter(server => server !== null)
 }
 

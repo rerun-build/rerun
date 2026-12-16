@@ -9,6 +9,7 @@ import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprot
 import type { McpSdkServerConfigWithInstance } from 'ai-sdk-provider-claude-code'
 import type { LoadedAgent, McpServer } from '../agents/types.js'
 import { acquireMcp, agentMcpSpawn, mcpBearerFor, type PooledMcp } from './mcp-pool.js'
+import { agentConnectorStates } from './mcp-index.js'
 import type { AgentMcpServer } from '../vault/runtime.js'
 import { mcpToolNameFor, modelReadyMcpTool, type McpCallResult, type McpTool } from './mcp.js'
 import { capToolResult, TOOL_RESULT_CHAR_LIMIT } from './builtin/tool-result-file.js'
@@ -123,10 +124,11 @@ export async function serveRelaysOverHttp(servers: RunMcpServer[], callOptions: 
 // were prepared: the relay reads its OAuth bearer from them on every call.
 export async function withPooledRelays(agent: Pick<LoadedAgent, 'id' | 'env' | 'config' | 'hubAgentId'>, servers: McpServer[], guard?: GuardText, declared: AgentMcpServer[] = []): Promise<RunMcpServer[]> {
     const spawn = agentMcpSpawn(agent)
+    const states = await agentConnectorStates(agent)
     return Promise.all(
         servers.map(async server => {
             const own = declared.find(candidate => candidate.name === server.name)
-            const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId, own ? mcpBearerFor(agent, own) : undefined)
+            const relay = await acquireMcp(agent.id, server, spawn, agent.hubAgentId, own ? mcpBearerFor(agent, own, states.get(own.name)) : undefined)
             return relay ? { ...server, relay, guard } : server
         })
     )

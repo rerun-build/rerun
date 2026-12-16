@@ -11,7 +11,7 @@ import { withAgentLock } from '../../agents/lock.js'
 import { writeAgentConfig, mergeMcpServers, ReservedMcpServerNameError, InvalidMcpServerNameError } from '../../agents/config-write.js'
 import { mcpToolNameFor, probeMcp, resolveTransport } from '../mcp.js'
 import { agentMcpSpawn } from '../mcp-pool.js'
-import { agentConnectorStates, describeConnectorState } from '../mcp-index.js'
+import { agentConnectorStates, catalogAppSignInNote, catalogConnectStep, describeConnectorState } from '../mcp-index.js'
 import { agentMcpServers, vaultServerNote, vaultServerSignedOut } from '../../vault/runtime.js'
 import {
     clearPending,
@@ -139,8 +139,8 @@ export function selfTools(ctx: RunContext): ToolSet {
             description: 'Device-code sign-in for an MCP server, which few servers offer: try request_mcp_sign_in first. Returns a URL for the user to open in their browser. After they confirm they signed in, call mcp_login_complete.',
             inputSchema: z.object({ name: z.string() }),
             execute: async ({ name }) => {
-                const fromVault = vaultServerNote(name, ctx.agent)
-                if (fromVault) return fromVault
+                const elsewhere = vaultServerNote(name, ctx.agent) ?? (await catalogAppSignInNote(ctx.agent, name))
+                if (elsewhere) return elsewhere
                 const config = agentConfigSchema.parse(JSON.parse(await readFile(configPath(id), 'utf8')))
                 const server = config.mcpServers.find(s => s.name === name)
                 if (!server) return `No MCP server named "${name}" is registered. Register it first with mcp_register.`
@@ -199,7 +199,7 @@ export function selfTools(ctx: RunContext): ToolSet {
                         const probe = await probeMcp(id, server, ctx.agent.env, { spawn: agentMcpSpawn(ctx.agent) })
                         if (probe.ok) return `connected ${server.name} (${probe.transport}): ${probe.toolNames.length} tools — ${modelToolNames(server.name, probe.toolNames)}`
                         if (server.url && isAuthError(probe.error) && !serverCarriesCredential(server)) {
-                            const step = vaultServerNote(server.name, ctx.agent) ?? `call request_mcp_sign_in with name "${server.name}" and end your turn`
+                            const step = vaultServerNote(server.name, ctx.agent) ?? (state ? catalogConnectStep(ctx.agent, state.slug) : `call request_mcp_sign_in with name "${server.name}" and end your turn`)
                             return `needs sign-in ${server.name} (${probe.transport}): ${step}`
                         }
                         return `failed ${server.name} (${probe.transport}): ${probe.error}`

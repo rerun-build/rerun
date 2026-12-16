@@ -8,6 +8,7 @@ import { cardCallTiming, type TurnOrder } from '../../agents/turn-order.js'
 import type { AgentConfig } from '../../agents/types.js'
 import { desktopAvailable } from '../../desktop/session.js'
 import { vaultServerNote } from '../../vault/runtime.js'
+import { catalogAppSignInNote } from '../mcp-index.js'
 import { publicHttpUrl } from '../url.js'
 
 export const HITL_TOOL_NAMES = ['ask_user', 'request_approval', 'suggest_service', 'request_secret', 'request_mcp_sign_in', 'request_takeover', 'request_spend', 'request_computer_access', 'request_computer_link', 'request_feature'] as const
@@ -115,12 +116,12 @@ export function hitlAck(order: TurnOrder): typeof HITL_ACK | typeof HITL_ACK_CAL
 }
 
 // `refusal` names why the card would be of no use: thrown, so no card shows and the turn goes on.
-function hitlTool<S extends z.ZodTypeAny>(order: TurnOrder, description: string, inputSchema: S, refusal?: (input: z.output<S>) => string | null) {
+function hitlTool<S extends z.ZodTypeAny>(order: TurnOrder, description: string, inputSchema: S, refusal?: (input: z.output<S>) => string | null | Promise<string | null>) {
     return tool({
         description: `${description} ${cardCallTiming(order)}`,
         inputSchema,
         execute: async (input: z.output<S>) => {
-            const refused = refusal?.(input)
+            const refused = await refusal?.(input)
             if (refused) throw new Error(refused)
             return hitlAck(order)
         },
@@ -370,7 +371,7 @@ export function mcpSignInTool(ctx: Pick<RunContext, 'turnOrder' | 'agent'>): Too
                 name: z.string().min(1).describe('The exact name of the server.'),
                 reason: nullTolerantOptional(z.string().max(300)).describe('One short line shown on the card telling the user what signing in unlocks.'),
             }),
-            ({ name }) => vaultServerNote(name, ctx.agent),
+            async ({ name }) => vaultServerNote(name, ctx.agent) ?? (await catalogAppSignInNote(ctx.agent, name)),
         ),
     }
 }
