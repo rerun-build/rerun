@@ -3,7 +3,7 @@ import { addMonths } from '@/ee/lib/billing/cancel-flow'
 import { moreTimeOpensAt, moreTimeTier } from '@/ee/lib/billing/more-time'
 import { isInactive } from '@/lib/notifications/marketing-audience'
 import { isTemplateApproved } from '@/lib/whatsapp/templates'
-import { MORE_TIME_MESSAGES } from '@/lib/whatsapp/trial-sequence-decide'
+import { MORE_TIME_MESSAGES, SLOT_WINDOW_MS } from '@/lib/whatsapp/trial-sequence-decide'
 import { activeDaysWithin, isUsageDropping } from './activity'
 import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
@@ -297,12 +297,17 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             return { agentId: null, agentName: null, at: snapshot.cardScreenShownAt }
         }
         case 'more_time': {
-            // The WhatsApp message carries the offer wherever it can; the app shows it either way.
+            // WhatsApp or email, never both: the message carries the offer wherever it can, and the
+            // email only steps in once the slot of that message has closed without it (someone who
+            // replied during the trial, a send Bird refused, a workspace with no coworker to name).
+            // The app shows the offer either way.
             if (!snapshot.isFounder || !inTrial(snapshot, now) || !snapshot.trialEndsAt) return null
             const facts = { trialing: true, startedAt: snapshot.trialStartedAt, endsAt: snapshot.trialEndsAt, cancelling: !!snapshot.subscriptionCancelAt, hasCard: snapshot.stepsDone.has('payment_method'), claimedAt: snapshot.moreTimeClaimedAt, coworkerLaunched: snapshot.stepsDone.has('first_agent'), activeDays: snapshot.activeDays }
             const tier = moreTimeTier(facts, now)
-            if (!tier || (snapshot.whatsappReachable && isTemplateApproved(MORE_TIME_MESSAGES[tier]))) return null
-            return { agentId: null, agentName: null, at: moreTimeOpensAt(snapshot.trialEndsAt) }
+            if (!tier || Object.values(MORE_TIME_MESSAGES).some(key => snapshot.whatsappSent.has(key))) return null
+            const opensAt = moreTimeOpensAt(snapshot.trialEndsAt)
+            const awaitsWhatsApp = snapshot.whatsappReachable && isTemplateApproved(MORE_TIME_MESSAGES[tier])
+            return { agentId: null, agentName: null, at: awaitsWhatsApp ? new Date(opensAt.getTime() + SLOT_WINDOW_MS) : opensAt }
         }
         case 'founder_note': {
             if (!snapshot.isFounder || !inTrial(snapshot, now)) return null

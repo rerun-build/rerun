@@ -422,6 +422,20 @@ describe('loadLifecycleContext', () => {
         expect(Math.max(...db.chains.map(longestInList))).toBeLessThanOrEqual(100)
     })
 
+    it('reads every recent signup, the newest among them, past what one page holds', async () => {
+        const ids = Array.from({ length: 1200 }, (_, i) => 5000 + i)
+        const db = database({
+            // Signed up one after the other over the last two days: the newest stopped on the card screen minutes ago.
+            users: ids.map((id, i) => user(`signup-${id}`, id, { signed_up_at: at(-2 * DAY + i * 2 * 60_000) })),
+            workspaces: ids.map(id => workspace(id)),
+        })
+
+        const { snapshots } = await loadLifecycleContext(db.client, NOW)
+
+        expect(snapshots).toHaveLength(1200)
+        expect(snapshots.some(snapshot => snapshot.userId === 'signup-6199')).toBe(true)
+    })
+
     it('fails the sweep when a read fails, rather than finding nobody', async () => {
         const db = fakeSupabase((table, calls) => {
             if (table === 'users' && calls.some(call => call.method === 'in')) return { data: null, error: HEADERS_OVERFLOW }

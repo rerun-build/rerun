@@ -454,6 +454,8 @@ describe('deliverLifecycleEmail', () => {
         await deliver(input('trial_ending_2h', { snapshot: { trialEndsAt: new Date(NOW.getTime() + HOUR) } }))
 
         expect(emails.sendTrialFinalNoticeEmail).toHaveBeenCalledWith(expect.anything(), expect.not.objectContaining({ hasCard: expect.anything() }))
+        // Often a trial started on a phone: the link pays on the web without signing in first.
+        expect(emails.sendTrialFinalNoticeEmail).toHaveBeenCalledWith(expect.anything(), expect.objectContaining({ billingUrl: expect.stringMatching(/\/go\/[\w-]+\.[\w-]+$/) }))
     })
 
     it('reminds a trial with a card the day before, with the time and the amount of the first charge', async () => {

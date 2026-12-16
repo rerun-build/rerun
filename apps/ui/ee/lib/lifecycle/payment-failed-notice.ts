@@ -20,6 +20,7 @@ import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
 import { selectSingle } from '@/supabase/supabase-helpers'
 import { formatAmount, type Brand } from '@rerun/contracts'
+import type { Locale } from '@rerun/i18n'
 import { loadRecipient } from './recipient'
 import { recordLifecycleEmail } from './store'
 
@@ -42,11 +43,24 @@ function pauseOf(workspace: NoticeWorkspace, now: Date) {
     return { pausedAt: paymentFailedPauseAt(grace), pausedInDays: paymentFailedGraceDays(grace) }
 }
 
-async function emailAdmin(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, brand: Brand, boardUrl: string | undefined, userId: string, invoice: DeclinedInvoice, now: Date): Promise<void> {
+// The phone that has the mobile app rings: the app has no payment screen, the link stays in the email.
+// On its own, whatever becomes of the email: an account born from a phone number has no address.
+async function pushAdmin(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, brand: Brand, userId: string, locale: Locale, now: Date): Promise<void> {
+    try {
+        const t = await translatorFor(locale, 'push.paymentFailed', brand.name)
+        await pushWorkspaceNotice(supabase, { workspaceId: workspace.id, userId, title: t('title'), body: t('body', { date: emailDateLabel(pauseOf(workspace, now).pausedAt, locale) }) })
+    } catch (err) {
+        console.error('[lifecycle] payment failed push failed', err)
+    }
+}
+
+async function tellAdmin(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, brand: Brand, boardUrl: string | undefined, userId: string, invoice: DeclinedInvoice, now: Date): Promise<void> {
+    const locale = await recipientLocale(supabase, userId, workspace.id)
+    await pushAdmin(supabase, workspace, brand, userId, locale, now)
+
     const recipient = await loadRecipient(supabase, userId)
     if (!recipient) return
 
-    const locale = await recipientLocale(supabase, userId, workspace.id)
     const { pausedAt, pausedInDays } = pauseOf(workspace, now)
     const result = await sendPaymentFailedEmail(
         { to: recipient.email, unsubscribeUrl: null, locale, brand },
@@ -61,17 +75,14 @@ async function emailAdmin(supabase: SupabaseClient<Database>, workspace: NoticeW
         },
     )
     await recordLifecycleEmail(supabase, { sequenceKey: SEQUENCE_KEY, userId, workspaceId: workspace.id, agentId: null }, result.ok ? 'sent' : 'failed', { invoice_id: invoice.id })
-    // The phone that has the mobile app rings too: the app has no payment screen, the link stays in the email.
-    const t = await translatorFor(locale, 'push.paymentFailed', brand.name)
-    await pushWorkspaceNotice(supabase, { workspaceId: workspace.id, userId, title: t('title'), body: t('body', { date: emailDateLabel(pausedAt, locale) }) })
 }
 
-async function emailAdmins(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, invoice: DeclinedInvoice, now: Date): Promise<void> {
+async function tellAdmins(supabase: SupabaseClient<Database>, workspace: NoticeWorkspace, invoice: DeclinedInvoice, now: Date): Promise<void> {
     const { data: admins } = await selectWorkspaceMembers(supabase, ['user_id'] as const, { workspace_id: workspace.id, role: 'admin' })
     if (!admins?.length) return
     const brand = await workspaceBrand(workspace.id)
     const boardUrl = await alertBanner(causeAlertBoard(supabase, workspace.id, 'payment'), BANNER_WARM_INLINE_MS, brand)
-    const results = await Promise.allSettled(admins.map(admin => emailAdmin(supabase, workspace, brand, boardUrl, admin.user_id, invoice, now)))
+    const results = await Promise.allSettled(admins.map(admin => tellAdmin(supabase, workspace, brand, boardUrl, admin.user_id, invoice, now)))
     for (const result of results) if (result.status === 'rejected') console.error('[lifecycle] payment failed email failed', result.reason)
 }
 
@@ -90,7 +101,7 @@ export async function sendPaymentFailedNotice(supabase: SupabaseClient<Database>
         if (!workspace || isManagedWorkspace(workspace)) return
         // The first charge of a trial declined is told by the trial's own end email (trial_ended).
         if (invoice.firstCharge && workspace.trial_ends_at) return
-        await emailAdmins(supabase, workspace, invoice, now)
+        await tellAdmins(supabase, workspace, invoice, now)
     } catch (err) {
         // A notice is never worth failing a Stripe webhook over.
         console.error('[lifecycle] payment failed notice failed', err)

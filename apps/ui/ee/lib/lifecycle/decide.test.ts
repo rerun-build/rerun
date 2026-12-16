@@ -1,6 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
+import { isTemplateApproved } from '@/lib/whatsapp/templates'
+import type * as Templates from '@/lib/whatsapp/templates'
 import { pickLifecycleEmail, type LifecycleSnapshot } from './decide'
 import type * as Sequences from './sequences'
+
+// No template is approved unless a case says so: what Bird has approved must not move these cases.
+vi.mock('@/lib/whatsapp/templates', async importOriginal => ({ ...(await importOriginal<typeof Templates>()), isTemplateApproved: vi.fn(() => false) }))
 
 // The activation group is paused, not removed: these cases keep pinning how it behaves once it is
 // switched back on.
@@ -518,6 +523,20 @@ describe('more_time', () => {
         const once = new Set([dayOf(startedAt)])
         expect(pickLifecycleEmail(lastDay({ activeDays: once, stepsDone: new Set([...everythingDone, 'first_agent']) }), NOW)?.sequenceKey).toBe('more_time')
         expect(pickLifecycleEmail(lastDay({ activeDays: once }), NOW)).toBeNull()
+    })
+
+    it('leaves the offer to WhatsApp once its message went, and takes over when the slot of that message closed without it', () => {
+        expect(pickLifecycleEmail(lastDay({ whatsappSent: new Map([['trial_more_time', ago(HOUR)]]) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(lastDay({ whatsappSent: new Map([['trial_more_time_light', ago(HOUR)]]) }), NOW)).toBeNull()
+
+        vi.mocked(isTemplateApproved).mockReturnValue(true)
+        // The last day opened four hours ago: the message still has two hours to go.
+        const justOpened = lastDay({ trialEndsAt: ahead(20 * HOUR), whatsappReachable: true, sent: [sent('trial_ending_3d', { sentAt: ago(HOUR) })] })
+        expect(pickLifecycleEmail(justOpened, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...justOpened, whatsappReachable: false }, NOW)?.sequenceKey).toBe('more_time')
+        // Eighteen hours in, nothing went on WhatsApp: the email carries it.
+        expect(pickLifecycleEmail(lastDay({ whatsappReachable: true }), NOW)?.sequenceKey).toBe('more_time')
+        vi.mocked(isTemplateApproved).mockReturnValue(false)
     })
 
     it('counts among the three marketing emails of the trial', () => {

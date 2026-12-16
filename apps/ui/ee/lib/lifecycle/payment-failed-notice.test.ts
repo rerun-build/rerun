@@ -80,6 +80,24 @@ describe('sendPaymentFailedNotice', () => {
         expect(pushWorkspaceNotice).toHaveBeenCalledWith(expect.anything(), { workspaceId: 1, userId: 'owner', title: "Your Rerun payment didn't go through", body: 'Update your card before 10 October to keep your coworkers running. The link is in our email.' })
     })
 
+    it('rings the phone of an admin who has no address to write to, and of one whose email failed', async () => {
+        vi.mocked(loadRecipient).mockResolvedValue(null)
+        await sendPaymentFailedNotice(database().client, 1, INVOICE, NOW)
+        expect(sendPaymentFailedEmail).not.toHaveBeenCalled()
+        expect(pushWorkspaceNotice).toHaveBeenCalledTimes(1)
+
+        vi.mocked(loadRecipient).mockResolvedValue({ email: 'owner@example.com', firstName: null })
+        vi.mocked(sendPaymentFailedEmail).mockRejectedValue(new Error('resend down'))
+        await sendPaymentFailedNotice(database().client, 1, INVOICE, NOW)
+        expect(pushWorkspaceNotice).toHaveBeenCalledTimes(2)
+    })
+
+    it('still emails when the push fails', async () => {
+        vi.mocked(pushWorkspaceNotice).mockRejectedValueOnce(new Error('push down'))
+        await sendPaymentFailedNotice(database().client, 1, INVOICE, NOW)
+        expect(sendPaymentFailedEmail).toHaveBeenCalledTimes(1)
+    })
+
     it("rings no phone for a trial's first charge, left to the trial_ended email", async () => {
         await sendPaymentFailedNotice(database().client, 1, { ...INVOICE, firstCharge: true }, NOW)
         expect(pushWorkspaceNotice).not.toHaveBeenCalled()

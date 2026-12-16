@@ -108,15 +108,16 @@ function since(now: Date, ms: number, floor: Date | null): string {
 
 // Onboarding is a workspace fact, so whether a signup finished it is only known once their workspace
 // is read: every recent signup comes in, and the rung itself leaves out the onboarded ones. The card
-// screen comes after the signup, so its emails reach a day further back.
+// screen comes after the signup, so its emails reach a day further back. Every signup of the window
+// is read: capped oldest first, a busy week left the newest ones out, the very people the email an
+// hour after the card screen is for.
 async function findCandidateUsers(supabase: Client, now: Date): Promise<Set<string>> {
-    const data = rowsOrThrow('users', await selectMany(
+    const data = rowsOrThrow('users', await selectAll(
         supabase,
         'users',
         ['id'] as const,
         { signed_up_at: { gte: since(now, Math.max(LIFECYCLE_SEQUENCES.onboarding_resume.maxAgeMs, LIFECYCLE_SEQUENCES.card_abandoned_24h.maxAgeMs + DAY_MS), lifecycleFloor()) } },
-        { column: 'signed_up_at', ascending: true },
-        CANDIDATE_LIMIT,
+        { column: 'signed_up_at', ascending: false },
     ))
     return new Set(data.map(row => row.id))
 }

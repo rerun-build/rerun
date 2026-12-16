@@ -301,7 +301,9 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
                         trialEndsLabel: timeLabel(trialEndsAt),
                         pausedLabel: timeLabel(pausedAt),
                         keptUntilLabel: keptUntilLabel(pausedAt, locale),
-                        billingUrl,
+                        // Only a trial without a card hears from it, often a phone's: the link pays
+                        // on the web without signing in first, like the email of the day before.
+                        billingUrl: actionLinkUrl(appUrl, 'checkout', candidate.userId, candidate.workspaceId, now),
                         boardUrl,
                     }),
             }

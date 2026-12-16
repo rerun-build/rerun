@@ -7,7 +7,7 @@ const DAY_MS = 24 * HOUR_MS
 // The first job has had time to finish, and the evening of the signup is still the same day.
 const DAY_ZERO_DELAY_MS = 3 * HOUR_MS
 // A slot missed by more than this is dropped: a late deploy or a stalled cron sends nothing stale.
-const SLOT_WINDOW_MS = 6 * HOUR_MS
+export const SLOT_WINDOW_MS = 6 * HOUR_MS
 // Any other WhatsApp to the same person this recently takes the day's place.
 const DAILY_CAP_MS = 20 * HOUR_MS
 // The actions are asked for on the slots of day 0, 1 and 2.
