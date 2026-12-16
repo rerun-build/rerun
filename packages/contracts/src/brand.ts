@@ -23,6 +23,8 @@ export type Brand = {
     links: { docs: string | null; terms: string | null; privacy: string | null; billing: string | null }
     // The organization's full theme, when it set one: served as a stylesheet of its own.
     theme: BrandTheme | null
+    // The store listings of its own phone apps, once published (RER-1254). Rerun's are MOBILE_STORE_URLS.
+    stores: { ios: string | null; android: string | null }
 }
 
 export const RERUN_BRAND: Brand = {
@@ -37,6 +39,7 @@ export const RERUN_BRAND: Brand = {
     appUrl: null,
     links: { docs: null, terms: null, privacy: null, billing: null },
     theme: null,
+    stores: { ios: null, android: null },
 }
 
 // Rerun's own pages, community, offers and programs show on Rerun's brand only.

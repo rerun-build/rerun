@@ -37,6 +37,7 @@ describe('the brand of an organization', () => {
             appUrl: null,
             links: { docs: 'https://docs.nordlys.test', terms: null, privacy: null, billing: 'https://billing.nordlys.test' },
             theme: null,
+            stores: { ios: null, android: null },
         })
     })
 
@@ -53,6 +54,17 @@ describe('the brand of an organization', () => {
         await workspaceBrand(CLIENT)
         await workspaceBrand(CLIENT)
         expect(world.chains.map(chain => chain[0].table)).toEqual(['workspaces', 'organizations', 'organization_email_domains'])
+    })
+
+    it('offers its phone apps once published, while it holds a pack with them', async () => {
+        const app = (platform: string, status: string, url: string | null) => ({ organization_id: NORDLYS, platform, status, version: '1.0.0', url, updated_at: '2026-12-16' })
+        const apps = [app('ios', 'live', 'https://apps.apple.com/app/nordlys'), app('android', 'review', 'https://play.google.com/store/apps/details?id=no.nordlys'), app('mac', 'live', 'https://nordlys.test/mac')]
+        withServiceRole(organizationWorld({ organizations: [organizationRow({ apps_pack: 'pack' })], organization_apps: apps }))
+        expect((await workspaceBrand(CLIENT)).stores).toEqual({ ios: 'https://apps.apple.com/app/nordlys', android: null })
+
+        withServiceRole(organizationWorld({ organizations: [organizationRow({ apps_pack: 'desktop' })], organization_apps: apps }))
+        forgetOrganizationBrands()
+        expect((await workspaceBrand(CLIENT)).stores).toEqual({ ios: null, android: null })
     })
 
     it('throws when it cannot be read, rather than speaking in Rerun’s name, and is asked for again', async () => {

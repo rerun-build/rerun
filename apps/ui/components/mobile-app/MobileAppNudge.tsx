@@ -1,28 +1,29 @@
 'use client'
 
-import { detectMobileOs, isWhiteLabel } from '@rerun/contracts'
+import { detectMobileOs } from '@rerun/contracts'
 import { RERUN_CLOUD } from '@rerun/cloud/edition'
 import { ChromePill } from '@rerun/ui/chrome'
 import { useClientValue } from '@rerun/ui/primitives'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 
-import { useBrand } from '@/components/brand/BrandProvider'
 import { CornerCard } from '@/components/layout/CornerCard'
 import { DropdownMenuItem } from '@/components/ui/dropdown-menu'
 import { Smartphone } from '@/lib/icons'
-import { MOBILE_APP_QR_URL, nudgeSnoozed } from '@/lib/mobile-app'
+import { nudgeSnoozed } from '@/lib/mobile-app'
 import { useBoardStore } from '@/stores/board.store'
 import { useForemanStore } from '@/stores/foreman.store'
 import { useMobileAppStore } from '@/stores/mobile-app.store'
 import { useUnseenRunsStore } from '@/stores/unseen-runs.store'
 
 import { MobileAppQr } from './MobileAppQr'
+import { useMobileApps } from './useMobileApps'
 
-// Rerun Cloud publishes the mobile app on the stores: offered on a computer, in the desktop app and on a phone alike.
+// Rerun Cloud publishes the mobile app on the stores, and an organization its own once Rerun's team did:
+// offered on a computer, in the desktop app and on a phone alike.
 export function useOfferMobileApp() {
-    const brand = useBrand()
-    return RERUN_CLOUD && !isWhiteLabel(brand)
+    const apps = useMobileApps()
+    return RERUN_CLOUD && apps !== null
 }
 
 // The nudges speak to a computer, to someone who never opened the app: on a phone the person is
@@ -73,9 +74,11 @@ export function MobileAppMenuItem() {
     const t = useTranslations('layout.mobileAppNudge')
     const tApp = useTranslations('layout.mobileApp')
     const openMobileApp = useMobileAppStore(s => s.openMobileApp)
+    const apps = useMobileApps()
+    if (!apps) return null
     return (
         <DropdownMenuItem onSelect={openMobileApp} className="gap-2.5 p-1.5">
-            <MobileAppQr url={MOBILE_APP_QR_URL} label={tApp('qrLabel')} className="w-10 rounded-md p-0.5" />
+            <MobileAppQr url={apps.qrUrl} label={tApp('qrLabel')} className="w-10 rounded-md p-0.5" />
             <span className="min-w-0 flex-1">
                 <span className="block truncate text-sm font-medium text-foreground">{t('menuTitle')}</span>
                 <span className="block truncate text-xs text-muted-foreground">{t('scanShort')}</span>
@@ -89,11 +92,12 @@ export function MobileAppSettingsCard() {
     const t = useTranslations('layout.mobileAppNudge')
     const tApp = useTranslations('layout.mobileApp')
     const openMobileApp = useMobileAppStore(s => s.openMobileApp)
-    if (!useNudgeMobileApp()) return null
+    const apps = useMobileApps()
+    if (!useNudgeMobileApp() || !apps) return null
     return (
         <div className="shrink-0 px-2 pb-2">
             <button type="button" onClick={openMobileApp} className="flex w-full items-center gap-2.5 rounded-lg border bg-card p-2 text-start transition-colors hover:bg-accent/40">
-                <MobileAppQr url={MOBILE_APP_QR_URL} label={tApp('qrLabel')} className="w-11 rounded-md" />
+                <MobileAppQr url={apps.qrUrl} label={tApp('qrLabel')} className="w-11 rounded-md" />
                 <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-foreground">{t('menuTitle')}</span>
                     <span className="block text-xs text-muted-foreground">{t('scanShort')}</span>
@@ -120,11 +124,12 @@ export function MobileAppCornerCard({ className }: { className?: string }) {
     const t = useTranslations('layout.mobileAppNudge')
     const tApp = useTranslations('layout.mobileApp')
     const snoozeNudge = useMobileAppStore(s => s.snoozeNudge)
-    if (!useNudgeNow()) return null
+    const apps = useMobileApps()
+    if (!useNudgeNow() || !apps) return null
     return (
         <CornerCard onOpen={openFromNudge} onDismiss={snoozeNudge} dismissLabel={t('dismiss')} className={className}>
             <span className="flex items-center gap-3 p-3 pe-10">
-                <MobileAppQr url={MOBILE_APP_QR_URL} label={tApp('qrLabel')} className="w-16 rounded-lg" />
+                <MobileAppQr url={apps.qrUrl} label={tApp('qrLabel')} className="w-16 rounded-lg" />
                 <span className="min-w-0 flex-1">
                     <span className="block text-sm font-medium text-balance text-foreground">{t('cornerTitle')}</span>
                     <span className="block text-xs text-muted-foreground">{t('scanShort')}</span>
