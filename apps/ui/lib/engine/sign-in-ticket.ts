@@ -51,3 +51,20 @@ export function openGrokSignIn(ticket: string, userId: string, workspaceId: numb
     if (claims.workspaceId !== workspaceId) throw new Error(ANOTHER_WORKSPACE)
     return { deviceCode: claims.deviceCode }
 }
+
+// A Google AI plan signs in on the machine, which keeps the session (the CLI that printed the link) for
+// ten minutes: the ticket only names it, sealed and bound to the person and the workspace, so a code
+// pasted by someone else, or from another workspace, never reaches that session. It ends with it.
+type AntigravitySignInTicket = { kind: 'antigravity-sign-in'; userId: string; workspaceId: number; signInId: string; exp: number }
+
+export function mintAntigravitySignIn(userId: string, workspaceId: number, session: { signInId: string; expiresAt: number }): string {
+    return sealPrivate({ kind: 'antigravity-sign-in', userId, workspaceId, signInId: session.signInId }, Math.max(session.expiresAt - Date.now(), 1))
+}
+
+export function openAntigravitySignIn(ticket: string, userId: string, workspaceId: number): { signInId: string } {
+    const claims = openPrivate<AntigravitySignInTicket>(ticket, 'sign-in')
+    if (claims.kind !== 'antigravity-sign-in') throw new Error('Invalid sign-in')
+    if (claims.userId !== userId) throw new Error(SOMEONE_ELSE)
+    if (claims.workspaceId !== workspaceId) throw new Error(ANOTHER_WORKSPACE)
+    return { signInId: claims.signInId }
+}

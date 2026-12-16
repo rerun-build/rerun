@@ -43,8 +43,8 @@ export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): 'claude
     return PLAN_OF_METHOD[method]
 }
 
-type PlanWindowCopy = 'session' | 'fiveHour' | 'weekly' | 'monthly' | 'modelWeekly' | 'modelWeeklyUnnamed' | 'monthlyCredit' | 'credit'
-type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan'
+type PlanWindowCopy = 'session' | 'fiveHour' | 'groupFiveHour' | 'weekly' | 'monthly' | 'modelWeekly' | 'modelWeeklyUnnamed' | 'monthlyCredit' | 'credit'
+type CliUnavailableCopy = 'opencodeRetired' | 'codexOutdated' | 'notInChatgptPlan' | 'notInGrokPlan' | 'notInGooglePlan'
 
 export type SourceCopy = (
     key:
@@ -82,14 +82,14 @@ export function providerGuide(provider: GuidedProvider, t: SourceCopy): { title:
     return { title: t(`sources.guide.${provider}.title`), steps: steps.join('\n') }
 }
 
-export const PLAN_PROVIDERS: AddableProvider[] = ['claude', 'codex', 'grok']
+export const PLAN_PROVIDERS: AddableProvider[] = ['claude', 'codex', 'grok', 'antigravity']
 
-// OpenCode and Grok join the subscriptions only where they can run: on a machine whose engine says it
-// knows the provider. A workspace on the restricted lifetime plan is not offered the Claude plan:
-// AppSumo will not list a deal that signs buyers in with their Claude subscription.
-export function planProviders(opencodeOffered: boolean, { claude = true, grok = false }: { claude?: boolean; grok?: boolean } = {}): AddableProvider[] {
+// OpenCode, Grok and a Google AI plan join the subscriptions only where they can run: on a machine whose
+// engine says it knows the provider. A workspace on the restricted lifetime plan is not offered the Claude
+// plan: AppSumo will not list a deal that signs buyers in with their Claude subscription.
+export function planProviders(opencodeOffered: boolean, { claude = true, grok = false, antigravity = false }: { claude?: boolean; grok?: boolean; antigravity?: boolean } = {}): AddableProvider[] {
     const providers = opencodeOffered ? [...PLAN_PROVIDERS, 'opencode' as const] : PLAN_PROVIDERS
-    return providers.filter(provider => (claude || provider !== 'claude') && (grok || provider !== 'grok'))
+    return providers.filter(provider => (claude || provider !== 'claude') && (grok || provider !== 'grok') && (antigravity || provider !== 'antigravity'))
 }
 export const KEY_PROVIDERS: KeyProvider[] = ['anthropic', 'openai', 'google', 'openrouter']
 
@@ -98,7 +98,7 @@ export function keyProviders(customOffered: boolean): AddableProvider[] {
     return customOffered ? [...KEY_PROVIDERS, 'custom'] : KEY_PROVIDERS
 }
 
-const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', opencode: 'OpenCode' }
+const PLAN_NAMES: Partial<Record<Provider, string>> = { claude: 'Claude', codex: 'ChatGPT', grok: 'Grok', antigravity: 'Google AI', opencode: 'OpenCode' }
 
 // What a person calls the plan behind a connection: "Claude", "ChatGPT", or the connection's own name.
 // Rerun's own connection is named by the machine, which knows no other brand.
@@ -243,6 +243,7 @@ export function cliUnavailableReason(connection: Pick<BoxConnection, 'provider' 
     if (!opencodeServesModel(connection.provider, connection.providerModels, model)) return t('sources.unavailable.opencodeRetired')
     if (cliServesModel(connection.provider, connection.cliModels, model)) return undefined
     if (connection.provider === 'grok') return t('sources.unavailable.notInGrokPlan')
+    if (connection.provider === 'antigravity') return t('sources.unavailable.notInGooglePlan')
     return connection.cliModels?.outdated ? t('sources.unavailable.codexOutdated') : t('sources.unavailable.notInChatgptPlan')
 }
 
@@ -353,9 +354,12 @@ export function pillUsage(group: { connectionId: string; planWindows: PlanLimitW
     return planRings(group.planWindows)
 }
 
-// OpenCode Go's rolling window is five hours long, and its plan says so.
+// OpenCode Go's and a Google AI plan's rolling windows are five hours long, and their plans say so. A
+// Google AI plan meters Claude and GPT apart: those windows carry the name of their group.
 export function planWindowName(window: PlanLimitWindow, t: SourceCopy, provider?: string): string {
-    if (window.kind === 'session') return provider === 'opencode' ? t('sources.windows.fiveHour') : t('sources.windows.session')
+    if (window.kind === 'session' && window.label) return t('sources.windows.groupFiveHour', { label: window.label })
+    if (window.kind === 'session') return provider === 'opencode' || provider === 'antigravity' ? t('sources.windows.fiveHour') : t('sources.windows.session')
+    if (window.kind === 'weekly' && window.label) return t('sources.windows.modelWeekly', { label: window.label })
     if (window.kind === 'weekly') return t('sources.windows.weekly')
     if (window.kind === 'monthly') return t('sources.windows.monthly')
     return window.label ? t('sources.windows.modelWeekly', { label: window.label }) : t('sources.windows.modelWeeklyUnnamed')

@@ -57,6 +57,7 @@ const engine = {
     supportsOpencode: vi.fn(),
     supportsCustomProvider: vi.fn(),
     supportsGrok: vi.fn(),
+    supportsAntigravity: vi.fn(),
     probeCustomEndpoint: vi.fn(),
     listConnections: vi.fn(),
     createConnection: vi.fn(),
@@ -72,6 +73,7 @@ vi.mock('@/lib/engine/client', async importOriginal => ({
     supportsOpencode: (...args: unknown[]) => engine.supportsOpencode(...args),
     supportsCustomProvider: (...args: unknown[]) => engine.supportsCustomProvider(...args),
     supportsGrok: (...args: unknown[]) => engine.supportsGrok(...args),
+    supportsAntigravity: (...args: unknown[]) => engine.supportsAntigravity(...args),
     probeCustomEndpoint: (...args: unknown[]) => engine.probeCustomEndpoint(...args),
     createConnection: (...args: unknown[]) => engine.createConnection(...args),
     patchConnection: (...args: unknown[]) => engine.patchConnection(...args),
@@ -122,6 +124,7 @@ beforeEach(() => {
     engine.supportsOpencode.mockResolvedValue(true)
     engine.supportsCustomProvider.mockResolvedValue(false)
     engine.supportsGrok.mockResolvedValue(false)
+    engine.supportsAntigravity.mockResolvedValue(false)
     engine.probeCustomEndpoint.mockImplementation(async (_conn: unknown, input: { baseUrl: string; model?: string }) => ({ baseUrl: input.baseUrl, models: [{ id: input.model ?? 'qwen3:4b', contextWindow: null }], problem: null, detail: null }))
     cloud = true
     vi.unstubAllEnvs()

@@ -404,6 +404,7 @@ describe('engine capabilities', () => {
         expect(checks.sort()).toEqual(
             [
                 'supportsAgentBackups',
+                'supportsAntigravity',
                 'supportsAutomationEffort',
                 'supportsBrainSearch',
                 'supportsBrowserAllowedSites',
@@ -431,6 +432,7 @@ describe('engine capabilities', () => {
                 'supportsMemberInstructions',
                 'supportsMemoryUpdate',
                 'supportsMessageEdit',
+                'supportsMessageFork',
                 'supportsMessagePaging',
                 'supportsOpenaiBaseUrl',
                 'supportsOpencode',

@@ -44,6 +44,7 @@ import {
     supportsCustomHeaders,
     supportsCustomProvider,
     supportsGrok,
+    supportsAntigravity,
     supportsModelRoutes,
     supportsOpenaiBaseUrl,
     supportsOpencode,
@@ -92,7 +93,7 @@ class MachineUnavailableError extends Error {
 
 // A workspace on a plan only claims its machine the first time something needs it, and plugging in
 // a provider can be that first time.
-async function connectionForCreate(workspaceId: number): Promise<EngineConnection> {
+export async function connectionForCreate(workspaceId: number): Promise<EngineConnection> {
     const engine = await findWorkspaceEngine(workspaceId)
     if (engine) return engine.conn
     const claimed = await ensureWorkspaceEngine(workspaceId)
@@ -186,6 +187,12 @@ export async function isGrokOffered(conn: EngineConnection | null | undefined): 
     return !conn || (await supportsGrok(conn))
 }
 
+// A Google AI plan runs through Antigravity's CLI, which only an engine that announces it installs and
+// signs in. Offered without a machine yet, for the same reason as OpenCode.
+export async function isAntigravityOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
+    return !conn || (await supportsAntigravity(conn))
+}
+
 // Smart routing needs an engine that keeps the routes and picks one per conversation. Not offered
 // without a machine: there is nothing to route yet.
 async function isRoutingOffered(conn: EngineConnection | null | undefined): Promise<boolean> {
@@ -193,20 +200,22 @@ async function isRoutingOffered(conn: EngineConnection | null | undefined): Prom
 }
 
 // `opencodeOffered`: whether this workspace's engine runs OpenCode. `customOffered`: whether it runs
-// custom endpoints. `grokOffered`: whether it runs a Grok plan. `routingOffered`: whether it routes.
-export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; routingOffered: boolean }
+// custom endpoints. `grokOffered`: whether it runs a Grok plan. `antigravityOffered`: whether it runs a
+// Google AI plan. `routingOffered`: whether it routes.
+export type AiConnectionsList = BoxConnectionsList & { opencodeOffered: boolean; customOffered: boolean; grokOffered: boolean; antigravityOffered: boolean; routingOffered: boolean }
 
 // A workspace whose machine is not claimed yet has nothing plugged in, and is offered every provider.
 export async function listAiConnectionsWithOffers(workspaceId: number, { fresh = false }: { fresh?: boolean } = {}): Promise<AiConnectionsList> {
     const engine = await findWorkspaceEngine(workspaceId)
-    const [list, opencodeOffered, customOffered, grokOffered, routingOffered] = await Promise.all([
+    const [list, opencodeOffered, customOffered, grokOffered, antigravityOffered, routingOffered] = await Promise.all([
         engine ? listAiConnections(workspaceId, { fresh }) : { connections: [], default: null, backups: NO_BOX_BACKUPS, routes: NO_BOX_ROUTES },
         isOpencodeOffered(engine?.conn).catch(() => false),
         isCustomOffered(engine?.conn).catch(() => false),
         isGrokOffered(engine?.conn).catch(() => false),
+        isAntigravityOffered(engine?.conn).catch(() => false),
         isRoutingOffered(engine?.conn).catch(() => false),
     ])
-    return { ...list, opencodeOffered, customOffered, grokOffered, routingOffered }
+    return { ...list, opencodeOffered, customOffered, grokOffered, antigravityOffered, routingOffered }
 }
 
 // The mobile app and the routes reach this without the web's list, so the rule is held here too.
@@ -219,6 +228,7 @@ async function assertClaudePlanOffered(workspaceId: number, provider: CreateBoxC
 async function assertProviderOffered(provider: CreateBoxConnectionInput['provider'], conn: EngineConnection): Promise<void> {
     if (provider === 'custom' && !(await supportsCustomProvider(conn))) throw new ConnectionInputError('customNeedsUpdate')
     if (provider === 'grok' && !(await supportsGrok(conn))) throw new ConnectionInputError('grokNeedsUpdate')
+    if (provider === 'antigravity' && !(await supportsAntigravity(conn))) throw new ConnectionInputError('antigravityNeedsUpdate')
     if (provider !== 'opencode') return
     if (!(await supportsOpencode(conn))) throw new ConnectionInputError('opencodeNeedsUpdate')
 }
@@ -227,6 +237,12 @@ async function assertProviderOffered(provider: CreateBoxConnectionInput['provide
 // would be a token the engine cannot refresh, or one taken from someone else's machine.
 function assertNotPastedGrok(provider: CreateBoxConnectionInput['provider'], { signedIn }: SignInOrigin): void {
     if (provider === 'grok' && !signedIn) throw new ConnectionInputError('grokSignInOnly')
+}
+
+// A Google AI plan only arrives through the machine's own sign-in, which creates the connection there:
+// nothing the hub or a person hands over ever becomes one.
+function assertNotPastedAntigravity(provider: CreateBoxConnectionInput['provider']): void {
+    if (provider === 'antigravity') throw new ConnectionInputError('antigravitySignInOnly')
 }
 
 type SignInOrigin = { signedIn?: boolean }
@@ -251,6 +267,7 @@ async function assertCustomHeaders(conn: EngineConnection, headers: Record<strin
 // credential, whatever the user pastes.
 export async function createAiConnection(workspaceId: number, params: CreateBoxConnectionInput, origin: SignInOrigin = {}): Promise<BoxConnection> {
     assertNotPastedGrok(params.provider, origin)
+    assertNotPastedAntigravity(params.provider)
     assertValidClaudeToken(params.keys)
     await assertPublicBaseUrl(params.baseUrl)
     await assertClaudePlanOffered(workspaceId, params.provider)
@@ -307,6 +324,7 @@ export async function updateAiConnectionKeys(workspaceId: number, id: string, bo
     if (body.set && Object.keys(body.set).length > 0) {
         const target = (await engineListConnections(conn)).connections.find(c => c.id === id)
         if (target) assertNotPastedGrok(target.provider, origin)
+        if (target) assertNotPastedAntigravity(target.provider)
         const keyProblem = target ? await providerKeyProblem(target.provider, body.set, target.baseUrl) : null
         if (keyProblem) throw new ConnectionInputError(keyProblem.code, keyProblem.params)
     }
@@ -488,7 +506,7 @@ export async function storeSignInKeys(workspaceId: number, provider: AddableProv
     return existing.id
 }
 
-async function takenNames(workspaceId: number): Promise<string[]> {
+export async function takenNames(workspaceId: number): Promise<string[]> {
     const engine = await findWorkspaceEngine(workspaceId)
     if (!engine) return []
     return (await engineListConnections(engine.conn)).connections.map(connection => connection.name)
@@ -538,7 +556,7 @@ export async function readAiConnectionsView(ctx: WorkspaceContext): Promise<AiCo
             .map(source => connectionView(source, list, credit, t, locale, brand.name)),
         default: { ...pick, label: modelName(pick.connectionId, pick.model, brand.name) },
         credit: { percent: credit.percent, usedUp: isCreditUsedUp(credit), backOn: creditResetPhrase(credit, t, locale) },
-        addable: [...planProviders(await isOpencodeOffered(engine?.conn), { claude: isClaudePlanOffered(ctx.workspace), grok: await isGrokOffered(engine?.conn) }), ...keyProviders(await isCustomOffered(engine?.conn))].map(provider => ({
+        addable: [...planProviders(await isOpencodeOffered(engine?.conn), { claude: isClaudePlanOffered(ctx.workspace), grok: await isGrokOffered(engine?.conn), antigravity: await isAntigravityOffered(engine?.conn) }), ...keyProviders(await isCustomOffered(engine?.conn))].map(provider => ({
             provider,
             kind: sourceKind(provider),
             ...providerPitch(provider, t),

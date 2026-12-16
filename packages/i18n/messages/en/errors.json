@@ -95,7 +95,9 @@
         "twoStepSetupUncertain": "Shown when turning two-step verification on failed half way and could not be undone: the account may ask for a second step the person never got backup codes for, so they must reach support before signing out.",
         "coworkerSwitchedOffByHand": "Shown in the chat when someone sends a message to a coworker a member switched off by hand.",
         "coworkerInactiveNoSlot": "Shown in the chat when someone sends a message to a coworker the plan switched off because it has no free coworker slot.",
-        "proAppsBelowAccounts": "Said to an agency that tries to give a client workspace fewer WhatsApp/LinkedIn accounts or Slack slots than the client already uses."
+        "proAppsBelowAccounts": "Said to an agency that tries to give a client workspace fewer WhatsApp/LinkedIn accounts or Slack slots than the client already uses.",
+        "antigravitySignInOnly": "Google AI is the name of Google's paid AI plans (Pro, Ultra). Gemini is Google's model, a product name.",
+        "antigravityNeedsUpdate": "Gemini is Google's model; a Google AI plan is a paid Google subscription. The machine is the workspace's server."
     },
     "generic": "Something went wrong. Please try again.",
     "notAuthenticated": "Not authenticated",
@@ -810,5 +812,12 @@
     "workspaceModelsNoneAllowed": "Allow at least one model.",
     "modelNotAllowed": "Your organization does not offer this model in this workspace.",
     "organizationModelUnknown": "OpenRouter has no model named {model}. Check its name.",
-    "proAppsBelowAccounts": "This workspace already uses more slots than that. Disconnect an account, or take a coworker out of Slack, in the workspace first."
+    "proAppsBelowAccounts": "This workspace already uses more slots than that. Disconnect an account, or take a coworker out of Slack, in the workspace first.",
+    "antigravityNeedsUpdate": "Gemini by Google AI plan arrives with the next update of this machine. Try again in a little while.",
+    "antigravitySignInOnly": "A Google AI plan connects by signing in to Google, not with a pasted key.",
+    "antigravitySignInExpired": "This Google sign-in has expired. Get a new link and sign in again.",
+    "antigravityCodeRefused": "Google did not accept this code. Get a new link and sign in again.",
+    "antigravityAccountAlreadyConnected": "This Google account is already connected to this workspace.",
+    "antigravitySignInBusy": "Too many Google sign-ins are under way. Try again in a few minutes.",
+    "antigravityRuntimeUnavailable": "This machine could not start Google's sign-in. Try again in a little while."
 }

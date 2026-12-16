@@ -23,6 +23,8 @@ import {
     grokSignInPollInputSchema,
     grokSignInPollSchema,
     grokSignInStartSchema,
+    antigravitySignInStartSchema,
+    antigravitySignInFinishInputSchema,
     connectionUsageSchema,
     modelPinInputSchema,
     modelPinsSchema,
@@ -355,6 +357,8 @@ export const mobileApi = {
     pollCodexSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/codex/poll', body: codexSignInPollInputSchema, response: codexSignInPollSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
     startGrokSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/grok/start', response: grokSignInStartSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
     pollGrokSignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/grok/poll', body: grokSignInPollInputSchema, response: grokSignInPollSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
+    startAntigravitySignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/antigravity/start', response: antigravitySignInStartSchema, errors: { 400: hubErrorSchema, ...NO_PLAN } }),
+    finishAntigravitySignIn: hubEndpoint({ method: 'POST', path: '/api/v1/ai-connections/antigravity/finish', body: antigravitySignInFinishInputSchema, response: aiConnectionCreatedSchema, errors: { 400: hubErrorSchema, 404: hubErrorSchema, ...NO_PLAN } }),
 
     // The pop-in that offers to connect an AI plan (`planNudgeDue`): when it was shown on the workspace,
     // and one more show, kept before it opens and refused while the last one is too recent.

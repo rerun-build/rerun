@@ -51,6 +51,8 @@ const CALL_NEEDS: Partial<Record<MobileCall, FeatureNeed>> = {
     pollCodexSignIn: aiProviders,
     startGrokSignIn: aiProviders,
     pollGrokSignIn: aiProviders,
+    startAntigravitySignIn: aiProviders,
+    finishAntigravitySignIn: aiProviders,
 }
 
 const NEEDS_BY_ENDPOINT = new Map<HubEndpoint, FeatureNeed>(Object.entries(CALL_NEEDS).map(([call, need]) => [mobileApi[call as MobileCall] as HubEndpoint, need]))

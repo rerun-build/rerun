@@ -1,3 +1,4 @@
+import { z } from 'zod'
 import { customProbeResultSchema, type BoxRoutes, type CustomProbeInput, type CustomProbeResult } from '@rerun/contracts'
 
 import {
@@ -79,4 +80,27 @@ export async function getConnectionUsage(conn: EngineConnection, id: string): Pr
 // this connection are back on the Box default, and the UI is the only place that can say so.
 export async function deleteConnection(conn: EngineConnection, id: string): Promise<BoxConnectionUsage> {
     return request(conn, `/connections/${encodeURIComponent(id)}`, { method: 'DELETE' }, d => deleteConnectionResultSchema.parse(d).released)
+}
+
+// A Google AI plan signs in on the machine itself: only the CLI process that printed Google's link can
+// redeem the code Google shows. The tokens stay there; the hub only relays the link and the code.
+export type AntigravitySignInSession = { signInId: string; verificationUrl: string; expiresAt: number }
+
+const antigravitySignInSessionSchema = z.object({ signInId: z.string(), verificationUrl: z.string(), expiresAt: z.number() })
+
+// The CLI unpacks itself before it prints the link, and the first sign-in of a machine downloads it.
+const AGY_SIGN_IN_START_TIMEOUT_MS = 180_000
+// Google checks the code, then the machine reads the account's tier, models and limits.
+const AGY_SIGN_IN_CODE_TIMEOUT_MS = 120_000
+
+export async function startAntigravitySignIn(conn: EngineConnection): Promise<AntigravitySignInSession> {
+    return request(conn, '/connections/antigravity/sign-in', { method: 'POST', body: '{}', signal: AbortSignal.timeout(AGY_SIGN_IN_START_TIMEOUT_MS) }, d => antigravitySignInSessionSchema.parse(d))
+}
+
+export async function submitAntigravitySignInCode(conn: EngineConnection, signInId: string, input: { code: string; connectionId?: string; name?: string }): Promise<BoxConnection> {
+    return request(conn, `/connections/antigravity/sign-in/${encodeURIComponent(signInId)}/code`, { method: 'POST', body: JSON.stringify(input), signal: AbortSignal.timeout(AGY_SIGN_IN_CODE_TIMEOUT_MS) }, d => boxConnectionSchema.parse(d))
+}
+
+export async function cancelAntigravitySignIn(conn: EngineConnection, signInId: string): Promise<void> {
+    await request(conn, `/connections/antigravity/sign-in/${encodeURIComponent(signInId)}`, { method: 'DELETE' }, () => undefined)
 }

@@ -30,6 +30,7 @@ export {
     supportsForemanToolRules,
     supportsForemanVault,
     supportsGrok,
+    supportsAntigravity,
     supportsHeldTrigger,
     supportsMcpFileSecrets,
     supportsMemberInstructions,
@@ -56,7 +57,7 @@ export { getEngineDoctor, getEngineHealth, getMachineResources, requestEngineUpd
 export type { EngineUpdateArtifact } from './client/health'
 export { clearMachineStorage, getMachineStorage } from './client/storage'
 
-export { createConnection, deleteConnection, getConnectionUsage, listConnections, patchConnection, probeCustomEndpoint, setBoxBackups, setBoxDefault, setBoxRoutes, updateConnectionKeys } from './client/connections'
+export { cancelAntigravitySignIn, createConnection, deleteConnection, getConnectionUsage, listConnections, patchConnection, probeCustomEndpoint, setBoxBackups, setBoxDefault, setBoxRoutes, startAntigravitySignIn, submitAntigravitySignInCode, updateConnectionKeys, type AntigravitySignInSession } from './client/connections'
 
 export {
     activateAgentAutomations,
