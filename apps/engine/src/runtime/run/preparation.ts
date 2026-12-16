@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs'
 import { bestEffort, effortFor, RERUN_CONNECTION_ID, visibleText, type MessageAuthor, type PromptCacheTtl, type Provider } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
 import { hasBackups, servedRunModel, switchOpeningTurn, triedModelKey } from '../../agents/backups.js'
-import { codexThreadToResume } from '../../agents/codex-threads.js'
+import { cliThreadToResume } from '../../agents/cli-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import { applyCaching, unattendedCacheKey } from '../../agents/caching.js'
 import { chatCacheTtl, pausedLong } from '../../agents/chat-cache-ttl.js'
@@ -255,7 +255,7 @@ export async function prepareRun(state: AttemptState, setup: AttemptSetup) {
 
     // Read before the turn is stored: a resumed thread only gets this turn, so the session must
     // hold nothing the thread has not seen.
-    const resumeThreadId = runtime.keepsThread ? codexThreadToResume(agent.id, sessionId, connection?.id ?? RERUN_CONNECTION_ID, await lastMessageId(agent.id, sessionId)) : undefined
+    const resumeThreadId = runtime.keepsThread ? cliThreadToResume(agent.id, sessionId, connection?.id ?? RERUN_CONNECTION_ID, await lastMessageId(agent.id, sessionId)) : undefined
 
     return { ctx, effort, system, sentSystem, systemText, stateInSystem, shared, tools, heldBackMcp, heldBackTools, sentNames, sentTools, toolChars, repeatId, history, recall, mcpServers, resumeThreadId, memberInstructionsP, preparedSince, heldCalls, compactWhenIdle, cacheKey }
 }

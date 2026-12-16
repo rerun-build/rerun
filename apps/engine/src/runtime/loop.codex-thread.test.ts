@@ -66,7 +66,7 @@ const { agentDir } = await import('../config/paths.js')
 const { getAgent } = await import('../agents/registry.js')
 const { createSession } = await import('../db/repos/sessions.js')
 const { appendMessage } = await import('../db/repos/messages.js')
-const { forgetCodexThreadsOf } = await import('../agents/codex-threads.js')
+const { forgetCliThreadsOf } = await import('../agents/cli-threads.js')
 const { runAgent } = await import('./loop.js')
 
 const id = 'codexthreadagent'
@@ -88,7 +88,7 @@ describe('a Codex conversation keeps its thread', () => {
         turn.threadId = 'thread-1'
         turn.fail = false
         turn.closeHangs = false
-        forgetCodexThreadsOf('codex-cnx')
+        forgetCliThreadsOf('codex-cnx')
     })
 
     afterEach(() => {

@@ -28,6 +28,7 @@ import { cacheBreakpointsFetch } from './openrouter-cache.js'
 import { openrouterStreamRetryMiddleware } from './openrouter-stream-retry.js'
 import { opencodeLanguageModel } from './opencode.js'
 import { grokLanguageModel } from './grok.js'
+import { antigravityLanguageModel } from './antigravity.js'
 import { customEndpointFetch } from './custom-endpoint-fetch.js'
 import { googleFetch } from './google-fetch.js'
 import { chatThenResponsesModel, customResponsesMiddleware } from './custom-endpoint-wire.js'
@@ -161,7 +162,7 @@ export type CliModelOptions = { system?: string; claudeTools?: readonly string[]
 // What a run hands its model beyond the tools: the prompt and the screenshots for the CLIs, the
 // conversation for OpenCode. `effort` reaches the transports that take it in their settings or their
 // request (the Claude CLI, OpenRouter); the others read it from the run's provider options.
-export type ResolveModelOptions = { system?: string; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; effort?: ReasoningEffort | null; onClaudeCompaction?: (compaction: ClaudeCompaction) => void; call?: CallSession }
+export type ResolveModelOptions = { system?: string; screenshots?: ScreenshotLookup; sessionId?: string; readOnly?: boolean; effort?: ReasoningEffort | null; onClaudeCompaction?: (compaction: ClaudeCompaction) => void; call?: CallSession; runSignal?: AbortSignal }
 
 function oneShotSessionId(agent: LoadedAgent, options?: { sessionId?: string }): string {
     return options?.sessionId ?? `${agent.id}:one-shot`
@@ -310,7 +311,7 @@ function codexAppServerProvider(agent: LoadedAgent, tools?: ToolSet, mcpServers:
             ...codexShared(agent),
             ...(options.readOnly || agent.config.readOnly ? codexReadOnlyApprovals(mcpServers.filter(server => server.relay).map(server => server.name)) : { approvalPolicy: 'never', sandboxPolicy: 'danger-full-access', autoApprove: true }),
             // A thread written to disk, so the next message can resume it: the run passes its id
-            // back (see `codexThreadToResume`), and Codex keys OpenAI's prompt cache on it.
+            // back (see `cliThreadToResume`), and Codex keys OpenAI's prompt cache on it.
             threadMode: 'persistent',
             minCodexVersion: CODEX_MIN_VERSION,
             rmcpClient: true,
@@ -426,6 +427,8 @@ function pairFor(agent: LoadedAgent, override?: ModelOverride): { provider: Prov
 // and exits — nothing to dispose. A run that streams must use `resolveModel` instead.
 export function modelFor(agent: LoadedAgent, override?: ModelOverride, tools?: ToolSet, mcpServers?: McpServer[], options?: CliModelOptions): LanguageModel {
     const { provider, model } = pairFor(agent, override)
+    // A session of its own, closed with the call: nothing of a run, neither its tools nor its thread.
+    if (provider === 'antigravity') return antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system: options?.system, readOnly: options?.readOnly }).model
     if (provider === 'grok') {
         const grok = grokLanguageModel(agent.resolved.connection, model, oneShotSessionId(agent, options))
         return wrapLanguageModel({ model: grok.model, middleware: grok.middleware })
@@ -451,7 +454,7 @@ export type ResolvedModel = { model: ReturnType<typeof wrapLanguageModel>; close
 
 const noClose = async (): Promise<void> => {}
 
-export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools?: ToolSet, mcpServers?: RunMcpServer[], { system, screenshots, sessionId, readOnly, effort, onClaudeCompaction, call }: ResolveModelOptions = {}): ResolvedModel {
+export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools?: ToolSet, mcpServers?: RunMcpServer[], { system, screenshots, sessionId, readOnly, effort, onClaudeCompaction, call, runSignal }: ResolveModelOptions = {}): ResolvedModel {
     const { provider, model } = pairFor(agent, override)
     // `wrapLanguageModel` runs the list from the end: the guard sits nearest the model, so no other
     // middleware ever reads a fake tool call, the card tags go next, and the quick replies read the
@@ -465,6 +468,12 @@ export function resolveModel(agent: LoadedAgent, override?: ModelOverride, tools
         const codex = call ? call.keepCodex(open) : open()
         const context = codexContextCapture(model)
         return { model: wrapLanguageModel({ model: codex(model), middleware: [codexMcpCompatibilityMiddleware, createCodexImageMiddleware(agent.id), replies.middleware, cardTags, guard, context.middleware] }), close: call ? noClose : () => codex.close(), contextUsage: context.read, quickReplies: replies.read }
+    }
+    // Antigravity runs the whole turn in its CLI, Rerun's tools bridged to it over MCP, the thread
+    // resumed from one message to the next (`cliThreadToResume`).
+    if (provider === 'antigravity') {
+        const agy = antigravityLanguageModel({ connection: agent.resolved.connection, model, agentId: agent.id, system, effort, readOnly: readOnly || agent.config.readOnly, tools, mcpServers, screenshots, runSignal: call ? undefined : runSignal })
+        return { model: wrapLanguageModel({ model: agy.model, middleware: [replies.middleware, cardTags, guard] }), close: agy.close, contextUsage: agy.contextUsage, quickReplies: replies.read }
     }
     if (provider === 'claude') {
         // A voice call keeps one CLI for all its turns: its context capture and its bridge are the call's.

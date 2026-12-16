@@ -5,7 +5,7 @@ import { claimInstallSession } from '../../agents/setup.js'
 import { touchMember } from '../../db/repos/members.js'
 import { createSession, getSession, isArchived } from '../../db/repos/sessions.js'
 import { truncateSessionFrom } from '../../db/repos/messages.js'
-import { forgetCodexThread } from '../../agents/codex-threads.js'
+import { forgetCliThread } from '../../agents/cli-threads.js'
 import { startRun } from '../../db/repos/runs.js'
 import { agentDisabled } from '../../lib/errors.js'
 import { logger } from '../../lib/logger.js'
@@ -66,7 +66,7 @@ chatRoutes.post('/chat', async c => {
             releaseSession(runId)
             return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
         }
-        forgetCodexThread(agentId, session.id)
+        forgetCliThread(agentId, session.id)
     }
     const run = await startRun(agent.id, session.id, runId).catch(err => {
         releaseSession(runId)

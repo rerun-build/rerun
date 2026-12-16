@@ -1,6 +1,7 @@
 // Plays Antigravity's CLI (1.5.32) as the tests need it, from what it printed on a real sign-in:
 // `acp --login` prints the Google link, reads one line, and on the code `good-code` (or an address
-// carrying it) writes its token file and exits 0. `usage --json` prints `usage`. The engine hands the
+// carrying it) writes its token file and exits 0. `usage --json` prints `usage`; `acp` serves the
+// protocol from `acp` (see serveAcp). The engine hands the
 // CLI an emptied environment, so the test's settings come from `<this script>.json`.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
@@ -37,7 +38,85 @@ if (args[0] === 'acp' && args.includes('--login')) {
         process.stdout.write(`Logged in as ${email}\n`)
         process.exit(0)
     })
+} else if (args[0] === 'acp') {
+    serveAcp(settings.acp ?? {})
 } else {
     process.stderr.write(`fake agy: unknown command ${args.join(' ')}\n`)
     process.exit(2)
+}
+
+// The ACP server of 1.5.32 as recorded on a Google AI Pro account (`poc/fixtures/m3`, `m4`): what a
+// session lists, the updates of a turn, a permission asked for each MCP call. Everything received is
+// written to `<this script>.log`, one JSON line each, for the test to read.
+function serveAcp(acp) {
+    const log = message => writeFileSync(`${process.argv[1]}.log`, `${JSON.stringify(message)}\n`, { flag: 'a' })
+    log({ argv: args, home })
+    const send = message => process.stdout.write(`${JSON.stringify({ jsonrpc: '2.0', ...message })}\n`)
+    const models = acp.models ?? ['gemini-4-hydrogen', 'gemini-4-neon', 'claude-opus-5-5']
+    let sessions = 0
+    let current = null
+    let nextRequest = 1000
+    const answers = new Map()
+    const ask = (method, params) =>
+        new Promise(resolve => {
+            const id = nextRequest++
+            answers.set(id, resolve)
+            send({ id, method, params })
+        })
+    const session = sessionId => ({
+        sessionId,
+        models: { availableModels: models.map(model => ({ modelId: `${model}-high`, name: model })), currentModelId: `${models[0]}-high` },
+        configOptions: [
+            { id: 'model', category: 'model', type: 'select', currentValue: acp.currentModel ?? models[0], options: models.map(value => ({ value, name: value })) },
+            { id: 'thought_level', category: 'thought_level', type: 'select', currentValue: 'high', options: ['low', 'medium', 'high', 'xhigh'].map(value => ({ value })) },
+        ],
+        _meta: { antigravity: { tier: acp.tier ?? { name: 'Google AI Pro', id: 'g1-pro-tier' } } },
+    })
+    const turn = async (id, sessionId) => {
+        for (const update of acp.turn ?? []) {
+            if (current?.cancelled) break
+            if (update.permission) {
+                const outcome = await ask('session/request_permission', { sessionId, toolCall: update.permission, options: [{ optionId: 'allow', name: 'Allow', kind: 'allow_once' }, { optionId: 'deny', name: 'Deny', kind: 'reject_once' }] })
+                log({ permission: update.permission.name ?? update.permission.title, outcome })
+                continue
+            }
+            if (update.waitMs) {
+                await new Promise(resolve => setTimeout(resolve, update.waitMs))
+                continue
+            }
+            send({ method: 'session/update', params: { sessionId, update } })
+        }
+        const cancelled = current?.cancelled
+        current = null
+        send({ id, result: { stopReason: cancelled ? 'cancelled' : (acp.stopReason ?? 'end_turn'), usage: acp.usage ?? { inputTokens: 100, outputTokens: 30, thoughtTokens: 10, cachedReadTokens: 400, cachedWriteTokens: 0, totalTokens: 530 } } })
+    }
+    createInterface({ input: process.stdin }).on('line', line => {
+        const message = JSON.parse(line)
+        log(message)
+        if (message.id !== undefined && !message.method) return answers.get(message.id)?.(message.result ?? message.error)
+        const { id, method, params } = message
+        if (method === 'initialize') return send({ id, result: { protocolVersion: 1, agentInfo: { name: 'Antigravity ACP Server', version: '1.5.32' }, agentCapabilities: { loadSession: true, mcpCapabilities: { http: true } } } })
+        if (method === 'session/new') {
+            if (acp.authRequired) return send({ id, error: { code: -32000, message: 'Authentication required' } })
+            return send({ id, result: session(`session-${++sessions}`) })
+        }
+        if (method === 'session/resume') {
+            if ((acp.goneSessions ?? []).includes(params.sessionId)) return send({ id, error: { code: -32002, message: `Session not found: ${params.sessionId}` } })
+            return send({ id, result: { configOptions: session(params.sessionId).configOptions } })
+        }
+        if (method === 'session/set_config_option') {
+            if ((acp.refusedModels ?? []).includes(params.value)) return send({ id, error: { code: -32602, message: `Unknown model ID: ${params.value}` } })
+            return send({ id, result: {} })
+        }
+        if (method === 'session/prompt') {
+            current = { id, cancelled: false }
+            return void turn(id, params.sessionId)
+        }
+        if (method === 'session/cancel') {
+            if (current) current.cancelled = true
+            return
+        }
+        if (method === 'session/close') return send({ id, result: {} })
+        if (id !== undefined) send({ id, error: { code: -32601, message: `unknown ${method}` } })
+    })
 }

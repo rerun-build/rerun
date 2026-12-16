@@ -2,7 +2,7 @@ import type { LanguageModelUsage, ModelMessage } from 'ai'
 import { RERUN_CONNECTION_ID, RUN_ERROR_CODES, type MessageAuthor, type RunErrorCode } from '@rerun/contracts'
 import type { RunModel } from '../../agents/availability.js'
 import { pickBackup, type SwitchReason } from '../../agents/backups.js'
-import { forgetCodexThread } from '../../agents/codex-threads.js'
+import { forgetCliThread } from '../../agents/cli-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import type { ModelOverride } from '../../agents/providers.js'
 import { quickRepliesCall } from '../../agents/quick-replies-stream.js'
@@ -68,7 +68,7 @@ type RunEnd = {
     storeMessages: (messages: ModelMessage[]) => Promise<MessageRow[]>
     storeSwitches: (rows: MessageRow[]) => Promise<Map<string, unknown[]>>
     writeSidecar: (sidecar: Map<string, unknown[]>) => Promise<void>
-    keepCodexThread: () => Promise<void>
+    keepCliThread: () => Promise<void>
     closeOrForgetThread: () => Promise<void>
     handOver: (to: RunModel, options?: { afterSignInRenewal?: boolean; reason?: SwitchReason }) => Promise<AttemptOutcome>
     resolveStored: () => void
@@ -94,7 +94,7 @@ function canonicalizeHitlNames(messages: ModelMessage[]): ModelMessage[] {
 // Writes what the turn leaves behind (the transcript, the run row, the session), frees the agent
 // and tells the hub, in that order.
 export async function settleRun(end: RunEnd, settlement: Settlement): Promise<AttemptOutcome> {
-    const { state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled } = end
+    const { state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCliThread, closeOrForgetThread, handOver, resolveStored, resolveSettled } = end
     await state.appendP.catch(() => {})
     if (!readOnly) await fileRunWrites({ agentId: state.agent.id, author: fileAuthorOf(state.agent.config.name, routineOf(trigger)), sinceMs: startedAt })
 
@@ -124,7 +124,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         if (providerRuntime(state.provider).billsRerunCredit) clearBudgetLatch()
         // A check-in's thread holds its read-only prompt: a reply in the thread it opened starts
         // a new one, on the chat's brief.
-        if (providerRuntime(state.provider).keepsThread) await (readOnly ? Promise.resolve(forgetCodexThread(state.agent.id, sessionId)) : keepCodexThread()).catch(() => forgetCodexThread(state.agent.id, sessionId))
+        if (providerRuntime(state.provider).keepsThread) await (readOnly ? Promise.resolve(forgetCliThread(state.agent.id, sessionId)) : keepCliThread()).catch(() => forgetCliThread(state.agent.id, sessionId))
         await finishRun(state.agent.id, run.id, settlement.usage, state.steps, settlement.costMicros, state.contextUsage?.()).catch(failed('finishing the run', 'error'))
         await touchSession(state.agent.id, sessionId).catch(failed('touching the session'))
         // A conversation someone may come back to, and that the run did not just summarise itself.
@@ -138,7 +138,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
         }
         outcome = pending ? { kind: 'done', awaitingHuman: true } : { kind: 'done' }
     } else if (settlement.kind === 'cancelled') {
-        forgetCodexThread(state.agent.id, sessionId)
+        forgetCliThread(state.agent.id, sessionId)
         const stoppedBy = trigger.source === 'chat' && trigger.calledBy !== undefined ? 'the user or the calling coworker' : 'the user'
         await writeSidecar(await storeSwitches(await storeMessages(stoppedTurn(streamed.messages(), stoppedBy))))
         if (partialResults.length) await appendMessage(state.agent.id, sessionId, { role: 'assistant', content: partialResultsNote(partialResults) }).catch(failed('storing the partial results note'))
@@ -147,7 +147,7 @@ export async function settleRun(end: RunEnd, settlement: Settlement): Promise<At
     } else {
         const { error, errorCode, outOfCredits } = explainRunError(settlement, { provider: state.provider, connection: state.connection }, state.spawnToken)
         const errorMessage = errorMessageOf(error)
-        forgetCodexThread(state.agent.id, sessionId)
+        forgetCliThread(state.agent.id, sessionId)
         logger.error({ err: errorMessage, errorCode, agent: state.agent.id, run: run.id }, 'run error')
         await applyRunErrorEffects(errorCode, { provider: state.provider, connection: state.connection, model: state.model })
         // A turn that failed mid-flight still said things worth keeping; without this the user

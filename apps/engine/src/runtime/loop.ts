@@ -15,7 +15,7 @@ import { resolveModel, type ModelOverride, type ResolvedModel } from '../agents/
 import { providerRuntime } from '../agents/provider-registry.js'
 import type { ClaudeCompaction } from '../agents/claude-context.js'
 import { offersQuickReplies, type QuickRepliesCapture } from '../agents/quick-replies-stream.js'
-import { forgetCodexThread, rememberCodexThread } from '../agents/codex-threads.js'
+import { cliThreadIdOf, forgetCliThread, rememberCliThread, resumeThreadOptions } from '../agents/cli-threads.js'
 import { toOverride, withCarriedEffort, type RunModel } from '../agents/availability.js'
 import { switchedTo, type SwitchReason } from '../agents/backups.js'
 import { routeTurn } from '../agents/routing.js'
@@ -178,7 +178,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         quickReplies: undefined,
         cliAuthP: undefined,
         spawnToken: undefined,
-        codexThreadId: undefined,
+        cliThreadId: undefined,
         compactWhenIdle: undefined,
         lastContextTokens: 0,
         steps: handover?.steps ?? 0,
@@ -259,7 +259,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
 
     // An app-server still up holds its thread's writer lock: resuming it would be refused.
     const closeOrForgetThread = async (): Promise<void> => {
-        if (!(await closeSafely()) && providerRuntime(state.provider).keepsThread) forgetCodexThread(state.agent.id, sessionId)
+        if (!(await closeSafely()) && providerRuntime(state.provider).keepsThread) forgetCliThread(state.agent.id, sessionId)
     }
 
     // The subscription is out, or its model failed on a passing error, and a backup is free: the run
@@ -288,7 +288,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
     }
 
     const endRun = (settlement: Settlement): Promise<AttemptOutcome> =>
-        settleRun({ state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCodexThread, closeOrForgetThread, handOver, resolveStored, resolveSettled }, settlement)
+        settleRun({ state, baseAgent, sessionId, run, userText, trigger, author, readOnly, startedAt, override, resume, controller, tried, triedModels, streamed, partialResults, skillProposals, oomKillsAtStart, failed, storeMessages, storeSwitches, writeSidecar, keepCliThread, closeOrForgetThread, handOver, resolveStored, resolveSettled }, settlement)
 
     // The one and only terminal path of a run. `streamText` gives no guarantee that `onFinish` or
     // `onError` is ever called -- a CLI provider that wedges on an expired token simply stops
@@ -309,10 +309,10 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
 
     // The thread is only worth resuming once it holds the same turns as the session: the marker is
     // the last message written, so anything appended after this turn sends the next one to a new thread.
-    const keepCodexThread = async (): Promise<void> => {
-        const throughMessageId = state.codexThreadId ? await lastMessageId(state.agent.id, sessionId) : undefined
-        if (!state.codexThreadId || !throughMessageId) return forgetCodexThread(state.agent.id, sessionId)
-        rememberCodexThread(state.agent.id, sessionId, { threadId: state.codexThreadId, connectionId: state.connection?.id ?? RERUN_CONNECTION_ID, throughMessageId })
+    const keepCliThread = async (): Promise<void> => {
+        const throughMessageId = state.cliThreadId ? await lastMessageId(state.agent.id, sessionId) : undefined
+        if (!state.cliThreadId || !throughMessageId) return forgetCliThread(state.agent.id, sessionId)
+        rememberCliThread(state.agent.id, sessionId, { threadId: state.cliThreadId, connectionId: state.connection?.id ?? RERUN_CONNECTION_ID, throughMessageId })
     }
 
     // Stop has to be able to end a run the provider refuses to end: codex ignores the abort signal
@@ -347,7 +347,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         const turnMessages: ModelMessage[] = continuing ? continuationTurn(history) : [...history, userTurn(modelTurnText(userText, shared, author), context)]
 
         const cached = applyCaching(provider, { system: sentSystem, messages: turnMessages, sessionId, model, ttl: agent.promptCacheTtl, cacheKey: prepared.cacheKey })
-        const providerOptions = mergeProviderOptions(requestProviderOptions(provider, model, effort, cached.providerOptions), resumeThreadId ? { 'codex-app-server': { threadId: resumeThreadId } } : undefined)
+        const providerOptions = mergeProviderOptions(requestProviderOptions(provider, model, effort, cached.providerOptions), resumeThreadId ? resumeThreadOptions(provider, resumeThreadId) : undefined)
         // The screenshots go back in on each step, and on Anthropic the breakpoint of the tail moves with it.
         const sentMessages = (messages: ModelMessage[]): ModelMessage[] => {
             const shown = stepWithScreenshots(messages, ctx.screenshots, provider, model, connection).messages ?? messages
@@ -399,7 +399,7 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
         // The calls are renamed on each session, under the stretches of a CLI: those read a card held back
         // under its own name, and stop on it.
         const openModel = (): ResolvedModel => {
-            const opened = resolveModel(agent, state.runOverride, sentTools, mcpServers, { system: systemText, screenshots: id => ctx.screenshots?.get(id), sessionId, readOnly, effort, onClaudeCompaction, call })
+            const opened = resolveModel(agent, state.runOverride, sentTools, mcpServers, { system: systemText, screenshots: id => ctx.screenshots?.get(id), sessionId, readOnly, effort, onClaudeCompaction, call, runSignal: attemptSignal })
             const held = heldCalls ? { ...opened, model: wrapLanguageModel({ model: opened.model, middleware: heldCalls }) } : opened
             return timing ? { ...held, model: wrapLanguageModel({ model: held.model, middleware: timing }) } : held
         }
@@ -512,8 +512,8 @@ async function runTurn(baseAgent: LoadedAgent, sessionId: string, userText: stri
                     return
                 }
                 logger.info({ agent: agent.id, provider, cachedInputTokens: totalUsage.cachedInputTokens, costMicros: runCostMicros, toolsSent: Object.keys(sentTools).length, heldTools: heldToolsOf(heldBackTools ?? []).length, toolChars, anthropic: providerMetadata?.anthropic }, 'run usage')
-                const threadId = providerMetadata?.['codex-app-server']?.threadId
-                if (typeof threadId === 'string') state.codexThreadId = threadId
+                const threadId = cliThreadIdOf(providerMetadata)
+                if (threadId) state.cliThreadId = threadId
                 // A CLI provider reports a spent subscription or a blown context as a plain finish,
                 // not as an error. Taken at face value it stores an empty turn as a success and the
                 // reason the agent said nothing is lost.

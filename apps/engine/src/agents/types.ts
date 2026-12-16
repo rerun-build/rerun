@@ -4,14 +4,14 @@ import type { RunModel } from './availability.js'
 export { mcpServerSchema, toolsSchema, selfImprovementSchema, agentSetupSchema, agentConfigSchema, verbositySchema, MCP_SERVER_NAME_RE } from '@rerun/contracts'
 export type { McpServer, AgentConfig, AgentSetup, Verbosity } from '@rerun/contracts'
 
-// The in-process MCP server both CLI providers expose Rerun's builtin tools under. A custom server
+// The MCP server the CLI providers expose Rerun's builtin tools under. A custom server
 // registered under the same name would shadow it, so the provider drops it: the agent then shows
 // the server in its config and holds none of its tools.
 export const BRIDGE_SERVER_NAME = 'rerun'
 
 // Providers that delegate the whole agentic loop to a local CLI: they run their own tools, so
 // Rerun's tools reach them bridged as an MCP server rather than through the AI SDK `tools` param.
-export const CLI_PROVIDERS = new Set<Provider>(['claude', 'codex'])
+export const CLI_PROVIDERS = new Set<Provider>(['claude', 'codex', 'antigravity'])
 
 export type LoadedAgent = {
     id: string

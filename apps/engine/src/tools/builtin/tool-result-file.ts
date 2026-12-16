@@ -79,15 +79,15 @@ const hasPageCopy = (text: string) => text.includes('Saved whole: .rerun/pages/'
 
 // `guard` turns the part the model reads into what it may read (text written outside the workspace
 // goes in an untrusted block); the note on what was cut comes after it, in the engine's own words.
-export async function capToolResult(agentId: string, toolName: string, text: string, guard?: (text: string) => Promise<string>): Promise<string> {
-    const cut = text.length > TOOL_RESULT_CHAR_LIMIT
-    const head = cut ? text.slice(0, TOOL_RESULT_CHAR_LIMIT) : text
+export async function capToolResult(agentId: string, toolName: string, text: string, guard?: (text: string) => Promise<string>, limit = TOOL_RESULT_CHAR_LIMIT): Promise<string> {
+    const cut = text.length > limit
+    const head = cut ? text.slice(0, limit) : text
     const shown = guard ? await guard(head) : head
     if (!cut) return shown
     const saved = await saveToolResult(agentId, toolName, text)
     const note = saved
-        ? `[Cut at ${TOOL_RESULT_CHAR_LIMIT} of ${text.length} characters. The whole result of ${toolName} is saved at ${saved}: read on with ${TOOL_RESULT_READ_TOOL} from offset ${TOOL_RESULT_CHAR_LIMIT}, or grep / jq it through shell_exec. Do not call ${toolName} again for it.]`
-        : `[Cut at ${TOOL_RESULT_CHAR_LIMIT} of ${text.length} characters, and the rest could not be saved: ask ${toolName} for less (fewer items, a narrower query) rather than retrying as is.]`
+        ? `[Cut at ${limit} of ${text.length} characters. The whole result of ${toolName} is saved at ${saved}: read on with ${TOOL_RESULT_READ_TOOL} from offset ${limit}, or grep / jq it through shell_exec. Do not call ${toolName} again for it.]`
+        : `[Cut at ${limit} of ${text.length} characters, and the rest could not be saved: ask ${toolName} for less (fewer items, a narrower query) rather than retrying as is.]`
     return `${shown}\n…\n${note}`
 }
 

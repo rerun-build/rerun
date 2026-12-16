@@ -11,7 +11,7 @@ import { rerunCatalogModel } from '../../agents/rerun-upstream.js'
 import { sendsReasoningBack } from '../../agents/opencode.js'
 import { withoutQuickRepliesCalls } from '../../agents/quick-replies-stream.js'
 import { CLI_PROVIDERS } from '../../agents/types.js'
-import { forgetCodexThread } from '../../agents/codex-threads.js'
+import { forgetCliThread } from '../../agents/cli-threads.js'
 import { providerRuntime } from '../../agents/provider-registry.js'
 import { CUSTOM_ENDPOINT_PATIENCE_MS } from '../../agents/custom-endpoint-fetch.js'
 import { ensureCliAuth } from '../../connections/cli-auth.js'
@@ -377,7 +377,7 @@ async function historyOf(ctx: RunContext, system: string, { override, signSender
     // that loads its own prompt and servers), every turn would be summarised again for nothing (RER-851).
     if (CLI_PROVIDERS.has(ctx.provider) && estimated < trigger && measured - estimateTokens(working, undefined, 0, charsPerToken) + COMPACTION_TAIL_TOKEN_BUDGET + COMPACTION_SUMMARY_TEXT_TOKENS >= trigger) {
         // On Codex that gap is the thread's own history, results it still holds whole: a new thread from `working` drops it (RER-954).
-        if (providerRuntime(ctx.provider).keepsThread) forgetCodexThread(agentId, ctx.sessionId)
+        if (providerRuntime(ctx.provider).keepsThread) forgetCliThread(agentId, ctx.sessionId)
         return working
     }
 
@@ -400,7 +400,7 @@ async function historyOf(ctx: RunContext, system: string, { override, signSender
         await saveCheckpoint(agentId, ctx.sessionId, { summaryMessage, throughMessageId: throughRow.id, throughCreatedAt: throughRow.createdAt })
         forgetPageReads(agentId, ctx.sessionId)
         // A resumed thread replays its whole history and never reads the summary (RER-954).
-        if (providerRuntime(ctx.provider).keepsThread) forgetCodexThread(agentId, ctx.sessionId)
+        if (providerRuntime(ctx.provider).keepsThread) forgetCliThread(agentId, ctx.sessionId)
 
         const view = repairToolPairs([summaryMessage, ...tail])
         const tokensRecovered = Math.max(0, estimateTokens(middle, undefined, 0, charsPerToken) - estimateTokens([summaryMessage], undefined, 0, charsPerToken))

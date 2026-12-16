@@ -29,6 +29,7 @@ import { env, remoteComputersEnabled } from '../../config/env.js'
 import { logger } from '../../lib/logger.js'
 import { closeAllMcp } from '../../tools/mcp-pool.js'
 import { clearAbandonedAgySignIns, closeAgySignIns } from '../../connections/agy-sign-in.js'
+import { stopAllAgyHosts } from '../../agents/acp/host.js'
 import { closeAllCalls } from '../../runtime/call/call-session.js'
 import { resetCredentialFiles } from '../../tools/mcp-file-secrets.js'
 import { loadPairingIdentity, pairWithHub } from '../../pairing/pairing.js'
@@ -158,6 +159,7 @@ export async function runCommand(): Promise<void> {
         stopScheduler()
         closeAllCalls()
         void closeAgySignIns()
+        stopAllAgyHosts()
         const grace = new Promise<void>(resolve => setTimeout(resolve, 2_000).unref())
         void Promise.race([closeAllMcp(), grace]).finally(() => process.exit(0))
     }

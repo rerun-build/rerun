@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs'
 import { readdir, rm } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { forgetCodexThreadsOf } from '../agents/codex-threads.js'
+import { forgetCliThreadsOf } from '../agents/cli-threads.js'
 import { codexHomeDir } from '../config/paths.js'
 import { logger } from '../lib/logger.js'
 import { activeRunCount } from '../runtime/run-control.js'
@@ -26,7 +26,7 @@ let lastSweepAt = 0
 export async function sweepCodexHome(connectionId: string): Promise<void> {
     const home = codexHomeDir(connectionId)
     if (!existsSync(home)) return
-    forgetCodexThreadsOf(connectionId)
+    forgetCliThreadsOf(connectionId)
     for (const dir of SESSION_DIRS) await rm(resolve(home, dir), { recursive: true, force: true })
     const entries = await readdir(home, { withFileTypes: true })
     for (const entry of entries) {

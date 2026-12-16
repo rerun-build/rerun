@@ -47,6 +47,7 @@ import { MAX_SENT_TOOLS, TOOL_CALL_TOOL, TOOL_SEARCH_TOOL, bridgedToolCallTool, 
 import { onDemandFamilyNote, switchedOffFamilies, type CapabilityKey } from './catalog.js'
 import { productText } from '../brand/brand.js'
 import { CLI_PROVIDERS } from '../agents/providers.js'
+import { providerRuntime } from '../agents/provider-registry.js'
 import { closeAgentDb } from '../db/agentDb.js'
 import type { RunContext } from '../runtime/context.js'
 import { noComputerLinked } from '../agents/remote-computers-note.js'
@@ -119,7 +120,7 @@ function checkinTools(ctx: RunContext): ToolSet {
         ...(cfg.sharedDb ? sharedDbTools(ctx) : {}),
         ...reportToMemberTool(ctx),
     }
-    if (CLI_PROVIDERS.has(ctx.provider)) delete offered.web_search
+    if (providerRuntime(ctx.provider).ownWebSearch) delete offered.web_search
     const tools = Object.fromEntries(Object.entries(offered).filter(([name]) => CHECKIN_TOOL_NAMES.has(name)))
     const hubSpecs = new Set((ctx.agent.brief?.tools ?? []).filter(spec => spec.kind === 'hub').map(spec => spec.name))
     for (const [name, hubTool] of Object.entries(foremanTools(ctx))) if (hubSpecs.has(name)) tools[name] = hubTool
@@ -170,7 +171,7 @@ export async function buildTools(ctx: RunContext): Promise<{ tools: ToolSet; hel
     if (cfg.shell) add('shell', shellTools(ctx))
     if (cfg.web) add('web', webTools(ctx))
     // A CLI searches with its own tool, on the subscription; see CLAUDE_RUN_TOOLS.
-    if (CLI_PROVIDERS.has(ctx.provider)) delete tools.web_search
+    if (providerRuntime(ctx.provider).ownWebSearch) delete tools.web_search
     if (cfg.memory) add('memory', memoryTools(ctx))
     if (cfg.db) add('db', dbTools(ctx))
     if (cfg.sharedDb) add('sharedDb', sharedDbTools(ctx))

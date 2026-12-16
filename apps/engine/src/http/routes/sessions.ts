@@ -3,7 +3,7 @@ import { Hono } from 'hono'
 import { z } from 'zod'
 import { deleteSession, getSession, listSessions, sessionBelongsToAgent, setSessionArchived } from '../../db/repos/sessions.js'
 import { countSessionMessages, deleteConversationMessage, forkConversationMessage, listMessages, listMessagesFrom, listMessageTurns } from '../../db/repos/messages.js'
-import { forgetCodexThread } from '../../agents/codex-threads.js'
+import { forgetCliThread } from '../../agents/cli-threads.js'
 import { newId } from '../../lib/ids.js'
 import { abortRun, claimSession, releaseSession, sessionClaim } from '../../runtime/run-control.js'
 import { runHeldTrigger } from '../../runtime/held-trigger.js'
@@ -64,7 +64,7 @@ sessionRoutes.delete('/:sid/messages/:mid', async c => {
     try {
         const deletedIds = await deleteConversationMessage(agentId, sid, c.req.param('mid'))
         if (!deletedIds) return c.json({ error: 'message not found', code: MESSAGE_NOT_FOUND }, 404)
-        forgetCodexThread(agentId, sid)
+        forgetCliThread(agentId, sid)
         return c.json({ deletedIds })
     } finally {
         releaseSession(holdId)
@@ -113,7 +113,7 @@ sessionRoutes.delete('/:sid', async c => {
     if (claimSession(sid, holdId)) return c.json({ error: 'a run is in flight on this session', code: 'run_in_flight' }, 409)
     try {
         await deleteSession(agentId, sid)
-        forgetCodexThread(agentId, sid)
+        forgetCliThread(agentId, sid)
         return c.body(null, 204)
     } finally {
         releaseSession(holdId)

@@ -10,7 +10,7 @@ const { mkdir, readdir, rm, writeFile } = await import('node:fs/promises')
 const { codexAuthPath, codexHomeDir, connectionConfigPath, connectionDir, connectionsDir } = await import('../config/paths.js')
 const { registerRunAbort, unregisterRunAbort } = await import('../runtime/run-control.js')
 const { sweepCodexHome, sweepCodexHomesIfDue } = await import('./codex-sweep.js')
-const { codexThreadToResume, rememberCodexThread } = await import('../agents/codex-threads.js')
+const { cliThreadToResume, rememberCliThread } = await import('../agents/cli-threads.js')
 
 const CODEX_ID = 'codexconnection'
 const CLAUDE_ID = 'claudeconnection'
@@ -45,9 +45,9 @@ describe('sweepCodexHome', () => {
 
     // The rollouts are what a resumed thread is read back from: once they are gone, so is the thread.
     it('forgets the threads of the connection it sweeps', async () => {
-        rememberCodexThread('agent', 'session', { threadId: 'thread-1', connectionId: CODEX_ID, throughMessageId: 'msg-1' })
+        rememberCliThread('agent', 'session', { threadId: 'thread-1', connectionId: CODEX_ID, throughMessageId: 'msg-1' })
         await sweepCodexHome(CODEX_ID)
-        expect(codexThreadToResume('agent', 'session', CODEX_ID, 'msg-1')).toBeUndefined()
+        expect(cliThreadToResume('agent', 'session', CODEX_ID, 'msg-1')).toBeUndefined()
     })
 
     it('does nothing for a connection that has no Codex home', async () => {

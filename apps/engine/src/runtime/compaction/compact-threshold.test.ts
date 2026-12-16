@@ -19,7 +19,7 @@ vi.mock('../../db/repos/checkpoints.js', async () => (await import('./__fixtures
 const { afterEach, describe, expect, it } = await import('vitest')
 const { prepareRunHistory } = await import('./compact.js')
 const { CHUNK, context, longHistory, resetCompactState, row, SUMMARY } = await import('./__fixtures__/compact-setup.js')
-const { codexThreadToResume, forgetCodexThread, rememberCodexThread } = await import('../../agents/codex-threads.js')
+const { cliThreadToResume, forgetCliThread, rememberCliThread } = await import('../../agents/cli-threads.js')
 
 afterEach(() => resetCompactState(state))
 
@@ -138,9 +138,9 @@ describe('prepareRunHistory', () => {
     // ignores the summary, so five summaries were paid while its context kept climbing to 446K.
     describe('a Codex thread', () => {
         const codexRows = (count: number) => Array.from({ length: count }, (_, i) => row(i, i % 2 ? 'assistant' : 'user', `${i}`.padEnd(CHUNK, '.')))
-        const resumable = (count: number) => codexThreadToResume('compact-agent', 'sess', 'conn', `m${count - 1}`)
-        const keepThread = (count: number) => rememberCodexThread('compact-agent', 'sess', { threadId: 'thread-1', connectionId: 'conn', throughMessageId: `m${count - 1}` })
-        afterEach(() => forgetCodexThread('compact-agent', 'sess'))
+        const resumable = (count: number) => cliThreadToResume('compact-agent', 'sess', 'conn', `m${count - 1}`)
+        const keepThread = (count: number) => rememberCliThread('compact-agent', 'sess', { threadId: 'thread-1', connectionId: 'conn', throughMessageId: `m${count - 1}` })
+        afterEach(() => forgetCliThread('compact-agent', 'sess'))
 
         it('is not resumed after a summary, so the run starts a new one from the summary', async () => {
             state.rows = codexRows(18)

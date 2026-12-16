@@ -76,6 +76,7 @@ async function openImageForModel(ctx: RunContext, target: string, path: string, 
     if (!sees) return `This model cannot see images. Ask vision_analyze about ${path} instead.`
     if (!existsSync(target)) return `File not found: ${path}`
     if (ctx.provider === 'codex') return { image: path, imagePath: target, next: 'Open imagePath with view_image to see it.' }
+    if (ctx.provider === 'antigravity') return { image: path, imagePath: target, next: 'Open imagePath with read_file to see it.' }
     let sent: { image: Buffer; mediaType: string }
     try {
         sent = await downscaleForVision(await readFile(target))

@@ -34,7 +34,7 @@ export type AttemptState = {
     cliAuthP: Promise<() => void> | undefined
     // The Claude token the CLI was spawned with.
     spawnToken: string | undefined
-    codexThreadId: string | undefined
+    cliThreadId: string | undefined
     // Summarises the conversation on the edge of its cache, once the turn is over (`idle-compaction.ts`).
     compactWhenIdle: (() => Promise<void>) | undefined
     // What the last step of the attempt sent and received, as its provider counted it.
