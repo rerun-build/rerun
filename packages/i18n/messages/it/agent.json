@@ -677,6 +677,11 @@
                 "plan": "SuperGrok",
                 "hint": "Accedi con il tuo account xAI",
                 "nudge": "Hai SuperGrok?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro o Ultra",
+                "hint": "Accedi con il tuo account Google",
+                "nudge": "Hai Google AI Pro?"
             }
         },
         "hints": {
@@ -686,7 +691,8 @@
             "openai": "Modelli GPT",
             "google": "Modelli Gemini",
             "openrouter": "Tutti i modelli",
-            "grok": "SuperGrok"
+            "grok": "SuperGrok",
+            "antigravity": "Pro o Ultra"
         },
         "pitchHeading": "Usa il piano che già paghi",
         "connect": "Collega",

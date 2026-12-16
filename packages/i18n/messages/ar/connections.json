@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "سجّل الدخول بحساب xAI الخاص بك"
+            },
+            "antigravity": {
+                "title": "Google AI Pro أو Ultra",
+                "hint": "سجّل الدخول بحساب Google"
             }
         },
         "summary": "{kind} · {count, plural, zero {لا نماذج} one {نموذج واحد} two {نموذجان} few {# نماذج} many {# نموذجًا} other {# نموذج}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "الجلسة",
             "fiveHour": "5 ساعات",
+            "groupFiveHour": "{label} كل 5 ساعات",
             "weekly": "أسبوعي",
             "monthly": "شهري",
             "modelWeekly": "{label} أسبوعي",
@@ -76,7 +81,8 @@
             "opencodeRetired": "لم يعد OpenCode يوفّره",
             "codexOutdated": "Codex CLI قديم على هذا الـ Box",
             "notInChatgptPlan": "غير متاح في اشتراك ChatGPT",
-            "notInGrokPlan": "غير مشمول في اشتراك Grok الخاص بك"
+            "notInGrokPlan": "غير مشمول في اشتراك Grok الخاص بك",
+            "notInGooglePlan": "غير مشمول في خطة Google AI الخاصة بك"
         },
         "pricePerMillion": "{input} إدخال · {output} إخراج /مليون",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "لنحاول مرة أخرى.",
             "grabCode": "احصل على رمز أولًا."
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "سأنتظر هنا.",
+            "waiting": "الصق ما أعطتك إياه Google.",
+            "checking": "جارٍ التحقق",
+            "expired": "انتهت صلاحية هذا الرابط.",
+            "connected": "تم كل شيء!"
+        },
+        "signInStep": "سجّل الدخول إلى Google",
+        "opening": "يُفتح Google في علامة تبويب جديدة",
+        "open": "سجّل الدخول عبر Google",
+        "openAgain": "افتح Google مجددًا",
+        "newLink": "احصل على رابط جديد",
+        "pasteStep": "الصق الرمز",
+        "checkingCode": "جارٍ التحقق من الرمز…",
+        "codeAccepted": "قُبل الرمز",
+        "codePlaceholder": "الرمز من Google",
+        "paste": "الصق",
+        "pasteHint": "الصقه في الحقل بـ ⌘V أو Ctrl+V.",
+        "freeTier": "ضمن الحصة المجانية من Antigravity. يأتي Google AI Pro وUltra مع حساب Google شخصي."
     }
 }

@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "Conectați abonamentul AI",
-                "description": "Claude, ChatGPT, SuperGrok sau propria cheie API."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI sau propria cheie API."
             },
             "invite": {
                 "title": "Invitați un coleg",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "Ajutați-mă să creez primul meu coworker",
-            "ai_provider": "Ajutați-mă să conectez abonamentul Claude, ChatGPT sau SuperGrok, ori o cheie API",
+            "ai_provider": "Ajutați-mă să conectez abonamentul Claude, ChatGPT, SuperGrok sau Google AI, ori o cheie API",
             "invite": "Ajutați-mă să invit un coleg în spațiul meu de lucru",
             "schedule": "Programați o sarcină recurentă pentru unul dintre coworkerii mei"
         }

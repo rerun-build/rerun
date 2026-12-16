@@ -585,7 +585,7 @@ export function AgentChat({ uid, active, agentId, agentName, sessionId, sessionP
                                         content: (
                                             <>
                                                 <ChatComposer ref={composerRef} uid={uid} active={active} placeholder={composerPlaceholder} uploadTarget={uploadTarget} status={status} busy={showLoader} onSend={text => sendMessage({ text })} onSent={() => onMessageSentRef.current?.()} onStop={handleStop} onUploadingChange={setUploading} queue={queue} gate={composerGate} modelSlot={modelSlot} contextSlot={contextStats && <Context usedTokens={contextStats.used} maxTokens={contextWindowOf(contextStats)} usage={contextStats.usage} modelId={contextStats.model} action={generalReset && !showLoader && <ResetGeneralAction onReset={generalReset.request} />} />} textareaRef={inputRef} textareaProps={composerTextareaProps} mentionTokens={mentionTokens} commands={mentionCommands} quote={quoteReply.quote} onClearQuote={quoteReply.clear} onShowQuoteSource={quoteReply.showSource} side={side} />
-                                                <ComposerSubscriptionCta open={!models.hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={models.grokOffered} onClick={models.connectSubscription} />
+                                                <ComposerSubscriptionCta open={!models.hasOwnConnection && features.aiProviders} claudePlanOffered={isClaudePlanOffered(workspace)} grokOffered={models.grokOffered} antigravityOffered={models.antigravityOffered} onClick={models.connectSubscription} />
                                             </>
                                         ),
                                     }

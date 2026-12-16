@@ -821,7 +821,8 @@
         "plans": {
             "claude": "Claude Pro ou Max",
             "codex": "ChatGPT Plus ou Pro",
-            "grok": "SuperGrok"
+            "grok": "SuperGrok",
+            "antigravity": "Google AI"
         },
         "arguments": {
             "ownPlan": {

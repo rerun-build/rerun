@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "Erlaube mindestens ein Modell.",
     "modelNotAllowed": "Deine Organisation bietet dieses Modell in diesem Workspace nicht an.",
     "organizationModelUnknown": "OpenRouter hat kein Modell namens {model}. Prüfe den Namen.",
-    "proAppsBelowAccounts": "Dieser Workspace nutzt bereits mehr Slots. Trenne im Workspace zuerst ein Konto oder nimm einen Coworker aus Slack."
+    "proAppsBelowAccounts": "Dieser Workspace nutzt bereits mehr Slots. Trenne im Workspace zuerst ein Konto oder nimm einen Coworker aus Slack.",
+    "antigravityNeedsUpdate": "Das Gemini-Abo über Google AI kommt mit dem nächsten Update dieser Maschine. Versuche es gleich noch einmal.",
+    "antigravitySignInOnly": "Ein Google-AI-Abo wird über die Anmeldung bei Google verbunden, nicht mit einem eingefügten Schlüssel.",
+    "antigravitySignInExpired": "Diese Google-Anmeldung ist abgelaufen. Hol dir einen neuen Link und melde dich erneut an.",
+    "antigravityCodeRefused": "Google hat diesen Code nicht akzeptiert. Hol dir einen neuen Link und melde dich erneut an.",
+    "antigravityAccountAlreadyConnected": "Dieses Google-Konto ist bereits mit diesem Workspace verbunden.",
+    "antigravitySignInBusy": "Zu viele Google-Anmeldungen laufen gerade. Versuche es in ein paar Minuten erneut.",
+    "antigravityRuntimeUnavailable": "Diese Maschine konnte die Google-Anmeldung nicht starten. Versuche es gleich noch einmal."
 }

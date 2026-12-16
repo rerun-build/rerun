@@ -11,6 +11,7 @@ const widget = vi.hoisted(() => ({
     connections: [] as { id: string; provider: string; name: string; connected: boolean }[],
     opencodeOffered: false,
     grokOffered: false,
+    antigravityOffered: false,
     claudePlanOffered: true,
     credit: { usedMicros: 160_000, budgetMicros: 2_000_000, resetAt: null, percent: 8 } as { usedMicros: number; budgetMicros: number; resetAt: null; percent: number; none?: boolean },
     answers: null as unknown,
@@ -30,7 +31,7 @@ vi.mock('./SubscriptionOfferCard', async () => {
         },
     }
 })
-vi.mock('@/hooks/useWorkspaceConnections', () => ({ useWorkspaceConnections: () => ({ connections: widget.connections, opencodeOffered: widget.opencodeOffered, grokOffered: widget.grokOffered }) }))
+vi.mock('@/hooks/useWorkspaceConnections', () => ({ useWorkspaceConnections: () => ({ connections: widget.connections, opencodeOffered: widget.opencodeOffered, grokOffered: widget.grokOffered, antigravityOffered: widget.antigravityOffered }) }))
 vi.mock('@/components/connections/NoPlanNotice', () => ({ useClaudePlanOffered: () => widget.claudePlanOffered }))
 vi.mock('@/hooks/useRerunCredit', () => ({ useRerunCredit: () => widget.credit }))
 vi.mock('@/supabase/session/SessionProvider', () => ({ useSession: () => ({ workspaceAnswers: widget.answers, refreshWorkspaceAnswers: widget.refreshAnswers }) }))
@@ -48,7 +49,7 @@ function render(moment: 'first_coworker' | 'low_credit' = 'first_coworker'): Car
 describe('SubscriptionOfferWidget', () => {
     beforeEach(() => {
         vi.clearAllMocks()
-        Object.assign(widget, { card: null, connections: [], opencodeOffered: false, grokOffered: false, claudePlanOffered: true, answers: null })
+        Object.assign(widget, { card: null, connections: [], opencodeOffered: false, grokOffered: false, antigravityOffered: false, claudePlanOffered: true, answers: null })
         widget.credit = { usedMicros: 160_000, budgetMicros: 2_000_000, resetAt: null, percent: 8 }
     })
 
@@ -56,6 +57,8 @@ describe('SubscriptionOfferWidget', () => {
         expect(render().plans).toEqual(['claude', 'codex'])
         Object.assign(widget, { grokOffered: true, opencodeOffered: true })
         expect(render().plans).toEqual(['claude', 'codex', 'grok', 'opencode'])
+        Object.assign(widget, { antigravityOffered: true })
+        expect(render().plans).toEqual(['claude', 'codex', 'grok', 'antigravity', 'opencode'])
     })
 
     it('leaves Claude out of a restricted lifetime workspace', () => {

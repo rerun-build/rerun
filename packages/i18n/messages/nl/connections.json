@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "Log in met je xAI-account"
+            },
+            "antigravity": {
+                "title": "Google AI Pro of Ultra",
+                "hint": "Log in met je Google-account"
             }
         },
         "summary": "{kind} · {count, plural, one {# model} other {# modellen}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "Sessie",
             "fiveHour": "5 uur",
+            "groupFiveHour": "{label} 5 uur",
             "weekly": "Wekelijks",
             "monthly": "Maandelijks",
             "modelWeekly": "{label} wekelijks",
@@ -76,7 +81,8 @@
             "opencodeRetired": "Niet meer aangeboden door OpenCode",
             "codexOutdated": "Codex CLI verouderd op deze box",
             "notInChatgptPlan": "Niet in je ChatGPT-abonnement",
-            "notInGrokPlan": "Niet in je Grok-abonnement"
+            "notInGrokPlan": "Niet in je Grok-abonnement",
+            "notInGooglePlan": "Niet in je Google AI-abonnement"
         },
         "pricePerMillion": "{input} in · {output} uit /M",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "Nog een poging.",
             "grabCode": "Haal eerst een code op."
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Ik wacht hier.",
+            "waiting": "Plak wat Google je gaf.",
+            "checking": "Controleren",
+            "expired": "Die link is verlopen.",
+            "connected": "Helemaal klaar!"
+        },
+        "signInStep": "Log in bij Google",
+        "opening": "Google opent in een nieuw tabblad",
+        "open": "Inloggen met Google",
+        "openAgain": "Google opnieuw openen",
+        "newLink": "Nieuwe link ophalen",
+        "pasteStep": "Plak de code",
+        "checkingCode": "Code controleren…",
+        "codeAccepted": "Code geaccepteerd",
+        "codePlaceholder": "Code van Google",
+        "paste": "Plakken",
+        "pasteHint": "Plak hem in het veld met ⌘V of Ctrl+V.",
+        "freeTier": "Op het gratis quotum van Antigravity. Google AI Pro en Ultra horen bij een persoonlijk Google-account."
     }
 }

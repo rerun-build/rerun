@@ -112,7 +112,8 @@
         "memberInstructions.helper": "Under that field. \"it\" is the Chief of Staff. {max} is a number of characters.",
         "memberInstructions.placeholder": "Example instructions, written by the person to the Chief of Staff, in the first person.",
         "modelSelector.defaultFor": "Shown for a few seconds in the model pill of the chat composer, with a check, once the picked model is saved as the coworker's own model for every conversation. {name} is the coworker's name.",
-        "resetGeneral.formerTitle": "Name given to a coworker's former main conversation (General) once it was reset and archived, so it can be told apart from the new General. {date} is a short day and month already formatted for the language, e.g. \"Dec 15\"."
+        "resetGeneral.formerTitle": "Name given to a coworker's former main conversation (General) once it was reset and archived, so it can be told apart from the new General. {date} is a short day and month already formatted for the language, e.g. \"Dec 15\".",
+        "modelPickerProviders.pitch.antigravity.plan": "Google AI Pro and Google AI Ultra are the names of Google's paid AI plans: keep them as they are."
     },
     "agentCard": {
         "destinations": {
@@ -791,6 +792,11 @@
                 "plan": "SuperGrok",
                 "hint": "Sign in with your xAI account",
                 "nudge": "Have SuperGrok?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro or Ultra",
+                "hint": "Sign in with your Google account",
+                "nudge": "Have Google AI Pro?"
             }
         },
         "hints": {
@@ -800,7 +806,8 @@
             "openai": "GPT models",
             "google": "Gemini models",
             "openrouter": "Every model",
-            "grok": "SuperGrok"
+            "grok": "SuperGrok",
+            "antigravity": "Pro or Ultra"
         },
         "pitchHeading": "Run on the plan you already pay for",
         "connect": "Connect",

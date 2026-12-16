@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "Permite al menos un modelo.",
     "modelNotAllowed": "Tu organización no ofrece este modelo en este workspace.",
     "organizationModelUnknown": "OpenRouter no tiene ningún modelo llamado {model}. Revisa su nombre.",
-    "proAppsBelowAccounts": "Este workspace ya usa más espacios. Desconecta una cuenta, o saca un coworker de Slack, en el workspace primero."
+    "proAppsBelowAccounts": "Este workspace ya usa más espacios. Desconecta una cuenta, o saca un coworker de Slack, en el workspace primero.",
+    "antigravityNeedsUpdate": "El plan Gemini por Google AI llega con la próxima actualización de esta máquina. Vuelve a intentarlo en un rato.",
+    "antigravitySignInOnly": "Un plan de Google AI se conecta iniciando sesión en Google, no pegando una clave.",
+    "antigravitySignInExpired": "Este inicio de sesión de Google caducó. Obtén un enlace nuevo e inicia sesión de nuevo.",
+    "antigravityCodeRefused": "Google no aceptó este código. Obtén un enlace nuevo e inicia sesión de nuevo.",
+    "antigravityAccountAlreadyConnected": "Esta cuenta de Google ya está conectada a este workspace.",
+    "antigravitySignInBusy": "Hay demasiados inicios de sesión de Google en curso. Vuelve a intentarlo en unos minutos.",
+    "antigravityRuntimeUnavailable": "Esta máquina no pudo iniciar el inicio de sesión de Google. Vuelve a intentarlo en un rato."
 }

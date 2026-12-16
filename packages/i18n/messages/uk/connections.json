@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "Увійдіть з акаунтом xAI"
+            },
+            "antigravity": {
+                "title": "Google AI Pro або Ultra",
+                "hint": "Увійдіть з акаунтом Google"
             }
         },
         "summary": "{kind} · {count, plural, one {# модель} few {# моделі} many {# моделей} other {# моделі}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "Сесія",
             "fiveHour": "5 годин",
+            "groupFiveHour": "{label}: 5 годин",
             "weekly": "Тиждень",
             "monthly": "Місяць",
             "modelWeekly": "{label}: тиждень",
@@ -76,7 +81,8 @@
             "opencodeRetired": "OpenCode більше її не пропонує",
             "codexOutdated": "Codex CLI на цій машині застарів",
             "notInChatgptPlan": "Немає у вашому тарифі ChatGPT",
-            "notInGrokPlan": "Немає у вашому тарифі Grok"
+            "notInGrokPlan": "Немає у вашому тарифі Grok",
+            "notInGooglePlan": "Немає у вашому тарифі Google AI"
         },
         "pricePerMillion": "{input} вхід · {output} вихід /млн",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "Спробуймо ще раз.",
             "grabCode": "Спершу отримайте код."
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Чекаю тут.",
+            "waiting": "Вставте те, що дав Google.",
+            "checking": "Перевіряю",
+            "expired": "Термін дії посилання минув.",
+            "connected": "Готово!"
+        },
+        "signInStep": "Увійдіть у Google",
+        "opening": "Google відкривається в новій вкладці",
+        "open": "Увійти через Google",
+        "openAgain": "Відкрити Google знову",
+        "newLink": "Отримати нове посилання",
+        "pasteStep": "Вставте код",
+        "checkingCode": "Перевірка коду…",
+        "codeAccepted": "Код прийнято",
+        "codePlaceholder": "Код від Google",
+        "paste": "Вставити",
+        "pasteHint": "Вставте його в поле через ⌘V або Ctrl+V.",
+        "freeTier": "На безкоштовній квоті Antigravity. Google AI Pro і Ultra доступні з особистим акаунтом Google."
     }
 }

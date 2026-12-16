@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "Yapay zeka aboneliğinizi bağlayın",
-                "description": "Claude, ChatGPT, SuperGrok veya kendi API anahtarınız."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI veya kendi API anahtarınız."
             },
             "invite": {
                 "title": "Bir ekip arkadaşı davet edin",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "İlk coworker'ımı oluşturmama yardım et",
-            "ai_provider": "Claude, ChatGPT veya SuperGrok aboneliğimi ya da bir API anahtarını bağlamama yardım et",
+            "ai_provider": "Claude, ChatGPT, SuperGrok veya Google AI aboneliğimi ya da bir API anahtarını bağlamama yardım et",
             "invite": "Çalışma alanıma bir ekip arkadaşı davet etmeme yardım et",
             "schedule": "Coworker'larımdan biri için yinelenen bir görev planla"
         }

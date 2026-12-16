@@ -69,7 +69,8 @@
             "openaiCredits": "Đã dùng hết credit OpenAI API",
             "anthropicCredits": "Đã dùng hết credit Anthropic API",
             "grokNoSubscription": "Chưa đăng ký Grok",
-            "googleFreeTier": "{model} không có trong gói miễn phí của Google"
+            "googleFreeTier": "{model} không có trong gói miễn phí của Google",
+            "antigravityVerify": "Google cần xác minh tài khoản này"
         },
         "messages": {
             "openaiCredits": "Tài khoản OpenAI API của bạn đã hết credit. Hãy thêm credit tại platform.openai.com, hoặc chuyển coworker này sang model khác.",
@@ -93,6 +94,8 @@
             "model": "Gói {plan} của bạn đã đạt giới hạn {model}. Các model {plan} khác vẫn chạy được: hãy chuyển sang một trong số đó.",
             "sessionResets": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ được nạp lại lúc {resetsAt}; trong lúc đó hãy chuyển coworker này sang model khác.",
             "session": "Gói {plan} của bạn đã dùng hết khung sử dụng hiện tại. Khung sẽ tự nạp lại; trong lúc đó hãy chuyển coworker này sang model khác.",
+            "antigravityVerify": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy đăng nhập Antigravity bằng tài khoản này trên máy tính, làm theo các bước của Google, rồi gửi lại tin nhắn.",
+            "antigravityVerifyLink": "Google đang giữ tài khoản này cho đến khi bạn xác minh. Hãy mở {url}, làm theo các bước của Google, rồi gửi lại tin nhắn.",
             "googleFreeTier": "Gói miễn phí của Google không bao gồm {model}. Hãy bật thanh toán cho khóa AI Studio của bạn, hoặc chọn mô hình khác."
         }
     }

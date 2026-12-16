@@ -69,7 +69,8 @@
             "openaiCredits": "קרדיטי OpenAI API נגמרו",
             "anthropicCredits": "קרדיטי Anthropic API נגמרו",
             "grokNoSubscription": "אין מינוי ל-Grok",
-            "googleFreeTier": "{model} לא כלול בשכבה החינמית של Google"
+            "googleFreeTier": "{model} לא כלול בשכבה החינמית של Google",
+            "antigravityVerify": "Google צריכה לאמת את החשבון הזה"
         },
         "messages": {
             "openaiCredits": "לא נשארו קרדיטים בחשבון OpenAI API שלך. אפשר להוסיף קרדיטים ב-platform.openai.com, או להעביר את העמית הזה למודל אחר.",
@@ -92,6 +93,8 @@
             "model": "תוכנית {plan} שלך הגיעה למגבלת {model}. שאר המודלים של {plan} עדיין פועלים: אפשר לעבור לאחד מהם.",
             "sessionResets": "תוכנית {plan} שלך ניצלה את חלון השימוש הנוכחי. הוא מתמלא שוב ב-{resetsAt}; בינתיים אפשר להעביר את העמית הזה למודל אחר.",
             "session": "תוכנית {plan} שלך ניצלה את חלון השימוש הנוכחי. הוא מתמלא שוב מעצמו; בינתיים אפשר להעביר את העמית הזה למודל אחר.",
+            "antigravityVerify": "Google מחזיקה את החשבון הזה עד שתאמתו אותו. התחברו ל-Antigravity עם החשבון במחשב, עקבו אחר השלבים של Google ושלחו את ההודעה שוב.",
+            "antigravityVerifyLink": "Google מחזיקה את החשבון הזה עד שתאמתו אותו. פתחו את {url}, עקבו אחר השלבים של Google ושלחו את ההודעה שוב.",
             "grokNoSubscription": "לחשבון xAI הזה אין מינוי ל-Grok שכולל את Grok Build. הירשמו למינוי ב-grok.com, או העבירו את העמית הזה לספק אחר.",
             "googleFreeTier": "השכבה החינמית של Google לא כוללת את {model}. הפעילו חיוב עבור מפתח ה-AI Studio שלכם, או בחרו מודל אחר."
         }

@@ -677,6 +677,11 @@
                 "plan": "SuperGrok",
                 "hint": "Conectați-vă cu contul xAI",
                 "nudge": "Aveți SuperGrok?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro sau Ultra",
+                "hint": "Conectați-vă cu contul Google",
+                "nudge": "Aveți Google AI Pro?"
             }
         },
         "hints": {
@@ -686,7 +691,8 @@
             "openai": "Modele GPT",
             "google": "Modele Gemini",
             "openrouter": "Toate modelele",
-            "grok": "SuperGrok"
+            "grok": "SuperGrok",
+            "antigravity": "Pro sau Ultra"
         },
         "pitchHeading": "Folosiți abonamentul pe care îl plătiți deja",
         "connect": "Conectați",

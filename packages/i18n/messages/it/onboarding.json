@@ -223,7 +223,7 @@
         "connect": {
             "tab": "Il tuo piano AI",
             "title": "Collega il tuo abbonamento AI.",
-            "line": "I tuoi coworker usano il piano Claude, ChatGPT, SuperGrok o OpenCode che già paghi. Preferisci pagare a token? Porta una chiave Anthropic, OpenAI, Google o OpenRouter, o un modello che ospiti tu."
+            "line": "I tuoi coworker usano il piano Claude, ChatGPT, SuperGrok, Google AI o OpenCode che già paghi. Preferisci pagare a token? Porta una chiave Anthropic, OpenAI, Google o OpenRouter, o un modello che ospiti tu."
         },
         "create": {
             "tab": "Coworker",

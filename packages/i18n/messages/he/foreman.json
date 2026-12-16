@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "לחבר את מנוי ה-AI שלך",
-                "description": "Claude, ChatGPT, SuperGrok או מפתח API משלך."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI או מפתח API משלך."
             },
             "invite": {
                 "title": "להזמין חבר צוות",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "תעזור לי ליצור את העמית הראשון שלי",
-            "ai_provider": "תעזור לי לחבר את מנוי ה-Claude, ה-ChatGPT או ה-SuperGrok שלי, או מפתח API",
+            "ai_provider": "תעזור לי לחבר את מנוי ה-Claude, ה-ChatGPT, ה-SuperGrok או ה-Google AI שלי, או מפתח API",
             "invite": "תעזור לי להזמין חבר צוות לסביבת העבודה שלי",
             "schedule": "תתזמן משימה חוזרת לאחד העמיתים שלי"
         }

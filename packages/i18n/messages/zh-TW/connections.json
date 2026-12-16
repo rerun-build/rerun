@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "使用您的 xAI 帳號登入"
+            },
+            "antigravity": {
+                "title": "Google AI Pro 或 Ultra",
+                "hint": "使用您的 Google 帳號登入"
             }
         },
         "summary": "{kind} · {count, plural, other {# 個模型}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "時段",
             "fiveHour": "5 小時",
+            "groupFiveHour": "{label} 5 小時",
             "weekly": "每週",
             "monthly": "每月",
             "modelWeekly": "{label} 每週",
@@ -76,7 +81,8 @@
             "opencodeRetired": "OpenCode 已不再提供",
             "codexOutdated": "此 Box 上的 Codex CLI 版本過舊",
             "notInChatgptPlan": "不在您的 ChatGPT 方案中",
-            "notInGrokPlan": "不在您的 Grok 方案中"
+            "notInGrokPlan": "不在您的 Grok 方案中",
+            "notInGooglePlan": "不在您的 Google AI 方案中"
         },
         "pricePerMillion": "輸入 {input} · 輸出 {output} /M",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "我們再試一次。",
             "grabCode": "先取得一組代碼。"
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "我會在這裡等您。",
+            "waiting": "貼上 Google 給您的內容。",
+            "checking": "檢查中",
+            "expired": "此連結已過期。",
+            "connected": "一切就緒！"
+        },
+        "signInStep": "登入 Google",
+        "opening": "Google 正在新分頁中開啟",
+        "open": "使用 Google 登入",
+        "openAgain": "再次開啟 Google",
+        "newLink": "取得新連結",
+        "pasteStep": "貼上代碼",
+        "checkingCode": "正在檢查代碼…",
+        "codeAccepted": "代碼已接受",
+        "codePlaceholder": "Google 提供的代碼",
+        "paste": "貼上",
+        "pasteHint": "使用 ⌘V 或 Ctrl+V 貼到欄位中。",
+        "freeTier": "使用 Antigravity 的免費額度。Google AI Pro 和 Ultra 需要個人 Google 帳號。"
     }
 }

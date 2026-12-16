@@ -677,6 +677,11 @@
                 "plan": "SuperGrok",
                 "hint": "xAI hesabınızla giriş yapın",
                 "nudge": "SuperGrok'unuz var mı?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro veya Ultra",
+                "hint": "Google hesabınızla giriş yapın",
+                "nudge": "Google AI Pro'nuz var mı?"
             }
         },
         "hints": {
@@ -686,7 +691,8 @@
             "openai": "GPT modelleri",
             "google": "Gemini modelleri",
             "openrouter": "Tüm modeller",
-            "grok": "SuperGrok"
+            "grok": "SuperGrok",
+            "antigravity": "Pro veya Ultra"
         },
         "pitchHeading": "Zaten ödediğiniz planla çalıştırın",
         "connect": "Bağla",

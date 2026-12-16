@@ -677,6 +677,11 @@
                 "plan": "SuperGrok",
                 "hint": "Увійдіть з акаунтом xAI",
                 "nudge": "Маєте SuperGrok?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro або Ultra",
+                "hint": "Увійдіть з акаунтом Google",
+                "nudge": "Маєте Google AI Pro?"
             }
         },
         "hints": {
@@ -686,7 +691,8 @@
             "openai": "Моделі GPT",
             "google": "Моделі Gemini",
             "openrouter": "Усі моделі",
-            "grok": "SuperGrok"
+            "grok": "SuperGrok",
+            "antigravity": "Pro або Ultra"
         },
         "pitchHeading": "Працюйте на плані, за який уже платите",
         "connect": "Підключити",

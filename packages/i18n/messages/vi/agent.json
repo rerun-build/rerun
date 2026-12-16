@@ -677,6 +677,11 @@
                 "plan": "SuperGrok",
                 "hint": "Đăng nhập bằng tài khoản xAI của bạn",
                 "nudge": "Bạn có SuperGrok?"
+            },
+            "antigravity": {
+                "plan": "Google AI Pro hoặc Ultra",
+                "hint": "Đăng nhập bằng tài khoản Google của bạn",
+                "nudge": "Bạn có Google AI Pro?"
             }
         },
         "hints": {
@@ -686,7 +691,8 @@
             "openai": "Các model GPT",
             "google": "Các model Gemini",
             "openrouter": "Mọi model",
-            "grok": "SuperGrok"
+            "grok": "SuperGrok",
+            "antigravity": "Pro hoặc Ultra"
         },
         "pitchHeading": "Chạy bằng gói bạn đã trả tiền",
         "connect": "Kết nối",

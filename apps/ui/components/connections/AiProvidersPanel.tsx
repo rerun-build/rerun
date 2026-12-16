@@ -84,7 +84,7 @@ export function AiProvidersPanel({
     const t = useTranslations('connections')
     const tDialog = useTranslations('dialogs.aiProviders')
     const errorText = useErrorText()
-    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
+    const { connections, boxDefault, backups, routes, routingOffered, opencodeOffered, customOffered, grokOffered, antigravityOffered, loading, create, update, updateKeys, signedIn, remove, setDefault, setBackups, setRoutes } = useWorkspaceConnections({ revalidate: true })
     const credit = useRerunCredit()
     const needsPlan = useNeedsPlanToConnect()
     const claudePlanOffered = useClaudePlanOffered()
@@ -137,8 +137,9 @@ export function AiProvidersPanel({
 
     const createFromPage = useCallback((params: Parameters<typeof create>[0]) => create(params, 'add_provider'), [create])
     const rename = useCallback((connectionId: string, name: string) => update(connectionId, { name }), [update])
-    const signedInFromPage = useCallback((connectionId: string) => signedIn(connectionId, 'grok', 'add_provider'), [signedIn])
-    const signedInAgain = useCallback(async (connectionId: string) => ({ success: (await signedIn(connectionId, 'grok', 'reconnect')) !== null }), [signedIn])
+    const addedProvider = page.kind === 'add' ? page.provider : null
+    const signedInFromPage = useCallback((connectionId: string) => signedIn(connectionId, addedProvider ?? 'grok', 'add_provider'), [signedIn, addedProvider])
+    const signedInAgain = useCallback(async (connectionId: string) => ({ success: (await signedIn(connectionId, connections.find(connection => connection.id === connectionId)?.provider ?? 'grok', 'reconnect')) !== null }), [signedIn, connections])
 
     const renameFromHeader = (connectionId: string, name: string) =>
         void rename(connectionId, name).then(result => {
@@ -186,7 +187,7 @@ export function AiProvidersPanel({
     // An engine older than Smart routing has no Routes to show.
     const routesSection = routingOffered ? { list: routes.routes, onSave: (list: ModelRoute[]) => saveRoutes({ ...routes, routes: list }), enabled: routes.enabled, onEnabledChange: (enabled: boolean) => saveRoutes({ ...routes, enabled }) } : undefined
 
-    const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered })
+    const offeredPlans = planProviders(opencodeOffered, { claude: claudePlanOffered, grok: grokOffered, antigravity: antigravityOffered })
     // The list's step is the section, so moving through the menu slides the page and its header too.
     const pageKey = stepKey === 'list' ? section : stepKey
 

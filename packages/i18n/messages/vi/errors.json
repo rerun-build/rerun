@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "Hãy cho phép ít nhất một model.",
     "modelNotAllowed": "Tổ chức của bạn không cung cấp model này trong workspace này.",
     "organizationModelUnknown": "OpenRouter không có model nào tên {model}. Hãy kiểm tra lại tên.",
-    "proAppsBelowAccounts": "Workspace này đang dùng nhiều chỗ hơn mức đó. Hãy ngắt kết nối một tài khoản, hoặc đưa một coworker ra khỏi Slack, trong workspace trước."
+    "proAppsBelowAccounts": "Workspace này đang dùng nhiều chỗ hơn mức đó. Hãy ngắt kết nối một tài khoản, hoặc đưa một coworker ra khỏi Slack, trong workspace trước.",
+    "antigravityNeedsUpdate": "Gemini với gói Google AI sẽ có trong bản cập nhật tiếp theo của máy này. Vui lòng thử lại sau ít phút.",
+    "antigravitySignInOnly": "Gói Google AI được kết nối bằng cách đăng nhập vào Google, không phải bằng khóa dán vào.",
+    "antigravitySignInExpired": "Phiên đăng nhập Google này đã hết hạn. Hãy lấy liên kết mới và đăng nhập lại.",
+    "antigravityCodeRefused": "Google không chấp nhận mã này. Hãy lấy liên kết mới và đăng nhập lại.",
+    "antigravityAccountAlreadyConnected": "Tài khoản Google này đã được kết nối với workspace này.",
+    "antigravitySignInBusy": "Có quá nhiều lượt đăng nhập Google đang diễn ra. Vui lòng thử lại sau vài phút.",
+    "antigravityRuntimeUnavailable": "Máy này không thể bắt đầu đăng nhập Google. Vui lòng thử lại sau ít phút."
 }

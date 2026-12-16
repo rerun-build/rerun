@@ -69,7 +69,8 @@
             "openaiCredits": "Créditos da API da OpenAI esgotados",
             "anthropicCredits": "Créditos da API da Anthropic esgotados",
             "grokNoSubscription": "Sem assinatura do Grok",
-            "googleFreeTier": "{model} não está no nível gratuito do Google"
+            "googleFreeTier": "{model} não está no nível gratuito do Google",
+            "antigravityVerify": "O Google precisa verificar esta conta"
         },
         "messages": {
             "openaiCredits": "Sua conta da API da OpenAI não tem mais créditos. Adicione créditos em platform.openai.com ou mude este coworker para outro modelo.",
@@ -92,6 +93,8 @@
             "model": "Seu plano {plan} atingiu o limite do {model}. Os outros modelos do {plan} continuam funcionando: mude para um deles.",
             "sessionResets": "Seu plano {plan} esgotou a janela de uso atual. Ela é recarregada às {resetsAt}; enquanto isso, mude este coworker para outro modelo.",
             "session": "Seu plano {plan} esgotou a janela de uso atual. Ela é recarregada sozinha; enquanto isso, mude este coworker para outro modelo.",
+            "antigravityVerify": "O Google mantém esta conta bloqueada até você verificá-la. Entre no Antigravity com ela em um computador, siga as etapas do Google e envie sua mensagem de novo.",
+            "antigravityVerifyLink": "O Google mantém esta conta bloqueada até você verificá-la. Abra {url}, siga as etapas do Google e envie sua mensagem de novo.",
             "grokNoSubscription": "Esta conta xAI não tem uma assinatura do Grok que inclua o Grok Build. Assine em grok.com ou mude este coworker para outro provedor.",
             "googleFreeTier": "O nível gratuito do Google não inclui {model}. Ative o faturamento da sua chave do AI Studio, ou escolha outro modelo."
         }

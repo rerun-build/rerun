@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "Đăng nhập bằng tài khoản xAI của bạn"
+            },
+            "antigravity": {
+                "title": "Google AI Pro hoặc Ultra",
+                "hint": "Đăng nhập bằng tài khoản Google của bạn"
             }
         },
         "summary": "{kind} · {count, plural, other {# model}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "Phiên",
             "fiveHour": "5 giờ",
+            "groupFiveHour": "{label} 5 giờ",
             "weekly": "Hằng tuần",
             "monthly": "Hằng tháng",
             "modelWeekly": "{label} hằng tuần",
@@ -76,7 +81,8 @@
             "opencodeRetired": "OpenCode không còn cung cấp",
             "codexOutdated": "Codex CLI trên box này đã cũ",
             "notInChatgptPlan": "Không có trong gói ChatGPT của bạn",
-            "notInGrokPlan": "Không có trong gói Grok của bạn"
+            "notInGrokPlan": "Không có trong gói Grok của bạn",
+            "notInGooglePlan": "Không có trong gói Google AI của bạn"
         },
         "pricePerMillion": "{input} vào · {output} ra /M",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "Thử lại nhé.",
             "grabCode": "Hãy lấy một mã trước."
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Mình sẽ chờ ngay đây.",
+            "waiting": "Hãy dán mã Google đã đưa cho bạn.",
+            "checking": "Đang kiểm tra",
+            "expired": "Liên kết đó đã hết hạn.",
+            "connected": "Xong rồi!"
+        },
+        "signInStep": "Đăng nhập Google",
+        "opening": "Google đang mở trong một tab mới",
+        "open": "Đăng nhập bằng Google",
+        "openAgain": "Mở lại Google",
+        "newLink": "Lấy liên kết mới",
+        "pasteStep": "Dán mã",
+        "checkingCode": "Đang kiểm tra mã…",
+        "codeAccepted": "Đã chấp nhận mã",
+        "codePlaceholder": "Mã từ Google",
+        "paste": "Dán",
+        "pasteHint": "Dán vào ô bằng ⌘V hoặc Ctrl+V.",
+        "freeTier": "Đang dùng hạn mức miễn phí của Antigravity. Google AI Pro và Ultra đi kèm tài khoản Google cá nhân."
     }
 }

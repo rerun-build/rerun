@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "Collega il tuo abbonamento AI",
-                "description": "Claude, ChatGPT, SuperGrok o la tua chiave API."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI o la tua chiave API."
             },
             "invite": {
                 "title": "Invita un collega",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "Aiutami a creare il mio primo coworker",
-            "ai_provider": "Aiutami a collegare il mio abbonamento Claude, ChatGPT o SuperGrok, o una chiave API",
+            "ai_provider": "Aiutami a collegare il mio abbonamento Claude, ChatGPT, SuperGrok o Google AI, o una chiave API",
             "invite": "Aiutami a invitare un collega nel mio workspace",
             "schedule": "Pianifica un'attività ricorrente per uno dei miei coworker"
         }

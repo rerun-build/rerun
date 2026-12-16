@@ -64,9 +64,9 @@ function StepRow({ step, done, highlighted, onStep, onSkip }: { step: GettingSta
             .catch(err => console.error('[getting started] skip failed', err))
             .finally(() => setSkipping(false))
     }
-    // Grok shows until the machine is known not to run it.
-    const { grokOffered, loading } = useWorkspaceConnections()
-    const providers = step.providers?.filter(provider => provider !== 'grok' || grokOffered || loading)
+    // Grok and Gemini show until the machine is known not to run them.
+    const { grokOffered, antigravityOffered, loading } = useWorkspaceConnections()
+    const providers = step.providers?.filter(provider => (provider !== 'grok' || grokOffered || loading) && (provider !== 'antigravity' || antigravityOffered || loading))
     return (
         <li className={cn(skippable && ['flex items-start gap-1 rounded-lg transition-colors hover:bg-accent', highlighted && 'bg-muted/60'])}>
             <button

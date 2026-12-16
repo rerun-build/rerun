@@ -223,7 +223,7 @@
         "connect": {
             "tab": "AIプラン",
             "title": "AIのサブスクリプションを接続。",
-            "line": "コワーカーは、すでにお支払いのClaude、ChatGPT、SuperGrok、OpenCodeのプランで動きます。トークン単位の課金がよければ、Anthropic、OpenAI、Google、OpenRouterのキー、またはご自身でホストするモデルも使えます。"
+            "line": "コワーカーは、すでにお支払いのClaude、ChatGPT、SuperGrok、Google AI、OpenCodeのプランで動きます。トークン単位の課金がよければ、Anthropic、OpenAI、Google、OpenRouterのキー、またはご自身でホストするモデルも使えます。"
         },
         "create": {
             "tab": "コワーカー",

@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "En az bir modele izin verin.",
     "modelNotAllowed": "Kuruluşunuz bu çalışma alanında bu modeli sunmuyor.",
     "organizationModelUnknown": "OpenRouter'da {model} adında bir model yok. Adını kontrol edin.",
-    "proAppsBelowAccounts": "Bu workspace zaten daha fazla yer kullanıyor. Önce workspace içinde bir hesabı ayırın veya bir coworker'ı Slack'ten çıkarın."
+    "proAppsBelowAccounts": "Bu workspace zaten daha fazla yer kullanıyor. Önce workspace içinde bir hesabı ayırın veya bir coworker'ı Slack'ten çıkarın.",
+    "antigravityNeedsUpdate": "Google AI planıyla Gemini, bu makinenin bir sonraki güncellemesiyle geliyor. Biraz sonra tekrar deneyin.",
+    "antigravitySignInOnly": "Bir Google AI planı, yapıştırılan bir anahtarla değil, Google'da oturum açılarak bağlanır.",
+    "antigravitySignInExpired": "Bu Google girişinin süresi doldu. Yeni bir bağlantı alın ve yeniden giriş yapın.",
+    "antigravityCodeRefused": "Google bu kodu kabul etmedi. Yeni bir bağlantı alın ve yeniden giriş yapın.",
+    "antigravityAccountAlreadyConnected": "Bu Google hesabı bu çalışma alanına zaten bağlı.",
+    "antigravitySignInBusy": "Çok fazla Google girişi sürüyor. Birkaç dakika sonra tekrar deneyin.",
+    "antigravityRuntimeUnavailable": "Bu makine Google girişini başlatamadı. Biraz sonra tekrar deneyin."
 }

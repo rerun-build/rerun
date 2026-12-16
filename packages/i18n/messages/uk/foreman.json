@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "Підключіть ШІ-підписку",
-                "description": "Claude, ChatGPT, SuperGrok або власний API-ключ."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI або власний API-ключ."
             },
             "invite": {
                 "title": "Запросіть учасника команди",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "Допоможи мені створити першого колегу",
-            "ai_provider": "Допоможи мені підключити підписку Claude, ChatGPT чи SuperGrok або API-ключ",
+            "ai_provider": "Допоможи мені підключити підписку Claude, ChatGPT, SuperGrok чи Google AI або API-ключ",
             "invite": "Допоможи запросити учасника до мого робочого простору",
             "schedule": "Заплануй регулярне завдання для одного з моїх колег"
         }

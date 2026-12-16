@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "xAIアカウントでサインイン"
+            },
+            "antigravity": {
+                "title": "Google AI ProまたはUltra",
+                "hint": "Googleアカウントでサインイン"
             }
         },
         "summary": "{kind} · {count, plural, other {#モデル}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "セッション",
             "fiveHour": "5時間",
+            "groupFiveHour": "{label}5時間",
             "weekly": "週間",
             "monthly": "月間",
             "modelWeekly": "{label}週間",
@@ -76,7 +81,8 @@
             "opencodeRetired": "OpenCodeでの提供は終了しました",
             "codexOutdated": "このBoxのCodex CLIが古くなっています",
             "notInChatgptPlan": "ご利用のChatGPTプランには含まれていません",
-            "notInGrokPlan": "ご利用のGrokプランには含まれていません"
+            "notInGrokPlan": "ご利用のGrokプランには含まれていません",
+            "notInGooglePlan": "ご利用のGoogle AIプランには含まれていません"
         },
         "pricePerMillion": "入力{input} · 出力{output} /M",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "もう一度試しましょう。",
             "grabCode": "まずはコードを取得しましょう。"
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "ここでお待ちしています。",
+            "waiting": "Googleで表示された内容を貼り付けてください。",
+            "checking": "確認中",
+            "expired": "そのリンクは期限切れです。",
+            "connected": "準備完了です！"
+        },
+        "signInStep": "Googleにサインイン",
+        "opening": "Googleを新しいタブで開いています",
+        "open": "Googleでサインイン",
+        "openAgain": "Googleをもう一度開く",
+        "newLink": "新しいリンクを取得",
+        "pasteStep": "コードを貼り付け",
+        "checkingCode": "コードを確認中…",
+        "codeAccepted": "コードを受け付けました",
+        "codePlaceholder": "Googleのコード",
+        "paste": "貼り付け",
+        "pasteHint": "⌘VまたはCtrl+Vで入力欄に貼り付けてください。",
+        "freeTier": "Antigravityの無料枠で利用中です。Google AI ProとUltraは個人のGoogleアカウントで利用できます。"
     }
 }

@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "Verbinde dein KI-Abo",
-                "description": "Claude, ChatGPT, SuperGrok oder dein eigener API-Schlüssel."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI oder dein eigener API-Schlüssel."
             },
             "invite": {
                 "title": "Lade ein Teammitglied ein",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "Hilf mir, meinen ersten Coworker zu bauen",
-            "ai_provider": "Hilf mir, mein Claude-, ChatGPT- oder SuperGrok-Abo oder einen API-Schlüssel zu verbinden",
+            "ai_provider": "Hilf mir, mein Claude-, ChatGPT-, SuperGrok- oder Google-AI-Abo oder einen API-Schlüssel zu verbinden",
             "invite": "Hilf mir, ein Teammitglied in meinen Workspace einzuladen",
             "schedule": "Plane eine wiederkehrende Aufgabe für einen meiner Coworker"
         }

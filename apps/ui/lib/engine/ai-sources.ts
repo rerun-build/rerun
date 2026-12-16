@@ -1,6 +1,7 @@
 import { BILLING_ENABLED, isLifetimePlan, rerunCreditTotalMicros, type RerunCreditColumns } from '@rerun/cloud/billing'
 import { catalogFor, modelLabel, modelPower, type CatalogModel } from '@/lib/engine/models'
 import type { BoxConnection, BoxConnectionsList, BoxDefault } from '@/lib/engine/types'
+import type { SubscriptionProvider } from '@/lib/engine/subscription-providers'
 import { shortUntil } from '@/lib/time'
 import { isManagedWorkspace } from '@/lib/workspace/managed'
 import { formatNumber, shortDate } from '@rerun/i18n/format'
@@ -27,19 +28,20 @@ export function sourceKind(provider: string): SourceKind {
 
 // How a provider is connected, and therefore how it is connected again once its credential is
 // turned away. A comparison on the provider name alone sent OpenCode to Claude's sign-in.
-export type ConnectMethod = 'oauth-claude' | 'device-codex' | 'device-grok' | 'key'
+export type ConnectMethod = 'oauth-claude' | 'device-codex' | 'device-grok' | 'paste-antigravity' | 'key'
 
 export function connectMethod(provider: string): ConnectMethod {
     if (provider === 'claude') return 'oauth-claude'
     if (provider === 'codex') return 'device-codex'
     if (provider === 'grok') return 'device-grok'
+    if (provider === 'antigravity') return 'paste-antigravity'
     return 'key'
 }
 
-const PLAN_OF_METHOD: Record<Exclude<ConnectMethod, 'key'>, 'claude' | 'codex' | 'grok'> = { 'oauth-claude': 'claude', 'device-codex': 'codex', 'device-grok': 'grok' }
+const PLAN_OF_METHOD: Record<Exclude<ConnectMethod, 'key'>, SubscriptionProvider> = { 'oauth-claude': 'claude', 'device-codex': 'codex', 'device-grok': 'grok', 'paste-antigravity': 'antigravity' }
 
 // The subscription whose sign-in a connect method runs.
-export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): 'claude' | 'codex' | 'grok' {
+export function signInProviderOf(method: Exclude<ConnectMethod, 'key'>): SubscriptionProvider {
     return PLAN_OF_METHOD[method]
 }
 

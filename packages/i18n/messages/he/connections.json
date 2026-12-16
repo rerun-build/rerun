@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "התחברו עם חשבון ה-xAI שלכם"
+            },
+            "antigravity": {
+                "title": "Google AI Pro או Ultra",
+                "hint": "התחברו עם חשבון Google שלכם"
             }
         },
         "summary": "{kind} · {count, plural, one {# מודל} two {# מודלים} other {# מודלים}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "סשן",
             "fiveHour": "5 שעות",
+            "groupFiveHour": "{label} 5 שעות",
             "weekly": "שבועי",
             "monthly": "חודשי",
             "modelWeekly": "{label} שבועי",
@@ -76,7 +81,8 @@
             "opencodeRetired": "OpenCode כבר לא מציעים אותו",
             "codexOutdated": "גרסת Codex CLI ישנה ב-Box הזה",
             "notInChatgptPlan": "לא כלול במנוי ChatGPT שלך",
-            "notInGrokPlan": "לא כלול במינוי ה-Grok שלכם"
+            "notInGrokPlan": "לא כלול במינוי ה-Grok שלכם",
+            "notInGooglePlan": "לא כלול במינוי Google AI שלכם"
         },
         "pricePerMillion": "{input} קלט · {output} פלט /M",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "ננסה שוב.",
             "grabCode": "קודם קבלו קוד."
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "אני מחכה כאן.",
+            "waiting": "הדביקו את מה ש-Google נתנה.",
+            "checking": "בודקים",
+            "expired": "תוקף הקישור פג.",
+            "connected": "הכול מוכן!"
+        },
+        "signInStep": "התחברו ל-Google",
+        "opening": "Google נפתחת בכרטיסייה חדשה",
+        "open": "התחברות עם Google",
+        "openAgain": "פתיחת Google שוב",
+        "newLink": "קבלת קישור חדש",
+        "pasteStep": "הדביקו את הקוד",
+        "checkingCode": "בודקים את הקוד…",
+        "codeAccepted": "הקוד התקבל",
+        "codePlaceholder": "קוד מ-Google",
+        "paste": "הדבקה",
+        "pasteHint": "הדביקו אותו בשדה עם ⌘V או Ctrl+V.",
+        "freeTier": "במכסה החינמית של Antigravity. Google AI Pro ו-Ultra מגיעים עם חשבון Google אישי."
     }
 }

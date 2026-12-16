@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "请至少允许一个模型。",
     "modelNotAllowed": "您的组织未在此工作区提供该模型。",
     "organizationModelUnknown": "OpenRouter 没有名为 {model} 的模型。请检查名称。",
-    "proAppsBelowAccounts": "此工作区已使用更多名额。请先在工作区中断开一个账号，或将一位同事移出 Slack。"
+    "proAppsBelowAccounts": "此工作区已使用更多名额。请先在工作区中断开一个账号，或将一位同事移出 Slack。",
+    "antigravityNeedsUpdate": "通过 Google AI 套餐使用 Gemini 将随此机器的下一次更新推出。请稍后再试。",
+    "antigravitySignInOnly": "Google AI 套餐需通过登录 Google 来连接，而不是粘贴密钥。",
+    "antigravitySignInExpired": "此 Google 登录已过期。请获取新链接并重新登录。",
+    "antigravityCodeRefused": "Google 未接受此代码。请获取新链接并重新登录。",
+    "antigravityAccountAlreadyConnected": "此 Google 账号已连接到此工作区。",
+    "antigravitySignInBusy": "正在进行的 Google 登录过多。请几分钟后再试。",
+    "antigravityRuntimeUnavailable": "此机器无法启动 Google 登录。请稍后再试。"
 }

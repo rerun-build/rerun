@@ -11,6 +11,7 @@ import { ModelBuckets } from '@/components/connections/ModelBuckets'
 import { OpencodeModels } from '@/components/connections/OpencodeModels'
 import { PlanConnect } from '@/components/connections/plan-connect/PlanConnect'
 import { PlanLimitsBlock } from '@/components/connections/PlanLimitsBlock'
+import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { CreditsUsageBar } from '@rerun/cloud/billing.client'
 import { ContactManagerButton } from '@/components/brand/ContactManagerButton'
@@ -23,7 +24,7 @@ import type { BoxConnection, UpdateBoxConnectionInput } from '@/lib/engine/types
 import { AlertTriangle, CoinsIcon } from '@/lib/icons'
 import { cn } from '@/lib/utils'
 import { useBillingStore } from '@/stores/billing.store'
-import { CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID } from '@rerun/contracts'
+import { ANTIGRAVITY_FREE_TIER, CONNECTION_SATELLITE_KEYS, CONNECTION_TOKEN_KEY, RERUN_CONNECTION_ID } from '@rerun/contracts'
 import { shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useCallback, useState, type ReactNode } from 'react'
@@ -42,7 +43,7 @@ type ConnectionDetailProps = {
     onBack: () => void
     onUpdate: (id: string, patch: UpdateBoxConnectionInput) => Promise<MutationResult>
     onUpdateKeys: (id: string, body: { set?: Record<string, string>; remove?: string[] }) => Promise<MutationResult>
-    // A sign-in the hub stored on its own (Grok), on this connection.
+    // A sign-in stored by the hub (Grok) or the machine (Google AI) on its own, on this connection.
     onSignedIn: (id: string) => Promise<MutationResult>
     onDelete: (id: string) => Promise<DeleteResult>
     // A member reads the connection; every control is held disabled, the reason on top.
@@ -123,6 +124,11 @@ export function ConnectionDetail({ connection, credit, defaultModel, reconnectRe
                 {readOnlyReason && <p className="text-xs text-muted-foreground">{t('detail.readOnly', { reason: readOnlyReason })}</p>}
                 {error && <p className="text-[11px] text-destructive">{error}</p>}
                 <SourceAlert connection={connection} credit={credit} reconnectRequested={rejected} onKeys={applyKeys} onSignedIn={signedInAgain} />
+                {connection.accountTier?.id === ANTIGRAVITY_FREE_TIER && connection.connected && (
+                    <Alert variant="info">
+                        <AlertDescription>{t('antigravity.freeTier')}</AlertDescription>
+                    </Alert>
+                )}
                 {sourceKind(connection.provider) === 'plan' && connection.connected && <PlanLimitsBlock connection={connection} />}
                 {connection.provider === 'opencode' ? (
                     <OpencodeModels connection={connection} defaultModel={defaultModel} onModelsChange={models => void patch({ models })} />

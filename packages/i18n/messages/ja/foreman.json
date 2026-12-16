@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "AIサブスクリプションを接続",
-                "description": "Claude、ChatGPT、SuperGrok、またはご自身のAPIキー。"
+                "description": "Claude、ChatGPT、SuperGrok、Google AI、またはご自身のAPIキー。"
             },
             "invite": {
                 "title": "チームメイトを招待",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "最初のコワーカーを作るのを手伝って",
-            "ai_provider": "Claude、ChatGPT、SuperGrokのサブスクリプション、またはAPIキーの接続を手伝って",
+            "ai_provider": "Claude、ChatGPT、SuperGrok、Google AIのサブスクリプション、またはAPIキーの接続を手伝って",
             "invite": "ワークスペースにチームメイトを招待するのを手伝って",
             "schedule": "コワーカーの1人に定期タスクをスケジュールして"
         }

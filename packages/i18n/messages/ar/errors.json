@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "اسمح بنموذج واحد على الأقل.",
     "modelNotAllowed": "لا توفّر منظمتك هذا النموذج في مساحة العمل هذه.",
     "organizationModelUnknown": "لا يوجد لدى OpenRouter نموذج باسم {model}. تحقق من اسمه.",
-    "proAppsBelowAccounts": "تستخدم مساحة العمل هذه خانات أكثر من ذلك. افصل حسابًا، أو أخرج زميلًا من Slack، في مساحة العمل أولًا."
+    "proAppsBelowAccounts": "تستخدم مساحة العمل هذه خانات أكثر من ذلك. افصل حسابًا، أو أخرج زميلًا من Slack، في مساحة العمل أولًا.",
+    "antigravityNeedsUpdate": "خطة Gemini عبر Google AI تصل مع التحديث القادم لهذا الجهاز. حاول مجددًا بعد قليل.",
+    "antigravitySignInOnly": "تُربط خطة Google AI بتسجيل الدخول إلى Google، لا بمفتاح ملصق.",
+    "antigravitySignInExpired": "انتهت صلاحية تسجيل الدخول إلى Google. احصل على رابط جديد وسجّل الدخول مجددًا.",
+    "antigravityCodeRefused": "لم تقبل Google هذا الرمز. احصل على رابط جديد وسجّل الدخول مجددًا.",
+    "antigravityAccountAlreadyConnected": "حساب Google هذا متصل بالفعل بمساحة العمل هذه.",
+    "antigravitySignInBusy": "هناك عدد كبير من عمليات تسجيل الدخول إلى Google قيد التنفيذ. حاول مجددًا بعد بضع دقائق.",
+    "antigravityRuntimeUnavailable": "تعذّر على هذا الجهاز بدء تسجيل الدخول إلى Google. حاول مجددًا بعد قليل."
 }

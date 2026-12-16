@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "AI 구독 연결",
-                "description": "Claude, ChatGPT, SuperGrok 또는 내 API 키."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI 또는 내 API 키."
             },
             "invite": {
                 "title": "팀원 초대",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "첫 동료를 만들도록 도와줘요",
-            "ai_provider": "Claude, ChatGPT, SuperGrok 구독이나 API 키를 연결하도록 도와줘요",
+            "ai_provider": "Claude, ChatGPT, SuperGrok, Google AI 구독이나 API 키를 연결하도록 도와줘요",
             "invite": "워크스페이스에 팀원을 초대하도록 도와줘요",
             "schedule": "내 동료 한 명에게 반복 작업을 예약해 줘요"
         }

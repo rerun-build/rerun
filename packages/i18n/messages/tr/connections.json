@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "xAI hesabınızla giriş yapın"
+            },
+            "antigravity": {
+                "title": "Google AI Pro veya Ultra",
+                "hint": "Google hesabınızla giriş yapın"
             }
         },
         "summary": "{kind} · {count, plural, one {# model} other {# model}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "Oturum",
             "fiveHour": "5 saatlik",
+            "groupFiveHour": "{label} 5 saatlik",
             "weekly": "Haftalık",
             "monthly": "Aylık",
             "modelWeekly": "{label} haftalık",
@@ -76,7 +81,8 @@
             "opencodeRetired": "OpenCode artık sunmuyor",
             "codexOutdated": "Bu Box'taki Codex CLI eski",
             "notInChatgptPlan": "ChatGPT planınızda yok",
-            "notInGrokPlan": "Grok planınıza dahil değil"
+            "notInGrokPlan": "Grok planınıza dahil değil",
+            "notInGooglePlan": "Google AI planınıza dahil değil"
         },
         "pricePerMillion": "{input} giriş · {output} çıkış /M",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "Tekrar deneyelim.",
             "grabCode": "Önce bir kod alın."
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Burada bekliyorum.",
+            "waiting": "Google'ın size verdiğini yapıştırın.",
+            "checking": "Kontrol ediliyor",
+            "expired": "Bu bağlantının süresi doldu.",
+            "connected": "Her şey hazır!"
+        },
+        "signInStep": "Google'da giriş yapın",
+        "opening": "Google yeni bir sekmede açılıyor",
+        "open": "Google ile giriş yap",
+        "openAgain": "Google'ı yeniden aç",
+        "newLink": "Yeni bağlantı al",
+        "pasteStep": "Kodu yapıştırın",
+        "checkingCode": "Kod kontrol ediliyor…",
+        "codeAccepted": "Kod kabul edildi",
+        "codePlaceholder": "Google'dan gelen kod",
+        "paste": "Yapıştır",
+        "pasteHint": "⌘V veya Ctrl+V ile alana yapıştırın.",
+        "freeTier": "Antigravity'nin ücretsiz kotasında. Google AI Pro ve Ultra, kişisel bir Google hesabıyla gelir."
     }
 }

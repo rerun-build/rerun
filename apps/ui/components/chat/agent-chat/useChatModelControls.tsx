@@ -87,7 +87,7 @@ export function useChatModelControls({ pickerKey, agentId, sessionId, selectMode
     // A Claude or ChatGPT plan already plugged into the Box, the Box default first. A conversation
     // that ran into the Rerun credit while one is there was pinned to Rerun: the way out is to run it
     // on that plan, not to sign in to it again.
-    const { connections, boxDefault, grokOffered } = useWorkspaceConnections()
+    const { connections, boxDefault, grokOffered, antigravityOffered } = useWorkspaceConnections()
     const ownConnection = useMemo(() => {
         const own = connections.filter(connection => connection.connected && connection.id !== RERUN_CONNECTION_ID)
         return own.find(connection => connection.id === boxDefault?.connectionId) ?? own[0] ?? null
@@ -130,6 +130,7 @@ export function useChatModelControls({ pickerKey, agentId, sessionId, selectMode
         modelReady,
         hasOwnConnection,
         grokOffered,
+        antigravityOffered,
         switchDisabledReason,
         switchModel,
         switchModelAndContinue,

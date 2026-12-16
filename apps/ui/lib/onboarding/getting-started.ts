@@ -38,9 +38,9 @@ export const GETTING_STARTED_STEPS: readonly GettingStartedStep[] = [
     },
     {
         id: 'ai_provider',
-        prompt: 'Help me connect my Claude, ChatGPT or SuperGrok subscription, or an API key',
+        prompt: 'Help me connect my Claude, ChatGPT, SuperGrok or Google AI subscription, or an API key',
         panel: 'ai_providers',
-        providers: ['anthropic', 'openai', 'grok', 'google', 'openrouter'],
+        providers: ['anthropic', 'openai', 'grok', 'antigravity', 'google', 'openrouter'],
     },
     {
         id: 'invite',

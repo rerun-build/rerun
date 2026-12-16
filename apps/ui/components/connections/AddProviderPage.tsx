@@ -22,7 +22,7 @@ type AddProviderPageProps = {
     onCreate: (params: CreateBoxConnectionInput) => Promise<CreateConnectionResult>
     onOpen: (connectionId: string) => void
     onRename: (connectionId: string, name: string) => Promise<{ success: boolean; error?: string }>
-    // A sign-in the hub stored on its own (Grok): the connection it landed on, read back.
+    // A sign-in stored by the hub (Grok) or the machine (Google AI) on its own: the connection it landed on, read back.
     onSignedIn: (connectionId: string) => Promise<BoxConnection | null>
     takenNames: string[]
     // Whether the engine will adopt this one as the workspace default the moment it is plugged in.

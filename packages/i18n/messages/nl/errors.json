@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "Sta minstens één model toe.",
     "modelNotAllowed": "Je organisatie biedt dit model niet aan in deze workspace.",
     "organizationModelUnknown": "OpenRouter heeft geen model met de naam {model}. Controleer de naam.",
-    "proAppsBelowAccounts": "Deze workspace gebruikt al meer slots dan dat. Koppel eerst een account los of haal een coworker uit Slack in de workspace."
+    "proAppsBelowAccounts": "Deze workspace gebruikt al meer slots dan dat. Koppel eerst een account los of haal een coworker uit Slack in de workspace.",
+    "antigravityNeedsUpdate": "Gemini met een Google AI-abonnement komt met de volgende update van deze machine. Probeer het straks opnieuw.",
+    "antigravitySignInOnly": "Een Google AI-abonnement koppel je door in te loggen bij Google, niet met een geplakte sleutel.",
+    "antigravitySignInExpired": "Dit Google-login is verlopen. Haal een nieuwe link op en log opnieuw in.",
+    "antigravityCodeRefused": "Google accepteerde deze code niet. Haal een nieuwe link op en log opnieuw in.",
+    "antigravityAccountAlreadyConnected": "Dit Google-account is al gekoppeld aan deze workspace.",
+    "antigravitySignInBusy": "Er lopen te veel Google-logins tegelijk. Probeer het over een paar minuten opnieuw.",
+    "antigravityRuntimeUnavailable": "Deze machine kon het inloggen bij Google niet starten. Probeer het straks opnieuw."
 }

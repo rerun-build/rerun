@@ -223,7 +223,7 @@
         "connect": {
             "tab": "Gói AI của bạn",
             "title": "Kết nối gói đăng ký AI của bạn.",
-            "line": "Các coworker của bạn chạy trên gói Claude, ChatGPT, SuperGrok hoặc OpenCode mà bạn đang trả phí. Thích tính phí theo token? Hãy dùng khóa Anthropic, OpenAI, Google hoặc OpenRouter, hoặc một model bạn tự lưu trữ."
+            "line": "Các coworker của bạn chạy trên gói Claude, ChatGPT, SuperGrok, Google AI hoặc OpenCode mà bạn đang trả phí. Thích tính phí theo token? Hãy dùng khóa Anthropic, OpenAI, Google hoặc OpenRouter, hoặc một model bạn tự lưu trữ."
         },
         "create": {
             "tab": "Coworker",

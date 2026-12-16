@@ -69,7 +69,8 @@
             "openaiCredits": "OpenAI-API-Guthaben aufgebraucht",
             "anthropicCredits": "Anthropic-API-Guthaben aufgebraucht",
             "grokNoSubscription": "Kein Grok-Abo",
-            "googleFreeTier": "{model} ist nicht in Googles kostenloser Stufe"
+            "googleFreeTier": "{model} ist nicht in Googles kostenloser Stufe",
+            "antigravityVerify": "Google muss dieses Konto prüfen"
         },
         "messages": {
             "openaiCredits": "Dein OpenAI-API-Konto hat kein Guthaben mehr. Lade Guthaben auf platform.openai.com auf oder stell diesen Coworker auf ein anderes Modell um.",
@@ -92,6 +93,8 @@
             "model": "Dein {plan}-Tarif hat sein Limit für {model} erreicht. Die anderen {plan}-Modelle laufen weiter: Wechsle zu einem davon.",
             "sessionResets": "Dein {plan}-Tarif hat sein aktuelles Nutzungsfenster aufgebraucht. Es füllt sich um {resetsAt} wieder auf; stell diesen Coworker solange auf ein anderes Modell um.",
             "session": "Dein {plan}-Tarif hat sein aktuelles Nutzungsfenster aufgebraucht. Es füllt sich von selbst wieder auf; stell diesen Coworker solange auf ein anderes Modell um.",
+            "antigravityVerify": "Google sperrt dieses Konto, bis du es bestätigst. Melde dich auf einem Computer damit bei Antigravity an, folge den Schritten von Google und sende deine Nachricht dann erneut.",
+            "antigravityVerifyLink": "Google sperrt dieses Konto, bis du es bestätigst. Öffne {url}, folge den Schritten von Google und sende deine Nachricht dann erneut.",
             "grokNoSubscription": "Dieses xAI-Konto hat kein Grok-Abo, das Grok Build enthält. Schließe ein Abo auf grok.com ab oder stelle diesen Coworker auf einen anderen Anbieter um.",
             "googleFreeTier": "Googles kostenlose Stufe enthält {model} nicht. Aktiviere die Abrechnung für deinen AI Studio-Schlüssel oder wähle ein anderes Modell."
         }

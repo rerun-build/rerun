@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "יש לאפשר לפחות מודל אחד.",
     "modelNotAllowed": "הארגון שלך לא מציע את המודל הזה בסביבת העבודה הזו.",
     "organizationModelUnknown": "ל-OpenRouter אין מודל בשם {model}. כדאי לבדוק את השם.",
-    "proAppsBelowAccounts": "ב-workspace הזה כבר נעשה שימוש ביותר משבצות. נתקו קודם חשבון, או הוציאו עמית מ-Slack, ב-workspace."
+    "proAppsBelowAccounts": "ב-workspace הזה כבר נעשה שימוש ביותר משבצות. נתקו קודם חשבון, או הוציאו עמית מ-Slack, ב-workspace.",
+    "antigravityNeedsUpdate": "Gemini במינוי Google AI יגיע עם העדכון הבא של המכונה הזו. נסו שוב בעוד רגע.",
+    "antigravitySignInOnly": "מינוי Google AI מתחבר דרך התחברות ל-Google, לא עם מפתח מודבק.",
+    "antigravitySignInExpired": "תוקף ההתחברות ל-Google פג. קבלו קישור חדש והתחברו שוב.",
+    "antigravityCodeRefused": "Google לא קיבלה את הקוד הזה. קבלו קישור חדש והתחברו שוב.",
+    "antigravityAccountAlreadyConnected": "חשבון Google הזה כבר מחובר לסביבת העבודה הזו.",
+    "antigravitySignInBusy": "יותר מדי התחברויות ל-Google מתבצעות כרגע. נסו שוב בעוד כמה דקות.",
+    "antigravityRuntimeUnavailable": "המכונה הזו לא הצליחה להתחיל את ההתחברות ל-Google. נסו שוב בעוד רגע."
 }

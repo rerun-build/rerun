@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "اربط اشتراكك في الذكاء الاصطناعي",
-                "description": "Claude أو ChatGPT أو SuperGrok أو مفتاح API الخاص بك."
+                "description": "Claude أو ChatGPT أو SuperGrok أو Google AI أو مفتاح API الخاص بك."
             },
             "invite": {
                 "title": "ادعُ عضوًا في الفريق",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "ساعدني في إنشاء زميلي الأول",
-            "ai_provider": "ساعدني في ربط اشتراكي في Claude أو ChatGPT أو SuperGrok، أو مفتاح API",
+            "ai_provider": "ساعدني في ربط اشتراكي في Claude أو ChatGPT أو SuperGrok أو Google AI، أو مفتاح API",
             "invite": "ساعدني في دعوة عضو في الفريق إلى مساحة عملي",
             "schedule": "جدول مهمة متكررة لأحد زملائي"
         }

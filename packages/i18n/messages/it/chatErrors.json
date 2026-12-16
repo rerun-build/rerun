@@ -69,7 +69,8 @@
             "openaiCredits": "Crediti API OpenAI esauriti",
             "anthropicCredits": "Crediti API Anthropic esauriti",
             "grokNoSubscription": "Nessun abbonamento Grok",
-            "googleFreeTier": "{model} non è incluso nel livello gratuito di Google"
+            "googleFreeTier": "{model} non è incluso nel livello gratuito di Google",
+            "antigravityVerify": "Google deve verificare questo account"
         },
         "messages": {
             "openaiCredits": "Il tuo account API OpenAI non ha più crediti. Aggiungi crediti su platform.openai.com, oppure passa questo coworker a un altro modello.",
@@ -93,6 +94,8 @@
             "model": "Il tuo piano {plan} ha raggiunto il limite {model}. Gli altri modelli {plan} funzionano ancora: passa a uno di quelli.",
             "sessionResets": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica alle {resetsAt}; nel frattempo passa questo coworker a un altro modello.",
             "session": "Il tuo piano {plan} ha esaurito la finestra di utilizzo attuale. Si ricarica da sola; nel frattempo passa questo coworker a un altro modello.",
+            "antigravityVerify": "Google tiene in sospeso questo account finché non lo verifichi. Accedi ad Antigravity con questo account da un computer, segui i passaggi di Google, poi invia di nuovo il messaggio.",
+            "antigravityVerifyLink": "Google tiene in sospeso questo account finché non lo verifichi. Apri {url}, segui i passaggi di Google, poi invia di nuovo il messaggio.",
             "googleFreeTier": "Il livello gratuito di Google non include {model}. Attiva la fatturazione per la tua chiave AI Studio, oppure scegli un altro modello."
         }
     }

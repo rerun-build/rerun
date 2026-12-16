@@ -712,5 +712,12 @@
     "workspaceModelsNoneAllowed": "Permiteți cel puțin un model.",
     "modelNotAllowed": "Organizația dumneavoastră nu oferă acest model în acest spațiu de lucru.",
     "organizationModelUnknown": "OpenRouter nu are niciun model numit {model}. Verificați numele.",
-    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe locuri decât atât. Deconectați mai întâi un cont sau scoateți un coworker din Slack în workspace."
+    "proAppsBelowAccounts": "Acest workspace folosește deja mai multe locuri decât atât. Deconectați mai întâi un cont sau scoateți un coworker din Slack în workspace.",
+    "antigravityNeedsUpdate": "Gemini cu un plan Google AI va fi disponibil cu următoarea actualizare a acestei mașini. Încercați din nou puțin mai târziu.",
+    "antigravitySignInOnly": "Un plan Google AI se leagă prin conectarea la Google, nu cu o cheie lipită.",
+    "antigravitySignInExpired": "Conectarea la Google a expirat. Obțineți un link nou și conectați-vă din nou.",
+    "antigravityCodeRefused": "Google nu a acceptat acest cod. Obțineți un link nou și conectați-vă din nou.",
+    "antigravityAccountAlreadyConnected": "Acest cont Google este deja conectat la acest spațiu de lucru.",
+    "antigravitySignInBusy": "Prea multe conectări la Google sunt în curs. Încercați din nou în câteva minute.",
+    "antigravityRuntimeUnavailable": "Această mașină nu a putut porni conectarea la Google. Încercați din nou puțin mai târziu."
 }

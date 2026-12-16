@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "接入您的 AI 订阅",
-                "description": "Claude、ChatGPT、SuperGrok 或您自己的 API 密钥。"
+                "description": "Claude、ChatGPT、SuperGrok、Google AI 或您自己的 API 密钥。"
             },
             "invite": {
                 "title": "邀请一位团队成员",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "帮我创建我的第一个同事",
-            "ai_provider": "帮我连接我的 Claude、ChatGPT 或 SuperGrok 订阅，或一个 API 密钥",
+            "ai_provider": "帮我连接我的 Claude、ChatGPT、SuperGrok 或 Google AI 订阅，或一个 API 密钥",
             "invite": "帮我邀请一位团队成员加入我的工作区",
             "schedule": "为我的一位同事安排一项定期任务"
         }

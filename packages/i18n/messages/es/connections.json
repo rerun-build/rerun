@@ -41,6 +41,10 @@
             "grok": {
                 "title": "SuperGrok",
                 "hint": "Inicia sesión con tu cuenta de xAI"
+            },
+            "antigravity": {
+                "title": "Google AI Pro o Ultra",
+                "hint": "Inicia sesión con tu cuenta de Google"
             }
         },
         "summary": "{kind} · {count, plural, one {# modelo} other {# modelos}}",
@@ -55,6 +59,7 @@
         "windows": {
             "session": "Sesión",
             "fiveHour": "5 horas",
+            "groupFiveHour": "{label} 5 horas",
             "weekly": "Semanal",
             "monthly": "Mensual",
             "modelWeekly": "{label} semanal",
@@ -76,7 +81,8 @@
             "opencodeRetired": "OpenCode ya no lo ofrece",
             "codexOutdated": "Codex CLI desactualizado en esta box",
             "notInChatgptPlan": "No está en tu plan de ChatGPT",
-            "notInGrokPlan": "No incluido en tu plan de Grok"
+            "notInGrokPlan": "No incluido en tu plan de Grok",
+            "notInGooglePlan": "No está en tu plan de Google AI"
         },
         "pricePerMillion": "{input} entrada · {output} salida /M",
         "guide": {
@@ -523,5 +529,26 @@
             "retry": "Probemos otra vez.",
             "grabCode": "Primero obtén un código."
         }
+    },
+    "antigravity": {
+        "remarks": {
+            "idle": "Te espero aquí.",
+            "waiting": "Pega lo que te dio Google.",
+            "checking": "Comprobando",
+            "expired": "Ese enlace caducó.",
+            "connected": "¡Todo listo!"
+        },
+        "signInStep": "Inicia sesión en Google",
+        "opening": "Google se abre en una pestaña nueva",
+        "open": "Iniciar sesión con Google",
+        "openAgain": "Abrir Google de nuevo",
+        "newLink": "Obtener un enlace nuevo",
+        "pasteStep": "Pega el código",
+        "checkingCode": "Comprobando el código…",
+        "codeAccepted": "Código aceptado",
+        "codePlaceholder": "Código de Google",
+        "paste": "Pegar",
+        "pasteHint": "Pégalo en el campo con ⌘V o Ctrl+V.",
+        "freeTier": "Con la cuota gratuita de Antigravity. Google AI Pro y Ultra se usan con una cuenta de Google personal."
     }
 }

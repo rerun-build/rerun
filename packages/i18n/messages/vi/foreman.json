@@ -84,7 +84,7 @@
             },
             "ai_provider": {
                 "title": "Kết nối gói AI của bạn",
-                "description": "Claude, ChatGPT, SuperGrok hoặc API key của riêng bạn."
+                "description": "Claude, ChatGPT, SuperGrok, Google AI hoặc API key của riêng bạn."
             },
             "invite": {
                 "title": "Mời một đồng đội",
@@ -111,7 +111,7 @@
         },
         "prompts": {
             "first_agent": "Giúp tôi tạo coworker đầu tiên",
-            "ai_provider": "Giúp tôi kết nối gói Claude, ChatGPT hoặc SuperGrok, hoặc một API key",
+            "ai_provider": "Giúp tôi kết nối gói Claude, ChatGPT, SuperGrok hoặc Google AI, hoặc một API key",
             "invite": "Giúp tôi mời một đồng đội vào workspace",
             "schedule": "Đặt lịch một tác vụ lặp lại cho một coworker của tôi"
         }
