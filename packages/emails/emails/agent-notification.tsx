@@ -1,7 +1,7 @@
 import { CoworkerMessage, type CoworkerMessageProps } from "../components/CoworkerMessage";
 import { emailTranslator, type EmailTranslator } from "../i18n";
 
-// What a coworker waits on someone for. A run that broke has its own RunFailed template.
+// What a coworker waits on someone for.
 export type AgentNotificationKind = "question" | "approval" | "connector";
 
 export interface AgentNotificationProps extends CoworkerMessageProps {

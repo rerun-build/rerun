@@ -238,7 +238,7 @@
         "coworkerTitle": "Notificaciones de coworkers",
         "email": {
             "label": "Email",
-            "description": "Cuando un coworker te necesita o falla mientras no estás. Un email por incidente, nunca más de 3 al día."
+            "description": "Cuando un coworker te necesita mientras no estás. Un email por incidente, nunca más de 3 al día."
         },
         "saveFailed": "No se pudieron guardar las preferencias",
         "saving": "Guardando…",

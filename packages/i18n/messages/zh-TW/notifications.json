@@ -238,7 +238,7 @@
         "coworkerTitle": "同事通知",
         "email": {
             "label": "電子郵件",
-            "description": "在您離開時，同事需要您或發生故障。每個事件一封郵件，每天最多 3 封。"
+            "description": "在您離開時，同事需要您。每個事件一封郵件，每天最多 3 封。"
         },
         "saveFailed": "無法儲存偏好設定",
         "saving": "儲存中…",

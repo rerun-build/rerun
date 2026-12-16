@@ -182,11 +182,9 @@ export function sendTrialEndingEmail(
 
 export function sendTrialFinalNoticeEmail(
     recipient: Recipient,
-    input: { hasCard: boolean; workspaceName: string | null; trialEndsLabel: string; pausedLabel: string; keptUntilLabel: string; billingUrl: string; boardUrl?: string },
+    input: { workspaceName: string | null; trialEndsLabel: string; pausedLabel: string; keptUntilLabel: string; billingUrl: string; boardUrl?: string },
 ): Promise<SendEmailResult> {
-    const t = translatorFor(recipient)
-    const subject = input.hasCard ? t('subjects.trialFinalNoticeCard') : t('subjects.trialFinalNoticeNoCard')
-    return deliver(recipient, 'trial_ending_2h', subject, React.createElement(TrialFinalNotice, { ...input, ...frameOf(recipient) }))
+    return deliver(recipient, 'trial_ending_2h', translatorFor(recipient)('subjects.trialFinalNoticeNoCard'), React.createElement(TrialFinalNotice, { ...input, ...frameOf(recipient) }))
 }
 
 export function sendTrialEndedEmail(
@@ -265,8 +263,8 @@ export function sendUsageDropEmail(recipient: Recipient, input: { firstName: str
     return deliver(recipient, 'usage_drop', translatorFor(recipient)('subjects.usageDrop'), React.createElement(UsageDrop, { ...input, ...frameOf(recipient) }))
 }
 
-const AGENCY_KEYS: Record<AgencyWhiteLabelVariant, LifecycleSequenceKey> = { intro: 'agency_white_label', followup: 'agency_white_label_followup', cancelled: 'agency_cancelled' }
-const AGENCY_SUBJECTS = { intro: 'subjects.agencyWhiteLabelIntro', followup: 'subjects.agencyWhiteLabelFollowup', cancelled: 'subjects.agencyWhiteLabelCancelled' } as const
+const AGENCY_KEYS: Record<AgencyWhiteLabelVariant, LifecycleSequenceKey> = { intro: 'agency_white_label', cancelled: 'agency_cancelled' }
+const AGENCY_SUBJECTS = { intro: 'subjects.agencyWhiteLabelIntro', cancelled: 'subjects.agencyWhiteLabelCancelled' } as const
 
 export function sendAgencyWhiteLabelEmail(
     recipient: Recipient,

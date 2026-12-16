@@ -49,7 +49,6 @@
         "automateAgent": "Lăsați coworkerul dumneavoastră să lucreze pe pilot automat, fără dumneavoastră",
         "trialStarted": "Perioada de probă {brand} de {trialDays, plural, one {# zi} few {# zile} other {# de zile}} este activă",
         "trialEnding": "{daysLeft, plural, =1 {Perioada de probă {brand} se încheie mâine} one {Perioada de probă {brand} se încheie în # zi} few {Perioada de probă {brand} se încheie în # zile} other {Perioada de probă {brand} se încheie în # de zile}}",
-        "trialFinalNoticeCard": "Planul {brand} începe în 2 ore",
         "trialFinalNoticeNoCard": "Perioada de probă {brand} se încheie în 2 ore, adăugați un card pentru ca coworkerii să continue să ruleze",
         "trialEndedPaymentFailed": "Prima plată {brand} a eșuat, spațiul de lucru va fi pus pe pauză în 24 de ore",
         "trialEndedNoCard": "Perioada de probă {brand} s-a încheiat, spațiul de lucru va fi pus pe pauză în 2 ore",
@@ -77,7 +76,6 @@
         "usageReview": "{months} luni de {brand}: ce au făcut coworkerii dumneavoastră",
         "usageDrop": "Ce au făcut luna aceasta coworkerii dumneavoastră din {brand}",
         "agencyWhiteLabelIntro": "Descoperiți {brand} White Label: vindeți agenți AI clienților dumneavoastră",
-        "agencyWhiteLabelFollowup": "Nu mai recreați agenți AI pentru fiecare client",
         "agencyWhiteLabelCancelled": "Înainte să plecați: ar putea {brand} White Label să vi se potrivească?",
         "trustpilotInvite": "Părerea dumneavoastră despre {brand} ne-ar ajuta enorm",
         "connectToolAny": "Conectați LinkedIn și WhatsApp la {brand} ca să lucreze coworkerii dumneavoastră în ele",
@@ -142,10 +140,6 @@
         "alone": "Sunteți în continuare singura persoană din acest spațiu de lucru, iar <strong>{agentName}</strong> lucrează doar pentru dumneavoastră.",
         "free": "Membrii invitați sunt gratuiți: vorbesc cu aceiași coworkeri, le dau sarcini și aprobă ce urmează să facă.",
         "dayOnUs": "Invitarea unui coleg adaugă o zi gratuită la perioada de probă."
-    },
-    "runFailed": {
-        "heading": "{agentName} s-a oprit din cauza unei erori",
-        "button": "Vedeți ce nu a mers"
     },
     "budgetExhausted": {
         "heading": "Ați rămas fără credite {brand}",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "Planul {brand} începe la {date}",
         "previewNoCard": "Adăugați un card înainte de {date} pentru ca coworkerii {brand} să continue să ruleze",
         "heading": "Perioada de probă se încheie în 2 ore",
-        "bodyCard": "Perioada de probă pentru <strong>{workspace}</strong> se încheie la <strong>{date}</strong>. Atunci începe planul, iar cardul înregistrat este debitat pentru prima lună. Coworkerii continuă să ruleze, nu trebuie să faceți nimic.",
         "noCard": "Perioada de probă pentru <strong>{workspace}</strong> se încheie la <strong>{date}</strong> și nu aveți niciun card înregistrat.",
         "noCardPause": "Fără un plan, coworkerii se opresc la sfârșitul perioadei de probă, iar spațiul de lucru este <strong>pus pe pauză la {pausedAt}</strong>. Nu se șterge nimic: coworkerii și tot ce știu sunt salvate până pe {keptUntil}, iar un abonament readuce totul exact cum l-ați lăsat.",
-        "buttonCard": "Verificați planul",
-        "buttonNoCard": "Activați planul",
-        "footnoteCard": "Nu intenționați să continuați? Anulați înainte de {date} din Facturare, în meniul spațiului de lucru, iar cardul nu va fi debitat."
+        "buttonNoCard": "Activați planul"
     },
     "trialStarted": {
         "preview": "Perioada de probă {brand} de {trialDays, plural, one {# zi} few {# zile} other {# de zile}} este activă",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}, coworkerii dumneavoastră pentru clienții dumneavoastră, sub brandul dumneavoastră",
             "body": "Cu white label, fiecare dintre clienții dumneavoastră primește un spațiu de lucru propriu, cu coworkerii lui, sub numele și logoul dumneavoastră. Începe de la 5 spații de lucru pentru clienți, cu probă gratuită.",
             "video": "<video>Priviți: agenți AI white label sub propriul brand</video>"
-        },
-        "followup": {
-            "preview": "Creați un coworker o singură dată, oferiți-l fiecărui client",
-            "heading": "Nu mai recreați agenți AI pentru fiecare client",
-            "headingNamed": "{firstName}, nu mai recreați agenți AI pentru fiecare client",
-            "body": "Creați un coworker o singură dată, apoi oferiți-l fiecărui client într-un spațiu de lucru propriu, sub brandul dumneavoastră. White label începe de la 5 spații de lucru pentru clienți, fără perioadă de probă.",
-            "video": "<video>Priviți: nu mai recreați agenți AI pentru fiecare client</video>"
         },
         "cancelled": {
             "preview": "Dacă ați creat coworkeri pentru clienți",

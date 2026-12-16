@@ -1,6 +1,5 @@
 import AccountSignedOut from "../../emails/account-signed-out";
 import AgentNotification from "../../emails/agent-notification";
-import RunFailed from "../../emails/run-failed";
 import { alertSampleUrl } from "../../assets";
 import { type EmailPreview, APP_URL, CREW, NOTIFICATION } from "./shared";
 
@@ -80,32 +79,6 @@ export const COWORKER_ALERT_PREVIEWS: EmailPreview[] = [
         agentName="Inbox Triage"
         kind="connector"
         message="Set up an app"
-      />
-    ),
-  },
-  {
-    id: "run-failed",
-    group: "Run failed",
-    label: "Stopped on an error",
-    element: (
-      <RunFailed
-        {...NOTIFICATION}
-        agentName="Weekly Report"
-        message="The Google Sheets token expired."
-        reason="You follow Weekly Report's scheduled tasks."
-        boardUrl={alertSampleUrl("failed")}
-      />
-    ),
-  },
-  {
-    id: "run-failed/no-capture",
-    group: "Run failed",
-    label: "Without a capture",
-    element: (
-      <RunFailed
-        agentName="Weekly Report"
-        message="The Google Sheets token expired."
-        appUrl={APP_URL}
       />
     ),
   },

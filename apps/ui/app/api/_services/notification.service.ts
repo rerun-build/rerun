@@ -11,7 +11,6 @@ import { brandAppUrl, brandNotificationUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { seedSessionTitle } from '@/lib/chat/session-title'
 import type { NotificationPayload } from '@/lib/engine/types'
-import { suppressesErrorEmail } from '@/lib/notifications/budget-notice'
 import { recipientLocale } from '@/lib/i18n/recipient-locale'
 import { ALERT_STATE_OF_KIND, awaitedApp, holdsARun, incidentMessage, opensConversation } from '@/lib/notifications/incident-email'
 import { incidentKeyFor, resolvedIncidentKeysFor } from '@/lib/notifications/incidents'
@@ -19,7 +18,7 @@ import { agentReplyOf, automatedRunOutcome, automatedRunReport, completionStatus
 import { coworkerRuleOf, normalizeNotificationPrefs } from '@/lib/notifications/prefs'
 import { isPresent } from '@/lib/notifications/presence'
 import { emailReasonSentence } from '@/lib/notifications/reason-copy'
-import { computeRecipients, isUrgentKind, needsOwnerFollow, wantsIncidentEmail, type IncidentKind, type NotificationReason, type NotificationRecipients, type RoutedEvent, type RoutedMember } from '@/lib/notifications/routing'
+import { computeRecipients, isEmailedKind, needsOwnerFollow, wantsIncidentEmail, type EmailedKind, type IncidentKind, type NotificationReason, type NotificationRecipients, type RoutedEvent, type RoutedMember } from '@/lib/notifications/routing'
 import { loadEmailRecipient } from '@/lib/email/recipient'
 import { translatorFor } from '@/lib/i18n/server-translator'
 import { coworkerAlertBoard } from '@/lib/og/alert-crew'
@@ -32,7 +31,7 @@ import { selectMany, selectMaybeSingle } from '@/supabase/supabase-helpers'
 import { toJson } from '@rerun/db/json'
 import { alertSignedOutAccounts, closeReconnectedAccounts } from './ai-account-alert.service'
 import { ensureSessionRow } from './chat.service'
-import { attempted, failureAlreadyEmailed, sendWithinCap } from './email-cap.service'
+import { attempted, sendWithinCap } from './email-cap.service'
 import { recordAgentReply } from './session-preview.service'
 import { alertOnRunEnd } from './run-alert.service'
 import { participantIdOf, recordSessionParticipant } from './notification-audience.service'
@@ -435,9 +434,7 @@ async function emailIncidents(supabase: ServiceRoleClient, context: IncidentCont
             return
         }
         const { kind } = notification
-        if (!isUrgentKind(kind) || !holdsARun(notification)) return
-        // A failure that has an alert of its own keeps its in-app row but never emails per occurrence.
-        if (suppressesErrorEmail(kind, notification.metadata)) return
+        if (!isEmailedKind(kind) || !holdsARun(notification)) return
 
         const prefsOf = new Map(context.members.map(m => [m.id, m.prefs]))
         const wanting = Object.entries(context.recipients).flatMap(([userId, reason]) => (wantsIncidentEmail(prefsOf.get(userId), reason, kind, context.agentId) ? [{ userId, reason }] : []))
@@ -459,13 +456,11 @@ async function emailIncidents(supabase: ServiceRoleClient, context: IncidentCont
     }
 }
 
-type IncidentEmail = { kind: IncidentKind; key: string; userId: string; reason: NotificationReason; now: Date; content: () => Promise<IncidentContent>; brand: Brand }
+type IncidentEmail = { kind: EmailedKind; key: string; userId: string; reason: NotificationReason; now: Date; content: () => Promise<IncidentContent>; brand: Brand }
 
 async function emailIncident(supabase: ServiceRoleClient, context: IncidentContext, { kind, key, userId, reason, now, content, brand }: IncidentEmail): Promise<void> {
     const recipient = await loadEmailRecipient(supabase, userId)
     if (!recipient) return
-    const failureOf = kind === 'error' ? context.notification.agentId : undefined
-    if (failureOf && (await failureAlreadyEmailed(supabase, { userId, workspaceId: context.workspaceId, agentId: failureOf, now }))) return
     const { data: opened, error } = await supabase.rpc('open_notification_incident', { p_user_id: userId, p_source_key: key })
     if (error) throw new Error(error.message)
     if (!opened) return
@@ -494,7 +489,7 @@ async function emailIncident(supabase: ServiceRoleClient, context: IncidentConte
         })
         return ok
     }
-    if (!(await attempted(() => sendWithinCap(supabase, { notificationId: context.notificationId, workspaceId: context.workspaceId, kind, key, userId, now, failureOf }, send)))) await dropIncident(supabase, userId, key)
+    if (!(await attempted(() => sendWithinCap(supabase, { notificationId: context.notificationId, workspaceId: context.workspaceId, kind, key, userId, now }, send)))) await dropIncident(supabase, userId, key)
 }
 
 async function resolveIncidents(supabase: ServiceRoleClient, keys: string[]): Promise<void> {

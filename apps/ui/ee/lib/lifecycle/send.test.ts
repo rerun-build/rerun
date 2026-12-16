@@ -428,6 +428,24 @@ describe('deliverLifecycleEmail', () => {
         expect(emails.sendTrialFinalNoticeEmail).not.toHaveBeenCalled()
     })
 
+    it('sends no final notice to a trial Stripe holds a card for', async () => {
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: 'pm_1' } } as never)
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)
+
+        await expect(deliver(input('trial_ending_2h', { snapshot: { trialEndsAt: new Date(NOW.getTime() + HOUR) } }))).resolves.toEqual({ sent: false, reason: 'card on file' })
+
+        expect(emails.sendTrialFinalNoticeEmail).not.toHaveBeenCalled()
+    })
+
+    it('sends the final notice to a trial without a card', async () => {
+        vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: null } } as never)
+        vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [{ default_payment_method: null }] } as never)
+
+        await deliver(input('trial_ending_2h', { snapshot: { trialEndsAt: new Date(NOW.getTime() + HOUR) } }))
+
+        expect(emails.sendTrialFinalNoticeEmail).toHaveBeenCalledWith(expect.anything(), expect.not.objectContaining({ hasCard: expect.anything() }))
+    })
+
     it('reminds a trial with a card the day before, with the time and the amount of the first charge', async () => {
         vi.mocked(stripe.customers.retrieve).mockResolvedValue({ invoice_settings: { default_payment_method: 'pm_1' } } as never)
         vi.mocked(stripe.subscriptions.list).mockResolvedValue({ data: [] } as never)

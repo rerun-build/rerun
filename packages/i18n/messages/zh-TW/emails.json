@@ -49,7 +49,6 @@
         "automateAgent": "讓您的同事自動運作，無需您在場",
         "trialStarted": "您的 {trialDays} 天 {brand} 試用已啟用",
         "trialEnding": "{daysLeft, plural, =1 {您的 {brand} 試用將於明天結束} other {您的 {brand} 試用將於 # 天後結束}}",
-        "trialFinalNoticeCard": "您的 {brand} 方案將於 2 小時後開始",
         "trialFinalNoticeNoCard": "您的 {brand} 試用將於 2 小時後結束，請新增信用卡讓同事繼續執行",
         "trialEndedPaymentFailed": "您的首次 {brand} 付款失敗，工作區將於 24 小時後暫停",
         "trialEndedNoCard": "您的 {brand} 試用已結束，工作區將於 2 小時後暫停",
@@ -77,7 +76,6 @@
         "usageReview": "{months} 個月的 {brand}：您的同事做了什麼",
         "usageDrop": "本月您的 {brand} 同事做了什麼",
         "agencyWhiteLabelIntro": "認識 {brand} White Label：向您的客戶銷售 AI 代理",
-        "agencyWhiteLabelFollowup": "別再為每個客戶重新建立 AI 代理",
         "agencyWhiteLabelCancelled": "離開之前：{brand} White Label 適合您嗎？",
         "trustpilotInvite": "您對 {brand} 的意見對我們幫助很大",
         "connectToolAny": "把 LinkedIn 和 WhatsApp 連結到 {brand}，讓您的同事在其中工作",
@@ -142,10 +140,6 @@
         "alone": "這個工作區裡仍然只有您一個人，<strong>{agentName}</strong> 只為您一個人工作。",
         "free": "受邀成員免費：他們和同樣的同事對話，交付任務給他們，並核准他們即將執行的操作。",
         "dayOnUs": "邀請一位隊友，試用期可額外增加一天。"
-    },
-    "runFailed": {
-        "heading": "{agentName} 因錯誤而停止",
-        "button": "查看出錯的地方"
     },
     "budgetExhausted": {
         "heading": "您的 {brand} 點數已用完",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "您的 {brand} 方案將於 {date} 開始",
         "previewNoCard": "請在 {date} 前新增信用卡，讓您的 {brand} 同事繼續執行",
         "heading": "您的試用將於 2 小時後結束",
-        "bodyCard": "<strong>{workspace}</strong> 的試用將於 <strong>{date}</strong> 結束。屆時您的方案會開始，並向已登記的信用卡收取第一個月的費用。您的同事會繼續執行，您不需要做任何事。",
         "noCard": "<strong>{workspace}</strong> 的試用將於 <strong>{date}</strong> 結束，而目前沒有登記信用卡。",
         "noCardPause": "如果沒有方案，您的同事會在試用結束時停止，工作區也會<strong>於 {pausedAt} 暫停</strong>。不會刪除任何內容：您的同事和他們所知道的一切都會保留至 {keptUntil}，訂閱即可完全恢復成您離開時的樣子。",
-        "buttonCard": "檢視我的方案",
-        "buttonNoCard": "開始我的方案",
-        "footnoteCard": "不打算繼續嗎？請在 {date} 前從工作區選單的「帳單」取消，就不會向您的信用卡收費。"
+        "buttonNoCard": "開始我的方案"
     },
     "trialStarted": {
         "preview": "您的 {trialDays} 天 {brand} 試用已啟用",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}，您的同事服務您的客戶，用您的品牌",
             "body": "有了白標，您的每個客戶都有自己的工作區和同事，使用您的名稱和標誌。從 5 個客戶工作區起，含免費試用。",
             "video": "<video>觀看：用您自己的品牌提供白標 AI 代理</video>"
-        },
-        "followup": {
-            "preview": "建立一次同事，交給每個客戶",
-            "heading": "別再為每個客戶重新建立 AI 代理",
-            "headingNamed": "{firstName}，別再為每個客戶重新建立 AI 代理",
-            "body": "只需建立一次同事，再把它交給每個客戶，放在各自的工作區裡，用您的品牌。白標從 5 個客戶工作區起，沒有試用。",
-            "video": "<video>觀看：別再為每個客戶重新建立 AI 代理</video>"
         },
         "cancelled": {
             "preview": "如果您曾為客戶建立同事",

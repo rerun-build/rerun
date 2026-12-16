@@ -8,12 +8,8 @@ import type { Brand } from "@rerun/contracts";
 import { emailTranslator, type EmailLocale } from "../i18n";
 import { text } from "../theme";
 
+/** Two hours before the end of a trial with no card on file: what stops, and what is kept. */
 export interface TrialFinalNoticeProps {
-  /**
-   * Whether Stripe holds a card for this trial. The two readers are in opposite situations: one is
-   * about to be charged and must not be told their workspace is pausing, the other is about to see it paused.
-   */
-  hasCard: boolean;
   workspaceName: string | null;
   /** "12 March, 14:00 UTC", preformatted. */
   trialEndsLabel: string;
@@ -31,7 +27,6 @@ export interface TrialFinalNoticeProps {
 }
 
 export default function TrialFinalNotice({
-  hasCard,
   workspaceName,
   trialEndsLabel,
   pausedLabel,
@@ -48,11 +43,7 @@ export default function TrialFinalNotice({
 
   return (
     <Layout
-      preview={
-        hasCard
-          ? t("trialFinalNotice.previewCard", { date: trialEndsLabel })
-          : t("trialFinalNotice.previewNoCard", { date: trialEndsLabel })
-      }
+      preview={t("trialFinalNotice.previewNoCard", { date: trialEndsLabel })}
       hero={{ scene: "trial-ending", board: boardUrl }}
       appUrl={appUrl}
       unsubscribeUrl={unsubscribeUrl}
@@ -60,20 +51,12 @@ export default function TrialFinalNotice({
       brand={brand}
     >
       <Heading style={text.heading}>{t("trialFinalNotice.heading")}</Heading>
-      {hasCard ? (
-        <Text style={text.paragraph}>
-          {t.rich("trialFinalNotice.bodyCard", { workspace, date: trialEndsLabel, strong })}
-        </Text>
-      ) : (
-        <>
-          <Text style={text.paragraph}>
-            {t.rich("trialFinalNotice.noCard", { workspace, date: trialEndsLabel, strong })}
-          </Text>
-          <Text style={text.paragraph}>
-            {t.rich("trialFinalNotice.noCardPause", { pausedAt: pausedLabel, keptUntil: keptUntilLabel, strong })}
-          </Text>
-        </>
-      )}
+      <Text style={text.paragraph}>
+        {t.rich("trialFinalNotice.noCard", { workspace, date: trialEndsLabel, strong })}
+      </Text>
+      <Text style={text.paragraph}>
+        {t.rich("trialFinalNotice.noCardPause", { pausedAt: pausedLabel, keptUntil: keptUntilLabel, strong })}
+      </Text>
 
       <Section style={meta}>
         <MetaTable
@@ -81,27 +64,21 @@ export default function TrialFinalNotice({
           rows={[
             { label: t("common.meta.workspace"), value: workspace },
             { label: t("common.meta.trialEnds"), value: trialEndsLabel },
-            ...(hasCard ? [] : [{ label: t("common.meta.workspacePaused"), value: pausedLabel }]),
+            { label: t("common.meta.workspacePaused"), value: pausedLabel },
           ]}
         />
       </Section>
 
       <Section style={cta}>
         <Button brand={brand} href={billingUrl}>
-          {hasCard ? t("trialFinalNotice.buttonCard") : t("trialFinalNotice.buttonNoCard")}
+          {t("trialFinalNotice.buttonNoCard")}
         </Button>
       </Section>
-      {hasCard ? (
-        <Text style={text.footnote}>
-          {t("trialFinalNotice.footnoteCard", { date: trialEndsLabel })}
-        </Text>
-      ) : null}
     </Layout>
   );
 }
 
 TrialFinalNotice.PreviewProps = {
-  hasCard: false,
   workspaceName: "Acme",
   trialEndsLabel: "12 March, 14:00 UTC",
   pausedLabel: "12 March, 16:00 UTC",

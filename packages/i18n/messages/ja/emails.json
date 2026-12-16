@@ -49,7 +49,6 @@
         "automateAgent": "コワーカーに自動運転で働いてもらいましょう。あなたがいなくても",
         "trialStarted": "{brand}の{trialDays}日間トライアルが有効になりました",
         "trialEnding": "{daysLeft, plural, =1 {{brand}のトライアルは明日終了します} other {{brand}のトライアルは#日後に終了します}}",
-        "trialFinalNoticeCard": "{brand}のプランが2時間後に始まります",
         "trialFinalNoticeNoCard": "{brand}のトライアルは2時間後に終了します。コワーカーを動かし続けるにはカードを追加してください",
         "trialEndedPaymentFailed": "{brand}の初回のお支払いに失敗しました。ワークスペースは24時間後に一時停止されます",
         "trialEndedNoCard": "{brand}のトライアルが終了しました。ワークスペースは2時間後に一時停止されます",
@@ -77,7 +76,6 @@
         "usageReview": "{months}か月の{brand}：コワーカーがしてくれたこと",
         "usageDrop": "今月、{brand}のコワーカーがしてくれたこと",
         "agencyWhiteLabelIntro": "{brand} White Labelのご紹介：お客様にAIエージェントを販売",
-        "agencyWhiteLabelFollowup": "お客様ごとにAIエージェントを作り直すのは、もうやめましょう",
         "agencyWhiteLabelCancelled": "お帰りになる前に：{brand} White Labelは合いそうですか？",
         "trustpilotInvite": "{brand}についてのご意見が、私たちの大きな助けになります",
         "connectToolAny": "LinkedInとWhatsAppを{brand}に接続して、コワーカーがその中で働けるようにしましょう",
@@ -142,10 +140,6 @@
         "alone": "このワークスペースにはまだあなた一人だけで、<strong>{agentName}</strong>もあなた専用で働いています。",
         "free": "招待されたメンバーは無料です。同じコワーカーと話し、タスクを任せ、これから行うことを承認できます。",
         "dayOnUs": "チームメイトを招待すると、トライアルが1日延びます。"
-    },
-    "runFailed": {
-        "heading": "{agentName}がエラーで停止しました",
-        "button": "原因を確認"
     },
     "budgetExhausted": {
         "heading": "{brand}のクレジットがなくなりました",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "{brand}のプランは{date}に始まります",
         "previewNoCard": "{brand}のコワーカーを動かし続けるには、{date}までにカードを追加してください",
         "heading": "トライアルは2時間後に終了します",
-        "bodyCard": "<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了します。その時点でプランが始まり、登録済みのカードに最初の1か月分が請求されます。コワーカーは動き続けるので、何もする必要はありません。",
         "noCard": "<strong>{workspace}</strong>のトライアルは<strong>{date}</strong>に終了しますが、カードが登録されていません。",
         "noCardPause": "プランがない場合、トライアル終了時にコワーカーは停止し、ワークスペースは<strong>{pausedAt}に一時停止</strong>されます。データは削除されません。コワーカーとその知識は{keptUntil}まで保存され、登録すれば離れたときのままの状態ですべて戻ります。",
-        "buttonCard": "プランを確認",
-        "buttonNoCard": "プランを開始",
-        "footnoteCard": "続ける予定はありませんか？{date}までにワークスペースメニューの「請求」から解約すれば、カードに請求されません。"
+        "buttonNoCard": "プランを開始"
     },
     "trialStarted": {
         "preview": "{brand}の{trialDays}日間トライアルが有効になりました",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}さん、あなたのコワーカーを、お客様に、あなたのブランドで",
             "body": "ホワイトラベルなら、お客様ごとに専用のワークスペースとコワーカーを、あなたの名前とロゴで提供できます。お客様ワークスペース5つから、無料トライアル付きで始まります。",
             "video": "<video>動画：あなた自身のブランドで使えるホワイトラベルのAIエージェント</video>"
-        },
-        "followup": {
-            "preview": "コワーカーを1回作って、すべてのお客様に渡す",
-            "heading": "お客様ごとにAIエージェントを作り直すのは、もうやめましょう",
-            "headingNamed": "{firstName}さん、お客様ごとにAIエージェントを作り直すのは、もうやめましょう",
-            "body": "コワーカーを1回作ったら、お客様ごとの専用ワークスペースで、あなたのブランドのまま渡せます。ホワイトラベルはお客様ワークスペース5つから、トライアルなしで始まります。",
-            "video": "<video>動画：お客様ごとにAIエージェントを作り直すのは、もうやめましょう</video>"
         },
         "cancelled": {
             "preview": "お客様向けにコワーカーを作っていたなら",

@@ -11,7 +11,6 @@ const AGENCY: Brand = { ...RERUN_BRAND, organizationId: 'org', name: 'Nordlys', 
 
 const EMAILS: [string, (brand?: Brand) => Promise<unknown>][] = [
     ['a notification', brand => sendNotificationEmail({ to: 'ada@acme.com', kind: 'question', agentName: 'Atlas', message: 'Which one?', brand })],
-    ['a failed run', brand => sendNotificationEmail({ to: 'ada@acme.com', kind: 'error', agentName: 'Atlas', message: 'It broke', brand })],
     ['the end of the credit', brand => sendBudgetExhaustedEmail({ to: 'ada@acme.com', workspaceName: 'Acme', creditsUrl: 'https://app.example/?billing=1', brand })],
     ['a signed-out account', brand => sendAccountSignedOutEmail({ to: 'ada@acme.com', kind: 'subscription', account: 'Claude', coworkers: ['Atlas'], workspaceName: 'Acme', reconnectUrl: 'https://app.example/?reconnect=1', brand })],
     ['an invitation', brand => sendWorkspaceInviteEmail({ to: 'ada@acme.com', workspaceName: 'Acme', inviteUrl: 'https://agents.nordlys.no/invite/x', brand })],

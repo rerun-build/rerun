@@ -14,7 +14,6 @@ import type { LifecycleSnapshot } from './decide'
 import type { WorkspaceRow } from './discovery'
 import {
     AGENCY_CANCELLED_AFTER_MS,
-    AGENCY_FOLLOWUP_AFTER_MS,
     AGENCY_WHITE_LABEL_AFTER_MS,
     LIFECYCLE_SEQUENCES,
     REFERRAL_INVITE_AFTER_MS,
@@ -178,7 +177,6 @@ export async function findCustomerCandidates(supabase: Client, now: Date): Promi
         findSubscribersOfAMonth(supabase, now),
         findSignedUpWithin(supabase, now, [
             { fromMs: AGENCY_WHITE_LABEL_AFTER_MS, toMs: AGENCY_WHITE_LABEL_AFTER_MS + LIFECYCLE_SEQUENCES.agency_white_label.maxAgeMs },
-            { fromMs: AGENCY_FOLLOWUP_AFTER_MS, toMs: AGENCY_FOLLOWUP_AFTER_MS + LIFECYCLE_SEQUENCES.agency_white_label_followup.maxAgeMs },
         ]),
         findCancelRequested(supabase, now),
     ])

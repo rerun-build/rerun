@@ -287,6 +287,9 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             const trialEndsAt = snapshot.trialEndsAt
             const hasCard = await trialHasCard(workspace?.stripe_customer_id ?? null)
             if (hasCard === null) return { skip: 'payment method unknown' }
+            // Two hours before the charge, someone with a card has nothing left to do: only a trial
+            // without one hears from it.
+            if (hasCard) return { skip: 'card on file' }
             // `trial_ended` goes out on the first sweep after the deadline and the grace runs from
             // that send, so this is the earliest the workspace can be paused.
             const pausedAt = new Date(trialEndsAt.getTime() + BOX_DELETION_GRACE_MS)
@@ -294,7 +297,6 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
             return {
                 send: () =>
                     sendTrialFinalNoticeEmail(to, {
-                        hasCard,
                         workspaceName: workspace?.name ?? null,
                         trialEndsLabel: timeLabel(trialEndsAt),
                         pausedLabel: timeLabel(pausedAt),
@@ -431,7 +433,6 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'usage_review_12m':
         case 'usage_drop':
         case 'agency_white_label':
-        case 'agency_white_label_followup':
         case 'agency_cancelled':
         case 'trustpilot_invite':
             return buildCustomerEmail(supabase, candidate.sequenceKey, { snapshot, workspace, now, recipient, to, appUrl, billingUrl, brand, banner, templates: input.templates ?? (() => loadRecommendCandidates(supabase)) })

@@ -8,7 +8,6 @@ import { subjectEmailAt, type TrialCalendarFacts } from './trial-calendar'
 import {
     ACTIVATION_SEQUENCES,
     AGENCY_CANCELLED_AFTER_MS,
-    AGENCY_FOLLOWUP_AFTER_MS,
     AGENCY_WHITE_LABEL_AFTER_MS,
     ARCHIVE_EXPIRING_LEAD_MS,
     CONNECT_AI_AFTER_MS,
@@ -175,11 +174,6 @@ function alreadySent(snapshot: LifecycleSnapshot, key: LifecycleSequenceKey, age
     return snapshot.sent.some(sent => sent.sequenceKey === key && (scope !== 'agent' || sent.agentId === agentId))
 }
 
-// The email to an agency that cancels takes the place of the second video: one of the two, never both.
-function agencyAlreadyCancelled(snapshot: LifecycleSnapshot): boolean {
-    return snapshot.sent.some(sent => sent.sequenceKey === 'agency_cancelled' && sent.recipientId === snapshot.userId)
-}
-
 // Nothing stores how many invoices a plan paid: the second payment of a monthly plan is taken to be
 // its first renewal, a month after `first_paid_at`, which a plan still billed then has gone through.
 function trustpilotAt(snapshot: LifecycleSnapshot): Date | null {
@@ -240,6 +234,9 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'trial_ending_3d':
             return trialEndingRung(snapshot, now, TRIAL_ENDING_LEAD_MS)
         case 'trial_ending_2h':
+            // Only a trial without a card hears from it: two hours before the charge, a card has
+            // nothing left to do (send.ts checks Stripe again).
+            if (snapshot.stepsDone.has('payment_method')) return null
             return trialEndingRung(snapshot, now, TRIAL_FINAL_NOTICE_LEAD_MS)
         case 'trial_ended': {
             // `trialLapsed` rather than "not entitled": a declined first charge leaves the workspace
@@ -336,14 +333,8 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             if (!snapshot.agencySignal || !snapshot.isFounder || !snapshot.signedUpAt || snapshot.inOrganization) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.signedUpAt.getTime() + AGENCY_WHITE_LABEL_AFTER_MS) }
         }
-        // Opened links are not tracked: an organization started is what says the first one landed.
-        case 'agency_white_label_followup': {
-            if (!snapshot.agencySignal || !snapshot.isFounder || !snapshot.signedUpAt || snapshot.inOrganization || snapshot.cancelRequestedAt || agencyAlreadyCancelled(snapshot)) return null
-            return { agentId: null, agentName: null, at: new Date(snapshot.signedUpAt.getTime() + AGENCY_FOLLOWUP_AFTER_MS) }
-        }
         case 'agency_cancelled': {
             if (!snapshot.agencySignal || !snapshot.isFounder || !snapshot.cancelRequestedAt || !snapshot.subscriptionCancelAt || snapshot.inOrganization) return null
-            if (snapshot.sent.some(sent => sent.sequenceKey === 'agency_white_label_followup' && sent.recipientId === snapshot.userId)) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.cancelRequestedAt.getTime() + AGENCY_CANCELLED_AFTER_MS) }
         }
         case 'trustpilot_invite': {

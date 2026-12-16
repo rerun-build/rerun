@@ -277,6 +277,10 @@ describe('the end-of-access rungs', () => {
         expect(pickLifecycleEmail(snapshot({ trialEndsAt: ahead(HOUR), subscriptionPaid: true }), NOW)).toBeNull()
     })
 
+    it('says nothing two hours out to a trial with a card', () => {
+        expect(pickLifecycleEmail(snapshot({ trialEndsAt: ahead(HOUR), stepsDone: new Set(['payment_method']) }), NOW)).toBeNull()
+    })
+
     // Right after the deadline a card-backed trial reads `active` with nothing paid while Stripe
     // prepares the first charge. It has not lapsed, and must not be told its workspace is going.
     it('waits for the first charge before calling a trial over', () => {
@@ -719,18 +723,10 @@ describe('the agency emails', () => {
         expect(pickLifecycleEmail(agency({ inOrganization: true }), NOW)).toBeNull()
     })
 
-    it('follows up a week later unless an organization was started or the plan is being cancelled', () => {
-        const followUp = agency({ signedUpAt: ago(14 * DAY + HOUR), sent: [sent('agency_white_label', { sentAt: ago(7 * DAY) })] })
-        expect(pickLifecycleEmail(followUp, NOW)?.sequenceKey).toBe('agency_white_label_followup')
-        expect(pickLifecycleEmail({ ...followUp, inOrganization: true }, NOW)).toBeNull()
-        expect(pickLifecycleEmail({ ...followUp, cancelRequestedAt: ago(DAY), subscriptionCancelAt: ahead(10 * DAY) }, NOW)).toBeNull()
-    })
-
-    it('writes once three days after the founder asked to cancel, in place of the follow-up', () => {
+    it('writes once three days after the founder asked to cancel', () => {
         const cancelling = agency({ signedUpAt: ago(40 * DAY), cancelRequestedAt: ago(3 * DAY + HOUR), subscriptionCancelAt: ahead(10 * DAY), subscriptionPaid: true })
         expect(pickLifecycleEmail(cancelling, NOW)?.sequenceKey).toBe('agency_cancelled')
         expect(pickLifecycleEmail({ ...cancelling, isFounder: false }, NOW)).toBeNull()
-        expect(pickLifecycleEmail({ ...cancelling, sent: [sent('agency_white_label_followup', { sentAt: ago(20 * DAY) })] }, NOW)).toBeNull()
         expect(pickLifecycleEmail({ ...cancelling, cancelRequestedAt: ago(2 * DAY) }, NOW)).toBeNull()
     })
 })

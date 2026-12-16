@@ -238,7 +238,7 @@
         "coworkerTitle": "Thông báo của coworker",
         "email": {
             "label": "Email",
-            "description": "Khi một coworker cần bạn hoặc gặp sự cố lúc bạn vắng mặt. Mỗi sự cố một email, tối đa 3 email mỗi ngày."
+            "description": "Khi một coworker cần bạn lúc bạn vắng mặt. Mỗi sự cố một email, tối đa 3 email mỗi ngày."
         },
         "saveFailed": "Không thể lưu tùy chọn",
         "saving": "Đang lưu…",

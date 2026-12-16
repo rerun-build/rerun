@@ -1,6 +1,6 @@
 import 'server-only'
 import * as React from 'react'
-import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, PartnerOffer, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, RunFailed, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
+import { AccountSignedOut, AgentNotification, BudgetExhausted, LifetimeCode, PartnerOffer, OrganizationBilling, OrganizationCreditOut, organizationBillingSubject, type OrganizationBillingKind, PublishedAccessCode, SignInCode, WorkspaceInvite, accountSignedOutSubject, agentNotificationTitle, renderEmail, type AccountSignedOutProps, MachineDisk, type MachineDiskProps, RunAlert, type RunAlertProps } from '@rerun/emails'
 import { emailTranslator } from '@rerun/emails/i18n'
 import type { Locale } from '@rerun/i18n'
 import { RERUN_BRAND, type Brand } from '@rerun/contracts'
@@ -9,13 +9,13 @@ import { APP_URL, IS_PRODUCTION_MAILER, getResendClient as getClient, redirectDe
 import { emailSender } from '@/lib/email/sender'
 import { sendThrottled } from '@/lib/email/throttle'
 import { listUnsubscribeHeaders } from '@/lib/email/unsubscribeToken'
-import type { IncidentKind } from '@/lib/notifications/routing'
+import type { EmailedKind } from '@/lib/notifications/routing'
 
 export type { SendEmailResult }
 
 type NotificationEmailInput = {
     to: string
-    kind: IncidentKind
+    kind: EmailedKind
     agentName: string
     message: string
     app?: string
@@ -297,7 +297,6 @@ export function sendSignInCodeEmail(input: { to: string; code: string; signInUrl
 function buildNotificationEmail({ kind, app, opensConversation, brand = RERUN_BRAND, ...input }: NotificationEmailInput): { element: React.ReactElement; subject: string } {
     const t = emailTranslator(input.locale, brand.name)
     const appUrl = brandAppUrl(brand)
-    if (kind === 'error') return { subject: t('runFailed.heading', { agentName: input.agentName }), element: React.createElement(RunFailed, { ...input, brand, appUrl }) }
     return {
         subject: agentNotificationTitle({ kind, agentName: input.agentName, app }, t),
         element: React.createElement(AgentNotification, { ...input, kind, app, opensConversation, brand, appUrl }),

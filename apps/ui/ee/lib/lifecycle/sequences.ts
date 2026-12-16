@@ -32,7 +32,6 @@ export const LIFECYCLE_SEQUENCE_KEYS = [
     'usage_review_12m',
     'usage_drop',
     'agency_white_label',
-    'agency_white_label_followup',
     'agency_cancelled',
     'trustpilot_invite',
     'trial_started',
@@ -145,7 +144,6 @@ export const LIFECYCLE_SEQUENCES: Record<LifecycleSequenceKey, LifecycleSequence
     // signed up, a second video a week later unless it started an organization, or, if it cancels,
     // one email three days after asking in place of that second one. Each once per person.
     agency_white_label: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
-    agency_white_label_followup: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
     agency_cancelled: { category: 'product', scope: 'user', urgent: false, mandatory: false, delayMs: 0, maxAgeMs: 3 * DAY, rank: 15 },
     // A review on Trustpilot, asked of every customer at the same moment of their plan whatever they
     // think of it: Trustpilot forbids inviting only the happy ones. Once per person, for life.
@@ -221,7 +219,6 @@ export const USAGE_DROP_PAYING_FOR_MS = 30 * DAY
 export const USAGE_DROP_EVERY_MS = 30 * DAY
 
 export const AGENCY_WHITE_LABEL_AFTER_MS = 7 * DAY
-export const AGENCY_FOLLOWUP_AFTER_MS = 14 * DAY
 export const AGENCY_CANCELLED_AFTER_MS = 3 * DAY
 
 // When the review is asked for: three days after the second payment of a monthly plan, a month into

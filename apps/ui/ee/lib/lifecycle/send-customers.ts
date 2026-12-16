@@ -43,7 +43,6 @@ export type CustomerEmailKey = Extract<
     | 'usage_review_12m'
     | 'usage_drop'
     | 'agency_white_label'
-    | 'agency_white_label_followup'
     | 'agency_cancelled'
     | 'trustpilot_invite'
 >
@@ -73,13 +72,12 @@ const USAGE_REVIEW_RUNS_MS = 90 * 24 * 60 * 60_000
 // Rerun's page on Trustpilot, where a customer writes their review.
 const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/evaluate/rerun.build'
 
-// Rerun's own pages for agencies: the white label, a call that is never required, and the two Academy
-// videos the agency emails are built around.
+// Rerun's own pages for agencies: the white label, a call that is never required, and the Academy
+// video the agency emails are built around.
 const AGENCY_LINKS = {
     whiteLabel: 'https://rerun.build/white-label',
     call: 'https://cal.com/rerun/agences',
     whiteLabelVideo: 'https://www.youtube.com/watch?v=7ej7y-Ah6h8',
-    rebuildVideo: 'https://www.youtube.com/watch?v=bbfZGcX_78s',
 } as const
 
 // What switching this plan to yearly saves, read off the plan as Stripe bills it right now, for an
@@ -167,13 +165,11 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
         }
 
         case 'agency_white_label':
-        case 'agency_white_label_followup':
         case 'agency_cancelled': {
             if (isWhiteLabel(brand)) return { skip: 'already under a brand of its own' }
-            const variant = key === 'agency_white_label' ? 'intro' : key === 'agency_white_label_followup' ? 'followup' : 'cancelled'
+            const variant = key === 'agency_white_label' ? 'intro' : 'cancelled'
             if (variant === 'cancelled' && !snapshot.subscriptionCancelAt) return { skip: 'cancellation withdrawn' }
-            const videoUrl = variant === 'followup' ? AGENCY_LINKS.rebuildVideo : AGENCY_LINKS.whiteLabelVideo
-            return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
+            return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl: AGENCY_LINKS.whiteLabelVideo, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
         }
 
         case 'trustpilot_invite':

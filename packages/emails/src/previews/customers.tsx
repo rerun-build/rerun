@@ -69,15 +69,15 @@ export const CUSTOMER_PREVIEWS: EmailPreview[] = [
       />
     ),
   },
-  ...(["intro", "followup", "cancelled"] as const).map((variant) => ({
+  ...(["intro", "cancelled"] as const).map((variant) => ({
     id: `agency-white-label/${variant}`,
     group: "Agencies",
-    label: { intro: "A week after signing up", followup: "A week later, no organization started", cancelled: "Three days after asking to cancel" }[variant],
+    label: { intro: "A week after signing up", cancelled: "Three days after asking to cancel" }[variant],
     element: (
       <AgencyWhiteLabel
         variant={variant}
         firstName="Ada"
-        videoUrl={variant === "followup" ? "https://www.youtube.com/watch?v=bbfZGcX_78s" : "https://www.youtube.com/watch?v=7ej7y-Ah6h8"}
+        videoUrl="https://www.youtube.com/watch?v=7ej7y-Ah6h8"
         whiteLabelUrl="https://rerun.build/white-label"
         callUrl="https://cal.com/rerun/agences"
         appUrl={APP_URL}

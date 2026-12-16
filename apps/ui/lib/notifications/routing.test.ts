@@ -22,7 +22,7 @@ type DayEvent = { id: string; coworker: string; kind: NotificationKind; startedB
 
 // The day the lab's team scene plays, and what each of the four received in its « after » column.
 const DAY: [DayEvent, Record<Member, Seen>][] = [
-    [{ id: 'e1', coworker: 'weekly-report', kind: 'error', startedBy: 'schedule', away: MEMBERS }, { you: 'none', maya: 'none', tom: 'email', sarah: 'none' }],
+    [{ id: 'e1', coworker: 'weekly-report', kind: 'error', startedBy: 'schedule', away: MEMBERS }, { you: 'none', maya: 'none', tom: 'inbox', sarah: 'none' }],
     [{ id: 'e11', coworker: 'blog-writer', kind: 'done', startedBy: 'schedule' }, { you: 'none', maya: 'toast', tom: 'none', sarah: 'none' }],
     [{ id: 'e2', coworker: 'blog-writer', kind: 'done', startedBy: 'maya' }, { you: 'none', maya: 'sound', tom: 'none', sarah: 'none' }],
     [{ id: 'e3', coworker: 'lead-scout', kind: 'question', startedBy: 'you' }, { you: 'sound', maya: 'none', tom: 'none', sarah: 'none' }],

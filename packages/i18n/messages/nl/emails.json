@@ -49,7 +49,6 @@
         "automateAgent": "Laat je coworker op de automatische piloot werken, zonder jou",
         "trialStarted": "Je {brand}-proefperiode van {trialDays} dagen is actief",
         "trialEnding": "{daysLeft, plural, =1 {Je {brand}-proefperiode eindigt morgen} other {Je {brand}-proefperiode eindigt over # dagen}}",
-        "trialFinalNoticeCard": "Je {brand}-abonnement start over 2 uur",
         "trialFinalNoticeNoCard": "Je {brand}-proefperiode eindigt over 2 uur, voeg een kaart toe om je coworkers te laten draaien",
         "trialEndedPaymentFailed": "Je eerste {brand}-betaling is mislukt, je workspace wordt over 24 uur gepauzeerd",
         "trialEndedNoCard": "Je {brand}-proefperiode is afgelopen, je workspace wordt over 2 uur gepauzeerd",
@@ -77,7 +76,6 @@
         "usageReview": "{months} maanden {brand}: wat je coworkers deden",
         "usageDrop": "Wat je {brand}-coworkers deze maand deden",
         "agencyWhiteLabelIntro": "Maak kennis met {brand} White Label: verkoop AI-agents aan je klanten",
-        "agencyWhiteLabelFollowup": "Stop met het opnieuw bouwen van AI-agents voor elke klant",
         "agencyWhiteLabelCancelled": "Voordat je gaat: past {brand} White Label bij je?",
         "trustpilotInvite": "Je feedback over {brand} zou ons enorm helpen",
         "connectToolAny": "Koppel LinkedIn en WhatsApp aan {brand} zodat je coworkers erin kunnen werken",
@@ -142,10 +140,6 @@
         "alone": "Je bent nog steeds de enige in deze workspace, en <strong>{agentName}</strong> werkt alleen voor jou.",
         "free": "Uitgenodigde leden zijn gratis: ze praten met dezelfde coworkers, geven ze taken en keuren goed wat ze gaan doen.",
         "dayOnUs": "Een teamgenoot uitnodigen geeft je een gratis dag bij je proefperiode."
-    },
-    "runFailed": {
-        "heading": "{agentName} is gestopt door een fout",
-        "button": "Bekijken wat er misging"
     },
     "budgetExhausted": {
         "heading": "Je {brand}-tegoed is op",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "Je {brand}-abonnement start op {date}",
         "previewNoCard": "Voeg vóór {date} een kaart toe om je {brand}-coworkers te laten draaien",
         "heading": "Je proefperiode eindigt over 2 uur",
-        "bodyCard": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>. Dan start je abonnement en wordt de opgeslagen kaart belast voor je eerste maand. Je coworkers blijven draaien, je hoeft niets te doen.",
         "noCard": "De proefperiode van <strong>{workspace}</strong> eindigt op <strong>{date}</strong>, en er is geen kaart opgeslagen.",
         "noCardPause": "Zonder abonnement stoppen je coworkers aan het einde van de proefperiode en wordt je workspace <strong>gepauzeerd op {pausedAt}</strong>. Er wordt niets verwijderd: je coworkers en alles wat ze weten worden bewaard tot {keptUntil}, en met een abonnement komt alles precies zo terug als je het achterliet.",
-        "buttonCard": "Mijn abonnement bekijken",
-        "buttonNoCard": "Mijn abonnement starten",
-        "footnoteCard": "Ga je niet door? Zeg vóór {date} op via Facturatie in je workspace-menu, dan wordt je kaart niet belast."
+        "buttonNoCard": "Mijn abonnement starten"
     },
     "trialStarted": {
         "preview": "Je {brand}-proefperiode van {trialDays} dagen is actief",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}, je coworkers voor je klanten, onder je merk",
             "body": "Met de white label krijgt elk van je klanten een eigen workspace met eigen coworkers, onder je naam en je logo. Het start vanaf 5 klantworkspaces, met een gratis proefperiode.",
             "video": "<video>Bekijk: white label AI-agents onder je eigen merk</video>"
-        },
-        "followup": {
-            "preview": "Bouw een coworker één keer, geef hem aan elke klant",
-            "heading": "Stop met het opnieuw bouwen van AI-agents voor elke klant",
-            "headingNamed": "{firstName}, stop met het opnieuw bouwen van AI-agents voor elke klant",
-            "body": "Bouw een coworker één keer en geef hem daarna aan elke klant in een eigen workspace, onder je merk. De white label start vanaf 5 klantworkspaces, zonder proefperiode.",
-            "video": "<video>Bekijk: stop met het opnieuw bouwen van AI-agents voor elke klant</video>"
         },
         "cancelled": {
             "preview": "Als je coworkers voor klanten bouwde",

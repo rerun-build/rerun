@@ -550,14 +550,14 @@ describe('POST /api/webhooks/engine', () => {
             expect(sendNotificationEmail).toHaveBeenCalledWith(expect.objectContaining({ app: 'Gmail', message: 'I need Gmail to sort the support inbox.' }))
         })
 
-        it('tells a broken run in the words of the inbox', async () => {
+        it('keeps a broken run in the inbox, without an email', async () => {
             session = { id: 'session-1', source: 'schedule' }
             prefsOf['user-2'] = { version: 2, email: true, coworkers: { 'agent-own': { mode: 'default', follow: true } } }
 
             await POST(request(notification({ event: 'agent.schedule.completed', kind: 'error', source: 'schedule', message: 'Schedule "weekly" failed: boom', metadata: { scheduleSlug: 'weekly', error: 'The Google Sheets token expired.' } })))
 
-            expect(sendNotificationEmail).toHaveBeenCalledTimes(1)
-            expect(sendNotificationEmail).toHaveBeenCalledWith(expect.objectContaining({ kind: 'error', message: 'The Google Sheets token expired.' }))
+            expect(db.writes('notifications')).toEqual([expect.objectContaining({ payload: expect.objectContaining({ kind: 'error' }) })])
+            expect(sendNotificationEmail).not.toHaveBeenCalled()
         })
 
         it('leaves a run its account turned away to the alert of the account', async () => {

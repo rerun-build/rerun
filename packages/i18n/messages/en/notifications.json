@@ -268,7 +268,7 @@
         "coworkerTitle": "Coworker notifications",
         "email": {
             "label": "Email",
-            "description": "When a coworker needs you or breaks while you are away. One email per incident, never more than 3 a day."
+            "description": "When a coworker needs you while you are away. One email per incident, never more than 3 a day."
         },
         "saveFailed": "Could not save preferences",
         "saving": "Saving…",

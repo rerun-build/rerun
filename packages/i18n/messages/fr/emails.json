@@ -49,7 +49,6 @@
         "automateAgent": "Laissez votre coworker travailler en pilote automatique, sans vous",
         "trialStarted": "Votre essai {brand} de {trialDays} jours est actif",
         "trialEnding": "{daysLeft, plural, =1 {Votre essai {brand} se termine demain} other {Votre essai {brand} se termine dans # jours}}",
-        "trialFinalNoticeCard": "Votre abonnement {brand} démarre dans 2 heures",
         "trialFinalNoticeNoCard": "Votre essai {brand} se termine dans 2 heures, ajoutez une carte pour que vos coworkers continuent",
         "trialEndedPaymentFailed": "Votre premier paiement {brand} a échoué, votre workspace est mis en pause dans 24 heures",
         "trialEndedNoCard": "Votre essai {brand} est terminé, votre workspace est mis en pause dans 2 heures",
@@ -77,7 +76,6 @@
         "usageReview": "{months} mois de {brand} : ce que vos coworkers ont fait",
         "usageDrop": "Ce que vos coworkers {brand} ont fait ce mois-ci",
         "agencyWhiteLabelIntro": "Découvrez {brand} White Label : vendez des agents IA à vos clients",
-        "agencyWhiteLabelFollowup": "Arrêtez de recréer des agents IA pour chaque client",
         "agencyWhiteLabelCancelled": "Avant de partir : {brand} White Label pourrait vous convenir ?",
         "trustpilotInvite": "Votre avis sur {brand} nous aiderait énormément",
         "connectToolAny": "Connectez LinkedIn et WhatsApp à {brand} pour que vos coworkers y travaillent",
@@ -142,10 +140,6 @@
         "alone": "Vous êtes toujours la seule personne dans ce workspace, et <strong>{agentName}</strong> ne travaille que pour vous.",
         "free": "Les membres invités sont gratuits : ils parlent aux mêmes coworkers, leur confient des tâches et approuvent ce qu'ils s'apprêtent à faire.",
         "dayOnUs": "Inviter un coéquipier ajoute un jour gratuit à votre essai."
-    },
-    "runFailed": {
-        "heading": "{agentName} s'est arrêté sur une erreur",
-        "button": "Voir ce qui a cassé"
     },
     "budgetExhausted": {
         "heading": "Vous n'avez plus de crédits {brand}",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "Votre abonnement {brand} démarre le {date}",
         "previewNoCard": "Ajoutez une carte avant le {date} pour que vos coworkers {brand} continuent",
         "heading": "Votre essai se termine dans 2 heures",
-        "bodyCard": "L'essai de <strong>{workspace}</strong> se termine le <strong>{date}</strong>. Votre abonnement démarre alors, et la carte enregistrée est débitée pour votre premier mois. Vos coworkers continuent de tourner, vous n'avez rien à faire.",
         "noCard": "L'essai de <strong>{workspace}</strong> se termine le <strong>{date}</strong>, et aucune carte n'est enregistrée.",
         "noCardPause": "Sans abonnement, vos coworkers s'arrêtent à la fin de l'essai et votre workspace est <strong>mis en pause le {pausedAt}</strong>. Rien n'est supprimé : vos coworkers et tout ce qu'ils savent sont conservés jusqu'au {keptUntil}, et un abonnement remet tout exactement comme vous l'avez laissé.",
-        "buttonCard": "Voir mon abonnement",
-        "buttonNoCard": "Démarrer mon abonnement",
-        "footnoteCard": "Vous ne comptez pas continuer ? Résiliez avant le {date} depuis Facturation, dans le menu de votre workspace, et votre carte ne sera pas débitée."
+        "buttonNoCard": "Démarrer mon abonnement"
     },
     "trialStarted": {
         "preview": "Votre essai {brand} de {trialDays} jours est actif",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}, vos coworkers pour vos clients, sous votre marque",
             "body": "Avec le white label, chacun de vos clients a son propre workspace, avec ses coworkers, sous votre nom et votre logo. Il démarre à 5 workspaces clients, avec un essai gratuit.",
             "video": "<video>À voir : des agents IA en white label sous votre propre marque</video>"
-        },
-        "followup": {
-            "preview": "Créez un coworker une fois, donnez-le à chaque client",
-            "heading": "Arrêtez de recréer des agents IA pour chaque client",
-            "headingNamed": "{firstName}, arrêtez de recréer des agents IA pour chaque client",
-            "body": "Créez un coworker une fois, puis donnez-le à chaque client dans un workspace à lui, sous votre marque. Le white label démarre à 5 workspaces clients, sans essai.",
-            "video": "<video>À voir : arrêtez de recréer des agents IA pour chaque client</video>"
         },
         "cancelled": {
             "preview": "Si vous créiez des coworkers pour des clients",

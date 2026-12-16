@@ -10,7 +10,6 @@
         "agentIdle.createdDaysAgo": "Value of the \"Created\" row of a table: how long ago a coworker was created. Never 1, which reads createdYesterday.",
         "automateAgent.periods": "Used as {period} in automateAgent.body: \"in the last week\".",
         "trialStarted.perMonth": "{price} is an amount with its currency (\"$29\").",
-        "runFailed": "Email sent when a coworker's run broke. The heading is both the subject and the title; the error follows in a bubble.",
         "accountSignedOut": "Email to the admins of a workspace when the AI account its coworkers run on stopped working. {account} is a provider (\"Claude\", \"ChatGPT\", \"OpenAI\"), {coworkers} an already formatted list of names, {workspace} the workspace's name.",
         "accountSignedOut.app": "The same email for an app of the Vault (HubSpot, a custom MCP server) whose sign-in was lost or whose server refused a test. {account} is the app's name.",
         "accountSignedOut.more": "Last item of the list of coworkers: \"Lead Scout, Blog Writer and 2 more\".",
@@ -74,7 +73,6 @@
         "automateAgent": "Let your coworker work on autopilot, without you",
         "trialStarted": "Your {trialDays}-day {brand} trial is active",
         "trialEnding": "{daysLeft, plural, =1 {Your {brand} trial ends tomorrow} other {Your {brand} trial ends in # days}}",
-        "trialFinalNoticeCard": "Your {brand} plan starts in 2 hours",
         "trialFinalNoticeNoCard": "Your {brand} trial ends in 2 hours, add a card to keep your coworkers running",
         "trialEndedPaymentFailed": "Your first {brand} payment failed, your workspace is paused in 24 hours",
         "trialEndedNoCard": "Your {brand} trial has ended, your workspace is paused in 2 hours",
@@ -104,7 +102,6 @@
         "usageReview": "{months} months of {brand}: what your coworkers did",
         "usageDrop": "What your {brand} coworkers did this month",
         "agencyWhiteLabelIntro": "Meet {brand} White Label: sell AI agents to your clients",
-        "agencyWhiteLabelFollowup": "Stop rebuilding AI agents for every client",
         "agencyWhiteLabelCancelled": "Before you go: could {brand} White Label be a fit?",
         "trustpilotInvite": "Your feedback on {brand} would help us a ton",
         "connectToolAny": "Connect LinkedIn and WhatsApp to {brand} so your coworkers can work inside them"
@@ -167,10 +164,6 @@
         "alone": "You are still the only person in this workspace, and <strong>{agentName}</strong> works for you alone.",
         "free": "Invited members are free: they talk to the same coworkers, hand them tasks and approve what they are about to do.",
         "dayOnUs": "Inviting a teammate adds a free day to your trial."
-    },
-    "runFailed": {
-        "heading": "{agentName} stopped on an error",
-        "button": "See what broke"
     },
     "budgetExhausted": {
         "heading": "You are out of {brand} credits",
@@ -321,15 +314,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "Your {brand} plan starts at {date}",
         "previewNoCard": "Add a card before {date} to keep your {brand} coworkers running",
         "heading": "Your trial ends in 2 hours",
-        "bodyCard": "The trial for <strong>{workspace}</strong> ends at <strong>{date}</strong>. Your plan starts then, and the card on file is charged for your first month. Your coworkers keep running, there is nothing to do.",
         "noCard": "The trial for <strong>{workspace}</strong> ends at <strong>{date}</strong>, and there is no card on file.",
         "noCardPause": "Without a plan, your coworkers stop at the end of the trial and your workspace is <strong>paused at {pausedAt}</strong>. Nothing is deleted: your coworkers and everything they know are saved until {keptUntil}, and subscribing brings it all back exactly as you left it.",
-        "buttonCard": "Review my plan",
-        "buttonNoCard": "Start my plan",
-        "footnoteCard": "Not planning to continue? Cancel before {date} from Billing, in your workspace menu, and your card is not charged."
+        "buttonNoCard": "Start my plan"
     },
     "trialStarted": {
         "preview": "Your {trialDays}-day {brand} trial is active",
@@ -528,13 +517,6 @@
             "headingNamed": "{firstName}, your coworkers for your clients, under your brand",
             "body": "With the white label, each of your clients gets a workspace of their own, with its coworkers, under your name and your logo. It starts from 5 client workspaces, with a free trial.",
             "video": "<video>Watch: White label AI agents under your own brand</video>"
-        },
-        "followup": {
-            "preview": "Build a coworker once, give it to every client",
-            "heading": "Stop rebuilding AI agents for every client",
-            "headingNamed": "{firstName}, stop rebuilding AI agents for every client",
-            "body": "Build a coworker once, then give it to each client in a workspace of their own, under your brand. The white label starts from 5 client workspaces, without a trial.",
-            "video": "<video>Watch: Stop rebuilding AI agents for every client</video>"
         },
         "cancelled": {
             "preview": "If you were building coworkers for clients",

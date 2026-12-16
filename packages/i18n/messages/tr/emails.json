@@ -49,7 +49,6 @@
         "automateAgent": "Coworker'ınız siz olmadan otopilotta çalışsın",
         "trialStarted": "{trialDays} günlük {brand} denemeniz etkin",
         "trialEnding": "{daysLeft, plural, =1 {{brand} denemeniz yarın bitiyor} other {{brand} denemeniz # gün içinde bitiyor}}",
-        "trialFinalNoticeCard": "{brand} planınız 2 saat içinde başlıyor",
         "trialFinalNoticeNoCard": "{brand} denemeniz 2 saat içinde bitiyor, coworker'larınızın çalışmaya devam etmesi için bir kart ekleyin",
         "trialEndedPaymentFailed": "İlk {brand} ödemeniz başarısız oldu, çalışma alanınız 24 saat içinde duraklatılacak",
         "trialEndedNoCard": "{brand} denemeniz sona erdi, çalışma alanınız 2 saat içinde duraklatılacak",
@@ -77,7 +76,6 @@
         "usageReview": "{months} aylık {brand}: coworker'larınız neler yaptı",
         "usageDrop": "{brand} coworker'larınız bu ay neler yaptı",
         "agencyWhiteLabelIntro": "{brand} White Label ile tanışın: müşterilerinize yapay zeka ajanı satın",
-        "agencyWhiteLabelFollowup": "Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
         "agencyWhiteLabelCancelled": "Ayrılmadan önce: {brand} White Label size uygun olabilir mi?",
         "trustpilotInvite": "{brand} hakkındaki geri bildiriminiz bize çok yardımcı olur",
         "connectToolAny": "LinkedIn ve WhatsApp'ı {brand} ürününe bağlayın, coworker'larınız içlerinde çalışsın",
@@ -142,10 +140,6 @@
         "alone": "Bu çalışma alanında hâlâ tek kişi sizsiniz ve <strong>{agentName}</strong> yalnızca sizin için çalışıyor.",
         "free": "Davet edilen üyeler ücretsizdir: aynı coworker'larla konuşur, onlara görev verir ve yapmak üzere oldukları işleri onaylar.",
         "dayOnUs": "Bir ekip arkadaşını davet etmek deneme sürenize bir ücretsiz gün ekler."
-    },
-    "runFailed": {
-        "heading": "{agentName} bir hatada durdu",
-        "button": "Neyin bozulduğunu gör"
     },
     "budgetExhausted": {
         "heading": "{brand} krediniz bitti",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "{brand} planınız {date} itibarıyla başlıyor",
         "previewNoCard": "{brand} coworker'larınızın çalışmaya devam etmesi için {date} öncesinde bir kart ekleyin",
         "heading": "Denemeniz 2 saat içinde bitiyor",
-        "bodyCard": "<strong>{workspace}</strong> için deneme <strong>{date}</strong> itibarıyla bitiyor. Planınız o anda başlar ve ilk ayınız kayıtlı karttan ücretlendirilir. Coworker'larınız çalışmaya devam eder, yapmanız gereken bir şey yok.",
         "noCard": "<strong>{workspace}</strong> için deneme <strong>{date}</strong> itibarıyla bitiyor ve kayıtlı bir kart yok.",
         "noCardPause": "Plan olmadan coworker'larınız deneme sonunda durur ve çalışma alanınız <strong>{pausedAt} itibarıyla duraklatılır</strong>. Hiçbir şey silinmez: coworker'larınız ve bildikleri her şey {keptUntil} tarihine kadar saklanır; abone olursanız her şey tam bıraktığınız gibi geri gelir.",
-        "buttonCard": "Planımı gözden geçir",
-        "buttonNoCard": "Planımı başlat",
-        "footnoteCard": "Devam etmeyi düşünmüyor musunuz? {date} öncesinde çalışma alanı menünüzdeki Faturalandırma bölümünden iptal edin, kartınız ücretlendirilmez."
+        "buttonNoCard": "Planımı başlat"
     },
     "trialStarted": {
         "preview": "{trialDays} günlük {brand} denemeniz etkin",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}, coworker'larınız müşterileriniz için, markanız altında",
             "body": "White label ile her müşterinizin coworker'larıyla birlikte kendi çalışma alanı olur, sizin adınız ve logonuz altında. 5 müşteri çalışma alanından başlar, ücretsiz denemeyle.",
             "video": "<video>İzleyin: Kendi markanız altında white label yapay zeka ajanları</video>"
-        },
-        "followup": {
-            "preview": "Bir coworker'ı bir kez kurun, her müşteriye verin",
-            "heading": "Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
-            "headingNamed": "{firstName}, her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın",
-            "body": "Bir coworker'ı bir kez kurun, sonra her müşteriye kendi çalışma alanında, markanız altında verin. White label 5 müşteri çalışma alanından başlar, deneme yoktur.",
-            "video": "<video>İzleyin: Her müşteri için yapay zeka ajanlarını yeniden kurmayı bırakın</video>"
         },
         "cancelled": {
             "preview": "Müşteriler için coworker kuruyorsanız",

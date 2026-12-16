@@ -49,7 +49,6 @@
         "automateAgent": "Lass deinen Coworker im Autopilot arbeiten, ohne dich",
         "trialStarted": "Deine {trialDays}-tägige {brand}-Testphase ist aktiv",
         "trialEnding": "{daysLeft, plural, =1 {Deine {brand}-Testphase endet morgen} other {Deine {brand}-Testphase endet in # Tagen}}",
-        "trialFinalNoticeCard": "Dein {brand}-Tarif startet in 2 Stunden",
         "trialFinalNoticeNoCard": "Deine {brand}-Testphase endet in 2 Stunden, füge eine Karte hinzu, damit deine Coworker weiterlaufen",
         "trialEndedPaymentFailed": "Deine erste {brand}-Zahlung ist fehlgeschlagen, dein Workspace wird in 24 Stunden pausiert",
         "trialEndedNoCard": "Deine {brand}-Testphase ist beendet, dein Workspace wird in 2 Stunden pausiert",
@@ -77,7 +76,6 @@
         "usageReview": "{months} Monate {brand}: Was deine Coworker geschafft haben",
         "usageDrop": "Was deine {brand}-Coworker diesen Monat geschafft haben",
         "agencyWhiteLabelIntro": "Lerne {brand} White Label kennen: Verkaufe KI-Agenten an deine Kunden",
-        "agencyWhiteLabelFollowup": "Hör auf, für jeden Kunden neue KI-Agenten zu bauen",
         "agencyWhiteLabelCancelled": "Bevor du gehst: Könnte {brand} White Label passen?",
         "trustpilotInvite": "Dein Feedback zu {brand} würde uns enorm helfen",
         "connectToolAny": "Verbinde LinkedIn und WhatsApp mit {brand}, damit deine Coworker darin arbeiten können",
@@ -142,10 +140,6 @@
         "alone": "Du bist noch die einzige Person in diesem Workspace, und <strong>{agentName}</strong> arbeitet nur für dich.",
         "free": "Eingeladene Mitglieder sind kostenlos: Sie sprechen mit denselben Coworkern, übergeben ihnen Aufgaben und genehmigen, was sie gleich tun.",
         "dayOnUs": "Wenn du ein Teammitglied einlädst, bekommst du einen Gratistag für deine Testphase dazu."
-    },
-    "runFailed": {
-        "heading": "{agentName} ist mit einem Fehler stehen geblieben",
-        "button": "Fehler ansehen"
     },
     "budgetExhausted": {
         "heading": "Dein {brand}-Guthaben ist aufgebraucht",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "Dein {brand}-Tarif startet am {date}",
         "previewNoCard": "Füge vor dem {date} eine Karte hinzu, damit deine {brand}-Coworker weiterlaufen",
         "heading": "Deine Testphase endet in 2 Stunden",
-        "bodyCard": "Die Testphase für <strong>{workspace}</strong> endet am <strong>{date}</strong>. Dann startet dein Tarif und die hinterlegte Karte wird für deinen ersten Monat belastet. Deine Coworker laufen weiter, du musst nichts tun.",
         "noCard": "Die Testphase für <strong>{workspace}</strong> endet am <strong>{date}</strong>, und es ist keine Karte hinterlegt.",
         "noCardPause": "Ohne Tarif stoppen deine Coworker am Ende der Testphase und dein Workspace wird <strong>am {pausedAt} pausiert</strong>. Nichts wird gelöscht: Deine Coworker und alles, was sie wissen, sind bis {keptUntil} gespeichert, und mit einem Abo kommt alles genau so zurück, wie du es verlassen hast.",
-        "buttonCard": "Meinen Tarif prüfen",
-        "buttonNoCard": "Meinen Tarif starten",
-        "footnoteCard": "Du willst nicht weitermachen? Kündige vor dem {date} unter Abrechnung in deinem Workspace-Menü, dann wird deine Karte nicht belastet."
+        "buttonNoCard": "Meinen Tarif starten"
     },
     "trialStarted": {
         "preview": "Deine {trialDays}-tägige {brand}-Testphase ist aktiv",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}, deine Coworker für deine Kunden, unter deiner Marke",
             "body": "Mit dem White Label bekommt jeder deiner Kunden einen eigenen Workspace mit seinen Coworkern, unter deinem Namen und deinem Logo. Es beginnt ab 5 Kunden-Workspaces, mit kostenloser Testphase.",
             "video": "<video>Ansehen: White-Label-KI-Agenten unter deiner eigenen Marke</video>"
-        },
-        "followup": {
-            "preview": "Bau einen Coworker einmal und gib ihn jedem Kunden",
-            "heading": "Hör auf, für jeden Kunden neue KI-Agenten zu bauen",
-            "headingNamed": "{firstName}, hör auf, für jeden Kunden neue KI-Agenten zu bauen",
-            "body": "Bau einen Coworker einmal und gib ihn dann jedem Kunden in einem eigenen Workspace, unter deiner Marke. Das White Label beginnt ab 5 Kunden-Workspaces, ohne Testphase.",
-            "video": "<video>Ansehen: Hör auf, für jeden Kunden neue KI-Agenten zu bauen</video>"
         },
         "cancelled": {
             "preview": "Falls du Coworker für Kunden gebaut hast",

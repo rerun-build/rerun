@@ -49,7 +49,6 @@
         "automateAgent": "Để coworker của bạn tự chạy, không cần bạn",
         "trialStarted": "Bản dùng thử {brand} {trialDays} ngày của bạn đã bắt đầu",
         "trialEnding": "{daysLeft, plural, =1 {Bản dùng thử {brand} của bạn kết thúc vào ngày mai} other {Bản dùng thử {brand} của bạn kết thúc sau # ngày}}",
-        "trialFinalNoticeCard": "Gói {brand} của bạn bắt đầu sau 2 giờ",
         "trialFinalNoticeNoCard": "Bản dùng thử {brand} của bạn kết thúc sau 2 giờ, hãy thêm thẻ để các coworker tiếp tục chạy",
         "trialEndedPaymentFailed": "Lần thanh toán {brand} đầu tiên của bạn thất bại, workspace sẽ bị tạm dừng sau 24 giờ",
         "trialEndedNoCard": "Bản dùng thử {brand} của bạn đã kết thúc, workspace sẽ bị tạm dừng sau 2 giờ",
@@ -77,7 +76,6 @@
         "usageReview": "{months} tháng với {brand}: các coworker của bạn đã làm gì",
         "usageDrop": "Các coworker {brand} của bạn đã làm gì trong tháng này",
         "agencyWhiteLabelIntro": "Làm quen với {brand} White Label: bán AI agent cho khách hàng của bạn",
-        "agencyWhiteLabelFollowup": "Đừng dựng lại agent AI cho từng khách hàng nữa",
         "agencyWhiteLabelCancelled": "Trước khi bạn đi: {brand} White Label có phù hợp với bạn không?",
         "trustpilotInvite": "Phản hồi của bạn về {brand} sẽ giúp chúng tôi rất nhiều",
         "connectToolAny": "Kết nối LinkedIn và WhatsApp với {brand} để các coworker làm việc ngay bên trong",
@@ -142,10 +140,6 @@
         "alone": "Bạn vẫn là người duy nhất trong workspace này, và <strong>{agentName}</strong> chỉ làm việc cho riêng bạn.",
         "free": "Thành viên được mời là miễn phí: họ trò chuyện với cùng các coworker, giao việc và duyệt những gì coworker sắp làm.",
         "dayOnUs": "Mời một đồng đội sẽ được tặng thêm một ngày dùng thử miễn phí."
-    },
-    "runFailed": {
-        "heading": "{agentName} đã dừng vì lỗi",
-        "button": "Xem lỗi ở đâu"
     },
     "budgetExhausted": {
         "heading": "Bạn đã hết credit {brand}",
@@ -296,15 +290,11 @@
         }
     },
     "trialFinalNotice": {
-        "previewCard": "Gói {brand} của bạn bắt đầu vào {date}",
         "previewNoCard": "Hãy thêm thẻ trước {date} để các coworker {brand} tiếp tục chạy",
         "heading": "Bản dùng thử của bạn kết thúc sau 2 giờ",
-        "bodyCard": "Bản dùng thử của <strong>{workspace}</strong> kết thúc lúc <strong>{date}</strong>. Gói của bạn bắt đầu từ đó, và thẻ đã lưu sẽ bị trừ tiền cho tháng đầu tiên. Các coworker vẫn tiếp tục chạy, bạn không cần làm gì.",
         "noCard": "Bản dùng thử của <strong>{workspace}</strong> kết thúc lúc <strong>{date}</strong>, và chưa có thẻ nào được lưu.",
         "noCardPause": "Nếu không có gói, các coworker của bạn sẽ dừng khi bản dùng thử kết thúc và workspace sẽ <strong>bị tạm dừng lúc {pausedAt}</strong>. Không có gì bị xóa: các coworker và mọi thứ họ biết được lưu đến {keptUntil}, và khi đăng ký, mọi thứ sẽ trở về đúng như bạn để lại.",
-        "buttonCard": "Xem lại gói của tôi",
-        "buttonNoCard": "Bắt đầu gói của tôi",
-        "footnoteCard": "Không định tiếp tục? Hãy hủy trước {date} trong Thanh toán, ở menu workspace, và thẻ của bạn sẽ không bị trừ tiền."
+        "buttonNoCard": "Bắt đầu gói của tôi"
     },
     "trialStarted": {
         "preview": "Bản dùng thử {brand} {trialDays} ngày của bạn đã được kích hoạt",
@@ -503,13 +493,6 @@
             "headingNamed": "{firstName}, coworker của bạn cho khách hàng của bạn, dưới thương hiệu của bạn",
             "body": "Với white label, mỗi khách hàng của bạn có một workspace riêng cùng các coworker, dưới tên và logo của bạn. Bắt đầu từ 5 workspace khách hàng, có dùng thử miễn phí.",
             "video": "<video>Xem: agent AI white label dưới thương hiệu của chính bạn</video>"
-        },
-        "followup": {
-            "preview": "Tạo coworker một lần, trao cho mọi khách hàng",
-            "heading": "Đừng dựng lại agent AI cho từng khách hàng nữa",
-            "headingNamed": "{firstName}, đừng dựng lại agent AI cho từng khách hàng nữa",
-            "body": "Tạo coworker một lần, rồi trao cho từng khách hàng trong một workspace riêng, dưới thương hiệu của bạn. White label bắt đầu từ 5 workspace khách hàng, không dùng thử.",
-            "video": "<video>Xem: đừng dựng lại agent AI cho từng khách hàng nữa</video>"
         },
         "cancelled": {
             "preview": "Nếu bạn từng tạo coworker cho khách hàng",

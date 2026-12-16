@@ -238,7 +238,7 @@
         "coworkerTitle": "Coworker bildirimleri",
         "email": {
             "label": "E-posta",
-            "description": "Siz uzaktayken bir coworker'ın size ihtiyacı olduğunda veya bir sorun çıktığında. Her olay için bir e-posta, günde en fazla 3."
+            "description": "Siz uzaktayken bir coworker'ın size ihtiyacı olduğunda. Her olay için bir e-posta, günde en fazla 3."
         },
         "saveFailed": "Tercihler kaydedilemedi",
         "saving": "Kaydediliyor…",

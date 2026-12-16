@@ -238,7 +238,7 @@
         "coworkerTitle": "Notificări de la coworkeri",
         "email": {
             "label": "E-mail",
-            "description": "Când un coworker are nevoie de dumneavoastră sau se blochează cât sunteți absent. Un e-mail pe incident, niciodată mai mult de 3 pe zi."
+            "description": "Când un coworker are nevoie de dumneavoastră cât sunteți absent. Un e-mail pe incident, niciodată mai mult de 3 pe zi."
         },
         "saveFailed": "Preferințele nu au putut fi salvate",
         "saving": "Se salvează…",

@@ -103,23 +103,6 @@ export const TRIAL_AND_BILLING_PREVIEWS: EmailPreview[] = [
     label: "No card",
     element: (
       <TrialFinalNotice
-        hasCard={false}
-        workspaceName="Acme"
-        trialEndsLabel="12 March, 14:00 UTC"
-        pausedLabel="12 March, 16:00 UTC"
-        keptUntilLabel="10 June"
-        billingUrl={BILLING_URL}
-        appUrl={APP_URL}
-      />
-    ),
-  },
-  {
-    id: "trial-final-notice/card",
-    group: "Trial final notice",
-    label: "Card on file",
-    element: (
-      <TrialFinalNotice
-        hasCard
         workspaceName="Acme"
         trialEndsLabel="12 March, 14:00 UTC"
         pausedLabel="12 March, 16:00 UTC"

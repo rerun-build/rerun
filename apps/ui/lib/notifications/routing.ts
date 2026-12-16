@@ -18,6 +18,14 @@ export type IncidentKind = (typeof INCIDENT_KINDS)[number]
 
 export const isUrgentKind = (kind: NotificationKind): kind is IncidentKind => (INCIDENT_KINDS as readonly NotificationKind[]).includes(kind)
 
+// A coworker that breaks is told in the inbox, on its own screen and by the alerts a member set:
+// only what waits for someone is worth an email.
+export const EMAILED_KINDS = ['question', 'approval', 'connector'] as const satisfies readonly IncidentKind[]
+
+export type EmailedKind = (typeof EMAILED_KINDS)[number]
+
+export const isEmailedKind = (kind: NotificationKind): kind is EmailedKind => (EMAILED_KINDS as readonly NotificationKind[]).includes(kind)
+
 // The reasons that make it your run rather than news about someone else's.
 const CONCERNED = new Set<NotificationReason>(['mine', 'participant', 'followed', 'workspace', 'mentioned'])
 
@@ -124,7 +132,7 @@ export function deliveryFor(rawPrefs: unknown, reason: NotificationReason, kind:
 // Email is for someone away, about something that needs them or broke in what they are concerned by.
 export function wantsIncidentEmail(rawPrefs: unknown, reason: NotificationReason, kind: NotificationKind, agentId: string | null | undefined): boolean {
     const prefs = normalizeNotificationPrefs(rawPrefs)
-    return prefs.email && isConcerned(reason) && isUrgentKind(kind) && scopeAllows(prefs, reason, kind, agentId)
+    return prefs.email && isConcerned(reason) && isEmailedKind(kind) && scopeAllows(prefs, reason, kind, agentId)
 }
 
 // A phone rings for what the scope lets through, whether or not a tab is open somewhere: reaching

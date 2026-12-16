@@ -238,7 +238,7 @@
         "coworkerTitle": "Coworker-Benachrichtigungen",
         "email": {
             "label": "E-Mail",
-            "description": "Wenn ein Coworker dich braucht oder ausfällt, während du weg bist. Eine E-Mail pro Vorfall, nie mehr als 3 am Tag."
+            "description": "Wenn ein Coworker dich braucht, während du weg bist. Eine E-Mail pro Vorfall, nie mehr als 3 am Tag."
         },
         "saveFailed": "Einstellungen konnten nicht gespeichert werden",
         "saving": "Wird gespeichert…",

@@ -6,10 +6,10 @@ import type { Brand } from "@rerun/contracts";
 import { emailTranslator, type EmailLocale } from "../i18n";
 import { text, theme } from "../theme";
 
-export type AgencyWhiteLabelVariant = "intro" | "followup" | "cancelled";
+export type AgencyWhiteLabelVariant = "intro" | "cancelled";
 
 export interface AgencyWhiteLabelProps {
-  /** `intro` a week after signing up, `followup` a week later, `cancelled` three days after asking to cancel. */
+  /** `intro` a week after signing up, `cancelled` three days after asking to cancel. */
   variant: AgencyWhiteLabelVariant;
   firstName: string | null;
   /** The Academy video the email is built around. */

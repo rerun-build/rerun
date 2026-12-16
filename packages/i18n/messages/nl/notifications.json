@@ -238,7 +238,7 @@
         "coworkerTitle": "Coworker-meldingen",
         "email": {
             "label": "E-mail",
-            "description": "Als een coworker je nodig heeft of vastloopt terwijl je weg bent. Eén e-mail per incident, nooit meer dan 3 per dag."
+            "description": "Als een coworker je nodig heeft terwijl je weg bent. Eén e-mail per incident, nooit meer dan 3 per dag."
         },
         "saveFailed": "Kon voorkeuren niet opslaan",
         "saving": "Opslaan…",
