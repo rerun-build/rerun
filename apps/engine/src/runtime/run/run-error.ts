@@ -47,7 +47,7 @@ export function explainRunError(failure: RunFailure, { provider, connection }: O
 // What a failure says about the connection the run billed, kept for the runs that follow.
 export async function applyRunErrorEffects(errorCode: RunErrorCode | null, { provider, connection, model }: FailedOn): Promise<void> {
     if (errorCode === RERUN_BUDGET_ERROR_CODE) armBudgetLatch()
-    if (errorCode === RUN_ERROR_CODES.usageLimit && connection && connection.id !== RERUN_CONNECTION_ID) armPlanLimitLatch(connection.id)
+    if (errorCode === RUN_ERROR_CODES.usageLimit && connection && connection.id !== RERUN_CONNECTION_ID) armPlanLimitLatch(connection.id, Date.now(), model)
     // The token is still on file, so the connection would keep reading "Ready" while every
     // run on it fails. The keyless Rerun connection answers for the hub's key, not the user's.
     if (errorCode === RUN_ERROR_CODES.unauthorized && connection && connection.id !== RERUN_CONNECTION_ID) recordCredentialRejected(connection.id)

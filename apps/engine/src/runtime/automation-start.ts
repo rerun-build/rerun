@@ -18,7 +18,7 @@ export function refuseSpentBudget(override: ModelOverride): void {
 // their run starts and waits for the plan (`pausesOnLimit`).
 export async function refuseLatchedAutomation(override: ModelOverride, own: OwnBackups): Promise<void> {
     refuseSpentBudget(override)
-    if (override.connectionId && isPlanLimitLatched(override.connectionId) && !(await pickBackup(new Set([override.connectionId]), own))) throw subscriptionLimited()
+    if (override.connectionId && isPlanLimitLatched(override.connectionId, Date.now(), override.model) && !(await pickBackup(new Set([override.connectionId]), own))) throw subscriptionLimited()
 }
 
 type AutomationSource = 'schedule' | 'trigger'

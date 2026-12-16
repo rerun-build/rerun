@@ -13,6 +13,8 @@ const { z } = await import('zod')
 const { connectionConfigSchema } = await import('@rerun/contracts')
 const { antigravityLanguageModel, agyMcpServers, withoutCodeFence } = await import('./antigravity.js')
 const { stopAllAgyHosts } = await import('./acp/host.js')
+const { readAccountTier } = await import('../connections/agy-account.js')
+const { readCliModels } = await import('../connections/cli-models.js')
 
 type Connection = NonNullable<Parameters<typeof antigravityLanguageModel>[0]['connection']>
 const connection: Connection = { id: 'agy1', config: connectionConfigSchema.parse({ name: 'Gemini', provider: 'antigravity', createdAt: new Date().toISOString() }), env: { ANTIGRAVITY_OAUTH_REFRESH_TOKEN: 'refresh-1' } }
@@ -170,10 +172,42 @@ describe('a turn on Antigravity', () => {
         expect((sent('session/new')[0]!.params as { _meta: unknown })._meta).toEqual({ antigravity: { systemPrompt: { append: 'Summarise.' } } })
     })
 
-    it('says so when the account needs signing in again', async () => {
+    it('takes the sign-in as refused only once it failed again, in the words the chat reads', async () => {
         fake.set({ acp: { authRequired: true } })
-        const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-auth' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
-        await expect(agy.model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow('Authentication required')
+        const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-auth' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1', authRecheckDelaysMs: [1, 1] })
+        await expect(agy.model.doStream({ prompt: [userTurn('Hello')] } as never)).rejects.toThrow('Antigravity sign-in refused (401)')
+        expect(sent('session/new')).toHaveLength(3)
+    })
+
+    it('rewrites a spent quota written as the text of the turn, never showing it as an answer', async () => {
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: '⚠ Individual quota reached. ' }, messageId: 'step-1' }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'Please upgrade your subscription. Resets in 4m42s.' }, messageId: 'step-1' }] } })
+        const agy = antigravityLanguageModel({ connection, model: 'agy/claude-opus-5-5', agentId: 'agent-1' })
+        const parts = await partsOf(agy.model, [userTurn('Hello')])
+        expect(parts.some(part => part.type === 'text-delta')).toBe(false)
+        expect(String((parts.find(part => part.type === 'error')?.error as Error).message)).toMatch(/^Google AI plan limit reached: Claude and GPT models · resets \w{3} \d+, \d+:\d{2} [AP]M UTC$/)
+    })
+
+    it('hands over the link of an account Google wants verified', async () => {
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'Eligibility check failed: Your current account is not eligible for Antigravity. Verify your account to continue: https://accounts.google.com/signin/continue?sarp=1' } }] } })
+        const agy = antigravityLanguageModel({ connection, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        const error = (await partsOf(agy.model, [userTurn('Hello')])).find(part => part.type === 'error')
+        expect((error?.error as Error).message).toBe('Google needs to verify this account · https://accounts.google.com/signin/continue?sarp=1')
+    })
+
+    it('lets an answer that only looked like a failure through, whole', async () => {
+        fake.set({ acp: { turn: [{ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: '⚠ Careful: ' }, messageId: 'step-1' }, { sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: 'the file is large.' }, messageId: 'step-1' }] } })
+        const agy = antigravityLanguageModel({ connection, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        const parts = await partsOf(agy.model, [userTurn('Hello')])
+        expect(parts.filter(part => part.type === 'text-delta').map(part => part.delta).join('')).toBe('⚠ Careful: the file is large.')
+        expect(parts.some(part => part.type === 'error')).toBe(false)
+    })
+
+    it('keeps the tier and the models the session listed for the connection', async () => {
+        fake.set({ acp: { turn: [], tier: { id: 'free-tier', name: 'Antigravity Starter Quota' }, models: ['gemini-4-hydrogen'] } })
+        const agy = antigravityLanguageModel({ connection: { ...connection, id: 'agy-free' }, model: 'agy/gemini-4-hydrogen', agentId: 'agent-1' })
+        await partsOf(agy.model, [userTurn('Hello')])
+        expect(readAccountTier('agy-free')).toEqual({ id: 'free-tier', name: 'Antigravity Starter Quota' })
+        expect(readCliModels('agy-free')?.models).toEqual(['agy/gemini-4-hydrogen'])
     })
 
     it('refuses to run without a connection', async () => {

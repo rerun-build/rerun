@@ -1,6 +1,10 @@
-import { ANTIGRAVITY_LIMIT, ANTIGRAVITY_MODEL_NOT_IN_PLAN, agyCliModel, effortFor, modelContextWindow, type ContextOccupancy, type ReasoningEffort } from '@rerun/contracts'
+import { ANTIGRAVITY_LIMIT, ANTIGRAVITY_MODEL_NOT_IN_PLAN, ANTIGRAVITY_VERIFY_ACCOUNT, agyCliModel, antigravityQuotaGroup, effortFor, modelContextWindow, type ContextOccupancy, type ReasoningEffort } from '@rerun/contracts'
 import type { ToolSet } from 'ai'
 import { ensureAgyAuth } from '../connections/agy-auth.js'
+import { recordAgySession } from '../connections/agy-account.js'
+import { antigravityPlanLimits } from '../connections/agy-plan-limits.js'
+import { spentPlanWindow } from '../connections/plan-limits.js'
+import { formatResetTime } from '../lib/reset-time.js'
 import type { LoadedConnection } from '../connections/types.js'
 import { newId } from '../lib/ids.js'
 import { logger } from '../lib/logger.js'
@@ -9,7 +13,7 @@ import type { RunMcpServer } from '../tools/mcp-relay.js'
 import { serveAgyBridge, type AgyBridge } from '../tools/agy-bridge.js'
 import { AcpRequestError, type AcpMcpServer, type AcpPermissionOutcome, type AcpPermissionRequest, type AcpPromptResult, type AcpSession, type AcpSessionMeta, type AcpUpdate } from './acp/client.js'
 import { agyHost, type AgyAgent, type AgyHost } from './acp/host.js'
-import { agyFinishReason, agyPromptBlocks, agyToolCall, agyToolResult, agyUsage, isClientMcpCall, promptSystem, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
+import { agyFailureOf, agyFinishReason, agyPromptBlocks, agyToolCall, agyToolResult, agyUsage, isClientMcpCall, opensLikeAFailure, promptSystem, type AgyFailure, type CallOptions, type Prompt, type StreamPart } from './antigravity-stream.js'
 import type { ScreenshotLookup } from './cli-mcp-config.js'
 import type { LanguageModelV3 } from './opencode.js'
 import { BRIDGE_SERVER_NAME } from './types.js'
@@ -31,6 +35,8 @@ export type AntigravityModelOptions = {
     screenshots?: ScreenshotLookup
     // The run's own signal: a bridged tool call outlives Antigravity's request, not the run.
     runSignal?: AbortSignal
+    // How long a refused sign-in is given to come back before the run fails on it (tests shorten it).
+    authRecheckDelaysMs?: readonly number[]
 }
 
 export type AntigravityModel = { model: LanguageModelV3; close: () => Promise<void>; contextUsage: () => ContextOccupancy | undefined }
@@ -60,6 +66,49 @@ export function agyMcpServers(servers: RunMcpServer[]): AcpMcpServer[] {
 }
 
 const SESSION_GONE = new Set([-32002, -32602, -32603])
+
+// The sentence a refusal is stored as, the one the chat knows (`describeSubscriptionLimit`), never
+// Antigravity's own. A spent quota is read again to say which window ran out and when it comes back.
+export async function agyFailureSentence(failure: AgyFailure, connection: LoadedConnection, model: string): Promise<string> {
+    switch (failure.kind) {
+        case 'quota': {
+            await antigravityPlanLimits.refresh(connection)
+            const spent = spentPlanWindow(connection.id, model)
+            const group = antigravityQuotaGroup(model) === '3p' ? 'Claude and GPT models' : 'Gemini models'
+            const window = spent?.kind === 'weekly' ? 'weekly window, ' : spent?.kind === 'session' ? '5-hour window, ' : ''
+            const resetsAt = spent?.resetsAt ? new Date(spent.resetsAt) : failure.resetsInMs !== null ? new Date(Date.now() + failure.resetsInMs) : null
+            return `${ANTIGRAVITY_LIMIT}: ${window}${group}${resetsAt ? ` · resets ${formatResetTime(resetsAt)}` : ''}`
+        }
+        case 'verify':
+            return failure.url ? `${ANTIGRAVITY_VERIFY_ACCOUNT} · ${failure.url}` : ANTIGRAVITY_VERIFY_ACCOUNT
+        case 'capacity':
+            return 'This model is at capacity on Google (MODEL_CAPACITY_EXHAUSTED): try again in a moment or pick another model.'
+        case 'auth':
+            return 'Antigravity sign-in refused (401): sign in to the Google account again in AI providers.'
+        case 'blocked':
+            return 'Provider returned error: Google turned this request down (RESOURCE_EXHAUSTED) while the plan still has room.'
+        case 'other':
+            return `Provider returned error: ${failure.text}`
+    }
+}
+
+// Google out of reach reads as a sign-in refused (`-32000` at `session/new`, "token may still be
+// valid"): the sign-in is only taken as refused once it has failed again over half a minute.
+export const AUTH_RECHECK_DELAYS_MS = [5_000, 10_000, 20_000]
+
+async function newSessionRechecked(open: () => Promise<AcpSession>, delays: readonly number[]): Promise<AcpSession> {
+    for (let attempt = 0; ; attempt++) {
+        try {
+            return await open()
+        } catch (error) {
+            const refused = error instanceof AcpRequestError && error.rpc.code === -32000
+            if (!refused) throw error
+            const delay = delays[attempt]
+            if (delay === undefined) throw new AntigravityError('Antigravity sign-in refused (401): sign in to the Google account again in AI providers.')
+            await new Promise(resolve => setTimeout(resolve, delay))
+        }
+    }
+}
 
 // A one-shot call that wants an object (`generateObject`) is asked for it in words: Antigravity takes
 // no response format.
@@ -104,6 +153,9 @@ type ToolResultValue = Extract<StreamPart, { type: 'tool-result' }>['result']
 // step to the loop: its tool calls come back already run, as with the other CLIs.
 class TurnTranslator {
     private readonly open: Blocks = {}
+    // A message that opens like one of Antigravity's failures, held back until the turn ends.
+    private held: { messageId: string | undefined; text: string } | null = null
+    private readonly answered = new Set<string>()
     private readonly calls = new Map<string, { toolName: string; done: boolean }>()
     constructor(
         private readonly emit: (part: StreamPart) => void,
@@ -138,6 +190,37 @@ class TurnTranslator {
         this.emit({ type: 'text-delta', id, delta })
     }
 
+    private message(delta: string, messageId: string | undefined): void {
+        const key = messageId ?? 'turn'
+        if (this.held && this.held.messageId === messageId) {
+            this.held.text += delta
+            return
+        }
+        if (!this.answered.has(key) && opensLikeAFailure(delta)) {
+            this.releaseHeld()
+            this.held = { messageId, text: delta }
+            return
+        }
+        this.answered.add(key)
+        this.text(delta, messageId)
+    }
+
+    // A held message that turned out to be an answer after all goes out as one.
+    private releaseHeld(): void {
+        if (!this.held) return
+        const { messageId, text } = this.held
+        this.held = null
+        this.answered.add(messageId ?? 'turn')
+        this.text(text, messageId)
+    }
+
+    // What the turn ended on, when it was one of Antigravity's failures.
+    failure(): AgyFailure | null {
+        const failure = this.held ? agyFailureOf(this.held.text) : null
+        if (!failure) this.releaseHeld()
+        return failure
+    }
+
     private thought(delta: string, messageId: string | undefined): void {
         const id = `reasoning-${messageId ?? 'turn'}`
         this.closeText()
@@ -152,6 +235,7 @@ class TurnTranslator {
     private toolCall(update: Extract<AcpUpdate, { toolCallId: string }>): void {
         const known = this.calls.get(update.toolCallId)
         if (!known) {
+            this.releaseHeld()
             this.closeAll()
             const { toolName, input } = agyToolCall(update, this.serverNames)
             const json = JSON.stringify(input)
@@ -174,9 +258,8 @@ class TurnTranslator {
                 const chunk = update as Extract<AcpUpdate, { content: unknown; messageId?: string }>
                 const delta = chunk.content?.type === 'text' && typeof chunk.content.text === 'string' ? chunk.content.text : ''
                 if (!delta) return
-                if (update.sessionUpdate === 'agent_message_chunk') this.text(delta, chunk.messageId)
-                else this.thought(delta, chunk.messageId)
-                return
+                if (update.sessionUpdate === 'agent_thought_chunk') return this.thought(delta, chunk.messageId)
+                return this.message(delta, chunk.messageId)
             }
             case 'tool_call':
             case 'tool_call_update':
@@ -236,7 +319,9 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
                 logger.info({ agent: agentId, session: resumeId }, 'antigravity session gone, starting a new one from the transcript')
             }
         }
-        return { session: await host.newSession(mcpServers, meta), resumed: false, servers: mcpServers }
+        const session = await newSessionRechecked(() => host.newSession(mcpServers, meta), options.authRecheckDelaysMs ?? AUTH_RECHECK_DELAYS_MS)
+        if (connection) recordAgySession(connection.id, session)
+        return { session, resumed: false, servers: mcpServers }
     }
 
     const doStream = async (callOptions: CallOptions) => {
@@ -281,11 +366,12 @@ export function antigravityLanguageModel(options: AntigravityModelOptions): Anti
                 emit({ type: 'stream-start', warnings: [] })
                 emit({ type: 'response-metadata', id: newId(), timestamp: new Date(), modelId: model })
                 host.prompt(sessionId, blocks)
-                    .then((result: AcpPromptResult) => {
+                    .then(async (result: AcpPromptResult) => {
+                        // `refusal` is the plan's quota spent: Antigravity stops there, with or without a word.
+                        const failure = translator.failure() ?? (result.stopReason === 'refusal' ? ({ kind: 'quota', resetsInMs: null } as const) : null)
                         translator.closeAll()
                         translator.closeCalls('The turn ended before this call answered.')
-                        // `refusal` is the plan's quota spent: Antigravity stops there.
-                        if (result.stopReason === 'refusal') emit({ type: 'error', error: new AntigravityError(ANTIGRAVITY_LIMIT) })
+                        if (failure) emit({ type: 'error', error: new AntigravityError(await agyFailureSentence(failure, connection, model)) })
                         emit({ type: 'finish', finishReason: agyFinishReason(result.stopReason), usage: agyUsage(result.usage), providerMetadata: { [ANTIGRAVITY_PROVIDER]: { sessionId } } })
                     })
                     .catch((error: unknown) => {

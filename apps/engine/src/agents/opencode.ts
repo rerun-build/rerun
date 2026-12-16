@@ -1,4 +1,5 @@
 import { createAnthropic } from '@ai-sdk/anthropic'
+import { formatResetTime } from '../lib/reset-time.js'
 import { createGoogleGenerativeAI } from '@ai-sdk/google'
 import { createOpenAI } from '@ai-sdk/openai'
 import type { LanguageModelMiddleware, wrapLanguageModel } from 'ai'
@@ -73,12 +74,11 @@ export function opencodeVisionModel(connection: LoadedConnection | null): string
 // tool call in the middle of its argument.
 const MAX_OUTPUT_TOKENS_CEILING = 32_000
 
-const RESET_FORMAT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' })
 
 const WINDOW_NAME: Record<PlanLimitWindow['kind'], string> = { session: '5-hour', weekly: 'weekly', monthly: 'monthly', model: 'model' }
 
 function goLimitMessage(window: PlanLimitWindow): string {
-    const reset = window.resetsAt ? ` · resets ${RESET_FORMAT.format(new Date(window.resetsAt))}` : ''
+    const reset = window.resetsAt ? ` · resets ${formatResetTime(new Date(window.resetsAt))}` : ''
     return `${OPENCODE_GO_LIMIT}: ${WINDOW_NAME[window.kind]} window${reset}`
 }
 

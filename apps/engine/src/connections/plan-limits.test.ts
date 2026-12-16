@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { armPlanLimitLatch, clearPlanLimitLatch, isPlanLimitLatched, forgetPlanLimits, planLimitWindowsFromClaude, planLimitWindowsFromCodex, planLimitWindowsFromGrok, readPlanLimits, recordPlanLimits } from './plan-limits.js'
+import { armPlanLimitLatch, clearPlanLimitLatch, isPlanLimitLatched, forgetPlanLimits, planLimitLatchEndsAt, planLimitWindowsFromAgy, planLimitWindowsFromClaude, planLimitWindowsFromCodex, planLimitWindowsFromGrok, readPlanLimits, recordPlanLimits, spentPlanWindow } from './plan-limits.js'
 
 describe('planLimitWindowsFromClaude', () => {
     it('reads the session, weekly and per-model windows', () => {
@@ -146,5 +147,58 @@ describe('planLimitWindowsFromGrok', () => {
         expect(planLimitWindowsFromGrok({ config: {} })).toEqual([])
         expect(planLimitWindowsFromGrok(answer({ currentPeriod: period, creditUsagePercent: '40%' }))).toEqual([])
         expect(planLimitWindowsFromGrok(answer({ currentPeriod: { type: 'USAGE_PERIOD_TYPE_NEW', start: period.start, end: '2026-11-24T00:00:00Z' } }))).toEqual([])
+    })
+})
+
+// `agy usage --json` as Antigravity 1.5.32 answered it on Google AI Pro and on a Workspace account (16/12/2026).
+describe('planLimitWindowsFromAgy', () => {
+    const pro = JSON.parse(readFileSync(new URL('./__fixtures__/antigravity/usage-pro.json', import.meta.url), 'utf8'))
+    const free = JSON.parse(readFileSync(new URL('./__fixtures__/antigravity/usage-free.json', import.meta.url), 'utf8'))
+
+    it('reads the four windows of Google AI Pro, Claude and GPT apart, a window untouched with no reset', () => {
+        expect(planLimitWindowsFromAgy(pro)).toEqual([
+            { kind: 'weekly', label: null, usedPercent: 0, resetsAt: '2026-12-23T10:09:41.000Z' },
+            { kind: 'session', label: null, usedPercent: 0, resetsAt: '2026-12-16T15:09:41.000Z' },
+            { kind: 'weekly', label: 'Claude and GPT', usedPercent: 0, resetsAt: null },
+            { kind: 'session', label: 'Claude and GPT', usedPercent: 0, resetsAt: null },
+        ])
+    })
+
+    it('reads the single weekly window of the free tier', () => {
+        expect(planLimitWindowsFromAgy(free)).toEqual([{ kind: 'weekly', label: null, usedPercent: 0, resetsAt: '2026-12-23T10:00:41.000Z' }])
+    })
+
+    it('reads what is spent from what is left, and the per-model windows of Ultra', () => {
+        const bucket = (id: string, window: string, remaining: number) => ({ command: { data: { groups: [{ buckets: [{ id, window, remaining_fraction: remaining, reset_time: '1970-01-01T00:00:00Z' }] }] } } })
+        expect(planLimitWindowsFromAgy(bucket('gemini-5h', '5h', 0.25))).toEqual([{ kind: 'session', label: null, usedPercent: 75, resetsAt: null }])
+        expect(planLimitWindowsFromAgy(bucket('gemini-argon-weekly', 'weekly', 0))).toEqual([{ kind: 'model', label: 'Gemini 4 Argon', usedPercent: 100, resetsAt: null }])
+    })
+
+    it('reads nothing of another shape', () => {
+        expect(planLimitWindowsFromAgy(null)).toEqual([])
+        expect(planLimitWindowsFromAgy({ command: { data: {} } })).toEqual([])
+        expect(planLimitWindowsFromAgy({ command: { data: { groups: [{ buckets: [{ id: 'gemini-5h', window: 'daily', remaining_fraction: 1 }, { id: 'gemini-5h', window: '5h', remaining_fraction: '1' }] }] } } })).toEqual([])
+    })
+})
+
+describe('a Google AI plan out of one group of models', () => {
+    const id = 'cnx-agy-latch'
+    const spentClaude = [
+        { kind: 'weekly' as const, label: null, usedPercent: 40, resetsAt: '2026-12-23T10:09:41.000Z' },
+        { kind: 'session' as const, label: 'Claude and GPT', usedPercent: 100, resetsAt: '2099-12-16T15:09:41.000Z' },
+    ]
+
+    it('holds Claude and GPT and leaves Gemini running', () => {
+        recordPlanLimits(id, spentClaude)
+        armPlanLimitLatch(id, Date.now(), 'agy/claude-opus-5-5')
+        expect(isPlanLimitLatched(id, Date.now(), 'agy/claude-sonnet-5-5')).toBe(true)
+        expect(isPlanLimitLatched(id, Date.now(), 'agy/gemini-4-neon')).toBe(false)
+        expect(isPlanLimitLatched(id)).toBe(true)
+        expect(spentPlanWindow(id, 'agy/gemini-4-neon')).toBeNull()
+        expect(spentPlanWindow(id, 'agy/claude-opus-5-5')?.resetsAt).toBe('2099-12-16T15:09:41.000Z')
+        expect(planLimitLatchEndsAt(id, 'agy/claude-opus-5-5')).toBe(Date.parse('2099-12-16T15:09:41.000Z'))
+        clearPlanLimitLatch(id)
+        expect(isPlanLimitLatched(id)).toBe(false)
+        forgetPlanLimits(id)
     })
 })

@@ -648,6 +648,38 @@ updater off and its telemetry off. A refresh token the CLI was handed since is c
 after each run. `DELETE /connections/:id` stops its process, removes the folder and revokes the
 refresh token at `https://oauth2.googleapis.com/revoke`, best effort.
 
+A run goes through `agy acp`, one process per connection (closed after 5 minutes without a session),
+over the Agent Client Protocol:
+
+- The process runs as a custom agent with none of Antigravity's own tools but `read_file` (a read-only
+  run: none at all), in an empty folder, so no `AGENTS.md` of anyone's becomes a second prompt. The
+  run's prompt is appended (`_meta.antigravity.systemPrompt.append`), Rerun's tools are served to it on
+  an MCP server over loopback HTTP behind a token of the run (`eagerMcpServers: ["rerun"]`, so the model
+  sees them as `mcp_rerun_<tool>`), and the coworker's servers go through the engine's relays, reached
+  through Antigravity's `call_mcp_tool`. Every MCP call it asks permission for is approved, nothing else.
+- Antigravity cuts a tool call at 180 s: a Rerun tool still running at 165 s answers with an id and goes
+  on, and `tool_result_wait` waits for its result. A result past 10 KiB would be set aside where the
+  model cannot read it: Rerun's are cut below 9,000 bytes and saved whole, read on with
+  `tool_result_read`. An image a tool returns is opened by the model with `read_file`.
+- A conversation keeps its session: the next message resumes it (`session/resume`) and sends only
+  itself. A session gone (an engine restart, a compaction, a turn on another model) starts again from
+  the conversation written as text.
+- `cliModels` and `accountTier` (`free-tier` "Antigravity Starter Quota", `g1-pro-tier` "Google AI
+  Pro"…) are read off every session it opens, on create (a session opened and closed at once, no model
+  call) and once a day on `GET /connections`. A model outside them is locked; a run refused on a model
+  locks it for 6 hours.
+- `planLimits` reads `agy usage --json`: the Gemini models and the Claude and GPT models each have a
+  `session` (5 hours) and a `weekly` window, the latter two labelled `Claude and GPT`; a window nothing
+  was spent from yet has no reset time. A spent window holds the models of its group only: Gemini runs
+  on when Claude's window is out.
+- The context window is 500k, under the point where Antigravity would compact a session on its own.
+- What Antigravity says instead of running a turn is rewritten into a sentence the chat knows: a spent
+  quota → "Google AI plan limit reached: <window>, <group> · resets …" (read again from `agy usage`), a
+  model outside the account → "Google AI plan does not include" and its id, an account Google wants
+  verified → "Google needs to verify this account" and Google's link, a model with no room → a retry,
+  a 429 with room left in the plan → a refusal never retried, a sign-in refused (`-32000`) → "Antigravity
+  sign-in refused (401)" once it failed again at 5, 10 and 20 seconds.
+
 ### Custom connections
 
 `provider: "custom"` is any server that speaks the OpenAI chat format or the Responses API: Ollama,

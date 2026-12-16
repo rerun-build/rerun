@@ -7,6 +7,7 @@ import { agyHomeDir, agySignInDir } from '../config/paths.js'
 import { logger } from '../lib/logger.js'
 import { agyAcpArgs, agyProcessEnv, ensureAgyInstalled } from '../runtime/agy-cli.js'
 import { AGY_EMAIL_KEY, AGY_REFRESH_KEY, lockAgyTokenFile, readAgyAccount } from './agy-auth.js'
+import { runAgyHomeReplaced } from './connection-hooks.js'
 import { getConnection, listConnections } from './registry.js'
 import { createConnection, updateConnectionKeys } from './store.js'
 import type { LoadedConnection } from './types.js'
@@ -160,14 +161,6 @@ async function adoptHome(session: Session, connectionId: string): Promise<void> 
 
 export type AgySignInFinish = { code: string; connectionId?: string; name?: string }
 
-// Called before the folder of a signed-in-again connection is replaced: whatever runs on the old one
-// (its `agy acp` process) has to let it go.
-const beforeReplace: Array<(connectionId: string) => Promise<void>> = []
-
-export function onAgyHomeReplaced(hook: (connectionId: string) => Promise<void>): void {
-    beforeReplace.push(hook)
-}
-
 export async function finishAgySignIn(signInId: string, { code, connectionId, name }: AgySignInFinish): Promise<LoadedConnection> {
     const session = liveSession(signInId)
     if (session.submitting) throw new AgySignInError('busy', 'This code is already being checked')
@@ -194,7 +187,7 @@ export async function finishAgySignIn(signInId: string, { code, connectionId, na
         clearTimeout(session.timer)
         sessions.delete(session.id)
         if (connectionId) {
-            for (const hook of beforeReplace) await hook(connectionId).catch(err => logger.warn({ err, connection: connectionId }, 'releasing the antigravity folder failed'))
+            await runAgyHomeReplaced(connectionId)
             await adoptHome(session, connectionId)
             await updateConnectionKeys(connectionId, { set: keys, remove: [] })
             return getConnection(connectionId)

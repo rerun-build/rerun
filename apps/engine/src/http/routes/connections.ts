@@ -16,6 +16,8 @@ import { refreshOpencodeCatalog, refreshStaleOpencodeCatalog } from '../../conne
 import { opencodePlanLimits } from '../../connections/opencode-plan-limits.js'
 import { grokPlanLimits } from '../../connections/grok-plan-limits.js'
 import { refreshGrokModels, refreshStaleGrokModels } from '../../connections/grok-models.js'
+import { refreshAgyModels, refreshStaleAgyModels } from '../../connections/agy-models.js'
+import { antigravityPlanLimits } from '../../connections/agy-plan-limits.js'
 import { awaitPendingPlanLimits, refreshStalePlanLimits } from '../../connections/plan-limit-readers.js'
 import { probeConnectionBaseUrl, probeCustomEndpoint, refreshCustomCatalog, refreshStaleCustomCatalogs } from '../../connections/custom-catalog.js'
 import type { LoadedConnection } from '../../connections/types.js'
@@ -49,6 +51,7 @@ connectionRoutes.get('/', async c => {
     if (connections.some(connection => connection.config.provider === 'opencode')) refreshStaleOpencodeCatalog()
     refreshStaleCustomCatalogs(connections)
     refreshStaleGrokModels(connections)
+    refreshStaleAgyModels(connections)
     // A picker lists the models of the organization's catalogue too: read them, within the hub's 2 s.
     if (connections.some(connection => connection.id === RERUN_CONNECTION_ID)) await rerunCatalog()
     return c.json({ connections: connections.map(toSummary), default: await readBoxDefault(), backups: await readBoxBackups(), routes: await readBoxRoutes() })
@@ -204,12 +207,14 @@ connectionRoutes.delete('/:id', async c => {
 // that can say so is the one taken against the credential that just arrived. Awaited here, a few
 // seconds at most, because the adoption below is the one write that cannot wait for the next list.
 // OpenCode's live catalog says the same of a model it stopped publishing, Grok Build's list of the
-// models the account is served. Nothing to read for the other providers: Claude refuses nothing, a key has no CLI.
+// models the account is served, and a Google AI plan its tier and models. Nothing to read for the other providers:
+// Claude refuses nothing, a key has no CLI.
 async function readCliModelsBeforeAdopting(connection: LoadedConnection): Promise<void> {
     if (connection.config.provider === 'codex') await codexPlanLimits.refresh(connection)
     if (connection.config.provider === 'opencode') await Promise.all([refreshOpencodeCatalog(), opencodePlanLimits.refresh(connection)])
     if (connection.config.provider === 'custom') await refreshCustomCatalog(connection)
     if (connection.config.provider === 'grok') await Promise.all([refreshGrokModels(connection), grokPlanLimits.refresh(connection)])
+    if (connection.config.provider === 'antigravity') await Promise.all([refreshAgyModels(connection), antigravityPlanLimits.refresh(connection)])
 }
 
 // Plugging the first credential into a box is the whole setup, and on its own it changes nothing:

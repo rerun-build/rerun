@@ -149,3 +149,49 @@ export function promptSystem(prompt: Prompt): string {
         .map(message => message.content)
         .join('\n\n')
 }
+
+// --- What Antigravity says when it does not run a turn -------------------------------------------
+
+// Antigravity reports most failures as the text of the turn, often after a `⚠ `, then ends it as if
+// it went well (1.5.32; OpenBot and T3 Code read them the same way). A message that opens on one of
+// these is held back until the turn ends, then read.
+const FAILURE_OPENING = /^\s*(?:⚠\s*|Usage Limit Reached|Agent execution (?:terminated|error)|Eligibility check failed|Verification required|Please verify your account|RESOURCE_EXHAUSTED|(?:Individual|Third-party) quota reached|Authentication expired|MODEL_CAPACITY_EX)/u
+
+export function opensLikeAFailure(text: string): boolean {
+    return FAILURE_OPENING.test(text)
+}
+
+export type AgyFailure =
+    | { kind: 'quota'; resetsInMs: number | null }
+    | { kind: 'verify'; url: string | null }
+    | { kind: 'capacity' }
+    | { kind: 'auth' }
+    | { kind: 'blocked' }
+    | { kind: 'other'; text: string }
+
+const DURATION_UNITS: Record<string, number> = { ns: 1e-6, us: 1e-3, µs: 1e-3, μs: 1e-3, ms: 1, s: 1000, m: 60_000, h: 3_600_000 }
+
+// "Resets in 4m42s", Go's way of writing a duration.
+export function goDurationMs(text: string): number | null {
+    const parts = [...text.matchAll(/(\d+(?:\.\d+)?)(ns|us|µs|μs|ms|h|m|s)/gu)]
+    if (!parts.length) return null
+    return Math.round(parts.reduce((total, [, value, unit]) => total + Number(value) * (DURATION_UNITS[unit!] ?? 0), 0))
+}
+
+const VERIFY_LINK = /https:\/\/accounts\.google\.com\/[^\s"'<>)]+/
+
+// What a held-back message says, or null when it was an answer after all.
+export function agyFailureOf(text: string): AgyFailure | null {
+    if (/usage limit reached|(?:individual|third-party) quota reached/i.test(text)) {
+        const resets = /\bresets? in ((?:\d+(?:\.\d+)?(?:ns|us|µs|μs|ms|h|m|s))+)/iu.exec(text)?.[1]
+        return { kind: 'quota', resetsInMs: resets ? goDurationMs(resets) : null }
+    }
+    if (/eligibility check failed|VALIDATION_REQUIRED|verification required|verify your account/i.test(text)) return { kind: 'verify', url: VERIFY_LINK.exec(text)?.[0] ?? null }
+    if (/MODEL_CAPACITY_EX(?:HAUSTED|CEEDED)|no capacity available for model/i.test(text)) return { kind: 'capacity' }
+    if (/authentication expired|invalid authentication credentials|please log back in/i.test(text)) return { kind: 'auth' }
+    // A 429 with room left in the plan is Google turning the request down, not a limit to wait for.
+    if (/RESOURCE_EXHAUSTED|\b429\b/.test(text)) return { kind: 'blocked' }
+    // Only Antigravity's own words: a `⚠` alone opens an answer as well (a warning the model writes).
+    if (/^\s*(?:⚠\s*)?(?:Agent execution (?:terminated|error)|Agent connection was lost|API error)/u.test(text)) return { kind: 'other', text: text.replace(/^\s*⚠\s*/u, '').trim() }
+    return null
+}

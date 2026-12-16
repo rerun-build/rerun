@@ -34,3 +34,14 @@ export function antigravityQuotaGroup(model: string): AntigravityQuotaGroup {
     const cli = agyCliModel(model)
     return cli.startsWith('claude-') || cli.startsWith('gpt-') ? '3p' : 'gemini'
 }
+
+// The label the engine gives the windows of the Claude and GPT models of the plan, which run out
+// apart from Gemini's: `session` and `weekly` windows carrying it meter those models alone.
+export const AGY_THIRD_PARTY_WINDOW_LABEL = 'Claude and GPT'
+
+// The window a model draws from: a Claude or a GPT model only the windows of its group, a Gemini the
+// unlabelled ones and the one of its own name.
+export function antigravityWindowMeters(window: { kind: string; label: string | null }, model: string, modelName: string): boolean {
+    if (antigravityQuotaGroup(model) === '3p') return window.label === AGY_THIRD_PARTY_WINDOW_LABEL
+    return window.label === null || (window.kind === 'model' && window.label === modelName)
+}

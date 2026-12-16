@@ -28,6 +28,8 @@ import { forgetCustomCatalog } from './custom-catalog.js'
 import { forgetGrokTokenState, revokeGrokTokens } from './grok-token.js'
 import { forgetGrokModelsAttempt } from './grok-models.js'
 import { revokeAgyToken } from './agy-auth.js'
+import { forgetAgyAccount } from './agy-account.js'
+import { runConnectionDeleting } from './connection-hooks.js'
 import { getConnection, reloadConnection, unloadConnection } from './registry.js'
 import type { LoadedConnection } from './types.js'
 import { productText } from '../brand/brand.js'
@@ -109,6 +111,7 @@ export async function updateConnectionKeys(id: string, { set, remove }: UpdateCo
         forgetCredentialRejected(id)
         forgetGrokTokenState(id)
         forgetGrokModelsAttempt(id)
+        forgetAgyAccount(id)
         await reloadConnection(id)
         return Object.keys(next).sort()
     })
@@ -129,19 +132,13 @@ async function signInOf(id: string): Promise<SignInToRevoke | null> {
     return connection && (provider === 'grok' || provider === 'antigravity') ? { provider, env: connection.env } : null
 }
 
-// Whatever holds a connection's files open (Antigravity's process) lets go before they are removed.
-const beforeDelete: Array<(connectionId: string) => Promise<void>> = []
-
-export function onConnectionDeleting(hook: (connectionId: string) => Promise<void>): void {
-    beforeDelete.push(hook)
-}
 
 // Read under the connection's lock: a refresh in flight writes its new lineage first, and that
 // lineage is the one handed back, never one already spent. The revocation itself is not waited for:
 // xAI out of reach must not hold the delete, nor the answer to whoever asked for it.
 export async function deleteConnection(id: string): Promise<void> {
     assertConnectionDeletable(id)
-    for (const hook of beforeDelete) await hook(id).catch(() => {})
+    await runConnectionDeleting(id)
     const signIn = await withConnectionLock(id, async () => {
         const held = await signInOf(id)
         await rm(connectionDir(id), { recursive: true, force: true })
@@ -157,6 +154,7 @@ export async function deleteConnection(id: string): Promise<void> {
     forgetCredentialRejected(id)
     forgetGrokTokenState(id)
     forgetGrokModelsAttempt(id)
+    forgetAgyAccount(id)
 }
 
 // The keyless connection every box carries. Provisioned on boot rather than special-cased at read

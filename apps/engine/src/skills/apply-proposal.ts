@@ -79,14 +79,14 @@ async function agentForProposal(agent: LoadedAgent, row: SkillProposalRow): Prom
     return { ...agent, resolved }
 }
 
-const isOut = (run: RunModel): boolean => Boolean(run.connection && run.connection.id !== RERUN_CONNECTION_ID && isPlanLimitLatched(run.connection.id))
+const isOut = (run: RunModel): boolean => Boolean(run.connection && run.connection.id !== RERUN_CONNECTION_ID && isPlanLimitLatched(run.connection.id, Date.now(), run.model))
 
 // The Rerun credit is spent only when someone asked for it: by picking it in the conversation, or as
 // the last resort of the backups. A coworker merely following a Rerun workspace default did not.
 function takesOver(run: RunModel, spentId: string, rerunAsked: boolean): boolean {
     const id = run.connection?.id
     if (!id || id === spentId || !isUsable(run.connection, run.model)) return false
-    return id === RERUN_CONNECTION_ID ? rerunAsked && !isBudgetLatched() : !isPlanLimitLatched(id)
+    return id === RERUN_CONNECTION_ID ? rerunAsked && !isBudgetLatched() : !isPlanLimitLatched(id, Date.now(), run.model)
 }
 
 // A subscription out of its window fails the job within seconds, the same way it fails a chat run:
@@ -128,7 +128,7 @@ async function draftOrMoveOn(agent: LoadedAgent, writer: LoadedAgent, picked: Lo
     } catch (err) {
         const { provider, connection } = writer.resolved
         if (!connection || connection.id === RERUN_CONNECTION_ID || abortSignal.aborted || classifyProviderError(provider, err) !== RUN_ERROR_CODES.usageLimit) throw err
-        armPlanLimitLatch(connection.id)
+        armPlanLimitLatch(connection.id, Date.now(), writer.resolved.model)
         const next = await freeWriter(agent, writer, picked)
         if (next === writer) throw err
         logger.warn({ agent: agent.id, proposal: row.id, from: `${connection.id}:${writer.resolved.model}`, to: `${next.resolved.connection?.id}:${next.resolved.model}` }, 'subscription limit reached, writing the skill on another model')

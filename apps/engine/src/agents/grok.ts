@@ -1,4 +1,5 @@
 import { createOpenAI } from '@ai-sdk/openai'
+import { formatResetTime } from '../lib/reset-time.js'
 import type { LanguageModelMiddleware, wrapLanguageModel } from 'ai'
 import { GROK_MODEL_NOT_IN_PLAN, GROK_NO_SUBSCRIPTION, GROK_PROXY_BASE_URL, GROK_WEEKLY_LIMIT, grokSeesImages, type PlanLimitWindow } from '@rerun/contracts'
 
@@ -22,10 +23,9 @@ const NO_SUBSCRIPTION = /need a grok subscription/i
 // "The model grok-9 does not exist or your team <id> does not have access to it."
 const MODEL_REFUSAL = /does not exist or your team|does not have access to (?:it|this model)|model .* (?:is )?not available/i
 
-const RESET_FORMAT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' })
 
 function weeklyLimit(window: PlanLimitWindow): string {
-    return window.resetsAt ? `${GROK_WEEKLY_LIMIT} · resets ${RESET_FORMAT.format(new Date(window.resetsAt))}` : GROK_WEEKLY_LIMIT
+    return window.resetsAt ? `${GROK_WEEKLY_LIMIT} · resets ${formatResetTime(new Date(window.resetsAt))}` : GROK_WEEKLY_LIMIT
 }
 
 type RefusalContext = { connection: LoadedConnection; model: string }

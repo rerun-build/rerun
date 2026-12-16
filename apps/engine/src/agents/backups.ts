@@ -30,7 +30,7 @@ export async function pickBackup(tried: ReadonlySet<string>, own: OwnBackups, tr
     const { backups, rerunCreditLastResort } = await chainOf(own)
     const wasTried = (connectionId: string, model: string) => (triedModels ? triedModels.has(triedModelKey(connectionId, model)) : tried.has(connectionId))
     for (const backup of backups) {
-        if (wasTried(backup.connectionId, backup.model) || isPlanLimitLatched(backup.connectionId) || isCredentialRejected(backup.connectionId)) continue
+        if (wasTried(backup.connectionId, backup.model) || isPlanLimitLatched(backup.connectionId, Date.now(), backup.model) || isCredentialRejected(backup.connectionId)) continue
         const connection = await findConnection(backup.connectionId)
         if (connection && isUsable(connection, backup.model)) return { connection, provider: connection.config.provider, model: backup.model }
     }
@@ -51,7 +51,7 @@ export async function hasBackups(own: OwnBackups): Promise<boolean> {
 export async function servedRunModel(agent: LoadedAgent, override?: ModelOverride): Promise<{ served: RunModel; asked: RunModel; askedOut: boolean }> {
     const asked = await resolveRunModel(agent, override)
     const connectionId = asked.connection?.id
-    if (!connectionId || connectionId === RERUN_CONNECTION_ID || !isPlanLimitLatched(connectionId)) return { served: asked, asked, askedOut: false }
+    if (!connectionId || connectionId === RERUN_CONNECTION_ID || !isPlanLimitLatched(connectionId, Date.now(), asked.model)) return { served: asked, asked, askedOut: false }
     const backup = await pickBackup(new Set([connectionId]), agent.config.backups)
     return { served: backup ?? asked, asked, askedOut: true }
 }
@@ -67,7 +67,7 @@ export type SwitchReason = NonNullable<ProviderSwitch['reason']>
 
 export function switchedTo(from: RunModel, to: RunModel, reason: SwitchReason = 'limit'): ProviderSwitch {
     if (reason === 'error') return { kind: 'switch', from: endOf(from), to: endOf(to), resetsAt: null, reason }
-    const resetsAt = from.connection ? (spentPlanWindow(from.connection.id)?.resetsAt ?? null) : null
+    const resetsAt = from.connection ? (spentPlanWindow(from.connection.id, from.model)?.resetsAt ?? null) : null
     return { kind: 'switch', from: endOf(from), to: endOf(to), resetsAt }
 }
 
