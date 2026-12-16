@@ -15,6 +15,11 @@
             "anyone": "Her işletme",
             "title": "Ekibiniz buna göre değişir.",
             "line": "Bir ajans müşteri bulan biriyle, bir mağaza satışlarını okuyan biriyle, bir hukuk bürosu sözleşmeleri inceleyen biriyle başlar. Hepsini sonradan değiştirebilirsiniz."
+        },
+        "forClients": {
+            "label": "Bunu müşteriler için mi yapıyorsunuz?",
+            "yes": "Evet",
+            "no": "Hayır"
         }
     },
     "sectors": {

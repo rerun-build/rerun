@@ -78,6 +78,7 @@ export const CUSTOMER_PREVIEWS: EmailPreview[] = [
         variant={variant}
         firstName="Ada"
         videoUrl="https://www.youtube.com/watch?v=7ej7y-Ah6h8"
+        thumbnailUrl="https://i.ytimg.com/vi/7ej7y-Ah6h8/maxresdefault.jpg"
         whiteLabelUrl="https://rerun.build/white-label"
         callUrl="https://cal.com/rerun/agences"
         appUrl={APP_URL}

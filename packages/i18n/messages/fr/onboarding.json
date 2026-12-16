@@ -15,6 +15,11 @@
             "anyone": "Toute entreprise",
             "title": "Votre équipe s'adapte.",
             "line": "Une agence démarre avec quelqu'un qui trouve des clients, une boutique avec quelqu'un qui lit ses ventes, un cabinet d'avocats avec quelqu'un qui relit les contrats. Vous pourrez tout modifier ensuite."
+        },
+        "forClients": {
+            "label": "Vous faites ça pour des clients ?",
+            "yes": "Oui",
+            "no": "Non"
         }
     },
     "sectors": {

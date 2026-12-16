@@ -82,6 +82,7 @@ const AGENCY_LINKS = {
     whiteLabel: 'https://rerun.build/white-label',
     call: 'https://cal.com/rerun/agences',
     whiteLabelVideo: 'https://www.youtube.com/watch?v=7ej7y-Ah6h8',
+    whiteLabelThumbnail: 'https://i.ytimg.com/vi/7ej7y-Ah6h8/maxresdefault.jpg',
 } as const
 
 // What switching this plan to yearly saves, read off the plan as Stripe bills it right now, for an
@@ -173,7 +174,7 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
             if (isWhiteLabel(brand)) return { skip: 'already under a brand of its own' }
             const variant = key === 'agency_white_label' ? 'intro' : 'cancelled'
             if (variant === 'cancelled' && !snapshot.subscriptionCancelAt) return { skip: 'cancellation withdrawn' }
-            return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl: AGENCY_LINKS.whiteLabelVideo, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
+            return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl: AGENCY_LINKS.whiteLabelVideo, thumbnailUrl: AGENCY_LINKS.whiteLabelThumbnail, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
         }
 
         case 'trustpilot_invite': {

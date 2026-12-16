@@ -1,9 +1,11 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
+import { Field } from '@/components/ui/field'
 import { Input } from '@/components/ui/input'
+import { Segmented } from '@/components/ui/segmented'
 import { BookOpenIcon, CameraIcon, ChevronDownIcon, CodeIcon, GraduationCapIcon, HammerIcon, HandshakeIcon, HeartIcon, HeartPulseIcon, HomeIcon, MegaphoneIcon, PencilIcon, ScaleIcon, SearchIcon, ShoppingBagIcon, TrendingUpIcon, UserIcon, UserRoundIcon, UserSearchIcon, UtensilsCrossed, WalletIcon } from '@/lib/icons'
-import { FIRST_SECTORS, SECTORS, searchSectors, sectorById, type SectorId } from '@/lib/onboarding/sectors'
+import { FIRST_SECTORS, isAgencySector, SECTORS, searchSectors, sectorById, type SectorId } from '@/lib/onboarding/sectors'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { useState, type ComponentType } from 'react'
@@ -44,6 +46,8 @@ export function SectorStep({
     onChange,
     tools,
     onToolsChange,
+    forClients,
+    onForClientsChange,
     onSubmit,
     saving,
     error,
@@ -52,6 +56,8 @@ export function SectorStep({
     onChange: (answer: SectorAnswer) => void
     tools: readonly WorkToolSlug[]
     onToolsChange: (tools: WorkToolSlug[]) => void
+    forClients: boolean | null
+    onForClientsChange: (forClients: boolean) => void
     onSubmit: () => void
     saving: boolean
     error: string | null
@@ -106,8 +112,30 @@ export function SectorStep({
                     </div>
                 )}
 
+                {isAgencySector(answer.sector) && !answer.label && <ForClients value={forClients} onChange={onForClientsChange} />}
+
                 <WorkToolsPicker tools={tools} onChange={onToolsChange} />
             </form>
         </StepFrame>
+    )
+}
+
+// An agency, a freelance, a consultancy or a SaaS may build for clients: the white label is for
+// those who do. Optional, like the tools under it.
+function ForClients({ value, onChange }: { value: boolean | null; onChange: (forClients: boolean) => void }) {
+    const t = useTranslations('onboarding.sector.forClients')
+    return (
+        <Field label={t('label')} orientation="row">
+            <Segmented
+                variant="compact"
+                options={[
+                    { value: 'yes', label: t('yes') },
+                    { value: 'no', label: t('no') },
+                ]}
+                value={value === null ? null : value ? 'yes' : 'no'}
+                onChange={choice => onChange(choice === 'yes')}
+                label={t('label')}
+            />
+        </Field>
     )
 }

@@ -269,7 +269,7 @@ const AGENCY_SUBJECTS = { intro: 'subjects.agencyWhiteLabelIntro', cancelled: 's
 
 export function sendAgencyWhiteLabelEmail(
     recipient: Recipient,
-    input: { variant: AgencyWhiteLabelVariant; firstName: string | null; videoUrl: string; whiteLabelUrl: string; callUrl: string },
+    input: { variant: AgencyWhiteLabelVariant; firstName: string | null; videoUrl: string; thumbnailUrl: string; whiteLabelUrl: string; callUrl: string },
 ): Promise<SendEmailResult> {
     return deliver(recipient, AGENCY_KEYS[input.variant], translatorFor(recipient)(AGENCY_SUBJECTS[input.variant]), React.createElement(AgencyWhiteLabel, { ...input, ...frameOf(recipient) }))
 }

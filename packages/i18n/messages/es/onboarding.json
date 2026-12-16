@@ -15,6 +15,11 @@
             "anyone": "Cualquier negocio",
             "title": "Tu equipo cambia con ello.",
             "line": "Una agencia empieza con alguien que busca clientes, una tienda con alguien que analiza sus ventas, un despacho de abogados con alguien que revisa contratos. Podrás cambiarlos todos más adelante."
+        },
+        "forClients": {
+            "label": "¿Lo haces para clientes?",
+            "yes": "Sí",
+            "no": "No"
         }
     },
     "sectors": {

@@ -15,6 +15,11 @@
             "anyone": "Qualsiasi attività",
             "title": "Il tuo team cambia di conseguenza.",
             "line": "Un'agenzia parte con qualcuno che trova clienti, un negozio con qualcuno che legge le vendite, uno studio legale con qualcuno che rivede i contratti. Potrai cambiarli tutti più avanti."
+        },
+        "forClients": {
+            "label": "Lo fai per dei clienti?",
+            "yes": "Sì",
+            "no": "No"
         }
     },
     "sectors": {

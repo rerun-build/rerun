@@ -15,6 +15,11 @@
             "anyone": "Jedes Unternehmen",
             "title": "Dein Team passt sich an.",
             "line": "Eine Agentur startet mit jemandem, der Kunden findet, ein Shop mit jemandem, der die Verkäufe auswertet, eine Kanzlei mit jemandem, der Verträge prüft. Du kannst jeden von ihnen später ändern."
+        },
+        "forClients": {
+            "label": "Machst du das für Kunden?",
+            "yes": "Ja",
+            "no": "Nein"
         }
     },
     "sectors": {

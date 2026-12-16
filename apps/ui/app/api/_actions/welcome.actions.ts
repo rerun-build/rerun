@@ -14,7 +14,7 @@ import { readAnswers, saveFirstName, writeAnswers } from '@/lib/foreman/profile'
 import { failure, failureOf } from '@/lib/i18n/action-error'
 import { takeIntakeCall } from '@/lib/onboarding/anonymous-intake-quota'
 import type { ForemanIntake } from '@/lib/onboarding/intake'
-import { sectorById } from '@/lib/onboarding/sectors'
+import { isAgencySector, sectorById } from '@/lib/onboarding/sectors'
 import { parseWorkspaceView, type WorkspaceView } from '@/lib/workspace-view'
 import type { ActionResult } from './space.actions'
 
@@ -79,7 +79,7 @@ export async function saveWelcomeIntakeAction(intake: ForemanIntake): Promise<{ 
  * filed into, the catch-all when nothing fits. `tools` are the logos ticked under it, the tools of
  * the list only.
  */
-export async function saveWelcomeSectorAction(choice: { sector: string } | { label: string }, tools: string[] = []): Promise<ActionResult<{ industry: TemplateCategory }>> {
+export async function saveWelcomeSectorAction(choice: { sector: string } | { label: string }, tools: string[] = [], forClients: boolean | null = null): Promise<ActionResult<{ industry: TemplateCategory }>> {
     try {
         const ctx = await welcomeContext()
         const sector = 'sector' in choice ? sectorById(choice.sector) : null
@@ -92,7 +92,7 @@ export async function saveWelcomeSectorAction(choice: { sector: string } | { lab
             // What they sell is only ever their own words until the site says better: a new answer
             // replaces the words of the one before.
             const said = answers.company_offering === answers.onboarding?.industryLabel ? undefined : answers.company_offering
-            return withProgress({ ...answers, industry, company_offering: said ?? (label || undefined), tools: cleanWorkTools(Array.isArray(tools) ? tools : []) }, { sector: sector?.id, industryLabel: label || undefined })
+            return withProgress({ ...answers, industry, company_offering: said ?? (label || undefined), tools: cleanWorkTools(Array.isArray(tools) ? tools : []) }, { sector: sector?.id, industryLabel: label || undefined, forClients: isAgencySector(sector?.id) && typeof forClients === 'boolean' ? forClients : undefined })
         })
         return { ok: true, industry }
     } catch (err) {

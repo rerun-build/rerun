@@ -35,6 +35,7 @@ export type WelcomeAnswers = {
     view: WorkspaceView
     invites: SentInvite[]
     tools: WorkToolSlug[]
+    forClients: boolean | null
 }
 
 type QuestionStep = 'industry' | 'team' | 'view'
@@ -60,6 +61,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
     const [direction, setDirection] = useState(1)
     const [sector, setSector] = useState<SectorAnswer>({ sector: initial.sector, label: initial.sectorLabel })
     const [tools, setTools] = useState<WorkToolSlug[]>(initial.tools)
+    const [forClients, setForClients] = useState<boolean | null>(initial.forClients)
     // Until they touch the logos, the tools follow the line of work they pick: a guess, not an answer.
     const [toolsPicked, setToolsPicked] = useState(initial.tools.length > 0)
     const pickSector = (next: SectorAnswer) => {
@@ -103,7 +105,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
     const submitSector = async () => {
         setSaving(true)
         setError(null)
-        const result = await saveWelcomeSectorAction(sector.sector ? { sector: sector.sector } : { label: sector.label }, tools)
+        const result = await saveWelcomeSectorAction(sector.sector ? { sector: sector.sector } : { label: sector.label }, tools, forClients)
         if (result.ok) track('onboarding_tools_answered', { count: tools.length, changed: toolsPicked })
         if (result.ok) setFiled({ label: sector.sector ? '' : sector.label, industry: result.industry })
         saved(result, 'industry', 'team')
@@ -189,7 +191,7 @@ export function WelcomeFlow({ initialStep, afterQuestions, initial, starterRoles
     const back = () => go(QUESTIONS[Math.max(0, QUESTIONS.indexOf(step as QuestionStep) - 1)])
     const content =
         step === 'industry' ? (
-        <SectorStep answer={sector} onChange={pickSector} tools={tools} onToolsChange={pickTools} onSubmit={() => void submitSector()} saving={saving} error={error} />
+        <SectorStep answer={sector} onChange={pickSector} tools={tools} onToolsChange={pickTools} forClients={forClients} onForClientsChange={setForClients} onSubmit={() => void submitSector()} saving={saving} error={error} />
     ) : step === 'team' ? (
         <TeamStep invites={invites} onInvited={sent => setInvites(current => [...current, sent])} onDone={() => void finishTeam()} onBack={back} saving={saving} error={error} />
     ) : step === 'view' ? (

@@ -15,6 +15,11 @@
             "anyone": "Mọi doanh nghiệp",
             "title": "Đội của bạn thay đổi theo lĩnh vực.",
             "line": "Một agency bắt đầu với người tìm khách hàng, một cửa hàng với người đọc doanh số, một văn phòng luật với người xem xét hợp đồng. Bạn có thể đổi từng người sau."
+        },
+        "forClients": {
+            "label": "Bạn làm việc này cho khách hàng?",
+            "yes": "Có",
+            "no": "Không"
         }
     },
     "sectors": {

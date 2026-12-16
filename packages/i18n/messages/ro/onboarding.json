@@ -15,6 +15,11 @@
             "anyone": "Orice afacere",
             "title": "Echipa se schimbă odată cu el.",
             "line": "O agenție începe cu cineva care caută clienți, un magazin cu cineva care îi analizează vânzările, o firmă de avocatură cu cineva care verifică contractele. Le puteți schimba pe toate mai târziu."
+        },
+        "forClients": {
+            "label": "Faceți asta pentru clienți?",
+            "yes": "Da",
+            "no": "Nu"
         }
     },
     "sectors": {

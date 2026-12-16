@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Img, Section } from "@react-email/components";
+import { Img, Link, Section } from "@react-email/components";
 import {
   heroUrl,
   newsletterArtUrl,
@@ -21,22 +21,36 @@ import { theme } from "../theme";
 // the stripe or the scene when the sender managed to have it captured before sending; the arm is
 // still given so a message whose capture did not come back keeps its usual picture. `closeUp` is the
 // same for an alert: one coworker, or what stopped several, close enough to read without the words.
+// `video` opens on the thumbnail of a video, which a click plays.
 export type HeroProps =
   | { variant: HeroVariant; board?: string; closeUp?: string }
   | { scene: HeroScene; board?: string; closeUp?: string }
-  | { newsletter: string };
+  | { newsletter: string }
+  | { video: { url: string; thumbnail: string } };
 
 const STRIPE_HEIGHT = 88;
+// A video thumbnail is 16:9.
+const VIDEO_HEIGHT = Math.round((SCENE_WIDTH * 9) / 16);
 
 function heroSrc(props: HeroProps, origin?: string): string {
   if ("closeUp" in props && props.closeUp) return props.closeUp;
   if ("board" in props && props.board) return props.board;
   if ("variant" in props) return heroUrl(props.variant, origin);
   if ("scene" in props) return sceneUrl(props.scene, origin);
+  if ("video" in props) return props.video.thumbnail;
   return newsletterArtUrl(props.newsletter);
 }
 
 export function Hero(props: HeroProps & { origin?: string }) {
+  if ("video" in props) {
+    return (
+      <Section style={wrap}>
+        <Link href={props.video.url}>
+          <Img src={props.video.thumbnail} width={SCENE_WIDTH} height={VIDEO_HEIGHT} alt="" style={art} />
+        </Link>
+      </Section>
+    );
+  }
   const closeUp = "closeUp" in props && Boolean(props.closeUp);
   const stripe = "variant" in props && !props.board && !closeUp;
 

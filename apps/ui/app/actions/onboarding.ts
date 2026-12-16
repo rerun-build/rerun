@@ -42,6 +42,8 @@ export type WelcomeProgress = {
     sector?: SectorId
     // What they typed instead of picking one, kept verbatim beside the bucket it was filed into.
     industryLabel?: string
+    // Asked under a line of work that may build for clients (isAgencySector): whether they do.
+    forClients?: boolean
     teamDone?: boolean
     // The way they chose to see the workspace. The device keeps the preference itself: this only says the question was answered.
     view?: WorkspaceView

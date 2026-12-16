@@ -483,7 +483,9 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             firstPaidAt: workspace?.first_paid_at ? new Date(workspace.first_paid_at) : null,
             planInterval: planIntervalOf(workspace),
             lifetimeSince: redeemedAt.get(user.workspace_id) ?? null,
-            agencySignal: isAgencySector(answers?.onboarding?.sector) || (agency.workspaceCounts.get(user.id) ?? 0) >= 2,
+            // A line of work that may build for clients, and a sign that it does: two workspaces of their
+            // own, or "yes" to the question under it. A free address alone is no sign.
+            agencySignal: isAgencySector(answers?.onboarding?.sector) && ((agency.workspaceCounts.get(user.id) ?? 0) >= 2 || answers?.onboarding?.forClients === true),
             inOrganization: agency.inOrganization.has(user.id),
             cancelRequestedAt: workspace?.subscription_cancel_at && workspace.subscription_cancel_requested_at ? new Date(workspace.subscription_cancel_requested_at) : null,
             // A lifetime plan never ends: a date there is the one its cancelled trial left before the code.

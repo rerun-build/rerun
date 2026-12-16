@@ -15,6 +15,11 @@
             "anyone": "Elk bedrijf",
             "title": "Je team past zich aan.",
             "line": "Een bureau begint met iemand die klanten zoekt, een winkel met iemand die de verkoop leest, een advocatenkantoor met iemand die contracten nakijkt. Je kunt ze later allemaal aanpassen."
+        },
+        "forClients": {
+            "label": "Doe je dit voor klanten?",
+            "yes": "Ja",
+            "no": "Nee"
         }
     },
     "sectors": {

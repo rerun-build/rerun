@@ -36,6 +36,11 @@
             "anyone": "Any business",
             "title": "Your team changes with it.",
             "line": "An agency starts with someone finding clients, a shop with someone reading its sales, a law firm with someone reviewing contracts. You can change every one of them later."
+        },
+        "forClients": {
+            "label": "Do you do this for clients?",
+            "yes": "Yes",
+            "no": "No"
         }
     },
     "sectors": {

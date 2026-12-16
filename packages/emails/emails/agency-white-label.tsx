@@ -12,8 +12,9 @@ export interface AgencyWhiteLabelProps {
   /** `intro` a week after signing up, `cancelled` three days after asking to cancel. */
   variant: AgencyWhiteLabelVariant;
   firstName: string | null;
-  /** The Academy video the email is built around. */
+  /** The Academy video the email is built around, and its thumbnail, which opens the email. */
   videoUrl: string;
+  thumbnailUrl: string;
   /** The white label page. */
   whiteLabelUrl: string;
   /** A call to talk it through, offered and never required. */
@@ -28,10 +29,10 @@ export interface AgencyWhiteLabelProps {
  * An account that looks like an agency, a freelance or a consultancy: the white label, which runs
  * coworkers for each client in a workspace of its own, under the agency's brand.
  */
-export default function AgencyWhiteLabel({ variant, firstName, videoUrl, whiteLabelUrl, callUrl, appUrl, unsubscribeUrl, locale, brand }: AgencyWhiteLabelProps) {
+export default function AgencyWhiteLabel({ variant, firstName, videoUrl, thumbnailUrl, whiteLabelUrl, callUrl, appUrl, unsubscribeUrl, locale, brand }: AgencyWhiteLabelProps) {
   const t = emailTranslator(locale, brand?.name);
   return (
-    <Layout preview={t(`agencyWhiteLabel.${variant}.preview`)} hero={{ scene: "workspace-invite" }} appUrl={appUrl} unsubscribeUrl={unsubscribeUrl} locale={locale} brand={brand}>
+    <Layout preview={t(`agencyWhiteLabel.${variant}.preview`)} hero={{ video: { url: videoUrl, thumbnail: thumbnailUrl } }} appUrl={appUrl} unsubscribeUrl={unsubscribeUrl} locale={locale} brand={brand}>
       <Heading style={text.heading}>{firstName ? t(`agencyWhiteLabel.${variant}.headingNamed`, { firstName }) : t(`agencyWhiteLabel.${variant}.heading`)}</Heading>
       <Text style={text.paragraph}>{t(`agencyWhiteLabel.${variant}.body`)}</Text>
       <Text style={text.paragraph}>
@@ -63,6 +64,7 @@ AgencyWhiteLabel.PreviewProps = {
   variant: "intro",
   firstName: "Ada",
   videoUrl: "https://www.youtube.com/watch?v=7ej7y-Ah6h8",
+  thumbnailUrl: "https://i.ytimg.com/vi/7ej7y-Ah6h8/maxresdefault.jpg",
   whiteLabelUrl: "https://rerun.build/white-label",
   callUrl: "https://cal.com/rerun/agences",
   appUrl: "https://app.rerun.build",

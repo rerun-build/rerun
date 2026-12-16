@@ -49,7 +49,7 @@ describe('searchSectors', () => {
 
 describe('isAgencySector', () => {
     it('is the lines of work that build for clients', () => {
-        for (const id of ['agency', 'freelance', 'consulting']) expect(isAgencySector(id)).toBe(true)
-        for (const id of ['saas', 'personal', null, undefined, '']) expect(isAgencySector(id)).toBe(false)
+        for (const id of ['agency', 'freelance', 'consulting', 'saas']) expect(isAgencySector(id)).toBe(true)
+        for (const id of ['ecommerce', 'personal', null, undefined, '']) expect(isAgencySector(id)).toBe(false)
     })
 })

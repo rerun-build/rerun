@@ -91,6 +91,14 @@ describe('saveWelcomeSectorAction', () => {
         expect(written().tools).toEqual(['gmail', 'linkedin'])
     })
 
+    it('keeps whether a line of work that may build for clients does, and asks it of no other', async () => {
+        await saveWelcomeSectorAction({ sector: 'saas' }, [], true)
+        expect(written().onboarding?.forClients).toBe(true)
+        writeAnswers.mockClear()
+        await saveWelcomeSectorAction({ sector: 'ecommerce' }, [], true)
+        expect(written().onboarding?.forClients).toBeUndefined()
+    })
+
     it('keeps their own words, filed where the fast decision puts them', async () => {
         decideIndustry.mockResolvedValue({ industry: 'legal' })
         expect(await saveWelcomeSectorAction({ label: ' Patent attorney ' })).toEqual({ ok: true, industry: 'legal' })

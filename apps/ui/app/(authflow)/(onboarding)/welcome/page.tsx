@@ -77,6 +77,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
                     view: answers.onboarding?.view ?? 'simple',
                     invites: (pending ?? []).map(invite => ({ email: invite.email })),
                     tools: cleanWorkTools(answers.tools ?? []),
+                    forClients: answers.onboarding?.forClients ?? null,
                 }}
                 starterRoles={starterRoles}
                 firstName={state.firstName}
