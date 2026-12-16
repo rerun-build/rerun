@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { deletedAccountEmailFor } from './auth/placeholder-email'
-import { openCrisp, resetCrisp, sendToCrisp } from './crisp'
+import { openCrisp, resetCrisp, sendToCrisp, SUPPORT_REOPEN_KEY } from './crisp'
 
 function stubCrisp(extra: Record<string, unknown> = {}) {
     const pushed: unknown[][] = []
@@ -72,5 +72,77 @@ describe('crisp reset', () => {
         vi.stubGlobal('window', {})
         expect(() => resetCrisp()).not.toThrow()
         expect((window as { CRISP_TOKEN_ID?: string | null }).CRISP_TOKEN_ID).toBeUndefined()
+    })
+})
+
+describe('a chat Crisp took off the page (RER-1200)', () => {
+    afterEach(() => vi.useRealTimers())
+
+    function stubLoadedCrisp({ chatbox }: { chatbox: boolean }) {
+        const pushed: unknown[][] = []
+        const reload = vi.fn()
+        const stored = new Map<string, string>()
+        const page = { chatbox }
+        vi.stubGlobal('window', { $crisp: { is: () => false, push: (command: unknown[]) => pushed.push(command) }, location: { reload } })
+        vi.stubGlobal('document', { querySelector: (selector: string) => (page.chatbox && selector === '#crisp-chatbox' ? {} : null) })
+        vi.stubGlobal('sessionStorage', { setItem: (key: string, value: string) => stored.set(key, value) })
+        return { pushed, reload, stored, showChatbox: () => (page.chatbox = true) }
+    }
+
+    it('reloads the page to bring the chat back, and leaves who writes for the page to tell Crisp', () => {
+        vi.useFakeTimers()
+        const crisp = stubLoadedCrisp({ chatbox: false })
+        openCrisp('ada@rerun.build')
+        vi.advanceTimersByTime(1999)
+        expect(crisp.reload).not.toHaveBeenCalled()
+        vi.advanceTimersByTime(1)
+        expect(crisp.reload).toHaveBeenCalledOnce()
+        expect(JSON.parse(crisp.stored.get(SUPPORT_REOPEN_KEY)!)).toEqual([['set', 'user:email', ['ada@rerun.build']]])
+        expect(crisp.pushed).toEqual([])
+    })
+
+    it('leaves the number of a phone account for the reloaded page', () => {
+        vi.useFakeTimers()
+        const crisp = stubLoadedCrisp({ chatbox: false })
+        openCrisp('33612345678@phone.rerun.build')
+        vi.advanceTimersByTime(2000)
+        expect(JSON.parse(crisp.stored.get(SUPPORT_REOPEN_KEY)!)).toEqual([['set', 'user:phone', ['+33612345678']]])
+    })
+
+    it('opens the chat in place when Crisp puts it back on the page meanwhile', () => {
+        vi.useFakeTimers()
+        const crisp = stubLoadedCrisp({ chatbox: false })
+        openCrisp('ada@rerun.build')
+        vi.advanceTimersByTime(500)
+        crisp.showChatbox()
+        vi.advanceTimersByTime(1500)
+        expect(crisp.reload).not.toHaveBeenCalled()
+        expect(crisp.stored.size).toBe(0)
+        expect(crisp.pushed).toEqual([
+            ['set', 'user:email', ['ada@rerun.build']],
+            ['do', 'chat:show'],
+            ['do', 'chat:open'],
+        ])
+    })
+
+    it('opens the chat in place while Crisp keeps it on the page', () => {
+        const crisp = stubLoadedCrisp({ chatbox: true })
+        openCrisp('ada@rerun.build')
+        expect(crisp.reload).not.toHaveBeenCalled()
+        expect(crisp.pushed).toEqual([
+            ['set', 'user:email', ['ada@rerun.build']],
+            ['do', 'chat:show'],
+            ['do', 'chat:open'],
+        ])
+    })
+
+    it('queues the chat while Crisp is still loading', () => {
+        const pushed = stubCrisp({ location: { reload: () => expect.fail('reloaded a page whose Crisp is still loading') } })
+        vi.stubGlobal('document', { querySelector: () => null })
+        openCrisp(null)
+        expect(pushed).toEqual([
+            ['do', 'chat:show'],
+            ['do', 'chat:open'],
+        ])
     })
 })
