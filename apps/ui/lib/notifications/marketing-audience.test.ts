@@ -23,9 +23,10 @@ describe('isTeamAddress', () => {
 
 describe('lastActiveAt and isInactive', () => {
     it('reads the latest sign of life, web or phone, and the signup as a last resort', () => {
-        expect(lastActiveAt({ lastSeenAt: ago(40 * DAY), lastAppDay: ago(2 * DAY), signedUpAt: ago(90 * DAY) })).toEqual(ago(2 * DAY))
-        expect(lastActiveAt({ lastSeenAt: null, lastAppDay: null, signedUpAt: ago(3 * DAY) })).toEqual(ago(3 * DAY))
-        expect(lastActiveAt({ lastSeenAt: null, lastAppDay: null, signedUpAt: null })).toBeNull()
+        expect(lastActiveAt({ lastSeenAt: ago(40 * DAY), lastWebDay: null, lastAppDay: ago(2 * DAY), signedUpAt: ago(90 * DAY) })).toEqual(ago(2 * DAY))
+        expect(lastActiveAt({ lastSeenAt: null, lastWebDay: ago(DAY), lastAppDay: null, signedUpAt: ago(90 * DAY) })).toEqual(ago(DAY))
+        expect(lastActiveAt({ lastSeenAt: null, lastWebDay: null, lastAppDay: null, signedUpAt: ago(3 * DAY) })).toEqual(ago(3 * DAY))
+        expect(lastActiveAt({ lastSeenAt: null, lastWebDay: null, lastAppDay: null, signedUpAt: null })).toBeNull()
     })
 
     it('calls inactive someone unseen for more than 30 days, or never seen', () => {
@@ -46,7 +47,7 @@ describe('marketingRefusal', () => {
 
     beforeEach(() => {
         email = 'customer@gmail.com'
-        tables = { user_presence: { last_seen_at: ago(2 * DAY).toISOString() }, app_build_days: [], users: { signed_up_at: ago(60 * DAY).toISOString() } }
+        tables = { user_presence: { last_seen_at: ago(2 * DAY).toISOString() }, user_active_days: [], app_build_days: [], users: { signed_up_at: ago(60 * DAY).toISOString() } }
     })
 
     it('lets an active customer through', async () => {
@@ -62,6 +63,14 @@ describe('marketingRefusal', () => {
         expect(await marketingRefusal(client(), 'user-1', NOW)).toBe('inactive')
 
         tables.app_build_days = [{ day: ago(DAY).toISOString().slice(0, 10) }]
+        expect(await marketingRefusal(client(), 'user-1', NOW)).toBeNull()
+    })
+
+    it('lets through a customer of the web app whose tab is closed: its presence is gone, its days stay', async () => {
+        tables.user_presence = null
+        expect(await marketingRefusal(client(), 'user-1', NOW)).toBe('inactive')
+
+        tables.user_active_days = [{ day: ago(DAY).toISOString().slice(0, 10) }]
         expect(await marketingRefusal(client(), 'user-1', NOW)).toBeNull()
     })
 })

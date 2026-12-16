@@ -14,7 +14,7 @@ const DAILY_CAP_MS = 20 * HOUR_MS
 // "9 jobs done" carries the recap, "1 jobs done" reads as an accusation.
 const RECAP_MIN_TASKS = 2
 // The actions are asked for on the slots of day 0, 1 and 2; day 3 asks what is blocking.
-const LAST_ACTION_DAY = 2
+export const LAST_ACTION_DAY = 2
 
 export type TrialMessageKey =
     | 'trial_first_job_done'

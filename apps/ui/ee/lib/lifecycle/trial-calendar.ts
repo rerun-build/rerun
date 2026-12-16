@@ -3,12 +3,18 @@
 // message and an email. The WhatsApp message goes first: about half of them are read. The email on the
 // same subject goes only when WhatsApp cannot carry it, or a day after the message if the action is
 // still not done, never both within a day.
+import { LAST_ACTION_DAY } from '@/lib/whatsapp/trial-sequence-decide'
 import { isTemplateApproved, type WhatsAppTemplateKey } from '@/lib/whatsapp/templates'
 
 const HOUR_MS = 60 * 60_000
 const DAY_MS = 24 * HOUR_MS
 
 export const WHATSAPP_HEAD_START_MS = DAY_MS
+
+// The WhatsApp messages of the actions go out on the first days of a trial only. A message still not
+// sent by then never will be (a send that failed, a reply that stopped the sequence, a slot another
+// message took): the email carries the subject instead.
+const WHATSAPP_ACTIONS_MS = (LAST_ACTION_DAY + 1) * DAY_MS
 
 export type TrialSubject = 'ai' | 'tool' | 'team'
 
@@ -25,18 +31,22 @@ export type TrialCalendarFacts = {
     whatsappReachable: boolean
     // When each WhatsApp template went to this person during the trial.
     whatsappSent: ReadonlyMap<string, Date>
+    trialStartedAt: Date | null
 }
 
 /**
  * When the email on a subject is due: at its own moment (`at`) when WhatsApp cannot carry the
- * subject, a day after the WhatsApp message otherwise, and never once the action is done or while the
- * message it waits for has yet to go.
+ * subject, a day after the WhatsApp message otherwise, never once the action is done, and not before
+ * the days of the WhatsApp actions are over while the message it waits for has yet to go.
  */
 export function subjectEmailAt(facts: TrialCalendarFacts, subject: TrialSubject, at: Date): Date | null {
     const { step, whatsapp } = TRIAL_SUBJECTS[subject]
     if (facts.stepsDone.has(step)) return null
     const sentAt = facts.whatsappSent.get(whatsapp)
     if (sentAt) return new Date(Math.max(at.getTime(), sentAt.getTime() + WHATSAPP_HEAD_START_MS))
-    if (facts.whatsappReachable && isTemplateApproved(whatsapp)) return null
+    if (facts.whatsappReachable && isTemplateApproved(whatsapp)) {
+        if (!facts.trialStartedAt) return null
+        return new Date(Math.max(at.getTime(), facts.trialStartedAt.getTime() + WHATSAPP_ACTIONS_MS))
+    }
     return at
 }

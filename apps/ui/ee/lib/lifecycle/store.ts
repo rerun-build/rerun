@@ -62,6 +62,16 @@ export async function loadSentIndex(supabase: SupabaseClient<Database>, userIds:
     return index
 }
 
+// Who started each workspace: its oldest member.
+export function foundersOf(members: { workspace_id: number; user_id: string; created_at: string }[]): Map<number, string> {
+    const earliest = new Map<number, { user_id: string; created_at: string }>()
+    for (const member of members) {
+        const current = earliest.get(member.workspace_id)
+        if (!current || member.created_at < current.created_at) earliest.set(member.workspace_id, member)
+    }
+    return new Map([...earliest].map(([workspaceId, member]) => [workspaceId, member.user_id]))
+}
+
 export function sendsFor(index: SentIndex, userId: string, workspaceId: number): LifecycleSend[] {
     const own = index.byUser.get(userId) ?? []
     const workspace = (index.byWorkspace.get(workspaceId) ?? []).filter(send => send.recipientId !== userId)

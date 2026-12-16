@@ -168,7 +168,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
 
         case 'card_abandoned_1h':
         case 'card_abandoned_24h': {
-            if (snapshot.trialStartedAt || snapshot.subscriptionEntitled || snapshot.onboardingStep !== 'trial') return { skip: 'past the card screen' }
+            if (snapshot.trialStartedAt || snapshot.trialEndsAt || snapshot.subscriptionEntitled || snapshot.onboardingStep !== 'trial') return { skip: 'past the card screen' }
             if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
             const reminder = candidate.sequenceKey === 'card_abandoned_1h'
             const actionUrl = reminder ? appUrl : actionLinkUrl(appUrl, 'trial', candidate.userId, candidate.workspaceId, now)

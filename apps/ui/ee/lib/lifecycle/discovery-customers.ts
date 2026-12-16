@@ -25,7 +25,7 @@ import {
     USAGE_DROP_PAYING_FOR_MS,
     USAGE_REVIEW_MONTHS,
 } from './sequences'
-import { CANDIDATE_LIMIT, rowsOrThrow } from './store'
+import { CANDIDATE_LIMIT, foundersOf, rowsOrThrow } from './store'
 
 type Client = SupabaseClient<Database>
 type Window = { fromMs: number; toMs: number }
@@ -139,14 +139,18 @@ async function findCancelRequested(supabase: Client, now: Date): Promise<Set<num
     return new Set(data.filter(row => row.subscription_cancel_requested_at && Date.parse(row.subscription_cancel_requested_at) <= latest).map(row => row.id))
 }
 
-// Who is in two workspaces or more, and who belongs to an organization: the agency emails read both.
+// How many workspaces each person started (the oldest member of each), and who belongs to an
+// organization: the agency emails read both. Started, not joined: every account has its own default
+// workspace, so anyone invited into another is a member of two.
 export async function loadAgencyFacts(supabase: Client, userIds: string[]): Promise<{ workspaceCounts: Map<string, number>; inOrganization: Set<string> }> {
     const [memberships, organizations] = await Promise.all([
-        selectInBatches(userIds, batch => selectWorkspaceMembers(supabase, ['user_id', 'workspace_id'] as const, { user_id: batch })).then(result => rowsOrThrow('workspace_members', result)),
+        selectInBatches(userIds, batch => selectWorkspaceMembers(supabase, ['workspace_id'] as const, { user_id: batch })).then(result => rowsOrThrow('workspace_members', result)),
         selectInBatches(userIds, batch => selectAll(supabase, 'organization_members', ['user_id'] as const, { user_id: batch }, { column: 'user_id' })).then(result => rowsOrThrow('organization_members', result)),
     ])
+    const workspaceIds = [...new Set(memberships.map(row => row.workspace_id))]
+    const members = rowsOrThrow('workspace_members', await selectInBatches(workspaceIds, batch => selectWorkspaceMembers(supabase, ['user_id', 'workspace_id', 'created_at'] as const, { workspace_id: batch })))
     const workspaceCounts = new Map<string, number>()
-    for (const row of memberships) workspaceCounts.set(row.user_id, (workspaceCounts.get(row.user_id) ?? 0) + 1)
+    for (const founder of foundersOf(members).values()) workspaceCounts.set(founder, (workspaceCounts.get(founder) ?? 0) + 1)
     return { workspaceCounts, inOrganization: new Set(organizations.map(row => row.user_id)) }
 }
 

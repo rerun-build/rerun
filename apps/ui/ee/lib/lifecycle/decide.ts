@@ -196,11 +196,11 @@ function customerSince(snapshot: Pick<LifecycleSnapshot, 'planInterval' | 'first
     return snapshot.planInterval ? snapshot.firstPaidAt : null
 }
 
-// A paying customer the plan emails can speak to: the plan still renews, and no pause chosen in the
-// cancel flow is coming up or under way.
+// A paying customer the plan emails can speak to: the plan still renews, its last payment went
+// through, its machine runs, and no pause chosen in the cancel flow is coming up or under way.
 function isRenewingCustomer(snapshot: LifecycleSnapshot, now: Date): boolean {
     const pausing = !!snapshot.pauseEndsAt && now < snapshot.pauseEndsAt
-    return snapshot.subscriptionPaid && !snapshot.subscriptionCancelAt && !pausing
+    return snapshot.subscriptionPaid && !snapshot.trialPaymentFailed && !snapshot.boxesArchivedAt && !snapshot.subscriptionCancelAt && !pausing
 }
 
 // Oldest first, and ties broken on the id: a Trigger.dev retry has to pick the same agent as the
@@ -262,7 +262,9 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'workspace_paused': {
             // Only a pause a declined payment caused: a trial that ended without a card heard it in
             // `trial_ended`, and a cancelled plan in the countdown before it.
-            if (!snapshot.isFounder || !snapshot.boxesArchivedAt || !snapshot.paymentFailedAt || snapshot.paymentFailedAt > snapshot.boxesArchivedAt) return null
+            // `payment_failed_at` is never cleared once a payment goes through: the plan has to be
+            // past due still for the decline to be the cause.
+            if (!snapshot.isFounder || !snapshot.trialPaymentFailed || !snapshot.boxesArchivedAt || !snapshot.paymentFailedAt || snapshot.paymentFailedAt > snapshot.boxesArchivedAt) return null
             return { agentId: null, agentName: null, at: snapshot.boxesArchivedAt }
         }
         case 'pause_resuming_3d': {
@@ -287,7 +289,9 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         }
         case 'card_abandoned_1h':
         case 'card_abandoned_24h': {
-            if (!snapshot.isFounder || snapshot.onboardingStep !== 'trial' || !snapshot.cardScreenShownAt || snapshot.trialStartedAt || snapshot.subscriptionEntitled) return null
+            // A trial refused at the card (a card that already had one) keeps its `trial_ends_at`: it
+            // is past the card screen, with nothing left to start.
+            if (!snapshot.isFounder || snapshot.onboardingStep !== 'trial' || !snapshot.cardScreenShownAt || snapshot.trialStartedAt || snapshot.trialEndsAt || snapshot.subscriptionEntitled) return null
             return { agentId: null, agentName: null, at: snapshot.cardScreenShownAt }
         }
         case 'more_time': {
@@ -328,12 +332,12 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             return { agentId: null, agentName: null, at: now }
         }
         case 'agency_white_label': {
-            if (!snapshot.agencySignal || !snapshot.signedUpAt) return null
+            if (!snapshot.agencySignal || !snapshot.isFounder || !snapshot.signedUpAt || snapshot.inOrganization) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.signedUpAt.getTime() + AGENCY_WHITE_LABEL_AFTER_MS) }
         }
         // Opened links are not tracked: an organization started is what says the first one landed.
         case 'agency_white_label_followup': {
-            if (!snapshot.agencySignal || !snapshot.signedUpAt || snapshot.inOrganization || snapshot.cancelRequestedAt || agencyAlreadyCancelled(snapshot)) return null
+            if (!snapshot.agencySignal || !snapshot.isFounder || !snapshot.signedUpAt || snapshot.inOrganization || snapshot.cancelRequestedAt || agencyAlreadyCancelled(snapshot)) return null
             return { agentId: null, agentName: null, at: new Date(snapshot.signedUpAt.getTime() + AGENCY_FOLLOWUP_AFTER_MS) }
         }
         case 'agency_cancelled': {
@@ -344,8 +348,9 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
         case 'trustpilot_invite': {
             const at = trustpilotAt(snapshot)
             // Not a filter on how they feel: a plan whose second payment has not gone through (over,
-            // declined, or paused before it) has not reached the moment yet.
-            if (!snapshot.isFounder || !at || !snapshot.subscriptionPaid || !snapshot.subscriptionEntitled || snapshot.paymentFailedAt) return null
+            // declined, or paused before it) has not reached the moment yet. A decline paid since
+            // does not count: `payment_failed_at` stays after it.
+            if (!snapshot.isFounder || !at || !snapshot.subscriptionPaid || !snapshot.subscriptionEntitled || snapshot.trialPaymentFailed) return null
             if (snapshot.pauseStartsAt && snapshot.pauseStartsAt <= at) return null
             return { agentId: null, agentName: null, at }
         }
@@ -447,9 +452,10 @@ export function pickLifecycleEmail(snapshot: LifecycleSnapshot, now: Date): Life
 }
 
 // Only what was sent to this person counts: a workspace-scoped email that went to a colleague blocks
-// its own rung, but it does not use up this recipient's day.
+// its own rung, but it does not use up this recipient's day. Nor does the receipt of a trial: it
+// answers the click that started it, and the trial's own calendar opens three hours later.
 function isCapped(snapshot: LifecycleSnapshot, now: Date): boolean {
-    return snapshot.sent.some(sent => sent.recipientId === snapshot.userId && now.getTime() - sent.sentAt.getTime() < LIFECYCLE_DAILY_CAP_MS)
+    return snapshot.sent.some(sent => sent.recipientId === snapshot.userId && sent.sequenceKey !== 'trial_started' && now.getTime() - sent.sentAt.getTime() < LIFECYCLE_DAILY_CAP_MS)
 }
 
 function inTrial(snapshot: LifecycleSnapshot, now: Date): snapshot is LifecycleSnapshot & { trialStartedAt: Date } {

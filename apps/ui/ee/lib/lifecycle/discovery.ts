@@ -24,7 +24,7 @@ import { selectAll, selectInBatches, selectMany } from '@/supabase/supabase-help
 import { latestCompletedArchives } from '@/lib/archive/latest'
 import type { LifecycleAgent, LifecycleArchive, LifecycleSnapshot } from './decide'
 import { ARCHIVE_EXPIRING_LEAD_MS, LIFECYCLE_SEQUENCES, PAUSE_RESUMING_LEAD_MS, SUBSCRIPTION_ENDING_LEADS, TRIAL_ENDING_LEAD_MS, lifecycleFloor } from './sequences'
-import { CANDIDATE_LIMIT, loadSentIndex, rowsOrThrow, sendsFor } from './store'
+import { CANDIDATE_LIMIT, foundersOf, loadSentIndex, rowsOrThrow, sendsFor } from './store'
 import { findCustomerCandidates, loadAgencyFacts, loadRedeemedAt, planIntervalOf } from './discovery-customers'
 
 const RUN_SCAN_LIMIT = 5000
@@ -93,8 +93,6 @@ const WORKSPACE_COLUMNS = [
     'organization_id',
 ] as const
 export type UserRow = { id: string; workspace_id: number; signed_up_at: string | null; email_notification_prefs: unknown }
-type MemberRow = { workspace_id: number; user_id: string; created_at: string }
-
 export type LifecycleContext = {
     snapshots: LifecycleSnapshot[]
     // Carried beside the snapshots because the emails need them and the decision does not.
@@ -189,15 +187,15 @@ async function findExpiringArchives(supabase: Client, now: Date): Promise<Map<nu
     return paused
 }
 
-// The trials still running: their calendar (trial-calendar.ts) speaks while they run.
+// Every trial still running, however many: its calendar (trial-calendar.ts) speaks while it runs, and
+// no other path brings in a trial a few days old that is not about to end.
 async function findRunningTrials(supabase: Client, now: Date): Promise<Set<number>> {
-    const data = rowsOrThrow('workspaces', await selectMany(
+    const data = rowsOrThrow('workspaces', await selectAll(
         supabase,
         'workspaces',
         ['id'] as const,
         { subscription_status: 'trialing', trial_started_at: { gte: since(now, TRIAL_MAX_DAYS * DAY_MS, lifecycleFloor()) }, trial_ends_at: { gt: now.toISOString() } },
         { column: 'trial_started_at', ascending: false },
-        CANDIDATE_LIMIT,
     ))
     return new Set(data.map(row => row.id))
 }
@@ -236,13 +234,14 @@ async function loadCalendarFacts(supabase: Client, userIds: string[], workspaceI
     return { stepsDone, reachable, whatsappSent, webDaysOf }
 }
 
-// The workspaces a declined payment has just paused.
+// The workspaces a declined payment has just paused: still past due, since `payment_failed_at` stays
+// after a payment that went through.
 async function findPausedAfterDecline(supabase: Client, now: Date): Promise<Set<number>> {
     const data = rowsOrThrow('workspaces', await selectMany(
         supabase,
         'workspaces',
         ['id'] as const,
-        { boxes_archived_at: { gte: since(now, LIFECYCLE_SEQUENCES.workspace_paused.maxAgeMs, lifecycleFloor()) }, payment_failed_at: { notNull: true } },
+        { boxes_archived_at: { gte: since(now, LIFECYCLE_SEQUENCES.workspace_paused.maxAgeMs, lifecycleFloor()) }, payment_failed_at: { notNull: true }, subscription_status: 'past_due' },
         { column: 'boxes_archived_at', ascending: false },
         CANDIDATE_LIMIT,
     ))
@@ -336,25 +335,24 @@ function tally<T>(rows: T[], key: (row: T) => number): Map<number, number> {
     return counts
 }
 
-function foundersOf(members: MemberRow[]): Map<number, string> {
-    const earliest = new Map<number, MemberRow>()
-    for (const member of members) {
-        const current = earliest.get(member.workspace_id)
-        if (!current || member.created_at < current.created_at) earliest.set(member.workspace_id, member)
-    }
-    return new Map([...earliest].map(([workspaceId, member]) => [workspaceId, member.user_id]))
-}
-
-// The latest sign of life of each person: the web app's presence beat and the last day the mobile
-// app called the hub inside the inactivity window. Older app days cannot change the answer.
-async function loadLastSeen(supabase: Client, userIds: string[], now: Date): Promise<{ presence: Map<string, Date>; appDays: Map<string, Date>; appDaySets: Map<string, Set<string>> }> {
-    if (userIds.length === 0) return { presence: new Map(), appDays: new Map(), appDaySets: new Map() }
+// The latest sign of life of each person: the web app's presence beat, the last day the web app was
+// open on any workspace, and the last day the mobile app called the hub, inside the inactivity window.
+// Older days cannot change the answer.
+async function loadLastSeen(supabase: Client, userIds: string[], now: Date): Promise<{ presence: Map<string, Date>; webDays: Map<string, Date>; appDays: Map<string, Date>; appDaySets: Map<string, Set<string>> }> {
+    if (userIds.length === 0) return { presence: new Map(), webDays: new Map(), appDays: new Map(), appDaySets: new Map() }
     const since = new Date(now.getTime() - MARKETING_INACTIVE_AFTER_MS).toISOString().slice(0, 10)
-    const [presenceRows, dayRows] = await Promise.all([
+    const [presenceRows, webDayRows, dayRows] = await Promise.all([
         selectInBatches(userIds, batch => selectAll(supabase, 'user_presence', ['user_id', 'last_seen_at'] as const, { user_id: batch }, { column: 'user_id' })).then(result => rowsOrThrow('user_presence', result)),
+        selectInBatches(userIds, batch => selectAll(supabase, 'user_active_days', ['user_id', 'day'] as const, { user_id: batch, day: { gte: since } }, { column: 'day' })).then(result => rowsOrThrow('user_active_days', result)),
         selectInBatches(userIds, batch => selectAll(supabase, 'app_build_days', ['user_id', 'day'] as const, { user_id: batch, day: { gte: since } }, { column: 'day' })).then(result => rowsOrThrow('app_build_days', result)),
     ])
     const presence = new Map(presenceRows.map(row => [row.user_id, new Date(row.last_seen_at)]))
+    const webDays = new Map<string, Date>()
+    for (const row of webDayRows) {
+        const day = new Date(row.day)
+        const current = webDays.get(row.user_id)
+        if (!current || day > current) webDays.set(row.user_id, day)
+    }
     const appDays = new Map<string, Date>()
     const appDaySets = new Map<string, Set<string>>()
     for (const row of dayRows) {
@@ -363,7 +361,7 @@ async function loadLastSeen(supabase: Client, userIds: string[], now: Date): Pro
         if (!current || day > current) appDays.set(row.user_id, day)
         appDaySets.set(row.user_id, (appDaySets.get(row.user_id) ?? new Set()).add(row.day))
     }
-    return { presence, appDays, appDaySets }
+    return { presence, webDays, appDays, appDaySets }
 }
 
 async function loadAgentNames(supabase: Client, agentIds: string[]): Promise<Map<string, string>> {
@@ -472,7 +470,7 @@ export async function loadLifecycleContext(supabase: Client, now: Date, only?: s
             workspaceId: user.workspace_id,
             isFounder: founders.get(user.workspace_id) === user.id,
             signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null,
-            lastActiveAt: lastActiveAt({ lastSeenAt: lastSeen.presence.get(user.id) ?? null, lastAppDay: lastSeen.appDays.get(user.id) ?? null, signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null }),
+            lastActiveAt: lastActiveAt({ lastSeenAt: lastSeen.presence.get(user.id) ?? null, lastWebDay: lastSeen.webDays.get(user.id) ?? null, lastAppDay: lastSeen.appDays.get(user.id) ?? null, signedUpAt: user.signed_up_at ? new Date(user.signed_up_at) : null }),
             onboardingCompletedAt: workspace?.onboarded_at ? new Date(workspace.onboarded_at) : null,
             cardScreenShownAt: answers?.onboarding?.trialShownAt ? new Date(answers.onboarding.trialShownAt) : null,
             onboardingStep: workspace && !workspace.onboarded_at ? onboardingStep({ answers: (answers ?? {}) as ForemanAnswers, entitled: isSubscriptionEntitled(workspace.subscription_status), billing: BILLING_ENABLED }) : null,

@@ -442,7 +442,7 @@ describe('the marketing rules', () => {
 
 describe('workspace_paused', () => {
     const declinedThenPaused = (overrides: Partial<LifecycleSnapshot> = {}) =>
-        snapshot({ subscriptionEntitled: false, trialEndsAt: null, paymentFailedAt: ago(2 * DAY), boxesArchivedAt: ago(HOUR), ...overrides })
+        snapshot({ subscriptionEntitled: false, trialPaymentFailed: true, trialEndsAt: null, paymentFailedAt: ago(2 * DAY), boxesArchivedAt: ago(HOUR), ...overrides })
 
     it('tells the founder once, when a declined payment pauses the workspace', () => {
         expect(pickLifecycleEmail(declinedThenPaused(), NOW)?.sequenceKey).toBe('workspace_paused')
@@ -454,6 +454,10 @@ describe('workspace_paused', () => {
         expect(pickLifecycleEmail(declinedThenPaused({ paymentFailedAt: null }), NOW)).toBeNull()
         expect(pickLifecycleEmail(declinedThenPaused({ paymentFailedAt: ago(10 * 60_000) }), NOW)).toBeNull()
         expect(pickLifecycleEmail(declinedThenPaused({ boxesArchivedAt: ago(3 * DAY), paymentFailedAt: ago(4 * DAY) }), NOW)).toBeNull()
+    })
+
+    it('says nothing of a decline paid since: `payment_failed_at` stays, the plan is no longer past due', () => {
+        expect(pickLifecycleEmail(declinedThenPaused({ trialPaymentFailed: false, paymentFailedAt: ago(60 * DAY) }), NOW)?.sequenceKey).not.toBe('workspace_paused')
     })
 
     it('tells a workspace paused again, past the notice of its earlier pause', () => {
@@ -480,6 +484,10 @@ describe('the emails of the card screen', () => {
         expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR), onboardingStep: 'engine', trialStartedAt: ago(HOUR), subscriptionEntitled: true }), NOW)?.sequenceKey).not.toMatch(/^card_abandoned/)
         expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR), isFounder: false }), NOW)).toBeNull()
         expect(pickLifecycleEmail(stopped(), NOW)).toBeNull()
+    })
+
+    it('says nothing to a trial refused at the card, a card that already had one: it keeps an end and no start', () => {
+        expect(pickLifecycleEmail(stopped({ cardScreenShownAt: ago(2 * HOUR), trialEndsAt: ago(HOUR) }), NOW)?.sequenceKey).not.toMatch(/^card_abandoned/)
     })
 })
 
@@ -564,6 +572,12 @@ describe('the founder note and the onboarding reminder of a trial', () => {
         expect(pickLifecycleEmail({ ...trial, sent: [sent('founder_note', { sentAt: ago(HOUR - 1) })] }, NOW)).toBeNull()
     })
 
+    it('sends the founder note a day in even with no AI yet: the receipt of the trial takes no day, so the AI email went at three hours', () => {
+        const trial = snapshot({ trialStartedAt: ago(DAY + HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: ago(DAY + 2 * HOUR), sent: [sent('trial_started', { sentAt: ago(DAY + HOUR) }), sent('connect_ai', { sentAt: ago(DAY - 2 * HOUR) })] })
+        expect(pickLifecycleEmail(trial, NOW)?.sequenceKey).toBe('founder_note')
+        expect(pickLifecycleEmail(snapshot({ trialStartedAt: ago(4 * HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: ago(5 * HOUR), sent: [sent('trial_started', { sentAt: ago(4 * HOUR) })] }), NOW)?.sequenceKey).toBe('connect_ai')
+    })
+
     it('reminds a trial whose onboarding is unfinished three hours in, in place of connect_ai', () => {
         const unfinished = snapshot({ trialStartedAt: ago(4 * HOUR), trialEndsAt: ahead(4 * DAY), onboardingCompletedAt: null, onboardingStep: 'engine', signedUpAt: ago(5 * HOUR) })
         expect(pickLifecycleEmail(unfinished, NOW)?.sequenceKey).toBe('onboarding_resume')
@@ -641,6 +655,8 @@ describe('referral_invite', () => {
         expect(pickLifecycleEmail(subscriber({ activeDays: lastDays(9) }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ planInterval: 'lifetime' }), NOW)).toBeNull()
         expect(pickLifecycleEmail(subscriber({ subscriptionCancelAt: ahead(10 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ trialPaymentFailed: true }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(subscriber({ boxesArchivedAt: ago(DAY) }), NOW)?.sequenceKey).not.toMatch(/^usage_review/)
         expect(pickLifecycleEmail(subscriber({ sent: [sent('referral_invite', { sentAt: ago(300 * DAY) })] }), NOW)).toBeNull()
     })
 })
@@ -696,6 +712,8 @@ describe('the agency emails', () => {
         expect(pickLifecycleEmail(agency(), NOW)?.sequenceKey).toBe('agency_white_label')
         expect(pickLifecycleEmail(agency({ agencySignal: false }), NOW)).toBeNull()
         expect(pickLifecycleEmail(agency({ signedUpAt: ago(6 * DAY) }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(agency({ isFounder: false }), NOW)).toBeNull()
+        expect(pickLifecycleEmail(agency({ inOrganization: true }), NOW)).toBeNull()
     })
 
     it('follows up a week later unless an organization was started or the plan is being cancelled', () => {
@@ -731,7 +749,8 @@ describe('trustpilot_invite', () => {
     it('asks whatever the customer thinks, a plan set to cancel included, but only once the second payment went through', () => {
         const due = customer({ planInterval: 'monthly', firstPaidAt: new Date('2026-07-30T12:00:00.000Z') })
         expect(pickLifecycleEmail({ ...due, subscriptionCancelAt: ahead(20 * DAY) }, NOW)?.sequenceKey).toBe('trustpilot_invite')
-        expect(pickLifecycleEmail({ ...due, paymentFailedAt: ago(4 * DAY) }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...due, trialPaymentFailed: true }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...due, paymentFailedAt: ago(90 * DAY) }, NOW)?.sequenceKey).toBe('trustpilot_invite')
         expect(pickLifecycleEmail({ ...due, subscriptionEntitled: false }, NOW)).toBeNull()
         expect(pickLifecycleEmail({ ...due, pauseStartsAt: new Date('2026-08-30T12:00:00.000Z'), pauseEndsAt: ahead(30 * DAY) }, NOW)).toBeNull()
     })

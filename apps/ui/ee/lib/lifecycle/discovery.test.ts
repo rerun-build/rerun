@@ -12,7 +12,7 @@ const DAY = 24 * HOUR
 const at = (offsetMs: number) => new Date(NOW.getTime() + offsetMs).toISOString()
 
 type Row = Record<string, unknown>
-type Tables = Partial<Record<'users' | 'workspaces' | 'workspace_onboarding' | 'workspace_members' | 'agents' | 'notifications' | 'lifecycle_emails' | 'workspace_archives' | 'user_presence' | 'app_build_days', Row[]>>
+type Tables = Partial<Record<'users' | 'workspaces' | 'workspace_onboarding' | 'workspace_members' | 'agents' | 'notifications' | 'lifecycle_emails' | 'workspace_archives' | 'user_presence' | 'user_active_days' | 'app_build_days', Row[]>>
 
 function compare(value: unknown, bound: unknown, test: (a: string | number, b: string | number) => boolean) {
     return value !== null && value !== undefined && test(value as string | number, bound as string | number)
@@ -135,6 +135,19 @@ describe('loadLifecycleContext', () => {
 
         expect(snapshot.lastActiveAt).toEqual(new Date(at(-3 * DAY).slice(0, 10)))
         expect(snapshot.trialStartedAt).toEqual(new Date(at(-4 * DAY)))
+    })
+
+    it('counts a day the web app was open as a sign of life: a closed tab leaves no presence behind', async () => {
+        const db = database({
+            workspaces: [workspace(1, { trial_started_at: at(-4 * DAY), trial_ends_at: at(12 * HOUR), subscription_status: 'trialing', first_paid_at: null })],
+            workspace_members: [member(1, 'founder', '2026-02-01T00:00:00.000Z')],
+            users: [user('founder', 1)],
+            user_active_days: [{ user_id: 'founder', workspace_id: 1, day: at(-DAY).slice(0, 10) }],
+        })
+
+        const [snapshot] = (await loadLifecycleContext(db.client, NOW)).snapshots
+
+        expect(snapshot.lastActiveAt).toEqual(new Date(at(-DAY).slice(0, 10)))
     })
 
     it('writes to nobody of a workspace an organization runs, whatever it would have been about', async () => {
