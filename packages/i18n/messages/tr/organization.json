@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "Uygulamalar",
         "renews": "{date} tarihinde yenilenir",
+        "ends": "{date} tarihinde sona eriyor",
         "progress": "{done}/{total}",
         "guide": "Kılavuzu aç",
         "store": "Mağaza",

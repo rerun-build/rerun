@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "אפליקציות",
         "renews": "מתחדש ב-{date}",
+        "ends": "מסתיים ב־{date}",
         "progress": "{done}/{total}",
         "guide": "לפתוח את המדריך",
         "store": "חנות",

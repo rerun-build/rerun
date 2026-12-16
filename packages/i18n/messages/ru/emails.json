@@ -62,6 +62,7 @@
         "organizationBillingPaymentFailed": "Платёж за {organization} отклонён",
         "organizationBillingSuspended": "{organization} приостановлена",
         "organizationBillingDeletion": "{organization} и её рабочие пространства будут удалены {date}",
+        "organizationBillingAppsPack": "Приложения {organization} уже в работе",
         "machineDisk": "{level, select, nearlyFull {Диск {workspace} почти заполнен} other {Диск {workspace} заполнен на {percent}}}",
         "runAlert": "Оповещение: {sentence}"
     },
@@ -324,6 +325,11 @@
             "heading": "{organization} будет удалена {date}",
             "body": "Подписка закончилась, а клиентские рабочие пространства архивированы. {date} организация, её рабочие пространства и их архивы будут удалены навсегда. Оформите подписку снова до этого дня, чтобы их сохранить.",
             "button": "Оформить подписку снова"
+        },
+        "appsPack": {
+            "heading": "Ваши приложения уже в работе, {organization}",
+            "body": "Теперь у {organization} есть собственные приложения под вашим брендом. В руководстве перечислены аккаунты, которые нужно открыть, и кого пригласить; когда ваша часть будет готова, мы соберём, протестируем и опубликуем приложения. Следите за каждым шагом во вкладке «Приложения» вашей консоли.",
+            "button": "Открыть руководство"
         }
     },
     "machineDisk": {

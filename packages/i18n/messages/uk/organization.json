@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "Застосунки",
         "renews": "Поновлення {date}",
+        "ends": "Закінчується {date}",
         "progress": "{done}/{total}",
         "guide": "Відкрити посібник",
         "store": "Магазин",

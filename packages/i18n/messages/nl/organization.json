@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "Apps",
         "renews": "Wordt verlengd op {date}",
+        "ends": "Eindigt op {date}",
         "progress": "{done}/{total}",
         "guide": "Open de gids",
         "store": "Store",

@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "应用",
         "renews": "将于 {date} 续订",
+        "ends": "{date} 结束",
         "progress": "{done} / {total}",
         "guide": "打开指南",
         "store": "商店",

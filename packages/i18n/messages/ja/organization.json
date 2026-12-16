@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "アプリ",
         "renews": "{date}に更新",
+        "ends": "{date}に終了",
         "progress": "{done}/{total}",
         "guide": "ガイドを開く",
         "store": "ストア",

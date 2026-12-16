@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "Aplicații",
         "renews": "Se reînnoiește pe {date}",
+        "ends": "Se încheie pe {date}",
         "progress": "{done}/{total}",
         "guide": "Deschideți ghidul",
         "store": "Magazin",

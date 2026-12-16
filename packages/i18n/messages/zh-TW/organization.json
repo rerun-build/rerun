@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "應用程式",
         "renews": "於 {date} 續訂",
+        "ends": "{date} 結束",
         "progress": "{done}/{total}",
         "guide": "開啟指南",
         "store": "商店",

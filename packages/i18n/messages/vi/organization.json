@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "Ứng dụng",
         "renews": "Gia hạn vào {date}",
+        "ends": "Kết thúc vào {date}",
         "progress": "{done}/{total}",
         "guide": "Mở hướng dẫn",
         "store": "Store",

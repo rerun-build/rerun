@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "App",
         "renews": "Si rinnova il {date}",
+        "ends": "Termina il {date}",
         "progress": "{done}/{total}",
         "guide": "Apri la guida",
         "store": "Store",

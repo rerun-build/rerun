@@ -1324,6 +1324,7 @@
     "apps": {
         "title": "التطبيقات",
         "renews": "يتجدد في {date}",
+        "ends": "ينتهي في {date}",
         "progress": "{done} من {total}",
         "guide": "افتح الدليل",
         "store": "المتجر",

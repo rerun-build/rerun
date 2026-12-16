@@ -14,7 +14,8 @@
         "alerts": "{count, plural, one {# нужен вам} few {# нужны вам} many {# нужны вам} other {# нужны вам}}",
         "billing": "Оплата",
         "offer": "White label",
-        "templates": "Шаблоны"
+        "templates": "Шаблоны",
+        "apps": "Приложения"
     },
     "suspended": {
         "title": "Эта организация приостановлена",
@@ -637,7 +638,8 @@
             "app": "Предпросмотр приложения",
             "auth": "Предпросмотр страницы входа",
             "components": "Предпросмотр компонентов приложения",
-            "dialog": "Предпросмотр диалога"
+            "dialog": "Предпросмотр диалога",
+            "phone": "Предпросмотр мобильного приложения"
         },
         "admin": "Админ",
         "search": "Поиск",
@@ -1222,7 +1224,8 @@
             "app": "Приложение",
             "auth": "Вход",
             "components": "Компоненты",
-            "dialog": "Диалог"
+            "dialog": "Диалог",
+            "phone": "Мобильное"
         },
         "split": "Разделить",
         "groupHints": {
@@ -1321,6 +1324,82 @@
             "pricePerCoworker": "{price} за коллегу в месяц",
             "hint": "Добавляется к вашему счёту White label каждый месяц. Ваш клиент использует не больше выданного вами, под вашим брендом.",
             "hintManual": "Добавляется к счёту по вашему договору каждый месяц. Ваш клиент использует не больше выданного вами, под вашим брендом."
+        }
+    },
+    "apps": {
+        "title": "Приложения",
+        "renews": "Продление {date}",
+        "ends": "Заканчивается {date}",
+        "progress": "{done}/{total}",
+        "guide": "Открыть руководство",
+        "store": "Магазин",
+        "download": "Скачать",
+        "editBrand": "Изменить в разделе Бренд",
+        "sections": {
+            "setup": "Настройка",
+            "apps": "Ваши приложения",
+            "usage": "Использование"
+        },
+        "usage": {
+            "installs": "Установки",
+            "active": "Активные, 7 дней",
+            "mobileOnly": "iPhone и Android"
+        },
+        "platforms": {
+            "ios": "iPhone",
+            "android": "Android",
+            "mac": "Mac",
+            "windows": "Windows",
+            "linux": "Linux"
+        },
+        "status": {
+            "preparing": "Подготовка",
+            "review": "На проверке",
+            "live": "Опубликовано"
+        },
+        "owner": {
+            "you": "Ваш ход",
+            "us": "Rerun",
+            "done": "Готово"
+        },
+        "steps": {
+            "duns": "Номер D-U-N-S",
+            "apple": "Аккаунт Apple Developer",
+            "google": "Аккаунт Google Play",
+            "azure": "Azure Artifact Signing",
+            "invite": "Пригласите: {email}",
+            "holder": "Шаги владельца аккаунта Apple",
+            "icon": "Квадратный логотип, 1024 px, в разделе Бренд",
+            "build": "Сборка приложений",
+            "test": "Тестовая версия",
+            "submit": "Проверка в магазине"
+        },
+        "offer": {
+            "title": "{name} в кармане ваших клиентов",
+            "lead": "Ваши приложения в <appStore>App Store</appStore>, <googlePlay>Google Play</googlePlay>, на <mac>Mac</mac> и <windows>Windows</windows>.",
+            "packs": {
+                "mobile": "Мобильные",
+                "desktop": "Десктоп",
+                "pack": "Мобильные + десктоп"
+            },
+            "perYear": "/ год",
+            "save": "Экономия {amount}",
+            "setup": "Настройка <strike>{amount}</strike> бесплатно",
+            "buy": "Купить",
+            "ask": "Напишите нам",
+            "asked": "Запрос отправлен",
+            "store": {
+                "where": "App Store",
+                "get": "Загрузить"
+            },
+            "choose": "Выберите приложения",
+            "included": {
+                "ios": "Приложение для iPhone в App Store",
+                "android": "Приложение для Android в Google Play",
+                "mac": "Приложение для Mac",
+                "windows": "Приложение для Windows",
+                "linux": "Приложение для Linux"
+            }
         }
     }
 }

@@ -690,6 +690,7 @@
     "organizationSeatsUnchanged": "Столько рабочих пространств вы уже оплачиваете.",
     "organizationTrialEnds": "Это завершит ваш бесплатный пробный период: сегодня за всю подписку будет списано {amount}.",
     "organizationStillSubscribed": "Ваша подписка всё ещё действует.",
+    "organizationAppsPackOwned": "Ваши приложения уже входят в ваш пакет.",
     "memberInstructionsTooLong": "Ваши инструкции слишком длинные: не длиннее {max, number} символов.",
     "saveMemberInstructionsFailed": "Не удалось сохранить ваши инструкции.",
     "adminOnlyWebhooks": "Управлять вебхуками может только администратор",
