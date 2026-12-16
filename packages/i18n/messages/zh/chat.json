@@ -251,7 +251,8 @@
         "limit": "已达到 {plan} 限额 · {model}",
         "limitUntil": "已达到 {plan} 限额 · {model}，直到 {time}",
         "limitUntilDate": "已达到 {plan} 限额 · {model}，直到 {date} {time}",
-        "back": "{plan} 已重置。已切回 {model}。"
+        "back": "{plan} 已重置。已切回 {model}。",
+        "failed": "{plan} 不可用 · {model}"
     },
     "limitPause": {
         "resumesAt": "{time} 恢复",

@@ -251,7 +251,8 @@
         "limit": "Limita {plan} atinsă · {model}",
         "limitUntil": "Limita {plan} atinsă · {model} până la {time}",
         "limitUntilDate": "Limita {plan} atinsă · {model} până pe {date}, {time}",
-        "back": "{plan} resetat. Din nou pe {model}."
+        "back": "{plan} resetat. Din nou pe {model}.",
+        "failed": "{plan} indisponibil · {model}"
     },
     "limitPause": {
         "resumesAt": "se reia la {time}",

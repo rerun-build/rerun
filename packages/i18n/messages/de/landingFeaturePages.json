@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Add a backup",
-                    "body": "Under Backups, add the plans to fall back on when one hits its limit. The Coworker carries on in the same chat.",
+                    "body": "Unter Backups fügst du die Modelle hinzu, auf die gewechselt wird, wenn ein Abo sein Limit erreicht oder ein Modell ausfällt. Der Coworker macht im selben Chat weiter.",
                     "ui": {
                         "1": "AI providers",
                         "2": "Backups",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Backup models",
-                    "line": "Up to {maxBackups} backups, tried in order when a plan hits its limit, until the plan resets."
+                    "line": "Bis zu {maxBackups} Backups, der Reihe nach versucht, wenn ein Abo sein Limit erreicht oder ein Modell ausfällt."
                 },
                 "reasoning": {
                     "title": "Reasoning effort",

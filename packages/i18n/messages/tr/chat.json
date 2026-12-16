@@ -251,7 +251,8 @@
         "limit": "{plan} sınırına ulaşıldı · {model}",
         "limitUntil": "{plan} sınırına ulaşıldı · {time} saatine kadar {model}",
         "limitUntilDate": "{plan} sınırına ulaşıldı · {date}, {time} saatine kadar {model}",
-        "back": "{plan} sıfırlandı. Yine {model} kullanılıyor."
+        "back": "{plan} sıfırlandı. Yine {model} kullanılıyor.",
+        "failed": "{plan} kullanılamıyor · {model}"
     },
     "limitPause": {
         "resumesAt": "{time} saatinde devam eder",

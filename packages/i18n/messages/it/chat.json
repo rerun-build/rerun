@@ -251,7 +251,8 @@
         "limit": "Limite di {plan} raggiunto · {model}",
         "limitUntil": "Limite di {plan} raggiunto · {model} fino alle {time}",
         "limitUntilDate": "Limite di {plan} raggiunto · {model} fino al {date}, {time}",
-        "back": "{plan} azzerato. Di nuovo su {model}."
+        "back": "{plan} azzerato. Di nuovo su {model}.",
+        "failed": "{plan} non disponibile · {model}"
     },
     "limitPause": {
         "resumesAt": "riprende alle {time}",

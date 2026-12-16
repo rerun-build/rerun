@@ -251,7 +251,8 @@
         "limit": "הגעת למגבלת {plan} · {model}",
         "limitUntil": "הגעת למגבלת {plan} · {model} עד {time}",
         "limitUntilDate": "הגעת למגבלת {plan} · {model} עד {date}, {time}",
-        "back": "{plan} התאפס. חזרה ל-{model}."
+        "back": "{plan} התאפס. חזרה ל-{model}.",
+        "failed": "{plan} לא זמין · {model}"
     },
     "limitPause": {
         "resumesAt": "ימשיך ב-{time}",

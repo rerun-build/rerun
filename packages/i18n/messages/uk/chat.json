@@ -251,7 +251,8 @@
         "limit": "Ліміт {plan} вичерпано · {model}",
         "limitUntil": "Ліміт {plan} вичерпано · {model} до {time}",
         "limitUntilDate": "Ліміт {plan} вичерпано · {model} до {date}, {time}",
-        "back": "Ліміт {plan} оновлено. Знову на {model}."
+        "back": "Ліміт {plan} оновлено. Знову на {model}.",
+        "failed": "{plan}: недоступний · {model}"
     },
     "limitPause": {
         "resumesAt": "продовжить о {time}",

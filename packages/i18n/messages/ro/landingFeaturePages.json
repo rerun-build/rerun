@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Adăugați o rezervă",
-                    "body": "La Rezerve, adăugați planurile de folosit când unul își atinge limita. Coworkerul continuă în același chat.",
+                    "body": "La Rezerve, adăugați modelele de folosit când un plan își atinge limita sau un model eșuează. Coworkerul continuă în același chat.",
                     "ui": {
                         "1": "Furnizori AI",
                         "2": "Rezerve",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Modele de rezervă",
-                    "line": "Până la {maxBackups} rezerve, încercate în ordine când un plan își atinge limita, până la resetarea planului."
+                    "line": "Până la {maxBackups} rezerve, încercate în ordine când un plan își atinge limita sau un model eșuează."
                 },
                 "reasoning": {
                     "title": "Efort de raționament",

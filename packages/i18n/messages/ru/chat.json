@@ -251,7 +251,8 @@
         "limit": "{plan}: достигнут лимит · {model}",
         "limitUntil": "{plan}: достигнут лимит · {model} до {time}",
         "limitUntilDate": "{plan}: достигнут лимит · {model} до {date}, {time}",
-        "back": "Лимит {plan} обновился. Снова на {model}."
+        "back": "Лимит {plan} обновился. Снова на {model}.",
+        "failed": "{plan}: недоступен · {model}"
     },
     "limitPause": {
         "resumesAt": "продолжим в {time}",

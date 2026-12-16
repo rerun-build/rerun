@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Ajoutez un secours",
-                    "body": "Sous Secours, ajoutez les offres sur lesquelles basculer quand l’une atteint sa limite. Le Coworker continue dans le même chat.",
+                    "body": "Sous Secours, ajoutez les modèles sur lesquels basculer quand une offre atteint sa limite ou qu’un modèle échoue. Le Coworker continue dans le même chat.",
                     "ui": {
                         "1": "Fournisseurs d’IA",
                         "2": "Secours",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Modèles de secours",
-                    "line": "Jusqu’à {maxBackups} secours, essayés dans l’ordre quand une offre atteint sa limite, jusqu’à sa réinitialisation."
+                    "line": "Jusqu’à {maxBackups} secours, essayés dans l’ordre quand une offre atteint sa limite ou qu’un modèle échoue."
                 },
                 "reasoning": {
                     "title": "Effort de raisonnement",

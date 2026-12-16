@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Bir yedek ekleyin",
-                    "body": "Yedekler altında, biri sınırına ulaştığında devreye girecek planları ekleyin. Coworker aynı sohbette devam eder.",
+                    "body": "Yedekler altında, bir plan sınırına ulaştığında ya da bir model hata verdiğinde devreye girecek modelleri ekleyin. Coworker aynı sohbette devam eder.",
                     "ui": {
                         "1": "Yapay zeka sağlayıcıları",
                         "2": "Yedekler",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Yedek modeller",
-                    "line": "En fazla {maxBackups} yedek; bir plan sınırına ulaştığında, plan sıfırlanana kadar sırayla denenir."
+                    "line": "En fazla {maxBackups} yedek; bir plan sınırına ulaştığında ya da bir model hata verdiğinde sırayla denenir."
                 },
                 "reasoning": {
                     "title": "Akıl yürütme düzeyi",

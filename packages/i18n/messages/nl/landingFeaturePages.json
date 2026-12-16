@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Voeg een back-up toe",
-                    "body": "Voeg onder Back-ups de abonnementen toe om op terug te vallen als er een zijn limiet bereikt. De Coworker gaat verder in dezelfde chat.",
+                    "body": "Voeg onder Back-ups de modellen toe om op terug te vallen als een abonnement zijn limiet bereikt of een model faalt. De Coworker gaat verder in dezelfde chat.",
                     "ui": {
                         "1": "AI-providers",
                         "2": "Back-ups",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Back-upmodellen",
-                    "line": "Tot {maxBackups} back-ups, op volgorde geprobeerd als een abonnement zijn limiet bereikt, tot het abonnement weer reset."
+                    "line": "Tot {maxBackups} back-ups, op volgorde geprobeerd als een abonnement zijn limiet bereikt of een model faalt."
                 },
                 "reasoning": {
                     "title": "Denkniveau",

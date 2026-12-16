@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Aggiungi un backup",
-                    "body": "Sotto Backup, aggiungi i piani su cui ripiegare quando uno raggiunge il limite. Il Coworker prosegue nella stessa chat.",
+                    "body": "Sotto Backup, aggiungi i modelli su cui ripiegare quando un piano raggiunge il limite o un modello non risponde. Il Coworker prosegue nella stessa chat.",
                     "ui": {
                         "1": "Provider AI",
                         "2": "Backup",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Modelli di backup",
-                    "line": "Fino a {maxBackups} backup, provati in ordine quando un piano raggiunge il limite, finché il piano non si azzera."
+                    "line": "Fino a {maxBackups} backup, provati in ordine quando un piano raggiunge il limite o un modello non risponde."
                 },
                 "reasoning": {
                     "title": "Livello di ragionamento",

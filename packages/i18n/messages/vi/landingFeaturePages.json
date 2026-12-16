@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Thêm một model dự phòng",
-                    "body": "Trong Dự phòng, thêm các gói để chuyển sang khi một gói chạm giới hạn. Coworker tiếp tục trong cùng cuộc chat.",
+                    "body": "Trong Dự phòng, thêm các model để chuyển sang khi một gói chạm giới hạn hoặc một model gặp lỗi. Coworker tiếp tục trong cùng cuộc chat.",
                     "ui": {
                         "1": "Nhà cung cấp AI",
                         "2": "Dự phòng",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Model dự phòng",
-                    "line": "Tối đa {maxBackups} model dự phòng, thử lần lượt khi một gói chạm giới hạn, cho đến khi gói được đặt lại."
+                    "line": "Tối đa {maxBackups} model dự phòng, thử lần lượt khi một gói chạm giới hạn hoặc một model gặp lỗi."
                 },
                 "reasoning": {
                     "title": "Mức độ suy luận",

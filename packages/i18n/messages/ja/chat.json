@@ -251,7 +251,8 @@
         "limit": "{plan}の上限に到達・{model}",
         "limitUntil": "{plan}の上限に到達・{time}まで{model}",
         "limitUntilDate": "{plan}の上限に到達・{date} {time}まで{model}",
-        "back": "{plan}がリセットされました。{model}に戻りました。"
+        "back": "{plan}がリセットされました。{model}に戻りました。",
+        "failed": "{plan}が利用できません・{model}"
     },
     "limitPause": {
         "resumesAt": "{time}に再開",

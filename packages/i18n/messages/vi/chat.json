@@ -251,7 +251,8 @@
         "limit": "Đã đạt giới hạn {plan} · {model}",
         "limitUntil": "Đã đạt giới hạn {plan} · {model} đến {time}",
         "limitUntilDate": "Đã đạt giới hạn {plan} · {model} đến {date}, {time}",
-        "back": "{plan} đã đặt lại. Quay về {model}."
+        "back": "{plan} đã đặt lại. Quay về {model}.",
+        "failed": "{plan} không khả dụng · {model}"
     },
     "limitPause": {
         "resumesAt": "tiếp tục lúc {time}",

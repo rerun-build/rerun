@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Adicione um backup",
-                    "body": "Em Backups, adicione os planos para usar quando um atingir o limite. O Coworker continua no mesmo chat.",
+                    "body": "Em Backups, adicione os modelos para usar quando um plano atingir o limite ou um modelo falhar. O Coworker continua no mesmo chat.",
                     "ui": {
                         "1": "Provedores de IA",
                         "2": "Backups",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Modelos de backup",
-                    "line": "Até {maxBackups} backups, testados em ordem quando um plano atinge o limite, até o plano renovar."
+                    "line": "Até {maxBackups} backups, testados em ordem quando um plano atinge o limite ou um modelo falha."
                 },
                 "reasoning": {
                     "title": "Esforço de raciocínio",

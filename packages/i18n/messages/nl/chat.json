@@ -251,7 +251,8 @@
         "limit": "Limiet van {plan} bereikt · {model}",
         "limitUntil": "Limiet van {plan} bereikt · {model} tot {time}",
         "limitUntilDate": "Limiet van {plan} bereikt · {model} tot {date}, {time}",
-        "back": "{plan} is gereset. Weer op {model}."
+        "back": "{plan} is gereset. Weer op {model}.",
+        "failed": "{plan} niet beschikbaar · {model}"
     },
     "limitPause": {
         "resumesAt": "gaat verder om {time}",

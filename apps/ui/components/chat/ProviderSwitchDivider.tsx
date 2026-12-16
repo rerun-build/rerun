@@ -9,8 +9,8 @@ import { calendarDaysBetween, messageTime, shortDate } from '@rerun/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 
-// Where the conversation moved to a backup model because a plan hit its limit, and where it came
-// back: a quiet line across the thread, not a notice, since nothing is asked of the user.
+// Where the conversation moved to a backup model because a plan hit its limit or its model failed,
+// and where it came back: a quiet line across the thread, not a notice, since nothing is asked of the user.
 export function ProviderSwitchDivider({ change }: { change: ProviderSwitch }) {
     const t = useTranslations('chat.providerSwitch')
     const brand = useBrand()
@@ -21,6 +21,7 @@ export function ProviderSwitchDivider({ change }: { change: ProviderSwitch }) {
     const text = (() => {
         if (change.kind === 'back') return t('back', { plan: planName(change.to, brand), model })
         const plan = planName(change.from, brand)
+        if (change.reason === 'error') return t('failed', { plan, model })
         if (!change.resetsAt || Date.parse(change.resetsAt) <= now) return t('limit', { plan, model })
         const time = messageTime(change.resetsAt, locale)
         return calendarDaysBetween(new Date(now), new Date(change.resetsAt)) === 0 ? t('limitUntil', { plan, model, time }) : t('limitUntilDate', { plan, model, time, date: shortDate(change.resetsAt, locale) })

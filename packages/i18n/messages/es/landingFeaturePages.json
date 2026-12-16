@@ -1080,7 +1080,7 @@
                 },
                 "3": {
                     "title": "Añade un respaldo",
-                    "body": "En Respaldos, añade los planes a los que recurrir cuando uno llegue a su límite. El Coworker sigue en el mismo chat.",
+                    "body": "En Respaldos, añade los modelos a los que recurrir cuando un plan llegue a su límite o un modelo falle. El Coworker sigue en el mismo chat.",
                     "ui": {
                         "1": "Proveedores de IA",
                         "2": "Respaldos",
@@ -1100,7 +1100,7 @@
                 },
                 "backups": {
                     "title": "Modelos de respaldo",
-                    "line": "Hasta {maxBackups} respaldos, probados en orden cuando un plan llega a su límite, hasta que el plan se renueva."
+                    "line": "Hasta {maxBackups} respaldos, probados en orden cuando un plan llega a su límite o un modelo falla."
                 },
                 "reasoning": {
                     "title": "Esfuerzo de razonamiento",

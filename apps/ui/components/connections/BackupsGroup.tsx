@@ -29,7 +29,7 @@ type BackupsGroupProps = {
 
 type LastResortSwitch = { checked: boolean; onChange: (on: boolean) => void; disabledReason?: string }
 
-// Where a run goes when its subscription hits its usage limit, in the order the owner set. The Rerun
+// Where a run goes when its subscription hits its usage limit or its model fails, in the order the owner set. The Rerun
 // credit comes after all of them, in a section of its own, behind a switch off until someone turns it on.
 export function BackupsGroup({ connections, backups, current, credit, onChange, readOnlyReason }: BackupsGroupProps) {
     const t = useTranslations('connections')
