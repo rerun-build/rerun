@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BASE_PLAN_CREDITS, basePriceCents, CREDITS_PER_PACK, machinePriceCents, monthlyTotalCents, perMonthCents, planPriceCents, PLAN_PRICES_CENTS, TRIAL_CREDITS, trialEndDate, yearlyDiscountPercent, ZERO_QUANTITIES } from './billing.js'
+import { BASE_PLAN_CREDITS, basePriceCents, CREDITS_PER_PACK, machinePriceCents, monthlyTotalCents, perMonthCents, planPriceCents, PLAN_PRICES_CENTS, TRIAL_CREDITS, trialEndDate, yearlyDiscountPercent, yearlySavingPercent, ZERO_QUANTITIES } from './billing.js'
 
 const quantities = { linkedin_slot: 2, whatsapp_slot: 1, slack_slot: 3, storage_pack: 1 }
 
@@ -28,6 +28,12 @@ describe('plan prices', () => {
         const exact = (1 - PLAN_PRICES_CENTS.yearly.base / (12 * PLAN_PRICES_CENTS.monthly.base)) * 100
         expect(yearlyDiscountPercent()).toBeLessThanOrEqual(exact)
         expect(yearlyDiscountPercent()).toBe(Math.floor(exact))
+    })
+
+    it('saves less on a plan whose add-ons carry no yearly discount', () => {
+        expect(yearlySavingPercent(ZERO_QUANTITIES)).toBe(yearlyDiscountPercent())
+        // $29 + 2 LinkedIn slots: $564 a year by the month, $492 by the year.
+        expect(yearlySavingPercent({ ...ZERO_QUANTITIES, linkedin_slot: 2 })).toBe(12)
     })
 
     it('grants the credits of the trial, the plan and a pack at 100 credits to the dollar', () => {

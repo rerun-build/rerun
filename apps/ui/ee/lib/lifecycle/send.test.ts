@@ -261,14 +261,16 @@ describe('deliverLifecycleEmail', () => {
             expect(emails.sendPauseResumingEmail).not.toHaveBeenCalled()
         })
 
-        it('drops the yearly offer unless Stripe bills a monthly plan that renews', async () => {
+        it('drops the yearly offer unless Stripe bills a monthly plan at list prices that renews', async () => {
             const monthly = { status: 'active', cancel_at_period_end: false, pause_collection: null, items: { data: [{ price: { id: 'price_base', recurring: { interval: 'month' } } }] } }
             vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce({ ...monthly, cancel_at_period_end: true } as never)
-            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan that renews' })
+            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan at list prices that renews' })
             vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce({ ...monthly, pause_collection: { behavior: 'void', resumes_at: 1 } } as never)
-            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan that renews' })
+            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan at list prices that renews' })
+            vi.mocked(stripe.subscriptions.retrieve).mockResolvedValueOnce({ ...monthly, discounts: ['di_1'] } as never)
+            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan at list prices that renews' })
             vi.mocked(stripe.subscriptions.retrieve).mockRejectedValueOnce(new Error('down'))
-            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan that renews' })
+            await expect(deliver(input('switch_to_yearly'))).resolves.toEqual({ sent: false, reason: 'not a monthly plan at list prices that renews' })
             expect(emails.sendSwitchToYearlyEmail).not.toHaveBeenCalled()
         })
 

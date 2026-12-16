@@ -20,7 +20,7 @@ vi.mock('@/app/api/_services/admin-alert.service', () => ({
     }),
 }))
 
-const PRO = { id: 7, name: 'Acme', plan: 'base', subscription_status: 'active', organization_id: null }
+const PRO = { id: 7, name: 'Acme', plan: 'base', subscription_status: 'active', organization_id: null, stripe_price_id: 'price_base_monthly' }
 const machine = (usedDiskGib: number | null, diskGib = 20, size: 'small' | 'medium' | 'large' = 'small') => ({ size, diskGib, usedDiskGib })
 const supabase = {} as never
 const NONE_TOLD: ReadonlySet<string> = new Set()
@@ -71,9 +71,9 @@ describe('alertMachineDisk', () => {
         )
     })
 
-    it('offers only the machines bigger than the one running, and none on a lifetime plan', async () => {
+    it('offers only the machines bigger than the one running, at what each adds over it, and none on a lifetime plan', async () => {
         await alertMachineDisk(supabase, PRO, machine(150, 160, 'medium'), NO_EMAIL, NONE_TOLD, NOW)
-        expect(sendMachineDiskEmail).toHaveBeenCalledWith(expect.objectContaining({ grow: expect.objectContaining({ machines: [{ size: 'large', price: '$70' }] }) }))
+        expect(sendMachineDiskEmail).toHaveBeenCalledWith(expect.objectContaining({ grow: expect.objectContaining({ machines: [{ size: 'large', price: '$50' }] }) }))
         vi.clearAllMocks()
         await alertMachineDisk(supabase, { ...PRO, plan: 'lifetime' }, machine(19), NO_EMAIL, NONE_TOLD, NOW)
         expect(sendMachineDiskEmail).toHaveBeenCalledWith(expect.objectContaining({ grow: expect.objectContaining({ machines: [] }) }))

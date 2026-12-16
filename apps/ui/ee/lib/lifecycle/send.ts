@@ -48,7 +48,7 @@ import type { Locale } from '@rerun/i18n'
 import type { TeamStatus } from '@/lib/og/team-board'
 import { BOX_DELETION_GRACE_MS, paymentFailedPauseAt } from '@/ee/lib/billing/grace'
 import { warmTemplateEmailCards } from '@/lib/templates/email-card'
-import { loadRecommendCandidates, recommendTemplates } from '@/lib/templates/recommend'
+import { loadRecommendCandidates, recommendTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
 import type { LifecycleCandidate, LifecycleSnapshot } from './decide'
 import { loadRecipient, type LifecycleRecipient } from './recipient'
 import { LIFECYCLE_SEQUENCES } from './sequences'
@@ -73,6 +73,8 @@ export type DeliverInput = {
     workspace: WorkspaceRow | undefined
     agentName: string | null
     now: Date
+    // The template catalogue, shared by a sweep; read on its own when absent.
+    templates?: () => Promise<TemplateCandidate[]>
 }
 
 export type DeliverResult = { sent: true } | { sent: false; reason: string }
@@ -429,7 +431,7 @@ async function build(supabase: Client, input: DeliverInput, recipient: Lifecycle
         case 'agency_white_label_followup':
         case 'agency_cancelled':
         case 'trustpilot_invite':
-            return buildCustomerEmail(supabase, candidate.sequenceKey, { snapshot, workspace, now, recipient, to, appUrl, billingUrl, brand, banner })
+            return buildCustomerEmail(supabase, candidate.sequenceKey, { snapshot, workspace, now, recipient, to, appUrl, billingUrl, brand, banner, templates: input.templates ?? (() => loadRecommendCandidates(supabase)) })
 
         case 'pause_resuming_3d': {
             // Read again from the row: a pause resumed early or a cancellation since makes the email false.

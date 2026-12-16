@@ -1,6 +1,6 @@
 import 'server-only'
 import type { SupabaseClient } from '@supabase/supabase-js'
-import { MACHINE_PRICES_CENTS, MACHINE_SIZES, PAID_MACHINE_SIZES, PLAN_CURRENCY, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, type MachineReading } from '@rerun/contracts'
+import { machinePriceCents, MACHINE_SIZES, PAID_MACHINE_SIZES, PLAN_CURRENCY, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, type BillingInterval, type MachineReading } from '@rerun/contracts'
 import { formatNumber } from '@rerun/i18n/format'
 import { readMachine } from '@rerun/cloud/engines'
 
@@ -9,6 +9,7 @@ import { adminsToAlert, resolveAlert, sendAlert, type AdminAlert } from '@/app/a
 import { sendMachineDiskEmail } from '@/app/api/_services/email.service'
 import type { MachineDiskGrowth } from '@rerun/emails'
 import { isLifetimePlan, isStoragePackOffered } from '@/ee/lib/billing/plans'
+import { isYearlyBasePriceId } from '@/ee/lib/billing/stripe'
 import { brandAppUrl } from '@/lib/brand/urls'
 import { workspaceBrand } from '@/lib/brand/workspace'
 import { WORKSPACE_PARAM } from '@/lib/workspace/workspace-header'
@@ -57,14 +58,20 @@ export function planDiskEmail(usedDiskGib: number, diskGib: number, state: DiskE
     return 'send'
 }
 
-type DiskWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; organization_id: string | null }
+type DiskWorkspace = { id: number; name: string | null; plan: string | null; subscription_status: string | null; organization_id: string | null; stripe_price_id: string | null }
 
-// The ways to grow a workspace that can buy them: storage, then each bigger machine.
+// The ways to grow a workspace that can buy them: storage, then each bigger machine, each at what it
+// adds to this plan a month: over the machine it runs now, and brought back to a month on a yearly plan.
 function growOptions(workspace: DiskWorkspace, machine: MachineReading, locale: string): MachineDiskGrowth | undefined {
     if (!isStoragePackOffered(workspace)) return undefined
-    const price = (cents: number) => formatNumber(cents / 100, locale, { style: 'currency', currency: PLAN_CURRENCY, maximumFractionDigits: 0 })
+    const interval: BillingInterval = isYearlyBasePriceId(workspace.stripe_price_id) ? 'yearly' : 'monthly'
+    const perMonth = (cents: number) => (interval === 'yearly' ? Math.round(cents / 12) : cents)
+    const price = (cents: number) => formatNumber(perMonth(cents) / 100, locale, { style: 'currency', currency: PLAN_CURRENCY, maximumFractionDigits: 0 })
     const sizes = isLifetimePlan(workspace) ? [] : PAID_MACHINE_SIZES.filter(size => MACHINE_SIZES.indexOf(size) > MACHINE_SIZES.indexOf(machine.size))
-    return { storage: { gb: STORAGE_PACK_GIB, price: price(PLAN_PRICES_CENTS.monthly.storage_pack) }, machines: sizes.map(size => ({ size, price: price(MACHINE_PRICES_CENTS.monthly[size]) })) }
+    return {
+        storage: { gb: STORAGE_PACK_GIB, price: price(PLAN_PRICES_CENTS[interval].storage_pack) },
+        machines: sizes.map(size => ({ size, price: price(machinePriceCents(size, interval) - machinePriceCents(machine.size, interval)) })),
+    }
 }
 
 // `toldWebhooks`: the tiers whose last webhook event was an alert, read by `diskTierKey`. The webhooks
@@ -172,7 +179,7 @@ export async function sweepMachineDisks(supabase: Client, now = new Date()): Pro
             const emailState = emailStates.get(workspaceId) ?? NO_EMAIL_YET
             const quiet = machine.usedDiskGib === null || (machine.usedDiskGib / machine.diskGib) * 100 < DISK_WEBHOOK_TIERS[0] - REARM_POINTS
             if (quiet && !emailState.open && !emailState.legacyOpen.length && !DISK_WEBHOOK_TIERS.some(tier => toldWebhooks.has(diskTierKey(workspaceId, tier)))) continue
-            const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'subscription_status', 'organization_id'] as const, { id: workspaceId })
+            const { data: workspace } = await selectMaybeSingle(supabase, 'workspaces', ['id', 'name', 'plan', 'subscription_status', 'organization_id', 'stripe_price_id'] as const, { id: workspaceId })
             if (!workspace) continue
             if (await alertMachineDisk(supabase, workspace, machine, emailState, toldWebhooks, now)) sweep.emailed.push(workspaceId)
         } catch (err) {

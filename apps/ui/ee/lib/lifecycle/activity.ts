@@ -18,10 +18,15 @@ export function activeDaysBetween(activeDays: ReadonlySet<string>, now: Date, fr
     return count
 }
 
-// Coming back much less than before: the active days of the last week under half the weekly average
-// of the three weeks before it. Someone who was not coming back before has nothing to drop from.
+// Someone has to have come back at least this many days a week to be dropping: a once-a-week visitor
+// who skips one week is not.
+const USAGE_DROP_MIN_WEEKLY_DAYS = 2
+
+// Coming back much less than before: the active days of the last seven full days under half the
+// weekly average of the three weeks before them. Today is left out: the sweep runs in the morning,
+// before most people opened the app, and an empty today would count as a missed day.
 export function isUsageDropping(activeDays: ReadonlySet<string>, now: Date): boolean {
-    const lastWeek = activeDaysBetween(activeDays, now, 0, 7)
-    const weeklyBefore = activeDaysBetween(activeDays, now, 7, 28) / 3
-    return weeklyBefore > 0 && lastWeek < weeklyBefore / 2
+    const lastWeek = activeDaysBetween(activeDays, now, 1, 8)
+    const weeklyBefore = activeDaysBetween(activeDays, now, 8, 29) / 3
+    return weeklyBefore >= USAGE_DROP_MIN_WEEKLY_DAYS && lastWeek < weeklyBefore / 2
 }

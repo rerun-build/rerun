@@ -158,6 +158,12 @@ export function perMonthCents(quantities: AddonQuantities, interval: BillingInte
     return interval === 'yearly' ? Math.round(total / 12) : total
 }
 
+// The yearly saving on a whole plan (the base, its machine, its add-ons) as a whole percentage, rounded
+// down like the toggle's: the add-ons carry no yearly discount, so a plan with some saves less.
+export function yearlySavingPercent(quantities: AddonQuantities, machineSize: MachineSize = INCLUDED_MACHINE_SIZE): number {
+    return Math.floor((1 - planPriceCents(quantities, 'yearly', machineSize) / (12 * planPriceCents(quantities, 'monthly', machineSize))) * 100)
+}
+
 // The yearly saving on the base plan, as a whole percentage, for the interval toggle. Rounded down:
 // $276 a year on $29 a month is a shade over 20 %, and the toggle never promises more than it gives.
 export function yearlyDiscountPercent(): number {

@@ -23,14 +23,22 @@ describe('activeDaysBetween', () => {
 describe('isUsageDropping', () => {
     const daysAgo = (...offsets: number[]) => new Set(offsets.map(offset => new Date(NOW.getTime() - offset * 24 * 60 * 60_000).toISOString().slice(0, 10)))
 
-    it('holds when the last week falls under half the weekly average of the three before', () => {
+    it('holds when the last seven full days fall under half the weekly average of the three weeks before', () => {
         expect(isUsageDropping(daysAgo(10, 11, 12, 15, 16, 20, 21, 25, 26), NOW)).toBe(true)
-        expect(isUsageDropping(daysAgo(2, 10, 11, 12, 15, 16, 20, 21, 25, 26), NOW)).toBe(true)
+        expect(isUsageDropping(daysAgo(3, 10, 11, 12, 15, 16, 20, 21, 25, 26), NOW)).toBe(true)
     })
 
     it('does not hold for a steady week, nor for someone who was not coming back before', () => {
         expect(isUsageDropping(daysAgo(1, 2, 10, 11, 15, 16, 20, 21), NOW)).toBe(false)
         expect(isUsageDropping(daysAgo(1), NOW)).toBe(false)
         expect(isUsageDropping(new Set(), NOW)).toBe(false)
+    })
+
+    it('leaves today out: a visitor of every Monday is not dropping on a Monday morning', () => {
+        expect(isUsageDropping(daysAgo(7, 14, 21, 28), NOW)).toBe(false)
+    })
+
+    it('needs two days a week before: a once-a-week visitor who skips a week is not dropping', () => {
+        expect(isUsageDropping(daysAgo(14, 21, 28), NOW)).toBe(false)
     })
 })

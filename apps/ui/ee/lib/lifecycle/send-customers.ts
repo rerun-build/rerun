@@ -18,12 +18,12 @@ import {
 import { REFERRAL_MONTHS_CAP, referralLink } from '@/ee/lib/billing/referral'
 import { ensureReferralCode, userById } from '@/ee/services/referral-attach.service'
 import { arePaidAppsOffered, isStoragePackOffered, PLAN_CURRENCY } from '@/ee/lib/billing/plans'
-import { intervalOfItems, stripe } from '@/ee/lib/billing/stripe'
-import { formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlyDiscountPercent, type Brand } from '@rerun/contracts'
+import { intervalOfItems, legacyBaseDiscountCents, machineOfItems, quantitiesFromItems, stripe } from '@/ee/lib/billing/stripe'
+import { formatAmount, isWhiteLabel, PLAN_PRICES_CENTS, STORAGE_PACK_GIB, yearlySavingPercent, type Brand } from '@rerun/contracts'
 import type { TeamStatus } from '@/lib/og/team-board'
 import { PAID_APP_PARAM } from '@/lib/apps/types'
-import { loadRecommendCandidates, recommendTemplates } from '@/lib/templates/recommend'
-import { selectAll, selectCount } from '@/supabase/supabase-helpers'
+import { recommendTemplates, type TemplateCandidate } from '@/lib/templates/recommend'
+import { selectAll, selectCount, selectMany } from '@/supabase/supabase-helpers'
 import { activeDaysWithin } from './activity'
 import type { LifecycleSnapshot } from './decide'
 import { RUN_COMPLETION_EVENTS, type WorkspaceRow } from './discovery'
@@ -60,6 +60,8 @@ export type CustomerEmailContext = {
     billingUrl: string
     brand: Brand
     banner: (status: TeamStatus) => Promise<string | undefined>
+    // The template catalogue, read once per sweep however many emails it feeds.
+    templates: () => Promise<TemplateCandidate[]>
 }
 
 type Built = { send: () => Promise<SendEmailResult> } | { skip: string }
@@ -80,27 +82,34 @@ const AGENCY_LINKS = {
     rebuildVideo: 'https://www.youtube.com/watch?v=bbfZGcX_78s',
 } as const
 
-// The plan as Stripe bills it right now, for an email that would be false on any other: a monthly
-// plan that renews, neither cancelling nor paused. A failed read answers no, and the email waits.
-async function isRenewingMonthly(subscriptionId: string | null): Promise<boolean> {
-    if (!subscriptionId) return false
+// What switching this plan to yearly saves, read off the plan as Stripe bills it right now, for an
+// email that would be false on any other: a monthly plan at list prices that renews, neither
+// cancelling nor paused. A plan on an older price or a discount saves something else: no email. A
+// failed read answers null too, and the email waits.
+async function yearlySavingOf(subscriptionId: string | null): Promise<number | null> {
+    if (!subscriptionId) return null
     try {
         const subscription = await stripe.subscriptions.retrieve(subscriptionId)
-        return subscription.status === 'active' && !subscription.cancel_at_period_end && !subscription.pause_collection && intervalOfItems(subscription.items.data) === 'monthly'
+        const items = subscription.items.data
+        if (subscription.status !== 'active' || subscription.cancel_at_period_end || subscription.pause_collection || intervalOfItems(items) !== 'monthly') return null
+        if (subscription.discounts?.length || legacyBaseDiscountCents(items) !== 0) return null
+        const percent = yearlySavingPercent(quantitiesFromItems(items).quantities, machineOfItems(items).size)
+        return percent > 0 ? percent : null
     } catch (err) {
         console.error('[lifecycle] could not read the subscription', subscriptionId, err)
-        return false
+        return null
     }
 }
 
 export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey, context: CustomerEmailContext): Promise<Built> {
-    const { snapshot, workspace, now, recipient, to, appUrl, billingUrl, brand, banner } = context
+    const { snapshot, workspace, now, recipient, to, appUrl, billingUrl, brand, banner, templates } = context
 
     switch (key) {
         case 'switch_to_yearly': {
             if (isWhiteLabel(brand)) return { skip: 'nothing sold under this brand' }
-            if (!(await isRenewingMonthly(workspace?.stripe_subscription_id ?? null))) return { skip: 'not a monthly plan that renews' }
-            return { send: () => sendSwitchToYearlyEmail(to, { firstName: recipient.firstName, percent: yearlyDiscountPercent(), activeDays: activeDaysWithin(snapshot.activeDays, now, 30), billingUrl }) }
+            const percent = await yearlySavingOf(workspace?.stripe_subscription_id ?? null)
+            if (percent === null) return { skip: 'not a monthly plan at list prices that renews' }
+            return { send: () => sendSwitchToYearlyEmail(to, { firstName: recipient.firstName, percent, activeDays: activeDaysWithin(snapshot.activeDays, now, 30), billingUrl }) }
         }
 
         case 'referral_invite': {
@@ -130,7 +139,8 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
                     sendUsageReviewEmail(to, key, {
                         firstName: recipient.firstName,
                         months: USAGE_REVIEW_MONTHS[key as UsageReviewKey],
-                        runs,
+                        // "0 successful runs" reads as a reproach: the line goes with nothing to count.
+                        runs: runs ? runs : undefined,
                         coworkers: snapshot.agentCount > 0 ? snapshot.agentCount : undefined,
                         highlight: highlight ?? undefined,
                         actionUrl: highlight ? highlightUrl(appUrl, highlight) : appUrl,
@@ -143,10 +153,13 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
         case 'usage_drop': {
             if (!snapshot.subscriptionPaid || snapshot.subscriptionCancelAt) return { skip: 'no plan running' }
             const answers = (workspace?.onboarding_answers ?? null) as Parameters<typeof recommendTemplates>[1]
-            const [runs, recommended] = await Promise.all([
-                successfulRunsSince(supabase, snapshot.workspaceId, new Date(now.getTime() - USAGE_DROP_RUNS_MS)),
-                loadRecommendCandidates(supabase).then(candidates => recommendTemplates(candidates, answers, { appUrl, now, useModel: false })),
-            ])
+            const [runs, catalogue, installed] = await Promise.all([successfulRunsSince(supabase, snapshot.workspaceId, new Date(now.getTime() - USAGE_DROP_RUNS_MS)), templates(), installedTemplateSlugs(supabase, snapshot.workspaceId)])
+            // "One more to try" is never one the workspace already runs.
+            const recommended = await recommendTemplates(
+                catalogue.filter(candidate => !installed.has(candidate.slug)),
+                answers,
+                { appUrl, now, useModel: false },
+            )
             const pick = recommended.ok ? recommended.picks[0] : undefined
             const shownRuns = runs ? runs : undefined
             if (!shownRuns && !pick) return { skip: 'nothing to tell' }
@@ -167,6 +180,15 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
             if (isWhiteLabel(brand)) return { skip: 'a review of Rerun has no place under another brand' }
             return { send: () => sendTrustpilotInviteEmail(to, { firstName: recipient.firstName, reviewUrl: TRUSTPILOT_REVIEW_URL }) }
     }
+}
+
+// The templates the workspace's coworkers were made from.
+async function installedTemplateSlugs(supabase: Client, workspaceId: number): Promise<Set<string>> {
+    const { data: agents } = await selectMany(supabase, 'agents', ['template_id'] as const, { workspace_id: workspaceId, template_id: { notNull: true } })
+    const ids = [...new Set((agents ?? []).flatMap(agent => (agent.template_id ? [agent.template_id] : [])))]
+    if (ids.length === 0) return new Set()
+    const { data: rows } = await selectMany(supabase, 'templates', ['slug'] as const, { id: ids })
+    return new Set((rows ?? []).map(row => row.slug))
 }
 
 // Undefined when the count cannot be read: the email then leaves the line out.
