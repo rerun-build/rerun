@@ -48,6 +48,11 @@ describe('phone helpers', () => {
         expect(countryByCode('AC', 'it').name).toBe('Isola di Ascensione')
         expect(countryByCode('MM', 'it').name).toBe('Myanmar')
         expect(countryByCode('US', 'it').name).toBe('Stati Uniti')
+        expect(countryByCode('DE', 'ru').name).toBe('Германия')
+        expect(countryByCode('TW', 'ru').name).toBe('Тайвань')
+        expect(countryByCode('AC', 'ru').name).toBe('Остров Вознесения')
+        expect(countryByCode('RU', 'ru').name).toBe('Россия')
+        expect(countryByCode('KR', 'ru').name).toBe('Южная Корея')
     })
 
     it('names the countries in Traditional characters, the Taiwan way, for zh-TW', () => {

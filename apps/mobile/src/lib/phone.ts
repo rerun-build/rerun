@@ -12,6 +12,7 @@ import korean from 'i18n-iso-countries/langs/ko.json'
 import dutch from 'i18n-iso-countries/langs/nl.json'
 import portuguese from 'i18n-iso-countries/langs/pt.json'
 import romanian from 'i18n-iso-countries/langs/ro.json'
+import russian from 'i18n-iso-countries/langs/ru.json'
 import turkish from 'i18n-iso-countries/langs/tr.json'
 import ukrainian from 'i18n-iso-countries/langs/uk.json'
 import vietnamese from 'i18n-iso-countries/langs/vi.json'
@@ -35,6 +36,7 @@ countries.registerLocale(hebrew)
 countries.registerLocale(korean)
 countries.registerLocale(romanian)
 countries.registerLocale(ukrainian)
+countries.registerLocale(russian)
 countries.registerLocale(japanese)
 // The Dutch, Vietnamese and Italian lists put the official name first ("Bondsrepubliek Duitsland", "Hợp chủng
 // quốc Hoa Kỳ", "Repubblica di Cina"): the picker shows the everyday one.
@@ -71,13 +73,16 @@ const MISSING_NAMES: Record<Locale, Partial<Record<CountryCode, string>>> = {
     vi: { AC: 'Đảo Ascension', TA: 'Tristan da Cunha' },
     ja: { AC: 'アセンション島', TA: 'トリスタン・ダ・クーニャ' },
     it: { AC: 'Isola di Ascensione', TA: 'Tristan da Cunha' },
+    ru: { AC: 'Остров Вознесения', TA: 'Тристан-да-Кунья' },
 }
 
 // Where the i18n-iso-countries name is not the one people type: it only has European Portuguese, so
 // these are the names Brazil writes differently, its Japanese list gives the official long names, and
-// its Italian one glues two names for Myanmar and keeps the official one for the United States.
+// its Italian one glues two names for Myanmar and keeps the official one for the United States, and
+// its Russian one keeps the official names of Russia, China and the two Koreas.
 const REGIONAL_NAMES: Partial<Record<Locale, Partial<Record<CountryCode, string>>>> = {
     it: { MM: 'Myanmar', US: 'Stati Uniti' },
+    ru: { CN: 'Китай', KP: 'Северная Корея', KR: 'Южная Корея', RU: 'Россия' },
     ja: {
         BN: 'ブルネイ',
         BO: 'ボリビア',

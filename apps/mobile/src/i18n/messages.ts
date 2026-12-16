@@ -225,6 +225,21 @@ import itMobileSettings from '@rerun/i18n/messages/it/mobileSettings.json'
 import itMobileSteps from '@rerun/i18n/messages/it/mobileSteps.json'
 import itSubRuns from '@rerun/i18n/messages/it/subRuns.json'
 import itTools from '@rerun/i18n/messages/it/tools.json'
+import ruChatErrors from '@rerun/i18n/messages/ru/chatErrors.json'
+import ruErrors from '@rerun/i18n/messages/ru/errors.json'
+import ruMobileAuth from '@rerun/i18n/messages/ru/mobileAuth.json'
+import ruMobileCards from '@rerun/i18n/messages/ru/mobileCards.json'
+import ruMobileChat from '@rerun/i18n/messages/ru/mobileChat.json'
+import ruMobileCommon from '@rerun/i18n/messages/ru/mobileCommon.json'
+import ruMobileCoworker from '@rerun/i18n/messages/ru/mobileCoworker.json'
+import ruMobileHitl from '@rerun/i18n/messages/ru/mobileHitl.json'
+import ruMobileHome from '@rerun/i18n/messages/ru/mobileHome.json'
+import ruMobileOnboarding from '@rerun/i18n/messages/ru/mobileOnboarding.json'
+import ruMobileProviders from '@rerun/i18n/messages/ru/mobileProviders.json'
+import ruMobileSettings from '@rerun/i18n/messages/ru/mobileSettings.json'
+import ruMobileSteps from '@rerun/i18n/messages/ru/mobileSteps.json'
+import ruSubRuns from '@rerun/i18n/messages/ru/subRuns.json'
+import ruTools from '@rerun/i18n/messages/ru/tools.json'
 import ukChatErrors from '@rerun/i18n/messages/uk/chatErrors.json'
 import ukErrors from '@rerun/i18n/messages/uk/errors.json'
 import ukMobileAuth from '@rerun/i18n/messages/uk/mobileAuth.json'
@@ -274,10 +289,11 @@ const dutch = { chatErrors: nlChatErrors, errors: nlErrors, mobileAuth: nlMobile
 const vietnamese = { chatErrors: viChatErrors, errors: viErrors, mobileAuth: viMobileAuth, mobileCards: viMobileCards, mobileChat: viMobileChat, mobileCommon: viMobileCommon, mobileCoworker: viMobileCoworker, mobileHitl: viMobileHitl, mobileHome: viMobileHome, mobileOnboarding: viMobileOnboarding, mobileProviders: viMobileProviders, mobileSettings: viMobileSettings, mobileSteps: viMobileSteps, subRuns: viSubRuns, tools: viTools }
 const japanese = { chatErrors: jaChatErrors, errors: jaErrors, mobileAuth: jaMobileAuth, mobileCards: jaMobileCards, mobileChat: jaMobileChat, mobileCommon: jaMobileCommon, mobileCoworker: jaMobileCoworker, mobileHitl: jaMobileHitl, mobileHome: jaMobileHome, mobileOnboarding: jaMobileOnboarding, mobileProviders: jaMobileProviders, mobileSettings: jaMobileSettings, mobileSteps: jaMobileSteps, subRuns: jaSubRuns, tools: jaTools }
 const italian = { chatErrors: itChatErrors, errors: itErrors, mobileAuth: itMobileAuth, mobileCards: itMobileCards, mobileChat: itMobileChat, mobileCommon: itMobileCommon, mobileCoworker: itMobileCoworker, mobileHitl: itMobileHitl, mobileHome: itMobileHome, mobileOnboarding: itMobileOnboarding, mobileProviders: itMobileProviders, mobileSettings: itMobileSettings, mobileSteps: itMobileSteps, subRuns: itSubRuns, tools: itTools }
+const russian = { chatErrors: ruChatErrors, errors: ruErrors, mobileAuth: ruMobileAuth, mobileCards: ruMobileCards, mobileChat: ruMobileChat, mobileCommon: ruMobileCommon, mobileCoworker: ruMobileCoworker, mobileHitl: ruMobileHitl, mobileHome: ruMobileHome, mobileOnboarding: ruMobileOnboarding, mobileProviders: ruMobileProviders, mobileSettings: ruMobileSettings, mobileSteps: ruMobileSteps, subRuns: ruSubRuns, tools: ruTools }
 
 export type MobileMessages = typeof english
 
-const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian, nl: dutch, vi: vietnamese, ja: japanese, it: italian }
+const PACKS: Record<Locale, Partial<Record<keyof MobileMessages, object>>> = { en: english, fr: french, es: spanish, pt: portuguese, de: german, tr: turkish, ar: arabic, zh: chinese, 'zh-TW': taiwanese, he: hebrew, ko: korean, ro: romanian, uk: ukrainian, nl: dutch, vi: vietnamese, ja: japanese, it: italian, ru: russian }
 
 const merged = new Map<string, MobileMessages>()
 
