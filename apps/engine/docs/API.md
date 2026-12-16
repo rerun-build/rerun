@@ -110,7 +110,7 @@ version the folder is at against the one this build takes it to.
   run, `desktopViewers` the open screen connections.
 - `capabilities`: `files.stream` (`PUT .../files/raw`), `files.zip` (`GET .../files/zip`), `foreman.files` (the Chief of Staff's file
   routes), `foreman.coworker` (its memories, skills, routines and connectors, and the routes for them), `foreman.checkins` (its check-ins and their settings, see [Check-ins](#check-ins)), `foreman.checkins.clear` (`DELETE /agents/foreman/checkins`), `schedules.rename` (a schedule `PATCH` takes `name`), `schedules.script` (a schedule can be a script, `kind: "script"`, see [Script tasks](#script-tasks)), `schedules.weeks` (a cron can run one week out of N, see [Every N weeks](#every-n-weeks)), `update.artifact` (`POST /update`
-  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `vault`, `vault.rename` (a
+  takes a prebuilt artifact), `connections.opencode`, `connections.custom`, `connections.custom.headers` (a custom connection sends its stored headers, the probe takes `headers`), `connections.grok`, `connections.antigravity` (a Google AI plan runs on the box and signs in there, see Antigravity connections), `vault`, `vault.rename` (a
   Vault item takes `customLabel`), `vault.instance` (`POST /vault/:id/instance`), `foreman.vault`, `foreman.agent` (the Chief of
   Staff answers every coworker route but what its kind does not do, see above), `messages.edit`
   (`replaceFrom` on a chat message and `DELETE .../sessions/:sid/messages/:mid`), `messages.page`
@@ -432,9 +432,10 @@ once makes it available to every agent, and each agent points at one through `co
 Several connections can share a provider, which is the point: one Claude subscription per person.
 
 `provider` is one of `rerun`, `anthropic`, `claude`, `codex`, `openai`, `google`, `openrouter`,
-`opencode`, `custom`, `grok` (`providerSchema` in `packages/contracts/src/agent.ts`). `claude` and
+`opencode`, `custom`, `grok`, `antigravity` (`providerSchema` in `packages/contracts/src/agent.ts`). `claude` and
 `codex` are the Claude and ChatGPT subscriptions, run through the Claude Code and Codex CLIs; `grok`
-is the Grok subscription, run in the engine's own loop (see Grok connections below).
+is the Grok subscription, run in the engine's own loop (see Grok connections below); `antigravity` is
+a Google AI plan, run through Antigravity's CLI (see Antigravity connections below).
 
 Credentials live in `connections/<id>/.env` (chmod 600) and are **never returned** by any
 endpoint. A Codex connection also owns `connections/<id>/.codex/`, so the agents sharing a
@@ -470,6 +471,7 @@ Readings are kept in memory and taken:
   `ai_status` and at boot when the last attempt is more than 5 minutes old.
 - `opencode`: see OpenCode connections below.
 - `grok`: see Grok connections below.
+- `antigravity`: see Antigravity connections below.
 
 The list answers with the reading it holds, after waiting at most 5 seconds for one already under way.
 With `?fresh=1` it starts the reads that are due first, then waits for them (5 seconds at most), so
@@ -613,6 +615,38 @@ the proxy asks for.
   after the refresh → "Grok sign-in refused (401)".
 - Grok 4.5 does not see images: `fs_read` of an image says so, `vision_analyze` asks the first model
   of the connection that does, and the computer tools are not offered on it.
+
+### Antigravity connections
+
+`provider: "antigravity"` is a Google AI plan (Pro, Ultra, or the free tier of any Google account),
+run through Antigravity's CLI (`agy`). The engine pins one version (`AGY_VERSION` in
+`src/runtime/agy-cli.ts`) and downloads it from the GitHub release, checksum checked, on the first
+sign-in of a box or the first run after a restore: 126 MB, 355 MB once unpacked under
+`<data dir>/tools/agy/<version>/`, which the backups leave out. A box that never connects Google never
+downloads it. An engine that boots with an older version moves to the pin; `RERUN_AGY_PATH` points at
+another binary instead.
+
+The sign-in happens on the box, because the code Google shows can only be redeemed by the process
+that printed the link (PKCE). The tokens never leave the box.
+
+- `POST /connections/antigravity/sign-in` starts `agy acp --login` in a folder of its own and answers
+  `201 { signInId, verificationUrl, expiresAt }` (ms): the Google link to open, with the account
+  chooser. The process waits 10 minutes for its code. At most 4 sign-ins at once (`429`); a box that
+  cannot run the CLI answers `503 { code: "runtime_unavailable" }`.
+- `POST /connections/antigravity/sign-in/:signInId/code` with `{ code, connectionId?, name? }`: the
+  code Google shows, or the whole address of the page it is shown on. Accepted, it creates the
+  connection (`201`), or signs `connectionId` in again (`200`), and answers its summary. Errors carry a
+  `code`: `expired` (`410`, the process is gone: start again), `code_refused` (`400`),
+  `account_already_connected` (`409`, one Google account per connection), `not_antigravity` (`400`).
+- `DELETE /connections/antigravity/sign-in/:signInId` lets the process go (`204`).
+
+The connection keeps the refresh token in `.env` (`ANTIGRAVITY_OAUTH_REFRESH_TOKEN`, and
+`ANTIGRAVITY_ACCOUNT_EMAIL`), and owns `connections/<id>/.agy/`, the `HOME` of every `agy` process
+it runs: the CLI's token file (chmod 600, written back from `.env` when it is missing), its settings
+and its conversations. Every process gets an emptied environment (no variable of the engine), its
+updater off and its telemetry off. A refresh token the CLI was handed since is copied back to `.env`
+after each run. `DELETE /connections/:id` stops its process, removes the folder and revokes the
+refresh token at `https://oauth2.googleapis.com/revoke`, best effort.
 
 ### Custom connections
 

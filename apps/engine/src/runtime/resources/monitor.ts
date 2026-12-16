@@ -248,7 +248,7 @@ export function startResourceMonitor(source: ProcSource = procSource, keeper: Di
 
 // The subscription CLIs run their commands in a shell of their own: a command the kernel kills there
 // only prints "Killed". The engine says why once the turn ends.
-const CLI_SHELL_PROVIDERS = new Set(['claude', 'codex', 'opencode', 'grok'])
+const CLI_SHELL_PROVIDERS = new Set(['claude', 'codex', 'opencode', 'grok', 'antigravity'])
 
 export function memoryNoteForTurn(provider: string, oomKillsAtStart: number | null, cgroup: WorkCgroup | null = activeWorkCgroup(), source: ProcSource = procSource): string | null {
     if (oomKillsAtStart === null || !CLI_SHELL_PROVIDERS.has(provider)) return null

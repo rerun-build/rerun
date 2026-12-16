@@ -103,6 +103,9 @@ export const boxBrandPath = () => resolve(dataDir(), 'brand.json')
 // The MCP servers an agent declares as `npx <package>`, installed once so a run does not fetch them again.
 export const mcpPackagesDir = () => resolve(dataDir(), 'mcp-packages')
 
+// Binaries the engine downloads on demand, one folder per version (the backups of a box leave it out).
+export const agyToolsDir = (version: string) => resolve(dataDir(), 'tools', 'agy', pathSegment(version, 'agy version'))
+
 // Where the files a `${file:VAR}` of an MCP server points at lived before they moved to memory. Still
 // what data-dir step 11 creates; the engine empties it at start.
 export const mcpCredentialsDir = () => resolve(dataDir(), 'mcp-credentials')
@@ -185,6 +188,17 @@ export const codexHomeDir = (connectionId: string) => resolve(connectionDir(conn
 export const claudeConfigDir = (connectionId: string) => resolve(connectionDir(connectionId), '.claude')
 
 export const codexAuthPath = (connectionId: string) => resolve(codexHomeDir(connectionId), 'auth.json')
+
+// Every \`agy\` process of a Google AI plan runs with this folder as its HOME: \`agy usage\` reads nothing
+// else, and two connections never read each other's account. The CLI keeps its state in
+// \`.gemini/antigravity-cli\` under it (\`--gemini-dir\`, \`--app-data-dir\`).
+export const agyHomeDir = (connectionId: string) => resolve(connectionDir(connectionId), '.agy')
+export const agyGeminiDir = (home: string) => resolve(home, '.gemini')
+export const agyStateDir = (home: string) => resolve(agyGeminiDir(home), 'antigravity-cli')
+export const agyTokenPath = (home: string) => resolve(agyStateDir(home), 'antigravity-oauth-token')
+
+// A sign-in in progress, before it has a connection to move into. Under the data dir, so the move is a rename.
+export const agySignInDir = (signInId: string) => resolve(dataDir(), 'agy-sign-in', pathSegment(signInId, 'sign-in id'))
 
 export const mcpDir = (id: string) => resolve(agentDir(id), 'mcp')
 

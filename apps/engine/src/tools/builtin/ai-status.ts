@@ -13,7 +13,7 @@ import type { RunContext } from '../../runtime/context.js'
 import { callHub } from '../../runtime/hub.js'
 import { productName, productText } from '../../brand/brand.js'
 
-const SUBSCRIPTION_PROVIDERS: ReadonlySet<Provider> = new Set(['claude', 'codex', 'opencode', 'grok'])
+const SUBSCRIPTION_PROVIDERS: ReadonlySet<Provider> = new Set(['claude', 'codex', 'opencode', 'grok', 'antigravity'])
 
 function billing(provider: Provider): 'rerun_credit' | 'subscription' | 'api_key' {
     if (provider === 'rerun') return 'rerun_credit'

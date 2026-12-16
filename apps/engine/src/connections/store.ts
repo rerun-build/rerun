@@ -27,6 +27,7 @@ import { forgetPlanLimitAttempts } from './plan-limit-readers.js'
 import { forgetCustomCatalog } from './custom-catalog.js'
 import { forgetGrokTokenState, revokeGrokTokens } from './grok-token.js'
 import { forgetGrokModelsAttempt } from './grok-models.js'
+import { revokeAgyToken } from './agy-auth.js'
 import { getConnection, reloadConnection, unloadConnection } from './registry.js'
 import type { LoadedConnection } from './types.js'
 import { productText } from '../brand/brand.js'
@@ -119,10 +120,20 @@ export function assertConnectionDeletable(id: string): void {
     if (id === RERUN_CONNECTION_ID) throw badRequest(productText('The Rerun connection cannot be deleted'))
 }
 
+type SignInToRevoke = { provider: 'grok' | 'antigravity'; env: Record<string, string> }
+
 // A connection that cannot be read any more has nothing left to hand back.
-async function grokSignInOf(id: string): Promise<Record<string, string> | null> {
+async function signInOf(id: string): Promise<SignInToRevoke | null> {
     const connection = await loadConnectionFromDisk(id).catch(() => null)
-    return connection?.config.provider === 'grok' ? connection.env : null
+    const provider = connection?.config.provider
+    return connection && (provider === 'grok' || provider === 'antigravity') ? { provider, env: connection.env } : null
+}
+
+// Whatever holds a connection's files open (Antigravity's process) lets go before they are removed.
+const beforeDelete: Array<(connectionId: string) => Promise<void>> = []
+
+export function onConnectionDeleting(hook: (connectionId: string) => Promise<void>): void {
+    beforeDelete.push(hook)
 }
 
 // Read under the connection's lock: a refresh in flight writes its new lineage first, and that
@@ -130,12 +141,14 @@ async function grokSignInOf(id: string): Promise<Record<string, string> | null> 
 // xAI out of reach must not hold the delete, nor the answer to whoever asked for it.
 export async function deleteConnection(id: string): Promise<void> {
     assertConnectionDeletable(id)
-    const grokSignIn = await withConnectionLock(id, async () => {
-        const signIn = await grokSignInOf(id)
+    for (const hook of beforeDelete) await hook(id).catch(() => {})
+    const signIn = await withConnectionLock(id, async () => {
+        const held = await signInOf(id)
         await rm(connectionDir(id), { recursive: true, force: true })
-        return signIn
+        return held
     })
-    if (grokSignIn) void revokeGrokTokens(grokSignIn)
+    if (signIn?.provider === 'grok') void revokeGrokTokens(signIn.env)
+    if (signIn?.provider === 'antigravity') void revokeAgyToken(signIn.env)
     unloadConnection(id)
     forgetPlanLimits(id)
     forgetCliModels(id)
