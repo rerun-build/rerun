@@ -219,9 +219,19 @@ describe('deliverLifecycleEmail', () => {
         expect(recordLifecycleEmail).toHaveBeenCalledTimes(2)
     })
 
-    it('asks for the review on Trustpilot, with nothing in exchange', async () => {
-        await expect(deliver(input('trustpilot_invite'))).resolves.toEqual({ sent: true })
+    // The runs of the workspace: those of its routines that worked, and the failures of the week.
+    const withRuns = ({ routines, failures }: { routines: number; failures: number }) =>
+        fakeSupabase((table, calls) => (table === 'notifications' ? { count: calls.some(call => call.method === 'eq' && call.args[0] === 'kind' && call.args[1] === 'error') ? failures : routines } : undefined)).client
+
+    it('asks for the review on Trustpilot, with nothing in exchange, once a routine worked and nothing broke', async () => {
+        await expect(deliverLifecycleEmail(withRuns({ routines: 3, failures: 0 }), input('trustpilot_invite'))).resolves.toEqual({ sent: true })
         expect(emails.sendTrustpilotInviteEmail).toHaveBeenCalledWith(expect.objectContaining({ to: 'ada@example.com' }), { firstName: 'Ada', reviewUrl: 'https://www.trustpilot.com/evaluate/rerun.build' })
+    })
+
+    it('leaves out a workspace whose routines did not work lately, or whose coworker broke this week', async () => {
+        await expect(deliverLifecycleEmail(withRuns({ routines: 0, failures: 0 }), input('trustpilot_invite'))).resolves.toEqual({ sent: false, reason: 'no routine worked lately' })
+        await expect(deliverLifecycleEmail(withRuns({ routines: 3, failures: 1 }), input('trustpilot_invite'))).resolves.toEqual({ sent: false, reason: 'a coworker broke this week' })
+        expect(emails.sendTrustpilotInviteEmail).not.toHaveBeenCalled()
     })
 
     describe('skips', () => {

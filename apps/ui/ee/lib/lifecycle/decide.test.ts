@@ -738,7 +738,15 @@ describe('the agency emails', () => {
 })
 
 describe('trustpilot_invite', () => {
-    const customer = (overrides: Partial<LifecycleSnapshot> = {}) => snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(400 * DAY), ...overrides })
+    const backOn = (count: number) => new Set(Array.from({ length: count }, (_, index) => ago(index * DAY).toISOString().slice(0, 10)))
+    const customer = (overrides: Partial<LifecycleSnapshot> = {}) => snapshot({ subscriptionEntitled: true, subscriptionPaid: true, trialEndsAt: ago(400 * DAY), activeDays: backOn(10), ...overrides })
+
+    it('asks a power user only: back on 8 days of the last 14, no payment declined this week', () => {
+        const due = customer({ planInterval: 'yearly', firstPaidAt: ago(31 * DAY) })
+        expect(pickLifecycleEmail({ ...due, activeDays: backOn(8) }, NOW)?.sequenceKey).toBe('trustpilot_invite')
+        expect(pickLifecycleEmail({ ...due, activeDays: backOn(7) }, NOW)).toBeNull()
+        expect(pickLifecycleEmail({ ...due, paymentFailedAt: ago(3 * DAY) }, NOW)).toBeNull()
+    })
 
     it('asks a monthly customer three days after the second payment', () => {
         expect(pickLifecycleEmail(customer({ planInterval: 'monthly', firstPaidAt: new Date('2026-07-30T12:00:00.000Z') }), NOW)?.sequenceKey).toBe('trustpilot_invite')

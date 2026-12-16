@@ -226,6 +226,11 @@ export const AGENCY_CANCELLED_AFTER_MS = 3 * DAY
 export const TRUSTPILOT_AFTER_SECOND_PAYMENT_MS = 3 * DAY
 export const TRUSTPILOT_YEARLY_AFTER_MS = 30 * DAY
 export const TRUSTPILOT_LIFETIME_AFTER_MS = 45 * DAY
+// Only a power user is asked for a review: back on 8 days of the last 14, nothing gone wrong for a
+// week (no declined payment, no broken coworker), and a routine that worked in those 14 days.
+export const TRUSTPILOT_ACTIVE_DAYS = 8
+export const TRUSTPILOT_ACTIVE_WINDOW_DAYS = 14
+export const TRUSTPILOT_QUIET_MS = 7 * DAY
 
 // One non-urgent email a day per recipient, whatever the sequence.
 export const LIFECYCLE_DAILY_CAP_MS = DAY

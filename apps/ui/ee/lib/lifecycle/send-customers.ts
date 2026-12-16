@@ -28,7 +28,7 @@ import { activeDaysWithin } from './activity'
 import type { LifecycleSnapshot } from './decide'
 import { RUN_COMPLETION_EVENTS, type WorkspaceRow } from './discovery'
 import type { LifecycleRecipient } from './recipient'
-import { USAGE_REVIEW_MONTHS, type LifecycleSequenceKey, type UsageReviewKey } from './sequences'
+import { TRUSTPILOT_ACTIVE_WINDOW_DAYS, TRUSTPILOT_QUIET_MS, USAGE_REVIEW_MONTHS, type LifecycleSequenceKey, type UsageReviewKey } from './sequences'
 import { usageHighlightOf } from './usage-review'
 
 type Client = SupabaseClient<Database>
@@ -71,6 +71,10 @@ const USAGE_REVIEW_RUNS_MS = 90 * 24 * 60 * 60_000
 
 // Rerun's page on Trustpilot, where a customer writes their review.
 const TRUSTPILOT_REVIEW_URL = 'https://www.trustpilot.com/evaluate/rerun.build'
+
+const DAY_MS = 24 * 60 * 60_000
+// The runs of a routine: a schedule or a trigger, never a chat.
+const ROUTINE_EVENTS = ['agent.schedule.completed', 'agent.trigger.completed']
 
 // Rerun's own pages for agencies: the white label, a call that is never required, and the Academy
 // video the agency emails are built around.
@@ -172,9 +176,17 @@ export async function buildCustomerEmail(supabase: Client, key: CustomerEmailKey
             return { send: () => sendAgencyWhiteLabelEmail(to, { variant, firstName: recipient.firstName, videoUrl: AGENCY_LINKS.whiteLabelVideo, whiteLabelUrl: AGENCY_LINKS.whiteLabel, callUrl: AGENCY_LINKS.call }) }
         }
 
-        case 'trustpilot_invite':
+        case 'trustpilot_invite': {
             if (isWhiteLabel(brand)) return { skip: 'a review of Rerun has no place under another brand' }
+            const [routines, failures] = await Promise.all([
+                countRuns(supabase, snapshot.workspaceId, { since: new Date(now.getTime() - TRUSTPILOT_ACTIVE_WINDOW_DAYS * DAY_MS), event: ROUTINE_EVENTS, kind: 'done' }),
+                countRuns(supabase, snapshot.workspaceId, { since: new Date(now.getTime() - TRUSTPILOT_QUIET_MS), event: RUN_COMPLETION_EVENTS, kind: 'error' }),
+            ])
+            if (routines === undefined || failures === undefined) return { skip: 'runs unknown' }
+            if (!routines) return { skip: 'no routine worked lately' }
+            if (failures) return { skip: 'a coworker broke this week' }
             return { send: () => sendTrustpilotInviteEmail(to, { firstName: recipient.firstName, reviewUrl: TRUSTPILOT_REVIEW_URL }) }
+        }
     }
 }
 
@@ -187,11 +199,16 @@ async function installedTemplateSlugs(supabase: Client, workspaceId: number): Pr
     return new Set((rows ?? []).map(row => row.slug))
 }
 
-// Undefined when the count cannot be read: the email then leaves the line out.
-async function successfulRunsSince(supabase: Client, workspaceId: number, since: Date): Promise<number | undefined> {
-    const { data, error } = await selectCount(supabase, 'notifications', { workspace_id: workspaceId, created_at: { gte: since.toISOString() }, agent_id: { notNull: true }, event: RUN_COMPLETION_EVENTS, kind: 'done' })
+// Undefined when the count cannot be read.
+async function countRuns(supabase: Client, workspaceId: number, { since, event, kind }: { since: Date; event: string[]; kind: 'done' | 'error' }): Promise<number | undefined> {
+    const { data, error } = await selectCount(supabase, 'notifications', { workspace_id: workspaceId, created_at: { gte: since.toISOString() }, agent_id: { notNull: true }, event, kind })
     if (error) console.error('[lifecycle] could not count the runs', workspaceId, error)
     return error || data === null ? undefined : data
+}
+
+// Undefined when the count cannot be read: the email then leaves the line out.
+function successfulRunsSince(supabase: Client, workspaceId: number, since: Date): Promise<number | undefined> {
+    return countRuns(supabase, workspaceId, { since, event: RUN_COMPLETION_EVENTS, kind: 'done' })
 }
 
 // The share of its disk the machine uses. Read through a dynamic import: only Rerun Cloud reads a

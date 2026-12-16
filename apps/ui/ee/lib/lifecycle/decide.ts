@@ -29,8 +29,11 @@ import {
     TRIAL_ENDING_LEAD_MS,
     TRIAL_FINAL_NOTICE_LEAD_MS,
     TRIAL_MARKETING_CAP,
+    TRUSTPILOT_ACTIVE_DAYS,
+    TRUSTPILOT_ACTIVE_WINDOW_DAYS,
     TRUSTPILOT_AFTER_SECOND_PAYMENT_MS,
     TRUSTPILOT_LIFETIME_AFTER_MS,
+    TRUSTPILOT_QUIET_MS,
     TRUSTPILOT_YEARLY_AFTER_MS,
     USAGE_DROP_EVERY_MS,
     USAGE_DROP_PAYING_FOR_MS,
@@ -346,6 +349,9 @@ function evaluate(key: LifecycleSequenceKey, snapshot: LifecycleSnapshot, now: D
             // does not count: `payment_failed_at` stays after it.
             if (!snapshot.isFounder || !at || !snapshot.subscriptionPaid || !snapshot.subscriptionEntitled || snapshot.trialPaymentFailed) return null
             if (snapshot.pauseStartsAt && snapshot.pauseStartsAt <= at) return null
+            // A power user only (send-customers.ts checks the routines and the broken coworkers).
+            if (activeDaysWithin(snapshot.activeDays, now, TRUSTPILOT_ACTIVE_WINDOW_DAYS) < TRUSTPILOT_ACTIVE_DAYS) return null
+            if (snapshot.paymentFailedAt && now.getTime() - snapshot.paymentFailedAt.getTime() < TRUSTPILOT_QUIET_MS) return null
             return { agentId: null, agentName: null, at }
         }
         case 'agent_recommendations': {
